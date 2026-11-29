@@ -3,7 +3,7 @@
 Objectif du user (29/11/2026) : plus de 2 000 recettes, plus de 100 pays, « plus c'est mieux », sans alourdir ni faire planter l'app.
 Enchaînement : lots par pays → fusion → validateur + tests → commit, PR, merge → OTA Pearl List (par tag, jamais depuis main, sonder la base servie) → photos 768 en 1 étape sur le PC (`C:\dev\pearl-list-photos`) → envoi.
 Ingrédients nouveaux autorisés par le user (reconstruction gen : ids g- et registry.json doivent rester identiques).
-Format léger pour des milliers de recettes : à décider (étude en cours, index compact + textes par langue chargés à la demande).
+Format léger : « segment monde » (index + titres fr/en embarqués, autres textes sur le CDN), construit par un agent dans `C:\dev\wt-pl-moteur` (branche `claude/recettes-monde-moteur`), build `scripts/menus-gen/build-monde.js` qui lit directement les lots. Le Sénégal reste dans recipes.json.
 
 Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fusionner-lot.js . scripts/menus-monde/lots/<code>` (sans `--ecrire`).
 
@@ -12,16 +12,148 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | Code | Pays | Recettes visées | État |
 |---|---|---|---|
 | sn | Sénégal | 20 | fusionné (commit face205) |
-| jp | Japon | 30 | en cours (vague 1) |
-| cn | Chine | 30 | en cours (vague 1) |
-| it | Italie | 30 | en cours (vague 1) |
-| mx | Mexique | 25 | en cours (vague 1) |
-| in | Inde | 30 | en cours (vague 1) |
-| th | Thaïlande | 25 | en cours (vague 1) |
-| kr | Corée du Sud | 20 | en cours (vague 1) |
-| vn | Vietnam | 20 | en cours (vague 1) |
-| ci | Côte d'Ivoire | 20 | en cours (vague 1) |
+| jp | Japon | 65 | écrit, contrôle OK |
+| cn | Chine | 65 | écrit, contrôle OK |
+| it | Italie | 65 | écrit, contrôle OK |
+| mx | Mexique | 60 | écrit, contrôle OK |
+| in | Inde | 65 | écrit, contrôle OK |
+| th | Thaïlande | 50 | écrit, contrôle OK |
+| kr | Corée du Sud | 35 | écrit, contrôle OK |
+| vn | Vietnam | 35 | écrit, contrôle OK |
+| ci | Côte d'Ivoire | 28 | écrit, contrôle OK |
 
+| cm | cm | 29 | écrit, contrôle OK |
+| es | es | 35 | écrit, contrôle OK |
+| pt | pt | 30 | écrit, contrôle OK |
+| ma | ma | 34 | écrit, contrôle OK |
+| lb | lb | 35 | écrit, contrôle OK |
+| tr | tr | 35 | écrit, contrôle OK |
+| gr | gr | 32 | écrit, contrôle OK |
+| br | br | 35 | écrit, contrôle OK |
+| pe | pe | 30 | écrit, contrôle OK |
+| id | id | 30 | écrit, contrôle OK |
+| my | my | 25 | écrit, contrôle OK |
+| us | us | 40 | écrit, contrôle OK |
+| ca | ca | 20 | écrit, contrôle OK |
+| et | et | 25 | écrit, contrôle OK |
+| ng | ng | 30 | écrit, contrôle OK |
+| dz | dz | 30 | écrit, contrôle OK |
+| tn | tn | 30 | écrit, contrôle OK |
+| ar | ar | 24 | écrit, contrôle OK |
+| sg | sg | 12 | écrit, contrôle OK |
+| ir | ir | 30 | écrit, contrôle OK |
+| ph | ph | 30 | écrit, contrôle OK |
+| tw | tw | 20 | écrit, contrôle OK |
+| gb | gb | 28 | écrit, contrôle OK |
+| ie | ie | 15 | écrit, contrôle OK |
+| eg | eg | 23 | écrit, contrôle OK |
+| mg | mg | 20 | écrit, contrôle OK |
+| de | de | 30 | écrit, contrôle OK |
+| at | at | 20 | écrit, contrôle OK |
+| gh | gh | 23 | écrit, contrôle OK |
+| za | za | 23 | écrit, contrôle OK |
+| co | co | 25 | écrit, contrôle OK |
+| ve | ve | 21 | écrit, contrôle OK |
+| cu | cu | 15 | écrit, contrôle OK |
+| jm | jm | 10 | écrit, contrôle OK |
+| ht | ht | 13 | écrit, contrôle OK |
+| il | il | 15 | écrit, contrôle OK |
+| sy | sy | 12 | écrit, contrôle OK |
+| am | am | 13 | écrit, contrôle OK |
+| se | se | 13 | écrit, contrôle OK |
+| no | no | 11 | écrit, contrôle OK |
+| dk | dk | 11 | écrit, contrôle OK |
+| fi | fi | 10 | écrit, contrôle OK |
+| pl | pl | 22 | écrit, contrôle OK |
+| hu | hu | 13 | écrit, contrôle OK |
+| cz | cz | 8 | écrit, contrôle OK |
+| ch | ch | 13 | écrit, contrôle OK |
+| be | be | 13 | écrit, contrôle OK |
+| nl | nl | 13 | écrit, contrôle OK |
+| ke | ke | 17 | écrit, contrôle OK |
+| tz | tz | 6 | écrit, contrôle OK |
+| ml | ml | 6 | écrit, contrôle OK |
+| bf | bf | 6 | écrit, contrôle OK |
+| mu | mu | 13 | écrit, contrôle OK |
+| re | re | 13 | écrit, contrôle OK |
+| gp | gp | 15 | écrit, contrôle OK |
+| cd | cd | 15 | écrit, contrôle OK |
+| cl | cl | 18 | écrit, contrôle OK |
+| ec | ec | 6 | écrit, contrôle OK |
+| bo | bo | 5 | écrit, contrôle OK |
+| uy | uy | 6 | écrit, contrôle OK |
+| ua | ua | 7 | écrit, contrôle OK |
+| ru | ru | 9 | écrit, contrôle OK |
+| ge | ge | 11 | écrit, contrôle OK |
+| ro | ro | 13 | écrit, contrôle OK |
+| kh | kh | 6 | écrit, contrôle OK |
+| la | la | 5 | écrit, contrôle OK |
+| mm | mm | 5 | écrit, contrôle OK |
+| uz | uz | 7 | écrit, contrôle OK |
+| hr | hr | 6 | écrit, contrôle OK |
+| rs | rs | 12 | écrit, contrôle OK |
+| al | al | 5 | écrit, contrôle OK |
+| lt | lt | 6 | écrit, contrôle OK |
+| np | np | 11 | écrit, contrôle OK |
+| lk | lk | 12 | écrit, contrôle OK |
+| pk | pk | 12 | écrit, contrôle OK |
+| bd | bd | 7 | écrit, contrôle OK |
+| sa | sa | 7 | écrit, contrôle OK |
+| iq | iq | 6 | écrit, contrôle OK |
+| jo | jo | 6 | écrit, contrôle OK |
+| ye | ye | 5 | écrit, contrôle OK |
+| au | au | 13 | écrit, contrôle OK |
+| nz | nz | 11 | écrit, contrôle OK |
+| pf | pf | 6 | écrit, contrôle OK |
+| nc | nc | 5 | écrit, contrôle OK |
+| gt | gt | 7 | écrit, contrôle OK |
+| hn | hn | 6 | écrit, contrôle OK |
+| cr | cr | 6 | écrit, contrôle OK |
+| do | do | 7 | écrit, contrôle OK |
+| gn | gn | 5 | écrit, contrôle OK |
+| bj | bj | 7 | écrit, contrôle OK |
+| ga | ga | 6 | écrit, contrôle OK |
+| ao | ao | 7 | écrit, contrôle OK |
+| hk | hk | 6 | écrit, contrôle OK |
+| az | az | 6 | écrit, contrôle OK |
+| is | is | 4 | écrit, contrôle OK |
+| mt | mt | 6 | écrit, contrôle OK |
+| sk | sk | 5 | écrit, contrôle OK |
+| bg | bg | 5 | écrit, contrôle OK |
+| ba | ba | 5 | écrit, contrôle OK |
+| lv | lv | 5 | écrit, contrôle OK |
+| ee | ee | 5 | écrit, contrôle OK |
+| cy | cy | 5 | écrit, contrôle OK |
+| kz | kz | 5 | écrit, contrôle OK |
+| sc | sc | 5 | écrit, contrôle OK |
+| tg | tg | 5 | écrit, contrôle OK |
+| cv | cv | 5 | écrit, contrôle OK |
+| mz | mz | 5 | écrit, contrôle OK |
+| cg | cg | 5 | écrit, contrôle OK |
+| pr | pr | 5 | écrit, contrôle OK |
+| sv | sv | 5 | écrit, contrôle OK |
+| fr | fr | 20 | écrit, contrôle OK |
+| mn | mn | 5 | écrit, contrôle OK |
+| af | af | 5 | écrit, contrôle OK |
+| ae | ae | 5 | écrit, contrôle OK |
+| kg | kg | 5 | écrit, contrôle OK |
+| tj | tj | 5 | écrit, contrôle OK |
+| tm | tm | 5 | écrit, contrôle OK |
+| ni | ni | 5 | écrit, contrôle OK |
+| pa | pa | 5 | écrit, contrôle OK |
+| py | py | 5 | écrit, contrôle OK |
+| fj | fj | 5 | écrit, contrôle OK |
+| bz | bz | 5 | écrit, contrôle OK |
+| gy | gy | 5 | écrit, contrôle OK |
+| bt | bt | 5 | écrit, contrôle OK |
+| mv | mv | 5 | écrit, contrôle OK |
+| bn | bn | 5 | écrit, contrôle OK |
+| tl | tl | 5 | écrit, contrôle OK |
+| sr | sr | 5 | écrit, contrôle OK |
+| tt | tt | 5 | écrit, contrôle OK |
+| bb | bb | 5 | écrit, contrôle OK |
+| ws | ws | 5 | écrit, contrôle OK |
+| to | to | 5 | écrit, contrôle OK |
 ## Pays suivants (vagues 2 et +)
 
 Afrique : cm Cameroun, ma Maroc, dz Algérie, tn Tunisie, eg Égypte, et Éthiopie, ng Nigeria, gh Ghana, ml Mali, bf Burkina Faso, gn Guinée, cd RD Congo, cg Congo, ga Gabon, za Afrique du Sud, ke Kenya, tz Tanzanie, mg Madagascar, mu Maurice, re Réunion, sc Seychelles, ao Angola, mz Mozambique, bj Bénin, tg Togo, cv Cap-Vert.
@@ -30,3 +162,8 @@ Asie : id Indonésie, my Malaisie, sg Singapour, ph Philippines, kh Cambodge, la
 Europe : fr France (régions), es Espagne, pt Portugal, gr Grèce, de Allemagne, at Autriche, ch Suisse, be Belgique, nl Pays-Bas, gb Royaume-Uni, ie Irlande, se Suède, no Norvège, dk Danemark, fi Finlande, is Islande, pl Pologne, cz Tchéquie, sk Slovaquie, hu Hongrie, ro Roumanie, bg Bulgarie, rs Serbie, hr Croatie, ba Bosnie, al Albanie, ua Ukraine, ru Russie, lt Lituanie, lv Lettonie, ee Estonie, cy Chypre, mt Malte.
 Amériques : us États-Unis, ca Canada, br Brésil, pe Pérou, ar Argentine, co Colombie, ve Venezuela, cl Chili, ec Équateur, bo Bolivie, uy Uruguay, py Paraguay, cu Cuba, jm Jamaïque, ht Haïti, do République dominicaine, pr Porto Rico, gt Guatemala, sv Salvador, hn Honduras, ni Nicaragua, cr Costa Rica, pa Panama, gp Antilles françaises.
 Océanie : au Australie, nz Nouvelle-Zélande, pf Polynésie, nc Nouvelle-Calédonie, fj Fidji.
+
+## Moteur (29/11, `C:\dev\wt-pl-moteur`, branche `claude/recettes-monde-moteur`)
+
+Fait et commité (80840ef…4c0e428) : segment monde, ids `w-`, `mondePacks.js` (CDN + cache), écrans, `build-monde.js`, `publier-monde.js --verifier`, `envoyer-monde.sh` (non lancé), `MONDE.md`, tests. Perf : échecs dus à la charge de la machine, à relancer au calme.
+Assemblage final : fusionner `claude/recettes-monde` dans la branche moteur, `build-monde.js --integrer-ingredients` puis build, validate-menus, npm test, puis ENVOYER LES TEXTES SUR S3 AVANT toute OTA (`publier-monde.js --verifier`).
