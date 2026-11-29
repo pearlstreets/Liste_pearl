@@ -7,16 +7,23 @@
 //   https://www.data.gouv.fr/fr/datasets/table-de-composition-nutritionnelle-des-aliments-ciqual/
 //   https://ciqual.anses.fr/ (onglet Téléchargement)
 // Le fichier est téléchargé à la main dans un dossier hors dépôt, puis dézippé (aucun compte).
+// Ingrédients ajoutés ensuite (recettes du monde, 29/11/2026) : table Ciqual 2025, Anses (version du 03/11/2025),
+// format XML (alim_2025_11_03.xml, compo_2025_11_03.xml), licence Ouverte Etalab 2.0, dépôt de l'Anses sur
+// l'entrepôt Recherche Data Gouv : https://doi.org/10.57745/RDMHWY . Les valeurs Ciqual 2020 déjà en place
+// ne changent pas : sans dossier 2020, leurs lignes sont reprises telles quelles de data/menus/nutrients.json.
 //
 // Usage :
-//   node scripts/menus-gen/ciqual.js <dossier-xml>                 écrit data/menus/nutrients.json et affiche
+//   node scripts/menus-gen/ciqual.js [<dossier-xml-2020>] --ciqual2025 <dossier-xml-2025>
+//                                                                  écrit data/menus/nutrients.json et affiche
 //                                                                  le rapport (écarts avec les kcal existantes)
-//   node scripts/menus-gen/ciqual.js <dossier-xml> --check         recalcule et compare au fichier du dépôt
-//   node scripts/menus-gen/ciqual.js <dossier-xml> --chercher <mots...>   liste les aliments Ciqual dont le nom
-//                                                                  contient tous les mots (aide à la correspondance)
+//   ... --check                                                    recalcule et compare au fichier du dépôt
+//   ... --chercher <mots...>                                       liste les aliments Ciqual (table 2025 si
+//                                                                  donnée, sinon 2020) dont le nom contient
+//                                                                  tous les mots (aide à la correspondance)
 //
 // Correspondance relue ingrédient par ingrédient : scripts/menus-gen/sources/ciqual-correspondance.json
-//   { "<clé ingrédient>": <code aliment Ciqual> | null, ... }   null = aucune correspondance sûre, pas de valeur.
+//   { "<clé ingrédient>": <code aliment Ciqual 2020> | { "ciqual2025": <code aliment Ciqual 2025> } | null, ... }
+//   null = aucune correspondance sûre, pas de valeur.
 //   Ce fichier est écrit par node scripts/menus-gen/ciqual-correspondance-source.js (codes retenus, notes et
 //   choix relus dans scripts/menus-gen/sources/ciqual-notes.json).
 // Énergie absente de Ciqual (aliments génériques) : calculée par les coefficients du règlement UE 1169/2011.
@@ -50,22 +57,45 @@ const KCAL_SECOURS = 333;
 const ALCOOL = 60000;
 const ACIDES = 65000; // acides organiques
 const POLYOLS = 34000;
-const CODES = new Set([...CHAMPS.map((c) => c[1]), KJ_SECOURS, KCAL_SECOURS, ALCOOL, ACIDES, POLYOLS]);
+const CODES = new Set([
+  ...CHAMPS.map((c) => c[1]),
+  KJ_SECOURS,
+  KCAL_SECOURS,
+  ALCOOL,
+  ACIDES,
+  POLYOLS,
+]);
 // Écart toléré avec les kcal et protéines déjà utilisées par le générateur : au-delà, à revoir.
 const SEUIL_ECART = 0.25;
+// Poids d'une pièce (unité « u », partie mangée) des ingrédients ajoutés que le générateur ne pèse pas.
+const POIDS_PIECE_AJOUTS = {
+  nori: 3, // feuille de nori
+  'pain-seigle': 40, // tranche, comme pain-campagne
+  'tortilla-mais': 30,
+  'epi-mais': 100, // grains d'un épi
+  chouchou: 300,
+  huitre: 10, // chair d'une huître moyenne
+  'papaye-verte': 700, // chair d'une papaye verte moyenne
+};
 
 function echec(msg) {
   process.stderr.write(`ciqual : ${msg}\n`);
   process.exit(1);
 }
 
+// Table 2020 publiée en windows-1252 ; table 2025 en UTF-8 avec BOM et entités XML (« &lt; 0,5 »).
+let ENTITES = false;
 const lire = (f) => {
   if (!fs.existsSync(f)) echec(`fichier introuvable : ${f}`);
-  return fs.readFileSync(f, 'latin1'); // table publiée en windows-1252
+  const b = fs.readFileSync(f);
+  ENTITES = b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf;
+  return ENTITES ? b.toString('utf8', 3) : b.toString('latin1');
 };
+const XML = { lt: '<', gt: '>', amp: '&', apos: "'", quot: '"' };
+const texte = (t) => (ENTITES ? t.replace(/&(lt|gt|amp|apos|quot);/g, (_, e) => XML[e]) : t);
 const champ = (bloc, nom) => {
   const m = new RegExp(`<${nom}>([^<]*)</${nom}>`).exec(bloc);
-  return m ? m[1].trim() : null;
+  return m ? texte(m[1]).trim() : null;
 };
 const fichier = (dir, prefixe) => {
   const f = fs.readdirSync(dir).find((n) => n.startsWith(prefixe) && n.endsWith('.xml'));
@@ -107,17 +137,14 @@ function lireTable(dir) {
     const cc = Number(m[2]);
     if (!CODES.has(cc)) continue;
     const a = aliments.get(Number(m[1]));
-    if (a) a.v[cc] = valeur(m[3]);
+    if (a) a.v[cc] = valeur(texte(m[3]));
   }
-  if (aliments.size < 3000 || n < 100000) echec(`table incomplète (${aliments.size} aliments, ${n} teneurs)`);
+  if (aliments.size < 3000 || n < 100000)
+    echec(`table incomplète (${aliments.size} aliments, ${n} teneurs)`);
   return aliments;
 }
 
-const sansAccents = (s) =>
-  String(s)
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+const sansAccents = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 function chercher(aliments, mots) {
   const ms = mots.map(sansAccents);
@@ -125,7 +152,12 @@ function chercher(aliments, mots) {
     const n = sansAccents(a.nom);
     if (ms.every((w) => n.includes(w)))
       console.log(
-        [a.code, a.nom, ...CHAMPS.map(([c, cc]) => `${c} ${a.v[cc]}`), `kcal-fibres ${a.v[KCAL_SECOURS]}`].join('\t')
+        [
+          a.code,
+          a.nom,
+          ...CHAMPS.map(([c, cc]) => `${c} ${a.v[cc]}`),
+          `kcal-fibres ${a.v[KCAL_SECOURS]}`,
+        ].join('\t')
       );
   }
 }
@@ -167,7 +199,8 @@ const COEF = [
 ];
 function energieCalculee(v) {
   // au moins deux des trois (protéines, glucides, lipides) connus ; un constituant non renseigné vaut 0
-  if (COEF.slice(0, 3).filter(([cc]) => v[cc] === null || v[cc] === undefined).length > 1) return null;
+  if (COEF.slice(0, 3).filter(([cc]) => v[cc] === null || v[cc] === undefined).length > 1)
+    return null;
   let kcal = 0;
   let kj = 0;
   for (const [cc, c, j] of COEF) {
@@ -203,7 +236,7 @@ function valeursDe(k, codes, aliments) {
   return { ligne, nom: as[0].nom };
 }
 
-function construire(aliments) {
+function construire(t2020, t2025) {
   const ings = JSON.parse(fs.readFileSync(INGREDIENTS, 'utf8'));
   const corr = JSON.parse(fs.readFileSync(CORRESP, 'utf8'));
   const cles = Object.keys(ings);
@@ -211,6 +244,14 @@ function construire(aliments) {
   for (const k of Object.keys(corr))
     if (!k.startsWith('_') && !(k in ings)) echec(`correspondance pour une clé inconnue : ${k}`);
   const pieces = poidsPieces();
+  for (const [k, g] of Object.entries(POIDS_PIECE_AJOUTS)) if (!(k in pieces)) pieces[k] = g;
+  // sans table 2020 : lignes Ciqual 2020 reprises du fichier en place
+  const enPlace = t2020
+    ? null
+    : fs.existsSync(OUT)
+      ? JSON.parse(fs.readFileSync(OUT, 'utf8')).valeurs
+      : {};
+  let n2025 = 0;
   const valeurs = {};
   const ecarts = [];
   const sans = [];
@@ -221,9 +262,20 @@ function construire(aliments) {
       sans.push(k);
       continue;
     }
-    const codes = Array.isArray(c) ? c : [c];
-    if (!codes.length || codes.some((x) => !Number.isInteger(x))) echec(`${k} : code Ciqual invalide`);
-    const { ligne, nom } = valeursDe(k, codes, aliments);
+    const de2025 = typeof c === 'object' && !Array.isArray(c);
+    const brut = de2025 ? c.ciqual2025 : c;
+    const codes = Array.isArray(brut) ? brut : [brut];
+    if (!codes.length || codes.some((x) => !Number.isInteger(x)))
+      echec(`${k} : code Ciqual invalide`);
+    if (!de2025 && !t2020) {
+      if (!enPlace[k])
+        echec(`${k} : ligne Ciqual 2020 absente de nutrients.json, donner le dossier 2020`);
+      valeurs[k] = enPlace[k];
+      continue;
+    }
+    if (de2025 && !t2025) echec(`${k} : code Ciqual 2025, donner --ciqual2025 <dossier>`);
+    if (de2025) n2025++;
+    const { ligne, nom } = valeursDe(k, codes, de2025 ? t2025 : t2020);
     valeurs[k] = [...ligne, codes[0]];
     const vus = new Set();
     for (const nu of ex[k] || []) {
@@ -240,12 +292,19 @@ function construire(aliments) {
         );
     }
   }
+  let source =
+    'Table de composition nutritionnelle des aliments Ciqual 2020, Anses (version du 07/07/2020), https://ciqual.anses.fr/';
+  if (n2025)
+    source +=
+      ' ; ingrédients ajoutés le 29/11/2026 (code Ciqual 2025 dans la colonne ciqual) : Table de composition nutritionnelle des aliments Ciqual 2025, Anses (version du 03/11/2025), doi:10.57745/RDMHWY';
   const out = {
-    _source:
-      'Table de composition nutritionnelle des aliments Ciqual 2020, Anses (version du 07/07/2020), https://ciqual.anses.fr/',
-    _licence: 'Licence Ouverte Etalab 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
-    _script: 'scripts/menus-gen/ciqual.js, correspondance scripts/menus-gen/sources/ciqual-correspondance.json',
-    _unite: 'pour 100 g (ou 100 ml) de produit tel que vendu, cru en général ; null = non renseigné',
+    _source: source,
+    _licence:
+      'Licence Ouverte Etalab 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
+    _script:
+      'scripts/menus-gen/ciqual.js, correspondance scripts/menus-gen/sources/ciqual-correspondance.json',
+    _unite:
+      'pour 100 g (ou 100 ml) de produit tel que vendu, cru en général ; null = non renseigné',
     _champs: [...CHAMPS.map((c) => c[0]), 'ciqual'],
     _poidsPiece: pieces,
     valeurs,
@@ -263,7 +322,9 @@ function format(out) {
   l.push(' "valeurs": {');
   const ks = Object.keys(out.valeurs);
   ks.forEach((k, i) =>
-    l.push(`  ${JSON.stringify(k)}: ${JSON.stringify(out.valeurs[k])}${i < ks.length - 1 ? ',' : ''}`)
+    l.push(
+      `  ${JSON.stringify(k)}: ${JSON.stringify(out.valeurs[k])}${i < ks.length - 1 ? ',' : ''}`
+    )
   );
   l.push(' }', '}', '');
   return l.join('\n');
@@ -271,12 +332,18 @@ function format(out) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const dir = argv[0];
-  if (!dir || dir.startsWith('--')) echec('usage : node scripts/menus-gen/ciqual.js <dossier-xml> [--check | --chercher <mots>]');
-  const aliments = lireTable(path.resolve(dir));
+  const dir = argv[0] && !argv[0].startsWith('--') ? argv[0] : null;
+  const i25 = argv.indexOf('--ciqual2025');
+  const dir25 = i25 >= 0 ? argv[i25 + 1] : null;
+  if (!dir && !dir25)
+    echec(
+      'usage : node scripts/menus-gen/ciqual.js [<dossier-xml-2020>] --ciqual2025 <dossier-xml-2025> [--check | --chercher <mots>]'
+    );
+  const t2020 = dir ? lireTable(path.resolve(dir)) : null;
+  const t2025 = dir25 ? lireTable(path.resolve(dir25)) : null;
   const iC = argv.indexOf('--chercher');
-  if (iC >= 0) return chercher(aliments, argv.slice(iC + 1));
-  const { out, ecarts, sans, n } = construire(aliments);
+  if (iC >= 0) return chercher(t2025 || t2020, argv.slice(iC + 1));
+  const { out, ecarts, sans, n } = construire(t2020, t2025);
   const txt = format(out);
   if (argv.includes('--check')) {
     const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
@@ -285,9 +352,13 @@ function main() {
     return;
   }
   fs.writeFileSync(OUT, txt);
-  console.log(`${n - sans.length} / ${n} ingrédients avec valeurs, ${sans.length} sans correspondance sûre`);
+  console.log(
+    `${n - sans.length} / ${n} ingrédients avec valeurs, ${sans.length} sans correspondance sûre`
+  );
   if (sans.length) console.log(`sans valeur : ${sans.join(', ')}`);
-  console.log(`${ecarts.length} écarts > ${SEUIL_ECART * 100} % avec les kcal ou protéines du générateur :`);
+  console.log(
+    `${ecarts.length} écarts > ${SEUIL_ECART * 100} % avec les kcal ou protéines du générateur :`
+  );
   for (const e of ecarts) console.log(`  ${e}`);
 }
 
