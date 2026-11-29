@@ -12,4 +12,5 @@ for c in "$@"; do
   fi
   echo "$c : $n recettes, $etat"
 done
+node -e "const fs=require('fs'),p=require('path');const L='scripts/menus-monde/lots';const vu={};for(const d of fs.readdirSync(L)){const f=p.resolve(L,d,'ingredients.js');if(!fs.existsSync(f))continue;for(const k of Object.keys(require(f)))(vu[k]=vu[k]||[]).push(d)}const dd=Object.entries(vu).filter(([k,v])=>v.length>1);if(dd.length)console.log('DOUBLONS ingredients :',dd.map(([k,v])=>k+'('+v+')').join(' '))"
 git add scripts/menus-monde && git commit -q -m "feat(recettes): lots $*" && git log -1 --format=%h

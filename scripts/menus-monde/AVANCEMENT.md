@@ -19,7 +19,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | in | Inde | 30 | en cours (vague 1) |
 | th | Thaïlande | 25 | en cours (vague 1) |
 | kr | Corée du Sud | 20 | écrit, contrôle OK |
-| vn | Vietnam | 20 | en cours (vague 1) |
+| vn | Vietnam | 20 | écrit, contrôle OK |
 | ci | Côte d'Ivoire | 20 | écrit, contrôle OK |
 
 ## Pays suivants (vagues 2 et +)

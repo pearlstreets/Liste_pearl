@@ -355,7 +355,7 @@ module.exports = [
         "Snoppa bönorna, torka dem väl och stek dem på hög värme i 8 minuter i 3 skedar olja, tills de är skrynkliga och har fått färg.",
         "Lägg bönorna åt sidan och stek fläskfärsen i 3 minuter i resten av oljan tills den är torr och gyllene.",
         "Tillsätt hackad vitlök och ingefära, chili och mald szechuanpeppar och lägg tillbaka bönorna.",
-        "Smaka av med soja, socker och salt, wokfräs i 1 минуту och servera med det kokta riset."],
+        "Smaka av med soja, socker och salt, wokfräs i 1 minut och servera med det kokta riset."],
       ru: ["Стручковая фасоль по-сычуаньски с хрустящим свиным фаршем",
         "Обрежьте кончики фасоли, хорошо обсушите и обжарьте на сильном огне 8 минут в 3 ложках масла, пока она не сморщится и не подрумянится.",
         "Отложите фасоль и обжарьте свиной фарш 3 минуты на оставшемся масле, пока он не станет сухим и золотистым.",
