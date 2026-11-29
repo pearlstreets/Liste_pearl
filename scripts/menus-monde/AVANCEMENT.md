@@ -12,11 +12,11 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | Code | Pays | Recettes visées | État |
 |---|---|---|---|
 | sn | Sénégal | 20 | fusionné (commit face205) |
-| jp | Japon | 55 | écrit, contrôle OK |
-| cn | Chine | 55 | écrit, contrôle OK |
+| jp | Japon | 65 | écrit, contrôle OK |
+| cn | Chine | 65 | écrit, contrôle OK |
 | it | Italie | 55 | écrit, contrôle OK |
 | mx | Mexique | 50 | écrit, contrôle OK |
-| in | Inde | 55 | écrit, contrôle OK |
+| in | Inde | 65 | écrit, contrôle OK |
 | th | Thaïlande | 40 | écrit, contrôle OK |
 | kr | Corée du Sud | 35 | écrit, contrôle OK |
 | vn | Vietnam | 35 | écrit, contrôle OK |
