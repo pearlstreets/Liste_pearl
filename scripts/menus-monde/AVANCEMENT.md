@@ -17,9 +17,9 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | it | Italie | 55 | écrit, contrôle OK |
 | mx | Mexique | 50 | écrit, contrôle OK |
 | in | Inde | 55 | écrit, contrôle OK |
-| th | Thaïlande | 25 | écrit, contrôle strict OK |
+| th | Thaïlande | 40 | écrit, contrôle OK |
 | kr | Corée du Sud | 20 | écrit, contrôle strict OK |
-| vn | Vietnam | 20 | écrit, contrôle strict OK |
+| vn | Vietnam | 35 | écrit, contrôle OK |
 | ci | Côte d'Ivoire | 20 | écrit, contrôle strict OK |
 
 | cm | cm | 20 | écrit, contrôle OK |
