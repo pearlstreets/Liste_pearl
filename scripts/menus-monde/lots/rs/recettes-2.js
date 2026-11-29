@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'tufahija-pommes-pochees-farcies-noix-chantilly',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 890, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'pomme 1000 g, sucre 350 g, citron 1 u, noix 120 g, chantilly 1 u',
     timers: { 1: [900, 'feu'], 2: [900, 'feu'] },

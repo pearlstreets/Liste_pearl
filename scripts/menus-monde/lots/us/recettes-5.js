@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'banana-bread-cake-banane-cannelle',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 420, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 670, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'banane 400 g, farine 250 g, sucre 120 g, beurre 100 g, oeuf 2 u, levure 2 cc, cannelle 1 cc, sel 0.25 cc',
     timers: { 3: [3300, 'four'] },

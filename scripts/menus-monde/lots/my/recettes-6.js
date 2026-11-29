@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'seri-muka-riz-gluant-flan-pandan-coco',
-    course: 'dessert', timeMin: 200, difficulty: 3, kcal: 480, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 200, difficulty: 3, kcal: 670, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch'],
     ing: 'riz-gluant 300 g, lait-coco 400 ml, sel 1 cc, oeuf 3 u, sucre 120 g, extrait-pandan 1 cc, maizena 3 cs',
     timers: { 0: [7200, 'repos'], 1: [1500, 'feu'], 2: [180, 'feu'], 3: [1500, 'feu'] },

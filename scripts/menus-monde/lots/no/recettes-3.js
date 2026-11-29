@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'raspeballer-boulettes-pommes-de-terre-petit-sale-navets',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 780, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 1070, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'petit-sale 800 g, pomme-de-terre 1200 g, farine 200 g, sel 1.5 cc, navet 500 g, beurre 40 g, poivre 0.5 cc',
     timers: { 0: [2700, 'feu'], 3: [2700, 'feu'], 4: [1200, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'lefse-galettes-pommes-de-terre-beurre-sucre-cannelle',
-    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 480, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 630, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'enfants'],
     ing: 'pomme-de-terre 800 g, beurre 100 g, creme 50 ml, sel 0.5 cc, sucre 60 g, farine 200 g, cannelle 2 cc',
     timers: { 0: [1200, 'feu'], 2: [120, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'kvaefjordkake-gateau-meringue-amandes-creme-vanille',
-    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 620, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 1380, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'beurre 150 g, sucre 380 g, oeuf 7 u, farine 150 g, levure 1 cc, lait 375 ml, amande-effilee 80 g, vanille 2 cc, maizena 3 cs, creme 300 ml',
     timers: { 2: [1800, 'four'], 3: [180, 'feu'], 4: [7200, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lemon-drizzle-cake-sirop-citron',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 480, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 840, protein: 10, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'beurre 175 g, sucre 275 g, oeuf 3 u, farine 175 g, levure 2 cc, citron 2 u, lait 30 ml',
     timers: { 1: [2700, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'apple-blackberry-crumble-avoine',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 470, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 620, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'four'],
     ing: 'pomme 800 g, mure 250 g, sucre 40 g, cannelle 0.5 cc, farine 150 g, beurre 100 g, sucre-roux 80 g, flocons-avoine 50 g',
     timers: { 2: [2100, 'four'] },
@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'shortbread-ecossais-beurre',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 420, protein: 4, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 830, protein: 7, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'beurre 225 g, sucre 110 g, farine 280 g, maizena 4 cs, sel 0.25 cc',
     timers: { 2: [1800, 'repos'], 3: [2100, 'four'] },
@@ -240,7 +240,7 @@ module.exports = [
   },
   {
     id: 'banoffee-pie-banane-caramel-lacte',
-    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 690, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 1190, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson'],
     ing: 'speculoos 250 g, beurre 100 g, dulce-de-leche 400 g, banane 400 g, creme 300 ml, sucre 20 g, chocolat-noir 20 g',
     timers: { 0: [1800, 'repos'], 2: [3600, 'repos'] },
@@ -314,7 +314,7 @@ module.exports = [
   },
   {
     id: 'eccles-cakes-raisins-feuilletes',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 560, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 780, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'raisins-secs 200 g, sucre-roux 60 g, beurre 40 g, cannelle 0.5 cc, muscade 0.25 cc, citron 1 u, pate-feuilletee 2 u, oeuf 1 u, sucre 20 g',
     timers: { 3: [1200, 'four'] },

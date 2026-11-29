@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cookies-avoine-raisins-secs',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 470, protein: 8, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 600, protein: 10, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'enfants', 'rapide'],
     ing: 'beurre 100 g, sucre-roux 100 g, oeuf 1 u, farine 100 g, levure 1 cc, cannelle 1 cc, flocons-avoine 150 g, raisins-secs 80 g',
     timers: { 3: [720, 'four'] },

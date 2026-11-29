@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'soup-curry-sapporo-poulet-legumes-grilles',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 560, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 970, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'oignon 200 g, ail 3 u, gingembre 15 g, huile-tournesol 4 cs, curry 2 cs, cumin 1 cc, curcuma 1 cc, cuisse-poulet 800 g, tomate-concassee 400 g, bouillon 2 u, sauce-soja 1 cs, sel 1 cc, pomme-de-terre 400 g, carotte 200 g, oeuf 4 u, aubergine 250 g, poivron 200 g, riz 300 g',
     timers: { 0: [540, 'feu'], 1: [2400, 'feu'], 3: [480, 'feu'] },
@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'kushikatsu-osaka-brochettes-panees-sauce',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 640, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 920, protein: 41, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'porc-filet 300 g, oignon 150 g, champignon 150 g, courgette 200 g, crevette 200 g, farine 100 g, oeuf 2 u, lait 100 ml, chapelure 150 g, huile-tournesol 800 ml, ketchup 4 cs, sauce-soja 3 cs, miel 20 g, chou 300 g',
+    ing: 'porc-filet 300 g, oignon 150 g, champignon 150 g, courgette 200 g, crevette 200 g, farine 100 g, oeuf 2 u, lait 100 ml, chapelure 150 g, huile-tournesol 12 cs, ketchup 4 cs, sauce-soja 3 cs, miel 20 g, chou 300 g',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ["Kushikatsu d'Osaka, brochettes panées frites et leur sauce",
@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'daigaku-imo-patates-douces-caramel-sesame',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 300, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 380, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'automne'],
-    ing: 'patate-douce 600 g, huile-tournesol 500 ml, sucre 60 g, mirin 1 cs, sauce-soja 1 cc, sesame 1 cs',
+    ing: 'patate-douce 600 g, huile-tournesol 5 cs, sucre 60 g, mirin 1 cs, sauce-soja 1 cc, sesame 1 cs',
     timers: { 0: [600, 'repos'], 1: [540, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Daigaku imo, patates douces caramélisées au sésame',

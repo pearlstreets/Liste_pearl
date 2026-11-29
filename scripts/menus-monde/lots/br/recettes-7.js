@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cocada-branca-bouchees-noix-coco',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 380, protein: 4, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 680, protein: 9, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['enfants'],
     ing: 'noix-coco-rapee 200 g, sucre 150 g, lait-concentre-sucre 200 g, lait 200 ml',
     timers: { 1: [900, 'feu'], 3: [3600, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bolo-de-fuba-gateau-polenta-bresilien',
-    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 430, protein: 8, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 880, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'polenta 240 g, farine 120 g, sucre 200 g, oeuf 3 u, lait 240 ml, huile-tournesol 120 ml, levure 1 cs',
     timers: { 3: [2400, 'four'] },
@@ -164,9 +164,9 @@ module.exports = [
   },
   {
     id: 'bolinhos-de-chuva-beignets-cannelle',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 450, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 610, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique', 'rapide'],
-    ing: 'farine 250 g, sucre 180 g, oeuf 2 u, lait 200 ml, levure 1 cs, sel 0.25 cc, cannelle 2 cc, huile-tournesol 1000 ml',
+    ing: 'farine 250 g, sucre 180 g, oeuf 2 u, lait 200 ml, levure 1 cs, sel 0.25 cc, cannelle 2 cc, huile-tournesol 4 cs',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ["Bolinhos de chuva, beignets brésiliens au sucre et à la cannelle",
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'curau-de-milho-creme-mais-cannelle',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 260, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 340, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'mais 600 g, lait 500 ml, sucre 120 g, sel 0.25 cc, cannelle 1 cc',
     timers: { 1: [900, 'feu'], 2: [7200, 'repos'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'beijinhos-de-coco-bonbons-lait-concentre',
-    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 340, protein: 6, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 520, protein: 9, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['enfants'],
     ing: 'lait-concentre-sucre 397 g, noix-coco-rapee 100 g, beurre 15 g',
     timers: { 0: [600, 'feu'], 1: [7200, 'repos'] },

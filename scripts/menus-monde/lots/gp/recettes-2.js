@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'feroce-avocat-morue-farine-manioc',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 380, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 650, protein: 33, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'avocat 3 u, morue-salee 250 g, farine-manioc 120 g, citron-vert 1 u, ail 1 u, piment-frais 1 u, huile-tournesol 3 cs',
     timers: { 0: [43200, 'repos'], 1: [300, 'feu'] },
@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'bokit-guadeloupeen-poulet-colombo-crudites',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1020, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 500 g, levure 2 cc, sel 1 cc, huile-tournesol 600 ml, poulet-filet 400 g, poudre-colombo 1 cs, citron-vert 1 u, salade 1 u, tomate 200 g, mayonnaise 4 cs',
+    ing: 'farine 500 g, levure 2 cc, sel 1 cc, huile-tournesol 10 cs, poulet-filet 400 g, poudre-colombo 1 cs, citron-vert 1 u, salade 1 u, tomate 200 g, mayonnaise 4 cs',
     timers: { 0: [1800, 'repos'], 2: [480, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ['Bokit guadeloupéen au poulet colombo et crudités',

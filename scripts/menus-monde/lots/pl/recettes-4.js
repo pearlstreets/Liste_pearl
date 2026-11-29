@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rosol-bouillon-polonais-poulet-nouilles',
-    course: 'plat', timeMin: 150, difficulty: 1, kcal: 420, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 1, kcal: 600, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, oignon 150 g, carotte 300 g, panais 150 g, celeri-rave 150 g, poireau 150 g, laurier 2 u, poivre 1 cc, sel 2 cc, pates 200 g, persil 20 g',
     timers: { 0: [1200, 'feu'], 1: [180, 'feu'], 2: [7200, 'feu'], 4: [240, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'kluski-slaskie-goulasch-porc',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 620, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 820, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'porc-echine 600 g, huile-tournesol 2 cs, oignon 200 g, paprika 2 cc, bouillon 1 u, laurier 2 u, farine 20 g, pomme-de-terre 1000 g, maizena 200 g, oeuf 1 u, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [4500, 'feu'], 1: [1200, 'feu'], 3: [180, 'feu'], 4: [180, 'feu'] },

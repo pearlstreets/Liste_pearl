@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'lu-rou-fan-porc-braise-riz-echalotes',
-    course: 'plat', timeMin: 120, difficulty: 1, kcal: 760, protein: 30, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 1, kcal: 970, protein: 45, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['batch', 'economique'],
     ing: 'poitrine-porc 700 g, echalote 150 g, huile-tournesol 3 cs, ail 4 u, sauce-soja 6 cs, vin-shaoxing 3 cs, sucre-roux 2 cs, cinq-epices 1 cc, poivre 0.5 cc, oeuf 4 u, riz 300 g',
     timers: { 1: [360, 'feu'], 2: [480, 'feu'], 3: [4500, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'san-bei-ji-poulet-trois-tasses-basilic',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 890, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'huile-sesame 4 cs, gingembre 50 g, ail 12 u, cuisse-poulet 900 g, sauce-soja 4 cs, vin-shaoxing 4 cs, sucre-roux 1 cs, piment-frais 2 u, basilic 30 g, riz 300 g',
     timers: { 0: [360, 'feu'], 1: [360, 'feu'], 2: [1200, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'gua-bao-porc-braise-cacahuetes-coriandre',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 680, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 1020, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: [],
     ing: 'farine 400 g, levure-boulangere 2 cc, sucre 40 g, lait 220 ml, huile-tournesol 2 cs, poitrine-porc 600 g, sauce-soja 5 cs, vin-shaoxing 3 cs, sucre-roux 2 cs, cinq-epices 1 cc, gingembre 20 g, cacahuete 60 g, coriandre 20 g',
     timers: { 0: [3600, 'repos'], 1: [4500, 'feu'], 2: [1200, 'repos'], 3: [720, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'calulu-angolais-poissons-gombos-aubergines-funge',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 610, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 810, protein: 69, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'morue-salee 300 g, cabillaud 600 g, gombo 300 g, aubergine 300 g, epinard 300 g, tomate 400 g, oignon 200 g, ail 3 u, piment-frais 1 u, huile-palme 5 cs, sel 0.5 cc, fecule-tapioca 300 g',
     timers: { 2: [1800, 'feu'], 3: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'frango-zambeziana-poulet-coco-citron-vert-piment',
-    course: 'plat', timeMin: 170, difficulty: 2, kcal: 740, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 170, difficulty: 2, kcal: 980, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1200 g, lait-coco 400 ml, citron-vert 3 u, ail 4 u, piment-frais 2 u, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [7200, 'repos'], 1: [2100, 'four'], 2: [600, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'matapa-adaptee-epinards-cacahuetes-coco-crevettes',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 680, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 910, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'epinard 600 g, chou-kale 300 g, cacahuete 200 g, lait-coco 400 ml, crevette 300 g, oignon 150 g, ail 2 u, sel 1 cc, riz 300 g',
     timers: { 1: [900, 'feu'], 2: [1500, 'feu'], 3: [300, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'caril-camarao-mozambicain-crevettes-coco-tomate',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 590, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 750, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'crevette 600 g, lait-coco 400 ml, tomate 300 g, oignon 200 g, ail 3 u, gingembre 15 g, curry 2 cc, piment-frais 1 u, citron 1 u, huile-tournesol 3 cs, sel 1 cc, riz 300 g',
     timers: { 0: [480, 'feu'], 1: [1200, 'feu'], 2: [240, 'feu'] },

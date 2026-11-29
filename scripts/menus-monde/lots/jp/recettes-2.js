@@ -4,7 +4,7 @@ module.exports = [
     id: 'tempura-crevettes-legumes',
     course: 'plat', timeMin: 45, difficulty: 2, kcal: 520, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'crevette 400 g, patate-douce 300 g, aubergine 250 g, farine 150 g, maizena 2 cs, oeuf 1 u, huile-tournesol 750 ml, dashi 1 cc, sauce-soja 3 cs, mirin 3 cs, gingembre 20 g, sel 0.5 cc',
+    ing: 'crevette 400 g, patate-douce 300 g, aubergine 250 g, farine 150 g, maizena 2 cs, oeuf 1 u, huile-tournesol 8 cs, dashi 1 cc, sauce-soja 3 cs, mirin 3 cs, gingembre 20 g, sel 0.5 cc',
     timers: { 0: [180, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Tempura de crevettes et légumes, sauce soja au dashi',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'gyoza-porc-chou',
-    course: 'plat', timeMin: 90, difficulty: 3, kcal: 480, protein: 26, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 3, kcal: 600, protein: 26, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
     ing: 'farine 250 g, sel 1 cc, porc-echine 400 g, chou-chinois 250 g, oignon-nouveau 50 g, ail 2 u, gingembre 15 g, sauce-soja 4 cs, huile-sesame 2 cs, maizena 2 cs, huile-tournesol 2 cs, vinaigre 2 cs',
     timers: { 0: [1800, 'repos'], 3: [540, 'feu'] },
@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'karaage-poulet-gingembre',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 760, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'cuisse-poulet 800 g, sauce-soja 3 cs, mirin 1 cs, gingembre 20 g, ail 2 u, maizena 6 cs, farine 50 g, huile-tournesol 750 ml, citron 1 u',
+    ing: 'cuisse-poulet 800 g, sauce-soja 3 cs, mirin 1 cs, gingembre 20 g, ail 2 u, maizena 6 cs, farine 50 g, huile-tournesol 7 cs, citron 1 u',
     timers: { 1: [1800, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Poulet karaage mariné au soja et au gingembre',
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'yakitori-poulet-oignon-nouveau',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 540, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 580, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'cuisse-poulet 700 g, oignon-nouveau 150 g, sauce-soja 6 cs, mirin 6 cs, sucre 30 g, huile-tournesol 1 cs, riz 300 g',
     timers: { 1: [480, 'feu'], 3: [720, 'four'] },

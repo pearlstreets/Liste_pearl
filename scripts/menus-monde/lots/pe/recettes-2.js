@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'arroz-con-pollo-peruvien-coriandre-biere',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 820, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1010, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1200 g, sel 2 cc, poivre 0.5 cc, cumin 0.5 cc, huile-tournesol 3 cs, coriandre 60 g, epinard 50 g, oignon 150 g, ail 3 u, pate-aji-amarillo 2 cs, biere 250 ml, bouillon 1 u, riz 400 g, carotte 150 g, poivron 150 g, petits-pois 150 g, mais 140 g',
     timers: { 2: [1500, 'feu'], 3: [1200, 'feu'] },

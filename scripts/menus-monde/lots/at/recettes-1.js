@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'wiener-schnitzel-veau-pommes-persil',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 680, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 930, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'pomme-de-terre 800 g, escalope-veau 480 g, sel 1 cc, poivre 0.5 cc, farine 50 g, oeuf 2 u, chapelure 120 g, huile-tournesol 200 ml, beurre 30 g, persil 10 g, citron 1 u',
+    ing: 'pomme-de-terre 800 g, escalope-veau 480 g, sel 1 cc, poivre 0.5 cc, farine 50 g, oeuf 2 u, chapelure 120 g, huile-tournesol 11 cs, beurre 30 g, persil 10 g, citron 1 u',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Wiener Schnitzel, escalopes de veau panées et pommes de terre persillées',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'tafelspitz-boeuf-bouilli-sauce-ciboulette',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 640, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 920, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, laurier 2 u, poivre 1 cc, sel 2 cc, carotte 200 g, celeri-rave 200 g, poireau 150 g, oignon 150 g, oeuf 2 u, pomme-de-terre 800 g, pain-mie 2 u, lait 100 ml, vinaigre 1 cs, huile-tournesol 6 cs, ciboulette 30 g, beurre 20 g',
     timers: { 0: [7200, 'feu'], 1: [2700, 'feu'], 2: [1200, 'feu'] },
@@ -189,7 +189,7 @@ module.exports = [
   },
   {
     id: 'gulasch-viennois-boeuf-oignons',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 560, protein: 50, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 810, protein: 63, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'oignon 800 g, huile-tournesol 4 cs, paprika 3 cs, concentre-tomate 30 g, vinaigre 1 cs, boeuf-paleron 1000 g, carvi 1 cc, origan 1 cc, ail 2 u, sel 1 cc, poivre 0.5 cc, bouillon 1 u, baguette 1 u',
     timers: { 0: [1500, 'feu'], 2: [9000, 'feu'], 3: [900, 'feu'] },

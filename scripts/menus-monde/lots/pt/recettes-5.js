@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bacalhau-a-gomes-de-sa-oignons-oeufs-olives',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 620, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 970, protein: 89, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'morue-salee 600 g, lait 500 ml, pomme-de-terre 800 g, oeuf 4 u, oignon 400 g, ail 3 u, huile-olive 8 cs, poivre 0.5 cc, olives 80 g, persil 20 g',
     timers: { 0: [3600, 'repos'], 1: [1500, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'], 4: [1200, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'ameijoas-a-bulhao-pato-palourdes-ail-coriandre',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 280, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 380, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'palourde 1200 g, sel 2 cs, huile-olive 6 cs, ail 6 u, vin-blanc 50 ml, coriandre 30 g, citron 1 u, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [7200, 'repos'], 1: [60, 'feu'], 2: [300, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'rojoes-a-minhota-porc-marine-vin-blanc-pommes-de-terre',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 960, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'hiver'],
     ing: 'porc-echine 1000 g, vin-blanc 250 ml, ail 5 u, paprika 2 cc, cumin 0.5 cc, laurier 2 u, sel 1.5 cc, poivre 0.5 cc, huile-olive 3 cs, pomme-de-terre 800 g, huile-tournesol 4 cs, citron 1 u',
     timers: { 0: [14400, 'repos'], 1: [600, 'feu'], 2: [1800, 'feu'], 3: [900, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'arroz-de-marisco-riz-fruits-de-mer-coriandre',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 520, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 600, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'palourde 500 g, vin-blanc 100 ml, huile-olive 4 cs, oignon 150 g, ail 3 u, poivron 150 g, tomate 300 g, riz 300 g, bouillon 1 u, piment 0.5 cc, calamar 200 g, crevette 300 g, coriandre 30 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [240, 'feu'], 1: [780, 'feu'], 2: [900, 'feu'], 3: [240, 'feu'] },

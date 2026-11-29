@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'matbucha-poivrons-grilles-tomates-mijotees-ail',
-    course: 'entree', timeMin: 80, difficulty: 1, kcal: 150, protein: 3, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 1, kcal: 250, protein: 4, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['ete', 'batch', 'four'],
     ing: 'poivron 600 g, tomate 1000 g, ail 6 u, piment-frais 1 u, paprika 2 cc, sucre 5 g, huile-olive 4 cs, sel 1 cc',
     oven: 250,
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'hamin-boeuf-pommes-de-terre-pois-chiches-oeufs-bruns',
-    course: 'plat', timeMin: 400, difficulty: 2, kcal: 610, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 400, difficulty: 2, kcal: 770, protein: 61, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'four', 'batch'],
     ing: 'boeuf-paleron 800 g, pomme-de-terre 800 g, pois-chiches 265 g, oeuf 4 u, oignon 300 g, ail 4 u, paprika 2 cc, curcuma 1 cc, cumin 1 cc, huile-olive 3 cs, sel 2 cc, poivre 1 cc',
     oven: 120,
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'schnitzel-israelien-poulet-pane-sesame-citron',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 520, protein: 40, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 720, protein: 40, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'rapide'],
     ing: 'poulet-filet 600 g, oeuf 2 u, chapelure 120 g, sesame 3 cs, farine 60 g, paprika 1 cc, huile-tournesol 8 cs, citron 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 3: [360, 'feu'] },
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'babka-chocolat-brioche-torsadee-israelienne',
-    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 480, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 1230, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, lait 150 ml, oeuf 3 u, sucre 100 g, beurre 200 g, levure-boulangere 10 g, sel 1 cc, chocolat-noir 150 g, cacao 30 g',
     oven: 180,
@@ -366,7 +366,7 @@ module.exports = [
   },
   {
     id: 'challah-pain-tresse-shabbat-miel-sesame',
-    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 390, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 750, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, levure-boulangere 10 g, oeuf 3 u, miel 60 g, huile-tournesol 5 cs, sel 2 cc, sesame 1 cs',
     oven: 190,

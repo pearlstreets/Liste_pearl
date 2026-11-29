@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tajine-tunisien-poulet-oeufs-fromage-four',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 420, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 560, protein: 56, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'poulet-filet 500 g, oeuf 8 u, fromage-rape 150 g, oignon 100 g, persil 30 g, huile-olive 3 cs, curcuma 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 2: [2100, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'chorba-tunisienne-agneau-langues-oiseau',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 400, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 530, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'agneau 400 g, pates 150 g, oignon 100 g, concentre-tomate 70 g, pois-chiches 265 g, persil 30 g, menthe 30 g, citron 1 u, huile-olive 3 cs, harissa 1 cs, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2700, 'feu'], 2: [720, 'feu'] },
@@ -225,9 +225,9 @@ module.exports = [
   },
   {
     id: 'fricasses-tunisiens-thon-oeuf-olives',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 640, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 1010, protein: 39, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 10 g, oeuf 3 u, thon-conserve 280 g, pomme-de-terre 300 g, olives 100 g, harissa 2 cs, huile-tournesol 15 cs, sel 1 cc',
+    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 10 g, oeuf 3 u, thon-conserve 280 g, pomme-de-terre 300 g, olives 100 g, harissa 2 cs, huile-tournesol 9 cs, sel 1 cc',
     timers: { 0: [3600, 'repos'], 1: [1800, 'repos'], 3: [900, 'feu'] },
     t: {
       fr: ['Fricassés tunisiens au thon, à l\'œuf et aux olives',

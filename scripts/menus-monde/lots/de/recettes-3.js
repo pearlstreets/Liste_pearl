@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'kartoffelpuffer-compote-pommes',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 470, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 670, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique', 'automne'],
     ing: 'pomme 600 g, sucre 30 g, cannelle 0.5 cc, pomme-de-terre 1000 g, oignon 100 g, oeuf 2 u, farine 40 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 8 cs',
     timers: { 0: [900, 'feu'], 3: [480, 'feu'] },

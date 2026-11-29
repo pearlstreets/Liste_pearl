@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'angel-food-cake-fraises',
-    course: 'dessert', timeMin: 160, difficulty: 2, kcal: 320, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 160, difficulty: 2, kcal: 610, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'leger'],
     ing: 'oeuf 10 u, sucre 250 g, farine 120 g, citron 1 u, sel 0.25 cc, vanille 1 cc, fraise 400 g',
     timers: { 2: [2400, 'four'], 3: [5400, 'repos'] },
@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'blondies-chocolat-blanc-noix',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 520, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 1110, protein: 14, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 170 g, sucre-roux 200 g, oeuf 2 u, vanille 1 cc, farine 220 g, levure 1 cc, sel 0.25 cc, chocolat-blanc 150 g, noix 80 g',
     timers: { 2: [1500, 'four'] },
@@ -315,7 +315,7 @@ module.exports = [
   },
   {
     id: 'lemon-bars-sable-creme-citron',
-    course: 'dessert', timeMin: 170, difficulty: 1, kcal: 430, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 170, difficulty: 1, kcal: 770, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'farine 230 g, sucre 260 g, sel 0.25 cc, beurre 120 g, oeuf 3 u, citron 3 u',
     timers: { 0: [1080, 'four'], 2: [1200, 'four'], 3: [7200, 'repos'] },

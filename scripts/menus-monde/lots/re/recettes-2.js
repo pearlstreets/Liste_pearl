@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rougail-tomate-reunionnais-gingembre-citron-vert',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 80, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 110, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson', 'rapide', 'leger', 'ete'],
     ing: 'tomate 500 g, oignon 100 g, gingembre 10 g, piment-frais 1 u, citron-vert 1 u, coriandre 10 g, huile-tournesol 2 cs, sel 0.5 cc',
     t: {
@@ -75,7 +75,7 @@ module.exports = [
   },
   {
     id: 'gateau-patate-douce-reunionnais-vanille',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 380, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 650, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'automne', 'enfants'],
     ing: 'patate-douce 800 g, sucre 150 g, beurre 80 g, oeuf 3 u, farine 100 g, lait 200 ml, vanille 1 cc, cannelle 0.5 cc, sel 0.5 cc',
     timers: { 0: [1500, 'feu'], 3: [3000, 'four'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'cabri-massale-adapte-agneau-reunionnais',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 970, protein: 63, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 1200 g, oignon 250 g, tomate 400 g, ail 5 u, gingembre 25 g, garam-masala 2 cs, curcuma 1 cc, cumin 1 cc, thym-frais 10 g, piment-frais 1 u, coriandre 20 g, huile-tournesol 4 cs, sel 1 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 1: [600, 'feu'], 3: [5400, 'feu'] },

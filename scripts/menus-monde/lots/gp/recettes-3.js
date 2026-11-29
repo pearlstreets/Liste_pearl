@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ouassous-adaptes-gambas-sauce-creole-citron-vert',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 610, protein: 46, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'gambas 800 g, citron-vert 2 u, ail 4 u, oignon-nouveau 60 g, tomate 300 g, piment-frais 1 u, thym-frais 10 g, persil 20 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [900, 'repos'], 2: [600, 'feu'] },
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'fricassee-chatrous-guadeloupeenne-poulpe-tomate',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 470, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 650, protein: 47, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'poulpe 1200 g, citron-vert 3 u, ail 4 u, oignon 150 g, oignon-nouveau 40 g, tomate 300 g, concentre-tomate 30 g, thym-frais 10 g, piment-frais 1 u, persil 20 g, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [2700, 'feu'], 3: [1800, 'feu'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'souskai-mangue-verte-citron-vert-piment',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 110, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 150, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['sans-cuisson', 'ete', 'leger'],
     ing: 'mangue 3 u, citron-vert 2 u, ail 2 u, piment-frais 1 u, sel 1 cc',
     timers: { 2: [1800, 'repos'] },

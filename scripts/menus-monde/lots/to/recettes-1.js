@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'feke-poulpe-tongien-lait-coco-oignon-riz',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 430, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 650, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'poulpe 1000 g, huile-tournesol 2 cs, oignon 150 g, ail 2 u, lait-coco 400 ml, piment-frais 1 u, sel 1 cc, citron-vert 1 u, riz 250 g',
     timers: { 0: [3000, 'feu'], 2: [600, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'topai-boulettes-tongiennes-sirop-caramel-coco',
-    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 480, protein: 5, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 650, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'farine 300 g, sel 0.5 cc, sucre 200 g, lait-coco 400 ml',
     timers: { 1: [600, 'feu'], 2: [600, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'otai-pasteque-coco-citron-vert-tongien',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 160, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 290, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'sans-cuisson', 'leger'],
     ing: 'pasteque 1500 g, lait-coco 200 ml, sucre 40 g, citron-vert 1 u, glacons 12 u',
     timers: { 2: [3600, 'repos'] },

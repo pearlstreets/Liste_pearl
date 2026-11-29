@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'desayuno-chapin-oeufs-frijoles-volteados-plantain',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 640, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 1040, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'haricots-noirs 400 g, oignon 80 g, huile-tournesol 4 cs, sel 1 cc, plantain 500 g, oeuf 4 u, tomate 200 g, creme-fraiche 100 ml, feta 80 g, tortilla-mais 8 u',
     timers: { 0: [600, 'feu'], 1: [480, 'feu'], 2: [240, 'feu'] },

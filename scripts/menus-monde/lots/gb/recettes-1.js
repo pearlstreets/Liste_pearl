@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'shepherds-pie-agneau-puree-gratinee',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 810, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four', 'batch'],
     ing: 'agneau 600 g, oignon 200 g, carotte 300 g, petits-pois 150 g, concentre-tomate 30 g, bouillon 1 u, thym 1 cc, farine 20 g, pomme-de-terre 1200 g, beurre 60 g, lait 150 ml, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [480, 'feu'], 2: [900, 'feu'], 3: [1500, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'cottage-pie-boeuf-puree-cheddar',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 680, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 910, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four', 'batch', 'enfants'],
     ing: 'boeuf-hache 600 g, oignon 200 g, carotte 200 g, celeri-branche 100 g, concentre-tomate 30 g, bouillon 1 u, farine 20 g, thym 1 cc, laurier 1 u, pomme-de-terre 1200 g, beurre 50 g, lait 150 ml, cheddar 100 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [960, 'feu'], 2: [1200, 'feu'], 3: [1500, 'four'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'toad-in-the-hole-saucisses-sauce-oignon',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 950, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four', 'enfants', 'hiver'],
     ing: 'saucisse 600 g, farine 160 g, oeuf 4 u, lait 250 ml, huile-tournesol 4 cs, oignon 300 g, beurre 20 g, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [600, 'four'], 2: [1800, 'four'], 3: [900, 'feu'] },

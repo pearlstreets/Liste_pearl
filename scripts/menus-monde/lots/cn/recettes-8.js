@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'di-san-xian-pommes-de-terre-aubergine-poivron',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 520, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 780, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
-    ing: 'pomme-de-terre 400 g, aubergine 500 g, poivron 200 g, maizena 3 cs, huile-tournesol 300 ml, ail 3 u, sauce-soja 3 cs, sucre 8 g, sel 0.5 cc, riz 300 g',
+    ing: 'pomme-de-terre 400 g, aubergine 500 g, poivron 200 g, maizena 3 cs, huile-tournesol 10 cs, ail 3 u, sauce-soja 3 cs, sucre 8 g, sel 0.5 cc, riz 300 g',
     timers: { 1: [600, 'feu'] },
     t: {
       fr: ['Di san xian, pommes de terre, aubergine et poivron sautés à la mode du Nord-Est',
@@ -285,7 +285,7 @@ module.exports = [
   },
   {
     id: 'jia-chang-dou-fu-tofu-saute-porc-poivron',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 470, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 650, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'tofu 400 g, huile-tournesol 4 cs, porc-filet 150 g, ail 2 u, gingembre 10 g, piment 1 cc, poivron 150 g, champignon 150 g, sauce-soja 3 cs, sucre 4 g, maizena 1 cs, oignon-nouveau 30 g, riz 300 g',
     timers: { 0: [360, 'feu'], 2: [180, 'feu'] },

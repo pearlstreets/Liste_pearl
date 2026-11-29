@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gateau-banane-antillais-rhum-vanille-cannelle',
-    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 690, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'banane 500 g, farine 220 g, sucre-roux 120 g, beurre 100 g, oeuf 2 u, levure 2 cc, rhum 30 ml, vanille 1 cc, cannelle 1 cc, citron-vert 1 u',
     timers: { 2: [2700, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'tourment-amour-saintes-confiture-coco-genoise',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 470, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 900, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'pate-brisee 1 u, noix-coco-rapee 150 g, sucre 220 g, citron-vert 1 u, cannelle 0.5 cc, vanille 1 cc, oeuf 3 u, farine 90 g, beurre 30 g, levure 1 cc',
     timers: { 0: [1200, 'feu'], 3: [2100, 'four'] },

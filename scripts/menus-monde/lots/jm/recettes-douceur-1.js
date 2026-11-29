@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gizzada-tartelettes-jamaicaines-coco-sucre-roux',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 430, protein: 5, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 720, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'pate-brisee 1 u, noix-coco-rapee 200 g, sucre-roux 120 g, beurre 20 g, muscade 0.5 cc, gingembre 10 g, vanille 1 cc',
     timers: { 0: [600, 'feu'], 2: [1500, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'toto-gateau-jamaicain-noix-coco-epices',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 450, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 920, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch', 'economique', 'enfants'],
     ing: 'farine 250 g, noix-coco-rapee 150 g, sucre-roux 150 g, beurre 80 g, oeuf 1 u, lait-coco 250 ml, levure 2 cc, muscade 0.5 cc, cannelle 1 cc, vanille 1 cc',
     timers: { 2: [2400, 'four'] },
@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'sweet-potato-pudding-jamaicain-lait-coco-muscade',
-    course: 'dessert', timeMin: 90, difficulty: 1, kcal: 440, protein: 5, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 1, kcal: 730, protein: 8, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'hiver', 'automne'],
     ing: 'patate-douce 700 g, lait-coco 400 ml, farine 120 g, sucre-roux 150 g, raisins-secs 60 g, beurre 40 g, muscade 1 cc, cannelle 1 cc, vanille 1 cc, sel 1 cc',
     timers: { 2: [4200, 'four'] },

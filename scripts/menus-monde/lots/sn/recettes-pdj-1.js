@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pain-omelette-senegalais-oignon-piment-moutarde',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 430, protein: 19, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 610, protein: 19, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'baguette 2 u, oeuf 6 u, oignon 200 g, piment-frais 1 u, moutarde 1 cs, huile-tournesol 3 cs, sel 0.5 cc, poivre 0.25 cc',
     timers: { 0: [300, 'feu'], 1: [240, 'feu'] },

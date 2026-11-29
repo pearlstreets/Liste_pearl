@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'salade-israelienne-petits-des-concombre-tomate',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 140, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 180, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger'],
     ing: 'concombre 2 u, tomate 500 g, poivron 150 g, oignon-rouge 80 g, persil 20 g, citron 1 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     t: {
@@ -136,7 +136,7 @@ module.exports = [
   },
   {
     id: 'jachnun-adapte-four-oeufs-tomate-rapee',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 3, kcal: 640, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 3, kcal: 850, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'farine 500 g, beurre 150 g, sucre 30 g, sel 1 cc, oeuf 4 u, tomate 400 g',
     timers: { 0: [1800, 'repos'], 2: [5400, 'four'] },
@@ -211,7 +211,7 @@ module.exports = [
   },
   {
     id: 'malawach-adapte-galettes-feuilletees-zhug',
-    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 560, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 860, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
     ing: 'farine 500 g, beurre 150 g, sucre 15 g, sel 1 cc, tomate 300 g, coriandre 30 g, piment-frais 1 u, ail 2 u, cumin 0.5 cc, huile-olive 3 cs',
     timers: { 0: [3600, 'repos'], 2: [420, 'feu'] },

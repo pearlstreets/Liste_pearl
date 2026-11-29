@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'fricase-de-pollo-cubain-pommes-de-terre-olives',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 1050, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1200 g, orange 200 g, citron-vert 2 u, ail 4 u, cumin 1 cc, origan 1 cc, oignon 200 g, poivron 150 g, tomate-concassee 400 g, vin-blanc 100 ml, laurier 2 u, pomme-de-terre 500 g, olives 60 g, raisins-secs 40 g, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [480, 'feu'], 3: [2100, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'enchilado-de-camarones-cubain-crevettes-sauce-tomate',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 460, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 600, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'crevette 600 g, citron-vert 1 u, oignon 150 g, poivron 200 g, ail 4 u, tomate-concassee 400 g, concentre-tomate 20 g, vin-blanc 100 ml, cumin 0.5 cc, origan 0.5 cc, piment 0.5 cc, laurier 1 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [900, 'feu'], 3: [240, 'feu'] },

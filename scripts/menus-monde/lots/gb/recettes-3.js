@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'scones-creme-fraiche-confiture',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 560, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 930, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 450 g, levure 4 cc, sucre 50 g, sel 0.5 cc, beurre 100 g, lait 250 ml, oeuf 1 u, confiture 150 g, creme-fraiche 200 ml',
     timers: { 3: [720, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'sticky-toffee-pudding-dattes-sauce',
-    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 780, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 1090, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'datte 200 g, bicarbonate 1 cc, beurre 160 g, sucre-roux 300 g, oeuf 2 u, vanille 1 cc, farine 180 g, levure 1 cc, creme 200 ml',
     timers: { 0: [600, 'repos'], 2: [1800, 'four'], 3: [300, 'feu'] },

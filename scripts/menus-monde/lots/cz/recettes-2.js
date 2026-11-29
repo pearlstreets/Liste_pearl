@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kolace-brioches-tcheques-fromage-blanc-confiture',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 520, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 1140, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'lait 200 ml, levure-boulangere 20 g, sucre 160 g, farine 560 g, oeuf 2 u, beurre 120 g, sel 0.25 cc, fromage-blanc 250 g, raisins-secs 50 g, confiture 150 g',
     timers: { 0: [3600, 'repos'], 3: [1200, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'buchty-brioches-tcheques-fourrees-confiture',
-    course: 'dessert', timeMin: 160, difficulty: 2, kcal: 560, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 160, difficulty: 2, kcal: 950, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'lait 250 ml, levure-boulangere 20 g, sucre 80 g, farine 500 g, oeuf 2 u, beurre 100 g, sel 0.25 cc, confiture 250 g',
     timers: { 0: [3600, 'repos'], 3: [1800, 'four'] },

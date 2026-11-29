@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tarta-de-queso-basque-brulee',
-    course: 'dessert', timeMin: 300, difficulty: 1, kcal: 610, protein: 11, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 300, difficulty: 1, kcal: 1240, protein: 25, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four'],
     ing: 'cream-cheese 900 g, sucre 250 g, oeuf 5 u, creme 400 ml, farine 20 g',
     timers: { 2: [2700, 'four'], 3: [14400, 'repos'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'natillas-espagnoles-citron-cannelle',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 320, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 400, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'lait 1000 ml, citron 1 u, cannelle 1 cc, oeuf 6 u, sucre 120 g, maizena 2 cs',
     timers: { 2: [600, 'feu'], 3: [7200, 'repos'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'magdalenas-espagnoles-citron',
-    course: 'dessert', timeMin: 90, difficulty: 1, kcal: 450, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 1, kcal: 760, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'oeuf 3 u, sucre 170 g, huile-tournesol 150 ml, lait 50 ml, citron 1 u, farine 200 g, levure 2 cc',
     timers: { 1: [3600, 'repos'], 3: [1080, 'four'] },
@@ -226,9 +226,9 @@ module.exports = [
   },
   {
     id: 'rosquillas-fritas-citron-cannelle',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 750, protein: 13, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'oeuf 2 u, sucre 170 g, lait 60 ml, huile-tournesol 810 ml, citron 1 u, farine 400 g, levure 2 cc, cannelle 1 cc',
+    ing: 'oeuf 2 u, sucre 170 g, lait 60 ml, huile-tournesol 5 cs, citron 1 u, farine 400 g, levure 2 cc, cannelle 1 cc',
     timers: { 3: [240, 'feu'] },
     t: {
       fr: ['Rosquillas de la abuela, beignets espagnols en anneaux au citron',
@@ -313,9 +313,9 @@ module.exports = [
   },
   {
     id: 'bunuelos-de-viento-sucre',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 430, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 570, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['automne'],
-    ing: 'lait 250 ml, beurre 60 g, sel 0.25 cc, sucre 70 g, citron 1 u, farine 150 g, oeuf 4 u, huile-tournesol 750 ml',
+    ing: 'lait 250 ml, beurre 60 g, sel 0.25 cc, sucre 70 g, citron 1 u, farine 150 g, oeuf 4 u, huile-tournesol 4 cs',
     timers: { 3: [300, 'feu'] },
     t: {
       fr: ['Buñuelos de viento, beignets soufflés espagnols de la Toussaint',

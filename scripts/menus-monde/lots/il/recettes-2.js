@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'bourekas-triangles-feuilletes-feta-sesame',
-    course: 'entree', timeMin: 45, difficulty: 2, kcal: 560, protein: 17, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 2, kcal: 720, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'pate-feuilletee 2 u, feta 200 g, ricotta 150 g, oeuf 2 u, sesame 2 cs, poivre 0.5 cc',
     timers: { 3: [1320, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gazpacho-andalou-tomates-concombre',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 210, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 330, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'sans-cuisson', 'leger', 'rapide'],
     ing: 'tomate 1000 g, concombre 1 u, poivron 150 g, oignon 50 g, ail 1 u, pain-campagne 2 u, huile-olive 6 cs, vinaigre 2 cs, sel 1 cc',
     timers: { 2: [7200, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'salmorejo-cordouan-jambon-oeuf',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 320, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 500, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'sans-cuisson'],
     ing: 'tomate 1000 g, pain-campagne 4 u, ail 1 u, huile-olive 8 cs, sel 1 cc, oeuf 2 u, jambon-cru 60 g',
     timers: { 0: [600, 'feu'], 2: [7200, 'repos'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'paella-valenciana-poulet-lapin',
-    course: 'plat', timeMin: 75, difficulty: 3, kcal: 680, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 3, kcal: 870, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'cuisse-poulet 600 g, lapin 400 g, haricot-vert 250 g, haricots-blancs 240 g, tomate 200 g, riz 320 g, ail 2 u, paprika 1 cc, safran 0.3 g, romarin 5 g, huile-olive 5 cs, sel 2 cc',
     timers: { 0: [900, 'feu'], 2: [1080, 'feu'], 3: [300, 'repos'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'paella-fruits-de-mer-gambas-calamar',
-    course: 'plat', timeMin: 60, difficulty: 3, kcal: 590, protein: 38, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 3, kcal: 670, protein: 38, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'gambas 400 g, calamar 300 g, palourde 500 g, riz 320 g, tomate 200 g, poivron 150 g, ail 3 u, paprika 1 cc, safran 0.3 g, bouillon 1 u, huile-olive 5 cs, sel 1 cc, citron 1 u',
     timers: { 0: [300, 'feu'], 2: [1080, 'feu'], 3: [300, 'repos'] },

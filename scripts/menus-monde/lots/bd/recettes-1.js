@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'shorshe-maquereau-pate-senevee-bengali',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 470, protein: 31, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 700, protein: 31, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'graines-moutarde 3 cs, piment-frais 4 u, sel 1.5 cc, maquereau 600 g, curcuma 1 cc, huile-tournesol 4 cs, riz 300 g',
     timers: { 0: [900, 'repos'], 3: [480, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'kabuli-palaw-agneau-riz-carottes-raisins',
-    course: 'plat', timeMin: 130, difficulty: 3, kcal: 730, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 3, kcal: 1110, protein: 49, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four'],
     ing: 'riz-basmati 400 g, oignon 200 g, huile-tournesol 6 cs, agneau 800 g, cumin 2 cc, sel 2 cc, poivre 0.5 cc, carotte 300 g, sucre 20 g, raisins-secs 80 g, cardamome 1 cc, cannelle 0.5 cc, amande-effilee 40 g',
     timers: { 0: [1800, 'repos'], 1: [3600, 'feu'], 3: [600, 'feu'], 4: [1500, 'four'] },
@@ -326,7 +326,7 @@ module.exports = [
   },
   {
     id: 'bolani-galettes-farcies-pommes-de-terre-oignon-vert',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 500, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 690, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique'],
     ing: 'farine 350 g, sel 1.5 cc, huile-tournesol 6 cs, pomme-de-terre 700 g, oignon-nouveau 100 g, coriandre 20 g, piment-frais 1 u, poivre 0.5 cc, yaourt 2 u, ail 1 u, menthe 10 g',
     timers: { 0: [1800, 'repos'], 1: [1200, 'feu'] },

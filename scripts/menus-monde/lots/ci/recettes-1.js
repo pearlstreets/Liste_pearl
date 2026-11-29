@@ -90,9 +90,9 @@ module.exports = [
   },
   {
     id: 'alloco-plantain-sauce-pimentee',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 450, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 800, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
-    ing: 'plantain 1200 g, huile-tournesol 500 ml, oignon 150 g, tomate 300 g, piment-frais 2 u, ail 1 u, sel 1 cc',
+    ing: 'plantain 1200 g, huile-tournesol 11 cs, oignon 150 g, tomate 300 g, piment-frais 2 u, ail 1 u, sel 1 cc',
     timers: { 1: [360, 'feu'], 2: [600, 'feu'] },
     t: {
       fr: ['Alloco, bananes plantains frites et sauce pimentée',
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'kedjenou-poulet-aubergine-tomate',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 600, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 1200 g, aubergine 300 g, tomate 400 g, oignon 300 g, ail 3 u, gingembre 20 g, piment-frais 1 u, laurier 2 u, thym 1 cc, huile-tournesol 1 cs, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 2: [3600, 'feu'] },

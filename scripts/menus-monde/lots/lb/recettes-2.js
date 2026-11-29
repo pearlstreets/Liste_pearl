@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'loubieh-bi-zeit-haricots-verts-tomate',
-    course: 'entree', timeMin: 60, difficulty: 1, kcal: 210, protein: 5, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 1, kcal: 320, protein: 5, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['ete', 'economique', 'leger'],
     ing: 'haricot-vert 800 g, tomate 500 g, oignon 200 g, ail 5 u, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [2700, 'feu'] },
@@ -239,7 +239,7 @@ module.exports = [
   },
   {
     id: 'samke-harra-poisson-tahini-coriandre-piment',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 470, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 620, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'printemps'],
     ing: 'cabillaud 800 g, tahini 150 g, citron 2 u, ail 4 u, coriandre 40 g, piment 1 cc, oignon 200 g, pignons-de-pin 30 g, cumin 1 cc, huile-olive 4 cs, sel 1 cc',
     timers: { 3: [1200, 'four'] },
@@ -314,7 +314,7 @@ module.exports = [
   },
   {
     id: 'shorbet-adas-soupe-lentilles-corail-citron',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 300, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 410, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'lentilles-corail 250 g, oignon 200 g, carotte 150 g, pomme-de-terre 200 g, ail 2 u, cumin 2 cc, citron 2 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'] },

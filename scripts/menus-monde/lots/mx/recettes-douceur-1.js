@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pan-de-muerto-brioche-fleur-oranger-orange',
-    course: 'dessert', timeMin: 180, difficulty: 3, kcal: 480, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 180, difficulty: 3, kcal: 940, protein: 21, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne'],
     ing: 'farine 500 g, levure-boulangere 10 g, sucre 150 g, oeuf 4 u, beurre 120 g, lait 100 ml, orange 200 g, eau-fleur-oranger 2 cs, sel 1 cc',
     timers: { 1: [5400, 'repos'], 2: [2700, 'repos'], 3: [2100, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'flan-napolitano-fromage-frais-lait-concentre-caramel',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 460, protein: 12, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 690, protein: 22, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four'],
     ing: 'lait-concentre-sucre 397 g, lait 350 ml, cream-cheese 150 g, oeuf 5 u, vanille 1 cc, sucre 120 g',
     timers: { 2: [3600, 'four'], 3: [14400, 'repos'] },

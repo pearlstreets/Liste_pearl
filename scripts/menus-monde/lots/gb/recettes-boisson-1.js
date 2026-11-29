@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lemon-barley-water-orge-citron-maison',
-    course: 'boisson', timeMin: 35, difficulty: 1, kcal: 110, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 35, difficulty: 1, kcal: 190, protein: 2, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'batch'],
     ing: 'orge-perle 80 g, citron 3 u, sucre 100 g, glacons 8 u',
     timers: { 1: [1200, 'feu'] },

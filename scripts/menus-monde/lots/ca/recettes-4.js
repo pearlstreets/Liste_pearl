@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'fricot-poulet-acadien-boulettes-pate',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 620, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 810, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'cuisse-poulet 1200 g, beurre 30 g, oignon 150 g, thym 1 cc, sel 1.5 cc, poivre 0.5 cc, pomme-de-terre 800 g, carotte 200 g, farine 150 g, levure 2 cc, lait 100 ml',
     timers: { 0: [600, 'feu'], 1: [2400, 'feu'], 2: [900, 'feu'], 4: [900, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'pate-au-saumon-quebecois-pommes-de-terre',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 920, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'pomme-de-terre 700 g, beurre 30 g, lait 100 ml, saumon 500 g, oignon 100 g, persil 20 g, sel 1 cc, poivre 0.5 cc, pate-brisee 2 u, oeuf 1 u',
     timers: { 0: [1200, 'feu'], 1: [600, 'feu'], 3: [2400, 'four'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'sucre-a-la-creme-quebecois-cassonade',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 420, protein: 2, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 630, protein: 2, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'beurre 30 g, sucre-roux 400 g, creme 250 ml, vanille 1 cc',
     timers: { 1: [720, 'feu'], 2: [600, 'repos'], 3: [7200, 'repos'] },

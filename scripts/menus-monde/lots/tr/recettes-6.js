@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'zeytinyagli-taze-fasulye-haricots-verts-huile-olive',
-    course: 'entree', timeMin: 65, difficulty: 1, kcal: 220, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 65, difficulty: 1, kcal: 310, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'haricot-vert 800 g, oignon 200 g, huile-olive 6 cs, tomate 400 g, sucre 5 g, sel 1 cc',
     timers: { 1: [300, 'feu'], 2: [2700, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'coban-salatasi-salade-berger-tomate-concombre',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 130, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 180, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete', 'leger'],
     ing: 'tomate 500 g, concombre 2 u, poivron 150 g, oignon-rouge 100 g, persil 30 g, menthe 10 g, huile-olive 3 cs, citron 1 u, sel 1 cc, sumac 1 cc',
     t: {

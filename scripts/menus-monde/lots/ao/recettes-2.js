@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'pastel-com-diabo-dentro-adapte-patate-douce-thon',
-    course: 'entree', timeMin: 70, difficulty: 2, kcal: 450, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 720, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'patate-douce 400 g, farine 200 g, polenta 50 g, sel 1 cc, thon-conserve 300 g, oignon 150 g, tomate 200 g, piment-frais 1 u, persil 15 g, huile-tournesol 400 ml',
+    ing: 'patate-douce 400 g, farine 200 g, polenta 50 g, sel 1 cc, thon-conserve 300 g, oignon 150 g, tomate 200 g, piment-frais 1 u, persil 15 g, huile-tournesol 9 cs',
     timers: { 0: [1200, 'feu'], 1: [600, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Pastel com diabo dentro adapté, chaussons capverdiens de patate douce au thon pimenté',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bolo-polana-mozambicain-pommes-de-terre-cajou',
-    course: 'dessert', timeMin: 95, difficulty: 2, kcal: 520, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 95, difficulty: 2, kcal: 1140, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'pomme-de-terre 250 g, noix-de-cajou 200 g, beurre 200 g, sucre 250 g, oeuf 5 u, farine 50 g, citron 1 u',
     timers: { 0: [1200, 'feu'], 3: [3000, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "poulet-poche-cantonais-gingembre-ciboule",
-    course: "plat", timeMin: 70, difficulty: 2, kcal: 530, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 70, difficulty: 2, kcal: 860, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["leger"],
     ing: "cuisse-poulet 1200 g, gingembre 60 g, sel 2 cc, oignon-nouveau 100 g, huile-tournesol 5 cs, sauce-soja 2 cs, riz 300 g, concombre 1 u",
     timers: { 0: [1500, "feu"], 1: [600, "repos"] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: "hong-shao-rou-porc-braise-soja",
-    course: "plat", timeMin: 120, difficulty: 2, kcal: 690, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
+    course: "plat", timeMin: 120, difficulty: 2, kcal: 890, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ["hiver", "batch"],
     ing: "poitrine-porc 800 g, sucre 36 g, huile-tournesol 1 cs, gingembre 30 g, oignon-nouveau 60 g, vin-shaoxing 4 cs, sauce-soja 4 cs, cinq-epices 1 cc, riz 300 g, pak-choi 400 g",
     timers: { 0: [180, "feu"], 1: [300, "feu"], 2: [4500, "feu"], 3: [600, "feu"] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: "bar-vapeur-gingembre-ciboule-cantonais",
-    course: "plat", timeMin: 30, difficulty: 2, kcal: 370, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: "plat", timeMin: 30, difficulty: 2, kcal: 510, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ["leger", "rapide"],
     ing: "filet-bar 600 g, sel 0.5 cc, gingembre 40 g, oignon-nouveau 80 g, sauce-soja 4 cs, sucre 4 g, huile-tournesol 3 cs, coriandre 15 g, riz 300 g",
     timers: { 1: [480, "feu"] },
@@ -237,9 +237,9 @@ module.exports = [
   },
   {
     id: "crevettes-sel-poivre-sichuan",
-    course: "plat", timeMin: 25, difficulty: 2, kcal: 390, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
+    course: "plat", timeMin: 25, difficulty: 2, kcal: 710, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ["rapide"],
-    ing: "poivre-sichuan 1 cc, sel 1 cc, poivre 0.5 cc, crevette 600 g, maizena 4 cs, huile-tournesol 300 ml, ail 4 u, piment-frais 2 u, oignon-nouveau 50 g, riz 300 g",
+    ing: "poivre-sichuan 1 cc, sel 1 cc, poivre 0.5 cc, crevette 600 g, maizena 4 cs, huile-tournesol 7 cs, ail 4 u, piment-frais 2 u, oignon-nouveau 50 g, riz 300 g",
     timers: { 0: [60, "feu"], 1: [120, "feu"] },
     t: {
       fr: ["Crevettes sel et poivre à la chinoise",
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: "haricots-verts-sautes-sichuan-porc",
-    course: "plat", timeMin: 30, difficulty: 1, kcal: 420, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 30, difficulty: 1, kcal: 530, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["ete", "rapide"],
     ing: "haricot-vert 600 g, huile-tournesol 4 cs, porc-hache 150 g, ail 3 u, gingembre 10 g, piment 1 cc, poivre-sichuan 0.5 cc, sauce-soja 2 cs, sucre 4 g, sel 0.5 cc, riz 300 g",
     timers: { 0: [480, "feu"], 1: [180, "feu"] },

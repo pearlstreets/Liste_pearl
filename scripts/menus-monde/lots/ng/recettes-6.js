@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'plantain-pottage-plantains-verts-huile-palme',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 460, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 620, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'plantain 1200 g, huile-palme 5 cs, oignon 150 g, tomate 200 g, poivron 150 g, piment-frais 2 u, epinard 200 g, bouillon 1 u, sel 1 cc',
     timers: { 2: [1500, 'feu'], 3: [180, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'boli-plantains-braises-cacahuetes-sauce-piment',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 520, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 800, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'economique'],
     ing: 'plantain 1000 g, cacahuete 200 g, huile-tournesol 2 cs, piment-frais 2 u, oignon-rouge 100 g, tomate 200 g, huile-palme 2 cs, bouillon 1 u, sel 0.5 cc',
     oven: 240,
@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'kuli-kuli-batonnets-croustillants-arachide',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 450, protein: 18, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 720, protein: 23, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['economique'],
-    ing: 'cacahuete 400 g, oignon 50 g, gingembre-poudre 1 cc, piment 1 cc, sel 0.5 cc, huile-tournesol 15 cs',
+    ing: 'cacahuete 400 g, oignon 50 g, gingembre-poudre 1 cc, piment 1 cc, sel 0.5 cc, huile-tournesol 3 cs',
     timers: { 0: [600, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Kuli kuli, bâtonnets croustillants d\'arachide épicée',
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'coconut-candy-nigerian-caramel-noix-coco',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 380, protein: 2, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 630, protein: 3, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['enfants', 'rapide'],
     ing: 'noix-coco-rapee 200 g, sucre 250 g, vanille 1 cc, huile-tournesol 1 cs',
     timers: { 0: [480, 'feu'], 1: [300, 'feu'], 2: [900, 'repos'] },

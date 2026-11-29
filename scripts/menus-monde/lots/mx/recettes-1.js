@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tacos-al-pastor-porc-ananas',
-    course: 'plat', timeMin: 170, difficulty: 2, kcal: 620, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 170, difficulty: 2, kcal: 950, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: [],
     ing: 'porc-echine 800 g, piments-sees 30 g, ananas 1 u, oignon 200 g, ail 3 u, vinaigre-cidre 2 cs, cumin 1 cc, origan 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 2 cs, tortilla-mais 12 u, coriandre 30 g, citron-vert 2 u',
     timers: { 0: [900, 'repos'], 1: [7200, 'repos'], 2: [900, 'feu'], 3: [180, 'feu'] },
@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'tacos-de-pescado-cabillaud-pane',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 610, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 1080, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'cabillaud 600 g, farine 150 g, eau-gazeuse 200 ml, levure 1 cc, sel 1 cc, cumin 0.5 cc, huile-tournesol 500 ml, chou-rouge 200 g, mayonnaise 4 cs, yaourt-grec 1 u, citron-vert 2 u, piment-frais 1 u, tortilla-mais 12 u, coriandre 30 g',
+    ing: 'cabillaud 600 g, farine 150 g, eau-gazeuse 200 ml, levure 1 cc, sel 1 cc, cumin 0.5 cc, huile-tournesol 11 cs, chou-rouge 200 g, mayonnaise 4 cs, yaourt-grec 1 u, citron-vert 2 u, piment-frais 1 u, tortilla-mais 12 u, coriandre 30 g',
     timers: { 2: [600, 'feu'] },
     t: {
       fr: ['Tacos de pescado au cabillaud en beignet et chou rouge',
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'carnitas-porc-confit-orange',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 960, protein: 53, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'porc-echine 1000 g, orange 300 g, oignon 150 g, ail 4 u, laurier 2 u, origan 1 cc, cumin 1 cc, sel 1.5 cc, huile-tournesol 3 cs, tortilla-mais 12 u, coriandre 30 g, citron-vert 2 u, radis 125 g',
     timers: { 1: [9000, 'feu'], 2: [900, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'carne-asada-bavette-salsa',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 600, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 900, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'boeuf-bavette 800 g, citron-vert 3 u, orange 200 g, ail 3 u, cumin 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 2 cs, oignon-nouveau 150 g, tortilla-mais 12 u, avocat 2 u, coriandre 30 g, tomate 300 g, piment-frais 1 u',
     timers: { 0: [3600, 'repos'], 2: [480, 'feu'], 3: [300, 'repos'] },

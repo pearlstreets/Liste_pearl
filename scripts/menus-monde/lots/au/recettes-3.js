@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'garlic-prawns-australiennes-gambas-ail-pain',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 380, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 590, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'gambas 600 g, huile-olive 4 cs, beurre 60 g, ail 6 u, piment 0.5 cc, sel 0.5 cc, persil 20 g, citron 1 u, baguette 1 u',
     timers: { 1: [60, 'feu'], 2: [180, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'vanilla-slice-australienne-feuilletage-creme-patissiere',
-    course: 'dessert', timeMin: 300, difficulty: 3, kcal: 520, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 300, difficulty: 3, kcal: 1040, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'pate-feuilletee 2 u, lait 750 ml, vanille 2 cc, oeuf 4 u, sucre 270 g, maizena 6 cs, beurre 30 g, fruit-passion 2 u',
     timers: { 0: [900, 'four'], 1: [300, 'feu'], 2: [14400, 'repos'] },

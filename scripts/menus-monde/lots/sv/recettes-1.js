@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'panes-con-pollo-salvadoriens-sauce-tomate-graines',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 850, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, tomate 600 g, oignon 200 g, poivron 150 g, ail 3 u, piments-sees 15 g, sesame 1 cs, graines-courge 20 g, origan 1 cc, laurier 2 u, baguette 2 u, salade 1 u, concombre 1 u, radis 100 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2100, 'feu'], 1: [600, 'feu'], 3: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'quesadilla-salvadorienne-gateau-riz-fromage-sesame',
-    course: 'petit-dejeuner', timeMin: 60, difficulty: 1, kcal: 470, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'petit-dejeuner', timeMin: 60, difficulty: 1, kcal: 990, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine-riz 250 g, parmesan 100 g, sucre 200 g, beurre 120 g, oeuf 3 u, creme-fraiche 200 ml, levure 2 cc, sesame 1 cs, sel 0.25 cc',
     timers: { 2: [2400, 'four'] },
@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'empanadas-de-platano-salvadoriennes-creme-lait-cannelle',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 450, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 810, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'plantain 1000 g, lait 500 ml, maizena 3 cs, sucre 100 g, cannelle 1 cc, vanille 1 cc, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'plantain 1000 g, lait 500 ml, maizena 3 cs, sucre 100 g, cannelle 1 cc, vanille 1 cc, sel 0.25 cc, huile-tournesol 8 cs',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'], 3: [600, 'feu'] },
     t: {
       fr: ['Empanadas de plátano salvadoriennes, chaussons de plantain fourrés au lait à la cannelle',
@@ -225,9 +225,9 @@ module.exports = [
   },
   {
     id: 'pastelitos-de-carne-salvadoriens-mais-boeuf-legumes',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 520, protein: 20, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 910, protein: 20, leftoverOk: false, keepDays: 1, freezable: true,
     tags: ['batch'],
-    ing: 'masa-harina 400 g, paprika 2 cc, boeuf-hache 300 g, pomme-de-terre 200 g, carotte 100 g, haricot-vert 100 g, oignon 100 g, ail 2 u, tomate 200 g, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'masa-harina 400 g, paprika 2 cc, boeuf-hache 300 g, pomme-de-terre 200 g, carotte 100 g, haricot-vert 100 g, oignon 100 g, ail 2 u, tomate 200 g, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 9 cs',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 3: [600, 'feu'] },
     t: {
       fr: ['Pastelitos de carne salvadoriens, chaussons de maïs au bœuf et petits légumes',

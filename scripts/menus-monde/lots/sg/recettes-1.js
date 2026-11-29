@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chicken-rice-hainanais-poulet-poche-riz-gingembre',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 680, protein: 45, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1030, protein: 60, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'cuisse-poulet 1200 g, sel 2 cc, gingembre 60 g, oignon-nouveau 50 g, ail 8 u, huile-tournesol 2 cs, riz 300 g, piment-frais 4 u, citron-vert 2 u, sucre 5 g, huile-sesame 2 cs, sauce-soja 3 cs, concombre 1 u, coriandre 15 g',
     timers: { 0: [1800, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'gambas-facon-chili-crab-sauce-tomate-pimentee-oeuf',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 420, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 620, protein: 50, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'gambas 800 g, echalote 100 g, ail 4 u, gingembre 20 g, piment-frais 4 u, huile-tournesol 3 cs, ketchup 6 cs, concentre-tomate 30 g, sucre 30 g, vinaigre 1 cs, sel 0.5 cc, maizena 1 cs, oeuf 2 u, oignon-nouveau 30 g, baguette 1 u',
     timers: { 1: [300, 'feu'], 2: [300, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'bak-kut-teh-bouillon-travers-porc-poivre-ail',
-    course: 'plat', timeMin: 120, difficulty: 1, kcal: 620, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 1, kcal: 740, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'travers-porc 1200 g, poivre 1.5 cs, ail 16 u, badiane 1 cc, cannelle 0.5 cc, shiitake 150 g, sauce-soja 4 cs, sucre-roux 1 cc, sel 1.5 cc, riz 300 g, piment-frais 2 u',
     timers: { 0: [300, 'feu'], 2: [5400, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'hokkien-mee-nouilles-sautees-crevettes-calamar-porc',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 610, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 810, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'poitrine-porc 200 g, bouillon 1 u, crevette 300 g, calamar 200 g, nouilles-riz 150 g, nouilles 250 g, ail 4 u, huile-tournesol 3 cs, oeuf 3 u, germes-soja 150 g, ciboulette 20 g, nuoc-mam 1 cs, sel 0.5 cc, citron-vert 2 u, piment-frais 2 u',
     timers: { 0: [1500, 'feu'], 1: [600, 'repos'], 3: [300, 'feu'] },

@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'gravlax-saumon-sauce-moutarde-aneth',
-    course: 'entree', timeMin: 30, difficulty: 2, kcal: 360, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 2, kcal: 610, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson', 'ete'],
     ing: 'saumon 600 g, sel 40 g, sucre 60 g, poivre 1 cc, aneth 30 g, moutarde 2 cs, vinaigre 1 cs, huile-tournesol 4 cs, pain-campagne 4 u',
     t: {

@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'calamari-fritti-citron',
-    course: 'entree', timeMin: 30, difficulty: 2, kcal: 420, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 2, kcal: 570, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'calamar 800 g, farine 150 g, huile-tournesol 1000 ml, citron 2 u, sel 1 cc',
+    ing: 'calamar 800 g, farine 150 g, huile-tournesol 8 cs, citron 2 u, sel 1 cc',
     timers: { 2: [120, 'feu'] },
     t: {
       fr: ['Calamari fritti, calamars frits au citron',

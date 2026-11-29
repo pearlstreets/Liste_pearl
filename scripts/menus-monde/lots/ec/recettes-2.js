@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'fanesca-adaptee-morue-courge-haricots-feves-mais',
-    course: 'plat', timeMin: 90, difficulty: 3, kcal: 720, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 3, kcal: 980, protein: 87, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['printemps'],
     ing: 'morue-salee 400 g, lait 1000 ml, courge 500 g, riz 60 g, oignon 200 g, ail 3 u, beurre 40 g, cumin 1 cc, paprika 1 cc, beurre-cacahuete 60 g, haricots-blancs 265 g, feves 265 g, petits-pois 200 g, mais 285 g, oeuf 3 u, feta 100 g, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [900, 'feu'], 3: [900, 'feu'], 4: [300, 'feu'] },

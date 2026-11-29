@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'che-troi-nuoc-boules-mungo-sirop-gingembre',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 430, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 570, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'haricots-mungo 100 g, sucre 40 g, sel 0.5 cc, farine-riz-gluant 250 g, sucre-roux 150 g, gingembre 30 g, lait-coco 100 ml, sesame 1 cs',
     timers: { 0: [1200, 'feu'], 2: [600, 'feu'], 3: [300, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'banh-chuoi-nuong-gateau-banane-coco-four',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 420, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 680, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'economique', 'enfants'],
     ing: 'pain-mie 6 u, lait-coco 400 ml, lait 200 ml, oeuf 2 u, sucre 80 g, vanille 1 cc, sel 0.25 cc, beurre 30 g, banane 800 g',
     timers: { 0: [900, 'repos'], 3: [3000, 'four'] },

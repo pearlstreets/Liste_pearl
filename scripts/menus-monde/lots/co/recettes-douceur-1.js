@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'postre-de-natas-colombien-lait-raisins-cannelle',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 420, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 550, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'lait 1000 ml, creme 200 ml, oeuf 3 u, sucre 150 g, raisins-secs 60 g, cannelle 1 cc, rhum 30 ml',
     timers: { 0: [1800, 'feu'], 2: [900, 'feu'], 3: [7200, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'merengon-colombien-meringue-chantilly-fraises',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 360, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 690, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'ete', 'printemps'],
     ing: 'oeuf 4 u, sucre 220 g, citron 1 u, creme 400 ml, fraise 400 g, mangue 1 u',
     timers: { 1: [7200, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'brevas-con-arequipe-figues-confites-dulce-de-leche',
-    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 380, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['automne', 'ete'],
     ing: 'figue 600 g, sucre-roux 200 g, cannelle 1 cc, citron 1 u, dulce-de-leche 200 g',
     timers: { 0: [600, 'feu'], 1: [2700, 'feu'] },

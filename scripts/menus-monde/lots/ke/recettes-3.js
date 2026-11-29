@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chapati-kenyan-galettes-feuilletees-poele',
-    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 560, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 720, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique', 'enfants'],
     ing: 'farine 500 g, sucre 10 g, sel 1 cc, huile-tournesol 8 cs',
     timers: { 0: [1800, 'repos'], 2: [900, 'repos'], 3: [240, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ndengu-haricots-mungo-mijotes-tomate-epices',
-    course: 'plat', timeMin: 290, difficulty: 1, kcal: 480, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 290, difficulty: 1, kcal: 680, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'haricots-mungo 300 g, oignon 200 g, huile-tournesol 3 cs, ail 3 u, gingembre 15 g, curcuma 1 cc, cumin 1 cc, garam-masala 1 cc, tomate 400 g, sel 1 cc, coriandre 20 g, riz 300 g',
     timers: { 0: [14400, 'repos'], 1: [1500, 'feu'], 3: [900, 'feu'] },
@@ -165,7 +165,7 @@ module.exports = [
     id: 'viazi-karai-pommes-de-terre-beignets-curcuma-piment',
     course: 'entree', timeMin: 45, difficulty: 2, kcal: 520, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'pomme-de-terre 800 g, sel 1.5 cc, farine-pois-chiches 200 g, curcuma 1 cc, ail 2 u, gingembre 10 g, piment-frais 1 u, coriandre 20 g, huile-tournesol 50 cs, citron 1 u',
+    ing: 'pomme-de-terre 800 g, sel 1.5 cc, farine-pois-chiches 200 g, curcuma 1 cc, ail 2 u, gingembre 10 g, piment-frais 1 u, coriandre 20 g, huile-tournesol 8 cs, citron 1 u',
     timers: { 0: [900, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ['Viazi karai, pommes de terre en beignets au curcuma et piment de Mombasa',
@@ -314,7 +314,7 @@ module.exports = [
     id: 'masala-chips-frites-sauce-tomate-piment-kenyanes',
     course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'pomme-de-terre 1000 g, huile-tournesol 50 cs, oignon 100 g, ail 2 u, tomate 300 g, concentre-tomate 30 g, piment 0.5 cc, garam-masala 1 cc, sel 1 cc, citron 1 u, coriandre 20 g',
+    ing: 'pomme-de-terre 1000 g, huile-tournesol 10 cs, oignon 100 g, ail 2 u, tomate 300 g, concentre-tomate 30 g, piment 0.5 cc, garam-masala 1 cc, sel 1 cc, citron 1 u, coriandre 20 g',
     timers: { 0: [360, 'feu'], 1: [480, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Masala chips, frites kényanes en sauce tomate pimentée',

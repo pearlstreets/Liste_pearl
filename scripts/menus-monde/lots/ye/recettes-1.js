@@ -352,7 +352,7 @@ module.exports = [
   },
   {
     id: 'halwa-omanaise-adaptee-safran-cardamome-eau-rose',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 2, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 660, protein: 3, leftoverOk: true, keepDays: 10, freezable: false,
     tags: ['hiver'],
     ing: 'sucre 300 g, maizena 8 cs, beurre 100 g, safran 0.25 cc, cardamome 1 cc, eau-rose 2 cs, amande-effilee 40 g',
     timers: { 1: [600, 'feu'], 2: [2400, 'feu'], 3: [300, 'feu'] },

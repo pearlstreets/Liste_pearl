@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'stew-nigerian-poulet-tomate-poivrons-riz',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 690, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1010, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'four'],
     ing: 'cuisse-poulet 1200 g, tomate-concassee 800 g, poivron 300 g, piment-frais 2 u, oignon 300 g, concentre-tomate 70 g, huile-tournesol 6 cs, curry 1 cc, thym 1 cc, laurier 2 u, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [1500, 'feu'], 1: [900, 'four'], 2: [900, 'feu'], 3: [1680, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'meat-pie-nigerian-boeuf-pommes-de-terre',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 580, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 750, protein: 31, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'pate-brisee 2 u, boeuf-hache 400 g, pomme-de-terre 200 g, carotte 150 g, oignon 100 g, curry 1 cc, thym 1 cc, bouillon 1 u, farine 15 g, oeuf 1 u',
     timers: { 0: [1200, 'feu'], 1: [120, 'feu'], 3: [1500, 'four'] },
@@ -313,9 +313,9 @@ module.exports = [
   },
   {
     id: 'chin-chin-petits-biscuits-frits-muscade',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 780, protein: 12, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['enfants', 'batch'],
-    ing: 'farine 400 g, sucre 100 g, beurre 80 g, lait 120 ml, oeuf 1 u, muscade 0.5 cc, levure 1 cc, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'farine 400 g, sucre 100 g, beurre 80 g, lait 120 ml, oeuf 1 u, muscade 0.5 cc, levure 1 cc, sel 0.25 cc, huile-tournesol 4 cs',
     timers: { 1: [900, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Chin chin, petits biscuits frits à la muscade',

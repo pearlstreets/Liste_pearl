@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'spetsofai-pelion-saucisses-poivrons',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 730, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'economique'],
     ing: 'saucisse 500 g, poivron 500 g, tomate-concassee 400 g, oignon 150 g, ail 2 u, origan 1 cc, piment 0.5 cc, huile-olive 4 cs, sel 0.5 cc, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [300, 'feu'], 1: [600, 'feu'], 2: [1200, 'feu'] },

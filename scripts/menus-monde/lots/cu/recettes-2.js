@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'arroz-con-pollo-cubain-biere-safran',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 690, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 950, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1200 g, riz 350 g, oignon 200 g, poivron 200 g, ail 4 u, tomate-concassee 200 g, biere 330 ml, bouillon 1 u, safran 0.2 g, petits-pois 150 g, citron-vert 1 u, cumin 1 cc, origan 1 cc, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [480, 'feu'], 2: [1500, 'feu'], 3: [300, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'ajiaco-cubain-ragout-viandes-tubercules-mais',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 720, protein: 44, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 970, protein: 44, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 500 g, porc-echine 400 g, manioc 400 g, taro 300 g, plantain 300 g, patate-douce 300 g, courge 300 g, epi-mais 2 u, oignon 150 g, poivron 150 g, ail 4 u, tomate-concassee 200 g, cumin 1 cc, citron-vert 1 u, huile-olive 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'feu'], 1: [2400, 'feu'], 2: [780, 'feu'], 3: [600, 'feu'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'boniatillo-dessert-cubain-patate-douce-cannelle',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 380, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 490, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'automne'],
     ing: 'patate-douce 800 g, sucre 200 g, lait 400 ml, oeuf 3 u, citron 1 u, cannelle 1 cc',
     timers: { 0: [1200, 'feu'], 1: [300, 'feu'], 2: [900, 'feu'], 3: [7200, 'repos'] },

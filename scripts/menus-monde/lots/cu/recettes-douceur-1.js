@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'flan-de-leche-cubain-vanille-zeste-citron-vert',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 420, protein: 12, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 580, protein: 19, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four'],
     ing: 'lait-concentre-sucre 397 g, lait 400 ml, oeuf 4 u, sucre 120 g, vanille 1 cc, citron-vert 1 u',
     timers: { 2: [3300, 'four'], 3: [14400, 'repos'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'torticas-de-moron-sables-cubains-citron-vert',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 390, protein: 5, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 710, protein: 7, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch', 'enfants'],
     ing: 'farine 300 g, beurre 150 g, sucre 120 g, citron-vert 2 u, sel 1 cc, confiture 60 g',
     timers: { 1: [1800, 'repos'], 2: [900, 'four'] },
@@ -152,9 +152,9 @@ module.exports = [
   },
   {
     id: 'bunuelos-cubains-manioc-patate-douce-sirop-citron-vert',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 470, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 890, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'manioc 400 g, patate-douce 300 g, oeuf 1 u, farine 80 g, sucre 300 g, cannelle 1 cc, citron-vert 1 u, huile-tournesol 500 ml, sel 1 cc',
+    ing: 'manioc 400 g, patate-douce 300 g, oeuf 1 u, farine 80 g, sucre 300 g, cannelle 1 cc, citron-vert 1 u, huile-tournesol 8 cs, sel 1 cc',
     timers: { 0: [1500, 'feu'], 2: [600, 'feu'] },
     t: {
       fr: ["Buñuelos cubains au manioc et à la patate douce, sirop au citron vert",

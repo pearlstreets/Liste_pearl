@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'dubu-jorim-tofu-mijote-soja-piment',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 200, protein: 14, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 330, protein: 18, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'tofu 500 g, sauce-soja 3 cs, gochugaru 1 cs, sucre 10 g, ail 2 u, oignon-nouveau 20 g, huile-sesame 1 cs, sesame 1 cc, huile-tournesol 2 cs',
     timers: { 2: [480, 'feu'] },

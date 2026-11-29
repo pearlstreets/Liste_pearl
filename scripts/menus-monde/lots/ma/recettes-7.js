@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'kaab-el-ghzal-cornes-de-gazelle-amandes',
-    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 620, protein: 15, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 810, protein: 20, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four'],
     ing: 'amande-poudre 250 g, sucre 100 g, beurre 70 g, eau-fleur-oranger 3 cs, cannelle 0.25 cc, farine 200 g, oeuf 1 u, sel 0.25 cc',
     timers: { 1: [1200, 'repos'], 4: [840, 'four'] }, oven: 180,
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'couscous-tfaya-poulet-oignons-caramelises-raisins',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 950, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 1250, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, semoule 400 g, oignon 800 g, raisins-secs 120 g, pois-chiches 265 g, beurre 40 g, huile-olive 3 cs, miel 40 g, cannelle 2 cc, gingembre-poudre 1 cc, safran 0.25 cc, amande 60 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [2700, 'feu'], 1: [2100, 'feu'], 2: [300, 'repos'] },

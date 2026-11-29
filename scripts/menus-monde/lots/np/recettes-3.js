@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'yomari-bouchees-vapeur-riz-sucre-roux-sesame',
-    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 380, protein: 6, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 480, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
     ing: 'farine-riz 300 g, sucre-roux 100 g, sesame 40 g, noix-coco-rapee 30 g',
     timers: { 1: [240, 'feu'], 3: [900, 'feu'] },

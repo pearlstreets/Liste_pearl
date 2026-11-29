@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'sate-ayam-brochettes-poulet-kecap-cacahuete',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 650, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1030, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'enfants'],
     ing: 'cuisse-poulet 800 g, kecap-manis 6 cs, ail 3 u, echalote 80 g, citron-vert 2 u, huile-tournesol 2 cs, cacahuete 150 g, piment-frais 1 u, sucre-roux 1 cs, sel 0.5 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 1: [300, 'feu'], 2: [600, 'feu'] },

@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'babakau-pains-frits-fidjiens-petit-dejeuner',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 520, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 720, protein: 14, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
-    ing: 'farine 500 g, levure 3 cc, sucre 50 g, sel 0.5 cc, beurre 30 g, lait 300 ml, huile-tournesol 500 ml',
+    ing: 'farine 500 g, levure 3 cc, sucre 50 g, sel 0.5 cc, beurre 30 g, lait 300 ml, huile-tournesol 4 cs',
     timers: { 1: [1200, 'repos'], 3: [360, 'feu'] },
     t: {
       fr: ['Babakau, petits pains frits fidjiens du petit déjeuner',
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'purini-pudding-vapeur-caramel-sauce-coco',
-    course: 'dessert', timeMin: 105, difficulty: 2, kcal: 560, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 105, difficulty: 2, kcal: 860, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'enfants'],
     ing: 'farine 250 g, sucre 220 g, oeuf 2 u, beurre 90 g, lait 150 ml, levure 2 cc, lait-coco 400 ml, vanille 1 cc, sel 0.25 cc',
     timers: { 2: [4500, 'feu'], 3: [300, 'feu'] },

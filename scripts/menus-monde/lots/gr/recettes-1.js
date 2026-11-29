@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'pastitsio-gratin-macaronis-viande',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 850, protein: 45, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 1120, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch', 'hiver'],
     ing: 'pates 400 g, boeuf-hache 500 g, oignon 150 g, ail 2 u, tomate-concassee 400 g, cannelle 0.5 cc, huile-olive 2 cs, beurre 60 g, farine 60 g, lait 800 ml, oeuf 2 u, parmesan 100 g, muscade 0.25 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 4: [2700, 'four'] },
@@ -252,7 +252,7 @@ module.exports = [
   },
   {
     id: 'gemista-tomates-poivrons-farcis-riz-herbes',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 480, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 670, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'ete'],
     ing: 'tomate 1000 g, poivron 600 g, riz 200 g, oignon 150 g, ail 2 u, menthe 15 g, persil 20 g, huile-olive 8 cs, pomme-de-terre 500 g, sucre 4 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [300, 'feu'], 3: [4500, 'four'] },
@@ -327,7 +327,7 @@ module.exports = [
   },
   {
     id: 'stifado-boeuf-echalotes-vin-rouge',
-    course: 'plat', timeMin: 170, difficulty: 2, kcal: 640, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 170, difficulty: 2, kcal: 910, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, echalote 600 g, concentre-tomate 40 g, vin-rouge 150 ml, vinaigre 2 cs, cannelle 1 cc, laurier 2 u, ail 3 u, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [480, 'feu'], 2: [7200, 'feu'], 3: [900, 'feu'] },

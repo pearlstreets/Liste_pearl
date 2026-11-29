@@ -102,7 +102,7 @@ module.exports = [
   },
   {
     id: 'saltibarsciai-soupe-froide-betterave-kefir',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 380, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'oeuf 4 u, betterave 500 g, concombre 1 u, aneth 30 g, oignon-nouveau 150 g, kefir 1000 ml, sel 1 cc, pomme-de-terre 800 g',
     timers: { 0: [600, 'feu'], 2: [1800, 'repos'], 3: [1200, 'feu'] },
@@ -277,7 +277,7 @@ module.exports = [
   },
   {
     id: 'sklandrausis-tartelettes-lettones-carotte-pomme-de-terre',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 470, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 690, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne'],
     ing: 'farine 250 g, beurre 100 g, sel 0.5 cc, pomme-de-terre 400 g, carotte 500 g, oeuf 1 u, sucre 50 g, cannelle 1 cc, creme-fraiche 100 ml',
     timers: { 0: [1800, 'repos'], 1: [1200, 'feu'], 4: [1500, 'four'] },
@@ -365,7 +365,7 @@ module.exports = [
   },
   {
     id: 'kibinai-chaussons-agneau-trakai',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 780, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1110, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'farine 450 g, beurre 150 g, sel 1.5 cc, creme-fraiche 200 ml, oeuf 2 u, agneau 500 g, oignon 200 g, poivre 1 cc',
     timers: { 0: [1800, 'repos'], 3: [1500, 'four'] },

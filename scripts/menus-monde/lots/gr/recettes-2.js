@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'avgolemono-soupe-poulet-riz-citron',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 480, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 580, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, oignon 150 g, carotte 150 g, celeri-branche 100 g, laurier 1 u, riz 150 g, oeuf 3 u, citron 2 u, sel 1 cc, poivre 0.5 cc, aneth 10 g',
     timers: { 0: [2700, 'feu'], 2: [900, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'horiatiki-salade-villageoise-feta',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 330, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 520, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'tomate 600 g, concombre 1 u, oignon-rouge 100 g, poivron 150 g, olives 100 g, feta 200 g, origan 1 cc, huile-olive 5 cs, vinaigre 1 cs, sel 0.5 cc, pain-campagne 4 u',
     t: {

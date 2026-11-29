@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'patacones-plantain-vert-croustillant-hogao',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 380, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 600, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'plantain 800 g, tomate 400 g, oignon-nouveau 150 g, ail 2 u, cumin 0.5 cc, huile-tournesol 300 ml, sel 1 cc',
+    ing: 'plantain 800 g, tomate 400 g, oignon-nouveau 150 g, ail 2 u, cumin 0.5 cc, huile-tournesol 9 cs, sel 1 cc',
     timers: { 0: [300, 'feu'], 1: [180, 'feu'], 2: [900, 'feu'] },
     t: {
       fr: ['Patacones, plantain vert croustillant et hogao',
@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'empanadas-colombiennes-mais-boeuf-pommes-de-terre-aji',
-    course: 'entree', timeMin: 75, difficulty: 3, kcal: 620, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 3, kcal: 1020, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
-    ing: 'farine-mais-precuite 400 g, boeuf-hache 300 g, pomme-de-terre 400 g, tomate 200 g, oignon-nouveau 150 g, ail 2 u, cumin 1 cc, paprika 1 cc, coriandre 50 g, citron-vert 2 u, piment-frais 1 u, huile-tournesol 500 ml, sel 2 cc, poivre 0.5 cc',
+    ing: 'farine-mais-precuite 400 g, boeuf-hache 300 g, pomme-de-terre 400 g, tomate 200 g, oignon-nouveau 150 g, ail 2 u, cumin 1 cc, paprika 1 cc, coriandre 50 g, citron-vert 2 u, piment-frais 1 u, huile-tournesol 11 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [900, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Empanadas colombiennes au maïs, bœuf et pommes de terre, sauce ají',
