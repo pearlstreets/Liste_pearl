@@ -49,7 +49,8 @@ describe.each(['gen', 'gen-fixture'])('donnees %s', (dir) => {
   test('meta et ordre des ingredients', () => {
     expect(meta.VERSION).toBe(1);
     expect(meta.SHARD).toBe(2048);
-    expect(ING).toEqual(Object.keys(ingredients));
+    // prefixe des cles de ingredients.json : les ingredients ajoutes en fin de fichier (recettes du monde) ne changent pas le catalogue genere
+    expect(ING).toEqual(Object.keys(ingredients).slice(0, ING.length));
     expect(loaders.NB_BLOCS).toBe(nbBlocs);
     expect(PM.length).toBe(phrases.length);
     expect(phrases.length).toBeLessThanOrEqual(meta.PHRASE_CONT);

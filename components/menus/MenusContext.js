@@ -83,6 +83,8 @@ import {
   MAX_MY_RECIPES,
 } from '../../lib/menus';
 import { prepareElig, okForSig, recipeConflicts, unsuitableMeals } from '../../lib/menus/pool';
+import { isMondeId } from '../../lib/menus/catalog';
+import { prefetchPlanSteps } from '../../lib/menus/mondePacks';
 
 import { mondayISO, weekTarget, isPastWeek, toISO } from '../../lib/menus/weeks';
 import {
@@ -543,6 +545,23 @@ export function MenusProvider({ children }) {
         : [],
     [plan, dataReady, recipeIndex, ingredients, profile, texts]
   );
+
+  // Recettes du monde du plan : etapes de la langue prechargees en tache de fond (CDN puis cache disque), pour
+  // qu'elles s'affichent ensuite sans reseau. Un echec est sans effet : l'ecran de la recette propose de reessayer.
+  const mondePlanKey = useMemo(
+    () =>
+      plan && Array.isArray(plan.meals)
+        ? plan.meals
+            .map((x) => x && x.recipeId)
+            .filter(isMondeId)
+            .join(',')
+        : '',
+    [plan]
+  );
+  useEffect(() => {
+    if (!dataReady || !mondePlanKey) return;
+    prefetchPlanSteps(mondePlanKey.split(','), lang).catch(() => null);
+  }, [dataReady, mondePlanKey, lang]);
 
   /** Remplace seulement les repas qui ne conviennent plus ; les autres repas restent. */
   const replaceUnsuitable = useCallback(async () => {
