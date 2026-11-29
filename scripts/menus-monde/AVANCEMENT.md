@@ -11,28 +11,28 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 
 | Code | Pays | Recettes visées | État |
 |---|---|---|---|
-| sn | Sénégal | 20 | fusionné (commit face205) |
-| jp | Japon | 70 | écrit, contrôle OK |
+| sn | Sénégal | 23 | écrit, contrôle KO (ECHEC : 25 erreur(s)) |
+| jp | Japon | 72 | écrit, contrôle OK |
 | cn | Chine | 70 | écrit, contrôle OK |
 | it | Italie | 68 | écrit, contrôle OK |
 | mx | Mexique | 67 | écrit, contrôle OK |
 | in | Inde | 77 | écrit, contrôle OK |
 | th | Thaïlande | 54 | écrit, contrôle OK |
-| kr | Corée du Sud | 38 | écrit, contrôle OK |
-| vn | Vietnam | 35 | écrit, contrôle OK |
+| kr | Corée du Sud | 39 | écrit, contrôle OK |
+| vn | Vietnam | 39 | écrit, contrôle OK |
 | ci | Côte d'Ivoire | 28 | écrit, contrôle OK |
 
 | cm | cm | 29 | écrit, contrôle OK |
 | es | es | 40 | écrit, contrôle OK |
 | pt | pt | 30 | écrit, contrôle OK |
 | ma | ma | 34 | écrit, contrôle OK |
-| lb | lb | 38 | écrit, contrôle OK |
-| tr | tr | 41 | écrit, contrôle OK |
+| lb | lb | 39 | écrit, contrôle OK |
+| tr | tr | 43 | écrit, contrôle OK |
 | gr | gr | 33 | écrit, contrôle OK |
 | br | br | 35 | écrit, contrôle OK |
 | pe | pe | 30 | écrit, contrôle OK |
 | id | id | 34 | écrit, contrôle OK |
-| my | my | 25 | écrit, contrôle OK |
+| my | my | 28 | écrit, contrôle OK |
 | us | us | 53 | écrit, contrôle OK |
 | ca | ca | 20 | écrit, contrôle OK |
 | et | et | 25 | écrit, contrôle OK |
@@ -40,10 +40,10 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | dz | dz | 30 | écrit, contrôle OK |
 | tn | tn | 30 | écrit, contrôle OK |
 | ar | ar | 24 | écrit, contrôle OK |
-| sg | sg | 12 | écrit, contrôle OK |
-| ir | ir | 33 | écrit, contrôle OK |
-| ph | ph | 30 | écrit, contrôle OK |
-| tw | tw | 20 | écrit, contrôle OK |
+| sg | sg | 13 | écrit, contrôle OK |
+| ir | ir | 35 | écrit, contrôle OK |
+| ph | ph | 32 | écrit, contrôle OK |
+| tw | tw | 22 | écrit, contrôle OK |
 | gb | gb | 36 | écrit, contrôle OK |
 | ie | ie | 15 | écrit, contrôle OK |
 | eg | eg | 23 | écrit, contrôle OK |
@@ -57,7 +57,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | cu | cu | 15 | écrit, contrôle OK |
 | jm | jm | 13 | écrit, contrôle OK |
 | ht | ht | 13 | écrit, contrôle OK |
-| il | il | 15 | écrit, contrôle OK |
+| il | il | 16 | écrit, contrôle OK |
 | sy | sy | 12 | écrit, contrôle OK |
 | am | am | 14 | écrit, contrôle OK |
 | se | se | 18 | écrit, contrôle OK |
@@ -95,8 +95,8 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | al | al | 5 | écrit, contrôle OK |
 | lt | lt | 6 | écrit, contrôle OK |
 | np | np | 11 | écrit, contrôle OK |
-| lk | lk | 12 | écrit, contrôle OK |
-| pk | pk | 12 | écrit, contrôle OK |
+| lk | lk | 13 | écrit, contrôle OK |
+| pk | pk | 13 | écrit, contrôle OK |
 | bd | bd | 7 | écrit, contrôle OK |
 | sa | sa | 8 | écrit, contrôle OK |
 | iq | iq | 6 | écrit, contrôle OK |
