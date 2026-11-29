@@ -14,7 +14,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | sn | Sénégal | 23 | écrit, contrôle KO (ECHEC : 25 erreur(s)) |
 | jp | Japon | 72 | écrit, contrôle OK |
 | cn | Chine | 71 | écrit, contrôle OK |
-| it | Italie | 68 | écrit, contrôle OK |
+| it | Italie | 71 | écrit, contrôle OK |
 | mx | Mexique | 67 | écrit, contrôle OK |
 | in | Inde | 78 | écrit, contrôle OK |
 | th | Thaïlande | 54 | écrit, contrôle OK |
@@ -67,9 +67,9 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | pl | pl | 29 | écrit, contrôle OK |
 | hu | hu | 19 | écrit, contrôle OK |
 | cz | cz | 9 | écrit, contrôle OK |
-| ch | ch | 14 | écrit, contrôle OK |
-| be | be | 13 | écrit, contrôle OK |
-| nl | nl | 14 | écrit, contrôle OK |
+| ch | ch | 15 | écrit, contrôle OK |
+| be | be | 15 | écrit, contrôle OK |
+| nl | nl | 16 | écrit, contrôle OK |
 | ke | ke | 17 | écrit, contrôle OK |
 | tz | tz | 6 | écrit, contrôle OK |
 | ml | ml | 6 | écrit, contrôle OK |
@@ -132,7 +132,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | cg | cg | 5 | écrit, contrôle OK |
 | pr | pr | 5 | écrit, contrôle OK |
 | sv | sv | 5 | écrit, contrôle OK |
-| fr | fr | 95 | écrit, contrôle OK |
+| fr | fr | 100 | écrit, contrôle OK |
 | mn | mn | 5 | écrit, contrôle OK |
 | af | af | 5 | écrit, contrôle OK |
 | ae | ae | 5 | écrit, contrôle OK |
