@@ -194,11 +194,18 @@ const DayList = memo(function DayList({ items, t, fmt, nameOf }) {
   );
 });
 
-export default function NutritionPanel() {
+/**
+ * Props (vue « Ma semaine ») : dayTraining (le jour choisi est un jour d'entraînement : bascule masquée),
+ * isToday (consommé jusqu'à maintenant, sinon l'objectif du jour), dayLabel (« Mardi »), sessionDay (séance
+ * prévue ce jour-là, pour son nom dans la journée heure par heure).
+ */
+export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, sessionDay } = {}) {
   const t = useT();
   const m = useMenus();
   const { profile: v, onOpenRecipe } = useMuscu();
-  const [training, setTraining] = useState(true);
+  const controlled = dayTraining !== undefined;
+  const [trainingState, setTraining] = useState(true);
+  const training = controlled ? !!dayTraining : trainingState;
   const [detailOpen, setDetailOpen] = useState(false);
 
   // Milliers séparés par une espace insécable (« 2 750 »), même quand le moteur n'en met pas.
@@ -222,7 +229,7 @@ export default function NutritionPanel() {
   const ready = v && muscuComplete(v);
   const body = useMemo(() => (ready ? bodyStats(v) : null), [ready, v]);
   const needs = useMemo(() => (ready ? muscuNeeds(v) : null), [ready, v]);
-  const hasBothDays = !!v && v.trainDays > 0 && v.trainDays < 7;
+  const hasBothDays = !controlled && !!v && v.trainDays > 0 && v.trainDays < 7;
   const isTraining = v ? (v.trainDays >= 7 ? true : v.trainDays === 0 ? false : training) : false;
   const day = useMemo(
     () => (ready ? dayPlan(v, { training: isTraining, diets, excluded }) : []),
@@ -234,12 +241,16 @@ export default function NutritionPanel() {
   const eatenAll = useMemo(() => {
     const d = new Date();
     const now = d.getHours() * 60 + d.getMinutes();
-    const list = day.filter((x) => x.at <= now);
+    // Autre jour que aujourd'hui : rien de consommé, on montre l'objectif du jour en entier.
+    const list = isToday ? day.filter((x) => x.at <= now) : day;
     const sum = (k) => list.reduce((n, x) => n + x.total[k], 0);
     return { kcal: sum('kcal'), protein: sum('protein'), carbs: sum('carbs'), fat: sum('fat') };
-  }, [day]);
+  }, [day, isToday]);
   const eaten = eatenAll.kcal;
-  const ideal = useMemo(() => (ready ? idealDay(v) : []), [ready, v]);
+  const ideal = useMemo(
+    () => (ready ? idealDay(v, { training: isTraining }) : []),
+    [ready, v, isTraining]
+  );
 
   const recipeRows = useMemo(() => {
     if (!day.length) return [];
@@ -277,11 +288,14 @@ export default function NutritionPanel() {
 
   // Repas d'un jour d'entraînement (mêmes heures que idealDay), avec leurs aliments en grammes.
   const trainPlan = useMemo(
-    () => (ready ? dayPlan(v, { training: v.trainDays > 0, diets, excluded }) : []),
-    [ready, v, diets, excluded]
+    () => (ready ? dayPlan(v, { training: isTraining, diets, excluded }) : []),
+    [ready, v, isTraining, diets, excluded]
   );
   const { dayName, program, log } = useMuscu();
-  const nextSession = useMemo(() => nextDay(program, log), [program, log]);
+  const nextSession = useMemo(
+    () => sessionDay || nextDay(program, log),
+    [sessionDay, program, log]
+  );
   const sleepH = useMemo(() => {
     if (!v) return 8;
     let d = v.wakeHour - v.sleepHour;
@@ -355,7 +369,7 @@ export default function NutritionPanel() {
 
       <Card style={s.todayCard}>
         <View style={s.todayTop}>
-          <Text style={TYPE.label}>{t('muscu.av_st_today')}</Text>
+          <Text style={TYPE.label}>{isToday ? t('muscu.av_st_today') : dayLabel || ''}</Text>
           <Text style={s.todayGoal}>{t('muscu.av_st_goal', { n: fmt(dayNeeds.kcal) })}</Text>
         </View>
         <Text style={s.kcalNum}>
@@ -385,14 +399,19 @@ export default function NutritionPanel() {
         </View>
       </Card>
 
-      <Text style={s.dayHead}>{t('muscu.av_day_title')}</Text>
-      <Text style={s.dayHeadSub}>
-        {t('muscu.av_day_subtitle', {
-          wake: clockLabel(v.wakeHour * 60),
-          train: clockLabel(v.trainHour * 60),
-          sleep: clockLabel(v.sleepHour * 60),
-        })}
+      <Text style={s.dayHead}>
+        {controlled ? t('muscu.wk_hours', { day: dayLabel || '' }) : t('muscu.av_day_title')}
       </Text>
+      {controlled ? null : (
+        <Text style={s.dayHeadSub}>
+          {t('muscu.av_day_subtitle', {
+            wake: clockLabel(v.wakeHour * 60),
+            train: clockLabel(v.trainHour * 60),
+            sleep: clockLabel(v.sleepHour * 60),
+          })}
+        </Text>
+      )}
+      {controlled ? <View style={{ height: 14 }} /> : null}
       <DayList items={dayItems} t={t} fmt={fmt} nameOf={nameOf} />
 
       {suggestion ? (

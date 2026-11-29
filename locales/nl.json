@@ -3039,7 +3039,18 @@
       "av_day_etirements": "Stretchen",
       "av_day_etirements_why": "10 rustige minuten om de getrainde spieren te ontspannen.",
       "av_day_dodo": "Naar bed",
-      "av_day_dodo_why": "{{n}} u slaap: 's nachts bouwt de spier zich op."
+      "av_day_dodo_why": "{{n}} u slaap: 's nachts bouwt de spier zich op.",
+      "hub_tab_semaine": "Mijn week",
+      "wk_hours": "{{day}}, uur per uur",
+      "wk_done": "Training gedaan",
+      "wk_missed": "Training niet gedaan",
+      "wk_sessionAt": "Training om {{hour}}",
+      "wk_sessionMeta_one": "{{min}} min, {{count}} oefening",
+      "wk_sessionMeta_other": "{{min}} min, {{count}} oefeningen",
+      "wk_sets": "{{n}} sets van {{reps}} herhalingen",
+      "wk_setsSec": "{{n}} sets van {{reps}} seconden",
+      "wk_atKg": " met {{kg}} kg",
+      "wk_start": "Training starten"
     }
   },
   "counts": {

@@ -3247,7 +3247,22 @@
       "av_day_etirements": "تمارين الإطالة",
       "av_day_etirements_why": "10 دقائق من الهدوء لإرخاء العضلات التي عملت.",
       "av_day_dodo": "النوم",
-      "av_day_dodo_why": "{{n}} ساعات من النوم: ففي الليل تُبنى العضلات."
+      "av_day_dodo_why": "{{n}} ساعات من النوم: ففي الليل تُبنى العضلات.",
+      "hub_tab_semaine": "أسبوعي",
+      "wk_hours": "{{day}}، ساعة بساعة",
+      "wk_done": "تمت الحصة",
+      "wk_missed": "لم تتم الحصة",
+      "wk_sessionAt": "الحصة الساعة {{hour}}",
+      "wk_sessionMeta_one": "{{min}} دقيقة، تمارين: {{count}}",
+      "wk_sessionMeta_other": "{{min}} دقيقة، تمارين: {{count}}",
+      "wk_sets": "{{n}} مجموعات من {{reps}} تكرارات",
+      "wk_setsSec": "{{n}} مجموعات من {{reps}} ثانية",
+      "wk_atKg": " بوزن {{kg}} كغ",
+      "wk_start": "بدء الحصة",
+      "wk_sessionMeta_few": "{{min}} دقيقة، تمارين: {{count}}",
+      "wk_sessionMeta_many": "{{min}} دقيقة، تمارين: {{count}}",
+      "wk_sessionMeta_two": "{{min}} دقيقة، تمارين: {{count}}",
+      "wk_sessionMeta_zero": "{{min}} دقيقة، تمارين: {{count}}"
     }
   },
   "counts": {

@@ -2979,7 +2979,18 @@
       "av_day_etirements": "ストレッチ",
       "av_day_etirements_why": "10分間、静かに行い、鍛えた筋肉をほぐします。",
       "av_day_dodo": "就寝",
-      "av_day_dodo_why": "睡眠{{n}}時間：筋肉は夜のあいだに作られます。"
+      "av_day_dodo_why": "睡眠{{n}}時間：筋肉は夜のあいだに作られます。",
+      "hub_tab_semaine": "今週",
+      "wk_hours": "{{day}}の時間割",
+      "wk_done": "トレーニング完了",
+      "wk_missed": "未実施のトレーニング",
+      "wk_sessionAt": "{{hour}}にトレーニング",
+      "wk_sessionMeta_one": "{{min}}分、{{count}}種目",
+      "wk_sessionMeta_other": "{{min}}分、{{count}}種目",
+      "wk_sets": "{{reps}}回 × {{n}}セット",
+      "wk_setsSec": "{{reps}}秒 × {{n}}セット",
+      "wk_atKg": "、{{kg}} kg",
+      "wk_start": "トレーニングを始める"
     }
   },
   "counts": {

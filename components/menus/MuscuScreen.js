@@ -1,25 +1,24 @@
 // Onglet Muscu : coach de musculation complet. Démarrage en trois écrans au premier lancement, puis quatre
-// volets (Séance, Programme, Progrès, Nutrition), les réglages, la séance en cours (lecteur paysage compris).
+// volets (Ma semaine jour par jour, Programme, Progrès), les réglages, la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js.
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { A, IconBtn, KeyboardDoneBar, SegmentTabs } from './muscu/kit';
+import { A, KeyboardDoneBar, SegmentTabs } from './muscu/kit';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
-import TodayPanel from './muscu/TodayPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import ProgressPanel from './muscu/ProgressPanel';
-import NutritionPanel from './muscu/NutritionPanel';
+import WeekPanel from './muscu/WeekPanel';
 import WorkoutScreen from './muscu/WorkoutScreen';
 import { muscuComplete } from '../../lib/menus/muscu';
 
-const TABS = ['seance', 'programme', 'progres', 'nutrition'];
+const TABS = ['semaine', 'programme', 'progres'];
 
-function Hub() {
+function Hub({ settingsTick }) {
   const { ready, t, profile, patchProfile, regenerate } = useMuscu();
-  const [tab, setTab] = useState('seance');
+  const [tab, setTab] = useState('semaine');
   const [settings, setSettings] = useState(false);
   // Démarrage : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à « C'est parti », même quand
   // la fiche devient complète en cours de route.
@@ -32,6 +31,13 @@ function Hub() {
   const tabH = useContext(BottomTabBarHeightContext);
   const bottomPad = Math.max(60, (tabH || 0) + 24);
 
+  // Roue des réglages du haut de l'écran Menus (une seule roue) : ouvre les réglages Muscu.
+  // Seuls les appuis après l'ouverture de l'onglet comptent (pas la valeur déjà là au montage).
+  const tick0 = useRef(settingsTick);
+  useEffect(() => {
+    if (settingsTick !== tick0.current) setSettings(true);
+  }, [settingsTick]);
+
   useEffect(() => {
     if (ready && !muscuComplete(profile)) setOnboarding(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -42,7 +48,7 @@ function Hub() {
     setBuilding(false);
     regenerate();
     setOnboarding(false);
-    setTab('seance');
+    setTab('semaine');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [building, profile]);
 
@@ -94,14 +100,6 @@ function Hub() {
       >
         {/* Bandeau collant : fond opaque, au-dessus du contenu qui défile. */}
         <View style={s.segWrap}>
-          <View style={s.gearRow}>
-            <IconBtn
-              name="settings-outline"
-              size={32}
-              onPress={() => setSettings(true)}
-              label={t('muscu.av_hub_settings')}
-            />
-          </View>
           <SegmentTabs
             value={tab}
             onChange={openTab}
@@ -110,10 +108,9 @@ function Hub() {
           />
         </View>
         <View style={s.body}>
-          {tab === 'seance' ? <TodayPanel onOpenWorkout={openWorkout} /> : null}
+          {tab === 'semaine' ? <WeekPanel onOpenWorkout={openWorkout} /> : null}
           {tab === 'programme' ? <ProgramPanel /> : null}
           {tab === 'progres' ? <ProgressPanel /> : null}
-          {tab === 'nutrition' ? <NutritionPanel /> : null}
         </View>
       </ScrollView>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
@@ -127,11 +124,11 @@ function Hub() {
   );
 }
 
-export default function MuscuScreen({ onOpenRecipe }) {
+export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
   return (
     <MuscuProvider onOpenRecipe={onOpenRecipe}>
       <KeyboardDoneBar />
-      <Hub />
+      <Hub settingsTick={settingsTick} />
     </MuscuProvider>
   );
 }
@@ -147,6 +144,5 @@ const s = StyleSheet.create({
     zIndex: 10,
   },
   seg: { padding: 2 },
-  gearRow: { alignItems: 'flex-end', marginBottom: 6 },
   body: { paddingHorizontal: 20, paddingTop: 8 },
 });

@@ -3037,7 +3037,18 @@
       "av_day_etirements": "Dehnen",
       "av_day_etirements_why": "10 ruhige Minuten, um die beanspruchten Muskeln zu entspannen.",
       "av_day_dodo": "Schlafengehen",
-      "av_day_dodo_why": "{{n}} Std. Schlaf: Im Schlaf wächst der Muskel."
+      "av_day_dodo_why": "{{n}} Std. Schlaf: Im Schlaf wächst der Muskel.",
+      "hub_tab_semaine": "Meine Woche",
+      "wk_hours": "{{day}}, Stunde für Stunde",
+      "wk_done": "Training erledigt",
+      "wk_missed": "Training nicht gemacht",
+      "wk_sessionAt": "Training um {{hour}}",
+      "wk_sessionMeta_one": "{{min}} Min., {{count}} Übung",
+      "wk_sessionMeta_other": "{{min}} Min., {{count}} Übungen",
+      "wk_sets": "{{n}} Sätze à {{reps}} Wiederholungen",
+      "wk_setsSec": "{{n}} Sätze à {{reps}} Sekunden",
+      "wk_atKg": " mit {{kg}} kg",
+      "wk_start": "Training starten"
     }
   },
   "counts": {

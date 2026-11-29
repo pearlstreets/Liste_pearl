@@ -3041,7 +3041,18 @@
       "av_day_etirements": "Stretching",
       "av_day_etirements_why": "10 quiet minutes to relax the muscles you worked.",
       "av_day_dodo": "Bedtime",
-      "av_day_dodo_why": "{{n}} h of sleep: muscle is built at night."
+      "av_day_dodo_why": "{{n}} h of sleep: muscle is built at night.",
+      "hub_tab_semaine": "My week",
+      "wk_hours": "{{day}}, hour by hour",
+      "wk_done": "Workout done",
+      "wk_missed": "Workout not done",
+      "wk_sessionAt": "Workout at {{hour}}",
+      "wk_sessionMeta_one": "{{min}} min, {{count}} exercise",
+      "wk_sessionMeta_other": "{{min}} min, {{count}} exercises",
+      "wk_sets": "{{n}} sets of {{reps}} reps",
+      "wk_setsSec": "{{n}} sets of {{reps}} seconds",
+      "wk_atKg": " at {{kg}} kg",
+      "wk_start": "Start the workout"
     }
   },
   "counts": {

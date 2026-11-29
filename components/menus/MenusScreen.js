@@ -33,6 +33,8 @@ function Inner({ navigation }) {
   const m = useMenus();
   const focused = useIsFocused();
   const [tab, setTab] = useState('week');
+  // Roue des réglages sur l'onglet Muscu : ouvre les réglages Muscu (compteur d'appuis).
+  const [muscuSettings, setMuscuSettings] = useState(0);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
 
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
@@ -132,7 +134,9 @@ function Inner({ navigation }) {
           ))}
         </View>
         <TouchableOpacity
-          onPress={() => push({ type: 'settings' })}
+          onPress={() =>
+            tab === 'muscu' ? setMuscuSettings((n) => n + 1) : push({ type: 'settings' })
+          }
           style={s.gear}
           hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           accessibilityRole="button"
@@ -165,7 +169,9 @@ function Inner({ navigation }) {
             onOpenBatch={openBatch}
           />
         ) : null}
-        {tab === 'muscu' ? <MuscuScreen onOpenRecipe={openRecipe} /> : null}
+        {tab === 'muscu' ? (
+          <MuscuScreen onOpenRecipe={openRecipe} settingsTick={muscuSettings} />
+        ) : null}
       </View>
 
       {monthOpen ? (

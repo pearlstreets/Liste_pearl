@@ -3059,7 +3059,18 @@
       "av_day_etirements": "Étirements",
       "av_day_etirements_why": "10 minutes au calme, pour détendre les muscles travaillés.",
       "av_day_dodo": "Coucher",
-      "av_day_dodo_why": "{{n}} h de sommeil : c'est la nuit que le muscle se construit."
+      "av_day_dodo_why": "{{n}} h de sommeil : c'est la nuit que le muscle se construit.",
+      "hub_tab_semaine": "Ma semaine",
+      "wk_hours": "{{day}}, heure par heure",
+      "wk_done": "Séance faite",
+      "wk_missed": "Séance non faite",
+      "wk_sessionAt": "Séance à {{hour}}",
+      "wk_sessionMeta_one": "{{min}} min, {{count}} exercice",
+      "wk_sessionMeta_other": "{{min}} min, {{count}} exercices",
+      "wk_sets": "{{n}} séries de {{reps}} répétitions",
+      "wk_setsSec": "{{n}} séries de {{reps}} secondes",
+      "wk_atKg": " à {{kg}} kg",
+      "wk_start": "Commencer la séance"
     }
   },
   "counts": {

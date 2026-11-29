@@ -2979,7 +2979,18 @@
       "av_day_etirements": "拉伸",
       "av_day_etirements_why": "10分钟安静放松，舒缓锻炼过的肌肉。",
       "av_day_dodo": "就寝",
-      "av_day_dodo_why": "睡眠{{n}}小时：肌肉是在夜间生长的。"
+      "av_day_dodo_why": "睡眠{{n}}小时：肌肉是在夜间生长的。",
+      "hub_tab_semaine": "我的一周",
+      "wk_hours": "{{day}}，按小时安排",
+      "wk_done": "训练已完成",
+      "wk_missed": "训练未完成",
+      "wk_sessionAt": "{{hour}} 训练",
+      "wk_sessionMeta_one": "{{min}} 分钟，{{count}} 个动作",
+      "wk_sessionMeta_other": "{{min}} 分钟，{{count}} 个动作",
+      "wk_sets": "{{n}} 组，每组 {{reps}} 次",
+      "wk_setsSec": "{{n}} 组，每组 {{reps}} 秒",
+      "wk_atKg": "，{{kg}} 公斤",
+      "wk_start": "开始训练"
     }
   },
   "counts": {

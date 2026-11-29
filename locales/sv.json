@@ -3037,7 +3037,18 @@
       "av_day_etirements": "Stretching",
       "av_day_etirements_why": "10 lugna minuter för att slappna av i de muskler du tränat.",
       "av_day_dodo": "Läggdags",
-      "av_day_dodo_why": "{{n}} timmars sömn: det är under natten som muskeln byggs upp."
+      "av_day_dodo_why": "{{n}} timmars sömn: det är under natten som muskeln byggs upp.",
+      "hub_tab_semaine": "Min vecka",
+      "wk_hours": "{{day}}, timme för timme",
+      "wk_done": "Pass klart",
+      "wk_missed": "Pass inte gjort",
+      "wk_sessionAt": "Pass kl. {{hour}}",
+      "wk_sessionMeta_one": "{{min}} min, {{count}} övning",
+      "wk_sessionMeta_other": "{{min}} min, {{count}} övningar",
+      "wk_sets": "{{n}} set med {{reps}} repetitioner",
+      "wk_setsSec": "{{n}} set med {{reps}} sekunder",
+      "wk_atKg": " med {{kg}} kg",
+      "wk_start": "Starta passet"
     }
   },
   "counts": {

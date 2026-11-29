@@ -3147,7 +3147,22 @@
       "av_day_etirements": "Растяжка",
       "av_day_etirements_why": "10 спокойных минут, чтобы расслабить проработанные мышцы.",
       "av_day_dodo": "Отход ко сну",
-      "av_day_dodo_why": "{{n}} ч сна: именно ночью растут мышцы."
+      "av_day_dodo_why": "{{n}} ч сна: именно ночью растут мышцы.",
+      "hub_tab_semaine": "Моя неделя",
+      "wk_hours": "{{day}}, по часам",
+      "wk_done": "Тренировка выполнена",
+      "wk_missed": "Тренировка не выполнена",
+      "wk_sessionAt": "Тренировка в {{hour}}",
+      "wk_sessionMeta_one": "{{min}} мин, упражнений: {{count}}",
+      "wk_sessionMeta_other": "{{min}} мин, упражнений: {{count}}",
+      "wk_sets": "Подходы: {{n}} × {{reps}} повт.",
+      "wk_setsSec": "Подходы: {{n}} × {{reps}} с",
+      "wk_atKg": " с весом {{kg}} кг",
+      "wk_start": "Начать тренировку",
+      "wk_sessionMeta_few": "{{min}} мин, упражнений: {{count}}",
+      "wk_sessionMeta_many": "{{min}} мин, упражнений: {{count}}",
+      "wk_sessionMeta_two": "{{min}} мин, упражнений: {{count}}",
+      "wk_sessionMeta_zero": "{{min}} мин, упражнений: {{count}}"
     }
   },
   "counts": {

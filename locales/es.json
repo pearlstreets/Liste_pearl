@@ -3065,7 +3065,18 @@
       "av_day_etirements": "Estiramientos",
       "av_day_etirements_why": "10 minutos de calma para relajar los músculos trabajados.",
       "av_day_dodo": "Acostarse",
-      "av_day_dodo_why": "{{n}} h de sueño: es por la noche cuando el músculo se construye."
+      "av_day_dodo_why": "{{n}} h de sueño: es por la noche cuando el músculo se construye.",
+      "hub_tab_semaine": "Mi semana",
+      "wk_hours": "{{day}}, hora a hora",
+      "wk_done": "Sesión hecha",
+      "wk_missed": "Sesión no hecha",
+      "wk_sessionAt": "Sesión a las {{hour}}",
+      "wk_sessionMeta_one": "{{min}} min, {{count}} ejercicio",
+      "wk_sessionMeta_other": "{{min}} min, {{count}} ejercicios",
+      "wk_sets": "{{n}} series de {{reps}} repeticiones",
+      "wk_setsSec": "{{n}} series de {{reps}} segundos",
+      "wk_atKg": " con {{kg}} kg",
+      "wk_start": "Empezar la sesión"
     }
   },
   "counts": {
