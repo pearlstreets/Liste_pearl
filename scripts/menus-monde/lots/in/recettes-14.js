@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'jalebi-adapte-spirales-frites-sirop-safran',
-    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 470, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 640, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'farine 150 g, maizena 1 cs, yaourt 1 u, levure 0.5 cc, sucre 300 g, safran 0.25 cc, cardamome 0.5 cc, citron 1 u, huile-tournesol 1000 ml',
+    ing: 'farine 150 g, maizena 1 cs, yaourt 1 u, levure 0.5 cc, sucre 300 g, safran 0.25 cc, cardamome 0.5 cc, citron 1 u, huile-tournesol 5 cs',
     timers: { 0: [1800, 'repos'], 1: [360, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ['Jalebi adapté, spirales frites croustillantes au sirop safrané',
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'nariyal-barfi-fondant-coco-cardamome',
-    course: 'dessert', timeMin: 140, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 140, difficulty: 1, kcal: 690, protein: 11, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'beurre 30 g, noix-coco-rapee 200 g, lait-concentre-sucre 300 g, lait 100 ml, cardamome 0.5 cc, pistache 20 g',
     timers: { 0: [180, 'feu'], 1: [600, 'feu'], 3: [7200, 'repos'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'kaju-katli-losanges-noix-cajou',
-    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 360, protein: 8, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 530, protein: 11, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['batch'],
     ing: 'noix-de-cajou 250 g, sucre 125 g, beurre 10 g, cardamome 0.25 cc',
     timers: { 1: [240, 'feu'], 2: [240, 'feu'] },

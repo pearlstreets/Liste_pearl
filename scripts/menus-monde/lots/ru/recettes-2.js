@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'pirozhki-briochettes-farcies-boeuf-oignon',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 680, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 940, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 500 g, lait 250 ml, levure-boulangere 2 cc, sucre 15 g, oeuf 2 u, beurre 60 g, sel 1 cc, boeuf-hache 400 g, oignon 200 g, huile-tournesol 2 cs, poivre 0.5 cc, aneth 10 g',
     timers: { 0: [3600, 'repos'], 1: [900, 'feu'], 2: [1200, 'repos'], 3: [1200, 'four'] },

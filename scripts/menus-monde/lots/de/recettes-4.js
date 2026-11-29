@@ -353,7 +353,7 @@ module.exports = [
   },
   {
     id: 'rote-gruetze-fruits-rouges',
-    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 230, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 290, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'cerise 300 g, sucre 80 g, maizena 3 cs, framboise-surgelee 300 g, fraise 200 g, creme 100 ml',
     timers: { 0: [300, 'feu'], 3: [7200, 'repos'] },

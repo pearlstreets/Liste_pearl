@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'papet-vaudois-poireaux-saucisse-fumee',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 650, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 890, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'poireau 1200 g, pomme-de-terre 800 g, saucisse-fumee 600 g, beurre 30 g, vin-blanc 100 ml, bouillon 1 u, creme 100 ml, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'] },

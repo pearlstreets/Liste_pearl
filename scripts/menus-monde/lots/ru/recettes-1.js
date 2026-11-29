@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'pelmeni-raviolis-russes-boeuf-porc',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 640, protein: 30, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 850, protein: 38, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'farine 400 g, oeuf 1 u, sel 1 cc, boeuf-hache 300 g, porc-hache 200 g, oignon 150 g, poivre 0.5 cc, beurre 30 g, creme-fraiche 200 ml, aneth 10 g',
     timers: { 0: [1800, 'repos'], 3: [300, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'blinis-russes-levure-creme-confiture',
-    course: 'petit-dejeuner', timeMin: 110, difficulty: 2, kcal: 560, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 110, difficulty: 2, kcal: 760, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 250 g, lait 600 ml, oeuf 2 u, levure-boulangere 1 cc, sucre 20 g, sel 0.5 cc, beurre 50 g, huile-tournesol 2 cs, creme-fraiche 200 ml, confiture 150 g',
     timers: { 0: [3600, 'repos'], 1: [1200, 'repos'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'salade-olivier-russe-jambon-cornichons',
-    course: 'entree', timeMin: 100, difficulty: 1, kcal: 480, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 100, difficulty: 1, kcal: 690, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'pomme-de-terre 600 g, carotte 200 g, oeuf 4 u, petits-pois 200 g, cornichon 150 g, jambon-blanc 200 g, oignon-nouveau 50 g, mayonnaise 200 g, aneth 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [300, 'feu'], 3: [3600, 'repos'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'shchi-soupe-russe-chou-boeuf',
-    course: 'plat', timeMin: 140, difficulty: 1, kcal: 400, protein: 30, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 140, difficulty: 1, kcal: 540, protein: 30, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'boeuf-paleron 500 g, chou 600 g, pomme-de-terre 300 g, carotte 150 g, oignon 150 g, tomate-concassee 400 g, laurier 2 u, ail 2 u, huile-tournesol 2 cs, aneth 10 g, creme-fraiche 150 ml, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [5400, 'feu'], 1: [900, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },

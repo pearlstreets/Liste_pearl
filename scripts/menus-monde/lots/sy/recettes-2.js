@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'mamoul-adapte-gateaux-semoule-dattes-fleur-oranger',
-    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 560, protein: 7, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 780, protein: 10, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four'],
     ing: 'semoule 250 g, farine 60 g, beurre 150 g, sucre 40 g, levure 2 g, eau-fleur-oranger 2 cs, eau-rose 1 cs, datte 250 g, cannelle 0.5 cc',
     timers: { 0: [3600, 'repos'], 4: [1020, 'four'] },

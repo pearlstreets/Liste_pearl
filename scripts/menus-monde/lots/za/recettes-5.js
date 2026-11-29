@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'hertzoggies-tartelettes-abricot-meringue-coco',
-    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 470, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 1020, protein: 14, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'farine 250 g, beurre 125 g, sucre 120 g, oeuf 3 u, levure 1 cc, confiture 200 g, noix-coco-rapee 150 g, sel 0.25 cc',
     timers: { 3: [1200, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'pampoenkoekies-beignets-potiron-sucre-cannelle',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 300, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 450, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'enfants', 'economique'],
     ing: 'potiron 600 g, farine 120 g, oeuf 2 u, levure 2 cc, sel 0.25 cc, sucre 60 g, cannelle 2 cc, huile-tournesol 6 cs',
     timers: { 0: [1200, 'feu'], 2: [240, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'mealie-bread-pain-mais-doux-vapeur',
-    course: 'entree', timeMin: 80, difficulty: 1, kcal: 410, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 1, kcal: 540, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'mais 570 g, farine 250 g, oeuf 2 u, sucre 40 g, levure 3 cc, sel 1 cc, beurre 40 g, lait 100 ml',
     timers: { 2: [3600, 'feu'], 3: [600, 'repos'] },

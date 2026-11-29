@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'nasi-katok-poulet-frit-curcuma-sambal-riz',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 960, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'cuisse-poulet 800 g, ail 4 u, curcuma 1 cc, sel 1.5 cc, maizena 3 cs, huile-tournesol 500 ml, riz 300 g, piment-frais 6 u, echalote 100 g, tomate 150 g, sucre 15 g',
+    ing: 'cuisse-poulet 800 g, ail 4 u, curcuma 1 cc, sel 1.5 cc, maizena 3 cs, huile-tournesol 10 cs, riz 300 g, piment-frais 6 u, echalote 100 g, tomate 150 g, sucre 15 g',
     timers: { 0: [1800, 'repos'], 2: [600, 'feu'], 3: [900, 'feu'] },
     t: {
       fr: ['Nasi katok, poulet frit au curcuma, sambal et riz du Brunei',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'udang-sambal-serai-crevettes-citronnelle-piment',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 380, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 550, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'crevette 600 g, citronnelle 3 u, piment-frais 5 u, echalote 120 g, ail 3 u, tamarin 1 cc, sucre 15 g, huile-tournesol 3 cs, sel 1 cc, riz 300 g',
     timers: { 2: [480, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'ayam-masak-kicap-poulet-sauce-soja-sucree-pommes-de-terre',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 610, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 770, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'batch'],
     ing: 'cuisse-poulet 800 g, pomme-de-terre 400 g, oignon 200 g, ail 3 u, gingembre 20 g, badiane 2 g, cannelle 0.5 cc, sauce-soja 4 cs, kecap-manis 3 cs, huile-tournesol 3 cs, riz 300 g',
     timers: { 3: [1800, 'feu'] },
@@ -314,7 +314,7 @@ module.exports = [
     id: 'kuih-cincin-anneaux-frits-sucre-roux-brunei',
     course: 'dessert', timeMin: 70, difficulty: 2, kcal: 360, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['economique'],
-    ing: 'farine 250 g, sucre-roux 100 g, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'farine 250 g, sucre-roux 100 g, sel 0.25 cc, huile-tournesol 2 cs',
     timers: { 1: [1800, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Kuih cincin, anneaux frits au sucre roux du Brunei',

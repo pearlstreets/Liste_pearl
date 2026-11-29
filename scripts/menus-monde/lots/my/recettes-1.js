@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nasi-lemak-riz-coco-sambal-anchois',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 780, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1010, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
     ing: 'riz 300 g, lait-coco 400 ml, gingembre 15 g, extrait-pandan 0.5 cc, sel 1.5 cc, anchois 100 g, cacahuete 100 g, huile-tournesol 6 cs, piment-frais 6 u, echalote 150 g, ail 3 u, tamarin 1 cc, sucre-roux 2 cs, oeuf 4 u, concombre 1 u',
     timers: { 0: [900, 'feu'], 1: [180, 'feu'], 2: [600, 'feu'], 3: [300, 'feu'], 4: [540, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'laksa-curry-crevettes-tofu-nouilles-coco',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 680, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 900, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'crevette 400 g, tofu 200 g, nouilles-riz 250 g, lait-coco 400 ml, bouillon 1 u, echalote 100 g, ail 3 u, gingembre 20 g, citronnelle 2 u, piment-frais 4 u, curcuma 1 cc, cacahuete 30 g, curry 1 cs, sucre-roux 1 cs, sel 1 cc, huile-tournesol 3 cs, oeuf 4 u, germes-soja 150 g, menthe 15 g, citron-vert 2 u',
     timers: { 1: [480, 'feu'], 2: [840, 'feu'], 3: [540, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'roti-canai-feuillete-dhal-lentilles',
-    course: 'petit-dejeuner', timeMin: 300, difficulty: 3, kcal: 720, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 300, difficulty: 3, kcal: 1040, protein: 29, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
     ing: 'farine 500 g, sucre 20 g, sel 1.5 cc, oeuf 1 u, lait 100 ml, beurre 80 g, huile-tournesol 6 cs, lentilles-corail 200 g, oignon 150 g, ail 2 u, gingembre 15 g, curcuma 0.5 cc, cumin 1 cc, tomate 150 g, piment-frais 1 u',
     timers: { 0: [14400, 'repos'], 1: [1200, 'feu'], 3: [240, 'feu'] },

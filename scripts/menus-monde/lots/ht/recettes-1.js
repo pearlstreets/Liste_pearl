@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'griot-haitien-porc-marine-agrumes-frit',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 890, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'porc-echine 1200 g, orange 300 g, citron-vert 3 u, oignon 150 g, echalote 50 g, ail 4 u, piment-frais 1 u, thym 1 cc, persil 20 g, oignon-nouveau 50 g, huile-tournesol 6 cs, sel 1 cc, poivre 1 cc',
     timers: { 1: [7200, 'repos'], 2: [3600, 'feu'], 3: [480, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'pikliz-haitien-chou-carotte-piment-vinaigre',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 40, protein: 1, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 90, protein: 2, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['sans-cuisson', 'leger', 'economique'],
     ing: 'chou 400 g, carotte 150 g, oignon 100 g, piment-frais 3 u, ail 2 u, vinaigre 400 ml, citron-vert 1 u, sel 1 cc',
     t: {
@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'bouyon-haitien-boeuf-tubercules-boulettes-farine',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 640, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 850, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 800 g, citron-vert 2 u, ail 4 u, thym 1 cc, igname 300 g, taro 300 g, plantain 300 g, pomme-de-terre 300 g, carotte 200 g, chou 300 g, concentre-tomate 30 g, piment-frais 1 u, oignon 150 g, farine 150 g, epinard 200 g, sel 2 cc, poivre 1 cc',
     timers: { 0: [1800, 'repos'], 1: [4500, 'feu'], 3: [1500, 'feu'], 4: [300, 'feu'] },
@@ -310,7 +310,7 @@ module.exports = [
   },
   {
     id: 'legim-haitien-boeuf-aubergine-chou-ecrase',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 520, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 720, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 600 g, citron-vert 1 u, ail 4 u, thym 1 cc, huile-tournesol 3 cs, oignon 150 g, concentre-tomate 30 g, aubergine 500 g, chou 400 g, carotte 200 g, epinard 200 g, piment-frais 1 u, persil 20 g, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [2700, 'feu'], 2: [2100, 'feu'] },

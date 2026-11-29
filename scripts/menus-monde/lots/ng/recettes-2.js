@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'dodo-plantains-frits-oeufs-tomate',
-    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 490, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 690, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'plantain 800 g, huile-tournesol 8 cs, oeuf 6 u, tomate 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc',
     timers: { 1: [360, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'] },

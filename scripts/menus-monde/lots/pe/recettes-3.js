@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'pollo-a-la-brasa-poulet-roti-peruvien-pommes-de-terre',
-    course: 'plat', timeMin: 180, difficulty: 1, kcal: 820, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 1, kcal: 830, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'sauce-soja 4 cs, citron-vert 3 u, ail 4 u, cumin 1 cc, paprika 2 cc, origan 1 cc, poivre 1 cc, huile-tournesol 4 cs, biere 100 ml, sel 1.5 cc, cuisse-poulet 1400 g, pomme-de-terre 800 g, salade 1 u',
     timers: { 1: [7200, 'repos'], 2: [2700, 'four'] },

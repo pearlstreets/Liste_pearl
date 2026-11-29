@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pastelon-portoricain-plantain-mur-boeuf-fromage',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 720, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 1100, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch', 'enfants'],
     ing: 'plantain 1200 g, boeuf-hache 500 g, oignon 150 g, poivron 150 g, ail 3 u, coriandre 20 g, olives 50 g, coulis-tomate 200 ml, origan 1 cc, cumin 0.5 cc, mozzarella 200 g, oeuf 2 u, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1200, 'feu'], 3: [1800, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'asopao-de-pollo-portoricain-riz-olives-capres',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 560, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 680, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, riz 200 g, oignon 150 g, poivron 150 g, ail 4 u, coriandre 30 g, concentre-tomate 40 g, olives 50 g, capres 1 cs, origan 1 cc, petits-pois 150 g, bouillon 1 u, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [1800, 'feu'], 3: [1200, 'feu'] },
@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'sorullitos-de-maiz-portoricains-fromage-mayoketchup',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 430, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 560, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'polenta 250 g, emmental 120 g, sucre 20 g, sel 1 cc, huile-tournesol 500 ml, mayonnaise 4 cs, ketchup 2 cs, ail 1 u',
+    ing: 'polenta 250 g, emmental 120 g, sucre 20 g, sel 1 cc, huile-tournesol 3 cs, mayonnaise 4 cs, ketchup 2 cs, ail 1 u',
     timers: { 0: [300, 'feu'], 3: [600, 'feu'] },
     t: {
       fr: ['Sorullitos de maíz, bâtonnets portoricains de maïs au fromage et mayoketchup',
@@ -225,9 +225,9 @@ module.exports = [
   },
   {
     id: 'alcapurrias-portoricaines-taro-plantain-boeuf',
-    course: 'entree', timeMin: 80, difficulty: 3, kcal: 520, protein: 18, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 3, kcal: 880, protein: 18, leftoverOk: false, keepDays: 1, freezable: true,
     tags: ['batch'],
-    ing: 'taro 500 g, plantain 500 g, boeuf-hache 300 g, oignon 100 g, poivron 100 g, ail 3 u, coriandre 20 g, olives 40 g, origan 1 cc, paprika 2 cc, concentre-tomate 30 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'taro 500 g, plantain 500 g, boeuf-hache 300 g, oignon 100 g, poivron 100 g, ail 3 u, coriandre 20 g, olives 40 g, origan 1 cc, paprika 2 cc, concentre-tomate 30 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 11 cs',
     timers: { 0: [900, 'feu'], 2: [1800, 'repos'], 3: [900, 'feu'] },
     t: {
       fr: ['Alcapurrias portoricaines, beignets de taro et plantain vert farcis au bœuf',
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'arroz-con-dulce-portoricain-coco-gingembre-raisins',
-    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 480, protein: 6, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 810, protein: 9, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['hiver', 'enfants'],
     ing: 'riz 250 g, lait-coco 800 ml, sucre-roux 150 g, gingembre 30 g, cannelle 1 cc, raisins-secs 80 g, sel 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [1200, 'feu'], 2: [900, 'feu'] },

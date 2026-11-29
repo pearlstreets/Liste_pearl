@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'oxtail-stew-queue-boeuf-haricots-blancs',
-    course: 'plat', timeMin: 270, difficulty: 2, kcal: 780, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 270, difficulty: 2, kcal: 900, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'queue-boeuf 1500 g, haricots-blancs 250 g, oignon 200 g, oignon-nouveau 50 g, ail 4 u, gingembre 15 g, carotte 200 g, tomate 200 g, piment-frais 1 u, thym 1 cc, piment-jamaique 1 cc, sauce-soja 3 cs, sucre-roux 1 cs, huile-tournesol 3 cs, maizena 1 cs, sel 1 cc, poivre 1 cc, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [10800, 'feu'], 3: [1800, 'feu'] },
@@ -78,7 +78,7 @@ module.exports = [
     id: 'festival-beignets-sucres-jamaicains-mais',
     course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 250 g, polenta 100 g, sucre 40 g, levure 1 cc, sel 0.5 cc, lait 200 ml, vanille 1 cc, huile-tournesol 10 cs',
+    ing: 'farine 250 g, polenta 100 g, sucre 40 g, levure 1 cc, sel 0.5 cc, lait 200 ml, vanille 1 cc, huile-tournesol 3 cs',
     timers: { 1: [900, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ['Festival, beignets sucrés jamaïcains à la farine de maïs',
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'patties-jamaicains-chaussons-boeuf-epice',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1160, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 400 g, curcuma 1 cc, curry 1 cs, beurre 200 g, sel 1 cc, boeuf-hache 500 g, oignon 150 g, ail 2 u, piment-frais 1 u, oignon-nouveau 50 g, thym 1 cc, piment-jamaique 0.5 cc, chapelure 40 g, huile-tournesol 2 cs, poivre 0.5 cc, oeuf 1 u',
     timers: { 0: [1800, 'repos'], 1: [1080, 'feu'], 3: [1500, 'four'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'callaloo-jamaicain-adapte-epinards-tomate-thym',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 110, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 160, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger'],
     ing: 'epinard 800 g, oignon 150 g, tomate 200 g, ail 3 u, thym 0.5 cc, piment-frais 1 u, oignon-nouveau 50 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [300, 'feu'], 2: [480, 'feu'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'bammy-adapte-galettes-manioc-lait-coco',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 380, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 620, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'manioc 1000 g, sel 1 cc, lait-coco 200 ml, huile-tournesol 4 cs',
     timers: { 1: [600, 'feu'], 2: [300, 'repos'], 3: [360, 'feu'] },

@@ -92,7 +92,7 @@ module.exports = [
     id: 'koeksisters-adaptees-tresses-frites-sirop-citron-gingembre',
     course: 'dessert', timeMin: 110, difficulty: 3, kcal: 620, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants'],
-    ing: 'sucre 300 g, citron 1 u, gingembre 15 g, cannelle 0.5 cc, farine 250 g, levure 2 cc, sel 0.25 cc, beurre 30 g, lait 120 ml, huile-tournesol 20 cs',
+    ing: 'sucre 300 g, citron 1 u, gingembre 15 g, cannelle 0.5 cc, farine 250 g, levure 2 cc, sel 0.25 cc, beurre 30 g, lait 120 ml, huile-tournesol 5 cs',
     timers: { 0: [3600, 'repos'], 1: [1800, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ['Koeksisters adaptées, tresses frites au sirop citronné et au gingembre',
@@ -252,9 +252,9 @@ module.exports = [
   },
   {
     id: 'vetkoek-pains-frits-boeuf-hache-curry',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 820, protein: 35, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 1040, protein: 35, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'hiver'],
-    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 15 g, sel 1 cc, huile-tournesol 20 cs, boeuf-hache 500 g, oignon 150 g, ail 2 u, curry 1 cs, tomate 200 g, carotte 150 g, petits-pois 100 g',
+    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 15 g, sel 1 cc, huile-tournesol 10 cs, boeuf-hache 500 g, oignon 150 g, ail 2 u, curry 1 cs, tomate 200 g, carotte 150 g, petits-pois 100 g',
     timers: { 0: [3600, 'repos'], 2: [900, 'feu'], 3: [480, 'feu'] },
     t: {
       fr: ['Vetkoek, petits pains frits garnis de bœuf haché au curry',

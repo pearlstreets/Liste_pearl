@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bouillabaisse-marseillaise-simplifiee-rouille',
-    course: 'plat', timeMin: 80, difficulty: 3, kcal: 580, protein: 46, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 3, kcal: 990, protein: 59, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'dorade 2 u, merlu 400 g, filet-bar 300 g, oignon 200 g, poireau 200 g, fenouil 300 g, tomate 500 g, ail 4 u, orange 200 g, thym 1 cc, laurier 2 u, safran 0.3 g, huile-olive 10 cs, pomme-de-terre 600 g, oeuf 1 u, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, baguette 1 u',
     timers: { 1: [1800, 'feu'], 2: [1260, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'brandade-morue-parmentiere-nimoise',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 530, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 850, protein: 70, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'morue-salee 500 g, pomme-de-terre 400 g, lait 300 ml, ail 3 u, huile-olive 8 cs, laurier 1 u, thym 1 cc, poivre 0.5 cc, baguette 1 u, salade 1 u',
     timers: { 1: [480, 'feu'], 3: [600, 'four'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'fiadone-corse-citron-ricotta',
-    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 380, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 480, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'ricotta 500 g, oeuf 5 u, sucre 150 g, citron 1 u, beurre 10 g',
     timers: { 3: [2400, 'four'] },

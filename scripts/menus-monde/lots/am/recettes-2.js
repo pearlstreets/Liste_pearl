@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gata-brioches-roulees-garniture-khoriz-vanille',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 640, protein: 10, leftoverOk: true, keepDays: 6, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 940, protein: 14, leftoverOk: true, keepDays: 6, freezable: true,
     tags: ['four'],
     ing: 'farine 400 g, beurre 200 g, yaourt 1 u, oeuf 2 u, sucre 150 g, sucre-vanille 8 g, levure 5 g, sel 1 g',
     timers: { 0: [1800, 'repos'], 3: [1620, 'four'] },

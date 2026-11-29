@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'qi-guo-ji-poulet-vapeur-en-pot-yunnan',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 380, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 620, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'leger'],
     ing: 'cuisse-poulet 1000 g, gingembre 30 g, shiitake 150 g, oignon-nouveau 30 g, vin-shaoxing 2 cs, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [180, 'feu'], 2: [7200, 'feu'] },
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'guo-bao-rou-porc-croustillant-aigre-doux-dongbei',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 840, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'porc-filet 500 g, sel 0.5 cc, vin-shaoxing 1 cs, maizena 8 cs, huile-tournesol 600 ml, sucre 60 g, vinaigre 4 cs, sauce-soja 1 cs, gingembre 10 g, ail 2 u, carotte 50 g, coriandre 10 g, riz 300 g',
+    ing: 'porc-filet 500 g, sel 0.5 cc, vin-shaoxing 1 cs, maizena 8 cs, huile-tournesol 7 cs, sucre 60 g, vinaigre 4 cs, sauce-soja 1 cs, gingembre 10 g, ail 2 u, carotte 50 g, coriandre 10 g, riz 300 g',
     timers: { 0: [600, 'repos'], 1: [240, 'feu'] },
     t: {
       fr: ['Guo bao rou, porc croustillant aigre-doux du Nord-Est',
@@ -224,9 +224,9 @@ module.exports = [
   },
   {
     id: 'ba-si-di-gua-patates-douces-caramel-file',
-    course: 'dessert', timeMin: 35, difficulty: 3, kcal: 360, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 3, kcal: 500, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['automne'],
-    ing: 'patate-douce 600 g, maizena 2 cs, huile-tournesol 500 ml, sucre 150 g, sesame 1 cs',
+    ing: 'patate-douce 600 g, maizena 2 cs, huile-tournesol 5 cs, sucre 150 g, sesame 1 cs',
     timers: { 1: [360, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ['Ba si di gua, patates douces au caramel filé',

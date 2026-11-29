@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ca-phe-sua-da-cafe-glace-lait-concentre',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 140, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 200, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'cafe-moulu 8 cs, lait-concentre-sucre 120 g, glacons 16 u',
     timers: { 1: [300, 'repos'] },

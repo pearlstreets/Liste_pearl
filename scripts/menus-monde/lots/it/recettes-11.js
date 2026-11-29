@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'crostata-di-marmellata-pate-sablee-maison',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 460, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 930, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['enfants', 'four'],
     ing: 'farine 300 g, beurre 150 g, sucre 100 g, oeuf 2 u, citron 1 u, levure 1 cc, confiture 370 g',
     timers: { 1: [1800, 'repos'], 3: [2100, 'four'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'amaretti-morbidi-amande-citron',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 330, protein: 9, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 610, protein: 17, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'batch'],
     ing: 'amande-poudre 250 g, sucre 180 g, oeuf 2 u, citron 1 u',
     timers: { 3: [900, 'four'] },
@@ -301,7 +301,7 @@ module.exports = [
   },
   {
     id: 'torta-della-nonna-toscane-citron-pignons',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 520, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 860, protein: 19, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'printemps'],
     ing: 'pate-sablee 2 u, lait 500 ml, oeuf 4 u, sucre 120 g, maizena 4 cs, citron 1 u, pignons-de-pin 40 g',
     timers: { 3: [2400, 'four'] },

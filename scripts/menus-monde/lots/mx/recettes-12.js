@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'hot-dogs-sonorenses-saucisses-bacon-haricots-avocat',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 720, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 1270, protein: 47, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'saucisse-fumee 480 g, bacon 160 g, baguette 2 u, haricots-rouges 265 g, tomate 200 g, oignon 100 g, avocat 2 u, citron-vert 1 u, mayonnaise 4 cs, moutarde 2 cs, piment-frais 2 u, sel 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'] },
@@ -352,7 +352,7 @@ module.exports = [
   },
   {
     id: 'ceviche-acapulqueno-poisson-tomate-olives',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 300, protein: 29, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 640, protein: 29, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'cabillaud 600 g, citron-vert 8 u, tomate 300 g, oignon 100 g, piment-frais 2 u, olives 60 g, ketchup 4 cs, jus-orange 100 ml, coriandre 20 g, sel 1 cc, avocat 2 u, tortilla-mais 8 u',
     timers: { 0: [1800, 'repos'], 2: [480, 'four'] },

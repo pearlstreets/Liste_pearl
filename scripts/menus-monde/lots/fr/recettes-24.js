@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'charlotte-fraises-biscuits-cuillere-mousse',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 430, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 670, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['printemps', 'ete', 'sans-cuisson'],
     ing: 'biscuits-cuiller 200 g, fraise 600 g, creme 400 ml, sucre 120 g, gelatine 4 u, citron 1 u',
     timers: { 4: [21600, 'repos'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'charlotte-chocolat-mousse-biscuits-cuillere',
-    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 520, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 770, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'sans-cuisson'],
     ing: 'biscuits-cuiller 200 g, chocolat-noir 200 g, oeuf 4 u, creme 200 ml, sucre 80 g, cacao 10 g',
     timers: { 4: [21600, 'repos'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'bavarois-framboises-creme-anglaise-gelifiee',
-    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 400, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 520, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'framboise-surgelee 500 g, lait 250 ml, oeuf 3 u, sucre 130 g, gelatine 6 u, creme 300 ml',
     timers: { 4: [21600, 'repos'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'fraisier-genoise-creme-mousseline-vanille',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 620, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 980, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'printemps'],
     ing: 'oeuf 7 u, sucre 260 g, farine 120 g, lait 500 ml, maizena 4 cs, vanille 1 cc, beurre 150 g, fraise 600 g, sucre-glace 1 cs',
     timers: { 0: [1500, 'four'], 4: [14400, 'repos'] },
@@ -351,7 +351,7 @@ module.exports = [
   },
   {
     id: 'opera-simplifie-cafe-ganache-chocolat',
-    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 690, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 1350, protein: 21, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'oeuf 4 u, amande-poudre 100 g, sucre-glace 180 g, farine 30 g, beurre 200 g, cafe 3 cs, sucre 60 g, chocolat-noir 250 g, creme 150 ml',
     timers: { 0: [720, 'four'], 4: [10800, 'repos'] },

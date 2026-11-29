@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'kdra-poulet-pois-chiches-amandes-oignons',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 680, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 870, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1200 g, oignon 700 g, pois-chiches 265 g, amande 100 g, beurre 50 g, huile-olive 2 cs, safran 0.25 cc, cannelle 1 cc, persil 20 g, sel 1 cc, poivre 1 cc',
     timers: { 1: [1800, 'feu'], 2: [1800, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'tagine-kefta-sardines-sauce-tomate-chermoula',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 420, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 390, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'sardine-fraiche 800 g, coriandre 30 g, persil 20 g, ail 4 u, cumin 2 cc, paprika 2 cc, piment 0.5 cc, tomate 800 g, huile-olive 4 cs, citron 1 u, sel 1 cc',
     timers: { 2: [300, 'feu'], 3: [900, 'feu'] },

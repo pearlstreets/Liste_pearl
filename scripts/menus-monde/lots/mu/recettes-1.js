@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'vindaye-poisson-mauricien-moutarde-curcuma',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 470, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 730, protein: 43, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'steak-thon 600 g, oignon 300 g, ail 4 u, gingembre 20 g, piment-frais 2 u, graines-moutarde 2 cc, curcuma 2 cc, vinaigre 4 cs, huile-tournesol 6 cs, sel 1 cc, riz 300 g',
     timers: { 0: [360, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'], 4: [1800, 'repos'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'cari-poulet-mauricien-massala-pommes-de-terre',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 610, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 890, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 1000 g, pomme-de-terre 500 g, oignon 200 g, tomate 300 g, ail 4 u, gingembre 20 g, garam-masala 2 cs, curcuma 1 cc, cumin 1 cc, thym 1 cc, coriandre 20 g, huile-tournesol 4 cs, sel 1 cc, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'], 3: [2100, 'feu'] },
@@ -352,7 +352,7 @@ module.exports = [
     id: 'gateaux-piments-mauriciens-pois-casses',
     course: 'entree', timeMin: 40, difficulty: 2, kcal: 290, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique', 'enfants'],
-    ing: 'pois-casses 250 g, oignon-nouveau 60 g, coriandre 20 g, piment-frais 2 u, cumin 1 cc, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'pois-casses 250 g, oignon-nouveau 60 g, coriandre 20 g, piment-frais 2 u, cumin 1 cc, sel 1 cc, huile-tournesol 2 cs',
     timers: { 0: [28800, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Gâteaux piments mauriciens aux pois cassés',

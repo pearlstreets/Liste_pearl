@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kpwem-adapte-epinards-pate-arachide-huile-palme',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 17, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1020, protein: 23, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'hiver'],
     ing: 'epinard 1200 g, beurre-cacahuete 200 g, huile-palme 6 cs, oignon 150 g, piment-frais 1 u, bouillon 1 u, sel 1 cc, manioc 1000 g',
     timers: { 0: [300, 'feu'], 1: [1800, 'feu'], 3: [1500, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'koki-mais-camerounais-huile-palme-vapeur',
-    course: 'entree', timeMin: 80, difficulty: 2, kcal: 380, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 2, kcal: 510, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'ete'],
     ing: 'mais 800 g, polenta 100 g, huile-palme 6 cs, oignon 80 g, piment-frais 1 u, sel 1 cc',
     timers: { 3: [3600, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'mintumba-manioc-rape-huile-palme-vapeur',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 520, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 740, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'manioc 1200 g, huile-palme 8 cs, piment-frais 1 u, sel 1 cc',
     timers: { 4: [5400, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'njama-njama-adapte-epinards-tomate-fufu-mais',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 430, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'leger'],
     ing: 'epinard 1200 g, tomate 400 g, oignon 200 g, ail 2 u, piment-frais 1 u, huile-tournesol 5 cs, bouillon 1 u, sel 1 cc, polenta 300 g',
     timers: { 0: [180, 'feu'], 1: [900, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },

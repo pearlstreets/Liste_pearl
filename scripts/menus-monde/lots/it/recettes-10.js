@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'bagna-cauda-piemontaise-legumes-crus',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 470, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 790, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['automne', 'hiver'],
-    ing: 'ail 12 u, anchois 100 g, huile-olive 200 ml, lait 250 ml, beurre 30 g, poivron 500 g, fenouil 500 g, endive 500 g, celeri-branche 300 g, pomme-de-terre 500 g',
+    ing: 'ail 12 u, anchois 100 g, huile-olive 13 cs, lait 250 ml, beurre 30 g, poivron 500 g, fenouil 500 g, endive 500 g, celeri-branche 300 g, pomme-de-terre 500 g',
     timers: { 0: [900, 'feu'], 2: [1200, 'feu'] },
     t: {
       fr: ['Bagna cauda piémontaise, sauce chaude à l\'ail et aux anchois et ses légumes',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'torta-pasqualina-ligure-epinards-ricotta-oeufs',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 620, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 990, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['printemps', 'four'],
     ing: 'pate-feuilletee 2 u, epinard 750 g, ricotta 500 g, parmesan 80 g, oeuf 7 u, origan 1 cc, muscade 0.25 cc, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 3: [2700, 'four'] },
@@ -153,7 +153,7 @@ module.exports = [
     id: 'panelle-palermitaines-pois-chiches-frites',
     course: 'entree', timeMin: 90, difficulty: 2, kcal: 330, protein: 11, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique', 'ete'],
-    ing: 'farine-pois-chiches 250 g, persil 15 g, huile-tournesol 500 ml, citron 1 u, sel 1 cc',
+    ing: 'farine-pois-chiches 250 g, persil 15 g, huile-tournesol 2 cs, citron 1 u, sel 1 cc',
     timers: { 0: [900, 'feu'], 1: [3600, 'repos'] },
     t: {
       fr: ['Panelle de Palerme, beignets de farine de pois chiches',
@@ -227,7 +227,7 @@ module.exports = [
     id: 'zucchine-alla-scapece-courgettes-menthe-vinaigre',
     course: 'entree', timeMin: 150, difficulty: 1, kcal: 210, protein: 3, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'economique'],
-    ing: 'courgette 800 g, huile-tournesol 500 ml, vinaigre 4 cs, menthe 15 g, ail 2 u, sel 1 cc',
+    ing: 'courgette 800 g, huile-tournesol 5 cs, vinaigre 4 cs, menthe 15 g, ail 2 u, sel 1 cc',
     timers: { 3: [7200, 'repos'] },
     t: {
       fr: ['Zucchine alla scapece napolitaines, courgettes frites marinées à la menthe et au vinaigre',

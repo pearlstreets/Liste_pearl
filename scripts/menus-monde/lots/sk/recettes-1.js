@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'lokse-galettes-pommes-de-terre-confiture',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 380, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 540, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver', 'enfants', 'economique'],
     ing: 'pomme-de-terre 800 g, farine 200 g, beurre 40 g, confiture 200 g, sel 0.5 cc',
     timers: { 0: [1500, 'feu'], 2: [180, 'feu'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'sulance-doigts-pommes-de-terre-noix-sucre',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 11, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 720, protein: 14, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver', 'enfants', 'economique'],
     ing: 'pomme-de-terre 700 g, farine 200 g, oeuf 1 u, noix 120 g, sucre 60 g, beurre 60 g, sel 0.5 cc',
     timers: { 0: [1500, 'feu'], 2: [240, 'feu'] },

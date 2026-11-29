@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'provoleta-provolone-grille-origan-piment',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 380, protein: 24, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 590, protein: 31, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'provolone 400 g, origan 1 cc, piment 0.5 cc, huile-olive 2 cs, baguette 1 u',
     timers: { 0: [900, 'repos'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'carbonada-criolla-boeuf-courge-mais-abricots-secs',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 610, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 770, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['automne', 'hiver', 'batch'],
     ing: 'boeuf-paleron 800 g, huile-tournesol 3 cs, oignon 200 g, poivron 150 g, ail 2 u, tomate 400 g, paprika 1 cc, origan 1 cc, bouillon 1 u, pomme-de-terre 400 g, patate-douce 400 g, courge 500 g, epi-mais 2 u, abricot-sec 100 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [2700, 'feu'], 2: [1800, 'feu'], 3: [600, 'feu'] },

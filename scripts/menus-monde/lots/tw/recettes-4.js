@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ma-you-ji-poulet-huile-sesame-gingembre-vin-riz',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 620, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 760, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, huile-sesame 4 cs, gingembre 60 g, vin-shaoxing 300 ml, sel 0.5 cc, riz 300 g',
     timers: { 0: [300, 'feu'], 2: [1500, 'feu'] },
@@ -226,7 +226,7 @@ module.exports = [
     id: 'di-gua-qiu-boules-patate-douce-tapioca-frites',
     course: 'dessert', timeMin: 50, difficulty: 2, kcal: 320, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'patate-douce 400 g, fecule-tapioca 150 g, sucre 40 g, huile-tournesol 500 ml',
+    ing: 'patate-douce 400 g, fecule-tapioca 150 g, sucre 40 g, huile-tournesol 4 cs',
     timers: { 0: [1200, 'feu'], 3: [480, 'feu'] },
     t: {
       fr: ['Di gua qiu, boules de patate douce au tapioca, frites et soufflées',

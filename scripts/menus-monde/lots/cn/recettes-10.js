@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'da-pan-ji-poulet-pommes-de-terre-xinjiang',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 820, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 990, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1200 g, huile-tournesol 3 cs, sucre 12 g, gingembre 20 g, ail 4 u, piment 1 cs, poivre-sichuan 1 cc, cinq-epices 1 cc, vin-shaoxing 2 cs, sauce-soja 4 cs, pomme-de-terre 600 g, poivron 300 g, oignon 150 g, nouilles 300 g',
     timers: { 0: [360, 'feu'], 2: [1800, 'feu'], 3: [300, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'guo-qiao-mi-xian-soupe-nouilles-riz-yunnan',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 520, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 740, protein: 58, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, gingembre 20 g, sel 1 cc, poulet-filet 200 g, crevette 150 g, shiitake 80 g, pak-choi 200 g, germes-soja 100 g, nouilles-riz 300 g, oeuf 4 u, oignon-nouveau 30 g, coriandre 15 g',
     timers: { 0: [3600, 'feu'], 3: [180, 'repos'] },

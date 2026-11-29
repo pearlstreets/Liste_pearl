@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tagine-poisson-chermoula-pommes-de-terre',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 430, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 590, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['printemps', 'ete'],
     ing: 'merlu 800 g, pomme-de-terre 500 g, tomate 400 g, poivron 200 g, citron 2 u, olives 100 g, ail 4 u, coriandre 30 g, persil 20 g, cumin 2 cc, paprika 2 cc, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [2100, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sardines-farcies-chermoula-frites',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 480, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 600, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'sardine-fraiche 1000 g, coriandre 30 g, persil 30 g, ail 4 u, citron 1 u, cumin 2 cc, paprika 2 cc, piment 0.5 cc, farine 80 g, huile-tournesol 8 cs, sel 1 cc',
     t: {
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'taktouka-poivrons-tomates-grilles',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 170, protein: 4, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 250, protein: 4, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'leger', 'economique'],
     ing: 'poivron 800 g, tomate 600 g, ail 3 u, persil 20 g, coriandre 20 g, paprika 2 cc, cumin 1 cc, huile-olive 4 cs, sel 1 cc',
     timers: { 0: [1500, 'four'], 2: [1200, 'feu'] },

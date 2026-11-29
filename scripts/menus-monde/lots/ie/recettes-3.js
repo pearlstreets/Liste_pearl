@@ -91,7 +91,7 @@ module.exports = [
     id: 'spice-bag-dublin-poulet-frites-poivrons-epices',
     course: 'plat', timeMin: 50, difficulty: 2, kcal: 850, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'poulet-filet 600 g, oeuf 1 u, farine 60 g, maizena 4 cs, sel 1.5 cc, pomme-de-terre 1000 g, huile-tournesol 1000 ml, cinq-epices 1 cc, piment 0.5 cc, sucre 10 g, poivre 1 cc, poivron 200 g, oignon 150 g, ail 2 u, piment-frais 1 u',
+    ing: 'poulet-filet 600 g, oeuf 1 u, farine 60 g, maizena 4 cs, sel 1.5 cc, pomme-de-terre 1000 g, huile-tournesol 14 cs, cinq-epices 1 cc, piment 0.5 cc, sucre 10 g, poivre 1 cc, poivron 200 g, oignon 150 g, ail 2 u, piment-frais 1 u',
     timers: { 1: [540, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Spice bag de Dublin, poulet croustillant, frites, poivrons et épices',
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'dingle-pies-tourtes-kerry-agneau-carottes',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 690, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 1020, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'agneau 600 g, huile-tournesol 1 cs, oignon 150 g, carotte 150 g, cumin 1 cc, thym 0.5 cc, farine 20 g, bouillon 1 u, sel 1 cc, poivre 0.5 cc, pate-brisee 3 u, oeuf 1 u',
     timers: { 0: [300, 'feu'], 1: [2700, 'feu'], 3: [2100, 'four'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'porter-cake-irlandais-raisins-secs-epices',
-    course: 'dessert', timeMin: 180, difficulty: 1, kcal: 520, protein: 7, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 180, difficulty: 1, kcal: 1320, protein: 18, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch', 'hiver'],
     ing: 'biere 250 ml, beurre 200 g, sucre-roux 200 g, raisins-secs 400 g, farine 350 g, levure 2 cc, cannelle 1 cc, muscade 0.5 cc, orange 200 g, oeuf 3 u',
     timers: { 0: [300, 'feu'], 3: [5400, 'four'] },

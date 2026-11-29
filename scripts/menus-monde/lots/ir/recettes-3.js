@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'baghali-polo-riz-feves-aneth-souris-agneau',
-    course: 'plat', timeMin: 180, difficulty: 3, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 3, kcal: 1020, protein: 59, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['printemps'],
     ing: 'agneau 1000 g, oignon 200 g, ail 2 u, curcuma 1 cc, cannelle 0.5 cc, safran 0.5 cc, riz-basmati 350 g, feves 265 g, aneth 60 g, beurre 50 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [7200, 'feu'], 3: [2400, 'feu'] },

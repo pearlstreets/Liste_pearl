@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'folong-epinards-maquereau-huile-palme',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 480, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 720, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'epinard 1000 g, maquereau 400 g, tomate 300 g, oignon 200 g, ail 2 u, huile-palme 5 cs, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, plantain 1000 g',
     timers: { 0: [180, 'feu'], 1: [600, 'feu'], 2: [900, 'feu'], 3: [600, 'feu'], 4: [1200, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'porc-braise-camerounais-epices',
-    course: 'plat', timeMin: 220, difficulty: 2, kcal: 780, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 220, difficulty: 2, kcal: 1160, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'porc-echine 1200 g, oignon 150 g, ail 4 u, gingembre 30 g, piment-frais 1 u, bouillon 1 u, poivre 1 cc, sel 1 cc, huile-tournesol 6 cs, plantain 1000 g',
     timers: { 1: [7200, 'repos'], 2: [3600, 'four'], 3: [1200, 'four'] },

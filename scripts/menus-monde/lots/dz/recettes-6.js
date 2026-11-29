@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tajine-zitoune-poulet-olives-vertes-carottes',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 520, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 630, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, olives 300 g, carotte 300 g, oignon 150 g, ail 3 u, citron 1 u, persil 30 g, farine 10 g, beurre 20 g, huile-olive 2 cs, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1800, 'feu'], 2: [1500, 'feu'] },
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'griwech-tresses-frites-miel-sesame',
-    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 480, protein: 7, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 1370, protein: 15, leftoverOk: true, keepDays: 10, freezable: false,
     tags: [],
-    ing: 'farine 500 g, beurre 100 g, oeuf 1 u, levure 1 cc, vinaigre 1 cs, eau-fleur-oranger 4 cs, miel 500 g, sesame 2 cs, huile-tournesol 20 cs, sel 0.5 cc',
+    ing: 'farine 500 g, beurre 100 g, oeuf 1 u, levure 1 cc, vinaigre 1 cs, eau-fleur-oranger 4 cs, miel 500 g, sesame 2 cs, huile-tournesol 8 cs, sel 0.5 cc',
     timers: { 0: [1800, 'repos'] },
     t: {
       fr: ['Griwech, tresses frites au miel et au sésame',
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'bradj-galettes-semoule-fourrees-dattes',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 910, protein: 15, leftoverOk: true, keepDays: 5, freezable: true,
     tags: [],
     ing: 'semoule 500 g, beurre 100 g, datte 250 g, miel 120 g, eau-fleur-oranger 3 cs, cannelle 1 cc, sel 0.5 cc',
     timers: { 0: [900, 'repos'], 3: [960, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'mbesses-gateau-semoule-losanges-four',
-    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 460, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 940, protein: 18, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'semoule 400 g, sucre 150 g, sucre-vanille 1 cs, levure 2 cc, oeuf 3 u, huile-tournesol 10 cs, lait 200 ml',
     oven: 180,
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'mkhabez-biscuits-amandes-glaces-citron',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 520, protein: 12, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 1200, protein: 32, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four'],
     ing: 'amande-poudre 500 g, sucre 350 g, sucre-vanille 1 cs, oeuf 3 u, citron 1 u, eau-fleur-oranger 2 cs',
     oven: 170,

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tres-leches-gateau-trois-laits-cannelle',
-    course: 'dessert', timeMin: 290, difficulty: 2, kcal: 560, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 290, difficulty: 2, kcal: 1100, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'farine 150 g, oeuf 5 u, sucre 200 g, levure 1 cc, vanille 2 cc, lait 300 ml, lait-concentre-sucre 400 g, creme 400 ml, cannelle 0.5 cc, sel 0.25 cc',
     timers: { 1: [1800, 'four'], 3: [14400, 'repos'] },

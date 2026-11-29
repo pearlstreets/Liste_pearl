@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'fish-cutlets-croquettes-maquereau-epicees-sri-lanka',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 620, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'maquereau 400 g, pomme-de-terre 400 g, oignon 100 g, ail 2 u, gingembre 10 g, piment-frais 2 u, citron-vert 1 u, poivre 1 cc, sel 1 cc, oeuf 2 u, chapelure 100 g, huile-tournesol 500 ml',
+    ing: 'maquereau 400 g, pomme-de-terre 400 g, oignon 100 g, ail 2 u, gingembre 10 g, piment-frais 2 u, citron-vert 1 u, poivre 1 cc, sel 1 cc, oeuf 2 u, chapelure 100 g, huile-tournesol 8 cs',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Fish cutlets, croquettes épicées au maquereau du Sri Lanka',
@@ -152,7 +152,7 @@ module.exports = [
     id: 'wambatu-moju-aubergines-frites-confites-moutarde-vinaigre',
     course: 'entree', timeMin: 45, difficulty: 2, kcal: 260, protein: 3, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['ete', 'batch'],
-    ing: 'aubergine 600 g, curcuma 1 cc, sel 1 cc, huile-tournesol 500 ml, echalote 150 g, piment-frais 4 u, ail 3 u, gingembre 15 g, graines-moutarde 1 cc, vinaigre 3 cs, sucre 20 g',
+    ing: 'aubergine 600 g, curcuma 1 cc, sel 1 cc, huile-tournesol 6 cs, echalote 150 g, piment-frais 4 u, ail 3 u, gingembre 15 g, graines-moutarde 1 cc, vinaigre 3 cs, sucre 20 g',
     timers: { 1: [360, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ['Wambatu moju, aubergines frites confites au vinaigre et au sénevé',
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'isso-curry-crevettes-coco-tamarin-sri-lanka',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 520, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 710, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'crevette 600 g, oignon 150 g, ail 3 u, gingembre 15 g, citronnelle 1 u, curry 2 cs, curcuma 0.5 cc, piment 1 cc, tamarin 1 cc, lait-coco 400 ml, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 2: [480, 'feu'], 3: [300, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'curry-betterave-sri-lankais-coco-graines-moutarde',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 380, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 520, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'automne', 'hiver'],
     ing: 'betterave 600 g, oignon 100 g, ail 2 u, piment-frais 1 u, graines-moutarde 0.5 cc, curry 1 cs, curcuma 0.5 cc, lait-coco 200 ml, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 2: [1500, 'feu'] },

@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'escondidinho-boeuf-hache-puree-manioc',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 920, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'manioc 1000 g, beurre 30 g, lait 150 ml, boeuf-hache 500 g, oignon 150 g, ail 2 u, tomate 200 g, huile-tournesol 2 cs, persil 15 g, fromage-rape 100 g, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'feu'], 2: [600, 'feu'], 4: [1200, 'four'] },

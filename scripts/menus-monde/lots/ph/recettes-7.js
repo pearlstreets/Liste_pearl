@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'buko-pandan-adapte-gelee-pandan-coco',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 430, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 540, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'batch'],
     ing: 'agar 2 cc, sucre 60 g, extrait-pandan 1 cc, perles-tapioca 40 g, noix-coco-rapee 100 g, creme 200 ml, lait-concentre-sucre 150 g',
     timers: { 0: [120, 'feu'], 1: [900, 'feu'], 3: [7200, 'repos'] },

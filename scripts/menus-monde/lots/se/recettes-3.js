@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'flygande-jacob-poulet-banane-bacon-cacahuetes',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 730, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 960, protein: 53, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'poulet-filet 600 g, huile-tournesol 1 cs, sel 1 cc, poivre 0.5 cc, bacon 150 g, banane 300 g, creme 300 ml, ketchup 4 cs, curry 2 cc, cacahuete 50 g, riz 300 g',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'], 3: [1200, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'kalops-boeuf-mijote-piment-jamaique-betteraves',
-    course: 'plat', timeMin: 150, difficulty: 1, kcal: 570, protein: 41, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 1, kcal: 770, protein: 62, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, farine 30 g, beurre 40 g, oignon 300 g, carotte 300 g, piment-jamaique 1 cc, laurier 3 u, bouillon 1 u, sel 1 cc, poivre 0.5 cc, pomme-de-terre 1000 g, betterave 300 g, vinaigre 2 cs, sucre 10 g',
     timers: { 0: [600, 'feu'], 2: [7200, 'feu'], 3: [1200, 'feu'] },
@@ -314,7 +314,7 @@ module.exports = [
   },
   {
     id: 'wallenbergare-veau-puree-petits-pois-airelles',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 690, protein: 36, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 900, protein: 46, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
     ing: 'veau 500 g, sel 1 cc, oeuf 3 u, creme 250 ml, chapelure 80 g, beurre 60 g, pomme-de-terre 800 g, lait 150 ml, poivre 0.5 cc, petits-pois 300 g, confiture 120 g',
     timers: { 1: [480, 'feu'], 2: [1200, 'feu'], 3: [180, 'feu'] },

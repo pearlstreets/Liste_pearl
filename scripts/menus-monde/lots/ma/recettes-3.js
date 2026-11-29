@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'msemen-crepes-feuilletees-miel',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 3, kcal: 520, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 3, kcal: 750, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'farine 300 g, semoule 100 g, levure-boulangere 1 cc, sucre 10 g, sel 1 cc, huile-tournesol 6 cs, beurre 60 g, miel 80 g',
     timers: { 1: [900, 'repos'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'harcha-galettes-semoule-beurre',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 480, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 650, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'economique'],
     ing: 'semoule 400 g, beurre 100 g, lait 200 ml, sucre 30 g, levure 2 cc, sel 0.5 cc, miel 60 g',
     timers: { 1: [600, 'repos'], 2: [900, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
     id: 'sfenj-beignets-marocains-sucres',
     course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 520, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique', 'hiver'],
-    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 40 g, sel 1 cc, huile-tournesol 750 ml',
+    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 40 g, sel 1 cc, huile-tournesol 4 cs',
     timers: { 1: [7200, 'repos'] },
     t: {
       fr: ['Sfenj, beignets marocains en anneau',

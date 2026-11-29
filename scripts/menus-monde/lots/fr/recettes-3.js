@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'baeckeoffe-alsacien-trois-viandes',
-    course: 'plat', timeMin: 240, difficulty: 2, kcal: 780, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 240, difficulty: 2, kcal: 1130, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'four', 'batch'],
     ing: 'boeuf-paleron 400 g, porc-echine 400 g, agneau 400 g, vin-blanc 500 ml, oignon 400 g, ail 3 u, carotte 300 g, poireau 200 g, pomme-de-terre 1500 g, thym 1 cc, laurier 2 u, farine 150 g, sel 2 cc, poivre 1 cc',
     timers: { 3: [12600, 'four'] },

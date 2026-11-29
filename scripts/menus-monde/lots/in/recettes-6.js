@@ -210,7 +210,7 @@ module.exports = [
   },
   {
     id: 'kulfi-pistache-cardamome',
-    course: 'dessert', timeMin: 420, difficulty: 2, kcal: 330, protein: 10, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 420, difficulty: 2, kcal: 490, protein: 14, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['ete'],
     ing: 'lait 1000 ml, creme 200 ml, sucre 90 g, pistache 60 g, amande-poudre 30 g, cardamome 0.5 cc',
     timers: { 0: [3000, 'feu'], 2: [21600, 'repos'] },
@@ -284,7 +284,7 @@ module.exports = [
   },
   {
     id: 'sooji-halwa-semoule-beurre-cardamome',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 420, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 560, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'semoule 150 g, beurre 100 g, sucre 140 g, lait 300 ml, cardamome 0.5 cc, amande-effilee 25 g, raisins-secs 25 g',
     timers: { 1: [480, 'feu'], 2: [300, 'feu'] },

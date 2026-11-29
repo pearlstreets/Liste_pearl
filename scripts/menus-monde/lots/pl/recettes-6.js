@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sernik-polonais-fromage-blanc-vanille',
-    course: 'dessert', timeMin: 330, difficulty: 2, kcal: 540, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 330, difficulty: 2, kcal: 1070, protein: 35, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'farine 150 g, beurre 175 g, sucre 250 g, oeuf 6 u, fromage-blanc 1000 g, vanille 1 cc, citron 1 u, maizena 2 cs',
     timers: { 0: [1800, 'repos'], 3: [3600, 'four'], 4: [14400, 'repos'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'makowiec-roule-brioche-pavot',
-    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 610, protein: 15, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 1380, protein: 36, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['hiver', 'four'],
     ing: 'graines-pavot 250 g, lait 400 ml, levure-boulangere 10 g, sucre 160 g, farine 450 g, oeuf 3 u, beurre 100 g, sel 0.25 cc, miel 60 g, raisins-secs 50 g, noix 50 g, citron 1 u',
     timers: { 0: [1800, 'repos'], 1: [3600, 'repos'], 4: [2700, 'four'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'kremowka-feuilletee-creme-vanille',
-    course: 'dessert', timeMin: 240, difficulty: 2, kcal: 620, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 240, difficulty: 2, kcal: 1060, protein: 21, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'pate-feuilletee 2 u, lait 750 ml, oeuf 4 u, sucre 170 g, maizena 4 cs, farine 40 g, vanille 1 cc, beurre 100 g',
     timers: { 0: [900, 'four'], 1: [300, 'feu'], 4: [14400, 'repos'] },
@@ -266,7 +266,7 @@ module.exports = [
   },
   {
     id: 'piernik-pain-epices-polonais-prunes',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 560, protein: 8, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 1210, protein: 19, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['hiver', 'four'],
     ing: 'miel 250 g, sucre-roux 100 g, beurre 120 g, cannelle 2 cc, gingembre-poudre 1 cc, muscade 0.5 cc, cacao 20 g, oeuf 3 u, lait 200 ml, farine 350 g, bicarbonate 2 cc, confiture 200 g, chocolat-noir 100 g',
     timers: { 2: [3600, 'four'], 4: [1800, 'repos'] },
@@ -356,7 +356,7 @@ module.exports = [
     id: 'faworki-chrust-beignets-croustillants',
     course: 'dessert', timeMin: 60, difficulty: 2, kcal: 470, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
-    ing: 'farine 250 g, oeuf 4 u, creme-fraiche 60 ml, vinaigre 1 cs, sel 0.25 cc, sucre 50 g, huile-tournesol 1000 ml',
+    ing: 'farine 250 g, oeuf 4 u, creme-fraiche 60 ml, vinaigre 1 cs, sel 0.25 cc, sucre 50 g, huile-tournesol 4 cs',
     timers: { 1: [1200, 'repos'], 3: [60, 'feu'] },
     t: {
       fr: ['Faworki, beignets polonais croustillants du carnaval',

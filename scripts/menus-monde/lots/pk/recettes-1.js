@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'haleem-boeuf-ble-concasse-lentilles',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 600, protein: 41, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 820, protein: 56, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boulgour 150 g, pois-casses 100 g, lentilles-corail 100 g, boeuf-paleron 700 g, oignon 300 g, huile-tournesol 6 cs, ail 4 u, gingembre 30 g, curcuma 1 cc, piment 1 cc, cumin 1 cc, garam-masala 2 cc, sel 2 cc, menthe 15 g, coriandre 15 g, piment-frais 2 u, citron 1 u',
     timers: { 0: [3600, 'repos'], 1: [7200, 'feu'], 2: [2700, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'sajji-cuisses-poulet-rotis-riz-epice',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 660, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 820, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, citron 2 u, sel 2 cc, poivre 1 cc, piment 1 cc, ail 4 u, gingembre 20 g, riz-basmati 300 g, oignon 150 g, huile-tournesol 3 cs, cumin 1 cc, garam-masala 1 cc',
     timers: { 0: [1800, 'repos'], 1: [480, 'feu'], 3: [3000, 'four'] },

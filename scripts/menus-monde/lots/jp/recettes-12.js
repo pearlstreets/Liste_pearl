@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rafute-poitrine-porc-braisee-okinawa',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 620, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 840, protein: 41, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'poitrine-porc 800 g, gingembre 20 g, dashi 1 cc, sauce-soja 6 cs, sucre-roux 4 cs, mirin 4 cs, riz 300 g, oignon-nouveau 30 g',
     timers: { 0: [1800, 'feu'], 2: [6000, 'feu'] },
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'sata-andagi-beignets-okinawa',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 330, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 520, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants'],
-    ing: 'oeuf 3 u, sucre 100 g, farine 250 g, levure 2 cc, sel 0.25 cc, huile-tournesol 600 ml',
+    ing: 'oeuf 3 u, sucre 100 g, farine 250 g, levure 2 cc, sel 0.25 cc, huile-tournesol 4 cs',
     timers: { 1: [900, 'repos'], 3: [420, 'feu'] },
     t: {
       fr: ["Sata andagi, beignets ronds d'Okinawa",

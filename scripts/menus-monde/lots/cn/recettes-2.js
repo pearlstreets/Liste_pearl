@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: "char-siu-porc-laque-cantonais",
-    course: "plat", timeMin: 175, difficulty: 2, kcal: 570, protein: 35, leftoverOk: true, keepDays: 4, freezable: true,
+    course: "plat", timeMin: 175, difficulty: 2, kcal: 810, protein: 35, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ["four"],
     ing: "porc-echine 800 g, sauce-hoisin 4 cs, sauce-soja 3 cs, miel 60 g, vin-shaoxing 2 cs, cinq-epices 1 cc, ail 3 u, sucre-roux 2 cs, pak-choi 400 g, huile-tournesol 1 cs, riz 300 g",
     timers: { 0: [7200, "repos"], 1: [1500, "four"], 2: [1200, "four"], 3: [180, "feu"] },
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: "poulet-noix-de-cajou-sautees",
-    course: "plat", timeMin: 30, difficulty: 1, kcal: 570, protein: 37, leftoverOk: true, keepDays: 2, freezable: false,
+    course: "plat", timeMin: 30, difficulty: 1, kcal: 740, protein: 37, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["rapide"],
     ing: "poulet-filet 500 g, maizena 2 cs, sauce-soja 3 cs, noix-de-cajou 100 g, huile-tournesol 3 cs, ail 2 u, gingembre 10 g, oignon 150 g, poivron 250 g, sauce-huitre 2 cs, sucre 4 g, oignon-nouveau 40 g, riz 300 g",
     timers: { 1: [120, "feu"], 2: [300, "feu"], 3: [180, "feu"] },

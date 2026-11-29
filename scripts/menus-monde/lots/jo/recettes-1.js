@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'zarb-adapte-agneau-poulet-legumes-four-lent',
-    course: 'plat', timeMin: 300, difficulty: 2, kcal: 820, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 300, difficulty: 2, kcal: 1010, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'agneau 800 g, cuisse-poulet 800 g, pomme-de-terre 800 g, carotte 300 g, oignon 300 g, ail 4 u, yaourt 1 u, citron 1 u, cumin 1 cc, cardamome 1 cc, curcuma 1 cc, paprika 1 cc, poivre 1 cc, sel 2 cc, huile-olive 4 cs',
     timers: { 0: [7200, 'repos'], 2: [9000, 'four'], 3: [1200, 'four'] },

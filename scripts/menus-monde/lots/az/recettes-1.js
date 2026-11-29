@@ -367,7 +367,7 @@ module.exports = [
     id: 'baursak-beignets-kazakhs-gonfles',
     course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 740, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
-    ing: 'levure-boulangere 7 g, sucre 30 g, lait 250 ml, oeuf 1 u, beurre 30 g, sel 1 cc, farine 500 g, huile-tournesol 1000 ml',
+    ing: 'levure-boulangere 7 g, sucre 30 g, lait 250 ml, oeuf 1 u, beurre 30 g, sel 1 cc, farine 500 g, huile-tournesol 4 cs',
     timers: { 1: [3600, 'repos'], 2: [900, 'repos'] },
     t: {
       fr: ['Baursak, beignets kazakhs gonflés',

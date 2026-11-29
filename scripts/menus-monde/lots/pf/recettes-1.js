@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'poulet-fafa-adapte-epinards-lait-coco',
-    course: 'plat', timeMin: 65, difficulty: 1, kcal: 760, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 1, kcal: 910, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, epinard 500 g, lait-coco 400 ml, oignon 150 g, ail 3 u, gingembre 20 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [480, 'feu'], 1: [1800, 'feu'], 2: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'poe-adapte-banane-lait-coco-four',
-    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 470, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 600, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants', 'four'],
     ing: 'banane 1000 g, maizena 120 g, sucre-roux 80 g, vanille 1 cc, lait-coco 400 ml',
     timers: { 1: [3600, 'four'], 2: [300, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'firifiri-beignets-tahitiens-lait-coco',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 640, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 820, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
-    ing: 'farine 500 g, levure-boulangere 10 g, sucre 100 g, lait-coco 300 ml, sel 0.5 cc, huile-tournesol 500 ml',
+    ing: 'farine 500 g, levure-boulangere 10 g, sucre 100 g, lait-coco 300 ml, sel 0.5 cc, huile-tournesol 4 cs',
     timers: { 1: [5400, 'repos'], 2: [1200, 'repos'], 3: [360, 'feu'] },
     t: {
       fr: ["Firifiri, beignets tahitiens en forme de huit au lait de coco",

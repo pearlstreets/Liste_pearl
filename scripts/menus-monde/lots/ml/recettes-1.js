@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tiga-degue-na-poulet-arachide-gombos-patate-douce',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 1140, protein: 51, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, beurre-cacahuete 200 g, patate-douce 400 g, gombo 150 g, oignon 200 g, tomate 300 g, concentre-tomate 70 g, ail 3 u, piment-frais 1 u, laurier 2 u, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 2: [1800, 'feu'], 3: [1200, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'capitaine-sauce-tomate-adapte-bar-frit',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 520, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 690, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'filet-bar 600 g, farine 40 g, tomate 500 g, oignon 200 g, poivron 150 g, ail 3 u, piment-frais 1 u, citron 1 u, laurier 1 u, huile-tournesol 6 cs, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [900, 'feu'], 2: [360, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'svickova-na-smetane-boeuf-sauce-creme-knedliky',
-    course: 'plat', timeMin: 200, difficulty: 3, kcal: 820, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 200, difficulty: 3, kcal: 1310, protein: 77, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four'],
     ing: 'boeuf-paleron 1000 g, sel 1 cc, poivre 0.5 cc, beurre 30 g, lardons 80 g, carotte 200 g, celeri-rave 200 g, panais 150 g, oignon 150 g, laurier 2 u, vinaigre 2 cs, sucre 10 g, farine 420 g, levure-boulangere 10 g, lait 250 ml, oeuf 1 u, pain-mie 4 u, creme 250 ml, moutarde 1 cc, citron 1 u, confiture 100 g',
     timers: { 1: [7200, 'four'], 2: [3600, 'repos'], 3: [1200, 'feu'], 4: [300, 'feu'] },
@@ -103,7 +103,7 @@ module.exports = [
   },
   {
     id: 'vepro-knedlo-zelo-porc-roti-chou-carvi',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 850, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 1160, protein: 69, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four'],
     ing: 'porc-echine 1200 g, ail 4 u, carvi 3 cc, sel 1 cc, oignon 300 g, pomme-de-terre 800 g, farine 200 g, oeuf 1 u, huile-tournesol 2 cs, chou 800 g, sucre 20 g, vinaigre 2 cs',
     timers: { 0: [5400, 'four'], 1: [1500, 'feu'], 2: [1200, 'feu'], 3: [1800, 'feu'] },
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'kulajda-soupe-aneth-champignons-oeuf-poche',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 360, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 480, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'pomme-de-terre 400 g, sel 1 cc, carvi 1 cc, champignon 250 g, beurre 20 g, farine 30 g, creme 300 ml, vinaigre 3 cs, poivre 0.5 cc, aneth 20 g, oeuf 4 u',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'] },

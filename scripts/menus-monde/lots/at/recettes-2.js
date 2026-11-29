@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'backhendl-poulet-pane-salade',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 1000, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'cuisse-poulet 1000 g, sel 1 cc, poivre 0.5 cc, citron 2 u, farine 60 g, oeuf 2 u, chapelure 150 g, huile-tournesol 500 ml, salade 1 u, vinaigre 2 cs',
+    ing: 'cuisse-poulet 1000 g, sel 1 cc, poivre 0.5 cc, citron 2 u, farine 60 g, oeuf 2 u, chapelure 150 g, huile-tournesol 12 cs, salade 1 u, vinaigre 2 cs',
     timers: { 2: [720, 'feu'] },
     t: {
       fr: ['Backhendl, poulet pané à la viennoise et salade verte',

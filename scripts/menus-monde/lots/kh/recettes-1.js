@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'nom-banh-chok-nouilles-riz-sauce-poisson-kroeung',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 560, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 740, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'colin 500 g, citronnelle 3 u, gingembre 30 g, ail 3 u, echalote 80 g, curcuma 1 cc, citron-vert 1 u, lait-coco 400 ml, nuoc-mam 2 cs, sucre 10 g, nouilles-riz 400 g, concombre 1 u, germes-soja 200 g, haricot-vert 150 g, menthe 30 g, basilic 30 g',
     timers: { 0: [480, 'feu'], 2: [900, 'feu'] },

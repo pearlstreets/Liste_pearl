@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'caril-timorais-poulet-coco-pommes-de-terre',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 920, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 800 g, pomme-de-terre 400 g, oignon 200 g, ail 3 u, gingembre 20 g, citronnelle 1 u, curry 2 cs, lait-coco 400 ml, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 2: [1800, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'limonade-libanaise-eau-de-rose-menthe',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 150, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger'],
     ing: 'citron 4 u, sucre 120 g, eau-rose 2 cs, menthe 10 g, glacons 8 u',
     t: {

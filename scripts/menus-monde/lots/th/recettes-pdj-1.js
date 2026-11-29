@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'khao-khai-jiao-omelette-thaie-croustillante-riz',
-    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 480, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 740, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'riz 280 g, oeuf 6 u, nuoc-mam 1 cs, maizena 1 cs, huile-tournesol 150 ml, concombre 1 u',
     timers: { 0: [1200, 'feu'], 2: [120, 'feu'] },

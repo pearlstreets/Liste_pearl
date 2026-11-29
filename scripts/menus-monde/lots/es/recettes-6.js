@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pollo-en-pepitoria-amandes-safran',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 560, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 750, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne'],
     ing: 'cuisse-poulet 1200 g, oignon 200 g, ail 3 u, amande 60 g, oeuf 2 u, vin-blanc 200 ml, bouillon 1 u, safran 0.2 g, laurier 1 u, farine 20 g, huile-olive 4 cs, persil 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [2400, 'feu'], 3: [600, 'feu'], 4: [300, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'carcamusas-toledo-porc-tomate-petits-pois',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 540, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 750, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'porc-echine 600 g, chorizo 100 g, oignon 200 g, ail 2 u, tomate-concassee 400 g, petits-pois 200 g, vin-blanc 100 ml, paprika 1 cc, piment 0.5 cc, laurier 1 u, huile-olive 4 cs, sel 1 cc, pain-campagne 4 u',
     timers: { 0: [300, 'feu'], 1: [480, 'feu'], 3: [3000, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'papas-arrugadas-mojo-rojo-verde',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 380, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 630, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'ete'],
     ing: 'pomme-de-terre 1000 g, sel 100 g, ail 4 u, paprika 2 cc, piment 1 cc, cumin 1 cc, vinaigre 4 cs, huile-olive 12 cs, coriandre 30 g',
     timers: { 1: [1200, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'pollo-al-chilindron-poivrons-jambon',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 520, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 700, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne'],
     ing: 'cuisse-poulet 1200 g, poivron 500 g, oignon 200 g, ail 3 u, tomate-concassee 400 g, jambon-cru 80 g, vin-blanc 150 ml, paprika 1 cc, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 3: [2400, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'caldo-gallego-chou-haricots-pommes-de-terre',
-    course: 'plat', timeMin: 90, difficulty: 1, kcal: 480, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 650, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'petit-sale 400 g, chorizo 100 g, chou-vert 500 g, pomme-de-terre 600 g, haricots-blancs 530 g, sel 1 cc',
     timers: { 0: [2700, 'feu'], 2: [1500, 'feu'] },

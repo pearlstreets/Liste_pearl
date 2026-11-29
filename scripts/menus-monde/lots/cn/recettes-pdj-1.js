@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'youtiao-beignets-chinois-lait-soja-chaud',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 3, kcal: 690, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 3, kcal: 970, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'farine 500 g, levure 2 cc, bicarbonate 0.5 cc, sel 1 cc, oeuf 1 u, huile-tournesol 750 ml, boisson-soja 1000 ml, sucre 40 g',
+    ing: 'farine 500 g, levure 2 cc, bicarbonate 0.5 cc, sel 1 cc, oeuf 1 u, huile-tournesol 11 cs, boisson-soja 1000 ml, sucre 40 g',
     timers: { 1: [7200, 'repos'], 3: [120, 'feu'] },
     t: {
       fr: ['Youtiao, beignets chinois étirés et lait de soja chaud',

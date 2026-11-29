@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'krempita-feuillete-creme-vanille-serbe',
-    course: 'dessert', timeMin: 300, difficulty: 2, kcal: 620, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 300, difficulty: 2, kcal: 1090, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'pate-feuilletee 2 u, oeuf 6 u, sucre 250 g, farine 60 g, maizena 4 cs, sucre-vanille 2 cs, lait 1000 ml, sucre-glace 2 cs',
     timers: { 0: [900, 'four'], 1: [300, 'feu'], 3: [14400, 'repos'] },

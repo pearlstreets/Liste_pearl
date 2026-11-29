@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ayam-percik-poulet-grille-sauce-coco-epicee',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 700, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 920, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1000 g, lait-coco 400 ml, citronnelle 2 u, echalote 100 g, ail 4 u, gingembre 20 g, curcuma 1 cc, piment-frais 4 u, tamarin 1 cc, sucre-roux 2 cs, sel 1.5 cc, huile-tournesol 2 cs, riz 300 g',
     timers: { 0: [300, 'feu'], 1: [900, 'feu'], 2: [3600, 'repos'], 3: [2400, 'four'] },
@@ -277,7 +277,7 @@ module.exports = [
   },
   {
     id: 'kari-ayam-curry-poulet-pommes-de-terre-malais',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 760, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1060, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, pomme-de-terre 500 g, lait-coco 400 ml, curry 3 cs, oignon 200 g, ail 4 u, gingembre 20 g, cannelle 0.5 cc, badiane 1 cc, cardamome 0.5 cc, citronnelle 1 u, tomate 200 g, sel 1.5 cc, huile-tournesol 3 cs, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'], 3: [2400, 'feu'] },
@@ -364,7 +364,7 @@ module.exports = [
   },
   {
     id: 'ikan-bakar-maquereau-grille-sauce-air-asam',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 44, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 710, protein: 32, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'maquereau 1000 g, curcuma 1 cc, piment-frais 4 u, echalote 100 g, ail 3 u, gingembre 15 g, tamarin 2 cc, sucre-roux 2 cs, sel 1.5 cc, huile-tournesol 3 cs, tomate 150 g, citron-vert 2 u, riz 300 g',
     timers: { 1: [1800, 'repos'], 2: [840, 'four'] },

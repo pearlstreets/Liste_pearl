@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "aubergines-yu-xiang-porc",
-    course: "plat", timeMin: 40, difficulty: 2, kcal: 440, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 40, difficulty: 2, kcal: 600, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["ete"],
     ing: "aubergine 800 g, sel 1 cc, huile-tournesol 5 cs, porc-hache 150 g, ail 4 u, gingembre 15 g, piment 1 cc, sauce-soja 3 cs, vinaigre-noir 2 cs, sucre 24 g, maizena 1 cs, oignon-nouveau 40 g, riz 300 g",
     timers: { 0: [900, "repos"], 1: [480, "feu"], 2: [180, "feu"], 3: [120, "feu"] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: "tomates-oeufs-brouilles-chinois",
-    course: "plat", timeMin: 20, difficulty: 1, kcal: 400, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
+    course: "plat", timeMin: 20, difficulty: 1, kcal: 530, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ["rapide", "economique", "enfants"],
     ing: "oeuf 6 u, sel 1 cc, huile-tournesol 3 cs, tomate 600 g, sucre 8 g, ketchup 1 cs, oignon-nouveau 40 g, riz 300 g",
     timers: { 1: [180, "feu"] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: "hot-pot-sichuan-simplifie",
-    course: "plat", timeMin: 60, difficulty: 2, kcal: 620, protein: 41, leftoverOk: false, keepDays: 2, freezable: false,
+    course: "plat", timeMin: 60, difficulty: 2, kcal: 800, protein: 41, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ["hiver"],
     ing: "huile-tournesol 3 cs, poivre-sichuan 1 cs, piment 2 cs, ail 4 u, gingembre 30 g, cinq-epices 1 cc, bouillon 2 u, sauce-soja 4 cs, boeuf-rumsteck 500 g, tofu 300 g, champignon 250 g, pak-choi 300 g, chou-chinois 300 g, nouilles-riz 200 g, tahini 60 g, huile-sesame 2 cs, oignon-nouveau 30 g, coriandre 20 g",
     timers: { 0: [180, "feu"], 1: [1200, "feu"] },

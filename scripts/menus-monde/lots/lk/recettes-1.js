@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'hoppers-appa-riz-coco-oeuf-lunu-miris',
-    course: 'petit-dejeuner', timeMin: 120, difficulty: 3, kcal: 440, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 120, difficulty: 3, kcal: 570, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine-riz 250 g, lait-coco 400 ml, levure-boulangere 1 cc, sucre 10 g, sel 1 cc, oeuf 4 u, huile-tournesol 1 cs, oignon-rouge 150 g, piment 1 cc, citron-vert 1 u',
     timers: { 0: [5400, 'repos'], 3: [240, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'parippu-dal-lentilles-coco-sri-lankais',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 560, protein: 18, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 750, protein: 25, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'lentilles-corail 250 g, lait-coco 400 ml, oignon 150 g, ail 3 u, piment-frais 2 u, curcuma 1 cc, cannelle 0.5 cc, graines-moutarde 1 cc, cumin 1 cc, huile-tournesol 2 cs, sel 1.5 cc, riz 300 g',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'pol-roti-galettes-coco-pol-sambol',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 490, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 750, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'farine 300 g, noix-coco-rapee 250 g, oignon-rouge 120 g, piment-frais 2 u, piment 1 cc, paprika 1 cc, citron-vert 1 u, sel 1.5 cc, huile-tournesol 1 cs',
     timers: { 2: [480, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'ambul-thiyal-thon-poivre-tamarin',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 430, protein: 41, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 590, protein: 41, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'steak-thon 600 g, tamarin 2 cs, poivre 2 cc, curcuma 0.5 cc, piment 1 cc, ail 4 u, gingembre 15 g, cannelle 0.5 cc, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [1200, 'repos'], 2: [1200, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kisir-salade-boulgour-tomate-menthe',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 300, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'boulgour 250 g, concentre-tomate 30 g, oignon-nouveau 60 g, persil 40 g, menthe 15 g, tomate 200 g, concombre 1 u, citron 1 u, huile-olive 4 cs, piment 1 cc, cumin 0.5 cc, sel 1 cc, salade 1 u',
     timers: { 0: [900, 'repos'], 3: [900, 'repos'] },

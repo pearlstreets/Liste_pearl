@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'begova-corba-soupe-poulet-gombos-citron',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 360, protein: 30, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 470, protein: 30, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 600 g, gombo 200 g, carotte 200 g, celeri-rave 150 g, oignon 100 g, riz 60 g, oeuf 1 u, creme-fraiche 100 ml, citron 1 u, beurre 30 g, persil 15 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [1200, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'cufte-boulettes-boeuf-sauce-tomate-puree',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 580, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 780, protein: 41, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'hiver', 'economique'],
     ing: 'boeuf-hache 600 g, oeuf 1 u, chapelure 50 g, ail 2 u, persil 15 g, oignon 100 g, tomate-concassee 400 g, paprika 1 cc, pomme-de-terre 800 g, lait 150 ml, beurre 40 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [480, 'feu'], 2: [1200, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'hurmasice-gateaux-sirop-citron-noix',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 470, protein: 6, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 1160, protein: 13, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'farine 300 g, beurre 150 g, oeuf 2 u, sucre 450 g, levure 1 cc, noix 60 g, citron 1 u, sucre-vanille 1 cs',
     timers: { 0: [600, 'feu'], 3: [1500, 'four'] },

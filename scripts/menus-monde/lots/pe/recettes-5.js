@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'carapulcra-porc-pommes-de-terre-piment-cacahuetes',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 1070, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'porc-echine 700 g, huile-tournesol 3 cs, oignon 200 g, ail 4 u, pate-aji-amarillo 2 cs, piments-sees 15 g, cumin 1 cc, sel 1 cc, poivre 0.5 cc, pomme-de-terre 1000 g, bouillon 1 u, cacahuete 60 g, chocolat-noir 15 g, riz 300 g',
     timers: { 0: [480, 'feu'], 2: [3000, 'feu'], 3: [600, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'papa-rellena-pommes-de-terre-farcies-boeuf-salsa-criolla',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 640, protein: 30, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 960, protein: 30, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique'],
     ing: 'pomme-de-terre 1200 g, sel 1 cc, oeuf 3 u, oignon 200 g, ail 2 u, huile-tournesol 8 cs, boeuf-hache 400 g, cumin 1 cc, paprika 1 cc, poivre 0.5 cc, raisins-secs 40 g, olives 60 g, farine 60 g, oignon-rouge 200 g, citron-vert 2 u, coriandre 15 g',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'tiradito-bar-sauce-piment-jaune-citron-vert',
-    course: 'entree', timeMin: 20, difficulty: 2, kcal: 220, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 2, kcal: 140, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['sans-cuisson', 'rapide', 'leger', 'ete'],
     ing: 'filet-bar 500 g, citron-vert 6 u, pate-aji-amarillo 2 cs, gingembre 10 g, ail 1 u, coriandre 15 g, sel 1 cc',
     t: {

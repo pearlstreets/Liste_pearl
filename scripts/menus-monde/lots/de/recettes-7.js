@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'marmorkuchen-cake-marbre-allemand',
-    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 520, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 1100, protein: 17, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 260 g, sucre 220 g, vanille 1 cc, oeuf 4 u, farine 300 g, levure 3 cc, lait 100 ml, cacao 25 g',
     timers: { 2: [3300, 'four'] },
@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'streuselkuchen-brioche-crumble-beurre',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 560, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 1280, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'economique'],
     ing: 'lait 200 ml, levure-boulangere 10 g, sucre 210 g, farine 650 g, oeuf 1 u, beurre 235 g, sel 0.25 cc, cannelle 0.5 cc',
     timers: { 1: [3600, 'repos'], 3: [1200, 'repos'], 4: [1500, 'four'] },
@@ -341,7 +341,7 @@ module.exports = [
   },
   {
     id: 'rhabarberkuchen-meringue-allemand',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 470, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 820, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['printemps', 'four'],
     ing: 'rhubarbe 600 g, beurre 125 g, sucre 275 g, vanille 1 cc, oeuf 4 u, farine 200 g, levure 2 cc, maizena 1 cs',
     timers: { 2: [1500, 'four'], 3: [1200, 'four'] },

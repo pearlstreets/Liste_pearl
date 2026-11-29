@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'jaegerschnitzel-porc-sauce-champignons',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 720, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 950, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'porc-filet 600 g, farine 40 g, oeuf 2 u, chapelure 100 g, huile-tournesol 6 cs, champignon 400 g, oignon 100 g, beurre 20 g, bouillon 1 u, creme 200 ml, persil 10 g, pomme-de-terre 800 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1200, 'feu'], 2: [360, 'feu'], 3: [780, 'feu'] },

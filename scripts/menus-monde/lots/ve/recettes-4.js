@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'hervido-de-gallina-pot-au-feu-poulet-manioc-potiron-mais',
-    course: 'plat', timeMin: 100, difficulty: 1, kcal: 560, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 1, kcal: 750, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1200 g, oignon 150 g, poivron 100 g, poireau 150 g, ail 3 u, sel 2 cc, manioc 400 g, epi-mais 2 u, potiron 400 g, carotte 200 g, pomme-de-terre 300 g, poivre 0.5 cc, coriandre 20 g',
     timers: { 0: [2400, 'feu'], 1: [900, 'feu'], 2: [1500, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pasticho-venezuelien-lasagnes-boeuf-jambon-mozzarella-bechamel',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 820, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 1320, protein: 79, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'huile-olive 2 cs, oignon 150 g, poivron 100 g, ail 2 u, boeuf-hache 600 g, tomate-concassee 800 g, sel 2 cc, poivre 0.5 cc, beurre 60 g, farine 60 g, lait 800 ml, muscade 0.25 cc, pates-lasagne 400 g, jambon-blanc 200 g, mozzarella 250 g, parmesan 60 g',
     timers: { 0: [1800, 'feu'], 3: [2700, 'four'] },
@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'patacon-zuliano-sandwich-plantain-vert-poulet-effiloche',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 820, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1320, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'poulet-filet 500 g, oignon 100 g, ail 2 u, sel 1.5 cc, plantain 1000 g, huile-tournesol 500 ml, chou 200 g, tomate 200 g, jambon-blanc 150 g, feta 150 g, mayonnaise 4 cs, ketchup 3 cs',
+    ing: 'poulet-filet 500 g, oignon 100 g, ail 2 u, sel 1.5 cc, plantain 1000 g, huile-tournesol 16 cs, chou 200 g, tomate 200 g, jambon-blanc 150 g, feta 150 g, mayonnaise 4 cs, ketchup 3 cs',
     timers: { 0: [1200, 'feu'] },
     t: {
       fr: ['Patacón zuliano, sandwich de plantain vert frit au poulet effiloché',
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'golfeados-roules-cannelle-sucre-roux-fromage-venezuela',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 560, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 1000, protein: 27, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'lait 250 ml, levure-boulangere 10 g, sucre 50 g, farine 500 g, oeuf 1 u, beurre 60 g, sel 1 cc, sucre-roux 200 g, cannelle 2 cc, mozzarella 250 g',
     timers: { 0: [3600, 'repos'], 2: [1800, 'repos'], 3: [1500, 'four'] },

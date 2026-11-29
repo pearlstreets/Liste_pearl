@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pasticada-boeuf-pruneaux-vin-rouge-gnocchis',
-    course: 'plat', timeMin: 290, difficulty: 2, kcal: 720, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 290, difficulty: 2, kcal: 1250, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, lardons 100 g, ail 4 u, carotte 300 g, oignon 300 g, pruneau 150 g, vin-rouge 500 ml, vinaigre 4 cs, concentre-tomate 70 g, huile-olive 3 cs, laurier 2 u, muscade 0.5 cc, sel 1 cc, poivre 0.5 cc, gnocchi 1000 g',
     timers: { 0: [7200, 'repos'], 1: [600, 'feu'], 2: [600, 'feu'], 3: [9000, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'brudet-dalmate-poissons-tomate-polenta',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 520, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 680, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'cabillaud 400 g, lieu-noir 400 g, oignon 300 g, ail 4 u, tomate-concassee 400 g, vin-blanc 200 ml, vinaigre 1 cs, huile-olive 6 cs, persil 30 g, polenta 250 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1200, 'feu'], 2: [900, 'feu'], 3: [300, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'strukli-zagorski-gratines-fromage-blanc',
-    course: 'plat', timeMin: 85, difficulty: 3, kcal: 640, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 3, kcal: 990, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'farine 400 g, oeuf 3 u, huile-tournesol 3 cs, sel 1 cc, fromage-blanc 500 g, creme-fraiche 400 ml, beurre 40 g',
     timers: { 0: [1800, 'repos'], 4: [2100, 'four'] },
@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'peka-agneau-pommes-de-terre-cocotte-four',
-    course: 'plat', timeMin: 140, difficulty: 1, kcal: 780, protein: 50, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 140, difficulty: 1, kcal: 1070, protein: 64, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'agneau 1200 g, pomme-de-terre 1200 g, oignon 300 g, carotte 300 g, poivron 250 g, ail 6 u, romarin 10 g, vin-blanc 150 ml, huile-olive 6 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 2: [5400, 'four'], 3: [1500, 'four'] },
@@ -339,9 +339,9 @@ module.exports = [
   },
   {
     id: 'fritule-beignets-croates-raisins-citron',
-    course: 'dessert', timeMin: 35, difficulty: 2, kcal: 420, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 2, kcal: 620, protein: 13, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants', 'hiver'],
-    ing: 'farine 300 g, oeuf 2 u, yaourt 1 u, lait 100 ml, sucre 60 g, levure 2 cc, citron 1 u, raisins-secs 60 g, sel 0.25 cc, huile-tournesol 700 ml',
+    ing: 'farine 300 g, oeuf 2 u, yaourt 1 u, lait 100 ml, sucre 60 g, levure 2 cc, citron 1 u, raisins-secs 60 g, sel 0.25 cc, huile-tournesol 5 cs',
     timers: { 0: [600, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ["Fritule, petits beignets croates aux raisins secs et au citron",

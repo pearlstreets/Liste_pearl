@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kati-kati-poulet-grille-huile-palme-fufu-mais',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 890, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, huile-palme 6 cs, oignon 150 g, piment-frais 2 u, gingembre 20 g, ail 3 u, bouillon 1 u, polenta 300 g, sel 1 cc',
     oven: 240,
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'nnam-ngon-gateau-graines-courge-crevettes-vapeur',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 520, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'graines-courge 400 g, crevette 200 g, oignon 100 g, ail 2 u, piment-frais 1 u, oeuf 2 u, bouillon 1 u, sel 0.5 cc',
     timers: { 3: [3600, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'ekwang-adapte-rouleaux-taro-chou-vert-huile-palme',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 620, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 760, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'taro 1200 g, chou-vert 1000 g, huile-palme 8 cs, maquereau 300 g, oignon 150 g, piment-frais 1 u, bouillon 1 u, sel 1 cc',
     timers: { 1: [120, 'feu'], 2: [2700, 'feu'] },

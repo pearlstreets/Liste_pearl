@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rigo-jancsi-carres-mousse-chocolat',
-    course: 'dessert', timeMin: 240, difficulty: 3, kcal: 650, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 240, difficulty: 3, kcal: 1130, protein: 18, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'oeuf 4 u, sucre 100 g, farine 60 g, cacao 20 g, chocolat-noir 300 g, creme 500 ml, confiture 80 g, beurre 30 g',
     timers: { 0: [900, 'four'], 2: [10800, 'repos'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'somloi-galuska-sans-alcool',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 640, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 1030, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'oeuf 6 u, sucre 230 g, farine 120 g, cacao 30 g, noix 80 g, lait 500 ml, vanille 1 cc, maizena 2 cs, jus-orange 150 ml, raisins-secs 50 g, chocolat-noir 80 g, creme 200 ml',
     timers: { 0: [1200, 'four'], 4: [3600, 'repos'] },

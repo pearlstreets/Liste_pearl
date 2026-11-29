@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'mbongo-tchobi-poisson-sauce-noire',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 520, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 660, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'dorade 4 u, oignon 200 g, ail 4 u, gingembre 30 g, poivre 2 cc, tomate 200 g, huile-palme 4 cs, piment-frais 1 u, laurier 2 u, sel 1 cc, plantain 1000 g',
     timers: { 1: [600, 'feu'], 2: [600, 'feu'], 3: [900, 'feu'], 4: [1200, 'feu'] },
@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'beignets-haricots-bouillie-camerounais',
-    course: 'petit-dejeuner', timeMin: 90, difficulty: 2, kcal: 690, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 90, difficulty: 2, kcal: 1280, protein: 33, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 100 g, sel 1 cc, huile-tournesol 500 ml, haricots-rouges 500 g, tomate 200 g, oignon 150 g, piment-frais 1 u, polenta 120 g, lait 800 ml',
+    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 100 g, sel 1 cc, huile-tournesol 11 cs, haricots-rouges 500 g, tomate 200 g, oignon 150 g, piment-frais 1 u, polenta 120 g, lait 800 ml',
     timers: { 0: [3600, 'repos'], 1: [1500, 'feu'], 2: [300, 'feu'], 3: [600, 'feu'] },
     t: {
       fr: ['Beignets haricots bouillie, le petit-déjeuner camerounais',
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'poisson-braise-camerounais-plantains-grilles',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 560, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 740, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'dorade 4 u, oignon 150 g, ail 4 u, gingembre 30 g, persil 30 g, celeri-branche 100 g, piment-frais 2 u, citron 2 u, huile-tournesol 6 cs, sel 1 cc, poivre 1 cc, plantain 1000 g',
     timers: { 1: [1800, 'repos'], 2: [1500, 'four'] },

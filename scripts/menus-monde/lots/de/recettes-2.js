@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'linsensuppe-saucisses-fumees',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 520, protein: 32, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 650, protein: 32, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'oignon 100 g, huile-tournesol 1 cs, carotte 200 g, celeri-rave 150 g, poireau 150 g, pomme-de-terre 300 g, lentilles 300 g, laurier 1 u, bouillon 2 u, saucisse-fumee 300 g, vinaigre 2 cs, sel 1 cc, poivre 0.5 cc, persil 10 g',
     timers: { 1: [2100, 'feu'], 2: [600, 'feu'] },

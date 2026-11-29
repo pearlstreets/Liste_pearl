@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'yeung-chi-gam-lo-mangue-pomelo-tapioca',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 280, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 370, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'perles-tapioca 60 g, mangue 3 u, lait-coco 200 ml, lait 200 ml, sucre 40 g, pamplemousse 1 u',
     timers: { 0: [900, 'feu'], 3: [3600, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'geung-jap-lait-caille-gingembre-hongkong',
-    course: 'dessert', timeMin: 25, difficulty: 2, kcal: 170, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 2, kcal: 120, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'rapide', 'economique'],
     ing: 'gingembre 100 g, lait 600 ml, sucre 40 g',
     timers: { 1: [240, 'feu'], 3: [600, 'repos'] },

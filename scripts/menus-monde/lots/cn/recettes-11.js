@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'ning-meng-ji-poulet-croustillant-citron-cantonais',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 620, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 920, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'poulet-filet 600 g, sel 0.5 cc, oeuf 1 u, maizena 6 cs, huile-tournesol 400 ml, citron 2 u, sucre 50 g, miel 30 g, riz 300 g',
+    ing: 'poulet-filet 600 g, sel 0.5 cc, oeuf 1 u, maizena 6 cs, huile-tournesol 9 cs, citron 2 u, sucre 50 g, miel 30 g, riz 300 g',
     timers: { 1: [600, 'feu'] },
     t: {
       fr: ['Ning meng ji, poulet croustillant au citron à la cantonaise',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'cha-ye-dan-oeufs-marbres-au-the',
-    course: 'petit-dejeuner', timeMin: 60, difficulty: 1, kcal: 150, protein: 12, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'petit-dejeuner', timeMin: 60, difficulty: 1, kcal: 190, protein: 17, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['batch', 'economique'],
     ing: 'oeuf 8 u, the-vert 10 g, sauce-soja 6 cs, cinq-epices 1 cc, sucre 8 g, sel 1 cc',
     timers: { 0: [480, 'feu'], 2: [1800, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pouding-chomeur-sirop-erable',
-    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 620, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 810, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'farine 200 g, sucre 100 g, beurre 60 g, oeuf 1 u, lait 150 ml, sirop-erable 250 ml, creme 200 ml, sucre-roux 4 cs, levure 2 cc, sel 0.25 cc',
     timers: { 0: [180, 'feu'], 3: [2400, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'tarte-au-sucre-quebecoise-cassonade',
-    course: 'dessert', timeMin: 110, difficulty: 1, kcal: 540, protein: 5, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 110, difficulty: 1, kcal: 700, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'pate-brisee 1 u, sucre-roux 200 g, creme 250 ml, farine 30 g, beurre 30 g, oeuf 1 u, vanille 1 cc',
     timers: { 2: [2400, 'four'], 3: [3600, 'repos'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'butter-tarts-tartelettes-beurre-raisins-secs',
-    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 560, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 840, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'pate-brisee 2 u, sucre-roux 150 g, beurre 60 g, oeuf 2 u, sirop-erable 60 ml, raisins-secs 80 g, vanille 1 cc, sel 0.25 cc',
     timers: { 3: [900, 'four'] },

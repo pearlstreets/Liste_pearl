@@ -102,7 +102,7 @@ module.exports = [
   },
   {
     id: 'pla-pao-dorade-croute-sel-citronnelle-nam-jim',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 380, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 190, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'ete', 'leger'],
     ing: 'dorade 2 u, citronnelle 3 u, gingembre 30 g, coriandre 30 g, sel 500 g, farine 60 g, ail 4 u, piment-frais 4 u, citron-vert 3 u, nuoc-mam 3 cs, sucre 15 g, salade 1 u',
     timers: { 2: [1800, 'four'] },
@@ -190,9 +190,9 @@ module.exports = [
   },
   {
     id: 'moo-dad-diew-porc-seche-frit-isan',
-    course: 'plat', timeMin: 200, difficulty: 1, kcal: 560, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 200, difficulty: 1, kcal: 890, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
-    ing: 'porc-echine 600 g, sauce-huitre 2 cs, sauce-soja 2 cs, sucre 15 g, ail 3 u, poivre 1 cc, sesame 1 cs, huile-tournesol 500 ml, riz 300 g, concombre 1 u',
+    ing: 'porc-echine 600 g, sauce-huitre 2 cs, sauce-soja 2 cs, sucre 15 g, ail 3 u, poivre 1 cc, sesame 1 cs, huile-tournesol 8 cs, riz 300 g, concombre 1 u',
     timers: { 0: [3600, 'repos'], 1: [3600, 'four'], 2: [240, 'feu'] },
     oven: 100,
     t: {
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'nam-prik-ong-porc-tomates-crudites-nord',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 380, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 600, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'porc-hache 300 g, tomate-cerise 400 g, echalote 60 g, ail 4 u, piments-sees 10 g, nuoc-mam 2 cs, sucre 10 g, huile-tournesol 2 cs, concombre 1 u, haricot-vert 150 g, chou 200 g, carotte 150 g, coriandre 10 g, riz 300 g',
     timers: { 0: [600, 'repos'], 2: [300, 'feu'], 3: [600, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nyama-choma-agneau-grille-kachumbari',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 610, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 370, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'four'],
     ing: 'gigot-agneau 1000 g, citron-vert 2 u, ail 3 u, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 2 cs, tomate 400 g, oignon-rouge 120 g, coriandre 20 g, piment-frais 1 u',
     timers: { 0: [1800, 'repos'], 1: [2400, 'four'] },

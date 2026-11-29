@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sopa-tarasca-michoacan-haricots-tomate-tortillas',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 420, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 610, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'haricots-rouges 530 g, tomate 400 g, oignon 100 g, ail 2 u, piments-sees 20 g, bouillon 1 u, tortilla-mais 6 u, huile-tournesol 4 cs, feta 80 g, creme-fraiche 100 ml, sel 1 cc',
     timers: { 0: [900, 'repos'], 2: [900, 'feu'], 3: [180, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'enchiladas-placeras-morelia-poulet-pommes-de-terre-carottes',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 640, protein: 36, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 960, protein: 36, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'cuisse-poulet 800 g, tortilla-mais 12 u, piments-sees 30 g, tomate 200 g, ail 1 u, pomme-de-terre 400 g, carotte 300 g, huile-tournesol 5 cs, feta 100 g, chou 200 g, vinaigre 2 cs, sel 1.5 cc',
     timers: { 0: [1800, 'feu'], 1: [900, 'repos'], 2: [480, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'coyotas-sonora-galettes-fourrees-sucre-roux',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 450, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 900, protein: 12, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'automne'],
     ing: 'farine 420 g, beurre 150 g, sucre 30 g, levure 1 cc, sel 0.5 cc, sucre-roux 200 g, cannelle 1 cc, oeuf 1 u',
     timers: { 0: [1200, 'repos'], 3: [1200, 'four'] },

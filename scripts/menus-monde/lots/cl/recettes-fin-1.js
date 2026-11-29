@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chilenitos-biscuits-manjar-meringue',
-    course: 'dessert', timeMin: 180, difficulty: 3, kcal: 560, protein: 11, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 180, difficulty: 3, kcal: 720, protein: 17, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four'],
     ing: 'farine 200 g, oeuf 4 u, beurre 30 g, dulce-de-leche 300 g, sucre 150 g',
     timers: { 1: [480, 'four'], 3: [300, 'feu'], 4: [7200, 'repos'] },

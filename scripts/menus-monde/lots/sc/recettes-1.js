@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cari-koko-zourit-seychellois-poulpe-coco',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 520, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'poulpe 1000 g, lait-coco 400 ml, oignon 200 g, ail 3 u, gingembre 20 g, tomate 300 g, piment-frais 1 u, curry 2 cs, curcuma 1 cc, cannelle 0.5 cc, thym 1 cc, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [2700, 'feu'], 2: [1200, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pwason-griye-sos-kreol-dorade-seychelles',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 480, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 620, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'four', 'leger'],
     ing: 'dorade 4 u, citron-vert 3 u, ail 4 u, gingembre 20 g, piment-frais 2 u, tomate 500 g, oignon 150 g, thym 1 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [1500, 'four'], 2: [900, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'ladob-banane-seychellois-plantain-coco-vanille',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 380, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 540, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'plantain 800 g, lait-coco 400 ml, sucre 80 g, vanille 1 cc, muscade 0.25 cc, cannelle 0.5 cc, sel 0.25 cc',
     timers: { 1: [1500, 'feu'] },

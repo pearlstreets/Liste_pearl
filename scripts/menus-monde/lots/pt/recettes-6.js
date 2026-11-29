@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pao-de-lo-genoise-portugaise-oeufs',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 290, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 470, protein: 18, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'oeuf 8 u, sucre 200 g, farine 100 g, beurre 10 g',
     timers: { 3: [1800, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'bolo-de-laranja-gateau-orange-portugais',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 390, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 890, protein: 14, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'orange 400 g, oeuf 4 u, sucre 250 g, farine 250 g, huile-tournesol 8 cs, levure 2 cc, beurre 10 g',
     timers: { 3: [2400, 'four'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'toucinho-do-ceu-gateau-amandes-jaunes-oeufs',
-    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 460, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 760, protein: 22, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'sucre 260 g, amande-poudre 200 g, oeuf 6 u, beurre 30 g, citron 1 u, cannelle 0.5 cc',
     timers: { 1: [180, 'feu'], 2: [300, 'repos'], 3: [1800, 'four'] },
@@ -301,9 +301,9 @@ module.exports = [
   },
   {
     id: 'sonhos-beignets-portugais-sucre-cannelle',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 370, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 540, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'farine 150 g, beurre 50 g, oeuf 4 u, citron 1 u, sel 0.5 cc, sucre 80 g, cannelle 2 cc, huile-tournesol 500 ml',
+    ing: 'farine 150 g, beurre 50 g, oeuf 4 u, citron 1 u, sel 0.5 cc, sucre 80 g, cannelle 2 cc, huile-tournesol 4 cs',
     timers: { 1: [120, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: ['Sonhos, beignets portugais de Noël au sucre et à la cannelle',

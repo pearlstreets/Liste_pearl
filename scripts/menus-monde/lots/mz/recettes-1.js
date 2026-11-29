@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'prego-no-pao-mozambicain-steak-ail-piri-piri',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 560, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 700, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'boeuf-rumsteck 600 g, baguette 2 u, ail 5 u, piment-frais 2 u, citron 1 u, paprika 1 cc, huile-olive 4 cs, salade 1 u, tomate 200 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1200, 'repos'], 2: [240, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'caril-de-amendoim-galinha-xima-mozambique',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 690, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1020, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, cacahuete 200 g, tomate 400 g, oignon 150 g, ail 3 u, piment-frais 1 u, curry 1 cs, huile-tournesol 2 cs, sel 1 cc, polenta 300 g',
     timers: { 1: [600, 'feu'], 2: [2400, 'feu'], 3: [600, 'feu'] },

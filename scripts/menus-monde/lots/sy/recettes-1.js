@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'shakriyeh-agneau-sauce-yaourt-chaude-riz',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 830, protein: 53, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'agneau 800 g, oignon 200 g, ail 3 u, yaourt 8 u, maizena 2 cs, laurier 2 u, cannelle 0.5 cc, beurre 30 g, menthe 10 g, riz 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'feu'], 3: [600, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'kibbeh-labanieh-boulettes-boulgour-yaourt-menthe',
-    course: 'plat', timeMin: 75, difficulty: 3, kcal: 650, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 3, kcal: 830, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'boulgour 200 g, agneau 500 g, oignon 150 g, cumin 1 cc, cannelle 0.5 cc, yaourt 8 u, maizena 2 cs, ail 3 u, menthe 15 g, beurre 30 g, riz 250 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'repos'], 2: [1200, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'kebab-hindi-rouleaux-boeuf-tomate-four',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 560, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 730, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'boeuf-hache 600 g, oignon 200 g, persil 30 g, tomate 500 g, poivron 150 g, concentre-tomate 70 g, ail 2 u, cannelle 0.5 cc, piment 0.5 cc, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 2: [2100, 'four'] },

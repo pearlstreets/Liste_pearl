@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'panipopo-petits-pains-samoans-sauce-coco',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 560, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 1000, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, levure-boulangere 2 cc, sucre 200 g, sel 0.5 cc, lait 250 ml, oeuf 1 u, beurre 60 g, lait-coco 400 ml',
     timers: { 0: [3600, 'repos'], 1: [1800, 'repos'], 3: [1800, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'koko-alaisa-riz-cacao-samoan-lait-coco-orange',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 560, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'hiver'],
     ing: 'riz 200 g, orange 200 g, cacao 30 g, chocolat-noir 50 g, sucre 80 g, sel 0.5 cc, lait-coco 400 ml',
     timers: { 0: [900, 'feu'], 1: [600, 'feu'], 2: [300, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'faalifu-fai-plantain-vert-sauce-coco-oignon',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 380, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 530, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'plantain 1000 g, sel 1.5 cc, lait-coco 400 ml, oignon 100 g',
     timers: { 0: [1200, 'feu'], 1: [300, 'feu'], 2: [300, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'pani-keke-beignets-samoans-vanille',
-    course: 'petit-dejeuner', timeMin: 90, difficulty: 1, kcal: 450, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 90, difficulty: 1, kcal: 700, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 120 g, sel 0.5 cc, vanille 1 cc, huile-tournesol 1000 ml',
+    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 120 g, sel 0.5 cc, vanille 1 cc, huile-tournesol 4 cs',
     timers: { 0: [3600, 'repos'], 2: [360, 'feu'] },
     t: {
       fr: ['Pani keke, beignets samoans moelleux à la vanille',

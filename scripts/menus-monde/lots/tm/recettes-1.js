@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'dograma-pain-emiette-bouillon-agneau-tomates',
-    course: 'plat', timeMin: 120, difficulty: 1, kcal: 620, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 1, kcal: 420, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'agneau 800 g, sel 1.5 cc, oignon 300 g, tomate 400 g, pain-campagne 1 u, poivre 1 cc',
     timers: { 0: [5400, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'gutap-chaussons-fins-epinards-oignon-poeles',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 390, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 490, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['printemps', 'economique'],
     ing: 'farine 300 g, sel 1 cc, oignon 150 g, huile-tournesol 3 cs, epinard 500 g, poivre 0.5 cc, beurre 40 g',
     timers: { 0: [1200, 'repos'], 1: [600, 'feu'], 3: [360, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'pishme-carres-pate-levee-frits-turkmenes',
-    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 420, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 650, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'batch'],
-    ing: 'lait 250 ml, levure-boulangere 2 cc, sucre 20 g, farine 500 g, sel 1 cc, oeuf 1 u, huile-tournesol 500 ml',
+    ing: 'lait 250 ml, levure-boulangere 2 cc, sucre 20 g, farine 500 g, sel 1 cc, oeuf 1 u, huile-tournesol 4 cs',
     timers: { 0: [600, 'repos'], 1: [3600, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Pishme, carrés de pâte levée frits turkmènes',

@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'rajas-con-crema-poivrons-mais',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 450, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 660, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'poivron 600 g, oignon 150 g, ail 1 u, piment-frais 1 u, huile-tournesol 1 cs, mais 285 g, creme 200 ml, sel 1 cc, poivre 0.5 cc, feta 80 g, tortilla-mais 12 u',
     timers: { 0: [1200, 'four'], 1: [300, 'feu'], 2: [480, 'feu'] },

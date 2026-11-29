@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'mee-rebus-nouilles-sauce-patate-douce-crevettes',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 680, protein: 32, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 980, protein: 43, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'oeuf 4 u, patate-douce 500 g, echalote 80 g, ail 3 u, huile-tournesol 4 cs, piment 2 cc, curry 1 cs, crevette 200 g, bouillon 1 u, cacahuete 50 g, sucre-roux 1 cs, sel 1 cc, tofu 200 g, nouilles 400 g, germes-soja 150 g, citron-vert 2 u, oignon-nouveau 20 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 2: [600, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'kuih-ketayap-crepes-pandan-noix-coco-sucre-roux',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 470, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 790, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'noix-coco-rapee 150 g, sucre-roux 120 g, sel 0.5 cc, lait-coco 400 ml, farine 200 g, oeuf 1 u, extrait-pandan 1 cc, huile-tournesol 1 cs',
     timers: { 0: [600, 'feu'], 2: [1200, 'feu'] },
@@ -313,7 +313,7 @@ module.exports = [
     id: 'kuih-keria-beignets-patate-douce-glacage-sucre-roux',
     course: 'dessert', timeMin: 60, difficulty: 2, kcal: 480, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'patate-douce 500 g, farine 120 g, sel 0.25 cc, huile-tournesol 600 ml, sucre-roux 150 g',
+    ing: 'patate-douce 500 g, farine 120 g, sel 0.25 cc, huile-tournesol 5 cs, sucre-roux 150 g',
     timers: { 0: [1200, 'feu'], 2: [900, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ['Kuih keria, beignets de patate douce au glaçage de sucre roux',

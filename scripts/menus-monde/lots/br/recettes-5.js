@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'galinhada-riz-poulet-curcuma-goias',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 620, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 720, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'cuisse-poulet 1000 g, riz 300 g, oignon 150 g, ail 3 u, tomate 200 g, poivron 150 g, curcuma 1 cc, citron-vert 1 u, persil 20 g, ciboulette 20 g, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [1200, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'virado-a-paulista-cote-porc-banane-panee',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 950, protein: 50, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1150, protein: 50, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'haricots-rouges 500 g, farine-manioc 100 g, cotes-porc 600 g, oeuf 5 u, chou-vert 300 g, banane 400 g, farine 50 g, chapelure 60 g, riz 300 g, ail 4 u, oignon 100 g, huile-tournesol 4 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'] },
@@ -324,9 +324,9 @@ module.exports = [
   },
   {
     id: 'salpicao-de-frango-salade-poulet-batata-palha',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 1130, protein: 49, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
-    ing: 'poulet-filet 600 g, jambon-blanc 150 g, carotte 200 g, pomme 150 g, mais 150 g, petits-pois 150 g, raisins-secs 50 g, mayonnaise 150 g, citron 1 u, persil 15 g, pomme-de-terre 300 g, huile-tournesol 500 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'poulet-filet 600 g, jambon-blanc 150 g, carotte 200 g, pomme 150 g, mais 150 g, petits-pois 150 g, raisins-secs 50 g, mayonnaise 150 g, citron 1 u, persil 15 g, pomme-de-terre 300 g, huile-tournesol 13 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 2: [3600, 'repos'] },
     t: {
       fr: ["Salpicão de frango, salade brésilienne de poulet aux pommes paille",

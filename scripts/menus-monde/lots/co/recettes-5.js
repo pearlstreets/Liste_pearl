@@ -4,7 +4,7 @@ module.exports = [
     id: 'arepa-de-huevo-arepa-frite-farcie-oeuf-cote-caraibe',
     course: 'petit-dejeuner', timeMin: 40, difficulty: 3, kcal: 480, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'farine-mais-precuite 300 g, sel 1 cc, sucre 10 g, huile-tournesol 600 ml, oeuf 4 u',
+    ing: 'farine-mais-precuite 300 g, sel 1 cc, sucre 10 g, huile-tournesol 4 cs, oeuf 4 u',
     t: {
       fr: ['Arepa de huevo, arepa frite farcie à l\'œuf de la côte caraïbe',
         "Mélanger la farine de maïs précuite avec le sel, le sucre et environ 380 ml d'eau tiède, pétrir jusqu'à obtenir une pâte lisse et en réserver 2 cuillères à soupe.",
@@ -149,7 +149,7 @@ module.exports = [
   },
   {
     id: 'arroz-atollado-riz-humide-valle-poulet-porc-chorizo',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 690, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 980, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 600 g, porc-echine 300 g, chorizo 150 g, huile-tournesol 2 cs, oignon 150 g, poivron 150 g, ail 2 u, tomate 300 g, curcuma 1 cc, cumin 1 cc, sel 2 cc, riz 300 g, pomme-de-terre 400 g, coriandre 15 g',
     timers: { 2: [1200, 'feu'], 3: [1200, 'feu'] },
@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'salpicon-de-frutas-salade-fruits-jus-orange-cali',
-    course: 'dessert', timeMin: 15, difficulty: 1, kcal: 210, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 15, difficulty: 1, kcal: 380, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['sans-cuisson', 'ete', 'leger', 'enfants', 'rapide'],
     ing: 'pasteque 600 g, ananas 1 u, mangue 1 u, fraise 250 g, banane 300 g, jus-orange 500 ml',
     timers: { 2: [1800, 'repos'] },
@@ -297,7 +297,7 @@ module.exports = [
   },
   {
     id: 'cuchuco-de-trigo-soupe-ble-cotes-porc-legumes-boyaca',
-    course: 'plat', timeMin: 120, difficulty: 1, kcal: 560, protein: 35, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 1, kcal: 670, protein: 49, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'ble-grains 250 g, cotes-porc 800 g, ail 2 u, oignon-nouveau 60 g, sel 2 cc, carotte 150 g, cumin 0.5 cc, pomme-de-terre 400 g, petits-pois 150 g, feves 150 g, chou 300 g, coriandre 15 g',
     timers: { 0: [3600, 'repos'], 1: [2400, 'feu'], 2: [1800, 'feu'], 3: [1500, 'feu'] },

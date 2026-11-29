@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'sopaipillas-chiliennes-potiron-frites',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 770, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver', 'economique', 'enfants'],
-    ing: 'potiron 300 g, farine 500 g, beurre 60 g, levure 2 cc, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'potiron 300 g, farine 500 g, beurre 60 g, levure 2 cc, sel 1 cc, huile-tournesol 6 cs',
     timers: { 0: [900, 'feu'], 2: [900, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ['Sopaipillas chiliennes, galettes frites au potiron',
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'leche-asada-chilienne-flan-dore-vanille',
-    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 330, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 430, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants', 'economique'],
     ing: 'lait 1000 ml, oeuf 6 u, sucre 180 g, vanille 1 cc',
     timers: { 2: [2700, 'four'], 3: [7200, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'vafler-gaufres-coeur-cardamome',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 560, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 830, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'oeuf 3 u, sucre 50 g, farine 250 g, levure 1 cc, cardamome 1 cc, sel 0.25 cc, lait 500 ml, beurre 100 g, creme-fraiche 200 ml, confiture 150 g',
     timers: { 1: [1800, 'repos'], 2: [180, 'feu'] },

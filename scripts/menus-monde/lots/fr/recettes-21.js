@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'flan-patissier-vanille-pate-brisee',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 520, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 800, protein: 19, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants', 'economique'],
     ing: 'pate-brisee 1 u, lait 750 ml, creme 250 ml, oeuf 4 u, sucre 150 g, maizena 80 g, gousse-vanille 1 u',
     timers: { 3: [2700, 'four'], 4: [10800, 'repos'] },

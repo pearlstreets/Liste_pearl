@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lohikeitto-soupe-saumon-aneth',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 470, protein: 31, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 640, protein: 31, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'poireau 250 g, beurre 20 g, pomme-de-terre 600 g, carotte 200 g, laurier 2 u, sel 1 cc, poivre 0.5 cc, saumon 600 g, creme 200 ml, aneth 20 g',
     timers: { 0: [180, 'feu'], 1: [900, 'feu'], 2: [300, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'mustikkapiirakka-tarte-myrtilles-creme',
-    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 560, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 760, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'four'],
     ing: 'beurre 110 g, sucre 120 g, oeuf 2 u, farine 200 g, levure 1 cc, myrtille 375 g, creme-fraiche 200 ml, sucre-vanille 1 cc',
     timers: { 4: [1800, 'four'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'makaronilaatikko-gratin-macaronis-boeuf',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 650, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 820, protein: 49, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'four', 'batch', 'economique'],
     ing: 'pates 400 g, oignon 150 g, boeuf-hache 500 g, beurre 30 g, sel 1.5 cc, poivre 0.5 cc, oeuf 3 u, lait 700 ml',
     timers: { 0: [480, 'feu'], 1: [480, 'feu'], 4: [3000, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'culurgiones-ogliastra-pommes-de-terre-pecorino-menthe',
-    course: 'plat', timeMin: 110, difficulty: 3, kcal: 580, protein: 21, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 3, kcal: 750, protein: 21, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['automne', 'hiver'],
     ing: 'farine 400 g, pomme-de-terre 600 g, pecorino 120 g, menthe 15 g, ail 1 u, huile-olive 4 cs, tomate-concassee 400 g, basilic 10 g, sel 1.5 cc',
     timers: { 0: [1800, 'repos'], 1: [1500, 'feu'], 3: [900, 'feu'], 4: [300, 'feu'] },
@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'seadas-sardes-fromage-citron-miel',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 830, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'farine 300 g, huile-olive 3 cs, mozzarella 250 g, pecorino 50 g, citron 1 u, miel 120 g, huile-tournesol 500 ml, sel 0.5 cc',
+    ing: 'farine 300 g, huile-olive 3 cs, mozzarella 250 g, pecorino 50 g, citron 1 u, miel 120 g, huile-tournesol 5 cs, sel 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ["Seadas sardes, chaussons frits au fromage, citron et miel",
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'tiella-barese-riz-pommes-de-terre-moules',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 540, protein: 27, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 690, protein: 20, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['four', 'ete'],
     ing: 'moule 1000 g, riz 250 g, pomme-de-terre 600 g, oignon 150 g, tomate-cerise 300 g, pecorino 60 g, persil 15 g, ail 2 u, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [240, 'feu'], 3: [3000, 'four'] },
@@ -264,9 +264,9 @@ module.exports = [
   },
   {
     id: 'panzerotti-pugliesi-tomate-mozzarella-frits',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 640, protein: 22, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 930, protein: 22, leftoverOk: false, keepDays: 1, freezable: true,
     tags: ['enfants'],
-    ing: 'farine 500 g, levure-boulangere 7 g, huile-olive 2 cs, mozzarella 300 g, tomate-concassee 200 g, origan 1 cc, huile-tournesol 500 ml, sel 1.5 cc',
+    ing: 'farine 500 g, levure-boulangere 7 g, huile-olive 2 cs, mozzarella 300 g, tomate-concassee 200 g, origan 1 cc, huile-tournesol 7 cs, sel 1.5 cc',
     timers: { 0: [7200, 'repos'], 3: [360, 'feu'] },
     t: {
       fr: ["Panzerotti des Pouilles, chaussons frits à la tomate et à la mozzarella",
@@ -351,7 +351,7 @@ module.exports = [
   },
   {
     id: 'farinata-ligure-pois-chiches-romarin',
-    course: 'entree', timeMin: 270, difficulty: 1, kcal: 330, protein: 11, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 270, difficulty: 1, kcal: 430, protein: 14, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four', 'economique'],
     ing: 'farine-pois-chiches 250 g, huile-olive 6 cs, romarin 5 g, sel 1 cc, poivre 1 cc',
     timers: { 0: [14400, 'repos'], 2: [900, 'four'] },

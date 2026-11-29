@@ -212,7 +212,7 @@ module.exports = [
   },
   {
     id: 'kringel-brioche-tressee-cannelle-cardamome',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 480, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 940, protein: 17, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'farine 500 g, lait 250 ml, levure-boulangere 2 cc, sucre 150 g, beurre 150 g, oeuf 1 u, cardamome 1 cc, cannelle 2 cc, sel 0.5 cc',
     timers: { 1: [3600, 'repos'], 4: [1800, 'four'] },
@@ -300,7 +300,7 @@ module.exports = [
   },
   {
     id: 'leivasupp-soupe-pain-seigle-raisins-creme',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 510, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'pain-seigle 8 u, sucre 80 g, raisins-secs 80 g, cannelle 1 cc, citron 1 u, creme 200 ml',
     timers: { 0: [1200, 'repos'], 1: [900, 'feu'] },

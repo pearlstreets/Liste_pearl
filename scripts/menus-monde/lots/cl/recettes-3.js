@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'empanadas-de-pino-chiliennes-boeuf-oignon-oeuf-olive',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 720, protein: 32, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 1170, protein: 47, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'huile-tournesol 2 cs, oignon 500 g, boeuf-hache 500 g, paprika 2 cc, cumin 1 cc, sel 2 cc, poivre 0.5 cc, farine 500 g, beurre 100 g, lait 200 ml, oeuf 3 u, olives 80 g, raisins-secs 40 g',
     timers: { 3: [1500, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'pantrucas-soupe-chilienne-pates-dechirees-boeuf-oeuf',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 470, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 620, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'farine 300 g, oeuf 3 u, sel 1 cc, huile-tournesol 2 cs, oignon 100 g, carotte 150 g, boeuf-hache 250 g, paprika 1 cc, bouillon 2 u, pomme-de-terre 300 g, persil 15 g',
     timers: { 0: [1200, 'repos'], 1: [900, 'feu'], 2: [300, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'lomo-a-lo-pobre-steak-frites-oignons-fondants-oeufs-au-plat',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 980, protein: 60, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 1250, protein: 60, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'pomme-de-terre 1000 g, huile-tournesol 500 ml, sel 2 cc, oignon 400 g, boeuf-rumsteck 800 g, poivre 0.5 cc, oeuf 8 u',
+    ing: 'pomme-de-terre 1000 g, huile-tournesol 18 cs, sel 2 cc, oignon 400 g, boeuf-rumsteck 800 g, poivre 0.5 cc, oeuf 8 u',
     timers: { 1: [900, 'feu'] },
     t: {
       fr: ['Lomo a lo pobre, steak, frites, oignons fondants et œufs au plat',

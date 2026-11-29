@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ensaladilla-rusa-thon-oeuf',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 410, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 530, protein: 23, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'pomme-de-terre 700 g, carotte 200 g, petits-pois 150 g, oeuf 3 u, thon-conserve 160 g, mayonnaise 8 cs, olives 60 g, sel 1 cc',
     timers: { 0: [1200, 'feu'], 2: [3600, 'repos'] },
@@ -152,7 +152,7 @@ module.exports = [
     id: 'calamares-a-la-romana-citron',
     course: 'entree', timeMin: 25, difficulty: 2, kcal: 380, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'calamar 600 g, farine 120 g, oeuf 2 u, huile-tournesol 12 cs, sel 1 cc, citron 1 u',
+    ing: 'calamar 600 g, farine 120 g, oeuf 2 u, huile-tournesol 6 cs, sel 1 cc, citron 1 u',
     timers: { 2: [120, 'feu'] },
     t: {
       fr: ['Calamars à la romaine, beignets d\'anneaux et citron (calamares a la romana)',
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'sopa-de-ajo-castellana-oeuf',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 310, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 460, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'economique', 'rapide'],
     ing: 'ail 6 u, pain-campagne 6 u, jambon-cru 60 g, paprika 2 cc, oeuf 4 u, bouillon 1 u, huile-olive 5 cs, sel 1 cc',
     timers: { 2: [900, 'feu'], 3: [180, 'feu'] },

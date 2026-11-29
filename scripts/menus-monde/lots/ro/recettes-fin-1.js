@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'placinta-cu-mere-tourte-pommes-cannelle',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 580, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 890, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'automne'],
     ing: 'farine 350 g, beurre 150 g, sucre 100 g, sel 0.25 cc, oeuf 1 u, pomme 1000 g, sucre-vanille 1 cs, cannelle 1 cc, sucre-glace 2 cs',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 3: [2400, 'four'] },

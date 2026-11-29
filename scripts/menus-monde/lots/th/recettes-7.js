@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'gai-tod-hat-yai-poulet-frit-echalotes',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 780, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 1190, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'cuisse-poulet 1000 g, ail 6 u, coriandre 20 g, poivre 1 cc, cumin 1 cc, curcuma 0.5 cc, sauce-soja 2 cs, sucre-roux 1 cs, sel 1 cc, farine-riz 80 g, echalote 150 g, huile-tournesol 600 ml, riz-gluant 400 g',
+    ing: 'cuisse-poulet 1000 g, ail 6 u, coriandre 20 g, poivre 1 cc, cumin 1 cc, curcuma 0.5 cc, sauce-soja 2 cs, sucre-roux 1 cs, sel 1 cc, farine-riz 80 g, echalote 150 g, huile-tournesol 11 cs, riz-gluant 400 g',
     timers: { 0: [7200, 'repos'], 1: [1500, 'feu'], 2: [330, 'feu'], 3: [780, 'feu'] },
     t: {
       fr: ["Gai tod Hat Yai, poulet frit aux échalotes croustillantes",

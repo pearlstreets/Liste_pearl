@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'polpette-di-melanzane-calabresi-pecorino-basilic',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 380, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 520, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['ete', 'economique'],
-    ing: 'aubergine 900 g, oeuf 2 u, pecorino 70 g, chapelure 90 g, ail 1 u, basilic 15 g, huile-tournesol 500 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'aubergine 900 g, oeuf 2 u, pecorino 70 g, chapelure 90 g, ail 1 u, basilic 15 g, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1800, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ["Polpette di melanzane, boulettes d'aubergines calabraises au pecorino et basilic",

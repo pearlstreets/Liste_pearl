@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'ajvar-maison-tartines-feta',
-    course: 'entree', timeMin: 100, difficulty: 2, kcal: 420, protein: 13, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'entree', timeMin: 100, difficulty: 2, kcal: 770, protein: 18, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['automne', 'four', 'batch'],
     ing: 'poivron 1500 g, aubergine 500 g, ail 3 u, huile-tournesol 8 cs, vinaigre 2 cs, sucre 10 g, sel 1 cc, poivre 0.5 cc, pain-campagne 8 u, feta 200 g',
     timers: { 0: [2400, 'four'], 1: [900, 'repos'], 2: [1800, 'feu'] },

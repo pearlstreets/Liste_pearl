@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'taralli-pugliesi-vin-blanc-poivre',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 450, protein: 9, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 90, difficulty: 2, kcal: 580, protein: 9, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['four', 'batch'],
     ing: 'farine 400 g, vin-blanc 150 ml, huile-olive 6 cs, sel 1 cc, poivre 1 cc',
     timers: { 1: [1800, 'repos'], 3: [1800, 'four'] },

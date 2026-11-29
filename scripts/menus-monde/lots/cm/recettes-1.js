@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'poulet-dg-camerounais-plantains-legumes',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1040, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'cuisse-poulet 1000 g, plantain 1000 g, carotte 300 g, haricot-vert 200 g, poivron 200 g, tomate 300 g, oignon 200 g, ail 3 u, gingembre 20 g, piment-frais 1 u, persil 20 g, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [480, 'feu'], 2: [1200, 'feu'], 3: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ndole-epinards-boeuf-crevettes-cacahuetes',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 650, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 1260, protein: 66, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'epinard 1000 g, cacahuete 250 g, boeuf-paleron 500 g, crevette 300 g, oignon 200 g, ail 3 u, gingembre 20 g, piment-frais 1 u, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc, plantain 1000 g',
     timers: { 0: [300, 'feu'], 1: [3600, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'], 4: [1200, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'eru-adapte-chou-vert-epinards-manioc',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 690, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 980, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'chou-vert 500 g, epinard 500 g, boeuf-paleron 500 g, crevette 200 g, huile-palme 8 cs, oignon 100 g, bouillon 1 u, piment-frais 1 u, sel 1 cc, manioc 1000 g',
     timers: { 0: [2700, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'], 4: [1800, 'feu'] },
