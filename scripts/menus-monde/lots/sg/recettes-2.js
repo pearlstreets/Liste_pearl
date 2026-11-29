@@ -142,7 +142,7 @@ module.exports = [
         'Blanda av plattan med rismjöl, tapiokastärkelse, salt, peppar och 4 dl vatten, häll i en oljad form och ånga i 45 minuter.',
         'Låt svalna i minst 2 timmar i kylen, stjälp upp och skär kakan i tärningar.',
         'Bryn tärningarna i 8 minuter i resten av oljan med den hackade vitlöken, häll över de uppvispade äggen, låt stelna i 2 minuter och vänd om.',
-        'Tillsätt kecap manis, sojasås och skivad chili, wokа i 1 minut och strö över salladslök.'],
+        'Tillsätt kecap manis, sojasås och skivad chili, woka i 1 minut och strö över salladslök.'],
       ru: ['Чай тоу квэй, жареный пирог из репы с яйцом',
         'Мелко натрите репу и тушите её на сковороде 10 минут с 1 ложкой масла и 200 мл воды до мягкости.',
         'Сняв с огня, смешайте с рисовой мукой, крахмалом тапиоки, солью, перцем и 400 мл воды, вылейте в смазанную маслом форму и готовьте на пару 45 минут.',
