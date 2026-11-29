@@ -12,15 +12,15 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | Code | Pays | Recettes visées | État |
 |---|---|---|---|
 | sn | Sénégal | 20 | fusionné (commit face205) |
-| jp | Japon | 30 | écrit, contrôle OK |
+| jp | Japon | 30 | écrit, contrôle strict OK |
 | cn | Chine | 30 | en cours (vague 1) |
-| it | Italie | 30 | écrit, contrôle OK |
-| mx | Mexique | 25 | écrit, contrôle OK |
-| in | Inde | 30 | en cours (vague 1) |
-| th | Thaïlande | 25 | écrit, contrôle OK |
-| kr | Corée du Sud | 20 | écrit, contrôle OK |
-| vn | Vietnam | 20 | écrit, contrôle OK |
-| ci | Côte d'Ivoire | 20 | écrit, contrôle OK |
+| it | Italie | 30 | écrit, contrôle strict OK |
+| mx | Mexique | 25 | écrit, contrôle strict OK |
+| in | Inde | 30 | écrit, contrôle OK |
+| th | Thaïlande | 25 | écrit, contrôle strict OK |
+| kr | Corée du Sud | 20 | écrit, contrôle strict OK |
+| vn | Vietnam | 20 | écrit, contrôle strict OK |
+| ci | Côte d'Ivoire | 20 | écrit, contrôle strict OK |
 
 ## Pays suivants (vagues 2 et +)
 

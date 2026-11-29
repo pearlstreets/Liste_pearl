@@ -244,7 +244,7 @@ module.exports = [
       fr: ["Cong you bing, galettes feuilletées à la ciboule",
         "Mélanger la farine avec 18 cl d'eau tiède, pétrir 5 minutes et laisser reposer la pâte 30 minutes sous un torchon.",
         "Diviser la pâte en 4, étaler chaque morceau en grand rectangle fin, badigeonner d'huile de sésame, saler, parsemer de poivre du Sichuan moulu et d'oignons nouveaux ciselés.",
-        "Rouler chaque rectangle en boudin, enrouler le boudin sur lui-même en escargot, puis l'aplatir au rouleau en galette de 18 cm.",
+        "Rouler chaque rectangle en boudin, l'enrouler sur lui-même en escargot, puis l'aplatir au rouleau en galette de 18 cm.",
         "Cuire les galettes 3 minutes de chaque côté dans l'huile à feu moyen, jusqu'à ce qu'elles soient dorées et feuilletées.",
         "Couper en parts et servir avec une sauce de sauce soja et de vinaigre noir."],
       en: ["Cong you bing, flaky spring onion pancakes",
