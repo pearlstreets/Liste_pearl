@@ -1173,7 +1173,8 @@
     "nav": {
       "week": "私の週間",
       "shop": "買い物",
-      "discover": "レシピ"
+      "discover": "レシピ",
+      "muscu": "筋トレ"
     },
     "common": {
       "back": "戻る",
@@ -2017,6 +2018,775 @@
       "fillCart": "{{name}}のカートに入れる",
       "done": "完了",
       "error": "エラーが発生しました。もう一度お試しください。"
+    },
+    "muscu": {
+      "title": "筋トレと栄養",
+      "subtitle": "理想体重、1日に必要な量、目標達成のために何をいつどれだけ食べるかをご案内します。",
+      "formTitle": "あなたのスポーツプロフィール",
+      "formHint": "この情報はお使いのスマートフォンにのみ保存されます。正確なほど、プログラムも適切になります。",
+      "bodyFat": "体脂肪率 %（任意）",
+      "bodyFatPlaceholder": "例：18",
+      "bodyFatHint": "ご存じの場合（体重計、キャリパー、検査結果）。ない場合は推定します。",
+      "goal": "あなたの目標",
+      "goal_masse": "増量",
+      "goal_seche": "減量",
+      "goal_recompo": "ボディリコンポジション",
+      "goal_maintien": "維持",
+      "goalHint_masse": "わずかなカロリー余剰で、脂肪を増やしすぎずに筋肉をつけます。",
+      "goalHint_seche": "適度なカロリー不足と十分なたんぱく質で、筋肉を保ちながら脂肪を落とします。",
+      "goalHint_recompo": "体重をほぼ変えずに、脂肪を少し減らしながら筋肉を増やします。",
+      "goalHint_maintien": "体重を維持し、トレーニングをサポートします。",
+      "pace": "ペース",
+      "pace_doux": "ゆるやか",
+      "pace_standard": "標準",
+      "pace_rapide": "速い",
+      "training": "トレーニング",
+      "trainDays": "週あたりのセッション数",
+      "trainMin": "1回のセッション時間",
+      "minutes": "{{n}}分",
+      "trainHour": "トレーニングの時間",
+      "wakeHour": "起床時間",
+      "job": "1日の過ごし方",
+      "job_assis": "座りがち",
+      "job_debout": "立つことが多い",
+      "job_physique": "体を使う仕事",
+      "meals": "1日の食事回数",
+      "seePlan": "プログラムを見る",
+      "missing": "性別、年齢、身長、体重を入力してください。",
+      "edit": "編集",
+      "summary": "{{sex}}、{{age}}歳、{{h}} cm、{{w}} kg、週{{n}}回",
+      "body": "あなたの体",
+      "bmi": "BMI",
+      "bmi_maigreur": "低体重",
+      "bmi_normal": "普通体重",
+      "bmi_surpoids": "過体重",
+      "bmi_obesite": "肥満",
+      "ideal": "理想体重",
+      "healthy": "健康的な範囲 {{min}}～{{max}} kg",
+      "fat": "体脂肪",
+      "estimated": "推定",
+      "lean": "除脂肪体重",
+      "kg": "{{n}} kg",
+      "idealNote": "理想体重はローレンツ式とデバイン式の平均です。筋肉量が多い場合は、これより高い体重でも健康的です。体脂肪を目安にしてください。",
+      "target": "あなたの目標",
+      "targetWeight": "目標体重",
+      "duration": "予想期間",
+      "weeks_other": "{{count}}週間",
+      "reach": "{{date}}頃",
+      "noChange": "体重はあまり動かず、体が変わります",
+      "perWeek": "週あたり",
+      "maintenance": "維持カロリー",
+      "kcal": "{{n}} kcal",
+      "bmr": "基礎代謝 {{n}} kcal",
+      "targetNote_masse": "ゆっくり増やすことを目指してください。それ以上は主に脂肪が増えます。",
+      "targetNote_seche": "除脂肪体重を保ちながら、低くて持続可能な体脂肪率になるよう目標体重を計算しています。",
+      "targetNote_recompo": "体重は近いまま、体脂肪が減り、筋肉が増えます。ウエストのサイズを記録しましょう。",
+      "targetNote_maintien": "維持カロリーで食べ、体重が1 kg以上変動したら調整してください。",
+      "daily": "今日の必要量",
+      "dailyHint": "トレーニングの日は炭水化物を多く、休息日は少なく。1週間の合計は同じです。",
+      "trainDay": "トレーニングの日",
+      "restDay": "休息日",
+      "protein": "たんぱく質",
+      "carbs": "炭水化物",
+      "lipids": "脂質",
+      "g": "{{n}} g",
+      "extras": "食物繊維 {{fiber}} g、水 {{water}} リットル、たんぱく質 体重1 kgあたり {{pkg}} g。",
+      "dayPlan": "典型的な1日",
+      "dayPlanHint": "必要量を満たすための時間、食品、グラム数です。",
+      "meal_petitdej": "朝食",
+      "meal_collation": "間食",
+      "meal_dejeuner": "昼食",
+      "meal_diner": "夕食",
+      "meal_coucher": "就寝前",
+      "meal_pre": "トレーニング前",
+      "meal_post": "トレーニング後",
+      "badge_pre": "トレーニング前",
+      "badge_post": "トレーニング後",
+      "mealMacros": "{{kcal}} kcal、たんぱく質 {{p}} g、炭水化物 {{c}} g、脂質 {{f}} g",
+      "grams": "{{name}} {{g}} g",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "（生の重さ）",
+      "swaps": "または {{list}}",
+      "dayTotal": "1日の合計 {{kcal}} kcal、たんぱく質 {{p}} g、炭水化物 {{c}} g、脂質 {{f}} g",
+      "recipes": "おすすめレシピ",
+      "recipesHint": "アプリの高たんぱくレシピを、食事に合った分量でご紹介します。",
+      "recipesFor": "{{meal}}、約{{kcal}} kcal、たんぱく質{{p}} g",
+      "recipeMeta_other": "{{n}}人前、{{kcal}} kcal、たんぱく質{{p}} g",
+      "tracking": "体重の記録",
+      "trackingHint": "朝、空腹時に、週2～3回測定してください。",
+      "weightToday": "今日の体重（kg）",
+      "add": "追加",
+      "remove": "この記録を削除",
+      "trend": "{{days}}日間で{{change}} kg、つまり週{{perWeek}} kg",
+      "trendEmpty": "1週間分の記録がたまると、進み具合を目標と比べ、調整が必要かどうかをお知らせします。",
+      "advice_ok": "ちょうど良いペースです。この調子で続けましょう。",
+      "advice_plus": "予定より進みが遅めです。1日あたり約{{n}} kcal、特に炭水化物を増やしてください。",
+      "advice_moins": "予定より進みが速めです。1日あたり約{{n}} kcal、特に炭水化物か脂質を減らしてください。",
+      "tips": "大切なポイント",
+      "tip_protein": "毎食20～40 gのたんぱく質を、1日に分けてとりましょう。",
+      "tip_timing": "トレーニングの1時間30分前に炭水化物とたんぱく質の食事を、その後1時間以内にもう一度とりましょう。",
+      "tip_sleep": "7～9時間眠りましょう。筋肉は回復中に作られます。",
+      "tip_water": "こまめに水分をとり、トレーニングの日は多めにしましょう。",
+      "tip_adjust": "15日ごとに、体重と鏡で見た体型をもとに調整しましょう。毎日の変動では調整しません。",
+      "disclaimer": "目安としての推定値であり、医療上の助言ではありません。健康上の問題、妊娠中、治療中の場合は専門家にご相談ください。",
+      "ex": {
+        "developpe-couche": {
+          "name": "バーベルベンチプレス",
+          "tip": "肩甲骨を寄せ、バーを胸の下部まで下ろします。胸で跳ね返さず、お尻をベンチから浮かせないでください。"
+        },
+        "developpe-incline-barre": {
+          "name": "インクラインバーベルプレス",
+          "tip": "ベンチは約30度、バーは胸の上部へ。反りすぎたり、ベンチを立てすぎたりしないでください。"
+        },
+        "developpe-couche-halteres": {
+          "name": "ダンベルベンチプレス",
+          "tip": "ダンベルを胸の高さまで下ろし、肘は約45度に保ちます。肘を90度まで開かないでください。"
+        },
+        "developpe-incline-halteres": {
+          "name": "インクラインダンベルプレス",
+          "tip": "押し上げる際、上でダンベルを軽く寄せます。深く下ろしすぎると肩に負担がかかります。"
+        },
+        "developpe-machine": {
+          "name": "チェストプレス",
+          "tip": "ハンドルが胸の高さになるようシートを調整します。上で肘を勢いよく伸ばしきらないでください。"
+        },
+        "dips": {
+          "name": "ディップス",
+          "tip": "上体を前傾し、肘が90度になるまで下ろします。深く下ろしすぎると肩に負担がかかります。"
+        },
+        "pompes": {
+          "name": "腕立て伏せ",
+          "tip": "頭からかかとまで一直線に体を固定します。腰を反らせたり、骨盤を落としたりしないでください。"
+        },
+        "ecarte-halteres": {
+          "name": "ダンベルフライ",
+          "tip": "肘を軽く曲げ、ストレッチを感じるまで弧を描いて開きます。深く下ろしすぎず、プレス動作にしないでください。"
+        },
+        "ecarte-poulie": {
+          "name": "ケーブルフライ",
+          "tip": "弧を描いて手を寄せ、胸を収縮させます。肘は固定し、反動を使わないでください。"
+        },
+        "pec-deck": {
+          "name": "ペックデック",
+          "tip": "肘を肩の高さにし、腕を寄せて胸を収縮させます。肩を前に出さないでください。"
+        },
+        "tractions": {
+          "name": "懸垂",
+          "tip": "肩甲骨を寄せながら胸をバーに近づけます。体を揺らしたり反動を使ったりしないでください。"
+        },
+        "tirage-vertical": {
+          "name": "ラットプルダウン",
+          "tip": "肘から先導してバーを胸の上部へ引きます。上体を後ろに倒しすぎないでください。"
+        },
+        "rowing-barre": {
+          "name": "バーベルロウ",
+          "tip": "背中を平らにして上体を前傾し、バーをへそへ引きます。背中を丸めず、反動を使わないでください。"
+        },
+        "rowing-haltere": {
+          "name": "ワンハンドダンベルロウ",
+          "tip": "背中を平らにして、肘を腰へ引きます。重くするために体をひねらないでください。"
+        },
+        "tirage-horizontal": {
+          "name": "シーテッドケーブルロウ",
+          "tip": "胸を張り、下腹部へ引いて肩甲骨を寄せます。体を前後に揺らさないでください。"
+        },
+        "rowing-inverse": {
+          "name": "インバーテッドロウ",
+          "tip": "体を一直線に保ち、胸をバーへ引き寄せます。骨盤を落とさないでください。"
+        },
+        "souleve-de-terre": {
+          "name": "デッドリフト",
+          "tip": "背中をニュートラルに保ち、バーを脚の近くで、床を押すように引きます。腰を丸めず、腕で引かないでください。"
+        },
+        "pullover-poulie": {
+          "name": "ケーブルプルオーバー",
+          "tip": "腕をほぼ伸ばし、背中を収縮させながらバーを太ももへ下ろします。肘を曲げないでください。"
+        },
+        "pullover-haltere": {
+          "name": "ダンベルプルオーバー",
+          "tip": "腕をほぼ伸ばし、ストレッチを感じるまでダンベルを頭の後ろへ下ろします。腰を反らせないでください。"
+        },
+        "developpe-militaire": {
+          "name": "ミリタリープレス",
+          "tip": "腹筋とお尻を締め、バーを頭上へ押し上げます。腰を反らせないでください。"
+        },
+        "developpe-halteres-assis": {
+          "name": "シーテッドダンベルショルダープレス",
+          "tip": "背中をつけ、ダンベルを頭上へ押し上げます。肘を後ろに引きすぎないでください。"
+        },
+        "pompes-pike": {
+          "name": "パイクプッシュアップ",
+          "tip": "腰を高く上げて逆V字にし、頭を両手の間へ下ろします。首に体重をかけないでください。"
+        },
+        "elevations-laterales": {
+          "name": "サイドレイズ",
+          "tip": "肘を軽く曲げ、肩の高さまで腕を上げます。体を揺らしたり、肩をすくめたりしないでください。"
+        },
+        "elevations-laterales-poulie": {
+          "name": "ケーブルサイドレイズ",
+          "tip": "肘をやわらかく保ち、腕を水平まで上げます。上体を傾けたり、手で引いたりしないでください。"
+        },
+        "oiseau": {
+          "name": "リアレイズ",
+          "tip": "背中を平らにして前傾し、腕を横に開きます。背中で補助せず、重すぎる重量は避けてください。"
+        },
+        "face-pull": {
+          "name": "フェイスプル",
+          "tip": "肘を高く保ち、ロープを顔へ引きながら手を左右に開きます。上体を後ろに倒さないでください。"
+        },
+        "curl-barre": {
+          "name": "バーベルカール",
+          "tip": "肘を体につけ、反動を使わずにバーを上げます。上体を揺らさないでください。"
+        },
+        "curl-halteres": {
+          "name": "ダンベルカール",
+          "tip": "肘を体の横に固定し、上げながら手のひらを上へ向けます。反動や肘が前に出ることは避けてください。"
+        },
+        "curl-marteau": {
+          "name": "ハンマーカール",
+          "tip": "手のひらを向かい合わせ、肘を固定します。体を揺らさず、下ろす動作を制御してください。"
+        },
+        "curl-incline": {
+          "name": "インクラインダンベルカール",
+          "tip": "インクラインベンチで腕を体の後ろに置き、上腕二頭筋を伸ばします。肘を前に出さないでください。"
+        },
+        "curl-poulie": {
+          "name": "ケーブルカール",
+          "tip": "肘を体につけ、上で収縮させます。補うために上体を後ろへ倒さないでください。"
+        },
+        "chin-up": {
+          "name": "チンニング（逆手懸垂）",
+          "tip": "手のひらを自分に向け、あごをバーの上へ引き上げます。体を揺らしたり、急に下ろしたりしないでください。"
+        },
+        "developpe-serre": {
+          "name": "ナローグリップベンチプレス",
+          "tip": "手は肩幅、肘は体の近くに保ちます。握りが狭すぎると手首に負担がかかります。"
+        },
+        "barre-front": {
+          "name": "ライイングトライセプスエクステンション",
+          "tip": "肘を天井に向けて固定し、バーを額へ下ろします。肘を開かないでください。"
+        },
+        "extension-poulie": {
+          "name": "トライセプスプッシュダウン",
+          "tip": "肘を体につけ、腕を完全に伸ばします。肩を動かさず、グリップに覆いかぶさらないでください。"
+        },
+        "extension-nuque-haltere": {
+          "name": "ダンベルフレンチプレス",
+          "tip": "肘を頭の近くに保ち、ダンベルを首の後ろへ下ろします。肘を開かないでください。"
+        },
+        "pompes-diamant": {
+          "name": "ダイヤモンドプッシュアップ",
+          "tip": "両手を胸の下で近づけ、肘を体の近くに保ちます。腰を反らせないでください。"
+        },
+        "dips-banc": {
+          "name": "ベンチディップス",
+          "tip": "肘を後ろに向け、肘が90度になるまで下ろします。深く下ろしすぎると肩に負担がかかります。"
+        },
+        "squat": {
+          "name": "スクワット",
+          "tip": "足を肩幅に開き、お尻を後ろに引いてしゃがみます。膝を内側に入れず、背中をニュートラルに保ってください。"
+        },
+        "presse": {
+          "name": "レッグプレス",
+          "tip": "足は肩幅、膝が90度になるまで下ろします。お尻を浮かせたり、膝を伸ばしきったりしないでください。"
+        },
+        "goblet-squat": {
+          "name": "ゴブレットスクワット",
+          "tip": "ダンベルを胸の前に持ち、上体を起こしたまましゃがみます。かかとを浮かせないでください。"
+        },
+        "fentes-halteres": {
+          "name": "ダンベルランジ",
+          "tip": "大きく踏み出し、後ろの膝を床へ近づけ、上体は直立させます。前の膝を内側に入れないでください。"
+        },
+        "squat-bulgare": {
+          "name": "ブルガリアンスクワット",
+          "tip": "後ろ足をベンチに乗せ、真下にしゃがみます。前の膝が内側に崩れないようにしてください。"
+        },
+        "leg-extension": {
+          "name": "レッグエクステンション",
+          "tip": "脚をなめらかに伸ばし、上で収縮させます。膝を勢いよく伸ばしきらないでください。"
+        },
+        "squat-poids-corps": {
+          "name": "自重スクワット",
+          "tip": "胸を張り、膝をつま先と同じ向きにします。かかとを浮かせないでください。"
+        },
+        "fentes-poids-corps": {
+          "name": "自重ランジ",
+          "tip": "上体を起こし、後ろの膝を床へ近づけます。膝が内側に入ることや、歩幅が小さすぎることは避けてください。"
+        },
+        "souleve-roumain": {
+          "name": "ルーマニアンデッドリフト",
+          "tip": "脚をほぼ伸ばし、お尻を後ろに引き、バーを脚の近くに保ちます。背中を丸めないでください。"
+        },
+        "souleve-roumain-halteres": {
+          "name": "ダンベルルーマニアンデッドリフト",
+          "tip": "お尻を後ろに引き、ハムストリングが伸びるまでダンベルを脚に沿わせます。背中を丸めないでください。"
+        },
+        "leg-curl": {
+          "name": "レッグカール",
+          "tip": "腰を浮かせずに脚を曲げます。反動を使わないでください。"
+        },
+        "pont-une-jambe": {
+          "name": "片脚ヒップリフト",
+          "tip": "かかとで押し、骨盤と太ももを一直線にします。腰を反らせないでください。"
+        },
+        "hip-thrust": {
+          "name": "ヒップスラスト",
+          "tip": "上背部をベンチにつけ、かかとで押して上でお尻を締めます。腰を反らせないでください。"
+        },
+        "hip-thrust-haltere": {
+          "name": "ダンベルヒップスラスト",
+          "tip": "ダンベルを骨盤に乗せ、かかとで押します。上で腰を反らせないでください。"
+        },
+        "pont-fessier": {
+          "name": "ヒップリフト",
+          "tip": "かかとで押し、上でお尻を締めます。腰を反らせないでください。"
+        },
+        "abduction-machine": {
+          "name": "アブダクションマシン",
+          "tip": "反動を使わず脚を開き、上体は安定させます。上体を傾けてごまかさないでください。"
+        },
+        "kickback-poulie": {
+          "name": "ケーブルキックバック",
+          "tip": "お尻を締めながら脚を後ろへ押し出します。腰を反らせないでください。"
+        },
+        "mollets-debout": {
+          "name": "スタンディングカーフレイズ",
+          "tip": "つま先立ちになり、上で一瞬止めます。反動を使わないでください。"
+        },
+        "mollets-assis": {
+          "name": "シーテッドカーフレイズ",
+          "tip": "かかとを最大限上げ、しっかり伸ばしきるまで下ろします。反動は避けてください。"
+        },
+        "mollets-halteres": {
+          "name": "ダンベルカーフレイズ",
+          "tip": "つま先立ちになり、上で一瞬止めます。反動を使わないでください。"
+        },
+        "mollets-poids-corps": {
+          "name": "自重カーフレイズ",
+          "tip": "段差で下まで十分に伸ばし、高く上がります。反動を使わないでください。"
+        },
+        "gainage": {
+          "name": "プランク",
+          "tip": "体を一直線にし、腹筋とお尻を締めます。骨盤を落としたり、持ち上げすぎたりしないでください。"
+        },
+        "crunch": {
+          "name": "クランチ",
+          "tip": "腹筋を収縮させて上体を丸め、首はリラックスさせます。首を引っ張らないでください。"
+        },
+        "releve-jambes": {
+          "name": "レッグレイズ",
+          "tip": "骨盤を後傾させて、反動を使わずに脚を上げます。腰を反らせないでください。"
+        },
+        "roue-abdos": {
+          "name": "アブローラー",
+          "tip": "体幹を固め、背中を反らさずゆっくり転がします。戻れる範囲を超えて進まないでください。"
+        },
+        "crunch-poulie": {
+          "name": "ケーブルクランチ",
+          "tip": "膝立ちで腹筋を収縮させ、上体を丸めて下ろします。腕で引かないでください。"
+        },
+        "developpe-elastique": {
+          "name": "チューブチェストプレス",
+          "tip": "チューブを背中側に固定し、肘を約45度にして前に押します。肩をすくめず、体幹を安定させてください。"
+        },
+        "tirage-elastique": {
+          "name": "チューブロー",
+          "tip": "脚を伸ばして座り、肩甲骨を寄せながらチューブを下腹部へ引きます。引く際に後ろへ反らないでください。"
+        },
+        "elevations-elastique": {
+          "name": "チューブサイドレイズ",
+          "tip": "肘を軽く曲げ、腕を肩の高さまで横に上げます。背中の反動を使わないでください。"
+        },
+        "curl-elastique": {
+          "name": "チューブカール",
+          "tip": "肘を体に付けたまま、チューブを肩へ巻き上げます。上体を振らず、戻す動きもコントロールしてください。"
+        },
+        "extension-elastique": {
+          "name": "チューブトライセプスエクステンション",
+          "tip": "肘を頭の横か体の横で固定し、腕を完全に伸ばします。肘が外に開かないようにしてください。"
+        },
+        "squat-elastique": {
+          "name": "チューブスクワット",
+          "tip": "チューブを踏み、お尻を後ろに引いてしゃがみます。膝は足と同じ向きで、背中は真っすぐに保ってください。"
+        },
+        "swing-kettlebell": {
+          "name": "ケトルベルスイング",
+          "tip": "股関節の力でケトルベルを肩の高さまで振り上げ、腕は脱力します。スクワットではなく、腕で引き上げないでください。"
+        },
+        "goblet-kettlebell": {
+          "name": "ケトルベルゴブレットスクワット",
+          "tip": "ケトルベルを胸の前で持ち、肘を膝の間に入れて深くしゃがみます。胸を張り、かかとは床に付けてください。"
+        },
+        "rowing-kettlebell": {
+          "name": "ワンハンドケトルベルロー",
+          "tip": "片手をベンチに置き、背中を平らにしてケトルベルを腰へ引きます。上体をひねらず、肩をすくめないでください。"
+        },
+        "developpe-kettlebell": {
+          "name": "ケトルベルオーバーヘッドプレス",
+          "tip": "手首をまっすぐにし、腹筋を締めて真上に押し上げます。重さを上げるために腰を反らさないでください。"
+        },
+        "releve-jambes-suspendu": {
+          "name": "ハンギングレッグレイズ",
+          "tip": "バーにぶら下がり、骨盤を丸めながら脚を伸ばしたまま、または曲げて上げます。体を振らないでください。"
+        },
+        "boxe-sac": {
+          "name": "サンドバッグラウンド",
+          "tip": "ガードを高く保ち、腰から回転しながら2〜3分のラウンドを行います。打つ合間に手を下げないでください。"
+        },
+        "corde-a-sauter": {
+          "name": "縄跳び",
+          "tip": "つま先で床からわずかに跳び、手首で縄を回します。高く跳びすぎず、力を抜いて行ってください。"
+        },
+        "burpees": {
+          "name": "バーピー",
+          "tip": "プランクから腕立て伏せ、その後、腕を上げて爆発的にジャンプします。体幹を締め、腰を落とさないでください。"
+        }
+      },
+      "muscle_pectoraux": "胸",
+      "muscle_dos": "背中",
+      "muscle_epaules": "肩",
+      "muscle_biceps": "上腕二頭筋",
+      "muscle_triceps": "上腕三頭筋",
+      "muscle_quadriceps": "大腿四頭筋",
+      "muscle_ischios": "ハムストリングス",
+      "muscle_fessiers": "お尻",
+      "muscle_mollets": "ふくらはぎ",
+      "muscle_abdos": "腹筋",
+      "equip_barre": "バーベル",
+      "equip_halteres": "ダンベル",
+      "equip_machine": "マシン",
+      "equip_poulie": "ケーブル",
+      "equip_poids-corps": "自重",
+      "kind_poly": "多関節",
+      "kind_iso": "単関節",
+      "hub_title": "筋トレ",
+      "hub_tab_seance": "セッション",
+      "hub_tab_programme": "プログラム",
+      "hub_tab_progres": "成長",
+      "hub_tab_nutrition": "栄養",
+      "hub_perWeek_other": "週{{count}}回のセッション",
+      "hub_welcome": "あなたの筋トレコーチ",
+      "hub_welcomeText": "いくつかの質問にお答えいただくと、トレーニングプログラムと食事をご用意します。",
+      "hub_f1": "器具とレベルに合わせたオーダーメイドのプログラム",
+      "hub_f2": "休憩タイマーとおすすめ重量付きのガイド付きセッション",
+      "hub_f3": "週ごとの記録と成長の確認",
+      "hub_f4": "何を、いつ、どのくらい食べるか",
+      "hub_build": "プログラムを作成",
+      "hub_save": "保存",
+      "hub_updateTitle": "プログラムを調整しますか?",
+      "hub_updateText": "週あたりのセッション数、場所、またはレベルが変わりました。それに合わせてプログラムを作り直せます。",
+      "hub_keep": "今のまま使う",
+      "hub_update": "調整する",
+      "place": "どこでトレーニングしますか?",
+      "place_salle": "ジム",
+      "place_maison": "自宅(ダンベルあり)",
+      "place_poids-corps": "器具なし",
+      "level": "あなたのレベル",
+      "level_debutant": "初級",
+      "level_intermediaire": "中級",
+      "level_avance": "上級",
+      "levelHint_debutant": "継続的なトレーニングが1年未満。短めのセッションで基本種目を行います。",
+      "levelHint_intermediaire": "トレーニング歴1年から3年。ボリュームと種目の幅が増えます。",
+      "levelHint_avance": "トレーニング歴3年以上。フルセッションで高ボリュームです。",
+      "split_full": "全身",
+      "split_haut": "上半身",
+      "split_bas": "下半身",
+      "split_push": "プッシュ",
+      "split_pull": "プル",
+      "split_jambes": "脚",
+      "freeSession": "フリーセッション",
+      "td_inProgress": "セッション中",
+      "td_setsDone": "{{all}}セット中{{done}}セット完了",
+      "td_resume": "セッションを再開",
+      "td_next": "次のセッション",
+      "td_chosen": "選択したセッション",
+      "td_minutes": "約{{n}}分",
+      "td_exercises_other": "{{count}}種目",
+      "td_more_other": "ほか{{count}}種目",
+      "td_start": "セッションを開始",
+      "td_noProgram": "プログラムはまだありません",
+      "td_noProgramHint": "プロフィールをもとに、すぐにご用意します。",
+      "td_create": "プログラムを作成",
+      "td_other": "別のセッションを行う",
+      "td_free": "フリーセッション",
+      "td_week": "今週",
+      "td_sessionsWeek": "今週のセッション",
+      "td_streak_other": "週連続",
+      "td_month": "30日間のセッション",
+      "td_total": "累計セッション",
+      "td_last": "前回のセッション",
+      "td_min": "分",
+      "td_sets": "セット",
+      "td_volume": "kg 挙上",
+      "td_food": "今日の食事",
+      "td_protein": "たんぱく質{{n}} g",
+      "td_foodHint": "1日の献立とレシピを見る",
+      "wk_add_exercise": "種目を追加",
+      "wk_add_set": "セット",
+      "wk_back": "戻る",
+      "wk_bw": "自重",
+      "wk_cancel": "キャンセル",
+      "wk_close": "閉じる",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "前回",
+      "wk_col_reps": "回数",
+      "wk_col_sec": "秒",
+      "wk_col_set": "セット",
+      "wk_discard": "セッションを破棄",
+      "wk_discard_ok": "破棄する",
+      "wk_discard_text": "入力したセットは保存されません。",
+      "wk_discard_title": "セッションを破棄しますか?",
+      "wk_done_title": "セッション完了",
+      "wk_empty_list_text": "最初の種目を追加して、セットの記録を始めましょう。",
+      "wk_empty_list_title": "種目がまだありません",
+      "wk_empty_text": "完了したセットがないため、このセッションは保存されません。",
+      "wk_empty_title": "それでも終了しますか?",
+      "wk_finish": "終了",
+      "wk_finish_confirm_text_other": "未完了のセットが{{count}}つあります。保存されません。",
+      "wk_finish_confirm_title": "それでも終了しますか?",
+      "wk_last": "前回",
+      "wk_last_none": "初めての種目です。無理のない重量を選んでください。",
+      "wk_menu": "種目のオプション",
+      "wk_menu_down": "下へ移動",
+      "wk_menu_remove": "セッションから削除",
+      "wk_menu_swap": "入れ替え",
+      "wk_menu_swap_sub": "同じ筋肉を鍛える別の種目",
+      "wk_menu_tip": "コツ",
+      "wk_menu_up": "上へ移動",
+      "wk_min": "{{n}}分",
+      "wk_minimize": "セッションを最小化",
+      "wk_pick_all": "すべて",
+      "wk_pick_mine": "持っている器具",
+      "wk_pick_none": "検索に一致する種目がありません。",
+      "wk_pick_search": "種目を検索",
+      "wk_pick_title": "種目を選ぶ",
+      "wk_pr_1rm": "推定1RM {{kg}} kg",
+      "wk_pr_prev": "前回 {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "今回は記録更新はありませんでしたが、継続は必ず力になります。",
+      "wk_prs_title": "更新した記録",
+      "wk_remove_set": "セット",
+      "wk_rest_label": "休憩",
+      "wk_rest_label_ex": "休憩、{{name}}",
+      "wk_rest_minus": "15秒減らす",
+      "wk_rest_pill": "休憩 {{time}}",
+      "wk_rest_plus": "15秒増やす",
+      "wk_rest_skip": "スキップ",
+      "wk_sec": "{{n}}秒",
+      "wk_set_check": "セット{{n}}を完了",
+      "wk_stat_exercises": "種目",
+      "wk_stat_sets": "セット",
+      "wk_stat_time": "時間",
+      "wk_stat_volume": "ボリューム (kg)",
+      "wk_swap_none": "お持ちの器具で行える他の種目はありません。",
+      "wk_target_reps": "{{min}}から{{max}}回",
+      "wk_target_sec": "{{min}}から{{max}}秒",
+      "pg_emptyTitle": "あなただけのプログラム",
+      "pg_emptyText": "プロフィール(セッション数、場所、レベル、目標)をもとにセッションをご用意します。あとから自由に変更できます。",
+      "pg_create": "プログラムを作成",
+      "pg_perWeek_other": "週{{count}}回のセッション",
+      "pg_summarySub": "プロフィールをもとに作成しました。いつでも変更できます。",
+      "pg_regenerate": "再生成",
+      "pg_library": "ライブラリ",
+      "pg_regenTitle": "プログラムを再生成しますか?",
+      "pg_regenText": "新しいプログラムが、変更内容を含む現在のプログラムと置き換わります。セッション履歴は残ります。",
+      "pg_regenConfirm": "置き換える",
+      "pg_cancel": "キャンセル",
+      "pg_sessionsTitle": "あなたのセッション",
+      "pg_minutes": "{{n}}分",
+      "pg_exercises_other": "{{count}}種目",
+      "pg_edit": "セッションを編集",
+      "pg_doneEditing": "編集を完了",
+      "pg_editHint": "種目をタップすると、調整、入れ替え、削除ができます。",
+      "pg_showExercises": "種目を表示",
+      "pg_hideExercises": "種目を隠す",
+      "pg_emptyDay": "このセッションにはまだ種目がありません。",
+      "pg_addExercise": "種目を追加",
+      "pg_startDay": "このセッションを開始",
+      "pg_inProgress": "セッション中",
+      "pg_seconds": "{{n}}秒",
+      "pg_sets": "セット",
+      "pg_repsMin": "最小回数",
+      "pg_repsMax": "最大回数",
+      "pg_holdMin": "最短時間",
+      "pg_holdMax": "最長時間",
+      "pg_rest": "休憩",
+      "pg_moveUp": "上へ移動",
+      "pg_moveDown": "下へ移動",
+      "pg_replace": "入れ替え先",
+      "pg_kindPoly": "多関節種目",
+      "pg_kindIso": "単関節種目",
+      "pg_remove": "セッションから削除",
+      "pr_emptyTitle": "ここからあなたの成長が始まります",
+      "pr_emptyText": "最初のセッションを終えると、記録、筋肉ごとのセット数、週ごとの継続状況が表示されます。",
+      "pr_thisWeek": "今週",
+      "pr_sessionsWord_other": "セッション",
+      "pr_weekDone": "今週の目標を達成しました。お見事です。",
+      "pr_weekLeft_other": "目標達成まであと{{count}}セッションです。",
+      "pr_streak_other": "週連続",
+      "pr_month": "30日間のセッション",
+      "pr_weekVolume": "今週のボリューム",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "今週の筋肉ごとのセット数",
+      "pr_setsHint": "成長のためには、筋肉ごとに週{{min}}から{{max}}セットが目安です。補助筋は0.5セットとして数えます。",
+      "pr_setsValue": "{{n}}セット",
+      "pr_records": "記録",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "推定1RM",
+      "pr_weight": "体重",
+      "pr_weightEmpty": "体重の推移を見るには、プロフィールに2回以上の計測値を記録してください。",
+      "pr_weightSince": "{{date}}から",
+      "pr_history": "履歴",
+      "pr_minutes": "{{n}}分",
+      "pr_sets_other": "{{count}}セット",
+      "pr_minLabel": "分",
+      "pr_setsLabel": "セット",
+      "pr_volumeKg": "ボリューム (kg)",
+      "pr_volumeTons": "ボリューム (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}}回",
+      "pr_setSec": "{{s}}秒",
+      "pr_delete": "このセッションを削除",
+      "pr_deleteTitle": "このセッションを削除しますか?",
+      "pr_deleteText": "セッションとそのセットは履歴から削除されます。この操作は元に戻せません。",
+      "pr_deleteConfirm": "削除",
+      "pr_cancel": "キャンセル",
+      "ed_equipment": "器具",
+      "ed_type": "タイプ",
+      "ed_kindPoly": "多関節種目",
+      "ed_kindIso": "単関節種目",
+      "ed_tip": "コツ",
+      "ed_emptyTitle": "まだ実施していません",
+      "ed_emptyText": "セッションでこの種目を行うと、ここで記録と成長を確認できます。",
+      "ed_record": "あなたの記録",
+      "ed_oneRm": "推定1RM",
+      "ed_bestSet": "ベストセット",
+      "ed_sessions_other": "セッション",
+      "ed_chartRm": "推定1RMの推移",
+      "ed_chartSec": "保持時間の推移",
+      "ed_recent": "最近のセッション",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}}回",
+      "ed_setSec": "{{s}}秒",
+      "ed_setSecKg": "{{s}}秒、{{kg}} kg",
+      "muscle_cardio": "有酸素",
+      "equip_kettlebell": "ケトルベル",
+      "equip_elastique": "チューブ",
+      "equip_sac": "サンドバッグ",
+      "equip_corde": "縄跳び",
+      "pf2_step": "ステップ {{n}} / {{total}}",
+      "pf2_next": "次へ",
+      "pf2_back": "戻る",
+      "pf2_edit": "編集",
+      "pf2_required": "続けるには、性別、年齢、身長、体重を入力してください。",
+      "pf2_toFill": "未入力",
+      "pf2_s_you": "あなた",
+      "pf2_s_goal": "目標",
+      "pf2_s_gear": "器具",
+      "pf2_s_week": "週間スケジュール",
+      "pf2_s_recap": "まとめ",
+      "pf2_sub_you": "必要量の計算と進捗の確認に使います。",
+      "pf2_sub_goal": "達成したいことと、そのペースです。",
+      "pf2_sub_gear": "トレーニングする場所と使う器具です。",
+      "pf2_sub_week": "トレーニング日、睡眠、1日の過ごし方です。",
+      "pf2_sub_recap": "選択内容をご確認ください。いつでも変更できます。",
+      "pf2_ageN": "{{n}}歳",
+      "pf2_cmN": "{{n}} cm",
+      "pf2_kgN": "{{n}} kg",
+      "pf2_fatN": "体脂肪率 {{n}} %",
+      "pf2_focus": "重点的に鍛える筋肉",
+      "pf2_focusAll": "全身",
+      "pf2_focusHint": "全身、または優先して伸ばしたい筋肉を最大3つまで選べます。",
+      "pf2_focusMax": "筋肉は最大3つまでです。別の筋肉を選ぶには、1つ外してください。",
+      "pf2_place_maison": "自宅",
+      "pf2_place_mixte": "両方",
+      "pf2_gymDays": "週のジムでのトレーニング回数",
+      "pf2_gymN": "ジム {{n}}回",
+      "pf2_home": "自宅の器具",
+      "pf2_item_tapis": "マット",
+      "pf2_item_traction": "懸垂バー",
+      "pf2_item_banc": "ベンチ",
+      "pf2_item_elastiques": "チューブ",
+      "pf2_item_sac": "サンドバッグ",
+      "pf2_item_corde": "縄跳び",
+      "pf2_itemsN_other": "{{count}}点の器具",
+      "pf2_dumbbells": "ダンベル",
+      "pf2_db_aucun": "なし",
+      "pf2_db_fixes": "固定重量",
+      "pf2_db_disques": "プレート式",
+      "pf2_fixesHint": "お持ちのダンベル1組ごとの重量を追加してください。",
+      "pf2_addKg": "重量 (kg)",
+      "pf2_add": "追加",
+      "pf2_handle": "ハンドル1本の重量",
+      "pf2_bar": "バーベルシャフト",
+      "pf2_barOwned": "バーベルシャフトを持っています",
+      "pf2_barKg": "シャフトの重量",
+      "pf2_plates": "お持ちのプレート",
+      "pf2_platesHint": "各重量のプレートの合計枚数を入力してください。ダンベルとバーベルの両方に使われます。",
+      "pf2_kettlebells": "ケトルベル",
+      "pf2_preview": "扱える重量",
+      "pf2_preview_db_other": "ダンベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_preview_bar_other": "バーベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_preview_kb_other": "ケトルベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_previewNone": "プレートを追加すると、扱える重量が表示されます。",
+      "pf2_days": "トレーニング日",
+      "pf2_daysCount_other": "週{{count}}回",
+      "pf2_restWarn": "{{n}}日連続のトレーニングは多すぎます。しっかり回復するため、少なくとも1日は休養日を設けてください。",
+      "pf2_duration": "1回のトレーニング時間",
+      "pf2_sleepBlock": "睡眠",
+      "pf2_sleepHour": "就寝時刻",
+      "pf2_sleep": "睡眠 {{n}}時間",
+      "pf2_sleepShort": "7時間未満では、回復と成長には短すぎます。",
+      "pf2_work": "勤務時間がある",
+      "pf2_workStart": "勤務開始",
+      "pf2_workEnd": "勤務終了",
+      "pf2_best": "トレーニングに最適な時間帯",
+      "pf2_bestHint": "時間をタップして選ぶか、ご自身で設定してください。",
+      "pf2_bestNone": "この時間設定では最適な時間帯がありません。下で時間を選んでください。",
+      "pf2_why_pic": "{{h}}、コンディションが最高の時間",
+      "pf2_why_matin": "{{h}}、朝",
+      "pf2_why_soir": "{{h}}、夜",
+      "pf2_why_apresTravail": "{{h}}、仕事の直後",
+      "pf2_atHour": "{{h}}にトレーニング",
+      "pf2_wakeSleep": "起床 {{w}}、就寝 {{s}}",
+      "pf2_mealsN": "1日{{n}}食",
+      "v2_salle": "ジム",
+      "v2_maison": "自宅",
+      "v2_possible": "可能な重量: {{kg}} kg",
+      "v2_sideDumbbell": "ダンベル1本あたり、片側: {{list}} kg",
+      "v2_sideBar": "バーの片側: {{list}} kg",
+      "v2_music": "音楽",
+      "v2_musicHint": "トレーニング中も音楽はバックグラウンドで流れ続けます。",
+      "v2_restDay": "休養日",
+      "v2_restDayHint": "筋肉は回復中に作られます。",
+      "v2_restTip1": "1日に少なくとも2リットルの水を飲みましょう。",
+      "v2_restTip2": "今夜は7〜9時間の睡眠を目指しましょう。",
+      "v2_restTip3": "30分のウォーキングは回復に役立ちます。",
+      "v2_nextSession": "次のトレーニング: {{weekday}}、{{name}}",
+      "v2_trainAnyway": "それでもトレーニングする",
+      "v2_tired": "{{muscles}}は回復中です ({{h}}時間)",
+      "v2_insteadDo": "代わりに{{name}}をする",
+      "v2_recovery": "回復",
+      "v2_seeAll": "すべて表示",
+      "v2_seeLess": "表示を減らす",
+      "v2_ready": "準備完了",
+      "v2_hoursLeft": "あと{{n}}時間",
+      "v2_allRested": "すべての筋肉が回復しました",
+      "v2_bestTime": "トレーニングに最適な時間",
+      "v2_why_pic": "筋力と柔軟性が最も高い時間帯です。",
+      "v2_why_matin": "しっかり目が覚めていて、1日をたっぷり使えます。",
+      "v2_why_soir": "その後ぐっすり眠れる、早めの時間です。",
+      "v2_why_apresTravail": "仕事の直後で、気分転換になります。",
+      "v2_alsoGood": "こちらも良い時間帯:",
+      "v2_bedtime": "{{n}}時間の睡眠のため、{{hour}}に就寝",
+      "v2_useThis": "この時間を使う",
+      "v2_usingThis": "現在の設定時間です",
+      "v2_yourWeek": "今週の予定",
+      "v2_rest": "休養",
+      "v2_today": "今日",
+      "place_mixte": "ジムと自宅"
     }
   },
   "counts": {
