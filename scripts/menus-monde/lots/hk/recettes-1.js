@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'bo-zai-fan-riz-cocotte-poulet-shiitake',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 640, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 640, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'riz 400 g, cuisse-poulet 700 g, shiitake 150 g, gingembre 20 g, sauce-soja 6 cs, sauce-huitre 2 cs, maizena 1 cc, huile-sesame 1 cs, sucre-roux 1 cs, huile-tournesol 2 cs, pak-choi 300 g, oignon-nouveau 50 g',
     timers: { 0: [1200, 'repos'], 1: [480, 'feu'], 2: [900, 'feu'], 3: [180, 'feu'] },
