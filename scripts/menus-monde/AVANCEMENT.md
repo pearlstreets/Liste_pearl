@@ -58,7 +58,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | jm | jm | 10 | écrit, contrôle OK |
 | ht | ht | 13 | écrit, contrôle OK |
 | il | il | 15 | écrit, contrôle OK |
-| sy | sy | 13 | écrit, contrôle OK |
+| sy | sy | 12 | écrit, contrôle OK |
 | am | am | 13 | écrit, contrôle OK |
 | se | se | 13 | écrit, contrôle OK |
 | no | no | 11 | écrit, contrôle OK |
