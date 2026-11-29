@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'artsoppa-pois-jaunes-porc-sale',
-    course: 'plat', timeMin: 140, difficulty: 1, kcal: 540, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 140, difficulty: 1, kcal: 930, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'pois-casses 400 g, petit-sale 800 g, oignon 200 g, thym 1 cc, origan 1 cc, sel 0.5 cc, poivre 0.5 cc, moutarde 4 cs',
     timers: { 1: [5400, 'feu'], 2: [1800, 'feu'] },

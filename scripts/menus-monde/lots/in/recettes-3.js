@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'masala-dosa-adaptee-pommes-de-terre',
-    course: 'plat', timeMin: 420, difficulty: 3, kcal: 520, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 420, difficulty: 3, kcal: 670, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'riz 300 g, lentilles-corail 100 g, yaourt 1 u, pomme-de-terre 600 g, oignon 200 g, graines-moutarde 1 cc, curcuma 0.5 cc, piment-frais 1 u, gingembre 15 g, coriandre 15 g, huile-tournesol 5 cs, sel 1 cc',
     timers: { 0: [14400, 'repos'], 1: [5400, 'repos'], 2: [1200, 'feu'], 3: [180, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'rava-idli-semoule-chutney-coco',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 380, protein: 10, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 590, protein: 14, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
     ing: 'semoule 250 g, yaourt 3 u, levure 5 g, graines-moutarde 2 cc, noix-de-cajou 30 g, carotte 80 g, gingembre 15 g, piment-frais 1 u, coriandre 15 g, noix-coco-rapee 100 g, huile-tournesol 3 cs, sel 1 cc',
     timers: { 1: [1200, 'repos'], 2: [720, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'raita-concombre-menthe-cumin',
-    course: 'entree', timeMin: 10, difficulty: 1, kcal: 110, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 10, difficulty: 1, kcal: 80, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete', 'leger'],
     ing: 'yaourt 4 u, concombre 1 u, menthe 15 g, cumin 1 cc, piment 0.25 cc, sel 0.5 cc',
     t: {

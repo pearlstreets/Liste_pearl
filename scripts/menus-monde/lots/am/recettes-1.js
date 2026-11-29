@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'harissa-armenienne-bouillie-ble-poulet-beurre',
-    course: 'plat', timeMin: 140, difficulty: 2, kcal: 590, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 140, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, boulgour 300 g, beurre 60 g, paprika 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'feu'], 2: [3600, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'ghapama-potimarron-farci-riz-fruits-secs-miel',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 580, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 810, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['automne', 'hiver', 'four'],
     ing: 'potimarron 1500 g, riz 200 g, abricot-sec 80 g, pruneau 80 g, datte 60 g, raisins-secs 60 g, amande 50 g, beurre 60 g, miel 60 g, cannelle 1 cc, sel 2 g',
     timers: { 1: [480, 'feu'], 3: [4500, 'four'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'ishkhan-truites-four-estragon-citron',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 540, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four', 'printemps'],
     ing: 'truite 1200 g, pomme-de-terre 800 g, estragon-frais 20 g, citron 2 u, ail 2 u, beurre 40 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'four'], 2: [1140, 'four'] },

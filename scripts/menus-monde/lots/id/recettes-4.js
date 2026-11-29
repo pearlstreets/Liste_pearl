@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'udang-balado-crevettes-sauce-piment-tomate',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 420, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 570, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'crevette 600 g, piment-frais 6 u, echalote 100 g, ail 3 u, tomate 300 g, citron-vert 1 u, sucre-roux 1 cs, sel 1 cc, huile-tournesol 3 cs, riz 300 g',
     timers: { 2: [780, 'feu'], 3: [240, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'sayur-lodeh-legumes-lait-coco-tofu-tempeh',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 520, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 760, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['automne', 'economique'],
     ing: 'lait-coco 400 ml, courgette 300 g, aubergine 250 g, haricot-vert 200 g, chou 200 g, tofu 200 g, tempeh 200 g, echalote 80 g, ail 3 u, gingembre 20 g, curcuma 0.5 cc, piment-frais 2 u, citronnelle 1 u, laurier 2 u, sucre-roux 1 cc, sel 1.5 cc, huile-tournesol 2 cs, riz 300 g',
     timers: { 0: [180, 'feu'], 2: [600, 'feu'], 3: [480, 'feu'] },
@@ -324,9 +324,9 @@ module.exports = [
   },
   {
     id: 'pisang-goreng-beignets-banane-indonesiens',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 420, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 610, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
-    ing: 'banane 800 g, farine 120 g, farine-riz 60 g, sucre 30 g, sel 0.25 cc, levure 1 cc, huile-tournesol 500 ml',
+    ing: 'banane 800 g, farine 120 g, farine-riz 60 g, sucre 30 g, sel 0.25 cc, levure 1 cc, huile-tournesol 7 cs',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ['Pisang goreng, beignets de banane indonésiens',

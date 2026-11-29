@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'timatim-salata-tomates-piment-citron',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 130, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 160, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['sans-cuisson', 'ete', 'rapide', 'leger'],
     ing: 'tomate 800 g, oignon-rouge 150 g, piment-frais 2 u, citron 1 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [900, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'prinsesstarta-pate-amande-maison',
-    course: 'dessert', timeMin: 240, difficulty: 3, kcal: 690, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 240, difficulty: 3, kcal: 1380, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'oeuf 6 u, sucre 350 g, farine 50 g, maizena 6 cs, levure 1 cc, lait 300 ml, vanille 1 cc, gelatine 1 u, amande-poudre 200 g, creme 500 ml, confiture 100 g',
     timers: { 0: [2100, 'four'], 5: [7200, 'repos'] },
@@ -103,7 +103,7 @@ module.exports = [
   },
   {
     id: 'semlor-brioches-cardamome-amande-creme',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 640, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 1270, protein: 31, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'four'],
     ing: 'lait 300 ml, levure-boulangere 25 g, beurre 75 g, sucre 130 g, cardamome 2 cc, sel 0.25 cc, farine 500 g, oeuf 2 u, amande-poudre 150 g, creme 300 ml',
     timers: { 1: [3600, 'repos'], 2: [1800, 'repos'], 3: [600, 'four'] },
@@ -204,7 +204,7 @@ module.exports = [
   },
   {
     id: 'chokladbollar-avoine-cacao-coco',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 590, protein: 10, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['sans-cuisson', 'enfants', 'rapide'],
     ing: 'beurre 100 g, sucre 100 g, vanille 1 cc, cacao 30 g, cafe 1 cc, flocons-avoine 200 g, noix-coco-rapee 50 g',
     timers: { 2: [900, 'repos'] },
@@ -278,7 +278,7 @@ module.exports = [
   },
   {
     id: 'karleksmums-gateau-chocolat-glacage-coco',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 560, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 1150, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 200 g, oeuf 2 u, sucre 350 g, vanille 1 cc, farine 250 g, levure 2 cc, cacao 50 g, lait 150 ml, cafe 1 cc, noix-coco-rapee 50 g',
     timers: { 1: [1200, 'four'] },
@@ -353,7 +353,7 @@ module.exports = [
   },
   {
     id: 'mazariner-tartelettes-amande-glacage-citron',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 590, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 900, protein: 16, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'pate-sablee 1 u, beurre 100 g, sucre 180 g, amande-poudre 150 g, oeuf 2 u, farine 20 g, citron 1 u',
     timers: { 2: [1200, 'four'] },

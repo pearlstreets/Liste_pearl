@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kig-ha-farz-breton-farz-sarrasin',
-    course: 'plat', timeMin: 240, difficulty: 2, kcal: 850, protein: 60, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 240, difficulty: 2, kcal: 1370, protein: 88, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'petit-sale 800 g, boeuf-paleron 600 g, oignon 150 g, chou-vert 1000 g, carotte 500 g, navet 400 g, poireau 300 g, sarrasin 300 g, sel 0.5 cc, oeuf 1 u, beurre-demi-sel 60 g, lait 300 ml',
     timers: { 0: [3600, 'repos'], 2: [9000, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'potjevleesch-flamand-quatre-viandes-frites-four',
-    course: 'plat', timeMin: 240, difficulty: 2, kcal: 680, protein: 62, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'plat', timeMin: 240, difficulty: 2, kcal: 1260, protein: 109, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['four', 'batch'],
     ing: 'cuisse-poulet 600 g, lapin 600 g, veau 400 g, porc-filet 400 g, oignon 200 g, ail 3 u, thym 1 cc, laurier 2 u, sel 2 cc, poivre 1 cc, vin-blanc 300 ml, vinaigre 4 cs, gelatine 6 u, pomme-de-terre 1200 g, huile-tournesol 3 cs',
     timers: { 2: [10800, 'four'], 4: [2100, 'four'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'qatayef-crepes-egyptiennes-noix-sirop',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 470, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 940, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
-    ing: 'farine 200 g, lait 300 ml, levure 1 cc, sucre 250 g, noix 150 g, raisins-secs 50 g, cannelle 1 cc, citron 1 u, huile-tournesol 400 ml',
+    ing: 'farine 200 g, lait 300 ml, levure 1 cc, sucre 250 g, noix 150 g, raisins-secs 50 g, cannelle 1 cc, citron 1 u, huile-tournesol 5 cs',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'] },
     t: {
       fr: ["Qatayef, crêpes égyptiennes fourrées aux noix et au sirop",
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'konafa-egyptienne-creme-lait-pistaches-sirop',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 560, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 1030, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'pate-kadaif 400 g, beurre 150 g, lait 500 ml, maizena 4 cs, sucre 280 g, eau-fleur-oranger 1 cs, citron 1 u, pistache 40 g',
     timers: { 0: [600, 'feu'], 3: [2400, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'ghorayeba-sables-egyptiens-fondants-beurre',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 400, protein: 5, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 770, protein: 8, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch', 'enfants'],
     ing: 'beurre 200 g, sucre-glace 100 g, farine 300 g, vanille 1 cc, pistache 20 g',
     timers: { 2: [900, 'four'] },

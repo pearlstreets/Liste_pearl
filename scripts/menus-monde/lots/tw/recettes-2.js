@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'pai-gu-fan-cotelette-porc-frite-riz-chou',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 780, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1080, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'cotes-porc 800 g, sauce-soja 3 cs, vin-shaoxing 1 cs, sucre-roux 1 cs, ail 3 u, cinq-epices 1 cc, poivre 0.5 cc, oeuf 1 u, fecule-tapioca 80 g, huile-tournesol 300 ml, chou 300 g, sel 0.5 cc, riz 300 g',
+    ing: 'cotes-porc 800 g, sauce-soja 3 cs, vin-shaoxing 1 cs, sucre-roux 1 cs, ail 3 u, cinq-epices 1 cc, poivre 0.5 cc, oeuf 1 u, fecule-tapioca 80 g, huile-tournesol 10 cs, chou 300 g, sel 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 2: [300, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Pai gu fan, côtelette de porc frite sur riz et chou sauté',
@@ -165,7 +165,7 @@ module.exports = [
     id: 'yan-su-ji-poulet-frit-taiwanais-basilic',
     course: 'plat', timeMin: 60, difficulty: 2, kcal: 620, protein: 36, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'cuisse-poulet 700 g, sauce-soja 2 cs, vin-shaoxing 1 cs, ail 4 u, gingembre 10 g, sucre-roux 1 cc, cinq-epices 1 cc, oeuf 1 u, fecule-tapioca 150 g, huile-tournesol 800 ml, basilic 20 g, sel 1 cc, poivre 1 cc, piment 0.5 cc',
+    ing: 'cuisse-poulet 700 g, sauce-soja 2 cs, vin-shaoxing 1 cs, ail 4 u, gingembre 10 g, sucre-roux 1 cc, cinq-epices 1 cc, oeuf 1 u, fecule-tapioca 150 g, huile-tournesol 6 cs, basilic 20 g, sel 1 cc, poivre 1 cc, piment 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [300, 'feu'] },
     t: {
       fr: ['Yan su ji, poulet frit taïwanais au basilic',

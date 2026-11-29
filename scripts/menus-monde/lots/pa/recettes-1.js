@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'carimanolas-panameennes-manioc-farci-boeuf',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 520, protein: 19, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 950, protein: 19, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
-    ing: 'manioc 1000 g, boeuf-hache 300 g, oignon 100 g, poivron 80 g, tomate 150 g, ail 2 u, coriandre 10 g, cumin 0.5 cc, huile-tournesol 500 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'manioc 1000 g, boeuf-hache 300 g, oignon 100 g, poivron 80 g, tomate 150 g, ail 2 u, coriandre 10 g, cumin 0.5 cc, huile-tournesol 11 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [900, 'feu'], 4: [300, 'feu'] },
     t: {
       fr: ['Carimañolas panaméennes, beignets de manioc farcis au bœuf',
@@ -91,7 +91,7 @@ module.exports = [
     id: 'hojaldras-panameennes-galettes-frites-sucre',
     course: 'petit-dejeuner', timeMin: 55, difficulty: 2, kcal: 470, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 400 g, levure 2 cc, sel 1 cc, sucre 40 g, beurre 30 g, huile-tournesol 500 ml',
+    ing: 'farine 400 g, levure 2 cc, sel 1 cc, sucre 40 g, beurre 30 g, huile-tournesol 3 cs',
     timers: { 1: [1800, 'repos'], 3: [120, 'feu'] },
     t: {
       fr: ['Hojaldras panaméennes, galettes de pâte frites et sucrées',
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'platanos-en-tentacion-plantain-mur-sirop-cannelle',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 380, protein: 2, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 540, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'plantain 1000 g, sucre 150 g, beurre 30 g, cannelle 1 cc, vanille 1 cc',
     timers: { 1: [360, 'feu'], 2: [1200, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'rondon-bocas-del-toro-poisson-coco-manioc',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 610, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 820, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'colin 600 g, lait-coco 800 ml, manioc 400 g, plantain 400 g, oignon 150 g, poivron 100 g, ail 3 u, piment-frais 1 u, thym-frais 10 g, coriandre 15 g, citron-vert 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [1500, 'feu'], 3: [480, 'feu'] },

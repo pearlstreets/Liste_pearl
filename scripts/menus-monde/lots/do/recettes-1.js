@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'la-bandera-dominicaine-poulet-riz-haricots',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 760, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 960, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'cuisse-poulet 1000 g, riz 300 g, haricots-rouges 500 g, courge 200 g, oignon 200 g, poivron 150 g, ail 4 u, concentre-tomate 30 g, origan 1 cc, coriandre 20 g, citron-vert 2 u, salade 1 u, tomate 200 g, huile-tournesol 4 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [2100, 'feu'], 2: [1200, 'feu'], 3: [1200, 'feu'] },
@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'chicharron-de-pollo-dominicain-citron-vert',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 620, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'cuisse-poulet 1000 g, citron-vert 3 u, ail 4 u, origan 1 cc, sauce-soja 2 cs, farine 120 g, huile-tournesol 500 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'cuisse-poulet 1000 g, citron-vert 3 u, ail 4 u, origan 1 cc, sauce-soja 2 cs, farine 120 g, huile-tournesol 9 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'repos'], 2: [840, 'feu'] },
     t: {
       fr: ['Chicharrón de pollo dominicain, poulet frit croustillant au citron vert',
@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'mofongo-portoricain-plantain-ail-porc',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 760, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 970, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'plantain 1000 g, poitrine-porc 300 g, ail 6 u, huile-olive 4 cs, bouillon 1 u, huile-tournesol 500 ml, sel 1 cc',
+    ing: 'plantain 1000 g, poitrine-porc 300 g, ail 6 u, huile-olive 4 cs, bouillon 1 u, huile-tournesol 9 cs, sel 1 cc',
     timers: { 0: [900, 'feu'], 2: [540, 'feu'] },
     t: {
       fr: ["Mofongo portoricain, plantain vert pilé à l'ail et au porc croustillant",

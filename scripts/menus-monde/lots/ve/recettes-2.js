@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'hallacas-adaptees-papillotes-mais-ragout-porc-poulet',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 720, protein: 32, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 1140, protein: 46, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'farine-mais-precuite 500 g, porc-echine 400 g, poulet-filet 300 g, oignon 200 g, poivron 200 g, oignon-nouveau 100 g, ail 3 u, tomate 200 g, vin-rouge 100 ml, sucre-roux 1 cs, capres 2 cs, olives 150 g, raisins-secs 50 g, paprika 2 cc, bouillon 1 u, huile-tournesol 6 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [2400, 'feu'], 4: [3600, 'feu'] },
@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'tajadas-plantain-mur-frit-fromage-emiette',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 380, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 550, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
-    ing: 'plantain 800 g, feta 120 g, huile-tournesol 300 ml, sel 0.25 cc',
+    ing: 'plantain 800 g, feta 120 g, huile-tournesol 6 cs, sel 0.25 cc',
     timers: { 1: [300, 'feu'] },
     t: {
       fr: ['Tajadas, plantain mûr frit au fromage émietté',
@@ -314,7 +314,7 @@ module.exports = [
     id: 'mandocas-anneaux-mais-plantain-sucre-roux-fromage',
     course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 520, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine-mais-precuite 250 g, plantain 300 g, sucre-roux 80 g, feta 100 g, huile-tournesol 600 ml, sel 0.25 cc',
+    ing: 'farine-mais-precuite 250 g, plantain 300 g, sucre-roux 80 g, feta 100 g, huile-tournesol 5 cs, sel 0.25 cc',
     timers: { 3: [300, 'feu'] },
     t: {
       fr: ['Mandocas, anneaux de maïs au plantain, sucre roux et fromage',

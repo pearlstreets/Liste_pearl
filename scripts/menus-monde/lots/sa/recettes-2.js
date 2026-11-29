@@ -4,7 +4,7 @@ module.exports = [
     id: 'luqaimat-beignets-safran-cardamome-miel',
     course: 'dessert', timeMin: 90, difficulty: 2, kcal: 420, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 250 g, levure-boulangere 1 cc, sucre 20 g, cardamome 0.5 cc, safran 0.25 cc, huile-tournesol 500 ml, miel 150 g, sesame 10 g',
+    ing: 'farine 250 g, levure-boulangere 1 cc, sucre 20 g, cardamome 0.5 cc, safran 0.25 cc, huile-tournesol 3 cs, miel 150 g, sesame 10 g',
     timers: { 0: [3600, 'repos'], 1: [1200, 'feu'] },
     t: {
       fr: ['Luqaimat, beignets du Golfe au safran, cardamome et miel',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'saleeg-riz-lait-bouillon-poulet-dore',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 650, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 750, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'four', 'enfants'],
     ing: 'cuisse-poulet 1000 g, riz-arborio 300 g, lait 500 ml, oignon 100 g, cardamome 1 cc, laurier 2 u, beurre 40 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 1: [1200, 'feu'], 2: [900, 'feu'], 3: [900, 'four'] },

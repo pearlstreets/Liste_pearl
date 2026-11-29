@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chaja-adapte-genoise-peches-meringue-dulce-de-leche',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 560, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 990, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'oeuf 6 u, sucre 220 g, farine 120 g, peche 4 u, creme 400 ml, dulce-de-leche 200 g',
     timers: { 0: [1500, 'four'], 1: [3600, 'four'], 2: [300, 'feu'], 4: [7200, 'repos'] },

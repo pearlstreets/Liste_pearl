@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'picarones-beignets-courge-patate-douce-sirop',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 520, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 1080, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['automne', 'hiver'],
-    ing: 'patate-douce 300 g, courge 300 g, badiane 3 g, levure-boulangere 10 g, sucre 30 g, farine 400 g, sel 0.5 cc, sucre-roux 250 g, orange 200 g, cannelle 1 cc, huile-tournesol 1000 ml',
+    ing: 'patate-douce 300 g, courge 300 g, badiane 3 g, levure-boulangere 10 g, sucre 30 g, farine 400 g, sel 0.5 cc, sucre-roux 250 g, orange 200 g, cannelle 1 cc, huile-tournesol 10 cs',
     timers: { 0: [1200, 'feu'], 2: [5400, 'repos'], 3: [1200, 'feu'] },
     t: {
       fr: ['Picarones, beignets de courge et patate douce au sirop',
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'solterito-arequipeno-salade-feves-mais-fromage',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 290, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 400, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'epi-mais 2 u, feves 400 g, oignon-rouge 100 g, sel 1 cc, tomate 300 g, piment-frais 1 u, feta 150 g, olives 60 g, persil 15 g, citron-vert 2 u, huile-olive 3 cs, poivre 0.5 cc',
     timers: { 0: [900, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'alfajores-peruviens-maizena-manjar-blanco',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 430, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 930, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 150 g, sucre 100 g, oeuf 1 u, vanille 1 cc, maizena 150 g, farine 150 g, levure 1 cc, dulce-de-leche 300 g',
     timers: { 1: [1800, 'repos'], 2: [720, 'four'] },

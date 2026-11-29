@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sauce-feuille-guineenne-epinards-boeuf-haddock',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 620, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'epinard 800 g, boeuf-paleron 500 g, haddock 200 g, oignon 200 g, ail 2 u, piment-frais 1 u, huile-palme 6 cs, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [2400, 'feu'], 2: [1200, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kansiye-guineen-agneau-arachide-tomate',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 690, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 950, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 700 g, beurre-cacahuete 150 g, concentre-tomate 70 g, oignon 200 g, ail 3 u, piment-frais 1 u, huile-tournesol 3 cs, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [3000, 'feu'] },

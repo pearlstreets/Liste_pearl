@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'yuca-frita-chicharron-salsa-tomate',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 780, protein: 24, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 1280, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'manioc 1000 g, poitrine-porc 600 g, tomate 300 g, oignon 80 g, piment-frais 1 u, citron-vert 2 u, huile-tournesol 500 ml, sel 2 cc',
+    ing: 'manioc 1000 g, poitrine-porc 600 g, tomate 300 g, oignon 80 g, piment-frais 1 u, citron-vert 2 u, huile-tournesol 14 cs, sel 2 cc',
     timers: { 0: [3000, 'feu'], 1: [1200, 'feu'], 2: [480, 'feu'] },
     t: {
       fr: ['Yuca frita con chicharrón adaptée, manioc frit et porc croustillant',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'atol-de-elote-mais-lait-cannelle',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 290, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 380, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'rapide', 'hiver'],
     ing: 'mais 600 g, lait 1000 ml, sucre 100 g, cannelle 1 cc, sel 0.25 cc',
     timers: { 3: [900, 'feu'] },

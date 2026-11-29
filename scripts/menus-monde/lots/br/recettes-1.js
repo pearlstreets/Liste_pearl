@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'vatapa-bahianais-crevettes-cajou-cacahuete',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 690, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 960, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'crevette 400 g, pain-mie 8 u, lait-coco 400 ml, noix-de-cajou 50 g, cacahuete 50 g, oignon 150 g, ail 2 u, gingembre 20 g, huile-palme 3 cs, piment-frais 1 u, coriandre 20 g, sel 1 cc, riz 300 g',
     timers: { 2: [900, 'feu'], 3: [300, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'bobo-de-camarao-crevettes-puree-manioc',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 640, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1030, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'manioc 800 g, crevette 600 g, lait-coco 400 ml, citron-vert 1 u, ail 3 u, oignon 150 g, tomate 300 g, poivron 150 g, huile-palme 2 cs, coriandre 20 g, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'feu'], 3: [300, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'frango-com-quiabo-poulet-gombos-angu',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 830, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne'],
     ing: 'cuisse-poulet 1200 g, citron-vert 1 u, ail 3 u, oignon 150 g, tomate 200 g, gombo 400 g, huile-tournesol 4 cs, persil 15 g, oignon-nouveau 50 g, polenta 250 g, sel 2 cc, poivre 0.5 cc',
     timers: { 1: [2100, 'feu'], 2: [480, 'feu'], 3: [600, 'feu'] },

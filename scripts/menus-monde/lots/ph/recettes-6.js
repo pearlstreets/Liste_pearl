@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'ukoy-galettes-crevettes-patate-douce-vinaigre-ail',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 410, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 540, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'crevette 300 g, patate-douce 300 g, germes-soja 150 g, oignon-nouveau 30 g, farine 100 g, maizena 3 cs, oeuf 1 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 300 ml, vinaigre 6 cs, ail 2 u, piment-frais 1 u',
+    ing: 'crevette 300 g, patate-douce 300 g, germes-soja 150 g, oignon-nouveau 30 g, farine 100 g, maizena 3 cs, oeuf 1 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 7 cs, vinaigre 6 cs, ail 2 u, piment-frais 1 u',
     timers: { 2: [900, 'feu'] },
     t: {
       fr: ['Ukoy, galettes croustillantes aux crevettes et patate douce, sauce vinaigre à l\'ail',
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'maja-blanca-flan-coco-mais',
-    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 820, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants', 'batch'],
     ing: 'noix-coco-rapee 40 g, huile-tournesol 1 cs, lait-coco 800 ml, lait 200 ml, sucre 150 g, maizena 100 g, mais 285 g',
     timers: { 0: [300, 'feu'], 2: [900, 'feu'], 3: [7200, 'repos'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'biko-riz-gluant-coco-caramel-sucre-roux',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 560, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 1000, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'batch'],
     ing: 'riz-gluant 400 g, lait-coco 800 ml, sucre-roux 250 g, sel 0.5 cc, huile-tournesol 1 cs',
     timers: { 0: [1500, 'feu'], 1: [900, 'feu'], 3: [1200, 'four'] },

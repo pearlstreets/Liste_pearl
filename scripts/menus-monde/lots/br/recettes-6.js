@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'vaca-atolada-cotes-boeuf-manioc-mijotees',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 870, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'plat-cotes-boeuf 1000 g, manioc 800 g, oignon 150 g, ail 4 u, tomate 300 g, poivron 150 g, citron-vert 1 u, persil 15 g, ciboulette 15 g, huile-tournesol 2 cs, sel 2 cc, poivre 1 cc',
     timers: { 1: [2400, 'feu'], 2: [1200, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'xinxim-de-galinha-poulet-cacahuete-cajou-crevettes',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 960, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'cuisse-poulet 1000 g, crevette 200 g, cacahuete 60 g, noix-de-cajou 60 g, oignon 150 g, ail 3 u, gingembre 20 g, citron-vert 1 u, huile-palme 3 cs, coriandre 20 g, riz 300 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [1500, 'feu'] },
@@ -224,9 +224,9 @@ module.exports = [
   },
   {
     id: 'pastel-de-feira-chausson-frit-boeuf-hache',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 650, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 870, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'farine 400 g, vinaigre 1 cs, boeuf-hache 400 g, oignon 100 g, ail 2 u, olives 50 g, oeuf 2 u, huile-tournesol 1000 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'farine 400 g, vinaigre 1 cs, boeuf-hache 400 g, oignon 100 g, ail 2 u, olives 50 g, oeuf 2 u, huile-tournesol 7 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ["Pastel de feira, chausson frit brésilien au bœuf haché",
@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'mandioca-frita-batonnets-manioc-frits',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 420, protein: 3, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 630, protein: 3, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'manioc 1000 g, huile-tournesol 1000 ml, sel 1.5 cc',
+    ing: 'manioc 1000 g, huile-tournesol 7 cs, sel 1.5 cc',
     timers: { 1: [1200, 'feu'], 2: [360, 'feu'] },
     t: {
       fr: ["Mandioca frita, bâtonnets de manioc frits",

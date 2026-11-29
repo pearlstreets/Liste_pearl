@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'doro-wat-poulet-oeufs-berbere',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 620, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 750, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1200 g, oignon 1000 g, beurre 80 g, berbere 3 cs, ail 4 u, gingembre 20 g, cardamome 0.5 cc, citron 1 u, oeuf 4 u, sel 1 cc',
     timers: { 0: [900, 'feu'], 1: [600, 'feu'], 2: [2700, 'feu'], 3: [600, 'feu'] },

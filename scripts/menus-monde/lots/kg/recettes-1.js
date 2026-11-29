@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'kattama-galette-feuilletee-poelee-oignon',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 450, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 650, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique'],
     ing: 'farine 400 g, sel 1 cc, beurre 80 g, oignon 150 g, huile-tournesol 4 cs',
     timers: { 0: [1200, 'repos'], 2: [600, 'feu'] },

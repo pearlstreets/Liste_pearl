@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'saka-saka-adapte-epinards-kale-palme-haddock',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 590, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 750, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'epinard 500 g, chou-kale 400 g, aubergine 200 g, haddock 250 g, oignon 150 g, ail 2 u, piment-frais 1 u, huile-palme 6 cs, manioc 1000 g',
     timers: { 1: [1800, 'feu'], 2: [1200, 'feu'], 3: [1800, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'poisson-sale-oseille-adapte-morue-epinards-citron',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 520, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 750, protein: 70, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['printemps'],
     ing: 'morue-salee 500 g, epinard 600 g, citron 2 u, oignon 200 g, tomate 200 g, ail 2 u, piment-frais 1 u, huile-palme 4 cs, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 2: [900, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'ngondo-congolais-graines-courge-haddock-papillote',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 610, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 790, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'graines-courge 300 g, haddock 200 g, oignon 100 g, piment-frais 1 u, sel 0.5 cc, plantain 800 g',
     timers: { 2: [3600, 'feu'], 3: [1200, 'feu'] },

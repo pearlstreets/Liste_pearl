@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'oladyi-beignets-kefir-smetana-confiture',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 420, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 700, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
     ing: 'kefir 500 ml, oeuf 1 u, sucre 30 g, sel 0.25 cc, farine 280 g, levure 2 cc, huile-tournesol 4 cs, creme-fraiche 150 ml, confiture 120 g',
     timers: { 2: [240, 'feu'] },

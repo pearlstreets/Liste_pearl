@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'dobos-torta-adaptee-creme-chocolat-caramel',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 640, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 1240, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'oeuf 8 u, sucre 300 g, farine 120 g, chocolat-noir 150 g, beurre 250 g',
     timers: { 0: [480, 'four'], 2: [300, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'kurtoskalacs-adapte-four-sucre-cannelle',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 560, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 800, protein: 17, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'lait 250 ml, levure-boulangere 10 g, sucre 150 g, farine 500 g, oeuf 1 u, sel 0.25 cc, beurre 80 g, cannelle 2 cc',
     timers: { 0: [3600, 'repos'], 3: [1200, 'four'] },

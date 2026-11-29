@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pastel-de-choclo-chilien-boeuf-poulet-mais-basilic',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1110, protein: 65, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'mais 855 g, lait 200 ml, basilic 15 g, beurre 40 g, sucre 20 g, boeuf-hache 500 g, oignon 400 g, cuisse-poulet 600 g, oeuf 2 u, olives 60 g, raisins-secs 40 g, cumin 1 cc, paprika 1 cc, origan 1 cc, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [1200, 'feu'], 2: [600, 'feu'], 4: [1800, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'cazuela-chilienne-poulet-potiron-mais-pommes-de-terre',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 620, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 730, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, pomme-de-terre 600 g, potiron 500 g, epi-mais 2 u, haricot-vert 200 g, riz 60 g, carotte 200 g, oignon 150 g, poivron 150 g, ail 2 u, coriandre 20 g, origan 1 cc, paprika 1 cc, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [900, 'feu'], 3: [900, 'feu'] },
@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'charquican-boeuf-potiron-pommes-de-terre-oeuf-au-plat',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 730, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique', 'enfants'],
     ing: 'boeuf-hache 400 g, pomme-de-terre 800 g, potiron 500 g, mais 285 g, petits-pois 200 g, oignon 200 g, ail 2 u, paprika 2 cc, cumin 1 cc, origan 1 cc, huile-tournesol 3 cs, oeuf 4 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1200, 'feu'], 2: [300, 'feu'] },
@@ -338,7 +338,7 @@ module.exports = [
   },
   {
     id: 'completo-chilien-adapte-saucisse-avocat-tomate-mayonnaise',
-    course: 'plat', timeMin: 25, difficulty: 1, kcal: 720, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 25, difficulty: 1, kcal: 1290, protein: 31, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'saucisse 500 g, baguette 2 u, avocat 3 u, tomate 400 g, citron-vert 1 u, mayonnaise 6 cs, huile-tournesol 1 cs, sel 1 cc',
     timers: { 0: [780, 'feu'] },

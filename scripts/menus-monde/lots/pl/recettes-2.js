@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'zupa-ogorkowa-soupe-cornichons-aneth',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 230, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 320, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'cornichon 300 g, pomme-de-terre 500 g, carotte 150 g, oignon 100 g, beurre 20 g, bouillon 2 u, farine 20 g, creme-fraiche 150 ml, aneth 15 g, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [600, 'feu'], 2: [180, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'racuchy-beignets-pommes-levure-cannelle',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 1, kcal: 430, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 1, kcal: 620, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'farine 300 g, lait 250 ml, oeuf 1 u, levure-boulangere 10 g, sucre 40 g, sel 0.25 cc, pomme 400 g, cannelle 1 cc, huile-tournesol 6 cs',
     timers: { 0: [600, 'repos'], 1: [2400, 'repos'] },

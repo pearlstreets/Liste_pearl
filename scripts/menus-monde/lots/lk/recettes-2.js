@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'wattalappam-flan-coco-sucre-roux-cardamome',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 390, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 510, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'oeuf 5 u, lait-coco 400 ml, sucre-roux 150 g, cardamome 1 cc, muscade 0.25 cc, cannelle 0.25 cc, sel 0.25 cc, noix-de-cajou 40 g',
     timers: { 2: [2400, 'four'], 3: [7200, 'repos'] },

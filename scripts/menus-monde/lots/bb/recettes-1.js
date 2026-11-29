@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'fish-cakes-barbadiens-morue-herbes-piment',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 410, protein: 20, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 560, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'morue-salee 250 g, farine 250 g, levure 2 cc, oignon-nouveau 60 g, persil 15 g, ail 2 u, thym 1 cc, piment-frais 1 u, oeuf 1 u, poivre 0.5 cc, huile-tournesol 500 ml, citron-vert 1 u',
+    ing: 'morue-salee 250 g, farine 250 g, levure 2 cc, oignon-nouveau 60 g, persil 15 g, ail 2 u, thym 1 cc, piment-frais 1 u, oeuf 1 u, poivre 0.5 cc, huile-tournesol 5 cs, citron-vert 1 u',
     timers: { 0: [600, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ['Fish cakes barbadiens, beignets de morue aux herbes et au piment',
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'conkies-barbadiens-mais-potiron-coco-vapeur',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 480, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 1070, protein: 14, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['automne'],
     ing: 'polenta 250 g, potiron 300 g, patate-douce 200 g, noix-coco-rapee 150 g, farine 100 g, sucre 150 g, raisins-secs 80 g, beurre 100 g, lait 250 ml, muscade 1 cc, cannelle 1 cc, vanille 1 cc, sel 0.5 cc',
     timers: { 3: [3600, 'feu'] },

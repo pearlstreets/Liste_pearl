@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'brioche-nanterre-maison-beurre',
-    course: 'petit-dejeuner', timeMin: 270, difficulty: 3, kcal: 780, protein: 18, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 270, difficulty: 3, kcal: 1090, protein: 23, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 500 g, oeuf 5 u, beurre 250 g, sucre 60 g, lait 50 ml, levure-boulangere 10 g, sel 1.5 cc',
     timers: { 1: [7200, 'repos'], 2: [5400, 'repos'], 3: [2100, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'hangi-adapte-four-poulet-porc-legumes-racines',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 780, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 1050, protein: 58, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch', 'four'],
     ing: 'cuisse-poulet 1000 g, porc-echine 600 g, patate-douce 600 g, pomme-de-terre 600 g, potiron 500 g, chou 500 g, oignon 200 g, thym 1 cc, huile-tournesol 2 cs, sel 2 cc, poivre 1 cc',
     timers: { 3: [10800, 'four'] },

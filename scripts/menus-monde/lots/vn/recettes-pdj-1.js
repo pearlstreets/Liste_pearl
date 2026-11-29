@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'xoi-xeo-riz-gluant-curcuma-mungo-echalotes-frites',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 560, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 710, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'riz-gluant 400 g, haricots-mungo 150 g, curcuma 1 cc, echalote 150 g, huile-tournesol 6 cs, sel 1 cc',
     timers: { 1: [1200, 'feu'], 2: [1800, 'feu'], 3: [480, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'banh-mi-chao-oeufs-pate-saucisse-poelee',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 620, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 780, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'oeuf 4 u, pate-campagne 120 g, saucisse 200 g, oignon 100 g, tomate 200 g, beurre 30 g, sauce-soja 2 cs, poivre 0.5 cc, coriandre 10 g, baguette 2 u',
     timers: { 0: [300, 'feu'], 1: [120, 'feu'], 2: [180, 'feu'] },

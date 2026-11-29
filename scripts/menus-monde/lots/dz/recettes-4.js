@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'maakouda-beignets-pommes-de-terre-persil',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 340, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 500, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'pomme-de-terre 800 g, oeuf 3 u, persil 30 g, ail 2 u, farine 30 g, huile-tournesol 10 cs, cumin 1 cc, sel 1 cc, poivre 0.5 cc',
+    ing: 'pomme-de-terre 800 g, oeuf 3 u, persil 30 g, ail 2 u, farine 30 g, huile-tournesol 7 cs, cumin 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'] },
     t: {
       fr: ['Maakouda, galettes de pommes de terre au persil et au cumin',

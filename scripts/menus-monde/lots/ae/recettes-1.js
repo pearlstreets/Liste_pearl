@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'saloona-dajaj-poulet-legumes-epices-emirien',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 590, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 860, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'hiver'],
     ing: 'huile-tournesol 3 cs, oignon 200 g, ail 3 u, gingembre 20 g, cuisse-poulet 1000 g, curcuma 1 cc, cumin 1 cc, graines-coriandre 1 cc, cannelle 0.5 cc, tomate 400 g, citron-seche 10 g, sel 1 cc, poivre 0.5 cc, pomme-de-terre 400 g, aubergine 300 g, coriandre 20 g, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 2: [1500, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tortas-ahogadas-adaptees-porc-sauce-tomate',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 940, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'porc-echine 800 g, ail 2 u, sel 2 cc, origan 1 cc, huile-tournesol 1 cs, tomate 600 g, cumin 0.5 cc, piments-sees 20 g, vinaigre-cidre 1 cs, oignon-rouge 150 g, citron-vert 2 u, baguette 2 u, haricots-rouges 250 g',
     timers: { 0: [5400, 'feu'], 1: [600, 'feu'], 2: [900, 'repos'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'machaca-con-huevo-boeuf-effiloche',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 470, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 760, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch'],
     ing: 'boeuf-paleron 400 g, sel 1 cc, ail 1 u, huile-tournesol 2 cs, oignon 100 g, poivron 100 g, piment-frais 1 u, tomate 200 g, oeuf 6 u, poivre 0.5 cc, tortilla 8 u',
     timers: { 0: [7200, 'feu'], 1: [480, 'feu'], 2: [300, 'feu'], 3: [120, 'feu'] },

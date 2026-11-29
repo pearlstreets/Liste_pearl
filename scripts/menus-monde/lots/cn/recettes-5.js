@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: "nouilles-froides-sesame-concombre",
-    course: "plat", timeMin: 25, difficulty: 1, kcal: 530, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
+    course: "plat", timeMin: 25, difficulty: 1, kcal: 660, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["ete", "rapide"],
     ing: "nouilles 400 g, huile-sesame 2 cs, tahini 75 g, sauce-soja 4 cs, vinaigre-noir 2 cs, sucre 8 g, ail 2 u, piment 1 cc, concombre 1 u, carotte 100 g, cacahuete 40 g, oignon-nouveau 30 g",
     t: {
@@ -323,7 +323,7 @@ module.exports = [
   },
   {
     id: "mu-xu-rou-porc-oeufs-champignons",
-    course: "plat", timeMin: 30, difficulty: 2, kcal: 490, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: "plat", timeMin: 30, difficulty: 2, kcal: 620, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["rapide"],
     ing: "porc-filet 350 g, sauce-soja 3 cs, maizena 1 cs, vin-shaoxing 1 cs, oeuf 4 u, huile-tournesol 3 cs, ail 2 u, gingembre 10 g, shiitake 150 g, carotte 100 g, concombre 1 u, oignon-nouveau 40 g, huile-sesame 1 cc, riz 300 g",
     timers: { 1: [60, "feu"], 2: [180, "feu"], 3: [180, "feu"] },

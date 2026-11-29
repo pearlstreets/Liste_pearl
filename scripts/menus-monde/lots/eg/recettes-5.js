@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'basbousa-gateau-semoule-yaourt-coco-sirop',
-    course: 'dessert', timeMin: 110, difficulty: 1, kcal: 560, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 110, difficulty: 1, kcal: 960, protein: 13, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'semoule 300 g, sucre 300 g, yaourt 2 u, beurre 120 g, noix-coco-rapee 50 g, levure 1 cc, sucre-vanille 1 cc, citron 1 u, eau-fleur-oranger 1 cs, amande 30 g',
     timers: { 0: [300, 'feu'], 3: [2100, 'four'], 4: [3600, 'repos'] },
@@ -240,7 +240,7 @@ module.exports = [
   },
   {
     id: 'kahk-biscuits-aid-beurre-dattes-sesame',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 640, protein: 9, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 1230, protein: 15, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, beurre 300 g, sesame 1 cs, sel 0.25 cc, levure-boulangere 1 cc, sucre 80 g, lait 100 ml, datte 150 g',
     timers: { 1: [1800, 'repos'], 3: [900, 'four'] },

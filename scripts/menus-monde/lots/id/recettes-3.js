@@ -4,7 +4,7 @@ module.exports = [
     id: 'tempeh-goreng-sambal-tomate',
     course: 'entree', timeMin: 35, difficulty: 1, kcal: 340, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
-    ing: 'tempeh 400 g, ail 3 u, curcuma 0.5 cc, sel 1 cc, huile-tournesol 200 ml, piment-frais 3 u, tomate 150 g, echalote 50 g, sucre-roux 1 cc, citron-vert 1 u',
+    ing: 'tempeh 400 g, ail 3 u, curcuma 0.5 cc, sel 1 cc, huile-tournesol 5 cs, piment-frais 3 u, tomate 150 g, echalote 50 g, sucre-roux 1 cc, citron-vert 1 u',
     timers: { 0: [900, 'repos'], 1: [300, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Tempeh goreng, tempeh frit et sambal à la tomate',
@@ -78,7 +78,7 @@ module.exports = [
     id: 'perkedel-kentang-galettes-pomme-de-terre',
     course: 'entree', timeMin: 45, difficulty: 2, kcal: 380, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'economique'],
-    ing: 'pomme-de-terre 800 g, echalote 60 g, oignon-nouveau 30 g, persil 10 g, oeuf 2 u, muscade 0.25 cc, poivre 0.5 cc, sel 1 cc, huile-tournesol 200 ml',
+    ing: 'pomme-de-terre 800 g, echalote 60 g, oignon-nouveau 30 g, persil 10 g, oeuf 2 u, muscade 0.25 cc, poivre 0.5 cc, sel 1 cc, huile-tournesol 7 cs',
     timers: { 0: [600, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: ['Perkedel kentang, galettes de pomme de terre à l\'indonésienne',
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'bakso-boulettes-boeuf-bouillon-nouilles',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 470, protein: 32, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 600, protein: 32, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'enfants'],
     ing: 'boeuf-hache 500 g, maizena 4 cs, oeuf 1 u, ail 5 u, sel 1.5 cc, poivre 1 cc, glacons 6 u, bouillon 2 u, echalote 60 g, huile-tournesol 2 cs, nouilles-riz 150 g, pak-choi 300 g, germes-soja 150 g, oignon-nouveau 30 g, piment-frais 2 u',
     timers: { 1: [600, 'feu'], 2: [180, 'feu'], 3: [120, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'klepon-boules-riz-gluant-pandan-sucre-roux',
-    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 360, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 490, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'farine-riz-gluant 250 g, extrait-pandan 1 cc, sel 0.25 cc, sucre-roux 100 g, noix-coco-rapee 100 g',
     timers: { 2: [300, 'feu'] },

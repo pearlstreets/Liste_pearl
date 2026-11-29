@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'yam-kai-dao-salade-oeufs-frits',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 260, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 380, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'oeuf 6 u, huile-tournesol 6 cs, oignon-rouge 80 g, tomate 150 g, celeri-branche 50 g, coriandre 15 g, piment-frais 2 u, citron-vert 2 u, nuoc-mam 2 cs, sucre 10 g, ail 1 u',
     timers: { 0: [720, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'gaeng-jued-woon-sen-soupe-claire-porc-tofu',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 230, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 300, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['leger', 'enfants', 'hiver'],
     ing: 'porc-hache 250 g, tofu 200 g, vermicelles-mungo 50 g, chou-chinois 200 g, carotte 80 g, ail 3 u, coriandre 15 g, poivre 1 cc, sauce-soja 3 cs, bouillon 1 u, oignon-nouveau 20 g, huile-tournesol 1 cs',
     timers: { 1: [120, 'feu'], 2: [540, 'feu'], 3: [60, 'feu'] },
@@ -285,7 +285,7 @@ module.exports = [
   },
   {
     id: 'khanom-krok-galettes-riz-coco',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 380, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 570, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine-riz 200 g, lait-coco 400 ml, noix-coco-rapee 50 g, sucre 80 g, sel 0.5 cc, oignon-nouveau 20 g, huile-tournesol 1 cs',
     timers: { 2: [420, 'feu'] },

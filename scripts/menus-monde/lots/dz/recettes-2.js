@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'berkoukes-agneau-legumes-menthe',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 620, protein: 32, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 890, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'pates 400 g, agneau 500 g, oignon 150 g, tomate 400 g, concentre-tomate 70 g, carotte 300 g, courgette 300 g, pomme-de-terre 300 g, pois-chiches 265 g, menthe 30 g, huile-olive 3 cs, ras-el-hanout 1 cc, paprika 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2100, 'feu'], 2: [900, 'feu'], 3: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'dolma-algerienne-courgettes-farcies',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 420, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 540, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete'],
     ing: 'courgette 1000 g, boeuf-hache 400 g, riz 60 g, oignon 150 g, persil 30 g, oeuf 1 u, pois-chiches 265 g, citron 1 u, huile-olive 3 cs, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 3: [2400, 'feu'] },

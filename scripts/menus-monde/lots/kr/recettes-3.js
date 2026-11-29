@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'galbi-cotes-boeuf-marinees-poire',
-    course: 'plat', timeMin: 160, difficulty: 2, kcal: 650, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 160, difficulty: 2, kcal: 970, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete'],
     ing: 'plat-cotes-boeuf 1200 g, poire 200 g, oignon 100 g, ail 5 u, gingembre 10 g, sauce-soja 8 cs, sucre-roux 3 cs, huile-sesame 2 cs, poivre 0.5 cc, oignon-nouveau 50 g, sesame 1 cc, salade 1 u, riz 300 g',
     timers: { 2: [7200, 'repos'], 3: [480, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'hotteok-crepes-fourrees-sucre-cannelle',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 410, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 620, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'hiver'],
     ing: 'farine 300 g, lait 200 ml, levure-boulangere 2 cc, sucre 20 g, sel 0.5 cc, sucre-roux 6 cs, cannelle 1 cc, cacahuete 50 g, huile-tournesol 4 cs',
     timers: { 1: [3600, 'repos'], 4: [300, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'kimchi-maison-chou-chinois',
-    course: 'entree', timeMin: 180, difficulty: 2, kcal: 60, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 180, difficulty: 2, kcal: 220, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch', 'leger', 'automne'],
     ing: 'chou-chinois 1600 g, sel 8 cs, gochugaru 6 cs, nuoc-mam 4 cs, ail 8 u, gingembre 20 g, poire 100 g, sucre 15 g, oignon-nouveau 100 g, carotte 100 g',
     timers: { 0: [7200, 'repos'], 1: [1800, 'repos'] },

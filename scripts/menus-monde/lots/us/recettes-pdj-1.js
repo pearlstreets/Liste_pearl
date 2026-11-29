@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'egg-muffins-epinards-poivron-cheddar',
-    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 230, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 310, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['batch', 'four', 'enfants', 'leger'],
     ing: 'oeuf 8 u, epinard 100 g, poivron 150 g, oignon-nouveau 40 g, cheddar 80 g, lait 60 ml, huile-olive 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [1200, 'four'] },

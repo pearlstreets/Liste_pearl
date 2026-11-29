@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'chak-chak-batonnets-frits-miel',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 620, protein: 10, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 850, protein: 15, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['batch'],
-    ing: 'oeuf 4 u, sel 0.5 cc, farine 300 g, huile-tournesol 500 ml, miel 250 g, sucre 100 g',
+    ing: 'oeuf 4 u, sel 0.5 cc, farine 300 g, huile-tournesol 6 cs, miel 250 g, sucre 100 g',
     timers: { 0: [1800, 'repos'], 2: [120, 'feu'], 3: [240, 'feu'], 4: [3600, 'repos'] },
     t: {
       fr: ['Chak-chak adapté, petits bâtonnets frits au miel',

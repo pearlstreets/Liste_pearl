@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sauce-pistache-ivoirienne-poulet-graines-courge',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1020, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, graines-courge 200 g, oignon 200 g, tomate 400 g, piment-frais 1 u, gingembre 20 g, ail 2 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [300, 'feu'], 2: [1200, 'feu'], 3: [1500, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'gouagouassou-sauce-bete-maquereau-gombos',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 560, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 590, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'maquereau 600 g, gombo 300 g, aubergine 300 g, tomate 300 g, oignon 150 g, piment-frais 2 u, huile-palme 3 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 2: [900, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'sauce-feuille-ivoirienne-epinards-boeuf-maquereau',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 600, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 740, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'epinard 800 g, boeuf-paleron 500 g, maquereau 300 g, oignon 150 g, piment-frais 1 u, huile-palme 4 cs, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [2400, 'feu'], 1: [600, 'feu'], 2: [1200, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'attoukpou-boulettes-manioc-vapeur-sauce-maquereau',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 620, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 670, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'manioc 1000 g, maquereau 500 g, tomate 500 g, oignon 150 g, piment-frais 1 u, huile-palme 3 cs, sel 1 cc',
     timers: { 1: [1800, 'feu'], 2: [900, 'feu'], 3: [600, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'bonbons-coco-ivoiriens-caramel',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 280, protein: 2, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 560, protein: 3, leftoverOk: true, keepDays: 10, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'noix-coco-rapee 200 g, sucre 200 g, citron-vert 1 u, vanille 1 cc, huile-tournesol 1 cc',
     timers: { 1: [300, 'feu'], 2: [1800, 'repos'] },

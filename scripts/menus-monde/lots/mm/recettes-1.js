@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mohinga-soupe-nouilles-riz-poisson-citronnelle',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 840, protein: 49, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'colin 600 g, citronnelle 3 u, gingembre 40 g, echalote 150 g, ail 4 u, huile-tournesol 4 cs, curcuma 1 cc, paprika 1 cc, poivre 1 cc, farine-pois-chiches 60 g, farine-riz 30 g, nuoc-mam 3 cs, oeuf 4 u, nouilles-riz 400 g, coriandre 30 g, citron-vert 2 u',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [1200, 'feu'], 3: [540, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'lahpet-thoke-salade-feuilles-the-croustillants',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 380, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 90, difficulty: 2, kcal: 500, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'the-vert 30 g, citron-vert 2 u, ail 4 u, nuoc-mam 2 cs, huile-tournesol 5 cs, pois-chiches 265 g, cacahuete 80 g, sesame 2 cs, chou 300 g, tomate 250 g, piment-frais 1 u',
     timers: { 0: [300, 'repos'], 1: [3600, 'repos'], 2: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'ohn-no-khao-swe-nouilles-poulet-coco',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 720, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1020, protein: 62, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'oignon 200 g, ail 4 u, gingembre 30 g, huile-tournesol 3 cs, curcuma 1 cc, paprika 1 cc, poulet-filet 600 g, lait-coco 400 ml, nuoc-mam 2 cs, farine-pois-chiches 50 g, oeuf 4 u, nouilles 400 g, oignon-rouge 100 g, coriandre 30 g, citron-vert 2 u',
     timers: { 0: [300, 'feu'], 2: [1200, 'feu'], 3: [540, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'shan-khao-swe-nouilles-riz-poulet-tomate',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 610, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 780, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'poulet-filet 500 g, ail 4 u, huile-tournesol 3 cs, curcuma 0.5 cc, paprika 1 cc, tomate 400 g, sauce-soja 3 cs, sucre 10 g, nouilles-riz 400 g, pak-choi 300 g, cacahuete 60 g, sesame 1 cs, oignon-nouveau 50 g, coriandre 30 g',
     timers: { 1: [300, 'feu'], 2: [900, 'feu'], 3: [120, 'feu'] },

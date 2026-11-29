@@ -62,7 +62,7 @@ module.exports = [
   },
   {
     id: 'mugicha-the-orge-torrefiee-glace',
-    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 10, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 70, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'leger', 'batch'],
     ing: 'orge-perle 80 g, glacons 8 u',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'], 2: [1200, 'repos'] },

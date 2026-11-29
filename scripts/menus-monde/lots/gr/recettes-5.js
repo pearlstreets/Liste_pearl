@@ -138,7 +138,7 @@ module.exports = [
   },
   {
     id: 'gigantes-plaki-haricots-geants-tomate-four',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 420, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 530, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'economique'],
     ing: 'haricots-blancs 795 g, tomate-concassee 400 g, concentre-tomate 30 g, oignon 200 g, ail 3 u, carotte 150 g, celeri-branche 100 g, persil 20 g, origan 1 cc, huile-olive 8 cs, sucre 5 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 3: [2400, 'four'] },
@@ -287,9 +287,9 @@ module.exports = [
   },
   {
     id: 'kolokithokeftedes-galettes-courgette-feta-menthe',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 360, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 640, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
-    ing: 'courgette 700 g, feta 150 g, oeuf 1 u, farine 60 g, chapelure 40 g, oignon-nouveau 60 g, menthe 10 g, aneth 10 g, huile-tournesol 300 ml, sel 1 cc, poivre 0.5 cc, yaourt-grec 2 u',
+    ing: 'courgette 700 g, feta 150 g, oeuf 1 u, farine 60 g, chapelure 40 g, oignon-nouveau 60 g, menthe 10 g, aneth 10 g, huile-tournesol 9 cs, sel 1 cc, poivre 0.5 cc, yaourt-grec 2 u',
     timers: { 0: [1200, 'repos'], 2: [300, 'feu'] },
     t: {
       fr: ["Kolokithokeftedes, galettes de courgette à la feta et à la menthe",

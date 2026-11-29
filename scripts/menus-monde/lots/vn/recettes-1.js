@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pho-bo-soupe-nouilles-boeuf-hanoi',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 520, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 830, protein: 71, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'boeuf-paleron 800 g, boeuf-rumsteck 300 g, oignon 300 g, gingembre 60 g, badiane 6 g, cannelle 1 cc, nuoc-mam 4 cs, sucre 12 g, sel 1 cc, nouilles-riz 400 g, germes-soja 200 g, oignon-nouveau 60 g, coriandre 30 g, basilic 20 g, citron-vert 2 u, piment-frais 1 u',
     timers: { 0: [600, 'feu'], 1: [10800, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'pho-ga-soupe-nouilles-poulet-gingembre',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 480, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 840, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1200 g, oignon 200 g, gingembre 50 g, badiane 4 g, nuoc-mam 4 cs, sucre 12 g, sel 1 cc, nouilles-riz 400 g, oignon-nouveau 60 g, coriandre 30 g, germes-soja 150 g, citron-vert 2 u, piment-frais 1 u',
     timers: { 0: [600, 'feu'], 1: [4500, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'bun-bo-hue-boeuf-citronnelle-piment',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 560, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 1070, protein: 72, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'boeuf-paleron 700 g, porc-echine 500 g, citronnelle 4 u, oignon 200 g, ail 4 u, echalote 60 g, paprika 1 cs, piment 1 cc, huile-tournesol 3 cs, nuoc-mam 5 cs, sucre 12 g, sel 1 cc, nouilles-riz 400 g, oignon-nouveau 50 g, coriandre 30 g, menthe 20 g, germes-soja 150 g, citron-vert 2 u',
     timers: { 0: [9000, 'feu'], 1: [300, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'bun-cha-hanoi-porc-grille-nouilles',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 610, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 890, protein: 44, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'porc-echine 700 g, echalote 80 g, ail 4 u, nuoc-mam 8 cs, sucre 60 g, poivre 1 cc, huile-tournesol 1 cs, vinaigre 3 cs, citron-vert 2 u, piment-frais 1 u, carotte 100 g, nouilles-riz 400 g, salade 1 u, menthe 20 g, coriandre 20 g',
     timers: { 0: [3600, 'repos'], 1: [600, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'canh-chua-crevettes-ananas-tamarin',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 330, protein: 26, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 580, protein: 26, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'leger'],
     ing: 'crevette 400 g, ananas 1 u, tomate 300 g, pate-tamarin 3 cs, germes-soja 150 g, oignon-nouveau 40 g, ail 3 u, huile-tournesol 1 cs, nuoc-mam 4 cs, sucre 24 g, piment-frais 1 u, coriandre 20 g, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [180, 'feu'] },

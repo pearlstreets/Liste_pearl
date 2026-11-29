@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'popara-pain-lait-chaud-beurre-feta',
-    course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 430, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 280, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'hiver'],
     ing: 'pain-campagne 1 u, lait 600 ml, beurre 40 g, feta 150 g',
     t: {

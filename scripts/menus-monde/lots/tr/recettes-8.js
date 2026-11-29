@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'kazandibi-flan-lait-fond-caramelise',
-    course: 'dessert', timeMin: 290, difficulty: 2, kcal: 330, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 290, difficulty: 2, kcal: 430, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['batch', 'economique'],
     ing: 'lait 1000 ml, sucre 180 g, farine-riz 60 g, maizena 4 cs, vanille 1 cc, beurre 10 g, cannelle 1 cc',
     timers: { 0: [900, 'feu'], 2: [600, 'feu'], 3: [14400, 'repos'] },
@@ -164,9 +164,9 @@ module.exports = [
   },
   {
     id: 'lokma-beignets-turcs-sirop-citron',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 480, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 660, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'farine 250 g, levure-boulangere 1 cc, sucre 300 g, sel 0.5 cc, citron 1 u, huile-tournesol 1000 ml',
+    ing: 'farine 250 g, levure-boulangere 1 cc, sucre 300 g, sel 0.5 cc, citron 1 u, huile-tournesol 4 cs',
     timers: { 0: [3600, 'repos'], 1: [480, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ['Lokma, petits beignets turcs trempés dans un sirop citronné',
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'sekerpare-biscuits-semoule-amande-sirop',
-    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 520, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 870, protein: 9, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'batch'],
     ing: 'sucre 300 g, citron 1 u, beurre 125 g, sucre-glace 60 g, oeuf 1 u, semoule 30 g, farine 220 g, levure 1 cc, amande 20 g',
     timers: { 0: [600, 'feu'], 2: [1200, 'four'], 3: [7200, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pepian-poulet-guatemalteque-graines-grillees',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 620, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1000, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, tomate 600 g, piments-sees 30 g, graines-courge 40 g, sesame 2 cs, chouchou 2 u, haricot-vert 200 g, pomme-de-terre 400 g, oignon 150 g, ail 3 u, cannelle 0.5 cc, tortilla-mais 1 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [1800, 'feu'], 1: [600, 'feu'], 3: [1500, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'kakik-soupe-rouge-maya-poulet-adapte',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 480, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 660, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, tomate 500 g, piments-sees 30 g, poivron 150 g, oignon 150 g, ail 4 u, paprika 1 cs, coriandre 20 g, menthe 10 g, sel 1 cc, poivre 0.5 cc, riz 250 g',
     timers: { 0: [2100, 'feu'], 1: [600, 'feu'], 3: [1200, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'pupusas-salvadoriennes-fromage-haricots',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 520, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 700, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
     ing: 'masa-harina 400 g, mozzarella 250 g, haricots-rouges 250 g, tomate 400 g, oignon 100 g, ail 1 u, huile-tournesol 3 cs, sel 1 cc',
     timers: { 0: [600, 'repos'], 3: [480, 'feu'], 4: [600, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'curtido-salvadorien-chou-carotte-origan',
-    course: 'entree', timeMin: 135, difficulty: 1, kcal: 45, protein: 2, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'entree', timeMin: 135, difficulty: 1, kcal: 90, protein: 3, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['leger', 'economique', 'batch'],
     ing: 'chou 600 g, carotte 150 g, oignon 100 g, piment-frais 1 u, origan 1 cc, vinaigre 150 ml, sel 1 cc',
     timers: { 3: [7200, 'repos'] },
@@ -337,9 +337,9 @@ module.exports = [
   },
   {
     id: 'rellenitos-plantain-haricots-noirs-chocolat',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 430, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 890, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
-    ing: 'plantain 1000 g, haricots-noirs 150 g, chocolat-noir 40 g, sucre 80 g, cannelle 1 cc, huile-tournesol 300 ml, sel 0.25 cc',
+    ing: 'plantain 1000 g, haricots-noirs 150 g, chocolat-noir 40 g, sucre 80 g, cannelle 1 cc, huile-tournesol 9 cs, sel 0.25 cc',
     timers: { 0: [5400, 'feu'], 1: [600, 'feu'], 2: [900, 'feu'], 4: [240, 'feu'] },
     t: {
       fr: ['Rellenitos de plátano, plantain farci aux haricots noirs et au chocolat',

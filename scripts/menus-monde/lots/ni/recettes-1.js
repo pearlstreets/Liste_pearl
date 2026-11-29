@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nacatamal-nicaraguayen-porc-masa-riz-papillote',
-    course: 'plat', timeMin: 260, difficulty: 3, kcal: 690, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 260, difficulty: 3, kcal: 1200, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'porc-echine 600 g, masa-harina 500 g, riz 80 g, pomme-de-terre 300 g, tomate 200 g, oignon 150 g, poivron 150 g, ail 3 u, orange 200 g, citron-vert 2 u, paprika 2 cc, olives 60 g, menthe 10 g, bouillon 1 u, huile-tournesol 6 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'repos'], 1: [900, 'repos'], 4: [10800, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'vaho-nicaraguayen-boeuf-plantain-manioc-etouffee',
-    course: 'plat', timeMin: 220, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 220, difficulty: 2, kcal: 1150, protein: 63, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, plantain 1000 g, manioc 800 g, chou 500 g, tomate 300 g, oignon 200 g, poivron 150 g, ail 4 u, orange 300 g, citron-vert 2 u, vinaigre 60 ml, piment-frais 1 u, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [43200, 'repos'], 3: [10800, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'pio-quinto-gateau-rhum-atol-pruneaux',
-    course: 'dessert', timeMin: 300, difficulty: 2, kcal: 520, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 300, difficulty: 2, kcal: 940, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'oeuf 4 u, sucre 400 g, farine 150 g, beurre 10 g, rhum 100 ml, raisins-secs 60 g, pruneau 80 g, lait 750 ml, maizena 4 cs, vanille 1 cc, cannelle 1 cc',
     timers: { 0: [1500, 'four'], 1: [300, 'feu'], 3: [480, 'feu'], 4: [14400, 'repos'] },
@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'rosquillas-somotenas-anneaux-mais-fromage',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 430, protein: 14, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 770, protein: 18, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'masa-harina 400 g, feta 200 g, beurre 100 g, oeuf 2 u, lait 100 ml, sucre 20 g, levure 1 cc, sel 0.5 cc',
     timers: { 3: [1380, 'four'] },

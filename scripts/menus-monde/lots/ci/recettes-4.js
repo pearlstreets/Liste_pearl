@@ -4,7 +4,7 @@ module.exports = [
     id: 'gnomi-galettes-riz-frites',
     course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 380, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'riz 250 g, farine 100 g, sucre 60 g, levure-boulangere 5 g, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'riz 250 g, farine 100 g, sucre 60 g, levure-boulangere 5 g, sel 0.25 cc, huile-tournesol 3 cs',
     timers: { 0: [1200, 'feu'], 1: [3600, 'repos'], 2: [420, 'feu'] },
     t: {
       fr: ['Gnomi, galettes de riz frites',

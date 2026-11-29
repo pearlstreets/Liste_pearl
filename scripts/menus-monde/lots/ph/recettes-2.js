@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'sisig-porc-croustillant-oignon-rouge-citron-vert',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 780, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 990, protein: 49, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'poitrine-porc 800 g, sel 1 cc, oignon-rouge 200 g, ail 3 u, piment-frais 2 u, huile-tournesol 1 cs, sauce-soja 3 cs, citron-vert 3 u, poivre 0.5 cc, mayonnaise 2 cs, oeuf 4 u, riz 300 g',
     timers: { 0: [2400, 'feu'], 1: [900, 'four'], 2: [300, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'bistek-tagalog-boeuf-soja-citron-vert-oignons',
-    course: 'plat', timeMin: 85, difficulty: 1, kcal: 520, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 1, kcal: 650, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'boeuf-rumsteck 700 g, sauce-soja 6 cs, citron-vert 4 u, ail 4 u, poivre 1 cc, oignon 400 g, huile-tournesol 3 cs, sucre-roux 1 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 1: [180, 'feu'], 2: [360, 'feu'], 3: [180, 'feu'] },

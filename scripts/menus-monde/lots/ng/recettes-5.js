@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'yamarita-igname-frite-enrobee-oeuf',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 770, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'igname 1000 g, oeuf 4 u, farine 100 g, oignon 50 g, piment-frais 1 u, bouillon 1 u, curry 1 cc, huile-tournesol 20 cs, sel 1 cc',
+    ing: 'igname 1000 g, oeuf 4 u, farine 100 g, oignon 50 g, piment-frais 1 u, bouillon 1 u, curry 1 cc, huile-tournesol 9 cs, sel 1 cc',
     timers: { 0: [480, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ['Yamarita, frites d\'igname enrobées d\'œuf',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'peppered-chicken-nigerian-sauce-piments',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 620, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 680, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
     tags: [],
     ing: 'cuisse-poulet 1200 g, oignon 200 g, ail 3 u, gingembre 20 g, poivron 300 g, piment-frais 4 u, tomate 200 g, bouillon 2 u, thym 1 cc, curry 1 cc, huile-tournesol 6 cs, sel 1 cc',
     timers: { 0: [1500, 'feu'], 1: [360, 'feu'], 2: [600, 'feu'], 3: [300, 'feu'] },
@@ -150,9 +150,9 @@ module.exports = [
   },
   {
     id: 'fish-roll-nigerian-chaussons-frits-maquereau',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 620, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 1080, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'farine 500 g, beurre 100 g, sucre 30 g, levure 1 cc, oeuf 2 u, lait 150 ml, maquereau 300 g, oignon 100 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 20 cs, sel 0.5 cc',
+    ing: 'farine 500 g, beurre 100 g, sucre 30 g, levure 1 cc, oeuf 2 u, lait 150 ml, maquereau 300 g, oignon 100 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 8 cs, sel 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [900, 'repos'], 3: [360, 'feu'] },
     t: {
       fr: ['Fish roll nigérian, rouleaux frits farcis au maquereau',
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'miyan-taushe-soupe-courge-arachide-boeuf-tuwo',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 680, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 990, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 600 g, courge 1000 g, cacahuete 150 g, epinard 250 g, tomate 300 g, poivron 200 g, piment-frais 2 u, oignon 200 g, huile-palme 4 cs, bouillon 1 u, riz 300 g, sel 1 cc',
     timers: { 0: [2700, 'feu'], 1: [600, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'] },

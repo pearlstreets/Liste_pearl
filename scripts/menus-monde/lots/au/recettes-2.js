@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lamingtons-genoise-chocolat-coco',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 640, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 1200, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['enfants', 'four'],
     ing: 'oeuf 4 u, sucre 300 g, vanille 1 cc, farine 200 g, levure 2 cc, beurre 120 g, lait 220 ml, cacao 40 g, noix-coco-rapee 200 g',
     timers: { 1: [1500, 'four'], 2: [180, 'feu'], 4: [3600, 'repos'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'pavlova-meringue-chantilly-fruits-passion',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 450, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 610, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'four'],
     ing: 'oeuf 4 u, sucre 220 g, maizena 1 cc, vinaigre 1 cc, vanille 1 cc, creme 300 ml, kiwi 250 g, fraise 250 g, fruit-passion 2 u',
     timers: { 2: [4500, 'four'] },
@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'anzac-biscuits-avoine-coco-miel',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 560, protein: 6, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 750, protein: 8, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['enfants', 'economique', 'four'],
     ing: 'flocons-avoine 100 g, farine 150 g, noix-coco-rapee 80 g, sucre-roux 120 g, beurre 125 g, miel 40 g, bicarbonate 1 cc',
     timers: { 3: [720, 'four'] },

@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'omelette-norvegienne-glace-vanille-meringue-doree',
-    course: 'dessert', timeMin: 75, difficulty: 3, kcal: 545, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 3, kcal: 720, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'oeuf 6 u, sucre 180 g, farine 60 g, glace-vanille 750 ml, sel 0.25 cc',
     timers: { 0: [480, 'four'], 1: [1800, 'repos'], 3: [240, 'four'] },
@@ -317,7 +317,7 @@ module.exports = [
     id: 'pets-de-nonne-beignets-souffles-pate-a-choux',
     course: 'dessert', timeMin: 40, difficulty: 2, kcal: 460, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 125 g, beurre 60 g, oeuf 3 u, sucre 20 g, sel 0.25 cc, huile-tournesol 1000 ml, sucre-glace 3 cs',
+    ing: 'farine 125 g, beurre 60 g, oeuf 3 u, sucre 20 g, sel 0.25 cc, huile-tournesol 3 cs, sucre-glace 3 cs',
     timers: { 0: [60, 'feu'], 2: [360, 'feu'] },
     t: {
       fr: ['Pets-de-nonne, beignets soufflés de pâte à choux au sucre glace',

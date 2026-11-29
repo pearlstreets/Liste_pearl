@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pasteis-de-nata-cannelle',
-    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 330, protein: 6, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 580, protein: 19, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'pate-feuilletee 1 u, lait 400 ml, sucre 150 g, oeuf 6 u, farine 30 g, citron 1 u, cannelle 1 cc',
     timers: { 1: [300, 'feu'], 4: [900, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'arroz-doce-citron-cannelle',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 380, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 520, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'riz 200 g, lait 1000 ml, sucre 150 g, citron 1 u, cannelle 2 cc, oeuf 3 u, sel 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1800, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'bolo-de-bolacha-cafe',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 520, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 950, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['sans-cuisson'],
     ing: 'speculoos 300 g, beurre 200 g, sucre 150 g, oeuf 2 u, cafe 2 cs',
     timers: { 3: [14400, 'repos'] },
@@ -238,9 +238,9 @@ module.exports = [
   },
   {
     id: 'peixinhos-da-horta-haricots-verts',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 280, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 380, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
-    ing: 'haricot-vert 400 g, farine 150 g, oeuf 2 u, eau-gazeuse 200 ml, sel 1 cc, huile-tournesol 12 cs, citron 1 u',
+    ing: 'haricot-vert 400 g, farine 150 g, oeuf 2 u, eau-gazeuse 200 ml, sel 1 cc, huile-tournesol 5 cs, citron 1 u',
     timers: { 0: [240, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Peixinhos da horta, beignets de haricots verts',
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'feijoada-portuguesa-haricots-rouges-chourico',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1250, protein: 65, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'haricots-rouges 800 g, porc-echine 500 g, chorizo 150 g, saucisse-fumee 200 g, chou 300 g, carotte 200 g, oignon 200 g, ail 3 u, tomate-concassee 400 g, laurier 2 u, paprika 1 cc, huile-olive 3 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [3000, 'feu'], 2: [900, 'feu'] },

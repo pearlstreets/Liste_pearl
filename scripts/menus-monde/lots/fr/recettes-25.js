@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'macarons-chocolat-ganache-meringue-francaise',
-    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 420, protein: 8, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 640, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'amande-poudre 125 g, sucre-glace 125 g, oeuf 3 u, sucre 50 g, cacao 10 g, chocolat-noir 100 g, creme 100 ml',
     timers: { 2: [1800, 'repos'], 3: [780, 'four'] },
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'souffle-orange-facon-grand-marnier-sans-alcool',
-    course: 'dessert', timeMin: 45, difficulty: 3, kcal: 280, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 3, kcal: 350, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'lait 250 ml, oeuf 5 u, sucre 100 g, maizena 2 cs, orange 400 g, beurre 15 g, sucre-glace 1 cs',
     timers: { 1: [300, 'feu'], 4: [900, 'four'] },
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'peche-melba-glace-vanille-coulis-framboise',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 380, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 530, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'peche 4 u, sucre 150 g, gousse-vanille 1 u, framboise 250 g, citron 1 u, glace-vanille 500 ml, amande-effilee 20 g',
     timers: { 1: [480, 'feu'] },
@@ -352,7 +352,7 @@ module.exports = [
   },
   {
     id: 'nougat-glace-miel-fruits-secs-coulis',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 470, protein: 7, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 630, protein: 13, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['ete'],
     ing: 'oeuf 3 u, miel 100 g, sucre 80 g, creme 300 ml, amande 50 g, pistache 30 g, noisette 30 g, fruits-confits 50 g, framboise 125 g',
     timers: { 4: [28800, 'repos'] },

@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'schwowebredele-alsaciens-cannelle-amandes',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 620, protein: 13, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 830, protein: 16, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four', 'hiver', 'batch'],
     ing: 'farine 250 g, amande-poudre 125 g, sucre 125 g, cannelle 2 cc, citron 1 u, beurre 125 g, oeuf 2 u',
     timers: { 1: [7200, 'repos'], 3: [600, 'four'] },

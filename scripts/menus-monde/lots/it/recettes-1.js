@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'trofie-pesto-genovese-pommes-de-terre-haricots',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 650, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 830, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'pates 400 g, basilic 80 g, pignons-de-pin 30 g, parmesan 60 g, pecorino 30 g, ail 1 u, huile-olive 8 cs, pomme-de-terre 300 g, haricot-vert 200 g, sel 1 cc',
     timers: { 1: [300, 'feu'], 2: [600, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'spaghetti-alle-vongole-palourdes',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 540, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 570, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'pates 400 g, palourde 1000 g, ail 3 u, persil 20 g, vin-blanc 100 ml, huile-olive 5 cs, piment 0.5 cc, sel 1 cc',
     timers: { 0: [3600, 'repos'], 1: [240, 'feu'], 3: [120, 'feu'] },

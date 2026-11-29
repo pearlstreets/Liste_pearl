@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'rodgrod-med-flode-fruits-rouges',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 270, protein: 3, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 370, protein: 3, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'rapide'],
     ing: 'rhubarbe 250 g, fraise 250 g, framboise 250 g, sucre 110 g, maizena 3 cs, creme 200 ml, sucre-vanille 1 cc',
     timers: { 0: [600, 'feu'] },

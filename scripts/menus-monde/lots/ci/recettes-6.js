@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pain-sardine-ivoirien-tomate-oignon-piment',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 430, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 570, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'sans-cuisson'],
     ing: 'baguette 2 u, sardine 250 g, tomate 200 g, oignon 100 g, piment-frais 1 u, citron-vert 1 u, mayonnaise 2 cs, sel 0.5 cc',
     t: {
@@ -62,7 +62,7 @@ module.exports = [
   },
   {
     id: 'gateau-manioc-coco-ivoirien',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 760, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'manioc 800 g, noix-coco-rapee 100 g, sucre 150 g, lait 200 ml, oeuf 2 u, vanille 1 cc, beurre 30 g',
     timers: { 2: [3000, 'four'], 3: [1800, 'repos'] },

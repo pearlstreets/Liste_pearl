@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'hobak-jeon-rondelles-courgette-oeuf',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 180, protein: 8, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 240, protein: 8, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'ete', 'economique'],
     ing: 'courgette 500 g, farine 60 g, oeuf 3 u, sel 1 cc, huile-tournesol 3 cs, sauce-soja 2 cs, vinaigre 1 cs',
     timers: { 0: [600, 'repos'] },
@@ -152,7 +152,7 @@ module.exports = [
     id: 'dakgangjeong-poulet-croustillant-glace-cacahuetes',
     course: 'plat', timeMin: 45, difficulty: 2, kcal: 720, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'cuisse-poulet 800 g, maizena 80 g, sel 1 cc, poivre 0.5 cc, gingembre 10 g, ail 4 u, sauce-soja 3 cs, sucre 40 g, miel 40 g, gochujang 1 cs, cacahuete 40 g, sesame 1 cs, huile-tournesol 1000 ml',
+    ing: 'cuisse-poulet 800 g, maizena 80 g, sel 1 cc, poivre 0.5 cc, gingembre 10 g, ail 4 u, sauce-soja 3 cs, sucre 40 g, miel 40 g, gochujang 1 cs, cacahuete 40 g, sesame 1 cs, huile-tournesol 7 cs',
     timers: { 1: [300, 'feu'] },
     t: {
       fr: ["Dakgangjeong, bouchées de poulet croustillantes laquées aux cacahuètes",
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'hobak-juk-bouillie-potiron-riz-gluant',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 180, protein: 3, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 130, protein: 3, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'leger', 'economique'],
     ing: 'potiron 800 g, farine-riz-gluant 60 g, sucre 40 g, sel 1 cc',
     timers: { 0: [1200, 'feu'], 2: [300, 'feu'] },

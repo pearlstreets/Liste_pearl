@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'roz-meammar-riz-four-lait-poulet',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 880, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 960, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'riz 400 g, lait 600 ml, creme 100 ml, beurre 60 g, cuisse-poulet 1000 g, oignon 100 g, laurier 2 u, cardamome 0.5 cc, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [3600, 'four'], 3: [1200, 'four'] },
@@ -326,7 +326,7 @@ module.exports = [
   },
   {
     id: 'salata-baladi-tomates-concombre-cumin-citron',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 110, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 180, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'sans-cuisson', 'rapide', 'leger'],
     ing: 'tomate 500 g, concombre 2 u, oignon-rouge 100 g, poivron 150 g, persil 20 g, piment-frais 1 u, citron 1 u, huile-olive 3 cs, cumin 0.5 cc, sel 1 cc',
     t: {

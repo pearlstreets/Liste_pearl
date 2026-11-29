@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'koshari-riz-lentilles-pates-sauce-tomate',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 920, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'batch'],
     ing: 'riz 200 g, lentilles 150 g, pates 200 g, pois-chiches 250 g, oignon 500 g, ail 4 u, tomate-concassee 400 g, concentre-tomate 30 g, vinaigre 3 cs, cumin 2 cc, piment 0.5 cc, huile-tournesol 8 cs, sel 2 cc',
     timers: { 0: [1200, 'feu'], 1: [1200, 'feu'], 2: [900, 'feu'], 3: [900, 'feu'] },

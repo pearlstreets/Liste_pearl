@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'vindaloo-porc-goa-vinaigre',
-    course: 'plat', timeMin: 140, difficulty: 2, kcal: 610, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 140, difficulty: 2, kcal: 840, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'porc-echine 800 g, oignon 300 g, ail 6 u, gingembre 30 g, vinaigre 6 cs, paprika 2 cs, piment 1 cc, cumin 2 cc, cannelle 0.5 cc, poivre 1 cc, curcuma 1 cc, sucre-roux 1 cc, huile-tournesol 3 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [3600, 'repos'], 2: [900, 'feu'], 3: [4200, 'feu'] },

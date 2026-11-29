@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'caldo-de-gallina-peruvien-pates-pommes-de-terre-oeuf',
-    course: 'petit-dejeuner', timeMin: 85, difficulty: 1, kcal: 560, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'petit-dejeuner', timeMin: 85, difficulty: 1, kcal: 600, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'cuisse-poulet 800 g, gingembre 20 g, sel 1.5 cc, pomme-de-terre 500 g, pates 150 g, oeuf 4 u, oignon-nouveau 50 g, citron-vert 2 u, piment-frais 1 u',
     timers: { 0: [2700, 'feu'], 1: [900, 'feu'], 2: [540, 'feu'] },

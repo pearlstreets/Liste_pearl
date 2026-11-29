@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'duo-jiao-yu-bar-vapeur-piment-hache-hunan',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 320, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 520, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['leger'],
     ing: 'piment-frais 6 u, ail 4 u, gingembre 15 g, vinaigre 2 cs, sel 1 cc, sucre 5 g, filet-bar 600 g, vin-shaoxing 1 cs, sauce-soja 2 cs, huile-tournesol 3 cs, oignon-nouveau 30 g, riz 300 g',
     timers: { 0: [900, 'repos'], 2: [480, 'feu'] },
@@ -150,9 +150,9 @@ module.exports = [
   },
   {
     id: 'li-zhi-rou-porc-litchi-aigre-doux-fujian',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 520, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 800, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'porc-filet 500 g, sauce-soja 2 cs, vin-shaoxing 1 cs, maizena 6 cs, huile-tournesol 500 ml, ail 2 u, ketchup 4 cs, vinaigre 3 cs, sucre 40 g, sel 0.5 cc, oignon-nouveau 20 g, riz 300 g',
+    ing: 'porc-filet 500 g, sauce-soja 2 cs, vin-shaoxing 1 cs, maizena 6 cs, huile-tournesol 7 cs, ail 2 u, ketchup 4 cs, vinaigre 3 cs, sucre 40 g, sel 0.5 cc, oignon-nouveau 20 g, riz 300 g',
     timers: { 0: [900, 'repos'], 1: [240, 'feu'] },
     t: {
       fr: ['Li zhi rou, porc litchi aigre-doux du Fujian',
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'xiang-mao-kao-yu-dorade-grillee-citronnelle-yunnan',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 330, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 510, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'four', 'leger'],
     ing: 'citronnelle 4 u, coriandre 30 g, ail 4 u, gingembre 15 g, piment-frais 2 u, oignon-nouveau 30 g, sel 1 cc, huile-tournesol 2 cs, dorade 4 u, citron-vert 2 u, riz 300 g',
     timers: { 2: [1200, 'four'] },

@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'stuffat-maltais-poulet-vin-rouge-tomate',
-    course: 'plat', timeMin: 100, difficulty: 1, kcal: 780, protein: 47, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 1, kcal: 810, protein: 47, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1200 g, ail 6 u, vin-rouge 300 ml, laurier 2 u, huile-olive 3 cs, oignon 200 g, carotte 200 g, concentre-tomate 30 g, tomate-concassee 400 g, pomme-de-terre 600 g, sel 1 cc, poivre 0.5 cc, petits-pois 200 g',
     timers: { 0: [1800, 'repos'], 3: [2400, 'feu'], 4: [600, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sopes-haricots-poulet-feta',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 800, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'masa-harina 300 g, sel 1 cc, huile-tournesol 3 cs, haricots-rouges 500 g, poulet-filet 400 g, oignon 100 g, ail 2 u, cumin 1 cc, salade 1 u, feta 100 g, creme-fraiche 100 ml, tomate 200 g, piment-frais 1 u',
     timers: { 0: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tamales-poulet-sauce-piments',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 590, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 790, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'masa-harina 400 g, huile-tournesol 120 ml, levure 1 cc, sel 1.5 cc, bouillon 1 u, poulet-filet 400 g, piments-sees 20 g, tomate 200 g, ail 2 u, oignon 100 g, cumin 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [600, 'feu'], 4: [3600, 'feu'] },
@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'flautas-poulet-croustillantes-avocat',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 620, protein: 36, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1240, protein: 36, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'tortilla-mais 12 u, poulet-filet 500 g, oignon 100 g, ail 2 u, tomate 200 g, cumin 0.5 cc, sel 1 cc, huile-tournesol 200 ml, salade 1 u, feta 80 g, creme-fraiche 100 ml, avocat 2 u, citron-vert 1 u',
+    ing: 'tortilla-mais 12 u, poulet-filet 500 g, oignon 100 g, ail 2 u, tomate 200 g, cumin 0.5 cc, sel 1 cc, huile-tournesol 13 cs, salade 1 u, feta 80 g, creme-fraiche 100 ml, avocat 2 u, citron-vert 1 u',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Flautas de poulet croustillantes et avocat écrasé',
@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'chiles-rellenos-poivrons-mozzarella',
-    course: 'plat', timeMin: 70, difficulty: 3, kcal: 590, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 3, kcal: 1030, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
-    ing: 'poivron 800 g, mozzarella 250 g, oeuf 4 u, farine 50 g, huile-tournesol 200 ml, tomate 600 g, oignon 100 g, ail 2 u, origan 0.5 cc, sel 1 cc, riz 250 g',
+    ing: 'poivron 800 g, mozzarella 250 g, oeuf 4 u, farine 50 g, huile-tournesol 13 cs, tomate 600 g, oignon 100 g, ail 2 u, origan 0.5 cc, sel 1 cc, riz 250 g',
     timers: { 0: [600, 'repos'], 1: [900, 'feu'] },
     t: {
       fr: ['Chiles rellenos, poivrons farcis au fromage en beignet',
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'molletes-haricots-fromage-pico',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 520, protein: 21, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 750, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'four', 'enfants', 'economique'],
     ing: 'baguette 2 u, beurre 30 g, haricots-rouges 500 g, oignon 50 g, cumin 0.5 cc, fromage-rape 150 g, tomate 200 g, piment-frais 1 u, coriandre 20 g, citron-vert 1 u, sel 0.5 cc, huile-tournesol 1 cs',
     timers: { 0: [300, 'feu'], 2: [480, 'four'] },

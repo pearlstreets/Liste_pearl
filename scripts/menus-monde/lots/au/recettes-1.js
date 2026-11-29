@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'sausage-rolls-australiens-feuilletes',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 640, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 970, protein: 29, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'four'],
     ing: 'pate-feuilletee 2 u, saucisse 500 g, oignon 100 g, carotte 100 g, chapelure 40 g, oeuf 2 u, herbes 1 cc, sel 0.5 cc, poivre 0.5 cc, sesame 1 cc, ketchup 4 cs',
     timers: { 3: [1500, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'strammer-max-pain-jambon-oeuf-au-plat',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 420, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 240, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'pain-campagne 1 u, beurre 30 g, jambon-cru 120 g, oeuf 4 u, cornichon 60 g, ciboulette 10 g, sel 0.5 cc, poivre 0.25 cc',
     timers: { 1: [240, 'feu'] },

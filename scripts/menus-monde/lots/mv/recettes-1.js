@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mas-huni-thon-coco-roshi-maldives',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 480, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 690, protein: 29, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'ete'],
     ing: 'thon-conserve 280 g, noix-coco-rapee 150 g, oignon-rouge 80 g, piment-frais 2 u, citron-vert 2 u, sel 1 cc, farine 300 g, huile-tournesol 2 cs',
     timers: { 0: [900, 'repos'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'mas-riha-curry-thon-coco-maldivien',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 590, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 790, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'steak-thon 600 g, oignon 200 g, ail 3 u, gingembre 20 g, piment-frais 1 u, curry 2 cs, curcuma 1 cc, cannelle 0.5 cc, lait-coco 400 ml, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 2: [1080, 'feu'] },
@@ -224,9 +224,9 @@ module.exports = [
   },
   {
     id: 'gulha-boulettes-frites-thon-coco-maldives',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 390, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 510, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'farine 250 g, huile-tournesol 500 ml, thon-conserve 140 g, noix-coco-rapee 60 g, oignon 60 g, piment-frais 1 u, citron-vert 1 u, sel 1 cc',
+    ing: 'farine 250 g, huile-tournesol 4 cs, thon-conserve 140 g, noix-coco-rapee 60 g, oignon 60 g, piment-frais 1 u, citron-vert 1 u, sel 1 cc',
     timers: { 0: [900, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ['Gulha, boulettes frites farcies au thon et à la noix de coco',

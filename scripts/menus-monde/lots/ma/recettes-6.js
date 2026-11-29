@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'adass-lentilles-marocaines-tomate-cumin',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 420, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 560, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'hiver', 'batch'],
     ing: 'lentilles 400 g, tomate 400 g, oignon 150 g, ail 4 u, persil 20 g, coriandre 20 g, cumin 2 cc, paprika 2 cc, curcuma 0.5 cc, huile-olive 5 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2400, 'feu'] },
@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: 'crevettes-pil-pil-ail-piment-paprika',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 320, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 440, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'crevette 600 g, ail 6 u, piment 1 cc, paprika 2 cc, cumin 0.5 cc, huile-olive 8 cs, coriandre 15 g, citron 1 u, sel 0.5 cc',
     timers: { 1: [120, 'feu'], 2: [240, 'feu'] },
@@ -211,7 +211,7 @@ module.exports = [
   },
   {
     id: 'bakoula-epinards-herbes-olives-agrume-confit',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 180, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 300, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'leger'],
     ing: 'epinard 1000 g, persil 40 g, coriandre 40 g, ail 4 u, citron-confit 40 g, olives 100 g, cumin 1 cc, paprika 1 cc, piment 0.25 cc, huile-olive 5 cs, sel 1 cc',
     timers: { 0: [600, 'feu'], 2: [600, 'feu'] },
@@ -285,7 +285,7 @@ module.exports = [
   },
   {
     id: 'salade-betteraves-cumin-fleur-oranger-marocaine',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 150, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 230, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'leger', 'sans-cuisson'],
     ing: 'betterave 1000 g, persil 20 g, cumin 1 cc, citron 1 u, sucre 10 g, huile-olive 3 cs, sel 0.5 cc, eau-fleur-oranger 1 cc',
     timers: { 2: [600, 'repos'] },

@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'rochers-noix-de-coco',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 380, protein: 5, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 540, protein: 9, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'enfants', 'rapide'],
     ing: 'noix-coco-rapee 200 g, sucre 120 g, sucre-vanille 1 cs, oeuf 3 u',
     timers: { 3: [900, 'four'] },
@@ -302,7 +302,7 @@ module.exports = [
   },
   {
     id: 'sables-lunettes-confiture',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 540, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 740, protein: 8, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 250 g, beurre 150 g, sucre-glace 110 g, sucre-vanille 1 cs, oeuf 1 u, confiture 150 g',
     timers: { 0: [3600, 'repos'], 2: [600, 'four'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'inguday-tibs-champignons-sautes-romarin-piment',
-    course: 'plat', timeMin: 25, difficulty: 1, kcal: 160, protein: 6, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 25, difficulty: 1, kcal: 230, protein: 6, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger'],
     ing: 'champignon 750 g, oignon-rouge 200 g, poivron 150 g, ail 3 u, piment-frais 2 u, romarin 5 g, berbere 1 cs, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [480, 'feu'], 1: [300, 'feu'], 2: [180, 'feu'] },

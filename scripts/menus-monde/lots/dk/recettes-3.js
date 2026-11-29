@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'aeblekage-danoise-compote-pommes-chapelure-doree',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 430, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 640, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'enfants'],
     ing: 'pomme 1000 g, sucre 80 g, vanille 1 cc, chapelure 100 g, beurre 50 g, creme 250 ml, confiture 80 g',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'] },

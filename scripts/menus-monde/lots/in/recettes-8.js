@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'xacuti-poulet-goa-coco-grillee-badiane',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 680, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 820, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, noix-coco-rapee 80 g, oignon 250 g, ail 4 u, gingembre 20 g, poivre 1 cc, cannelle 0.5 cc, cumin 1 cc, badiane 0.5 cc, muscade 0.25 cc, piment 1.5 cc, curcuma 0.5 cc, tamarin 1 cs, huile-tournesol 3 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 0: [420, 'feu'], 2: [660, 'feu'], 3: [1800, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'balchao-crevettes-goa-vinaigre-piment',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 450, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 570, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'crevette 600 g, oignon 250 g, tomate 200 g, ail 5 u, gingembre 20 g, vinaigre 4 cs, piment 2 cc, paprika 2 cc, cumin 1 cc, cannelle 0.5 cc, sucre 10 g, huile-tournesol 3 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [120, 'feu'], 2: [1200, 'feu'], 3: [180, 'feu'] },
