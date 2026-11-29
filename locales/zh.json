@@ -1173,7 +1173,8 @@
     "nav": {
       "week": "我的一周",
       "shop": "购物清单",
-      "discover": "食谱"
+      "discover": "食谱",
+      "muscu": "健身"
     },
     "common": {
       "back": "返回",
@@ -2017,6 +2018,603 @@
       "fillCart": "填满{{name}}购物车",
       "done": "完成",
       "error": "出现错误,请重试。"
+    },
+    "muscu": {
+      "title": "健身与营养",
+      "subtitle": "您的理想体重、每日所需，以及为达成目标应在什么时间吃什么、吃多少。",
+      "formTitle": "您的运动档案",
+      "formHint": "这些信息只保存在您的手机上。越准确，计划就越合适。",
+      "bodyFat": "体脂率（%，选填）",
+      "bodyFatPlaceholder": "例如 18",
+      "bodyFatHint": "如果您知道（体脂秤、皮脂夹、体检结果）。否则我们会为您估算。",
+      "goal": "您的目标",
+      "goal_masse": "增肌",
+      "goal_seche": "减脂",
+      "goal_recompo": "体型重组",
+      "goal_maintien": "维持",
+      "goalHint_masse": "在轻微热量盈余下增加肌肉，同时不增加过多脂肪。",
+      "goalHint_seche": "通过可控的热量缺口和大量蛋白质，在保留肌肉的同时减少脂肪。",
+      "goalHint_recompo": "同时减少少量脂肪并增加肌肉，体重几乎保持稳定。",
+      "goalHint_maintien": "保持体重，并支持您的训练。",
+      "pace": "节奏",
+      "pace_doux": "温和",
+      "pace_standard": "标准",
+      "pace_rapide": "快速",
+      "training": "您的训练",
+      "trainDays": "每周训练次数",
+      "trainMin": "每次训练时长",
+      "minutes": "{{n}} 分钟",
+      "trainHour": "训练时间",
+      "wakeHour": "起床时间",
+      "job": "您的日常",
+      "job_assis": "以久坐为主",
+      "job_debout": "经常站立",
+      "job_physique": "体力工作",
+      "meals": "每日餐数",
+      "seePlan": "查看我的计划",
+      "missing": "请填写您的性别、年龄、身高和体重。",
+      "edit": "修改",
+      "summary": "{{sex}}，{{age}} 岁，{{h}} cm，{{w}} kg，每周 {{n}} 次训练",
+      "body": "您的身体",
+      "bmi": "BMI",
+      "bmi_maigreur": "偏瘦",
+      "bmi_normal": "正常体型",
+      "bmi_surpoids": "超重",
+      "bmi_obesite": "肥胖",
+      "ideal": "理想体重",
+      "healthy": "健康范围 {{min}} 至 {{max}} kg",
+      "fat": "体脂",
+      "estimated": "估算",
+      "lean": "去脂体重",
+      "kg": "{{n}} kg",
+      "idealNote": "理想体重是洛伦茨公式与德文公式的平均值。肌肉量大时，体重偏高仍然是健康的，请更多关注体脂。",
+      "target": "您的目标",
+      "targetWeight": "目标体重",
+      "duration": "预计时长",
+      "weeks_other": "{{count}} 周",
+      "reach": "大约在 {{date}}",
+      "noChange": "体重变化不大，身体在改变",
+      "perWeek": "每周",
+      "maintenance": "维持热量",
+      "kcal": "{{n}} kcal",
+      "bmr": "基础代谢 {{n}} kcal",
+      "targetNote_masse": "建议缓慢增重，否则增加的主要是脂肪。",
+      "targetNote_seche": "目标体重的计算，是为了在保持去脂体重的同时，达到较低且可持续的体脂率。",
+      "targetNote_recompo": "您的体重保持接近，体脂下降，肌肉增加。请记录您的腰围。",
+      "targetNote_maintien": "按维持热量进食，如果体重变化超过 1 kg 就进行调整。",
+      "daily": "您的每日所需",
+      "dailyHint": "训练日多吃碳水，休息日少吃，一周总量相同。",
+      "trainDay": "训练日",
+      "restDay": "休息日",
+      "protein": "蛋白质",
+      "carbs": "碳水化合物",
+      "lipids": "脂肪",
+      "g": "{{n}} g",
+      "extras": "膳食纤维 {{fiber}} g，水 {{water}} 升，蛋白质每公斤体重 {{pkg}} g。",
+      "dayPlan": "您的典型一天",
+      "dayPlanHint": "时间、食物和克数，帮助您满足每日所需。",
+      "meal_petitdej": "早餐",
+      "meal_collation": "加餐",
+      "meal_dejeuner": "午餐",
+      "meal_diner": "晚餐",
+      "meal_coucher": "睡前",
+      "meal_pre": "训练前",
+      "meal_post": "训练后",
+      "badge_pre": "训练前",
+      "badge_post": "训练后",
+      "mealMacros": "{{kcal}} kcal，蛋白质 {{p}} g，碳水 {{c}} g，脂肪 {{f}} g",
+      "grams": "{{name}} {{g}} g",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "（生重）",
+      "swaps": "或者 {{list}}",
+      "dayTotal": "全天合计 {{kcal}} kcal，蛋白质 {{p}} g，碳水 {{c}} g，脂肪 {{f}} g",
+      "recipes": "合适的食谱",
+      "recipesHint": "应用中的高蛋白食谱，份量与您的这一餐相匹配。",
+      "recipesFor": "{{meal}}，约 {{kcal}} kcal，蛋白质 {{p}} g",
+      "recipeMeta_other": "{{n}} 份，{{kcal}} kcal，蛋白质 {{p}} g",
+      "tracking": "体重记录",
+      "trackingHint": "请在早晨空腹时称重，每周 2 到 3 次。",
+      "weightToday": "今日体重（kg）",
+      "add": "添加",
+      "remove": "删除这次称重",
+      "trend": "{{days}} 天 {{change}} kg，即每周 {{perWeek}} kg",
+      "trendEmpty": "称重满一周后，我们会将您的进展与目标对比，并告诉您是否需要调整。",
+      "advice_ok": "您的节奏很好，请继续保持。",
+      "advice_plus": "进展比预期慢：每天增加约 {{n}} kcal，主要来自碳水。",
+      "advice_moins": "进展比预期快：每天减少约 {{n}} kcal，主要减少碳水或脂肪。",
+      "tips": "好习惯",
+      "tip_protein": "每餐摄入 20 至 40 g 蛋白质，分散在一天中。",
+      "tip_timing": "训练前 1 小时 30 分钟吃一顿含碳水和蛋白质的餐，训练后一小时内再吃一顿。",
+      "tip_sleep": "睡 7 到 9 个小时：肌肉在恢复期间生长。",
+      "tip_water": "规律饮水，训练日多喝一些。",
+      "tip_adjust": "每 15 天根据体重和镜中的体型调整，不要每天调整。",
+      "disclaimer": "仅为参考估算，不是医疗建议。如有健康问题、怀孕或正在接受治疗，请咨询专业人士。",
+      "ex": {
+        "developpe-couche": {
+          "name": "杠铃卧推",
+          "tip": "肩胛骨收紧，将杠铃下放至胸部下方。不要在胸口反弹，臀部不要离开卧推凳。"
+        },
+        "developpe-incline-barre": {
+          "name": "上斜杠铃卧推",
+          "tip": "卧推凳约30度，杠铃落至上胸。避免过度挺腰，也不要把凳子调得太陡。"
+        },
+        "developpe-couche-halteres": {
+          "name": "哑铃卧推",
+          "tip": "将哑铃下放至胸部高度，肘部约45度。不要让肘部外展到90度。"
+        },
+        "developpe-incline-halteres": {
+          "name": "上斜哑铃卧推",
+          "tip": "向上推起时在顶端略微并拢哑铃。不要下放过深，以免肩部受压。"
+        },
+        "developpe-machine": {
+          "name": "器械推胸",
+          "tip": "调整座椅使握把与胸部同高。顶端不要猛然锁死肘关节。"
+        },
+        "dips": {
+          "name": "双杠臂屈伸",
+          "tip": "上身前倾，下降至肘部成90度。不要下降过深，以免肩部负担过大。"
+        },
+        "pompes": {
+          "name": "俯卧撑",
+          "tip": "从头到脚跟保持身体绷紧。不要塌腰，也不要让骨盆下沉。"
+        },
+        "ecarte-halteres": {
+          "name": "哑铃飞鸟",
+          "tip": "肘部微屈，沿弧线打开至感到拉伸。不要下放过深，也不要变成推举。"
+        },
+        "ecarte-poulie": {
+          "name": "龙门架夹胸",
+          "tip": "沿弧线合拢双手，收缩胸肌。肘部保持固定，不要借力。"
+        },
+        "pec-deck": {
+          "name": "蝴蝶机夹胸",
+          "tip": "肘部与肩同高，合拢手臂并收缩胸肌。不要让肩膀前探。"
+        },
+        "tractions": {
+          "name": "引体向上",
+          "tip": "收紧肩胛骨，将胸部拉向横杠。避免摆动和借力。"
+        },
+        "tirage-vertical": {
+          "name": "高位下拉",
+          "tip": "以肘部带动，将横杆拉至上胸。不要过度后仰。"
+        },
+        "rowing-barre": {
+          "name": "杠铃划船",
+          "tip": "背部平直，上身前倾，将杠铃拉向肚脐。不要弓背，也不要借力。"
+        },
+        "rowing-haltere": {
+          "name": "单臂哑铃划船",
+          "tip": "背部平直，将肘部拉向髋部。不要为了加大重量而扭转躯干。"
+        },
+        "tirage-horizontal": {
+          "name": "坐姿绳索划船",
+          "tip": "挺胸，拉向下腹并夹紧肩胛骨。不要前后晃动身体。"
+        },
+        "rowing-inverse": {
+          "name": "反向划船",
+          "tip": "身体保持一条直线，将胸部拉向横杠。不要让髋部下垂。"
+        },
+        "souleve-de-terre": {
+          "name": "硬拉",
+          "tip": "背部保持中立，杠铃贴近双腿，用力蹬地。切勿弓腰，也不要用手臂硬拉。"
+        },
+        "pullover-poulie": {
+          "name": "绳索直臂下压",
+          "tip": "手臂几乎伸直，收缩背阔肌，将横杆拉向大腿。不要弯曲肘部。"
+        },
+        "pullover-haltere": {
+          "name": "哑铃仰卧上拉",
+          "tip": "手臂几乎伸直，将哑铃放到头后直至拉伸。不要塌腰挺腹。"
+        },
+        "developpe-militaire": {
+          "name": "站姿杠铃推举",
+          "tip": "收紧腹部和臀部，将杠铃推过头顶。不要过度挺腰。"
+        },
+        "developpe-halteres-assis": {
+          "name": "坐姿哑铃推肩",
+          "tip": "背部靠稳，将哑铃推过头顶。不要让肘部过度后移。"
+        },
+        "pompes-pike": {
+          "name": "派克俯卧撑",
+          "tip": "髋部抬高呈倒V形，头部下降至双手之间。不要把重量压在颈部。"
+        },
+        "elevations-laterales": {
+          "name": "哑铃侧平举",
+          "tip": "肘部微屈，手臂抬至与肩同高。不要摆动身体，也不要耸肩。"
+        },
+        "elevations-laterales-poulie": {
+          "name": "绳索侧平举",
+          "tip": "肘部放松，手臂抬至水平。避免倾斜躯干和用手去拉。"
+        },
+        "oiseau": {
+          "name": "哑铃俯身飞鸟",
+          "tip": "背部平直俯身，向两侧打开手臂。不要借助背部发力，重量不要过大。"
+        },
+        "face-pull": {
+          "name": "面拉",
+          "tip": "肘部抬高，将绳索拉向面部并分开双手。不要后仰。"
+        },
+        "curl-barre": {
+          "name": "杠铃弯举",
+          "tip": "肘部贴紧身体，不借力举起杠铃。不要摆动上身。"
+        },
+        "curl-halteres": {
+          "name": "哑铃弯举",
+          "tip": "肘部固定在身体两侧，上举时手掌转向上方。避免借力和肘部前移。"
+        },
+        "curl-marteau": {
+          "name": "锤式弯举",
+          "tip": "掌心相对，肘部固定。不要摆动身体，下放时要控制。"
+        },
+        "curl-incline": {
+          "name": "上斜哑铃弯举",
+          "tip": "在上斜凳上让手臂位于身体后方，以拉伸肱二头肌。不要让肘部前移。"
+        },
+        "curl-poulie": {
+          "name": "绳索弯举",
+          "tip": "肘部贴紧身体，顶端收缩。不要靠后仰来代偿。"
+        },
+        "chin-up": {
+          "name": "反握引体向上",
+          "tip": "掌心朝向自己，将下巴拉过横杠。避免摆动和突然下落。"
+        },
+        "developpe-serre": {
+          "name": "窄距卧推",
+          "tip": "双手与肩同宽，肘部靠近身体。握距不要过窄，以免手腕受压。"
+        },
+        "barre-front": {
+          "name": "仰卧杠铃臂屈伸",
+          "tip": "肘部指向天花板并固定，将杠铃放向额头。不要让肘部外展。"
+        },
+        "extension-poulie": {
+          "name": "绳索下压",
+          "tip": "肘部贴紧身体，手臂完全伸直。不要移动肩膀，也不要压在握把上。"
+        },
+        "extension-nuque-haltere": {
+          "name": "哑铃颈后臂屈伸",
+          "tip": "肘部靠近头部，将哑铃放到颈后。不要让肘部外展。"
+        },
+        "pompes-diamant": {
+          "name": "钻石俯卧撑",
+          "tip": "双手并拢置于胸下，肘部靠近身体。不要塌腰。"
+        },
+        "dips-banc": {
+          "name": "凳上臂屈伸",
+          "tip": "肘部向后，下降至肘部成90度。不要下降过深，以免肩部受压。"
+        },
+        "squat": {
+          "name": "深蹲",
+          "tip": "双脚与肩同宽，髋部向后坐。不要让膝盖内扣，保持背部中立。"
+        },
+        "presse": {
+          "name": "腿举",
+          "tip": "双脚与肩同宽，下放至膝盖成90度。不要让臀部离开靠背，也不要锁死膝盖。"
+        },
+        "goblet-squat": {
+          "name": "高脚杯深蹲",
+          "tip": "哑铃抱在胸前，保持上身挺直下蹲。不要让脚跟离地。"
+        },
+        "fentes-halteres": {
+          "name": "哑铃箭步蹲",
+          "tip": "大步向前，后膝靠近地面，上身挺直。不要让前膝内扣。"
+        },
+        "squat-bulgare": {
+          "name": "保加利亚分腿蹲",
+          "tip": "后脚放在凳上，垂直下蹲。不要让前膝向内塌陷。"
+        },
+        "leg-extension": {
+          "name": "腿屈伸",
+          "tip": "平稳伸直双腿，顶端收缩。不要猛然锁死膝盖。"
+        },
+        "squat-poids-corps": {
+          "name": "徒手深蹲",
+          "tip": "挺胸，膝盖与脚尖方向一致。不要让脚跟离地。"
+        },
+        "fentes-poids-corps": {
+          "name": "徒手箭步蹲",
+          "tip": "上身挺直，后膝下降靠近地面。避免膝盖内扣和步幅过小。"
+        },
+        "souleve-roumain": {
+          "name": "罗马尼亚硬拉",
+          "tip": "双腿几乎伸直，髋部向后，杠铃贴近双腿。切勿弓背。"
+        },
+        "souleve-roumain-halteres": {
+          "name": "哑铃罗马尼亚硬拉",
+          "tip": "髋部向后，哑铃沿腿下放至腘绳肌拉伸。不要弓背。"
+        },
+        "leg-curl": {
+          "name": "腿弯举",
+          "tip": "弯曲双腿，髋部不要抬起。不要借力。"
+        },
+        "pont-une-jambe": {
+          "name": "单腿臀桥",
+          "tip": "用脚跟发力，使骨盆与大腿成一线。不要过度挺腰。"
+        },
+        "hip-thrust": {
+          "name": "臀推",
+          "tip": "上背靠在凳上，脚跟发力，顶端夹紧臀部。不要过度挺腰。"
+        },
+        "hip-thrust-haltere": {
+          "name": "哑铃臀推",
+          "tip": "哑铃放在髋部，脚跟发力。顶端不要过度挺腰。"
+        },
+        "pont-fessier": {
+          "name": "臀桥",
+          "tip": "脚跟发力，顶端夹紧臀部。不要过度挺腰。"
+        },
+        "abduction-machine": {
+          "name": "器械髋外展",
+          "tip": "不借力打开双腿，躯干保持稳定。不要靠倾斜上身来代偿。"
+        },
+        "kickback-poulie": {
+          "name": "绳索后踢腿",
+          "tip": "向后蹬腿并收紧臀部。不要过度挺腰。"
+        },
+        "mollets-debout": {
+          "name": "站姿提踵",
+          "tip": "踮起脚尖，顶端停顿。不要弹跳。"
+        },
+        "mollets-assis": {
+          "name": "坐姿提踵",
+          "tip": "脚跟尽量抬高，下放至充分拉伸。避免弹跳。"
+        },
+        "mollets-halteres": {
+          "name": "哑铃提踵",
+          "tip": "踮起脚尖，顶端停顿。不要弹跳。"
+        },
+        "mollets-poids-corps": {
+          "name": "徒手提踵",
+          "tip": "站在台阶上，底部充分拉伸，向上踮高。不要弹跳。"
+        },
+        "gainage": {
+          "name": "平板支撑",
+          "tip": "身体保持一条直线，收紧腹部和臀部。不要让髋部下沉或翘起。"
+        },
+        "crunch": {
+          "name": "卷腹",
+          "tip": "收缩腹肌卷起上身，颈部放松。不要用手拉扯脖子。"
+        },
+        "releve-jambes": {
+          "name": "举腿",
+          "tip": "通过骨盆后倾抬起双腿，不要借力。不要过度挺腰。"
+        },
+        "roue-abdos": {
+          "name": "健腹轮",
+          "tip": "收紧核心，缓慢前滚，不要塌腰。不要滚出超过自己能收回的距离。"
+        },
+        "crunch-poulie": {
+          "name": "绳索卷腹",
+          "tip": "跪姿，收缩腹肌向下卷起上身。不要用手臂拉。"
+        }
+      },
+      "muscle_pectoraux": "胸部",
+      "muscle_dos": "背部",
+      "muscle_epaules": "肩部",
+      "muscle_biceps": "肱二头肌",
+      "muscle_triceps": "肱三头肌",
+      "muscle_quadriceps": "股四头肌",
+      "muscle_ischios": "腘绳肌",
+      "muscle_fessiers": "臀部",
+      "muscle_mollets": "小腿",
+      "muscle_abdos": "腹肌",
+      "equip_barre": "杠铃",
+      "equip_halteres": "哑铃",
+      "equip_machine": "器械",
+      "equip_poulie": "绳索",
+      "equip_poids-corps": "自重",
+      "kind_poly": "复合动作",
+      "kind_iso": "孤立动作",
+      "hub_title": "健身",
+      "hub_tab_seance": "训练",
+      "hub_tab_programme": "计划",
+      "hub_tab_progres": "进步",
+      "hub_tab_nutrition": "饮食",
+      "hub_perWeek_other": "每周 {{count}} 次训练",
+      "hub_welcome": "您的健身教练",
+      "hub_welcomeText": "回答几个问题，我们将为您准备训练计划和饮食方案。",
+      "hub_f1": "根据您的器械和水平量身定制的计划",
+      "hub_f2": "带休息计时器和推荐重量的引导式训练",
+      "hub_f3": "逐周查看您的纪录和进步",
+      "hub_f4": "吃什么、什么时候吃、吃多少",
+      "hub_build": "创建我的计划",
+      "hub_save": "保存",
+      "hub_updateTitle": "要调整您的计划吗？",
+      "hub_updateText": "您每周的训练次数、训练地点或水平已发生变化。我们可以据此重新制定计划。",
+      "hub_keep": "保留当前计划",
+      "hub_update": "调整",
+      "place": "您在哪里训练？",
+      "place_salle": "健身房",
+      "place_maison": "在家（有哑铃）",
+      "place_poids-corps": "无器械",
+      "level": "您的水平",
+      "level_debutant": "初级",
+      "level_intermediaire": "中级",
+      "level_avance": "高级",
+      "levelHint_debutant": "规律训练不到一年。训练时间较短，以基础动作为主。",
+      "levelHint_intermediaire": "训练一到三年。训练量更大，动作更丰富。",
+      "levelHint_avance": "训练超过三年。完整训练，大训练量。",
+      "split_full": "全身",
+      "split_haut": "上肢",
+      "split_bas": "下肢",
+      "split_push": "推",
+      "split_pull": "拉",
+      "split_jambes": "腿",
+      "freeSession": "自由训练",
+      "td_inProgress": "训练进行中",
+      "td_setsDone": "已完成 {{done}} / {{all}} 组",
+      "td_resume": "继续训练",
+      "td_next": "下次训练",
+      "td_chosen": "已选训练",
+      "td_minutes": "约 {{n}} 分钟",
+      "td_exercises_other": "{{count}} 个动作",
+      "td_more_other": "还有 {{count}} 个动作",
+      "td_start": "开始训练",
+      "td_noProgram": "还没有计划",
+      "td_noProgramHint": "我们会根据您的资料马上为您创建。",
+      "td_create": "创建我的计划",
+      "td_other": "做另一次训练",
+      "td_free": "自由训练",
+      "td_week": "本周",
+      "td_sessionsWeek": "本周训练次数",
+      "td_streak_other": "周连续训练",
+      "td_month": "30 天内训练次数",
+      "td_total": "总训练次数",
+      "td_last": "上次训练",
+      "td_min": "分钟",
+      "td_sets": "组",
+      "td_volume": "kg 举起重量",
+      "td_food": "您今天的饮食",
+      "td_protein": "{{n}} g 蛋白质",
+      "td_foodHint": "查看您的一日餐单和食谱",
+      "wk_add_exercise": "添加动作",
+      "wk_add_set": "组",
+      "wk_back": "返回",
+      "wk_bw": "自重",
+      "wk_cancel": "取消",
+      "wk_close": "关闭",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "上次",
+      "wk_col_reps": "次数",
+      "wk_col_sec": "秒",
+      "wk_col_set": "组",
+      "wk_discard": "放弃训练",
+      "wk_discard_ok": "放弃",
+      "wk_discard_text": "已录入的组将不会被保存。",
+      "wk_discard_title": "放弃本次训练？",
+      "wk_done_title": "训练完成",
+      "wk_empty_list_text": "添加第一个动作，开始记录您的训练组。",
+      "wk_empty_list_title": "暂时没有动作",
+      "wk_empty_text": "没有已确认的组，本次训练不会被保存。",
+      "wk_empty_title": "仍要结束吗？",
+      "wk_finish": "结束",
+      "wk_finish_confirm_text_other": "还有 {{count}} 组未确认，将不会被保存。",
+      "wk_finish_confirm_title": "仍要结束吗？",
+      "wk_last": "上次",
+      "wk_last_none": "第一次做，请选择一个轻松的重量。",
+      "wk_menu": "动作选项",
+      "wk_menu_down": "下移",
+      "wk_menu_remove": "从训练中移除",
+      "wk_menu_swap": "替换",
+      "wk_menu_swap_sub": "锻炼同一肌肉的其他动作",
+      "wk_menu_tip": "提示",
+      "wk_menu_up": "上移",
+      "wk_min": "{{n}} 分钟",
+      "wk_minimize": "收起训练",
+      "wk_pick_all": "全部",
+      "wk_pick_mine": "我的器械",
+      "wk_pick_none": "没有符合搜索条件的动作。",
+      "wk_pick_search": "搜索动作",
+      "wk_pick_title": "选择动作",
+      "wk_pr_1rm": "预估 1RM {{kg}} kg",
+      "wk_pr_prev": "上次 {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "这次没有新纪录，坚持终会有回报。",
+      "wk_prs_title": "打破的纪录",
+      "wk_remove_set": "组",
+      "wk_rest_label": "休息",
+      "wk_rest_label_ex": "休息，{{name}}",
+      "wk_rest_minus": "减少 15 秒",
+      "wk_rest_pill": "休息 {{time}}",
+      "wk_rest_plus": "增加 15 秒",
+      "wk_rest_skip": "跳过",
+      "wk_sec": "{{n}} 秒",
+      "wk_set_check": "确认第 {{n}} 组",
+      "wk_stat_exercises": "动作",
+      "wk_stat_sets": "组",
+      "wk_stat_time": "时长",
+      "wk_stat_volume": "训练量 (kg)",
+      "wk_swap_none": "根据您的器械，没有其他可用的动作。",
+      "wk_target_reps": "{{min}} 至 {{max}} 次",
+      "wk_target_sec": "{{min}} 至 {{max}} 秒",
+      "pg_emptyTitle": "您的专属计划",
+      "pg_emptyText": "我们会根据您的资料准备训练：训练次数、地点、水平和目标。之后您可以随意修改。",
+      "pg_create": "创建我的计划",
+      "pg_perWeek_other": "每周 {{count}} 次训练",
+      "pg_summarySub": "根据您的资料制定，可随时修改。",
+      "pg_regenerate": "重新生成",
+      "pg_library": "动作库",
+      "pg_regenTitle": "要重新生成计划吗？",
+      "pg_regenText": "新计划将替换当前计划，包括您的修改。您的训练记录会保留。",
+      "pg_regenConfirm": "替换",
+      "pg_cancel": "取消",
+      "pg_sessionsTitle": "您的训练",
+      "pg_minutes": "{{n}} 分钟",
+      "pg_exercises_other": "{{count}} 个动作",
+      "pg_edit": "编辑训练",
+      "pg_doneEditing": "完成修改",
+      "pg_editHint": "点按动作即可调整、替换或移除。",
+      "pg_showExercises": "显示动作",
+      "pg_hideExercises": "隐藏动作",
+      "pg_emptyDay": "这次训练暂时没有动作。",
+      "pg_addExercise": "添加动作",
+      "pg_startDay": "开始这次训练",
+      "pg_inProgress": "训练进行中",
+      "pg_seconds": "{{n}} 秒",
+      "pg_sets": "组数",
+      "pg_repsMin": "最少次数",
+      "pg_repsMax": "最多次数",
+      "pg_holdMin": "最短时长",
+      "pg_holdMax": "最长时长",
+      "pg_rest": "休息",
+      "pg_moveUp": "上移",
+      "pg_moveDown": "下移",
+      "pg_replace": "替换为",
+      "pg_kindPoly": "复合动作",
+      "pg_kindIso": "孤立动作",
+      "pg_remove": "从训练中移除",
+      "pr_emptyTitle": "您的进步从这里开始",
+      "pr_emptyText": "完成第一次训练后，即可查看您的纪录、各肌肉的训练组数以及逐周的坚持情况。",
+      "pr_thisWeek": "本周",
+      "pr_sessionsWord_other": "次训练",
+      "pr_weekDone": "本周目标已达成，太棒了。",
+      "pr_weekLeft_other": "再训练 {{count}} 次即可达成目标。",
+      "pr_streak_other": "周连续训练",
+      "pr_month": "30 天内训练次数",
+      "pr_weekVolume": "本周训练量",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "本周各肌肉训练组数",
+      "pr_setsHint": "为了进步，建议每块肌肉每周训练 {{min}} 至 {{max}} 组。辅助肌肉按半组计算。",
+      "pr_setsValue": "{{n}} 组",
+      "pr_records": "纪录",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "预估 1RM",
+      "pr_weight": "体重",
+      "pr_weightEmpty": "请在您的资料中至少记录两次体重，以查看体重变化。",
+      "pr_weightSince": "自 {{date}} 起",
+      "pr_history": "历史记录",
+      "pr_minutes": "{{n}} 分钟",
+      "pr_sets_other": "{{count}} 组",
+      "pr_minLabel": "分钟",
+      "pr_setsLabel": "组",
+      "pr_volumeKg": "训练量 (kg)",
+      "pr_volumeTons": "训练量 (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} 次",
+      "pr_setSec": "{{s}} 秒",
+      "pr_delete": "删除这次训练",
+      "pr_deleteTitle": "删除这次训练？",
+      "pr_deleteText": "这次训练及其训练组将从您的历史记录中移除。此操作无法撤销。",
+      "pr_deleteConfirm": "删除",
+      "pr_cancel": "取消",
+      "ed_equipment": "器械",
+      "ed_type": "类型",
+      "ed_kindPoly": "复合动作",
+      "ed_kindIso": "孤立动作",
+      "ed_tip": "小提示",
+      "ed_emptyTitle": "尚未完成过",
+      "ed_emptyText": "在训练中做一次这个动作，即可在此查看您的纪录和进步。",
+      "ed_record": "您的纪录",
+      "ed_oneRm": "预估 1RM",
+      "ed_bestSet": "最佳组",
+      "ed_sessions_other": "训练次数",
+      "ed_chartRm": "预估 1RM 变化",
+      "ed_chartSec": "坚持时长变化",
+      "ed_recent": "最近的训练",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} 次",
+      "ed_setSec": "{{s}} 秒",
+      "ed_setSecKg": "{{s}} 秒，{{kg}} kg"
     }
   },
   "counts": {

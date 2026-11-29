@@ -1175,7 +1175,8 @@
     "nav": {
       "week": "Meine Woche",
       "shop": "Einkauf",
-      "discover": "Rezepte"
+      "discover": "Rezepte",
+      "muscu": "Fitness"
     },
     "common": {
       "back": "Zurück",
@@ -2052,6 +2053,617 @@
       "fillCart": "{{name}}-Warenkorb füllen",
       "done": "Fertig",
       "error": "Ein Fehler ist aufgetreten, bitte versuchen Sie es erneut."
+    },
+    "muscu": {
+      "title": "Muskelaufbau und Ernährung",
+      "subtitle": "Ihr Idealgewicht, Ihr Tagesbedarf und was Sie wann und in welcher Menge essen sollten, um Ihr Ziel zu erreichen.",
+      "formTitle": "Ihr Sportprofil",
+      "formHint": "Diese Angaben bleiben auf Ihrem Telefon. Je genauer sie sind, desto passender ist Ihr Programm.",
+      "bodyFat": "Körperfett in % (optional)",
+      "bodyFatPlaceholder": "Zum Beispiel 18",
+      "bodyFatHint": "Falls Sie ihn kennen (Waage, Caliper, Check-up). Andernfalls schätzen wir ihn.",
+      "goal": "Ihr Ziel",
+      "goal_masse": "Aufbau",
+      "goal_seche": "Definition",
+      "goal_recompo": "Recomposition",
+      "goal_maintien": "Erhalt",
+      "goalHint_masse": "Muskeln aufbauen mit einem leichten Kalorienüberschuss, ohne zu viel Fett zuzulegen.",
+      "goalHint_seche": "Fett abbauen und Ihre Muskeln behalten, dank eines kontrollierten Defizits und viel Protein.",
+      "goalHint_recompo": "Etwas Fett verlieren und gleichzeitig Muskeln aufbauen, bei fast stabilem Gewicht.",
+      "goalHint_maintien": "Ihr Gewicht halten und Ihr Training unterstützen.",
+      "pace": "Tempo",
+      "pace_doux": "Sanft",
+      "pace_standard": "Standard",
+      "pace_rapide": "Schnell",
+      "training": "Ihr Training",
+      "trainDays": "Einheiten pro Woche",
+      "trainMin": "Dauer einer Einheit",
+      "minutes": "{{n}} Min.",
+      "trainHour": "Trainingszeit",
+      "wakeHour": "Aufstehzeit",
+      "job": "Ihr Tag",
+      "job_assis": "Überwiegend sitzend",
+      "job_debout": "Oft stehend",
+      "job_physique": "Körperliche Arbeit",
+      "meals": "Mahlzeiten pro Tag",
+      "seePlan": "Mein Programm ansehen",
+      "missing": "Geben Sie Geschlecht, Alter, Größe und Gewicht an.",
+      "edit": "Bearbeiten",
+      "summary": "{{sex}}, {{age}} Jahre, {{h}} cm, {{w}} kg, {{n}} Einheiten pro Woche",
+      "body": "Ihr Körper",
+      "bmi": "BMI",
+      "bmi_maigreur": "Untergewicht",
+      "bmi_normal": "Normalgewicht",
+      "bmi_surpoids": "Übergewicht",
+      "bmi_obesite": "Adipositas",
+      "ideal": "Idealgewicht",
+      "healthy": "Gesunder Bereich {{min}} bis {{max}} kg",
+      "fat": "Körperfett",
+      "estimated": "Geschätzt",
+      "lean": "Magermasse",
+      "kg": "{{n}} kg",
+      "idealNote": "Das Idealgewicht ist der Durchschnitt der Formeln von Lorentz und Devine. Mit viel Muskelmasse bleibt ein höheres Gewicht gesund: Achten Sie lieber auf das Körperfett.",
+      "target": "Ihr Ziel",
+      "targetWeight": "Zielgewicht",
+      "duration": "Geschätzte Dauer",
+      "weeks_one": "{{count}} Woche",
+      "weeks_other": "{{count}} Wochen",
+      "reach": "Um den {{date}}",
+      "noChange": "Das Gewicht ändert sich kaum, der Körper schon",
+      "perWeek": "Pro Woche",
+      "maintenance": "Erhaltungsbedarf",
+      "kcal": "{{n}} kcal",
+      "bmr": "Grundumsatz {{n}} kcal",
+      "targetNote_masse": "Streben Sie eine langsame Zunahme an: Darüber hinaus legen Sie vor allem Fett zu.",
+      "targetNote_seche": "Das Zielgewicht wird so berechnet, dass Sie Ihre Magermasse mit einem niedrigen, nachhaltigen Körperfettanteil behalten.",
+      "targetNote_recompo": "Ihr Gewicht bleibt ähnlich, das Körperfett sinkt und die Muskeln wachsen. Verfolgen Sie Ihren Taillenumfang.",
+      "targetNote_maintien": "Essen Sie auf Erhaltungsniveau und passen Sie an, wenn Ihr Gewicht um mehr als 1 kg schwankt.",
+      "daily": "Ihr Tagesbedarf",
+      "dailyHint": "Mehr Kohlenhydrate an Trainingstagen, weniger an Ruhetagen, gleiche Summe über die Woche.",
+      "trainDay": "Trainingstag",
+      "restDay": "Ruhetag",
+      "protein": "Protein",
+      "carbs": "Kohlenhydrate",
+      "lipids": "Fette",
+      "g": "{{n}} g",
+      "extras": "Ballaststoffe {{fiber}} g, Wasser {{water}} Liter, Protein {{pkg}} g pro kg.",
+      "dayPlan": "Ihr typischer Tag",
+      "dayPlanHint": "Uhrzeiten, Lebensmittel und Gramm, um Ihren Bedarf zu decken.",
+      "meal_petitdej": "Frühstück",
+      "meal_collation": "Snack",
+      "meal_dejeuner": "Mittagessen",
+      "meal_diner": "Abendessen",
+      "meal_coucher": "Vor dem Schlafen",
+      "meal_pre": "Vor dem Training",
+      "meal_post": "Nach dem Training",
+      "badge_pre": "Vor dem Training",
+      "badge_post": "Nach dem Training",
+      "mealMacros": "{{kcal}} kcal, Protein {{p}} g, Kohlenhydrate {{c}} g, Fette {{f}} g",
+      "grams": "{{g}} g {{name}}",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "(Rohgewicht)",
+      "swaps": "Oder {{list}}",
+      "dayTotal": "Tagessumme {{kcal}} kcal, Protein {{p}} g, Kohlenhydrate {{c}} g, Fette {{f}} g",
+      "recipes": "Passende Rezepte",
+      "recipesHint": "Proteinreiche Rezepte aus der App, mit der Portion, die zu Ihrer Mahlzeit passt.",
+      "recipesFor": "{{meal}}, etwa {{kcal}} kcal und {{p}} g Protein",
+      "recipeMeta_one": "{{n}} Portion, {{kcal}} kcal, {{p}} g Protein",
+      "recipeMeta_other": "{{n}} Portionen, {{kcal}} kcal, {{p}} g Protein",
+      "tracking": "Gewichtsverlauf",
+      "trackingHint": "Wiegen Sie sich morgens nüchtern, 2- bis 3-mal pro Woche.",
+      "weightToday": "Heutiges Gewicht in kg",
+      "add": "Hinzufügen",
+      "remove": "Diese Wägung löschen",
+      "trend": "{{change}} kg in {{days}} Tagen, also {{perWeek}} kg pro Woche",
+      "trendEmpty": "Nach einer Woche mit Wägungen vergleichen wir Ihren Verlauf mit dem Ziel und sagen Ihnen, ob Sie anpassen sollten.",
+      "advice_ok": "Sie liegen im richtigen Tempo, weiter so.",
+      "advice_plus": "Es geht langsamer voran als geplant: Fügen Sie etwa {{n}} kcal pro Tag hinzu, vor allem als Kohlenhydrate.",
+      "advice_moins": "Es geht schneller als geplant: Streichen Sie etwa {{n}} kcal pro Tag, vor allem bei Kohlenhydraten oder Fetten.",
+      "tips": "Die richtigen Gewohnheiten",
+      "tip_protein": "Protein bei jeder Mahlzeit, 20 bis 40 g, über den Tag verteilt.",
+      "tip_timing": "Eine Mahlzeit mit Kohlenhydraten und Protein 1,5 Stunden vor dem Training, dann eine weitere innerhalb der Stunde danach.",
+      "tip_sleep": "Schlafen Sie 7 bis 9 Stunden: Muskeln wachsen während der Erholung.",
+      "tip_water": "Trinken Sie regelmäßig, an Trainingstagen mehr.",
+      "tip_adjust": "Passen Sie alle 15 Tage anhand Ihres Gewichts und Ihres Spiegelbilds an, nicht von Tag zu Tag.",
+      "disclaimer": "Unverbindliche Schätzung, keine medizinische Beratung. Bei gesundheitlichen Problemen, Schwangerschaft oder Behandlung fragen Sie eine Fachperson um Rat.",
+      "ex": {
+        "developpe-couche": {
+          "name": "Langhantel-Bankdrücken",
+          "tip": "Schulterblätter zusammen, Stange zum unteren Brustbereich senken. Nicht von der Brust abfedern und das Gesäß auf der Bank lassen."
+        },
+        "developpe-incline-barre": {
+          "name": "Schrägbankdrücken mit Langhantel",
+          "tip": "Bank auf etwa 30 Grad, Stange zur oberen Brust. Nicht zu stark ins Hohlkreuz gehen und die Bank nicht zu steil stellen."
+        },
+        "developpe-couche-halteres": {
+          "name": "Kurzhantel-Bankdrücken",
+          "tip": "Kurzhanteln bis auf Brusthöhe senken, Ellbogen etwa 45 Grad. Die Ellbogen nicht auf 90 Grad abspreizen."
+        },
+        "developpe-incline-halteres": {
+          "name": "Schrägbankdrücken mit Kurzhanteln",
+          "tip": "Hochdrücken und die Hanteln oben leicht zusammenführen. Nicht zu tief senken, das belastet die Schultern."
+        },
+        "developpe-machine": {
+          "name": "Brustpresse an der Maschine",
+          "tip": "Sitz so einstellen, dass die Griffe auf Brusthöhe liegen. Die Ellbogen oben nicht ruckartig durchstrecken."
+        },
+        "dips": {
+          "name": "Dips",
+          "tip": "Oberkörper nach vorn neigen und bis 90 Grad in den Ellbogen absenken. Nicht zu tief gehen, das belastet die Schultern."
+        },
+        "pompes": {
+          "name": "Liegestütze",
+          "tip": "Körper von Kopf bis Fersen anspannen. Nicht ins Hohlkreuz fallen und das Becken nicht absacken lassen."
+        },
+        "ecarte-halteres": {
+          "name": "Kurzhantel-Fliegende",
+          "tip": "Ellbogen leicht gebeugt, im Bogen öffnen bis zur Dehnung. Nicht zu tief gehen und keine Drückbewegung daraus machen."
+        },
+        "ecarte-poulie": {
+          "name": "Kabelzug-Fliegende",
+          "tip": "Hände im Bogen zusammenführen und die Brust anspannen. Ellbogen fixieren und keinen Schwung nutzen."
+        },
+        "pec-deck": {
+          "name": "Butterfly-Maschine",
+          "tip": "Ellbogen auf Schulterhöhe, Arme zusammenführen und die Brust anspannen. Die Schultern nicht nach vorn rollen."
+        },
+        "tractions": {
+          "name": "Klimmzüge",
+          "tip": "Brust zur Stange ziehen und die Schulterblätter zusammenführen. Kein Schwungholen und kein Pendeln."
+        },
+        "tirage-vertical": {
+          "name": "Latzug",
+          "tip": "Stange mit den Ellbogen führend zur oberen Brust ziehen. Nicht zu weit zurücklehnen."
+        },
+        "rowing-barre": {
+          "name": "Langhantelrudern",
+          "tip": "Gerader Rücken, Oberkörper vorgebeugt, Stange zum Nabel ziehen. Den Rücken nicht runden und keinen Schwung nutzen."
+        },
+        "rowing-haltere": {
+          "name": "Einarmiges Kurzhantelrudern",
+          "tip": "Gerader Rücken, Ellbogen zur Hüfte ziehen. Den Oberkörper nicht verdrehen, um mehr Gewicht zu bewegen."
+        },
+        "tirage-horizontal": {
+          "name": "Rudern am Kabelzug",
+          "tip": "Brust raus, zum unteren Bauch ziehen und die Schulterblätter zusammenführen. Nicht vor und zurück schaukeln."
+        },
+        "rowing-inverse": {
+          "name": "Umgekehrtes Rudern",
+          "tip": "Körper in einer Linie halten und die Brust zur Stange ziehen. Das Becken nicht absacken lassen."
+        },
+        "souleve-de-terre": {
+          "name": "Kreuzheben",
+          "tip": "Neutraler Rücken, Stange nah an den Beinen, Boden wegdrücken. Den unteren Rücken nie runden und nicht mit den Armen ziehen."
+        },
+        "pullover-poulie": {
+          "name": "Kabelzug-Pullover",
+          "tip": "Arme fast gestreckt, Stange zu den Oberschenkeln führen und den Rücken anspannen. Die Ellbogen nicht beugen."
+        },
+        "pullover-haltere": {
+          "name": "Kurzhantel-Pullover",
+          "tip": "Arme fast gestreckt, Hantel hinter den Kopf bis zur Dehnung senken. Nicht ins Hohlkreuz gehen."
+        },
+        "developpe-militaire": {
+          "name": "Schulterdrücken mit Langhantel",
+          "tip": "Bauch und Gesäß anspannen, Stange über den Kopf drücken. Nicht ins Hohlkreuz gehen."
+        },
+        "developpe-halteres-assis": {
+          "name": "Schulterdrücken mit Kurzhanteln sitzend",
+          "tip": "Rücken angelehnt, Hanteln über den Kopf drücken. Die Ellbogen nicht zu weit nach hinten führen."
+        },
+        "pompes-pike": {
+          "name": "Pike-Liegestütze",
+          "tip": "Hüfte hoch im umgekehrten V, Kopf zwischen die Hände senken. Das Gewicht nicht auf den Nacken legen."
+        },
+        "elevations-laterales": {
+          "name": "Seitheben",
+          "tip": "Arme bis auf Schulterhöhe heben, Ellbogen leicht gebeugt. Den Körper nicht schwingen und die Schultern nicht hochziehen."
+        },
+        "elevations-laterales-poulie": {
+          "name": "Seitheben am Kabelzug",
+          "tip": "Arm bis zur Waagerechten heben, Ellbogen locker. Den Oberkörper nicht neigen und nicht mit der Hand ziehen."
+        },
+        "oiseau": {
+          "name": "Reverse Flys mit Kurzhanteln",
+          "tip": "Vorgebeugt mit geradem Rücken die Arme seitlich öffnen. Nicht mit dem Rücken mithelfen und nicht zu schwer wählen."
+        },
+        "face-pull": {
+          "name": "Face Pull",
+          "tip": "Seil mit hohen Ellbogen zum Gesicht ziehen und die Hände auseinanderführen. Nicht zurücklehnen."
+        },
+        "curl-barre": {
+          "name": "Langhantel-Curl",
+          "tip": "Ellbogen am Körper, Stange ohne Schwung heben. Den Oberkörper nicht schwingen."
+        },
+        "curl-halteres": {
+          "name": "Kurzhantel-Curl",
+          "tip": "Ellbogen fixiert am Körper, Handfläche beim Heben nach oben drehen. Kein Schwung und keine Ellbogen nach vorn."
+        },
+        "curl-marteau": {
+          "name": "Hammer-Curl",
+          "tip": "Handflächen zueinander, Ellbogen fixiert. Den Körper nicht schwingen und die Abwärtsbewegung kontrollieren."
+        },
+        "curl-incline": {
+          "name": "Schrägbank-Curl",
+          "tip": "Arme hinter dem Körper auf der Schrägbank, um den Bizeps zu dehnen. Die Ellbogen nicht nach vorn wandern lassen."
+        },
+        "curl-poulie": {
+          "name": "Kabelzug-Curl",
+          "tip": "Ellbogen am Körper, oben anspannen. Nicht zurücklehnen, um auszugleichen."
+        },
+        "chin-up": {
+          "name": "Chin-up",
+          "tip": "Handflächen zu Ihnen, das Kinn über die Stange ziehen. Kein Schwung und nicht abrupt ablassen."
+        },
+        "developpe-serre": {
+          "name": "Enges Bankdrücken",
+          "tip": "Hände schulterbreit, Ellbogen nah am Körper. Keinen zu engen Griff wählen, das belastet die Handgelenke."
+        },
+        "barre-front": {
+          "name": "Stirndrücken",
+          "tip": "Ellbogen zeigen zur Decke und bleiben fixiert, Stange zur Stirn senken. Die Ellbogen nicht abspreizen."
+        },
+        "extension-poulie": {
+          "name": "Trizepsdrücken am Kabelzug",
+          "tip": "Ellbogen am Körper, Arme vollständig strecken. Die Schultern nicht bewegen und sich nicht über den Griff lehnen."
+        },
+        "extension-nuque-haltere": {
+          "name": "Trizepsstrecken über Kopf mit Kurzhantel",
+          "tip": "Ellbogen nah am Kopf, Hantel hinter den Nacken senken. Die Ellbogen nicht abspreizen."
+        },
+        "pompes-diamant": {
+          "name": "Diamant-Liegestütze",
+          "tip": "Hände eng unter der Brust, Ellbogen nah am Körper. Nicht ins Hohlkreuz gehen."
+        },
+        "dips-banc": {
+          "name": "Bankdips",
+          "tip": "Ellbogen nach hinten, bis 90 Grad in den Ellbogen absenken. Nicht zu tief gehen, das belastet die Schultern."
+        },
+        "squat": {
+          "name": "Kniebeuge",
+          "tip": "Füße schulterbreit, Hüfte nach hinten schieben. Die Knie nicht nach innen fallen lassen und den Rücken neutral halten."
+        },
+        "presse": {
+          "name": "Beinpresse",
+          "tip": "Füße schulterbreit, bis 90 Grad in den Knien absenken. Das Becken nicht abheben und die Knie nicht durchstrecken."
+        },
+        "goblet-squat": {
+          "name": "Goblet Squat",
+          "tip": "Hantel vor der Brust, mit aufrechtem Oberkörper abwärts beugen. Die Fersen nicht abheben."
+        },
+        "fentes-halteres": {
+          "name": "Ausfallschritte mit Kurzhanteln",
+          "tip": "Großer Schritt, hinteres Knie zum Boden, Oberkörper aufrecht. Das vordere Knie nicht nach innen fallen lassen."
+        },
+        "squat-bulgare": {
+          "name": "Bulgarian Split Squat",
+          "tip": "Hinterer Fuß auf der Bank, senkrecht nach unten absenken. Das vordere Knie nicht nach innen einknicken lassen."
+        },
+        "leg-extension": {
+          "name": "Beinstrecker",
+          "tip": "Beine gleichmäßig strecken und oben anspannen. Die Knie nicht ruckartig durchdrücken."
+        },
+        "squat-poids-corps": {
+          "name": "Kniebeuge ohne Gewicht",
+          "tip": "Brust hoch, Knie in Richtung der Füße. Die Fersen nicht abheben."
+        },
+        "fentes-poids-corps": {
+          "name": "Ausfallschritte ohne Gewicht",
+          "tip": "Oberkörper aufrecht, hinteres Knie zum Boden senken. Kein Einknicken des Knies und keine zu kurzen Schritte."
+        },
+        "souleve-roumain": {
+          "name": "Rumänisches Kreuzheben",
+          "tip": "Beine fast gestreckt, Hüfte nach hinten, Stange nah an den Beinen. Den Rücken nie runden."
+        },
+        "souleve-roumain-halteres": {
+          "name": "Rumänisches Kreuzheben mit Kurzhanteln",
+          "tip": "Hüfte zurück, Hanteln an den Beinen entlang bis zur Dehnung. Den Rücken nicht runden."
+        },
+        "leg-curl": {
+          "name": "Beinbeuger",
+          "tip": "Beine beugen, ohne die Hüfte anzuheben. Keinen Schwung nutzen."
+        },
+        "pont-une-jambe": {
+          "name": "Einbeiniges Beckenheben",
+          "tip": "Über die Ferse drücken, Becken und Oberschenkel ausrichten. Nicht ins Hohlkreuz gehen."
+        },
+        "hip-thrust": {
+          "name": "Hip Thrust",
+          "tip": "Oberer Rücken auf der Bank, über die Fersen drücken und oben das Gesäß anspannen. Die Lendenwirbelsäule nicht überstrecken."
+        },
+        "hip-thrust-haltere": {
+          "name": "Hip Thrust mit Kurzhantel",
+          "tip": "Hantel auf der Hüfte, über die Fersen drücken. Oben nicht ins Hohlkreuz gehen."
+        },
+        "pont-fessier": {
+          "name": "Beckenheben",
+          "tip": "Über die Fersen drücken und oben das Gesäß anspannen. Nicht ins Hohlkreuz gehen."
+        },
+        "abduction-machine": {
+          "name": "Abduktorenmaschine",
+          "tip": "Beine ohne Schwung öffnen, Oberkörper stabil. Nicht mit dem Oberkörper nachhelfen."
+        },
+        "kickback-poulie": {
+          "name": "Kabelzug-Kickback",
+          "tip": "Bein nach hinten drücken und das Gesäß anspannen. Nicht ins Hohlkreuz gehen."
+        },
+        "mollets-debout": {
+          "name": "Wadenheben stehend",
+          "tip": "Auf die Zehenspitzen steigen und oben kurz halten. Nicht wippen."
+        },
+        "mollets-assis": {
+          "name": "Wadenheben sitzend",
+          "tip": "Fersen so hoch wie möglich heben und bis zur vollen Dehnung senken. Nicht wippen."
+        },
+        "mollets-halteres": {
+          "name": "Wadenheben mit Kurzhanteln",
+          "tip": "Auf die Zehenspitzen steigen und oben kurz halten. Nicht wippen."
+        },
+        "mollets-poids-corps": {
+          "name": "Wadenheben ohne Gewicht",
+          "tip": "Auf einer Stufe unten voll dehnen und hoch aufsteigen. Nicht wippen."
+        },
+        "gainage": {
+          "name": "Unterarmstütz",
+          "tip": "Körper in einer Linie, Bauch und Gesäß angespannt. Das Becken weder absacken noch hochschieben."
+        },
+        "crunch": {
+          "name": "Crunch",
+          "tip": "Oberkörper durch Bauchspannung aufrollen, Nacken entspannt. Nicht am Nacken ziehen."
+        },
+        "releve-jambes": {
+          "name": "Beinheben",
+          "tip": "Beine durch Kippen des Beckens heben, ohne Schwung. Nicht ins Hohlkreuz gehen."
+        },
+        "roue-abdos": {
+          "name": "Bauchroller",
+          "tip": "Körper anspannen und langsam ausrollen, ohne den Rücken durchzubiegen. Nicht weiter als Sie zurückkommen können."
+        },
+        "crunch-poulie": {
+          "name": "Crunch am Kabelzug",
+          "tip": "Kniend den Oberkörper durch Bauchspannung nach unten rollen. Nicht mit den Armen ziehen."
+        }
+      },
+      "muscle_pectoraux": "Brust",
+      "muscle_dos": "Rücken",
+      "muscle_epaules": "Schultern",
+      "muscle_biceps": "Bizeps",
+      "muscle_triceps": "Trizeps",
+      "muscle_quadriceps": "Quadrizeps",
+      "muscle_ischios": "Beinbeuger",
+      "muscle_fessiers": "Gesäß",
+      "muscle_mollets": "Waden",
+      "muscle_abdos": "Bauch",
+      "equip_barre": "Langhantel",
+      "equip_halteres": "Kurzhanteln",
+      "equip_machine": "Maschine",
+      "equip_poulie": "Kabelzug",
+      "equip_poids-corps": "Körpergewicht",
+      "kind_poly": "Grundübung",
+      "kind_iso": "Isolation",
+      "hub_title": "Muskelaufbau",
+      "hub_tab_seance": "Training",
+      "hub_tab_programme": "Programm",
+      "hub_tab_progres": "Fortschritt",
+      "hub_tab_nutrition": "Ernährung",
+      "hub_perWeek_one": "{{count}} Training pro Woche",
+      "hub_perWeek_other": "{{count}} Trainings pro Woche",
+      "hub_welcome": "Ihr Muskelaufbau-Coach",
+      "hub_welcomeText": "Beantworten Sie ein paar Fragen, und wir erstellen Ihren Trainingsplan und Ihre Ernährung.",
+      "hub_f1": "Ein maßgeschneidertes Programm, passend zu Ihrer Ausrüstung und Ihrem Niveau",
+      "hub_f2": "Geführte Trainings, mit Pausentimer und empfohlenen Gewichten",
+      "hub_f3": "Ihre Rekorde und Ihre Fortschritte, Woche für Woche",
+      "hub_f4": "Was Sie essen sollten, wann und in welcher Menge",
+      "hub_build": "Mein Programm erstellen",
+      "hub_save": "Speichern",
+      "hub_updateTitle": "Programm anpassen?",
+      "hub_updateText": "Ihre Trainings pro Woche, Ihr Trainingsort oder Ihr Niveau haben sich geändert. Wir können Ihr Programm entsprechend neu erstellen.",
+      "hub_keep": "Aktuelles behalten",
+      "hub_update": "Anpassen",
+      "place": "Wo trainieren Sie?",
+      "place_salle": "Im Fitnessstudio",
+      "place_maison": "Zu Hause mit Hanteln",
+      "place_poids-corps": "Ohne Geräte",
+      "level": "Ihr Niveau",
+      "level_debutant": "Anfänger",
+      "level_intermediaire": "Fortgeschritten",
+      "level_avance": "Profi",
+      "levelHint_debutant": "Weniger als ein Jahr regelmäßiges Training. Kürzere Einheiten, Grundübungen.",
+      "levelHint_intermediaire": "Ein bis drei Jahre Training. Mehr Volumen und Abwechslung.",
+      "levelHint_avance": "Mehr als drei Jahre Training. Komplette Einheiten und hohes Volumen.",
+      "split_full": "Ganzkörper",
+      "split_haut": "Oberkörper",
+      "split_bas": "Unterkörper",
+      "split_push": "Drücken",
+      "split_pull": "Ziehen",
+      "split_jambes": "Beine",
+      "freeSession": "Freies Training",
+      "td_inProgress": "Training läuft",
+      "td_setsDone": "{{done}} von {{all}} Sätzen absolviert",
+      "td_resume": "Training fortsetzen",
+      "td_next": "Nächstes Training",
+      "td_chosen": "Gewähltes Training",
+      "td_minutes": "Etwa {{n}} Min.",
+      "td_exercises_one": "{{count}} Übung",
+      "td_exercises_other": "{{count}} Übungen",
+      "td_more_one": "Und {{count}} weitere Übung",
+      "td_more_other": "Und {{count}} weitere Übungen",
+      "td_start": "Training starten",
+      "td_noProgram": "Noch kein Programm",
+      "td_noProgramHint": "Wir erstellen es gleich für Sie, basierend auf Ihrem Profil.",
+      "td_create": "Mein Programm erstellen",
+      "td_other": "Anderes Training machen",
+      "td_free": "Freies Training",
+      "td_week": "Diese Woche",
+      "td_sessionsWeek": "Trainings diese Woche",
+      "td_streak_one": "Woche in Folge",
+      "td_streak_other": "Wochen in Folge",
+      "td_month": "Trainings in 30 Tagen",
+      "td_total": "Trainings insgesamt",
+      "td_last": "Letztes Training",
+      "td_min": "Minuten",
+      "td_sets": "Sätze",
+      "td_volume": "kg bewegt",
+      "td_food": "Ihre Ernährung für heute",
+      "td_protein": "{{n}} g Eiweiß",
+      "td_foodHint": "Ihren Beispieltag und Ihre Rezepte ansehen",
+      "wk_add_exercise": "Übung hinzufügen",
+      "wk_add_set": "Satz",
+      "wk_back": "Zurück",
+      "wk_bw": "KG",
+      "wk_cancel": "Abbrechen",
+      "wk_close": "Schließen",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "Vorher",
+      "wk_col_reps": "Wdh.",
+      "wk_col_sec": "Sek.",
+      "wk_col_set": "Satz",
+      "wk_discard": "Training verwerfen",
+      "wk_discard_ok": "Verwerfen",
+      "wk_discard_text": "Die eingegebenen Sätze werden nicht gespeichert.",
+      "wk_discard_title": "Training verwerfen?",
+      "wk_done_title": "Training beendet",
+      "wk_empty_list_text": "Fügen Sie eine erste Übung hinzu, um Ihre Sätze zu erfassen.",
+      "wk_empty_list_title": "Noch keine Übungen",
+      "wk_empty_text": "Es wurde kein Satz abgeschlossen, das Training wird nicht gespeichert.",
+      "wk_empty_title": "Trotzdem beenden?",
+      "wk_finish": "Beenden",
+      "wk_finish_confirm_text_one": "{{count}} Satz ist nicht abgeschlossen und wird nicht gespeichert.",
+      "wk_finish_confirm_text_other": "{{count}} Sätze sind nicht abgeschlossen und werden nicht gespeichert.",
+      "wk_finish_confirm_title": "Trotzdem beenden?",
+      "wk_last": "Letztes Mal",
+      "wk_last_none": "Erstes Mal, wählen Sie ein angenehmes Gewicht.",
+      "wk_menu": "Übungsoptionen",
+      "wk_menu_down": "Nach unten",
+      "wk_menu_remove": "Aus dem Training entfernen",
+      "wk_menu_swap": "Ersetzen",
+      "wk_menu_swap_sub": "Eine andere Übung für denselben Muskel",
+      "wk_menu_tip": "Tipp",
+      "wk_menu_up": "Nach oben",
+      "wk_min": "{{n}} Min.",
+      "wk_minimize": "Training minimieren",
+      "wk_pick_all": "Alle",
+      "wk_pick_mine": "Meine Ausrüstung",
+      "wk_pick_none": "Keine Übung entspricht Ihrer Suche.",
+      "wk_pick_search": "Übung suchen",
+      "wk_pick_title": "Übung auswählen",
+      "wk_pr_1rm": "Geschätztes 1RM {{kg}} kg",
+      "wk_pr_prev": "Vorher {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "Diesmal kein neuer Rekord, Regelmäßigkeit zahlt sich immer aus.",
+      "wk_prs_title": "Gebrochene Rekorde",
+      "wk_remove_set": "Satz",
+      "wk_rest_label": "Pause",
+      "wk_rest_label_ex": "Pause, {{name}}",
+      "wk_rest_minus": "15 Sekunden abziehen",
+      "wk_rest_pill": "Pause {{time}}",
+      "wk_rest_plus": "15 Sekunden hinzufügen",
+      "wk_rest_skip": "Überspringen",
+      "wk_sec": "{{n}} s",
+      "wk_set_check": "Satz {{n}} abschließen",
+      "wk_stat_exercises": "Übungen",
+      "wk_stat_sets": "Sätze",
+      "wk_stat_time": "Dauer",
+      "wk_stat_volume": "Volumen (kg)",
+      "wk_swap_none": "Keine andere Übung mit Ihrer Ausrüstung verfügbar.",
+      "wk_target_reps": "{{min}} bis {{max}} Wdh.",
+      "wk_target_sec": "{{min}} bis {{max}} s",
+      "pg_emptyTitle": "Ihr maßgeschneidertes Programm",
+      "pg_emptyText": "Wir erstellen Ihre Trainings anhand Ihres Profils: Anzahl der Trainings, Ort, Niveau und Ziel. Sie können anschließend alles ändern.",
+      "pg_create": "Mein Programm erstellen",
+      "pg_perWeek_one": "{{count}} Training pro Woche",
+      "pg_perWeek_other": "{{count}} Trainings pro Woche",
+      "pg_summarySub": "Anhand Ihres Profils erstellt, jederzeit änderbar.",
+      "pg_regenerate": "Neu erstellen",
+      "pg_library": "Bibliothek",
+      "pg_regenTitle": "Programm neu erstellen?",
+      "pg_regenText": "Ein neues Programm ersetzt das aktuelle, einschließlich Ihrer Änderungen. Ihr Trainingsverlauf bleibt erhalten.",
+      "pg_regenConfirm": "Ersetzen",
+      "pg_cancel": "Abbrechen",
+      "pg_sessionsTitle": "Ihre Trainings",
+      "pg_minutes": "{{n}} Min.",
+      "pg_exercises_one": "{{count}} Übung",
+      "pg_exercises_other": "{{count}} Übungen",
+      "pg_edit": "Training bearbeiten",
+      "pg_doneEditing": "Bearbeitung beenden",
+      "pg_editHint": "Tippen Sie auf eine Übung, um sie anzupassen, zu ersetzen oder zu entfernen.",
+      "pg_showExercises": "Übungen anzeigen",
+      "pg_hideExercises": "Übungen ausblenden",
+      "pg_emptyDay": "Derzeit keine Übungen in diesem Training.",
+      "pg_addExercise": "Übung hinzufügen",
+      "pg_startDay": "Dieses Training starten",
+      "pg_inProgress": "Training läuft",
+      "pg_seconds": "{{n}} s",
+      "pg_sets": "Sätze",
+      "pg_repsMin": "Wiederholungen min.",
+      "pg_repsMax": "Wiederholungen max.",
+      "pg_holdMin": "Dauer min.",
+      "pg_holdMax": "Dauer max.",
+      "pg_rest": "Pause",
+      "pg_moveUp": "Nach oben",
+      "pg_moveDown": "Nach unten",
+      "pg_replace": "Ersetzen durch",
+      "pg_kindPoly": "Mehrgelenkig",
+      "pg_kindIso": "Isolation",
+      "pg_remove": "Aus dem Training entfernen",
+      "pr_emptyTitle": "Hier beginnt Ihr Fortschritt",
+      "pr_emptyText": "Beenden Sie Ihr erstes Training, um Ihre Rekorde, Ihre Sätze pro Muskel und Ihre Regelmäßigkeit Woche für Woche zu sehen.",
+      "pr_thisWeek": "Diese Woche",
+      "pr_sessionsWord_one": "Training",
+      "pr_sessionsWord_other": "Trainings",
+      "pr_weekDone": "Wochenziel erreicht, bravo.",
+      "pr_weekLeft_one": "Noch {{count}} Training bis zu Ihrem Ziel.",
+      "pr_weekLeft_other": "Noch {{count}} Trainings bis zu Ihrem Ziel.",
+      "pr_streak_one": "Woche in Folge",
+      "pr_streak_other": "Wochen in Folge",
+      "pr_month": "Trainings in 30 Tagen",
+      "pr_weekVolume": "Wochenvolumen",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "Sätze pro Muskel diese Woche",
+      "pr_setsHint": "Streben Sie {{min}} bis {{max}} Sätze pro Muskel und Woche an, um Fortschritte zu machen. Sekundäre Muskeln zählen als halber Satz.",
+      "pr_setsValue": "{{n}} Sätze",
+      "pr_records": "Rekorde",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "Geschätztes 1RM",
+      "pr_weight": "Körpergewicht",
+      "pr_weightEmpty": "Tragen Sie mindestens zwei Wiegungen in Ihr Profil ein, um die Entwicklung Ihres Gewichts zu verfolgen.",
+      "pr_weightSince": "Seit dem {{date}}",
+      "pr_history": "Verlauf",
+      "pr_minutes": "{{n}} Min.",
+      "pr_sets_one": "{{count}} Satz",
+      "pr_sets_other": "{{count}} Sätze",
+      "pr_minLabel": "Minuten",
+      "pr_setsLabel": "Sätze",
+      "pr_volumeKg": "Volumen (kg)",
+      "pr_volumeTons": "Volumen (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} Wiederholungen",
+      "pr_setSec": "{{s}} s",
+      "pr_delete": "Dieses Training löschen",
+      "pr_deleteTitle": "Dieses Training löschen?",
+      "pr_deleteText": "Das Training und seine Sätze werden aus Ihrem Verlauf entfernt. Diese Aktion ist endgültig.",
+      "pr_deleteConfirm": "Löschen",
+      "pr_cancel": "Abbrechen",
+      "ed_equipment": "Ausrüstung",
+      "ed_type": "Typ",
+      "ed_kindPoly": "Mehrgelenkig",
+      "ed_kindIso": "Isolation",
+      "ed_tip": "Der Tipp",
+      "ed_emptyTitle": "Noch nicht durchgeführt",
+      "ed_emptyText": "Führen Sie diese Übung in einem Training aus, um hier Ihren Rekord und Ihren Fortschritt zu verfolgen.",
+      "ed_record": "Ihr Rekord",
+      "ed_oneRm": "Geschätztes 1RM",
+      "ed_bestSet": "Bester Satz",
+      "ed_sessions_one": "Training",
+      "ed_sessions_other": "Trainings",
+      "ed_chartRm": "Entwicklung des geschätzten 1RM",
+      "ed_chartSec": "Entwicklung der Haltedauer",
+      "ed_recent": "Letzte Trainings",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} Wiederholungen",
+      "ed_setSec": "{{s}} s",
+      "ed_setSecKg": "{{s}} s, {{kg}} kg"
     }
   },
   "counts": {

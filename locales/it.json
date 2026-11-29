@@ -1177,7 +1177,8 @@
     "nav": {
       "week": "La mia settimana",
       "shop": "Spesa",
-      "discover": "Ricette"
+      "discover": "Ricette",
+      "muscu": "Fitness"
     },
     "common": {
       "back": "Indietro",
@@ -2080,6 +2081,617 @@
       "fillCart": "Riempi il carrello {{name}}",
       "done": "Fatto",
       "error": "Si è verificato un errore, riprovi."
+    },
+    "muscu": {
+      "title": "Muscolazione e nutrizione",
+      "subtitle": "Il Suo peso ideale, il fabbisogno del giorno e cosa mangiare, a che ora e in quale quantità per raggiungere il Suo obiettivo.",
+      "formTitle": "Il Suo profilo sportivo",
+      "formHint": "Queste informazioni restano sul Suo telefono. Più sono precise, più il programma è azzeccato.",
+      "bodyFat": "Massa grassa in % (facoltativo)",
+      "bodyFatPlaceholder": "Per esempio 18",
+      "bodyFatHint": "Se la conosce (bilancia, plicometro, analisi). Altrimenti la stimiamo.",
+      "goal": "Il Suo obiettivo",
+      "goal_masse": "Aumento di massa",
+      "goal_seche": "Definizione",
+      "goal_recompo": "Ricomposizione",
+      "goal_maintien": "Mantenimento",
+      "goalHint_masse": "Guadagnare muscoli con un leggero surplus di calorie, senza mettere troppo grasso.",
+      "goalHint_seche": "Perdere grasso mantenendo i muscoli, grazie a un deficit controllato e molte proteine.",
+      "goalHint_recompo": "Perdere un po' di grasso e guadagnare muscoli allo stesso tempo, con il peso quasi stabile.",
+      "goalHint_maintien": "Mantenere il Suo peso e sostenere i Suoi allenamenti.",
+      "pace": "Ritmo",
+      "pace_doux": "Dolce",
+      "pace_standard": "Standard",
+      "pace_rapide": "Veloce",
+      "training": "I Suoi allenamenti",
+      "trainDays": "Sessioni a settimana",
+      "trainMin": "Durata di una sessione",
+      "minutes": "{{n}} min",
+      "trainHour": "Ora della sessione",
+      "wakeHour": "Ora della sveglia",
+      "job": "La Sua giornata",
+      "job_assis": "Piuttosto seduto",
+      "job_debout": "Spesso in piedi",
+      "job_physique": "Lavoro fisico",
+      "meals": "Pasti al giorno",
+      "seePlan": "Vedi il mio programma",
+      "missing": "Indichi sesso, età, altezza e peso.",
+      "edit": "Modifica",
+      "summary": "{{sex}}, {{age}} anni, {{h}} cm, {{w}} kg, {{n}} sessioni a settimana",
+      "body": "Il Suo corpo",
+      "bmi": "IMC",
+      "bmi_maigreur": "Sottopeso",
+      "bmi_normal": "Normopeso",
+      "bmi_surpoids": "Sovrappeso",
+      "bmi_obesite": "Obesità",
+      "ideal": "Peso ideale",
+      "healthy": "Intervallo di salute da {{min}} a {{max}} kg",
+      "fat": "Massa grassa",
+      "estimated": "Stimata",
+      "lean": "Massa magra",
+      "kg": "{{n}} kg",
+      "idealNote": "Il peso ideale è la media delle formule di Lorentz e Devine. Con molti muscoli, un peso superiore resta sano: guardi piuttosto la massa grassa.",
+      "target": "Il Suo obiettivo",
+      "targetWeight": "Peso obiettivo",
+      "duration": "Durata stimata",
+      "weeks_one": "{{count}} settimana",
+      "weeks_other": "{{count}} settimane",
+      "reach": "Verso il {{date}}",
+      "noChange": "Il peso cambia poco, il corpo cambia",
+      "perWeek": "A settimana",
+      "maintenance": "Mantenimento",
+      "kcal": "{{n}} kcal",
+      "bmr": "Metabolismo basale {{n}} kcal",
+      "targetNote_masse": "Punti a un aumento lento: oltre, si aggiunge soprattutto grasso.",
+      "targetNote_seche": "Peso obiettivo calcolato per mantenere la Sua massa magra con una massa grassa bassa e sostenibile.",
+      "targetNote_recompo": "Il Suo peso resta vicino, la massa grassa scende e il muscolo sale. Controlli il giro vita.",
+      "targetNote_maintien": "Mangi al livello di mantenimento e regoli se il peso varia di più di 1 kg.",
+      "daily": "Il fabbisogno del giorno",
+      "dailyHint": "Più carboidrati nei giorni di allenamento, meno nei giorni di riposo, stesso totale nella settimana.",
+      "trainDay": "Giorno di allenamento",
+      "restDay": "Giorno di riposo",
+      "protein": "Proteine",
+      "carbs": "Carboidrati",
+      "lipids": "Grassi",
+      "g": "{{n}} g",
+      "extras": "Fibre {{fiber}} g, acqua {{water}} litri, proteine {{pkg}} g per kg.",
+      "dayPlan": "La Sua giornata tipo",
+      "dayPlanHint": "Orari, alimenti e grammi per coprire il Suo fabbisogno.",
+      "meal_petitdej": "Colazione",
+      "meal_collation": "Spuntino",
+      "meal_dejeuner": "Pranzo",
+      "meal_diner": "Cena",
+      "meal_coucher": "Prima di dormire",
+      "meal_pre": "Prima della sessione",
+      "meal_post": "Dopo la sessione",
+      "badge_pre": "Prima della sessione",
+      "badge_post": "Dopo la sessione",
+      "mealMacros": "{{kcal}} kcal, proteine {{p}} g, carboidrati {{c}} g, grassi {{f}} g",
+      "grams": "{{g}} g di {{name}}",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "(peso a crudo)",
+      "swaps": "Oppure {{list}}",
+      "dayTotal": "Totale della giornata {{kcal}} kcal, proteine {{p}} g, carboidrati {{c}} g, grassi {{f}} g",
+      "recipes": "Ricette adatte",
+      "recipesHint": "Ricette dell'app ricche di proteine, con la porzione adatta al Suo pasto.",
+      "recipesFor": "{{meal}}, circa {{kcal}} kcal e {{p}} g di proteine",
+      "recipeMeta_one": "{{n}} porzione, {{kcal}} kcal, {{p}} g di proteine",
+      "recipeMeta_other": "{{n}} porzioni, {{kcal}} kcal, {{p}} g di proteine",
+      "tracking": "Monitoraggio del peso",
+      "trackingHint": "Si pesi la mattina a digiuno, 2 o 3 volte a settimana.",
+      "weightToday": "Peso di oggi in kg",
+      "add": "Aggiungere",
+      "remove": "Eliminare questa pesata",
+      "trend": "{{change}} kg in {{days}} giorni, ovvero {{perWeek}} kg a settimana",
+      "trendEmpty": "Dopo una settimana di pesate, confrontiamo la Sua evoluzione con l'obiettivo e Le diciamo se serve regolare.",
+      "advice_ok": "Sta andando al ritmo giusto, continui così.",
+      "advice_plus": "Procede più lentamente del previsto: aggiunga circa {{n}} kcal al giorno, soprattutto in carboidrati.",
+      "advice_moins": "Procede più velocemente del previsto: tolga circa {{n}} kcal al giorno, soprattutto in carboidrati o grassi.",
+      "tips": "Le buone abitudini",
+      "tip_protein": "Proteine a ogni pasto, da 20 a 40 g, distribuite nella giornata.",
+      "tip_timing": "Un pasto con carboidrati e proteine 1 ora e 30 prima della sessione, poi un altro entro l'ora successiva.",
+      "tip_sleep": "Dorma da 7 a 9 ore: il muscolo si costruisce durante il recupero.",
+      "tip_water": "Beva regolarmente, di più nei giorni di allenamento.",
+      "tip_adjust": "Regoli ogni 15 giorni in base al peso e allo specchio, non giorno per giorno.",
+      "disclaimer": "Stima indicativa, non è un parere medico. In caso di problemi di salute, gravidanza o terapia, chieda consiglio a un professionista.",
+      "ex": {
+        "developpe-couche": {
+          "name": "Panca piana con bilanciere",
+          "tip": "Scapole addotte, abbassare il bilanciere sulla parte bassa del petto. Non rimbalzare sul petto e non staccare i glutei dalla panca."
+        },
+        "developpe-incline-barre": {
+          "name": "Panca inclinata con bilanciere",
+          "tip": "Panca a circa 30 gradi, bilanciere verso la parte alta del petto. Evitare un eccessivo arco lombare e una panca troppo inclinata."
+        },
+        "developpe-couche-halteres": {
+          "name": "Panca piana con manubri",
+          "tip": "Abbassare i manubri all'altezza del petto, gomiti a circa 45 gradi. Non allargare i gomiti a 90 gradi."
+        },
+        "developpe-incline-halteres": {
+          "name": "Panca inclinata con manubri",
+          "tip": "Spingere avvicinando leggermente i manubri in alto. Non scendere troppo, per non sovraccaricare le spalle."
+        },
+        "developpe-machine": {
+          "name": "Chest press alla macchina",
+          "tip": "Regolare il sedile con le maniglie all'altezza del petto. Non bloccare i gomiti di scatto in alto."
+        },
+        "dips": {
+          "name": "Dip alle parallele",
+          "tip": "Inclinare il busto in avanti e scendere fino a 90 gradi ai gomiti. Non scendere troppo, per non stressare le spalle."
+        },
+        "pompes": {
+          "name": "Piegamenti sulle braccia",
+          "tip": "Corpo teso dalla testa ai talloni. Non incavare la zona lombare e non lasciar cadere il bacino."
+        },
+        "ecarte-halteres": {
+          "name": "Croci con manubri",
+          "tip": "Gomiti leggermente flessi, aprire ad arco fino allo stretching. Non scendere troppo e non trasformare il gesto in una spinta."
+        },
+        "ecarte-poulie": {
+          "name": "Croci ai cavi",
+          "tip": "Avvicinare le mani ad arco, contraendo il petto. Mantenere i gomiti fissi e non usare slancio."
+        },
+        "pec-deck": {
+          "name": "Pec deck",
+          "tip": "Gomiti all'altezza delle spalle, avvicinare le braccia contraendo il petto. Non portare le spalle in avanti."
+        },
+        "tractions": {
+          "name": "Trazioni alla sbarra",
+          "tip": "Portare il petto verso la sbarra avvicinando le scapole. Evitare di dondolare e di darsi slancio."
+        },
+        "tirage-vertical": {
+          "name": "Lat machine",
+          "tip": "Portare la barra alla parte alta del petto, guidando con i gomiti. Non inclinarsi troppo all'indietro."
+        },
+        "rowing-barre": {
+          "name": "Rematore con bilanciere",
+          "tip": "Schiena piatta, busto inclinato, tirare il bilanciere verso l'ombelico. Non curvare la schiena e non usare slancio."
+        },
+        "rowing-haltere": {
+          "name": "Rematore con manubrio a un braccio",
+          "tip": "Schiena piatta, tirare il gomito verso l'anca. Non ruotare il busto per sollevare di più."
+        },
+        "tirage-horizontal": {
+          "name": "Pulley basso",
+          "tip": "Petto alto, tirare verso la parte bassa dell'addome avvicinando le scapole. Non dondolare avanti e indietro."
+        },
+        "rowing-inverse": {
+          "name": "Rematore inverso",
+          "tip": "Corpo allineato, tirare il petto verso la barra. Non lasciar cedere il bacino."
+        },
+        "souleve-de-terre": {
+          "name": "Stacco da terra",
+          "tip": "Schiena neutra, bilanciere vicino alle gambe, spingere il pavimento. Non curvare mai la zona lombare e non tirare con le braccia."
+        },
+        "pullover-poulie": {
+          "name": "Pullover ai cavi",
+          "tip": "Braccia quasi tese, portare la barra verso le cosce contraendo il dorso. Non piegare i gomiti."
+        },
+        "pullover-haltere": {
+          "name": "Pullover con manubrio",
+          "tip": "Braccia quasi tese, abbassare il manubrio dietro la testa fino allo stiramento. Non inarcare la zona lombare."
+        },
+        "developpe-militaire": {
+          "name": "Military press",
+          "tip": "Addome e glutei contratti, spingere il bilanciere sopra la testa. Non inarcare la zona lombare."
+        },
+        "developpe-halteres-assis": {
+          "name": "Shoulder press con manubri da seduti",
+          "tip": "Schiena appoggiata, spingere i manubri sopra la testa. Non portare i gomiti troppo indietro."
+        },
+        "pompes-pike": {
+          "name": "Piegamenti pike",
+          "tip": "Anche alte a V rovesciata, abbassare la testa tra le mani. Non caricare il peso sul collo."
+        },
+        "elevations-laterales": {
+          "name": "Alzate laterali",
+          "tip": "Alzare le braccia fino all'altezza delle spalle, gomiti leggermente flessi. Non dondolare il corpo e non alzare le spalle."
+        },
+        "elevations-laterales-poulie": {
+          "name": "Alzate laterali ai cavi",
+          "tip": "Alzare il braccio fino all'orizzontale, gomito morbido. Evitare di inclinare il busto e di tirare con la mano."
+        },
+        "oiseau": {
+          "name": "Alzate posteriori con manubri",
+          "tip": "Busto inclinato a schiena piatta, aprire le braccia ai lati. Non aiutarsi con la schiena e non usare carichi eccessivi."
+        },
+        "face-pull": {
+          "name": "Face pull",
+          "tip": "Tirare la corda verso il viso con i gomiti alti, separando le mani. Non inclinarsi all'indietro."
+        },
+        "curl-barre": {
+          "name": "Curl con bilanciere",
+          "tip": "Gomiti vicini al corpo, sollevare il bilanciere senza slancio. Non dondolare il busto."
+        },
+        "curl-halteres": {
+          "name": "Curl con manubri",
+          "tip": "Gomiti fissi lungo il corpo, ruotare il palmo verso l'alto durante la salita. Evitare lo slancio e i gomiti in avanti."
+        },
+        "curl-marteau": {
+          "name": "Curl a martello",
+          "tip": "Palmi uno di fronte all'altro, gomiti fissi. Non dondolare il corpo e controllare la discesa."
+        },
+        "curl-incline": {
+          "name": "Curl su panca inclinata",
+          "tip": "Braccia dietro il corpo su panca inclinata per stirare il bicipite. Non lasciar avanzare i gomiti."
+        },
+        "curl-poulie": {
+          "name": "Curl ai cavi",
+          "tip": "Gomiti vicini al corpo, contrarre in alto. Non inclinarsi all'indietro per compensare."
+        },
+        "chin-up": {
+          "name": "Chin-up",
+          "tip": "Palmi verso di sé, portare il mento sopra la sbarra. Evitare di dondolare e di scendere bruscamente."
+        },
+        "developpe-serre": {
+          "name": "Panca piana presa stretta",
+          "tip": "Mani alla larghezza delle spalle, gomiti vicini al corpo. Non usare una presa troppo stretta, che sollecita i polsi."
+        },
+        "barre-front": {
+          "name": "French press con bilanciere",
+          "tip": "Gomiti rivolti al soffitto e fissi, scendere verso la fronte. Non allargare i gomiti."
+        },
+        "extension-poulie": {
+          "name": "Push down ai cavi",
+          "tip": "Gomiti vicini al corpo, estendere completamente le braccia. Non muovere le spalle e non piegarsi sul maniglione."
+        },
+        "extension-nuque-haltere": {
+          "name": "Estensione tricipiti dietro la nuca con manubrio",
+          "tip": "Gomiti vicini alla testa, abbassare il manubrio dietro la nuca. Non lasciarli aprire."
+        },
+        "pompes-diamant": {
+          "name": "Piegamenti a diamante",
+          "tip": "Mani vicine sotto il petto, gomiti vicini al corpo. Non inarcare la zona lombare."
+        },
+        "dips-banc": {
+          "name": "Dip su panca",
+          "tip": "Gomiti indietro, scendere fino a 90 gradi ai gomiti. Non scendere troppo, per non sovraccaricare la spalla."
+        },
+        "squat": {
+          "name": "Squat",
+          "tip": "Piedi alla larghezza delle spalle, spingere il bacino indietro. Non lasciar cedere le ginocchia all'interno e mantenere la schiena neutra."
+        },
+        "presse": {
+          "name": "Leg press",
+          "tip": "Piedi alla larghezza delle spalle, scendere fino a 90 gradi alle ginocchia. Non staccare il bacino e non bloccare le ginocchia."
+        },
+        "goblet-squat": {
+          "name": "Goblet squat",
+          "tip": "Manubrio al petto, scendere con il busto eretto. Non staccare i talloni."
+        },
+        "fentes-halteres": {
+          "name": "Affondi con manubri",
+          "tip": "Passo lungo, ginocchio posteriore verso il pavimento, busto eretto. Non lasciar cedere il ginocchio anteriore all'interno."
+        },
+        "squat-bulgare": {
+          "name": "Squat bulgaro",
+          "tip": "Piede posteriore sulla panca, scendere in verticale. Non lasciar cedere il ginocchio anteriore all'interno."
+        },
+        "leg-extension": {
+          "name": "Leg extension",
+          "tip": "Estendere le gambe con fluidità e contrarre in alto. Non bloccare le ginocchia con violenza."
+        },
+        "squat-poids-corps": {
+          "name": "Squat a corpo libero",
+          "tip": "Petto alto, ginocchia in linea con i piedi. Non staccare i talloni."
+        },
+        "fentes-poids-corps": {
+          "name": "Affondi a corpo libero",
+          "tip": "Busto eretto, abbassare il ginocchio posteriore verso il pavimento. Evitare il ginocchio che cede e i passi troppo corti."
+        },
+        "souleve-roumain": {
+          "name": "Stacco rumeno",
+          "tip": "Gambe quasi tese, bacino indietro, bilanciere vicino alle gambe. Non curvare mai la schiena."
+        },
+        "souleve-roumain-halteres": {
+          "name": "Stacco rumeno con manubri",
+          "tip": "Bacino indietro, manubri lungo le gambe fino allo stiramento. Non curvare la schiena."
+        },
+        "leg-curl": {
+          "name": "Leg curl",
+          "tip": "Flettere le gambe senza staccare il bacino. Non usare slancio."
+        },
+        "pont-une-jambe": {
+          "name": "Ponte glutei a una gamba",
+          "tip": "Spingere sul tallone e allineare bacino e coscia. Non inarcare la zona lombare."
+        },
+        "hip-thrust": {
+          "name": "Hip thrust",
+          "tip": "Parte alta della schiena sulla panca, spingere sui talloni e contrarre i glutei in alto. Non inarcare la zona lombare."
+        },
+        "hip-thrust-haltere": {
+          "name": "Hip thrust con manubrio",
+          "tip": "Manubrio sul bacino, spingere sui talloni. Non inarcare la zona lombare in alto."
+        },
+        "pont-fessier": {
+          "name": "Ponte glutei",
+          "tip": "Spingere sui talloni e contrarre i glutei in alto. Non inarcare la zona lombare."
+        },
+        "abduction-machine": {
+          "name": "Abductor machine",
+          "tip": "Aprire le gambe senza slancio, busto stabile. Non inclinarsi per barare."
+        },
+        "kickback-poulie": {
+          "name": "Kickback ai cavi",
+          "tip": "Portare la gamba indietro contraendo il gluteo. Non inarcare la zona lombare."
+        },
+        "mollets-debout": {
+          "name": "Calf raise in piedi",
+          "tip": "Salire sulle punte e fare una pausa in alto. Non rimbalzare."
+        },
+        "mollets-assis": {
+          "name": "Calf raise da seduti",
+          "tip": "Alzare i talloni al massimo e scendere fino a stirare completamente. Evitare i rimbalzi."
+        },
+        "mollets-halteres": {
+          "name": "Calf raise con manubri",
+          "tip": "Salire sulle punte e fare una pausa in alto. Non rimbalzare."
+        },
+        "mollets-poids-corps": {
+          "name": "Calf raise a corpo libero",
+          "tip": "Su uno scalino, stirare a fondo in basso e salire in alto. Non rimbalzare."
+        },
+        "gainage": {
+          "name": "Plank",
+          "tip": "Corpo allineato, addome e glutei contratti. Non lasciar cadere né alzare il bacino."
+        },
+        "crunch": {
+          "name": "Crunch",
+          "tip": "Arrotolare il busto contraendo gli addominali, collo rilassato. Non tirare il collo."
+        },
+        "releve-jambes": {
+          "name": "Sollevamento gambe",
+          "tip": "Sollevare le gambe basculando il bacino, senza slancio. Non inarcare la zona lombare."
+        },
+        "roue-abdos": {
+          "name": "Ab wheel",
+          "tip": "Addome contratto, avanzare lentamente senza inarcare la schiena. Non andare oltre ciò da cui si riesce a tornare."
+        },
+        "crunch-poulie": {
+          "name": "Crunch ai cavi",
+          "tip": "In ginocchio, arrotolare il busto verso il basso contraendo gli addominali. Non tirare con le braccia."
+        }
+      },
+      "muscle_pectoraux": "Pettorali",
+      "muscle_dos": "Dorsali",
+      "muscle_epaules": "Spalle",
+      "muscle_biceps": "Bicipiti",
+      "muscle_triceps": "Tricipiti",
+      "muscle_quadriceps": "Quadricipiti",
+      "muscle_ischios": "Femorali",
+      "muscle_fessiers": "Glutei",
+      "muscle_mollets": "Polpacci",
+      "muscle_abdos": "Addominali",
+      "equip_barre": "Bilanciere",
+      "equip_halteres": "Manubri",
+      "equip_machine": "Macchina",
+      "equip_poulie": "Cavi",
+      "equip_poids-corps": "Corpo libero",
+      "kind_poly": "Multiarticolare",
+      "kind_iso": "Isolamento",
+      "hub_title": "Muscolazione",
+      "hub_tab_seance": "Sessione",
+      "hub_tab_programme": "Programma",
+      "hub_tab_progres": "Progressi",
+      "hub_tab_nutrition": "Alimentazione",
+      "hub_perWeek_one": "{{count}} sessione a settimana",
+      "hub_perWeek_other": "{{count}} sessioni a settimana",
+      "hub_welcome": "Il Suo coach di muscolazione",
+      "hub_welcomeText": "Risponda ad alcune domande e prepareremo il Suo programma di allenamento e la Sua alimentazione.",
+      "hub_f1": "Un programma su misura, in base all'attrezzatura e al livello",
+      "hub_f2": "Sessioni guidate, con timer di recupero e carichi consigliati",
+      "hub_f3": "I Suoi record e i Suoi progressi, settimana dopo settimana",
+      "hub_f4": "Cosa mangiare, a che ora e in quale quantità",
+      "hub_build": "Creare il mio programma",
+      "hub_save": "Salvare",
+      "hub_updateTitle": "Adattare il programma?",
+      "hub_updateText": "Le sessioni a settimana, il luogo o il livello sono cambiati. Possiamo rifare il programma di conseguenza.",
+      "hub_keep": "Mantenere l'attuale",
+      "hub_update": "Adattare",
+      "place": "Dove si allena?",
+      "place_salle": "In palestra",
+      "place_maison": "A casa con manubri",
+      "place_poids-corps": "Senza attrezzatura",
+      "level": "Il Suo livello",
+      "level_debutant": "Principiante",
+      "level_intermediaire": "Intermedio",
+      "level_avance": "Avanzato",
+      "levelHint_debutant": "Meno di un anno di pratica regolare. Sessioni più brevi, movimenti di base.",
+      "levelHint_intermediaire": "Da uno a tre anni di pratica. Più volume e varietà.",
+      "levelHint_avance": "Più di tre anni di pratica. Sessioni complete e volume elevato.",
+      "split_full": "Full body",
+      "split_haut": "Parte superiore",
+      "split_bas": "Parte inferiore",
+      "split_push": "Spinta",
+      "split_pull": "Trazione",
+      "split_jambes": "Gambe",
+      "freeSession": "Sessione libera",
+      "td_inProgress": "Sessione in corso",
+      "td_setsDone": "Serie completate {{done}} su {{all}}",
+      "td_resume": "Riprendere la sessione",
+      "td_next": "Prossima sessione",
+      "td_chosen": "Sessione scelta",
+      "td_minutes": "Circa {{n}} min",
+      "td_exercises_one": "{{count}} esercizio",
+      "td_exercises_other": "{{count}} esercizi",
+      "td_more_one": "E {{count}} altro esercizio",
+      "td_more_other": "E altri {{count}} esercizi",
+      "td_start": "Iniziare la sessione",
+      "td_noProgram": "Ancora nessun programma",
+      "td_noProgramHint": "Lo creiamo subito, in base al Suo profilo.",
+      "td_create": "Creare il mio programma",
+      "td_other": "Fare un'altra sessione",
+      "td_free": "Sessione libera",
+      "td_week": "Questa settimana",
+      "td_sessionsWeek": "sessioni questa settimana",
+      "td_streak_one": "settimana di fila",
+      "td_streak_other": "settimane di fila",
+      "td_month": "sessioni in 30 giorni",
+      "td_total": "sessioni in totale",
+      "td_last": "Ultima sessione",
+      "td_min": "minuti",
+      "td_sets": "serie",
+      "td_volume": "kg sollevati",
+      "td_food": "La Sua alimentazione di oggi",
+      "td_protein": "{{n}} g di proteine",
+      "td_foodHint": "Vedere la giornata tipo e le ricette",
+      "wk_add_exercise": "Aggiungere un esercizio",
+      "wk_add_set": "Serie",
+      "wk_back": "Indietro",
+      "wk_bw": "PC",
+      "wk_cancel": "Annullare",
+      "wk_close": "Chiudere",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "Precedente",
+      "wk_col_reps": "Rip.",
+      "wk_col_sec": "Sec",
+      "wk_col_set": "Serie",
+      "wk_discard": "Abbandonare la sessione",
+      "wk_discard_ok": "Abbandonare",
+      "wk_discard_text": "Le serie inserite non verranno salvate.",
+      "wk_discard_title": "Abbandonare la sessione?",
+      "wk_done_title": "Sessione terminata",
+      "wk_empty_list_text": "Aggiungere un primo esercizio per iniziare ad annotare le serie.",
+      "wk_empty_list_title": "Nessun esercizio per ora",
+      "wk_empty_text": "Nessuna serie è stata convalidata, la sessione non verrà salvata.",
+      "wk_empty_title": "Terminare comunque?",
+      "wk_finish": "Terminare",
+      "wk_finish_confirm_text_one": "Resta {{count}} serie non convalidata, non verrà salvata.",
+      "wk_finish_confirm_text_other": "Restano {{count}} serie non convalidate, non verranno salvate.",
+      "wk_finish_confirm_title": "Terminare comunque?",
+      "wk_last": "Ultima volta",
+      "wk_last_none": "Prima volta, scegliere un carico confortevole.",
+      "wk_menu": "Opzioni dell'esercizio",
+      "wk_menu_down": "Spostare in basso",
+      "wk_menu_remove": "Togliere dalla sessione",
+      "wk_menu_swap": "Sostituire",
+      "wk_menu_swap_sub": "Un altro esercizio per lo stesso muscolo",
+      "wk_menu_tip": "Consiglio",
+      "wk_menu_up": "Spostare in alto",
+      "wk_min": "{{n}} min",
+      "wk_minimize": "Ridurre la sessione",
+      "wk_pick_all": "Tutti",
+      "wk_pick_mine": "La mia attrezzatura",
+      "wk_pick_none": "Nessun esercizio corrisponde alla ricerca.",
+      "wk_pick_search": "Cercare un esercizio",
+      "wk_pick_title": "Scegliere un esercizio",
+      "wk_pr_1rm": "1RM stimato {{kg}} kg",
+      "wk_pr_prev": "Precedente {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "Nessun nuovo record questa volta, la regolarità alla fine paga sempre.",
+      "wk_prs_title": "Record battuti",
+      "wk_remove_set": "Serie",
+      "wk_rest_label": "Recupero",
+      "wk_rest_label_ex": "Recupero, {{name}}",
+      "wk_rest_minus": "Togliere 15 secondi",
+      "wk_rest_pill": "Recupero {{time}}",
+      "wk_rest_plus": "Aggiungere 15 secondi",
+      "wk_rest_skip": "Saltare",
+      "wk_sec": "{{n}} s",
+      "wk_set_check": "Convalidare la serie {{n}}",
+      "wk_stat_exercises": "Esercizi",
+      "wk_stat_sets": "Serie",
+      "wk_stat_time": "Durata",
+      "wk_stat_volume": "Volume (kg)",
+      "wk_swap_none": "Nessun altro esercizio disponibile con la Sua attrezzatura.",
+      "wk_target_reps": "da {{min}} a {{max}} rip.",
+      "wk_target_sec": "da {{min}} a {{max}} s",
+      "pg_emptyTitle": "Il Suo programma su misura",
+      "pg_emptyText": "Prepariamo le sessioni in base alla Sua scheda: numero di sessioni, luogo, livello e obiettivo. Potrà modificare tutto in seguito.",
+      "pg_create": "Creare il mio programma",
+      "pg_perWeek_one": "{{count}} sessione a settimana",
+      "pg_perWeek_other": "{{count}} sessioni a settimana",
+      "pg_summarySub": "Preparato in base alla Sua scheda, modificabile in qualsiasi momento.",
+      "pg_regenerate": "Rigenerare",
+      "pg_library": "Libreria",
+      "pg_regenTitle": "Rigenerare il programma?",
+      "pg_regenText": "Un nuovo programma sostituirà quello attuale, comprese le Sue modifiche. Lo storico delle sessioni viene conservato.",
+      "pg_regenConfirm": "Sostituire",
+      "pg_cancel": "Annullare",
+      "pg_sessionsTitle": "Le Sue sessioni",
+      "pg_minutes": "{{n}} min",
+      "pg_exercises_one": "{{count}} esercizio",
+      "pg_exercises_other": "{{count}} esercizi",
+      "pg_edit": "Modificare la sessione",
+      "pg_doneEditing": "Terminare le modifiche",
+      "pg_editHint": "Toccare un esercizio per regolarlo, sostituirlo o toglierlo.",
+      "pg_showExercises": "Vedere gli esercizi",
+      "pg_hideExercises": "Nascondere gli esercizi",
+      "pg_emptyDay": "Nessun esercizio in questa sessione per il momento.",
+      "pg_addExercise": "Aggiungere un esercizio",
+      "pg_startDay": "Iniziare questa sessione",
+      "pg_inProgress": "Sessione in corso",
+      "pg_seconds": "{{n}} s",
+      "pg_sets": "Serie",
+      "pg_repsMin": "Ripetizioni min.",
+      "pg_repsMax": "Ripetizioni max.",
+      "pg_holdMin": "Durata min.",
+      "pg_holdMax": "Durata max.",
+      "pg_rest": "Recupero",
+      "pg_moveUp": "Spostare in alto",
+      "pg_moveDown": "Spostare in basso",
+      "pg_replace": "Sostituire con",
+      "pg_kindPoly": "Multiarticolare",
+      "pg_kindIso": "Isolamento",
+      "pg_remove": "Togliere dalla sessione",
+      "pr_emptyTitle": "I Suoi progressi iniziano qui",
+      "pr_emptyText": "Terminare la prima sessione per vedere i record, le serie per muscolo e la regolarità settimana dopo settimana.",
+      "pr_thisWeek": "Questa settimana",
+      "pr_sessionsWord_one": "sessione",
+      "pr_sessionsWord_other": "sessioni",
+      "pr_weekDone": "Obiettivo della settimana raggiunto, complimenti.",
+      "pr_weekLeft_one": "Ancora {{count}} sessione per raggiungere l'obiettivo.",
+      "pr_weekLeft_other": "Ancora {{count}} sessioni per raggiungere l'obiettivo.",
+      "pr_streak_one": "Settimana di fila",
+      "pr_streak_other": "Settimane di fila",
+      "pr_month": "Sessioni in 30 giorni",
+      "pr_weekVolume": "Volume della settimana",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "Serie per muscolo questa settimana",
+      "pr_setsHint": "Puntare a {{min}}-{{max}} serie per muscolo a settimana per progredire. I muscoli secondari contano come mezza serie.",
+      "pr_setsValue": "{{n}} serie",
+      "pr_records": "Record",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "1RM stimato",
+      "pr_weight": "Peso corporeo",
+      "pr_weightEmpty": "Registrare almeno due pesate nella scheda per seguire l'evoluzione del peso.",
+      "pr_weightSince": "Dal {{date}}",
+      "pr_history": "Storico",
+      "pr_minutes": "{{n}} min",
+      "pr_sets_one": "{{count}} serie",
+      "pr_sets_other": "{{count}} serie",
+      "pr_minLabel": "Minuti",
+      "pr_setsLabel": "Serie",
+      "pr_volumeKg": "Volume (kg)",
+      "pr_volumeTons": "Volume (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} ripetizioni",
+      "pr_setSec": "{{s}} s",
+      "pr_delete": "Eliminare questa sessione",
+      "pr_deleteTitle": "Eliminare questa sessione?",
+      "pr_deleteText": "La sessione e le sue serie verranno tolte dallo storico. Questa azione è definitiva.",
+      "pr_deleteConfirm": "Eliminare",
+      "pr_cancel": "Annullare",
+      "ed_equipment": "Attrezzatura",
+      "ed_type": "Tipo",
+      "ed_kindPoly": "Multiarticolare",
+      "ed_kindIso": "Isolamento",
+      "ed_tip": "Il consiglio",
+      "ed_emptyTitle": "Non ancora eseguito",
+      "ed_emptyText": "Eseguire questo esercizio durante una sessione per seguire qui record e progressi.",
+      "ed_record": "Il Suo record",
+      "ed_oneRm": "1RM stimato",
+      "ed_bestSet": "Serie migliore",
+      "ed_sessions_one": "Sessione",
+      "ed_sessions_other": "Sessioni",
+      "ed_chartRm": "Progressione del 1RM stimato",
+      "ed_chartSec": "Progressione della durata mantenuta",
+      "ed_recent": "Ultime sessioni",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} ripetizioni",
+      "ed_setSec": "{{s}} s",
+      "ed_setSecKg": "{{s}} s, {{kg}} kg"
     }
   },
   "counts": {

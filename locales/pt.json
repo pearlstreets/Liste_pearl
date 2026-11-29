@@ -1177,7 +1177,8 @@
     "nav": {
       "week": "A minha semana",
       "shop": "Compras",
-      "discover": "Receitas"
+      "discover": "Receitas",
+      "muscu": "Fitness"
     },
     "common": {
       "back": "Voltar",
@@ -2080,6 +2081,617 @@
       "fillCart": "Encher o carrinho {{name}}",
       "done": "Concluído",
       "error": "Ocorreu um erro, tente novamente."
+    },
+    "muscu": {
+      "title": "Musculação e nutrição",
+      "subtitle": "O seu peso ideal, as suas necessidades do dia e o que comer, a que horas e em que quantidade para atingir o seu objetivo.",
+      "formTitle": "O seu perfil desportivo",
+      "formHint": "Estes dados ficam no seu telemóvel. Quanto mais precisos, mais certeiro é o programa.",
+      "bodyFat": "Massa gorda em % (opcional)",
+      "bodyFatPlaceholder": "Por exemplo 18",
+      "bodyFatHint": "Se a conhece (balança, adipómetro, análises). Caso contrário, estimamos.",
+      "goal": "O seu objetivo",
+      "goal_masse": "Ganho de massa",
+      "goal_seche": "Definição",
+      "goal_recompo": "Recomposição",
+      "goal_maintien": "Manutenção",
+      "goalHint_masse": "Ganhar músculo com um ligeiro excedente de calorias, sem ganhar demasiada gordura.",
+      "goalHint_seche": "Perder gordura mantendo os músculos, graças a um défice controlado e muitas proteínas.",
+      "goalHint_recompo": "Perder um pouco de gordura e ganhar músculo ao mesmo tempo, com o peso quase estável.",
+      "goalHint_maintien": "Manter o seu peso e apoiar os seus treinos.",
+      "pace": "Ritmo",
+      "pace_doux": "Suave",
+      "pace_standard": "Padrão",
+      "pace_rapide": "Rápido",
+      "training": "Os seus treinos",
+      "trainDays": "Sessões por semana",
+      "trainMin": "Duração de uma sessão",
+      "minutes": "{{n}} min",
+      "trainHour": "Hora da sessão",
+      "wakeHour": "Hora de acordar",
+      "job": "O seu dia",
+      "job_assis": "Mais sentado",
+      "job_debout": "Muitas vezes em pé",
+      "job_physique": "Trabalho físico",
+      "meals": "Refeições por dia",
+      "seePlan": "Ver o meu programa",
+      "missing": "Indique o seu sexo, idade, altura e peso.",
+      "edit": "Editar",
+      "summary": "{{sex}}, {{age}} anos, {{h}} cm, {{w}} kg, {{n}} sessões por semana",
+      "body": "O seu corpo",
+      "bmi": "IMC",
+      "bmi_maigreur": "Baixo peso",
+      "bmi_normal": "Peso normal",
+      "bmi_surpoids": "Excesso de peso",
+      "bmi_obesite": "Obesidade",
+      "ideal": "Peso ideal",
+      "healthy": "Intervalo saudável de {{min}} a {{max}} kg",
+      "fat": "Massa gorda",
+      "estimated": "Estimada",
+      "lean": "Massa magra",
+      "kg": "{{n}} kg",
+      "idealNote": "O peso ideal é a média das fórmulas de Lorentz e Devine. Com muito músculo, um peso acima continua saudável: olhe antes para a massa gorda.",
+      "target": "O seu objetivo",
+      "targetWeight": "Peso pretendido",
+      "duration": "Duração estimada",
+      "weeks_one": "{{count}} semana",
+      "weeks_other": "{{count}} semanas",
+      "reach": "Por volta de {{date}}",
+      "noChange": "O peso muda pouco, o corpo muda",
+      "perWeek": "Por semana",
+      "maintenance": "Manutenção",
+      "kcal": "{{n}} kcal",
+      "bmr": "Metabolismo basal {{n}} kcal",
+      "targetNote_masse": "Aposte num ganho lento: acima disso, o que se acrescenta é sobretudo gordura.",
+      "targetNote_seche": "Peso pretendido calculado para manter a sua massa magra com uma massa gorda baixa e sustentável.",
+      "targetNote_recompo": "O seu peso fica próximo, a massa gorda desce e o músculo sobe. Acompanhe o perímetro da cintura.",
+      "targetNote_maintien": "Coma ao seu nível de manutenção e ajuste se o seu peso variar mais de 1 kg.",
+      "daily": "As suas necessidades do dia",
+      "dailyHint": "Mais hidratos de carbono nos dias de treino, menos nos dias de descanso, o mesmo total na semana.",
+      "trainDay": "Dia de treino",
+      "restDay": "Dia de descanso",
+      "protein": "Proteínas",
+      "carbs": "Hidratos de carbono",
+      "lipids": "Lípidos",
+      "g": "{{n}} g",
+      "extras": "Fibras {{fiber}} g, água {{water}} litros, proteínas {{pkg}} g por kg.",
+      "dayPlan": "O seu dia tipo",
+      "dayPlanHint": "Horas, alimentos e gramas para cobrir as suas necessidades.",
+      "meal_petitdej": "Pequeno-almoço",
+      "meal_collation": "Lanche",
+      "meal_dejeuner": "Almoço",
+      "meal_diner": "Jantar",
+      "meal_coucher": "Antes de dormir",
+      "meal_pre": "Antes da sessão",
+      "meal_post": "Depois da sessão",
+      "badge_pre": "Antes da sessão",
+      "badge_post": "Depois da sessão",
+      "mealMacros": "{{kcal}} kcal, proteínas {{p}} g, hidratos {{c}} g, lípidos {{f}} g",
+      "grams": "{{g}} g de {{name}}",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "(peso cru)",
+      "swaps": "Ou então {{list}}",
+      "dayTotal": "Total do dia {{kcal}} kcal, proteínas {{p}} g, hidratos {{c}} g, lípidos {{f}} g",
+      "recipes": "Receitas adaptadas",
+      "recipesHint": "Receitas da app ricas em proteínas, com a porção que corresponde à sua refeição.",
+      "recipesFor": "{{meal}}, cerca de {{kcal}} kcal e {{p}} g de proteínas",
+      "recipeMeta_one": "{{n}} porção, {{kcal}} kcal, {{p}} g de proteínas",
+      "recipeMeta_other": "{{n}} porções, {{kcal}} kcal, {{p}} g de proteínas",
+      "tracking": "Acompanhamento do peso",
+      "trackingHint": "Pese-se de manhã em jejum, 2 a 3 vezes por semana.",
+      "weightToday": "Peso de hoje em kg",
+      "add": "Adicionar",
+      "remove": "Eliminar esta pesagem",
+      "trend": "{{change}} kg em {{days}} dias, ou seja {{perWeek}} kg por semana",
+      "trendEmpty": "Após uma semana de pesagens, comparamos a sua evolução com o objetivo e dizemos-lhe se deve ajustar.",
+      "advice_ok": "Está no ritmo certo, continue assim.",
+      "advice_plus": "Está a avançar mais devagar do que o previsto: acrescente cerca de {{n}} kcal por dia, sobretudo em hidratos de carbono.",
+      "advice_moins": "Está a avançar mais depressa do que o previsto: retire cerca de {{n}} kcal por dia, sobretudo em hidratos de carbono ou lípidos.",
+      "tips": "Os bons hábitos",
+      "tip_protein": "Proteínas em cada refeição, de 20 a 40 g, distribuídas ao longo do dia.",
+      "tip_timing": "Uma refeição com hidratos e proteínas 1 h 30 antes da sessão, e outra na hora seguinte.",
+      "tip_sleep": "Durma de 7 a 9 horas: o músculo constrói-se durante a recuperação.",
+      "tip_water": "Beba regularmente, mais nos dias de treino.",
+      "tip_adjust": "Ajuste de 15 em 15 dias consoante o seu peso e o seu espelho, não dia a dia.",
+      "disclaimer": "Estimativa indicativa, não é aconselhamento médico. Em caso de problema de saúde, gravidez ou tratamento, peça conselho a um profissional.",
+      "ex": {
+        "developpe-couche": {
+          "name": "Supino reto com barra",
+          "tip": "Escápulas juntas, baixe a barra até a parte inferior do peito. Não faça a barra quicar no peito nem tire o glúteo do banco."
+        },
+        "developpe-incline-barre": {
+          "name": "Supino inclinado com barra",
+          "tip": "Banco a cerca de 30 graus, barra até a parte superior do peito. Evite arquear demais ou inclinar muito o banco."
+        },
+        "developpe-couche-halteres": {
+          "name": "Supino reto com halteres",
+          "tip": "Baixe os halteres até a altura do peito, cotovelos a cerca de 45 graus. Não abra os cotovelos a 90 graus."
+        },
+        "developpe-incline-halteres": {
+          "name": "Supino inclinado com halteres",
+          "tip": "Empurre aproximando levemente os halteres no topo. Não desça demais, pois sobrecarrega os ombros."
+        },
+        "developpe-machine": {
+          "name": "Supino na máquina",
+          "tip": "Ajuste o banco para que as pegadas fiquem na altura do peito. Não trave os cotovelos bruscamente no topo."
+        },
+        "dips": {
+          "name": "Mergulho nas paralelas",
+          "tip": "Incline o tronco para a frente e desça até 90 graus nos cotovelos. Não desça demais, pois sobrecarrega os ombros."
+        },
+        "pompes": {
+          "name": "Flexão de braço",
+          "tip": "Corpo firme da cabeça aos calcanhares. Não deixe a lombar afundar nem o quadril cair."
+        },
+        "ecarte-halteres": {
+          "name": "Crucifixo com halteres",
+          "tip": "Cotovelos levemente flexionados, abra em arco até sentir o alongamento. Não desça demais nem transforme em supino."
+        },
+        "ecarte-poulie": {
+          "name": "Crucifixo no cabo",
+          "tip": "Aproxime as mãos em arco, contraindo o peito. Mantenha os cotovelos fixos e não use impulso."
+        },
+        "pec-deck": {
+          "name": "Peck deck",
+          "tip": "Cotovelos na altura dos ombros, aproxime os braços contraindo o peito. Não projete os ombros para a frente."
+        },
+        "tractions": {
+          "name": "Barra fixa",
+          "tip": "Leve o peito em direção à barra juntando as escápulas. Evite balançar e tomar impulso."
+        },
+        "tirage-vertical": {
+          "name": "Puxada na frente",
+          "tip": "Leve a barra até a parte superior do peito, conduzindo com os cotovelos. Não se incline demais para trás."
+        },
+        "rowing-barre": {
+          "name": "Remada curvada com barra",
+          "tip": "Costas retas, tronco inclinado, leve a barra ao umbigo. Não arredonde as costas nem use impulso."
+        },
+        "rowing-haltere": {
+          "name": "Remada unilateral com halter",
+          "tip": "Costas retas, leve o cotovelo em direção ao quadril. Não gire o tronco para levantar mais peso."
+        },
+        "tirage-horizontal": {
+          "name": "Remada baixa no cabo",
+          "tip": "Peito alto, puxe até a parte inferior do abdômen juntando as escápulas. Não balance para a frente e para trás."
+        },
+        "rowing-inverse": {
+          "name": "Remada invertida",
+          "tip": "Corpo alinhado, leve o peito em direção à barra. Não deixe o quadril cair."
+        },
+        "souleve-de-terre": {
+          "name": "Levantamento terra",
+          "tip": "Costas neutras, barra rente às pernas, empurre o chão. Nunca arredonde a lombar nem puxe com os braços."
+        },
+        "pullover-poulie": {
+          "name": "Pullover no cabo",
+          "tip": "Braços quase estendidos, leve a barra em direção às coxas contraindo o dorso. Não flexione os cotovelos."
+        },
+        "pullover-haltere": {
+          "name": "Pullover com halter",
+          "tip": "Braços quase estendidos, baixe o halter atrás da cabeça até sentir o alongamento. Não arqueie a lombar."
+        },
+        "developpe-militaire": {
+          "name": "Desenvolvimento militar",
+          "tip": "Abdômen e glúteos contraídos, empurre a barra acima da cabeça. Não arqueie a lombar."
+        },
+        "developpe-halteres-assis": {
+          "name": "Desenvolvimento com halteres sentado",
+          "tip": "Costas apoiadas, empurre os halteres acima da cabeça. Não leve os cotovelos muito para trás."
+        },
+        "pompes-pike": {
+          "name": "Flexão pike",
+          "tip": "Quadril alto em V invertido, baixe a cabeça entre as mãos. Não apoie o peso no pescoço."
+        },
+        "elevations-laterales": {
+          "name": "Elevação lateral",
+          "tip": "Eleve os braços até a altura dos ombros, cotovelos levemente flexionados. Não balance o corpo nem encolha os ombros."
+        },
+        "elevations-laterales-poulie": {
+          "name": "Elevação lateral no cabo",
+          "tip": "Eleve o braço até a horizontal, cotovelo flexível. Evite inclinar o tronco e puxar com a mão."
+        },
+        "oiseau": {
+          "name": "Crucifixo inverso com halteres",
+          "tip": "Tronco inclinado com as costas retas, abra os braços para os lados. Não ajude com as costas nem use carga excessiva."
+        },
+        "face-pull": {
+          "name": "Face pull",
+          "tip": "Puxe a corda em direção ao rosto com os cotovelos altos, afastando as mãos. Não se incline para trás."
+        },
+        "curl-barre": {
+          "name": "Rosca direta com barra",
+          "tip": "Cotovelos junto ao corpo, suba a barra sem impulso. Não balance o tronco."
+        },
+        "curl-halteres": {
+          "name": "Rosca com halteres",
+          "tip": "Cotovelos fixos junto ao corpo, gire a palma para cima ao subir. Evite o impulso e os cotovelos avançando."
+        },
+        "curl-marteau": {
+          "name": "Rosca martelo",
+          "tip": "Palmas frente a frente, cotovelos fixos. Não balance o corpo e controle a descida."
+        },
+        "curl-incline": {
+          "name": "Rosca inclinada",
+          "tip": "Braços atrás do corpo no banco inclinado para alongar o bíceps. Não deixe os cotovelos avançarem."
+        },
+        "curl-poulie": {
+          "name": "Rosca no cabo",
+          "tip": "Cotovelos junto ao corpo, contraia no topo. Não se incline para trás para compensar."
+        },
+        "chin-up": {
+          "name": "Barra fixa supinada (chin-up)",
+          "tip": "Palmas voltadas para você, leve o queixo acima da barra. Evite balançar e descer bruscamente."
+        },
+        "developpe-serre": {
+          "name": "Supino pegada fechada",
+          "tip": "Mãos na largura dos ombros, cotovelos próximos ao corpo. Não use pegada muito estreita, que sobrecarrega os punhos."
+        },
+        "barre-front": {
+          "name": "Tríceps testa com barra",
+          "tip": "Cotovelos apontando para o teto e fixos, baixe em direção à testa. Não abra os cotovelos."
+        },
+        "extension-poulie": {
+          "name": "Tríceps na polia",
+          "tip": "Cotovelos junto ao corpo, estenda totalmente os braços. Não mova os ombros nem se incline sobre a pegada."
+        },
+        "extension-nuque-haltere": {
+          "name": "Tríceps francês com halter",
+          "tip": "Cotovelos próximos à cabeça, baixe o halter atrás da nuca. Não deixe os cotovelos abrirem."
+        },
+        "pompes-diamant": {
+          "name": "Flexão diamante",
+          "tip": "Mãos juntas sob o peito, cotovelos próximos ao corpo. Não arqueie a lombar."
+        },
+        "dips-banc": {
+          "name": "Mergulho no banco",
+          "tip": "Cotovelos para trás, desça até 90 graus nos cotovelos. Não desça demais, pois sobrecarrega o ombro."
+        },
+        "squat": {
+          "name": "Agachamento",
+          "tip": "Pés na largura dos ombros, leve o quadril para trás. Não deixe os joelhos entrarem e mantenha as costas neutras."
+        },
+        "presse": {
+          "name": "Leg press",
+          "tip": "Pés na largura dos ombros, desça até 90 graus nos joelhos. Não tire o quadril do apoio nem trave os joelhos."
+        },
+        "goblet-squat": {
+          "name": "Agachamento goblet",
+          "tip": "Halter junto ao peito, desça com o tronco ereto. Não tire os calcanhares do chão."
+        },
+        "fentes-halteres": {
+          "name": "Afundo com halteres",
+          "tip": "Passo longo, joelho de trás em direção ao chão, tronco ereto. Não deixe o joelho da frente entrar."
+        },
+        "squat-bulgare": {
+          "name": "Agachamento búlgaro",
+          "tip": "Pé de trás no banco, desça na vertical. Não deixe o joelho da frente colapsar para dentro."
+        },
+        "leg-extension": {
+          "name": "Cadeira extensora",
+          "tip": "Estenda as pernas com suavidade e contraia no topo. Não trave os joelhos com violência."
+        },
+        "squat-poids-corps": {
+          "name": "Agachamento livre sem peso",
+          "tip": "Peito alto, joelhos alinhados com os pés. Não tire os calcanhares do chão."
+        },
+        "fentes-poids-corps": {
+          "name": "Afundo sem peso",
+          "tip": "Tronco ereto, baixe o joelho de trás em direção ao chão. Evite o joelho entrando e passos curtos demais."
+        },
+        "souleve-roumain": {
+          "name": "Levantamento terra romeno",
+          "tip": "Pernas quase estendidas, quadril para trás, barra rente às pernas. Nunca arredonde as costas."
+        },
+        "souleve-roumain-halteres": {
+          "name": "Levantamento terra romeno com halteres",
+          "tip": "Quadril para trás, halteres rente às pernas até sentir o alongamento. Não arredonde as costas."
+        },
+        "leg-curl": {
+          "name": "Mesa flexora",
+          "tip": "Flexione as pernas sem tirar o quadril do apoio. Não use impulso."
+        },
+        "pont-une-jambe": {
+          "name": "Ponte unilateral",
+          "tip": "Empurre pelo calcanhar e alinhe quadril e coxa. Não arqueie a lombar."
+        },
+        "hip-thrust": {
+          "name": "Elevação pélvica (hip thrust)",
+          "tip": "Parte alta das costas no banco, empurre pelos calcanhares e contraia os glúteos no topo. Não arqueie a lombar."
+        },
+        "hip-thrust-haltere": {
+          "name": "Elevação pélvica com halter",
+          "tip": "Halter sobre o quadril, empurre pelos calcanhares. Não arqueie a lombar no topo."
+        },
+        "pont-fessier": {
+          "name": "Ponte de glúteos",
+          "tip": "Empurre pelos calcanhares e contraia os glúteos no topo. Não arqueie a lombar."
+        },
+        "abduction-machine": {
+          "name": "Cadeira abdutora",
+          "tip": "Abra as pernas sem impulso, tronco estável. Não incline o tronco para compensar."
+        },
+        "kickback-poulie": {
+          "name": "Coice no cabo",
+          "tip": "Leve a perna para trás contraindo o glúteo. Não arqueie a lombar."
+        },
+        "mollets-debout": {
+          "name": "Panturrilha em pé",
+          "tip": "Suba na ponta dos pés e pause no topo. Não quique."
+        },
+        "mollets-assis": {
+          "name": "Panturrilha sentado",
+          "tip": "Suba os calcanhares ao máximo e desça até o alongamento completo. Evite quicar."
+        },
+        "mollets-halteres": {
+          "name": "Panturrilha com halteres",
+          "tip": "Suba na ponta dos pés e pause no topo. Não quique."
+        },
+        "mollets-poids-corps": {
+          "name": "Panturrilha sem peso",
+          "tip": "Em um degrau, alongue bem embaixo e suba alto. Não quique."
+        },
+        "gainage": {
+          "name": "Prancha",
+          "tip": "Corpo alinhado, abdômen e glúteos contraídos. Não deixe o quadril cair nem subir."
+        },
+        "crunch": {
+          "name": "Abdominal crunch",
+          "tip": "Enrole o tronco contraindo o abdômen, pescoço relaxado. Não puxe o pescoço."
+        },
+        "releve-jambes": {
+          "name": "Elevação de pernas",
+          "tip": "Eleve as pernas basculando a pelve, sem impulso. Não arqueie a lombar."
+        },
+        "roue-abdos": {
+          "name": "Roda abdominal",
+          "tip": "Abdômen firme, avance devagar sem arquear as costas. Não vá além do que consegue voltar."
+        },
+        "crunch-poulie": {
+          "name": "Abdominal no cabo",
+          "tip": "De joelhos, enrole o tronco para baixo contraindo o abdômen. Não puxe com os braços."
+        }
+      },
+      "muscle_pectoraux": "Peitoral",
+      "muscle_dos": "Costas",
+      "muscle_epaules": "Ombros",
+      "muscle_biceps": "Bíceps",
+      "muscle_triceps": "Tríceps",
+      "muscle_quadriceps": "Quadríceps",
+      "muscle_ischios": "Posteriores da coxa",
+      "muscle_fessiers": "Glúteos",
+      "muscle_mollets": "Panturrilhas",
+      "muscle_abdos": "Abdômen",
+      "equip_barre": "Barra",
+      "equip_halteres": "Halteres",
+      "equip_machine": "Máquina",
+      "equip_poulie": "Polia",
+      "equip_poids-corps": "Peso corporal",
+      "kind_poly": "Multiarticular",
+      "kind_iso": "Isolamento",
+      "hub_title": "Musculação",
+      "hub_tab_seance": "Treino",
+      "hub_tab_programme": "Programa",
+      "hub_tab_progres": "Progresso",
+      "hub_tab_nutrition": "Nutrição",
+      "hub_perWeek_one": "{{count}} treino por semana",
+      "hub_perWeek_other": "{{count}} treinos por semana",
+      "hub_welcome": "O seu coach de musculação",
+      "hub_welcomeText": "Responda a algumas perguntas e preparamos o seu programa de treino e a sua alimentação.",
+      "hub_f1": "Um programa personalizado, de acordo com o seu equipamento e o seu nível",
+      "hub_f2": "Treinos guiados, com temporizador de descanso e cargas recomendadas",
+      "hub_f3": "Os seus recordes e o seu progresso, semana após semana",
+      "hub_f4": "O que comer, a que horas e em que quantidade",
+      "hub_build": "Criar o meu programa",
+      "hub_save": "Guardar",
+      "hub_updateTitle": "Adaptar o seu programa?",
+      "hub_updateText": "Os seus treinos por semana, o seu local ou o seu nível mudaram. Podemos refazer o seu programa em conformidade.",
+      "hub_keep": "Manter o atual",
+      "hub_update": "Adaptar",
+      "place": "Onde você treina?",
+      "place_salle": "Na academia",
+      "place_maison": "Em casa com halteres",
+      "place_poids-corps": "Sem equipamento",
+      "level": "O seu nível",
+      "level_debutant": "Iniciante",
+      "level_intermediaire": "Intermediário",
+      "level_avance": "Avançado",
+      "levelHint_debutant": "Menos de um ano de prática regular. Treinos mais curtos, movimentos básicos.",
+      "levelHint_intermediaire": "De um a três anos de prática. Mais volume e variedade.",
+      "levelHint_avance": "Mais de três anos de prática. Treinos completos e volume elevado.",
+      "split_full": "Corpo inteiro",
+      "split_haut": "Parte superior",
+      "split_bas": "Parte inferior",
+      "split_push": "Empurrar",
+      "split_pull": "Puxar",
+      "split_jambes": "Pernas",
+      "freeSession": "Treino livre",
+      "td_inProgress": "Treino em curso",
+      "td_setsDone": "{{done}} de {{all}} séries feitas",
+      "td_resume": "Retomar o treino",
+      "td_next": "Próximo treino",
+      "td_chosen": "Treino escolhido",
+      "td_minutes": "Cerca de {{n}} min",
+      "td_exercises_one": "{{count}} exercício",
+      "td_exercises_other": "{{count}} exercícios",
+      "td_more_one": "E mais {{count}} exercício",
+      "td_more_other": "E mais {{count}} exercícios",
+      "td_start": "Começar o treino",
+      "td_noProgram": "Ainda sem programa",
+      "td_noProgramHint": "Criamos o programa para você num instante, com base no seu perfil.",
+      "td_create": "Criar o meu programa",
+      "td_other": "Fazer outro treino",
+      "td_free": "Treino livre",
+      "td_week": "Esta semana",
+      "td_sessionsWeek": "treinos esta semana",
+      "td_streak_one": "semana seguida",
+      "td_streak_other": "semanas seguidas",
+      "td_month": "treinos em 30 dias",
+      "td_total": "treinos no total",
+      "td_last": "Último treino",
+      "td_min": "minutos",
+      "td_sets": "séries",
+      "td_volume": "kg levantados",
+      "td_food": "A sua alimentação de hoje",
+      "td_protein": "{{n}} g de proteínas",
+      "td_foodHint": "Ver o seu dia tipo e as suas receitas",
+      "wk_add_exercise": "Adicionar um exercício",
+      "wk_add_set": "Série",
+      "wk_back": "Voltar",
+      "wk_bw": "PC",
+      "wk_cancel": "Cancelar",
+      "wk_close": "Fechar",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "Anterior",
+      "wk_col_reps": "Reps",
+      "wk_col_sec": "Seg",
+      "wk_col_set": "Série",
+      "wk_discard": "Abandonar o treino",
+      "wk_discard_ok": "Abandonar",
+      "wk_discard_text": "As séries registadas não serão guardadas.",
+      "wk_discard_title": "Abandonar o treino?",
+      "wk_done_title": "Treino concluído",
+      "wk_empty_list_text": "Adicione um primeiro exercício para começar a registar as suas séries.",
+      "wk_empty_list_title": "Nenhum exercício por agora",
+      "wk_empty_text": "Nenhuma série foi validada, o treino não será guardado.",
+      "wk_empty_title": "Terminar mesmo assim?",
+      "wk_finish": "Terminar",
+      "wk_finish_confirm_text_one": "Falta {{count}} série por validar, ela não será guardada.",
+      "wk_finish_confirm_text_other": "Faltam {{count}} séries por validar, elas não serão guardadas.",
+      "wk_finish_confirm_title": "Terminar mesmo assim?",
+      "wk_last": "Última vez",
+      "wk_last_none": "Primeira vez, escolha uma carga confortável.",
+      "wk_menu": "Opções do exercício",
+      "wk_menu_down": "Descer",
+      "wk_menu_remove": "Retirar do treino",
+      "wk_menu_swap": "Substituir",
+      "wk_menu_swap_sub": "Outro exercício para o mesmo músculo",
+      "wk_menu_tip": "Dica",
+      "wk_menu_up": "Subir",
+      "wk_min": "{{n}} min",
+      "wk_minimize": "Reduzir o treino",
+      "wk_pick_all": "Todos",
+      "wk_pick_mine": "O meu equipamento",
+      "wk_pick_none": "Nenhum exercício corresponde à sua pesquisa.",
+      "wk_pick_search": "Pesquisar um exercício",
+      "wk_pick_title": "Escolher um exercício",
+      "wk_pr_1rm": "1RM estimado {{kg}} kg",
+      "wk_pr_prev": "Anterior {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "Sem novo recorde desta vez, a regularidade acaba sempre por compensar.",
+      "wk_prs_title": "Recordes batidos",
+      "wk_remove_set": "Série",
+      "wk_rest_label": "Descanso",
+      "wk_rest_label_ex": "Descanso, {{name}}",
+      "wk_rest_minus": "Retirar 15 segundos",
+      "wk_rest_pill": "Descanso {{time}}",
+      "wk_rest_plus": "Adicionar 15 segundos",
+      "wk_rest_skip": "Saltar",
+      "wk_sec": "{{n}} s",
+      "wk_set_check": "Validar a série {{n}}",
+      "wk_stat_exercises": "Exercícios",
+      "wk_stat_sets": "Séries",
+      "wk_stat_time": "Duração",
+      "wk_stat_volume": "Volume (kg)",
+      "wk_swap_none": "Nenhum outro exercício disponível com o seu equipamento.",
+      "wk_target_reps": "{{min}} a {{max}} reps",
+      "wk_target_sec": "{{min}} a {{max}} s",
+      "pg_emptyTitle": "O seu programa personalizado",
+      "pg_emptyText": "Preparamos os seus treinos com base na sua ficha: número de treinos, local, nível e objetivo. Poderá alterar tudo depois.",
+      "pg_create": "Criar o meu programa",
+      "pg_perWeek_one": "{{count}} treino por semana",
+      "pg_perWeek_other": "{{count}} treinos por semana",
+      "pg_summarySub": "Preparado com base na sua ficha, editável a qualquer momento.",
+      "pg_regenerate": "Regenerar",
+      "pg_library": "Biblioteca",
+      "pg_regenTitle": "Regenerar o programa?",
+      "pg_regenText": "Um novo programa substituirá o atual, com as suas alterações. O seu histórico de treinos é mantido.",
+      "pg_regenConfirm": "Substituir",
+      "pg_cancel": "Cancelar",
+      "pg_sessionsTitle": "Os seus treinos",
+      "pg_minutes": "{{n}} min",
+      "pg_exercises_one": "{{count}} exercício",
+      "pg_exercises_other": "{{count}} exercícios",
+      "pg_edit": "Editar o treino",
+      "pg_doneEditing": "Concluir as alterações",
+      "pg_editHint": "Toque num exercício para o ajustar, substituir ou retirar.",
+      "pg_showExercises": "Ver os exercícios",
+      "pg_hideExercises": "Ocultar os exercícios",
+      "pg_emptyDay": "Nenhum exercício neste treino por enquanto.",
+      "pg_addExercise": "Adicionar um exercício",
+      "pg_startDay": "Começar este treino",
+      "pg_inProgress": "Treino em curso",
+      "pg_seconds": "{{n}} s",
+      "pg_sets": "Séries",
+      "pg_repsMin": "Repetições mín.",
+      "pg_repsMax": "Repetições máx.",
+      "pg_holdMin": "Duração mín.",
+      "pg_holdMax": "Duração máx.",
+      "pg_rest": "Descanso",
+      "pg_moveUp": "Subir",
+      "pg_moveDown": "Descer",
+      "pg_replace": "Substituir por",
+      "pg_kindPoly": "Multiarticular",
+      "pg_kindIso": "Isolamento",
+      "pg_remove": "Retirar do treino",
+      "pr_emptyTitle": "O seu progresso começa aqui",
+      "pr_emptyText": "Conclua o seu primeiro treino para ver os seus recordes, as suas séries por músculo e a sua regularidade semana após semana.",
+      "pr_thisWeek": "Esta semana",
+      "pr_sessionsWord_one": "treino",
+      "pr_sessionsWord_other": "treinos",
+      "pr_weekDone": "Meta da semana atingida, parabéns.",
+      "pr_weekLeft_one": "Falta {{count}} treino para atingir a sua meta.",
+      "pr_weekLeft_other": "Faltam {{count}} treinos para atingir a sua meta.",
+      "pr_streak_one": "Semana seguida",
+      "pr_streak_other": "Semanas seguidas",
+      "pr_month": "Treinos em 30 dias",
+      "pr_weekVolume": "Volume da semana",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "Séries por músculo esta semana",
+      "pr_setsHint": "Procure fazer entre {{min}} e {{max}} séries por músculo e por semana para progredir. Os músculos secundários contam como meia série.",
+      "pr_setsValue": "{{n}} séries",
+      "pr_records": "Recordes",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "1RM estimado",
+      "pr_weight": "Peso corporal",
+      "pr_weightEmpty": "Registe pelo menos duas pesagens na sua ficha para acompanhar a evolução do seu peso.",
+      "pr_weightSince": "Desde {{date}}",
+      "pr_history": "Histórico",
+      "pr_minutes": "{{n}} min",
+      "pr_sets_one": "{{count}} série",
+      "pr_sets_other": "{{count}} séries",
+      "pr_minLabel": "Minutos",
+      "pr_setsLabel": "Séries",
+      "pr_volumeKg": "Volume (kg)",
+      "pr_volumeTons": "Volume (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} repetições",
+      "pr_setSec": "{{s}} s",
+      "pr_delete": "Eliminar este treino",
+      "pr_deleteTitle": "Eliminar este treino?",
+      "pr_deleteText": "O treino e as suas séries serão removidos do seu histórico. Esta ação é definitiva.",
+      "pr_deleteConfirm": "Eliminar",
+      "pr_cancel": "Cancelar",
+      "ed_equipment": "Equipamento",
+      "ed_type": "Tipo",
+      "ed_kindPoly": "Multiarticular",
+      "ed_kindIso": "Isolamento",
+      "ed_tip": "A dica",
+      "ed_emptyTitle": "Ainda não realizado",
+      "ed_emptyText": "Faça este exercício durante um treino para acompanhar aqui o seu recorde e o seu progresso.",
+      "ed_record": "O seu recorde",
+      "ed_oneRm": "1RM estimado",
+      "ed_bestSet": "Melhor série",
+      "ed_sessions_one": "Treino",
+      "ed_sessions_other": "Treinos",
+      "ed_chartRm": "Progressão do 1RM estimado",
+      "ed_chartSec": "Progressão da duração mantida",
+      "ed_recent": "Últimos treinos",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} repetições",
+      "ed_setSec": "{{s}} s",
+      "ed_setSecKg": "{{s}} s, {{kg}} kg"
     }
   },
   "counts": {
