@@ -24,7 +24,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 
 | cm | cm | 29 | écrit, contrôle OK |
 | es | es | 35 | écrit, contrôle OK |
-| pt | pt | 25 | écrit, contrôle OK |
+| pt | pt | 30 | écrit, contrôle OK |
 | ma | ma | 34 | écrit, contrôle OK |
 | lb | lb | 35 | écrit, contrôle OK |
 | tr | tr | 35 | écrit, contrôle OK |
@@ -49,7 +49,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | eg | eg | 23 | écrit, contrôle OK |
 | mg | mg | 20 | écrit, contrôle OK |
 | de | de | 30 | écrit, contrôle OK |
-| at | at | 15 | écrit, contrôle OK |
+| at | at | 20 | écrit, contrôle OK |
 | gh | gh | 23 | écrit, contrôle OK |
 | za | za | 23 | écrit, contrôle OK |
 | co | co | 25 | écrit, contrôle OK |
@@ -60,16 +60,16 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | il | il | 10 | écrit, contrôle OK |
 | sy | sy | 8 | écrit, contrôle OK |
 | am | am | 8 | écrit, contrôle OK |
-| se | se | 8 | écrit, contrôle OK |
+| se | se | 13 | écrit, contrôle OK |
 | no | no | 6 | écrit, contrôle OK |
 | dk | dk | 6 | écrit, contrôle OK |
 | fi | fi | 5 | écrit, contrôle OK |
 | pl | pl | 22 | écrit, contrôle OK |
-| hu | hu | 8 | écrit, contrôle OK |
+| hu | hu | 13 | écrit, contrôle OK |
 | cz | cz | 8 | écrit, contrôle OK |
-| ch | ch | 8 | écrit, contrôle OK |
-| be | be | 8 | écrit, contrôle OK |
-| nl | nl | 8 | écrit, contrôle OK |
+| ch | ch | 13 | écrit, contrôle OK |
+| be | be | 13 | écrit, contrôle OK |
+| nl | nl | 13 | écrit, contrôle OK |
 | ke | ke | 17 | écrit, contrôle OK |
 | tz | tz | 6 | écrit, contrôle OK |
 | ml | ml | 6 | écrit, contrôle OK |
