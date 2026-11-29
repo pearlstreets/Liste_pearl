@@ -1,6 +1,7 @@
-// Séance en cours, plein écran : une carte par exercice avec ses séries (charge, répétitions, validation),
-// minuteur de repos flottant, ajout et remplacement d'exercices, puis résumé et records à la fin.
-// Chaque changement passe par setActive, écrit tout de suite sur l'appareil.
+// Séance en cours, plein écran (écran « Atelier Vert ») : une série à la fois. L'application décide des
+// répétitions et de la charge, l'utilisateur touche « C'est fait » (ou « J'ai fait moins » pour saisir ce
+// qu'il a vraiment fait), le repos démarre tout seul. Le lecteur paysage (PlayerLandscape) suit le même
+// déroulé. Chaque changement passe par setActive, écrit tout de suite sur l'appareil.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
@@ -9,38 +10,39 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
-  KeyboardAvoidingView,
   Platform,
   Keyboard,
   Vibration,
   Linking,
+  Modal,
+  ImageBackground,
+  Pressable,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import {
+  A,
+  TYPE,
   Card,
-  MuscleTag,
-  Pill,
-  Stat,
-  Bar,
   IconBtn,
   Row,
   Sheet,
-  H2,
-  clock,
-  T,
-  MARCHE,
-  SERIF,
-  ask,
+  InfoLine,
+  BlackButton,
+  TextLink,
+  ProgressSegments,
+  RingTimer,
+  MuscleTag,
+  ask as askNative,
   keyboardDone,
 } from './kit';
-import { PrimaryButton, GhostButton } from '../ui';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
+import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
 import { lastPerformance, sessionExercise, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
+import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 
-const MAX_SETS = 15;
 // Apps de musique : lien de l'app, sinon le site.
 const MUSIC = [
   {
@@ -82,50 +84,17 @@ const parseReps = (txt) => {
   return Number.isInteger(v) && v >= 0 && v <= 1000 ? v : undefined;
 };
 
-/** Champ chiffré d'une série : texte libre pendant la saisie, valeur envoyée dès qu'elle est lisible. */
-const SetInput = memo(function SetInput({ value, onCommit, decimal, sep, placeholder, done }) {
-  const parse = decimal ? parseKg : parseReps;
-  const show = (v) => (v == null ? '' : decimal ? String(v).replace('.', sep) : String(v));
-  const [txt, setTxt] = useState(show(value));
-  useEffect(() => {
-    setTxt((cur) => (parse(cur) === value ? cur : show(value)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
-  return (
-    <TextInput
-      {...keyboardDone}
-      value={txt}
-      placeholder={placeholder}
-      placeholderTextColor={T.faint}
-      keyboardType={decimal ? 'decimal-pad' : 'number-pad'}
-      maxLength={decimal ? 6 : 4}
-      selectTextOnFocus
-      returnKeyType="done"
-      style={[s.input, done && s.inputDone]}
-      onChangeText={(v) => {
-        setTxt(v);
-        const n = parse(v);
-        if (n !== undefined && n !== value) onCommit(n);
-      }}
-      onEndEditing={() => {
-        if (parse(txt) === undefined) setTxt(show(value));
-      }}
-    />
-  );
-});
+/** Durée en secondes -> « 1 min 30 » ou « 45 s ». */
+const durLabel = (t, sec) => {
+  const v = Math.max(0, Math.round(sec));
+  if (v < 60) return t('muscu.wk_sec', { n: v });
+  const m = Math.floor(v / 60);
+  const r = v % 60;
+  return r ? t('muscu.av_wk_dur_ms', { m, s: r }) : t('muscu.av_wk_dur_m', { m });
+};
 
-/** Temps écoulé depuis le début de la séance, rafraîchi chaque seconde (isolé pour ne pas tout redessiner). */
-const Elapsed = memo(function Elapsed({ startedAt }) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <Text style={s.elapsed}>{clock((now - startedAt) / 1000)}</Text>;
-});
-
-/** Barre sombre du repos : compte à rebours sur une heure de fin (juste même si l'app a été mise en pause). */
-const RestBar = memo(function RestBar({ rest, bottom, label, onAdd, onSkip, onDone, t }) {
+/** Ligne de repos : anneau qui se vide, durée, suite de la séance. Vibre à la fin (heure de fin, juste même en pause). */
+const RestLine = memo(function RestLine({ rest, next, onAdd, onSkip, onDone, t }) {
   const [now, setNow] = useState(Date.now());
   const fini = useRef(false);
   useEffect(() => {
@@ -145,349 +114,198 @@ const RestBar = memo(function RestBar({ rest, bottom, label, onAdd, onSkip, onDo
   }, [rest.end, onDone]);
   const left = Math.max(0, (rest.end - now) / 1000);
   return (
-    <View style={[s.restWrap, { bottom }]} pointerEvents="box-none">
-      <View style={s.rest}>
-        <View style={s.restTop}>
-          <View style={{ flex: 1 }}>
-            <Text style={s.restLabel} numberOfLines={2}>
-              {label}
-            </Text>
-            <Text style={s.restClock}>{clock(Math.ceil(left))}</Text>
-          </View>
-          <TouchableOpacity
-            onPress={() => onAdd(-15)}
-            style={s.restBtn}
-            accessibilityRole="button"
-            accessibilityLabel={t('muscu.wk_rest_minus')}
-          >
-            <Text style={s.restBtnTxt}>-15</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => onAdd(15)}
-            style={s.restBtn}
-            accessibilityRole="button"
-            accessibilityLabel={t('muscu.wk_rest_plus')}
-          >
-            <Text style={s.restBtnTxt}>+15</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={onSkip}
-            style={[s.restBtn, s.restSkip]}
-            accessibilityRole="button"
-          >
-            <Text style={[s.restBtnTxt, { color: MARCHE.noir }]}>{t('muscu.wk_rest_skip')}</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={s.restBar}>
-          <Bar value={left} max={Math.max(1, rest.total)} height={4} color={MARCHE.vert} />
-        </View>
+    <View style={s.restLine}>
+      <RingTimer
+        progress={left / Math.max(1, rest.total)}
+        size={58}
+        thickness={6}
+        style={{ marginRight: 14 }}
+      >
+        <Text style={s.restSecs}>{Math.ceil(left)}</Text>
+      </RingTimer>
+      <View style={{ flex: 1 }}>
+        <Text style={s.restTitle} numberOfLines={1}>
+          {t('muscu.av_wk_rest_title', { time: durLabel(t, rest.total) })}
+        </Text>
+        <Text style={s.restSub} numberOfLines={1}>
+          {t('muscu.av_wk_rest_then', { next })}
+        </Text>
+      </View>
+      <View style={s.restSide}>
+        <TextLink label={t('muscu.av_wk_plus15')} onPress={() => onAdd(15)} />
+        <TextLink label={t('muscu.wk_rest_skip')} onPress={onSkip} />
       </View>
     </View>
   );
 });
 
-/** Une ligne de série : numéro, précédent, charge, répétitions, validation. */
-const SetRow = memo(function SetRow({
-  i,
-  j,
-  set,
-  prev,
-  ex,
-  sep,
-  onSet,
-  onToggle,
-  t,
-  possible,
-  possibleTxt,
-  sideTxt,
-}) {
-  const done = set.done;
+/** Petite fenêtre « J'ai fait moins » (ou charge à choisir) : répétitions et charge réellement faites. */
+function LessSheet({ ctx, ex, onClose, onSave, t, sep }) {
+  const sec = !!ex && ex.unit === 'sec';
+  const showKg = !!ex && !ex.bw && !sec;
+  const [reps, setReps] = useState('');
+  const [kg, setKg] = useState('');
+  useEffect(() => {
+    if (!ctx) return;
+    setReps(String(ctx.reps ?? ''));
+    setKg(ctx.kg > 0 ? String(ctx.kg).replace('.', sep) : '');
+  }, [ctx, sep]);
+  const r = parseReps(reps);
+  const g = showKg ? parseKg(kg) : 0;
+  const ok =
+    r !== undefined && r !== null && r > 0 && g !== undefined && (g !== null || !ctx?.needKg);
   return (
-    <>
-      <View style={[s.setRow, done && s.setRowDone]}>
-        <View style={[s.setNum, done && s.setNumDone]}>
-          <Text style={[s.setNumTxt, done && { color: '#fff' }]}>{j + 1}</Text>
-        </View>
-        <Text style={s.prev} numberOfLines={1}>
-          {prev}
-        </Text>
-        <View style={s.cell}>
-          <SetInput
-            value={set.kg}
-            decimal
-            sep={sep}
-            done={done}
-            placeholder={ex.bw ? t('muscu.wk_bw') : '0'}
-            onCommit={(kg) => onSet(i, j, { kg })}
-          />
-        </View>
-        <View style={s.cell}>
-          <SetInput
-            value={set.reps}
-            done={done}
-            placeholder="0"
-            onCommit={(reps) => onSet(i, j, { reps })}
-          />
-        </View>
-        <TouchableOpacity
-          onPress={() => onToggle(i, j)}
-          activeOpacity={0.8}
-          hitSlop={6}
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: done }}
-          accessibilityLabel={t('muscu.wk_set_check', { n: j + 1 })}
-          style={[s.check, done && s.checkDone]}
-        >
-          <Ionicons name="checkmark" size={24} color={done ? '#fff' : T.faint} />
-        </TouchableOpacity>
-      </View>
-      {possibleTxt || sideTxt ? (
-        <View style={s.plates}>
-          {possibleTxt ? (
-            <TouchableOpacity
-              onPress={() => onSet(i, j, { kg: possible })}
-              activeOpacity={0.75}
-              hitSlop={6}
-              accessibilityRole="button"
-              style={[s.plateChip, s.plateChipTap]}
-            >
-              <Ionicons name="sparkles-outline" size={12} color={T.brandDark} />
-              <Text style={[s.plateTxt, s.plateTap]}>{possibleTxt}</Text>
-            </TouchableOpacity>
-          ) : null}
-          {sideTxt ? (
-            <View style={s.plateChip}>
-              <Ionicons name="disc-outline" size={12} color={T.muted} />
-              <Text style={s.plateTxt} numberOfLines={2}>
-                {sideTxt}
-              </Text>
-            </View>
-          ) : null}
-        </View>
-      ) : null}
-    </>
-  );
-});
-
-const ExerciseCard = memo(function ExerciseCard({
-  i,
-  x,
-  last,
-  fmtSet,
-  fmtLast,
-  sep,
-  onSet,
-  onToggle,
-  onAddSet,
-  onRemoveSet,
-  onMenu,
-  exName,
-  muscleName,
-  t,
-  plateHint,
-}) {
-  const ex = exerciseById(x.exId);
-  if (!ex) return null;
-  const sec = ex.unit === 'sec';
-  const doneCount = x.sets.filter((st) => st.done).length;
-  const allDone = x.sets.length > 0 && doneCount === x.sets.length;
-  const canRemove = x.sets.some((st) => !st.done);
-  return (
-    <Card style={s.exCard}>
-      <View style={s.exHead}>
-        <View style={{ flex: 1 }}>
-          <View style={s.exTitleRow}>
-            <Text style={s.exName} numberOfLines={2}>
-              {exName(x.exId)}
-            </Text>
-            {allDone ? (
-              <Ionicons
-                name="checkmark-circle"
-                size={20}
-                color={MARCHE.vert}
-                style={{ marginLeft: 6 }}
-              />
-            ) : null}
-          </View>
-          <View style={s.exTags}>
-            <MuscleTag muscle={ex.muscle} label={muscleName(ex.muscle)} small />
-            {x.repsMin != null ? (
-              <Pill
-                icon="flag-outline"
-                label={t(sec ? 'muscu.wk_target_sec' : 'muscu.wk_target_reps', {
-                  min: x.repsMin,
-                  max: x.repsMax ?? x.repsMin,
-                })}
-              />
-            ) : null}
-            <Pill icon="timer-outline" label={t('muscu.wk_rest_pill', { time: clock(x.rest) })} />
-          </View>
-        </View>
-        <IconBtn name="ellipsis-horizontal" onPress={() => onMenu(i)} label={t('muscu.wk_menu')} />
-      </View>
-
-      <View style={s.lastBox}>
-        <Ionicons name="time-outline" size={15} color={T.muted} style={{ marginRight: 6 }} />
-        <Text style={s.lastTxt} numberOfLines={2}>
-          {last ? (
-            <>
-              <Text style={{ fontWeight: '700' }}>{t('muscu.wk_last')} </Text>
-              {fmtLast(last.sets, ex)}
-            </>
-          ) : (
-            t('muscu.wk_last_none')
-          )}
-        </Text>
-      </View>
-
-      <View style={s.tHead}>
-        <Text style={[s.th, { width: 34 }]} numberOfLines={1}>
-          #
-        </Text>
-        <Text style={[s.th, s.prevHead]}>{t('muscu.wk_col_prev')}</Text>
-        <Text style={[s.th, s.cellHead]}>{t(ex.bw ? 'muscu.wk_col_lest' : 'muscu.wk_col_kg')}</Text>
-        <Text style={[s.th, s.cellHead]}>{t(sec ? 'muscu.wk_col_sec' : 'muscu.wk_col_reps')}</Text>
-        <View style={{ width: 48 }} />
-      </View>
-      {x.sets.map((st, j) => {
-        const p = last && last.sets[j];
-        const h = plateHint(x.exId, st.kg);
-        return (
-          <SetRow
-            possible={h.possible}
-            possibleTxt={h.possibleTxt}
-            sideTxt={h.sideTxt}
-            key={j}
-            i={i}
-            j={j}
-            set={st}
-            ex={ex}
-            prev={p ? fmtSet(p, ex) : ''}
-            sep={sep}
-            onSet={onSet}
-            onToggle={onToggle}
-            t={t}
-          />
-        );
-      })}
-
-      <View style={s.setBtns}>
-        <TouchableOpacity
-          onPress={() => onAddSet(i)}
-          disabled={x.sets.length >= MAX_SETS}
-          style={[s.setBtn, x.sets.length >= MAX_SETS && { opacity: 0.4 }]}
-          accessibilityRole="button"
-        >
-          <Ionicons name="add" size={18} color={T.brandDark} />
-          <Text style={s.setBtnTxt}>{t('muscu.wk_add_set')}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => onRemoveSet(i)}
-          disabled={!canRemove}
-          style={[s.setBtn, s.setBtnGrey, !canRemove && { opacity: 0.4 }]}
-          accessibilityRole="button"
-        >
-          <Ionicons name="remove" size={18} color={T.muted} />
-          <Text style={[s.setBtnTxt, { color: T.muted }]}>{t('muscu.wk_remove_set')}</Text>
-        </TouchableOpacity>
-      </View>
-    </Card>
-  );
-});
-
-/** Résumé affiché après « Terminer » : durée, séries, volume, exercices, records battus. */
-function Summary({ result, onClose, insets }) {
-  const { t, exName, dayName, fmt } = useMuscu();
-  const { session, prs } = result;
-  const st = sessionStats(session);
-  const setTxt = (kg, reps, exId) => {
-    const ex = exerciseById(exId);
-    const r = ex && ex.unit === 'sec' ? t('muscu.wk_sec', { n: reps }) : `${reps}`;
-    return kg > 0
-      ? `${fmt(kg)} kg × ${r}`
-      : ex && ex.unit === 'sec'
-        ? r
-        : `${t('muscu.wk_bw')} × ${r}`;
-  };
-  return (
-    <ScrollView
-      contentContainerStyle={[
-        s.sumWrap,
-        { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 },
-      ]}
-      showsVerticalScrollIndicator={false}
+    <Sheet
+      visible={!!ctx}
+      onClose={onClose}
+      title={t(ctx && ctx.needKg ? 'muscu.av_wk_kg_title' : 'muscu.av_wk_less_title')}
     >
-      <View style={s.sumIcon}>
-        <Ionicons name="checkmark" size={52} color="#fff" />
+      <View style={s.lessRow}>
+        <View style={[s.lessCol, showKg && { marginRight: 12 }]}>
+          <Text style={s.lessLab}>
+            {t(sec ? 'muscu.av_wk_field_secs' : 'muscu.av_wk_field_reps')}
+          </Text>
+          <TextInput
+            {...keyboardDone}
+            value={reps}
+            onChangeText={setReps}
+            keyboardType="number-pad"
+            maxLength={4}
+            selectTextOnFocus
+            returnKeyType="done"
+            style={s.lessInput}
+          />
+        </View>
+        {showKg ? (
+          <View style={s.lessCol}>
+            <Text style={s.lessLab}>{t('muscu.av_wk_field_kg')}</Text>
+            <TextInput
+              {...keyboardDone}
+              value={kg}
+              onChangeText={setKg}
+              keyboardType="decimal-pad"
+              maxLength={6}
+              selectTextOnFocus
+              returnKeyType="done"
+              style={s.lessInput}
+            />
+          </View>
+        ) : null}
       </View>
-      <Text style={s.sumTitle}>{t('muscu.wk_done_title')}</Text>
-      <Text style={s.sumSub}>{dayName(session)}</Text>
-
-      <Card style={s.sumStats}>
-        <Stat
-          icon="time-outline"
-          value={t('muscu.wk_min', { n: st.minutes })}
-          label={t('muscu.wk_stat_time')}
-        />
-        <Stat icon="layers-outline" value={String(st.sets)} label={t('muscu.wk_stat_sets')} />
-        <Stat
-          icon="barbell-outline"
-          value={`${fmt(st.volume, 0)}`}
-          label={t('muscu.wk_stat_volume')}
-        />
-        <Stat
-          icon="list-outline"
-          value={String(st.exercises)}
-          label={t('muscu.wk_stat_exercises')}
-        />
-      </Card>
-
-      <H2>{t('muscu.wk_prs_title')}</H2>
-      {prs.length ? (
-        <Card>
-          {prs.map((pr, n) => {
-            const ex = exerciseById(pr.exId);
-            const sec = ex && ex.unit === 'sec';
-            return (
-              <View key={pr.exId} style={[s.prRow, n > 0 && s.prSep]}>
-                <View style={s.prIcon}>
-                  <Ionicons name="trophy" size={20} color="#B98A00" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={s.prName} numberOfLines={2}>
-                    {exName(pr.exId)}
-                  </Text>
-                  <Text style={s.prMain}>{setTxt(pr.kg, pr.reps, pr.exId)}</Text>
-                  {!sec && pr.oneRm > 0 ? (
-                    <Text style={s.prSub}>{t('muscu.wk_pr_1rm', { kg: fmt(pr.oneRm) })}</Text>
-                  ) : null}
-                  {pr.prev ? (
-                    <Text style={s.prSub}>
-                      {t('muscu.wk_pr_prev', { value: setTxt(pr.prev.kg, pr.prev.reps, pr.exId) })}
-                    </Text>
-                  ) : null}
-                </View>
-              </View>
-            );
-          })}
-        </Card>
-      ) : (
-        <Card>
-          <Text style={s.prNone}>{t('muscu.wk_prs_none')}</Text>
-        </Card>
-      )}
-
-      <PrimaryButton
-        label={t('muscu.wk_close')}
-        icon="checkmark"
-        onPress={onClose}
-        style={{ marginTop: 28 }}
+      <BlackButton
+        label={t('muscu.av_wk_save')}
+        disabled={!ok}
+        height={54}
+        style={{ marginTop: 18 }}
+        onPress={() => onSave({ reps: r, kg: showKg ? g : undefined })}
       />
-    </ScrollView>
+    </Sheet>
   );
 }
 
-export default function WorkoutScreen({ onClose }) {
+/** Charge de la série j : la sienne, sinon celle de la série précédente faite de la séance (0 si aucune). */
+const kgFor = (x, j) => {
+  if (!x || !x.sets[j]) return 0;
+  if (x.sets[j].kg > 0) return x.sets[j].kg;
+  for (let n = j - 1; n >= 0; n--) if (x.sets[n].done && x.sets[n].kg > 0) return x.sets[n].kg;
+  return 0;
+};
+
+/** « 24 kg x 10 » : une série pour le texte « Dernière fois » et le bilan. */
+const setLine = (t, fmt, st, ex) => {
+  const r = ex && ex.unit === 'sec' ? t('muscu.wk_sec', { n: st.reps }) : `${st.reps}`;
+  if (st.kg > 0) return `${fmt(st.kg)} kg x ${r}`;
+  return ex && ex.unit === 'sec' ? r : `${t('muscu.wk_bw')} x ${r}`;
+};
+
+/** Bilan de séance (écran 10) : trophée, chiffres, repas conseillé, prochaine séance. */
+const IMG_HERO = require('../../../assets/muscu/hero-green.png');
+
+function Summary({ result, onClose, insets }) {
+  const { t, exName, fmt, profile, weekdays, lang } = useMuscu();
+  const { session, prs } = result;
+  const st = sessionStats(session);
+  const best = prs[0];
+  const post = useMemo(() => {
+    const jour = idealDay(profile);
+    return jour.find((e) => e.kind === 'post') || jour.find((e) => e.kind === 'diner');
+  }, [profile]);
+  // Prochaine séance : le prochain jour d'entraînement choisi, à l'heure habituelle.
+  const nextTxt = useMemo(() => {
+    for (let d = 1; d <= 7; d++) {
+      const date = new Date(Date.now() + d * 86400000);
+      if (weekdays.includes((date.getDay() + 6) % 7)) {
+        const w =
+          d === 1
+            ? t('muscu.av_wk_tomorrow')
+            : (() => {
+                const n = date.toLocaleDateString(lang, { weekday: 'long' });
+                return n.charAt(0).toUpperCase() + n.slice(1);
+              })();
+        return `${w} ${hourLabel(profile.trainHour * 60)}`;
+      }
+    }
+    return '';
+  }, [weekdays, lang, profile.trainHour, t]);
+  return (
+    <View style={s.sumWrap}>
+      <ScrollView
+        contentContainerStyle={{
+          paddingTop: insets.top + 32,
+          paddingHorizontal: 20,
+          paddingBottom: 24,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={s.sumKicker}>{t('muscu.wk_done_title')}</Text>
+        <Text style={TYPE.h1}>{t('muscu.av_wk_well_done')}</Text>
+        <ImageBackground source={IMG_HERO} resizeMode="cover" style={s.sumHero}>
+          <Ionicons name="trophy" size={78} color="#F2B630" />
+          <Text style={s.sumHeroTitle}>
+            {prs.length
+              ? t('muscu.av_wk_record', { count: prs.length })
+              : t('muscu.av_wk_no_record')}
+          </Text>
+          <Text style={s.sumHeroSub} numberOfLines={2}>
+            {best
+              ? `${exName(best.exId)}, ${setLine(t, fmt, best, exerciseById(best.exId))}`
+              : t('muscu.av_wk_no_record_sub')}
+          </Text>
+        </ImageBackground>
+        <View style={s.sumStats}>
+          {[
+            [t('muscu.wk_stat_time'), String(st.minutes), 'min'],
+            [t('muscu.av_wk_stat_volume'), fmt(st.volume, 0), 'kg'],
+            [t('muscu.wk_stat_sets'), String(st.sets), ''],
+          ].map(([label, value, unit], i) => (
+            <View key={label} style={[s.sumStatCol, i > 0 && s.sumStatDiv]}>
+              <Text style={s.sumStatLab} numberOfLines={1}>
+                {label}
+              </Text>
+              <Text style={s.sumStatVal} numberOfLines={1} adjustsFontSizeToFit>
+                {value}
+                {unit ? <Text style={s.sumStatUnit}>{` ${unit}`}</Text> : null}
+              </Text>
+            </View>
+          ))}
+        </View>
+        <View style={{ marginTop: 14 }}>
+          {post ? (
+            <InfoLine first label={t('muscu.av_wk_meal')} value={hourLabel(post.at)} />
+          ) : null}
+          {nextTxt ? (
+            <InfoLine first={!post} label={t('muscu.av_wk_next_session')} value={nextTxt} />
+          ) : null}
+        </View>
+      </ScrollView>
+      <View style={[s.footer, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
+        <BlackButton label={t('muscu.wk_close')} onPress={onClose} />
+      </View>
+    </View>
+  );
+}
+
+export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
   const {
     profile,
@@ -499,7 +317,6 @@ export default function WorkoutScreen({ onClose }) {
     exName,
     exTip,
     muscleName,
-    dayName,
     fmt,
     t,
     ownedFor,
@@ -507,14 +324,23 @@ export default function WorkoutScreen({ onClose }) {
     loadFor,
     snapFor,
   } = useMuscu();
-  const [rest, setRest] = useState(null); // { end, total, exId }
+  const [rest, setRest] = useState(null); // { end, total, fromI }
   const [menu, setMenu] = useState(null); // { i, mode: 'main' | 'tip' | 'swap' }
   const [picker, setPicker] = useState(false);
   const [summary, setSummary] = useState(null);
+  const [confirm, setConfirm] = useState(null);
+  /** Confirmation : fenêtre maison sur le web (Alert y est muet, window.confirm peut être bloqué). */
+  const ask = (title, text, buttons = []) => {
+    if (Platform.OS !== 'web') return askNative(title, text, buttons);
+    setConfirm({ title, text, buttons });
+    return undefined;
+  };
   const [busy, setBusy] = useState(false);
   const [music, setMusic] = useState(false);
+  const [less, setLess] = useState(null); // { i, j, reps, kg, needKg }
+  const [player, setPlayer] = useState(false);
 
-  // Dernière version de la séance, pour des rappels stables (les cartes ne se redessinent pas pour rien).
+  // Dernière version de la séance, pour des rappels stables.
   const ref = useRef(active);
   ref.current = active;
   const update = useCallback(
@@ -544,68 +370,34 @@ export default function WorkoutScreen({ onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [log, startedAt, active && active.exercises.map((x) => x.exId).join('|')]);
 
-  /* ----------------------------------------- formats ----------------------------------------- */
-
-  const fmtSet = useCallback(
-    (st, ex) => {
-      const r = ex.unit === 'sec' ? t('muscu.wk_sec', { n: st.reps }) : `${st.reps}`;
-      if (st.kg > 0) return `${fmt(st.kg)} × ${r}`;
-      return ex.unit === 'sec' ? r : `${t('muscu.wk_bw')} × ${r}`;
-    },
-    [fmt, t]
-  );
-  /** « 60 kg × 8, 8, 7 » : séries regroupées par charge. */
-  const fmtLast = useCallback(
-    (sets, ex) => {
-      const groups = [];
-      for (const st of sets) {
-        const g = groups[groups.length - 1];
-        if (g && g.kg === (st.kg || 0)) g.reps.push(st.reps);
-        else groups.push({ kg: st.kg || 0, reps: [st.reps] });
-      }
-      return groups
-        .map((g) => {
-          const r = g.reps
-            .map((n) => (ex.unit === 'sec' ? t('muscu.wk_sec', { n }) : String(n)))
-            .join(', ');
-          if (g.kg > 0) return `${fmt(g.kg)} kg × ${r}`;
-          return ex.unit === 'sec' ? r : `${t('muscu.wk_bw')} × ${r}`;
-        })
-        .join(' · ');
-    },
-    [fmt, t]
-  );
-
   /* ----------------------------------------- disques ----------------------------------------- */
 
   // Lieu de la séance : charges réalisables (haltères, barre, disques) d'après le matériel.
   const where = whereOf(active);
   const owned = ownedFor(active);
   const snap = useMemo(() => snapFor(where), [snapFor, where]);
-  /** Aide d'une série : charge réalisable si elle diffère, et disques d'un côté. */
-  const plateHint = useCallback(
-    (exId, kg) => {
-      const none = { possible: null, possibleTxt: '', sideTxt: '' };
-      if (!(kg > 0)) return none;
-      const l = loadFor(exId, kg, where);
-      if (!l) return none;
-      const ex = exerciseById(exId);
-      const out = { ...none };
-      if (Math.abs(l.kg - kg) > 1e-6) {
-        out.possible = l.kg;
-        out.possibleTxt = t('muscu.v2_possible', { kg: fmt(l.kg, 2) });
-      }
-      if (l.perSide && l.perSide.length) {
-        const list = l.perSide.map((p) => fmt(p, 2)).join(' + ');
-        out.sideTxt = t(
-          ex && ex.equip === 'halteres' ? 'muscu.v2_sideDumbbell' : 'muscu.v2_sideBar',
-          { list }
-        );
-      }
-      return out;
-    },
-    [loadFor, where, fmt, t]
-  );
+  /** Aide d'une charge : valeur réalisable si elle diffère, disques d'un côté. */
+  const plateHint = (exId, kg) => {
+    const none = { possible: null, possibleTxt: '', sideTxt: '', plates: [] };
+    if (!(kg > 0)) return none;
+    const l = loadFor(exId, kg, where);
+    if (!l) return none;
+    const ex = exerciseById(exId);
+    const out = { ...none };
+    if (Math.abs(l.kg - kg) > 1e-6) {
+      out.possible = l.kg;
+      out.possibleTxt = t('muscu.v2_possible', { kg: fmt(l.kg, 2) });
+    }
+    if (l.perSide && l.perSide.length) {
+      const list = l.perSide.map((p) => fmt(p, 2)).join(' + ');
+      out.plates = l.perSide;
+      out.sideTxt =
+        ex && ex.equip === 'halteres'
+          ? t('muscu.v2_sideDumbbell', { list })
+          : t('muscu.av_wk_side', { list });
+    }
+    return out;
+  };
 
   /* ----------------------------------------- séries ----------------------------------------- */
 
@@ -618,75 +410,96 @@ export default function WorkoutScreen({ onClose }) {
     [patchEx]
   );
 
-  const startRest = useCallback((sec, exId) => {
-    const total = Math.max(5, sec || 90);
-    setRest({ end: Date.now() + total * 1000, total, exId });
-  }, []);
+  const total = active ? active.exercises.reduce((n, x) => n + x.sets.length, 0) : 0;
+  const done = active
+    ? active.exercises.reduce((n, x) => n + x.sets.filter((st) => st.done).length, 0)
+    : 0;
 
-  const onToggle = useCallback(
-    (i, j) => {
-      const cur = ref.current;
-      const x = cur && cur.exercises[i];
-      const st = x && x.sets[j];
-      if (!st) return;
-      const done = !st.done;
-      const patch = { done };
-      // Validée sans répétitions saisies : on reprend la cible basse (ou la série d'avant).
-      if (done && !(st.reps > 0)) {
-        const avant = x.sets[j - 1];
-        patch.reps = (avant && avant.reps) || x.repsMin || 1;
-      }
-      onSet(i, j, patch);
-      if (done) {
-        Keyboard.dismiss();
-        startRest(x.rest, x.exId);
-      }
-    },
-    [onSet, startRest]
-  );
+  const doFinish = async () => {
+    setBusy(true);
+    setRest(null);
+    try {
+      const r = await finish();
+      if (!r || r.empty) onClose();
+      else setSummary(r);
+    } finally {
+      setBusy(false);
+    }
+  };
 
-  const onAddSet = useCallback(
-    (i) =>
-      patchEx(i, (x) => {
-        if (x.sets.length >= MAX_SETS) return x;
-        const d = x.sets[x.sets.length - 1];
-        const ex = exerciseById(x.exId);
-        const n = d
-          ? { kg: d.kg, reps: d.reps, done: false }
-          : { kg: ex && ex.bw ? 0 : null, reps: x.repsMin, done: false };
-        return { ...x, sets: [...x.sets, n] };
+  /** Valide la série (i, j) avec les valeurs prescrites ou saisies, puis repos ou fin de séance. */
+  const validate = (i, j, vals = {}) => {
+    const cur = ref.current;
+    const x = cur && cur.exercises[i];
+    const st = x && x.sets[j];
+    if (!st) return;
+    const patch = { done: true, reps: vals.reps != null ? vals.reps : targetOf(x, st) };
+    if (vals.kg !== undefined) patch.kg = vals.kg;
+    else if (!(st.kg > 0) && kgFor(x, j) > 0) patch.kg = kgFor(x, j);
+    onSet(i, j, patch);
+    Keyboard.dismiss();
+    if (!findCursor(ref.current)) {
+      doFinish();
+      return;
+    }
+    const sec = Math.max(5, x.rest || 90);
+    setRest({ end: Date.now() + sec * 1000, total: sec, fromI: i });
+  };
+
+  const cursor = findCursor(active);
+  // Pendant le repos qui précède un autre exercice, la carte garde l'exercice qu'on vient de faire : elle ne
+  // change qu'à la fin du repos.
+  const holdPrev = !!(rest && cursor && cursor.i !== rest.fromI && active.exercises[rest.fromI]);
+  const vcur = holdPrev
+    ? { i: rest.fromI, j: Math.max(0, active.exercises[rest.fromI].sets.length - 1) }
+    : cursor;
+  const cx = vcur && active.exercises[vcur.i];
+  const cstRaw = cx && cx.sets[vcur.j];
+  const cst = cstRaw && { ...cstRaw, kg: kgFor(cx, vcur.j) };
+  const cex = cx && exerciseById(cx.exId);
+
+  const onDonePress = () => {
+    if (!cursor) return;
+    if (holdPrev) {
+      setRest(null);
+      return;
+    }
+    const needKg = !!cex && !cex.bw && cex.unit !== 'sec' && !(cst.kg > 0);
+    if (needKg) {
+      setLess({ i: cursor.i, j: cursor.j, reps: targetOf(cx, cst), kg: 0, needKg: true });
+      return;
+    }
+    validate(cursor.i, cursor.j);
+  };
+  const onLessPress = () => {
+    if (!cursor) return;
+    if (holdPrev) {
+      setRest(null);
+      return;
+    }
+    setLess({
+      i: cursor.i,
+      j: cursor.j,
+      reps: targetOf(cx, cst),
+      kg: cst.kg || 0,
+      needKg: false,
+    });
+  };
+
+  const restAdd = useCallback(
+    (d) =>
+      setRest((r) => {
+        if (!r) return r;
+        const end = r.end + d * 1000;
+        const left = (end - Date.now()) / 1000;
+        return { ...r, end, total: Math.max(r.total, left) };
       }),
-    [patchEx]
+    []
   );
-
-  const onRemoveSet = useCallback(
-    (i) =>
-      patchEx(i, (x) => {
-        let idx = -1;
-        for (let n = x.sets.length - 1; n >= 0; n--)
-          if (!x.sets[n].done) {
-            idx = n;
-            break;
-          }
-        return idx < 0 ? x : { ...x, sets: x.sets.filter((_, n) => n !== idx) };
-      }),
-    [patchEx]
-  );
-
-  const onMenu = useCallback((i) => setMenu({ i, mode: 'main' }), []);
+  const restStop = useCallback(() => setRest(null), []);
 
   /* ----------------------------------------- exercices ----------------------------------------- */
 
-  const move = (i, dir) => {
-    update((cur) => {
-      const list = [...cur.exercises];
-      const k2 = i + dir;
-      if (k2 < 0 || k2 >= list.length) return cur;
-      [list[i], list[k2]] = [list[k2], list[i]];
-      return { ...cur, exercises: list };
-    });
-    setMenu(null);
-  };
   const removeEx = (i) => {
     update((cur) => ({ ...cur, exercises: cur.exercises.filter((_, n) => n !== i) }));
     setMenu(null);
@@ -716,41 +529,11 @@ export default function WorkoutScreen({ onClose }) {
       update((cur) => ({ ...cur, exercises: [...cur.exercises, nx].slice(0, MAX_EXERCISES) }));
   };
 
-  /* ----------------------------------------- repos ----------------------------------------- */
-
-  const restAdd = useCallback(
-    (d) =>
-      setRest((r) => {
-        if (!r) return r;
-        const end = r.end + d * 1000;
-        const left = (end - Date.now()) / 1000;
-        return { ...r, end, total: Math.max(r.total, left) };
-      }),
-    []
-  );
-  const restStop = useCallback(() => setRest(null), []);
-
   /* ----------------------------------------- fin ----------------------------------------- */
-
-  const total = active ? active.exercises.reduce((n, x) => n + x.sets.length, 0) : 0;
-  const done = active
-    ? active.exercises.reduce((n, x) => n + x.sets.filter((st) => st.done).length, 0)
-    : 0;
-
-  const doFinish = async () => {
-    setBusy(true);
-    setRest(null);
-    try {
-      const r = await finish();
-      if (!r || r.empty) onClose();
-      else setSummary(r);
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const onFinish = () => {
     Keyboard.dismiss();
+    setMenu(null);
     if (!done) {
       ask(t('muscu.wk_empty_title'), t('muscu.wk_empty_text'), [
         { text: t('muscu.wk_cancel'), style: 'cancel' },
@@ -768,7 +551,8 @@ export default function WorkoutScreen({ onClose }) {
     } else doFinish();
   };
 
-  const onDiscard = () =>
+  const onDiscard = () => {
+    setMenu(null);
     ask(t('muscu.wk_discard_title'), t('muscu.wk_discard_text'), [
       { text: t('muscu.wk_cancel'), style: 'cancel' },
       {
@@ -781,12 +565,21 @@ export default function WorkoutScreen({ onClose }) {
         },
       },
     ]);
+  };
+
+  const openPlayer = () => {
+    setRest(null);
+    if (onOpenPlayer) onOpenPlayer();
+    else setPlayer(true);
+  };
 
   if (summary)
     return (
-      <View style={[StyleSheet.absoluteFill, s.screen]}>
-        <Summary result={summary} onClose={onClose} insets={insets} />
-      </View>
+      <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
+        <View style={s.screen}>
+          <Summary result={summary} onClose={onClose} insets={insets} />
+        </View>
+      </Modal>
     );
   if (!active) return null;
 
@@ -795,476 +588,462 @@ export default function WorkoutScreen({ onClose }) {
     Linking.openURL(m.app).catch(() => Linking.openURL(m.web).catch(() => {}));
   };
 
+  /* ----------------------------------------- affichage ----------------------------------------- */
+
   const menuX = menu && active.exercises[menu.i];
   const menuEx = menuX && exerciseById(menuX.exId);
-  const restEx = rest && exerciseById(rest.exId);
-  const restBottom = Math.max(12, insets.bottom + 8);
+  const exCount = active.exercises.length;
+  const sec = !!cex && cex.unit === 'sec';
+  const last = cx ? lasts[cx.exId] : null;
+  const lastTop = last
+    ? last.sets.reduce((b, st) => (!b || (st.kg || 0) > (b.kg || 0) ? st : b), null)
+    : null;
+  let lastTxt = t('muscu.wk_last_none');
+  if (lastTop && cst) {
+    const line = setLine(t, fmt, lastTop, cex);
+    const reps = targetOf(cx, cst);
+    if ((cst.kg || 0) > (lastTop.kg || 0))
+      lastTxt = t('muscu.av_wk_last_up', {
+        last: line,
+        diff: fmt((cst.kg || 0) - (lastTop.kg || 0), 2),
+      });
+    else if (reps > lastTop.reps) lastTxt = t('muscu.av_wk_last_more', { last: line });
+    else lastTxt = t('muscu.av_wk_last_same', { last: line });
+  }
+  const hint = cst && cx ? plateHint(cx.exId, cst.kg) : null;
+  const needKg = !!cex && !cex.bw && !sec && !(cst && cst.kg > 0);
+  // Suite après le repos : série suivante du même exercice, sinon l'exercice suivant.
+  const restNext =
+    rest && cursor
+      ? cursor.i === rest.fromI
+        ? t('muscu.av_wk_next_set', { n: cursor.j + 1 })
+        : exName(active.exercises[cursor.i].exId)
+      : '';
 
   return (
-    <View style={[StyleSheet.absoluteFill, s.screen]}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        {/* En-tête fixe : réduire, nom, chrono, terminer, progression */}
-        <View style={[s.header, { paddingTop: insets.top + 8 }]}>
-          <View style={s.headRow}>
-            <IconBtn
-              name="chevron-down"
-              onPress={onClose}
-              label={t('muscu.wk_minimize')}
-              size={44}
-            />
-            <View style={s.headMid}>
-              <Text style={s.headName} numberOfLines={1}>
-                {dayName(active)}
-              </Text>
-              <Elapsed startedAt={active.startedAt} />
-            </View>
-            <View style={{ marginRight: 8 }}>
-              <IconBtn
-                name="musical-notes-outline"
-                onPress={() => setMusic(true)}
-                label={t('muscu.v2_music')}
-                size={44}
-              />
-            </View>
-            <TouchableOpacity
-              onPress={onFinish}
-              disabled={busy}
-              activeOpacity={0.85}
-              accessibilityRole="button"
-              style={[s.finishBtn, busy && { opacity: 0.6 }]}
-            >
-              <Text style={s.finishTxt}>{t('muscu.wk_finish')}</Text>
-            </TouchableOpacity>
+    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
+      <View style={s.screen}>
+        {/* En-tête : fermer, progression par exercice, musique, menu */}
+        <View style={[s.header, { paddingTop: insets.top + 10 }]}>
+          <IconBtn name="close" onPress={onClose} label={t('muscu.wk_minimize')} size={34} />
+          <View style={s.headBars}>
+            <ProgressSegments total={Math.max(1, exCount)} current={vcur ? vcur.i + 1 : exCount} />
           </View>
-          <View style={s.progRow}>
-            <View style={{ flex: 1 }}>
-              <Bar value={done} max={Math.max(1, total)} height={6} />
-            </View>
-            <Text style={s.progTxt}>{t('muscu.wk_progress', { done, total })}</Text>
-          </View>
+          <Text style={s.headCount}>
+            {t('muscu.av_wk_of', { n: vcur ? vcur.i + 1 : exCount, total: exCount })}
+          </Text>
+          <IconBtn
+            name="musical-notes-outline"
+            onPress={() => setMusic(true)}
+            label={t('muscu.v2_music')}
+            size={34}
+          />
+          <IconBtn
+            name="ellipsis-horizontal"
+            onPress={() =>
+              setMenu({ i: cursor ? cursor.i : Math.max(0, exCount - 1), mode: 'main' })
+            }
+            label={t('muscu.wk_menu')}
+            size={34}
+          />
         </View>
 
         <ScrollView
           style={{ flex: 1 }}
-          contentContainerStyle={[s.content, { paddingBottom: (rest ? 140 : 40) + insets.bottom }]}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="on-drag"
+          contentContainerStyle={s.content}
           showsVerticalScrollIndicator={false}
         >
-          {active.exercises.length === 0 ? (
-            <View style={s.empty}>
-              <View style={s.emptyIcon}>
-                <Ionicons name="barbell-outline" size={30} color={T.brandDark} />
+          {vcur && cx && cst ? (
+            <>
+              <View style={s.labelRow}>
+                <Text style={s.setLabel}>
+                  {t('muscu.av_wk_set_label', { n: vcur.j + 1, total: cx.sets.length })}
+                </Text>
+                <TouchableOpacity
+                  onPress={openPlayer}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  style={s.chip}
+                >
+                  <Ionicons name="expand-outline" size={14} color={A.ink} />
+                  <Text style={s.chipTxt}>{t('muscu.av_wk_fullscreen')}</Text>
+                </TouchableOpacity>
               </View>
-              <Text style={s.emptyTitle}>{t('muscu.wk_empty_list_title')}</Text>
-              <Text style={s.emptyTxt}>{t('muscu.wk_empty_list_text')}</Text>
-            </View>
-          ) : null}
-          {active.exercises.map((x, i) => (
-            <ExerciseCard
-              key={`${x.exId}-${i}`}
-              i={i}
-              x={x}
-              last={lasts[x.exId]}
-              fmtSet={fmtSet}
-              fmtLast={fmtLast}
-              sep={sep}
-              onSet={onSet}
-              onToggle={onToggle}
-              onAddSet={onAddSet}
-              onRemoveSet={onRemoveSet}
-              onMenu={onMenu}
-              exName={exName}
-              muscleName={muscleName}
-              t={t}
-              plateHint={plateHint}
-            />
-          ))}
+              <Text style={[TYPE.h1, s.exName]}>{exName(cx.exId)}</Text>
 
-          {active.exercises.length < MAX_EXERCISES ? (
-            <TouchableOpacity
-              onPress={() => setPicker(true)}
-              activeOpacity={0.8}
-              accessibilityRole="button"
-              style={s.addEx}
-            >
-              <Ionicons name="add-circle" size={22} color={T.brandDark} />
-              <Text style={s.addExTxt}>{t('muscu.wk_add_exercise')}</Text>
-            </TouchableOpacity>
-          ) : null}
+              <Card style={s.now}>
+                <Text style={TYPE.small}>{t('muscu.av_wk_now')}</Text>
+                <View style={s.nums}>
+                  <View style={s.numCol}>
+                    <Text style={s.num}>{targetOf(cx, cst)}</Text>
+                    <Text style={TYPE.small}>
+                      {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps')}
+                    </Text>
+                  </View>
+                  {cex && cex.bw && !sec && !(cst.kg > 0) ? null : (
+                    <>
+                      <View style={s.numSep} />
+                      <TouchableOpacity
+                        style={s.numCol}
+                        onPress={onLessPress}
+                        disabled={sec}
+                        activeOpacity={0.7}
+                      >
+                        {needKg ? (
+                          <Text style={s.numSmall}>{t('muscu.av_wk_kg_choose')}</Text>
+                        ) : (
+                          <Text style={s.num}>
+                            {fmt(cst.kg || 0, 2)}
+                            <Text style={s.numUnit}> kg</Text>
+                          </Text>
+                        )}
+                        <Text style={TYPE.small}>
+                          {t(
+                            cex && cex.equip === 'halteres'
+                              ? 'muscu.av_wk_per_dumbbell'
+                              : 'muscu.av_wk_load'
+                          )}
+                        </Text>
+                      </TouchableOpacity>
+                    </>
+                  )}
+                </View>
+                <View style={s.lastBox}>
+                  <Text style={s.lastTxt}>{lastTxt}</Text>
+                </View>
+                {hint && hint.sideTxt ? (
+                  <View style={s.plateRow}>
+                    <Text style={s.plateTxt} numberOfLines={2}>
+                      {hint.sideTxt}
+                    </Text>
+                    <View style={s.dots}>
+                      {hint.plates.slice(0, 5).map((p, n) => (
+                        <View key={n} style={[s.dot, { width: 14 + Math.min(10, p * 2.5) }]} />
+                      ))}
+                    </View>
+                  </View>
+                ) : null}
+                {hint && hint.possibleTxt ? (
+                  <TouchableOpacity
+                    onPress={() => onSet(vcur.i, vcur.j, { kg: hint.possible })}
+                    activeOpacity={0.75}
+                    accessibilityRole="button"
+                    style={s.possible}
+                  >
+                    <Ionicons name="sparkles-outline" size={13} color={A.greenText} />
+                    <Text style={s.possibleTxt}>{hint.possibleTxt}</Text>
+                  </TouchableOpacity>
+                ) : null}
+                <ProgressSegments
+                  total={cx.sets.length}
+                  current={vcur.j + 1}
+                  cursor
+                  height={5}
+                  style={{ marginTop: 16 }}
+                />
+              </Card>
 
-          <View style={s.discard}>
-            <GhostButton
-              label={t('muscu.wk_discard')}
-              icon="trash-outline"
-              danger
-              onPress={onDiscard}
-            />
-          </View>
+              {rest ? (
+                <RestLine
+                  rest={rest}
+                  next={restNext}
+                  onAdd={restAdd}
+                  onSkip={restStop}
+                  onDone={restStop}
+                  t={t}
+                />
+              ) : null}
+            </>
+          ) : (
+            <>
+              <Text style={[TYPE.h1, s.exName]}>
+                {t(exCount ? 'muscu.wk_done_title' : 'muscu.wk_empty_list_title')}
+              </Text>
+              {exCount ? null : <Text style={TYPE.small}>{t('muscu.wk_empty_list_text')}</Text>}
+            </>
+          )}
         </ScrollView>
 
-        {rest ? (
-          <RestBar
-            rest={rest}
-            bottom={restBottom}
-            label={
-              restEx
-                ? t('muscu.wk_rest_label_ex', { name: exName(rest.exId) })
-                : t('muscu.wk_rest_label')
-            }
-            onAdd={restAdd}
-            onSkip={restStop}
-            onDone={restStop}
-            t={t}
+        <View style={[s.footer, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
+          {cursor ? (
+            <>
+              <BlackButton label={t('muscu.av_wk_done')} onPress={onDonePress} disabled={busy} />
+              <TextLink
+                label={t('muscu.av_wk_less')}
+                onPress={onLessPress}
+                style={{ marginTop: 10 }}
+              />
+            </>
+          ) : (
+            <BlackButton label={t('muscu.av_wk_finish_all')} onPress={onFinish} disabled={busy} />
+          )}
+        </View>
+
+        {/* Menu : conseil, remplacer, retirer, ajouter, terminer, abandonner */}
+        <Sheet
+          visible={!!menu && (menu.mode !== 'main' ? !!menuX : true)}
+          onClose={() => setMenu(null)}
+          title={menu && menu.mode !== 'main' && menuX ? exName(menuX.exId) : ''}
+        >
+          {menu && menu.mode === 'main' ? (
+            <View>
+              {menuX ? (
+                <>
+                  <Row
+                    icon="bulb-outline"
+                    title={t('muscu.wk_menu_tip')}
+                    onPress={() => setMenu({ ...menu, mode: 'tip' })}
+                  />
+                  <Row
+                    icon="swap-horizontal"
+                    title={t('muscu.wk_menu_swap')}
+                    subtitle={t('muscu.wk_menu_swap_sub')}
+                    onPress={() => setMenu({ ...menu, mode: 'swap' })}
+                  />
+                  <Row
+                    icon="trash-outline"
+                    title={t('muscu.wk_menu_remove')}
+                    onPress={() => removeEx(menu.i)}
+                  />
+                </>
+              ) : null}
+              {exCount < MAX_EXERCISES ? (
+                <Row
+                  icon="add-circle-outline"
+                  title={t('muscu.wk_add_exercise')}
+                  onPress={() => {
+                    setMenu(null);
+                    setPicker(true);
+                  }}
+                />
+              ) : null}
+              <Row icon="checkmark-done-outline" title={t('muscu.wk_finish')} onPress={onFinish} />
+              <Row icon="close-circle-outline" title={t('muscu.wk_discard')} onPress={onDiscard} />
+            </View>
+          ) : null}
+          {menuX && menu.mode === 'tip' ? (
+            <View style={s.tipBox}>
+              {menuEx ? (
+                <MuscleTag muscle={menuEx.muscle} label={muscleName(menuEx.muscle)} />
+              ) : null}
+              <Text style={s.tipTxt}>{exTip(menuX.exId)}</Text>
+              <TextLink
+                label={t('muscu.wk_back')}
+                onPress={() => setMenu({ ...menu, mode: 'main' })}
+              />
+            </View>
+          ) : null}
+          {menuX && menu.mode === 'swap' ? (
+            <View>
+              {alternativesOf(menuX.exId, owned)
+                .filter((alt) => !active.exercises.some((e) => e.exId === alt.id))
+                .map((alt) => (
+                  <Row
+                    key={alt.id}
+                    icon="barbell-outline"
+                    title={exName(alt.id)}
+                    subtitle={t(`muscu.equip_${alt.equip}`)}
+                    onPress={() => replaceEx(menu.i, alt.id)}
+                  />
+                ))}
+              {alternativesOf(menuX.exId, owned).length === 0 ? (
+                <Text style={s.tipTxt}>{t('muscu.wk_swap_none')}</Text>
+              ) : null}
+              <TextLink
+                label={t('muscu.wk_back')}
+                onPress={() => setMenu({ ...menu, mode: 'main' })}
+              />
+            </View>
+          ) : null}
+        </Sheet>
+
+        {/* Musique : ouvre l'app choisie, la séance reste ouverte */}
+        <Sheet visible={music} onClose={() => setMusic(false)} title={t('muscu.v2_music')}>
+          <View>
+            {MUSIC.filter((m) => !m.ios || Platform.OS === 'ios').map((m) => (
+              <Row key={m.key} icon={m.icon} title={m.name} onPress={() => openMusic(m)} />
+            ))}
+            <View style={s.musicHint}>
+              <Ionicons name="information-circle-outline" size={15} color={A.muted} />
+              <Text style={s.musicHintTxt}>{t('muscu.v2_musicHint')}</Text>
+            </View>
+          </View>
+        </Sheet>
+
+        <Modal
+          visible={!!confirm}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setConfirm(null)}
+        >
+          <View style={s.cfBack}>
+            <View style={s.cfBox}>
+              <Text style={s.cfTitle}>{confirm ? confirm.title : ''}</Text>
+              <Text style={s.cfText}>{confirm ? confirm.text : ''}</Text>
+              <View style={s.cfBtns}>
+                {(confirm ? confirm.buttons : []).map((b) => (
+                  <Pressable
+                    key={b.text}
+                    accessibilityRole="button"
+                    style={[s.cfBtn, { backgroundColor: b.style === 'cancel' ? '#fff' : A.ink }]}
+                    onPress={() => {
+                      setConfirm(null);
+                      if (b.onPress) b.onPress();
+                    }}
+                  >
+                    <Text style={[s.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}>
+                      {b.text}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          </View>
+        </Modal>
+
+        <LessSheet
+          ctx={less}
+          ex={less && active.exercises[less.i] ? exerciseById(active.exercises[less.i].exId) : null}
+          t={t}
+          sep={sep}
+          onClose={() => setLess(null)}
+          onSave={(vals) => {
+            const l = less;
+            setLess(null);
+            if (l) validate(l.i, l.j, vals);
+          }}
+        />
+
+        <ExercisePicker
+          visible={picker}
+          onClose={() => setPicker(false)}
+          onPick={addEx}
+          place={owned}
+          title={t('muscu.wk_add_exercise')}
+        />
+
+        {player ? (
+          <PlayerLandscape
+            onClose={() => setPlayer(false)}
+            onFinish={() => {
+              setPlayer(false);
+              doFinish();
+            }}
           />
         ) : null}
-      </KeyboardAvoidingView>
-
-      {/* Menu d'un exercice : conseil, remplacer, monter, descendre, retirer */}
-      <Sheet
-        visible={!!menuX}
-        onClose={() => setMenu(null)}
-        title={menuX ? exName(menuX.exId) : ''}
-      >
-        {menuX && menu.mode === 'main' ? (
-          <View>
-            <Row
-              icon="bulb-outline"
-              title={t('muscu.wk_menu_tip')}
-              onPress={() => setMenu({ ...menu, mode: 'tip' })}
-            />
-            <Row
-              icon="swap-horizontal"
-              title={t('muscu.wk_menu_swap')}
-              subtitle={t('muscu.wk_menu_swap_sub')}
-              onPress={() => setMenu({ ...menu, mode: 'swap' })}
-            />
-            {menu.i > 0 ? (
-              <Row icon="arrow-up" title={t('muscu.wk_menu_up')} onPress={() => move(menu.i, -1)} />
-            ) : null}
-            {menu.i < active.exercises.length - 1 ? (
-              <Row
-                icon="arrow-down"
-                title={t('muscu.wk_menu_down')}
-                onPress={() => move(menu.i, 1)}
-              />
-            ) : null}
-            <Row
-              icon="trash-outline"
-              tint={T.dangerSoft}
-              title={t('muscu.wk_menu_remove')}
-              onPress={() => removeEx(menu.i)}
-            />
-          </View>
-        ) : null}
-        {menuX && menu.mode === 'tip' ? (
-          <View style={s.tipBox}>
-            {menuEx ? <MuscleTag muscle={menuEx.muscle} label={muscleName(menuEx.muscle)} /> : null}
-            <Text style={s.tipTxt}>{exTip(menuX.exId)}</Text>
-            <GhostButton
-              label={t('muscu.wk_back')}
-              icon="chevron-back"
-              onPress={() => setMenu({ ...menu, mode: 'main' })}
-            />
-          </View>
-        ) : null}
-        {menuX && menu.mode === 'swap' ? (
-          <View>
-            {alternativesOf(menuX.exId, owned)
-              .filter((alt) => !active.exercises.some((e) => e.exId === alt.id))
-              .map((alt) => (
-                <Row
-                  key={alt.id}
-                  icon="barbell-outline"
-                  title={exName(alt.id)}
-                  subtitle={t(`muscu.equip_${alt.equip}`)}
-                  onPress={() => replaceEx(menu.i, alt.id)}
-                />
-              ))}
-            {alternativesOf(menuX.exId, owned).length === 0 ? (
-              <Text style={s.tipTxt}>{t('muscu.wk_swap_none')}</Text>
-            ) : null}
-            <GhostButton
-              label={t('muscu.wk_back')}
-              icon="chevron-back"
-              onPress={() => setMenu({ ...menu, mode: 'main' })}
-            />
-          </View>
-        ) : null}
-      </Sheet>
-
-      {/* Musique : ouvre l'app choisie, la séance reste ouverte */}
-      <Sheet visible={music} onClose={() => setMusic(false)} title={t('muscu.v2_music')}>
-        <View>
-          {MUSIC.filter((m) => !m.ios || Platform.OS === 'ios').map((m) => (
-            <Row key={m.key} icon={m.icon} title={m.name} onPress={() => openMusic(m)} />
-          ))}
-          <View style={s.musicHint}>
-            <Ionicons name="information-circle-outline" size={15} color={T.muted} />
-            <Text style={s.musicHintTxt}>{t('muscu.v2_musicHint')}</Text>
-          </View>
-        </View>
-      </Sheet>
-
-      <ExercisePicker
-        visible={picker}
-        onClose={() => setPicker(false)}
-        onPick={addEx}
-        place={owned}
-        title={t('muscu.wk_add_exercise')}
-      />
-    </View>
+      </View>
+    </Modal>
   );
 }
 
 const s = StyleSheet.create({
-  plates: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingLeft: 34,
-    marginTop: -2,
-    marginBottom: 6,
-  },
-  plateChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: T.subtle,
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    marginRight: 6,
-    marginTop: 4,
-    maxWidth: '100%',
-  },
-  plateChipTap: { backgroundColor: T.brandSoft },
-  plateTxt: { fontSize: 12, color: T.muted, fontWeight: '600', marginLeft: 4, flexShrink: 1 },
-  plateTap: { color: T.brandDark, fontWeight: '700' },
-  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingHorizontal: 4 },
-  musicHintTxt: { flex: 1, fontSize: 13, color: T.muted, marginLeft: 6, lineHeight: 18 },
-  screen: { backgroundColor: T.bg, zIndex: 50, elevation: 50 },
-  header: {
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: T.border,
-  },
-  headRow: { flexDirection: 'row', alignItems: 'center' },
-  headMid: { flex: 1, alignItems: 'center', paddingHorizontal: 10 },
-  headName: { fontSize: 16, fontWeight: '800', color: T.ink },
-  elapsed: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: T.brandDark,
-    marginTop: 2,
-    fontVariant: ['tabular-nums'],
-  },
-  finishBtn: {
-    height: 44,
-    paddingHorizontal: 18,
-    borderRadius: 22,
-    backgroundColor: MARCHE.vert,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  finishTxt: { color: '#fff', fontWeight: '800', fontSize: 15 },
-  progRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
-  progTxt: {
-    marginLeft: 10,
-    fontSize: 12,
-    fontWeight: '700',
-    color: T.muted,
-    fontVariant: ['tabular-nums'],
-  },
-  content: { padding: 16 },
-  exCard: { marginBottom: 16, paddingHorizontal: 14 },
-  exHead: { flexDirection: 'row', alignItems: 'flex-start' },
-  exTitleRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8, paddingRight: 8 },
-  exName: { fontSize: 18, fontWeight: '800', color: T.ink, flexShrink: 1 },
-  exTags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  lastBox: {
+  screen: { flex: 1, backgroundColor: A.bg },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
+  headBars: { flex: 1, marginHorizontal: 10 },
+  headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
+  content: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 24 },
+  labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  setLabel: { fontSize: 15, fontWeight: '700', color: A.greenText },
+  chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: T.subtle,
-    borderRadius: 12,
+    height: 32,
     paddingHorizontal: 12,
-    paddingVertical: 9,
-    marginTop: 6,
+    borderRadius: 16,
+    backgroundColor: A.card,
+    shadowColor: A.shadow,
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 1,
   },
-  lastTxt: { flex: 1, fontSize: 13, color: T.muted, lineHeight: 18 },
-  tHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 14,
-    marginBottom: 4,
-    paddingHorizontal: 6,
-  },
-  th: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: T.faint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  prevHead: { flex: 1, marginLeft: 6 },
-  cellHead: { width: 72, textAlign: 'center', marginHorizontal: 4 },
-  setRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 6,
-    paddingHorizontal: 6,
-    borderRadius: 14,
-    marginTop: 4,
-  },
-  setRowDone: { backgroundColor: T.brandSoft },
-  setNum: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: T.subtle,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 6,
-  },
-  setNumDone: { backgroundColor: T.brandDark },
-  setNumTxt: { fontSize: 13, fontWeight: '800', color: T.ink },
-  prev: { flex: 1, fontSize: 13, color: T.faint, marginLeft: 6, fontVariant: ['tabular-nums'] },
-  cell: { width: 72, marginHorizontal: 4 },
-  input: {
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: T.subtle,
-    textAlign: 'center',
-    fontSize: 17,
-    fontWeight: '700',
-    color: T.ink,
-    paddingHorizontal: 6,
-    paddingVertical: 0,
-    fontVariant: ['tabular-nums'],
-  },
-  inputDone: { backgroundColor: '#fff' },
-  check: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    marginLeft: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: T.subtle,
+  chipTxt: { marginLeft: 6, fontSize: 13, fontWeight: '600', color: A.ink },
+  exName: { marginTop: 6, marginBottom: 18 },
+  now: { padding: 20 },
+  nums: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  numCol: { flex: 1 },
+  numSep: { width: 1, height: 52, backgroundColor: A.line, marginRight: 20 },
+  num: { ...TYPE.number, fontSize: 32 },
+  numSmall: { fontSize: 22, lineHeight: 36, fontWeight: '700', color: A.ink },
+  numUnit: { fontSize: 20, fontWeight: '600', letterSpacing: 0 },
+  lastBox: { backgroundColor: A.greenPale, borderRadius: 16, padding: 14, marginTop: 16 },
+  lastTxt: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: A.greenDark },
+  plateRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
+  plateTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink },
+  dots: { flexDirection: 'row', alignItems: 'center' },
+  dot: { height: 22, borderRadius: 11, backgroundColor: A.greenDark, marginLeft: 4 },
+  possible: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  possibleTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText },
+  restLine: { flexDirection: 'row', alignItems: 'center', marginTop: 24, paddingHorizontal: 4 },
+  restSecs: { fontSize: 17, fontWeight: '700', color: A.ink, fontVariant: ['tabular-nums'] },
+  restTitle: { fontSize: 17, fontWeight: '700', letterSpacing: -0.3, color: A.ink },
+  restSub: { ...TYPE.small, marginTop: 2 },
+  restSide: { alignItems: 'flex-end', marginLeft: 8 },
+  footer: { paddingHorizontal: 20, paddingTop: 10 },
+  lessRow: { flexDirection: 'row', marginTop: 4 },
+  lessCol: { flex: 1 },
+  lessLab: { ...TYPE.label, marginBottom: 6 },
+  lessInput: {
+    height: 58,
+    borderRadius: 18,
+    backgroundColor: A.card,
     borderWidth: 1,
-    borderColor: T.border,
-  },
-  checkDone: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
-  setBtns: { flexDirection: 'row', marginTop: 12 },
-  setBtn: {
-    flex: 1,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: T.brandSoft,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 8,
-  },
-  setBtnGrey: { backgroundColor: T.subtle, marginRight: 0, marginLeft: 0 },
-  setBtnTxt: { fontSize: 14, fontWeight: '700', color: T.brandDark, marginLeft: 4 },
-  addEx: {
-    height: 56,
-    borderRadius: 20,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: T.brand,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  addExTxt: { fontSize: 16, fontWeight: '800', color: T.brandDark, marginLeft: 8 },
-  discard: { alignItems: 'center', marginTop: 28 },
-  empty: { alignItems: 'center', paddingVertical: 36, paddingHorizontal: 20 },
-  emptyIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: T.brandSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emptyTitle: { fontSize: 18, fontWeight: '800', color: T.ink, marginTop: 14, textAlign: 'center' },
-  emptyTxt: { fontSize: 14, color: T.muted, marginTop: 6, textAlign: 'center', lineHeight: 20 },
-  restWrap: { position: 'absolute', left: 12, right: 12 },
-  rest: {
-    backgroundColor: MARCHE.noir,
-    borderRadius: 24,
-    paddingHorizontal: 18,
-    paddingTop: 14,
-    paddingBottom: 14,
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 12,
-  },
-  restTop: { flexDirection: 'row', alignItems: 'center' },
-  restLabel: { color: 'rgba(255,255,255,0.65)', fontSize: 12, fontWeight: '700' },
-  restClock: {
-    color: '#fff',
-    fontSize: 36,
-    fontWeight: '800',
-    fontVariant: ['tabular-nums'],
-    marginTop: 2,
-  },
-  restBtn: {
-    minWidth: 48,
-    height: 44,
-    borderRadius: 22,
-    paddingHorizontal: 12,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 8,
-  },
-  restSkip: { backgroundColor: '#fff' },
-  restBtnTxt: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  restBar: { marginTop: 12 },
-  tipBox: { paddingBottom: 8 },
-  tipTxt: { fontSize: 15, color: T.ink, lineHeight: 22, marginVertical: 12 },
-  sumWrap: { paddingHorizontal: 20 },
-  sumIcon: {
-    alignSelf: 'center',
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: MARCHE.vert,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sumTitle: {
-    fontFamily: SERIF,
-    fontSize: 30,
+    borderColor: A.line,
+    paddingHorizontal: 16,
+    fontSize: 26,
     fontWeight: '700',
-    color: T.ink,
-    textAlign: 'center',
-    marginTop: 20,
+    color: A.ink,
   },
-  sumSub: { fontSize: 15, color: T.muted, textAlign: 'center', marginTop: 6 },
-  sumStats: { flexDirection: 'row', marginTop: 24, paddingHorizontal: 6 },
-  prRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10 },
-  prSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: T.border },
-  prIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#FFF4CC',
+  tipBox: { paddingBottom: 8 },
+  tipTxt: { ...TYPE.body, marginTop: 10, marginBottom: 6 },
+  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingHorizontal: 4 },
+  musicHintTxt: { flex: 1, fontSize: 13, color: A.muted, marginLeft: 6, lineHeight: 18 },
+  sumWrap: { flex: 1 },
+  sumKicker: { fontSize: 16, fontWeight: '700', color: A.greenText, marginBottom: 2 },
+  sumHero: {
+    height: 232,
+    marginTop: 18,
+    borderRadius: 32,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
   },
-  prName: { fontSize: 15, fontWeight: '700', color: T.ink },
-  prMain: { fontSize: 18, fontWeight: '800', color: T.brandDark, marginTop: 2 },
-  prSub: { fontSize: 13, color: T.muted, marginTop: 2 },
-  prNone: { fontSize: 14, color: T.muted, lineHeight: 20, textAlign: 'center' },
+  cfBack: {
+    flex: 1,
+    backgroundColor: 'rgba(17,26,21,0.45)',
+    justifyContent: 'center',
+    padding: 28,
+  },
+  cfBox: { backgroundColor: A.bg, borderRadius: 24, padding: 22 },
+  cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
+  cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
+  cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 20 },
+  cfBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, marginLeft: 8 },
+  cfBtnTxt: { fontSize: 15, fontWeight: '700', color: A.ink },
+  sumHeroTitle: {
+    fontSize: 26,
+    fontWeight: '700',
+    letterSpacing: -0.8,
+    color: '#fff',
+    marginTop: 10,
+  },
+  sumHeroSub: { fontSize: 14, color: A.greenLight, marginTop: 4, textAlign: 'center' },
+  sumStats: {
+    flexDirection: 'row',
+    alignSelf: 'stretch',
+    marginTop: 14,
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    paddingVertical: 16,
+    shadowColor: A.shadow,
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 1,
+  },
+  sumStatCol: { flex: 1, paddingHorizontal: 14 },
+  sumStatDiv: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: '#E3E8E3' },
+  sumStatLab: { fontSize: 14, fontWeight: '600', color: A.muted },
+  sumStatVal: { fontSize: 28, fontWeight: '700', letterSpacing: -1, color: A.ink, marginTop: 6 },
+  sumStatUnit: { fontSize: 15, fontWeight: '600', color: A.muted, letterSpacing: 0 },
 });

@@ -63,7 +63,7 @@ const h2 = (n) => hourLabel(n * 60);
 const stepOk = (key, v) =>
   key !== 'you' || (!!v.sex && v.age != null && v.heightCm != null && v.weightKg != null);
 
-const useFmt = () => {
+export const useFmt = () => {
   const { i18n } = useTranslation();
   const lang = i18n?.language || 'fr';
   return useMemo(() => {
@@ -307,7 +307,10 @@ const YouFields = ({ v, onPatch, t }) => (
   </>
 );
 
-const GoalFields = ({ v, onPatch, t }) => {
+// part : 'goal' (objectif, rythme, niveau), 'focus' (muscles prioritaires) ; absent = tout.
+const GoalFields = ({ v, onPatch, t, part }) => {
+  const showGoal = !part || part === 'goal';
+  const showFocus = !part || part === 'focus';
   const focus = v.focus || [];
   const toggle = (m) => {
     if (focus.includes(m)) onPatch({ focus: focus.filter((x) => x !== m) });
@@ -315,58 +318,71 @@ const GoalFields = ({ v, onPatch, t }) => {
   };
   return (
     <>
-      <Label first>{t('muscu.goal')}</Label>
-      <Wrap>
-        {GOALS.map((g) => (
-          <Chip
-            key={g}
-            label={t(`muscu.goal_${g}`)}
-            on={v.goal === g}
-            onPress={() => onPatch({ goal: g })}
-          />
-        ))}
-      </Wrap>
-      <Hint>{t(`muscu.goalHint_${v.goal}`)}</Hint>
-      {v.goal !== 'maintien' ? (
+      {showGoal ? (
         <>
-          <Label>{t('muscu.pace')}</Label>
-          <Segmented
-            value={v.pace}
-            onChange={(p) => onPatch({ pace: p })}
-            options={PACES.map((p) => ({ key: p, label: t(`muscu.pace_${p}`) }))}
-          />
+          <Label first>{t('muscu.goal')}</Label>
+          <Wrap>
+            {GOALS.map((g) => (
+              <Chip
+                key={g}
+                label={t(`muscu.goal_${g}`)}
+                on={v.goal === g}
+                onPress={() => onPatch({ goal: g })}
+              />
+            ))}
+          </Wrap>
+          <Hint>{t(`muscu.goalHint_${v.goal}`)}</Hint>
+          {v.goal !== 'maintien' ? (
+            <>
+              <Label>{t('muscu.pace')}</Label>
+              <Segmented
+                value={v.pace}
+                onChange={(p) => onPatch({ pace: p })}
+                options={PACES.map((p) => ({ key: p, label: t(`muscu.pace_${p}`) }))}
+              />
+            </>
+          ) : null}
+        </>
+      ) : null}
+      {showFocus ? (
+        <>
+          <Label first={!showGoal}>{t('muscu.pf2_focus')}</Label>
+          <Wrap>
+            <Chip
+              icon="body-outline"
+              label={t('muscu.pf2_focusAll')}
+              on={!focus.length}
+              onPress={() => onPatch({ focus: [] })}
+            />
+          </Wrap>
+          <Wrap>
+            {FOCUS.map((m) => (
+              <MuscleChip
+                key={m}
+                muscle={m}
+                label={t(`muscu.muscle_${m}`)}
+                on={focus.includes(m)}
+                onPress={() => toggle(m)}
+              />
+            ))}
+          </Wrap>
+          <Hint>
+            {focus.length >= MAX_FOCUS ? t('muscu.pf2_focusMax') : t('muscu.pf2_focusHint')}
+          </Hint>
         </>
       ) : null}
 
-      <Label>{t('muscu.pf2_focus')}</Label>
-      <Wrap>
-        <Chip
-          icon="body-outline"
-          label={t('muscu.pf2_focusAll')}
-          on={!focus.length}
-          onPress={() => onPatch({ focus: [] })}
-        />
-      </Wrap>
-      <Wrap>
-        {FOCUS.map((m) => (
-          <MuscleChip
-            key={m}
-            muscle={m}
-            label={t(`muscu.muscle_${m}`)}
-            on={focus.includes(m)}
-            onPress={() => toggle(m)}
+      {showGoal ? (
+        <>
+          <Label>{t('muscu.level')}</Label>
+          <Segmented
+            value={v.level}
+            onChange={(l) => onPatch({ level: l })}
+            options={LEVELS.map((l) => ({ key: l, label: t(`muscu.level_${l}`) }))}
           />
-        ))}
-      </Wrap>
-      <Hint>{focus.length >= MAX_FOCUS ? t('muscu.pf2_focusMax') : t('muscu.pf2_focusHint')}</Hint>
-
-      <Label>{t('muscu.level')}</Label>
-      <Segmented
-        value={v.level}
-        onChange={(l) => onPatch({ level: l })}
-        options={LEVELS.map((l) => ({ key: l, label: t(`muscu.level_${l}`) }))}
-      />
-      <Hint>{t(`muscu.levelHint_${v.level}`)}</Hint>
+          <Hint>{t(`muscu.levelHint_${v.level}`)}</Hint>
+        </>
+      ) : null}
     </>
   );
 };
@@ -559,7 +575,10 @@ const GearFields = ({ v, onPatch, t, fmt }) => (
   </>
 );
 
-const WeekFields = ({ v, onPatch, t, days }) => {
+// part : 'week' (jours, durée, heure de séance), 'day' (sommeil, travail, métier, repas) ; absent = tout.
+const WeekFields = ({ v, onPatch, t, days, part }) => {
+  const showWeek = !part || part === 'week';
+  const showDay = !part || part === 'day';
   const week = trainingWeekdays(v);
   const toggle = (i) =>
     onPatch({
@@ -579,110 +598,120 @@ const WeekFields = ({ v, onPatch, t, days }) => {
   });
   return (
     <>
-      <Label first>{t('muscu.pf2_days')}</Label>
-      <View style={s.days}>
-        {days.map((d, i) => {
-          const on = week.includes(i);
-          return (
-            <TouchableOpacity
-              key={i}
-              activeOpacity={0.85}
-              onPress={() => toggle(i)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: on }}
-              style={[s.day, on && s.dayOn]}
-            >
-              <Text style={[s.dayTxt, on && s.dayTxtOn]}>{d}</Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-      <Hint>{t('muscu.pf2_daysCount', { count: week.length })}</Hint>
-      {streak >= 4 ? <Hint warn>{t('muscu.pf2_restWarn', { n: streak })}</Hint> : null}
-
-      {week.length ? (
+      {showWeek ? (
         <>
-          <Label>{t('muscu.pf2_duration')}</Label>
+          <Label first>{t('muscu.pf2_days')}</Label>
+          <View style={s.days}>
+            {days.map((d, i) => {
+              const on = week.includes(i);
+              return (
+                <TouchableOpacity
+                  key={i}
+                  activeOpacity={0.85}
+                  onPress={() => toggle(i)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                  style={[s.day, on && s.dayOn]}
+                >
+                  <Text style={[s.dayTxt, on && s.dayTxtOn]}>{d}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          <Hint>{t('muscu.pf2_daysCount', { count: week.length })}</Hint>
+          {streak >= 4 ? <Hint warn>{t('muscu.pf2_restWarn', { n: streak })}</Hint> : null}
+
+          {week.length ? (
+            <>
+              <Label>{t('muscu.pf2_duration')}</Label>
+              <Wrap>
+                {TRAIN_MINUTES.map((n) => (
+                  <Chip
+                    key={n}
+                    label={t('muscu.minutes', { n })}
+                    on={v.trainMin === n}
+                    onPress={() => onPatch({ trainMin: n })}
+                  />
+                ))}
+              </Wrap>
+            </>
+          ) : null}
+        </>
+      ) : null}
+
+      {showDay ? (
+        <>
+          <Label first={!showWeek}>{t('muscu.pf2_sleepBlock')}</Label>
+          <LineRow label={t('muscu.wakeHour')}>
+            <Stepper
+              value={v.wakeHour}
+              min={4}
+              max={12}
+              format={h2}
+              onChange={(n) => onPatch({ wakeHour: n })}
+              label={t('muscu.wakeHour')}
+            />
+          </LineRow>
+          <LineRow label={t('muscu.pf2_sleepHour')}>
+            <Stepper
+              value={v.sleepHour}
+              min={0}
+              max={23}
+              format={h2}
+              onChange={(n) => onPatch({ sleepHour: n })}
+              label={t('muscu.pf2_sleepHour')}
+            />
+          </LineRow>
+          <View style={[s.sleepPill, sleep < 7 && s.sleepPillWarn]}>
+            <Ionicons name="moon-outline" size={16} color={sleep < 7 ? '#C77700' : T.brandDark} />
+            <Text style={[s.sleepTxt, sleep < 7 && { color: '#8A5300' }]}>
+              {t('muscu.pf2_sleep', { n: sleep })}
+            </Text>
+          </View>
+          {sleep < 7 ? <Hint warn>{t('muscu.pf2_sleepShort')}</Hint> : null}
+
           <Wrap>
-            {TRAIN_MINUTES.map((n) => (
+            <View style={{ marginTop: 14 }}>
               <Chip
-                key={n}
-                label={t('muscu.minutes', { n })}
-                on={v.trainMin === n}
-                onPress={() => onPatch({ trainMin: n })}
+                icon={hasWork ? 'checkmark' : 'briefcase-outline'}
+                label={t('muscu.pf2_work')}
+                on={hasWork}
+                onPress={() =>
+                  onPatch(
+                    hasWork ? { workStart: null, workEnd: null } : { workStart: 9, workEnd: 18 }
+                  )
+                }
               />
-            ))}
+            </View>
           </Wrap>
+          {hasWork ? (
+            <>
+              <LineRow label={t('muscu.pf2_workStart')}>
+                <Stepper
+                  value={v.workStart}
+                  min={0}
+                  max={23}
+                  format={h2}
+                  onChange={(n) => onPatch({ workStart: n })}
+                  label={t('muscu.pf2_workStart')}
+                />
+              </LineRow>
+              <LineRow label={t('muscu.pf2_workEnd')}>
+                <Stepper
+                  value={v.workEnd}
+                  min={0}
+                  max={23}
+                  format={h2}
+                  onChange={(n) => onPatch({ workEnd: n })}
+                  label={t('muscu.pf2_workEnd')}
+                />
+              </LineRow>
+            </>
+          ) : null}
         </>
       ) : null}
 
-      <Label>{t('muscu.pf2_sleepBlock')}</Label>
-      <LineRow label={t('muscu.wakeHour')}>
-        <Stepper
-          value={v.wakeHour}
-          min={4}
-          max={12}
-          format={h2}
-          onChange={(n) => onPatch({ wakeHour: n })}
-          label={t('muscu.wakeHour')}
-        />
-      </LineRow>
-      <LineRow label={t('muscu.pf2_sleepHour')}>
-        <Stepper
-          value={v.sleepHour}
-          min={0}
-          max={23}
-          format={h2}
-          onChange={(n) => onPatch({ sleepHour: n })}
-          label={t('muscu.pf2_sleepHour')}
-        />
-      </LineRow>
-      <View style={[s.sleepPill, sleep < 7 && s.sleepPillWarn]}>
-        <Ionicons name="moon-outline" size={16} color={sleep < 7 ? '#C77700' : T.brandDark} />
-        <Text style={[s.sleepTxt, sleep < 7 && { color: '#8A5300' }]}>
-          {t('muscu.pf2_sleep', { n: sleep })}
-        </Text>
-      </View>
-      {sleep < 7 ? <Hint warn>{t('muscu.pf2_sleepShort')}</Hint> : null}
-
-      <Wrap>
-        <View style={{ marginTop: 14 }}>
-          <Chip
-            icon={hasWork ? 'checkmark' : 'briefcase-outline'}
-            label={t('muscu.pf2_work')}
-            on={hasWork}
-            onPress={() =>
-              onPatch(hasWork ? { workStart: null, workEnd: null } : { workStart: 9, workEnd: 18 })
-            }
-          />
-        </View>
-      </Wrap>
-      {hasWork ? (
-        <>
-          <LineRow label={t('muscu.pf2_workStart')}>
-            <Stepper
-              value={v.workStart}
-              min={0}
-              max={23}
-              format={h2}
-              onChange={(n) => onPatch({ workStart: n })}
-              label={t('muscu.pf2_workStart')}
-            />
-          </LineRow>
-          <LineRow label={t('muscu.pf2_workEnd')}>
-            <Stepper
-              value={v.workEnd}
-              min={0}
-              max={23}
-              format={h2}
-              onChange={(n) => onPatch({ workEnd: n })}
-              label={t('muscu.pf2_workEnd')}
-            />
-          </LineRow>
-        </>
-      ) : null}
-
-      {week.length ? (
+      {showWeek && week.length ? (
         <>
           <Label>{t('muscu.pf2_best')}</Label>
           {best.length ? (
@@ -728,24 +757,28 @@ const WeekFields = ({ v, onPatch, t, days }) => {
         </>
       ) : null}
 
-      <Label>{t('muscu.job')}</Label>
-      <Segmented
-        value={v.job}
-        onChange={(j) => onPatch({ job: j })}
-        options={JOBS.map((j) => ({ key: j, label: t(`muscu.job_${j}`) }))}
-      />
-      <Label>{t('muscu.meals')}</Label>
-      <Segmented
-        value={v.meals}
-        onChange={(n) => onPatch({ meals: n })}
-        options={MEALS_CHOICES.map((n) => ({ key: n, label: String(n) }))}
-      />
+      {showDay ? (
+        <>
+          <Label>{t('muscu.job')}</Label>
+          <Segmented
+            value={v.job}
+            onChange={(j) => onPatch({ job: j })}
+            options={JOBS.map((j) => ({ key: j, label: t(`muscu.job_${j}`) }))}
+          />
+          <Label>{t('muscu.meals')}</Label>
+          <Segmented
+            value={v.meals}
+            onChange={(n) => onPatch({ meals: n })}
+            options={MEALS_CHOICES.map((n) => ({ key: n, label: String(n) }))}
+          />
+        </>
+      ) : null}
     </>
   );
 };
 
 /** Résumé d'une ligne de chaque rubrique. */
-function summary(key, v, t, fmt) {
+export function summary(key, v, t, fmt) {
   const join = (a) => a.filter(Boolean).join(' · ');
   if (key === 'you')
     return (
@@ -786,7 +819,7 @@ function summary(key, v, t, fmt) {
   ]);
 }
 
-const Fields = ({ step, ...p }) =>
+export const Fields = ({ step, ...p }) =>
   step === 'you' ? (
     <YouFields {...p} />
   ) : step === 'goal' ? (

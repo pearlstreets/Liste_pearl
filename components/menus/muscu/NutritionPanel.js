@@ -1,32 +1,34 @@
-// Onglet Nutrition de la section Muscu : poids idéal, besoins du jour, journée type en grammes, recettes
-// adaptées et suivi du poids. Calculs : lib/menus/muscu.js. Rendu dans le ScrollView de MuscuScreen.
-import { keyboardDone } from './kit';
+// Onglet Nutrition de la section Muscu (design Atelier Vert, écran 12) : besoins du jour, journée idéale,
+// une recette conseillée après la séance, puis « Le détail » (poids idéal, journée type en grammes,
+// recettes, conseils). Calculs : lib/menus/muscu.js. Rendu dans le ScrollView de MuscuScreen.
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { T, TAILLES, SERIF } from '../theme';
-import { MARCHE } from '../../ui/marche';
-import { Chip, Field, PrimaryButton, SectionTitle } from '../ui';
+import { T, TAILLES } from '../theme';
+import { SectionTitle } from '../ui';
 import RecipeVisual from '../RecipeVisual';
 import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { useMuscu } from './MuscuContext';
-import { parseNum } from './ProfileForm';
+import { A, TYPE, Card, Bar, ChipToggle, TextLink, Timeline, MARCHE } from './kit';
 import {
   muscuComplete,
   bodyStats,
   muscuNeeds,
   dayPlan,
+  idealDay,
   recipesForMeal,
   proteinSwaps,
   weightTrend,
-  addWeight,
-  todayKey,
   hourLabel,
   currentWeight,
 } from '../../../lib/menus/muscu';
 
-const Card = ({ children, style }) => <View style={[s.card, style]}>{children}</View>;
+/** Heure « 7h00 » comme dans la maquette (minutes depuis minuit, au-delà de 24 h on repart de 0). */
+const clockLabel = (min) => {
+  const q = Math.round(min) % 1440;
+  return `${Math.floor(q / 60)}h${String(q % 60).padStart(2, '0')}`;
+};
 
 const Tile = memo(function Tile({ label, value, hint, strong }) {
   return (
@@ -134,11 +136,19 @@ const RecipeChoice = memo(function RecipeChoice({ item, title, onPress, fmtDec }
 export default function NutritionPanel() {
   const t = useT();
   const m = useMenus();
-  const { profile: v, patchProfile, onOpenRecipe } = useMuscu();
+  const { profile: v, onOpenRecipe } = useMuscu();
   const [training, setTraining] = useState(true);
-  const [weightTxt, setWeightTxt] = useState('');
+  const [detailOpen, setDetailOpen] = useState(false);
 
-  const fmt = useCallback((n) => Number(n).toLocaleString(m.lang || 'fr'), [m.lang]);
+  // Milliers séparés par une espace insécable (« 2 750 »), même quand le moteur n'en met pas.
+  const fmt = useCallback(
+    (n) =>
+      Number(n)
+        .toLocaleString(m.lang || 'fr')
+        .replace(/[\u202f\u00a0]/g, '')
+        .replace(/^(-?\d+)/, (d) => d.replace(/\B(?=(\d{3})+$)/g, '\u00a0')),
+    [m.lang]
+  );
   const fmtDec = useCallback(
     (n) => Number(n).toLocaleString(m.lang || 'fr', { maximumFractionDigits: 2 }),
     [m.lang]
@@ -159,6 +169,16 @@ export default function NutritionPanel() {
   );
   const dayNeeds = needs ? (isTraining ? needs.train : needs.rest) : null;
   const trend = useMemo(() => (v ? weightTrend(v) : null), [v]);
+  // Consommé aujourd'hui : repas du plan dont l'heure est déjà passée.
+  const eatenAll = useMemo(() => {
+    const d = new Date();
+    const now = d.getHours() * 60 + d.getMinutes();
+    const list = day.filter((x) => x.at <= now);
+    const sum = (k) => list.reduce((n, x) => n + x.total[k], 0);
+    return { kcal: sum('kcal'), protein: sum('protein'), carbs: sum('carbs'), fat: sum('fat') };
+  }, [day]);
+  const eaten = eatenAll.kcal;
+  const ideal = useMemo(() => (ready ? idealDay(v) : []), [ready, v]);
 
   const recipeRows = useMemo(() => {
     if (!day.length) return [];
@@ -180,27 +200,43 @@ export default function NutritionPanel() {
     return rows;
   }, [day, m.recipes, diets, excluded]);
 
-  const addToday = useCallback(() => {
-    const n = parseNum(weightTxt, 30, 300);
-    if (n === undefined || n === null) return;
-    patchProfile({ weights: addWeight(v, todayKey(), n).weights });
-    setWeightTxt('');
-  }, [weightTxt, v, patchProfile]);
+  // Recette conseillée : le repas d'après la séance (sinon le dîner).
+  const suggestion = useMemo(() => {
+    const meal =
+      day.find((x) => x.kind === 'post' || x.post) || day.find((x) => x.kind === 'diner');
+    if (!meal) return null;
+    const list = recipesForMeal(m.recipes, meal.target, {
+      course: 'plat',
+      diets,
+      excluded,
+      limit: 1,
+    });
+    return list.length ? { meal, item: list[0] } : null;
+  }, [day, m.recipes, diets, excluded]);
 
-  const removeWeight = useCallback(
-    (date) => patchProfile({ weights: v.weights.filter((x) => x.date !== date) }),
-    [v, patchProfile]
+  const timeline = useMemo(
+    () =>
+      ideal.map((x, i) => ({
+        key: `${x.kind}-${i}`,
+        time: clockLabel(x.at),
+        current: x.kind === 'seance',
+        label: x.post
+          ? t('muscu.meal_post')
+          : x.pre
+            ? t('muscu.meal_pre')
+            : t(
+                ['reveil', 'echauffement', 'seance', 'douche', 'etirements', 'dodo'].includes(
+                  x.kind
+                )
+                  ? `muscu.av_st_k_${x.kind}`
+                  : `muscu.meal_${x.kind}`
+              ),
+      })),
+    [ideal, t]
   );
 
   if (!ready) return null;
 
-  const fmtDate = (d) => {
-    const [y, mo, da] = d.split('-').map(Number);
-    return new Date(y, mo - 1, da).toLocaleDateString(m.lang || 'fr', {
-      day: 'numeric',
-      month: 'short',
-    });
-  };
   const reachDate =
     needs && needs.weeks
       ? new Date(Date.now() + needs.weeks * 7 * 86400000).toLocaleDateString(m.lang || 'fr', {
@@ -211,269 +247,282 @@ export default function NutritionPanel() {
 
   return (
     <View>
-      <SectionTitle title={t('muscu.body')} />
-      <Card>
-        <View style={s.tiles}>
-          <Tile
-            label={t('muscu.bmi')}
-            value={fmt(body.bmi)}
-            hint={t(`muscu.bmi_${body.bmiCategory}`)}
-          />
-          <Tile
-            label={t('muscu.ideal')}
-            value={t('muscu.kg', { n: fmt(body.ideal) })}
-            hint={t('muscu.healthy', { min: fmt(body.healthyMin), max: fmt(body.healthyMax) })}
-            strong
-          />
-          <Tile
-            label={t('muscu.fat')}
-            value={`${fmt(body.bodyFat)} %`}
-            hint={body.bodyFatEstimated ? t('muscu.estimated') : null}
-          />
-          <Tile label={t('muscu.lean')} value={t('muscu.kg', { n: fmt(body.leanKg) })} />
-        </View>
-        <Text style={s.note}>{t('muscu.idealNote')}</Text>
-      </Card>
-
-      <SectionTitle title={t('muscu.target')} />
-      <Card>
-        <View style={s.tiles}>
-          <Tile
-            label={t('muscu.targetWeight')}
-            value={t('muscu.kg', { n: fmt(needs.target) })}
-            strong
-          />
-          <Tile
-            label={t('muscu.duration')}
-            value={needs.weeks ? t('muscu.weeks', { count: needs.weeks }) : '-'}
-            hint={reachDate ? t('muscu.reach', { date: reachDate }) : t('muscu.noChange')}
-          />
-          <Tile
-            label={t('muscu.perWeek')}
-            value={t('muscu.kg', { n: (needs.weeklyKg > 0 ? '+' : '') + fmt(needs.weeklyKg) })}
-          />
-          <Tile
-            label={t('muscu.maintenance')}
-            value={t('muscu.kcal', { n: fmt(needs.maintenance) })}
-            hint={t('muscu.bmr', { n: fmt(needs.bmr) })}
-          />
-        </View>
-        <Text style={s.note}>{t(`muscu.targetNote_${v.goal}`)}</Text>
-      </Card>
-
-      <SectionTitle title={t('muscu.daily')} hint={t('muscu.dailyHint')} />
       {hasBothDays ? (
-        <View style={[s.wrap, { marginBottom: 4 }]}>
-          <Chip
-            icon="barbell-outline"
-            label={t('muscu.trainDay')}
-            on={training}
-            onPress={() => setTraining(true)}
-          />
-          <Chip
-            icon="bed-outline"
+        <View style={s.toggles}>
+          <ChipToggle label={t('muscu.trainDay')} on={training} onPress={() => setTraining(true)} />
+          <ChipToggle
             label={t('muscu.restDay')}
             on={!training}
             onPress={() => setTraining(false)}
           />
         </View>
       ) : null}
-      <Card>
-        <Text style={s.bigKcal}>{t('muscu.kcal', { n: fmt(dayNeeds.kcal) })}</Text>
+
+      <Card style={s.todayCard}>
+        <View style={s.todayTop}>
+          <Text style={TYPE.label}>{t('muscu.av_st_today')}</Text>
+          <Text style={s.todayGoal}>{t('muscu.av_st_goal', { n: fmt(dayNeeds.kcal) })}</Text>
+        </View>
+        <Text style={s.kcalNum}>
+          {fmt(eaten)}
+          <Text style={s.kcalUnit}>{' kcal'}</Text>
+        </Text>
+        <View style={s.progWrap}>
+          <Bar value={eaten} max={dayNeeds.kcal} color={A.green} height={4} />
+        </View>
         <View style={s.macros}>
           {[
-            ['protein', dayNeeds.protein, MARCHE.vert],
-            ['carbs', dayNeeds.carbs, MARCHE.jaune],
-            ['lipids', dayNeeds.fat, T.info],
-          ].map(([k, g, color]) => (
-            <View key={k} style={s.macro}>
-              <View style={[s.macroDot, { backgroundColor: color }]} />
-              <Text style={s.macroG}>{t('muscu.g', { n: g })}</Text>
-              <Text style={s.macroLabel}>{t(`muscu.${k}`)}</Text>
-            </View>
-          ))}
-        </View>
-        <View style={s.bar}>
-          {[
-            [dayNeeds.protein * 4, MARCHE.vert],
-            [dayNeeds.carbs * 4, MARCHE.jaune],
-            [dayNeeds.fat * 9, T.info],
-          ].map(([k, color], i) => (
-            <View key={i} style={{ flex: k, backgroundColor: color }} />
-          ))}
-        </View>
-        <Text style={s.note}>
-          {t('muscu.extras', {
-            fiber: needs.fiber,
-            water: fmt(needs.waterL),
-            pkg: fmt(Math.round((dayNeeds.protein / currentWeight(v)) * 10) / 10),
-          })}
-        </Text>
-      </Card>
-
-      <SectionTitle title={t('muscu.dayPlan')} hint={t('muscu.dayPlanHint')} />
-      <Card style={{ paddingVertical: 6 }}>
-        {day.map((meal, i) => (
-          <View key={`${meal.kind}-${meal.at}`}>
-            {i ? <View style={s.sep} /> : null}
-            <MealBlock meal={meal} nameOf={nameOf} diets={diets} excluded={excluded} fmt={fmt} />
-          </View>
-        ))}
-        <View style={s.sep} />
-        <Text style={s.dayTotal}>
-          {t('muscu.dayTotal', {
-            kcal: fmt(day.reduce((n, x) => n + x.total.kcal, 0)),
-            p: day.reduce((n, x) => n + x.total.protein, 0),
-            c: day.reduce((n, x) => n + x.total.carbs, 0),
-            f: day.reduce((n, x) => n + x.total.fat, 0),
-          })}
-        </Text>
-      </Card>
-
-      {recipeRows.length ? (
-        <>
-          <SectionTitle title={t('muscu.recipes')} hint={t('muscu.recipesHint')} />
-          {recipeRows.map((row) => (
-            <View key={row.kind} style={{ marginBottom: 14 }}>
-              <Text style={s.rowLabel}>
-                {t('muscu.recipesFor', {
-                  meal: t(`muscu.meal_${row.kind}`),
-                  kcal: row.meal.target.kcal,
-                  p: row.meal.target.protein,
-                })}
+            ['protein', eatenAll.protein, A.greenDark],
+            ['carbs', eatenAll.carbs, A.green],
+            ['lipids', eatenAll.fat, A.greenDot],
+          ].map(([key, g, color]) => (
+            <View key={key} style={s.macro}>
+              <Text style={s.macroG}>
+                {fmt(Math.round(g))}
+                <Text style={s.macroUnit}>{' g'}</Text>
               </Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                {row.list.map((x) => (
-                  <RecipeChoice
-                    key={x.recipe.id}
-                    item={x}
-                    title={m.texts.recipeTitle(x.recipe.id)}
-                    fmtDec={fmtDec}
-                    onPress={() => onOpenRecipe && onOpenRecipe(x.recipe.id)}
-                  />
-                ))}
-              </ScrollView>
+              <View style={s.macroLabelRow}>
+                <View style={[s.macroDot, { backgroundColor: color }]} />
+                <Text style={s.macroLabel}>{t(`muscu.${key}`).toLowerCase()}</Text>
+              </View>
             </View>
           ))}
-        </>
+        </View>
+      </Card>
+
+      <Text style={s.sectionLabel}>{t('muscu.av_st_idealDay')}</Text>
+      <Timeline items={timeline} style={{ marginTop: 6 }} />
+
+      {suggestion ? (
+        <TouchableOpacity
+          activeOpacity={0.85}
+          style={s.sugg}
+          onPress={() => onOpenRecipe && onOpenRecipe(suggestion.item.recipe.id)}
+          accessibilityRole="button"
+        >
+          <View style={s.suggPic}>
+            <RecipeVisual recipe={suggestion.item.recipe} height={64} radius={16} />
+          </View>
+          <View style={{ flex: 1, marginLeft: 14 }}>
+            <Text style={s.suggLabel} numberOfLines={1}>
+              {`${t('muscu.av_st_suggest')} · ${t(`muscu.meal_${suggestion.meal.kind}`)}`}
+            </Text>
+            <Text style={s.suggTitle} numberOfLines={2}>
+              {m.texts.recipeTitle(suggestion.item.recipe.id)}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={A.faint} />
+        </TouchableOpacity>
       ) : null}
 
-      <SectionTitle title={t('muscu.tracking')} hint={t('muscu.trackingHint')} />
-      <Card>
-        <View style={s.row}>
-          <View style={{ flex: 1, marginRight: 10 }}>
-            <Field
-              {...keyboardDone}
-              value={weightTxt}
-              onChangeText={setWeightTxt}
-              keyboardType="decimal-pad"
-              maxLength={5}
-              placeholder={t('muscu.weightToday')}
-              onSubmitEditing={addToday}
-            />
-          </View>
-          <PrimaryButton
-            label={t('muscu.add')}
-            onPress={addToday}
-            disabled={parseNum(weightTxt, 30, 300) == null}
-          />
-        </View>
-        {trend ? (
-          <View style={s.trend}>
-            <Text style={s.trendTxt}>
-              {t('muscu.trend', {
-                change: (trend.change > 0 ? '+' : '') + fmt(trend.change),
-                days: trend.days,
-                perWeek: (trend.perWeek > 0 ? '+' : '') + fmt(trend.perWeek),
+      <TextLink
+        label={detailOpen ? t('muscu.av_st_detailHide') : t('muscu.av_st_detailShow')}
+        onPress={() => setDetailOpen((o) => !o)}
+        style={s.detailLink}
+      />
+
+      {detailOpen ? (
+        <View>
+          <SectionTitle title={t('muscu.body')} />
+          <Card>
+            <View style={s.tiles}>
+              <Tile
+                label={t('muscu.bmi')}
+                value={fmt(body.bmi)}
+                hint={t(`muscu.bmi_${body.bmiCategory}`)}
+              />
+              <Tile
+                label={t('muscu.ideal')}
+                value={t('muscu.kg', { n: fmt(body.ideal) })}
+                hint={t('muscu.healthy', {
+                  min: fmt(body.healthyMin),
+                  max: fmt(body.healthyMax),
+                })}
+                strong
+              />
+              <Tile
+                label={t('muscu.fat')}
+                value={`${fmt(body.bodyFat)} %`}
+                hint={body.bodyFatEstimated ? t('muscu.estimated') : null}
+              />
+              <Tile label={t('muscu.lean')} value={t('muscu.kg', { n: fmt(body.leanKg) })} />
+            </View>
+            <Text style={s.note}>{t('muscu.idealNote')}</Text>
+          </Card>
+
+          <SectionTitle title={t('muscu.target')} />
+          <Card>
+            <View style={s.tiles}>
+              <Tile
+                label={t('muscu.targetWeight')}
+                value={t('muscu.kg', { n: fmt(needs.target) })}
+                strong
+              />
+              <Tile
+                label={t('muscu.duration')}
+                value={needs.weeks ? t('muscu.weeks', { count: needs.weeks }) : '-'}
+                hint={reachDate ? t('muscu.reach', { date: reachDate }) : t('muscu.noChange')}
+              />
+              <Tile
+                label={t('muscu.perWeek')}
+                value={t('muscu.kg', {
+                  n: (needs.weeklyKg > 0 ? '+' : '') + fmt(needs.weeklyKg),
+                })}
+              />
+              <Tile
+                label={t('muscu.maintenance')}
+                value={t('muscu.kcal', { n: fmt(needs.maintenance) })}
+                hint={t('muscu.bmr', { n: fmt(needs.bmr) })}
+              />
+            </View>
+            <Text style={s.note}>{t(`muscu.targetNote_${v.goal}`)}</Text>
+          </Card>
+
+          <SectionTitle title={t('muscu.daily')} hint={t('muscu.dailyHint')} />
+          <Card>
+            <Text style={s.note}>
+              {t('muscu.extras', {
+                fiber: needs.fiber,
+                water: fmt(needs.waterL),
+                pkg: fmt(Math.round((dayNeeds.protein / currentWeight(v)) * 10) / 10),
               })}
             </Text>
-            <Text style={s.trendAdvice}>
-              {t(`muscu.advice_${trend.advice}`, { n: Math.abs(trend.kcalAdjust) })}
-            </Text>
-          </View>
-        ) : (
-          <Text style={s.note}>{t('muscu.trendEmpty')}</Text>
-        )}
-        {v.weights
-          .slice(-8)
-          .reverse()
-          .map((x) => (
-            <View key={x.date} style={s.wRow}>
-              <Text style={s.wDate}>{fmtDate(x.date)}</Text>
-              <Text style={s.wKg}>{t('muscu.kg', { n: fmt(x.kg) })}</Text>
-              <TouchableOpacity
-                onPress={() => removeWeight(x.date)}
-                hitSlop={8}
-                accessibilityRole="button"
-                accessibilityLabel={t('muscu.remove')}
-              >
-                <Ionicons name="close" size={18} color={T.faint} />
-              </TouchableOpacity>
-            </View>
-          ))}
-      </Card>
+          </Card>
 
-      <SectionTitle title={t('muscu.tips')} />
-      <Card>
-        {['protein', 'timing', 'sleep', 'water', 'adjust'].map((k) => (
-          <View key={k} style={s.tip}>
-            <Ionicons
-              name="checkmark-circle"
-              size={18}
-              color={MARCHE.vert}
-              style={{ marginTop: 1 }}
-            />
-            <Text style={s.tipTxt}>{t(`muscu.tip_${k}`)}</Text>
-          </View>
-        ))}
-      </Card>
-      <Text style={s.disclaimer}>{t('muscu.disclaimer')}</Text>
+          <SectionTitle title={t('muscu.dayPlan')} hint={t('muscu.dayPlanHint')} />
+          <Card style={{ paddingVertical: 6 }}>
+            {day.map((meal, i) => (
+              <View key={`${meal.kind}-${meal.at}`}>
+                {i ? <View style={s.sep} /> : null}
+                <MealBlock
+                  meal={meal}
+                  nameOf={nameOf}
+                  diets={diets}
+                  excluded={excluded}
+                  fmt={fmt}
+                />
+              </View>
+            ))}
+            <View style={s.sep} />
+            <Text style={s.dayTotal}>
+              {t('muscu.dayTotal', {
+                kcal: fmt(day.reduce((n, x) => n + x.total.kcal, 0)),
+                p: day.reduce((n, x) => n + x.total.protein, 0),
+                c: day.reduce((n, x) => n + x.total.carbs, 0),
+                f: day.reduce((n, x) => n + x.total.fat, 0),
+              })}
+            </Text>
+          </Card>
+
+          {recipeRows.length ? (
+            <>
+              <SectionTitle title={t('muscu.recipes')} hint={t('muscu.recipesHint')} />
+              {recipeRows.map((row) => (
+                <View key={row.kind} style={{ marginBottom: 14 }}>
+                  <Text style={s.rowLabel}>
+                    {t('muscu.recipesFor', {
+                      meal: t(`muscu.meal_${row.kind}`),
+                      kcal: row.meal.target.kcal,
+                      p: row.meal.target.protein,
+                    })}
+                  </Text>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                    {row.list.map((x) => (
+                      <RecipeChoice
+                        key={x.recipe.id}
+                        item={x}
+                        title={m.texts.recipeTitle(x.recipe.id)}
+                        fmtDec={fmtDec}
+                        onPress={() => onOpenRecipe && onOpenRecipe(x.recipe.id)}
+                      />
+                    ))}
+                  </ScrollView>
+                </View>
+              ))}
+            </>
+          ) : null}
+
+          {trend ? (
+            <>
+              <SectionTitle title={t('muscu.tracking')} />
+              <Card>
+                <Text style={s.trendTxt}>
+                  {t('muscu.trend', {
+                    change: (trend.change > 0 ? '+' : '') + fmt(trend.change),
+                    days: trend.days,
+                    perWeek: (trend.perWeek > 0 ? '+' : '') + fmt(trend.perWeek),
+                  })}
+                </Text>
+                <Text style={s.trendAdvice}>
+                  {t(`muscu.advice_${trend.advice}`, { n: Math.abs(trend.kcalAdjust) })}
+                </Text>
+              </Card>
+            </>
+          ) : null}
+
+          <SectionTitle title={t('muscu.tips')} />
+          <Card>
+            {['protein', 'timing', 'sleep', 'water', 'adjust'].map((key) => (
+              <View key={key} style={s.tip}>
+                <Ionicons
+                  name="checkmark-circle"
+                  size={18}
+                  color={MARCHE.vert}
+                  style={{ marginTop: 1 }}
+                />
+                <Text style={s.tipTxt}>{t(`muscu.tip_${key}`)}</Text>
+              </View>
+            ))}
+          </Card>
+          <Text style={s.disclaimer}>{t('muscu.disclaimer')}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  fill: { flex: 1 },
-  scroll: { padding: 16, paddingBottom: 48 },
-  title: { fontFamily: SERIF, fontSize: 26, fontWeight: '700', color: T.ink },
-  subtitle: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 16, lineHeight: 20 },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: TAILLES.rayonCarte,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: T.border,
+  toggles: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  todayCard: { paddingVertical: 18, paddingHorizontal: 20 },
+  todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  todayGoal: { fontSize: 13, fontWeight: '600', color: A.muted },
+  kcalNum: { ...TYPE.number, marginTop: 6 },
+  kcalUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
+  progWrap: { marginTop: 12 },
+  macros: { flexDirection: 'row', marginTop: 16 },
+  macro: { flex: 1 },
+  macroG: { fontSize: 22, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
+  macroUnit: { fontSize: 13, fontWeight: '500', color: A.muted, letterSpacing: 0 },
+  macroLabelRow: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
+  macroDot: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
+  macroLabel: { fontSize: 13, color: A.muted },
+  sectionLabel: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: '500',
+    color: A.muted,
+    marginTop: 22,
+    marginBottom: 8,
   },
-  cardTitle: { fontSize: 17, fontWeight: '700', color: T.ink },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  rowHint: { fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 18 },
-  rowLabel: { fontSize: 14, fontWeight: '600', color: T.ink, marginBottom: 8 },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  label: { fontSize: 15, fontWeight: '700', color: T.ink, marginTop: 22, marginBottom: 10 },
-  fieldLabel: { fontSize: 13, fontWeight: '600', color: T.muted, marginTop: 12, marginBottom: 6 },
-  numRow: { flexDirection: 'row', marginHorizontal: -4 },
-  numCol: { flex: 1, paddingHorizontal: 4 },
-  numField: { textAlign: 'center' },
-  lineRow: {
+  sugg: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 10,
+    backgroundColor: A.white,
+    borderRadius: 22,
+    padding: 12,
+    marginTop: 18,
   },
-  lineLabel: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 10 },
+  suggPic: { width: 64, height: 64, borderRadius: 16, overflow: 'hidden' },
+  suggLabel: { fontSize: 12, fontWeight: '600', color: A.muted },
+  suggTitle: { fontSize: 16, fontWeight: '700', color: A.ink, marginTop: 3, lineHeight: 21 },
+  detailLink: { alignSelf: 'center', marginTop: 22, marginBottom: 6 },
+  rowLabel: { fontSize: 14, fontWeight: '600', color: T.ink, marginBottom: 8 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
   tile: { width: '50%', paddingHorizontal: 6, paddingVertical: 8 },
   tileLabel: { fontSize: 12, fontWeight: '600', color: T.muted },
   tileValue: { fontSize: 22, fontWeight: '700', color: T.ink, marginTop: 2 },
   tileHint: { fontSize: 12, color: T.muted, marginTop: 2, lineHeight: 16 },
   note: { fontSize: 12, color: T.muted, marginTop: 10, lineHeight: 17 },
-  bigKcal: { fontSize: 30, fontWeight: '800', color: T.ink, textAlign: 'center' },
-  macros: { flexDirection: 'row', marginTop: 12 },
-  macro: { flex: 1, alignItems: 'center' },
-  macroDot: { width: 10, height: 10, borderRadius: 5, marginBottom: 4 },
-  macroG: { fontSize: 20, fontWeight: '700', color: T.ink },
-  macroLabel: { fontSize: 12, color: T.muted, marginTop: 2 },
-  bar: { flexDirection: 'row', height: 8, borderRadius: 4, overflow: 'hidden', marginTop: 14 },
   meal: { flexDirection: 'row', paddingVertical: 12 },
   mealTime: { width: 56 },
   mealHour: { fontSize: 15, fontWeight: '700', color: T.brandDark },
@@ -501,18 +550,8 @@ const s = StyleSheet.create({
   rc: { width: 150, marginRight: 10 },
   rcTitle: { fontSize: 13, fontWeight: '600', color: T.ink, marginTop: 6, lineHeight: 17 },
   rcMeta: { fontSize: 12, color: T.muted, marginTop: 3, lineHeight: 16 },
-  trend: { backgroundColor: T.subtle, borderRadius: 12, padding: 12, marginTop: 12 },
   trendTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
   trendAdvice: { fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 18 },
-  wRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 9,
-    borderBottomWidth: 1,
-    borderBottomColor: T.border,
-  },
-  wDate: { flex: 1, fontSize: 14, color: T.muted },
-  wKg: { fontSize: 14, fontWeight: '700', color: T.ink, marginRight: 14 },
   tip: { flexDirection: 'row', marginVertical: 5 },
   tipTxt: { flex: 1, fontSize: 14, color: T.ink, marginLeft: 8, lineHeight: 20 },
   disclaimer: { fontSize: 11, color: T.faint, marginTop: 16, lineHeight: 16, textAlign: 'center' },

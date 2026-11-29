@@ -1,11 +1,13 @@
-// Onglet Muscu : coach de musculation complet. Quatre volets (Séance, Programme, Progrès, Nutrition), une
-// fiche sportive au départ, et la séance en cours en plein écran. Moteur : lib/menus/muscu*.js.
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '../ui/IoniconsSens';
+// Onglet Muscu : coach de musculation complet. Démarrage en trois écrans au premier lancement, puis quatre
+// volets (Séance, Programme, Progrès, Nutrition), les réglages, la séance en cours (lecteur paysage compris).
+// Moteur : lib/menus/muscu*.js.
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { Hero, IconBtn, KeyboardDoneBar, T, MARCHE, SERIF, ask } from './muscu/kit';
-import ProfileForm from './muscu/ProfileForm';
+import { A, IconBtn, KeyboardDoneBar, SegmentTabs } from './muscu/kit';
+import Onboarding from './muscu/Onboarding';
+import SettingsPanel from './muscu/SettingsPanel';
 import TodayPanel from './muscu/TodayPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import ProgressPanel from './muscu/ProgressPanel';
@@ -13,173 +15,109 @@ import NutritionPanel from './muscu/NutritionPanel';
 import WorkoutScreen from './muscu/WorkoutScreen';
 import { muscuComplete } from '../../lib/menus/muscu';
 
-const TABS = [
-  ['seance', 'barbell-outline'],
-  ['programme', 'calendar-outline'],
-  ['progres', 'stats-chart-outline'],
-  ['nutrition', 'nutrition-outline'],
-];
+const TABS = ['seance', 'programme', 'progres', 'nutrition'];
 
 function Hub() {
-  const { ready, t, profile, patchProfile, program, regenerate } = useMuscu();
+  const { ready, t, profile, patchProfile, regenerate } = useMuscu();
   const [tab, setTab] = useState('seance');
-  const [editing, setEditing] = useState(false);
-  // Parcours guidé : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à la dernière étape,
-  // même quand la fiche devient complète en cours de route.
-  const [wizard, setWizard] = useState(false);
-  useEffect(() => {
-    if (ready && !muscuComplete(profile)) setWizard(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
+  const [settings, setSettings] = useState(false);
+  // Démarrage : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à « C'est parti », même quand
+  // la fiche devient complète en cours de route.
+  const [onboarding, setOnboarding] = useState(false);
+  // Fiche envoyée : le programme se crée dès que la fiche à jour (matériel compris) est dans le contexte.
+  const [building, setBuilding] = useState(false);
   const [workout, setWorkout] = useState(false);
   const scroll = useRef(null);
-  const formScroll = useRef(null);
-  const before = useRef(null);
+  // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
+  const tabH = useContext(BottomTabBarHeightContext);
+  const bottomPad = Math.max(60, (tabH || 0) + 24);
+
+  useEffect(() => {
+    if (ready && !muscuComplete(profile)) setOnboarding(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
+  useEffect(() => {
+    if (!building) return;
+    setBuilding(false);
+    regenerate();
+    setOnboarding(false);
+    setTab('seance');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [building, profile]);
 
   const openTab = useCallback((x) => {
     setTab(x);
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: false });
   }, []);
 
-  const startEdit = useCallback(() => {
-    before.current = { days: profile.trainDays, place: profile.place, level: profile.level };
-    setEditing(true);
-  }, [profile]);
-
-  // Fin de la fiche : premier programme créé ; fiche modifiée (séances, lieu, niveau) : proposer de l'adapter.
-  const doneEdit = useCallback(() => {
-    setEditing(false);
-    setWizard(false);
-    if (!program) {
-      regenerate();
-      openTab('seance');
-      return;
-    }
-    const b = before.current;
-    if (
-      b &&
-      (b.days !== profile.trainDays || b.place !== profile.place || b.level !== profile.level)
-    ) {
-      ask(t('muscu.hub_updateTitle'), t('muscu.hub_updateText'), [
-        { text: t('muscu.hub_keep'), style: 'cancel' },
-        { text: t('muscu.hub_update'), onPress: () => regenerate() },
-      ]);
-    }
-  }, [program, profile, regenerate, openTab, t]);
+  const finishOnboarding = useCallback(
+    (patch) => {
+      patchProfile(patch);
+      setBuilding(true);
+    },
+    [patchProfile]
+  );
 
   if (!ready) return <View style={s.fill} />;
 
-  const complete = muscuComplete(profile);
-
-  if (!complete || editing || wizard) {
+  if (onboarding || !muscuComplete(profile)) {
     return (
-      <ScrollView
-        ref={formScroll}
-        style={s.fill}
-        contentContainerStyle={s.scroll}
-        keyboardShouldPersistTaps="handled"
-        // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
-        automaticallyAdjustKeyboardInsets
-        keyboardDismissMode="interactive"
-        showsVerticalScrollIndicator={false}
-      >
-        {!complete || wizard ? (
-          <Hero style={{ marginTop: 14, marginBottom: 16 }}>
-            <View style={s.welcomeIcon}>
-              <Ionicons name="barbell" size={28} color={MARCHE.noir} />
-            </View>
-            <Text style={s.welcomeTitle}>{t('muscu.hub_welcome')}</Text>
-            <Text style={s.welcomeText}>{t('muscu.hub_welcomeText')}</Text>
-            {['hub_f1', 'hub_f2', 'hub_f3', 'hub_f4'].map((k) => (
-              <View key={k} style={s.feat}>
-                <Ionicons name="checkmark-circle" size={18} color={MARCHE.vert} />
-                <Text style={s.featTxt}>{t(`muscu.${k}`)}</Text>
-              </View>
-            ))}
-          </Hero>
-        ) : (
-          <View style={s.editHead}>
-            <Text style={s.title}>{t('muscu.formTitle')}</Text>
-          </View>
-        )}
-        <ProfileForm
-          v={profile}
-          onPatch={patchProfile}
-          onDone={doneEdit}
-          doneLabel={program ? t('muscu.hub_save') : t('muscu.hub_build')}
-          wizard={!complete || wizard}
-          onStep={() =>
-            // Après l'affichage de la nouvelle étape (sa hauteur change), retour tout en haut.
-            setTimeout(() => {
-              if (formScroll.current) formScroll.current.scrollTo({ y: 0, animated: false });
-            }, 0)
-          }
-        />
-      </ScrollView>
+      <View style={s.fill}>
+        <Onboarding onFinish={finishOnboarding} bottomPad={bottomPad} />
+      </View>
     );
   }
+
+  if (settings) {
+    return (
+      <View style={s.fill}>
+        <SettingsPanel onBack={() => setSettings(false)} bottomPad={bottomPad} />
+      </View>
+    );
+  }
+
+  const openWorkout = () => setWorkout(true);
 
   return (
     <View style={s.fill}>
       <ScrollView
         ref={scroll}
         style={s.fill}
-        contentContainerStyle={s.scroll}
-        stickyHeaderIndices={[1]}
+        contentContainerStyle={[s.scroll, { paddingBottom: bottomPad }]}
+        stickyHeaderIndices={[0]}
         keyboardShouldPersistTaps="handled"
         // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
-        <View style={s.head}>
-          <View style={{ flex: 1 }}>
-            <Text style={s.title}>{t('muscu.hub_title')}</Text>
-            <Text style={s.sub} numberOfLines={1}>
-              {`${t(`muscu.goal_${profile.goal}`)}, ${t('muscu.hub_perWeek', {
-                count: profile.trainDays,
-              })}`}
-            </Text>
-          </View>
-          <IconBtn name="person-outline" onPress={startEdit} label={t('muscu.formTitle')} />
-        </View>
+        {/* Bandeau collant : fond opaque, au-dessus du contenu qui défile. */}
         <View style={s.segWrap}>
-          <View style={s.seg}>
-            {TABS.map(([x, icon]) => {
-              const on = tab === x;
-              return (
-                <TouchableOpacity
-                  key={x}
-                  onPress={() => openTab(x)}
-                  style={[s.segBtn, on && s.segOn]}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: on }}
-                  activeOpacity={0.8}
-                >
-                  <Ionicons name={icon} size={17} color={on ? '#fff' : T.muted} />
-                  <Text
-                    style={[s.segTxt, on && { color: '#fff' }]}
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.7}
-                  >
-                    {t(`muscu.hub_tab_${x}`)}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+          <View style={s.gearRow}>
+            <IconBtn
+              name="settings-outline"
+              size={32}
+              onPress={() => setSettings(true)}
+              label={t('muscu.av_hub_settings')}
+            />
           </View>
+          <SegmentTabs
+            value={tab}
+            onChange={openTab}
+            style={s.seg}
+            tabs={TABS.map((x) => ({ key: x, label: t(`muscu.hub_tab_${x}`) }))}
+          />
         </View>
-        <View style={{ paddingTop: 8 }}>
-          {tab === 'seance' ? (
-            <TodayPanel onOpenWorkout={() => setWorkout(true)} onTab={openTab} />
-          ) : null}
-          {tab === 'programme' ? <ProgramPanel onStartWorkout={() => setWorkout(true)} /> : null}
+        <View style={s.body}>
+          {tab === 'seance' ? <TodayPanel onOpenWorkout={openWorkout} /> : null}
+          {tab === 'programme' ? <ProgramPanel /> : null}
           {tab === 'progres' ? <ProgressPanel /> : null}
           {tab === 'nutrition' ? <NutritionPanel /> : null}
         </View>
       </ScrollView>
-      {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose. */}
+      {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
+      // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
       {workout ? (
         <View style={StyleSheet.absoluteFill}>
           <WorkoutScreen onClose={() => setWorkout(false)} />
@@ -199,48 +137,16 @@ export default function MuscuScreen({ onOpenRecipe }) {
 }
 
 const s = StyleSheet.create({
-  fill: { flex: 1 },
-  scroll: { paddingHorizontal: 16, paddingBottom: 60 },
-  head: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingBottom: 6 },
-  editHead: { paddingTop: 14, paddingBottom: 12 },
-  title: { fontFamily: SERIF, fontSize: 28, fontWeight: '700', color: T.ink },
-  sub: { fontSize: 13, color: T.muted, marginTop: 2, fontWeight: '600' },
-  segWrap: { backgroundColor: T.bg, paddingVertical: 8 },
-  seg: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    padding: 4,
-    borderWidth: 1,
-    borderColor: T.border,
+  fill: { flex: 1, backgroundColor: A.bg },
+  scroll: { flexGrow: 1 },
+  segWrap: {
+    backgroundColor: A.bg,
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    paddingBottom: 8,
+    zIndex: 10,
   },
-  segBtn: {
-    flex: 1,
-    height: 52,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 2,
-  },
-  segOn: { backgroundColor: MARCHE.noir },
-  segTxt: { fontSize: 12, fontWeight: '700', color: T.muted, marginTop: 2 },
-  welcomeIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 16,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 14,
-  },
-  welcomeTitle: { color: '#fff', fontSize: 26, fontWeight: '800' },
-  welcomeText: {
-    color: 'rgba(255,255,255,0.75)',
-    fontSize: 15,
-    marginTop: 8,
-    lineHeight: 21,
-    marginBottom: 10,
-  },
-  feat: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  featTxt: { color: '#fff', fontSize: 14, marginLeft: 8, flex: 1, fontWeight: '600' },
+  seg: { padding: 2 },
+  gearRow: { alignItems: 'flex-end', marginBottom: 6 },
+  body: { paddingHorizontal: 20, paddingTop: 8 },
 });

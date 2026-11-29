@@ -1,35 +1,52 @@
-// Panneau Progrès de la section Muscu : semaine en cours, séries par muscle, records, poids de corps et
-// historique des séances. Rendu dans le ScrollView du parent : pas de défilement vertical ici.
-import React, { memo, useMemo, useState } from 'react';
+// Panneau Progrès de la section Muscu (design Atelier Vert, écran 11) : semaine et régularité, poids de
+// corps avec courbe et saisie, records, récupération par muscle et historique des séances.
+// Rendu dans le ScrollView du parent : pas de défilement vertical ici.
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { GhostButton } from '../ui';
+import { GhostButton, Field } from '../ui';
 import { useMuscu } from './MuscuContext';
-import { Card, Hero, Stat, Bar, Sheet, H2, MuscleTag, muscleColor, T, MARCHE, ask } from './kit';
-import ExerciseDetail, { shortDate } from './ExerciseDetail';
+import { parseNum } from './ProfileForm';
 import {
-  trainingStats,
-  records,
-  sessionStats,
-  WEEKLY_SETS,
-} from '../../../lib/menus/muscuTraining';
-import { MUSCLES, exerciseById } from '../../../lib/menus/muscuExercises';
+  A,
+  TYPE,
+  Card,
+  StatBox,
+  ProgressSegments,
+  Bar,
+  Sheet,
+  BlackButton,
+  TextLink,
+  Stat,
+  muscleColor,
+  ask,
+  keyboardDone,
+} from './kit';
+import ExerciseDetail, { shortDate } from './ExerciseDetail';
+import { trainingStats, records, sessionStats } from '../../../lib/menus/muscuTraining';
+import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { addWeight, todayKey, weightTrend, currentWeight } from '../../../lib/menus/muscu';
 
-const BAR_MAX = 24;
-// Lundi 1er janvier 2024 : sert à obtenir les initiales localisées des jours, lundi d'abord.
-const MONDAY = Date.UTC(2024, 0, 1, 12);
+const HISTORY_SHORT = 5;
+const RECORDS_MAX = 4;
+const RECOVERY_MAX = 6;
+const CHART_H = 96;
 
 /** Date 'AAAA-MM-JJ' en libellé long localisé (« samedi 28 novembre »). */
 const longDate = (key, lang) => {
   const d = new Date(`${key}T12:00:00`);
   return Number.isNaN(d.getTime())
     ? key
-    : d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+    : d
+        .toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })
+        .toLocaleLowerCase(lang);
 };
 
-/** Une ligne de l'historique. */
+const dayMs = (key) => new Date(`${key}T12:00:00`).getTime();
+
+/** Une ligne compacte de l'historique. */
 const SessionRow = memo(function SessionRow({ session, onPress, last }) {
-  const { t, dayName, fmt, lang } = useMuscu();
+  const { t, dayName, lang } = useMuscu();
   const st = sessionStats(session);
   return (
     <TouchableOpacity
@@ -38,35 +55,36 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
       accessibilityRole="button"
       style={[s.histRow, !last && s.divider]}
     >
-      <View style={s.histIcon}>
-        <Ionicons name="barbell-outline" size={18} color={T.brandDark} />
-      </View>
       <View style={{ flex: 1 }}>
         <Text style={s.histTitle} numberOfLines={1}>
           {dayName(session)}
         </Text>
-        <Text style={s.histDate} numberOfLines={1}>
-          {longDate(session.date, lang)}
-        </Text>
         <Text style={s.histMeta} numberOfLines={1}>
-          {[
-            t('muscu.pr_minutes', { n: st.minutes }),
-            t('muscu.pr_sets', { count: st.sets }),
-            st.volume > 0 ? t('muscu.kg', { n: fmt(st.volume, 0) }) : null,
-          ]
-            .filter(Boolean)
-            .join(' · ')}
+          {`${longDate(session.date, lang)} · ${t('muscu.pr_minutes', { n: st.minutes })}`}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={T.faint} />
+      <Ionicons name="chevron-forward" size={18} color={A.faint} />
     </TouchableOpacity>
   );
 });
 
 export default function ProgressPanel() {
-  const { t, log, profile, exName, muscleName, dayName, removeSession, fmt, lang } = useMuscu();
+  const {
+    t,
+    log,
+    profile,
+    patchProfile,
+    exName,
+    dayName,
+    muscleName,
+    removeSession,
+    recovery,
+    fmt,
+  } = useMuscu();
   const [detail, setDetail] = useState(null);
   const [openId, setOpenId] = useState(null);
+  const [weightOpen, setWeightOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const stats = useMemo(
     () => trainingStats(log, (profile && profile.trainDays) || 3),
@@ -77,22 +95,21 @@ export default function ProgressPanel() {
       [...records(log).entries()]
         .filter(([id, r]) => r.oneRm > 0 && exerciseById(id))
         .sort((a, b) => b[1].oneRm - a[1].oneRm)
-        .slice(0, 8),
+        .slice(0, RECORDS_MAX),
     [log]
   );
   const history = useMemo(() => [...(log || [])].sort((a, b) => b.startedAt - a.startedAt), [log]);
-  const dayLetters = useMemo(
+  const recList = useMemo(
     () =>
-      [0, 1, 2, 3, 4, 5, 6].map((i) =>
-        new Date(MONDAY + i * 86400000).toLocaleDateString(lang, { weekday: 'narrow' })
-      ),
-    [lang]
+      Object.entries(recovery || {})
+        .map(([muscle, v]) => ({ muscle, pct: v.pct }))
+        .sort((a, b) => b.pct - a.pct)
+        .slice(0, RECOVERY_MAX),
+    [recovery]
   );
 
-  const volumeLabel = (kg) =>
-    kg >= 1000 ? t('muscu.pr_tons', { n: fmt(kg / 1000, 1) }) : t('muscu.kg', { n: fmt(kg, 0) });
-
   const opened = openId ? history.find((x) => x.id === openId) : null;
+  const shown = showAll ? history : history.slice(0, HISTORY_SHORT);
 
   const confirmDelete = () => {
     if (!opened) return;
@@ -110,163 +127,113 @@ export default function ProgressPanel() {
     ]);
   };
 
-  if (!log || !log.length) {
-    return (
-      <View>
-        <Hero style={s.emptyHero}>
-          <View style={s.emptyIcon}>
-            <Ionicons name="trending-up" size={30} color="#fff" />
-          </View>
-          <Text style={s.emptyTitle}>{t('muscu.pr_emptyTitle')}</Text>
-          <Text style={s.emptyText}>{t('muscu.pr_emptyText')}</Text>
-        </Hero>
-        <WeightCard />
-      </View>
-    );
-  }
-
-  const weekDone = stats.thisWeek >= stats.weekGoal;
+  const hasLog = !!log && log.length > 0;
 
   return (
     <View>
-      {/* Semaine en cours */}
-      <Hero>
-        <Text style={s.heroKicker}>{t('muscu.pr_thisWeek')}</Text>
-        <View style={s.heroRow}>
-          <Text style={s.heroBig}>{stats.thisWeek}</Text>
-          <Text style={s.heroGoal}>{` / ${stats.weekGoal}`}</Text>
-          <Text style={s.heroUnit}>{t('muscu.pr_sessionsWord', { count: stats.weekGoal })}</Text>
+      {hasLog ? (
+        <View style={s.statsRow}>
+          <StatBox
+            label={t('muscu.pr_thisWeek')}
+            value={String(stats.thisWeek)}
+            unit={t('muscu.av_st_outOf', { n: stats.weekGoal })}
+            style={s.statBox}
+          >
+            <ProgressSegments
+              total={Math.max(1, stats.weekGoal)}
+              current={Math.min(stats.thisWeek, stats.weekGoal)}
+              style={{ marginTop: 10 }}
+            />
+          </StatBox>
+          <StatBox
+            label={t('muscu.av_st_regularity')}
+            value={String(stats.streakWeeks)}
+            unit={t('muscu.av_st_weeksUnit', { count: stats.streakWeeks })}
+            style={s.statBox}
+          >
+            <ProgressSegments
+              total={4}
+              current={Math.min(4, stats.streakWeeks)}
+              style={{ marginTop: 10 }}
+            />
+          </StatBox>
         </View>
-        <Text style={s.heroSub}>
-          {weekDone
-            ? t('muscu.pr_weekDone')
-            : t('muscu.pr_weekLeft', { count: stats.weekGoal - stats.thisWeek })}
-        </Text>
-        <View style={s.dots}>
-          {stats.weekDays.map((on, i) => (
-            <View key={i} style={s.dotCol}>
-              <View style={[s.dot, on && s.dotOn]}>
-                {on ? <Ionicons name="checkmark" size={16} color="#fff" /> : null}
-              </View>
-              <Text style={[s.dotTxt, on && { color: '#fff' }]}>{dayLetters[i]}</Text>
-            </View>
-          ))}
-        </View>
-      </Hero>
+      ) : (
+        <Card style={s.empty}>
+          <Ionicons name="trending-up" size={28} color={A.greenText} />
+          <Text style={s.emptyTitle}>{t('muscu.pr_emptyTitle')}</Text>
+          <Text style={s.emptyText}>{t('muscu.pr_emptyText')}</Text>
+        </Card>
+      )}
 
-      <Card style={s.statsCard}>
-        <Stat
-          icon="flame-outline"
-          value={String(stats.streakWeeks)}
-          label={t('muscu.pr_streak', { count: stats.streakWeeks })}
-        />
-        <View style={s.vSep} />
-        <Stat
-          icon="calendar-outline"
-          value={String(stats.monthSessions)}
-          label={t('muscu.pr_month')}
-        />
-        <View style={s.vSep} />
-        <Stat
-          icon="barbell-outline"
-          value={volumeLabel(stats.weekVolume)}
-          label={t('muscu.pr_weekVolume')}
-        />
-      </Card>
+      <WeightCard profile={profile} onAdd={() => setWeightOpen(true)} />
 
-      {/* Séries par muscle */}
-      <H2>{t('muscu.pr_setsTitle')}</H2>
-      <Card>
-        <Text style={s.hint}>
-          {t('muscu.pr_setsHint', { min: WEEKLY_SETS.min, max: WEEKLY_SETS.max })}
-        </Text>
-        {MUSCLES.map((m, i) => {
-          const v = stats.muscleSets[m] || 0;
-          const ok = v >= WEEKLY_SETS.min;
-          return (
-            <View key={m} style={[s.muscleRow, i === MUSCLES.length - 1 && { marginBottom: 0 }]}>
-              <View style={s.muscleHead}>
-                <View style={[s.muscleDot, { backgroundColor: muscleColor(m) }]} />
-                <Text style={s.muscleName} numberOfLines={1}>
-                  {muscleName(m)}
-                </Text>
-                <Text style={[s.muscleVal, ok && { color: T.brandDark }]}>
-                  {t('muscu.pr_setsValue', { n: v })}
-                </Text>
-              </View>
-              <Bar
-                value={v}
-                max={BAR_MAX}
-                color={muscleColor(m)}
-                height={10}
-                marks={[WEEKLY_SETS.min, WEEKLY_SETS.max]}
-              />
-            </View>
-          );
-        })}
-      </Card>
-
-      {/* Records */}
       {recs.length ? (
         <>
-          <H2>{t('muscu.pr_records')}</H2>
-          <Card style={{ paddingVertical: 4 }}>
-            {recs.map(([id, r], i) => {
-              const ex = exerciseById(id);
-              return (
-                <TouchableOpacity
-                  key={id}
-                  onPress={() => setDetail(id)}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  style={[s.recRow, i < recs.length - 1 && s.divider]}
-                >
-                  <View style={[s.recRank, i === 0 && s.recRankTop]}>
-                    {i === 0 ? (
-                      <Ionicons name="trophy" size={16} color="#fff" />
-                    ) : (
-                      <Text style={s.recRankTxt}>{i + 1}</Text>
-                    )}
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={s.recName} numberOfLines={1}>
-                      {exName(id)}
-                    </Text>
-                    <View style={s.recMetaRow}>
-                      <MuscleTag muscle={ex.muscle} label={muscleName(ex.muscle)} small />
-                      <Text style={s.recMeta} numberOfLines={1}>
-                        {`${t('muscu.pr_bestSet', { kg: fmt(r.kg), reps: r.reps })} · ${shortDate(
-                          r.date,
-                          lang
-                        )}`}
-                      </Text>
-                    </View>
-                  </View>
-                  <View style={s.recRight}>
-                    <Text style={s.recRm}>{fmt(r.oneRm, 0)}</Text>
-                    <Text style={s.recRmLbl}>{t('muscu.pr_oneRm')}</Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
-          </Card>
+          <Text style={s.sectionLabel}>{t('muscu.pr_records')}</Text>
+          <View>
+            {recs.map(([id, r], i) => (
+              <TouchableOpacity
+                key={id}
+                onPress={() => setDetail(id)}
+                activeOpacity={0.7}
+                accessibilityRole="button"
+                style={[s.recRow, i < recs.length - 1 && s.divider]}
+              >
+                <Text style={s.recName} numberOfLines={1}>
+                  {exName(id)}
+                </Text>
+                <Text style={s.recVal}>
+                  {r.kg > 0 ? t('muscu.kg', { n: fmt(r.kg) }) : ''}
+                  <Text style={s.recReps}>{`${r.kg > 0 ? ' ' : ''}${t('muscu.av_st_times', {
+                    n: r.reps,
+                  })}`}</Text>
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </>
       ) : null}
 
-      <WeightCard />
+      {recList.length ? (
+        <>
+          <Text style={s.sectionLabel}>{t('muscu.av_st_recovery')}</Text>
+          {recList.map((r) => (
+            <View key={r.muscle} style={s.recvRow}>
+              <Text style={s.recvName} numberOfLines={1}>
+                {muscleName(r.muscle)}
+              </Text>
+              <View style={s.recvBar}>
+                <Bar value={r.pct} max={1} color={A.green} height={6} />
+              </View>
+              <Text style={s.recvPct}>{t('muscu.av_st_pct', { n: Math.round(r.pct * 100) })}</Text>
+            </View>
+          ))}
+        </>
+      ) : null}
 
-      {/* Historique */}
-      <H2>{t('muscu.pr_history')}</H2>
-      <Card style={{ paddingVertical: 4 }}>
-        {history.map((x, i) => (
-          <SessionRow
-            key={x.id}
-            session={x}
-            last={i === history.length - 1}
-            onPress={() => setOpenId(x.id)}
-          />
-        ))}
-      </Card>
+      {hasLog ? (
+        <>
+          <Text style={s.sectionLabel}>{t('muscu.pr_history')}</Text>
+          <Card style={{ paddingVertical: 4, paddingHorizontal: 18 }}>
+            {shown.map((x, i) => (
+              <SessionRow
+                key={x.id}
+                session={x}
+                last={i === shown.length - 1}
+                onPress={() => setOpenId(x.id)}
+              />
+            ))}
+          </Card>
+          {history.length > HISTORY_SHORT ? (
+            <TextLink
+              label={showAll ? t('muscu.av_st_seeLess') : t('muscu.av_st_seeAll')}
+              onPress={() => setShowAll((v) => !v)}
+              style={s.seeAll}
+            />
+          ) : null}
+        </>
+      ) : null}
 
       <Sheet
         visible={!!opened}
@@ -276,6 +243,12 @@ export default function ProgressPanel() {
       >
         {opened ? <SessionDetail session={opened} onDelete={confirmDelete} /> : null}
       </Sheet>
+      <WeightSheet
+        visible={weightOpen}
+        onClose={() => setWeightOpen(false)}
+        profile={profile}
+        patchProfile={patchProfile}
+      />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -306,7 +279,7 @@ function SessionDetail({ session, onDelete }) {
           <View key={`${x.exId}-${i}`} style={s.detailEx}>
             <View style={s.detailExHead}>
               <View
-                style={[s.muscleDot, { backgroundColor: ex ? muscleColor(ex.muscle) : T.faint }]}
+                style={[s.muscleDot, { backgroundColor: ex ? muscleColor(ex.muscle) : A.faint }]}
               />
               <Text style={s.detailExName} numberOfLines={2}>
                 {exName(x.exId)}
@@ -334,232 +307,232 @@ function SessionDetail({ session, onDelete }) {
   );
 }
 
-/** Courbe du poids de corps (12 dernières pesées) en barres. */
-function WeightCard() {
-  const { t, profile, fmt, lang } = useMuscu();
-  const all = (profile && profile.weights) || [];
-  const pts = all.slice(-12);
+/** Carte du poids : poids actuel, variation sur 30 jours, courbe et bouton d'ajout. */
+function WeightCard({ profile, onAdd }) {
+  const { t, fmt } = useMuscu();
+  const all = useMemo(() => (profile && profile.weights) || [], [profile]);
+  const pts = all.slice(-8);
+  const last = all[all.length - 1];
+  const now = last ? last.kg : profile ? currentWeight(profile) : null;
+  // Variation : dernière pesée contre la plus ancienne des 30 derniers jours.
+  let change = null;
+  if (all.length >= 2) {
+    const lastMs = dayMs(last.date);
+    const base = all.find((x) => lastMs - dayMs(x.date) <= 30 * 86400000);
+    if (base && base !== last) change = Math.round((last.kg - base.kg) * 10) / 10;
+  }
+  const changeTxt =
+    change === null
+      ? null
+      : change === 0
+        ? t('muscu.av_st_stable')
+        : t(change < 0 ? 'muscu.av_st_less' : 'muscu.av_st_more', { n: fmt(Math.abs(change)) });
   return (
-    <>
-      <H2>{t('muscu.pr_weight')}</H2>
-      <Card>
-        {pts.length < 2 ? (
-          <View style={s.weightEmpty}>
-            <Ionicons name="scale-outline" size={26} color={T.brandDark} />
-            <Text style={s.weightEmptyTxt}>{t('muscu.pr_weightEmpty')}</Text>
-          </View>
-        ) : (
-          <WeightChart pts={pts} first={all[0]} t={t} fmt={fmt} lang={lang} />
-        )}
-      </Card>
-    </>
+    <Card style={s.weightCard}>
+      <View style={s.weightTop}>
+        <Text style={TYPE.label}>{t('muscu.av_st_weight')}</Text>
+        {changeTxt ? <Text style={s.weightChange}>{changeTxt}</Text> : null}
+      </View>
+      <Text style={s.weightNow}>
+        {now ? fmt(now) : '-'}
+        <Text style={s.weightUnit}>{' kg'}</Text>
+      </Text>
+      {pts.length >= 2 ? (
+        <LineChart pts={pts} />
+      ) : (
+        <Text style={s.weightEmpty}>{t('muscu.av_st_weightEmpty')}</Text>
+      )}
+      <TextLink label={t('muscu.av_st_addWeight')} onPress={onAdd} style={s.addLink} />
+    </Card>
   );
 }
 
-function WeightChart({ pts, first, t, fmt, lang }) {
+/** Courbe construite avec des Views : segments tournés entre les points, point final cerclé. */
+function LineChart({ pts }) {
+  const [w, setW] = useState(0);
   const kgs = pts.map((p) => p.kg);
   const min = Math.min(...kgs);
   const max = Math.max(...kgs);
   const span = Math.max(0.5, max - min);
-  const last = pts[pts.length - 1];
-  const diff = Math.round((last.kg - first.kg) * 10) / 10;
-  const sign = diff > 0 ? '+' : '';
+  const pad = 10;
+  const xy = pts.map((p, i) => ({
+    x: pad + (i / (pts.length - 1)) * Math.max(0, w - pad * 2),
+    y: pad + (1 - (p.kg - min) / span) * (CHART_H - pad * 2),
+  }));
   return (
-    <View>
-      <View style={s.weightHead}>
-        <View>
-          <Text style={s.weightNow}>{t('muscu.kg', { n: fmt(last.kg) })}</Text>
-          <Text style={s.weightSince}>
-            {t('muscu.pr_weightSince', { date: shortDate(first.date, lang) })}
-          </Text>
-        </View>
-        <View style={[s.diffPill, diff < 0 && s.diffDown, diff === 0 && s.diffFlat]}>
-          <Ionicons
-            name={diff > 0 ? 'arrow-up' : diff < 0 ? 'arrow-down' : 'remove'}
-            size={14}
-            color={diff === 0 ? T.muted : T.brandDark}
-          />
-          <Text style={[s.diffTxt, diff === 0 && { color: T.muted }]}>
-            {t('muscu.kg', { n: `${sign}${fmt(diff)}` })}
-          </Text>
-        </View>
-      </View>
-      <View style={s.wChart}>
-        <View style={s.wAxis}>
-          <Text style={s.wAxisTxt}>{fmt(max)}</Text>
-          <Text style={s.wAxisTxt}>{fmt(min)}</Text>
-        </View>
-        <View style={s.wBars}>
-          {pts.map((p, i) => {
-            const isLast = i === pts.length - 1;
-            const h = 18 + ((p.kg - min) / span) * 82;
+    <View style={s.chart} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
+      {w > 0
+        ? xy.slice(1).map((b, i) => {
+            const a = xy[i];
+            const len = Math.hypot(b.x - a.x, b.y - a.y);
+            const ang = Math.atan2(b.y - a.y, b.x - a.x);
             return (
-              <View key={p.date} style={s.wCol}>
-                <View style={s.wTrack}>
-                  <View
-                    style={[
-                      s.wFill,
-                      { height: `${h}%`, backgroundColor: isLast ? MARCHE.vert : T.brandSoft },
-                    ]}
-                  />
-                </View>
-              </View>
+              <View
+                key={i}
+                style={[
+                  s.seg,
+                  {
+                    width: len,
+                    left: (a.x + b.x) / 2 - len / 2,
+                    top: (a.y + b.y) / 2 - 1.5,
+                    transform: [{ rotate: `${ang}rad` }],
+                  },
+                ]}
+              />
             );
-          })}
-        </View>
-      </View>
-      <View style={s.wDates}>
-        <Text style={s.wAxisTxt}>{shortDate(pts[0].date, lang)}</Text>
-        <Text style={s.wAxisTxt}>{shortDate(last.date, lang)}</Text>
-      </View>
+          })
+        : null}
+      {w > 0 ? (
+        <View style={[s.endDot, { left: xy[xy.length - 1].x - 6, top: xy[xy.length - 1].y - 6 }]} />
+      ) : null}
     </View>
   );
 }
 
+/** Feuille de saisie du poids : champ, tendance, dernières pesées supprimables. */
+function WeightSheet({ visible, onClose, profile, patchProfile }) {
+  const { t, fmt, lang } = useMuscu();
+  const [txt, setTxt] = useState('');
+  const trend = useMemo(() => (profile ? weightTrend(profile) : null), [profile]);
+  const valid = parseNum(txt, 30, 300) != null;
+
+  const add = useCallback(() => {
+    const n = parseNum(txt, 30, 300);
+    if (n === undefined || n === null) return;
+    patchProfile({ weights: addWeight(profile, todayKey(), n).weights });
+    setTxt('');
+  }, [txt, profile, patchProfile]);
+
+  const remove = useCallback(
+    (date) => patchProfile({ weights: profile.weights.filter((x) => x.date !== date) }),
+    [profile, patchProfile]
+  );
+
+  return (
+    <Sheet visible={visible} onClose={onClose} title={t('muscu.av_st_addWeight')}>
+      <View style={{ paddingBottom: 12 }}>
+        <Field
+          {...keyboardDone}
+          value={txt}
+          onChangeText={setTxt}
+          keyboardType="decimal-pad"
+          maxLength={5}
+          placeholder={t('muscu.weightToday')}
+          onSubmitEditing={add}
+        />
+        <BlackButton
+          label={t('muscu.add')}
+          onPress={add}
+          disabled={!valid}
+          height={54}
+          style={{ marginTop: 12 }}
+        />
+        {trend ? (
+          <View style={s.trend}>
+            <Text style={s.trendTxt}>
+              {t('muscu.trend', {
+                change: (trend.change > 0 ? '+' : '') + fmt(trend.change),
+                days: trend.days,
+                perWeek: (trend.perWeek > 0 ? '+' : '') + fmt(trend.perWeek),
+              })}
+            </Text>
+          </View>
+        ) : (
+          <Text style={s.trendEmpty}>{t('muscu.trendEmpty')}</Text>
+        )}
+        {((profile && profile.weights) || [])
+          .slice(-8)
+          .reverse()
+          .map((x) => (
+            <View key={x.date} style={[s.wRow, s.divider]}>
+              <Text style={s.wDate}>{shortDate(x.date, lang)}</Text>
+              <Text style={s.wKg}>{t('muscu.kg', { n: fmt(x.kg) })}</Text>
+              <TouchableOpacity
+                onPress={() => remove(x.date)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={t('muscu.remove')}
+              >
+                <Ionicons name="close" size={18} color={A.faint} />
+              </TouchableOpacity>
+            </View>
+          ))}
+      </View>
+    </Sheet>
+  );
+}
+
 const s = StyleSheet.create({
-  emptyHero: { alignItems: 'center', paddingVertical: 32 },
-  emptyIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 14,
-  },
-  emptyTitle: { fontSize: 21, fontWeight: '800', color: '#fff', textAlign: 'center' },
-  emptyText: {
-    fontSize: 15,
-    color: 'rgba(255,255,255,0.75)',
-    textAlign: 'center',
-    lineHeight: 22,
-    marginTop: 8,
-  },
-  heroKicker: {
+  statsRow: { flexDirection: 'row', gap: 12 },
+  statBox: { flex: 1 },
+  empty: { alignItems: 'center', paddingVertical: 28, paddingHorizontal: 24 },
+  emptyTitle: { ...TYPE.title, marginTop: 10, textAlign: 'center' },
+  emptyText: { ...TYPE.small, textAlign: 'center', marginTop: 6 },
+  sectionLabel: {
     fontSize: 12,
-    fontWeight: '800',
-    color: 'rgba(255,255,255,0.6)',
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    lineHeight: 16,
+    fontWeight: '500',
+    color: A.muted,
+    marginTop: 22,
+    marginBottom: 8,
   },
-  heroRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: 6 },
-  heroBig: { fontSize: 52, fontWeight: '800', color: '#fff', lineHeight: 58 },
-  heroGoal: { fontSize: 26, fontWeight: '700', color: 'rgba(255,255,255,0.55)', marginBottom: 7 },
-  heroUnit: { fontSize: 16, color: 'rgba(255,255,255,0.75)', marginLeft: 8, marginBottom: 10 },
-  heroSub: { fontSize: 14, color: 'rgba(255,255,255,0.75)', marginTop: 2 },
-  dots: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 },
-  dotCol: { alignItems: 'center', flex: 1 },
-  dot: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.22)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  weightCard: { marginTop: 12, paddingVertical: 18, paddingHorizontal: 20 },
+  weightTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  weightChange: { fontSize: 13, fontWeight: '700', color: A.greenText },
+  weightNow: { ...TYPE.number, marginTop: 6 },
+  weightUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
+  weightEmpty: { ...TYPE.small, marginTop: 12 },
+  chart: { height: CHART_H, marginTop: 12 },
+  seg: { position: 'absolute', height: 3, borderRadius: 2, backgroundColor: A.green },
+  endDot: {
+    position: 'absolute',
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: A.white,
+    borderWidth: 3,
+    borderColor: A.green,
   },
-  dotOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
-  dotTxt: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: 'rgba(255,255,255,0.5)',
-    marginTop: 6,
-    textTransform: 'uppercase',
-  },
-  statsCard: { flexDirection: 'row', alignItems: 'center', marginTop: 12, paddingVertical: 12 },
-  vSep: { width: 1, alignSelf: 'stretch', backgroundColor: T.border, marginVertical: 6 },
-  hint: { fontSize: 13, color: T.muted, lineHeight: 19, marginBottom: 16 },
-  muscleRow: { marginBottom: 14 },
-  muscleHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
-  muscleDot: { width: 8, height: 8, borderRadius: 4, marginRight: 8 },
-  muscleName: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink },
-  muscleVal: { fontSize: 13, fontWeight: '700', color: T.muted },
-  divider: { borderBottomWidth: 1, borderBottomColor: T.border },
-  recRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, minHeight: 64 },
-  recRank: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: T.subtle,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  recRankTop: { backgroundColor: MARCHE.vert },
-  recRankTxt: { fontSize: 13, fontWeight: '800', color: T.muted },
-  recName: { fontSize: 15, fontWeight: '700', color: T.ink },
-  recMetaRow: { flexDirection: 'row', alignItems: 'center', marginTop: 5 },
-  recMeta: { flex: 1, fontSize: 12, color: T.muted, marginBottom: 6 },
-  recRight: { alignItems: 'flex-end', marginLeft: 10 },
-  recRm: { fontSize: 22, fontWeight: '800', color: T.brandDark },
-  recRmLbl: { fontSize: 10, color: T.faint, fontWeight: '700' },
-  weightEmpty: { alignItems: 'center', paddingVertical: 16 },
-  weightEmptyTxt: {
-    fontSize: 14,
-    color: T.muted,
-    textAlign: 'center',
-    lineHeight: 20,
-    marginTop: 8,
-  },
-  weightHead: {
+  addLink: { alignSelf: 'flex-start', marginTop: 14 },
+  divider: { borderBottomWidth: 1, borderBottomColor: A.line },
+  recRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    height: 44,
   },
-  weightNow: { fontSize: 26, fontWeight: '800', color: T.ink },
-  weightSince: { fontSize: 12, color: T.muted, marginTop: 2 },
-  diffPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: T.brandSoft,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  diffDown: { backgroundColor: T.brandSoft },
-  diffFlat: { backgroundColor: T.subtle },
-  diffTxt: { fontSize: 13, fontWeight: '800', color: T.brandDark, marginLeft: 4 },
-  wChart: { flexDirection: 'row', height: 120 },
-  wAxis: { justifyContent: 'space-between', marginRight: 8, paddingVertical: 2 },
-  wAxisTxt: { fontSize: 11, color: T.faint, fontWeight: '600' },
-  wBars: { flex: 1, flexDirection: 'row', alignItems: 'flex-end' },
-  wCol: { flex: 1, height: '100%', alignItems: 'center', marginHorizontal: 2 },
-  wTrack: { flex: 1, width: '72%', justifyContent: 'flex-end' },
-  wFill: { width: '100%', borderRadius: 6 },
-  wDates: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, paddingLeft: 30 },
-  histRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, minHeight: 72 },
-  histIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 14,
-    backgroundColor: T.brandSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  histTitle: { fontSize: 15, fontWeight: '700', color: T.ink },
-  histDate: { fontSize: 13, color: T.muted, marginTop: 2, textTransform: 'capitalize' },
-  histMeta: { fontSize: 12, color: T.faint, marginTop: 3 },
-  detailDate: {
-    fontSize: 14,
-    color: T.muted,
-    marginBottom: 12,
-    textTransform: 'capitalize',
-  },
+  recName: { flex: 1, fontSize: 14, fontWeight: '600', color: A.ink, marginRight: 12 },
+  recVal: { fontSize: 14, fontWeight: '600', color: A.ink },
+  recReps: { fontSize: 11, fontWeight: '500', color: A.muted },
+  recvRow: { flexDirection: 'row', alignItems: 'center', height: 26 },
+  recvName: { width: 96, fontSize: 12, fontWeight: '600', color: A.ink },
+  recvBar: { flex: 1, marginHorizontal: 10 },
+  recvPct: { width: 40, textAlign: 'right', fontSize: 11, fontWeight: '600', color: A.muted },
+  histRow: { flexDirection: 'row', alignItems: 'center', height: 62 },
+  histTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
+  histMeta: { fontSize: 13, color: A.muted, marginTop: 2 },
+  seeAll: { alignSelf: 'center', marginTop: 14 },
+  trend: { backgroundColor: A.greenPale, borderRadius: 14, padding: 12, marginTop: 14 },
+  trendTxt: { fontSize: 14, fontWeight: '600', color: A.ink },
+  trendEmpty: { ...TYPE.small, marginTop: 14 },
+  wRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
+  wDate: { flex: 1, fontSize: 14, color: A.muted },
+  wKg: { fontSize: 14, fontWeight: '700', color: A.ink, marginRight: 14 },
+  muscleDot: { width: 8, height: 8, borderRadius: 4, marginRight: 8 },
+  detailDate: { fontSize: 14, color: A.muted, marginBottom: 12 },
   detailStats: {
     flexDirection: 'row',
     borderWidth: 1,
-    borderColor: T.border,
+    borderColor: A.line,
     borderRadius: 20,
     paddingVertical: 10,
     marginBottom: 8,
   },
-  detailEx: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: T.border },
+  detailEx: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: A.line },
   detailExHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  detailExName: { flex: 1, fontSize: 15, fontWeight: '700', color: T.ink },
+  detailExName: { flex: 1, fontSize: 15, fontWeight: '700', color: A.ink },
   detailSet: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, paddingLeft: 16 },
-  detailSetNum: { width: 24, fontSize: 13, fontWeight: '800', color: T.faint },
-  detailSetTxt: { fontSize: 14, color: T.ink, fontWeight: '600' },
+  detailSetNum: { width: 24, fontSize: 13, fontWeight: '800', color: A.faint },
+  detailSetTxt: { fontSize: 14, color: A.ink, fontWeight: '600' },
   deleteWrap: { alignItems: 'center', marginTop: 18 },
 });
