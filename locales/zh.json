@@ -1465,6 +1465,7 @@
       "sharedLink": "查看亲友的一周"
     },
     "recipe": {
+      "stepsOffline": "此食谱的步骤尚未下载到您的手机。请连接网络后重试。",
       "minutes": "{{n}} 分钟",
       "difficulty": {
         "1": "简单",

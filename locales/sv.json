@@ -1477,6 +1477,7 @@
       "sharedLink": "Se mina näras vecka"
     },
     "recipe": {
+      "stepsOffline": "Stegen i det här receptet finns inte på er telefon ännu. Anslut till internet och försök sedan igen.",
       "minutes": "{{n}} min",
       "difficulty": {
         "1": "Lätt",

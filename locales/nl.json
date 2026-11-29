@@ -1477,6 +1477,7 @@
       "sharedLink": "Week van mijn naasten bekijken"
     },
     "recipe": {
+      "stepsOffline": "De stappen van dit recept staan nog niet op uw telefoon. Maak verbinding met internet en probeer het opnieuw.",
       "minutes": "{{n}} min",
       "difficulty": {
         "1": "Eenvoudig",

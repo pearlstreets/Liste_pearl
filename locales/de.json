@@ -1477,6 +1477,7 @@
       "sharedLink": "Woche meiner Liebsten ansehen"
     },
     "recipe": {
+      "stepsOffline": "Die Schritte dieses Rezepts sind noch nicht auf Ihrem Telefon. Bitte verbinden Sie sich mit dem Internet und versuchen Sie es erneut.",
       "minutes": "{{n}} Min.",
       "difficulty": {
         "1": "Einfach",

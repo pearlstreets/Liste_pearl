@@ -1484,6 +1484,7 @@
       "sharedLink": "Voir la semaine de mes proches"
     },
     "recipe": {
+      "stepsOffline": "Les étapes de cette recette ne sont pas encore sur votre téléphone. Connectez-vous à Internet, puis réessayez.",
       "minutes": "{{n}} min",
       "difficulty": {
         "1": "Facile",
