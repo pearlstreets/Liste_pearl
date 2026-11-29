@@ -43,7 +43,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | sg | sg | 12 | écrit, contrôle OK |
 | ir | ir | 30 | écrit, contrôle OK |
 | ph | ph | 30 | écrit, contrôle OK |
-| tw | tw | 15 | écrit, contrôle OK |
+| tw | tw | 20 | écrit, contrôle OK |
 | gb | gb | 28 | écrit, contrôle OK |
 | ie | ie | 10 | écrit, contrôle OK |
 | eg | eg | 23 | écrit, contrôle OK |
@@ -94,9 +94,9 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | rs | rs | 7 | écrit, contrôle OK |
 | al | al | 5 | écrit, contrôle OK |
 | lt | lt | 6 | écrit, contrôle OK |
-| np | np | 6 | écrit, contrôle OK |
-| lk | lk | 7 | écrit, contrôle OK |
-| pk | pk | 7 | écrit, contrôle OK |
+| np | np | 11 | écrit, contrôle OK |
+| lk | lk | 12 | écrit, contrôle OK |
+| pk | pk | 12 | écrit, contrôle OK |
 | bd | bd | 7 | écrit, contrôle OK |
 | sa | sa | 7 | écrit, contrôle OK |
 | iq | iq | 6 | écrit, contrôle OK |
@@ -145,6 +145,10 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | fj | fj | 5 | écrit, contrôle OK |
 | bz | bz | 5 | écrit, contrôle OK |
 | gy | gy | 5 | écrit, contrôle OK |
+| bt | bt | 5 | écrit, contrôle OK |
+| mv | mv | 5 | écrit, contrôle OK |
+| bn | bn | 5 | écrit, contrôle OK |
+| tl | tl | 5 | écrit, contrôle OK |
 ## Pays suivants (vagues 2 et +)
 
 Afrique : cm Cameroun, ma Maroc, dz Algérie, tn Tunisie, eg Égypte, et Éthiopie, ng Nigeria, gh Ghana, ml Mali, bf Burkina Faso, gn Guinée, cd RD Congo, cg Congo, ga Gabon, za Afrique du Sud, ke Kenya, tz Tanzanie, mg Madagascar, mu Maurice, re Réunion, sc Seychelles, ao Angola, mz Mozambique, bj Bénin, tg Togo, cv Cap-Vert.
