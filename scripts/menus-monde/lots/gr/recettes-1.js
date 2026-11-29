@@ -254,7 +254,7 @@ module.exports = [
     id: 'gemista-tomates-poivrons-farcis-riz-herbes',
     course: 'plat', timeMin: 100, difficulty: 2, kcal: 480, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'ete'],
-    ing: 'tomate 1000 g, poivron 600 g, riz 200 g, oignon 150 g, ail 2 u, menthe 15 g, persil 20 g, huile-olive 8 cs, pomme-de-terre 500 g, sucre 1 cc, sel 1 cc, poivre 0.5 cc',
+    ing: 'tomate 1000 g, poivron 600 g, riz 200 g, oignon 150 g, ail 2 u, menthe 15 g, persil 20 g, huile-olive 8 cs, pomme-de-terre 500 g, sucre 4 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [300, 'feu'], 3: [4500, 'four'] },
     oven: 180,
     t: {

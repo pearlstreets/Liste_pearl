@@ -4,14 +4,14 @@ module.exports = [
     id: "dan-dan-mian-porc-sichuan",
     course: "plat", timeMin: 30, difficulty: 2, kcal: 620, protein: 27, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ["rapide"],
-    ing: "poivre-sichuan 1 cc, porc-hache 250 g, huile-tournesol 2 cs, vin-shaoxing 1 cs, sauce-hoisin 1 cs, sauce-soja 5 cs, nouilles 400 g, pak-choi 300 g, tahini 3 cs, vinaigre-noir 2 cs, sucre 1 cc, piment 1 cc, huile-sesame 1 cs, ail 2 u, cacahuete 40 g, oignon-nouveau 30 g",
+    ing: "poivre-sichuan 1 cc, porc-hache 250 g, huile-tournesol 2 cs, vin-shaoxing 1 cs, sauce-hoisin 1 cs, sauce-soja 5 cs, nouilles 400 g, pak-choi 300 g, tahini 45 g, vinaigre-noir 2 cs, sucre 4 g, piment 1 cc, huile-sesame 1 cs, ail 2 u, cacahuete 40 g, oignon-nouveau 30 g",
     timers: { 0: [60, "feu"], 1: [360, "feu"], 2: [240, "feu"] },
     t: {
       fr: ["Dan dan mian, nouilles du Sichuan au porc et au sésame",
-        "Faire griller le poivre du Sichuan 1 minute à sec, puis l'écraser finement.",
+        "Faire griller les baies de Sichuan 1 minute à sec, puis les écraser finement.",
         "Faire revenir le porc haché 6 minutes dans l'huile jusqu'à ce qu'il soit bien doré, ajouter le vin de Shaoxing, la sauce hoisin et 1 cuillère de sauce soja et laisser réduire.",
         "Cuire les nouilles 4 minutes dans une grande casserole d'eau bouillante en ajoutant le pak choi pour la dernière minute, puis égoutter en gardant un peu d'eau de cuisson.",
-        "Dans chaque bol, mélanger le tahini, le reste de sauce soja, le vinaigre noir, le sucre, le piment, l'huile de sésame, l'ail écrasé et le poivre du Sichuan, puis délayer avec 3 cuillères d'eau de cuisson.",
+        "Dans chaque bol, mélanger le tahini, le reste de sauce soja, le vinaigre noir, le sucre, le piment, l'huile de sésame, l'ail écrasé et les baies de Sichuan, puis délayer avec 3 cuillères d'eau de cuisson.",
         "Ajouter les nouilles, le pak choi et le porc, parsemer de cacahuètes concassées et d'oignons nouveaux ciselés, et mélanger au moment de manger."],
       en: ["Dan dan noodles, Sichuan noodles with pork and sesame",
         "Toast the Sichuan pepper in a dry pan for 1 minute, then crush it finely.",
@@ -177,9 +177,9 @@ module.exports = [
   },
   {
     id: "poulet-noix-de-cajou-sautees",
-    course: "plat", timeMin: 30, difficulty: 1, kcal: 570, protein: 37, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 30, difficulty: 1, kcal: 570, protein: 37, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["rapide"],
-    ing: "poulet-filet 500 g, maizena 2 cs, sauce-soja 3 cs, noix-de-cajou 100 g, huile-tournesol 3 cs, ail 2 u, gingembre 10 g, oignon 150 g, poivron 250 g, sauce-huitre 2 cs, sucre 1 cc, oignon-nouveau 40 g, riz 300 g",
+    ing: "poulet-filet 500 g, maizena 2 cs, sauce-soja 3 cs, noix-de-cajou 100 g, huile-tournesol 3 cs, ail 2 u, gingembre 10 g, oignon 150 g, poivron 250 g, sauce-huitre 2 cs, sucre 4 g, oignon-nouveau 40 g, riz 300 g",
     timers: { 1: [120, "feu"], 2: [300, "feu"], 3: [180, "feu"] },
     t: {
       fr: ["Poulet sauté aux noix de cajou",
@@ -264,9 +264,9 @@ module.exports = [
   },
   {
     id: "boeuf-saute-oignons-cantonais",
-    course: "plat", timeMin: 30, difficulty: 1, kcal: 520, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 30, difficulty: 1, kcal: 520, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["rapide"],
-    ing: "boeuf-rumsteck 500 g, sauce-soja 3 cs, maizena 1 cs, huile-tournesol 3 cs, oignon 400 g, ail 2 u, gingembre 10 g, sauce-huitre 2 cs, sucre 1 cc, poivre 0.5 cc, oignon-nouveau 50 g, riz 300 g",
+    ing: "boeuf-rumsteck 500 g, sauce-soja 3 cs, maizena 1 cs, huile-tournesol 3 cs, oignon 400 g, ail 2 u, gingembre 10 g, sauce-huitre 2 cs, sucre 4 g, poivre 0.5 cc, oignon-nouveau 50 g, riz 300 g",
     timers: { 0: [900, "repos"], 1: [120, "feu"], 2: [240, "feu"] },
     t: {
       fr: ["Bœuf sauté aux oignons à la cantonaise",

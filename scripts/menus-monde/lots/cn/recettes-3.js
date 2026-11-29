@@ -4,7 +4,7 @@ module.exports = [
     id: "aubergines-yu-xiang-porc",
     course: "plat", timeMin: 40, difficulty: 2, kcal: 440, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["ete"],
-    ing: "aubergine 800 g, sel 1 cc, huile-tournesol 5 cs, porc-hache 150 g, ail 4 u, gingembre 15 g, piment 1 cc, sauce-soja 3 cs, vinaigre-noir 2 cs, sucre 2 cs, maizena 1 cs, oignon-nouveau 40 g, riz 300 g",
+    ing: "aubergine 800 g, sel 1 cc, huile-tournesol 5 cs, porc-hache 150 g, ail 4 u, gingembre 15 g, piment 1 cc, sauce-soja 3 cs, vinaigre-noir 2 cs, sucre 24 g, maizena 1 cs, oignon-nouveau 40 g, riz 300 g",
     timers: { 0: [900, "repos"], 1: [480, "feu"], 2: [180, "feu"], 3: [120, "feu"] },
     t: {
       fr: ["Aubergines Yu Xiang au porc, sauce aigre-douce pimentée",
@@ -91,7 +91,7 @@ module.exports = [
     id: "tomates-oeufs-brouilles-chinois",
     course: "plat", timeMin: 20, difficulty: 1, kcal: 400, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ["rapide", "economique", "enfants"],
-    ing: "oeuf 6 u, sel 1 cc, huile-tournesol 3 cs, tomate 600 g, sucre 2 cc, ketchup 1 cs, oignon-nouveau 40 g, riz 300 g",
+    ing: "oeuf 6 u, sel 1 cc, huile-tournesol 3 cs, tomate 600 g, sucre 8 g, ketchup 1 cs, oignon-nouveau 40 g, riz 300 g",
     timers: { 1: [180, "feu"] },
     t: {
       fr: ["Tomates sautées aux œufs à la chinoise",
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: "chun-juan-rouleaux-printemps-chinois",
-    course: "entree", timeMin: 50, difficulty: 2, kcal: 350, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: "entree", timeMin: 50, difficulty: 2, kcal: 350, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: "porc-hache 200 g, huile-tournesol 400 ml, shiitake 100 g, chou 250 g, carotte 150 g, germes-soja 150 g, sauce-soja 2 cs, sauce-huitre 1 cs, poivre 0.5 cc, feuille-brick 10 u, maizena 1 cs",
     timers: { 0: [420, "feu"], 3: [240, "feu"] },
@@ -339,11 +339,11 @@ module.exports = [
     id: "hot-pot-sichuan-simplifie",
     course: "plat", timeMin: 60, difficulty: 2, kcal: 620, protein: 41, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ["hiver"],
-    ing: "huile-tournesol 3 cs, poivre-sichuan 1 cs, piment 2 cs, ail 4 u, gingembre 30 g, cinq-epices 1 cc, bouillon 2 u, sauce-soja 4 cs, boeuf-rumsteck 500 g, tofu 300 g, champignon 250 g, pak-choi 300 g, chou-chinois 300 g, nouilles-riz 200 g, tahini 4 cs, huile-sesame 2 cs, oignon-nouveau 30 g, coriandre 20 g",
+    ing: "huile-tournesol 3 cs, poivre-sichuan 1 cs, piment 2 cs, ail 4 u, gingembre 30 g, cinq-epices 1 cc, bouillon 2 u, sauce-soja 4 cs, boeuf-rumsteck 500 g, tofu 300 g, champignon 250 g, pak-choi 300 g, chou-chinois 300 g, nouilles-riz 200 g, tahini 60 g, huile-sesame 2 cs, oignon-nouveau 30 g, coriandre 20 g",
     timers: { 0: [180, "feu"], 1: [1200, "feu"] },
     t: {
       fr: ["Hot pot du Sichuan simplifié, fondue de bouillon épicé",
-        "Faire revenir doucement dans l'huile le poivre du Sichuan, le piment, la moitié de l'ail haché, le gingembre en lamelles et le cinq-épices pendant 3 minutes.",
+        "Faire revenir doucement dans l'huile les baies de Sichuan, le piment, la moitié de l'ail haché, le gingembre en lamelles et le cinq-épices pendant 3 minutes.",
         "Ajouter 2 litres d'eau, les cubes de bouillon et 2 cuillères de sauce soja, puis laisser frémir 20 minutes.",
         "Pendant ce temps, trancher le bœuf très finement, couper le tofu en cubes, faire tremper les nouilles de riz et disposer le tout sur la table avec les champignons, le pak choi et le chou chinois.",
         "Pour la sauce, mélanger le tahini, l'huile de sésame, le reste de sauce soja, le reste d'ail, les oignons nouveaux et la coriandre ciselés avec 4 cuillères de bouillon.",

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: "poulet-braise-champignons-parfumes",
-    course: "plat", timeMin: 55, difficulty: 1, kcal: 550, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "plat", timeMin: 55, difficulty: 1, kcal: 550, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["hiver", "automne"],
     ing: "cuisse-poulet 1000 g, huile-tournesol 2 cs, gingembre 20 g, ail 3 u, shiitake 250 g, vin-shaoxing 2 cs, sauce-soja 4 cs, sauce-huitre 1 cs, sucre-roux 1 cs, oignon-nouveau 40 g, riz 300 g",
     timers: { 0: [360, "feu"], 1: [120, "feu"], 2: [1800, "feu"], 3: [300, "feu"] },

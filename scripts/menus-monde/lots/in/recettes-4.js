@@ -171,7 +171,7 @@ module.exports = [
       fr: ['Poha, riz aplati sauté aux oignons et cacahuètes',
         "Rincer le riz aplati dans une passoire sous l'eau froide pendant 1 minute, l'égoutter, puis le mélanger délicatement avec le curcuma, le sucre et le sel.",
         "Couper la pomme de terre en petits dés et émincer l'oignon et le piment.",
-        "Faire griller les cacahuètes dans l'huile 2 minutes et les réserver. Faire éclater les graines de moutarde dans la même poêle, ajouter la pomme de terre, l'oignon et le piment, couvrir et cuire 6 minutes.",
+        "Faire griller les cacahuètes dans l'huile 2 minutes et les réserver. Faire éclater les graines de sénevé dans la même poêle, ajouter la pomme de terre, l'oignon et le piment, couvrir et cuire 6 minutes.",
         "Ajouter le riz aplati, mélanger délicatement et réchauffer 3 minutes à feu doux. Servir arrosé de jus de citron et parsemé de cacahuètes et de coriandre."],
       en: ['Poha, flattened rice with onions and peanuts',
         'Rinse the flattened rice in a sieve under cold water for 1 minute, drain, then gently mix it with the turmeric, sugar and salt.',

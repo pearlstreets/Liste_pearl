@@ -239,7 +239,7 @@ module.exports = [
     id: 'imam-bayildi-aubergines-farcies-oignons',
     course: 'plat', timeMin: 75, difficulty: 2, kcal: 380, protein: 6, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four', 'ete'],
-    ing: 'aubergine 1000 g, oignon 400 g, tomate 400 g, ail 4 u, persil 20 g, huile-olive 8 cs, sucre 1 cc, sel 1 cc, poivre 0.5 cc',
+    ing: 'aubergine 1000 g, oignon 400 g, tomate 400 g, ail 4 u, persil 20 g, huile-olive 8 cs, sucre 4 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 3: [2400, 'four'] },
     oven: 180,
     t: {

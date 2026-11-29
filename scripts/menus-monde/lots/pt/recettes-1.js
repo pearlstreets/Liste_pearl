@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'bolinhos-de-bacalhau-persil',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 26, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'morue-salee 400 g, pomme-de-terre 500 g, oignon 80 g, persil 20 g, oeuf 3 u, poivre 0.5 cc, huile-tournesol 15 cs',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },

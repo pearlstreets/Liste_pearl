@@ -4,7 +4,7 @@ module.exports = [
     id: "pak-choi-saute-ail-sauce-huitre",
     course: "entree", timeMin: 15, difficulty: 1, kcal: 110, protein: 4, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ["rapide", "leger"],
-    ing: "pak-choi 800 g, huile-tournesol 2 cs, ail 4 u, sauce-huitre 3 cs, sauce-soja 1 cs, sucre 1 cc, maizena 1 cc, huile-sesame 1 cc",
+    ing: "pak-choi 800 g, huile-tournesol 2 cs, ail 4 u, sauce-huitre 3 cs, sauce-soja 1 cs, sucre 4 g, maizena 1 cc, huile-sesame 1 cc",
     timers: { 0: [60, "feu"], 2: [60, "feu"] },
     t: {
       fr: ["Pak choi à l'ail et à la sauce d'huître",
@@ -78,7 +78,7 @@ module.exports = [
     id: "nouilles-froides-sesame-concombre",
     course: "plat", timeMin: 25, difficulty: 1, kcal: 530, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["ete", "rapide"],
-    ing: "nouilles 400 g, huile-sesame 2 cs, tahini 5 cs, sauce-soja 4 cs, vinaigre-noir 2 cs, sucre 2 cc, ail 2 u, piment 1 cc, concombre 1 u, carotte 100 g, cacahuete 40 g, oignon-nouveau 30 g",
+    ing: "nouilles 400 g, huile-sesame 2 cs, tahini 75 g, sauce-soja 4 cs, vinaigre-noir 2 cs, sucre 8 g, ail 2 u, piment 1 cc, concombre 1 u, carotte 100 g, cacahuete 40 g, oignon-nouveau 30 g",
     t: {
       fr: ["Nouilles froides au sésame et au concombre",
         "Cuire les nouilles selon le paquet, les rincer à l'eau froide, les égoutter et les mélanger avec 1 cuillère d'huile de sésame.",
@@ -243,7 +243,7 @@ module.exports = [
     t: {
       fr: ["Cong you bing, galettes feuilletées à la ciboule",
         "Mélanger la farine avec 18 cl d'eau tiède, pétrir 5 minutes et laisser reposer la pâte 30 minutes sous un torchon.",
-        "Diviser la pâte en 4, étaler chaque morceau en grand rectangle fin, badigeonner d'huile de sésame, saler, parsemer de poivre du Sichuan moulu et d'oignons nouveaux ciselés.",
+        "Diviser la pâte en 4, étaler chaque morceau en grand rectangle fin, badigeonner d'huile de sésame, saler, parsemer de baies de Sichuan moulues et d'oignons nouveaux ciselés.",
         "Rouler chaque rectangle en boudin, l'enrouler sur lui-même en escargot, puis l'aplatir au rouleau en galette de 18 cm.",
         "Cuire les galettes 3 minutes de chaque côté dans l'huile à feu moyen, jusqu'à ce qu'elles soient dorées et feuilletées.",
         "Couper en parts et servir avec une sauce de sauce soja et de vinaigre noir."],

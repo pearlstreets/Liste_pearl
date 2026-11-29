@@ -78,7 +78,7 @@ module.exports = [
     id: "hong-shao-rou-porc-braise-soja",
     course: "plat", timeMin: 120, difficulty: 2, kcal: 690, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ["hiver", "batch"],
-    ing: "poitrine-porc 800 g, sucre 3 cs, huile-tournesol 1 cs, gingembre 30 g, oignon-nouveau 60 g, vin-shaoxing 4 cs, sauce-soja 4 cs, cinq-epices 1 cc, riz 300 g, pak-choi 400 g",
+    ing: "poitrine-porc 800 g, sucre 36 g, huile-tournesol 1 cs, gingembre 30 g, oignon-nouveau 60 g, vin-shaoxing 4 cs, sauce-soja 4 cs, cinq-epices 1 cc, riz 300 g, pak-choi 400 g",
     timers: { 0: [180, "feu"], 1: [300, "feu"], 2: [4500, "feu"], 3: [600, "feu"] },
     t: {
       fr: ["Hong shao rou, porc braisé rouge à la sauce soja",
@@ -165,7 +165,7 @@ module.exports = [
     id: "bar-vapeur-gingembre-ciboule-cantonais",
     course: "plat", timeMin: 30, difficulty: 2, kcal: 370, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ["leger", "rapide"],
-    ing: "filet-bar 600 g, sel 0.5 cc, gingembre 40 g, oignon-nouveau 80 g, sauce-soja 4 cs, sucre 1 cc, huile-tournesol 3 cs, coriandre 15 g, riz 300 g",
+    ing: "filet-bar 600 g, sel 0.5 cc, gingembre 40 g, oignon-nouveau 80 g, sauce-soja 4 cs, sucre 4 g, huile-tournesol 3 cs, coriandre 15 g, riz 300 g",
     timers: { 1: [480, "feu"] },
     t: {
       fr: ["Bar vapeur à la cantonaise, gingembre et ciboule grésillés",
@@ -313,13 +313,13 @@ module.exports = [
     id: "haricots-verts-sautes-sichuan-porc",
     course: "plat", timeMin: 30, difficulty: 1, kcal: 420, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["ete", "rapide"],
-    ing: "haricot-vert 600 g, huile-tournesol 4 cs, porc-hache 150 g, ail 3 u, gingembre 10 g, piment 1 cc, poivre-sichuan 0.5 cc, sauce-soja 2 cs, sucre 1 cc, sel 0.5 cc, riz 300 g",
+    ing: "haricot-vert 600 g, huile-tournesol 4 cs, porc-hache 150 g, ail 3 u, gingembre 10 g, piment 1 cc, poivre-sichuan 0.5 cc, sauce-soja 2 cs, sucre 4 g, sel 0.5 cc, riz 300 g",
     timers: { 0: [480, "feu"], 1: [180, "feu"] },
     t: {
       fr: ["Haricots verts sautés à la sichuanaise, porc haché croustillant",
         "Équeuter les haricots verts, bien les sécher, puis les faire revenir 8 minutes dans 3 cuillères d'huile à feu vif, jusqu'à ce qu'ils soient fripés et marqués.",
         "Réserver les haricots, puis faire revenir le porc haché 3 minutes dans le reste d'huile jusqu'à ce qu'il soit sec et doré.",
-        "Ajouter l'ail et le gingembre hachés, le piment et le poivre du Sichuan moulu, puis remettre les haricots.",
+        "Ajouter l'ail et le gingembre hachés, le piment et les baies de Sichuan moulues, puis remettre les haricots.",
         "Assaisonner de sauce soja, de sucre et de sel, faire sauter 1 minute et servir avec le riz cuit."],
       en: ["Sichuan dry-fried green beans with crispy minced pork",
         "Top the green beans, dry them well, then fry them over high heat for 8 minutes in 3 spoonfuls of oil, until wrinkled and blistered.",

@@ -341,7 +341,7 @@ module.exports = [
     id: 'simit-anneaux-pain-sesame',
     course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 520, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
-    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 1 cc, sel 1 cc, huile-olive 2 cs, miel 80 g, sesame 100 g',
+    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 4 g, sel 1 cc, huile-olive 2 cs, miel 80 g, sesame 100 g',
     timers: { 0: [3600, 'repos'], 3: [1200, 'four'] },
     oven: 220,
     t: {

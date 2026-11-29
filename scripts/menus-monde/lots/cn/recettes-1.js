@@ -92,7 +92,7 @@ module.exports = [
     id: 'porc-aigre-doux-ananas-poivrons',
     course: 'plat', timeMin: 40, difficulty: 2, kcal: 590, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'porc-filet 500 g, oeuf 1 u, sel 1 cc, sauce-soja 2 cs, maizena 6 cs, huile-tournesol 300 ml, ketchup 4 cs, vinaigre 3 cs, sucre 3 cs, oignon 150 g, poivron 300 g, ananas 1 u, riz 300 g',
+    ing: 'porc-filet 500 g, oeuf 1 u, sel 1 cc, sauce-soja 2 cs, maizena 6 cs, huile-tournesol 300 ml, ketchup 4 cs, vinaigre 3 cs, sucre 36 g, oignon 150 g, poivron 300 g, ananas 1 u, riz 300 g',
     timers: { 1: [420, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ["Porc aigre-doux à l'ananas et aux poivrons",
@@ -179,7 +179,7 @@ module.exports = [
     id: 'shao-mai-porc-crevettes-vapeur',
     course: 'entree', timeMin: 50, difficulty: 2, kcal: 330, protein: 21, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'crevette 150 g, shiitake 60 g, porc-hache 300 g, gingembre 10 g, sauce-soja 1 cs, sauce-huitre 1 cs, huile-sesame 1 cc, maizena 1 cs, sucre 1 cc, poivre 0.5 cc, feuilles-wonton 24 u, carotte 50 g',
+    ing: 'crevette 150 g, shiitake 60 g, porc-hache 300 g, gingembre 10 g, sauce-soja 1 cs, sauce-huitre 1 cs, huile-sesame 1 cc, maizena 1 cs, sucre 4 g, poivre 0.5 cc, feuilles-wonton 24 u, carotte 50 g',
     timers: { 3: [600, 'feu'] },
     t: {
       fr: ['Shao mai, raviolis vapeur au porc et aux crevettes',
@@ -338,7 +338,7 @@ module.exports = [
   },
   {
     id: 'chow-mein-poulet-chou-chinois',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 550, protein: 33, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 550, protein: 33, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'nouilles 300 g, poulet-filet 400 g, maizena 1 cs, sauce-soja 4 cs, huile-tournesol 3 cs, ail 2 u, carotte 150 g, chou-chinois 250 g, germes-soja 150 g, sauce-huitre 2 cs, huile-sesame 1 cc, oignon-nouveau 60 g',
     timers: { 1: [240, 'feu'], 2: [180, 'feu'], 3: [120, 'feu'] },

@@ -327,7 +327,7 @@ module.exports = [
     id: 'pide-fromage-oeuf-barque',
     course: 'plat', timeMin: 95, difficulty: 2, kcal: 720, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
-    ing: 'farine 450 g, levure-boulangere 1 cc, sucre 1 cc, sel 1 cc, lait 100 ml, huile-olive 2 cs, mozzarella 250 g, feta 100 g, oeuf 5 u, beurre 30 g',
+    ing: 'farine 450 g, levure-boulangere 1 cc, sucre 4 g, sel 1 cc, lait 100 ml, huile-olive 2 cs, mozzarella 250 g, feta 100 g, oeuf 5 u, beurre 30 g',
     timers: { 0: [3600, 'repos'], 3: [840, 'four'] },
     oven: 240,
     t: {
