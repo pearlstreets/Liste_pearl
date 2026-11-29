@@ -22,7 +22,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | vn | Vietnam | 35 | écrit, contrôle OK |
 | ci | Côte d'Ivoire | 28 | écrit, contrôle OK |
 
-| cm | cm | 25 | écrit, contrôle OK |
+| cm | cm | 29 | écrit, contrôle OK |
 | es | es | 35 | écrit, contrôle OK |
 | pt | pt | 25 | écrit, contrôle OK |
 | ma | ma | 34 | écrit, contrôle OK |
@@ -54,9 +54,9 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | za | za | 23 | écrit, contrôle OK |
 | co | co | 25 | écrit, contrôle OK |
 | ve | ve | 21 | écrit, contrôle OK |
-| cu | cu | 10 | écrit, contrôle OK |
+| cu | cu | 15 | écrit, contrôle OK |
 | jm | jm | 10 | écrit, contrôle OK |
-| ht | ht | 8 | écrit, contrôle OK |
+| ht | ht | 13 | écrit, contrôle OK |
 | il | il | 10 | écrit, contrôle OK |
 | sy | sy | 8 | écrit, contrôle OK |
 | am | am | 8 | écrit, contrôle OK |
@@ -74,9 +74,9 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | tz | tz | 6 | écrit, contrôle OK |
 | ml | ml | 6 | écrit, contrôle OK |
 | bf | bf | 6 | écrit, contrôle OK |
-| mu | mu | 8 | écrit, contrôle OK |
-| re | re | 8 | écrit, contrôle OK |
-| gp | gp | 10 | écrit, contrôle OK |
+| mu | mu | 13 | écrit, contrôle OK |
+| re | re | 13 | écrit, contrôle OK |
+| gp | gp | 15 | écrit, contrôle OK |
 | cd | cd | 15 | écrit, contrôle OK |
 | cl | cl | 18 | écrit, contrôle OK |
 | ec | ec | 6 | écrit, contrôle OK |
