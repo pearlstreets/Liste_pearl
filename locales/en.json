@@ -2146,7 +2146,7 @@
       "grams": "{{g}} g of {{name}}",
       "pieces": "{{n}} x {{name}}",
       "raw": "(raw weight)",
-      "swaps": "Or {{list}}",
+      "swaps": "Or, instead of {{name}}: {{list}}",
       "dayTotal": "Daily total {{kcal}} kcal, protein {{p}} g, carbs {{c}} g, fats {{f}} g",
       "recipes": "Matching recipes",
       "recipesHint": "High-protein recipes from the app, with the portion that fits your meal.",
@@ -2991,8 +2991,8 @@
       "av_st_weeksUnit_one": "week",
       "av_st_weeksUnit_other": "weeks",
       "av_st_weight": "Weight",
-      "av_st_less": "down {{n}} kg in 30 days",
-      "av_st_more": "up {{n}} kg in 30 days",
+      "av_st_less": "down {{n}} kg since {{date}}",
+      "av_st_more": "up {{n}} kg since {{date}}",
       "av_st_stable": "stable over 30 days",
       "av_st_weightEmpty": "Add at least two weigh-ins to see your curve.",
       "av_st_addWeight": "Add my weight",
@@ -3058,7 +3058,13 @@
       "snd_about": "About",
       "snd_credits": "Voice: SIWIS, University of Edinburgh, CC-BY 4.0 licence",
       "wk_last_start": "Starting weight calculated for you. Too heavy? Tap \"I did less\".",
-      "wk_last_first_bw": "First time, do the reps cleanly, without forcing."
+      "wk_last_first_bw": "First time, do the reps cleanly, without forcing.",
+      "pf2_kgRange": "Between {{min}} and {{max}} kg",
+      "wk_save_error_title": "Session not saved",
+      "wk_save_error_text": "The session could not be saved on the device. It stays open with all your sets, please try again.",
+      "pf2_trainLate": "Your session ends around {{end}}, too close to bedtime ({{s}}). Move the session or your bedtime earlier.",
+      "pg_removeTitle": "Remove {{name}}?",
+      "pg_removeText": "The exercise and its settings (sets, reps, rest) will be removed from this session."
     }
   },
   "counts": {

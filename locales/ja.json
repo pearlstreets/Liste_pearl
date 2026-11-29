@@ -2106,7 +2106,7 @@
       "grams": "{{name}} {{g}} g",
       "pieces": "{{n}} x {{name}}",
       "raw": "（生の重さ）",
-      "swaps": "または {{list}}",
+      "swaps": "または、{{name}}の代わりに: {{list}}",
       "dayTotal": "1日の合計 {{kcal}} kcal、たんぱく質 {{p}} g、炭水化物 {{c}} g、脂質 {{f}} g",
       "recipes": "おすすめレシピ",
       "recipesHint": "アプリの高たんぱくレシピを、食事に合った分量でご紹介します。",
@@ -2929,8 +2929,8 @@
       "av_st_regularity": "継続性",
       "av_st_weeksUnit_other": "週",
       "av_st_weight": "体重",
-      "av_st_less": "30日間で {{n}} kg 減",
-      "av_st_more": "30日間で {{n}} kg 増",
+      "av_st_less": "{{date}}から {{n}} kg 減",
+      "av_st_more": "{{date}}から {{n}} kg 増",
       "av_st_stable": "30日間で変化なし",
       "av_st_weightEmpty": "グラフを表示するには、体重を2回以上記録してください。",
       "av_st_addWeight": "体重を記録",
@@ -2996,7 +2996,13 @@
       "snd_about": "このセクションについて",
       "snd_credits": "音声：SIWIS、エディンバラ大学、CC-BY 4.0 ライセンス",
       "wk_last_start": "開始重量を計算しました。重すぎる場合は「少なくなりました」をタップしてください。",
-      "wk_last_first_bw": "初回です。無理をせず、正しいフォームで行ってください。"
+      "wk_last_first_bw": "初回です。無理をせず、正しいフォームで行ってください。",
+      "pf2_kgRange": "{{min}}〜{{max}} kg の範囲で入力してください",
+      "wk_save_error_title": "セッションを保存できませんでした",
+      "wk_save_error_text": "端末にセッションを保存できませんでした。すべてのセットを保ったまま開いていますので、もう一度お試しください。",
+      "pf2_trainLate": "セッションの終了は{{end}}ごろで、就寝時刻（{{s}}）に近すぎます。セッションか就寝時刻を早めてください。",
+      "pg_removeTitle": "{{name}}を削除しますか？",
+      "pg_removeText": "この種目と設定（セット、回数、休憩）がこのセッションから削除されます。"
     }
   },
   "counts": {

@@ -2142,7 +2142,7 @@
       "grams": "{{g}} g {{name}}",
       "pieces": "{{n}} x {{name}}",
       "raw": "(Rohgewicht)",
-      "swaps": "Oder {{list}}",
+      "swaps": "Oder statt {{name}}: {{list}}",
       "dayTotal": "Tagessumme {{kcal}} kcal, Protein {{p}} g, Kohlenhydrate {{c}} g, Fette {{f}} g",
       "recipes": "Passende Rezepte",
       "recipesHint": "Proteinreiche Rezepte aus der App, mit der Portion, die zu Ihrer Mahlzeit passt.",
@@ -2987,8 +2987,8 @@
       "av_st_weeksUnit_one": "Woche",
       "av_st_weeksUnit_other": "Wochen",
       "av_st_weight": "Gewicht",
-      "av_st_less": "minus {{n}} kg in 30 Tagen",
-      "av_st_more": "plus {{n}} kg in 30 Tagen",
+      "av_st_less": "minus {{n}} kg seit {{date}}",
+      "av_st_more": "plus {{n}} kg seit {{date}}",
       "av_st_stable": "stabil über 30 Tage",
       "av_st_weightEmpty": "Tragen Sie mindestens zwei Messungen ein, um Ihre Kurve zu sehen.",
       "av_st_addWeight": "Mein Gewicht eintragen",
@@ -3054,7 +3054,13 @@
       "snd_about": "Über",
       "snd_credits": "Stimme: SIWIS, Universität Edinburgh, Lizenz CC-BY 4.0",
       "wk_last_start": "Startgewicht für Sie berechnet. Zu schwer? Tippen Sie auf „Ich habe weniger geschafft“.",
-      "wk_last_first_bw": "Zum ersten Mal, führen Sie die Wiederholungen sauber aus, ohne zu forcieren."
+      "wk_last_first_bw": "Zum ersten Mal, führen Sie die Wiederholungen sauber aus, ohne zu forcieren.",
+      "pf2_kgRange": "Zwischen {{min}} und {{max}} kg",
+      "wk_save_error_title": "Training nicht gespeichert",
+      "wk_save_error_text": "Das Training konnte nicht auf dem Gerät gespeichert werden. Es bleibt mit allen Sätzen geöffnet, bitte versuchen Sie es erneut.",
+      "pf2_trainLate": "Ihr Training endet gegen {{end}}, zu kurz vor dem Schlafengehen ({{s}}). Verlegen Sie das Training oder die Schlafenszeit nach vorne.",
+      "pg_removeTitle": "{{name}} entfernen?",
+      "pg_removeText": "Die Übung und ihre Einstellungen (Sätze, Wiederholungen, Pause) werden aus diesem Training entfernt."
     }
   },
   "counts": {

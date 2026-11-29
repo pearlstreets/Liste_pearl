@@ -2106,7 +2106,7 @@
       "grams": "{{name}} {{g}} g",
       "pieces": "{{n}} x {{name}}",
       "raw": "（生重）",
-      "swaps": "或者 {{list}}",
+      "swaps": "或者用以下代替{{name}}：{{list}}",
       "dayTotal": "全天合计 {{kcal}} kcal，蛋白质 {{p}} g，碳水 {{c}} g，脂肪 {{f}} g",
       "recipes": "合适的食谱",
       "recipesHint": "应用中的高蛋白食谱，份量与您的这一餐相匹配。",
@@ -2929,8 +2929,8 @@
       "av_st_regularity": "坚持度",
       "av_st_weeksUnit_other": "周",
       "av_st_weight": "体重",
-      "av_st_less": "30 天内减少 {{n}} 公斤",
-      "av_st_more": "30 天内增加 {{n}} 公斤",
+      "av_st_less": "自 {{date}} 起减少 {{n}} 公斤",
+      "av_st_more": "自 {{date}} 起增加 {{n}} 公斤",
       "av_st_stable": "30 天内保持稳定",
       "av_st_weightEmpty": "请至少记录两次体重，才能查看曲线。",
       "av_st_addWeight": "记录我的体重",
@@ -2996,7 +2996,13 @@
       "snd_about": "关于",
       "snd_credits": "语音：SIWIS，爱丁堡大学，CC-BY 4.0 许可",
       "wk_last_start": "已为您计算起始重量。太重？请点按“我做得更少”。",
-      "wk_last_first_bw": "第一次，请以标准动作完成，不要勉强。"
+      "wk_last_first_bw": "第一次，请以标准动作完成，不要勉强。",
+      "pf2_kgRange": "请输入 {{min}} 至 {{max}} 公斤",
+      "wk_save_error_title": "训练未保存",
+      "wk_save_error_text": "无法在设备上保存本次训练。训练仍保持打开，所有组数都在，请重试。",
+      "pf2_trainLate": "您的训练约在 {{end}} 结束，离就寝时间（{{s}}）太近。请提前训练或就寝时间。",
+      "pg_removeTitle": "移除{{name}}？",
+      "pg_removeText": "该动作及其设置（组数、次数、休息）将从本次训练中移除。"
     }
   },
   "counts": {

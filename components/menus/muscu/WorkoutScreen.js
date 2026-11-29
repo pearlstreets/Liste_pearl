@@ -241,8 +241,10 @@ function Summary({ result, onClose, insets }) {
   }, [profile]);
   // Prochaine séance : le prochain jour d'entraînement choisi, à l'heure habituelle.
   const nextTxt = useMemo(() => {
+    const now = new Date();
     for (let d = 1; d <= 7; d++) {
-      const date = new Date(Date.now() + d * 86400000);
+      // Jour du calendrier (pas + 24 h) : juste aux changements d'heure.
+      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, 12);
       if (weekdays.includes((date.getDay() + 6) % 7)) {
         const w =
           d === 1
@@ -291,7 +293,18 @@ function Summary({ result, onClose, insets }) {
               <Text style={s.sumStatLab} numberOfLines={1}>
                 {label}
               </Text>
-              <Text style={s.sumStatVal} numberOfLines={1} adjustsFontSizeToFit>
+              <Text
+                style={[
+                  s.sumStatVal,
+                  // Chiffre long (volume « 3 968 ») : plus petit, pour rester lisible en entier (le web
+                  // ne réduit pas tout seul).
+                  value.length > 3 && {
+                    fontSize: value.length > 5 ? 16 : value.length > 4 ? 18 : 22,
+                  },
+                ]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+              >
                 {value}
                 {unit ? <Text style={s.sumStatUnit}>{` ${unit}`}</Text> : null}
               </Text>
@@ -348,6 +361,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [music, setMusic] = useState(false);
   const [less, setLess] = useState(null); // { i, j, reps, kg, needKg }
   const [player, setPlayer] = useState(false);
+  // Le repos qui démarre est amené à l'écran (sinon caché sous « C'est fait » sur un petit écran).
+  const scrollRef = useRef(null);
 
   // Dernière version de la séance, pour des rappels stables.
   const ref = useRef(active);
@@ -429,7 +444,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setRest(null);
     try {
       const r = await finish();
-      if (!r || r.empty) onClose();
+      if (r && r.error) {
+        // Écriture impossible : la séance reste ouverte, toutes les séries sont gardées.
+        ask(t('muscu.wk_save_error_title'), t('muscu.wk_save_error_text'), [
+          { text: 'OK', style: 'cancel' },
+        ]);
+      } else if (!r || r.empty) onClose();
       else setSummary(r);
     } finally {
       setBusy(false);
@@ -445,7 +465,20 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const patch = { done: true, reps: vals.reps != null ? vals.reps : targetOf(x, st) };
     if (vals.kg !== undefined) patch.kg = vals.kg;
     else if (!(st.kg > 0) && kgFor(x, j) > 0) patch.kg = kgFor(x, j);
-    onSet(i, j, patch);
+    // Charge baissée (« J'ai fait moins ») : les séries suivantes de l'exercice prévues à la même charge la
+    // reprennent, pour ne pas avoir à la baisser à chaque série.
+    const planned = kgFor(x, j);
+    const lowered = vals.kg != null && planned > 0 && vals.kg < planned ? vals.kg : null;
+    patchEx(i, (ex) => ({
+      ...ex,
+      sets: ex.sets.map((s2, n) =>
+        n === j
+          ? { ...s2, ...patch }
+          : lowered !== null && n > j && !s2.done && s2.kg === planned
+            ? { ...s2, kg: lowered }
+            : s2
+      ),
+    }));
     Keyboard.dismiss();
     if (!findCursor(ref.current)) {
       doFinish();
@@ -453,6 +486,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     }
     const sec = Math.max(5, x.rest || 90);
     setRest({ end: Date.now() + sec * 1000, total: sec, fromI: i });
+    setTimeout(() => scrollRef.current && scrollRef.current.scrollToEnd({ animated: true }), 80);
   };
 
   const cursor = findCursor(active);
@@ -511,8 +545,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
   /* ----------------------------------------- exercices ----------------------------------------- */
 
+  // Retirer : les séries déjà faites restent (elles comptent dans le journal), seules les séries à faire
+  // de l'exercice sont retirées.
   const removeEx = (i) => {
-    update((cur) => ({ ...cur, exercises: cur.exercises.filter((_, n) => n !== i) }));
+    update((cur) => ({
+      ...cur,
+      exercises: cur.exercises
+        .map((x, n) => (n === i ? { ...x, sets: x.sets.filter((st) => st.done) } : x))
+        .filter((x, n) => n !== i || x.sets.length),
+    }));
     setMenu(null);
   };
   // Remplacer : les séries déjà faites restent à l'ancien exercice (elles comptent dans le journal), le
@@ -667,6 +708,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         </View>
 
         <ScrollView
+          ref={scrollRef}
           style={{ flex: 1 }}
           contentContainerStyle={s.content}
           showsVerticalScrollIndicator={false}
@@ -941,6 +983,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           onPick={addEx}
           place={owned}
           title={t('muscu.wk_add_exercise')}
+          exclude={active.exercises.map((e) => e.exId)}
         />
 
         {player ? (

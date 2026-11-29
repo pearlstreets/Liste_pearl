@@ -19,6 +19,10 @@ import {
   muscuComplete,
   hourLabel,
   trainingWeekdays,
+  lateTraining,
+  currentWeight,
+  addWeight,
+  todayKey,
 } from '../../../lib/menus/muscu';
 import {
   HOME_ITEMS,
@@ -36,6 +40,29 @@ export const parseNum = (txt, min, max) => {
   if (brut === '') return null;
   const v = Number(brut);
   return Number.isFinite(v) && v >= min && v <= max ? v : undefined;
+};
+
+/** Nombre affiché dans un champ, avec le séparateur décimal de la langue (« 78,5 » en français). */
+export const numText = (value, sep = '.') => (value == null ? '' : String(value).replace('.', sep));
+/** Saisie d'un champ numérique : chiffres seulement, plus un séparateur décimal si permis (le web accepte tout). */
+export const numInput = (x, decimals) => {
+  const t = String(x ?? '');
+  if (!decimals) return t.replace(/[^0-9]/g, '');
+  const c = t.replace(/[^0-9.,]/g, '');
+  const i = c.search(/[.,]/);
+  return i < 0 ? c : c.slice(0, i + 1) + c.slice(i + 1).replace(/[.,]/g, '');
+};
+/** Séparateur décimal de la langue courante. */
+export const useDecimalSep = () => {
+  const { i18n } = useTranslation();
+  const lang = i18n?.language || 'fr';
+  return useMemo(() => {
+    try {
+      return (1.5).toLocaleString(lang).includes(',') ? ',' : '.';
+    } catch {
+      return '.';
+    }
+  }, [lang]);
 };
 
 const STEPS = ['you', 'goal', 'gear', 'week'];
@@ -88,11 +115,18 @@ export const useFmt = () => {
 
 // ---------- Petites briques ----------
 
-const NumField = ({ value, onCommit, min, max, decimals, placeholder, unit }) => {
-  const [txt, setTxt] = useState(value == null ? '' : String(value));
+// required : champ obligatoire de la fiche (âge, taille, poids). Un champ vidé pour être retapé ne l'efface
+// pas : la dernière valeur reste enregistrée et revient si le champ est laissé vide ou faux.
+const NumField = ({ value, onCommit, min, max, decimals, placeholder, unit, required }) => {
+  const sep = useDecimalSep();
+  const [txt, setTxt] = useState(numText(value, sep));
   useEffect(() => {
-    setTxt((cur) => (parseNum(cur, min, max) === value ? cur : value == null ? '' : String(value)));
-  }, [value, min, max]);
+    setTxt((cur) => (parseNum(cur, min, max) === value ? cur : numText(value, sep)));
+  }, [value, min, max, sep]);
+  const revert = () => {
+    const n = parseNum(txt, min, max);
+    if (n === undefined || (n === null && required)) setTxt(numText(value, sep));
+  };
   return (
     <View style={s.numWrap}>
       <Field
@@ -102,14 +136,15 @@ const NumField = ({ value, onCommit, min, max, decimals, placeholder, unit }) =>
         keyboardType={decimals ? 'decimal-pad' : 'number-pad'}
         maxLength={5}
         style={s.numField}
-        onChangeText={(x) => {
+        onChangeText={(raw) => {
+          const x = numInput(raw, decimals);
           setTxt(x);
           const n = parseNum(x, min, max);
+          if (n === null && required) return;
           if (n !== undefined && n !== value) onCommit(n);
         }}
-        onEndEditing={() => {
-          if (parseNum(txt, min, max) === undefined) setTxt(value == null ? '' : String(value));
-        }}
+        onEndEditing={revert}
+        onBlur={revert}
       />
       {unit ? <Text style={s.numUnit}>{unit}</Text> : null}
     </View>
@@ -193,6 +228,7 @@ const MuscleChip = ({ muscle, label, on, onPress }) => {
 
 /** Liste de poids en kg : pastilles retirables et champ d'ajout. */
 const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
+  const t = useT();
   const [txt, setTxt] = useState('');
   const n = parseNum(txt, 0.5, 100);
   const add = () => {
@@ -222,7 +258,7 @@ const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
         <Field
           {...keyboardDone}
           value={txt}
-          onChangeText={setTxt}
+          onChangeText={(x) => setTxt(numInput(x, true))}
           placeholder={placeholder}
           keyboardType="decimal-pad"
           maxLength={5}
@@ -239,6 +275,9 @@ const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
           <Ionicons name="add" size={22} color="#fff" />
         </TouchableOpacity>
       </View>
+      {n === undefined ? (
+        <Hint warn>{t('muscu.pf2_kgRange', { min: fmt(0.5), max: fmt(100) })}</Hint>
+      ) : null}
     </View>
   );
 };
@@ -271,7 +310,7 @@ const YouFields = ({ v, onPatch, t }) => (
     <View style={s.numRow}>
       <View style={s.numCol}>
         <Label>{t('nutri.age')}</Label>
-        <NumField value={v.age} min={14} max={100} onCommit={(n) => onPatch({ age: n })} />
+        <NumField value={v.age} min={14} max={100} required onCommit={(n) => onPatch({ age: n })} />
       </View>
       <View style={s.numCol}>
         <Label>{t('nutri.height')}</Label>
@@ -279,17 +318,27 @@ const YouFields = ({ v, onPatch, t }) => (
           value={v.heightCm}
           min={120}
           max={230}
+          required
           onCommit={(n) => onPatch({ heightCm: n })}
         />
       </View>
       <View style={s.numCol}>
         <Label>{t('nutri.weight')}</Label>
+        {/* Poids actuel : la dernière pesée s'il y en a une ; le changer ici l'enregistre comme pesée du
+        jour, pour que toute l'app (IMC, calories, objectif) suive la valeur saisie. */}
         <NumField
-          value={v.weightKg}
+          value={currentWeight(v)}
           min={30}
           max={300}
           decimals
-          onCommit={(n) => onPatch({ weightKg: n })}
+          required
+          onCommit={(n) =>
+            onPatch(
+              (v.weights || []).length
+                ? { weightKg: n, weights: addWeight(v, todayKey(), n).weights }
+                : { weightKg: n }
+            )
+          }
         />
       </View>
     </View>
@@ -588,6 +637,13 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
     });
   const streak = maxConsecutive(week);
   const sleep = sleepDuration(v.sleepHour, v.wakeHour);
+  // Heure de séance et coucher vérifiés ensemble (affiché sous les deux réglages).
+  const late = week.length ? lateTraining(v) : null;
+  const lateHint = late ? (
+    <Hint warn>
+      {t('muscu.pf2_trainLate', { end: hourLabel(late.end), s: hourLabel(late.sleep) })}
+    </Hint>
+  ) : null;
   const hasWork = v.workStart != null && v.workEnd != null;
   const best = bestTrainingHours({
     wakeHour: v.wakeHour,
@@ -669,6 +725,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
             </Text>
           </View>
           {sleep < 7 ? <Hint warn>{t('muscu.pf2_sleepShort')}</Hint> : null}
+          {lateHint}
 
           <Wrap>
             <View style={{ marginTop: 14 }}>
@@ -754,6 +811,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
               label={t('muscu.trainHour')}
             />
           </LineRow>
+          {lateHint}
         </>
       ) : null}
 
@@ -786,7 +844,7 @@ export function summary(key, v, t, fmt) {
         v.sex ? t(v.sex === 'f' ? 'nutri.female' : 'nutri.male') : null,
         v.age != null ? t('muscu.pf2_ageN', { n: v.age }) : null,
         v.heightCm != null ? t('muscu.pf2_cmN', { n: v.heightCm }) : null,
-        v.weightKg != null ? t('muscu.pf2_kgN', { n: fmt(v.weightKg) }) : null,
+        currentWeight(v) != null ? t('muscu.pf2_kgN', { n: fmt(currentWeight(v)) }) : null,
         v.bodyFat != null ? t('muscu.pf2_fatN', { n: fmt(v.bodyFat) }) : null,
       ]) || t('muscu.pf2_toFill')
     );

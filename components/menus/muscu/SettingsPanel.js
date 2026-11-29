@@ -6,7 +6,7 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, TYPE, Sheet, BlackButton, ScreenTitle, ask } from './kit';
 import { Fields, summary, useFmt } from './ProfileForm';
-import { hourLabel } from '../../../lib/menus/muscu';
+import { hourLabel, clockLabel } from '../../../lib/menus/muscu';
 
 // Rangées : clé, rubrique de ProfileForm, partie des champs.
 const GROUPS = [
@@ -28,11 +28,8 @@ const GROUPS = [
   { key: 'nutri', rows: [{ key: 'day', step: 'week', part: 'day' }] },
 ];
 
-/** Heure pleine « 18h00 » (l'heure peut avoir des minutes). */
-const hourFull = (h) => {
-  const m = Math.round(h * 60);
-  return `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
-};
+/** Heure pleine « 18h00 » (l'heure peut avoir des minutes), à l'usage de la langue. */
+const hourFull = (h) => clockLabel(Math.round(h * 60));
 
 /** Résumé du matériel : disques, haltères, barre, kettlebells et accessoires, sinon le résumé de la fiche. */
 function gearSummary(v, t, fmt) {
@@ -45,6 +42,8 @@ function gearSummary(v, t, fmt) {
       : x[0];
   };
   const parts = [];
+  // Salle et maison : le lieu d'abord (« Les deux »), puis tout le matériel de la maison.
+  if (v.place === 'mixte') parts.push(t('muscu.pf2_place_mixte'));
   if (h.halteres === 'disques' && (h.disques || []).length)
     parts.push(
       t('muscu.av_hub_gearPlates', {
@@ -57,7 +56,9 @@ function gearSummary(v, t, fmt) {
   if ((h.kettlebells || []).length)
     parts.push(t('muscu.av_hub_gearKb', { list: list(h.kettlebells) }));
   (h.items || []).forEach((x) => parts.push(t(`muscu.pf2_item_${x}`)));
-  return parts.length ? parts.slice(0, 3).join(', ') : summary('gear', v, t, fmt);
+  return parts.length > (v.place === 'mixte' ? 1 : 0)
+    ? parts.join(', ')
+    : summary('gear', v, t, fmt);
 }
 
 /** Ce qui oblige à refaire le programme quand cela change. */
@@ -155,7 +156,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
               >
                 <View style={{ flex: 1 }}>
                   <Text style={s.rowT}>{t(`muscu.av_hub_row_${row.key}`)}</Text>
-                  <Text style={s.rowS} numberOfLines={2}>
+                  <Text style={s.rowS} numberOfLines={row.key === 'gear' ? 3 : 2}>
                     {sum(row)}
                   </Text>
                 </View>

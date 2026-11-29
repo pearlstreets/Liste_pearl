@@ -2144,7 +2144,7 @@
       "grams": "{{g}} g {{name}}",
       "pieces": "{{n}} x {{name}}",
       "raw": "(rauw gewicht)",
-      "swaps": "Of {{list}}",
+      "swaps": "Of, in plaats van {{name}}: {{list}}",
       "dayTotal": "Totaal van de dag {{kcal}} kcal, eiwitten {{p}} g, koolhydraten {{c}} g, vetten {{f}} g",
       "recipes": "Passende recepten",
       "recipesHint": "Eiwitrijke recepten uit de app, met de portie die bij uw maaltijd past.",
@@ -2989,8 +2989,8 @@
       "av_st_weeksUnit_one": "week",
       "av_st_weeksUnit_other": "weken",
       "av_st_weight": "Gewicht",
-      "av_st_less": "min {{n}} kg in 30 dagen",
-      "av_st_more": "plus {{n}} kg in 30 dagen",
+      "av_st_less": "min {{n}} kg sinds {{date}}",
+      "av_st_more": "plus {{n}} kg sinds {{date}}",
       "av_st_stable": "stabiel over 30 dagen",
       "av_st_weightEmpty": "Voeg minstens twee weegmomenten toe om uw grafiek te zien.",
       "av_st_addWeight": "Mijn gewicht toevoegen",
@@ -3056,7 +3056,13 @@
       "snd_about": "Over",
       "snd_credits": "Stem: SIWIS, Universiteit van Edinburgh, licentie CC-BY 4.0",
       "wk_last_start": "Startgewicht voor u berekend. Te zwaar? Tik op \"Ik deed minder\".",
-      "wk_last_first_bw": "Eerste keer, doe de herhalingen netjes, zonder te forceren."
+      "wk_last_first_bw": "Eerste keer, doe de herhalingen netjes, zonder te forceren.",
+      "pf2_kgRange": "Tussen {{min}} en {{max}} kg",
+      "wk_save_error_title": "Training niet opgeslagen",
+      "wk_save_error_text": "De training kon niet op het apparaat worden opgeslagen. Hij blijft open met al uw sets, probeer het opnieuw.",
+      "pf2_trainLate": "Uw training eindigt rond {{end}}, te dicht bij bedtijd ({{s}}). Vervroeg de training of uw bedtijd.",
+      "pg_removeTitle": "{{name}} verwijderen?",
+      "pg_removeText": "De oefening en haar instellingen (sets, herhalingen, rust) worden uit deze training verwijderd."
     }
   },
   "counts": {

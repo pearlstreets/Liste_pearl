@@ -1,6 +1,6 @@
 // Kit visuel « Atelier Vert » de la section Muscu : fond crème, cartes blanches très arrondies, vert profond
 // en dégradé pour l'action du jour, boutons pleins noirs ou blancs, pastilles et feuille du bas.
-import React, { memo } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -152,7 +152,16 @@ export const Stat = memo(function Stat({ value, label, icon, color }) {
   return (
     <View style={k.stat}>
       {icon ? <Ionicons name={icon} size={18} color={color || A.greenDark} /> : null}
-      <Text style={k.statValue} numberOfLines={1} adjustsFontSizeToFit>
+      {/* Valeur longue (« 37,5 kg x 6 ») : plus petite pour rester lisible en entier (le web ne réduit pas
+      tout seul). */}
+      <Text
+        style={[
+          k.statValue,
+          String(value).length > 7 && { fontSize: String(value).length > 10 ? 15 : 18 },
+        ]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
         {value}
       </Text>
       <Text style={k.statLabel} numberOfLines={2}>
@@ -677,9 +686,17 @@ export const ProgressSegments = ({ total, current, cursor, height = 4, gap = 6, 
  * Alert.alert(titre, texte, boutons) qui marche aussi sur le web (Alert y est muet) : confirmation du
  * navigateur, le bouton qui n'est pas « cancel » est appliqué sur OK.
  */
+// Web : Alert y est muet et window.confirm peut être bloqué ou refusé tout seul par le navigateur. Une
+// fenêtre maison (AskHost, montée par MuscuScreen) pose la question ; window.confirm reste le secours.
+let askHost = null;
+
 export function ask(title, text, buttons = []) {
   if (Platform.OS !== 'web') {
     Alert.alert(title, text, buttons);
+    return;
+  }
+  if (askHost) {
+    askHost({ title, text, buttons });
     return;
   }
   const ok = buttons.filter((b) => b && b.style !== 'cancel').pop();
@@ -688,6 +705,49 @@ export function ask(title, text, buttons = []) {
   const yes = typeof window !== 'undefined' && window.confirm(text ? `${title}\n\n${text}` : title);
   if (yes && ok && ok.onPress) ok.onPress();
   if (!yes && cancel && cancel.onPress) cancel.onPress();
+}
+
+/** Fenêtre de confirmation du web pour ask() (même aspect que celle de la séance). Rien sur iOS et Android. */
+export function AskHost() {
+  const [q, setQ] = useState(null);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return undefined;
+    const fn = (x) => setQ(x);
+    askHost = fn;
+    return () => {
+      if (askHost === fn) askHost = null;
+    };
+  }, []);
+  if (Platform.OS !== 'web') return null;
+  const press = (b) => {
+    setQ(null);
+    if (b && b.onPress) b.onPress();
+  };
+  const cancel = q ? q.buttons.find((b) => b && b.style === 'cancel') : null;
+  return (
+    <Modal visible={!!q} transparent animationType="fade" onRequestClose={() => press(cancel)}>
+      <View style={k.cfBack}>
+        <View style={k.cfBox}>
+          <Text style={k.cfTitle}>{q ? q.title : ''}</Text>
+          {q && q.text ? <Text style={k.cfText}>{q.text}</Text> : null}
+          <View style={k.cfBtns}>
+            {(q ? q.buttons : []).filter(Boolean).map((b) => (
+              <Pressable
+                key={b.text}
+                accessibilityRole="button"
+                style={[k.cfBtn, { backgroundColor: b.style === 'cancel' ? '#fff' : A.ink }]}
+                onPress={() => press(b)}
+              >
+                <Text style={[k.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}>
+                  {b.text}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
 }
 
 /** Identifiant de la barre « OK » au-dessus du clavier (iOS : le pavé numérique n'a pas de touche pour fermer). */
@@ -729,6 +789,18 @@ export function clock(sec) {
 }
 
 export const k = StyleSheet.create({
+  cfBack: {
+    flex: 1,
+    backgroundColor: 'rgba(17,26,21,0.45)',
+    justifyContent: 'center',
+    padding: 28,
+  },
+  cfBox: { backgroundColor: A.bg, borderRadius: 24, padding: 22 },
+  cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
+  cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
+  cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: 20 },
+  cfBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, marginLeft: 8 },
+  cfBtnTxt: { fontSize: 15, fontWeight: '700', color: A.ink },
   card: {
     backgroundColor: A.card,
     borderRadius: 26,

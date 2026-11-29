@@ -2,7 +2,7 @@
 // la séance du jour ou la prochaine dépliée en carte blanche, modification exercice par exercice
 // (séries, répétitions, repos, remplacement, ordre, ajout) et bibliothèque d'exercices.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { Stepper } from '../ui';
@@ -28,8 +28,8 @@ import {
   editInProgram,
   moveInProgram,
   estimateMinutes,
-  nextDay,
   dateKey,
+  weekPlan,
 } from '../../../lib/menus/muscuTraining';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
@@ -75,7 +75,11 @@ export default function ProgramPanel() {
     dayName,
     lang,
     log,
+    today,
   } = useMuscu();
+  // Dernier programme, lu par la confirmation de retrait (répondue plus tard).
+  const progRef = useRef(program);
+  progRef.current = program;
   // Exercice en cours de modification : { dayId, index }.
   const [edit, setEdit] = useState(null);
   // Ajout dans une séance (dayId) ou bibliothèque (picker 'browse').
@@ -92,36 +96,47 @@ export default function ProgramPanel() {
     ]);
   }, [t, regenerate]);
 
-  // Semaine type : jours d'entraînement (triés) associés aux séances du programme, dans l'ordre.
-  const todayIdx = (new Date().getDay() + 6) % 7;
+  // Semaine type : même répartition que « Ma semaine » (weekPlan) ; un jour déjà fait montre la séance faite.
+  // Aujourd'hui suit minuit et le retour dans l'app (today vient du contexte).
+  const todayIdx = useMemo(() => {
+    const [y, mo, d] = String(today).split('-').map(Number);
+    return ((y ? new Date(y, mo - 1, d, 12) : new Date()).getDay() + 6) % 7;
+  }, [today]);
   const week = useMemo(() => {
     if (!program) return [];
+    const [y, mo, d] = String(today).split('-').map(Number);
+    const now = y ? new Date(y, mo - 1, d, 12) : new Date();
+    const byDate = {};
+    for (const x of log || []) byDate[x.date] = x;
+    const doneIdx = {};
+    const whenOf = (w) =>
+      new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx + w, 12);
+    for (let w = 0; w <= todayIdx; w++) {
+      const x = byDate[dateKey(whenOf(w).getTime())];
+      if (x) doneIdx[w] = x;
+    }
+    const plan = weekPlan(program, log, weekdays, todayIdx, doneIdx);
     const sorted = [...(weekdays || [])].sort((a, b) => a - b);
-    // Séances à venir : à partir d'aujourd'hui, la prochaine séance du programme tombe sur le prochain
-    // jour d'entraînement, puis les suivantes dans l'ordre (comme l'onglet Séance).
+    // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui.
     const upcoming = [
       ...sorted.filter((w) => w >= todayIdx),
       ...sorted.filter((w) => w < todayIdx),
-    ];
-    const first = Math.max(
-      0,
-      program.days.findIndex((d) => d.id === (nextDay(program, log) || {}).id)
-    );
-    const now = new Date();
-    const doneDates = new Set((log || []).map((x) => x.date));
+    ].filter((w) => !doneIdx[w]);
     return Array.from({ length: 7 }, (_, w) => {
-      const n = upcoming.indexOf(w);
-      const when = new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx + w, 12);
+      const when = whenOf(w);
       const label = when.toLocaleDateString(lang, { weekday: 'short' }).replace('.', '');
+      const fait = doneIdx[w];
+      const faitDay = fait && fait.dayId ? program.days.find((x) => x.id === fait.dayId) : null;
+      const n = upcoming.indexOf(w);
       return {
         w,
         label: label.charAt(0).toUpperCase() + label.slice(1),
-        day: n >= 0 && program.days.length ? program.days[(first + n) % program.days.length] : null,
-        done: w <= todayIdx && doneDates.has(dateKey(when.getTime())),
-        order: n,
+        day: faitDay || plan[w] || null,
+        done: !!fait,
+        order: n >= 0 ? n : 99,
       };
     });
-  }, [program, weekdays, log, lang, todayIdx]);
+  }, [program, weekdays, log, lang, todayIdx, today]);
 
   if (!program) {
     return (
@@ -162,11 +177,26 @@ export default function ProgramPanel() {
     setProgram(moveInProgram(program, edit.dayId, edit.index, dir));
     setEdit({ ...edit, index: j });
   };
+  // Retirer : confirmé d'abord (les réglages de l'exercice, séries, répétitions et repos, sont perdus).
   const remove = () => {
-    if (!edit) return;
+    if (!edit || !editItem) return;
     const { dayId, index } = edit;
-    setEdit(null);
-    setProgram(editInProgram(program, dayId, index, null));
+    const exId = editItem.exId;
+    ask(t('muscu.pg_removeTitle', { name: exName(exId) }), t('muscu.pg_removeText'), [
+      { text: t('muscu.pg_cancel'), style: 'cancel' },
+      {
+        text: t('muscu.pg_remove'),
+        style: 'destructive',
+        onPress: () => {
+          setEdit(null);
+          const cur = progRef.current;
+          const d = cur && cur.days.find((x) => x.id === dayId);
+          // Toujours le même exercice (rien n'a bougé entre-temps).
+          if (d && d.exercises[index] && d.exercises[index].exId === exId)
+            setProgram(editInProgram(cur, dayId, index, null));
+        },
+      },
+    ]);
   };
   const swap = (exId) => {
     if (!edit) return;
@@ -433,6 +463,8 @@ export default function ProgramPanel() {
           pickerDay ? ownedFor(pickerDay) : ownedFor(program.place === 'salle' ? 'salle' : 'maison')
         }
         title={picker === 'browse' ? t('muscu.pg_library') : t('muscu.pg_addExercise')}
+        browse={picker === 'browse'}
+        exclude={pickerDay ? pickerDay.exercises.map((e) => e.exId) : null}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>

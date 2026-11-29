@@ -10,14 +10,15 @@ import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import { A, TYPE, Card, BlackButton, TextLink, InfoLine } from './kit';
-import { nextDay, suggestSets, estimateMinutes, dateKey } from '../../../lib/menus/muscuTraining';
+import { nextDay, suggestSets, dateKey, weekPlan } from '../../../lib/menus/muscuTraining';
 import { hourLabel } from '../../../lib/menus/muscu';
 
 const DAY_MS = 86400000;
 
-/** Lundi de la semaine en cours (minuit local) et index du jour (lundi = 0). */
-function weekBase() {
-  const now = new Date();
+/** Lundi de la semaine du jour donné ('AAAA-MM-JJ', midi local) et index du jour (lundi = 0). */
+function weekBase(today) {
+  const [y, mo, d] = String(today).split('-').map(Number);
+  const now = y ? new Date(y, mo - 1, d, 12) : new Date();
   const todayIdx = (now.getDay() + 6) % 7;
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx, 12);
   return { todayIdx, monday: monday.getTime() };
@@ -64,8 +65,10 @@ export default function WeekPanel({ onOpenWorkout }) {
     fmt,
     regenerate,
     exerciseById,
+    today,
   } = useMuscu();
-  const { todayIdx, monday } = useMemo(weekBase, []);
+  // Recalculé à minuit et au retour dans l'app (today vient du contexte).
+  const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
   const [sel, setSel] = useState(todayIdx);
   const [detail, setDetail] = useState(null);
 
@@ -81,29 +84,14 @@ export default function WeekPanel({ onOpenWorkout }) {
   }, [log, monday]);
 
   // Séance prévue pour chaque jour d'entraînement à venir : la suivante du programme, puis la rotation.
-  const planned = useMemo(() => {
-    const out = {};
-    if (!program || !program.days.length) return out;
-    const first = nextDay(program, log);
-    const n = program.days.length;
-    const idx0 = Math.max(
-      0,
-      program.days.findIndex((d) => d.id === (first && first.id))
-    );
-    // Toute la semaine, jours passés compris : la séance suivante tombe sur le prochain jour d'entraînement
-    // pas encore fait (à partir d'aujourd'hui), les autres jours suivent la rotation du programme.
-    const list = [...weekdays].sort((a, b) => a - b);
-    let anchor = list.findIndex((i) => i >= todayIdx && !doneByDay[i]);
-    if (anchor < 0) anchor = list.length;
-    list.forEach((i, k) => {
-      out[i] = program.days[(((idx0 + k - anchor) % n) + n) % n];
-    });
-    return out;
-  }, [program, log, weekdays, todayIdx, doneByDay]);
+  const planned = useMemo(
+    () => weekPlan(program, log, weekdays, todayIdx, doneByDay),
+    [program, log, weekdays, todayIdx, doneByDay]
+  );
 
   useEffect(() => {
     setSel(todayIdx);
-  }, [todayIdx]);
+  }, [todayIdx, monday]);
 
   const isToday = sel === todayIdx;
   const isPast = sel < todayIdx;
@@ -162,6 +150,15 @@ export default function WeekPanel({ onOpenWorkout }) {
             const sets = x.sets.filter((st) => st.done);
             const first = sets[0] || {};
             const sec = (exerciseById(x.exId) || {}).unit === 'sec';
+            // Séries toutes pareilles : « 3 séries de 10 répétitions à 20 kg » ; sinon chaque série faite.
+            const same = sets.every(
+              (st) => st.reps === first.reps && (st.kg || 0) === (first.kg || 0)
+            );
+            const one = (st) => {
+              const r = sec ? t('muscu.wk_sec', { n: st.reps }) : String(st.reps);
+              if (st.kg > 0) return `${fmt(st.kg)} kg x ${r}`;
+              return sec ? r : `${t('muscu.wk_bw')} x ${r}`;
+            };
             return (
               <TouchableOpacity
                 key={`${x.exId}-${i}`}
@@ -176,7 +173,7 @@ export default function WeekPanel({ onOpenWorkout }) {
                   <Text style={s.exName} numberOfLines={2}>
                     {exName(x.exId)}
                   </Text>
-                  {sets.length ? (
+                  {sets.length && same ? (
                     <Text style={s.exSets}>
                       {t(sec ? 'muscu.wk_setsSec' : 'muscu.wk_sets', {
                         n: sets.length,
@@ -184,6 +181,8 @@ export default function WeekPanel({ onOpenWorkout }) {
                       })}
                       {first.kg > 0 ? t('muscu.wk_atKg', { kg: fmt(first.kg) }) : ''}
                     </Text>
+                  ) : sets.length ? (
+                    <Text style={s.exSets}>{sets.map(one).join(', ')}</Text>
                   ) : null}
                 </View>
               </TouchableOpacity>
@@ -210,7 +209,8 @@ export default function WeekPanel({ onOpenWorkout }) {
         <Text style={s.sessionName}>{dayName(session)}</Text>
         <Text style={s.sessionMeta}>
           {t('muscu.wk_sessionMeta', {
-            min: estimateMinutes(session),
+            // Même durée que la journée heure par heure (durée choisie dans les réglages).
+            min: profile.trainMin,
             count: session.exercises.length,
           })}
         </Text>

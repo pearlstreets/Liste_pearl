@@ -1,5 +1,7 @@
 // Choix d'un exercice : recherche (sans accents), filtre par muscle, matériel du lieu ou bibliothèque entière.
 // Utilisé par la séance en cours, l'éditeur de programme et la bibliothèque d'exercices.
+// exclude : exercices déjà là (séance ou journée), retirés de la liste pour ne pas les ajouter deux fois.
+// browse : bibliothèque, un appui ouvre la fiche (flèche au lieu du « + »).
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -9,7 +11,7 @@ import { useMuscu } from './MuscuContext';
 import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
 import { norm } from '../../../lib/menus/util';
 
-const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress }) {
+const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) {
   const [bg, fg] = MUSCLE_TINT[ex.muscle] || [A.greenPale, A.muted];
   return (
     <TouchableOpacity
@@ -33,12 +35,24 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress }) {
           </Text>
         </View>
       </View>
-      <Ionicons name="add-circle" size={28} color={A.green} />
+      {browse ? (
+        <Ionicons name="chevron-forward" size={20} color={A.faint} />
+      ) : (
+        <Ionicons name="add-circle" size={28} color={A.green} />
+      )}
     </TouchableOpacity>
   );
 });
 
-export default function ExercisePicker({ visible, onClose, onPick, place, title }) {
+export default function ExercisePicker({
+  visible,
+  onClose,
+  onPick,
+  place,
+  title,
+  exclude,
+  browse,
+}) {
   const { t, exName, muscleName } = useMuscu();
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState(null);
@@ -68,10 +82,14 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
   const list = useMemo(() => {
     const q = norm(query).trim();
     const mots = q ? q.split(/\s+/) : [];
+    const deja = new Set(exclude || []);
     return named.filter(
-      (x) => (!muscle || x.ex.muscle === muscle) && mots.every((m) => x.key.includes(m))
+      (x) =>
+        !deja.has(x.ex.id) &&
+        (!muscle || x.ex.muscle === muscle) &&
+        mots.every((m) => x.key.includes(m))
     );
-  }, [named, query, muscle]);
+  }, [named, query, muscle, exclude]);
 
   const pick = (id) => {
     onPick(id);
@@ -127,6 +145,7 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
             muscle={muscleName(x.ex.muscle)}
             equip={t(`muscu.equip_${x.ex.equip}`)}
             onPress={pick}
+            browse={browse}
           />
         ))
       ) : (

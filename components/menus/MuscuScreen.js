@@ -5,7 +5,7 @@ import React, { useCallback, useContext, useEffect, useRef, useState } from 'rea
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { A, KeyboardDoneBar, SegmentTabs } from './muscu/kit';
+import { A, AskHost, KeyboardDoneBar, SegmentTabs, ask } from './muscu/kit';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
@@ -17,7 +17,7 @@ import { muscuComplete } from '../../lib/menus/muscu';
 const TABS = ['semaine', 'programme', 'progres'];
 
 function Hub({ settingsTick }) {
-  const { ready, t, profile, patchProfile, regenerate } = useMuscu();
+  const { ready, t, profile, patchProfile, regenerate, program } = useMuscu();
   const [tab, setTab] = useState('semaine');
   const [settings, setSettings] = useState(false);
   // Démarrage : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à « C'est parti », même quand
@@ -46,7 +46,14 @@ function Hub({ settingsTick }) {
   useEffect(() => {
     if (!building) return;
     setBuilding(false);
-    regenerate();
+    // Programme déjà là (exercices changés, ajoutés, réordonnés) : on demande avant de le remplacer.
+    if (program) {
+      const regen = regenerate;
+      ask(t('muscu.hub_updateTitle'), t('muscu.av_hub_updateText'), [
+        { text: t('muscu.hub_keep'), style: 'cancel' },
+        { text: t('muscu.hub_update'), onPress: () => regen() },
+      ]);
+    } else regenerate();
     setOnboarding(false);
     setTab('semaine');
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -129,6 +136,7 @@ export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
     <MuscuProvider onOpenRecipe={onOpenRecipe}>
       <KeyboardDoneBar />
       <Hub settingsTick={settingsTick} />
+      <AskHost />
     </MuscuProvider>
   );
 }

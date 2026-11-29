@@ -22,14 +22,9 @@ import {
   proteinSwaps,
   weightTrend,
   hourLabel,
+  clockLabel,
   currentWeight,
 } from '../../../lib/menus/muscu';
-
-/** Heure « 7h00 » comme dans la maquette (minutes depuis minuit, au-delà de 24 h on repart de 0). */
-const clockLabel = (min) => {
-  const q = Math.round(min) % 1440;
-  return `${Math.floor(q / 60)}h${String(q % 60).padStart(2, '0')}`;
-};
 
 const Tile = memo(function Tile({ label, value, hint, strong }) {
   return (
@@ -58,7 +53,14 @@ const Tile = memo(function Tile({ label, value, hint, strong }) {
 const MealBlock = memo(function MealBlock({ meal, nameOf, diets, excluded, fmt }) {
   const t = useT();
   const main = meal.foods.find((f) => f.role === 'p');
-  const swaps = main ? proteinSwaps(main.key, main.grams, diets, excluded) : [];
+  // Remplaçants de l'aliment protéiné principal (nommé dans la phrase) ; repas léger : pas de viande.
+  const light = ['petitdej', 'collation', 'coucher', 'pre'].includes(meal.kind);
+  const swaps = main
+    ? proteinSwaps(main.key, main.grams, diets, excluded, {
+        light,
+        skip: meal.foods.map((f) => f.key),
+      })
+    : [];
   // Badge seulement quand un repas habituel sert aussi d'avant ou d'après séance (sinon le nom le dit).
   const badge = meal.pre ? 'pre' : meal.post ? 'post' : null;
   return (
@@ -95,6 +97,7 @@ const MealBlock = memo(function MealBlock({ meal, nameOf, diets, excluded, fmt }
         {swaps.length ? (
           <Text style={s.swaps}>
             {t('muscu.swaps', {
+              name: nameOf(main.key),
               list: swaps
                 .map((x) => t('muscu.grams', { g: fmt(x.grams), name: nameOf(x.key) }))
                 .join(', '),
@@ -316,7 +319,8 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             icon: x.kind,
             title: t(`muscu.av_day_${kind}`),
             sub: t(`muscu.av_day_${kind}_why`),
-            foods: meal ? meal.foods.slice(0, 4) : null,
+            // Tous les aliments du repas (mêmes que le détail et le total en kcal).
+            foods: meal ? meal.foods : null,
             kcal: meal ? meal.total.kcal : null,
             protein: meal ? meal.total.protein : null,
           };
@@ -392,7 +396,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
               </Text>
               <View style={s.macroLabelRow}>
                 <View style={[s.macroDot, { backgroundColor: color }]} />
-                <Text style={s.macroLabel}>{t(`muscu.${key}`).toLowerCase()}</Text>
+                <Text style={s.macroLabel}>{t(`muscu.${key}`)}</Text>
               </View>
             </View>
           ))}
@@ -611,12 +615,13 @@ const s = StyleSheet.create({
   kcalUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
   progWrap: { marginTop: 12 },
   macros: { flexDirection: 'row', marginTop: 16 },
-  macro: { flex: 1 },
+  macro: { flex: 1, paddingRight: 6 },
   macroG: { fontSize: 22, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
   macroUnit: { fontSize: 13, fontWeight: '500', color: A.muted, letterSpacing: 0 },
   macroLabelRow: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   macroDot: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
-  macroLabel: { fontSize: 13, color: A.muted },
+  // Libellé long (« Kohlenhydrate ») : passe à la ligne au lieu de déborder sur la colonne voisine.
+  macroLabel: { fontSize: 13, color: A.muted, flexShrink: 1 },
   dayHead: {
     fontSize: 22,
     lineHeight: 27,

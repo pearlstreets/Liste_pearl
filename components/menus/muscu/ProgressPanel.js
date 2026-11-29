@@ -32,14 +32,12 @@ const RECORDS_MAX = 4;
 const RECOVERY_MAX = 6;
 const CHART_H = 96;
 
-/** Date 'AAAA-MM-JJ' en libellé long localisé (« samedi 28 novembre »). */
+/** Date 'AAAA-MM-JJ' en libellé long localisé (« samedi 28 novembre », « Monday, November 30 »). */
 const longDate = (key, lang) => {
   const d = new Date(`${key}T12:00:00`);
   return Number.isNaN(d.getTime())
     ? key
-    : d
-        .toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })
-        .toLocaleLowerCase(lang);
+    : d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
 };
 
 const dayMs = (key) => new Date(`${key}T12:00:00`).getTime();
@@ -80,6 +78,7 @@ export default function ProgressPanel() {
     removeSession,
     recovery,
     fmt,
+    today,
   } = useMuscu();
   const [detail, setDetail] = useState(null);
   const [openId, setOpenId] = useState(null);
@@ -87,8 +86,8 @@ export default function ProgressPanel() {
   const [showAll, setShowAll] = useState(false);
 
   const stats = useMemo(
-    () => trainingStats(log, (profile && profile.trainDays) || 3),
-    [log, profile]
+    () => trainingStats(log, (profile && profile.trainDays) || 3, today),
+    [log, profile, today]
   );
   const recs = useMemo(
     () =>
@@ -307,26 +306,42 @@ function SessionDetail({ session, onDelete }) {
   );
 }
 
-/** Carte du poids : poids actuel, variation sur 30 jours, courbe et bouton d'ajout. */
+/** Carte du poids : poids actuel, variation depuis la plus ancienne pesée des 30 derniers jours, courbe. */
 function WeightCard({ profile, onAdd }) {
-  const { t, fmt } = useMuscu();
+  const { t, fmt, lang } = useMuscu();
   const all = useMemo(() => (profile && profile.weights) || [], [profile]);
   const pts = all.slice(-8);
   const last = all[all.length - 1];
   const now = last ? last.kg : profile ? currentWeight(profile) : null;
   // Variation : dernière pesée contre la plus ancienne des 30 derniers jours.
   let change = null;
+  let since = '';
   if (all.length >= 2) {
     const lastMs = dayMs(last.date);
     const base = all.find((x) => lastMs - dayMs(x.date) <= 30 * 86400000);
-    if (base && base !== last) change = Math.round((last.kg - base.kg) * 10) / 10;
+    if (base && base !== last) {
+      change = Math.round((last.kg - base.kg) * 10) / 10;
+      // Date réelle de la pesée de départ (la période n'est pas toujours de 30 jours).
+      const [y, mo, d] = base.date.split('-').map(Number);
+      try {
+        since = new Date(y, mo - 1, d, 12).toLocaleDateString(lang, {
+          day: 'numeric',
+          month: 'short',
+        });
+      } catch {
+        since = base.date;
+      }
+    }
   }
   const changeTxt =
     change === null
       ? null
       : change === 0
         ? t('muscu.av_st_stable')
-        : t(change < 0 ? 'muscu.av_st_less' : 'muscu.av_st_more', { n: fmt(Math.abs(change)) });
+        : t(change < 0 ? 'muscu.av_st_less' : 'muscu.av_st_more', {
+            n: fmt(Math.abs(change)),
+            date: since,
+          });
   return (
     <Card style={s.weightCard}>
       <View style={s.weightTop}>
@@ -399,7 +414,8 @@ function WeightSheet({ visible, onClose, profile, patchProfile }) {
   const add = useCallback(() => {
     const n = parseNum(txt, 30, 300);
     if (n === undefined || n === null) return;
-    patchProfile({ weights: addWeight(profile, todayKey(), n).weights });
+    // La fiche suit la dernière pesée (même poids dans Profil et dans les calculs).
+    patchProfile({ weightKg: n, weights: addWeight(profile, todayKey(), n).weights });
     setTxt('');
   }, [txt, profile, patchProfile]);
 

@@ -2170,7 +2170,7 @@
       "grams": "{{g}} g di {{name}}",
       "pieces": "{{n}} x {{name}}",
       "raw": "(peso a crudo)",
-      "swaps": "Oppure {{list}}",
+      "swaps": "Oppure, al posto di {{name}}: {{list}}",
       "dayTotal": "Totale della giornata {{kcal}} kcal, proteine {{p}} g, carboidrati {{c}} g, grassi {{f}} g",
       "recipes": "Ricette adatte",
       "recipesHint": "Ricette dell'app ricche di proteine, con la porzione adatta al Suo pasto.",
@@ -3015,8 +3015,8 @@
       "av_st_weeksUnit_one": "settimana",
       "av_st_weeksUnit_other": "settimane",
       "av_st_weight": "Peso",
-      "av_st_less": "meno {{n}} kg in 30 giorni",
-      "av_st_more": "più {{n}} kg in 30 giorni",
+      "av_st_less": "meno {{n}} kg dal {{date}}",
+      "av_st_more": "più {{n}} kg dal {{date}}",
       "av_st_stable": "stabile in 30 giorni",
       "av_st_weightEmpty": "Inserire almeno due pesate per vedere la curva.",
       "av_st_addWeight": "Inserire il mio peso",
@@ -3082,7 +3082,13 @@
       "snd_about": "Informazioni",
       "snd_credits": "Voce: SIWIS, Università di Edimburgo, licenza CC-BY 4.0",
       "wk_last_start": "Carico iniziale calcolato per Lei. Troppo pesante? Tocchi «Ho fatto meno».",
-      "wk_last_first_bw": "Prima volta, esegua le ripetizioni con buona tecnica, senza forzare."
+      "wk_last_first_bw": "Prima volta, esegua le ripetizioni con buona tecnica, senza forzare.",
+      "pf2_kgRange": "Tra {{min}} e {{max}} kg",
+      "wk_save_error_title": "Sessione non salvata",
+      "wk_save_error_text": "Non è stato possibile salvare la sessione sul dispositivo. Resta aperta con tutte le Sue serie, La preghiamo di riprovare.",
+      "pf2_trainLate": "La Sua sessione finisce verso le {{end}}, troppo vicino all'ora di dormire ({{s}}). Anticipi la sessione o l'ora in cui va a letto.",
+      "pg_removeTitle": "Togliere {{name}}?",
+      "pg_removeText": "L'esercizio e le sue impostazioni (serie, ripetizioni, recupero) saranno tolti da questa sessione."
     }
   },
   "counts": {

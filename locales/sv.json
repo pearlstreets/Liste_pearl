@@ -2142,7 +2142,7 @@
       "grams": "{{g}} g {{name}}",
       "pieces": "{{n}} x {{name}}",
       "raw": "(rå vikt)",
-      "swaps": "Eller {{list}}",
+      "swaps": "Eller, i stället för {{name}}: {{list}}",
       "dayTotal": "Dagens totalt {{kcal}} kcal, protein {{p}} g, kolhydrater {{c}} g, fett {{f}} g",
       "recipes": "Passande recept",
       "recipesHint": "Proteinrika recept från appen, med den portion som passar din måltid.",
@@ -2987,8 +2987,8 @@
       "av_st_weeksUnit_one": "vecka",
       "av_st_weeksUnit_other": "veckor",
       "av_st_weight": "Vikt",
-      "av_st_less": "minus {{n}} kg på 30 dagar",
-      "av_st_more": "plus {{n}} kg på 30 dagar",
+      "av_st_less": "minus {{n}} kg sedan {{date}}",
+      "av_st_more": "plus {{n}} kg sedan {{date}}",
       "av_st_stable": "stabil över 30 dagar",
       "av_st_weightEmpty": "Lägg till minst två vägningar för att se er kurva.",
       "av_st_addWeight": "Lägg till min vikt",
@@ -3054,7 +3054,13 @@
       "snd_about": "Om",
       "snd_credits": "Röst: SIWIS, Edinburghs universitet, licens CC-BY 4.0",
       "wk_last_start": "Startvikt beräknad åt dig. För tungt? Tryck på ”Jag gjorde mindre”.",
-      "wk_last_first_bw": "Första gången, gör repetitionerna rent, utan att forcera."
+      "wk_last_first_bw": "Första gången, gör repetitionerna rent, utan att forcera.",
+      "pf2_kgRange": "Mellan {{min}} och {{max}} kg",
+      "wk_save_error_title": "Passet sparades inte",
+      "wk_save_error_text": "Passet kunde inte sparas på enheten. Det förblir öppet med alla dina set, försök igen.",
+      "pf2_trainLate": "Ditt pass slutar runt {{end}}, för nära sänggåendet ({{s}}). Flytta passet eller sänggåendet tidigare.",
+      "pg_removeTitle": "Ta bort {{name}}?",
+      "pg_removeText": "Övningen och dess inställningar (set, repetitioner, vila) tas bort från detta pass."
     }
   },
   "counts": {

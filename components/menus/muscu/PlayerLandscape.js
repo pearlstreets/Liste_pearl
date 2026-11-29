@@ -113,13 +113,22 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     return onFinish ? onFinish() : onClose();
   }, [onFinish, onClose]);
 
-  /** Valide la série en cours avec les valeurs prescrites, puis lance la récupération. */
+  // Pause et compteur du moment, lus par « Suivant ».
+  const pauseRef = useRef({ paused: false, count: 0 });
+  pauseRef.current = { paused, count };
+
+  /**
+   * Valide la série en cours avec les valeurs prescrites, puis lance la récupération. « Suivant » pendant
+   * une pause en cours de série : seules les répétitions comptées sont notées.
+   */
   const complete = useCallback(() => {
     const a = activeRef.current;
     const c = findCursor(a);
     if (!a || !c) return;
     const xx = a.exercises[c.i];
-    const reps = targetOf(xx, xx.sets[c.j]);
+    const prevu = targetOf(xx, xx.sets[c.j]);
+    const { paused: enPause, count: compte } = pauseRef.current;
+    const reps = enPause && compte > 0 && compte < prevu ? compte : prevu;
     const next = setActive({
       ...a,
       exercises: a.exercises.map((e, n) =>

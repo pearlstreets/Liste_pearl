@@ -27,7 +27,7 @@ import {
   keyboardDone,
   k,
 } from './kit';
-import { parseNum } from './ProfileForm';
+import { parseNum, numText, numInput, useDecimalSep } from './ProfileForm';
 import { defaultHome } from '../../../lib/menus/muscuSetup';
 
 const IMG_CHOICE = require('../../../assets/muscu/choice-green.png');
@@ -124,8 +124,14 @@ function OnbChoice({ title, subtitle, selected, onPress, small }) {
 
 /** Boîte blanche avec un nombre à saisir (âge, taille, poids). */
 function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
-  const [txt, setTxt] = useState(value == null ? '' : String(value));
+  const sep = useDecimalSep();
+  const [txt, setTxt] = useState(numText(value, sep));
   const input = useRef(null);
+  // Valeur hors limites ou lettres : on revient à la dernière valeur valide (fin de saisie, ou sortie du
+  // champ sur le web où onEndEditing n'est pas appelé).
+  const revert = () => {
+    if (parseNum(txt, min, max) === undefined) setTxt(numText(value, sep));
+  };
   return (
     <Pressable
       style={s.cell}
@@ -144,15 +150,14 @@ function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
             keyboardType={decimals ? 'decimal-pad' : 'number-pad'}
             maxLength={5}
             style={[s.valInput, NO_OUTLINE, { width: Math.max(2, txt.length) * 19 + 4 }]}
-            onChangeText={(x) => {
+            onChangeText={(raw) => {
+              const x = numInput(raw, decimals);
               setTxt(x);
               const n = parseNum(x, min, max);
               if (n !== undefined) onCommit(n);
             }}
-            onEndEditing={() => {
-              // Valeur hors limites : on revient à la dernière valeur valide.
-              if (parseNum(txt, min, max) === undefined) setTxt(value == null ? '' : String(value));
-            }}
+            onEndEditing={revert}
+            onBlur={revert}
           />
           <Text style={s.unit}>{unit}</Text>
         </View>
