@@ -3048,7 +3048,11 @@
       "wk_sets": "{{n}} set med {{reps}} repetitioner",
       "wk_setsSec": "{{n}} set med {{reps}} sekunder",
       "wk_atKg": " med {{kg}} kg",
-      "wk_start": "Starta passet"
+      "wk_start": "Starta passet",
+      "snd_music": "Musik",
+      "snd_voice": "Röst",
+      "snd_about": "Om",
+      "snd_credits": "Röst: SIWIS, Edinburghs universitet, licens CC-BY 4.0"
     }
   },
   "counts": {

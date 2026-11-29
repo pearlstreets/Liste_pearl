@@ -7,6 +7,8 @@ import { useMuscu } from './MuscuContext';
 import { Sheet, MuscleTag, Stat, muscleColor, A, TYPE } from './kit';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { animFor } from '../../../lib/menus/muscuAnim';
+import AnimLoop from './AnimLoop';
 
 /** Date 'AAAA-MM-JJ' en libellé court localisé (« 12 nov. »). */
 export const shortDate = (key, lang, numeric) => {
@@ -36,11 +38,13 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
   const maxRm = Math.max(1, ...chart.map((h) => h.oneRm || 0));
   const color = ex ? muscleColor(ex.muscle) : A.green;
   const recent = history.slice(-5).reverse();
+  const anim = ex ? animFor(ex.id) : null;
 
   return (
     <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full>
       {ex ? (
         <View style={{ paddingBottom: 16 }}>
+          {anim ? <AnimLoop anim={anim} playing={visible} radius={22} style={s.anim} /> : null}
           <View style={s.tags}>
             <MuscleTag muscle={ex.muscle} label={muscleName(ex.muscle)} />
             {(ex.also || []).map((m) => (
@@ -163,6 +167,7 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
 }
 
 const s = StyleSheet.create({
+  anim: { width: '100%', marginBottom: 14 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
   facts: { flexDirection: 'row', marginHorizontal: -5, marginTop: 4 },
   fact: {

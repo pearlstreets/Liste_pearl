@@ -167,6 +167,11 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
       ))}
       <Text style={s.note}>{t('muscu.av_hub_optional')}</Text>
 
+      <Text style={s.grp}>{t('muscu.snd_about')}</Text>
+      <View style={[s.list, s.about]}>
+        <Text style={s.rowS}>{t('muscu.snd_credits')}</Text>
+      </View>
+
       <Sheet
         visible={!!open}
         onClose={close}
@@ -235,4 +240,5 @@ const s = StyleSheet.create({
   rowT: { ...TYPE.title },
   rowS: { ...TYPE.small, marginTop: 3 },
   note: { ...TYPE.small, lineHeight: 20, marginTop: 18, marginHorizontal: 4 },
+  about: { paddingVertical: 16, paddingHorizontal: 22 },
 });

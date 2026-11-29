@@ -3070,7 +3070,11 @@
       "wk_sets": "{{n}} séries de {{reps}} répétitions",
       "wk_setsSec": "{{n}} séries de {{reps}} secondes",
       "wk_atKg": " à {{kg}} kg",
-      "wk_start": "Commencer la séance"
+      "wk_start": "Commencer la séance",
+      "snd_music": "Musique",
+      "snd_voice": "Voix",
+      "snd_about": "À propos",
+      "snd_credits": "Voix : SIWIS, Université d'Édimbourg, licence CC-BY 4.0"
     }
   },
   "counts": {

@@ -3076,7 +3076,11 @@
       "wk_sets": "{{n}} séries de {{reps}} repetições",
       "wk_setsSec": "{{n}} séries de {{reps}} segundos",
       "wk_atKg": " com {{kg}} kg",
-      "wk_start": "Começar o treino"
+      "wk_start": "Começar o treino",
+      "snd_music": "Música",
+      "snd_voice": "Voz",
+      "snd_about": "Sobre",
+      "snd_credits": "Voz: SIWIS, Universidade de Edimburgo, licença CC-BY 4.0"
     }
   },
   "counts": {

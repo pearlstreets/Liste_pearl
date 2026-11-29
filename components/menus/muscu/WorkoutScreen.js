@@ -39,6 +39,8 @@ import {
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
+import AnimLoop from './AnimLoop';
+import { animFor } from '../../../lib/menus/muscuAnim';
 import { lastPerformance, sessionExercise, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
@@ -655,6 +657,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           {vcur && cx && cst ? (
             <>
+              {animFor(cx.exId) ? (
+                <AnimLoop anim={animFor(cx.exId)} playing={!player} radius={22} style={s.anim} />
+              ) : null}
               <View style={s.labelRow}>
                 <Text style={s.setLabel}>
                   {t('muscu.av_wk_set_label', { n: vcur.j + 1, total: cx.sets.length })}
@@ -924,6 +929,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
         {player ? (
           <PlayerLandscape
+            animationSource={cursor ? animFor(active.exercises[cursor.i].exId) : null}
             onClose={() => setPlayer(false)}
             onFinish={() => {
               setPlayer(false);
@@ -938,6 +944,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: A.bg },
+  anim: { width: '100%', marginBottom: 14 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: 10 },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },

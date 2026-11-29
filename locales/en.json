@@ -3052,7 +3052,11 @@
       "wk_sets": "{{n}} sets of {{reps}} reps",
       "wk_setsSec": "{{n}} sets of {{reps}} seconds",
       "wk_atKg": " at {{kg}} kg",
-      "wk_start": "Start the workout"
+      "wk_start": "Start the workout",
+      "snd_music": "Music",
+      "snd_voice": "Voice",
+      "snd_about": "About",
+      "snd_credits": "Voice: SIWIS, University of Edinburgh, CC-BY 4.0 licence"
     }
   },
   "counts": {

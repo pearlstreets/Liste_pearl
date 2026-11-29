@@ -249,7 +249,10 @@ const s = StyleSheet.create({
     padding: 4,
   },
   segBtn: {
-    flex: 1,
+    // Largeur selon le libellé (« Ma semaine » plus large que « Muscu ») : plus de libellé coupé.
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: TAILLES.rayonBouton - 4,

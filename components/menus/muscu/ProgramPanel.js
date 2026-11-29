@@ -21,6 +21,7 @@ import {
 } from './kit';
 import ExercisePicker from './ExercisePicker';
 import ExerciseDetail from './ExerciseDetail';
+import { AnimPoster } from './AnimLoop';
 import {
   swapInProgram,
   addToProgram,
@@ -31,6 +32,7 @@ import {
   dateKey,
 } from '../../../lib/menus/muscuTraining';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
+import { animFor } from '../../../lib/menus/muscuAnim';
 
 /** Plage de répétitions lisible : « 8-12 » ou « 30-60 s » pour un exercice tenu. */
 const repsRange = (x, ex, t) => {
@@ -49,6 +51,7 @@ const ExerciseLine = memo(function ExerciseLine({ x, editing, onPress, first }) 
       accessibilityRole="button"
       style={[s.exLine, !first && s.exLineSep]}
     >
+      <AnimPoster anim={animFor(x.exId)} style={s.poster} />
       <Text style={s.exName} numberOfLines={2}>
         {exName(x.exId)}
       </Text>
@@ -488,6 +491,7 @@ const s = StyleSheet.create({
   tagTxt: { fontSize: 12, fontWeight: '700', color: A.greenText },
   exLine: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
   exLineSep: { borderTopWidth: 1, borderTopColor: A.line },
+  poster: { marginRight: 12 },
   exName: { flex: 1, fontSize: 15, fontWeight: '500', color: A.ink, marginRight: 10 },
   exSets: { fontSize: 14, fontWeight: '700', color: A.ink },
   emptyDay: { ...TYPE.small, paddingVertical: 12 },

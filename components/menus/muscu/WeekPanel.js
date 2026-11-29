@@ -6,6 +6,9 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import NutritionPanel from './NutritionPanel';
+import ExerciseDetail from './ExerciseDetail';
+import { AnimPoster } from './AnimLoop';
+import { animFor } from '../../../lib/menus/muscuAnim';
 import { A, TYPE, Card, BlackButton, TextLink, InfoLine } from './kit';
 import { nextDay, suggestSets, estimateMinutes, dateKey } from '../../../lib/menus/muscuTraining';
 import { hourLabel } from '../../../lib/menus/muscu';
@@ -64,6 +67,7 @@ export default function WeekPanel({ onOpenWorkout }) {
   } = useMuscu();
   const { todayIdx, monday } = useMemo(weekBase, []);
   const [sel, setSel] = useState(todayIdx);
+  const [detail, setDetail] = useState(null);
 
   // Séances déjà faites cette semaine, par jour.
   const doneByDay = useMemo(() => {
@@ -159,8 +163,15 @@ export default function WeekPanel({ onOpenWorkout }) {
             const first = sets[0] || {};
             const sec = (exerciseById(x.exId) || {}).unit === 'sec';
             return (
-              <View key={`${x.exId}-${i}`} style={[s.exRow, i > 0 && s.exSep]}>
+              <TouchableOpacity
+                key={`${x.exId}-${i}`}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                onPress={() => setDetail(x.exId)}
+                style={[s.exRow, i > 0 && s.exSep]}
+              >
                 <Text style={s.exNum}>{i + 1}</Text>
+                <AnimPoster anim={animFor(x.exId)} style={s.poster} />
                 <View style={{ flex: 1 }}>
                   <Text style={s.exName} numberOfLines={2}>
                     {exName(x.exId)}
@@ -175,7 +186,7 @@ export default function WeekPanel({ onOpenWorkout }) {
                     </Text>
                   ) : null}
                 </View>
-              </View>
+              </TouchableOpacity>
             );
           })}
         </View>
@@ -205,8 +216,15 @@ export default function WeekPanel({ onOpenWorkout }) {
         </Text>
         <View style={s.exList}>
           {lines.map(({ p, n, reps, kg }, i) => (
-            <View key={`${p.exId}-${i}`} style={[s.exRow, i > 0 && s.exSep]}>
+            <TouchableOpacity
+              key={`${p.exId}-${i}`}
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              onPress={() => setDetail(p.exId)}
+              style={[s.exRow, i > 0 && s.exSep]}
+            >
               <Text style={s.exNum}>{i + 1}</Text>
+              <AnimPoster anim={animFor(p.exId)} style={s.poster} />
               <View style={{ flex: 1 }}>
                 <Text style={s.exName} numberOfLines={2}>
                   {exName(p.exId)}
@@ -221,7 +239,7 @@ export default function WeekPanel({ onOpenWorkout }) {
                   {kg > 0 ? `${t('muscu.wk_atKg', { kg: fmt(kg) })}` : ''}
                 </Text>
               </View>
-            </View>
+            </TouchableOpacity>
           ))}
         </View>
         {isToday ? <BlackButton label={t('muscu.wk_start')} onPress={go} style={s.btn} /> : null}
@@ -271,6 +289,7 @@ export default function WeekPanel({ onOpenWorkout }) {
         dayLabel={dayLabel}
         sessionDay={session || done || undefined}
       />
+      <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
 }
@@ -307,6 +326,7 @@ const s = StyleSheet.create({
   exRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10 },
   exSep: { borderTopWidth: 1, borderTopColor: A.line },
   exNum: { width: 24, fontSize: 14, fontWeight: '700', color: A.greenDark, marginTop: 1 },
+  poster: { marginRight: 12 },
   exName: { fontSize: 15, fontWeight: '700', color: A.ink, lineHeight: 20 },
   exSets: { fontSize: 13.5, color: A.muted, marginTop: 2 },
   btn: { marginTop: 14 },

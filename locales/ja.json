@@ -2990,7 +2990,11 @@
       "wk_sets": "{{reps}}回 × {{n}}セット",
       "wk_setsSec": "{{reps}}秒 × {{n}}セット",
       "wk_atKg": "、{{kg}} kg",
-      "wk_start": "トレーニングを始める"
+      "wk_start": "トレーニングを始める",
+      "snd_music": "音楽",
+      "snd_voice": "音声",
+      "snd_about": "このセクションについて",
+      "snd_credits": "音声：SIWIS、エディンバラ大学、CC-BY 4.0 ライセンス"
     }
   },
   "counts": {

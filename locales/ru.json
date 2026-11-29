@@ -3162,7 +3162,11 @@
       "wk_sessionMeta_few": "{{min}} мин, упражнений: {{count}}",
       "wk_sessionMeta_many": "{{min}} мин, упражнений: {{count}}",
       "wk_sessionMeta_two": "{{min}} мин, упражнений: {{count}}",
-      "wk_sessionMeta_zero": "{{min}} мин, упражнений: {{count}}"
+      "wk_sessionMeta_zero": "{{min}} мин, упражнений: {{count}}",
+      "snd_music": "Музыка",
+      "snd_voice": "Голос",
+      "snd_about": "О разделе",
+      "snd_credits": "Голос: SIWIS, Эдинбургский университет, лицензия CC-BY 4.0"
     }
   },
   "counts": {

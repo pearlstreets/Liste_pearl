@@ -3050,7 +3050,11 @@
       "wk_sets": "{{n}} sets van {{reps}} herhalingen",
       "wk_setsSec": "{{n}} sets van {{reps}} seconden",
       "wk_atKg": " met {{kg}} kg",
-      "wk_start": "Training starten"
+      "wk_start": "Training starten",
+      "snd_music": "Muziek",
+      "snd_voice": "Stem",
+      "snd_about": "Over",
+      "snd_credits": "Stem: SIWIS, Universiteit van Edinburgh, licentie CC-BY 4.0"
     }
   },
   "counts": {

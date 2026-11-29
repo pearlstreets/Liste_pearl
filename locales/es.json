@@ -3076,7 +3076,11 @@
       "wk_sets": "{{n}} series de {{reps}} repeticiones",
       "wk_setsSec": "{{n}} series de {{reps}} segundos",
       "wk_atKg": " con {{kg}} kg",
-      "wk_start": "Empezar la sesión"
+      "wk_start": "Empezar la sesión",
+      "snd_music": "Música",
+      "snd_voice": "Voz",
+      "snd_about": "Acerca de",
+      "snd_credits": "Voz: SIWIS, Universidad de Edimburgo, licencia CC-BY 4.0"
     }
   },
   "counts": {

@@ -6,7 +6,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
-  Image,
   TouchableOpacity,
   StyleSheet,
   Animated,
@@ -20,6 +19,15 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { A, TYPE, IconBtn, RingTimer, ProgressSegments } from './kit';
 import { useMuscu } from './MuscuContext';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import AnimLoop from './AnimLoop';
+import {
+  muscuAudioAvailable,
+  sayCount,
+  sayPhrase,
+  setMusic,
+  loadSoundPrefs,
+  saveSoundPrefs,
+} from '../../../services/muscuAudio';
 
 const TEMPO_REPS = 2500; // une répétition toutes les 2,5 s
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
@@ -41,8 +49,10 @@ export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMi
  * Props :
  *  - onClose : retour à l'écran portrait ;
  *  - onFinish : appelé quand la dernière série est faite (sinon onClose) ;
- *  - animationSource : emplacement des futures images 3D de l'athlète, { frames: [require(...)], fps }.
- *    Sans source, une silhouette simple est dessinée.
+ *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { frames, fps } : une
+ *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
+ * Sons (services/muscuAudio.js) : la voix compte les répétitions et annonce début, repos, série ou exercice
+ * suivant, dernière série et fin ; musique de fond en boucle. Musique et voix se coupent séparément.
  */
 export default function PlayerLandscape({ onClose, onFinish, animationSource }) {
   const { width: W, height: H } = useWindowDimensions();
@@ -66,7 +76,42 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   const target = targetOf(x, st);
   const key = cur ? `${cur.i}-${cur.j}` : 'fin';
 
-  const finishAll = useCallback(() => (onFinish ? onFinish() : onClose()), [onFinish, onClose]);
+  // Sons : réglages gardés sur l'appareil, rien sans expo-audio.
+  const sound = muscuAudioAvailable();
+  const [prefs, setPrefs] = useState({ music: true, voice: true, ready: false });
+  const voiceRef = useRef(false);
+  voiceRef.current = sound && prefs.ready && prefs.voice;
+  useEffect(() => {
+    let vivant = true;
+    loadSoundPrefs().then((p) => vivant && setPrefs({ ...p, ready: true }));
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  const togglePref = (k) =>
+    setPrefs((p) => {
+      const next = { ...p, [k]: !p[k] };
+      saveSoundPrefs(next);
+      return next;
+    });
+  const hasCur = !!cur;
+  useEffect(() => {
+    setMusic(sound && prefs.ready && prefs.music && !paused && hasCur);
+  }, [sound, prefs.ready, prefs.music, paused, hasCur]);
+  useEffect(() => () => setMusic(false), []);
+  const timers = useRef([]);
+  const say = useCallback((name, delay = 0) => {
+    const id = setTimeout(() => voiceRef.current && sayPhrase(name), delay);
+    timers.current.push(id);
+  }, []);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const finishAll = useCallback(() => {
+    // Hors des minuteries du lecteur : le lecteur se ferme, le « bravo » doit quand même partir.
+    const voix = voiceRef.current;
+    setTimeout(() => voix && sayPhrase('bravo'), 700);
+    return onFinish ? onFinish() : onClose();
+  }, [onFinish, onClose]);
 
   /** Valide la série en cours avec les valeurs prescrites, puis lance la récupération. */
   const complete = useCallback(() => {
@@ -93,7 +138,8 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     setRest({ end: Date.now() + total * 1000, total });
     setNow(Date.now());
     setPhase('rest');
-  }, [setActive, finishAll]);
+    say('repos', 700);
+  }, [setActive, finishAll, say]);
 
   // Compteur automatique de répétitions.
   useEffect(() => {
@@ -103,9 +149,44 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, paused, key, sec]);
   useEffect(() => {
+    if (phase === 'work' && cur && count > 0 && !sec && voiceRef.current) sayCount(count);
+    if (phase === 'work' && cur && count > 0 && sec && target > 5 && target - count === 3)
+      say('encore_trois');
     if (phase === 'work' && cur && count >= target) complete();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
+
+  // Annonces : « C'est parti » à l'ouverture, puis à chaque reprise après le repos la série suivante (ou la
+  // dernière de l'exercice) ou l'exercice suivant.
+  const prevPhase = useRef(null);
+  useEffect(() => {
+    if (!prefs.ready) return;
+    const before = prevPhase.current;
+    prevPhase.current = phase;
+    if (phase !== 'work' || !cur || !x) return;
+    if (before === null) say('c_est_parti');
+    else if (before === 'rest') {
+      if (cur.j === 0) say('exercice_suivant');
+      else say(cur.j === x.sets.length - 1 ? 'derniere' : 'serie_suivante');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, prefs.ready]);
+
+  // Image de l'animation : une boucle complète par répétition, repart de zéro à chaque répétition.
+  const nFrames = (animationSource && animationSource.frames && animationSource.frames.length) || 0;
+  const animFps = (animationSource && animationSource.fps) || 10;
+  const [fi, setFi] = useState(0);
+  const repTick = sec ? -1 : count;
+  useEffect(() => {
+    if (!nFrames || phase !== 'work' || paused) return undefined;
+    setFi(0);
+    const step = sec ? 1000 / animFps : TEMPO_REPS / nFrames;
+    const id = setInterval(
+      () => setFi((f) => (sec ? (f + 1) % nFrames : Math.min(nFrames - 1, f + 1))),
+      step
+    );
+    return () => clearInterval(id);
+  }, [nFrames, animFps, phase, paused, key, sec, repTick]);
 
   // Récupération : compte à rebours sur une heure de fin, vibration à la fin.
   useEffect(() => {
@@ -180,11 +261,30 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   const nextEx = next ? exerciseById(next.exId) : null;
   const restLeft = Math.max(0, Math.ceil((rest.end - now) / 1000));
   const sameNext = cur.j > 0; // la série qui vient est de l'exercice qu'on vient de faire
-  const frames = animationSource && animationSource.frames;
-  const frame =
-    frames && frames.length
-      ? frames[Math.min(frames.length - 1, Math.floor((count / target) * frames.length))]
-      : null;
+  const soundBtns = sound ? (
+    <View style={s.sndRow}>
+      {[
+        ['music', 'musical-notes', 'muscu.snd_music'],
+        ['voice', 'mic', 'muscu.snd_voice'],
+      ].map(([k, icon, lab]) => (
+        <TouchableOpacity
+          key={k}
+          onPress={() => togglePref(k)}
+          activeOpacity={0.8}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: prefs[k] }}
+          style={[s.sndBtn, !prefs[k] && s.sndOff]}
+        >
+          <Ionicons
+            name={prefs[k] ? icon : 'volume-mute'}
+            size={15}
+            color={prefs[k] ? A.ink : A.muted}
+          />
+          <Text style={[s.sndTxt, !prefs[k] && { color: A.muted }]}>{t(lab)}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  ) : null;
 
   return (
     <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
@@ -272,8 +372,14 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                   </View>
                   <View style={s.stage}>
                     <View pointerEvents="none" style={s.stageRing} />
-                    {frame ? (
-                      <Image source={frame} resizeMode="contain" style={s.frame} />
+                    {nFrames ? (
+                      <AnimLoop
+                        anim={animationSource}
+                        frame={fi}
+                        radius={0}
+                        resizeMode="contain"
+                        style={s.frame}
+                      />
                     ) : (
                       <Animated.View
                         style={[
@@ -294,6 +400,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                         <View style={s.torso} />
                       </Animated.View>
                     )}
+                    {soundBtns ? <View style={s.sndStage}>{soundBtns}</View> : null}
                   </View>
                   <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
                   <View style={s.foot}>
@@ -376,6 +483,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                   </View>
                 </View>
                 <View style={s.restClose}>
+                  {soundBtns}
                   <IconBtn name="close" onPress={onClose} label={t('muscu.wk_close')} size={34} />
                 </View>
               </View>
@@ -479,7 +587,7 @@ const s = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: 'rgba(47,125,56,0.18)',
   },
-  frame: { width: '100%', height: '100%' },
+  frame: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   athlete: { alignItems: 'center', marginBottom: -4 },
   head: { width: 56, height: 56, borderRadius: 28, backgroundColor: A.greenMid, marginBottom: 6 },
   torso: {
@@ -551,5 +659,18 @@ const s = StyleSheet.create({
   restBtnWhite: { backgroundColor: A.card },
   restBtnBlack: { backgroundColor: A.ink },
   restBtnTxt: { fontSize: 16, fontWeight: '700', color: A.ink },
-  restClose: { position: 'absolute', right: 0, top: 0 },
+  restClose: { position: 'absolute', right: 0, top: 0, flexDirection: 'row', alignItems: 'center' },
+  sndStage: { position: 'absolute', top: 10, right: 10 },
+  sndRow: { flexDirection: 'row', alignItems: 'center', marginRight: 8 },
+  sndBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 34,
+    paddingHorizontal: 12,
+    borderRadius: 17,
+    backgroundColor: A.card,
+    marginLeft: 6,
+  },
+  sndOff: { backgroundColor: 'rgba(255,255,255,0.55)' },
+  sndTxt: { marginLeft: 5, fontSize: 12.5, fontWeight: '700', color: A.ink },
 });

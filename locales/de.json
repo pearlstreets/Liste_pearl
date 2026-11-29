@@ -3048,7 +3048,11 @@
       "wk_sets": "{{n}} Sätze à {{reps}} Wiederholungen",
       "wk_setsSec": "{{n}} Sätze à {{reps}} Sekunden",
       "wk_atKg": " mit {{kg}} kg",
-      "wk_start": "Training starten"
+      "wk_start": "Training starten",
+      "snd_music": "Musik",
+      "snd_voice": "Stimme",
+      "snd_about": "Über",
+      "snd_credits": "Stimme: SIWIS, Universität Edinburgh, Lizenz CC-BY 4.0"
     }
   },
   "counts": {

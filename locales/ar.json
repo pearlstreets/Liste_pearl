@@ -3262,7 +3262,11 @@
       "wk_sessionMeta_few": "{{min}} دقيقة، تمارين: {{count}}",
       "wk_sessionMeta_many": "{{min}} دقيقة، تمارين: {{count}}",
       "wk_sessionMeta_two": "{{min}} دقيقة، تمارين: {{count}}",
-      "wk_sessionMeta_zero": "{{min}} دقيقة، تمارين: {{count}}"
+      "wk_sessionMeta_zero": "{{min}} دقيقة، تمارين: {{count}}",
+      "snd_music": "الموسيقى",
+      "snd_voice": "الصوت",
+      "snd_about": "حول",
+      "snd_credits": "الصوت: SIWIS، جامعة إدنبرة، ترخيص CC-BY 4.0"
     }
   },
   "counts": {
