@@ -1,5 +1,5 @@
 // Tableau de valeurs nutritionnelles de la fiche (nutritionOf, lib/menus/ficheInfos.js) : table Ciqual de
-// l'Anses (data/menus/nutrients.json). Couverture sur les 12 055 recettes, recettes réelles comparées à un
+// l'Anses (data/menus/nutrients.json). Couverture sur les 12 075 recettes, recettes réelles comparées à un
 // calcul fait à la main, recette personnelle, ingrédient inconnu, garde-fou des 25 %.
 import { setGenSource, resetGenSource } from '../lib/menus/genSource';
 import {
@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(12055);
+    expect(all.length).toBe(12075);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {

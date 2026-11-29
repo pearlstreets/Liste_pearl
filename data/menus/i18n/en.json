@@ -4325,6 +4325,197 @@
         "Crack an egg onto each cake, cover and cook for 4 minutes until the whites are set.",
         "Sprinkle with chopped chives and serve immediately."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Fish yassa with sea bream, onions and lime",
+      "steps": [
+        "Mix the lime juice, mustard, crushed garlic, salt and pepper, then marinate the gutted and scored sea bream with the sliced onions for 1 hour in the fridge.",
+        "Drain the fish and bake for 20 minutes at 220 °C.",
+        "Sauté the drained onions in the oil for 20 minutes over medium heat, until soft and golden.",
+        "Add the marinade, the whole chili, the bay leaves and 20 cl water, then simmer for 10 minutes.",
+        "Cook the rice and serve the sea bream topped with the onion sauce."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Chicken mafé with vegetables and peanut butter",
+      "steps": [
+        "Brown the salted chicken pieces in the oil, then remove them.",
+        "Sauté the sliced onion and crushed garlic, add the tomato paste and chopped tomatoes, then return the chicken with 80 cl water.",
+        "Thin the peanut butter with a ladle of hot sauce and stir it in.",
+        "Add the carrots, sweet potato and cabbage in large pieces with the whole chili, then simmer for 45 minutes over low heat, stirring often.",
+        "Cook the rice and serve with plenty of mafé sauce."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou yapp, Senegalese lamb and onion rice",
+      "steps": [
+        "Cut the lamb into pieces, rub with the crushed garlic, pepper, salt and mustard, then leave to rest for 30 minutes.",
+        "Brown the meat in the oil, add the sliced onions and bay leaves, then cook for 10 minutes.",
+        "Cover with water and simmer for 45 minutes, until the meat is tender.",
+        "Remove the meat, keep 80 cl of broth in the pot, add the rinsed rice and the chili, then cook covered for 20 minutes over low heat.",
+        "Serve the rice with the meat and onions, drizzled with the lime juice."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Chicken thiou with tomato and vegetables",
+      "steps": [
+        "Season the chicken with the crushed garlic, salt and pepper, brown it in the oil and set aside.",
+        "Soften the sliced onion and pepper, add the tomato paste and chopped tomatoes, then cook for 5 minutes.",
+        "Return the chicken, add the bay leaves, the chili and 60 cl water, then simmer for 20 minutes.",
+        "Add the carrots, potatoes and cabbage in pieces and cook for another 25 minutes, until the vegetables are tender.",
+        "Cook the rice and serve it with the thiou."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou kandia, okra stew with beef and fish",
+      "steps": [
+        "Cut the beef into cubes and simmer gently for 40 minutes in 1 litre of salted water with the sliced onion and garlic.",
+        "Trim the okra, slice half into rounds and finely chop the rest.",
+        "Add the okra, the whole chili and the fish in pieces, then cook for 15 minutes, stirring until the sauce becomes thick and silky.",
+        "Pour in the palm oil and simmer for another 10 minutes over low heat.",
+        "Cook the rice and serve with the hot sauce."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Beef domoda with tomato and sweet potato",
+      "steps": [
+        "Brown the beef cubes in the oil, add the sliced onion and crushed garlic, then cook for 5 minutes.",
+        "Add the tomato paste, fry it for 3 minutes, then pour in 1 litre of water and season with salt and pepper.",
+        "Simmer covered for 1 hour, until the meat is tender.",
+        "Add the diced sweet potato and potatoes with the whole chili, then cook for 25 minutes, until the sauce thickens.",
+        "Drizzle with the lemon juice and serve with boiled rice."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Fish caldou with lime and onions",
+      "steps": [
+        "Pound the garlic with the parsley, salt and pepper, then rub it over the fish steaks.",
+        "Sweat the sliced onions in the oil for 5 minutes without browning, add the chopped tomatoes and 75 cl water, then bring to the boil.",
+        "Add the fish and the whole chili, then poach gently for 12 minutes.",
+        "Off the heat, add the lime juice and adjust the seasoning.",
+        "Serve the fish and its lime broth over boiled rice."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Fish pastels with spicy tomato sauce",
+      "steps": [
+        "Mix the flour, salt, 4 tablespoons of oil and about 20 cl warm water into a soft dough, then leave to rest for 30 minutes.",
+        "Poach the fish for 8 minutes in salted water, flake it and mix with half the onion, the chopped garlic and parsley, the pepper and the lemon juice.",
+        "Roll out the dough thinly, cut 8 cm discs, fill each with a spoonful of filling, fold over and seal the edges with a fork.",
+        "Fry the pastels for 4 minutes in hot oil until golden, then drain.",
+        "Cook the rest of the onion with the tomato paste, chili and 15 cl water for 10 minutes, then serve this sauce with the pastels."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Black-eyed pea fritters with spicy tomato sauce",
+      "steps": [
+        "Soak the black-eyed peas in cold water for 12 hours.",
+        "Rub the peas between your hands to remove the skins, which float to the surface, then rinse.",
+        "Blend the peas with two thirds of the onion, the garlic, one chili and the salt, adding a little water, then whisk the batter for 5 minutes to aerate it.",
+        "Fry spoonfuls of batter in hot oil for 4 minutes, turning them, then drain on kitchen paper.",
+        "Blend the tomatoes with the rest of the onion, the second chili and a pinch of salt, then serve this sauce with the hot fritters."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, black-eyed pea and tomato stew sandwich",
+      "steps": [
+        "Soak the black-eyed peas for 8 hours, then cook them in unsalted water for 40 minutes, until tender.",
+        "Sauté the sliced onions and the garlic in the oil, add the tomato paste and chopped tomatoes, then cook for 5 minutes.",
+        "Add the drained peas, diced sweet potato, bay leaves, chili, salt, pepper and 40 cl water, then simmer for 25 minutes.",
+        "Roughly mash some of the peas to thicken the sauce.",
+        "Fill the baguettes, cut into sections and split, with the hot ndambé."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Black-eyed pea salad with raw vegetables and lime",
+      "steps": [
+        "Soak the black-eyed peas for 8 hours, then boil them for 35 minutes and leave to cool.",
+        "Dice the tomatoes, cucumber and pepper, thinly slice the red onion and chop the parsley.",
+        "Whisk the lime juice with the oil, chopped chili, salt and pepper.",
+        "Mix the drained peas, vegetables and dressing, then chill for 15 minutes before serving."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Minced meat fatayas",
+      "steps": [
+        "Mix the flour, yeast, salt, 3 tablespoons of oil and about 22 cl warm water, knead for 5 minutes, then leave to rise for 1 hour.",
+        "Sauté the chopped onion and garlic in a little oil, add the beef, tomato paste, chili, salt and pepper, cook for 10 minutes, then add the chopped parsley.",
+        "Roll out the dough thinly, cut 10 cm discs, fill them, fold into half-moons and seal the edges well.",
+        "Fry the fatayas in hot oil for 5 minutes, turning them, then drain on kitchen paper."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Grilled lamb dibi with mustard onions",
+      "steps": [
+        "Rub the chops with the salt, pepper and chili, then leave to rest for 30 minutes.",
+        "Grill the chops for 4 to 5 minutes on each side on a very hot griddle or barbecue.",
+        "Mix the very thinly sliced onions with the mustard, lime juice, oil and a pinch of salt.",
+        "Serve the well-grilled lamb with the mustard onions and the baguette."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Senegalese grilled fish with onion sauce",
+      "steps": [
+        "Score the sea bream, rub with the pounded garlic, chopped chili, salt, pepper and the juice of one lime, then marinate for 30 minutes.",
+        "Roast the potato wedges in the oven at 210 °C with a spoonful of oil for 35 minutes.",
+        "Brush the fish with oil and grill for 8 minutes on each side on a hot barbecue or griddle.",
+        "Sauté the sliced onion in the remaining oil, add the diced tomato, mustard, juice of the second lime and 5 cl water, then cook for 8 minutes.",
+        "Serve the fish topped with the onion sauce, with the potatoes."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Senegalese grilled chicken with lime and mustard",
+      "steps": [
+        "Mix the pounded garlic, grated ginger, mustard, juice of two limes, pepper, salt and 2 tablespoons of oil, then marinate the chicken in it for 2 hours in the fridge.",
+        "Roast the chicken at 220 °C for 40 minutes, turning halfway, until the skin is nicely charred.",
+        "Sauté the sliced onions in the remaining oil for 10 minutes, then add the chopped chili, juice of the last lime and a little of the chicken cooking juices.",
+        "Cook the rice and serve the grilled chicken with the onion sauce."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Chicken thiéré, steamed millet with vegetable sauce",
+      "steps": [
+        "Moisten the millet with a little salted water, fluff it up, then steam it for 30 minutes over a pan of simmering water, fluffing it halfway through.",
+        "Brown the chicken in the oil with the sliced onion and garlic, then add the tomato paste, pepper, salt and 1 litre of water.",
+        "Add the carrots, turnips, cabbage and squash in large pieces with the whole chili, then simmer for 35 minutes.",
+        "Serve the steaming millet drizzled with sauce, with the chicken and vegetables."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, millet porridge with sweet curdled milk",
+      "steps": [
+        "Bring 75 cl water to the boil with the salt, sprinkle in the millet and cook for 20 minutes over low heat, stirring often.",
+        "Leave the porridge to cool slightly; it should be thick.",
+        "Whisk the yogurts with the sugar, vanilla sugar, nutmeg and 10 cl cold water to make a smooth curdled milk.",
+        "Serve the millet porridge warm or cold, topped with the sweet curdled milk."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, coconut and vanilla rice pudding",
+      "steps": [
+        "Rinse the rice, then cook it for 10 minutes in 50 cl boiling water with the salt.",
+        "Add the milk, coconut milk, sugar and split vanilla pod, then cook for 30 minutes over low heat, stirring often.",
+        "Remove the vanilla and leave to cool slightly; the sombi thickens as it cools.",
+        "Serve warm or cold, sprinkled with desiccated coconut."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, millet dessert with peanut and baobab",
+      "steps": [
+        "Pour the millet into 60 cl boiling water with the salt and cook for 15 minutes over low heat, then fluff with a fork and leave to cool.",
+        "Dissolve the baobab powder in 50 cl cold water, then strain to remove the fibres.",
+        "Mix the peanut butter with the sugar, vanilla sugar, nutmeg and orange blossom water, then gradually stir in the baobab juice until smooth and creamy.",
+        "Pour this mixture over the millet, add the raisins, mix well and chill for 2 hours."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Senegalese nutmeg doughnuts",
+      "steps": [
+        "Mix the flour, sugar, vanilla sugar, yeast, nutmeg and salt, then add about 25 cl warm water to make a thick, sticky batter.",
+        "Cover and leave to rise for 1 hour 30 minutes in a warm place, until doubled in size.",
+        "Heat the oil, drop in small balls of batter using two spoons and fry for 4 minutes, turning them.",
+        "Drain the doughnuts on kitchen paper and serve warm."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,11 @@
     "tomate-sechee": "Sun-dried tomatoes",
     "vinaigre-balsamique": "Balsamic vinegar",
     "vinaigre-cidre": "Apple cider vinegar",
-    "yaourt-grec": "Greek yogurt"
+    "yaourt-grec": "Greek yogurt",
+    "gombo": "Okra",
+    "niebe": "Black-eyed peas",
+    "mil": "Rolled millet (arraw or thiéré)",
+    "poudre-baobab": "Baobab fruit powder",
+    "huile-palme": "Red palm oil"
   }
 }

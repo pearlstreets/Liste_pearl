@@ -3979,5 +3979,60 @@
   "allergens": [
    "lait"
   ]
+ },
+ "gombo": {
+  "emoji": "🫛",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "niebe": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "mil": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "poudre-baobab": {
+  "emoji": "🌳",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "huile-palme": {
+  "emoji": "🫗",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true
  }
 }

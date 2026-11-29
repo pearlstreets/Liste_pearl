@@ -4325,6 +4325,197 @@
         "Fügen Sie die in Würfel geschnittene Tomate und das Salz hinzu, decken Sie ab und lassen Sie 20 min köcheln.",
         "Höhlen Sie 4 Vertiefungen in den Pisto aus, schlagen Sie jeweils ein Ei hinein, decken Sie ab und garen Sie 6 min, bis das Eiweiß gestockt ist."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Fisch-Yassa mit Dorade, Zwiebeln und Limette",
+      "steps": [
+        "Limettensaft, Senf, zerdrückten Knoblauch, Salz und Pfeffer verrühren und die ausgenommenen, eingeschnittenen Doraden mit den Zwiebelscheiben darin 1 Stunde im Kühlschrank marinieren.",
+        "Die Doraden abtropfen lassen und 20 Minuten bei 220 °C im Ofen garen.",
+        "Die abgetropften Zwiebeln im Öl 20 Minuten bei mittlerer Hitze weich und goldgelb dünsten.",
+        "Marinade, die ganze Chilischote, die Lorbeerblätter und 200 ml Wasser zugeben und 10 Minuten köcheln lassen.",
+        "Den Reis kochen und die Doraden mit der Zwiebelsauce servieren."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Hähnchen-Mafé mit Gemüse und Erdnussbutter",
+      "steps": [
+        "Die gesalzenen Hähnchenteile im Öl anbraten und herausnehmen.",
+        "Zwiebel und zerdrückten Knoblauch andünsten, Tomatenmark und gehackte Tomaten zugeben und das Hähnchen mit 800 ml Wasser zurück in den Topf geben.",
+        "Die Erdnussbutter mit einer Kelle heißer Sauce glatt rühren und unterrühren.",
+        "Karotten, Süßkartoffel und Kohl in groben Stücken mit der ganzen Chilischote zugeben und 45 Minuten bei schwacher Hitze köcheln lassen, dabei oft umrühren.",
+        "Den Reis kochen und mit reichlich Mafé-Sauce servieren."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou Yapp, Reis mit Lamm und Zwiebeln",
+      "steps": [
+        "Das Lamm in Stücke schneiden, mit zerdrücktem Knoblauch, Pfeffer, Salz und Senf einreiben und 30 Minuten ruhen lassen.",
+        "Das Fleisch im Öl anbraten, die Zwiebelscheiben und Lorbeerblätter zugeben und 10 Minuten dünsten.",
+        "Knapp mit Wasser bedecken und 45 Minuten köcheln lassen, bis das Fleisch zart ist.",
+        "Das Fleisch herausnehmen, 800 ml Brühe im Topf lassen, den gewaschenen Reis und den Chili zugeben und zugedeckt 20 Minuten bei schwacher Hitze garen.",
+        "Den Reis mit Fleisch und Zwiebeln servieren und mit Limettensaft beträufeln."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Hähnchen-Thiou mit Tomaten und Gemüse",
+      "steps": [
+        "Das Hähnchen mit zerdrücktem Knoblauch, Salz und Pfeffer würzen, im Öl anbraten und beiseitestellen.",
+        "Zwiebel und Paprika in Streifen weich dünsten, Tomatenmark und gewürfelte Tomaten zugeben und 5 Minuten garen.",
+        "Das Hähnchen zurückgeben, Lorbeer, Chili und 600 ml Wasser zufügen und 20 Minuten köcheln lassen.",
+        "Karotten, Kartoffeln und Kohl in Stücken zugeben und weitere 25 Minuten garen, bis das Gemüse weich ist.",
+        "Den Reis kochen und mit dem Thiou servieren."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou Kandia, Okra-Sauce mit Rind und Fisch",
+      "steps": [
+        "Das Rindfleisch würfeln und mit der Zwiebel und dem Knoblauch in 1 Liter Salzwasser 40 Minuten leise köcheln lassen.",
+        "Die Okraschoten putzen, die Hälfte in Scheiben schneiden und den Rest fein hacken.",
+        "Okra, die ganze Chilischote und den Fisch in Stücken zugeben und 15 Minuten unter Rühren garen, bis die Sauce sämig wird.",
+        "Das Palmöl zugießen und weitere 10 Minuten bei schwacher Hitze köcheln lassen.",
+        "Den Reis kochen und mit der heißen Sauce servieren."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Rindfleisch-Domoda mit Tomate und Süßkartoffel",
+      "steps": [
+        "Das gewürfelte Rindfleisch im Öl anbraten, Zwiebel und zerdrückten Knoblauch zugeben und 5 Minuten dünsten.",
+        "Das Tomatenmark zugeben, 3 Minuten mitrösten, mit 1 Liter Wasser ablöschen, salzen und pfeffern.",
+        "Zugedeckt 1 Stunde köcheln lassen, bis das Fleisch zart ist.",
+        "Süßkartoffel und Kartoffeln in Würfeln mit der ganzen Chilischote zugeben und 25 Minuten garen, bis die Sauce eindickt.",
+        "Mit Zitronensaft beträufeln und mit gekochtem Reis servieren."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Fisch-Caldou mit Limette und Zwiebeln",
+      "steps": [
+        "Den Knoblauch mit Petersilie, Salz und Pfeffer zerstoßen und die Fischscheiben damit einreiben.",
+        "Die Zwiebelscheiben im Öl 5 Minuten glasig dünsten, die gewürfelten Tomaten und 750 ml Wasser zugeben und aufkochen.",
+        "Den Fisch und die ganze Chilischote hineinlegen und 12 Minuten leise ziehen lassen.",
+        "Vom Herd nehmen, den Limettensaft zugeben und abschmecken.",
+        "Den Fisch mit seinem Limettensud auf gekochtem Reis servieren."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Fisch-Pastels mit scharfer Tomatensauce",
+      "steps": [
+        "Mehl, Salz, 4 Esslöffel Öl und etwa 200 ml lauwarmes Wasser zu einem geschmeidigen Teig verkneten und 30 Minuten ruhen lassen.",
+        "Den Fisch 8 Minuten in Salzwasser pochieren, zerpflücken und mit der Hälfte der Zwiebel, gehacktem Knoblauch und Petersilie, Pfeffer und Zitronensaft mischen.",
+        "Den Teig dünn ausrollen, Kreise von 8 cm ausstechen, je einen Löffel Füllung daraufgeben, zuklappen und die Ränder mit einer Gabel andrücken.",
+        "Die Pastels 4 Minuten in heißem Öl goldbraun frittieren und abtropfen lassen.",
+        "Die restliche Zwiebel mit Tomatenmark, Chili und 150 ml Wasser 10 Minuten köcheln lassen und diese Sauce zu den Pastels reichen."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Augenbohnen-Accras mit scharfer Tomatensauce",
+      "steps": [
+        "Die Augenbohnen 12 Stunden in kaltem Wasser einweichen.",
+        "Die Bohnen zwischen den Händen reiben, damit sich die Häute lösen und an die Oberfläche steigen, dann abspülen.",
+        "Die Bohnen mit zwei Dritteln der Zwiebel, dem Knoblauch, einer Chilischote und dem Salz unter Zugabe von etwas Wasser pürieren und den Teig 5 Minuten luftig aufschlagen.",
+        "Teig löffelweise 4 Minuten in heißem Öl frittieren, dabei wenden, und auf Küchenpapier abtropfen lassen.",
+        "Die Tomaten mit der restlichen Zwiebel, der zweiten Chilischote und einer Prise Salz pürieren und diese Sauce zu den heißen Accras reichen."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, Augenbohnen-Tomaten-Eintopf im Sandwich",
+      "steps": [
+        "Die Augenbohnen 8 Stunden einweichen und dann 40 Minuten in ungesalzenem Wasser weich kochen.",
+        "Die Zwiebelscheiben und den Knoblauch im Öl andünsten, Tomatenmark und gewürfelte Tomaten zugeben und 5 Minuten garen.",
+        "Die abgetropften Bohnen, die gewürfelte Süßkartoffel, Lorbeer, Chili, Salz, Pfeffer und 400 ml Wasser zugeben und 25 Minuten köcheln lassen.",
+        "Einen Teil der Bohnen grob zerdrücken, damit die Sauce sämig wird.",
+        "Die Baguettes in Stücke schneiden, aufschneiden und mit heißem Ndambé füllen."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Augenbohnensalat mit Rohkost und Limette",
+      "steps": [
+        "Die Augenbohnen 8 Stunden einweichen, dann 35 Minuten in Wasser kochen und abkühlen lassen.",
+        "Tomaten, Gurke und Paprika würfeln, die rote Zwiebel in feine Ringe schneiden und die Petersilie hacken.",
+        "Limettensaft mit Öl, gehacktem Chili, Salz und Pfeffer verquirlen.",
+        "Abgetropfte Bohnen, Gemüse und Dressing mischen und vor dem Servieren 15 Minuten kalt stellen."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Fatayas mit Hackfleisch",
+      "steps": [
+        "Mehl, Hefe, Salz, 3 Esslöffel Öl und etwa 220 ml lauwarmes Wasser mischen, 5 Minuten kneten und 1 Stunde gehen lassen.",
+        "Gehackte Zwiebel und Knoblauch in etwas Öl andünsten, Rindfleisch, Tomatenmark, Chili, Salz und Pfeffer zugeben, 10 Minuten braten und die gehackte Petersilie unterrühren.",
+        "Den Teig dünn ausrollen, Kreise von 10 cm ausstechen, mit der Füllung belegen, zu Halbmonden falten und die Ränder gut verschließen.",
+        "Die Fatayas 5 Minuten in heißem Öl frittieren, dabei wenden, und auf Küchenpapier abtropfen lassen."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Gegrilltes Lamm-Dibi mit Senfzwiebeln",
+      "steps": [
+        "Die Koteletts mit Salz, Pfeffer und Chili einreiben und 30 Minuten ruhen lassen.",
+        "Die Koteletts auf einer sehr heißen Grillplatte oder auf dem Grill 4 bis 5 Minuten pro Seite grillen.",
+        "Die sehr fein geschnittenen Zwiebeln mit Senf, Limettensaft, Öl und einer Prise Salz mischen.",
+        "Das gut gegrillte Lamm mit den Senfzwiebeln und dem Baguette servieren."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Senegalesischer gegrillter Fisch mit Zwiebelsauce",
+      "steps": [
+        "Die Doraden einschneiden, mit zerstoßenem Knoblauch, gehacktem Chili, Salz, Pfeffer und dem Saft einer Limette einreiben und 30 Minuten marinieren.",
+        "Die Kartoffelspalten mit einem Löffel Öl 35 Minuten bei 210 °C im Ofen backen.",
+        "Die Doraden mit Öl bestreichen und auf einem heißen Grill oder einer Grillplatte 8 Minuten pro Seite grillen.",
+        "Die Zwiebelscheiben im restlichen Öl andünsten, gewürfelte Tomate, Senf, den Saft der zweiten Limette und 50 ml Wasser zugeben und 8 Minuten garen.",
+        "Den Fisch mit der Zwiebelsauce und den Kartoffeln servieren."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Senegalesisches Grillhähnchen mit Limette und Senf",
+      "steps": [
+        "Zerstoßenen Knoblauch, geriebenen Ingwer, Senf, den Saft von zwei Limetten, Pfeffer, Salz und 2 Esslöffel Öl mischen und das Hähnchen darin 2 Stunden im Kühlschrank marinieren.",
+        "Das Hähnchen 40 Minuten bei 220 °C im Ofen garen, nach der Hälfte der Zeit wenden, bis die Haut schön gebräunt ist.",
+        "Die Zwiebelscheiben im restlichen Öl 10 Minuten dünsten, dann den gehackten Chili, den Saft der letzten Limette und etwas Bratensaft vom Hähnchen zugeben.",
+        "Den Reis kochen und das Hähnchen mit der Zwiebelsauce servieren."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Thiéré mit Hähnchen, gedämpfter Hirse und Gemüsesauce",
+      "steps": [
+        "Die Hirse mit etwas Salzwasser befeuchten, auflockern und 30 Minuten über einem Topf mit siedendem Wasser dämpfen, nach der Hälfte der Zeit erneut auflockern.",
+        "Das Hähnchen im Öl mit der Zwiebel und dem Knoblauch anbraten, Tomatenmark, Pfeffer, Salz und 1 Liter Wasser zugeben.",
+        "Karotten, weiße Rüben, Kohl und Kürbis in groben Stücken mit der ganzen Chilischote zugeben und 35 Minuten köcheln lassen.",
+        "Die dampfende Hirse mit Sauce übergießen und mit Hähnchen und Gemüse servieren."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, Hirsebrei mit Dickmilch",
+      "steps": [
+        "750 ml Wasser mit dem Salz aufkochen, die Hirse einrieseln lassen und 20 Minuten bei schwacher Hitze unter häufigem Rühren garen.",
+        "Den Brei lauwarm abkühlen lassen; er soll dick sein.",
+        "Die Joghurts mit Zucker, Vanillezucker, Muskat und 100 ml kaltem Wasser zu einer cremigen Dickmilch verrühren.",
+        "Den Hirsebrei lauwarm oder kalt mit der gesüßten Dickmilch servieren."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, Milchreis mit Kokosmilch und Vanille",
+      "steps": [
+        "Den Reis waschen und 10 Minuten in 500 ml kochendem Wasser mit dem Salz garen.",
+        "Milch, Kokosmilch, Zucker und die aufgeschlitzte Vanilleschote zugeben und 30 Minuten bei schwacher Hitze unter häufigem Rühren garen.",
+        "Die Vanille entfernen und abkühlen lassen; der Sombi dickt beim Abkühlen ein.",
+        "Lauwarm oder kalt mit Kokosraspeln bestreut servieren."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, Hirsedessert mit Erdnuss und Baobab",
+      "steps": [
+        "Die Hirse in 600 ml kochendes Salzwasser geben und 15 Minuten bei schwacher Hitze garen, mit einer Gabel auflockern und abkühlen lassen.",
+        "Das Baobabpulver in 500 ml kaltem Wasser auflösen und durch ein Sieb gießen, um die Fasern zu entfernen.",
+        "Die Erdnussbutter mit Zucker, Vanillezucker, Muskat und Orangenblütenwasser verrühren und nach und nach den Baobabsaft unterrühren, bis eine glatte Creme entsteht.",
+        "Die Mischung über die Hirse gießen, die Rosinen zugeben, gut vermengen und 2 Stunden kalt stellen."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Senegalesische Krapfen mit Muskat",
+      "steps": [
+        "Mehl, Zucker, Vanillezucker, Hefe, Muskat und Salz mischen und etwa 250 ml lauwarmes Wasser zugeben, bis ein dicker, klebriger Teig entsteht.",
+        "Abdecken und an einem warmen Ort 1 Stunde 30 Minuten gehen lassen, bis sich das Volumen verdoppelt hat.",
+        "Das Öl erhitzen, mit zwei Löffeln kleine Teigkugeln hineingeben und 4 Minuten frittieren, dabei wenden.",
+        "Die Krapfen auf Küchenpapier abtropfen lassen und lauwarm servieren."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,11 @@
     "tomate-sechee": "Getrocknete Tomaten",
     "vinaigre-balsamique": "Balsamicoessig",
     "vinaigre-cidre": "Apfelessig",
-    "yaourt-grec": "Griechischer Joghurt"
+    "yaourt-grec": "Griechischer Joghurt",
+    "gombo": "Okraschoten",
+    "niebe": "Augenbohnen",
+    "mil": "Hirsegranulat (Arraw oder Thiéré)",
+    "poudre-baobab": "Baobab-Fruchtpulver",
+    "huile-palme": "Rotes Palmöl"
   }
 }

@@ -4325,6 +4325,197 @@
         "Casser un oeuf sur chaque galette, couvrir et cuire 4 minutes jusqu'à ce que le blanc soit bien pris.",
         "Parsemer de ciboulette ciselée et servir aussitôt."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Yassa de poisson à la dorade, oignons et citron vert",
+      "steps": [
+        "Mélanger le jus des citrons verts, la moutarde, l'ail écrasé, le sel et le poivre, puis y faire mariner les dorades vidées et entaillées avec les oignons émincés pendant 1 heure au frais.",
+        "Égoutter les dorades et les cuire 20 minutes au four à 220 °C.",
+        "Faire revenir les oignons égouttés dans l'huile pendant 20 minutes à feu moyen, jusqu'à ce qu'ils soient fondants et blonds.",
+        "Ajouter la marinade, le piment entier, le laurier et 20 cl d'eau, puis laisser mijoter 10 minutes.",
+        "Cuire le riz et servir les dorades nappées de sauce aux oignons."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Mafé de poulet aux légumes et à la pâte d'arachide",
+      "steps": [
+        "Faire dorer les morceaux de poulet salés dans l'huile, puis les retirer.",
+        "Faire revenir l'oignon émincé et l'ail écrasé, ajouter le concentré et les tomates, puis remettre le poulet avec 80 cl d'eau.",
+        "Délayer le beurre de cacahuète dans une louche de sauce chaude et l'incorporer en remuant.",
+        "Ajouter les carottes, la patate douce et le chou en gros morceaux avec le piment entier, puis laisser mijoter 45 minutes à feu doux en remuant souvent.",
+        "Cuire le riz et servir avec le mafé bien nappé de sauce."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou yapp, riz à l'agneau et aux oignons",
+      "steps": [
+        "Couper l'agneau en morceaux, le frotter avec l'ail écrasé, le poivre, le sel et la moutarde, puis laisser reposer 30 minutes.",
+        "Faire dorer la viande dans l'huile, ajouter les oignons émincés et le laurier, puis faire revenir 10 minutes.",
+        "Couvrir d'eau à hauteur et laisser mijoter 45 minutes, jusqu'à ce que la viande soit tendre.",
+        "Retirer la viande, garder 80 cl de bouillon dans la cocotte, ajouter le riz rincé et le piment, puis cuire 20 minutes à couvert sur feu doux.",
+        "Servir le riz avec la viande et les oignons, arrosés du jus des citrons verts."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Thiou de poulet à la tomate et aux légumes",
+      "steps": [
+        "Assaisonner le poulet avec l'ail écrasé, le sel et le poivre, puis le faire dorer dans l'huile et le réserver.",
+        "Faire fondre l'oignon et le poivron émincés, ajouter le concentré et les tomates coupées, puis cuire 5 minutes.",
+        "Remettre le poulet, ajouter le laurier, le piment et 60 cl d'eau, puis laisser mijoter 20 minutes.",
+        "Ajouter les carottes, les pommes de terre et le chou en morceaux, puis poursuivre la cuisson 25 minutes, jusqu'à ce que les légumes soient tendres.",
+        "Cuire le riz et le servir avec le thiou."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou kandia, sauce gombo au bœuf et au poisson",
+      "steps": [
+        "Couper le bœuf en cubes et le cuire 40 minutes à petits frémissements dans 1 litre d'eau salée avec l'oignon émincé et l'ail.",
+        "Équeuter les gombos, en couper la moitié en rondelles et hacher finement le reste.",
+        "Ajouter les gombos, le piment entier et le poisson en morceaux, puis cuire 15 minutes en remuant pour que la sauce devienne liante.",
+        "Verser l'huile de palme et laisser mijoter encore 10 minutes à feu doux.",
+        "Cuire le riz et servir avec la sauce bien chaude."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Domoda de bœuf à la tomate et à la patate douce",
+      "steps": [
+        "Faire dorer le bœuf en cubes dans l'huile, ajouter l'oignon émincé et l'ail écrasé, puis faire revenir 5 minutes.",
+        "Ajouter le concentré de tomate, le faire revenir 3 minutes, puis mouiller avec 1 litre d'eau, saler et poivrer.",
+        "Laisser mijoter 1 heure à couvert, jusqu'à ce que la viande soit tendre.",
+        "Ajouter la patate douce et les pommes de terre en cubes avec le piment entier, puis cuire 25 minutes, jusqu'à ce que la sauce épaississe.",
+        "Arroser du jus du citron et servir avec le riz cuit à l'eau."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Caldou de poisson au citron vert et aux oignons",
+      "steps": [
+        "Piler l'ail avec le persil, le sel et le poivre, puis en frotter les tranches de poisson.",
+        "Faire suer les oignons émincés dans l'huile 5 minutes sans coloration, ajouter les tomates coupées et 75 cl d'eau, puis porter à ébullition.",
+        "Déposer le poisson et le piment entier, puis cuire 12 minutes à petits frémissements.",
+        "Ajouter le jus des citrons verts hors du feu et rectifier l'assaisonnement.",
+        "Servir le poisson et son bouillon citronné sur le riz cuit à l'eau."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Pastels au poisson, sauce tomate pimentée",
+      "steps": [
+        "Mélanger la farine, le sel, 4 cuillères à soupe d'huile et environ 20 cl d'eau tiède jusqu'à obtenir une pâte souple, puis la laisser reposer 30 minutes.",
+        "Pocher le poisson 8 minutes dans l'eau salée, l'émietter et le mélanger avec la moitié de l'oignon, l'ail et le persil hachés, le poivre et le jus du citron.",
+        "Étaler la pâte finement, découper des disques de 8 cm, garnir chacun d'une cuillerée de farce, replier et souder les bords à la fourchette.",
+        "Faire frire les pastels 4 minutes dans l'huile chaude, jusqu'à ce qu'ils soient dorés, puis les égoutter.",
+        "Faire revenir le reste d'oignon avec le concentré, le piment et 15 cl d'eau pendant 10 minutes, puis servir cette sauce avec les pastels."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Accras de niébé et sauce tomate pimentée",
+      "steps": [
+        "Faire tremper les niébés 12 heures dans l'eau froide.",
+        "Frotter les niébés entre les mains pour retirer les peaux, qui remontent à la surface, puis les rincer.",
+        "Mixer les niébés avec les deux tiers de l'oignon, l'ail, un piment et le sel en ajoutant un peu d'eau, puis fouetter la pâte 5 minutes pour l'aérer.",
+        "Faire frire des cuillerées de pâte 4 minutes dans l'huile chaude en les retournant, puis les égoutter sur du papier absorbant.",
+        "Mixer les tomates avec le reste de l'oignon, le second piment et une pincée de sel, puis servir cette sauce avec les accras chauds."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, ragoût de niébé à la tomate en sandwich",
+      "steps": [
+        "Faire tremper les niébés 8 heures, puis les cuire 40 minutes dans de l'eau non salée, jusqu'à ce qu'ils soient tendres.",
+        "Faire revenir les oignons émincés et l'ail dans l'huile, ajouter le concentré et les tomates coupées, puis cuire 5 minutes.",
+        "Ajouter les niébés égouttés, la patate douce en dés, le laurier, le piment, le sel, le poivre et 40 cl d'eau, puis laisser mijoter 25 minutes.",
+        "Écraser grossièrement une partie des niébés pour épaissir la sauce.",
+        "Garnir les baguettes coupées en tronçons et fendues de ndambé bien chaud."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Salade de niébé aux crudités et au citron vert",
+      "steps": [
+        "Faire tremper les niébés 8 heures, puis les cuire 35 minutes à l'eau et les laisser refroidir.",
+        "Couper les tomates, le concombre et le poivron en dés, émincer finement l'oignon rouge et hacher le persil.",
+        "Fouetter le jus des citrons verts avec l'huile, le piment haché, le sel et le poivre.",
+        "Mélanger les niébés égouttés, les légumes et la sauce, puis laisser reposer 15 minutes au frais avant de servir."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Fatayas à la viande hachée",
+      "steps": [
+        "Mélanger la farine, la levure, le sel, 3 cuillères à soupe d'huile et environ 22 cl d'eau tiède, pétrir 5 minutes, puis laisser lever 1 heure.",
+        "Faire revenir l'oignon haché et l'ail dans un peu d'huile, ajouter le bœuf, le concentré, le piment, le sel et le poivre, cuire 10 minutes, puis ajouter le persil ciselé.",
+        "Étaler la pâte finement, découper des disques de 10 cm, les garnir de farce, les replier en demi-lunes et bien souder les bords.",
+        "Faire frire les fatayas 5 minutes dans l'huile chaude en les retournant, puis les égoutter sur du papier absorbant."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Dibi d'agneau grillé, oignons à la moutarde",
+      "steps": [
+        "Frotter les côtelettes avec le sel, le poivre et le piment, puis les laisser reposer 30 minutes.",
+        "Faire griller les côtelettes 4 à 5 minutes de chaque côté sur une plancha très chaude ou au barbecue.",
+        "Mélanger les oignons émincés très finement avec la moutarde, le jus du citron vert, l'huile et une pincée de sel.",
+        "Servir l'agneau bien grillé avec les oignons à la moutarde et la baguette."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Poisson braisé à la sénégalaise, sauce oignon",
+      "steps": [
+        "Entailler les dorades, les frotter avec l'ail pilé, le piment haché, le sel, le poivre et le jus d'un citron vert, puis laisser mariner 30 minutes.",
+        "Cuire les pommes de terre en quartiers au four à 210 °C avec une cuillère d'huile pendant 35 minutes.",
+        "Badigeonner les dorades d'huile et les braiser 8 minutes de chaque côté sur un barbecue ou une plancha bien chaude.",
+        "Faire revenir l'oignon émincé dans le reste d'huile, ajouter la tomate en dés, la moutarde, le jus du second citron vert et 5 cl d'eau, puis cuire 8 minutes.",
+        "Servir le poisson nappé de sauce oignon avec les pommes de terre."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Poulet braisé à la sénégalaise, citron vert et moutarde",
+      "steps": [
+        "Mélanger l'ail pilé, le gingembre râpé, la moutarde, le jus de deux citrons verts, le poivre, le sel et 2 cuillères à soupe d'huile, puis y faire mariner le poulet 2 heures au frais.",
+        "Cuire le poulet au four à 220 °C pendant 40 minutes, en le retournant à mi-cuisson, jusqu'à ce que la peau soit bien grillée.",
+        "Faire revenir les oignons émincés dans le reste d'huile 10 minutes, puis ajouter le piment haché, le jus du dernier citron vert et un peu de jus de cuisson du poulet.",
+        "Cuire le riz et servir le poulet braisé avec la sauce aux oignons."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Thiéré au poulet, mil vapeur et sauce aux légumes",
+      "steps": [
+        "Humecter le mil avec un peu d'eau salée, l'égrener, puis le cuire 30 minutes à la vapeur au-dessus d'une casserole d'eau frémissante, en l'égrenant à mi-cuisson.",
+        "Faire dorer le poulet dans l'huile avec l'oignon émincé et l'ail, ajouter le concentré, le poivre, le sel et 1 litre d'eau.",
+        "Ajouter les carottes, les navets, le chou et la courge en gros morceaux avec le piment entier, puis laisser mijoter 35 minutes.",
+        "Servir le mil fumant arrosé de sauce, avec le poulet et les légumes."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, bouillie de mil au lait caillé",
+      "steps": [
+        "Porter 75 cl d'eau à ébullition avec le sel, verser le mil en pluie et cuire 20 minutes à feu doux en remuant souvent.",
+        "Laisser tiédir la bouillie, qui doit être épaisse.",
+        "Fouetter les yaourts avec le sucre, le sucre vanillé, la muscade et 10 cl d'eau froide pour obtenir un lait caillé onctueux.",
+        "Servir la bouillie de mil tiède ou froide, nappée de lait caillé sucré."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, riz au lait de coco et à la vanille",
+      "steps": [
+        "Rincer le riz, puis le cuire 10 minutes dans 50 cl d'eau bouillante avec le sel.",
+        "Ajouter le lait, le lait de coco, le sucre et la gousse de vanille fendue, puis cuire 30 minutes à feu doux en remuant souvent.",
+        "Retirer la vanille et laisser tiédir, le sombi épaissit en refroidissant.",
+        "Servir tiède ou froid, parsemé de noix de coco râpée."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, dessert de mil à l'arachide et au baobab",
+      "steps": [
+        "Verser le mil dans 60 cl d'eau bouillante avec le sel et cuire 15 minutes à feu doux, puis égrener à la fourchette et laisser refroidir.",
+        "Délayer la poudre de baobab dans 50 cl d'eau froide, puis filtrer pour retirer les fibres.",
+        "Mélanger le beurre de cacahuète avec le sucre, le sucre vanillé, la muscade et l'eau de fleur d'oranger, puis incorporer peu à peu le jus de baobab jusqu'à obtenir une crème lisse.",
+        "Verser ce mélange sur le mil, ajouter les raisins secs, bien mélanger et réserver 2 heures au frais."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Beignets sénégalais à la muscade",
+      "steps": [
+        "Mélanger la farine, le sucre, le sucre vanillé, la levure, la muscade et le sel, puis ajouter environ 25 cl d'eau tiède pour obtenir une pâte épaisse et collante.",
+        "Couvrir et laisser lever 1 heure 30 dans un endroit tiède, jusqu'à ce que la pâte double de volume.",
+        "Faire chauffer l'huile, y déposer de petites boules de pâte à l'aide de deux cuillères et les frire 4 minutes en les retournant.",
+        "Égoutter les beignets sur du papier absorbant et les servir tièdes."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,11 @@
     "tomate-sechee": "Tomates séchées",
     "vinaigre-balsamique": "Vinaigre balsamique",
     "vinaigre-cidre": "Vinaigre de cidre",
-    "yaourt-grec": "Yaourt grec"
+    "yaourt-grec": "Yaourt grec",
+    "gombo": "Gombos",
+    "niebe": "Niébé (haricots cornille)",
+    "mil": "Mil roulé (arraw ou thiéré)",
+    "poudre-baobab": "Poudre de baobab (pain de singe)",
+    "huile-palme": "Huile de palme rouge"
   }
 }

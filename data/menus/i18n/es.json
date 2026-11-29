@@ -4325,6 +4325,197 @@
         "Cascar un huevo sobre cada tortita, tapar y cocer 4 minutos hasta que la clara esté bien cuajada.",
         "Espolvorear con cebollino picado y servir inmediatamente."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Yassa de pescado con dorada, cebolla y lima",
+      "steps": [
+        "Mezclar el zumo de las limas, la mostaza, el ajo machacado, la sal y la pimienta, y marinar en ello las doradas limpias y con cortes junto con la cebolla en juliana durante 1 hora en la nevera.",
+        "Escurrir las doradas y hornearlas 20 minutos a 220 °C.",
+        "Sofreír la cebolla escurrida en el aceite durante 20 minutos a fuego medio, hasta que esté tierna y dorada.",
+        "Añadir la marinada, la guindilla entera, el laurel y 20 cl de agua, y cocer a fuego lento 10 minutos.",
+        "Cocer el arroz y servir las doradas cubiertas con la salsa de cebolla."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Mafé de pollo con verduras y crema de cacahuete",
+      "steps": [
+        "Dorar los trozos de pollo salados en el aceite y retirarlos.",
+        "Sofreír la cebolla picada y el ajo machacado, añadir el concentrado y el tomate triturado y volver a poner el pollo con 80 cl de agua.",
+        "Diluir la crema de cacahuete en un cucharón de salsa caliente e incorporarla removiendo.",
+        "Añadir las zanahorias, el boniato y la col en trozos grandes con la guindilla entera, y cocer 45 minutos a fuego lento removiendo a menudo.",
+        "Cocer el arroz y servir con el mafé bien cubierto de salsa."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou yapp, arroz con cordero y cebolla",
+      "steps": [
+        "Cortar el cordero en trozos, frotarlo con el ajo machacado, la pimienta, la sal y la mostaza, y dejar reposar 30 minutos.",
+        "Dorar la carne en el aceite, añadir la cebolla en juliana y el laurel, y rehogar 10 minutos.",
+        "Cubrir de agua y cocer a fuego lento 45 minutos, hasta que la carne esté tierna.",
+        "Retirar la carne, dejar 80 cl de caldo en la olla, añadir el arroz lavado y la guindilla, y cocer tapado 20 minutos a fuego suave.",
+        "Servir el arroz con la carne y la cebolla, rociados con el zumo de las limas."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Thiou de pollo con tomate y verduras",
+      "steps": [
+        "Sazonar el pollo con el ajo machacado, la sal y la pimienta, dorarlo en el aceite y reservarlo.",
+        "Pochar la cebolla y el pimiento en tiras, añadir el concentrado y los tomates troceados y cocinar 5 minutos.",
+        "Volver a poner el pollo, añadir el laurel, la guindilla y 60 cl de agua, y cocer a fuego lento 20 minutos.",
+        "Añadir las zanahorias, las patatas y la col en trozos y seguir cociendo 25 minutos, hasta que las verduras estén tiernas.",
+        "Cocer el arroz y servirlo con el thiou."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou kandia, salsa de quimbombó con ternera y pescado",
+      "steps": [
+        "Cortar la ternera en dados y cocerla 40 minutos a fuego suave en 1 litro de agua con sal, con la cebolla picada y el ajo.",
+        "Despuntar los quimbombós, cortar la mitad en rodajas y picar fino el resto.",
+        "Añadir el quimbombó, la guindilla entera y el pescado en trozos, y cocer 15 minutos removiendo hasta que la salsa espese.",
+        "Verter el aceite de palma y cocer otros 10 minutos a fuego lento.",
+        "Cocer el arroz y servir con la salsa bien caliente."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Domoda de ternera con tomate y boniato",
+      "steps": [
+        "Dorar la ternera en dados en el aceite, añadir la cebolla picada y el ajo machacado, y rehogar 5 minutos.",
+        "Añadir el concentrado de tomate, sofreírlo 3 minutos, verter 1 litro de agua y salpimentar.",
+        "Cocer tapado a fuego lento 1 hora, hasta que la carne esté tierna.",
+        "Añadir el boniato y las patatas en dados con la guindilla entera, y cocer 25 minutos, hasta que la salsa espese.",
+        "Rociar con el zumo del limón y servir con arroz blanco."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Caldou de pescado con lima y cebolla",
+      "steps": [
+        "Majar el ajo con el perejil, la sal y la pimienta, y frotar con ello las rodajas de pescado.",
+        "Pochar la cebolla en juliana en el aceite 5 minutos sin que tome color, añadir los tomates troceados y 75 cl de agua, y llevar a ebullición.",
+        "Incorporar el pescado y la guindilla entera, y cocer 12 minutos a fuego muy suave.",
+        "Fuera del fuego, añadir el zumo de las limas y rectificar de sal.",
+        "Servir el pescado y su caldo con lima sobre arroz blanco."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Pastels de pescado con salsa de tomate picante",
+      "steps": [
+        "Mezclar la harina, la sal, 4 cucharadas de aceite y unos 20 cl de agua tibia hasta obtener una masa elástica, y dejarla reposar 30 minutos.",
+        "Escalfar el pescado 8 minutos en agua con sal, desmigarlo y mezclarlo con la mitad de la cebolla, el ajo y el perejil picados, la pimienta y el zumo del limón.",
+        "Estirar la masa fina, cortar discos de 8 cm, rellenar cada uno con una cucharada de relleno, doblar y sellar los bordes con un tenedor.",
+        "Freír los pastels 4 minutos en aceite caliente hasta que estén dorados y escurrirlos.",
+        "Sofreír el resto de la cebolla con el concentrado, la guindilla y 15 cl de agua durante 10 minutos, y servir esta salsa con los pastels."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Buñuelos de frijol de ojo negro con salsa de tomate picante",
+      "steps": [
+        "Poner los frijoles en remojo 12 horas en agua fría.",
+        "Frotar los frijoles entre las manos para quitarles la piel, que sube a la superficie, y enjuagarlos.",
+        "Triturar los frijoles con dos tercios de la cebolla, el ajo, una guindilla y la sal, añadiendo un poco de agua, y batir la masa 5 minutos para airearla.",
+        "Freír cucharadas de masa 4 minutos en aceite caliente dándoles la vuelta, y escurrirlas sobre papel absorbente.",
+        "Triturar los tomates con el resto de la cebolla, la segunda guindilla y una pizca de sal, y servir esta salsa con los buñuelos calientes."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, guiso de frijoles con tomate en bocadillo",
+      "steps": [
+        "Poner los frijoles en remojo 8 horas y cocerlos 40 minutos en agua sin sal, hasta que estén tiernos.",
+        "Sofreír la cebolla en juliana y el ajo en el aceite, añadir el concentrado y los tomates troceados, y cocinar 5 minutos.",
+        "Añadir los frijoles escurridos, el boniato en dados, el laurel, la guindilla, la sal, la pimienta y 40 cl de agua, y cocer a fuego lento 25 minutos.",
+        "Aplastar groseramente parte de los frijoles para espesar la salsa.",
+        "Rellenar las baguettes, cortadas en trozos y abiertas, con el ndambé bien caliente."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Ensalada de frijoles de ojo negro con verduras y lima",
+      "steps": [
+        "Poner los frijoles en remojo 8 horas, cocerlos 35 minutos en agua y dejarlos enfriar.",
+        "Cortar los tomates, el pepino y el pimiento en dados, picar fina la cebolla morada y picar el perejil.",
+        "Batir el zumo de las limas con el aceite, la guindilla picada, la sal y la pimienta.",
+        "Mezclar los frijoles escurridos, las verduras y el aliño, y dejar reposar 15 minutos en la nevera antes de servir."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Fatayas de carne picada",
+      "steps": [
+        "Mezclar la harina, la levadura, la sal, 3 cucharadas de aceite y unos 22 cl de agua tibia, amasar 5 minutos y dejar levar 1 hora.",
+        "Sofreír la cebolla picada y el ajo en un poco de aceite, añadir la carne, el concentrado, la guindilla, la sal y la pimienta, cocinar 10 minutos y añadir el perejil picado.",
+        "Estirar la masa fina, cortar discos de 10 cm, rellenarlos, doblarlos en forma de media luna y sellar bien los bordes.",
+        "Freír las fatayas 5 minutos en aceite caliente dándoles la vuelta, y escurrirlas sobre papel absorbente."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Dibi de cordero a la parrilla con cebolla a la mostaza",
+      "steps": [
+        "Frotar las chuletas con la sal, la pimienta y la guindilla, y dejarlas reposar 30 minutos.",
+        "Asar las chuletas 4 a 5 minutos por cada lado en una plancha muy caliente o en la barbacoa.",
+        "Mezclar la cebolla cortada muy fina con la mostaza, el zumo de la lima, el aceite y una pizca de sal.",
+        "Servir el cordero bien asado con la cebolla a la mostaza y la baguette."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Pescado a la brasa senegalés con salsa de cebolla",
+      "steps": [
+        "Hacer cortes en las doradas, frotarlas con el ajo machacado, la guindilla picada, la sal, la pimienta y el zumo de una lima, y dejar marinar 30 minutos.",
+        "Asar las patatas en gajos en el horno a 210 °C con una cucharada de aceite durante 35 minutos.",
+        "Pincelar las doradas con aceite y asarlas 8 minutos por cada lado en una barbacoa o plancha bien caliente.",
+        "Sofreír la cebolla en juliana en el resto del aceite, añadir el tomate en dados, la mostaza, el zumo de la segunda lima y 5 cl de agua, y cocinar 8 minutos.",
+        "Servir el pescado cubierto con la salsa de cebolla y acompañado de las patatas."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Pollo a la brasa senegalés con lima y mostaza",
+      "steps": [
+        "Mezclar el ajo machacado, el jengibre rallado, la mostaza, el zumo de dos limas, la pimienta, la sal y 2 cucharadas de aceite, y marinar el pollo en ello 2 horas en la nevera.",
+        "Asar el pollo en el horno a 220 °C durante 40 minutos, dándole la vuelta a mitad de cocción, hasta que la piel esté bien tostada.",
+        "Sofreír la cebolla en juliana en el resto del aceite 10 minutos, y añadir la guindilla picada, el zumo de la última lima y un poco del jugo de cocción del pollo.",
+        "Cocer el arroz y servir el pollo con la salsa de cebolla."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Thiéré de pollo, mijo al vapor con salsa de verduras",
+      "steps": [
+        "Humedecer el mijo con un poco de agua con sal, desgranarlo y cocerlo 30 minutos al vapor sobre una olla de agua hirviendo suavemente, desgranándolo a mitad de cocción.",
+        "Dorar el pollo en el aceite con la cebolla en juliana y el ajo, y añadir el concentrado, la pimienta, la sal y 1 litro de agua.",
+        "Añadir las zanahorias, los nabos, la col y la calabaza en trozos grandes con la guindilla entera, y cocer a fuego lento 35 minutos.",
+        "Servir el mijo humeante regado con la salsa, con el pollo y las verduras."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, gachas de mijo con leche cuajada",
+      "steps": [
+        "Llevar 75 cl de agua a ebullición con la sal, añadir el mijo en lluvia y cocer 20 minutos a fuego suave removiendo a menudo.",
+        "Dejar templar las gachas, que deben quedar espesas.",
+        "Batir los yogures con el azúcar, el azúcar avainillado, la nuez moscada y 10 cl de agua fría hasta obtener una leche cuajada cremosa.",
+        "Servir las gachas de mijo templadas o frías, cubiertas con la leche cuajada azucarada."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, arroz con leche de coco y vainilla",
+      "steps": [
+        "Lavar el arroz y cocerlo 10 minutos en 50 cl de agua hirviendo con la sal.",
+        "Añadir la leche, la leche de coco, el azúcar y la vaina de vainilla abierta, y cocer 30 minutos a fuego suave removiendo a menudo.",
+        "Retirar la vainilla y dejar templar; el sombi espesa al enfriarse.",
+        "Servir templado o frío, espolvoreado con coco rallado."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, postre de mijo con cacahuete y baobab",
+      "steps": [
+        "Echar el mijo en 60 cl de agua hirviendo con la sal y cocer 15 minutos a fuego suave, desgranar con un tenedor y dejar enfriar.",
+        "Diluir el polvo de baobab en 50 cl de agua fría y colar para retirar las fibras.",
+        "Mezclar la crema de cacahuete con el azúcar, el azúcar avainillado, la nuez moscada y el agua de azahar, e incorporar poco a poco el zumo de baobab hasta obtener una crema lisa.",
+        "Verter esta mezcla sobre el mijo, añadir las pasas, mezclar bien y reservar 2 horas en la nevera."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Buñuelos senegaleses con nuez moscada",
+      "steps": [
+        "Mezclar la harina, el azúcar, el azúcar avainillado, la levadura, la nuez moscada y la sal, y añadir unos 25 cl de agua tibia hasta obtener una masa espesa y pegajosa.",
+        "Tapar y dejar levar 1 hora y 30 minutos en un lugar templado, hasta que la masa doble su volumen.",
+        "Calentar el aceite, echar bolitas de masa con ayuda de dos cucharas y freírlas 4 minutos dándoles la vuelta.",
+        "Escurrir los buñuelos sobre papel absorbente y servirlos templados."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,11 @@
     "tomate-sechee": "Tomates secos",
     "vinaigre-balsamique": "Vinagre balsámico",
     "vinaigre-cidre": "Vinagre de sidra",
-    "yaourt-grec": "Yogur griego"
+    "yaourt-grec": "Yogur griego",
+    "gombo": "Quimbombó",
+    "niebe": "Frijoles de ojo negro",
+    "mil": "Mijo granulado (arraw o thiéré)",
+    "poudre-baobab": "Polvo de fruto de baobab",
+    "huile-palme": "Aceite de palma rojo"
   }
 }
