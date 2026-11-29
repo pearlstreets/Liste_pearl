@@ -118,6 +118,13 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | az | az | 6 | écrit, contrôle OK |
 | is | is | 4 | écrit, contrôle OK |
 | mt | mt | 6 | écrit, contrôle OK |
+| sk | sk | 5 | écrit, contrôle OK |
+| bg | bg | 5 | écrit, contrôle OK |
+| ba | ba | 5 | écrit, contrôle OK |
+| lv | lv | 5 | écrit, contrôle OK |
+| ee | ee | 5 | écrit, contrôle OK |
+| cy | cy | 5 | écrit, contrôle OK |
+| kz | kz | 5 | écrit, contrôle OK |
 ## Pays suivants (vagues 2 et +)
 
 Afrique : cm Cameroun, ma Maroc, dz Algérie, tn Tunisie, eg Égypte, et Éthiopie, ng Nigeria, gh Ghana, ml Mali, bf Burkina Faso, gn Guinée, cd RD Congo, cg Congo, ga Gabon, za Afrique du Sud, ke Kenya, tz Tanzanie, mg Madagascar, mu Maurice, re Réunion, sc Seychelles, ao Angola, mz Mozambique, bj Bénin, tg Togo, cv Cap-Vert.
