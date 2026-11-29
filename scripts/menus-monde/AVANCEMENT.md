@@ -22,7 +22,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | vn | Vietnam | 35 | écrit, contrôle OK |
 | ci | Côte d'Ivoire | 20 | écrit, contrôle strict OK |
 
-| cm | cm | 20 | écrit, contrôle OK |
+| cm | cm | 25 | écrit, contrôle OK |
 | es | es | 35 | écrit, contrôle OK |
 | pt | pt | 20 | écrit, contrôle OK |
 | ma | ma | 35 | écrit, contrôle OK |
@@ -36,9 +36,9 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | us | us | 40 | écrit, contrôle OK |
 | ca | ca | 15 | écrit, contrôle OK |
 | et | et | 15 | écrit, contrôle OK |
-| ng | ng | 20 | écrit, contrôle OK |
-| dz | dz | 20 | écrit, contrôle OK |
-| tn | tn | 20 | écrit, contrôle OK |
+| ng | ng | 30 | écrit, contrôle OK |
+| dz | dz | 30 | écrit, contrôle OK |
+| tn | tn | 30 | écrit, contrôle OK |
 | ar | ar | 15 | écrit, contrôle OK |
 | sg | sg | 12 | écrit, contrôle OK |
 | ir | ir | 20 | écrit, contrôle OK |
