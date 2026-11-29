@@ -40,7 +40,7 @@ module.exports = {
     },
   },
   'feuilles-wonton': {
-    fiche: { emoji: '🥟', aisle: 'surgeles', pricePerUnit: 0.08, pack: { qty: 40, unit: 'u', label: 'sachet de 40' }, pantry: false, allergens: ['gluten', 'oeuf'] },
+    fiche: { emoji: '🥟', aisle: 'surgeles', pricePerUnit: 0.08, pack: { qty: 40, unit: 'u', label: 'lot de 40' }, pantry: false, allergens: ['gluten', 'oeuf'] },
     noms: {
       fr: 'Feuilles à raviolis chinois (wonton)', en: 'Wonton wrappers', de: 'Wan-Tan-Teigblätter', es: 'Láminas para wonton',
       it: 'Sfoglie per wonton', pt: 'Folhas para wonton', nl: 'Wontonvellen', sv: 'Wontonplattor', ru: 'Листы теста для вонтонов',

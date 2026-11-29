@@ -1,7 +1,7 @@
 // Lot Japon : nouveaux ingredients (fiche ingredients.json + nom dans les 13 langues).
 module.exports = {
   nori: {
-    fiche: { emoji: '🟩', aisle: 'epicerie', pricePerUnit: 0.4, pack: { qty: 10, unit: 'u', label: 'sachet de 10 feuilles' }, pantry: false },
+    fiche: { emoji: '🟩', aisle: 'epicerie', pricePerUnit: 0.4, pack: { qty: 10, unit: 'u', label: 'lot de 10' }, pantry: false },
     noms: {
       fr: 'Feuilles de nori', en: 'Nori sheets', de: 'Noriblätter', es: 'Hojas de nori', it: 'Fogli di alga nori', pt: 'Folhas de nori',
       nl: 'Nori-vellen', sv: 'Noriblad', ru: 'Листы нори', zh: '寿司海苔', ja: '焼き海苔', ar: 'أوراق النوري', th: 'แผ่นสาหร่ายโนริ',
