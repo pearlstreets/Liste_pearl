@@ -257,7 +257,7 @@ module.exports = [
     t: {
       fr: ['Schupfnudeln souabes, quenelles de pommes de terre poêlées à la choucroute et aux lardons',
         'Cuire les pommes de terre dans leur peau 25 minutes à l\'eau, les éplucher, les écraser finement encore chaudes et laisser refroidir.',
-        'Pétrir la purée avec la farine, l\'œuf, la muscade et le sel, puis rouler la pâte en petits boudins de la taille d\'un doigt, effilés aux deux bouts.',
+        'Pétrir la purée avec la farine, l\'œuf, la muscade et le sel, puis rouler la pâte en petits rouleaux de la taille d\'un doigt, effilés aux deux bouts.',
         'Les pocher dans l\'eau salée frémissante jusqu\'à ce qu\'ils remontent, environ 3 minutes, et les égoutter.',
         'Faire dorer les lardons et l\'oignon émincé 5 minutes, ajouter la choucroute rincée et égouttée, poivrer et cuire 10 minutes en remuant.',
         'Faire dorer les schupfnudeln dans le beurre 5 minutes, les mélanger à la choucroute et servir.'],
