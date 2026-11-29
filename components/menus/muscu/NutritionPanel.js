@@ -10,7 +10,8 @@ import RecipeVisual from '../RecipeVisual';
 import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { useMuscu } from './MuscuContext';
-import { A, TYPE, Card, Bar, ChipToggle, TextLink, Timeline, MARCHE } from './kit';
+import { nextDay } from '../../../lib/menus/muscuTraining';
+import { A, TYPE, Card, Bar, ChipToggle, TextLink, MARCHE } from './kit';
 import {
   muscuComplete,
   bodyStats,
@@ -133,6 +134,66 @@ const RecipeChoice = memo(function RecipeChoice({ item, title, onPress, fmtDec }
 
 /* ------------------------------------------- écran ------------------------------------------- */
 
+// Journée type d'un jour d'entraînement, en cartes lisibles : pour chaque moment, quoi faire et quoi manger.
+const DAY_ICON = {
+  reveil: 'sunny-outline',
+  petitdej: 'cafe-outline',
+  collation: 'nutrition-outline',
+  dejeuner: 'restaurant-outline',
+  pre: 'flash-outline',
+  echauffement: 'walk-outline',
+  seance: 'barbell-outline',
+  douche: 'water-outline',
+  post: 'restaurant-outline',
+  diner: 'restaurant-outline',
+  coucher: 'moon-outline',
+  etirements: 'body-outline',
+  dodo: 'bed-outline',
+};
+const MEALS = ['petitdej', 'collation', 'dejeuner', 'pre', 'post', 'diner', 'coucher'];
+
+const DayList = memo(function DayList({ items, t, fmt, nameOf }) {
+  return (
+    <View style={s.dayList}>
+      {items.map((x) => {
+        const on = x.kind === 'seance';
+        return (
+          <View key={x.key} style={[s.dayRow, on && s.dayRowOn]}>
+            <Text style={[s.dayTime, on && { color: '#fff' }]}>{x.time}</Text>
+            <View style={[s.dayIcon, on && s.dayIconOn]}>
+              <Ionicons
+                name={DAY_ICON[x.icon] || 'ellipse-outline'}
+                size={17}
+                color={on ? A.greenDark : A.greenDark}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[s.dayTitle, on && { color: '#fff' }]}>{x.title}</Text>
+              {x.foods && x.foods.length ? (
+                <Text style={[s.daySub, on && s.daySubOn]}>
+                  {x.foods
+                    .map((f) =>
+                      f.pieces
+                        ? t('muscu.pieces', { n: f.pieces, name: nameOf(f.key) })
+                        : t('muscu.grams', { g: fmt(f.grams), name: nameOf(f.key) })
+                    )
+                    .join(', ')}
+                </Text>
+              ) : null}
+              {x.sub ? <Text style={[s.daySub, on && s.daySubOn]}>{x.sub}</Text> : null}
+              {x.kcal ? (
+                <Text style={[s.dayKcal, on && s.daySubOn]}>
+                  {t('muscu.av_day_kcal', { kcal: fmt(x.kcal), p: x.protein })}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+});
+
 export default function NutritionPanel() {
   const t = useT();
   const m = useMenus();
@@ -214,25 +275,59 @@ export default function NutritionPanel() {
     return list.length ? { meal, item: list[0] } : null;
   }, [day, m.recipes, diets, excluded]);
 
-  const timeline = useMemo(
+  // Repas d'un jour d'entraînement (mêmes heures que idealDay), avec leurs aliments en grammes.
+  const trainPlan = useMemo(
+    () => (ready ? dayPlan(v, { training: v.trainDays > 0, diets, excluded }) : []),
+    [ready, v, diets, excluded]
+  );
+  const { dayName, program, log } = useMuscu();
+  const nextSession = useMemo(() => nextDay(program, log), [program, log]);
+  const sleepH = useMemo(() => {
+    if (!v) return 8;
+    let d = v.wakeHour - v.sleepHour;
+    if (d <= 0) d += 24;
+    return d;
+  }, [v]);
+  const dayItems = useMemo(
     () =>
-      ideal.map((x, i) => ({
-        key: `${x.kind}-${i}`,
-        time: clockLabel(x.at),
-        current: x.kind === 'seance',
-        label: x.post
-          ? t('muscu.meal_post')
-          : x.pre
-            ? t('muscu.meal_pre')
-            : t(
-                ['reveil', 'echauffement', 'seance', 'douche', 'etirements', 'dodo'].includes(
-                  x.kind
-                )
-                  ? `muscu.av_st_k_${x.kind}`
-                  : `muscu.meal_${x.kind}`
-              ),
-      })),
-    [ideal, t]
+      ideal.map((x, i) => {
+        const key = `${x.kind}-${i}`;
+        const time = clockLabel(x.at);
+        if (MEALS.includes(x.kind)) {
+          const meal = trainPlan.find((mm) => mm.kind === x.kind && Math.abs(mm.at - x.at) <= 30);
+          const kind = x.kind === 'diner' && x.post ? 'post' : x.kind;
+          return {
+            key,
+            time,
+            icon: x.kind,
+            title: t(`muscu.av_day_${kind}`),
+            sub: t(`muscu.av_day_${kind}_why`),
+            foods: meal ? meal.foods.slice(0, 4) : null,
+            kcal: meal ? meal.total.kcal : null,
+            protein: meal ? meal.total.protein : null,
+          };
+        }
+        if (x.kind === 'seance')
+          return {
+            key,
+            time,
+            icon: 'seance',
+            kind: 'seance',
+            title: nextSession
+              ? t('muscu.av_day_seance', { name: dayName(nextSession) })
+              : t('muscu.av_st_k_seance'),
+            sub: t('muscu.av_day_seance_why', { n: v.trainMin, end: clockLabel(x.end) }),
+          };
+        return {
+          key,
+          time,
+          icon: x.kind,
+          title: t(`muscu.av_day_${x.kind}`),
+          sub: t(`muscu.av_day_${x.kind}_why`, { n: sleepH }),
+        };
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ideal, trainPlan, t, nextSession, sleepH]
   );
 
   if (!ready) return null;
@@ -290,8 +385,15 @@ export default function NutritionPanel() {
         </View>
       </Card>
 
-      <Text style={s.sectionLabel}>{t('muscu.av_st_idealDay')}</Text>
-      <Timeline items={timeline} style={{ marginTop: 6 }} />
+      <Text style={s.dayHead}>{t('muscu.av_day_title')}</Text>
+      <Text style={s.dayHeadSub}>
+        {t('muscu.av_day_subtitle', {
+          wake: clockLabel(v.wakeHour * 60),
+          train: clockLabel(v.trainHour * 60),
+          sleep: clockLabel(v.sleepHour * 60),
+        })}
+      </Text>
+      <DayList items={dayItems} t={t} fmt={fmt} nameOf={nameOf} />
 
       {suggestion ? (
         <TouchableOpacity
@@ -496,6 +598,46 @@ const s = StyleSheet.create({
   macroLabelRow: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   macroDot: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
   macroLabel: { fontSize: 13, color: A.muted },
+  dayHead: {
+    fontSize: 22,
+    lineHeight: 27,
+    fontWeight: '800',
+    letterSpacing: -0.4,
+    color: A.ink,
+    marginTop: 28,
+  },
+  dayHeadSub: { fontSize: 14, lineHeight: 20, color: A.muted, marginTop: 4, marginBottom: 14 },
+  dayList: { gap: 8 },
+  dayRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: '#fff',
+    borderRadius: 18,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+  },
+  dayRowOn: { backgroundColor: A.greenDark },
+  dayTime: { width: 50, fontSize: 14, fontWeight: '700', color: A.ink, marginTop: 8 },
+  dayIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: A.greenSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  dayIconOn: { backgroundColor: '#fff' },
+  dayTitle: { fontSize: 15.5, lineHeight: 21, fontWeight: '700', color: A.ink, marginTop: 6 },
+  daySub: { fontSize: 13.5, lineHeight: 19, color: A.muted, marginTop: 2 },
+  daySubOn: { color: 'rgba(255,255,255,0.82)' },
+  dayKcal: {
+    fontSize: 12.5,
+    lineHeight: 17,
+    fontWeight: '600',
+    color: A.greenText || A.greenDark,
+    marginTop: 4,
+  },
   sectionLabel: {
     fontSize: 12,
     lineHeight: 16,
