@@ -23,12 +23,12 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | ci | Côte d'Ivoire | 20 | écrit, contrôle strict OK |
 
 | cm | cm | 20 | écrit, contrôle OK |
-| es | es | 20 | écrit, contrôle OK |
+| es | es | 35 | écrit, contrôle OK |
 | pt | pt | 20 | écrit, contrôle OK |
 | ma | ma | 20 | écrit, contrôle OK |
 | lb | lb | 20 | écrit, contrôle OK |
 | tr | tr | 20 | écrit, contrôle OK |
-| gr | gr | 20 | écrit, contrôle OK |
+| gr | gr | 32 | écrit, contrôle OK |
 | br | br | 20 | écrit, contrôle OK |
 | pe | pe | 20 | écrit, contrôle OK |
 | id | id | 20 | écrit, contrôle OK |
