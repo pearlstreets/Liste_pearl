@@ -3,7 +3,7 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Sheet, MuscleTag, MUSCLE_TINT, T } from './kit';
+import { Sheet, MuscleTag, MUSCLE_TINT, T, keyboardDone } from './kit';
 import { Chip, Field } from '../ui';
 import { useMuscu } from './MuscuContext';
 import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
@@ -83,6 +83,7 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
       <View style={s.search}>
         <Ionicons name="search" size={18} color={T.faint} style={s.searchIcon} />
         <Field
+          {...keyboardDone}
           value={query}
           onChangeText={setQuery}
           placeholder={t('muscu.wk_pick_search')}

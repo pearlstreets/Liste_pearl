@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { Hero, IconBtn, T, MARCHE, SERIF, ask } from './muscu/kit';
+import { Hero, IconBtn, KeyboardDoneBar, T, MARCHE, SERIF, ask } from './muscu/kit';
 import ProfileForm from './muscu/ProfileForm';
 import TodayPanel from './muscu/TodayPanel';
 import ProgramPanel from './muscu/ProgramPanel';
@@ -78,6 +78,9 @@ function Hub() {
         style={s.fill}
         contentContainerStyle={s.scroll}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         {!complete || wizard ? (
@@ -124,6 +127,9 @@ function Hub() {
         contentContainerStyle={s.scroll}
         stickyHeaderIndices={[1]}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         <View style={s.head}>
@@ -186,6 +192,7 @@ function Hub() {
 export default function MuscuScreen({ onOpenRecipe }) {
   return (
     <MuscuProvider onOpenRecipe={onOpenRecipe}>
+      <KeyboardDoneBar />
       <Hub />
     </MuscuProvider>
   );

@@ -4,7 +4,7 @@ import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Card, MUSCLE_TINT, T, MARCHE } from './kit';
+import { Card, MUSCLE_TINT, T, MARCHE, keyboardDone } from './kit';
 import { Chip, Stepper, Field, PrimaryButton, GhostButton } from '../ui';
 import useT from '../useT';
 import {
@@ -96,6 +96,7 @@ const NumField = ({ value, onCommit, min, max, decimals, placeholder, unit }) =>
   return (
     <View style={s.numWrap}>
       <Field
+        {...keyboardDone}
         value={txt}
         placeholder={placeholder}
         keyboardType={decimals ? 'decimal-pad' : 'number-pad'}
@@ -219,6 +220,7 @@ const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
       ) : null}
       <View style={s.addRow}>
         <Field
+          {...keyboardDone}
           value={txt}
           onChangeText={setTxt}
           placeholder={placeholder}
