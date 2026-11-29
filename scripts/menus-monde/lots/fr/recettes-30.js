@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'gateau-renverse-ananas-caramel',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 480, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 700, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'ananas 1 u, sucre 180 g, sucre-vanille 1 cs, beurre 100 g, oeuf 3 u, farine 150 g, levure 1 cc',
     timers: { 0: [480, 'feu'], 3: [2100, 'four'] },
@@ -227,7 +227,7 @@ module.exports = [
   },
   {
     id: 'gateau-nantais-amandes-glacage-rhum',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 590, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 800, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'amande-poudre 125 g, beurre 125 g, sucre 150 g, oeuf 3 u, farine 40 g, rhum 50 ml, sucre-glace 6 cs',
     timers: { 2: [2100, 'four'] },

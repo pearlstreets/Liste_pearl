@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ghriba-amandes-marocaine-craquelee-citron',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 380, protein: 10, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 650, protein: 17, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch'],
     ing: 'amande-poudre 250 g, sucre 120 g, oeuf 2 u, citron 1 u, levure 1 cc, sucre-glace 60 g, beurre 20 g',
     timers: { 2: [900, 'four'] },

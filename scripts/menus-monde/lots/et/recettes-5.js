@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: 'dabo-kolo-bouchees-croustillantes-berbere-four',
-    course: 'entree', timeMin: 60, difficulty: 1, kcal: 330, protein: 8, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 1, kcal: 420, protein: 8, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['four', 'economique'],
     ing: 'farine 300 g, berbere 1 cs, sucre 20 g, sel 1 cc, huile-tournesol 4 cs',
     timers: { 1: [1200, 'repos'], 2: [1200, 'four'] },

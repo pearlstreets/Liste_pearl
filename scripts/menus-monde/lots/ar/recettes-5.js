@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'tortas-fritas-argentines-galettes-frites-sucre',
-    course: 'petit-dejeuner', timeMin: 60, difficulty: 1, kcal: 420, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 60, difficulty: 1, kcal: 740, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'farine 500 g, levure 2 cc, sel 1 cc, beurre 60 g, huile-tournesol 500 ml, sucre 50 g',
+    ing: 'farine 500 g, levure 2 cc, sel 1 cc, beurre 60 g, huile-tournesol 4 cs, sucre 50 g',
     timers: { 1: [1800, 'repos'] },
     t: {
       fr: ['Tortas fritas argentines, galettes frites au sucre',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'budin-de-pan-argentin-pain-rassis-caramel-raisins',
-    course: 'dessert', timeMin: 90, difficulty: 1, kcal: 380, protein: 11, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 1, kcal: 660, protein: 20, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['economique', 'four'],
     ing: 'baguette 1 u, lait 750 ml, sucre 250 g, oeuf 4 u, vanille 1 cc, citron 1 u, raisins-secs 60 g',
     timers: { 0: [900, 'repos'], 3: [3600, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'pastafrola-tarte-argentine-confiture-coing-croisillons',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 520, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 1000, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'farine 300 g, beurre 150 g, sucre 120 g, oeuf 2 u, vanille 1 cc, citron 1 u, levure 1 cc, confiture 450 g',
     timers: { 3: [2100, 'four'] },
@@ -226,9 +226,9 @@ module.exports = [
   },
   {
     id: 'pastelitos-criollos-etoiles-feuilletees-frites-coing-sirop',
-    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 480, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 940, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'pate-feuilletee 2 u, confiture 250 g, huile-tournesol 500 ml, sucre 150 g',
+    ing: 'pate-feuilletee 2 u, confiture 250 g, huile-tournesol 6 cs, sucre 150 g',
     t: {
       fr: ['Pastelitos criollos, étoiles feuilletées frites au coing et au sirop',
         'Dérouler les pâtes feuilletées, les couper en carrés de 8 cm et poser une cuillerée de confiture de coing au centre de la moitié des carrés.',

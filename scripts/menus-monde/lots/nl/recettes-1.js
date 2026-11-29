@@ -189,7 +189,7 @@ module.exports = [
   },
   {
     id: 'erwtensoep-snert-pois-casses-saucisse-fumee',
-    course: 'plat', timeMin: 150, difficulty: 1, kcal: 700, protein: 45, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 1, kcal: 1170, protein: 66, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'pois-casses 500 g, petit-sale 400 g, saucisse-fumee 300 g, poireau 300 g, celeri-rave 300 g, celeri-branche 100 g, carotte 200 g, oignon 150 g, pomme-de-terre 200 g, laurier 2 u, bouillon 1 u, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [3600, 'feu'], 1: [2700, 'feu'], 2: [900, 'feu'] },
@@ -276,9 +276,9 @@ module.exports = [
   },
   {
     id: 'bitterballen-ragout-boeuf-moutarde',
-    course: 'entree', timeMin: 330, difficulty: 3, kcal: 620, protein: 30, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 330, difficulty: 3, kcal: 800, protein: 30, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['hiver', 'batch'],
-    ing: 'boeuf-paleron 400 g, oignon 100 g, bouillon 1 u, laurier 1 u, beurre 50 g, farine 110 g, persil 10 g, muscade 0.25 cc, oeuf 2 u, chapelure 150 g, huile-tournesol 1000 ml, moutarde 4 cs, sel 0.5 cc, poivre 0.5 cc',
+    ing: 'boeuf-paleron 400 g, oignon 100 g, bouillon 1 u, laurier 1 u, beurre 50 g, farine 110 g, persil 10 g, muscade 0.25 cc, oeuf 2 u, chapelure 150 g, huile-tournesol 7 cs, moutarde 4 cs, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [7200, 'feu'], 2: [10800, 'repos'], 4: [240, 'feu'] },
     t: {
       fr: ['Bitterballen, boulettes croustillantes de ragoût de bœuf à la moutarde',
@@ -376,9 +376,9 @@ module.exports = [
   },
   {
     id: 'kibbeling-cabillaud-frit-sauce-ail',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 580, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 750, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
-    ing: 'cabillaud 600 g, farine 150 g, levure 1 cc, oeuf 1 u, lait 200 ml, paprika 1 cc, curry 0.5 cc, huile-tournesol 1000 ml, mayonnaise 6 cs, yaourt 1 u, ail 1 u, ciboulette 10 g, citron 1 u, sel 1 cc, poivre 0.5 cc',
+    ing: 'cabillaud 600 g, farine 150 g, levure 1 cc, oeuf 1 u, lait 200 ml, paprika 1 cc, curry 0.5 cc, huile-tournesol 8 cs, mayonnaise 6 cs, yaourt 1 u, ail 1 u, ciboulette 10 g, citron 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 3: [210, 'feu'] },
     t: {
       fr: ["Kibbeling, bouchées de cabillaud frit et sauce à l'ail",

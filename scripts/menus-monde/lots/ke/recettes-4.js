@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'kabichi-chou-carottes-sautes-tomate-kenyan',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 150, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 240, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'leger', 'economique'],
     ing: 'oignon 150 g, huile-tournesol 3 cs, tomate 200 g, curcuma 0.5 cc, chou 800 g, carotte 300 g, poivron 100 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [360, 'feu'], 1: [600, 'feu'] },
@@ -211,7 +211,7 @@ module.exports = [
   },
   {
     id: 'mahindi-choma-epis-mais-grilles-citron-vert-piment',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 180, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 110, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'epi-mais 4 u, sel 1 cc, piment 1 cc, citron-vert 2 u',
     timers: { 0: [840, 'feu'] },

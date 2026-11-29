@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rock-buns-ghaneens-muscade-raisins-secs',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 630, protein: 10, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 300 g, sucre 100 g, beurre 100 g, oeuf 1 u, lait 60 ml, raisins-secs 60 g, muscade 0.5 cc, levure 2 cc, sel 0.25 cc',
     timers: { 2: [900, 'four'] },
@@ -64,9 +64,9 @@ module.exports = [
   },
   {
     id: 'yam-balls-boulettes-igname-frites-piment',
-    course: 'entree', timeMin: 45, difficulty: 2, kcal: 390, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 2, kcal: 550, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'igname 800 g, oeuf 2 u, oignon 80 g, piment-frais 1 u, farine 50 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'igname 800 g, oeuf 2 u, oignon 80 g, piment-frais 1 u, farine 50 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 7 cs',
     timers: { 0: [1200, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ["Yam balls, boulettes d'igname frites à l'oignon et au piment",

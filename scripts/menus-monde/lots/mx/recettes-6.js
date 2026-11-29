@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'enmoladas-poulet-sauce-mole-chocolat',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 610, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 790, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne'],
     ing: 'poulet-filet 500 g, piments-sees 40 g, tomate 300 g, oignon 200 g, ail 2 u, amande 40 g, raisins-secs 30 g, sesame 1 cs, chocolat-noir 40 g, cannelle 0.5 cc, cumin 0.5 cc, bouillon 1 u, huile-tournesol 2 cs, sel 1 cc, tortilla-mais 12 u, feta 80 g',
     timers: { 0: [900, 'repos'], 1: [480, 'feu'], 2: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'entomatadas-sauce-tomate-feta',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 470, protein: 17, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 630, protein: 17, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'economique', 'ete'],
     ing: 'tomate 800 g, oignon 150 g, ail 2 u, piment-frais 1 u, origan 0.5 cc, sel 1 cc, huile-tournesol 2 cs, tortilla-mais 12 u, feta 200 g, creme-fraiche 100 ml',
     timers: { 0: [120, 'feu'], 1: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'enfrijoladas-haricots-noirs-chorizo',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 560, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 860, protein: 33, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'haricots-noirs 250 g, oignon 150 g, ail 2 u, laurier 1 u, piment-frais 1 u, cumin 0.5 cc, sel 1 cc, huile-tournesol 2 cs, chorizo 150 g, tortilla-mais 12 u, feta 80 g, creme-fraiche 100 ml',
     timers: { 0: [5400, 'feu'], 1: [300, 'feu'], 2: [300, 'feu'] },

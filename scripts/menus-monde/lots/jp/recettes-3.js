@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'tonjiru-porc-miso',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 630, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne', 'batch', 'economique'],
     ing: 'porc-echine 300 g, navet 200 g, carotte 150 g, pomme-de-terre 200 g, poireau 150 g, tofu 200 g, shiitake 100 g, dashi 2 cc, pate-miso 4 cs, huile-sesame 1 cs, oignon-nouveau 30 g, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [900, 'feu'] },

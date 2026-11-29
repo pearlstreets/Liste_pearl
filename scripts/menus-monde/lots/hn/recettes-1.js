@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'baleadas-honduriennes-haricots-creme-fromage',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 640, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 1070, protein: 33, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'tortilla 8 u, haricots-rouges 400 g, creme-fraiche 150 ml, feta 120 g, oeuf 4 u, avocat 2 u, oignon 80 g, ail 1 u, huile-tournesol 2 cs, sel 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [180, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'sopa-caracol-adaptee-crevettes-coco',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 890, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'crevette 600 g, lait-coco 800 ml, plantain 300 g, manioc 400 g, oignon 150 g, poivron 150 g, ail 3 u, coriandre 20 g, cumin 1 cc, citron-vert 1 u, bouillon 1 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [1200, 'feu'], 2: [300, 'feu'], 3: [240, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'indio-viejo-nicaraguayen-boeuf-mais-menthe',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 560, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 760, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 700 g, masa-harina 150 g, tomate 300 g, oignon 200 g, poivron 150 g, ail 3 u, orange 200 g, citron-vert 1 u, menthe 15 g, paprika 1 cc, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 250 g',
     timers: { 0: [5400, 'feu'], 1: [600, 'repos'], 2: [480, 'feu'], 3: [900, 'feu'] },

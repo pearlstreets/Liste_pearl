@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kueh-dadar-crepes-pandan-coco-sucre-roux',
-    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 480, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 2, kcal: 810, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'sucre-roux 120 g, sel 1 cc, noix-coco-rapee 200 g, farine 150 g, oeuf 2 u, lait-coco 300 ml, extrait-pandan 1 cc, huile-tournesol 1 cs',
     timers: { 0: [480, 'feu'], 1: [900, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kueh-lapis-gateau-vapeur-etages-coco-pandan',
-    course: 'dessert', timeMin: 270, difficulty: 3, kcal: 450, protein: 2, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 270, difficulty: 3, kcal: 1010, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['batch'],
     ing: 'lait-coco 800 ml, sucre 250 g, sel 0.5 cc, farine-riz 150 g, fecule-tapioca 250 g, extrait-pandan 1 cc, huile-tournesol 1 cs',
     timers: { 2: [300, 'feu'], 3: [900, 'feu'], 4: [10800, 'repos'] },

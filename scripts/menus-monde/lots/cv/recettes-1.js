@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'caldo-de-peixe-capverdien-merlu-patate-douce',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 470, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 600, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'merlu 800 g, pomme-de-terre 600 g, patate-douce 300 g, plantain 300 g, tomate 300 g, oignon 150 g, poivron 150 g, ail 3 u, piment-frais 1 u, laurier 2 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1200, 'feu'], 2: [600, 'feu'] },
@@ -225,9 +225,9 @@ module.exports = [
   },
   {
     id: 'gufong-capverdien-batonnets-mais-banane-frits',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 480, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 710, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'polenta 250 g, farine 150 g, sucre 100 g, banane 200 g, oeuf 1 u, lait 150 ml, levure 1 cc, cannelle 1 cc, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'polenta 250 g, farine 150 g, sucre 100 g, banane 200 g, oeuf 1 u, lait 150 ml, levure 1 cc, cannelle 1 cc, sel 0.25 cc, huile-tournesol 5 cs',
     timers: { 1: [1800, 'repos'], 3: [900, 'feu'] },
     t: {
       fr: ['Gufong, bâtonnets capverdiens de maïs et banane frits à la cannelle',

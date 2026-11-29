@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bienmesabe-venezuelien-creme-coco-biscuits-cuiller',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 520, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 760, protein: 14, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'lait-coco 400 ml, noix-coco-rapee 60 g, sucre 150 g, oeuf 4 u, maizena 1 cs, biscuits-cuiller 200 g, rhum 60 ml, cannelle 1 cc',
     timers: { 1: [720, 'feu'], 3: [14400, 'repos'] },

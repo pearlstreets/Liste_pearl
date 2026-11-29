@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pao-de-queijo-petits-pains-fromage-tapioca',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 520, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 870, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'fecule-tapioca 500 g, lait 250 ml, huile-tournesol 6 cs, sel 1 cc, oeuf 2 u, parmesan 150 g',
     timers: { 0: [600, 'repos'], 3: [1500, 'four'] },
@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'coxinhas-croquettes-poulet-bresiliennes',
-    course: 'entree', timeMin: 90, difficulty: 3, kcal: 560, protein: 28, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 90, difficulty: 3, kcal: 1030, protein: 46, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'poulet-filet 500 g, bouillon 1 u, oignon 100 g, ail 2 u, cream-cheese 100 g, persil 10 g, beurre 30 g, farine 300 g, oeuf 2 u, chapelure 150 g, huile-tournesol 750 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'poulet-filet 500 g, bouillon 1 u, oignon 100 g, ail 2 u, cream-cheese 100 g, persil 10 g, beurre 30 g, farine 300 g, oeuf 2 u, chapelure 150 g, huile-tournesol 9 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 2: [300, 'feu'], 4: [300, 'feu'] },
     t: {
       fr: ['Coxinhas, croquettes brésiliennes au poulet',

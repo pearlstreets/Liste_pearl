@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pampushky-petits-pains-ail-aneth',
-    course: 'entree', timeMin: 120, difficulty: 2, kcal: 520, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 120, difficulty: 2, kcal: 720, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, levure-boulangere 2 cc, lait 250 ml, sucre 12 g, sel 1 cc, huile-tournesol 6 cs, oeuf 1 u, ail 4 u, aneth 15 g',
     timers: { 1: [3600, 'repos'], 2: [1800, 'repos'], 3: [1200, 'four'] },

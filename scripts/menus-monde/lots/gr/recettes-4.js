@@ -4,7 +4,7 @@ module.exports = [
     id: 'loukoumades-beignets-miel-cannelle-noix',
     course: 'dessert', timeMin: 85, difficulty: 2, kcal: 560, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, levure-boulangere 2 cc, sucre 12 g, sel 0.5 cc, huile-tournesol 500 ml, miel 200 g, cannelle 1 cc, noix 60 g',
+    ing: 'farine 300 g, levure-boulangere 2 cc, sucre 12 g, sel 0.5 cc, huile-tournesol 4 cs, miel 200 g, cannelle 1 cc, noix 60 g',
     timers: { 0: [3600, 'repos'], 1: [120, 'feu'], 2: [210, 'feu'] },
     t: {
       fr: ['Loukoumades, beignets grecs au miel, cannelle et noix',
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'tiganites-crepes-epaisses-miel-noix',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 450, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 560, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'farine 250 g, levure 11 g, sucre 12 g, sel 0.5 cc, huile-olive 4 cs, miel 100 g, noix 50 g, cannelle 1 cc, sesame 1 cs',
     timers: { 0: [900, 'repos'], 2: [240, 'feu'] },

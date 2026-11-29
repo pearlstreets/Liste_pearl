@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'salade-shirazi-concombre-tomate-menthe',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 90, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 140, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'sans-cuisson'],
     ing: 'concombre 2 u, tomate 400 g, oignon-rouge 100 g, menthe 10 g, citron 2 u, huile-olive 2 cs, sel 1 cc, poivre 0.25 cc',
     timers: { 2: [600, 'repos'] },
@@ -63,7 +63,7 @@ module.exports = [
   },
   {
     id: 'sholeh-zard-riz-safran-eau-de-rose',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 420, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 560, protein: 6, leftoverOk: true, keepDays: 4, freezable: false,
     tags: [],
     ing: 'riz 200 g, sucre 250 g, safran 0.5 cc, eau-rose 4 cs, beurre 30 g, cardamome 0.5 cc, amande-effilee 30 g, pistache 20 g, cannelle 1 cc',
     timers: { 0: [2400, 'feu'], 1: [1200, 'feu'], 2: [1200, 'feu'] },
@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: 'mast-o-khiar-yaourt-concombre-menthe-noix',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 170, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 260, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'sans-cuisson'],
     ing: 'yaourt-grec 4 u, concombre 1 u, menthe 10 g, noix 30 g, raisins-secs 30 g, ail 1 u, sel 0.5 cc, poivre 0.25 cc',
     timers: { 2: [1800, 'repos'] },

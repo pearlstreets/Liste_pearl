@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kontomire-stew-adapte-epinards-graines-courge-igname',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 640, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 820, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'hiver'],
     ing: 'igname 1000 g, epinard 800 g, graines-courge 150 g, maquereau 300 g, huile-palme 4 cs, oignon 200 g, tomate 300 g, gingembre 20 g, piment-frais 1 u, sel 1 cc',
     timers: { 0: [1500, 'feu'], 2: [900, 'feu'], 3: [780, 'feu'] },
@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'shito-sauce-pimentee-noire-dorade-frite-riz',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 650, protein: 42, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 880, protein: 42, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'dorade 4 u, farine 50 g, huile-tournesol 10 cs, oignon 200 g, gingembre 40 g, ail 4 u, crevette 150 g, piment 2 cs, concentre-tomate 70 g, bouillon 1 u, sel 1 cc, riz 300 g',
+    ing: 'dorade 4 u, farine 50 g, huile-tournesol 9 cs, oignon 200 g, gingembre 40 g, ail 4 u, crevette 150 g, piment 2 cs, concentre-tomate 70 g, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [900, 'feu'], 1: [900, 'feu'], 2: [720, 'feu'] },
     t: {
       fr: ['Shito, sauce pimentée noire aux crevettes, dorade frite et riz',

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sfiha-baalbeck-boeuf-pignons',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 620, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 840, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 400 g, levure-boulangere 2 cc, sucre 10 g, sel 1 cc, huile-olive 4 cs, boeuf-hache 400 g, oignon 150 g, tomate 200 g, pignons-de-pin 40 g, cannelle 0.5 cc, citron 1 u, poivre 0.5 cc, yaourt 2 u',
     timers: { 0: [3600, 'repos'], 3: [900, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'fatayer-sabanekh-chaussons-epinards',
-    course: 'entree', timeMin: 100, difficulty: 2, kcal: 430, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 100, difficulty: 2, kcal: 700, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 400 g, levure-boulangere 2 cc, sucre 10 g, sel 2 cc, huile-olive 6 cs, epinard 600 g, oignon 200 g, citron 2 u, pignons-de-pin 30 g',
     timers: { 0: [3600, 'repos'], 1: [900, 'repos'], 4: [1200, 'four'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'knefeh-semoule-fromage-sirop-fleur-oranger',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 610, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 1000, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'semoule 250 g, beurre 120 g, mozzarella 250 g, ricotta 250 g, sucre 250 g, citron 1 u, eau-fleur-oranger 2 cs, pistache 40 g',
     timers: { 0: [480, 'feu'], 3: [1500, 'four'] },
@@ -266,7 +266,7 @@ module.exports = [
   },
   {
     id: 'namoura-gateau-semoule-yaourt-coco',
-    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 520, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 960, protein: 14, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'batch'],
     ing: 'semoule 300 g, yaourt 2 u, noix-coco-rapee 60 g, sucre 300 g, beurre 100 g, levure 2 cc, tahini 15 g, amande 30 g, citron 1 u, eau-fleur-oranger 1 cs',
     timers: { 1: [1800, 'repos'], 2: [1800, 'four'], 3: [300, 'feu'], 4: [3600, 'repos'] },
@@ -354,7 +354,7 @@ module.exports = [
   },
   {
     id: 'sfouf-gateau-curcuma-semoule-pignons',
-    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 480, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 910, protein: 14, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'economique', 'enfants'],
     ing: 'semoule 250 g, farine 125 g, curcuma 2 cc, levure 2 cc, sucre 200 g, lait 250 ml, huile-tournesol 8 cs, tahini 15 g, pignons-de-pin 30 g',
     timers: { 3: [2100, 'four'] },

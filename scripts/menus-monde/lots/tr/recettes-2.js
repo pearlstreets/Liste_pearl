@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'mercimek-corbasi-soupe-lentilles-corail',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 290, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 390, protein: 19, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'lentilles-corail 250 g, oignon 150 g, carotte 150 g, pomme-de-terre 150 g, concentre-tomate 15 g, huile-olive 3 cs, cumin 1 cc, paprika 1 cc, sel 1 cc, citron 1 u, menthe 5 g',
     timers: { 0: [300, 'feu'], 1: [1500, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'karniyarik-aubergines-farcies-boeuf',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 620, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 790, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'aubergine 1000 g, boeuf-hache 400 g, oignon 200 g, poivron 150 g, tomate 400 g, ail 3 u, concentre-tomate 30 g, huile-tournesol 6 cs, persil 15 g, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 3: [1800, 'four'] },

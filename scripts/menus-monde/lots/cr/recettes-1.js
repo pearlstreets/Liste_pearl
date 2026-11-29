@@ -102,7 +102,7 @@ module.exports = [
   },
   {
     id: 'olla-de-carne-costaricienne-boeuf-manioc',
-    course: 'plat', timeMin: 150, difficulty: 1, kcal: 620, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 1, kcal: 840, protein: 57, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 900 g, manioc 400 g, plantain 400 g, patate-douce 300 g, pomme-de-terre 300 g, carotte 200 g, chouchou 1 u, epi-mais 2 u, oignon 150 g, ail 3 u, coriandre 20 g, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [5400, 'feu'], 1: [900, 'feu'], 2: [1500, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'arroz-con-guandu-panameen-lait-coco',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 520, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 730, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'riz 350 g, pois-angole 400 g, lait-coco 400 ml, oignon 150 g, poivron 150 g, ail 3 u, coriandre 20 g, concentre-tomate 20 g, huile-tournesol 2 cs, sel 1 cc',
     timers: { 0: [300, 'feu'], 2: [1200, 'feu'], 3: [600, 'repos'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'tamal-de-olla-panameen-poulet-adapte',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 920, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'masa-harina 400 g, cuisse-poulet 800 g, tomate 300 g, oignon 150 g, poivron 150 g, ail 3 u, olives 60 g, capres 1 cs, raisins-secs 40 g, paprika 2 cc, huile-tournesol 5 cs, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2100, 'feu'], 1: [600, 'feu'], 2: [600, 'feu'], 4: [2400, 'four'] },

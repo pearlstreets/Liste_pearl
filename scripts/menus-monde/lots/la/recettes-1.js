@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'khao-piak-sen-soupe-nouilles-maison-poulet',
-    course: 'plat', timeMin: 80, difficulty: 3, kcal: 620, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 3, kcal: 790, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, gingembre 30 g, citronnelle 2 u, sel 1 cc, farine-riz 250 g, fecule-tapioca 100 g, ail 4 u, echalote 60 g, huile-tournesol 3 cs, nuoc-mam 2 cs, oignon-nouveau 50 g, coriandre 30 g, germes-soja 150 g, citron-vert 1 u',
     timers: { 0: [2700, 'feu'], 3: [420, 'feu'] },

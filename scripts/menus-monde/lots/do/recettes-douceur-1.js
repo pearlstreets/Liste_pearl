@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'habichuelas-con-dulce-creme-haricots-rouges-coco-patate-douce',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 430, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 650, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['printemps', 'batch'],
     ing: 'haricots-rouges 400 g, lait-coco 400 ml, lait 300 ml, lait-concentre-sucre 200 g, patate-douce 250 g, raisins-secs 50 g, sucre 60 g, cannelle 1 cc, muscade 0.5 cc, sel 1 cc',
     timers: { 1: [900, 'feu'], 2: [900, 'feu'], 3: [7200, 'repos'] },

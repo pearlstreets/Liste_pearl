@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'piragi-petits-pains-lettons-lardons-oignon',
-    course: 'entree', timeMin: 150, difficulty: 2, kcal: 520, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 150, difficulty: 2, kcal: 910, protein: 32, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'hiver', 'batch'],
     ing: 'farine 500 g, lait 250 ml, levure-boulangere 2 cc, beurre 80 g, sucre 20 g, oeuf 2 u, lardons 300 g, oignon 150 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [3600, 'repos'], 4: [900, 'four'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'rupjmaizes-kartojums-pain-seigle-creme-confiture',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 430, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 630, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'hiver'],
     ing: 'pain-seigle 8 u, sucre 60 g, cannelle 1 cc, creme 300 ml, sucre-vanille 1 cs, confiture 200 g',
     timers: { 0: [480, 'feu'], 3: [3600, 'repos'] },

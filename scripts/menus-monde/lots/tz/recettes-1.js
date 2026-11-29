@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'chipsi-mayai-omelette-frites-tanzanienne',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 560, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 770, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants', 'economique'],
-    ing: 'pomme-de-terre 800 g, oeuf 8 u, tomate 300 g, oignon-rouge 100 g, coriandre 15 g, citron-vert 1 u, piment-frais 1 u, huile-tournesol 40 cs, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'pomme-de-terre 800 g, oeuf 8 u, tomate 300 g, oignon-rouge 100 g, coriandre 15 g, citron-vert 1 u, piment-frais 1 u, huile-tournesol 12 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [480, 'feu'], 2: [360, 'feu'] },
     t: {
       fr: ["Chipsi mayai, omelette aux frites à la tanzanienne",
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'ndizi-nyama-plantains-verts-boeuf-coco',
-    course: 'plat', timeMin: 105, difficulty: 2, kcal: 590, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 105, difficulty: 2, kcal: 790, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'plantain 1000 g, boeuf-paleron 600 g, oignon 200 g, tomate 400 g, ail 3 u, gingembre 15 g, curcuma 1 cc, lait-coco 200 ml, piment-frais 1 u, huile-tournesol 3 cs, sel 1.5 cc, poivre 0.5 cc, coriandre 15 g',
     timers: { 1: [3600, 'feu'], 3: [1200, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'wali-wa-nazi-riz-coco-haricots-rouges-curry',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 610, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 930, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'riz 350 g, lait-coco 800 ml, haricots-rouges 500 g, oignon 150 g, tomate 300 g, ail 2 u, curry 1.5 cc, curcuma 0.5 cc, piment-frais 1 u, coriandre 15 g, huile-tournesol 2 cs, sel 1.5 cc',
     timers: { 0: [1200, 'feu'], 2: [900, 'feu'] },

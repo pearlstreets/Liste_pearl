@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'hmiss-poivrons-grilles-tomates-ail',
-    course: 'entree', timeMin: 60, difficulty: 1, kcal: 150, protein: 3, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 1, kcal: 250, protein: 3, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'four', 'leger'],
     ing: 'poivron 1000 g, piment-frais 1 u, tomate 500 g, ail 3 u, huile-olive 4 cs, cumin 1 cc, sel 1 cc',
     oven: 230,
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'tajine-el-khoukh-boules-pommes-de-terre-farcies',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 620, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1050, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'pomme-de-terre 1000 g, boeuf-hache 400 g, oeuf 3 u, persil 30 g, oignon 150 g, farine 30 g, chapelure 80 g, pois-chiches 265 g, beurre 20 g, huile-tournesol 10 cs, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [480, 'feu'], 3: [900, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'sfiria-croquettes-pain-fromage-poulet-sauce-blanche',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1240, protein: 55, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, oignon 150 g, pois-chiches 265 g, beurre 30 g, baguette 2 u, lait 250 ml, oeuf 3 u, fromage-rape 100 g, huile-tournesol 8 cs, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'] },

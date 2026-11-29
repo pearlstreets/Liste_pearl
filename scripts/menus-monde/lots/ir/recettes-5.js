@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'khoresh-karafs-agneau-celeri-persil-menthe',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 560, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 760, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 600 g, celeri-branche 500 g, persil 100 g, menthe 30 g, oignon 200 g, citron 1 u, curcuma 1 cc, huile-tournesol 5 cs, sel 1 cc, poivre 0.5 cc, riz-basmati 300 g',
     timers: { 0: [3600, 'feu'], 1: [600, 'feu'], 2: [300, 'feu'], 3: [2400, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'khoresh-alu-poulet-pruneaux-safran',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 870, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, pruneau 200 g, oignon 200 g, concentre-tomate 30 g, safran 0.25 cc, curcuma 1 cc, cannelle 0.5 cc, sucre 15 g, citron 1 u, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz-basmati 300 g',
     timers: { 1: [1800, 'feu'], 2: [1200, 'feu'] },

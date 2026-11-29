@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pain-aux-noix-maison-miel',
-    course: 'entree', timeMin: 200, difficulty: 2, kcal: 560, protein: 16, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 200, difficulty: 2, kcal: 720, protein: 16, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'automne', 'hiver'],
     ing: 'farine 400 g, farine-complete 100 g, noix 150 g, miel 15 g, levure-boulangere 7 g, sel 2 cc',
     timers: { 1: [5400, 'repos'], 2: [2700, 'repos'], 3: [2100, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'fougasse-provencale-olives-herbes',
-    course: 'entree', timeMin: 150, difficulty: 2, kcal: 540, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 150, difficulty: 2, kcal: 680, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'ete'],
     ing: 'farine 500 g, levure-boulangere 7 g, huile-olive 5 cs, olives 150 g, herbes 2 cc, sel 2 cc',
     timers: { 1: [5400, 'repos'], 2: [1800, 'repos'], 3: [1200, 'four'] },

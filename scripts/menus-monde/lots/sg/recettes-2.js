@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sambal-raie-ailes-raie-four-sambal-citronnelle',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 420, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 760, protein: 61, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'ete'],
     ing: 'aile-raie 1000 g, piment-frais 6 u, piment 1 cc, echalote 150 g, ail 4 u, citronnelle 2 u, huile-tournesol 5 cs, tamarin 2 cc, sucre-roux 2 cs, sel 1 cc, oignon-rouge 100 g, citron-vert 2 u, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 3: [900, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'chai-tow-kway-gateau-navet-saute-oeufs',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 430, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 580, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'navet 800 g, huile-tournesol 5 cs, farine-riz 250 g, fecule-tapioca 30 g, sel 1.5 cc, poivre 0.5 cc, ail 4 u, oeuf 4 u, kecap-manis 2 cs, sauce-soja 1 cs, piment-frais 1 u, oignon-nouveau 40 g',
     timers: { 0: [600, 'feu'], 1: [2700, 'feu'], 2: [7200, 'repos'], 3: [480, 'feu'] },
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'satay-bee-hoon-vermicelles-sauce-cacahuete-fruits-de-mer',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 720, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 1000, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'cacahuete 150 g, echalote 100 g, ail 3 u, citronnelle 1 u, piment 1 cc, huile-tournesol 4 cs, tamarin 1 cc, sucre-roux 2 cs, sel 1 cc, lait-coco 200 ml, tofu 200 g, nouilles-riz 300 g, epinard 300 g, germes-soja 150 g, crevette 250 g, calamar 250 g',
     timers: { 0: [300, 'feu'], 1: [1080, 'feu'], 3: [600, 'repos'] },
@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'orh-luak-omelette-huitres-croustillante',
-    course: 'plat', timeMin: 30, difficulty: 2, kcal: 380, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 2, kcal: 480, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'huitre 24 u, fecule-tapioca 80 g, farine-riz 20 g, sel 0.5 cc, oeuf 6 u, nuoc-mam 1 cs, poivre 0.5 cc, ail 4 u, huile-tournesol 6 cs, sauce-soja 1 cs, coriandre 15 g, oignon-nouveau 30 g, piment-frais 2 u, citron-vert 1 u',
     timers: { 2: [120, 'feu'], 3: [120, 'feu'] },
@@ -351,7 +351,7 @@ module.exports = [
   },
   {
     id: 'hae-mee-soupe-nouilles-crevettes-porc',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 560, protein: 42, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 920, protein: 59, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'crevette 500 g, huile-tournesol 4 cs, ail 4 u, piment 1 cc, porc-echine 300 g, sauce-soja 2 cs, sucre-roux 1 cs, sel 1 cc, poivre 0.5 cc, echalote 80 g, oeuf 4 u, nouilles 250 g, nouilles-riz 150 g, epinard 200 g, germes-soja 150 g',
     timers: { 0: [300, 'feu'], 1: [2700, 'feu'], 2: [540, 'feu'] },

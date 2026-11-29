@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cafreal-poulet-goa-marinade-coriandre',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 460, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 740, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: [],
     ing: 'coriandre 60 g, menthe 15 g, piment-frais 3 u, ail 6 u, gingembre 20 g, citron-vert 2 u, vinaigre 2 cs, cumin 1 cc, cannelle 0.5 cc, poivre 1 cc, curcuma 0.5 cc, sel 1.5 cc, cuisse-poulet 1000 g, huile-tournesol 3 cs, riz 300 g',
     timers: { 1: [1800, 'repos'], 2: [1500, 'feu'], 3: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ishtu-ragout-poulet-kerala-lait-coco',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 520, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 810, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'huile-tournesol 2 cs, cannelle 0.5 cc, cardamome 0.5 cc, poivre 1 cc, oignon 200 g, gingembre 20 g, ail 3 u, piment-frais 2 u, poulet-filet 600 g, pomme-de-terre 400 g, carotte 150 g, lait-coco 400 ml, sel 1 cc, riz 300 g',
     timers: { 0: [360, 'feu'], 1: [1500, 'feu'], 2: [180, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'mutta-roast-oeufs-masala-oignons-kerala',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 330, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 610, protein: 23, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'oeuf 8 u, huile-tournesol 3 cs, graines-moutarde 1 cc, oignon 500 g, gingembre 15 g, ail 4 u, piment-frais 2 u, tomate 200 g, curcuma 0.5 cc, paprika 2 cc, garam-masala 1 cc, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'] },
@@ -224,9 +224,9 @@ module.exports = [
   },
   {
     id: 'pazham-pori-beignets-plantain-kerala',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 310, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 560, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'farine 150 g, farine-riz 30 g, sucre 30 g, curcuma 0.25 cc, sel 0.25 cc, plantain 600 g, huile-tournesol 500 ml',
+    ing: 'farine 150 g, farine-riz 30 g, sucre 30 g, curcuma 0.25 cc, sel 0.25 cc, plantain 600 g, huile-tournesol 5 cs',
     timers: { 2: [360, 'feu'] },
     t: {
       fr: ['Pazham pori, beignets de banane plantain du Kerala',

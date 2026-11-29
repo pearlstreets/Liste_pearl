@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pernil-portoricain-echine-ail-origan',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 650, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 870, protein: 68, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch', 'hiver'],
     ing: 'porc-echine 1500 g, ail 10 u, origan 2 cc, vinaigre 3 cs, huile-olive 3 cs, sel 3 cc, poivre 1 cc',
     timers: { 1: [43200, 'repos'], 2: [9000, 'four'], 3: [1200, 'four'], 4: [900, 'repos'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'tembleque-portoricain-coco-cannelle',
-    course: 'dessert', timeMin: 260, difficulty: 1, kcal: 420, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 260, difficulty: 1, kcal: 570, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'lait-coco 800 ml, maizena 80 g, sucre 120 g, sel 0.25 cc, cannelle 1 cc',
     timers: { 1: [540, 'feu'], 2: [14400, 'repos'] },

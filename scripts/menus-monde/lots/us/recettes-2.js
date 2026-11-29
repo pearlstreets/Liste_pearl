@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'clam-chowder-palourdes-nouvelle-angleterre',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 480, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 560, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'palourde 1000 g, lardons 150 g, oignon 150 g, celeri-branche 100 g, pomme-de-terre 500 g, lait 500 ml, creme 200 ml, beurre 30 g, farine 30 g, thym 1 cc, laurier 1 u, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [360, 'feu'], 2: [900, 'feu'], 3: [120, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'jambalaya-poulet-saucisse-fumee-crevettes',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 590, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 830, protein: 59, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'automne'],
     ing: 'poulet-filet 400 g, saucisse-fumee 300 g, crevette 300 g, riz 300 g, oignon 150 g, poivron 200 g, celeri-branche 100 g, ail 2 u, tomate-concassee 400 g, bouillon 1 u, huile-tournesol 2 cs, paprika 2 cc, piment 0.5 cc, thym 1 cc, laurier 1 u, sel 1 cc',
     timers: { 0: [360, 'feu'], 1: [300, 'feu'], 2: [1080, 'feu'], 3: [300, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'gumbo-poulet-saucisse-gombos-roux-brun',
-    course: 'plat', timeMin: 110, difficulty: 3, kcal: 640, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 3, kcal: 1230, protein: 58, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'cuisse-poulet 800 g, saucisse-fumee 300 g, gombo 300 g, farine 60 g, huile-tournesol 6 cs, oignon 200 g, poivron 200 g, celeri-branche 150 g, ail 3 u, bouillon 2 u, thym 1 cc, laurier 2 u, piment 0.5 cc, riz 300 g, sel 1 cc',
     timers: { 0: [1200, 'feu'], 1: [300, 'feu'], 2: [2700, 'feu'], 3: [900, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'cornbread-pain-mais-sud-americain',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 410, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 590, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'economique'],
     ing: 'polenta 200 g, farine 150 g, sucre 50 g, oeuf 2 u, lait 250 ml, citron 1 u, beurre 80 g, levure 2 cc, sel 0.5 cc',
     timers: { 0: [600, 'repos'], 3: [1500, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'omek-houria-carottes-carvi-harissa',
-    course: 'entree', timeMin: 35, difficulty: 1, kcal: 220, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 300, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['leger', 'economique'],
     ing: 'carotte 800 g, oeuf 2 u, olives 60 g, ail 2 u, citron 1 u, huile-olive 4 cs, harissa 1 cs, carvi 1 cc, sel 1 cc',
     timers: { 0: [1200, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'rouz-jerbi-riz-vapeur-agneau-epinards',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 560, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 870, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
     ing: 'riz 400 g, agneau 400 g, epinard 250 g, pois-chiches 265 g, oignon 150 g, persil 30 g, coriandre 30 g, concentre-tomate 70 g, huile-olive 6 cs, curcuma 1 cc, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'repos'], 3: [3600, 'feu'] },

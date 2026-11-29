@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'paczki-adaptes-beignets-confiture',
-    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 480, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 3, kcal: 1130, protein: 21, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'hiver'],
-    ing: 'farine 500 g, lait 200 ml, levure-boulangere 20 g, sucre 80 g, oeuf 3 u, beurre 60 g, sel 0.25 cc, confiture 250 g, huile-tournesol 1000 ml',
+    ing: 'farine 500 g, lait 200 ml, levure-boulangere 20 g, sucre 80 g, oeuf 3 u, beurre 60 g, sel 0.25 cc, confiture 250 g, huile-tournesol 7 cs',
     timers: { 0: [600, 'repos'], 1: [5400, 'repos'], 2: [1800, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Pączki adaptés, beignets polonais fourrés à la confiture',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'szarlotka-gateau-polonais-pommes-cannelle',
-    course: 'dessert', timeMin: 110, difficulty: 2, kcal: 520, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 110, difficulty: 2, kcal: 1090, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['automne', 'four'],
     ing: 'farine 350 g, beurre 200 g, sucre 150 g, oeuf 2 u, levure 10 g, pomme 1500 g, cannelle 2 cc',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 3: [3000, 'four'] },

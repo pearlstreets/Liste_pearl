@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'kongguksu-nouilles-froides-soja',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 520, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 660, protein: 33, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'boisson-soja 1000 ml, tofu 200 g, sesame 3 cs, sel 1 cc, nouilles 400 g, concombre 1 u, oeuf 2 u',
     timers: { 1: [540, 'feu'] },
@@ -297,7 +297,7 @@ module.exports = [
   },
   {
     id: 'gamja-jorim-pommes-de-terre-soja',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 210, protein: 4, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 300, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'pomme-de-terre 600 g, carotte 100 g, oignon 100 g, ail 2 u, sauce-soja 5 cs, sucre 20 g, miel 20 g, huile-tournesol 2 cs, huile-sesame 1 cs, sesame 1 cc',
     timers: { 1: [300, 'feu'], 2: [720, 'feu'], 3: [180, 'feu'] },

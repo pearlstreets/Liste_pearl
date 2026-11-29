@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'dal-makhani-lentilles-noires-haricots',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 590, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 750, protein: 29, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'lentilles 250 g, haricots-rouges 250 g, oignon 150 g, concentre-tomate 70 g, ail 4 u, gingembre 20 g, beurre 60 g, creme 100 ml, cumin 1 cc, garam-masala 2 cc, piment 0.5 cc, sel 1 cc, riz-basmati 280 g',
     timers: { 0: [2100, 'feu'], 2: [2400, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'naan-ail-coriandre-poele',
-    course: 'entree', timeMin: 100, difficulty: 2, kcal: 330, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 100, difficulty: 2, kcal: 560, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 400 g, yaourt 1 u, lait 120 ml, levure-boulangere 7 g, sucre 10 g, sel 1 cc, huile-tournesol 2 cs, ail 3 u, beurre 50 g, coriandre 15 g',
     timers: { 1: [3600, 'repos'], 3: [120, 'feu'] },
@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'pakoras-legumes-chutney-menthe',
-    course: 'entree', timeMin: 35, difficulty: 2, kcal: 360, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 2, kcal: 570, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine-pois-chiches 200 g, pomme-de-terre 200 g, chou-fleur 200 g, epinard 100 g, oignon 150 g, cumin 1 cc, curcuma 0.5 cc, piment 0.5 cc, sel 1 cc, huile-tournesol 500 ml, menthe 20 g, coriandre 20 g, yaourt 2 u, citron 1 u',
+    ing: 'farine-pois-chiches 200 g, pomme-de-terre 200 g, chou-fleur 200 g, epinard 100 g, oignon 150 g, cumin 1 cc, curcuma 0.5 cc, piment 0.5 cc, sel 1 cc, huile-tournesol 8 cs, menthe 20 g, coriandre 20 g, yaourt 2 u, citron 1 u',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ['Pakoras de légumes, chutney yaourt à la menthe',

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pimientos-de-padron-gros-sel',
-    course: 'entree', timeMin: 10, difficulty: 1, kcal: 110, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 10, difficulty: 1, kcal: 180, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete', 'leger'],
     ing: 'pimientos-padron 500 g, huile-olive 4 cs, sel 2 cc',
     timers: { 1: [300, 'feu'] },
@@ -63,7 +63,7 @@ module.exports = [
   },
   {
     id: 'escalivada-catalane-legumes-braises',
-    course: 'entree', timeMin: 70, difficulty: 1, kcal: 230, protein: 4, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 1, kcal: 400, protein: 7, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'four', 'leger'],
     ing: 'aubergine 600 g, poivron 500 g, oignon 300 g, ail 1 u, huile-olive 6 cs, sel 1 cc, pain-campagne 4 u',
     timers: { 0: [3000, 'four'], 1: [900, 'repos'] },
@@ -138,7 +138,7 @@ module.exports = [
   },
   {
     id: 'merluza-salsa-verde-palourdes',
-    course: 'plat', timeMin: 30, difficulty: 2, kcal: 380, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 2, kcal: 500, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'leger'],
     ing: 'merlu 700 g, palourde 400 g, ail 4 u, persil 30 g, farine 15 g, vin-blanc 150 ml, huile-olive 5 cs, sel 1 cc, pomme-de-terre 600 g',
     timers: { 0: [1200, 'feu'], 3: [480, 'feu'] },
@@ -286,9 +286,9 @@ module.exports = [
   },
   {
     id: 'torrijas-semaine-sainte-miel',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 420, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 610, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'printemps'],
-    ing: 'baguette 1 u, lait 500 ml, sucre 80 g, cannelle 2 cc, citron 1 u, oeuf 3 u, huile-tournesol 10 cs, miel 60 g',
+    ing: 'baguette 1 u, lait 500 ml, sucre 80 g, cannelle 2 cc, citron 1 u, oeuf 3 u, huile-tournesol 5 cs, miel 60 g',
     timers: { 0: [600, 'repos'], 2: [480, 'feu'] },
     t: {
       fr: ['Torrijas espagnoles au lait, à la cannelle et au miel',

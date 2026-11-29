@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'canard-laque-pekinois-crepes-maison',
-    course: 'plat', timeMin: 90, difficulty: 3, kcal: 640, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 3, kcal: 1190, protein: 54, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'magret-canard 3 u, miel 30 g, sauce-soja 3 cs, cinq-epices 1 cc, sel 1 cc, farine 250 g, huile-sesame 1 cs, sauce-hoisin 6 cs, concombre 1 u, oignon-nouveau 100 g',
     timers: { 0: [1800, 'repos'], 2: [600, 'four'] },
@@ -90,9 +90,9 @@ module.exports = [
   },
   {
     id: 'porc-aigre-doux-ananas-poivrons',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 590, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 1280, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'porc-filet 500 g, oeuf 1 u, sel 1 cc, sauce-soja 2 cs, maizena 6 cs, huile-tournesol 300 ml, ketchup 4 cs, vinaigre 3 cs, sucre 36 g, oignon 150 g, poivron 300 g, ananas 1 u, riz 300 g',
+    ing: 'porc-filet 500 g, oeuf 1 u, sel 1 cc, sauce-soja 2 cs, maizena 6 cs, huile-tournesol 16 cs, ketchup 4 cs, vinaigre 3 cs, sucre 36 g, oignon 150 g, poivron 300 g, ananas 1 u, riz 300 g',
     timers: { 1: [420, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ["Porc aigre-doux à l'ananas et aux poivrons",
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'baozi-vapeur-porc-chou-chinois',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 530, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 730, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'farine 500 g, levure-boulangere 7 g, sucre 20 g, lait 250 ml, chou-chinois 200 g, sel 1 cc, porc-hache 400 g, oignon-nouveau 50 g, gingembre 15 g, sauce-soja 2 cs, vin-shaoxing 1 cs, huile-sesame 1 cs',
     timers: { 0: [3600, 'repos'], 3: [1200, 'repos'], 4: [900, 'feu'] },

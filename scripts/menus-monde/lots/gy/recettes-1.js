@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'metemgee-guyanien-tubercules-coco-dumplings-morue',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1210, protein: 61, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'morue-salee 400 g, manioc 500 g, patate-douce 500 g, plantain 500 g, lait-coco 800 ml, oignon 150 g, ail 3 u, thym-frais 10 g, piment-frais 1 u, farine 150 g, sel 0.5 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 3: [1200, 'feu'], 4: [900, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'pine-tarts-guyaniens-triangles-confiture-ananas',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 430, protein: 5, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 680, protein: 10, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'ananas 1 u, sucre 100 g, cannelle 0.5 cc, muscade 0.25 cc, pate-brisee 2 u, oeuf 1 u',
     timers: { 0: [1500, 'feu'], 3: [1200, 'four'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'cheese-rolls-guyaniens-feuilletes-cheddar',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 520, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 710, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants', 'rapide'],
     ing: 'pate-feuilletee 2 u, cheddar 200 g, beurre 30 g, moutarde 1 cc, poivre 0.5 cc, oeuf 1 u',
     timers: { 3: [1080, 'four'] },

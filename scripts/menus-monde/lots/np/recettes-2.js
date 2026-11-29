@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chatamari-crepe-riz-newar-boeuf-oeuf',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 470, protein: 25, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 590, protein: 25, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine-riz 250 g, boeuf-hache 300 g, oeuf 4 u, oignon 100 g, tomate 150 g, piment-frais 1 u, ail 2 u, gingembre 10 g, cumin 1 cc, huile-tournesol 3 cs, sel 1 cc, coriandre 15 g',
     timers: { 0: [900, 'repos'], 3: [240, 'feu'] },

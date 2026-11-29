@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'encebollado-equatorien-thon-manioc-oignon-rouge',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 430, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 610, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['leger'],
     ing: 'steak-thon 600 g, manioc 600 g, oignon-rouge 300 g, oignon 100 g, tomate 300 g, citron-vert 4 u, coriandre 30 g, ail 3 u, cumin 1 cc, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [1500, 'feu'], 3: [480, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'locro-de-papa-equatorien-fromage-avocat',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 470, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 670, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique', 'enfants'],
     ing: 'pomme-de-terre 1200 g, oignon 150 g, ail 2 u, beurre 30 g, cumin 1 cc, paprika 1 cc, lait 250 ml, mozzarella 200 g, avocat 2 u, coriandre 15 g, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [1500, 'feu'], 2: [300, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'llapingachos-galettes-pommes-de-terre-fromage-sauce-cacahuete',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 680, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 930, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'pomme-de-terre 1000 g, beurre 30 g, paprika 1 cc, mozzarella 200 g, oignon-nouveau 60 g, huile-tournesol 3 cs, beurre-cacahuete 80 g, lait 150 ml, oeuf 4 u, avocat 2 u, tomate 200 g, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 2: [480, 'feu'], 3: [180, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'seco-de-pollo-equatorien-biere-orange-coriandre',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 780, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1080, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne'],
     ing: 'cuisse-poulet 1200 g, biere 330 ml, jus-orange 200 ml, tomate 300 g, poivron 150 g, oignon 200 g, ail 3 u, coriandre 40 g, cumin 1 cc, paprika 1 cc, huile-tournesol 4 cs, riz 300 g, plantain 500 g, sel 2 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [3300, 'feu'] },

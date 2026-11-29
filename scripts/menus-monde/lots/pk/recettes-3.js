@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'shami-kebab-boeuf-pois-casses-menthe',
-    course: 'entree', timeMin: 100, difficulty: 2, kcal: 380, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 100, difficulty: 2, kcal: 500, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'boeuf-paleron 500 g, pois-casses 150 g, oignon 150 g, ail 4 u, gingembre 20 g, cumin 1 cc, garam-masala 1 cc, piment 1 cc, oeuf 1 u, coriandre 15 g, menthe 10 g, huile-tournesol 4 cs, sel 1 cc',
     timers: { 0: [3600, 'feu'], 3: [360, 'feu'] },

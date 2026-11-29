@@ -240,9 +240,9 @@ module.exports = [
   },
   {
     id: 'scotch-eggs-chair-saucisse-chapelure',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 560, protein: 27, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 790, protein: 27, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'oeuf 5 u, saucisse 400 g, thym 1 cc, farine 50 g, chapelure 100 g, huile-tournesol 500 ml, moutarde 2 cs, sel 0.5 cc, poivre 0.5 cc',
+    ing: 'oeuf 5 u, saucisse 400 g, thym 1 cc, farine 50 g, chapelure 100 g, huile-tournesol 6 cs, moutarde 2 cs, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [360, 'feu'], 3: [420, 'feu'] },
     t: {
       fr: ['Scotch eggs, œufs mollets en chair à saucisse panée',
@@ -314,7 +314,7 @@ module.exports = [
   },
   {
     id: 'cock-a-leekie-poulet-poireaux-pruneaux',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 420, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 540, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'cuisse-poulet 1000 g, poireau 800 g, pruneau 120 g, riz 60 g, carotte 150 g, laurier 2 u, thym 1 cc, persil 15 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [2700, 'feu'], 2: [1200, 'feu'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'aloko-oeufs-omelette-tomate-piment',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 480, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 710, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'plantain 800 g, oeuf 6 u, oignon 100 g, tomate 150 g, piment-frais 1 u, huile-tournesol 300 ml, sel 1 cc, poivre 0.25 cc',
+    ing: 'plantain 800 g, oeuf 6 u, oignon 100 g, tomate 150 g, piment-frais 1 u, huile-tournesol 9 cs, sel 1 cc, poivre 0.25 cc',
     timers: { 0: [300, 'feu'], 1: [180, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ['Aloko œufs, bananes plantains frites et omelette',
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'claclo-beignets-banane-plantain',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 400, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 610, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'enfants'],
-    ing: 'plantain 800 g, farine 120 g, levure 1 cc, oignon 50 g, piment-frais 1 u, sel 0.5 cc, huile-tournesol 500 ml',
+    ing: 'plantain 800 g, farine 120 g, levure 1 cc, oignon 50 g, piment-frais 1 u, sel 0.5 cc, huile-tournesol 7 cs',
     timers: { 2: [300, 'feu'] },
     t: {
       fr: ['Claclo, beignets de banane plantain',
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'banane-braisee-cacahuetes-grillees',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 590, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'economique'],
     ing: 'plantain 1000 g, cacahuete 150 g, huile-tournesol 1 cs, sel 1 cc',
     timers: { 1: [1800, 'four'], 2: [300, 'feu'] },

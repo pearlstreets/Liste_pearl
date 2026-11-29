@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'paprikas-csirke-poulet-paprika-nokedli',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 650, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1070, protein: 52, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1200 g, oignon 300 g, poivron 200 g, tomate 200 g, huile-tournesol 3 cs, paprika 3 cs, creme-fraiche 200 ml, farine 320 g, oeuf 2 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [2700, 'feu'], 3: [300, 'feu'] },
@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'langos-galettes-frites-ail-creme-fromage',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 720, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 1010, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'pomme-de-terre 200 g, farine 500 g, levure-boulangere 10 g, sucre 5 g, lait 150 ml, sel 1 cc, huile-tournesol 1000 ml, ail 4 u, creme-fraiche 200 ml, fromage-rape 150 g',
+    ing: 'pomme-de-terre 200 g, farine 500 g, levure-boulangere 10 g, sucre 5 g, lait 150 ml, sel 1 cc, huile-tournesol 6 cs, ail 4 u, creme-fraiche 200 ml, fromage-rape 150 g',
     timers: { 0: [1200, 'feu'], 1: [3600, 'repos'] },
     t: {
       fr: ["Lángos, galettes hongroises frites à l'ail, crème et fromage",
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'tokfozelek-courgettes-aneth-oeuf-au-plat',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 300, protein: 14, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 430, protein: 14, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'rapide', 'economique', 'leger'],
     ing: 'courgette 1200 g, sel 1 cc, oignon 100 g, huile-tournesol 3 cs, farine 30 g, creme-fraiche 200 ml, paprika 1 cc, aneth 20 g, vinaigre 1 cs, sucre 5 g, oeuf 4 u',
     timers: { 0: [600, 'repos'], 1: [480, 'feu'], 2: [300, 'feu'] },

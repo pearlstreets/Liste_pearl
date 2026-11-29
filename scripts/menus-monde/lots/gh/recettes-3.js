@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'oto-puree-igname-huile-palme-oeufs-avocat',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 560, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 710, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'igname 1000 g, huile-palme 4 cs, oignon 100 g, sel 1 cc, oeuf 4 u, avocat 2 u',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'], 2: [180, 'feu'] },

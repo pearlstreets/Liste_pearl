@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gateau-magique-vanille',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 480, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 660, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'oeuf 4 u, sucre 150 g, sucre-vanille 1 cs, beurre 125 g, farine 115 g, lait 500 ml, sucre-glace 1 cs',
     timers: { 3: [3000, 'four'] },
@@ -229,7 +229,7 @@ module.exports = [
     id: 'bugnes-lyonnaises-fleur-oranger',
     course: 'dessert', timeMin: 100, difficulty: 2, kcal: 450, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
-    ing: 'farine 250 g, sucre 30 g, levure 1 cc, oeuf 2 u, beurre 50 g, eau-fleur-oranger 1 cs, huile-tournesol 500 ml, sucre-glace 3 cs',
+    ing: 'farine 250 g, sucre 30 g, levure 1 cc, oeuf 2 u, beurre 50 g, eau-fleur-oranger 1 cs, huile-tournesol 3 cs, sucre-glace 3 cs',
     timers: { 1: [3600, 'repos'] },
     t: {
       fr: ["Bugnes lyonnaises à la fleur d'oranger",
@@ -314,7 +314,7 @@ module.exports = [
   },
   {
     id: 'cupcakes-vanille-glacage-beurre',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 620, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 890, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'beurre 200 g, sucre 120 g, sucre-vanille 1 cs, oeuf 2 u, farine 150 g, levure 1 cc, lait 60 ml, sucre-glace 200 g',
     timers: { 2: [1200, 'four'] },

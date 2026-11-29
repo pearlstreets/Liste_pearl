@@ -239,7 +239,7 @@ module.exports = [
   },
   {
     id: 'glamorgan-sausages-cheddar-poireau',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 470, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 600, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'poireau 150 g, beurre 20 g, chapelure 200 g, cheddar 150 g, persil 15 g, thym 0.5 cc, moutarde 1 cc, oeuf 3 u, huile-tournesol 4 cs, salade 1 u, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 2: [1800, 'repos'], 4: [480, 'feu'] },
@@ -326,7 +326,7 @@ module.exports = [
   },
   {
     id: 'coronation-chicken-poulet-curry-abricots-riz',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 560, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 750, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'poulet-filet 600 g, bouillon 1 u, riz 250 g, amande-effilee 30 g, mayonnaise 120 g, yaourt 1 u, curry 2 cc, abricot-sec 60 g, raisins-secs 40 g, citron 1 u, salade 1 u, sel 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [180, 'feu'], 3: [1800, 'repos'] },

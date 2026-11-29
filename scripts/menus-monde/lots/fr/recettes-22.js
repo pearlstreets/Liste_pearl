@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'profiteroles-glace-vanille-sauce-chocolat',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 640, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 1000, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'farine 150 g, beurre 100 g, oeuf 4 u, sucre 10 g, sel 0.25 cc, glace-vanille 500 ml, chocolat-noir 150 g, creme 200 ml',
     timers: { 2: [1500, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'eclairs-chocolat-creme-patissiere-cacao',
-    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 560, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 960, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'farine 150 g, beurre 120 g, oeuf 8 u, sucre 110 g, sel 0.25 cc, lait 500 ml, maizena 4 cs, cacao 15 g, chocolat-noir 150 g',
     timers: { 2: [1800, 'four'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'choux-chantilly-vanille-sucre-glace',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 500, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 770, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'ete'],
     ing: 'farine 150 g, beurre 100 g, oeuf 4 u, sucre 10 g, sel 0.25 cc, creme 400 ml, sucre-glace 4 cs, vanille 1 cc',
     timers: { 2: [1800, 'four'] },
@@ -266,7 +266,7 @@ module.exports = [
   },
   {
     id: 'paris-brest-creme-mousseline-praline-noisette',
-    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 690, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 1290, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'farine 150 g, beurre 250 g, oeuf 6 u, sucre 210 g, sel 0.25 cc, noisette 150 g, lait 300 ml, maizena 2 cs, amande-effilee 30 g, sucre-glace 1 cs',
     timers: { 1: [2100, 'four'] },
@@ -354,7 +354,7 @@ module.exports = [
   },
   {
     id: 'chouquettes-sucre-perle',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 330, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 510, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'farine 150 g, beurre 100 g, oeuf 5 u, sucre 10 g, sel 0.25 cc, sucre-perle 80 g',
     timers: { 3: [1500, 'four'] },

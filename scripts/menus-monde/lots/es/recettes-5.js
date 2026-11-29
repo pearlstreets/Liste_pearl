@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ajo-blanco-malaga-amandes-raisin',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 420, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 690, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'sans-cuisson'],
     ing: 'amande 200 g, pain-campagne 3 u, ail 1 u, huile-olive 8 cs, vinaigre 2 cs, sel 1 cc, raisin 200 g',
     timers: { 2: [3600, 'repos'] },
@@ -78,7 +78,7 @@ module.exports = [
     id: 'berenjenas-con-miel-aubergines-frites-miel',
     course: 'entree', timeMin: 50, difficulty: 2, kcal: 330, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'aubergine 600 g, lait 500 ml, farine 100 g, huile-tournesol 500 ml, miel 60 g, sel 1 cc',
+    ing: 'aubergine 600 g, lait 500 ml, farine 100 g, huile-tournesol 5 cs, miel 60 g, sel 1 cc',
     timers: { 0: [1800, 'repos'], 2: [180, 'feu'] },
     t: {
       fr: ["Berenjenas con miel, aubergines frites au miel à l'andalouse",
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'rabo-de-toro-queue-boeuf-vin-rouge',
-    course: 'plat', timeMin: 240, difficulty: 2, kcal: 620, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 240, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'queue-boeuf 1500 g, oignon 300 g, carotte 200 g, poivron 150 g, ail 3 u, tomate-concassee 400 g, vin-rouge 500 ml, laurier 2 u, farine 30 g, huile-olive 5 cs, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'], 3: [10800, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'bacalao-a-la-vizcaina-morue-poivrons',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 430, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 700, protein: 75, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'morue-salee 600 g, oignon 400 g, poivron 300 g, ail 3 u, tomate-concassee 200 g, paprika 2 cc, pain-campagne 1 u, huile-olive 8 cs',
     timers: { 1: [1800, 'feu'], 2: [600, 'feu'], 4: [600, 'feu'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'mandazi-beignets-coco-cardamome',
-    course: 'petit-dejeuner', timeMin: 90, difficulty: 2, kcal: 420, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 90, difficulty: 2, kcal: 800, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'farine 500 g, lait-coco 300 ml, sucre 80 g, levure-boulangere 1 cc, cardamome 1 cc, sel 0.25 cc, huile-tournesol 50 cs',
+    ing: 'farine 500 g, lait-coco 300 ml, sucre 80 g, levure-boulangere 1 cc, cardamome 1 cc, sel 0.25 cc, huile-tournesol 4 cs',
     timers: { 1: [3600, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ["Mandazi, beignets kényans au lait de coco et à la cardamome",
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'kuku-paka-poulet-grille-sauce-coco-curcuma',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 910, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'cuisse-poulet 1000 g, lait-coco 400 ml, oignon 200 g, tomate 300 g, ail 4 u, gingembre 20 g, curcuma 1 cc, cumin 1 cc, piment-frais 1 u, citron 1 u, coriandre 20 g, huile-tournesol 2 cs, sel 1.5 cc, riz 300 g',
     timers: { 1: [1800, 'four'], 3: [900, 'feu'] },

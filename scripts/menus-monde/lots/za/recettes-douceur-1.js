@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'souskluitjies-boulettes-sauce-cannelle-sud-africaines',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 420, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 530, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'enfants', 'economique'],
     ing: 'farine 200 g, levure 2 cc, oeuf 1 u, lait 150 ml, beurre 80 g, sucre 150 g, cannelle 2 cc, citron 1 u, sel 1 cc',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'crunchies-barres-avoine-coco-miel-sud-africaines',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 410, protein: 6, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 820, protein: 11, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch', 'enfants', 'economique'],
     ing: 'flocons-avoine 200 g, noix-coco-rapee 80 g, farine 120 g, sucre-roux 4 cs, beurre 150 g, miel 60 g, bicarbonate 1 cc',
     timers: { 2: [1200, 'four'] },

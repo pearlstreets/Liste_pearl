@@ -4,7 +4,7 @@ module.exports = [
     id: 'taameya-falafels-egyptiens-feves-herbes',
     course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 420, protein: 14, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique'],
-    ing: 'feves 530 g, oignon 100 g, ail 3 u, persil 50 g, coriandre 50 g, aneth 30 g, farine-pois-chiches 60 g, cumin 1 cc, sel 1 cc, sesame 2 cs, huile-tournesol 500 ml',
+    ing: 'feves 530 g, oignon 100 g, ail 3 u, persil 50 g, coriandre 50 g, aneth 30 g, farine-pois-chiches 60 g, cumin 1 cc, sel 1 cc, sesame 2 cs, huile-tournesol 6 cs',
     timers: { 1: [1200, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ["Ta'ameya adaptée, falafels égyptiens du matin aux fèves et aux herbes",

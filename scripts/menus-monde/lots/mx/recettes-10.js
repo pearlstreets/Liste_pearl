@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'capirotada-pain-sirop-cannelle-cacahuetes',
-    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 480, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 600, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'economique', 'printemps'],
     ing: 'sucre-roux 150 g, cannelle 1 cc, baguette 1 u, beurre 50 g, raisins-secs 60 g, cacahuete 60 g, feta 60 g',
     timers: { 0: [600, 'feu'], 1: [600, 'four'], 3: [1800, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'conchas-brioches-mexicaines-sucrees',
-    course: 'petit-dejeuner', timeMin: 180, difficulty: 3, kcal: 520, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 180, difficulty: 3, kcal: 1090, protein: 21, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 600 g, sucre 200 g, levure-boulangere 10 g, sel 1 cc, lait 200 ml, oeuf 2 u, vanille 1 cc, beurre 150 g, cacao 10 g',
     timers: { 1: [5400, 'repos'], 3: [2700, 'repos'], 4: [1080, 'four'] },
@@ -239,7 +239,7 @@ module.exports = [
   },
   {
     id: 'polvorones-biscuits-noix-sucres',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 520, protein: 6, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 870, protein: 9, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'enfants', 'hiver'],
     ing: 'noix 100 g, sucre 100 g, beurre 200 g, vanille 1 cc, farine 250 g, sel 0.25 cc',
     timers: { 1: [1800, 'repos'], 2: [900, 'four'] },

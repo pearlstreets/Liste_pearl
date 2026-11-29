@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'ribs-travers-porc-laques-barbecue',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 820, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 670, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete', 'batch'],
     ing: 'travers-porc 1600 g, sauce-barbecue 8 cs, vinaigre-cidre 2 cs, sucre-roux 3 cs, ail 2 u, paprika 2 cc, sel 2 cc, poivre 1 cc',
     timers: { 1: [9000, 'four'], 3: [900, 'four'] },
@@ -301,7 +301,7 @@ module.exports = [
   },
   {
     id: 'buffalo-wings-ailes-poulet-sauce-roquefort',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 620, protein: 45, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 610, protein: 45, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'ailes-poulet 1200 g, beurre 60 g, roquefort 60 g, yaourt-grec 1 u, celeri-branche 200 g, carotte 200 g, ail 1 u, maizena 2 cs, vinaigre 3 cs, piment 1 cc, paprika 2 cc, sel 1 cc',
     timers: { 0: [2700, 'four'], 1: [180, 'feu'] },

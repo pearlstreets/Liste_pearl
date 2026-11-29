@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'gateau-basque-creme-patissiere-rhum',
-    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 620, protein: 12, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 980, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'farine 250 g, sucre 200 g, beurre 150 g, oeuf 4 u, amande-poudre 60 g, levure 1 cc, sel 0.25 cc, lait 400 ml, maizena 3 cs, vanille 1 cc, rhum 20 ml',
     timers: { 1: [1800, 'repos'], 3: [2400, 'four'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'caneles-bordelais-vanille-rhum',
-    course: 'dessert', timeMin: 85, difficulty: 3, kcal: 480, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 85, difficulty: 3, kcal: 640, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'lait 500 ml, beurre 70 g, gousse-vanille 1 u, sucre 250 g, farine 100 g, oeuf 4 u, rhum 50 ml',
     timers: { 3: [3600, 'four'] },
@@ -300,7 +300,7 @@ module.exports = [
   },
   {
     id: 'mouclade-charentaise-curry-moules',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 450, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 560, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['automne'],
     ing: 'moule 2000 g, echalote 100 g, ail 2 u, beurre 30 g, vin-blanc 200 ml, curry 1 cc, creme-fraiche 200 ml, oeuf 1 u, persil 20 g, poivre 0.5 cc, baguette 1 u',
     timers: { 1: [300, 'feu'], 2: [300, 'feu'] },

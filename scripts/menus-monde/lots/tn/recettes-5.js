@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mermez-agneau-pois-chiches-sauce-rouge',
-    course: 'plat', timeMin: 95, difficulty: 1, kcal: 560, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 95, difficulty: 1, kcal: 700, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 800 g, pois-chiches 530 g, oignon 150 g, ail 4 u, concentre-tomate 140 g, huile-olive 4 cs, harissa 1 cs, paprika 1 cc, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [3600, 'feu'], 2: [1200, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'hlalem-soupe-agneau-pates-haricots-blancs',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 450, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 600, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 300 g, pates 200 g, pois-chiches 265 g, haricots-blancs 265 g, epinard 250 g, celeri-branche 100 g, oignon 100 g, ail 2 u, concentre-tomate 70 g, citron 1 u, huile-olive 3 cs, harissa 1 cs, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2400, 'feu'], 2: [900, 'feu'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'bkaila-boeuf-epinards-confits-haricots-blancs',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 520, protein: 40, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 770, protein: 40, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 600 g, epinard 1000 g, haricots-blancs 530 g, oignon 150 g, ail 6 u, menthe 30 g, huile-olive 10 cs, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2700, 'feu'], 2: [3600, 'feu'], 3: [900, 'feu'] },

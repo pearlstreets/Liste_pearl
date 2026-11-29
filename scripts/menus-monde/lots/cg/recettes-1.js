@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'lituma-puree-plantain-mur-palme-cacahuetes',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 630, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'plantain 1200 g, huile-palme 3 cs, cacahuete 80 g, oignon 100 g, sel 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [300, 'feu'] },

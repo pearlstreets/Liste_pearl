@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'galbitang-bouillon-cotes-boeuf-navet',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 800, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'plat-cotes-boeuf 1000 g, navet 400 g, oignon 150 g, ail 6 u, gingembre 15 g, dangmyeon 60 g, oignon-nouveau 30 g, sauce-soja 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 1: [3600, 'feu'], 2: [1200, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'oi-muchim-concombre-epice-gochugaru',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 50, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 70, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger', 'ete', 'sans-cuisson'],
     ing: 'concombre 2 u, sel 1 cc, gochugaru 1 cs, ail 1 u, vinaigre 1 cs, sucre 10 g, oignon-nouveau 15 g, huile-sesame 1 cc, sesame 1 cc',
     timers: { 0: [900, 'repos'] },

@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'arroz-caldo-riz-poulet-gingembre-safran',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 480, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 610, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'ail 6 u, huile-tournesol 3 cs, gingembre 40 g, oignon 100 g, cuisse-poulet 600 g, riz 200 g, bouillon 2 u, safran 0.25 cc, sel 1 cc, poivre 0.5 cc, oeuf 4 u, oignon-nouveau 50 g, citron-vert 2 u',
     timers: { 0: [120, 'feu'], 1: [600, 'feu'], 2: [1800, 'feu'], 3: [540, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'menudo-philippin-porc-tomate-pommes-de-terre',
-    course: 'plat', timeMin: 95, difficulty: 1, kcal: 640, protein: 40, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 95, difficulty: 1, kcal: 1020, protein: 51, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'porc-echine 800 g, sauce-soja 3 cs, citron-vert 1 u, oignon 150 g, ail 4 u, huile-tournesol 2 cs, tomate-concassee 400 g, concentre-tomate 70 g, laurier 2 u, pomme-de-terre 400 g, carotte 200 g, poivron 150 g, pois-chiches 200 g, raisins-secs 50 g, sucre-roux 1 cc, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [360, 'feu'], 2: [1800, 'feu'], 3: [1200, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'ginataang-gulay-courge-haricots-lait-coco',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 430, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 580, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['automne', 'economique'],
     ing: 'oignon 100 g, ail 3 u, gingembre 20 g, huile-tournesol 1 cs, courge 600 g, lait-coco 400 ml, aubergine 300 g, haricot-vert 250 g, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [180, 'feu'], 1: [600, 'feu'], 2: [600, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'poulet-inasal-grille-citronnelle-vinaigre',
-    course: 'plat', timeMin: 230, difficulty: 2, kcal: 590, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 230, difficulty: 2, kcal: 790, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'four'],
     ing: 'cuisse-poulet 1000 g, citronnelle 3 u, gingembre 30 g, ail 6 u, vinaigre 6 cs, citron-vert 3 u, sucre-roux 1 cs, sel 1 cc, poivre 1 cc, huile-tournesol 4 cs, paprika 2 cc, riz 300 g',
     timers: { 0: [10800, 'repos'], 1: [60, 'feu'], 2: [2100, 'four'] },

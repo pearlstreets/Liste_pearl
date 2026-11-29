@@ -3,7 +3,7 @@
 module.exports = [
   {
     id: 'pabellon-criollo-boeuf-effiloche-haricots-noirs-plantain',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 900, protein: 50, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1280, protein: 69, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['batch', 'hiver'],
     ing: 'boeuf-paleron 800 g, haricots-noirs 300 g, riz 300 g, plantain 600 g, oignon 300 g, poivron 200 g, tomate 300 g, ail 4 u, cumin 2 cc, sucre-roux 1 cs, huile-tournesol 6 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [5400, 'feu'], 1: [900, 'feu'], 2: [900, 'feu'], 3: [360, 'feu'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'arepas-reina-pepiada-poulet-avocat',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 640, protein: 35, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 830, protein: 35, leftoverOk: true, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine-mais-precuite 400 g, poulet-filet 500 g, avocat 2 u, mayonnaise 4 cs, citron-vert 1 u, oignon 100 g, coriandre 30 g, ail 1 u, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 2: [840, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'asado-negro-venezuelien-boeuf-caramel-vin-rouge',
-    course: 'plat', timeMin: 240, difficulty: 2, kcal: 640, protein: 56, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 240, difficulty: 2, kcal: 980, protein: 71, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1200 g, sucre-roux 80 g, oignon 300 g, poivron 150 g, ail 4 u, vin-rouge 250 ml, tomate 200 g, huile-tournesol 3 cs, sel 1.5 cc, poivre 1 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 2: [9000, 'feu'], 3: [600, 'feu'] },

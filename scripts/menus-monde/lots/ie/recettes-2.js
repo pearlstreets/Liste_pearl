@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bacon-and-cabbage-petit-sale-sauce-persil',
-    course: 'plat', timeMin: 160, difficulty: 1, kcal: 780, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 160, difficulty: 1, kcal: 1250, protein: 67, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'petit-sale 1200 g, laurier 2 u, poivre 1 cc, pomme-de-terre 1000 g, chou-vert 800 g, beurre 40 g, farine 40 g, lait 500 ml, persil 30 g, sel 0.5 cc',
     timers: { 0: [3600, 'repos'], 1: [3600, 'feu'], 2: [1500, 'feu'], 3: [300, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'seafood-chowder-irlandais-poissons-crevettes',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 520, protein: 42, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 700, protein: 54, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'poireau 200 g, carotte 150 g, celeri-branche 100 g, beurre 40 g, farine 30 g, vin-blanc 100 ml, lait 500 ml, pomme-de-terre 400 g, cabillaud 300 g, saumon 200 g, haddock 200 g, crevette 200 g, creme 200 ml, persil 15 g, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [360, 'feu'], 1: [900, 'feu'], 2: [420, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'barmbrack-cake-raisins-secs-orange',
-    course: 'dessert', timeMin: 200, difficulty: 1, kcal: 560, protein: 9, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 200, difficulty: 1, kcal: 750, protein: 9, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'automne'],
     ing: 'raisins-secs 300 g, sucre-roux 150 g, jus-orange 300 ml, oeuf 1 u, farine 250 g, levure 2 cc, cannelle 1 cc, muscade 0.5 cc, beurre 40 g',
     timers: { 0: [7200, 'repos'], 2: [3600, 'four'] },

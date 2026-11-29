@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'kolokotes-chaussons-potiron-boulgour-raisins',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 420, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 90, difficulty: 2, kcal: 800, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne', 'hiver'],
     ing: 'farine 400 g, huile-olive 8 cs, potiron 600 g, boulgour 80 g, raisins-secs 60 g, sucre 30 g, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 4: [1800, 'four'] },

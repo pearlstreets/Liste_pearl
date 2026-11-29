@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lablabi-pois-chiches-cumin-oeuf-mollet',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 520, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 670, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique', 'rapide'],
     ing: 'pois-chiches 795 g, ail 4 u, baguette 1 u, oeuf 4 u, citron 1 u, harissa 2 cs, huile-olive 4 cs, cumin 2 cc, sel 1 cc',
     timers: { 0: [900, 'feu'], 1: [360, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ojja-merguez-poivrons-oeufs-harissa',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 480, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 630, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'merguez 400 g, oeuf 6 u, tomate 600 g, poivron 300 g, ail 3 u, concentre-tomate 70 g, harissa 1 cs, huile-olive 3 cs, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 2: [900, 'feu'], 3: [300, 'feu'] },
@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'couscous-sfaxien-poisson-legumes',
-    course: 'plat', timeMin: 70, difficulty: 3, kcal: 640, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 3, kcal: 1000, protein: 55, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'semoule 500 g, merlu 800 g, oignon 150 g, tomate 400 g, concentre-tomate 70 g, carotte 300 g, pomme-de-terre 300 g, courge 300 g, piment-frais 2 u, ail 3 u, citron 1 u, huile-olive 6 cs, harissa 1 cs, curcuma 1 cc, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'] },
@@ -310,7 +310,7 @@ module.exports = [
   },
   {
     id: 'kafteji-legumes-frits-hache-oeuf',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 460, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 590, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'pomme-de-terre 500 g, poivron 300 g, courge 300 g, tomate 300 g, oeuf 4 u, harissa 1 cs, huile-tournesol 10 cs, carvi 1 cc, sel 1 cc, poivre 0.5 cc',
     t: {

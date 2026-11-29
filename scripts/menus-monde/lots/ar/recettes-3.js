@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'revuelto-gramajo-oeufs-pommes-paille-jambon-petits-pois',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 560, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 720, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
-    ing: 'pomme-de-terre 600 g, huile-tournesol 300 ml, beurre 20 g, oignon 150 g, jambon-blanc 200 g, petits-pois 100 g, oeuf 6 u, sel 1 cc, poivre 0.5 cc, persil 10 g',
+    ing: 'pomme-de-terre 600 g, huile-tournesol 10 cs, beurre 20 g, oignon 150 g, jambon-blanc 200 g, petits-pois 100 g, oeuf 6 u, sel 1 cc, poivre 0.5 cc, persil 10 g',
     t: {
       fr: ['Revuelto gramajo, œufs brouillés, pommes paille, jambon et petits pois',
         "Couper les pommes de terre en fins bâtonnets, les rincer, les sécher et les frire 4 à 5 minutes dans l'huile chaude jusqu'à ce qu'elles soient dorées.",
@@ -211,7 +211,7 @@ module.exports = [
   },
   {
     id: 'pastel-de-papa-argentin-boeuf-hache-puree',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 880, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants', 'hiver'],
     ing: 'pomme-de-terre 1200 g, lait 150 ml, beurre 40 g, muscade 0.25 cc, sel 1.5 cc, oeuf 3 u, huile-tournesol 2 cs, oignon 200 g, poivron 150 g, boeuf-hache 600 g, paprika 1 cc, cumin 0.5 cc, olives 60 g, raisins-secs 40 g, sucre 10 g',
     timers: { 0: [1500, 'feu'], 3: [1200, 'four'] },
@@ -286,7 +286,7 @@ module.exports = [
   },
   {
     id: 'guiso-de-lentejas-argentin-chorizo-courge',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 580, protein: 30, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 850, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'huile-tournesol 2 cs, lardons 150 g, chorizo 150 g, oignon 150 g, poivron 150 g, carotte 150 g, ail 2 u, paprika 1 cc, cumin 0.5 cc, laurier 1 u, tomate-concassee 400 g, lentilles 400 g, pomme-de-terre 400 g, courge 300 g, bouillon 1 u, sel 1 cc',
     timers: { 2: [2700, 'feu'] },

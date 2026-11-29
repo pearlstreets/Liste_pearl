@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'papadzules-oeufs-sauce-graines-courge',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 520, protein: 25, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 710, protein: 25, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'oeuf 6 u, graines-courge 150 g, bouillon 1 u, sel 1 cc, tomate 400 g, oignon 80 g, piment-frais 1 u, huile-tournesol 1 cs, tortilla-mais 12 u',
     timers: { 0: [600, 'feu'], 1: [240, 'feu'], 2: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'panuchos-haricots-noirs-poulet-oignon-marine',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 650, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 850, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
     ing: 'haricots-noirs 200 g, sel 2 cc, oignon-rouge 200 g, orange 200 g, citron-vert 2 u, origan 0.5 cc, poulet-filet 400 g, masa-harina 300 g, huile-tournesol 4 cs, salade 1 u, tomate 200 g, avocat 1 u',
     timers: { 0: [5400, 'feu'], 1: [1800, 'repos'], 2: [900, 'feu'] },

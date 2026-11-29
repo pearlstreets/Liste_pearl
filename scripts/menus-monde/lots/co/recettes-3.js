@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'arroz-con-coco-titote-dorade-frite-caraibe',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 850, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1160, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
-    ing: 'lait-coco 800 ml, riz 300 g, sucre-roux 2 cs, raisins-secs 50 g, dorade 4 u, citron-vert 2 u, farine 50 g, ail 2 u, huile-tournesol 300 ml, sel 2 cc',
+    ing: 'lait-coco 800 ml, riz 300 g, sucre-roux 2 cs, raisins-secs 50 g, dorade 4 u, citron-vert 2 u, farine 50 g, ail 2 u, huile-tournesol 7 cs, sel 2 cc',
     timers: { 0: [1080, 'feu'], 1: [1200, 'feu'], 3: [660, 'feu'] },
     t: {
       fr: ['Arroz con coco titoté et dorade frite de la côte caraïbe',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'cazuela-de-mariscos-colombienne-coco',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 620, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 970, protein: 60, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'crevette 300 g, calamar 400 g, palourde 500 g, colin 400 g, lait-coco 400 ml, creme 200 ml, tomate 300 g, oignon 150 g, poivron 150 g, ail 3 u, vin-blanc 100 ml, paprika 1 cc, cumin 0.5 cc, beurre 30 g, coriandre 30 g, riz 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [120, 'feu'], 2: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'natilla-colombienne-sucre-roux-cannelle-coco',
-    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 380, protein: 8, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 590, protein: 8, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['hiver', 'enfants'],
     ing: 'lait 1000 ml, maizena 120 g, sucre-roux 200 g, cannelle 1 cc, noix-coco-rapee 50 g, raisins-secs 50 g, beurre 20 g, sel 0.25 cc',
     timers: { 2: [900, 'feu'], 3: [7200, 'repos'] },
@@ -301,7 +301,7 @@ module.exports = [
     id: 'bunuelos-colombiens-fromage-tapioca',
     course: 'petit-dejeuner', timeMin: 35, difficulty: 2, kcal: 420, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'feta 250 g, fecule-tapioca 100 g, maizena 50 g, sucre 20 g, oeuf 1 u, levure 1 cc, huile-tournesol 800 ml',
+    ing: 'feta 250 g, fecule-tapioca 100 g, maizena 50 g, sucre 20 g, oeuf 1 u, levure 1 cc, huile-tournesol 3 cs',
     timers: { 2: [540, 'feu'] },
     t: {
       fr: ['Buñuelos colombiens au fromage et à la fécule de tapioca',

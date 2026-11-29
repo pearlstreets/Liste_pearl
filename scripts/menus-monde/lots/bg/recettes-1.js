@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'bob-chorba-soupe-haricots-blancs-menthe-poivron',
-    course: 'plat', timeMin: 120, difficulty: 1, kcal: 380, protein: 18, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 1, kcal: 270, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'haricots-blancs 400 g, oignon 150 g, carotte 150 g, poivron 150 g, tomate-concassee 400 g, menthe 15 g, paprika 2 cc, huile-tournesol 3 cs, sel 1 cc',
     timers: { 0: [43200, 'repos'], 1: [3600, 'feu'], 3: [1500, 'feu'] },

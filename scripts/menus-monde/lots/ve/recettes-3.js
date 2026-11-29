@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cachitos-de-jamon-petits-pains-croissants-jambon',
-    course: 'petit-dejeuner', timeMin: 140, difficulty: 2, kcal: 620, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 140, difficulty: 2, kcal: 840, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants', 'batch'],
     ing: 'farine 500 g, levure-boulangere 10 g, sucre 50 g, sel 1 cc, lait 200 ml, beurre 80 g, oeuf 2 u, jambon-blanc 400 g',
     timers: { 0: [3600, 'repos'], 2: [1800, 'repos'], 3: [1140, 'four'] },

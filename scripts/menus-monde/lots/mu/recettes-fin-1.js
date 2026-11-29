@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'gato-patate-mauricien-coco-cardamome',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 480, protein: 6, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 860, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'patate-douce 600 g, farine 150 g, noix-coco-rapee 150 g, sucre 100 g, cardamome 1 cc, vanille 1 cc, huile-tournesol 500 ml',
+    ing: 'patate-douce 600 g, farine 150 g, noix-coco-rapee 150 g, sucre 100 g, cardamome 1 cc, vanille 1 cc, huile-tournesol 7 cs',
     timers: { 0: [1200, 'feu'], 1: [300, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Gato patate mauricien, chaussons frits de patate douce farcis à la noix de coco',

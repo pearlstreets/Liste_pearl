@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'poulet-kadai-poivrons-tomates',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 590, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 820, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne'],
     ing: 'cuisse-poulet 800 g, poivron 300 g, oignon 200 g, tomate 400 g, ail 4 u, gingembre 20 g, cumin 1 cc, paprika 2 cc, piment 0.5 cc, garam-masala 2 cc, curcuma 0.5 cc, huile-tournesol 3 cs, coriandre 15 g, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [480, 'feu'], 2: [1200, 'feu'], 3: [300, 'feu'] },
@@ -227,7 +227,7 @@ module.exports = [
     id: 'poisson-amritsari-cabillaud-frit-epices',
     course: 'plat', timeMin: 45, difficulty: 2, kcal: 470, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'cabillaud 700 g, farine-pois-chiches 120 g, citron 2 u, ail 3 u, gingembre 20 g, piment 1 cc, curcuma 0.5 cc, garam-masala 1 cc, cumin 1 cc, sel 1 cc, huile-tournesol 500 ml, oignon-rouge 150 g, menthe 15 g',
+    ing: 'cabillaud 700 g, farine-pois-chiches 120 g, citron 2 u, ail 3 u, gingembre 20 g, piment 1 cc, curcuma 0.5 cc, garam-masala 1 cc, cumin 1 cc, sel 1 cc, huile-tournesol 8 cs, oignon-rouge 150 g, menthe 15 g',
     timers: { 0: [1200, 'repos'], 2: [240, 'feu'] },
     t: {
       fr: ['Poisson amritsari, cabillaud frit en pâte épicée',

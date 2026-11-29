@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'faina-buenos-aires-galette-farine-pois-chiches-four',
-    course: 'entree', timeMin: 90, difficulty: 1, kcal: 290, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 90, difficulty: 1, kcal: 400, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'four'],
     ing: 'farine-pois-chiches 250 g, huile-olive 5 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'repos'], 3: [1080, 'four'] },
@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'noquis-del-29-gnocchi-maison-tuco-boeuf',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 680, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 940, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique', 'hiver'],
     ing: 'pomme-de-terre 1000 g, farine 300 g, oeuf 1 u, sel 2 cc, muscade 0.25 cc, boeuf-hache 400 g, oignon 150 g, carotte 100 g, ail 2 u, tomate-concassee 800 g, huile-olive 3 cs, laurier 2 u, origan 1 cc, poivre 0.5 cc, parmesan 60 g',
     timers: { 0: [2700, 'feu'], 1: [1500, 'feu'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'pollo-al-disco-poulet-mijote-vin-blanc-poivrons-pommes-de-terre',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 610, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 790, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'ete'],
     ing: 'cuisse-poulet 1200 g, oignon 300 g, poivron 300 g, carotte 200 g, ail 3 u, pomme-de-terre 600 g, vin-blanc 250 ml, tomate-concassee 400 g, huile-tournesol 3 cs, paprika 2 cc, origan 1 cc, laurier 2 u, sel 2 cc, poivre 0.5 cc, persil 15 g',
     timers: { 3: [2400, 'feu'] },

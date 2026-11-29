@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'boerewors-roll-adapte-saucisse-spirale-tomato-smoor',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 780, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 1140, protein: 39, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'saucisse 800 g, vinaigre 1 cs, muscade 0.25 cc, poivre 0.5 cc, oignon 300 g, tomate 400 g, sucre 10 g, piment 0.5 cc, huile-tournesol 2 cs, sel 1 cc, baguette 2 u',
     timers: { 1: [900, 'feu'], 2: [900, 'four'] },
@@ -239,7 +239,7 @@ module.exports = [
   },
   {
     id: 'chakalaka-ragout-haricots-legumes-epices',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 380, protein: 14, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 540, protein: 18, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'haricots-blancs 530 g, oignon 200 g, ail 2 u, gingembre 15 g, poivron 300 g, carotte 300 g, tomate-concassee 400 g, curry 1 cs, piment 1 cc, huile-tournesol 3 cs, sel 1 cc, pain-campagne 8 u',
     timers: { 1: [480, 'feu'], 2: [900, 'feu'] },

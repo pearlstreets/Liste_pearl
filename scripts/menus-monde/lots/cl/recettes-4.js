@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pollo-arvejado-poulet-mijote-petits-pois-carottes-riz',
-    course: 'plat', timeMin: 65, difficulty: 1, kcal: 680, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 1, kcal: 910, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'cuisse-poulet 1200 g, sel 2 cc, poivre 0.5 cc, huile-tournesol 2 cs, oignon 200 g, ail 2 u, carotte 300 g, paprika 1 cc, origan 1 cc, vin-blanc 200 ml, petits-pois 400 g, riz 300 g, persil 15 g',
     timers: { 1: [1800, 'feu'], 2: [900, 'feu'] },
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'calzones-rotos-beignets-chiliens-noues-citron-sucre',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 790, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, levure 2 cc, sel 0.25 cc, citron 1 u, beurre 50 g, oeuf 2 u, sucre 120 g, lait 60 ml, huile-tournesol 500 ml',
+    ing: 'farine 400 g, levure 2 cc, sel 0.25 cc, citron 1 u, beurre 50 g, oeuf 2 u, sucre 120 g, lait 60 ml, huile-tournesol 5 cs',
     timers: { 0: [900, 'repos'] },
     t: {
       fr: ['Calzones rotos, beignets chiliens noués au citron et au sucre',
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'mote-con-huesillo-adapte-ble-abricots-secs-sirop-sucre-roux',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 420, protein: 7, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 560, protein: 9, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'abricot-sec 300 g, ble-grains 200 g, sucre-roux 200 g, cannelle 1 cc, citron 1 u',
     timers: { 1: [2700, 'feu'], 2: [1200, 'feu'] },

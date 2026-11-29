@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'agedashi-tofu-dashi',
-    course: 'entree', timeMin: 30, difficulty: 2, kcal: 230, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 2, kcal: 480, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'tofu 400 g, maizena 4 cs, huile-tournesol 8 cs, dashi 1 cc, sauce-soja 3 cs, mirin 3 cs, gingembre 20 g, oignon-nouveau 20 g',
     timers: { 0: [900, 'repos'], 2: [210, 'feu'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'yakgwa-biscuits-miel-gingembre-frits',
-    course: 'dessert', timeMin: 420, difficulty: 3, kcal: 450, protein: 5, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 420, difficulty: 3, kcal: 730, protein: 7, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['hiver', 'batch'],
-    ing: 'miel 250 g, gingembre 30 g, farine 250 g, sel 0.25 cc, huile-sesame 4 cs, huile-tournesol 1000 ml, pignons-de-pin 20 g',
+    ing: 'miel 250 g, gingembre 30 g, farine 250 g, sel 0.25 cc, huile-sesame 4 cs, huile-tournesol 4 cs, pignons-de-pin 20 g',
     timers: { 0: [300, 'feu'], 2: [900, 'feu'], 3: [21600, 'repos'] },
     t: {
       fr: ['Yakgwa, biscuits coréens frits au miel et au gingembre',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'yaksik-riz-gluant-dattes-noix-cannelle',
-    course: 'dessert', timeMin: 250, difficulty: 2, kcal: 470, protein: 8, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 250, difficulty: 2, kcal: 780, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['automne', 'batch'],
     ing: 'riz-gluant 400 g, sucre-roux 100 g, sauce-soja 2 cs, huile-sesame 2 cs, miel 60 g, cannelle 1 cc, datte 100 g, noix 50 g, pignons-de-pin 30 g',
     timers: { 0: [10800, 'repos'], 1: [1800, 'feu'], 3: [1800, 'feu'] },

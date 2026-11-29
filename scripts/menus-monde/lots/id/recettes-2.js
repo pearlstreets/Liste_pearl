@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ayam-bakar-poulet-grille-kecap-manis',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 620, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 750, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'four'],
     ing: 'cuisse-poulet 1000 g, kecap-manis 5 cs, echalote 80 g, ail 4 u, gingembre 20 g, curcuma 1 cc, citronnelle 1 u, sucre-roux 1 cs, citron-vert 1 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g, concombre 1 u',
     timers: { 0: [120, 'feu'], 1: [1500, 'feu'], 2: [600, 'four'] },
@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'ayam-penyet-poulet-ecrase-sambal-tomate',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 720, protein: 52, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1300, protein: 52, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'cuisse-poulet 1000 g, ail 4 u, gingembre 20 g, curcuma 1 cc, citronnelle 1 u, laurier 2 u, sel 2 cc, huile-tournesol 400 ml, tofu 200 g, piment-frais 6 u, tomate 200 g, echalote 80 g, sucre-roux 1 cs, citron-vert 1 u, chou 200 g, concombre 1 u, riz 300 g',
+    ing: 'cuisse-poulet 1000 g, ail 4 u, gingembre 20 g, curcuma 1 cc, citronnelle 1 u, laurier 2 u, sel 2 cc, huile-tournesol 16 cs, tofu 200 g, piment-frais 6 u, tomate 200 g, echalote 80 g, sucre-roux 1 cs, citron-vert 1 u, chou 200 g, concombre 1 u, riz 300 g',
     timers: { 0: [1500, 'feu'], 1: [480, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Ayam penyet, poulet frit écrasé et sambal à la tomate',
@@ -312,9 +312,9 @@ module.exports = [
   },
   {
     id: 'sambal-goreng-kentang-pommes-de-terre-oeufs',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 540, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 980, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
-    ing: 'pomme-de-terre 800 g, oeuf 4 u, piment-frais 4 u, echalote 100 g, ail 3 u, tomate 200 g, citronnelle 1 u, laurier 2 u, kecap-manis 2 cs, sucre-roux 1 cs, tamarin 1 cc, huile-tournesol 300 ml, sel 1 cc, riz 300 g',
+    ing: 'pomme-de-terre 800 g, oeuf 4 u, piment-frais 4 u, echalote 100 g, ail 3 u, tomate 200 g, citronnelle 1 u, laurier 2 u, kecap-manis 2 cs, sucre-roux 1 cs, tamarin 1 cc, huile-tournesol 12 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [540, 'feu'], 2: [480, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Sambal goreng kentang, pommes de terre et œufs au sambal',

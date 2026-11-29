@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'stew-chicken-belizien-recado-sucre-brun-riz',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 870, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'cuisse-poulet 1200 g, oignon 200 g, poivron 150 g, tomate 200 g, ail 4 u, paprika 2 cc, cumin 1 cc, origan 1 cc, poivre 1 cc, vinaigre 2 cs, sucre-roux 2 cs, huile-tournesol 3 cs, bouillon 1 u, sel 1.5 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 1: [480, 'feu'], 2: [2400, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'hudut-garifuna-poisson-bouillon-coco-plantain-pile',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 33, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 930, protein: 33, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'colin 700 g, lait-coco 800 ml, plantain 1200 g, oignon 150 g, ail 3 u, piment-frais 1 u, thym-frais 10 g, citron-vert 1 u, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 3: [1200, 'feu'] },
@@ -165,7 +165,7 @@ module.exports = [
     id: 'panades-beliziennes-chaussons-mais-thon-curtido',
     course: 'entree', timeMin: 70, difficulty: 2, kcal: 470, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete'],
-    ing: 'masa-harina 300 g, thon-conserve 280 g, oignon 150 g, tomate 100 g, piment-frais 1 u, vinaigre 60 ml, origan 1 cc, sel 1.5 cc, huile-tournesol 500 ml',
+    ing: 'masa-harina 300 g, thon-conserve 280 g, oignon 150 g, tomate 100 g, piment-frais 1 u, vinaigre 60 ml, origan 1 cc, sel 1.5 cc, huile-tournesol 6 cs',
     timers: { 0: [1800, 'repos'], 4: [210, 'feu'] },
     t: {
       fr: ['Panades béliziennes, chaussons de maïs frits au thon et curtido d’oignon',
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'johnny-cakes-beliziens-lait-coco-four',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 560, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 800, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants', 'rapide'],
     ing: 'farine 500 g, levure 4 cc, sel 1 cc, sucre 30 g, beurre 100 g, lait-coco 300 ml',
     timers: { 3: [1140, 'four'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'coconut-crust-belizien-chaussons-coco-muscade',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 490, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 930, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'pate-brisee 2 u, noix-coco-rapee 200 g, sucre 120 g, muscade 0.5 cc, gingembre-poudre 0.5 cc, vanille 1 cc, oeuf 1 u',
     timers: { 0: [600, 'feu'], 3: [1500, 'four'] },

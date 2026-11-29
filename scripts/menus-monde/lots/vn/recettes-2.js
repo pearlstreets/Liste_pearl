@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ca-kho-to-poisson-caramel-eau-coco',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 380, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 530, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'cabillaud 700 g, sucre 48 g, nuoc-mam 5 cs, echalote 60 g, ail 3 u, poivre 1 cc, huile-tournesol 1 cs, piment-frais 1 u, eau-de-coco 250 ml, oignon-nouveau 40 g, riz 300 g',
     timers: { 0: [1200, 'repos'], 2: [1500, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'ga-xao-sa-ot-poulet-citronnelle-piment',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 450, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 580, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'poulet-filet 600 g, citronnelle 3 u, ail 3 u, echalote 50 g, piment-frais 2 u, nuoc-mam 3 cs, sucre 12 g, curcuma 0.5 cc, huile-tournesol 3 cs, oignon 150 g, coriandre 15 g, riz 300 g',
     timers: { 0: [900, 'repos'], 2: [660, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'ga-kho-gung-poulet-gingembre-caramel',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 470, protein: 35, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 700, protein: 35, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'cuisse-poulet 1000 g, gingembre 60 g, echalote 50 g, ail 3 u, sucre 36 g, nuoc-mam 4 cs, poivre 1 cc, huile-tournesol 1 cs, oignon-nouveau 40 g, riz 300 g',
     timers: { 0: [900, 'repos'], 1: [300, 'feu'], 2: [1500, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'bo-kho-ragout-boeuf-citronnelle-carottes',
-    course: 'plat', timeMin: 160, difficulty: 2, kcal: 520, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 160, difficulty: 2, kcal: 900, protein: 67, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'boeuf-paleron 1000 g, carotte 400 g, citronnelle 3 u, gingembre 30 g, ail 4 u, echalote 60 g, badiane 4 g, cannelle 1 cc, paprika 1 cc, concentre-tomate 40 g, nuoc-mam 4 cs, sucre 12 g, huile-tournesol 2 cs, eau-de-coco 500 ml, basilic 15 g, baguette 2 u',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 2: [7200, 'feu'] },

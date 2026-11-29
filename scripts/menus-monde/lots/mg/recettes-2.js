@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lasary-legioma-achards-legumes-curcuma',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 130, protein: 3, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 230, protein: 3, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['batch', 'economique'],
     ing: 'carotte 300 g, chou 300 g, haricot-vert 200 g, oignon 100 g, ail 2 u, gingembre 15 g, piment-frais 1 u, vinaigre 6 cs, curcuma 1 cc, huile-tournesol 4 cs, sel 1 cc',
     timers: { 1: [120, 'feu'], 3: [7200, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sakay-pate-piment-gingembre-ail-malgache',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 90, protein: 1, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 220, protein: 1, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['rapide', 'batch'],
     ing: 'piment-frais 8 u, gingembre 40 g, ail 4 u, huile-tournesol 6 cs, sel 1 cc',
     t: {
@@ -136,7 +136,7 @@ module.exports = [
   },
   {
     id: 'mofo-gasy-adapte-galettes-riz-coco',
-    course: 'petit-dejeuner', timeMin: 30, difficulty: 2, kcal: 380, protein: 4, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 30, difficulty: 2, kcal: 510, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine-riz 300 g, lait-coco 200 ml, sucre 80 g, levure-boulangere 1 cc, sel 0.25 cc, huile-tournesol 2 cs',
     timers: { 1: [7200, 'repos'], 2: [480, 'feu'] },
@@ -210,7 +210,7 @@ module.exports = [
   },
   {
     id: 'koba-adapte-cacahuetes-banane-farine-riz',
-    course: 'dessert', timeMin: 210, difficulty: 2, kcal: 520, protein: 14, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 210, difficulty: 2, kcal: 770, protein: 19, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['batch'],
     ing: 'cacahuete 250 g, farine-riz 200 g, sucre-roux 150 g, banane 300 g',
     timers: { 3: [10800, 'feu'] },

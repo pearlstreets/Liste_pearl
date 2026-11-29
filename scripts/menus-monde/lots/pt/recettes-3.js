@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cataplana-algarve-palourdes-gambas-chourico',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 430, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'palourde 800 g, gambas 400 g, chorizo 100 g, oignon 200 g, poivron 200 g, tomate 400 g, ail 3 u, vin-blanc 150 ml, coriandre 20 g, huile-olive 4 cs, sel 1 cc, pain-campagne 4 u',
     timers: { 1: [600, 'feu'], 2: [600, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sardinhas-assadas-salade-poivrons',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 510, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 690, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'sardine-fraiche 1000 g, sel 3 cc, poivron 400 g, oignon 100 g, pomme-de-terre 600 g, huile-olive 6 cs, vinaigre 2 cs, pain-campagne 4 u',
     timers: { 0: [1800, 'repos'], 3: [480, 'feu'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'carne-de-porco-a-alentejana-palourdes',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 680, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 980, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'porc-echine 700 g, palourde 600 g, vin-blanc 250 ml, paprika 2 cc, ail 4 u, laurier 2 u, pomme-de-terre 700 g, coriandre 20 g, citron 1 u, huile-olive 4 cs, huile-tournesol 8 cs, sel 1 cc',
     timers: { 0: [3600, 'repos'], 2: [900, 'feu'], 3: [480, 'feu'] },
