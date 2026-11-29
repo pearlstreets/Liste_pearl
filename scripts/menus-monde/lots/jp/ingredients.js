@@ -62,4 +62,11 @@ module.exports = {
       ja: 'あんこ', ar: 'معجون فاصولياء الأزوكي الحلو (أنكو)', th: 'ถั่วแดงกวน (อังโกะ)',
     },
   },
+  matcha: {
+    fiche: { emoji: '🍵', aisle: 'epicerie', pricePerKgOrL: 250, pack: { qty: 30, unit: 'g', label: 'boîte' }, pantry: true },
+    noms: {
+      fr: 'Thé matcha en poudre', en: 'Matcha green tea powder', de: 'Matcha-Pulver', es: 'Té matcha en polvo', it: 'Tè matcha in polvere',
+      pt: 'Chá matcha em pó', nl: 'Matchapoeder', sv: 'Matchapulver', ru: 'Порошковый чай матча', zh: '抹茶粉', ja: '抹茶', ar: 'مسحوق شاي الماتشا', th: 'ผงมัทฉะ',
+    },
+  },
 };

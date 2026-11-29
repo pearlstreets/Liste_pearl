@@ -132,7 +132,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | cg | cg | 5 | écrit, contrôle OK |
 | pr | pr | 5 | écrit, contrôle OK |
 | sv | sv | 5 | écrit, contrôle OK |
-| fr | fr | 20 | écrit, contrôle OK |
+| fr | fr | 84 | écrit, contrôle OK |
 | mn | mn | 5 | écrit, contrôle OK |
 | af | af | 5 | écrit, contrôle OK |
 | ae | ae | 5 | écrit, contrôle OK |

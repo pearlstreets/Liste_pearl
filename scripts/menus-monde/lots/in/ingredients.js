@@ -49,4 +49,12 @@ module.exports = {
       ja: 'ポハ（平たい米）', ar: 'أرز مفلطح (بوها)', th: 'ข้าวเม่าแบน (โปฮา)',
     },
   },
+  'the-noir': {
+    fiche: { emoji: '🫖', aisle: 'epicerie', pricePerKgOrL: 30, pack: { qty: 100, unit: 'g', label: 'boîte' }, pantry: true },
+    noms: {
+      fr: 'Thé noir en vrac', en: 'Loose black tea', de: 'Schwarzer Tee (lose)', es: 'Té negro a granel', it: 'Tè nero sfuso',
+      pt: 'Chá preto a granel', nl: 'Losse zwarte thee', sv: 'Svart te (löst)', ru: 'Чёрный листовой чай', zh: '散装红茶',
+      ja: '紅茶（茶葉）', ar: 'شاي أسود سائب', th: 'ใบชาดำ',
+    },
+  },
 };
