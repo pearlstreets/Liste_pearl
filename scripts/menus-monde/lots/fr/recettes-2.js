@@ -79,7 +79,7 @@ module.exports = [
     course: 'plat', timeMin: 60, difficulty: 2, kcal: 530, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'morue-salee 500 g, pomme-de-terre 400 g, lait 300 ml, ail 3 u, huile-olive 8 cs, laurier 1 u, thym 1 cc, poivre 0.5 cc, baguette 1 u, salade 1 u',
-    timers: { 0: [86400, 'repos'], 1: [480, 'feu'], 3: [600, 'four'] },
+    timers: { 1: [480, 'feu'], 3: [600, 'four'] },
     oven: 220,
     t: {
       fr: ["Brandade de morue parmentière à la nîmoise",

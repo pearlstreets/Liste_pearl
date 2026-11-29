@@ -27,13 +27,13 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | pt | pt | 20 | écrit, contrôle OK |
 | ma | ma | 20 | écrit, contrôle OK |
 | lb | lb | 20 | écrit, contrôle OK |
-| tr | tr | 20 | écrit, contrôle OK |
+| tr | tr | 35 | écrit, contrôle OK |
 | gr | gr | 32 | écrit, contrôle OK |
 | br | br | 20 | écrit, contrôle OK |
 | pe | pe | 20 | écrit, contrôle OK |
 | id | id | 20 | écrit, contrôle OK |
 | my | my | 15 | écrit, contrôle OK |
-| us | us | 25 | écrit, contrôle OK |
+| us | us | 40 | écrit, contrôle OK |
 | ca | ca | 15 | écrit, contrôle OK |
 | et | et | 15 | écrit, contrôle OK |
 | ng | ng | 20 | écrit, contrôle OK |
