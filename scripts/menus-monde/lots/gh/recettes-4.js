@@ -244,7 +244,7 @@ module.exports = [
     t: {
       fr: ["Agbeli kaklo, beignets de manioc ghanéens à l'oignon et au piment",
         'Éplucher et râper finement le manioc, puis le presser fortement dans un torchon pour en retirer le jus.',
-        "Mélanger la pulpe avec l'oignon râpé, le piment haché finement et le sel, puis former des petits boudins de 8 cm.",
+        "Mélanger la pulpe avec l'oignon râpé, le piment haché finement et le sel, puis former des petits rouleaux de 8 cm.",
         "Les frire 8 minutes dans l'huile chaude, en plusieurs fois, jusqu'à ce qu'ils soient bien dorés, puis les égoutter."],
       en: ['Agbeli kaklo, Ghanaian cassava fritters with onion and chili',
         'Peel and finely grate the cassava, then squeeze it hard in a cloth to remove the juice.',
