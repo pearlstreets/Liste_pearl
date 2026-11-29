@@ -157,7 +157,7 @@ module.exports = [
     t: {
       fr: ['Mutta roast du Kerala, œufs durs au masala d’oignons',
         "Cuire les œufs 10 minutes à l'eau bouillante, les écaler et les entailler légèrement.",
-        "Chauffer l'huile, y faire éclater les graines de moutarde, ajouter les oignons émincés, le gingembre, l'ail et les piments, et cuire 15 minutes jusqu'à ce qu'ils soient bien dorés.",
+        "Chauffer l'huile, y faire crépiter les graines de sénevé, ajouter les oignons émincés, le gingembre, l'ail et les piments, et cuire 15 minutes jusqu'à ce qu'ils soient bien dorés.",
         "Ajouter la tomate hachée, le curcuma, le paprika, le garam masala et le sel, et cuire 5 minutes jusqu'à obtenir une sauce épaisse.",
         'Ajouter les œufs, les enrober de masala 3 minutes à feu doux et servir avec le riz cuit.'],
       en: ['Kerala mutta roast, hard-boiled eggs in onion masala',
