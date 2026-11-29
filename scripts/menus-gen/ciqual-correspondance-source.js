@@ -3,7 +3,10 @@
 // le code aliment Ciqual 2020 retenu (table M ci-dessous), une liste de codes (le premier fournit chaque
 // valeur, les suivants comblent les manques) ou null (aucun aliment assez proche). Les notes de lecture et
 // les choix relus viennent de scripts/menus-gen/sources/ciqual-notes.json.
-// Usage : node scripts/menus-gen/ciqual-correspondance-source.js   (puis node scripts/menus-gen/ciqual.js <dossier-xml>)
+// Ingrédients ajoutés le 29/11/2026 (recettes du monde) : table M2025 ci-dessous, codes de la table Ciqual 2025
+// (doi:10.57745/RDMHWY), écrits { "ciqual2025": code } ; null = aucun aliment Ciqual 2025 assez proche.
+// Usage : node scripts/menus-gen/ciqual-correspondance-source.js
+//   (puis node scripts/menus-gen/ciqual.js [<dossier-xml-2020>] --ciqual2025 <dossier-xml-2025>)
 'use strict';
 
 const M = {
@@ -325,6 +328,143 @@ const M = {
   'vinaigre-cidre': 11090,
   'yaourt-grec': 19860,
 };
+// Codes de la table Ciqual 2025 : ingrédients sans valeur jusqu'ici (recettes du monde surtout). Produit tel
+// qu'il est vendu, cru en général ; choix relus un à un le 29/11/2026, notes dans ciqual-notes.json.
+const M2025 = {
+  agar: null, // fiche Ciqual 2025 du séché sans glucides ni fibres
+  'petit-sale': 28550,
+  estragon: 11050,
+  burrata: 12072,
+  'gousse-vanille': null, // fiche Ciqual 2025 sans énergie ni macronutriments
+  'pate-tikka-masala': 11202,
+  'sauce-huitre': 11223,
+  gombo: 58100,
+  niebe: null,
+  mil: 9330,
+  'poudre-baobab': null,
+  'huile-palme': 16150,
+  provolone: 12716,
+  moule: 10014,
+  'sucre-perle': 31016,
+  'haricots-noirs': 20525,
+  'farine-manioc': 54035,
+  'fecule-tapioca': 4000,
+  'pulpe-acai': null,
+  'lait-concentre-sucre': 19027,
+  'fromage-grains': null,
+  plantain: 53100,
+  attieke: null,
+  manioc: 54031,
+  'pulpe-palme': null,
+  taro: 53200,
+  'porc-hache': 28472,
+  'poitrine-porc': 28002,
+  'sauce-hoisin': null,
+  'cinq-epices': null,
+  'poivre-sichuan': null,
+  'feuilles-wonton': null,
+  'vinaigre-noir': 11018,
+  'vin-shaoxing': 1026,
+  'farine-mais-precuite': 9545,
+  'pois-angole': 20527,
+  bicarbonate: 11507,
+  frik: 51510,
+  safran: 11039,
+  poulpe: 10018,
+  'encre-seiche': null,
+  'pimientos-padron': 20151,
+  'farine-teff': null,
+  berbere: null,
+  'poudre-colombo': null,
+  'kecap-manis': 11216,
+  tempeh: 20917,
+  paneer: null,
+  cardamome: 11075,
+  'graines-moutarde': null,
+  tamarin: 13080,
+  'lait-en-poudre': 19021,
+  'riz-aplati': 9100,
+  kashk: null,
+  'melasse-grenade': null,
+  'citron-seche': null,
+  'epine-vinette': null,
+  'eau-rose': null,
+  skyr: null,
+  'farine-seigle': 9533,
+  'piment-jamaique': null,
+  'queue-boeuf': 6311,
+  sumac: null,
+  nori: 20987,
+  mirin: null,
+  'pate-miso': 20916,
+  dashi: null,
+  udon: null,
+  soba: null,
+  'farine-riz-gluant': 9520,
+  'pate-azuki': null,
+  kimchi: null,
+  gochujang: null,
+  gochugaru: 11088,
+  doenjang: 20916,
+  tteok: null,
+  dangmyeon: 9902,
+  'plat-cotes-boeuf': 6122,
+  'pate-campagne': 8211,
+  moghrabieh: 9681,
+  'feuilles-vigne': null,
+  kefir: 19865,
+  'orge-perle': 9321,
+  'hareng-marine': 26010,
+  'pain-seigle': 7125,
+  fenugrec: 11077,
+  'citron-confit': null,
+  khlii: null,
+  fonio: null,
+  'the-vert': 18076,
+  'graines-coriandre': 11026,
+  'tortilla-mais': 7813,
+  'masa-harina': 9545,
+  'piments-sees': 11088,
+  'epi-mais': 20108,
+  'graines-courge': 15064,
+  igname: 53502,
+  'chou-kale': 20346,
+  'pousses-bambou': 20188,
+  'pate-aji-amarillo': null,
+  'dulce-de-leche': 31040,
+  'morue-salee': 26098,
+  chouchou: 13128,
+  'ble-grains': 9060,
+  'aile-raie': 26052,
+  huitre: 10011,
+  'papaye-verte': null, // seule fiche Ciqual 2025 (Martinique) sans glucides, énergie incohérente
+  'riz-gluant': 9100,
+  'vermicelles-mungo': 9902,
+  carvi: 11064,
+  'poudre-mloukhia': 51500,
+  'ailes-poulet': 36023,
+  'travers-porc': 28400,
+  badiane: null,
+  'farine-riz': 9520,
+  'pate-tamarin': null,
+  'haricots-mungo': 20530,
+  'extrait-pandan': null,
+  'sucre-glace': 31016,
+  'pralines-roses': 31052,
+  'biscuits-cuiller': 24430,
+  'fruits-confits': null,
+  'creme-marrons': 15013,
+  'farine-complete': 9415,
+  'farine-epeautre': 9480,
+  'perles-tapioca': 4000,
+  'the-noir': 18076,
+  matcha: 18076,
+  'huile-argan': 17900,
+  'graines-pavot': 11061,
+  'fleurs-hibiscus': null,
+  'pate-kadaif': 23445,
+  'cafe-moulu': 18003,
+};
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
@@ -341,12 +481,16 @@ cs.forEach(([k, v], i) =>
 );
 l.push(' },');
 const ks = Object.keys(I);
+const corr = (k) => {
+  if (M2025[k] === undefined || (M2025[k] === null && M[k] === null)) return M[k];
+  return M2025[k] === null ? null : { ciqual2025: M2025[k] };
+};
 ks.forEach((k, i) =>
-  l.push(` ${JSON.stringify(k)}: ${JSON.stringify(M[k])}${i < ks.length - 1 ? ',' : ''}`)
+  l.push(` ${JSON.stringify(k)}: ${JSON.stringify(corr(k))}${i < ks.length - 1 ? ',' : ''}`)
 );
 l.push('}', '');
 fs.writeFileSync(root + '/scripts/menus-gen/sources/ciqual-correspondance.json', l.join('\n'));
 console.log(
   ks.length,
-  ks.filter((k) => M[k] === undefined)
+  ks.filter((k) => corr(k) === undefined)
 );
