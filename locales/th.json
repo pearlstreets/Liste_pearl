@@ -1524,7 +1524,24 @@
       "plat": "จานหลัก",
       "entree": "อาหารเรียกน้ำย่อย",
       "dessert": "ของหวาน",
-      "petit-dejeuner": "อาหารเช้า"
+      "petit-dejeuner": "อาหารเช้า",
+      "boisson": "เครื่องดื่ม"
+    },
+    "group": {
+      "petit-dejeuner": "อาหารเช้า",
+      "entrees": "ของว่างและอาหารเรียกน้ำย่อย",
+      "soupes": "ซุป",
+      "salades": "สลัด",
+      "viandes": "เนื้อสัตว์และสัตว์ปีก",
+      "poissons": "ปลาและอาหารทะเล",
+      "vegetarien": "อาหารมังสวิรัติ",
+      "pates-riz": "พาสต้า ข้าว และเส้น",
+      "tartes-pizzas": "พาย พิซซ่า และแซนด์วิช",
+      "accompagnements": "เครื่องเคียง",
+      "desserts": "ของหวาน",
+      "gateaux": "เค้กและขนมอบ",
+      "fruits": "ผลไม้",
+      "boissons": "เครื่องดื่ม"
     },
     "share": {
       "for": "สำหรับ {{count}} ท่าน",

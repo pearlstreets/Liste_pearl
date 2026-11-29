@@ -408,11 +408,14 @@ function principaux(lignes) {
 }
 // Sous-categorie (colonne sub) : le format des lots ne la porte pas ; deduite du type de repas, du titre et des ingredients.
 const SUBS = genMeta.SUBS;
+if (!Array.isArray(genMeta.COURSES) || genMeta.COURSES.some((x, i) => COURSES[i] !== x))
+  err(`COURSES du catalogue genere ${JSON.stringify(genMeta.COURSES)} : doivent prefixer ${JSON.stringify(COURSES)}`);
 function sousCategorie(r, titreFr) {
   const t = ` ${norm(titreFr)} `;
   const a = (re) => re.test(t);
   if (r.course === 'dessert') return a(/ (gateau|gateaux|cake|cakes|biscuits?|cookies?|brownies?|muffins?|tarte|tartes|madeleines?|financiers?) /) ? 'gateaux' : 'desserts';
   if (r.course === 'petit-dejeuner') return 'petit_dejeuner';
+  if (r.course === 'boisson') return 'boissons';
   let mer = false;
   let viande = false;
   for (const l of r.ingredients) {
@@ -532,7 +535,7 @@ const meta = {
   PAIR_BITS,
   TIMER_W,
   FIELDS,
-  COURSES: genMeta.COURSES,
+  COURSES, // ceux de gen en préfixe, puis boisson (lots de boissons du monde)
   SUBS,
   TAGS: genMeta.TAGS,
   ALG_KEYS: genMeta.ALG_KEYS,
@@ -625,3 +628,6 @@ if (N) {
 console.log(`Ecrit : ${resume}`);
 console.log(`${path.relative(ROOT, SORTIE)} : ${sorties.size} fichier(s) ; CDN : ${N ? `${fichiersCdn.size} fichier(s) dans ${path.relative(ROOT, path.join(CDN, HASH))}` : 'rien (aucune recette)'}`);
 if (nouveaux) console.log(`${nouveaux} id(s) ajoute(s) au registre ${path.relative(ROOT, REGISTRE)}`);
+// groupes de l'écran Découvrir (data/menus/groupes.js), recalculés sur le segment qui vient d'être écrit
+if (SORTIE === path.join(DATA, 'monde') || SORTIE === path.join(DATA, 'monde-fixture'))
+  require('./build-groupes').main(SORTIE === path.join(DATA, 'monde') ? [] : ['--fixture']);

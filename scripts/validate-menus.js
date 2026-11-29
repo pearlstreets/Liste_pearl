@@ -163,7 +163,12 @@ function validerCatalogue() {
   ok(loaders.NB_BLOCS === nBlocs, 'loaders : NB_BLOCS different de ceil(N / SHARD)', `${loaders.NB_BLOCS} contre ${nBlocs}`);
   ok(JSON.stringify(meta.FIELDS) === JSON.stringify(FIELDS_ATTENDUS), 'meta : FIELDS different du contrat', JSON.stringify(meta.FIELDS));
   ok(JSON.stringify(meta.TAGS) === JSON.stringify(TAGS), 'meta : TAGS different de la liste du validateur', '');
-  ok(JSON.stringify(meta.COURSES) === JSON.stringify(COURSES), 'meta : COURSES different', '');
+  // COURSES du catalogue genere : prefixe de ceux des regles (boisson n'arrive que par le segment monde)
+  ok(
+    Array.isArray(meta.COURSES) && meta.COURSES.length >= 1 && meta.COURSES.every((c, i) => COURSES[i] === c),
+    'meta : COURSES different',
+    ''
+  );
   ok(JSON.stringify(meta.ALG_KEYS) === JSON.stringify(ALG_ATTENDUS), 'meta : ALG_KEYS different', '');
   const SUBS = Array.isArray(meta.SUBS) ? meta.SUBS : [];
   const FAMILLES = typeof meta.FAMILIES === 'string' ? meta.FAMILIES.split('\n') : [];

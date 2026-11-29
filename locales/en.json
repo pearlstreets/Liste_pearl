@@ -1540,7 +1540,24 @@
       "plat": "Main course",
       "entree": "Starter",
       "dessert": "Dessert",
-      "petit-dejeuner": "Breakfast"
+      "petit-dejeuner": "Breakfast",
+      "boisson": "Drink"
+    },
+    "group": {
+      "petit-dejeuner": "Breakfast",
+      "entrees": "Starters and appetizers",
+      "soupes": "Soups",
+      "salades": "Salads",
+      "viandes": "Meat and poultry",
+      "poissons": "Fish and seafood",
+      "vegetarien": "Vegetarian dishes",
+      "pates-riz": "Pasta, rice and noodles",
+      "tartes-pizzas": "Tarts, pizzas and sandwiches",
+      "accompagnements": "Side dishes",
+      "desserts": "Desserts",
+      "gateaux": "Cakes and pastries",
+      "fruits": "Fruit",
+      "boissons": "Drinks"
     },
     "share": {
       "for": "For {{count}} people",

@@ -1538,7 +1538,24 @@
       "plat": "Hoofdgerecht",
       "entree": "Voorgerecht",
       "dessert": "Dessert",
-      "petit-dejeuner": "Ontbijt"
+      "petit-dejeuner": "Ontbijt",
+      "boisson": "Drank"
+    },
+    "group": {
+      "petit-dejeuner": "Ontbijt",
+      "entrees": "Voorgerechten en hapjes",
+      "soupes": "Soepen",
+      "salades": "Salades",
+      "viandes": "Vlees en gevogelte",
+      "poissons": "Vis en zeevruchten",
+      "vegetarien": "Vegetarische gerechten",
+      "pates-riz": "Pasta, rijst en noedels",
+      "tartes-pizzas": "Hartige taarten, pizza's en sandwiches",
+      "accompagnements": "Bijgerechten",
+      "desserts": "Desserts",
+      "gateaux": "Taart en gebak",
+      "fruits": "Fruit",
+      "boissons": "Dranken"
     },
     "share": {
       "for": "Voor {{count}} personen",

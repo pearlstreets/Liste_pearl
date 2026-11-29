@@ -1538,7 +1538,24 @@
       "plat": "Hauptgericht",
       "entree": "Vorspeise",
       "dessert": "Dessert",
-      "petit-dejeuner": "Frühstück"
+      "petit-dejeuner": "Frühstück",
+      "boisson": "Getränk"
+    },
+    "group": {
+      "petit-dejeuner": "Frühstück",
+      "entrees": "Vorspeisen und Häppchen",
+      "soupes": "Suppen",
+      "salades": "Salate",
+      "viandes": "Fleisch und Geflügel",
+      "poissons": "Fisch und Meeresfrüchte",
+      "vegetarien": "Vegetarische Gerichte",
+      "pates-riz": "Pasta, Reis und Nudeln",
+      "tartes-pizzas": "Quiches, Pizzas und Sandwiches",
+      "accompagnements": "Beilagen",
+      "desserts": "Desserts",
+      "gateaux": "Kuchen und Gebäck",
+      "fruits": "Obst",
+      "boissons": "Getränke"
     },
     "share": {
       "for": "Für {{count}} Personen",

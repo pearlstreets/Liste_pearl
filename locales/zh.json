@@ -1524,7 +1524,24 @@
       "plat": "主菜",
       "entree": "前菜",
       "dessert": "甜点",
-      "petit-dejeuner": "早餐"
+      "petit-dejeuner": "早餐",
+      "boisson": "饮品"
+    },
+    "group": {
+      "petit-dejeuner": "早餐",
+      "entrees": "前菜和开胃菜",
+      "soupes": "汤",
+      "salades": "沙拉",
+      "viandes": "肉类和禽类",
+      "poissons": "鱼和海鲜",
+      "vegetarien": "素食菜肴",
+      "pates-riz": "意面、米饭和面条",
+      "tartes-pizzas": "咸派、披萨和三明治",
+      "accompagnements": "配菜",
+      "desserts": "甜点",
+      "gateaux": "蛋糕和糕点",
+      "fruits": "水果",
+      "boissons": "饮品"
     },
     "share": {
       "for": "适用于 {{count}} 人",

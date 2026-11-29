@@ -14,7 +14,8 @@ module.exports = {
   "plat",
   "entree",
   "dessert",
-  "petit-dejeuner"
+  "petit-dejeuner",
+  "boisson"
  ],
  "SUBS": [
   "soupes",

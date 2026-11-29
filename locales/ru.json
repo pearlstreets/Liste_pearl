@@ -1558,7 +1558,24 @@
       "plat": "Основное блюдо",
       "entree": "Закуска",
       "dessert": "Десерт",
-      "petit-dejeuner": "Завтрак"
+      "petit-dejeuner": "Завтрак",
+      "boisson": "Напиток"
+    },
+    "group": {
+      "petit-dejeuner": "Завтрак",
+      "entrees": "Закуски",
+      "soupes": "Супы",
+      "salades": "Салаты",
+      "viandes": "Мясо и птица",
+      "poissons": "Рыба и морепродукты",
+      "vegetarien": "Вегетарианские блюда",
+      "pates-riz": "Паста, рис и лапша",
+      "tartes-pizzas": "Пироги, пицца и сэндвичи",
+      "accompagnements": "Гарниры",
+      "desserts": "Десерты",
+      "gateaux": "Торты и выпечка",
+      "fruits": "Фрукты",
+      "boissons": "Напитки"
     },
     "share": {
       "for": "На {{count}} человек",

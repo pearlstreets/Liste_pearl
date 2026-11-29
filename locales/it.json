@@ -1549,7 +1549,24 @@
       "plat": "Piatto principale",
       "entree": "Antipasto",
       "dessert": "Dessert",
-      "petit-dejeuner": "Colazione"
+      "petit-dejeuner": "Colazione",
+      "boisson": "Bevanda"
+    },
+    "group": {
+      "petit-dejeuner": "Colazione",
+      "entrees": "Antipasti e aperitivi",
+      "soupes": "Zuppe",
+      "salades": "Insalate",
+      "viandes": "Carne e pollame",
+      "poissons": "Pesce e frutti di mare",
+      "vegetarien": "Piatti vegetariani",
+      "pates-riz": "Pasta, riso e noodles",
+      "tartes-pizzas": "Torte salate, pizze e panini",
+      "accompagnements": "Contorni",
+      "desserts": "Dessert",
+      "gateaux": "Torte e pasticceria",
+      "fruits": "Frutta",
+      "boissons": "Bevande"
     },
     "share": {
       "for": "Per {{count}} persone",

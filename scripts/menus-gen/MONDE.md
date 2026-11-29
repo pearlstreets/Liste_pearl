@@ -11,6 +11,8 @@ node scripts/menus-gen/build-monde.js                          # écrit data/men
 node scripts/menus-gen/build-monde.js --check --fixture        # jeu de test (data/menus/monde-fixture)
 ```
 
+L'écriture du segment relance `scripts/menus-gen/build-groupes.js` : groupes de l'écran Découvrir (petit-déjeuner, soupes, desserts, boissons...) dans `data/menus/groupes.js`, un caractère par case, règles dans `scripts/menus-gen/groupes.js`. À relancer aussi après `build-menus.js`. La course `boisson` (lots `recettes-boisson-*.js`) va dans le groupe Boissons et n'est jamais un plat de la semaine.
+
 `data/menus/monde/` doit toujours exister (au moins `meta.js` et `loaders.js`, même avec 0 recette) : Metro résout les `require` statiques de `lib/menus/genSource.js`.
 
 Limites contrôlées : chaque fichier embarqué ≤ 350 Ko, le dossier ≤ 2 Mo (`__tests__/menus-monde-poids.test.js`).

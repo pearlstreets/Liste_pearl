@@ -5,7 +5,7 @@ const path = require('path');
 const { ALG_KEYS, ALLERGENES_MINIMUM, REGIMES, regimesDe, derivesAllergene } = require('./regimes');
 const { ingredientsCites } = require('./cites');
 
-const COURSES = ['plat', 'entree', 'dessert', 'petit-dejeuner'];
+const COURSES = ['plat', 'entree', 'dessert', 'petit-dejeuner', 'boisson'];
 const AISLES = ['fruits-legumes', 'viandes-poissons', 'cremerie', 'epicerie', 'surgeles', 'boulangerie', 'boissons'];
 const UNITS = ['g', 'ml', 'u', 'cs', 'cc'];
 const TAGS = ['vegetarien', 'vegan', 'sans-gluten', 'sans-lactose', 'sans-porc', 'halal-possible', 'sans-fruits-a-coque', 'enfants', 'rapide', 'batch', 'economique', 'leger', 'hiver', 'printemps', 'ete', 'automne', 'four', 'sans-cuisson'];

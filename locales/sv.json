@@ -1540,7 +1540,24 @@
       "plat": "Varmrätt",
       "entree": "Förrätt",
       "dessert": "Efterrätt",
-      "petit-dejeuner": "Frukost"
+      "petit-dejeuner": "Frukost",
+      "boisson": "Dryck"
+    },
+    "group": {
+      "petit-dejeuner": "Frukost",
+      "entrees": "Förrätter och tilltugg",
+      "soupes": "Soppor",
+      "salades": "Sallader",
+      "viandes": "Kött och fågel",
+      "poissons": "Fisk och skaldjur",
+      "vegetarien": "Vegetariska rätter",
+      "pates-riz": "Pasta, ris och nudlar",
+      "tartes-pizzas": "Pajer, pizzor och smörgåsar",
+      "accompagnements": "Tillbehör",
+      "desserts": "Efterrätter",
+      "gateaux": "Kakor och bakverk",
+      "fruits": "Frukt",
+      "boissons": "Drycker"
     },
     "share": {
       "for": "För {{count}} personer",
