@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tortang-talong-omelette-aubergine-grillee',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 470, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 650, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'rapide'],
     ing: 'aubergine 800 g, oeuf 6 u, ail 2 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 6 cs, ketchup 4 cs, riz 300 g',
     timers: { 0: [1200, 'feu'], 2: [480, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kaldereta-boeuf-tomate-poivron-pate-fromage',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1080, protein: 72, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, ail 5 u, oignon 150 g, huile-tournesol 3 cs, tomate-concassee 400 g, concentre-tomate 70 g, laurier 2 u, piment-frais 2 u, pate-campagne 100 g, pomme-de-terre 400 g, carotte 200 g, poivron 250 g, olives 75 g, fromage-rape 60 g, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [5400, 'feu'], 3: [1500, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'nilagang-baka-pot-au-feu-boeuf-chou-pak-choi',
-    course: 'plat', timeMin: 165, difficulty: 1, kcal: 560, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 165, difficulty: 1, kcal: 870, protein: 66, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'leger'],
     ing: 'boeuf-paleron 1000 g, oignon 150 g, poivre 1 cc, sel 2 cc, pomme-de-terre 500 g, mais 285 g, chou 400 g, pak-choi 300 g, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [7200, 'feu'], 2: [1200, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'tocino-porc-marine-sucre-riz-oeuf',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 690, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 870, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants'],
     ing: 'porc-echine 800 g, sucre-roux 5 cs, sel 1 cc, ail 3 u, paprika 1 cc, poivre 0.5 cc, riz 300 g, huile-tournesol 1 cs, oeuf 4 u, tomate 200 g',
     timers: { 0: [28800, 'repos'], 1: [900, 'feu'], 2: [300, 'feu'] },

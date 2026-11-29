@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'caldo-de-pollo-legumes-citron-vert',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 480, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 630, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'cuisse-poulet 1000 g, carotte 300 g, pomme-de-terre 400 g, courgette 300 g, celeri-branche 100 g, oignon 150 g, ail 3 u, laurier 2 u, sel 1.5 cc, poivre 0.5 cc, riz 150 g, coriandre 30 g, citron-vert 2 u, piment-frais 1 u',
     timers: { 0: [2100, 'feu'], 1: [900, 'feu'], 2: [600, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'calabacitas-courgettes-mais-feta',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 330, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 480, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'leger', 'rapide', 'economique'],
     ing: 'courgette 800 g, mais 285 g, tomate 300 g, oignon 100 g, ail 2 u, piment-frais 1 u, huile-tournesol 2 cs, sel 1 cc, origan 0.5 cc, feta 120 g, tortilla-mais 8 u',
     timers: { 0: [180, 'feu'], 1: [300, 'feu'], 2: [480, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'pescado-veracruzana-cabillaud-olives',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 430, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 550, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'cabillaud 700 g, tomate 600 g, oignon 150 g, ail 3 u, olives 80 g, capres 1 cs, piment-frais 2 u, laurier 2 u, origan 0.5 cc, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc, citron-vert 1 u, riz 250 g',
     timers: { 0: [600, 'repos'], 1: [300, 'feu'], 2: [900, 'feu'], 3: [540, 'feu'] },

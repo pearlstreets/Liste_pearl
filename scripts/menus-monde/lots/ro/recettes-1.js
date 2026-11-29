@@ -252,7 +252,7 @@ module.exports = [
     id: 'papanasi-beignets-fromage-blanc-confiture-creme',
     course: 'dessert', timeMin: 100, difficulty: 2, kcal: 780, protein: 25, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'fromage-blanc 500 g, oeuf 2 u, sucre 50 g, sucre-vanille 1 cc, citron 1 u, sel 0.25 cc, levure 1 cc, farine 200 g, huile-tournesol 750 ml, creme-fraiche 200 ml, confiture 200 g',
+    ing: 'fromage-blanc 500 g, oeuf 2 u, sucre 50 g, sucre-vanille 1 cc, citron 1 u, sel 0.25 cc, levure 1 cc, farine 200 g, huile-tournesol 8 cs, creme-fraiche 200 ml, confiture 200 g',
     timers: { 0: [3600, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ["Papanași, beignets roumains au fromage blanc, confiture et crème",
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'zacusca-tartinade-aubergines-poivrons-grilles',
-    course: 'entree', timeMin: 130, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'entree', timeMin: 130, difficulty: 1, kcal: 610, protein: 9, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['automne', 'batch', 'four'],
     ing: 'aubergine 1000 g, poivron 800 g, oignon 300 g, concentre-tomate 70 g, huile-tournesol 150 ml, laurier 2 u, sucre 5 g, sel 1 cc, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [2400, 'four'], 1: [600, 'repos'], 2: [1500, 'feu'], 3: [1800, 'feu'] },

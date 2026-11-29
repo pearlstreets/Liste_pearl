@@ -4,7 +4,7 @@ module.exports = [
     id: 'keftedes-boulettes-menthe-origan',
     course: 'plat', timeMin: 60, difficulty: 1, kcal: 580, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'batch'],
-    ing: 'boeuf-hache 600 g, oignon 150 g, pain-mie 2 u, ail 2 u, menthe 15 g, persil 15 g, origan 1 cc, oeuf 1 u, farine 50 g, huile-tournesol 150 ml, sel 1 cc, poivre 0.5 cc, citron 1 u',
+    ing: 'boeuf-hache 600 g, oignon 150 g, pain-mie 2 u, ail 2 u, menthe 15 g, persil 15 g, origan 1 cc, oeuf 1 u, farine 50 g, huile-tournesol 7 cs, sel 1 cc, poivre 0.5 cc, citron 1 u',
     timers: { 1: [1800, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ['Keftedes, boulettes grecques à la menthe et à l’origan',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'briam-legumes-rotis-huile-olive',
-    course: 'plat', timeMin: 100, difficulty: 1, kcal: 450, protein: 11, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 1, kcal: 600, protein: 14, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four', 'ete', 'economique'],
     ing: 'pomme-de-terre 600 g, courgette 500 g, aubergine 400 g, poivron 200 g, oignon-rouge 200 g, tomate 400 g, ail 4 u, persil 20 g, origan 1 cc, huile-olive 8 cs, sel 1 cc, poivre 0.5 cc, feta 150 g',
     timers: { 2: [2700, 'four'], 3: [2400, 'four'] },
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'garides-saganaki-crevettes-tomate-feta',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 420, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 550, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'crevette 600 g, tomate-concassee 400 g, oignon 100 g, ail 3 u, feta 150 g, huile-olive 4 cs, vin-blanc 100 ml, piment 0.5 cc, persil 15 g, sel 0.5 cc, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [300, 'feu'], 1: [600, 'feu'], 2: [300, 'feu'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'kotopoulo-lemonato-poulet-citron-patates',
-    course: 'plat', timeMin: 85, difficulty: 1, kcal: 720, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 1, kcal: 840, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'cuisse-poulet 1200 g, pomme-de-terre 1000 g, citron 3 u, ail 4 u, origan 2 cc, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [3600, 'four'], 3: [900, 'four'] },

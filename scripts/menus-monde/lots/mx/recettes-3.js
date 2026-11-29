@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chilaquiles-rojos-oeuf-au-plat',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 2, kcal: 520, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 2, kcal: 720, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'tortilla-mais 10 u, huile-tournesol 100 ml, tomate 500 g, piment-frais 1 u, oignon 100 g, ail 2 u, sel 1 cc, oeuf 4 u, feta 80 g, creme-fraiche 100 ml, coriandre 20 g',
     timers: { 1: [600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'huevos-a-la-mexicana-tortillas',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 400, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 520, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'oeuf 8 u, tomate 300 g, oignon 100 g, piment-frais 2 u, huile-tournesol 2 cs, sel 0.5 cc, tortilla-mais 8 u, haricots-rouges 250 g, coriandre 20 g',
     timers: { 1: [360, 'feu'], 2: [150, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'pico-de-gallo-totopos-four',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 230, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 310, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'four'],
     ing: 'tomate 500 g, oignon 100 g, piment-frais 2 u, coriandre 30 g, citron-vert 2 u, sel 1 cc, tortilla-mais 8 u, huile-tournesol 2 cs',
     timers: { 0: [540, 'four'], 3: [600, 'repos'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'frijoles-refritos-feta-tortillas',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 380, protein: 16, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 580, protein: 23, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'haricots-rouges 750 g, oignon 150 g, ail 3 u, cumin 1 cc, piment 0.5 cc, huile-tournesol 3 cs, sel 1 cc, feta 80 g, tortilla-mais 8 u, coriandre 20 g',
     timers: { 0: [480, 'feu'], 1: [600, 'feu'] },

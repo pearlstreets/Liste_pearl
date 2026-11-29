@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'qorma-e-murgh-poulet-afghan-oignons-tomates',
-    course: 'plat', timeMin: 65, difficulty: 1, kcal: 560, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 1, kcal: 810, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, oignon 300 g, tomate 300 g, ail 3 u, gingembre 20 g, yaourt 1 u, curcuma 1 cc, graines-coriandre 1 cc, piment 0.5 cc, huile-tournesol 4 cs, sel 1 cc, coriandre 20 g, riz-basmati 300 g',
     timers: { 0: [900, 'feu'], 1: [300, 'feu'], 2: [2100, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'mantu-raviolis-afghans-boeuf-yaourt-lentilles',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 640, protein: 38, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 840, protein: 38, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'farine 300 g, oeuf 1 u, sel 1 cc, boeuf-hache 500 g, oignon 300 g, coriandre 20 g, cumin 1 cc, poivre 0.5 cc, lentilles 100 g, huile-tournesol 2 cs, concentre-tomate 70 g, yaourt-grec 2 u, ail 2 u, menthe 5 g',
     timers: { 0: [1800, 'repos'], 2: [1800, 'feu'], 3: [1500, 'feu'] },
@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'gosh-e-fil-oreilles-elephant-frites-sucre-pistache',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 380, protein: 8, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 590, protein: 13, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, cardamome 1 cc, sel 0.5 cc, oeuf 2 u, lait 100 ml, sucre 80 g, huile-tournesol 500 ml, pistache 40 g',
+    ing: 'farine 300 g, cardamome 1 cc, sel 0.5 cc, oeuf 2 u, lait 100 ml, sucre 80 g, huile-tournesol 4 cs, pistache 40 g',
     timers: { 0: [1800, 'repos'], 2: [120, 'feu'] },
     t: {
       fr: ['Gosh-e fil, oreilles d\'éléphant afghanes frites au sucre et à la pistache',

@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'leche-flan-philippin-jaunes-lait-concentre',
-    course: 'dessert', timeMin: 320, difficulty: 2, kcal: 520, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 320, difficulty: 2, kcal: 740, protein: 30, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'sucre 150 g, oeuf 10 u, lait-concentre-sucre 400 g, lait 370 ml, vanille 1 cc, citron-vert 1 u',
     timers: { 0: [480, 'feu'], 2: [3000, 'four'], 3: [14400, 'repos'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'bibingka-gateau-riz-coco-fromage',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 430, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 820, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 50 g, oeuf 3 u, sucre 150 g, lait-coco 400 ml, farine-riz 250 g, levure 1 cs, sel 0.5 cc, fromage-rape 50 g, noix-coco-rapee 30 g',
     timers: { 2: [1200, 'four'], 3: [600, 'four'] },

@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'golabki-chou-farci-boeuf-porc-riz-sauce-tomate',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 560, protein: 30, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 750, protein: 41, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch', 'automne'],
     ing: 'chou 1500 g, boeuf-hache 300 g, porc-hache 300 g, riz 150 g, oignon 150 g, huile-tournesol 1 cs, coulis-tomate 500 ml, creme-fraiche 100 ml, laurier 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 3: [3600, 'four'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'kotlet-schabowy-porc-pane-mizeria',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 680, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 940, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'porc-filet 600 g, oeuf 2 u, farine 50 g, chapelure 120 g, huile-tournesol 6 cs, beurre 30 g, pomme-de-terre 800 g, concombre 2 u, creme-fraiche 150 ml, aneth 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 3: [480, 'feu'] },

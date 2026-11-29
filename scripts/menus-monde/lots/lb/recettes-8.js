@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'maamoul-semoule-dattes-noix-fleur-oranger',
-    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 430, protein: 6, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 1070, protein: 14, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four', 'batch'],
     ing: 'semoule 300 g, farine 50 g, beurre 200 g, sucre 30 g, levure-boulangere 0.5 cc, eau-fleur-oranger 3 cs, eau-rose 2 cs, datte 250 g, cannelle 0.5 cc, noix 80 g, sucre-glace 30 g',
     timers: { 0: [28800, 'repos'], 1: [1800, 'repos'], 3: [1080, 'four'] },

@@ -297,9 +297,9 @@ module.exports = [
   },
   {
     id: 'tod-man-pla-galettes-poisson-curry-rouge',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 260, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 480, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'colin 500 g, pate-curry-rouge 2 cs, oeuf 1 u, haricot-vert 80 g, maizena 1 cs, nuoc-mam 1 cs, sucre-roux 4 cs, vinaigre 4 cs, concombre 1 u, echalote 30 g, piment-frais 1 u, cacahuete 20 g, huile-tournesol 10 cs',
+    ing: 'colin 500 g, pate-curry-rouge 2 cs, oeuf 1 u, haricot-vert 80 g, maizena 1 cs, nuoc-mam 1 cs, sucre-roux 4 cs, vinaigre 4 cs, concombre 1 u, echalote 30 g, piment-frais 1 u, cacahuete 20 g, huile-tournesol 7 cs',
     timers: { 3: [240, 'feu'] },
     t: {
       fr: ['Tod man pla, galettes de poisson au curry rouge',

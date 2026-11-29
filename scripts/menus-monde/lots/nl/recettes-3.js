@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'oliebollen-beignets-hollandais-raisins-pomme',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 460, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 900, protein: 19, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
-    ing: 'lait 400 ml, levure-boulangere 15 g, sucre 40 g, farine 500 g, sel 1 cc, oeuf 1 u, raisins-secs 150 g, pomme 150 g, huile-tournesol 500 ml',
+    ing: 'lait 400 ml, levure-boulangere 15 g, sucre 40 g, farine 500 g, sel 1 cc, oeuf 1 u, raisins-secs 150 g, pomme 150 g, huile-tournesol 6 cs',
     timers: { 1: [3600, 'repos'], 2: [360, 'feu'] },
     t: {
       fr: ['Oliebollen, beignets hollandais du Nouvel An aux raisins secs et à la pomme',
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'boterkoek-galette-hollandaise-beurre-citron',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 830, protein: 8, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 200 g, farine 250 g, sucre 200 g, sucre-vanille 1 cc, sel 0.25 cc, citron 1 u, oeuf 1 u',
     timers: { 3: [1800, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'zhingyalov-hats-galettes-farcies-herbes-fraiches',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 390, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 490, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['printemps', 'leger'],
     ing: 'farine 400 g, epinard 200 g, persil 40 g, coriandre 40 g, aneth 30 g, menthe 15 g, oignon-nouveau 100 g, ciboulette 20 g, citron 1 u, huile-tournesol 3 cs, sel 1.5 cc',
     timers: { 0: [1800, 'repos'], 3: [420, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'kololik-soupe-armenienne-boulettes-boeuf-riz',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 430, protein: 29, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 550, protein: 29, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'boeuf-hache 500 g, riz 80 g, oignon 200 g, oeuf 1 u, carotte 150 g, poivron 150 g, pomme-de-terre 300 g, concentre-tomate 30 g, persil 30 g, coriandre 20 g, bouillon 1 u, huile-tournesol 2 cs, sel 1.5 cc, poivre 1 cc',
     timers: { 1: [300, 'feu'], 3: [1800, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'tahinov-hats-brioches-spirale-tahini-cannelle',
-    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 560, protein: 14, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 940, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'farine 450 g, levure-boulangere 8 g, lait 200 ml, sucre 120 g, huile-tournesol 4 cs, sel 1 cc, tahini 150 g, cannelle 1 cc, oeuf 1 u',
     oven: 180,

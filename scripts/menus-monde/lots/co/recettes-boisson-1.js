@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'limonada-de-coco-citron-vert-mixee',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 230, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 290, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'lait-coco 400 ml, citron-vert 4 u, sucre 80 g, glacons 16 u',
     t: {
@@ -62,7 +62,7 @@ module.exports = [
   },
   {
     id: 'jugo-de-maracuya-fruit-passion',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 120, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 170, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger'],
     ing: 'fruit-passion 8 u, sucre 100 g, glacons 8 u',
     t: {

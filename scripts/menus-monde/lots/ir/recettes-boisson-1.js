@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'doogh-yaourt-petillant-menthe',
-    course: 'boisson', timeMin: 5, difficulty: 1, kcal: 80, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 5, difficulty: 1, kcal: 60, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger'],
     ing: 'yaourt 4 u, eau-gazeuse 500 ml, menthe 10 g, sel 0.5 cc, glacons 8 u',
     t: {

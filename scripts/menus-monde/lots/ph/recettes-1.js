@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'sinigang-na-baboy-porc-tamarin-legumes',
-    course: 'plat', timeMin: 95, difficulty: 1, kcal: 480, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 95, difficulty: 1, kcal: 680, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'porc-echine 700 g, pate-tamarin 3 cs, tomate 300 g, oignon 150 g, radis 200 g, haricot-vert 200 g, epinard 150 g, piment-frais 2 u, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [3600, 'feu'], 1: [600, 'feu'], 2: [360, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'kare-kare-boeuf-sauce-cacahuete-legumes',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 690, protein: 50, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1030, protein: 71, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, beurre-cacahuete 150 g, farine-riz 30 g, oignon 150 g, ail 4 u, paprika 1 cc, huile-tournesol 2 cs, aubergine 400 g, haricot-vert 200 g, pak-choi 300 g, sel 1 cc, riz 300 g',
     timers: { 0: [7200, 'feu'], 1: [180, 'feu'], 2: [600, 'feu'], 3: [660, 'feu'] },

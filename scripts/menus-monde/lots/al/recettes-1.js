@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'fergese-tirana-poivrons-tomates-fromages',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 460, protein: 19, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 630, protein: 19, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'ete'],
     ing: 'poivron 600 g, tomate 600 g, oignon 200 g, ail 2 u, huile-olive 4 cs, piment 0.25 cc, feta 200 g, fromage-blanc 250 g, sel 0.5 cc, poivre 0.5 cc, pain-campagne 8 u',
     timers: { 0: [1200, 'four'], 1: [1500, 'feu'], 3: [900, 'four'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'flija-crepes-feuilletees-creme-four',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 720, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 950, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'farine 500 g, lait 300 ml, sel 1 cc, creme-fraiche 400 ml, beurre 60 g, yaourt 4 u',
     timers: { 2: [300, 'four'], 4: [600, 'repos'] },
@@ -354,7 +354,7 @@ module.exports = [
   },
   {
     id: 'trilece-gateau-trois-laits-caramel',
-    course: 'dessert', timeMin: 300, difficulty: 2, kcal: 640, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 300, difficulty: 2, kcal: 1020, protein: 25, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'oeuf 5 u, sucre 250 g, sel 0.25 cc, farine 150 g, levure 1 cc, lait 400 ml, lait-concentre-sucre 397 g, creme 200 ml, sucre-vanille 1 cs',
     timers: { 1: [1500, 'four'], 2: [14400, 'repos'] },

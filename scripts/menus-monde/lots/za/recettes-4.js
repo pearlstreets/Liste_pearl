@@ -63,7 +63,7 @@ module.exports = [
   },
   {
     id: 'curry-poulet-malais-du-cap-pommes-terre',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 690, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 880, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 1000 g, pomme-de-terre 500 g, oignon 200 g, tomate 400 g, ail 3 u, gingembre 20 g, curry 2 cs, curcuma 1 cc, cannelle 1 cc, laurier 2 u, huile-tournesol 3 cs, sel 1 cc, coriandre 20 g, riz 300 g',
     timers: { 0: [540, 'feu'], 1: [300, 'feu'], 2: [1200, 'feu'], 3: [1500, 'feu'] },

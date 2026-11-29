@@ -91,7 +91,7 @@ module.exports = [
     id: 'bakwan-sayur-beignets-legumes-chou-carotte',
     course: 'entree', timeMin: 40, difficulty: 1, kcal: 380, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'chou 200 g, carotte 150 g, germes-soja 100 g, oignon-nouveau 30 g, echalote 40 g, ail 2 u, graines-coriandre 1 cc, farine 150 g, farine-riz 50 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 300 ml, piment-frais 4 u',
+    ing: 'chou 200 g, carotte 150 g, germes-soja 100 g, oignon-nouveau 30 g, echalote 40 g, ail 2 u, graines-coriandre 1 cc, farine 150 g, farine-riz 50 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 5 cs, piment-frais 4 u',
     timers: { 2: [900, 'feu'] },
     t: {
       fr: ['Bakwan sayur, beignets de légumes au chou et à la carotte',
@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'perkedel-jagung-galettes-mais-frites',
-    course: 'entree', timeMin: 35, difficulty: 1, kcal: 360, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 490, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'rapide', 'ete'],
-    ing: 'mais 570 g, echalote 50 g, ail 2 u, oignon-nouveau 30 g, oeuf 1 u, farine 80 g, farine-riz 30 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 250 ml',
+    ing: 'mais 570 g, echalote 50 g, ail 2 u, oignon-nouveau 30 g, oeuf 1 u, farine 80 g, farine-riz 30 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 6 cs',
     timers: { 2: [720, 'feu'] },
     t: {
       fr: ['Perkedel jagung, galettes de maïs frites',
@@ -237,9 +237,9 @@ module.exports = [
   },
   {
     id: 'terong-balado-aubergines-frites-sambal-rouge',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 520, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 700, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique'],
-    ing: 'aubergine 800 g, sel 1 cc, huile-tournesol 200 ml, piment-frais 5 u, echalote 100 g, ail 3 u, tomate 200 g, sucre-roux 1 cs, citron-vert 1 u, riz 300 g',
+    ing: 'aubergine 800 g, sel 1 cc, huile-tournesol 10 cs, piment-frais 5 u, echalote 100 g, ail 3 u, tomate 200 g, sucre-roux 1 cs, citron-vert 1 u, riz 300 g',
     timers: { 1: [900, 'feu'], 2: [600, 'feu'] },
     t: {
       fr: ['Terong balado, aubergines frites au sambal rouge',

@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'yaichnia-oeufs-au-plat-lard-aneth',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 380, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 280, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'lardons 150 g, oeuf 8 u, sel 0.25 cc, poivre 0.25 cc, oignon-nouveau 50 g, aneth 10 g',
     timers: { 0: [300, 'feu'], 2: [240, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'plov-ouzbek-agneau-carottes-pois-chiches',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 880, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1310, protein: 54, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'riz 500 g, huile-tournesol 8 cs, agneau 800 g, oignon 300 g, carotte 800 g, cumin 2 cc, sel 2 cc, poivre 0.5 cc, pois-chiches 265 g, raisins-secs 60 g, ail 10 u, piment-frais 1 u',
     timers: { 0: [3600, 'repos'], 2: [2400, 'feu'], 4: [1500, 'feu'] },
@@ -327,7 +327,7 @@ module.exports = [
     id: 'khuushuur-chaussons-mongols-frits-boeuf',
     course: 'plat', timeMin: 75, difficulty: 2, kcal: 780, protein: 34, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
-    ing: 'farine 400 g, sel 1.5 cc, boeuf-hache 500 g, oignon 200 g, ail 2 u, poivre 0.5 cc, huile-tournesol 300 ml',
+    ing: 'farine 400 g, sel 1.5 cc, boeuf-hache 500 g, oignon 200 g, ail 2 u, poivre 0.5 cc, huile-tournesol 7 cs',
     timers: { 0: [1800, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ['Khuushuur, chaussons mongols frits au bœuf',

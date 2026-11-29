@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'babka-piaskowa-gateau-sable-citron',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 520, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 930, protein: 11, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'beurre 210 g, sucre 200 g, sucre-vanille 1 cs, oeuf 4 u, farine 125 g, maizena 125 g, levure 2 cc, citron 1 u, sel 0.25 cc',
     timers: { 3: [3000, 'four'] },

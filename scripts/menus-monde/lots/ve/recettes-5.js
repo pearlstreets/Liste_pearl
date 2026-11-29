@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'majarete-entremets-venezuelien-lait-coco-cannelle',
-    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 380, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 600, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'lait-coco 800 ml, maizena 80 g, sucre 150 g, sel 0.25 cc, cannelle 1 cc',
     timers: { 2: [480, 'feu'], 3: [10800, 'repos'] },
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'empanadas-de-cazon-adaptees-chaussons-mais-poisson-margarita',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 810, protein: 26, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'colin 500 g, sel 1.5 cc, huile-tournesol 600 ml, oignon 150 g, poivron 100 g, ail 2 u, oignon-nouveau 50 g, tomate 200 g, cumin 0.5 cc, farine-mais-precuite 400 g, sucre 10 g',
+    ing: 'colin 500 g, sel 1.5 cc, huile-tournesol 9 cs, oignon 150 g, poivron 100 g, ail 2 u, oignon-nouveau 50 g, tomate 200 g, cumin 0.5 cc, farine-mais-precuite 400 g, sucre 10 g',
     t: {
       fr: ['Empanadas de cazón adaptées, chaussons de maïs frits au poisson de l\'île de Margarita',
         "Pocher le poisson 8 minutes dans l'eau salée, l'égoutter et l'émietter finement en retirant les arêtes.",
@@ -149,9 +149,9 @@ module.exports = [
   },
   {
     id: 'pepito-venezuelien-sandwich-boeuf-marine-chou-pommes-paille',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 820, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 1270, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'boeuf-rumsteck 600 g, sauce-soja 2 cs, ail 2 u, pomme-de-terre 300 g, huile-tournesol 300 ml, sel 1 cc, oignon 200 g, baguette 2 u, chou 150 g, fromage-rape 100 g, mayonnaise 4 cs, ketchup 3 cs',
+    ing: 'boeuf-rumsteck 600 g, sauce-soja 2 cs, ail 2 u, pomme-de-terre 300 g, huile-tournesol 13 cs, sel 1 cc, oignon 200 g, baguette 2 u, chou 150 g, fromage-rape 100 g, mayonnaise 4 cs, ketchup 3 cs',
     timers: { 0: [900, 'repos'] },
     t: {
       fr: ['Pepito vénézuélien, sandwich de bœuf mariné, chou et pommes paille',
@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'pastel-de-chucho-adapte-gratin-plantain-mur-poisson-margarita',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1000, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'plantain 1000 g, huile-tournesol 8 cs, oignon 150 g, poivron 150 g, ail 3 u, tomate 300 g, cumin 0.5 cc, cabillaud 600 g, sel 1.5 cc, poivre 0.5 cc, beurre 20 g, fromage-rape 150 g, oeuf 3 u',
     timers: { 3: [1500, 'four'] },

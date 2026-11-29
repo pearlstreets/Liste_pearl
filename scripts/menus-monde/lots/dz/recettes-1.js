@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chorba-frik-agneau-algerienne',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 420, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 570, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 500 g, frik 120 g, oignon 150 g, tomate 400 g, concentre-tomate 70 g, pois-chiches 265 g, coriandre 50 g, menthe 30 g, citron 1 u, huile-olive 3 cs, paprika 1 cc, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2700, 'feu'], 2: [1500, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'chorba-beida-poulet-vermicelles-citron',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 380, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 460, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 600 g, oignon 150 g, pois-chiches 265 g, pates 80 g, oeuf 2 u, citron 1 u, persil 30 g, beurre 20 g, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2400, 'feu'], 2: [480, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'rechta-poulet-navets-sauce-blanche',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 680, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 950, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'pates 500 g, cuisse-poulet 800 g, navet 500 g, oignon 150 g, pois-chiches 265 g, beurre 30 g, huile-olive 2 cs, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'feu'], 1: [1200, 'feu'], 2: [300, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'chakhchoukha-agneau-galettes-semoule',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 890, protein: 45, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'semoule 400 g, agneau 600 g, oignon 200 g, tomate 400 g, concentre-tomate 70 g, pois-chiches 265 g, ail 2 u, huile-olive 4 cs, paprika 1 cc, ras-el-hanout 1 cc, piment 0.5 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'repos'], 2: [3000, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'tlitli-poulet-sauce-rouge-oeufs',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 650, protein: 45, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 930, protein: 45, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'pates 400 g, cuisse-poulet 800 g, oignon 150 g, tomate 400 g, concentre-tomate 70 g, pois-chiches 265 g, oeuf 4 u, huile-olive 3 cs, cannelle 1 cc, paprika 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1800, 'feu'], 2: [900, 'feu'], 3: [600, 'feu'] },

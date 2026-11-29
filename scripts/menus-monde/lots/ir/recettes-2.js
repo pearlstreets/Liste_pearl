@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'joojeh-kabab-poulet-safran-citron',
-    course: 'plat', timeMin: 220, difficulty: 1, kcal: 560, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 220, difficulty: 1, kcal: 700, protein: 57, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'poulet-filet 800 g, yaourt 2 u, oignon 150 g, citron 2 u, safran 0.5 cc, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc, beurre 20 g, tomate 400 g, riz-basmati 300 g',
     timers: { 0: [10800, 'repos'], 2: [840, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'tahdig-riz-croustillant-safran-yaourt',
-    course: 'plat', timeMin: 135, difficulty: 3, kcal: 520, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 135, difficulty: 3, kcal: 660, protein: 12, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
     ing: 'riz-basmati 400 g, yaourt 2 u, oeuf 1 u, safran 0.5 cc, huile-tournesol 6 cs, beurre 30 g, sel 2 cc',
     timers: { 0: [3600, 'repos'], 1: [360, 'feu'], 4: [3300, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'zereshk-polo-ba-morgh-riz-epine-vinette-poulet',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 660, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 980, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, oignon 200 g, curcuma 1 cc, safran 0.5 cc, riz-basmati 350 g, epine-vinette 60 g, sucre 20 g, beurre 50 g, pistache 30 g, amande-effilee 30 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3000, 'feu'], 1: [1800, 'repos'], 2: [2400, 'feu'], 3: [120, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'adas-polo-riz-lentilles-dattes-raisins',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 600, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 770, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'riz-basmati 300 g, lentilles 200 g, oignon 200 g, datte 100 g, raisins-secs 80 g, beurre 40 g, cannelle 1 cc, safran 0.25 cc, huile-tournesol 3 cs, sel 1 cc',
     timers: { 0: [1200, 'feu'], 1: [420, 'feu'], 2: [2400, 'feu'] },

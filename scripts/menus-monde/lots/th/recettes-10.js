@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'khanom-jeen-nam-ngiao-travers-porc-tomates',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 610, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 840, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'travers-porc 600 g, porc-hache 200 g, nouilles-riz 400 g, tomate-cerise 400 g, pate-curry-rouge 3 cs, ail 3 u, echalote 60 g, nuoc-mam 3 cs, sucre 10 g, huile-tournesol 2 cs, germes-soja 150 g, chou 150 g, citron-vert 2 u, coriandre 10 g',
     timers: { 0: [3600, 'feu'], 1: [480, 'feu'], 2: [1200, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'roti-gluay-crepe-banane-oeuf-lait-concentre',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 560, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 780, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'farine 300 g, oeuf 3 u, sucre 30 g, sel 0.5 cc, huile-tournesol 4 cs, beurre 60 g, banane 400 g, lait-concentre-sucre 100 g',
     timers: { 1: [7200, 'repos'], 3: [240, 'feu'] },

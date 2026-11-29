@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'focaccia-genovese-romarin',
-    course: 'entree', timeMin: 150, difficulty: 2, kcal: 520, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 150, difficulty: 2, kcal: 720, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'economique'],
     ing: 'farine 500 g, levure-boulangere 2 cc, huile-olive 8 cs, sel 2 cc, romarin 10 g',
     timers: { 1: [5400, 'repos'], 2: [1800, 'repos'], 3: [1200, 'four'] },
@@ -227,7 +227,7 @@ module.exports = [
   },
   {
     id: 'piadina-romagnola-jambon-cru-roquette',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 690, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 910, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'farine 500 g, huile-olive 6 cs, lait 100 ml, sel 1 cc, jambon-cru 200 g, mozzarella 250 g, roquette 80 g',
     timers: { 1: [1800, 'repos'], 2: [240, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'misal-pav-lentilles-epicees-petits-pains-maharashtra',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 620, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 840, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'hiver'],
     ing: 'lentilles 250 g, oignon 250 g, tomate 300 g, ail 4 u, gingembre 20 g, noix-coco-rapee 40 g, graines-moutarde 1 cc, piment 1.5 cc, paprika 1 cc, cumin 1 cc, curcuma 0.5 cc, garam-masala 2 cc, tamarin 1 cs, huile-tournesol 4 cs, citron 1 u, coriandre 20 g, sel 1.5 cc, pain-burger 8 u',
     timers: { 0: [1200, 'feu'], 1: [540, 'feu'], 2: [1200, 'feu'] },

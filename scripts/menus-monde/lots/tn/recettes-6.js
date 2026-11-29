@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'yoyo-tunisiens-beignets-orange-sirop-miel',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 620, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 1370, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'farine 500 g, oeuf 3 u, sucre 380 g, orange 200 g, levure 2 cc, miel 150 g, citron 1 u, huile-tournesol 25 cs',
+    ing: 'farine 500 g, oeuf 3 u, sucre 380 g, orange 200 g, levure 2 cc, miel 150 g, citron 1 u, huile-tournesol 10 cs',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ['Yoyo tunisiens, beignets à l\'orange trempés au sirop de miel',
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'bouza-tunisienne-noisettes-entremets-lait',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 380, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 660, protein: 17, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants'],
     ing: 'noisette 200 g, lait 1000 ml, sucre 120 g, maizena 5 cs, pistache 30 g',
     timers: { 0: [300, 'feu'], 2: [480, 'feu'], 3: [7200, 'repos'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'bsissa-farines-grillees-huile-olive-dattes',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 480, protein: 12, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 680, protein: 12, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['rapide', 'economique', 'hiver'],
     ing: 'farine 200 g, farine-pois-chiches 100 g, graines-coriandre 1 cc, sucre 60 g, huile-olive 6 cs, datte 100 g, amande 50 g',
     timers: { 0: [720, 'feu'] },

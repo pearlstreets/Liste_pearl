@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tourtiere-quebecoise-porc-boeuf-epices',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 690, protein: 32, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 910, protein: 49, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'four', 'batch'],
     ing: 'pate-brisee 2 u, porc-hache 500 g, boeuf-hache 300 g, pomme-de-terre 200 g, oignon 150 g, ail 1 u, oeuf 1 u, bouillon 1 u, cannelle 0.5 cc, muscade 0.25 cc, thym 0.5 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [1800, 'feu'], 4: [2700, 'four'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'pate-chinois-boeuf-mais-puree-gratinee',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 620, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 840, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'hiver', 'enfants', 'economique'],
     ing: 'boeuf-hache 600 g, oignon 150 g, mais 570 g, pomme-de-terre 1000 g, beurre 50 g, lait 200 ml, huile-tournesol 1 cs, paprika 0.5 cc, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [480, 'feu'], 3: [1500, 'four'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tochitura-moldave-porc-saucisse-polenta-oeuf-feta',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 820, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1100, protein: 60, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'porc-echine 600 g, saucisse-fumee 300 g, vin-blanc 100 ml, coulis-tomate 200 ml, ail 4 u, polenta 250 g, oeuf 4 u, feta 150 g, huile-tournesol 3 cs, paprika 1 cc, thym 0.5 cc, sel 2 cc, poivre 1 cc',
     timers: { 0: [900, 'feu'], 1: [1500, 'feu'], 2: [420, 'feu'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'ostropel-de-pui-poulet-sauce-tomate-ail',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 740, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'cuisse-poulet 1200 g, oignon 200 g, ail 6 u, concentre-tomate 70 g, farine 15 g, pomme-de-terre 800 g, huile-tournesol 3 cs, paprika 1 cc, thym 1 cc, laurier 2 u, persil 20 g, sel 2 cc, poivre 1 cc',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'], 3: [1200, 'feu'] },

@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'salade-niislel-pommes-de-terre-jambon-oeufs',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 420, protein: 16, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 540, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'pomme-de-terre 500 g, carotte 200 g, oeuf 4 u, jambon-blanc 200 g, concombre 1 u, mayonnaise 150 g, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'boortsog-biscuits-frits-mongols-beurre',
-    course: 'petit-dejeuner', timeMin: 60, difficulty: 2, kcal: 390, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'petit-dejeuner', timeMin: 60, difficulty: 2, kcal: 900, protein: 13, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['enfants', 'batch'],
-    ing: 'farine 500 g, beurre 100 g, sucre 80 g, lait 200 ml, levure 1 cc, sel 0.5 cc, huile-tournesol 500 ml',
+    ing: 'farine 500 g, beurre 100 g, sucre 80 g, lait 200 ml, levure 1 cc, sel 0.5 cc, huile-tournesol 5 cs',
     timers: { 1: [1800, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ['Boortsog, biscuits frits mongols au beurre',

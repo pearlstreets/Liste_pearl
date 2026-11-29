@@ -237,9 +237,9 @@ module.exports = [
   },
   {
     id: 'poulet-frit-coreen-yangnyeom',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 690, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 870, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'cuisse-poulet 1000 g, maizena 6 cs, farine 60 g, sel 1 cc, poivre 0.5 cc, gingembre 10 g, ail 4 u, huile-tournesol 1000 ml, gochujang 3 cs, ketchup 3 cs, miel 60 g, sauce-soja 1 cs, sesame 1 cs',
+    ing: 'cuisse-poulet 1000 g, maizena 6 cs, farine 60 g, sel 1 cc, poivre 0.5 cc, gingembre 10 g, ail 4 u, huile-tournesol 9 cs, gochujang 3 cs, ketchup 3 cs, miel 60 g, sauce-soja 1 cs, sesame 1 cs',
     timers: { 0: [900, 'repos'], 2: [600, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Poulet frit coréen sauce yangnyeom',

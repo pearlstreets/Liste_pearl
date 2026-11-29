@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'mercimek-koftesi-boulettes-lentilles-boulgour',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 380, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 530, protein: 22, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'batch'],
     ing: 'lentilles-corail 200 g, boulgour 200 g, oignon 150 g, huile-olive 4 cs, concentre-tomate 30 g, cumin 1 cc, piment 1 cc, sel 1 cc, oignon-nouveau 60 g, persil 40 g, citron 1 u, salade 1 u',
     timers: { 0: [900, 'feu'], 1: [1200, 'repos'], 2: [300, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'revani-gateau-semoule-sirop-citron',
-    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 520, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 1080, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'oeuf 4 u, sucre 400 g, yaourt 1 u, huile-tournesol 8 cs, farine 120 g, semoule 180 g, levure 11 g, citron 1 u, noix-coco-rapee 20 g',
     timers: { 0: [300, 'feu'], 3: [2100, 'four'], 4: [3600, 'repos'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'simit-anneaux-pain-sesame',
-    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 520, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 730, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, levure-boulangere 2 cc, sucre 4 g, sel 1 cc, huile-olive 2 cs, miel 80 g, sesame 100 g',
     timers: { 0: [3600, 'repos'], 3: [1200, 'four'] },

@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'salade-sicilienne-fenouil-orange-olives',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 180, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 260, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['sans-cuisson', 'leger', 'hiver', 'rapide'],
     ing: 'fenouil 500 g, orange 600 g, olives 60 g, oignon-rouge 80 g, huile-olive 4 cs, sel 0.5 cc, poivre 0.5 cc',
     t: {
@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'peperonata-poivrons-mijotes-tomate',
-    course: 'entree', timeMin: 55, difficulty: 1, kcal: 190, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 55, difficulty: 1, kcal: 300, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['ete', 'batch', 'economique', 'leger'],
     ing: 'poivron 1000 g, oignon 200 g, tomate-concassee 400 g, ail 2 u, basilic 15 g, huile-olive 5 cs, vinaigre 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [1800, 'feu'], 3: [300, 'feu'] },
@@ -297,7 +297,7 @@ module.exports = [
   },
   {
     id: 'carciofi-alla-romana-menthe-ail',
-    course: 'entree', timeMin: 55, difficulty: 2, kcal: 230, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 410, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['printemps', 'leger'],
     ing: 'artichaut 8 u, menthe 20 g, persil 20 g, ail 3 u, citron 1 u, huile-olive 8 cs, vin-blanc 100 ml, sel 1 cc, poivre 0.5 cc',
     timers: { 3: [1800, 'feu'] },

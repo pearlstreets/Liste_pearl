@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'pasta-alla-genovese-napoletana-oignons-boeuf',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 690, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 910, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'pates 400 g, boeuf-paleron 600 g, oignon 1200 g, carotte 150 g, celeri-branche 100 g, vin-blanc 150 ml, huile-olive 4 cs, parmesan 60 g, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [10800, 'feu'] },
@@ -226,7 +226,7 @@ module.exports = [
     id: 'spaghetti-alla-nerano-courgettes-frites',
     course: 'plat', timeMin: 35, difficulty: 2, kcal: 610, protein: 21, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'pates 400 g, courgette 700 g, provolone 80 g, parmesan 40 g, huile-tournesol 300 ml, ail 1 u, basilic 15 g, sel 1 cc, poivre 0.5 cc',
+    ing: 'pates 400 g, courgette 700 g, provolone 80 g, parmesan 40 g, huile-tournesol 8 cs, ail 1 u, basilic 15 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [540, 'feu'] },
     t: {
       fr: ['Spaghetti alla Nerano aux courgettes frites, provolone et basilic',

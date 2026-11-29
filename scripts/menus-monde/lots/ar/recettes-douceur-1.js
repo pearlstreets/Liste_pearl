@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'torta-rogel-feuilles-croustillantes-dulce-de-leche-meringue',
-    course: 'dessert', timeMin: 90, difficulty: 3, kcal: 620, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 3, kcal: 1340, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'farine 300 g, beurre 60 g, oeuf 4 u, dulce-de-leche 800 g, sucre 200 g, sel 1 cc',
     timers: { 1: [480, 'four'] },

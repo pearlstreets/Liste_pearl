@@ -75,7 +75,7 @@ module.exports = [
   },
   {
     id: 'key-lime-pie-citron-vert-fond-speculoos',
-    course: 'dessert', timeMin: 220, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 220, difficulty: 2, kcal: 1000, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'ete'],
     ing: 'speculoos 200 g, beurre 80 g, citron-vert 4 u, oeuf 3 u, lait-concentre-sucre 397 g, chantilly 1 u',
     timers: { 0: [600, 'four'], 3: [900, 'four'], 4: [10800, 'repos'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'pumpkin-pie-tarte-potiron-epices',
-    course: 'dessert', timeMin: 210, difficulty: 2, kcal: 430, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 210, difficulty: 2, kcal: 540, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'automne'],
     ing: 'potiron 600 g, pate-brisee 1 u, sucre-roux 100 g, oeuf 2 u, creme 200 ml, cannelle 1 cc, gingembre-poudre 0.5 cc, muscade 0.25 cc, sel 0.25 cc',
     timers: { 0: [1200, 'feu'], 1: [600, 'four'], 3: [2700, 'four'], 4: [7200, 'repos'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'peach-cobbler-peches-pate-moelleuse-cannelle',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 450, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 580, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'peche 6 u, sucre 130 g, citron 1 u, cannelle 1 cc, maizena 1 cs, beurre 90 g, farine 150 g, levure 2 cc, sel 0.25 cc, lait 120 ml, vanille 1 cc',
     timers: { 3: [2100, 'four'] },

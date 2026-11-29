@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'brownies-fondants-chocolat-noir-americains',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 520, protein: 7, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 900, protein: 12, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'chocolat-noir 200 g, beurre 150 g, sucre 200 g, oeuf 3 u, farine 80 g, cacao 20 g, vanille 1 cc, sel 0.25 cc',
     timers: { 0: [300, 'feu'], 3: [1500, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'new-york-cheesecake-cuit-four',
-    course: 'dessert', timeMin: 390, difficulty: 2, kcal: 590, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 390, difficulty: 2, kcal: 1180, protein: 18, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'speculoos 200 g, beurre 80 g, cream-cheese 600 g, sucre 150 g, oeuf 3 u, creme-fraiche 200 ml, citron 1 u, maizena 2 cs, vanille 1 cc',
     timers: { 0: [600, 'four'], 2: [3600, 'four'], 3: [14400, 'repos'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'apple-pie-tourte-pommes-cannelle',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 480, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 810, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne'],
     ing: 'pate-brisee 2 u, pomme 1200 g, sucre 100 g, citron 1 u, beurre 30 g, oeuf 1 u, maizena 2 cs, cannelle 1 cc',
     timers: { 3: [3000, 'four'] },

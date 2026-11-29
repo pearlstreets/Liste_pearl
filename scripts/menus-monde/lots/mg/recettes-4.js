@@ -138,9 +138,9 @@ module.exports = [
   },
   {
     id: 'mofo-akondro-beignets-banane-malgaches',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 380, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 500, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'banane 500 g, farine 150 g, sucre 50 g, oeuf 1 u, lait 100 ml, vanille 1 cc, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'banane 500 g, farine 150 g, sucre 50 g, oeuf 1 u, lait 100 ml, vanille 1 cc, sel 0.25 cc, huile-tournesol 5 cs',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ['Mofo akondro, beignets de banane malgaches à la vanille',
@@ -214,7 +214,7 @@ module.exports = [
     id: 'mofo-anana-beignets-bredes-oignon-nouveau',
     course: 'entree', timeMin: 40, difficulty: 1, kcal: 330, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'epinard 200 g, oignon-nouveau 60 g, farine 200 g, levure 2 cc, oeuf 1 u, gingembre 10 g, piment-frais 1 u, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'epinard 200 g, oignon-nouveau 60 g, farine 200 g, levure 2 cc, oeuf 1 u, gingembre 10 g, piment-frais 1 u, sel 1 cc, huile-tournesol 4 cs',
     timers: { 1: [900, 'repos'], 2: [240, 'feu'] },
     t: {
       fr: ['Mofo anana, beignets malgaches aux brèdes et à l’oignon nouveau',

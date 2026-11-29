@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'manty-kazakhs-vapeur-agneau-potiron-oignon',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 620, protein: 30, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 860, protein: 41, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'farine 450 g, agneau 600 g, potiron 300 g, oignon 400 g, cumin 1 cc, sel 1 cc, poivre 1 cc, creme-fraiche 150 ml, huile-tournesol 1 cs',
     timers: { 0: [1800, 'repos'], 4: [2400, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'shelpek-galettes-fines-poelees-kazakhes',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 1, kcal: 380, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 1, kcal: 590, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique', 'rapide'],
     ing: 'farine 400 g, lait 200 ml, huile-tournesol 6 cs, sucre 10 g, sel 0.5 cc',
     timers: { 1: [1200, 'repos'], 3: [120, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'balqaymaq-creme-mijotee-miel-pain',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 420, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 600, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'creme-fraiche 400 ml, miel 100 g, sucre 30 g, baguette 1 u',
     timers: { 0: [900, 'feu'], 1: [1200, 'repos'] },

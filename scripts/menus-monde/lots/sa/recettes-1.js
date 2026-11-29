@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kabsa-poulet-riz-epice-amandes-raisins',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1050, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'cuisse-poulet 1200 g, riz-basmati 400 g, oignon 300 g, tomate 400 g, carotte 200 g, ail 3 u, citron-seche 10 g, cardamome 1 cc, cannelle 1 cc, cumin 1 cc, curcuma 0.5 cc, poivre 0.5 cc, laurier 2 u, huile-tournesol 3 cs, sel 1 cc, raisins-secs 50 g, amande-effilee 40 g',
     timers: { 0: [600, 'feu'], 1: [2100, 'feu'], 2: [900, 'four'], 3: [1200, 'feu'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'mandi-agneau-riz-epice-four',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 780, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 1070, protein: 64, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'agneau 1200 g, riz-basmati 400 g, oignon 200 g, ail 4 u, cumin 1 cc, curcuma 1 cc, paprika 1 cc, poivre 1 cc, cardamome 1 cc, cannelle 0.5 cc, citron-seche 10 g, laurier 2 u, huile-tournesol 3 cs, beurre 30 g, sel 1 cc',
     timers: { 0: [3600, 'repos'], 1: [7200, 'four'], 2: [900, 'feu'], 3: [1200, 'four'] },
@@ -252,7 +252,7 @@ module.exports = [
   },
   {
     id: 'harees-adapte-ble-poulet-beurre-cannelle',
-    course: 'plat', timeMin: 300, difficulty: 2, kcal: 520, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 300, difficulty: 2, kcal: 730, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'ble-grains 300 g, cuisse-poulet 800 g, oignon 100 g, cannelle 1 cc, cardamome 0.5 cc, sel 1 cc, beurre 40 g',
     timers: { 0: [7200, 'repos'], 1: [2400, 'feu'], 2: [7200, 'feu'], 3: [600, 'feu'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'jareesh-ble-concasse-poulet-yaourt-oignons-frits',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 690, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'ble-grains 300 g, cuisse-poulet 600 g, oignon 300 g, yaourt 2 u, lait 250 ml, citron-seche 5 g, cumin 1 cc, poivre 0.5 cc, sel 1 cc, huile-tournesol 2 cs, beurre 40 g',
     timers: { 0: [3600, 'repos'], 1: [2400, 'feu'], 2: [3600, 'feu'], 3: [300, 'feu'], 4: [900, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'begun-bhaja-tranches-aubergine-frites-bengale',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 180, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 250, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'aubergine 600 g, curcuma 1 cc, paprika 1 cc, sel 1 cc, sucre 5 g, huile-tournesol 6 cs',
     timers: { 1: [600, 'repos'], 2: [480, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'gatte-ki-sabzi-boulettes-pois-chiches-yaourt-rajasthan',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 430, protein: 16, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 640, protein: 22, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'farine-pois-chiches 200 g, piment 1 cc, curcuma 1 cc, cumin 1.5 cc, sel 1.5 cc, yaourt 3 u, huile-tournesol 4 cs, oignon 150 g, gingembre 15 g, ail 3 u, garam-masala 1 cc, coriandre 15 g, riz-basmati 280 g',
     timers: { 1: [720, 'feu'], 2: [360, 'feu'], 4: [600, 'feu'] },

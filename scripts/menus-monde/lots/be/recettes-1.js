@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'moules-frites-vin-blanc-celeri',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 950, protein: 46, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1380, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'automne'],
-    ing: 'moule 2000 g, pomme-de-terre 1200 g, huile-tournesol 1500 ml, echalote 100 g, celeri-branche 150 g, vin-blanc 200 ml, beurre 40 g, persil 20 g, mayonnaise 4 cs, sel 1 cc, poivre 0.5 cc',
+    ing: 'moule 2000 g, pomme-de-terre 1200 g, huile-tournesol 24 cs, echalote 100 g, celeri-branche 150 g, vin-blanc 200 ml, beurre 40 g, persil 20 g, mayonnaise 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [360, 'feu'], 3: [360, 'feu'], 4: [180, 'feu'] },
     t: {
       fr: ['Moules-frites au vin blanc et au céleri',
@@ -102,7 +102,7 @@ module.exports = [
   },
   {
     id: 'waterzooi-gantois-poulet-legumes',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 940, protein: 55, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, poireau 300 g, carotte 300 g, celeri-branche 150 g, oignon 150 g, pomme-de-terre 600 g, bouillon 2 u, creme 200 ml, oeuf 2 u, beurre 30 g, persil 15 g, laurier 1 u, thym 1 cc, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [2100, 'feu'], 2: [900, 'feu'] },

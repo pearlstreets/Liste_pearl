@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rakott-krumpli-gratin-hongrois-oeufs-saucisse',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 650, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 890, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver', 'economique'],
     ing: 'pomme-de-terre 1000 g, oeuf 6 u, beurre 30 g, saucisse-fumee 250 g, sel 1 cc, poivre 0.5 cc, creme-fraiche 400 ml, paprika 1 cc',
     timers: { 0: [1200, 'feu'], 3: [2100, 'four'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'gundel-palacsinta-crepes-noix-sauce-chocolat',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 630, protein: 13, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 960, protein: 19, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'farine 150 g, sel 0.25 cc, oeuf 2 u, lait 350 ml, eau-gazeuse 100 ml, beurre 20 g, sucre 120 g, noix 150 g, raisins-secs 40 g, rhum 40 ml, orange 150 g, chocolat-noir 100 g, creme 150 ml, cacao 10 g',
     timers: { 1: [300, 'feu'] },

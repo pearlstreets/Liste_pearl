@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sauce-arachide-ivoirienne-poulet-aubergine',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 720, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 980, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, beurre-cacahuete 200 g, tomate 300 g, concentre-tomate 40 g, oignon 200 g, aubergine 300 g, ail 2 u, gingembre 15 g, piment-frais 1 u, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [900, 'feu'], 3: [2700, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'sauce-gombo-ivoirienne-boeuf-maquereau',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 650, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 770, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'gombo 400 g, boeuf-paleron 600 g, maquereau 300 g, huile-palme 4 cs, oignon 150 g, tomate 200 g, aubergine 200 g, ail 2 u, piment-frais 1 u, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [2400, 'feu'], 1: [600, 'feu'], 2: [600, 'feu'], 3: [900, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'foutou-banane-sauce-claire-poulet',
-    course: 'plat', timeMin: 80, difficulty: 3, kcal: 700, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 3, kcal: 920, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'plantain 1000 g, manioc 500 g, cuisse-poulet 1000 g, tomate 400 g, aubergine 300 g, oignon 200 g, ail 2 u, gingembre 15 g, piment-frais 2 u, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [2100, 'feu'], 2: [1500, 'feu'] },

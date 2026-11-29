@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mderbel-aubergines-frites-sauce-vinaigree',
-    course: 'entree', timeMin: 70, difficulty: 2, kcal: 320, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 440, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete'],
     ing: 'aubergine 1000 g, tomate 400 g, ail 4 u, vinaigre 3 cs, sucre 10 g, huile-tournesol 10 cs, paprika 1 cc, cumin 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'batata-kbab-pommes-de-terre-poulet-four',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 560, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 650, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'pomme-de-terre 1000 g, cuisse-poulet 800 g, oignon 150 g, ail 3 u, oeuf 2 u, citron 1 u, persil 30 g, huile-tournesol 3 cs, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 2: [2100, 'four'], 3: [300, 'four'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'garantita-flan-farine-pois-chiches-cumin',
-    course: 'entree', timeMin: 80, difficulty: 1, kcal: 380, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 80, difficulty: 1, kcal: 570, protein: 21, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'four'],
     ing: 'farine-pois-chiches 250 g, oeuf 1 u, baguette 1 u, huile-tournesol 4 cs, harissa 1 cs, cumin 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [2400, 'four'] },

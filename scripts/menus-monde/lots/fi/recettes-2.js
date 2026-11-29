@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'runebergintorttu-gateaux-amandes-rhum-framboise',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 380, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 850, protein: 12, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'beurre 100 g, sucre 210 g, oeuf 1 u, creme 100 ml, farine 120 g, amande-poudre 100 g, chapelure 40 g, levure 1 cc, cardamome 0.5 cc, rhum 30 ml, confiture 60 g',
     timers: { 1: [1200, 'four'] },
@@ -313,7 +313,7 @@ module.exports = [
   },
   {
     id: 'joulutorttu-etoiles-feuilletees-pruneaux-noel',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 430, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 660, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four', 'enfants'],
     ing: 'pruneau 250 g, sucre 60 g, citron 1 u, pate-feuilletee 2 u, oeuf 1 u',
     timers: { 0: [900, 'feu'], 3: [720, 'four'] },

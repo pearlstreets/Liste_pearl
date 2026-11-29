@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'akwadu-bananes-four-orange-coco',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 290, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 370, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'enfants', 'economique'],
     ing: 'banane 800 g, jus-orange 200 ml, noix-coco-rapee 60 g, sucre-roux 2 cs, muscade 0.25 cc, beurre 15 g',
     timers: { 3: [1200, 'four'] },

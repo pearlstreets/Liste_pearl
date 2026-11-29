@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'urojo-adapte-soupe-zanzibar-tamarin-bhajias',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 470, protein: 15, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 660, protein: 20, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'pomme-de-terre 500 g, oeuf 4 u, farine-pois-chiches 150 g, farine 40 g, tamarin 1 cs, citron 1 u, curcuma 1 cc, gingembre 15 g, ail 2 u, piment 0.5 cc, coriandre 20 g, oignon 100 g, huile-tournesol 30 cs, sel 1.5 cc',
+    ing: 'pomme-de-terre 500 g, oeuf 4 u, farine-pois-chiches 150 g, farine 40 g, tamarin 1 cs, citron 1 u, curcuma 1 cc, gingembre 15 g, ail 2 u, piment 0.5 cc, coriandre 20 g, oignon 100 g, huile-tournesol 8 cs, sel 1.5 cc',
     timers: { 0: [1200, 'feu'], 1: [600, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ["Urojo adapté, soupe acidulée de Zanzibar aux bhajias et pommes de terre",
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'vitumbua-galettes-riz-coco-cardamome',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 380, protein: 4, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 680, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine-riz 300 g, lait-coco 400 ml, sucre 80 g, levure-boulangere 1 cc, cardamome 1 cc, sel 0.25 cc, huile-tournesol 4 cs',
     timers: { 1: [7200, 'repos'], 2: [300, 'feu'] },

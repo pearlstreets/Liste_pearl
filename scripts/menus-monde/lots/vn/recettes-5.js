@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bun-thit-nuong-vermicelles-porc-grille-citronnelle',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 640, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 880, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'porc-echine 600 g, citronnelle 2 u, ail 4 u, echalote 40 g, nuoc-mam 7 cs, sucre 60 g, miel 20 g, huile-tournesol 2 cs, nouilles-riz 300 g, salade 1 u, concombre 1 u, germes-soja 150 g, menthe 20 g, coriandre 15 g, cacahuete 50 g, citron-vert 2 u, piment-frais 1 u, carotte 100 g, oignon-nouveau 30 g',
     timers: { 0: [3600, 'repos'], 3: [420, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'bun-rieu-soupe-nouilles-tomate-crevettes-tofu',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 480, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 710, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'crevette 300 g, porc-hache 200 g, oeuf 2 u, tomate 600 g, tofu 200 g, echalote 60 g, nuoc-mam 4 cs, sucre 10 g, pate-tamarin 1 cs, bouillon 1 u, nouilles-riz 300 g, germes-soja 150 g, menthe 15 g, citron-vert 1 u, huile-tournesol 2 cs, poivre 0.5 cc',
     timers: { 1: [420, 'feu'], 2: [300, 'feu'], 3: [600, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'hu-tieu-nam-vang-soupe-nouilles-porc-crevettes',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 560, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 840, protein: 58, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'travers-porc 600 g, porc-filet 300 g, porc-hache 150 g, crevette 200 g, oignon 150 g, sucre-roux 1 cs, nuoc-mam 3 cs, echalote 60 g, ail 4 u, huile-tournesol 2 cs, nouilles-riz 300 g, germes-soja 150 g, oignon-nouveau 30 g, coriandre 15 g, poivre 0.5 cc, citron-vert 1 u',
     timers: { 0: [5400, 'feu'], 1: [1200, 'feu'], 2: [210, 'feu'], 3: [180, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'cha-ca-la-vong-poisson-curcuma-aneth',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 470, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 700, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'lieu-noir 700 g, curcuma 2 cc, gingembre 30 g, echalote 40 g, nuoc-mam 4 cs, sucre 20 g, huile-tournesol 4 cs, aneth 60 g, oignon-nouveau 80 g, nouilles-riz 300 g, cacahuete 50 g, citron-vert 1 u, piment-frais 1 u, ail 2 u',
     timers: { 0: [1800, 'repos'], 2: [360, 'feu'], 3: [60, 'feu'] },

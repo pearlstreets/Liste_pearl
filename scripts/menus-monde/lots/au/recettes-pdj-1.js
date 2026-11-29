@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'smashed-avo-avocat-ecrase-feta-oeuf-poche-pain-grille',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 450, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 640, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'avocat 3 u, citron 1 u, sel 0.5 cc, poivre 0.25 cc, oeuf 4 u, pain-campagne 4 u, huile-olive 2 cs, feta 100 g, piment 0.25 cc',
     timers: { 1: [180, 'feu'] },

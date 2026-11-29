@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'colombo-poulet-antillais-legumes-riz',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 620, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 970, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1200 g, poudre-colombo 3 cs, citron-vert 2 u, oignon 200 g, ail 4 u, aubergine 300 g, courgette 300 g, chouchou 1 u, pomme-de-terre 400 g, thym-frais 10 g, piment-frais 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 3: [2700, 'feu'] },
@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'accras-morue-antillais-persil-piment',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 360, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 570, protein: 42, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'morue-salee 300 g, farine 250 g, levure 1 cc, oignon-nouveau 50 g, persil 20 g, ail 2 u, piment-frais 1 u, thym-frais 5 g, citron-vert 1 u, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'morue-salee 300 g, farine 250 g, levure 1 cc, oignon-nouveau 50 g, persil 20 g, ail 2 u, piment-frais 1 u, thym-frais 5 g, citron-vert 1 u, poivre 0.5 cc, huile-tournesol 5 cs',
     timers: { 0: [43200, 'repos'], 1: [600, 'feu'], 3: [3600, 'repos'], 4: [240, 'feu'] },
     t: {
       fr: ['Accras de morue antillais au persil et au piment',
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'court-bouillon-poisson-antillais-dorade',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 450, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 630, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'dorade 4 u, citron-vert 4 u, ail 5 u, oignon 200 g, tomate 400 g, piment-frais 1 u, thym-frais 10 g, persil 20 g, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [300, 'feu'], 2: [600, 'feu'], 3: [900, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'poulet-boucane-antillais-sauce-chien',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 590, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 920, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'four'],
     ing: 'cuisse-poulet 1200 g, citron-vert 4 u, ail 5 u, oignon-nouveau 80 g, thym-frais 10 g, piment-frais 2 u, paprika 2 cc, persil 20 g, huile-tournesol 6 cs, sel 1 cc, poivre 1 cc, riz 300 g',
     timers: { 0: [14400, 'repos'], 1: [2700, 'four'] },
@@ -338,7 +338,7 @@ module.exports = [
   },
   {
     id: 'chiquetaille-morue-antillaise-citron-vert',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 230, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 380, protein: 49, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'morue-salee 400 g, echalote 50 g, oignon-nouveau 40 g, ail 2 u, piment-frais 1 u, persil 20 g, citron-vert 2 u, huile-tournesol 4 cs, poivre 0.5 cc',
     timers: { 0: [43200, 'repos'], 1: [300, 'feu'], 3: [1800, 'repos'] },

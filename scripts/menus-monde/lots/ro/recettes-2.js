@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'tarator-soupe-froide-yaourt-concombre-noix',
-    course: 'entree', timeMin: 75, difficulty: 1, kcal: 260, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 75, difficulty: 1, kcal: 350, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'sans-cuisson', 'leger'],
     ing: 'yaourt 8 u, concombre 2 u, ail 2 u, aneth 15 g, noix 60 g, huile-tournesol 3 cs, sel 1 cc',
     timers: { 3: [3600, 'repos'] },

@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'nian-gao-cantonais-sucre-roux-vapeur',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 420, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 550, protein: 10, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'sucre-roux 180 g, farine-riz-gluant 300 g, huile-tournesol 2 cs, oeuf 2 u',
     timers: { 2: [3600, 'feu'], 3: [240, 'feu'] },

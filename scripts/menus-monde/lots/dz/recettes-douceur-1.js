@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'zlabia-adaptee-spirales-frites-sirop-fleur-oranger',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 430, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 700, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'farine 200 g, maizena 2 cs, yaourt 1 u, levure-boulangere 5 g, sucre 300 g, citron 1 u, eau-fleur-oranger 2 cs, huile-tournesol 500 ml',
+    ing: 'farine 200 g, maizena 2 cs, yaourt 1 u, levure-boulangere 5 g, sucre 300 g, citron 1 u, eau-fleur-oranger 2 cs, huile-tournesol 5 cs',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'] },
     t: {
       fr: ["Zlabia adaptée, spirales frites au sirop de fleur d'oranger",
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tcharek-el-ariane-croissants-amandes-sucre-glace',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 450, protein: 10, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 930, protein: 18, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 250 g, beurre 100 g, amande-poudre 200 g, sucre 100 g, oeuf 1 u, eau-fleur-oranger 3 cs, sucre-glace 100 g, sel 1 cc',
     timers: { 2: [1200, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'mchewek-macarons-algeriens-amandes-effilees',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 390, protein: 12, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 820, protein: 26, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch'],
     ing: 'amande-poudre 250 g, sucre 150 g, oeuf 3 u, citron 1 u, amande-effilee 120 g, sucre-glace 30 g',
     timers: { 2: [900, 'four'] },

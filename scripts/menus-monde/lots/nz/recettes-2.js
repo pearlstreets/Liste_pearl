@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'afghan-biscuits-adaptes-cacao-chocolat-noix',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 690, protein: 8, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 920, protein: 11, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['enfants', 'four'],
     ing: 'beurre 200 g, sucre 100 g, farine 180 g, cacao 30 g, flocons-avoine 60 g, chocolat-noir 100 g, noix 40 g',
     timers: { 2: [900, 'four'] },

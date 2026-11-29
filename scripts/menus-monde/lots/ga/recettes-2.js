@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ragout-gibier-adapte-lapin-gabonais-palme-tomate',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 640, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 910, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'lapin 1200 g, tomate 400 g, oignon 200 g, ail 3 u, gingembre 20 g, piment-frais 1 u, huile-palme 4 cs, laurier 2 u, sel 1 cc, poivre 0.5 cc, plantain 1000 g',
     timers: { 0: [600, 'feu'], 2: [3600, 'feu'], 3: [1200, 'feu'] },

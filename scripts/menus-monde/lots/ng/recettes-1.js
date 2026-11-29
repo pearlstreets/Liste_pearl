@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'pepper-soup-poulet-gingembre-citronnelle',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 430, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 440, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1200 g, oignon 150 g, ail 3 u, gingembre 30 g, piment-frais 3 u, citronnelle 2 u, bouillon 1 u, muscade 0.5 cc, poivre 1 cc, basilic 15 g, sel 1 cc',
     timers: { 0: [600, 'feu'], 1: [2100, 'feu'], 2: [120, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'ofada-stew-boeuf-poivrons-rouges-huile-palme',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 910, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'boeuf-paleron 600 g, poivron 500 g, piment-frais 3 u, oignon 300 g, huile-palme 8 cs, bouillon 1 u, oeuf 4 u, sel 1 cc, riz 300 g',
     timers: { 0: [2400, 'feu'], 1: [600, 'feu'], 2: [900, 'feu'], 3: [600, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'ayamase-boeuf-poivrons-verts-huile-palme',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 660, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 830, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'boeuf-paleron 600 g, poivron 500 g, piment-frais 4 u, oignon 300 g, huile-palme 8 cs, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [2400, 'feu'], 1: [600, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'] },

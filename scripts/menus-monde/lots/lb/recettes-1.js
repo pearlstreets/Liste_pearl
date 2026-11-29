@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'moghrabieh-poulet-pois-chiches-oignons',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 720, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 800, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 800 g, moghrabieh 300 g, oignon 400 g, pois-chiches 265 g, cannelle 2 cc, cumin 1 cc, laurier 2 u, beurre 30 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [900, 'feu'], 3: [900, 'feu'] },

@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'xoi-ga-riz-gluant-poulet-echalotes-frites',
-    course: 'petit-dejeuner', timeMin: 300, difficulty: 2, kcal: 620, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 300, difficulty: 2, kcal: 790, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'riz-gluant 400 g, curcuma 1 cc, cuisse-poulet 600 g, gingembre 20 g, sel 1 cc, echalote 100 g, huile-tournesol 6 cs, nuoc-mam 2 cs, sauce-soja 1 cs, poivre 0.5 cc, oignon-nouveau 40 g, coriandre 10 g',
     timers: { 0: [14400, 'repos'], 1: [1500, 'feu'], 2: [1800, 'feu'], 3: [330, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'banh-flan-vietnamien-lait-concentre-cafe',
-    course: 'dessert', timeMin: 230, difficulty: 2, kcal: 340, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 230, difficulty: 2, kcal: 470, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['batch'],
     ing: 'oeuf 6 u, lait 500 ml, lait-concentre-sucre 200 g, sucre 100 g, vanille 1 cc, cafe 2 cs',
     timers: { 0: [480, 'feu'], 3: [1500, 'feu'], 4: [10800, 'repos'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'sua-chua-yaourt-vietnamien-lait-concentre',
-    course: 'dessert', timeMin: 480, difficulty: 1, kcal: 330, protein: 12, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 480, difficulty: 1, kcal: 430, protein: 16, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['batch', 'economique'],
     ing: 'lait 800 ml, lait-concentre-sucre 397 g, yaourt 1 u',
     timers: { 2: [28800, 'repos'], 3: [14400, 'repos'] },

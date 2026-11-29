@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'katsudon-porc-oeuf',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 780, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 1080, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'porc-filet 500 g, farine 50 g, oeuf 6 u, chapelure 120 g, oignon 200 g, dashi 5 g, sauce-soja 4 cs, mirin 4 cs, sucre 15 g, huile-tournesol 10 cs, sel 0.5 cc, riz 300 g',
     timers: { 2: [360, 'feu'], 3: [300, 'feu'], 4: [60, 'feu'] },

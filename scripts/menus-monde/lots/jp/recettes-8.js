@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'korokke-boeuf-pommes-de-terre',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 620, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 890, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
-    ing: 'pomme-de-terre 800 g, boeuf-hache 200 g, oignon 150 g, sel 1 cc, poivre 1 cc, farine 50 g, oeuf 2 u, chapelure 120 g, huile-tournesol 500 ml, chou 200 g, ketchup 4 cs, sauce-soja 2 cs',
+    ing: 'pomme-de-terre 800 g, boeuf-hache 200 g, oignon 150 g, sel 1 cc, poivre 1 cc, farine 50 g, oeuf 2 u, chapelure 120 g, huile-tournesol 11 cs, chou 200 g, ketchup 4 cs, sauce-soja 2 cs',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Korokke, croquettes japonaises de pommes de terre au bœuf',
@@ -263,9 +263,9 @@ module.exports = [
   },
   {
     id: 'ebi-fry-crevettes-panees-tartare',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 810, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'oeuf 3 u, cornichon 40 g, oignon 30 g, mayonnaise 6 cs, citron 1 u, crevette 500 g, sel 1 cc, poivre 1 cc, farine 50 g, chapelure 100 g, huile-tournesol 500 ml, chou 200 g',
+    ing: 'oeuf 3 u, cornichon 40 g, oignon 30 g, mayonnaise 6 cs, citron 1 u, crevette 500 g, sel 1 cc, poivre 1 cc, farine 50 g, chapelure 100 g, huile-tournesol 9 cs, chou 200 g',
     timers: { 0: [600, 'feu'] },
     t: {
       fr: ['Ebi fry, crevettes panées et sauce tartare japonaise',
@@ -352,7 +352,7 @@ module.exports = [
     id: 'poulet-nanban-sauce-tartare',
     course: 'plat', timeMin: 45, difficulty: 2, kcal: 690, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'oeuf 3 u, oignon 30 g, cornichon 30 g, mayonnaise 5 cs, vinaigre 4 cs, sauce-soja 3 cs, sucre 30 g, cuisse-poulet 600 g, sel 1 cc, poivre 1 cc, farine 50 g, huile-tournesol 300 ml, salade 1 u',
+    ing: 'oeuf 3 u, oignon 30 g, cornichon 30 g, mayonnaise 5 cs, vinaigre 4 cs, sauce-soja 3 cs, sucre 30 g, cuisse-poulet 600 g, sel 1 cc, poivre 1 cc, farine 50 g, huile-tournesol 8 cs, salade 1 u',
     timers: { 0: [600, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: ['Poulet nanban, poulet frit au vinaigre sucré et sauce tartare',

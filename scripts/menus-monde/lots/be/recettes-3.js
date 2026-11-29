@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tarte-au-riz-verviers-vanille',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 420, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 610, protein: 17, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'lait 750 ml, sucre 100 g, vanille 1 cc, riz 120 g, beurre 20 g, oeuf 3 u, pate-brisee 1 u',
     timers: { 0: [2100, 'feu'], 3: [2100, 'four'] },
@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'croquettes-au-fromage-belges-persil-frit',
-    course: 'entree', timeMin: 160, difficulty: 3, kcal: 530, protein: 21, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 160, difficulty: 3, kcal: 860, protein: 31, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
-    ing: 'beurre 80 g, farine 100 g, lait 500 ml, gruyere 150 g, parmesan 50 g, oeuf 3 u, muscade 0.25 cc, sel 0.5 cc, poivre 0.5 cc, chapelure 120 g, huile-tournesol 500 ml, persil 20 g, citron 1 u',
+    ing: 'beurre 80 g, farine 100 g, lait 500 ml, gruyere 150 g, parmesan 50 g, oeuf 3 u, muscade 0.25 cc, sel 0.5 cc, poivre 0.5 cc, chapelure 120 g, huile-tournesol 5 cs, persil 20 g, citron 1 u',
     timers: { 0: [120, 'feu'], 1: [7200, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ['Croquettes au fromage belges et persil frit',
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'rombosses-pommes-en-chemise-cassonade-raisins',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 390, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 700, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'automne', 'enfants'],
     ing: 'pomme 720 g, sucre-roux 4 cs, cannelle 1 cc, beurre 30 g, raisins-secs 40 g, pate-feuilletee 2 u, oeuf 1 u',
     timers: { 3: [1800, 'four'] },
@@ -300,7 +300,7 @@ module.exports = [
   },
   {
     id: 'speculoos-maison-biscuits-cassonade-epices',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 330, protein: 4, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 630, protein: 8, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four', 'enfants', 'hiver'],
     ing: 'beurre 125 g, sucre-roux 150 g, oeuf 1 u, farine 250 g, cannelle 2 cc, gingembre-poudre 0.5 cc, muscade 0.25 cc, bicarbonate 0.5 cc, sel 0.25 cc',
     timers: { 1: [3600, 'repos'], 3: [720, 'four'] },

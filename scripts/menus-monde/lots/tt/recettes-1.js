@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'doubles-trinidadiens-bara-channa-curry-tamarin',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 560, protein: 16, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 960, protein: 21, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'farine 400 g, levure-boulangere 1 cc, curcuma 1 cc, cumin 2 cc, sucre 10 g, sel 1 cc, pois-chiches 500 g, oignon 150 g, ail 3 u, curry 2 cs, tamarin 2 cs, sucre-roux 1 cs, piment-frais 1 u, coriandre 20 g, concombre 1 u, huile-tournesol 500 ml',
+    ing: 'farine 400 g, levure-boulangere 1 cc, curcuma 1 cc, cumin 2 cc, sucre 10 g, sel 1 cc, pois-chiches 500 g, oignon 150 g, ail 3 u, curry 2 cs, tamarin 2 cs, sucre-roux 1 cs, piment-frais 1 u, coriandre 20 g, concombre 1 u, huile-tournesol 10 cs',
     timers: { 0: [3600, 'repos'], 1: [1200, 'feu'] },
     t: {
       fr: ['Doubles trinidadiens, baras frits au curry de pois chiches et sauce tamarin',
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'pelau-trinidadien-poulet-caramelise-pois-angole-coco',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1030, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, sucre 50 g, huile-tournesol 3 cs, riz 300 g, pois-angole 250 g, lait-coco 400 ml, oignon 150 g, ail 3 u, thym 1 cc, coriandre 20 g, citron-vert 1 u, piment-frais 1 u, carotte 150 g, courge 300 g, ketchup 2 cs, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 2: [1800, 'feu'] },
@@ -165,7 +165,7 @@ module.exports = [
     id: 'pholourie-beignets-pois-casses-chutney-tamarin',
     course: 'entree', timeMin: 90, difficulty: 2, kcal: 380, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'pois-casses 150 g, farine 150 g, levure 1 cc, curcuma 1 cc, cumin 1 cc, ail 3 u, piment-frais 1 u, sel 1 cc, huile-tournesol 500 ml, tamarin 3 cs, sucre-roux 2 cs, coriandre 15 g',
+    ing: 'pois-casses 150 g, farine 150 g, levure 1 cc, curcuma 1 cc, cumin 1 cc, ail 3 u, piment-frais 1 u, sel 1 cc, huile-tournesol 3 cs, tamarin 3 cs, sucre-roux 2 cs, coriandre 15 g',
     timers: { 0: [3600, 'repos'], 1: [300, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ['Pholourie, beignets trinidadiens aux pois cassés et chutney de tamarin',
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'coconut-sweet-bread-trinidadien-raisins-muscade',
-    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 520, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 1260, protein: 19, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four'],
     ing: 'farine 500 g, noix-coco-rapee 200 g, sucre 150 g, beurre 100 g, lait 200 ml, oeuf 1 u, levure 2 cc, raisins-secs 100 g, muscade 1 cc, cannelle 1 cc, vanille 1 cc, sel 0.5 cc',
     timers: { 3: [3600, 'four'] },

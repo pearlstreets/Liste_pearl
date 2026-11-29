@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pandan-chiffon-cake-singapourien-coco',
-    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 300, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 580, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'oeuf 5 u, sucre 120 g, lait-coco 100 ml, huile-tournesol 6 cs, extrait-pandan 1 cc, farine 120 g, levure 1 cc, sel 0.25 cc',
     timers: { 3: [2700, 'four'], 4: [3600, 'repos'] },

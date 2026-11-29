@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'roti-jala-crepes-dentelle-curry-poulet',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 690, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 920, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'oignon 150 g, ail 3 u, gingembre 15 g, huile-tournesol 3 cs, curry 2 cs, cannelle 0.5 cc, badiane 1 cc, cuisse-poulet 800 g, pomme-de-terre 300 g, lait-coco 400 ml, sel 1.5 cc, farine 250 g, oeuf 2 u, curcuma 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [2100, 'feu'], 3: [1200, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'murtabak-crepe-farcie-boeuf-oeuf-oignon',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 760, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 970, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine 400 g, sel 1.5 cc, huile-tournesol 8 cs, oignon 200 g, ail 2 u, boeuf-hache 400 g, curry 1 cs, oeuf 4 u, oignon-nouveau 30 g, concombre 1 u, oignon-rouge 50 g, vinaigre 2 cs, sucre-roux 1 cc',
     timers: { 0: [3600, 'repos'], 1: [600, 'feu'], 4: [1200, 'feu'] },
@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'karipap-chaussons-curry-poulet-pomme-de-terre',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 520, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 90, difficulty: 2, kcal: 810, protein: 24, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'batch'],
-    ing: 'farine 300 g, beurre 80 g, sel 1.5 cc, pomme-de-terre 300 g, poulet-filet 250 g, oignon 100 g, huile-tournesol 500 ml, curry 1.5 cs, curcuma 0.5 cc, sucre-roux 1 cc',
+    ing: 'farine 300 g, beurre 80 g, sel 1.5 cc, pomme-de-terre 300 g, poulet-filet 250 g, oignon 100 g, huile-tournesol 7 cs, curry 1.5 cs, curcuma 0.5 cc, sucre-roux 1 cc',
     timers: { 0: [1800, 'repos'], 1: [900, 'feu'], 3: [1200, 'feu'] },
     t: {
       fr: ['Karipap, chaussons frits au curry de poulet et pomme de terre',
@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'ayam-goreng-berempah-poulet-frit-epices-citronnelle',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 720, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 1110, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'citronnelle 2 u, gingembre 25 g, ail 4 u, echalote 80 g, curcuma 1 cc, graines-coriandre 1 cc, cumin 1 cc, piment 1 cc, sel 1.5 cc, cuisse-poulet 1000 g, maizena 2 cs, farine-riz 30 g, huile-tournesol 600 ml, riz 300 g, concombre 1 u',
+    ing: 'citronnelle 2 u, gingembre 25 g, ail 4 u, echalote 80 g, curcuma 1 cc, graines-coriandre 1 cc, cumin 1 cc, piment 1 cc, sel 1.5 cc, cuisse-poulet 1000 g, maizena 2 cs, farine-riz 30 g, huile-tournesol 12 cs, riz 300 g, concombre 1 u',
     timers: { 1: [3600, 'repos'], 2: [1500, 'feu'] },
     t: {
       fr: ['Ayam goreng berempah, poulet frit aux épices et à la citronnelle',
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'asam-pedas-ikan-maquereau-tamarin-gombos-aubergine',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 540, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 660, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'piment-frais 5 u, echalote 100 g, ail 3 u, gingembre 15 g, curcuma 1 cc, huile-tournesol 3 cs, citronnelle 2 u, tamarin 2 cc, tomate 200 g, aubergine 250 g, gombo 150 g, maquereau 800 g, sucre-roux 1 cs, sel 1.5 cc, riz 300 g',
     timers: { 1: [480, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },

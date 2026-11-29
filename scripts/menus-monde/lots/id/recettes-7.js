@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'onde-onde-boules-sesame-haricot-mungo',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 400, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 650, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'haricots-mungo 150 g, sucre 50 g, sel 0.25 cc, farine-riz-gluant 250 g, sesame 80 g, huile-tournesol 1000 ml',
+    ing: 'haricots-mungo 150 g, sucre 50 g, sel 0.25 cc, farine-riz-gluant 250 g, sesame 80 g, huile-tournesol 4 cs',
     timers: { 0: [1200, 'feu'], 3: [480, 'feu'] },
     t: {
       fr: ['Onde-onde, boules de sésame indonésiennes fourrées au haricot mungo',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bubur-sumsum-creme-riz-coco-sirop-sucre-roux',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 380, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 520, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'rapide'],
     ing: 'farine-riz 100 g, lait-coco 600 ml, sel 1 cc, extrait-pandan 0.5 cc, sucre-roux 150 g',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'es-teler-avocat-mangue-coco-lait-concentre',
-    course: 'dessert', timeMin: 15, difficulty: 1, kcal: 390, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 15, difficulty: 1, kcal: 540, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'lait-coco 200 ml, sucre 30 g, sel 0.25 cc, avocat 2 u, mangue 1 u, noix-coco-rapee 40 g, glacons 20 u, lait-concentre-sucre 120 g',
     t: {

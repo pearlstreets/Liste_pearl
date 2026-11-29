@@ -70,12 +70,10 @@ describe('couverture sur toutes les recettes', () => {
         expect(f.per100.kcal).toBe(p100.kcal);
       } else expect(p100).toBeNull();
     }
-    // mesuré le 29/11/2026, ingrédients du monde complétés par la table Ciqual 2025 : 12 680 recettes (87,1 %),
-    // dont 2 448 avec la colonne pour 100 g ; lipides 9 820, saturés 9 624, glucides 12 680, sucres 11 511,
-    // fibres 8 935, sel 10 159. 1 232 recettes du monde restent sans tableau par le garde-fou des 25 % (kcal de
-    // la recette bien plus basses que la somme Ciqual de ses ingrédients, huile de friture surtout) : 0.95
-    // n'est pas atteignable sans revoir ces kcal.
-    expect(n.tab / all.length).toBeGreaterThan(0.87);
+    // mesuré le 29/11/2026, kcal des recettes du monde revues (huile de friture ramenée à l'huile absorbée, os et
+    // coquilles hors de la part mangée) : 13 857 recettes (95,1 %), dont 2 634 avec la colonne pour 100 g ;
+    // lipides 10 753, saturés 10 532, glucides 13 857, sucres 12 540, fibres 9 919, sel 11 137.
+    expect(n.tab / all.length).toBeGreaterThan(0.95);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);
     expect(par.proteines).toBe(n.tab);

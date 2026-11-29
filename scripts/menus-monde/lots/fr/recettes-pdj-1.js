@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'oeufs-a-la-coque-mouillettes-beurrees',
-    course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 330, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 420, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants', 'economique'],
     ing: 'oeuf 8 u, baguette 1 u, beurre 40 g, sel 0.5 cc, poivre 0.25 cc',
     timers: { 0: [180, 'feu'] },

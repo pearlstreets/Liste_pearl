@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'feng-li-su-gateaux-ananas-taiwanais',
-    course: 'dessert', timeMin: 130, difficulty: 3, kcal: 290, protein: 4, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 130, difficulty: 3, kcal: 700, protein: 11, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four'],
     ing: 'ananas 1 u, sucre-roux 5 cs, beurre 120 g, sucre 40 g, oeuf 1 u, farine 200 g, lait-en-poudre 30 g, sel 0.25 cc',
     timers: { 0: [2400, 'feu'], 1: [1800, 'repos'], 3: [1200, 'four'] },
