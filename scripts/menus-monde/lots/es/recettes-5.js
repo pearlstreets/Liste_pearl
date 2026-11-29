@@ -152,7 +152,7 @@ module.exports = [
     id: 'espinacas-con-garbanzos-sevillanes',
     course: 'plat', timeMin: 35, difficulty: 1, kcal: 360, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'hiver'],
-    ing: 'epinard 500 g, pois-chiches 530 g, ail 1 u, pain-campagne 2 u, cumin 1 cc, paprika 1 cc, vinaigre 1 cs, huile-olive 5 cs, sel 1 cc, poivre 0.5 cc',
+    ing: 'epinard 500 g, pois-chiches 530 g, ail 3 u, pain-campagne 2 u, cumin 1 cc, paprika 1 cc, vinaigre 1 cs, huile-olive 5 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [210, 'feu'], 2: [600, 'feu'] },
     t: {
       fr: ["Espinacas con garbanzos, épinards aux pois chiches à la sévillane",
@@ -226,7 +226,7 @@ module.exports = [
     id: 'rabo-de-toro-queue-boeuf-vin-rouge',
     course: 'plat', timeMin: 240, difficulty: 2, kcal: 620, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
-    ing: 'queue-boeuf 1500 g, oignon 300 g, carotte 200 g, poivron 150 g, ail 1 u, tomate-concassee 400 g, vin-rouge 500 ml, laurier 2 u, farine 30 g, huile-olive 5 cs, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
+    ing: 'queue-boeuf 1500 g, oignon 300 g, carotte 200 g, poivron 150 g, ail 3 u, tomate-concassee 400 g, vin-rouge 500 ml, laurier 2 u, farine 30 g, huile-olive 5 cs, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'], 3: [10800, 'feu'] },
     t: {
       fr: ["Rabo de toro de Cordoue adapté à la queue de bœuf, mijotée au vin rouge",
@@ -313,7 +313,7 @@ module.exports = [
     id: 'bacalao-a-la-vizcaina-morue-poivrons',
     course: 'plat', timeMin: 75, difficulty: 2, kcal: 430, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
-    ing: 'morue-salee 600 g, oignon 400 g, poivron 300 g, ail 1 u, tomate-concassee 200 g, paprika 2 cc, pain-campagne 1 u, huile-olive 8 cs',
+    ing: 'morue-salee 600 g, oignon 400 g, poivron 300 g, ail 3 u, tomate-concassee 200 g, paprika 2 cc, pain-campagne 1 u, huile-olive 8 cs',
     timers: { 1: [1800, 'feu'], 2: [600, 'feu'], 4: [600, 'feu'] },
     t: {
       fr: ["Bacalao a la vizcaína, morue basque en sauce aux poivrons rouges",
