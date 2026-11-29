@@ -1,5 +1,6 @@
 // Onglet Nutrition de la section Muscu : poids idéal, besoins du jour, journée type en grammes, recettes
 // adaptées et suivi du poids. Calculs : lib/menus/muscu.js. Rendu dans le ScrollView de MuscuScreen.
+import { keyboardDone } from './kit';
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -362,6 +363,7 @@ export default function NutritionPanel() {
         <View style={s.row}>
           <View style={{ flex: 1, marginRight: 10 }}>
             <Field
+              {...keyboardDone}
               value={weightTxt}
               onChangeText={setWeightTxt}
               keyboardType="decimal-pad"
