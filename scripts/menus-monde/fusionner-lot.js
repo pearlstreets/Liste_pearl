@@ -41,6 +41,13 @@ for (const [k, e] of Object.entries(lotIngs)) {
   if (DASH.test(JSON.stringify(e))) err(`ingredient ${k} : tiret ou fleche`);
   tousIngs[k] = e.fiche;
 }
+// ingredients crees par les autres lots (pas encore fusionnes) : connus pour le controle
+const LOTS = path.dirname(dossier);
+for (const d of fs.readdirSync(LOTS)) {
+  const f = path.join(LOTS, d, 'ingredients.js');
+  if (path.join(LOTS, d) === dossier || !fs.existsSync(f)) continue;
+  for (const [k, e] of Object.entries(require(path.resolve(f)))) if (!tousIngs[k] && e && e.fiche) tousIngs[k] = e.fiche;
+}
 
 // recettes
 const idsExistants = new Set(recettes.map((r) => r.id));

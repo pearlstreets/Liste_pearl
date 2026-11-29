@@ -1,0 +1,32 @@
+# Recettes du monde : avancement
+
+Objectif du user (29/11/2026) : plus de 2 000 recettes, plus de 100 pays, « plus c'est mieux », sans alourdir ni faire planter l'app.
+Enchaînement : lots par pays → fusion → validateur + tests → commit, PR, merge → OTA Pearl List (par tag, jamais depuis main, sonder la base servie) → photos 768 en 1 étape sur le PC (`C:\dev\pearl-list-photos`) → envoi.
+Ingrédients nouveaux autorisés par le user (reconstruction gen : ids g- et registry.json doivent rester identiques).
+Format léger pour des milliers de recettes : à décider (étude en cours, index compact + textes par langue chargés à la demande).
+
+Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fusionner-lot.js . scripts/menus-monde/lots/<code>` (sans `--ecrire`).
+
+## Lots
+
+| Code | Pays | Recettes visées | État |
+|---|---|---|---|
+| sn | Sénégal | 20 | fusionné (commit face205) |
+| jp | Japon | 30 | en cours (vague 1) |
+| cn | Chine | 30 | en cours (vague 1) |
+| it | Italie | 30 | en cours (vague 1) |
+| mx | Mexique | 25 | en cours (vague 1) |
+| in | Inde | 30 | en cours (vague 1) |
+| th | Thaïlande | 25 | en cours (vague 1) |
+| kr | Corée du Sud | 20 | en cours (vague 1) |
+| vn | Vietnam | 20 | en cours (vague 1) |
+| ci | Côte d'Ivoire | 20 | en cours (vague 1) |
+
+## Pays suivants (vagues 2 et +)
+
+Afrique : cm Cameroun, ma Maroc, dz Algérie, tn Tunisie, eg Égypte, et Éthiopie, ng Nigeria, gh Ghana, ml Mali, bf Burkina Faso, gn Guinée, cd RD Congo, cg Congo, ga Gabon, za Afrique du Sud, ke Kenya, tz Tanzanie, mg Madagascar, mu Maurice, re Réunion, sc Seychelles, ao Angola, mz Mozambique, bj Bénin, tg Togo, cv Cap-Vert.
+Moyen-Orient : lb Liban, tr Turquie, ir Iran, il Israël, sy Syrie, jo Jordanie, iq Irak, sa Arabie saoudite, ae Émirats, ye Yémen, am Arménie, ge Géorgie, az Azerbaïdjan.
+Asie : id Indonésie, my Malaisie, sg Singapour, ph Philippines, kh Cambodge, la Laos, mm Birmanie, tw Taïwan, hk Hong Kong, mn Mongolie, np Népal, lk Sri Lanka, bd Bangladesh, pk Pakistan, af Afghanistan, uz Ouzbékistan, kz Kazakhstan.
+Europe : fr France (régions), es Espagne, pt Portugal, gr Grèce, de Allemagne, at Autriche, ch Suisse, be Belgique, nl Pays-Bas, gb Royaume-Uni, ie Irlande, se Suède, no Norvège, dk Danemark, fi Finlande, is Islande, pl Pologne, cz Tchéquie, sk Slovaquie, hu Hongrie, ro Roumanie, bg Bulgarie, rs Serbie, hr Croatie, ba Bosnie, al Albanie, ua Ukraine, ru Russie, lt Lituanie, lv Lettonie, ee Estonie, cy Chypre, mt Malte.
+Amériques : us États-Unis, ca Canada, br Brésil, pe Pérou, ar Argentine, co Colombie, ve Venezuela, cl Chili, ec Équateur, bo Bolivie, uy Uruguay, py Paraguay, cu Cuba, jm Jamaïque, ht Haïti, do République dominicaine, pr Porto Rico, gt Guatemala, sv Salvador, hn Honduras, ni Nicaragua, cr Costa Rica, pa Panama, gp Antilles françaises.
+Océanie : au Australie, nz Nouvelle-Zélande, pf Polynésie, nc Nouvelle-Calédonie, fj Fidji.
