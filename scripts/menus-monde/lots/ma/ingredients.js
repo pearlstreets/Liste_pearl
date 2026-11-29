@@ -1,12 +1,5 @@
 // Lot Maroc : nouveaux ingredients (fiche ingredients.json + nom dans les 13 langues).
 module.exports = {
-  safran: {
-    fiche: { emoji: '🌸', aisle: 'epicerie', pricePerKgOrL: 8000, pack: { qty: 1, unit: 'g', label: 'dosette' }, pantry: true },
-    noms: {
-      fr: 'Safran', en: 'Saffron', de: 'Safran', es: 'Azafrán', it: 'Zafferano', pt: 'Açafrão', nl: 'Saffraan',
-      sv: 'Saffran', ru: 'Шафран', zh: '藏红花', ja: 'サフラン', ar: 'زعفران', th: 'หญ้าฝรั่น',
-    },
-  },
   fenugrec: {
     fiche: { emoji: '🌿', aisle: 'epicerie', pricePerKgOrL: 20, pack: { qty: 100, unit: 'g', label: 'sachet' }, pantry: true },
     noms: {
