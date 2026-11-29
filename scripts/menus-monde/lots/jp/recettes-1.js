@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'makis-saumon-concombre',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 420, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 530, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['printemps', 'ete'],
     ing: 'riz 400 g, vinaigre 4 cs, sucre 30 g, sel 1 cc, nori 4 u, saumon 250 g, concombre 1 u, sauce-soja 4 cs',
     timers: { 0: [720, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'chirashi-saumon-avocat',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 610, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 860, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'riz 400 g, vinaigre 4 cs, sucre 30 g, sel 1 cc, saumon 300 g, avocat 2 u, oeuf 3 u, mirin 1 cs, huile-tournesol 1 cs, sesame 1 cs, nori 1 u, sauce-soja 4 cs',
     timers: { 0: [720, 'feu'], 2: [180, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'temakis-crevettes-avocat',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 520, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 740, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'riz 400 g, vinaigre 4 cs, sucre 30 g, sel 1 cc, nori 6 u, crevette 300 g, avocat 2 u, concombre 1 u, mayonnaise 2 cs, sauce-soja 4 cs',
     timers: { 0: [720, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'jerk-chicken-poulet-marine-epices-jamaicaines',
-    course: 'plat', timeMin: 300, difficulty: 2, kcal: 520, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 300, difficulty: 2, kcal: 530, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'four'],
     ing: 'cuisse-poulet 1200 g, oignon-nouveau 100 g, piment-frais 2 u, ail 4 u, gingembre 20 g, piment-jamaique 2 cc, thym 1 cc, cannelle 0.5 cc, muscade 0.25 cc, sucre-roux 1 cs, sauce-soja 3 cs, citron-vert 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 1 cc',
     timers: { 1: [14400, 'repos'], 2: [2400, 'four'], 3: [300, 'repos'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'curry-goat-jamaicain-agneau-pommes-de-terre',
-    course: 'plat', timeMin: 270, difficulty: 2, kcal: 690, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 270, difficulty: 2, kcal: 940, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 1000 g, curry 3 cs, piment-jamaique 1 cc, thym 1 cc, oignon 200 g, ail 4 u, gingembre 20 g, piment-frais 1 u, pomme-de-terre 400 g, oignon-nouveau 50 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [7200, 'repos'], 1: [600, 'feu'], 2: [5400, 'feu'], 3: [1800, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'ackee-saltfish-adapte-morue-oeufs-brouilles',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 360, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 480, protein: 61, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'morue-salee 400 g, oeuf 6 u, oignon 150 g, poivron 150 g, tomate 200 g, piment-frais 1 u, thym 0.5 cc, oignon-nouveau 50 g, huile-tournesol 3 cs, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'escovitch-fish-dorade-frite-legumes-vinaigre',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 430, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 550, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'dorade 4 u, citron-vert 2 u, farine 50 g, huile-tournesol 8 cs, oignon 200 g, carotte 150 g, poivron 150 g, piment-frais 1 u, vinaigre 150 ml, piment-jamaique 0.5 cc, sucre 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 3: [180, 'feu'] },

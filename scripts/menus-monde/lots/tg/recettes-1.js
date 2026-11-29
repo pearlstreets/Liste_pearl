@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'koklo-meme-togolais-poulet-grille-pimente',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 540, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 590, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1200 g, oignon 200 g, ail 4 u, gingembre 30 g, piment-frais 2 u, tomate 300 g, bouillon 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1800, 'repos'], 2: [2700, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'pinon-togolais-gari-sauce-tomate-maquereau',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 610, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 680, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'farine-manioc 300 g, maquereau 600 g, tomate 500 g, concentre-tomate 70 g, oignon 150 g, piment-frais 1 u, huile-tournesol 6 cs, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1200, 'feu'], 2: [300, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'fufu-igname-azidessi-togolais-poulet-arachide',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1040, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'igname 1200 g, cuisse-poulet 1000 g, beurre-cacahuete 200 g, tomate 400 g, concentre-tomate 40 g, oignon 150 g, gingembre 20 g, piment-frais 1 u, bouillon 1 u, sel 1 cc',
     timers: { 0: [1200, 'feu'], 1: [1800, 'feu'], 2: [1500, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'atchomon-togolais-petits-cubes-frits-muscade',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 780, protein: 16, leftoverOk: true, keepDays: 10, freezable: false,
     tags: ['enfants', 'economique', 'batch'],
-    ing: 'farine 500 g, sucre 120 g, oeuf 2 u, lait 100 ml, levure 1 cc, muscade 0.5 cc, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'farine 500 g, sucre 120 g, oeuf 2 u, lait 100 ml, levure 1 cc, muscade 0.5 cc, sel 0.25 cc, huile-tournesol 5 cs',
     timers: { 1: [1200, 'repos'], 3: [900, 'feu'] },
     t: {
       fr: ['Atchomon, petits cubes croquants togolais frits à la muscade',

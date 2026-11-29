@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'amiwo-beninois-pate-rouge-mais-poulet-frit',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 870, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, polenta 300 g, tomate 500 g, concentre-tomate 70 g, oignon 200 g, ail 2 u, piment-frais 1 u, huile-tournesol 6 cs, bouillon 1 u, sel 1 cc',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'gboma-dessi-epinards-tomate-boeuf-crevettes',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 560, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 800, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'epinard 800 g, boeuf-paleron 500 g, crevette 200 g, tomate 400 g, oignon 200 g, piment-frais 1 u, huile-palme 6 cs, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [2100, 'feu'], 1: [600, 'feu'], 2: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'ablo-togolais-pains-vapeur-maquereau-frit',
-    course: 'plat', timeMin: 170, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 170, difficulty: 2, kcal: 880, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'farine-riz 250 g, polenta 100 g, levure-boulangere 7 g, sucre 40 g, sel 1 cc, maquereau 800 g, tomate 400 g, oignon 150 g, piment-frais 2 u, huile-tournesol 8 cs',
     timers: { 0: [7200, 'repos'], 1: [1200, 'feu'], 2: [480, 'feu'], 3: [900, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'kom-togolais-pate-mais-aigre-sardines-frites',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 610, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 840, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'polenta 400 g, yaourt 1 u, sel 1 cc, sardine-fraiche 800 g, tomate 300 g, oignon 100 g, piment-frais 3 u, huile-tournesol 8 cs',
     timers: { 1: [600, 'feu'], 2: [3600, 'feu'], 3: [300, 'feu'] },

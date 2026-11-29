@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'kaimati-boulettes-frites-sirop-cardamome',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 520, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 680, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, levure-boulangere 1 cc, sucre 150 g, cardamome 1 cc, lait-coco 250 ml, citron 1 u, huile-tournesol 500 ml',
+    ing: 'farine 300 g, levure-boulangere 1 cc, sucre 150 g, cardamome 1 cc, lait-coco 250 ml, citron 1 u, huile-tournesol 4 cs',
     timers: { 0: [3600, 'repos'], 1: [300, 'feu'], 2: [360, 'feu'] },
     t: {
       fr: ['Kaimati, boulettes frites de la côte kényane au sirop et à la cardamome',

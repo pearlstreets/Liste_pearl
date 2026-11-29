@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ranginak-dattes-noix-farine-grillee',
-    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 520, protein: 6, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 1, kcal: 880, protein: 10, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['automne', 'batch'],
     ing: 'datte 400 g, noix 100 g, beurre 120 g, farine 150 g, sucre-glace 30 g, cannelle 1 cc, cardamome 0.5 cc, pistache 20 g',
     timers: { 1: [720, 'feu'], 3: [7200, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bastani-sonnati-adapte-glace-safran-rose-pistache',
-    course: 'dessert', timeMin: 260, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 260, difficulty: 1, kcal: 630, protein: 9, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['ete', 'sans-cuisson'],
     ing: 'creme 100 ml, safran 0.25 cc, glace-vanille 1000 ml, eau-rose 2 cs, pistache 50 g',
     timers: { 0: [3600, 'repos'], 1: [600, 'repos'], 3: [10800, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ga-nuong-mat-ong-poulet-grille-miel-citronnelle',
-    course: 'plat', timeMin: 160, difficulty: 1, kcal: 690, protein: 52, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 160, difficulty: 1, kcal: 780, protein: 52, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, miel 40 g, citronnelle 2 u, ail 4 u, echalote 40 g, nuoc-mam 3 cs, sauce-soja 2 cs, cinq-epices 1 cc, poivre 1 cc, huile-tournesol 1 cs, citron-vert 1 u, sel 1 cc, riz 300 g, concombre 1 u',
     timers: { 0: [7200, 'repos'], 1: [2100, 'four'], 2: [300, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'ca-chien-sot-ca-chua-maquereau-sauce-tomate',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 560, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 670, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'maquereau 800 g, sel 1 cc, huile-tournesol 4 cs, tomate 500 g, echalote 40 g, ail 3 u, nuoc-mam 2 cs, sucre 10 g, oignon-nouveau 30 g, coriandre 10 g, poivre 0.5 cc, riz 300 g',
     timers: { 1: [540, 'feu'], 2: [480, 'feu'], 3: [180, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'tom-rim-crevettes-caramelisees-nuoc-mam',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 420, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 540, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'crevette 600 g, sucre 30 g, nuoc-mam 3 cs, ail 4 u, echalote 40 g, poivre 1 cc, huile-tournesol 2 cs, oignon-nouveau 30 g, piment-frais 1 u, riz 300 g, concombre 1 u',
     timers: { 0: [300, 'feu'], 1: [180, 'feu'], 2: [420, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'muc-xao-thom-calamars-sautes-ananas-celeri',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 380, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 550, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'leger'],
     ing: 'calamar 600 g, ananas 0.5 u, celeri-branche 150 g, tomate 200 g, oignon 100 g, ail 3 u, nuoc-mam 2 cs, sauce-huitre 1 cs, sucre 5 g, poivre 0.5 cc, huile-tournesol 2 cs, oignon-nouveau 30 g, riz 300 g',
     timers: { 1: [180, 'feu'], 2: [120, 'feu'] },

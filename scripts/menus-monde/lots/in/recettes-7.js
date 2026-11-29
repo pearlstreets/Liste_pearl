@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'meen-curry-kerala-cabillaud-coco-tamarin',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 560, protein: 33, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 700, protein: 33, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'cabillaud 600 g, lait-coco 400 ml, oignon 150 g, tomate 200 g, ail 3 u, gingembre 15 g, piment-frais 2 u, graines-moutarde 1 cc, fenugrec 0.25 cc, curcuma 0.5 cc, piment 1 cc, tamarin 1 cs, huile-tournesol 3 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [360, 'feu'], 3: [480, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'avial-legumes-coco-yaourt-kerala',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 480, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 620, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'leger'],
     ing: 'carotte 200 g, haricot-vert 200 g, pomme-de-terre 250 g, courgette 200 g, noix-coco-rapee 100 g, yaourt 2 u, piment-frais 2 u, cumin 1 cc, curcuma 0.5 cc, huile-tournesol 2 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [720, 'feu'], 2: [240, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'thoran-chou-coco-graines-moutarde',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 160, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 250, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger', 'economique'],
     ing: 'chou 600 g, noix-coco-rapee 60 g, echalote 80 g, ail 2 u, piment-frais 1 u, graines-moutarde 1 cc, cumin 0.5 cc, curcuma 0.5 cc, huile-tournesol 2 cs, sel 0.5 cc',
     timers: { 2: [360, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'poulet-chettinad-poivre-coco-epices-grillees',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 650, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 750, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, oignon 250 g, tomate 300 g, ail 4 u, gingembre 20 g, noix-coco-rapee 40 g, poivre 2 cc, cumin 1 cc, cannelle 0.5 cc, piment 1 cc, curcuma 0.5 cc, huile-tournesol 3 cs, coriandre 15 g, sel 1 cc, riz-basmati 280 g',
     timers: { 0: [180, 'feu'], 1: [780, 'feu'], 2: [1500, 'feu'] },

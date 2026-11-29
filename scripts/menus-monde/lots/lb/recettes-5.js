@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'malfouf-mahshi-rouleaux-chou-riz-ail-citron',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 430, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 610, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'chou 1000 g, riz 250 g, boeuf-hache 300 g, tomate 200 g, ail 10 u, menthe 15 g, citron 2 u, cannelle 0.5 cc, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [180, 'feu'], 3: [2700, 'feu'], 4: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'dawood-basha-boulettes-oignons-pignons-tomate',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 610, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 850, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'boeuf-hache 600 g, oignon 400 g, pignons-de-pin 40 g, tomate-concassee 800 g, concentre-tomate 30 g, cannelle 1 cc, persil 20 g, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 2: [1500, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'adas-bi-hamod-lentilles-epinards-citron-ail',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 380, protein: 18, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 560, protein: 25, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'hiver'],
     ing: 'lentilles 300 g, epinard 500 g, pomme-de-terre 300 g, oignon 150 g, ail 6 u, coriandre 30 g, citron 3 u, cumin 1 cc, huile-olive 5 cs, sel 1 cc',
     timers: { 0: [1200, 'feu'], 1: [900, 'feu'], 3: [300, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'farrouj-meshwi-poulet-roti-toum',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 560, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 950, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, ail 10 u, citron 2 u, huile-tournesol 200 ml, huile-olive 2 cs, paprika 1 cc, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [2400, 'four'] }, oven: 220,

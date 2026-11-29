@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'farikal-agneau-chou-poivre',
-    course: 'plat', timeMin: 180, difficulty: 1, kcal: 640, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 1, kcal: 850, protein: 65, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['automne', 'hiver', 'batch'],
     ing: 'agneau 1200 g, chou 1200 g, poivre 1 cs, sel 2 cc, farine 20 g, pomme-de-terre 1000 g',
     timers: { 2: [9000, 'feu'], 3: [1200, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'kjottkaker-sauce-brune-puree-pois',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 660, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 830, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'enfants'],
     ing: 'boeuf-hache 600 g, oignon 50 g, maizena 2 cs, sel 1 cc, poivre 0.5 cc, muscade 0.25 cc, gingembre-poudre 0.25 cc, lait 100 ml, beurre 50 g, farine 30 g, bouillon 1 u, pomme-de-terre 1000 g, petits-pois 400 g, confiture 100 g',
     timers: { 1: [360, 'feu'], 2: [900, 'feu'], 3: [1200, 'feu'] },

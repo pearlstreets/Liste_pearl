@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nsusu-soupe-poulet-congolaise-tomate-piment',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 420, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 400, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'leger'],
     ing: 'cuisse-poulet 1000 g, oignon 200 g, tomate 400 g, ail 3 u, gingembre 20 g, piment-frais 2 u, poireau 150 g, celeri-branche 100 g, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'mpiodi-adapte-maquereaux-frits-sauce-tomate',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 610, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 740, protein: 27, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'maquereau 800 g, tomate 500 g, oignon 200 g, ail 2 u, piment-frais 2 u, citron 1 u, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [900, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'nsoso-ya-kotumba-poulet-grille-pili-pili-plantain',
-    course: 'plat', timeMin: 170, difficulty: 1, kcal: 700, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 170, difficulty: 1, kcal: 870, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1200 g, citron 2 u, ail 4 u, gingembre 20 g, oignon 100 g, piment-frais 2 u, huile-tournesol 3 cs, sel 1 cc, poivre 1 cc, plantain 1000 g',
     timers: { 1: [7200, 'repos'], 2: [2100, 'four'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'sambaza-adaptes-sardines-frites-kivu-pili-pili',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 520, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 540, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'sardine-fraiche 800 g, farine 80 g, citron 2 u, piment-frais 1 u, oignon 100 g, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'sardine-fraiche 800 g, farine 80 g, citron 2 u, piment-frais 1 u, oignon 100 g, sel 1 cc, huile-tournesol 8 cs',
     timers: { 1: [180, 'feu'] },
     t: {
       fr: ['Sambaza adaptés, petites sardines frites du lac Kivu au pili-pili',

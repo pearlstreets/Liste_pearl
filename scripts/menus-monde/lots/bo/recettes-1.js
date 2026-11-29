@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'saltenas-boliviennes-adaptees-boeuf-pommes-de-terre-juteuses',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 760, protein: 34, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 1330, protein: 57, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'batch'],
     ing: 'oignon 300 g, huile-tournesol 3 cs, paprika 2 cc, cumin 1 cc, origan 1 cc, piment 0.5 cc, boeuf-rumsteck 500 g, sel 2 cc, pomme-de-terre 250 g, petits-pois 120 g, gelatine 4 u, oignon-nouveau 50 g, sucre 60 g, poivre 0.5 cc, farine 600 g, beurre 120 g, oeuf 4 u, olives 60 g, raisins-secs 40 g',
     timers: { 0: [1800, 'feu'], 1: [600, 'feu'], 2: [1800, 'repos'], 5: [1200, 'four'] },

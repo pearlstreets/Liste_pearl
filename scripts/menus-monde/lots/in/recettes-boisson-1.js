@@ -62,7 +62,7 @@ module.exports = [
   },
   {
     id: 'lassi-sale-cumin-menthe',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 90, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 60, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger'],
     ing: 'yaourt 4 u, cumin 1 cc, sel 0.5 cc, menthe 10 g, glacons 8 u',
     timers: { 0: [60, 'feu'] },
@@ -184,7 +184,7 @@ module.exports = [
   },
   {
     id: 'nimbu-pani-citronnade-epicee',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 65, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 90, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger', 'economique'],
     ing: 'citron 4 u, sucre 60 g, sel 0.5 cc, cumin 0.5 cc, menthe 10 g, glacons 8 u',
     t: {

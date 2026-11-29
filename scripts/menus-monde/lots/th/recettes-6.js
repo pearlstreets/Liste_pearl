@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'gaeng-hang-lay-curry-porc-nord-gingembre',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 690, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 890, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch', 'hiver'],
     ing: 'porc-echine 800 g, pate-curry-rouge 3 cs, curry 2 cc, gingembre 60 g, ail 6 u, echalote 120 g, pate-tamarin 2 cs, sucre-roux 3 cs, sauce-soja 2 cs, sel 1 cc, cacahuete 50 g, huile-tournesol 2 cs, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [300, 'feu'], 2: [5400, 'feu'], 3: [600, 'feu'] },
@@ -150,9 +150,9 @@ module.exports = [
   },
   {
     id: 'pla-rad-prik-dorade-frite-sauce-pimentee',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 520, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 680, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'dorade 2 u, maizena 4 cs, sel 1 cc, huile-tournesol 300 ml, ail 4 u, echalote 60 g, piment-frais 3 u, pate-tamarin 2 cs, sucre-roux 4 cs, nuoc-mam 3 cs, coriandre 15 g, riz 300 g',
+    ing: 'dorade 2 u, maizena 4 cs, sel 1 cc, huile-tournesol 6 cs, ail 4 u, echalote 60 g, piment-frais 3 u, pate-tamarin 2 cs, sucre-roux 4 cs, nuoc-mam 3 cs, coriandre 15 g, riz 300 g',
     timers: { 1: [780, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: ["Pla rad prik, dorade frite à la sauce pimentée au tamarin",
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'gaeng-som-curry-aigre-cabillaud-legumes',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 330, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 430, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['leger'],
     ing: 'cabillaud 500 g, pate-curry-rouge 2 cs, pate-tamarin 3 cs, sucre-roux 2 cs, nuoc-mam 3 cs, chou-chinois 300 g, haricot-vert 200 g, citron-vert 1 u, riz 300 g',
     timers: { 0: [180, 'feu'], 1: [300, 'feu'], 2: [540, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'kai-palo-oeufs-porc-braises-cinq-epices',
-    course: 'plat', timeMin: 85, difficulty: 1, kcal: 640, protein: 34, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 1, kcal: 880, protein: 44, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['batch', 'hiver', 'economique'],
     ing: 'poitrine-porc 600 g, oeuf 6 u, cinq-epices 2 cc, ail 5 u, coriandre 20 g, poivre 1 cc, sucre-roux 4 cs, sauce-soja 6 cs, huile-tournesol 1 cs, riz 300 g',
     timers: { 0: [540, 'feu'], 2: [300, 'feu'], 3: [3600, 'feu'] },

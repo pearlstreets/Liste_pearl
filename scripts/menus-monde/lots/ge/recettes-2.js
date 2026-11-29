@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chkmeruli-poulet-sauce-ail-creme',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 680, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 800, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, ail 8 u, creme 300 ml, beurre 30 g, coriandre 10 g, sel 1 cc, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [480, 'feu'], 1: [1500, 'four'], 3: [600, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mille-feuille-creme-patissiere-glacage-fondant',
-    course: 'dessert', timeMin: 90, difficulty: 3, kcal: 620, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 3, kcal: 970, protein: 19, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'pate-feuilletee 2 u, lait 500 ml, oeuf 4 u, sucre 100 g, maizena 4 cs, vanille 1 cc, beurre 30 g, sucre-glace 150 g, chocolat-noir 20 g',
     timers: { 0: [1200, 'four'], 4: [3600, 'repos'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'saint-honore-simplifie-choux-caramel-chantilly',
-    course: 'dessert', timeMin: 110, difficulty: 3, kcal: 650, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 110, difficulty: 3, kcal: 920, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'pate-feuilletee 1 u, farine 75 g, beurre 50 g, oeuf 2 u, sel 0.25 cc, sucre 155 g, creme 400 ml, sucre-glace 3 cs, vanille 1 cc',
     timers: { 2: [1500, 'four'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'galette-des-rois-frangipane-feve',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 680, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 980, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'pate-feuilletee 2 u, amande-poudre 125 g, beurre 100 g, sucre 100 g, oeuf 3 u',
     timers: { 3: [1800, 'repos'], 4: [2100, 'four'] },
@@ -354,7 +354,7 @@ module.exports = [
   },
   {
     id: 'tarte-tropezienne-brioche-creme-fleur-oranger',
-    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 610, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 210, difficulty: 3, kcal: 1030, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'farine 300 g, levure-boulangere 1 cs, lait 400 ml, oeuf 6 u, sucre 160 g, beurre 100 g, sel 0.5 cc, eau-fleur-oranger 3 cs, sucre-perle 40 g, maizena 3 cs, creme 200 ml',
     timers: { 0: [5400, 'repos'], 2: [1500, 'four'] },

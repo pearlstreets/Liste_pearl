@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'quindim-flan-jaunes-oeuf-noix-coco',
-    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 520, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 670, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'oeuf 10 u, sucre 250 g, noix-coco-rapee 100 g, beurre 20 g',
     timers: { 2: [2400, 'four'], 3: [7200, 'repos'] },
@@ -300,7 +300,7 @@ module.exports = [
   },
   {
     id: 'bolo-de-cenoura-gateau-carotte-nappage-chocolat',
-    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 520, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 1100, protein: 14, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'carotte 300 g, oeuf 3 u, huile-tournesol 12 cs, sucre 300 g, farine 250 g, levure 1 cs, beurre 20 g, cacao 30 g, lait 100 ml',
     timers: { 2: [2400, 'four'], 3: [300, 'feu'] },

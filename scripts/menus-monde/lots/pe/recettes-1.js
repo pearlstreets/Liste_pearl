@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'lomo-saltado-boeuf-saute-frites-riz',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 1080, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'pomme-de-terre 600 g, huile-tournesol 500 ml, riz 300 g, boeuf-rumsteck 600 g, sel 1.5 cc, poivre 0.5 cc, cumin 0.5 cc, oignon-rouge 200 g, ail 2 u, pate-aji-amarillo 1 cs, tomate 300 g, sauce-soja 3 cs, vinaigre 2 cs, coriandre 15 g',
+    ing: 'pomme-de-terre 600 g, huile-tournesol 14 cs, riz 300 g, boeuf-rumsteck 600 g, sel 1.5 cc, poivre 0.5 cc, cumin 0.5 cc, oignon-rouge 200 g, ail 2 u, pate-aji-amarillo 1 cs, tomate 300 g, sauce-soja 3 cs, vinaigre 2 cs, coriandre 15 g',
     timers: { 0: [540, 'feu'], 2: [120, 'feu'] },
     t: {
       fr: ['Lomo saltado, bœuf sauté péruvien aux frites et au riz',
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'aji-de-gallina-poulet-sauce-piment-jaune-noix',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 850, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1070, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'poulet-filet 700 g, bouillon 1 u, pain-mie 6 u, lait 300 ml, noix 50 g, huile-tournesol 3 cs, oignon 200 g, ail 3 u, pate-aji-amarillo 3 cs, curcuma 0.5 cc, parmesan 40 g, sel 1 cc, poivre 0.5 cc, oeuf 4 u, pomme-de-terre 500 g, riz 300 g, olives 60 g',
     timers: { 0: [1200, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -276,7 +276,7 @@ module.exports = [
   },
   {
     id: 'causa-limena-pommes-de-terre-piment-thon-avocat',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 560, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 810, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'pomme-de-terre 1000 g, oeuf 2 u, pate-aji-amarillo 3 cs, citron-vert 3 u, huile-tournesol 4 cs, sel 1.5 cc, thon-conserve 300 g, mayonnaise 4 cs, oignon-rouge 50 g, avocat 2 u, olives 40 g',
     timers: { 0: [1500, 'feu'], 3: [1800, 'repos'] },

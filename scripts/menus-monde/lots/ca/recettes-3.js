@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'tarte-bleuets-lac-saint-jean',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 470, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 760, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'pate-brisee 2 u, myrtille 700 g, sucre 120 g, citron 1 u, beurre 20 g, oeuf 1 u, maizena 3 cs',
     timers: { 3: [2700, 'four'] },

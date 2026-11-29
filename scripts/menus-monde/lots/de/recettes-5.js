@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'gruene-sosse-francfort-herbes-oeufs-pommes-de-terre',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 480, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 640, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['printemps', 'ete'],
     ing: 'persil 30 g, ciboulette 30 g, aneth 20 g, cresson 50 g, yaourt 2 u, creme-fraiche 200 ml, huile-tournesol 2 cs, moutarde 1 cc, citron 1 u, oeuf 8 u, pomme-de-terre 1000 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [600, 'feu'], 3: [1800, 'repos'] },

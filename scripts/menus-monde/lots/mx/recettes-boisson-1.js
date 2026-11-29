@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'horchata-riz-cannelle-vanille',
-    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 220, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 290, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'enfants', 'economique', 'sans-cuisson'],
     ing: 'riz 150 g, cannelle 1 cc, sucre 120 g, lait 250 ml, vanille 1 cc, glacons 8 u',
     timers: { 0: [14400, 'repos'] },
@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: 'agua-fresca-pasteque-citron-vert-menthe',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 70, protein: 1, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 150, protein: 2, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger', 'enfants'],
     ing: 'pasteque 1000 g, citron-vert 2 u, sucre 40 g, menthe 10 g, glacons 8 u',
     t: {
@@ -197,7 +197,7 @@ module.exports = [
   },
   {
     id: 'agua-de-tamarindo-tamarin-sucre',
-    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 140, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 200, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'leger'],
     ing: 'tamarin 120 g, sucre 120 g, glacons 8 u',
     timers: { 0: [600, 'feu'] },

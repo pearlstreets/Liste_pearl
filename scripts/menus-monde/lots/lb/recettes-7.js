@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'meghli-entremets-riz-carvi-cannelle-fruits-secs',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 330, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 610, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'farine-riz 150 g, sucre 200 g, carvi 2 cc, cannelle 2 cc, noix 60 g, amande 40 g, pistache 30 g, noix-coco-rapee 30 g',
     timers: { 1: [1500, 'feu'], 2: [7200, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'atayef-crepes-farcies-ricotta-pistache-sirop',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 450, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 600, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine 250 g, sucre 220 g, levure-boulangere 1 cc, levure 1 cc, citron 1 u, ricotta 250 g, eau-fleur-oranger 2 cs, eau-rose 1 cs, pistache 30 g',
     timers: { 0: [1800, 'repos'], 1: [300, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'halawet-el-jibn-roules-fromage-semoule-ricotta',
-    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 520, protein: 16, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 740, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'semoule 150 g, mozzarella 375 g, sucre 250 g, citron 1 u, ricotta 250 g, eau-fleur-oranger 2 cs, eau-rose 1 cs, pistache 30 g',
     timers: { 0: [300, 'feu'], 2: [420, 'feu'] },

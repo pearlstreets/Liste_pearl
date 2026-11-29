@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'caldo-de-costilla-bouillon-cotes-boeuf-pommes-de-terre-bogota',
-    course: 'petit-dejeuner', timeMin: 130, difficulty: 1, kcal: 450, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 130, difficulty: 1, kcal: 480, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'plat-cotes-boeuf 800 g, pomme-de-terre 600 g, oignon-nouveau 100 g, ail 2 u, coriandre 20 g, sel 2 cc, cumin 0.5 cc, poivre 0.5 cc',
     timers: { 1: [5400, 'feu'], 2: [1500, 'feu'] },
@@ -223,9 +223,9 @@ module.exports = [
   },
   {
     id: 'aborrajados-plantain-mur-farci-mozzarella-frit-cali',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 470, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 780, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'plantain 800 g, huile-tournesol 500 ml, mozzarella 200 g, farine 100 g, oeuf 1 u, lait 100 ml, sucre 15 g, sel 0.5 cc',
+    ing: 'plantain 800 g, huile-tournesol 8 cs, mozzarella 200 g, farine 100 g, oeuf 1 u, lait 100 ml, sucre 15 g, sel 0.5 cc',
     t: {
       fr: ['Aborrajados de Cali, plantain mûr farci à la mozzarella et frit',
         "Peler les plantains bien mûrs, les couper en tronçons de 8 cm et les frire 3 minutes dans l'huile chaude pour les ramollir, puis les égoutter.",
@@ -296,7 +296,7 @@ module.exports = [
   },
   {
     id: 'pandebono-petits-pains-colombiens-fromage-tapioca',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 340, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 450, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'feta 250 g, fecule-tapioca 200 g, farine-mais-precuite 50 g, sucre 20 g, levure 1 cc, oeuf 1 u, lait 30 ml',
     timers: { 3: [1020, 'four'] },

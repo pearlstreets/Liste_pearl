@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'num-ansom-chek-riz-gluant-banane-coco',
-    course: 'dessert', timeMin: 330, difficulty: 2, kcal: 520, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 330, difficulty: 2, kcal: 710, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'riz-gluant 400 g, lait-coco 400 ml, sucre 60 g, sel 1 cc, banane 500 g',
     timers: { 0: [14400, 'repos'], 1: [300, 'feu'], 3: [3600, 'feu'] },

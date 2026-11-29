@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cari-poulet-reunionnais-curcuma-tomate',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 580, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 870, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1200 g, oignon 250 g, tomate 400 g, ail 5 u, gingembre 25 g, curcuma 2 cc, thym-frais 10 g, piment-frais 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [180, 'feu'], 3: [2400, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'rougail-morue-reunionnais-tomate-piment',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 520, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 760, protein: 67, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'morue-salee 500 g, oignon 250 g, tomate 600 g, ail 4 u, gingembre 20 g, piment-frais 2 u, thym-frais 10 g, huile-tournesol 5 cs, riz 300 g',
     timers: { 0: [43200, 'repos'], 1: [600, 'feu'], 3: [900, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'civet-zourites-adapte-poulpe-reunionnais',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 430, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'poulpe 1200 g, oignon 250 g, tomate 500 g, ail 5 u, gingembre 20 g, curcuma 1 cc, thym-frais 10 g, piment-frais 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [2400, 'feu'], 2: [300, 'feu'], 3: [2700, 'feu'] },

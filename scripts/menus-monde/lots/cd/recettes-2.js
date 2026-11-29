@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'fumbwa-adapte-epinards-arachide-haddock',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 760, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'epinard 750 g, beurre-cacahuete 150 g, haddock 300 g, oignon 150 g, tomate 300 g, ail 2 u, huile-palme 3 cs, piment-frais 1 u, sel 0.5 cc, riz 300 g',
     timers: { 2: [600, 'feu'], 3: [1800, 'feu'] },
@@ -237,9 +237,9 @@ module.exports = [
   },
   {
     id: 'mikate-beignets-congolais-sucres',
-    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 450, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 660, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
-    ing: 'farine 500 g, sucre 80 g, levure-boulangere 7 g, sel 0.5 cc, muscade 0.25 cc, huile-tournesol 800 ml',
+    ing: 'farine 500 g, sucre 80 g, levure-boulangere 7 g, sel 0.5 cc, muscade 0.25 cc, huile-tournesol 4 cs',
     timers: { 1: [5400, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Mikate, beignets congolais sucrés',

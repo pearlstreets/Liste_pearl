@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'wuxi-pai-gu-travers-porc-laques-sauce-soja',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 740, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'travers-porc 1000 g, huile-tournesol 1 cs, gingembre 20 g, oignon-nouveau 40 g, vin-shaoxing 3 cs, sauce-soja 5 cs, sucre-roux 4 cs, cinq-epices 1 cc, vinaigre-noir 1 cs, riz 300 g',
     timers: { 0: [180, 'feu'], 2: [3600, 'feu'], 3: [600, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'long-jing-xia-ren-crevettes-the-vert-hangzhou',
-    course: 'plat', timeMin: 30, difficulty: 2, kcal: 360, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 2, kcal: 520, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['leger', 'printemps'],
     ing: 'crevette 500 g, sel 0.5 cc, oeuf 1 u, maizena 1 cs, the-vert 5 g, huile-tournesol 3 cs, vin-shaoxing 1 cs, riz 300 g',
     timers: { 0: [900, 'repos'], 1: [120, 'repos'] },

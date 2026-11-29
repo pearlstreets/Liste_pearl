@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'southern-fried-chicken-poulet-frit-marine-lait',
-    course: 'plat', timeMin: 160, difficulty: 2, kcal: 720, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 160, difficulty: 2, kcal: 930, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants', 'ete'],
-    ing: 'cuisse-poulet 1000 g, lait 400 ml, citron 1 u, farine 250 g, paprika 2 cc, piment 0.5 cc, thym 1 cc, sel 2 cc, poivre 1 cc, huile-tournesol 750 ml',
+    ing: 'cuisse-poulet 1000 g, lait 400 ml, citron 1 u, farine 250 g, paprika 2 cc, piment 0.5 cc, thym 1 cc, sel 2 cc, poivre 1 cc, huile-tournesol 9 cs',
     timers: { 0: [7200, 'repos'], 2: [600, 'repos'], 3: [840, 'feu'] },
     t: {
       fr: ['Southern fried chicken, poulet frit croustillant du Sud',
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'succotash-mais-feves-bacon-tomates-cerises',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 340, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 450, protein: 23, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'bacon 150 g, oignon 100 g, poivron 150 g, beurre 20 g, mais 570 g, feves 530 g, tomate-cerise 250 g, piment 0.5 cc, basilic 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'], 2: [480, 'feu'] },

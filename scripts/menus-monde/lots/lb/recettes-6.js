@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bazella-bi-lahmeh-petits-pois-carottes-boeuf',
-    course: 'plat', timeMin: 90, difficulty: 1, kcal: 560, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 750, protein: 49, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 600 g, petits-pois 600 g, carotte 300 g, oignon 150 g, ail 3 u, concentre-tomate 40 g, tomate-concassee 400 g, cannelle 0.5 cc, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [3000, 'feu'], 2: [1200, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kebbet-batata-pommes-de-terre-boulgour-oignons-four',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 390, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 620, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'four'],
     ing: 'pomme-de-terre 1000 g, boulgour 200 g, oignon 300 g, menthe 15 g, cumin 1 cc, cannelle 0.5 cc, piment 0.25 cc, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 3: [1800, 'four'] }, oven: 200,
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'balila-pois-chiches-chauds-cumin-ail-pignons',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 380, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 490, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'pois-chiches 795 g, ail 3 u, citron 2 u, cumin 2 cc, huile-olive 5 cs, pignons-de-pin 30 g, persil 15 g, sel 1 cc',
     timers: { 0: [480, 'feu'] },

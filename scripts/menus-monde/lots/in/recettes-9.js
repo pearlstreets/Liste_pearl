@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'chingri-malai-curry-crevettes-coco-bengali',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 560, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 720, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'crevette 600 g, lait-coco 400 ml, oignon 200 g, gingembre 20 g, ail 2 u, piment-frais 2 u, curcuma 1 cc, cumin 1 cc, garam-masala 1 cc, cannelle 0.25 cc, cardamome 0.5 cc, sucre 5 g, huile-tournesol 3 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [480, 'feu'], 2: [300, 'feu'], 3: [180, 'feu'] },
@@ -300,7 +300,7 @@ module.exports = [
     id: 'luchi-alur-dom-galettes-soufflees-pommes-de-terre',
     course: 'petit-dejeuner', timeMin: 60, difficulty: 2, kcal: 620, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, pomme-de-terre 600 g, tomate 200 g, gingembre 20 g, yaourt 1 u, cumin 1 cc, curcuma 0.5 cc, piment 1 cc, garam-masala 1 cc, sucre 5 g, coriandre 15 g, sel 1.5 cc, huile-tournesol 500 ml',
+    ing: 'farine 300 g, pomme-de-terre 600 g, tomate 200 g, gingembre 20 g, yaourt 1 u, cumin 1 cc, curcuma 0.5 cc, piment 1 cc, garam-masala 1 cc, sucre 5 g, coriandre 15 g, sel 1.5 cc, huile-tournesol 9 cs',
     timers: { 0: [1200, 'feu'], 1: [900, 'repos'], 2: [600, 'feu'] },
     t: {
       fr: ['Luchi et alur dom, galettes soufflées bengalies et pommes de terre épicées',

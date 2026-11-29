@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ropa-vieja-boeuf-effiloche-tomate-poivrons',
-    course: 'plat', timeMin: 165, difficulty: 2, kcal: 620, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 165, difficulty: 2, kcal: 820, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 800 g, oignon 300 g, poivron 400 g, ail 4 u, tomate-concassee 400 g, concentre-tomate 30 g, vin-blanc 150 ml, olives 80 g, cumin 1 cc, origan 1 cc, laurier 2 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [7200, 'feu'], 1: [600, 'feu'], 2: [1800, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'lechon-asado-cubain-echine-porc-mojo',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 640, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 990, protein: 71, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch'],
     ing: 'porc-echine 1500 g, orange 400 g, citron-vert 3 u, ail 8 u, oignon 300 g, origan 2 cc, cumin 1 cc, huile-olive 4 cs, sel 2 cc, poivre 1 cc',
     timers: { 2: [10800, 'four'], 3: [900, 'repos'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'yuca-con-mojo-manioc-ail-agrumes',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 420, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 650, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'manioc 1000 g, ail 6 u, oignon 150 g, orange 200 g, citron-vert 2 u, origan 0.5 cc, huile-olive 6 cs, sel 1 cc',
     timers: { 0: [1800, 'feu'], 2: [240, 'feu'] },
@@ -299,9 +299,9 @@ module.exports = [
   },
   {
     id: 'tostones-bananes-plantain-frites-deux-fois',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 330, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 470, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
-    ing: 'plantain 800 g, huile-tournesol 10 cs, ail 2 u, citron-vert 1 u, sel 1 cc',
+    ing: 'plantain 800 g, huile-tournesol 6 cs, ail 2 u, citron-vert 1 u, sel 1 cc',
     timers: { 1: [240, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Tostones, bananes plantain vertes frites deux fois',

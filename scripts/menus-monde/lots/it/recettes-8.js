@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'passatelli-in-brodo-romagnoli',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 380, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 280, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'chapelure 100 g, parmesan 100 g, oeuf 3 u, muscade 0.25 cc, citron 1 u, bouillon 2 u, sel 0.5 cc, poivre 0.5 cc',
     timers: { 1: [1800, 'repos'], 3: [120, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'ragu-napoletano-boeuf-saucisse-mijote',
-    course: 'plat', timeMin: 270, difficulty: 2, kcal: 760, protein: 44, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 270, difficulty: 2, kcal: 1200, protein: 63, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'pates 400 g, boeuf-paleron 600 g, saucisse 400 g, coulis-tomate 1000 ml, concentre-tomate 70 g, vin-rouge 150 ml, oignon 150 g, huile-olive 4 cs, basilic 10 g, sel 1 cc',
     timers: { 2: [14400, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'pasta-con-le-sarde-fenouil-raisins-safran',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 640, protein: 29, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 820, protein: 29, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['printemps'],
     ing: 'pates 400 g, sardine-fraiche 400 g, fenouil 300 g, oignon 100 g, anchois 20 g, raisins-secs 30 g, pignons-de-pin 30 g, safran 0.25 cc, chapelure 40 g, huile-olive 5 cs, sel 1 cc',
     timers: { 1: [600, 'feu'] },

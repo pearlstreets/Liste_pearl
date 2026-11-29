@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'chao-ga-soupe-de-riz-poulet-gingembre',
-    course: 'petit-dejeuner', timeMin: 95, difficulty: 1, kcal: 380, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 95, difficulty: 1, kcal: 540, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'cuisse-poulet 800 g, riz 200 g, gingembre 40 g, echalote 60 g, huile-tournesol 2 cs, nuoc-mam 3 cs, sel 1 cc, poivre 1 cc, oignon-nouveau 40 g, coriandre 15 g',
     timers: { 0: [2400, 'feu'], 1: [300, 'feu'], 2: [2400, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'dau-hu-sot-ca-chua-tofu-sauce-tomate',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 360, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 670, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'tofu 600 g, tomate 600 g, echalote 50 g, ail 2 u, huile-tournesol 4 cs, sauce-soja 3 cs, sucre 4 g, sel 0.5 cc, poivre 0.5 cc, oignon-nouveau 40 g, riz 300 g',
     timers: { 0: [480, 'feu'], 1: [480, 'feu'], 2: [300, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'che-ba-mau-dessert-trois-couleurs',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 380, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 540, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'haricots-rouges 400 g, haricots-mungo 150 g, sucre 120 g, agar 2 cc, extrait-pandan 1 cc, lait-coco 400 ml, sel 0.5 cc, glacons 20 u',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'], 2: [1800, 'repos'] },

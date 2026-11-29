@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cobb-salad-poulet-bacon-avocat-roquefort',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 620, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 780, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'printemps'],
     ing: 'salade 1 u, poulet-filet 400 g, bacon 150 g, oeuf 4 u, avocat 2 u, tomate 300 g, roquefort 80 g, ciboulette 10 g, huile-olive 5 cs, vinaigre 2 cs, moutarde 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [720, 'feu'], 2: [300, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'nachos-tex-mex-boeuf-cheddar-guacamole',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 780, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 1110, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'ete'],
     ing: 'tortilla-mais 10 u, boeuf-hache 400 g, haricots-rouges 265 g, cheddar 200 g, tomate 300 g, oignon-rouge 100 g, piment-frais 1 u, avocat 2 u, citron-vert 1 u, coriandre 15 g, creme-fraiche 100 ml, huile-tournesol 2 cs, cumin 1 cc, paprika 1 cc, sel 1 cc',
     timers: { 0: [480, 'four'], 1: [360, 'feu'], 2: [300, 'four'] },

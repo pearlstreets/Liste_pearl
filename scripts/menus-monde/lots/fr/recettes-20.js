@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'tarte-citron-classique-creme-citron-beurre',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 540, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 700, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'pate-sablee 1 u, citron 4 u, oeuf 3 u, sucre 150 g, beurre 120 g',
     timers: { 0: [1500, 'four'], 4: [7200, 'repos'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'tarte-bourdaloue-poires-frangipane',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 590, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 830, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne', 'hiver'],
     ing: 'pate-sablee 1 u, poire 600 g, beurre 100 g, sucre 100 g, oeuf 2 u, amande-poudre 100 g, amande-effilee 20 g',
     timers: { 3: [2100, 'four'] },
@@ -266,7 +266,7 @@ module.exports = [
   },
   {
     id: 'tarte-normande-pommes-creme-oeufs',
-    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 520, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 690, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'automne', 'economique'],
     ing: 'pate-brisee 1 u, pomme 800 g, oeuf 2 u, creme-fraiche 200 ml, sucre 100 g, farine 20 g, sucre-vanille 1 cs, beurre 20 g',
     timers: { 2: [600, 'feu'], 4: [2400, 'four'] },

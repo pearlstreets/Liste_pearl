@@ -312,9 +312,9 @@ module.exports = [
   },
   {
     id: "bananes-caramelisees-sesame-chinoises",
-    course: "dessert", timeMin: 30, difficulty: 2, kcal: 350, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: "dessert", timeMin: 30, difficulty: 2, kcal: 580, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ["enfants"],
-    ing: "banane 600 g, farine 60 g, maizena 2 cs, oeuf 1 u, huile-tournesol 300 ml, sucre 120 g, sesame 1 cs",
+    ing: "banane 600 g, farine 60 g, maizena 2 cs, oeuf 1 u, huile-tournesol 6 cs, sucre 120 g, sesame 1 cs",
     timers: { 1: [180, "feu"] },
     t: {
       fr: ["Bananes caramélisées au sésame à la chinoise",

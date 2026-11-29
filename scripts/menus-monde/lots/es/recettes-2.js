@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'patatas-bravas-sauce-piquante',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 330, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 430, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'four'],
     ing: 'pomme-de-terre 1000 g, huile-olive 6 cs, sel 1 cc, ail 1 u, farine 15 g, paprika 2 cc, piment 0.5 cc, bouillon 1 u',
     timers: { 0: [1800, 'four'], 2: [300, 'feu'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'arroz-negro-calamar-encre-seiche',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 520, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 660, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'calamar 500 g, encre-seiche 8 g, riz 320 g, oignon 150 g, poivron 150 g, tomate 150 g, ail 4 u, bouillon 1 u, huile-olive 7 cs, sel 1 cc, citron 1 u',
     timers: { 0: [600, 'feu'], 2: [1080, 'feu'] },

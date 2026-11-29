@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kuih-bakar-pandan-gateau-coco-four',
-    course: 'dessert', timeMin: 100, difficulty: 1, kcal: 380, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 1, kcal: 660, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'oeuf 4 u, sucre 200 g, lait-coco 400 ml, farine 150 g, extrait-pandan 1 cc, sel 0.5 cc, huile-tournesol 1 cs, sesame 1 cs',
     timers: { 1: [1800, 'repos'], 3: [3000, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'roti-john-baguette-omelette-boeuf-epice',
-    course: 'plat', timeMin: 30, difficulty: 2, kcal: 720, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 2, kcal: 950, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'baguette 2 u, boeuf-hache 400 g, oeuf 6 u, oignon 150 g, piment-frais 2 u, curry 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 3 cs, mayonnaise 4 cs, ketchup 4 cs, salade 1 u, tomate 200 g',
     timers: { 0: [480, 'feu'], 3: [240, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'ayam-masak-merah-poulet-sauce-tomate-pimentee',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 950, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, curcuma 1 cc, sel 1.5 cc, huile-tournesol 6 cs, piment 2 cc, echalote 150 g, ail 4 u, gingembre 20 g, citronnelle 2 u, badiane 1 cc, cannelle 0.5 cc, cardamome 0.5 cc, concentre-tomate 70 g, ketchup 4 cs, tomate 300 g, sucre-roux 2 cs, petits-pois 150 g, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [480, 'feu'], 3: [1500, 'feu'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'roti-bakar-kaya-pain-grille-confiture-coco-oeufs-mollets',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 450, protein: 15, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 2, kcal: 640, protein: 20, leftoverOk: true, keepDays: 5, freezable: false,
     tags: [],
     ing: 'oeuf 8 u, sucre 120 g, lait-coco 200 ml, extrait-pandan 0.5 cc, sel 0.5 cc, pain-mie 8 u, beurre 60 g, sauce-soja 2 cs, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 3: [420, 'repos'] },

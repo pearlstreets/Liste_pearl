@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'kelewele-plantain-epice-gingembre-cacahuetes',
-    course: 'entree', timeMin: 35, difficulty: 1, kcal: 420, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 670, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'plantain 1000 g, gingembre 30 g, oignon 50 g, piment 1 cc, muscade 0.5 cc, sel 1 cc, huile-tournesol 6 cs, cacahuete 80 g',
     timers: { 1: [900, 'repos'], 2: [240, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'light-soup-ghaneenne-poulet-tomate-gingembre',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 520, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 670, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, tomate 500 g, oignon 200 g, aubergine 300 g, gingembre 30 g, ail 3 u, piment-frais 2 u, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [900, 'feu'], 3: [1200, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'nkate-nkwan-soupe-arachide-poulet-boules-riz',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 960, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, beurre-cacahuete 200 g, tomate 400 g, oignon 200 g, gingembre 30 g, ail 2 u, piment-frais 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 2: [900, 'feu'], 3: [1500, 'feu'] },

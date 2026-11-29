@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'bubur-kacang-hijau-porridge-haricots-mungo-coco',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 1, kcal: 390, protein: 14, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 1, kcal: 500, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'haricots-mungo 250 g, gingembre 20 g, extrait-pandan 0.5 cc, sucre-roux 100 g, sel 0.5 cc, lait-coco 400 ml',
     timers: { 0: [3600, 'repos'], 1: [2700, 'feu'], 3: [300, 'feu'] },

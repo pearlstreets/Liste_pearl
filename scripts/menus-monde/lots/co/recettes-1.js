@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'ajiaco-santafereno-poulet-pommes-de-terre-mais-capres',
-    course: 'plat', timeMin: 95, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 95, difficulty: 2, kcal: 1010, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, pomme-de-terre 1200 g, epi-mais 2 u, oignon-nouveau 150 g, ail 2 u, coriandre 50 g, origan 1 cc, bouillon 1 u, creme 200 ml, capres 3 cs, avocat 2 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [2100, 'feu'], 3: [300, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'sancocho-colombien-poulet-plantain-manioc-mais',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1340, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, plantain 400 g, manioc 500 g, epi-mais 2 u, pomme-de-terre 400 g, oignon 150 g, oignon-nouveau 100 g, ail 3 u, tomate 200 g, cumin 1 cc, coriandre 50 g, riz 250 g, avocat 2 u, citron-vert 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [1800, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'sudado-de-pollo-poulet-mijote-tomate-pommes-de-terre',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 650, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 870, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'cuisse-poulet 1000 g, pomme-de-terre 600 g, tomate 500 g, oignon 200 g, oignon-nouveau 100 g, poivron 150 g, ail 3 u, cumin 1 cc, paprika 1 cc, coriandre 30 g, huile-tournesol 2 cs, riz 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [1500, 'feu'], 2: [1500, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'posta-negra-cartagenera-boeuf-caramel-sucre-roux',
-    course: 'plat', timeMin: 300, difficulty: 2, kcal: 620, protein: 55, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 300, difficulty: 2, kcal: 950, protein: 71, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1200 g, sucre-roux 100 g, oignon 300 g, ail 4 u, tomate 250 g, vinaigre 2 cs, cumin 1 cc, laurier 2 u, huile-tournesol 3 cs, sel 1 cc, poivre 1 cc, riz 300 g',
     timers: { 0: [7200, 'repos'], 2: [9000, 'feu'], 3: [900, 'feu'] },

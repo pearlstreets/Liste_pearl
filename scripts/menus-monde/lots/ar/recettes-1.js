@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'asado-argentin-bavette-grillee-chimichurri',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 45, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 720, protein: 64, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'persil 40 g, ail 3 u, origan 2 cc, piment 0.5 cc, vinaigre 5 cs, huile-tournesol 8 cs, sel 2 cc, poivre 0.5 cc, boeuf-bavette 1200 g, salade 1 u, tomate 300 g, oignon 100 g',
     timers: { 0: [1800, 'repos'], 2: [900, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'empanadas-saltenas-boeuf-pomme-de-terre-oeuf',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 620, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 1060, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 500 g, beurre 120 g, sel 2 cc, boeuf-rumsteck 500 g, oeuf 3 u, pomme-de-terre 200 g, huile-tournesol 3 cs, oignon 300 g, paprika 2 cc, cumin 1 cc, piment 0.5 cc, oignon-nouveau 100 g',
     timers: { 0: [1800, 'repos'], 4: [900, 'four'] },
@@ -177,9 +177,9 @@ module.exports = [
   },
   {
     id: 'milanesa-napolitana-boeuf-pane-jambon-mozzarella',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 760, protein: 52, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1080, protein: 66, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'enfants'],
-    ing: 'pomme-de-terre 800 g, huile-tournesol 150 ml, sel 1 cc, boeuf-rumsteck 600 g, oeuf 2 u, ail 1 u, persil 10 g, poivre 0.5 cc, chapelure 150 g, coulis-tomate 200 ml, origan 1 cc, jambon-blanc 160 g, mozzarella 250 g',
+    ing: 'pomme-de-terre 800 g, huile-tournesol 10 cs, sel 1 cc, boeuf-rumsteck 600 g, oeuf 2 u, ail 1 u, persil 10 g, poivre 0.5 cc, chapelure 150 g, coulis-tomate 200 ml, origan 1 cc, jambon-blanc 160 g, mozzarella 250 g',
     timers: { 0: [2100, 'four'], 4: [300, 'four'] },
     oven: 220,
     t: {
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'locro-argentin-mais-haricots-courge-porc-boeuf',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 690, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 1280, protein: 73, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 500 g, poitrine-porc 400 g, saucisse 400 g, courge 800 g, oignon 200 g, ail 2 u, huile-tournesol 4 cs, paprika 3 cc, cumin 1 cc, bouillon 1 u, mais 570 g, haricots-blancs 530 g, sel 1.5 cc, piment 0.5 cc, oignon-nouveau 100 g',
     timers: { 2: [7200, 'feu'], 3: [1200, 'feu'] },
@@ -352,7 +352,7 @@ module.exports = [
   },
   {
     id: 'choripan-saucisse-grillee-chimichurri-salsa-criolla',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 650, protein: 26, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 1210, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'persil 30 g, ail 2 u, origan 1 cc, piment 0.5 cc, vinaigre 3 cs, huile-tournesol 5 cs, sel 0.5 cc, saucisse 800 g, baguette 2 u, tomate 200 g, oignon 100 g',
     timers: { 1: [900, 'feu'] },

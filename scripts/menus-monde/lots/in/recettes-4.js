@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'gulab-jamun-lait-en-poudre-sirop',
-    course: 'dessert', timeMin: 75, difficulty: 3, kcal: 430, protein: 7, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 3, kcal: 870, protein: 13, leftoverOk: true, keepDays: 4, freezable: false,
     tags: [],
-    ing: 'lait-en-poudre 150 g, farine 50 g, levure 3 g, beurre 30 g, lait 80 ml, sucre 400 g, cardamome 0.5 cc, citron 1 u, huile-tournesol 500 ml, pistache 15 g',
+    ing: 'lait-en-poudre 150 g, farine 50 g, levure 3 g, beurre 30 g, lait 80 ml, sucre 400 g, cardamome 0.5 cc, citron 1 u, huile-tournesol 4 cs, pistache 15 g',
     timers: { 0: [300, 'feu'], 3: [600, 'feu'], 4: [1800, 'repos'] },
     t: {
       fr: ['Gulab jamun, beignets au lait en poudre dans leur sirop',
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'poha-riz-aplati-oignon-cacahuetes',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 340, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 460, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'riz-aplati 250 g, oignon 150 g, pomme-de-terre 150 g, cacahuete 50 g, graines-moutarde 1 cc, curcuma 0.5 cc, piment-frais 1 u, sucre 5 g, citron 1 u, coriandre 15 g, huile-tournesol 3 cs, sel 1 cc',
     timers: { 2: [480, 'feu'], 3: [180, 'feu'] },
@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'malai-kofta-boulettes-paneer-sauce-cajou',
-    course: 'plat', timeMin: 70, difficulty: 3, kcal: 690, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 3, kcal: 900, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'paneer 200 g, pomme-de-terre 300 g, maizena 2 cs, noix-de-cajou 60 g, oignon 200 g, tomate 400 g, ail 3 u, gingembre 20 g, creme 100 ml, garam-masala 2 cc, paprika 1 cc, cumin 1 cc, sucre 5 g, huile-tournesol 500 ml, sel 1 cc, riz-basmati 280 g',
+    ing: 'paneer 200 g, pomme-de-terre 300 g, maizena 2 cs, noix-de-cajou 60 g, oignon 200 g, tomate 400 g, ail 3 u, gingembre 20 g, creme 100 ml, garam-masala 2 cc, paprika 1 cc, cumin 1 cc, sucre 5 g, huile-tournesol 10 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 0: [1200, 'feu'], 2: [240, 'feu'], 3: [900, 'feu'] },
     t: {
       fr: ['Malai kofta, boulettes de paneer en sauce crémeuse aux noix de cajou',

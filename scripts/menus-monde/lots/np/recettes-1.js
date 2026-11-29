@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'momos-nepalais-boeuf-achar-tomate',
-    course: 'plat', timeMin: 80, difficulty: 3, kcal: 540, protein: 30, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 3, kcal: 770, protein: 38, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
     ing: 'farine 400 g, boeuf-hache 500 g, oignon 150 g, ail 4 u, gingembre 20 g, coriandre 20 g, cumin 1 cc, garam-masala 1 cc, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc, tomate 400 g, piment-frais 2 u, sesame 2 cs',
     timers: { 0: [1200, 'repos'], 3: [720, 'feu'], 4: [480, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'dal-bhat-tarkari-lentilles-riz-legumes-nepal',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 590, protein: 22, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 760, protein: 29, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'batch'],
     ing: 'lentilles-corail 250 g, riz-basmati 300 g, pomme-de-terre 400 g, chou-fleur 400 g, tomate 200 g, oignon 150 g, ail 3 u, gingembre 15 g, curcuma 1 cc, cumin 1 cc, piment-frais 1 u, huile-tournesol 4 cs, sel 2 cc, coriandre 15 g, citron-vert 1 u',
     timers: { 0: [1200, 'feu'], 1: [720, 'feu'], 2: [1200, 'feu'] },
@@ -263,9 +263,9 @@ module.exports = [
   },
   {
     id: 'sel-roti-anneaux-riz-banane-cardamome',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 430, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 600, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'farine-riz 300 g, sucre 80 g, banane 150 g, cardamome 0.5 cc, beurre 30 g, lait 200 ml, huile-tournesol 500 ml',
+    ing: 'farine-riz 300 g, sucre 80 g, banane 150 g, cardamome 0.5 cc, beurre 30 g, lait 200 ml, huile-tournesol 4 cs',
     timers: { 1: [1200, 'repos'] },
     t: {
       fr: ['Sel roti, anneaux frits de riz à la banane et cardamome',

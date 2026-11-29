@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'urnebes-tartinade-serbe-feta-piment-paprika',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 380, protein: 14, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 500, protein: 14, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete'],
     ing: 'feta 250 g, cream-cheese 150 g, piment-frais 2 u, ail 1 u, paprika 1 cc, piment 0.5 cc, huile-tournesol 1 cs, baguette 1 u',
     timers: { 1: [180, 'feu'], 3: [1800, 'repos'] },
@@ -338,7 +338,7 @@ module.exports = [
   },
   {
     id: 'vanilice-petits-biscuits-noix-confiture-sucre-vanille',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 490, protein: 7, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 910, protein: 12, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 300 g, beurre 150 g, sucre 80 g, noix 80 g, oeuf 1 u, vanille 1 cc, confiture 150 g, sucre-vanille 2 cs',
     oven: 180,

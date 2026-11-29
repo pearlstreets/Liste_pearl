@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ceviche-crevettes-tostadas-mexicain',
-    course: 'entree', timeMin: 45, difficulty: 2, kcal: 260, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 2, kcal: 490, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'leger', 'four'],
     ing: 'crevette 400 g, citron-vert 5 u, tomate 300 g, concombre 1 u, oignon-rouge 100 g, piment-frais 1 u, coriandre 30 g, avocat 1 u, sel 1 cc, tortilla-mais 8 u, huile-tournesol 1 cs',
     timers: { 0: [60, 'feu'], 1: [1200, 'repos'], 2: [480, 'four'] },
@@ -92,7 +92,7 @@ module.exports = [
     id: 'churros-frits-chocolat-chaud-epais',
     course: 'dessert', timeMin: 45, difficulty: 2, kcal: 560, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'farine 200 g, beurre 30 g, sucre 80 g, sel 0.5 cc, huile-tournesol 700 ml, cannelle 2 cc, chocolat-noir 150 g, lait 500 ml, maizena 1 cs',
+    ing: 'farine 200 g, beurre 30 g, sucre 80 g, sel 0.5 cc, huile-tournesol 3 cs, cannelle 2 cc, chocolat-noir 150 g, lait 500 ml, maizena 1 cs',
     timers: { 1: [300, 'repos'], 2: [180, 'feu'], 4: [300, 'feu'] },
     t: {
       fr: ['Churros frits et chocolat chaud épais',
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'pan-de-elote-gateau-mais',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 470, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 740, protein: 16, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'mais 570 g, oeuf 4 u, lait 150 ml, beurre 120 g, sucre 150 g, farine 120 g, levure 2 cc, sel 0.5 cc, vanille 1 cc',
     timers: { 3: [2400, 'four'], 4: [900, 'repos'] },
@@ -339,9 +339,9 @@ module.exports = [
   },
   {
     id: 'bunuelos-sirop-orange-cannelle',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 480, protein: 8, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 710, protein: 8, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver'],
-    ing: 'farine 300 g, oeuf 1 u, beurre 30 g, sucre 30 g, levure 1 cc, sel 0.5 cc, huile-tournesol 500 ml, sucre-roux 150 g, cannelle 1 cc, orange 200 g',
+    ing: 'farine 300 g, oeuf 1 u, beurre 30 g, sucre 30 g, levure 1 cc, sel 0.5 cc, huile-tournesol 5 cs, sucre-roux 150 g, cannelle 1 cc, orange 200 g',
     timers: { 1: [1200, 'repos'], 4: [600, 'feu'] },
     t: {
       fr: ['Buñuelos croustillants au sirop d\'orange et cannelle',

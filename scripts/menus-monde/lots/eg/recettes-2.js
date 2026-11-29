@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'om-ali-feuillete-lait-fruits-secs-four',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 690, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 1020, protein: 19, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'pate-feuilletee 2 u, lait 750 ml, creme 200 ml, sucre 100 g, sucre-vanille 2 cc, raisins-secs 50 g, noisette 40 g, amande-effilee 30 g, pistache 30 g, noix-coco-rapee 30 g',
     timers: { 0: [900, 'four'], 3: [900, 'four'] },

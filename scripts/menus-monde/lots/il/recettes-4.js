@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'sufganiyot-beignets-hanoucca-confiture',
-    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 470, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 930, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'enfants'],
-    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 60 g, sel 0.5 cc, oeuf 2 u, lait 180 ml, beurre 50 g, huile-tournesol 1000 ml, confiture 200 g, sucre-glace 30 g',
+    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 60 g, sel 0.5 cc, oeuf 2 u, lait 180 ml, beurre 50 g, huile-tournesol 6 cs, confiture 200 g, sucre-glace 30 g',
     timers: { 0: [5400, 'repos'], 1: [2400, 'repos'], 2: [240, 'feu'] },
     t: {
       fr: ['Sufganiyot, beignets de Hanoucca fourrés à la confiture',

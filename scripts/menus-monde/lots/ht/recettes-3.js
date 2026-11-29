@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'tassot-boeuf-haitien-frit-bannann-peze',
-    course: 'plat', timeMin: 140, difficulty: 2, kcal: 760, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 140, difficulty: 2, kcal: 1120, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'boeuf-rumsteck 800 g, citron-vert 2 u, orange 200 g, ail 4 u, echalote 50 g, persil 20 g, thym 1 cc, piment-frais 1 u, sel 1 cc, poivre 1 cc, huile-tournesol 500 ml, plantain 1000 g',
+    ing: 'boeuf-rumsteck 800 g, citron-vert 2 u, orange 200 g, ail 4 u, echalote 50 g, persil 20 g, thym 1 cc, piment-frais 1 u, sel 1 cc, poivre 1 cc, huile-tournesol 15 cs, plantain 1000 g',
     timers: { 0: [3600, 'repos'], 1: [2700, 'feu'], 2: [300, 'feu'], 3: [420, 'feu'] },
     t: {
       fr: ['Tassot de bœuf haïtien frit et bannann peze',

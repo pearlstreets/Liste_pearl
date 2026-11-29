@@ -236,7 +236,7 @@ module.exports = [
   },
   {
     id: 'oden-navet-oeufs-tofu',
-    course: 'plat', timeMin: 90, difficulty: 1, kcal: 420, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 530, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'navet 600 g, oeuf 4 u, pomme-de-terre 400 g, dashi 3 cc, sauce-soja 5 cs, mirin 4 cs, sucre 10 g, sel 1 cc, tofu 400 g, saucisse 200 g',
     timers: { 0: [900, 'feu'], 2: [2400, 'feu'], 3: [900, 'feu'] },

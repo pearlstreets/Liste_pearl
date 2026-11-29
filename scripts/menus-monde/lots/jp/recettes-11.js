@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'cheesecake-japonais-souffle',
-    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 330, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 3, kcal: 500, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'cream-cheese 250 g, beurre 50 g, lait 100 ml, oeuf 4 u, farine 40 g, maizena 2 cs, citron 1 u, sucre 80 g',
     oven: 160,
@@ -265,7 +265,7 @@ module.exports = [
   },
   {
     id: 'melon-pan-brioche-biscuit',
-    course: 'petit-dejeuner', timeMin: 150, difficulty: 3, kcal: 380, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 150, difficulty: 3, kcal: 680, protein: 15, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 400 g, levure-boulangere 7 g, sucre 110 g, sel 1 cc, lait 150 ml, oeuf 2 u, beurre 80 g, levure 1 cc',
     oven: 180,

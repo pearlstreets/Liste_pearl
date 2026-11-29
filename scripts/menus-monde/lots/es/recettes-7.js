@@ -92,7 +92,7 @@ module.exports = [
     id: 'leche-frita-carres-lait-frits-cannelle',
     course: 'dessert', timeMin: 60, difficulty: 2, kcal: 430, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'lait 750 ml, sucre 140 g, maizena 80 g, citron 1 u, cannelle 1 cc, oeuf 2 u, farine 50 g, huile-tournesol 400 ml',
+    ing: 'lait 750 ml, sucre 140 g, maizena 80 g, citron 1 u, cannelle 1 cc, oeuf 2 u, farine 50 g, huile-tournesol 3 cs',
     timers: { 1: [300, 'feu'], 2: [10800, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ["Leche frita, carrés de lait frits à la cannelle",
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'pan-con-tomate-catalan-jambon-cru',
-    course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 330, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 430, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'pain-campagne 8 u, tomate 400 g, ail 2 u, huile-olive 4 cs, sel 1 cc, jambon-cru 120 g',
     t: {
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'tumbet-majorquin-aubergines-pommes-de-terre',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 420, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 540, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'four'],
     ing: 'aubergine 500 g, pomme-de-terre 500 g, poivron 300 g, tomate-concassee 600 g, ail 3 u, huile-olive 10 cs, sucre 5 g, sel 1 cc',
     timers: { 0: [900, 'feu'], 3: [600, 'four'] },

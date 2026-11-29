@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'poule-en-sauce-haitien-poulet-creole-tomate',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 600, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 870, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1200 g, citron-vert 2 u, orange 200 g, ail 4 u, echalote 50 g, persil 20 g, thym 1 cc, piment-frais 1 u, oignon 200 g, poivron 150 g, concentre-tomate 40 g, huile-tournesol 3 cs, sel 1 cc, poivre 1 cc, riz 300 g',
     timers: { 0: [7200, 'repos'], 1: [1500, 'feu'], 2: [480, 'feu'], 3: [1200, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pain-patate-haitien-gateau-patate-douce-banane',
-    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 520, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 1, kcal: 810, protein: 10, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'automne'],
     ing: 'patate-douce 800 g, banane 300 g, lait-coco 400 ml, lait-concentre-sucre 200 g, sucre-roux 3 cs, beurre 60 g, raisins-secs 60 g, gingembre 15 g, cannelle 1 cc, muscade 0.5 cc, vanille 1 cc',
     timers: { 2: [5400, 'four'], 3: [7200, 'repos'] },
@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'akra-haitiens-beignets-taro-herbes-piment',
-    course: 'entree', timeMin: 35, difficulty: 2, kcal: 280, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 2, kcal: 360, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'taro 600 g, oignon-nouveau 50 g, ail 2 u, piment-frais 1 u, persil 20 g, thym 0.5 cc, oeuf 1 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 10 cs',
+    ing: 'taro 600 g, oignon-nouveau 50 g, ail 2 u, piment-frais 1 u, persil 20 g, thym 0.5 cc, oeuf 1 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 5 cs',
     timers: { 2: [600, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Akra haïtiens, beignets de taro aux herbes et au piment',

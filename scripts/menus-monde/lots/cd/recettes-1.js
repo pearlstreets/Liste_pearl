@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pondu-adapte-epinards-aubergine-maquereau',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 430, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 640, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'epinard-surgele 1000 g, aubergine 300 g, poireau 200 g, poivron 150 g, oignon 150 g, ail 3 u, maquereau 300 g, huile-palme 5 cs, piment-frais 1 u, sel 1 cc, riz 300 g',
     timers: { 1: [1800, 'feu'], 3: [1800, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'liboke-poisson-congolais-papillote-tomate',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 430, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 580, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'ete'],
     ing: 'dorade 4 u, tomate 400 g, oignon 150 g, poivron 150 g, ail 3 u, piment-frais 1 u, citron 1 u, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 3: [1800, 'four'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'makayabu-adapte-morue-tomate-huile-palme',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 720, protein: 67, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 500 g, oignon 200 g, tomate 400 g, poivron 150 g, ail 3 u, huile-palme 4 cs, piment-frais 1 u, riz 300 g',
     timers: { 0: [43200, 'repos'], 1: [600, 'feu'], 3: [1200, 'feu'] },

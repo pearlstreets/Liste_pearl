@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bacalhau-a-bras-oeufs-olives',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 1040, protein: 76, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'morue-salee 500 g, pomme-de-terre 600 g, oignon 300 g, ail 2 u, oeuf 6 u, olives 60 g, persil 15 g, huile-olive 6 cs, huile-tournesol 8 cs, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [900, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'bacalhau-com-natas-gratine',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 690, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1200, protein: 74, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'morue-salee 500 g, pomme-de-terre 700 g, oignon 250 g, ail 2 u, beurre 40 g, farine 40 g, lait 400 ml, creme 200 ml, muscade 0.5 cc, fromage-rape 60 g, huile-olive 4 cs, huile-tournesol 8 cs, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 3: [1500, 'four'] },
@@ -164,9 +164,9 @@ module.exports = [
   },
   {
     id: 'bolinhos-de-bacalhau-persil',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 660, protein: 57, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'morue-salee 400 g, pomme-de-terre 500 g, oignon 80 g, persil 20 g, oeuf 3 u, poivre 0.5 cc, huile-tournesol 15 cs',
+    ing: 'morue-salee 400 g, pomme-de-terre 500 g, oignon 80 g, persil 20 g, oeuf 3 u, poivre 0.5 cc, huile-tournesol 8 cs',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Bolinhos de bacalhau, beignets de morue au persil',
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'caldo-verde-chou-chourico',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 320, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 470, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'pomme-de-terre 700 g, chou-vert 250 g, chorizo 120 g, oignon 150 g, ail 2 u, huile-olive 5 cs, sel 2 cc',
     timers: { 0: [1200, 'feu'], 2: [300, 'feu'] },

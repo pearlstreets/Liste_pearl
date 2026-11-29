@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ema-datshi-piments-fromage-fondu-bhoutan',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 430, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 600, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'piment-frais 8 u, oignon 200 g, tomate 200 g, ail 3 u, feta 200 g, fromage-rape 100 g, huile-tournesol 2 cs, sel 0.5 cc, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'phaksha-paa-poitrine-porc-radis-piments-seches',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 560, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'poitrine-porc 600 g, radis 300 g, piments-sees 15 g, oignon 150 g, ail 3 u, gingembre 20 g, huile-tournesol 1 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [2100, 'feu'], 3: [900, 'feu'] },

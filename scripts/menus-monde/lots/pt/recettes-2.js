@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'frango-piri-piri-four',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 560, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 740, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'four'],
     ing: 'cuisse-poulet 1200 g, piment-frais 3 u, ail 4 u, citron 1 u, paprika 2 cc, huile-olive 5 cs, vinaigre 2 cs, sel 2 cc, pomme-de-terre 700 g',
     timers: { 0: [3600, 'repos'], 2: [2700, 'four'] },

@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'poulet-bicyclette-roti-ail-gingembre-frites-igname',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 690, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1250, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
-    ing: 'cuisse-poulet 1200 g, ail 4 u, gingembre 25 g, oignon 150 g, piment-frais 1 u, bouillon 1 u, citron 1 u, igname 800 g, huile-tournesol 40 cs, sel 1.5 cc, poivre 0.5 cc, tomate 200 g',
+    ing: 'cuisse-poulet 1200 g, ail 4 u, gingembre 25 g, oignon 150 g, piment-frais 1 u, bouillon 1 u, citron 1 u, igname 800 g, huile-tournesol 17 cs, sel 1.5 cc, poivre 0.5 cc, tomate 200 g',
     timers: { 0: [1800, 'repos'], 1: [2700, 'four'], 2: [600, 'feu'] },
     oven: 210,
     t: {
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'sauce-feuilles-adaptee-epinards-gombos-arachide-boeuf',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 820, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'boeuf-paleron 500 g, epinard 500 g, gombo 200 g, beurre-cacahuete 120 g, oignon 200 g, tomate 200 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [3000, 'feu'], 2: [1200, 'feu'] },

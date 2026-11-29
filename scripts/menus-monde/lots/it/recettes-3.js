@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pollo-alla-cacciatora-tomate-olives',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 560, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 630, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'cuisse-poulet 1200 g, oignon 150 g, carotte 100 g, celeri-branche 80 g, ail 2 u, tomate-concassee 400 g, vin-rouge 150 ml, olives 80 g, romarin 5 g, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 3: [2400, 'feu'] },

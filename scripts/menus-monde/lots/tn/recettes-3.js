@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'makroudh-kairouan-frits-dattes-miel',
-    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 520, protein: 5, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 3, kcal: 720, protein: 8, leftoverOk: true, keepDays: 10, freezable: false,
     tags: [],
-    ing: 'semoule 250 g, datte 150 g, miel 150 g, huile-olive 4 cs, huile-tournesol 10 cs, eau-fleur-oranger 2 cs, cannelle 0.5 cc, sel 0.5 cc',
+    ing: 'semoule 250 g, datte 150 g, miel 150 g, huile-olive 4 cs, huile-tournesol 4 cs, eau-fleur-oranger 2 cs, cannelle 0.5 cc, sel 0.5 cc',
     t: {
       fr: ['Makroudh de Kairouan frits aux dattes et au miel',
         "Frotter la semoule et le sel avec l'huile d'olive, puis mouiller avec un peu d'eau tiède pour obtenir une pâte souple sans la pétrir.",
@@ -77,7 +77,7 @@ module.exports = [
     id: 'bambalouni-beignets-tunisiens-sucre',
     course: 'petit-dejeuner', timeMin: 150, difficulty: 2, kcal: 480, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 60 g, huile-tournesol 10 cs, sel 0.5 cc',
+    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 60 g, huile-tournesol 3 cs, sel 0.5 cc',
     timers: { 1: [7200, 'repos'] },
     t: {
       fr: ['Bambalouni, beignets tunisiens au sucre',

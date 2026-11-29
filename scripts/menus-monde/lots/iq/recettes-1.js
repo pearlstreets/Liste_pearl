@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'quzi-adapte-agneau-confit-riz-petits-pois-amandes',
-    course: 'plat', timeMin: 220, difficulty: 2, kcal: 820, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 220, difficulty: 2, kcal: 1220, protein: 70, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'agneau 1200 g, riz-basmati 400 g, petits-pois 200 g, oignon 200 g, ail 4 u, cumin 1 cc, cannelle 1 cc, curcuma 0.5 cc, cardamome 1 cc, poivre 1 cc, sel 1 cc, huile-tournesol 3 cs, beurre 30 g, amande-effilee 50 g, raisins-secs 50 g',
     timers: { 0: [10800, 'four'], 1: [1080, 'feu'], 2: [180, 'feu'] },
@@ -314,7 +314,7 @@ module.exports = [
   },
   {
     id: 'kleicha-biscuits-irakiens-dattes-cardamome',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 520, protein: 8, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 1160, protein: 15, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 400 g, beurre 220 g, sucre 50 g, levure-boulangere 1 cc, cardamome 1 cc, lait 100 ml, datte 400 g, oeuf 1 u, sesame 10 g',
     timers: { 0: [1800, 'repos'], 1: [300, 'feu'], 3: [1200, 'four'] },

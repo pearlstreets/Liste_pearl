@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kimbap-oeuf-epinards-carotte-jambon',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 470, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 690, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'ete'],
     ing: 'riz 400 g, nori 5 u, oeuf 3 u, carotte 150 g, epinard 200 g, concombre 1 u, jambon-blanc 200 g, huile-sesame 3 cs, sesame 1 cs, sel 1 cc, huile-tournesol 1 cs',
     t: {
@@ -236,7 +236,7 @@ module.exports = [
   },
   {
     id: 'doenjang-jjigae-tofu-courgette',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 380, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 540, protein: 25, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique', 'leger'],
     ing: 'doenjang 4 cs, gochugaru 1 cc, tofu 400 g, courgette 300 g, pomme-de-terre 300 g, oignon 100 g, champignon 150 g, oignon-nouveau 50 g, piment-frais 1 u, ail 2 u, riz 300 g',
     timers: { 0: [300, 'feu'], 1: [600, 'feu'], 2: [300, 'feu'] },

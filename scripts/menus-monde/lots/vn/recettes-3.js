@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'banh-xeo-crepes-croustillantes-crevettes-porc',
-    course: 'plat', timeMin: 60, difficulty: 3, kcal: 560, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 3, kcal: 800, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'farine-riz 250 g, lait-coco 200 ml, curcuma 1 cc, sel 0.5 cc, oignon-nouveau 40 g, porc-echine 250 g, crevette 250 g, oignon 100 g, germes-soja 200 g, huile-tournesol 6 cs, salade 1 u, menthe 20 g, coriandre 20 g, nuoc-mam 4 cs, sucre 36 g, citron-vert 1 u, ail 2 u, piment-frais 1 u',
     timers: { 0: [1800, 'repos'], 2: [300, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'banh-mi-op-la-oeufs-au-plat-baguette',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 420, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 620, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'oeuf 8 u, baguette 2 u, huile-tournesol 2 cs, sauce-soja 2 cs, poivre 0.5 cc, oignon-nouveau 30 g, concombre 1 u, coriandre 15 g, piment-frais 1 u',
     timers: { 1: [240, 'feu'] },

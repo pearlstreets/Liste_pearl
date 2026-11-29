@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'cari-camarons-reunionnais-gambas-tomate-curcuma',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 500, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 700, protein: 57, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'gambas 1000 g, oignon 200 g, tomate 400 g, ail 4 u, gingembre 20 g, curcuma 1 cc, thym-frais 10 g, piment-frais 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [600, 'feu'], 3: [480, 'feu'] },

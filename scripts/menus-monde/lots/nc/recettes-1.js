@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bougna-adapte-poulet-igname-plantain-coco',
-    course: 'plat', timeMin: 170, difficulty: 2, kcal: 850, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 170, difficulty: 2, kcal: 980, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch', 'four'],
     ing: 'cuisse-poulet 1000 g, igname 600 g, patate-douce 500 g, plantain 500 g, lait-coco 400 ml, oignon 150 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 2: [9000, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'lovo-adapte-four-poulet-porc-manioc-palusami',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 900, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 1230, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch', 'four'],
     ing: 'cuisse-poulet 800 g, porc-echine 600 g, manioc 800 g, patate-douce 500 g, epinard 400 g, lait-coco 400 ml, oignon 150 g, ail 3 u, sel 2 cc, poivre 1 cc',
     timers: { 3: [9000, 'four'] },

@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'halva-persan-farine-safran-eau-de-rose',
-    course: 'dessert', timeMin: 30, difficulty: 2, kcal: 520, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 30, difficulty: 2, kcal: 670, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['hiver'],
     ing: 'farine 200 g, beurre 150 g, sucre 150 g, safran 0.5 cc, eau-rose 4 cs, cardamome 0.5 cc, pistache 20 g, amande-effilee 20 g',
     timers: { 1: [600, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'nan-e-nokhodchi-biscuits-pois-chiches-cardamome',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 380, protein: 9, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 760, protein: 18, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['four'],
     ing: 'farine-pois-chiches 300 g, sucre 120 g, huile-tournesol 10 cs, cardamome 1 cc, eau-rose 1 cs, pistache 20 g',
     timers: { 1: [3600, 'repos'], 3: [900, 'four'] },

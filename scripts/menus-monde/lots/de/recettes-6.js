@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'bienenstich-gateau-amandes-miel-creme-vanille',
-    course: 'dessert', timeMin: 200, difficulty: 3, kcal: 520, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 200, difficulty: 3, kcal: 1260, protein: 29, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'farine 350 g, levure-boulangere 2 cc, lait 650 ml, sucre 190 g, beurre 140 g, oeuf 3 u, sel 0.5 cc, amande-effilee 150 g, miel 40 g, creme 50 ml, vanille 1 cc, maizena 4 cs',
     timers: { 0: [3600, 'repos'], 1: [120, 'feu'], 2: [1500, 'four'], 3: [120, 'feu'], 4: [3600, 'repos'] },
@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'zwetschgendatschi-tarte-prunes-streusel',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 520, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 940, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete', 'automne'],
     ing: 'farine 300 g, beurre 200 g, sucre 150 g, oeuf 1 u, levure 1 cc, sel 0.25 cc, prune 1000 g, cannelle 1 cc',
     timers: { 0: [1800, 'repos'], 3: [2700, 'four'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pad-pak-ruam-legumes-sautes-sauce-huitre',
-    course: 'plat', timeMin: 25, difficulty: 1, kcal: 330, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 25, difficulty: 1, kcal: 420, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger', 'economique'],
     ing: 'brocoli 300 g, chou-chinois 300 g, carotte 150 g, champignon 200 g, ail 4 u, sauce-huitre 3 cs, sauce-soja 1 cs, sucre-roux 1 cc, maizena 1 cc, huile-tournesol 2 cs, riz 300 g',
     timers: { 1: [210, 'feu'], 2: [120, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'sangkaya-fak-thong-potimarron-flan-coco',
-    course: 'dessert', timeMin: 130, difficulty: 2, kcal: 300, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 130, difficulty: 2, kcal: 480, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['automne'],
     ing: 'potimarron 1200 g, oeuf 5 u, lait-coco 250 ml, sucre-roux 6 cs, sel 0.25 cc',
     timers: { 2: [3000, 'feu'], 3: [3600, 'repos'] },
@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'kluay-tod-beignets-banane-coco-sesame',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 380, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 610, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'banane 600 g, farine 100 g, maizena 2 cs, noix-coco-rapee 50 g, sesame 1 cs, sucre-roux 3 cs, sel 0.5 cc, levure 1 cc, huile-tournesol 500 ml',
+    ing: 'banane 600 g, farine 100 g, maizena 2 cs, noix-coco-rapee 50 g, sesame 1 cs, sucre-roux 3 cs, sel 0.5 cc, levure 1 cc, huile-tournesol 6 cs',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ['Kluay tod, beignets de banane à la noix de coco et au sésame',

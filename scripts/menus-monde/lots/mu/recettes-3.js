@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'daube-poulet-mauricienne-tomate-petits-pois',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 590, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 900, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1200 g, oignon 250 g, tomate 400 g, concentre-tomate 30 g, ail 4 u, gingembre 20 g, thym 1 cc, piment-frais 1 u, petits-pois 200 g, coriandre 15 g, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [1800, 'feu'], 3: [600, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'napolitaines-mauriciennes-sables-confiture-glacage-rose',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 560, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 810, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'farine 250 g, beurre 160 g, confiture 150 g, sucre 200 g',
     timers: { 0: [1800, 'repos'], 1: [720, 'four'], 4: [1800, 'repos'] },

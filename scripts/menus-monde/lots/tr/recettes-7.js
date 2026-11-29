@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mucver-galettes-courgette-feta-aneth',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 380, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 550, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'enfants'],
     ing: 'courgette 800 g, sel 1 cc, oeuf 3 u, farine 100 g, feta 150 g, oignon-nouveau 50 g, aneth 15 g, menthe 10 g, poivre 0.5 cc, huile-tournesol 6 cs, yaourt-grec 1 u, ail 1 u',
     timers: { 0: [900, 'repos'], 3: [360, 'feu'] },

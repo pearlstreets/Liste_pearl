@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'shui-zhu-yu-poisson-poche-bouillon-pimente',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 480, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 700, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'lieu-noir 600 g, oeuf 1 u, maizena 1 cs, sel 1 cc, chou-chinois 300 g, germes-soja 200 g, huile-tournesol 6 cs, ail 4 u, gingembre 20 g, piment 2 cs, poivre-sichuan 1 cs, bouillon 1 u, sauce-soja 2 cs, oignon-nouveau 40 g, riz 300 g',
     timers: { 0: [600, 'repos'], 3: [180, 'feu'] },
@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'la-zi-ji-poulet-croustillant-piments',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 790, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'poulet-filet 600 g, sauce-soja 2 cs, vin-shaoxing 1 cs, maizena 4 cs, huile-tournesol 400 ml, ail 4 u, gingembre 15 g, piment 2 cs, poivre-sichuan 1 cs, sucre 4 g, sel 0.5 cc, sesame 1 cs, oignon-nouveau 40 g, riz 300 g',
+    ing: 'poulet-filet 600 g, sauce-soja 2 cs, vin-shaoxing 1 cs, maizena 4 cs, huile-tournesol 7 cs, ail 4 u, gingembre 15 g, piment 2 cs, poivre-sichuan 1 cs, sucre 4 g, sel 0.5 cc, sesame 1 cs, oignon-nouveau 40 g, riz 300 g',
     timers: { 0: [900, 'repos'], 1: [600, 'feu'] },
     t: {
       fr: ['La zi ji, poulet croustillant aux piments et aux baies de Sichuan',
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'kou-shui-ji-poulet-poche-sauce-pimentee',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 590, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1010, protein: 53, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'cuisse-poulet 1000 g, gingembre 20 g, oignon-nouveau 60 g, sel 1 cc, huile-tournesol 4 cs, piment 1 cs, poivre-sichuan 1 cc, sauce-soja 4 cs, vinaigre-noir 2 cs, sucre 12 g, ail 3 u, sesame 1 cs, cacahuete 40 g, coriandre 15 g, riz 300 g',
     timers: { 0: [1500, 'feu'] },

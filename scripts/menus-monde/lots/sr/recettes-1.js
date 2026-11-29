@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pom-surinamais-adapte-poulet-taro-agrumes',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 680, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 820, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver'],
     ing: 'cuisse-poulet 800 g, taro 800 g, oignon 300 g, tomate 300 g, citron 1 u, jus-orange 200 ml, beurre 100 g, piment-frais 1 u, muscade 1 cc, bouillon 1 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 3: [3600, 'four'] },
@@ -225,9 +225,9 @@ module.exports = [
   },
   {
     id: 'bakabana-beignets-plantain-sauce-cacahuete',
-    course: 'entree', timeMin: 35, difficulty: 2, kcal: 480, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 2, kcal: 870, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'plantain 600 g, farine 150 g, sucre 30 g, levure 1 cc, sel 0.5 cc, huile-tournesol 500 ml, beurre-cacahuete 150 g, kecap-manis 2 cs, ail 1 u, piment-frais 1 u, sucre-roux 1 cs',
+    ing: 'plantain 600 g, farine 150 g, sucre 30 g, levure 1 cc, sel 0.5 cc, huile-tournesol 7 cs, beurre-cacahuete 150 g, kecap-manis 2 cs, ail 1 u, piment-frais 1 u, sucre-roux 1 cs',
     timers: { 0: [900, 'repos'], 1: [300, 'feu'] },
     t: {
       fr: ['Bakabana, beignets surinamais de plantain mûr et sauce cacahuète',
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'bojo-gateau-surinamais-manioc-coco-cannelle',
-    course: 'dessert', timeMin: 95, difficulty: 1, kcal: 430, protein: 5, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 95, difficulty: 1, kcal: 1190, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four'],
     ing: 'manioc 800 g, noix-coco-rapee 150 g, sucre 200 g, beurre 100 g, oeuf 3 u, lait-coco 200 ml, raisins-secs 80 g, cannelle 1 cc, muscade 0.5 cc, vanille 1 cc, sel 0.5 cc',
     timers: { 2: [4200, 'four'] },

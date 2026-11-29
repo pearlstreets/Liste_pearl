@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'taboule-libanais-persil-boulgour',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 210, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 310, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'printemps', 'sans-cuisson', 'leger'],
     ing: 'persil 200 g, menthe 30 g, boulgour 50 g, tomate 400 g, oignon-nouveau 80 g, citron 2 u, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'repos'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'batata-harra-pommes-de-terre-epicees-coriandre',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 290, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 420, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'economique', 'enfants'],
     ing: 'pomme-de-terre 1000 g, ail 5 u, coriandre 40 g, piment-frais 1 u, citron 1 u, paprika 1 cc, huile-olive 6 cs, sel 1 cc',
     timers: { 1: [2100, 'four'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'labneh-maison-huile-olive-zaatar',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 230, protein: 11, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 390, protein: 8, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['sans-cuisson'],
     ing: 'yaourt-grec 6 u, sel 1 cc, huile-olive 4 cs, zaatar 2 cc, menthe 5 g',
     timers: { 1: [43200, 'repos'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'manakish-jebneh-galettes-fromage',
-    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 560, protein: 23, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 720, protein: 23, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 400 g, levure-boulangere 2 cc, sucre 10 g, sel 1 cc, huile-olive 3 cs, mozzarella 250 g, feta 150 g',
     timers: { 1: [3600, 'repos'], 3: [480, 'four'] },

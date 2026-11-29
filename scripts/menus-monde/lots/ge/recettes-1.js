@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'chakhokhbili-poulet-mijote-tomates-herbes',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 620, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 660, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete'],
     ing: 'cuisse-poulet 1200 g, oignon 400 g, tomate 800 g, ail 4 u, coriandre 20 g, basilic 10 g, fenugrec 1 cc, paprika 1 cc, piment 0.5 cc, beurre 30 g, sel 1 cc, poivre 0.5 cc, pain-campagne 4 u',
     timers: { 0: [1200, 'feu'], 1: [1800, 'feu'], 2: [300, 'feu'] },

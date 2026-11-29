@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'vori-vori-soupe-poulet-boulettes-mais-fromage',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 750, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, polenta 200 g, emmental 120 g, oignon 150 g, poivron 100 g, carotte 150 g, tomate 150 g, oignon-nouveau 100 g, persil 15 g, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 3: [900, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'bife-koygua-steak-oignons-tomate-oeuf-manioc',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 640, protein: 46, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 810, protein: 46, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'boeuf-rumsteck 700 g, manioc 800 g, oignon 500 g, tomate 300 g, poivron 150 g, ail 2 u, origan 1 cc, oeuf 4 u, huile-tournesol 4 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'chipa-paraguayenne-anneaux-tapioca-mais-fromage',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 480, protein: 15, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 890, protein: 23, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'fecule-tapioca 400 g, polenta 100 g, emmental 200 g, beurre 100 g, oeuf 3 u, lait 100 ml, sel 1 cc',
     timers: { 3: [1200, 'four'] },

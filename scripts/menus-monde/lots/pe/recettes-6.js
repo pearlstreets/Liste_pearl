@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'choros-a-la-chalaca-moules-salsa-mais-citron-vert',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 220, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 150, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger'],
     ing: 'moule 1500 g, oignon-rouge 150 g, tomate 200 g, mais 140 g, coriandre 15 g, pate-aji-amarillo 1 cs, citron-vert 4 u, sel 0.5 cc',
     timers: { 0: [300, 'feu'] },

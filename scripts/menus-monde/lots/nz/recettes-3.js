@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'ginger-crunch-sable-neo-zelandais-gingembre',
-    course: 'dessert', timeMin: 100, difficulty: 1, kcal: 450, protein: 3, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 100, difficulty: 1, kcal: 850, protein: 5, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'beurre 200 g, sucre 250 g, farine 200 g, levure 1 cc, gingembre-poudre 4 cc, miel 40 g',
     timers: { 1: [1200, 'four'], 3: [3600, 'repos'] },
@@ -313,7 +313,7 @@ module.exports = [
   },
   {
     id: 'mussel-fritters-neo-zelandais-moules-citron',
-    course: 'entree', timeMin: 35, difficulty: 2, kcal: 420, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 2, kcal: 490, protein: 19, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'moule 1500 g, oeuf 2 u, lait 100 ml, farine 120 g, levure 1 cc, sel 0.5 cc, poivre 0.5 cc, oignon 80 g, persil 15 g, huile-tournesol 4 cs, citron 1 u, mayonnaise 4 cs',
     timers: { 0: [300, 'feu'], 2: [240, 'feu'] },

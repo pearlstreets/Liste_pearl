@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bortsch-ukrainien-boeuf-chou-betterave',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 480, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 690, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 600 g, betterave 500 g, chou 400 g, pomme-de-terre 400 g, carotte 150 g, oignon 150 g, concentre-tomate 40 g, ail 3 u, vinaigre 1 cs, sucre 5 g, laurier 2 u, huile-tournesol 3 cs, aneth 15 g, creme-fraiche 200 ml, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [5400, 'feu'], 1: [900, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'deruny-galettes-pommes-de-terre-ukrainiennes',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 430, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 720, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique', 'enfants'],
     ing: 'pomme-de-terre 1000 g, oignon 150 g, oeuf 2 u, farine 40 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 8 cs, creme-fraiche 200 ml',
     timers: { 2: [480, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'syrnyky-galettes-fromage-blanc-confiture',
-    course: 'petit-dejeuner', timeMin: 85, difficulty: 1, kcal: 390, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 85, difficulty: 1, kcal: 580, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'fromage-blanc 500 g, oeuf 2 u, farine 100 g, sucre 40 g, sucre-vanille 1 cc, sel 0.25 cc, huile-tournesol 4 cs, creme-fraiche 100 ml, confiture 150 g',
     timers: { 0: [3600, 'repos'], 3: [360, 'feu'] },
@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'poulet-kyiv-beurre-aneth-ail-pane',
-    course: 'plat', timeMin: 80, difficulty: 3, kcal: 720, protein: 45, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 3, kcal: 1220, protein: 45, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
-    ing: 'poulet-filet 640 g, beurre 120 g, aneth 15 g, persil 10 g, ail 2 u, farine 60 g, oeuf 2 u, chapelure 120 g, huile-tournesol 300 ml, sel 1 cc, poivre 0.5 cc, pomme-de-terre 800 g',
+    ing: 'poulet-filet 640 g, beurre 120 g, aneth 15 g, persil 10 g, ail 2 u, farine 60 g, oeuf 2 u, chapelure 120 g, huile-tournesol 13 cs, sel 1 cc, poivre 0.5 cc, pomme-de-terre 800 g',
     timers: { 0: [1800, 'repos'], 2: [900, 'repos'], 3: [900, 'four'], 4: [1200, 'feu'] },
     oven: 190,
     t: {
@@ -338,7 +338,7 @@ module.exports = [
   },
   {
     id: 'banosh-polenta-creme-feta-champignons-lardons',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 720, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 900, protein: 31, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'polenta 250 g, creme-fraiche 400 ml, lait 500 ml, feta 200 g, champignon 400 g, lardons 200 g, oignon 100 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [900, 'feu'], 2: [900, 'feu'] },

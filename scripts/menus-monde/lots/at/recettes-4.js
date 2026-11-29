@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kaspressknoedel-galettes-pain-fromage-salade',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 560, protein: 24, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 850, protein: 33, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique', 'hiver'],
     ing: 'baguette 2 u, gruyere 200 g, oeuf 3 u, lait 150 ml, oignon 100 g, persil 20 g, beurre 40 g, muscade 0.25 cc, salade 1 u, vinaigre 2 cs, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [900, 'repos'], 2: [480, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'topfenknoedel-boulettes-fromage-blanc-compote-prunes',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 470, protein: 17, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 660, protein: 17, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'fromage-blanc 500 g, oeuf 2 u, semoule 60 g, farine 60 g, beurre 100 g, sucre 80 g, chapelure 80 g, citron 1 u, prune 500 g, cannelle 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [900, 'feu'], 2: [300, 'feu'], 3: [720, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'schweinsbraten-echine-porc-carvi-biere',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 920, protein: 61, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four', 'batch'],
     ing: 'porc-echine 1200 g, ail 4 u, carvi 2 cc, oignon 300 g, carotte 200 g, biere 330 ml, bouillon 1 u, pomme-de-terre 800 g, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 2: [6300, 'four'], 3: [600, 'repos'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'buchteln-brioches-fourrees-confiture-abricots',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 480, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 910, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 500 g, lait 220 ml, levure-boulangere 15 g, sucre 70 g, beurre 100 g, oeuf 2 u, sel 0.5 cc, citron 1 u, confiture 200 g',
     timers: { 1: [3600, 'repos'], 3: [1800, 'four'] },

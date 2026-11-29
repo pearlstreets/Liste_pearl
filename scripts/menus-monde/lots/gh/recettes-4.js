@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'fante-fante-ragout-poisson-huile-palme-plantain',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 620, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 760, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'maquereau 800 g, tomate 500 g, oignon 200 g, piment-frais 2 u, gingembre 15 g, huile-palme 5 cs, sel 1 cc, plantain 1000 g',
     timers: { 0: [900, 'repos'], 1: [1200, 'feu'], 2: [720, 'feu'], 3: [1200, 'feu'] },
@@ -237,9 +237,9 @@ module.exports = [
   },
   {
     id: 'agbeli-kaklo-beignets-manioc-oignon-piment',
-    course: 'entree', timeMin: 45, difficulty: 2, kcal: 420, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 2, kcal: 640, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'manioc 1000 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'manioc 1000 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 7 cs',
     timers: { 2: [480, 'feu'] },
     t: {
       fr: ["Agbeli kaklo, beignets de manioc ghanéens à l'oignon et au piment",
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'tatale-galettes-plantain-mur-gingembre',
-    course: 'entree', timeMin: 35, difficulty: 1, kcal: 360, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 630, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'plantain 800 g, farine 100 g, oignon 50 g, gingembre 15 g, piment-frais 1 u, sel 0.5 cc, huile-tournesol 8 cs',
     timers: { 1: [900, 'repos'], 2: [360, 'feu'] },

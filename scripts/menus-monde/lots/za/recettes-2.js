@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'tomato-bredie-agneau-mijote-tomates-cannelle',
-    course: 'plat', timeMin: 150, difficulty: 1, kcal: 680, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 1, kcal: 870, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'agneau 800 g, oignon 300 g, ail 2 u, gingembre 15 g, tomate 1000 g, pomme-de-terre 500 g, cannelle 0.5 cc, piment-frais 1 u, sucre 15 g, laurier 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [5400, 'feu'], 2: [1800, 'feu'] },

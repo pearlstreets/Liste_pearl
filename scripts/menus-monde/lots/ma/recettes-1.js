@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rfissa-poulet-lentilles-fenugrec',
-    course: 'plat', timeMin: 130, difficulty: 3, kcal: 820, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 3, kcal: 1080, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, lentilles 150 g, oignon 300 g, fenugrec 2 cs, ras-el-hanout 1 cs, safran 0.25 cc, gingembre-poudre 1 cc, coriandre 20 g, huile-olive 4 cs, beurre 40 g, farine 300 g, semoule 100 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'repos'], 2: [3000, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'seffa-medfouna-poulet-vermicelles',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1080, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, oignon 300 g, pates 400 g, safran 0.25 cc, gingembre-poudre 1 cc, cannelle 2 cc, beurre 80 g, huile-olive 3 cs, sucre 30 g, amande 100 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2700, 'feu'], 2: [1200, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'mrouzia-agneau-raisins-amandes-miel',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 760, protein: 40, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 990, protein: 53, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'agneau 1000 g, oignon 300 g, raisins-secs 200 g, amande 100 g, miel 80 g, ras-el-hanout 1 cs, cannelle 2 cc, safran 0.25 cc, gingembre-poudre 1 cc, beurre 40 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [6000, 'feu'], 3: [900, 'feu'] },
@@ -338,7 +338,7 @@ module.exports = [
   },
   {
     id: 'poulet-mqualli-citron-confit-olives',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 590, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 690, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'printemps'],
     ing: 'cuisse-poulet 1200 g, oignon 400 g, citron-confit 120 g, olives 150 g, ail 3 u, safran 0.25 cc, gingembre-poudre 1 cc, curcuma 1 cc, coriandre 20 g, persil 20 g, huile-olive 5 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [3000, 'feu'] },

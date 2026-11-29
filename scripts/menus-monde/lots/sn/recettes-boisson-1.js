@@ -63,7 +63,7 @@ module.exports = [
   },
   {
     id: 'jus-gingembre-senegalais-citron-vanille',
-    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 150, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 190, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'sans-cuisson', 'batch'],
     ing: 'gingembre 200 g, citron 2 u, sucre 150 g, sucre-vanille 1 cs, glacons 8 u',
     timers: { 1: [3600, 'repos'], 3: [7200, 'repos'] },

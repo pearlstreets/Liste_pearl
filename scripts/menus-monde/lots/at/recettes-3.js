@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'liptauer-tartinade-fromage-blanc-paprika',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 330, protein: 12, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 190, protein: 7, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['sans-cuisson'],
     ing: 'beurre 50 g, fromage-blanc 250 g, paprika 2 cc, carvi 0.5 cc, oignon 50 g, cornichon 30 g, capres 1 cs, moutarde 1 cc, sel 0.5 cc, poivre 0.25 cc, ciboulette 10 g, pain-campagne 1 u, radis 150 g',
     timers: { 2: [3600, 'repos'] },

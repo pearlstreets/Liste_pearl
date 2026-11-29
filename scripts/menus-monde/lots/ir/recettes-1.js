@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ghormeh-sabzi-agneau-herbes-haricots-rouges',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 860, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 700 g, haricots-rouges 250 g, persil 150 g, coriandre 60 g, ciboulette 60 g, epinard 150 g, fenugrec 1 cc, oignon 200 g, citron-seche 30 g, curcuma 1 cc, huile-tournesol 5 cs, sel 1 cc, poivre 0.5 cc, riz-basmati 300 g',
     timers: { 0: [1200, 'feu'], 2: [3600, 'feu'], 3: [3600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'fesenjan-poulet-noix-melasse-grenade',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 680, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1140, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, noix 250 g, melasse-grenade 8 cs, oignon 150 g, sucre 20 g, cannelle 0.5 cc, curcuma 0.5 cc, huile-tournesol 2 cs, sel 1 cc, riz-basmati 300 g',
     timers: { 0: [300, 'feu'], 1: [3600, 'feu'], 2: [600, 'feu'], 3: [2400, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'khoresh-gheymeh-boeuf-pois-casses-limes-sechees',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 590, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 950, protein: 50, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 600 g, pois-casses 150 g, oignon 200 g, concentre-tomate 60 g, citron-seche 30 g, curcuma 1 cc, cannelle 0.5 cc, pomme-de-terre 500 g, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc, riz-basmati 300 g',
     timers: { 0: [300, 'feu'], 1: [2700, 'feu'], 2: [2700, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'khoresh-bademjan-aubergines-boeuf-tomate',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 560, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 850, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['ete', 'automne'],
     ing: 'aubergine 800 g, boeuf-paleron 600 g, oignon 200 g, tomate 400 g, concentre-tomate 30 g, citron 1 u, curcuma 1 cc, safran 0.25 cc, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc, riz-basmati 300 g',
     timers: { 0: [1800, 'repos'], 2: [3600, 'feu'], 3: [1800, 'feu'] },

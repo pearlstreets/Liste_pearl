@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'bakewell-tart-framboise-frangipane',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 560, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 950, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'pate-brisee 1 u, confiture 120 g, beurre 125 g, sucre 125 g, oeuf 2 u, amande-poudre 125 g, farine 25 g, amande-effilee 25 g',
     timers: { 0: [900, 'four'], 3: [2100, 'four'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'welsh-cakes-raisins-epices',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 580, protein: 9, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['enfants', 'economique'],
     ing: 'farine 250 g, levure 1 cc, cannelle 0.5 cc, muscade 0.25 cc, sel 0.25 cc, beurre 110 g, sucre 80 g, raisins-secs 60 g, oeuf 1 u, lait 30 ml',
     timers: { 3: [1200, 'feu'] },

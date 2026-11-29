@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'akoho-sy-voanio-poulet-lait-coco-tomate',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 780, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 900, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants'],
     ing: 'cuisse-poulet 1000 g, lait-coco 400 ml, tomate 300 g, oignon 150 g, ail 3 u, gingembre 20 g, curry 1 cc, curcuma 0.5 cc, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [1800, 'feu'] },
