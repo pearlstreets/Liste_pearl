@@ -1,0 +1,47 @@
+{
+ "it": {
+  "fr": "Italie",
+  "en": "Italy",
+  "de": "Italien",
+  "es": "Italia",
+  "it": "Italia",
+  "pt": "Itália",
+  "nl": "Italië",
+  "ru": "Италия",
+  "zh": "意大利",
+  "ja": "イタリア",
+  "ar": "إيطاليا",
+  "sv": "Italien",
+  "th": "อิตาลี"
+ },
+ "mx": {
+  "fr": "Mexique",
+  "en": "Mexico",
+  "de": "Mexiko",
+  "es": "México",
+  "it": "Messico",
+  "pt": "México",
+  "nl": "Mexico",
+  "ru": "Мексика",
+  "zh": "墨西哥",
+  "ja": "メキシコ",
+  "ar": "المكسيك",
+  "sv": "Mexiko",
+  "th": "เม็กซิโก"
+ },
+ "sn": {
+  "fr": "Sénégal",
+  "en": "Senegal",
+  "de": "Senegal",
+  "es": "Senegal",
+  "it": "Senegal",
+  "pt": "Senegal",
+  "nl": "Senegal",
+  "ru": "Сенегал",
+  "zh": "塞内加尔",
+  "ja": "セネガル",
+  "ar": "السنغال",
+  "sv": "Senegal",
+  "th": "เซเนกัล"
+ }
+}
