@@ -32,6 +32,7 @@ import { AddedSheet, PlanPickSheet, PickProductsSheet, warningList } from './She
 import { AddToWeekSheet } from './MonthScreen';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
+import useRecipeSteps, { StepsPending } from './useRecipeSteps';
 import { matchLines } from '../../lib/menus/pearl';
 import { getTexts } from '../../lib/menus/recipes';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
@@ -263,7 +264,8 @@ export default function RecipeScreen({
       ? c
       : { ...c, perPerson: Math.round((c.total / persons) * 100) / 100 };
   }, [recipe, fitScale, persons, costOf]);
-  const steps = useMemo(() => (recipe ? texts.recipeSteps(id) : []), [recipe, texts, id]);
+  const stepsSt = useRecipeSteps(recipe ? id : null, texts);
+  const steps = stepsSt.steps;
   // Infos pratiques (allergènes, ustensiles, temps, placard, conservation) : déduites des données, lues
   // dans les étapes françaises quelle que soit la langue ; jamais pour une recette personnelle.
   const fiche = useMemo(() => {
@@ -764,6 +766,7 @@ export default function RecipeScreen({
           {fiche ? <FicheInfos fiche={fiche} t={t} name={texts.ingredientName} /> : null}
 
           <Text style={s.h2}>{t('recipe.steps')}</Text>
+          <StepsPending status={stepsSt.status} retry={stepsSt.retry} t={t} />
           {steps.map((st, i) => (
             <View key={i} style={s.step}>
               <View style={s.stepNum}>

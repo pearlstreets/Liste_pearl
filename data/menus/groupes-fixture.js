@@ -1,0 +1,2 @@
+// Fichier genere par scripts/menus-gen/build-groupes.js : ne pas modifier a la main.
+module.exports = {"GROUPES":["petit-dejeuner","entrees","soupes","salades","viandes","poissons","vegetarien","pates-riz","tartes-pizzas","accompagnements","desserts","gateaux","fruits","boissons"],"COMPTES":[3,5,16,2,14,4,8,7,7,2,0,5,0,2],"GEN_N":50,"GEN_CLE":1707408110,"MONDE_N":25,"MONDE_CLE":172042858,"gen":"CCCCCCCCCCCCCCGEEEGGGIBEEJJHHEEEFGEDDEIIBLLLNNLLAA","monde":"HHGHHIIBIIGACCFFEHEEEFBBG","ECRITES_CLE":0,"ecrites":""};

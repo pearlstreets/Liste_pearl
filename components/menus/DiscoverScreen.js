@@ -34,6 +34,7 @@ import {
   PLENTY_VEG,
   genHealthAsync,
   personsFor,
+  visibleGroups,
 } from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
 import { Chip, Field, Empty, PrimaryButton, GhostButton } from './ui';
@@ -58,7 +59,8 @@ const MODE_ICON = {
   batch: 'layers',
   history: 'time',
 };
-const COURSES = ['plat', 'entree', 'dessert', 'petit-dejeuner'];
+// Groupes (petit-déjeuner, soupes, desserts, boissons...) : calculés au build, sans groupe vide.
+const GROUP_CHIPS = visibleGroups();
 const QUICK_TAGS = ['leger', 'economique', 'enfants', 'batch', 'sans-cuisson'];
 // Temps maximal (minutes) des puces « Rapide » et « Moins de 30 min » : une seule active à la fois.
 const TIME_CHIPS = [
@@ -214,7 +216,7 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
   }, [q]);
   const qDiff = useDeferredValue(qStable);
   const dq = q ? qDiff : '';
-  const [course, setCourse] = useState(null);
+  const [group, setGroup] = useState(null);
   const [tags, setTags] = useState([]);
   // Repères santé, tous éteints par défaut : équilibré, temps maximal, plein de légumes, une cuisine du monde.
   const [balanced, setBalanced] = useState(false);
@@ -233,7 +235,7 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
       listRef.current.scrollToOffset({ offset: 0, animated: false });
       offsetRef.current = 0;
     }
-  }, [mode, dq, course, tags, balanced, maxTime, plentyVeg, cuisine]);
+  }, [mode, dq, group, tags, balanced, maxTime, plentyVeg, cuisine]);
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
@@ -293,7 +295,7 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
     const opts = {
       query: dq,
       filters: {
-        course,
+        group: group || undefined,
         tags,
         favoritesOnly: mode === 'favorites',
         favorites,
@@ -328,7 +330,7 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
     mode,
     base,
     dq,
-    course,
+    group,
     tags,
     balanced,
     maxTime,
@@ -354,7 +356,7 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
       mode,
       base,
       dq,
-      course,
+      group,
       tags,
       balanced,
       maxTime,
@@ -482,7 +484,7 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
   const noFilter =
     mode === 'ideas' &&
     !dq &&
-    !course &&
+    !group &&
     tags.length === 0 &&
     !balanced &&
     !maxTime &&
@@ -687,13 +689,13 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
         style={s.filtersBar}
         contentContainerStyle={s.filters}
       >
-        {COURSES.map((c) => (
+        {GROUP_CHIPS.map((g) => (
           <Chip
             small
-            key={c}
-            label={t(`course.${c}`)}
-            on={course === c}
-            onPress={() => setCourse(course === c ? null : c)}
+            key={g}
+            label={t(`group.${g}`)}
+            on={group === g}
+            onPress={() => setGroup(group === g ? null : g)}
           />
         ))}
         <Chip

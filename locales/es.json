@@ -1485,6 +1485,7 @@
       "sharedLink": "Ver la semana de mis allegados"
     },
     "recipe": {
+      "stepsOffline": "Los pasos de esta receta aún no están en su teléfono. Conéctese a Internet y vuelva a intentarlo.",
       "minutes": "{{n}} min",
       "difficulty": {
         "1": "Fácil",
@@ -1549,7 +1550,24 @@
       "plat": "Plato principal",
       "entree": "Entrada",
       "dessert": "Postre",
-      "petit-dejeuner": "Desayuno"
+      "petit-dejeuner": "Desayuno",
+      "boisson": "Bebida"
+    },
+    "group": {
+      "petit-dejeuner": "Desayuno",
+      "entrees": "Entrantes y aperitivos",
+      "soupes": "Sopas",
+      "salades": "Ensaladas",
+      "viandes": "Carnes y aves",
+      "poissons": "Pescados y mariscos",
+      "vegetarien": "Platos vegetarianos",
+      "pates-riz": "Pasta, arroz y fideos",
+      "tartes-pizzas": "Tartas saladas, pizzas y sándwiches",
+      "accompagnements": "Guarniciones",
+      "desserts": "Postres",
+      "gateaux": "Pasteles y repostería",
+      "fruits": "Fruta",
+      "boissons": "Bebidas"
     },
     "share": {
       "for": "Para {{count}} personas",

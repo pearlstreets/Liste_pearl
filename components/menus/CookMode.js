@@ -9,6 +9,7 @@ import { T, SERIF, TAILLES } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
 import useT from './useT';
+import useRecipeSteps, { StepsPending } from './useRecipeSteps';
 import { IngredientThumb } from './RecipeVisual';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import KitchenMode from './KitchenMode';
@@ -80,10 +81,8 @@ function StepCook({ id, persons, onClose, guided }) {
   const { recipeById, texts, ingredients, lang, markCooked } = useMenus();
   const recipe = recipeById.get(id);
   const seq = guided ? guided.steps : null;
-  const steps = useMemo(
-    () => (seq ? seq.map((x) => x.text) : recipe ? texts.recipeSteps(id) : []),
-    [seq, recipe, texts, id]
-  );
+  const stepsSt = useRecipeSteps(!seq && recipe ? id : null, texts);
+  const steps = useMemo(() => (seq ? seq.map((x) => x.text) : stepsSt.steps), [seq, stepsSt.steps]);
   const [idx, setIdx] = useState(() => (guided ? Number(guided.startIdx) || 0 : 0));
   const [showIng, setShowIng] = useState(false);
   // minuteurs : { [étape]: { total, left, endAt } } ; endAt = fin prévue quand il tourne
@@ -226,9 +225,19 @@ function StepCook({ id, persons, onClose, guided }) {
   );
 
   if ((!recipe && !seq) || steps.length === 0) {
+    const pending = !seq && recipe && stepsSt.status !== 'ready';
     return (
       <View style={[s.root, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
-        <Text style={s.stepTxt}>{t('cook.none')}</Text>
+        {pending ? (
+          <StepsPending
+            status={stepsSt.status}
+            retry={stepsSt.retry}
+            t={t}
+            style={{ alignSelf: 'stretch' }}
+          />
+        ) : (
+          <Text style={s.stepTxt}>{t('cook.none')}</Text>
+        )}
         <View style={{ height: 16 }} />
         <CookButton label={t('common.close')} onPress={onClose} style={{ alignSelf: 'stretch' }} />
       </View>
