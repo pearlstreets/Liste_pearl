@@ -35,3 +35,8 @@ Asie : id Indonésie, my Malaisie, sg Singapour, ph Philippines, kh Cambodge, la
 Europe : fr France (régions), es Espagne, pt Portugal, gr Grèce, de Allemagne, at Autriche, ch Suisse, be Belgique, nl Pays-Bas, gb Royaume-Uni, ie Irlande, se Suède, no Norvège, dk Danemark, fi Finlande, is Islande, pl Pologne, cz Tchéquie, sk Slovaquie, hu Hongrie, ro Roumanie, bg Bulgarie, rs Serbie, hr Croatie, ba Bosnie, al Albanie, ua Ukraine, ru Russie, lt Lituanie, lv Lettonie, ee Estonie, cy Chypre, mt Malte.
 Amériques : us États-Unis, ca Canada, br Brésil, pe Pérou, ar Argentine, co Colombie, ve Venezuela, cl Chili, ec Équateur, bo Bolivie, uy Uruguay, py Paraguay, cu Cuba, jm Jamaïque, ht Haïti, do République dominicaine, pr Porto Rico, gt Guatemala, sv Salvador, hn Honduras, ni Nicaragua, cr Costa Rica, pa Panama, gp Antilles françaises.
 Océanie : au Australie, nz Nouvelle-Zélande, pf Polynésie, nc Nouvelle-Calédonie, fj Fidji.
+
+## Moteur (29/11, `C:\dev\wt-pl-moteur`, branche `claude/recettes-monde-moteur`)
+
+Fait et commité (80840ef…4c0e428) : segment monde, ids `w-`, `mondePacks.js` (CDN + cache), écrans, `build-monde.js`, `publier-monde.js --verifier`, `envoyer-monde.sh` (non lancé), `MONDE.md`, tests. Perf : échecs dus à la charge de la machine, à relancer au calme.
+Assemblage final : fusionner `claude/recettes-monde` dans la branche moteur, `build-monde.js --integrer-ingredients` puis build, validate-menus, npm test, puis ENVOYER LES TEXTES SUR S3 AVANT toute OTA (`publier-monde.js --verifier`).
