@@ -4,7 +4,7 @@ module.exports = [
     id: 'pan-de-muerto-brioche-fleur-oranger-orange',
     course: 'dessert', timeMin: 180, difficulty: 3, kcal: 480, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne'],
-    ing: 'farine 500 g, levure-boulangere 10 g, sucre 150 g, oeuf 4 u, beurre 120 g, lait 100 ml, orange 1 u, eau-fleur-oranger 2 cs, sel 1 cc',
+    ing: 'farine 500 g, levure-boulangere 10 g, sucre 150 g, oeuf 4 u, beurre 120 g, lait 100 ml, orange 200 g, eau-fleur-oranger 2 cs, sel 1 cc',
     timers: { 1: [5400, 'repos'], 2: [2700, 'repos'], 3: [2100, 'four'] },
     oven: 180,
     t: {
