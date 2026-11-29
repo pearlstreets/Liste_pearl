@@ -50,7 +50,10 @@ export default function AnimLoop({
           source={src}
           resizeMode={resizeMode}
           fadeDuration={0}
-          style={[StyleSheet.absoluteFill, { opacity: k === cur ? 1 : 0 }]}
+          style={[
+            StyleSheet.absoluteFill,
+            { width: '100%', height: '100%', opacity: k === cur ? 1 : 0 },
+          ]}
         />
       ))}
     </View>
