@@ -13,7 +13,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 |---|---|---|---|
 | sn | Sénégal | 20 | fusionné (commit face205) |
 | jp | Japon | 55 | écrit, contrôle OK |
-| cn | Chine | 30 | écrit, contrôle OK |
+| cn | Chine | 55 | écrit, contrôle OK |
 | it | Italie | 55 | écrit, contrôle OK |
 | mx | Mexique | 25 | écrit, contrôle strict OK |
 | in | Inde | 30 | écrit, contrôle OK |
