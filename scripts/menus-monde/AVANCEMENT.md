@@ -12,10 +12,10 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | Code | Pays | Recettes visées | État |
 |---|---|---|---|
 | sn | Sénégal | 20 | fusionné (commit face205) |
-| jp | Japon | 65 | écrit, contrôle OK |
-| cn | Chine | 65 | écrit, contrôle OK |
-| it | Italie | 65 | écrit, contrôle OK |
-| mx | Mexique | 60 | écrit, contrôle OK |
+| jp | Japon | 70 | écrit, contrôle OK |
+| cn | Chine | 70 | écrit, contrôle OK |
+| it | Italie | 68 | écrit, contrôle OK |
+| mx | Mexique | 67 | écrit, contrôle OK |
 | in | Inde | 65 | écrit, contrôle OK |
 | th | Thaïlande | 50 | écrit, contrôle OK |
 | kr | Corée du Sud | 35 | écrit, contrôle OK |
@@ -26,14 +26,14 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | es | es | 35 | écrit, contrôle OK |
 | pt | pt | 30 | écrit, contrôle OK |
 | ma | ma | 34 | écrit, contrôle OK |
-| lb | lb | 35 | écrit, contrôle OK |
+| lb | lb | 38 | écrit, contrôle OK |
 | tr | tr | 35 | écrit, contrôle OK |
 | gr | gr | 32 | écrit, contrôle OK |
 | br | br | 35 | écrit, contrôle OK |
 | pe | pe | 30 | écrit, contrôle OK |
 | id | id | 30 | écrit, contrôle OK |
 | my | my | 25 | écrit, contrôle OK |
-| us | us | 40 | écrit, contrôle OK |
+| us | us | 53 | écrit, contrôle OK |
 | ca | ca | 20 | écrit, contrôle OK |
 | et | et | 25 | écrit, contrôle OK |
 | ng | ng | 30 | écrit, contrôle OK |
@@ -59,7 +59,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | ht | ht | 13 | écrit, contrôle OK |
 | il | il | 15 | écrit, contrôle OK |
 | sy | sy | 12 | écrit, contrôle OK |
-| am | am | 13 | écrit, contrôle OK |
+| am | am | 14 | écrit, contrôle OK |
 | se | se | 13 | écrit, contrôle OK |
 | no | no | 11 | écrit, contrôle OK |
 | dk | dk | 11 | écrit, contrôle OK |
@@ -83,7 +83,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | bo | bo | 5 | écrit, contrôle OK |
 | uy | uy | 6 | écrit, contrôle OK |
 | ua | ua | 7 | écrit, contrôle OK |
-| ru | ru | 9 | écrit, contrôle OK |
+| ru | ru | 13 | écrit, contrôle OK |
 | ge | ge | 11 | écrit, contrôle OK |
 | ro | ro | 13 | écrit, contrôle OK |
 | kh | kh | 6 | écrit, contrôle OK |
@@ -132,7 +132,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | cg | cg | 5 | écrit, contrôle OK |
 | pr | pr | 5 | écrit, contrôle OK |
 | sv | sv | 5 | écrit, contrôle OK |
-| fr | fr | 84 | écrit, contrôle OK |
+| fr | fr | 89 | écrit, contrôle OK |
 | mn | mn | 5 | écrit, contrôle OK |
 | af | af | 5 | écrit, contrôle OK |
 | ae | ae | 5 | écrit, contrôle OK |
