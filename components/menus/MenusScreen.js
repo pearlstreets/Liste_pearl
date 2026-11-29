@@ -20,12 +20,13 @@ import RecipeEditScreen from './RecipeEditScreen';
 import SettingsScreen from './SettingsScreen';
 import SharedWeekScreen from './SharedWeekScreen';
 import MonthScreen from './MonthScreen';
+import MuscuScreen from './MuscuScreen';
 import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
 
 // Ordre du segment : Ma semaine, Recettes, Courses.
-const TABS = ['week', 'discover', 'shop'];
+const TABS = ['week', 'discover', 'shop', 'muscu'];
 
 function Inner({ navigation }) {
   const t = useT();
@@ -164,6 +165,7 @@ function Inner({ navigation }) {
             onOpenBatch={openBatch}
           />
         ) : null}
+        {tab === 'muscu' ? <MuscuScreen onOpenRecipe={openRecipe} /> : null}
       </View>
 
       {monthOpen ? (
