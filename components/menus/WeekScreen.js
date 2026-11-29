@@ -664,7 +664,7 @@ export default function WeekScreen({
           <Text style={s.none}>{t('week.noMeal')}</Text>
         ) : null}
         {/* Même confirmation et même effacement que « Tout réinitialiser » des réglages. */}
-        <View style={{ marginTop: 28, alignItems: 'center' }}>
+        <View style={{ marginTop: 0, alignItems: 'center' }}>
           <GhostButton
             danger
             icon="trash-outline"
@@ -724,7 +724,7 @@ const s = StyleSheet.create({
     gap: 10,
   },
   nextTxt: { color: T.brandDark, fontSize: 14, fontWeight: '600', lineHeight: 20 },
-  scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 24 },
+  scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
   titleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
   big: { fontFamily: SERIF, fontSize: 26, fontWeight: '400', color: T.ink, letterSpacing: -0.3 },
   bigCompact: { fontSize: 24 },
