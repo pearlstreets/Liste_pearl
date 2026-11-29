@@ -156,3 +156,42 @@ describe('muscu matériel et récupération', () => {
     expect(cleanMuscu({ place: 'poids-corps' }).place).toBe('maison');
   });
 });
+
+import { trainingSlots, idealDay } from '../lib/menus/muscu';
+
+describe('muscu moment de la séance', () => {
+  const base = {
+    sex: 'm',
+    age: 30,
+    heightCm: 180,
+    weightKg: 80,
+    wakeHour: 7,
+    sleepHour: 23,
+    trainMin: 60,
+    trainHour: 18,
+    meals: 4,
+    trainDays: 4,
+  };
+  test('trois propositions distinctes, calées sur les repas', () => {
+    const s = trainingSlots(base);
+    expect(s.length).toBe(3);
+    for (let i = 0; i < s.length; i++)
+      for (let j = i + 1; j < s.length; j++)
+        expect(Math.abs(s[i].hour - s[j].hour)).toBeGreaterThanOrEqual(2);
+    expect(s.some((x) => x.why === 'avantRepas' || x.why === 'apresRepas')).toBe(true);
+    s.filter((x) => x.why === 'apresRepas').forEach((x) =>
+      expect(x.gapMin).toBeGreaterThanOrEqual(90)
+    );
+    const travail = trainingSlots({ ...base, workStart: 9, workEnd: 18 });
+    travail.forEach((x) => expect(x.hour < 9 || x.hour >= 18).toBe(true));
+  });
+  test('journée idéale : douche après la séance, aucun repas pendant', () => {
+    const d = idealDay(base);
+    const se = d.find((x) => x.kind === 'seance');
+    expect(se.at).toBe(18 * 60);
+    expect(d.find((x) => x.kind === 'douche').at).toBe(19 * 60 + 5);
+    expect(d.filter((x) => x.at > se.at && x.at < se.end).length).toBe(0);
+    expect(d[0].kind).toBe('reveil');
+    expect(d[d.length - 1].kind).toBe('dodo');
+  });
+});
