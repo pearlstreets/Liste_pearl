@@ -346,7 +346,7 @@ module.exports = [
       fr: ['Sauce graine au poulet et au maquereau',
         "Couper le poulet en morceaux, le mettre dans une marmite avec l'oignon émincé, l'ail écrasé, le sel et le poivre, et le faire revenir 10 minutes à feu moyen dans son propre jus.",
         "Délayer la pulpe de palme dans 80 cl d'eau chaude, puis la verser sur le poulet avec les tomates et l'aubergine coupées en morceaux et les piments entiers.",
-        "Laisser mijoter 50 minutes à feu doux, jusqu'à ce que la sauce épaississe et que l'huile rouge remonte en surface.",
+        "Laisser mijoter 50 minutes à feu doux, jusqu'à ce que la sauce épaississe et que le gras rouge remonte en surface.",
         'Ajouter le maquereau coupé en tronçons et cuire encore 10 minutes, sans remuer pour ne pas l\'émietter.',
         'Cuire le riz et servir avec la sauce graine.'],
       en: ['Palm nut sauce with chicken and mackerel',

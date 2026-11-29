@@ -4,7 +4,7 @@ module.exports = [
     id: 'com-tam-riz-brise-porc-grille-oeuf',
     course: 'plat', timeMin: 70, difficulty: 2, kcal: 680, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'cotes-porc 700 g, citronnelle 2 u, ail 3 u, echalote 40 g, nuoc-mam 6 cs, sucre 4 cs, poivre 0.5 cc, huile-tournesol 3 cs, oeuf 4 u, riz 300 g, oignon-nouveau 50 g, concombre 1 u, tomate 200 g, citron-vert 1 u, piment-frais 1 u',
+    ing: 'cotes-porc 700 g, citronnelle 2 u, ail 3 u, echalote 40 g, nuoc-mam 6 cs, sucre 48 g, poivre 0.5 cc, huile-tournesol 3 cs, oeuf 4 u, riz 300 g, oignon-nouveau 50 g, concombre 1 u, tomate 200 g, citron-vert 1 u, piment-frais 1 u',
     timers: { 0: [1800, 'repos'], 2: [600, 'feu'] },
     t: {
       fr: ["Cơm tấm, riz brisé, côtes de porc grillées et œuf au plat",
@@ -78,7 +78,7 @@ module.exports = [
     id: 'banh-xeo-crepes-croustillantes-crevettes-porc',
     course: 'plat', timeMin: 60, difficulty: 3, kcal: 560, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'farine-riz 250 g, lait-coco 200 ml, curcuma 1 cc, sel 0.5 cc, oignon-nouveau 40 g, porc-echine 250 g, crevette 250 g, oignon 100 g, germes-soja 200 g, huile-tournesol 6 cs, salade 1 u, menthe 20 g, coriandre 20 g, nuoc-mam 4 cs, sucre 3 cs, citron-vert 1 u, ail 2 u, piment-frais 1 u',
+    ing: 'farine-riz 250 g, lait-coco 200 ml, curcuma 1 cc, sel 0.5 cc, oignon-nouveau 40 g, porc-echine 250 g, crevette 250 g, oignon 100 g, germes-soja 200 g, huile-tournesol 6 cs, salade 1 u, menthe 20 g, coriandre 20 g, nuoc-mam 4 cs, sucre 36 g, citron-vert 1 u, ail 2 u, piment-frais 1 u',
     timers: { 0: [1800, 'repos'], 2: [300, 'feu'] },
     t: {
       fr: ["Bánh xèo, crêpes croustillantes aux crevettes et au porc",
@@ -152,7 +152,7 @@ module.exports = [
     id: 'banh-mi-thit-porc-grille-legumes-marines',
     course: 'plat', timeMin: 50, difficulty: 2, kcal: 620, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'porc-filet 500 g, citronnelle 1 u, ail 2 u, sauce-soja 2 cs, nuoc-mam 1 cs, sucre 3 cs, huile-tournesol 1 cs, carotte 200 g, radis 200 g, vinaigre 8 cs, sel 1 cc, baguette 2 u, mayonnaise 4 cs, concombre 1 u, coriandre 20 g, piment-frais 1 u',
+    ing: 'porc-filet 500 g, citronnelle 1 u, ail 2 u, sauce-soja 2 cs, nuoc-mam 1 cs, sucre 36 g, huile-tournesol 1 cs, carotte 200 g, radis 200 g, vinaigre 8 cs, sel 1 cc, baguette 2 u, mayonnaise 4 cs, concombre 1 u, coriandre 20 g, piment-frais 1 u',
     timers: { 0: [1800, 'repos'], 2: [240, 'feu'] },
     t: {
       fr: ["Bánh mì au porc grillé et légumes marinés",
@@ -285,9 +285,9 @@ module.exports = [
   },
   {
     id: 'cha-gio-nems-frits-porc-vermicelles',
-    course: 'entree', timeMin: 75, difficulty: 3, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 3, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch'],
-    ing: 'porc-echine 400 g, nouilles-riz 50 g, shiitake 60 g, carotte 150 g, oignon 100 g, ail 2 u, oeuf 1 u, nuoc-mam 5 cs, sucre 3 cs, poivre 1 cc, galette-riz 20 u, huile-tournesol 750 ml, salade 1 u, menthe 20 g, citron-vert 1 u, piment-frais 1 u',
+    ing: 'porc-echine 400 g, nouilles-riz 50 g, shiitake 60 g, carotte 150 g, oignon 100 g, ail 2 u, oeuf 1 u, nuoc-mam 5 cs, sucre 36 g, poivre 1 cc, galette-riz 20 u, huile-tournesol 750 ml, salade 1 u, menthe 20 g, citron-vert 1 u, piment-frais 1 u',
     timers: { 0: [600, 'repos'], 3: [600, 'feu'] },
     t: {
       fr: ["Chả giò, nems frits au porc et aux vermicelles",

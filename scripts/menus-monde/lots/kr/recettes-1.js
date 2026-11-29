@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'kimchi-jjigae-porc-tofu',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'kimchi 400 g, poitrine-porc 300 g, tofu 400 g, oignon 100 g, oignon-nouveau 50 g, ail 2 u, gochugaru 1 cs, gochujang 1 cs, sauce-soja 1 cs, huile-sesame 1 cs, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [1200, 'feu'], 3: [300, 'feu'] },

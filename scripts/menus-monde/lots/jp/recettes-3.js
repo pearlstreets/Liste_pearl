@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'nikujaga-boeuf-pommes-de-terre',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne', 'batch', 'economique'],
     ing: 'boeuf-rumsteck 300 g, pomme-de-terre 700 g, carotte 200 g, oignon 300 g, petits-pois 80 g, dashi 1 cc, sauce-soja 4 cs, mirin 3 cs, sucre 25 g, huile-tournesol 1 cs, riz 300 g',
     timers: { 1: [240, 'feu'], 3: [1200, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'tonjiru-porc-miso',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne', 'batch', 'economique'],
     ing: 'porc-echine 300 g, navet 200 g, carotte 150 g, pomme-de-terre 200 g, poireau 150 g, tofu 200 g, shiitake 100 g, dashi 2 cc, pate-miso 4 cs, huile-sesame 1 cs, oignon-nouveau 30 g, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [900, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'gyudon-boeuf-oignon',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 680, protein: 32, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 680, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'boeuf-rumsteck 400 g, oignon 300 g, gingembre 15 g, dashi 1 cc, sauce-soja 4 cs, mirin 3 cs, sucre 20 g, oignon-nouveau 30 g, riz 400 g',
     timers: { 2: [300, 'feu'], 3: [180, 'feu'] },

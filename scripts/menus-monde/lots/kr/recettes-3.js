@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'kimchi-maison-chou-chinois',
-    course: 'entree', timeMin: 180, difficulty: 2, kcal: 60, protein: 3, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 180, difficulty: 2, kcal: 60, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch', 'leger', 'automne'],
     ing: 'chou-chinois 1600 g, sel 8 cs, gochugaru 6 cs, nuoc-mam 4 cs, ail 8 u, gingembre 20 g, poire 100 g, sucre 15 g, oignon-nouveau 100 g, carotte 100 g',
     timers: { 0: [7200, 'repos'], 1: [1800, 'repos'] },

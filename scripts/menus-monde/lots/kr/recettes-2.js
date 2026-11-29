@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bossam-porc-poche-kimchi-salade',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 750, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 750, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'poitrine-porc 1000 g, doenjang 2 cs, oignon 150 g, poireau 150 g, ail 6 u, gingembre 20 g, laurier 2 u, poivre 1 cc, salade 1 u, kimchi 300 g, gochujang 1 cs, huile-sesame 1 cc',
     timers: { 1: [3600, 'feu'], 2: [600, 'repos'] },

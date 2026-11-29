@@ -11,7 +11,7 @@ module.exports = [
         "Mettre le poulet en morceaux dans une marmite avec l'oignon émincé, l'ail et le gingembre écrasés, le sel, le poivre et 1 litre d'eau, porter à ébullition et cuire 15 minutes.",
         "Mixer les tomates avec le concentré, puis les ajouter dans la marmite avec l'aubergine coupée en quatre et le piment entier.",
         "Délayer la pâte d'arachide dans une louche de liquide de cuisson, la verser dans la marmite et bien mélanger.",
-        "Laisser mijoter 45 minutes à feu doux en remuant de temps en temps, jusqu'à ce que l'huile remonte en surface, puis retirer l'aubergine, l'écraser et la remettre dans la sauce.",
+        "Laisser mijoter 45 minutes à feu doux en remuant de temps en temps, jusqu'à ce que le gras de l'arachide remonte en surface, puis retirer l'aubergine, l'écraser et la remettre dans la sauce.",
         'Cuire le riz et servir avec la sauce arachide.'],
       en: ['Ivorian peanut sauce with chicken and eggplant',
         'Put the chicken pieces in a pot with the sliced onion, crushed garlic and ginger, salt, pepper and 1 litre of water, bring to the boil and cook for 15 minutes.',

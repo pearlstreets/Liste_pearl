@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gaeng-keow-wan-curry-vert-poulet',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'poulet-filet 600 g, pate-curry-vert 3 cs, lait-coco 800 ml, aubergine 300 g, haricot-vert 200 g, basilic 20 g, piment-frais 1 u, nuoc-mam 2 cs, sucre-roux 1 cs, citron-vert 1 u, huile-tournesol 1 cs, riz 300 g',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'], 2: [900, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'gaeng-phed-curry-rouge-canard-ananas',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 780, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 780, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'magret-canard 2 u, pate-curry-rouge 3 cs, lait-coco 800 ml, ananas 0.5 u, tomate-cerise 200 g, basilic 20 g, piment-frais 1 u, nuoc-mam 2 cs, sucre-roux 1 cs, riz 300 g',
     timers: { 0: [720, 'feu'], 1: [300, 'feu'], 2: [600, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'massaman-boeuf-pommes-de-terre-cacahuetes',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 820, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 820, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 700 g, pate-curry-massaman 4 cs, lait-coco 800 ml, pomme-de-terre 500 g, oignon 200 g, cacahuete 60 g, cannelle 0.5 cc, nuoc-mam 2 cs, sucre-roux 2 cs, citron-vert 1 u, huile-tournesol 1 cs, riz 300 g',
     timers: { 1: [5400, 'feu'], 2: [1800, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'panang-boeuf-curry-cacahuete',
-    course: 'plat', timeMin: 30, difficulty: 2, kcal: 690, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 30, difficulty: 2, kcal: 690, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'boeuf-rumsteck 600 g, pate-curry-rouge 3 cs, beurre-cacahuete 40 g, lait-coco 400 ml, poivron 150 g, citron-vert 1 u, basilic 15 g, nuoc-mam 2 cs, sucre-roux 1 cs, huile-tournesol 1 cs, riz 300 g',
     timers: { 0: [240, 'feu'], 1: [180, 'feu'], 2: [300, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'khao-soi-poulet-nouilles-curry',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 820, protein: 44, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 820, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, nouilles 400 g, pate-curry-jaune 3 cs, curry 1 cc, curcuma 0.5 cc, lait-coco 800 ml, bouillon 1 u, echalote 100 g, citron-vert 2 u, oignon-nouveau 50 g, coriandre 20 g, nuoc-mam 2 cs, sucre-roux 1 cs, huile-tournesol 6 cs',
     timers: { 0: [300, 'feu'], 1: [2100, 'feu'] },

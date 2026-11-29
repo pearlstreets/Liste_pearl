@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'gai-yang-poulet-grille-sauce-jaew',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 720, protein: 52, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 720, protein: 52, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1200 g, ail 5 u, coriandre 30 g, poivre 1 cc, nuoc-mam 4 cs, sauce-soja 2 cs, sucre-roux 2 cs, riz-gluant 400 g, riz 20 g, piment 1 cc, citron-vert 2 u, echalote 40 g',
     timers: { 0: [7200, 'repos'], 1: [1500, 'feu'], 2: [2700, 'four'], 3: [360, 'feu'] },
@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'moo-ping-brochettes-porc-grille',
-    course: 'plat', timeMin: 170, difficulty: 2, kcal: 680, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 170, difficulty: 2, kcal: 680, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'porc-echine 800 g, ail 4 u, coriandre 20 g, poivre 1 cc, sucre-roux 3 cs, sauce-huitre 2 cs, nuoc-mam 2 cs, sauce-soja 1 cs, lait-coco 100 ml, riz-gluant 400 g',
     timers: { 1: [7200, 'repos'], 2: [720, 'four'], 3: [1500, 'feu'] },

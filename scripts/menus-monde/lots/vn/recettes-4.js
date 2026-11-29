@@ -4,7 +4,7 @@ module.exports = [
     id: 'goi-ga-salade-poulet-chou-cacahuetes',
     course: 'entree', timeMin: 40, difficulty: 1, kcal: 320, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'leger'],
-    ing: 'poulet-filet 500 g, chou 400 g, carotte 150 g, oignon-rouge 100 g, menthe 20 g, coriandre 20 g, cacahuete 50 g, nuoc-mam 4 cs, sucre 2 cs, citron-vert 2 u, ail 2 u, piment-frais 1 u, vinaigre 2 cs, sel 0.5 cc',
+    ing: 'poulet-filet 500 g, chou 400 g, carotte 150 g, oignon-rouge 100 g, menthe 20 g, coriandre 20 g, cacahuete 50 g, nuoc-mam 4 cs, sucre 24 g, citron-vert 2 u, ail 2 u, piment-frais 1 u, vinaigre 2 cs, sel 0.5 cc',
     timers: { 0: [900, 'feu'] },
     t: {
       fr: ["Gỏi gà, salade de poulet au chou et aux cacahuètes",
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'chao-ga-soupe-de-riz-poulet-gingembre',
-    course: 'petit-dejeuner', timeMin: 95, difficulty: 1, kcal: 380, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'petit-dejeuner', timeMin: 95, difficulty: 1, kcal: 380, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'cuisse-poulet 800 g, riz 200 g, gingembre 40 g, echalote 60 g, huile-tournesol 2 cs, nuoc-mam 3 cs, sel 1 cc, poivre 1 cc, oignon-nouveau 40 g, coriandre 15 g',
     timers: { 0: [2400, 'feu'], 1: [300, 'feu'], 2: [2400, 'feu'] },
@@ -152,7 +152,7 @@ module.exports = [
     id: 'dau-hu-sot-ca-chua-tofu-sauce-tomate',
     course: 'plat', timeMin: 30, difficulty: 1, kcal: 360, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'economique'],
-    ing: 'tofu 600 g, tomate 600 g, echalote 50 g, ail 2 u, huile-tournesol 4 cs, sauce-soja 3 cs, sucre 1 cc, sel 0.5 cc, poivre 0.5 cc, oignon-nouveau 40 g, riz 300 g',
+    ing: 'tofu 600 g, tomate 600 g, echalote 50 g, ail 2 u, huile-tournesol 4 cs, sauce-soja 3 cs, sucre 4 g, sel 0.5 cc, poivre 0.5 cc, oignon-nouveau 40 g, riz 300 g',
     timers: { 0: [480, 'feu'], 1: [480, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ["Đậu hũ sốt cà chua, tofu doré en sauce tomate",
@@ -226,7 +226,7 @@ module.exports = [
     id: 'che-ba-mau-dessert-trois-couleurs',
     course: 'dessert', timeMin: 90, difficulty: 2, kcal: 380, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
-    ing: 'haricots-rouges 400 g, haricots-mungo 150 g, sucre 10 cs, agar 2 cc, extrait-pandan 1 cc, lait-coco 400 ml, sel 0.5 cc, glacons 20 u',
+    ing: 'haricots-rouges 400 g, haricots-mungo 150 g, sucre 120 g, agar 2 cc, extrait-pandan 1 cc, lait-coco 400 ml, sel 0.5 cc, glacons 20 u',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'], 2: [1800, 'repos'] },
     t: {
       fr: ["Chè ba màu, dessert vietnamien aux trois couleurs",
@@ -313,7 +313,7 @@ module.exports = [
     id: 'sinh-to-bo-boisson-avocat-lait',
     course: 'petit-dejeuner', timeMin: 10, difficulty: 1, kcal: 340, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete'],
-    ing: 'avocat 3 u, lait 500 ml, sucre 4 cs, glacons 12 u',
+    ing: 'avocat 3 u, lait 500 ml, sucre 48 g, glacons 12 u',
     t: {
       fr: ["Sinh tố bơ, boisson vietnamienne à l'avocat",
         "Couper les avocats bien mûrs en deux, retirer le noyau et prélever la chair à la cuillère.",

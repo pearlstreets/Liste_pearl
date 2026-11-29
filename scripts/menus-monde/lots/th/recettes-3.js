@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'gai-pad-med-mamuang-poulet-noix-cajou',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 620, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 620, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'poulet-filet 600 g, noix-de-cajou 100 g, oignon 150 g, poivron 200 g, oignon-nouveau 40 g, ail 3 u, piment 1 cc, sauce-huitre 2 cs, sauce-soja 2 cs, sucre-roux 1 cs, maizena 1 cs, huile-tournesol 3 cs, riz 300 g',
     timers: { 1: [480, 'feu'], 2: [180, 'feu'] },
