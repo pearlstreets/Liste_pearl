@@ -4274,7 +4274,7 @@
   "pack": {
    "qty": 40,
    "unit": "u",
-   "label": "sachet de 40"
+   "label": "lot de 40"
   },
   "pantry": false,
   "allergens": [
@@ -4675,7 +4675,7 @@
   "pack": {
    "qty": 10,
    "unit": "u",
-   "label": "sachet de 10 feuilles"
+   "label": "lot de 10"
   },
   "pantry": false
  },
@@ -5028,7 +5028,7 @@
   "pack": {
    "qty": 10,
    "unit": "u",
-   "label": "paquet de 10"
+   "label": "lot de 10"
   },
   "pantry": false
  },
@@ -5061,7 +5061,7 @@
   "pack": {
    "qty": 2,
    "unit": "u",
-   "label": "lot de 2 (sous vide)"
+   "label": "lot de 2"
   },
   "pantry": false
  },
@@ -5194,7 +5194,7 @@
   "pack": {
    "qty": 12,
    "unit": "u",
-   "label": "bourriche de 12"
+   "label": "lot de 12"
   },
   "pantry": false,
   "allergens": [
