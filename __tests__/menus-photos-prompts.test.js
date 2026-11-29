@@ -6,7 +6,9 @@ const P = require('../scripts/menus-photos/prompts');
 jest.setTimeout(120000);
 
 const INTERDITS_HORS_CONSIGNE =
-  /\b(text|letters?|logos?|labels?|hands?|fingers?|forks?|knife|knives|spoons?|chopsticks|people|person|brands?|watermark|undefined|null|NaN)\b/i;
+  /\b(text|letters?|logos?|labels?|hands?|fingers?|forks?|knife|knives|spoons?|chopsticks|people|person|brands?|watermark)\b/i;
+// valeurs JavaScript égarées, à la casse exacte (« Nan-e nokhodchi » est un biscuit persan)
+const VALEURS_JS = /\b(undefined|null|NaN)\b/;
 
 let ctx;
 let recettes;
@@ -22,10 +24,10 @@ beforeAll(() => {
   parId = new Map(prompts.map((p) => [p.id, p]));
 });
 
-test('liste de travail : 130 recettes écrites à la main sans photo, tout le catalogue généré, 317 ingrédients', () => {
-  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(130);
+test('liste de travail : 150 recettes écrites à la main sans photo, tout le catalogue généré, 443 ingrédients', () => {
+  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(150);
   expect(recettes.filter((r) => r.source === 'gen').length).toBe(donnees.charger().core.alive);
-  expect(ingredients).toHaveLength(317);
+  expect(ingredients).toHaveLength(443);
   expect(prompts).toHaveLength(recettes.length + ingredients.length);
 });
 
@@ -47,6 +49,7 @@ test('style commun et consignes partout, aucun texte interdit hors de la consign
     expect(p.prompt).toMatch(/beige|warm-grey plaster/);
     const reste = p.prompt.replace(P.INTERDITS, '').replace(/Reference .*$/, '');
     expect(reste).not.toMatch(INTERDITS_HORS_CONSIGNE);
+    expect(p.prompt).not.toMatch(VALEURS_JS);
     expect(p.prompt.length).toBeLessThan(2000);
   }
 });

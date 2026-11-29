@@ -18,6 +18,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
 import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
+import { isMondeId } from '../../lib/menus/catalog';
+import useRecipeSteps, { StepsPending } from './useRecipeSteps';
 import {
   initState,
   validState,
@@ -76,7 +78,8 @@ export default function KitchenMode({ id, persons, onClose }) {
   const t = useT();
   const { recipeById, texts, ingredients, lang, markCooked } = useMenus();
   const recipe = recipeById.get(id);
-  const steps = useMemo(() => (recipe ? texts.recipeSteps(id) : []), [recipe, texts, id]);
+  const stepsSt = useRecipeSteps(recipe ? id : null, texts);
+  const steps = stepsSt.steps;
   const plan = useMemo(() => {
     if (!recipe || !steps.length) return { tasks: [], seqSec: 0 };
     let fr = { recipeSteps: () => [], ingredientName: (k) => k };
@@ -85,7 +88,8 @@ export default function KitchenMode({ id, persons, onClose }) {
     } catch {}
     let frSteps = [];
     try {
-      frSteps = fr.recipeSteps(id);
+      // recette du monde : etapes francaises seulement si elles sont celles affichees (sinon le texte affiche sert)
+      frSteps = isMondeId(id) ? (lang === 'fr' ? steps : []) : fr.recipeSteps(id);
     } catch {}
     try {
       return buildCookPlan({ recipe, steps, frSteps, ingredientName: fr.ingredientName });
@@ -105,7 +109,7 @@ export default function KitchenMode({ id, persons, onClose }) {
         seqSec: steps.length * 120,
       };
     }
-  }, [recipe, steps, id]);
+  }, [recipe, steps, id, lang]);
   const best = useMemo(() => (plan.tasks.length ? remaining(plan, initState(plan)) : 0), [plan]);
   // une synchro distante recrée le plan à l'identique : seule une signature changée relance la reprise
   const sig = useMemo(() => planSig(plan), [plan]);
@@ -423,7 +427,16 @@ export default function KitchenMode({ id, persons, onClose }) {
   if (!recipe || !plan.tasks.length) {
     return (
       <View style={[s.root, s.center]}>
-        <Text style={s.nt}>{t('cook.none')}</Text>
+        {recipe && stepsSt.status !== 'ready' ? (
+          <StepsPending
+            status={stepsSt.status}
+            retry={stepsSt.retry}
+            t={t}
+            style={{ alignSelf: 'stretch' }}
+          />
+        ) : (
+          <Text style={s.nt}>{t('cook.none')}</Text>
+        )}
         <TouchableOpacity
           style={[s.btn, { marginTop: 16, alignSelf: 'stretch' }]}
           onPress={onClose}
