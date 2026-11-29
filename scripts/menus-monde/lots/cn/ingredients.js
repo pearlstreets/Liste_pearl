@@ -8,6 +8,14 @@ module.exports = {
       ar: 'لحم خنزير مفروم', th: 'หมูสับ',
     },
   },
+  'poitrine-porc': {
+    fiche: { emoji: '🥓', aisle: 'viandes-poissons', pricePerKgOrL: 11, pack: { qty: 800, unit: 'g', label: 'pièce' }, pantry: false, allergens: ['porc'] },
+    noms: {
+      fr: 'Poitrine de porc fraîche', en: 'Fresh pork belly', de: 'Frischer Schweinebauch', es: 'Panceta fresca de cerdo', it: 'Pancia di maiale fresca',
+      pt: 'Entremeada de porco fresca', nl: 'Verse buikspek', sv: 'Färskt sidfläsk', ru: 'Свиная грудинка', zh: '五花肉', ja: '豚バラ肉（ブロック）',
+      ar: 'لحم بطن الخنزير', th: 'หมูสามชั้น',
+    },
+  },
   'sauce-hoisin': {
     fiche: { emoji: '🫙', aisle: 'epicerie', pricePerKgOrL: 14, pack: { qty: 250, unit: 'ml', label: 'flacon' }, pantry: true, allergens: ['soja', 'gluten', 'sesame'] },
     noms: {
