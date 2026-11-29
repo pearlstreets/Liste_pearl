@@ -49,7 +49,7 @@ export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMi
  * Props :
  *  - onClose : retour à l'écran portrait ;
  *  - onFinish : appelé quand la dernière série est faite (sinon onClose) ;
- *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { frames, fps } : une
+ *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Sons (services/muscuAudio.js) : la voix compte les répétitions et annonce début, repos, série ou exercice
  * suivant, dernière série et fin ; musique de fond en boucle. Musique et voix se coupent séparément.
@@ -173,7 +173,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   }, [phase, prefs.ready]);
 
   // Image de l'animation : une boucle complète par répétition, repart de zéro à chaque répétition.
-  const nFrames = (animationSource && animationSource.frames && animationSource.frames.length) || 0;
+  const nFrames = (animationSource && animationSource.count) || 0;
   const animFps = (animationSource && animationSource.fps) || 10;
   const [fi, setFi] = useState(0);
   const repTick = sec ? -1 : count;
