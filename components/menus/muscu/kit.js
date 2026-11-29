@@ -684,7 +684,7 @@ export function ask(title, text, buttons = []) {
   }
   const ok = buttons.filter((b) => b && b.style !== 'cancel').pop();
   const cancel = buttons.find((b) => b && b.style === 'cancel');
-  // eslint-disable-next-line no-alert
+
   const yes = typeof window !== 'undefined' && window.confirm(text ? `${title}\n\n${text}` : title);
   if (yes && ok && ok.onPress) ok.onPress();
   if (!yes && cancel && cancel.onPress) cancel.onPress();

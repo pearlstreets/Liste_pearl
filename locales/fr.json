@@ -3074,7 +3074,9 @@
       "snd_music": "Musique",
       "snd_voice": "Voix",
       "snd_about": "À propos",
-      "snd_credits": "Voix : SIWIS, Université d'Édimbourg, licence CC-BY 4.0"
+      "snd_credits": "Voix : SIWIS, Université d'Édimbourg, licence CC-BY 4.0",
+      "wk_last_start": "Charge de départ calculée pour vous. Trop lourd ? Touchez « J'ai fait moins ».",
+      "wk_last_first_bw": "Première fois, faites les répétitions proprement, sans forcer."
     }
   },
   "counts": {

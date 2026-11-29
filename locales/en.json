@@ -3056,7 +3056,9 @@
       "snd_music": "Music",
       "snd_voice": "Voice",
       "snd_about": "About",
-      "snd_credits": "Voice: SIWIS, University of Edinburgh, CC-BY 4.0 licence"
+      "snd_credits": "Voice: SIWIS, University of Edinburgh, CC-BY 4.0 licence",
+      "wk_last_start": "Starting weight calculated for you. Too heavy? Tap \"I did less\".",
+      "wk_last_first_bw": "First time, do the reps cleanly, without forcing."
     }
   },
   "counts": {

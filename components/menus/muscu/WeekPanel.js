@@ -117,11 +117,11 @@ export default function WeekPanel({ onOpenWorkout }) {
     if (!session) return [];
     const snap = snapFor(whereOf(session));
     return session.exercises.map((p) => {
-      const sets = suggestSets(log, p, snap);
+      const sets = suggestSets(log, p, snap, profile);
       const first = sets[0] || {};
       return { p, n: sets.length || p.sets || 3, reps: first.reps || p.repsMin, kg: first.kg };
     });
-  }, [session, log, snapFor, whereOf]);
+  }, [session, log, snapFor, whereOf, profile]);
 
   const go = () => {
     start(session);

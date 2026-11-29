@@ -3080,7 +3080,9 @@
       "snd_music": "Música",
       "snd_voice": "Voz",
       "snd_about": "Acerca de",
-      "snd_credits": "Voz: SIWIS, Universidad de Edimburgo, licencia CC-BY 4.0"
+      "snd_credits": "Voz: SIWIS, Universidad de Edimburgo, licencia CC-BY 4.0",
+      "wk_last_start": "Peso inicial calculado para usted. ¿Demasiado pesado? Toque «He hecho menos».",
+      "wk_last_first_bw": "Primera vez, haga las repeticiones con buena técnica, sin forzar."
     }
   },
   "counts": {

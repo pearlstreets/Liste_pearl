@@ -2994,7 +2994,9 @@
       "snd_music": "音楽",
       "snd_voice": "音声",
       "snd_about": "このセクションについて",
-      "snd_credits": "音声：SIWIS、エディンバラ大学、CC-BY 4.0 ライセンス"
+      "snd_credits": "音声：SIWIS、エディンバラ大学、CC-BY 4.0 ライセンス",
+      "wk_last_start": "開始重量を計算しました。重すぎる場合は「少なくなりました」をタップしてください。",
+      "wk_last_first_bw": "初回です。無理をせず、正しいフォームで行ってください。"
     }
   },
   "counts": {

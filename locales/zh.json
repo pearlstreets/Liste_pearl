@@ -2994,7 +2994,9 @@
       "snd_music": "音乐",
       "snd_voice": "语音",
       "snd_about": "关于",
-      "snd_credits": "语音：SIWIS，爱丁堡大学，CC-BY 4.0 许可"
+      "snd_credits": "语音：SIWIS，爱丁堡大学，CC-BY 4.0 许可",
+      "wk_last_start": "已为您计算起始重量。太重？请点按“我做得更少”。",
+      "wk_last_first_bw": "第一次，请以标准动作完成，不要勉强。"
     }
   },
   "counts": {

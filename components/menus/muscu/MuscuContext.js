@@ -176,10 +176,16 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     (day) => {
       const d = day === undefined ? nextDay(program, log) : day;
       const where = d ? whereOf(d) : profile.place === 'salle' ? 'salle' : 'maison';
-      const s = startSession(log, d ? { ...d, where } : { where }, Date.now(), snapFor(where));
+      const s = startSession(
+        log,
+        d ? { ...d, where } : { where },
+        Date.now(),
+        snapFor(where),
+        profile
+      );
       return setActive(d ? s : { ...s, dayId: null, split: null });
     },
-    [log, program, setActive, whereOf, snapFor, profile.place]
+    [log, program, setActive, whereOf, snapFor, profile]
   );
 
   /** Termine la séance en cours : séries faites gardées, records rendus. Séance vide = abandon. */

@@ -3054,7 +3054,9 @@
       "snd_music": "Muziek",
       "snd_voice": "Stem",
       "snd_about": "Over",
-      "snd_credits": "Stem: SIWIS, Universiteit van Edinburgh, licentie CC-BY 4.0"
+      "snd_credits": "Stem: SIWIS, Universiteit van Edinburgh, licentie CC-BY 4.0",
+      "wk_last_start": "Startgewicht voor u berekend. Te zwaar? Tik op \"Ik deed minder\".",
+      "wk_last_first_bw": "Eerste keer, doe de herhalingen netjes, zonder te forceren."
     }
   },
   "counts": {

@@ -3080,7 +3080,9 @@
       "snd_music": "Musica",
       "snd_voice": "Voce",
       "snd_about": "Informazioni",
-      "snd_credits": "Voce: SIWIS, Università di Edimburgo, licenza CC-BY 4.0"
+      "snd_credits": "Voce: SIWIS, Università di Edimburgo, licenza CC-BY 4.0",
+      "wk_last_start": "Carico iniziale calcolato per Lei. Troppo pesante? Tocchi «Ho fatto meno».",
+      "wk_last_first_bw": "Prima volta, esegua le ripetizioni con buona tecnica, senza forzare."
     }
   },
   "counts": {

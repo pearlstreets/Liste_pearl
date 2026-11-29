@@ -3052,7 +3052,9 @@
       "snd_music": "Musik",
       "snd_voice": "Röst",
       "snd_about": "Om",
-      "snd_credits": "Röst: SIWIS, Edinburghs universitet, licens CC-BY 4.0"
+      "snd_credits": "Röst: SIWIS, Edinburghs universitet, licens CC-BY 4.0",
+      "wk_last_start": "Startvikt beräknad åt dig. För tungt? Tryck på ”Jag gjorde mindre”.",
+      "wk_last_first_bw": "Första gången, gör repetitionerna rent, utan att forcera."
     }
   },
   "counts": {

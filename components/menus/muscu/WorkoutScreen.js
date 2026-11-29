@@ -45,6 +45,13 @@ import { lastPerformance, sessionExercise, sessionStats } from '../../../lib/men
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 
+// Exercices tenus avec UN seul haltère : la charge n'est pas « par haltère ».
+const ONE_DUMBBELL = [
+  'goblet-squat',
+  'extension-nuque-haltere',
+  'hip-thrust-haltere',
+  'pullover-haltere',
+];
 // Apps de musique : lien de l'app, sinon le site.
 const MUSIC = [
   {
@@ -466,7 +473,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       setRest(null);
       return;
     }
-    const needKg = !!cex && !cex.bw && cex.unit !== 'sec' && !(cst.kg > 0);
+    // Élastique : pas de charge en kg (comme au poids du corps).
+    const needKg =
+      !!cex && !cex.bw && cex.equip !== 'elastique' && cex.unit !== 'sec' && !(cst.kg > 0);
     if (needKg) {
       setLess({ i: cursor.i, j: cursor.j, reps: targetOf(cx, cst), kg: 0, needKg: true });
       return;
@@ -509,7 +518,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Remplacer : les séries déjà faites restent à l'ancien exercice (elles comptent dans le journal), le
   // nouvel exercice prend la suite avec les séries restantes.
   const replaceEx = (i, exId) => {
-    const nx = sessionExercise(log, exId, profile.goal, snap);
+    const nx = sessionExercise(log, exId, profile.goal, snap, profile);
     if (nx)
       update((cur) => {
         const old = cur.exercises[i];
@@ -526,7 +535,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setMenu(null);
   };
   const addEx = (exId) => {
-    const nx = sessionExercise(log, exId, profile.goal, snap);
+    const nx = sessionExercise(log, exId, profile.goal, snap, profile);
     if (nx)
       update((cur) => ({ ...cur, exercises: [...cur.exercises, nx].slice(0, MAX_EXERCISES) }));
   };
@@ -600,7 +609,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const lastTop = last
     ? last.sets.reduce((b, st) => (!b || (st.kg || 0) > (b.kg || 0) ? st : b), null)
     : null;
-  let lastTxt = t('muscu.wk_last_none');
+  // Première fois : la charge affichée est la charge de départ calculée par l'app.
+  const noLoad = !!cex && (cex.bw || cex.equip === 'elastique');
+  let lastTxt =
+    cst && cst.kg > 0
+      ? t('muscu.wk_last_start')
+      : noLoad
+        ? t('muscu.wk_last_first_bw')
+        : t('muscu.wk_last_none');
   if (lastTop && cst) {
     const line = setLine(t, fmt, lastTop, cex);
     const reps = targetOf(cx, cst);
@@ -613,7 +629,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     else lastTxt = t('muscu.av_wk_last_same', { last: line });
   }
   const hint = cst && cx ? plateHint(cx.exId, cst.kg) : null;
-  const needKg = !!cex && !cex.bw && !sec && !(cst && cst.kg > 0);
+  const needKg = !!cex && !cex.bw && cex.equip !== 'elastique' && !sec && !(cst && cst.kg > 0);
   // Suite après le repos : série suivante du même exercice, sinon l'exercice suivant.
   const restNext =
     rest && cursor
@@ -685,7 +701,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps')}
                     </Text>
                   </View>
-                  {cex && cex.bw && !sec && !(cst.kg > 0) ? null : (
+                  {cex && (cex.bw || cex.equip === 'elastique') && !sec && !(cst.kg > 0) ? null : (
                     <>
                       <View style={s.numSep} />
                       <TouchableOpacity
@@ -704,7 +720,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         )}
                         <Text style={TYPE.small}>
                           {t(
-                            cex && cex.equip === 'halteres'
+                            cex && cex.equip === 'halteres' && !ONE_DUMBBELL.includes(cex.id)
                               ? 'muscu.av_wk_per_dumbbell'
                               : 'muscu.av_wk_load'
                           )}

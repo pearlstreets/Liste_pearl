@@ -3052,7 +3052,9 @@
       "snd_music": "Musik",
       "snd_voice": "Stimme",
       "snd_about": "Über",
-      "snd_credits": "Stimme: SIWIS, Universität Edinburgh, Lizenz CC-BY 4.0"
+      "snd_credits": "Stimme: SIWIS, Universität Edinburgh, Lizenz CC-BY 4.0",
+      "wk_last_start": "Startgewicht für Sie berechnet. Zu schwer? Tippen Sie auf „Ich habe weniger geschafft“.",
+      "wk_last_first_bw": "Zum ersten Mal, führen Sie die Wiederholungen sauber aus, ohne zu forcieren."
     }
   },
   "counts": {
