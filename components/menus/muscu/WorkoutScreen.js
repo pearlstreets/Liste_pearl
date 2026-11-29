@@ -32,6 +32,7 @@ import {
   MARCHE,
   SERIF,
   ask,
+  keyboardDone,
 } from './kit';
 import { PrimaryButton, GhostButton } from '../ui';
 import { useMuscu } from './MuscuContext';
@@ -92,6 +93,7 @@ const SetInput = memo(function SetInput({ value, onCommit, decimal, sep, placeho
   }, [value]);
   return (
     <TextInput
+      {...keyboardDone}
       value={txt}
       placeholder={placeholder}
       placeholderTextColor={T.faint}

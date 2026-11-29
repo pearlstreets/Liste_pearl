@@ -12,6 +12,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  InputAccessoryView,
+  Keyboard,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -206,6 +208,35 @@ export function ask(title, text, buttons = []) {
   if (!yes && cancel && cancel.onPress) cancel.onPress();
 }
 
+/** Identifiant de la barre « OK » au-dessus du clavier (iOS : le pavé numérique n'a pas de touche pour fermer). */
+export const KEYBOARD_DONE_ID = 'muscu-clavier-ok';
+
+/** Barre « OK » au-dessus du clavier, iOS seulement (Android : touche de validation du clavier). */
+export function KeyboardDoneBar({ label = 'OK' }) {
+  if (Platform.OS !== 'ios') return null;
+  return (
+    <InputAccessoryView nativeID={KEYBOARD_DONE_ID}>
+      <View style={k.kbBar}>
+        <TouchableOpacity
+          onPress={() => Keyboard.dismiss()}
+          hitSlop={10}
+          accessibilityRole="button"
+          style={k.kbBtn}
+        >
+          <Text style={k.kbTxt}>{label}</Text>
+        </TouchableOpacity>
+      </View>
+    </InputAccessoryView>
+  );
+}
+
+/** Propriétés à donner à chaque champ de saisie : barre « OK » (iOS) et touche « OK » (Android). */
+export const keyboardDone = {
+  inputAccessoryViewID: KEYBOARD_DONE_ID,
+  returnKeyType: 'done',
+  blurOnSubmit: true,
+};
+
 export const H2 = ({ children, right, style }) => (
   <View style={[k.h2Row, style]}>
     <Text style={k.h2}>{children}</Text>
@@ -308,5 +339,22 @@ export const k = StyleSheet.create({
     marginTop: 26,
     marginBottom: 12,
   },
+  kbBar: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    height: 44,
+    paddingHorizontal: 12,
+    backgroundColor: '#F2F3F2',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: T.borderInput,
+  },
+  kbBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: MARCHE.noir,
+  },
+  kbTxt: { color: '#fff', fontSize: 15, fontWeight: '700' },
   h2: { fontFamily: SERIF, fontSize: 21, fontWeight: '700', color: T.ink },
 });
