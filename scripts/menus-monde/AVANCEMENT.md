@@ -23,7 +23,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | ci | Côte d'Ivoire | 28 | écrit, contrôle OK |
 
 | cm | cm | 29 | écrit, contrôle OK |
-| es | es | 35 | écrit, contrôle OK |
+| es | es | 40 | écrit, contrôle OK |
 | pt | pt | 30 | écrit, contrôle OK |
 | ma | ma | 34 | écrit, contrôle OK |
 | lb | lb | 38 | écrit, contrôle OK |
@@ -60,12 +60,12 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | il | il | 15 | écrit, contrôle OK |
 | sy | sy | 12 | écrit, contrôle OK |
 | am | am | 14 | écrit, contrôle OK |
-| se | se | 13 | écrit, contrôle OK |
+| se | se | 18 | écrit, contrôle OK |
 | no | no | 11 | écrit, contrôle OK |
 | dk | dk | 11 | écrit, contrôle OK |
 | fi | fi | 10 | écrit, contrôle OK |
 | pl | pl | 28 | écrit, contrôle OK |
-| hu | hu | 13 | écrit, contrôle OK |
+| hu | hu | 18 | écrit, contrôle OK |
 | cz | cz | 8 | écrit, contrôle OK |
 | ch | ch | 13 | écrit, contrôle OK |
 | be | be | 13 | écrit, contrôle OK |
