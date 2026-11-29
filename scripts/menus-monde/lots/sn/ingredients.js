@@ -40,4 +40,12 @@ module.exports = {
       ar: 'زيت النخيل الأحمر', th: 'น้ำมันปาล์มแดง',
     },
   },
+  'fleurs-hibiscus': {
+    fiche: { emoji: '🌺', aisle: 'epicerie', pricePerKgOrL: 25, pack: { qty: 100, unit: 'g', label: 'sachet' }, pantry: false },
+    noms: {
+      fr: "Fleurs d'hibiscus séchées (bissap)", en: 'Dried hibiscus flowers', de: 'Getrocknete Hibiskusblüten', es: 'Flor de jamaica seca',
+      it: 'Fiori di ibisco essiccati', pt: 'Flores de hibisco secas', nl: 'Gedroogde hibiscusbloemen', sv: 'Torkade hibiskusblommor',
+      ru: 'Сушёные цветки гибискуса (каркаде)', zh: '干洛神花', ja: '乾燥ハイビスカス', ar: 'كركديه مجفف', th: 'ดอกกระเจี๊ยบแดงแห้ง',
+    },
+  },
 };

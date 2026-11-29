@@ -25,4 +25,12 @@ module.exports = {
       zh: '摩洛哥油封牛肉干（Khlii）', ja: 'フリーイ（モロッコの干し牛肉の脂漬け）', ar: 'الخليع', th: 'คลีอี (เนื้อวัวตากแห้งดองไขมัน)',
     },
   },
+  'huile-argan': {
+    fiche: { emoji: '🫒', aisle: 'epicerie', pricePerKgOrL: 60, pack: { qty: 250, unit: 'ml', label: 'flacon' }, pantry: true },
+    noms: {
+      fr: "Huile d'argan alimentaire", en: 'Culinary argan oil', de: 'Speise-Arganöl', es: 'Aceite de argán alimentario',
+      it: "Olio di argan alimentare", pt: 'Óleo de argão alimentar', nl: 'Arganolie (voor consumptie)', sv: 'Arganolja (för matlagning)',
+      ru: 'Пищевое аргановое масло', zh: '食用摩洛哥坚果油（阿甘油）', ja: '食用アルガンオイル', ar: 'زيت الأركان الغذائي', th: 'น้ำมันอาร์แกนสำหรับปรุงอาหาร',
+    },
+  },
 };

@@ -36,4 +36,11 @@ module.exports = {
       nl: 'Pandanextract', sv: 'Pandanextrakt', ru: 'Экстракт пандана', zh: '香兰精', ja: 'パンダンエッセンス', ar: 'خلاصة الباندان', th: 'กลิ่นใบเตย',
     },
   },
+  'cafe-moulu': {
+    fiche: { emoji: '☕', aisle: 'boissons', pricePerKgOrL: 16, pack: { qty: 250, unit: 'g', label: 'paquet' }, pantry: true },
+    noms: {
+      fr: 'Café moulu', en: 'Ground coffee', de: 'Gemahlener Kaffee', es: 'Café molido', it: 'Caffè macinato', pt: 'Café moído',
+      nl: 'Gemalen koffie', sv: 'Malet kaffe', ru: 'Молотый кофе', zh: '咖啡粉', ja: 'コーヒー粉', ar: 'قهوة مطحونة', th: 'กาแฟบด',
+    },
+  },
 };
