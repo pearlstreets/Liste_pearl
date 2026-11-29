@@ -359,7 +359,7 @@ module.exports = [
       es: ['Bramboračka, sopa checa de patata con setas y orégano',
         'Pochar la cebolla picada en la mantequilla, espolvorear con la harina y cocinar 2 minutos removiendo para obtener un roux rubio.',
         'Verter 1,5 litros de agua con las pastillas de caldo, añadir las patatas, la zanahoria y el apionabo en dados, las setas laminadas y la alcaravea, y cocer 25 minutos.',
-        'Añadir el ajo machacado y el orégano, salpimentar con pimienta y dejar reposar 5 minutos fuera del fuego antes de servir.'],
+        'Añadir el ajo machacado y el orégano, sazonar con pimienta y dejar reposar 5 minutos fuera del fuego antes de servir.'],
       it: ['Bramboračka, zuppa ceca di patate con funghi e origano',
         'Appassire la cipolla tritata nel burro, spolverizzare con la farina e cuocere 2 minuti mescolando per ottenere un roux biondo.',
         "Versare 1,5 litri d'acqua con i dadi da brodo, aggiungere le patate, la carota e il sedano rapa a dadini, i funghi affettati e il cumino dei prati e cuocere 25 minuti.",
