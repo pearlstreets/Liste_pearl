@@ -51,14 +51,6 @@ module.exports = {
       zh: '韩式红薯粉条', ja: 'タンミョン（さつまいも春雨）', ar: 'نودلز البطاطا الحلوة (دانغميون)', th: 'วุ้นเส้นมันเทศเกาหลี (ดังมยอน)',
     },
   },
-  'poitrine-porc': {
-    fiche: { emoji: '🥓', aisle: 'viandes-poissons', pricePerKgOrL: 11, pack: { qty: 500, unit: 'g', label: 'barquette' }, pantry: false, allergens: ['porc'] },
-    noms: {
-      fr: 'Poitrine de porc fraîche', en: 'Fresh pork belly', de: 'Frischer Schweinebauch', es: 'Panceta fresca de cerdo', it: 'Pancetta fresca di maiale',
-      pt: 'Entremeada de porco fresca', nl: 'Verse buikspek', sv: 'Färskt sidfläsk', ru: 'Свиная грудинка (свежая)', zh: '鲜五花肉', ja: '豚バラ肉',
-      ar: 'لحم بطن الخنزير الطازج', th: 'หมูสามชั้น',
-    },
-  },
   'plat-cotes-boeuf': {
     fiche: { emoji: '🥩', aisle: 'viandes-poissons', pricePerKgOrL: 16, pack: { qty: 1000, unit: 'g', label: 'barquette' }, pantry: false },
     noms: {
