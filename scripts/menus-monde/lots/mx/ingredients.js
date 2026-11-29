@@ -1,7 +1,7 @@
 // Lot Mexique : nouveaux ingredients (fiche ingredients.json + nom dans les 13 langues).
 module.exports = {
   'tortilla-mais': {
-    fiche: { emoji: '🫓', aisle: 'epicerie', pricePerUnit: 0.3, pack: { qty: 10, unit: 'u', label: 'paquet de 10' }, pantry: false },
+    fiche: { emoji: '🫓', aisle: 'epicerie', pricePerUnit: 0.3, pack: { qty: 10, unit: 'u', label: 'lot de 10' }, pantry: false },
     noms: {
       fr: 'Tortillas de maïs', en: 'Corn tortillas', de: 'Maistortillas', es: 'Tortillas de maíz', it: 'Tortillas di mais',
       pt: 'Tortilhas de milho', nl: 'Maistortilla\'s', sv: 'Majstortillas', ru: 'Кукурузные тортильи', zh: '玉米薄饼',
@@ -27,7 +27,7 @@ module.exports = {
     },
   },
   'epi-mais': {
-    fiche: { emoji: '🌽', aisle: 'fruits-legumes', pricePerUnit: 1.2, pack: { qty: 2, unit: 'u', label: 'lot de 2 (sous vide)' }, pantry: false },
+    fiche: { emoji: '🌽', aisle: 'fruits-legumes', pricePerUnit: 1.2, pack: { qty: 2, unit: 'u', label: 'lot de 2' }, pantry: false },
     noms: {
       fr: 'Épis de maïs', en: 'Corn on the cob', de: 'Maiskolben', es: 'Mazorcas de maíz', it: 'Pannocchie di mais', pt: 'Maçarocas de milho',
       nl: 'Maiskolven', sv: 'Majskolvar', ru: 'Початки кукурузы', zh: '玉米棒', ja: 'トウモロコシ（穂付き）', ar: 'كيزان الذرة', th: 'ฝักข้าวโพด',

@@ -8,7 +8,7 @@ module.exports = {
     },
   },
   huitre: {
-    fiche: { emoji: '🦪', aisle: 'viandes-poissons', pricePerUnit: 0.9, pack: { qty: 12, unit: 'u', label: 'bourriche de 12' }, pantry: false, allergens: ['crustaces'] },
+    fiche: { emoji: '🦪', aisle: 'viandes-poissons', pricePerUnit: 0.9, pack: { qty: 12, unit: 'u', label: 'lot de 12' }, pantry: false, allergens: ['crustaces'] },
     noms: {
       fr: 'Huîtres', en: 'Oysters', de: 'Austern', es: 'Ostras', it: 'Ostriche', pt: 'Ostras', nl: 'Oesters',
       sv: 'Ostron', ru: 'Устрицы', zh: '生蚝', ja: '牡蠣', ar: 'محار', th: 'หอยนางรม',
