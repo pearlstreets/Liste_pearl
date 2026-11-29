@@ -374,7 +374,7 @@ module.exports = [
       sv: ['Asam pedas ikan, makrill i tamarind med okra och aubergine',
         'Mixa chili, schalottenlök, vitlök, ingefära och gurkmeja till en fin pasta.',
         'Fräs pastan i oljan med det krossade citrongräset i 8 minuter på medelvärme tills oljan separerar.',
-        'Lös upp tamarinden i 700 ml vatten, häll i grytan med de klyftade tomaterna och aubergineбitarna och koka i 10 minuter.',
+        'Lös upp tamarinden i 700 ml vatten, häll i grytan med de klyftade tomaterna och auberginebitarna och koka i 10 minuter.',
         'Tillsätt okran, makrillen i bitar, farinsocker och salt och låt sjuda i 10 minuter på låg värme utan att röra för mycket, tills fisken är klar.',
         'Servera genast med det kokta riset.'],
       ru: ['Асам педас икан, скумбрия в тамаринде с бамией и баклажаном',

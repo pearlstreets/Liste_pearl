@@ -25,8 +25,8 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | cm | cm | 20 | écrit, contrôle OK |
 | es | es | 35 | écrit, contrôle OK |
 | pt | pt | 20 | écrit, contrôle OK |
-| ma | ma | 20 | écrit, contrôle OK |
-| lb | lb | 20 | écrit, contrôle OK |
+| ma | ma | 35 | écrit, contrôle OK |
+| lb | lb | 35 | écrit, contrôle OK |
 | tr | tr | 35 | écrit, contrôle OK |
 | gr | gr | 32 | écrit, contrôle OK |
 | br | br | 35 | écrit, contrôle OK |
