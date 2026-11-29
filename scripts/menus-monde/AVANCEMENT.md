@@ -3,7 +3,7 @@
 Objectif du user (29/11/2026) : plus de 2 000 recettes, plus de 100 pays, « plus c'est mieux », sans alourdir ni faire planter l'app.
 Enchaînement : lots par pays → fusion → validateur + tests → commit, PR, merge → OTA Pearl List (par tag, jamais depuis main, sonder la base servie) → photos 768 en 1 étape sur le PC (`C:\dev\pearl-list-photos`) → envoi.
 Ingrédients nouveaux autorisés par le user (reconstruction gen : ids g- et registry.json doivent rester identiques).
-Format léger pour des milliers de recettes : à décider (étude en cours, index compact + textes par langue chargés à la demande).
+Format léger : « segment monde » (index + titres fr/en embarqués, autres textes sur le CDN), construit par un agent dans `C:\dev\wt-pl-moteur` (branche `claude/recettes-monde-moteur`), build `scripts/menus-gen/build-monde.js` qui lit directement les lots. Le Sénégal reste dans recipes.json.
 
 Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fusionner-lot.js . scripts/menus-monde/lots/<code>` (sans `--ecrire`).
 
@@ -12,7 +12,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | Code | Pays | Recettes visées | État |
 |---|---|---|---|
 | sn | Sénégal | 20 | fusionné (commit face205) |
-| jp | Japon | 30 | en cours (vague 1) |
+| jp | Japon | 30 | écrit, contrôle OK |
 | cn | Chine | 30 | en cours (vague 1) |
 | it | Italie | 30 | en cours (vague 1) |
 | mx | Mexique | 25 | en cours (vague 1) |
