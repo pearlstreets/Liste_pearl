@@ -1,7 +1,25 @@
 import {
-  buildProgram, cleanProgram, swapInProgram, addToProgram, editInProgram, moveInProgram, estimateMinutes,
-  startSession, suggestSets, cleanLog, nextDay, oneRm, sessionStats, records, newRecords, exerciseHistory,
-  trainingStats, sessionExercise, alternativesOf, EXERCISES, exerciseById,
+  buildProgram,
+  cleanProgram,
+  swapInProgram,
+  addToProgram,
+  editInProgram,
+  moveInProgram,
+  estimateMinutes,
+  startSession,
+  suggestSets,
+  cleanLog,
+  nextDay,
+  oneRm,
+  sessionStats,
+  records,
+  newRecords,
+  exerciseHistory,
+  trainingStats,
+  sessionExercise,
+  alternativesOf,
+  EXERCISES,
+  exerciseById,
 } from '../lib/menus/muscuTraining';
 import { exercisesFor } from '../lib/menus/muscuExercises';
 
@@ -9,7 +27,10 @@ const T0 = Date.parse('2026-11-02T18:00:00');
 const fin = (s, sets, minutes = 60) => ({
   ...s,
   endedAt: s.startedAt + minutes * 60000,
-  exercises: s.exercises.map((x) => ({ ...x, sets: x.sets.map((st) => ({ ...st, ...sets(x, st), done: true })) })),
+  exercises: s.exercises.map((x) => ({
+    ...x,
+    sets: x.sets.map((st) => ({ ...st, ...sets(x, st), done: true })),
+  })),
 });
 
 describe('muscu entraînement', () => {
@@ -17,7 +38,11 @@ describe('muscu entraînement', () => {
     const ids = new Set(EXERCISES.map((x) => x.id));
     expect(ids.size).toBe(EXERCISES.length);
     expect(exercisesFor('poids-corps').every((x) => x.equip === 'poids-corps')).toBe(true);
-    expect(alternativesOf('developpe-couche', 'maison').every((x) => x.muscle === 'pectoraux' && x.equip !== 'barre')).toBe(true);
+    expect(
+      alternativesOf('developpe-couche', 'maison').every(
+        (x) => x.muscle === 'pectoraux' && x.equip !== 'barre'
+      )
+    ).toBe(true);
   });
   test('programme par nombre de séances et lieu', () => {
     for (const days of [1, 2, 3, 4, 5, 6])
@@ -28,13 +53,17 @@ describe('muscu entraînement', () => {
           p.days.forEach((d) => {
             expect(d.exercises.length).toBeGreaterThanOrEqual(4);
             expect(new Set(d.exercises.map((x) => x.exId)).size).toBe(d.exercises.length);
-            d.exercises.forEach((x) => expect(exercisesFor(place).map((e) => e.id)).toContain(x.exId));
+            d.exercises.forEach((x) =>
+              expect(exercisesFor(place).map((e) => e.id)).toContain(x.exId)
+            );
           });
           expect(cleanProgram(p)).toEqual(p);
         }
     // A et B diffèrent
     const p = buildProgram({ days: 2 });
-    expect(p.days[0].exercises.map((x) => x.exId)).not.toEqual(p.days[1].exercises.map((x) => x.exId));
+    expect(p.days[0].exercises.map((x) => x.exId)).not.toEqual(
+      p.days[1].exercises.map((x) => x.exId)
+    );
     expect(estimateMinutes(p.days[0])).toBeGreaterThan(30);
   });
   test('édition du programme', () => {
@@ -56,14 +85,26 @@ describe('muscu entraînement', () => {
   });
   test('surcharge progressive', () => {
     const planned = { exId: 'developpe-couche', sets: 3, repsMin: 6, repsMax: 10, rest: 120 };
-    expect(suggestSets([], planned)).toEqual([{ kg: null, reps: 6 }, { kg: null, reps: 6 }, { kg: null, reps: 6 }]);
+    expect(suggestSets([], planned)).toEqual([
+      { kg: null, reps: 6 },
+      { kg: null, reps: 6 },
+      { kg: null, reps: 6 },
+    ]);
     const day = { id: 'j1', split: 'push', exercises: [planned] };
     let s1 = fin(startSession([], day, T0), () => ({ kg: 60, reps: 8 }));
     let log = cleanLog([s1]);
-    expect(suggestSets(log, planned).map((x) => [x.kg, x.reps])).toEqual([[60, 9], [60, 9], [60, 9]]);
+    expect(suggestSets(log, planned).map((x) => [x.kg, x.reps])).toEqual([
+      [60, 9],
+      [60, 9],
+      [60, 9],
+    ]);
     const s2 = fin(startSession(log, day, T0 + 3 * 864e5), () => ({ kg: 60, reps: 10 }));
     log = cleanLog([s1, s2]);
-    expect(suggestSets(log, planned).map((x) => [x.kg, x.reps])).toEqual([[62.5, 6], [62.5, 6], [62.5, 6]]);
+    expect(suggestSets(log, planned).map((x) => [x.kg, x.reps])).toEqual([
+      [62.5, 6],
+      [62.5, 6],
+      [62.5, 6],
+    ]);
     // poids du corps
     const bw = { exId: 'pompes', sets: 2, repsMin: 8, repsMax: 12, rest: 60 };
     expect(suggestSets([], bw)[0].kg).toBe(0);
@@ -81,7 +122,10 @@ describe('muscu entraînement', () => {
     expect(st.minutes).toBe(60);
     expect(st.sets).toBeGreaterThan(5);
     const first = p.days[0].exercises[0].exId;
-    const s4 = fin(startSession([], p.days[0], T0 + 7 * 864e5), (x) => ({ kg: x.exId === first ? 55 : 50, reps: 8 }));
+    const s4 = fin(startSession([], p.days[0], T0 + 7 * 864e5), (x) => ({
+      kg: x.exId === first ? 55 : 50,
+      reps: 8,
+    }));
     const log = cleanLog([s1, s3]);
     const pr = newRecords(log, s4);
     expect(pr.map((x) => x.exId)).toContain(first);

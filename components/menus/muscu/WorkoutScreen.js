@@ -13,6 +13,7 @@ import {
   Platform,
   Keyboard,
   Vibration,
+  Linking,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -39,6 +40,32 @@ import { lastPerformance, sessionExercise, sessionStats } from '../../../lib/men
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 
 const MAX_SETS = 15;
+// Apps de musique : lien de l'app, sinon le site.
+const MUSIC = [
+  {
+    key: 'spotify',
+    name: 'Spotify',
+    icon: 'musical-notes',
+    app: 'spotify:',
+    web: 'https://open.spotify.com',
+  },
+  {
+    key: 'apple',
+    name: 'Apple Music',
+    icon: 'logo-apple',
+    ios: true,
+    app: 'music://',
+    web: 'https://music.apple.com',
+  },
+  { key: 'deezer', name: 'Deezer', icon: 'pulse', app: 'deezer://', web: 'https://www.deezer.com' },
+  {
+    key: 'youtube',
+    name: 'YouTube Music',
+    icon: 'logo-youtube',
+    app: 'youtubemusic://',
+    web: 'https://music.youtube.com',
+  },
+];
 const MAX_EXERCISES = 20;
 
 const parseKg = (txt) => {
@@ -158,46 +185,85 @@ const RestBar = memo(function RestBar({ rest, bottom, label, onAdd, onSkip, onDo
 });
 
 /** Une ligne de série : numéro, précédent, charge, répétitions, validation. */
-const SetRow = memo(function SetRow({ i, j, set, prev, ex, sep, onSet, onToggle, t }) {
+const SetRow = memo(function SetRow({
+  i,
+  j,
+  set,
+  prev,
+  ex,
+  sep,
+  onSet,
+  onToggle,
+  t,
+  possible,
+  possibleTxt,
+  sideTxt,
+}) {
   const done = set.done;
   return (
-    <View style={[s.setRow, done && s.setRowDone]}>
-      <View style={[s.setNum, done && s.setNumDone]}>
-        <Text style={[s.setNumTxt, done && { color: '#fff' }]}>{j + 1}</Text>
+    <>
+      <View style={[s.setRow, done && s.setRowDone]}>
+        <View style={[s.setNum, done && s.setNumDone]}>
+          <Text style={[s.setNumTxt, done && { color: '#fff' }]}>{j + 1}</Text>
+        </View>
+        <Text style={s.prev} numberOfLines={1}>
+          {prev}
+        </Text>
+        <View style={s.cell}>
+          <SetInput
+            value={set.kg}
+            decimal
+            sep={sep}
+            done={done}
+            placeholder={ex.bw ? t('muscu.wk_bw') : '0'}
+            onCommit={(kg) => onSet(i, j, { kg })}
+          />
+        </View>
+        <View style={s.cell}>
+          <SetInput
+            value={set.reps}
+            done={done}
+            placeholder="0"
+            onCommit={(reps) => onSet(i, j, { reps })}
+          />
+        </View>
+        <TouchableOpacity
+          onPress={() => onToggle(i, j)}
+          activeOpacity={0.8}
+          hitSlop={6}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: done }}
+          accessibilityLabel={t('muscu.wk_set_check', { n: j + 1 })}
+          style={[s.check, done && s.checkDone]}
+        >
+          <Ionicons name="checkmark" size={24} color={done ? '#fff' : T.faint} />
+        </TouchableOpacity>
       </View>
-      <Text style={s.prev} numberOfLines={1}>
-        {prev}
-      </Text>
-      <View style={s.cell}>
-        <SetInput
-          value={set.kg}
-          decimal
-          sep={sep}
-          done={done}
-          placeholder={ex.bw ? t('muscu.wk_bw') : '0'}
-          onCommit={(kg) => onSet(i, j, { kg })}
-        />
-      </View>
-      <View style={s.cell}>
-        <SetInput
-          value={set.reps}
-          done={done}
-          placeholder="0"
-          onCommit={(reps) => onSet(i, j, { reps })}
-        />
-      </View>
-      <TouchableOpacity
-        onPress={() => onToggle(i, j)}
-        activeOpacity={0.8}
-        hitSlop={6}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: done }}
-        accessibilityLabel={t('muscu.wk_set_check', { n: j + 1 })}
-        style={[s.check, done && s.checkDone]}
-      >
-        <Ionicons name="checkmark" size={24} color={done ? '#fff' : T.faint} />
-      </TouchableOpacity>
-    </View>
+      {possibleTxt || sideTxt ? (
+        <View style={s.plates}>
+          {possibleTxt ? (
+            <TouchableOpacity
+              onPress={() => onSet(i, j, { kg: possible })}
+              activeOpacity={0.75}
+              hitSlop={6}
+              accessibilityRole="button"
+              style={[s.plateChip, s.plateChipTap]}
+            >
+              <Ionicons name="sparkles-outline" size={12} color={T.brandDark} />
+              <Text style={[s.plateTxt, s.plateTap]}>{possibleTxt}</Text>
+            </TouchableOpacity>
+          ) : null}
+          {sideTxt ? (
+            <View style={s.plateChip}>
+              <Ionicons name="disc-outline" size={12} color={T.muted} />
+              <Text style={s.plateTxt} numberOfLines={2}>
+                {sideTxt}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+    </>
   );
 });
 
@@ -216,6 +282,7 @@ const ExerciseCard = memo(function ExerciseCard({
   exName,
   muscleName,
   t,
+  plateHint,
 }) {
   const ex = exerciseById(x.exId);
   if (!ex) return null;
@@ -282,8 +349,12 @@ const ExerciseCard = memo(function ExerciseCard({
       </View>
       {x.sets.map((st, j) => {
         const p = last && last.sets[j];
+        const h = plateHint(x.exId, st.kg);
         return (
           <SetRow
+            possible={h.possible}
+            possibleTxt={h.possibleTxt}
+            sideTxt={h.sideTxt}
             key={j}
             i={i}
             j={j}
@@ -429,12 +500,17 @@ export default function WorkoutScreen({ onClose }) {
     dayName,
     fmt,
     t,
+    ownedFor,
+    whereOf,
+    loadFor,
+    snapFor,
   } = useMuscu();
   const [rest, setRest] = useState(null); // { end, total, exId }
   const [menu, setMenu] = useState(null); // { i, mode: 'main' | 'tip' | 'swap' }
   const [picker, setPicker] = useState(false);
   const [summary, setSummary] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [music, setMusic] = useState(false);
 
   // Dernière version de la séance, pour des rappels stables (les cartes ne se redessinent pas pour rien).
   const ref = useRef(active);
@@ -496,6 +572,37 @@ export default function WorkoutScreen({ onClose }) {
         .join(' · ');
     },
     [fmt, t]
+  );
+
+  /* ----------------------------------------- disques ----------------------------------------- */
+
+  // Lieu de la séance : charges réalisables (haltères, barre, disques) d'après le matériel.
+  const where = whereOf(active);
+  const owned = ownedFor(active);
+  const snap = useMemo(() => snapFor(where), [snapFor, where]);
+  /** Aide d'une série : charge réalisable si elle diffère, et disques d'un côté. */
+  const plateHint = useCallback(
+    (exId, kg) => {
+      const none = { possible: null, possibleTxt: '', sideTxt: '' };
+      if (!(kg > 0)) return none;
+      const l = loadFor(exId, kg, where);
+      if (!l) return none;
+      const ex = exerciseById(exId);
+      const out = { ...none };
+      if (Math.abs(l.kg - kg) > 1e-6) {
+        out.possible = l.kg;
+        out.possibleTxt = t('muscu.v2_possible', { kg: fmt(l.kg, 2) });
+      }
+      if (l.perSide && l.perSide.length) {
+        const list = l.perSide.map((p) => fmt(p, 2)).join(' + ');
+        out.sideTxt = t(
+          ex && ex.equip === 'halteres' ? 'muscu.v2_sideDumbbell' : 'muscu.v2_sideBar',
+          { list }
+        );
+      }
+      return out;
+    },
+    [loadFor, where, fmt, t]
   );
 
   /* ----------------------------------------- séries ----------------------------------------- */
@@ -585,7 +692,7 @@ export default function WorkoutScreen({ onClose }) {
   // Remplacer : les séries déjà faites restent à l'ancien exercice (elles comptent dans le journal), le
   // nouvel exercice prend la suite avec les séries restantes.
   const replaceEx = (i, exId) => {
-    const nx = sessionExercise(log, exId, profile.goal);
+    const nx = sessionExercise(log, exId, profile.goal, snap);
     if (nx)
       update((cur) => {
         const old = cur.exercises[i];
@@ -602,7 +709,7 @@ export default function WorkoutScreen({ onClose }) {
     setMenu(null);
   };
   const addEx = (exId) => {
-    const nx = sessionExercise(log, exId, profile.goal);
+    const nx = sessionExercise(log, exId, profile.goal, snap);
     if (nx)
       update((cur) => ({ ...cur, exercises: [...cur.exercises, nx].slice(0, MAX_EXERCISES) }));
   };
@@ -681,6 +788,11 @@ export default function WorkoutScreen({ onClose }) {
     );
   if (!active) return null;
 
+  const openMusic = (m) => {
+    setMusic(false);
+    Linking.openURL(m.app).catch(() => Linking.openURL(m.web).catch(() => {}));
+  };
+
   const menuX = menu && active.exercises[menu.i];
   const menuEx = menuX && exerciseById(menuX.exId);
   const restEx = rest && exerciseById(rest.exId);
@@ -706,6 +818,14 @@ export default function WorkoutScreen({ onClose }) {
                 {dayName(active)}
               </Text>
               <Elapsed startedAt={active.startedAt} />
+            </View>
+            <View style={{ marginRight: 8 }}>
+              <IconBtn
+                name="musical-notes-outline"
+                onPress={() => setMusic(true)}
+                label={t('muscu.v2_music')}
+                size={44}
+              />
             </View>
             <TouchableOpacity
               onPress={onFinish}
@@ -758,6 +878,7 @@ export default function WorkoutScreen({ onClose }) {
               exName={exName}
               muscleName={muscleName}
               t={t}
+              plateHint={plateHint}
             />
           ))}
 
@@ -850,7 +971,7 @@ export default function WorkoutScreen({ onClose }) {
         ) : null}
         {menuX && menu.mode === 'swap' ? (
           <View>
-            {alternativesOf(menuX.exId, profile.place)
+            {alternativesOf(menuX.exId, owned)
               .filter((alt) => !active.exercises.some((e) => e.exId === alt.id))
               .map((alt) => (
                 <Row
@@ -861,7 +982,7 @@ export default function WorkoutScreen({ onClose }) {
                   onPress={() => replaceEx(menu.i, alt.id)}
                 />
               ))}
-            {alternativesOf(menuX.exId, profile.place).length === 0 ? (
+            {alternativesOf(menuX.exId, owned).length === 0 ? (
               <Text style={s.tipTxt}>{t('muscu.wk_swap_none')}</Text>
             ) : null}
             <GhostButton
@@ -873,11 +994,24 @@ export default function WorkoutScreen({ onClose }) {
         ) : null}
       </Sheet>
 
+      {/* Musique : ouvre l'app choisie, la séance reste ouverte */}
+      <Sheet visible={music} onClose={() => setMusic(false)} title={t('muscu.v2_music')}>
+        <View>
+          {MUSIC.filter((m) => !m.ios || Platform.OS === 'ios').map((m) => (
+            <Row key={m.key} icon={m.icon} title={m.name} onPress={() => openMusic(m)} />
+          ))}
+          <View style={s.musicHint}>
+            <Ionicons name="information-circle-outline" size={15} color={T.muted} />
+            <Text style={s.musicHintTxt}>{t('muscu.v2_musicHint')}</Text>
+          </View>
+        </View>
+      </Sheet>
+
       <ExercisePicker
         visible={picker}
         onClose={() => setPicker(false)}
         onPick={addEx}
-        place={profile.place}
+        place={owned}
         title={t('muscu.wk_add_exercise')}
       />
     </View>
@@ -885,6 +1019,29 @@ export default function WorkoutScreen({ onClose }) {
 }
 
 const s = StyleSheet.create({
+  plates: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingLeft: 34,
+    marginTop: -2,
+    marginBottom: 6,
+  },
+  plateChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: T.subtle,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginRight: 6,
+    marginTop: 4,
+    maxWidth: '100%',
+  },
+  plateChipTap: { backgroundColor: T.brandSoft },
+  plateTxt: { fontSize: 12, color: T.muted, fontWeight: '600', marginLeft: 4, flexShrink: 1 },
+  plateTap: { color: T.brandDark, fontWeight: '700' },
+  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingHorizontal: 4 },
+  musicHintTxt: { flex: 1, fontSize: 13, color: T.muted, marginLeft: 6, lineHeight: 18 },
   screen: { backgroundColor: T.bg, zIndex: 50, elevation: 50 },
   header: {
     backgroundColor: '#fff',

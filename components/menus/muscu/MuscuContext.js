@@ -15,7 +15,14 @@ import {
   saveMuscuActive,
 } from '../../../lib/menus/storage';
 import { activeMembers } from '../../../lib/menus/needs';
-import { cleanMuscu, muscuComplete } from '../../../lib/menus/muscu';
+import { cleanMuscu, muscuComplete, trainingWeekdays } from '../../../lib/menus/muscu';
+import {
+  ownedAt,
+  nearestLoad,
+  recoveryStatus,
+  bestTrainingHours,
+  weekdayOf,
+} from '../../../lib/menus/muscuSetup';
 import {
   buildProgram,
   cleanProgram,
@@ -83,16 +90,79 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     return next;
   }, []);
 
-  /** Nouveau programme d'après la fiche (séances, lieu, niveau, objectif). */
+  // Matériel de chaque lieu : la salle a tout, la maison son inventaire.
+  const owned = useMemo(
+    () => ({ salle: ownedAt('salle'), maison: ownedAt('maison', profile.home) }),
+    [profile.home]
+  );
+  /** Lieu d'une séance ou d'une journée : le sien, sinon d'après la fiche (« mixte » sans précision = maison). */
+  const whereOf = useCallback(
+    (x) => (x && x.where) || (profile.place === 'salle' ? 'salle' : 'maison'),
+    [profile.place]
+  );
+  /** Matériel (Set) pour une séance, une journée ou un lieu. */
+  const ownedFor = useCallback(
+    (x) => owned[typeof x === 'string' ? x : whereOf(x)] || owned.salle,
+    [owned, whereOf]
+  );
+  /**
+   * Charge réalisable pour un exercice : { kg, perSide, base } ou null (pas de réglage : poids du corps,
+   * machine, élastique). À la maison, d'après les haltères, la barre, les disques et les kettlebells.
+   */
+  const loadFor = useCallback(
+    (exId, kg, where, dir) => {
+      const ex = exerciseById(exId);
+      if (!ex || !['halteres', 'barre', 'kettlebell'].includes(ex.equip)) return null;
+      return nearestLoad(ex.equip, kg, where === 'salle' ? null : profile.home, dir);
+    },
+    [profile.home]
+  );
+  const snapFor = useCallback(
+    (where) => (exId, kg, dir) => {
+      if (where === 'salle') return kg;
+      const l = loadFor(exId, kg, where, dir);
+      return l ? l.kg : kg;
+    },
+    [loadFor]
+  );
+
+  /** Nouveau programme d'après la fiche (séances, lieu, matériel, niveau, objectif, muscles prioritaires). */
   const regenerate = useCallback(
     (over = {}) => {
       const p = { ...profile, ...over };
       return setProgram(
-        buildProgram({ days: p.trainDays || 3, place: p.place, level: p.level, goal: p.goal })
+        buildProgram({
+          days: p.trainDays || 3,
+          place: p.place,
+          level: p.level,
+          goal: p.goal,
+          focus: p.focus,
+          gymDays: p.gymDays,
+          trainMin: p.trainMin,
+          owned,
+        })
       );
     },
-    [profile, setProgram]
+    [profile, setProgram, owned]
   );
+
+  // Récupération des muscles (recalculée à chaque séance terminée et toutes les 10 minutes).
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 600000);
+    return () => clearInterval(id);
+  }, []);
+  const recovery = useMemo(
+    () => recoveryStatus(log, exerciseById, Date.now()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [log, tick]
+  );
+  const weekdays = useMemo(() => trainingWeekdays(profile), [profile]);
+  const isTrainingDay = useCallback(
+    (d = new Date()) => weekdays.includes(weekdayOf(d)),
+    [weekdays]
+  );
+  const bestHours = useMemo(() => bestTrainingHours(profile), [profile]);
 
   const setActive = useCallback((s) => {
     const next = s ? cleanSession(s) : null;
@@ -103,8 +173,13 @@ export function MuscuProvider({ children, onOpenRecipe }) {
 
   /** Démarre une séance (journée du programme, ou null pour une séance libre). */
   const start = useCallback(
-    (day) => setActive(startSession(log, day === undefined ? nextDay(program, log) : day)),
-    [log, program, setActive]
+    (day) => {
+      const d = day === undefined ? nextDay(program, log) : day;
+      const where = d ? whereOf(d) : profile.place === 'salle' ? 'salle' : 'maison';
+      const s = startSession(log, d ? { ...d, where } : { where }, Date.now(), snapFor(where));
+      return setActive(d ? s : { ...s, dayId: null, split: null });
+    },
+    [log, program, setActive, whereOf, snapFor, profile.place]
   );
 
   /** Termine la séance en cours : séries faites gardées, records rendus. Séance vide = abandon. */
@@ -175,6 +250,15 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       lang,
       t,
       onOpenRecipe,
+      owned,
+      ownedFor,
+      whereOf,
+      loadFor,
+      snapFor,
+      recovery,
+      weekdays,
+      isTrainingDay,
+      bestHours,
     }),
     [
       ready,
@@ -198,6 +282,15 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       lang,
       t,
       onOpenRecipe,
+      owned,
+      ownedFor,
+      whereOf,
+      loadFor,
+      snapFor,
+      recovery,
+      weekdays,
+      isTrainingDay,
+      bestHours,
     ]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

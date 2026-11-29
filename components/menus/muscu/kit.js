@@ -32,6 +32,7 @@ export const MUSCLE_TINT = {
   fessiers: ['#FCEBF3', '#C2477F'],
   mollets: ['#EEF2F5', '#55697A'],
   abdos: ['#FFF8D6', '#A88400'],
+  cardio: ['#FFEDE5', '#E0592A'],
 };
 export const muscleColor = (m) => (MUSCLE_TINT[m] || ['#F1F4F0', T.muted])[1];
 

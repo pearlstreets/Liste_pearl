@@ -65,7 +65,13 @@ describe('muscu', () => {
   });
   test('grammes : le total de la journée tombe près de la cible', () => {
     const n = muscuNeeds(homme);
-    for (const [training, meals] of [[true, 4], [false, 4], [true, 5], [false, 6], [true, 3]]) {
+    for (const [training, meals] of [
+      [true, 4],
+      [false, 4],
+      [true, 5],
+      [false, 6],
+      [true, 3],
+    ]) {
       const day = dayPlan({ ...homme, meals }, { training });
       const tot = day.reduce(
         (t, x) => ({ kcal: t.kcal + x.total.kcal, p: t.p + x.total.protein }),

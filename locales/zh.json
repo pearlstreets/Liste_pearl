@@ -2385,6 +2385,62 @@
         "crunch-poulie": {
           "name": "绳索卷腹",
           "tip": "跪姿，收缩腹肌向下卷起上身。不要用手臂拉。"
+        },
+        "developpe-elastique": {
+          "name": "弹力带推胸",
+          "tip": "将弹力带固定在背后，肘部约45度向前推。不要耸肩，保持躯干稳定。"
+        },
+        "tirage-elastique": {
+          "name": "弹力带划船",
+          "tip": "坐姿双腿伸直，夹紧肩胛骨，将弹力带拉向下腹部。拉的时候不要后仰。"
+        },
+        "elevations-elastique": {
+          "name": "弹力带侧平举",
+          "tip": "手肘微屈，将双臂向两侧抬至肩高。不要借助背部摆动发力。"
+        },
+        "curl-elastique": {
+          "name": "弹力带弯举",
+          "tip": "肘部贴紧身体，将弹力带向肩部卷起。不要摆动上身，并控制回放速度。"
+        },
+        "extension-elastique": {
+          "name": "弹力带三头肌伸展",
+          "tip": "肘部固定在头侧或身体两侧，手臂完全伸直。不要让肘部向外打开。"
+        },
+        "squat-elastique": {
+          "name": "弹力带深蹲",
+          "tip": "踩住弹力带，臀部向后坐下，膝盖与脚尖方向一致。保持背部挺直。"
+        },
+        "swing-kettlebell": {
+          "name": "壶铃摆动",
+          "tip": "用髋部发力将壶铃摆至肩高，手臂放松。这不是深蹲，手臂不要主动拉起。"
+        },
+        "goblet-kettlebell": {
+          "name": "壶铃高脚杯深蹲",
+          "tip": "双手将壶铃抱在胸前，深蹲时肘部落在两膝之间。保持胸部挺起，脚跟不离地。"
+        },
+        "rowing-kettlebell": {
+          "name": "单臂壶铃划船",
+          "tip": "一手扶住长凳，背部保持平直，将壶铃拉向髋部。不要扭转躯干，也不要耸肩。"
+        },
+        "developpe-kettlebell": {
+          "name": "壶铃过头推举",
+          "tip": "手腕保持中立，收紧腹部，将壶铃垂直向上推起。不要为了推起重量而塌腰。"
+        },
+        "releve-jambes-suspendu": {
+          "name": "悬垂举腿",
+          "tip": "悬挂在单杠上，卷起骨盆，将伸直或弯曲的双腿抬起。避免身体摇摆。"
+        },
+        "boxe-sac": {
+          "name": "沙袋回合训练",
+          "tip": "保持高防守姿势，从髋部转动发力，每回合2至3分钟。出拳之间不要放下双手。"
+        },
+        "corde-a-sauter": {
+          "name": "跳绳",
+          "tip": "用前脚掌轻轻离地，用手腕摇绳。不要跳得过高，保持放松。"
+        },
+        "burpees": {
+          "name": "波比跳",
+          "tip": "平板支撑、俯卧撑，然后双臂上举爆发起跳。收紧核心，不要让髋部下塌。"
         }
       },
       "muscle_pectoraux": "胸部",
@@ -2614,7 +2670,123 @@
       "ed_setKg": "{{kg}} kg x {{reps}}",
       "ed_setBw": "{{reps}} 次",
       "ed_setSec": "{{s}} 秒",
-      "ed_setSecKg": "{{s}} 秒，{{kg}} kg"
+      "ed_setSecKg": "{{s}} 秒，{{kg}} kg",
+      "muscle_cardio": "有氧",
+      "equip_kettlebell": "壶铃",
+      "equip_elastique": "弹力带",
+      "equip_sac": "沙袋",
+      "equip_corde": "跳绳",
+      "pf2_step": "第 {{n}} 步，共 {{total}} 步",
+      "pf2_next": "继续",
+      "pf2_back": "返回",
+      "pf2_edit": "修改",
+      "pf2_required": "请填写您的性别、年龄、身高和体重后继续。",
+      "pf2_toFill": "待填写",
+      "pf2_s_you": "您",
+      "pf2_s_goal": "目标",
+      "pf2_s_gear": "器材",
+      "pf2_s_week": "每周安排与时间",
+      "pf2_s_recap": "汇总",
+      "pf2_sub_you": "用于计算您的需求并跟踪进度。",
+      "pf2_sub_goal": "您想达到什么效果，以及进度快慢。",
+      "pf2_sub_gear": "您在哪里训练，使用什么器材。",
+      "pf2_sub_week": "您的训练日、睡眠和日常作息。",
+      "pf2_sub_recap": "请检查您的选择，您可以随时修改。",
+      "pf2_ageN": "{{n}} 岁",
+      "pf2_cmN": "{{n}} cm",
+      "pf2_kgN": "{{n}} kg",
+      "pf2_fatN": "体脂率 {{n}} %",
+      "pf2_focus": "重点肌群",
+      "pf2_focusAll": "全身",
+      "pf2_focusHint": "全身，或最多选择 3 个优先提升的肌群。",
+      "pf2_focusMax": "最多 3 个肌群。请先取消一个再选择其他的。",
+      "pf2_place_maison": "在家",
+      "pf2_place_mixte": "两者皆有",
+      "pf2_gymDays": "每周健身房训练次数",
+      "pf2_gymN": "健身房 {{n}} 次",
+      "pf2_home": "您在家的器材",
+      "pf2_item_tapis": "垫子",
+      "pf2_item_traction": "引体向上杆",
+      "pf2_item_banc": "卧推凳",
+      "pf2_item_elastiques": "弹力带",
+      "pf2_item_sac": "沙袋",
+      "pf2_item_corde": "跳绳",
+      "pf2_itemsN_other": "{{count}} 件器材",
+      "pf2_dumbbells": "哑铃",
+      "pf2_db_aucun": "无",
+      "pf2_db_fixes": "固定重量",
+      "pf2_db_disques": "杠铃片式",
+      "pf2_fixesHint": "请添加您拥有的每对哑铃的重量。",
+      "pf2_addKg": "重量（kg）",
+      "pf2_add": "添加",
+      "pf2_handle": "单个握把重量",
+      "pf2_bar": "长杠",
+      "pf2_barOwned": "我有长杠",
+      "pf2_barKg": "杠铃杆重量",
+      "pf2_plates": "您的杠铃片",
+      "pf2_platesHint": "请填写每种重量杠铃片的总数。它们同时用于哑铃和杠铃。",
+      "pf2_kettlebells": "壶铃",
+      "pf2_preview": "您可以举起的重量",
+      "pf2_preview_db_other": "使用您的哑铃：{{min}} 至 {{max}} kg（{{count}} 种可选重量）",
+      "pf2_preview_bar_other": "使用您的杠铃：{{min}} 至 {{max}} kg（{{count}} 种可选重量）",
+      "pf2_preview_kb_other": "使用您的壶铃：{{min}} 至 {{max}} kg（{{count}} 种可选重量）",
+      "pf2_previewNone": "添加杠铃片即可查看可选重量。",
+      "pf2_days": "训练日",
+      "pf2_daysCount_other": "每周 {{count}} 次训练",
+      "pf2_restWarn": "连续训练 {{n}} 天太多了。请至少保留一天休息日，以便充分恢复。",
+      "pf2_duration": "单次训练时长",
+      "pf2_sleepBlock": "睡眠",
+      "pf2_sleepHour": "就寝时间",
+      "pf2_sleep": "睡眠 {{n}} 小时",
+      "pf2_sleepShort": "不足 7 小时，对恢复和进步来说太短。",
+      "pf2_work": "我有固定的工作时间",
+      "pf2_workStart": "上班时间",
+      "pf2_workEnd": "下班时间",
+      "pf2_best": "最适合训练的时间",
+      "pf2_bestHint": "点按一个时间即可选择，也可以自行设置。",
+      "pf2_bestNone": "按这些时间安排没有理想的时段，请在下方选择您的时间。",
+      "pf2_why_pic": "{{h}}，状态最佳的时候",
+      "pf2_why_matin": "{{h}}，早晨",
+      "pf2_why_soir": "{{h}}，晚上",
+      "pf2_why_apresTravail": "{{h}}，下班后",
+      "pf2_atHour": "{{h}} 训练",
+      "pf2_wakeSleep": "起床 {{w}}，就寝 {{s}}",
+      "pf2_mealsN": "每天 {{n}} 餐",
+      "v2_salle": "健身房",
+      "v2_maison": "家",
+      "v2_possible": "可选：{{kg}} kg",
+      "v2_sideDumbbell": "每个哑铃，每侧：{{list}} kg",
+      "v2_sideBar": "杠铃杆每侧：{{list}} kg",
+      "v2_music": "音乐",
+      "v2_musicHint": "训练期间，音乐会在后台继续播放。",
+      "v2_restDay": "休息日",
+      "v2_restDayHint": "您的肌肉在恢复期间生长。",
+      "v2_restTip1": "全天至少喝 2 升水。",
+      "v2_restTip2": "今晚争取睡 7 至 9 小时。",
+      "v2_restTip3": "散步 30 分钟有助于恢复。",
+      "v2_nextSession": "下次训练：{{weekday}}，{{name}}",
+      "v2_trainAnyway": "仍然训练",
+      "v2_tired": "{{muscles}}仍在恢复中（{{h}} 小时）",
+      "v2_insteadDo": "改练{{name}}",
+      "v2_recovery": "恢复",
+      "v2_seeAll": "查看全部",
+      "v2_seeLess": "收起",
+      "v2_ready": "已就绪",
+      "v2_hoursLeft": "还需 {{n}} 小时",
+      "v2_allRested": "您的所有肌肉都已恢复",
+      "v2_bestTime": "最适合训练的时间",
+      "v2_why_pic": "您的力量和柔韧性处于最高水平。",
+      "v2_why_matin": "精神饱满，一整天还在前面。",
+      "v2_why_soir": "时间足够早，之后可以睡个好觉。",
+      "v2_why_apresTravail": "下班后，正好放松一下。",
+      "v2_alsoGood": "同样不错：",
+      "v2_bedtime": "{{hour}} 就寝，睡足 {{n}} 小时",
+      "v2_useThis": "使用此时间",
+      "v2_usingThis": "这是您当前的时间",
+      "v2_yourWeek": "您的一周",
+      "v2_rest": "休息",
+      "v2_today": "今天",
+      "place_mixte": "健身房和家里"
     }
   },
   "counts": {

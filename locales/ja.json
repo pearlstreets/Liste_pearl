@@ -2385,6 +2385,62 @@
         "crunch-poulie": {
           "name": "ケーブルクランチ",
           "tip": "膝立ちで腹筋を収縮させ、上体を丸めて下ろします。腕で引かないでください。"
+        },
+        "developpe-elastique": {
+          "name": "チューブチェストプレス",
+          "tip": "チューブを背中側に固定し、肘を約45度にして前に押します。肩をすくめず、体幹を安定させてください。"
+        },
+        "tirage-elastique": {
+          "name": "チューブロー",
+          "tip": "脚を伸ばして座り、肩甲骨を寄せながらチューブを下腹部へ引きます。引く際に後ろへ反らないでください。"
+        },
+        "elevations-elastique": {
+          "name": "チューブサイドレイズ",
+          "tip": "肘を軽く曲げ、腕を肩の高さまで横に上げます。背中の反動を使わないでください。"
+        },
+        "curl-elastique": {
+          "name": "チューブカール",
+          "tip": "肘を体に付けたまま、チューブを肩へ巻き上げます。上体を振らず、戻す動きもコントロールしてください。"
+        },
+        "extension-elastique": {
+          "name": "チューブトライセプスエクステンション",
+          "tip": "肘を頭の横か体の横で固定し、腕を完全に伸ばします。肘が外に開かないようにしてください。"
+        },
+        "squat-elastique": {
+          "name": "チューブスクワット",
+          "tip": "チューブを踏み、お尻を後ろに引いてしゃがみます。膝は足と同じ向きで、背中は真っすぐに保ってください。"
+        },
+        "swing-kettlebell": {
+          "name": "ケトルベルスイング",
+          "tip": "股関節の力でケトルベルを肩の高さまで振り上げ、腕は脱力します。スクワットではなく、腕で引き上げないでください。"
+        },
+        "goblet-kettlebell": {
+          "name": "ケトルベルゴブレットスクワット",
+          "tip": "ケトルベルを胸の前で持ち、肘を膝の間に入れて深くしゃがみます。胸を張り、かかとは床に付けてください。"
+        },
+        "rowing-kettlebell": {
+          "name": "ワンハンドケトルベルロー",
+          "tip": "片手をベンチに置き、背中を平らにしてケトルベルを腰へ引きます。上体をひねらず、肩をすくめないでください。"
+        },
+        "developpe-kettlebell": {
+          "name": "ケトルベルオーバーヘッドプレス",
+          "tip": "手首をまっすぐにし、腹筋を締めて真上に押し上げます。重さを上げるために腰を反らさないでください。"
+        },
+        "releve-jambes-suspendu": {
+          "name": "ハンギングレッグレイズ",
+          "tip": "バーにぶら下がり、骨盤を丸めながら脚を伸ばしたまま、または曲げて上げます。体を振らないでください。"
+        },
+        "boxe-sac": {
+          "name": "サンドバッグラウンド",
+          "tip": "ガードを高く保ち、腰から回転しながら2〜3分のラウンドを行います。打つ合間に手を下げないでください。"
+        },
+        "corde-a-sauter": {
+          "name": "縄跳び",
+          "tip": "つま先で床からわずかに跳び、手首で縄を回します。高く跳びすぎず、力を抜いて行ってください。"
+        },
+        "burpees": {
+          "name": "バーピー",
+          "tip": "プランクから腕立て伏せ、その後、腕を上げて爆発的にジャンプします。体幹を締め、腰を落とさないでください。"
         }
       },
       "muscle_pectoraux": "胸",
@@ -2614,7 +2670,123 @@
       "ed_setKg": "{{kg}} kg x {{reps}}",
       "ed_setBw": "{{reps}}回",
       "ed_setSec": "{{s}}秒",
-      "ed_setSecKg": "{{s}}秒、{{kg}} kg"
+      "ed_setSecKg": "{{s}}秒、{{kg}} kg",
+      "muscle_cardio": "有酸素",
+      "equip_kettlebell": "ケトルベル",
+      "equip_elastique": "チューブ",
+      "equip_sac": "サンドバッグ",
+      "equip_corde": "縄跳び",
+      "pf2_step": "ステップ {{n}} / {{total}}",
+      "pf2_next": "次へ",
+      "pf2_back": "戻る",
+      "pf2_edit": "編集",
+      "pf2_required": "続けるには、性別、年齢、身長、体重を入力してください。",
+      "pf2_toFill": "未入力",
+      "pf2_s_you": "あなた",
+      "pf2_s_goal": "目標",
+      "pf2_s_gear": "器具",
+      "pf2_s_week": "週間スケジュール",
+      "pf2_s_recap": "まとめ",
+      "pf2_sub_you": "必要量の計算と進捗の確認に使います。",
+      "pf2_sub_goal": "達成したいことと、そのペースです。",
+      "pf2_sub_gear": "トレーニングする場所と使う器具です。",
+      "pf2_sub_week": "トレーニング日、睡眠、1日の過ごし方です。",
+      "pf2_sub_recap": "選択内容をご確認ください。いつでも変更できます。",
+      "pf2_ageN": "{{n}}歳",
+      "pf2_cmN": "{{n}} cm",
+      "pf2_kgN": "{{n}} kg",
+      "pf2_fatN": "体脂肪率 {{n}} %",
+      "pf2_focus": "重点的に鍛える筋肉",
+      "pf2_focusAll": "全身",
+      "pf2_focusHint": "全身、または優先して伸ばしたい筋肉を最大3つまで選べます。",
+      "pf2_focusMax": "筋肉は最大3つまでです。別の筋肉を選ぶには、1つ外してください。",
+      "pf2_place_maison": "自宅",
+      "pf2_place_mixte": "両方",
+      "pf2_gymDays": "週のジムでのトレーニング回数",
+      "pf2_gymN": "ジム {{n}}回",
+      "pf2_home": "自宅の器具",
+      "pf2_item_tapis": "マット",
+      "pf2_item_traction": "懸垂バー",
+      "pf2_item_banc": "ベンチ",
+      "pf2_item_elastiques": "チューブ",
+      "pf2_item_sac": "サンドバッグ",
+      "pf2_item_corde": "縄跳び",
+      "pf2_itemsN_other": "{{count}}点の器具",
+      "pf2_dumbbells": "ダンベル",
+      "pf2_db_aucun": "なし",
+      "pf2_db_fixes": "固定重量",
+      "pf2_db_disques": "プレート式",
+      "pf2_fixesHint": "お持ちのダンベル1組ごとの重量を追加してください。",
+      "pf2_addKg": "重量 (kg)",
+      "pf2_add": "追加",
+      "pf2_handle": "ハンドル1本の重量",
+      "pf2_bar": "バーベルシャフト",
+      "pf2_barOwned": "バーベルシャフトを持っています",
+      "pf2_barKg": "シャフトの重量",
+      "pf2_plates": "お持ちのプレート",
+      "pf2_platesHint": "各重量のプレートの合計枚数を入力してください。ダンベルとバーベルの両方に使われます。",
+      "pf2_kettlebells": "ケトルベル",
+      "pf2_preview": "扱える重量",
+      "pf2_preview_db_other": "ダンベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_preview_bar_other": "バーベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_preview_kb_other": "ケトルベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_previewNone": "プレートを追加すると、扱える重量が表示されます。",
+      "pf2_days": "トレーニング日",
+      "pf2_daysCount_other": "週{{count}}回",
+      "pf2_restWarn": "{{n}}日連続のトレーニングは多すぎます。しっかり回復するため、少なくとも1日は休養日を設けてください。",
+      "pf2_duration": "1回のトレーニング時間",
+      "pf2_sleepBlock": "睡眠",
+      "pf2_sleepHour": "就寝時刻",
+      "pf2_sleep": "睡眠 {{n}}時間",
+      "pf2_sleepShort": "7時間未満では、回復と成長には短すぎます。",
+      "pf2_work": "勤務時間がある",
+      "pf2_workStart": "勤務開始",
+      "pf2_workEnd": "勤務終了",
+      "pf2_best": "トレーニングに最適な時間帯",
+      "pf2_bestHint": "時間をタップして選ぶか、ご自身で設定してください。",
+      "pf2_bestNone": "この時間設定では最適な時間帯がありません。下で時間を選んでください。",
+      "pf2_why_pic": "{{h}}、コンディションが最高の時間",
+      "pf2_why_matin": "{{h}}、朝",
+      "pf2_why_soir": "{{h}}、夜",
+      "pf2_why_apresTravail": "{{h}}、仕事の直後",
+      "pf2_atHour": "{{h}}にトレーニング",
+      "pf2_wakeSleep": "起床 {{w}}、就寝 {{s}}",
+      "pf2_mealsN": "1日{{n}}食",
+      "v2_salle": "ジム",
+      "v2_maison": "自宅",
+      "v2_possible": "可能な重量: {{kg}} kg",
+      "v2_sideDumbbell": "ダンベル1本あたり、片側: {{list}} kg",
+      "v2_sideBar": "バーの片側: {{list}} kg",
+      "v2_music": "音楽",
+      "v2_musicHint": "トレーニング中も音楽はバックグラウンドで流れ続けます。",
+      "v2_restDay": "休養日",
+      "v2_restDayHint": "筋肉は回復中に作られます。",
+      "v2_restTip1": "1日に少なくとも2リットルの水を飲みましょう。",
+      "v2_restTip2": "今夜は7〜9時間の睡眠を目指しましょう。",
+      "v2_restTip3": "30分のウォーキングは回復に役立ちます。",
+      "v2_nextSession": "次のトレーニング: {{weekday}}、{{name}}",
+      "v2_trainAnyway": "それでもトレーニングする",
+      "v2_tired": "{{muscles}}は回復中です ({{h}}時間)",
+      "v2_insteadDo": "代わりに{{name}}をする",
+      "v2_recovery": "回復",
+      "v2_seeAll": "すべて表示",
+      "v2_seeLess": "表示を減らす",
+      "v2_ready": "準備完了",
+      "v2_hoursLeft": "あと{{n}}時間",
+      "v2_allRested": "すべての筋肉が回復しました",
+      "v2_bestTime": "トレーニングに最適な時間",
+      "v2_why_pic": "筋力と柔軟性が最も高い時間帯です。",
+      "v2_why_matin": "しっかり目が覚めていて、1日をたっぷり使えます。",
+      "v2_why_soir": "その後ぐっすり眠れる、早めの時間です。",
+      "v2_why_apresTravail": "仕事の直後で、気分転換になります。",
+      "v2_alsoGood": "こちらも良い時間帯:",
+      "v2_bedtime": "{{n}}時間の睡眠のため、{{hour}}に就寝",
+      "v2_useThis": "この時間を使う",
+      "v2_usingThis": "現在の設定時間です",
+      "v2_yourWeek": "今週の予定",
+      "v2_rest": "休養",
+      "v2_today": "今日",
+      "place_mixte": "ジムと自宅"
     }
   },
   "counts": {

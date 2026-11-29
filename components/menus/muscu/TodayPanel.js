@@ -13,19 +13,40 @@ import {
   sessionStats,
   dateKey,
 } from '../../../lib/menus/muscuTraining';
-import { muscuNeeds } from '../../../lib/menus/muscu';
+import { muscuNeeds, hourLabel } from '../../../lib/menus/muscu';
+import { tiredFor, sleepDuration } from '../../../lib/menus/muscuSetup';
 
-const WhiteButton = ({ label, icon, onPress }) => (
+const AMBER = '#E0A21E';
+const RED = '#D9534F';
+const recColor = (pct) => (pct >= 0.8 ? MARCHE.vert : pct >= 0.5 ? AMBER : RED);
+const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+const REST_TIPS = [
+  ['water-outline', 'muscu.v2_restTip1'],
+  ['bed-outline', 'muscu.v2_restTip2'],
+  ['walk-outline', 'muscu.v2_restTip3'],
+];
+
+const WhiteButton = ({ label, icon, onPress, ghost }) => (
   <TouchableOpacity
-    style={s.white}
+    style={[s.white, ghost && s.ghost]}
     onPress={onPress}
     activeOpacity={0.85}
     accessibilityRole="button"
   >
     {icon ? (
-      <Ionicons name={icon} size={20} color={MARCHE.noir} style={{ marginRight: 8 }} />
+      <Ionicons
+        name={icon}
+        size={20}
+        color={ghost ? '#fff' : MARCHE.noir}
+        style={{ marginRight: 8 }}
+      />
     ) : null}
-    <Text style={s.whiteTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+    <Text
+      style={[s.whiteTxt, ghost && { color: '#fff' }]}
+      numberOfLines={2}
+      adjustsFontSizeToFit
+      minimumFontScale={0.8}
+    >
       {label}
     </Text>
   </TouchableOpacity>
@@ -57,8 +78,15 @@ export default function TodayPanel({ onOpenWorkout, onTab }) {
     muscleName,
     dayName,
     exerciseById,
+    recovery,
+    weekdays: trainWeekdays,
+    isTrainingDay,
+    bestHours,
+    whereOf,
+    patchProfile,
   } = useMuscu();
   const [picked, setPicked] = useState(null);
+  const [allRec, setAllRec] = useState(false);
   const elapsed = useElapsed(active && active.startedAt);
 
   const suggested = useMemo(() => nextDay(program, log), [program, log]);
@@ -87,6 +115,48 @@ export default function TodayPanel({ onOpenWorkout, onTab }) {
   }, [lang]);
   const todayIdx = (new Date().getDay() + 6) % 7;
 
+  // Jour de repos : prochain jour d'entraînement de la semaine.
+  const restDay = !active && !!day && !picked && !isTrainingDay();
+  const nextWeekday = useMemo(() => {
+    for (let n = 1; n <= 7; n++) {
+      const w = (todayIdx + n) % 7;
+      if (trainWeekdays.includes(w)) return w;
+    }
+    return null;
+  }, [trainWeekdays, todayIdx]);
+  const longDay = (w) =>
+    cap(new Date(2026, 0, 5 + w).toLocaleDateString(lang, { weekday: 'long' }));
+
+  // Récupération : muscles du moins au plus reposé.
+  const recList = useMemo(
+    () =>
+      Object.entries(recovery || {})
+        .map(([muscle, v]) => ({ muscle, ...v }))
+        .sort((a, b) => a.pct - b.pct),
+    [recovery]
+  );
+  const tired = useMemo(
+    () => (day ? tiredFor(day, recovery || {}, exerciseById) : []),
+    [day, recovery, exerciseById]
+  );
+  const altDay = useMemo(
+    () =>
+      tired.length && program
+        ? program.days.find(
+            (d) =>
+              d.id !== day.id &&
+              d.exercises.length &&
+              !tiredFor(d, recovery || {}, exerciseById).length
+          ) || null
+        : null,
+    [tired, program, day, recovery, exerciseById]
+  );
+  // Horaire mis en avant : celui choisi s'il fait partie des meilleurs, sinon le meilleur.
+  const best =
+    bestHours && bestHours.length
+      ? bestHours.find((b) => b.hour === profile.trainHour) || bestHours[0]
+      : null;
+
   return (
     <View>
       {active ? (
@@ -109,6 +179,33 @@ export default function TodayPanel({ onOpenWorkout, onTab }) {
           })()}
           <WhiteButton label={t('muscu.td_resume')} icon="play" onPress={onOpenWorkout} />
         </Hero>
+      ) : restDay ? (
+        <Hero>
+          <View style={s.moon}>
+            <Ionicons name="moon" size={26} color="#fff" />
+          </View>
+          <Text style={s.heroTitle}>{t('muscu.v2_restDay')}</Text>
+          <Text style={[s.heroSub, { marginTop: 0 }]}>{t('muscu.v2_restDayHint')}</Text>
+          <View style={s.tips}>
+            {REST_TIPS.map(([icon, key]) => (
+              <View key={key} style={s.tip}>
+                <Ionicons name={icon} size={17} color="rgba(255,255,255,0.8)" />
+                <Text style={s.tipTxt}>{t(key)}</Text>
+              </View>
+            ))}
+          </View>
+          {nextWeekday !== null ? (
+            <Text style={s.nextLine}>
+              {t('muscu.v2_nextSession', { weekday: longDay(nextWeekday), name: dayName(day) })}
+            </Text>
+          ) : null}
+          <WhiteButton
+            ghost
+            label={t('muscu.v2_trainAnyway')}
+            icon="play"
+            onPress={() => go(day)}
+          />
+        </Hero>
       ) : day ? (
         <Hero>
           <Text style={s.heroKicker}>
@@ -126,7 +223,40 @@ export default function TodayPanel({ onOpenWorkout, onTab }) {
               icon="barbell-outline"
               label={t('muscu.td_exercises', { count: day.exercises.length })}
             />
+            {profile.place === 'mixte' ? (
+              <Pill
+                dark
+                icon={whereOf(day) === 'salle' ? 'business-outline' : 'home-outline'}
+                label={t(`muscu.v2_${whereOf(day)}`)}
+              />
+            ) : null}
           </View>
+          {tired.length ? (
+            <View style={s.warn}>
+              <View style={s.warnRow}>
+                <Ionicons name="alert-circle" size={16} color={AMBER} />
+                <Text style={s.warnTxt}>
+                  {t('muscu.v2_tired', {
+                    muscles: tired.map((x) => muscleName(x.muscle)).join(', '),
+                    h: Math.max(...tired.map((x) => x.hoursLeft)),
+                  })}
+                </Text>
+              </View>
+              {altDay ? (
+                <TouchableOpacity
+                  onPress={() => setPicked(altDay.id)}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  style={s.warnChip}
+                >
+                  <Ionicons name="swap-horizontal" size={14} color={MARCHE.noir} />
+                  <Text style={s.warnChipTxt} numberOfLines={1}>
+                    {t('muscu.v2_insteadDo', { name: dayName(altDay) })}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+            </View>
+          ) : null}
           <View style={s.muscles}>
             {muscles.map((mu) => (
               <View key={mu} style={s.mDot}>
@@ -181,6 +311,95 @@ export default function TodayPanel({ onOpenWorkout, onTab }) {
         </View>
       ) : null}
 
+      <H2
+        right={
+          recList.length > 6 ? (
+            <TouchableOpacity onPress={() => setAllRec((v) => !v)} hitSlop={8}>
+              <Text style={s.link}>{allRec ? t('muscu.v2_seeLess') : t('muscu.v2_seeAll')}</Text>
+            </TouchableOpacity>
+          ) : null
+        }
+      >
+        {t('muscu.v2_recovery')}
+      </H2>
+      <Card>
+        {recList.length ? (
+          (allRec ? recList : recList.slice(0, 6)).map((r, i) => (
+            <View key={r.muscle} style={[s.recRow, i > 0 && s.recBorder]}>
+              <View style={s.recTop}>
+                <View style={[s.dot, { backgroundColor: muscleColor(r.muscle) }]} />
+                <Text style={s.recName} numberOfLines={1}>
+                  {muscleName(r.muscle)}
+                </Text>
+                <Text
+                  style={[s.recState, { color: r.hoursLeft > 0 ? recColor(r.pct) : MARCHE.vert }]}
+                >
+                  {r.hoursLeft > 0
+                    ? t('muscu.v2_hoursLeft', { n: r.hoursLeft })
+                    : t('muscu.v2_ready')}
+                </Text>
+              </View>
+              <Bar value={r.pct} max={1} color={recColor(r.pct)} height={6} />
+            </View>
+          ))
+        ) : (
+          <View style={s.recEmpty}>
+            <View style={s.recEmptyIcon}>
+              <Ionicons name="leaf-outline" size={20} color={MARCHE.vert} />
+            </View>
+            <Text style={s.recEmptyTxt}>{t('muscu.v2_allRested')}</Text>
+          </View>
+        )}
+      </Card>
+
+      {best ? (
+        <>
+          <H2>{t('muscu.v2_bestTime')}</H2>
+          <Card>
+            <View style={s.bestTop}>
+              <Text style={s.bestBig}>{hourLabel(best.hour * 60)}</Text>
+              <Text style={s.bestWhy}>{t(`muscu.v2_why_${best.why}`)}</Text>
+            </View>
+            {bestHours.length > 1 ? (
+              <View style={s.bestOthers}>
+                <Text style={s.bestOthersLbl}>{t('muscu.v2_alsoGood')}</Text>
+                {bestHours
+                  .filter((b) => b !== best)
+                  .slice(0, 2)
+                  .map((b) => (
+                    <Pill key={b.hour} icon="time-outline" label={hourLabel(b.hour * 60)} />
+                  ))}
+              </View>
+            ) : null}
+            <View style={s.bed}>
+              <Ionicons name="moon-outline" size={15} color={T.muted} />
+              <Text style={s.bedTxt}>
+                {t('muscu.v2_bedtime', {
+                  hour: hourLabel(profile.sleepHour * 60),
+                  n: sleepDuration(profile.sleepHour, profile.wakeHour),
+                })}
+              </Text>
+            </View>
+            {profile.trainHour === best.hour ? (
+              <View style={s.bestOk}>
+                <Ionicons name="checkmark-circle" size={17} color={MARCHE.vert} />
+                <Text style={s.bestOkTxt}>{t('muscu.v2_usingThis')}</Text>
+              </View>
+            ) : (
+              <TouchableOpacity
+                onPress={() => patchProfile({ trainHour: best.hour })}
+                activeOpacity={0.85}
+                accessibilityRole="button"
+                style={s.bestBtn}
+              >
+                <Ionicons name="alarm-outline" size={17} color="#fff" />
+                <Text style={s.bestBtnTxt}>{t('muscu.v2_useThis')}</Text>
+              </TouchableOpacity>
+            )}
+          </Card>
+        </>
+      ) : null}
+
       <H2>{t('muscu.td_week')}</H2>
       <Card>
         <View style={s.weekHead}>
@@ -196,6 +415,7 @@ export default function TodayPanel({ onOpenWorkout, onTab }) {
               <View
                 style={[
                   s.dayDot,
+                  !stats.weekDays[i] && trainWeekdays.includes(i) && s.dayPlanned,
                   stats.weekDays[i] && s.dayOn,
                   i === todayIdx && !stats.weekDays[i] && s.dayToday,
                 ]}
@@ -319,7 +539,114 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
-  whiteTxt: { color: MARCHE.noir, fontSize: 17, fontWeight: '800' },
+  whiteTxt: {
+    color: MARCHE.noir,
+    fontSize: 17,
+    fontWeight: '800',
+    flexShrink: 1,
+    textAlign: 'center',
+  },
+  ghost: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.35)',
+  },
+  moon: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
+  },
+  tips: { marginTop: 14 },
+  tip: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
+  tipTxt: {
+    flex: 1,
+    color: 'rgba(255,255,255,0.85)',
+    fontSize: 14,
+    marginLeft: 10,
+    lineHeight: 19,
+  },
+  nextLine: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '700',
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: 'rgba(255,255,255,0.18)',
+  },
+  warn: {
+    backgroundColor: 'rgba(224,162,30,0.14)',
+    borderRadius: 14,
+    padding: 10,
+    marginTop: 8,
+  },
+  warnRow: { flexDirection: 'row', alignItems: 'center' },
+  warnTxt: {
+    flex: 1,
+    color: '#F3C969',
+    fontSize: 13,
+    fontWeight: '600',
+    marginLeft: 8,
+    lineHeight: 18,
+  },
+  warnChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginTop: 8,
+  },
+  warnChipTxt: { color: MARCHE.noir, fontSize: 13, fontWeight: '700', marginLeft: 5 },
+  link: { fontSize: 14, fontWeight: '700', color: T.brandDark },
+  recRow: { paddingVertical: 10 },
+  recBorder: { borderTopWidth: 1, borderTopColor: T.border },
+  recTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
+  recName: { flex: 1, fontSize: 15, fontWeight: '700', color: T.ink },
+  recState: { fontSize: 13, fontWeight: '700' },
+  recEmpty: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4 },
+  recEmptyIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#E8F6EA',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  recEmptyTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink },
+  bestTop: { flexDirection: 'row', alignItems: 'center' },
+  bestBig: { fontSize: 40, fontWeight: '800', color: T.ink, marginRight: 14 },
+  bestWhy: { flex: 1, fontSize: 14, color: T.muted, lineHeight: 19 },
+  bestOthers: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginTop: 10 },
+  bestOthersLbl: { fontSize: 13, color: T.muted, marginRight: 8 },
+  bed: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: T.border,
+  },
+  bedTxt: { flex: 1, fontSize: 14, color: T.muted, marginLeft: 8 },
+  bestBtn: {
+    marginTop: 14,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: MARCHE.noir,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bestBtnTxt: { color: '#fff', fontSize: 15, fontWeight: '800', marginLeft: 8 },
+  bestOk: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  bestOkTxt: { fontSize: 14, fontWeight: '700', color: MARCHE.vert, marginLeft: 6 },
   label: { fontSize: 13, fontWeight: '700', color: T.muted, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   weekHead: { flexDirection: 'row', alignItems: 'baseline' },
@@ -337,6 +664,13 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   dayOn: { backgroundColor: MARCHE.vert },
+  // Jour d'entraînement prévu, pas encore fait.
+  dayPlanned: {
+    backgroundColor: T.brandSoft,
+    borderWidth: 1.5,
+    borderColor: MARCHE.vert,
+    borderStyle: 'dashed',
+  },
   dayToday: { borderWidth: 2, borderColor: MARCHE.vert, backgroundColor: '#fff' },
   dayTxt: { fontSize: 12, color: T.muted, marginTop: 5, fontWeight: '600' },
   statsRow: {

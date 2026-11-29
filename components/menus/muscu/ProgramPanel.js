@@ -27,6 +27,7 @@ import {
   editInProgram,
   moveInProgram,
   estimateMinutes,
+  nextDay,
 } from '../../../lib/menus/muscuTraining';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 
@@ -71,7 +72,7 @@ const ExerciseLine = memo(function ExerciseLine({ x, index, editing, onPress, la
 
 /** Carte d'une séance du programme. */
 const DayCard = memo(function DayCard({ day, onEditExercise, onAdd, onStartWorkout, onDetail }) {
-  const { t, dayName, muscleName, active, start } = useMuscu();
+  const { t, dayName, muscleName, active, start, program, whereOf } = useMuscu();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const minutes = estimateMinutes(day);
@@ -103,6 +104,12 @@ const DayCard = memo(function DayCard({ day, onEditExercise, onAdd, onStartWorko
               icon="barbell-outline"
               label={t('muscu.pg_exercises', { count: day.exercises.length })}
             />
+            {program && program.place === 'mixte' ? (
+              <Pill
+                icon={whereOf(day) === 'salle' ? 'business-outline' : 'home-outline'}
+                label={t(`muscu.v2_${whereOf(day)}`)}
+              />
+            ) : null}
           </View>
         </View>
         <IconBtn
@@ -185,7 +192,19 @@ const DayCard = memo(function DayCard({ day, onEditExercise, onAdd, onStartWorko
 });
 
 export default function ProgramPanel({ onStartWorkout }) {
-  const { t, program, setProgram, regenerate, profile, exName } = useMuscu();
+  const {
+    t,
+    program,
+    setProgram,
+    regenerate,
+    profile,
+    exName,
+    ownedFor,
+    weekdays,
+    dayName,
+    lang,
+    log,
+  } = useMuscu();
   // Exercice en cours de modification : { dayId, index }.
   const [edit, setEdit] = useState(null);
   // Ajout dans une séance (dayId) ou bibliothèque (picker 'browse').
@@ -260,11 +279,33 @@ export default function ProgramPanel({ onStartWorkout }) {
   };
 
   const alternatives = editItem
-    ? alternativesOf(editItem.exId, program.place).filter(
+    ? alternativesOf(editItem.exId, ownedFor(editDay)).filter(
         (a) => !editDay.exercises.some((e) => e.exId === a.id)
       )
     : [];
   const goal = profile && profile.goal;
+  const pickerDay =
+    picker && picker !== 'browse' ? program.days.find((d) => d.id === picker) : null;
+
+  // Semaine type : jours d'entraînement (triés) associés aux séances du programme, dans l'ordre.
+  const todayIdx = (new Date().getDay() + 6) % 7;
+  const sorted = [...(weekdays || [])].sort((a, b) => a - b);
+  // Séances à venir : à partir d'aujourd'hui, la prochaine séance du programme tombe sur le prochain jour
+  // d'entraînement, puis les suivantes dans l'ordre (comme l'onglet Séance).
+  const todayW = (new Date().getDay() + 6) % 7;
+  const upcoming = [...sorted.filter((w) => w >= todayW), ...sorted.filter((w) => w < todayW)];
+  const first = Math.max(
+    0,
+    program.days.findIndex((d) => d.id === (nextDay(program, log) || {}).id)
+  );
+  const week = Array.from({ length: 7 }, (_, w) => {
+    const n = upcoming.indexOf(w);
+    return {
+      w,
+      label: new Date(2026, 0, 5 + w).toLocaleDateString(lang, { weekday: 'short' }),
+      day: n >= 0 && program.days.length ? program.days[(first + n) % program.days.length] : null,
+    };
+  });
 
   return (
     <View>
@@ -297,6 +338,37 @@ export default function ProgramPanel({ onStartWorkout }) {
             onPress={() => setPicker('browse')}
           />
         </View>
+      </Card>
+
+      <H2>{t('muscu.v2_yourWeek')}</H2>
+      <Card style={s.week}>
+        {week.map((r, i) => {
+          const today = r.w === todayIdx;
+          return (
+            <View key={r.w} style={[s.wRow, i > 0 && s.wBorder, today && s.wToday]}>
+              <Text style={[s.wDay, today && s.wDayToday]} numberOfLines={1}>
+                {r.label.replace('.', '')}
+              </Text>
+              {r.day ? (
+                <View style={s.wSession}>
+                  <View style={s.wDot} />
+                  <Text style={s.wName} numberOfLines={1}>
+                    {dayName(r.day)}
+                  </Text>
+                </View>
+              ) : (
+                <Text style={s.wRest} numberOfLines={1}>
+                  {t('muscu.v2_rest')}
+                </Text>
+              )}
+              {today ? (
+                <View style={s.wBadge}>
+                  <Text style={s.wBadgeTxt}>{t('muscu.v2_today')}</Text>
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
       </Card>
 
       <H2>{t('muscu.pg_sessionsTitle')}</H2>
@@ -436,7 +508,9 @@ export default function ProgramPanel({ onStartWorkout }) {
         visible={!!picker}
         onClose={() => setPicker(null)}
         onPick={onPick}
-        place={program.place}
+        place={
+          pickerDay ? ownedFor(pickerDay) : ownedFor(program.place === 'salle' ? 'salle' : 'maison')
+        }
         title={picker === 'browse' ? t('muscu.pg_library') : t('muscu.pg_addExercise')}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
@@ -445,6 +519,35 @@ export default function ProgramPanel({ onStartWorkout }) {
 }
 
 const s = StyleSheet.create({
+  week: { paddingVertical: 6, paddingHorizontal: 0, overflow: 'hidden' },
+  wRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 11,
+    paddingHorizontal: 18,
+  },
+  wBorder: { borderTopWidth: 1, borderTopColor: T.border },
+  wToday: { backgroundColor: T.brandSoft },
+  wDay: {
+    width: 56,
+    fontSize: 13,
+    fontWeight: '800',
+    color: T.muted,
+    textTransform: 'capitalize',
+  },
+  wDayToday: { color: T.brandDark },
+  wSession: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  wDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: MARCHE.vert, marginRight: 8 },
+  wName: { flex: 1, fontSize: 15, fontWeight: '700', color: T.ink },
+  wRest: { flex: 1, fontSize: 15, color: T.faint },
+  wBadge: {
+    backgroundColor: MARCHE.noir,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginLeft: 8,
+  },
+  wBadgeTxt: { fontSize: 11, fontWeight: '800', color: '#fff' },
   emptyCard: { alignItems: 'center', paddingVertical: 32, paddingHorizontal: 22 },
   emptyIcon: {
     width: 72,

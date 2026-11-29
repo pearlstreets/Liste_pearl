@@ -1,6 +1,6 @@
 // Onglet Muscu : coach de musculation complet. Quatre volets (Séance, Programme, Progrès, Nutrition), une
 // fiche sportive au départ, et la séance en cours en plein écran. Moteur : lib/menus/muscu*.js.
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
@@ -24,8 +24,16 @@ function Hub() {
   const { ready, t, profile, patchProfile, program, regenerate } = useMuscu();
   const [tab, setTab] = useState('seance');
   const [editing, setEditing] = useState(false);
+  // Parcours guidé : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à la dernière étape,
+  // même quand la fiche devient complète en cours de route.
+  const [wizard, setWizard] = useState(false);
+  useEffect(() => {
+    if (ready && !muscuComplete(profile)) setWizard(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
   const [workout, setWorkout] = useState(false);
   const scroll = useRef(null);
+  const formScroll = useRef(null);
   const before = useRef(null);
 
   const openTab = useCallback((x) => {
@@ -41,6 +49,7 @@ function Hub() {
   // Fin de la fiche : premier programme créé ; fiche modifiée (séances, lieu, niveau) : proposer de l'adapter.
   const doneEdit = useCallback(() => {
     setEditing(false);
+    setWizard(false);
     if (!program) {
       regenerate();
       openTab('seance');
@@ -62,15 +71,16 @@ function Hub() {
 
   const complete = muscuComplete(profile);
 
-  if (!complete || editing) {
+  if (!complete || editing || wizard) {
     return (
       <ScrollView
+        ref={formScroll}
         style={s.fill}
         contentContainerStyle={s.scroll}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {!complete ? (
+        {!complete || wizard ? (
           <Hero style={{ marginTop: 14, marginBottom: 16 }}>
             <View style={s.welcomeIcon}>
               <Ionicons name="barbell" size={28} color={MARCHE.noir} />
@@ -94,6 +104,13 @@ function Hub() {
           onPatch={patchProfile}
           onDone={doneEdit}
           doneLabel={program ? t('muscu.hub_save') : t('muscu.hub_build')}
+          wizard={!complete || wizard}
+          onStep={() =>
+            // Après l'affichage de la nouvelle étape (sa hauteur change), retour tout en haut.
+            setTimeout(() => {
+              if (formScroll.current) formScroll.current.scrollTo({ y: 0, animated: false });
+            }, 0)
+          }
         />
       </ScrollView>
     );
