@@ -1175,7 +1175,8 @@
     "nav": {
       "week": "My week",
       "shop": "Shopping",
-      "discover": "Recipes"
+      "discover": "Recipes",
+      "muscu": "Fitness"
     },
     "common": {
       "back": "Back",
@@ -2056,6 +2057,794 @@
       "fillCart": "Fill the {{name}} cart",
       "done": "Done",
       "error": "Something went wrong, please try again."
+    },
+    "muscu": {
+      "title": "Bodybuilding and nutrition",
+      "subtitle": "Your ideal weight, your daily needs, and what to eat, when and how much to reach your goal.",
+      "formTitle": "Your fitness profile",
+      "formHint": "This information stays on your phone. The more accurate it is, the better your plan.",
+      "bodyFat": "Body fat % (optional)",
+      "bodyFatPlaceholder": "For example 18",
+      "bodyFatHint": "If you know it (scale, calipers, check-up). Otherwise, we estimate it.",
+      "goal": "Your goal",
+      "goal_masse": "Bulking",
+      "goal_seche": "Cutting",
+      "goal_recompo": "Recomposition",
+      "goal_maintien": "Maintenance",
+      "goalHint_masse": "Build muscle with a slight calorie surplus, without gaining too much fat.",
+      "goalHint_seche": "Lose fat while keeping your muscle, thanks to a controlled deficit and plenty of protein.",
+      "goalHint_recompo": "Lose a little fat and build muscle at the same time, with almost stable weight.",
+      "goalHint_maintien": "Keep your weight and support your training.",
+      "pace": "Pace",
+      "pace_doux": "Gentle",
+      "pace_standard": "Standard",
+      "pace_rapide": "Fast",
+      "training": "Your workouts",
+      "trainDays": "Sessions per week",
+      "trainMin": "Session length",
+      "minutes": "{{n}} min",
+      "trainHour": "Workout time",
+      "wakeHour": "Wake-up time",
+      "job": "Your day",
+      "job_assis": "Mostly sitting",
+      "job_debout": "Often on your feet",
+      "job_physique": "Physical job",
+      "meals": "Meals per day",
+      "seePlan": "View my plan",
+      "missing": "Enter your sex, age, height and weight.",
+      "edit": "Edit",
+      "summary": "{{sex}}, {{age}} years old, {{h}} cm, {{w}} kg, {{n}} sessions per week",
+      "body": "Your body",
+      "bmi": "BMI",
+      "bmi_maigreur": "Underweight",
+      "bmi_normal": "Normal weight",
+      "bmi_surpoids": "Overweight",
+      "bmi_obesite": "Obesity",
+      "ideal": "Ideal weight",
+      "healthy": "Healthy range {{min}} to {{max}} kg",
+      "fat": "Body fat",
+      "estimated": "Estimated",
+      "lean": "Lean mass",
+      "kg": "{{n}} kg",
+      "idealNote": "Ideal weight is the average of the Lorentz and Devine formulas. With a lot of muscle, a higher weight can still be healthy: look at body fat instead.",
+      "target": "Your goal",
+      "targetWeight": "Target weight",
+      "duration": "Estimated duration",
+      "weeks_one": "{{count}} week",
+      "weeks_other": "{{count}} weeks",
+      "reach": "Around {{date}}",
+      "noChange": "Weight changes little, the body changes",
+      "perWeek": "Per week",
+      "maintenance": "Maintenance",
+      "kcal": "{{n}} kcal",
+      "bmr": "Basal metabolic rate {{n}} kcal",
+      "targetNote_masse": "Aim for a slow gain: beyond that, mostly fat is added.",
+      "targetNote_seche": "Target weight is calculated to keep your lean mass with a lean, sustainable body fat level.",
+      "targetNote_recompo": "Your weight stays close, body fat goes down and muscle goes up. Track your waist measurement.",
+      "targetNote_maintien": "Eat at your maintenance level and adjust if your weight changes by more than 1 kg.",
+      "daily": "Your daily needs",
+      "dailyHint": "More carbs on training days, fewer on rest days, same total over the week.",
+      "trainDay": "Training day",
+      "restDay": "Rest day",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "lipids": "Fats",
+      "g": "{{n}} g",
+      "extras": "Fiber {{fiber}} g, water {{water}} liters, protein {{pkg}} g per kg.",
+      "dayPlan": "Your typical day",
+      "dayPlanHint": "Times, foods and grams to meet your needs.",
+      "meal_petitdej": "Breakfast",
+      "meal_collation": "Snack",
+      "meal_dejeuner": "Lunch",
+      "meal_diner": "Dinner",
+      "meal_coucher": "Before bed",
+      "meal_pre": "Before the workout",
+      "meal_post": "After the workout",
+      "badge_pre": "Before the workout",
+      "badge_post": "After the workout",
+      "mealMacros": "{{kcal}} kcal, protein {{p}} g, carbs {{c}} g, fats {{f}} g",
+      "grams": "{{g}} g of {{name}}",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "(raw weight)",
+      "swaps": "Or {{list}}",
+      "dayTotal": "Daily total {{kcal}} kcal, protein {{p}} g, carbs {{c}} g, fats {{f}} g",
+      "recipes": "Matching recipes",
+      "recipesHint": "High-protein recipes from the app, with the portion that fits your meal.",
+      "recipesFor": "{{meal}}, about {{kcal}} kcal and {{p}} g of protein",
+      "recipeMeta_one": "{{n}} serving, {{kcal}} kcal, {{p}} g of protein",
+      "recipeMeta_other": "{{n}} servings, {{kcal}} kcal, {{p}} g of protein",
+      "tracking": "Weight tracking",
+      "trackingHint": "Weigh yourself in the morning on an empty stomach, 2 to 3 times a week.",
+      "weightToday": "Today's weight in kg",
+      "add": "Add",
+      "remove": "Delete this weigh-in",
+      "trend": "{{change}} kg in {{days}} days, or {{perWeek}} kg per week",
+      "trendEmpty": "After a week of weigh-ins, we compare your progress to your goal and tell you if you need to adjust.",
+      "advice_ok": "You are on the right pace, keep it up.",
+      "advice_plus": "Progress is slower than planned: add about {{n}} kcal per day, mainly from carbs.",
+      "advice_moins": "Progress is faster than planned: remove about {{n}} kcal per day, mainly from carbs or fats.",
+      "tips": "Good habits",
+      "tip_protein": "Protein at every meal, 20 to 40 g, spread across the day.",
+      "tip_timing": "A meal with carbs and protein 1.5 hours before the workout, then another within the hour after.",
+      "tip_sleep": "Sleep 7 to 9 hours: muscle is built during recovery.",
+      "tip_water": "Drink regularly, more on training days.",
+      "tip_adjust": "Adjust every 15 days based on your weight and your mirror, not day to day.",
+      "disclaimer": "Indicative estimate, not medical advice. If you have a health condition, are pregnant or are on treatment, consult a professional.",
+      "ex": {
+        "developpe-couche": {
+          "name": "Barbell bench press",
+          "tip": "Shoulder blades pinched, lower the bar to the lower chest. Do not bounce it off your chest or lift your hips off the bench."
+        },
+        "developpe-incline-barre": {
+          "name": "Incline barbell bench press",
+          "tip": "Bench at about 30 degrees, bar to the upper chest. Avoid arching excessively or setting the bench too steep."
+        },
+        "developpe-couche-halteres": {
+          "name": "Dumbbell bench press",
+          "tip": "Lower the dumbbells to chest level with elbows at about 45 degrees. Do not let the elbows flare out to 90 degrees."
+        },
+        "developpe-incline-halteres": {
+          "name": "Incline dumbbell press",
+          "tip": "Press up, bringing the dumbbells slightly together at the top. Do not lower too deep, which strains the shoulders."
+        },
+        "developpe-machine": {
+          "name": "Machine chest press",
+          "tip": "Set the seat so the handles are at chest height. Do not snap your elbows into lockout at the top."
+        },
+        "dips": {
+          "name": "Dips",
+          "tip": "Lean the torso forward and lower to 90 degrees at the elbows. Do not go too deep, which stresses the shoulders."
+        },
+        "pompes": {
+          "name": "Push-ups",
+          "tip": "Keep the body braced from head to heels. Do not sag the lower back or let the hips drop."
+        },
+        "ecarte-halteres": {
+          "name": "Dumbbell fly",
+          "tip": "Elbows slightly bent, open in an arc until you feel a stretch. Do not go too deep or turn it into a press."
+        },
+        "ecarte-poulie": {
+          "name": "Cable fly",
+          "tip": "Bring the hands together in an arc, squeezing the chest. Keep the elbows fixed and do not use momentum."
+        },
+        "pec-deck": {
+          "name": "Pec deck",
+          "tip": "Elbows at shoulder height, bring the arms together and squeeze the chest. Do not let the shoulders roll forward."
+        },
+        "tractions": {
+          "name": "Pull-ups",
+          "tip": "Pull the chest toward the bar, squeezing the shoulder blades. Avoid swinging and kipping."
+        },
+        "tirage-vertical": {
+          "name": "Lat pulldown",
+          "tip": "Pull the bar to the upper chest, leading with the elbows. Do not lean too far back."
+        },
+        "rowing-barre": {
+          "name": "Barbell row",
+          "tip": "Flat back, torso leaned over, pull the bar to the navel. Do not round the back or use momentum."
+        },
+        "rowing-haltere": {
+          "name": "One-arm dumbbell row",
+          "tip": "Flat back, pull the elbow toward the hip. Do not twist the torso to lift a heavier weight."
+        },
+        "tirage-horizontal": {
+          "name": "Seated cable row",
+          "tip": "Chest up, pull to the lower abdomen and squeeze the shoulder blades. Do not rock back and forth."
+        },
+        "rowing-inverse": {
+          "name": "Inverted row",
+          "tip": "Keep the body in a straight line and pull the chest to the bar. Do not let the hips sag."
+        },
+        "souleve-de-terre": {
+          "name": "Deadlift",
+          "tip": "Neutral back, bar close to the legs, push the floor away. Never round the lower back or pull with the arms."
+        },
+        "pullover-poulie": {
+          "name": "Cable pullover",
+          "tip": "Arms almost straight, bring the bar down toward the thighs, squeezing the lats. Do not bend the elbows."
+        },
+        "pullover-haltere": {
+          "name": "Dumbbell pullover",
+          "tip": "Arms almost straight, lower the dumbbell behind the head to a stretch. Do not arch the lower back."
+        },
+        "developpe-militaire": {
+          "name": "Overhead press",
+          "tip": "Brace abs and glutes, press the bar overhead. Do not arch the lower back."
+        },
+        "developpe-halteres-assis": {
+          "name": "Seated dumbbell shoulder press",
+          "tip": "Back supported, press the dumbbells overhead. Do not let the elbows drift too far back."
+        },
+        "pompes-pike": {
+          "name": "Pike push-ups",
+          "tip": "Hips high in an inverted V, lower the head between the hands. Do not put your weight on the neck."
+        },
+        "elevations-laterales": {
+          "name": "Lateral raises",
+          "tip": "Raise the arms to shoulder height with elbows slightly bent. Do not swing the body or shrug."
+        },
+        "elevations-laterales-poulie": {
+          "name": "Cable lateral raises",
+          "tip": "Raise the arm to horizontal with a soft elbow. Avoid leaning the torso or pulling with the hand."
+        },
+        "oiseau": {
+          "name": "Rear delt fly",
+          "tip": "Bent over with a flat back, open the arms out to the sides. Do not use the back or go too heavy."
+        },
+        "face-pull": {
+          "name": "Face pull",
+          "tip": "Pull the rope toward the face with elbows high, spreading the hands. Do not lean back."
+        },
+        "curl-barre": {
+          "name": "Barbell curl",
+          "tip": "Elbows pinned to the sides, curl the bar without momentum. Do not swing the torso."
+        },
+        "curl-halteres": {
+          "name": "Dumbbell curl",
+          "tip": "Elbows fixed at the sides, turn the palm up as you lift. Avoid momentum and elbows drifting forward."
+        },
+        "curl-marteau": {
+          "name": "Hammer curl",
+          "tip": "Palms facing each other, elbows fixed. Do not swing the body and control the descent."
+        },
+        "curl-incline": {
+          "name": "Incline dumbbell curl",
+          "tip": "Arms behind the body on an incline bench to stretch the biceps. Do not let the elbows drift forward."
+        },
+        "curl-poulie": {
+          "name": "Cable curl",
+          "tip": "Elbows pinned to the sides, squeeze at the top. Do not lean back to compensate."
+        },
+        "chin-up": {
+          "name": "Chin-up",
+          "tip": "Palms facing you, pull the chin over the bar. Avoid swinging and dropping down abruptly."
+        },
+        "developpe-serre": {
+          "name": "Close-grip bench press",
+          "tip": "Hands shoulder-width apart, elbows close to the body. Do not use too narrow a grip, which strains the wrists."
+        },
+        "barre-front": {
+          "name": "Skull crushers",
+          "tip": "Elbows pointing up and fixed, lower the bar toward the forehead. Do not let the elbows flare out."
+        },
+        "extension-poulie": {
+          "name": "Triceps pushdown",
+          "tip": "Elbows pinned to the sides, fully extend the arms. Do not move the shoulders or lean over the handle."
+        },
+        "extension-nuque-haltere": {
+          "name": "Overhead dumbbell triceps extension",
+          "tip": "Elbows close to the head, lower the dumbbell behind the neck. Do not let them flare out."
+        },
+        "pompes-diamant": {
+          "name": "Diamond push-ups",
+          "tip": "Hands close together under the chest, elbows near the body. Do not arch the lower back."
+        },
+        "dips-banc": {
+          "name": "Bench dips",
+          "tip": "Elbows pointing back, lower to 90 degrees at the elbows. Do not go too deep, which strains the shoulders."
+        },
+        "squat": {
+          "name": "Squat",
+          "tip": "Feet shoulder-width, sit back with the hips. Do not let the knees cave in and keep the back neutral."
+        },
+        "presse": {
+          "name": "Leg press",
+          "tip": "Feet shoulder-width, lower to 90 degrees at the knees. Do not lift the hips or lock out the knees."
+        },
+        "goblet-squat": {
+          "name": "Goblet squat",
+          "tip": "Dumbbell held at the chest, squat down keeping the torso upright. Do not let the heels lift."
+        },
+        "fentes-halteres": {
+          "name": "Dumbbell lunges",
+          "tip": "Long step, back knee toward the floor, torso upright. Do not let the front knee cave inward."
+        },
+        "squat-bulgare": {
+          "name": "Bulgarian split squat",
+          "tip": "Back foot on a bench, lower straight down. Do not let the front knee collapse inward."
+        },
+        "leg-extension": {
+          "name": "Leg extension",
+          "tip": "Extend the legs smoothly and squeeze at the top. Do not slam the knees into lockout."
+        },
+        "squat-poids-corps": {
+          "name": "Bodyweight squat",
+          "tip": "Chest up, knees in line with the feet. Do not lift the heels."
+        },
+        "fentes-poids-corps": {
+          "name": "Bodyweight lunges",
+          "tip": "Torso upright, lower the back knee toward the floor. Avoid the knee caving in and steps that are too short."
+        },
+        "souleve-roumain": {
+          "name": "Romanian deadlift",
+          "tip": "Legs almost straight, push the hips back, bar close to the legs. Never round the back."
+        },
+        "souleve-roumain-halteres": {
+          "name": "Dumbbell Romanian deadlift",
+          "tip": "Hips back, dumbbells along the legs to a hamstring stretch. Do not round the back."
+        },
+        "leg-curl": {
+          "name": "Leg curl",
+          "tip": "Curl the legs without lifting the hips. Do not use momentum."
+        },
+        "pont-une-jambe": {
+          "name": "Single-leg glute bridge",
+          "tip": "Drive through the heel and align hips and thigh. Do not arch the lower back."
+        },
+        "hip-thrust": {
+          "name": "Hip thrust",
+          "tip": "Upper back on the bench, drive through the heels and squeeze the glutes at the top. Do not arch the lower back."
+        },
+        "hip-thrust-haltere": {
+          "name": "Dumbbell hip thrust",
+          "tip": "Dumbbell on the hips, drive through the heels. Do not arch the lower back at the top."
+        },
+        "pont-fessier": {
+          "name": "Glute bridge",
+          "tip": "Drive through the heels and squeeze the glutes at the top. Do not arch the lower back."
+        },
+        "abduction-machine": {
+          "name": "Hip abduction machine",
+          "tip": "Open the legs without momentum, torso stable. Do not lean to cheat."
+        },
+        "kickback-poulie": {
+          "name": "Cable glute kickback",
+          "tip": "Push the leg back, squeezing the glute. Do not arch the lower back."
+        },
+        "mollets-debout": {
+          "name": "Standing calf raise",
+          "tip": "Rise onto the toes and pause at the top. Do not bounce."
+        },
+        "mollets-assis": {
+          "name": "Seated calf raise",
+          "tip": "Raise the heels as high as possible and lower to a full stretch. Avoid bouncing."
+        },
+        "mollets-halteres": {
+          "name": "Dumbbell calf raise",
+          "tip": "Rise onto the toes and pause at the top. Do not bounce."
+        },
+        "mollets-poids-corps": {
+          "name": "Bodyweight calf raise",
+          "tip": "On a step, stretch fully at the bottom and rise high. Do not bounce."
+        },
+        "gainage": {
+          "name": "Plank",
+          "tip": "Body in a straight line, abs and glutes tight. Do not let the hips sag or pike up."
+        },
+        "crunch": {
+          "name": "Crunch",
+          "tip": "Curl the torso up by contracting the abs, neck relaxed. Do not pull on the neck."
+        },
+        "releve-jambes": {
+          "name": "Leg raise",
+          "tip": "Raise the legs by tilting the pelvis, without momentum. Do not arch the lower back."
+        },
+        "roue-abdos": {
+          "name": "Ab wheel rollout",
+          "tip": "Brace and roll out slowly without arching the back. Do not go further than you can come back from."
+        },
+        "crunch-poulie": {
+          "name": "Cable crunch",
+          "tip": "Kneeling, curl the torso down by contracting the abs. Do not pull with the arms."
+        },
+        "developpe-elastique": {
+          "name": "Resistance band chest press",
+          "tip": "Anchor the band behind you and press forward, elbows at about 45 degrees. Do not shrug your shoulders and keep your torso steady."
+        },
+        "tirage-elastique": {
+          "name": "Resistance band row",
+          "tip": "Seated with legs extended, pull the band toward your lower belly and squeeze your shoulder blades. Do not lean back to pull."
+        },
+        "elevations-elastique": {
+          "name": "Resistance band lateral raise",
+          "tip": "Raise your arms out to the sides up to shoulder height, elbows slightly bent. Do not swing with your back."
+        },
+        "curl-elastique": {
+          "name": "Resistance band biceps curl",
+          "tip": "Keep your elbows pinned to your sides and curl the band toward your shoulders. Do not swing your torso and control the return."
+        },
+        "extension-elastique": {
+          "name": "Resistance band triceps extension",
+          "tip": "Keep your elbows fixed near your head or by your sides and fully extend your arms. Do not let your elbows flare out."
+        },
+        "squat-elastique": {
+          "name": "Resistance band squat",
+          "tip": "Stand on the band and sit your hips back, knees in line with your feet. Keep your back straight."
+        },
+        "swing-kettlebell": {
+          "name": "Kettlebell swing",
+          "tip": "Drive the kettlebell up with your hips, arms relaxed, to shoulder height. It is not a squat and your arms do not lift it."
+        },
+        "goblet-kettlebell": {
+          "name": "Kettlebell goblet squat",
+          "tip": "Hold the kettlebell against your chest and squat deep, elbows between your knees. Keep your chest up and heels on the floor."
+        },
+        "rowing-kettlebell": {
+          "name": "One-arm kettlebell row",
+          "tip": "With one hand on a bench and a flat back, pull the kettlebell toward your hip. Do not twist your torso or shrug."
+        },
+        "developpe-kettlebell": {
+          "name": "Kettlebell overhead press",
+          "tip": "Press the kettlebell straight up with a neutral wrist and braced abs. Do not arch your lower back to lift the weight."
+        },
+        "releve-jambes-suspendu": {
+          "name": "Hanging leg raise",
+          "tip": "Hang from the bar and raise your legs, straight or bent, curling your pelvis up. Avoid swinging."
+        },
+        "boxe-sac": {
+          "name": "Punching bag rounds",
+          "tip": "Work rounds of 2 to 3 minutes with a high guard, rotating from the hips. Do not drop your hands between punches."
+        },
+        "corde-a-sauter": {
+          "name": "Jump rope",
+          "tip": "Jump just off the floor on the balls of your feet, turning the rope with your wrists. Do not jump too high and stay relaxed."
+        },
+        "burpees": {
+          "name": "Burpees",
+          "tip": "Plank, push-up, then an explosive jump with arms overhead. Keep your core tight and do not let your hips sag."
+        }
+      },
+      "muscle_pectoraux": "Chest",
+      "muscle_dos": "Back",
+      "muscle_epaules": "Shoulders",
+      "muscle_biceps": "Biceps",
+      "muscle_triceps": "Triceps",
+      "muscle_quadriceps": "Quadriceps",
+      "muscle_ischios": "Hamstrings",
+      "muscle_fessiers": "Glutes",
+      "muscle_mollets": "Calves",
+      "muscle_abdos": "Abs",
+      "equip_barre": "Barbell",
+      "equip_halteres": "Dumbbells",
+      "equip_machine": "Machine",
+      "equip_poulie": "Cable",
+      "equip_poids-corps": "Bodyweight",
+      "kind_poly": "Compound",
+      "kind_iso": "Isolation",
+      "hub_title": "Bodybuilding",
+      "hub_tab_seance": "Session",
+      "hub_tab_programme": "Program",
+      "hub_tab_progres": "Progress",
+      "hub_tab_nutrition": "Nutrition",
+      "hub_perWeek_one": "{{count}} session per week",
+      "hub_perWeek_other": "{{count}} sessions per week",
+      "hub_welcome": "Your bodybuilding coach",
+      "hub_welcomeText": "Answer a few questions and we will prepare your training program and your nutrition.",
+      "hub_f1": "A tailor-made program, based on your equipment and your level",
+      "hub_f2": "Guided sessions, with a rest timer and recommended weights",
+      "hub_f3": "Your records and your progress, week after week",
+      "hub_f4": "What to eat, at what time and in what quantity",
+      "hub_build": "Create my program",
+      "hub_save": "Save",
+      "hub_updateTitle": "Adapt your program?",
+      "hub_updateText": "Your sessions per week, your location or your level have changed. We can rebuild your program accordingly.",
+      "hub_keep": "Keep current",
+      "hub_update": "Adapt",
+      "place": "Where do you train?",
+      "place_salle": "At the gym",
+      "place_maison": "At home with dumbbells",
+      "place_poids-corps": "No equipment",
+      "level": "Your level",
+      "level_debutant": "Beginner",
+      "level_intermediaire": "Intermediate",
+      "level_avance": "Advanced",
+      "levelHint_debutant": "Less than a year of regular training. Shorter sessions, basic movements.",
+      "levelHint_intermediaire": "One to three years of training. More volume and variety.",
+      "levelHint_avance": "More than three years of training. Full sessions and high volume.",
+      "split_full": "Full body",
+      "split_haut": "Upper body",
+      "split_bas": "Lower body",
+      "split_push": "Push",
+      "split_pull": "Pull",
+      "split_jambes": "Legs",
+      "freeSession": "Free session",
+      "td_inProgress": "Session in progress",
+      "td_setsDone": "{{done}} of {{all}} sets done",
+      "td_resume": "Resume session",
+      "td_next": "Next session",
+      "td_chosen": "Selected session",
+      "td_minutes": "About {{n}} min",
+      "td_exercises_one": "{{count}} exercise",
+      "td_exercises_other": "{{count}} exercises",
+      "td_more_one": "And {{count}} more exercise",
+      "td_more_other": "And {{count}} more exercises",
+      "td_start": "Start session",
+      "td_noProgram": "No program yet",
+      "td_noProgramHint": "We will create it for you in a moment, based on your profile.",
+      "td_create": "Create my program",
+      "td_other": "Do another session",
+      "td_free": "Free session",
+      "td_week": "This week",
+      "td_sessionsWeek": "sessions this week",
+      "td_streak_one": "week in a row",
+      "td_streak_other": "weeks in a row",
+      "td_month": "sessions in 30 days",
+      "td_total": "sessions in total",
+      "td_last": "Last session",
+      "td_min": "minutes",
+      "td_sets": "sets",
+      "td_volume": "kg lifted",
+      "td_food": "Your nutrition for today",
+      "td_protein": "{{n}} g of protein",
+      "td_foodHint": "See your typical day and your recipes",
+      "wk_add_exercise": "Add an exercise",
+      "wk_add_set": "Set",
+      "wk_back": "Back",
+      "wk_bw": "BW",
+      "wk_cancel": "Cancel",
+      "wk_close": "Close",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "Previous",
+      "wk_col_reps": "Reps",
+      "wk_col_sec": "Sec",
+      "wk_col_set": "Set",
+      "wk_discard": "Discard session",
+      "wk_discard_ok": "Discard",
+      "wk_discard_text": "The sets you entered will not be saved.",
+      "wk_discard_title": "Discard session?",
+      "wk_done_title": "Session complete",
+      "wk_empty_list_text": "Add a first exercise to start logging your sets.",
+      "wk_empty_list_title": "No exercises yet",
+      "wk_empty_text": "No set has been completed, the session will not be saved.",
+      "wk_empty_title": "Finish anyway?",
+      "wk_finish": "Finish",
+      "wk_finish_confirm_text_one": "{{count}} set is not completed and will not be saved.",
+      "wk_finish_confirm_text_other": "{{count}} sets are not completed and will not be saved.",
+      "wk_finish_confirm_title": "Finish anyway?",
+      "wk_last": "Last time",
+      "wk_last_none": "First time, choose a comfortable weight.",
+      "wk_menu": "Exercise options",
+      "wk_menu_down": "Move down",
+      "wk_menu_remove": "Remove from session",
+      "wk_menu_swap": "Replace",
+      "wk_menu_swap_sub": "Another exercise for the same muscle",
+      "wk_menu_tip": "Tip",
+      "wk_menu_up": "Move up",
+      "wk_min": "{{n}} min",
+      "wk_minimize": "Minimize session",
+      "wk_pick_all": "All",
+      "wk_pick_mine": "My equipment",
+      "wk_pick_none": "No exercise matches your search.",
+      "wk_pick_search": "Search for an exercise",
+      "wk_pick_title": "Choose an exercise",
+      "wk_pr_1rm": "Estimated 1RM {{kg}} kg",
+      "wk_pr_prev": "Previous {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "No new record this time, consistency always pays off in the end.",
+      "wk_prs_title": "Records broken",
+      "wk_remove_set": "Set",
+      "wk_rest_label": "Rest",
+      "wk_rest_label_ex": "Rest, {{name}}",
+      "wk_rest_minus": "Remove 15 seconds",
+      "wk_rest_pill": "Rest {{time}}",
+      "wk_rest_plus": "Add 15 seconds",
+      "wk_rest_skip": "Skip",
+      "wk_sec": "{{n}} s",
+      "wk_set_check": "Complete set {{n}}",
+      "wk_stat_exercises": "Exercises",
+      "wk_stat_sets": "Sets",
+      "wk_stat_time": "Duration",
+      "wk_stat_volume": "Volume (kg)",
+      "wk_swap_none": "No other exercise available with your equipment.",
+      "wk_target_reps": "{{min}} to {{max}} reps",
+      "wk_target_sec": "{{min}} to {{max}} s",
+      "pg_emptyTitle": "Your tailor-made program",
+      "pg_emptyText": "We prepare your sessions based on your profile: number of sessions, location, level and goal. You will be able to change everything afterwards.",
+      "pg_create": "Create my program",
+      "pg_perWeek_one": "{{count}} session per week",
+      "pg_perWeek_other": "{{count}} sessions per week",
+      "pg_summarySub": "Prepared from your profile, editable at any time.",
+      "pg_regenerate": "Regenerate",
+      "pg_library": "Library",
+      "pg_regenTitle": "Regenerate the program?",
+      "pg_regenText": "A new program will replace the current one, including your changes. Your session history is kept.",
+      "pg_regenConfirm": "Replace",
+      "pg_cancel": "Cancel",
+      "pg_sessionsTitle": "Your sessions",
+      "pg_minutes": "{{n}} min",
+      "pg_exercises_one": "{{count}} exercise",
+      "pg_exercises_other": "{{count}} exercises",
+      "pg_edit": "Edit session",
+      "pg_doneEditing": "Finish editing",
+      "pg_editHint": "Tap an exercise to adjust, replace or remove it.",
+      "pg_showExercises": "Show exercises",
+      "pg_hideExercises": "Hide exercises",
+      "pg_emptyDay": "No exercises in this session for now.",
+      "pg_addExercise": "Add an exercise",
+      "pg_startDay": "Start this session",
+      "pg_inProgress": "Session in progress",
+      "pg_seconds": "{{n}} s",
+      "pg_sets": "Sets",
+      "pg_repsMin": "Min reps",
+      "pg_repsMax": "Max reps",
+      "pg_holdMin": "Min duration",
+      "pg_holdMax": "Max duration",
+      "pg_rest": "Rest",
+      "pg_moveUp": "Move up",
+      "pg_moveDown": "Move down",
+      "pg_replace": "Replace with",
+      "pg_kindPoly": "Compound",
+      "pg_kindIso": "Isolation",
+      "pg_remove": "Remove from session",
+      "pr_emptyTitle": "Your progress starts here",
+      "pr_emptyText": "Finish your first session to see your records, your sets per muscle and your consistency week after week.",
+      "pr_thisWeek": "This week",
+      "pr_sessionsWord_one": "session",
+      "pr_sessionsWord_other": "sessions",
+      "pr_weekDone": "Weekly goal reached, well done.",
+      "pr_weekLeft_one": "{{count}} more session to reach your goal.",
+      "pr_weekLeft_other": "{{count}} more sessions to reach your goal.",
+      "pr_streak_one": "Week in a row",
+      "pr_streak_other": "Weeks in a row",
+      "pr_month": "Sessions in 30 days",
+      "pr_weekVolume": "Weekly volume",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "Sets per muscle this week",
+      "pr_setsHint": "Aim for {{min}} to {{max}} sets per muscle per week to progress. Secondary muscles count as half a set.",
+      "pr_setsValue": "{{n}} sets",
+      "pr_records": "Records",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "Estimated 1RM",
+      "pr_weight": "Body weight",
+      "pr_weightEmpty": "Log at least two weigh-ins in your profile to track your weight over time.",
+      "pr_weightSince": "Since {{date}}",
+      "pr_history": "History",
+      "pr_minutes": "{{n}} min",
+      "pr_sets_one": "{{count}} set",
+      "pr_sets_other": "{{count}} sets",
+      "pr_minLabel": "Minutes",
+      "pr_setsLabel": "Sets",
+      "pr_volumeKg": "Volume (kg)",
+      "pr_volumeTons": "Volume (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} reps",
+      "pr_setSec": "{{s}} s",
+      "pr_delete": "Delete this session",
+      "pr_deleteTitle": "Delete this session?",
+      "pr_deleteText": "The session and its sets will be removed from your history. This action is permanent.",
+      "pr_deleteConfirm": "Delete",
+      "pr_cancel": "Cancel",
+      "ed_equipment": "Equipment",
+      "ed_type": "Type",
+      "ed_kindPoly": "Compound",
+      "ed_kindIso": "Isolation",
+      "ed_tip": "The tip",
+      "ed_emptyTitle": "Not performed yet",
+      "ed_emptyText": "Do this exercise during a session to track your record and progress here.",
+      "ed_record": "Your record",
+      "ed_oneRm": "Estimated 1RM",
+      "ed_bestSet": "Best set",
+      "ed_sessions_one": "Session",
+      "ed_sessions_other": "Sessions",
+      "ed_chartRm": "Estimated 1RM progress",
+      "ed_chartSec": "Hold duration progress",
+      "ed_recent": "Recent sessions",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} reps",
+      "ed_setSec": "{{s}} s",
+      "ed_setSecKg": "{{s}} s, {{kg}} kg",
+      "muscle_cardio": "Cardio",
+      "equip_kettlebell": "Kettlebell",
+      "equip_elastique": "Resistance band(s)",
+      "equip_sac": "Punching bag",
+      "equip_corde": "Jump rope",
+      "pf2_step": "Step {{n}} of {{total}}",
+      "pf2_next": "Continue",
+      "pf2_back": "Back",
+      "pf2_edit": "Edit",
+      "pf2_required": "Enter your sex, age, height and weight to continue.",
+      "pf2_toFill": "To complete",
+      "pf2_s_you": "You",
+      "pf2_s_goal": "Goal",
+      "pf2_s_gear": "Equipment",
+      "pf2_s_week": "Week and schedule",
+      "pf2_s_recap": "Summary",
+      "pf2_sub_you": "To calculate your needs and track your progress.",
+      "pf2_sub_goal": "What you want to achieve, and at what pace.",
+      "pf2_sub_gear": "Where you train and with what.",
+      "pf2_sub_week": "Your training days, your sleep and your typical day.",
+      "pf2_sub_recap": "Check your choices, you can change them at any time.",
+      "pf2_ageN": "{{n}} years old",
+      "pf2_cmN": "{{n}} cm",
+      "pf2_kgN": "{{n}} kg",
+      "pf2_fatN": "{{n}}% body fat",
+      "pf2_focus": "Priority muscles",
+      "pf2_focusAll": "Whole body",
+      "pf2_focusHint": "Whole body, or up to 3 muscles to improve first.",
+      "pf2_focusMax": "3 muscles at most. Remove one to pick another.",
+      "pf2_place_maison": "At home",
+      "pf2_place_mixte": "Both",
+      "pf2_gymDays": "Gym sessions per week",
+      "pf2_gymN": "{{n}} at the gym",
+      "pf2_home": "Your equipment at home",
+      "pf2_item_tapis": "Mat",
+      "pf2_item_traction": "Pull-up bar",
+      "pf2_item_banc": "Bench",
+      "pf2_item_elastiques": "Resistance bands",
+      "pf2_item_sac": "Punching bag",
+      "pf2_item_corde": "Jump rope",
+      "pf2_itemsN_one": "{{count}} item of equipment",
+      "pf2_itemsN_other": "{{count}} items of equipment",
+      "pf2_dumbbells": "Dumbbells",
+      "pf2_db_aucun": "None",
+      "pf2_db_fixes": "Fixed weights",
+      "pf2_db_disques": "With plates",
+      "pf2_fixesHint": "Add the weight of each pair of dumbbells you own.",
+      "pf2_addKg": "Weight in kg",
+      "pf2_add": "Add",
+      "pf2_handle": "Weight of one handle",
+      "pf2_bar": "Long barbell",
+      "pf2_barOwned": "I have a long barbell",
+      "pf2_barKg": "Barbell weight",
+      "pf2_plates": "Your plates",
+      "pf2_platesHint": "Enter the total number of plates of each weight. They are used for both the dumbbells and the barbell.",
+      "pf2_kettlebells": "Kettlebells",
+      "pf2_preview": "What you can lift",
+      "pf2_preview_db_one": "With your dumbbells: {{min}} kg (1 possible load)",
+      "pf2_preview_db_other": "With your dumbbells: from {{min}} to {{max}} kg ({{count}} possible loads)",
+      "pf2_preview_bar_one": "With your barbell: {{min}} kg (1 possible load)",
+      "pf2_preview_bar_other": "With your barbell: from {{min}} to {{max}} kg ({{count}} possible loads)",
+      "pf2_preview_kb_one": "With your kettlebells: {{min}} kg (1 possible load)",
+      "pf2_preview_kb_other": "With your kettlebells: from {{min}} to {{max}} kg ({{count}} possible loads)",
+      "pf2_previewNone": "Add plates to see the possible loads.",
+      "pf2_days": "Training days",
+      "pf2_daysCount_one": "{{count}} session per week",
+      "pf2_daysCount_other": "{{count}} sessions per week",
+      "pf2_restWarn": "{{n}} training days in a row is a lot. Keep at least one rest day to recover well.",
+      "pf2_duration": "Session length",
+      "pf2_sleepBlock": "Sleep",
+      "pf2_sleepHour": "Bedtime",
+      "pf2_sleep": "{{n}} h of sleep",
+      "pf2_sleepShort": "Under 7 h is short for recovering and making progress.",
+      "pf2_work": "I have work hours",
+      "pf2_workStart": "Work start",
+      "pf2_workEnd": "Work end",
+      "pf2_best": "Best times to train",
+      "pf2_bestHint": "Tap a time to select it, or set it yourself.",
+      "pf2_bestNone": "No ideal slot with these hours, choose your time below.",
+      "pf2_why_pic": "{{h}}, when you are at your peak",
+      "pf2_why_matin": "{{h}}, in the morning",
+      "pf2_why_soir": "{{h}}, in the evening",
+      "pf2_why_apresTravail": "{{h}}, right after work",
+      "pf2_atHour": "Session at {{h}}",
+      "pf2_wakeSleep": "Wake {{w}}, bed {{s}}",
+      "pf2_mealsN": "{{n}} meals a day",
+      "v2_salle": "Gym",
+      "v2_maison": "Home",
+      "v2_possible": "Possible: {{kg}} kg",
+      "v2_sideDumbbell": "On each dumbbell, per side: {{list}} kg",
+      "v2_sideBar": "Per side of the barbell: {{list}} kg",
+      "v2_music": "Music",
+      "v2_musicHint": "Music keeps playing in the background during your session.",
+      "v2_restDay": "Rest day",
+      "v2_restDayHint": "Your muscles are built during recovery.",
+      "v2_restTip1": "Drink at least 2 liters of water during the day.",
+      "v2_restTip2": "Aim for 7 to 9 hours of sleep tonight.",
+      "v2_restTip3": "A 30-minute walk helps you recover.",
+      "v2_nextSession": "Next session: {{weekday}}, {{name}}",
+      "v2_trainAnyway": "Train anyway",
+      "v2_tired": "{{muscles}} still recovering ({{h}} h)",
+      "v2_insteadDo": "Do {{name}} instead",
+      "v2_recovery": "Recovery",
+      "v2_seeAll": "See all",
+      "v2_seeLess": "See less",
+      "v2_ready": "Ready",
+      "v2_hoursLeft": "{{n}} h left",
+      "v2_allRested": "All your muscles are rested",
+      "v2_bestTime": "Best time to train",
+      "v2_why_pic": "Your strength and flexibility are at their highest.",
+      "v2_why_matin": "Well awake, with the day ahead of you.",
+      "v2_why_soir": "Early enough to sleep well afterwards.",
+      "v2_why_apresTravail": "Right after work, to unwind.",
+      "v2_alsoGood": "Also good:",
+      "v2_bedtime": "Bedtime at {{hour}} for {{n}} h of sleep",
+      "v2_useThis": "Use this time",
+      "v2_usingThis": "This is your current time",
+      "v2_yourWeek": "Your week",
+      "v2_rest": "Rest",
+      "v2_today": "Today",
+      "place_mixte": "Gym and home"
     }
   },
   "counts": {

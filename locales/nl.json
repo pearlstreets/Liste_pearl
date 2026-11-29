@@ -1175,7 +1175,8 @@
     "nav": {
       "week": "Mijn week",
       "shop": "Boodschappen",
-      "discover": "Recepten"
+      "discover": "Recepten",
+      "muscu": "Fitness"
     },
     "common": {
       "back": "Terug",
@@ -2054,6 +2055,794 @@
       "fillCart": "{{name}}-winkelwagen vullen",
       "done": "Klaar",
       "error": "Er is een fout opgetreden, probeer het opnieuw."
+    },
+    "muscu": {
+      "title": "Spieropbouw en voeding",
+      "subtitle": "Uw ideale gewicht, uw behoeften van de dag en wat u wanneer en in welke hoeveelheid moet eten om uw doel te bereiken.",
+      "formTitle": "Uw sportprofiel",
+      "formHint": "Deze gegevens blijven op uw telefoon. Hoe nauwkeuriger ze zijn, hoe beter het programma past.",
+      "bodyFat": "Vetpercentage in % (optioneel)",
+      "bodyFatPlaceholder": "Bijvoorbeeld 18",
+      "bodyFatHint": "Als u het kent (weegschaal, huidplooimeter, check-up). Anders schatten wij het.",
+      "goal": "Uw doel",
+      "goal_masse": "Bulken",
+      "goal_seche": "Cutten",
+      "goal_recompo": "Recompositie",
+      "goal_maintien": "Onderhoud",
+      "goalHint_masse": "Spieren opbouwen met een lichte calorieoverschot, zonder te veel vet aan te komen.",
+      "goalHint_seche": "Vet verliezen met behoud van uw spieren, dankzij een beheerst tekort en veel eiwitten.",
+      "goalHint_recompo": "Een beetje vet verliezen en tegelijk spieren opbouwen, met bijna stabiel gewicht.",
+      "goalHint_maintien": "Uw gewicht behouden en uw trainingen ondersteunen.",
+      "pace": "Tempo",
+      "pace_doux": "Rustig",
+      "pace_standard": "Standaard",
+      "pace_rapide": "Snel",
+      "training": "Uw trainingen",
+      "trainDays": "Sessies per week",
+      "trainMin": "Duur van een sessie",
+      "minutes": "{{n}} min",
+      "trainHour": "Tijd van de sessie",
+      "wakeHour": "Tijd van opstaan",
+      "job": "Uw dag",
+      "job_assis": "Vooral zittend",
+      "job_debout": "Vaak staand",
+      "job_physique": "Fysiek werk",
+      "meals": "Maaltijden per dag",
+      "seePlan": "Mijn programma bekijken",
+      "missing": "Geef uw geslacht, leeftijd, lengte en gewicht op.",
+      "edit": "Wijzigen",
+      "summary": "{{sex}}, {{age}} jaar, {{h}} cm, {{w}} kg, {{n}} sessies per week",
+      "body": "Uw lichaam",
+      "bmi": "BMI",
+      "bmi_maigreur": "Ondergewicht",
+      "bmi_normal": "Normaal gewicht",
+      "bmi_surpoids": "Overgewicht",
+      "bmi_obesite": "Obesitas",
+      "ideal": "Ideaal gewicht",
+      "healthy": "Gezond bereik {{min}} tot {{max}} kg",
+      "fat": "Vetpercentage",
+      "estimated": "Geschat",
+      "lean": "Vetvrije massa",
+      "kg": "{{n}} kg",
+      "idealNote": "Het ideale gewicht is het gemiddelde van de formules van Lorentz en Devine. Met veel spieren blijft een hoger gewicht gezond: kijk liever naar het vetpercentage.",
+      "target": "Uw doel",
+      "targetWeight": "Streefgewicht",
+      "duration": "Geschatte duur",
+      "weeks_one": "{{count}} week",
+      "weeks_other": "{{count}} weken",
+      "reach": "Rond {{date}}",
+      "noChange": "Het gewicht verandert weinig, het lichaam wel",
+      "perWeek": "Per week",
+      "maintenance": "Onderhoud",
+      "kcal": "{{n}} kcal",
+      "bmr": "Basaal metabolisme {{n}} kcal",
+      "targetNote_masse": "Streef naar een langzame toename: daarboven komt er vooral vet bij.",
+      "targetNote_seche": "Het streefgewicht is berekend om uw vetvrije massa te behouden met een laag, duurzaam vetpercentage.",
+      "targetNote_recompo": "Uw gewicht blijft dichtbij, het vetpercentage daalt en de spiermassa stijgt. Volg uw tailleomvang.",
+      "targetNote_maintien": "Eet op uw onderhoudsniveau en pas aan als uw gewicht meer dan 1 kg verandert.",
+      "daily": "Uw behoeften van de dag",
+      "dailyHint": "Meer koolhydraten op trainingsdagen, minder op rustdagen, hetzelfde totaal over de week.",
+      "trainDay": "Trainingsdag",
+      "restDay": "Rustdag",
+      "protein": "Eiwitten",
+      "carbs": "Koolhydraten",
+      "lipids": "Vetten",
+      "g": "{{n}} g",
+      "extras": "Vezels {{fiber}} g, water {{water}} liter, eiwitten {{pkg}} g per kg.",
+      "dayPlan": "Uw typische dag",
+      "dayPlanHint": "Tijden, voedingsmiddelen en grammen om aan uw behoeften te voldoen.",
+      "meal_petitdej": "Ontbijt",
+      "meal_collation": "Tussendoortje",
+      "meal_dejeuner": "Lunch",
+      "meal_diner": "Avondeten",
+      "meal_coucher": "Voor het slapen",
+      "meal_pre": "Voor de training",
+      "meal_post": "Na de training",
+      "badge_pre": "Voor de training",
+      "badge_post": "Na de training",
+      "mealMacros": "{{kcal}} kcal, eiwitten {{p}} g, koolhydraten {{c}} g, vetten {{f}} g",
+      "grams": "{{g}} g {{name}}",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "(rauw gewicht)",
+      "swaps": "Of {{list}}",
+      "dayTotal": "Totaal van de dag {{kcal}} kcal, eiwitten {{p}} g, koolhydraten {{c}} g, vetten {{f}} g",
+      "recipes": "Passende recepten",
+      "recipesHint": "Eiwitrijke recepten uit de app, met de portie die bij uw maaltijd past.",
+      "recipesFor": "{{meal}}, ongeveer {{kcal}} kcal en {{p}} g eiwitten",
+      "recipeMeta_one": "{{n}} portie, {{kcal}} kcal, {{p}} g eiwitten",
+      "recipeMeta_other": "{{n}} porties, {{kcal}} kcal, {{p}} g eiwitten",
+      "tracking": "Gewichtsverloop",
+      "trackingHint": "Weeg uzelf 's ochtends nuchter, 2 tot 3 keer per week.",
+      "weightToday": "Gewicht van vandaag in kg",
+      "add": "Toevoegen",
+      "remove": "Deze weging verwijderen",
+      "trend": "{{change}} kg in {{days}} dagen, oftewel {{perWeek}} kg per week",
+      "trendEmpty": "Na een week wegen vergelijken wij uw voortgang met het doel en zeggen wij of u moet bijsturen.",
+      "advice_ok": "U zit op het juiste tempo, ga zo door.",
+      "advice_plus": "Het gaat langzamer dan gepland: voeg ongeveer {{n}} kcal per dag toe, vooral aan koolhydraten.",
+      "advice_moins": "Het gaat sneller dan gepland: haal ongeveer {{n}} kcal per dag weg, vooral aan koolhydraten of vetten.",
+      "tips": "De juiste gewoonten",
+      "tip_protein": "Eiwitten bij elke maaltijd, 20 tot 40 g, verdeeld over de dag.",
+      "tip_timing": "Een maaltijd met koolhydraten en eiwitten 1,5 uur voor de training, en nog een binnen het uur erna.",
+      "tip_sleep": "Slaap 7 tot 9 uur: spieren groeien tijdens het herstel.",
+      "tip_water": "Drink regelmatig, meer op trainingsdagen.",
+      "tip_adjust": "Pas elke 15 dagen aan op basis van uw gewicht en uw spiegelbeeld, niet van dag tot dag.",
+      "disclaimer": "Indicatieve schatting, geen medisch advies. Bij gezondheidsproblemen, zwangerschap of behandeling vraagt u advies aan een professional.",
+      "ex": {
+        "developpe-couche": {
+          "name": "Bankdrukken met barbell",
+          "tip": "Schouderbladen samen, laat de stang zakken tot onderaan de borst. Veer niet op de borst en houd uw billen op de bank."
+        },
+        "developpe-incline-barre": {
+          "name": "Incline bankdrukken met barbell",
+          "tip": "Bank op ongeveer 30 graden, stang naar de bovenborst. Vermijd een overdreven holle rug of een te steile bank."
+        },
+        "developpe-couche-halteres": {
+          "name": "Bankdrukken met dumbbells",
+          "tip": "Laat de dumbbells zakken tot borsthoogte, ellebogen op ongeveer 45 graden. Laat de ellebogen niet naar 90 graden uitwijken."
+        },
+        "developpe-incline-halteres": {
+          "name": "Incline dumbbell press",
+          "tip": "Duw omhoog en breng de dumbbells bovenaan licht naar elkaar toe. Zak niet te diep, dat belast de schouders."
+        },
+        "developpe-machine": {
+          "name": "Chest press machine",
+          "tip": "Stel het zitje zo in dat de handgrepen op borsthoogte zitten. Strek de ellebogen bovenaan niet ruw door."
+        },
+        "dips": {
+          "name": "Dips",
+          "tip": "Leun met de romp naar voren en zak tot 90 graden in de ellebogen. Zak niet te diep, dat belast de schouders."
+        },
+        "pompes": {
+          "name": "Push-ups",
+          "tip": "Houd het lichaam strak van hoofd tot hielen. Laat de onderrug niet doorzakken en het bekken niet zakken."
+        },
+        "ecarte-halteres": {
+          "name": "Dumbbell flyes",
+          "tip": "Ellebogen licht gebogen, open in een boog tot u rek voelt. Ga niet te diep en maak er geen duwbeweging van."
+        },
+        "ecarte-poulie": {
+          "name": "Cable flyes",
+          "tip": "Breng de handen in een boog samen en span de borst aan. Houd de ellebogen vast en gebruik geen zwaai."
+        },
+        "pec-deck": {
+          "name": "Pec deck",
+          "tip": "Ellebogen op schouderhoogte, breng de armen samen en span de borst aan. Rol de schouders niet naar voren."
+        },
+        "tractions": {
+          "name": "Optrekken",
+          "tip": "Trek de borst naar de stang en breng de schouderbladen samen. Vermijd zwaaien en momentum."
+        },
+        "tirage-vertical": {
+          "name": "Lat pulldown",
+          "tip": "Trek de stang naar de bovenborst en leid met de ellebogen. Leun niet te ver achterover."
+        },
+        "rowing-barre": {
+          "name": "Barbell row",
+          "tip": "Rechte rug, romp voorovergebogen, trek de stang naar de navel. Rond de rug niet af en gebruik geen momentum."
+        },
+        "rowing-haltere": {
+          "name": "Eenarmig roeien met dumbbell",
+          "tip": "Rechte rug, trek de elleboog naar de heup. Draai de romp niet om meer gewicht te tillen."
+        },
+        "tirage-horizontal": {
+          "name": "Zittend roeien aan de kabel",
+          "tip": "Borst omhoog, trek naar de onderbuik en breng de schouderbladen samen. Schommel niet heen en weer."
+        },
+        "rowing-inverse": {
+          "name": "Inverted row",
+          "tip": "Houd het lichaam in één lijn en trek de borst naar de stang. Laat het bekken niet zakken."
+        },
+        "souleve-de-terre": {
+          "name": "Deadlift",
+          "tip": "Neutrale rug, stang dicht bij de benen, duw de vloer weg. Rond de onderrug nooit af en trek niet met de armen."
+        },
+        "pullover-poulie": {
+          "name": "Kabel pullover",
+          "tip": "Armen bijna gestrekt, breng de stang naar de bovenbenen en span de rug aan. Buig de ellebogen niet."
+        },
+        "pullover-haltere": {
+          "name": "Dumbbell pullover",
+          "tip": "Armen bijna gestrekt, laat de dumbbell achter het hoofd zakken tot rek. Maak geen holle rug."
+        },
+        "developpe-militaire": {
+          "name": "Military press",
+          "tip": "Span buik en billen aan, duw de stang boven het hoofd. Maak geen holle onderrug."
+        },
+        "developpe-halteres-assis": {
+          "name": "Zittend schouderdrukken met dumbbells",
+          "tip": "Rug ondersteund, duw de dumbbells boven het hoofd. Laat de ellebogen niet te ver naar achteren gaan."
+        },
+        "pompes-pike": {
+          "name": "Pike push-ups",
+          "tip": "Heupen hoog in een omgekeerde V, zak met het hoofd tussen de handen. Leg het gewicht niet op de nek."
+        },
+        "elevations-laterales": {
+          "name": "Laterale raises",
+          "tip": "Til de armen tot schouderhoogte, ellebogen licht gebogen. Zwaai niet met het lichaam en trek de schouders niet op."
+        },
+        "elevations-laterales-poulie": {
+          "name": "Laterale raises aan de kabel",
+          "tip": "Til de arm tot horizontaal met een soepele elleboog. Vermijd de romp te kantelen en met de hand te trekken."
+        },
+        "oiseau": {
+          "name": "Reverse flyes met dumbbells",
+          "tip": "Voorovergebogen met rechte rug, open de armen naar de zijkant. Help niet mee met de rug en kies het gewicht niet te zwaar."
+        },
+        "face-pull": {
+          "name": "Face pull",
+          "tip": "Trek het touw met hoge ellebogen naar het gezicht en spreid de handen. Leun niet achterover."
+        },
+        "curl-barre": {
+          "name": "Barbell curl",
+          "tip": "Ellebogen tegen het lichaam, til de stang zonder momentum. Zwaai de romp niet."
+        },
+        "curl-halteres": {
+          "name": "Dumbbell curl",
+          "tip": "Ellebogen vast langs het lichaam, draai de handpalm omhoog tijdens het heffen. Vermijd momentum en ellebogen die naar voren schuiven."
+        },
+        "curl-marteau": {
+          "name": "Hammer curl",
+          "tip": "Handpalmen naar elkaar toe, ellebogen vast. Zwaai niet met het lichaam en beheers de neerwaartse beweging."
+        },
+        "curl-incline": {
+          "name": "Incline dumbbell curl",
+          "tip": "Armen achter het lichaam op een incline bank om de biceps te rekken. Laat de ellebogen niet naar voren schuiven."
+        },
+        "curl-poulie": {
+          "name": "Kabel curl",
+          "tip": "Ellebogen tegen het lichaam, span bovenaan aan. Leun niet achterover om te compenseren."
+        },
+        "chin-up": {
+          "name": "Chin-up",
+          "tip": "Handpalmen naar u toe, trek de kin boven de stang. Vermijd zwaaien en abrupt zakken."
+        },
+        "developpe-serre": {
+          "name": "Close-grip bankdrukken",
+          "tip": "Handen op schouderbreedte, ellebogen dicht bij het lichaam. Kies geen te smalle greep, dat belast de polsen."
+        },
+        "barre-front": {
+          "name": "Skull crushers",
+          "tip": "Ellebogen wijzen naar het plafond en blijven vast, zak naar het voorhoofd. Laat de ellebogen niet uitwijken."
+        },
+        "extension-poulie": {
+          "name": "Triceps pushdown",
+          "tip": "Ellebogen tegen het lichaam, strek de armen volledig. Beweeg de schouders niet en leun niet over de greep."
+        },
+        "extension-nuque-haltere": {
+          "name": "Triceps extension boven het hoofd met dumbbell",
+          "tip": "Ellebogen dicht bij het hoofd, laat de dumbbell achter de nek zakken. Laat ze niet uitwijken."
+        },
+        "pompes-diamant": {
+          "name": "Diamond push-ups",
+          "tip": "Handen dicht bij elkaar onder de borst, ellebogen dicht bij het lichaam. Maak geen holle onderrug."
+        },
+        "dips-banc": {
+          "name": "Bankdips",
+          "tip": "Ellebogen naar achteren, zak tot 90 graden in de ellebogen. Zak niet te diep, dat belast de schouder."
+        },
+        "squat": {
+          "name": "Squat",
+          "tip": "Voeten op schouderbreedte, duw de heupen naar achteren. Laat de knieën niet naar binnen zakken en houd de rug neutraal."
+        },
+        "presse": {
+          "name": "Leg press",
+          "tip": "Voeten op schouderbreedte, zak tot 90 graden in de knieën. Til het bekken niet op en strek de knieën niet volledig vast."
+        },
+        "goblet-squat": {
+          "name": "Goblet squat",
+          "tip": "Dumbbell tegen de borst, zak met een rechte romp. Til de hielen niet op."
+        },
+        "fentes-halteres": {
+          "name": "Lunges met dumbbells",
+          "tip": "Grote stap, achterste knie naar de vloer, romp rechtop. Laat de voorste knie niet naar binnen zakken."
+        },
+        "squat-bulgare": {
+          "name": "Bulgarian split squat",
+          "tip": "Achterste voet op de bank, zak recht naar beneden. Laat de voorste knie niet naar binnen inzakken."
+        },
+        "leg-extension": {
+          "name": "Leg extension",
+          "tip": "Strek de benen vloeiend en span bovenaan aan. Sla de knieën niet ruw in het slot."
+        },
+        "squat-poids-corps": {
+          "name": "Squat zonder gewicht",
+          "tip": "Borst omhoog, knieën in lijn met de voeten. Til de hielen niet op."
+        },
+        "fentes-poids-corps": {
+          "name": "Lunges zonder gewicht",
+          "tip": "Romp rechtop, zak met de achterste knie naar de vloer. Vermijd een knie die naar binnen zakt en te korte stappen."
+        },
+        "souleve-roumain": {
+          "name": "Roemeense deadlift",
+          "tip": "Benen bijna gestrekt, heupen naar achteren, stang dicht bij de benen. Rond de rug nooit af."
+        },
+        "souleve-roumain-halteres": {
+          "name": "Roemeense deadlift met dumbbells",
+          "tip": "Heupen naar achteren, dumbbells langs de benen tot rek in de hamstrings. Rond de rug niet af."
+        },
+        "leg-curl": {
+          "name": "Leg curl",
+          "tip": "Buig de benen zonder de heupen op te tillen. Gebruik geen momentum."
+        },
+        "pont-une-jambe": {
+          "name": "Eenbenige glute bridge",
+          "tip": "Duw door de hiel en lijn bekken en dij uit. Maak geen holle onderrug."
+        },
+        "hip-thrust": {
+          "name": "Hip thrust",
+          "tip": "Bovenrug op de bank, duw door de hielen en span de billen bovenaan aan. Maak geen holle onderrug."
+        },
+        "hip-thrust-haltere": {
+          "name": "Hip thrust met dumbbell",
+          "tip": "Dumbbell op de heupen, duw door de hielen. Maak bovenaan geen holle onderrug."
+        },
+        "pont-fessier": {
+          "name": "Glute bridge",
+          "tip": "Duw door de hielen en span de billen bovenaan aan. Maak geen holle onderrug."
+        },
+        "abduction-machine": {
+          "name": "Abductiemachine",
+          "tip": "Open de benen zonder momentum, romp stabiel. Kantel de romp niet om te vals te spelen."
+        },
+        "kickback-poulie": {
+          "name": "Cable kickback",
+          "tip": "Duw het been naar achteren en span de bil aan. Maak geen holle onderrug."
+        },
+        "mollets-debout": {
+          "name": "Staande kuitheffingen",
+          "tip": "Kom op de tenen en pauzeer bovenaan. Veer niet."
+        },
+        "mollets-assis": {
+          "name": "Zittende kuitheffingen",
+          "tip": "Til de hielen zo hoog mogelijk en zak tot volledige rek. Vermijd veren."
+        },
+        "mollets-halteres": {
+          "name": "Kuitheffingen met dumbbells",
+          "tip": "Kom op de tenen en pauzeer bovenaan. Veer niet."
+        },
+        "mollets-poids-corps": {
+          "name": "Kuitheffingen zonder gewicht",
+          "tip": "Op een trede, rek onderaan volledig en kom hoog omhoog. Veer niet."
+        },
+        "gainage": {
+          "name": "Plank",
+          "tip": "Lichaam in één lijn, buik en billen aangespannen. Laat het bekken niet zakken of omhoog gaan."
+        },
+        "crunch": {
+          "name": "Crunch",
+          "tip": "Rol de romp op door de buikspieren aan te spannen, nek ontspannen. Trek niet aan de nek."
+        },
+        "releve-jambes": {
+          "name": "Leg raise",
+          "tip": "Til de benen door het bekken te kantelen, zonder momentum. Maak geen holle onderrug."
+        },
+        "roue-abdos": {
+          "name": "Ab wheel rollout",
+          "tip": "Span aan en rol langzaam uit zonder holle rug. Ga niet verder dan u terug kunt komen."
+        },
+        "crunch-poulie": {
+          "name": "Cable crunch",
+          "tip": "Op de knieën, rol de romp naar beneden door de buikspieren aan te spannen. Trek niet met de armen."
+        },
+        "developpe-elastique": {
+          "name": "Borstpress met weerstandsband",
+          "tip": "Bevestig de band achter u en duw naar voren, ellebogen op ongeveer 45 graden. Trek de schouders niet op en houd de romp stabiel."
+        },
+        "tirage-elastique": {
+          "name": "Roeien met weerstandsband",
+          "tip": "Zit met gestrekte benen en trek de band naar de onderbuik terwijl u de schouderbladen samenknijpt. Leun niet achterover."
+        },
+        "elevations-elastique": {
+          "name": "Zijwaartse raises met weerstandsband",
+          "tip": "Til de armen zijwaarts tot schouderhoogte, ellebogen licht gebogen. Geef geen zwaai met uw rug."
+        },
+        "curl-elastique": {
+          "name": "Biceps curl met weerstandsband",
+          "tip": "Ellebogen tegen het lichaam, rol de band naar de schouders. Zwaai niet met uw romp en beheers de terugweg."
+        },
+        "extension-elastique": {
+          "name": "Triceps extensie met weerstandsband",
+          "tip": "Ellebogen vast bij het hoofd of langs het lichaam, strek de armen volledig. Laat de ellebogen niet uitzwaaien."
+        },
+        "squat-elastique": {
+          "name": "Squat met weerstandsband",
+          "tip": "Ga op de band staan en zak door uw heupen naar achteren te duwen, knieën in lijn met de voeten. Houd uw rug recht."
+        },
+        "swing-kettlebell": {
+          "name": "Kettlebell swing",
+          "tip": "Drijf de kettlebell met uw heupen omhoog tot schouderhoogte, armen ontspannen. Het is geen squat en uw armen tillen niet."
+        },
+        "goblet-kettlebell": {
+          "name": "Kettlebell goblet squat",
+          "tip": "Houd de kettlebell tegen uw borst en zak diep, ellebogen tussen de knieën. Borst rechtop en hielen op de grond."
+        },
+        "rowing-kettlebell": {
+          "name": "Kettlebell roeien met één arm",
+          "tip": "Eén hand op de bank en een vlakke rug, trek de kettlebell naar uw heup. Draai uw romp niet en trek uw schouder niet op."
+        },
+        "developpe-kettlebell": {
+          "name": "Kettlebell schouderpress",
+          "tip": "Duw de kettlebell recht omhoog met een rechte pols en aangespannen buik. Maak geen holle rug om het gewicht te tillen."
+        },
+        "releve-jambes-suspendu": {
+          "name": "Hangend benen optillen",
+          "tip": "Hang aan de stang en til de benen gestrekt of gebogen op door het bekken in te rollen. Vermijd zwaaien."
+        },
+        "boxe-sac": {
+          "name": "Rondes op de bokszak",
+          "tip": "Doe rondes van 2 tot 3 minuten met hoge dekking en draai vanuit de heupen. Laat uw handen tussen de slagen niet zakken."
+        },
+        "corde-a-sauter": {
+          "name": "Touwtjespringen",
+          "tip": "Spring net boven de grond op de voorvoet en draai het touw met uw polsen. Spring niet te hoog en blijf ontspannen."
+        },
+        "burpees": {
+          "name": "Burpees",
+          "tip": "Plank, push-up en dan een explosieve sprong met de armen omhoog. Houd uw buik aangespannen en laat uw heupen niet zakken."
+        }
+      },
+      "muscle_pectoraux": "Borst",
+      "muscle_dos": "Rug",
+      "muscle_epaules": "Schouders",
+      "muscle_biceps": "Biceps",
+      "muscle_triceps": "Triceps",
+      "muscle_quadriceps": "Quadriceps",
+      "muscle_ischios": "Hamstrings",
+      "muscle_fessiers": "Billen",
+      "muscle_mollets": "Kuiten",
+      "muscle_abdos": "Buikspieren",
+      "equip_barre": "Barbell",
+      "equip_halteres": "Dumbbells",
+      "equip_machine": "Machine",
+      "equip_poulie": "Kabel",
+      "equip_poids-corps": "Lichaamsgewicht",
+      "kind_poly": "Compound",
+      "kind_iso": "Isolatie",
+      "hub_title": "Krachttraining",
+      "hub_tab_seance": "Training",
+      "hub_tab_programme": "Programma",
+      "hub_tab_progres": "Voortgang",
+      "hub_tab_nutrition": "Voeding",
+      "hub_perWeek_one": "{{count}} training per week",
+      "hub_perWeek_other": "{{count}} trainingen per week",
+      "hub_welcome": "Uw krachtcoach",
+      "hub_welcomeText": "Beantwoord een paar vragen en wij stellen uw trainingsprogramma en uw voeding samen.",
+      "hub_f1": "Een programma op maat, afgestemd op uw materiaal en uw niveau",
+      "hub_f2": "Begeleide trainingen, met rusttimer en aanbevolen gewichten",
+      "hub_f3": "Uw records en uw voortgang, week na week",
+      "hub_f4": "Wat u eet, op welk tijdstip en in welke hoeveelheid",
+      "hub_build": "Mijn programma maken",
+      "hub_save": "Opslaan",
+      "hub_updateTitle": "Uw programma aanpassen?",
+      "hub_updateText": "Uw trainingen per week, uw locatie of uw niveau zijn gewijzigd. Wij kunnen uw programma hierop aanpassen.",
+      "hub_keep": "Huidige behouden",
+      "hub_update": "Aanpassen",
+      "place": "Waar traint u?",
+      "place_salle": "In de sportschool",
+      "place_maison": "Thuis met dumbbells",
+      "place_poids-corps": "Zonder materiaal",
+      "level": "Uw niveau",
+      "level_debutant": "Beginner",
+      "level_intermediaire": "Gemiddeld",
+      "level_avance": "Gevorderd",
+      "levelHint_debutant": "Minder dan een jaar regelmatig trainen. Kortere trainingen, basisoefeningen.",
+      "levelHint_intermediaire": "Een tot drie jaar training. Meer volume en afwisseling.",
+      "levelHint_avance": "Meer dan drie jaar training. Volledige trainingen en hoog volume.",
+      "split_full": "Full body",
+      "split_haut": "Bovenlichaam",
+      "split_bas": "Onderlichaam",
+      "split_push": "Duwen",
+      "split_pull": "Trekken",
+      "split_jambes": "Benen",
+      "freeSession": "Vrije training",
+      "td_inProgress": "Training bezig",
+      "td_setsDone": "{{done}} van {{all}} sets gedaan",
+      "td_resume": "Training hervatten",
+      "td_next": "Volgende training",
+      "td_chosen": "Gekozen training",
+      "td_minutes": "Ongeveer {{n}} min",
+      "td_exercises_one": "{{count}} oefening",
+      "td_exercises_other": "{{count}} oefeningen",
+      "td_more_one": "En {{count}} andere oefening",
+      "td_more_other": "En {{count}} andere oefeningen",
+      "td_start": "Training starten",
+      "td_noProgram": "Nog geen programma",
+      "td_noProgramHint": "Wij maken het zo voor u aan, op basis van uw profiel.",
+      "td_create": "Mijn programma maken",
+      "td_other": "Een andere training doen",
+      "td_free": "Vrije training",
+      "td_week": "Deze week",
+      "td_sessionsWeek": "trainingen deze week",
+      "td_streak_one": "week op rij",
+      "td_streak_other": "weken op rij",
+      "td_month": "trainingen in 30 dagen",
+      "td_total": "trainingen in totaal",
+      "td_last": "Laatste training",
+      "td_min": "minuten",
+      "td_sets": "sets",
+      "td_volume": "kg getild",
+      "td_food": "Uw voeding van vandaag",
+      "td_protein": "{{n}} g eiwit",
+      "td_foodHint": "Bekijk uw voorbeelddag en uw recepten",
+      "wk_add_exercise": "Oefening toevoegen",
+      "wk_add_set": "Set",
+      "wk_back": "Terug",
+      "wk_bw": "LG",
+      "wk_cancel": "Annuleren",
+      "wk_close": "Sluiten",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "Vorige",
+      "wk_col_reps": "Herh.",
+      "wk_col_sec": "Sec",
+      "wk_col_set": "Set",
+      "wk_discard": "Training afbreken",
+      "wk_discard_ok": "Afbreken",
+      "wk_discard_text": "De ingevoerde sets worden niet opgeslagen.",
+      "wk_discard_title": "Training afbreken?",
+      "wk_done_title": "Training voltooid",
+      "wk_empty_list_text": "Voeg een eerste oefening toe om uw sets te noteren.",
+      "wk_empty_list_title": "Nog geen oefeningen",
+      "wk_empty_text": "Er is geen enkele set voltooid, de training wordt niet opgeslagen.",
+      "wk_empty_title": "Toch afronden?",
+      "wk_finish": "Afronden",
+      "wk_finish_confirm_text_one": "Er is nog {{count}} set niet voltooid, deze wordt niet opgeslagen.",
+      "wk_finish_confirm_text_other": "Er zijn nog {{count}} sets niet voltooid, deze worden niet opgeslagen.",
+      "wk_finish_confirm_title": "Toch afronden?",
+      "wk_last": "Vorige keer",
+      "wk_last_none": "Eerste keer, kies een comfortabel gewicht.",
+      "wk_menu": "Oefeningopties",
+      "wk_menu_down": "Omlaag",
+      "wk_menu_remove": "Uit de training verwijderen",
+      "wk_menu_swap": "Vervangen",
+      "wk_menu_swap_sub": "Een andere oefening voor dezelfde spier",
+      "wk_menu_tip": "Tip",
+      "wk_menu_up": "Omhoog",
+      "wk_min": "{{n}} min",
+      "wk_minimize": "Training minimaliseren",
+      "wk_pick_all": "Alle",
+      "wk_pick_mine": "Mijn materiaal",
+      "wk_pick_none": "Geen enkele oefening komt overeen met uw zoekopdracht.",
+      "wk_pick_search": "Oefening zoeken",
+      "wk_pick_title": "Oefening kiezen",
+      "wk_pr_1rm": "Geschat 1RM {{kg}} kg",
+      "wk_pr_prev": "Vorige {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "Deze keer geen nieuw record, regelmaat loont uiteindelijk altijd.",
+      "wk_prs_title": "Records verbroken",
+      "wk_remove_set": "Set",
+      "wk_rest_label": "Rust",
+      "wk_rest_label_ex": "Rust, {{name}}",
+      "wk_rest_minus": "15 seconden eraf",
+      "wk_rest_pill": "Rust {{time}}",
+      "wk_rest_plus": "15 seconden erbij",
+      "wk_rest_skip": "Overslaan",
+      "wk_sec": "{{n}} s",
+      "wk_set_check": "Set {{n}} voltooien",
+      "wk_stat_exercises": "Oefeningen",
+      "wk_stat_sets": "Sets",
+      "wk_stat_time": "Duur",
+      "wk_stat_volume": "Volume (kg)",
+      "wk_swap_none": "Geen andere oefening beschikbaar met uw materiaal.",
+      "wk_target_reps": "{{min}} tot {{max}} herh.",
+      "wk_target_sec": "{{min}} tot {{max}} s",
+      "pg_emptyTitle": "Uw programma op maat",
+      "pg_emptyText": "Wij stellen uw trainingen samen op basis van uw profiel: aantal trainingen, locatie, niveau en doel. U kunt daarna alles aanpassen.",
+      "pg_create": "Mijn programma maken",
+      "pg_perWeek_one": "{{count}} training per week",
+      "pg_perWeek_other": "{{count}} trainingen per week",
+      "pg_summarySub": "Samengesteld op basis van uw profiel, op elk moment aanpasbaar.",
+      "pg_regenerate": "Opnieuw genereren",
+      "pg_library": "Bibliotheek",
+      "pg_regenTitle": "Programma opnieuw genereren?",
+      "pg_regenText": "Een nieuw programma vervangt het huidige, inclusief uw wijzigingen. Uw trainingsgeschiedenis blijft bewaard.",
+      "pg_regenConfirm": "Vervangen",
+      "pg_cancel": "Annuleren",
+      "pg_sessionsTitle": "Uw trainingen",
+      "pg_minutes": "{{n}} min",
+      "pg_exercises_one": "{{count}} oefening",
+      "pg_exercises_other": "{{count}} oefeningen",
+      "pg_edit": "Training bewerken",
+      "pg_doneEditing": "Bewerken afronden",
+      "pg_editHint": "Tik op een oefening om deze aan te passen, te vervangen of te verwijderen.",
+      "pg_showExercises": "Oefeningen tonen",
+      "pg_hideExercises": "Oefeningen verbergen",
+      "pg_emptyDay": "Er zijn nog geen oefeningen in deze training.",
+      "pg_addExercise": "Oefening toevoegen",
+      "pg_startDay": "Deze training starten",
+      "pg_inProgress": "Training bezig",
+      "pg_seconds": "{{n}} s",
+      "pg_sets": "Sets",
+      "pg_repsMin": "Herhalingen min.",
+      "pg_repsMax": "Herhalingen max.",
+      "pg_holdMin": "Duur min.",
+      "pg_holdMax": "Duur max.",
+      "pg_rest": "Rust",
+      "pg_moveUp": "Omhoog",
+      "pg_moveDown": "Omlaag",
+      "pg_replace": "Vervangen door",
+      "pg_kindPoly": "Samengestelde oefening",
+      "pg_kindIso": "Isolatie",
+      "pg_remove": "Uit de training verwijderen",
+      "pr_emptyTitle": "Hier begint uw voortgang",
+      "pr_emptyText": "Rond uw eerste training af om uw records, uw sets per spier en uw regelmaat week na week te zien.",
+      "pr_thisWeek": "Deze week",
+      "pr_sessionsWord_one": "training",
+      "pr_sessionsWord_other": "trainingen",
+      "pr_weekDone": "Weekdoel bereikt, goed gedaan.",
+      "pr_weekLeft_one": "Nog {{count}} training om uw doel te bereiken.",
+      "pr_weekLeft_other": "Nog {{count}} trainingen om uw doel te bereiken.",
+      "pr_streak_one": "Week op rij",
+      "pr_streak_other": "Weken op rij",
+      "pr_month": "Trainingen in 30 dagen",
+      "pr_weekVolume": "Weekvolume",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "Sets per spier deze week",
+      "pr_setsHint": "Streef naar {{min}} tot {{max}} sets per spier per week om vooruit te gaan. Secundaire spieren tellen voor een halve set.",
+      "pr_setsValue": "{{n}} sets",
+      "pr_records": "Records",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "Geschat 1RM",
+      "pr_weight": "Lichaamsgewicht",
+      "pr_weightEmpty": "Registreer minstens twee wegingen in uw profiel om de ontwikkeling van uw gewicht te volgen.",
+      "pr_weightSince": "Sinds {{date}}",
+      "pr_history": "Geschiedenis",
+      "pr_minutes": "{{n}} min",
+      "pr_sets_one": "{{count}} set",
+      "pr_sets_other": "{{count}} sets",
+      "pr_minLabel": "Minuten",
+      "pr_setsLabel": "Sets",
+      "pr_volumeKg": "Volume (kg)",
+      "pr_volumeTons": "Volume (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} herhalingen",
+      "pr_setSec": "{{s}} s",
+      "pr_delete": "Deze training verwijderen",
+      "pr_deleteTitle": "Deze training verwijderen?",
+      "pr_deleteText": "De training en de bijbehorende sets worden uit uw geschiedenis verwijderd. Deze actie is definitief.",
+      "pr_deleteConfirm": "Verwijderen",
+      "pr_cancel": "Annuleren",
+      "ed_equipment": "Materiaal",
+      "ed_type": "Type",
+      "ed_kindPoly": "Samengestelde oefening",
+      "ed_kindIso": "Isolatie",
+      "ed_tip": "De tip",
+      "ed_emptyTitle": "Nog niet uitgevoerd",
+      "ed_emptyText": "Doe deze oefening tijdens een training om hier uw record en uw voortgang te volgen.",
+      "ed_record": "Uw record",
+      "ed_oneRm": "Geschat 1RM",
+      "ed_bestSet": "Beste set",
+      "ed_sessions_one": "Training",
+      "ed_sessions_other": "Trainingen",
+      "ed_chartRm": "Verloop van het geschatte 1RM",
+      "ed_chartSec": "Verloop van de vastgehouden duur",
+      "ed_recent": "Laatste trainingen",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} herhalingen",
+      "ed_setSec": "{{s}} s",
+      "ed_setSecKg": "{{s}} s, {{kg}} kg",
+      "muscle_cardio": "Cardio",
+      "equip_kettlebell": "Kettlebell",
+      "equip_elastique": "Weerstandsband(en)",
+      "equip_sac": "Bokszak",
+      "equip_corde": "Springtouw",
+      "pf2_step": "Stap {{n}} van {{total}}",
+      "pf2_next": "Doorgaan",
+      "pf2_back": "Terug",
+      "pf2_edit": "Wijzigen",
+      "pf2_required": "Vul uw geslacht, leeftijd, lengte en gewicht in om door te gaan.",
+      "pf2_toFill": "In te vullen",
+      "pf2_s_you": "U",
+      "pf2_s_goal": "Doel",
+      "pf2_s_gear": "Materiaal",
+      "pf2_s_week": "Week en tijden",
+      "pf2_s_recap": "Overzicht",
+      "pf2_sub_you": "Om uw behoeften te berekenen en uw vooruitgang te volgen.",
+      "pf2_sub_goal": "Wat u wilt bereiken, en in welk tempo.",
+      "pf2_sub_gear": "Waar u traint en waarmee.",
+      "pf2_sub_week": "Uw trainingsdagen, uw slaap en uw typische dag.",
+      "pf2_sub_recap": "Controleer uw keuzes, u kunt ze altijd wijzigen.",
+      "pf2_ageN": "{{n}} jaar",
+      "pf2_cmN": "{{n}} cm",
+      "pf2_kgN": "{{n}} kg",
+      "pf2_fatN": "{{n}} % lichaamsvet",
+      "pf2_focus": "Prioriteitsspieren",
+      "pf2_focusAll": "Hele lichaam",
+      "pf2_focusHint": "Hele lichaam, of maximaal 3 spieren die u als eerste wilt verbeteren.",
+      "pf2_focusMax": "Maximaal 3 spieren. Verwijder er een om een andere te kiezen.",
+      "pf2_place_maison": "Thuis",
+      "pf2_place_mixte": "Beide",
+      "pf2_gymDays": "Trainingen in de sportschool per week",
+      "pf2_gymN": "{{n}} in de sportschool",
+      "pf2_home": "Uw materiaal thuis",
+      "pf2_item_tapis": "Mat",
+      "pf2_item_traction": "Optrekstang",
+      "pf2_item_banc": "Bank",
+      "pf2_item_elastiques": "Weerstandsbanden",
+      "pf2_item_sac": "Bokszak",
+      "pf2_item_corde": "Springtouw",
+      "pf2_itemsN_one": "{{count}} apparaat",
+      "pf2_itemsN_other": "{{count}} apparaten",
+      "pf2_dumbbells": "Dumbbells",
+      "pf2_db_aucun": "Geen",
+      "pf2_db_fixes": "Vaste gewichten",
+      "pf2_db_disques": "Met schijven",
+      "pf2_fixesHint": "Voeg het gewicht toe van elk paar dumbbells dat u bezit.",
+      "pf2_addKg": "Gewicht in kg",
+      "pf2_add": "Toevoegen",
+      "pf2_handle": "Gewicht van een handvat",
+      "pf2_bar": "Lange halterstang",
+      "pf2_barOwned": "Ik heb een lange halterstang",
+      "pf2_barKg": "Gewicht van de stang",
+      "pf2_plates": "Uw schijven",
+      "pf2_platesHint": "Geef het totale aantal schijven per gewicht op. Ze worden gebruikt voor zowel de dumbbells als de halterstang.",
+      "pf2_kettlebells": "Kettlebells",
+      "pf2_preview": "Wat u kunt tillen",
+      "pf2_preview_db_one": "Met uw dumbbells: {{min}} kg (1 mogelijke belasting)",
+      "pf2_preview_db_other": "Met uw dumbbells: van {{min}} tot {{max}} kg ({{count}} mogelijke belastingen)",
+      "pf2_preview_bar_one": "Met uw halterstang: {{min}} kg (1 mogelijke belasting)",
+      "pf2_preview_bar_other": "Met uw halterstang: van {{min}} tot {{max}} kg ({{count}} mogelijke belastingen)",
+      "pf2_preview_kb_one": "Met uw kettlebells: {{min}} kg (1 mogelijke belasting)",
+      "pf2_preview_kb_other": "Met uw kettlebells: van {{min}} tot {{max}} kg ({{count}} mogelijke belastingen)",
+      "pf2_previewNone": "Voeg schijven toe om de mogelijke belastingen te zien.",
+      "pf2_days": "Trainingsdagen",
+      "pf2_daysCount_one": "{{count}} training per week",
+      "pf2_daysCount_other": "{{count}} trainingen per week",
+      "pf2_restWarn": "{{n}} trainingsdagen achter elkaar is veel. Houd minstens één rustdag aan om goed te herstellen.",
+      "pf2_duration": "Duur van een training",
+      "pf2_sleepBlock": "Slaap",
+      "pf2_sleepHour": "Bedtijd",
+      "pf2_sleep": "{{n}} u slaap",
+      "pf2_sleepShort": "Minder dan 7 u is kort om goed te herstellen en vooruit te gaan.",
+      "pf2_work": "Ik heb werktijden",
+      "pf2_workStart": "Begin van het werk",
+      "pf2_workEnd": "Einde van het werk",
+      "pf2_best": "Beste momenten om te trainen",
+      "pf2_bestHint": "Tik op een tijd om die te kiezen, of stel hem zelf in.",
+      "pf2_bestNone": "Geen ideaal tijdslot met deze tijden, kies hieronder uw tijd.",
+      "pf2_why_pic": "{{h}}, op uw topniveau",
+      "pf2_why_matin": "{{h}}, 's ochtends",
+      "pf2_why_soir": "{{h}}, 's avonds",
+      "pf2_why_apresTravail": "{{h}}, direct na het werk",
+      "pf2_atHour": "Training om {{h}}",
+      "pf2_wakeSleep": "Opstaan {{w}}, naar bed {{s}}",
+      "pf2_mealsN": "{{n}} maaltijden per dag",
+      "v2_salle": "Sportschool",
+      "v2_maison": "Thuis",
+      "v2_possible": "Mogelijk: {{kg}} kg",
+      "v2_sideDumbbell": "Op elke dumbbell, per kant: {{list}} kg",
+      "v2_sideBar": "Per kant van de stang: {{list}} kg",
+      "v2_music": "Muziek",
+      "v2_musicHint": "De muziek blijft op de achtergrond doorspelen tijdens uw training.",
+      "v2_restDay": "Rustdag",
+      "v2_restDayHint": "Uw spieren groeien tijdens het herstel.",
+      "v2_restTip1": "Drink overdag minstens 2 liter water.",
+      "v2_restTip2": "Streef vannacht naar 7 tot 9 uur slaap.",
+      "v2_restTip3": "Een wandeling van 30 minuten helpt bij het herstel.",
+      "v2_nextSession": "Volgende training: {{weekday}}, {{name}}",
+      "v2_trainAnyway": "Toch trainen",
+      "v2_tired": "{{muscles}} nog in herstel ({{h}} u)",
+      "v2_insteadDo": "Liever {{name}} doen",
+      "v2_recovery": "Herstel",
+      "v2_seeAll": "Alles bekijken",
+      "v2_seeLess": "Minder bekijken",
+      "v2_ready": "Klaar",
+      "v2_hoursLeft": "Nog {{n}} u",
+      "v2_allRested": "Al uw spieren zijn uitgerust",
+      "v2_bestTime": "Beste moment om te trainen",
+      "v2_why_pic": "Uw kracht en souplesse zijn op hun hoogtepunt.",
+      "v2_why_matin": "Goed wakker, met de hele dag voor u.",
+      "v2_why_soir": "Vroeg genoeg om daarna goed te slapen.",
+      "v2_why_apresTravail": "Direct na het werk, om te ontspannen.",
+      "v2_alsoGood": "Ook goed:",
+      "v2_bedtime": "Naar bed om {{hour}} voor {{n}} u slaap",
+      "v2_useThis": "Deze tijd gebruiken",
+      "v2_usingThis": "Dit is uw huidige tijd",
+      "v2_yourWeek": "Uw week",
+      "v2_rest": "Rust",
+      "v2_today": "Vandaag",
+      "place_mixte": "Sportschool en thuis"
     }
   },
   "counts": {

@@ -1,0 +1,169 @@
+// Choix d'un exercice : recherche (sans accents), filtre par muscle, matériel du lieu ou bibliothèque entière.
+// Utilisé par la séance en cours, l'éditeur de programme et la bibliothèque d'exercices.
+import React, { memo, useEffect, useMemo, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '../../ui/IoniconsSens';
+import { Sheet, MuscleTag, MUSCLE_TINT, T } from './kit';
+import { Chip, Field } from '../ui';
+import { useMuscu } from './MuscuContext';
+import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
+import { norm } from '../../../lib/menus/util';
+
+const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress }) {
+  const [bg, fg] = MUSCLE_TINT[ex.muscle] || [T.subtle, T.muted];
+  return (
+    <TouchableOpacity
+      onPress={() => onPress(ex.id)}
+      activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={name}
+      style={s.row}
+    >
+      <View style={[s.rowIcon, { backgroundColor: bg }]}>
+        <Ionicons name="barbell-outline" size={20} color={fg} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={s.rowTitle} numberOfLines={2}>
+          {name}
+        </Text>
+        <View style={s.rowMeta}>
+          <MuscleTag muscle={ex.muscle} label={muscle} small />
+          <Text style={s.equip} numberOfLines={1}>
+            {equip}
+          </Text>
+        </View>
+      </View>
+      <Ionicons name="add-circle" size={28} color={T.brand} />
+    </TouchableOpacity>
+  );
+});
+
+export default function ExercisePicker({ visible, onClose, onPick, place, title }) {
+  const { t, exName, muscleName } = useMuscu();
+  const [query, setQuery] = useState('');
+  const [muscle, setMuscle] = useState(null);
+  const [mine, setMine] = useState(true);
+
+  // Chaque ouverture repart d'une recherche vide.
+  useEffect(() => {
+    if (visible) {
+      setQuery('');
+      setMuscle(null);
+      setMine(true);
+    }
+  }, [visible]);
+
+  const named = useMemo(
+    () =>
+      (mine ? exercisesFor(place) : EXERCISES)
+        .map((ex) => ({
+          ex,
+          name: exName(ex.id),
+          key: norm(`${exName(ex.id)} ${muscleName(ex.muscle)}`),
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [mine, place, exName, muscleName]
+  );
+
+  const list = useMemo(() => {
+    const q = norm(query).trim();
+    const mots = q ? q.split(/\s+/) : [];
+    return named.filter(
+      (x) => (!muscle || x.ex.muscle === muscle) && mots.every((m) => x.key.includes(m))
+    );
+  }, [named, query, muscle]);
+
+  const pick = (id) => {
+    onPick(id);
+    onClose();
+  };
+
+  return (
+    <Sheet visible={visible} onClose={onClose} title={title || t('muscu.wk_pick_title')} full>
+      <View style={s.search}>
+        <Ionicons name="search" size={18} color={T.faint} style={s.searchIcon} />
+        <Field
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('muscu.wk_pick_search')}
+          autoCorrect={false}
+          returnKeyType="search"
+          clearButtonMode="while-editing"
+          style={s.searchField}
+        />
+      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={s.chips}
+      >
+        <Chip
+          small
+          icon={mine ? 'checkmark' : 'home-outline'}
+          label={t('muscu.wk_pick_mine')}
+          on={mine}
+          onPress={() => setMine((v) => !v)}
+        />
+        <View style={s.sep} />
+        <Chip small label={t('muscu.wk_pick_all')} on={!muscle} onPress={() => setMuscle(null)} />
+        {MUSCLES.map((m) => (
+          <Chip
+            key={m}
+            small
+            label={muscleName(m)}
+            on={muscle === m}
+            onPress={() => setMuscle((cur) => (cur === m ? null : m))}
+          />
+        ))}
+      </ScrollView>
+      {list.length ? (
+        list.map((x) => (
+          <ExRow
+            key={x.ex.id}
+            ex={x.ex}
+            name={x.name}
+            muscle={muscleName(x.ex.muscle)}
+            equip={t(`muscu.equip_${x.ex.equip}`)}
+            onPress={pick}
+          />
+        ))
+      ) : (
+        <View style={s.empty}>
+          <Ionicons name="search-outline" size={28} color={T.faint} />
+          <Text style={s.emptyTxt}>{t('muscu.wk_pick_none')}</Text>
+        </View>
+      )}
+      <View style={{ height: 12 }} />
+    </Sheet>
+  );
+}
+
+const s = StyleSheet.create({
+  search: { justifyContent: 'center' },
+  searchIcon: { position: 'absolute', left: 14, zIndex: 1 },
+  searchField: { paddingLeft: 40, borderRadius: 16 },
+  chips: { paddingVertical: 12, gap: 8, alignItems: 'center' },
+  sep: { width: 1, height: 22, backgroundColor: T.border, marginHorizontal: 2 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 64,
+    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: T.border,
+  },
+  rowIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  rowTitle: { fontSize: 16, fontWeight: '700', color: T.ink },
+  rowMeta: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  equip: { fontSize: 12, color: T.muted, marginBottom: 6, flexShrink: 1 },
+  empty: { alignItems: 'center', paddingVertical: 40 },
+  emptyTxt: { fontSize: 14, color: T.muted, marginTop: 8, textAlign: 'center' },
+});

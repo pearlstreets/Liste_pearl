@@ -1175,7 +1175,8 @@
     "nav": {
       "week": "Min vecka",
       "shop": "Inköp",
-      "discover": "Recept"
+      "discover": "Recept",
+      "muscu": "Fitness"
     },
     "common": {
       "back": "Tillbaka",
@@ -2052,6 +2053,794 @@
       "fillCart": "Fyll {{name}}-varukorgen",
       "done": "Klart",
       "error": "Något gick fel, försök igen."
+    },
+    "muscu": {
+      "title": "Styrketräning och nutrition",
+      "subtitle": "Din idealvikt, dina behov för dagen och vad du ska äta, när och hur mycket för att nå ditt mål.",
+      "formTitle": "Din träningsprofil",
+      "formHint": "Den här informationen stannar på din telefon. Ju mer exakt den är, desto bättre blir programmet.",
+      "bodyFat": "Kroppsfett i % (valfritt)",
+      "bodyFatPlaceholder": "Till exempel 18",
+      "bodyFatHint": "Om du känner till det (våg, hudvecksmätare, hälsokontroll). Annars uppskattar vi det.",
+      "goal": "Ditt mål",
+      "goal_masse": "Bulk",
+      "goal_seche": "Deff",
+      "goal_recompo": "Rekomposition",
+      "goal_maintien": "Underhåll",
+      "goalHint_masse": "Bygga muskler med ett litet kaloriöverskott, utan att lägga på dig för mycket fett.",
+      "goalHint_seche": "Gå ner i fett och behålla musklerna, tack vare ett kontrollerat underskott och mycket protein.",
+      "goalHint_recompo": "Förlora lite fett och bygga muskler samtidigt, med nästan stabil vikt.",
+      "goalHint_maintien": "Behålla din vikt och stödja din träning.",
+      "pace": "Takt",
+      "pace_doux": "Lugn",
+      "pace_standard": "Standard",
+      "pace_rapide": "Snabb",
+      "training": "Din träning",
+      "trainDays": "Pass per vecka",
+      "trainMin": "Passets längd",
+      "minutes": "{{n}} min",
+      "trainHour": "Tid för passet",
+      "wakeHour": "Tid för uppvaknande",
+      "job": "Din dag",
+      "job_assis": "Mest sittande",
+      "job_debout": "Ofta stående",
+      "job_physique": "Fysiskt arbete",
+      "meals": "Måltider per dag",
+      "seePlan": "Visa mitt program",
+      "missing": "Ange kön, ålder, längd och vikt.",
+      "edit": "Ändra",
+      "summary": "{{sex}}, {{age}} år, {{h}} cm, {{w}} kg, {{n}} pass per vecka",
+      "body": "Din kropp",
+      "bmi": "BMI",
+      "bmi_maigreur": "Undervikt",
+      "bmi_normal": "Normalvikt",
+      "bmi_surpoids": "Övervikt",
+      "bmi_obesite": "Fetma",
+      "ideal": "Idealvikt",
+      "healthy": "Hälsosamt intervall {{min}} till {{max}} kg",
+      "fat": "Kroppsfett",
+      "estimated": "Uppskattat",
+      "lean": "Fettfri massa",
+      "kg": "{{n}} kg",
+      "idealNote": "Idealvikten är genomsnittet av formlerna från Lorentz och Devine. Med mycket muskler är en högre vikt fortfarande hälsosam: titta hellre på kroppsfettet.",
+      "target": "Ditt mål",
+      "targetWeight": "Målvikt",
+      "duration": "Beräknad tid",
+      "weeks_one": "{{count}} vecka",
+      "weeks_other": "{{count}} veckor",
+      "reach": "Omkring {{date}}",
+      "noChange": "Vikten ändras lite, kroppen förändras",
+      "perWeek": "Per vecka",
+      "maintenance": "Underhåll",
+      "kcal": "{{n}} kcal",
+      "bmr": "Basalmetabolism {{n}} kcal",
+      "targetNote_masse": "Sikta på en långsam ökning: därutöver tillkommer mest fett.",
+      "targetNote_seche": "Målvikten är beräknad för att behålla din fettfria massa med en låg och hållbar fettprocent.",
+      "targetNote_recompo": "Din vikt ligger nära, kroppsfettet minskar och musklerna ökar. Följ ditt midjemått.",
+      "targetNote_maintien": "Ät på din underhållsnivå och justera om vikten ändras med mer än 1 kg.",
+      "daily": "Dina behov för dagen",
+      "dailyHint": "Fler kolhydrater på träningsdagar, färre på vilodagar, samma summa över veckan.",
+      "trainDay": "Träningsdag",
+      "restDay": "Vilodag",
+      "protein": "Protein",
+      "carbs": "Kolhydrater",
+      "lipids": "Fett",
+      "g": "{{n}} g",
+      "extras": "Fibrer {{fiber}} g, vatten {{water}} liter, protein {{pkg}} g per kg.",
+      "dayPlan": "Din typiska dag",
+      "dayPlanHint": "Tider, livsmedel och gram för att täcka dina behov.",
+      "meal_petitdej": "Frukost",
+      "meal_collation": "Mellanmål",
+      "meal_dejeuner": "Lunch",
+      "meal_diner": "Middag",
+      "meal_coucher": "Före sänggåendet",
+      "meal_pre": "Före passet",
+      "meal_post": "Efter passet",
+      "badge_pre": "Före passet",
+      "badge_post": "Efter passet",
+      "mealMacros": "{{kcal}} kcal, protein {{p}} g, kolhydrater {{c}} g, fett {{f}} g",
+      "grams": "{{g}} g {{name}}",
+      "pieces": "{{n}} x {{name}}",
+      "raw": "(rå vikt)",
+      "swaps": "Eller {{list}}",
+      "dayTotal": "Dagens totalt {{kcal}} kcal, protein {{p}} g, kolhydrater {{c}} g, fett {{f}} g",
+      "recipes": "Passande recept",
+      "recipesHint": "Proteinrika recept från appen, med den portion som passar din måltid.",
+      "recipesFor": "{{meal}}, cirka {{kcal}} kcal och {{p}} g protein",
+      "recipeMeta_one": "{{n}} portion, {{kcal}} kcal, {{p}} g protein",
+      "recipeMeta_other": "{{n}} portioner, {{kcal}} kcal, {{p}} g protein",
+      "tracking": "Viktuppföljning",
+      "trackingHint": "Väg dig på morgonen på fastande mage, 2 till 3 gånger i veckan.",
+      "weightToday": "Dagens vikt i kg",
+      "add": "Lägg till",
+      "remove": "Ta bort den här vägningen",
+      "trend": "{{change}} kg på {{days}} dagar, alltså {{perWeek}} kg per vecka",
+      "trendEmpty": "Efter en veckas vägningar jämför vi din utveckling med målet och berättar om du behöver justera.",
+      "advice_ok": "Du ligger i rätt takt, fortsätt så.",
+      "advice_plus": "Det går långsammare än planerat: lägg till cirka {{n}} kcal per dag, främst i kolhydrater.",
+      "advice_moins": "Det går snabbare än planerat: ta bort cirka {{n}} kcal per dag, främst i kolhydrater eller fett.",
+      "tips": "Bra rutiner",
+      "tip_protein": "Protein vid varje måltid, 20 till 40 g, fördelat över dagen.",
+      "tip_timing": "En måltid med kolhydrater och protein 1,5 timme före passet, och en till inom timmen efter.",
+      "tip_sleep": "Sov 7 till 9 timmar: musklerna byggs under återhämtningen.",
+      "tip_water": "Drick regelbundet, mer på träningsdagar.",
+      "tip_adjust": "Justera var 15:e dag utifrån din vikt och din spegel, inte från dag till dag.",
+      "disclaimer": "Vägledande uppskattning, inte medicinsk rådgivning. Vid hälsoproblem, graviditet eller behandling, fråga en yrkesperson.",
+      "ex": {
+        "developpe-couche": {
+          "name": "Bänkpress med skivstång",
+          "tip": "Dra ihop skulderbladen och sänk stången till nedre delen av bröstet. Studsa inte mot bröstet och lyft inte rumpan från bänken."
+        },
+        "developpe-incline-barre": {
+          "name": "Lutande bänkpress med skivstång",
+          "tip": "Bänk på cirka 30 grader, stången mot övre bröstet. Undvik överdriven svank och att ställa bänken för brant."
+        },
+        "developpe-couche-halteres": {
+          "name": "Hantelpress",
+          "tip": "Sänk hantlarna till brösthöjd med armbågarna i cirka 45 grader. Låt inte armbågarna flyga ut till 90 grader."
+        },
+        "developpe-incline-halteres": {
+          "name": "Lutande hantelpress",
+          "tip": "Pressa upp och för hantlarna lätt mot varandra högst upp. Sänk inte för djupt, det belastar axlarna."
+        },
+        "developpe-machine": {
+          "name": "Bröstpress i maskin",
+          "tip": "Ställ in sätet så att handtagen är i brösthöjd. Slå inte ut armbågarna hårt i toppläget."
+        },
+        "dips": {
+          "name": "Dips",
+          "tip": "Luta överkroppen framåt och sänk till 90 grader i armbågarna. Gå inte för djupt, det belastar axlarna."
+        },
+        "pompes": {
+          "name": "Armhävningar",
+          "tip": "Spänn kroppen från huvud till hälar. Låt inte ländryggen svanka eller bäckenet sjunka."
+        },
+        "ecarte-halteres": {
+          "name": "Hantelflyes",
+          "tip": "Armbågarna lätt böjda, öppna i en båge tills du känner sträck. Gå inte för djupt och gör det inte till en press."
+        },
+        "ecarte-poulie": {
+          "name": "Kabelflyes",
+          "tip": "För händerna samman i en båge och spänn bröstet. Håll armbågarna still och använd inte svikt."
+        },
+        "pec-deck": {
+          "name": "Pec deck",
+          "tip": "Armbågarna i axelhöjd, för armarna samman och spänn bröstet. Rulla inte axlarna framåt."
+        },
+        "tractions": {
+          "name": "Chins (pull-ups)",
+          "tip": "Dra bröstet mot stången och för ihop skulderbladen. Undvik att svinga och ta sving."
+        },
+        "tirage-vertical": {
+          "name": "Latsdrag",
+          "tip": "Dra stången till övre bröstet och led med armbågarna. Luta dig inte för långt bakåt."
+        },
+        "rowing-barre": {
+          "name": "Skivstångsrodd",
+          "tip": "Rak rygg, framåtlutad överkropp, dra stången mot naveln. Runda inte ryggen och använd inte svikt."
+        },
+        "rowing-haltere": {
+          "name": "Hantelrodd enarms",
+          "tip": "Rak rygg, dra armbågen mot höften. Vrid inte överkroppen för att lyfta tyngre."
+        },
+        "tirage-horizontal": {
+          "name": "Sittande kabelrodd",
+          "tip": "Bröstet upp, dra mot nedre magen och för ihop skulderbladen. Gunga inte fram och tillbaka."
+        },
+        "rowing-inverse": {
+          "name": "Omvänd rodd",
+          "tip": "Håll kroppen i en rak linje och dra bröstet mot stången. Låt inte bäckenet sjunka."
+        },
+        "souleve-de-terre": {
+          "name": "Marklyft",
+          "tip": "Neutral rygg, stången nära benen, tryck ifrån golvet. Runda aldrig ländryggen och dra inte med armarna."
+        },
+        "pullover-poulie": {
+          "name": "Pullover i kabel",
+          "tip": "Armarna nästan sträckta, för stången mot låren och spänn ryggen. Böj inte armbågarna."
+        },
+        "pullover-haltere": {
+          "name": "Hantelpullover",
+          "tip": "Armarna nästan sträckta, sänk hanteln bakom huvudet tills du känner sträck. Svanka inte i ländryggen."
+        },
+        "developpe-militaire": {
+          "name": "Militärpress",
+          "tip": "Spänn mage och rumpa, pressa stången över huvudet. Svanka inte i ländryggen."
+        },
+        "developpe-halteres-assis": {
+          "name": "Axelpress med hantlar sittande",
+          "tip": "Ryggen mot stödet, pressa hantlarna över huvudet. För inte armbågarna för långt bakåt."
+        },
+        "pompes-pike": {
+          "name": "Pike-armhävningar",
+          "tip": "Höfterna högt i ett omvänt V, sänk huvudet mellan händerna. Lägg inte vikten på nacken."
+        },
+        "elevations-laterales": {
+          "name": "Sidolyft",
+          "tip": "Lyft armarna till axelhöjd med lätt böjda armbågar. Svinga inte med kroppen och rycka inte på axlarna."
+        },
+        "elevations-laterales-poulie": {
+          "name": "Sidolyft i kabel",
+          "tip": "Lyft armen till vågrätt med mjuk armbåge. Undvik att luta överkroppen och dra med handen."
+        },
+        "oiseau": {
+          "name": "Bakre axellyft med hantlar",
+          "tip": "Framåtlutad med rak rygg, öppna armarna åt sidorna. Hjälp inte till med ryggen och välj inte för tung vikt."
+        },
+        "face-pull": {
+          "name": "Face pull",
+          "tip": "Dra repet mot ansiktet med höga armbågar och särade händer. Luta dig inte bakåt."
+        },
+        "curl-barre": {
+          "name": "Skivstångscurl",
+          "tip": "Armbågarna mot kroppen, lyft stången utan svikt. Svinga inte med överkroppen."
+        },
+        "curl-halteres": {
+          "name": "Hantelcurl",
+          "tip": "Armbågarna fixerade längs sidorna, vrid handflatan uppåt under lyftet. Undvik svikt och armbågar som glider framåt."
+        },
+        "curl-marteau": {
+          "name": "Hammarcurl",
+          "tip": "Handflatorna mot varandra, armbågarna fixerade. Svinga inte med kroppen och kontrollera nedsänkningen."
+        },
+        "curl-incline": {
+          "name": "Lutande hantelcurl",
+          "tip": "Armarna bakom kroppen på lutande bänk för att sträcka biceps. Låt inte armbågarna glida framåt."
+        },
+        "curl-poulie": {
+          "name": "Kabelcurl",
+          "tip": "Armbågarna mot kroppen, spänn i toppläget. Luta dig inte bakåt för att kompensera."
+        },
+        "chin-up": {
+          "name": "Chin-up",
+          "tip": "Handflatorna mot dig, dra hakan över stången. Undvik att svinga och att släppa ner dig hastigt."
+        },
+        "developpe-serre": {
+          "name": "Bänkpress med smalt grepp",
+          "tip": "Händerna i axelbredd, armbågarna nära kroppen. Använd inte ett för smalt grepp, det belastar handlederna."
+        },
+        "barre-front": {
+          "name": "Franskt armpress (skull crushers)",
+          "tip": "Armbågarna pekar upp och hålls still, sänk stången mot pannan. Låt inte armbågarna flyga ut."
+        },
+        "extension-poulie": {
+          "name": "Triceps pushdown",
+          "tip": "Armbågarna mot kroppen, sträck armarna helt. Rör inte axlarna och luta dig inte över handtaget."
+        },
+        "extension-nuque-haltere": {
+          "name": "Triceps bakom huvudet med hantel",
+          "tip": "Armbågarna nära huvudet, sänk hanteln bakom nacken. Låt dem inte glida ut."
+        },
+        "pompes-diamant": {
+          "name": "Diamantarmhävningar",
+          "tip": "Händerna nära varandra under bröstet, armbågarna nära kroppen. Svanka inte i ländryggen."
+        },
+        "dips-banc": {
+          "name": "Bänkdips",
+          "tip": "Armbågarna bakåt, sänk till 90 grader i armbågarna. Gå inte för djupt, det belastar axeln."
+        },
+        "squat": {
+          "name": "Knäböj",
+          "tip": "Fötterna i axelbredd, skjut höfterna bakåt. Låt inte knäna falla inåt och håll ryggen neutral."
+        },
+        "presse": {
+          "name": "Benpress",
+          "tip": "Fötterna i axelbredd, sänk till 90 grader i knäna. Lyft inte bäckenet och lås inte knäna."
+        },
+        "goblet-squat": {
+          "name": "Goblet squat",
+          "tip": "Hanteln mot bröstet, böj med upprätt överkropp. Lyft inte hälarna."
+        },
+        "fentes-halteres": {
+          "name": "Utfall med hantlar",
+          "tip": "Långt steg, bakre knät mot golvet, upprätt överkropp. Låt inte främre knät falla inåt."
+        },
+        "squat-bulgare": {
+          "name": "Bulgarisk split squat",
+          "tip": "Bakre foten på bänken, sänk rakt ned. Låt inte främre knät kollapsa inåt."
+        },
+        "leg-extension": {
+          "name": "Benspark (leg extension)",
+          "tip": "Sträck benen mjukt och spänn i toppläget. Slå inte knäna hårt i ändläge."
+        },
+        "squat-poids-corps": {
+          "name": "Knäböj utan vikt",
+          "tip": "Bröstet upp, knäna i linje med fötterna. Lyft inte hälarna."
+        },
+        "fentes-poids-corps": {
+          "name": "Utfall utan vikt",
+          "tip": "Upprätt överkropp, sänk bakre knät mot golvet. Undvik att knät faller inåt och för korta steg."
+        },
+        "souleve-roumain": {
+          "name": "Raka marklyft",
+          "tip": "Benen nästan raka, höfterna bakåt, stången nära benen. Runda aldrig ryggen."
+        },
+        "souleve-roumain-halteres": {
+          "name": "Raka marklyft med hantlar",
+          "tip": "Höfterna bakåt, hantlarna längs benen tills baksidan av låren sträcks. Runda inte ryggen."
+        },
+        "leg-curl": {
+          "name": "Lårcurl",
+          "tip": "Böj benen utan att lyfta höfterna. Använd inte svikt."
+        },
+        "pont-une-jambe": {
+          "name": "Enbensbrygga",
+          "tip": "Tryck genom hälen och för bäcken och lår i linje. Svanka inte i ländryggen."
+        },
+        "hip-thrust": {
+          "name": "Hip thrust",
+          "tip": "Övre ryggen mot bänken, tryck genom hälarna och spänn rumpan i toppläget. Svanka inte i ländryggen."
+        },
+        "hip-thrust-haltere": {
+          "name": "Hip thrust med hantel",
+          "tip": "Hanteln på höfterna, tryck genom hälarna. Svanka inte i ländryggen i toppläget."
+        },
+        "pont-fessier": {
+          "name": "Rumpbrygga",
+          "tip": "Tryck genom hälarna och spänn rumpan i toppläget. Svanka inte i ländryggen."
+        },
+        "abduction-machine": {
+          "name": "Abduktionsmaskin",
+          "tip": "Öppna benen utan svikt med stabil överkropp. Luta inte överkroppen för att fuska."
+        },
+        "kickback-poulie": {
+          "name": "Kabel-kickback",
+          "tip": "Tryck benet bakåt och spänn rumpan. Svanka inte i ländryggen."
+        },
+        "mollets-debout": {
+          "name": "Stående vadpress",
+          "tip": "Res dig på tårna och pausa i toppläget. Studsa inte."
+        },
+        "mollets-assis": {
+          "name": "Sittande vadpress",
+          "tip": "Lyft hälarna så högt som möjligt och sänk till full sträckning. Undvik att studsa."
+        },
+        "mollets-halteres": {
+          "name": "Vadpress med hantlar",
+          "tip": "Res dig på tårna och pausa i toppläget. Studsa inte."
+        },
+        "mollets-poids-corps": {
+          "name": "Vadpress utan vikt",
+          "tip": "På ett trappsteg, sträck helt i botten och res dig högt. Studsa inte."
+        },
+        "gainage": {
+          "name": "Plankan",
+          "tip": "Kroppen i en rak linje, mage och rumpa spända. Låt inte bäckenet sjunka eller åka upp."
+        },
+        "crunch": {
+          "name": "Crunch",
+          "tip": "Rulla upp överkroppen genom att spänna magen, nacken avslappnad. Dra inte i nacken."
+        },
+        "releve-jambes": {
+          "name": "Benlyft",
+          "tip": "Lyft benen genom att tippa bäckenet, utan svikt. Svanka inte i ländryggen."
+        },
+        "roue-abdos": {
+          "name": "Magrulle (ab wheel)",
+          "tip": "Spänn kroppen och rulla långsamt utan att svanka. Rulla inte längre än du kan ta dig tillbaka."
+        },
+        "crunch-poulie": {
+          "name": "Kabelcrunch",
+          "tip": "På knä, rulla överkroppen nedåt genom att spänna magen. Dra inte med armarna."
+        },
+        "developpe-elastique": {
+          "name": "Bröstpress med gummiband",
+          "tip": "Fäst bandet bakom er och pressa framåt med armbågarna i cirka 45 grader. Dra inte upp axlarna och håll bålen stabil."
+        },
+        "tirage-elastique": {
+          "name": "Rodd med gummiband",
+          "tip": "Sitt med raka ben och dra bandet mot nedre magen med ihopklämda skulderblad. Luta er inte bakåt när ni drar."
+        },
+        "elevations-elastique": {
+          "name": "Sidolyft med gummiband",
+          "tip": "Lyft armarna ut åt sidorna till axelhöjd med lätt böjda armbågar. Använd inte ryggen för att svinga."
+        },
+        "curl-elastique": {
+          "name": "Bicepscurl med gummiband",
+          "tip": "Håll armbågarna mot kroppen och rulla bandet mot axlarna. Svinga inte med bålen och kontrollera nedvägen."
+        },
+        "extension-elastique": {
+          "name": "Tricepsextension med gummiband",
+          "tip": "Håll armbågarna fasta vid huvudet eller längs sidorna och sträck armarna helt. Låt inte armbågarna glida isär."
+        },
+        "squat-elastique": {
+          "name": "Knäböj med gummiband",
+          "tip": "Stå på bandet och sätt er ner med höften bakåt, knäna i linje med fötterna. Håll ryggen rak."
+        },
+        "swing-kettlebell": {
+          "name": "Kettlebell swing",
+          "tip": "Driv kettlebellen med höfterna till axelhöjd med avslappnade armar. Det är ingen knäböj och armarna lyfter inte."
+        },
+        "goblet-kettlebell": {
+          "name": "Kettlebell goblet-knäböj",
+          "tip": "Håll kettlebellen mot bröstet och gå djupt, armbågarna mellan knäna. Håll bröstet uppe och hälarna i golvet."
+        },
+        "rowing-kettlebell": {
+          "name": "Enarmsrodd med kettlebell",
+          "tip": "Ena handen på bänken och platt rygg, dra kettlebellen mot höften. Vrid inte bålen och dra inte upp axeln."
+        },
+        "developpe-kettlebell": {
+          "name": "Axelpress med kettlebell",
+          "tip": "Pressa kettlebellen rakt upp med rak handled och spänd mage. Svanka inte för att få upp vikten."
+        },
+        "releve-jambes-suspendu": {
+          "name": "Hängande benlyft",
+          "tip": "Häng i stången och lyft benen raka eller böjda genom att rulla upp bäckenet. Undvik att svinga."
+        },
+        "boxe-sac": {
+          "name": "Rundor på boxningssäck",
+          "tip": "Kör rundor på 2 till 3 minuter med hög gard och rotation från höfterna. Sänk inte händerna mellan slagen."
+        },
+        "corde-a-sauter": {
+          "name": "Hopprep",
+          "tip": "Hoppa precis över golvet på trampdynorna och snurra repet med handlederna. Hoppa inte för högt och var avslappnade."
+        },
+        "burpees": {
+          "name": "Burpees",
+          "tip": "Planka, armhävning och sedan ett explosivt hopp med armarna uppåt. Håll bålen spänd och låt inte höften sjunka."
+        }
+      },
+      "muscle_pectoraux": "Bröst",
+      "muscle_dos": "Rygg",
+      "muscle_epaules": "Axlar",
+      "muscle_biceps": "Biceps",
+      "muscle_triceps": "Triceps",
+      "muscle_quadriceps": "Framsida lår",
+      "muscle_ischios": "Baksida lår",
+      "muscle_fessiers": "Rumpa",
+      "muscle_mollets": "Vader",
+      "muscle_abdos": "Mage",
+      "equip_barre": "Skivstång",
+      "equip_halteres": "Hantlar",
+      "equip_machine": "Maskin",
+      "equip_poulie": "Kabel",
+      "equip_poids-corps": "Kroppsvikt",
+      "kind_poly": "Basövning",
+      "kind_iso": "Isolering",
+      "hub_title": "Styrketräning",
+      "hub_tab_seance": "Pass",
+      "hub_tab_programme": "Program",
+      "hub_tab_progres": "Framsteg",
+      "hub_tab_nutrition": "Kost",
+      "hub_perWeek_one": "{{count}} pass per vecka",
+      "hub_perWeek_other": "{{count}} pass per vecka",
+      "hub_welcome": "Din styrketränare",
+      "hub_welcomeText": "Svara på några frågor så tar vi fram ditt träningsprogram och din kost.",
+      "hub_f1": "Ett skräddarsytt program efter din utrustning och din nivå",
+      "hub_f2": "Guidade pass med vilotimer och rekommenderade vikter",
+      "hub_f3": "Dina rekord och dina framsteg, vecka för vecka",
+      "hub_f4": "Vad du ska äta, när och hur mycket",
+      "hub_build": "Skapa mitt program",
+      "hub_save": "Spara",
+      "hub_updateTitle": "Anpassa ditt program?",
+      "hub_updateText": "Dina pass per vecka, din träningsplats eller din nivå har ändrats. Vi kan göra om ditt program därefter.",
+      "hub_keep": "Behåll nuvarande",
+      "hub_update": "Anpassa",
+      "place": "Var tränar du?",
+      "place_salle": "På gym",
+      "place_maison": "Hemma med hantlar",
+      "place_poids-corps": "Utan utrustning",
+      "level": "Din nivå",
+      "level_debutant": "Nybörjare",
+      "level_intermediaire": "Medel",
+      "level_avance": "Avancerad",
+      "levelHint_debutant": "Mindre än ett års regelbunden träning. Kortare pass, grundövningar.",
+      "levelHint_intermediaire": "Ett till tre års träning. Mer volym och variation.",
+      "levelHint_avance": "Mer än tre års träning. Fullständiga pass och hög volym.",
+      "split_full": "Helkropp",
+      "split_haut": "Överkropp",
+      "split_bas": "Underkropp",
+      "split_push": "Press",
+      "split_pull": "Drag",
+      "split_jambes": "Ben",
+      "freeSession": "Fritt pass",
+      "td_inProgress": "Pågående pass",
+      "td_setsDone": "{{done}} av {{all}} set klara",
+      "td_resume": "Fortsätt passet",
+      "td_next": "Nästa pass",
+      "td_chosen": "Valt pass",
+      "td_minutes": "Cirka {{n}} min",
+      "td_exercises_one": "{{count}} övning",
+      "td_exercises_other": "{{count}} övningar",
+      "td_more_one": "Och {{count}} övning till",
+      "td_more_other": "Och {{count}} övningar till",
+      "td_start": "Starta passet",
+      "td_noProgram": "Inget program ännu",
+      "td_noProgramHint": "Vi skapar det åt dig på ett ögonblick, utifrån din profil.",
+      "td_create": "Skapa mitt program",
+      "td_other": "Kör ett annat pass",
+      "td_free": "Fritt pass",
+      "td_week": "Den här veckan",
+      "td_sessionsWeek": "pass den här veckan",
+      "td_streak_one": "vecka i rad",
+      "td_streak_other": "veckor i rad",
+      "td_month": "pass på 30 dagar",
+      "td_total": "pass totalt",
+      "td_last": "Senaste passet",
+      "td_min": "minuter",
+      "td_sets": "set",
+      "td_volume": "kg lyfta",
+      "td_food": "Din kost idag",
+      "td_protein": "{{n}} g protein",
+      "td_foodHint": "Se din dagsmeny och dina recept",
+      "wk_add_exercise": "Lägg till övning",
+      "wk_add_set": "Set",
+      "wk_back": "Tillbaka",
+      "wk_bw": "KV",
+      "wk_cancel": "Avbryt",
+      "wk_close": "Stäng",
+      "wk_col_kg": "kg",
+      "wk_col_lest": "+ kg",
+      "wk_col_prev": "Förra",
+      "wk_col_reps": "Reps",
+      "wk_col_sec": "Sek",
+      "wk_col_set": "Set",
+      "wk_discard": "Avbryt passet",
+      "wk_discard_ok": "Avbryt",
+      "wk_discard_text": "De inskrivna seten sparas inte.",
+      "wk_discard_title": "Avbryta passet?",
+      "wk_done_title": "Passet är klart",
+      "wk_empty_list_text": "Lägg till en första övning för att börja skriva in dina set.",
+      "wk_empty_list_title": "Inga övningar ännu",
+      "wk_empty_text": "Inget set är bekräftat, passet sparas inte.",
+      "wk_empty_title": "Avsluta ändå?",
+      "wk_finish": "Avsluta",
+      "wk_finish_confirm_text_one": "{{count}} set är inte bekräftat och sparas inte.",
+      "wk_finish_confirm_text_other": "{{count}} set är inte bekräftade och sparas inte.",
+      "wk_finish_confirm_title": "Avsluta ändå?",
+      "wk_last": "Förra gången",
+      "wk_last_none": "Första gången, välj en bekväm vikt.",
+      "wk_menu": "Övningsalternativ",
+      "wk_menu_down": "Flytta ned",
+      "wk_menu_remove": "Ta bort från passet",
+      "wk_menu_swap": "Byt ut",
+      "wk_menu_swap_sub": "En annan övning för samma muskel",
+      "wk_menu_tip": "Tips",
+      "wk_menu_up": "Flytta upp",
+      "wk_min": "{{n}} min",
+      "wk_minimize": "Minimera passet",
+      "wk_pick_all": "Alla",
+      "wk_pick_mine": "Min utrustning",
+      "wk_pick_none": "Ingen övning matchar din sökning.",
+      "wk_pick_search": "Sök övning",
+      "wk_pick_title": "Välj en övning",
+      "wk_pr_1rm": "Beräknad 1RM {{kg}} kg",
+      "wk_pr_prev": "Förra {{value}}",
+      "wk_progress": "{{done}} / {{total}}",
+      "wk_prs_none": "Inget nytt rekord den här gången, uthållighet lönar sig alltid till slut.",
+      "wk_prs_title": "Slagna rekord",
+      "wk_remove_set": "Set",
+      "wk_rest_label": "Vila",
+      "wk_rest_label_ex": "Vila, {{name}}",
+      "wk_rest_minus": "Ta bort 15 sekunder",
+      "wk_rest_pill": "Vila {{time}}",
+      "wk_rest_plus": "Lägg till 15 sekunder",
+      "wk_rest_skip": "Hoppa över",
+      "wk_sec": "{{n}} s",
+      "wk_set_check": "Bekräfta set {{n}}",
+      "wk_stat_exercises": "Övningar",
+      "wk_stat_sets": "Set",
+      "wk_stat_time": "Tid",
+      "wk_stat_volume": "Volym (kg)",
+      "wk_swap_none": "Ingen annan övning finns med din utrustning.",
+      "wk_target_reps": "{{min}} till {{max}} reps",
+      "wk_target_sec": "{{min}} till {{max}} s",
+      "pg_emptyTitle": "Ditt skräddarsydda program",
+      "pg_emptyText": "Vi förbereder dina pass utifrån din profil: antal pass, träningsplats, nivå och mål. Du kan ändra allt efteråt.",
+      "pg_create": "Skapa mitt program",
+      "pg_perWeek_one": "{{count}} pass per vecka",
+      "pg_perWeek_other": "{{count}} pass per vecka",
+      "pg_summarySub": "Framtaget utifrån din profil, kan ändras när som helst.",
+      "pg_regenerate": "Skapa om",
+      "pg_library": "Bibliotek",
+      "pg_regenTitle": "Skapa om programmet?",
+      "pg_regenText": "Ett nytt program ersätter det nuvarande, inklusive dina ändringar. Din passhistorik sparas.",
+      "pg_regenConfirm": "Ersätt",
+      "pg_cancel": "Avbryt",
+      "pg_sessionsTitle": "Dina pass",
+      "pg_minutes": "{{n}} min",
+      "pg_exercises_one": "{{count}} övning",
+      "pg_exercises_other": "{{count}} övningar",
+      "pg_edit": "Redigera passet",
+      "pg_doneEditing": "Klar med ändringarna",
+      "pg_editHint": "Tryck på en övning för att justera, byta ut eller ta bort den.",
+      "pg_showExercises": "Visa övningarna",
+      "pg_hideExercises": "Dölj övningarna",
+      "pg_emptyDay": "Inga övningar i det här passet just nu.",
+      "pg_addExercise": "Lägg till övning",
+      "pg_startDay": "Starta det här passet",
+      "pg_inProgress": "Pågående pass",
+      "pg_seconds": "{{n}} s",
+      "pg_sets": "Set",
+      "pg_repsMin": "Minsta antal repetitioner",
+      "pg_repsMax": "Högsta antal repetitioner",
+      "pg_holdMin": "Minsta tid",
+      "pg_holdMax": "Längsta tid",
+      "pg_rest": "Vila",
+      "pg_moveUp": "Flytta upp",
+      "pg_moveDown": "Flytta ned",
+      "pg_replace": "Byt ut mot",
+      "pg_kindPoly": "Flerledsövning",
+      "pg_kindIso": "Isolering",
+      "pg_remove": "Ta bort från passet",
+      "pr_emptyTitle": "Dina framsteg börjar här",
+      "pr_emptyText": "Avsluta ditt första pass för att se dina rekord, dina set per muskel och din regelbundenhet vecka för vecka.",
+      "pr_thisWeek": "Den här veckan",
+      "pr_sessionsWord_one": "pass",
+      "pr_sessionsWord_other": "pass",
+      "pr_weekDone": "Veckans mål är nått, bra jobbat.",
+      "pr_weekLeft_one": "Ytterligare {{count}} pass för att nå ditt mål.",
+      "pr_weekLeft_other": "Ytterligare {{count}} pass för att nå ditt mål.",
+      "pr_streak_one": "Vecka i rad",
+      "pr_streak_other": "Veckor i rad",
+      "pr_month": "Pass på 30 dagar",
+      "pr_weekVolume": "Veckans volym",
+      "pr_tons": "{{n}} t",
+      "pr_setsTitle": "Set per muskel den här veckan",
+      "pr_setsHint": "Sikta på {{min}} till {{max}} set per muskel och vecka för att göra framsteg. Sekundära muskler räknas som ett halvt set.",
+      "pr_setsValue": "{{n}} set",
+      "pr_records": "Rekord",
+      "pr_bestSet": "{{kg}} kg x {{reps}}",
+      "pr_oneRm": "Beräknad 1RM",
+      "pr_weight": "Kroppsvikt",
+      "pr_weightEmpty": "Registrera minst två vägningar i din profil för att följa din viktutveckling.",
+      "pr_weightSince": "Sedan {{date}}",
+      "pr_history": "Historik",
+      "pr_minutes": "{{n}} min",
+      "pr_sets_one": "{{count}} set",
+      "pr_sets_other": "{{count}} set",
+      "pr_minLabel": "Minuter",
+      "pr_setsLabel": "Set",
+      "pr_volumeKg": "Volym (kg)",
+      "pr_volumeTons": "Volym (t)",
+      "pr_setKg": "{{kg}} kg x {{reps}}",
+      "pr_setBw": "{{reps}} repetitioner",
+      "pr_setSec": "{{s}} s",
+      "pr_delete": "Ta bort det här passet",
+      "pr_deleteTitle": "Ta bort det här passet?",
+      "pr_deleteText": "Passet och dess set tas bort från din historik. Det går inte att ångra.",
+      "pr_deleteConfirm": "Ta bort",
+      "pr_cancel": "Avbryt",
+      "ed_equipment": "Utrustning",
+      "ed_type": "Typ",
+      "ed_kindPoly": "Flerledsövning",
+      "ed_kindIso": "Isolering",
+      "ed_tip": "Tipset",
+      "ed_emptyTitle": "Inte gjord ännu",
+      "ed_emptyText": "Gör den här övningen under ett pass för att följa ditt rekord och dina framsteg här.",
+      "ed_record": "Ditt rekord",
+      "ed_oneRm": "Beräknad 1RM",
+      "ed_bestSet": "Bästa set",
+      "ed_sessions_one": "Pass",
+      "ed_sessions_other": "Pass",
+      "ed_chartRm": "Utveckling av beräknad 1RM",
+      "ed_chartSec": "Utveckling av hålltid",
+      "ed_recent": "Senaste passen",
+      "ed_setKg": "{{kg}} kg x {{reps}}",
+      "ed_setBw": "{{reps}} repetitioner",
+      "ed_setSec": "{{s}} s",
+      "ed_setSecKg": "{{s}} s, {{kg}} kg",
+      "muscle_cardio": "Kondition",
+      "equip_kettlebell": "Kettlebell",
+      "equip_elastique": "Gummiband",
+      "equip_sac": "Boxningssäck",
+      "equip_corde": "Hopprep",
+      "pf2_step": "Steg {{n}} av {{total}}",
+      "pf2_next": "Fortsätt",
+      "pf2_back": "Tillbaka",
+      "pf2_edit": "Ändra",
+      "pf2_required": "Fyll i kön, ålder, längd och vikt för att fortsätta.",
+      "pf2_toFill": "Ska fyllas i",
+      "pf2_s_you": "Du",
+      "pf2_s_goal": "Mål",
+      "pf2_s_gear": "Utrustning",
+      "pf2_s_week": "Vecka och tider",
+      "pf2_s_recap": "Sammanfattning",
+      "pf2_sub_you": "För att beräkna dina behov och följa dina framsteg.",
+      "pf2_sub_goal": "Vad du vill uppnå och i vilken takt.",
+      "pf2_sub_gear": "Var du tränar och med vad.",
+      "pf2_sub_week": "Dina träningsdagar, din sömn och din typiska dag.",
+      "pf2_sub_recap": "Kontrollera dina val, du kan ändra dem när som helst.",
+      "pf2_ageN": "{{n}} år",
+      "pf2_cmN": "{{n}} cm",
+      "pf2_kgN": "{{n}} kg",
+      "pf2_fatN": "{{n}} % kroppsfett",
+      "pf2_focus": "Prioriterade muskler",
+      "pf2_focusAll": "Hela kroppen",
+      "pf2_focusHint": "Hela kroppen, eller upp till 3 muskler som du vill utveckla först.",
+      "pf2_focusMax": "Högst 3 muskler. Ta bort en för att välja en annan.",
+      "pf2_place_maison": "Hemma",
+      "pf2_place_mixte": "Båda",
+      "pf2_gymDays": "Gympass per vecka",
+      "pf2_gymN": "{{n}} på gym",
+      "pf2_home": "Din utrustning hemma",
+      "pf2_item_tapis": "Matta",
+      "pf2_item_traction": "Chinsstång",
+      "pf2_item_banc": "Bänk",
+      "pf2_item_elastiques": "Gummiband",
+      "pf2_item_sac": "Boxningssäck",
+      "pf2_item_corde": "Hopprep",
+      "pf2_itemsN_one": "{{count}} utrustning",
+      "pf2_itemsN_other": "{{count}} utrustningar",
+      "pf2_dumbbells": "Hantlar",
+      "pf2_db_aucun": "Inga",
+      "pf2_db_fixes": "Fasta vikter",
+      "pf2_db_disques": "Med viktskivor",
+      "pf2_fixesHint": "Lägg till vikten för varje hantelpar du äger.",
+      "pf2_addKg": "Vikt i kg",
+      "pf2_add": "Lägg till",
+      "pf2_handle": "Vikt på ett handtag",
+      "pf2_bar": "Skivstång",
+      "pf2_barOwned": "Jag har en skivstång",
+      "pf2_barKg": "Stångens vikt",
+      "pf2_plates": "Dina viktskivor",
+      "pf2_platesHint": "Ange det totala antalet skivor av varje vikt. De används både till hantlarna och skivstången.",
+      "pf2_kettlebells": "Kettlebells",
+      "pf2_preview": "Vad du kan lyfta",
+      "pf2_preview_db_one": "Med dina hantlar: {{min}} kg (1 möjlig belastning)",
+      "pf2_preview_db_other": "Med dina hantlar: från {{min}} till {{max}} kg ({{count}} möjliga belastningar)",
+      "pf2_preview_bar_one": "Med din skivstång: {{min}} kg (1 möjlig belastning)",
+      "pf2_preview_bar_other": "Med din skivstång: från {{min}} till {{max}} kg ({{count}} möjliga belastningar)",
+      "pf2_preview_kb_one": "Med dina kettlebells: {{min}} kg (1 möjlig belastning)",
+      "pf2_preview_kb_other": "Med dina kettlebells: från {{min}} till {{max}} kg ({{count}} möjliga belastningar)",
+      "pf2_previewNone": "Lägg till viktskivor för att se möjliga belastningar.",
+      "pf2_days": "Träningsdagar",
+      "pf2_daysCount_one": "{{count}} pass per vecka",
+      "pf2_daysCount_other": "{{count}} pass per vecka",
+      "pf2_restWarn": "{{n}} träningsdagar i rad är mycket. Behåll minst en vilodag för att återhämta dig ordentligt.",
+      "pf2_duration": "Passets längd",
+      "pf2_sleepBlock": "Sömn",
+      "pf2_sleepHour": "Läggdags",
+      "pf2_sleep": "{{n}} timmars sömn",
+      "pf2_sleepShort": "Under 7 timmar är kort för att återhämta sig och utvecklas.",
+      "pf2_work": "Jag har arbetstider",
+      "pf2_workStart": "Arbetet börjar",
+      "pf2_workEnd": "Arbetet slutar",
+      "pf2_best": "Bästa tiderna att träna",
+      "pf2_bestHint": "Tryck på en tid för att välja den, eller ställ in den själv.",
+      "pf2_bestNone": "Ingen idealisk tid med dessa tider, välj din tid nedan.",
+      "pf2_why_pic": "{{h}}, när du är i toppform",
+      "pf2_why_matin": "{{h}}, på morgonen",
+      "pf2_why_soir": "{{h}}, på kvällen",
+      "pf2_why_apresTravail": "{{h}}, direkt efter jobbet",
+      "pf2_atHour": "Pass kl. {{h}}",
+      "pf2_wakeSleep": "Uppstigning {{w}}, läggdags {{s}}",
+      "pf2_mealsN": "{{n}} måltider per dag",
+      "v2_salle": "Gym",
+      "v2_maison": "Hemma",
+      "v2_possible": "Möjligt: {{kg}} kg",
+      "v2_sideDumbbell": "På varje hantel, per sida: {{list}} kg",
+      "v2_sideBar": "Per sida av stången: {{list}} kg",
+      "v2_music": "Musik",
+      "v2_musicHint": "Musiken fortsätter i bakgrunden under ditt pass.",
+      "v2_restDay": "Vilodag",
+      "v2_restDayHint": "Dina muskler byggs upp under återhämtningen.",
+      "v2_restTip1": "Drick minst 2 liter vatten under dagen.",
+      "v2_restTip2": "Sikta på 7 till 9 timmars sömn i natt.",
+      "v2_restTip3": "En promenad på 30 minuter hjälper dig att återhämta dig.",
+      "v2_nextSession": "Nästa pass: {{weekday}}, {{name}}",
+      "v2_trainAnyway": "Träna ändå",
+      "v2_tired": "{{muscles}} återhämtar sig fortfarande ({{h}} h)",
+      "v2_insteadDo": "Kör hellre {{name}}",
+      "v2_recovery": "Återhämtning",
+      "v2_seeAll": "Visa alla",
+      "v2_seeLess": "Visa färre",
+      "v2_ready": "Redo",
+      "v2_hoursLeft": "Ytterligare {{n}} h",
+      "v2_allRested": "Alla dina muskler är utvilade",
+      "v2_bestTime": "Bästa tiden att träna",
+      "v2_why_pic": "Din styrka och rörlighet är som högst.",
+      "v2_why_matin": "Utvilad, med hela dagen framför dig.",
+      "v2_why_soir": "Tillräckligt tidigt för att kunna sova gott efteråt.",
+      "v2_why_apresTravail": "Direkt efter jobbet, för att varva ner.",
+      "v2_alsoGood": "Också bra:",
+      "v2_bedtime": "Läggdags kl. {{hour}} för {{n}} timmars sömn",
+      "v2_useThis": "Använd den här tiden",
+      "v2_usingThis": "Det här är din nuvarande tid",
+      "v2_yourWeek": "Din vecka",
+      "v2_rest": "Vila",
+      "v2_today": "Idag",
+      "place_mixte": "Gym och hemma"
     }
   },
   "counts": {
