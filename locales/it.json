@@ -3088,7 +3088,11 @@
       "wk_save_error_text": "Non è stato possibile salvare la sessione sul dispositivo. Resta aperta con tutte le Sue serie, La preghiamo di riprovare.",
       "pf2_trainLate": "La Sua sessione finisce verso le {{end}}, troppo vicino all'ora di dormire ({{s}}). Anticipi la sessione o l'ora in cui va a letto.",
       "pg_removeTitle": "Togliere {{name}}?",
-      "pg_removeText": "L'esercizio e le sue impostazioni (serie, ripetizioni, recupero) saranno tolti da questa sessione."
+      "pg_removeText": "L'esercizio e le sue impostazioni (serie, ripetizioni, recupero) saranno tolti da questa sessione.",
+      "tempo": "Ritmo",
+      "tempo_slower": "Più lento",
+      "tempo_faster": "Più veloce",
+      "rep_done": "Ripetizione fatta"
     }
   },
   "counts": {

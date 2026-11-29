@@ -40,6 +40,7 @@ import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
 import AnimLoop from './AnimLoop';
+import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import { lastPerformance, sessionExercise, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
@@ -500,6 +501,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const cstRaw = cx && cx.sets[vcur.j];
   const cst = cstRaw && { ...cstRaw, kg: kgFor(cx, vcur.j) };
   const cex = cx && exerciseById(cx.exId);
+  // Rythme des répétitions, partagé avec le lecteur : une boucle de l'animation = une répétition.
+  const [tempo, changeTempo] = useTempo(cex);
 
   const onDonePress = () => {
     if (!cursor) return;
@@ -716,7 +719,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           {vcur && cx && cst ? (
             <>
               {animFor(cx.exId) ? (
-                <AnimLoop anim={animFor(cx.exId)} playing={!player} radius={22} style={s.anim} />
+                <>
+                  <AnimLoop
+                    anim={animFor(cx.exId)}
+                    playing={!player}
+                    repMs={sec ? undefined : tempo}
+                    radius={22}
+                    style={s.anim}
+                  />
+                  {!sec ? (
+                    <TempoControl value={tempo} onChange={changeTempo} style={s.tempo} />
+                  ) : null}
+                </>
               ) : null}
               <View style={s.labelRow}>
                 <Text style={s.setLabel}>
@@ -1004,6 +1018,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: A.bg },
   anim: { width: '100%', marginBottom: 14 },
+  tempo: { marginTop: -4, marginBottom: 14 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: 10 },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },

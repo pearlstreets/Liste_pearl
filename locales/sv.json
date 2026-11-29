@@ -3060,7 +3060,11 @@
       "wk_save_error_text": "Passet kunde inte sparas på enheten. Det förblir öppet med alla dina set, försök igen.",
       "pf2_trainLate": "Ditt pass slutar runt {{end}}, för nära sänggåendet ({{s}}). Flytta passet eller sänggåendet tidigare.",
       "pg_removeTitle": "Ta bort {{name}}?",
-      "pg_removeText": "Övningen och dess inställningar (set, repetitioner, vila) tas bort från detta pass."
+      "pg_removeText": "Övningen och dess inställningar (set, repetitioner, vila) tas bort från detta pass.",
+      "tempo": "Tempo",
+      "tempo_slower": "Långsammare",
+      "tempo_faster": "Snabbare",
+      "rep_done": "Repetition klar"
     }
   },
   "counts": {

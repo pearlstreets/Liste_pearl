@@ -3,7 +3,7 @@
 // images sont préchargées et la boucle ne démarre qu'une fois toutes prêtes. Échec ou hors ligne : le poster reste,
 // sans erreur. Images empilées, seule la courante est visible : aucun clignotement au changement d'image.
 // Sans animation, rien n'est rendu (l'appelant garde son affichage).
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Image, StyleSheet } from 'react-native';
 import { A } from './kit';
 import { frameUri } from '../../../lib/menus/muscuAnim';
@@ -24,13 +24,15 @@ export function AnimPoster({ anim, width = 64, height = 36, radius = 10, style }
 }
 
 /**
- * Boucle d'images. Props : anim { id, poster, count, fps } ; playing (vrai par défaut) ; frame : index imposé (le
- * lecteur cale l'image sur le compteur de répétitions) ; style, radius, resizeMode. Hors lecture (playing faux et
- * pas d'index imposé) : ni préchargement ni minuteur.
+ * Boucle d'images. Props : anim { id, poster, count, fps } ; playing (vrai par défaut) ; repMs : durée d'une
+ * boucle complète (une répétition), sinon count / fps ; frame : index imposé (le lecteur cale l'image sur son
+ * horloge de répétitions) ; style, radius, resizeMode. Hors lecture (playing faux et pas d'index imposé) : ni
+ * préchargement ni minuteur. L'image suit l'heure (aucune dérive) et la pause garde la position dans la boucle.
  */
 export default function AnimLoop({
   anim,
   playing = true,
+  repMs,
   frame,
   style,
   radius = 18,
@@ -74,14 +76,19 @@ export default function AnimLoop({
     };
   }, [active, key, ready, uris]);
 
+  // Position dans la boucle (0 à 1), gardée pendant la pause et au changement de rythme.
+  const phaseRef = useRef(0);
+  const loopMs = repMs > 0 ? repMs : (n * 1000) / Math.max(1, (anim && anim.fps) || 10);
   useEffect(() => {
-    if (controlled || !playing || !ready || n < 2) return undefined;
-    const t = setInterval(
-      () => setI((k) => (k + 1) % n),
-      1000 / Math.max(1, (anim && anim.fps) || 10)
-    );
+    if (controlled || !playing || !ready || n < 2 || !(loopMs > 0)) return undefined;
+    const start = Date.now() - phaseRef.current * loopMs;
+    const t = setInterval(() => {
+      const p = ((Date.now() - start) % loopMs) / loopMs;
+      phaseRef.current = p;
+      setI(Math.min(n - 1, Math.floor(p * n)));
+    }, loopMs / n);
     return () => clearInterval(t);
-  }, [controlled, playing, ready, n, anim]);
+  }, [controlled, playing, ready, n, loopMs]);
 
   if (!anim || (!anim.poster && !n)) return null;
   const cur = n ? (((controlled ? Math.floor(frame) : i) % n) + n) % n : 0;

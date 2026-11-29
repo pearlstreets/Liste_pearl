@@ -1,6 +1,6 @@
 // Lecteur plein écran (paysage) : l'application est verrouillée en portrait, la vue est donc tournée de 90
 // degrés et l'utilisateur tourne son téléphone. Le lecteur déroule la séance tout seul : les répétitions
-// se comptent au rythme de 2,5 s, la série est validée à la fin, puis vient la récupération.
+// se comptent au rythme choisi (TempoControl, 3 s par défaut), la série est validée à la fin, puis vient la récupération.
 // Les données passent par setActive, comme l'écran portrait.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -11,6 +11,7 @@ import {
   Animated,
   Easing,
   Modal,
+  Pressable,
   Vibration,
   useWindowDimensions,
 } from 'react-native';
@@ -20,16 +21,18 @@ import { A, TYPE, IconBtn, RingTimer, ProgressSegments } from './kit';
 import { useMuscu } from './MuscuContext';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
+import TempoControl, { useTempo } from './TempoControl';
+import { defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import {
   muscuAudioAvailable,
   sayCount,
   sayPhrase,
   setMusic,
+  stopAll,
   loadSoundPrefs,
   saveSoundPrefs,
 } from '../../../services/muscuAudio';
 
-const TEMPO_REPS = 2500; // une répétition toutes les 2,5 s
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
 
 /** Première série non validée de la séance : { i, j } ou null quand tout est fait. */
@@ -51,6 +54,8 @@ export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMi
  *  - onFinish : appelé quand la dernière série est faite (sinon onClose) ;
  *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
+ * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
+ * « Répétition faite » (ou toucher l'animation) compte tout de suite et recale l'horloge.
  * Sons (services/muscuAudio.js) : la voix compte les répétitions et annonce début, repos, série ou exercice
  * suivant, dernière série et fin ; musique de fond en boucle. Musique et voix se coupent séparément.
  */
@@ -75,6 +80,8 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   const sec = !!ex && ex.unit === 'sec';
   const target = targetOf(x, st);
   const key = cur ? `${cur.i}-${cur.j}` : 'fin';
+  const [tempo, changeTempo] = useTempo(ex);
+  const repMs = sec ? TEMPO_SEC : tempo;
 
   // Sons : réglages gardés sur l'appareil, rien sans expo-audio.
   const sound = muscuAudioAvailable();
@@ -150,13 +157,55 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     say('repos', 700);
   }, [setActive, finishAll, say]);
 
-  // Compteur automatique de répétitions.
+  // Horloge des répétitions : départ de la répétition en cours, position gardée pendant la pause et au
+  // changement de rythme, remise à zéro à chaque nouvelle série. Elle fait avancer le compteur et l'image.
+  const nFrames = (animationSource && animationSource.count) || 0;
+  const [fi, setFi] = useState(0);
+  const clockRef = useRef({ start: null, frac: 0, key: null });
+  const targetRef = useRef(target);
+  targetRef.current = target;
+  const running = phase === 'work' && !paused && !!cur;
   useEffect(() => {
-    if (phase !== 'work' || paused || !cur) return undefined;
-    const id = setInterval(() => setCount((c) => c + 1), sec ? TEMPO_SEC : TEMPO_REPS);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, paused, key, sec]);
+    if (!running) return undefined;
+    const c = clockRef.current;
+    if (c.key !== key) {
+      c.key = key;
+      c.frac = 0;
+      setFi(0);
+    }
+    c.start = Date.now() - c.frac * repMs;
+    const step = !sec && nFrames ? Math.min(250, repMs / nFrames) : 250;
+    const id = setInterval(() => {
+      const r = repClock(c.start, Date.now(), repMs);
+      c.start = r.start;
+      c.frac = r.phase;
+      if (r.done > 0) setCount((n) => Math.min(targetRef.current, n + r.done));
+      if (!sec && nFrames) setFi(Math.min(nFrames - 1, Math.floor(r.phase * nFrames)));
+    }, step);
+    return () => {
+      clearInterval(id);
+      c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / repMs));
+    };
+  }, [running, key, repMs, sec, nFrames]);
+
+  /** Répétition faite : compte tout de suite (sans dépasser la cible) et recale l'horloge. */
+  const repDone = () => {
+    if (!running || sec) return;
+    const c = clockRef.current;
+    c.start = Date.now();
+    c.frac = 0;
+    setFi(0);
+    setCount((n) => Math.min(targetRef.current, n + 1));
+  };
+
+  // Pause : la voix se tait et les annonces en attente sont annulées.
+  useEffect(() => {
+    if (!paused) return;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    stopAll();
+  }, [paused]);
+
   useEffect(() => {
     if (phase === 'work' && cur && count > 0 && !sec && voiceRef.current) sayCount(count);
     if (phase === 'work' && cur && count > 0 && sec && target > 5 && target - count === 3)
@@ -180,22 +229,6 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, prefs.ready]);
-
-  // Image de l'animation : une boucle complète par répétition, repart de zéro à chaque répétition.
-  const nFrames = (animationSource && animationSource.count) || 0;
-  const animFps = (animationSource && animationSource.fps) || 10;
-  const [fi, setFi] = useState(0);
-  const repTick = sec ? -1 : count;
-  useEffect(() => {
-    if (!nFrames || phase !== 'work' || paused) return undefined;
-    setFi(0);
-    const step = sec ? 1000 / animFps : TEMPO_REPS / nFrames;
-    const id = setInterval(
-      () => setFi((f) => (sec ? (f + 1) % nFrames : Math.min(nFrames - 1, f + 1))),
-      step
-    );
-    return () => clearInterval(id);
-  }, [nFrames, animFps, phase, paused, key, sec, repTick]);
 
   // Récupération : compte à rebours sur une heure de fin, vibration à la fin.
   useEffect(() => {
@@ -223,13 +256,13 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
       Animated.sequence([
         Animated.timing(bob, {
           toValue: 1,
-          duration: (sec ? TEMPO_SEC : TEMPO_REPS) / 2,
+          duration: repMs / 2,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
         }),
         Animated.timing(bob, {
           toValue: 0,
-          duration: (sec ? TEMPO_SEC : TEMPO_REPS) / 2,
+          duration: repMs / 2,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
         }),
@@ -237,7 +270,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     );
     anim.start();
     return () => anim.stop();
-  }, [phase, paused, sec, bob]);
+  }, [phase, paused, repMs, bob]);
 
   const skipRest = () => {
     setCount(0);
@@ -263,7 +296,11 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     const eex = exerciseById(e.exId);
     for (const s2 of e.sets)
       if (!s2.done)
-        left += targetOf(e, s2) * (eex && eex.unit === 'sec' ? 1 : 2.5) + (e.rest || 90);
+        left +=
+          (targetOf(e, s2) *
+            (eex && eex.unit === 'sec' ? 1000 : e === x ? tempo : defaultTempo(eex))) /
+            1000 +
+          (e.rest || 90);
   }
   const minLeft = Math.max(1, Math.round(left / 60));
   const next = exs[cur.i + 1];
@@ -381,40 +418,65 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                   </View>
                   <View style={s.stage}>
                     <View pointerEvents="none" style={s.stageRing} />
-                    {nFrames ? (
-                      <AnimLoop
-                        anim={animationSource}
-                        frame={fi}
-                        radius={0}
-                        resizeMode="contain"
-                        style={s.frame}
-                      />
-                    ) : (
-                      <Animated.View
-                        style={[
-                          s.athlete,
-                          {
-                            transform: [
-                              {
-                                translateY: bob.interpolate({
-                                  inputRange: [0, 1],
-                                  outputRange: [0, -14],
-                                }),
-                              },
-                            ],
-                          },
-                        ]}
-                      >
-                        <View style={s.head} />
-                        <View style={s.torso} />
-                      </Animated.View>
-                    )}
+                    {/* Toucher l'animation compte la répétition (calque sous les réglages). */}
+                    <Pressable
+                      style={s.stageTap}
+                      onPress={repDone}
+                      disabled={sec}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('muscu.rep_done')}
+                    >
+                      {nFrames ? (
+                        <AnimLoop
+                          anim={animationSource}
+                          frame={sec ? undefined : fi}
+                          playing={running}
+                          radius={0}
+                          resizeMode="contain"
+                          style={s.frame}
+                        />
+                      ) : (
+                        <Animated.View
+                          style={[
+                            s.athlete,
+                            {
+                              transform: [
+                                {
+                                  translateY: bob.interpolate({
+                                    inputRange: [0, 1],
+                                    outputRange: [0, -14],
+                                  }),
+                                },
+                              ],
+                            },
+                          ]}
+                        >
+                          <View style={s.head} />
+                          <View style={s.torso} />
+                        </Animated.View>
+                      )}
+                    </Pressable>
                     {soundBtns ? <View style={s.sndStage}>{soundBtns}</View> : null}
+                    {!sec ? (
+                      <TempoControl value={tempo} onChange={changeTempo} style={s.tempoStage} />
+                    ) : null}
                   </View>
                   <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
                   <View style={s.foot}>
                     <Text style={s.footTxt}>{t('muscu.av_wk_min_left', { n: minLeft })}</Text>
                     <View style={s.btns}>
+                      {!sec ? (
+                        <TouchableOpacity
+                          onPress={repDone}
+                          disabled={paused || count >= target}
+                          activeOpacity={0.8}
+                          accessibilityRole="button"
+                          style={[s.btnWhite, (paused || count >= target) && s.btnOff]}
+                        >
+                          <Ionicons name="checkmark" size={15} color={A.ink} />
+                          <Text style={s.btnWhiteTxt}>{t('muscu.rep_done')}</Text>
+                        </TouchableOpacity>
+                      ) : null}
                       <TouchableOpacity
                         onPress={() => setPaused((p) => !p)}
                         activeOpacity={0.8}
@@ -586,6 +648,7 @@ const s = StyleSheet.create({
     justifyContent: 'flex-end',
     marginBottom: 10,
   },
+  stageTap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end' },
   stageRing: {
     position: 'absolute',
     left: '30%',
@@ -623,6 +686,7 @@ const s = StyleSheet.create({
     backgroundColor: A.card,
     marginRight: 8,
   },
+  btnOff: { opacity: 0.45 },
   btnWhiteTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.ink },
   btnBlack: {
     flexDirection: 'row',
@@ -670,6 +734,7 @@ const s = StyleSheet.create({
   restBtnTxt: { fontSize: 16, fontWeight: '700', color: A.ink },
   restClose: { position: 'absolute', right: 0, top: 0, flexDirection: 'row', alignItems: 'center' },
   sndStage: { position: 'absolute', top: 10, right: 10 },
+  tempoStage: { position: 'absolute', top: 10, left: 10 },
   sndRow: { flexDirection: 'row', alignItems: 'center', marginRight: 8 },
   sndBtn: {
     flexDirection: 'row',

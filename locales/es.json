@@ -3088,7 +3088,11 @@
       "wk_save_error_text": "No se ha podido guardar la sesión en el dispositivo. Sigue abierta con todas sus series, inténtelo de nuevo.",
       "pf2_trainLate": "Su sesión termina hacia las {{end}}, demasiado cerca de la hora de dormir ({{s}}). Adelante la sesión o la hora de acostarse.",
       "pg_removeTitle": "¿Quitar {{name}}?",
-      "pg_removeText": "El ejercicio y sus ajustes (series, repeticiones, descanso) se quitarán de esta sesión."
+      "pg_removeText": "El ejercicio y sus ajustes (series, repeticiones, descanso) se quitarán de esta sesión.",
+      "tempo": "Ritmo",
+      "tempo_slower": "Más lento",
+      "tempo_faster": "Más rápido",
+      "rep_done": "Repetición hecha"
     }
   },
   "counts": {

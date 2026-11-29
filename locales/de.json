@@ -3060,7 +3060,11 @@
       "wk_save_error_text": "Das Training konnte nicht auf dem Gerät gespeichert werden. Es bleibt mit allen Sätzen geöffnet, bitte versuchen Sie es erneut.",
       "pf2_trainLate": "Ihr Training endet gegen {{end}}, zu kurz vor dem Schlafengehen ({{s}}). Verlegen Sie das Training oder die Schlafenszeit nach vorne.",
       "pg_removeTitle": "{{name}} entfernen?",
-      "pg_removeText": "Die Übung und ihre Einstellungen (Sätze, Wiederholungen, Pause) werden aus diesem Training entfernt."
+      "pg_removeText": "Die Übung und ihre Einstellungen (Sätze, Wiederholungen, Pause) werden aus diesem Training entfernt.",
+      "tempo": "Tempo",
+      "tempo_slower": "Langsamer",
+      "tempo_faster": "Schneller",
+      "rep_done": "Wiederholung geschafft"
     }
   },
   "counts": {

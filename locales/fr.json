@@ -3082,7 +3082,11 @@
       "wk_save_error_text": "La séance n'a pas pu être enregistrée sur l'appareil. Elle reste ouverte avec toutes vos séries, réessayez.",
       "pf2_trainLate": "Votre séance finit vers {{end}}, trop près du coucher ({{s}}). Avancez la séance ou l'heure du coucher.",
       "pg_removeTitle": "Retirer {{name}} ?",
-      "pg_removeText": "L'exercice et ses réglages (séries, répétitions, repos) seront retirés de cette séance."
+      "pg_removeText": "L'exercice et ses réglages (séries, répétitions, repos) seront retirés de cette séance.",
+      "tempo": "Rythme",
+      "tempo_slower": "Plus lent",
+      "tempo_faster": "Plus rapide",
+      "rep_done": "Répétition faite"
     }
   },
   "counts": {

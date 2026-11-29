@@ -3064,7 +3064,11 @@
       "wk_save_error_text": "The session could not be saved on the device. It stays open with all your sets, please try again.",
       "pf2_trainLate": "Your session ends around {{end}}, too close to bedtime ({{s}}). Move the session or your bedtime earlier.",
       "pg_removeTitle": "Remove {{name}}?",
-      "pg_removeText": "The exercise and its settings (sets, reps, rest) will be removed from this session."
+      "pg_removeText": "The exercise and its settings (sets, reps, rest) will be removed from this session.",
+      "tempo": "Pace",
+      "tempo_slower": "Slower",
+      "tempo_faster": "Faster",
+      "rep_done": "Rep done"
     }
   },
   "counts": {
