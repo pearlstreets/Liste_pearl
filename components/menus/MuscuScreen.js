@@ -78,6 +78,9 @@ function Hub() {
         style={s.fill}
         contentContainerStyle={s.scroll}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         {!complete || wizard ? (
@@ -124,6 +127,9 @@ function Hub() {
         contentContainerStyle={s.scroll}
         stickyHeaderIndices={[1]}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         <View style={s.head}>

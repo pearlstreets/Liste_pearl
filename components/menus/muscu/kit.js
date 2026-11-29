@@ -177,6 +177,7 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
           <ScrollView
             style={full ? { flex: 1 } : { maxHeight: 520 }}
             keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
             showsVerticalScrollIndicator={false}
           >
             {children}
