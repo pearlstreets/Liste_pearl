@@ -3979,5 +3979,1545 @@
   "allergens": [
    "lait"
   ]
+ },
+ "gombo": {
+  "emoji": "🫛",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "niebe": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "mil": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "poudre-baobab": {
+  "emoji": "🌳",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "huile-palme": {
+  "emoji": "🫗",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true
+ },
+ "provolone": {
+  "emoji": "🧀",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "morceau"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "moule": {
+  "emoji": "🦪",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "filet"
+  },
+  "pantry": false,
+  "allergens": [
+   "crustaces"
+  ]
+ },
+ "sucre-perle": {
+  "emoji": "🍬",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 7,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "haricots-noirs": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "farine-manioc": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "fecule-tapioca": {
+  "emoji": "🥣",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "pulpe-acai": {
+  "emoji": "🫐",
+  "aisle": "surgeles",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "sachet de pulpe surgelée"
+  },
+  "pantry": false
+ },
+ "lait-concentre-sucre": {
+  "emoji": "🥫",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5.5,
+  "pack": {
+   "qty": 397,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "fromage-grains": {
+  "emoji": "🧀",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "plantain": {
+  "emoji": "🍌",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 3,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "lot"
+  },
+  "pantry": false
+ },
+ "attieke": {
+  "emoji": "🍚",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "manioc": {
+  "emoji": "🥔",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "lot"
+  },
+  "pantry": false
+ },
+ "pulpe-palme": {
+  "emoji": "🌴",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 800,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
+ },
+ "taro": {
+  "emoji": "🥔",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 4.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "lot"
+  },
+  "pantry": false
+ },
+ "porc-hache": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 10,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "poitrine-porc": {
+  "emoji": "🥓",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 11,
+  "pack": {
+   "qty": 800,
+   "unit": "g",
+   "label": "pièce"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "sauce-hoisin": {
+  "emoji": "🫙",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 250,
+   "unit": "ml",
+   "label": "flacon"
+  },
+  "pantry": true,
+  "allergens": [
+   "soja",
+   "gluten",
+   "sesame"
+  ]
+ },
+ "cinq-epices": {
+  "emoji": "🌟",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "poivre-sichuan": {
+  "emoji": "🌶️",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 60,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "feuilles-wonton": {
+  "emoji": "🥟",
+  "aisle": "surgeles",
+  "pricePerUnit": 0.08,
+  "pack": {
+   "qty": 40,
+   "unit": "u",
+   "label": "lot de 40"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten",
+   "oeuf"
+  ]
+ },
+ "vinaigre-noir": {
+  "emoji": "🫗",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true,
+  "allergens": [
+   "gluten",
+   "sulfites"
+  ]
+ },
+ "vin-shaoxing": {
+  "emoji": "🍶",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 750,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true,
+  "allergens": [
+   "gluten",
+   "sulfites"
+  ]
+ },
+ "farine-mais-precuite": {
+  "emoji": "🌽",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false
+ },
+ "pois-angole": {
+  "emoji": "🫛",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
+ },
+ "bicarbonate": {
+  "emoji": "🧂",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": true
+ },
+ "frik": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "safran": {
+  "emoji": "🌼",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9000,
+  "pack": {
+   "qty": 1,
+   "unit": "g",
+   "label": "dosettes"
+  },
+  "pantry": true
+ },
+ "poulpe": {
+  "emoji": "🐙",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "pièce"
+  },
+  "pantry": false,
+  "allergens": [
+   "crustaces"
+  ]
+ },
+ "encre-seiche": {
+  "emoji": "🦑",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 400,
+  "pack": {
+   "qty": 8,
+   "unit": "g",
+   "label": "lot de 2 sachets"
+  },
+  "pantry": false,
+  "allergens": [
+   "crustaces"
+  ]
+ },
+ "pimientos-padron": {
+  "emoji": "🫑",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "farine-teff": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "berbere": {
+  "emoji": "🌶️",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "poudre-colombo": {
+  "emoji": "🟡",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true,
+  "allergens": [
+   "moutarde"
+  ]
+ },
+ "kecap-manis": {
+  "emoji": "🍶",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 275,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true,
+  "allergens": [
+   "soja",
+   "gluten"
+  ]
+ },
+ "tempeh": {
+  "emoji": "🟫",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "bloc"
+  },
+  "pantry": false,
+  "allergens": [
+   "soja"
+  ]
+ },
+ "paneer": {
+  "emoji": "🧀",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "bloc"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "cardamome": {
+  "emoji": "🫚",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 90,
+  "pack": {
+   "qty": 40,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "graines-moutarde": {
+  "emoji": "🟤",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true,
+  "allergens": [
+   "moutarde"
+  ]
+ },
+ "tamarin": {
+  "emoji": "🟫",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 15,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "lait-en-poudre": {
+  "emoji": "🥛",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "riz-aplati": {
+  "emoji": "🍚",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "kashk": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "melasse-grenade": {
+  "emoji": "🍷",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 250,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true
+ },
+ "citron-seche": {
+  "emoji": "🟤",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 35,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "epine-vinette": {
+  "emoji": "🔴",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 45,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "eau-rose": {
+  "emoji": "🌹",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 10,
+  "pack": {
+   "qty": 250,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true
+ },
+ "skyr": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 5.5,
+  "pack": {
+   "qty": 450,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "farine-seigle": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 2.8,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "piment-jamaique": {
+  "emoji": "🫚",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 40,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "queue-boeuf": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "sumac": {
+  "emoji": "🟥",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 80,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "nori": {
+  "emoji": "🟩",
+  "aisle": "epicerie",
+  "pricePerUnit": 0.4,
+  "pack": {
+   "qty": 10,
+   "unit": "u",
+   "label": "lot de 10"
+  },
+  "pantry": false
+ },
+ "mirin": {
+  "emoji": "🍶",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 300,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true
+ },
+ "pate-miso": {
+  "emoji": "🥣",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true,
+  "allergens": [
+   "soja"
+  ]
+ },
+ "dashi": {
+  "emoji": "🐟",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "udon": {
+  "emoji": "🍜",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 600,
+   "unit": "g",
+   "label": "lot de 3 portions"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "soba": {
+  "emoji": "🍜",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 10,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "farine-riz-gluant": {
+  "emoji": "🍡",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 7,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "pate-azuki": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
+ },
+ "kimchi": {
+  "emoji": "🥬",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "bocal"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson",
+   "crustaces"
+  ]
+ },
+ "gochujang": {
+  "emoji": "🌶️",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true,
+  "allergens": [
+   "gluten",
+   "soja"
+  ]
+ },
+ "gochugaru": {
+  "emoji": "🌶️",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "doenjang": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true,
+  "allergens": [
+   "soja",
+   "gluten"
+  ]
+ },
+ "tteok": {
+  "emoji": "🍡",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "dangmyeon": {
+  "emoji": "🍜",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "plat-cotes-boeuf": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "pate-campagne": {
+  "emoji": "🥫",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "terrine"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "moghrabieh": {
+  "emoji": "⚪",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "feuilles-vigne": {
+  "emoji": "🍃",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "bocal (égouttées)"
+  },
+  "pantry": false,
+  "allergens": [
+   "sulfites"
+  ]
+ },
+ "kefir": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 2.8,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "orge-perle": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "hareng-marine": {
+  "emoji": "🐟",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "pain-seigle": {
+  "emoji": "🍞",
+  "aisle": "boulangerie",
+  "pricePerUnit": 0.4,
+  "pack": {
+   "qty": 10,
+   "unit": "u",
+   "label": "paquet (tranches)"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "fenugrec": {
+  "emoji": "🌿",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "citron-confit": {
+  "emoji": "🍋",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "bocal"
+  },
+  "pantry": false
+ },
+ "khlii": {
+  "emoji": "🥩",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": false
+ },
+ "fonio": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "the-vert": {
+  "emoji": "🍵",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
+ },
+ "graines-coriandre": {
+  "emoji": "🌿",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "tortilla-mais": {
+  "emoji": "🫓",
+  "aisle": "epicerie",
+  "pricePerUnit": 0.3,
+  "pack": {
+   "qty": 10,
+   "unit": "u",
+   "label": "lot de 10"
+  },
+  "pantry": false
+ },
+ "masa-harina": {
+  "emoji": "🌽",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false
+ },
+ "piments-sees": {
+  "emoji": "🌶️",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 60,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "epi-mais": {
+  "emoji": "🌽",
+  "aisle": "fruits-legumes",
+  "pricePerUnit": 1.2,
+  "pack": {
+   "qty": 2,
+   "unit": "u",
+   "label": "lot de 2"
+  },
+  "pantry": false
+ },
+ "graines-courge": {
+  "emoji": "🎃",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "igname": {
+  "emoji": "🍠",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "lot"
+  },
+  "pantry": false
+ },
+ "chou-kale": {
+  "emoji": "🥬",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "pousses-bambou": {
+  "emoji": "🎍",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 225,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
+ },
+ "pate-aji-amarillo": {
+  "emoji": "🌶️",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 25,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "dulce-de-leche": {
+  "emoji": "🍯",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "morue-salee": {
+  "emoji": "🐟",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "morceaux"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "chouchou": {
+  "emoji": "🥒",
+  "aisle": "fruits-legumes",
+  "pricePerUnit": 1.8,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "ble-grains": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "aile-raie": {
+  "emoji": "🐟",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "huitre": {
+  "emoji": "🦪",
+  "aisle": "viandes-poissons",
+  "pricePerUnit": 0.9,
+  "pack": {
+   "qty": 12,
+   "unit": "u",
+   "label": "lot de 12"
+  },
+  "pantry": false,
+  "allergens": [
+   "crustaces"
+  ]
+ },
+ "papaye-verte": {
+  "emoji": "🥭",
+  "aisle": "fruits-legumes",
+  "pricePerUnit": 4,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "riz-gluant": {
+  "emoji": "🍙",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "vermicelles-mungo": {
+  "emoji": "🍜",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "carvi": {
+  "emoji": "🌿",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 25,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "poudre-mloukhia": {
+  "emoji": "🌿",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "ailes-poulet": {
+  "emoji": "🍗",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "travers-porc": {
+  "emoji": "🍖",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "badiane": {
+  "emoji": "⭐",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "farine-riz": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "pate-tamarin": {
+  "emoji": "🫙",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 15,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "haricots-mungo": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "extrait-pandan": {
+  "emoji": "🌿",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 60,
+  "pack": {
+   "qty": 30,
+   "unit": "ml",
+   "label": "flacon"
+  },
+  "pantry": true
+ },
+ "sucre-glace": {
+  "emoji": "🍚",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 2.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": true
+ },
+ "pralines-roses": {
+  "emoji": "🌸",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 22,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "fruits-a-coque"
+  ]
+ },
+ "biscuits-cuiller": {
+  "emoji": "🥖",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten",
+   "oeuf"
+  ]
+ },
+ "fruits-confits": {
+  "emoji": "🍒",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "sulfites"
+  ]
+ },
+ "creme-marrons": {
+  "emoji": "🌰",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
+ },
+ "farine-complete": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 2.2,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "farine-epeautre": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "perles-tapioca": {
+  "emoji": "⚪",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "the-noir": {
+  "emoji": "🫖",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": true
+ },
+ "matcha": {
+  "emoji": "🍵",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 250,
+  "pack": {
+   "qty": 30,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": true
+ },
+ "huile-argan": {
+  "emoji": "🫒",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 60,
+  "pack": {
+   "qty": 250,
+   "unit": "ml",
+   "label": "flacon"
+  },
+  "pantry": true
+ },
+ "graines-pavot": {
+  "emoji": "⚫",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "fleurs-hibiscus": {
+  "emoji": "🌺",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 25,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "pate-kadaif": {
+  "emoji": "🍜",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "cafe-moulu": {
+  "emoji": "☕",
+  "aisle": "boissons",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": true
  }
 }

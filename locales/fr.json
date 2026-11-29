@@ -1485,6 +1485,7 @@
       "sharedLink": "Voir la semaine de mes proches"
     },
     "recipe": {
+      "stepsOffline": "Les étapes de cette recette ne sont pas encore sur votre téléphone. Connectez-vous à Internet, puis réessayez.",
       "minutes": "{{n}} min",
       "difficulty": {
         "1": "Facile",
@@ -1546,7 +1547,24 @@
       "plat": "Plat",
       "entree": "Entrée",
       "dessert": "Dessert",
-      "petit-dejeuner": "Petit-déjeuner"
+      "petit-dejeuner": "Petit-déjeuner",
+      "boisson": "Boisson"
+    },
+    "group": {
+      "petit-dejeuner": "Petit-déjeuner",
+      "entrees": "Entrées et apéritifs",
+      "soupes": "Soupes",
+      "salades": "Salades",
+      "viandes": "Viandes et volailles",
+      "poissons": "Poissons et fruits de mer",
+      "vegetarien": "Plats végétariens",
+      "pates-riz": "Pâtes, riz et nouilles",
+      "tartes-pizzas": "Tartes, pizzas et sandwichs",
+      "accompagnements": "Accompagnements",
+      "desserts": "Desserts",
+      "gateaux": "Gâteaux et pâtisseries",
+      "fruits": "Fruits",
+      "boissons": "Boissons"
     },
     "share": {
       "for": "Pour {{count}} personnes",

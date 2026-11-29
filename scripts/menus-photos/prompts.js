@@ -640,6 +640,17 @@ function estSucre(recette, titreEn, type) {
   return recette.course === 'dessert' || SUBS_SUCRES.has(recette.sub || '');
 }
 
+// Mots d'un titre qui feraient dessiner des mains (« hand-pulled », « hand rolls », « fingers ») : retirés du
+// titre cité dans le prompt seulement, le plat reste le même.
+function titrePhoto(titre) {
+  return titre
+    .replace(/\bhand[- ](torn|pulled|rolled|made|cut|formed|shaped)\b/gi, '$1')
+    .replace(/\bhand rolls\b/gi, 'rolls')
+    .replace(/\bhand roll\b/gi, 'roll')
+    .replace(/\bfingers\b/gi, 'sticks')
+    .replace(/\bfinger\b/gi, 'stick');
+}
+
 /**
  * Prompt d'une recette. item : { id, titre, recette } (voir donnees.js). ctx : { ingredients, nomEn }.
  * k : rang dans sa famille (variation), essai : n° de reprise.
@@ -656,7 +667,7 @@ function promptRecette(item, ctx, k = 0, essai = 0) {
 
   const morceaux = [];
   morceaux.push(
-    `Realistic food photograph of a single dish: "${titre}"${cuis ? `, ${cuis} home cooking` : ''}, ${type.scene}.`
+    `Realistic food photograph of a single dish: "${titrePhoto(titre)}"${cuis ? `, ${cuis} home cooking` : ''}, ${type.scene}.`
   );
   const visibles = roles.visibles.slice(0, 6).map((x) => x.nom);
   if (visibles.length) {

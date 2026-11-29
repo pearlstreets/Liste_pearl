@@ -4325,6 +4325,197 @@
         "Knäck ett ägg på varje biff, täck och stek i 4 minuter tills äggvitan är klar.",
         "Strö över finhackad gräslök och servera genast."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Fiskyassa med guldsparid, lök och lime",
+      "steps": [
+        "Blanda limejuice, senap, krossad vitlök, salt och peppar och marinera de rensade och skårade fiskarna med den skivade löken i 1 timme i kylen.",
+        "Låt fisken rinna av och tillaga den i ugnen i 20 minuter på 220 °C.",
+        "Fräs den avrunna löken i oljan i 20 minuter på medelvärme tills den är mjuk och gyllene.",
+        "Tillsätt marinaden, den hela chilin, lagerbladen och 2 dl vatten och låt sjuda i 10 minuter.",
+        "Koka riset och servera fisken med löksåsen över."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Kycklingmafé med grönsaker och jordnötssmör",
+      "steps": [
+        "Bryn de saltade kycklingbitarna i oljan och lyft upp dem.",
+        "Fräs den skivade löken och den krossade vitlöken, tillsätt tomatpurén och de krossade tomaterna och lägg tillbaka kycklingen med 8 dl vatten.",
+        "Rör ut jordnötssmöret i en slev het sås och rör ner det.",
+        "Tillsätt morötter, sötpotatis och vitkål i stora bitar och den hela chilin och låt sjuda i 45 minuter på svag värme under omrörning.",
+        "Koka riset och servera med rikligt med mafésås."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou yapp, ris med lamm och lök",
+      "steps": [
+        "Skär lammet i bitar, gnid in det med krossad vitlök, peppar, salt och senap och låt vila i 30 minuter.",
+        "Bryn köttet i oljan, tillsätt den skivade löken och lagerbladen och fräs i 10 minuter.",
+        "Täck med vatten och låt sjuda i 45 minuter tills köttet är mört.",
+        "Lyft upp köttet, behåll 8 dl buljong i grytan, tillsätt det sköljda riset och chilin och koka under lock i 20 minuter på svag värme.",
+        "Servera riset med köttet och löken, ringlat med limejuice."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Kycklingthiou med tomat och grönsaker",
+      "steps": [
+        "Krydda kycklingen med krossad vitlök, salt och peppar, bryn den i oljan och lägg åt sidan.",
+        "Fräs den skivade löken och paprikan mjuka, tillsätt tomatpurén och de hackade tomaterna och låt koka i 5 minuter.",
+        "Lägg tillbaka kycklingen, tillsätt lagerblad, chili och 6 dl vatten och låt sjuda i 20 minuter.",
+        "Tillsätt morötter, potatis och vitkål i bitar och koka ytterligare 25 minuter tills grönsakerna är mjuka.",
+        "Koka riset och servera med thioun."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou kandia, okrasås med nötkött och fisk",
+      "steps": [
+        "Skär nötköttet i tärningar och låt det småkoka i 40 minuter i 1 liter saltat vatten med den skivade löken och vitlöken.",
+        "Ansa okran, skär hälften i skivor och finhacka resten.",
+        "Tillsätt okran, den hela chilin och fisken i bitar och koka i 15 minuter under omrörning tills såsen tjocknar.",
+        "Häll i palmoljan och låt sjuda ytterligare 10 minuter på svag värme.",
+        "Koka riset och servera med den heta såsen."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Domoda på nötkött med tomat och sötpotatis",
+      "steps": [
+        "Bryn nötköttstärningarna i oljan, tillsätt den skivade löken och den krossade vitlöken och fräs i 5 minuter.",
+        "Tillsätt tomatpurén, fräs den i 3 minuter, späd med 1 liter vatten och smaka av med salt och peppar.",
+        "Låt sjuda under lock i 1 timme tills köttet är mört.",
+        "Tillsätt sötpotatis och potatis i tärningar och den hela chilin och koka i 25 minuter tills såsen tjocknar.",
+        "Ringla över citronsaft och servera med kokt ris."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Fiskcaldou med lime och lök",
+      "steps": [
+        "Stöt vitlöken med persilja, salt och peppar och gnid in fiskskivorna med blandningen.",
+        "Fräs den skivade löken mjuk i oljan i 5 minuter utan att den tar färg, tillsätt de hackade tomaterna och 7,5 dl vatten och låt koka upp.",
+        "Lägg i fisken och den hela chilin och låt sjuda försiktigt i 12 minuter.",
+        "Dra kastrullen från värmen, tillsätt limejuicen och smaka av.",
+        "Servera fisken och den syrliga buljongen över kokt ris."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Fiskpastels med stark tomatsås",
+      "steps": [
+        "Blanda mjöl, salt, 4 matskedar olja och cirka 2 dl ljummet vatten till en smidig deg och låt den vila i 30 minuter.",
+        "Poschera fisken i 8 minuter i saltat vatten, smula den och blanda med hälften av löken, hackad vitlök och persilja, peppar och citronsaft.",
+        "Kavla ut degen tunt, stansa ut rundlar på 8 cm, lägg en sked fyllning på varje, vik ihop och tryck ihop kanterna med en gaffel.",
+        "Fritera pastels i het olja i 4 minuter tills de är gyllene och låt dem rinna av.",
+        "Fräs resten av löken med tomatpurén, chilin och 1,5 dl vatten i 10 minuter och servera såsen till pastels."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Accras på svartögda bönor med stark tomatsås",
+      "steps": [
+        "Blötlägg bönorna i kallt vatten i 12 timmar.",
+        "Gnid bönorna mellan händerna så att skalen lossnar och flyter upp, och skölj dem.",
+        "Mixa bönorna med två tredjedelar av löken, vitlöken, en chili och saltet med lite vatten och vispa smeten i 5 minuter så att den blir luftig.",
+        "Fritera skedar av smeten i het olja i 4 minuter, vänd dem och låt rinna av på hushållspapper.",
+        "Mixa tomaterna med resten av löken, den andra chilin och en nypa salt och servera såsen till de varma accras."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, gryta på svartögda bönor och tomat i baguette",
+      "steps": [
+        "Blötlägg bönorna i 8 timmar och koka dem sedan i osaltat vatten i 40 minuter tills de är mjuka.",
+        "Fräs den skivade löken och vitlöken i oljan, tillsätt tomatpurén och de hackade tomaterna och låt koka i 5 minuter.",
+        "Tillsätt de avrunna bönorna, sötpotatis i tärningar, lagerblad, chili, salt, peppar och 4 dl vatten och låt sjuda i 25 minuter.",
+        "Mosa en del av bönorna grovt så att såsen tjocknar.",
+        "Skär baguetterna i bitar, dela dem och fyll med het ndambé."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Sallad på svartögda bönor med råkost och lime",
+      "steps": [
+        "Blötlägg bönorna i 8 timmar, koka dem sedan i vatten i 35 minuter och låt dem svalna.",
+        "Tärna tomater, gurka och paprika, finskiva rödlöken och hacka persiljan.",
+        "Vispa limejuicen med oljan, hackad chili, salt och peppar.",
+        "Blanda de avrunna bönorna, grönsakerna och dressingen och låt stå kallt i 15 minuter före servering."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Fatayas med köttfärs",
+      "steps": [
+        "Blanda mjöl, jäst, salt, 3 matskedar olja och cirka 2,2 dl ljummet vatten, knåda i 5 minuter och låt jäsa i 1 timme.",
+        "Fräs hackad lök och vitlök i lite olja, tillsätt färsen, tomatpurén, chili, salt och peppar, stek i 10 minuter och rör ner den hackade persiljan.",
+        "Kavla ut degen tunt, stansa ut rundlar på 10 cm, fyll dem, vik till halvmånar och tryck ihop kanterna ordentligt.",
+        "Fritera fatayas i het olja i 5 minuter, vänd dem och låt rinna av på hushållspapper."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Grillad lammdibi med senapslök",
+      "steps": [
+        "Gnid in kotletterna med salt, peppar och chili och låt dem vila i 30 minuter.",
+        "Grilla kotletterna 4 till 5 minuter per sida på en mycket het stekhäll eller grill.",
+        "Blanda den tunt skivade löken med senapen, limejuicen, oljan och en nypa salt.",
+        "Servera det välgrillade lammet med senapslöken och baguetten."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Senegalesisk grillad fisk med löksås",
+      "steps": [
+        "Skåra fiskarna, gnid in dem med stött vitlök, hackad chili, salt, peppar och saften av en lime och låt marinera i 30 minuter.",
+        "Rosta potatisklyftorna i ugnen på 210 °C med en sked olja i 35 minuter.",
+        "Pensla fiskarna med olja och grilla dem 8 minuter per sida på het grill eller stekhäll.",
+        "Fräs den skivade löken i resten av oljan, tillsätt tärnad tomat, senap, saften av den andra limen och 0,5 dl vatten och låt koka i 8 minuter.",
+        "Servera fisken med löksåsen och potatisen."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Senegalesisk grillad kyckling med lime och senap",
+      "steps": [
+        "Blanda stött vitlök, riven ingefära, senap, saften av två limefrukter, peppar, salt och 2 matskedar olja och marinera kycklingen i 2 timmar i kylen.",
+        "Tillaga kycklingen i ugnen på 220 °C i 40 minuter och vänd halvvägs, tills skinnet är fint grillat.",
+        "Fräs den skivade löken i resten av oljan i 10 minuter och tillsätt hackad chili, saften av den sista limen och lite av kycklingens stekskys.",
+        "Koka riset och servera kycklingen med löksåsen."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Thiéré med kyckling, ångkokt hirs och grönsakssås",
+      "steps": [
+        "Fukta hirsen med lite saltat vatten, lucka upp den och ångkoka den i 30 minuter över en kastrull med sjudande vatten, lucka upp halvvägs.",
+        "Bryn kycklingen i oljan med den skivade löken och vitlöken och tillsätt tomatpurén, peppar, salt och 1 liter vatten.",
+        "Tillsätt morötter, rovor, vitkål och pumpa i stora bitar och den hela chilin och låt sjuda i 35 minuter.",
+        "Servera den ångande hirsen med såsen över, tillsammans med kycklingen och grönsakerna."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, hirsgröt med filmjölk",
+      "steps": [
+        "Koka upp 7,5 dl vatten med saltet, strö i hirsen och koka i 20 minuter på svag värme under flitig omrörning.",
+        "Låt gröten svalna lite; den ska vara tjock.",
+        "Vispa yoghurten med socker, vaniljsocker, muskot och 1 dl kallt vatten till en krämig filmjölk.",
+        "Servera hirsgröten ljummen eller kall med den sötade filmjölken över."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, risgrynsgröt med kokosmjölk och vanilj",
+      "steps": [
+        "Skölj riset och koka det i 10 minuter i 5 dl kokande vatten med saltet.",
+        "Tillsätt mjölken, kokosmjölken, sockret och den kluvna vaniljstången och koka i 30 minuter på svag värme under flitig omrörning.",
+        "Ta bort vaniljen och låt svalna; sombin tjocknar när den kallnar.",
+        "Servera ljummen eller kall, strödd med riven kokos."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, hirsdessert med jordnöt och baobab",
+      "steps": [
+        "Häll hirsen i 6 dl kokande vatten med saltet och koka i 15 minuter på svag värme, lucka upp med en gaffel och låt svalna.",
+        "Rör ut baobabpulvret i 5 dl kallt vatten och sila bort fibrerna.",
+        "Blanda jordnötssmöret med socker, vaniljsocker, muskot och apelsinblomvatten och rör gradvis i baobabsaften tills det blir en slät kräm.",
+        "Häll blandningen över hirsen, tillsätt russinen, blanda väl och ställ kallt i 2 timmar."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Senegalesiska munkar med muskot",
+      "steps": [
+        "Blanda mjöl, socker, vaniljsocker, jäst, muskot och salt och tillsätt cirka 2,5 dl ljummet vatten till en tjock, kladdig smet.",
+        "Täck över och låt jäsa i 1 timme och 30 minuter på en varm plats, tills smeten har fördubblats.",
+        "Hetta upp oljan, klicka ner små bollar av smet med två skedar och fritera dem i 4 minuter, vänd dem.",
+        "Låt munkarna rinna av på hushållspapper och servera dem ljumma."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,132 @@
     "tomate-sechee": "Soltorkade tomater",
     "vinaigre-balsamique": "Balsamvinäger",
     "vinaigre-cidre": "Äppelcidervinäger",
-    "yaourt-grec": "Grekisk yoghurt"
+    "yaourt-grec": "Grekisk yoghurt",
+    "gombo": "Okra",
+    "niebe": "Svartögda bönor",
+    "mil": "Hirsgryn (arraw eller thiéré)",
+    "poudre-baobab": "Baobabpulver",
+    "huile-palme": "Röd palmolja",
+    "provolone": "Provolone",
+    "moule": "Blåmusslor",
+    "sucre-perle": "Pärlsocker",
+    "haricots-noirs": "Torkade svarta bönor",
+    "farine-manioc": "Rostat maniokmjöl (farinha)",
+    "fecule-tapioca": "Tapiokastärkelse (polvilho)",
+    "pulpe-acai": "Fryst açaípuré",
+    "lait-concentre-sucre": "Sötad kondenserad mjölk",
+    "fromage-grains": "Ostmassa (färsk cheddar)",
+    "plantain": "Matbananer (kokbananer)",
+    "attieke": "Attiéké (torkad fermenterad maniok)",
+    "manioc": "Färsk maniok",
+    "pulpe-palme": "Palmnötspuré",
+    "taro": "Taro",
+    "porc-hache": "Fläskfärs",
+    "poitrine-porc": "Färskt sidfläsk",
+    "sauce-hoisin": "Hoisinsås",
+    "cinq-epices": "Kinesisk femkryddsblandning",
+    "poivre-sichuan": "Szechuanpeppar",
+    "feuilles-wonton": "Wontonplattor",
+    "vinaigre-noir": "Kinesisk svart vinäger (Zhenjiang)",
+    "vin-shaoxing": "Shaoxing-risvin",
+    "farine-mais-precuite": "Förkokt vitt majsmjöl (arepamjöl)",
+    "pois-angole": "Duvärter (konserv)",
+    "bicarbonate": "Bikarbonat",
+    "frik": "Freekeh (krossat grönt vete)",
+    "safran": "Saffran",
+    "poulpe": "Bläckfisk (åttaarmad)",
+    "encre-seiche": "Sepiabläck",
+    "pimientos-padron": "Padrónpaprikor",
+    "farine-teff": "Teffmjöl",
+    "berbere": "Berbere (etiopisk kryddblandning)",
+    "poudre-colombo": "Colombokrydda",
+    "kecap-manis": "Kecap manis (söt soja)",
+    "tempeh": "Tempeh",
+    "paneer": "Paneer (indisk färskost)",
+    "cardamome": "Grön kardemumma",
+    "graines-moutarde": "Svarta senapsfrön",
+    "tamarin": "Tamarindpasta",
+    "lait-en-poudre": "Helmjölkspulver",
+    "riz-aplati": "Platt ris (poha)",
+    "kashk": "Kashk (persisk fermenterad vassle)",
+    "melasse-grenade": "Granatäppelsirap",
+    "citron-seche": "Torkade limefrukter (limoo amani)",
+    "epine-vinette": "Torkade berberisbär (zereshk)",
+    "eau-rose": "Rosenvatten",
+    "skyr": "Naturell skyr",
+    "farine-seigle": "Rågmjöl",
+    "piment-jamaique": "Kryddpeppar",
+    "queue-boeuf": "Oxsvans",
+    "sumac": "Sumak",
+    "nori": "Noriblad",
+    "mirin": "Mirin",
+    "pate-miso": "Misopasta",
+    "dashi": "Dashipulver (japansk buljong)",
+    "udon": "Udonnudlar",
+    "soba": "Sobanudlar (bovete)",
+    "farine-riz-gluant": "Klibbigt rismjöl",
+    "pate-azuki": "Söt azukibönpasta (anko)",
+    "kimchi": "Kålkimchi",
+    "gochujang": "Gochujang (koreansk chilipasta)",
+    "gochugaru": "Gochugaru (koreanska chiliflingor)",
+    "doenjang": "Doenjang (fermenterad sojabönpasta)",
+    "tteok": "Tteok (riskaksstavar)",
+    "dangmyeon": "Glasnudlar av sötpotatis (dangmyeon)",
+    "plat-cotes-boeuf": "Tunnskurna högrevsrevben",
+    "pate-campagne": "Lantpastej",
+    "moghrabieh": "Moghrabieh (stora vetepärlor)",
+    "feuilles-vigne": "Vinblad i saltlake",
+    "kefir": "Kefir",
+    "orge-perle": "Pärlgryn",
+    "hareng-marine": "Inlagda sillfiléer",
+    "pain-seigle": "Rågbröd (skiva)",
+    "fenugrec": "Bockhornsklöverfrön",
+    "citron-confit": "Saltinlagd citron",
+    "khlii": "Khlii (torkat och konfiterat nötkött)",
+    "fonio": "Fonio",
+    "the-vert": "Löst grönt te",
+    "graines-coriandre": "Korianderfrön",
+    "tortilla-mais": "Majstortillas",
+    "masa-harina": "Masa harina (nixtamaliserat majsmjöl)",
+    "piments-sees": "Torkad mexikansk chili (guajillo eller ancho)",
+    "epi-mais": "Majskolvar",
+    "graines-courge": "Skalade pumpafrön",
+    "igname": "Jams",
+    "chou-kale": "Grönkål",
+    "pousses-bambou": "Bambuskott på burk",
+    "pate-aji-amarillo": "Ají amarillo-chilipasta",
+    "dulce-de-leche": "Dulce de leche (mjölkkola)",
+    "morue-salee": "Kabeljo (saltad torsk)",
+    "chouchou": "Chayote",
+    "ble-grains": "Vetekärnor",
+    "aile-raie": "Rockvingar",
+    "huitre": "Ostron",
+    "papaye-verte": "Grön papaya",
+    "riz-gluant": "Klibbris",
+    "vermicelles-mungo": "Glasnudlar av mungbönor",
+    "carvi": "Kummin",
+    "poudre-mloukhia": "Mloukhiapulver (juteblad)",
+    "ailes-poulet": "Kycklingvingar",
+    "travers-porc": "Revbensspjäll av fläsk",
+    "badiane": "Stjärnanis",
+    "farine-riz": "Rismjöl",
+    "pate-tamarin": "Tamarindpasta",
+    "haricots-mungo": "Skalade gula mungbönor",
+    "extrait-pandan": "Pandanextrakt",
+    "sucre-glace": "Florsocker",
+    "pralines-roses": "Rosa pralinerade mandlar",
+    "biscuits-cuiller": "Savoiardikex",
+    "fruits-confits": "Kanderad frukt",
+    "creme-marrons": "Kastanjkräm",
+    "farine-complete": "Fullkornsvetemjöl",
+    "farine-epeautre": "Dinkelmjöl",
+    "perles-tapioca": "Små tapiokapärlor",
+    "the-noir": "Svart te (löst)",
+    "matcha": "Matchapulver",
+    "huile-argan": "Arganolja (för matlagning)",
+    "graines-pavot": "Blåvallmofrön",
+    "fleurs-hibiscus": "Torkade hibiskusblommor",
+    "pate-kadaif": "Kataifideg",
+    "cafe-moulu": "Malet kaffe"
   }
 }
