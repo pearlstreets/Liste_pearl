@@ -31,6 +31,10 @@ Dépôt : `C:\dev\wt-pl-monde` (branche `claude/recettes-monde`). Modèle à imi
 
 Pour chaque fichier : `node -e "require('./scripts/menus-monde/lots/<code>/recettes-N.js')"` doit passer. À la fin : `node scripts/menus-monde/fusionner-lot.js . scripts/menus-monde/lots/<code>` (SANS `--ecrire`) doit signaler zéro erreur ; corriger jusqu'à zéro. Ne jamais lancer avec `--ecrire`.
 
+CONTRÔLE STRICT OBLIGATOIRE (le vrai build, plus exigeant) : depuis `C:\dev\wt-pl-moteur`, lancer
+`node scripts/menus-gen/build-monde.js --check --lots C:/dev/wt-pl-monde/scripts/menus-monde/lots`
+et corriger TOUTES les erreurs qui concernent TES recettes et TES ingrédients (ignorer celles des autres pays et les écarts « différent de data/menus/monde », qui n'est pas encore construit). Pièges fréquents : condiment à base de poisson (nuoc-mam, sauce poisson) = poisson (keepDays ≤ 2, freezable false) ; `cs`/`cc` seulement sur un ingrédient `pantry: true` ; tout ingrédient nommé dans les étapes fr (poivre, huile, sucre, sel, eau exceptée) doit être dans `ing`.
+
 ## Rapport final (60 mots maximum)
 
 Code pays, nombre de recettes, nouveaux ingrédients créés (clés), résultat du contrôle de fusion (OK ou erreurs restantes).
