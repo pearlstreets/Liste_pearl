@@ -51,13 +51,6 @@ module.exports = {
       zh: '韩式红薯粉条', ja: 'タンミョン（さつまいも春雨）', ar: 'نودلز البطاطا الحلوة (دانغميون)', th: 'วุ้นเส้นมันเทศเกาหลี (ดังมยอน)',
     },
   },
-  nori: {
-    fiche: { emoji: '🟩', aisle: 'epicerie', pricePerUnit: 0.4, pack: { qty: 10, unit: 'u', label: 'paquet' }, pantry: false },
-    noms: {
-      fr: 'Feuilles de nori', en: 'Nori sheets', de: 'Noriblätter', es: 'Hojas de nori', it: 'Fogli di alga nori', pt: 'Folhas de nori',
-      nl: 'Nori vellen', sv: 'Noriark', ru: 'Листы нори', zh: '海苔片', ja: '焼き海苔', ar: 'أوراق نوري', th: 'แผ่นสาหร่ายโนริ',
-    },
-  },
   'poitrine-porc': {
     fiche: { emoji: '🥓', aisle: 'viandes-poissons', pricePerKgOrL: 11, pack: { qty: 500, unit: 'g', label: 'barquette' }, pantry: false, allergens: ['porc'] },
     noms: {
