@@ -15,7 +15,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | jp | Japon | 72 | écrit, contrôle OK |
 | cn | Chine | 71 | écrit, contrôle OK |
 | it | Italie | 71 | écrit, contrôle OK |
-| mx | Mexique | 67 | écrit, contrôle OK |
+| mx | Mexique | 70 | écrit, contrôle OK |
 | in | Inde | 78 | écrit, contrôle OK |
 | th | Thaïlande | 54 | écrit, contrôle OK |
 | kr | Corée du Sud | 39 | écrit, contrôle OK |
@@ -46,16 +46,16 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | tw | tw | 23 | écrit, contrôle OK |
 | gb | gb | 39 | écrit, contrôle OK |
 | ie | ie | 15 | écrit, contrôle OK |
-| eg | eg | 23 | écrit, contrôle OK |
+| eg | eg | 26 | écrit, contrôle OK |
 | mg | mg | 20 | écrit, contrôle OK |
 | de | de | 38 | écrit, contrôle OK |
 | at | at | 25 | écrit, contrôle OK |
 | gh | gh | 24 | écrit, contrôle OK |
-| za | za | 23 | écrit, contrôle OK |
-| co | co | 29 | écrit, contrôle OK |
-| ve | ve | 21 | écrit, contrôle OK |
+| za | za | 25 | écrit, contrôle OK |
+| co | co | 32 | écrit, contrôle OK |
+| ve | ve | 22 | écrit, contrôle OK |
 | cu | cu | 19 | écrit, contrôle OK |
-| jm | jm | 14 | écrit, contrôle OK |
+| jm | jm | 17 | écrit, contrôle OK |
 | ht | ht | 13 | écrit, contrôle OK |
 | il | il | 16 | écrit, contrôle OK |
 | sy | sy | 12 | écrit, contrôle OK |
@@ -75,8 +75,8 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | ml | ml | 6 | écrit, contrôle OK |
 | bf | bf | 6 | écrit, contrôle OK |
 | mu | mu | 13 | écrit, contrôle OK |
-| re | re | 13 | écrit, contrôle OK |
-| gp | gp | 16 | écrit, contrôle OK |
+| re | re | 14 | écrit, contrôle OK |
+| gp | gp | 18 | écrit, contrôle OK |
 | cd | cd | 15 | écrit, contrôle OK |
 | cl | cl | 18 | écrit, contrôle OK |
 | ec | ec | 7 | écrit, contrôle OK |
@@ -109,7 +109,7 @@ Consignes d'écriture : `CONSIGNES.md`. Contrôle : `node scripts/menus-monde/fu
 | gt | gt | 8 | écrit, contrôle OK |
 | hn | hn | 6 | écrit, contrôle OK |
 | cr | cr | 6 | écrit, contrôle OK |
-| do | do | 7 | écrit, contrôle OK |
+| do | do | 8 | écrit, contrôle OK |
 | gn | gn | 5 | écrit, contrôle OK |
 | bj | bj | 7 | écrit, contrôle OK |
 | ga | ga | 6 | écrit, contrôle OK |
