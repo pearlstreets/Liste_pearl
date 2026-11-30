@@ -1,0 +1,10 @@
+VOICE: Piper fr_FR-siwis-medium (rhasspy/piper-voices, huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium)
+Dataset: SIWIS French Speech Synthesis Database, University of Edinburgh (https://datashare.is.ed.ac.uk/handle/10283/2353)
+License (from MODEL_CARD): CC-BY 4.0 -> commercial use ALLOWED, attribution REQUIRED.
+Attribution text to show in the app credits:
+  "Voix : Piper TTS, modele fr_FR-siwis-medium, base sur la SIWIS French Speech Synthesis Database
+   (University of Edinburgh, J. Yamagishi, P. Honnet, P. Garner, A. Lazaridis), licence CC-BY 4.0
+   https://creativecommons.org/licenses/by/4.0/ . Fine-tuned from the Hi-Fi TTS voice of reader 92 (Cori Samuel). Modifications: trimmed, normalized, AAC-encoded."
+Engine: piper-tts (MIT license).
+
+MUSIC: music-loop.m4a is composed by us with numpy (pure synthesis, no samples). No third-party license.

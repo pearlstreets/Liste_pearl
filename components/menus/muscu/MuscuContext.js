@@ -1,6 +1,15 @@
 // État de la section Muscu : fiche, programme, journal des séances et séance en cours. Tout est gardé sur
 // l'appareil (lib/menus/storage.js), chaque changement est écrit tout de suite.
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { AppState } from 'react-native';
 import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import {
@@ -15,10 +24,21 @@ import {
   saveMuscuActive,
 } from '../../../lib/menus/storage';
 import { activeMembers } from '../../../lib/menus/needs';
-import { cleanMuscu, muscuComplete, trainingWeekdays } from '../../../lib/menus/muscu';
+import {
+  cleanMuscu,
+  muscuComplete,
+  trainingWeekdays,
+  setHourLang,
+  addWater,
+  applyKcalAdvice,
+  undoKcalAdvice,
+} from '../../../lib/menus/muscu';
+import { skipDay, unskipDay, moveDay, unmoveDay } from '../../../lib/menus/muscuMoves';
 import {
   ownedAt,
   nearestLoad,
+  gymBarKg,
+  gymSnap,
   recoveryStatus,
   bestTrainingHours,
   weekdayOf,
@@ -27,6 +47,7 @@ import {
   buildProgram,
   cleanProgram,
   cleanSession,
+  dateKey,
   newRecords,
   startSession,
   nextDay,
@@ -43,6 +64,93 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   const [program, setProgramState] = useState(null);
   const [log, setLog] = useState([]);
   const [active, setActiveState] = useState(null);
+  // Dernières valeurs connues, lues par les actions appelées dans le même instant qu'un changement (la
+  // dernière série validée puis la fin de séance tout de suite, par exemple).
+  const profileRef = useRef(profile);
+  const activeRef = useRef(active);
+  const logRef = useRef(log);
+  // Jour en cours ('AAAA-MM-JJ') : suit minuit et le retour au premier plan (semaine, aujourd'hui, stats).
+  const [today, setToday] = useState(() => dateKey(Date.now()));
+  useEffect(() => {
+    const check = () =>
+      setToday((cur) => (cur === dateKey(Date.now()) ? cur : dateKey(Date.now())));
+    const id = setInterval(check, 60000);
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') check();
+    });
+    return () => {
+      clearInterval(id);
+      if (sub && sub.remove) sub.remove();
+    };
+  }, []);
+
+  // Écritures refusées (lecture passagèrement impossible, stockage plein) : la dernière valeur de chaque clé
+  // est réessayée un peu plus tard et au retour au premier plan, jamais une plus ancienne par-dessus.
+  const pending = useRef({});
+  const seqs = useRef({});
+  const retryRef = useRef({ timer: null, tries: 0 });
+  // Écritures toujours refusées après 6 essais : bandeau « Sauvegarde impossible » (MuscuScreen).
+  const [saveFailed, setSaveFailed] = useState(false);
+  const persist = useCallback((k, fn, v) => {
+    const seq = (seqs.current[k] || 0) + 1;
+    seqs.current[k] = seq;
+    Promise.resolve(fn(v))
+      .catch(() => false)
+      .then((ok) => {
+        if (seqs.current[k] !== seq) return;
+        if (ok) {
+          delete pending.current[k];
+          if (!Object.keys(pending.current).length) {
+            retryRef.current.tries = 0;
+            setSaveFailed(false);
+          }
+          return;
+        }
+        pending.current[k] = { fn, v };
+        const rt = retryRef.current;
+        if (rt.timer) return;
+        if (rt.tries >= 6) {
+          setSaveFailed(true);
+          return;
+        }
+        rt.tries += 1;
+        rt.timer = setTimeout(() => {
+          rt.timer = null;
+          for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
+        }, 2000 * rt.tries);
+      });
+  }, []);
+  /** « Réessayer » du bandeau : toutes les écritures en attente repartent (6 nouveaux essais). */
+  const retrySave = useCallback(() => {
+    const rt = retryRef.current;
+    clearTimeout(rt.timer);
+    rt.timer = null;
+    rt.tries = 0;
+    for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
+  }, [persist]);
+
+  // Verres d'eau : affichés tout de suite, la fiche est écrite une fois les appuis finis (pas à chaque appui).
+  const waterTimer = useRef(null);
+  const flushWater = useCallback(() => {
+    if (!waterTimer.current) return;
+    clearTimeout(waterTimer.current);
+    waterTimer.current = null;
+    persist('muscu', saveMuscu, profileRef.current);
+  }, [persist]);
+
+  useEffect(() => {
+    const rt = retryRef.current;
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'active') flushWater();
+      retryRef.current.tries = 0;
+      for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
+    });
+    return () => {
+      if (sub && sub.remove) sub.remove();
+      clearTimeout(rt.timer);
+      flushWater();
+    };
+  }, [persist, flushWater]);
 
   useEffect(() => {
     let vivant = true;
@@ -62,10 +170,19 @@ export function MuscuProvider({ children, onOpenRecipe }) {
               weightKg: next.weightKg ?? adulte.weightKg,
             });
         }
+        profileRef.current = next;
         setProfile(next);
         setProgramState(cleanProgram(pr));
-        setLog(Array.isArray(l) ? l : []);
-        setActiveState(cleanSession(a));
+        logRef.current = Array.isArray(l) ? l : [];
+        setLog(logRef.current);
+        let act = cleanSession(a);
+        // Séance déjà au journal (app fermée juste après l'enregistrement) : elle n'est plus en cours.
+        if (act && logRef.current.some((x) => x.id === act.id)) {
+          act = null;
+          persist('active', saveMuscuActive, null);
+        }
+        activeRef.current = act;
+        setActiveState(act);
         setReady(true);
       }
     );
@@ -75,20 +192,81 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const patchProfile = useCallback((p) => {
-    setProfile((cur) => {
-      const next = cleanMuscu({ ...cur, ...p });
-      saveMuscu(next);
-      return next;
-    });
-  }, []);
+  // La fiche suivante est calculée d'après la dernière connue, puis écrite une seule fois (hors du rendu).
+  const patchProfile = useCallback(
+    (p) => {
+      const next = cleanMuscu({ ...profileRef.current, ...p });
+      profileRef.current = next;
+      setProfile(next);
+      // Écriture complète : les verres d'eau en attente partent avec.
+      clearTimeout(waterTimer.current);
+      waterTimer.current = null;
+      persist('muscu', saveMuscu, next);
+    },
+    [persist]
+  );
 
-  const setProgram = useCallback((p) => {
-    const next = cleanProgram(p);
-    setProgramState(next);
-    saveMuscuProgram(next);
-    return next;
-  }, []);
+  /** +1 ou -1 verre d'eau (25 cl) aujourd'hui. */
+  const addWaterGlass = useCallback(
+    (delta) => {
+      const next = addWater(profileRef.current, dateKey(Date.now()), delta);
+      profileRef.current = next;
+      setProfile(next);
+      clearTimeout(waterTimer.current);
+      waterTimer.current = setTimeout(() => {
+        waterTimer.current = null;
+        persist('muscu', saveMuscu, profileRef.current);
+      }, 1200);
+    },
+    [persist]
+  );
+
+  /** Séance manquée « Passer » (date 'AAAA-MM-JJ'). */
+  const skipSession = useCallback(
+    (date) => patchProfile({ moves: skipDay(profileRef.current.moves, date, dateKey(Date.now())) }),
+    [patchProfile]
+  );
+  /** Annule « Passer » : la séance passée revient ce jour-là. */
+  const unskipSession = useCallback(
+    (date) =>
+      patchProfile({ moves: unskipDay(profileRef.current.moves, date, dateKey(Date.now())) }),
+    [patchProfile]
+  );
+  /** Séance manquée déplacée du jour `from` au jour `to` (journée du programme `dayId`). */
+  const moveSession = useCallback(
+    (from, to, dayId) =>
+      patchProfile({
+        moves: moveDay(profileRef.current.moves, from, to, dayId, dateKey(Date.now())),
+      }),
+    [patchProfile]
+  );
+  /** Annule un déplacement : la séance revient au jour `from` (dates 'AAAA-MM-JJ'). */
+  const unmoveSession = useCallback(
+    (from, to) =>
+      patchProfile({
+        moves: unmoveDay(profileRef.current.moves, from, to, dateKey(Date.now())),
+      }),
+    [patchProfile]
+  );
+  /** Conseil des pesées : appliquer l'ajustement calorique, ou l'annuler. */
+  const applyKcal = useCallback(
+    () => patchProfile(applyKcalAdvice(profileRef.current, dateKey(Date.now()))),
+    [patchProfile]
+  );
+  const undoKcal = useCallback(
+    () => patchProfile(undoKcalAdvice(profileRef.current)),
+    [patchProfile]
+  );
+
+  const setProgram = useCallback(
+    (p) => {
+      const next = cleanProgram(p);
+      setProgramState(next);
+      persist('program', saveMuscuProgram, next);
+      return next;
+    },
+    [persist]
+  );
 
   // Matériel de chaque lieu : la salle a tout, la maison son inventaire.
   const owned = useMemo(
@@ -113,13 +291,19 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     (exId, kg, where, dir) => {
       const ex = exerciseById(exId);
       if (!ex || !['halteres', 'barre', 'kettlebell'].includes(ex.equip)) return null;
-      return nearestLoad(ex.equip, kg, where === 'salle' ? null : profile.home, dir);
+      return where === 'salle'
+        ? nearestLoad(ex.equip, kg, null, dir, gymBarKg(ex.id))
+        : nearestLoad(ex.equip, kg, profile.home, dir);
     },
     [profile.home]
   );
   const snapFor = useCallback(
     (where) => (exId, kg, dir) => {
-      if (where === 'salle') return kg;
+      if (where === 'salle') {
+        // En salle, une barre ne descend pas sous son poids à vide (20 kg, barre EZ de 10 kg pour les
+        // isolations) : la charge part de la barre seule.
+        return gymSnap(exerciseById(exId), kg);
+      }
       const l = loadFor(exId, kg, where, dir);
       return l ? l.kg : kg;
     },
@@ -164,47 +348,72 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   );
   const bestHours = useMemo(() => bestTrainingHours(profile), [profile]);
 
-  const setActive = useCallback((s) => {
-    const next = s ? cleanSession(s) : null;
-    setActiveState(next);
-    saveMuscuActive(next);
-    return next;
-  }, []);
+  const setActive = useCallback(
+    (s) => {
+      const next = s ? cleanSession(s) : null;
+      activeRef.current = next;
+      setActiveState(next);
+      persist('active', saveMuscuActive, next);
+      return next;
+    },
+    [persist]
+  );
 
   /** Démarre une séance (journée du programme, ou null pour une séance libre). */
   const start = useCallback(
     (day) => {
       const d = day === undefined ? nextDay(program, log) : day;
       const where = d ? whereOf(d) : profile.place === 'salle' ? 'salle' : 'maison';
-      const s = startSession(log, d ? { ...d, where } : { where }, Date.now(), snapFor(where));
+      const s = startSession(
+        log,
+        d ? { ...d, where } : { where },
+        Date.now(),
+        snapFor(where),
+        profile
+      );
       return setActive(d ? s : { ...s, dayId: null, split: null });
     },
-    [log, program, setActive, whereOf, snapFor, profile.place]
+    [log, program, setActive, whereOf, snapFor, profile]
   );
 
-  /** Termine la séance en cours : séries faites gardées, records rendus. Séance vide = abandon. */
+  /**
+   * Termine la séance en cours : séries faites gardées, records rendus. Séance vide = abandon.
+   * La séance est d'abord écrite au journal ; elle ne quitte « en cours » qu'une fois l'écriture réussie
+   * (échec : { error: true }, la séance reste ouverte et rien n'est perdu).
+   */
   const finish = useCallback(async () => {
-    if (!active) return null;
+    const cur = activeRef.current;
+    if (!cur) return null;
     const session = cleanSession({
-      ...active,
+      ...cur,
       endedAt: Date.now(),
-      exercises: active.exercises
+      exercises: cur.exercises
         .map((x) => ({ ...x, sets: x.sets.filter((s) => s.done && s.reps > 0) }))
         .filter((x) => x.sets.length),
     });
-    const prs = newRecords(log, session);
-    setActive(null);
-    if (!session.exercises.length) return { session, prs: [], empty: true };
-    const next = await addMuscuSession(session);
-    setLog(Array.isArray(next) ? next : [...log, session]);
+    const prs = newRecords(logRef.current, session);
+    if (!session.exercises.length) {
+      setActive(null);
+      return { session, prs: [], empty: true };
+    }
+    const r = await addMuscuSession(session);
+    if (!r || !r.ok || !Array.isArray(r.value)) return { session, prs, error: true };
+    logRef.current = r.value;
+    setLog(r.value);
+    // Une séance reprise entre-temps (autre id) n'est pas effacée.
+    if (!activeRef.current || activeRef.current.id === cur.id) setActive(null);
     return { session, prs, empty: false };
-  }, [active, log, setActive]);
+  }, [setActive]);
 
   const discard = useCallback(() => setActive(null), [setActive]);
 
+  /** Retire une séance du journal. Rend false si rien n'a pu être écrit (la liste reste telle quelle). */
   const removeSession = useCallback(async (id) => {
-    const next = await removeMuscuSession(id);
-    setLog((cur) => (Array.isArray(next) ? next : cur.filter((x) => x.id !== id)));
+    const r = await removeMuscuSession(id);
+    if (!r.ok || !Array.isArray(r.value)) return false;
+    logRef.current = r.value;
+    setLog(r.value);
+    return true;
   }, []);
 
   const exName = useCallback((id) => t(`muscu.ex.${id}.name`), [t]);
@@ -221,6 +430,8 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     [t]
   );
   const lang = m.lang || 'fr';
+  // Heures affichées à l'usage de la langue (réglé avant le rendu des volets).
+  setHourLang(lang);
   const fmt = useCallback(
     (n, d = 1) => Number(n || 0).toLocaleString(lang, { maximumFractionDigits: d }),
     [lang]
@@ -259,6 +470,16 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       weekdays,
       isTrainingDay,
       bestHours,
+      today,
+      saveFailed,
+      retrySave,
+      addWaterGlass,
+      skipSession,
+      unskipSession,
+      moveSession,
+      unmoveSession,
+      applyKcal,
+      undoKcal,
     }),
     [
       ready,
@@ -291,6 +512,16 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       weekdays,
       isTrainingDay,
       bestHours,
+      today,
+      saveFailed,
+      retrySave,
+      addWaterGlass,
+      skipSession,
+      unskipSession,
+      moveSession,
+      unmoveSession,
+      applyKcal,
+      undoKcal,
     ]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

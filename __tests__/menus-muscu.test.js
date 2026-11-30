@@ -110,3 +110,16 @@ describe('muscu', () => {
     expect(hourLabel(7 * 60 + 30)).toBe('7h30');
   });
 });
+
+describe('idealDay jour de repos', () => {
+  const { idealDay } = require('../lib/menus/muscu');
+  it('sans séance ni douche, avec réveil, repas et coucher', () => {
+    const v = { sex: 'h', age: 30, heightCm: 180, weightKg: 80, trainDays: 3, wakeHour: 7, sleepHour: 23 };
+    const kinds = idealDay(v, { training: false }).map((x) => x.kind);
+    expect(kinds).not.toContain('seance');
+    expect(kinds).not.toContain('douche');
+    expect(kinds[0]).toBe('reveil');
+    expect(kinds[kinds.length - 1]).toBe('dodo');
+    expect(idealDay(v).map((x) => x.kind)).toContain('seance');
+  });
+});

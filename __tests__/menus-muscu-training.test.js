@@ -146,3 +146,35 @@ describe('muscu entraînement', () => {
     expect(cleanLog([{ startedAt: 'x' }, null, { ...s }])).toEqual([]); // non terminée : pas dans le journal
   });
 });
+
+describe('charge de départ', () => {
+  const { startingLoad, suggestSets } = require('../lib/menus/muscuTraining');
+  const homme = { sex: 'm', weightKg: 80, level: 'debutant' };
+  it("propose une charge prudente au palier de l'exercice", () => {
+    const dc = startingLoad('developpe-couche', homme, 10);
+    expect(dc).toBeGreaterThanOrEqual(30);
+    expect(dc).toBeLessThanOrEqual(50);
+    expect(dc % 2.5).toBe(0);
+    const curl = startingLoad('curl-halteres', homme, 12);
+    expect(curl).toBeGreaterThanOrEqual(4);
+    expect(curl).toBeLessThanOrEqual(10);
+  });
+  it("rien au poids du corps ni à l'élastique, moins lourd pour une débutante", () => {
+    expect(startingLoad('pompes', homme)).toBeNull();
+    expect(startingLoad('curl-elastique', homme)).toBeNull();
+    expect(startingLoad('squat', { ...homme, sex: 'f' })).toBeLessThan(
+      startingLoad('squat', homme)
+    );
+  });
+  it('première séance : séries avec une charge, calée sur le matériel', () => {
+    const sets = suggestSets(
+      [],
+      { exId: 'curl-halteres', sets: 3, repsMin: 8, repsMax: 12 },
+      (id, kg) => Math.floor(kg / 2) * 2,
+      homme
+    );
+    expect(sets).toHaveLength(3);
+    expect(sets[0].kg).toBeGreaterThan(0);
+    expect(sets[0].kg % 2).toBe(0);
+  });
+});
