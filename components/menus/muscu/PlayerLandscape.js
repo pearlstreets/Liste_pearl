@@ -35,8 +35,7 @@ import {
   stopAll,
   keepSounds,
   releaseSoon,
-  loadSoundPrefs,
-  saveSoundPrefs,
+  useSoundPrefs,
 } from '../../../services/muscuAudio';
 
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
@@ -121,22 +120,11 @@ export default function PlayerLandscape({
 
   // Sons : réglages gardés sur l'appareil, rien sans expo-audio.
   const sound = muscuAudioAvailable();
-  const [prefs, setPrefs] = useState({ music: true, voice: true, ready: false });
+  // Même état que l'écran portrait et sa feuille Musique (services/muscuAudio.js, useSoundPrefs).
+  const prefs = useSoundPrefs();
   const voiceRef = useRef(false);
   voiceRef.current = sound && prefs.ready && prefs.voice;
-  useEffect(() => {
-    let vivant = true;
-    loadSoundPrefs().then((p) => vivant && setPrefs({ ...p, ready: true }));
-    return () => {
-      vivant = false;
-    };
-  }, []);
-  const togglePref = (k) =>
-    setPrefs((p) => {
-      const next = { ...p, [k]: !p[k] };
-      saveSoundPrefs(next);
-      return next;
-    });
+  const togglePref = prefs.toggle;
   const hasCur = !!cur;
   useEffect(() => {
     setMusic(sound && prefs.ready && prefs.music && !paused && hasCur);
@@ -465,10 +453,23 @@ export default function PlayerLandscape({
                       </Text>
                     </View>
                     {curKg > 0 ? (
-                      <Text style={s.tileLoad} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                        <Text style={s.tileLoadKg}>{`${fmt(curKg, 2)} kg`}</Text>
-                        {info && info.sideTxt ? `  ${info.sideTxt}` : ''}
-                      </Text>
+                      <>
+                        <Text style={s.tileLoad} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                          <Text style={s.tileLoadKg}>{`${fmt(curKg, 2)} kg`}</Text>
+                        </Text>
+                        {/* Disques par côté : sur leur propre ligne, réduits pour tenir en entier */}
+                        {info && info.sideTxt ? (
+                          <Text
+                            style={s.tileSide}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.7}
+                            maxFontSizeMultiplier={1.2}
+                          >
+                            {info.sideTxt}
+                          </Text>
+                        ) : null}
+                      </>
                     ) : null}
                     {info && info.prevTxt ? (
                       <Text style={s.tilePrev} numberOfLines={2} maxFontSizeMultiplier={1.2}>
@@ -735,6 +736,13 @@ const s = StyleSheet.create({
   },
   tileLoad: { color: A.greenLight, fontSize: 12, fontWeight: '600', marginTop: 8, lineHeight: 16 },
   tileLoadKg: { color: '#fff', fontWeight: '700' },
+  tileSide: {
+    color: A.greenLight,
+    fontSize: 11.5,
+    fontWeight: '600',
+    marginTop: 2,
+    lineHeight: 15,
+  },
   tilePrev: { color: A.greenLight, fontSize: 12, fontWeight: '500', marginTop: 4, lineHeight: 16 },
   tileDelta: { color: '#fff', fontWeight: '700' },
   recWrap: { position: 'absolute', top: 12, left: 0, right: 0, alignItems: 'center' },
