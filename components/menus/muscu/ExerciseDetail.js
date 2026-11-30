@@ -117,8 +117,22 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
                     {chart.map((h, i) => {
                       const last = i === chart.length - 1;
                       return (
-                        <View key={`${h.date}-${i}`} style={s.barCol}>
-                          <Text style={[s.barVal, last && { color: A.ink }]} numberOfLines={1}>
+                        <View
+                          key={`${h.date}-${i}`}
+                          style={s.barCol}
+                          accessible
+                          accessibilityLabel={`${shortDate(h.date, lang)}, ${
+                            isSec
+                              ? t('muscu.pg_seconds', { n: fmt(h.oneRm, 0) })
+                              : t('muscu.kg', { n: fmt(h.oneRm, 0) })
+                          }`}
+                        >
+                          {/* Colonnes étroites (jusqu'à 12) : chiffres plafonnés aux grandes polices. */}
+                          <Text
+                            style={[s.barVal, last && { color: A.ink }]}
+                            numberOfLines={1}
+                            maxFontSizeMultiplier={1}
+                          >
                             {fmt(h.oneRm, 0)}
                           </Text>
                           <View style={s.barTrack}>
@@ -132,7 +146,7 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
                               ]}
                             />
                           </View>
-                          <Text style={s.barDate} numberOfLines={1}>
+                          <Text style={s.barDate} numberOfLines={1} maxFontSizeMultiplier={1}>
                             {shortDate(h.date, lang, true)}
                           </Text>
                         </View>

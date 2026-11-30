@@ -20,8 +20,37 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES, SERIF } from '../theme';
 import { MARCHE } from '../../ui/marche';
+import useT from '../useT';
 
 export { T, TAILLES, SERIF, MARCHE };
+
+/**
+ * Plafond des grandes polices système sur les textes du kit (accessibilité) : le texte grandit jusqu'à 1,3 fois,
+ * au-delà la mise en page des cartes et des pastilles casserait. Appliqué composant par composant, jamais en global.
+ */
+export const MAX_FONT = 1.3;
+
+/** Zone tactile minimale recommandée (iOS et Android), en points. */
+export const MIN_TOUCH = 44;
+
+/**
+ * Marge tactile autour d'un bouton rond de `size` points pour atteindre MIN_TOUCH, jamais moins de `min`
+ * (marge déjà donnée aux boutons du kit), bornée à 16 pour ne pas empiéter sur les boutons voisins.
+ */
+export function hitSlopFor(size, min = 6) {
+  const n = Number(size);
+  if (!Number.isFinite(n) || n <= 0) return min;
+  return Math.min(16, Math.max(min, Math.ceil((MIN_TOUCH - n) / 2)));
+}
+
+/** Libellé lu par VoiceOver et TalkBack : les textes non vides, séparés par une virgule (undefined sinon). */
+export function a11yLabel(...parts) {
+  const out = parts
+    .filter((x) => typeof x === 'string' || typeof x === 'number')
+    .map((x) => String(x).trim())
+    .filter(Boolean);
+  return out.length ? out.join(', ') : undefined;
+}
 
 /** Palette Atelier Vert (reprise du CSS de la maquette app-atelier.html). */
 export const A = {
@@ -122,7 +151,11 @@ export const MuscleTag = memo(function MuscleTag({ muscle, label, small }) {
   const [bg, fg] = MUSCLE_TINT[muscle] || ['#F1F4F0', T.muted];
   return (
     <View style={[k.tag, { backgroundColor: bg }, small && k.tagSmall]}>
-      <Text style={[k.tagTxt, { color: fg }, small && { fontSize: 11 }]} numberOfLines={1}>
+      <Text
+        maxFontSizeMultiplier={MAX_FONT}
+        style={[k.tagTxt, { color: fg }, small && { fontSize: 12 }]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
@@ -141,7 +174,11 @@ export const Pill = memo(function Pill({ label, icon, dark, style }) {
           style={{ marginRight: 4 }}
         />
       ) : null}
-      <Text style={[k.pillTxt, dark && { color: '#fff' }]} numberOfLines={1}>
+      <Text
+        maxFontSizeMultiplier={MAX_FONT}
+        style={[k.pillTxt, dark && { color: '#fff' }]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
@@ -155,6 +192,7 @@ export const Stat = memo(function Stat({ value, label, icon, color }) {
       {/* Valeur longue (« 37,5 kg x 6 ») : plus petite pour rester lisible en entier (le web ne réduit pas
       tout seul). */}
       <Text
+        maxFontSizeMultiplier={MAX_FONT}
         style={[
           k.statValue,
           String(value).length > 7 && { fontSize: String(value).length > 10 ? 15 : 18 },
@@ -164,7 +202,7 @@ export const Stat = memo(function Stat({ value, label, icon, color }) {
       >
         {value}
       </Text>
-      <Text style={k.statLabel} numberOfLines={2}>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.statLabel} numberOfLines={2}>
         {label}
       </Text>
     </View>
@@ -191,7 +229,7 @@ export const IconBtn = memo(function IconBtn({ name, onPress, label, dark, size 
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      hitSlop={6}
+      hitSlop={hitSlopFor(size)}
       activeOpacity={0.8}
       style={[
         k.iconBtn,
@@ -214,11 +252,11 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
         </View>
       ) : null}
       <View style={{ flex: 1 }}>
-        <Text style={k.rowTitle} numberOfLines={2}>
+        <Text maxFontSizeMultiplier={MAX_FONT} style={k.rowTitle} numberOfLines={2}>
           {title}
         </Text>
         {subtitle ? (
-          <Text style={k.rowSub} numberOfLines={2}>
+          <Text maxFontSizeMultiplier={MAX_FONT} style={k.rowSub} numberOfLines={2}>
             {subtitle}
           </Text>
         ) : null}
@@ -231,7 +269,12 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
     </View>
   );
   return onPress ? (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.7} accessibilityRole="button">
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={a11yLabel(title, subtitle)}
+    >
       {Inner}
     </TouchableOpacity>
   ) : (
@@ -242,13 +285,20 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 /** Feuille qui monte du bas, avec poignée, titre et bouton fermer. */
 export function Sheet({ visible, onClose, title, children, footer, full }) {
   const insets = useSafeAreaInsets();
+  const t = useT();
+  const closeLabel = t('common.close');
   return (
     <Modal visible={!!visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <Pressable style={k.backdrop} onPress={onClose} accessibilityLabel="close" />
+        <Pressable
+          style={k.backdrop}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel={closeLabel}
+        />
         <View
           style={[
             k.sheet,
@@ -258,10 +308,10 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
         >
           <View style={k.handle} />
           <View style={k.sheetHead}>
-            <Text style={k.sheetTitle} numberOfLines={2}>
+            <Text maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
               {title}
             </Text>
-            <IconBtn name="close" onPress={onClose} size={34} label="close" />
+            <IconBtn name="close" onPress={onClose} size={34} label={closeLabel} />
           </View>
           <ScrollView
             style={full ? { flex: 1 } : { maxHeight: 520 }}
@@ -281,7 +331,9 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
 /** Titre de section (props : children, right = élément à droite, style). */
 export const H2 = ({ children, right, style }) => (
   <View style={[k.h2Row, style]}>
-    <Text style={k.h2}>{children}</Text>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={k.h2}>
+      {children}
+    </Text>
     {right || null}
   </View>
 );
@@ -289,10 +341,17 @@ export const H2 = ({ children, right, style }) => (
 /** Grand titre d'écran avec sous-titre facultatif (props : title, subtitle, style, small = 28 px). */
 export const ScreenTitle = ({ title, subtitle, small, style }) => (
   <View style={style}>
-    <Text style={[TYPE.h1, small && { fontSize: 28, lineHeight: 30, letterSpacing: -1 }]}>
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[TYPE.h1, small && { fontSize: 28, lineHeight: 30, letterSpacing: -1 }]}
+    >
       {title}
     </Text>
-    {subtitle ? <Text style={k.screenSub}>{subtitle}</Text> : null}
+    {subtitle ? (
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.screenSub}>
+        {subtitle}
+      </Text>
+    ) : null}
   </View>
 );
 
@@ -314,6 +373,7 @@ export const SegmentTabs = ({ tabs, value, onChange, style }) => (
           style={[k.segItem, on && k.segItemOn]}
         >
           <Text
+            maxFontSizeMultiplier={MAX_FONT}
             style={[k.segTxt, on && { color: '#fff' }]}
             numberOfLines={1}
             adjustsFontSizeToFit
@@ -347,6 +407,7 @@ export const BlackButton = ({
     activeOpacity={0.85}
     accessibilityRole="button"
     accessibilityLabel={label}
+    accessibilityState={{ disabled: !!disabled }}
     style={[
       k.btn,
       { height, borderRadius: height / 2 },
@@ -358,7 +419,11 @@ export const BlackButton = ({
     {icon ? (
       <Ionicons name={icon} size={20} color={white ? A.ink : '#fff'} style={{ marginRight: 8 }} />
     ) : null}
-    <Text style={[k.btnTxt, white && { color: A.ink }, textStyle]} numberOfLines={1}>
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[k.btnTxt, white && { color: A.ink }, textStyle]}
+      numberOfLines={1}
+    >
       {label}
     </Text>
   </TouchableOpacity>
@@ -371,9 +436,15 @@ export const TextLink = ({ label, onPress, light, style }) => (
     hitSlop={8}
     activeOpacity={0.7}
     accessibilityRole="button"
+    accessibilityLabel={a11yLabel(label)}
     style={[{ alignSelf: 'center', paddingVertical: 6 }, style]}
   >
-    <Text style={[k.link, light && { color: 'rgba(255,255,255,0.85)' }]}>{label}</Text>
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[k.link, light && { color: 'rgba(255,255,255,0.85)' }]}
+    >
+      {label}
+    </Text>
   </TouchableOpacity>
 );
 
@@ -386,6 +457,7 @@ export const ChoiceCard = ({ title, subtitle, selected, onPress, small, style })
     <View style={[k.choiceIn, small && { height: 74 }]}>
       <View style={{ flex: 1 }}>
         <Text
+          maxFontSizeMultiplier={MAX_FONT}
           style={[k.choiceT, small && { fontSize: 20 }, selected && { color: '#fff' }]}
           numberOfLines={2}
         >
@@ -393,6 +465,7 @@ export const ChoiceCard = ({ title, subtitle, selected, onPress, small, style })
         </Text>
         {subtitle ? (
           <Text
+            maxFontSizeMultiplier={MAX_FONT}
             style={[
               k.choiceSub,
               small && { fontSize: 14 },
@@ -414,7 +487,8 @@ export const ChoiceCard = ({ title, subtitle, selected, onPress, small, style })
       onPress={onPress}
       activeOpacity={0.85}
       accessibilityRole="radio"
-      accessibilityState={{ selected: !!selected }}
+      accessibilityLabel={a11yLabel(title, subtitle)}
+      accessibilityState={{ selected: !!selected, checked: !!selected }}
       style={[k.choice, selected ? GREEN_SHADOW : SOFT, style]}
     >
       {selected ? (
@@ -434,7 +508,8 @@ export const RoundChoice = ({ label, selected, onPress, size = 56, style }) => (
     onPress={onPress}
     activeOpacity={0.85}
     accessibilityRole="radio"
-    accessibilityState={{ selected: !!selected }}
+    accessibilityLabel={a11yLabel(label)}
+    accessibilityState={{ selected: !!selected, checked: !!selected }}
     style={[
       k.round,
       { width: size, height: size, borderRadius: size / 2 },
@@ -450,7 +525,9 @@ export const RoundChoice = ({ label, selected, onPress, size = 56, style }) => (
         imageStyle={{ borderRadius: size / 2 }}
       />
     ) : null}
-    <Text style={[k.roundTxt, selected && { color: '#fff' }]}>{label}</Text>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={[k.roundTxt, selected && { color: '#fff' }]}>
+      {label}
+    </Text>
   </TouchableOpacity>
 );
 
@@ -460,10 +537,15 @@ export const ChipToggle = ({ label, on, onPress, style }) => (
     onPress={onPress}
     activeOpacity={0.8}
     accessibilityRole="checkbox"
+    accessibilityLabel={a11yLabel(label)}
     accessibilityState={{ checked: !!on }}
     style={[k.chip, on && k.chipOn, style]}
   >
-    <Text style={[k.chipTxt, on && { color: A.greenDark }]} numberOfLines={1}>
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[k.chipTxt, on && { color: A.greenDark }]}
+      numberOfLines={1}
+    >
       {label}
     </Text>
   </TouchableOpacity>
@@ -485,9 +567,16 @@ export const DayStrip = ({ days, style }) => (
           onPress={d.onPress}
           activeOpacity={0.8}
           style={k.wkCol}
-          accessibilityLabel={d.label}
+          accessibilityRole={d.onPress ? 'button' : undefined}
+          accessibilityLabel={a11yLabel(d.label)}
+          accessibilityState={{ selected: st === 'today', checked: st === 'done' }}
         >
-          <Text style={[k.wkLab, st === 'today' && { color: A.ink }]}>{d.label}</Text>
+          <Text
+            maxFontSizeMultiplier={MAX_FONT}
+            style={[k.wkLab, st === 'today' && { color: A.ink }]}
+          >
+            {d.label}
+          </Text>
           <View
             style={[
               k.wkCap,
@@ -515,12 +604,14 @@ export const InfoLine = ({ label, value, first, height = 48, onPress, style }) =
     <Wrap
       onPress={onPress}
       activeOpacity={0.7}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={onPress ? a11yLabel(label, value) : undefined}
       style={[k.li, { height }, !first && k.liSep, style]}
     >
-      <Text style={k.liL} numberOfLines={1}>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.liL} numberOfLines={1}>
         {label}
       </Text>
-      <Text style={k.liV} numberOfLines={1}>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.liV} numberOfLines={1}>
         {value}
       </Text>
     </Wrap>
@@ -534,14 +625,18 @@ export const InfoLine = ({ label, value, first, height = 48, onPress, style }) =
 export const StatBox = ({ label, value, unit, right, height, style, children }) => (
   <View style={[k.sb, height ? { minHeight: height } : null, SOFT, style]}>
     <View style={k.sbTop}>
-      <Text style={k.sbLab} numberOfLines={1}>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbLab} numberOfLines={1}>
         {label}
       </Text>
-      {right ? <Text style={k.sbRight}>{right}</Text> : null}
+      {right ? (
+        <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbRight}>
+          {right}
+        </Text>
+      ) : null}
     </View>
-    <Text style={k.sbVal} numberOfLines={1} adjustsFontSizeToFit>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbVal} numberOfLines={1} adjustsFontSizeToFit>
       {value}
-      {unit ? <Text style={k.sbUnit}>{` ${unit}`}</Text> : null}
+      {unit ? <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbUnit}>{` ${unit}`}</Text> : null}
     </Text>
     {children}
   </View>
@@ -556,9 +651,15 @@ export const Timeline = ({ items, style }) => (
     <View style={k.tlLine} pointerEvents="none" />
     {items.map((it, i) => (
       <View key={it.key || i} style={k.tlIt}>
-        <Text style={[k.tlTm, it.current && { color: A.ink }]}>{it.time}</Text>
+        <Text maxFontSizeMultiplier={MAX_FONT} style={[k.tlTm, it.current && { color: A.ink }]}>
+          {it.time}
+        </Text>
         <View style={[k.tlDot, it.current && k.tlDotOn]} />
-        <Text style={[k.tlLabel, it.current && { fontWeight: '700' }]} numberOfLines={1}>
+        <Text
+          maxFontSizeMultiplier={MAX_FONT}
+          style={[k.tlLabel, it.current && { fontWeight: '700' }]}
+          numberOfLines={1}
+        >
           {it.label}
         </Text>
       </View>
@@ -730,8 +831,14 @@ export function AskHost() {
     <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
       <View style={k.cfBack}>
         <View style={k.cfBox}>
-          <Text style={k.cfTitle}>{q.title}</Text>
-          {q.text ? <Text style={k.cfText}>{q.text}</Text> : null}
+          <Text maxFontSizeMultiplier={MAX_FONT} style={k.cfTitle}>
+            {q.title}
+          </Text>
+          {q.text ? (
+            <Text maxFontSizeMultiplier={MAX_FONT} style={k.cfText}>
+              {q.text}
+            </Text>
+          ) : null}
           <View style={k.cfBtns}>
             {q.buttons.filter(Boolean).map((b) => (
               <Pressable
@@ -740,7 +847,10 @@ export function AskHost() {
                 style={[k.cfBtn, { backgroundColor: b.style === 'cancel' ? '#fff' : A.ink }]}
                 onPress={() => press(b)}
               >
-                <Text style={[k.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}>
+                <Text
+                  maxFontSizeMultiplier={MAX_FONT}
+                  style={[k.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}
+                >
                   {b.text}
                 </Text>
               </Pressable>
@@ -767,7 +877,9 @@ export function KeyboardDoneBar({ label = 'OK' }) {
           accessibilityRole="button"
           style={k.kbBtn}
         >
-          <Text style={k.kbTxt}>{label}</Text>
+          <Text maxFontSizeMultiplier={MAX_FONT} style={k.kbTxt}>
+            {label}
+          </Text>
         </TouchableOpacity>
       </View>
     </InputAccessoryView>

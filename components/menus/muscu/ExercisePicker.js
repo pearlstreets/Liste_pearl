@@ -5,7 +5,7 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, A, keyboardDone } from './kit';
+import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, A, keyboardDone, a11yLabel } from './kit';
 import { Field } from '../ui';
 import { useMuscu } from './MuscuContext';
 import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
@@ -18,7 +18,7 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) 
       onPress={() => onPress(ex.id)}
       activeOpacity={0.7}
       accessibilityRole="button"
-      accessibilityLabel={name}
+      accessibilityLabel={a11yLabel(name, muscle, equip)}
       style={s.row}
     >
       <View style={[s.rowIcon, { backgroundColor: bg }]}>

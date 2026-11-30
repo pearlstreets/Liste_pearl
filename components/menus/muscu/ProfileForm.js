@@ -246,8 +246,9 @@ const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
               <Text style={s.kgTxt}>{fmt(kg)} kg</Text>
               <TouchableOpacity
                 onPress={() => onChange(list.filter((x) => x !== kg))}
-                hitSlop={8}
-                accessibilityLabel={`${fmt(kg)} kg x`}
+                hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
+                accessibilityRole="button"
+                accessibilityLabel={t('muscu.confort_removeKg', { kg: fmt(kg) })}
               >
                 <Ionicons name="close-circle" size={18} color={T.brandDark} />
               </TouchableOpacity>
@@ -270,6 +271,7 @@ const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
         <TouchableOpacity
           onPress={add}
           disabled={n == null}
+          accessibilityRole="button"
           accessibilityLabel={addLabel}
           style={[s.addBtn, n == null && { opacity: 0.4 }]}
         >
@@ -943,7 +945,12 @@ function Wizard({ v, onPatch, onDone, doneLabel, t, fmt, days, onStep }) {
                   <Text style={s.recapTitle}>{t(`muscu.pf2_s_${k}`)}</Text>
                   <Text style={s.recapSub}>{summary(k, v, t, fmt)}</Text>
                 </View>
-                <TouchableOpacity onPress={() => setI(n)} hitSlop={10} accessibilityRole="button">
+                <TouchableOpacity
+                  onPress={() => setI(n)}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('muscu.pf2_edit')}, ${t(`muscu.pf2_s_${k}`)}`}
+                >
                   <Text style={s.link}>{t('muscu.pf2_edit')}</Text>
                 </TouchableOpacity>
               </View>

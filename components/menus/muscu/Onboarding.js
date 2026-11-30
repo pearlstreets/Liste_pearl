@@ -1,6 +1,6 @@
 // Démarrage de la section Muscu en trois écrans : objectif, lieu et séances par semaine (avec le matériel
 // de la maison), puis les mesures. « C'est parti » renvoie la fiche à créer à MuscuScreen (onFinish).
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   Image,
   Platform,
+  Keyboard,
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -25,6 +26,8 @@ import {
   BlackButton,
   TextLink,
   keyboardDone,
+  a11yLabel,
+  MAX_FONT,
   k,
 } from './kit';
 import { parseNum, numText, numInput, useDecimalSep } from './ProfileForm';
@@ -41,6 +44,28 @@ const GEAR = ['halteres', 'barre', 'banc', 'elastiques', 'traction', 'kettlebell
 // Haltères à poids fixes proposés tant que la personne n'a rien renseigné.
 const DEFAULT_FIXES = [5, 8, 10, 12];
 const DEFAULT_KETTLEBELLS = [12];
+
+/**
+ * Hauteur dont le bas de l'écran de démarrage est caché par le clavier (0 sans recouvrement).
+ * viewBottom et keyboardTop sont en points dans la fenêtre.
+ */
+export function keyboardLift(viewBottom, keyboardTop) {
+  if (!Number.isFinite(viewBottom) || !Number.isFinite(keyboardTop)) return 0;
+  return Math.max(0, Math.round(viewBottom - keyboardTop));
+}
+
+/**
+ * Défilement à faire pour voir en entier le champ [top, bottom] (positions dans le contenu) dans une zone
+ * visible de viewH points défilée de offset : null s'il est déjà visible. Un champ plus haut que la zone
+ * est montré par son haut.
+ */
+export function scrollToShow(top, bottom, offset, viewH, margin = 12) {
+  if (![top, bottom, offset, viewH].every(Number.isFinite) || viewH <= 0) return null;
+  if (top - margin < offset) return Math.max(0, top - margin);
+  if (bottom + margin > offset + viewH)
+    return Math.max(0, Math.min(top - margin, bottom + margin - viewH));
+  return null;
+}
 
 /** Matériel déjà possédé d'après l'inventaire de la fiche (liste de clés de GEAR). */
 function gearFromHome(home) {
@@ -123,11 +148,12 @@ function OnbChoice({ title, subtitle, selected, onPress, small }) {
 }
 
 /** Boîte blanche avec un nombre à saisir (âge, taille, poids). */
-function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
+function NumBox({ label, unit, value, min, max, decimals, onCommit, onFocusBox, onBlurBox }) {
   const { t } = useMuscu();
   const sep = useDecimalSep();
   const [txt, setTxt] = useState(numText(value, sep));
   const input = useRef(null);
+  const box = useRef(null);
   const [focused, setFocused] = useState(false);
   const bad = parseNum(txt, min, max) === undefined;
   // Limites montrées hors du champ, ou dès que la saisie a autant de chiffres que le maximum.
@@ -141,10 +167,13 @@ function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
     <Pressable
       style={s.cell}
       onPress={() => input.current && input.current.focus()}
+      onLayout={(e) => {
+        box.current = e.nativeEvent.layout;
+      }}
       accessibilityLabel={label}
     >
       <Card style={s.box}>
-        <Text style={k.sbLab} numberOfLines={1}>
+        <Text style={k.sbLab} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
           {label}
         </Text>
         <View style={s.valRow}>
@@ -154,6 +183,8 @@ function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
             value={txt}
             keyboardType={decimals ? 'decimal-pad' : 'number-pad'}
             maxLength={5}
+            accessibilityLabel={a11yLabel(label, unit)}
+            maxFontSizeMultiplier={1}
             style={[s.valInput, NO_OUTLINE, { width: Math.max(2, txt.length) * 19 + 4 }]}
             onChangeText={(raw) => {
               const x = numInput(raw, decimals);
@@ -161,22 +192,38 @@ function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
               const n = parseNum(x, min, max);
               if (n !== undefined) onCommit(n);
             }}
-            onFocus={() => setFocused(true)}
+            onFocus={() => {
+              setFocused(true);
+              if (onFocusBox) onFocusBox(box.current);
+            }}
             onEndEditing={revert}
             onBlur={() => {
               setFocused(false);
               revert();
+              if (onBlurBox) onBlurBox();
             }}
           />
-          <Text style={s.unit}>{unit}</Text>
+          <Text style={s.unit} maxFontSizeMultiplier={MAX_FONT}>
+            {unit}
+          </Text>
         </View>
-        {showRange ? <Text style={s.range}>{t('muscu.av_range', { min, max, unit })}</Text> : null}
+        {/* Place des limites toujours gardée (texte invisible) : rien ne bouge sous le doigt quand elles
+        apparaissent. */}
+        <Text
+          style={[s.range, !showRange && s.hidden]}
+          maxFontSizeMultiplier={MAX_FONT}
+          accessibilityElementsHidden={!showRange}
+          importantForAccessibility={showRange ? 'auto' : 'no-hide-descendants'}
+          accessibilityLiveRegion={showRange ? 'polite' : 'none'}
+        >
+          {t('muscu.av_range', { min, max, unit })}
+        </Text>
       </Card>
     </Pressable>
   );
 }
 
-export default function Onboarding({ onFinish, bottomPad = 60 }) {
+export default function Onboarding({ onFinish }) {
   const { profile, t } = useMuscu();
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState(profile.goal || 'masse');
@@ -188,6 +235,47 @@ export default function Onboarding({ onFinish, bottomPad = 60 }) {
   const [height, setHeight] = useState(profile.heightCm ?? null);
   const [weight, setWeight] = useState(profile.weightKg ?? null);
   const scroll = useRef(null);
+  const root = useRef(null);
+  // Bouton du bas hors de la zone qui défile : toujours visible au-dessus de la barre d'onglets. iOS : remonté
+  // au-dessus du clavier (Android redimensionne déjà l'écran).
+  const [lift, setLift] = useState(0);
+  const gridY = useRef(0);
+  const viewH = useRef(0);
+  const offset = useRef(0);
+  const focusBox = useRef(null);
+
+  useEffect(() => {
+    if (Platform.OS !== 'ios') return undefined;
+    const show = Keyboard.addListener('keyboardWillShow', (e) => {
+      const top = e && e.endCoordinates ? e.endCoordinates.screenY : NaN;
+      if (!root.current || !root.current.measureInWindow) return;
+      root.current.measureInWindow((x, y, w, h) => setLift(keyboardLift(y + h, top)));
+    });
+    const hide = Keyboard.addListener('keyboardWillHide', () => setLift(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+
+  // Champ touché : défile juste assez pour le voir en entier entre le haut et le bouton du bas.
+  const showFocused = useCallback(() => {
+    const b = focusBox.current;
+    if (!b || !scroll.current) return;
+    const top = gridY.current + b.y;
+    const y = scrollToShow(top, top + b.height, offset.current, viewH.current);
+    if (y != null) scroll.current.scrollTo({ y, animated: true });
+  }, []);
+  const onFocusBox = useCallback(
+    (b) => {
+      focusBox.current = b || null;
+      showFocused();
+    },
+    [showFocused]
+  );
+  const onBlurBox = useCallback(() => {
+    focusBox.current = null;
+  }, []);
 
   const go = (n) => {
     setStep(n);
@@ -215,148 +303,170 @@ export default function Onboarding({ onFinish, bottomPad = 60 }) {
   };
 
   return (
-    <ScrollView
-      ref={scroll}
-      style={s.fill}
-      contentContainerStyle={[s.scroll, { paddingBottom: bottomPad }]}
-      keyboardShouldPersistTaps="handled"
-      // iOS : la zone se décale au-dessus du clavier et remonte le champ touché.
-      automaticallyAdjustKeyboardInsets
-      keyboardDismissMode="interactive"
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={s.top}>
-        <ProgressSegments total={3} current={step + 1} style={{ flex: 1, marginRight: 16 }} />
-        <Text style={s.count}>{t('muscu.av_hub_step', { n: step + 1, total: 3 })}</Text>
-      </View>
+    <View ref={root} style={s.fill} collapsable={false}>
+      <ScrollView
+        ref={scroll}
+        style={s.fill}
+        contentContainerStyle={s.scroll}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          offset.current = e.nativeEvent.contentOffset.y;
+        }}
+        onLayout={(e) => {
+          viewH.current = e.nativeEvent.layout.height;
+          showFocused();
+        }}
+      >
+        <View style={s.top}>
+          <ProgressSegments total={3} current={step + 1} style={{ flex: 1, marginRight: 16 }} />
+          <Text style={s.count}>{t('muscu.av_hub_step', { n: step + 1, total: 3 })}</Text>
+        </View>
 
-      {step === 0 ? (
-        <>
-          <ScreenTitle
-            style={s.title}
-            title={t('muscu.av_hub_goalTitle')}
-            subtitle={t('muscu.av_hub_goalSub')}
-          />
-          <View style={s.list}>
-            {GOALS.map((g) => (
-              <OnbChoice
-                key={g}
-                title={t(`muscu.av_hub_goal_${g}`)}
-                subtitle={t(`muscu.av_hub_goalSub_${g}`)}
-                selected={goal === g}
-                onPress={() => setGoal(g)}
-              />
-            ))}
-          </View>
-        </>
-      ) : null}
+        {step === 0 ? (
+          <>
+            <ScreenTitle
+              style={s.title}
+              title={t('muscu.av_hub_goalTitle')}
+              subtitle={t('muscu.av_hub_goalSub')}
+            />
+            <View style={s.list}>
+              {GOALS.map((g) => (
+                <OnbChoice
+                  key={g}
+                  title={t(`muscu.av_hub_goal_${g}`)}
+                  subtitle={t(`muscu.av_hub_goalSub_${g}`)}
+                  selected={goal === g}
+                  onPress={() => setGoal(g)}
+                />
+              ))}
+            </View>
+          </>
+        ) : null}
 
-      {step === 1 ? (
-        <>
-          <ScreenTitle style={s.title} title={t('muscu.av_hub_whereTitle')} />
-          <View style={s.list}>
-            {PLACES.map((p) => (
-              <OnbChoice
-                key={p}
-                small
-                title={t(`muscu.av_hub_place_${p}`)}
-                subtitle={t(`muscu.av_hub_placeSub_${p}`)}
-                selected={place === p}
-                onPress={() => setPlace(p)}
-              />
-            ))}
-          </View>
-          <Text style={[s.lbl, { marginTop: 8 }]}>{t('muscu.av_hub_perWeek')}</Text>
-          <View style={s.nums}>
-            {DAYS.map((n) => (
-              <RoundChoice
-                key={n}
-                label={String(n)}
-                selected={days === n}
-                onPress={() => setDays(n)}
-              />
-            ))}
-          </View>
-          {place !== 'salle' ? (
-            <>
-              <Text style={[s.lbl, { marginTop: 16 }]}>{t('muscu.av_hub_gearTitle')}</Text>
-              <View style={s.chips}>
-                {GEAR.map((x) => (
-                  <ChipToggle
-                    key={x}
-                    label={t(`muscu.av_hub_gear_${x}`)}
-                    on={gear.includes(x)}
-                    onPress={() => toggleGear(x)}
-                  />
-                ))}
-              </View>
-            </>
-          ) : null}
-        </>
-      ) : null}
+        {step === 1 ? (
+          <>
+            <ScreenTitle style={s.title} title={t('muscu.av_hub_whereTitle')} />
+            <View style={s.list}>
+              {PLACES.map((p) => (
+                <OnbChoice
+                  key={p}
+                  small
+                  title={t(`muscu.av_hub_place_${p}`)}
+                  subtitle={t(`muscu.av_hub_placeSub_${p}`)}
+                  selected={place === p}
+                  onPress={() => setPlace(p)}
+                />
+              ))}
+            </View>
+            <Text style={[s.lbl, { marginTop: 8 }]}>{t('muscu.av_hub_perWeek')}</Text>
+            <View style={s.nums}>
+              {DAYS.map((n) => (
+                <RoundChoice
+                  key={n}
+                  label={String(n)}
+                  selected={days === n}
+                  onPress={() => setDays(n)}
+                />
+              ))}
+            </View>
+            {place !== 'salle' ? (
+              <>
+                <Text style={[s.lbl, { marginTop: 16 }]}>{t('muscu.av_hub_gearTitle')}</Text>
+                <View style={s.chips}>
+                  {GEAR.map((x) => (
+                    <ChipToggle
+                      key={x}
+                      label={t(`muscu.av_hub_gear_${x}`)}
+                      on={gear.includes(x)}
+                      onPress={() => toggleGear(x)}
+                    />
+                  ))}
+                </View>
+              </>
+            ) : null}
+          </>
+        ) : null}
 
-      {step === 2 ? (
-        <>
-          <ScreenTitle
-            style={s.title}
-            title={`${t('muscu.av_hub_youTitleA')}\n${t('muscu.av_hub_youTitleB')}`}
-            subtitle={t('muscu.av_hub_youSub')}
-          />
-          <View style={s.panel}>
-            <View style={s.panelRing} />
-            <View style={s.silHead} />
-            <View style={s.silBody} />
-          </View>
-          <View style={s.grid}>
-            <Pressable
-              style={s.cell}
-              onPress={() => setSex(sex === 'f' ? 'm' : 'f')}
-              accessibilityRole="button"
-              accessibilityLabel={t('muscu.av_hub_sex')}
+        {step === 2 ? (
+          <>
+            <ScreenTitle
+              style={s.title}
+              title={`${t('muscu.av_hub_youTitleA')}\n${t('muscu.av_hub_youTitleB')}`}
+              subtitle={t('muscu.av_hub_youSub')}
+            />
+            <View style={s.panel}>
+              <View style={s.panelRing} />
+              <View style={s.silHead} />
+              <View style={s.silBody} />
+            </View>
+            <View
+              style={s.grid}
+              onLayout={(e) => {
+                gridY.current = e.nativeEvent.layout.y;
+              }}
             >
-              <Card style={s.box}>
-                <Text style={k.sbLab}>{t('muscu.av_hub_sex')}</Text>
-                <Text
-                  style={[s.sexVal, !sex && { color: A.faint }]}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                >
-                  {sex
-                    ? t(sex === 'f' ? 'muscu.av_hub_female' : 'muscu.av_hub_male')
-                    : t('muscu.av_hub_choose')}
-                </Text>
-              </Card>
-            </Pressable>
-            <NumBox
-              label={t('muscu.av_hub_age')}
-              unit={t('muscu.av_hub_ageUnit')}
-              value={age}
-              min={14}
-              max={100}
-              onCommit={setAge}
-            />
-            <NumBox
-              label={t('muscu.av_hub_height')}
-              unit="cm"
-              value={height}
-              min={120}
-              max={230}
-              onCommit={setHeight}
-            />
-            <NumBox
-              label={t('muscu.av_hub_weight')}
-              unit="kg"
-              value={weight}
-              min={30}
-              max={300}
-              decimals
-              onCommit={setWeight}
-            />
-          </View>
-        </>
-      ) : null}
+              <Pressable
+                style={s.cell}
+                onPress={() => setSex(sex === 'f' ? 'm' : 'f')}
+                accessibilityRole="button"
+                accessibilityLabel={a11yLabel(
+                  t('muscu.av_hub_sex'),
+                  sex ? t(sex === 'f' ? 'muscu.av_hub_female' : 'muscu.av_hub_male') : null
+                )}
+              >
+                <Card style={s.box}>
+                  <Text style={k.sbLab}>{t('muscu.av_hub_sex')}</Text>
+                  <Text
+                    style={[s.sexVal, !sex && { color: A.faint }]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                  >
+                    {sex
+                      ? t(sex === 'f' ? 'muscu.av_hub_female' : 'muscu.av_hub_male')
+                      : t('muscu.av_hub_choose')}
+                  </Text>
+                </Card>
+              </Pressable>
+              <NumBox
+                label={t('muscu.av_hub_age')}
+                unit={t('muscu.av_hub_ageUnit')}
+                value={age}
+                min={14}
+                max={100}
+                onCommit={setAge}
+                onFocusBox={onFocusBox}
+                onBlurBox={onBlurBox}
+              />
+              <NumBox
+                label={t('muscu.av_hub_height')}
+                unit="cm"
+                value={height}
+                min={120}
+                max={230}
+                onCommit={setHeight}
+                onFocusBox={onFocusBox}
+                onBlurBox={onBlurBox}
+              />
+              <NumBox
+                label={t('muscu.av_hub_weight')}
+                unit="kg"
+                value={weight}
+                min={30}
+                max={300}
+                decimals
+                onCommit={setWeight}
+                onFocusBox={onFocusBox}
+                onBlurBox={onBlurBox}
+              />
+            </View>
+          </>
+        ) : null}
+      </ScrollView>
 
-      <View style={s.foot}>
+      <View style={[s.foot, { paddingBottom: FOOT_PAD + lift }]}>
         {step < 2 ? (
           <BlackButton label={t('muscu.av_hub_continue')} onPress={() => go(step + 1)} />
         ) : (
@@ -370,14 +480,16 @@ export default function Onboarding({ onFinish, bottomPad = 60 }) {
           />
         ) : null}
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
+// Espace sous le bouton du bas (la barre d'onglets est en dessous, hors de l'écran Muscu).
+const FOOT_PAD = 12;
+
 const s = StyleSheet.create({
   fill: { flex: 1 },
-  // Le bas du contenu laisse la place à la barre de l'application.
-  scroll: { flexGrow: 1, paddingHorizontal: 24, paddingBottom: 60 },
+  scroll: { flexGrow: 1, paddingHorizontal: 24, paddingBottom: 16 },
   top: { flexDirection: 'row', alignItems: 'center', height: 44, marginTop: 6 },
   count: { fontSize: 15, fontWeight: '500', color: A.muted },
   title: { marginTop: 18 },
@@ -470,5 +582,6 @@ const s = StyleSheet.create({
   unit: { fontSize: 16, fontWeight: '600', color: A.muted, marginLeft: 4, paddingBottom: 6 },
   range: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: '#C77700', marginTop: 4 },
   sexVal: { ...TYPE.number, fontSize: 28, marginTop: 14 },
-  foot: { marginTop: 'auto', paddingTop: 20 },
+  foot: { paddingHorizontal: 24, paddingTop: 10 },
+  hidden: { opacity: 0 },
 });

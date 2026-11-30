@@ -244,6 +244,7 @@ export default function ProgramPanel() {
                   activeOpacity={0.8}
                   onPress={() => setOpenW(-1)}
                   accessibilityRole="button"
+                  accessibilityState={{ expanded: true }}
                   style={s.openHead}
                 >
                   <Text style={s.openDay}>{r.label}</Text>
@@ -288,7 +289,7 @@ export default function ProgramPanel() {
                 ) : null}
                 <TouchableOpacity
                   onPress={() => setEditing((v) => !v)}
-                  hitSlop={8}
+                  hitSlop={{ top: 4, bottom: 12, left: 12, right: 12 }}
                   activeOpacity={0.7}
                   accessibilityRole="button"
                   style={s.modify}
@@ -307,6 +308,7 @@ export default function ProgramPanel() {
               activeOpacity={0.7}
               onPress={r.day ? () => setOpenW(r.w) : undefined}
               accessibilityRole={r.day ? 'button' : undefined}
+              accessibilityState={r.day ? { expanded: false, checked: !!r.done } : undefined}
               style={[s.dy, r.w > 0 && s.dySep]}
             >
               <Text style={s.dyDay}>{r.label}</Text>
