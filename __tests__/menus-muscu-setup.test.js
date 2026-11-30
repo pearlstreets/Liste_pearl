@@ -10,6 +10,10 @@ import {
   maxConsecutive,
   DEFAULT_WEEKDAYS,
   sleepDuration,
+  gymBarKg,
+  gymSnap,
+  GYM_BAR_KG,
+  GYM_EZ_KG,
 } from '../lib/menus/muscuSetup';
 import { exerciseById, exercisesFor } from '../lib/menus/muscuExercises';
 import { buildProgram, suggestSets, startSession, cleanLog } from '../lib/menus/muscuTraining';
@@ -154,5 +158,83 @@ describe('muscu matériel et récupération', () => {
     );
     expect(s.find((x) => x.kind === 'diner').at).toBeLessThanOrEqual(21 * 60 - 150);
     expect(cleanMuscu({ place: 'poids-corps' }).place).toBe('maison');
+  });
+});
+
+import { trainingSlots, idealDay } from '../lib/menus/muscu';
+
+describe('muscu moment de la séance', () => {
+  const base = {
+    sex: 'm',
+    age: 30,
+    heightCm: 180,
+    weightKg: 80,
+    wakeHour: 7,
+    sleepHour: 23,
+    trainMin: 60,
+    trainHour: 18,
+    meals: 4,
+    trainDays: 4,
+  };
+  test('trois propositions distinctes, calées sur les repas', () => {
+    const s = trainingSlots(base);
+    expect(s.length).toBe(3);
+    for (let i = 0; i < s.length; i++)
+      for (let j = i + 1; j < s.length; j++)
+        expect(Math.abs(s[i].hour - s[j].hour)).toBeGreaterThanOrEqual(2);
+    expect(s.some((x) => x.why === 'avantRepas' || x.why === 'apresRepas')).toBe(true);
+    s.filter((x) => x.why === 'apresRepas').forEach((x) =>
+      expect(x.gapMin).toBeGreaterThanOrEqual(90)
+    );
+    const travail = trainingSlots({ ...base, workStart: 9, workEnd: 18 });
+    travail.forEach((x) => expect(x.hour < 9 || x.hour >= 18).toBe(true));
+  });
+  test('journée idéale : douche après la séance, aucun repas pendant', () => {
+    const d = idealDay(base);
+    const se = d.find((x) => x.kind === 'seance');
+    expect(se.at).toBe(18 * 60);
+    expect(d.find((x) => x.kind === 'douche').at).toBe(19 * 60 + 5);
+    expect(d.filter((x) => x.at > se.at && x.at < se.end).length).toBe(0);
+    expect(d[0].kind).toBe('reveil');
+    expect(d[d.length - 1].kind).toBe('dodo');
+  });
+});
+
+describe('barre de salle : départ à vide', () => {
+  const light = { sex: 'f', weightKg: 55, level: 'debutant', heightCm: 165, age: 30 };
+  test('curl et barre au front : barre EZ de 10 kg, gros mouvements : barre de 20 kg', () => {
+    expect(GYM_BAR_KG).toBe(20);
+    expect(GYM_EZ_KG).toBe(10);
+    expect(gymBarKg('curl-barre')).toBe(10);
+    expect(gymBarKg('barre-front')).toBe(10);
+    ['developpe-couche', 'squat', 'souleve-de-terre', 'rowing-barre', 'developpe-militaire']
+      .filter((id) => exerciseById(id))
+      .forEach((id) => {
+        expect(gymBarKg(id)).toBe(20);
+        expect(gymSnap(exerciseById(id), 8)).toBe(20);
+      });
+    expect(gymSnap(exerciseById('curl-barre'), 6)).toBe(10);
+    expect(gymSnap(exerciseById('curl-barre'), 12.5)).toBe(12.5);
+    expect(gymSnap(exerciseById('barre-front'), 4)).toBe(10);
+    // Hors barre : charge telle quelle.
+    const db = exercisesFor('biceps').find((e) => e.equip === 'halteres');
+    if (db) expect(gymSnap(db, 4)).toBe(4);
+  });
+  test('charges de départ en salle : curl léger sous 20 kg', () => {
+    const snap = (exId, kg) => gymSnap(exerciseById(exId), kg);
+    const curl = suggestSets(
+      [],
+      { exId: 'curl-barre', sets: 3, repsMin: 10, repsMax: 12 },
+      snap,
+      light
+    );
+    expect(curl[0].kg).toBeGreaterThanOrEqual(10);
+    expect(curl[0].kg).toBeLessThan(20);
+  });
+  test('charges réalisables en salle avec la barre EZ', () => {
+    const l = loads('barre', null, 10);
+    expect(l[0]).toEqual({ kg: 10, perSide: [], base: 10 });
+    expect(nearestLoad('barre', 13, null, 'down', 10).kg).toBe(12.5);
+    expect(nearestLoad('barre', 13, null, 'down').kg).toBe(20);
   });
 });

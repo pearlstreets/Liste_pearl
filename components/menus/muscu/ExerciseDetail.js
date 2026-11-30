@@ -4,9 +4,11 @@ import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
-import { Sheet, MuscleTag, Stat, muscleColor, T, MARCHE } from './kit';
+import { Sheet, MuscleTag, Stat, muscleColor, A, TYPE } from './kit';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { animFor } from '../../../lib/menus/muscuAnim';
+import AnimLoop from './AnimLoop';
 
 /** Date 'AAAA-MM-JJ' en libellé court localisé (« 12 nov. »). */
 export const shortDate = (key, lang, numeric) => {
@@ -34,13 +36,15 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
 
   const chart = history.slice(-12);
   const maxRm = Math.max(1, ...chart.map((h) => h.oneRm || 0));
-  const color = ex ? muscleColor(ex.muscle) : MARCHE.vert;
+  const color = ex ? muscleColor(ex.muscle) : A.green;
   const recent = history.slice(-5).reverse();
+  const anim = ex ? animFor(ex.id) : null;
 
   return (
     <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full>
       {ex ? (
         <View style={{ paddingBottom: 16 }}>
+          {anim ? <AnimLoop anim={anim} playing={visible} radius={22} style={s.anim} /> : null}
           <View style={s.tags}>
             <MuscleTag muscle={ex.muscle} label={muscleName(ex.muscle)} />
             {(ex.also || []).map((m) => (
@@ -50,14 +54,14 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
 
           <View style={s.facts}>
             <View style={s.fact}>
-              <Ionicons name="barbell-outline" size={18} color={T.brandDark} />
+              <Ionicons name="barbell-outline" size={18} color={A.greenText} />
               <Text style={s.factLabel}>{t('muscu.ed_equipment')}</Text>
               <Text style={s.factValue} numberOfLines={1}>
                 {t(`muscu.equip_${ex.equip}`)}
               </Text>
             </View>
             <View style={s.fact}>
-              <Ionicons name="git-network-outline" size={18} color={T.brandDark} />
+              <Ionicons name="git-network-outline" size={18} color={A.greenText} />
               <Text style={s.factLabel}>{t('muscu.ed_type')}</Text>
               <Text style={s.factValue} numberOfLines={1}>
                 {ex.kind === 'poly' ? t('muscu.ed_kindPoly') : t('muscu.ed_kindIso')}
@@ -67,7 +71,7 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
 
           <View style={s.tip}>
             <View style={s.tipHead}>
-              <Ionicons name="bulb-outline" size={17} color={T.brandDark} />
+              <Ionicons name="bulb-outline" size={17} color={A.greenText} />
               <Text style={s.tipTitle}>{t('muscu.ed_tip')}</Text>
             </View>
             <Text style={s.tipTxt}>{exTip(ex.id)}</Text>
@@ -76,7 +80,7 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
           {!history.length ? (
             <View style={s.empty}>
               <View style={s.emptyIcon}>
-                <Ionicons name="trending-up" size={26} color={T.brandDark} />
+                <Ionicons name="trending-up" size={26} color={A.greenText} />
               </View>
               <Text style={s.emptyTitle}>{t('muscu.ed_emptyTitle')}</Text>
               <Text style={s.emptyText}>{t('muscu.ed_emptyText')}</Text>
@@ -113,8 +117,22 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
                     {chart.map((h, i) => {
                       const last = i === chart.length - 1;
                       return (
-                        <View key={`${h.date}-${i}`} style={s.barCol}>
-                          <Text style={[s.barVal, last && { color: T.ink }]} numberOfLines={1}>
+                        <View
+                          key={`${h.date}-${i}`}
+                          style={s.barCol}
+                          accessible
+                          accessibilityLabel={`${shortDate(h.date, lang)}, ${
+                            isSec
+                              ? t('muscu.pg_seconds', { n: fmt(h.oneRm, 0) })
+                              : t('muscu.kg', { n: fmt(h.oneRm, 0) })
+                          }`}
+                        >
+                          {/* Colonnes étroites (jusqu'à 12) : chiffres plafonnés aux grandes polices. */}
+                          <Text
+                            style={[s.barVal, last && { color: A.ink }]}
+                            numberOfLines={1}
+                            maxFontSizeMultiplier={1}
+                          >
                             {fmt(h.oneRm, 0)}
                           </Text>
                           <View style={s.barTrack}>
@@ -123,12 +141,12 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
                                 s.barFill,
                                 {
                                   height: `${Math.max(6, (h.oneRm / maxRm) * 100)}%`,
-                                  backgroundColor: last ? color : T.brandSoft,
+                                  backgroundColor: last ? color : A.greenSoft,
                                 },
                               ]}
                             />
                           </View>
-                          <Text style={s.barDate} numberOfLines={1}>
+                          <Text style={s.barDate} numberOfLines={1} maxFontSizeMultiplier={1}>
                             {shortDate(h.date, lang, true)}
                           </Text>
                         </View>
@@ -163,76 +181,67 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
 }
 
 const s = StyleSheet.create({
+  anim: { width: '100%', marginBottom: 14 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
   facts: { flexDirection: 'row', marginHorizontal: -5, marginTop: 4 },
   fact: {
     flex: 1,
-    backgroundColor: T.subtle,
-    borderRadius: 16,
-    padding: 14,
+    backgroundColor: A.white,
+    borderRadius: 22,
+    padding: 16,
     marginHorizontal: 5,
   },
-  factLabel: { fontSize: 12, color: T.muted, marginTop: 8 },
-  factValue: { fontSize: 15, fontWeight: '700', color: T.ink, marginTop: 2 },
-  tip: { backgroundColor: T.brandSoft, borderRadius: 16, padding: 16, marginTop: 12 },
+  factLabel: { fontSize: 12, color: A.muted, marginTop: 8 },
+  factValue: { fontSize: 15, fontWeight: '700', color: A.ink, marginTop: 2 },
+  tip: { backgroundColor: A.greenPale, borderRadius: 22, padding: 18, marginTop: 12 },
   tipHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
-  tipTitle: { fontSize: 14, fontWeight: '800', color: T.brandDark, marginLeft: 6 },
-  tipTxt: { fontSize: 15, color: T.ink, lineHeight: 22 },
-  section: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: T.faint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    marginTop: 24,
-    marginBottom: 10,
-  },
+  tipTitle: { fontSize: 14, fontWeight: '800', color: A.greenText, marginLeft: 6 },
+  tipTxt: { fontSize: 15, color: A.ink, lineHeight: 22 },
+  section: { ...TYPE.title, marginTop: 26, marginBottom: 10 },
   statRow: {
     flexDirection: 'row',
-    borderWidth: 1,
-    borderColor: T.border,
-    borderRadius: 20,
-    paddingVertical: 10,
+    backgroundColor: A.white,
+    borderRadius: 22,
+    paddingVertical: 12,
   },
   chart: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     height: 150,
-    borderWidth: 1,
-    borderColor: T.border,
-    borderRadius: 20,
-    paddingHorizontal: 10,
+    backgroundColor: A.white,
+    borderRadius: 22,
+    paddingHorizontal: 12,
     paddingTop: 12,
     paddingBottom: 8,
   },
   barCol: { flex: 1, alignItems: 'center', height: '100%', marginHorizontal: 2 },
-  barVal: { fontSize: 9, color: T.faint, fontWeight: '700', marginBottom: 3 },
+  barVal: { fontSize: 9, color: A.faint, fontWeight: '700', marginBottom: 3 },
   barTrack: { flex: 1, width: '70%', justifyContent: 'flex-end' },
   barFill: { width: '100%', borderRadius: 6 },
-  barDate: { fontSize: 9, color: T.faint, marginTop: 4 },
-  sess: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: T.border },
+  barDate: { fontSize: 9, color: A.faint, marginTop: 4 },
+  sess: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: A.line },
   sessLast: { borderBottomWidth: 0 },
-  sessDate: { fontSize: 14, fontWeight: '700', color: T.ink, marginBottom: 8 },
+  sessDate: { fontSize: 14, fontWeight: '700', color: A.ink, marginBottom: 8 },
   sets: { flexDirection: 'row', flexWrap: 'wrap' },
   setChip: {
-    backgroundColor: T.subtle,
-    borderRadius: 10,
+    backgroundColor: A.greenPale,
+    borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 6,
     marginRight: 6,
     marginBottom: 6,
   },
-  setTxt: { fontSize: 13, fontWeight: '600', color: T.ink },
+  setTxt: { fontSize: 13, fontWeight: '600', color: A.ink },
   empty: { alignItems: 'center', paddingVertical: 26, paddingHorizontal: 12 },
   emptyIcon: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: T.brandSoft,
+    backgroundColor: A.greenSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
   },
-  emptyTitle: { fontSize: 17, fontWeight: '800', color: T.ink, textAlign: 'center' },
-  emptyText: { fontSize: 14, color: T.muted, textAlign: 'center', lineHeight: 20, marginTop: 6 },
+  emptyTitle: { fontSize: 17, fontWeight: '800', color: A.ink, textAlign: 'center' },
+  emptyText: { fontSize: 14, color: A.muted, textAlign: 'center', lineHeight: 20, marginTop: 6 },
 });
