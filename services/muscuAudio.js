@@ -7,6 +7,19 @@ import { Platform } from 'react-native';
 import { AUDIO } from '../lib/menus/muscuAnim';
 import { loadMeta, setMeta } from '../lib/menus/storage';
 
+// Mode audio hors séance, le même que le mode cuisine (services/cookAlerts.js) : respecte le bouton silencieux.
+const MODE_NORMAL = { playsInSilentMode: false, interruptionMode: 'mixWithOthers' };
+// Pendant une séance : on entend la voix et les repères même en mode silencieux, la musique de l'utilisateur
+// continue.
+const MODE_SEANCE = { playsInSilentMode: true, interruptionMode: 'mixWithOthers' };
+function setMode(mode) {
+  const m = lecteur;
+  if (!m || typeof m.setAudioModeAsync !== 'function') return;
+  try {
+    Promise.resolve(m.setAudioModeAsync(mode)).catch(() => {});
+  } catch {}
+}
+
 let lecteur; // undefined = pas encore essayé, null = indisponible
 function audioModule() {
   if (lecteur !== undefined) return lecteur;
@@ -16,10 +29,7 @@ function audioModule() {
     const m = require('expo-audio');
     if (m && typeof m.createAudioPlayer === 'function') {
       lecteur = m;
-      if (typeof m.setAudioModeAsync === 'function')
-        Promise.resolve(
-          m.setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' })
-        ).catch(() => {});
+      setMode(seances > 0 ? MODE_SEANCE : MODE_NORMAL);
     }
   } catch {
     lecteur = null;
@@ -33,6 +43,8 @@ export const muscuAudioAvailable = () => !!audioModule();
 const lecteurs = {};
 let voixEnCours = null;
 let liberation = null; // libération des lecteurs prévue (fermeture du lecteur de séance)
+let seances = 0; // écrans de séance ouverts (écran portrait, lecteur plein écran)
+let modeSeance = false; // mode « séance » posé, à rendre à la fin
 const LIBERATION_MS = 5000;
 function libererTout() {
   liberation = null;
@@ -43,11 +55,41 @@ function libererTout() {
     delete lecteurs[k];
   }
   voixEnCours = null;
+  if (modeSeance && seances === 0) {
+    modeSeance = false;
+    setMode(MODE_NORMAL);
+  }
 }
-/** Lecteur de séance fermé : les sons sont libérés quelques secondes plus tard (le « bravo » finit avant). */
+/**
+ * Lecteur de séance fermé : les sons sont libérés quelques secondes plus tard (le « bravo » finit avant), et le
+ * mode audio d'avant est rendu. Rien n'est libéré tant qu'un écran de séance reste ouvert.
+ */
 export function releaseSoon() {
+  if (seances > 0) return;
   clearTimeout(liberation);
   liberation = setTimeout(libererTout, LIBERATION_MS);
+}
+
+/**
+ * Début de la séance sonore (écran portrait ou lecteur ouvert) : sons gardés, mode silencieux ignoré.
+ * Chaque appel est suivi d'un endSoundSession(), à la fermeture de l'écran.
+ */
+export function beginSoundSession() {
+  seances += 1;
+  clearTimeout(liberation);
+  liberation = null;
+  if (!audioModule()) return;
+  if (!modeSeance) {
+    modeSeance = true;
+    setMode(MODE_SEANCE);
+  }
+}
+/** Fin de la séance sonore : musique coupée ; sons libérés et mode d'avant rendu peu après. */
+export function endSoundSession() {
+  seances = Math.max(0, seances - 1);
+  if (seances > 0) return;
+  setMusic(false);
+  releaseSoon();
 }
 /** Lecteur de séance ouvert : la libération prévue est annulée. */
 export function keepSounds() {
@@ -83,6 +125,18 @@ function say(key, source) {
 export function sayCount(n) {
   const k = Math.round(n);
   if (AUDIO.count[k]) say(`n${k}`, AUDIO.count[k]);
+}
+
+/** Repère rythmique : « tic » (mi-répétition, descente) ou « tac » (fin de répétition, montée). */
+export function playBeat(kind) {
+  const src = AUDIO.beat && AUDIO.beat[kind];
+  const p = playerFor(`b_${kind}`, src);
+  if (!p) return;
+  try {
+    p.volume = 0.8;
+    Promise.resolve(p.seekTo(0)).catch(() => {});
+    p.play();
+  } catch {}
 }
 
 /** Phrase : c_est_parti, repos, serie_suivante, exercice_suivant, derniere, encore_trois, bravo. */
@@ -176,6 +230,11 @@ export function useSoundPrefs() {
 
 /** Tests : oublie l'état partagé. */
 export function resetSoundPrefsForTests() {
+  clearTimeout(liberation);
+  libererTout();
+  lecteur = undefined;
+  seances = 0;
+  modeSeance = false;
   prefsPartagees = null;
   lecturePrefs = null;
   ecriturePrefs = Promise.resolve();

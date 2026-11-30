@@ -85,6 +85,9 @@ export default function SettingsScreen({ onClose }) {
       <ScrollView
         contentContainerStyle={s.body}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         <Text style={s.intro}>{t('settings.intro')}</Text>

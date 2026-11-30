@@ -173,9 +173,19 @@ export const Stepper = memo(function Stepper({
   );
 });
 
+// Pavés numériques iOS sans touche pour fermer le clavier : un bouton « OK » posé sur le champ lui-même.
+const PAVES = ['number-pad', 'decimal-pad', 'numeric', 'phone-pad'];
+
 export const Field = React.forwardRef(function Field(props, ref) {
+  const pave = !props.multiline && PAVES.includes(props.keyboardType);
   return (
-    <TextInput ref={ref} placeholderTextColor={T.faint} {...props} style={[s.input, props.style]} />
+    <TextInput
+      ref={ref}
+      placeholderTextColor={T.faint}
+      {...(pave ? { returnKeyType: 'done', inputAccessoryViewButtonLabel: 'OK' } : null)}
+      {...props}
+      style={[s.input, props.style]}
+    />
   );
 });
 
