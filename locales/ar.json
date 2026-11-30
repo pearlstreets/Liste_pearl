@@ -3377,6 +3377,104 @@
       "ingredients_few": "{{count}} مكونات",
       "ingredients_many": "{{count}} مكونًا",
       "ingredients_other": "{{count}} مكون"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "نباتي يأكل السمك"
+      },
+      "equipment": {
+        "micro-ondes": "ميكروويف",
+        "four": "فرن",
+        "plaques": "موقد",
+        "friteuse": "مقلاة عميقة",
+        "mixeur": "خلاط",
+        "robot-cuiseur": "محضرة طعام",
+        "air-fryer": "مقلاة هوائية"
+      },
+      "equipmentHint": "لم تعد وصفات الفرن مقترحة عندما لا يكون الفرن محددا.",
+      "pets": {
+        "dogs": "كلاب",
+        "cats": "قطط"
+      },
+      "bar": {
+        "foyer": "الأسرة",
+        "regime": "النظام الغذائي",
+        "gouts": "الأذواق",
+        "equipement": "المعدات"
+      },
+      "sheet": {
+        "foyer": "أسرتكم",
+        "regime": "نظامكم الغذائي",
+        "gouts": "أذواقكم",
+        "equipement": "معداتكم",
+        "repas": "وجبات الأسبوع"
+      },
+      "regenerate": "إعادة إعداد قائمتي",
+      "composingTitle": "نعد لكم قائمة طعام مصممة خصيصا لكم",
+      "composingHint": "حسب أسرتكم ونظامكم الغذائي وأذواقكم ومعداتكم.",
+      "priceLevel": "مستوى السعر {{count}} من 3",
+      "replace": "استبدال",
+      "removeMeal": "إزالة هذه الوجبة",
+      "recipes": "{{count}} وصفة",
+      "recipes_zero": "{{count}} وصفة",
+      "recipes_one": "وصفة واحدة",
+      "recipes_two": "وصفتان",
+      "recipes_few": "{{count}} وصفات",
+      "recipes_many": "{{count}} وصفة",
+      "recipes_other": "{{count}} وصفة",
+      "add": "إضافة",
+      "recipe": {
+        "close": "إغلاق",
+        "season": "من الموسم",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "التحضير",
+        "cook": "الطهي",
+        "total": "الوقت الإجمالي",
+        "perPortion": "للحصة",
+        "ingredientsFor": "المكونات لـ",
+        "step": "الخطوة {{n}}",
+        "tip": "نصيحة",
+        "addToMenu": "إضافة إلى القائمة",
+        "removeFromMenu": "إزالة من القائمة"
+      },
+      "intro": {
+        "s1Title": "ماذا نأكل هذا المساء؟",
+        "s1Text": "أفكار وجبات للأسبوع كله في ثوانٍ.",
+        "s2Title": "قائمة طعام تناسبكم",
+        "s2Text": "حسب أسرتكم ونظامكم الغذائي وأذواقكم وأدوات مطبخكم.",
+        "s3Title": "مشترياتكم من المتاجر القريبة منكم",
+        "s3Text": "تمتلئ قائمة المشتريات تلقائيًا بمكونات وصفاتكم.",
+        "s4Title": "طبخ سهل ومشتريات سريعة",
+        "s4Text": "خطوات واضحة ومؤقتات ووضع طبخ خطوة بخطوة.",
+        "start": "البدء",
+        "haveAccount": "لدي حساب بالفعل"
+      },
+      "q": {
+        "regimeTitle": "نظامكم الغذائي",
+        "regimeText": "اختاروا ما يناسبكم، كل شيء اختياري.",
+        "vegan": "نباتي صرف",
+        "otherDiets": "خيارات أخرى",
+        "excludeTitle": "مكونات للاستبعاد",
+        "excludeText": "لن تُقترح هذه المكونات بعد الآن في قوائمكم.",
+        "frequent": "الأكثر استبعادًا",
+        "equipmentTitle": "معداتكم",
+        "equipmentText": "حددوا أجهزة مطبخكم.",
+        "goutsText": "المطابخ المفضلة والرغبات وما لديكم في الثلاجة.",
+        "objectivesText": "ما يهمكم، ثم هدف لكل بالغ ووجبات المتعة.",
+        "notifyTitle": "ابقوا على اطلاع",
+        "notifyText": "احصلوا على تذكير لتحضير قائمة طعامكم ومشتريات الأسبوع.",
+        "notifyYes": "نعم، بالتأكيد",
+        "notifyLater": "سنرى لاحقًا"
+      },
+      "objective": {
+        "equilibre-saison": "تناول طعام أكثر توازنًا ومن الموسم",
+        "moins-cher": "دفع أقل في مشترياتي",
+        "charge-mentale": "تخفيف العبء الذهني",
+        "moins-viande": "تناول لحوم أقل",
+        "sans-superflu": "تجنب المشتريات غير الضرورية",
+        "decouvrir": "الطبخ واكتشاف وصفات"
+      }
     }
   },
   "counts": {

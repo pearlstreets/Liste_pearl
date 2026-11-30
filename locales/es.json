@@ -3188,6 +3188,101 @@
       "ingredients_one": "{{count}} ingrediente",
       "ingredients_many": "{{count}} ingredientes",
       "ingredients_other": "{{count}} ingredientes"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescetariano"
+      },
+      "equipment": {
+        "micro-ondes": "Microondas",
+        "four": "Horno",
+        "plaques": "Placas",
+        "friteuse": "Freidora",
+        "mixeur": "Batidora",
+        "robot-cuiseur": "Robot de cocina",
+        "air-fryer": "Freidora de aire"
+      },
+      "equipmentHint": "Las recetas al horno dejan de proponerse cuando el horno no está marcado.",
+      "pets": {
+        "dogs": "Perros",
+        "cats": "Gatos"
+      },
+      "bar": {
+        "foyer": "Hogar",
+        "regime": "Dieta",
+        "gouts": "Gustos",
+        "equipement": "Equipamiento"
+      },
+      "sheet": {
+        "foyer": "Su hogar",
+        "regime": "Su dieta",
+        "gouts": "Sus gustos",
+        "equipement": "Su equipamiento",
+        "repas": "Comidas de la semana"
+      },
+      "regenerate": "Recomponer mi menú",
+      "composingTitle": "Le estamos creando un menú a medida",
+      "composingHint": "Según su hogar, su dieta, sus gustos y su equipamiento.",
+      "priceLevel": "Nivel de precio {{count}} de 3",
+      "replace": "Reemplazar",
+      "removeMeal": "Quitar esta comida",
+      "recipes": "{{count}} recetas",
+      "recipes_one": "{{count}} receta",
+      "recipes_many": "{{count}} recetas",
+      "recipes_other": "{{count}} recetas",
+      "add": "Añadir",
+      "recipe": {
+        "close": "Cerrar",
+        "season": "De temporada",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Preparación",
+        "cook": "Cocción",
+        "total": "Tiempo total",
+        "perPortion": "Por ración",
+        "ingredientsFor": "Ingredientes para",
+        "step": "Paso {{n}}",
+        "tip": "Consejo",
+        "addToMenu": "Añadir al menú",
+        "removeFromMenu": "Quitar del menú"
+      },
+      "intro": {
+        "s1Title": "¿Qué cenamos esta noche?",
+        "s1Text": "Ideas de comidas para toda la semana, en unos segundos.",
+        "s2Title": "Un menú a su medida",
+        "s2Text": "Según su hogar, su dieta, sus gustos y su equipamiento.",
+        "s3Title": "Sus compras en los comercios cercanos",
+        "s3Text": "La lista de la compra se llena sola con los ingredientes de sus recetas.",
+        "s4Title": "Cocina fácil, compras rápidas",
+        "s4Text": "Pasos claros, temporizadores y un modo cocina paso a paso.",
+        "start": "Empezar",
+        "haveAccount": "Ya tengo una cuenta"
+      },
+      "q": {
+        "regimeTitle": "Su dieta",
+        "regimeText": "Marque lo que le corresponda, todo es opcional.",
+        "vegan": "Vegano",
+        "otherDiets": "Otras opciones",
+        "excludeTitle": "Ingredientes que excluir",
+        "excludeText": "Estos ingredientes ya no se propondrán en sus menús.",
+        "frequent": "Los más excluidos",
+        "equipmentTitle": "Su equipamiento",
+        "equipmentText": "Indique los aparatos de su cocina.",
+        "goutsText": "Cocinas favoritas, antojos y lo que ya tiene en la nevera.",
+        "objectivesText": "Lo que le importa, y luego un objetivo por adulto y las comidas de capricho.",
+        "notifyTitle": "Manténgase informado",
+        "notifyText": "Reciba un recordatorio para preparar su menú y su compra de la semana.",
+        "notifyYes": "Sí, claro",
+        "notifyLater": "Ya veremos más tarde"
+      },
+      "objective": {
+        "equilibre-saison": "Comer más equilibrado y de temporada",
+        "moins-cher": "Pagar menos por mi compra",
+        "charge-mentale": "Reducir mi carga mental",
+        "moins-viande": "Comer menos carne",
+        "sans-superflu": "Evitar compras innecesarias",
+        "decouvrir": "Cocinar y descubrir recetas"
+      }
     }
   },
   "counts": {

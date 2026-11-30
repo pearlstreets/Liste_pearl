@@ -3182,6 +3182,101 @@
       "ingredients_one": "{{count}} ingrédient",
       "ingredients_many": "{{count}} ingrédients",
       "ingredients_other": "{{count}} ingrédients"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pesco-végétarien"
+      },
+      "equipment": {
+        "micro-ondes": "Micro-ondes",
+        "four": "Four",
+        "plaques": "Plaques",
+        "friteuse": "Friteuse",
+        "mixeur": "Mixeur",
+        "robot-cuiseur": "Robot cuiseur",
+        "air-fryer": "Air fryer"
+      },
+      "equipmentHint": "Les recettes au four ne sont plus proposées quand le four n'est pas coché.",
+      "pets": {
+        "dogs": "Chiens",
+        "cats": "Chats"
+      },
+      "bar": {
+        "foyer": "Foyer",
+        "regime": "Régime",
+        "gouts": "Goûts",
+        "equipement": "Équipement"
+      },
+      "sheet": {
+        "foyer": "Votre foyer",
+        "regime": "Votre régime",
+        "gouts": "Vos goûts",
+        "equipement": "Votre équipement",
+        "repas": "Repas de la semaine"
+      },
+      "regenerate": "Recomposer mon menu",
+      "composingTitle": "Nous vous créons un menu sur mesure",
+      "composingHint": "Selon votre foyer, votre régime, vos goûts et votre équipement.",
+      "priceLevel": "Niveau de prix {{count}} sur 3",
+      "replace": "Remplacer",
+      "removeMeal": "Retirer ce repas",
+      "recipes": "{{count}} recettes",
+      "recipes_one": "{{count}} recette",
+      "recipes_many": "{{count}} recettes",
+      "recipes_other": "{{count}} recettes",
+      "add": "Ajouter",
+      "recipe": {
+        "close": "Fermer",
+        "season": "De saison",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Préparation",
+        "cook": "Cuisson",
+        "total": "Temps total",
+        "perPortion": "Par portion",
+        "ingredientsFor": "Ingrédients pour",
+        "step": "Étape {{n}}",
+        "tip": "Astuce",
+        "addToMenu": "Ajouter au menu",
+        "removeFromMenu": "Retirer du menu"
+      },
+      "intro": {
+        "s1Title": "Qu'est-ce qu'on mange ce soir ?",
+        "s1Text": "Des idées de repas pour toute la semaine, en quelques secondes.",
+        "s2Title": "Un menu qui vous ressemble",
+        "s2Text": "Selon votre foyer, votre régime, vos goûts et votre équipement.",
+        "s3Title": "Vos courses chez les commerçants près de chez vous",
+        "s3Text": "La liste de courses se remplit toute seule avec les ingrédients de vos recettes.",
+        "s4Title": "Cuisine facile, courses rapides",
+        "s4Text": "Des étapes claires, des minuteurs et un mode cuisine pas à pas.",
+        "start": "Démarrer",
+        "haveAccount": "J'ai déjà un compte"
+      },
+      "q": {
+        "regimeTitle": "Votre régime",
+        "regimeText": "Cochez ce qui vous concerne, tout est facultatif.",
+        "vegan": "Végétalien",
+        "otherDiets": "Autres choix",
+        "excludeTitle": "Ingrédients à exclure",
+        "excludeText": "Ces ingrédients ne seront plus proposés dans vos menus.",
+        "frequent": "Les plus souvent écartés",
+        "equipmentTitle": "Votre équipement",
+        "equipmentText": "Indiquez les appareils de votre cuisine.",
+        "goutsText": "Cuisines préférées, envies et ce que vous avez déjà au frigo.",
+        "objectivesText": "Ce qui compte pour vous, puis un objectif par adulte et les repas plaisir.",
+        "notifyTitle": "Restez informé",
+        "notifyText": "Recevez un rappel pour préparer votre menu et vos courses de la semaine.",
+        "notifyYes": "Oui, bien sûr",
+        "notifyLater": "On verra plus tard"
+      },
+      "objective": {
+        "equilibre-saison": "Manger plus équilibré et de saison",
+        "moins-cher": "Payer moins cher mes courses",
+        "charge-mentale": "Diminuer ma charge mentale",
+        "moins-viande": "Manger moins de viande",
+        "sans-superflu": "Éviter les achats superflus",
+        "decouvrir": "Cuisiner et découvrir des recettes"
+      }
     }
   },
   "counts": {

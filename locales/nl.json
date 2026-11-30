@@ -3161,6 +3161,100 @@
       "ingredients": "{{count}} ingrediënten",
       "ingredients_one": "{{count}} ingrediënt",
       "ingredients_other": "{{count}} ingrediënten"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescotariër"
+      },
+      "equipment": {
+        "micro-ondes": "Magnetron",
+        "four": "Oven",
+        "plaques": "Kookplaat",
+        "friteuse": "Friteuse",
+        "mixeur": "Blender",
+        "robot-cuiseur": "Keukenmachine",
+        "air-fryer": "Airfryer"
+      },
+      "equipmentHint": "Ovenrecepten worden niet meer voorgesteld als de oven niet is aangevinkt.",
+      "pets": {
+        "dogs": "Honden",
+        "cats": "Katten"
+      },
+      "bar": {
+        "foyer": "Huishouden",
+        "regime": "Dieet",
+        "gouts": "Smaken",
+        "equipement": "Uitrusting"
+      },
+      "sheet": {
+        "foyer": "Uw huishouden",
+        "regime": "Uw dieet",
+        "gouts": "Uw smaken",
+        "equipement": "Uw uitrusting",
+        "repas": "Maaltijden van de week"
+      },
+      "regenerate": "Mijn menu opnieuw samenstellen",
+      "composingTitle": "Wij stellen een menu op maat voor u samen",
+      "composingHint": "Volgens uw huishouden, uw dieet, uw smaken en uw uitrusting.",
+      "priceLevel": "Prijsniveau {{count}} van 3",
+      "replace": "Vervangen",
+      "removeMeal": "Deze maaltijd verwijderen",
+      "recipes": "{{count}} recepten",
+      "recipes_one": "{{count}} recept",
+      "recipes_other": "{{count}} recepten",
+      "add": "Toevoegen",
+      "recipe": {
+        "close": "Sluiten",
+        "season": "Van het seizoen",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Voorbereiding",
+        "cook": "Bereidingstijd",
+        "total": "Totale tijd",
+        "perPortion": "Per portie",
+        "ingredientsFor": "Ingrediënten voor",
+        "step": "Stap {{n}}",
+        "tip": "Tip",
+        "addToMenu": "Aan menu toevoegen",
+        "removeFromMenu": "Uit menu verwijderen"
+      },
+      "intro": {
+        "s1Title": "Wat eten we vanavond?",
+        "s1Text": "Maaltijdideeën voor de hele week, in een paar seconden.",
+        "s2Title": "Een menu dat bij u past",
+        "s2Text": "Op basis van uw huishouden, uw dieet, uw smaak en uw keukenapparatuur.",
+        "s3Title": "Uw boodschappen bij winkels bij u in de buurt",
+        "s3Text": "Uw boodschappenlijst vult zichzelf met de ingrediënten van uw recepten.",
+        "s4Title": "Makkelijk koken, snel boodschappen doen",
+        "s4Text": "Duidelijke stappen, timers en een kookmodus stap voor stap.",
+        "start": "Beginnen",
+        "haveAccount": "Ik heb al een account"
+      },
+      "q": {
+        "regimeTitle": "Uw dieet",
+        "regimeText": "Vink aan wat op u van toepassing is, alles is optioneel.",
+        "vegan": "Veganistisch",
+        "otherDiets": "Andere keuzes",
+        "excludeTitle": "Uit te sluiten ingrediënten",
+        "excludeText": "Deze ingrediënten worden niet meer voorgesteld in uw menu's.",
+        "frequent": "Meest uitgesloten",
+        "equipmentTitle": "Uw keukenapparatuur",
+        "equipmentText": "Geef aan welke apparaten u in de keuken hebt.",
+        "goutsText": "Favoriete keukens, trek en wat u al in de koelkast hebt.",
+        "objectivesText": "Wat voor u belangrijk is, daarna een doel per volwassene en de genietmaaltijden.",
+        "notifyTitle": "Blijf op de hoogte",
+        "notifyText": "Ontvang een herinnering om uw menu en uw weekboodschappen te plannen.",
+        "notifyYes": "Ja, graag",
+        "notifyLater": "Misschien later"
+      },
+      "objective": {
+        "equilibre-saison": "Evenwichtiger en seizoensgebonden eten",
+        "moins-cher": "Minder betalen voor mijn boodschappen",
+        "charge-mentale": "Mijn mentale belasting verminderen",
+        "moins-viande": "Minder vlees eten",
+        "sans-superflu": "Overbodige aankopen vermijden",
+        "decouvrir": "Koken en recepten ontdekken"
+      }
     }
   },
   "counts": {

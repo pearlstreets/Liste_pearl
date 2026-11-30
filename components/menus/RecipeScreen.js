@@ -40,6 +40,13 @@ import { isolerPrix } from './MealCard';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
 import { allerA } from '../../app/onglets';
+import {
+  priceLevel,
+  recipeNutriGrade,
+  inSeason,
+  stepIngredient,
+  weekMealOf,
+} from '../../lib/menus/parcours';
 
 const Dots = ({ n }) => (
   <View style={{ flexDirection: 'row', marginRight: 6 }}>
@@ -430,6 +437,48 @@ export default function RecipeScreen({
     .filter((x) => !['hiver', 'printemps', 'ete', 'automne'].includes(x))
     .slice(0, 6);
 
+  // Repas de la semaine qui sert cette recette : « Retirer du menu » le rend libre, comme la corbeille de Ma semaine.
+  const weekMeal = mine ? null : weekMealOf(plan, id, mealKey);
+  const removeFromMenu = () => {
+    if (weekMeal) m.setFree(weekMeal.key, true);
+  };
+  const addToMenu = () => (mine ? setPlanPick(true) : setAddWeek(true));
+  const pLevel = !mine && cost ? priceLevel(cost.perPerson) : null;
+  const grade = fiche ? recipeNutriGrade(fiche) : null;
+  const seasonal = !mine && inSeason(recipe, new Date().getMonth());
+  const tm = fiche && fiche.times;
+  const desc = typeof recipe.description === 'string' ? recipe.description.trim() : '';
+  const tip = (notes[id] || '').trim();
+  const stepKeys = steps.map((st) =>
+    stepIngredient(st, lines, (k) => texts.ingredientName(k), ingredients)
+  );
+  const costText =
+    cost && !(mine && cost.unpriced > 0)
+      ? isolerPrix(
+          t('recipe.costNote', {
+            total: formatEur(cost.total, lang),
+            per: formatEur(cost.perPerson, lang),
+          }),
+          lang
+        )
+      : null;
+  const noteField = (
+    <Field
+      value={note}
+      onChangeText={setNoteTxt}
+      onFocus={() => {
+        noteFocused.current = true;
+      }}
+      onBlur={() => {
+        noteFocused.current = false;
+        m.setNote(id, note);
+      }}
+      placeholder={t('recipe.notePlaceholder')}
+      multiline
+      style={{ minHeight: 84, textAlignVertical: 'top' }}
+    />
+  );
+
   return (
     <View style={{ flex: 1, backgroundColor: T.bg }}>
       <ScrollView
@@ -441,11 +490,16 @@ export default function RecipeScreen({
           <RecipeVisual
             recipe={recipe}
             ingredients={ingredients}
-            height={compact ? 170 : 250}
+            height={compact ? 220 : 320}
             zoomable
           />
           <View style={s.topBtns}>
-            <RoundIcon name="chevron-back" onPress={onClose} label={t('common.back')} bg="#fff" />
+            <RoundIcon
+              name="close"
+              onPress={onClose}
+              label={t('parcours.recipe.close')}
+              bg="#fff"
+            />
             <View style={{ flexDirection: 'row' }}>
               {mine ? (
                 <>
@@ -465,19 +519,6 @@ export default function RecipeScreen({
                   <View style={{ width: 10 }} />
                 </>
               ) : null}
-              {mine ? null : (
-                <>
-                  <RoundIcon
-                    name="calendar-outline"
-                    onPress={() => setAddWeek(true)}
-                    label={t('month.addTitle')}
-                    bg="#fff"
-                  />
-                  <View style={{ width: 10 }} />
-                </>
-              )}
-              <RoundIcon name="share-outline" onPress={share} label={t('recipe.share')} bg="#fff" />
-              <View style={{ width: 10 }} />
               <RoundIcon
                 name={fav ? 'heart' : 'heart-outline'}
                 onPress={() => m.toggleFav(id)}
@@ -489,26 +530,105 @@ export default function RecipeScreen({
           </View>
         </View>
         <View style={s.sheet}>
-          <Text style={s.course}>{t(`course.${recipe.course}`)}</Text>
-          <Text style={s.title}>{texts.recipeTitle(id)}</Text>
-          <View style={s.metaRow}>
-            <View style={s.meta}>
-              <Ionicons name="time-outline" size={16} color={T.muted} />
-              <Text style={s.metaTxt}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
-            </View>
+          <Text style={[s.course, s.center]}>{t(`course.${recipe.course}`)}</Text>
+          <Text style={[s.title, s.center]}>{texts.recipeTitle(id)}</Text>
+          <View style={s.trait} />
+          {desc ? <Text style={s.desc}>{desc}</Text> : null}
+
+          <View style={s.infoRow}>
+            {pLevel ? (
+              <View style={s.info} accessibilityLabel={t('parcours.priceLevel', { count: pLevel })}>
+                <Text style={s.euros}>
+                  <Text style={{ color: T.ink }}>{'€'.repeat(pLevel)}</Text>
+                  {'€'.repeat(3 - pLevel)}
+                </Text>
+              </View>
+            ) : null}
             {mine ? null : (
-              <View style={s.meta}>
+              <View style={s.info}>
                 <Dots n={recipe.difficulty} />
                 <Text style={s.metaTxt}>{t(`recipe.difficulty.${recipe.difficulty}`)}</Text>
               </View>
             )}
+            {grade ? (
+              <View style={s.info} accessibilityLabel={t('parcours.recipe.nutriScore', { grade })}>
+                <Text style={s.metaTxt}>{t('parcours.recipe.nutriScoreShort')}</Text>
+                <View style={s.grade}>
+                  <Text style={s.gradeTxt}>{grade}</Text>
+                </View>
+              </View>
+            ) : null}
+            {seasonal ? (
+              <View style={s.info}>
+                <Ionicons name="leaf-outline" size={15} color={T.brand} />
+                <Text style={s.metaTxt}>{t('parcours.recipe.season')}</Text>
+              </View>
+            ) : null}
             {times > 0 ? (
-              <View style={s.meta}>
+              <View style={s.info}>
                 <Ionicons name="checkmark-circle" size={16} color={T.brandDark} />
                 <Text style={s.metaTxt}>{t('recipe.cookedTimes', { count: times })}</Text>
               </View>
             ) : null}
           </View>
+
+          <View style={s.actRow}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={share}
+              style={s.act}
+              accessibilityRole="button"
+            >
+              <Ionicons name="share-outline" size={18} color={T.ink} />
+              <Text style={s.actTxt}>{t('recipe.share')}</Text>
+            </TouchableOpacity>
+            <View style={{ width: 10 }} />
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => m.toggleFav(id)}
+              style={s.act}
+              accessibilityRole="button"
+              accessibilityState={{ selected: fav }}
+            >
+              <Ionicons
+                name={fav ? 'heart' : 'heart-outline'}
+                size={18}
+                color={fav ? T.brand : T.ink}
+              />
+              <Text style={s.actTxt}>{t('recipe.favorite')}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={s.timeBox}>
+            {tm ? (
+              <>
+                <View style={s.timeCell}>
+                  <Text style={s.timeLab}>{t('parcours.recipe.prep')}</Text>
+                  <Text style={s.timeVal}>{t('recipe.minutes', { n: tm.prep })}</Text>
+                </View>
+                <View style={s.timeSep} />
+                <View style={s.timeCell}>
+                  <Text style={s.timeLab}>{t('parcours.recipe.cook')}</Text>
+                  <Text style={s.timeVal}>{t('recipe.minutes', { n: tm.cook })}</Text>
+                </View>
+              </>
+            ) : (
+              <View style={s.timeCell}>
+                <Text style={s.timeLab}>{t('parcours.recipe.total')}</Text>
+                <Text style={s.timeVal}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
+              </View>
+            )}
+            {nut && nut.kcal > 0 ? (
+              <>
+                <View style={s.timeSep} />
+                <View style={s.timeCell}>
+                  <Text style={s.timeLab}>{t('parcours.recipe.perPortion')}</Text>
+                  <Text style={s.timeVal}>{`${nut.kcal} ${t('kcal')}`}</Text>
+                </View>
+              </>
+            ) : null}
+          </View>
+
           {warning ? (
             <View style={[s.warn, warning.found && s.warnFound]}>
               <Ionicons
@@ -535,37 +655,10 @@ export default function RecipeScreen({
             ))}
           </View>
 
-          <View style={s.portion}>
-            <View style={{ flex: 1 }}>
-              <Text style={s.portionTitle}>{t('recipe.servings')}</Text>
-              {kidsShown > 0 ? (
-                <Text style={s.portionHint}>{t('recipe.servingsKids', { count: kidsShown })}</Text>
-              ) : null}
-              {cost && mine ? (
-                cost.unpriced > 0 ? null : (
-                  <Text style={s.portionHint}>
-                    {isolerPrix(
-                      t('recipe.costNote', {
-                        total: formatEur(cost.total, lang),
-                        per: formatEur(cost.perPerson, lang),
-                      }),
-                      lang
-                    )}
-                  </Text>
-                )
-              ) : null}
-              {cost && !mine ? (
-                <Text style={s.portionHint}>
-                  {isolerPrix(
-                    t('recipe.costNote', {
-                      total: formatEur(cost.total, lang),
-                      per: formatEur(cost.perPerson, lang),
-                    }),
-                    lang
-                  )}
-                </Text>
-              ) : null}
-            </View>
+          <View style={s.forRow}>
+            <Text style={[s.h2, s.h2InRow, { flex: 1 }]}>
+              {t('parcours.recipe.ingredientsFor')}
+            </Text>
             <Stepper
               value={heads}
               min={1}
@@ -574,55 +667,69 @@ export default function RecipeScreen({
               label={t('recipe.servings')}
             />
           </View>
-
-          <View style={s.h2Row}>
-            <Text style={[s.h2, s.h2InRow]}>{t('recipe.ingredients')}</Text>
-            {lines.length > 0 ? (
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={() =>
-                  setHave(
-                    lines.every((l) => have[l.key])
-                      ? {}
-                      : Object.fromEntries(lines.map((l) => [l.key, true]))
-                  )
-                }
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                accessibilityRole="button"
-              >
-                <Text style={s.h2Link}>
-                  {t(lines.every((l) => have[l.key]) ? 'recipe.selectNone' : 'recipe.selectAll')}
-                </Text>
-              </TouchableOpacity>
-            ) : null}
-          </View>
-          {lines.map((l, i) => {
-            const on = !!have[l.key];
-            return (
-              <TouchableOpacity
-                key={`${l.key}-${i}`}
-                activeOpacity={0.8}
-                onPress={() => setHave((h) => ({ ...h, [l.key]: !h[l.key] }))}
-                style={s.ing}
-                accessibilityRole="checkbox"
-                accessibilityState={{ checked: on }}
-              >
-                <View style={[s.check, on && s.checkOn]}>
-                  {on ? <Ionicons name="checkmark" size={14} color="#fff" /> : null}
-                </View>
-                <IngredientThumb ingKey={l.key} style={{ marginLeft: 10 }} />
-                <View style={{ width: 10 }} />
-                <Text
-                  style={[s.ingName, on && { opacity: 0.45, textDecorationLine: 'line-through' }]}
-                  numberOfLines={2}
+          {kidsShown > 0 ? (
+            <Text style={s.portionHint}>{t('recipe.servingsKids', { count: kidsShown })}</Text>
+          ) : null}
+          {costText ? <Text style={s.portionHint}>{costText}</Text> : null}
+          {lines.length > 0 ? (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() =>
+                setHave(
+                  lines.every((l) => have[l.key])
+                    ? {}
+                    : Object.fromEntries(lines.map((l) => [l.key, true]))
+                )
+              }
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityRole="button"
+              style={{ alignSelf: 'flex-end', marginTop: 6 }}
+            >
+              <Text style={s.h2Link}>
+                {t(lines.every((l) => have[l.key]) ? 'recipe.selectNone' : 'recipe.selectAll')}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+          <View style={s.bubbles}>
+            {lines.map((l, i) => {
+              const on = !!have[l.key];
+              const ing = ingredients ? ingredients[l.key] : null;
+              return (
+                <TouchableOpacity
+                  key={`${l.key}-${i}`}
+                  activeOpacity={0.8}
+                  onPress={() => setHave((h) => ({ ...h, [l.key]: !h[l.key] }))}
+                  style={s.bubbleCell}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: on }}
+                  accessibilityLabel={`${nameOf(l)} ${qtyText(l)}`}
                 >
-                  {nameOf(l)}
-                  {l.optional ? ` (${t('recipe.optional')})` : ''}
-                </Text>
-                <Text style={[s.ingQty, on && { opacity: 0.45 }]}>{qtyText(l)}</Text>
-              </TouchableOpacity>
-            );
-          })}
+                  <View style={[s.bubble, on && { opacity: 0.45 }]}>
+                    <Text style={s.bubbleEmoji}>{ing && ing.emoji ? ing.emoji : ''}</Text>
+                    <IngredientThumb ingKey={l.key} size={64} style={s.bubbleImg} />
+                  </View>
+                  {on ? (
+                    <View style={s.bubbleCheck}>
+                      <Ionicons name="checkmark" size={13} color="#fff" />
+                    </View>
+                  ) : null}
+                  <Text style={[s.bubbleQty, on && { opacity: 0.45 }]} numberOfLines={1}>
+                    {qtyText(l)}
+                  </Text>
+                  <Text
+                    style={[
+                      s.bubbleName,
+                      on && { opacity: 0.45, textDecorationLine: 'line-through' },
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {nameOf(l)}
+                    {l.optional ? ` (${t('recipe.optional')})` : ''}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
 
           {pearlRows.length > 0 ? (
             <View style={s.pearl}>
@@ -769,40 +876,47 @@ export default function RecipeScreen({
           <StepsPending status={stepsSt.status} retry={stepsSt.retry} t={t} />
           {steps.map((st, i) => (
             <View key={i} style={s.step}>
-              <View style={s.stepNum}>
-                <Text style={s.stepNumTxt}>{i + 1}</Text>
+              <View style={s.stepHead}>
+                <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
+                {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
               </View>
               <Text style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</Text>
             </View>
           ))}
 
-          <Text style={s.h2}>{t('recipe.note')}</Text>
-          <Field
-            value={note}
-            onChangeText={setNoteTxt}
-            onFocus={() => {
-              noteFocused.current = true;
-            }}
-            onBlur={() => {
-              noteFocused.current = false;
-              m.setNote(id, note);
-            }}
-            placeholder={t('recipe.notePlaceholder')}
-            multiline
-            style={{ minHeight: 84, textAlignVertical: 'top' }}
-          />
+          {tip ? (
+            <View style={s.tip}>
+              <View style={s.tipHead}>
+                <Ionicons name="bulb-outline" size={18} color={T.brand} />
+                <Text style={s.tipTitle}>{t('parcours.recipe.tip')}</Text>
+              </View>
+              {noteField}
+            </View>
+          ) : (
+            <>
+              <Text style={s.h2}>{t('recipe.note')}</Text>
+              {noteField}
+            </>
+          )}
         </View>
       </ScrollView>
       <View style={s.bar}>
-        {mine ? (
+        {weekMeal ? (
           <PrimaryButton
             soft
-            icon="calendar-outline"
-            label={t('myRecipes.addToPlan')}
-            onPress={() => setPlanPick(true)}
+            icon="remove-circle-outline"
+            label={t('parcours.recipe.removeFromMenu')}
+            onPress={removeFromMenu}
             style={[s.barBtn, { marginBottom: compact ? 6 : 10 }]}
           />
-        ) : null}
+        ) : (
+          <PrimaryButton
+            icon="calendar-outline"
+            label={t('parcours.recipe.addToMenu')}
+            onPress={addToMenu}
+            style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 6 : 10 }]}
+          />
+        )}
         <View style={s.barRow}>
           <PrimaryButton
             soft
@@ -1047,7 +1161,7 @@ const s = StyleSheet.create({
     marginTop: 4,
   },
   sideRemoveTxt: { fontSize: 14, fontWeight: '700', color: T.brandDark },
-  step: { flexDirection: 'row', marginBottom: 16 },
+  step: { marginBottom: 18 },
   stepNum: {
     width: 30,
     height: 30,
@@ -1078,4 +1192,106 @@ const s = StyleSheet.create({
   },
   barBtnFlex: { flex: 1 },
   barBtnNoir: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  center: { textAlign: 'center' },
+  trait: {
+    alignSelf: 'center',
+    width: 36,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: T.brand,
+    marginTop: 12,
+  },
+  desc: { fontSize: 15, color: T.muted, lineHeight: 22, textAlign: 'center', marginTop: 12 },
+  infoRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: 16,
+  },
+  info: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 8,
+    marginBottom: 6,
+  },
+  euros: { fontSize: 15, fontWeight: '700', color: T.faint, letterSpacing: 1 },
+  grade: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: MARCHE.noir,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 6,
+  },
+  gradeTxt: { color: '#fff', fontSize: 12, fontWeight: '700' },
+  actRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 14 },
+  act: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: TAILLES.boutonPetit,
+    paddingHorizontal: 16,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: T.borderInput,
+    backgroundColor: '#fff',
+  },
+  actTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginLeft: 6 },
+  timeBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: 16,
+    paddingVertical: 14,
+    marginTop: 18,
+  },
+  timeCell: { flex: 1, alignItems: 'center', paddingHorizontal: 6 },
+  timeSep: { width: 1, alignSelf: 'stretch', backgroundColor: T.border },
+  timeLab: { fontSize: 12, color: T.muted, fontWeight: '600', textAlign: 'center' },
+  timeVal: { fontSize: 16, color: T.ink, fontWeight: '700', marginTop: 3, textAlign: 'center' },
+  forRow: { flexDirection: 'row', alignItems: 'center', marginTop: 28 },
+  bubbles: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12, marginHorizontal: -4 },
+  bubbleCell: { width: '25%', alignItems: 'center', paddingHorizontal: 4, marginBottom: 16 },
+  bubble: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: T.subtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  bubbleEmoji: { fontSize: 28 },
+  bubbleImg: { position: 'absolute', top: 0, left: 0 },
+  bubbleCheck: {
+    position: 'absolute',
+    top: 0,
+    right: 10,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: MARCHE.vert,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bubbleQty: { fontSize: 13, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
+  bubbleName: { fontSize: 12, color: T.muted, marginTop: 1, textAlign: 'center', lineHeight: 16 },
+  stepHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  stepLab: { fontSize: 15, fontWeight: '700', color: T.brand },
+  tip: {
+    backgroundColor: T.brandSoft,
+    borderRadius: 16,
+    padding: 14,
+    marginTop: 24,
+  },
+  tipHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
+  tipTitle: { fontSize: 16, fontWeight: '700', color: T.ink, marginLeft: 6 },
 });

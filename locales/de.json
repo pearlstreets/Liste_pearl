@@ -3159,6 +3159,100 @@
       "ingredients": "{{count}} Zutaten",
       "ingredients_one": "{{count}} Zutat",
       "ingredients_other": "{{count}} Zutaten"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescetarisch"
+      },
+      "equipment": {
+        "micro-ondes": "Mikrowelle",
+        "four": "Backofen",
+        "plaques": "Kochfeld",
+        "friteuse": "Fritteuse",
+        "mixeur": "Mixer",
+        "robot-cuiseur": "Küchenmaschine",
+        "air-fryer": "Heißluftfritteuse"
+      },
+      "equipmentHint": "Ofenrezepte werden nicht mehr vorgeschlagen, wenn der Backofen nicht angehakt ist.",
+      "pets": {
+        "dogs": "Hunde",
+        "cats": "Katzen"
+      },
+      "bar": {
+        "foyer": "Haushalt",
+        "regime": "Ernährung",
+        "gouts": "Vorlieben",
+        "equipement": "Ausstattung"
+      },
+      "sheet": {
+        "foyer": "Ihr Haushalt",
+        "regime": "Ihre Ernährung",
+        "gouts": "Ihre Vorlieben",
+        "equipement": "Ihre Ausstattung",
+        "repas": "Mahlzeiten der Woche"
+      },
+      "regenerate": "Mein Menü neu erstellen",
+      "composingTitle": "Wir erstellen Ihnen ein maßgeschneidertes Menü",
+      "composingHint": "Nach Ihrem Haushalt, Ihrer Ernährung, Ihren Vorlieben und Ihrer Ausstattung.",
+      "priceLevel": "Preisstufe {{count}} von 3",
+      "replace": "Ersetzen",
+      "removeMeal": "Diese Mahlzeit entfernen",
+      "recipes": "{{count}} Rezepte",
+      "recipes_one": "{{count}} Rezept",
+      "recipes_other": "{{count}} Rezepte",
+      "add": "Hinzufügen",
+      "recipe": {
+        "close": "Schließen",
+        "season": "Saisonal",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Zubereitung",
+        "cook": "Garzeit",
+        "total": "Gesamtzeit",
+        "perPortion": "Pro Portion",
+        "ingredientsFor": "Zutaten für",
+        "step": "Schritt {{n}}",
+        "tip": "Tipp",
+        "addToMenu": "Zum Menü hinzufügen",
+        "removeFromMenu": "Aus dem Menü entfernen"
+      },
+      "intro": {
+        "s1Title": "Was essen wir heute Abend?",
+        "s1Text": "Ideen für die ganze Woche, in wenigen Sekunden.",
+        "s2Title": "Ein Menü, das zu Ihnen passt",
+        "s2Text": "Nach Ihrem Haushalt, Ihrer Ernährung, Ihrem Geschmack und Ihrer Ausstattung.",
+        "s3Title": "Ihr Einkauf bei Händlern in Ihrer Nähe",
+        "s3Text": "Die Einkaufsliste füllt sich von selbst mit den Zutaten Ihrer Rezepte.",
+        "s4Title": "Einfach kochen, schnell einkaufen",
+        "s4Text": "Klare Schritte, Timer und ein Kochmodus Schritt für Schritt.",
+        "start": "Loslegen",
+        "haveAccount": "Ich habe bereits ein Konto"
+      },
+      "q": {
+        "regimeTitle": "Ihre Ernährung",
+        "regimeText": "Kreuzen Sie an, was auf Sie zutrifft, alles ist freiwillig.",
+        "vegan": "Vegan",
+        "otherDiets": "Weitere Optionen",
+        "excludeTitle": "Auszuschließende Zutaten",
+        "excludeText": "Diese Zutaten werden in Ihren Menüs nicht mehr vorgeschlagen.",
+        "frequent": "Am häufigsten ausgeschlossen",
+        "equipmentTitle": "Ihre Ausstattung",
+        "equipmentText": "Geben Sie die Geräte Ihrer Küche an.",
+        "goutsText": "Lieblingsküchen, Vorlieben und was Sie schon im Kühlschrank haben.",
+        "objectivesText": "Was Ihnen wichtig ist, dann ein Ziel pro Erwachsenem und die Genussmahlzeiten.",
+        "notifyTitle": "Bleiben Sie informiert",
+        "notifyText": "Erhalten Sie eine Erinnerung, um Ihr Menü und Ihren Wocheneinkauf zu planen.",
+        "notifyYes": "Ja, gerne",
+        "notifyLater": "Vielleicht später"
+      },
+      "objective": {
+        "equilibre-saison": "Ausgewogener und saisonaler essen",
+        "moins-cher": "Weniger für meine Einkäufe bezahlen",
+        "charge-mentale": "Meine mentale Last verringern",
+        "moins-viande": "Weniger Fleisch essen",
+        "sans-superflu": "Unnötige Einkäufe vermeiden",
+        "decouvrir": "Kochen und Rezepte entdecken"
+      }
     }
   },
   "counts": {

@@ -1,10 +1,12 @@
-// Carte d'un repas de la semaine : visuel, badges, infos, et les gestes (changer, verrouiller, libre).
+// Carte d'un repas de la semaine : photo ronde, titre, temps, niveau de prix, calories, ingrédients
+// principaux, badges, et les gestes (remplacer, couverts, verrouiller, retirer = repas libre).
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import RecipeVisual from './RecipeVisual';
+import { Stepper } from './ui';
 import useT from './useT';
 import { langueEstRTL } from '../../lib/sensEcriture';
 
@@ -96,6 +98,9 @@ function MealCard({
   onAddSide,
   onGuests,
   guestsText,
+  priceLevel,
+  mainText,
+  onPeople,
   style,
 }) {
   const t = useT();
@@ -158,6 +163,7 @@ function MealCard({
   const left = !!meal.leftoverOf;
   // Accompagnement choisi : compté dans les calories affichées.
   const kcalShown = (Number(recipe.kcal) || 0) + (side ? Number(side.kcal) || 0 : 0);
+  const nPeople = people > 0 ? people : Math.max(1, Math.round(Number(meal.persons) || 1));
   return (
     <View style={[s.card, style]}>
       <TouchableOpacity
@@ -165,8 +171,51 @@ function MealCard({
         onPress={onOpen}
         accessibilityRole="button"
         accessibilityLabel={title}
+        style={s.row}
       >
-        <RecipeVisual recipe={recipe} ingredients={ingredients} height={132} radius={17} />
+        <RecipeVisual recipe={recipe} ingredients={ingredients} height={88} round />
+        <View style={s.rowBody}>
+          <Text style={s.slot}>
+            {slotLabel} · {t('week.persons', { count: nPeople })}
+          </Text>
+          <Text style={s.title} numberOfLines={2}>
+            {title}
+          </Text>
+          <View style={s.metaRow}>
+            <View style={s.meta}>
+              <Ionicons name="time-outline" size={14} color={T.muted} />
+              <Text style={s.metaTxt}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
+            </View>
+            {priceLevel && !left && !recipe.custom ? (
+              <View style={s.meta} accessibilityLabel={t('parcours.priceLevel', { count: priceLevel })}>
+                <Text style={s.euros}>
+                  <Text style={{ color: T.ink }}>{'€'.repeat(priceLevel)}</Text>
+                  {'€'.repeat(3 - priceLevel)}
+                </Text>
+              </View>
+            ) : null}
+            {!recipe.custom ? (
+              <View style={s.meta}>
+                <Ionicons name="flame-outline" size={14} color={T.muted} />
+                <Text style={s.metaTxt}>
+                  {kcalShown} {t('kcal')}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+          {!recipe.custom || left ? (
+            <Text style={s.priceLine} numberOfLines={1}>
+              {left ? t('week.alreadyCooked') : isolerPrix(priceText, i18n && i18n.language)}
+            </Text>
+          ) : null}
+          {mainText ? (
+            <Text style={s.mainIng} numberOfLines={1}>
+              {mainText}
+            </Text>
+          ) : null}
+        </View>
+      </TouchableOpacity>
+      {left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (
         <View style={s.badges}>
           {left ? <Badge icon="repeat" label={t('week.leftover')} tone="info" /> : null}
           {meal.batchOf ? (
@@ -177,38 +226,7 @@ function MealCard({
           ) : null}
           {meal.locked ? <Badge icon="lock-closed" label={t('week.locked')} /> : null}
         </View>
-        <View style={s.body}>
-          <Text style={s.slot}>
-            {slotLabel} ·{' '}
-            {t('week.persons', {
-              count: people > 0 ? people : Math.max(1, Math.round(Number(meal.persons) || 1)),
-            })}
-          </Text>
-          <Text style={s.title} numberOfLines={2}>
-            {title}
-          </Text>
-          <View style={s.metaRow}>
-            <View style={s.meta}>
-              <Ionicons name="time-outline" size={14} color={T.muted} />
-              <Text style={s.metaTxt}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
-            </View>
-            {!recipe.custom || left ? (
-              <View style={[s.meta, s.metaPrix]}>
-                <Ionicons name="pricetag-outline" size={14} color={T.muted} />
-                <Text style={[s.metaTxt, s.metaPrixTxt]} numberOfLines={1}>
-                  {left ? t('week.alreadyCooked') : isolerPrix(priceText, i18n && i18n.language)}
-                </Text>
-              </View>
-            ) : null}
-            {!recipe.custom ? (
-              <View style={s.meta}>
-                <Ionicons name="flame-outline" size={14} color={T.muted} />
-                <Text style={s.metaTxt}>{kcalShown} {t('kcal')}</Text>
-              </View>
-            ) : null}
-          </View>
-        </View>
-      </TouchableOpacity>
+      ) : null}
       {side ? (
         <TouchableOpacity
           activeOpacity={0.8}
@@ -258,15 +276,45 @@ function MealCard({
           </Text>
         </TouchableOpacity>
       ) : null}
+      {/* Remplacer, couverts, verrouiller, retirer (repas libre) : toutes les actions de la carte. */}
       <View style={s.actions}>
-        <Action icon="shuffle" label={t('week.change')} onPress={onChange} />
-        <Action
-          icon={meal.locked ? 'lock-closed' : 'lock-open-outline'}
-          label={meal.locked ? t('week.unlock') : t('week.lock')}
-          active={meal.locked}
+        <Action icon="shuffle" label={t('parcours.replace')} onPress={onChange} />
+        {onPeople ? (
+          <View style={s.people}>
+            <Stepper
+              value={nPeople}
+              min={1}
+              max={24}
+              onChange={onPeople}
+              label={t('guests.title')}
+            />
+          </View>
+        ) : null}
+        <TouchableOpacity
+          activeOpacity={0.8}
           onPress={onLock}
-        />
-        <Action icon="restaurant-outline" label={t('week.free')} onPress={() => onFree(true)} />
+          style={[s.roundAct, meal.locked && { backgroundColor: T.brandSoft }]}
+          accessibilityRole="button"
+          accessibilityLabel={meal.locked ? t('week.unlock') : t('week.lock')}
+          accessibilityState={{ selected: !!meal.locked }}
+          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+        >
+          <Ionicons
+            name={meal.locked ? 'lock-closed' : 'lock-open-outline'}
+            size={17}
+            color={meal.locked ? T.brandDark : T.ink}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => onFree(true)}
+          style={s.roundAct}
+          accessibilityRole="button"
+          accessibilityLabel={t('parcours.removeMeal')}
+          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+        >
+          <Ionicons name="trash-outline" size={17} color={T.ink} />
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -297,17 +345,33 @@ const s = StyleSheet.create({
   freeTitle: { fontFamily: SERIF, fontSize: 18, fontWeight: '600', color: T.ink, marginTop: 2 },
   freeText: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
   badges: {
-    position: 'absolute',
-    left: 12,
-    right: 12,
-    top: 12,
     flexDirection: 'row',
     flexWrap: 'wrap',
+    paddingHorizontal: 12,
+    marginTop: -4,
+    marginBottom: 6,
+  },
+  row: { flexDirection: 'row', alignItems: 'center', padding: 12 },
+  rowBody: { flex: 1, marginLeft: 14 },
+  euros: { fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
+  priceLine: { fontSize: 12.5, color: T.muted, fontWeight: '600', marginTop: 2 },
+  mainIng: { fontSize: 12.5, color: T.faint, marginTop: 3 },
+  people: { marginHorizontal: 4 },
+  roundAct: {
+    width: TAILLES.boutonPetit,
+    height: TAILLES.boutonPetit,
+    borderRadius: TAILLES.boutonPetit / 2,
+    borderWidth: 1,
+    borderColor: T.border,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 4,
   },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.94)',
+    backgroundColor: T.subtle,
     borderRadius: 999,
     paddingHorizontal: 9,
     paddingVertical: 5,
@@ -325,13 +389,13 @@ const s = StyleSheet.create({
   },
   title: {
     fontFamily: SERIF,
-    fontSize: 19,
+    fontSize: 17,
     fontWeight: '600',
     color: T.ink,
-    marginTop: 4,
-    lineHeight: 25,
+    marginTop: 3,
+    lineHeight: 22,
   },
-  metaRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
+  metaRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6 },
   meta: { flexDirection: 'row', alignItems: 'center', marginRight: 14, marginBottom: 2 },
   metaTxt: { fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 4 },
   // prix : une seule ligne, qui se resserre au lieu de se couper en deux (arabe : montant + للشخص)

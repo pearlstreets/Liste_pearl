@@ -3188,6 +3188,101 @@
       "ingredients_one": "{{count}} ingrediente",
       "ingredients_many": "{{count}} ingredientes",
       "ingredients_other": "{{count}} ingredientes"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescetariano"
+      },
+      "equipment": {
+        "micro-ondes": "Micro-ondas",
+        "four": "Forno",
+        "plaques": "Placa",
+        "friteuse": "Fritadeira",
+        "mixeur": "Liquidificadora",
+        "robot-cuiseur": "Robot de cozinha",
+        "air-fryer": "Air fryer"
+      },
+      "equipmentHint": "As receitas de forno deixam de ser propostas quando o forno não está assinalado.",
+      "pets": {
+        "dogs": "Cães",
+        "cats": "Gatos"
+      },
+      "bar": {
+        "foyer": "Agregado",
+        "regime": "Dieta",
+        "gouts": "Gostos",
+        "equipement": "Equipamento"
+      },
+      "sheet": {
+        "foyer": "O seu agregado",
+        "regime": "A sua dieta",
+        "gouts": "Os seus gostos",
+        "equipement": "O seu equipamento",
+        "repas": "Refeições da semana"
+      },
+      "regenerate": "Recompor o meu menu",
+      "composingTitle": "Estamos a criar um menu à sua medida",
+      "composingHint": "De acordo com o seu agregado, a sua dieta, os seus gostos e o seu equipamento.",
+      "priceLevel": "Nível de preço {{count}} em 3",
+      "replace": "Substituir",
+      "removeMeal": "Retirar esta refeição",
+      "recipes": "{{count}} receitas",
+      "recipes_one": "{{count}} receita",
+      "recipes_many": "{{count}} receitas",
+      "recipes_other": "{{count}} receitas",
+      "add": "Adicionar",
+      "recipe": {
+        "close": "Fechar",
+        "season": "Da época",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Preparação",
+        "cook": "Cozedura",
+        "total": "Tempo total",
+        "perPortion": "Por porção",
+        "ingredientsFor": "Ingredientes para",
+        "step": "Passo {{n}}",
+        "tip": "Dica",
+        "addToMenu": "Adicionar ao menu",
+        "removeFromMenu": "Retirar do menu"
+      },
+      "intro": {
+        "s1Title": "O que vamos jantar hoje?",
+        "s1Text": "Ideias de refeições para toda a semana, em poucos segundos.",
+        "s2Title": "Um menu à sua medida",
+        "s2Text": "De acordo com o seu agregado, a sua dieta, os seus gostos e o seu equipamento.",
+        "s3Title": "As suas compras nos comerciantes perto de si",
+        "s3Text": "A lista de compras preenche-se sozinha com os ingredientes das suas receitas.",
+        "s4Title": "Cozinha fácil, compras rápidas",
+        "s4Text": "Passos claros, temporizadores e um modo de cozinha passo a passo.",
+        "start": "Começar",
+        "haveAccount": "Já tenho uma conta"
+      },
+      "q": {
+        "regimeTitle": "A sua dieta",
+        "regimeText": "Assinale o que se aplica a si, tudo é opcional.",
+        "vegan": "Vegano",
+        "otherDiets": "Outras opções",
+        "excludeTitle": "Ingredientes a excluir",
+        "excludeText": "Estes ingredientes deixarão de ser propostos nos seus menus.",
+        "frequent": "Os mais excluídos",
+        "equipmentTitle": "O seu equipamento",
+        "equipmentText": "Indique os aparelhos da sua cozinha.",
+        "goutsText": "Cozinhas preferidas, vontades e o que já tem no frigorífico.",
+        "objectivesText": "O que é importante para si, depois um objetivo por adulto e as refeições de prazer.",
+        "notifyTitle": "Mantenha-se informado",
+        "notifyText": "Receba um lembrete para preparar o seu menu e as compras da semana.",
+        "notifyYes": "Sim, claro",
+        "notifyLater": "Fica para depois"
+      },
+      "objective": {
+        "equilibre-saison": "Comer de forma mais equilibrada e da época",
+        "moins-cher": "Pagar menos pelas minhas compras",
+        "charge-mentale": "Diminuir a minha carga mental",
+        "moins-viande": "Comer menos carne",
+        "sans-superflu": "Evitar compras supérfluas",
+        "decouvrir": "Cozinhar e descobrir receitas"
+      }
     }
   },
   "counts": {
