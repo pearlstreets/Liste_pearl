@@ -36,6 +36,7 @@ import { NavigationContainer, DefaultTheme, createNavigationContainerRef } from 
 import { startMenusSync } from "../services/menusSync";
 import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder } from "../services/menuReminders";
 import { demarrerOtaRapide } from "../services/otaRapide";
+import { muscuResumeAtLaunch } from "../lib/menus/muscuResume";
 
 import { PRODUCT_IMAGES, DEFAULT_PRODUCT, CATEGORY_FALLBACKS } from "../lib/productImages";
 import { CURRENCIES } from "../data/currencies";
@@ -66,6 +67,15 @@ const navRef = createNavigationContainerRef();
 brancherNavigation(navRef);
 const ouvrirMenusDepuisRappel = () => {
   if (navRef.isReady() && hasPendingMenuReminder()) navRef.navigate('menus');
+};
+// Séance de muscu en cours au lancement (app fermée, mise à jour, page rechargée) : Menus s'ouvre, puis la
+// séance (lib/menus/muscuResume.js), sauf rappel de menu touché.
+const ouvrirMuscuEnCours = () => {
+  muscuResumeAtLaunch().then((ok) => {
+    if (ok && navRef.isReady() && !hasPendingMenuReminder()) {
+      try { navRef.navigate('menus'); } catch {}
+    }
+  });
 };
 // Lien pearl-list://partage (notification touchée dans l'app Pearl Streets) :
 // Ma Liste puis « Demandes de partage », au lancement comme app déjà ouverte.
@@ -266,7 +276,7 @@ export default function App() {
     <CurrencyContext.Provider value={{ currency, setCurrency, fmtPrice }}>
       <DeuxEcrans>
       <MargesCotes>
-      <NavigationContainer ref={navRef} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); consommerDestination(); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuEnCours(); consommerDestination(); }} theme={navTheme}>
         <MainNavigator onLogout={() => setIsAuth(false)} isAuth={isAuth} />
       </NavigationContainer>
       </MargesCotes>

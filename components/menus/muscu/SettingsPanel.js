@@ -1,0 +1,246 @@
+// Réglages de la section Muscu : rangées groupées avec un résumé d'une ligne, chacune ouvre une feuille
+// qui reprend les champs détaillés de la fiche (ProfileForm). Tout est facultatif.
+import React, { useCallback, useRef, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '../../ui/IoniconsSens';
+import { useMuscu } from './MuscuContext';
+import { A, TYPE, Sheet, BlackButton, ScreenTitle, ask } from './kit';
+import { Fields, summary, useFmt } from './ProfileForm';
+import { hourLabel, clockLabel } from '../../../lib/menus/muscu';
+
+// Rangées : clé, rubrique de ProfileForm, partie des champs.
+const GROUPS = [
+  {
+    key: 'you',
+    rows: [
+      { key: 'profile', step: 'you' },
+      { key: 'goal', step: 'goal', part: 'goal' },
+    ],
+  },
+  {
+    key: 'train',
+    rows: [
+      { key: 'gear', step: 'gear' },
+      { key: 'week', step: 'week', part: 'week' },
+      { key: 'focus', step: 'goal', part: 'focus' },
+    ],
+  },
+  { key: 'nutri', rows: [{ key: 'day', step: 'week', part: 'day' }] },
+];
+
+/** Heure pleine « 18h00 » (l'heure peut avoir des minutes), à l'usage de la langue. */
+const hourFull = (h) => clockLabel(Math.round(h * 60));
+
+/** Résumé du matériel : disques, haltères, barre, kettlebells et accessoires, sinon le résumé de la fiche. */
+function gearSummary(v, t, fmt) {
+  if (v.place === 'salle') return summary('gear', v, t, fmt);
+  const h = v.home || {};
+  const list = (a) => {
+    const x = a.map((n) => fmt(n));
+    return x.length > 1
+      ? `${x.slice(0, -1).join(', ')} ${t('muscu.av_hub_and')} ${x[x.length - 1]}`
+      : x[0];
+  };
+  const parts = [];
+  // Salle et maison : le lieu d'abord (« Les deux »), puis tout le matériel de la maison.
+  if (v.place === 'mixte') parts.push(t('muscu.pf2_place_mixte'));
+  if (h.halteres === 'disques' && (h.disques || []).length)
+    parts.push(
+      t('muscu.av_hub_gearPlates', {
+        list: list([...h.disques].map((d) => d.kg).sort((a, b) => a - b)),
+      })
+    );
+  else if (h.halteres === 'fixes' && (h.fixes || []).length)
+    parts.push(t('muscu.av_hub_gearFixes', { list: list(h.fixes) }));
+  if (h.barre) parts.push(t('muscu.pf2_bar'));
+  if ((h.kettlebells || []).length)
+    parts.push(t('muscu.av_hub_gearKb', { list: list(h.kettlebells) }));
+  (h.items || []).forEach((x) => parts.push(t(`muscu.pf2_item_${x}`)));
+  return parts.length > (v.place === 'mixte' ? 1 : 0)
+    ? parts.join(', ')
+    : summary('gear', v, t, fmt);
+}
+
+/** Ce qui oblige à refaire le programme quand cela change. */
+const planKey = (p) =>
+  JSON.stringify([
+    p.trainDays,
+    p.trainWeekdays,
+    p.trainMin,
+    p.place,
+    p.gymDays,
+    p.level,
+    p.goal,
+    p.focus,
+    p.home,
+  ]);
+
+export default function SettingsPanel({ onBack, bottomPad = 60 }) {
+  const { t, profile, patchProfile, program, regenerate } = useMuscu();
+  const { kg: fmt, days } = useFmt();
+  const [open, setOpen] = useState(null);
+  const before = useRef(null);
+  const scroll = useRef(null);
+  // Dernière version de regenerate : la feuille se ferme avant que la question ne soit posée.
+  const regen = useRef(regenerate);
+  regen.current = regenerate;
+
+  const openRow = useCallback(
+    (row) => {
+      before.current = planKey(profile);
+      setOpen(row);
+    },
+    [profile]
+  );
+
+  // Fermeture : si les jours, le lieu, le niveau, les muscles ou le matériel ont changé, proposer d'adapter.
+  const close = useCallback(() => {
+    setOpen(null);
+    if (program && before.current !== null && before.current !== planKey(profile)) {
+      ask(t('muscu.hub_updateTitle'), t('muscu.av_hub_updateText'), [
+        { text: t('muscu.hub_keep'), style: 'cancel' },
+        { text: t('muscu.hub_update'), onPress: () => regen.current() },
+      ]);
+    }
+    before.current = null;
+  }, [program, profile, t]);
+
+  const sum = (row) => {
+    const v = profile;
+    if (row.key === 'profile') return summary('you', v, t, fmt);
+    if (row.key === 'goal') return t(`muscu.av_hub_goal_${v.goal}`);
+    if (row.key === 'gear') return gearSummary(v, t, fmt);
+    if (row.key === 'week')
+      return t('muscu.av_hub_weekSum', { count: v.trainDays, h: hourFull(v.trainHour) });
+    if (row.key === 'focus') {
+      const f = v.focus || [];
+      return f.length ? f.map((m) => t(`muscu.muscle_${m}`)).join(', ') : t('muscu.pf2_focusAll');
+    }
+    return `${t('muscu.pf2_mealsN', { n: v.meals })}, ${t('muscu.pf2_wakeSleep', {
+      w: hourLabel(v.wakeHour * 60),
+      s: hourLabel(v.sleepHour * 60),
+    })}`;
+  };
+
+  return (
+    <ScrollView
+      ref={scroll}
+      style={s.fill}
+      contentContainerStyle={[s.scroll, { paddingBottom: bottomPad }]}
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+      showsVerticalScrollIndicator={false}
+    >
+      <TouchableOpacity
+        onPress={onBack}
+        style={s.back}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={t('muscu.hub_title')}
+      >
+        <Ionicons name="chevron-back" size={20} color={A.ink} />
+        <Text style={s.backTxt}>{t('muscu.hub_title')}</Text>
+      </TouchableOpacity>
+      <ScreenTitle title={t('muscu.av_hub_settings')} small style={{ marginTop: 6 }} />
+
+      {GROUPS.map((g) => (
+        <View key={g.key}>
+          <Text style={s.grp}>{t(`muscu.av_hub_grp_${g.key}`)}</Text>
+          <View style={s.list}>
+            {g.rows.map((row, i) => (
+              <TouchableOpacity
+                key={row.key}
+                onPress={() => openRow(row)}
+                activeOpacity={0.7}
+                accessibilityRole="button"
+                style={[s.row, i > 0 && s.sep]}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={s.rowT}>{t(`muscu.av_hub_row_${row.key}`)}</Text>
+                  <Text style={s.rowS} numberOfLines={row.key === 'gear' ? 3 : 2}>
+                    {sum(row)}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={A.faint} />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      ))}
+      <Text style={s.note}>{t('muscu.av_hub_optional')}</Text>
+
+      <Text style={s.grp}>{t('muscu.snd_about')}</Text>
+      <View style={[s.list, s.about]}>
+        <Text style={s.rowS}>{t('muscu.snd_credits')}</Text>
+      </View>
+
+      <Sheet
+        visible={!!open}
+        onClose={close}
+        full={!!open && open.key !== 'profile' && open.key !== 'focus'}
+        title={open ? t(`muscu.av_hub_row_${open.key}`) : ''}
+        footer={
+          <BlackButton
+            label={t('muscu.av_hub_done')}
+            onPress={close}
+            height={54}
+            style={{ marginTop: 12 }}
+          />
+        }
+      >
+        {open ? (
+          <View style={{ paddingBottom: 32 }}>
+            <Fields
+              step={open.step}
+              part={open.part}
+              v={profile}
+              onPatch={patchProfile}
+              t={t}
+              fmt={fmt}
+              days={days}
+            />
+          </View>
+        ) : null}
+      </Sheet>
+    </ScrollView>
+  );
+}
+
+const s = StyleSheet.create({
+  fill: { flex: 1 },
+  scroll: { paddingHorizontal: 24, paddingBottom: 60 },
+  back: { flexDirection: 'row', alignItems: 'center', height: 44, marginTop: 6 },
+  backTxt: { fontSize: 15, fontWeight: '500', color: A.muted, marginLeft: 4 },
+  grp: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: A.muted,
+    textTransform: 'uppercase',
+    marginTop: 20,
+    marginBottom: 8,
+    marginLeft: 4,
+  },
+  list: {
+    backgroundColor: A.card,
+    borderRadius: 26,
+    overflow: 'hidden',
+    shadowColor: A.shadow,
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 1,
+  },
+  row: {
+    minHeight: 70,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingLeft: 22,
+    paddingRight: 18,
+  },
+  sep: { borderTopWidth: 1, borderTopColor: A.line },
+  rowT: { ...TYPE.title },
+  rowS: { ...TYPE.small, marginTop: 3 },
+  note: { ...TYPE.small, lineHeight: 20, marginTop: 18, marginHorizontal: 4 },
+  about: { paddingVertical: 16, paddingHorizontal: 22 },
+});

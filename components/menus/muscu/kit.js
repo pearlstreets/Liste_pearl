@@ -1,6 +1,6 @@
-// Briques visuelles de la section Muscu : mêmes couleurs que l'onglet Menus (thème Marché), une carte sombre
-// pour l'action du jour, des cartes blanches à contour fin, des pastilles et une feuille du bas.
-import React, { memo } from 'react';
+// Kit visuel « Atelier Vert » de la section Muscu : fond crème, cartes blanches très arrondies, vert profond
+// en dégradé pour l'action du jour, boutons pleins noirs ou blancs, pastilles et feuille du bas.
+import React, { memo, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -14,13 +14,97 @@ import {
   Alert,
   InputAccessoryView,
   Keyboard,
+  ImageBackground,
+  I18nManager,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES, SERIF } from '../theme';
 import { MARCHE } from '../../ui/marche';
+import useT from '../useT';
+import { langueEstRTL } from '../../../lib/sensEcriture';
 
 export { T, TAILLES, SERIF, MARCHE };
+
+/**
+ * Plafond des grandes polices système sur les textes du kit (accessibilité) : le texte grandit jusqu'à 1,3 fois,
+ * au-delà la mise en page des cartes et des pastilles casserait. Appliqué composant par composant, jamais en global.
+ */
+export const MAX_FONT = 1.3;
+
+/** Zone tactile minimale recommandée (iOS et Android), en points. */
+export const MIN_TOUCH = 44;
+
+/**
+ * Marge tactile autour d'un bouton rond de `size` points pour atteindre MIN_TOUCH, jamais moins de `min`
+ * (marge déjà donnée aux boutons du kit), bornée à 16 pour ne pas empiéter sur les boutons voisins.
+ */
+export function hitSlopFor(size, min = 6) {
+  const n = Number(size);
+  if (!Number.isFinite(n) || n <= 0) return min;
+  return Math.min(16, Math.max(min, Math.ceil((MIN_TOUCH - n) / 2)));
+}
+
+/** Libellé lu par VoiceOver et TalkBack : les textes non vides, séparés par une virgule (undefined sinon). */
+export function a11yLabel(...parts) {
+  const out = parts
+    .filter((x) => typeof x === 'string' || typeof x === 'number')
+    .map((x) => String(x).trim())
+    .filter(Boolean);
+  return out.length ? out.join(', ') : undefined;
+}
+
+/** Palette Atelier Vert (reprise du CSS de la maquette app-atelier.html). */
+export const A = {
+  bg: '#FAF6EE', // fond crème
+  card: '#FFFFFF',
+  ink: '#14211A', // encre et boutons noirs
+  black: '#14211A',
+  muted: '#5F6B62',
+  faint: '#B9B2A2', // chevrons, cases vides
+  line: '#E8E1D3', // filets
+  ring: '#D8D0BF', // contour d'une case non cochée
+  green: '#4AA552',
+  greenText: '#2F7D38', // vert lisible pour du texte
+  greenDark: '#1F4D2B',
+  greenMid: '#2C6B3A',
+  greenSoft: '#E3F1DF', // fond de puce active
+  greenPale: '#EEF6EC', // fond d'encart
+  greenLine: '#DDE8D6', // fil de la frise
+  greenDot: '#C9D9C3',
+  greenLight: '#C9F0C3', // texte clair sur fond vert
+  rest: '#F1EBDD', // jour de repos
+  white: '#FFFFFF',
+  shadow: '#503C14',
+};
+
+/** Échelle typographique (tailles de la maquette, interlettrage en pixels). */
+export const TYPE = {
+  h1: { fontSize: 32, lineHeight: 34, fontWeight: '700', letterSpacing: -1.1, color: A.ink },
+  h2: { fontSize: 22, lineHeight: 26, fontWeight: '700', letterSpacing: -0.7, color: A.ink },
+  title: { fontSize: 17, lineHeight: 22, fontWeight: '700', letterSpacing: -0.3, color: A.ink },
+  body: { fontSize: 16, lineHeight: 22, fontWeight: '500', color: A.ink },
+  small: { fontSize: 14, lineHeight: 19, fontWeight: '500', color: A.muted },
+  label: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: A.muted },
+  number: { fontSize: 34, lineHeight: 36, fontWeight: '700', letterSpacing: -1.4, color: A.ink },
+};
+
+/** Ombres douces de la maquette (carte et bouton vert). */
+const SOFT = {
+  shadowColor: A.shadow,
+  shadowOpacity: 0.07,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 5 },
+  elevation: 1,
+};
+const GREEN_SHADOW = {
+  shadowColor: A.greenDark,
+  shadowOpacity: 0.28,
+  shadowRadius: 14,
+  shadowOffset: { width: 0, height: 9 },
+  elevation: 4,
+};
 
 /** Teinte douce et couleur franche de chaque groupe musculaire (étiquettes, barres). */
 export const MUSCLE_TINT = {
@@ -38,22 +122,50 @@ export const MUSCLE_TINT = {
 };
 export const muscleColor = (m) => (MUSCLE_TINT[m] || ['#F1F4F0', T.muted])[1];
 
+const IMG_HERO = require('../../../assets/muscu/hero-green.png');
+const IMG_CHOICE = require('../../../assets/muscu/choice-green.png');
+
+/** Carte blanche très arrondie, ombre douce (props : style). */
 export const Card = ({ children, style }) => <View style={[k.card, style]}>{children}</View>;
 
-/** Carte sombre de l'action principale (prochaine séance, séance en cours). */
-export const Hero = ({ children, style }) => <View style={[k.hero, style]}>{children}</View>;
+/**
+ * Carte verte profonde en dégradé (image pré-rendue), coins 32, halos et cercles décoratifs.
+ * Props : children, style (hauteur, padding...).
+ */
+export const HeroCard = ({ children, style }) => (
+  <View style={k.heroShadow}>
+    <ImageBackground
+      source={IMG_HERO}
+      resizeMode="cover"
+      style={[k.hero, style]}
+      imageStyle={{ borderRadius: 32 }}
+    >
+      <View pointerEvents="none" style={k.heroRing1} />
+      <View pointerEvents="none" style={k.heroRing2} />
+      {children}
+    </ImageBackground>
+  </View>
+);
+
+/** Ancien nom de HeroCard, conservé pour les écrans qui l'utilisent encore. */
+export const Hero = HeroCard;
 
 export const MuscleTag = memo(function MuscleTag({ muscle, label, small }) {
   const [bg, fg] = MUSCLE_TINT[muscle] || ['#F1F4F0', T.muted];
   return (
     <View style={[k.tag, { backgroundColor: bg }, small && k.tagSmall]}>
-      <Text style={[k.tagTxt, { color: fg }, small && { fontSize: 11 }]} numberOfLines={1}>
+      <Text
+        maxFontSizeMultiplier={MAX_FONT}
+        style={[k.tagTxt, { color: fg }, small && { fontSize: 12 }]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
   );
 });
 
+/** Pastille verte douce (props : label, icon, dark = sur fond vert, style). */
 export const Pill = memo(function Pill({ label, icon, dark, style }) {
   return (
     <View style={[k.pill, dark && k.pillDark, style]}>
@@ -61,11 +173,15 @@ export const Pill = memo(function Pill({ label, icon, dark, style }) {
         <Ionicons
           name={icon}
           size={13}
-          color={dark ? '#fff' : T.brandDark}
+          color={dark ? '#fff' : A.greenDark}
           style={{ marginRight: 4 }}
         />
       ) : null}
-      <Text style={[k.pillTxt, dark && { color: '#fff' }]} numberOfLines={1}>
+      <Text
+        maxFontSizeMultiplier={MAX_FONT}
+        style={[k.pillTxt, dark && { color: '#fff' }]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
@@ -75,18 +191,29 @@ export const Pill = memo(function Pill({ label, icon, dark, style }) {
 export const Stat = memo(function Stat({ value, label, icon, color }) {
   return (
     <View style={k.stat}>
-      {icon ? <Ionicons name={icon} size={18} color={color || T.brandDark} /> : null}
-      <Text style={k.statValue} numberOfLines={1} adjustsFontSizeToFit>
+      {icon ? <Ionicons name={icon} size={18} color={color || A.greenDark} /> : null}
+      {/* Valeur longue (« 37,5 kg x 6 ») : plus petite pour rester lisible en entier (le web ne réduit pas
+      tout seul). */}
+      <Text
+        maxFontSizeMultiplier={MAX_FONT}
+        style={[
+          k.statValue,
+          String(value).length > 7 && { fontSize: String(value).length > 10 ? 15 : 18 },
+        ]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
         {value}
       </Text>
-      <Text style={k.statLabel} numberOfLines={2}>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.statLabel} numberOfLines={2}>
         {label}
       </Text>
     </View>
   );
 });
 
-export const Bar = memo(function Bar({ value, max, color = MARCHE.vert, height = 8, marks }) {
+/** Barre de progression fine (props : value, max, color, height, marks = repères en valeur). */
+export const Bar = memo(function Bar({ value, max, color = A.green, height = 8, marks }) {
   const pct = Math.max(0, Math.min(1, max > 0 ? value / max : 0));
   return (
     <View style={[k.bar, { height, borderRadius: height / 2 }]}>
@@ -98,21 +225,22 @@ export const Bar = memo(function Bar({ value, max, color = MARCHE.vert, height =
   );
 });
 
+/** Bouton rond à icône (props : name, onPress, label, dark = noir, size, color). */
 export const IconBtn = memo(function IconBtn({ name, onPress, label, dark, size = 40, color }) {
   return (
     <TouchableOpacity
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      hitSlop={6}
+      hitSlop={hitSlopFor(size)}
       activeOpacity={0.8}
       style={[
         k.iconBtn,
         { width: size, height: size, borderRadius: size / 2 },
-        dark && { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+        dark && { backgroundColor: A.ink },
       ]}
     >
-      <Ionicons name={name} size={size * 0.5} color={color || (dark ? '#fff' : T.ink)} />
+      <Ionicons name={name} size={size * 0.5} color={color || (dark ? '#fff' : A.ink)} />
     </TouchableOpacity>
   );
 });
@@ -123,15 +251,15 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
     <View style={k.row}>
       {icon ? (
         <View style={[k.rowIcon, tint && { backgroundColor: tint }]}>
-          <Ionicons name={icon} size={18} color={T.brandDark} />
+          <Ionicons name={icon} size={18} color={A.greenDark} />
         </View>
       ) : null}
       <View style={{ flex: 1 }}>
-        <Text style={k.rowTitle} numberOfLines={2}>
+        <Text maxFontSizeMultiplier={MAX_FONT} style={k.rowTitle} numberOfLines={2}>
           {title}
         </Text>
         {subtitle ? (
-          <Text style={k.rowSub} numberOfLines={2}>
+          <Text maxFontSizeMultiplier={MAX_FONT} style={k.rowSub} numberOfLines={2}>
             {subtitle}
           </Text>
         ) : null}
@@ -139,12 +267,17 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
       {right !== undefined ? (
         right
       ) : onPress ? (
-        <Ionicons name="chevron-forward" size={18} color={T.faint} />
+        <Ionicons name="chevron-forward" size={18} color={A.faint} />
       ) : null}
     </View>
   );
   return onPress ? (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.7} accessibilityRole="button">
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={a11yLabel(title, subtitle)}
+    >
       {Inner}
     </TouchableOpacity>
   ) : (
@@ -155,13 +288,20 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 /** Feuille qui monte du bas, avec poignée, titre et bouton fermer. */
 export function Sheet({ visible, onClose, title, children, footer, full }) {
   const insets = useSafeAreaInsets();
+  const t = useT();
+  const closeLabel = t('common.close');
   return (
     <Modal visible={!!visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <Pressable style={k.backdrop} onPress={onClose} accessibilityLabel="close" />
+        <Pressable
+          style={k.backdrop}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel={closeLabel}
+        />
         <View
           style={[
             k.sheet,
@@ -171,10 +311,10 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
         >
           <View style={k.handle} />
           <View style={k.sheetHead}>
-            <Text style={k.sheetTitle} numberOfLines={2}>
+            <Text maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
               {title}
             </Text>
-            <IconBtn name="close" onPress={onClose} size={34} label="close" />
+            <IconBtn name="close" onPress={onClose} size={34} label={closeLabel} />
           </View>
           <ScrollView
             style={full ? { flex: 1 } : { maxHeight: 520 }}
@@ -191,21 +331,552 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
   );
 }
 
+/** Titre de section (props : children, right = élément à droite, style). */
+export const H2 = ({ children, right, style }) => (
+  <View style={[k.h2Row, style]}>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={k.h2}>
+      {children}
+    </Text>
+    {right || null}
+  </View>
+);
+
+/** Grand titre d'écran avec sous-titre facultatif (props : title, subtitle, style, small = 28 px). */
+export const ScreenTitle = ({ title, subtitle, small, style }) => (
+  <View style={style}>
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[TYPE.h1, small && { fontSize: 28, lineHeight: 30, letterSpacing: -1 }]}
+    >
+      {title}
+    </Text>
+    {subtitle ? (
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.screenSub}>
+        {subtitle}
+      </Text>
+    ) : null}
+  </View>
+);
+
+/**
+ * Sens des rangées ordonnées (onglets, jours de la semaine) : en arabe, le premier élément est à droite.
+ * Quand l'app est déjà en droite à gauche (I18nManager.isRTL), 'row' est retourné par React Native lui-même :
+ * on ne retourne pas une seconde fois. Sinon (web, rechargement pas encore fait), 'row-reverse'.
+ */
+export function rangeeSens(lang, isRTL = I18nManager.isRTL) {
+  return langueEstRTL(lang) && !isRTL ? { flexDirection: 'row-reverse' } : null;
+}
+
+export function useRangeeSens() {
+  const { i18n } = useTranslation();
+  return rangeeSens(i18n && i18n.language);
+}
+
+/**
+ * Navigation de la section Muscu : capsule blanche, onglet actif noir.
+ * Props : tabs = [{ key, label }], value (clé active), onChange(key), style.
+ */
+export const SegmentTabs = ({ tabs, value, onChange, style }) => (
+  <View style={[k.seg, useRangeeSens(), style]}>
+    {tabs.map((tab) => {
+      const on = tab.key === value;
+      return (
+        <TouchableOpacity
+          key={tab.key}
+          onPress={() => onChange && onChange(tab.key)}
+          activeOpacity={0.8}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: on }}
+          style={[k.segItem, on && k.segItemOn]}
+        >
+          <Text
+            maxFontSizeMultiplier={MAX_FONT}
+            style={[k.segTxt, on && { color: '#fff' }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
+          >
+            {tab.label}
+          </Text>
+        </TouchableOpacity>
+      );
+    })}
+  </View>
+);
+
+/**
+ * Bouton principal en pilule de 62 px, noir (ou blanc sur fond sombre avec white).
+ * Props : label, onPress, white, disabled, icon (nom Ionicons), height, style, textStyle.
+ */
+export const BlackButton = ({
+  label,
+  onPress,
+  white,
+  disabled,
+  icon,
+  height = 62,
+  style,
+  textStyle,
+}) => (
+  <TouchableOpacity
+    onPress={onPress}
+    disabled={disabled}
+    activeOpacity={0.85}
+    accessibilityRole="button"
+    accessibilityLabel={label}
+    accessibilityState={{ disabled: !!disabled }}
+    style={[
+      k.btn,
+      { height, borderRadius: height / 2 },
+      white && k.btnWhite,
+      disabled && { opacity: 0.4 },
+      style,
+    ]}
+  >
+    {icon ? (
+      <Ionicons name={icon} size={20} color={white ? A.ink : '#fff'} style={{ marginRight: 8 }} />
+    ) : null}
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[k.btnTxt, white && { color: A.ink }, textStyle]}
+      numberOfLines={1}
+    >
+      {label}
+    </Text>
+  </TouchableOpacity>
+);
+
+/** Lien texte souligné discret (« J'ai fait moins »). Props : label, onPress, light (sur fond sombre), style. */
+export const TextLink = ({ label, onPress, light, style }) => (
+  <TouchableOpacity
+    onPress={onPress}
+    hitSlop={8}
+    activeOpacity={0.7}
+    accessibilityRole="button"
+    accessibilityLabel={a11yLabel(label)}
+    style={[{ alignSelf: 'center', paddingVertical: 6 }, style]}
+  >
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[k.link, light && { color: 'rgba(255,255,255,0.85)' }]}
+    >
+      {label}
+    </Text>
+  </TouchableOpacity>
+);
+
+/**
+ * Grande carte à choisir : titre, sous-titre, rond coché. Sélectionnée = fond vert dégradé.
+ * Props : title, subtitle, selected, onPress, small (74 px au lieu de 94), style.
+ */
+export const ChoiceCard = ({ title, subtitle, selected, onPress, small, style }) => {
+  const body = (
+    <View style={[k.choiceIn, small && { height: 74 }]}>
+      <View style={{ flex: 1 }}>
+        <Text
+          maxFontSizeMultiplier={MAX_FONT}
+          style={[k.choiceT, small && { fontSize: 20 }, selected && { color: '#fff' }]}
+          numberOfLines={2}
+        >
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text
+            maxFontSizeMultiplier={MAX_FONT}
+            style={[
+              k.choiceSub,
+              small && { fontSize: 14 },
+              selected && { color: 'rgba(255,255,255,0.85)' },
+            ]}
+            numberOfLines={2}
+          >
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      <View style={[k.choiceDot, selected && k.choiceDotOn]}>
+        {selected ? <Ionicons name="checkmark" size={18} color={A.greenDark} /> : null}
+      </View>
+    </View>
+  );
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.85}
+      accessibilityRole="radio"
+      accessibilityLabel={a11yLabel(title, subtitle)}
+      accessibilityState={{ selected: !!selected, checked: !!selected }}
+      style={[k.choice, selected ? GREEN_SHADOW : SOFT, style]}
+    >
+      {selected ? (
+        <ImageBackground source={IMG_CHOICE} resizeMode="cover" style={{ borderRadius: 26 }}>
+          {body}
+        </ImageBackground>
+      ) : (
+        body
+      )}
+    </TouchableOpacity>
+  );
+};
+
+/** Rond de choix numérique (2 3 4 5 6). Props : label, selected, onPress, size (56), style. */
+export const RoundChoice = ({ label, selected, onPress, size = 56, style }) => (
+  <TouchableOpacity
+    onPress={onPress}
+    activeOpacity={0.85}
+    accessibilityRole="radio"
+    accessibilityLabel={a11yLabel(label)}
+    accessibilityState={{ selected: !!selected, checked: !!selected }}
+    style={[
+      k.round,
+      { width: size, height: size, borderRadius: size / 2 },
+      selected ? [k.roundOn, GREEN_SHADOW] : SOFT,
+      style,
+    ]}
+  >
+    {selected ? (
+      <ImageBackground
+        source={IMG_CHOICE}
+        resizeMode="cover"
+        style={[StyleSheet.absoluteFill]}
+        imageStyle={{ borderRadius: size / 2 }}
+      />
+    ) : null}
+    <Text maxFontSizeMultiplier={MAX_FONT} style={[k.roundTxt, selected && { color: '#fff' }]}>
+      {label}
+    </Text>
+  </TouchableOpacity>
+);
+
+/** Puce à cocher (matériel...). Props : label, on, onPress, style. Active = fond vert doux et contour vert. */
+export const ChipToggle = ({ label, on, onPress, style }) => (
+  <TouchableOpacity
+    onPress={onPress}
+    activeOpacity={0.8}
+    accessibilityRole="checkbox"
+    accessibilityLabel={a11yLabel(label)}
+    accessibilityState={{ checked: !!on }}
+    style={[k.chip, on && k.chipOn, style]}
+  >
+    <Text
+      maxFontSizeMultiplier={MAX_FONT}
+      style={[k.chipTxt, on && { color: A.greenDark }]}
+      numberOfLines={1}
+    >
+      {label}
+    </Text>
+  </TouchableOpacity>
+);
+
+/**
+ * Bandeau de la semaine : une capsule par jour.
+ * Props : days = [{ key, label ('L'), state: 'done'|'today'|'planned'|'rest', onPress }], style.
+ * done = vert avec coche, today = contour noir avec point, planned = blanc, rest = beige.
+ */
+export const DayStrip = ({ days, style }) => (
+  <View style={[k.wk, style]}>
+    {days.map((d, i) => {
+      const st = d.state || 'planned';
+      const Cap = d.onPress ? TouchableOpacity : View;
+      return (
+        <Cap
+          key={d.key || i}
+          onPress={d.onPress}
+          activeOpacity={0.8}
+          style={k.wkCol}
+          accessibilityRole={d.onPress ? 'button' : undefined}
+          accessibilityLabel={a11yLabel(d.label)}
+          accessibilityState={{ selected: st === 'today', checked: st === 'done' }}
+        >
+          <Text
+            maxFontSizeMultiplier={MAX_FONT}
+            style={[k.wkLab, st === 'today' && { color: A.ink }]}
+          >
+            {d.label}
+          </Text>
+          <View
+            style={[
+              k.wkCap,
+              st === 'done' && { backgroundColor: A.green, borderColor: A.green },
+              st === 'today' && { borderColor: A.ink, borderWidth: 2 },
+              st === 'rest' && { backgroundColor: A.rest, borderColor: A.rest },
+            ]}
+          >
+            {st === 'done' ? <Ionicons name="checkmark" size={20} color="#fff" /> : null}
+            {st === 'today' ? <View style={k.wkDot} /> : null}
+          </View>
+        </Cap>
+      );
+    })}
+  </View>
+);
+
+/**
+ * Ligne d'information : libellé à gauche, valeur en gras à droite, filet entre deux lignes.
+ * Props : label, value, first (pas de filet au-dessus), height (48), onPress, style.
+ */
+export const InfoLine = ({ label, value, first, height = 48, onPress, style }) => {
+  const Wrap = onPress ? TouchableOpacity : View;
+  return (
+    <Wrap
+      onPress={onPress}
+      activeOpacity={0.7}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={onPress ? a11yLabel(label, value) : undefined}
+      style={[k.li, { height }, !first && k.liSep, style]}
+    >
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.liL} numberOfLines={1}>
+        {label}
+      </Text>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.liV} numberOfLines={1}>
+        {value}
+      </Text>
+    </Wrap>
+  );
+};
+
+/**
+ * Boîte de chiffre : petit libellé gris, grand nombre, unité (carte blanche arrondie).
+ * Props : label, value, unit, right (texte vert à droite du libellé), height (104), style, children (sous le chiffre).
+ */
+export const StatBox = ({ label, value, unit, right, height, style, children }) => (
+  <View style={[k.sb, height ? { minHeight: height } : null, SOFT, style]}>
+    <View style={k.sbTop}>
+      <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbLab} numberOfLines={1}>
+        {label}
+      </Text>
+      {right ? (
+        <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbRight}>
+          {right}
+        </Text>
+      ) : null}
+    </View>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbVal} numberOfLines={1} adjustsFontSizeToFit>
+      {value}
+      {unit ? <Text maxFontSizeMultiplier={MAX_FONT} style={k.sbUnit}>{` ${unit}`}</Text> : null}
+    </Text>
+    {children}
+  </View>
+);
+
+/**
+ * Frise verticale : heure, point, libellé. L'élément courant est plein vert et en gras.
+ * Props : items = [{ key, time ('08:00'), label, current }], style.
+ */
+export const Timeline = ({ items, style }) => (
+  <View style={[k.tl, style]}>
+    <View style={k.tlLine} pointerEvents="none" />
+    {items.map((it, i) => (
+      <View key={it.key || i} style={k.tlIt}>
+        <Text maxFontSizeMultiplier={MAX_FONT} style={[k.tlTm, it.current && { color: A.ink }]}>
+          {it.time}
+        </Text>
+        <View style={[k.tlDot, it.current && k.tlDotOn]} />
+        <Text
+          maxFontSizeMultiplier={MAX_FONT}
+          style={[k.tlLabel, it.current && { fontWeight: '700' }]}
+          numberOfLines={1}
+        >
+          {it.label}
+        </Text>
+      </View>
+    ))}
+  </View>
+);
+
+/**
+ * Anneau de compte à rebours construit avec des bordures et des rotations (aucune dépendance).
+ * Props : progress 0..1 (part déjà remplie), size (250), thickness (20), color, trackColor,
+ * children (au centre, dans un disque blanc), style.
+ */
+export const RingTimer = ({
+  progress,
+  size = 250,
+  thickness = 20,
+  color = A.green,
+  trackColor = A.line,
+  children,
+  style,
+}) => {
+  const p = Math.max(0, Math.min(1, progress || 0));
+  const deg = p * 360;
+  const half = size / 2;
+  const base = {
+    position: 'absolute',
+    top: 0,
+    width: size,
+    height: size,
+    borderRadius: half,
+    borderWidth: thickness,
+    borderColor: 'transparent',
+  };
+  const inner = size - thickness * 2;
+  return (
+    <View style={[{ width: size, height: size }, style]}>
+      <View style={[base, { left: 0, borderColor: trackColor }]} />
+      {/* moitié droite : 0 à 180 degrés */}
+      <View
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: half,
+          width: half,
+          height: size,
+          overflow: 'hidden',
+        }}
+      >
+        <View
+          style={[
+            base,
+            {
+              left: -half,
+              borderTopColor: color,
+              borderRightColor: color,
+              transform: [{ rotate: `${-135 + Math.min(deg, 180)}deg` }],
+            },
+          ]}
+        />
+      </View>
+      {/* moitié gauche : 180 à 360 degrés */}
+      <View
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: half,
+          height: size,
+          overflow: 'hidden',
+        }}
+      >
+        <View
+          style={[
+            base,
+            {
+              left: 0,
+              borderBottomColor: color,
+              borderLeftColor: color,
+              transform: [{ rotate: `${-135 + Math.max(deg - 180, 0)}deg` }],
+            },
+          ]}
+        />
+      </View>
+      <View
+        style={[
+          k.ringIn,
+          { width: inner, height: inner, borderRadius: inner / 2, top: thickness, left: thickness },
+        ]}
+      >
+        {children}
+      </View>
+    </View>
+  );
+};
+
+/**
+ * Barres d'étapes (démarrage 1 sur 3, série 2 sur 4).
+ * Props : total, current (nombre d'étapes faites, ou index de l'étape en cours avec cursor),
+ * cursor (l'étape current - 1 est dessinée en anneau vert), height (4), gap (6), style.
+ */
+export const ProgressSegments = ({ total, current, cursor, height = 4, gap = 6, style }) => (
+  <View style={[{ flexDirection: 'row' }, style]}>
+    {Array.from({ length: total }, (_, i) => {
+      const isCur = cursor && i === current - 1;
+      const on = cursor ? i < current - 1 : i < current;
+      return (
+        <View
+          key={i}
+          style={{
+            flex: 1,
+            height,
+            borderRadius: height / 2,
+            marginLeft: i ? gap : 0,
+            backgroundColor: on ? A.green : isCur ? '#fff' : A.line,
+            borderWidth: isCur ? 2 : 0,
+            borderColor: A.green,
+          }}
+        />
+      );
+    })}
+  </View>
+);
+
 /**
  * Alert.alert(titre, texte, boutons) qui marche aussi sur le web (Alert y est muet) : confirmation du
  * navigateur, le bouton qui n'est pas « cancel » est appliqué sur OK.
  */
+// Web : Alert y est muet et window.confirm peut être bloqué ou refusé tout seul par le navigateur. Une
+// fenêtre maison (AskHost, montée par MuscuScreen) pose la question ; window.confirm reste le secours.
+let askHost = null;
+
 export function ask(title, text, buttons = []) {
   if (Platform.OS !== 'web') {
     Alert.alert(title, text, buttons);
     return;
   }
+  if (askHost) {
+    askHost({ title, text, buttons });
+    return;
+  }
   const ok = buttons.filter((b) => b && b.style !== 'cancel').pop();
   const cancel = buttons.find((b) => b && b.style === 'cancel');
-  // eslint-disable-next-line no-alert
+
   const yes = typeof window !== 'undefined' && window.confirm(text ? `${title}\n\n${text}` : title);
   if (yes && ok && ok.onPress) ok.onPress();
   if (!yes && cancel && cancel.onPress) cancel.onPress();
+}
+
+/** Fenêtre de confirmation du web pour ask() (même aspect que celle de la séance). Rien sur iOS et Android. */
+export function AskHost() {
+  const [q, setQ] = useState(null);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return undefined;
+    const fn = (x) => setQ(x);
+    askHost = fn;
+    return () => {
+      if (askHost === fn) askHost = null;
+    };
+  }, []);
+  // Montée seulement à la question : la fenêtre s'ajoute alors en dernier à la page, au-dessus d'un volet
+  // déjà ouvert (sinon elle resterait cachée derrière lui).
+  if (Platform.OS !== 'web' || !q) return null;
+  const press = (b) => {
+    setQ(null);
+    if (b && b.onPress) b.onPress();
+  };
+  const cancel = q.buttons.find((b) => b && b.style === 'cancel');
+  return (
+    <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
+      <View style={k.cfBack}>
+        <View style={k.cfBox}>
+          <Text maxFontSizeMultiplier={MAX_FONT} style={k.cfTitle}>
+            {q.title}
+          </Text>
+          {q.text ? (
+            <Text maxFontSizeMultiplier={MAX_FONT} style={k.cfText}>
+              {q.text}
+            </Text>
+          ) : null}
+          <View style={k.cfBtns}>
+            {q.buttons.filter(Boolean).map((b) => (
+              <Pressable
+                key={b.text}
+                accessibilityRole="button"
+                style={[k.cfBtn, { backgroundColor: b.style === 'cancel' ? '#fff' : A.ink }]}
+                onPress={() => press(b)}
+              >
+                <Text
+                  maxFontSizeMultiplier={MAX_FONT}
+                  style={[k.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}
+                >
+                  {b.text}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
 }
 
 /** Identifiant de la barre « OK » au-dessus du clavier (iOS : le pavé numérique n'a pas de touche pour fermer). */
@@ -223,7 +894,9 @@ export function KeyboardDoneBar({ label = 'OK' }) {
           accessibilityRole="button"
           style={k.kbBtn}
         >
-          <Text style={k.kbTxt}>{label}</Text>
+          <Text maxFontSizeMultiplier={MAX_FONT} style={k.kbTxt}>
+            {label}
+          </Text>
         </TouchableOpacity>
       </View>
     </InputAccessoryView>
@@ -237,13 +910,6 @@ export const keyboardDone = {
   blurOnSubmit: true,
 };
 
-export const H2 = ({ children, right, style }) => (
-  <View style={[k.h2Row, style]}>
-    <Text style={k.h2}>{children}</Text>
-    {right || null}
-  </View>
-);
-
 /** Durée en secondes -> « 1:05 » ; avec heures -> « 1:02:05 ». */
 export function clock(sec) {
   const s = Math.max(0, Math.round(sec));
@@ -254,18 +920,49 @@ export function clock(sec) {
 }
 
 export const k = StyleSheet.create({
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: T.border,
+  cfBack: {
+    flex: 1,
+    backgroundColor: 'rgba(17,26,21,0.45)',
+    justifyContent: 'center',
+    padding: 28,
   },
-  hero: {
-    backgroundColor: MARCHE.noir,
-    borderRadius: 24,
-    padding: 20,
-    overflow: 'hidden',
+  cfBox: { backgroundColor: A.bg, borderRadius: 24, padding: 22 },
+  cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
+  cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
+  cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: 20 },
+  cfBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, marginLeft: 8 },
+  cfBtnTxt: { fontSize: 15, fontWeight: '700', color: A.ink },
+  card: {
+    backgroundColor: A.card,
+    borderRadius: 26,
+    padding: 18,
+    shadowColor: A.shadow,
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 1,
+  },
+  heroShadow: { borderRadius: 32, ...GREEN_SHADOW },
+  hero: { borderRadius: 32, padding: 26, overflow: 'hidden' },
+  heroRing1: {
+    position: 'absolute',
+    right: -70,
+    top: -70,
+    width: 260,
+    height: 260,
+    borderRadius: 130,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.16)',
+  },
+  heroRing2: {
+    position: 'absolute',
+    right: -20,
+    top: -20,
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.16)',
   },
   tag: {
     alignSelf: 'flex-start',
@@ -281,45 +978,48 @@ export const k = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: T.brandSoft,
+    backgroundColor: A.greenSoft,
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 5,
     marginRight: 6,
     marginBottom: 6,
   },
-  pillDark: { backgroundColor: 'rgba(255,255,255,0.12)' },
-  pillTxt: { fontSize: 12, fontWeight: '700', color: T.brandDark },
+  pillDark: { backgroundColor: 'rgba(255,255,255,0.16)' },
+  pillTxt: { fontSize: 12, fontWeight: '700', color: A.greenDark },
   stat: { flex: 1, alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4 },
-  statValue: { fontSize: 22, fontWeight: '800', color: T.ink, marginTop: 4 },
-  statLabel: { fontSize: 11, color: T.muted, marginTop: 2, textAlign: 'center', lineHeight: 14 },
-  bar: { backgroundColor: T.subtle, flexDirection: 'row', overflow: 'hidden' },
-  mark: { position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: '#fff' },
+  statValue: { fontSize: 24, fontWeight: '700', letterSpacing: -0.8, color: A.ink, marginTop: 4 },
+  statLabel: { fontSize: 12, color: A.muted, marginTop: 2, textAlign: 'center', lineHeight: 15 },
+  bar: { backgroundColor: A.line, flexDirection: 'row', overflow: 'hidden' },
+  mark: { position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: A.bg },
   iconBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: T.borderInput,
+    backgroundColor: A.card,
+    shadowColor: A.shadow,
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 1,
   },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
   rowIcon: {
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: T.brandSoft,
+    backgroundColor: A.greenPale,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
   },
-  rowTitle: { fontSize: 15, fontWeight: '600', color: T.ink },
-  rowSub: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(20,24,21,0.45)' },
+  rowTitle: { fontSize: 16, fontWeight: '600', color: A.ink },
+  rowSub: { fontSize: 14, color: A.muted, marginTop: 2, lineHeight: 19 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(20,33,26,0.45)' },
   sheet: {
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 26,
-    borderTopRightRadius: 26,
-    paddingHorizontal: 18,
+    backgroundColor: A.bg,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    paddingHorizontal: 22,
     paddingTop: 8,
   },
   handle: {
@@ -327,17 +1027,163 @@ export const k = StyleSheet.create({
     width: 40,
     height: 5,
     borderRadius: 3,
-    backgroundColor: T.border,
+    backgroundColor: A.line,
     marginBottom: 8,
   },
   sheetHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
-  sheetTitle: { flex: 1, fontSize: 19, fontWeight: '800', color: T.ink, marginRight: 10 },
+  sheetTitle: { flex: 1, ...TYPE.h2, marginRight: 10 },
   h2Row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: 26,
     marginBottom: 12,
+  },
+  h2: { fontSize: 20, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
+  screenSub: { fontSize: 16, lineHeight: 22, color: A.muted, marginTop: 10 },
+  seg: {
+    flexDirection: 'row',
+    backgroundColor: A.card,
+    borderRadius: 22,
+    padding: 4,
+    height: 44,
+    shadowColor: A.shadow,
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+  },
+  segItem: {
+    flex: 1,
+    minWidth: 0,
+    paddingHorizontal: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 18,
+  },
+  segItemOn: { backgroundColor: A.ink },
+  segTxt: { fontSize: 12, fontWeight: '600', letterSpacing: -0.2, color: A.muted },
+  btn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: A.ink,
+    paddingHorizontal: 24,
+  },
+  btnWhite: { backgroundColor: '#fff' },
+  btnTxt: { fontSize: 18, fontWeight: '600', color: '#fff', letterSpacing: -0.2 },
+  link: {
+    fontSize: 15,
+    fontWeight: '500',
+    color: A.muted,
+    textDecorationLine: 'underline',
+    textDecorationColor: '#C9C1AE',
+  },
+  choice: { borderRadius: 26, backgroundColor: '#fff', marginBottom: 12 },
+  choiceIn: {
+    height: 94,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 24,
+    paddingRight: 22,
+  },
+  choiceT: { fontSize: 24, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
+  choiceSub: { fontSize: 15, fontWeight: '500', color: A.muted, marginTop: 3 },
+  choiceDot: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    borderWidth: 2,
+    borderColor: A.ring,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 12,
+  },
+  choiceDotOn: { backgroundColor: '#fff', borderColor: '#fff' },
+  round: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
+  },
+  roundOn: { overflow: 'hidden' },
+  roundTxt: { fontSize: 22, fontWeight: '700', letterSpacing: -0.4, color: A.ink },
+  chip: {
+    height: 34,
+    paddingHorizontal: 12,
+    borderRadius: 17,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: 'transparent',
+    marginRight: 6,
+    marginBottom: 6,
+  },
+  chipOn: { backgroundColor: A.greenSoft, borderColor: A.green },
+  chipTxt: { fontSize: 13, fontWeight: '600', color: A.ink },
+  wk: { flexDirection: 'row', justifyContent: 'space-between' },
+  wkCol: { alignItems: 'center', width: 39 },
+  wkLab: { fontSize: 14, fontWeight: '600', color: A.muted },
+  wkCap: {
+    width: 39,
+    height: 48,
+    borderRadius: 20,
+    marginTop: 8,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: A.line,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  wkDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: A.ink },
+  li: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  liSep: { borderTopWidth: StyleSheet.hairlineWidth * 2, borderTopColor: A.line },
+  liL: { flex: 1, fontSize: 16, color: A.ink, marginRight: 12 },
+  liV: { fontSize: 16, fontWeight: '700', color: A.ink, maxWidth: '60%' },
+  sb: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+  },
+  sbTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  sbLab: { fontSize: 14, fontWeight: '600', color: A.muted },
+  sbRight: { fontSize: 13, fontWeight: '600', color: A.greenText },
+  sbVal: { fontSize: 32, fontWeight: '700', letterSpacing: -1.1, color: A.ink, marginTop: 8 },
+  sbUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
+  tl: { position: 'relative' },
+  tlLine: {
+    position: 'absolute',
+    left: 55,
+    top: 13,
+    bottom: 13,
+    width: 2,
+    backgroundColor: A.greenLine,
+  },
+  tlIt: { flexDirection: 'row', alignItems: 'center', height: 26 },
+  tlTm: { width: 50, fontSize: 13.5, fontWeight: '600', color: A.muted },
+  tlDot: {
+    width: 11,
+    height: 11,
+    borderRadius: 6,
+    backgroundColor: '#fff',
+    borderWidth: 2.5,
+    borderColor: A.greenDot,
+    marginRight: 14,
+  },
+  tlDotOn: { backgroundColor: A.green, borderColor: A.green },
+  tlLabel: { flex: 1, fontSize: 14.5, color: A.ink },
+  ringIn: {
+    position: 'absolute',
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: A.shadow,
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 2,
   },
   kbBar: {
     flexDirection: 'row',
@@ -353,8 +1199,7 @@ export const k = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: MARCHE.noir,
+    backgroundColor: A.ink,
   },
   kbTxt: { color: '#fff', fontSize: 15, fontWeight: '700' },
-  h2: { fontFamily: SERIF, fontSize: 21, fontWeight: '700', color: T.ink },
 });

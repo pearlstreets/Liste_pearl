@@ -259,9 +259,11 @@ describe('listBridge', () => {
 describe('donnée illisible et écriture d un seul tenant', () => {
   const AS = require('@react-native-async-storage/async-storage');
   test('lecture impossible, version future ou clé corrompue sur un compte : rien n est écrasé', async () => {
-    AS.getItem.mockImplementationOnce(async () => {
+    // Lecture impossible à chaque essai (la lecture est retentée une fois avant de renoncer).
+    const tropGrand = async () => {
       throw new Error('Row too big to fit into CursorWindow');
-    });
+    };
+    AS.getItem.mockImplementationOnce(tropGrand).mockImplementationOnce(tropGrand);
     expect(await toggleFavorite('a')).toBeNull();
     expect(mockStore.has(MENUS_KEY.favorites)).toBe(false);
     const futur = JSON.stringify({ v: 99, data: ['z'] });

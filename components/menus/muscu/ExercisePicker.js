@@ -1,22 +1,24 @@
 // Choix d'un exercice : recherche (sans accents), filtre par muscle, matériel du lieu ou bibliothèque entière.
 // Utilisé par la séance en cours, l'éditeur de programme et la bibliothèque d'exercices.
+// exclude : exercices déjà là (séance ou journée), retirés de la liste pour ne pas les ajouter deux fois.
+// browse : bibliothèque, un appui ouvre la fiche (flèche au lieu du « + »).
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Sheet, MuscleTag, MUSCLE_TINT, T, keyboardDone } from './kit';
-import { Chip, Field } from '../ui';
+import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, A, keyboardDone, a11yLabel } from './kit';
+import { Field } from '../ui';
 import { useMuscu } from './MuscuContext';
 import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
 import { norm } from '../../../lib/menus/util';
 
-const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress }) {
-  const [bg, fg] = MUSCLE_TINT[ex.muscle] || [T.subtle, T.muted];
+const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) {
+  const [bg, fg] = MUSCLE_TINT[ex.muscle] || [A.greenPale, A.muted];
   return (
     <TouchableOpacity
       onPress={() => onPress(ex.id)}
       activeOpacity={0.7}
       accessibilityRole="button"
-      accessibilityLabel={name}
+      accessibilityLabel={a11yLabel(name, muscle, equip)}
       style={s.row}
     >
       <View style={[s.rowIcon, { backgroundColor: bg }]}>
@@ -33,12 +35,24 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress }) {
           </Text>
         </View>
       </View>
-      <Ionicons name="add-circle" size={28} color={T.brand} />
+      {browse ? (
+        <Ionicons name="chevron-forward" size={20} color={A.faint} />
+      ) : (
+        <Ionicons name="add-circle" size={28} color={A.green} />
+      )}
     </TouchableOpacity>
   );
 });
 
-export default function ExercisePicker({ visible, onClose, onPick, place, title }) {
+export default function ExercisePicker({
+  visible,
+  onClose,
+  onPick,
+  place,
+  title,
+  exclude,
+  browse,
+}) {
   const { t, exName, muscleName } = useMuscu();
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState(null);
@@ -68,10 +82,14 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
   const list = useMemo(() => {
     const q = norm(query).trim();
     const mots = q ? q.split(/\s+/) : [];
+    const deja = new Set(exclude || []);
     return named.filter(
-      (x) => (!muscle || x.ex.muscle === muscle) && mots.every((m) => x.key.includes(m))
+      (x) =>
+        !deja.has(x.ex.id) &&
+        (!muscle || x.ex.muscle === muscle) &&
+        mots.every((m) => x.key.includes(m))
     );
-  }, [named, query, muscle]);
+  }, [named, query, muscle, exclude]);
 
   const pick = (id) => {
     onPick(id);
@@ -81,7 +99,7 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
   return (
     <Sheet visible={visible} onClose={onClose} title={title || t('muscu.wk_pick_title')} full>
       <View style={s.search}>
-        <Ionicons name="search" size={18} color={T.faint} style={s.searchIcon} />
+        <Ionicons name="search" size={18} color={A.faint} style={s.searchIcon} />
         <Field
           {...keyboardDone}
           value={query}
@@ -99,19 +117,19 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={s.chips}
       >
-        <Chip
-          small
-          icon={mine ? 'checkmark' : 'home-outline'}
-          label={t('muscu.wk_pick_mine')}
-          on={mine}
-          onPress={() => setMine((v) => !v)}
-        />
+        <ChipToggle label={t('muscu.wk_pick_mine')} on={mine} onPress={() => setMine((v) => !v)} />
         <View style={s.sep} />
-        <Chip small label={t('muscu.wk_pick_all')} on={!muscle} onPress={() => setMuscle(null)} />
+        <ChipToggle
+          label={t('muscu.wk_pick_all')}
+          on={!muscle && !mine}
+          onPress={() => {
+            setMuscle(null);
+            setMine(false);
+          }}
+        />
         {MUSCLES.map((m) => (
-          <Chip
+          <ChipToggle
             key={m}
-            small
             label={muscleName(m)}
             on={muscle === m}
             onPress={() => setMuscle((cur) => (cur === m ? null : m))}
@@ -127,11 +145,12 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
             muscle={muscleName(x.ex.muscle)}
             equip={t(`muscu.equip_${x.ex.equip}`)}
             onPress={pick}
+            browse={browse}
           />
         ))
       ) : (
         <View style={s.empty}>
-          <Ionicons name="search-outline" size={28} color={T.faint} />
+          <Ionicons name="search-outline" size={28} color={A.faint} />
           <Text style={s.emptyTxt}>{t('muscu.wk_pick_none')}</Text>
         </View>
       )}
@@ -143,28 +162,34 @@ export default function ExercisePicker({ visible, onClose, onPick, place, title 
 const s = StyleSheet.create({
   search: { justifyContent: 'center' },
   searchIcon: { position: 'absolute', left: 14, zIndex: 1 },
-  searchField: { paddingLeft: 40, borderRadius: 16 },
+  searchField: {
+    paddingLeft: 42,
+    borderRadius: 26,
+    height: 52,
+    backgroundColor: A.white,
+    borderColor: A.line,
+  },
   chips: { paddingVertical: 12, gap: 8, alignItems: 'center' },
-  sep: { width: 1, height: 22, backgroundColor: T.border, marginHorizontal: 2 },
+  sep: { width: 1, height: 22, backgroundColor: A.line, marginHorizontal: 2 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 64,
     paddingVertical: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: T.border,
+    borderBottomColor: A.line,
   },
   rowIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
+    width: 46,
+    height: 46,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
   },
-  rowTitle: { fontSize: 16, fontWeight: '700', color: T.ink },
+  rowTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
   rowMeta: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
-  equip: { fontSize: 12, color: T.muted, marginBottom: 6, flexShrink: 1 },
+  equip: { fontSize: 12, color: A.muted, marginBottom: 6, flexShrink: 1 },
   empty: { alignItems: 'center', paddingVertical: 40 },
-  emptyTxt: { fontSize: 14, color: T.muted, marginTop: 8, textAlign: 'center' },
+  emptyTxt: { fontSize: 14, color: A.muted, marginTop: 8, textAlign: 'center' },
 });
