@@ -57,12 +57,12 @@ const Badge = ({ icon, label, tone }) => (
   </View>
 );
 
-const Action = ({ icon, label, onPress, active }) => (
+const Action = ({ icon, label, onPress, active, style }) => (
   <TouchableOpacity
     activeOpacity={0.8}
     onPress={onPress}
     accessibilityRole="button"
-    style={[s.action, active && { backgroundColor: T.brandSoft }]}
+    style={[s.action, active && { backgroundColor: T.brandSoft }, style]}
   >
     <Ionicons name={icon} size={17} color={active ? T.brandDark : T.ink} />
     <Text
@@ -278,7 +278,12 @@ function MealCard({
       ) : null}
       {/* Remplacer, couverts, verrouiller, retirer (repas libre) : toutes les actions de la carte. */}
       <View style={s.actions}>
-        <Action icon="shuffle" label={t('parcours.replace')} onPress={onChange} />
+        <Action
+          icon="shuffle"
+          label={t('parcours.replace')}
+          onPress={onChange}
+          style={s.actionReplace}
+        />
         {onPeople ? (
           <View style={s.people}>
             <Stepper
@@ -454,5 +459,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 6,
     marginHorizontal: 4,
   },
+  // Remplacer garde la place de son libellé à côté du stepper et des boutons ronds.
+  actionReplace: { flexShrink: 0, paddingHorizontal: 12 },
   actionTxt: { fontSize: 12.5, fontWeight: '600', color: T.ink, marginLeft: 6, flexShrink: 1 },
 });
