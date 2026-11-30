@@ -1,0 +1,168 @@
+// Données de l'écran Rayons et de « Votre liste magique » : produits des
+// boutiques (cache partagé lib/shopsCache), favoris produits, quantités déjà
+// au panier, commandes réelles. Ajout au panier comme l'onglet Boutiques.
+import React from 'react';
+import { DeviceEventEmitter } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { peekShops, loadShops, hydrateShops, subscribeShops } from '../../../lib/shopsCache';
+import { getProductOptions } from '../../../services/products';
+import { getMarketplaceOrdersBrut } from '../../../services/orders';
+import { KEY_CART, KEY_FAV_PRODUCTS, KEY_ORDER_HISTORY } from '../../../lib/constants';
+import { ajouterAuPanier } from '../../../lib/panier';
+import { optionDOffice, varianteDeLOption } from '../../../lib/variantes';
+import { sousCategorie } from '../../../lib/sousCategorie';
+import {
+  aplatirProduits,
+  extraireAchats,
+  produitsHabituels,
+  basculerFavori,
+  quantitesAuPanier,
+  articleDepuisProduit,
+} from '../../../lib/rayons';
+
+const SLUG = 'product_purchase';
+const DUREE_ACHATS_MS = 5 * 60 * 1000;
+let _achats = null; // { at, promise }
+
+const lireJson = async (cle) => {
+  try {
+    const raw = await AsyncStorage.getItem(cle);
+    const v = raw ? JSON.parse(raw) : null;
+    return Array.isArray(v) ? v : [];
+  } catch (_) {
+    return [];
+  }
+};
+
+// Achats réels (serveur + appareil), gardés 5 minutes.
+function lireAchats(force) {
+  if (!force && _achats && Date.now() - _achats.at < DUREE_ACHATS_MS) return _achats.promise;
+  const promise = Promise.all([getMarketplaceOrdersBrut(), lireJson(KEY_ORDER_HISTORY)])
+    .then(([serveur, local]) => extraireAchats(serveur, local))
+    .catch(() => []);
+  _achats = { at: Date.now(), promise };
+  return promise;
+}
+
+// Produits des boutiques proches, à plat. { produits, chargement, erreur, recharger }.
+export function useProduitsBoutiques(actif = true) {
+  const [boutiques, setBoutiques] = React.useState(() => peekShops(SLUG) || []);
+  const [chargement, setChargement] = React.useState(() => !(peekShops(SLUG) || []).length);
+  const [erreur, setErreur] = React.useState(false);
+  const charger = React.useCallback(async (force) => {
+    setErreur(false);
+    try {
+      const deja = await hydrateShops(SLUG);
+      if (deja && deja.length) {
+        setBoutiques(deja);
+        setChargement(false);
+      }
+      const l = await loadShops(SLUG, { force: !!force });
+      if (Array.isArray(l) && l.length) setBoutiques(l);
+    } catch (_) {
+      setErreur(true);
+    } finally {
+      setChargement(false);
+    }
+  }, []);
+  React.useEffect(() => {
+    if (!actif) return undefined;
+    charger(false);
+    return subscribeShops(SLUG, (d) => {
+      if (Array.isArray(d) && d.length) setBoutiques(d);
+    });
+  }, [actif, charger]);
+  const produits = React.useMemo(() => aplatirProduits(boutiques), [boutiques]);
+  return {
+    produits,
+    chargement: chargement && !produits.length,
+    erreur: erreur && !produits.length,
+    recharger: () => charger(true),
+  };
+}
+
+// Favoris produits (par nom) : { favoris, estFavori, basculer }.
+export function useFavorisProduits(actif = true) {
+  const [favoris, setFavoris] = React.useState([]);
+  React.useEffect(() => {
+    if (!actif) return;
+    lireJson(KEY_FAV_PRODUCTS).then(setFavoris);
+  }, [actif]);
+  const noms = React.useMemo(() => new Set(favoris.map((f) => f && f.name)), [favoris]);
+  const basculer = React.useCallback(async (p) => {
+    const nouveaux = basculerFavori(await lireJson(KEY_FAV_PRODUCTS), p);
+    setFavoris(nouveaux);
+    try {
+      await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(nouveaux));
+    } catch (_) {}
+  }, []);
+  return { favoris, estFavori: (p) => !!p && noms.has(p.name), basculer };
+}
+
+// Quantités déjà au panier, relues à chaque ajout.
+export function useQuantitesPanier() {
+  const [qtes, setQtes] = React.useState({});
+  React.useEffect(() => {
+    const relire = () => lireJson(KEY_CART).then((c) => setQtes(quantitesAuPanier(c)));
+    relire();
+    const a = DeviceEventEmitter.addListener('CART_UPDATED', relire);
+    const b = DeviceEventEmitter.addListener('CART_COUNT_CHANGED', relire);
+    return () => {
+      a.remove();
+      b.remove();
+    };
+  }, []);
+  return qtes;
+}
+
+// Produits habituels : { habituels, pret } (pret = commandes lues).
+export function useProduitsHabituels(produits, favoris, actif = true) {
+  const [achats, setAchats] = React.useState(null);
+  React.useEffect(() => {
+    if (!actif) return undefined;
+    let vivant = true;
+    lireAchats(false).then((a) => {
+      if (vivant) setAchats(a);
+    });
+    return () => {
+      vivant = false;
+    };
+  }, [actif]);
+  const habituels = React.useMemo(
+    () => (achats ? produitsHabituels({ achats, favoris, produits }) : []),
+    [achats, favoris, produits]
+  );
+  return { habituels, pret: achats !== null };
+}
+
+// Ajout au panier d'un produit. Sans option ou avec une seule option
+// disponible : ajouté tout de suite (rend { ajoute: true }). Plusieurs
+// options : rend { options } pour que l'écran fasse choisir.
+export async function ajouterProduit(p, option) {
+  let opt = option || null;
+  if (!opt) {
+    let o = p.options;
+    if (o === undefined) {
+      try {
+        o = await getProductOptions(p.id, p.shopId);
+      } catch (_) {
+        o = null;
+      }
+    }
+    const liste = o && Array.isArray(o.options) ? o.options : [];
+    if (liste.length) {
+      opt = optionDOffice(liste);
+      if (!opt) return { options: o };
+    }
+  }
+  const stock = opt && opt.stock !== null && opt.stock !== undefined ? opt.stock : null;
+  const article = articleDepuisProduit(p, {
+    variant: varianteDeLOption(opt),
+    stock,
+    detail: sousCategorie(p) || p.description || '',
+  });
+  const panier = await lireJson(KEY_CART);
+  await AsyncStorage.setItem(KEY_CART, JSON.stringify(ajouterAuPanier(panier, [article])));
+  DeviceEventEmitter.emit('CART_UPDATED');
+  return { ajoute: true };
+}

@@ -125,7 +125,7 @@ const Row = React.memo(function Row({
   );
 });
 
-export default function ShoppingScreen({ navigation, onOpenPlan }) {
+export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) {
   const t = useT();
   const m = useMenus();
   const { shopping, activeLines, removedSet, toggleHave, texts, lang, pantryOn, setPantryOn } = m;
@@ -273,6 +273,10 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
       setAttente(true);
     }
   }, []);
+  // Vue demandée depuis Ma semaine (bandeau des promotions) : { vue, n }, un nouvel appui la rouvre.
+  useEffect(() => {
+    if (vueDemandee && vueDemandee.vue) changeVue(vueDemandee.vue);
+  }, [vueDemandee, changeVue]);
   const finAttente = useCallback(() => {
     setAttente(false);
     if (basket.savings > 0) setEconomie(basket.savings);

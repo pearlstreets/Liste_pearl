@@ -194,7 +194,13 @@ const RecipeRow = memo(function RecipeRow({
   );
 });
 
-export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, onOpenBatch }) {
+export default function DiscoverScreen({
+  onOpenRecipe,
+  onOpenWeek,
+  onAddRecipe,
+  onOpenBatch,
+  initialGroup,
+}) {
   const t = useT();
   const m = useMenus();
   const { recipes, myRecipes, texts, ingredients, favorites, profile, fridge, history, lang } = m;
@@ -216,7 +222,8 @@ export default function DiscoverScreen({ onOpenRecipe, onOpenWeek, onAddRecipe, 
   }, [q]);
   const qDiff = useDeferredValue(qStable);
   const dq = q ? qDiff : '';
-  const [group, setGroup] = useState(null);
+  // Sélection ouverte depuis l'accueil : liste déjà filtrée sur ce groupe.
+  const [group, setGroup] = useState(initialGroup || null);
   const [tags, setTags] = useState([]);
   // Repères santé, tous éteints par défaut : équilibré, temps maximal, plein de légumes, une cuisine du monde.
   const [balanced, setBalanced] = useState(false);
