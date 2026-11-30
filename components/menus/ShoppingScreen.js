@@ -9,6 +9,8 @@ import {
   DeviceEventEmitter,
   Alert,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useTranslation } from 'react-i18next';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
 import { useIsFocused } from '@react-navigation/native';
@@ -20,7 +22,20 @@ import { AddedSheet } from './Sheets';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { lineTexts } from '../../lib/menus/lineText';
-import { matchLines } from '../../lib/menus/pearl';
+import {
+  matchLines,
+  chooseProducts,
+  basketTotals,
+  cartItemsOf,
+  offerId,
+} from '../../lib/menus/pearl';
+import { planRecipes, groupByRecipe, isBasicLine, isSmallQty } from '../../lib/menus/shopping';
+import { ajouterAuPanier } from '../../lib/panier';
+import { KEY_CART } from '../../lib/constants';
+import AttenteEtapes from '../ui/AttenteEtapes';
+import ProduitLigne, { PetitBouton } from './courses/ProduitLigne';
+import { OffresSheet, BasiquesSheet, EconomieSheet, BoutonNoir } from './courses/Feuilles';
+import { Segments, BarreTri, BandeauRecette } from './courses/Entetes';
 import { getTexts } from '../../lib/menus/recipes';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { IngredientThumb } from './RecipeVisual';
@@ -50,12 +65,20 @@ const Row = React.memo(function Row({
   usedText,
   haveLabel,
   pearlText,
+  alone,
+  haveAction,
 }) {
   return (
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={() => onToggle(line.key)}
-      style={[s.row, first && s.rowFirst, lastRow && s.rowLast, !first && s.rowSep]}
+      style={[
+        s.row,
+        first && s.rowFirst,
+        lastRow && s.rowLast,
+        !first && s.rowSep,
+        alone && s.rowAlone,
+      ]}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: have }}
       accessibilityLabel={`${name}, ${haveLabel}`}
@@ -88,6 +111,15 @@ const Row = React.memo(function Row({
           {packText ? `${qtyText} · ${packText}` : qtyText}
         </Text>
         {priceText ? <Text style={[s.price, have && { color: T.faint }]}>{priceText}</Text> : null}
+        {haveAction && !have ? (
+          <View style={{ marginTop: 6 }}>
+            <PetitBouton
+              icon="home-outline"
+              label={haveAction.label}
+              onPress={() => haveAction.onPress(line.key)}
+            />
+          </View>
+        ) : null}
       </View>
     </TouchableOpacity>
   );
@@ -97,6 +129,18 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
   const t = useT();
   const m = useMenus();
   const { shopping, activeLines, removedSet, toggleHave, texts, lang, pantryOn, setPantryOn } = m;
+  const { t: tg } = useTranslation();
+  // Vue « Par rayon » (l'existant) ou « Par recette » (produits des boutiques proches).
+  const [vue, setVue] = useState('rayon');
+  const [tri, setTri] = useState('value');
+  const [picks, setPicks] = useState({});
+  const [offresDe, setOffresDe] = useState(null);
+  const [attente, setAttente] = useState(false);
+  const [economie, setEconomie] = useState(0);
+  const [basiques, setBasiques] = useState(null); // { action: 'cart' | 'list', lines }
+  const [retires, setRetires] = useState(() => new Set());
+  const [ordering, setOrdering] = useState(false);
+  const attenteVue = React.useRef(false);
   const [lists, setLists] = useState({ lists: [], activeId: 'default' });
   const [target, setTarget] = useState(null);
   const [state, setState] = useState({ kind: 'new', count: 0 });
@@ -108,6 +152,13 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
     const fr = getTexts('fr');
     return matchLines(activeLines, pearlShops, (k) => fr.ingredientName(k));
   }, [activeLines, pearlShops]);
+  const fiches = useMemo(() => m.ingredients || {}, [m.ingredients]);
+  // Produit retenu par ligne (tri choisi, puis choix de l'utilisateur) et total à commander.
+  const chosen = useMemo(
+    () => chooseProducts(activeLines, pearl.byKey, tri, picks),
+    [activeLines, pearl, tri, picks]
+  );
+  const basket = useMemo(() => basketTotals(chosen), [chosen]);
 
   // Les listes peuvent changer pendant que l'on est ailleurs : on relit à chaque retour sur l'onglet.
   useEffect(() => {
@@ -153,33 +204,128 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
     };
   }, [activeLines, listId, added, focused, texts, m.plan]);
 
-  const doSend = useCallback(async () => {
-    if (sending) return;
-    setSending(true);
-    const r = await m.sendToList(listId, activeLines);
-    setSending(false);
-    setAdded(r);
-  }, [m, listId, activeLines, sending]);
+  const doSend = useCallback(
+    async (lines) => {
+      if (sending) return;
+      setSending(true);
+      const r = await m.sendToList(listId, Array.isArray(lines) ? lines : activeLines);
+      setSending(false);
+      setAdded(r);
+    },
+    [m, listId, activeLines, sending]
+  );
 
   // Repas qui ne conviennent plus aux allergies ou régimes : jamais envoyés à la liste sans accord explicite.
   const nBad = (m.unsuitable || []).length;
-  const send = useCallback(() => {
-    if (sending) return;
-    // Tout est déjà dans la liste : on ouvre la fiche « déjà ajouté » (voir ou comparer la liste) au lieu d'une impasse.
-    if (state.kind === 'already') {
-      setAdded({ status: 'already', count: 0 });
-      return;
+  const send = useCallback(
+    (lines) => {
+      if (sending) return;
+      const go = () => doSend(lines);
+      // Tout est déjà dans la liste : on ouvre la fiche « déjà ajouté » (voir ou comparer la liste) au lieu d'une impasse.
+      if (state.kind === 'already') {
+        setAdded({ status: 'already', count: 0 });
+        return;
+      }
+      if (nBad === 0) {
+        go();
+        return;
+      }
+      Alert.alert(t('myRecipes.confirmTitle'), t('week.unsuitableConfirm', { count: nBad }), [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('week.unsuitableAction', { count: nBad }), onPress: () => m.replaceUnsuitable() },
+        { text: t('myRecipes.confirmAdd'), style: 'destructive', onPress: go },
+      ]);
+    },
+    [sending, state.kind, nBad, doSend, m, t]
+  );
+
+  // « J'ai déjà » : la ligne est retirée et l'ingrédient part au garde-manger (profil).
+  const onHave = useCallback(
+    (key) => {
+      if (!removedSet.has(key)) toggleHave(key);
+      const base = String(key).split('|')[0];
+      const pantry = (m.profile && Array.isArray(m.profile.pantry) && m.profile.pantry) || [];
+      if (!pantry.includes(base) && typeof m.updateProfile === 'function')
+        m.updateProfile({ pantry: [...pantry, base] }).catch(() => {});
+    },
+    [removedSet, toggleHave, m]
+  );
+  const onQty = useCallback(
+    (key, qty) =>
+      setPicks((p) => {
+        const c = chosen[key];
+        return { ...p, [key]: { ...(p[key] || {}), id: c ? offerId(c.offer) : undefined, qty } };
+      }),
+    [chosen]
+  );
+  const onPick = useCallback(
+    (id) => {
+      const key = offresDe;
+      setOffresDe(null);
+      if (key) setPicks((p) => ({ ...p, [key]: { id } }));
+    },
+    [offresDe]
+  );
+  const changeVue = useCallback((v) => {
+    setVue(v);
+    if (v === 'recette' && !attenteVue.current) {
+      attenteVue.current = true;
+      setAttente(true);
     }
-    if (nBad === 0) {
-      doSend();
-      return;
-    }
-    Alert.alert(t('myRecipes.confirmTitle'), t('week.unsuitableConfirm', { count: nBad }), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('week.unsuitableAction', { count: nBad }), onPress: () => m.replaceUnsuitable() },
-      { text: t('myRecipes.confirmAdd'), style: 'destructive', onPress: doSend },
-    ]);
-  }, [sending, state.kind, nBad, doSend, m, t]);
+  }, []);
+  const finAttente = useCallback(() => {
+    setAttente(false);
+    if (basket.savings > 0) setEconomie(basket.savings);
+  }, [basket.savings]);
+
+  const order = useCallback(
+    async (out) => {
+      if (ordering) return;
+      setOrdering(true);
+      try {
+        const keys = activeLines.map((l) => l.key).filter((k) => !out.has(k));
+        const items = cartItemsOf(chosen, keys);
+        const raw = await AsyncStorage.getItem(KEY_CART);
+        const lu = raw ? JSON.parse(raw) : [];
+        await AsyncStorage.setItem(
+          KEY_CART,
+          JSON.stringify(ajouterAuPanier(Array.isArray(lu) ? lu : [], items))
+        );
+        try {
+          DeviceEventEmitter.emit('CART_UPDATED');
+        } catch {}
+        allerA(navigation, 'cart');
+      } catch {
+        Alert.alert(t('added.err.error'));
+      } finally {
+        setOrdering(false);
+      }
+    },
+    [ordering, activeLines, chosen, navigation, t]
+  );
+  // Avant l'envoi : « Vous avez peut-être déjà… » quand des basiques sont dans les courses.
+  const askBasics = useCallback(
+    (action) => {
+      const lines = activeLines.filter((l) => isBasicLine(l, fiches[l.key]));
+      if (action === 'list' && state.kind === 'already') return send();
+      if (!lines.length) return action === 'cart' ? order(new Set()) : send();
+      setRetires(new Set());
+      setBasiques({ action, lines });
+      return undefined;
+    },
+    [activeLines, fiches, state.kind, send, order]
+  );
+  const confirmBasics = useCallback(() => {
+    const b = basiques;
+    const out = new Set(retires);
+    setBasiques(null);
+    if (!b) return;
+    out.forEach((k) => {
+      if (!removedSet.has(k)) toggleHave(k);
+    });
+    if (b.action === 'cart') order(out);
+    else send(activeLines.filter((l) => !out.has(l.key)));
+  }, [basiques, retires, removedSet, toggleHave, order, send, activeLines]);
 
   const goList = async (screen) => {
     setAdded(null);
@@ -201,8 +347,15 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
 
   const sections = useMemo(() => {
     if (!shopping) return [];
+    if (vue === 'recette') {
+      return groupByRecipe(shopping.lines, planRecipes(m.plan, m.profile)).map((g) => ({
+        recipeId: g.recipeId,
+        persons: g.persons,
+        data: g.lines,
+      }));
+    }
     return shopping.byAisle.map((g) => ({ aisle: g.aisle, total: g.totalEur, data: g.lines }));
-  }, [shopping]);
+  }, [shopping, vue, m.plan, m.profile]);
 
   const qtyLabels = useMemo(
     () => ({
@@ -214,14 +367,38 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
     }),
     [t]
   );
+  const produitLabels = useMemo(
+    () => ({ qty: t('courses.qty'), have: t('courses.have'), change: t('courses.change') }),
+    [t]
+  );
   const renderItem = useCallback(
     ({ item, index, section }) => {
       const lt = lineTexts(item, t, { lang, labels: qtyLabels });
+      const parRecette = vue === 'recette';
+      const petit = parRecette && isSmallQty(item, fiches[item.key]);
+      const c = parRecette && !removedSet.has(item.key) ? chosen[item.key] : null;
+      if (c) {
+        return (
+          <ProduitLigne
+            lineKey={item.key}
+            name={texts.ingredientName(item.key)}
+            need={lt.packText ? `${lt.qtyText} · ${lt.packText}` : lt.qtyText}
+            choice={c}
+            lang={lang}
+            onQty={onQty}
+            onChange={setOffresDe}
+            onHave={petit ? onHave : null}
+            labels={produitLabels}
+          />
+        );
+      }
       return (
         <Row
           line={item}
-          first={index === 0}
-          lastRow={index === section.data.length - 1}
+          first={parRecette || index === 0}
+          lastRow={parRecette || index === section.data.length - 1}
+          alone={parRecette}
+          haveAction={petit ? { label: t('courses.have'), onPress: onHave } : null}
           name={texts.ingredientName(item.key)}
           have={removedSet.has(item.key)}
           onToggle={toggleHave}
@@ -247,7 +424,21 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
         />
       );
     },
-    [texts, removedSet, toggleHave, lang, qtyLabels, t, pearl]
+    [
+      texts,
+      removedSet,
+      toggleHave,
+      lang,
+      qtyLabels,
+      t,
+      pearl,
+      vue,
+      fiches,
+      chosen,
+      onQty,
+      onHave,
+      produitLabels,
+    ]
   );
 
   if (!shopping) {
@@ -282,6 +473,26 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
     <View style={{ paddingBottom: 6 }}>
       <Text style={s.sub}>{t('shop.summary', { count, total: formatEur(total, lang) })}</Text>
       <Text style={s.big}>{t('shop.title')}</Text>
+      <Segments
+        value={vue}
+        onChange={changeVue}
+        options={[
+          { value: 'rayon', label: t('courses.byAisle'), icon: 'grid-outline' },
+          { value: 'recette', label: t('courses.byRecipe'), icon: 'restaurant-outline' },
+        ]}
+      />
+      {vue === 'recette' ? (
+        <BarreTri
+          countText={tg('counts.items', { count })}
+          title={t('courses.sortTitle')}
+          value={tri}
+          onChange={setTri}
+          options={[
+            { value: 'value', label: t('courses.sortValue') },
+            { value: 'cheap', label: t('courses.sortCheap') },
+          ]}
+        />
+      ) : null}
       <Text style={s.note}>{t('shop.estimateNote')}</Text>
       {shopping && shopping.unpricedCount > 0 ? (
         <Text style={s.note}>{t('shop.unpriced', { count: shopping.unpricedCount })}</Text>
@@ -356,20 +567,39 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
         sections={sections}
         keyExtractor={(i) => i.key}
         renderItem={renderItem}
-        renderSectionHeader={({ section }) => (
-          <View style={s.sectionHead}>
-            <Ionicons
-              name={AISLE_ICON[section.aisle] || 'basket-outline'}
-              size={17}
-              color={T.brand}
-              style={{ marginRight: 8 }}
+        renderSectionHeader={({ section }) =>
+          vue === 'recette' ? (
+            <BandeauRecette
+              recipe={section.recipeId ? m.recipeById.get(section.recipeId) : null}
+              title={section.recipeId ? texts.recipeTitle(section.recipeId) : t('courses.others')}
+              meta={
+                section.recipeId
+                  ? [
+                      t('courses.ingredients', { count: section.data.length }),
+                      section.persons > 0
+                        ? t('share.for', { count: Math.round(section.persons) })
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')
+                  : t('courses.ingredients', { count: section.data.length })
+              }
             />
-            <Text style={s.sectionTxt} numberOfLines={1}>
-              {t(`aisles.${section.aisle}`)}
-            </Text>
-            <Text style={s.sectionCount}>{section.data.length}</Text>
-          </View>
-        )}
+          ) : (
+            <View style={s.sectionHead}>
+              <Ionicons
+                name={AISLE_ICON[section.aisle] || 'basket-outline'}
+                size={17}
+                color={T.brand}
+                style={{ marginRight: 8 }}
+              />
+              <Text style={s.sectionTxt} numberOfLines={1}>
+                {t(`aisles.${section.aisle}`)}
+              </Text>
+              <Text style={s.sectionCount}>{section.data.length}</Text>
+            </View>
+          )
+        }
         ListHeaderComponent={header}
         ListEmptyComponent={
           <Empty icon="basket-outline" title={t('shop.noneTitle')} text={t('shop.noneText')} />
@@ -381,16 +611,80 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
         showsVerticalScrollIndicator={false}
       />
       <View style={s.bar}>
-        <PrimaryButton
-          icon={state.kind === 'already' ? 'checkmark-done' : 'add-circle'}
-          label={label}
-          soft={state.kind === 'already'}
-          disabled={state.kind === 'empty'}
-          loading={sending}
-          onPress={send}
-          style={[s.btnMain, state.kind !== 'already' && s.btnNoir]}
-        />
+        {vue === 'recette' && basket.count > 0 ? (
+          <>
+            <BoutonNoir
+              icon="bag-handle-outline"
+              label={t('courses.order', { total: formatEur(basket.total, lang) })}
+              disabled={ordering}
+              onPress={() => askBasics('cart')}
+            />
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => askBasics('list')}
+              disabled={state.kind === 'empty' || sending}
+              accessibilityRole="button"
+              style={s.listLink}
+            >
+              <Text style={s.listLinkTxt} numberOfLines={1}>
+                {label}
+              </Text>
+            </TouchableOpacity>
+          </>
+        ) : (
+          <PrimaryButton
+            icon={state.kind === 'already' ? 'checkmark-done' : 'add-circle'}
+            label={label}
+            soft={state.kind === 'already'}
+            disabled={state.kind === 'empty'}
+            loading={sending}
+            onPress={() => askBasics('list')}
+            style={[s.btnMain, state.kind !== 'already' && s.btnNoir]}
+          />
+        )}
       </View>
+      {offresDe && chosen[offresDe] ? (
+        <OffresSheet
+          name={texts.ingredientName(offresDe)}
+          sorted={chosen[offresDe].sorted}
+          currentId={offerId(chosen[offresDe].offer)}
+          lang={lang}
+          t={t}
+          onPick={onPick}
+          onClose={() => setOffresDe(null)}
+        />
+      ) : null}
+      {basiques ? (
+        <BasiquesSheet
+          lines={basiques.lines}
+          nameOf={(k) => texts.ingredientName(k)}
+          retires={retires}
+          onToggle={(k) =>
+            setRetires((r) => {
+              const n = new Set(r);
+              if (n.has(k)) n.delete(k);
+              else n.add(k);
+              return n;
+            })
+          }
+          onAll={() => setRetires(new Set(basiques.lines.map((l) => l.key)))}
+          onConfirm={confirmBasics}
+          onClose={() => setBasiques(null)}
+          t={t}
+        />
+      ) : null}
+      {economie > 0 ? (
+        <EconomieSheet amount={economie} lang={lang} t={t} onClose={() => setEconomie(0)} />
+      ) : null}
+      {attente ? (
+        <AttenteEtapes
+          titre={t('courses.waitTitle')}
+          etapes={[t('courses.wait1'), t('courses.wait2'), t('courses.wait3')]}
+          pret={pearlShops != null}
+          onFini={finAttente}
+          labelPasser={t('courses.skip')}
+        />
+      ) : null}
       {added ? (
         <AddedSheet
           result={added}
@@ -405,7 +699,14 @@ export default function ShoppingScreen({ navigation, onOpenPlan }) {
 }
 
 const s = StyleSheet.create({
-  big: { fontFamily: SERIF, fontSize: 26, fontWeight: '400', color: T.ink, letterSpacing: -0.3, marginTop: 2 },
+  big: {
+    fontFamily: SERIF,
+    fontSize: 26,
+    fontWeight: '400',
+    color: T.ink,
+    letterSpacing: -0.3,
+    marginTop: 2,
+  },
   sub: { fontSize: 12, color: T.muted, fontWeight: '600', marginTop: 8, letterSpacing: 0.3 },
   note: { fontSize: 12, color: T.faint, marginTop: 4, lineHeight: 17 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 18, marginBottom: 10 },
@@ -500,6 +801,10 @@ const s = StyleSheet.create({
     borderRadius: TAILLES.rayonBouton,
   },
   btnNoir: { backgroundColor: MARCHE.vert },
+  // Vue par recette : chaque ligne sans produit est une petite carte à part.
+  rowAlone: { marginBottom: 8 },
+  listLink: { height: 40, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  listLinkTxt: { fontSize: 14, fontWeight: '600', color: T.ink, textDecorationLine: 'underline' },
   bar: {
     paddingHorizontal: TAILLES.marge,
     paddingTop: 10,
