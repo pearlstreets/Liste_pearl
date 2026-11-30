@@ -3403,5 +3403,26 @@
     "nousEcrire": "Ci scriva",
     "payerTotal": "Paga · {{total}}",
     "confirmerTotal": "Conferma l'ordine · {{total}}"
+  },
+  "rayons": {
+    "titre": "Reparti",
+    "rechercheExemple": "Detersivo, cereali…",
+    "rechercher": "Cerchi un prodotto",
+    "effacer": "Cancelli la ricerca",
+    "mesPreferes": "I miei prodotti preferiti",
+    "tout": "Tutto",
+    "autres": "Altri prodotti",
+    "futursHabituels": "Qui troverà i Suoi futuri prodotti abituali.",
+    "produitsDuRayon": "Prodotti del reparto",
+    "voirPlus": "Vedi altro",
+    "aucunResultat": "Nessun prodotto corrisponde alla Sua ricerca.",
+    "aucunProduit": "Ancora nessun prodotto.",
+    "erreur": "Impossibile caricare i prodotti. Verifichi la Sua connessione.",
+    "reessayer": "Riprovi",
+    "ajouterFavori": "Aggiunga {{produit}} ai preferiti",
+    "retirerFavori": "Tolga {{produit}} dai preferiti",
+    "epuise": "Esaurito",
+    "ajouterProduits": "Aggiunga prodotti",
+    "listeMagique": "La Sua lista magica"
   }
 }

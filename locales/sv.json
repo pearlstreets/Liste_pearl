@@ -3362,5 +3362,26 @@
     "nousEcrire": "Skriv till oss",
     "payerTotal": "Betala · {{total}}",
     "confirmerTotal": "Bekräfta beställningen · {{total}}"
+  },
+  "rayons": {
+    "titre": "Avdelningar",
+    "rechercheExemple": "Tvättmedel, flingor…",
+    "rechercher": "Sök en produkt",
+    "effacer": "Rensa sökningen",
+    "mesPreferes": "Mina favoritprodukter",
+    "tout": "Alla",
+    "autres": "Andra produkter",
+    "futursHabituels": "Här hittar du snart dina vanliga produkter.",
+    "produitsDuRayon": "Produkter i avdelningen",
+    "voirPlus": "Visa fler",
+    "aucunResultat": "Ingen produkt matchar din sökning.",
+    "aucunProduit": "Inga produkter ännu.",
+    "erreur": "Produkterna kunde inte laddas. Kontrollera din anslutning.",
+    "reessayer": "Försök igen",
+    "ajouterFavori": "Lägg till {{produit}} i favoriter",
+    "retirerFavori": "Ta bort {{produit}} från favoriter",
+    "epuise": "Slutsåld",
+    "ajouterProduits": "Lägg till produkter",
+    "listeMagique": "Din magiska lista"
   }
 }

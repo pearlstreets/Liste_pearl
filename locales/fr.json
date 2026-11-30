@@ -3397,5 +3397,26 @@
     "nousEcrire": "Nous écrire",
     "payerTotal": "Payer · {{total}}",
     "confirmerTotal": "Confirmer la commande · {{total}}"
+  },
+  "rayons": {
+    "titre": "Rayons",
+    "rechercheExemple": "Lessive, céréales…",
+    "rechercher": "Rechercher un produit",
+    "effacer": "Effacer la recherche",
+    "mesPreferes": "Mes produits préférés",
+    "tout": "Tout",
+    "autres": "Autres produits",
+    "futursHabituels": "Retrouvez ici vos futurs produits habituels.",
+    "produitsDuRayon": "Produits du rayon",
+    "voirPlus": "Voir plus",
+    "aucunResultat": "Aucun produit ne correspond à votre recherche.",
+    "aucunProduit": "Aucun produit pour le moment.",
+    "erreur": "Les produits ne se chargent pas. Vérifiez votre connexion.",
+    "reessayer": "Réessayer",
+    "ajouterFavori": "Ajouter {{produit}} aux favoris",
+    "retirerFavori": "Retirer {{produit}} des favoris",
+    "epuise": "Épuisé",
+    "ajouterProduits": "Ajouter des produits",
+    "listeMagique": "Votre liste magique"
   }
 }

@@ -3628,5 +3628,26 @@
     "nousEcrire": "راسلونا",
     "payerTotal": "الدفع · {{total}}",
     "confirmerTotal": "تأكيد الطلب · {{total}}"
+  },
+  "rayons": {
+    "titre": "الأقسام",
+    "rechercheExemple": "مسحوق غسيل، حبوب الإفطار…",
+    "rechercher": "ابحث عن منتج",
+    "effacer": "مسح البحث",
+    "mesPreferes": "منتجاتي المفضلة",
+    "tout": "الكل",
+    "autres": "منتجات أخرى",
+    "futursHabituels": "ستجدون هنا منتجاتكم المعتادة قريبًا.",
+    "produitsDuRayon": "منتجات القسم",
+    "voirPlus": "عرض المزيد",
+    "aucunResultat": "لا يوجد منتج يطابق بحثكم.",
+    "aucunProduit": "لا توجد منتجات بعد.",
+    "erreur": "تعذّر تحميل المنتجات. يرجى التحقق من اتصالكم.",
+    "reessayer": "إعادة المحاولة",
+    "ajouterFavori": "إضافة {{produit}} إلى المفضلة",
+    "retirerFavori": "إزالة {{produit}} من المفضلة",
+    "epuise": "نفدت الكمية",
+    "ajouterProduits": "إضافة منتجات",
+    "listeMagique": "قائمتكم السحرية"
   }
 }

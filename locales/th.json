@@ -3289,5 +3289,26 @@
     "nousEcrire": "เขียนถึงเรา",
     "payerTotal": "ชำระเงิน · {{total}}",
     "confirmerTotal": "ยืนยันคำสั่งซื้อ · {{total}}"
+  },
+  "rayons": {
+    "titre": "แผนกสินค้า",
+    "rechercheExemple": "น้ำยาซักผ้า, ซีเรียล…",
+    "rechercher": "ค้นหาสินค้า",
+    "effacer": "ล้างการค้นหา",
+    "mesPreferes": "สินค้าโปรดของฉัน",
+    "tout": "ทั้งหมด",
+    "autres": "สินค้าอื่น ๆ",
+    "futursHabituels": "สินค้าที่คุณซื้อเป็นประจำจะแสดงที่นี่",
+    "produitsDuRayon": "สินค้าในแผนก",
+    "voirPlus": "ดูเพิ่มเติม",
+    "aucunResultat": "ไม่พบสินค้าที่ตรงกับการค้นหาของคุณ",
+    "aucunProduit": "ยังไม่มีสินค้า",
+    "erreur": "ไม่สามารถโหลดสินค้าได้ โปรดตรวจสอบการเชื่อมต่อของคุณ",
+    "reessayer": "ลองอีกครั้ง",
+    "ajouterFavori": "เพิ่ม {{produit}} ในรายการโปรด",
+    "retirerFavori": "นำ {{produit}} ออกจากรายการโปรด",
+    "epuise": "สินค้าหมด",
+    "ajouterProduits": "เพิ่มสินค้า",
+    "listeMagique": "รายการวิเศษของคุณ"
   }
 }

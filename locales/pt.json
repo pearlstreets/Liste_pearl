@@ -3403,5 +3403,26 @@
     "nousEcrire": "Escreva-nos",
     "payerTotal": "Pagar · {{total}}",
     "confirmerTotal": "Confirmar o pedido · {{total}}"
+  },
+  "rayons": {
+    "titre": "Secções",
+    "rechercheExemple": "Detergente, cereais…",
+    "rechercher": "Procurar um produto",
+    "effacer": "Apagar a pesquisa",
+    "mesPreferes": "Os meus produtos favoritos",
+    "tout": "Tudo",
+    "autres": "Outros produtos",
+    "futursHabituels": "Aqui vai encontrar os seus futuros produtos habituais.",
+    "produitsDuRayon": "Produtos da secção",
+    "voirPlus": "Ver mais",
+    "aucunResultat": "Nenhum produto corresponde à sua pesquisa.",
+    "aucunProduit": "Ainda não há produtos.",
+    "erreur": "Não foi possível carregar os produtos. Verifique a sua ligação.",
+    "reessayer": "Tentar novamente",
+    "ajouterFavori": "Adicionar {{produit}} aos favoritos",
+    "retirerFavori": "Retirar {{produit}} dos favoritos",
+    "epuise": "Esgotado",
+    "ajouterProduits": "Adicionar produtos",
+    "listeMagique": "A sua lista mágica"
   }
 }

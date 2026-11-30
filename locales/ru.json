@@ -3502,5 +3502,26 @@
     "nousEcrire": "Написать нам",
     "payerTotal": "Оплатить · {{total}}",
     "confirmerTotal": "Подтвердить заказ · {{total}}"
+  },
+  "rayons": {
+    "titre": "Отделы",
+    "rechercheExemple": "Стиральный порошок, хлопья…",
+    "rechercher": "Найти товар",
+    "effacer": "Очистить поиск",
+    "mesPreferes": "Мои любимые товары",
+    "tout": "Все",
+    "autres": "Другие товары",
+    "futursHabituels": "Здесь появятся ваши привычные покупки.",
+    "produitsDuRayon": "Товары отдела",
+    "voirPlus": "Показать ещё",
+    "aucunResultat": "По вашему запросу товаров не найдено.",
+    "aucunProduit": "Пока нет товаров.",
+    "erreur": "Не удалось загрузить товары. Проверьте подключение.",
+    "reessayer": "Повторить",
+    "ajouterFavori": "Добавить {{produit}} в избранное",
+    "retirerFavori": "Убрать {{produit}} из избранного",
+    "epuise": "Нет в наличии",
+    "ajouterProduits": "Добавить товары",
+    "listeMagique": "Ваш волшебный список"
   }
 }

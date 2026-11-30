@@ -3362,5 +3362,26 @@
     "nousEcrire": "Schreiben Sie uns",
     "payerTotal": "Bezahlen · {{total}}",
     "confirmerTotal": "Bestellung bestätigen · {{total}}"
+  },
+  "rayons": {
+    "titre": "Regale",
+    "rechercheExemple": "Waschmittel, Müsli…",
+    "rechercher": "Produkt suchen",
+    "effacer": "Suche löschen",
+    "mesPreferes": "Meine Lieblingsprodukte",
+    "tout": "Alle",
+    "autres": "Weitere Produkte",
+    "futursHabituels": "Hier finden Sie bald Ihre üblichen Produkte.",
+    "produitsDuRayon": "Produkte aus dem Regal",
+    "voirPlus": "Mehr anzeigen",
+    "aucunResultat": "Kein Produkt entspricht Ihrer Suche.",
+    "aucunProduit": "Noch keine Produkte.",
+    "erreur": "Die Produkte konnten nicht geladen werden. Bitte prüfen Sie Ihre Verbindung.",
+    "reessayer": "Erneut versuchen",
+    "ajouterFavori": "{{produit}} zu den Favoriten hinzufügen",
+    "retirerFavori": "{{produit}} aus den Favoriten entfernen",
+    "epuise": "Ausverkauft",
+    "ajouterProduits": "Produkte hinzufügen",
+    "listeMagique": "Ihre magische Liste"
   }
 }

@@ -3364,5 +3364,26 @@
     "nousEcrire": "Schrijf ons",
     "payerTotal": "Betalen · {{total}}",
     "confirmerTotal": "Bestelling bevestigen · {{total}}"
+  },
+  "rayons": {
+    "titre": "Schappen",
+    "rechercheExemple": "Wasmiddel, ontbijtgranen…",
+    "rechercher": "Zoek een product",
+    "effacer": "Zoekopdracht wissen",
+    "mesPreferes": "Mijn favoriete producten",
+    "tout": "Alles",
+    "autres": "Andere producten",
+    "futursHabituels": "Hier vindt u straks uw vaste producten.",
+    "produitsDuRayon": "Producten uit dit schap",
+    "voirPlus": "Meer zien",
+    "aucunResultat": "Geen product komt overeen met uw zoekopdracht.",
+    "aucunProduit": "Nog geen producten.",
+    "erreur": "De producten kunnen niet worden geladen. Controleer uw verbinding.",
+    "reessayer": "Opnieuw proberen",
+    "ajouterFavori": "{{produit}} toevoegen aan favorieten",
+    "retirerFavori": "{{produit}} verwijderen uit favorieten",
+    "epuise": "Uitverkocht",
+    "ajouterProduits": "Producten toevoegen",
+    "listeMagique": "Uw magische lijst"
   }
 }

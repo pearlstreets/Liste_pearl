@@ -3366,5 +3366,26 @@
     "nousEcrire": "Write to us",
     "payerTotal": "Pay · {{total}}",
     "confirmerTotal": "Confirm order · {{total}}"
+  },
+  "rayons": {
+    "titre": "Aisles",
+    "rechercheExemple": "Laundry detergent, cereal…",
+    "rechercher": "Search for a product",
+    "effacer": "Clear search",
+    "mesPreferes": "My favourite products",
+    "tout": "All",
+    "autres": "Other products",
+    "futursHabituels": "Your future usual products will appear here.",
+    "produitsDuRayon": "Products in this aisle",
+    "voirPlus": "See more",
+    "aucunResultat": "No product matches your search.",
+    "aucunProduit": "No products yet.",
+    "erreur": "Products could not be loaded. Please check your connection.",
+    "reessayer": "Try again",
+    "ajouterFavori": "Add {{produit}} to favourites",
+    "retirerFavori": "Remove {{produit}} from favourites",
+    "epuise": "Sold out",
+    "ajouterProduits": "Add products",
+    "listeMagique": "Your magic list"
   }
 }

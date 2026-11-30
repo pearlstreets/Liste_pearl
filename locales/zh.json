@@ -3289,5 +3289,26 @@
     "nousEcrire": "联系我们",
     "payerTotal": "支付 · {{total}}",
     "confirmerTotal": "确认订单 · {{total}}"
+  },
+  "rayons": {
+    "titre": "货架",
+    "rechercheExemple": "洗衣液、麦片…",
+    "rechercher": "搜索商品",
+    "effacer": "清除搜索",
+    "mesPreferes": "我喜欢的商品",
+    "tout": "全部",
+    "autres": "其他商品",
+    "futursHabituels": "您常买的商品将显示在这里。",
+    "produitsDuRayon": "本货架商品",
+    "voirPlus": "查看更多",
+    "aucunResultat": "没有符合您搜索的商品。",
+    "aucunProduit": "暂时没有商品。",
+    "erreur": "无法加载商品，请检查您的网络连接。",
+    "reessayer": "重试",
+    "ajouterFavori": "将{{produit}}加入收藏",
+    "retirerFavori": "将{{produit}}移出收藏",
+    "epuise": "已售完",
+    "ajouterProduits": "添加商品",
+    "listeMagique": "您的神奇清单"
   }
 }
