@@ -492,7 +492,16 @@
     "forgotErrorGeneric": "Si è verificato un problema. Riprovi.",
     "forgotTooMany": "Troppe richieste. Riprovi più tardi.",
     "forgotBackToLogin": "Torna all'accesso",
-    "forgotEmailNotFound": "Questo indirizzo e-mail non è collegato a nessun account."
+    "forgotEmailNotFound": "Questo indirizzo e-mail non è collegato a nessun account.",
+    "psContinuer": "Continua con Pearl Streets",
+    "psOu": "oppure con la sua e-mail",
+    "psInstaller": "Installi l'app Pearl Streets o acceda con la sua e-mail.",
+    "psTelecharger": "Scarica l'app Pearl Streets",
+    "psRefus": "Accesso rifiutato nell'app Pearl Streets.",
+    "psCodeInvalide": "Questo link di accesso è scaduto o è già stato usato. Riprovi.",
+    "psExpire": "La richiesta di accesso è scaduta. Riprovi.",
+    "psTimeout": "Pearl Streets non risponde. Verifichi la connessione e riprovi.",
+    "psEchec": "Accesso con Pearl Streets non riuscito. Riprovi."
   },
   "cart": {
     "today": "Oggi",

@@ -17,6 +17,7 @@ import { EMAIL_RE, PASSWORD_RE, PHONE_RE, USERNAME_MIN, normalizeDob } from "./v
 import { KEY_RESTER_CONNECTE } from "./session";
 import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
+import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 
 const authStyles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -126,6 +127,10 @@ const authStyles = StyleSheet.create({
   langFlag: { fontSize: 24, marginRight: 14 },
   langLabel: { flex: 1, fontSize: 15.5, fontWeight: '600', color: THEME.ink },
   langLabelActive: { fontWeight: '600', color: THEME.ink },
+  // « Continuer avec Pearl Streets » puis séparateur avant le formulaire e-mail.
+  psSeparateur: { flexDirection: 'row', alignItems: 'center', marginTop: 18, marginBottom: 6 },
+  psTrait: { flex: 1, height: 1, backgroundColor: THEME.border },
+  psOu: { marginHorizontal: 10, color: THEME.muted, fontSize: 13.5, fontWeight: '600' },
 });
 
 // Pliable : au pliage, la page de connexion est rendue ailleurs dans l'arbre
@@ -365,6 +370,16 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
             <Ionicons name="checkmark-circle" size={18} color={THEME.brandDark} />
             <Text style={authStyles.successTxt}>{succes}</Text>
           </View>
+        ) : null}
+        {isLogin && !oubli ? (
+          <>
+            <BoutonPearlStreets />
+            <View style={authStyles.psSeparateur}>
+              <View style={authStyles.psTrait} />
+              <Text style={authStyles.psOu}>{t('auth.psOu', 'ou avec votre e-mail')}</Text>
+              <View style={authStyles.psTrait} />
+            </View>
+          </>
         ) : null}
         {isLogin && oubli ? (
           <>

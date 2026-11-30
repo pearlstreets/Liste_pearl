@@ -491,7 +491,16 @@
     "forgotErrorGeneric": "Something went wrong. Please try again.",
     "forgotTooMany": "Too many requests. Please try again later.",
     "forgotBackToLogin": "Back to login",
-    "forgotEmailNotFound": "This email address is not linked to any account."
+    "forgotEmailNotFound": "This email address is not linked to any account.",
+    "psContinuer": "Continue with Pearl Streets",
+    "psOu": "or with your email",
+    "psInstaller": "Install the Pearl Streets app or log in with your email.",
+    "psTelecharger": "Download the Pearl Streets app",
+    "psRefus": "Login declined in the Pearl Streets app.",
+    "psCodeInvalide": "This login link has expired or was already used. Please try again.",
+    "psExpire": "The login request has expired. Please try again.",
+    "psTimeout": "Pearl Streets is not responding. Check your connection and try again.",
+    "psEchec": "Logging in with Pearl Streets failed. Please try again."
   },
   "cart": {
     "today": "Today",

@@ -492,7 +492,16 @@
     "forgotErrorGeneric": "Une erreur est survenue. Veuillez réessayer.",
     "forgotTooMany": "Trop de demandes. Veuillez réessayer plus tard.",
     "forgotBackToLogin": "Retour à la connexion",
-    "forgotEmailNotFound": "Cette adresse e-mail n'est reliée à aucun compte."
+    "forgotEmailNotFound": "Cette adresse e-mail n'est reliée à aucun compte.",
+    "psContinuer": "Continuer avec Pearl Streets",
+    "psOu": "ou avec votre e-mail",
+    "psInstaller": "Installez l'app Pearl Streets ou connectez-vous avec votre e-mail.",
+    "psTelecharger": "Télécharger l'app Pearl Streets",
+    "psRefus": "Connexion refusée dans l'app Pearl Streets.",
+    "psCodeInvalide": "Ce lien de connexion a expiré ou a déjà servi. Réessayez.",
+    "psExpire": "La demande de connexion a expiré. Réessayez.",
+    "psTimeout": "Pearl Streets ne répond pas. Vérifiez votre connexion et réessayez.",
+    "psEchec": "La connexion avec Pearl Streets a échoué. Réessayez."
   },
   "cart": {
     "today": "Aujourd'hui",

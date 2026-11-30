@@ -491,7 +491,16 @@
     "forgotErrorGeneric": "Ein Problem ist aufgetreten. Bitte versuchen Sie es erneut.",
     "forgotTooMany": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
     "forgotBackToLogin": "Zurück zur Anmeldung",
-    "forgotEmailNotFound": "Diese E-Mail-Adresse ist mit keinem Konto verknüpft."
+    "forgotEmailNotFound": "Diese E-Mail-Adresse ist mit keinem Konto verknüpft.",
+    "psContinuer": "Weiter mit Pearl Streets",
+    "psOu": "oder mit Ihrer E-Mail",
+    "psInstaller": "Installieren Sie die Pearl Streets App oder melden Sie sich mit Ihrer E-Mail an.",
+    "psTelecharger": "Pearl Streets App herunterladen",
+    "psRefus": "Anmeldung in der Pearl Streets App abgelehnt.",
+    "psCodeInvalide": "Dieser Anmeldelink ist abgelaufen oder wurde bereits verwendet. Bitte versuchen Sie es erneut.",
+    "psExpire": "Die Anmeldeanfrage ist abgelaufen. Bitte versuchen Sie es erneut.",
+    "psTimeout": "Pearl Streets antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut."
   },
   "cart": {
     "today": "Heute",

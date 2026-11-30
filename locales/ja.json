@@ -490,7 +490,16 @@
     "forgotErrorGeneric": "問題が発生しました。もう一度お試しください。",
     "forgotTooMany": "リクエストが多すぎます。しばらくしてから再度お試しください。",
     "forgotBackToLogin": "ログインに戻る",
-    "forgotEmailNotFound": "このメールアドレスはどのアカウントにも登録されていません。"
+    "forgotEmailNotFound": "このメールアドレスはどのアカウントにも登録されていません。",
+    "psContinuer": "Pearl Streets で続ける",
+    "psOu": "またはメールアドレスで",
+    "psInstaller": "Pearl Streets アプリをインストールするか、メールアドレスでログインしてください。",
+    "psTelecharger": "Pearl Streets アプリをダウンロード",
+    "psRefus": "Pearl Streets アプリでログインが拒否されました。",
+    "psCodeInvalide": "このログインリンクは期限切れか、すでに使用されています。もう一度お試しください。",
+    "psExpire": "ログインリクエストの期限が切れました。もう一度お試しください。",
+    "psTimeout": "Pearl Streets が応答しません。接続を確認して、もう一度お試しください。",
+    "psEchec": "Pearl Streets でのログインに失敗しました。もう一度お試しください。"
   },
   "cart": {
     "today": "今日",

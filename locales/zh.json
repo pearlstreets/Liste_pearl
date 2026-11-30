@@ -490,7 +490,16 @@
     "forgotErrorGeneric": "出现问题，请重试。",
     "forgotTooMany": "请求过多，请稍后再试。",
     "forgotBackToLogin": "返回登录",
-    "forgotEmailNotFound": "此电子邮件地址未关联任何账户。"
+    "forgotEmailNotFound": "此电子邮件地址未关联任何账户。",
+    "psContinuer": "使用 Pearl Streets 继续",
+    "psOu": "或使用您的电子邮箱",
+    "psInstaller": "请安装 Pearl Streets 应用，或使用您的电子邮箱登录。",
+    "psTelecharger": "下载 Pearl Streets 应用",
+    "psRefus": "已在 Pearl Streets 应用中拒绝登录。",
+    "psCodeInvalide": "此登录链接已过期或已被使用，请重试。",
+    "psExpire": "登录请求已过期，请重试。",
+    "psTimeout": "Pearl Streets 无响应，请检查网络连接后重试。",
+    "psEchec": "使用 Pearl Streets 登录失败，请重试。"
   },
   "cart": {
     "today": "今天",

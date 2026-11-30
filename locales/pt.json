@@ -492,7 +492,16 @@
     "forgotErrorGeneric": "Ocorreu um problema. Tente novamente.",
     "forgotTooMany": "Demasiados pedidos. Tente novamente mais tarde.",
     "forgotBackToLogin": "Voltar ao início de sessão",
-    "forgotEmailNotFound": "Este endereço de e-mail não está associado a nenhuma conta."
+    "forgotEmailNotFound": "Este endereço de e-mail não está associado a nenhuma conta.",
+    "psContinuer": "Continuar com Pearl Streets",
+    "psOu": "ou com o seu e-mail",
+    "psInstaller": "Instale a app Pearl Streets ou inicie sessão com o seu e-mail.",
+    "psTelecharger": "Transferir a app Pearl Streets",
+    "psRefus": "Início de sessão recusado na app Pearl Streets.",
+    "psCodeInvalide": "Esta ligação de início de sessão expirou ou já foi utilizada. Tente novamente.",
+    "psExpire": "O pedido de início de sessão expirou. Tente novamente.",
+    "psTimeout": "A Pearl Streets não responde. Verifique a sua ligação e tente novamente.",
+    "psEchec": "Não foi possível iniciar sessão com a Pearl Streets. Tente novamente."
   },
   "cart": {
     "today": "Hoje",
