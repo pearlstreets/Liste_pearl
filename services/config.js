@@ -52,4 +52,7 @@ export const LEGAL_URLS = {
   terms: 'https://pearlstreets.com/term-conditions',
 };
 
+// Adresse d'aide Pearl Streets (même adresse que le site et l'app Pearl Streets).
+export const SUPPORT_EMAIL = 'contact@pearlstreets.com';
+
 export default CONFIG;
