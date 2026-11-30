@@ -144,8 +144,8 @@ function Dots() {
       Animated.loop(
         Animated.sequence([
           Animated.delay(i * 180),
-          Animated.timing(x, { toValue: 1, duration: 320, useNativeDriver: true }),
-          Animated.timing(x, { toValue: 0.25, duration: 320, useNativeDriver: true }),
+          Animated.timing(x, { toValue: 1, duration: 320, useNativeDriver: true, isInteraction: false }),
+          Animated.timing(x, { toValue: 0.25, duration: 320, useNativeDriver: true, isInteraction: false }),
           Animated.delay((2 - i) * 180),
         ])
       )

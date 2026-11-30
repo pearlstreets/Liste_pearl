@@ -85,6 +85,7 @@ export default function AttenteEtapes({
               duration: 260,
               easing: Easing.out(Easing.cubic),
               useNativeDriver: true,
+              isInteraction: false,
             }).start();
         }, i * pas)
       );
@@ -94,6 +95,7 @@ export default function AttenteEtapes({
       duration: duree,
       easing: Easing.inOut(Easing.quad),
       useNativeDriver: false,
+      isInteraction: false,
     }).start();
     timers.push(setTimeout(() => setTempsFini(true), duree));
     timers.push(setTimeout(terminer, duree + attenteMax));
