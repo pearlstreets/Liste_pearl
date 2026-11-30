@@ -495,7 +495,17 @@
     "forgotErrorGeneric": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
     "forgotTooMany": "طلبات كثيرة جدًا. يرجى المحاولة لاحقًا.",
     "forgotBackToLogin": "العودة إلى تسجيل الدخول",
-    "forgotEmailNotFound": "عنوان البريد الإلكتروني هذا غير مرتبط بأي حساب."
+    "forgotEmailNotFound": "عنوان البريد الإلكتروني هذا غير مرتبط بأي حساب.",
+    "psContinuer": "المتابعة باستخدام Pearl Streets",
+    "psOu": "أو ببريدكم الإلكتروني",
+    "psInstaller": "ثبّتوا تطبيق Pearl Streets أو سجّلوا الدخول ببريدكم الإلكتروني.",
+    "psTelecharger": "تنزيل تطبيق Pearl Streets",
+    "psRefus": "تم رفض تسجيل الدخول في تطبيق Pearl Streets.",
+    "psCodeInvalide": "انتهت صلاحية رابط تسجيل الدخول هذا أو سبق استخدامه. يُرجى المحاولة مجددًا.",
+    "psExpire": "انتهت صلاحية طلب تسجيل الدخول. يُرجى المحاولة مجددًا.",
+    "psTimeout": "لا يستجيب Pearl Streets. يُرجى التحقق من اتصالكم والمحاولة مجددًا.",
+    "psEchec": "تعذّر تسجيل الدخول باستخدام Pearl Streets. يُرجى المحاولة مجددًا.",
+    "psConnecte": "لقد سجّلت الدخول بحساب Pearl Streets {{compte}}."
   },
   "cart": {
     "today": "اليوم",

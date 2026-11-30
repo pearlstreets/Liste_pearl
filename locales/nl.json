@@ -491,7 +491,17 @@
     "forgotErrorGeneric": "Er is iets misgegaan. Probeer het opnieuw.",
     "forgotTooMany": "Te veel verzoeken. Probeer het later opnieuw.",
     "forgotBackToLogin": "Terug naar inloggen",
-    "forgotEmailNotFound": "Dit e-mailadres is niet aan een account gekoppeld."
+    "forgotEmailNotFound": "Dit e-mailadres is niet aan een account gekoppeld.",
+    "psContinuer": "Doorgaan met Pearl Streets",
+    "psOu": "of met uw e-mailadres",
+    "psInstaller": "Installeer de Pearl Streets-app of log in met uw e-mailadres.",
+    "psTelecharger": "Pearl Streets-app downloaden",
+    "psRefus": "Inloggen geweigerd in de Pearl Streets-app.",
+    "psCodeInvalide": "Deze inloglink is verlopen of al gebruikt. Probeer het opnieuw.",
+    "psExpire": "Het inlogverzoek is verlopen. Probeer het opnieuw.",
+    "psTimeout": "Pearl Streets reageert niet. Controleer uw verbinding en probeer het opnieuw.",
+    "psEchec": "Inloggen met Pearl Streets is mislukt. Probeer het opnieuw.",
+    "psConnecte": "U bent ingelogd met het Pearl Streets account {{compte}}."
   },
   "cart": {
     "today": "Vandaag",

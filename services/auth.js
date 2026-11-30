@@ -106,7 +106,13 @@ export async function loginUser(identifier, password) {
     password,
   });
 
-  if (data.status && data.access_token) {
+  return finaliserConnexion(data);
+}
+
+// Suite commune à la connexion par e-mail et à la connexion avec l'app
+// Pearl Streets (même réponse serveur : jetons + `user`).
+export async function finaliserConnexion(data) {
+  if (data && data.status && data.access_token) {
     await saveTokens(data.access_token, data.refresh_token);
     const user = data.user || {};
     const authData = {
@@ -128,7 +134,7 @@ export async function loginUser(identifier, password) {
     return { success: true, user: authData };
   }
 
-  return { success: false, message: data.message || 'Login failed' };
+  return { success: false, message: (data && data.message) || 'Login failed' };
 }
 
 // Logout

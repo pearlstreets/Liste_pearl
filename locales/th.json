@@ -490,7 +490,17 @@
     "forgotErrorGeneric": "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",
     "forgotTooMany": "มีคำขอมากเกินไป กรุณาลองใหม่ภายหลัง",
     "forgotBackToLogin": "กลับไปหน้าเข้าสู่ระบบ",
-    "forgotEmailNotFound": "ที่อยู่อีเมลนี้ไม่ได้เชื่อมโยงกับบัญชีใด"
+    "forgotEmailNotFound": "ที่อยู่อีเมลนี้ไม่ได้เชื่อมโยงกับบัญชีใด",
+    "psContinuer": "ดำเนินการต่อด้วย Pearl Streets",
+    "psOu": "หรือด้วยอีเมลของคุณ",
+    "psInstaller": "กรุณาติดตั้งแอป Pearl Streets หรือเข้าสู่ระบบด้วยอีเมลของคุณ",
+    "psTelecharger": "ดาวน์โหลดแอป Pearl Streets",
+    "psRefus": "การเข้าสู่ระบบถูกปฏิเสธในแอป Pearl Streets",
+    "psCodeInvalide": "ลิงก์เข้าสู่ระบบนี้หมดอายุหรือถูกใช้ไปแล้ว กรุณาลองอีกครั้ง",
+    "psExpire": "คำขอเข้าสู่ระบบหมดอายุแล้ว กรุณาลองอีกครั้ง",
+    "psTimeout": "Pearl Streets ไม่ตอบสนอง กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "psEchec": "เข้าสู่ระบบด้วย Pearl Streets ไม่สำเร็จ กรุณาลองอีกครั้ง",
+    "psConnecte": "คุณเข้าสู่ระบบด้วยบัญชี Pearl Streets {{compte}} แล้ว"
   },
   "cart": {
     "today": "วันนี้",

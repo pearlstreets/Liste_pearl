@@ -28,7 +28,9 @@ import { DeviceEventEmitter, AppState } from 'react-native';
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android :
 // liste a gauche, page ouverte a droite (voir le fichier).
 import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
-import { View, ActivityIndicator, Animated, InputAccessoryView, Linking } from "react-native";
+import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert } from "react-native";
+import { brancherLiensPearlStreets, ecouterConnexionPearlStreets, boutonVisible } from "../services/connexionPearlStreets";
+import { messageErreurPearlStreets } from "../components/auth/BoutonPearlStreets";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
@@ -85,6 +87,9 @@ try {
   Linking.getInitialURL().then((u) => { if (estLienPartage(u)) ouvrirDemandesPartage(); }).catch(() => {});
   Linking.addEventListener('url', (e) => { if (estLienPartage(e && e.url)) ouvrirDemandesPartage(); });
 } catch {}
+// Retour de l'app Pearl Streets (pearl-list://connexion-pearlstreets) : au
+// lancement comme app déjà ouverte (services/connexionPearlStreets.js).
+brancherLiensPearlStreets();
 // Onglet mémorisé avant un rechargement dû au changement de langue : lu une
 // seule fois au démarrage, effacé aussitôt, ouvert quand la navigation est prête.
 let ongletApresRechargement = AsyncStorage.getItem(CLE_ONGLET_APRES_RECHARGEMENT)
@@ -150,6 +155,17 @@ export default function App() {
     });
     return () => sub.remove();
   }, []);
+
+  // Connexion avec l'app Pearl Streets : même suite que la connexion par
+  // e-mail (onLogin). Erreur sans bouton visible pour l'afficher : alerte.
+  React.useEffect(() => ecouterConnexionPearlStreets((r) => {
+    if (r.ok) {
+      oublierModeAuth(); setIsAuth(true); setAuthVisible(false);
+      if (r.compte) Alert.alert('Pearl Streets', i18nApi.t('auth.psConnecte', { defaultValue: 'Vous êtes connecté avec le compte Pearl Streets {{compte}}.', compte: r.compte }));
+      return;
+    }
+    if (r.erreur && !boutonVisible()) Alert.alert('Pearl Streets', messageErreurPearlStreets(i18nApi.t.bind(i18nApi), r.erreur));
+  }), []);
 
   // Check if pro user needs verification
   React.useEffect(() => {
@@ -263,7 +279,8 @@ export default function App() {
           setCurrencyState(updated);
         }
       }
-      setIsAuth(!!raw);
+      // Connexion Pearl Streets aboutie pendant ce chargement : gardée.
+      setIsAuth((avant) => (avant === true ? true : !!raw));
     })();
   }, []);
 

@@ -30,6 +30,7 @@ import { formatSavedAddress } from "../cart/adresses";
 import { profStyles } from "./profStyles";
 import LegalLinks from "./LegalLinks";
 import { useDemandesPartage } from "../list/DemandesPartage";
+import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 
 // Le Profil ne garde que le compte. Les commandes vivent dans Panier > Mes
 // commandes, les favoris dans Acheter, les demandes de partage dans Ma Liste :
@@ -493,6 +494,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             </View>
             <Text style={profStyles.guestHeroTitle}>{t('profile.guestTitle', 'Vous n\'êtes pas connecté')}</Text>
             <Text style={profStyles.guestHeroHint}>{t('profile.guestHint', 'Connectez-vous pour gérer votre profil, vos commandes et la livraison.')}</Text>
+            <BoutonPearlStreets style={{ alignSelf: 'stretch', marginTop: 18 }} />
             <TouchableOpacity activeOpacity={0.85} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH')} style={profStyles.guestHeroBtn}>
               <Ionicons name="log-in-outline" size={20} color={MARCHE.blanc} />
               <Text style={profStyles.guestHeroBtnTxt}>{t('auth.loginBtn', 'Se connecter')}</Text>

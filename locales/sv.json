@@ -491,7 +491,17 @@
     "forgotErrorGeneric": "Något gick fel. Försök igen.",
     "forgotTooMany": "För många förfrågningar. Försök igen senare.",
     "forgotBackToLogin": "Tillbaka till inloggningen",
-    "forgotEmailNotFound": "Den här e-postadressen är inte kopplad till något konto."
+    "forgotEmailNotFound": "Den här e-postadressen är inte kopplad till något konto.",
+    "psContinuer": "Fortsätt med Pearl Streets",
+    "psOu": "eller med din e-post",
+    "psInstaller": "Installera appen Pearl Streets eller logga in med din e-post.",
+    "psTelecharger": "Ladda ner appen Pearl Streets",
+    "psRefus": "Inloggningen nekades i appen Pearl Streets.",
+    "psCodeInvalide": "Den här inloggningslänken har gått ut eller redan använts. Försök igen.",
+    "psExpire": "Inloggningsbegäran har gått ut. Försök igen.",
+    "psTimeout": "Pearl Streets svarar inte. Kontrollera din anslutning och försök igen.",
+    "psEchec": "Inloggningen med Pearl Streets misslyckades. Försök igen.",
+    "psConnecte": "Du är inloggad med Pearl Streets kontot {{compte}}."
   },
   "cart": {
     "today": "Idag",
