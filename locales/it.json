@@ -3156,6 +3156,49 @@
       "seance_vs_last": "{{pct}}% di volume rispetto all'ultima volta",
       "seance_progress": "Progressi",
       "seance_tempo_value": "{{n}} s/rip."
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescetariano"
+      },
+      "equipment": {
+        "micro-ondes": "Microonde",
+        "four": "Forno",
+        "plaques": "Piastre",
+        "friteuse": "Friggitrice",
+        "mixeur": "Frullatore",
+        "robot-cuiseur": "Robot da cucina",
+        "air-fryer": "Friggitrice ad aria"
+      },
+      "equipmentHint": "Le ricette al forno non vengono più proposte quando il forno non è selezionato.",
+      "pets": {
+        "dogs": "Cani",
+        "cats": "Gatti"
+      },
+      "bar": {
+        "foyer": "Famiglia",
+        "regime": "Dieta",
+        "gouts": "Gusti",
+        "equipement": "Attrezzatura"
+      },
+      "sheet": {
+        "foyer": "La sua famiglia",
+        "regime": "La sua dieta",
+        "gouts": "I suoi gusti",
+        "equipement": "La sua attrezzatura",
+        "repas": "Pasti della settimana"
+      },
+      "regenerate": "Ricomporre il mio menù",
+      "composingTitle": "Stiamo creando per lei un menù su misura",
+      "composingHint": "In base alla sua famiglia, alla sua dieta, ai suoi gusti e alla sua attrezzatura.",
+      "priceLevel": "Livello di prezzo {{count}} su 3",
+      "replace": "Sostituisca",
+      "removeMeal": "Tolga questo pasto",
+      "recipes": "{{count}} ricette",
+      "recipes_one": "{{count}} ricetta",
+      "recipes_many": "{{count}} ricette",
+      "recipes_other": "{{count}} ricette",
+      "add": "Aggiunga"
     }
   },
   "counts": {

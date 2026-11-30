@@ -3130,6 +3130,48 @@
       "seance_vs_last": "{{pct}}% volume ten opzichte van de vorige keer",
       "seance_progress": "Vooruitgang",
       "seance_tempo_value": "{{n}} s/herh."
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescotariër"
+      },
+      "equipment": {
+        "micro-ondes": "Magnetron",
+        "four": "Oven",
+        "plaques": "Kookplaat",
+        "friteuse": "Friteuse",
+        "mixeur": "Blender",
+        "robot-cuiseur": "Keukenmachine",
+        "air-fryer": "Airfryer"
+      },
+      "equipmentHint": "Ovenrecepten worden niet meer voorgesteld als de oven niet is aangevinkt.",
+      "pets": {
+        "dogs": "Honden",
+        "cats": "Katten"
+      },
+      "bar": {
+        "foyer": "Huishouden",
+        "regime": "Dieet",
+        "gouts": "Smaken",
+        "equipement": "Uitrusting"
+      },
+      "sheet": {
+        "foyer": "Uw huishouden",
+        "regime": "Uw dieet",
+        "gouts": "Uw smaken",
+        "equipement": "Uw uitrusting",
+        "repas": "Maaltijden van de week"
+      },
+      "regenerate": "Mijn menu opnieuw samenstellen",
+      "composingTitle": "Wij stellen een menu op maat voor u samen",
+      "composingHint": "Volgens uw huishouden, uw dieet, uw smaken en uw uitrusting.",
+      "priceLevel": "Prijsniveau {{count}} van 3",
+      "replace": "Vervangen",
+      "removeMeal": "Deze maaltijd verwijderen",
+      "recipes": "{{count}} recepten",
+      "recipes_one": "{{count}} recept",
+      "recipes_other": "{{count}} recepten",
+      "add": "Toevoegen"
     }
   },
   "counts": {

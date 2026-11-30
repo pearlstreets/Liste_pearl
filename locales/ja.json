@@ -3070,6 +3070,46 @@
       "seance_vs_last": "前回比 ボリューム {{pct}}%",
       "seance_progress": "成長",
       "seance_tempo_value": "1回 {{n}} 秒"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "ペスコベジタリアン"
+      },
+      "equipment": {
+        "micro-ondes": "電子レンジ",
+        "four": "オーブン",
+        "plaques": "コンロ",
+        "friteuse": "フライヤー",
+        "mixeur": "ミキサー",
+        "robot-cuiseur": "フードプロセッサー",
+        "air-fryer": "ノンフライヤー"
+      },
+      "equipmentHint": "オーブンにチェックがない場合、オーブン料理は提案されません。",
+      "pets": {
+        "dogs": "犬",
+        "cats": "猫"
+      },
+      "bar": {
+        "foyer": "家族",
+        "regime": "食事制限",
+        "gouts": "好み",
+        "equipement": "調理器具"
+      },
+      "sheet": {
+        "foyer": "ご家族",
+        "regime": "食事制限",
+        "gouts": "お好み",
+        "equipement": "調理器具",
+        "repas": "今週の食事"
+      },
+      "regenerate": "献立を作り直す",
+      "composingTitle": "あなただけの献立を作成しています",
+      "composingHint": "ご家族、食事制限、お好み、調理器具に合わせて。",
+      "priceLevel": "価格レベル 3 段階中 {{count}}",
+      "replace": "入れ替える",
+      "removeMeal": "この食事を外す",
+      "recipes": "{{count}} レシピ",
+      "add": "追加"
     }
   },
   "counts": {

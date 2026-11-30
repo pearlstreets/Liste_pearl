@@ -3342,6 +3342,52 @@
       "seance_vs_last": "{{pct}}% من الحجم مقارنةً بالمرة السابقة",
       "seance_progress": "التقدّم",
       "seance_tempo_value": "{{n}} ث/تكرار"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "نباتي يأكل السمك"
+      },
+      "equipment": {
+        "micro-ondes": "ميكروويف",
+        "four": "فرن",
+        "plaques": "موقد",
+        "friteuse": "مقلاة عميقة",
+        "mixeur": "خلاط",
+        "robot-cuiseur": "محضرة طعام",
+        "air-fryer": "مقلاة هوائية"
+      },
+      "equipmentHint": "لم تعد وصفات الفرن مقترحة عندما لا يكون الفرن محددا.",
+      "pets": {
+        "dogs": "كلاب",
+        "cats": "قطط"
+      },
+      "bar": {
+        "foyer": "الأسرة",
+        "regime": "النظام الغذائي",
+        "gouts": "الأذواق",
+        "equipement": "المعدات"
+      },
+      "sheet": {
+        "foyer": "أسرتكم",
+        "regime": "نظامكم الغذائي",
+        "gouts": "أذواقكم",
+        "equipement": "معداتكم",
+        "repas": "وجبات الأسبوع"
+      },
+      "regenerate": "إعادة إعداد قائمتي",
+      "composingTitle": "نعد لكم قائمة طعام مصممة خصيصا لكم",
+      "composingHint": "حسب أسرتكم ونظامكم الغذائي وأذواقكم ومعداتكم.",
+      "priceLevel": "مستوى السعر {{count}} من 3",
+      "replace": "استبدال",
+      "removeMeal": "إزالة هذه الوجبة",
+      "recipes": "{{count}} وصفة",
+      "recipes_zero": "{{count}} وصفة",
+      "recipes_one": "وصفة واحدة",
+      "recipes_two": "وصفتان",
+      "recipes_few": "{{count}} وصفات",
+      "recipes_many": "{{count}} وصفة",
+      "recipes_other": "{{count}} وصفة",
+      "add": "إضافة"
     }
   },
   "counts": {

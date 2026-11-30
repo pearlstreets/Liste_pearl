@@ -3128,6 +3128,48 @@
       "seance_vs_last": "{{pct}} % volym jämfört med förra gången",
       "seance_progress": "Framsteg",
       "seance_tempo_value": "{{n}} s/rep"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescetarian"
+      },
+      "equipment": {
+        "micro-ondes": "Mikrovågsugn",
+        "four": "Ugn",
+        "plaques": "Spishäll",
+        "friteuse": "Fritös",
+        "mixeur": "Mixer",
+        "robot-cuiseur": "Matberedare",
+        "air-fryer": "Airfryer"
+      },
+      "equipmentHint": "Ugnsrecept föreslås inte längre när ugnen inte är markerad.",
+      "pets": {
+        "dogs": "Hundar",
+        "cats": "Katter"
+      },
+      "bar": {
+        "foyer": "Hushåll",
+        "regime": "Kost",
+        "gouts": "Smak",
+        "equipement": "Utrustning"
+      },
+      "sheet": {
+        "foyer": "Ert hushåll",
+        "regime": "Er kost",
+        "gouts": "Er smak",
+        "equipement": "Er utrustning",
+        "repas": "Veckans måltider"
+      },
+      "regenerate": "Gör om min meny",
+      "composingTitle": "Vi skapar en skräddarsydd meny åt er",
+      "composingHint": "Efter ert hushåll, er kost, er smak och er utrustning.",
+      "priceLevel": "Prisnivå {{count}} av 3",
+      "replace": "Byt ut",
+      "removeMeal": "Ta bort måltiden",
+      "recipes": "{{count}} recept",
+      "recipes_one": "{{count}} recept",
+      "recipes_other": "{{count}} recept",
+      "add": "Lägg till"
     }
   },
   "counts": {

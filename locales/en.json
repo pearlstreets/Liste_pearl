@@ -3132,6 +3132,48 @@
       "seance_vs_last": "{{pct}}% volume vs last time",
       "seance_progress": "Progress",
       "seance_tempo_value": "{{n}} s/rep"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescatarian"
+      },
+      "equipment": {
+        "micro-ondes": "Microwave",
+        "four": "Oven",
+        "plaques": "Hob",
+        "friteuse": "Deep fryer",
+        "mixeur": "Blender",
+        "robot-cuiseur": "Food processor",
+        "air-fryer": "Air fryer"
+      },
+      "equipmentHint": "Oven recipes are no longer suggested when the oven is unticked.",
+      "pets": {
+        "dogs": "Dogs",
+        "cats": "Cats"
+      },
+      "bar": {
+        "foyer": "Household",
+        "regime": "Diet",
+        "gouts": "Tastes",
+        "equipement": "Equipment"
+      },
+      "sheet": {
+        "foyer": "Your household",
+        "regime": "Your diet",
+        "gouts": "Your tastes",
+        "equipement": "Your equipment",
+        "repas": "Meals of the week"
+      },
+      "regenerate": "Recreate my menu",
+      "composingTitle": "We are creating a menu tailored to you",
+      "composingHint": "Based on your household, diet, tastes and equipment.",
+      "priceLevel": "Price level {{count}} out of 3",
+      "replace": "Replace",
+      "removeMeal": "Remove this meal",
+      "recipes": "{{count}} recipes",
+      "recipes_one": "{{count}} recipe",
+      "recipes_other": "{{count}} recipes",
+      "add": "Add"
     }
   },
   "counts": {

@@ -3070,6 +3070,46 @@
       "seance_vs_last": "训练量较上次 {{pct}}%",
       "seance_progress": "进步",
       "seance_tempo_value": "每次 {{n}} 秒"
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "鱼素"
+      },
+      "equipment": {
+        "micro-ondes": "微波炉",
+        "four": "烤箱",
+        "plaques": "灶台",
+        "friteuse": "油炸锅",
+        "mixeur": "搅拌机",
+        "robot-cuiseur": "料理机",
+        "air-fryer": "空气炸锅"
+      },
+      "equipmentHint": "未勾选烤箱时，不再推荐烤箱菜谱。",
+      "pets": {
+        "dogs": "狗",
+        "cats": "猫"
+      },
+      "bar": {
+        "foyer": "家庭",
+        "regime": "饮食",
+        "gouts": "口味",
+        "equipement": "厨具"
+      },
+      "sheet": {
+        "foyer": "您的家庭",
+        "regime": "您的饮食",
+        "gouts": "您的口味",
+        "equipement": "您的厨具",
+        "repas": "本周餐食"
+      },
+      "regenerate": "重新生成我的菜单",
+      "composingTitle": "正在为您定制专属菜单",
+      "composingHint": "根据您的家庭、饮食、口味和厨具。",
+      "priceLevel": "价格等级 {{count}}/3",
+      "replace": "替换",
+      "removeMeal": "移除这一餐",
+      "recipes": "{{count}} 道菜谱",
+      "add": "添加"
     }
   },
   "counts": {

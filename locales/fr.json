@@ -3150,6 +3150,49 @@
       "seance_vs_last": "{{pct}} % de volume par rapport à la dernière fois",
       "seance_progress": "Progression",
       "seance_tempo_value": "{{n}} s/rép."
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pesco-végétarien"
+      },
+      "equipment": {
+        "micro-ondes": "Micro-ondes",
+        "four": "Four",
+        "plaques": "Plaques",
+        "friteuse": "Friteuse",
+        "mixeur": "Mixeur",
+        "robot-cuiseur": "Robot cuiseur",
+        "air-fryer": "Air fryer"
+      },
+      "equipmentHint": "Les recettes au four ne sont plus proposées quand le four n'est pas coché.",
+      "pets": {
+        "dogs": "Chiens",
+        "cats": "Chats"
+      },
+      "bar": {
+        "foyer": "Foyer",
+        "regime": "Régime",
+        "gouts": "Goûts",
+        "equipement": "Équipement"
+      },
+      "sheet": {
+        "foyer": "Votre foyer",
+        "regime": "Votre régime",
+        "gouts": "Vos goûts",
+        "equipement": "Votre équipement",
+        "repas": "Repas de la semaine"
+      },
+      "regenerate": "Recomposer mon menu",
+      "composingTitle": "Nous vous créons un menu sur mesure",
+      "composingHint": "Selon votre foyer, votre régime, vos goûts et votre équipement.",
+      "priceLevel": "Niveau de prix {{count}} sur 3",
+      "replace": "Remplacer",
+      "removeMeal": "Retirer ce repas",
+      "recipes": "{{count}} recettes",
+      "recipes_one": "{{count}} recette",
+      "recipes_many": "{{count}} recettes",
+      "recipes_other": "{{count}} recettes",
+      "add": "Ajouter"
     }
   },
   "counts": {

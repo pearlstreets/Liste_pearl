@@ -3242,6 +3242,50 @@
       "seance_vs_last": "{{pct}} % объёма по сравнению с прошлым разом",
       "seance_progress": "Прогресс",
       "seance_tempo_value": "{{n}} с/повт."
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Пескетарианство"
+      },
+      "equipment": {
+        "micro-ondes": "Микроволновка",
+        "four": "Духовка",
+        "plaques": "Варочная панель",
+        "friteuse": "Фритюрница",
+        "mixeur": "Блендер",
+        "robot-cuiseur": "Кухонный комбайн",
+        "air-fryer": "Аэрогриль"
+      },
+      "equipmentHint": "Рецепты в духовке больше не предлагаются, если духовка не отмечена.",
+      "pets": {
+        "dogs": "Собаки",
+        "cats": "Кошки"
+      },
+      "bar": {
+        "foyer": "Семья",
+        "regime": "Питание",
+        "gouts": "Вкусы",
+        "equipement": "Техника"
+      },
+      "sheet": {
+        "foyer": "Ваша семья",
+        "regime": "Ваше питание",
+        "gouts": "Ваши вкусы",
+        "equipement": "Ваша техника",
+        "repas": "Блюда недели"
+      },
+      "regenerate": "Составить меню заново",
+      "composingTitle": "Мы составляем для вас индивидуальное меню",
+      "composingHint": "С учётом вашей семьи, питания, вкусов и техники.",
+      "priceLevel": "Уровень цены {{count}} из 3",
+      "replace": "Заменить",
+      "removeMeal": "Убрать это блюдо",
+      "recipes": "{{count}} рецепта",
+      "recipes_one": "{{count}} рецепт",
+      "recipes_few": "{{count}} рецепта",
+      "recipes_many": "{{count}} рецептов",
+      "recipes_other": "{{count}} рецепта",
+      "add": "Добавить"
     }
   },
   "counts": {

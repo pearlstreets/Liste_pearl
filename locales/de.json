@@ -3128,6 +3128,48 @@
       "seance_vs_last": "{{pct}} % Volumen gegenüber dem letzten Mal",
       "seance_progress": "Fortschritt",
       "seance_tempo_value": "{{n}} s/Wdh."
+    },
+    "parcours": {
+      "diet": {
+        "pesco": "Pescetarisch"
+      },
+      "equipment": {
+        "micro-ondes": "Mikrowelle",
+        "four": "Backofen",
+        "plaques": "Kochfeld",
+        "friteuse": "Fritteuse",
+        "mixeur": "Mixer",
+        "robot-cuiseur": "Küchenmaschine",
+        "air-fryer": "Heißluftfritteuse"
+      },
+      "equipmentHint": "Ofenrezepte werden nicht mehr vorgeschlagen, wenn der Backofen nicht angehakt ist.",
+      "pets": {
+        "dogs": "Hunde",
+        "cats": "Katzen"
+      },
+      "bar": {
+        "foyer": "Haushalt",
+        "regime": "Ernährung",
+        "gouts": "Vorlieben",
+        "equipement": "Ausstattung"
+      },
+      "sheet": {
+        "foyer": "Ihr Haushalt",
+        "regime": "Ihre Ernährung",
+        "gouts": "Ihre Vorlieben",
+        "equipement": "Ihre Ausstattung",
+        "repas": "Mahlzeiten der Woche"
+      },
+      "regenerate": "Mein Menü neu erstellen",
+      "composingTitle": "Wir erstellen Ihnen ein maßgeschneidertes Menü",
+      "composingHint": "Nach Ihrem Haushalt, Ihrer Ernährung, Ihren Vorlieben und Ihrer Ausstattung.",
+      "priceLevel": "Preisstufe {{count}} von 3",
+      "replace": "Ersetzen",
+      "removeMeal": "Diese Mahlzeit entfernen",
+      "recipes": "{{count}} Rezepte",
+      "recipes_one": "{{count}} Rezept",
+      "recipes_other": "{{count}} Rezepte",
+      "add": "Hinzufügen"
     }
   },
   "counts": {
