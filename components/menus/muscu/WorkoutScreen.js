@@ -17,6 +17,7 @@ import {
   Modal,
   ImageBackground,
   Pressable,
+  AppState,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -43,7 +44,18 @@ import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
 import AnimLoop from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
-import { muscuAudioAvailable, useSoundPrefs } from '../../../services/muscuAudio';
+import {
+  muscuAudioAvailable,
+  useSoundPrefs,
+  beginSoundSession,
+  endSoundSession,
+  playBeat,
+  sayCount,
+  setMusic as setBgMusic,
+  stopAll,
+} from '../../../services/muscuAudio';
+import { beatBetween, repClock } from '../../../lib/menus/muscuTempo';
+import SoundPills from './SoundPills';
 import {
   compareWithLast,
   inheritedKg,
@@ -644,6 +656,98 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Rythme des répétitions, partagé avec le lecteur : une boucle de l'animation = une répétition.
   const [tempo, changeTempo] = useTempo(cex);
 
+  // Séance sonore (services/muscuAudio.js), ouverte tant que la séance est à l'écran : musique de fond (coupée
+  // à la pause, à la réduction, à la fin et à l'abandon), voix et repères rythmiques. Lecteur plein écran
+  // ouvert : c'est lui qui pilote la musique.
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    beginSoundSession();
+    return () => endSoundSession();
+  }, []);
+  const hasCursor = !!cursor;
+  const ended = !!summary;
+  useEffect(() => {
+    if (player) return;
+    setBgMusic(sound && sndPrefs.ready && sndPrefs.music && !paused && hasCursor && !ended);
+  }, [player, sound, sndPrefs.ready, sndPrefs.music, paused, hasCursor, ended]);
+  useEffect(() => {
+    if (paused) stopAll();
+  }, [paused]);
+  const voiceOn = useRef(false);
+  voiceOn.current = sound && sndPrefs.ready && sndPrefs.voice;
+
+  // Horloge des répétitions de l'écran portrait, comme le lecteur : une boucle de l'animation = une
+  // répétition ; elle fait avancer le compteur, l'image, la voix (numéro) et les repères (« tic » à mi-boucle,
+  // « tac » en fin de boucle). Elle s'arrête à la cible : rien n'est enregistré, l'utilisateur confirme.
+  const cSec = !!cex && cex.unit === 'sec';
+  const repKey = cursor ? `${cursor.i}-${cursor.j}` : 'fin';
+  const repTarget = cx && cst ? targetOf(cx, cst) : 0;
+  const cAnim = cx ? animFor(cx.exId) : null;
+  const animN = (cAnim && cAnim.count) || 0;
+  const [reps, setReps] = useState({ key: null, n: 0 });
+  const repCount = reps.key === repKey ? reps.n : 0;
+  const clockOn = !!cursor && !holdPrev && !rest && !cSec && !ended && repTarget > 0;
+  const repRunning = clockOn && !paused && !player && !less && repCount < repTarget;
+  const [fi, setFi] = useState(0);
+  const clockRef = useRef({ start: 0, frac: 0, key: null });
+  useEffect(() => {
+    if (!repRunning) return undefined;
+    const c = clockRef.current;
+    if (c.key !== repKey) {
+      c.key = repKey;
+      c.frac = 0;
+      setFi(0);
+    }
+    c.start = Date.now() - c.frac * tempo;
+    const step = animN ? Math.min(100, tempo / animN) : 100;
+    let lastTick = Date.now();
+    const id = setInterval(() => {
+      const t0 = Date.now();
+      // Minuterie suspendue (écran verrouillé) : le temps passé hors de l'app ne compte aucune répétition.
+      if (t0 - lastTick > Math.max(1500, step * 4)) c.start += t0 - lastTick - step;
+      lastTick = t0;
+      const r = repClock(c.start, t0, tempo);
+      const beat = beatBetween(c.frac, r.done + r.phase);
+      if (beat && voiceOn.current) playBeat(beat);
+      c.start = r.start;
+      c.frac = r.phase;
+      if (r.done > 0)
+        setReps((p) => ({
+          key: repKey,
+          n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + r.done),
+        }));
+      if (animN) setFi(Math.min(animN - 1, Math.floor(r.phase * animN)));
+    }, step);
+    return () => {
+      clearInterval(id);
+      c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / tempo));
+    };
+  }, [repRunning, repKey, tempo, animN, repTarget]);
+  // La voix dit le numéro de chaque répétition.
+  useEffect(() => {
+    if (repCount > 0 && voiceOn.current) sayCount(repCount);
+  }, [repCount, repKey]);
+  // App quittée ou écran verrouillé pendant une série : pause.
+  useEffect(() => {
+    if (!repRunning) return undefined;
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'active') setPaused(true);
+    });
+    return () => {
+      if (sub && sub.remove) sub.remove();
+    };
+  }, [repRunning]);
+  /** Répétition faite : compte tout de suite (sans dépasser la cible) et recale l'horloge. */
+  const onRepDone = () => {
+    if (!repRunning) return;
+    const c = clockRef.current;
+    c.start = Date.now();
+    c.frac = 0;
+    setFi(0);
+    setReps((p) => ({ key: repKey, n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + 1) }));
+  };
+  const repsReached = clockOn && repCount >= repTarget;
+
   const onDonePress = () => {
     if (!cursor) return;
     // Double appui sur « C'est fait » : le second (juste après la série validée) est ignoré.
@@ -880,6 +984,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             size={34}
           />
         </View>
+        {/* Musique et Voix de la séance, toujours visibles */}
+        <View style={s.sndLine}>
+          <SoundPills sound={sound} prefs={sndPrefs} ask={ask} t={t} light />
+        </View>
 
         <ScrollView
           ref={scrollRef}
@@ -900,6 +1008,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     anim={animFor(cx.exId)}
                     playing={!player}
                     repMs={sec ? undefined : tempo}
+                    frame={clockOn ? fi : undefined}
                     radius={22}
                     style={s.anim}
                   />
@@ -907,6 +1016,48 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     <TempoControl value={tempo} onChange={changeTempo} style={s.tempo} />
                   ) : null}
                 </>
+              ) : null}
+              {clockOn ? (
+                <View style={s.repBox}>
+                  <View style={s.repHead}>
+                    {repsReached ? (
+                      <Ionicons name="checkmark-circle" size={22} color={A.greenText} />
+                    ) : null}
+                    <Text
+                      style={[s.repTxt, repsReached && { color: A.greenText }]}
+                      maxFontSizeMultiplier={1.2}
+                      accessibilityLiveRegion="polite"
+                    >
+                      {t('muscu.wk_reps_count', { n: repCount, total: repTarget })}
+                    </Text>
+                  </View>
+                  <View style={s.repBtns}>
+                    <TouchableOpacity
+                      onPress={onRepDone}
+                      disabled={paused || repsReached}
+                      activeOpacity={0.8}
+                      hitSlop={6}
+                      accessibilityRole="button"
+                      style={[s.repBtn, (paused || repsReached) && { opacity: 0.4 }]}
+                    >
+                      <Ionicons name="checkmark" size={15} color={A.ink} />
+                      <Text style={s.repBtnTxt}>{t('muscu.rep_done')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => setPaused((p) => !p)}
+                      disabled={repsReached}
+                      activeOpacity={0.8}
+                      hitSlop={6}
+                      accessibilityRole="button"
+                      style={[s.repBtn, repsReached && { opacity: 0.4 }]}
+                    >
+                      <Ionicons name={paused ? 'play' : 'pause'} size={15} color={A.ink} />
+                      <Text style={s.repBtnTxt}>
+                        {t(paused ? 'muscu.av_wk_p_resume' : 'muscu.av_wk_p_pause')}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
               ) : null}
               <View style={s.labelRow}>
                 <Text style={s.setLabel}>
@@ -1037,7 +1188,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         <View style={[s.footer, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
           {cursor ? (
             <>
-              <BlackButton label={t('muscu.av_wk_done')} onPress={onDonePress} disabled={busy} />
+              <BlackButton
+                label={t('muscu.av_wk_done')}
+                icon={repsReached ? 'checkmark' : undefined}
+                onPress={onDonePress}
+                disabled={busy}
+                style={repsReached ? s.doneHi : null}
+              />
               <TextLink
                 label={t('muscu.av_wk_less')}
                 onPress={onLessPress}
@@ -1228,6 +1385,42 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: A.bg },
   anim: { width: '100%', marginBottom: 14 },
+  sndLine: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 10,
+    paddingBottom: 6,
+  },
+  repBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    marginBottom: 14,
+  },
+  repHead: { flexDirection: 'row', alignItems: 'center', marginRight: 8, marginVertical: 4 },
+  repTxt: {
+    fontSize: 22,
+    lineHeight: 28,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+    color: A.ink,
+    marginLeft: 4,
+  },
+  repBtns: { flexDirection: 'row', alignItems: 'center', marginVertical: 4 },
+  repBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: 18,
+    backgroundColor: A.card,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: A.line,
+    marginLeft: 6,
+  },
+  repBtnTxt: { marginLeft: 5, fontSize: 13, fontWeight: '700', color: A.ink },
+  doneHi: { backgroundColor: A.greenMid },
   tempo: { marginTop: -4, marginBottom: 14 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: 10 },
