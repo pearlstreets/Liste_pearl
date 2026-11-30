@@ -21,6 +21,7 @@ import {
   LIKE_VEG,
 } from '../../lib/menus/profile';
 import { CUISINES } from '../../lib/menus/healthy';
+import { EQUIPMENT, PETS_MAX } from '../../lib/menus/parcours';
 import { T, TAILLES } from './theme';
 import { MARCHE } from '../ui/marche';
 import { Chip, Stepper, Field, GhostButton } from './ui';
@@ -533,8 +534,11 @@ export const DietSection = memo(function DietSection({
   texts,
   ingredients,
   compact,
+  only,
 }) {
   const t = useT();
+  // only : parties affichées ('diets', 'allergies', 'dislikes', 'time') ; toutes par défaut.
+  const part = (k) => !Array.isArray(only) || only.includes(k);
   const [q, setQ] = useState('');
   const toggleIn = (field, v) => {
     const cur = profile[field];
@@ -561,29 +565,43 @@ export const DietSection = memo(function DietSection({
   };
   return (
     <View>
-      <Text style={s.label}>{t('diet.diets')}</Text>
-      <View style={s.wrap}>
-        {DIETS.map((d) => (
-          <Chip
-            key={d}
-            label={t(`tags.${d}`)}
-            on={profile.diets.includes(d)}
-            onPress={() => toggleIn('diets', d)}
-          />
-        ))}
-      </View>
-      <Text style={s.label}>{t('diet.allergies')}</Text>
-      <View style={s.wrap}>
-        {ALLERGENS.map((a) => (
-          <Chip
-            key={a}
-            label={t(`allergens.${a}`)}
-            on={profile.excludedIngredients.includes(a)}
-            onPress={() => toggleIn('excludedIngredients', a)}
-          />
-        ))}
-      </View>
-      {!compact ? (
+      {part('diets') ? (
+        <>
+          <Text style={s.label}>{t('diet.diets')}</Text>
+          <View style={s.wrap}>
+            {DIETS.map((d) => (
+              <Chip
+                key={d}
+                label={t(`tags.${d}`)}
+                on={profile.diets.includes(d)}
+                onPress={() => toggleIn('diets', d)}
+              />
+            ))}
+            {/* pesco-végétarien : réglage à part (profile.pesco), recettes végétariennes proposées */}
+            <Chip
+              label={t('parcours.diet.pesco')}
+              on={profile.pesco === true}
+              onPress={() => onChange({ pesco: profile.pesco !== true })}
+            />
+          </View>
+        </>
+      ) : null}
+      {part('allergies') ? (
+        <>
+          <Text style={s.label}>{t('diet.allergies')}</Text>
+          <View style={s.wrap}>
+            {ALLERGENS.map((a) => (
+              <Chip
+                key={a}
+                label={t(`allergens.${a}`)}
+                on={profile.excludedIngredients.includes(a)}
+                onPress={() => toggleIn('excludedIngredients', a)}
+              />
+            ))}
+          </View>
+        </>
+      ) : null}
+      {!compact && part('dislikes') ? (
         <>
           <Text style={s.label}>{t('diet.dislikes')}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -639,18 +657,100 @@ export const DietSection = memo(function DietSection({
           ) : null}
         </>
       ) : null}
-      <Text style={s.label}>{t('diet.maxTime')}</Text>
-      <View style={s.wrap}>
-        {TIMES.map((m) => (
-          <Chip
-            key={String(m)}
-            label={m ? t('diet.upTo', { n: m }) : t('diet.noLimit')}
-            on={profile.maxTimeMin === m}
-            onPress={() => onChange({ maxTimeMin: m })}
-          />
-        ))}
-      </View>
+      {part('time') ? (
+        <>
+          <Text style={s.label}>{t('diet.maxTime')}</Text>
+          <View style={s.wrap}>
+            {TIMES.map((m) => (
+              <Chip
+                key={String(m)}
+                label={m ? t('diet.upTo', { n: m }) : t('diet.noLimit')}
+                on={profile.maxTimeMin === m}
+                onPress={() => onChange({ maxTimeMin: m })}
+              />
+            ))}
+          </View>
+        </>
+      ) : null}
     </View>
+  );
+});
+
+// Icônes des appareils (Ionicons), même ordre que EQUIPMENT.
+export const EQUIPMENT_ICONS = {
+  'micro-ondes': 'tv-outline',
+  four: 'flame-outline',
+  plaques: 'grid-outline',
+  friteuse: 'basket-outline',
+  mixeur: 'beaker-outline',
+  'robot-cuiseur': 'cog-outline',
+  'air-fryer': 'cube-outline',
+};
+
+// Équipement de la cuisine : grille d'appareils cochables (profile.equipment). Tant que rien n'est réglé
+// (null), tout est affiché comme disponible ; le premier appui enregistre la liste.
+export const EquipmentSection = memo(function EquipmentSection({ profile, onChange }) {
+  const t = useT();
+  const cur = Array.isArray(profile.equipment) ? profile.equipment : EQUIPMENT;
+  const toggle = (k) =>
+    onChange({ equipment: cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k] });
+  return (
+    <View>
+      <View style={s.equipGrid}>
+        {EQUIPMENT.map((k) => {
+          const on = cur.includes(k);
+          return (
+            <TouchableOpacity
+              key={k}
+              activeOpacity={0.85}
+              onPress={() => toggle(k)}
+              style={[s.equipCard, on && s.equipCardOn]}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: on }}
+            >
+              <View style={[s.equipIcon, on && s.equipIconOn]}>
+                <Ionicons name={EQUIPMENT_ICONS[k]} size={22} color={on ? T.ink : T.muted} />
+              </View>
+              <Text style={[s.equipLabel, on && s.equipLabelOn]} numberOfLines={2}>
+                {t(`parcours.equipment.${k}`)}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <Text style={s.rowHint}>{t('parcours.equipmentHint')}</Text>
+    </View>
+  );
+});
+
+// Animaux du foyer (chiens, chats) : gardés dans le profil (profile.pets).
+export const PetsCounts = memo(function PetsCounts({ profile, onChange }) {
+  const t = useT();
+  const pets = profile.pets || { dogs: 0, cats: 0 };
+  return (
+    <Card style={{ marginTop: 14 }}>
+      <View style={s.row}>
+        <RowLabel title={t('parcours.pets.dogs')} />
+        <Stepper
+          value={pets.dogs}
+          min={0}
+          max={PETS_MAX}
+          onChange={(v) => onChange({ pets: { ...pets, dogs: v } })}
+          label={t('parcours.pets.dogs')}
+        />
+      </View>
+      <View style={s.sep} />
+      <View style={s.row}>
+        <RowLabel title={t('parcours.pets.cats')} />
+        <Stepper
+          value={pets.cats}
+          min={0}
+          max={PETS_MAX}
+          onChange={(v) => onChange({ pets: { ...pets, cats: v } })}
+          label={t('parcours.pets.cats')}
+        />
+      </View>
+    </Card>
   );
 });
 
@@ -904,4 +1004,30 @@ const s = StyleSheet.create({
   },
   gridOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
   gridOff: { backgroundColor: '#fff', borderColor: T.borderInput },
+  equipGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  equipCard: {
+    width: '31.5%',
+    minHeight: 96,
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: TAILLES.rayonCarte,
+    borderWidth: 1,
+    borderColor: T.border,
+    paddingVertical: 12,
+    paddingHorizontal: 6,
+    marginBottom: 10,
+  },
+  equipCardOn: { backgroundColor: T.noir, borderColor: T.noir },
+  equipIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: T.subtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  equipIconOn: { backgroundColor: '#fff' },
+  equipLabel: { fontSize: 13, fontWeight: '600', color: T.ink, textAlign: 'center' },
+  equipLabelOn: { color: '#fff' },
 });
