@@ -135,3 +135,13 @@ export async function getOrder(orderId) {
   const orders = await getOrders();
   return orders.find((o) => o.id === orderId);
 }
+
+// Réponse brute de /users/orders-new/ (commandes réelles du compte, avec leurs
+// produits) : sert aux produits habituels de l'écran Rayons. null si indispo.
+export async function getMarketplaceOrdersBrut() {
+  try {
+    return await apiGet('/users/orders-new/');
+  } catch (_e) {
+    return null;
+  }
+}

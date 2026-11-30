@@ -69,6 +69,8 @@ import InstructionsLivraison from "./parcours/InstructionsLivraison";
 import CarteRetrait from "./parcours/CarteRetrait";
 import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe } from "./parcours/Recapitulatif";
 import { ps } from "./parcours/styles";
+import ListeMagique from "./parcours/ListeMagique";
+import RayonsScreen from "../shop/rayons/RayonsScreen";
 
 // Digicode, interphone, étage et commentaire par adresse (l'adresse
 // enregistrée n'a pas ces champs) : gardés sur l'appareil.
@@ -352,6 +354,8 @@ const CartScreen = ({ isAuth }) => {
   // Étape de la feuille « Confirmer » : 'livraison' (mode, adresse, créneau)
   // puis 'recap' (articles, code promo, frais, CGV, paiement).
   const [etape, setEtape] = React.useState('livraison');
+  // Écran Rayons ouvert depuis « Ajouter des produits » ou « Votre liste magique ».
+  const [rayons, setRayons] = React.useState(null); // { puce, recherche } ou null
   const [etAvecCeciVisible, setEtAvecCeciVisible] = React.useState(false);
   const [cgvAcceptees, setCgvAcceptees] = React.useState(false);
   // Boutiques des articles cochés : sous-total, catégorie, vraie boutique.
@@ -1066,9 +1070,18 @@ const CartScreen = ({ isAuth }) => {
     </>
   );
 
+  const fenetreRayons = rayons ? (
+    <Modal visible animationType="slide" onRequestClose={() => setRayons(null)}>
+      <RayonsScreen puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
+        onFermer={() => setRayons(null)} onVoirPanier={() => setRayons(null)} />
+    </Modal>
+  ) : null;
+
   if (cartItems.length === 0) {
     return (
       <View style={cartStyles.screen}>
+        {/* Premier enfant dans les deux rendus : l'écran Rayons reste ouvert quand le panier se remplit. */}
+        {fenetreRayons}
         <SafeAreaView style={cartStyles.screen} edges={['top']}>
           <View style={cartStyles.header}>
             <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
@@ -1076,10 +1089,13 @@ const CartScreen = ({ isAuth }) => {
           </View>
           {segmentVue}
           {vue === 'commandes' ? listeCommandes : (
-          <View style={cartStyles.empty}>
-            <Text style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</Text>
-            <Text style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</Text>
-          </View>
+          <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+            <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
+              <Text style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</Text>
+              <Text style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</Text>
+            </View>
+            <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} />
+          </ScrollView>
           )}
         </SafeAreaView>
         {modalesCommandes}
@@ -1220,6 +1236,7 @@ const CartScreen = ({ isAuth }) => {
 
   return (
     <View style={cartStyles.screen}>
+    {fenetreRayons}
     <SafeAreaView style={cartStyles.screen} edges={['top']}>
       {/* Header avec titre + poubelle */}
       <View style={cartStyles.header}>
@@ -1242,6 +1259,7 @@ const CartScreen = ({ isAuth }) => {
         keyExtractor={(item, i) => item.shop + i}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
+        ListFooterComponent={<ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={{ marginTop: 8 }} />}
         renderItem={({ item: group }) => {
           const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
           const someSelected = group.items.some(it => selectedCart[it._originalIndex]);

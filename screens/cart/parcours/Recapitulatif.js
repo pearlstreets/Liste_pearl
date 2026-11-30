@@ -1,14 +1,16 @@
 // Morceaux du récapitulatif avant paiement : ligne d'info avec « Changer »,
-// code promo, détail des frais dépliable, case CGV, « Besoin d'aide ? » et
+// code promo, détail des frais dépliable, case CGV, « Besoin d'aide ? » (chat) et
 // gros bouton fixe « Payer · total » au-dessus de la barre système.
 import React from 'react';
 import { View, Text, TouchableOpacity, TextInput, ActivityIndicator, Linking } from 'react-native';
+import Modal from '../../../components/DeuxEcrans';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
-import { LEGAL_URLS, SUPPORT_EMAIL } from '../../../services/config';
+import { LEGAL_URLS } from '../../../services/config';
 import { ps } from './styles';
+import ChatAide from './ChatAide';
 
 export function LigneInfo({ icone, titre, texte, sous, onChanger, t }) {
   return (
@@ -135,18 +137,26 @@ export function CaseCGV({ cochee, onBasculer, t }) {
   );
 }
 
+// « Besoin d'aide ? Commencer un chat » : ouvre le chat du support Pearl
+// Streets (ChatAide), qui propose l'e-mail si le chat n'est pas possible.
 export function BesoinAide({ t }) {
+  const [chat, setChat] = React.useState(false);
   return (
     <View style={ps.aide}>
       <Ionicons name="help-buoy-outline" size={22} color={THEME.ink} />
       <View style={{ flex: 1, marginLeft: 10 }}>
         <Text style={ps.aideTitre}>{t('commande.besoinAide')}</Text>
-        <Text style={ps.aideTxt}>{t('commande.besoinAideTexte')}</Text>
+        <Text style={ps.aideTxt}>{t('commande.besoinAideChat')}</Text>
       </View>
-      <TouchableOpacity onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL).catch(() => {})} activeOpacity={0.9}
-        style={[ps.btnBlanc, { height: 38, paddingHorizontal: 14 }]} accessibilityRole="link">
-        <Text style={[ps.btnBlancTxt, { fontSize: 13.5 }]}>{t('commande.nousEcrire')}</Text>
+      <TouchableOpacity onPress={() => setChat(true)} activeOpacity={0.9}
+        style={[ps.btnBlanc, { height: 38, paddingHorizontal: 14 }]} accessibilityRole="button">
+        <Text style={[ps.btnBlancTxt, { fontSize: 13.5 }]}>{t('commande.commencerChat')}</Text>
       </TouchableOpacity>
+      {chat ? (
+        <Modal visible animationType="slide" onRequestClose={() => setChat(false)}>
+          <ChatAide onFermer={() => setChat(false)} t={t} />
+        </Modal>
+      ) : null}
     </View>
   );
 }
