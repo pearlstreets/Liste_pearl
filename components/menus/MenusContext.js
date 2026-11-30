@@ -96,6 +96,7 @@ import {
 import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../lib/menus/planner';
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
 import { arr } from '../../lib/menus/util';
+import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
 import { recipeListLines } from '../../lib/menus/recipeList';
 import { ingredientQueries } from '../../lib/menus/pearl';
@@ -418,9 +419,23 @@ export function MenusProvider({ children }) {
                     planProfile({ fresh: opts.fresh, weekStart })
                   )
                 : gen;
+              // Accueil : nombre de recettes choisi (mêmes gestes que le stepper « N recettes »).
+              const compte =
+                typeof opts.count === 'number'
+                  ? ajusterRecettes(carried, opts.count, (p, mealKey, free) =>
+                      planSetFree({
+                        plan: p,
+                        mealKey,
+                        free,
+                        recipes: recipeIndex,
+                        ingredients,
+                        profile: planProfile({ fresh: opts.fresh, weekStart }),
+                      })
+                    )
+                  : carried;
               // menu express : gardé quand la même semaine est recomposée sans repartir de zéro
               const next =
-                same && !opts.fresh && cur.express ? { ...carried, express: cur.express } : carried;
+                same && !opts.fresh && cur.express ? { ...compte, express: cur.express } : compte;
               noteEdit();
               await savePlan(next);
               planRef.current = next;

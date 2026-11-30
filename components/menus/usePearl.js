@@ -5,6 +5,7 @@ import { InteractionManager } from 'react-native';
 import { peekShops, loadShops, subscribeShops } from '../../lib/shopsCache';
 import { requestOpenShop } from '../../lib/openShop';
 import { getSecureItem } from '../../services/secureStorage';
+import { prenomDuCompte } from '../../lib/menus/accueil';
 
 /** Vraies boutiques d'une catégorie (cache partagé). null = pas (encore) de donnée. */
 export function usePearlShops(slug, enabled = true) {
@@ -54,4 +55,26 @@ export function openShopFromMenus(navigation, shop) {
   try {
     navigation.navigate('acheter', { segment: 'boutiques', n: Date.now() });
   } catch {}
+}
+
+/** Prénom du compte connecté (profil enregistré sur l'appareil), '' sans compte. Relu à chaque `tick`. */
+export function useAccountFirstName(tick) {
+  const [name, setName] = useState('');
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const auth = await getSecureItem('KEY_AUTH');
+        const raw = auth ? await getSecureItem('KEY_PROFILE') : null;
+        const p = raw ? JSON.parse(raw) : null;
+        if (alive) setName(prenomDuCompte(p));
+      } catch {
+        if (alive) setName('');
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [tick]);
+  return name;
 }
