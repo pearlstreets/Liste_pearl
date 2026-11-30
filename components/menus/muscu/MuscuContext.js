@@ -24,7 +24,16 @@ import {
   saveMuscuActive,
 } from '../../../lib/menus/storage';
 import { activeMembers } from '../../../lib/menus/needs';
-import { cleanMuscu, muscuComplete, trainingWeekdays, setHourLang } from '../../../lib/menus/muscu';
+import {
+  cleanMuscu,
+  muscuComplete,
+  trainingWeekdays,
+  setHourLang,
+  addWater,
+  applyKcalAdvice,
+  undoKcalAdvice,
+} from '../../../lib/menus/muscu';
+import { skipDay, moveDay } from '../../../lib/menus/muscuMoves';
 import {
   ownedAt,
   nearestLoad,
@@ -78,6 +87,8 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   const pending = useRef({});
   const seqs = useRef({});
   const retryRef = useRef({ timer: null, tries: 0 });
+  // Écritures toujours refusées après 6 essais : bandeau « Sauvegarde impossible » (MuscuScreen).
+  const [saveFailed, setSaveFailed] = useState(false);
   const persist = useCallback((k, fn, v) => {
     const seq = (seqs.current[k] || 0) + 1;
     seqs.current[k] = seq;
@@ -87,12 +98,19 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         if (seqs.current[k] !== seq) return;
         if (ok) {
           delete pending.current[k];
-          if (!Object.keys(pending.current).length) retryRef.current.tries = 0;
+          if (!Object.keys(pending.current).length) {
+            retryRef.current.tries = 0;
+            setSaveFailed(false);
+          }
           return;
         }
         pending.current[k] = { fn, v };
         const rt = retryRef.current;
-        if (rt.timer || rt.tries >= 6) return;
+        if (rt.timer) return;
+        if (rt.tries >= 6) {
+          setSaveFailed(true);
+          return;
+        }
         rt.tries += 1;
         rt.timer = setTimeout(() => {
           rt.timer = null;
@@ -100,17 +118,37 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         }, 2000 * rt.tries);
       });
   }, []);
+  /** « Réessayer » du bandeau : toutes les écritures en attente repartent (6 nouveaux essais). */
+  const retrySave = useCallback(() => {
+    const rt = retryRef.current;
+    clearTimeout(rt.timer);
+    rt.timer = null;
+    rt.tries = 0;
+    for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
+  }, [persist]);
+
+  // Verres d'eau : affichés tout de suite, la fiche est écrite une fois les appuis finis (pas à chaque appui).
+  const waterTimer = useRef(null);
+  const flushWater = useCallback(() => {
+    if (!waterTimer.current) return;
+    clearTimeout(waterTimer.current);
+    waterTimer.current = null;
+    persist('muscu', saveMuscu, profileRef.current);
+  }, [persist]);
+
   useEffect(() => {
     const rt = retryRef.current;
-    const sub = AppState.addEventListener('change', () => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'active') flushWater();
       retryRef.current.tries = 0;
       for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
     });
     return () => {
       if (sub && sub.remove) sub.remove();
       clearTimeout(rt.timer);
+      flushWater();
     };
-  }, [persist]);
+  }, [persist, flushWater]);
 
   useEffect(() => {
     let vivant = true;
@@ -158,9 +196,50 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       const next = cleanMuscu({ ...profileRef.current, ...p });
       profileRef.current = next;
       setProfile(next);
+      // Écriture complète : les verres d'eau en attente partent avec.
+      clearTimeout(waterTimer.current);
+      waterTimer.current = null;
       persist('muscu', saveMuscu, next);
     },
     [persist]
+  );
+
+  /** +1 ou -1 verre d'eau (25 cl) aujourd'hui. */
+  const addWaterGlass = useCallback(
+    (delta) => {
+      const next = addWater(profileRef.current, dateKey(Date.now()), delta);
+      profileRef.current = next;
+      setProfile(next);
+      clearTimeout(waterTimer.current);
+      waterTimer.current = setTimeout(() => {
+        waterTimer.current = null;
+        persist('muscu', saveMuscu, profileRef.current);
+      }, 1200);
+    },
+    [persist]
+  );
+
+  /** Séance manquée « Passer » (date 'AAAA-MM-JJ'). */
+  const skipSession = useCallback(
+    (date) => patchProfile({ moves: skipDay(profileRef.current.moves, date, dateKey(Date.now())) }),
+    [patchProfile]
+  );
+  /** Séance manquée déplacée du jour `from` au jour `to` (journée du programme `dayId`). */
+  const moveSession = useCallback(
+    (from, to, dayId) =>
+      patchProfile({
+        moves: moveDay(profileRef.current.moves, from, to, dayId, dateKey(Date.now())),
+      }),
+    [patchProfile]
+  );
+  /** Conseil des pesées : appliquer l'ajustement calorique, ou l'annuler. */
+  const applyKcal = useCallback(
+    () => patchProfile(applyKcalAdvice(profileRef.current, dateKey(Date.now()))),
+    [patchProfile]
+  );
+  const undoKcal = useCallback(
+    () => patchProfile(undoKcalAdvice(profileRef.current)),
+    [patchProfile]
   );
 
   const setProgram = useCallback(
@@ -370,6 +449,13 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       isTrainingDay,
       bestHours,
       today,
+      saveFailed,
+      retrySave,
+      addWaterGlass,
+      skipSession,
+      moveSession,
+      applyKcal,
+      undoKcal,
     }),
     [
       ready,
@@ -403,6 +489,13 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       isTrainingDay,
       bestHours,
       today,
+      saveFailed,
+      retrySave,
+      addWaterGlass,
+      skipSession,
+      moveSession,
+      applyKcal,
+      undoKcal,
     ]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

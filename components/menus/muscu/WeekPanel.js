@@ -9,15 +9,11 @@ import NutritionPanel from './NutritionPanel';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import { animFor } from '../../../lib/menus/muscuAnim';
-import { A, TYPE, Card, BlackButton, TextLink, InfoLine } from './kit';
-import {
-  nextDay,
-  suggestSets,
-  dateKey,
-  weekPlan,
-  estimateMinutes,
-} from '../../../lib/menus/muscuTraining';
-import { hourLabel } from '../../../lib/menus/muscu';
+import { A, TYPE, Card, BlackButton, TextLink, InfoLine, Bar, IconBtn, ask } from './kit';
+import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
+import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
+import { tiredFor } from '../../../lib/menus/muscuSetup';
+import { movedWeekPlan, weekDates, nextFreeDay } from '../../../lib/menus/muscuMoves';
 
 const DAY_MS = 86400000;
 
@@ -72,6 +68,11 @@ export default function WeekPanel({ onOpenWorkout }) {
     regenerate,
     exerciseById,
     today,
+    recovery,
+    muscleName,
+    addWaterGlass,
+    skipSession,
+    moveSession,
   } = useMuscu();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
@@ -89,11 +90,17 @@ export default function WeekPanel({ onOpenWorkout }) {
     return out;
   }, [log, monday]);
 
-  // Séance prévue pour chaque jour d'entraînement à venir : la suivante du programme, puis la rotation.
+  // Séance prévue pour chaque jour d'entraînement à venir : la suivante du programme, puis la rotation
+  // (séances manquées déplacées ou passées comprises).
+  const moves = profile.moves;
+  const dates = useMemo(() => weekDates(monday), [monday]);
   const planned = useMemo(
-    () => weekPlan(program, log, weekdays, todayIdx, doneByDay),
-    [program, log, weekdays, todayIdx, doneByDay]
+    () => movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, moves, monday),
+    [program, log, weekdays, todayIdx, doneByDay, moves, monday]
   );
+  // Jour d'entraînement : séance prévue (ou jour choisi sans programme), sauf séance passée.
+  const trainAt = (i) =>
+    !!planned[i] || (weekdays.includes(i) && !(moves && moves[dates[i]] === 'rest'));
 
   useEffect(() => {
     setSel(todayIdx);
@@ -103,7 +110,7 @@ export default function WeekPanel({ onOpenWorkout }) {
   const isPast = sel < todayIdx;
   const done = doneByDay[sel] || null;
   const session = planned[sel] || null;
-  const isTrainDay = weekdays.includes(sel) || !!done;
+  const isTrainDay = trainAt(sel) || !!done;
   const dayLabel = t(`days.long.${sel}`);
 
   // Séries prescrites de la séance prévue (charges calées sur le matériel du lieu).
@@ -122,6 +129,42 @@ export default function WeekPanel({ onOpenWorkout }) {
     onOpenWorkout();
   };
 
+  // Séance manquée (jour passé, prévue, pas faite) : la faire aujourd'hui, ou la passer.
+  const missed = isPast && !done && !!session;
+  const todayFree = !active && !doneByDay[todayIdx];
+  const freeIdx = missed ? nextFreeDay(planned, doneByDay, todayIdx) : -1;
+  const moveTo = (i) => {
+    moveSession(dates[sel], dates[i], session.id);
+    setSel(i);
+  };
+  const doToday = () => {
+    // Muscles de cette séance encore fatigués : proposer le prochain jour libre.
+    const tired = tiredFor(session, recovery || {}, exerciseById);
+    if (!tired.length) {
+      moveTo(todayIdx);
+      return;
+    }
+    const muscles = tired.map((x) => muscleName(x.muscle)).join(', ');
+    const buttons = [{ text: t('muscu.wk_cancel'), style: 'cancel' }];
+    if (freeIdx >= 0)
+      buttons.push({
+        text: t('muscu.planning_onDay', { day: t(`days.long.${freeIdx}`) }),
+        onPress: () => moveTo(freeIdx),
+      });
+    buttons.push({ text: t('muscu.planning_todayAnyway'), onPress: () => moveTo(todayIdx) });
+    ask(
+      t('muscu.planning_tiredTitle'),
+      freeIdx >= 0
+        ? t('muscu.planning_tiredText', { muscles, day: t(`days.long.${freeIdx}`) })
+        : t('muscu.planning_tiredTextNoFree', { muscles }),
+      buttons
+    );
+  };
+
+  // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos).
+  const waterGoal = waterGoalL(profile, isTrainDay);
+  const glasses = waterOf(profile, today);
+
   const pills = Array.from({ length: 7 }, (_, i) => (
     <DayPill
       key={i}
@@ -129,7 +172,7 @@ export default function WeekPanel({ onOpenWorkout }) {
       a11y={t(`days.long.${i}`)}
       selected={i === sel}
       today={i === todayIdx}
-      state={doneByDay[i] ? 'done' : weekdays.includes(i) ? 'train' : 'rest'}
+      state={doneByDay[i] ? 'done' : trainAt(i) ? 'train' : 'rest'}
       onPress={() => setSel(i)}
     />
   ));
@@ -249,6 +292,24 @@ export default function WeekPanel({ onOpenWorkout }) {
           ))}
         </View>
         {isToday ? <BlackButton label={t('muscu.wk_start')} onPress={go} style={s.btn} /> : null}
+        {missed && (todayFree || freeIdx >= 0) ? (
+          <BlackButton
+            label={
+              todayFree
+                ? t('muscu.planning_doToday')
+                : t('muscu.planning_onDay', { day: t(`days.long.${freeIdx}`) })
+            }
+            onPress={todayFree ? doToday : () => moveTo(freeIdx)}
+            style={s.btn}
+          />
+        ) : null}
+        {missed ? (
+          <TextLink
+            label={t('muscu.planning_skip')}
+            onPress={() => skipSession(dates[sel])}
+            style={s.anyway}
+          />
+        ) : null}
       </Card>
     );
   } else {
@@ -262,7 +323,14 @@ export default function WeekPanel({ onOpenWorkout }) {
             label={t('muscu.av_today_sleep')}
             value={hourLabel(profile.sleepHour * 60)}
           />
-          <InfoLine label={t('muscu.av_today_water')} value={t('muscu.av_today_waterVal')} />
+          <InfoLine
+            label={t('muscu.planning_water')}
+            value={
+              waterGoal
+                ? t('muscu.planning_liters', { n: fmt(waterGoal) })
+                : t('muscu.av_today_waterVal')
+            }
+          />
           <InfoLine label={t('muscu.av_today_walk')} value={t('muscu.av_today_walkVal')} />
         </View>
         {isToday && program && program.days.length ? (
@@ -288,6 +356,37 @@ export default function WeekPanel({ onOpenWorkout }) {
         {isTrainDay ? t('muscu.trainDay') : t('muscu.restDay')}
       </Text>
       {sessionBlock}
+      {isToday && waterGoal ? (
+        <Card style={[s.card, s.waterCard]}>
+          <View style={s.row}>
+            <View style={{ flex: 1 }}>
+              <Text style={TYPE.label}>{t('muscu.planning_water')}</Text>
+              <Text style={s.waterVal}>
+                {t('muscu.planning_waterOf', {
+                  n: fmt(glasses * WATER_GLASS_L, 2),
+                  goal: fmt(waterGoal),
+                })}
+              </Text>
+              <Text style={s.sessionMeta}>{t('muscu.planning_glasses', { n: glasses })}</Text>
+            </View>
+            <IconBtn
+              name="remove"
+              label={t('muscu.planning_waterLess')}
+              onPress={() => (glasses > 0 ? addWaterGlass(-1) : null)}
+            />
+            <View style={{ width: 10 }} />
+            <IconBtn
+              name="add"
+              dark
+              label={t('muscu.planning_waterMore')}
+              onPress={() => addWaterGlass(1)}
+            />
+          </View>
+          <View style={{ marginTop: 12 }}>
+            <Bar value={glasses * WATER_GLASS_L} max={waterGoal} />
+          </View>
+        </Card>
+      ) : null}
       <View style={{ height: 18 }} />
       <NutritionPanel
         dayTraining={isTrainDay}
@@ -337,4 +436,6 @@ const s = StyleSheet.create({
   exSets: { fontSize: 13.5, color: A.muted, marginTop: 2 },
   btn: { marginTop: 14 },
   anyway: { alignSelf: 'center', marginTop: 12 },
+  waterCard: { marginTop: 12 },
+  waterVal: { ...TYPE.title, fontSize: 21, lineHeight: 26, marginTop: 4 },
 });

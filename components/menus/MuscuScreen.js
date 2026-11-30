@@ -2,10 +2,10 @@
 // volets (Ma semaine jour par jour, Programme, Progrès), les réglages, la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js.
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { View, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { A, AskHost, KeyboardDoneBar, SegmentTabs, ask } from './muscu/kit';
+import { A, AskHost, KeyboardDoneBar, SegmentTabs, TextLink, ask } from './muscu/kit';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
@@ -15,6 +15,18 @@ import WorkoutScreen from './muscu/WorkoutScreen';
 import { muscuComplete } from '../../lib/menus/muscu';
 
 const TABS = ['semaine', 'programme', 'progres'];
+
+/** Bandeau discret quand l'appareil refuse durablement d'écrire (stockage plein) : « Réessayer ». */
+function SaveBanner() {
+  const { saveFailed, retrySave, t } = useMuscu();
+  if (!saveFailed) return null;
+  return (
+    <View style={s.banner} accessibilityRole="alert">
+      <Text style={s.bannerTxt}>{t('muscu.planning_saveFailed')}</Text>
+      <TextLink label={t('muscu.planning_retry')} onPress={retrySave} style={s.bannerBtn} />
+    </View>
+  );
+}
 
 function Hub({ settingsTick }) {
   const { ready, t, profile, patchProfile, regenerate, program } = useMuscu();
@@ -115,6 +127,7 @@ function Hub({ settingsTick }) {
           />
         </View>
         <View style={s.body}>
+          <SaveBanner />
           {tab === 'semaine' ? <WeekPanel onOpenWorkout={openWorkout} /> : null}
           {tab === 'programme' ? <ProgramPanel /> : null}
           {tab === 'progres' ? <ProgressPanel /> : null}
@@ -153,4 +166,15 @@ const s = StyleSheet.create({
   },
   seg: { padding: 2 },
   body: { paddingHorizontal: 20, paddingTop: 8 },
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: A.rest,
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginBottom: 12,
+  },
+  bannerTxt: { flex: 1, fontSize: 13.5, color: A.ink, lineHeight: 18 },
+  bannerBtn: { marginLeft: 12 },
 });

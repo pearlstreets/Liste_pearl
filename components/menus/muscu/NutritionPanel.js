@@ -11,7 +11,7 @@ import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { useMuscu } from './MuscuContext';
 import { nextDay, estimateMinutes } from '../../../lib/menus/muscuTraining';
-import { A, TYPE, Card, Bar, ChipToggle, TextLink, MARCHE } from './kit';
+import { A, TYPE, Card, Bar, ChipToggle, TextLink, BlackButton, MARCHE } from './kit';
 import {
   muscuComplete,
   bodyStats,
@@ -21,6 +21,8 @@ import {
   recipesForMeal,
   proteinSwaps,
   weightTrend,
+  kcalApplicable,
+  kcalUndoable,
   hourLabel,
   clockLabel,
   currentWeight,
@@ -234,7 +236,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
   const needs = useMemo(() => (ready ? muscuNeeds(v) : null), [ready, v]);
   const hasBothDays = !controlled && !!v && v.trainDays > 0 && v.trainDays < 7;
   const isTraining = v ? (v.trainDays >= 7 ? true : v.trainDays === 0 ? false : training) : false;
-  const { dayName, program, log } = useMuscu();
+  const { dayName, program, log, today, applyKcal, undoKcal } = useMuscu();
   const nextSession = useMemo(
     () => sessionDay || nextDay(program, log),
     [sessionDay, program, log]
@@ -251,7 +253,10 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
     [ready, v, isTraining, diets, excluded, sessionMin]
   );
   const dayNeeds = needs ? (isTraining ? needs.train : needs.rest) : null;
-  const trend = useMemo(() => (v ? weightTrend(v) : null), [v]);
+  const trend = useMemo(() => (v ? weightTrend(v, today) : null), [v, today]);
+  // Conseil des pesées applicable (assez de pesées, une fois par 14 jours) et « Annuler » possible.
+  const applicable = useMemo(() => (v ? kcalApplicable(v, today) : null), [v, today]);
+  const undoable = useMemo(() => (v ? kcalUndoable(v, today) : false), [v, today]);
   // Total des repas prévus du jour, le même sens quel que soit le jour choisi (rien n'est saisi ici).
   const eatenAll = useMemo(() => {
     const sum = (k) => day.reduce((n, x) => n + x.total[k], 0);
@@ -583,9 +588,35 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
                     perWeek: (trend.perWeek > 0 ? '+' : '') + fmt(trend.perWeek),
                   })}
                 </Text>
-                <Text style={s.trendAdvice}>
-                  {t(`muscu.advice_${trend.advice}`, { n: Math.abs(trend.kcalAdjust) })}
-                </Text>
+                {undoable ? (
+                  <Text style={s.trendAdvice}>
+                    {t('muscu.planning_kcalApplied', {
+                      n: (v.kcalOffset > 0 ? '+' : '') + fmt(v.kcalOffset),
+                    })}
+                  </Text>
+                ) : trend.confidence ? (
+                  <Text style={s.trendAdvice}>
+                    {t(`muscu.advice_${trend.advice}`, { n: Math.abs(trend.kcalAdjust) })}
+                  </Text>
+                ) : (
+                  <Text style={s.trendAdvice}>{t('muscu.planning_trendMore')}</Text>
+                )}
+                {applicable && !undoable ? (
+                  <BlackButton
+                    label={t('muscu.planning_kcalApply', {
+                      n: (applicable.kcal > 0 ? '+' : '') + fmt(applicable.kcal),
+                    })}
+                    onPress={applyKcal}
+                    style={{ marginTop: 12 }}
+                  />
+                ) : null}
+                {undoable ? (
+                  <TextLink
+                    label={t('muscu.planning_kcalUndo')}
+                    onPress={undoKcal}
+                    style={{ marginTop: 8 }}
+                  />
+                ) : null}
               </Card>
             </>
           ) : null}
