@@ -1,6 +1,6 @@
 import React from "react";
 import { resolveCategoryId } from "../../services/products";
-import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente } from "../../lib/panier";
+import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier } from "../../lib/panier";
 import { plafonner, ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus, champsVariantePanier } from "../../lib/variantes";
 import { clearCart, placeOrder, getMarketplaceOrderStatuses } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
@@ -56,6 +56,23 @@ import { useCommandes } from "./orders/useCommandes";
 import { ListeCommandes } from "./orders/HistoriqueCommandes";
 import { DetailCommande } from "./orders/DetailCommande";
 import { prendreCommandeAOuvrir, trouverCommande, EVENEMENT_OUVRIR } from "../../services/pushToucher";
+import { sousCategorie } from "../../lib/sousCategorie";
+import { getAvailableCouponsApi, validateCouponApi } from "../../services/coupons";
+import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles } from "./parcours/logique";
+import { useInfosBoutiques, useSuggestions, useCreneauxApi, useEstimationLivraison, lireCatalogue } from "./parcours/hooks";
+import BandeauMinimum from "./parcours/BandeauMinimum";
+import LigneProduit from "./parcours/LigneProduit";
+import FeuilleEtAvecCeci from "./parcours/FeuilleEtAvecCeci";
+import ModeLivraison from "./parcours/ModeLivraison";
+import Creneaux from "./parcours/Creneaux";
+import InstructionsLivraison from "./parcours/InstructionsLivraison";
+import CarteRetrait from "./parcours/CarteRetrait";
+import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe } from "./parcours/Recapitulatif";
+import { ps } from "./parcours/styles";
+
+// Digicode, interphone, étage et commentaire par adresse (l'adresse
+// enregistrée n'a pas ces champs) : gardés sur l'appareil.
+const KEY_INSTRUCTIONS_ADRESSE = 'PL_INSTRUCTIONS_ADRESSE';
 
 const SEARCH_MAP = require('../../data/search-map.json');
 
@@ -121,7 +138,9 @@ const CartScreen = ({ isAuth }) => {
   const [addressPickerVisible, setAddressPickerVisible] = React.useState(false);
   // Formulaire « ce qui manque » ouvert par le bouton Continuer du panier.
   const [addrFormVisible, setAddrFormVisible] = React.useState(false);
-  const [addrForm, setAddrForm] = React.useState({ first_name: '', last_name: '', phone_code: '+33', phone_number: '', house_building: '', pincode: '', city: '', countryFlag: 'FR', lat: null, lang: null });
+  const [addrForm, setAddrForm] = React.useState({ first_name: '', last_name: '', phone_code: '+33', phone_number: '', house_building: '', road_area_colony: '', pincode: '', city: '', countryFlag: 'FR', lat: null, lang: null });
+  // Digicode, interphone, étage, commentaire du formulaire d'adresse.
+  const [addrInstr, setAddrInstr] = React.useState({});
   const [addrSaving, setAddrSaving] = React.useState(false);
   const [addrSugg, setAddrSugg] = React.useState([]);
   const addrSuggTimer = React.useRef(null);
@@ -259,9 +278,10 @@ const CartScreen = ({ isAuth }) => {
     setAddrForm({
       first_name: p.prenom || p.firstName || '', last_name: p.nom || p.lastName || '',
       ...decouperTelephone(p.phone, p.country),
-      house_building: p.address || '', pincode: p.postalCode || '', city: p.city || '',
+      house_building: p.address || '', road_area_colony: p.addressSupplement || '', pincode: p.postalCode || '', city: p.city || '',
       countryFlag: (COUNTRIES.find(c => c.name === p.country)?.code || 'FR'), lat: null, lang: null,
     });
+    setAddrInstr({});
     setAddrSugg([]);
     // iOS n'empile pas deux Modal : la feuille « Confirmer » se ferme d'abord,
     // le formulaire suit, puis la feuille revient à la fermeture du formulaire.
@@ -304,16 +324,20 @@ const CartScreen = ({ isAuth }) => {
     }
     setAddrSaving(true);
     try {
+      // Étage : seul champ d'accès que l'adresse enregistrée sait garder.
+      const etage = etageNumerique(addrInstr.etage);
       const cree = await createAddress({
         first_name: addrForm.first_name.trim(), last_name: addrForm.last_name.trim(),
         phone_code: (addrForm.phone_code || '').trim() || '+33', phone_number: addrForm.phone_number.trim(),
-        house_building: addrForm.house_building.trim(), road_area_colony: '',
+        house_building: addrForm.house_building.trim(), road_area_colony: (addrForm.road_area_colony || '').trim(),
         pincode: addrForm.pincode.trim(), city: addrForm.city.trim(), state: '',
         address_type: 'home', countryFlag: addrForm.countryFlag || 'FR',
         lat: addrForm.lat, lang: addrForm.lang,
+        ...(etage !== null ? { floor: etage } : {}),
       });
       const newId = cree && (cree.id || (cree.data && cree.data.id));
       if (!newId) throw new Error('refus');
+      changerInstructions(addrInstr, newId);
       setSelectedAddressId(newId);
       await loadAddresses();
       setAddrFormVisible(false);
@@ -323,6 +347,126 @@ const CartScreen = ({ isAuth }) => {
     setAddrSaving(false);
   };
   const totalPrice = cartItems.reduce((sum, it, i) => selectedCart[i] ? sum + (Number(it.price || 0) * Number(it.qty || 1)) : sum, 0);
+
+  // ===== Parcours de commande (screens/cart/parcours/) =====
+  // Étape de la feuille « Confirmer » : 'livraison' (mode, adresse, créneau)
+  // puis 'recap' (articles, code promo, frais, CGV, paiement).
+  const [etape, setEtape] = React.useState('livraison');
+  const [etAvecCeciVisible, setEtAvecCeciVisible] = React.useState(false);
+  const [cgvAcceptees, setCgvAcceptees] = React.useState(false);
+  // Boutiques des articles cochés : sous-total, catégorie, vraie boutique.
+  const groupesCoches = React.useMemo(() => {
+    const parCle = new Map();
+    cartItems.forEach((it, i) => {
+      if (!selectedCart[i] || !it) return;
+      const cle = it.companyId != null ? 'c' + it.companyId : 's' + (it.shop || '__other__');
+      if (!parCle.has(cle)) parCle.set(cle, { cle, shop: it.shop || '', companyId: it.companyId != null ? it.companyId : null, category: it.category || 'product_purchase', sousTotal: 0, quantite: 0 });
+      const g = parCle.get(cle);
+      g.sousTotal += Number(it.price || 0) * Number(it.qty || 1);
+      g.quantite += Number(it.qty || 1);
+    });
+    return [...parCle.values()];
+  }, [cartItems, selectedCart]);
+  const infosBoutiques = useInfosBoutiques(cartItems.map((it) => it && it.companyId));
+  const sousMinimum = React.useMemo(() => boutiquesSousMinimum(groupesCoches, infosBoutiques), [groupesCoches, infosBoutiques]);
+  const suggestions = useSuggestions(isAuth ? groupesCoches.filter((g) => g.companyId != null) : [], cartItems);
+  const boutiquesCommande = React.useMemo(() => groupesCoches.map((g) => {
+    const info = g.companyId != null ? infosBoutiques[String(g.companyId)] : null;
+    return {
+      cle: g.cle, nom: g.shop === '__other__' || !g.shop ? t('cart.otherShop') : g.shop,
+      minimum: info ? info.minimum : null, preparationRetrait: info ? info.preparationRetrait : null,
+      adresse: info ? info.adresse : '', lat: info ? info.lat : null, lng: info ? info.lng : null,
+    };
+  }), [groupesCoches, infosBoutiques, t]);
+  // Frais et délai de la course estimés par l'API (même barème que la
+  // création de la course) ; 9,99 indicatifs comme avant s'ils sont inconnus.
+  const estimation = useEstimationLivraison({ actif: confirmVisible && orderMode === 'delivery', addressId: selectedAddressId, boutiques: boutiquesCommande });
+  const fraisLivraison = estimation && estimation.frais != null ? estimation.frais : 9.99;
+  // Créneaux de l'API du jour choisi ; repli sur les créneaux générés dans
+  // l'app (deliverySlots) si l'API échoue ou ne renvoie rien.
+  const joursLongs = React.useMemo(() => deliveryDays.map((d) => ({ ...d, long: libelleJourLong(d.date, i18n.language, `${d.dayName} ${d.sub}`) })), [deliveryDays, i18n.language]);
+  const jourChoisi = deliveryDays[selectedDateIndex];
+  const creneauxApi = useCreneauxApi({
+    actif: confirmVisible && !!isAuth,
+    date: jourChoisi ? dateIso(jourChoisi.date) : null,
+    companyIds: groupesCoches.map((g) => g.companyId),
+  });
+  const creneauxAffiches = choisirCreneaux(creneauxApi.creneaux, deliverySlots).creneaux;
+  const creneauxCle = creneauxApi.chargement ? '' : creneauxAffiches.join('|');
+  React.useEffect(() => {
+    if (!creneauxCle) return;
+    const liste = creneauxCle.split('|');
+    setSelectedSlot((prev) => (prev && liste.includes(prev) ? prev : liste[0] || null));
+  }, [creneauxCle]);
+  // Instructions d'accès par adresse (digicode, interphone, étage, commentaire).
+  const [instructionsParAdresse, setInstructionsParAdresse] = React.useState({});
+  React.useEffect(() => {
+    AsyncStorage.getItem(KEY_INSTRUCTIONS_ADRESSE)
+      .then((raw) => { const o = raw ? JSON.parse(raw) : null; if (o && typeof o === 'object') setInstructionsParAdresse(o); })
+      .catch(() => {});
+  }, []);
+  const instructions = (selectedAddressId != null && instructionsParAdresse[String(selectedAddressId)]) || {};
+  const changerInstructions = React.useCallback((valeurs, adresseId) => {
+    const id = adresseId != null ? adresseId : selectedAddressId;
+    if (id == null) return;
+    setInstructionsParAdresse((prev) => {
+      const next = { ...prev, [String(id)]: valeurs };
+      AsyncStorage.setItem(KEY_INSTRUCTIONS_ADRESSE, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
+  }, [selectedAddressId]);
+  const instructionsCourse = fusionnerInstructions(
+    { ...instructions, etage: instructions.etage || (selectedAddress && selectedAddress.floor != null ? String(selectedAddress.floor) : '') },
+    { digicode: t('commande.digicode'), interphone: t('commande.interphone'), etage: t('commande.etage') },
+  );
+  // Code promo (commandes Marketplace payées par carte, en retrait : la route
+  // order/create le revalide ; la course de livraison n'en prend pas).
+  const [coupon, setCoupon] = React.useState(null); // { code, companyId, remise }
+  const [couponVerif, setCouponVerif] = React.useState(false);
+  const [couponErreur, setCouponErreur] = React.useState('');
+  const [codesDispo, setCodesDispo] = React.useState([]);
+  const [chargementCodes, setChargementCodes] = React.useState(false);
+  const remiseCoupon = coupon ? Number(coupon.remise) || 0 : 0;
+  const signatureSansCode = signaturePanier(cartItems.filter((_, i) => selectedCart[i]), orderMode);
+  React.useEffect(() => { setCoupon(null); setCouponErreur(''); }, [signatureSansCode]);
+  const appliquerCode = React.useCallback(async (code) => {
+    setCouponVerif(true); setCouponErreur('');
+    let message = '';
+    try {
+      for (const g of groupesCoches) {
+        if (g.companyId == null) continue;
+        let r = null;
+        try { r = await validateCouponApi({ couponCode: code, companyId: g.companyId, subtotal: Number(g.sousTotal.toFixed(2)), quantity: g.quantite }); } catch (_) {}
+        const d = r && r.data;
+        if (r && r.status && d && d.valid !== false) {
+          setCoupon({ code: d.couponCode || code, companyId: g.companyId, remise: Number(d.discount_amount) || 0 });
+          return;
+        }
+        if (!message && r && r.message) message = String(r.message);
+      }
+      setCouponErreur(message || t('commande.codeRefuse'));
+    } finally { setCouponVerif(false); }
+  }, [groupesCoches, t]);
+  const voirCodes = React.useCallback(async () => {
+    setChargementCodes(true);
+    const vus = new Set(); const out = [];
+    for (const g of groupesCoches) {
+      if (g.companyId == null) continue;
+      try {
+        (await getAvailableCouponsApi(g.companyId)).forEach((c) => {
+          const code = c && (c.couponCode || c.code);
+          if (code && !vus.has(code)) { vus.add(code); out.push({ code, nom: c.couponName || c.name || '' }); }
+        });
+      } catch (_) {}
+    }
+    setCodesDispo(out); setChargementCodes(false);
+  }, [groupesCoches]);
+  const ouvrirConfirm = React.useCallback(() => {
+    setPopup(null); setEtape('livraison'); setCgvAcceptees(false); setConfirmVisible(true);
+  }, []);
+  // Remplacement d'un article (« Changer ») par un produit de sa boutique.
+  const [remplacement, setRemplacement] = React.useState(null); // { index, item, data }
+  const remplacementRef = React.useRef(null);
 
   const loadCart = React.useCallback(async () => {
     try {
@@ -351,7 +495,7 @@ const CartScreen = ({ isAuth }) => {
     loadOrders();
     if (veutConfirmerRef.current) {
       veutConfirmerRef.current = false;
-      setTimeout(() => { setPopup(null); setConfirmVisible(true); }, 450);
+      setTimeout(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
     }
   }, [isAuth, loadOrders]);
 
@@ -463,7 +607,7 @@ const CartScreen = ({ isAuth }) => {
   // de doublon).
   const buildDeliveryOrderArgs = React.useCallback(async (orderId) => {
     const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
-    const deliveryFee = orderMode === 'delivery' ? 9.99 : 0;
+    const deliveryFee = orderMode === 'delivery' ? fraisLivraison : 0;
     const subtotal = selectedItems.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
     const shops = [...new Set(selectedItems.map(i => i.shop).filter(Boolean))];
     const selectedDay = deliveryDays[selectedDateIndex];
@@ -481,13 +625,15 @@ const CartScreen = ({ isAuth }) => {
       items: selectedItems, total: subtotal + deliveryFee, deliveryFee,
       slot: selectedSlot || '', deliveryDate: deliveryDateLabel, mode: 'delivery',
       tip: orderMode === 'delivery' ? (deliveryTip || 0) : 0,
+      // Digicode, interphone, étage, commentaire : instructions de la course.
+      deliveryInfo: instructionsCourse,
     };
-  }, [cartItems, selectedCart, orderMode, deliveryDays, selectedDateIndex, deliveryAddress, selectedAddressId, selectedAddress, selectedSlot, deliveryTip]);
+  }, [cartItems, selectedCart, orderMode, deliveryDays, selectedDateIndex, deliveryAddress, selectedAddressId, selectedAddress, selectedSlot, deliveryTip, fraisLivraison, instructionsCourse]);
 
   const placeOrder = React.useCallback(async (backendOrderIds = [], opts = {}) => {
     const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
     if (selectedItems.length === 0) return null;
-    const deliveryFee = orderMode === 'delivery' ? 9.99 : 0;
+    const deliveryFee = orderMode === 'delivery' ? fraisLivraison : 0;
     const selectedDay = deliveryDays[selectedDateIndex];
     const deliveryDateLabel = selectedDay ? ((selectedDay.dayName || selectedDay.label) + ' ' + selectedDay.sub) : '';
     const orderId = opts.orderId || Date.now();
@@ -554,7 +700,7 @@ const CartScreen = ({ isAuth }) => {
     setPlacedOrder({ items: commandes, total: subtotal + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     loadOrders();
     return order;
-  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t]);
+  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison]);
 
   // ===== Option A — paiement carte réel (le PRO reçoit la commande payée) =====
   const [cardModalVisible, setCardModalVisible] = React.useState(false);
@@ -579,9 +725,11 @@ const CartScreen = ({ isAuth }) => {
   // re-tap reprend les MÊMES commandes au lieu d'en recréer. Si le contenu
   // change vraiment, elles sont ignorées au tap : de nouvelles commandes cohérentes
   // sont créées (jamais payer une sélection périmée).
+  // Code promo appliqué : il fait partie de la commande (autre code = autres commandes).
+  const modeSignature = orderMode + (coupon ? '#' + coupon.code : '');
   const signatureCommande = React.useMemo(
-    () => signaturePanier(cartItems.filter((_, i) => selectedCart[i]), orderMode),
-    [cartItems, selectedCart, orderMode]
+    () => signaturePanier(cartItems.filter((_, i) => selectedCart[i]), modeSignature),
+    [cartItems, selectedCart, modeSignature]
   );
   const enAttenteLuRef = React.useRef(false);
   React.useEffect(() => {
@@ -672,6 +820,7 @@ const CartScreen = ({ isAuth }) => {
         }
         const body = {};
         if (orderMode === 'delivery' && selectedAddressId) body.address_id = selectedAddressId;
+        if (coupon && String(coupon.companyId) === k) body.coupon_code = coupon.code;
         const oc = await createOrderApi(companyId, categoryOf[k], body);
         const orderId = (oc && (oc.order_id || (oc.data && oc.data.order_id))) || null;
         if (!oc || oc.status === false || !orderId) throw Object.assign(new Error((oc && oc.message) || 'order/create'), { refus: oc });
@@ -689,13 +838,13 @@ const CartScreen = ({ isAuth }) => {
     }
     // Total INDICATIF : sous-total des prix catalogue réels (pas de frais inventés).
     // Le montant final (frais boutique/taxes) est calculé et débité côté serveur.
-    const grand = eligible.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
-    setPendingPayment({ orders, totalLabel: fmtPrice(grand), sig: signaturePanier(selectedItems, orderMode) });
+    const grand = Math.max(0, eligible.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0) - remiseCoupon);
+    setPendingPayment({ orders, totalLabel: fmtPrice(grand), sig: signaturePanier(selectedItems, modeSignature) });
     // NE PAS ouvrir le modal ici : la feuille "Confirmer" est encore présentée et
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t]);
+  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature]);
 
   // Paiement réussi → on rejoue la confirmation LOCALE existante (historique +
   // course livreur + tracker), INCHANGÉE. La commande pro est désormais payée.
@@ -736,7 +885,7 @@ const CartScreen = ({ isAuth }) => {
   // d'abord, le détail suit 300 ms plus tard. Paiement en cours : jamais
   // interrompu, la commande s'ouvre dès que la fenêtre de paiement se ferme.
   const autreModaleOuverte = React.useRef(false);
-  autreModaleOuverte.current = orderVisible || confirmVisible || shopProductsVisible || addressPickerVisible || addrFormVisible
+  autreModaleOuverte.current = orderVisible || confirmVisible || etAvecCeciVisible || shopProductsVisible || addressPickerVisible || addrFormVisible
     || cartSearchVisible || mesCommandes.reorderVisible || mesCommandes.allOrdersVisible;
   const paiementEnCoursRef = React.useRef(false);
   paiementEnCoursRef.current = cardModalVisible;
@@ -745,7 +894,7 @@ const CartScreen = ({ isAuth }) => {
     setVue('commandes');
     if (autreModaleOuverte.current) {
       setOrderVisible(false); setPlacedOrder(null);
-      setConfirmVisible(false); setShopProductsVisible(false);
+      setConfirmVisible(false); setShopProductsVisible(false); setEtAvecCeciVisible(false);
       setAddressPickerVisible(false); setAddrFormVisible(false); setCartSearchVisible(false);
       mesCommandes.setReorderVisible(false); mesCommandes.setAllOrdersVisible(false);
       setTimeout(() => setDetailOrder(order), 300);
@@ -787,6 +936,73 @@ const CartScreen = ({ isAuth }) => {
     loadOrders();
     setTimeout(() => setDetailOrder(order), 300);
   }, [placedOrder, loadOrders]);
+
+  // « Et avec ceci ? » : produit de la boutique ajouté au panier, coché
+  // (même fiche que l'ajout depuis l'onglet Boutiques).
+  const ajouterSuggestion = React.useCallback(async (p) => {
+    const g = suggestions && suggestions.groupe;
+    if (!p || !g) return;
+    const ligne = {
+      name: p.name, detail: sousCategorie(p) || p.description || '', unitPrice: '', qty: 1,
+      price: p.price || 0, shop: g.shop, shopId: g.companyId, productId: p.id, companyId: g.companyId,
+      image: p.image || '', category: g.category || 'product_purchase',
+    };
+    const updated = ajouterAuPanier(cartItems, [ligne]);
+    const idx = updated.findIndex((it) => it && it.productId != null && String(it.productId) === String(p.id));
+    setCartItems(updated);
+    setSelectedCart((prev) => {
+      const next = { ...prev };
+      if (idx >= 0) next[idx] = true;
+      return next;
+    });
+    try { await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated)); } catch (_) {}
+    DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+  }, [cartItems, suggestions]);
+  const finaliserCommande = React.useCallback(() => {
+    if (!isAuth) { veutConfirmerRef.current = true; DeviceEventEmitter.emit('OPEN_AUTH'); return; }
+    if (suggestions && suggestions.produits && suggestions.produits.length >= 2) { setEtAvecCeciVisible(true); return; }
+    ouvrirConfirm();
+  }, [isAuth, suggestions, ouvrirConfirm]);
+
+  // « Changer » : la recherche de produits de la boutique s'ouvre, le produit
+  // choisi remplace l'article (même quantité, même boutique, même coche).
+  const changerArticle = React.useCallback(async (index) => {
+    const item = cartItems[index];
+    if (!item) return;
+    let data;
+    if (item.companyId != null) {
+      const catalogue = await lireCatalogue(item.category, item.companyId);
+      data = (Array.isArray(catalogue) ? catalogue : []).filter((p) => p && p.id != null
+        && String(p.id) !== String(item.productId) && !p.surPlaceSeul
+        && !(p.options && Array.isArray(p.options.options) && p.options.options.length > 0));
+    }
+    const r = { index, item, data };
+    remplacementRef.current = r;
+    setRemplacement(r);
+    setCartSearchShop(item.shop || '');
+    setCartSearchVisible(true);
+  }, [cartItems]);
+  const remplacerArticle = React.useCallback(async (r, product) => {
+    const ancien = cartItems[r.index];
+    if (!ancien || !product) return;
+    const vraieFiche = ancien.companyId != null && r.data && product.id != null;
+    const ligne = {
+      name: product.name,
+      detail: product.detail || product.subtitle || '',
+      unitPrice: product.unitPrice || product.pricePerKg || '',
+      qty: ancien.qty || 1,
+      price: product.price || 0,
+      shop: ancien.shop,
+      image: product.image || '',
+      ...(vraieFiche
+        ? { productId: product.id, companyId: ancien.companyId, shopId: ancien.shopId != null ? ancien.shopId : ancien.companyId, category: ancien.category || 'product_purchase' }
+        : champsCommande(product)),
+    };
+    const updated = cartItems.map((it, i) => (i === r.index ? ligne : it));
+    setCartItems(updated);
+    try { await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated)); } catch (_) {}
+    DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+  }, [cartItems]);
 
   // Group cart items by shop (must be before early return to respect hooks order)
   const groupedCart = React.useMemo(() => {
@@ -871,447 +1087,13 @@ const CartScreen = ({ isAuth }) => {
     );
   }
 
-  return (
-    <View style={cartStyles.screen}>
-    <SafeAreaView style={cartStyles.screen} edges={['top']}>
-      {/* Header avec titre + poubelle */}
-      <View style={cartStyles.header}>
-        <View style={cartStyles.headerRow}>
-          <View style={{ flex: 1 }}>
-            <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
-            {vue !== 'commandes' ? <Text style={cartStyles.subtitle}>{t('counts.items', { count: cartItems.reduce((s, it) => s + Number(it.qty || 1), 0) })}</Text> : null}
-          </View>
-          {vue === 'panier' ? (
-          <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
-            <Ionicons name="trash-outline" size={19} color={THEME.danger} />
-          </TouchableOpacity>
-          ) : null}
-        </View>
-      </View>
-      {segmentVue}
-      {vue === 'commandes' ? listeCommandes : (<>
-      <FlatList
-        data={groupedCart}
-        keyExtractor={(item, i) => item.shop + i}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
-        renderItem={({ item: group }) => {
-          const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
-          const someSelected = group.items.some(it => selectedCart[it._originalIndex]);
-          return (
-          <View style={[cartStyles.card, someSelected && cartStyles.cardOn]}>
-            {/* Shop header - shown once */}
-            <TouchableOpacity activeOpacity={0.7} onPress={() => toggleShopSelection(group)}
-              style={cartStyles.shopHead}>
-              <TouchableOpacity onPress={() => toggleShopSelection(group)} activeOpacity={0.7} hitSlop={{top:8,bottom:8,left:8,right:8}}>
-                <View style={[cartStyles.check, someSelected && cartStyles.checkOn]}>
-                  {someSelected ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
-                </View>
-              </TouchableOpacity>
-              <View style={cartStyles.shopIcon}>
-                <Ionicons name="storefront" size={18} color={THEME.brand} />
-              </View>
-              <View style={{flex:1}}>
-                <Text style={cartStyles.shopName}>{group.shop}</Text>
-                <Text style={cartStyles.shopMeta}>
-                  {t('counts.items', { count: group.items.reduce((s, it) => s + Number(it.qty || 1), 0) })} • {fmtPrice(group.items.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}
-                </Text>
-              </View>
-            </TouchableOpacity>
-
-            {/* Products in this shop */}
-            {group.items.map((item, pi) => {
-              const idx = item._originalIndex;
-              return (
-              <TouchableOpacity key={idx} activeOpacity={0.9} onPress={() => setSelectedCart(prev => ({...prev, [idx]: !prev[idx]}))}
-                style={[cartStyles.productRow, pi < group.items.length - 1 && cartStyles.productDivider]}>
-                <TouchableOpacity onPress={() => setSelectedCart(prev => ({...prev, [idx]: !prev[idx]}))} activeOpacity={0.7} hitSlop={{top:8,bottom:8,left:8,right:8}}>
-                  <View style={[cartStyles.check, !!selectedCart[idx] && cartStyles.checkOn]}>
-                    {!!selectedCart[idx] ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
-                  </View>
-                </TouchableOpacity>
-                <View style={{ marginLeft: 10 }}>
-                  <ProductImage uri={item.image} name={item.name || item.title} size={44} />
-                </View>
-                <View style={cartStyles.productBody}>
-                  <Text style={cartStyles.productName}>{t('productNames.' + (item.name || item.title), { defaultValue: item.name || item.title })}</Text>
-                  {item.variant && item.variant.title ? <Text style={cartStyles.productDetail} numberOfLines={1}>{String(item.variant.title)}</Text> : null}
-                  {item.detail ? <Text style={cartStyles.productDetail} numberOfLines={1}>{libelleDetail(item.detail, t)}</Text> : null}
-                  <View style={cartStyles.stepper}>
-                    <RepeatButton onPress={() => updateQty(idx, -1)} onLongAction={() => updateQty(idx, -1)} style={cartStyles.stepBtn}>
-                      <Ionicons name="remove" size={16} color={THEME.ink} />
-                    </RepeatButton>
-                    <Text style={cartStyles.stepQty}>{item.qty || 1}</Text>
-                    <RepeatButton onPress={() => updateQty(idx, 1)} onLongAction={() => updateQty(idx, 1)} style={cartStyles.stepBtn}>
-                      <Ionicons name="add" size={16} color={THEME.ink} />
-                    </RepeatButton>
-                  </View>
-                </View>
-                <View style={cartStyles.productSide}>
-                  <Text style={cartStyles.productPrice}>
-                    {fmtPrice(Number(item.price || 0) * Number(item.qty || 1))}
-                  </Text>
-                  {item.unitPrice ? <Text style={cartStyles.productUnit}>{item.unitPrice}</Text> : null}
-                  <TouchableOpacity onPress={() => removeFromCart(idx)} activeOpacity={0.8} style={cartStyles.productDelBtn}>
-                    <Ionicons name="trash-outline" size={15} color={THEME.danger} />
-                  </TouchableOpacity>
-                </View>
-              </TouchableOpacity>
-              );
-            })}
-
-            {/* Bouton ajouter produit */}
-            <TouchableOpacity
-              onPress={() => openShopProducts(group.shop)}
-              activeOpacity={0.85}
-              style={cartStyles.addMoreBtn}
-            >
-              <Ionicons name="add-circle-outline" size={18} color={THEME.brandDark} />
-              <Text style={cartStyles.addMoreTxt}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
-            </TouchableOpacity>
-
-            {/* Shop subtotal */}
-            <View style={cartStyles.subtotalRow}>
-              <Text style={cartStyles.subtotalLabel}>{t('counts.items', { count: group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.qty || 1), 0) })}</Text>
-              <Text style={cartStyles.subtotalValue}>{fmtPrice(group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}</Text>
-            </View>
-          </View>
-          );
-        }}
-      />
-      {Object.values(selectedCart).some(v => v) && (
-      <View style={cartStyles.bottomWrap}>
-        <View style={cartStyles.bottomRow}>
-          <Text style={cartStyles.bottomCount}>{t('productsScreen.productsTotal')}</Text>
-          <Text style={cartStyles.bottomCountVal}>{cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0)}</Text>
-        </View>
-        <View style={[cartStyles.bottomRow, { marginTop: 6 }]}>
-          <Text style={cartStyles.bottomTotalLabel}>{t('cart.subtotal')}</Text>
-          <Text style={cartStyles.bottomTotalVal}>{fmtPrice(totalPrice)}</Text>
-        </View>
-        <TouchableOpacity activeOpacity={0.9} onPress={() => { if (!isAuth) { veutConfirmerRef.current = true; DeviceEventEmitter.emit('OPEN_AUTH'); return; } setPopup(null); setConfirmVisible(true); }} style={cartStyles.cta}>
-          <Ionicons name="bicycle" size={20} color={MARCHE.blanc} />
-          <Text style={cartStyles.ctaTxt}>{t('cart.confirmOrder')}</Text>
-        </TouchableOpacity>
-      </View>
-      )}
-      </>)}
-
-      {/* Modal de confirmation de commande */}
-      <Modal onRequestClose={() => setConfirmVisible(false)} visible={confirmVisible} animationType="slide" transparent={true}>
-        <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-        <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 36 }]}>
-            {/* Header */}
-            <View style={cartStyles.sheetGrabber} />
-            <View style={cartStyles.sheetHeader}>
-              <Text style={cartStyles.sheetTitle}>{t('cart.confirmOrder')}</Text>
-              <TouchableOpacity onPress={() => setConfirmVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
-                <Ionicons name="close" size={20} color={THEME.muted} />
-              </TouchableOpacity>
-            </View>
-            {/* Toggle Livraison / Click & Collect */}
-            <View style={cartStyles.segment}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => setOrderMode('delivery')}
-                style={[cartStyles.segBtn, orderMode === 'delivery' && cartStyles.segBtnOn]}
-              >
-                <Ionicons name="bicycle-outline" size={16} color={orderMode === 'delivery' ? THEME.terra : THEME.muted} />
-                <Text style={[cartStyles.segTxt, orderMode === 'delivery' && cartStyles.segTxtOn]}>{t('cart.delivery')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => setOrderMode('collect')}
-                style={[cartStyles.segBtn, orderMode === 'collect' && cartStyles.segBtnOn]}
-              >
-                <Ionicons name="bag-handle-outline" size={16} color={orderMode === 'collect' ? THEME.terra : THEME.muted} />
-                <Text style={[cartStyles.segTxt, orderMode === 'collect' && cartStyles.segTxtOn]}>{t('productsScreen.clickAndCollect')}</Text>
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView style={{paddingHorizontal:20, marginTop:4}} contentContainerStyle={{paddingBottom:10}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              {/* Résumé par magasin */}
-              {(() => {
-                const selected = cartItems.map((it, idx) => ({...it, _origIdx: idx})).filter((_, i) => selectedCart[i]);
-                const grouped = {};
-                selected.forEach(it => {
-                  const shop = it.shop || '__other__';
-                  if (!grouped[shop]) grouped[shop] = [];
-                  grouped[shop].push(it);
-                });
-                return Object.entries(grouped).map(([shop, items], si) => (
-                  <View key={si} style={cartStyles.shopBlock}>
-                    <View style={cartStyles.shopBlockHead}>
-                      <Ionicons name="storefront" size={16} color={THEME.brand} />
-                      <Text style={cartStyles.shopBlockName}>{shop === '__other__' ? t('cart.otherShop') : shop}</Text>
-                    </View>
-                    {items.map((it, i) => (
-                      <View key={i} style={[cartStyles.miniRow, i < items.length - 1 && cartStyles.productDivider]}>
-                        <ProductImage uri={it.image} name={it.name || it.title} size={40} />
-                        <View style={{flex:1, marginLeft:10}}>
-                          <Text style={cartStyles.miniName}>{t('productNames.' + (it.name || it.title), { defaultValue: it.name || it.title })}</Text>
-                          <Text style={cartStyles.miniPrice}>{fmtPrice(Number(it.price||0) * Number(it.qty||1))}</Text>
-                        </View>
-                        <View style={cartStyles.miniStepper}>
-                          <RepeatButton
-                            onPress={() => {
-                              if ((it.qty || 1) <= 1) {
-                                const newSelected = {...selectedCart};
-                                delete newSelected[it._origIdx];
-                                setSelectedCart(newSelected);
-                                const remaining = Object.keys(newSelected).filter(k => newSelected[k]).length;
-                                if (remaining === 0) setConfirmVisible(false);
-                              } else {
-                                keepTipRef.current = true;
-                                updateQty(it._origIdx, -1);
-                              }
-                            }}
-                            onLongAction={() => {
-                              keepTipRef.current = true;
-                              updateQty(it._origIdx, -1);
-                            }}
-                            style={(it.qty || 1) <= 1 ? cartStyles.miniStepBtnDel : cartStyles.miniStepBtn}
-                          >
-                            <Ionicons name={(it.qty || 1) <= 1 ? "trash-outline" : "remove"} size={14} color={(it.qty || 1) <= 1 ? THEME.danger : THEME.ink} />
-                          </RepeatButton>
-                          <Text style={cartStyles.miniStepQty}>{it.qty || 1}</Text>
-                          <RepeatButton
-                            onPress={() => {
-                              keepTipRef.current = true;
-                              updateQty(it._origIdx, 1);
-                            }}
-                            onLongAction={() => {
-                              keepTipRef.current = true;
-                              updateQty(it._origIdx, 1);
-                            }}
-                            style={cartStyles.miniStepBtn}
-                          >
-                            <Ionicons name="add" size={14} color={THEME.ink} />
-                          </RepeatButton>
-                        </View>
-                      </View>
-                    ))}
-                    {/* Bouton ajouter produits */}
-                    <TouchableOpacity
-                      activeOpacity={0.85}
-                      onPress={() => {
-                        setAddProductSearch('');
-                        setCartItems(prev => prev.map(it => ({...it, _addQty: 0})));
-                        setAddProductShop(shop);
-                      }}
-                      style={cartStyles.blockAddBtn}
-                    >
-                      <Ionicons name="add-circle-outline" size={15} color={THEME.ink} />
-                      <Text style={cartStyles.blockAddTxt}>{t('cart.addProducts')}</Text>
-                    </TouchableOpacity>
-                    <View style={cartStyles.blockSubtotal}>
-                      <Text style={cartStyles.blockSubLabel}>{t('cart.subtotal')} {shop === '__other__' ? t('cart.otherShop') : shop}</Text>
-                      <Text style={cartStyles.blockSubVal}>{fmtPrice(items.reduce((s,it) => s + Number(it.price||0) * Number(it.qty||1), 0))}</Text>
-                    </View>
-                  </View>
-                ));
-              })()}
-
-              {/* Frais de livraison */}
-              <View style={cartStyles.feeRow}>
-                <Text style={cartStyles.feeLabel}>{orderMode === 'delivery' ? t('cart.deliveryFee') : t('cart.collectFee')}</Text>
-                <Text style={orderMode === 'collect' ? cartStyles.feeValueFree : cartStyles.feeValue}>{orderMode === 'delivery' ? fmtPrice(9.99) : t('cart.free')}</Text>
-              </View>
-
-              {/* Adresse de livraison ou Click & Collect */}
-              {orderMode === 'collect' && (
-                <View style={cartStyles.infoCard}>
-                  <View style={cartStyles.infoCardHead}>
-                    <View style={cartStyles.infoIcon}>
-                      <Ionicons name="storefront" size={18} color={THEME.brand} />
-                    </View>
-                    <View style={{marginLeft:10, flex:1}}>
-                      <Text style={cartStyles.infoTitle}>{t('cart.storePickup')}</Text>
-                      <Text style={cartStyles.infoSub}>{t('cart.readyIn1Hour')}</Text>
-                    </View>
-                  </View>
-                  <Text style={cartStyles.infoNote}>{t('cart.presentAtDesk')}</Text>
-                </View>
-              )}
-              {orderMode === 'delivery' && <View style={cartStyles.addrCard}>
-                <View style={cartStyles.addrHeadRow}>
-                  <View style={cartStyles.addrHeadLeft}>
-                    <Ionicons name="location" size={18} color={THEME.brand} />
-                    <Text style={cartStyles.addrTitle}>{t('cart.deliveryAddress')}</Text>
-                  </View>
-                  <TouchableOpacity onPress={ouvrirChoixAdresse}>
-                    <Text style={cartStyles.addrEditTxt}>{selectedAddress ? t('cart.edit') : t('profile.addrAdd', 'Add New Address')}</Text>
-                  </TouchableOpacity>
-                </View>
-                {selectedAddress ? (
-                  <View style={cartStyles.addrDisplay}>
-                    <View style={cartStyles.addrDisplayRow}>
-                      <Ionicons name="home-outline" size={14} color={THEME.muted} />
-                      <Text style={cartStyles.addrDisplayTxt}>{deliveryAddress}</Text>
-                    </View>
-                    {recipient ? (
-                      <View style={[cartStyles.addrDisplayRow, { marginTop: 4 }]}>
-                        <Ionicons name="person-outline" size={14} color={THEME.faint} />
-                        <Text style={cartStyles.addrDisplaySub}>{recipient}</Text>
-                      </View>
-                    ) : null}
-                  </View>
-                ) : (
-                  <TouchableOpacity onPress={ouvrirChoixAdresse} activeOpacity={0.7} style={cartStyles.addrDisplay}>
-                    <View style={cartStyles.addrDisplayRow}>
-                      <Ionicons name="alert-circle-outline" size={14} color={THEME.faint} />
-                      <Text style={cartStyles.addrDisplaySub}>{t('profile.addrEmpty', 'No saved address yet')}</Text>
-                    </View>
-                  </TouchableOpacity>
-                )}
-              </View>}
-
-              {/* Créneau de livraison */}
-              <View style={cartStyles.slotSection}>
-                <View style={cartStyles.slotSectionHead}>
-                  <View style={cartStyles.infoIcon}>
-                    <Ionicons name="time" size={18} color={THEME.brand} />
-                  </View>
-                  <Text style={cartStyles.slotSectionTitle}>{t('cart.deliverySlot')}</Text>
-                </View>
-
-                {/* Sélecteur de jour - ligne horizontale */}
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{marginBottom:14}}>
-                  {deliveryDays.map((day, i) => {
-                    const active = selectedDateIndex === i;
-                    return (
-                    <TouchableOpacity
-                      key={i}
-                      activeOpacity={0.85}
-                      onPress={() => { setSelectedDateIndex(i); setSelectedSlot(null); }}
-                      style={[cartStyles.dayPill, active && cartStyles.dayPillOn]}
-                    >
-                      <Text style={[cartStyles.dayPillTxt, active && cartStyles.dayPillTxtOn]}>{day.label} {day.date.getDate()}</Text>
-                    </TouchableOpacity>
-                    );
-                  })}
-                </ScrollView>
-
-                {/* Créneaux groupés par période */}
-                {deliverySlots.length > 0 ? (() => {
-                  const periods = [
-                    { label: t('cart.morning'), icon: 'sunny-outline', color: '#F59E0B', from: 8, to: 12 },
-                    { label: t('cart.afternoon'), icon: 'partly-sunny-outline', color: '#F97316', from: 12, to: 18 },
-                    { label: t('cart.evening'), icon: 'moon-outline', color: '#6366F1', from: 18, to: 23 },
-                  ];
-                  return periods.map((period, pi) => {
-                    const periodSlots = deliverySlots.filter(s => {
-                      const h = parseInt(s.split('h')[0]);
-                      return h >= period.from && h < period.to;
-                    });
-                    if (periodSlots.length === 0) return null;
-                    return (
-                      <View key={pi} style={cartStyles.periodGroup}>
-                        <View style={cartStyles.periodHead}>
-                          <Ionicons name={period.icon} size={14} color={period.color} />
-                          <Text style={cartStyles.periodLabel}>{period.label}</Text>
-                        </View>
-                        <View style={cartStyles.slotGrid}>
-                          {periodSlots.map((slot, si) => {
-                            const active = selectedSlot === slot;
-                            return (
-                            <TouchableOpacity
-                              key={si}
-                              activeOpacity={0.85}
-                              onPress={() => setSelectedSlot(slot)}
-                              style={[cartStyles.slotChip, { marginRight: (si % 3 < 2) ? '2.75%' : 0 }, active && cartStyles.slotChipOn]}
-                            >
-                              <Text style={[cartStyles.slotChipTxt, active && cartStyles.slotChipTxtOn]}>{slot}</Text>
-                            </TouchableOpacity>
-                            );
-                          })}
-                        </View>
-                      </View>
-                    );
-                  });
-                })() : (
-                  <View style={cartStyles.noSlots}>
-                    <Ionicons name="time-outline" size={28} color={THEME.faint} />
-                    <Text style={cartStyles.noSlotsTxt}>{t('cart.noSlots')}</Text>
-                  </View>
-                )}
-
-              </View>
-
-              {/* Total + résumé créneau */}
-              <View style={cartStyles.totalsBox}>
-                {selectedSlot && (
-                  <View style={cartStyles.slotBanner}>
-                    <Ionicons name="time" size={16} color={THEME.brand} />
-                    <Text style={cartStyles.slotBannerDay}>
-                      {deliveryDays[selectedDateIndex]?.label} {deliveryDays[selectedDateIndex]?.sub}
-                    </Text>
-                    <Text style={cartStyles.slotBannerTime}>{selectedSlot}</Text>
-                  </View>
-                )}
-                <View style={cartStyles.totalRow}>
-                  <Text style={cartStyles.totalLabel}>{t('cart.subtotal')}</Text>
-                  <Text style={cartStyles.totalValue}>{fmtPrice(totalPrice)}</Text>
-                </View>
-                <View style={cartStyles.totalRow}>
-                  <Text style={cartStyles.totalLabel}>{orderMode === 'delivery' ? t('cart.delivery') : t('cart.collect')}</Text>
-                  <Text style={orderMode === 'collect' ? cartStyles.totalValueFree : cartStyles.totalValue}>{orderMode === 'delivery' ? fmtPrice(9.99) : t('cart.free')}</Text>
-                </View>
-                {orderMode === 'delivery' ? (
-                  <View style={{ marginTop: 6, marginBottom: 2 }}>
-                    <Text style={cartStyles.totalLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
-                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
-                      {[0, 1, 2, 3].map(v => (
-                        <TouchableOpacity key={v} activeOpacity={0.85} onPress={() => setDeliveryTip(v)}
-                          style={{ paddingHorizontal: 14, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
-                            borderColor: deliveryTip === v ? MARCHE.noir : THEME.border,
-                            backgroundColor: deliveryTip === v ? MARCHE.noir : THEME.card }}>
-                          <Text style={{ fontWeight: '700', fontSize: 13, color: deliveryTip === v ? MARCHE.blanc : THEME.ink }}>
-                            {v === 0 ? t('cart.noTip', 'Aucun') : fmtPrice(v)}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  </View>
-                ) : null}
-                {orderMode === 'delivery' && deliveryTip > 0 ? (
-                  <View style={cartStyles.totalRow}>
-                    <Text style={cartStyles.totalLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
-                    <Text style={cartStyles.totalValue}>{fmtPrice(deliveryTip)}</Text>
-                  </View>
-                ) : null}
-                <View style={cartStyles.grandRow}>
-                  <Text style={cartStyles.grandLabel}>{t('cart.total')}</Text>
-                  <Text style={cartStyles.grandValue}>{fmtPrice(totalPrice + (orderMode === 'delivery' ? 9.99 + (deliveryTip || 0) : 0))}</Text>
-                </View>
-                <View style={[cartStyles.totalRow, { marginTop: 10, marginBottom: 0 }]}>
-                  <Text style={cartStyles.totalLabel}>{t('cart.payment', 'Paiement')}</Text>
-                  <Text style={cartStyles.totalValue}>{paiementParCarte ? t('cart.byCard', 'Par carte') : orderMode === 'collect' ? t('cart.payAtPickup', 'À payer au retrait') : t('cart.payAtDelivery', 'À payer à la livraison')}</Text>
-                </View>
-              </View>
-
-              {/* Nombre articles */}
-              <Text style={cartStyles.itemsCaption}>
-                {t('counts.itemsSelected', { count: cartItems.filter((_, i) => selectedCart[i]).length })}
-              </Text>
-            </ScrollView>
-
-            {/* Boutons */}
-            <View style={cartStyles.sheetFooter}>
-              {(() => {
-                const missingAddress = orderMode === 'delivery' && !selectedAddress;
-                // Le bouton reste TOUJOURS tappable (hors envoi) : sans créneau il
-                // PRÉVIENT via la popup intégrée (« choisis un créneau ») au lieu
-                // d'être grisé sans explication ; adresse manquante → sélecteur.
-                const disabled = placing;
-                return (
-              <TouchableOpacity
-                activeOpacity={0.9}
-                disabled={disabled}
-                accessibilityRole="button"
-                accessibilityLabel={missingAddress ? t('auth.continue', 'Continuer') : t('cart.confirmOrder')}
-                onPress={async () => {
+  // Total de la commande : articles, course et pourboire (livraison), moins
+  // le code promo.
+  const totalGeneral = Math.max(0, totalPrice + (orderMode === 'delivery' ? fraisLivraison + (deliveryTip || 0) : 0) - remiseCoupon);
+  // « Payer » : même enchaînement qu'avant (adresse, créneau, fiches,
+  // commandes en attente, course, paiement carte, flux local), précédé du
+  // minimum de commande et de l'acceptation des CGV.
+  const validerCommande = async () => {
                   // En livraison, une adresse est obligatoire (sinon le livreur
                   // n'a pas de destination) : « Continuer » ouvre le formulaire
                   // pré-rempli pour compléter ce qui manque.
@@ -1321,6 +1103,15 @@ const CartScreen = ({ isAuth }) => {
                   }
                   if (!selectedSlot) {
                     setPopup({ tone: 'warning', icon: 'time-outline', title: t('cart.slotRequired'), message: t('cart.slotRequiredMsg') });
+                    return;
+                  }
+                  // Minimum de commande non atteint : blocage doux, rien n'est créé.
+                  if (sousMinimum.length) {
+                    setPopup({ tone: 'info', icon: 'information-circle', title: t('commande.minimumTitre'), message: sousMinimum.map((b) => t('commande.minimumManqueBoutique', { manque: fmtPrice(b.manque), minimum: fmtPrice(b.minimum), boutique: b.shop || t('cart.otherShop') })).join('\n') });
+                    return;
+                  }
+                  if (!cgvAcceptees) {
+                    setPopup({ tone: 'warning', icon: 'document-text-outline', title: t('commande.cgvTitre'), message: t('commande.cgvRequises') });
                     return;
                   }
                   if (placingRef.current) return; // idempotence : ignore les taps rapides
@@ -1425,26 +1216,398 @@ const CartScreen = ({ isAuth }) => {
                     if (ok) { setConfirmVisible(false); setOrderVisible(true); }
                     else if (ok !== false) { setPopup({ tone: 'info', title: t('cart.emptyCart'), message: t('favorites.addFromBuy') }); }
                   } finally { if (cardRes !== 'started') { placingRef.current = false; setPlacing(false); } }
-                }}
-                style={[cartStyles.primaryBtn, missingAddress && { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert }, disabled && cartStyles.primaryBtnDisabled]}
-              >
-                {placing ? <ActivityIndicator color={MARCHE.blanc} /> : missingAddress ? (
-                  <Text style={[cartStyles.primaryBtnTxt, { color: MARCHE.blanc, marginLeft: 0 }]}>{t('auth.continue', 'Continuer')}</Text>
-                ) : (<>
-                  <Ionicons name="checkmark-circle" size={20} color={MARCHE.blanc} />
-                  <Text style={cartStyles.primaryBtnTxt}>{t('cart.confirmOrder')}</Text>
-                </>)}
+                };
+
+  return (
+    <View style={cartStyles.screen}>
+    <SafeAreaView style={cartStyles.screen} edges={['top']}>
+      {/* Header avec titre + poubelle */}
+      <View style={cartStyles.header}>
+        <View style={cartStyles.headerRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
+            {vue !== 'commandes' ? <Text style={cartStyles.subtitle}>{t('counts.items', { count: cartItems.reduce((s, it) => s + Number(it.qty || 1), 0) })}</Text> : null}
+          </View>
+          {vue === 'panier' ? (
+          <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
+            <Ionicons name="trash-outline" size={19} color={THEME.danger} />
+          </TouchableOpacity>
+          ) : null}
+        </View>
+      </View>
+      {segmentVue}
+      {vue === 'commandes' ? listeCommandes : (<>
+      <FlatList
+        data={groupedCart}
+        keyExtractor={(item, i) => item.shop + i}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
+        renderItem={({ item: group }) => {
+          const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
+          const someSelected = group.items.some(it => selectedCart[it._originalIndex]);
+          return (
+          <View style={[cartStyles.card, someSelected && cartStyles.cardOn]}>
+            {/* Shop header - shown once */}
+            <TouchableOpacity activeOpacity={0.7} onPress={() => toggleShopSelection(group)}
+              style={cartStyles.shopHead}>
+              <TouchableOpacity onPress={() => toggleShopSelection(group)} activeOpacity={0.7} hitSlop={{top:8,bottom:8,left:8,right:8}}>
+                <View style={[cartStyles.check, someSelected && cartStyles.checkOn]}>
+                  {someSelected ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
+                </View>
               </TouchableOpacity>
-                );
-              })()}
-              <TouchableOpacity
-                activeOpacity={0.85}
-                onPress={() => setConfirmVisible(false)}
-                style={cartStyles.ghostBtn}
-              >
-                <Text style={cartStyles.ghostBtnTxt}>{t('profile.cancel')}</Text>
+              <View style={cartStyles.shopIcon}>
+                <Ionicons name="storefront" size={18} color={THEME.brand} />
+              </View>
+              <View style={{flex:1}}>
+                <Text style={cartStyles.shopName}>{group.shop}</Text>
+                <Text style={cartStyles.shopMeta}>
+                  {t('counts.items', { count: group.items.reduce((s, it) => s + Number(it.qty || 1), 0) })} • {fmtPrice(group.items.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Products in this shop */}
+            {group.items.map((item, pi) => {
+              const idx = item._originalIndex;
+              return (
+                <LigneProduit
+                  key={idx}
+                  item={item}
+                  coche={!!selectedCart[idx]}
+                  onCocher={() => setSelectedCart(prev => ({...prev, [idx]: !prev[idx]}))}
+                  onQuantite={(d) => updateQty(idx, d)}
+                  onRetirer={() => removeFromCart(idx)}
+                  onChanger={() => changerArticle(idx)}
+                  fmtPrice={fmtPrice}
+                  t={t}
+                  separateur={pi < group.items.length - 1}
+                />
+              );
+            })}
+
+            {/* Bouton ajouter produit */}
+            <TouchableOpacity
+              onPress={() => openShopProducts(group.shop)}
+              activeOpacity={0.85}
+              style={cartStyles.addMoreBtn}
+            >
+              <Ionicons name="add-circle-outline" size={18} color={THEME.brandDark} />
+              <Text style={cartStyles.addMoreTxt}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
+            </TouchableOpacity>
+
+            {/* Shop subtotal */}
+            <View style={cartStyles.subtotalRow}>
+              <Text style={cartStyles.subtotalLabel}>{t('counts.items', { count: group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.qty || 1), 0) })}</Text>
+              <Text style={cartStyles.subtotalValue}>{fmtPrice(group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}</Text>
+            </View>
+            {(() => {
+              // Minimum de commande de la boutique (si elle en a un).
+              const fiche = group.items.find(it => it.companyId != null);
+              const info = fiche ? infosBoutiques[String(fiche.companyId)] : null;
+              const sousTotal = group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
+              return info && sousTotal > 0 ? <BandeauMinimum etat={etatMinimum(info.minimum, sousTotal)} fmtPrice={fmtPrice} t={t} /> : null;
+            })()}
+          </View>
+          );
+        }}
+      />
+      {Object.values(selectedCart).some(v => v) && (
+      <View style={cartStyles.bottomWrap}>
+        <View style={cartStyles.bottomRow}>
+          <Text style={cartStyles.bottomCount}>{t('productsScreen.productsTotal')}</Text>
+          <Text style={cartStyles.bottomCountVal}>{cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0)}</Text>
+        </View>
+        <View style={[cartStyles.bottomRow, { marginTop: 6 }]}>
+          <Text style={cartStyles.bottomTotalLabel}>{t('cart.subtotal')}</Text>
+          <Text style={cartStyles.bottomTotalVal}>{fmtPrice(totalPrice)}</Text>
+        </View>
+        <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={cartStyles.cta} accessibilityRole="button">
+          <Ionicons name="bicycle" size={20} color={MARCHE.blanc} />
+          <Text style={cartStyles.ctaTxt}>{t('commande.finaliser')}</Text>
+        </TouchableOpacity>
+      </View>
+      )}
+      </>)}
+
+      {/* « Et avec ceci ? » avant la feuille de commande */}
+      <FeuilleEtAvecCeci
+        visible={etAvecCeciVisible}
+        suggestions={suggestions}
+        onAjouter={ajouterSuggestion}
+        onFermer={() => setEtAvecCeciVisible(false)}
+        onFinaliser={() => { setEtAvecCeciVisible(false); setTimeout(ouvrirConfirm, 450); }}
+        totalLabel={fmtPrice(totalPrice)}
+        fmtPrice={fmtPrice}
+        t={t}
+      />
+
+      {/* Modal de confirmation de commande */}
+      <Modal onRequestClose={() => setConfirmVisible(false)} visible={confirmVisible} animationType="slide" transparent={true}>
+        <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <View style={cartStyles.sheetBackdrop}>
+          <View style={[cartStyles.sheet, { maxHeight: '92%', paddingBottom: 0 }]}>
+            {/* Header */}
+            <View style={cartStyles.sheetGrabber} />
+            <View style={cartStyles.sheetHeader}>
+              {etape === 'recap' ? (
+                <TouchableOpacity onPress={() => setEtape('livraison')} activeOpacity={0.8} style={[cartStyles.closeBtn, { marginRight: 10 }]}
+                  accessibilityRole="button" accessibilityLabel={t('profile.back', 'Retour')}>
+                  <Ionicons name="chevron-back" size={20} color={THEME.ink} />
+                </TouchableOpacity>
+              ) : null}
+              <Text style={[cartStyles.sheetTitle, { flex: 1 }]}>{etape === 'recap' ? t('commande.recapitulatif') : t('commande.livraison')}</Text>
+              <TouchableOpacity onPress={() => setConfirmVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}
+                accessibilityRole="button" accessibilityLabel={t('profile.close', 'Fermer')}>
+                <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>
+
+            <ScrollView style={{paddingHorizontal:20}} contentContainerStyle={{paddingBottom:16}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+              {etape === 'livraison' ? (<>
+              {/* Mode de livraison : deux grands choix ronds */}
+              <ModeLivraison mode={orderMode} onMode={setOrderMode} boutiques={boutiquesCommande}
+                fraisLivraison={fraisLivraison} delaiMinutes={estimation ? estimation.minutes : null} fmtPrice={fmtPrice} t={t} />
+
+              {/* Adresse de livraison ou lieux de retrait */}
+              {orderMode === 'collect' ? <CarteRetrait boutiques={boutiquesCommande} t={t} /> : null}
+              {orderMode === 'delivery' && <View style={cartStyles.addrCard}>
+                <View style={cartStyles.addrHeadRow}>
+                  <View style={cartStyles.addrHeadLeft}>
+                    <Ionicons name="location" size={18} color={THEME.brand} />
+                    <Text style={cartStyles.addrTitle}>{t('cart.deliveryAddress')}</Text>
+                  </View>
+                  <TouchableOpacity onPress={ouvrirChoixAdresse}>
+                    <Text style={cartStyles.addrEditTxt}>{selectedAddress ? t('cart.edit') : t('profile.addrAdd', 'Add New Address')}</Text>
+                  </TouchableOpacity>
+                </View>
+                {selectedAddress ? (
+                  <View style={cartStyles.addrDisplay}>
+                    <View style={cartStyles.addrDisplayRow}>
+                      <Ionicons name="home-outline" size={14} color={THEME.muted} />
+                      <Text style={cartStyles.addrDisplayTxt}>{deliveryAddress}</Text>
+                    </View>
+                    {recipient ? (
+                      <View style={[cartStyles.addrDisplayRow, { marginTop: 4 }]}>
+                        <Ionicons name="person-outline" size={14} color={THEME.faint} />
+                        <Text style={cartStyles.addrDisplaySub}>{recipient}</Text>
+                      </View>
+                    ) : null}
+                  </View>
+                ) : (
+                  <TouchableOpacity onPress={ouvrirChoixAdresse} activeOpacity={0.7} style={cartStyles.addrDisplay}>
+                    <View style={cartStyles.addrDisplayRow}>
+                      <Ionicons name="alert-circle-outline" size={14} color={THEME.faint} />
+                      <Text style={cartStyles.addrDisplaySub}>{t('profile.addrEmpty', 'No saved address yet')}</Text>
+                    </View>
+                  </TouchableOpacity>
+                )}
+              </View>}
+
+              {orderMode === 'delivery' && selectedAddress ? (
+                <View style={ps.section}>
+                  <Text style={[ps.sectionTitre, { fontSize: 16 }]}>{t('commande.accesDomicile')}</Text>
+                  <InstructionsLivraison valeurs={instructions} onChange={(v) => changerInstructions(v)} t={t} />
+                </View>
+              ) : null}
+
+              {/* Créneau : jours en puces, créneaux en liste avec prix */}
+              <Creneaux
+                titre={orderMode === 'delivery' ? t('cart.deliverySlot') : t('commande.creneauRetrait')}
+                jours={joursLongs}
+                jourIndex={selectedDateIndex}
+                onJour={(i) => { setSelectedDateIndex(i); setSelectedSlot(null); }}
+                creneaux={creneauxAffiches}
+                creneau={selectedSlot}
+                onCreneau={setSelectedSlot}
+                prixLabel={fmtPrice(fraisLivraison)}
+                gratuit={orderMode === 'collect'}
+                chargement={creneauxApi.chargement}
+                t={t}
+              />
+              </>) : (<>
+              {/* Récapitulatif */}
+              <LigneInfo
+                icone={orderMode === 'delivery' ? 'location-outline' : 'storefront-outline'}
+                titre={orderMode === 'delivery' ? t('cart.deliveryAddress') : t('commande.retraitMagasin')}
+                texte={orderMode === 'delivery' ? deliveryAddress : boutiquesCommande.map((b) => b.adresse ? `${b.nom}, ${b.adresse}` : b.nom).join('\n')}
+                sous={orderMode === 'delivery' ? [recipient, instructionsCourse].filter(Boolean).join('\n') : t('cart.presentAtDesk')}
+                onChanger={() => setEtape('livraison')}
+                t={t}
+              />
+              <LigneInfo
+                icone="time-outline"
+                titre={orderMode === 'delivery' ? t('cart.deliverySlot') : t('commande.creneauRetrait')}
+                texte={selectedSlot ? `${joursLongs[selectedDateIndex] ? joursLongs[selectedDateIndex].long : ''} · ${selectedSlot}` : t('cart.slotRequired')}
+                onChanger={() => setEtape('livraison')}
+                t={t}
+              />
+
+              <Text style={ps.titreEtape}>{t('commande.mesArticles')}</Text>
+              {/* Résumé par magasin */}
+              {(() => {
+                const selected = cartItems.map((it, idx) => ({...it, _origIdx: idx})).filter((_, i) => selectedCart[i]);
+                const grouped = {};
+                selected.forEach(it => {
+                  const shop = it.shop || '__other__';
+                  if (!grouped[shop]) grouped[shop] = [];
+                  grouped[shop].push(it);
+                });
+                return Object.entries(grouped).map(([shop, items], si) => (
+                  <View key={si} style={cartStyles.shopBlock}>
+                    <View style={cartStyles.shopBlockHead}>
+                      <Ionicons name="storefront" size={16} color={THEME.brand} />
+                      <Text style={cartStyles.shopBlockName}>{shop === '__other__' ? t('cart.otherShop') : shop}</Text>
+                    </View>
+                    {items.map((it, i) => (
+                      <View key={i} style={[cartStyles.miniRow, i < items.length - 1 && cartStyles.productDivider]}>
+                        <ProductImage uri={it.image} name={it.name || it.title} size={40} />
+                        <View style={{flex:1, marginLeft:10}}>
+                          <Text style={cartStyles.miniName}>{t('productNames.' + (it.name || it.title), { defaultValue: it.name || it.title })}</Text>
+                          <Text style={cartStyles.miniPrice}>{fmtPrice(Number(it.price||0) * Number(it.qty||1))}</Text>
+                        </View>
+                        <View style={cartStyles.miniStepper}>
+                          <RepeatButton
+                            onPress={() => {
+                              if ((it.qty || 1) <= 1) {
+                                const newSelected = {...selectedCart};
+                                delete newSelected[it._origIdx];
+                                setSelectedCart(newSelected);
+                                const remaining = Object.keys(newSelected).filter(k => newSelected[k]).length;
+                                if (remaining === 0) setConfirmVisible(false);
+                              } else {
+                                keepTipRef.current = true;
+                                updateQty(it._origIdx, -1);
+                              }
+                            }}
+                            onLongAction={() => {
+                              keepTipRef.current = true;
+                              updateQty(it._origIdx, -1);
+                            }}
+                            style={(it.qty || 1) <= 1 ? cartStyles.miniStepBtnDel : cartStyles.miniStepBtn}
+                          >
+                            <Ionicons name={(it.qty || 1) <= 1 ? "trash-outline" : "remove"} size={14} color={(it.qty || 1) <= 1 ? THEME.danger : THEME.ink} />
+                          </RepeatButton>
+                          <Text style={cartStyles.miniStepQty}>{it.qty || 1}</Text>
+                          <RepeatButton
+                            onPress={() => {
+                              keepTipRef.current = true;
+                              updateQty(it._origIdx, 1);
+                            }}
+                            onLongAction={() => {
+                              keepTipRef.current = true;
+                              updateQty(it._origIdx, 1);
+                            }}
+                            style={cartStyles.miniStepBtn}
+                          >
+                            <Ionicons name="add" size={14} color={THEME.ink} />
+                          </RepeatButton>
+                        </View>
+                      </View>
+                    ))}
+                    {/* Bouton ajouter produits */}
+                    <TouchableOpacity
+                      activeOpacity={0.85}
+                      onPress={() => {
+                        setAddProductSearch('');
+                        setCartItems(prev => prev.map(it => ({...it, _addQty: 0})));
+                        setAddProductShop(shop);
+                      }}
+                      style={cartStyles.blockAddBtn}
+                    >
+                      <Ionicons name="add-circle-outline" size={15} color={THEME.ink} />
+                      <Text style={cartStyles.blockAddTxt}>{t('cart.addProducts')}</Text>
+                    </TouchableOpacity>
+                    <View style={cartStyles.blockSubtotal}>
+                      <Text style={cartStyles.blockSubLabel}>{t('cart.subtotal')} {shop === '__other__' ? t('cart.otherShop') : shop}</Text>
+                      <Text style={cartStyles.blockSubVal}>{fmtPrice(items.reduce((s,it) => s + Number(it.price||0) * Number(it.qty||1), 0))}</Text>
+                    </View>
+                  </View>
+                ));
+              })()}
+
+
+              {/* Minimum de commande par boutique */}
+              {sousMinimum.map((b) => (
+                <BandeauMinimum key={b.cle} etat={b} boutique={b.shop || t('cart.otherShop')} fmtPrice={fmtPrice} t={t} />
+              ))}
+
+              {/* Pourboire livreur (livraison) */}
+              {orderMode === 'delivery' ? <View style={ps.section}>
+                {orderMode === 'delivery' ? (
+                  <View style={{ marginBottom: 2 }}>
+                    <Text style={cartStyles.totalLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
+                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
+                      {[0, 1, 2, 3].map(v => (
+                        <TouchableOpacity key={v} activeOpacity={0.85} onPress={() => setDeliveryTip(v)}
+                          style={{ paddingHorizontal: 14, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
+                            borderColor: deliveryTip === v ? MARCHE.noir : THEME.border,
+                            backgroundColor: deliveryTip === v ? MARCHE.noir : THEME.card }}>
+                          <Text style={{ fontWeight: '700', fontSize: 13, color: deliveryTip === v ? MARCHE.blanc : THEME.ink }}>
+                            {v === 0 ? t('cart.noTip', 'Aucun') : fmtPrice(v)}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+                ) : null}
+              </View> : null}
+
+              {/* Code promo : seulement quand la commande part par order/create */}
+              {orderMode === 'collect' && paiementParCarte ? (
+                <CodePromo
+                  applique={coupon}
+                  verification={couponVerif}
+                  erreur={couponErreur}
+                  onAppliquer={appliquerCode}
+                  onRetirer={() => { setCoupon(null); setCouponErreur(''); }}
+                  codesDispo={codesDispo}
+                  onVoirCodes={voirCodes}
+                  chargementCodes={chargementCodes}
+                  fmtPrice={fmtPrice}
+                  t={t}
+                />
+              ) : null}
+
+              {/* Frais (dépliable) et total */}
+              <DetailFrais
+                nbArticles={compterArticles(cartItems.filter((_, i) => selectedCart[i]))}
+                lignes={[
+                  { cle: 'st', label: t('cart.subtotal'), valeur: fmtPrice(totalPrice) },
+                  { cle: 'fr', label: orderMode === 'delivery' ? t('cart.deliveryFee') : t('cart.collectFee'), valeur: orderMode === 'delivery' ? fmtPrice(fraisLivraison) : t('cart.free') },
+                  ...(orderMode === 'delivery' && deliveryTip > 0 ? [{ cle: 'tip', label: t('cart.tip', 'Pourboire livreur'), valeur: fmtPrice(deliveryTip) }] : []),
+                  ...(remiseCoupon > 0 ? [{ cle: 'promo', label: t('commande.codePromo'), valeur: '-' + fmtPrice(remiseCoupon), remise: true }] : []),
+                ]}
+                total={fmtPrice(totalGeneral)}
+                mentionPaiement={paiementParCarte ? t('cart.byCard', 'Par carte') : orderMode === 'collect' ? t('cart.payAtPickup', 'À payer au retrait') : t('cart.payAtDelivery', 'À payer à la livraison')}
+                t={t}
+              />
+
+              <CaseCGV cochee={cgvAcceptees} onBasculer={() => setCgvAcceptees((v) => !v)} t={t} />
+              <BesoinAide t={t} />
+              </>)}
+            </ScrollView>
+
+            {/* Bouton fixe du bas (au-dessus de la barre système) */}
+            {etape === 'livraison' ? (
+              <BoutonBasFixe
+                libelle={orderMode === 'delivery' && !selectedAddress ? t('auth.continue', 'Continuer') : t('commande.continuerVersRecap')}
+                onPress={() => {
+                  if (orderMode === 'delivery' && !selectedAddress) { ouvrirFormulaireAdresse(); return; }
+                  if (!selectedSlot) {
+                    setPopup({ tone: 'warning', icon: 'time-outline', title: t('cart.slotRequired'), message: t('cart.slotRequiredMsg') });
+                    return;
+                  }
+                  setEtape('recap');
+                }}
+              />
+            ) : (
+              <BoutonBasFixe
+                libelle={(paiementParCarte ? t('commande.payerTotal', { total: fmtPrice(totalGeneral) }) : t('commande.confirmerTotal', { total: fmtPrice(totalGeneral) }))}
+                chargement={placing}
+                inactif={sousMinimum.length > 0 || !cgvAcceptees}
+                onPress={validerCommande}
+              />
+            )}
           </View>
           {/* Popup ajouter produits - overlay dans la modal */}
           {!!addProductShop && (
@@ -1766,11 +1929,6 @@ const CartScreen = ({ isAuth }) => {
                   <TextInput value={addrForm.last_name} onChangeText={(v) => setAF('last_name', v)} placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
                 </View>
               </View>
-              <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('profile.addrPhone')}</Text>
-              <View style={{ flexDirection: 'row', gap: 10 }}>
-                <TextInput value={addrForm.phone_code} onChangeText={(v) => setAF('phone_code', v)} placeholder="+33" placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[cartStyles.addrInput, { width: 88 }]} />
-                <TextInput value={addrForm.phone_number} onChangeText={(v) => setAF('phone_number', v)} placeholder="6 12 34 56 78" placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[cartStyles.addrInput, { flex: 1 }]} />
-              </View>
               <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('profile.street')}</Text>
               <TextInput value={addrForm.house_building} onChangeText={onAddrRueChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} autoCorrect={false} style={cartStyles.addrInput} />
               {addrSugg.length > 0 && (
@@ -1784,6 +1942,8 @@ const CartScreen = ({ isAuth }) => {
                   ))}
                 </View>
               )}
+              <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('commande.complementAdresse')}</Text>
+              <TextInput value={addrForm.road_area_colony} onChangeText={(v) => setAF('road_area_colony', v)} placeholder={t('commande.complementExemple')} placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
               <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
                 <View style={{ flex: 1 }}>
                   <Text style={cartStyles.addrFieldLabel}>{t('profile.postalCode')}</Text>
@@ -1794,6 +1954,13 @@ const CartScreen = ({ isAuth }) => {
                   <TextInput value={addrForm.city} onChangeText={(v) => setAF('city', v)} placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
                 </View>
               </View>
+              <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('profile.addrPhone')}</Text>
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <TextInput value={addrForm.phone_code} onChangeText={(v) => setAF('phone_code', v)} placeholder="+33" placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[cartStyles.addrInput, { width: 88 }]} />
+                <TextInput value={addrForm.phone_number} onChangeText={(v) => setAF('phone_number', v)} placeholder="6 12 34 56 78" placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[cartStyles.addrInput, { flex: 1 }]} />
+              </View>
+              {/* Accès au domicile : digicode, interphone, étage, commentaires */}
+              <InstructionsLivraison valeurs={addrInstr} onChange={setAddrInstr} t={t} />
               <TouchableOpacity onPress={enregistrerAdresse} disabled={addrSaving} activeOpacity={0.9} style={[cartStyles.addrSaveBtn, { flex: 0, marginTop: 18 }]}>
                 {addrSaving ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={cartStyles.addrSaveTxt}>{t('auth.continue', 'Continuer')}</Text>}
               </TouchableOpacity>
@@ -1902,8 +2069,19 @@ const CartScreen = ({ isAuth }) => {
         visible={cartSearchVisible}
         initialQuery=""
         shopName={cartSearchShop}
-        onClose={() => setCartSearchVisible(false)}
+        // « Changer » : vrais produits de la boutique de l'article remplacé.
+        data={remplacement && remplacement.data ? remplacement.data : undefined}
+        realShopMode={!!(remplacement && remplacement.data)}
+        fmtPrice={remplacement ? fmtPrice : undefined}
+        onClose={() => { setCartSearchVisible(false); setRemplacement(null); remplacementRef.current = null; }}
         onSelect={async (product) => {
+          // Premier produit choisi après « Changer » : il remplace l'article.
+          if (remplacementRef.current) {
+            const r = remplacementRef.current;
+            remplacementRef.current = null;
+            await remplacerArticle(r, product);
+            return;
+          }
           const newItem = {
             name: product.name,
             detail: product.detail || product.subtitle || '',

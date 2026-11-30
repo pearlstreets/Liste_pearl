@@ -1,0 +1,233 @@
+// Parcours de commande du panier : fonctions pures (minimum de commande,
+// créneaux, instructions d'adresse, prix au kilo ou au litre, suggestions).
+// Aucune dépendance React : testées dans __tests__/panier-parcours.test.js.
+
+const nombre = (v) => {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(String(v).replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+};
+
+const arrondi = (n) => Math.round(n * 100) / 100;
+
+const txt = (v) =>
+  String(v || '')
+    .toLowerCase()
+    .trim();
+
+// ── Boutique ────────────────────────────────────────────────────────────────
+
+// Réponse de /users/company/<id>/details : minimum de commande (0 ou vide =
+// aucun), adresse et coordonnées de la vitrine, temps de préparation du
+// retrait. Champs absents = null.
+export function lireInfosBoutique(res) {
+  const d = res && typeof res === 'object' ? res.data || res : null;
+  if (!d || typeof d !== 'object') return null;
+  const min = nombre(d.minimum_order_amount);
+  const adr = d.manual_address || d.automatic_address || null;
+  const adrAuto = d.automatic_address || null;
+  const lat = nombre((adr && adr.lat) ?? (adrAuto && adrAuto.lat) ?? d.lat);
+  const lng = nombre((adr && adr.lang) ?? (adrAuto && adrAuto.lang) ?? d.lng);
+  const prep = d.preparationTimes && d.preparationTimes.clickAndCollect;
+  const prepMin = prep ? nombre(prep.preparationTimes) : null;
+  const types = d.serviceTypes && typeof d.serviceTypes === 'object' ? d.serviceTypes : null;
+  return {
+    id: d.id != null ? d.id : null,
+    nom: d.companyName || '',
+    minimum: min !== null && min > 0 ? arrondi(min) : null,
+    adresse: (adr && (adr.address1 || adr.address2)) || '',
+    lat,
+    lng,
+    preparationRetrait: prepMin !== null && prepMin > 0 ? prepMin : null,
+    retraitPossible: types ? types.clickAndCollect !== false : null,
+  };
+}
+
+// Minimum de commande d'une boutique comparé au sous-total coché.
+// null sans minimum ; sinon { minimum, manque, atteint }.
+export function etatMinimum(minimum, sousTotal) {
+  const min = nombre(minimum);
+  if (min === null || min <= 0) return null;
+  const st = nombre(sousTotal) || 0;
+  const manque = arrondi(Math.max(min - st, 0));
+  return { minimum: arrondi(min), manque, atteint: manque <= 0 };
+}
+
+// Boutiques dont le sous-total coché n'atteint pas le minimum.
+// groupes = [{ companyId, shop, sousTotal }], infos = { [companyId]: lireInfosBoutique }.
+export function boutiquesSousMinimum(groupes, infos) {
+  return (Array.isArray(groupes) ? groupes : [])
+    .map((g) => {
+      const info = g && g.companyId != null && infos ? infos[String(g.companyId)] : null;
+      const etat = info ? etatMinimum(info.minimum, g.sousTotal) : null;
+      return etat && !etat.atteint && g.sousTotal > 0 ? { ...g, ...etat } : null;
+    })
+    .filter(Boolean);
+}
+
+// ── Créneaux ────────────────────────────────────────────────────────────────
+
+// Date locale au format AAAA-MM-JJ (paramètre `date` de /delivery/slots/).
+export function dateIso(date) {
+  const d = date instanceof Date ? date : new Date(date);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+// Réponse de /delivery/slots/ : libellés « 09:00 - 10:00 » des créneaux
+// disponibles, dans l'ordre. Réponse illisible = [].
+export function creneauxDepuisApi(res) {
+  const liste = Array.isArray(res) ? res : res && Array.isArray(res.data) ? res.data : [];
+  const out = [];
+  liste.forEach((s) => {
+    if (!s || s.available === false) return;
+    const label =
+      typeof s === 'string'
+        ? s
+        : s.label || (s.start && s.end ? `${s.start} - ${s.end}` : '');
+    if (label && !out.includes(label)) out.push(String(label));
+  });
+  return out;
+}
+
+// Créneaux communs à toutes les boutiques (une course livre tout d'un coup).
+// Les listes nulles (appel échoué) sont ignorées.
+export function intersecterCreneaux(listes) {
+  const ok = (Array.isArray(listes) ? listes : []).filter(Array.isArray);
+  if (!ok.length) return null;
+  return ok[0].filter((c) => ok.every((l) => l.includes(c)));
+}
+
+// Créneaux de l'API quand il y en a, sinon repli sur les créneaux générés
+// dans l'app (comportement d'avant).
+export function choisirCreneaux(api, repli) {
+  if (Array.isArray(api) && api.length) return { creneaux: api, source: 'api' };
+  return { creneaux: Array.isArray(repli) ? repli : [], source: 'repli' };
+}
+
+// Heure de début d'un créneau (« 09:00 - 10:00 » ou « 09h00 - 09h30 »).
+export function heureDebut(creneau) {
+  const m = String(creneau || '').match(/^(\d{1,2})\s*[h:]/);
+  return m ? Number(m[1]) : null;
+}
+
+// « Lundi 30 novembre » dans la langue de l'app ; repli fourni si Intl manque.
+export function libelleJourLong(date, langue, repli = '') {
+  try {
+    const s = date.toLocaleDateString(langue || undefined, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+    if (!s || /^\d{1,2}\/\d{1,2}/.test(s)) return repli || s;
+    return s.charAt(0).toLocaleUpperCase() + s.slice(1);
+  } catch (_) {
+    return repli;
+  }
+}
+
+// ── Adresse ─────────────────────────────────────────────────────────────────
+
+// Étage accepté par l'API d'adresse : entier de 0 à 100, sinon null.
+export function etageNumerique(v) {
+  const s = String(v === null || v === undefined ? '' : v).trim();
+  if (!/^\d{1,3}$/.test(s)) return null;
+  const n = Number(s);
+  return n >= 0 && n <= 100 ? n : null;
+}
+
+// Digicode, interphone, étage et commentaire : l'adresse enregistrée n'a pas
+// de champ pour eux (l'étage seul y est gardé). Ils partent dans les
+// instructions de la course (`delivery_info`), une ligne lisible :
+// « Digicode 1234 · Interphone Martin · Étage 3 · Sonner deux fois ».
+// libelles = { digicode, interphone, etage } déjà traduits.
+export function fusionnerInstructions(champs, libelles = {}) {
+  const c = champs || {};
+  const morceaux = [];
+  const ajouter = (libelle, valeur) => {
+    const v = String(valeur === null || valeur === undefined ? '' : valeur)
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (v) morceaux.push(libelle ? `${libelle} ${v}` : v);
+  };
+  ajouter(libelles.digicode || 'Digicode', c.digicode);
+  ajouter(libelles.interphone || 'Interphone', c.interphone);
+  ajouter(libelles.etage || 'Étage', c.etage);
+  ajouter('', c.commentaire);
+  return morceaux.join(' · ').slice(0, 1000);
+}
+
+// ── Ligne produit ───────────────────────────────────────────────────────────
+
+const UNITES = {
+  kg: { f: 1, u: 'kg' },
+  g: { f: 0.001, u: 'kg' },
+  mg: { f: 0.000001, u: 'kg' },
+  l: { f: 1, u: 'L' },
+  cl: { f: 0.01, u: 'L' },
+  ml: { f: 0.001, u: 'L' },
+};
+
+// Contenance lue dans un texte (« 500 g », « 1,5 kg », « 6 x 33 cl », « 1L »).
+export function lireContenance(...textes) {
+  for (const t of textes) {
+    const s = String(t || '').toLowerCase();
+    const m = s.match(/(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|mg|g|cl|ml|l)\b/);
+    if (!m) continue;
+    const lot = m[1] ? Number(m[1]) : 1;
+    const q = Number(m[2].replace(',', '.'));
+    const unite = UNITES[m[3]];
+    if (!unite || !(q > 0) || !(lot > 0)) continue;
+    return { quantite: q * lot * unite.f, unite: unite.u };
+  }
+  return null;
+}
+
+// Prix au kilo ou au litre si la contenance est connue : { valeur, unite }.
+export function prixAuKgL(prix, ...textes) {
+  const p = nombre(prix);
+  const c = lireContenance(...textes);
+  if (!p || p <= 0 || !c || !(c.quantite > 0)) return null;
+  return { valeur: arrondi(p / c.quantite), unite: c.unite };
+}
+
+// ── « Et avec ceci ? » ──────────────────────────────────────────────────────
+
+const dejaAuPanier = (p, panier) =>
+  (Array.isArray(panier) ? panier : []).some((it) =>
+    it && p.id != null && it.productId != null
+      ? String(it.productId) === String(p.id)
+      : txt(it && it.name) === txt(p.name)
+  );
+
+// Produits proposés avant le paiement, pris dans le catalogue de la boutique :
+// favoris de l'utilisateur d'abord, puis les plus commandés si le catalogue le
+// dit (`ventes`), puis l'ordre du catalogue. Jamais un article déjà au
+// panier, au seul sur place, sans prix ou à option à choisir. Moins de `min`
+// trouvés = rien (la feuille ne s'ouvre pas).
+export function choisirSuggestions({ catalogue, favoris, panier, max = 6, min = 2 } = {}) {
+  const fav = new Set((Array.isArray(favoris) ? favoris : []).map((f) => txt(f && (f.name || f))));
+  const candidats = (Array.isArray(catalogue) ? catalogue : []).filter(
+    (p) =>
+      p &&
+      p.id != null &&
+      p.name &&
+      Number(p.price) > 0 &&
+      !p.surPlaceSeul &&
+      !(p.options && Array.isArray(p.options.options) && p.options.options.length > 0) &&
+      !dejaAuPanier(p, panier)
+  );
+  const rang = (p) => (fav.has(txt(p.name)) ? 0 : 1);
+  const ventes = (p) => nombre(p.ventes) || 0;
+  const tries = candidats
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => rang(a.p) - rang(b.p) || ventes(b.p) - ventes(a.p) || a.i - b.i)
+    .map((x) => x.p);
+  const out = tries.slice(0, max);
+  return out.length >= min ? out : [];
+}
+
+// Nombre d'articles (quantités) d'une liste de lignes.
+export function compterArticles(lignes) {
+  return (Array.isArray(lignes) ? lignes : []).reduce((s, it) => s + Number((it && it.qty) || 1), 0);
+}
