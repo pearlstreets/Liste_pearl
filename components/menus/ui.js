@@ -146,23 +146,24 @@ export const Stepper = memo(function Stepper({
   step = 1,
   format,
   label,
+  compact,
 }) {
   const v = Number(value) || 0;
   return (
     <View style={s.stepper} accessibilityRole="adjustable" accessibilityLabel={label}>
       <TouchableOpacity
         onPress={() => onChange(Math.max(min, v - step))}
-        style={[s.stepBtn, v <= min && { opacity: 0.4 }]}
+        style={[s.stepBtn, compact && s.stepBtnC, v <= min && { opacity: 0.4 }]}
         disabled={v <= min}
         hitSlop={6}
         accessibilityLabel="-"
       >
         <Ionicons name="remove" size={17} color={T.ink} />
       </TouchableOpacity>
-      <Text style={s.stepVal}>{format ? format(v) : String(v)}</Text>
+      <Text style={[s.stepVal, compact && s.stepValC]}>{format ? format(v) : String(v)}</Text>
       <TouchableOpacity
         onPress={() => onChange(Math.min(max, v + step))}
-        style={[s.stepBtn, v >= max && { opacity: 0.4 }]}
+        style={[s.stepBtn, compact && s.stepBtnC, v >= max && { opacity: 0.4 }]}
         disabled={v >= max}
         hitSlop={6}
         accessibilityLabel="+"
@@ -288,6 +289,9 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // Variante compacte (cartes de Ma semaine) : laisse la place au libellé « Remplacer ».
+  stepBtnC: { width: 30, height: 30, borderRadius: 15 },
+  stepValC: { minWidth: 24, marginHorizontal: 4, lineHeight: 30, fontSize: 15 },
   stepVal: { minWidth: 44, marginHorizontal: 8, textAlign: 'center', fontSize: 16, lineHeight: 34, fontWeight: '600', fontVariant: ['tabular-nums'], color: T.ink },
   input: {
     backgroundColor: '#fff',

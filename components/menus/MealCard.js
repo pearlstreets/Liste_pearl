@@ -292,6 +292,7 @@ function MealCard({
               max={24}
               onChange={onPeople}
               label={t('guests.title')}
+              compact
             />
           </View>
         ) : null}
@@ -460,6 +461,6 @@ const s = StyleSheet.create({
     marginHorizontal: 4,
   },
   // Remplacer garde la place de son libellé à côté du stepper et des boutons ronds.
-  actionReplace: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', paddingHorizontal: 12 },
+  actionReplace: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', paddingHorizontal: 10 },
   actionTxt: { fontSize: 12.5, fontWeight: '600', color: T.ink, marginLeft: 6, flexShrink: 1 },
 });
