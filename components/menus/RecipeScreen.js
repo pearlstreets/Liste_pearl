@@ -47,6 +47,9 @@ import {
   stepIngredient,
   weekMealOf,
 } from '../../lib/menus/parcours';
+import useAvisRecette from './avis/useAvisRecette';
+import { NoteEnTete, AvisSection } from './avis/AvisSection';
+import { AvisSheet } from './avis/AvisSheet';
 
 const Dots = ({ n }) => (
   <View style={{ flexDirection: 'row', marginRight: 6 }}>
@@ -272,6 +275,8 @@ export default function RecipeScreen({
       : { ...c, perPerson: Math.round((c.total / persons) * 100) / 100 };
   }, [recipe, fitScale, persons, costOf]);
   const stepsSt = useRecipeSteps(recipe ? id : null, texts);
+  // Notes et avis : recettes du catalogue seulement (une recette personnelle n'est vue que de son auteur).
+  const avis = useAvisRecette(recipe && !recipe.custom ? id : null);
   const steps = stepsSt.steps;
   // Infos pratiques (allergènes, ustensiles, temps, placard, conservation) : déduites des données, lues
   // dans les étapes françaises quelle que soit la langue ; jamais pour une recette personnelle.
@@ -535,6 +540,7 @@ export default function RecipeScreen({
         <View style={s.sheet}>
           <Text style={[s.course, s.center]}>{t(`course.${recipe.course}`)}</Text>
           <Text style={[s.title, s.center]}>{texts.recipeTitle(id)}</Text>
+          <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
           <View style={s.trait} />
           {desc ? <Text style={s.desc}>{desc}</Text> : null}
 
@@ -901,6 +907,8 @@ export default function RecipeScreen({
               {noteField}
             </>
           )}
+
+          <AvisSection avis={avis} lang={normalizeLang(lang)} />
         </View>
       </ScrollView>
       <View style={s.bar}>
@@ -965,6 +973,7 @@ export default function RecipeScreen({
           onCompare={() => goList('products')}
         />
       ) : null}
+      <AvisSheet avis={avis} />
     </View>
   );
 }
