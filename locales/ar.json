@@ -3627,7 +3627,19 @@
     "besoinAideTexte": "يرد عليكم فريقنا عبر البريد الإلكتروني.",
     "nousEcrire": "راسلونا",
     "payerTotal": "الدفع · {{total}}",
-    "confirmerTotal": "تأكيد الطلب · {{total}}"
+    "confirmerTotal": "تأكيد الطلب · {{total}}",
+    "besoinAideChat": "يجيبكم مساعدنا وفريقنا في المحادثة.",
+    "commencerChat": "بدء محادثة",
+    "chatTitre": "المساعدة",
+    "chatSujet": "Pearl List: سؤال عن طلبي",
+    "chatBienvenue": "مرحبًا، اكتبوا سؤالكم هنا. سيجيبكم مساعدنا ويمكن لفريقنا أن يتولى الأمر.",
+    "chatAssistant": "مساعد Pearl Streets",
+    "chatEquipe": "فريق Pearl Streets",
+    "chatAttente": "الرد في الطريق…",
+    "chatPlaceholder": "اكتبوا رسالتكم",
+    "chatEnvoyer": "إرسال",
+    "chatErreur": "المحادثة لا تستجيب حاليًا. يمكنكم مراسلتنا بالبريد الإلكتروني.",
+    "chatConnexion": "سجّلوا الدخول إلى حسابكم للتحدث معنا، أو راسلونا بالبريد الإلكتروني."
   },
   "rayons": {
     "titre": "الأقسام",

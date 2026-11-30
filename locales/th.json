@@ -3288,7 +3288,19 @@
     "besoinAideTexte": "ทีมงานของเราจะตอบกลับทางอีเมล",
     "nousEcrire": "เขียนถึงเรา",
     "payerTotal": "ชำระเงิน · {{total}}",
-    "confirmerTotal": "ยืนยันคำสั่งซื้อ · {{total}}"
+    "confirmerTotal": "ยืนยันคำสั่งซื้อ · {{total}}",
+    "besoinAideChat": "ผู้ช่วยและทีมงานของเราจะตอบคุณในแชท",
+    "commencerChat": "เริ่มแชท",
+    "chatTitre": "ความช่วยเหลือ",
+    "chatSujet": "Pearl List: คำถามเกี่ยวกับคำสั่งซื้อของฉัน",
+    "chatBienvenue": "สวัสดี โปรดพิมพ์คำถามของคุณที่นี่ ผู้ช่วยของเราจะตอบคุณ และทีมงานสามารถรับช่วงต่อได้",
+    "chatAssistant": "ผู้ช่วย Pearl Streets",
+    "chatEquipe": "ทีม Pearl Streets",
+    "chatAttente": "กำลังตอบกลับ…",
+    "chatPlaceholder": "พิมพ์ข้อความของคุณ",
+    "chatEnvoyer": "ส่ง",
+    "chatErreur": "แชทไม่ตอบสนองในขณะนี้ คุณสามารถส่งอีเมลถึงเราได้",
+    "chatConnexion": "โปรดเข้าสู่ระบบบัญชีของคุณเพื่อแชทกับเรา หรือส่งอีเมลถึงเรา"
   },
   "rayons": {
     "titre": "แผนกสินค้า",

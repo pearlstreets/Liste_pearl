@@ -3361,7 +3361,19 @@
     "besoinAideTexte": "Unser Team antwortet Ihnen per E-Mail.",
     "nousEcrire": "Schreiben Sie uns",
     "payerTotal": "Bezahlen · {{total}}",
-    "confirmerTotal": "Bestellung bestätigen · {{total}}"
+    "confirmerTotal": "Bestellung bestätigen · {{total}}",
+    "besoinAideChat": "Unser Assistent und unser Team antworten Ihnen im Chat.",
+    "commencerChat": "Chat starten",
+    "chatTitre": "Hilfe",
+    "chatSujet": "Pearl List: Frage zu meiner Bestellung",
+    "chatBienvenue": "Hallo, stellen Sie hier Ihre Frage. Unser Assistent antwortet Ihnen und unser Team kann übernehmen.",
+    "chatAssistant": "Pearl Streets Assistent",
+    "chatEquipe": "Pearl Streets Team",
+    "chatAttente": "Antwort kommt…",
+    "chatPlaceholder": "Ihre Nachricht",
+    "chatEnvoyer": "Senden",
+    "chatErreur": "Der Chat antwortet gerade nicht. Sie können uns eine E-Mail schreiben.",
+    "chatConnexion": "Melden Sie sich an, um mit uns zu chatten, oder schreiben Sie uns eine E-Mail."
   },
   "rayons": {
     "titre": "Regale",

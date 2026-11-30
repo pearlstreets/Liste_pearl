@@ -3288,7 +3288,19 @@
     "besoinAideTexte": "担当チームがメールでお返事します。",
     "nousEcrire": "お問い合わせ",
     "payerTotal": "支払う · {{total}}",
-    "confirmerTotal": "注文を確定 · {{total}}"
+    "confirmerTotal": "注文を確定 · {{total}}",
+    "besoinAideChat": "アシスタントとスタッフがチャットでお答えします。",
+    "commencerChat": "チャットを始める",
+    "chatTitre": "ヘルプ",
+    "chatSujet": "Pearl List：注文についての質問",
+    "chatBienvenue": "こんにちは。こちらにご質問をお書きください。アシスタントがお答えし、スタッフが引き継ぐこともできます。",
+    "chatAssistant": "Pearl Streets アシスタント",
+    "chatEquipe": "Pearl Streets スタッフ",
+    "chatAttente": "返信を準備しています…",
+    "chatPlaceholder": "メッセージを入力",
+    "chatEnvoyer": "送信",
+    "chatErreur": "現在チャットが応答していません。メールでお問い合わせください。",
+    "chatConnexion": "チャットをご利用いただくにはアカウントにログインしてください。メールでもお問い合わせいただけます。"
   },
   "rayons": {
     "titre": "売り場",

@@ -3363,7 +3363,19 @@
     "besoinAideTexte": "Ons team antwoordt u per e-mail.",
     "nousEcrire": "Schrijf ons",
     "payerTotal": "Betalen · {{total}}",
-    "confirmerTotal": "Bestelling bevestigen · {{total}}"
+    "confirmerTotal": "Bestelling bevestigen · {{total}}",
+    "besoinAideChat": "Onze assistent en ons team antwoorden u in de chat.",
+    "commencerChat": "Chat starten",
+    "chatTitre": "Hulp",
+    "chatSujet": "Pearl List: vraag over mijn bestelling",
+    "chatBienvenue": "Hallo, stel hier uw vraag. Onze assistent antwoordt u en ons team kan het overnemen.",
+    "chatAssistant": "Pearl Streets assistent",
+    "chatEquipe": "Pearl Streets team",
+    "chatAttente": "Antwoord komt eraan…",
+    "chatPlaceholder": "Schrijf uw bericht",
+    "chatEnvoyer": "Versturen",
+    "chatErreur": "De chat reageert op dit moment niet. U kunt ons een e-mail sturen.",
+    "chatConnexion": "Log in op uw account om met ons te chatten, of stuur ons een e-mail."
   },
   "rayons": {
     "titre": "Schappen",

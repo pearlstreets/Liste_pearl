@@ -3361,7 +3361,19 @@
     "besoinAideTexte": "Vårt team svarar er via e-post.",
     "nousEcrire": "Skriv till oss",
     "payerTotal": "Betala · {{total}}",
-    "confirmerTotal": "Bekräfta beställningen · {{total}}"
+    "confirmerTotal": "Bekräfta beställningen · {{total}}",
+    "besoinAideChat": "Vår assistent och vårt team svarar dig i chatten.",
+    "commencerChat": "Starta en chatt",
+    "chatTitre": "Hjälp",
+    "chatSujet": "Pearl List: fråga om min beställning",
+    "chatBienvenue": "Hej, ställ din fråga här. Vår assistent svarar och vårt team kan ta över.",
+    "chatAssistant": "Pearl Streets assistent",
+    "chatEquipe": "Pearl Streets team",
+    "chatAttente": "Svar på väg…",
+    "chatPlaceholder": "Skriv ditt meddelande",
+    "chatEnvoyer": "Skicka",
+    "chatErreur": "Chatten svarar inte just nu. Du kan mejla oss i stället.",
+    "chatConnexion": "Logga in på ditt konto för att chatta med oss, eller mejla oss."
   },
   "rayons": {
     "titre": "Avdelningar",

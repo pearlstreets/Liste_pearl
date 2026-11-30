@@ -3402,7 +3402,19 @@
     "besoinAideTexte": "Nuestro equipo le responde por correo electrónico.",
     "nousEcrire": "Escríbanos",
     "payerTotal": "Pagar · {{total}}",
-    "confirmerTotal": "Confirmar el pedido · {{total}}"
+    "confirmerTotal": "Confirmar el pedido · {{total}}",
+    "besoinAideChat": "Nuestro asistente y nuestro equipo le responden en el chat.",
+    "commencerChat": "Iniciar un chat",
+    "chatTitre": "Ayuda",
+    "chatSujet": "Pearl List: pregunta sobre mi pedido",
+    "chatBienvenue": "Hola, escriba aquí su pregunta. Nuestro asistente le responde y nuestro equipo puede tomar el relevo.",
+    "chatAssistant": "Asistente de Pearl Streets",
+    "chatEquipe": "Equipo de Pearl Streets",
+    "chatAttente": "Respuesta en camino…",
+    "chatPlaceholder": "Escriba su mensaje",
+    "chatEnvoyer": "Enviar",
+    "chatErreur": "El chat no responde en este momento. Puede escribirnos por correo electrónico.",
+    "chatConnexion": "Inicie sesión en su cuenta para hablar con nosotros, o escríbanos por correo electrónico."
   },
   "rayons": {
     "titre": "Secciones",

@@ -3365,7 +3365,19 @@
     "besoinAideTexte": "Our team will reply by email.",
     "nousEcrire": "Write to us",
     "payerTotal": "Pay · {{total}}",
-    "confirmerTotal": "Confirm order · {{total}}"
+    "confirmerTotal": "Confirm order · {{total}}",
+    "besoinAideChat": "Our assistant and our team answer you in the chat.",
+    "commencerChat": "Start a chat",
+    "chatTitre": "Help",
+    "chatSujet": "Pearl List: question about my order",
+    "chatBienvenue": "Hello, ask your question here. Our assistant will answer and our team can take over.",
+    "chatAssistant": "Pearl Streets assistant",
+    "chatEquipe": "Pearl Streets team",
+    "chatAttente": "Reply on its way…",
+    "chatPlaceholder": "Write your message",
+    "chatEnvoyer": "Send",
+    "chatErreur": "The chat is not responding right now. You can email us instead.",
+    "chatConnexion": "Sign in to your account to chat with us, or email us."
   },
   "rayons": {
     "titre": "Aisles",

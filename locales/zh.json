@@ -3288,7 +3288,19 @@
     "besoinAideTexte": "我们的团队会通过电子邮件回复您。",
     "nousEcrire": "联系我们",
     "payerTotal": "支付 · {{total}}",
-    "confirmerTotal": "确认订单 · {{total}}"
+    "confirmerTotal": "确认订单 · {{total}}",
+    "besoinAideChat": "我们的助手和团队会在聊天中为您解答。",
+    "commencerChat": "开始聊天",
+    "chatTitre": "帮助",
+    "chatSujet": "Pearl List：关于我的订单的问题",
+    "chatBienvenue": "您好，请在这里提出您的问题。我们的助手会为您解答，团队也可以接手。",
+    "chatAssistant": "Pearl Streets 助手",
+    "chatEquipe": "Pearl Streets 团队",
+    "chatAttente": "正在回复…",
+    "chatPlaceholder": "输入您的消息",
+    "chatEnvoyer": "发送",
+    "chatErreur": "聊天暂时没有响应，您可以通过电子邮件联系我们。",
+    "chatConnexion": "请登录您的账户与我们聊天，或通过电子邮件联系我们。"
   },
   "rayons": {
     "titre": "货架",
