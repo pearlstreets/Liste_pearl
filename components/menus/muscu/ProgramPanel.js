@@ -85,6 +85,7 @@ export default function ProgramPanel() {
   // Ajout dans une séance (dayId) ou bibliothèque (picker 'browse').
   const [picker, setPicker] = useState(null);
   const [detail, setDetail] = useState(null);
+  const fromLibrary = useRef(false);
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
   const [openW, setOpenW] = useState(null);
@@ -206,8 +207,10 @@ export default function ProgramPanel() {
   const onPick = (exId) => {
     const target = picker;
     setPicker(null);
-    if (target === 'browse') setDetail(exId);
-    else if (target) setProgram(addToProgram(program, target, exId, profile && profile.goal));
+    if (target === 'browse') {
+      fromLibrary.current = true;
+      setDetail(exId);
+    } else if (target) setProgram(addToProgram(program, target, exId, profile && profile.goal));
   };
 
   const alternatives = editItem
@@ -466,7 +469,18 @@ export default function ProgramPanel() {
         browse={picker === 'browse'}
         exclude={pickerDay ? pickerDay.exercises.map((e) => e.exId) : null}
       />
-      <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+      <ExerciseDetail
+        exId={detail}
+        visible={!!detail}
+        onClose={() => {
+          setDetail(null);
+          // Fiche ouverte depuis la bibliothèque : on y revient.
+          if (fromLibrary.current) {
+            fromLibrary.current = false;
+            setPicker('browse');
+          }
+        }}
+      />
     </View>
   );
 }

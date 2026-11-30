@@ -92,8 +92,12 @@ export default function ProgressPanel() {
   const recs = useMemo(
     () =>
       [...records(log).entries()]
-        .filter(([id, r]) => r.oneRm > 0 && exerciseById(id))
-        .sort((a, b) => b[1].oneRm - a[1].oneRm)
+        // Poids du corps (tractions, pompes) : record en répétitions, après les charges.
+        .filter(([id, r]) => {
+          const ex = exerciseById(id);
+          return !!ex && (r.oneRm > 0 || (r.reps > 0 && ex.unit !== 'sec'));
+        })
+        .sort((a, b) => b[1].oneRm - a[1].oneRm || b[1].reps - a[1].reps)
         .slice(0, RECORDS_MAX),
     [log]
   );
@@ -118,9 +122,12 @@ export default function ProgressPanel() {
       {
         text: t('muscu.pr_deleteConfirm'),
         style: 'destructive',
-        onPress: () => {
+        onPress: async () => {
           setOpenId(null);
-          removeSession(id);
+          if (!(await removeSession(id)))
+            ask(t('muscu.pr_deleteErrorTitle'), t('muscu.pr_deleteErrorText'), [
+              { text: 'OK', style: 'cancel' },
+            ]);
         },
       },
     ]);
@@ -350,7 +357,7 @@ function WeightCard({ profile, onAdd }) {
       </View>
       <Text style={s.weightNow}>
         {now ? fmt(now) : '-'}
-        <Text style={s.weightUnit}>{' kg'}</Text>
+        <Text style={s.weightUnit}>{` ${t('muscu.kg', { n: '' }).trim()}`}</Text>
       </Text>
       {pts.length >= 2 ? (
         <LineChart pts={pts} />

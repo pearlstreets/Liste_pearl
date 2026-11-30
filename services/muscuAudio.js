@@ -30,9 +30,35 @@ function audioModule() {
 export const muscuAudioAvailable = () => !!audioModule();
 
 const lecteurs = {};
+let voixEnCours = null;
+let liberation = null; // libération des lecteurs prévue (fermeture du lecteur de séance)
+const LIBERATION_MS = 5000;
+function libererTout() {
+  liberation = null;
+  for (const k of Object.keys(lecteurs)) {
+    try {
+      if (typeof lecteurs[k].remove === 'function') lecteurs[k].remove();
+    } catch {}
+    delete lecteurs[k];
+  }
+  voixEnCours = null;
+}
+/** Lecteur de séance fermé : les sons sont libérés quelques secondes plus tard (le « bravo » finit avant). */
+export function releaseSoon() {
+  clearTimeout(liberation);
+  liberation = setTimeout(libererTout, LIBERATION_MS);
+}
+/** Lecteur de séance ouvert : la libération prévue est annulée. */
+export function keepSounds() {
+  clearTimeout(liberation);
+  liberation = null;
+}
+
 function playerFor(key, source) {
   const m = audioModule();
   if (!m || !source) return null;
+  // Un son joué pendant le délai de libération la repousse (il n'est jamais coupé en cours).
+  if (liberation) releaseSoon();
   try {
     if (!lecteurs[key]) lecteurs[key] = m.createAudioPlayer(source);
     return lecteurs[key];
@@ -41,7 +67,6 @@ function playerFor(key, source) {
   }
 }
 
-let voixEnCours = null;
 function say(key, source) {
   const p = playerFor(key, source);
   if (!p) return;

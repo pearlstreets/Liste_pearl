@@ -3,7 +3,7 @@
 // images sont préchargées et la boucle ne démarre qu'une fois toutes prêtes. Échec ou hors ligne : le poster reste,
 // sans erreur. Images empilées, seule la courante est visible : aucun clignotement au changement d'image.
 // Sans animation, rien n'est rendu (l'appelant garde son affichage).
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Image, StyleSheet } from 'react-native';
 import { A } from './kit';
 import { frameUri } from '../../../lib/menus/muscuAnim';
@@ -103,21 +103,23 @@ export default function AnimLoop({
         />
       ) : null}
       {ready
-        ? uris.map((uri, k) => (
-            <Image
-              key={uri}
-              source={{ uri }}
-              resizeMode={resizeMode}
-              fadeDuration={0}
-              style={[StyleSheet.absoluteFill, s.full, { opacity: k === cur ? 1 : 0 }]}
-            />
-          ))
+        ? uris.map((uri, k) => <Frame key={uri} uri={uri} on={k === cur} resizeMode={resizeMode} />)
         : null}
     </View>
   );
 }
 
+// Une image de la boucle : seules les deux images qui changent de visibilité sont redessinées à chaque pas.
+const Frame = memo(function Frame({ uri, on, resizeMode }) {
+  const source = useMemo(() => ({ uri }), [uri]);
+  return (
+    <Image source={source} resizeMode={resizeMode} fadeDuration={0} style={on ? s.on : s.off} />
+  );
+});
+
 const s = StyleSheet.create({
   box: { overflow: 'hidden', backgroundColor: A.greenSoft, aspectRatio: 16 / 9 },
   full: { width: '100%', height: '100%' },
+  on: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', opacity: 1 },
+  off: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', opacity: 0 },
 });

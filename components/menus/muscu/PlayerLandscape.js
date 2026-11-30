@@ -13,6 +13,7 @@ import {
   Modal,
   Pressable,
   Vibration,
+  AppState,
   useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,6 +30,8 @@ import {
   sayPhrase,
   setMusic,
   stopAll,
+  keepSounds,
+  releaseSoon,
   loadSoundPrefs,
   saveSoundPrefs,
 } from '../../../services/muscuAudio';
@@ -105,7 +108,13 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   useEffect(() => {
     setMusic(sound && prefs.ready && prefs.music && !paused && hasCur);
   }, [sound, prefs.ready, prefs.music, paused, hasCur]);
-  useEffect(() => () => setMusic(false), []);
+  useEffect(() => {
+    keepSounds();
+    return () => {
+      setMusic(false);
+      releaseSoon();
+    };
+  }, []);
   const timers = useRef([]);
   const say = useCallback((name, delay = 0) => {
     const id = setTimeout(() => voiceRef.current && sayPhrase(name), delay);
@@ -175,8 +184,14 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     }
     c.start = Date.now() - c.frac * repMs;
     const step = !sec && nFrames ? Math.min(250, repMs / nFrames) : 250;
+    let last = Date.now();
     const id = setInterval(() => {
-      const r = repClock(c.start, Date.now(), repMs);
+      const t0 = Date.now();
+      // Minuterie suspendue (écran verrouillé, autre app) : le temps passé hors de l'app ne compte aucune
+      // répétition, l'horloge reprend où elle était.
+      if (t0 - last > Math.max(1500, step * 4)) c.start += t0 - last - step;
+      last = t0;
+      const r = repClock(c.start, t0, repMs);
       c.start = r.start;
       c.frac = r.phase;
       if (r.done > 0) setCount((n) => Math.min(targetRef.current, n + r.done));
@@ -187,6 +202,17 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
       c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / repMs));
     };
   }, [running, key, repMs, sec, nFrames]);
+
+  // App quittée ou écran verrouillé pendant une série : pause, aucune répétition comptée en son absence.
+  useEffect(() => {
+    if (!running) return undefined;
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'active') setPaused(true);
+    });
+    return () => {
+      if (sub && sub.remove) sub.remove();
+    };
+  }, [running]);
 
   /** Répétition faite : compte tout de suite (sans dépasser la cible) et recale l'horloge. */
   const repDone = () => {

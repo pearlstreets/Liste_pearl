@@ -73,6 +73,45 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     };
   }, []);
 
+  // Écritures refusées (lecture passagèrement impossible, stockage plein) : la dernière valeur de chaque clé
+  // est réessayée un peu plus tard et au retour au premier plan, jamais une plus ancienne par-dessus.
+  const pending = useRef({});
+  const seqs = useRef({});
+  const retryRef = useRef({ timer: null, tries: 0 });
+  const persist = useCallback((k, fn, v) => {
+    const seq = (seqs.current[k] || 0) + 1;
+    seqs.current[k] = seq;
+    Promise.resolve(fn(v))
+      .catch(() => false)
+      .then((ok) => {
+        if (seqs.current[k] !== seq) return;
+        if (ok) {
+          delete pending.current[k];
+          if (!Object.keys(pending.current).length) retryRef.current.tries = 0;
+          return;
+        }
+        pending.current[k] = { fn, v };
+        const rt = retryRef.current;
+        if (rt.timer || rt.tries >= 6) return;
+        rt.tries += 1;
+        rt.timer = setTimeout(() => {
+          rt.timer = null;
+          for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
+        }, 2000 * rt.tries);
+      });
+  }, []);
+  useEffect(() => {
+    const rt = retryRef.current;
+    const sub = AppState.addEventListener('change', () => {
+      retryRef.current.tries = 0;
+      for (const [kk, x] of Object.entries(pending.current)) persist(kk, x.fn, x.v);
+    });
+    return () => {
+      if (sub && sub.remove) sub.remove();
+      clearTimeout(rt.timer);
+    };
+  }, [persist]);
+
   useEffect(() => {
     let vivant = true;
     Promise.all([loadMuscu(), loadMuscuProgram(), loadMuscuLog(), loadMuscuActive()]).then(
@@ -100,7 +139,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         // Séance déjà au journal (app fermée juste après l'enregistrement) : elle n'est plus en cours.
         if (act && logRef.current.some((x) => x.id === act.id)) {
           act = null;
-          saveMuscuActive(null);
+          persist('active', saveMuscuActive, null);
         }
         activeRef.current = act;
         setActiveState(act);
@@ -114,19 +153,25 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   }, []);
 
   // La fiche suivante est calculée d'après la dernière connue, puis écrite une seule fois (hors du rendu).
-  const patchProfile = useCallback((p) => {
-    const next = cleanMuscu({ ...profileRef.current, ...p });
-    profileRef.current = next;
-    setProfile(next);
-    saveMuscu(next);
-  }, []);
+  const patchProfile = useCallback(
+    (p) => {
+      const next = cleanMuscu({ ...profileRef.current, ...p });
+      profileRef.current = next;
+      setProfile(next);
+      persist('muscu', saveMuscu, next);
+    },
+    [persist]
+  );
 
-  const setProgram = useCallback((p) => {
-    const next = cleanProgram(p);
-    setProgramState(next);
-    saveMuscuProgram(next);
-    return next;
-  }, []);
+  const setProgram = useCallback(
+    (p) => {
+      const next = cleanProgram(p);
+      setProgramState(next);
+      persist('program', saveMuscuProgram, next);
+      return next;
+    },
+    [persist]
+  );
 
   // Matériel de chaque lieu : la salle a tout, la maison son inventaire.
   const owned = useMemo(
@@ -202,13 +247,16 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   );
   const bestHours = useMemo(() => bestTrainingHours(profile), [profile]);
 
-  const setActive = useCallback((s) => {
-    const next = s ? cleanSession(s) : null;
-    activeRef.current = next;
-    setActiveState(next);
-    saveMuscuActive(next);
-    return next;
-  }, []);
+  const setActive = useCallback(
+    (s) => {
+      const next = s ? cleanSession(s) : null;
+      activeRef.current = next;
+      setActiveState(next);
+      persist('active', saveMuscuActive, next);
+      return next;
+    },
+    [persist]
+  );
 
   /** Démarre une séance (journée du programme, ou null pour une séance libre). */
   const start = useCallback(
@@ -258,11 +306,13 @@ export function MuscuProvider({ children, onOpenRecipe }) {
 
   const discard = useCallback(() => setActive(null), [setActive]);
 
+  /** Retire une séance du journal. Rend false si rien n'a pu être écrit (la liste reste telle quelle). */
   const removeSession = useCallback(async (id) => {
-    const next = await removeMuscuSession(id);
-    const v = Array.isArray(next) ? next : logRef.current.filter((x) => x.id !== id);
-    logRef.current = v;
-    setLog(v);
+    const r = await removeMuscuSession(id);
+    if (!r.ok || !Array.isArray(r.value)) return false;
+    logRef.current = r.value;
+    setLog(r.value);
+    return true;
   }, []);
 
   const exName = useCallback((id) => t(`muscu.ex.${id}.name`), [t]);

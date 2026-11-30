@@ -318,7 +318,12 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             time,
             icon: x.kind,
             title: t(`muscu.av_day_${kind}`),
-            sub: t(`muscu.av_day_${kind}_why`),
+            // Jour de repos : le dîner n'est pas plus léger en matières grasses, il a moins de féculents.
+            sub: t(
+              kind === 'diner' && !isTraining
+                ? 'muscu.av_day_diner_rest_why'
+                : `muscu.av_day_${kind}_why`
+            ),
             // Tous les aliments du repas (mêmes que le détail et le total en kcal).
             foods: meal ? meal.foods : null,
             kcal: meal ? meal.total.kcal : null,
@@ -345,7 +350,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ideal, trainPlan, t, nextSession, sleepH]
+    [ideal, trainPlan, t, nextSession, sleepH, isTraining]
   );
 
   if (!ready) return null;
@@ -378,7 +383,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         </View>
         <Text style={s.kcalNum}>
           {fmt(eaten)}
-          <Text style={s.kcalUnit}>{' kcal'}</Text>
+          <Text style={s.kcalUnit}>{` ${t('muscu.kcal', { n: '' }).trim()}`}</Text>
         </Text>
         <View style={s.progWrap}>
           <Bar value={eaten} max={dayNeeds.kcal} color={A.green} height={4} />
@@ -392,7 +397,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             <View key={key} style={s.macro}>
               <Text style={s.macroG}>
                 {fmt(Math.round(g))}
-                <Text style={s.macroUnit}>{' g'}</Text>
+                <Text style={s.macroUnit}>{` ${t('muscu.g', { n: '' }).trim()}`}</Text>
               </Text>
               <View style={s.macroLabelRow}>
                 <View style={[s.macroDot, { backgroundColor: color }]} />
@@ -430,7 +435,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
           </View>
           <View style={{ flex: 1, marginLeft: 14 }}>
             <Text style={s.suggLabel} numberOfLines={1}>
-              {`${t('muscu.av_st_suggest')} · ${t(`muscu.meal_${suggestion.meal.kind}`)}`}
+              {`${t('muscu.av_st_suggest_alt')} · ${t(`muscu.meal_${suggestion.meal.kind}`)}`}
             </Text>
             <Text style={s.suggTitle} numberOfLines={2}>
               {m.texts.recipeTitle(suggestion.item.recipe.id)}
@@ -587,7 +592,10 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
 
           <SectionTitle title={t('muscu.tips')} />
           <Card>
-            {['protein', 'timing', 'sleep', 'water', 'adjust'].map((key) => (
+            {(isTraining
+              ? ['protein', 'timing', 'sleep', 'water', 'adjust']
+              : ['protein', 'sleep', 'water', 'adjust']
+            ).map((key) => (
               <View key={key} style={s.tip}>
                 <Ionicons
                   name="checkmark-circle"

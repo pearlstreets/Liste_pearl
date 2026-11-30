@@ -718,20 +718,22 @@ export function AskHost() {
       if (askHost === fn) askHost = null;
     };
   }, []);
-  if (Platform.OS !== 'web') return null;
+  // Montée seulement à la question : la fenêtre s'ajoute alors en dernier à la page, au-dessus d'un volet
+  // déjà ouvert (sinon elle resterait cachée derrière lui).
+  if (Platform.OS !== 'web' || !q) return null;
   const press = (b) => {
     setQ(null);
     if (b && b.onPress) b.onPress();
   };
-  const cancel = q ? q.buttons.find((b) => b && b.style === 'cancel') : null;
+  const cancel = q.buttons.find((b) => b && b.style === 'cancel');
   return (
-    <Modal visible={!!q} transparent animationType="fade" onRequestClose={() => press(cancel)}>
+    <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
       <View style={k.cfBack}>
         <View style={k.cfBox}>
-          <Text style={k.cfTitle}>{q ? q.title : ''}</Text>
-          {q && q.text ? <Text style={k.cfText}>{q.text}</Text> : null}
+          <Text style={k.cfTitle}>{q.title}</Text>
+          {q.text ? <Text style={k.cfText}>{q.text}</Text> : null}
           <View style={k.cfBtns}>
-            {(q ? q.buttons : []).filter(Boolean).map((b) => (
+            {q.buttons.filter(Boolean).map((b) => (
               <Pressable
                 key={b.text}
                 accessibilityRole="button"

@@ -87,11 +87,12 @@ const parseKg = (txt) => {
   const v = Number(brut);
   return Number.isFinite(v) && v >= 0 && v <= 1000 ? Math.round(v * 10) / 10 : undefined;
 };
-const parseReps = (txt) => {
+// Répétitions jusqu'à 100, secondes jusqu'à 600 (10 min) : au-delà, faute de frappe.
+const parseReps = (txt, max = 100) => {
   const brut = String(txt).trim();
   if (brut === '') return null;
   const v = Number(brut);
-  return Number.isInteger(v) && v >= 0 && v <= 1000 ? v : undefined;
+  return Number.isInteger(v) && v >= 0 && v <= max ? v : undefined;
 };
 
 /** Durée en secondes -> « 1 min 30 » ou « 45 s ». */
@@ -160,7 +161,7 @@ function LessSheet({ ctx, ex, onClose, onSave, t, sep }) {
     setReps(String(ctx.reps ?? ''));
     setKg(ctx.kg > 0 ? String(ctx.kg).replace('.', sep) : '');
   }, [ctx, sep]);
-  const r = parseReps(reps);
+  const r = parseReps(reps, sec ? 600 : 100);
   const g = showKg ? parseKg(kg) : 0;
   const ok =
     r !== undefined && r !== null && r > 0 && g !== undefined && (g !== null || !ctx?.needKg);
@@ -202,6 +203,18 @@ function LessSheet({ ctx, ex, onClose, onSave, t, sep }) {
           </View>
         ) : null}
       </View>
+      {r === undefined || r === 0 ? (
+        <Text style={s.lessBad}>
+          {t('muscu.av_range', {
+            min: 1,
+            max: sec ? 600 : 100,
+            unit: t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps'),
+          })}
+        </Text>
+      ) : null}
+      {showKg && g === undefined ? (
+        <Text style={s.lessBad}>{t('muscu.av_range', { min: 0, max: 1000, unit: 'kg' })}</Text>
+      ) : null}
       <BlackButton
         label={t('muscu.av_wk_save')}
         disabled={!ok}
@@ -364,6 +377,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [player, setPlayer] = useState(false);
   // Le repos qui démarre est amené à l'écran (sinon caché sous « C'est fait » sur un petit écran).
   const scrollRef = useRef(null);
+  const restScroll = useRef(false);
 
   // Dernière version de la séance, pour des rappels stables.
   const ref = useRef(active);
@@ -486,7 +500,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     const sec = Math.max(5, x.rest || 90);
-    setRest({ end: Date.now() + sec * 1000, total: sec, fromI: i });
+    setRest({ end: Date.now() + sec * 1000, total: sec, fromI: i, at: Date.now() });
+    // La ligne de repos (anneau, +15 s, Passer) amenée à l'écran dès qu'elle est posée.
+    restScroll.current = true;
     setTimeout(() => scrollRef.current && scrollRef.current.scrollToEnd({ animated: true }), 80);
   };
 
@@ -506,6 +522,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
   const onDonePress = () => {
     if (!cursor) return;
+    // Double appui sur « C'est fait » : le second (juste après la série validée) est ignoré.
+    if (rest && rest.at && Date.now() - rest.at < 800) return;
     if (holdPrev) {
       setRest(null);
       return;
@@ -538,9 +556,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     (d) =>
       setRest((r) => {
         if (!r) return r;
+        // Durée annoncée = repos prévu + temps ajouté (120 s puis +15 s : « 2 min 15 »).
         const end = r.end + d * 1000;
         const left = (end - Date.now()) / 1000;
-        return { ...r, end, total: Math.max(r.total, left) };
+        return { ...r, end, total: Math.max(r.total + d, left) };
       }),
     []
   );
@@ -574,7 +593,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         while (suite.sets.length < reste) suite.sets.push({ ...suite.sets[suite.sets.length - 1] });
         const ex = [...cur.exercises];
         ex.splice(i, 1, { ...old, sets: faites }, suite);
-        return { ...cur, exercises: ex.slice(0, MAX_EXERCISES) };
+        if (ex.length > MAX_EXERCISES) {
+          // Séance pleine : place faite en retirant le dernier exercice pas encore commencé, jamais des
+          // séries faites ; s'il n'y en a aucun, rien ne change.
+          let k = ex.length - 1;
+          while (k >= 0 && (k === i + 1 || ex[k].sets.some((st) => st.done))) k--;
+          if (k < 0) return cur;
+          ex.splice(k, 1);
+        }
+        return { ...cur, exercises: ex };
       });
     setMenu(null);
   };
@@ -658,9 +685,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   let lastTxt =
     cst && cst.kg > 0
       ? t('muscu.wk_last_start')
-      : noLoad
-        ? t('muscu.wk_last_first_bw')
-        : t('muscu.wk_last_none');
+      : sec
+        ? t('muscu.wk_last_first_sec')
+        : noLoad
+          ? t('muscu.wk_last_first_bw')
+          : t('muscu.wk_last_none');
   if (lastTop && cst) {
     const line = setLine(t, fmt, lastTop, cex);
     const reps = targetOf(cx, cst);
@@ -712,6 +741,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
         <ScrollView
           ref={scrollRef}
+          onContentSizeChange={() => {
+            if (!restScroll.current || !scrollRef.current) return;
+            restScroll.current = false;
+            scrollRef.current.scrollToEnd({ animated: true });
+          }}
           style={{ flex: 1 }}
           contentContainerStyle={s.content}
           showsVerticalScrollIndicator={false}
@@ -757,7 +791,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps')}
                     </Text>
                   </View>
-                  {cex && (cex.bw || cex.equip === 'elastique') && !sec && !(cst.kg > 0) ? null : (
+                  {cex && (cex.bw || cex.equip === 'elastique' || sec) && !(cst.kg > 0) ? null : (
                     <>
                       <View style={s.numSep} />
                       <TouchableOpacity
@@ -1064,6 +1098,7 @@ const s = StyleSheet.create({
   lessRow: { flexDirection: 'row', marginTop: 4 },
   lessCol: { flex: 1 },
   lessLab: { ...TYPE.label, marginBottom: 6 },
+  lessBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: '#C77700', marginTop: 10 },
   lessInput: {
     height: 58,
     borderRadius: 18,

@@ -124,13 +124,18 @@ function OnbChoice({ title, subtitle, selected, onPress, small }) {
 
 /** Boîte blanche avec un nombre à saisir (âge, taille, poids). */
 function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
+  const { t } = useMuscu();
   const sep = useDecimalSep();
   const [txt, setTxt] = useState(numText(value, sep));
   const input = useRef(null);
-  // Valeur hors limites ou lettres : on revient à la dernière valeur valide (fin de saisie, ou sortie du
-  // champ sur le web où onEndEditing n'est pas appelé).
+  const [focused, setFocused] = useState(false);
+  const bad = parseNum(txt, min, max) === undefined;
+  // Limites montrées hors du champ, ou dès que la saisie a autant de chiffres que le maximum.
+  const showRange = bad && (!focused || txt.replace(/[.,].*$/, '').length >= String(max).length);
+  // Valeur hors limites : on revient à la dernière valeur valide (fin de saisie, ou sortie du champ sur le
+  // web où onEndEditing n'est pas appelé) ; sans valeur valide, la saisie reste avec les limites affichées.
   const revert = () => {
-    if (parseNum(txt, min, max) === undefined) setTxt(numText(value, sep));
+    if (bad && value != null) setTxt(numText(value, sep));
   };
   return (
     <Pressable
@@ -156,11 +161,16 @@ function NumBox({ label, unit, value, min, max, decimals, onCommit }) {
               const n = parseNum(x, min, max);
               if (n !== undefined) onCommit(n);
             }}
+            onFocus={() => setFocused(true)}
             onEndEditing={revert}
-            onBlur={revert}
+            onBlur={() => {
+              setFocused(false);
+              revert();
+            }}
           />
           <Text style={s.unit}>{unit}</Text>
         </View>
+        {showRange ? <Text style={s.range}>{t('muscu.av_range', { min, max, unit })}</Text> : null}
       </Card>
     </Pressable>
   );
@@ -458,6 +468,7 @@ const s = StyleSheet.create({
   valRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: 8 },
   valInput: { ...TYPE.number, fontSize: 32, padding: 0, height: 38 },
   unit: { fontSize: 16, fontWeight: '600', color: A.muted, marginLeft: 4, paddingBottom: 6 },
+  range: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: '#C77700', marginTop: 4 },
   sexVal: { ...TYPE.number, fontSize: 28, marginTop: 14 },
   foot: { marginTop: 'auto', paddingTop: 20 },
 });
