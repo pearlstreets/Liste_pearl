@@ -131,7 +131,8 @@ export default function WeekPanel({ onOpenWorkout }) {
 
   // Séance manquée (jour passé, prévue, pas faite) : la faire aujourd'hui, ou la passer.
   const missed = isPast && !done && !!session;
-  const todayFree = !active && !doneByDay[todayIdx];
+  // Aujourd'hui libre seulement sans séance déjà prévue : sinon elle serait écrasée et perdue.
+  const todayFree = !active && !doneByDay[todayIdx] && !planned[todayIdx];
   const freeIdx = missed ? nextFreeDay(planned, doneByDay, todayIdx) : -1;
   const moveTo = (i) => {
     moveSession(dates[sel], dates[i], session.id);
@@ -151,7 +152,8 @@ export default function WeekPanel({ onOpenWorkout }) {
         text: t('muscu.planning_onDay', { day: t(`days.long.${freeIdx}`) }),
         onPress: () => moveTo(freeIdx),
       });
-    buttons.push({ text: t('muscu.planning_todayAnyway'), onPress: () => moveTo(todayIdx) });
+    if (todayFree)
+      buttons.push({ text: t('muscu.planning_todayAnyway'), onPress: () => moveTo(todayIdx) });
     ask(
       t('muscu.planning_tiredTitle'),
       freeIdx >= 0

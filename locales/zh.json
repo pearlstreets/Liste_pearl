@@ -2591,7 +2591,7 @@
       "pg_regenerate": "重新生成",
       "pg_library": "动作库",
       "pg_regenTitle": "要重新生成计划吗？",
-      "pg_regenText": "新计划将替换当前计划，包括您的修改。您的训练记录会保留。",
+      "pg_regenText": "根据您的资料生成的新计划将替换当前计划。对当前计划所做的修改将会丢失。您的训练记录会保留。",
       "pg_regenConfirm": "替换",
       "pg_cancel": "取消",
       "pg_sessionsTitle": "您的训练",

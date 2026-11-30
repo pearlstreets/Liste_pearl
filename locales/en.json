@@ -2638,7 +2638,7 @@
       "pg_regenerate": "Regenerate",
       "pg_library": "Library",
       "pg_regenTitle": "Regenerate the program?",
-      "pg_regenText": "A new program will replace the current one, including your changes. Your session history is kept.",
+      "pg_regenText": "A new program, built from your profile, will replace the current one. Changes made to the current program will be lost. Your session history is kept.",
       "pg_regenConfirm": "Replace",
       "pg_cancel": "Cancel",
       "pg_sessionsTitle": "Your sessions",

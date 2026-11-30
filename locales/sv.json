@@ -2634,7 +2634,7 @@
       "pg_regenerate": "Skapa om",
       "pg_library": "Bibliotek",
       "pg_regenTitle": "Skapa om programmet?",
-      "pg_regenText": "Ett nytt program ersätter det nuvarande, inklusive dina ändringar. Din passhistorik sparas.",
+      "pg_regenText": "Ett nytt program, beräknat utifrån din profil, ersätter det nuvarande. Ändringar i det nuvarande programmet går förlorade. Din passhistorik sparas.",
       "pg_regenConfirm": "Ersätt",
       "pg_cancel": "Avbryt",
       "pg_sessionsTitle": "Dina pass",

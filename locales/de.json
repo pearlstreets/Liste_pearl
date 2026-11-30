@@ -2634,7 +2634,7 @@
       "pg_regenerate": "Neu erstellen",
       "pg_library": "Bibliothek",
       "pg_regenTitle": "Programm neu erstellen?",
-      "pg_regenText": "Ein neues Programm ersetzt das aktuelle, einschließlich Ihrer Änderungen. Ihr Trainingsverlauf bleibt erhalten.",
+      "pg_regenText": "Ein neues Programm, berechnet nach Ihrem Profil, ersetzt das aktuelle. Änderungen am aktuellen Programm gehen verloren. Ihr Trainingsverlauf bleibt erhalten.",
       "pg_regenConfirm": "Ersetzen",
       "pg_cancel": "Abbrechen",
       "pg_sessionsTitle": "Ihre Trainings",

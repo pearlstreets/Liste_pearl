@@ -2636,7 +2636,7 @@
       "pg_regenerate": "Opnieuw genereren",
       "pg_library": "Bibliotheek",
       "pg_regenTitle": "Programma opnieuw genereren?",
-      "pg_regenText": "Een nieuw programma vervangt het huidige, inclusief uw wijzigingen. Uw trainingsgeschiedenis blijft bewaard.",
+      "pg_regenText": "Een nieuw programma, berekend op basis van uw profiel, vervangt het huidige. Wijzigingen in het huidige programma gaan verloren. Uw trainingsgeschiedenis blijft bewaard.",
       "pg_regenConfirm": "Vervangen",
       "pg_cancel": "Annuleren",
       "pg_sessionsTitle": "Uw trainingen",

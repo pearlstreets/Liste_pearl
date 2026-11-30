@@ -2325,7 +2325,7 @@
       "pg_regenerate": "Régénérer",
       "pg_library": "Bibliothèque",
       "pg_regenTitle": "Régénérer le programme ?",
-      "pg_regenText": "Un nouveau programme remplacera l'actuel, avec vos modifications. Votre historique de séances est conservé.",
+      "pg_regenText": "Un nouveau programme, calculé selon votre profil, remplacera l'actuel. Les modifications faites sur le programme actuel seront perdues. Votre historique de séances est conservé.",
       "pg_regenConfirm": "Remplacer",
       "pg_cancel": "Annuler",
       "pg_sessionsTitle": "Vos séances",

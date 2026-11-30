@@ -2662,7 +2662,7 @@
       "pg_regenerate": "Regenerar",
       "pg_library": "Biblioteca",
       "pg_regenTitle": "Regenerar o programa?",
-      "pg_regenText": "Um novo programa substituirá o atual, com as suas alterações. O seu histórico de treinos é mantido.",
+      "pg_regenText": "Um novo programa, calculado de acordo com o seu perfil, substituirá o atual. As alterações feitas no programa atual serão perdidas. O seu histórico de treinos é mantido.",
       "pg_regenConfirm": "Substituir",
       "pg_cancel": "Cancelar",
       "pg_sessionsTitle": "Os seus treinos",

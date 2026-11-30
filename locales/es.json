@@ -2662,7 +2662,7 @@
       "pg_regenerate": "Regenerar",
       "pg_library": "Biblioteca",
       "pg_regenTitle": "¿Regenerar el programa?",
-      "pg_regenText": "Un nuevo programa sustituirá al actual, con sus modificaciones. Su historial de sesiones se conserva.",
+      "pg_regenText": "Un nuevo programa, calculado según su perfil, sustituirá al actual. Las modificaciones hechas en el programa actual se perderán. Su historial de sesiones se conserva.",
       "pg_regenConfirm": "Sustituir",
       "pg_cancel": "Cancelar",
       "pg_sessionsTitle": "Sus sesiones",
