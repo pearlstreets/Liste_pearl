@@ -3124,6 +3124,43 @@
         "tip": "コツ",
         "addToMenu": "献立に追加",
         "removeFromMenu": "献立から外す"
+      },
+      "intro": {
+        "s1Title": "今夜は何を食べますか？",
+        "s1Text": "1週間分の献立のアイデアを数秒で。",
+        "s2Title": "あなたに合った献立",
+        "s2Text": "ご家族、食事制限、好み、調理器具に合わせて。",
+        "s3Title": "お近くのお店でお買い物",
+        "s3Text": "レシピの材料で買い物リストが自動で埋まります。",
+        "s4Title": "かんたん料理、すばやいお買い物",
+        "s4Text": "わかりやすい手順、タイマー、ステップごとの調理モード。",
+        "start": "はじめる",
+        "haveAccount": "アカウントをお持ちの方"
+      },
+      "q": {
+        "regimeTitle": "食事のスタイル",
+        "regimeText": "当てはまるものを選んでください。すべて任意です。",
+        "vegan": "ヴィーガン",
+        "otherDiets": "その他",
+        "excludeTitle": "除外する食材",
+        "excludeText": "これらの食材は今後献立に提案されません。",
+        "frequent": "よく除外される食材",
+        "equipmentTitle": "調理器具",
+        "equipmentText": "キッチンにある器具を選んでください。",
+        "goutsText": "好きな料理、食べたいもの、冷蔵庫にあるもの。",
+        "objectivesText": "大切にしていること、大人ごとの目標、ごほうびごはん。",
+        "notifyTitle": "お知らせを受け取る",
+        "notifyText": "献立と1週間の買い物を準備するリマインダーを受け取れます。",
+        "notifyYes": "はい、受け取ります",
+        "notifyLater": "あとで決める"
+      },
+      "objective": {
+        "equilibre-saison": "バランスよく旬のものを食べる",
+        "moins-cher": "買い物の出費を減らす",
+        "charge-mentale": "献立を考える負担を減らす",
+        "moins-viande": "肉を減らす",
+        "sans-superflu": "無駄な買い物を避ける",
+        "decouvrir": "料理して新しいレシピを見つける"
       }
     }
   },

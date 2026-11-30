@@ -3124,6 +3124,43 @@
         "tip": "小贴士",
         "addToMenu": "加入菜单",
         "removeFromMenu": "从菜单移除"
+      },
+      "intro": {
+        "s1Title": "今晚吃什么？",
+        "s1Text": "几秒钟获得一整周的餐食灵感。",
+        "s2Title": "专属于您的菜单",
+        "s2Text": "根据您的家庭、饮食、口味和厨房设备。",
+        "s3Title": "在您附近的商家购物",
+        "s3Text": "购物清单会自动填入您食谱中的食材。",
+        "s4Title": "轻松烹饪，快速购物",
+        "s4Text": "清晰的步骤、计时器和分步烹饪模式。",
+        "start": "开始",
+        "haveAccount": "我已有账户"
+      },
+      "q": {
+        "regimeTitle": "您的饮食",
+        "regimeText": "请勾选适合您的选项，全部可选。",
+        "vegan": "纯素",
+        "otherDiets": "其他选择",
+        "excludeTitle": "要排除的食材",
+        "excludeText": "这些食材将不再出现在您的菜单中。",
+        "frequent": "最常被排除",
+        "equipmentTitle": "您的厨房设备",
+        "equipmentText": "请选择您厨房里的电器。",
+        "goutsText": "喜爱的菜系、想吃的和冰箱里已有的食材。",
+        "objectivesText": "对您重要的事项，然后为每位成人设定目标和放纵餐。",
+        "notifyTitle": "随时了解",
+        "notifyText": "接收提醒，规划您的菜单和每周购物。",
+        "notifyYes": "好的，当然",
+        "notifyLater": "以后再说"
+      },
+      "objective": {
+        "equilibre-saison": "吃得更均衡、更应季",
+        "moins-cher": "减少购物开支",
+        "charge-mentale": "减轻心理负担",
+        "moins-viande": "少吃肉",
+        "sans-superflu": "避免不必要的购买",
+        "decouvrir": "下厨并发现新食谱"
       }
     }
   },

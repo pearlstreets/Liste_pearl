@@ -3188,6 +3188,43 @@
         "tip": "Tip",
         "addToMenu": "Add to menu",
         "removeFromMenu": "Remove from menu"
+      },
+      "intro": {
+        "s1Title": "What's for dinner tonight?",
+        "s1Text": "Meal ideas for the whole week, in a few seconds.",
+        "s2Title": "A menu that suits you",
+        "s2Text": "Based on your household, your diet, your tastes and your equipment.",
+        "s3Title": "Your shopping at local shops near you",
+        "s3Text": "Your shopping list fills itself with the ingredients of your recipes.",
+        "s4Title": "Easy cooking, quick shopping",
+        "s4Text": "Clear steps, timers and a step-by-step cooking mode.",
+        "start": "Get started",
+        "haveAccount": "I already have an account"
+      },
+      "q": {
+        "regimeTitle": "Your diet",
+        "regimeText": "Tick what applies to you, everything is optional.",
+        "vegan": "Vegan",
+        "otherDiets": "Other choices",
+        "excludeTitle": "Ingredients to exclude",
+        "excludeText": "These ingredients will no longer be suggested in your menus.",
+        "frequent": "Most often excluded",
+        "equipmentTitle": "Your equipment",
+        "equipmentText": "Tell us which appliances you have in your kitchen.",
+        "goutsText": "Favourite cuisines, cravings and what you already have in the fridge.",
+        "objectivesText": "What matters to you, then a goal per adult and treat meals.",
+        "notifyTitle": "Stay informed",
+        "notifyText": "Get a reminder to plan your menu and your weekly shopping.",
+        "notifyYes": "Yes, of course",
+        "notifyLater": "Maybe later"
+      },
+      "objective": {
+        "equilibre-saison": "Eat more balanced and seasonal food",
+        "moins-cher": "Pay less for my shopping",
+        "charge-mentale": "Reduce my mental load",
+        "moins-viande": "Eat less meat",
+        "sans-superflu": "Avoid unnecessary purchases",
+        "decouvrir": "Cook and discover recipes"
       }
     }
   },

@@ -3186,6 +3186,43 @@
         "tip": "Tip",
         "addToMenu": "Aan menu toevoegen",
         "removeFromMenu": "Uit menu verwijderen"
+      },
+      "intro": {
+        "s1Title": "Wat eten we vanavond?",
+        "s1Text": "Maaltijdideeën voor de hele week, in een paar seconden.",
+        "s2Title": "Een menu dat bij u past",
+        "s2Text": "Op basis van uw huishouden, uw dieet, uw smaak en uw keukenapparatuur.",
+        "s3Title": "Uw boodschappen bij winkels bij u in de buurt",
+        "s3Text": "Uw boodschappenlijst vult zichzelf met de ingrediënten van uw recepten.",
+        "s4Title": "Makkelijk koken, snel boodschappen doen",
+        "s4Text": "Duidelijke stappen, timers en een kookmodus stap voor stap.",
+        "start": "Beginnen",
+        "haveAccount": "Ik heb al een account"
+      },
+      "q": {
+        "regimeTitle": "Uw dieet",
+        "regimeText": "Vink aan wat op u van toepassing is, alles is optioneel.",
+        "vegan": "Veganistisch",
+        "otherDiets": "Andere keuzes",
+        "excludeTitle": "Uit te sluiten ingrediënten",
+        "excludeText": "Deze ingrediënten worden niet meer voorgesteld in uw menu's.",
+        "frequent": "Meest uitgesloten",
+        "equipmentTitle": "Uw keukenapparatuur",
+        "equipmentText": "Geef aan welke apparaten u in de keuken hebt.",
+        "goutsText": "Favoriete keukens, trek en wat u al in de koelkast hebt.",
+        "objectivesText": "Wat voor u belangrijk is, daarna een doel per volwassene en de genietmaaltijden.",
+        "notifyTitle": "Blijf op de hoogte",
+        "notifyText": "Ontvang een herinnering om uw menu en uw weekboodschappen te plannen.",
+        "notifyYes": "Ja, graag",
+        "notifyLater": "Misschien later"
+      },
+      "objective": {
+        "equilibre-saison": "Evenwichtiger en seizoensgebonden eten",
+        "moins-cher": "Minder betalen voor mijn boodschappen",
+        "charge-mentale": "Mijn mentale belasting verminderen",
+        "moins-viande": "Minder vlees eten",
+        "sans-superflu": "Overbodige aankopen vermijden",
+        "decouvrir": "Koken en recepten ontdekken"
       }
     }
   },

@@ -1,15 +1,159 @@
-// Première ouverture de Menus : le questionnaire « Personnaliser mes menus » (4 pages, tout facultatif,
-// enregistré à chaque page). Le marqueur `onboarded` est posé à la fin, ou en passant les pages.
-import React, { useCallback } from 'react';
+// Première ouverture de Menus : carrousel d'accueil (4 diapos, photos de plats du catalogue), puis le
+// questionnaire « Personnaliser mes menus » (tout facultatif, enregistré à chaque étape). Le marqueur
+// `onboarded` est posé à la fin, ou en passant les étapes.
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  DeviceEventEmitter,
+} from 'react-native';
 import Questionnaire from './Questionnaire';
+import RecipeVisual from './RecipeVisual';
+import { PrimaryButton } from './ui';
+import { T, SERIF, TAILLES } from './theme';
+import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
+import useT from './useT';
+import RECIPE_IMAGES from '../../lib/menus/recipeImages';
+import { introRecipeIds } from '../../lib/menus/parcours';
+import { getSecureItem } from '../../services/secureStorage';
+import { KEY_AUTH } from '../../lib/constants';
+
+const SLIDES = ['s1', 's2', 's3', 's4'];
+
+// Connecté : une session est enregistrée sur l'appareil (même règle que app/Racine.js).
+async function estConnecte() {
+  try {
+    return !!(await getSecureItem(KEY_AUTH));
+  } catch {
+    return false;
+  }
+}
+
+function Intro({ onStart }) {
+  const t = useT();
+  const { recipeById } = useMenus();
+  const { width, height } = useWindowDimensions();
+  const [page, setPage] = useState(0);
+  const [connecte, setConnecte] = useState(true); // masqué tant que l'on ne sait pas
+  const veille = useRef(null);
+  useEffect(() => {
+    let vivant = true;
+    estConnecte().then((v) => vivant && setConnecte(v));
+    return () => {
+      vivant = false;
+      if (veille.current) clearInterval(veille.current);
+    };
+  }, []);
+  // Après « J'ai déjà un compte » : le bouton disparaît dès que la connexion est faite.
+  const ouvrirConnexion = useCallback(() => {
+    try {
+      DeviceEventEmitter.emit('OPEN_AUTH');
+    } catch {}
+    if (veille.current) clearInterval(veille.current);
+    let n = 0;
+    veille.current = setInterval(async () => {
+      n += 1;
+      const v = await estConnecte();
+      if (v || n > 200) {
+        clearInterval(veille.current);
+        veille.current = null;
+        if (v) setConnecte(true);
+      }
+    }, 1500);
+  }, []);
+  const photos = useMemo(
+    () =>
+      introRecipeIds(
+        Object.keys(RECIPE_IMAGES).filter((id) => recipeById && recipeById.has(id)),
+        (id) => {
+          const r = recipeById.get(id);
+          return r ? r.course : null;
+        },
+        SLIDES.length
+      ),
+    [recipeById]
+  );
+  const photoH = Math.round(Math.min(height * 0.5, width * 1.1));
+  return (
+    <View style={s.fill}>
+      <ScrollView
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={(e) =>
+          setPage(Math.round(e.nativeEvent.contentOffset.x / Math.max(1, width)))
+        }
+        style={{ flex: 1 }}
+      >
+        {SLIDES.map((k, i) => (
+          <View key={k} style={{ width }}>
+            <RecipeVisual recipe={photos[i] ? recipeById.get(photos[i]) : null} height={photoH} />
+            <View style={s.slideTxt}>
+              <Text style={s.title}>{t(`parcours.intro.${k}Title`)}</Text>
+              <View style={s.trait} />
+              <Text style={s.text}>{t(`parcours.intro.${k}Text`)}</Text>
+            </View>
+          </View>
+        ))}
+      </ScrollView>
+      <View style={s.dots}>
+        {SLIDES.map((k, i) => (
+          <View key={k} style={[s.dot, i === page && s.dotOn]} />
+        ))}
+      </View>
+      <View style={s.footer}>
+        <PrimaryButton label={t('parcours.intro.start')} onPress={onStart} style={s.noir} />
+        {connecte ? null : (
+          <PrimaryButton
+            soft
+            label={t('parcours.intro.haveAccount')}
+            onPress={ouvrirConnexion}
+            style={{ marginTop: 10 }}
+          />
+        )}
+      </View>
+    </View>
+  );
+}
 
 export default function Onboarding() {
   const { finishOnboarding } = useMenus();
+  const [intro, setIntro] = useState(true);
   // Les réponses sont déjà enregistrées : la fin pose seulement le marqueur, et compose la semaine si on le veut.
   const onFinish = useCallback(
     (generate) => finishOnboarding(null, { generate: generate !== false }),
     [finishOnboarding]
   );
-  return <Questionnaire onboarding onFinish={onFinish} />;
+  if (intro) return <Intro onStart={() => setIntro(false)} />;
+  return <Questionnaire onboarding onFinish={onFinish} onClose={() => setIntro(true)} />;
 }
+
+const s = StyleSheet.create({
+  fill: { flex: 1, backgroundColor: T.bg },
+  slideTxt: { paddingHorizontal: TAILLES.marge + 6, paddingTop: 24, alignItems: 'center' },
+  title: {
+    fontFamily: SERIF,
+    fontSize: 26,
+    fontWeight: '600',
+    color: T.ink,
+    lineHeight: 32,
+    textAlign: 'center',
+  },
+  trait: {
+    width: 36,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: T.brand,
+    marginTop: 12,
+  },
+  text: { fontSize: 16, color: T.muted, lineHeight: 23, textAlign: 'center', marginTop: 12 },
+  dots: { flexDirection: 'row', justifyContent: 'center', paddingVertical: 12 },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: T.border, marginHorizontal: 4 },
+  dotOn: { width: 26, backgroundColor: T.brand },
+  footer: { paddingHorizontal: TAILLES.marge, paddingBottom: 14 },
+  noir: { backgroundColor: MARCHE.noir },
+});

@@ -3184,6 +3184,43 @@
         "tip": "Tips",
         "addToMenu": "Lägg till i menyn",
         "removeFromMenu": "Ta bort från menyn"
+      },
+      "intro": {
+        "s1Title": "Vad ska vi äta i kväll?",
+        "s1Text": "Måltidsidéer för hela veckan, på några sekunder.",
+        "s2Title": "En meny som passar er",
+        "s2Text": "Utifrån ert hushåll, er kost, er smak och er köksutrustning.",
+        "s3Title": "Era inköp hos handlare nära er",
+        "s3Text": "Inköpslistan fylls i av sig själv med ingredienserna i era recept.",
+        "s4Title": "Enkel matlagning, snabba inköp",
+        "s4Text": "Tydliga steg, timer och ett matlagningsläge steg för steg.",
+        "start": "Kom igång",
+        "haveAccount": "Jag har redan ett konto"
+      },
+      "q": {
+        "regimeTitle": "Er kost",
+        "regimeText": "Kryssa i det som gäller er, allt är frivilligt.",
+        "vegan": "Vegansk",
+        "otherDiets": "Andra val",
+        "excludeTitle": "Ingredienser att utesluta",
+        "excludeText": "Dessa ingredienser föreslås inte längre i era menyer.",
+        "frequent": "Oftast uteslutna",
+        "equipmentTitle": "Er utrustning",
+        "equipmentText": "Ange vilka apparater ni har i köket.",
+        "goutsText": "Favoritkök, sug och det ni redan har i kylen.",
+        "objectivesText": "Det som är viktigt för er, sedan ett mål per vuxen och njutningsmåltiderna.",
+        "notifyTitle": "Håll er uppdaterade",
+        "notifyText": "Få en påminnelse om att planera er meny och veckans inköp.",
+        "notifyYes": "Ja, gärna",
+        "notifyLater": "Kanske senare"
+      },
+      "objective": {
+        "equilibre-saison": "Äta mer balanserat och efter säsong",
+        "moins-cher": "Betala mindre för mina inköp",
+        "charge-mentale": "Minska min mentala belastning",
+        "moins-viande": "Äta mindre kött",
+        "sans-superflu": "Undvika onödiga köp",
+        "decouvrir": "Laga mat och upptäcka recept"
       }
     }
   },

@@ -3213,6 +3213,43 @@
         "tip": "Consiglio",
         "addToMenu": "Aggiungere al menù",
         "removeFromMenu": "Togliere dal menù"
+      },
+      "intro": {
+        "s1Title": "Cosa mangiamo stasera?",
+        "s1Text": "Idee per i pasti di tutta la settimana, in pochi secondi.",
+        "s2Title": "Un menù su misura per Lei",
+        "s2Text": "In base alla Sua famiglia, alla Sua dieta, ai Suoi gusti e alla Sua attrezzatura.",
+        "s3Title": "La Sua spesa nei negozi vicino a Lei",
+        "s3Text": "La lista della spesa si compila da sola con gli ingredienti delle Sue ricette.",
+        "s4Title": "Cucina facile, spesa veloce",
+        "s4Text": "Passaggi chiari, timer e una modalità cucina passo dopo passo.",
+        "start": "Iniziare",
+        "haveAccount": "Ho già un account"
+      },
+      "q": {
+        "regimeTitle": "La Sua dieta",
+        "regimeText": "Selezioni ciò che La riguarda, tutto è facoltativo.",
+        "vegan": "Vegano",
+        "otherDiets": "Altre scelte",
+        "excludeTitle": "Ingredienti da escludere",
+        "excludeText": "Questi ingredienti non verranno più proposti nei Suoi menù.",
+        "frequent": "I più esclusi",
+        "equipmentTitle": "La Sua attrezzatura",
+        "equipmentText": "Indichi gli elettrodomestici della Sua cucina.",
+        "goutsText": "Cucine preferite, voglie e ciò che ha già in frigo.",
+        "objectivesText": "Ciò che conta per Lei, poi un obiettivo per adulto e i pasti sfiziosi.",
+        "notifyTitle": "Resti informato",
+        "notifyText": "Riceva un promemoria per preparare il menù e la spesa della settimana.",
+        "notifyYes": "Sì, certo",
+        "notifyLater": "Vedremo più tardi"
+      },
+      "objective": {
+        "equilibre-saison": "Mangiare in modo più equilibrato e di stagione",
+        "moins-cher": "Spendere meno per la spesa",
+        "charge-mentale": "Ridurre il mio carico mentale",
+        "moins-viande": "Mangiare meno carne",
+        "sans-superflu": "Evitare acquisti superflui",
+        "decouvrir": "Cucinare e scoprire ricette"
       }
     }
   },
