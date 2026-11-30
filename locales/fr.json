@@ -3081,6 +3081,7 @@
       "wk_save_error_title": "Séance non enregistrée",
       "wk_save_error_text": "La séance n'a pas pu être enregistrée sur l'appareil. Elle reste ouverte avec toutes vos séries, réessayez.",
       "pf2_trainLate": "Votre séance finit vers {{end}}, trop près du coucher ({{s}}). Avancez la séance ou l'heure du coucher.",
+      "pf2_trainWork": "Votre séance ({{start}} à {{end}}) tombe pendant vos heures de travail ({{ws}} à {{we}}). Choisissez une autre heure de séance.",
       "pg_removeTitle": "Retirer {{name}} ?",
       "pg_removeText": "L'exercice et ses réglages (séries, répétitions, repos) seront retirés de cette séance.",
       "tempo": "Rythme",

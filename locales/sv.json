@@ -3059,6 +3059,7 @@
       "wk_save_error_title": "Passet sparades inte",
       "wk_save_error_text": "Passet kunde inte sparas på enheten. Det förblir öppet med alla dina set, försök igen.",
       "pf2_trainLate": "Ditt pass slutar runt {{end}}, för nära sänggåendet ({{s}}). Flytta passet eller sänggåendet tidigare.",
+      "pf2_trainWork": "Ditt pass ({{start}} till {{end}}) infaller under din arbetstid ({{ws}} till {{we}}). Välj en annan tid för passet.",
       "pg_removeTitle": "Ta bort {{name}}?",
       "pg_removeText": "Övningen och dess inställningar (set, repetitioner, vila) tas bort från detta pass.",
       "tempo": "Tempo",

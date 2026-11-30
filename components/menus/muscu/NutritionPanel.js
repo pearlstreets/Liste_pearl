@@ -10,7 +10,7 @@ import RecipeVisual from '../RecipeVisual';
 import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { useMuscu } from './MuscuContext';
-import { nextDay } from '../../../lib/menus/muscuTraining';
+import { nextDay, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { A, TYPE, Card, Bar, ChipToggle, TextLink, MARCHE } from './kit';
 import {
   muscuComplete,
@@ -199,7 +199,7 @@ const DayList = memo(function DayList({ items, t, fmt, nameOf }) {
 
 /**
  * Props (vue « Ma semaine ») : dayTraining (le jour choisi est un jour d'entraînement : bascule masquée),
- * isToday (consommé jusqu'à maintenant, sinon l'objectif du jour), dayLabel (« Mardi »), sessionDay (séance
+ * isToday (libellé « Aujourd'hui »), dayLabel (« Mardi »), sessionDay (séance
  * prévue ce jour-là, pour son nom dans la journée heure par heure).
  */
 export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, sessionDay } = {}) {
@@ -234,25 +234,33 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
   const needs = useMemo(() => (ready ? muscuNeeds(v) : null), [ready, v]);
   const hasBothDays = !controlled && !!v && v.trainDays > 0 && v.trainDays < 7;
   const isTraining = v ? (v.trainDays >= 7 ? true : v.trainDays === 0 ? false : training) : false;
+  const { dayName, program, log } = useMuscu();
+  const nextSession = useMemo(
+    () => sessionDay || nextDay(program, log),
+    [sessionDay, program, log]
+  );
+  // Durée de la séance prévue (la même que Programme et Ma semaine) ; séance déjà faite : durée choisie.
+  const sessionMin = useMemo(() => {
+    const ex = nextSession && Array.isArray(nextSession.exercises) ? nextSession.exercises : [];
+    return ex.length && ex.every((x) => typeof x.sets === 'number')
+      ? estimateMinutes(nextSession)
+      : undefined;
+  }, [nextSession]);
   const day = useMemo(
-    () => (ready ? dayPlan(v, { training: isTraining, diets, excluded }) : []),
-    [ready, v, isTraining, diets, excluded]
+    () => (ready ? dayPlan(v, { training: isTraining, diets, excluded, sessionMin }) : []),
+    [ready, v, isTraining, diets, excluded, sessionMin]
   );
   const dayNeeds = needs ? (isTraining ? needs.train : needs.rest) : null;
   const trend = useMemo(() => (v ? weightTrend(v) : null), [v]);
-  // Consommé aujourd'hui : repas du plan dont l'heure est déjà passée.
+  // Total des repas prévus du jour, le même sens quel que soit le jour choisi (rien n'est saisi ici).
   const eatenAll = useMemo(() => {
-    const d = new Date();
-    const now = d.getHours() * 60 + d.getMinutes();
-    // Autre jour que aujourd'hui : rien de consommé, on montre l'objectif du jour en entier.
-    const list = isToday ? day.filter((x) => x.at <= now) : day;
-    const sum = (k) => list.reduce((n, x) => n + x.total[k], 0);
+    const sum = (k) => day.reduce((n, x) => n + x.total[k], 0);
     return { kcal: sum('kcal'), protein: sum('protein'), carbs: sum('carbs'), fat: sum('fat') };
-  }, [day, isToday]);
+  }, [day]);
   const eaten = eatenAll.kcal;
   const ideal = useMemo(
-    () => (ready ? idealDay(v, { training: isTraining }) : []),
-    [ready, v, isTraining]
+    () => (ready ? idealDay(v, { training: isTraining, sessionMin }) : []),
+    [ready, v, isTraining, sessionMin]
   );
 
   const recipeRows = useMemo(() => {
@@ -290,15 +298,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
   }, [day, m.recipes, diets, excluded]);
 
   // Repas d'un jour d'entraînement (mêmes heures que idealDay), avec leurs aliments en grammes.
-  const trainPlan = useMemo(
-    () => (ready ? dayPlan(v, { training: isTraining, diets, excluded }) : []),
-    [ready, v, isTraining, diets, excluded]
-  );
-  const { dayName, program, log } = useMuscu();
-  const nextSession = useMemo(
-    () => sessionDay || nextDay(program, log),
-    [sessionDay, program, log]
-  );
+  const trainPlan = day;
   const sleepH = useMemo(() => {
     if (!v) return 8;
     let d = v.wakeHour - v.sleepHour;
@@ -339,7 +339,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             title: nextSession
               ? t('muscu.av_day_seance', { name: dayName(nextSession) })
               : t('muscu.av_st_k_seance'),
-            sub: t('muscu.av_day_seance_why', { n: v.trainMin, end: clockLabel(x.end) }),
+            sub: t('muscu.av_day_seance_why', { n: x.end - x.at, end: clockLabel(x.end) }),
           };
         return {
           key,

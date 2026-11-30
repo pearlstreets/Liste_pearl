@@ -66,6 +66,7 @@ const planKey = (p) =>
   JSON.stringify([
     p.trainDays,
     p.trainWeekdays,
+    p.trainMin,
     p.place,
     p.gymDays,
     p.level,

@@ -10,7 +10,13 @@ import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import { A, TYPE, Card, BlackButton, TextLink, InfoLine } from './kit';
-import { nextDay, suggestSets, dateKey, weekPlan } from '../../../lib/menus/muscuTraining';
+import {
+  nextDay,
+  suggestSets,
+  dateKey,
+  weekPlan,
+  estimateMinutes,
+} from '../../../lib/menus/muscuTraining';
 import { hourLabel } from '../../../lib/menus/muscu';
 
 const DAY_MS = 86400000;
@@ -209,8 +215,8 @@ export default function WeekPanel({ onOpenWorkout }) {
         <Text style={s.sessionName}>{dayName(session)}</Text>
         <Text style={s.sessionMeta}>
           {t('muscu.wk_sessionMeta', {
-            // Même durée que la journée heure par heure (durée choisie dans les réglages).
-            min: profile.trainMin,
+            // Même durée que Programme et la journée heure par heure (durée estimée de la séance).
+            min: estimateMinutes(session),
             count: session.exercises.length,
           })}
         </Text>

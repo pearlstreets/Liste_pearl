@@ -3061,6 +3061,7 @@
       "wk_save_error_title": "Training niet opgeslagen",
       "wk_save_error_text": "De training kon niet op het apparaat worden opgeslagen. Hij blijft open met al uw sets, probeer het opnieuw.",
       "pf2_trainLate": "Uw training eindigt rond {{end}}, te dicht bij bedtijd ({{s}}). Vervroeg de training of uw bedtijd.",
+      "pf2_trainWork": "Uw training ({{start}} tot {{end}}) valt tijdens uw werkuren ({{ws}} tot {{we}}). Kies een ander tijdstip voor de training.",
       "pg_removeTitle": "{{name}} verwijderen?",
       "pg_removeText": "De oefening en haar instellingen (sets, herhalingen, rust) worden uit deze training verwijderd.",
       "tempo": "Tempo",

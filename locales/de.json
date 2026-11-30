@@ -3059,6 +3059,7 @@
       "wk_save_error_title": "Training nicht gespeichert",
       "wk_save_error_text": "Das Training konnte nicht auf dem Gerät gespeichert werden. Es bleibt mit allen Sätzen geöffnet, bitte versuchen Sie es erneut.",
       "pf2_trainLate": "Ihr Training endet gegen {{end}}, zu kurz vor dem Schlafengehen ({{s}}). Verlegen Sie das Training oder die Schlafenszeit nach vorne.",
+      "pf2_trainWork": "Ihr Training ({{start}} bis {{end}}) fällt in Ihre Arbeitszeit ({{ws}} bis {{we}}). Wählen Sie eine andere Trainingszeit.",
       "pg_removeTitle": "{{name}} entfernen?",
       "pg_removeText": "Die Übung und ihre Einstellungen (Sätze, Wiederholungen, Pause) werden aus diesem Training entfernt.",
       "tempo": "Tempo",

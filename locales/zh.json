@@ -3001,6 +3001,7 @@
       "wk_save_error_title": "训练未保存",
       "wk_save_error_text": "无法在设备上保存本次训练。训练仍保持打开，所有组数都在，请重试。",
       "pf2_trainLate": "您的训练约在 {{end}} 结束，离就寝时间（{{s}}）太近。请提前训练或就寝时间。",
+      "pf2_trainWork": "您的训练（{{start}} 至 {{end}}）与工作时间（{{ws}} 至 {{we}}）重叠。请选择其他训练时间。",
       "pg_removeTitle": "移除{{name}}？",
       "pg_removeText": "该动作及其设置（组数、次数、休息）将从本次训练中移除。",
       "tempo": "节奏",

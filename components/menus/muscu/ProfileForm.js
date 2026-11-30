@@ -20,6 +20,7 @@ import {
   hourLabel,
   trainingWeekdays,
   lateTraining,
+  trainingDuringWork,
   currentWeight,
   addWeight,
   todayKey,
@@ -644,6 +645,18 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
       {t('muscu.pf2_trainLate', { end: hourLabel(late.end), s: hourLabel(late.sleep) })}
     </Hint>
   ) : null;
+  // Séance pendant les heures de travail (affiché sous l'heure de séance et sous les horaires de travail).
+  const atWork = week.length ? trainingDuringWork(v) : null;
+  const workHint = atWork ? (
+    <Hint warn>
+      {t('muscu.pf2_trainWork', {
+        start: hourLabel(atWork.start),
+        end: hourLabel(atWork.end),
+        ws: hourLabel(atWork.workStart),
+        we: hourLabel(atWork.workEnd),
+      })}
+    </Hint>
+  ) : null;
   const hasWork = v.workStart != null && v.workEnd != null;
   const best = bestTrainingHours({
     wakeHour: v.wakeHour,
@@ -763,6 +776,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                   label={t('muscu.pf2_workEnd')}
                 />
               </LineRow>
+              {workHint}
             </>
           ) : null}
         </>
@@ -812,6 +826,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
             />
           </LineRow>
           {lateHint}
+          {workHint}
         </>
       ) : null}
 

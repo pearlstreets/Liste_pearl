@@ -3087,6 +3087,7 @@
       "wk_save_error_title": "Treino não guardado",
       "wk_save_error_text": "Não foi possível guardar o treino no dispositivo. Continua aberto com todas as suas séries, tente novamente.",
       "pf2_trainLate": "O seu treino termina por volta das {{end}}, muito perto da hora de dormir ({{s}}). Antecipe o treino ou a hora de deitar.",
+      "pf2_trainWork": "O seu treino ({{start}} às {{end}}) coincide com o seu horário de trabalho ({{ws}} às {{we}}). Escolha outra hora para o treino.",
       "pg_removeTitle": "Retirar {{name}}?",
       "pg_removeText": "O exercício e as suas definições (séries, repetições, descanso) serão retirados deste treino.",
       "tempo": "Ritmo",

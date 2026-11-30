@@ -89,18 +89,20 @@ export default function ProgressPanel() {
     () => trainingStats(log, (profile && profile.trainDays) || 3, today),
     [log, profile, today]
   );
-  const recs = useMemo(
-    () =>
-      [...records(log).entries()]
-        // Poids du corps (tractions, pompes) : record en répétitions, après les charges.
-        .filter(([id, r]) => {
-          const ex = exerciseById(id);
-          return !!ex && (r.oneRm > 0 || (r.reps > 0 && ex.unit !== 'sec'));
-        })
-        .sort((a, b) => b[1].oneRm - a[1].oneRm || b[1].reps - a[1].reps)
-        .slice(0, RECORDS_MAX),
-    [log]
-  );
+  const recs = useMemo(() => {
+    const all = [...records(log).entries()]
+      // Poids du corps (tractions, pompes) : record en répétitions, après les charges.
+      .filter(([id, r]) => {
+        const ex = exerciseById(id);
+        return !!ex && (r.oneRm > 0 || (r.reps > 0 && ex.unit !== 'sec'));
+      })
+      .sort((a, b) => b[1].oneRm - a[1].oneRm || b[1].reps - a[1].reps);
+    // Le meilleur record au poids du corps garde toujours une place (les charges ne le masquent pas).
+    const loaded = all.filter(([, r]) => r.oneRm > 0);
+    const bw = all.filter(([, r]) => !(r.oneRm > 0));
+    const nb = bw.length ? Math.min(bw.length, Math.max(1, RECORDS_MAX - loaded.length)) : 0;
+    return [...loaded.slice(0, RECORDS_MAX - nb), ...bw.slice(0, nb)];
+  }, [log]);
   const history = useMemo(() => [...(log || [])].sort((a, b) => b.startedAt - a.startedAt), [log]);
   const recList = useMemo(
     () =>
@@ -443,6 +445,9 @@ function WeightSheet({ visible, onClose, profile, patchProfile }) {
           placeholder={t('muscu.weightToday')}
           onSubmitEditing={add}
         />
+        {txt.trim() && !valid ? (
+          <Text style={s.rangeBad}>{t('muscu.av_range', { min: 30, max: 300, unit: 'kg' })}</Text>
+        ) : null}
         <BlackButton
           label={t('muscu.add')}
           onPress={add}
@@ -538,6 +543,7 @@ const s = StyleSheet.create({
   trend: { backgroundColor: A.greenPale, borderRadius: 14, padding: 12, marginTop: 14 },
   trendTxt: { fontSize: 14, fontWeight: '600', color: A.ink },
   trendEmpty: { ...TYPE.small, marginTop: 14 },
+  rangeBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: '#C77700', marginTop: 8 },
   wRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
   wDate: { flex: 1, fontSize: 14, color: A.muted },
   wKg: { fontSize: 14, fontWeight: '700', color: A.ink, marginRight: 14 },
