@@ -33,7 +33,13 @@ jest.mock('../components/menus/muscu/ProfileForm', () => ({
 }));
 jest.mock('../lib/menus/muscuSetup', () => ({ defaultHome: () => ({}) }));
 
-const { hitSlopFor, a11yLabel, MAX_FONT, MIN_TOUCH } = require('../components/menus/muscu/kit');
+const {
+  hitSlopFor,
+  a11yLabel,
+  MAX_FONT,
+  MIN_TOUCH,
+  rangeeSens,
+} = require('../components/menus/muscu/kit');
 const { keyboardLift, scrollToShow } = require('../components/menus/muscu/Onboarding');
 
 describe('hitSlopFor', () => {
@@ -97,5 +103,20 @@ describe('scrollToShow', () => {
   test('zone non mesurée : rien', () => {
     expect(scrollToShow(500, 620, 0, 0)).toBeNull();
     expect(scrollToShow(NaN, 620, 0, 300)).toBeNull();
+  });
+});
+
+describe('rangeeSens (onglets et jours en arabe)', () => {
+  test('arabe sans droite à gauche natif : rangée inversée', () => {
+    expect(rangeeSens('ar', false)).toEqual({ flexDirection: 'row-reverse' });
+    expect(rangeeSens('ar-SA', false)).toEqual({ flexDirection: 'row-reverse' });
+  });
+  test('arabe déjà en droite à gauche : React Native retourne seul, pas de double inversion', () => {
+    expect(rangeeSens('ar', true)).toBeNull();
+  });
+  test('langues de gauche à droite : rien', () => {
+    expect(rangeeSens('fr', false)).toBeNull();
+    expect(rangeeSens('en', true)).toBeNull();
+    expect(rangeeSens(undefined, false)).toBeNull();
   });
 });

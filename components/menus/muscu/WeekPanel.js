@@ -9,7 +9,18 @@ import NutritionPanel from './NutritionPanel';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import { animFor } from '../../../lib/menus/muscuAnim';
-import { A, TYPE, Card, BlackButton, TextLink, InfoLine, Bar, IconBtn, ask } from './kit';
+import {
+  A,
+  TYPE,
+  Card,
+  BlackButton,
+  TextLink,
+  InfoLine,
+  Bar,
+  IconBtn,
+  ask,
+  useRangeeSens,
+} from './kit';
 import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
@@ -58,6 +69,7 @@ const DayPill = memo(function DayPill({ label, selected, today, state, onPress, 
 });
 
 export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
+  const rangee = useRangeeSens();
   const {
     t,
     profile,
@@ -415,7 +427,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
 
   return (
     <View>
-      <View style={s.pills}>{pills}</View>
+      <View style={[s.pills, rangee]}>{pills}</View>
       <Text style={s.dayTitle}>{dayLabel}</Text>
       <Text style={s.daySub}>
         {isToday ? `${t('muscu.av_st_today')} · ` : ''}

@@ -15,12 +15,15 @@ import {
   InputAccessoryView,
   Keyboard,
   ImageBackground,
+  I18nManager,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES, SERIF } from '../theme';
 import { MARCHE } from '../../ui/marche';
 import useT from '../useT';
+import { langueEstRTL } from '../../../lib/sensEcriture';
 
 export { T, TAILLES, SERIF, MARCHE };
 
@@ -356,11 +359,25 @@ export const ScreenTitle = ({ title, subtitle, small, style }) => (
 );
 
 /**
+ * Sens des rangées ordonnées (onglets, jours de la semaine) : en arabe, le premier élément est à droite.
+ * Quand l'app est déjà en droite à gauche (I18nManager.isRTL), 'row' est retourné par React Native lui-même :
+ * on ne retourne pas une seconde fois. Sinon (web, rechargement pas encore fait), 'row-reverse'.
+ */
+export function rangeeSens(lang, isRTL = I18nManager.isRTL) {
+  return langueEstRTL(lang) && !isRTL ? { flexDirection: 'row-reverse' } : null;
+}
+
+export function useRangeeSens() {
+  const { i18n } = useTranslation();
+  return rangeeSens(i18n && i18n.language);
+}
+
+/**
  * Navigation de la section Muscu : capsule blanche, onglet actif noir.
  * Props : tabs = [{ key, label }], value (clé active), onChange(key), style.
  */
 export const SegmentTabs = ({ tabs, value, onChange, style }) => (
-  <View style={[k.seg, style]}>
+  <View style={[k.seg, useRangeeSens(), style]}>
     {tabs.map((tab) => {
       const on = tab.key === value;
       return (
