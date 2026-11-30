@@ -23,7 +23,7 @@ import {
   headsFor,
 } from '../../lib/menus';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
-import { PrimaryButton, GhostButton, Empty, Loading, ErrorBox, RoundIcon } from './ui';
+import { PrimaryButton, GhostButton, Empty, ErrorBox, RoundIcon, Stepper } from './ui';
 import MealCard, { isolerPrix } from './MealCard';
 import { SwapSheet, AddedSheet, GuestsSheet, BudgetSheet, BudgetUpdateSheet, askResetAll, guestsText } from './Sheets';
 import { useMenus } from './MenusContext';
@@ -34,6 +34,11 @@ import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { allerA } from '../../app/onglets';
+import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
+import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
+
+// Écran d'attente de la composition : affiché au moins ce temps, pour ne pas clignoter.
+const WAIT_MIN_MS = 900;
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -148,6 +153,25 @@ export default function WeekScreen({
     [hasFree, restaurants, knownPlace]
   );
   const [swapKey, setSwapKey] = useState(null);
+  // Réglage ouvert depuis la barre (foyer, regime, gouts, equipement) ou les repas de la semaine (repas).
+  const [settingsKind, setSettingsKind] = useState(null);
+  // Écran d'attente : suit `busy` (composition en cours), gardé WAIT_MIN_MS au minimum.
+  const [waiting, setWaiting] = useState(false);
+  const waitStart = useRef(0);
+  useEffect(() => {
+    if (busy) {
+      waitStart.current = Date.now();
+      setWaiting(true);
+      return undefined;
+    }
+    const left = WAIT_MIN_MS - (Date.now() - waitStart.current);
+    if (left <= 0) {
+      setWaiting(false);
+      return undefined;
+    }
+    const id = setTimeout(() => setWaiting(false), left);
+    return () => clearTimeout(id);
+  }, [busy]);
   const [guestsKey, setGuestsKey] = useState(null);
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Budget changé dans la fenêtre : à la fermeture, proposer de recomposer la semaine pour qu'elle colle au budget.
@@ -361,7 +385,7 @@ export default function WeekScreen({
     } catch {}
   };
 
-  if (busy && !plan) return <Loading label={t('week.composing')} />;
+  if (busy && !plan) return <ComposingScreen profile={m.profile} />;
 
   if (!plan) {
     return (
@@ -412,6 +436,27 @@ export default function WeekScreen({
     ['no_eligible', 'few_recipes', 'over_budget', 'no_slots', 'no_recipes'].includes(w.code)
   );
   const hasMeals = plan.meals.some((x) => x.recipeId || x.free);
+  // Recettes de la semaine (repas avec un plat), dans l'ordre des jours et des créneaux.
+  const SLOT_RANK = { matin: 0, midi: 1, soir: 2 };
+  const ordre = (a, b) => a.day - b.day || (SLOT_RANK[a.slot] || 0) - (SLOT_RANK[b.slot] || 0);
+  const recipeMeals = plan.meals.filter((x) => x && x.recipeId && !x.free).sort(ordre);
+  const openMeals = plan.meals.filter((x) => x && !(x.recipeId && !x.free)).sort(ordre);
+  // Stepper « N recettes » : moins = le dernier repas non verrouillé devient libre, plus = le premier repas
+  // libre reçoit un plat (mêmes gestes que les cartes).
+  const onCount = (v) => {
+    if (busy) return;
+    if (v < recipeMeals.length) {
+      const last = [...recipeMeals].reverse().find((x) => !x.locked);
+      if (last) m.setFree(last.key, true);
+    } else if (v > recipeMeals.length && openMeals.length) {
+      m.setFree(openMeals[0].key, false);
+    }
+  };
+  // Ajouter : choisir le plat du premier repas libre ; sans repas libre, régler les repas de la semaine.
+  const onAdd = () => {
+    if (openMeals.length) setSwapKey(openMeals[0].key);
+    else setSettingsKind('repas');
+  };
 
   const renderMeal = (meal) => {
     if (!meal) return null;
@@ -434,6 +479,24 @@ export default function WeekScreen({
         }
         onGuests={() => setGuestsKey(meal.key)}
         guestsText={guestsText(m.profile, meal, t)}
+        priceLevel={priceLevel(price)}
+        mainText={
+          recipe
+            ? mainIngredientKeys(recipe, ingredients, 3)
+                .map((k) => texts.ingredientName(k))
+                .join(', ')
+            : ''
+        }
+        onPeople={
+          // couverts en un geste sans personnes détaillées ; sinon « Pour qui ? » choisit les personnes
+          m.profile && m.profile.members
+            ? undefined
+            : (v) =>
+                m.setGuests(
+                  meal.key,
+                  v === headcountFor(m.profile, meal.day, meal.slot) ? {} : { heads: v }
+                )
+        }
         onOpen={() => onOpenRecipe(meal.recipeId, meal.key)}
         onChange={() => setSwapKey(meal.key)}
         onLock={() => m.toggleLock(meal.key)}
@@ -511,6 +574,30 @@ export default function WeekScreen({
             <Text style={s.barLinkTxt}>{t('week.sharedLink')}</Text>
           </TouchableOpacity>
         ) : null}
+
+        <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 14 }} />
+
+        <View style={s.countRow}>
+          <Stepper
+            value={recipeMeals.length}
+            min={0}
+            max={plan.meals.length}
+            onChange={onCount}
+            label={t('parcours.recipes', { count: recipeMeals.length })}
+          />
+          <Text style={s.countTxt} numberOfLines={1}>
+            {t('parcours.recipes', { count: recipeMeals.length })}
+          </Text>
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={onAdd}
+            style={s.addBtn}
+            accessibilityRole="button"
+          >
+            <Ionicons name="add" size={18} color="#fff" />
+            <Text style={s.addBtnTxt}>{t('parcours.add')}</Text>
+          </TouchableOpacity>
+        </View>
 
         {unsuitable.length > 0 ? (
           <View style={s.alert} accessibilityRole="alert">
@@ -728,6 +815,14 @@ export default function WeekScreen({
       </View>
 
       {swapKey ? <SwapSheet mealKey={swapKey} onClose={() => setSwapKey(null)} /> : null}
+      {settingsKind ? (
+        <SettingsSheet
+          kind={settingsKind}
+          onClose={() => setSettingsKind(null)}
+          onRegenerate={() => m.generate()}
+        />
+      ) : null}
+      {waiting ? <ComposingScreen profile={m.profile} /> : null}
       {guestsKey ? <GuestsSheet mealKey={guestsKey} onClose={() => setGuestsKey(null)} /> : null}
       {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
       {budgetAsk ? (
@@ -901,6 +996,17 @@ const s = StyleSheet.create({
   },
   dayTitleCompact: { fontSize: 18, marginTop: 10, marginBottom: 8 },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },
+  countRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  countTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 10 },
+  addBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: T.noir,
+    height: TAILLES.boutonPetit,
+    borderRadius: TAILLES.boutonPetit / 2,
+    paddingHorizontal: 16,
+  },
+  addBtnTxt: { color: '#fff', fontSize: 14, fontWeight: '600', marginLeft: 4 },
   dayNutri: { fontSize: 13, color: T.muted, marginTop: -6, marginBottom: 12, lineHeight: 18 },
   none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 24 },
   bar: {

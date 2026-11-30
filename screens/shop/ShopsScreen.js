@@ -6,6 +6,7 @@ import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import Modal from "../../components/DeuxEcrans";
+import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -371,10 +372,14 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
             data={filteredProducts}
             keyExtractor={(p) => String(p.id)}
             renderItem={renderProduct}
-            contentContainerStyle={{ padding: 16, paddingBottom: 40 + INSET_BAS }}
+            contentContainerStyle={{ padding: 16, paddingBottom: 96 + INSET_BAS }}
             keyboardShouldPersistTaps="handled"
             ListEmptyComponent={<Text style={[shopStyles.emptyTxt, { marginTop: 24 }]}>{productSearch.trim() ? t('shops.noProductMatch', 'Aucun produit trouvé') : t('shops.noProducts', 'Aucun produit')}</Text>}
           />
+          {/* Panier flottant avec son total pendant qu'on parcourt la boutique */}
+          {!toast && !selectedProduct ? (
+            <BoutonPanierFlottant onPress={() => { setSelectedShop(null); navigation.navigate('cart'); }} />
+          ) : null}
           {toast ? (
             <TouchableOpacity activeOpacity={0.8} style={shopStyles.toast}
               onPress={() => { setSelectedShop(null); navigation.navigate('cart'); }}
