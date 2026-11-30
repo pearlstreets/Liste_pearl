@@ -42,7 +42,23 @@ import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
 import AnimLoop from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
-import { lastPerformance, sessionExercise, sessionStats } from '../../../lib/menus/muscuTraining';
+import {
+  compareWithLast,
+  inheritedKg,
+  lastPerformance,
+  records,
+  sessionExercise,
+  sessionStats,
+} from '../../../lib/menus/muscuTraining';
+import {
+  beatsRecord,
+  buzzRecord,
+  keepScreenAwake,
+  prevDelta,
+  tapSet,
+  topSet,
+} from '../../../lib/menus/muscuFeedback';
+import ExerciseDetail from './ExerciseDetail';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 
@@ -132,7 +148,9 @@ const RestLine = memo(function RestLine({ rest, next, onAdd, onSkip, onDone, t }
         thickness={6}
         style={{ marginRight: 14 }}
       >
-        <Text style={s.restSecs}>{Math.ceil(left)}</Text>
+        <Text style={s.restSecs} maxFontSizeMultiplier={1.1}>
+          {Math.ceil(left)}
+        </Text>
       </RingTimer>
       <View style={{ flex: 1 }}>
         <Text style={s.restTitle} numberOfLines={1}>
@@ -227,12 +245,7 @@ function LessSheet({ ctx, ex, onClose, onSave, t, sep }) {
 }
 
 /** Charge de la série j : la sienne, sinon celle de la série précédente faite de la séance (0 si aucune). */
-const kgFor = (x, j) => {
-  if (!x || !x.sets[j]) return 0;
-  if (x.sets[j].kg > 0) return x.sets[j].kg;
-  for (let n = j - 1; n >= 0; n--) if (x.sets[n].done && x.sets[n].kg > 0) return x.sets[n].kg;
-  return 0;
-};
+const kgFor = inheritedKg;
 
 /** « 24 kg x 10 » : une série pour le texte « Dernière fois » et le bilan. */
 const setLine = (t, fmt, st, ex) => {
@@ -245,9 +258,18 @@ const setLine = (t, fmt, st, ex) => {
 const IMG_HERO = require('../../../assets/muscu/hero-green.png');
 
 function Summary({ result, onClose, insets }) {
-  const { t, exName, fmt, profile, weekdays, lang } = useMuscu();
+  const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
   const { session, prs } = result;
   const st = sessionStats(session);
+  // Comparaison avec la dernière séance du même jour de programme (rien sans séance précédente).
+  const cmp = useMemo(() => compareWithLast(log, session), [log, session]);
+  const [detail, setDetail] = useState(null);
+  const unitTxt = (p, v) =>
+    p.unit === 'kg'
+      ? `${fmt(v, 2)} kg`
+      : p.unit === 'sec'
+        ? t('muscu.wk_sec', { n: v })
+        : t('muscu.seance_reps_n', { n: v });
   const best = prs[0];
   const post = useMemo(() => {
     const jour = idealDay(profile);
@@ -325,6 +347,50 @@ function Summary({ result, onClose, insets }) {
             </View>
           ))}
         </View>
+        {cmp && (cmp.volumePct !== null || cmp.progress.length) ? (
+          <View style={s.cmpBox}>
+            {cmp.volumePct !== null ? (
+              <Text style={[s.cmpPct, cmp.volumePct < 0 && { color: A.muted }]}>
+                {t('muscu.seance_vs_last', {
+                  pct: `${cmp.volumePct > 0 ? '+' : ''}${cmp.volumePct}`,
+                })}
+              </Text>
+            ) : null}
+            {cmp.progress.length ? (
+              <>
+                <Text style={[s.cmpLab, cmp.volumePct !== null && { marginTop: 12 }]}>
+                  {t('muscu.seance_progress')}
+                </Text>
+                {cmp.progress.slice(0, 6).map((p) => (
+                  <TouchableOpacity
+                    key={p.exId}
+                    onPress={() => setDetail(p.exId)}
+                    activeOpacity={0.75}
+                    accessibilityRole="button"
+                    style={s.cmpRow}
+                  >
+                    <Text style={s.cmpName} numberOfLines={1}>
+                      {exName(p.exId)}
+                    </Text>
+                    <Text style={s.cmpFrom} maxFontSizeMultiplier={1.3}>
+                      {unitTxt(p, p.from)}
+                    </Text>
+                    <Ionicons
+                      name="arrow-forward"
+                      size={13}
+                      color={A.greenText}
+                      style={{ marginHorizontal: 5 }}
+                    />
+                    <Text style={s.cmpTo} maxFontSizeMultiplier={1.3}>
+                      {unitTxt(p, p.to)}
+                    </Text>
+                    <Ionicons name="chevron-forward" size={15} color={A.muted} />
+                  </TouchableOpacity>
+                ))}
+              </>
+            ) : null}
+          </View>
+        ) : null}
         <View style={{ marginTop: 14 }}>
           {post ? (
             <InfoLine first label={t('muscu.av_wk_meal')} value={hourLabel(post.at)} />
@@ -337,6 +403,7 @@ function Summary({ result, onClose, insets }) {
       <View style={[s.footer, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
         <BlackButton label={t('muscu.wk_close')} onPress={onClose} />
       </View>
+      <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
 }
@@ -408,6 +475,42 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [log, startedAt, active && active.exercises.map((x) => x.exId).join('|')]);
+  // Records des séances d'avant, lus une fois par séance : record battu en direct (pastille et vibration).
+  const prevRecs = useMemo(() => records(log, startedAt || Infinity), [log, startedAt]);
+  const [recordAt, setRecordAt] = useState(0);
+  useEffect(() => {
+    if (!recordAt) return undefined;
+    const id = setTimeout(() => setRecordAt(0), 1500);
+    return () => clearTimeout(id);
+  }, [recordAt]);
+  /** Série validée : petite vibration, ou pastille « Nouveau record » et vibration plus longue. */
+  const feedback = useCallback(
+    (cur, i, j, kg, reps) => {
+      const x = cur && cur.exercises[i];
+      if (!x) return;
+      const ex = exerciseById(x.exId);
+      const earlier = [];
+      cur.exercises.forEach((e, n) => {
+        if (e.exId !== x.exId) return;
+        e.sets.forEach((st, m) => {
+          if (st.done && !(n === i && m === j))
+            earlier.push({ kg: inheritedKg(e, m), reps: st.reps });
+        });
+      });
+      if (beatsRecord(prevRecs.get(x.exId), earlier, kg, reps, !!ex && ex.unit === 'sec')) {
+        buzzRecord();
+        setRecordAt(Date.now());
+      } else tapSet();
+    },
+    [prevRecs]
+  );
+  // Écran allumé pendant toute la séance (lecteur compris), libéré à la réduction, à la fin et au bilan.
+  const awake = !!active && !summary;
+  useEffect(() => {
+    if (!awake) return undefined;
+    keepScreenAwake(true, 'muscu');
+    return () => keepScreenAwake(false, 'muscu');
+  }, [awake]);
 
   /* ----------------------------------------- disques ----------------------------------------- */
 
@@ -436,6 +539,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           : t('muscu.av_wk_side', { list });
     }
     return out;
+  };
+  /** Pour le lecteur : disques par côté et « Précédent » avec l'écart, d'une série (charge, répétitions). */
+  const setInfo = (exId, kg, reps) => {
+    const ex = exerciseById(exId);
+    const last = lasts[exId];
+    const top = last ? topSet(last.sets) : null;
+    const d = prevDelta(top, kg, reps);
+    let deltaTxt = '';
+    if (d && top.kg > 0 && d.kg > 0) deltaTxt = t('muscu.seance_delta_kg', { n: fmt(d.kg, 2) });
+    else if (d && d.kg === 0 && d.reps > 0) deltaTxt = t('muscu.seance_delta_reps', { n: d.reps });
+    return {
+      sideTxt: plateHint(exId, kg).sideTxt,
+      prevTxt: top ? t('muscu.seance_prev', { last: setLine(t, fmt, top, ex) }) : '',
+      deltaTxt,
+    };
   };
 
   /* ----------------------------------------- séries ----------------------------------------- */
@@ -484,6 +602,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     // reprennent, pour ne pas avoir à la baisser à chaque série.
     const planned = kgFor(x, j);
     const lowered = vals.kg != null && planned > 0 && vals.kg < planned ? vals.kg : null;
+    feedback(cur, i, j, patch.kg !== undefined ? patch.kg || 0 : kgFor(x, j), patch.reps);
     patchEx(i, (ex) => ({
       ...ex,
       sets: ex.sets.map((s2, n) =>
@@ -649,6 +768,20 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     ]);
   };
 
+  // Retour Android : séance commencée, on demande (réduire ou terminer) ; sinon la séance se réduit
+  // directement. Dans les deux cas la séance reste enregistrée sur l'appareil.
+  const onBack = () => {
+    if (!done || !cursor) {
+      onClose();
+      return;
+    }
+    ask(t('muscu.seance_back_title'), t('muscu.seance_back_text'), [
+      { text: t('muscu.wk_cancel'), style: 'cancel' },
+      { text: t('muscu.wk_minimize'), onPress: onClose },
+      { text: t('muscu.wk_finish'), onPress: onFinish },
+    ]);
+  };
+
   const openPlayer = () => {
     setRest(null);
     if (onOpenPlayer) onOpenPlayer();
@@ -712,7 +845,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       : '';
 
   return (
-    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
+    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
       <View style={s.screen}>
         {/* En-tête : fermer, progression par exercice, musique, menu */}
         <View style={[s.header, { paddingTop: insets.top + 10 }]}>
@@ -720,7 +853,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           <View style={s.headBars}>
             <ProgressSegments total={Math.max(1, exCount)} current={vcur ? vcur.i + 1 : exCount} />
           </View>
-          <Text style={s.headCount}>
+          <Text style={s.headCount} maxFontSizeMultiplier={1.2}>
             {t('muscu.av_wk_of', { n: vcur ? vcur.i + 1 : exCount, total: exCount })}
           </Text>
           <IconBtn
@@ -774,6 +907,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   onPress={openPlayer}
                   activeOpacity={0.8}
                   accessibilityRole="button"
+                  hitSlop={6}
                   style={s.chip}
                 >
                   <Ionicons name="expand-outline" size={14} color={A.ink} />
@@ -786,7 +920,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 <Text style={TYPE.small}>{t('muscu.av_wk_now')}</Text>
                 <View style={s.nums}>
                   <View style={s.numCol}>
-                    <Text style={s.num}>{targetOf(cx, cst)}</Text>
+                    <Text style={s.num} maxFontSizeMultiplier={1.1}>
+                      {targetOf(cx, cst)}
+                    </Text>
                     <Text style={TYPE.small}>
                       {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps')}
                     </Text>
@@ -801,9 +937,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         activeOpacity={0.7}
                       >
                         {needKg ? (
-                          <Text style={s.numSmall}>{t('muscu.av_wk_kg_choose')}</Text>
+                          <Text style={s.numSmall} maxFontSizeMultiplier={1.1}>
+                            {t('muscu.av_wk_kg_choose')}
+                          </Text>
                         ) : (
-                          <Text style={s.num}>
+                          <Text style={s.num} maxFontSizeMultiplier={1.1}>
                             {fmt(cst.kg || 0, 2)}
                             <Text style={s.numUnit}> kg</Text>
                           </Text>
@@ -839,6 +977,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     onPress={() => onSet(vcur.i, vcur.j, { kg: hint.possible })}
                     activeOpacity={0.75}
                     accessibilityRole="button"
+                    hitSlop={10}
                     style={s.possible}
                   >
                     <Ionicons name="sparkles-outline" size={13} color={A.greenText} />
@@ -874,6 +1013,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             </>
           )}
         </ScrollView>
+
+        {recordAt ? (
+          <View pointerEvents="none" style={[s.recWrap, { top: insets.top + 60 }]}>
+            <View style={s.recBadge} accessibilityLiveRegion="polite">
+              <Ionicons name="trophy" size={15} color={A.ink} />
+              <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
+                {t('muscu.seance_new_record')}
+              </Text>
+            </View>
+          </View>
+        ) : null}
 
         <View style={[s.footer, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
           {cursor ? (
@@ -1037,6 +1187,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         {player ? (
           <PlayerLandscape
             animationSource={cursor ? animFor(active.exercises[cursor.i].exId) : null}
+            setInfo={setInfo}
+            prevRecords={prevRecs}
             onClose={() => setPlayer(false)}
             onFinish={() => {
               setPlayer(false);
@@ -1115,6 +1267,44 @@ const s = StyleSheet.create({
   musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingHorizontal: 4 },
   musicHintTxt: { flex: 1, fontSize: 13, color: A.muted, marginLeft: 6, lineHeight: 18 },
   sumWrap: { flex: 1 },
+  recWrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  recBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 36,
+    paddingHorizontal: 16,
+    borderRadius: 18,
+    backgroundColor: '#F2B630',
+    shadowColor: A.shadow,
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+  recTxt: { marginLeft: 6, fontSize: 14, fontWeight: '700', color: A.ink },
+  cmpBox: {
+    marginTop: 14,
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    padding: 16,
+    shadowColor: A.shadow,
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 1,
+  },
+  cmpPct: { fontSize: 15, fontWeight: '700', color: A.greenText },
+  cmpLab: { ...TYPE.label, marginBottom: 2 },
+  cmpRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  cmpName: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink, marginRight: 8 },
+  cmpFrom: { fontSize: 14, fontWeight: '600', color: A.muted, fontVariant: ['tabular-nums'] },
+  cmpTo: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: A.greenText,
+    marginRight: 6,
+    fontVariant: ['tabular-nums'],
+  },
   sumKicker: { fontSize: 16, fontWeight: '700', color: A.greenText, marginBottom: 2 },
   sumHero: {
     height: 232,

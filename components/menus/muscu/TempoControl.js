@@ -1,8 +1,8 @@
-// Réglage « Rythme » de la séance Muscu : secondes par répétition, − plus lent, + plus rapide. Le choix est
+// Réglage « Rythme » de la séance Muscu : secondes par répétition, boutons « Plus lent » et « Plus rapide »
+// écrits en toutes lettres (un « + » pouvait se lire « plus de secondes »). Le choix est
 // gardé par exercice sur l'appareil (lib/menus/muscuTempo.js) et partagé entre l'écran portrait et le lecteur.
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '../../ui/IoniconsSens';
 import { A } from './kit';
 import { useMuscu } from './MuscuContext';
 import {
@@ -48,28 +48,37 @@ export function useTempo(ex) {
   return [tempo, change];
 }
 
-/** Pastille « Rythme  −  3 s  + ». */
+/** Pastille « Rythme  [Plus lent]  3 s/rép.  [Plus rapide] ». */
 export default function TempoControl({ value, onChange, style }) {
   const { t, fmt } = useMuscu();
-  const btn = (dir, icon, label, off) => (
+  const valTxt = t('muscu.seance_tempo_value', { n: fmt(value / 1000, 1) });
+  const btn = (dir, label, off) => (
     <TouchableOpacity
       onPress={() => onChange(dir)}
       disabled={off}
       activeOpacity={0.75}
       accessibilityRole="button"
-      accessibilityLabel={t(label)}
-      hitSlop={6}
+      accessibilityLabel={`${t('muscu.tempo')} : ${t(label)}`}
+      accessibilityHint={valTxt}
+      accessibilityState={{ disabled: !!off }}
+      hitSlop={{ top: 7, bottom: 7, left: 3, right: 3 }}
       style={[s.btn, off && s.off]}
     >
-      <Ionicons name={icon} size={16} color={A.ink} />
+      <Text style={s.btnTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+        {t(label)}
+      </Text>
     </TouchableOpacity>
   );
   return (
     <View style={[s.row, style]}>
-      <Text style={s.lab}>{t('muscu.tempo')}</Text>
-      {btn(-1, 'remove', 'muscu.tempo_slower', value >= TEMPO_MAX)}
-      <Text style={s.val}>{t('muscu.wk_sec', { n: fmt(value / 1000, 1) })}</Text>
-      {btn(1, 'add', 'muscu.tempo_faster', value <= TEMPO_MIN)}
+      <Text style={s.lab} maxFontSizeMultiplier={1.2}>
+        {t('muscu.tempo')}
+      </Text>
+      {btn(-1, 'muscu.tempo_slower', value >= TEMPO_MAX)}
+      <Text style={s.val} maxFontSizeMultiplier={1.1} accessibilityLiveRegion="polite">
+        {valTxt}
+      </Text>
+      {btn(1, 'muscu.tempo_faster', value <= TEMPO_MIN)}
     </View>
   );
 }
@@ -92,16 +101,19 @@ const s = StyleSheet.create({
   },
   lab: { fontSize: 13, fontWeight: '700', color: A.ink, marginRight: 8 },
   btn: {
-    width: 30,
+    flexDirection: 'row',
     height: 30,
+    paddingHorizontal: 10,
     borderRadius: 15,
     backgroundColor: A.greenSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  btnTxt: { fontSize: 12.5, fontWeight: '700', color: A.ink },
   off: { opacity: 0.35 },
   val: {
-    minWidth: 46,
+    minWidth: 58,
+    paddingHorizontal: 6,
     textAlign: 'center',
     fontSize: 14,
     fontWeight: '700',

@@ -2,7 +2,7 @@
 // degrés et l'utilisateur tourne son téléphone. Le lecteur déroule la séance tout seul : les répétitions
 // se comptent au rythme choisi (TempoControl, 3 s par défaut), la série est validée à la fin, puis vient la récupération.
 // Les données passent par setActive, comme l'écran portrait.
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -14,16 +14,19 @@ import {
   Pressable,
   Vibration,
   AppState,
+  Platform,
   useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { A, TYPE, IconBtn, RingTimer, ProgressSegments } from './kit';
+import { A, TYPE, IconBtn, RingTimer, ProgressSegments, ask } from './kit';
 import { useMuscu } from './MuscuContext';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
+import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
+import { beatsRecord, buzzRecord, keepScreenAwake, tapSet } from '../../../lib/menus/muscuFeedback';
 import {
   muscuAudioAvailable,
   sayCount,
@@ -37,6 +40,8 @@ import {
 } from '../../../services/muscuAudio';
 
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
+// Cibles tactiles d'au moins 44 px pour les boutons de 34 à 38 px de haut.
+const SLOP = { top: 6, bottom: 6, left: 4, right: 4 };
 
 /** Première série non validée de la séance : { i, j } ou null quand tout est fait. */
 export function findCursor(active) {
@@ -55,6 +60,9 @@ export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMi
  * Props :
  *  - onClose : retour à l'écran portrait ;
  *  - onFinish : appelé quand la dernière série est faite (sinon onClose) ;
+ *  - setInfo(exId, kg, reps) : textes de la série venant de l'écran portrait, { sideTxt (disques par côté),
+ *    prevTxt (« Précédent »), deltaTxt (écart) } ; facultatif ;
+ *  - prevRecords : records des séances d'avant (records()), sinon calculés ici ;
  *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
@@ -62,12 +70,37 @@ export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMi
  * Sons (services/muscuAudio.js) : la voix compte les répétitions et annonce début, repos, série ou exercice
  * suivant, dernière série et fin ; musique de fond en boucle. Musique et voix se coupent séparément.
  */
-export default function PlayerLandscape({ onClose, onFinish, animationSource }) {
+export default function PlayerLandscape({
+  onClose,
+  onFinish,
+  animationSource,
+  setInfo,
+  prevRecords,
+}) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { active, setActive, exName, t } = useMuscu();
+  const { active, setActive, exName, t, fmt, log } = useMuscu();
   const activeRef = useRef(active);
   activeRef.current = active;
+  const startedAt = active ? active.startedAt : 0;
+  const recs = useMemo(
+    () => prevRecords || records(log, startedAt || Infinity),
+    [prevRecords, log, startedAt]
+  );
+  const recsRef = useRef(recs);
+  recsRef.current = recs;
+  // Pastille « Nouveau record » pendant 1,5 s après une série record.
+  const [recordAt, setRecordAt] = useState(0);
+  useEffect(() => {
+    if (!recordAt) return undefined;
+    const id = setTimeout(() => setRecordAt(0), 1500);
+    return () => clearTimeout(id);
+  }, [recordAt]);
+  // Écran allumé tant que le lecteur est ouvert.
+  useEffect(() => {
+    keepScreenAwake(true, 'muscu-player');
+    return () => keepScreenAwake(false, 'muscu-player');
+  }, []);
 
   const [phase, setPhase] = useState('work'); // 'work' | 'rest'
   const [paused, setPaused] = useState(false);
@@ -145,11 +178,28 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
     const prevu = targetOf(xx, xx.sets[c.j]);
     const { paused: enPause, count: compte } = pauseRef.current;
     const reps = enPause && compte > 0 && compte < prevu ? compte : prevu;
+    // Charge non saisie sur cette série : celle de la série faite juste avant (comme l'écran portrait).
+    const kg = inheritedKg(xx, c.j);
+    const patch = { done: true, reps };
+    if (!(xx.sets[c.j].kg > 0) && kg > 0) patch.kg = kg;
+    const earlier = [];
+    a.exercises.forEach((e, n) => {
+      if (e.exId !== xx.exId) return;
+      e.sets.forEach((s2, m) => {
+        if (s2.done && !(n === c.i && m === c.j))
+          earlier.push({ kg: inheritedKg(e, m), reps: s2.reps });
+      });
+    });
+    const eex = exerciseById(xx.exId);
+    if (beatsRecord(recsRef.current.get(xx.exId), earlier, kg, reps, !!eex && eex.unit === 'sec')) {
+      buzzRecord();
+      setRecordAt(Date.now());
+    } else tapSet();
     const next = setActive({
       ...a,
       exercises: a.exercises.map((e, n) =>
         n === c.i
-          ? { ...e, sets: e.sets.map((s2, m) => (m === c.j ? { ...s2, done: true, reps } : s2)) }
+          ? { ...e, sets: e.sets.map((s2, m) => (m === c.j ? { ...s2, ...patch } : s2)) }
           : e
       ),
     });
@@ -308,6 +358,20 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
       return { end, total: Math.max(r.total, (end - Date.now()) / 1000) };
     });
 
+  // Retour Android pendant une série commencée : pause et confirmation (les répétitions comptées de la série
+  // en cours ne sont pas gardées en quittant) ; sinon retour direct à l'écran portrait.
+  const onBack = () => {
+    if (Platform.OS === 'web' || phase !== 'work' || count === 0) {
+      onClose();
+      return;
+    }
+    setPaused(true);
+    ask(t('muscu.seance_player_back_title'), t('muscu.seance_player_back_text'), [
+      { text: t('muscu.wk_cancel'), style: 'cancel' },
+      { text: t('muscu.wk_close'), style: 'destructive', onPress: onClose },
+    ]);
+  };
+
   if (!cur || !x || !st) {
     // Tout est fait : on rend la main (l'écran portrait propose de terminer).
     return null;
@@ -333,6 +397,8 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   const nextEx = next ? exerciseById(next.exId) : null;
   const restLeft = Math.max(0, Math.ceil((rest.end - now) / 1000));
   const sameNext = cur.j > 0; // la série qui vient est de l'exercice qu'on vient de faire
+  const curKg = inheritedKg(x, cur.j);
+  const info = setInfo ? setInfo(x.exId, curKg, target) : null;
   const soundBtns = sound ? (
     <View style={s.sndRow}>
       {[
@@ -343,6 +409,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
           key={k}
           onPress={() => togglePref(k)}
           activeOpacity={0.8}
+          hitSlop={SLOP}
           accessibilityRole="switch"
           accessibilityState={{ checked: prefs[k] }}
           style={[s.sndBtn, !prefs[k] && s.sndOff]}
@@ -359,7 +426,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
   ) : null;
 
   return (
-    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
+    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
       <View style={s.root}>
         <View style={[s.rotated, { width: H, height: W, left: (W - H) / 2, top: (H - W) / 2 }]}>
           <View
@@ -393,10 +460,24 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                       <Text style={s.tileCountLab}>
                         {t(sec ? 'muscu.av_wk_p_secs' : 'muscu.av_wk_p_reps')}
                       </Text>
-                      <Text style={s.tileCountVal}>
+                      <Text style={s.tileCountVal} maxFontSizeMultiplier={1.1}>
                         {Math.min(count, target)}/{target}
                       </Text>
                     </View>
+                    {curKg > 0 ? (
+                      <Text style={s.tileLoad} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                        <Text style={s.tileLoadKg}>{`${fmt(curKg, 2)} kg`}</Text>
+                        {info && info.sideTxt ? `  ${info.sideTxt}` : ''}
+                      </Text>
+                    ) : null}
+                    {info && info.prevTxt ? (
+                      <Text style={s.tilePrev} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                        {info.prevTxt}
+                        {info.deltaTxt ? (
+                          <Text style={s.tileDelta}>{`  ${info.deltaTxt}`}</Text>
+                        ) : null}
+                      </Text>
+                    ) : null}
                   </View>
                   <View style={s.tile}>
                     <View style={s.icoSoft}>
@@ -434,7 +515,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                 {/* Colonne de droite : titre, athlète, progression, boutons */}
                 <View style={s.right}>
                   <View style={s.titleRow}>
-                    <Text style={s.title} numberOfLines={1}>
+                    <Text style={s.title} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                       {exName(x.exId)}
                     </Text>
                     <Text style={s.titleSide}>
@@ -496,6 +577,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                           onPress={repDone}
                           disabled={paused || count >= target}
                           activeOpacity={0.8}
+                          hitSlop={SLOP}
                           accessibilityRole="button"
                           style={[s.btnWhite, (paused || count >= target) && s.btnOff]}
                         >
@@ -506,6 +588,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                       <TouchableOpacity
                         onPress={() => setPaused((p) => !p)}
                         activeOpacity={0.8}
+                        hitSlop={SLOP}
                         accessibilityRole="button"
                         style={s.btnWhite}
                       >
@@ -517,6 +600,7 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                       <TouchableOpacity
                         onPress={complete}
                         activeOpacity={0.85}
+                        hitSlop={SLOP}
                         accessibilityRole="button"
                         style={s.btnBlack}
                       >
@@ -535,7 +619,9 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
                     size={Math.min(220, W - 70)}
                     thickness={18}
                   >
-                    <Text style={s.restNum}>{restLeft}</Text>
+                    <Text style={s.restNum} maxFontSizeMultiplier={1.1}>
+                      {restLeft}
+                    </Text>
                     <Text style={s.restUnit}>{t('muscu.av_wk_p_seconds')}</Text>
                   </RingTimer>
                 </View>
@@ -586,6 +672,16 @@ export default function PlayerLandscape({ onClose, onFinish, animationSource }) 
               </View>
             )}
           </View>
+          {recordAt ? (
+            <View pointerEvents="none" style={s.recWrap}>
+              <View style={s.recBadge} accessibilityLiveRegion="polite">
+                <Ionicons name="trophy" size={15} color={A.ink} />
+                <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
+                  {t('muscu.seance_new_record')}
+                </Text>
+              </View>
+            </View>
+          ) : null}
         </View>
       </View>
     </Modal>
@@ -637,6 +733,25 @@ const s = StyleSheet.create({
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
+  tileLoad: { color: A.greenLight, fontSize: 12, fontWeight: '600', marginTop: 8, lineHeight: 16 },
+  tileLoadKg: { color: '#fff', fontWeight: '700' },
+  tilePrev: { color: A.greenLight, fontSize: 12, fontWeight: '500', marginTop: 4, lineHeight: 16 },
+  tileDelta: { color: '#fff', fontWeight: '700' },
+  recWrap: { position: 'absolute', top: 12, left: 0, right: 0, alignItems: 'center' },
+  recBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 34,
+    paddingHorizontal: 16,
+    borderRadius: 17,
+    backgroundColor: '#F2B630',
+    shadowColor: A.shadow,
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+  recTxt: { marginLeft: 6, fontSize: 14, fontWeight: '700', color: A.ink },
   tile: {
     flexDirection: 'row',
     alignItems: 'center',
