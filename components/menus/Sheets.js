@@ -1,5 +1,5 @@
 // Feuilles du bas : changer un plat (3 idées) et confirmation d'ajout à la liste.
-import React, { memo, useEffect, useMemo, useState } from 'react';
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -20,10 +20,18 @@ import { BudgetCard } from './ProfileForms';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
+import useKeyboardLift from './useKeyboardLift';
 
 export function Sheet({ onClose, children, label }) {
+  // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
+  const box = useRef(null);
+  const lift = useKeyboardLift(box);
   return (
-    <View style={s.overlay} pointerEvents="box-none">
+    <View
+      ref={box}
+      style={[s.overlay, lift > 0 && { paddingBottom: lift, paddingTop: 48 }]}
+      pointerEvents="box-none"
+    >
       <Pressable style={s.backdrop} onPress={onClose} accessibilityLabel={label} />
       <View style={s.sheet}>
         <View style={s.grab} />
@@ -493,6 +501,7 @@ const s = StyleSheet.create({
   },
   backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(46,28,18,0.45)' },
   sheet: {
+    flexShrink: 1,
     backgroundColor: '#fff',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,

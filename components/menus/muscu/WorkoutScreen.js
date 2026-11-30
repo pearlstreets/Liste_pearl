@@ -59,6 +59,7 @@ import SoundPills from './SoundPills';
 import {
   compareWithLast,
   inheritedKg,
+  fillLoads,
   lastPerformance,
   records,
   sessionExercise,
@@ -535,6 +536,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const where = whereOf(active);
   const owned = ownedFor(active);
   const snap = useMemo(() => snapFor(where), [snapFor, where]);
+  // Charge toujours proposée par l'app : une série chargée sans charge (séance reprise d'avant les charges
+  // de départ, exercice ajouté, journal sans charge) prend la charge de départ calée sur le matériel.
+  useEffect(() => {
+    if (!active) return;
+    const filled = fillLoads(active, profile, snap);
+    if (filled !== active) update(() => filled);
+  }, [active, profile, snap, update]);
   /** Aide d'une charge : valeur réalisable si elle diffère, disques d'un côté. */
   const plateHint = (exId, kg) => {
     const none = { possible: null, possibleTxt: '', sideTxt: '', plates: [] };
@@ -760,6 +768,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const needKg =
       !!cex && !cex.bw && cex.equip !== 'elastique' && cex.unit !== 'sec' && !(cst.kg > 0);
     if (needKg) {
+      // Jamais de question sur la charge : l'app la propose (charge de départ), « J'ai fait moins » corrige.
+      const filled = fillLoads(ref.current, profile, snap);
+      const x = filled && filled.exercises[cursor.i];
+      const kg = x && x.sets[cursor.j] ? x.sets[cursor.j].kg : 0;
+      if (kg > 0) {
+        if (filled !== ref.current) update(() => filled);
+        validate(cursor.i, cursor.j, { kg });
+        return;
+      }
       setLess({ i: cursor.i, j: cursor.j, reps: targetOf(cx, cst), kg: 0, needKg: true });
       return;
     }

@@ -89,6 +89,9 @@ const Ask = memo(function Ask({ text, setText, onCompose, onClose, t, error }) {
       <ScrollView
         contentContainerStyle={s.scroll}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         <Text style={s.big}>{t('express.title')}</Text>
