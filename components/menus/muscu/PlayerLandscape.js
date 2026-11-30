@@ -24,11 +24,15 @@ import { useMuscu } from './MuscuContext';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
-import { defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
+import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
+import SoundPills from './SoundPills';
 import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
 import { beatsRecord, buzzRecord, keepScreenAwake, tapSet } from '../../../lib/menus/muscuFeedback';
 import {
   muscuAudioAvailable,
+  beginSoundSession,
+  endSoundSession,
+  playBeat,
   sayCount,
   sayPhrase,
   setMusic,
@@ -124,15 +128,16 @@ export default function PlayerLandscape({
   const prefs = useSoundPrefs();
   const voiceRef = useRef(false);
   voiceRef.current = sound && prefs.ready && prefs.voice;
-  const togglePref = prefs.toggle;
   const hasCur = !!cur;
   useEffect(() => {
     setMusic(sound && prefs.ready && prefs.music && !paused && hasCur);
   }, [sound, prefs.ready, prefs.music, paused, hasCur]);
   useEffect(() => {
     keepSounds();
+    beginSoundSession();
     return () => {
       setMusic(false);
+      endSoundSession();
       releaseSoon();
     };
   }, []);
@@ -230,6 +235,9 @@ export default function PlayerLandscape({
       if (t0 - last > Math.max(1500, step * 4)) c.start += t0 - last - step;
       last = t0;
       const r = repClock(c.start, t0, repMs);
+      // Repères rythmiques : « tic » à mi-boucle (descente), « tac » en fin de boucle (montée).
+      const beat = sec ? null : beatBetween(c.frac, r.done + r.phase);
+      if (beat && voiceRef.current) playBeat(beat);
       c.start = r.start;
       c.frac = r.phase;
       if (r.done > 0) setCount((n) => Math.min(targetRef.current, n + r.done));
@@ -387,31 +395,7 @@ export default function PlayerLandscape({
   const sameNext = cur.j > 0; // la série qui vient est de l'exercice qu'on vient de faire
   const curKg = inheritedKg(x, cur.j);
   const info = setInfo ? setInfo(x.exId, curKg, target) : null;
-  const soundBtns = sound ? (
-    <View style={s.sndRow}>
-      {[
-        ['music', 'musical-notes', 'muscu.snd_music'],
-        ['voice', 'mic', 'muscu.snd_voice'],
-      ].map(([k, icon, lab]) => (
-        <TouchableOpacity
-          key={k}
-          onPress={() => togglePref(k)}
-          activeOpacity={0.8}
-          hitSlop={SLOP}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: prefs[k] }}
-          style={[s.sndBtn, !prefs[k] && s.sndOff]}
-        >
-          <Ionicons
-            name={prefs[k] ? icon : 'volume-mute'}
-            size={15}
-            color={prefs[k] ? A.ink : A.muted}
-          />
-          <Text style={[s.sndTxt, !prefs[k] && { color: A.muted }]}>{t(lab)}</Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  ) : null;
+  const soundBtns = <SoundPills sound={sound} prefs={prefs} ask={ask} t={t} />;
 
   return (
     <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
@@ -884,16 +868,4 @@ const s = StyleSheet.create({
   restClose: { position: 'absolute', right: 0, top: 0, flexDirection: 'row', alignItems: 'center' },
   sndStage: { position: 'absolute', top: 10, right: 10 },
   tempoStage: { position: 'absolute', top: 10, left: 10 },
-  sndRow: { flexDirection: 'row', alignItems: 'center', marginRight: 8 },
-  sndBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: 34,
-    paddingHorizontal: 12,
-    borderRadius: 17,
-    backgroundColor: A.card,
-    marginLeft: 6,
-  },
-  sndOff: { backgroundColor: 'rgba(255,255,255,0.55)' },
-  sndTxt: { marginLeft: 5, fontSize: 12.5, fontWeight: '700', color: A.ink },
 });
