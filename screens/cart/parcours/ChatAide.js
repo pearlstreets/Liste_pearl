@@ -1,0 +1,397 @@
+// Petit chat d'aide ouvert par « Commencer un chat » du récapitulatif.
+// Branché sur le support Pearl Streets : la première question ouvre un ticket
+// client, puis le salon du ticket (WebSocket) où le bot du support répond et
+// où l'équipe peut prendre le relais. Sans compte connecté ou si le service
+// ne répond pas : l'e-mail du support reste proposé.
+import React from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Linking,
+  StyleSheet,
+} from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '../../../components/ui/IoniconsSens';
+import { MARCHE, SERIF, TAILLES } from '../../../components/ui/marche';
+import { THEME } from '../../../components/commun/theme';
+import { SUPPORT_EMAIL } from '../../../services/config';
+import {
+  ticketEnCours,
+  oublierTicket,
+  ouvrirTicket,
+  jetonAcces,
+  ouvrirSalon,
+} from '../../../services/supportChat';
+import { lireTrame, fusionnerMessages } from '../../../lib/chatAide';
+
+const ATTENTE_MAX_MS = 90 * 1000;
+
+export default function ChatAide({ onFermer, t }) {
+  const insets = useSafeAreaInsets();
+  const [statut, setStatut] = React.useState('init'); // init | pret | nonConnecte | erreur
+  const [messages, setMessages] = React.useState([]);
+  const [texte, setTexte] = React.useState('');
+  const [envoi, setEnvoi] = React.useState(false);
+  const [attenteReponse, setAttenteReponse] = React.useState(false);
+  const wsRef = React.useRef(null);
+  const fileRef = React.useRef([]); // trames à envoyer dès l'ouverture du salon
+  const ticketRef = React.useRef(null);
+  const jetonRef = React.useRef(null);
+  const listeRef = React.useRef(null);
+  const vivantRef = React.useRef(true);
+
+  const fermerSalon = () => {
+    const ws = wsRef.current;
+    wsRef.current = null;
+    if (ws) {
+      ws.onopen = null;
+      ws.onmessage = null;
+      ws.onclose = null;
+      ws.onerror = null;
+      try {
+        ws.close();
+      } catch (_) {}
+    }
+  };
+
+  const connecter = React.useCallback((ticketId) => {
+    fermerSalon();
+    let ouvert = false;
+    const ws = ouvrirSalon(ticketId, jetonRef.current);
+    wsRef.current = ws;
+    ws.onopen = () => {
+      ouvert = true;
+      const file = fileRef.current;
+      fileRef.current = [];
+      file.forEach((f) => {
+        try {
+          ws.send(f);
+        } catch (_) {
+          fileRef.current.push(f);
+        }
+      });
+    };
+    ws.onmessage = (e) => {
+      if (!vivantRef.current) return;
+      const trame = lireTrame(e && e.data);
+      if (!trame) return;
+      if (trame.historique) setMessages((m) => fusionnerMessages(m, trame.historique));
+      if (trame.message) {
+        setMessages((m) => fusionnerMessages(m, [trame.message]));
+        if (!trame.message.moi) setAttenteReponse(false);
+      }
+    };
+    ws.onclose = () => {
+      if (wsRef.current !== ws || !vivantRef.current) return;
+      wsRef.current = null;
+      // Salon refusé avant ouverture (ticket fermé ou inconnu) : la prochaine
+      // question ouvrira un nouveau ticket.
+      if (!ouvert) {
+        ticketRef.current = null;
+        oublierTicket();
+      }
+      setAttenteReponse(false);
+    };
+    ws.onerror = () => {};
+  }, []);
+
+  React.useEffect(() => {
+    vivantRef.current = true;
+    (async () => {
+      const jeton = await jetonAcces().catch(() => null);
+      if (!vivantRef.current) return;
+      if (!jeton) {
+        setStatut('nonConnecte');
+        return;
+      }
+      jetonRef.current = jeton;
+      const id = await ticketEnCours();
+      if (!vivantRef.current) return;
+      if (id) {
+        ticketRef.current = id;
+        connecter(id);
+      }
+      setStatut('pret');
+    })();
+    return () => {
+      vivantRef.current = false;
+      fermerSalon();
+    };
+  }, [connecter]);
+
+  React.useEffect(() => {
+    if (!attenteReponse) return undefined;
+    const minuteur = setTimeout(() => setAttenteReponse(false), ATTENTE_MAX_MS);
+    return () => clearTimeout(minuteur);
+  }, [attenteReponse]);
+
+  const envoyer = async () => {
+    const msg = texte.trim();
+    if (!msg || envoi) return;
+    setEnvoi(true);
+    const tempId = `pl-${Date.now()}`;
+    try {
+      if (!ticketRef.current) {
+        // Première question : elle ouvre le ticket, le bot y répond à l'ouverture du salon.
+        const id = await ouvrirTicket(t('commande.chatSujet'), msg);
+        if (!vivantRef.current) return;
+        ticketRef.current = id;
+        setMessages((m) =>
+          fusionnerMessages(m, [
+            {
+              id: 'q:' + tempId,
+              tempId,
+              texte: msg,
+              moi: true,
+              bot: false,
+              date: new Date().toISOString(),
+            },
+          ])
+        );
+        connecter(id);
+      } else {
+        const trame = JSON.stringify({ message: msg, tempId });
+        setMessages((m) =>
+          fusionnerMessages(m, [
+            {
+              id: null,
+              tempId,
+              texte: msg,
+              moi: true,
+              bot: false,
+              enAttente: true,
+              date: new Date().toISOString(),
+            },
+          ])
+        );
+        const ws = wsRef.current;
+        if (ws && ws.readyState === 1) ws.send(trame);
+        else {
+          fileRef.current.push(trame);
+          if (!ws) connecter(ticketRef.current);
+        }
+      }
+      setTexte('');
+      setAttenteReponse(true);
+    } catch (_) {
+      if (vivantRef.current) setStatut('erreur');
+    } finally {
+      if (vivantRef.current) setEnvoi(false);
+    }
+  };
+
+  const ecrire = () => Linking.openURL('mailto:' + SUPPORT_EMAIL).catch(() => {});
+
+  const bulle = ({ item }) => (
+    <View
+      style={[st.bulle, item.moi ? st.bulleMoi : st.bulleEux, item.enAttente && { opacity: 0.6 }]}
+    >
+      {!item.moi ? (
+        <Text style={st.auteur}>
+          {item.bot ? t('commande.chatAssistant') : t('commande.chatEquipe')}
+        </Text>
+      ) : null}
+      <Text style={[st.bulleTxt, item.moi && { color: MARCHE.blanc }]}>{item.texte}</Text>
+    </View>
+  );
+
+  return (
+    <SafeAreaView style={st.ecran} edges={['top']}>
+      <View style={st.entete}>
+        <TouchableOpacity
+          onPress={onFermer}
+          style={st.rond}
+          accessibilityRole="button"
+          accessibilityLabel={t('profile.close', 'Fermer')}
+        >
+          <Ionicons name="close" size={20} color={THEME.ink} />
+        </TouchableOpacity>
+        <Text style={st.titre} numberOfLines={1}>
+          {t('commande.chatTitre')}
+        </Text>
+        <View style={{ width: TAILLES.icone }} />
+      </View>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        {statut === 'init' ? (
+          <ActivityIndicator style={{ marginTop: 40 }} color={THEME.ink} />
+        ) : null}
+        {statut === 'nonConnecte' || statut === 'erreur' ? (
+          <View style={st.info}>
+            <Ionicons
+              name={statut === 'erreur' ? 'cloud-offline-outline' : 'person-circle-outline'}
+              size={28}
+              color={THEME.ink}
+            />
+            <Text style={st.infoTxt}>
+              {statut === 'erreur' ? t('commande.chatErreur') : t('commande.chatConnexion')}
+            </Text>
+            <TouchableOpacity
+              onPress={ecrire}
+              activeOpacity={0.9}
+              style={[st.btnBlanc, { marginTop: 14 }]}
+              accessibilityRole="link"
+            >
+              <Text style={st.btnBlancTxt}>{t('commande.nousEcrire')}</Text>
+            </TouchableOpacity>
+            {statut === 'erreur' ? (
+              <TouchableOpacity
+                onPress={() => setStatut('pret')}
+                style={{ marginTop: 12 }}
+                accessibilityRole="button"
+              >
+                <Text style={st.lien}>{t('rayons.reessayer')}</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
+        ) : null}
+        {statut === 'pret' ? (
+          <>
+            <FlatList
+              ref={listeRef}
+              data={messages}
+              keyExtractor={(m, i) => m.id || m.tempId || String(i)}
+              renderItem={bulle}
+              contentContainerStyle={{ padding: TAILLES.marge, paddingBottom: 12 }}
+              onContentSizeChange={() =>
+                listeRef.current && listeRef.current.scrollToEnd({ animated: false })
+              }
+              keyboardShouldPersistTaps="handled"
+              ListHeaderComponent={
+                <View style={[st.bulle, st.bulleEux]}>
+                  <Text style={st.auteur}>{t('commande.chatAssistant')}</Text>
+                  <Text style={st.bulleTxt}>{t('commande.chatBienvenue')}</Text>
+                </View>
+              }
+              ListFooterComponent={
+                attenteReponse ? <Text style={st.attente}>{t('commande.chatAttente')}</Text> : null
+              }
+            />
+            <View style={[st.pied, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+              <TextInput
+                value={texte}
+                onChangeText={setTexte}
+                placeholder={t('commande.chatPlaceholder')}
+                placeholderTextColor={THEME.faint}
+                style={st.champ}
+                multiline
+                maxLength={2000}
+                accessibilityLabel={t('commande.chatPlaceholder')}
+              />
+              <TouchableOpacity
+                onPress={envoyer}
+                disabled={!texte.trim() || envoi}
+                activeOpacity={0.9}
+                style={[st.envoyer, (!texte.trim() || envoi) && { opacity: 0.45 }]}
+                accessibilityRole="button"
+                accessibilityLabel={t('commande.chatEnvoyer')}
+              >
+                {envoi ? (
+                  <ActivityIndicator color={MARCHE.blanc} size="small" />
+                ) : (
+                  <Ionicons name="send" size={18} color={MARCHE.blanc} />
+                )}
+              </TouchableOpacity>
+            </View>
+          </>
+        ) : null}
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const st = StyleSheet.create({
+  ecran: { flex: 1, backgroundColor: THEME.bg },
+  entete: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: TAILLES.marge,
+    paddingTop: 8,
+    paddingBottom: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: THEME.border,
+  },
+  rond: {
+    width: TAILLES.icone,
+    height: TAILLES.icone,
+    borderRadius: TAILLES.icone / 2,
+    backgroundColor: THEME.card,
+    borderWidth: 1,
+    borderColor: THEME.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  titre: { flex: 1, textAlign: 'center', fontFamily: SERIF, fontSize: 20, color: THEME.ink },
+  bulle: {
+    maxWidth: '84%',
+    borderRadius: 18,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginTop: 8,
+  },
+  bulleMoi: { alignSelf: 'flex-end', backgroundColor: MARCHE.noir, borderBottomRightRadius: 6 },
+  bulleEux: {
+    alignSelf: 'flex-start',
+    backgroundColor: THEME.card,
+    borderWidth: 1,
+    borderColor: THEME.border,
+    borderBottomLeftRadius: 6,
+  },
+  auteur: { fontSize: 11.5, fontWeight: '700', color: THEME.terraDark, marginBottom: 3 },
+  bulleTxt: { fontSize: 14.5, color: THEME.ink, lineHeight: 20 },
+  attente: { fontSize: 12.5, color: THEME.muted, marginTop: 10, fontStyle: 'italic' },
+  pied: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: THEME.border,
+    backgroundColor: THEME.card,
+  },
+  champ: {
+    flex: 1,
+    minHeight: 44,
+    maxHeight: 120,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: THEME.borderInput,
+    backgroundColor: MARCHE.blanc,
+    paddingHorizontal: 14,
+    paddingTop: 11,
+    paddingBottom: 11,
+    fontSize: 15,
+    color: THEME.ink,
+  },
+  envoyer: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: MARCHE.noir,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 8,
+  },
+  info: { alignItems: 'center', paddingHorizontal: 32, marginTop: 40 },
+  infoTxt: { fontSize: 14.5, color: THEME.ink, textAlign: 'center', marginTop: 10, lineHeight: 21 },
+  btnBlanc: {
+    height: TAILLES.boutonPetit,
+    borderRadius: TAILLES.boutonPetit / 2,
+    paddingHorizontal: 18,
+    backgroundColor: MARCHE.blanc,
+    borderWidth: 1,
+    borderColor: THEME.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnBlancTxt: { fontSize: 14.5, fontWeight: '700', color: THEME.ink },
+  lien: { fontSize: 14, fontWeight: '700', color: THEME.terraDark },
+});
