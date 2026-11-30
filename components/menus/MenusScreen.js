@@ -10,6 +10,7 @@ import { MenusProvider, useMenus } from './MenusContext';
 import useT from './useT';
 import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
+import Accueil from './Accueil';
 import ShoppingScreen from './ShoppingScreen';
 import DiscoverScreen from './DiscoverScreen';
 import RecipeScreen from './RecipeScreen';
@@ -34,6 +35,12 @@ function Inner({ navigation }) {
   const m = useMenus();
   const focused = useIsFocused();
   const [tab, setTab] = useState('week');
+  // Onglet « Ma semaine » : l'accueil d'abord, puis le menu de la semaine (« Mon menu »).
+  const [accueil, setAccueil] = useState(true);
+  // Sélection de l'accueil : Découvrir s'ouvre filtré sur ce groupe.
+  const [discoverGroup, setDiscoverGroup] = useState(null);
+  // Bandeau des promotions de Ma semaine : Courses s'ouvre en vue Par recette.
+  const [shopVue, setShopVue] = useState(null);
   // Roue des réglages sur l'onglet Muscu : ouvre les réglages Muscu (compteur d'appuis).
   const [muscuSettings, setMuscuSettings] = useState(0);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
@@ -49,8 +56,26 @@ function Inner({ navigation }) {
   const goWeek = useCallback(() => {
     setStack([]);
     setTab('week');
+    setAccueil(false);
   }, []);
   const goShop = useCallback(() => setTab('shop'), []);
+  const goShopRecipes = useCallback(() => {
+    setShopVue({ vue: 'recette', n: Date.now() });
+    setTab('shop');
+  }, []);
+  const openGroup = useCallback((g) => {
+    setDiscoverGroup(g);
+    setTab('discover');
+  }, []);
+  const pickTab = useCallback(
+    (x) => {
+      setDiscoverGroup(null);
+      // « Ma semaine » touché depuis le menu : retour à l'accueil.
+      if (x === 'week' && tab === 'week') setAccueil(true);
+      setTab(x);
+    },
+    [tab]
+  );
   const openShared = useCallback(() => push({ type: 'sharedWeek' }), [push]);
   const openMonth = useCallback(
     () => setStack((s) => (s.some((x) => x.type === 'month') ? s : [...s, { type: 'month' }])),
@@ -67,6 +92,7 @@ function Inner({ navigation }) {
       const c = takePendingMenuReminder();
       if (!c) return;
       setTab(c.target);
+      if (c.target === 'week') setAccueil(false);
       setStack(
         c.recipeId && recipeById.has(c.recipeId)
           ? [{ type: 'recipe', id: c.recipeId, mealKey: c.mealKey || undefined }]
@@ -103,10 +129,14 @@ function Inner({ navigation }) {
         setTab('week');
         return true;
       }
+      if (!accueil) {
+        setAccueil(true);
+        return true;
+      }
       return false;
     });
     return () => sub.remove();
-  }, [focused, stack.length, tab, pop]);
+  }, [focused, stack.length, tab, pop, accueil]);
 
   if (m.loadError)
     return (
@@ -133,7 +163,7 @@ function Inner({ navigation }) {
           {TABS.map((x) => (
             <TouchableOpacity
               key={x}
-              onPress={() => setTab(x)}
+              onPress={() => pickTab(x)}
               style={[s.segBtn, tab === x && s.segOn]}
               accessibilityRole="button"
               accessibilityState={{ selected: tab === x }}
@@ -163,11 +193,20 @@ function Inner({ navigation }) {
       </View>
 
       <View style={s.fill}>
-        <View style={[s.fill, tab !== 'week' && s.hidden]}>
+        {tab === 'week' && accueil ? (
+          <Accueil
+            navigation={navigation}
+            onOpenMenu={() => setAccueil(false)}
+            onOpenGroup={openGroup}
+          />
+        ) : null}
+        <View style={[s.fill, (tab !== 'week' || accueil) && s.hidden]}>
           <WeekScreen
             navigation={navigation}
+            onBack={() => setAccueil(true)}
             onOpenRecipe={openRecipe}
             onOpenShop={goShop}
+            onOpenShopRecipes={goShopRecipes}
             onOpenBatch={openBatch}
             onOpenExpress={openExpress}
             onOpenShared={sharedWeeks.length ? openShared : null}
@@ -175,10 +214,11 @@ function Inner({ navigation }) {
           />
         </View>
         <View style={[s.fill, tab !== 'shop' && s.hidden]}>
-          <ShoppingScreen navigation={navigation} onOpenPlan={goWeek} />
+          <ShoppingScreen navigation={navigation} onOpenPlan={goWeek} vueDemandee={shopVue} />
         </View>
         {tab === 'discover' ? (
           <DiscoverScreen
+            initialGroup={discoverGroup}
             onOpenRecipe={openRecipe}
             onOpenWeek={goWeek}
             onAddRecipe={openEdit}

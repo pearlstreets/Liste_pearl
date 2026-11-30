@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { View, Text, TouchableOpacity, StyleSheet, DeviceEventEmitter } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRoute } from "@react-navigation/native";
+import { useRoute, useNavigation } from "@react-navigation/native";
 import Modal from "../../components/DeuxEcrans";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { TAILLES } from "../../components/ui/marche";
@@ -13,6 +13,7 @@ import { requestOpenShop } from "../../lib/openShop";
 import ProductsScreen from "./ProductsScreen";
 import ShopsScreen from "./ShopsScreen";
 import FavoritesScreen from "./FavoritesScreen";
+import RayonsScreen from "./rayons/RayonsScreen";
 
 // Onglet « Acheter » : segment « Comparer ma liste » (ancien onglet Produits) /
 // « Boutiques » (ancien onglet Boutiques). Les deux écrans restent montés, seul
@@ -31,6 +32,9 @@ const AcheterScreen = () => {
   const nonce = route && route.params ? route.params.n : undefined;
   const [segment, setSegment] = React.useState(demande === SEGMENT_BOUTIQUES ? SEGMENT_BOUTIQUES : SEGMENT_COMPARER);
   const [favVisible, setFavVisible] = React.useState(false);
+  // Écran « Rayons » (recherche dans les produits des boutiques proches).
+  const [rayonsVisible, setRayonsVisible] = React.useState(false);
+  const navigation = useNavigation();
   // Incrémenté à la fermeture des Favoris : les deux écrans relisent leurs favoris.
   const [favTick, setFavTick] = React.useState(0);
 
@@ -82,6 +86,10 @@ const AcheterScreen = () => {
           <Bouton valeur={SEGMENT_BOUTIQUES} icone="storefront" libelle={t('tabs.shops')} />
           <Bouton valeur={SEGMENT_COMPARER} icone="pricetags" libelle={t('acheter.comparer')} />
         </View>
+        <TouchableOpacity onPress={() => setRayonsVisible(true)} style={styles.favBtn}
+          accessibilityRole="button" accessibilityLabel={t('rayons.titre')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+          <Ionicons name="basket-outline" size={20} color={THEME.ink} />
+        </TouchableOpacity>
         <TouchableOpacity onPress={() => setFavVisible(true)} style={styles.favBtn}
           accessibilityRole="button" accessibilityLabel={t('tabs.favorites')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
           <Ionicons name="heart-outline" size={20} color={THEME.ink} />
@@ -96,6 +104,14 @@ const AcheterScreen = () => {
       {favVisible ? (
         <Modal visible animationType="slide" onRequestClose={fermerFavoris}>
           <FavoritesScreen onClose={fermerFavoris} onOpenShop={ouvrirBoutiqueFavorite} />
+        </Modal>
+      ) : null}
+      {rayonsVisible ? (
+        <Modal visible animationType="slide" onRequestClose={() => { setRayonsVisible(false); setFavTick((n) => n + 1); }}>
+          <RayonsScreen
+            onFermer={() => { setRayonsVisible(false); setFavTick((n) => n + 1); }}
+            onVoirPanier={() => { setRayonsVisible(false); setFavTick((n) => n + 1); navigation.navigate('cart'); }}
+          />
         </Modal>
       ) : null}
     </SafeAreaView>

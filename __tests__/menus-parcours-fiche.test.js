@@ -85,6 +85,8 @@ describe('questionnaire', () => {
     expect(questionnaireSteps({ onboarding: true })).toContain('notifs');
     expect(questionnaireSteps({ onboarding: true, notifGranted: true })).not.toContain('notifs');
     expect(questionnaireSteps({ onboarding: true })[0]).toBe('foyer');
+    const etapes = questionnaireSteps({});
+    expect(etapes.indexOf('commercants')).toBe(etapes.indexOf('objectifs') + 1);
   });
   it('cases de régime : six choix', () => {
     expect(DIET_CARDS).toHaveLength(6);
