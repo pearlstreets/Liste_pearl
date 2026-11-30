@@ -4325,6 +4325,197 @@
         "Partir um ovo sobre cada bolinho, tapar e cozer 4 minutos até a clara ficar firme.",
         "Polvilhar com cebolinho picado e servir de imediato."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Yassa de peixe com dourada, cebola e lima",
+      "steps": [
+        "Misturar o sumo das limas, a mostarda, o alho esmagado, o sal e a pimenta e marinar as douradas limpas e golpeadas com a cebola fatiada durante 1 hora no frigorífico.",
+        "Escorrer as douradas e assá-las no forno a 220 °C durante 20 minutos.",
+        "Refogar a cebola escorrida no óleo durante 20 minutos em lume médio, até ficar macia e dourada.",
+        "Juntar a marinada, a malagueta inteira, o louro e 200 ml de água e deixar cozinhar em lume brando 10 minutos.",
+        "Cozer o arroz e servir as douradas cobertas com o molho de cebola."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Mafé de frango com legumes e manteiga de amendoim",
+      "steps": [
+        "Alourar os pedaços de frango temperados com sal no óleo e retirá-los.",
+        "Refogar a cebola fatiada e o alho esmagado, juntar o concentrado e o tomate e voltar a colocar o frango com 800 ml de água.",
+        "Diluir a manteiga de amendoim numa concha de molho quente e incorporá-la mexendo.",
+        "Juntar as cenouras, a batata-doce e a couve em pedaços grandes com a malagueta inteira e cozinhar 45 minutos em lume brando, mexendo com frequência.",
+        "Cozer o arroz e servir com o mafé bem regado de molho."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou yapp, arroz com borrego e cebola",
+      "steps": [
+        "Cortar o borrego em pedaços, esfregá-lo com o alho esmagado, a pimenta, o sal e a mostarda e deixar repousar 30 minutos.",
+        "Alourar a carne no óleo, juntar a cebola fatiada e o louro e refogar 10 minutos.",
+        "Cobrir com água e cozinhar em lume brando 45 minutos, até a carne ficar tenra.",
+        "Retirar a carne, deixar 800 ml de caldo na panela, juntar o arroz lavado e a malagueta e cozer tapado 20 minutos em lume brando.",
+        "Servir o arroz com a carne e a cebola, regados com o sumo das limas."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Thiou de frango com tomate e legumes",
+      "steps": [
+        "Temperar o frango com o alho esmagado, o sal e a pimenta, alourá-lo no óleo e reservar.",
+        "Amolecer a cebola e o pimento fatiados, juntar o concentrado e o tomate cortado e cozinhar 5 minutos.",
+        "Voltar a colocar o frango, juntar o louro, a malagueta e 600 ml de água e deixar cozinhar em lume brando 20 minutos.",
+        "Juntar as cenouras, as batatas e a couve em pedaços e continuar a cozinhar 25 minutos, até os legumes ficarem tenros.",
+        "Cozer o arroz e servi-lo com o thiou."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou kandia, molho de quiabo com carne de vaca e peixe",
+      "steps": [
+        "Cortar a carne em cubos e cozê-la em lume brando 40 minutos em 1 litro de água com sal, com a cebola fatiada e o alho.",
+        "Aparar os quiabos, cortar metade em rodelas e picar finamente o resto.",
+        "Juntar os quiabos, a malagueta inteira e o peixe em pedaços e cozinhar 15 minutos, mexendo até o molho ficar espesso.",
+        "Deitar o azeite de dendê e deixar cozinhar mais 10 minutos em lume brando.",
+        "Cozer o arroz e servir com o molho bem quente."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Domoda de carne de vaca com tomate e batata-doce",
+      "steps": [
+        "Alourar a carne em cubos no óleo, juntar a cebola fatiada e o alho esmagado e refogar 5 minutos.",
+        "Juntar o concentrado de tomate, refogá-lo 3 minutos, regar com 1 litro de água e temperar com sal e pimenta.",
+        "Cozinhar tapado em lume brando 1 hora, até a carne ficar tenra.",
+        "Juntar a batata-doce e as batatas em cubos com a malagueta inteira e cozinhar 25 minutos, até o molho engrossar.",
+        "Regar com o sumo do limão e servir com arroz branco."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Caldou de peixe com lima e cebola",
+      "steps": [
+        "Pisar o alho com a salsa, o sal e a pimenta e esfregar com isso as postas de peixe.",
+        "Suar a cebola fatiada no óleo 5 minutos sem alourar, juntar o tomate cortado e 750 ml de água e levar a ferver.",
+        "Colocar o peixe e a malagueta inteira e cozer 12 minutos em lume muito brando.",
+        "Fora do lume, juntar o sumo das limas e retificar os temperos.",
+        "Servir o peixe com o seu caldo de lima sobre arroz branco."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Pastéis de peixe com molho de tomate picante",
+      "steps": [
+        "Misturar a farinha, o sal, 4 colheres de sopa de óleo e cerca de 200 ml de água morna até obter uma massa macia e deixá-la repousar 30 minutos.",
+        "Escalfar o peixe 8 minutos em água com sal, desfiá-lo e misturá-lo com metade da cebola, o alho e a salsa picados, a pimenta e o sumo do limão.",
+        "Estender a massa fina, cortar discos de 8 cm, rechear cada um com uma colherada de recheio, dobrar e selar as bordas com um garfo.",
+        "Fritar os pastéis 4 minutos em óleo quente até ficarem dourados e escorrê-los.",
+        "Refogar o resto da cebola com o concentrado, a malagueta e 150 ml de água durante 10 minutos e servir este molho com os pastéis."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Acarajés de feijão-frade com molho de tomate picante",
+      "steps": [
+        "Demolhar o feijão-frade 12 horas em água fria.",
+        "Esfregar o feijão entre as mãos para retirar as peles, que sobem à superfície, e passá-lo por água.",
+        "Triturar o feijão com dois terços da cebola, o alho, uma malagueta e o sal, juntando um pouco de água, e bater a massa 5 minutos para a arejar.",
+        "Fritar colheradas de massa 4 minutos em óleo quente, virando-as, e escorrê-las em papel absorvente.",
+        "Triturar o tomate com o resto da cebola, a segunda malagueta e uma pitada de sal e servir este molho com os acarajés quentes."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, guisado de feijão-frade com tomate em sanduíche",
+      "steps": [
+        "Demolhar o feijão 8 horas e depois cozê-lo 40 minutos em água sem sal, até ficar tenro.",
+        "Refogar a cebola fatiada e o alho no óleo, juntar o concentrado e o tomate cortado e cozinhar 5 minutos.",
+        "Juntar o feijão escorrido, a batata-doce em cubos, o louro, a malagueta, o sal, a pimenta e 400 ml de água e cozinhar em lume brando 25 minutos.",
+        "Esmagar grosseiramente parte do feijão para engrossar o molho.",
+        "Rechear as baguetes, cortadas em pedaços e abertas, com o ndambé bem quente."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Salada de feijão-frade com legumes crus e lima",
+      "steps": [
+        "Demolhar o feijão 8 horas, cozê-lo 35 minutos em água e deixá-lo arrefecer.",
+        "Cortar o tomate, o pepino e o pimento em cubos, fatiar finamente a cebola roxa e picar a salsa.",
+        "Bater o sumo das limas com o óleo, a malagueta picada, o sal e a pimenta.",
+        "Misturar o feijão escorrido, os legumes e o molho e deixar repousar 15 minutos no frigorífico antes de servir."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Fatayas de carne picada",
+      "steps": [
+        "Misturar a farinha, o fermento, o sal, 3 colheres de sopa de óleo e cerca de 220 ml de água morna, amassar 5 minutos e deixar levedar 1 hora.",
+        "Refogar a cebola picada e o alho num pouco de óleo, juntar a carne, o concentrado, a malagueta, o sal e a pimenta, cozinhar 10 minutos e juntar a salsa picada.",
+        "Estender a massa fina, cortar discos de 10 cm, rechear, dobrar em meia-lua e selar bem as bordas.",
+        "Fritar as fatayas 5 minutos em óleo quente, virando-as, e escorrê-las em papel absorvente."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Dibi de borrego grelhado com cebola de mostarda",
+      "steps": [
+        "Esfregar as costeletas com o sal, a pimenta e a malagueta e deixá-las repousar 30 minutos.",
+        "Grelhar as costeletas 4 a 5 minutos de cada lado numa chapa muito quente ou no churrasco.",
+        "Misturar a cebola cortada muito fina com a mostarda, o sumo da lima, o óleo e uma pitada de sal.",
+        "Servir o borrego bem grelhado com a cebola de mostarda e a baguete."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Peixe grelhado à senegalesa com molho de cebola",
+      "steps": [
+        "Golpear as douradas, esfregá-las com o alho pisado, a malagueta picada, o sal, a pimenta e o sumo de uma lima e deixar marinar 30 minutos.",
+        "Assar as batatas em gomos no forno a 210 °C com uma colher de óleo durante 35 minutos.",
+        "Pincelar as douradas com óleo e grelhá-las 8 minutos de cada lado num churrasco ou chapa bem quente.",
+        "Refogar a cebola fatiada no resto do óleo, juntar o tomate em cubos, a mostarda, o sumo da segunda lima e 50 ml de água e cozinhar 8 minutos.",
+        "Servir o peixe coberto com o molho de cebola e acompanhado das batatas."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Frango grelhado à senegalesa com lima e mostarda",
+      "steps": [
+        "Misturar o alho pisado, o gengibre ralado, a mostarda, o sumo de duas limas, a pimenta, o sal e 2 colheres de sopa de óleo e marinar o frango 2 horas no frigorífico.",
+        "Assar o frango no forno a 220 °C durante 40 minutos, virando-o a meio, até a pele ficar bem tostada.",
+        "Refogar a cebola fatiada no resto do óleo 10 minutos e juntar a malagueta picada, o sumo da última lima e um pouco do suco de cozedura do frango.",
+        "Cozer o arroz e servir o frango com o molho de cebola."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Thiéré de frango, milho-miúdo ao vapor com molho de legumes",
+      "steps": [
+        "Humedecer o milho-miúdo com um pouco de água com sal, soltar os grãos e cozê-lo 30 minutos a vapor sobre uma panela de água a fervilhar, soltando-o a meio da cozedura.",
+        "Alourar o frango no óleo com a cebola fatiada e o alho, juntar o concentrado, a pimenta, o sal e 1 litro de água.",
+        "Juntar as cenouras, os nabos, a couve e a abóbora em pedaços grandes com a malagueta inteira e cozinhar em lume brando 35 minutos.",
+        "Servir o milho-miúdo fumegante regado com molho, com o frango e os legumes."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, papa de milho-miúdo com leite coalhado",
+      "steps": [
+        "Levar 750 ml de água a ferver com o sal, deitar o milho-miúdo em chuva e cozinhar 20 minutos em lume brando, mexendo com frequência.",
+        "Deixar amornar a papa, que deve ficar espessa.",
+        "Bater os iogurtes com o açúcar, o açúcar baunilhado, a noz-moscada e 100 ml de água fria até obter um leite coalhado cremoso.",
+        "Servir a papa de milho-miúdo morna ou fria, coberta com o leite coalhado açucarado."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, arroz-doce com leite de coco e baunilha",
+      "steps": [
+        "Lavar o arroz e cozê-lo 10 minutos em 500 ml de água a ferver com o sal.",
+        "Juntar o leite, o leite de coco, o açúcar e a vagem de baunilha aberta e cozinhar 30 minutos em lume brando, mexendo com frequência.",
+        "Retirar a baunilha e deixar amornar; o sombi engrossa ao arrefecer.",
+        "Servir morno ou frio, polvilhado com coco ralado."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, sobremesa de milho-miúdo com amendoim e baobá",
+      "steps": [
+        "Deitar o milho-miúdo em 600 ml de água a ferver com o sal e cozinhar 15 minutos em lume brando, depois soltar os grãos com um garfo e deixar arrefecer.",
+        "Diluir o pó de baobá em 500 ml de água fria e coar para retirar as fibras.",
+        "Misturar a manteiga de amendoim com o açúcar, o açúcar baunilhado, a noz-moscada e a água de flor de laranjeira e incorporar aos poucos o sumo de baobá até obter um creme liso.",
+        "Deitar esta mistura sobre o milho-miúdo, juntar as passas, misturar bem e guardar 2 horas no frigorífico."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Bolinhos fritos senegaleses com noz-moscada",
+      "steps": [
+        "Misturar a farinha, o açúcar, o açúcar baunilhado, o fermento, a noz-moscada e o sal e juntar cerca de 250 ml de água morna até obter uma massa espessa e pegajosa.",
+        "Tapar e deixar levedar 1 hora e 30 minutos num local morno, até a massa duplicar de volume.",
+        "Aquecer o óleo, deitar pequenas bolas de massa com a ajuda de duas colheres e fritá-las 4 minutos, virando-as.",
+        "Escorrer os bolinhos em papel absorvente e servi-los mornos."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,132 @@
     "tomate-sechee": "Tomates secos",
     "vinaigre-balsamique": "Vinagre balsâmico",
     "vinaigre-cidre": "Vinagre de cidra",
-    "yaourt-grec": "Iogurte grego"
+    "yaourt-grec": "Iogurte grego",
+    "gombo": "Quiabo",
+    "niebe": "Feijão-frade",
+    "mil": "Milho-miúdo granulado (arraw ou thiéré)",
+    "poudre-baobab": "Pó de fruto de baobá",
+    "huile-palme": "Azeite de dendê",
+    "provolone": "Queijo provolone",
+    "moule": "Mexilhões",
+    "sucre-perle": "Açúcar pérola",
+    "haricots-noirs": "Feijão-preto seco",
+    "farine-manioc": "Farinha de mandioca torrada",
+    "fecule-tapioca": "Polvilho (fécula de mandioca)",
+    "pulpe-acai": "Polpa de açaí congelada",
+    "lait-concentre-sucre": "Leite condensado",
+    "fromage-grains": "Coalhada de queijo cheddar",
+    "plantain": "Bananas-pão",
+    "attieke": "Attiéké (mandioca fermentada desidratada)",
+    "manioc": "Mandioca fresca",
+    "pulpe-palme": "Polpa de noz de palma (creme de dendém)",
+    "taro": "Inhame-coco (taro)",
+    "porc-hache": "Carne de porco picada",
+    "poitrine-porc": "Entremeada de porco fresca",
+    "sauce-hoisin": "Molho hoisin",
+    "cinq-epices": "Cinco especiarias chinesas",
+    "poivre-sichuan": "Pimenta de Sichuan",
+    "feuilles-wonton": "Folhas para wonton",
+    "vinaigre-noir": "Vinagre preto chinês (Zhenjiang)",
+    "vin-shaoxing": "Vinho de arroz Shaoxing",
+    "farine-mais-precuite": "Farinha de milho branco pré-cozida (para arepas)",
+    "pois-angole": "Feijão-guandu (em conserva)",
+    "bicarbonate": "Bicarbonato de sódio",
+    "frik": "Freekeh (trigo verde partido)",
+    "safran": "Açafrão (estigmas)",
+    "poulpe": "Polvo",
+    "encre-seiche": "Tinta de choco",
+    "pimientos-padron": "Pimentos de Padrón",
+    "farine-teff": "Farinha de teff",
+    "berbere": "Berbere (mistura de especiarias etíope)",
+    "poudre-colombo": "Especiarias colombo em pó",
+    "kecap-manis": "Kecap manis (molho de soja doce)",
+    "tempeh": "Tempeh",
+    "paneer": "Paneer (queijo fresco indiano)",
+    "cardamome": "Cardamomo verde",
+    "graines-moutarde": "Sementes de mostarda preta",
+    "tamarin": "Pasta de tamarindo",
+    "lait-en-poudre": "Leite em pó gordo",
+    "riz-aplati": "Arroz achatado (poha)",
+    "kashk": "Kashk (soro de leite fermentado persa)",
+    "melasse-grenade": "Melaço de romã",
+    "citron-seche": "Limas secas (limoo amani)",
+    "epine-vinette": "Bérberis secas (zereshk)",
+    "eau-rose": "Água de rosas",
+    "skyr": "Skyr natural",
+    "farine-seigle": "Farinha de centeio",
+    "piment-jamaique": "Pimenta-da-jamaica",
+    "queue-boeuf": "Rabo de boi",
+    "sumac": "Sumagre",
+    "nori": "Folhas de nori",
+    "mirin": "Mirin",
+    "pate-miso": "Pasta de missô",
+    "dashi": "Dashi em pó (caldo japonês)",
+    "udon": "Macarrão udon",
+    "soba": "Macarrão soba (trigo-sarraceno)",
+    "farine-riz-gluant": "Farinha de arroz glutinoso",
+    "pate-azuki": "Pasta doce de feijão azuki (anko)",
+    "kimchi": "Kimchi de couve",
+    "gochujang": "Gochujang (pasta de malagueta coreana)",
+    "gochugaru": "Gochugaru (flocos de malagueta coreana)",
+    "doenjang": "Doenjang (pasta de soja fermentada)",
+    "tteok": "Tteok (bastões de bolo de arroz)",
+    "dangmyeon": "Massa de batata-doce (dangmyeon)",
+    "plat-cotes-boeuf": "Costela de vaca em corte fino",
+    "pate-campagne": "Patê de campanha",
+    "moghrabieh": "Moghrabieh (pérolas grandes de trigo)",
+    "feuilles-vigne": "Folhas de videira em salmoura",
+    "kefir": "Kefir de leite",
+    "orge-perle": "Cevada perolada",
+    "hareng-marine": "Filetes de arenque marinado",
+    "pain-seigle": "Pão de centeio (fatia)",
+    "fenugrec": "Sementes de feno-grego",
+    "citron-confit": "Limão em conserva de sal",
+    "khlii": "Khlii (carne de vaca seca e confitada)",
+    "fonio": "Fónio",
+    "the-vert": "Chá verde em folhas",
+    "graines-coriandre": "Sementes de coentro",
+    "tortilla-mais": "Tortilhas de milho",
+    "masa-harina": "Masa harina (farinha de milho nixtamalizado)",
+    "piments-sees": "Pimentas secas mexicanas (guajillo ou ancho)",
+    "epi-mais": "Maçarocas de milho",
+    "graines-courge": "Sementes de abóbora descascadas",
+    "igname": "Inhame",
+    "chou-kale": "Couve kale",
+    "pousses-bambou": "Rebentos de bambu em conserva",
+    "pate-aji-amarillo": "Pasta de pimenta ají amarillo",
+    "dulce-de-leche": "Doce de leite",
+    "morue-salee": "Bacalhau salgado",
+    "chouchou": "Chuchu",
+    "ble-grains": "Trigo em grão",
+    "aile-raie": "Asas de raia",
+    "huitre": "Ostras",
+    "papaye-verte": "Papaia verde",
+    "riz-gluant": "Arroz glutinoso",
+    "vermicelles-mungo": "Aletria de feijão mungo",
+    "carvi": "Alcaravia",
+    "poudre-mloukhia": "Pó de mloukhia (folhas de juta)",
+    "ailes-poulet": "Asas de frango",
+    "travers-porc": "Entrecosto de porco",
+    "badiane": "Anis-estrelado",
+    "farine-riz": "Farinha de arroz",
+    "pate-tamarin": "Pasta de tamarindo",
+    "haricots-mungo": "Feijão-mungo amarelo descascado",
+    "extrait-pandan": "Extrato de pandan",
+    "sucre-glace": "Açúcar em pó",
+    "pralines-roses": "Pralinés cor-de-rosa (amêndoas caramelizadas)",
+    "biscuits-cuiller": "Palitos de la Reine",
+    "fruits-confits": "Frutas cristalizadas",
+    "creme-marrons": "Creme de castanha",
+    "farine-complete": "Farinha integral",
+    "farine-epeautre": "Farinha de espelta",
+    "perles-tapioca": "Pérolas de tapioca pequenas",
+    "the-noir": "Chá preto a granel",
+    "matcha": "Chá matcha em pó",
+    "huile-argan": "Óleo de argão alimentar",
+    "graines-pavot": "Sementes de papoila azul",
+    "fleurs-hibiscus": "Flores de hibisco secas",
+    "pate-kadaif": "Massa kataifi",
+    "cafe-moulu": "Café moído"
   }
 }

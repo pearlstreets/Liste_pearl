@@ -1466,6 +1466,7 @@
       "sharedLink": "家族の1週間を見る"
     },
     "recipe": {
+      "stepsOffline": "このレシピの手順はまだお使いの端末にありません。インターネットに接続してから、もう一度お試しください。",
       "minutes": "{{n}}分",
       "difficulty": {
         "1": "簡単",
@@ -1524,7 +1525,24 @@
       "plat": "メイン",
       "entree": "前菜",
       "dessert": "デザート",
-      "petit-dejeuner": "朝食"
+      "petit-dejeuner": "朝食",
+      "boisson": "ドリンク"
+    },
+    "group": {
+      "petit-dejeuner": "朝食",
+      "entrees": "前菜・おつまみ",
+      "soupes": "スープ",
+      "salades": "サラダ",
+      "viandes": "肉料理",
+      "poissons": "魚介料理",
+      "vegetarien": "ベジタリアン料理",
+      "pates-riz": "パスタ・ご飯・麺",
+      "tartes-pizzas": "キッシュ・ピザ・サンドイッチ",
+      "accompagnements": "付け合わせ",
+      "desserts": "デザート",
+      "gateaux": "ケーキ・焼き菓子",
+      "fruits": "フルーツ",
+      "boissons": "ドリンク"
     },
     "share": {
       "for": "{{count}}人用",

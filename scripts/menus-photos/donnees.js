@@ -50,13 +50,24 @@ function charger() {
 }
 
 const titresEn = new Map();
-/** Titre anglais d'une recette générée (data/menus/gen/lang/en-titles-<bloc>.js), ou ''. */
+/** Titre anglais d'une recette générée (data/menus/gen/lang/en-titles-<bloc>.js) ou du monde (titres-en embarqués), ou ''. */
 function titreGenereEn(row) {
   const { core } = charger();
   const bloc = Math.floor(row / core.SHARD);
   if (!titresEn.has(bloc)) {
-    const f = path.join(DATA, 'gen', 'lang', `en-titles-${bloc}.js`);
-    titresEn.set(bloc, fs.existsSync(f) ? String(require(f)).split('\n') : []);
+    let lignes = [];
+    if (core.monde && core.mondeN > 0 && bloc >= core.mondeBlock0) {
+      // segment monde : titres anglais embarqués (data/menus/monde/titres-en-<k>.js)
+      try {
+        lignes = String(core.monde.loaders.titles('en', bloc - core.mondeBlock0)).split('\n');
+      } catch (_e) {
+        lignes = [];
+      }
+    } else {
+      const f = path.join(DATA, 'gen', 'lang', `en-titles-${bloc}.js`);
+      if (fs.existsSync(f)) lignes = String(require(f)).split('\n');
+    }
+    titresEn.set(bloc, lignes);
   }
   return titresEn.get(bloc)[row % core.SHARD] || '';
 }

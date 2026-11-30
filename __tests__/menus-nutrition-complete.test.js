@@ -1,5 +1,5 @@
 // Tableau de valeurs nutritionnelles de la fiche (nutritionOf, lib/menus/ficheInfos.js) : table Ciqual de
-// l'Anses (data/menus/nutrients.json). Couverture sur les 12 055 recettes, recettes réelles comparées à un
+// l'Anses (data/menus/nutrients.json). Couverture sur les 14 566 recettes, recettes réelles comparées à un
 // calcul fait à la main, recette personnelle, ingrédient inconnu, garde-fou des 25 %.
 import { setGenSource, resetGenSource } from '../lib/menus/genSource';
 import {
@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(12055);
+    expect(all.length).toBe(14566);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {
@@ -70,8 +70,9 @@ describe('couverture sur toutes les recettes', () => {
         expect(f.per100.kcal).toBe(p100.kcal);
       } else expect(p100).toBeNull();
     }
-    // mesuré le 03/11/2026 : 11 660 recettes (96,7 %), dont 2 239 avec la colonne pour 100 g ; lipides
-    // 8 988, saturés 8 819, glucides 11 660, sucres 10 613, fibres 8 071, sel 9 282
+    // mesuré le 29/11/2026, kcal des recettes du monde revues (huile de friture ramenée à l'huile absorbée, os et
+    // coquilles hors de la part mangée) : 13 857 recettes (95,1 %), dont 2 634 avec la colonne pour 100 g ;
+    // lipides 10 753, saturés 10 532, glucides 13 857, sucres 12 540, fibres 9 919, sel 11 137.
     expect(n.tab / all.length).toBeGreaterThan(0.95);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);

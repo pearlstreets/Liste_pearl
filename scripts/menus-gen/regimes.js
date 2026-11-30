@@ -105,7 +105,7 @@ const LEX_EXPR = { crustaces: ['fruits de mer', 'saint jacques'] };
 // Expressions qui contiennent un mot du lexique sans l'allergene (retirees avant lecture d'un texte).
 const FAUX_AMIS = [
   'lait de coco', 'lait d amande', 'lait d avoine', 'noix de coco', 'noix de muscade', 'beurre de cacahuete', 'pate de curry',
-  'pate a tartiner', 'noix de saint jacques', 'creme de coco', 'eau de coco', 'noix de beurre', 'nouilles de riz',
+  'pate a tartiner', 'noix de saint jacques', 'creme de coco', 'eau de coco', 'noix de beurre', 'nouilles de riz', 'noix de palme',
 ];
 // Textes des etapes seulement : « moule » y est le moule a gateau (aucun ingredient « moules » n'existe), et les steaks
 // des burgers sont aussi les galettes vegetales (les burgers a la viande ont leur viande dans les ingredients).

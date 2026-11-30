@@ -1506,6 +1506,7 @@
       "sharedLink": "عرض أسبوع أحبائي"
     },
     "recipe": {
+      "stepsOffline": "خطوات هذه الوصفة غير موجودة على هاتفكم بعد. يرجى الاتصال بالإنترنت ثم المحاولة مرة أخرى.",
       "minutes": "{{n}} دقيقة",
       "difficulty": {
         "1": "سهل",
@@ -1576,7 +1577,24 @@
       "plat": "طبق رئيسي",
       "entree": "مقبلات",
       "dessert": "تحلية",
-      "petit-dejeuner": "فطور"
+      "petit-dejeuner": "فطور",
+      "boisson": "مشروب"
+    },
+    "group": {
+      "petit-dejeuner": "فطور",
+      "entrees": "مقبلات",
+      "soupes": "شوربات",
+      "salades": "سلطات",
+      "viandes": "لحوم ودواجن",
+      "poissons": "أسماك ومأكولات بحرية",
+      "vegetarien": "أطباق نباتية",
+      "pates-riz": "معكرونة وأرز ونودلز",
+      "tartes-pizzas": "فطائر وبيتزا وساندويتشات",
+      "accompagnements": "أطباق جانبية",
+      "desserts": "حلويات",
+      "gateaux": "كعك ومعجنات حلوة",
+      "fruits": "فواكه",
+      "boissons": "مشروبات"
     },
     "share": {
       "for": "لـ {{count}} أشخاص",

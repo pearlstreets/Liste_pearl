@@ -4325,6 +4325,197 @@
         "Tosti le noci tritate a secco in una padella per 3 minuti.",
         "Irrori i cavolini con il miele, cosparga di noci e serva caldi."
       ]
+    },
+    "yassa-poisson-dorade-citron-vert": {
+      "title": "Yassa di pesce con orata, cipolle e lime",
+      "steps": [
+        "Mescolare il succo dei lime, la senape, l'aglio schiacciato, il sale e il pepe, poi marinarvi le orate pulite e incise con le cipolle affettate per 1 ora in frigorifero.",
+        "Scolare le orate e cuocerle in forno a 220 °C per 20 minuti.",
+        "Rosolare le cipolle scolate nell'olio per 20 minuti a fuoco medio, finché diventano morbide e dorate.",
+        "Aggiungere la marinata, il peperoncino intero, l'alloro e 200 ml d'acqua, poi cuocere a fuoco basso per 10 minuti.",
+        "Cuocere il riso e servire le orate ricoperte di salsa di cipolle."
+      ]
+    },
+    "mafe-poulet-legumes-arachide": {
+      "title": "Mafé di pollo con verdure e burro di arachidi",
+      "steps": [
+        "Rosolare i pezzi di pollo salati nell'olio, poi toglierli.",
+        "Soffriggere la cipolla affettata e l'aglio schiacciato, aggiungere il concentrato e i pomodori, poi rimettere il pollo con 800 ml d'acqua.",
+        "Stemperare il burro di arachidi in un mestolo di sugo caldo e incorporarlo mescolando.",
+        "Aggiungere le carote, la patata dolce e il cavolo a pezzi grossi con il peperoncino intero, poi cuocere 45 minuti a fuoco basso mescolando spesso.",
+        "Cuocere il riso e servire con il mafé ben condito di sugo."
+      ]
+    },
+    "thiebou-yapp-agneau-oignons": {
+      "title": "Thiébou yapp, riso con agnello e cipolle",
+      "steps": [
+        "Tagliare l'agnello a pezzi, strofinarlo con l'aglio schiacciato, il pepe, il sale e la senape, poi lasciar riposare 30 minuti.",
+        "Rosolare la carne nell'olio, aggiungere le cipolle affettate e l'alloro, poi cuocere 10 minuti.",
+        "Coprire d'acqua a filo e cuocere a fuoco basso per 45 minuti, finché la carne è tenera.",
+        "Togliere la carne, lasciare 800 ml di brodo nella pentola, aggiungere il riso sciacquato e il peperoncino, poi cuocere coperto per 20 minuti a fuoco dolce.",
+        "Servire il riso con la carne e le cipolle, irrorati con il succo dei lime."
+      ]
+    },
+    "thiou-poulet-tomate-legumes": {
+      "title": "Thiou di pollo al pomodoro con verdure",
+      "steps": [
+        "Condire il pollo con l'aglio schiacciato, il sale e il pepe, rosolarlo nell'olio e metterlo da parte.",
+        "Far appassire la cipolla e il peperone affettati, aggiungere il concentrato e i pomodori a pezzi, poi cuocere 5 minuti.",
+        "Rimettere il pollo, aggiungere l'alloro, il peperoncino e 600 ml d'acqua, poi cuocere a fuoco basso per 20 minuti.",
+        "Aggiungere le carote, le patate e il cavolo a pezzi e proseguire la cottura per 25 minuti, finché le verdure sono tenere.",
+        "Cuocere il riso e servirlo con il thiou."
+      ]
+    },
+    "soupou-kandia-gombo-boeuf-poisson": {
+      "title": "Soupou kandia, salsa di gombo con manzo e pesce",
+      "steps": [
+        "Tagliare il manzo a cubetti e cuocerlo 40 minuti a fuoco dolce in 1 litro d'acqua salata con la cipolla affettata e l'aglio.",
+        "Spuntare i gombo, tagliarne metà a rondelle e tritare finemente il resto.",
+        "Aggiungere i gombo, il peperoncino intero e il pesce a pezzi, poi cuocere 15 minuti mescolando finché la salsa diventa densa.",
+        "Versare l'olio di palma e cuocere ancora 10 minuti a fuoco basso.",
+        "Cuocere il riso e servire con la salsa ben calda."
+      ]
+    },
+    "domoda-boeuf-tomate-patate-douce": {
+      "title": "Domoda di manzo al pomodoro e patata dolce",
+      "steps": [
+        "Rosolare il manzo a cubetti nell'olio, aggiungere la cipolla affettata e l'aglio schiacciato, poi cuocere 5 minuti.",
+        "Aggiungere il concentrato di pomodoro, tostarlo 3 minuti, poi bagnare con 1 litro d'acqua, salare e pepare.",
+        "Cuocere coperto a fuoco basso per 1 ora, finché la carne è tenera.",
+        "Aggiungere la patata dolce e le patate a cubetti con il peperoncino intero, poi cuocere 25 minuti, finché il sugo si addensa.",
+        "Irrorare con il succo del limone e servire con riso lessato."
+      ]
+    },
+    "caldou-poisson-citron-vert": {
+      "title": "Caldou di pesce al lime e cipolle",
+      "steps": [
+        "Pestare l'aglio con il prezzemolo, il sale e il pepe, poi strofinarvi i tranci di pesce.",
+        "Far appassire le cipolle affettate nell'olio per 5 minuti senza colorirle, aggiungere i pomodori a pezzi e 750 ml d'acqua, poi portare a ebollizione.",
+        "Adagiare il pesce e il peperoncino intero, poi cuocere 12 minuti a fuoco dolcissimo.",
+        "Fuori dal fuoco, aggiungere il succo dei lime e regolare di sale.",
+        "Servire il pesce con il suo brodo al lime sul riso lessato."
+      ]
+    },
+    "pastels-poisson-sauce-tomate": {
+      "title": "Pastels di pesce con salsa di pomodoro piccante",
+      "steps": [
+        "Impastare la farina, il sale, 4 cucchiai d'olio e circa 200 ml d'acqua tiepida fino a ottenere un impasto morbido, poi lasciarlo riposare 30 minuti.",
+        "Cuocere il pesce 8 minuti in acqua salata, sbriciolarlo e mescolarlo con metà della cipolla, l'aglio e il prezzemolo tritati, il pepe e il succo del limone.",
+        "Stendere l'impasto sottile, ritagliare dischi di 8 cm, farcire ciascuno con un cucchiaio di ripieno, richiudere e sigillare i bordi con una forchetta.",
+        "Friggere i pastels 4 minuti nell'olio caldo finché sono dorati, poi scolarli.",
+        "Cuocere il resto della cipolla con il concentrato, il peperoncino e 150 ml d'acqua per 10 minuti, poi servire questa salsa con i pastels."
+      ]
+    },
+    "accras-niebe-sauce-piment": {
+      "title": "Frittelle di fagioli dall'occhio con salsa di pomodoro piccante",
+      "steps": [
+        "Mettere a bagno i fagioli in acqua fredda per 12 ore.",
+        "Strofinare i fagioli tra le mani per togliere le bucce, che salgono in superficie, poi sciacquarli.",
+        "Frullare i fagioli con due terzi della cipolla, l'aglio, un peperoncino e il sale aggiungendo un po' d'acqua, poi sbattere l'impasto 5 minuti per renderlo spumoso.",
+        "Friggere cucchiaiate d'impasto nell'olio caldo per 4 minuti girandole, poi scolarle su carta assorbente.",
+        "Frullare i pomodori con il resto della cipolla, il secondo peperoncino e un pizzico di sale, poi servire questa salsa con le frittelle calde."
+      ]
+    },
+    "ndambe-niebe-tomate-baguette": {
+      "title": "Ndambé, stufato di fagioli dall'occhio al pomodoro nel panino",
+      "steps": [
+        "Mettere a bagno i fagioli per 8 ore, poi cuocerli 40 minuti in acqua non salata, finché sono teneri.",
+        "Soffriggere le cipolle affettate e l'aglio nell'olio, aggiungere il concentrato e i pomodori a pezzi, poi cuocere 5 minuti.",
+        "Aggiungere i fagioli scolati, la patata dolce a dadini, l'alloro, il peperoncino, il sale, il pepe e 400 ml d'acqua, poi cuocere a fuoco basso per 25 minuti.",
+        "Schiacciare grossolanamente una parte dei fagioli per addensare il sugo.",
+        "Farcire le baguette tagliate a tronchetti e aperte con il ndambé ben caldo."
+      ]
+    },
+    "salade-niebe-crudites-citron-vert": {
+      "title": "Insalata di fagioli dall'occhio con verdure crude e lime",
+      "steps": [
+        "Mettere a bagno i fagioli per 8 ore, poi lessarli 35 minuti e lasciarli raffreddare.",
+        "Tagliare a dadini i pomodori, il cetriolo e il peperone, affettare finemente la cipolla rossa e tritare il prezzemolo.",
+        "Emulsionare il succo dei lime con l'olio, il peperoncino tritato, il sale e il pepe.",
+        "Mescolare i fagioli scolati, le verdure e il condimento, poi lasciar riposare 15 minuti in frigorifero prima di servire."
+      ]
+    },
+    "fatayas-viande-hachee": {
+      "title": "Fatayas di carne macinata",
+      "steps": [
+        "Mescolare la farina, il lievito, il sale, 3 cucchiai d'olio e circa 220 ml d'acqua tiepida, impastare 5 minuti, poi lasciar lievitare 1 ora.",
+        "Soffriggere la cipolla tritata e l'aglio in poco olio, aggiungere la carne, il concentrato, il peperoncino, il sale e il pepe, cuocere 10 minuti, poi aggiungere il prezzemolo tritato.",
+        "Stendere l'impasto sottile, ritagliare dischi di 10 cm, farcirli, chiuderli a mezzaluna e sigillare bene i bordi.",
+        "Friggere le fatayas 5 minuti nell'olio caldo girandole, poi scolarle su carta assorbente."
+      ]
+    },
+    "dibi-agneau-oignons-moutarde": {
+      "title": "Dibi d'agnello alla griglia con cipolle alla senape",
+      "steps": [
+        "Strofinare le costolette con il sale, il pepe e il peperoncino, poi lasciarle riposare 30 minuti.",
+        "Grigliare le costolette 4 o 5 minuti per lato su una piastra rovente o sul barbecue.",
+        "Mescolare le cipolle affettate finissime con la senape, il succo del lime, l'olio e un pizzico di sale.",
+        "Servire l'agnello ben grigliato con le cipolle alla senape e la baguette."
+      ]
+    },
+    "poisson-braise-senegalais-sauce-oignon": {
+      "title": "Pesce alla brace senegalese con salsa di cipolle",
+      "steps": [
+        "Incidere le orate, strofinarle con l'aglio pestato, il peperoncino tritato, il sale, il pepe e il succo di un lime, poi marinarle 30 minuti.",
+        "Cuocere le patate a spicchi in forno a 210 °C con un cucchiaio d'olio per 35 minuti.",
+        "Spennellare le orate d'olio e grigliarle 8 minuti per lato sul barbecue o su una piastra ben calda.",
+        "Rosolare la cipolla affettata nell'olio rimasto, aggiungere il pomodoro a dadini, la senape, il succo del secondo lime e 50 ml d'acqua, poi cuocere 8 minuti.",
+        "Servire il pesce ricoperto di salsa di cipolle con le patate."
+      ]
+    },
+    "poulet-braise-senegalais-citron-moutarde": {
+      "title": "Pollo alla brace senegalese con lime e senape",
+      "steps": [
+        "Mescolare l'aglio pestato, lo zenzero grattugiato, la senape, il succo di due lime, il pepe, il sale e 2 cucchiai d'olio, poi marinarvi il pollo per 2 ore in frigorifero.",
+        "Cuocere il pollo in forno a 220 °C per 40 minuti, girandolo a metà cottura, finché la pelle è ben abbrustolita.",
+        "Rosolare le cipolle affettate nell'olio rimasto per 10 minuti, poi aggiungere il peperoncino tritato, il succo dell'ultimo lime e un po' del fondo di cottura del pollo.",
+        "Cuocere il riso e servire il pollo con la salsa di cipolle."
+      ]
+    },
+    "thiere-mil-poulet-legumes": {
+      "title": "Thiéré di pollo, miglio al vapore con sugo di verdure",
+      "steps": [
+        "Inumidire il miglio con un po' d'acqua salata, sgranarlo, poi cuocerlo 30 minuti al vapore sopra una pentola d'acqua che sobbolle, sgranandolo a metà cottura.",
+        "Rosolare il pollo nell'olio con la cipolla affettata e l'aglio, aggiungere il concentrato, il pepe, il sale e 1 litro d'acqua.",
+        "Aggiungere le carote, le rape, il cavolo e la zucca a pezzi grossi con il peperoncino intero, poi cuocere a fuoco basso per 35 minuti.",
+        "Servire il miglio fumante irrorato di sugo, con il pollo e le verdure."
+      ]
+    },
+    "lakh-mil-lait-caille": {
+      "title": "Lakh, pappa di miglio con latte cagliato",
+      "steps": [
+        "Portare a ebollizione 750 ml d'acqua con il sale, versare il miglio a pioggia e cuocere 20 minuti a fuoco dolce mescolando spesso.",
+        "Lasciar intiepidire la pappa, che deve essere densa.",
+        "Sbattere gli yogurt con lo zucchero, lo zucchero vanigliato, la noce moscata e 100 ml d'acqua fredda per ottenere un latte cagliato cremoso.",
+        "Servire la pappa di miglio tiepida o fredda, ricoperta di latte cagliato zuccherato."
+      ]
+    },
+    "sombi-riz-lait-coco-vanille": {
+      "title": "Sombi, riso al latte di cocco e vaniglia",
+      "steps": [
+        "Sciacquare il riso, poi cuocerlo 10 minuti in 500 ml d'acqua bollente con il sale.",
+        "Aggiungere il latte, il latte di cocco, lo zucchero e il baccello di vaniglia inciso, poi cuocere 30 minuti a fuoco dolce mescolando spesso.",
+        "Togliere la vaniglia e lasciar intiepidire; il sombi si addensa raffreddandosi.",
+        "Servire tiepido o freddo, cosparso di cocco grattugiato."
+      ]
+    },
+    "ngalakh-mil-arachide-baobab": {
+      "title": "Ngalakh, dolce di miglio con arachidi e baobab",
+      "steps": [
+        "Versare il miglio in 600 ml d'acqua bollente con il sale e cuocere 15 minuti a fuoco dolce, poi sgranare con una forchetta e lasciar raffreddare.",
+        "Stemperare la polvere di baobab in 500 ml d'acqua fredda, poi filtrare per eliminare le fibre.",
+        "Mescolare il burro di arachidi con lo zucchero, lo zucchero vanigliato, la noce moscata e l'acqua di fiori d'arancio, poi incorporare poco alla volta il succo di baobab fino a ottenere una crema liscia.",
+        "Versare il composto sul miglio, aggiungere l'uvetta, mescolare bene e tenere in frigorifero per 2 ore."
+      ]
+    },
+    "beignets-senegalais-muscade": {
+      "title": "Frittelle senegalesi alla noce moscata",
+      "steps": [
+        "Mescolare la farina, lo zucchero, lo zucchero vanigliato, il lievito, la noce moscata e il sale, poi aggiungere circa 250 ml d'acqua tiepida per ottenere un impasto denso e appiccicoso.",
+        "Coprire e lasciar lievitare 1 ora e 30 minuti in un luogo tiepido, finché l'impasto raddoppia di volume.",
+        "Scaldare l'olio, versarvi piccole palline d'impasto aiutandosi con due cucchiai e friggerle 4 minuti girandole.",
+        "Scolare le frittelle su carta assorbente e servirle tiepide."
+      ]
     }
   },
   "ingredients": {
@@ -4644,6 +4835,132 @@
     "tomate-sechee": "Pomodori secchi",
     "vinaigre-balsamique": "Aceto balsamico",
     "vinaigre-cidre": "Aceto di mele",
-    "yaourt-grec": "Yogurt greco"
+    "yaourt-grec": "Yogurt greco",
+    "gombo": "Gombo (okra)",
+    "niebe": "Fagioli dall'occhio",
+    "mil": "Miglio granulato (arraw o thiéré)",
+    "poudre-baobab": "Polvere di frutto di baobab",
+    "huile-palme": "Olio di palma rosso",
+    "provolone": "Provolone",
+    "moule": "Cozze",
+    "sucre-perle": "Granella di zucchero",
+    "haricots-noirs": "Fagioli neri secchi",
+    "farine-manioc": "Farina di manioca tostata (farinha)",
+    "fecule-tapioca": "Fecola di tapioca (polvilho)",
+    "pulpe-acai": "Polpa di açaí surgelata",
+    "lait-concentre-sucre": "Latte condensato zuccherato",
+    "fromage-grains": "Cagliata di cheddar fresco",
+    "plantain": "Platani",
+    "attieke": "Attiéké (manioca fermentata essiccata)",
+    "manioc": "Manioca fresca",
+    "pulpe-palme": "Polpa di noce di palma",
+    "taro": "Taro",
+    "porc-hache": "Carne macinata di maiale",
+    "poitrine-porc": "Pancia di maiale fresca",
+    "sauce-hoisin": "Salsa hoisin",
+    "cinq-epices": "Cinque spezie cinesi",
+    "poivre-sichuan": "Pepe di Sichuan",
+    "feuilles-wonton": "Sfoglie per wonton",
+    "vinaigre-noir": "Aceto nero cinese (Zhenjiang)",
+    "vin-shaoxing": "Vino di riso Shaoxing",
+    "farine-mais-precuite": "Farina di mais bianco precotta (per arepas)",
+    "pois-angole": "Piselli d'Angola (in scatola)",
+    "bicarbonate": "Bicarbonato di sodio",
+    "frik": "Freekeh (grano verde spezzato)",
+    "safran": "Zafferano",
+    "poulpe": "Polpo",
+    "encre-seiche": "Nero di seppia",
+    "pimientos-padron": "Peperoncini di Padrón",
+    "farine-teff": "Farina di teff",
+    "berbere": "Berbere (miscela di spezie etiope)",
+    "poudre-colombo": "Spezie colombo in polvere",
+    "kecap-manis": "Kecap manis (salsa di soia dolce)",
+    "tempeh": "Tempeh",
+    "paneer": "Paneer (formaggio fresco indiano)",
+    "cardamome": "Cardamomo verde",
+    "graines-moutarde": "Semi di senape nera",
+    "tamarin": "Pasta di tamarindo",
+    "lait-en-poudre": "Latte intero in polvere",
+    "riz-aplati": "Riso schiacciato (poha)",
+    "kashk": "Kashk (siero fermentato persiano)",
+    "melasse-grenade": "Melassa di melograno",
+    "citron-seche": "Lime essiccati (limoo amani)",
+    "epine-vinette": "Crespino essiccato (zereshk)",
+    "eau-rose": "Acqua di rose",
+    "skyr": "Skyr bianco",
+    "farine-seigle": "Farina di segale",
+    "piment-jamaique": "Pimento (pepe della Giamaica)",
+    "queue-boeuf": "Coda di manzo",
+    "sumac": "Sommacco",
+    "nori": "Fogli di alga nori",
+    "mirin": "Mirin",
+    "pate-miso": "Pasta di miso",
+    "dashi": "Dashi in polvere (brodo giapponese)",
+    "udon": "Noodles udon",
+    "soba": "Noodles soba (grano saraceno)",
+    "farine-riz-gluant": "Farina di riso glutinoso",
+    "pate-azuki": "Pasta dolce di fagioli azuki (anko)",
+    "kimchi": "Kimchi di cavolo",
+    "gochujang": "Gochujang (pasta di peperoncino coreana)",
+    "gochugaru": "Gochugaru (fiocchi di peperoncino coreano)",
+    "doenjang": "Doenjang (pasta di soia fermentata)",
+    "tteok": "Tteok (bastoncini di torta di riso)",
+    "dangmyeon": "Spaghetti di patata dolce (dangmyeon)",
+    "plat-cotes-boeuf": "Costine di manzo tagliate sottili",
+    "pate-campagne": "Pâté di campagna",
+    "moghrabieh": "Moghrabieh (grosse perle di grano)",
+    "feuilles-vigne": "Foglie di vite in salamoia",
+    "kefir": "Kefir di latte",
+    "orge-perle": "Orzo perlato",
+    "hareng-marine": "Filetti di aringa marinata",
+    "pain-seigle": "Pane di segale (fetta)",
+    "fenugrec": "Semi di fieno greco",
+    "citron-confit": "Limone sotto sale",
+    "khlii": "Khlii (manzo essiccato e confit)",
+    "fonio": "Fonio",
+    "the-vert": "Tè verde in foglie",
+    "graines-coriandre": "Semi di coriandolo",
+    "tortilla-mais": "Tortillas di mais",
+    "masa-harina": "Masa harina (farina di mais nixtamalizzato)",
+    "piments-sees": "Peperoncini secchi messicani (guajillo o ancho)",
+    "epi-mais": "Pannocchie di mais",
+    "graines-courge": "Semi di zucca decorticati",
+    "igname": "Igname",
+    "chou-kale": "Cavolo riccio (kale)",
+    "pousses-bambou": "Germogli di bambù in scatola",
+    "pate-aji-amarillo": "Pasta di peperoncino ají amarillo",
+    "dulce-de-leche": "Dulce de leche (crema di latte caramellata)",
+    "morue-salee": "Baccalà",
+    "chouchou": "Chayote (zucca spinosa)",
+    "ble-grains": "Grano in chicchi",
+    "aile-raie": "Ali di razza",
+    "huitre": "Ostriche",
+    "papaye-verte": "Papaya verde",
+    "riz-gluant": "Riso glutinoso",
+    "vermicelles-mungo": "Spaghetti di fagioli mungo",
+    "carvi": "Semi di carvi",
+    "poudre-mloukhia": "Polvere di mloukhia (foglie di iuta)",
+    "ailes-poulet": "Ali di pollo",
+    "travers-porc": "Costine di maiale",
+    "badiane": "Anice stellato",
+    "farine-riz": "Farina di riso",
+    "pate-tamarin": "Pasta di tamarindo",
+    "haricots-mungo": "Fagioli mungo gialli decorticati",
+    "extrait-pandan": "Estratto di pandan",
+    "sucre-glace": "Zucchero a velo",
+    "pralines-roses": "Pralines rosa (mandorle caramellate)",
+    "biscuits-cuiller": "Savoiardi",
+    "fruits-confits": "Canditi",
+    "creme-marrons": "Crema di marroni",
+    "farine-complete": "Farina integrale",
+    "farine-epeautre": "Farina di farro spelta",
+    "perles-tapioca": "Perle di tapioca piccole",
+    "the-noir": "Tè nero sfuso",
+    "matcha": "Tè matcha in polvere",
+    "huile-argan": "Olio di argan alimentare",
+    "graines-pavot": "Semi di papavero blu",
+    "fleurs-hibiscus": "Fiori di ibisco essiccati",
+    "pate-kadaif": "Pasta kataifi",
+    "cafe-moulu": "Caffè macinato"
   }
 }
