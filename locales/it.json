@@ -3198,7 +3198,22 @@
       "recipes_one": "{{count}} ricetta",
       "recipes_many": "{{count}} ricette",
       "recipes_other": "{{count}} ricette",
-      "add": "Aggiunga"
+      "add": "Aggiunga",
+      "recipe": {
+        "close": "Chiudere",
+        "season": "Di stagione",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Preparazione",
+        "cook": "Cottura",
+        "total": "Tempo totale",
+        "perPortion": "Per porzione",
+        "ingredientsFor": "Ingredienti per",
+        "step": "Passaggio {{n}}",
+        "tip": "Consiglio",
+        "addToMenu": "Aggiungere al menù",
+        "removeFromMenu": "Togliere dal menù"
+      }
     }
   },
   "counts": {

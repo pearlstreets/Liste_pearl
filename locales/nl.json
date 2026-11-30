@@ -3171,7 +3171,22 @@
       "recipes": "{{count}} recepten",
       "recipes_one": "{{count}} recept",
       "recipes_other": "{{count}} recepten",
-      "add": "Toevoegen"
+      "add": "Toevoegen",
+      "recipe": {
+        "close": "Sluiten",
+        "season": "Van het seizoen",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Voorbereiding",
+        "cook": "Bereidingstijd",
+        "total": "Totale tijd",
+        "perPortion": "Per portie",
+        "ingredientsFor": "Ingrediënten voor",
+        "step": "Stap {{n}}",
+        "tip": "Tip",
+        "addToMenu": "Aan menu toevoegen",
+        "removeFromMenu": "Uit menu verwijderen"
+      }
     }
   },
   "counts": {

@@ -3109,7 +3109,22 @@
       "replace": "替换",
       "removeMeal": "移除这一餐",
       "recipes": "{{count}} 道菜谱",
-      "add": "添加"
+      "add": "添加",
+      "recipe": {
+        "close": "关闭",
+        "season": "当季",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "准备",
+        "cook": "烹饪",
+        "total": "总时间",
+        "perPortion": "每份",
+        "ingredientsFor": "食材份数",
+        "step": "第 {{n}} 步",
+        "tip": "小贴士",
+        "addToMenu": "加入菜单",
+        "removeFromMenu": "从菜单移除"
+      }
     }
   },
   "counts": {

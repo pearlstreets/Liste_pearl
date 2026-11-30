@@ -3169,7 +3169,22 @@
       "recipes": "{{count}} Rezepte",
       "recipes_one": "{{count}} Rezept",
       "recipes_other": "{{count}} Rezepte",
-      "add": "Hinzufügen"
+      "add": "Hinzufügen",
+      "recipe": {
+        "close": "Schließen",
+        "season": "Saisonal",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Zubereitung",
+        "cook": "Garzeit",
+        "total": "Gesamtzeit",
+        "perPortion": "Pro Portion",
+        "ingredientsFor": "Zutaten für",
+        "step": "Schritt {{n}}",
+        "tip": "Tipp",
+        "addToMenu": "Zum Menü hinzufügen",
+        "removeFromMenu": "Aus dem Menü entfernen"
+      }
     }
   },
   "counts": {

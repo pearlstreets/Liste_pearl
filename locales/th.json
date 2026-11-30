@@ -3109,7 +3109,22 @@
       "replace": "เปลี่ยน",
       "removeMeal": "นำมื้อนี้ออก",
       "recipes": "{{count}} สูตร",
-      "add": "เพิ่ม"
+      "add": "เพิ่ม",
+      "recipe": {
+        "close": "ปิด",
+        "season": "ตามฤดูกาล",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "การเตรียม",
+        "cook": "การปรุง",
+        "total": "เวลาทั้งหมด",
+        "perPortion": "ต่อที่",
+        "ingredientsFor": "วัตถุดิบสำหรับ",
+        "step": "ขั้นตอนที่ {{n}}",
+        "tip": "เคล็ดลับ",
+        "addToMenu": "เพิ่มในเมนู",
+        "removeFromMenu": "นำออกจากเมนู"
+      }
     }
   },
   "counts": {

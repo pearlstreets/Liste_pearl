@@ -3169,7 +3169,22 @@
       "recipes": "{{count}} recept",
       "recipes_one": "{{count}} recept",
       "recipes_other": "{{count}} recept",
-      "add": "Lägg till"
+      "add": "Lägg till",
+      "recipe": {
+        "close": "Stäng",
+        "season": "Säsongens",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Förberedelse",
+        "cook": "Tillagning",
+        "total": "Total tid",
+        "perPortion": "Per portion",
+        "ingredientsFor": "Ingredienser för",
+        "step": "Steg {{n}}",
+        "tip": "Tips",
+        "addToMenu": "Lägg till i menyn",
+        "removeFromMenu": "Ta bort från menyn"
+      }
     }
   },
   "counts": {

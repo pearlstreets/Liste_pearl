@@ -3387,7 +3387,22 @@
       "recipes_few": "{{count}} وصفات",
       "recipes_many": "{{count}} وصفة",
       "recipes_other": "{{count}} وصفة",
-      "add": "إضافة"
+      "add": "إضافة",
+      "recipe": {
+        "close": "إغلاق",
+        "season": "من الموسم",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "التحضير",
+        "cook": "الطهي",
+        "total": "الوقت الإجمالي",
+        "perPortion": "للحصة",
+        "ingredientsFor": "المكونات لـ",
+        "step": "الخطوة {{n}}",
+        "tip": "نصيحة",
+        "addToMenu": "إضافة إلى القائمة",
+        "removeFromMenu": "إزالة من القائمة"
+      }
     }
   },
   "counts": {

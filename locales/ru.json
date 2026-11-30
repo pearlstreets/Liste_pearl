@@ -3285,7 +3285,22 @@
       "recipes_few": "{{count}} рецепта",
       "recipes_many": "{{count}} рецептов",
       "recipes_other": "{{count}} рецепта",
-      "add": "Добавить"
+      "add": "Добавить",
+      "recipe": {
+        "close": "Закрыть",
+        "season": "Сезонное",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "Подготовка",
+        "cook": "Приготовление",
+        "total": "Общее время",
+        "perPortion": "На порцию",
+        "ingredientsFor": "Ингредиенты на",
+        "step": "Шаг {{n}}",
+        "tip": "Совет",
+        "addToMenu": "Добавить в меню",
+        "removeFromMenu": "Убрать из меню"
+      }
     }
   },
   "counts": {

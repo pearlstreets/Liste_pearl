@@ -3109,7 +3109,22 @@
       "replace": "入れ替える",
       "removeMeal": "この食事を外す",
       "recipes": "{{count}} レシピ",
-      "add": "追加"
+      "add": "追加",
+      "recipe": {
+        "close": "閉じる",
+        "season": "旬",
+        "nutriScore": "Nutri-Score {{grade}}",
+        "nutriScoreShort": "Nutri-Score",
+        "prep": "下ごしらえ",
+        "cook": "加熱",
+        "total": "合計時間",
+        "perPortion": "1人分",
+        "ingredientsFor": "材料",
+        "step": "ステップ {{n}}",
+        "tip": "コツ",
+        "addToMenu": "献立に追加",
+        "removeFromMenu": "献立から外す"
+      }
     }
   },
   "counts": {
