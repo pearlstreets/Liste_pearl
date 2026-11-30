@@ -499,7 +499,8 @@
     "psCodeInvalide": "此登录链接已过期或已被使用，请重试。",
     "psExpire": "登录请求已过期，请重试。",
     "psTimeout": "Pearl Streets 无响应，请检查网络连接后重试。",
-    "psEchec": "使用 Pearl Streets 登录失败，请重试。"
+    "psEchec": "使用 Pearl Streets 登录失败，请重试。",
+    "psConnecte": "您已使用 Pearl Streets 账户 {{compte}} 登录。"
   },
   "cart": {
     "today": "今天",

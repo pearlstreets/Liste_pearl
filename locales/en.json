@@ -500,7 +500,8 @@
     "psCodeInvalide": "This login link has expired or was already used. Please try again.",
     "psExpire": "The login request has expired. Please try again.",
     "psTimeout": "Pearl Streets is not responding. Check your connection and try again.",
-    "psEchec": "Logging in with Pearl Streets failed. Please try again."
+    "psEchec": "Logging in with Pearl Streets failed. Please try again.",
+    "psConnecte": "You are signed in with the Pearl Streets account {{compte}}."
   },
   "cart": {
     "today": "Today",

@@ -501,7 +501,8 @@
     "psCodeInvalide": "Ce lien de connexion a expiré ou a déjà servi. Réessayez.",
     "psExpire": "La demande de connexion a expiré. Réessayez.",
     "psTimeout": "Pearl Streets ne répond pas. Vérifiez votre connexion et réessayez.",
-    "psEchec": "La connexion avec Pearl Streets a échoué. Réessayez."
+    "psEchec": "La connexion avec Pearl Streets a échoué. Réessayez.",
+    "psConnecte": "Vous êtes connecté avec le compte Pearl Streets {{compte}}."
   },
   "cart": {
     "today": "Aujourd'hui",

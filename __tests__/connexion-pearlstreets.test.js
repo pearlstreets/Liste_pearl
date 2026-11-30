@@ -1,7 +1,7 @@
 // Connexion avec l'app Pearl Streets : PKCE, state, liens (lib/pkce.js).
 const nodeCrypto = require('crypto');
 const {
-  sha256, enHex, base64url, challengeDe, chaineAleatoire, nouveauVerifier, nouveauState,
+  sha256, enHex, base64url, challengeDe, chaineAleatoire, nouveauVerifier, nouveauState, AleaIndisponible,
   lienPearlStreets, lireRetour, stateValide, attenteValable,
 } = require('../lib/pkce');
 
@@ -45,9 +45,10 @@ describe('PKCE', () => {
     expect(nouveauVerifier()).not.toBe(v);
   });
 
-  test('repli Math.random sans crypto.getRandomValues', () => {
-    expect(chaineAleatoire(64, 'ab', null)).toMatch(/^[ab]{64}$/);
-    expect(chaineAleatoire(10, 'abc', { getRandomValues: () => { throw new Error('x'); } })).toMatch(/^[abc]{10}$/);
+  test('jamais de repli Math.random : sans générateur sûr, refus', () => {
+    expect(() => chaineAleatoire(64, 'ab', null)).toThrow(AleaIndisponible);
+    expect(() => chaineAleatoire(10, 'abc', { getRandomValues: () => { throw new Error('x'); } })).toThrow(AleaIndisponible);
+    expect(() => nouveauVerifier({})).toThrow(AleaIndisponible);
   });
 });
 

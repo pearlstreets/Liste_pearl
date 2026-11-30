@@ -501,7 +501,8 @@
     "psCodeInvalide": "Esta ligação de início de sessão expirou ou já foi utilizada. Tente novamente.",
     "psExpire": "O pedido de início de sessão expirou. Tente novamente.",
     "psTimeout": "A Pearl Streets não responde. Verifique a sua ligação e tente novamente.",
-    "psEchec": "Não foi possível iniciar sessão com a Pearl Streets. Tente novamente."
+    "psEchec": "Não foi possível iniciar sessão com a Pearl Streets. Tente novamente.",
+    "psConnecte": "Iniciou sessão com a conta Pearl Streets {{compte}}."
   },
   "cart": {
     "today": "Hoje",

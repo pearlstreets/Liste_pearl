@@ -501,7 +501,8 @@
     "psCodeInvalide": "Questo link di accesso è scaduto o è già stato usato. Riprovi.",
     "psExpire": "La richiesta di accesso è scaduta. Riprovi.",
     "psTimeout": "Pearl Streets non risponde. Verifichi la connessione e riprovi.",
-    "psEchec": "Accesso con Pearl Streets non riuscito. Riprovi."
+    "psEchec": "Accesso con Pearl Streets non riuscito. Riprovi.",
+    "psConnecte": "Ha effettuato l'accesso con l'account Pearl Streets {{compte}}."
   },
   "cart": {
     "today": "Oggi",

@@ -6,6 +6,11 @@ jest.mock('../services/secureStorage', () => ({
   setSecureItem: jest.fn(async (k, v) => { stock[k] = v; }),
   removeSecureItem: jest.fn(async (k) => { delete stock[k]; }),
 }));
+// Modules natifs : undefined = absent du binaire.
+let mockLanceur;
+let mockAlea;
+jest.mock('expo-intent-launcher', () => ({ get startActivityAsync() { return mockLanceur; } }));
+jest.mock('expo-crypto', () => ({ get getRandomValues() { return mockAlea; } }));
 jest.mock('../services/api', () => ({ apiJsonWithStatus: jest.fn() }));
 jest.mock('../services/auth', () => ({ finaliserConnexion: jest.fn(async () => ({ success: true })) }));
 jest.mock('../screens/auth/session', () => ({ purgerSessionSiNonConservee: jest.fn(async () => {}) }));
@@ -109,4 +114,73 @@ test('demande relue après redémarrage à froid', async () => {
   svc.ecouterConnexionPearlStreets((r) => recus.push(r));
   await svc.traiterLienPearlStreets(`pearl-list://connexion-pearlstreets?code=C&state=${state}`);
   expect(recus).toContainEqual({ ok: true });
+});
+
+describe('générateur sûr et lancement ciblé', () => {
+  const { Platform } = require('react-native');
+  const cryptoOrigine = globalThis.crypto;
+  afterEach(() => {
+    Platform.OS = 'ios';
+    Object.defineProperty(globalThis, 'crypto', { value: cryptoOrigine, configurable: true, writable: true });
+    mockLanceur = undefined;
+    mockAlea = undefined;
+  });
+
+  test('sans générateur cryptographique : rien n est ouvert, bouton absent', async () => {
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true, writable: true });
+    const svc = charger();
+    expect(svc.sourceAlea()).toBeNull();
+    expect(svc.connexionPearlStreetsDisponible()).toBe(false);
+    expect(await svc.demarrerConnexionPearlStreets()).toEqual({ erreur: 'echec' });
+    expect(Linking.openURL).not.toHaveBeenCalled();
+  });
+
+  test('expo-crypto pris quand globalThis.crypto manque (Hermes)', async () => {
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true, writable: true });
+    const getRandomValues = jest.fn((a) => cryptoOrigine.getRandomValues(a));
+    mockAlea = getRandomValues;
+    const svc = charger();
+    expect(await svc.demarrerConnexionPearlStreets()).toEqual({ ok: true });
+    expect(getRandomValues).toHaveBeenCalled();
+  });
+
+  test('Android : lien envoyé à l activité Pearl Streets nommée, jamais par le schéma seul', async () => {
+    Platform.OS = 'android';
+    const startActivityAsync = jest.fn(() => Promise.resolve({ resultCode: 0 }));
+    mockLanceur = startActivityAsync;
+    const svc = charger();
+    expect(svc.connexionPearlStreetsDisponible()).toBe(true);
+    expect(await svc.demarrerConnexionPearlStreets()).toEqual({ ok: true });
+    expect(Linking.openURL).not.toHaveBeenCalled();
+    const [action, params] = startActivityAsync.mock.calls[0];
+    expect(action).toBe('android.intent.action.VIEW');
+    expect(params.packageName).toBe('com.marketplace.users');
+    expect(params.className).toBe('com.marketplace.users.MainActivity');
+    expect(params.data).toMatch(/^pearlstreets:\/\/connexion-list\?challenge=[A-Za-z0-9_-]{43}&state=[A-Za-z0-9]{32}$/);
+  });
+
+  test('Android : app Pearl Streets absente, proposer de l installer', async () => {
+    Platform.OS = 'android';
+    mockLanceur = jest.fn(() => Promise.reject(new Error('ActivityNotFound')));
+    const svc = charger();
+    expect(await svc.demarrerConnexionPearlStreets()).toEqual({ erreur: 'installer' });
+    expect(stock.PEARL_STREETS_CONNEXION).toBeUndefined();
+  });
+
+  test('Android sans lanceur ciblé (ancien binaire) : bouton absent', () => {
+    Platform.OS = 'android';
+    const svc = charger();
+    expect(svc.connexionPearlStreetsDisponible()).toBe(false);
+  });
+
+  test('compte connecté remis avec le résultat', async () => {
+    const svc = charger();
+    const { state } = await demarrer(svc);
+    finaliserConnexion.mockResolvedValueOnce({ success: true, user: { email: 'a@b.c' } });
+    apiJsonWithStatus.mockResolvedValue({ ok: true, status: 200, data: { status: true, access_token: 'a', refresh_token: 'r', user: {} } });
+    const recus = [];
+    svc.ecouterConnexionPearlStreets((r) => recus.push(r));
+    await svc.traiterLienPearlStreets(`pearl-list://connexion-pearlstreets?code=C2&state=${state}`);
+    expect(recus).toContainEqual({ ok: true, compte: 'a@b.c' });
+  });
 });

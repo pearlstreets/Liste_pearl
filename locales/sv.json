@@ -500,7 +500,8 @@
     "psCodeInvalide": "Den här inloggningslänken har gått ut eller redan använts. Försök igen.",
     "psExpire": "Inloggningsbegäran har gått ut. Försök igen.",
     "psTimeout": "Pearl Streets svarar inte. Kontrollera din anslutning och försök igen.",
-    "psEchec": "Inloggningen med Pearl Streets misslyckades. Försök igen."
+    "psEchec": "Inloggningen med Pearl Streets misslyckades. Försök igen.",
+    "psConnecte": "Du är inloggad med Pearl Streets kontot {{compte}}."
   },
   "cart": {
     "today": "Idag",

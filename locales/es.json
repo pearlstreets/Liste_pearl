@@ -501,7 +501,8 @@
     "psCodeInvalide": "Este enlace de inicio de sesión ha caducado o ya se ha usado. Inténtelo de nuevo.",
     "psExpire": "La solicitud de inicio de sesión ha caducado. Inténtelo de nuevo.",
     "psTimeout": "Pearl Streets no responde. Compruebe su conexión e inténtelo de nuevo.",
-    "psEchec": "No se pudo iniciar sesión con Pearl Streets. Inténtelo de nuevo."
+    "psEchec": "No se pudo iniciar sesión con Pearl Streets. Inténtelo de nuevo.",
+    "psConnecte": "Ha iniciado sesión con la cuenta de Pearl Streets {{compte}}."
   },
   "cart": {
     "today": "Hoy",

@@ -8,7 +8,7 @@
 import { Linking, Platform } from 'react-native';
 import {
   DUREE_ATTENTE_MS, attenteValable, challengeDe, lienPearlStreets, lireRetour,
-  nouveauState, nouveauVerifier, stateValide,
+  nouveauState, nouveauVerifier, sourceValide, stateValide,
 } from '../lib/pkce';
 import { getSecureItem, setSecureItem, removeSecureItem } from './secureStorage';
 import { apiJsonWithStatus } from './api';
@@ -18,6 +18,17 @@ import { purgerSessionSiNonConservee } from '../screens/auth/session';
 const CLE_ATTENTE = 'PEARL_STREETS_CONNEXION';
 const CHEMIN_ECHANGE = '/user/list-link/redeem/';
 const DELAI_ECHANGE_MS = 15000;
+
+// Android : le lien part à l'activité de l'app Pearl Streets NOMMÉE (paquet
+// + classe), jamais au premier venu qui déclare le schéma pearlstreets:// ;
+// une autre app ne peut donc pas recevoir le challenge et le state.
+export const ACTIVITE_PEARL_STREETS_ANDROID = {
+  packageName: 'com.marketplace.users',
+  className: 'com.marketplace.users.MainActivity',
+};
+const ACTION_VIEW = 'android.intent.action.VIEW';
+const FLAG_ACTIVITY_NEW_TASK = 0x10000000;
+const DELAI_OUVERTURE_MS = 1500;
 
 export const STORE_PEARL_STREETS = {
   ios: 'https://apps.apple.com/app/pearl-streets/id6742017633',
@@ -70,17 +81,66 @@ async function oublierAttente() {
   try { await removeSecureItem(CLE_ATTENTE); } catch {}
 }
 
+// Générateur cryptographique : globalThis.crypto s'il existe, sinon
+// expo-crypto (module natif, absent des binaires d'avant son ajout). null :
+// aucun générateur sûr, la connexion n'est pas proposée (jamais Math.random).
+export function sourceAlea() {
+  const g = typeof globalThis !== 'undefined' ? globalThis.crypto : undefined;
+  if (sourceValide(g)) return g;
+  try {
+    const c = require('expo-crypto');
+    if (sourceValide(c)) { c.getRandomValues(new Uint8Array(1)); return c; }
+  } catch {}
+  return null;
+}
+
+// Android : expo-intent-launcher (module natif) ou null.
+function lanceurAndroid() {
+  try {
+    const l = require('expo-intent-launcher');
+    return l && typeof l.startActivityAsync === 'function' ? l : null;
+  } catch { return null; }
+}
+
+// Le bouton n'est montré que si le lien peut partir en sécurité.
+export function connexionPearlStreetsDisponible() {
+  if (Platform.OS === 'web') return false;
+  if (!sourceAlea()) return false;
+  if (Platform.OS === 'android' && !lanceurAndroid()) return false;
+  return true;
+}
+
+// Ouvre le lien dans l'app Pearl Streets. Android : activité nommée ; le
+// lanceur rejette aussitôt si l'app n'est pas installée.
+async function ouvrirPearlStreets(url) {
+  if (Platform.OS !== 'android') { await Linking.openURL(url); return; }
+  const l = lanceurAndroid();
+  if (!l) throw new Error('lanceur_indisponible');
+  const p = l.startActivityAsync(ACTION_VIEW, { ...ACTIVITE_PEARL_STREETS_ANDROID, data: url, flags: FLAG_ACTIVITY_NEW_TASK });
+  p.catch(() => {});
+  await Promise.race([p, new Promise((r) => setTimeout(r, DELAI_OUVERTURE_MS))]);
+}
+
 // Bouton « Continuer avec Pearl Streets ». Rend { ok: true } si l'app
-// Pearl Streets s'est ouverte, { erreur: 'installer' } sinon.
+// Pearl Streets s'est ouverte, { erreur: 'installer' } sinon, { erreur: 'echec' }
+// sans générateur cryptographique.
 export async function demarrerConnexionPearlStreets() {
   if (Platform.OS === 'web') return { erreur: 'installer' };
-  const verifier = nouveauVerifier();
-  const state = nouveauState();
+  const source = sourceAlea();
+  if (!source) return { erreur: 'echec' };
+  let verifier;
+  let state;
+  try {
+    verifier = nouveauVerifier(source);
+    state = nouveauState(source);
+  } catch {
+    return { erreur: 'echec' };
+  }
   const attente = { verifier, state, expiresAt: Date.now() + DUREE_ATTENTE_MS };
   attenteMemoire = attente;
   try { await setSecureItem(CLE_ATTENTE, JSON.stringify(attente)); } catch {}
   try {
-    await Linking.openURL(lienPearlStreets(challengeDe(verifier), state));
+    await ouvrirPearlStreets(lienPearlStreets(challengeDe(verifier), state));
     return { ok: true };
   } catch {
     await oublierAttente();
@@ -125,7 +185,11 @@ export async function traiterLienPearlStreets(url) {
     if (err) resultat = { erreur: err };
     else {
       const r = await finaliserConnexion(rep.data);
-      resultat = r && r.success ? { ok: true } : { erreur: 'echec' };
+      // Compte réellement connecté, montré à l'utilisateur : un code venu
+      // d'un autre compte que le sien se voit tout de suite.
+      const u = (r && r.user) || {};
+      const compte = u.email || u.username || null;
+      resultat = r && r.success ? (compte ? { ok: true, compte } : { ok: true }) : { erreur: 'echec' };
     }
   } catch (e) {
     resultat = { erreur: e && e.name === 'AbortError' ? 'timeout' : 'echec' };

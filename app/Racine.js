@@ -159,7 +159,11 @@ export default function App() {
   // Connexion avec l'app Pearl Streets : même suite que la connexion par
   // e-mail (onLogin). Erreur sans bouton visible pour l'afficher : alerte.
   React.useEffect(() => ecouterConnexionPearlStreets((r) => {
-    if (r.ok) { oublierModeAuth(); setIsAuth(true); setAuthVisible(false); return; }
+    if (r.ok) {
+      oublierModeAuth(); setIsAuth(true); setAuthVisible(false);
+      if (r.compte) Alert.alert('Pearl Streets', i18nApi.t('auth.psConnecte', { defaultValue: 'Vous êtes connecté avec le compte Pearl Streets {{compte}}.', compte: r.compte }));
+      return;
+    }
     if (r.erreur && !boutonVisible()) Alert.alert('Pearl Streets', messageErreurPearlStreets(i18nApi.t.bind(i18nApi), r.erreur));
   }), []);
 

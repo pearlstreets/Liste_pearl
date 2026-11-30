@@ -8,6 +8,7 @@ import { MARCHE, TAILLES } from '../ui/marche';
 import { THEME } from '../commun/theme';
 import {
   demarrerConnexionPearlStreets, ecouterConnexionPearlStreets, boutonMonte, echangeEnCours, STORE_PEARL_STREETS,
+  connexionPearlStreetsDisponible,
 } from '../../services/connexionPearlStreets';
 
 export function messageErreurPearlStreets(t, erreur) {
@@ -25,6 +26,7 @@ export default function BoutonPearlStreets({ style }) {
   const { t } = useTranslation();
   const [erreur, setErreur] = React.useState(null);
   const [attente, setAttente] = React.useState(echangeEnCours());
+  const [disponible] = React.useState(() => connexionPearlStreetsDisponible());
 
   React.useEffect(() => {
     const fin = boutonMonte();
@@ -43,6 +45,10 @@ export default function BoutonPearlStreets({ style }) {
   };
 
   const store = Platform.OS === 'android' ? STORE_PEARL_STREETS.android : STORE_PEARL_STREETS.ios;
+
+  // Sans générateur cryptographique ou sans lancement ciblé (binaire d'avant
+  // expo-crypto / expo-intent-launcher) : bouton absent, jamais de repli.
+  if (!disponible) return null;
 
   return (
     <View style={style}>

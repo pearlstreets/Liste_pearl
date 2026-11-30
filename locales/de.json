@@ -500,7 +500,8 @@
     "psCodeInvalide": "Dieser Anmeldelink ist abgelaufen oder wurde bereits verwendet. Bitte versuchen Sie es erneut.",
     "psExpire": "Die Anmeldeanfrage ist abgelaufen. Bitte versuchen Sie es erneut.",
     "psTimeout": "Pearl Streets antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "psConnecte": "Sie sind mit dem Pearl Streets Konto {{compte}} angemeldet."
   },
   "cart": {
     "today": "Heute",
