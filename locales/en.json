@@ -2163,6 +2163,8 @@
       "advice_ok": "You are on the right pace, keep it up.",
       "advice_plus": "Progress is slower than planned: add about {{n}} kcal per day, mainly from carbs.",
       "advice_moins": "Progress is faster than planned: remove about {{n}} kcal per day, mainly from carbs or fats.",
+      "advice_seche_moins": "Weight loss is slower than planned: remove about {{n}} kcal per day, mainly from carbs or fats.",
+      "advice_seche_plus": "You are losing faster than planned: add about {{n}} kcal per day to keep your muscle.",
       "tips": "Good habits",
       "tip_protein": "Protein at every meal, 20 to 40 g, spread across the day.",
       "tip_timing": "A meal with carbs and protein 1.5 hours before the workout, then another within the hour after.",

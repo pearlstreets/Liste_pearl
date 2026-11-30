@@ -2159,6 +2159,8 @@
       "advice_ok": "Sie liegen im richtigen Tempo, weiter so.",
       "advice_plus": "Es geht langsamer voran als geplant: Fügen Sie etwa {{n}} kcal pro Tag hinzu, vor allem als Kohlenhydrate.",
       "advice_moins": "Es geht schneller als geplant: Streichen Sie etwa {{n}} kcal pro Tag, vor allem bei Kohlenhydraten oder Fetten.",
+      "advice_seche_moins": "Sie nehmen langsamer ab als geplant: Streichen Sie etwa {{n}} kcal pro Tag, vor allem bei Kohlenhydraten oder Fetten.",
+      "advice_seche_plus": "Sie nehmen schneller ab als geplant: Essen Sie etwa {{n}} kcal mehr pro Tag, um Ihre Muskeln zu erhalten.",
       "tips": "Die richtigen Gewohnheiten",
       "tip_protein": "Protein bei jeder Mahlzeit, 20 bis 40 g, über den Tag verteilt.",
       "tip_timing": "Eine Mahlzeit mit Kohlenhydraten und Protein 1,5 Stunden vor dem Training, dann eine weitere innerhalb der Stunde danach.",

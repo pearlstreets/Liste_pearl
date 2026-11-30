@@ -51,7 +51,7 @@ const DayPill = memo(function DayPill({ label, selected, today, state, onPress, 
   );
 });
 
-export default function WeekPanel({ onOpenWorkout }) {
+export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
   const {
     t,
     profile,
@@ -137,6 +137,8 @@ export default function WeekPanel({ onOpenWorkout }) {
   const moveTo = (i) => {
     moveSession(dates[sel], dates[i], session.id);
     setSel(i);
+    // Le jour choisi s'ouvre en haut (sa séance), pas au milieu de la nutrition.
+    if (onScrollTop) onScrollTop();
   };
   const doToday = () => {
     // Muscles de cette séance encore fatigués : proposer le prochain jour libre.

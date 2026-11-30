@@ -108,7 +108,8 @@ export default function ProgressPanel() {
     () =>
       Object.entries(recovery || {})
         .map(([muscle, v]) => ({ muscle, pct: v.pct }))
-        .sort((a, b) => b.pct - a.pct)
+        // Les muscles les moins récupérés d'abord : ce sont ceux à ménager.
+        .sort((a, b) => a.pct - b.pct)
         .slice(0, RECOVERY_MAX),
     [recovery]
   );

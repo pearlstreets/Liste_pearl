@@ -2187,6 +2187,8 @@
       "advice_ok": "Va a buen ritmo, siga así.",
       "advice_plus": "Avanza más despacio de lo previsto: añada unas {{n}} kcal al día, sobre todo en carbohidratos.",
       "advice_moins": "Avanza más rápido de lo previsto: quite unas {{n}} kcal al día, sobre todo en carbohidratos o grasas.",
+      "advice_seche_moins": "Pierde peso más despacio de lo previsto: quite unas {{n}} kcal al día, sobre todo en carbohidratos o grasas.",
+      "advice_seche_plus": "Pierde peso más rápido de lo previsto: añada unas {{n}} kcal al día para conservar sus músculos.",
       "tips": "Buenos hábitos",
       "tip_protein": "Proteínas en cada comida, de 20 a 40 g, repartidas a lo largo del día.",
       "tip_timing": "Una comida con carbohidratos y proteínas 1 h 30 antes de la sesión, y otra en la hora siguiente.",

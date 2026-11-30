@@ -116,7 +116,7 @@ export default function ProgramPanel() {
       const x = byDate[dateKey(whenOf(w).getTime())];
       if (x) doneIdx[w] = x;
     }
-    const plan = weekPlan(program, log, weekdays, todayIdx, doneIdx);
+    const plan = weekPlan(program, log, weekdays, todayIdx, doneIdx, dateKey(whenOf(0).getTime()));
     const sorted = [...(weekdays || [])].sort((a, b) => a - b);
     // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui.
     const upcoming = [

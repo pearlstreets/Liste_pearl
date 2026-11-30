@@ -2161,6 +2161,8 @@
       "advice_ok": "U zit op het juiste tempo, ga zo door.",
       "advice_plus": "Het gaat langzamer dan gepland: voeg ongeveer {{n}} kcal per dag toe, vooral aan koolhydraten.",
       "advice_moins": "Het gaat sneller dan gepland: haal ongeveer {{n}} kcal per dag weg, vooral aan koolhydraten of vetten.",
+      "advice_seche_moins": "U valt langzamer af dan gepland: haal ongeveer {{n}} kcal per dag weg, vooral aan koolhydraten of vetten.",
+      "advice_seche_plus": "U valt sneller af dan gepland: eet ongeveer {{n}} kcal per dag meer om uw spieren te behouden.",
       "tips": "De juiste gewoonten",
       "tip_protein": "Eiwitten bij elke maaltijd, 20 tot 40 g, verdeeld over de dag.",
       "tip_timing": "Een maaltijd met koolhydraten en eiwitten 1,5 uur voor de training, en nog een binnen het uur erna.",

@@ -76,6 +76,10 @@ function Hub({ settingsTick }) {
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: false });
   }, []);
 
+  const scrollTop = useCallback(() => {
+    if (scroll.current) scroll.current.scrollTo({ y: 0, animated: true });
+  }, []);
+
   const finishOnboarding = useCallback(
     (patch) => {
       patchProfile(patch);
@@ -128,7 +132,9 @@ function Hub({ settingsTick }) {
         </View>
         <View style={s.body}>
           <SaveBanner />
-          {tab === 'semaine' ? <WeekPanel onOpenWorkout={openWorkout} /> : null}
+          {tab === 'semaine' ? (
+            <WeekPanel onOpenWorkout={openWorkout} onScrollTop={scrollTop} />
+          ) : null}
           {tab === 'programme' ? <ProgramPanel /> : null}
           {tab === 'progres' ? <ProgressPanel /> : null}
         </View>

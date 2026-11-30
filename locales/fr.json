@@ -2181,6 +2181,8 @@
       "advice_ok": "Vous êtes dans le bon rythme, continuez comme ça.",
       "advice_plus": "Ça avance moins vite que prévu : ajoutez environ {{n}} kcal par jour, surtout en glucides.",
       "advice_moins": "Ça va plus vite que prévu : retirez environ {{n}} kcal par jour, surtout en glucides ou en lipides.",
+      "advice_seche_moins": "La perte est plus lente que prévu : retirez environ {{n}} kcal par jour, surtout en glucides ou en lipides.",
+      "advice_seche_plus": "Vous perdez plus vite que prévu : ajoutez environ {{n}} kcal par jour pour garder vos muscles.",
       "tips": "Les bons réflexes",
       "tip_protein": "Des protéines à chaque repas, de 20 à 40 g, réparties sur la journée.",
       "tip_timing": "Un repas avec glucides et protéines 1 h 30 avant la séance, puis un autre dans l'heure qui suit.",

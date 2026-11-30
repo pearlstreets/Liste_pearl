@@ -257,6 +257,16 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
   // Conseil des pesées applicable (assez de pesées, une fois par 14 jours) et « Annuler » possible.
   const applicable = useMemo(() => (v ? kcalApplicable(v, today) : null), [v, today]);
   const undoable = useMemo(() => (v ? kcalUndoable(v, today) : false), [v, today]);
+  // Texte du conseil : en sèche, « moins » veut dire perte trop lente et « plus » perte trop rapide.
+  const adviceText =
+    trend && trend.advice
+      ? t(
+          v && v.goal === 'seche' && trend.advice !== 'ok'
+            ? `muscu.advice_seche_${trend.advice}`
+            : `muscu.advice_${trend.advice}`,
+          { n: Math.abs(trend.kcalAdjust) }
+        )
+      : '';
   // Total des repas prévus du jour, le même sens quel que soit le jour choisi (rien n'est saisi ici).
   const eatenAll = useMemo(() => {
     const sum = (k) => day.reduce((n, x) => n + x.total[k], 0);
@@ -411,6 +421,19 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             </View>
           ))}
         </View>
+        {/* Ajustement conseillé par les pesées : visible ici, sans ouvrir le détail. */}
+        {isToday && applicable && !undoable && trend && trend.confidence ? (
+          <View style={{ marginTop: 12 }}>
+            <Text style={s.trendAdvice}>{adviceText}</Text>
+            <TextLink
+              label={t('muscu.planning_kcalApply', {
+                n: (applicable.kcal > 0 ? '+' : '') + fmt(applicable.kcal),
+              })}
+              onPress={applyKcal}
+              style={{ marginTop: 6, alignSelf: 'flex-start' }}
+            />
+          </View>
+        ) : null}
       </Card>
 
       <Text style={s.dayHead}>
@@ -595,9 +618,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
                     })}
                   </Text>
                 ) : trend.confidence ? (
-                  <Text style={s.trendAdvice}>
-                    {t(`muscu.advice_${trend.advice}`, { n: Math.abs(trend.kcalAdjust) })}
-                  </Text>
+                  <Text style={s.trendAdvice}>{adviceText}</Text>
                 ) : (
                   <Text style={s.trendAdvice}>{t('muscu.planning_trendMore')}</Text>
                 )}

@@ -2187,6 +2187,8 @@
       "advice_ok": "Está no ritmo certo, continue assim.",
       "advice_plus": "Está a avançar mais devagar do que o previsto: acrescente cerca de {{n}} kcal por dia, sobretudo em hidratos de carbono.",
       "advice_moins": "Está a avançar mais depressa do que o previsto: retire cerca de {{n}} kcal por dia, sobretudo em hidratos de carbono ou lípidos.",
+      "advice_seche_moins": "Está a perder peso mais devagar do que o previsto: retire cerca de {{n}} kcal por dia, sobretudo em hidratos de carbono ou lípidos.",
+      "advice_seche_plus": "Está a perder peso mais depressa do que o previsto: acrescente cerca de {{n}} kcal por dia para manter os músculos.",
       "tips": "Os bons hábitos",
       "tip_protein": "Proteínas em cada refeição, de 20 a 40 g, distribuídas ao longo do dia.",
       "tip_timing": "Uma refeição com hidratos e proteínas 1 h 30 antes da sessão, e outra na hora seguinte.",

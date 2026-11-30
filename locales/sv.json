@@ -2159,6 +2159,8 @@
       "advice_ok": "Du ligger i rätt takt, fortsätt så.",
       "advice_plus": "Det går långsammare än planerat: lägg till cirka {{n}} kcal per dag, främst i kolhydrater.",
       "advice_moins": "Det går snabbare än planerat: ta bort cirka {{n}} kcal per dag, främst i kolhydrater eller fett.",
+      "advice_seche_moins": "Ni går ner långsammare än planerat: ta bort cirka {{n}} kcal per dag, främst i kolhydrater eller fett.",
+      "advice_seche_plus": "Ni går ner snabbare än planerat: lägg till cirka {{n}} kcal per dag för att behålla musklerna.",
       "tips": "Bra rutiner",
       "tip_protein": "Protein vid varje måltid, 20 till 40 g, fördelat över dagen.",
       "tip_timing": "En måltid med kolhydrater och protein 1,5 timme före passet, och en till inom timmen efter.",

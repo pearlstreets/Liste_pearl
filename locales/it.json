@@ -2187,6 +2187,8 @@
       "advice_ok": "Sta andando al ritmo giusto, continui così.",
       "advice_plus": "Procede più lentamente del previsto: aggiunga circa {{n}} kcal al giorno, soprattutto in carboidrati.",
       "advice_moins": "Procede più velocemente del previsto: tolga circa {{n}} kcal al giorno, soprattutto in carboidrati o grassi.",
+      "advice_seche_moins": "Perde peso più lentamente del previsto: tolga circa {{n}} kcal al giorno, soprattutto in carboidrati o grassi.",
+      "advice_seche_plus": "Perde peso più velocemente del previsto: aggiunga circa {{n}} kcal al giorno per mantenere i muscoli.",
       "tips": "Le buone abitudini",
       "tip_protein": "Proteine a ogni pasto, da 20 a 40 g, distribuite nella giornata.",
       "tip_timing": "Un pasto con carboidrati e proteine 1 ora e 30 prima della sessione, poi un altro entro l'ora successiva.",
