@@ -1,11 +1,13 @@
-// Questionnaire « Personnaliser mes menus » : 4 pages, tout est facultatif, chaque réglage est enregistré
-// aussitôt (rien ne se perd si l'app est fermée au milieu). Proposé à la première ouverture (Onboarding.js)
-// et refaisable depuis les réglages. Mêmes blocs que l'écran Réglages (ProfileForms.js).
+// Questionnaire « Personnaliser mes menus » : une étape par sujet (foyer, régime, ingrédients à exclure,
+// équipement, goûts, quotidien, objectifs), barre de progression, tout est facultatif et chaque réglage est
+// enregistré aussitôt (rien ne se perd si l'app est fermée au milieu). Proposé à la première ouverture
+// (Onboarding.js, suivi de « Restez informé ») et refaisable depuis les réglages. Mêmes blocs que l'écran
+// Réglages (ProfileForms.js).
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from './theme';
-import { PrimaryButton, GhostButton } from './ui';
+import { PrimaryButton, GhostButton, Chip } from './ui';
 import {
   HouseholdModeChips,
   HouseholdCounts,
@@ -20,18 +22,204 @@ import {
   CuisinesPicker,
   LikesPicker,
   FridgeSection,
+  EquipmentSection,
+  PetsCounts,
+  DIETS,
 } from './ProfileForms';
+import { MARCHE } from '../ui/marche';
+import {
+  DIET_CARDS,
+  OBJECTIVES,
+  frequentExclusions,
+  toggleInList,
+  toggleObjective,
+  questionnaireSteps,
+} from '../../lib/menus/parcours';
+import {
+  getMenuReminderPermission,
+  requestMenuReminderPermission,
+} from '../../services/menuReminders';
 import { GOALS, ADULT_AGE, memberNeeds } from '../../lib/menus/needs';
 import { defaultProfile, defaultPrefs } from '../../lib/menus/profile';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 
-const PAGES = [
-  { icon: 'home-outline', title: 'questionnaire.p1Title', text: 'questionnaire.p1Text' },
-  { icon: 'flag-outline', title: 'questionnaire.p2Title', text: 'questionnaire.p2Text' },
-  { icon: 'nutrition-outline', title: 'questionnaire.p3Title', text: 'questionnaire.p3Text' },
-  { icon: 'time-outline', title: 'questionnaire.p4Title', text: 'questionnaire.p4Text' },
-];
+// Titre, texte et icône de chaque étape (lib/menus/parcours.js, questionnaireSteps).
+const PAGES = {
+  foyer: { icon: 'home-outline', title: 'questionnaire.p1Title', text: 'questionnaire.p1Text' },
+  regime: { icon: 'leaf-outline', title: 'parcours.q.regimeTitle', text: 'parcours.q.regimeText' },
+  exclure: {
+    icon: 'ban-outline',
+    title: 'parcours.q.excludeTitle',
+    text: 'parcours.q.excludeText',
+  },
+  equipement: {
+    icon: 'flame-outline',
+    title: 'parcours.q.equipmentTitle',
+    text: 'parcours.q.equipmentText',
+  },
+  gouts: {
+    icon: 'nutrition-outline',
+    title: 'questionnaire.p3Title',
+    text: 'parcours.q.goutsText',
+  },
+  quotidien: { icon: 'time-outline', title: 'questionnaire.p4Title', text: 'questionnaire.p4Text' },
+  objectifs: {
+    icon: 'flag-outline',
+    title: 'questionnaire.p2Title',
+    text: 'parcours.q.objectivesText',
+  },
+  notifs: {
+    icon: 'notifications-outline',
+    title: 'parcours.q.notifyTitle',
+    text: 'parcours.q.notifyText',
+  },
+};
+
+// Régimes en cases à icône ; « pesco » = profile.pesco, les autres = tags de profile.diets.
+const DIET_ICONS = {
+  'sans-lactose': 'water-outline',
+  'sans-gluten': 'ban-outline',
+  'sans-porc': 'close-circle-outline',
+  vegan: 'flower-outline',
+  vegetarien: 'leaf-outline',
+  pesco: 'fish-outline',
+};
+const dietLabel = (t, d) =>
+  d === 'pesco' ? t('parcours.diet.pesco') : d === 'vegan' ? t('parcours.q.vegan') : t(`tags.${d}`);
+
+// Étape Régime : six cases à icône, les autres régimes en puces, puis les allergies.
+function PageDiet({ profile, onChange, texts, ingredients }) {
+  const t = useT();
+  const diets = Array.isArray(profile.diets) ? profile.diets : [];
+  const isOn = (d) => (d === 'pesco' ? profile.pesco === true : diets.includes(d));
+  const toggle = (d) =>
+    d === 'pesco'
+      ? onChange({ pesco: profile.pesco !== true })
+      : onChange({ diets: toggleInList(diets, d) });
+  const autres = DIETS.filter((d) => !DIET_CARDS.includes(d));
+  return (
+    <View>
+      <View style={s.iconGrid}>
+        {DIET_CARDS.map((d) => {
+          const on = isOn(d);
+          return (
+            <TouchableOpacity
+              key={d}
+              activeOpacity={0.85}
+              onPress={() => toggle(d)}
+              style={[s.iconCard, on && s.iconCardOn]}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: on }}
+            >
+              <View style={[s.iconRound, on && s.iconRoundOn]}>
+                <Ionicons name={DIET_ICONS[d]} size={22} color={on ? T.ink : T.brandDark} />
+              </View>
+              <Text style={[s.iconLabel, on && s.iconLabelOn]} numberOfLines={2}>
+                {dietLabel(t, d)}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      {autres.length ? (
+        <>
+          <Text style={s.label}>{t('parcours.q.otherDiets')}</Text>
+          <View style={s.wrap}>
+            {autres.map((d) => (
+              <Chip
+                key={d}
+                label={t(`tags.${d}`)}
+                on={diets.includes(d)}
+                onPress={() => toggle(d)}
+              />
+            ))}
+          </View>
+        </>
+      ) : null}
+      <View style={{ marginTop: 8 }}>
+        <DietSection
+          profile={profile}
+          onChange={onChange}
+          texts={texts}
+          ingredients={ingredients}
+          only={['allergies']}
+        />
+      </View>
+    </View>
+  );
+}
+
+// Étape Ingrédients à exclure : puces des ingrédients souvent écartés, puis la recherche.
+function PageExclude({ profile, onChange, texts, ingredients }) {
+  const t = useT();
+  const excluded = Array.isArray(profile.excludedIngredients) ? profile.excludedIngredients : [];
+  const frequents = useMemo(() => frequentExclusions(ingredients), [ingredients]);
+  return (
+    <View>
+      {frequents.length ? (
+        <>
+          <Text style={[s.label, { marginTop: 0 }]}>{t('parcours.q.frequent')}</Text>
+          <View style={s.wrap}>
+            {frequents.map((k) => (
+              <Chip
+                key={k}
+                label={texts.ingredientName(k)}
+                on={excluded.includes(k)}
+                onPress={() => onChange({ excludedIngredients: toggleInList(excluded, k) })}
+              />
+            ))}
+          </View>
+        </>
+      ) : null}
+      <DietSection
+        profile={profile}
+        onChange={onChange}
+        texts={texts}
+        ingredients={ingredients}
+        only={['dislikes']}
+      />
+    </View>
+  );
+}
+
+const OBJECTIVE_ICONS = {
+  'equilibre-saison': 'leaf-outline',
+  'moins-cher': 'pricetag-outline',
+  'charge-mentale': 'happy-outline',
+  'moins-viande': 'nutrition-outline',
+  'sans-superflu': 'cart-outline',
+  decouvrir: 'restaurant-outline',
+};
+
+// Objectifs du foyer : cases à cocher (profile.objectives).
+function ObjectivesChecks({ profile, onChange }) {
+  const t = useT();
+  const cur = Array.isArray(profile.objectives) ? profile.objectives : [];
+  return (
+    <View style={[s.card, { paddingVertical: 4 }]}>
+      {OBJECTIVES.map((k, i) => {
+        const on = cur.includes(k);
+        return (
+          <TouchableOpacity
+            key={k}
+            activeOpacity={0.8}
+            onPress={() => onChange({ objectives: toggleObjective(cur, k) })}
+            style={[s.checkRow, i > 0 && s.checkRowSep]}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: on }}
+          >
+            <Ionicons name={OBJECTIVE_ICONS[k]} size={20} color={T.brandDark} />
+            <Text style={s.checkTxt}>{t(`parcours.objective.${k}`)}</Text>
+            <View style={[s.box, on && s.boxOn]}>
+              {on ? <Ionicons name="checkmark" size={15} color="#fff" /> : null}
+            </View>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+}
 
 // Page 1 : « Simple » (adultes et enfants) ou « Personnalisé » (une fiche par personne).
 function PageHousehold({ profile, onChange }) {
@@ -47,9 +235,7 @@ function PageHousehold({ profile, onChange }) {
         {simple ? (
           <>
             <HouseholdCounts profile={profile} onChange={onChange} />
-            {members.length ? (
-              <Text style={s.hint}>{t('questionnaire.keptHint')}</Text>
-            ) : null}
+            {members.length ? <Text style={s.hint}>{t('questionnaire.keptHint')}</Text> : null}
           </>
         ) : (
           <MembersSection profile={profile} members={members} onChange={onChange} />
@@ -111,7 +297,8 @@ function GoalGrid({ value, onPick }) {
 
 function PageGoals({ profile, onChange, onPersonalize }) {
   const t = useT();
-  const perso = profile.mode !== 'simple' && Array.isArray(profile.members) && profile.members.length > 0;
+  const perso =
+    profile.mode !== 'simple' && Array.isArray(profile.members) && profile.members.length > 0;
   const members = perso ? profile.members : [];
   const adult = (m) => (m.age !== null && m.age !== undefined ? m.age >= ADULT_AGE : !m.child);
   const setGoal = (id, goal) =>
@@ -163,7 +350,8 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
   const [busy, setBusy] = useState(false);
   const scroll = useRef(null);
   useEffect(() => {
-    if (scroll.current && scroll.current.scrollTo) scroll.current.scrollTo({ y: 0, animated: false });
+    if (scroll.current && scroll.current.scrollTo)
+      scroll.current.scrollTo({ y: 0, animated: false });
   }, [step]);
   const change = useCallback(
     (patch) => {
@@ -209,8 +397,25 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
         },
       },
     ]);
-  const last = step === PAGES.length - 1;
-  const pg = PAGES[step];
+  // Étapes : l'écran « Restez informé » n'est proposé qu'à la première ouverture, si les notifications
+  // ne sont pas déjà accordées.
+  const [notifGranted, setNotifGranted] = useState(null);
+  useEffect(() => {
+    if (!onboarding) return undefined;
+    let vivant = true;
+    getMenuReminderPermission().then((p) => vivant && setNotifGranted(!!(p && p.granted)));
+    return () => {
+      vivant = false;
+    };
+  }, [onboarding]);
+  const steps = useMemo(
+    () => questionnaireSteps({ onboarding, notifGranted }),
+    [onboarding, notifGranted]
+  );
+  const idx = Math.min(step, steps.length - 1);
+  const key = steps[idx];
+  const last = idx === steps.length - 1;
+  const pg = PAGES[key];
 
   const finish = async (generate) => {
     if (busy) return;
@@ -221,41 +426,46 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
       setBusy(false);
     }
   };
+  const askNotifs = async () => {
+    if (busy) return;
+    try {
+      await requestMenuReminderPermission();
+    } catch {}
+    finish(true);
+  };
   const goBack = () => {
-    if (step > 0) setStep(step - 1);
+    if (idx > 0) setStep(idx - 1);
     else if (onClose) onClose();
   };
   const next = () => {
     if (onboarding) startOnboarding();
-    setStep((x) => Math.min(PAGES.length - 1, x + 1));
+    setStep(Math.min(steps.length - 1, idx + 1));
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: T.bg }}>
       <View style={s.top}>
-        <View style={s.side}>
-          {step > 0 || onClose ? (
-            <TouchableOpacity
-              onPress={goBack}
-              style={s.back}
-              accessibilityLabel={t('common.back')}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            >
-              <Ionicons name="chevron-back" size={24} color={T.ink} />
-            </TouchableOpacity>
-          ) : (
-            <View style={s.back} />
-          )}
+        {idx > 0 || onClose ? (
+          <TouchableOpacity
+            onPress={goBack}
+            style={s.back}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.back')}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Ionicons name="chevron-back" size={24} color={T.ink} />
+          </TouchableOpacity>
+        ) : (
+          <View style={s.back} />
+        )}
+        <View
+          style={s.progress}
+          accessibilityRole="progressbar"
+          accessibilityLabel={t('onboarding.step', { n: idx + 1, total: steps.length })}
+        >
+          <View style={[s.progressOn, { width: `${((idx + 1) / steps.length) * 100}%` }]} />
         </View>
-        <View style={s.dots}>
-          {PAGES.map((_, i) => (
-            <View
-              key={i}
-              style={[s.dot, i === step && s.dotOn, i < step && { backgroundColor: T.brand }]}
-            />
-          ))}
-        </View>
-        <View style={[s.side, { alignItems: 'flex-end' }]}>
+        <View style={s.skip}>
           <GhostButton
             label={t('onboarding.skip')}
             onPress={() => (last ? finish(false) : next())}
@@ -268,25 +478,32 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={s.kicker}>{t('onboarding.step', { n: step + 1, total: PAGES.length })}</Text>
+        <Text style={s.kicker}>{t('onboarding.step', { n: idx + 1, total: steps.length })}</Text>
         <View style={s.titleRow}>
           <Ionicons name={pg.icon} size={28} color={T.brandDark} style={{ marginRight: 10 }} />
           <Text style={[s.title, { flex: 1 }]}>{t(pg.title)}</Text>
         </View>
         <Text style={s.text}>{t(pg.text)}</Text>
         <View style={{ marginTop: 22 }}>
-          {step === 0 ? <PageHousehold profile={profile} onChange={change} /> : null}
-          {step === 1 ? (
-            <PageGoals
+          {key === 'foyer' ? (
+            <View>
+              <PageHousehold profile={profile} onChange={change} />
+              <PetsCounts profile={profile} onChange={change} />
+            </View>
+          ) : null}
+          {key === 'regime' ? (
+            <PageDiet profile={profile} onChange={change} texts={texts} ingredients={ingredients} />
+          ) : null}
+          {key === 'exclure' ? (
+            <PageExclude
               profile={profile}
               onChange={change}
-              onPersonalize={() => {
-                change({ mode: 'perso' });
-                setStep(0);
-              }}
+              texts={texts}
+              ingredients={ingredients}
             />
           ) : null}
-          {step === 2 ? (
+          {key === 'equipement' ? <EquipmentSection profile={profile} onChange={change} /> : null}
+          {key === 'gouts' ? (
             <View>
               <CuisinesPicker profile={profile} onChange={change} />
               <LikesPicker profile={profile} onChange={change} texts={texts} />
@@ -296,17 +513,18 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
                 texts={texts}
                 ingredients={ingredients}
               />
+            </View>
+          ) : null}
+          {key === 'quotidien' ? (
+            <View>
+              <QuickPicker profile={profile} onChange={change} />
               <DietSection
                 profile={profile}
                 onChange={change}
                 texts={texts}
                 ingredients={ingredients}
+                only={['time']}
               />
-            </View>
-          ) : null}
-          {step === 3 ? (
-            <View>
-              <QuickPicker profile={profile} onChange={change} />
               <BudgetCard profile={profile} onChange={change} style={{ marginTop: 18 }} />
               <View style={{ marginTop: 18 }}>
                 <PrefsSwitches profile={profile} onChange={change} />
@@ -320,39 +538,70 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
               ) : null}
             </View>
           ) : null}
-          <TouchableOpacity
-            style={s.resetBtn}
-            onPress={confirmResetAnswers}
-            accessibilityRole="button"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <Ionicons name="refresh" size={16} color={T.ink} />
-            <Text style={s.resetBtnTxt}>{t('questionnaire.reset')}</Text>
-          </TouchableOpacity>
+          {key === 'objectifs' ? (
+            <View>
+              <ObjectivesChecks profile={profile} onChange={change} />
+              <PageGoals
+                profile={profile}
+                onChange={change}
+                onPersonalize={() => {
+                  change({ mode: 'perso' });
+                  setStep(0);
+                }}
+              />
+            </View>
+          ) : null}
+          {key === 'notifs' ? (
+            <View style={s.notif}>
+              <View style={s.notifIcon}>
+                <Ionicons name="notifications-outline" size={40} color={T.brand} />
+              </View>
+            </View>
+          ) : null}
+          {key !== 'notifs' ? (
+            <TouchableOpacity
+              style={s.resetBtn}
+              onPress={confirmResetAnswers}
+              accessibilityRole="button"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Ionicons name="refresh" size={16} color={T.ink} />
+              <Text style={s.resetBtnTxt}>{t('questionnaire.reset')}</Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
       </ScrollView>
       <View style={s.footer}>
-        {last ? (
+        {key === 'notifs' ? (
+          <>
+            <PrimaryButton
+              label={t('parcours.q.notifyYes')}
+              loading={busy}
+              onPress={askNotifs}
+              style={s.noir}
+            />
+            <PrimaryButton
+              soft
+              label={t('parcours.q.notifyLater')}
+              onPress={() => finish(true)}
+              style={{ marginTop: 10 }}
+            />
+          </>
+        ) : last ? (
           <>
             <PrimaryButton
               label={t('onboarding.finish')}
               icon="sparkles"
               loading={busy}
               onPress={() => finish(true)}
+              style={s.noir}
             />
             <View style={{ alignItems: 'center', marginTop: 4 }}>
               <GhostButton label={t('questionnaire.later')} onPress={() => finish(false)} />
             </View>
           </>
         ) : (
-          <View style={s.footerRow}>
-            {step > 0 ? (
-              <GhostButton label={t('common.back')} onPress={goBack} />
-            ) : (
-              <View />
-            )}
-            <PrimaryButton label={t('onboarding.next')} onPress={next} style={{ minWidth: 150 }} />
-          </View>
+          <PrimaryButton label={t('onboarding.next')} onPress={next} style={s.noir} />
         )}
       </View>
     </View>
@@ -370,16 +619,78 @@ const s = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 6,
   },
-  side: { flex: 1, alignItems: 'flex-start' },
+  skip: { minWidth: TAILLES.icone, alignItems: 'flex-end' },
+  progress: {
+    flex: 1,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: T.border,
+    marginHorizontal: 10,
+    overflow: 'hidden',
+  },
+  progressOn: { height: 6, borderRadius: 3, backgroundColor: T.brand },
+  noir: { backgroundColor: MARCHE.noir },
+  label: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 18, marginBottom: 10 },
+  iconGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  iconCard: {
+    width: '31.5%',
+    minHeight: 104,
+    backgroundColor: '#fff',
+    borderRadius: TAILLES.rayonCarte,
+    borderWidth: 1,
+    borderColor: T.border,
+    padding: 10,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  iconCardOn: { backgroundColor: T.ink, borderColor: T.ink },
+  iconRound: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: T.brandSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  iconRoundOn: { backgroundColor: '#fff' },
+  iconLabel: { fontSize: 13, fontWeight: '600', color: T.ink, textAlign: 'center', lineHeight: 17 },
+  iconLabelOn: { color: '#fff' },
+  checkRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 13 },
+  checkRowSep: { borderTopWidth: 1, borderTopColor: T.border },
+  checkTxt: {
+    flex: 1,
+    fontSize: 15,
+    color: T.ink,
+    marginLeft: 12,
+    marginRight: 10,
+    lineHeight: 20,
+  },
+  box: {
+    width: 24,
+    height: 24,
+    borderRadius: 7,
+    borderWidth: 2,
+    borderColor: T.borderInput,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  notif: { alignItems: 'center', paddingVertical: 24 },
+  notifIcon: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: T.brandSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   back: {
     width: TAILLES.icone,
     height: TAILLES.icone,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  dots: { flexDirection: 'row', alignItems: 'center' },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: T.border, marginHorizontal: 4 },
-  dotOn: { width: 26, backgroundColor: T.brand },
   body: { paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: 24 },
   kicker: {
     fontSize: 13,
@@ -484,5 +795,4 @@ const s = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   resetBtnTxt: { marginLeft: 6, color: T.ink, fontSize: 14, fontWeight: '600' },
-  footerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

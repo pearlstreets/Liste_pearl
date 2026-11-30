@@ -151,16 +151,24 @@ export async function rateDelivery(orderId, rating, comment = '') {
 }
 
 // Get estimated delivery time for an address
-export async function getDeliveryEstimate(address, shopNames = []) {
+// `extra` (facultatif) : pickup_lat/pickup_lng de la boutique, address_id ou
+// dropoff_lat/dropoff_lng du client, pour la vraie distance et les vrais frais.
+export async function getDeliveryEstimate(address, shopNames = [], extra = {}) {
   return deliveryFetch('/estimate/', {
     method: 'POST',
-    body: JSON.stringify({ address, shops: shopNames }),
+    body: JSON.stringify({ ...(extra || {}), address, shops: shopNames }),
   });
 }
 
 // Get available delivery slots
-export async function getDeliverySlots(date) {
-  return deliveryFetch(`/slots/?date=${date}`);
+// `companyId` (facultatif) : créneaux selon les horaires, congés et temps de
+// préparation de cette boutique.
+export async function getDeliverySlots(date, companyId = null) {
+  const boutique =
+    companyId !== null && companyId !== undefined
+      ? `&company_id=${encodeURIComponent(String(companyId))}`
+      : '';
+  return deliveryFetch(`/slots/?date=${encodeURIComponent(String(date))}${boutique}`);
 }
 
 // === Particulier delivery mode (casual driver) ===
