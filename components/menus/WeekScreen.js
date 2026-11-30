@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { prefillProducts, readMyLists, pendingLines } from '../../lib/menus/listBridge';
 import { useIsFocused } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '../ui/IoniconsSens';
 import {
   mealsByDay,
   formatEur,
@@ -29,7 +29,9 @@ import { SwapSheet, AddedSheet, GuestsSheet, BudgetSheet, BudgetUpdateSheet, ask
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekTarget, parseISO, dayIndexIn } from '../../lib/menus/weeks';
-import { nearbyShops } from '../../lib/menus/pearl';
+import { nearbyShops, matchLines, chooseProducts } from '../../lib/menus/pearl';
+import { getTexts } from '../../lib/menus/recipes';
+import { promosReperees } from '../../lib/menus/accueil';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
@@ -127,6 +129,8 @@ export default function WeekScreen({
   navigation,
   onOpenRecipe,
   onOpenShop,
+  onOpenShopRecipes,
+  onBack,
   onOpenBatch,
   onOpenExpress,
   onOpenShared,
@@ -152,6 +156,16 @@ export default function WeekScreen({
     () => (hasFree ? nearbyShops(restaurants, knownPlace) : []),
     [hasFree, restaurants, knownPlace]
   );
+  // Produits des boutiques proches retenus pour les ingrédients du menu (même choix que Courses, Par recette) :
+  // combien sont à un vrai prix promo.
+  const pearlShops = usePearlShops('product_purchase', !!plan);
+  const nPromos = useMemo(() => {
+    if (!plan || !Array.isArray(pearlShops) || !pearlShops.length) return 0;
+    const fr = getTexts('fr');
+    const lines = m.activeLines || [];
+    const pearl = matchLines(lines, pearlShops, (k) => fr.ingredientName(k));
+    return promosReperees(chooseProducts(lines, pearl.byKey, 'value', {}));
+  }, [plan, pearlShops, m.activeLines]);
   const [swapKey, setSwapKey] = useState(null);
   // Réglage ouvert depuis la barre (foyer, regime, gouts, equipement) ou les repas de la semaine (repas).
   const [settingsKind, setSettingsKind] = useState(null);
@@ -529,6 +543,17 @@ export default function WeekScreen({
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         <View style={s.titleRow}>
+          {onBack ? (
+            <TouchableOpacity
+              onPress={onBack}
+              style={s.back}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.back')}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            >
+              <Ionicons name="chevron-back" size={24} color={T.ink} />
+            </TouchableOpacity>
+          ) : null}
           <View style={{ flex: 1 }}>
             <Text style={[s.big, compact && s.bigCompact]}>{t('week.title')}</Text>
             <Text style={s.sub}>{weekLabel(plan.weekStart, lang, t)}</Text>
@@ -568,6 +593,19 @@ export default function WeekScreen({
             />
           </View>
         </View>
+
+        {nPromos > 0 && onOpenShopRecipes ? (
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={onOpenShopRecipes}
+            style={s.promo}
+            accessibilityRole="button"
+          >
+            <Ionicons name="pricetag-outline" size={18} color={T.brandDark} />
+            <Text style={s.promoTxt}>{t('accueil.promos', { count: nPromos })}</Text>
+            <Ionicons name="chevron-forward" size={18} color={T.brandDark} />
+          </TouchableOpacity>
+        ) : null}
 
         {onOpenShared ? (
           <TouchableOpacity onPress={onOpenShared} style={s.barLink} accessibilityRole="button">
@@ -860,6 +898,17 @@ const s = StyleSheet.create({
   nextTxt: { color: T.brandDark, fontSize: 14, fontWeight: '600', lineHeight: 20 },
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
   titleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  back: { marginRight: 6, marginLeft: -4 },
+  promo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: T.brandSoft,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginTop: 12,
+  },
+  promoTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.brandDark, marginHorizontal: 10 },
   big: { fontFamily: SERIF, fontSize: 26, fontWeight: '400', color: T.ink, letterSpacing: -0.3 },
   bigCompact: { fontSize: 24 },
   sub: { fontSize: 14, color: T.muted, fontWeight: '600', marginTop: 2 },
