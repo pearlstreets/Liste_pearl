@@ -13,6 +13,7 @@ import ProgressPanel from './muscu/ProgressPanel';
 import WeekPanel from './muscu/WeekPanel';
 import WorkoutScreen from './muscu/WorkoutScreen';
 import { muscuComplete } from '../../lib/menus/muscu';
+import { takeMuscuResume } from '../../lib/menus/muscuResume';
 
 const TABS = ['semaine', 'programme', 'progres'];
 
@@ -29,7 +30,7 @@ function SaveBanner() {
 }
 
 function Hub({ settingsTick }) {
-  const { ready, t, profile, patchProfile, regenerate, program } = useMuscu();
+  const { ready, t, profile, patchProfile, regenerate, program, active } = useMuscu();
   const [tab, setTab] = useState('semaine');
   const [settings, setSettings] = useState(false);
   // Démarrage : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à « C'est parti », même quand
@@ -54,6 +55,14 @@ function Hub({ settingsTick }) {
     if (ready && !muscuComplete(profile)) setOnboarding(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
+
+  // Séance en cours au lancement de l'app (fermée, mise à jour, page rechargée) : rouverte une seule fois.
+  useEffect(() => {
+    if (!ready) return;
+    // Consommée dès le chargement, même sans séance (déjà enregistrée) : jamais rouverte plus tard.
+    if (takeMuscuResume() && active && muscuComplete(profile)) setWorkout(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, active]);
 
   useEffect(() => {
     if (!building) return;

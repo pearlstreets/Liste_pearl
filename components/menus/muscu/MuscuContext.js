@@ -33,7 +33,7 @@ import {
   applyKcalAdvice,
   undoKcalAdvice,
 } from '../../../lib/menus/muscu';
-import { skipDay, moveDay } from '../../../lib/menus/muscuMoves';
+import { skipDay, unskipDay, moveDay } from '../../../lib/menus/muscuMoves';
 import {
   ownedAt,
   nearestLoad,
@@ -53,6 +53,8 @@ import {
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 
 const Ctx = createContext(null);
+/** Barre olympique de salle à vide (kg), comme loads() de muscuSetup.js. */
+const GYM_BAR_KG = 20;
 
 export function MuscuProvider({ children, onOpenRecipe }) {
   const t = useT();
@@ -224,6 +226,12 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     (date) => patchProfile({ moves: skipDay(profileRef.current.moves, date, dateKey(Date.now())) }),
     [patchProfile]
   );
+  /** Annule « Passer » : la séance passée revient ce jour-là. */
+  const unskipSession = useCallback(
+    (date) =>
+      patchProfile({ moves: unskipDay(profileRef.current.moves, date, dateKey(Date.now())) }),
+    [patchProfile]
+  );
   /** Séance manquée déplacée du jour `from` au jour `to` (journée du programme `dayId`). */
   const moveSession = useCallback(
     (from, to, dayId) =>
@@ -281,7 +289,11 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   );
   const snapFor = useCallback(
     (where) => (exId, kg, dir) => {
-      if (where === 'salle') return kg;
+      if (where === 'salle') {
+        // En salle, une barre ne descend pas sous son poids à vide (20 kg) : la charge part de la barre seule.
+        const ex = exerciseById(exId);
+        return ex && ex.equip === 'barre' && kg < GYM_BAR_KG ? GYM_BAR_KG : kg;
+      }
       const l = loadFor(exId, kg, where, dir);
       return l ? l.kg : kg;
     },
@@ -453,6 +465,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       retrySave,
       addWaterGlass,
       skipSession,
+      unskipSession,
       moveSession,
       applyKcal,
       undoKcal,
@@ -493,6 +506,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       retrySave,
       addWaterGlass,
       skipSession,
+      unskipSession,
       moveSession,
       applyKcal,
       undoKcal,

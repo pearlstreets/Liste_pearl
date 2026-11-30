@@ -13,7 +13,7 @@ import { A, TYPE, Card, BlackButton, TextLink, InfoLine, Bar, IconBtn, ask } fro
 import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
-import { movedWeekPlan, weekDates, nextFreeDay } from '../../../lib/menus/muscuMoves';
+import { movedWeekPlan, weekDates, nextFreeDay, SKIP } from '../../../lib/menus/muscuMoves';
 
 const DAY_MS = 86400000;
 
@@ -72,6 +72,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     muscleName,
     addWaterGlass,
     skipSession,
+    unskipSession,
     moveSession,
   } = useMuscu();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
@@ -105,6 +106,15 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
   useEffect(() => {
     setSel(todayIdx);
   }, [todayIdx, monday]);
+
+  // Séance passée (« Passer ») ce jour-là : laquelle, pour la remettre (annulable).
+  const skipped = useMemo(() => {
+    const date = dates[sel];
+    if (doneByDay[sel] || !moves || moves[date] !== SKIP) return null;
+    const rest = { ...moves };
+    delete rest[date];
+    return movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, rest, monday)[sel] || null;
+  }, [sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday]);
 
   const isToday = sel === todayIdx;
   const isPast = sel < todayIdx;
@@ -316,11 +326,25 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
         ) : null}
       </Card>
     );
+  } else if (skipped) {
+    sessionBlock = (
+      <Card style={s.card}>
+        <Text style={TYPE.label}>{t('muscu.planning_skipped')}</Text>
+        <Text style={s.sessionName}>{dayName(skipped)}</Text>
+        <TextLink
+          label={t('muscu.planning_unskip')}
+          onPress={() => unskipSession(dates[sel])}
+          style={s.anyway}
+        />
+      </Card>
+    );
   } else {
     sessionBlock = (
       <Card style={s.card}>
         <Text style={TYPE.label}>{t('muscu.av_today_recovery')}</Text>
-        <Text style={s.sessionName}>{t('muscu.av_today_restSub')}</Text>
+        <Text style={s.sessionName}>
+          {isToday ? t('muscu.av_today_restSub') : t('muscu.planning_restSub')}
+        </Text>
         <View style={{ marginTop: 6 }}>
           <InfoLine
             first

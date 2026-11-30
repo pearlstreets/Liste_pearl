@@ -29,8 +29,8 @@ import {
   moveInProgram,
   estimateMinutes,
   dateKey,
-  weekPlan,
 } from '../../../lib/menus/muscuTraining';
+import { movedWeekPlan } from '../../../lib/menus/muscuMoves';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
 
@@ -116,8 +116,19 @@ export default function ProgramPanel() {
       const x = byDate[dateKey(whenOf(w).getTime())];
       if (x) doneIdx[w] = x;
     }
-    const plan = weekPlan(program, log, weekdays, todayIdx, doneIdx, dateKey(whenOf(0).getTime()));
-    const sorted = [...(weekdays || [])].sort((a, b) => a - b);
+    // Séances manquées déplacées ou passées (« Ma semaine ») comprises : les deux écrans disent pareil.
+    const plan = movedWeekPlan(
+      program,
+      log,
+      weekdays,
+      todayIdx,
+      doneIdx,
+      profile.moves,
+      whenOf(0).getTime()
+    );
+    const sorted = Object.keys(plan)
+      .map(Number)
+      .sort((a, b) => a - b);
     // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui.
     const upcoming = [
       ...sorted.filter((w) => w >= todayIdx),
@@ -137,7 +148,7 @@ export default function ProgramPanel() {
         order: n >= 0 ? n : 99,
       };
     });
-  }, [program, weekdays, log, lang, todayIdx, today]);
+  }, [program, weekdays, log, lang, todayIdx, today, profile.moves]);
 
   if (!program) {
     return (

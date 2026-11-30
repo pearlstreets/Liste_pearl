@@ -24,6 +24,7 @@ import MuscuScreen from './MuscuScreen';
 import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
+import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
 
 // Ordre du segment : Ma semaine, Recettes, Courses.
 const TABS = ['week', 'discover', 'shop', 'muscu'];
@@ -75,6 +76,21 @@ function Inner({ navigation }) {
     ouvrir();
     return onMenuReminderOpen(ouvrir);
   }, [ready, onboarded, recipeById]);
+
+  // Séance de muscu en cours au lancement : l'onglet Muscu s'ouvre (Muscu rouvre la séance).
+  useEffect(() => {
+    if (!ready || !onboarded) return undefined;
+    let vivant = true;
+    muscuResumeAtLaunch().then((ok) => {
+      if (vivant && ok && hasMuscuResume()) {
+        setStack([]);
+        setTab('muscu');
+      }
+    });
+    return () => {
+      vivant = false;
+    };
+  }, [ready, onboarded]);
 
   useEffect(() => {
     if (!focused) return undefined;

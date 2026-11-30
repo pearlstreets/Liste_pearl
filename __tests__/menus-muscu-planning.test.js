@@ -18,6 +18,7 @@ import {
   missedDays,
   nextFreeDay,
   skipDay,
+  unskipDay,
   moveDay,
   pruneMoves,
   weekDates,
@@ -119,6 +120,10 @@ describe('séances manquées', () => {
     const p3 = movedWeekPlan(program, [], WEEKDAYS, 2, {}, skipDay({}, dates[0], dates[2]), MONDAY);
     expect(p3[0]).toBeUndefined();
     expect(p3[2]).toEqual(plan[2]);
+    // « Passer » annulable : la séance revient ; un déplacement n'est pas touché par l'annulation.
+    const back = unskipDay(skipDay({}, dates[0], dates[2]), dates[0], dates[2]);
+    expect(movedWeekPlan(program, [], WEEKDAYS, 2, {}, back, MONDAY)).toEqual(plan);
+    expect(unskipDay(moves, dates[0], dates[2])).toEqual(moves);
   });
   test('journée inconnue (programme refait) : plan de base', () => {
     const base = weekPlan(program, [], WEEKDAYS, 2, {});
