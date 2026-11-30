@@ -3298,6 +3298,38 @@
         "sans-superflu": "Evitar compras supérfluas",
         "decouvrir": "Cozinhar e descobrir receitas"
       }
+    },
+    "avis": {
+      "titre": "Avaliações",
+      "sur5": "{{note}}/5",
+      "moyenneA11y": "Avaliação média {{note}} de 5, {{nombre}}",
+      "ligneA11y": "Avaliação {{n}} de 5: {{count}}",
+      "premier": "Seja o primeiro a dar a sua opinião",
+      "rediger": "Escrever uma avaliação",
+      "modifier": "Alterar a minha avaliação",
+      "utile": "Útil ({{count}})",
+      "vous": "Você",
+      "anonyme": "Membro da Pearl List",
+      "voirPlus": "Ver mais avaliações",
+      "feuilleTitre": "A sua opinião sobre esta receita",
+      "votreNote": "A sua nota",
+      "placeholder": "O que achou desta receita? (opcional)",
+      "publier": "Publicar",
+      "supprimer": "Eliminar a minha avaliação",
+      "supprimerTitre": "Eliminar a sua avaliação?",
+      "supprimerTexte": "A sua nota e o seu texto serão retirados desta receita.",
+      "choisirNote": "Escolha uma nota de 1 a 5 estrelas.",
+      "erreur": "Ocorreu um erro. Tente novamente.",
+      "erreurCompte": "As avaliações exigem uma conta de cliente Pearl Streets.",
+      "erreurLongueur": "O seu texto ultrapassa 1000 caracteres.",
+      "nombreNotes": "{{count}} avaliações",
+      "nombreNotes_one": "{{count}} avaliação",
+      "nombreNotes_many": "{{count}} avaliações",
+      "nombreNotes_other": "{{count}} avaliações",
+      "etoiles": "{{count}} estrelas",
+      "etoiles_one": "{{count}} estrela",
+      "etoiles_many": "{{count}} estrelas",
+      "etoiles_other": "{{count}} estrelas"
     }
   },
   "counts": {

@@ -3206,6 +3206,34 @@
         "sans-superflu": "หลีกเลี่ยงการซื้อของที่ไม่จำเป็น",
         "decouvrir": "ทำอาหารและค้นพบสูตรใหม่"
       }
+    },
+    "avis": {
+      "titre": "รีวิว",
+      "sur5": "{{note}}/5",
+      "moyenneA11y": "คะแนนเฉลี่ย {{note}} จาก 5, {{nombre}}",
+      "ligneA11y": "{{n}} ดาว: {{count}}",
+      "premier": "ร่วมเป็นคนแรกที่รีวิวสูตรนี้",
+      "rediger": "เขียนรีวิว",
+      "modifier": "แก้ไขรีวิวของฉัน",
+      "utile": "มีประโยชน์ ({{count}})",
+      "vous": "คุณ",
+      "anonyme": "สมาชิก Pearl List",
+      "voirPlus": "ดูรีวิวเพิ่มเติม",
+      "feuilleTitre": "รีวิวของคุณสำหรับสูตรนี้",
+      "votreNote": "คะแนนของคุณ",
+      "placeholder": "คุณคิดอย่างไรกับสูตรนี้ (ไม่บังคับ)",
+      "publier": "เผยแพร่",
+      "supprimer": "ลบรีวิวของฉัน",
+      "supprimerTitre": "ลบรีวิวของคุณใช่ไหม",
+      "supprimerTexte": "คะแนนและข้อความของคุณจะถูกนำออกจากสูตรนี้",
+      "choisirNote": "โปรดเลือกคะแนน 1 ถึง 5 ดาว",
+      "erreur": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+      "erreurCompte": "รีวิวต้องใช้บัญชีลูกค้า Pearl Streets",
+      "erreurLongueur": "ข้อความของคุณยาวเกิน 1000 ตัวอักษร",
+      "nombreNotes": "{{count}} คะแนน",
+      "nombreNotes_other": "{{count}} คะแนน",
+      "etoiles": "{{count}} ดาว",
+      "etoiles_other": "{{count}} ดาว"
     }
   },
   "counts": {
