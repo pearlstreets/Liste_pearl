@@ -3,7 +3,7 @@
     "name": "Pearl List",
     "slug": "pearl-list",
     "scheme": "pearl-list",
-    "version": "1.0.16",
+    "version": "1.0.17",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
