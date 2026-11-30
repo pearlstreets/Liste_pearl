@@ -42,6 +42,7 @@ import {
 import { GOALS, ADULT_AGE, memberNeeds } from '../../lib/menus/needs';
 import { defaultProfile, defaultPrefs } from '../../lib/menus/profile';
 import { useMenus } from './MenusContext';
+import Commercants from './Commercants';
 import useT from './useT';
 
 // Titre, texte et icône de chaque étape (lib/menus/parcours.js, questionnaireSteps).
@@ -68,6 +69,11 @@ const PAGES = {
     icon: 'flag-outline',
     title: 'questionnaire.p2Title',
     text: 'parcours.q.objectivesText',
+  },
+  commercants: {
+    icon: 'storefront-outline',
+    title: 'accueil.shopsTitle',
+    text: 'accueil.shopsText',
   },
   notifs: {
     icon: 'notifications-outline',
@@ -554,6 +560,7 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
               />
             </View>
           ) : null}
+          {key === 'commercants' ? <Commercants /> : null}
           {key === 'notifs' ? (
             <View style={s.notif}>
               <View style={s.notifIcon}>
