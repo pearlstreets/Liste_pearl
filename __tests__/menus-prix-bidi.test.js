@@ -5,11 +5,15 @@ jest.mock('react-native', () => ({
   Text: 'Text',
   TouchableOpacity: 'TouchableOpacity',
   StyleSheet: { create: (x) => x },
+  Platform: { OS: 'ios', select: (o) => o.ios ?? o.default },
 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k, i18n: {} }) }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/menus/RecipeVisual', () => 'RecipeVisual');
-jest.mock('../components/menus/theme', () => ({ T: {} }));
+jest.mock('../components/menus/theme', () => {
+  const vide = new Proxy({}, { get: () => 0 });
+  return { T: {}, TAILLES: vide, MARCHE: {}, SERIF: 'Georgia' };
+});
 
 const { isolerPrix } = require('../components/menus/MealCard');
 const { formatEur } = require('../lib/menus/pricing');
