@@ -178,3 +178,52 @@ describe('charge de départ', () => {
     expect(sets[0].kg % 2).toBe(0);
   });
 });
+
+describe('charge toujours proposée', () => {
+  const { fillLoads } = require('../lib/menus/muscuTraining');
+  const homme = { sex: 'm', weightKg: 80, level: 'debutant' };
+  const seance = (sets) => ({
+    id: 's1',
+    startedAt: 1.7e12,
+    exercises: [{ exId: 'squat', repsMin: 6, repsMax: 10, sets }],
+  });
+  it('remplit les séries sans charge (séance reprise d avant les charges de départ)', () => {
+    const s = fillLoads(
+      seance([
+        { kg: null, reps: 6, done: false },
+        { kg: 0, reps: 6, done: false },
+      ]),
+      homme
+    );
+    const kgs = s.exercises[0].sets.map((x) => x.kg);
+    expect(kgs[0]).toBeGreaterThan(0);
+    expect(kgs[1]).toBe(kgs[0]);
+  });
+  it('fiche sans poids : charge quand même, calée sur le matériel', () => {
+    const s = fillLoads(
+      seance([{ kg: null, reps: 6, done: false }]),
+      { sex: 'f' },
+      (id, kg) => Math.floor(kg / 5) * 5 || 5
+    );
+    expect(s.exercises[0].sets[0].kg % 5).toBe(0);
+    expect(s.exercises[0].sets[0].kg).toBeGreaterThan(0);
+  });
+  it('ne touche ni une séance complète, ni le poids du corps, ni la série reprise d une faite', () => {
+    const plein = seance([{ kg: 40, reps: 6, done: false }]);
+    expect(fillLoads(plein, homme)).toBe(plein);
+    const bw = {
+      id: 's',
+      startedAt: 1.7e12,
+      exercises: [{ exId: 'pompes', sets: [{ kg: 0, reps: 8 }] }],
+    };
+    expect(fillLoads(bw, homme)).toBe(bw);
+    const suite = fillLoads(
+      seance([
+        { kg: 30, reps: 6, done: true },
+        { kg: null, reps: 6, done: false },
+      ]),
+      homme
+    );
+    expect(suite.exercises[0].sets[1].kg).toBe(30);
+  });
+});

@@ -132,6 +132,8 @@ export default function RecipeEditScreen({ id, onClose }) {
       <ScrollView
         contentContainerStyle={s.body}
         keyboardShouldPersistTaps="handled"
+        // Étapes sur plusieurs lignes (pas de touche OK) : glisser vers le bas ferme le clavier.
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         {id ? null : (

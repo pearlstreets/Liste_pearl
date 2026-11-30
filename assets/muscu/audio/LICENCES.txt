@@ -8,3 +8,6 @@ Attribution text to show in the app credits:
 Engine: piper-tts (MIT license).
 
 MUSIC: music-loop.m4a is composed by us with numpy (pure synthesis, no samples). No third-party license.
+
+BEATS: tic.m4a (descente) and tac.m4a (montee) are created by us with numpy (pure synthesis, short damped tones,
+no samples). No third-party license.

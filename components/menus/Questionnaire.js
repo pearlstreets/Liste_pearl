@@ -476,6 +476,9 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
         ref={scroll}
         contentContainerStyle={s.body}
         keyboardShouldPersistTaps="handled"
+        // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
         <Text style={s.kicker}>{t('onboarding.step', { n: idx + 1, total: steps.length })}</Text>

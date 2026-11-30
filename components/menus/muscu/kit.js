@@ -12,8 +12,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-  InputAccessoryView,
-  Keyboard,
   ImageBackground,
   I18nManager,
 } from 'react-native';
@@ -291,13 +289,23 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
   const t = useT();
   const closeLabel = t('common.close');
   return (
-    <Modal visible={!!visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal
+      visible={!!visible}
+      transparent
+      animationType="slide"
+      statusBarTranslucent
+      onRequestClose={onClose}
+    >
+      {/* Clavier : toute la feuille remonte au-dessus du clavier (iOS et Android, la Modal plein écran
+          d'Android ne se redimensionne plus ; si elle le fait, le décalage calculé vaut 0). Une seule
+          correction à la fois : la liste dessous ne s'ajuste plus elle-même, sinon ses champs défilaient
+          hors de vue et la feuille paraissait disparaître. */}
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={[k.sheetWrap, { paddingTop: insets.top + 8 }]}
+        behavior="padding"
       >
         <Pressable
-          style={k.backdrop}
+          style={StyleSheet.absoluteFill}
           onPress={onClose}
           accessibilityRole="button"
           accessibilityLabel={closeLabel}
@@ -317,9 +325,9 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
             <IconBtn name="close" onPress={onClose} size={34} label={closeLabel} />
           </View>
           <ScrollView
-            style={full ? { flex: 1 } : { maxHeight: 520 }}
+            style={full ? { flex: 1 } : { maxHeight: 520, flexGrow: 0 }}
             keyboardShouldPersistTaps="handled"
-            automaticallyAdjustKeyboardInsets
+            keyboardDismissMode="none"
             showsVerticalScrollIndicator={false}
           >
             {children}
@@ -882,32 +890,24 @@ export function AskHost() {
 /** Identifiant de la barre « OK » au-dessus du clavier (iOS : le pavé numérique n'a pas de touche pour fermer). */
 export const KEYBOARD_DONE_ID = 'muscu-clavier-ok';
 
-/** Barre « OK » au-dessus du clavier, iOS seulement (Android : touche de validation du clavier). */
-export function KeyboardDoneBar({ label = 'OK' }) {
-  if (Platform.OS !== 'ios') return null;
-  return (
-    <InputAccessoryView nativeID={KEYBOARD_DONE_ID}>
-      <View style={k.kbBar}>
-        <TouchableOpacity
-          onPress={() => Keyboard.dismiss()}
-          hitSlop={10}
-          accessibilityRole="button"
-          style={k.kbBtn}
-        >
-          <Text maxFontSizeMultiplier={MAX_FONT} style={k.kbTxt}>
-            {label}
-          </Text>
-        </TouchableOpacity>
-      </View>
-    </InputAccessoryView>
-  );
+/**
+ * Ancienne barre « OK » au-dessus du clavier : un InputAccessoryView ne s'attache qu'au premier champ trouvé
+ * dans sa fenêtre, les autres champs (feuilles, séance) perdaient toute touche pour fermer le pavé
+ * numérique. Le bouton « OK » vient désormais de chaque champ (keyboardDone). Gardée vide pour les écrans
+ * qui la montent encore.
+ */
+export function KeyboardDoneBar() {
+  return null;
 }
 
-/** Propriétés à donner à chaque champ de saisie : barre « OK » (iOS) et touche « OK » (Android). */
+/**
+ * Propriétés à donner à chaque champ de saisie : bouton « OK » au-dessus du pavé numérique iOS (barre posée
+ * par React Native sur le champ lui-même, valable dans les Modal et les feuilles) et touche « OK » Android.
+ */
 export const keyboardDone = {
-  inputAccessoryViewID: KEYBOARD_DONE_ID,
   returnKeyType: 'done',
-  blurOnSubmit: true,
+  inputAccessoryViewButtonLabel: 'OK',
+  submitBehavior: 'blurAndSubmit',
 };
 
 /** Durée en secondes -> « 1:05 » ; avec heures -> « 1:02:05 ». */
@@ -1015,7 +1015,9 @@ export const k = StyleSheet.create({
   rowTitle: { fontSize: 16, fontWeight: '600', color: A.ink },
   rowSub: { fontSize: 14, color: A.muted, marginTop: 2, lineHeight: 19 },
   backdrop: { flex: 1, backgroundColor: 'rgba(20,33,26,0.45)' },
+  sheetWrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(20,33,26,0.45)' },
   sheet: {
+    flexShrink: 1,
     backgroundColor: A.bg,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
