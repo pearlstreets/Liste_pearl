@@ -33,10 +33,12 @@ import {
   applyKcalAdvice,
   undoKcalAdvice,
 } from '../../../lib/menus/muscu';
-import { skipDay, unskipDay, moveDay } from '../../../lib/menus/muscuMoves';
+import { skipDay, unskipDay, moveDay, unmoveDay } from '../../../lib/menus/muscuMoves';
 import {
   ownedAt,
   nearestLoad,
+  gymBarKg,
+  gymSnap,
   recoveryStatus,
   bestTrainingHours,
   weekdayOf,
@@ -53,8 +55,6 @@ import {
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 
 const Ctx = createContext(null);
-/** Barre olympique de salle à vide (kg), comme loads() de muscuSetup.js. */
-const GYM_BAR_KG = 20;
 
 export function MuscuProvider({ children, onOpenRecipe }) {
   const t = useT();
@@ -240,6 +240,14 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       }),
     [patchProfile]
   );
+  /** Annule un déplacement : la séance revient au jour `from` (dates 'AAAA-MM-JJ'). */
+  const unmoveSession = useCallback(
+    (from, to) =>
+      patchProfile({
+        moves: unmoveDay(profileRef.current.moves, from, to, dateKey(Date.now())),
+      }),
+    [patchProfile]
+  );
   /** Conseil des pesées : appliquer l'ajustement calorique, ou l'annuler. */
   const applyKcal = useCallback(
     () => patchProfile(applyKcalAdvice(profileRef.current, dateKey(Date.now()))),
@@ -283,16 +291,18 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     (exId, kg, where, dir) => {
       const ex = exerciseById(exId);
       if (!ex || !['halteres', 'barre', 'kettlebell'].includes(ex.equip)) return null;
-      return nearestLoad(ex.equip, kg, where === 'salle' ? null : profile.home, dir);
+      return where === 'salle'
+        ? nearestLoad(ex.equip, kg, null, dir, gymBarKg(ex.id))
+        : nearestLoad(ex.equip, kg, profile.home, dir);
     },
     [profile.home]
   );
   const snapFor = useCallback(
     (where) => (exId, kg, dir) => {
       if (where === 'salle') {
-        // En salle, une barre ne descend pas sous son poids à vide (20 kg) : la charge part de la barre seule.
-        const ex = exerciseById(exId);
-        return ex && ex.equip === 'barre' && kg < GYM_BAR_KG ? GYM_BAR_KG : kg;
+        // En salle, une barre ne descend pas sous son poids à vide (20 kg, barre EZ de 10 kg pour les
+        // isolations) : la charge part de la barre seule.
+        return gymSnap(exerciseById(exId), kg);
       }
       const l = loadFor(exId, kg, where, dir);
       return l ? l.kg : kg;
@@ -467,6 +477,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       skipSession,
       unskipSession,
       moveSession,
+      unmoveSession,
       applyKcal,
       undoKcal,
     }),
@@ -508,6 +519,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       skipSession,
       unskipSession,
       moveSession,
+      unmoveSession,
       applyKcal,
       undoKcal,
     ]

@@ -3021,6 +3021,7 @@
       "planning_skip": "跳过",
       "planning_skipped": "已跳过的训练",
       "planning_unskip": "恢复这次训练",
+      "planning_moved": "训练已改到{{day}}",
       "planning_restSub": "身体在休息时生长肌肉。",
       "planning_onDay": "改到{{day}}",
       "planning_todayAnyway": "仍然今天做",

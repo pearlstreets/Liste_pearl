@@ -22,6 +22,8 @@ import {
   moveDay,
   pruneMoves,
   weekDates,
+  movePairAt,
+  unmoveDay,
 } from '../lib/menus/muscuMoves';
 
 const homme = {
@@ -124,6 +126,21 @@ describe('séances manquées', () => {
     const back = unskipDay(skipDay({}, dates[0], dates[2]), dates[0], dates[2]);
     expect(movedWeekPlan(program, [], WEEKDAYS, 2, {}, back, MONDAY)).toEqual(plan);
     expect(unskipDay(moves, dates[0], dates[2])).toEqual(moves);
+  });
+  test('déplacement annulable depuis les deux jours', () => {
+    const base = movedWeekPlan(program, [], WEEKDAYS, 3, {}, null, MONDAY);
+    // Mercredi (2) manqué, jeudi (3) aujourd'hui : sa séance passe au samedi (5).
+    const moves = moveDay({}, dates[2], dates[5], base[2].id, dates[3]);
+    expect(movePairAt(moves, base, dates, 2)).toEqual({ from: 2, to: 5 });
+    expect(movePairAt(moves, base, dates, 5)).toEqual({ from: 2, to: 5 });
+    expect(movePairAt(moves, base, dates, 0)).toBeNull();
+    expect(movePairAt(skipDay({}, dates[0], dates[3]), base, dates, 0)).toBeNull();
+    const back = unmoveDay(moves, dates[2], dates[5], dates[3]);
+    expect(back).toEqual({});
+    expect(movedWeekPlan(program, [], WEEKDAYS, 3, {}, back, MONDAY)).toEqual(base);
+    // Un « Passer » d'un autre jour n'est pas touché.
+    const both = skipDay(moves, dates[0], dates[3]);
+    expect(unmoveDay(both, dates[2], dates[5], dates[3])).toEqual({ [dates[0]]: 'skip' });
   });
   test('journée inconnue (programme refait) : plan de base', () => {
     const base = weekPlan(program, [], WEEKDAYS, 2, {});

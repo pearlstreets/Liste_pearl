@@ -13,7 +13,13 @@ import { A, TYPE, Card, BlackButton, TextLink, InfoLine, Bar, IconBtn, ask } fro
 import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
-import { movedWeekPlan, weekDates, nextFreeDay, SKIP } from '../../../lib/menus/muscuMoves';
+import {
+  movedWeekPlan,
+  weekDates,
+  nextFreeDay,
+  movePairAt,
+  SKIP,
+} from '../../../lib/menus/muscuMoves';
 
 const DAY_MS = 86400000;
 
@@ -74,6 +80,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     skipSession,
     unskipSession,
     moveSession,
+    unmoveSession,
   } = useMuscu();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
@@ -99,9 +106,14 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     () => movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, moves, monday),
     [program, log, weekdays, todayIdx, doneByDay, moves, monday]
   );
-  // Jour d'entraînement : séance prévue (ou jour choisi sans programme), sauf séance passée.
+  // Jour d'entraînement : séance prévue ce jour-là (plan avec déplacements) ; sans programme, jour choisi
+  // sauf séance passée ou déplacée.
+  const hasProgram = !!(program && program.days && program.days.length);
   const trainAt = (i) =>
-    !!planned[i] || (weekdays.includes(i) && !(moves && moves[dates[i]] === 'rest'));
+    hasProgram
+      ? !!planned[i]
+      : weekdays.includes(i) &&
+        !(moves && (moves[dates[i]] === 'rest' || moves[dates[i]] === SKIP));
 
   useEffect(() => {
     setSel(todayIdx);
@@ -116,11 +128,26 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     return movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, rest, monday)[sel] || null;
   }, [sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday]);
 
+  // Séance déplacée qui touche ce jour (origine ou jour qui la reçoit), pour la remettre (annulable).
+  const pair = useMemo(() => {
+    if (!moves) return null;
+    const base = movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, null, monday);
+    const pr = movePairAt(moves, base, dates, sel);
+    return pr && !doneByDay[pr.to] && !(active && pr.to === todayIdx) ? pr : null;
+  }, [sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday, active]);
+  const unmove = () => {
+    unmoveSession(dates[pair.from], dates[pair.to]);
+    setSel(pair.from);
+  };
+
   const isToday = sel === todayIdx;
   const isPast = sel < todayIdx;
   const done = doneByDay[sel] || null;
   const session = planned[sel] || null;
-  const isTrainDay = trainAt(sel) || !!done;
+  // Séance manquée (jour passé, prévue, pas faite) : la faire aujourd'hui, ou la passer.
+  const missed = isPast && !done && !!session;
+  // Nutrition et journée heure par heure : jour de repos si la séance est manquée, passée ou déplacée.
+  const isTrainDay = !!done || (trainAt(sel) && !missed);
   const dayLabel = t(`days.long.${sel}`);
 
   // Séries prescrites de la séance prévue (charges calées sur le matériel du lieu).
@@ -139,8 +166,6 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     onOpenWorkout();
   };
 
-  // Séance manquée (jour passé, prévue, pas faite) : la faire aujourd'hui, ou la passer.
-  const missed = isPast && !done && !!session;
   // Aujourd'hui libre seulement sans séance déjà prévue : sinon elle serait écrasée et perdue.
   const todayFree = !active && !doneByDay[todayIdx] && !planned[todayIdx];
   const freeIdx = missed ? nextFreeDay(planned, doneByDay, todayIdx) : -1;
@@ -324,6 +349,19 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
             style={s.anyway}
           />
         ) : null}
+        {pair && pair.to === sel ? (
+          <TextLink label={t('muscu.planning_unskip')} onPress={unmove} style={s.anyway} />
+        ) : null}
+      </Card>
+    );
+  } else if (pair && pair.from === sel && planned[pair.to]) {
+    sessionBlock = (
+      <Card style={s.card}>
+        <Text style={TYPE.label}>
+          {t('muscu.planning_moved', { day: t(`days.long.${pair.to}`) })}
+        </Text>
+        <Text style={s.sessionName}>{dayName(planned[pair.to])}</Text>
+        <TextLink label={t('muscu.planning_unskip')} onPress={unmove} style={s.anyway} />
       </Card>
     );
   } else if (skipped) {
@@ -420,7 +458,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
         dayTraining={isTrainDay}
         isToday={isToday}
         dayLabel={dayLabel}
-        sessionDay={session || done || undefined}
+        sessionDay={isTrainDay ? session || done || undefined : undefined}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>

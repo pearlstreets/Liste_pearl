@@ -3021,6 +3021,7 @@
       "planning_skip": "ข้าม",
       "planning_skipped": "ข้ามการฝึกแล้ว",
       "planning_unskip": "นำการฝึกกลับมา",
+      "planning_moved": "ย้ายการฝึกไปวัน{{day}}",
       "planning_restSub": "ร่างกายสร้างกล้ามเนื้อระหว่างการพักผ่อน",
       "planning_onDay": "ทำวัน{{day}}",
       "planning_todayAnyway": "วันนี้อยู่ดี",

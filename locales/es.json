@@ -3107,6 +3107,7 @@
       "planning_skip": "Omitir",
       "planning_skipped": "Sesión saltada",
       "planning_unskip": "Recuperar la sesión",
+      "planning_moved": "Sesión movida al {{day}}",
       "planning_restSub": "Su cuerpo construye músculo durante el descanso.",
       "planning_onDay": "Hacerla el {{day}}",
       "planning_todayAnyway": "Hoy de todos modos",

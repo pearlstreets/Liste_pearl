@@ -3083,6 +3083,7 @@
       "planning_skip": "Skip",
       "planning_skipped": "Session skipped",
       "planning_unskip": "Bring the session back",
+      "planning_moved": "Session moved to {{day}}",
       "planning_restSub": "Your body builds muscle while you rest.",
       "planning_onDay": "Do it on {{day}}",
       "planning_todayAnyway": "Today anyway",

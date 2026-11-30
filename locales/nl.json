@@ -3081,6 +3081,7 @@
       "planning_skip": "Overslaan",
       "planning_skipped": "Training overgeslagen",
       "planning_unskip": "Training terugzetten",
+      "planning_moved": "Training verplaatst naar {{day}}",
       "planning_restSub": "Uw lichaam bouwt spieren op tijdens de rust.",
       "planning_onDay": "Op {{day}} doen",
       "planning_todayAnyway": "Toch vandaag",

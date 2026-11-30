@@ -3107,6 +3107,7 @@
       "planning_skip": "Pular",
       "planning_skipped": "Treino pulado",
       "planning_unskip": "Recuperar o treino",
+      "planning_moved": "Treino movido para {{day}}",
       "planning_restSub": "O seu corpo constrói músculo durante o descanso.",
       "planning_onDay": "Fazer na {{day}}",
       "planning_todayAnyway": "Hoje mesmo assim",

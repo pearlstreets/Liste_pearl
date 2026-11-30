@@ -3107,6 +3107,7 @@
       "planning_skip": "Salta",
       "planning_skipped": "Allenamento saltato",
       "planning_unskip": "Ripristina l'allenamento",
+      "planning_moved": "Allenamento spostato a {{day}}",
       "planning_restSub": "Il Suo corpo costruisce muscolo durante il riposo.",
       "planning_onDay": "Farla {{day}}",
       "planning_todayAnyway": "Oggi comunque",

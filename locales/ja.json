@@ -3021,6 +3021,7 @@
       "planning_skip": "スキップ",
       "planning_skipped": "スキップしたトレーニング",
       "planning_unskip": "トレーニングを戻す",
+      "planning_moved": "{{day}}に移動したトレーニング",
       "planning_restSub": "筋肉は休息中に作られます。",
       "planning_onDay": "{{day}}にやる",
       "planning_todayAnyway": "それでも今日やる",

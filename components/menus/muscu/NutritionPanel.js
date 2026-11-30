@@ -434,6 +434,21 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             />
           </View>
         ) : null}
+        {/* Ajustement appliqué aujourd'hui : confirmation et « Annuler » sur place (comme dans le détail). */}
+        {isToday && undoable && v.kcalOffsetDate === today ? (
+          <View style={{ marginTop: 12 }}>
+            <Text style={s.trendAdvice}>
+              {t('muscu.planning_kcalApplied', {
+                n: (v.kcalOffset > 0 ? '+' : '') + fmt(v.kcalOffset),
+              })}
+            </Text>
+            <TextLink
+              label={t('muscu.wk_cancel')}
+              onPress={undoKcal}
+              style={{ marginTop: 6, alignSelf: 'flex-start' }}
+            />
+          </View>
+        ) : null}
       </Card>
 
       <Text style={s.dayHead}>

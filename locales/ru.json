@@ -3193,6 +3193,7 @@
       "planning_skip": "Пропустить",
       "planning_skipped": "Тренировка пропущена",
       "planning_unskip": "Вернуть тренировку",
+      "planning_moved": "Тренировка перенесена, {{day}}",
       "planning_restSub": "Ваше тело наращивает мышцы во время отдыха.",
       "planning_onDay": "Сделать: {{day}}",
       "planning_todayAnyway": "Всё равно сегодня",

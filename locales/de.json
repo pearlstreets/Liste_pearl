@@ -3079,6 +3079,7 @@
       "planning_skip": "Überspringen",
       "planning_skipped": "Training übersprungen",
       "planning_unskip": "Training zurückholen",
+      "planning_moved": "Training auf {{day}} verschoben",
       "planning_restSub": "Ihr Körper baut Muskeln in der Ruhe auf.",
       "planning_onDay": "Am {{day}} machen",
       "planning_todayAnyway": "Trotzdem heute",

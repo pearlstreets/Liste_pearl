@@ -3101,6 +3101,7 @@
       "planning_skip": "Passer",
       "planning_skipped": "Séance passée",
       "planning_unskip": "Remettre la séance",
+      "planning_moved": "Séance déplacée au {{day}}",
       "planning_restSub": "Votre corps construit le muscle pendant le repos.",
       "planning_onDay": "La faire {{day}}",
       "planning_todayAnyway": "Aujourd'hui quand même",

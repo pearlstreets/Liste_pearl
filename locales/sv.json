@@ -3079,6 +3079,7 @@
       "planning_skip": "Hoppa över",
       "planning_skipped": "Pass överhoppat",
       "planning_unskip": "Ta tillbaka passet",
+      "planning_moved": "Passet flyttat till {{day}}",
       "planning_restSub": "Er kropp bygger muskler under vilan.",
       "planning_onDay": "Gör det på {{day}}",
       "planning_todayAnyway": "I dag ändå",

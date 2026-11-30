@@ -3293,6 +3293,7 @@
       "planning_skip": "تخطي",
       "planning_skipped": "حصة تم تخطيها",
       "planning_unskip": "إعادة الحصة",
+      "planning_moved": "تم نقل الحصة إلى يوم {{day}}",
       "planning_restSub": "جسمك يبني العضلات أثناء الراحة.",
       "planning_onDay": "القيام بها يوم {{day}}",
       "planning_todayAnyway": "اليوم على أي حال",
