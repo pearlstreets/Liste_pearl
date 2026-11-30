@@ -2,6 +2,7 @@
 // suivants, dernière série, fin) et musique de fond en boucle. expo-audio n'existe que dans certains binaires :
 // il est chargé à l'essai, comme dans services/cookAlerts.js, et sans lui (ou sur le web) tout reste muet,
 // sans jamais lever. Musique et voix se coupent séparément, le choix est gardé sur l'appareil (meta).
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { AUDIO } from '../lib/menus/muscuAnim';
 import { loadMeta, setMeta } from '../lib/menus/storage';
@@ -124,4 +125,58 @@ export async function saveSoundPrefs({ music, voice }) {
   try {
     await setMeta({ muscuMusic: !!music, muscuVoice: !!voice });
   } catch {}
+}
+
+// Un seul état Musique / Voix pour toute la séance (lecteur plein écran, écran portrait, feuille Musique) :
+// lu une fois sur l'appareil, partagé en mémoire, chaque changement est écrit dans meta, dans l'ordre.
+let prefsPartagees = null; // { music, voice } une fois lus
+let lecturePrefs = null;
+let ecriturePrefs = Promise.resolve();
+const abonnesPrefs = new Set();
+const prevenir = () => abonnesPrefs.forEach((f) => f(prefsPartagees));
+
+/** Réglages partagés : lus sur l'appareil au premier appel, puis gardés en mémoire. */
+export function readSoundPrefs() {
+  if (prefsPartagees) return Promise.resolve(prefsPartagees);
+  if (!lecturePrefs)
+    lecturePrefs = loadSoundPrefs().then((p) => {
+      // Un choix fait pendant la lecture l'emporte sur la valeur lue.
+      if (!prefsPartagees) prefsPartagees = p;
+      prevenir();
+      return prefsPartagees;
+    });
+  return lecturePrefs;
+}
+
+/** Allume ou coupe « music » ou « voice », pour tous les écrans, et le garde sur l'appareil. */
+export function toggleSoundPref(k) {
+  const base = prefsPartagees || { music: true, voice: true };
+  prefsPartagees = { ...base, [k]: !base[k] };
+  const p = prefsPartagees;
+  ecriturePrefs = ecriturePrefs.then(() => saveSoundPrefs(p));
+  prevenir();
+  return ecriturePrefs;
+}
+
+/** Hook : { music, voice, ready } partagés, et toggle(k). */
+export function useSoundPrefs() {
+  const [p, setP] = useState(prefsPartagees);
+  useEffect(() => {
+    abonnesPrefs.add(setP);
+    readSoundPrefs().then(setP);
+    return () => abonnesPrefs.delete(setP);
+  }, []);
+  return {
+    music: p ? p.music : true,
+    voice: p ? p.voice : true,
+    ready: !!p,
+    toggle: toggleSoundPref,
+  };
+}
+
+/** Tests : oublie l'état partagé. */
+export function resetSoundPrefsForTests() {
+  prefsPartagees = null;
+  lecturePrefs = null;
+  ecriturePrefs = Promise.resolve();
 }
