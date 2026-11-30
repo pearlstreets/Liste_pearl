@@ -3272,6 +3272,33 @@
         "sans-superflu": "Avoid unnecessary purchases",
         "decouvrir": "Cook and discover recipes"
       }
+    },
+    "accueil": {
+      "hello": "Hello!",
+      "helloName": "Hello {{name}}!",
+      "howMany": "How many meals would you like to prepare?",
+      "go": "Let's go!",
+      "myMenu": "My menu",
+      "aislesText": "Would you like to start shopping without using our recipes?",
+      "aislesLink": "Go to the aisles",
+      "budgetTitle": "Your menu based on your budget",
+      "budgetNow": "Currently {{price}} per week",
+      "budgetStart": "Start",
+      "selection": "Selection",
+      "seeSelection": "See the selection",
+      "shopsTitle": "Your local shops near you",
+      "shopsText": "Pearl Streets shops near you that sell food. Tap one to discover it.",
+      "shopsNone": "No Pearl Streets food shop is listed near this postcode yet. You can continue.",
+      "postalAsk": "Enter my postcode",
+      "postalChange": "Change postcode",
+      "postalPlaceholder": "Postcode",
+      "postalOk": "OK",
+      "modeBoth": "Pickup or delivery",
+      "modePickup": "In-store pickup",
+      "modeDelivery": "Delivery",
+      "promos": "{{count}} products on promotion found for your menu",
+      "promos_one": "{{count}} product on promotion found for your menu",
+      "promos_other": "{{count}} products on promotion found for your menu"
     }
   },
   "counts": {

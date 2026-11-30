@@ -3268,6 +3268,33 @@
         "sans-superflu": "Undvika onödiga köp",
         "decouvrir": "Laga mat och upptäcka recept"
       }
+    },
+    "accueil": {
+      "hello": "Hej!",
+      "helloName": "Hej {{name}}!",
+      "howMany": "Hur många måltider vill ni laga?",
+      "go": "Nu kör vi!",
+      "myMenu": "Min meny",
+      "aislesText": "Vill ni börja handla utan att gå via våra recept?",
+      "aislesLink": "Gå till hyllorna",
+      "budgetTitle": "Er meny utifrån er budget",
+      "budgetNow": "För närvarande {{price}} per vecka",
+      "budgetStart": "Starta",
+      "selection": "Urval",
+      "seeSelection": "Se urvalet",
+      "shopsTitle": "Era handlare nära er",
+      "shopsText": "Pearl Streets butiker nära er som säljer livsmedel. Tryck på en butik för att upptäcka den.",
+      "shopsNone": "Det finns ännu ingen Pearl Streets livsmedelsbutik nära detta postnummer. Ni kan fortsätta.",
+      "postalAsk": "Ange mitt postnummer",
+      "postalChange": "Ändra postnummer",
+      "postalPlaceholder": "Postnummer",
+      "postalOk": "OK",
+      "modeBoth": "Hämtning eller leverans",
+      "modePickup": "Hämtning i butik",
+      "modeDelivery": "Leverans",
+      "promos": "{{count}} produkter på kampanj hittade för er meny",
+      "promos_one": "{{count}} produkt på kampanj hittad för er meny",
+      "promos_other": "{{count}} produkter på kampanj hittade för er meny"
     }
   },
   "counts": {

@@ -3206,6 +3206,32 @@
         "sans-superflu": "避免不必要的购买",
         "decouvrir": "下厨并发现新食谱"
       }
+    },
+    "accueil": {
+      "hello": "您好！",
+      "helloName": "{{name}}，您好！",
+      "howMany": "您想准备几餐？",
+      "go": "开始吧！",
+      "myMenu": "我的菜单",
+      "aislesText": "您想不看我们的食谱直接开始购物吗？",
+      "aislesLink": "前往货架",
+      "budgetTitle": "根据您的预算定制菜单",
+      "budgetNow": "目前每周 {{price}}",
+      "budgetStart": "开始",
+      "selection": "精选",
+      "seeSelection": "查看精选",
+      "shopsTitle": "您附近的商家",
+      "shopsText": "您附近出售食品的 Pearl Streets 商店。点击即可了解。",
+      "shopsNone": "此邮政编码附近暂无 Pearl Streets 食品商店。您可以继续下一步。",
+      "postalAsk": "填写我的邮政编码",
+      "postalChange": "更改邮政编码",
+      "postalPlaceholder": "邮政编码",
+      "postalOk": "确定",
+      "modeBoth": "自取或配送",
+      "modePickup": "到店自取",
+      "modeDelivery": "配送",
+      "promos": "已为您的菜单找到 {{count}} 件促销商品",
+      "promos_other": "已为您的菜单找到 {{count}} 件促销商品"
     }
   },
   "counts": {

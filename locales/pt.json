@@ -3298,6 +3298,34 @@
         "sans-superflu": "Evitar compras supérfluas",
         "decouvrir": "Cozinhar e descobrir receitas"
       }
+    },
+    "accueil": {
+      "hello": "Olá!",
+      "helloName": "Olá, {{name}}!",
+      "howMany": "Quantas refeições deseja preparar?",
+      "go": "Vamos lá!",
+      "myMenu": "O meu menu",
+      "aislesText": "Deseja começar as compras sem passar pelas nossas receitas?",
+      "aislesLink": "Ir para os corredores",
+      "budgetTitle": "O seu menu de acordo com o seu orçamento",
+      "budgetNow": "Atualmente {{price}} por semana",
+      "budgetStart": "Começar",
+      "selection": "Seleção",
+      "seeSelection": "Ver a seleção",
+      "shopsTitle": "Os seus comerciantes perto de si",
+      "shopsText": "Lojas Pearl Streets perto de si que vendem alimentos. Toque numa para a descobrir.",
+      "shopsNone": "Ainda não há nenhuma loja alimentar Pearl Streets perto deste código postal. Pode continuar.",
+      "postalAsk": "Indicar o meu código postal",
+      "postalChange": "Alterar o código postal",
+      "postalPlaceholder": "Código postal",
+      "postalOk": "OK",
+      "modeBoth": "Levantamento ou entrega",
+      "modePickup": "Levantamento na loja",
+      "modeDelivery": "Entrega",
+      "promos": "{{count}} produtos em promoção encontrados para o seu menu",
+      "promos_one": "{{count}} produto em promoção encontrado para o seu menu",
+      "promos_many": "{{count}} produtos em promoção encontrados para o seu menu",
+      "promos_other": "{{count}} produtos em promoção encontrados para o seu menu"
     }
   },
   "counts": {

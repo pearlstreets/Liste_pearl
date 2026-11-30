@@ -3270,6 +3270,33 @@
         "sans-superflu": "Overbodige aankopen vermijden",
         "decouvrir": "Koken en recepten ontdekken"
       }
+    },
+    "accueil": {
+      "hello": "Hallo!",
+      "helloName": "Hallo {{name}}!",
+      "howMany": "Hoeveel maaltijden wilt u bereiden?",
+      "go": "Daar gaan we!",
+      "myMenu": "Mijn menu",
+      "aislesText": "Wilt u met boodschappen beginnen zonder onze recepten?",
+      "aislesLink": "Naar de schappen",
+      "budgetTitle": "Uw menu op basis van uw budget",
+      "budgetNow": "Momenteel {{price}} per week",
+      "budgetStart": "Starten",
+      "selection": "Selectie",
+      "seeSelection": "Selectie bekijken",
+      "shopsTitle": "Uw winkels in de buurt",
+      "shopsText": "Pearl Streets winkels bij u in de buurt die levensmiddelen verkopen. Tik op een winkel om hem te ontdekken.",
+      "shopsNone": "Er staat nog geen Pearl Streets levensmiddelenwinkel bij deze postcode. U kunt verdergaan.",
+      "postalAsk": "Mijn postcode invullen",
+      "postalChange": "Postcode wijzigen",
+      "postalPlaceholder": "Postcode",
+      "postalOk": "OK",
+      "modeBoth": "Afhalen of bezorgen",
+      "modePickup": "Afhalen in de winkel",
+      "modeDelivery": "Bezorging",
+      "promos": "{{count}} producten in de aanbieding gevonden voor uw menu",
+      "promos_one": "{{count}} product in de aanbieding gevonden voor uw menu",
+      "promos_other": "{{count}} producten in de aanbieding gevonden voor uw menu"
     }
   },
   "counts": {

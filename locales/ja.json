@@ -3206,6 +3206,32 @@
         "sans-superflu": "無駄な買い物を避ける",
         "decouvrir": "料理して新しいレシピを見つける"
       }
+    },
+    "accueil": {
+      "hello": "こんにちは！",
+      "helloName": "{{name}}さん、こんにちは！",
+      "howMany": "何食分の料理を準備しますか？",
+      "go": "はじめましょう！",
+      "myMenu": "マイメニュー",
+      "aislesText": "レシピを使わずにお買い物を始めますか？",
+      "aislesLink": "売り場へ移動",
+      "budgetTitle": "ご予算に合わせたメニュー",
+      "budgetNow": "現在 週{{price}}",
+      "budgetStart": "はじめる",
+      "selection": "セレクション",
+      "seeSelection": "セレクションを見る",
+      "shopsTitle": "お近くのお店",
+      "shopsText": "食料品を販売しているお近くの Pearl Streets のお店です。タップすると詳細をご覧いただけます。",
+      "shopsNone": "この郵便番号の近くには、まだ Pearl Streets の食料品店が登録されていません。次へお進みください。",
+      "postalAsk": "郵便番号を入力",
+      "postalChange": "郵便番号を変更",
+      "postalPlaceholder": "郵便番号",
+      "postalOk": "OK",
+      "modeBoth": "受け取りまたは配達",
+      "modePickup": "店舗での受け取り",
+      "modeDelivery": "配達",
+      "promos": "メニュー用のセール商品が{{count}}点見つかりました",
+      "promos_other": "メニュー用のセール商品が{{count}}点見つかりました"
     }
   },
   "counts": {

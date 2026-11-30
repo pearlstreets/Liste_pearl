@@ -3292,6 +3292,34 @@
         "sans-superflu": "Éviter les achats superflus",
         "decouvrir": "Cuisiner et découvrir des recettes"
       }
+    },
+    "accueil": {
+      "hello": "Bonjour !",
+      "helloName": "Bonjour {{name}} !",
+      "howMany": "Combien de repas voulez-vous préparer ?",
+      "go": "C'est parti !",
+      "myMenu": "Mon menu",
+      "aislesText": "Vous voulez commencer vos courses sans passer par nos recettes ?",
+      "aislesLink": "Aller dans les rayons",
+      "budgetTitle": "Votre menu en fonction de votre budget",
+      "budgetNow": "Actuellement {{price}} par semaine",
+      "budgetStart": "Démarrer",
+      "selection": "Sélection",
+      "seeSelection": "Voir la sélection",
+      "shopsTitle": "Vos commerçants près de chez vous",
+      "shopsText": "Les boutiques Pearl Streets proches de chez vous qui vendent des produits alimentaires. Touchez-en une pour la découvrir.",
+      "shopsNone": "Aucune boutique alimentaire Pearl Streets n'est encore référencée près de ce code postal. Vous pouvez passer à la suite.",
+      "postalAsk": "Indiquer mon code postal",
+      "postalChange": "Changer de code postal",
+      "postalPlaceholder": "Code postal",
+      "postalOk": "OK",
+      "modeBoth": "Retrait ou livraison",
+      "modePickup": "Retrait en boutique",
+      "modeDelivery": "Livraison",
+      "promos": "{{count}} produits en promo repérés pour votre menu",
+      "promos_one": "{{count}} produit en promo repéré pour votre menu",
+      "promos_many": "{{count}} produits en promo repérés pour votre menu",
+      "promos_other": "{{count}} produits en promo repérés pour votre menu"
     }
   },
   "counts": {

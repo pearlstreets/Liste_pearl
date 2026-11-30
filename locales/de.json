@@ -3268,6 +3268,33 @@
         "sans-superflu": "Unnötige Einkäufe vermeiden",
         "decouvrir": "Kochen und Rezepte entdecken"
       }
+    },
+    "accueil": {
+      "hello": "Hallo!",
+      "helloName": "Hallo {{name}}!",
+      "howMany": "Wie viele Mahlzeiten möchten Sie zubereiten?",
+      "go": "Los geht's!",
+      "myMenu": "Mein Menü",
+      "aislesText": "Möchten Sie Ihren Einkauf ohne unsere Rezepte beginnen?",
+      "aislesLink": "Zu den Regalen",
+      "budgetTitle": "Ihr Menü passend zu Ihrem Budget",
+      "budgetNow": "Derzeit {{price}} pro Woche",
+      "budgetStart": "Starten",
+      "selection": "Auswahl",
+      "seeSelection": "Auswahl ansehen",
+      "shopsTitle": "Ihre Händler in Ihrer Nähe",
+      "shopsText": "Pearl Streets Geschäfte in Ihrer Nähe, die Lebensmittel verkaufen. Tippen Sie auf eines, um es zu entdecken.",
+      "shopsNone": "In der Nähe dieser Postleitzahl ist noch kein Pearl Streets Lebensmittelgeschäft eingetragen. Sie können fortfahren.",
+      "postalAsk": "Meine Postleitzahl angeben",
+      "postalChange": "Postleitzahl ändern",
+      "postalPlaceholder": "Postleitzahl",
+      "postalOk": "OK",
+      "modeBoth": "Abholung oder Lieferung",
+      "modePickup": "Abholung im Geschäft",
+      "modeDelivery": "Lieferung",
+      "promos": "{{count}} Angebote für Ihr Menü gefunden",
+      "promos_one": "{{count}} Angebot für Ihr Menü gefunden",
+      "promos_other": "{{count}} Angebote für Ihr Menü gefunden"
     }
   },
   "counts": {
