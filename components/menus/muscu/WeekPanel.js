@@ -314,6 +314,8 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
             count: session.exercises.length,
           })}
         </Text>
+        {/* Commencer : sous le nom de la séance, visible sans défiler (au-dessus de la barre d'onglets) */}
+        {isToday ? <BlackButton label={t('muscu.wk_start')} onPress={go} style={s.btn} /> : null}
         <View style={s.exList}>
           {lines.map(({ p, n, reps, kg }, i) => (
             <TouchableOpacity
@@ -342,7 +344,6 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
             </TouchableOpacity>
           ))}
         </View>
-        {isToday ? <BlackButton label={t('muscu.wk_start')} onPress={go} style={s.btn} /> : null}
         {missed && (todayFree || freeIdx >= 0) ? (
           <BlackButton
             label={

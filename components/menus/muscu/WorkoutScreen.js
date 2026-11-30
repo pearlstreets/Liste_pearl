@@ -33,6 +33,7 @@ import {
   ProgressSegments,
   RingTimer,
   MuscleTag,
+  ChipToggle,
   ask as askNative,
   keyboardDone,
 } from './kit';
@@ -42,6 +43,7 @@ import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
 import AnimLoop from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
+import { muscuAudioAvailable, useSoundPrefs } from '../../../services/muscuAudio';
 import {
   compareWithLast,
   inheritedKg,
@@ -440,9 +442,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
   const [busy, setBusy] = useState(false);
   const [music, setMusic] = useState(false);
+  // Musique de fond et voix du lecteur : même état que le lecteur plein écran, gardé sur l'appareil.
+  const sound = muscuAudioAvailable();
+  const sndPrefs = useSoundPrefs();
   const [less, setLess] = useState(null); // { i, j, reps, kg, needKg }
   const [player, setPlayer] = useState(false);
-  // Le repos qui démarre est amené à l'écran (sinon caché sous « C'est fait » sur un petit écran).
+  // Série validée : la vue revient en haut, l'animation reste entière à l'écran.
   const scrollRef = useRef(null);
   const restScroll = useRef(false);
 
@@ -620,9 +625,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     }
     const sec = Math.max(5, x.rest || 90);
     setRest({ end: Date.now() + sec * 1000, total: sec, fromI: i, at: Date.now() });
-    // La ligne de repos (anneau, +15 s, Passer) amenée à l'écran dès qu'elle est posée.
+    // La vue revient en haut (animation entière), aussi après la mise en page de la ligne de repos.
     restScroll.current = true;
-    setTimeout(() => scrollRef.current && scrollRef.current.scrollToEnd({ animated: true }), 80);
+    setTimeout(() => scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: true }), 80);
   };
 
   const cursor = findCursor(active);
@@ -857,7 +862,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             {t('muscu.av_wk_of', { n: vcur ? vcur.i + 1 : exCount, total: exCount })}
           </Text>
           <IconBtn
-            name="musical-notes-outline"
+            name={
+              sound && sndPrefs.ready && !sndPrefs.music
+                ? 'volume-mute-outline'
+                : 'musical-notes-outline'
+            }
             onPress={() => setMusic(true)}
             label={t('muscu.v2_music')}
             size={34}
@@ -877,7 +886,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           onContentSizeChange={() => {
             if (!restScroll.current || !scrollRef.current) return;
             restScroll.current = false;
-            scrollRef.current.scrollToEnd({ animated: true });
+            scrollRef.current.scrollTo({ y: 0, animated: true });
           }}
           style={{ flex: 1 }}
           contentContainerStyle={s.content}
@@ -1121,6 +1130,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         {/* Musique : ouvre l'app choisie, la séance reste ouverte */}
         <Sheet visible={music} onClose={() => setMusic(false)} title={t('muscu.v2_music')}>
           <View>
+            {sound ? (
+              <View style={s.sndRow}>
+                <ChipToggle
+                  label={t('muscu.snd_music')}
+                  on={sndPrefs.music}
+                  onPress={() => sndPrefs.toggle('music')}
+                />
+                <ChipToggle
+                  label={t('muscu.snd_voice')}
+                  on={sndPrefs.voice}
+                  onPress={() => sndPrefs.toggle('voice')}
+                  style={{ marginLeft: 8 }}
+                />
+              </View>
+            ) : null}
             {MUSIC.filter((m) => !m.ios || Platform.OS === 'ios').map((m) => (
               <Row key={m.key} icon={m.icon} title={m.name} onPress={() => openMusic(m)} />
             ))}
@@ -1264,6 +1288,7 @@ const s = StyleSheet.create({
   },
   tipBox: { paddingBottom: 8 },
   tipTxt: { ...TYPE.body, marginTop: 10, marginBottom: 6 },
+  sndRow: { flexDirection: 'row', paddingBottom: 12, paddingHorizontal: 4 },
   musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingHorizontal: 4 },
   musicHintTxt: { flex: 1, fontSize: 13, color: A.muted, marginLeft: 6, lineHeight: 18 },
   sumWrap: { flex: 1 },
