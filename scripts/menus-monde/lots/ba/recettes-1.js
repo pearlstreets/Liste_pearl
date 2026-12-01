@@ -338,9 +338,9 @@ module.exports = [
   },
   {
     id: 'ustipci-beignets-bosniaques-creme-feta',
-    course: 'petit-dejeuner', timeMin: 90, difficulty: 1, kcal: 450, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 90, difficulty: 1, kcal: 780, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'hiver'],
-    ing: 'farine 400 g, levure-boulangere 1 cc, lait 250 ml, sucre 10 g, sel 1 cc, huile-tournesol 500 ml, creme-fraiche 150 ml, feta 150 g',
+    ing: 'farine 400 g, levure-boulangere 1 cc, lait 250 ml, sucre 10 g, sel 1 cc, huile-tournesol 5 cs, creme-fraiche 150 ml, feta 150 g',
     timers: { 1: [3600, 'repos'], 2: [240, 'feu'] },
     t: {
       fr: ['Uštipci, beignets bosniaques à la crème et à la feta',

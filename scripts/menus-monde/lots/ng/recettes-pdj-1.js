@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'akara-beignets-niebe-oignon-piment',
-    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 390, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 430, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique'],
-    ing: 'niebe 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'niebe 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 5 cs',
     timers: { 0: [7200, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Akara, beignets nigérians de niébé à l’oignon et au piment',
