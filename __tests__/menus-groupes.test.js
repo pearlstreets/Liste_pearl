@@ -228,6 +228,47 @@ describe('classement au build', () => {
           titre: 'Cozonac, brioche roumaine aux noix',
           monde: true,
         },
+        'pains',
+      ],
+      [
+        {
+          course: 'petit-dejeuner',
+          sub: 'petit_dejeuner',
+          titre: 'Brötchen, petits pains allemands croustillants du matin',
+          monde: true,
+        },
+        'pains',
+      ],
+      [
+        {
+          course: 'entree',
+          sub: 'aperitif',
+          titre: "Naan à l'ail et à la coriandre cuit à la poêle",
+          monde: true,
+        },
+        'pains',
+      ],
+      // pains garnis, perdus ou en dessert de pain : pas dans les pains
+      [
+        { course: 'petit-dejeuner', sub: 'petit_dejeuner', titre: 'Pain perdu à la cannelle' },
+        'petit-dejeuner',
+      ],
+      [
+        {
+          course: 'plat',
+          sub: 'viandes',
+          titre: 'Pitas de poulet grillé, sauce tzatziki',
+          cles: ['poulet-filet'],
+        },
+        'viandes',
+      ],
+      [
+        {
+          course: 'dessert',
+          sub: 'desserts',
+          titre: 'Germknödel, brioches vapeur fourrées aux prunes',
+          monde: true,
+        },
         'gateaux',
       ],
     ];
@@ -248,8 +289,9 @@ describe('classement au build', () => {
   });
 
   test('aucun groupe vide, aucun groupe minuscule ; leger', () => {
+    // pains : groupe plus petit par nature (pains, pains plats et brioches seulement)
     for (const [i, n] of DATA.COMPTES.entries())
-      expect([GROUPES[i], n >= 100]).toEqual([GROUPES[i], true]);
+      expect([GROUPES[i], n >= (GROUPES[i] === 'pains' ? 50 : 100)]).toEqual([GROUPES[i], true]);
     const octets = require('fs').statSync(path.join(RACINE, 'data', 'menus', 'groupes.js')).size;
     expect(octets).toBeLessThan(20 * 1024);
   });
