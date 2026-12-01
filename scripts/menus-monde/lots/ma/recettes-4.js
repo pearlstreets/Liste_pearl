@@ -4,7 +4,7 @@ module.exports = [
     "course": "dessert",
     "timeMin": 120,
     "difficulty": 3,
-    "kcal": 560,
+    "kcal": 600,
     "protein": 9,
     "leftoverOk": true,
     "keepDays": 14,
@@ -12,7 +12,7 @@ module.exports = [
     "tags": [
       "batch"
     ],
-    "ing": "farine 500 g, sesame 150 g, beurre 60 g, oeuf 1 u, vinaigre 1 cs, eau-fleur-oranger 4 cs, cannelle 1 cc, safran 0.25 cc, levure 1 cc, sel 0.5 cc, miel 500 g, huile-tournesol 750 ml",
+    "ing": "farine 200 g, sesame 60 g, beurre 25 g, oeuf 1 u, vinaigre 0.5 cs, eau-fleur-oranger 2 cs, cannelle 0.5 cc, safran 0.25 cc, levure 0.5 cc, sel 0.25 cc, miel 200 g, huile-tournesol 3 cs",
     "timers": {
       "1": [
         1800,
@@ -22,7 +22,7 @@ module.exports = [
     "t": {
       "fr": [
         "Chebakia adaptée, fleurs de sésame au miel et à la fleur d'oranger",
-        "Faire griller 100 g de sésame à sec, le mixer en poudre, puis le mélanger avec la farine, la cannelle, le safran, la levure et le sel. Ajouter le beurre fondu, l'œuf, le vinaigre, la moitié de l'eau de fleur d'oranger et un peu d'eau, puis pétrir 10 minutes jusqu'à obtenir une pâte ferme.",
+        "Faire griller 40 g de sésame à sec, le mixer en poudre, puis le mélanger avec la farine, la cannelle, le safran, la levure et le sel. Ajouter le beurre fondu, l'œuf, le vinaigre, la moitié de l'eau de fleur d'oranger et un peu d'eau, puis pétrir 10 minutes jusqu'à obtenir une pâte ferme.",
         "Couvrir et laisser reposer 30 minutes.",
         "Étaler la pâte sur 2 mm, découper des rectangles de 8 x 6 cm, y faire 4 entailles parallèles sans toucher les bords, puis passer un doigt dans une bande sur deux et retourner le rectangle sur lui-même pour former une fleur.",
         "Chauffer le miel avec le reste de l'eau de fleur d'oranger dans une casserole, sans faire bouillir, et chauffer l'huile à 170 °C.",
@@ -30,7 +30,7 @@ module.exports = [
       ],
       "en": [
         "Chebakia, adapted sesame flowers with honey and orange blossom",
-        "Toast 100 g sesame seeds in a dry pan, grind to a powder, then mix with the flour, cinnamon, saffron, baking powder and salt. Add the melted butter, egg, vinegar, half the orange blossom water and a little water, then knead for 10 minutes into a firm dough.",
+        "Toast 40 g sesame seeds in a dry pan, grind to a powder, then mix with the flour, cinnamon, saffron, baking powder and salt. Add the melted butter, egg, vinegar, half the orange blossom water and a little water, then knead for 10 minutes into a firm dough.",
         "Cover and leave to rest for 30 minutes.",
         "Roll the dough out 2 mm thick, cut 8 x 6 cm rectangles, make 4 parallel slits without cutting through the edges, then thread a finger through every other strip and turn the rectangle inside out to form a flower.",
         "Warm the honey with the remaining orange blossom water in a saucepan without boiling, and heat the oil to 170 °C.",
@@ -38,7 +38,7 @@ module.exports = [
       ],
       "de": [
         "Chebakia, vereinfachte Sesamblüten mit Honig und Orangenblüte",
-        "100 g Sesam ohne Fett rösten, fein mahlen und mit Mehl, Zimt, Safran, Backpulver und Salz mischen. Geschmolzene Butter, Ei, Essig, die Hälfte des Orangenblütenwassers und etwas Wasser zugeben und 10 Minuten zu einem festen Teig kneten.",
+        "40 g Sesam ohne Fett rösten, fein mahlen und mit Mehl, Zimt, Safran, Backpulver und Salz mischen. Geschmolzene Butter, Ei, Essig, die Hälfte des Orangenblütenwassers und etwas Wasser zugeben und 10 Minuten zu einem festen Teig kneten.",
         "Zugedeckt 30 Minuten ruhen lassen.",
         "Den Teig 2 mm dünn ausrollen, Rechtecke von 8 x 6 cm schneiden, je 4 parallele Schlitze einschneiden, ohne die Ränder zu durchtrennen, dann einen Finger durch jeden zweiten Streifen fädeln und das Rechteck zu einer Blüte umstülpen.",
         "Den Honig mit dem restlichen Orangenblütenwasser in einem Topf erwärmen, ohne ihn kochen zu lassen, und das Öl auf 170 °C erhitzen.",
@@ -46,7 +46,7 @@ module.exports = [
       ],
       "es": [
         "Chebakia adaptada, flores de sésamo con miel y azahar",
-        "Tostar 100 g de sésamo en seco, molerlo y mezclarlo con la harina, la canela, el azafrán, la levadura química y la sal. Añadir la mantequilla derretida, el huevo, el vinagre, la mitad del agua de azahar y un poco de agua, y amasar 10 minutos hasta obtener una masa firme.",
+        "Tostar 40 g de sésamo en seco, molerlo y mezclarlo con la harina, la canela, el azafrán, la levadura química y la sal. Añadir la mantequilla derretida, el huevo, el vinagre, la mitad del agua de azahar y un poco de agua, y amasar 10 minutos hasta obtener una masa firme.",
         "Tapar y dejar reposar 30 minutos.",
         "Estirar la masa con 2 mm de grosor, cortar rectángulos de 8 x 6 cm, hacer 4 cortes paralelos sin llegar a los bordes, pasar un dedo por una tira de cada dos y dar la vuelta al rectángulo sobre sí mismo para formar una flor.",
         "Calentar la miel con el resto del agua de azahar en un cazo sin que hierva, y calentar el aceite a 170 °C.",
@@ -54,7 +54,7 @@ module.exports = [
       ],
       "it": [
         "Chebakia semplificata, fiori di sesamo al miele e fiori d'arancio",
-        "Tostare 100 g di sesamo in padella senza grassi, macinarlo e mescolarlo con la farina, la cannella, lo zafferano, il lievito e il sale. Aggiungere il burro fuso, l'uovo, l'aceto, metà dell'acqua di fiori d'arancio e un po' d'acqua, poi impastare 10 minuti fino a ottenere un impasto sodo.",
+        "Tostare 40 g di sesamo in padella senza grassi, macinarlo e mescolarlo con la farina, la cannella, lo zafferano, il lievito e il sale. Aggiungere il burro fuso, l'uovo, l'aceto, metà dell'acqua di fiori d'arancio e un po' d'acqua, poi impastare 10 minuti fino a ottenere un impasto sodo.",
         "Coprire e lasciar riposare 30 minuti.",
         "Stendere l'impasto a 2 mm, ritagliare rettangoli di 8 x 6 cm, praticarvi 4 tagli paralleli senza toccare i bordi, poi infilare un dito in una striscia sì e una no e rovesciare il rettangolo su sé stesso per formare un fiore.",
         "Scaldare il miele con il resto dell'acqua di fiori d'arancio in un pentolino senza farlo bollire e scaldare l'olio a 170 °C.",
@@ -62,7 +62,7 @@ module.exports = [
       ],
       "pt": [
         "Chebakia adaptada, flores de sésamo com mel e flor de laranjeira",
-        "Tostar 100 g de sésamo a seco, triturá-lo e misturá-lo com a farinha, a canela, o açafrão, o fermento em pó e o sal. Juntar a manteiga derretida, o ovo, o vinagre, metade da água de flor de laranjeira e um pouco de água e amassar 10 minutos até obter uma massa firme.",
+        "Tostar 40 g de sésamo a seco, triturá-lo e misturá-lo com a farinha, a canela, o açafrão, o fermento em pó e o sal. Juntar a manteiga derretida, o ovo, o vinagre, metade da água de flor de laranjeira e um pouco de água e amassar 10 minutos até obter uma massa firme.",
         "Tapar e deixar repousar 30 minutos.",
         "Estender a massa com 2 mm, cortar retângulos de 8 x 6 cm, fazer 4 cortes paralelos sem chegar às bordas, passar um dedo por uma tira sim, outra não, e virar o retângulo sobre si mesmo para formar uma flor.",
         "Aquecer o mel com o resto da água de flor de laranjeira num tacho sem deixar ferver e aquecer o óleo a 170 °C.",
@@ -70,7 +70,7 @@ module.exports = [
       ],
       "nl": [
         "Chebakia, vereenvoudigde sesambloemen met honing en oranjebloesem",
-        "Rooster 100 g sesamzaad in een droge pan, maal het fijn en meng met de bloem, kaneel, saffraan, bakpoeder en zout. Voeg de gesmolten boter, het ei, de azijn, de helft van het oranjebloesemwater en wat water toe en kneed 10 minuten tot een stevig deeg.",
+        "Rooster 40 g sesamzaad in een droge pan, maal het fijn en meng met de bloem, kaneel, saffraan, bakpoeder en zout. Voeg de gesmolten boter, het ei, de azijn, de helft van het oranjebloesemwater en wat water toe en kneed 10 minuten tot een stevig deeg.",
         "Dek af en laat 30 minuten rusten.",
         "Rol het deeg 2 mm dik uit, snijd rechthoeken van 8 x 6 cm, maak 4 parallelle sneden zonder de randen te raken, steek een vinger door elke tweede strook en keer de rechthoek binnenstebuiten tot een bloem.",
         "Verwarm de honing met de rest van het oranjebloesemwater in een pannetje zonder te laten koken en verhit de olie tot 170 °C.",
@@ -78,7 +78,7 @@ module.exports = [
       ],
       "sv": [
         "Chebakia, förenklade sesamblommor med honung och apelsinblomma",
-        "Rosta 100 g sesamfrön i en torr panna, mal dem till pulver och blanda med mjöl, kanel, saffran, bakpulver och salt. Tillsätt smält smör, ägget, vinäger, hälften av apelsinblomvattnet och lite vatten och knåda i 10 minuter till en fast deg.",
+        "Rosta 40 g sesamfrön i en torr panna, mal dem till pulver och blanda med mjöl, kanel, saffran, bakpulver och salt. Tillsätt smält smör, ägget, vinäger, hälften av apelsinblomvattnet och lite vatten och knåda i 10 minuter till en fast deg.",
         "Täck och låt vila i 30 minuter.",
         "Kavla ut degen 2 mm tunn, skär rektanglar på 8 x 6 cm, gör 4 parallella snitt utan att skära genom kanterna, trä ett finger genom varannan remsa och vänd rektangeln ut och in så att den bildar en blomma.",
         "Värm honungen med resten av apelsinblomvattnet i en kastrull utan att koka och hetta upp oljan till 170 °C.",
@@ -86,7 +86,7 @@ module.exports = [
       ],
       "ru": [
         "Чебакия по-простому, кунжутные цветы в мёде с флёрдоранжем",
-        "Обжарьте 100 г кунжута на сухой сковороде, измельчите в порошок и смешайте с мукой, корицей, шафраном, разрыхлителем и солью. Добавьте растопленное сливочное масло, яйцо, уксус, половину флёрдоранжевой воды и немного воды и месите 10 минут до плотного теста.",
+        "Обжарьте 40 г кунжута на сухой сковороде, измельчите в порошок и смешайте с мукой, корицей, шафраном, разрыхлителем и солью. Добавьте растопленное сливочное масло, яйцо, уксус, половину флёрдоранжевой воды и немного воды и месите 10 минут до плотного теста.",
         "Накройте и оставьте на 30 минут.",
         "Раскатайте тесто толщиной 2 мм, нарежьте прямоугольники 8 x 6 см, сделайте 4 параллельных надреза, не доходя до краёв, проденьте палец через каждую вторую полоску и выверните прямоугольник, чтобы получился цветок.",
         "Подогрейте мёд с оставшейся флёрдоранжевой водой в кастрюле, не доводя до кипения, и разогрейте масло до 170 °C.",
@@ -94,7 +94,7 @@ module.exports = [
       ],
       "zh": [
         "简易摩洛哥芝麻蜜花（Chebakia）",
-        "将100克芝麻干炒后磨成粉，与面粉、肉桂、藏红花、泡打粉和盐混合。加入融化的黄油、鸡蛋、醋、一半橙花水和少许水，揉10分钟成较硬的面团。",
+        "将40克芝麻干炒后磨成粉，与面粉、肉桂、藏红花、泡打粉和盐混合。加入融化的黄油、鸡蛋、醋、一半橙花水和少许水，揉10分钟成较硬的面团。",
         "盖好静置30分钟。",
         "将面团擀成2毫米厚，切成8 x 6厘米的长方形，在中间平行切4刀但不切断边缘，然后用手指隔条穿过，把长方形翻转成花朵形状。",
         "在锅中将蜂蜜与剩余的橙花水一起加热，不要煮沸；同时将油加热至170 °C。",
@@ -102,7 +102,7 @@ module.exports = [
       ],
       "ja": [
         "簡単シュバキア（ごまとはちみつ、オレンジフラワーの花形揚げ菓子）",
-        "ごま100gをから炒りして粉にし、小麦粉、シナモン、サフラン、ベーキングパウダー、塩と混ぜます。溶かしバター、卵、酢、オレンジフラワーウォーターの半量、水少々を加え、かための生地になるまで10分こねます。",
+        "ごま40gをから炒りして粉にし、小麦粉、シナモン、サフラン、ベーキングパウダー、塩と混ぜます。溶かしバター、卵、酢、オレンジフラワーウォーターの半量、水少々を加え、かための生地になるまで10分こねます。",
         "ふたをして30分休ませます。",
         "生地を厚さ2mmにのばして8 x 6cmの長方形に切り、縁を残して平行に4本切り込みを入れ、1本おきに指を通して裏返し、花の形にします。",
         "はちみつと残りのオレンジフラワーウォーターを鍋で沸騰させないように温め、油を170 °Cに熱します。",
@@ -110,7 +110,7 @@ module.exports = [
       ],
       "ar": [
         "الشباكية المبسطة بالسمسم والعسل وماء الزهر",
-        "حمّصوا 100 غ من السمسم في مقلاة جافة واطحنوه، ثم اخلطوه مع الدقيق والقرفة والزعفران والخميرة الكيميائية والملح. أضيفوا الزبدة الذائبة والبيضة والخل ونصف ماء الزهر وقليلاً من الماء، واعجنوا 10 دقائق حتى تحصلوا على عجينة متماسكة.",
+        "حمّصوا 40 غ من السمسم في مقلاة جافة واطحنوه، ثم اخلطوه مع الدقيق والقرفة والزعفران والخميرة الكيميائية والملح. أضيفوا الزبدة الذائبة والبيضة والخل ونصف ماء الزهر وقليلاً من الماء، واعجنوا 10 دقائق حتى تحصلوا على عجينة متماسكة.",
         "غطوها واتركوها ترتاح 30 دقيقة.",
         "افردوا العجينة بسمك 2 مم واقطعوا مستطيلات بقياس 8 x 6 سم، واصنعوا فيها 4 شقوق متوازية دون لمس الحواف، ثم أدخلوا إصبعاً في شريط من كل اثنين واقلبوا المستطيل على نفسه لتشكيل وردة.",
         "سخّنوا العسل مع باقي ماء الزهر في قدر دون أن يغلي، وسخّنوا الزيت إلى 170 °C.",
@@ -118,7 +118,7 @@ module.exports = [
       ],
       "th": [
         "เชบาคียาแบบง่าย ขนมดอกไม้งาเคลือบน้ำผึ้งกลิ่นดอกส้ม",
-        "คั่วงา 100 กรัมในกระทะแห้งแล้วบดเป็นผง ผสมกับแป้งสาลี อบเชย หญ้าฝรั่น ผงฟู และเกลือ ใส่เนยละลาย ไข่ น้ำส้มสายชู น้ำดอกส้มครึ่งหนึ่ง และน้ำเล็กน้อย แล้วนวด 10 นาทีจนแป้งแน่น",
+        "คั่วงา 40 กรัมในกระทะแห้งแล้วบดเป็นผง ผสมกับแป้งสาลี อบเชย หญ้าฝรั่น ผงฟู และเกลือ ใส่เนยละลาย ไข่ น้ำส้มสายชู น้ำดอกส้มครึ่งหนึ่ง และน้ำเล็กน้อย แล้วนวด 10 นาทีจนแป้งแน่น",
         "ปิดคลุมแล้วพักไว้ 30 นาที",
         "คลึงแป้งให้หนา 2 มม. ตัดเป็นสี่เหลี่ยมขนาด 8 x 6 ซม. กรีดเป็นเส้นขนาน 4 เส้นโดยไม่ให้ขาดถึงขอบ สอดนิ้วผ่านเส้นเว้นเส้นแล้วพลิกแผ่นแป้งกลับให้เป็นรูปดอกไม้",
         "อุ่นน้ำผึ้งกับน้ำดอกส้มที่เหลือในหม้อโดยไม่ให้เดือด และตั้งน้ำมันให้ร้อน 170 °C",
@@ -131,8 +131,8 @@ module.exports = [
     "course": "dessert",
     "timeMin": 60,
     "difficulty": 2,
-    "kcal": 610,
-    "protein": 13,
+    "kcal": 570,
+    "protein": 12,
     "leftoverOk": true,
     "keepDays": 14,
     "freezable": false,
@@ -141,7 +141,7 @@ module.exports = [
       "batch",
       "hiver"
     ],
-    "ing": "farine 400 g, amande 250 g, sesame 200 g, beurre 150 g, sucre 120 g, cannelle 2 cc",
+    "ing": "farine 160 g, amande 100 g, sesame 80 g, beurre 60 g, sucre 50 g, cannelle 1 cc",
     "timers": {
       "0": [
         1800,

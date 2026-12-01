@@ -275,7 +275,7 @@ module.exports = [
     id: 'sambos-malgaches-boeuf-hache-curry',
     course: 'entree', timeMin: 50, difficulty: 2, kcal: 430, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
-    ing: 'feuille-brick 8 u, boeuf-hache 400 g, oignon 150 g, ail 2 u, gingembre 10 g, curry 1 cc, coriandre 15 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'feuille-brick 8 u, boeuf-hache 400 g, oignon 150 g, ail 2 u, gingembre 10 g, curry 1 cc, coriandre 15 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 6 cs',
     timers: { 0: [480, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Sambos malgaches, triangles croustillants au bœuf haché et au curry',

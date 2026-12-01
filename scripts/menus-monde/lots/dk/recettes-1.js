@@ -337,9 +337,9 @@ module.exports = [
   },
   {
     id: 'flaeskesteg-roti-porc-couenne-chou-rouge',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 820, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1120, protein: 51, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four'],
-    ing: 'poitrine-porc 1600 g, sel 1 cs, laurier 4 u, chou-rouge 1000 g, beurre 30 g, vinaigre 5 cs, sucre 80 g, confiture 100 g, pomme-de-terre 1000 g, poivre 1 cc',
+    ing: 'poitrine-porc 1000 g, sel 1 cs, laurier 4 u, chou-rouge 1000 g, beurre 30 g, vinaigre 5 cs, sucre 80 g, confiture 100 g, pomme-de-terre 1000 g, poivre 1 cc',
     timers: { 1: [1200, 'four'], 2: [5400, 'four'], 3: [3600, 'feu'], 4: [1200, 'feu'] },
     oven: 200,
     t: {

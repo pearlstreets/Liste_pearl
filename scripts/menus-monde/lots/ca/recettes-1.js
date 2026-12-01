@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'poutine-frites-fromage-grains-sauce-brune',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 850, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 930, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'pomme-de-terre 1200 g, fromage-grains 300 g, beurre 40 g, farine 30 g, bouillon 2 u, sauce-soja 1 cs, huile-tournesol 1000 ml, poivre 0.5 cc',
+    ing: 'pomme-de-terre 1200 g, fromage-grains 300 g, beurre 40 g, farine 30 g, bouillon 2 u, sauce-soja 1 cs, huile-tournesol 8 cs, poivre 0.5 cc',
     timers: { 1: [480, 'feu'], 2: [540, 'feu'] },
     t: {
       fr: ['Poutine québécoise, frites, fromage en grains et sauce brune',
