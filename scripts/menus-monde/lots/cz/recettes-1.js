@@ -191,9 +191,9 @@ module.exports = [
   },
   {
     id: 'smazeny-syr-fromage-pane-sauce-tartare',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 880, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 1290, protein: 49, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'pomme-de-terre 800 g, sel 1 cc, mayonnaise 150 g, cornichon 50 g, emmental 500 g, farine 60 g, oeuf 2 u, chapelure 150 g, huile-tournesol 500 ml',
+    ing: 'pomme-de-terre 800 g, sel 1 cc, mayonnaise 150 g, cornichon 50 g, emmental 500 g, farine 60 g, oeuf 2 u, chapelure 150 g, huile-tournesol 5 cs',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Smažený sýr, fromage pané tchèque et sauce tartare',

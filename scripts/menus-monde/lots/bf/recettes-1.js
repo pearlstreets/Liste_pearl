@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'poulet-bicyclette-roti-ail-gingembre-frites-igname',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1250, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1110, protein: 56, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
-    ing: 'cuisse-poulet 1200 g, ail 4 u, gingembre 25 g, oignon 150 g, piment-frais 1 u, bouillon 1 u, citron 1 u, igname 800 g, huile-tournesol 17 cs, sel 1.5 cc, poivre 0.5 cc, tomate 200 g',
+    ing: 'cuisse-poulet 1200 g, ail 4 u, gingembre 25 g, oignon 150 g, piment-frais 1 u, bouillon 1 u, citron 1 u, igname 800 g, huile-tournesol 8 cs, sel 1.5 cc, poivre 0.5 cc, tomate 200 g',
     timers: { 0: [1800, 'repos'], 1: [2700, 'four'], 2: [600, 'feu'] },
     oven: 210,
     t: {

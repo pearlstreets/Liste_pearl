@@ -4,7 +4,7 @@ module.exports = [
     id: 'samoussas-reunionnais-thon-pommes-de-terre-curcuma',
     course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch'],
-    ing: 'feuille-brick 12 u, thon-conserve 280 g, pomme-de-terre 300 g, oignon 100 g, gingembre 10 g, curcuma 1 cc, piment-frais 1 u, coriandre 15 g, huile-tournesol 500 ml, sel 1 cc',
+    ing: 'feuille-brick 12 u, thon-conserve 280 g, pomme-de-terre 300 g, oignon 100 g, gingembre 10 g, curcuma 1 cc, piment-frais 1 u, coriandre 15 g, huile-tournesol 6 cs, sel 1 cc',
     timers: { 0: [720, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Samoussas réunionnais au thon, pommes de terre et curcuma',

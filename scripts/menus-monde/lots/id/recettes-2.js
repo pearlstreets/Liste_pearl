@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'ayam-penyet-poulet-ecrase-sambal-tomate',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1300, protein: 52, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1180, protein: 58, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'cuisse-poulet 1000 g, ail 4 u, gingembre 20 g, curcuma 1 cc, citronnelle 1 u, laurier 2 u, sel 2 cc, huile-tournesol 16 cs, tofu 200 g, piment-frais 6 u, tomate 200 g, echalote 80 g, sucre-roux 1 cs, citron-vert 1 u, chou 200 g, concombre 1 u, riz 300 g',
+    ing: 'cuisse-poulet 1000 g, ail 4 u, gingembre 20 g, curcuma 1 cc, citronnelle 1 u, laurier 2 u, sel 2 cc, huile-tournesol 8 cs, tofu 200 g, piment-frais 6 u, tomate 200 g, echalote 80 g, sucre-roux 1 cs, citron-vert 1 u, chou 200 g, concombre 1 u, riz 300 g',
     timers: { 0: [1500, 'feu'], 1: [480, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Ayam penyet, poulet frit écrasé et sambal à la tomate',

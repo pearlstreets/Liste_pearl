@@ -176,9 +176,9 @@ module.exports = [
   },
   {
     id: 'pastels-poisson-sauce-tomate',
-    course: 'entree', timeMin: 75, difficulty: 3, kcal: 520, protein: 25, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 75, difficulty: 3, kcal: 800, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'farine 400 g, colin 400 g, oignon 150 g, ail 2 u, persil 20 g, citron 1 u, concentre-tomate 40 g, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'farine 400 g, colin 400 g, oignon 150 g, ail 2 u, persil 20 g, citron 1 u, concentre-tomate 40 g, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 10 cs',
     timers: { 0: [1800, 'repos'], 1: [480, 'feu'], 3: [240, 'feu'], 4: [600, 'feu'] },
     t: {
       fr: ['Pastels au poisson, sauce tomate pimentée',
@@ -263,9 +263,9 @@ module.exports = [
   },
   {
     id: 'accras-niebe-sauce-piment',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 330, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 450, protein: 19, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'niebe 300 g, oignon 150 g, ail 2 u, piment-frais 2 u, tomate 200 g, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'niebe 300 g, oignon 150 g, ail 2 u, piment-frais 2 u, tomate 200 g, sel 1 cc, huile-tournesol 5 cs',
     timers: { 0: [43200, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Accras de niébé et sauce tomate pimentée',

@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'fatayas-viande-hachee',
-    course: 'entree', timeMin: 100, difficulty: 3, kcal: 580, protein: 27, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 100, difficulty: 3, kcal: 940, protein: 31, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
-    ing: 'farine 400 g, levure-boulangere 5 g, boeuf-hache 400 g, oignon 200 g, ail 2 u, persil 15 g, concentre-tomate 30 g, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'farine 400 g, levure-boulangere 5 g, boeuf-hache 400 g, oignon 200 g, ail 2 u, persil 15 g, concentre-tomate 30 g, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 10 cs',
     timers: { 0: [3600, 'repos'], 1: [600, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ['Fatayas à la viande hachée',

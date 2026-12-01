@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'jian-dui-boules-sesame-frites-azuki',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 360, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 620, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'sucre-roux 60 g, farine-riz-gluant 250 g, pate-azuki 200 g, sesame 60 g, huile-tournesol 1000 ml',
+    ing: 'sucre-roux 60 g, farine-riz-gluant 250 g, pate-azuki 200 g, sesame 60 g, huile-tournesol 4 cs',
     timers: { 3: [480, 'feu'] },
     t: {
       fr: ['Jian dui, boules frites au sésame fourrées à l\'azuki',

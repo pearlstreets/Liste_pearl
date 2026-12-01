@@ -4,7 +4,7 @@ module.exports = [
     id: 'sigara-boregi-cigares-feta-persil',
     course: 'entree', timeMin: 30, difficulty: 1, kcal: 380, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
-    ing: 'feuille-brick 8 u, feta 200 g, persil 20 g, oeuf 1 u, huile-tournesol 200 ml',
+    ing: 'feuille-brick 8 u, feta 200 g, persil 20 g, oeuf 1 u, huile-tournesol 3 cs',
     timers: { 2: [180, 'feu'] },
     t: {
       fr: ['Sigara böreği, cigares croustillants à la feta et au persil',
