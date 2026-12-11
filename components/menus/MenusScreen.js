@@ -7,6 +7,7 @@ import {
   BackHandler,
   StyleSheet,
   DeviceEventEmitter,
+  ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
@@ -222,24 +223,26 @@ function Inner({ navigation }) {
     <View style={s.fill}>
       <View style={s.header}>
         <View style={s.seg}>
-          {tabs.map((x) => (
-            <TouchableOpacity
-              key={x}
-              onPress={() => pickTab(x)}
-              style={[s.segBtn, tab === x && s.segOn]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: tab === x }}
-            >
-              <Text
-                style={[s.segTxt, tab === x && { color: '#fff' }]}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.75}
+          {/* 5 onglets : la barre défile au lieu de couper les libellés. */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={s.segRang}
+          >
+            {tabs.map((x) => (
+              <TouchableOpacity
+                key={x}
+                onPress={() => pickTab(x)}
+                style={[s.segBtn, tab === x && s.segOn]}
+                accessibilityRole="button"
+                accessibilityState={{ selected: tab === x }}
               >
-                {t(`nav.${x}`)}
-              </Text>
-            </TouchableOpacity>
-          ))}
+                <Text style={[s.segTxt, tab === x && { color: '#fff' }]} numberOfLines={1}>
+                  {t(`nav.${x}`)}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
         </View>
         <TouchableOpacity
           onPress={() =>
@@ -378,16 +381,18 @@ const s = StyleSheet.create({
     borderColor: T.border,
     borderRadius: TAILLES.rayonBouton,
     padding: 4,
+    overflow: 'hidden',
   },
+  segRang: { flexGrow: 1 },
   segBtn: {
     // Largeur selon le libellé (« Ma semaine » plus large que « Muscu ») : plus de libellé coupé.
     flexGrow: 1,
-    flexShrink: 1,
+    flexShrink: 0,
     flexBasis: 'auto',
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: TAILLES.rayonBouton - 4,
-    paddingHorizontal: 4,
+    paddingHorizontal: 12,
   },
   segOn: { backgroundColor: T.noir },
   segTxt: { fontSize: 13, fontWeight: '600', color: T.muted },
