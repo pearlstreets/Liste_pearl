@@ -40,6 +40,7 @@ import { isolerPrix } from './MealCard';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
 import { allerA } from '../../app/onglets';
+import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
 import {
   priceLevel,
   recipeNutriGrade,
@@ -352,6 +353,39 @@ export default function RecipeScreen({
     },
     [adding, m, id, fitPersons, t]
   );
+  // « Acheter les ingrédients » : même choix de produits que « Commander » (Courses), les ingrédients
+  // cochés « j'ai » restent de côté, ceux sans produit partent dans Ma Liste, puis l'onglet Panier s'ouvre.
+  const [buying, setBuying] = useState(false);
+  const acheter = useCallback(async () => {
+    if (buying || adding) return;
+    setBuying(true);
+    try {
+      const all = m.recipeLinesFor(id, fitPersons) || [];
+      const out = Object.keys(have).filter((k) => have[k]);
+      const r = await acheterIngredients({
+        lines: all,
+        shops: pearlShops,
+        out,
+        envoyerALaListe: (lignes) =>
+          m.sendRecipeToList(
+            id,
+            fitPersons,
+            lignes.map((l) => l.key)
+          ),
+      });
+      if (!r.ok) throw new Error('panier');
+      const msg = messageAchat(r);
+      if (r.n > 0 || r.m > 0) {
+        onClose();
+        allerA(navigation, r.n > 0 ? 'cart' : 'myList');
+      }
+      Alert.alert(t(msg.key, msg.opts));
+    } catch {
+      Alert.alert(t('added.err.error'));
+    } finally {
+      setBuying(false);
+    }
+  }, [buying, adding, m, id, fitPersons, have, pearlShops, onClose, navigation, t]);
   const goList = async (screen) => {
     setAdded(null);
     if (screen === 'products') {
@@ -949,6 +983,17 @@ export default function RecipeScreen({
             </>
           ) : null}
         </View>
+        <TouchableOpacity
+          onPress={acheter}
+          disabled={buying}
+          style={[s.acheterLien, compact && { paddingTop: 6 }]}
+          accessibilityRole="button"
+          accessibilityState={{ busy: buying }}
+        >
+          <Text style={s.acheterLienTxt}>
+            {buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
+          </Text>
+        </TouchableOpacity>
       </View>
       {planPick ? (
         <PlanPickSheet recipe={recipe} onClose={() => setPlanPick(false)} onDone={onClose} />
@@ -1203,6 +1248,8 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
   },
   barBtnFlex: { flex: 1 },
+  acheterLien: { alignItems: 'center', paddingTop: 10, paddingBottom: 2 },
+  acheterLienTxt: { fontSize: 14, fontWeight: '600', color: MARCHE.muted },
   barBtnNoir: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
   barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   center: { textAlign: 'center' },

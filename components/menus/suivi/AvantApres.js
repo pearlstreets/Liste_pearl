@@ -1,0 +1,312 @@
+// « Avant / après » : deux dates au choix, photos (face, profil, dos) et mesures côte à côte avec les écarts.
+// Ajout du jour : photo prise ou choisie, mesures en centimètres.
+import React, { useMemo, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Image,
+  Alert,
+  StyleSheet,
+} from 'react-native';
+import useT from '../useT';
+import { C, Carte, Titre, Etiquette, Bouton, Segments, SERIF } from './kit';
+import { adressePhoto, nouvellePhoto, effacerPhoto } from './photosSuivi';
+import {
+  MESURES,
+  VUES,
+  dateDe,
+  datesAvantApres,
+  mesureVers,
+  dernierPoids,
+  comparer,
+  ajouterMesure,
+  ajouterPhoto,
+  retirerPhoto,
+} from '../../../lib/menus/suivi';
+
+const fmt = (n, lang) =>
+  Number.isFinite(n) ? Number(n).toLocaleString(lang || 'fr', { maximumFractionDigits: 1 }) : '-';
+const signe = (n, lang) => (n > 0 ? `+${fmt(n, lang)}` : fmt(n, lang));
+
+function ChoixDate({ dates, valeur, onChange, lang }) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={{ paddingVertical: 4 }}
+    >
+      {dates.map((d) => {
+        const on = d === valeur;
+        return (
+          <TouchableOpacity
+            key={d}
+            onPress={() => onChange(d)}
+            style={[s.puce, on && s.puceOn]}
+            accessibilityRole="button"
+            accessibilityState={{ selected: on }}
+          >
+            <Text style={[s.puceTxt, on && { color: C.blanc }]}>
+              {new Date(`${d}T12:00:00`).toLocaleDateString(lang || 'fr', {
+                day: 'numeric',
+                month: 'short',
+                year: '2-digit',
+              })}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+export default function AvantApres({ suivi, ext, modifier, lang }) {
+  const t = useT();
+  const today = dateDe();
+  const dates = useMemo(() => {
+    const l = datesAvantApres(suivi);
+    return l.includes(today) ? l : [...l, today];
+  }, [suivi, today]);
+  const [avant, setAvant] = useState(null);
+  const [apres, setApres] = useState(null);
+  const [vue, setVue] = useState('face');
+  const [saisie, setSaisie] = useState(null); // { champ: texte } pendant la saisie des mesures
+
+  const dAvant = avant && dates.includes(avant) ? avant : dates[0];
+  const dApres = apres && dates.includes(apres) ? apres : dates[dates.length - 1];
+
+  const ligne = (d) => {
+    const mes = mesureVers(suivi, d);
+    const exacte = mes && mes.date === d ? mes : null;
+    return { ...(exacte || {}), poids: dernierPoids(suivi, d, ext) };
+  };
+  const cmp = comparer(ligne(dAvant), ligne(dApres));
+  const photo = (d) => suivi.photos.find((p) => p.date === d && p.vue === vue);
+
+  const ajouter = async (source) => {
+    const r = await nouvellePhoto(source);
+    if (r.statut === 'ok') {
+      const ancienne = suivi.photos.find((p) => p.date === today && p.vue === vue);
+      const apresEcriture = await modifier((x) =>
+        ajouterPhoto(x, { date: today, uri: r.uri, vue })
+      );
+      const gardee = !!apresEcriture && apresEcriture.photos.some((p) => p.uri === r.uri);
+      if (!gardee) {
+        // Écriture refusée ou impossible : l'ancienne photo reste, la copie inutile est effacée.
+        effacerPhoto(r.uri);
+        Alert.alert(t('suivi.photoErreurTitre'), t('suivi.photoErreur'));
+        return;
+      }
+      if (ancienne && ancienne.uri !== r.uri) effacerPhoto(ancienne.uri);
+      setApres(today);
+    } else if (r.statut === 'refuse') {
+      Alert.alert(t('suivi.photoRefuseeTitre'), t('suivi.photoRefusee'));
+    } else if (r.statut === 'erreur') {
+      Alert.alert(t('suivi.photoErreurTitre'), t('suivi.photoErreur'));
+    }
+  };
+
+  const retirer = (p) =>
+    Alert.alert(t('suivi.retirerPhotoTitre'), t('suivi.retirerPhoto'), [
+      { text: t('suivi.annuler'), style: 'cancel' },
+      {
+        text: t('suivi.retirer'),
+        style: 'destructive',
+        onPress: async () => {
+          const v = await modifier((x) => retirerPhoto(x, p.date, p.vue));
+          // Fichier effacé seulement si le suivi ne la référence plus.
+          if (v && !v.photos.some((x) => x.uri === p.uri)) effacerPhoto(p.uri);
+        },
+      },
+    ]);
+
+  const ouvrirSaisie = () => {
+    const m = suivi.mesures.find((x) => x.date === today) || mesureVers(suivi, today) || {};
+    const o = {};
+    for (const k of MESURES) o[k] = Number.isFinite(m[k]) ? String(m[k]) : '';
+    setSaisie(o);
+  };
+  const enregistrerSaisie = async () => {
+    const mesure = { date: today };
+    for (const k of MESURES) if (saisie[k]) mesure[k] = saisie[k];
+    await modifier((x) => ajouterMesure(x, mesure));
+    setSaisie(null);
+    setApres(today);
+  };
+
+  return (
+    <View>
+      <Carte>
+        <Titre>{t('suivi.avantApres')}</Titre>
+        <Etiquette>{t('suivi.avant')}</Etiquette>
+        <ChoixDate dates={dates} valeur={dAvant} onChange={setAvant} lang={lang} />
+        <Etiquette style={{ marginTop: 12 }}>{t('suivi.apres')}</Etiquette>
+        <ChoixDate dates={dates} valeur={dApres} onChange={setApres} lang={lang} />
+
+        <Segments
+          style={{ marginTop: 16 }}
+          valeur={vue}
+          onChange={setVue}
+          options={VUES.map((v) => ({ cle: v, label: t(`suivi.vue_${v}`) }))}
+        />
+        <View style={s.photos}>
+          {[dAvant, dApres].map((d, i) => {
+            const p = photo(d);
+            const uri = p ? adressePhoto(p.uri) : null;
+            return (
+              <TouchableOpacity
+                key={`${i}-${d}`}
+                style={s.photoCadre}
+                disabled={!p}
+                onLongPress={() => p && retirer(p)}
+                accessibilityLabel={i === 0 ? t('suivi.avant') : t('suivi.apres')}
+              >
+                {uri ? (
+                  <Image source={{ uri }} style={s.photo} resizeMode="cover" />
+                ) : (
+                  <Text style={s.sansPhoto}>{t('suivi.sansPhoto')}</Text>
+                )}
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+        <View style={s.boutons}>
+          <Bouton
+            petit
+            icone="camera-outline"
+            label={t('suivi.prendrePhoto')}
+            onPress={() => ajouter('camera')}
+            style={{ flex: 1, marginRight: 8 }}
+          />
+          <Bouton
+            petit
+            blanc
+            icone="images-outline"
+            label={t('suivi.choisirPhoto')}
+            onPress={() => ajouter('galerie')}
+            style={{ flex: 1 }}
+          />
+        </View>
+        <Text style={s.note}>{t('suivi.photoAide')}</Text>
+      </Carte>
+
+      <Carte>
+        <View style={s.tableTete}>
+          <Text style={[s.cellNom, s.teteTxt]}>{t('suivi.mesures')}</Text>
+          <Text style={[s.cell, s.teteTxt]}>{t('suivi.avant')}</Text>
+          <Text style={[s.cell, s.teteTxt]}>{t('suivi.apres')}</Text>
+          <Text style={[s.cell, s.teteTxt]}>{t('suivi.ecart')}</Text>
+        </View>
+        {['poids', ...MESURES].map((k) => (
+          <View key={k} style={s.tableLigne}>
+            <Text style={s.cellNom}>{t(`suivi.m_${k}`)}</Text>
+            <Text style={s.cell}>{fmt(cmp.avant[k], lang)}</Text>
+            <Text style={s.cell}>{fmt(cmp.apres[k], lang)}</Text>
+            <Text style={[s.cell, { fontWeight: '600' }]}>
+              {cmp.ecarts[k] !== undefined ? signe(cmp.ecarts[k], lang) : '-'}
+            </Text>
+          </View>
+        ))}
+        <Text style={s.note}>{t('suivi.unites')}</Text>
+
+        {saisie ? (
+          <View style={{ marginTop: 12 }}>
+            {MESURES.map((k) => (
+              <View key={k} style={s.saisie}>
+                <Text style={s.saisieNom}>{t(`suivi.m_${k}`)}</Text>
+                <TextInput
+                  value={saisie[k]}
+                  onChangeText={(v) => setSaisie((o) => ({ ...o, [k]: v }))}
+                  keyboardType="decimal-pad"
+                  placeholder={t('suivi.cm')}
+                  placeholderTextColor={C.faint}
+                  style={s.champ}
+                />
+              </View>
+            ))}
+            <View style={s.boutons}>
+              <Bouton
+                petit
+                label={t('suivi.enregistrer')}
+                onPress={enregistrerSaisie}
+                style={{ flex: 1, marginRight: 8 }}
+              />
+              <Bouton
+                petit
+                blanc
+                label={t('suivi.annuler')}
+                onPress={() => setSaisie(null)}
+                style={{ flex: 1 }}
+              />
+            </View>
+          </View>
+        ) : (
+          <Bouton
+            petit
+            blanc
+            icone="create-outline"
+            label={t('suivi.saisirMesures')}
+            onPress={ouvrirSaisie}
+            style={{ marginTop: 12, alignSelf: 'flex-start' }}
+          />
+        )}
+      </Carte>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  puce: {
+    height: 34,
+    paddingHorizontal: 14,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: C.borderInput,
+    backgroundColor: C.blanc,
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+  puceOn: { backgroundColor: C.noir, borderColor: C.noir },
+  puceTxt: { fontSize: 13, color: C.ink },
+  photos: { flexDirection: 'row', marginTop: 14, marginHorizontal: -5 },
+  photoCadre: {
+    flex: 1,
+    aspectRatio: 3 / 4,
+    marginHorizontal: 5,
+    borderRadius: 12,
+    backgroundColor: C.subtle,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  photo: { width: '100%', height: '100%' },
+  sansPhoto: { fontSize: 13, color: C.faint, textAlign: 'center', paddingHorizontal: 10 },
+  boutons: { flexDirection: 'row', marginTop: 12 },
+  note: { fontSize: 12, color: C.faint, marginTop: 10 },
+  tableTete: { flexDirection: 'row', paddingBottom: 8 },
+  teteTxt: { fontSize: 12, color: C.faint, fontWeight: '600' },
+  tableLigne: {
+    flexDirection: 'row',
+    paddingVertical: 9,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: C.border,
+  },
+  cellNom: { flex: 1.6, fontSize: 14, color: C.ink },
+  cell: { flex: 1, fontSize: 14, color: C.ink, textAlign: 'right' },
+  saisie: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
+  saisieNom: { flex: 1, fontSize: 14, color: C.ink, fontFamily: SERIF },
+  champ: {
+    width: 110,
+    height: 44,
+    borderWidth: 1,
+    borderColor: C.borderInput,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    fontSize: 15,
+    color: C.ink,
+    backgroundColor: C.blanc,
+    textAlign: 'right',
+  },
+});

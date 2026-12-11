@@ -9,7 +9,6 @@ import {
   DeviceEventEmitter,
   Alert,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -26,12 +25,9 @@ import {
   matchLines,
   chooseProducts,
   basketTotals,
-  cartItemsOf,
   offerId,
 } from '../../lib/menus/pearl';
 import { planRecipes, groupByRecipe, isBasicLine, isSmallQty } from '../../lib/menus/shopping';
-import { ajouterAuPanier } from '../../lib/panier';
-import { KEY_CART } from '../../lib/constants';
 import AttenteEtapes from '../ui/AttenteEtapes';
 import ProduitLigne, { PetitBouton } from './courses/ProduitLigne';
 import { OffresSheet, BasiquesSheet, EconomieSheet, BoutonNoir } from './courses/Feuilles';
@@ -40,6 +36,7 @@ import { getTexts } from '../../lib/menus/recipes';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { IngredientThumb } from './RecipeVisual';
 import { allerA } from '../../app/onglets';
+import { acheterIngredients, optionsDeChoix } from '../../lib/menus/acheterIngredients';
 
 // Icône de chaque rayon (titres de rayon en style Marché).
 const AISLE_ICON = {
@@ -154,8 +151,10 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   }, [activeLines, pearlShops]);
   const fiches = useMemo(() => m.ingredients || {}, [m.ingredients]);
   // Produit retenu par ligne (tri choisi, puis choix de l'utilisateur) et total à commander.
+  // Tri « Meilleur rapport qualité/prix » : une seule boutique par défaut, une 2e seulement pour les lignes
+  // manquantes ; « Le moins cher » garde le produit le moins cher de chaque ligne, toutes boutiques.
   const chosen = useMemo(
-    () => chooseProducts(activeLines, pearl.byKey, tri, picks),
+    () => chooseProducts(activeLines, pearl.byKey, tri, picks, optionsDeChoix(tri)),
     [activeLines, pearl, tri, picks]
   );
   const basket = useMemo(() => basketTotals(chosen), [chosen]);
@@ -287,27 +286,16 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       if (ordering) return;
       setOrdering(true);
       try {
-        const keys = activeLines.map((l) => l.key).filter((k) => !out.has(k));
-        const items = cartItemsOf(chosen, keys);
-        const raw = await AsyncStorage.getItem(KEY_CART);
-        const lu = raw ? JSON.parse(raw) : [];
-        await AsyncStorage.setItem(
-          KEY_CART,
-          JSON.stringify(ajouterAuPanier(Array.isArray(lu) ? lu : [], items))
-        );
-        try {
-          DeviceEventEmitter.emit('CART_UPDATED');
-        } catch {}
-        // Ingrédients sans produit Pearl Streets : jamais abandonnés, ils partent dans Ma Liste.
-        const sansProduit = activeLines.filter((l) => !out.has(l.key) && !chosen[l.key]);
-        let dansListe = 0;
-        if (sansProduit.length) {
-          const r = await m.sendToList(listId, sansProduit);
-          if (r && (r.status === 'ok' || r.status === 'already')) dansListe = sansProduit.length;
-        }
+        const r = await acheterIngredients({
+          lines: activeLines,
+          chosen,
+          out,
+          envoyerALaListe: (lignes) => m.sendToList(listId, lignes),
+        });
+        if (!r.ok) throw new Error('panier');
         allerA(navigation, 'cart');
-        if (dansListe > 0) {
-          Alert.alert(t('courses.orderSplit', { n: items.length, m: dansListe, count: dansListe }));
+        if (r.m > 0) {
+          Alert.alert(t('courses.orderSplit', { n: r.n, m: r.m, count: r.m }));
         }
       } catch {
         Alert.alert(t('added.err.error'));

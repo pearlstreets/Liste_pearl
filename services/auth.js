@@ -1,6 +1,12 @@
 import { apiPost, apiPut, apiUpload, apiDeleteWithStatus, saveTokens, clearTokens, getTokens, apiGet } from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { clearAllMenus, hasMuscuData, MUSCU_LOG_ARCHIVE_PREFIX } from '../lib/menus/storage';
+import {
+  clearAllMenus,
+  hasMuscuData,
+  hasMuscuHorsCompte,
+  MUSCU_LOG_ARCHIVE_PREFIX,
+  MENUS_KEY,
+} from '../lib/menus/storage';
 import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
 import { setSecureItem, removeSecureItem, removeSecureItems, SECURE_KEYS } from './secureStorage';
 import { flushMenusSync, resetMenusSyncSession, requestMenusSync } from './menusSync';
@@ -209,7 +215,11 @@ const PHOTOS_FLUSH_MAX_MS = 5000;
  * Avant une déconnexion : fait partir les menus et les photos en attente, puis rend ce qui serait
  * perdu en effaçant l'appareil (données absentes du compte). Ne lève jamais.
  * -> { menusFlushed: true, perdues: [{ type: 'menus' } | { type: 'photos', nombre }
- *      | { type: 'listes', noms } | { type: 'panier' } | { type: 'muscu' }] }
+ *      | { type: 'listes', noms } | { type: 'panier' } | { type: 'muscu' }
+ *      | { type: 'photosSuivi', nombre }] }
+ * La fiche, le programme et le journal Muscu (120 dernières séances) et le suivi (sans ses photos) font
+ * partie des menus sauvegardés : annoncés seulement si la sauvegarde n'est pas confirmée, ou pour ce
+ * qui n'y part pas (séance en cours, séances plus anciennes, archives).
  */
 export async function listerDonneesNonSauvegardees() {
   const perdues = [];
@@ -252,7 +262,19 @@ export async function listerDonneesNonSauvegardees() {
     if (Array.isArray(panier) && panier.length > 0) perdues.push({ type: 'panier' });
   } catch {}
   try {
-    if (await hasMuscuData()) perdues.push({ type: 'muscu' });
+    // Sauvegarde confirmée : seuls la séance en cours, les séances au-delà des 120 envoyées et les
+    // archives du journal restent sur l'appareil.
+    if (menusOk ? await hasMuscuHorsCompte() : await hasMuscuData())
+      perdues.push({ type: 'muscu' });
+  } catch {}
+  try {
+    // Photos avant / après du suivi : des fichiers de l'appareil, jamais sur le compte.
+    const raw = await AsyncStorage.getItem((MENUS_KEY && MENUS_KEY.suivi) || 'MENUS_SUIVI');
+    let suivi = raw ? JSON.parse(raw) : null;
+    if (suivi && typeof suivi === 'object' && Number.isInteger(suivi.v) && 'data' in suivi)
+      suivi = suivi.data;
+    const nombre = suivi && Array.isArray(suivi.photos) ? suivi.photos.length : 0;
+    if (nombre > 0) perdues.push({ type: 'photosSuivi', nombre });
   } catch {}
   return { menusFlushed: true, perdues };
 }

@@ -29,13 +29,13 @@ import { SwapSheet, AddedSheet, GuestsSheet, BudgetSheet, BudgetUpdateSheet, ask
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekTarget, parseISO, dayIndexIn } from '../../lib/menus/weeks';
-import { nearbyShops, matchLines, chooseProducts } from '../../lib/menus/pearl';
-import { getTexts } from '../../lib/menus/recipes';
+import { nearbyShops } from '../../lib/menus/pearl';
 import { promosReperees } from '../../lib/menus/accueil';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { allerA } from '../../app/onglets';
+import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/menus/acheterIngredients';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
 import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 
@@ -161,10 +161,7 @@ export default function WeekScreen({
   const pearlShops = usePearlShops('product_purchase', !!plan);
   const nPromos = useMemo(() => {
     if (!plan || !Array.isArray(pearlShops) || !pearlShops.length) return 0;
-    const fr = getTexts('fr');
-    const lines = m.activeLines || [];
-    const pearl = matchLines(lines, pearlShops, (k) => fr.ingredientName(k));
-    return promosReperees(chooseProducts(lines, pearl.byKey, 'value', {}));
+    return promosReperees(choisirPourAchat(m.activeLines || [], pearlShops));
   }, [plan, pearlShops, m.activeLines]);
   const [swapKey, setSwapKey] = useState(null);
   // Réglage ouvert depuis la barre (foyer, regime, gouts, equipement) ou les repas de la semaine (repas).
@@ -385,6 +382,28 @@ export default function WeekScreen({
       { text: t('myRecipes.confirmAdd'), style: 'destructive', onPress: send },
     ]);
   }, [sending, unsuitable.length, send, onReplace, t]);
+
+  // « Acheter les ingrédients » : même logique que « Commander » (Courses), sans étape de plus.
+  const [buying, setBuying] = useState(false);
+  const acheter = useCallback(async () => {
+    if (buying || sending) return;
+    setBuying(true);
+    try {
+      const r = await acheterIngredients({
+        lines: m.activeLines || [],
+        shops: pearlShops,
+        envoyerALaListe: (lignes) => m.sendToList(null, lignes),
+      });
+      if (!r.ok) throw new Error('panier');
+      const msg = messageAchat(r);
+      if (r.n > 0 || r.m > 0) allerA(navigation, r.n > 0 ? 'cart' : 'myList');
+      Alert.alert(t(msg.key, msg.opts));
+    } catch {
+      Alert.alert(t('added.err.error'));
+    } finally {
+      setBuying(false);
+    }
+  }, [buying, sending, m, pearlShops, navigation, t]);
 
   const goList = async (screen) => {
     setAdded(null);
@@ -843,13 +862,28 @@ export default function WeekScreen({
           onPress={onValidate}
           style={[s.btn, s.btnNoir]}
         />
-        <TouchableOpacity
-          onPress={onOpenShop}
-          style={[s.barLink, compact && { paddingTop: 6 }]}
-          accessibilityRole="button"
-        >
-          <Text style={s.barLinkTxt}>{t('week.reviewShopping')}</Text>
-        </TouchableOpacity>
+        <View style={s.barLinks}>
+          <TouchableOpacity
+            onPress={onOpenShop}
+            style={[s.barLink, compact && { paddingTop: 6 }]}
+            accessibilityRole="button"
+          >
+            <Text style={s.barLinkTxt}>{t('week.reviewShopping')}</Text>
+          </TouchableOpacity>
+          {hasMeals && m.activeLines.length > 0 ? (
+            <TouchableOpacity
+              onPress={acheter}
+              disabled={buying}
+              style={[s.barLink, compact && { paddingTop: 6 }]}
+              accessibilityRole="button"
+              accessibilityState={{ busy: buying }}
+            >
+              <Text style={s.barLinkTxt}>
+                {buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
       </View>
 
       {swapKey ? <SwapSheet mealKey={swapKey} onClose={() => setSwapKey(null)} /> : null}
@@ -1074,5 +1108,6 @@ const s = StyleSheet.create({
   },
   btnNoir: { backgroundColor: T.noir },
   barLink: { alignItems: 'center', paddingTop: 10, paddingBottom: 2 },
+  barLinks: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: 22 },
   barLinkTxt: { fontSize: 14, fontWeight: '600', color: T.muted },
 });
