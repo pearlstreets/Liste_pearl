@@ -79,7 +79,8 @@
     "scanUnavailable": "写真の読み取りは現在ご利用いただけません。しばらくしてからお試しください。",
     "scanNetwork": "接続できません。ネットワークを確認して、もう一度お試しください。",
     "scanLoginTitle": "ログインが必要です",
-    "scanLoginMsg": "ログインすると、写真が読み取られ、商品がリストに追加されます。"
+    "scanLoginMsg": "ログインすると、写真が読み取られ、商品がリストに追加されます。",
+    "listUnreadable": "このリストを読み込めませんでした。"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -122,7 +123,8 @@
     "addProduct": "商品を追加",
     "addFromList": "「マイリスト」に商品を追加",
     "addFromListSub": "次に「リストを比較」をタップ",
-    "clearConfirmMsg": "現在の比較を消去しますか？選んだ商品は削除されます。"
+    "clearConfirmMsg": "現在の比較を消去しますか？選んだ商品は削除されます。",
+    "feesAtCart": "料金はカートで計算されます"
   },
   "searchPopup": {
     "header": "何が必要ですか？",
@@ -189,7 +191,9 @@
     "shop": "店舗",
     "shops": "店舗",
     "ok": "OK",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "erreurTitre": "問題が発生しました",
+    "reessayer": "再試行"
   },
   "favorites": {
     "noFavorites": "まだお気に入りの店舗はありません",
@@ -346,7 +350,13 @@
     "menusUnsavedMsg": "献立をアカウントに保存できませんでした。この端末から削除しますか？",
     "menusUnsavedErase": "削除してログアウト",
     "myOrders": "注文履歴",
-    "myOrdersHint": "注文の追跡と確認"
+    "myOrdersHint": "注文の追跡と確認",
+    "logoutUnsavedMsg": "以下のデータはアカウントに保存されておらず、この端末から削除されます：\n\n{{items}}\n\nそれでもログアウトしますか？",
+    "unsavedMenus": "メニュー",
+    "unsavedPhotos": "レシピの写真（{{count}}）",
+    "unsavedLists": "リスト {{names}}",
+    "unsavedCart": "カート",
+    "unsavedMuscu": "筋トレセクション"
   },
   "auth": {
     "login": "ログイン",
@@ -500,7 +510,8 @@
     "psExpire": "ログインリクエストの期限が切れました。もう一度お試しください。",
     "psTimeout": "Pearl Streets が応答しません。接続を確認して、もう一度お試しください。",
     "psEchec": "Pearl Streets でのログインに失敗しました。もう一度お試しください。",
-    "psConnecte": "Pearl Streets アカウント {{compte}} でログインしました。"
+    "psConnecte": "Pearl Streets アカウント {{compte}} でログインしました。",
+    "sessionExpiree": "セッションの有効期限が切れました。再度ログインしてください。"
   },
   "cart": {
     "today": "今日",
@@ -632,7 +643,8 @@
     "orderConfirmedCollectCart": "ご注文は受け取り用に準備されます。カート上部の「注文履歴」で状況をご確認ください。",
     "orderConfirmedDeliveryCart": "配達員がご注文をお届けします。カート上部の「注文履歴」で状況をご確認ください。",
     "noShopProductFound": "このショップの商品が見つかりません。",
-    "searchAllProducts": "すべての商品から検索"
+    "searchAllProducts": "すべての商品から検索",
+    "youWillPay": "お支払い金額 {{amount}}"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",
@@ -3114,7 +3126,9 @@
       "savedText": "近くのお店のセールのおかげです。",
       "savedCta": "商品を見る",
       "order": "注文する · {{total}}",
-      "ingredients": "材料{{count}}点"
+      "ingredients": "材料{{count}}点",
+      "orderSplit": "{{n}} 件をカートに追加し、{{m}} 件をリストに追加しました",
+      "orderSplit_one": "{{n}} 件をカートに追加し、{{m}} 件をリストに追加しました"
     },
     "parcours": {
       "diet": {
@@ -3355,7 +3369,15 @@
     "chatPlaceholder": "メッセージを入力",
     "chatEnvoyer": "送信",
     "chatErreur": "現在チャットが応答していません。メールでお問い合わせください。",
-    "chatConnexion": "チャットをご利用いただくにはアカウントにログインしてください。メールでもお問い合わせいただけます。"
+    "chatConnexion": "チャットをご利用いただくにはアカウントにログインしてください。メールでもお問い合わせいただけます。",
+    "livraisonUniquement": "{{boutique}}：配達のみ",
+    "retraitUniquement": "{{boutique}}：店頭受け取りのみ",
+    "surPlaceUniquement": "{{boutique}}：店内のみ",
+    "calculEnCours": "計算中",
+    "fraisEtapeSuivante": "料金は次のステップで計算されます",
+    "horairesIndicatifs": "時間は目安です。ショップが確認いたします。",
+    "aucunCreneauCommun": "この日は共通の時間枠がありません。別の日をお選びいただくか、ご注文を分けてください。",
+    "paiementDansApp": "お支払いはアプリでご利用いただけます"
   },
   "rayons": {
     "titre": "売り場",

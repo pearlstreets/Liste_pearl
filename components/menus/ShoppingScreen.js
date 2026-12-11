@@ -298,14 +298,24 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         try {
           DeviceEventEmitter.emit('CART_UPDATED');
         } catch {}
+        // Ingrédients sans produit Pearl Streets : jamais abandonnés, ils partent dans Ma Liste.
+        const sansProduit = activeLines.filter((l) => !out.has(l.key) && !chosen[l.key]);
+        let dansListe = 0;
+        if (sansProduit.length) {
+          const r = await m.sendToList(listId, sansProduit);
+          if (r && (r.status === 'ok' || r.status === 'already')) dansListe = sansProduit.length;
+        }
         allerA(navigation, 'cart');
+        if (dansListe > 0) {
+          Alert.alert(t('courses.orderSplit', { n: items.length, m: dansListe, count: dansListe }));
+        }
       } catch {
         Alert.alert(t('added.err.error'));
       } finally {
         setOrdering(false);
       }
     },
-    [ordering, activeLines, chosen, navigation, t]
+    [ordering, activeLines, chosen, navigation, t, m, listId]
   );
   // Avant l'envoi : « Vous avez peut-être déjà… » quand des basiques sont dans les courses.
   const askBasics = useCallback(

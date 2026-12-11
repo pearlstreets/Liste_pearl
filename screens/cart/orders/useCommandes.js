@@ -6,6 +6,35 @@ import { Alert, Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KEY_ORDER_HISTORY } from "../../../lib/constants";
 
+// Historique des commandes de l'appareil (KEY_ORDER_HISTORY) : écritures
+// en file d'attente (une seule à la fois, comme lib/menus/listBridge.js),
+// au plus MAX_HISTORIQUE entrées. `modifier(hist)` reçoit une copie de la
+// liste et rend la nouvelle liste, ou null pour ne rien écrire. Un
+// historique illisible n'est jamais écrasé.
+export const MAX_HISTORIQUE = 200;
+let fileHistorique = Promise.resolve();
+export function modifierHistorique(modifier) {
+  const tache = async () => {
+    let hist = [];
+    try {
+      const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
+      const v = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(v)) return null;
+      hist = v;
+    } catch (_) {
+      return null;
+    }
+    const suite = modifier(hist.slice());
+    if (!Array.isArray(suite)) return null;
+    const borne = suite.slice(0, MAX_HISTORIQUE);
+    await AsyncStorage.setItem(KEY_ORDER_HISTORY, JSON.stringify(borne));
+    return borne;
+  };
+  const r = fileHistorique.then(tache, tache);
+  fileHistorique = r.then(() => undefined, () => undefined);
+  return r;
+}
+
 export const fmtDate = (iso) => {
   try {
     const d = new Date(iso);
@@ -66,19 +95,19 @@ export function useCommandes(t) {
           if (mounted && status && status.status) {
             setDeliveryStatuses(prev => ({ ...prev, [order.id]: status }));
             // Update order in history
-            const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
-            if (raw) {
-              const hist = JSON.parse(raw);
-              const idx = hist.findIndex(o => o.id === order.id);
-              if (idx >= 0 && hist[idx].deliveryStatus !== status.status) {
-                hist[idx].deliveryStatus = status.status;
-                hist[idx].driverName = status.driver_name || '';
-                hist[idx].driverPhone = status.driver_phone || '';
-                hist[idx].estimatedArrival = status.estimated_arrival || '';
-                hist[idx].deliveryCode = status.delivery_code || hist[idx].deliveryCode || '';
-                await AsyncStorage.setItem(KEY_ORDER_HISTORY, JSON.stringify(hist));
-              }
-            }
+            await modifierHistorique((hist) => {
+              const idx = hist.findIndex(o => o && o.id === order.id);
+              if (idx < 0 || hist[idx].deliveryStatus === status.status) return null;
+              hist[idx] = {
+                ...hist[idx],
+                deliveryStatus: status.status,
+                driverName: status.driver_name || '',
+                driverPhone: status.driver_phone || '',
+                estimatedArrival: status.estimated_arrival || '',
+                deliveryCode: status.delivery_code || hist[idx].deliveryCode || '',
+              };
+              return hist;
+            });
           }
         } catch(e) {}
       }
@@ -195,13 +224,12 @@ export function useCommandes(t) {
     setOrders(prev => (Array.isArray(prev) ? prev.map(o => (o && o.id === orderId ? { ...o, ...patch } : o)) : prev));
     setDetailOrder(d => (d && d.id === orderId ? { ...d, ...patch } : d));
     try {
-      const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
-      const hist = raw ? JSON.parse(raw) : [];
-      const idx = Array.isArray(hist) ? hist.findIndex(o => o && o.id === orderId) : -1;
-      if (idx >= 0) {
+      await modifierHistorique((hist) => {
+        const idx = hist.findIndex(o => o && o.id === orderId);
+        if (idx < 0) return null;
         hist[idx] = { ...hist[idx], ...patch };
-        await AsyncStorage.setItem(KEY_ORDER_HISTORY, JSON.stringify(hist));
-      }
+        return hist;
+      });
     } catch (_) {}
   }, []);
   const annulerCommande = React.useCallback((orderId) => {

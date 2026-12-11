@@ -81,7 +81,8 @@
     "scanUnavailable": "A leitura de fotos está temporariamente indisponível. Tente mais tarde.",
     "scanNetwork": "Sem ligação. Verifique a sua rede e tente novamente.",
     "scanLoginTitle": "Sessão necessária",
-    "scanLoginMsg": "Inicie sessão para que as suas fotos sejam lidas e os artigos adicionados à sua lista."
+    "scanLoginMsg": "Inicie sessão para que as suas fotos sejam lidas e os artigos adicionados à sua lista.",
+    "listUnreadable": "Não foi possível ler esta lista."
   },
   "productsScreen": {
     "clickAndCollect": "Compre e Retire",
@@ -124,7 +125,8 @@
     "addProduct": "Adicionar um produto",
     "addFromList": "Adicione produtos à Minha Lista",
     "addFromListSub": "Depois toque em \"Comparar a minha lista\"",
-    "clearConfirmMsg": "Limpar a comparação atual? Os produtos escolhidos serão removidos."
+    "clearConfirmMsg": "Limpar a comparação atual? Os produtos escolhidos serão removidos.",
+    "feesAtCart": "Taxas calculadas no carrinho"
   },
   "searchPopup": {
     "header": "O que você precisa?",
@@ -191,7 +193,9 @@
     "shop": "loja",
     "shops": "lojas",
     "ok": "OK",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "erreurTitre": "Ocorreu um problema",
+    "reessayer": "Tentar novamente"
   },
   "favorites": {
     "noFavorites": "Nenhuma loja favorita ainda",
@@ -348,7 +352,13 @@
     "menusUnsavedMsg": "Não foi possível guardar as suas ementas na sua conta. Apagá-las deste dispositivo?",
     "menusUnsavedErase": "Apagar e terminar sessão",
     "myOrders": "As minhas encomendas",
-    "myOrdersHint": "Acompanhe e encontre as suas encomendas"
+    "myOrdersHint": "Acompanhe e encontre as suas encomendas",
+    "logoutUnsavedMsg": "Estes dados não estão guardados na sua conta e serão apagados deste telefone:\n\n{{items}}\n\nTerminar sessão mesmo assim?",
+    "unsavedMenus": "Os seus menus",
+    "unsavedPhotos": "Fotos das suas receitas ({{count}})",
+    "unsavedLists": "As suas listas {{names}}",
+    "unsavedCart": "O seu carrinho",
+    "unsavedMuscu": "A sua secção Fitness"
   },
   "auth": {
     "login": "Entrar",
@@ -502,7 +512,8 @@
     "psExpire": "O pedido de início de sessão expirou. Tente novamente.",
     "psTimeout": "A Pearl Streets não responde. Verifique a sua ligação e tente novamente.",
     "psEchec": "Não foi possível iniciar sessão com a Pearl Streets. Tente novamente.",
-    "psConnecte": "Iniciou sessão com a conta Pearl Streets {{compte}}."
+    "psConnecte": "Iniciou sessão com a conta Pearl Streets {{compte}}.",
+    "sessionExpiree": "A sua sessão expirou, inicie sessão novamente."
   },
   "cart": {
     "today": "Hoje",
@@ -636,7 +647,8 @@
     "orderConfirmedCollectCart": "O seu pedido será preparado para levantamento. Acompanhe o estado em Os meus pedidos, no topo do carrinho.",
     "orderConfirmedDeliveryCart": "Um estafeta vai tratar do seu pedido. Acompanhe o estado em Os meus pedidos, no topo do carrinho.",
     "noShopProductFound": "Nenhum produto encontrado para esta loja.",
-    "searchAllProducts": "Pesquisar em todos os produtos"
+    "searchAllProducts": "Pesquisar em todos os produtos",
+    "youWillPay": "Vai pagar {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",
@@ -3203,7 +3215,9 @@
       "ingredients": "{{count}} ingredientes",
       "ingredients_one": "{{count}} ingrediente",
       "ingredients_many": "{{count}} ingredientes",
-      "ingredients_other": "{{count}} ingredientes"
+      "ingredients_other": "{{count}} ingredientes",
+      "orderSplit": "{{n}} no seu carrinho, {{m}} adicionados à sua lista",
+      "orderSplit_one": "{{n}} no seu carrinho, {{m}} adicionado à sua lista"
     },
     "parcours": {
       "diet": {
@@ -3475,7 +3489,15 @@
     "chatPlaceholder": "Escreva a sua mensagem",
     "chatEnvoyer": "Enviar",
     "chatErreur": "O chat não está a responder neste momento. Pode escrever-nos por e-mail.",
-    "chatConnexion": "Inicie sessão na sua conta para falar connosco, ou escreva-nos por e-mail."
+    "chatConnexion": "Inicie sessão na sua conta para falar connosco, ou escreva-nos por e-mail.",
+    "livraisonUniquement": "{{boutique}}: apenas entrega",
+    "retraitUniquement": "{{boutique}}: apenas levantamento na loja",
+    "surPlaceUniquement": "{{boutique}}: apenas no local",
+    "calculEnCours": "A calcular",
+    "fraisEtapeSuivante": "Taxas calculadas no passo seguinte",
+    "horairesIndicatifs": "Horários indicativos, a loja irá confirmar.",
+    "aucunCreneauCommun": "Nenhum horário comum neste dia, escolha outro dia ou divida a encomenda.",
+    "paiementDansApp": "Pagamento disponível na aplicação"
   },
   "rayons": {
     "titre": "Secções",

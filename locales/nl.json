@@ -80,7 +80,8 @@
     "scanUnavailable": "Het lezen van foto's is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
     "scanNetwork": "Geen verbinding. Controleer uw netwerk en probeer het opnieuw.",
     "scanLoginTitle": "Inloggen vereist",
-    "scanLoginMsg": "Log in zodat uw foto's worden gelezen en de artikelen aan uw lijst worden toegevoegd."
+    "scanLoginMsg": "Log in zodat uw foto's worden gelezen en de artikelen aan uw lijst worden toegevoegd.",
+    "listUnreadable": "Deze lijst kon niet worden gelezen."
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -123,7 +124,8 @@
     "addProduct": "Product toevoegen",
     "addFromList": "Voeg producten toe aan Mijn Lijst",
     "addFromListSub": "Tik daarna op \"Mijn lijst vergelijken\"",
-    "clearConfirmMsg": "De huidige vergelijking wissen? De gekozen producten worden verwijderd."
+    "clearConfirmMsg": "De huidige vergelijking wissen? De gekozen producten worden verwijderd.",
+    "feesAtCart": "Kosten worden in het winkelmandje berekend"
   },
   "searchPopup": {
     "header": "Wat hebt u nodig?",
@@ -190,7 +192,9 @@
     "shop": "winkel",
     "shops": "winkels",
     "ok": "OK",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "erreurTitre": "Er is een probleem opgetreden",
+    "reessayer": "Opnieuw proberen"
   },
   "favorites": {
     "noFavorites": "Nog geen favoriete winkels",
@@ -347,7 +351,13 @@
     "menusUnsavedMsg": "Uw menu's konden niet in uw account worden opgeslagen. Wilt u ze van dit apparaat wissen?",
     "menusUnsavedErase": "Wissen en afmelden",
     "myOrders": "Mijn bestellingen",
-    "myOrdersHint": "Volg en vind uw bestellingen"
+    "myOrdersHint": "Volg en vind uw bestellingen",
+    "logoutUnsavedMsg": "Deze gegevens zijn niet in uw account opgeslagen en worden van deze telefoon gewist:\n\n{{items}}\n\nToch afmelden?",
+    "unsavedMenus": "Uw menu's",
+    "unsavedPhotos": "Foto's van uw recepten ({{count}})",
+    "unsavedLists": "Uw lijsten {{names}}",
+    "unsavedCart": "Uw winkelwagen",
+    "unsavedMuscu": "Uw sectie Fitness"
   },
   "auth": {
     "login": "Inloggen",
@@ -501,7 +511,8 @@
     "psExpire": "Het inlogverzoek is verlopen. Probeer het opnieuw.",
     "psTimeout": "Pearl Streets reageert niet. Controleer uw verbinding en probeer het opnieuw.",
     "psEchec": "Inloggen met Pearl Streets is mislukt. Probeer het opnieuw.",
-    "psConnecte": "U bent ingelogd met het Pearl Streets account {{compte}}."
+    "psConnecte": "U bent ingelogd met het Pearl Streets account {{compte}}.",
+    "sessionExpiree": "Uw sessie is verlopen, meld u opnieuw aan."
   },
   "cart": {
     "today": "Vandaag",
@@ -634,7 +645,8 @@
     "orderConfirmedCollectCart": "Uw bestelling wordt klaargemaakt om af te halen. Volg de status in Mijn bestellingen, bovenaan het winkelmandje.",
     "orderConfirmedDeliveryCart": "Een bezorger neemt uw bestelling op zich. Volg de status in Mijn bestellingen, bovenaan het winkelmandje.",
     "noShopProductFound": "Geen product gevonden voor deze winkel.",
-    "searchAllProducts": "Zoeken in alle producten"
+    "searchAllProducts": "Zoeken in alle producten",
+    "youWillPay": "U betaalt {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Bestelling bevestigd",
@@ -3176,7 +3188,9 @@
       "order": "Bestellen · {{total}}",
       "ingredients": "{{count}} ingrediënten",
       "ingredients_one": "{{count}} ingrediënt",
-      "ingredients_other": "{{count}} ingrediënten"
+      "ingredients_other": "{{count}} ingrediënten",
+      "orderSplit": "{{n}} in uw winkelwagen, {{m}} toegevoegd aan uw lijst",
+      "orderSplit_one": "{{n}} in uw winkelwagen, {{m}} toegevoegd aan uw lijst"
     },
     "parcours": {
       "diet": {
@@ -3433,7 +3447,15 @@
     "chatPlaceholder": "Schrijf uw bericht",
     "chatEnvoyer": "Versturen",
     "chatErreur": "De chat reageert op dit moment niet. U kunt ons een e-mail sturen.",
-    "chatConnexion": "Log in op uw account om met ons te chatten, of stuur ons een e-mail."
+    "chatConnexion": "Log in op uw account om met ons te chatten, of stuur ons een e-mail.",
+    "livraisonUniquement": "{{boutique}}: alleen bezorging",
+    "retraitUniquement": "{{boutique}}: alleen afhalen in de winkel",
+    "surPlaceUniquement": "{{boutique}}: alleen ter plaatse",
+    "calculEnCours": "Bezig met berekenen",
+    "fraisEtapeSuivante": "Kosten worden in de volgende stap berekend",
+    "horairesIndicatifs": "Tijden zijn indicatief, de winkel bevestigt ze.",
+    "aucunCreneauCommun": "Geen gemeenschappelijk tijdvak op deze dag, kies een andere dag of splits de bestelling.",
+    "paiementDansApp": "Betalen kan in de app"
   },
   "rayons": {
     "titre": "Schappen",

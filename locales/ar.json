@@ -84,7 +84,8 @@
     "scanUnavailable": "قراءة الصور غير متاحة مؤقتًا. حاولوا لاحقًا.",
     "scanNetwork": "تعذر الاتصال. تحققوا من الشبكة وحاولوا مجددًا.",
     "scanLoginTitle": "تسجيل الدخول مطلوب",
-    "scanLoginMsg": "سجّلوا الدخول لتتم قراءة صوركم وإضافة المنتجات إلى قائمتكم."
+    "scanLoginMsg": "سجّلوا الدخول لتتم قراءة صوركم وإضافة المنتجات إلى قائمتكم.",
+    "listUnreadable": "تعذّرت قراءة هذه القائمة."
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",
@@ -127,7 +128,8 @@
     "addProduct": "إضافة منتج",
     "addFromList": "أضيفوا منتجات إلى قائمتي",
     "addFromListSub": "ثم اضغطوا على \"مقارنة قائمتي\"",
-    "clearConfirmMsg": "مسح المقارنة الحالية؟ ستتم إزالة المنتجات التي اخترتموها."
+    "clearConfirmMsg": "مسح المقارنة الحالية؟ ستتم إزالة المنتجات التي اخترتموها.",
+    "feesAtCart": "تُحسب الرسوم في السلة"
   },
   "searchPopup": {
     "header": "ماذا تحتاجون؟",
@@ -194,7 +196,9 @@
     "shop": "متجر",
     "shops": "متاجر",
     "ok": "حسناً",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "erreurTitre": "حدثت مشكلة",
+    "reessayer": "إعادة المحاولة"
   },
   "favorites": {
     "noFavorites": "لا توجد متاجر مفضلة حتى الآن",
@@ -351,7 +355,13 @@
     "menusUnsavedMsg": "تعذر حفظ قوائم طعامكم في حسابكم. هل تريدون حذفها من هذا الجهاز؟",
     "menusUnsavedErase": "الحذف وتسجيل الخروج",
     "myOrders": "طلباتي",
-    "myOrdersHint": "تابعوا طلباتكم واعثروا عليها"
+    "myOrdersHint": "تابعوا طلباتكم واعثروا عليها",
+    "logoutUnsavedMsg": "هذه البيانات غير محفوظة في حسابكم وسيتم حذفها من هذا الهاتف:\n\n{{items}}\n\nهل تريدون تسجيل الخروج على أي حال؟",
+    "unsavedMenus": "قوائم وجباتكم",
+    "unsavedPhotos": "صور وصفاتكم ({{count}})",
+    "unsavedLists": "قوائمكم {{names}}",
+    "unsavedCart": "سلة مشترياتكم",
+    "unsavedMuscu": "قسم اللياقة الخاص بكم"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -505,7 +515,8 @@
     "psExpire": "انتهت صلاحية طلب تسجيل الدخول. يُرجى المحاولة مجددًا.",
     "psTimeout": "لا يستجيب Pearl Streets. يُرجى التحقق من اتصالكم والمحاولة مجددًا.",
     "psEchec": "تعذّر تسجيل الدخول باستخدام Pearl Streets. يُرجى المحاولة مجددًا.",
-    "psConnecte": "لقد سجّلت الدخول بحساب Pearl Streets {{compte}}."
+    "psConnecte": "لقد سجّلت الدخول بحساب Pearl Streets {{compte}}.",
+    "sessionExpiree": "انتهت صلاحية جلستكم، يرجى تسجيل الدخول مجددًا."
   },
   "cart": {
     "today": "اليوم",
@@ -642,7 +653,8 @@
     "orderConfirmedCollectCart": "سيتم تجهيز طلبكم للاستلام. تابعوا حالته في «طلباتي» أعلى السلة.",
     "orderConfirmedDeliveryCart": "سيتولى أحد السائقين توصيل طلبكم. تابعوا حالته في «طلباتي» أعلى السلة.",
     "noShopProductFound": "لم يتم العثور على أي منتج لهذا المتجر.",
-    "searchAllProducts": "البحث في جميع المنتجات"
+    "searchAllProducts": "البحث في جميع المنتجات",
+    "youWillPay": "ستدفع {{amount}}"
   },
   "orderStatus": {
     "confirmed": "تم تأكيد الطلب",
@@ -3392,7 +3404,9 @@
       "ingredients_two": "مكونان",
       "ingredients_few": "{{count}} مكونات",
       "ingredients_many": "{{count}} مكونًا",
-      "ingredients_other": "{{count}} مكون"
+      "ingredients_other": "{{count}} مكون",
+      "orderSplit": "{{n}} في سلة التسوق، و{{m}} أُضيفت إلى قائمتكم",
+      "orderSplit_one": "{{n}} في سلة التسوق، و{{m}} أُضيف إلى قائمتكم"
     },
     "parcours": {
       "diet": {
@@ -3709,7 +3723,15 @@
     "chatPlaceholder": "اكتبوا رسالتكم",
     "chatEnvoyer": "إرسال",
     "chatErreur": "المحادثة لا تستجيب حاليًا. يمكنكم مراسلتنا بالبريد الإلكتروني.",
-    "chatConnexion": "سجّلوا الدخول إلى حسابكم للتحدث معنا، أو راسلونا بالبريد الإلكتروني."
+    "chatConnexion": "سجّلوا الدخول إلى حسابكم للتحدث معنا، أو راسلونا بالبريد الإلكتروني.",
+    "livraisonUniquement": "{{boutique}}: التوصيل فقط",
+    "retraitUniquement": "{{boutique}}: الاستلام من المتجر فقط",
+    "surPlaceUniquement": "{{boutique}}: في المكان فقط",
+    "calculEnCours": "جارٍ الحساب",
+    "fraisEtapeSuivante": "تُحسب الرسوم في الخطوة التالية",
+    "horairesIndicatifs": "المواعيد تقريبية، وسيؤكدها المتجر.",
+    "aucunCreneauCommun": "لا توجد فترة زمنية مشتركة في هذا اليوم، يرجى اختيار يوم آخر أو تقسيم الطلب.",
+    "paiementDansApp": "الدفع متاح في التطبيق"
   },
   "rayons": {
     "titre": "الأقسام",

@@ -81,7 +81,8 @@
     "scanUnavailable": "La lettura delle foto è momentaneamente non disponibile. Riprovi più tardi.",
     "scanNetwork": "Connessione impossibile. Verifichi la rete e riprovi.",
     "scanLoginTitle": "Accesso richiesto",
-    "scanLoginMsg": "Acceda per far leggere le sue foto e aggiungere gli articoli alla sua lista."
+    "scanLoginMsg": "Acceda per far leggere le sue foto e aggiungere gli articoli alla sua lista.",
+    "listUnreadable": "Non è stato possibile leggere questo elenco."
   },
   "productsScreen": {
     "clickAndCollect": "Ordinare e ritirare",
@@ -124,7 +125,8 @@
     "addProduct": "Aggiungere un prodotto",
     "addFromList": "Aggiunga prodotti a La mia Lista",
     "addFromListSub": "Poi tocchi \"Confronta la mia lista\"",
-    "clearConfirmMsg": "Cancellare il confronto in corso? I prodotti scelti saranno rimossi."
+    "clearConfirmMsg": "Cancellare il confronto in corso? I prodotti scelti saranno rimossi.",
+    "feesAtCart": "Costi calcolati nel carrello"
   },
   "searchPopup": {
     "header": "Di cosa ha bisogno?",
@@ -191,7 +193,9 @@
     "shop": "negozio",
     "shops": "negozi",
     "ok": "OK",
-    "cancel": "Annullare"
+    "cancel": "Annullare",
+    "erreurTitre": "Si è verificato un problema",
+    "reessayer": "Riprova"
   },
   "favorites": {
     "noFavorites": "Nessun negozio preferito ancora",
@@ -348,7 +352,13 @@
     "menusUnsavedMsg": "Non è stato possibile salvare i Suoi menu sul Suo account. Cancellarli da questo dispositivo?",
     "menusUnsavedErase": "Cancellare e uscire",
     "myOrders": "I miei ordini",
-    "myOrdersHint": "Segua e ritrovi i suoi ordini"
+    "myOrdersHint": "Segua e ritrovi i suoi ordini",
+    "logoutUnsavedMsg": "Questi dati non sono salvati sul suo account e verranno cancellati da questo telefono:\n\n{{items}}\n\nDisconnettersi comunque?",
+    "unsavedMenus": "I suoi menu",
+    "unsavedPhotos": "Foto delle sue ricette ({{count}})",
+    "unsavedLists": "Le sue liste {{names}}",
+    "unsavedCart": "Il suo carrello",
+    "unsavedMuscu": "La sua sezione Fitness"
   },
   "auth": {
     "login": "Accedere",
@@ -502,7 +512,8 @@
     "psExpire": "La richiesta di accesso è scaduta. Riprovi.",
     "psTimeout": "Pearl Streets non risponde. Verifichi la connessione e riprovi.",
     "psEchec": "Accesso con Pearl Streets non riuscito. Riprovi.",
-    "psConnecte": "Ha effettuato l'accesso con l'account Pearl Streets {{compte}}."
+    "psConnecte": "Ha effettuato l'accesso con l'account Pearl Streets {{compte}}.",
+    "sessionExpiree": "La sua sessione è scaduta, effettui di nuovo l'accesso."
   },
   "cart": {
     "today": "Oggi",
@@ -636,7 +647,8 @@
     "orderConfirmedCollectCart": "Il suo ordine sarà preparato per il ritiro. Segua lo stato in I miei ordini, in alto nel carrello.",
     "orderConfirmedDeliveryCart": "Un fattorino prenderà in carico il suo ordine. Segua lo stato in I miei ordini, in alto nel carrello.",
     "noShopProductFound": "Nessun prodotto trovato per questo negozio.",
-    "searchAllProducts": "Cerca in tutti i prodotti"
+    "searchAllProducts": "Cerca in tutti i prodotti",
+    "youWillPay": "Pagherà {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Ordine confermato",
@@ -3203,7 +3215,9 @@
       "ingredients": "{{count}} ingredienti",
       "ingredients_one": "{{count}} ingrediente",
       "ingredients_many": "{{count}} ingredienti",
-      "ingredients_other": "{{count}} ingredienti"
+      "ingredients_other": "{{count}} ingredienti",
+      "orderSplit": "{{n}} nel suo carrello, {{m}} aggiunti alla sua lista",
+      "orderSplit_one": "{{n}} nel suo carrello, {{m}} aggiunto alla sua lista"
     },
     "parcours": {
       "diet": {
@@ -3475,7 +3489,15 @@
     "chatPlaceholder": "Scriva il Suo messaggio",
     "chatEnvoyer": "Invii",
     "chatErreur": "La chat non risponde al momento. Può scriverci via e-mail.",
-    "chatConnexion": "Acceda al Suo account per parlare con noi, oppure ci scriva via e-mail."
+    "chatConnexion": "Acceda al Suo account per parlare con noi, oppure ci scriva via e-mail.",
+    "livraisonUniquement": "{{boutique}}: solo consegna",
+    "retraitUniquement": "{{boutique}}: solo ritiro in negozio",
+    "surPlaceUniquement": "{{boutique}}: solo sul posto",
+    "calculEnCours": "Calcolo in corso",
+    "fraisEtapeSuivante": "Costi calcolati al passaggio successivo",
+    "horairesIndicatifs": "Orari indicativi, il negozio li confermerà.",
+    "aucunCreneauCommun": "Nessuna fascia oraria comune in questo giorno, scelga un altro giorno o divida l'ordine.",
+    "paiementDansApp": "Pagamento disponibile nell'app"
   },
   "rayons": {
     "titre": "Reparti",

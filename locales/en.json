@@ -80,7 +80,8 @@
     "scanUnavailable": "Photo reading is temporarily unavailable. Please try again later.",
     "scanNetwork": "Unable to connect. Please check your network and try again.",
     "scanLoginTitle": "Sign in required",
-    "scanLoginMsg": "Sign in so your photos can be read and the items added to your list."
+    "scanLoginMsg": "Sign in so your photos can be read and the items added to your list.",
+    "listUnreadable": "This list could not be read."
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -123,7 +124,8 @@
     "searchToPriceShop": "Search for a product to see the price.",
     "shopUnit": "shop",
     "shopUnitPlural": "shops",
-    "clearConfirmMsg": "Clear the current comparison? The chosen products will be removed."
+    "clearConfirmMsg": "Clear the current comparison? The chosen products will be removed.",
+    "feesAtCart": "Fees calculated at checkout"
   },
   "searchPopup": {
     "header": "What do you need?",
@@ -190,7 +192,9 @@
     "shop": "store",
     "shops": "stores",
     "ok": "OK",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "erreurTitre": "Something went wrong",
+    "reessayer": "Try again"
   },
   "favorites": {
     "noFavorites": "No favorite shops",
@@ -347,7 +351,13 @@
     "menusUnsavedMsg": "Your menus could not be saved to your account. Erase them from this device?",
     "menusUnsavedErase": "Erase and log out",
     "myOrders": "My orders",
-    "myOrdersHint": "Track and find your orders"
+    "myOrdersHint": "Track and find your orders",
+    "logoutUnsavedMsg": "This data is not saved to your account and will be erased from this phone:\n\n{{items}}\n\nSign out anyway?",
+    "unsavedMenus": "Your menus",
+    "unsavedPhotos": "Photos of your recipes ({{count}})",
+    "unsavedLists": "Your lists {{names}}",
+    "unsavedCart": "Your cart",
+    "unsavedMuscu": "Your Fitness section"
   },
   "auth": {
     "login": "Login",
@@ -501,7 +511,8 @@
     "psExpire": "The login request has expired. Please try again.",
     "psTimeout": "Pearl Streets is not responding. Check your connection and try again.",
     "psEchec": "Logging in with Pearl Streets failed. Please try again.",
-    "psConnecte": "You are signed in with the Pearl Streets account {{compte}}."
+    "psConnecte": "You are signed in with the Pearl Streets account {{compte}}.",
+    "sessionExpiree": "Your session has expired, please sign in again."
   },
   "cart": {
     "today": "Today",
@@ -634,7 +645,8 @@
     "orderConfirmedCollectCart": "Your order will be prepared for pickup. Follow its status in My orders, at the top of the cart.",
     "orderConfirmedDeliveryCart": "A driver will take charge of your order. Follow its status in My orders, at the top of the cart.",
     "noShopProductFound": "No product found for this shop.",
-    "searchAllProducts": "Search all products"
+    "searchAllProducts": "Search all products",
+    "youWillPay": "You will pay {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -3178,7 +3190,9 @@
       "order": "Order · {{total}}",
       "ingredients": "{{count}} ingredients",
       "ingredients_one": "{{count}} ingredient",
-      "ingredients_other": "{{count}} ingredients"
+      "ingredients_other": "{{count}} ingredients",
+      "orderSplit": "{{n}} in your cart, {{m}} added to your list",
+      "orderSplit_one": "{{n}} in your cart, {{m}} added to your list"
     },
     "parcours": {
       "diet": {
@@ -3435,7 +3449,15 @@
     "chatPlaceholder": "Write your message",
     "chatEnvoyer": "Send",
     "chatErreur": "The chat is not responding right now. You can email us instead.",
-    "chatConnexion": "Sign in to your account to chat with us, or email us."
+    "chatConnexion": "Sign in to your account to chat with us, or email us.",
+    "livraisonUniquement": "{{boutique}}: delivery only",
+    "retraitUniquement": "{{boutique}}: in-store pickup only",
+    "surPlaceUniquement": "{{boutique}}: on-site only",
+    "calculEnCours": "Calculating",
+    "fraisEtapeSuivante": "Fees calculated at the next step",
+    "horairesIndicatifs": "Times are indicative, the shop will confirm.",
+    "aucunCreneauCommun": "No common time slot on this day, please choose another day or split the order.",
+    "paiementDansApp": "Payment available in the app"
   },
   "rayons": {
     "titre": "Aisles",

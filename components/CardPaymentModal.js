@@ -41,7 +41,7 @@ async function finalisePaymentIntent(data, handleNextAction) {
 }
 
 // DESCENDANT de <StripeProvider> → useStripe() garanti initialisé.
-function CardPaymentInner({ orders, totalLabel, notices, t, onSuccess, onCancel }) {
+function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSuccess, onOrderPaid, onCancel }) {
   const tr = (k, fb) => (typeof t === 'function' ? t(k, fb) : fb);
   const stripe = useStripe() || {};
   const [savedCards, setSavedCards] = React.useState([]);
@@ -125,6 +125,11 @@ function CardPaymentInner({ orders, totalLabel, notices, t, onSuccess, onCancel 
           setError(tr('cart.paymentFailed', 'Le paiement a échoué.'));
           return;
         }
+        // Commande de cette boutique payée : l'écran l'enregistre tout de suite
+        // (un échec sur la boutique suivante ne la fait pas disparaître).
+        if (typeof onOrderPaid === 'function') {
+          try { await onOrderPaid(ord); } catch (_) {}
+        }
       }
       onSuccess && onSuccess();
     } catch (e) {
@@ -154,8 +159,14 @@ function CardPaymentInner({ orders, totalLabel, notices, t, onSuccess, onCancel 
       <View style={styles.sheet}>
         <View style={styles.handle} />
         <Text style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</Text>
+        {/* Montant exact rendu par le serveur à la création des commandes. */}
+        {montantExact ? (
+          <Text style={styles.exact}>{typeof t === 'function' ? t('cart.youWillPay', { amount: montantExact }) : montantExact}</Text>
+        ) : null}
         <Text style={styles.total}>{tr('cart.subtotal', 'Sous-total produits')} · {totalLabel}</Text>
-        <Text style={styles.subtotalNote}>{tr('cart.amountConfirmedByShop', 'Montant indicatif. Frais et total définitifs confirmés par la boutique.')}</Text>
+        {montantExact ? <View style={{ height: 10 }} /> : (
+          <Text style={styles.subtotalNote}>{tr('cart.amountConfirmedByShop', 'Montant indicatif. Frais et total définitifs confirmés par la boutique.')}</Text>
+        )}
         {/* Écarts de stock à la création de la course (lignes neutres). */}
         {Array.isArray(notices) && notices.length ? (
           <View style={styles.notices}>
@@ -226,9 +237,11 @@ export default function CardPaymentModal({
   visible,
   orders,
   totalLabel,
+  montantExact,
   notices,
   t,
   onSuccess,
+  onOrderPaid,
   onCancel,
 }) {
   // Saisie ou liste de cartes : capture bloquée (Android). La modale ne
@@ -246,7 +259,7 @@ export default function CardPaymentModal({
         urlScheme="pearl-list"
         merchantIdentifier="merchant.com.pearlstreets.list"
       >
-        <CardPaymentInner orders={orders} totalLabel={totalLabel} notices={notices} t={t} onSuccess={onSuccess} onCancel={onCancel} />
+        <CardPaymentInner orders={orders} totalLabel={totalLabel} montantExact={montantExact} notices={notices} t={t} onSuccess={onSuccess} onOrderPaid={onOrderPaid} onCancel={onCancel} />
       </StripeProvider>
     </Modal>
   );
@@ -257,6 +270,7 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: Platform.OS === 'ios' ? 34 : 22 },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 14 },
   title: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: MARCHE.ink, textAlign: 'center' },
+  exact: { fontFamily: SERIF, fontSize: 24, fontWeight: '700', color: MARCHE.ink, textAlign: 'center', marginTop: 6 },
   total: { fontSize: 15, fontWeight: '600', color: BRAND, textAlign: 'center', marginTop: 4 },
   subtotalNote: { fontSize: 11.5, color: MARCHE.faint, textAlign: 'center', marginTop: 3, marginBottom: 10, paddingHorizontal: 8 },
   notices: {

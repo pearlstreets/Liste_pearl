@@ -1,6 +1,10 @@
 import React from "react";
 import { separerDoublons, cumulerQuantite, ajouterAuPanier, champsCommande } from "../../lib/panier";
-import { matchProduct } from "../../lib/matchProduct";
+import { matchProduct, nameMatches } from "../../lib/matchProduct";
+import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
+import { avecConcurrence } from "../../lib/limiteConcurrence";
+import { getShopDetails } from "../../services/shops";
+import { lireInfosBoutique } from "../cart/parcours/logique";
 import { loadShops, peekShops, hydrateShops } from "../../lib/shopsCache";
 import { libelleDetail } from "../../lib/libelleDetail";
 import { useTranslation } from "react-i18next";
@@ -23,12 +27,20 @@ import { Square } from "../../components/commun/Coches";
 import { KEY_ITEMS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { sousCategorie } from "../../lib/sousCategorie";
 
-function __getUserItems(){
-  try { if (typeof items !== "undefined" && Array.isArray(items)) return items; } catch(_) {}
-  try { if (typeof list !== "undefined" && Array.isArray(list)) return list; } catch(_) {}
-  try { if (typeof userItems !== "undefined" && Array.isArray(userItems)) return userItems; } catch(_) {}
-  try { if (typeof myList !== "undefined" && Array.isArray(myList)) return myList; } catch(_) {}
-  return [];
+// Aucun vrai délai de livraison par boutique n'est connu de l'app : la
+// stratégie « Le plus rapide » reste masquée tant que c'est le cas.
+const DELAIS_CONNUS = false;
+
+// Infos réelles des boutiques (minimum de commande), gardées 5 minutes.
+const INFOS_DUREE_MS = 5 * 60 * 1000;
+const _infosBoutiques = new Map(); // id -> { at, info }
+async function lireInfosBoutiqueMemo(id) {
+  const cle = String(id);
+  const deja = _infosBoutiques.get(cle);
+  if (deja && Date.now() - deja.at < INFOS_DUREE_MS) return deja.info;
+  const info = lireInfosBoutique(await getShopDetails(cle));
+  _infosBoutiques.set(cle, { at: Date.now(), info });
+  return info;
 }
 
 const SEARCH_MAP = require('../../data/search-map.json');
@@ -150,23 +162,25 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
   // Load favorite product names
   React.useEffect(() => {
     (async () => {
-      const raw = await AsyncStorage.getItem(KEY_FAV_PRODUCTS);
-      const arr = raw ? JSON.parse(raw) : [];
-      setFavProductNames(new Set(arr.map(p => p.name)));
+      const lu = await readJSON(KEY_FAV_PRODUCTS);
+      const arr = Array.isArray(lu) ? lu : [];
+      setFavProductNames(new Set(arr.filter(Boolean).map(p => p.name)));
     })().catch(() => {});
   }, [favTick]);
 
   const toggleProductFav = async (product) => {
-    const raw = await AsyncStorage.getItem(KEY_FAV_PRODUCTS);
-    let arr = raw ? JSON.parse(raw) : [];
-    const exists = arr.findIndex(p => p.name === product.name);
-    if (exists >= 0) {
-      arr = arr.filter(p => p.name !== product.name);
-    } else {
-      arr.push({ name: product.name, detail: product.detail || '', price: product.price || 0, unitPrice: product.unitPrice || '' });
-    }
-    await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(arr));
-    setFavProductNames(new Set(arr.map(p => p.name)));
+    try {
+      const lu = await readJSON(KEY_FAV_PRODUCTS);
+      let arr = (Array.isArray(lu) ? lu : []).filter(Boolean);
+      const exists = arr.findIndex(p => p.name === product.name);
+      if (exists >= 0) {
+        arr = arr.filter(p => p.name !== product.name);
+      } else {
+        arr.push({ name: product.name, detail: product.detail || '', price: product.price || 0, unitPrice: product.unitPrice || '' });
+      }
+      await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(arr));
+      setFavProductNames(new Set(arr.map(p => p.name)));
+    } catch (_) {}
   };
   const [dupModalVisible, setDupModalVisible] = React.useState(false);
   const [dupItems, setDupItems] = React.useState([]); // [{newItem, existingIndex, add: true/false}]
@@ -205,6 +219,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
     }catch(e){}
   };
   const [strategy,setStrategy]=React.useState("balanced");  // 'eco' | 'fast' | 'balanced'
+  // « Le plus rapide » sans vrai délai : retour sur la stratégie par défaut.
+  const strat = (strategy === 'fast' && !DELAIS_CONNUS) ? 'balanced' : strategy;
   const [loading,setLoading]=React.useState(true);
   const [groups,setGroups]=React.useState([]);   // [{name,distance,time,deliveryFee,products:[{title,qty,price}],subtotal,grandTotal}]
   const [summary,setSummary]=React.useState({price:0,time:0,shops:0});
@@ -313,24 +329,19 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
   const buildInventory=(items)=>{
     // VRAIS shops Pearl Streets (product_purchase) si chargés : on matche chaque
     // article de la liste user contre les vrais produits du shop → vrai prix +
-    // disponibilité honnête. Frais/ETA/distance = estimations stables par shop
-    // (le vrai frais de livraison est résolu à la commande via delivery-options).
+    // disponibilité honnête. Aucun frais, délai ni distance inventé : les vrais
+    // frais de livraison sont calculés au panier.
     // realShops : null = pas encore chargé (échantillon transitoire) ; [] = chargé
     // mais AUCUNE vraie boutique (vide/hors-ligne) → inventaire vide (on n'affiche
     // JAMAIS l'échantillon comme s'il était réel) ; [..] = vrais shops.
     if (Array.isArray(realShops)) {
       if (realShops.length === 0) return [];
       return realShops.map(shop=>{
-        const fee = Number(seededRand(hashStr("fee_"+shop.name),1.5,4.0).toFixed(2));
-        const timeMin = 5 + (hashStr("t_"+shop.name) % 15);
-        const distKm = (0.4 + (hashStr("d_"+shop.name) % 20)/10).toFixed(1);
         return {
           name: shop.name,
           shopId: shop.id,
           cover: shop.cover, // vraie image de la boutique (Pearl Streets)
-          distance: distKm+" km",
-          time: timeMin+" min",
-          fee,
+          fee: null, // frais réels inconnus ici : calculés au panier
           items: items.map(it=>{
             // Règle de correspondance : lib/matchProduct.js (partagée avec Menus).
             // Un article venu de Menus porte ses noms français équivalents (matchNames).
@@ -339,7 +350,11 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
               shop.products || []
             );
             return {
-              name: it.name, qty: it.qty,
+              name: it.name,
+              // Besoin de la liste converti en nombre de paquets de CE produit.
+              qty: match ? paquetsPourBesoin(it, match) : it.qty,
+              // Produit exact retenu : c'est lui qui part au panier.
+              productId: match ? match.id : null,
               available: !!match,
               // Prix RÉEL du produit s'il existe dans la boutique, sinon null :
               // on n'invente JAMAIS de prix. Un article non trouvé est marqué
@@ -362,7 +377,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       let best=null;
       inv.forEach(s=>{
         const r=s.items.find(x=>x.name===it.name);
-        if(r && r.available && (!best || r.price<best.price)) best={shop:s, row:r};
+        // Coût du besoin (prix x nombre de paquets), pas le prix d'un seul paquet.
+        if(r && r.available && (!best || r.price*(r.qty||1)<best.row.price*(best.row.qty||1))) best={shop:s, row:r};
       });
       if(!best){const s=inv[Math.floor(Math.random()*inv.length)];
         best={shop:s,row:{name:it.name,price:null,qty:it.qty}};} // aucune boutique ne l'a → prix null (exclu des totaux)
@@ -396,7 +412,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
         const unit=avail?r.price:null; // prix réel si dispo, sinon null (jamais inventé)
         // Score interne : prix réel si dispo, sinon forte pénalité (préférer une
         // boutique qui l'a) — sans exposer de prix fabriqué.
-        const score=(avail?r.price:9999) + alpha*parseMin(s.time);
+        const score=(avail?r.price*(r.qty||1):9999) + alpha*parseMin(s.time);
         if(!best || score<best.score) best={shop:s,price:unit,score};
       });
       const key=best.shop.name; if(!map[key]) map[key]={shop:best.shop,products:[]};
@@ -512,9 +528,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       return { groups: [], summary: { price: 0, time: 0, shops: 0 }, unmatched };
     }
     let assigned;
-    if(strategy==='eco') assigned=assignEco(availableItems,inv);
-    else if(strategy==='fast') assigned=assignFast(availableItems,inv,mode);
-    else if(strategy==='single') assigned=assignSingle(availableItems,inv);
+    if(strat==='eco') assigned=assignEco(availableItems,inv);
+    else if(strat==='fast') assigned=assignFast(availableItems,inv,mode);
+    else if(strat==='single') assigned=assignSingle(availableItems,inv);
     else assigned=assignBalanced(availableItems,inv);
 
     // Comparaison de prix : dupliquer certains articles TROUVÉS dans d'autres
@@ -545,9 +561,14 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
     }
 
     const groups=assigned.map(g=>{
-      const subtotal=g.products.reduce((a,p)=>a+Number(p.price||0)*Number(p.qty||1),0);
+      // Quantité en paquets et produit exact de la boutique (ligne d'inventaire).
+      const products=g.products.map(p=>{
+        const r=(g.shop.items||[]).find(x=>x.name===p.title && x.available);
+        return r ? {...p, qty:r.qty, productId:r.productId} : p;
+      });
+      const subtotal=products.reduce((a,p)=>a+Number(p.price||0)*Number(p.qty||1),0);
       const fee=mode==='delivery'?Number(g.shop.fee||0):0;
-      return {name:g.shop.name,cover:g.shop.cover,distance:g.shop.distance,time:g.shop.time,deliveryFee:fee,products:g.products,subtotal,grandTotal:subtotal+fee};
+      return {name:g.shop.name,shopId:g.shop.shopId,cover:g.shop.cover,deliveryFee:fee,products,subtotal,grandTotal:subtotal+fee};
     });
     // Chaque boutique n'affiche QUE les articles qui lui sont réellement
     // affectés par la stratégie (plus de duplication « tous les produits dans
@@ -623,10 +644,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       // la stratégie (présent dans group.products) — fini « chaque produit dans
       // chaque boutique » qui rendait toutes les cartes identiques.
       groups.forEach((group, shopIndex) => {
-        const shopProduct = (group.products || []).find(p => {
-          const pName = norm(p.title);
-          return pName === key || pName.includes(key) || key.includes(pName);
-        });
+        const shopProduct = (group.products || []).find(p => nameMatches(item.name, p.title));
         if (!shopProduct) return; // non affecté à cette boutique → on ne l'affiche pas
         filled.push({
           id: idCounter++,
@@ -658,23 +676,23 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       // L'utilisateur peut le changer via « Chercher ». Le matching est le MÊME
       // que buildInventory (jamais un produit sans rapport, ex. pas « papier »
       // pour « panier »).
-      const findReal = (shopProducts, itemName) => {
-        const inm = norm(itemName); if (!inm) return null;
-        return (shopProducts || []).find(p => {
-          const pn = norm(p.name); if (!pn) return false;
-          if (pn === inm) return true;
-          const ptok = pn.split(/\s+/).filter(Boolean);
-          const itok = inm.split(/\s+/).filter(Boolean);
-          if (itok.length >= 2 && itok.every(w => ptok.includes(w))) return true;
-          if (itok.length === 1 && inm.length >= 6 && ptok.includes(inm)) return true;
-          return false;
-        }) || null;
+      // Produit exact retenu par l'inventaire (même id, donc même prix) ; à
+      // défaut, la règle partagée lib/matchProduct.js.
+      const findReal = (shopProducts, p) => {
+        const list = Array.isArray(shopProducts) ? shopProducts : [];
+        if (p.productId != null) {
+          const parId = list.find(x => x && String(x.id) === String(p.productId));
+          if (parId) return parId;
+        }
+        const it = items.find(x => x && x.name === p.title);
+        const noms = (it && it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length) ? it.matchNames : p.title;
+        return matchProduct(noms, list) || null;
       };
       const picked = []; let __idc = Date.now(); const csAuto = {};
       groups.forEach((g, shopIndex) => {
         const shop = (realShops || []).find(s => s.name === g.name);
         (g.products || []).forEach(p => {
-          const real = shop ? findReal(shop.products, p.title) : null;
+          const real = shop ? findReal(shop.products, p) : null;
           if (!real) return;
           if (picked.some(x => x.shopIndex === shopIndex && x.name === real.name)) return;
           picked.push({ id: __idc++, name: real.name, detail: sousCategorie(real) || '', price: Number(real.price) || 0, image: real.image || '', qty: p.qty || 1, shop: g.name, shopIndex, checked: true,
@@ -688,7 +706,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       setCheckedShops(csAuto);
     }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); }
     finally{ setLoading(false); }
-  },[mode,strategy,realShops]);
+  },[mode,strat,realShops]);
 
   React.useEffect(()=>{ refresh(); },[refresh]);
   React.useEffect(()=>{
@@ -733,6 +751,46 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
   };
 
 
+  // Liste « Comparer » : favoris d'abord, puis (Équilibré) les boutiques qui
+  // ont le plus d'articles. Recalculée seulement quand ses données changent.
+  const shopsAffiches = React.useMemo(() => {
+    if (loading || realShops === null) return [];
+    const src = Array.isArray(groups) ? groups : [];
+    const mapped = src.map(g=>{
+      const assigned = g.items || g.products || g.lines || [];
+      return { ...g, __renderItems: (Array.isArray(assigned) ? assigned : []) };
+    });
+    mapped.sort((a,b) => {
+      const aF = favShops.includes(a.name) ? 0 : 1;
+      const bF = favShops.includes(b.name) ? 0 : 1;
+      if (aF !== bF) return aF - bF;
+      if (strat === 'balanced') {
+        const aP = (a.products || a.__renderItems || []).length;
+        const bP = (b.products || b.__renderItems || []).length;
+        return bP - aP;
+      }
+      return 0;
+    });
+    return mapped;
+  }, [loading, realShops, groups, favShops, strat]);
+  const cleBoutique = React.useCallback((g, i) => 'shop_' + String(g?.shopId ?? g?.name ?? i), []);
+
+  // Minimum de commande réel des boutiques affichées (mode livraison), lu au
+  // plus 4 à la fois et gardé 5 minutes.
+  const [infosShops, setInfosShops] = React.useState({});
+  const idsAffiches = shopsAffiches.map(g => g.shopId).filter(id => id != null).map(String).join(',');
+  React.useEffect(() => {
+    if (!visible || mode !== 'delivery' || !idsAffiches) return;
+    let vivant = true;
+    const ids = idsAffiches.split(',');
+    avecConcurrence(ids, 4, async (id) => {
+      const info = await lireInfosBoutiqueMemo(id);
+      if (vivant && info) setInfosShops(prev => (prev[id] === info ? prev : { ...prev, [id]: info }));
+      return info;
+    });
+    return () => { vivant = false; };
+  }, [visible, mode, idsAffiches]);
+
   const Chip=({label,active,onPress})=>(
     <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[prodStyles.chip, active && prodStyles.chipOn]}>
       <Text style={[prodStyles.chipTxt, active && prodStyles.chipTxtOn]}>{label}</Text>
@@ -768,28 +826,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       {/* Toute la page défile ensemble : le mode, les stratégies, le résumé, les
           bannières et les boutiques sont dans la même liste défilante. */}
       <FlatList
-        keyExtractor={(g,i)=>String(g?.name||'shop')+'_'+i}
+        keyExtractor={cleBoutique}
         showsVerticalScrollIndicator={false}
-        data={(loading || realShops === null) ? [] : (function(){
-      const src = Array.isArray(groups)?groups:[];
-      const user = __getUserItems();
-      const mapped = src.map(g=>{
-        const assigned = g.items || g.products || g.lines || [];
-        return { ...g, __renderItems: (Array.isArray(assigned)&&assigned.length>0 ? assigned : user) };
-      });
-      mapped.sort((a,b) => {
-        const aF = favShops.includes(a.name) ? 0 : 1;
-        const bF = favShops.includes(b.name) ? 0 : 1;
-        if (aF !== bF) return aF - bF;
-        if (strategy === 'balanced') {
-          const aP = (a.products || a.__renderItems || []).length;
-          const bP = (b.products || b.__renderItems || []).length;
-          return bP - aP;
-        }
-        return 0;
-      });
-      return mapped;
-    })()}
+        data={shopsAffiches}
         ListHeaderComponent={(
           <View>
         <View style={{ paddingHorizontal: TAILLES.marge }}>
@@ -807,9 +846,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
 
         {/* Stratégies */}
         <View style={prodStyles.chipRow}>
-          <Chip label={t('productsScreen.strategies.balanced')}  active={strategy==='balanced'} onPress={()=>setStrategy('balanced')} />
-          <Chip label={t('productsScreen.strategies.totalPrice')}  active={strategy==='eco'} onPress={()=>setStrategy('eco')} />
-          <Chip label={t('productsScreen.strategies.time')}  active={strategy==='fast'} onPress={()=>setStrategy('fast')} />
+          <Chip label={t('productsScreen.strategies.balanced')}  active={strat==='balanced'} onPress={()=>setStrategy('balanced')} />
+          <Chip label={t('productsScreen.strategies.totalPrice')}  active={strat==='eco'} onPress={()=>setStrategy('eco')} />
+          {DELAIS_CONNUS ? <Chip label={t('productsScreen.strategies.time')}  active={strat==='fast'} onPress={()=>setStrategy('fast')} /> : null}
           {groups.length > 0 && (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
               Alert.alert(t('productsScreen.clear'), t('productsScreen.clearConfirmMsg'), [
@@ -836,7 +875,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
           Plus de « temps » inventé ni de total gonflé par la duplication. */}
       {realShops !== null && groups.length > 0 && (() => {
         const sel = Array.isArray(popupSelectedItems) ? popupSelectedItems : [];
-        const title = t('productsScreen.proposal') + (strategy==="balanced"?t('productsScreen.proposalTypes.balanced'):strategy==="eco"?t('productsScreen.proposalTypes.economic'):strategy==="fast"?t('productsScreen.proposalTypes.fast'):t('productsScreen.proposalTypes.singleShop'));
+        const title = t('productsScreen.proposal') + (strat==="balanced"?t('productsScreen.proposalTypes.balanced'):strat==="eco"?t('productsScreen.proposalTypes.economic'):strat==="fast"?t('productsScreen.proposalTypes.fast'):t('productsScreen.proposalTypes.singleShop'));
         // Prix UNIQUEMENT à partir des produits que l'utilisateur a cherchés et
         // choisis. Tant que rien n'est choisi : pas de prix, juste une invite.
         if (sel.length === 0) {
@@ -945,7 +984,10 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
               {mode==="delivery" ? (
                 <View style={prodStyles.feeRow}>
                   <Ionicons name="bicycle-outline" size={14} color={THEME.muted} />
-                  <Text style={prodStyles.feeTxt}>{t('productsScreen.deliveryFee')}{fmtPrice(item?.deliveryFee||0)}</Text>
+                  <Text style={prodStyles.feeTxt}>
+                    {Number(item?.deliveryFee) > 0 ? t('productsScreen.deliveryFee') + fmtPrice(item.deliveryFee) : t('productsScreen.feesAtCart')}
+                    {(() => { const inf = item?.shopId != null ? infosShops[String(item.shopId)] : null; return inf && inf.minimum ? ', ' + t('commande.minimumCourt', { montant: fmtPrice(inf.minimum) }) : ''; })()}
+                  </Text>
                 </View>
               ) : null}
 

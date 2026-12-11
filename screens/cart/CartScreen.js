@@ -48,18 +48,19 @@ import { MARCHE, SERIF, TAILLES } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
-import { KEY_CART, KEY_PENDING_PAYMENT, KEY_ORDER_HISTORY, KEY_PROFILE } from "../../lib/constants";
+import { KEY_CART, KEY_PENDING_PAYMENT, KEY_PROFILE } from "../../lib/constants";
 import { cartStyles } from "./cartStyles";
 import OrderTracker from "./OrderTracker";
 import { formatSavedAddress, formatAddressContact } from "./adresses";
-import { useCommandes } from "./orders/useCommandes";
+import { useCommandes, modifierHistorique } from "./orders/useCommandes";
+import { marquerPaiement } from "../../services/otaRapide";
 import { ListeCommandes } from "./orders/HistoriqueCommandes";
 import { DetailCommande } from "./orders/DetailCommande";
 import { prendreCommandeAOuvrir, trouverCommande, EVENEMENT_OUVRIR } from "../../services/pushToucher";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { getAvailableCouponsApi, validateCouponApi } from "../../services/coupons";
-import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles } from "./parcours/logique";
-import { useInfosBoutiques, useSuggestions, useCreneauxApi, useEstimationLivraison, lireCatalogue } from "./parcours/hooks";
+import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles, restrictionsModes, modeImpose, selectionConservee, heureDebutComplete } from "./parcours/logique";
+import { useInfosBoutiques, useSuggestions, useCreneauxApi, useEstimationLivraison, lireCatalogue, prochainJourAvecCreneaux } from "./parcours/hooks";
 import BandeauMinimum from "./parcours/BandeauMinimum";
 import LigneProduit from "./parcours/LigneProduit";
 import FeuilleEtAvecCeci from "./parcours/FeuilleEtAvecCeci";
@@ -75,6 +76,10 @@ import RayonsScreen from "../shop/rayons/RayonsScreen";
 // Digicode, interphone, étage et commentaire par adresse (l'adresse
 // enregistrée n'a pas ces champs) : gardés sur l'appareil.
 const KEY_INSTRUCTIONS_ADRESSE = 'PL_INSTRUCTIONS_ADRESSE';
+// Acceptation des CGV mémorisée sur l'appareil, par version des CGV : à
+// changer quand les CGV changent, pour les faire accepter de nouveau.
+const KEY_CGV_ACCEPTEES = 'PL_CGV_ACCEPTEES';
+const CGV_VERSION = '1';
 
 const SEARCH_MAP = require('../../data/search-map.json');
 
@@ -211,12 +216,8 @@ const CartScreen = ({ isAuth }) => {
     return slots;
   }, [selectedDateIndex, deliveryDays]);
 
-  // Auto-select earliest slot
-  React.useEffect(() => {
-    if (deliverySlots.length > 0 && !selectedSlot) {
-      setSelectedSlot(deliverySlots[0]);
-    }
-  }, [deliverySlots]);
+  // Créneaux générés dans l'app : jamais présélectionnés (horaires
+  // indicatifs, voir creneauxAffiches plus bas).
 
   // Profil du compte (adresse saisie à l'inscription) : adresse par défaut
   // quand le carnet est vide, et pré-remplissage du formulaire du panier.
@@ -380,14 +381,20 @@ const CartScreen = ({ isAuth }) => {
       cle: g.cle, nom: g.shop === '__other__' || !g.shop ? t('cart.otherShop') : g.shop,
       minimum: info ? info.minimum : null, preparationRetrait: info ? info.preparationRetrait : null,
       adresse: info ? info.adresse : '', lat: info ? info.lat : null, lng: info ? info.lng : null,
+      livraisonPossible: info ? info.livraisonPossible : null, retraitPossible: info ? info.retraitPossible : null,
     };
   }), [groupesCoches, infosBoutiques, t]);
   // Frais et délai de la course estimés par l'API (même barème que la
-  // création de la course) ; 9,99 indicatifs comme avant s'ils sont inconnus.
+  // création de la course). Jamais de frais inventés : null tant qu'ils sont
+  // inconnus (« Calcul en cours », puis « Frais calculés à l'étape suivante »).
   const estimation = useEstimationLivraison({ actif: confirmVisible && orderMode === 'delivery', addressId: selectedAddressId, boutiques: boutiquesCommande });
-  const fraisLivraison = estimation && estimation.frais != null ? estimation.frais : 9.99;
-  // Créneaux de l'API du jour choisi ; repli sur les créneaux générés dans
-  // l'app (deliverySlots) si l'API échoue ou ne renvoie rien.
+  const fraisLivraison = estimation && estimation.frais != null ? estimation.frais : null;
+  const estimationEnCours = orderMode === 'delivery' && !!(estimation && estimation.chargement);
+  const fraisInconnus = orderMode === 'delivery' && fraisLivraison == null;
+  const libelleFraisInconnus = estimationEnCours ? t('commande.calculEnCours') : t('commande.fraisEtapeSuivante');
+  // Créneaux de l'API du jour choisi. Appel échoué : repli sur les créneaux
+  // générés dans l'app (deliverySlots), horaires indicatifs jamais
+  // présélectionnés. Liste vide : aucun créneau commun ce jour.
   const joursLongs = React.useMemo(() => deliveryDays.map((d) => ({ ...d, long: libelleJourLong(d.date, i18n.language, `${d.dayName} ${d.sub}`) })), [deliveryDays, i18n.language]);
   const jourChoisi = deliveryDays[selectedDateIndex];
   const creneauxApi = useCreneauxApi({
@@ -395,13 +402,43 @@ const CartScreen = ({ isAuth }) => {
     date: jourChoisi ? dateIso(jourChoisi.date) : null,
     companyIds: groupesCoches.map((g) => g.companyId),
   });
-  const creneauxAffiches = choisirCreneaux(creneauxApi.creneaux, deliverySlots).creneaux;
-  const creneauxCle = creneauxApi.chargement ? '' : creneauxAffiches.join('|');
+  const choixCreneaux = choisirCreneaux(creneauxApi.creneaux, deliverySlots);
+  const creneauxAffiches = choixCreneaux.creneaux;
+  const sourceCreneaux = creneauxApi.chargement ? '' : choixCreneaux.source;
+  const creneauxCle = creneauxApi.chargement ? '' : sourceCreneaux + '#' + creneauxAffiches.join('|');
   React.useEffect(() => {
     if (!creneauxCle) return;
-    const liste = creneauxCle.split('|');
-    setSelectedSlot((prev) => (prev && liste.includes(prev) ? prev : liste[0] || null));
+    const [source, brut] = [creneauxCle.slice(0, creneauxCle.indexOf('#')), creneauxCle.slice(creneauxCle.indexOf('#') + 1)];
+    const liste = brut ? brut.split('|') : [];
+    // Seuls les créneaux de l'API sont présélectionnés.
+    setSelectedSlot((prev) => (prev && liste.includes(prev) ? prev : source === 'api' ? liste[0] || null : null));
   }, [creneauxCle]);
+  // Jour choisi sans aucun créneau : le prochain jour qui en a est
+  // présélectionné (une fois par ouverture de la feuille, jamais après un
+  // choix de jour fait à la main).
+  const jourAutoRef = React.useRef(false);
+  React.useEffect(() => { if (!confirmVisible) jourAutoRef.current = false; }, [confirmVisible]);
+  const idsCreneaux = groupesCoches.map((g) => g.companyId).filter((x) => x != null).map(String).sort().join(',');
+  React.useEffect(() => {
+    if (!confirmVisible || sourceCreneaux !== 'vide' || jourAutoRef.current) return undefined;
+    jourAutoRef.current = true;
+    let vivant = true;
+    const depart = selectedDateIndex + 1;
+    const dates = deliveryDays.slice(depart).map((d) => dateIso(d.date));
+    prochainJourAvecCreneaux(dates, idsCreneaux ? idsCreneaux.split(',') : [])
+      .then((i) => { if (vivant && i >= 0) { setSelectedDateIndex(depart + i); setSelectedSlot(null); } })
+      .catch(() => {});
+    return () => { vivant = false; };
+    // deliveryDays et idsCreneaux sont lus au moment où le jour vide apparaît.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirmVisible, sourceCreneaux, selectedDateIndex]);
+  // Mode refusé par une boutique du panier : le seul mode possible est
+  // appliqué (information inconnue : rien ne change). Jamais pendant un paiement.
+  const modeForce = modeImpose(restrictionsModes(boutiquesCommande), orderMode);
+  React.useEffect(() => {
+    if (modeForce === orderMode || placingRef.current || cardModalVisibleRef.current) return;
+    setOrderMode(modeForce);
+  }, [modeForce, orderMode]);
   // Instructions d'accès par adresse (digicode, interphone, étage, commentaire).
   const [instructionsParAdresse, setInstructionsParAdresse] = React.useState({});
   React.useEffect(() => {
@@ -465,22 +502,49 @@ const CartScreen = ({ isAuth }) => {
     }
     setCodesDispo(out); setChargementCodes(false);
   }, [groupesCoches]);
+  // CGV déjà acceptées (même version) : la case reste cochée d'une commande à l'autre.
+  const cgvMemoriseesRef = React.useRef(false);
+  React.useEffect(() => {
+    AsyncStorage.getItem(KEY_CGV_ACCEPTEES)
+      .then((raw) => {
+        const o = raw ? JSON.parse(raw) : null;
+        if (o && typeof o === 'object' && o.version === CGV_VERSION) { cgvMemoriseesRef.current = true; setCgvAcceptees(true); }
+      })
+      .catch(() => {});
+  }, []);
+  const basculerCgv = React.useCallback(() => {
+    setCgvAcceptees((v) => {
+      const suite = !v;
+      cgvMemoriseesRef.current = suite;
+      (suite
+        ? AsyncStorage.setItem(KEY_CGV_ACCEPTEES, JSON.stringify({ version: CGV_VERSION, at: new Date().toISOString() }))
+        : AsyncStorage.removeItem(KEY_CGV_ACCEPTEES)).catch(() => {});
+      return suite;
+    });
+  }, []);
   const ouvrirConfirm = React.useCallback(() => {
-    setPopup(null); setEtape('livraison'); setCgvAcceptees(false); setConfirmVisible(true);
+    setPopup(null); setEtape('livraison'); setCgvAcceptees(cgvMemoriseesRef.current); setConfirmVisible(true);
   }, []);
   // Remplacement d'un article (« Changer ») par un produit de sa boutique.
   const [remplacement, setRemplacement] = React.useState(null); // { index, item, data }
   const remplacementRef = React.useRef(null);
 
+  // Panier et sélection affichés, lus par loadCart (relecture au focus).
+  const cartItemsRef = React.useRef(cartItems);
+  cartItemsRef.current = cartItems;
+  const selectedCartRef = React.useRef(selectedCart);
+  selectedCartRef.current = selectedCart;
   const loadCart = React.useCallback(async () => {
     try {
       const raw = await AsyncStorage.getItem(KEY_CART);
       const arr = raw ? JSON.parse(raw) : [];
       const items = Array.isArray(arr) ? arr : [];
+      // Sélection conservée par article (même produit et même option) : seuls
+      // les nouveaux articles sont cochés d'office.
+      const sel = selectionConservee(cartItemsRef.current, selectedCartRef.current, items);
+      cartItemsRef.current = items;
+      selectedCartRef.current = sel;
       setCartItems(items);
-      // Auto-sélectionner tous les produits
-      const sel = {};
-      items.forEach((_, i) => { sel[i] = true; });
       setSelectedCart(sel);
     } catch(e) {
       setCartItems([]);
@@ -508,6 +572,12 @@ const CartScreen = ({ isAuth }) => {
   // par-dessus), donc le loadAddresses du focus ne rejoue pas → sans ça l'adresse
   // par défaut n'apparaît qu'après avoir ouvert puis fermé le sélecteur.
   React.useEffect(() => { if (confirmVisible) loadAddresses(); }, [confirmVisible, loadAddresses]);
+  // Feuille « Confirmer » ouverte : aucune mise à jour OTA ne recharge l'app
+  // (services/otaRapide.js).
+  React.useEffect(() => {
+    marquerPaiement('confirmation-panier', !!confirmVisible);
+    return () => marquerPaiement('confirmation-panier', false);
+  }, [confirmVisible]);
 
   // Reload cart when products are added from Products screen
   React.useEffect(() => {
@@ -611,7 +681,7 @@ const CartScreen = ({ isAuth }) => {
   // de doublon).
   const buildDeliveryOrderArgs = React.useCallback(async (orderId) => {
     const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
-    const deliveryFee = orderMode === 'delivery' ? fraisLivraison : 0;
+    const deliveryFee = orderMode === 'delivery' ? (fraisLivraison || 0) : 0;
     const subtotal = selectedItems.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
     const shops = [...new Set(selectedItems.map(i => i.shop).filter(Boolean))];
     const selectedDay = deliveryDays[selectedDateIndex];
@@ -637,7 +707,7 @@ const CartScreen = ({ isAuth }) => {
   const placeOrder = React.useCallback(async (backendOrderIds = [], opts = {}) => {
     const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
     if (selectedItems.length === 0) return null;
-    const deliveryFee = orderMode === 'delivery' ? fraisLivraison : 0;
+    const deliveryFee = orderMode === 'delivery' ? (fraisLivraison || 0) : 0;
     const selectedDay = deliveryDays[selectedDateIndex];
     const deliveryDateLabel = selectedDay ? ((selectedDay.dayName || selectedDay.label) + ' ' + selectedDay.sub) : '';
     const orderId = opts.orderId || Date.now();
@@ -657,6 +727,13 @@ const CartScreen = ({ isAuth }) => {
         // Restaurant au seul sur place : aucune course créée, aucune commande locale.
         if (estRefusSurPlaceSeul(e)) {
           setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('cart.onsiteOnly') });
+          return false;
+        }
+        // Toute autre erreur sans paiement : jamais de commande locale
+        // « confirmée ». Après un paiement réussi (course déjà créée et payée),
+        // la commande payée reste enregistrée.
+        if (opts.paid !== true) {
+          setPopup({ tone: 'error', title: t('cart.confirmOrder'), message: t('cart.orderCreateFailed', 'Impossible de créer la commande. Réessayez.') });
           return false;
         }
       }
@@ -687,10 +764,7 @@ const CartScreen = ({ isAuth }) => {
       marketplaceOrderIds: Array.isArray(backendOrderIds) ? backendOrderIds : [],
     };
     try {
-      const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
-      const history = raw ? JSON.parse(raw) : [];
-      history.unshift(order);
-      await AsyncStorage.setItem(KEY_ORDER_HISTORY, JSON.stringify(history));
+      await modifierHistorique((history) => [order, ...history]);
     } catch (e) {}
     // Retirer du panier UNIQUEMENT les articles commandés (garder le reste) ;
     // un article épuisé, retiré de la commande, reste dans la liste, décoché.
@@ -820,7 +894,22 @@ const CartScreen = ({ isAuth }) => {
           if (!r || r.status === false) throw Object.assign(new Error((r && r.message) || 'cart/add'), { refus: r });
         }
         if (orderMode === 'delivery' && selectedAddressId) {
-          try { await updateCartMetaApi(companyId, otKeyStr, { new_order_type: 'Delivery', address_id: selectedAddressId }); } catch (_) {}
+          try { await updateCartMetaApi(companyId, otKeyStr, { new_order_type: otKeyStr, address_id: selectedAddressId }); } catch (_) {}
+        }
+        // Retrait : jour et créneau choisis transmis au panier serveur avant
+        // order/create (update-meta lit `new_order_type` par sa clé, '2' =
+        // Click and Collect, `date` AAAA-MM-JJ, `time_slots` libellé et `time`
+        // HH:MM:SS).
+        if (orderMode === 'collect') {
+          const jour = deliveryDays[selectedDateIndex];
+          const meta = { new_order_type: otKeyStr };
+          if (jour) meta.date = dateIso(jour.date);
+          if (selectedSlot) {
+            meta.time_slots = selectedSlot;
+            const heure = heureDebutComplete(selectedSlot);
+            if (heure) meta.time = heure;
+          }
+          try { await updateCartMetaApi(companyId, otKeyStr, meta); } catch (_) {}
         }
         const body = {};
         if (orderMode === 'delivery' && selectedAddressId) body.address_id = selectedAddressId;
@@ -828,7 +917,10 @@ const CartScreen = ({ isAuth }) => {
         const oc = await createOrderApi(companyId, categoryOf[k], body);
         const orderId = (oc && (oc.order_id || (oc.data && oc.data.order_id))) || null;
         if (!oc || oc.status === false || !orderId) throw Object.assign(new Error((oc && oc.message) || 'order/create'), { refus: oc });
-        orders.push({ orderId, shopName: group[0].shop || '' });
+        // Montant exact rendu par le serveur (si présent) : affiché avant le paiement.
+        const montantBrut = [oc.total, oc.data && oc.data.total, oc.data && oc.data.total_price, oc.data && oc.data.grand_total]
+          .find((v) => v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)));
+        orders.push({ orderId, shopName: group[0].shop || '', companyId, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
       }
     } catch (e) {
       if (estRefusSurPlaceSeul(e)) setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('cart.onsiteOnly') });
@@ -848,36 +940,139 @@ const CartScreen = ({ isAuth }) => {
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature]);
+  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot]);
+
+  // Commandes en attente lues sans attendre un rendu (paiements enchaînés).
+  const pendingPaymentRef = React.useRef(pendingPayment);
+  pendingPaymentRef.current = pendingPayment;
+  const majEnAttente = React.useCallback((suite) => {
+    pendingPaymentRef.current = suite;
+    setPendingPayment(suite);
+  }, []);
+  // Commandes de retrait payées pendant ce paiement (suivi affiché à la fin).
+  const lotPayeRef = React.useRef(null); // { items, total, ids:Set, commande }
+  const dernierIdLocalRef = React.useRef(0);
+
+  // Retrait (tunnel Marketplace, une commande par boutique) : la commande
+  // payée d'une boutique est inscrite TOUT DE SUITE dans l'historique et ses
+  // articles quittent le panier. Rend false si ses articles sont introuvables.
+  const enregistrerCommandePayee = React.useCallback(async (ord) => {
+    if (!ord) return false;
+    const lot = lotPayeRef.current || (lotPayeRef.current = { items: [], total: 0, ids: new Set(), commande: null });
+    if (lot.ids.has(String(ord.orderId))) return true;
+    const items = cartItemsRef.current;
+    const sel = selectedCartRef.current;
+    const appartient = (it) => !!it && (ord.companyId != null
+      ? String(it.companyId) === String(ord.companyId)
+      : !!ord.shopName && (it.shop || '') === ord.shopName);
+    const commandes = items.filter((it, i) => sel[i] && appartient(it));
+    if (!commandes.length) return false;
+    lot.ids.add(String(ord.orderId));
+    const subtotal = commandes.reduce((s2, it) => s2 + Number(it.price || 0) * Number(it.qty || 1), 0);
+    const remise = coupon && commandes.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0;
+    const total = Number.isFinite(ord.montant) ? ord.montant : Math.max(0, subtotal - remise);
+    const jour = deliveryDays[selectedDateIndex];
+    let id = Date.now();
+    if (id <= dernierIdLocalRef.current) id = dernierIdLocalRef.current + 1;
+    dernierIdLocalRef.current = id;
+    const order = {
+      id, date: new Date().toISOString(), items: commandes, total, subtotal, deliveryFee: 0,
+      shops: [...new Set(commandes.map((i2) => i2.shop).filter(Boolean))],
+      mode: 'collect', slot: selectedSlot || '',
+      deliveryDate: jour ? ((jour.dayName || jour.label) + ' ' + jour.sub) : '',
+      address: '', addressId: null, deliveryStatus: null,
+      marketplaceOrderIds: ord.orderId != null ? [ord.orderId] : [],
+    };
+    try { await modifierHistorique((history) => [order, ...history]); } catch (_) {}
+    // Articles de cette boutique retirés du panier, coches des autres gardées.
+    const remaining = [];
+    const nextSel = {};
+    items.forEach((it, i) => {
+      if (sel[i] && appartient(it)) return;
+      nextSel[remaining.length] = !!sel[i];
+      remaining.push(it);
+    });
+    cartItemsRef.current = remaining;
+    selectedCartRef.current = nextSel;
+    setCartItems(remaining);
+    setSelectedCart(nextSel);
+    try { await AsyncStorage.setItem(KEY_CART, JSON.stringify(remaining)); } catch (_) {}
+    DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+    lot.items = [...lot.items, ...commandes];
+    lot.total += total;
+    lot.commande = lot.commande || order;
+    loadOrders();
+    return true;
+  }, [coupon, remiseCoupon, deliveryDays, selectedDateIndex, selectedSlot, loadOrders]);
+
+  // Chaque commande payée (CardPaymentModal, boutique par boutique) : retirée
+  // des commandes en attente, pour ne reprendre au tap suivant que celles qui
+  // restent à payer. En retrait, elle est aussi inscrite tout de suite.
+  const onOrderPaid = React.useCallback(async (ord) => {
+    const p = pendingPaymentRef.current;
+    if (!p || !ord) return;
+    const restantes = (Array.isArray(p.orders) ? p.orders : []).filter((o) => String(o.orderId) !== String(ord.orderId));
+    if (p._delivery) {
+      // Course : une seule commande locale, finalisée après le dernier paiement.
+      majEnAttente({ ...p, orders: restantes.length ? restantes : p.orders });
+      return;
+    }
+    // Dernière commande : inscrite par onCardPaySuccess, qui suit aussitôt
+    // (le panier vidé ici démonterait la fenêtre de paiement encore ouverte).
+    if (!restantes.length) return;
+    const inscrite = await enregistrerCommandePayee(ord);
+    // Commande payée retirée des commandes en attente dans tous les cas
+    // (jamais repayée au tap suivant) ; signature recalculée si le panier a changé.
+    const sel = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
+    majEnAttente({ ...p, orders: restantes, sig: inscrite ? signaturePanier(sel, orderMode) : p.sig });
+  }, [enregistrerCommandePayee, majEnAttente, orderMode]);
 
   // Paiement réussi → on rejoue la confirmation LOCALE existante (historique +
-  // course livreur + tracker), INCHANGÉE. La commande pro est désormais payée.
+  // course livreur + tracker). La commande pro est désormais payée.
   const onCardPaySuccess = React.useCallback(async () => {
     setCardModalVisible(false);
+    const p = pendingPaymentRef.current;
     // Livraison : la course a été pré-créée au checkout (même orderId). Le paiement
     // vient de réussir → le backend a dispatché le livreur (signal). On finalise la
     // commande LOCALE avec ce MÊME orderId (idempotent, pas de doublon).
-    if (pendingPayment && pendingPayment._delivery) {
-      const did = pendingPayment.orderId;
-      const ecartsCourse = pendingPayment.ecarts || null;
-      setPendingPayment(null);
+    if (p && p._delivery) {
+      const did = p.orderId;
+      const ecartsCourse = p.ecarts || null;
+      majEnAttente(null);
       const ok = await placeOrder([], { orderId: did, ecarts: ecartsCourse, paid: true });
       if (ok) { setConfirmVisible(false); setOrderVisible(true); }
       placingRef.current = false; setPlacing(false);
       return;
     }
-    // Retrait (tunnel Marketplace) : capture les order_id AVANT de vider
-    // pendingPayment, pour les attacher à la commande locale (relecture statut).
-    const backendOrderIds = (pendingPayment && Array.isArray(pendingPayment.orders))
-      ? pendingPayment.orders.map(o => o.orderId).filter(Boolean) : [];
-    setPendingPayment(null);
-    const ok = await placeOrder(backendOrderIds, { paid: true });
-    if (ok) { setConfirmVisible(false); setOrderVisible(true); }
+    // Retrait (tunnel Marketplace) : chaque commande payée est inscrite à part
+    // (déjà fait au fil des paiements, sinon ici : app tuée après le paiement).
+    const restantes = (p && Array.isArray(p.orders)) ? p.orders : [];
+    const reperables = restantes.every((o) => o && (o.companyId != null || o.shopName));
+    if (!reperables) {
+      // Anciennes commandes en attente (sans boutique repérable) : comme avant,
+      // une commande locale pour la sélection, avec leurs order_id.
+      lotPayeRef.current = null;
+      majEnAttente(null);
+      const ok = await placeOrder(restantes.map(o => o.orderId).filter(Boolean), { paid: true });
+      if (ok) { setConfirmVisible(false); setOrderVisible(true); }
+      placingRef.current = false; setPlacing(false);
+      return;
+    }
+    for (const o of restantes) await enregistrerCommandePayee(o);
+    majEnAttente(null);
+    const lot = lotPayeRef.current;
+    lotPayeRef.current = null;
+    if (lot && lot.items.length) {
+      setPlacedOrder({ items: lot.items, total: lot.total, mode: 'collect', orderNo: '#' + String(lot.commande.id).slice(-4), notices: [], paid: true, commande: lot.commande });
+      setConfirmVisible(false); setOrderVisible(true);
+    }
     placingRef.current = false; setPlacing(false);
-  }, [placeOrder, pendingPayment]);
+  }, [placeOrder, majEnAttente, enregistrerCommandePayee]);
 
   const onCardPayCancel = React.useCallback(() => {
     setCardModalVisible(false);
+    // Commandes déjà payées : déjà inscrites dans l'historique.
+    lotPayeRef.current = null;
     // On GARDE pendingPayment : un re-tap réutilise les commandes déjà créées
     // (évite les commandes awaiting_payment fantômes). Nettoyé si le panier change.
     placingRef.current = false; setPlacing(false);
@@ -1105,7 +1300,7 @@ const CartScreen = ({ isAuth }) => {
 
   // Total de la commande : articles, course et pourboire (livraison), moins
   // le code promo.
-  const totalGeneral = Math.max(0, totalPrice + (orderMode === 'delivery' ? fraisLivraison + (deliveryTip || 0) : 0) - remiseCoupon);
+  const totalGeneral = Math.max(0, totalPrice + (orderMode === 'delivery' ? (fraisLivraison || 0) + (deliveryTip || 0) : 0) - remiseCoupon);
   // « Payer » : même enchaînement qu'avant (adresse, créneau, fiches,
   // commandes en attente, course, paiement carte, flux local), précédé du
   // minimum de commande et de l'acceptation des CGV.
@@ -1130,6 +1325,14 @@ const CartScreen = ({ isAuth }) => {
                     setPopup({ tone: 'warning', icon: 'document-text-outline', title: t('commande.cgvTitre'), message: t('commande.cgvRequises') });
                     return;
                   }
+                  // Sans module de paiement (web, Expo Go) : aucune commande,
+                  // jamais de commande confirmée sans paiement.
+                  if (!StripeAvailable) {
+                    setPopup({ tone: 'info', icon: 'card-outline', title: t('cart.confirmOrder'), message: t('commande.paiementDansApp') });
+                    return;
+                  }
+                  // Frais de livraison en cours de calcul : pas de paiement sans montant.
+                  if (estimationEnCours) return;
                   if (placingRef.current) return; // idempotence : ignore les taps rapides
                   placingRef.current = true;
                   setPlacing(true);
@@ -1197,7 +1400,7 @@ const CartScreen = ({ isAuth }) => {
                         const { commandes: selCommandee, lignes: lignesCourse } = appliquerEcarts(sel, ecartsCourse);
                         const grand = selCommandee.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
                         setPendingPayment({
-                          orders: payable.map(o => ({ orderId: o.order_id, shopName: o.shop || '' })),
+                          orders: payable.map(o => ({ orderId: o.order_id, shopName: o.shop || '', ...(o.amount != null && o.amount !== '' && Number.isFinite(Number(o.amount)) ? { montant: Number(o.amount) } : {}) })),
                           totalLabel: fmtPrice(grand), _delivery: true, orderId: did,
                           ecarts: ecartsCourse, notices: lignesStock(lignesCourse),
                           sig: signaturePanier(sel, orderMode),
@@ -1433,13 +1636,15 @@ const CartScreen = ({ isAuth }) => {
                 titre={orderMode === 'delivery' ? t('cart.deliverySlot') : t('commande.creneauRetrait')}
                 jours={joursLongs}
                 jourIndex={selectedDateIndex}
-                onJour={(i) => { setSelectedDateIndex(i); setSelectedSlot(null); }}
+                onJour={(i) => { jourAutoRef.current = true; setSelectedDateIndex(i); setSelectedSlot(null); }}
                 creneaux={creneauxAffiches}
                 creneau={selectedSlot}
                 onCreneau={setSelectedSlot}
-                prixLabel={fmtPrice(fraisLivraison)}
+                prixLabel={fraisInconnus ? (estimationEnCours ? t('commande.calculEnCours') : '') : fmtPrice(fraisLivraison)}
                 gratuit={orderMode === 'collect'}
                 chargement={creneauxApi.chargement}
+                mention={sourceCreneaux === 'repli' ? t('commande.horairesIndicatifs') : ''}
+                messageVide={sourceCreneaux === 'vide' ? t('commande.aucunCreneauCommun') : ''}
                 t={t}
               />
               </>) : (<>
@@ -1591,16 +1796,16 @@ const CartScreen = ({ isAuth }) => {
                 nbArticles={compterArticles(cartItems.filter((_, i) => selectedCart[i]))}
                 lignes={[
                   { cle: 'st', label: t('cart.subtotal'), valeur: fmtPrice(totalPrice) },
-                  { cle: 'fr', label: orderMode === 'delivery' ? t('cart.deliveryFee') : t('cart.collectFee'), valeur: orderMode === 'delivery' ? fmtPrice(fraisLivraison) : t('cart.free') },
+                  { cle: 'fr', label: orderMode === 'delivery' ? t('cart.deliveryFee') : t('cart.collectFee'), valeur: orderMode === 'delivery' ? (fraisInconnus ? libelleFraisInconnus : fmtPrice(fraisLivraison)) : t('cart.free') },
                   ...(orderMode === 'delivery' && deliveryTip > 0 ? [{ cle: 'tip', label: t('cart.tip', 'Pourboire livreur'), valeur: fmtPrice(deliveryTip) }] : []),
                   ...(remiseCoupon > 0 ? [{ cle: 'promo', label: t('commande.codePromo'), valeur: '-' + fmtPrice(remiseCoupon), remise: true }] : []),
                 ]}
-                total={fmtPrice(totalGeneral)}
+                total={fraisInconnus ? libelleFraisInconnus : fmtPrice(totalGeneral)}
                 mentionPaiement={paiementParCarte ? t('cart.byCard', 'Par carte') : orderMode === 'collect' ? t('cart.payAtPickup', 'À payer au retrait') : t('cart.payAtDelivery', 'À payer à la livraison')}
                 t={t}
               />
 
-              <CaseCGV cochee={cgvAcceptees} onBasculer={() => setCgvAcceptees((v) => !v)} t={t} />
+              <CaseCGV cochee={cgvAcceptees} onBasculer={basculerCgv} t={t} />
               <BesoinAide t={t} />
               </>)}
             </ScrollView>
@@ -1620,9 +1825,12 @@ const CartScreen = ({ isAuth }) => {
               />
             ) : (
               <BoutonBasFixe
-                libelle={(paiementParCarte ? t('commande.payerTotal', { total: fmtPrice(totalGeneral) }) : t('commande.confirmerTotal', { total: fmtPrice(totalGeneral) }))}
+                libelle={!StripeAvailable ? t('commande.paiementDansApp')
+                  : estimationEnCours ? t('commande.calculEnCours')
+                  : fraisInconnus ? t('cart.payNow', 'Payer maintenant')
+                  : (paiementParCarte ? t('commande.payerTotal', { total: fmtPrice(totalGeneral) }) : t('commande.confirmerTotal', { total: fmtPrice(totalGeneral) }))}
                 chargement={placing}
-                inactif={sousMinimum.length > 0 || !cgvAcceptees}
+                inactif={sousMinimum.length > 0 || !cgvAcceptees || !StripeAvailable || estimationEnCours}
                 onPress={validerCommande}
               />
             )}
@@ -1804,9 +2012,12 @@ const CartScreen = ({ isAuth }) => {
           visible={cardModalVisible}
           orders={pendingPayment.orders}
           totalLabel={pendingPayment.totalLabel}
+          montantExact={Array.isArray(pendingPayment.orders) && pendingPayment.orders.length && pendingPayment.orders.every((o) => o && Number.isFinite(o.montant))
+            ? fmtPrice(pendingPayment.orders.reduce((s2, o) => s2 + o.montant, 0)) : null}
           notices={pendingPayment.notices}
           t={t}
           onSuccess={onCardPaySuccess}
+          onOrderPaid={onOrderPaid}
           onCancel={onCardPayCancel}
         />
       ) : null}
