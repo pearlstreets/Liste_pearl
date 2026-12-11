@@ -8,6 +8,7 @@ import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import RecipeVisual from './RecipeVisual';
 import { Stepper } from './ui';
 import useT from './useT';
+import CaseMange from './suivi/CaseMange';
 import { langueEstRTL } from '../../lib/sensEcriture';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
@@ -215,6 +216,8 @@ function MealCard({
           ) : null}
         </View>
       </TouchableOpacity>
+      {/* Case « Mangé » (jour même et jours passés) : écrite dans le suivi du jour. */}
+      <CaseMange meal={meal} recipe={recipe} title={title} side={side} />
       {left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (
         <View style={s.badges}>
           {left ? <Badge icon="repeat" label={t('week.leftover')} tone="info" /> : null}

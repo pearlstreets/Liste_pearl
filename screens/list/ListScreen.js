@@ -14,7 +14,8 @@ import { loadListItems, persistActiveItems, loadSyncBase, saveSyncBase } from ".
 import { listItemPack } from "../../lib/menus/shopping";
 import { openCamera } from "../../utils/openCamera";
 import RepeatButton from "../../components/ui/RepeatButton";
-import { MARCHE, TAILLES } from "../../components/ui/marche";
+import { MARCHE, TAILLES, SERIF } from "../../components/ui/marche";
+import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
 import { scanListPhoto } from "../../services/listScan";
@@ -474,6 +475,12 @@ export default function ListScreen() {
       return;
     }
     setScanArticles(res.items.map((a, i) => ({ ...a, key: String(i), on: true })));
+  };
+  // Ma Liste vide : les essentiels en un geste (noms dans la langue de l'app).
+  const ajouterEssentiels = () => {
+    if (readOnly) return;
+    const ajouts = articlesEssentiels(t);
+    if (ajouts.length > 0) setItems(prev => fusionnerArticles(prev, ajouts));
   };
   const scanCoches = (scanArticles || []).filter(a => a.on);
   const ajouterScan = () => {
@@ -952,10 +959,46 @@ export default function ListScreen() {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           sourceItems.length === 0 ? (
-            <View style={lstyles.empty}>
-              <Text style={lstyles.emptyTitle}>{t('listScreen.noItems')}</Text>
-              <Text style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</Text>
-            </View>
+            readOnly ? (
+              <View style={lstyles.empty}>
+                <Text style={lstyles.emptyTitle}>{t('listScreen.noItems')}</Text>
+                <Text style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</Text>
+              </View>
+            ) : (
+              <View style={videStyles.zone}>
+                <Text style={videStyles.titre}>{t('listScreen.videTitre')}</Text>
+                <Text style={videStyles.texte}>{t('listScreen.videTexte')}</Text>
+                <TouchableOpacity
+                  onPress={() => allerA(navigation, 'menus')}
+                  activeOpacity={0.85}
+                  style={[videStyles.bouton, videStyles.boutonNoir]}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="restaurant-outline" size={18} color={MARCHE.blanc} />
+                  <Text style={[videStyles.boutonTxt, { color: MARCHE.blanc }]}>{t('listScreen.videComposer')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={ajouterEssentiels}
+                  activeOpacity={0.85}
+                  style={videStyles.bouton}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="basket-outline" size={18} color={MARCHE.ink} />
+                  <Text style={videStyles.boutonTxt}>{t('listScreen.videEssentiels')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={lancerScan}
+                  disabled={scanBusy}
+                  activeOpacity={0.85}
+                  style={videStyles.bouton}
+                  accessibilityRole="button"
+                  accessibilityState={{ busy: scanBusy }}
+                >
+                  {scanBusy ? <ActivityIndicator size="small" color={MARCHE.ink} /> : <Ionicons name="scan-outline" size={18} color={MARCHE.ink} />}
+                  <Text style={videStyles.boutonTxt}>{t('listScreen.videScanner')}</Text>
+                </TouchableOpacity>
+              </View>
+            )
           ) : null
         }
         // Les articles barrés vivent hors de la zone déplaçable : toujours en
@@ -1448,3 +1491,25 @@ export default function ListScreen() {
     </View>
   );
 }
+
+// État vide de Ma Liste : titre serif, beaucoup d'air, un bouton noir plein et
+// deux boutons blancs à contour (jetons de components/ui/marche.js).
+const videStyles = StyleSheet.create({
+  zone: { flex: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge + 14, paddingVertical: 40 },
+  titre: { fontFamily: SERIF, fontSize: 24, color: MARCHE.ink, textAlign: 'center' },
+  texte: { fontSize: 14.5, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 10, marginBottom: 28 },
+  bouton: {
+    height: TAILLES.bouton,
+    borderRadius: TAILLES.rayonBouton,
+    borderWidth: 1,
+    borderColor: MARCHE.borderInput,
+    backgroundColor: MARCHE.card,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+    marginTop: 12,
+  },
+  boutonNoir: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir, marginTop: 0 },
+  boutonTxt: { fontSize: 15, fontWeight: '600', color: MARCHE.ink, marginLeft: 8 },
+});

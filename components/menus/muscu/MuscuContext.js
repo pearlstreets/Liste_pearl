@@ -1,5 +1,7 @@
 // État de la section Muscu : fiche, programme, journal des séances et séance en cours. Tout est gardé sur
-// l'appareil (lib/menus/storage.js), chaque changement est écrit tout de suite.
+// l'appareil (lib/menus/storage.js), chaque changement est écrit tout de suite. Fiche, programme et
+// journal sont aussi sauvegardés sur le compte ; la fiche est la même que le membre principal du foyer
+// des menus (fiche « Moi ») : une modification d'un côté est relue de l'autre.
 import React, {
   createContext,
   useCallback,
@@ -22,8 +24,11 @@ import {
   removeMuscuSession,
   loadMuscuActive,
   saveMuscuActive,
+  accorderFicheMoi,
+  onMenusLocalWrite,
 } from '../../../lib/menus/storage';
-import { activeMembers } from '../../../lib/menus/needs';
+import { principalMember, moiFromAccount } from '../../../lib/menus/needs';
+import { onMenusRemoteChange, lireMoiDuCompte } from '../../../services/menusSync';
 import {
   cleanMuscu,
   muscuComplete,
@@ -154,21 +159,32 @@ export function MuscuProvider({ children, onOpenRecipe }) {
 
   useEffect(() => {
     let vivant = true;
-    Promise.all([loadMuscu(), loadMuscuProgram(), loadMuscuLog(), loadMuscuActive()]).then(
-      ([p, pr, l, a]) => {
+    // Fiche « Moi » accordée avec le foyer (et le compte pour le sexe et l'âge vides) avant la lecture.
+    lireMoiDuCompte()
+      .then(async (compte) => {
+        await accorderFicheMoi({ compte });
+        return Promise.all([
+          loadMuscu(),
+          loadMuscuProgram(),
+          loadMuscuLog(),
+          loadMuscuActive(),
+          compte,
+        ]);
+      })
+      .then(([p, pr, l, a, compte]) => {
         if (!vivant) return;
         let next = cleanMuscu(p);
-        // Première ouverture : reprise de la première personne adulte renseignée du foyer.
+        // Première ouverture : reprise de la personne principale du foyer, puis du compte.
         if (!muscuComplete(next)) {
-          const adulte = activeMembers(m.profile).find((x) => x.age !== null && x.age >= 18);
-          if (adulte)
-            next = cleanMuscu({
-              ...next,
-              sex: next.sex || adulte.sex,
-              age: next.age ?? adulte.age,
-              heightCm: next.heightCm ?? adulte.heightCm,
-              weightKg: next.weightKg ?? adulte.weightKg,
-            });
+          const moi = principalMember(m.profile && (m.profile.members || m.profile.dormant));
+          const duCompte = moiFromAccount(compte) || {};
+          next = cleanMuscu({
+            ...next,
+            sex: next.sex || (moi && moi.sex) || duCompte.sex || null,
+            age: next.age ?? (moi && moi.age) ?? duCompte.age ?? null,
+            heightCm: next.heightCm ?? (moi && moi.heightCm) ?? null,
+            weightKg: next.weightKg ?? (moi && moi.weightKg) ?? null,
+          });
         }
         profileRef.current = next;
         setProfile(next);
@@ -184,12 +200,72 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         activeRef.current = act;
         setActiveState(act);
         setReady(true);
-      }
-    );
+      })
+      .catch(() => {
+        if (vivant) setReady(true);
+      });
     return () => {
       vivant = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Fiche « Moi » modifiée depuis les menus (ou accordée) : sexe, âge, taille, poids et objectif relus.
+  // Les écritures de la Muscu elle-même (source 'muscu') sont ignorées : la mémoire est déjà à jour.
+  useEffect(() => {
+    let vivant = true;
+    const relireFiche = (entiere) =>
+      loadMuscu().then(
+        (p) => {
+          if (!vivant || waterTimer.current) return;
+          const lu = cleanMuscu(p);
+          const cur = profileRef.current;
+          const next = entiere
+            ? lu
+            : cleanMuscu({
+                ...cur,
+                sex: lu.sex,
+                age: lu.age,
+                heightCm: lu.heightCm,
+                weightKg: lu.weightKg,
+                weights: lu.weights,
+                goal: lu.goal,
+              });
+          if (JSON.stringify(next) === JSON.stringify(cur)) return;
+          profileRef.current = next;
+          setProfile(next);
+        },
+        () => {}
+      );
+    const offLocal = onMenusLocalWrite((names, info) => {
+      if (!names.includes('muscu') || (info && info.source === 'muscu')) return;
+      relireFiche(false);
+    });
+    // Sauvegarde du compte : fiche, programme et journal reçus d'un autre appareil.
+    const offRemote = onMenusRemoteChange(({ keys }) => {
+      if (keys.includes('muscu')) relireFiche(true);
+      if (keys.includes('muscuProgram'))
+        loadMuscuProgram().then(
+          (pr) => {
+            if (vivant) setProgramState(cleanProgram(pr));
+          },
+          () => {}
+        );
+      if (keys.includes('muscuLog'))
+        loadMuscuLog().then(
+          (l) => {
+            if (!vivant || !Array.isArray(l)) return;
+            logRef.current = l;
+            setLog(l);
+          },
+          () => {}
+        );
+    });
+    return () => {
+      vivant = false;
+      offLocal();
+      offRemote();
+    };
   }, []);
 
   // La fiche suivante est calculée d'après la dernière connue, puis écrite une seule fois (hors du rendu).

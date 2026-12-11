@@ -71,9 +71,11 @@ describe('Ma Liste : ail venu de Menus', () => {
 
 describe('Commander depuis Menus > Courses', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'components', 'menus', 'ShoppingScreen.js'), 'utf8');
+  // Logique partagée avec la fiche recette et Ma semaine (lot 23) : lib/menus/acheterIngredients.js.
+  const lib = fs.readFileSync(path.join(__dirname, '..', 'lib', 'menus', 'acheterIngredients.js'), 'utf8');
   test('les lignes sans produit partent dans Ma Liste, avec le message « au panier, ajoutés à votre liste »', () => {
-    expect(src).toMatch(/!chosen\[l\.key\]/);
-    expect(src).toMatch(/m\.sendToList\(listId, sansProduit\)/);
+    expect(lib).toMatch(/!\(chosen && chosen\[l\.key\]\)/);
+    expect(src).toMatch(/m\.sendToList\(listId, lignes\)/);
     expect(src).toMatch(/t\('courses\.orderSplit'/);
   });
 });

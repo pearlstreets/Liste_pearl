@@ -1,6 +1,6 @@
-// Démarrage de la section Muscu en trois écrans : objectif, lieu et séances par semaine (avec le matériel
-// de la maison), puis les mesures. « C'est parti » renvoie la fiche à créer à MuscuScreen (onFinish).
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+// Démarrage de la section Muscu en quatre écrans : objectif, muscles à développer (corps cliquable), lieu et
+// séances par semaine (avec le matériel de la maison, le coût du lieu et le temps par semaine), puis les mesures. « C'est parti » renvoie la fiche à créer à MuscuScreen (onFinish).
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -30,15 +30,18 @@ import {
   MAX_FONT,
   k,
 } from './kit';
-import { parseNum, numText, numInput, useDecimalSep } from './ProfileForm';
+import { parseNum, numText, numInput, useDecimalSep, RepereSemaine } from './ProfileForm';
 import { defaultHome } from '../../../lib/menus/muscuSetup';
+import { LIEUX, COUT_LIEU, lieuAffiche, choisirLieu } from '../../../lib/menus/sport';
+import CorpsCliquable, { MAX_FOCUS_CORPS } from './CorpsCliquable';
+import { useSportPrefs } from './MaterielManquant';
 
 const IMG_CHOICE = require('../../../assets/muscu/choice-green.png');
 // Retire le contour de focus du navigateur (web) sur les champs.
 const NO_OUTLINE = Platform.OS === 'web' ? { outlineStyle: 'none', outlineWidth: 0 } : null;
 
 const GOALS = ['masse', 'seche', 'recompo', 'maintien'];
-const PLACES = ['salle', 'maison', 'mixte'];
+const STEPS_N = 4;
 const DAYS = [2, 3, 4, 5, 6];
 const GEAR = ['halteres', 'barre', 'banc', 'elastiques', 'traction', 'kettlebell'];
 // Haltères à poids fixes proposés tant que la personne n'a rien renseigné.
@@ -104,7 +107,7 @@ function homeFromGear(home, gear) {
  * Carte de choix : l'image verte est clippée dans la carte (mêmes coins) et ne capte aucun appui,
  * pour que la carte voisine reste cliquable.
  */
-function OnbChoice({ title, subtitle, selected, onPress, small }) {
+function OnbChoice({ title, subtitle, tag, selected, onPress, small }) {
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -138,6 +141,11 @@ function OnbChoice({ title, subtitle, selected, onPress, small }) {
               </Text>
             ) : null}
           </View>
+          {tag ? (
+            <Text style={[s.tag, selected && s.tagOn]} numberOfLines={1}>
+              {tag}
+            </Text>
+          ) : null}
           <View style={[s.dot, selected && s.dotOn]}>
             {selected ? <Ionicons name="checkmark" size={18} color={A.greenDark} /> : null}
           </View>
@@ -227,9 +235,21 @@ export default function Onboarding({ onFinish }) {
   const { profile, t } = useMuscu();
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState(profile.goal || 'masse');
-  const [place, setPlace] = useState(profile.place || 'salle');
+  const [sport, patchSport] = useSportPrefs();
+  // Lieu touché ; sinon celui de la fiche (l'extérieur se lit dans les préférences sport).
+  const [lieuChoisi, setLieu] = useState(null);
+  const lieu = lieuChoisi || lieuAffiche(profile.place || 'salle', sport);
+  const place = choisirLieu(lieu).place;
+  const [focus, setFocus] = useState(() =>
+    Array.isArray(profile.focus) ? profile.focus.slice(0, MAX_FOCUS_CORPS) : []
+  );
   const [days, setDays] = useState(DAYS.includes(profile.trainDays) ? profile.trainDays : 4);
   const [gear, setGear] = useState(() => gearFromHome(profile.home));
+  // Inventaire de la maison tel qu'il sera enregistré : le temps par semaine suit le matériel coché.
+  const homeRepere = useMemo(
+    () => (place !== 'salle' ? homeFromGear(profile.home, gear) : profile.home),
+    [place, profile.home, gear]
+  );
   const [sex, setSex] = useState(profile.sex || null);
   const [age, setAge] = useState(profile.age ?? null);
   const [height, setHeight] = useState(profile.heightCm ?? null);
@@ -290,6 +310,7 @@ export default function Onboarding({ onFinish }) {
     const patch = {
       goal,
       place,
+      focus,
       trainDays: days,
       trainWeekdays: null,
       sex,
@@ -299,6 +320,7 @@ export default function Onboarding({ onFinish }) {
     };
     if (place !== 'salle') patch.home = homeFromGear(profile.home, gear);
     if (place === 'mixte') patch.gymDays = Math.max(1, Math.min(profile.gymDays || 2, days));
+    patchSport({ lieu: choisirLieu(lieu).lieu });
     onFinish(patch);
   };
 
@@ -321,8 +343,12 @@ export default function Onboarding({ onFinish }) {
         }}
       >
         <View style={s.top}>
-          <ProgressSegments total={3} current={step + 1} style={{ flex: 1, marginRight: 16 }} />
-          <Text style={s.count}>{t('muscu.av_hub_step', { n: step + 1, total: 3 })}</Text>
+          <ProgressSegments
+            total={STEPS_N}
+            current={step + 1}
+            style={{ flex: 1, marginRight: 16 }}
+          />
+          <Text style={s.count}>{t('muscu.av_hub_step', { n: step + 1, total: STEPS_N })}</Text>
         </View>
 
         {step === 0 ? (
@@ -348,16 +374,34 @@ export default function Onboarding({ onFinish }) {
 
         {step === 1 ? (
           <>
+            <ScreenTitle
+              style={s.title}
+              title={t('muscu.sp_corps_titre')}
+              subtitle={t('muscu.sp_corps_sous')}
+            />
+            <View style={s.list}>
+              <CorpsCliquable value={focus} onChange={setFocus} t={t} />
+            </View>
+          </>
+        ) : null}
+
+        {step === 2 ? (
+          <>
             <ScreenTitle style={s.title} title={t('muscu.av_hub_whereTitle')} />
             <View style={s.list}>
-              {PLACES.map((p) => (
+              {LIEUX.map((p) => (
                 <OnbChoice
                   key={p}
                   small
-                  title={t(`muscu.av_hub_place_${p}`)}
-                  subtitle={t(`muscu.av_hub_placeSub_${p}`)}
-                  selected={place === p}
-                  onPress={() => setPlace(p)}
+                  title={t(
+                    p === 'exterieur' ? 'muscu.sp_lieu_exterieurCourt' : `muscu.av_hub_place_${p}`
+                  )}
+                  subtitle={t(
+                    p === 'exterieur' ? 'muscu.sp_lieu_exterieurSub' : `muscu.av_hub_placeSub_${p}`
+                  )}
+                  tag={t(`muscu.sp_cout_${COUT_LIEU[p]}`)}
+                  selected={lieu === p}
+                  onPress={() => setLieu(p)}
                 />
               ))}
             </View>
@@ -372,6 +416,19 @@ export default function Onboarding({ onFinish }) {
                 />
               ))}
             </View>
+            <RepereSemaine
+              t={t}
+              v={{
+                trainDays: days,
+                place,
+                level: profile.level,
+                goal,
+                focus,
+                trainMin: profile.trainMin,
+                gymDays: Math.max(1, Math.min(profile.gymDays || 2, days)),
+                home: homeRepere,
+              }}
+            />
             {place !== 'salle' ? (
               <>
                 <Text style={[s.lbl, { marginTop: 16 }]}>{t('muscu.av_hub_gearTitle')}</Text>
@@ -390,7 +447,7 @@ export default function Onboarding({ onFinish }) {
           </>
         ) : null}
 
-        {step === 2 ? (
+        {step === 3 ? (
           <>
             <ScreenTitle
               style={s.title}
@@ -467,7 +524,7 @@ export default function Onboarding({ onFinish }) {
       </ScrollView>
 
       <View style={[s.foot, { paddingBottom: FOOT_PAD + lift }]}>
-        {step < 2 ? (
+        {step < STEPS_N - 1 ? (
           <BlackButton label={t('muscu.av_hub_continue')} onPress={() => go(step + 1)} />
         ) : (
           <BlackButton label={t('muscu.av_hub_start')} onPress={finish} disabled={!ready} />
@@ -494,6 +551,8 @@ const s = StyleSheet.create({
   count: { fontSize: 15, fontWeight: '500', color: A.muted },
   title: { marginTop: 18 },
   list: { marginTop: 18 },
+  tag: { fontSize: 13, fontWeight: '600', color: A.muted, marginRight: 10 },
+  tagOn: { color: '#fff' },
   choice: { borderRadius: 26, backgroundColor: '#fff', marginBottom: 10 },
   choiceShadow: {
     shadowColor: A.shadow,

@@ -727,6 +727,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   if (p.type === 'listes') return t('profile.unsavedLists', { names: (p.noms || []).join(', '), defaultValue: 'Vos listes {{names}}' });
                   if (p.type === 'panier') return t('profile.unsavedCart', 'Votre panier');
                   if (p.type === 'muscu') return t('profile.unsavedMuscu', 'Votre section Muscu');
+                  if (p.type === 'photosSuivi') return t('profile.unsavedPhotosSuivi', { count: p.nombre, defaultValue: 'Vos photos avant / après ({{count}})' });
                   return null;
                 }).filter(Boolean);
                 const msgDeconnexion = libelles.length

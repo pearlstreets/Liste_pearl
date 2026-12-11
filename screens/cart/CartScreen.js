@@ -66,6 +66,7 @@ import LigneProduit from "./parcours/LigneProduit";
 import FeuilleEtAvecCeci from "./parcours/FeuilleEtAvecCeci";
 import ModeLivraison from "./parcours/ModeLivraison";
 import Creneaux from "./parcours/Creneaux";
+import { KEY_DERNIERE_RECEPTION, lireDerniereReception, valeurDerniereReception, adresseEncoreValide, creneauPreselectionne } from "./parcours/memoireCommande";
 import InstructionsLivraison from "./parcours/InstructionsLivraison";
 import CarteRetrait from "./parcours/CarteRetrait";
 import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe } from "./parcours/Recapitulatif";
@@ -410,8 +411,12 @@ const CartScreen = ({ isAuth }) => {
     if (!creneauxCle) return;
     const [source, brut] = [creneauxCle.slice(0, creneauxCle.indexOf('#')), creneauxCle.slice(creneauxCle.indexOf('#') + 1)];
     const liste = brut ? brut.split('|') : [];
-    // Seuls les créneaux de l'API sont présélectionnés.
-    setSelectedSlot((prev) => (prev && liste.includes(prev) ? prev : source === 'api' ? liste[0] || null : null));
+    // Seuls les créneaux de l'API sont présélectionnés : le prochain encore à
+    // venir (jamais un créneau déjà commencé, jamais un créneau de repli).
+    const jour = deliveryDays[selectedDateIndex] && deliveryDays[selectedDateIndex].date;
+    setSelectedSlot((prev) => creneauPreselectionne(liste, source, jour, prev));
+    // deliveryDays et selectedDateIndex font déjà partie de creneauxCle (créneaux du jour choisi).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [creneauxCle]);
   // Jour choisi sans aucun créneau : le prochain jour qui en a est
   // présélectionné (une fois par ouverture de la feuille, jamais après un
@@ -796,6 +801,40 @@ const CartScreen = ({ isAuth }) => {
     if (cardModalVisibleRef.current || placingRef.current) return;
     setOrderMode(modeDemande);
   }, [modeDemande, modeDemandeN]);
+
+  // Dernier mode de réception et dernière adresse (KEY_DERNIERE_RECEPTION) :
+  // présélectionnés à la commande suivante s'ils sont encore valables (mode
+  // refusé par une boutique : modeImpose garde la main ; adresse absente du
+  // carnet : adresse par défaut). Un mode demandé par l'appel de l'écran prime.
+  const [receptionMemo, setReceptionMemo] = React.useState(null);
+  const receptionMemoRef = React.useRef(null);
+  const adresseMemoAppliqueeRef = React.useRef(false);
+  React.useEffect(() => {
+    let vivant = true;
+    AsyncStorage.getItem(KEY_DERNIERE_RECEPTION)
+      .then((raw) => {
+        const memo = lireDerniereReception(raw);
+        if (!vivant || !memo) return;
+        receptionMemoRef.current = memo;
+        setReceptionMemo(memo);
+        if (memo.mode && !modeDemande && !placingRef.current && !cardModalVisibleRef.current) setOrderMode(memo.mode);
+      })
+      .catch(() => {});
+    return () => { vivant = false; };
+    // Lu une seule fois à l'ouverture de l'onglet.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  React.useEffect(() => {
+    if (adresseMemoAppliqueeRef.current || !receptionMemo || !addresses.length) return;
+    adresseMemoAppliqueeRef.current = true;
+    const id = adresseEncoreValide(addresses, receptionMemo.addressId);
+    if (id != null) setSelectedAddressId(id);
+  }, [receptionMemo, addresses]);
+  const memoriserReception = React.useCallback((mode, addressId) => {
+    const valeur = valeurDerniereReception(mode, addressId, receptionMemoRef.current);
+    receptionMemoRef.current = lireDerniereReception(valeur);
+    AsyncStorage.setItem(KEY_DERNIERE_RECEPTION, JSON.stringify(valeur)).catch(() => {});
+  }, []);
 
   // Commandes en attente gardées avec la signature du contenu commandé
   // (articles cochés, quantités, mode) et enregistrées (KEY_PENDING_PAYMENT) :
@@ -1336,6 +1375,7 @@ const CartScreen = ({ isAuth }) => {
                   if (placingRef.current) return; // idempotence : ignore les taps rapides
                   placingRef.current = true;
                   setPlacing(true);
+                  memoriserReception(orderMode, selectedAddressId);
                   let cardRes = 'local';
                   try {
                     // Sécurité : un article sans vraie fiche (productId + companyId)
