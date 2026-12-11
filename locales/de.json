@@ -80,7 +80,8 @@
     "scanUnavailable": "Das Lesen von Fotos ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
     "scanNetwork": "Keine Verbindung. Bitte prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
     "scanLoginTitle": "Anmeldung erforderlich",
-    "scanLoginMsg": "Melden Sie sich an, damit Ihre Fotos gelesen und die Artikel Ihrer Liste hinzugefügt werden."
+    "scanLoginMsg": "Melden Sie sich an, damit Ihre Fotos gelesen und die Artikel Ihrer Liste hinzugefügt werden.",
+    "listUnreadable": "Diese Liste konnte nicht gelesen werden."
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",
@@ -123,7 +124,8 @@
     "addProduct": "Produkt hinzufügen",
     "addFromList": "Fügen Sie Produkte zu Meine Liste hinzu",
     "addFromListSub": "Tippen Sie dann auf \"Meine Liste vergleichen\"",
-    "clearConfirmMsg": "Den aktuellen Vergleich löschen? Die gewählten Produkte werden entfernt."
+    "clearConfirmMsg": "Den aktuellen Vergleich löschen? Die gewählten Produkte werden entfernt.",
+    "feesAtCart": "Kosten werden im Warenkorb berechnet"
   },
   "searchPopup": {
     "header": "Was brauchen Sie?",
@@ -190,7 +192,9 @@
     "shop": "Geschäft",
     "shops": "Geschäfte",
     "ok": "OK",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "erreurTitre": "Es ist ein Problem aufgetreten",
+    "reessayer": "Erneut versuchen"
   },
   "favorites": {
     "noFavorites": "Noch keine Lieblingsgeschäfte",
@@ -347,7 +351,13 @@
     "menusUnsavedMsg": "Ihre Menüs konnten nicht in Ihrem Konto gespeichert werden. Von diesem Gerät löschen?",
     "menusUnsavedErase": "Löschen und abmelden",
     "myOrders": "Meine Bestellungen",
-    "myOrdersHint": "Verfolgen und finden Sie Ihre Bestellungen"
+    "myOrdersHint": "Verfolgen und finden Sie Ihre Bestellungen",
+    "logoutUnsavedMsg": "Diese Daten sind nicht in Ihrem Konto gespeichert und werden von diesem Telefon gelöscht:\n\n{{items}}\n\nTrotzdem abmelden?",
+    "unsavedMenus": "Ihre Menüs",
+    "unsavedPhotos": "Fotos Ihrer Rezepte ({{count}})",
+    "unsavedLists": "Ihre Listen {{names}}",
+    "unsavedCart": "Ihr Warenkorb",
+    "unsavedMuscu": "Ihr Bereich Fitness"
   },
   "auth": {
     "login": "Anmelden",
@@ -501,7 +511,8 @@
     "psExpire": "Die Anmeldeanfrage ist abgelaufen. Bitte versuchen Sie es erneut.",
     "psTimeout": "Pearl Streets antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
-    "psConnecte": "Sie sind mit dem Pearl Streets Konto {{compte}} angemeldet."
+    "psConnecte": "Sie sind mit dem Pearl Streets Konto {{compte}} angemeldet.",
+    "sessionExpiree": "Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an."
   },
   "cart": {
     "today": "Heute",
@@ -634,7 +645,8 @@
     "orderConfirmedCollectCart": "Ihre Bestellung wird zur Abholung vorbereitet. Verfolgen Sie den Status unter „Meine Bestellungen“ oben im Warenkorb.",
     "orderConfirmedDeliveryCart": "Ein Fahrer wird Ihre Bestellung übernehmen. Verfolgen Sie den Status unter „Meine Bestellungen“ oben im Warenkorb.",
     "noShopProductFound": "Für diesen Shop wurde kein Produkt gefunden.",
-    "searchAllProducts": "In allen Produkten suchen"
+    "searchAllProducts": "In allen Produkten suchen",
+    "youWillPay": "Sie zahlen {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Bestellung bestätigt",
@@ -3174,7 +3186,9 @@
       "order": "Bestellen · {{total}}",
       "ingredients": "{{count}} Zutaten",
       "ingredients_one": "{{count}} Zutat",
-      "ingredients_other": "{{count}} Zutaten"
+      "ingredients_other": "{{count}} Zutaten",
+      "orderSplit": "{{n}} in Ihrem Warenkorb, {{m}} zu Ihrer Liste hinzugefügt",
+      "orderSplit_one": "{{n}} in Ihrem Warenkorb, {{m}} zu Ihrer Liste hinzugefügt"
     },
     "parcours": {
       "diet": {
@@ -3431,7 +3445,15 @@
     "chatPlaceholder": "Ihre Nachricht",
     "chatEnvoyer": "Senden",
     "chatErreur": "Der Chat antwortet gerade nicht. Sie können uns eine E-Mail schreiben.",
-    "chatConnexion": "Melden Sie sich an, um mit uns zu chatten, oder schreiben Sie uns eine E-Mail."
+    "chatConnexion": "Melden Sie sich an, um mit uns zu chatten, oder schreiben Sie uns eine E-Mail.",
+    "livraisonUniquement": "{{boutique}}: nur Lieferung",
+    "retraitUniquement": "{{boutique}}: nur Abholung im Geschäft",
+    "surPlaceUniquement": "{{boutique}}: nur vor Ort",
+    "calculEnCours": "Wird berechnet",
+    "fraisEtapeSuivante": "Gebühren werden im nächsten Schritt berechnet",
+    "horairesIndicatifs": "Unverbindliche Zeiten, das Geschäft bestätigt sie Ihnen.",
+    "aucunCreneauCommun": "An diesem Tag gibt es kein gemeinsames Zeitfenster. Bitte wählen Sie einen anderen Tag oder teilen Sie die Bestellung auf.",
+    "paiementDansApp": "Zahlung in der App verfügbar"
   },
   "rayons": {
     "titre": "Regale",

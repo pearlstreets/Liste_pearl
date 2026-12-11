@@ -182,10 +182,10 @@ describe('matchLines : correspondances incohérentes écartées', () => {
     const seul = matchLines([{ key: 'poireau', packs: 1 }], [shops[0], shops[1]], fr);
     expect(seul.covered).toEqual([]);
   });
-  test('bornes : 4 fois la référence ou référence + 6 €', () => {
-    // référence 1,50 € : plafond max(6 ; 7,50) = 7,50 €
-    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 7.5)).toBe(true);
-    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 9)).toBe(false);
+  test('bornes : environ 4 fois la référence (au moins référence + 2 €)', () => {
+    // référence 1,50 € : plafond max(6 ; 3,50) = 6 € (resserré : avant, référence + 6 € laissait passer 7,50 €)
+    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 6)).toBe(true);
+    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 7.5)).toBe(false);
     // référence 10 € : plafond 40 €
     expect(plausibleOffer({}, { pricePerKgOrL: 20, pack: { qty: 500, unit: 'g' } }, 39)).toBe(true);
     expect(plausibleOffer({}, { pricePerKgOrL: 20, pack: { qty: 500, unit: 'g' } }, 41)).toBe(false);
@@ -374,7 +374,8 @@ describe('Ma Liste : conditionnement des articles venus de Menus', () => {
   test('ail : « Ail » et « 1 tête », jamais « Ail (gousse) 1 u »', () => {
     const r = toListItems([ail], () => 'Ail (gousse)', [], { force: true, idGen: () => 'a' });
     const it = r.items[0];
-    expect(it).toMatchObject({ name: 'Ail (gousse)', qty: 1, unit: 'u', menusPackFor: 'Ail (gousse)' });
+    // Nom gardé sans « (gousse) » : ailleurs que dans Ma Liste, « Ail (gousse) 1 u » laissait croire à une gousse.
+    expect(it).toMatchObject({ name: 'Ail', qty: 1, unit: 'u', menusPackFor: 'Ail' });
     expect(listItemPack(it, tFr, opts)).toEqual({ name: 'Ail', detail: '1 tête' });
     expect(listItemPack({ ...it, qty: 2 }, tFr, opts).detail).toBe('2 têtes');
   });

@@ -7,11 +7,12 @@ import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { ps } from './styles';
+import { restrictionsModes } from './logique';
 
-function Choix({ actif, icone, titre, sous, onPress }) {
+function Choix({ actif, inactif, icone, titre, sous, onPress }) {
   return (
-    <TouchableOpacity activeOpacity={0.85} onPress={onPress} style={ps.mode}
-      accessibilityRole="radio" accessibilityState={{ selected: actif }} accessibilityLabel={titre}>
+    <TouchableOpacity activeOpacity={0.85} onPress={inactif ? undefined : onPress} disabled={!!inactif} style={[ps.mode, inactif && { opacity: 0.45 }]}
+      accessibilityRole="radio" accessibilityState={{ selected: actif, disabled: !!inactif }} accessibilityLabel={titre}>
       <View>
         <View style={[ps.modeRond, actif && ps.modeRondOn]}>
           <Ionicons name={icone} size={34} color={actif ? MARCHE.blanc : THEME.ink} />
@@ -26,18 +27,31 @@ function Choix({ actif, icone, titre, sous, onPress }) {
   );
 }
 
-// boutiques = [{ cle, nom, minimum, preparationRetrait }]
+// Raison d'un mode refusé : « Boutique X : livraison uniquement ».
+const raison = (r, t) => (r || []).map((b) => t(
+  b.seul === 'livraison' ? 'commande.livraisonUniquement' : b.seul === 'retrait' ? 'commande.retraitUniquement' : 'commande.surPlaceUniquement',
+  { boutique: b.nom },
+)).join('\n');
+
+// boutiques = [{ cle, nom, minimum, preparationRetrait, livraisonPossible, retraitPossible }]
+// Un mode qu'au moins une boutique ne propose pas est grisé, avec la raison
+// (information inconnue : les deux modes restent possibles).
 export default function ModeLivraison({ mode, onMode, boutiques, fraisLivraison, delaiMinutes, fmtPrice, t }) {
   const sousLivraison = [
     fraisLivraison != null ? fmtPrice(fraisLivraison) : '',
     delaiMinutes ? t('commande.environMinutes', { n: delaiMinutes }) : '',
   ].filter(Boolean).join(' · ');
+  const refus = restrictionsModes(boutiques);
+  const livraisonRefusee = refus.delivery.length > 0;
+  const retraitRefuse = refus.collect.length > 0;
   return (
     <View style={ps.section}>
       <Text style={ps.sectionTitre}>{t('commande.modeLivraison')}</Text>
       <View style={[ps.modes, { marginTop: 14 }]}>
-        <Choix actif={mode === 'delivery'} icone="home-outline" titre={t('commande.livraisonDomicile')} sous={sousLivraison} onPress={() => onMode('delivery')} />
-        <Choix actif={mode === 'collect'} icone="storefront-outline" titre={t('commande.retraitMagasin')} sous={t('cart.free')} onPress={() => onMode('collect')} />
+        <Choix actif={mode === 'delivery'} inactif={livraisonRefusee} icone="home-outline" titre={t('commande.livraisonDomicile')}
+          sous={livraisonRefusee ? raison(refus.delivery, t) : sousLivraison} onPress={() => onMode('delivery')} />
+        <Choix actif={mode === 'collect'} inactif={retraitRefuse} icone="storefront-outline" titre={t('commande.retraitMagasin')}
+          sous={retraitRefuse ? raison(refus.collect, t) : t('cart.free')} onPress={() => onMode('collect')} />
       </View>
       {(boutiques || []).length ? (
         <View style={{ marginTop: 14 }}>

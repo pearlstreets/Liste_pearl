@@ -80,7 +80,8 @@
     "scanUnavailable": "Läsning av foton är tillfälligt otillgänglig. Försök igen senare.",
     "scanNetwork": "Ingen anslutning. Kontrollera nätverket och försök igen.",
     "scanLoginTitle": "Inloggning krävs",
-    "scanLoginMsg": "Logga in så att era foton läses och varorna läggs till i er lista."
+    "scanLoginMsg": "Logga in så att era foton läses och varorna läggs till i er lista.",
+    "listUnreadable": "Den här listan kunde inte läsas."
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -123,7 +124,8 @@
     "addProduct": "Lägg till en produkt",
     "addFromList": "Lägg till produkter i Min Lista",
     "addFromListSub": "Tryck sedan på \"Jämför min lista\"",
-    "clearConfirmMsg": "Rensa den pågående jämförelsen? De valda produkterna tas bort."
+    "clearConfirmMsg": "Rensa den pågående jämförelsen? De valda produkterna tas bort.",
+    "feesAtCart": "Avgifter beräknas i varukorgen"
   },
   "searchPopup": {
     "header": "Vad behöver du?",
@@ -190,7 +192,9 @@
     "shop": "butik",
     "shops": "butiker",
     "ok": "OK",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "erreurTitre": "Ett problem har uppstått",
+    "reessayer": "Försök igen"
   },
   "favorites": {
     "noFavorites": "Inga favoritbutiker ännu",
@@ -347,7 +351,13 @@
     "menusUnsavedMsg": "Dina menyer kunde inte sparas på ditt konto. Radera dem från den här enheten?",
     "menusUnsavedErase": "Radera och logga ut",
     "myOrders": "Mina beställningar",
-    "myOrdersHint": "Följ och hitta dina beställningar"
+    "myOrdersHint": "Följ och hitta dina beställningar",
+    "logoutUnsavedMsg": "Dessa uppgifter är inte sparade på ert konto och raderas från den här telefonen:\n\n{{items}}\n\nLogga ut ändå?",
+    "unsavedMenus": "Era menyer",
+    "unsavedPhotos": "Foton av era recept ({{count}})",
+    "unsavedLists": "Era listor {{names}}",
+    "unsavedCart": "Er varukorg",
+    "unsavedMuscu": "Er sektion Fitness"
   },
   "auth": {
     "login": "Logga in",
@@ -501,7 +511,8 @@
     "psExpire": "Inloggningsbegäran har gått ut. Försök igen.",
     "psTimeout": "Pearl Streets svarar inte. Kontrollera din anslutning och försök igen.",
     "psEchec": "Inloggningen med Pearl Streets misslyckades. Försök igen.",
-    "psConnecte": "Du är inloggad med Pearl Streets kontot {{compte}}."
+    "psConnecte": "Du är inloggad med Pearl Streets kontot {{compte}}.",
+    "sessionExpiree": "Er session har gått ut, logga in igen."
   },
   "cart": {
     "today": "Idag",
@@ -634,7 +645,8 @@
     "orderConfirmedCollectCart": "Din beställning förbereds för upphämtning. Följ statusen under Mina beställningar, högst upp i varukorgen.",
     "orderConfirmedDeliveryCart": "Ett bud tar hand om din beställning. Följ statusen under Mina beställningar, högst upp i varukorgen.",
     "noShopProductFound": "Ingen produkt hittades för den här butiken.",
-    "searchAllProducts": "Sök bland alla produkter"
+    "searchAllProducts": "Sök bland alla produkter",
+    "youWillPay": "Ni kommer att betala {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Beställning bekräftad",
@@ -3174,7 +3186,9 @@
       "order": "Beställ · {{total}}",
       "ingredients": "{{count}} ingredienser",
       "ingredients_one": "{{count}} ingrediens",
-      "ingredients_other": "{{count}} ingredienser"
+      "ingredients_other": "{{count}} ingredienser",
+      "orderSplit": "{{n}} i er varukorg, {{m}} tillagda i er lista",
+      "orderSplit_one": "{{n}} i er varukorg, {{m}} tillagd i er lista"
     },
     "parcours": {
       "diet": {
@@ -3431,7 +3445,15 @@
     "chatPlaceholder": "Skriv ditt meddelande",
     "chatEnvoyer": "Skicka",
     "chatErreur": "Chatten svarar inte just nu. Du kan mejla oss i stället.",
-    "chatConnexion": "Logga in på ditt konto för att chatta med oss, eller mejla oss."
+    "chatConnexion": "Logga in på ditt konto för att chatta med oss, eller mejla oss.",
+    "livraisonUniquement": "{{boutique}}: endast leverans",
+    "retraitUniquement": "{{boutique}}: endast hämtning i butik",
+    "surPlaceUniquement": "{{boutique}}: endast på plats",
+    "calculEnCours": "Beräknar",
+    "fraisEtapeSuivante": "Avgifter beräknas i nästa steg",
+    "horairesIndicatifs": "Tiderna är ungefärliga, butiken bekräftar.",
+    "aucunCreneauCommun": "Ingen gemensam tid denna dag, välj en annan dag eller dela upp beställningen.",
+    "paiementDansApp": "Betalning tillgänglig i appen"
   },
   "rayons": {
     "titre": "Avdelningar",

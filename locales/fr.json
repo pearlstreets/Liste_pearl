@@ -81,7 +81,8 @@
     "scanUnavailable": "La lecture des photos est momentanément indisponible. Réessayez plus tard.",
     "scanNetwork": "Connexion impossible. Vérifiez votre réseau et réessayez.",
     "scanLoginTitle": "Connexion requise",
-    "scanLoginMsg": "Connectez-vous pour que vos photos soient lues et les articles ajoutés à votre liste."
+    "scanLoginMsg": "Connectez-vous pour que vos photos soient lues et les articles ajoutés à votre liste.",
+    "listUnreadable": "Cette liste n'a pas pu être lue."
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -124,7 +125,8 @@
     "searchToPriceShop": "Recherchez un produit pour voir le prix.",
     "shopUnit": "boutique",
     "shopUnitPlural": "boutiques",
-    "clearConfirmMsg": "Effacer la comparaison en cours ? Les produits choisis seront retirés."
+    "clearConfirmMsg": "Effacer la comparaison en cours ? Les produits choisis seront retirés.",
+    "feesAtCart": "Frais calculés au panier"
   },
   "searchPopup": {
     "header": "De quoi avez-vous besoin ?",
@@ -191,7 +193,9 @@
     "shop": "magasin",
     "shops": "magasins",
     "ok": "OK",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "erreurTitre": "Un problème est survenu",
+    "reessayer": "Réessayer"
   },
   "favorites": {
     "noFavorites": "Aucune boutique favorite",
@@ -348,7 +352,13 @@
     "menusUnsavedMsg": "Vos menus n'ont pas pu être sauvegardés sur votre compte. Les effacer de cet appareil ?",
     "menusUnsavedErase": "Effacer et me déconnecter",
     "myOrders": "Mes commandes",
-    "myOrdersHint": "Suivez et retrouvez vos commandes"
+    "myOrdersHint": "Suivez et retrouvez vos commandes",
+    "logoutUnsavedMsg": "Ces données ne sont pas sauvegardées sur votre compte et seront effacées de ce téléphone :\n\n{{items}}\n\nSe déconnecter quand même ?",
+    "unsavedMenus": "Vos menus",
+    "unsavedPhotos": "Photos de vos recettes ({{count}})",
+    "unsavedLists": "Vos listes {{names}}",
+    "unsavedCart": "Votre panier",
+    "unsavedMuscu": "Votre section Muscu"
   },
   "auth": {
     "login": "Connexion",
@@ -502,7 +512,8 @@
     "psExpire": "La demande de connexion a expiré. Réessayez.",
     "psTimeout": "Pearl Streets ne répond pas. Vérifiez votre connexion et réessayez.",
     "psEchec": "La connexion avec Pearl Streets a échoué. Réessayez.",
-    "psConnecte": "Vous êtes connecté avec le compte Pearl Streets {{compte}}."
+    "psConnecte": "Vous êtes connecté avec le compte Pearl Streets {{compte}}.",
+    "sessionExpiree": "Votre session a expiré, reconnectez-vous."
   },
   "cart": {
     "today": "Aujourd'hui",
@@ -636,7 +647,8 @@
     "orderConfirmedCollectCart": "Votre commande sera préparée pour le retrait. Suivez son statut dans Mes commandes, en haut du panier.",
     "orderConfirmedDeliveryCart": "Un livreur va prendre en charge votre commande. Suivez son statut dans Mes commandes, en haut du panier.",
     "noShopProductFound": "Aucun produit trouvé pour cette boutique.",
-    "searchAllProducts": "Rechercher dans tous les produits"
+    "searchAllProducts": "Rechercher dans tous les produits",
+    "youWillPay": "Vous allez payer {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Commande confirmée",
@@ -3197,7 +3209,9 @@
       "ingredients": "{{count}} ingrédients",
       "ingredients_one": "{{count}} ingrédient",
       "ingredients_many": "{{count}} ingrédients",
-      "ingredients_other": "{{count}} ingrédients"
+      "ingredients_other": "{{count}} ingrédients",
+      "orderSplit": "{{n}} au panier, {{m}} ajoutés à votre liste",
+      "orderSplit_one": "{{n}} au panier, {{m}} ajouté à votre liste"
     },
     "parcours": {
       "diet": {
@@ -3469,7 +3483,15 @@
     "chatPlaceholder": "Écrivez votre message",
     "chatEnvoyer": "Envoyer",
     "chatErreur": "Le chat ne répond pas pour le moment. Vous pouvez nous écrire par e-mail.",
-    "chatConnexion": "Connectez-vous à votre compte pour discuter avec nous, ou écrivez-nous par e-mail."
+    "chatConnexion": "Connectez-vous à votre compte pour discuter avec nous, ou écrivez-nous par e-mail.",
+    "livraisonUniquement": "{{boutique}} : livraison uniquement",
+    "retraitUniquement": "{{boutique}} : retrait en magasin uniquement",
+    "surPlaceUniquement": "{{boutique}} : sur place uniquement",
+    "calculEnCours": "Calcul en cours",
+    "fraisEtapeSuivante": "Frais calculés à l'étape suivante",
+    "horairesIndicatifs": "Horaires indicatifs, la boutique confirmera.",
+    "aucunCreneauCommun": "Aucun créneau commun ce jour, choisissez un autre jour ou séparez la commande.",
+    "paiementDansApp": "Paiement disponible dans l'application"
   },
   "rayons": {
     "titre": "Rayons",

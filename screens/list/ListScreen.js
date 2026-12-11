@@ -10,13 +10,13 @@ import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems, persistActiveItems } from "../../lib/listStore";
+import { loadListItems, persistActiveItems, loadSyncBase, saveSyncBase } from "../../lib/listStore";
 import { listItemPack } from "../../lib/menus/shopping";
 import { openCamera } from "../../utils/openCamera";
 import RepeatButton from "../../components/ui/RepeatButton";
 import { MARCHE, TAILLES } from "../../components/ui/marche";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
 import { scanListPhoto } from "../../services/listScan";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -241,7 +241,23 @@ export default function ListScreen() {
     const tm = setTimeout(async () => {
       try {
         const tok = await getTokens();
-        if (tok) await syncMyList(items, '');
+        if (!tok) return;
+        // Deux appareils sur le même compte : la liste du serveur est relue et fusionnée
+        // article par article avant l'envoi (plus de « dernier qui écrit gagne »).
+        const instantane = items;
+        const r = await getMyList();
+        const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
+        if (!srv) return; // serveur illisible ou injoignable : rien n'est envoyé
+        // Liste modifiée ou changée pendant la lecture : la prochaine synchro s'en charge.
+        if (activeListIdRef.current !== DEFAULT_LIST_ID || itemsRef.current !== instantane) return;
+        const base = await loadSyncBase();
+        const fusion = fusionnerSynchro(instantane, srv, base);
+        if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+          const env = await syncMyList(fusion, '');
+          if (env && env.status === false) return;
+        }
+        await saveSyncBase(fusion);
+        appliquerFusion(instantane, fusion);
       } catch {}
     }, 1500);
     return () => clearTimeout(tm);
@@ -251,9 +267,22 @@ export default function ListScreen() {
   const externalReload = React.useRef(false); // un rechargement (ajout depuis Menus) a déjà eu lieu
   // « Ma liste » du serveur lue (connecté) : l'envoi vers le serveur est permis.
   const serveurLuRef = React.useRef(false);
-  // Connecté : si « Ma liste » (par défaut) est VIDE sur l'appareil (téléphone
-  // neuf, après une déconnexion), elle est remplie avec celle du serveur ; sinon
-  // la liste locale est gardée. L'envoi n'est permis qu'après cette lecture.
+  // Articles en mémoire (lus par la synchro, qui tourne après un délai).
+  const itemsRef = React.useRef(items);
+  itemsRef.current = items;
+  // Résultat d'une fusion avec le serveur appliqué à « Ma liste » en mémoire. Si la liste a
+  // bougé entre-temps, les changements faits depuis `depart` sont rejoués sur la fusion.
+  const appliquerFusion = React.useCallback((depart, fusion) => {
+    if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
+    setItems(prev => {
+      const next = prev === depart ? fusion : fusionnerSynchro(prev, fusion, depart);
+      return JSON.stringify(next) === JSON.stringify(prev) ? prev : next;
+    });
+  }, []);
+  // Connecté : première lecture de « Ma liste » du serveur. La liste de l'appareil et celle
+  // du compte sont FUSIONNÉES (union par nom et unité, quantité max ; article par article
+  // si une synchro a déjà eu lieu), puis le résultat est envoyé. Une liste locale non vide
+  // n'écrase donc plus celle du compte. L'envoi n'est permis qu'après cette lecture.
   const reprendreMaListe = React.useCallback(async () => {
     try {
       const tok = await getTokens();
@@ -261,25 +290,35 @@ export default function ListScreen() {
       const act = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
       const locale = await loadListItems(DEFAULT_LIST_ID, act);
       if (!locale.ok) return; // illisible : ni reprise ni envoi
-      if (locale.items.length > 0) { serveurLuRef.current = true; return; }
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items))
         ? r.data.items.filter(it => it && typeof it === 'object' && !Array.isArray(it)) : null;
       if (!srv) return; // serveur injoignable : pas d'envoi (la liste du compte est gardée)
-      if (srv.length > 0) {
-        // Toujours vide (rien ajouté pendant la lecture) : sinon la locale prime.
-        const encore = await loadListItems(DEFAULT_LIST_ID, act);
-        if (!encore.ok) return;
-        if (encore.items.length === 0) {
-          const payload = JSON.stringify(srv);
-          await AsyncStorage.setItem(listItemsKey(DEFAULT_LIST_ID), payload);
-          const actNow = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
-          if (actNow === DEFAULT_LIST_ID) {
-            await AsyncStorage.setItem(KEY_ITEMS, payload);
-            setItems(srv);
+      // Relue après la réponse : un ajout fait pendant la lecture est pris en compte.
+      const encore = await loadListItems(DEFAULT_LIST_ID, act);
+      if (!encore.ok) return;
+      const base = await loadSyncBase();
+      const fusion = fusionnerSynchro(encore.items, srv, base);
+      const payload = JSON.stringify(fusion);
+      if (payload !== JSON.stringify(encore.items)) {
+        await AsyncStorage.setItem(listItemsKey(DEFAULT_LIST_ID), payload);
+        const actNow = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
+        if (actNow === DEFAULT_LIST_ID) {
+          await AsyncStorage.setItem(KEY_ITEMS, payload);
+          if (activeListIdRef.current === DEFAULT_LIST_ID) {
+            const depart = itemsRef.current;
+            setItems(prev => {
+              if (prev === depart && JSON.stringify(prev) === JSON.stringify(encore.items)) return fusion;
+              return fusionnerSynchro(prev, fusion, encore.items);
+            });
           }
         }
       }
+      if (payload !== JSON.stringify(srv)) {
+        const env = await syncMyList(fusion, '');
+        if (env && env.status === false) return; // envoi refusé : on réessaiera
+      }
+      await saveSyncBase(fusion);
       serveurLuRef.current = true;
     } catch {}
   }, []);
@@ -355,10 +394,27 @@ export default function ListScreen() {
     });
     return () => sub.remove();
   }, []);
+  // Recharge la liste active depuis le stockage SEULEMENT si sa valeur diffère de celle
+  // écrite en dernier par cet écran (et de l'état en mémoire).
+  const dernierEcritRef = React.useRef(null);
+  const rechargerSiChange = async () => {
+    if (!hydrated.current || viewingShareIdRef.current != null) return;
+    try {
+      const s = await AsyncStorage.getItem(KEY_ITEMS);
+      if (!s || s === dernierEcritRef.current || s === JSON.stringify(itemsRef.current)) return;
+      const act = activeListIdRef.current;
+      const r = await loadListItems(act, act);
+      if (!r.ok || activeListIdRef.current !== act) return;
+      setItems(prev => (JSON.stringify(prev) === JSON.stringify(r.items) ? prev : r.items));
+    } catch {}
+  };
+  const rechargerSiChangeRef = React.useRef(rechargerSiChange);
+  rechargerSiChangeRef.current = rechargerSiChange;
   // Persist only after the initial load — otherwise the empty initial state
   // overwrites the saved list on every cold start.
   useEffect(() => {
     if (!hydrated.current) return;
+    dernierEcritRef.current = JSON.stringify(Array.isArray(items) ? items : []);
     persistActiveItems(activeListId, items).catch(() => {}); // canonique de l'active + miroir (compat panier)
   }, [items, activeListId]);
 
@@ -375,13 +431,15 @@ export default function ListScreen() {
         return;
       }
     }
-    (async () => {
-      try {
-        const s = await AsyncStorage.getItem("SG_ITEMS");
-        if (s) { const v = JSON.parse(s); if (Array.isArray(v)) setItems(v); }
-      } catch {}
-    })();
+    // Plus de relecture systématique : la liste en mémoire n'est remplacée que si la
+    // valeur stockée a changé ailleurs (ajout au panier qui raye, onglet Menus).
+    rechargerSiChangeRef.current();
   }, []));
+  // Ajout au panier (articles rayés) ou écriture venue d'ailleurs : recharge explicite.
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener('CART_UPDATED', () => { rechargerSiChangeRef.current(); });
+    return () => sub.remove();
+  }, []);
 
   const addFromInput = (garderClavier) => {
     const parsed = parseMulti(text);
@@ -424,9 +482,9 @@ export default function ListScreen() {
     setScanArticles(null);
   };
 
-  const onMinus = id => setItems(items.map(it => it.id === id ? { ...it, qty: Math.max(1, (it.qty || 1) - 1) } : it));
-  const onPlus  = id => setItems(items.map(it => it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it));
-  const setQty  = (id, q) => setItems(items.map(it => it.id === id ? { ...it, qty: q } : it));
+  const onMinus = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: Math.max(1, (it.qty || 1) - 1) } : it));
+  const onPlus  = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it));
+  const setQty  = (id, q) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: q } : it));
   const setUnit = (id, u) => setItems(items.map(it => it.id === id ? { ...it, unit: u } : it));
   const toggleSelected = id => setItems(items.map(it => it.id === id ? { ...it, selected: !it.selected } : it));
   const toggleCrossed  = id => setItems(items.map(it => it.id === id ? { ...it, crossed: !it.crossed, selected: it.crossed ? it.selected : false } : it));
@@ -489,7 +547,25 @@ export default function ListScreen() {
       // avant ce handler d'événement). On ne ré-écrit donc PAS la liste courante
       // ici : cela éviterait de ressusciter une clé qu'on vient de supprimer
       // (deleteList) et supprime des écritures AsyncStorage redondantes.
-      const parsed = (await loadListItems(id, activeListId)).items;
+      const lu = await loadListItems(id, activeListId);
+      if (!lu.ok) {
+        // Liste illisible : pas de bascule (rien ne serait écrit par-dessus) ; la donnée
+        // brute est copiée dans une clé de secours <clé>_BAK.
+        try {
+          const cle = listItemsKey(id);
+          let brute = await AsyncStorage.getItem(cle);
+          let cleSource = cle;
+          if ((brute === null || brute === undefined) && id === DEFAULT_LIST_ID) {
+            brute = await AsyncStorage.getItem(KEY_ITEMS);
+            cleSource = KEY_ITEMS;
+          }
+          if (brute !== null && brute !== undefined) await AsyncStorage.setItem(`${cleSource}_BAK`, brute);
+        } catch {}
+        setSwitcherOpen(false);
+        Alert.alert(t('listScreen.listUnreadable'));
+        return;
+      }
+      const parsed = lu.items;
       setActiveListId(id);
       setItems(parsed);
       setViewingShareId(null);
@@ -746,7 +822,8 @@ export default function ListScreen() {
           <Text style={lstyles.title} numberOfLines={1}>{readOnly ? (activeShared.owner?.name || t('tabs.myList')) : t('tabs.myList')}</Text>
           <Text style={lstyles.subtitle} numberOfLines={1}>{readOnly ? (t('listScreen.readOnlyShared', 'Liste partagée · lecture seule')) : t('counts.listSelected', { count: items.filter(it => it && it.selected && !it.crossed).length })}</Text>
         </View>
-        {!readOnly && (
+        {/* Seule « Ma liste » (par défaut) est partagée et sauvegardée sur le compte. */}
+        {!readOnly && activeListId === DEFAULT_LIST_ID && (
           <TouchableOpacity onPress={ouvrirPartage} activeOpacity={0.8} style={lstyles.scanBtn}>
             <Ionicons name="share-social-outline" size={17} color={THEME.brandDark} />
             <Text style={lstyles.scanTxt}>{t('listScreen.share', 'Partager')}</Text>
@@ -839,19 +916,19 @@ export default function ListScreen() {
         <TouchableOpacity onPress={toggleStrikeAll} activeOpacity={0.8} style={[lstyles.pill, toutBarre && lstyles.pillOnDark]}>
           <Text style={[lstyles.pillTxt, toutBarre && lstyles.pillTxtOn]}>{t('listScreen.strikeAll')}</Text>
         </TouchableOpacity>
-        {items.some(it => it.selected && !it.crossed) && (
+        {items.some(it => it && it.selected && !it.crossed) && (
           <TouchableOpacity onPress={() => {
-            const count = items.filter(it => it.selected && !it.crossed).length;
+            const count = items.filter(it => it && it.selected && !it.crossed).length;
             Alert.alert(t('listScreen.deleteTitle'), `${t('listScreen.deleteConfirm')} ${t('counts.listSelected', { count })}`, [
               { text: t('listScreen.cancel'), style: 'cancel' },
               { text: t('listScreen.delete'), style: 'destructive', onPress: () => {
-                setItems(prev => prev.filter(it => !(it.selected && !it.crossed)));
+                setItems(prev => prev.filter(it => it && !(it.selected && !it.crossed)));
                 setSelectAll(false);
               }}
             ]);
           }} activeOpacity={0.8} style={lstyles.delPill}>
             <Ionicons name="trash-outline" size={15} color={THEME.danger} />
-            <Text style={lstyles.delTxt}>{items.filter(it => it.selected && !it.crossed).length}</Text>
+            <Text style={lstyles.delTxt}>{items.filter(it => it && it.selected && !it.crossed).length}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -923,6 +1000,7 @@ export default function ListScreen() {
           const chosen = itemsToSend.map(it=>({
             name: String(it.name||it.title||'').trim(),
             qty: Number(it.qty||it.quantity||1),
+            unit: it.unit || 'u',
             // Article venu de Menus : noms français équivalents pour la correspondance
             // (valables tant que le nom n'a pas été modifié).
             ...((Array.isArray(it.matchNames) && it.matchNames.length && it.matchFor === it.name) ? { matchNames: it.matchNames, matchFor: it.name } : {}),

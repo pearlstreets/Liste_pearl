@@ -51,6 +51,7 @@ import AuthScreen, { oublierModeAuth } from "../screens/auth/AuthScreen";
 import FirstLaunchLanguage from "../screens/auth/FirstLaunchLanguage";
 import { purgerSessionSiNonConservee } from "../screens/auth/session";
 import MainNavigator from "./MainNavigator";
+import FiletErreur, { installerJournalErreurs } from "../components/ui/FiletErreur";
 import MargesCotes from "./MargesCotes";
 import { routeDOnglet } from "./onglets";
 
@@ -108,6 +109,10 @@ const ouvrirOngletApresRechargement = () => {
     try { if (r.params === undefined) navRef.navigate(r.name); else navRef.navigate(r.name, r.params); } catch {}
   });
 };
+// Erreurs JavaScript globales : dernière erreur gardée (PL_DERNIERE_ERREUR), gestionnaire précédent conservé.
+installerJournalErreurs();
+// Écran de chargement levé au plus tard après ce délai, même si une étape du démarrage traîne.
+const DEMARRAGE_MAX_MS = 4000;
 const navTheme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: BRAND, background: "#fff" } };
 
 
@@ -156,6 +161,21 @@ export default function App() {
     return () => sub.remove();
   }, []);
 
+  // Session expirée (jetons refusés par le serveur, services/api.js) : retour à l'état non connecté
+  // et connexion proposée. Les données locales ne sont pas effacées.
+  const sessionExpiree = React.useRef(false);
+  React.useEffect(() => {
+    const sub = DeviceEventEmitter.addListener('SESSION_EXPIREE', () => {
+      sessionExpiree.current = true;
+      setIsAuth(false);
+      oublierModeAuth();
+      setAuthSignup(false);
+      setAuthVisible(true);
+      Alert.alert(i18nApi.t('auth.sessionExpiree', { defaultValue: 'Votre session a expiré, reconnectez-vous.' }));
+    });
+    return () => sub.remove();
+  }, []);
+
   // Connexion avec l'app Pearl Streets : même suite que la connexion par
   // e-mail (onLogin). Erreur sans bouton visible pour l'afficher : alerte.
   React.useEffect(() => ecouterConnexionPearlStreets((r) => {
@@ -170,16 +190,18 @@ export default function App() {
   // Check if pro user needs verification
   React.useEffect(() => {
     (async () => {
-      await purgerSessionSiNonConservee();
-      const authRaw = await getSecureItem(KEY_AUTH);
-      if (authRaw) {
-        const auth = JSON.parse(authRaw);
-        if (auth.role === 'professionaluser' && !auth.isVerified) {
-          setProBlocked(true);
-        } else {
-          setProBlocked(false);
+      try {
+        await purgerSessionSiNonConservee();
+        const authRaw = await getSecureItem(KEY_AUTH);
+        if (authRaw) {
+          const auth = JSON.parse(authRaw);
+          if (auth.role === 'professionaluser' && !auth.isVerified) {
+            setProBlocked(true);
+          } else {
+            setProBlocked(false);
+          }
         }
-      }
+      } catch (e) {}
     })();
   }, [isAuth]);
 
@@ -260,29 +282,45 @@ export default function App() {
   React.useEffect(() => demarrerOtaRapide(AppState), []);
 
   React.useEffect(() => {
+    // Chaque étape a son filet : en cas d'échec, valeurs par défaut (non connecté, langue de
+    // l'appareil, EUR). Au-delà de DEMARRAGE_MAX_MS, l'écran de chargement est levé quoi qu'il arrive.
+    const delai = setTimeout(() => {
+      setNeedLangChoice((avant) => (avant === null ? false : avant));
+      setIsAuth((avant) => (avant === null ? false : avant));
+    }, DEMARRAGE_MAX_MS);
     (async () => {
-      await purgerSessionSiNonConservee();
-      await purgeLegacyLocalAccounts();
-      startMenusSync(AppState);
-      startMenuReminders(AppState, i18nApp);
-      const raw = await getSecureItem(KEY_AUTH);
+      try { await purgerSessionSiNonConservee(); } catch (e) {}
+      try { await purgeLegacyLocalAccounts(); } catch (e) {}
+      try { startMenusSync(AppState); } catch (e) {}
+      try { startMenuReminders(AppState, i18nApp); } catch (e) {}
+      let raw = null;
+      try { raw = await getSecureItem(KEY_AUTH); } catch (e) { raw = null; }
       // 1er lancement = aucune langue enregistrée → on présentera le choix de langue.
-      const savedLang = await AsyncStorage.getItem('APP_LANGUAGE');
-      setNeedLangChoice(!savedLang);
+      // Lecture impossible : langue de l'appareil, sans écran de choix.
+      let besoinLangue = false;
+      try { besoinLangue = !(await AsyncStorage.getItem('APP_LANGUAGE')); } catch (e) { besoinLangue = false; }
+      setNeedLangChoice((avant) => (avant === null ? besoinLangue : avant));
       // Restaure la devise choisie AVANT de lever l'écran de chargement (setIsAuth) :
       // sinon un utilisateur non-EUR voit une frame de prix en € (taux 1) au cold boot.
-      const savedCur = await AsyncStorage.getItem('APP_CURRENCY');
-      if (savedCur) {
-        const found = CURRENCIES.find(c => c.code === savedCur);
-        if (found) {
-          const updated = getCurrencyWithLiveRate(found, getCachedLiveRates());
-          setCurrencyState(updated);
+      try {
+        const savedCur = await AsyncStorage.getItem('APP_CURRENCY');
+        if (savedCur) {
+          const found = CURRENCIES.find(c => c.code === savedCur);
+          if (found) {
+            const updated = getCurrencyWithLiveRate(found, getCachedLiveRates());
+            setCurrencyState(updated);
+          }
         }
-      }
+      } catch (e) {}
       // Connexion Pearl Streets aboutie pendant ce chargement : gardée.
-      setIsAuth((avant) => (avant === true ? true : !!raw));
+      // Session expirée pendant ce chargement (sync des menus lancée plus haut) : reste déconnecté.
+      setIsAuth((avant) => (avant === true ? true : !!raw && !sessionExpiree.current));
+      clearTimeout(delai);
     })();
+    return () => clearTimeout(delai);
   }, []);
+
+  const deviseValeur = React.useMemo(() => ({ currency, setCurrency, fmtPrice }), [currency, setCurrency, fmtPrice]);
 
   if (isAuth === null || needLangChoice === null) {
     return (
@@ -300,12 +338,14 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <StatusBar style="dark" />
-    <CurrencyContext.Provider value={{ currency, setCurrency, fmtPrice }}>
+    <CurrencyContext.Provider value={deviseValeur}>
       <DeuxEcrans>
       <MargesCotes>
+      <FiletErreur>
       <NavigationContainer ref={navRef} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuEnCours(); consommerDestination(); }} theme={navTheme}>
         <MainNavigator onLogout={() => setIsAuth(false)} isAuth={isAuth} />
       </NavigationContainer>
+      </FiletErreur>
       </MargesCotes>
       <Modal visible={authVisible} animationType="slide" onRequestClose={() => {
         if (authRetour.current && authRetour.current()) return;
