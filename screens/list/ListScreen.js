@@ -106,6 +106,8 @@ export default function ListScreen() {
   const [editId, setEditId] = useState(null);
   const [editFocusQte, setEditFocusQte] = useState(false);
   const [editText, setEditText] = useState("");
+  // Quantité et unité à l'ouverture : « Annuler » les remet (elles changent en direct).
+  const editOrigRef = React.useRef(null);
 
   // Scan : lecture de la photo en cours, puis articles trouvés (null = feuille fermée).
   const [scanBusy, setScanBusy] = useState(false);
@@ -644,6 +646,7 @@ export default function ListScreen() {
 
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
+    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit };
     setEditId(it.id); setEditText(it.name || ''); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
   }, []);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
@@ -652,6 +655,11 @@ export default function ListScreen() {
   useEffect(() => {
     if (feuilleActive === 'edition' && !editItem) setFeuilleActive(null);
   }, [feuilleActive, editItem]);
+  const annulerEdit = () => {
+    const o = editOrigRef.current;
+    if (o) setItems(prev => prev.map(it => (it && it.id === o.id && (it.qty !== o.qty || it.unit !== o.unit) ? { ...it, qty: o.qty, unit: o.unit } : it)));
+    closeEdit();
+  };
   const saveEdit = () => {
     if (!editText.trim()) { closeEdit(); return; }
     setItems(prev => prev.map(it => it && it.id === editId ? { ...it, name: editText.trim() } : it));
@@ -952,7 +960,7 @@ export default function ListScreen() {
     if (f === 'edition') {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
-          closeEdit={closeEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
+          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
           onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit} />
       );
     }
