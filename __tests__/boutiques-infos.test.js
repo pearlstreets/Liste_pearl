@@ -47,14 +47,21 @@ describe('champsOuverture', () => {
 });
 
 describe('getShopsInfos / loadInfosBoutiques', () => {
-  test('lit toutes les pages et ne garde que les boutiques avec une info', async () => {
-    apiGet
-      .mockResolvedValueOnce({ next: 'p2', results: [{ id: 1, company: { id: 10, is_open_now: false, opens_at: '09:00' } }, { id: 2, company: { id: 11 } }] })
-      .mockResolvedValueOnce({ next: null, results: [{ id: 3, company: { id: 12, latitude: 48.8, longitude: 2.3 } }] });
+  test('lit la route publique et ne garde que les boutiques avec une info', async () => {
+    apiGet.mockResolvedValueOnce({
+      status: true,
+      data: [
+        { id: 10, is_open_now: false, opens_at: '09:00' },
+        { id: 11 },
+        { id: 12, latitude: 48.8, longitude: 2.3 },
+        { id: 10, is_open_now: true },
+      ],
+    });
     const r = await getShopsInfos();
     expect(r.map((x) => x.id)).toEqual([10, 12]);
-    expect(apiGet).toHaveBeenCalledTimes(2);
-    expect(apiGet.mock.calls[0][0]).toContain('page_size=100');
+    expect(r[0]).toMatchObject({ isOpenNow: false, opensAt: '09:00' });
+    expect(apiGet).toHaveBeenCalledTimes(1);
+    expect(apiGet.mock.calls[0][0]).toBe('/users/list-shops-infos/');
   });
   test('refus du serveur (403) ou erreur : Map vide, jamais d’erreur', async () => {
     apiGet.mockResolvedValueOnce({ detail: 'forbidden' });
@@ -63,7 +70,7 @@ describe('getShopsInfos / loadInfosBoutiques', () => {
     expect((await loadInfosBoutiques()).size).toBe(0);
   });
   test('réponse gardée en mémoire', async () => {
-    apiGet.mockResolvedValueOnce({ next: null, results: [{ id: 1, company: { id: 10, is_open_now: true } }] });
+    apiGet.mockResolvedValueOnce({ status: true, data: [{ id: 10, is_open_now: true }] });
     const a = await loadInfosBoutiques();
     const b = await loadInfosBoutiques();
     expect(a.get('10').isOpenNow).toBe(true);

@@ -72,35 +72,28 @@ export function champsOuverture(u, company) {
 
 /**
  * Horaires et positions de toutes les boutiques : [{ id, isOpenNow, opensAt, closesAt, latitude,
- * longitude, deliveryRadiusKm }], seulement celles qui portent au moins un champ connu. Pages de
- * 100 lues jusqu'à la fin (20 au plus). Ne lève jamais : [] si le serveur refuse ou ne répond pas.
+ * longitude, deliveryRadiusKm }], seulement celles qui portent au moins un champ connu. Route
+ * publique /users/list-shops-infos/ (aucune donnée privée du pro, mise en cache 5 min côté serveur).
+ * Ne lève jamais : [] si le serveur refuse, ne connaît pas la route ou ne répond pas.
  */
-export async function getShopsInfos({ maxPages = 20 } = {}) {
+export async function getShopsInfos() {
+  let data;
+  try {
+    data = await apiGet('/users/list-shops-infos/');
+  } catch {
+    return [];
+  }
+  const lignes = Array.isArray(data) ? data : data && Array.isArray(data.data) ? data.data : [];
   const out = [];
   const vus = new Set();
-  for (let page = 1; page <= maxPages; page += 1) {
-    let data;
-    try {
-      data = await apiGet(`/admin/all-prousers-list/?page=${page}&page_size=100`);
-    } catch {
-      break;
-    }
-    const users = Array.isArray(data) ? data : (data && (data.results || data.data)) || [];
-    if (!Array.isArray(users) || !users.length) break;
-    users.forEach((u) => {
-      if (!u || typeof u !== 'object') return;
-      const company = u.company || u.companyDetails;
-      if (!company) return;
-      const id = company.id || u.id;
-      if (id === undefined || id === null || vus.has(String(id))) return;
-      const ch = champsOuverture(u, company);
-      if (Object.values(ch).every((v) => v === null)) return;
-      vus.add(String(id));
-      out.push({ id, ...ch });
-    });
-    // Réponse non paginée (tableau) ou dernière page : arrêt.
-    if (Array.isArray(data) || !data || !data.next) break;
-  }
+  lignes.forEach((l) => {
+    if (!l || typeof l !== 'object' || l.id === undefined || l.id === null) return;
+    if (vus.has(String(l.id))) return;
+    const ch = champsOuverture(l, null);
+    if (Object.values(ch).every((v) => v === null)) return;
+    vus.add(String(l.id));
+    out.push({ id: l.id, ...ch });
+  });
   return out;
 }
 
