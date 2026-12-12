@@ -3813,6 +3813,19 @@
         "reduction": "店舗でのメンバー割引",
         "rencontres": "Pearl Meet(出会い)"
       }
+    },
+    "ceSoir": {
+      "title": "今夜",
+      "seeRecipe": "レシピを見る",
+      "other": "ほかのものにする？",
+      "sheetTitle": "ほかのものにする？",
+      "sheetSub": "今夜の料理を今週の別の料理と入れ替えます。買い物と予算は変わりません。",
+      "noRush": "急がない",
+      "minutes": "{{n}}分",
+      "none": "今週ほかに{{n}}分以内の料理はありません",
+      "noneAny": "今週ほかに入れ替えられる料理はありません",
+      "planned": "予定：{{day}} {{slot}}",
+      "hint": "今夜の料理がその日に移ります。"
     }
   },
   "counts": {

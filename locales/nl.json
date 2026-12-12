@@ -3882,6 +3882,19 @@
         "reduction": "Ledenkorting in winkels",
         "rencontres": "Pearl Meet, ontmoetingen"
       }
+    },
+    "ceSoir": {
+      "title": "Vanavond",
+      "seeRecipe": "Recept bekijken",
+      "other": "Zin in iets anders?",
+      "sheetTitle": "Zin in iets anders?",
+      "sheetSub": "Ruil vanavond met een ander gerecht van deze week. Boodschappen en budget blijven gelijk.",
+      "noRush": "Geen haast",
+      "minutes": "{{n}} min",
+      "none": "Geen ander gerecht deze week onder {{n}} min",
+      "noneAny": "Geen ander gerecht deze week om te ruilen",
+      "planned": "Gepland {{day}} {{slot}}",
+      "hint": "Het gerecht van vanavond neemt zijn plaats in."
     }
   },
   "counts": {

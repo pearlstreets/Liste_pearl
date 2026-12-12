@@ -3915,6 +3915,19 @@
         "reduction": "Desconto de membro nas lojas",
         "rencontres": "Pearl Meet, encontros"
       }
+    },
+    "ceSoir": {
+      "title": "Esta noite",
+      "seeRecipe": "Ver a receita",
+      "other": "Vontade de outra coisa?",
+      "sheetTitle": "Vontade de outra coisa?",
+      "sheetSub": "Troque esta noite por outro prato da semana. As compras e o orçamento não mudam.",
+      "noRush": "Sem pressa",
+      "minutes": "{{n}} min",
+      "none": "Nenhum outro prato da semana em menos de {{n}} min",
+      "noneAny": "Nenhum outro prato da semana para trocar",
+      "planned": "Previsto {{day}} {{slot}}",
+      "hint": "O prato desta noite ficará no lugar dele."
     }
   },
   "counts": {

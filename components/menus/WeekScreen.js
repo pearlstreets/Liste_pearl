@@ -25,6 +25,8 @@ import {
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import { PrimaryButton, GhostButton, Empty, ErrorBox, RoundIcon, Stepper } from './ui';
 import MealCard, { isolerPrix } from './MealCard';
+import { CeSoirCard, CeSoirSheet } from './CeSoir';
+import { repasCeSoir } from '../../lib/menus/ceSoir';
 import { SwapSheet, AddedSheet, GuestsSheet, BudgetSheet, BudgetUpdateSheet, askResetAll, guestsText } from './Sheets';
 import { useMenus } from './MenusContext';
 import useT from './useT';
@@ -168,6 +170,8 @@ export default function WeekScreen({
     return promosReperees(choisirPourAchat(m.activeLines || [], pearlShops));
   }, [plan, pearlShops, m.activeLines]);
   const [swapKey, setSwapKey] = useState(null);
+  // « Ce soir » : feuille « Envie d'autre chose ? » ouverte.
+  const [ceSoirOpen, setCeSoirOpen] = useState(false);
   // Réglage ouvert depuis la barre (foyer, regime, gouts, equipement) ou les repas de la semaine (repas).
   const [settingsKind, setSettingsKind] = useState(null);
   // Écran d'attente : suit `busy` (composition en cours), gardé WAIT_MIN_MS au minimum.
@@ -261,6 +265,9 @@ export default function WeekScreen({
   }, [badKeys]);
 
   const days = useMemo(() => (plan ? mealsByDay(plan) : []), [plan]);
+  // « Ce soir » : plat du soir prévu aujourd'hui (semaine en cours seulement).
+  const soir = useMemo(() => (plan ? repasCeSoir(plan, todayIdx) : null), [plan, todayIdx]);
+  const soirRecipe = soir ? recipeById.get(soir.recipeId) || null : null;
   // Apports par personne et par jour (accompagnements compris), cible si des personnes sont renseignées.
   const totals = useMemo(
     () => (plan ? dayTotals(plan, recipeById, m.profile) : []),
@@ -655,6 +662,23 @@ export default function WeekScreen({
           </View>
         </View>
 
+        {soir && soirRecipe ? (
+          <CeSoirCard
+            plan={plan}
+            meal={soir}
+            recipe={soirRecipe}
+            ingredients={ingredients}
+            title={texts.recipeTitle(soirRecipe.id)}
+            priceText={
+              costs[soir.key] > 0
+                ? isolerPrix(t('week.perPerson', { price: formatEur(costs[soir.key], lang) }), lang)
+                : ''
+            }
+            onOpen={() => onOpenRecipe(soir.recipeId, soir.key)}
+            onOther={() => setCeSoirOpen(true)}
+          />
+        ) : null}
+
         {nPromos > 0 && onOpenShopRecipes ? (
           <TouchableOpacity
             activeOpacity={0.85}
@@ -941,6 +965,15 @@ export default function WeekScreen({
       </View>
 
       {swapKey ? <SwapSheet mealKey={swapKey} onClose={() => setSwapKey(null)} /> : null}
+      {ceSoirOpen && soir ? (
+        <CeSoirSheet
+          mealKey={soir.key}
+          today={todayIdx}
+          costs={costs}
+          exclude={badKeys}
+          onClose={() => setCeSoirOpen(false)}
+        />
+      ) : null}
       {settingsKind ? (
         <SettingsSheet
           kind={settingsKind}

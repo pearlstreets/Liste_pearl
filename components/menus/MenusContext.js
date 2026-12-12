@@ -95,6 +95,7 @@ import {
 } from '../../lib/menus/sides';
 import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../lib/menus/planner';
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
+import { echangerRepas } from '../../lib/menus/ceSoir';
 import { arr } from '../../lib/menus/util';
 import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
@@ -693,6 +694,19 @@ export function MenusProvider({ children }) {
       );
     },
     [planProfile, persist, recipeIndex, ingredients]
+  );
+
+  /** « Ce soir » : échange les plats de deux repas de la semaine (lib/menus/ceSoir.js). Persisté et synchronisé. */
+  const exchangeMeals = useCallback(
+    async (keyA, keyB) => {
+      const cur = planRef.current;
+      if (!cur) return false;
+      const next = echangerRepas(cur, keyA, keyB);
+      if (next === cur) return false;
+      await persist(next);
+      return true;
+    },
+    [persist]
   );
 
   /** Accompagnement d'un repas de la semaine : pose (identifiant) ou retire (null). Persisté et synchronisé. */
@@ -1370,6 +1384,7 @@ export function MenusProvider({ children }) {
       swap,
       toggleLock,
       setFree,
+      exchangeMeals,
       setMealSide,
       setGuests,
       sidesFor,
@@ -1445,6 +1460,7 @@ export function MenusProvider({ children }) {
       swap,
       toggleLock,
       setFree,
+      exchangeMeals,
       setMealSide,
       setGuests,
       sidesFor,

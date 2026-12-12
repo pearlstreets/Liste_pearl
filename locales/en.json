@@ -3884,6 +3884,19 @@
         "reduction": "Member discount in shops",
         "rencontres": "Pearl Meet, introductions"
       }
+    },
+    "ceSoir": {
+      "title": "Tonight",
+      "seeRecipe": "See recipe",
+      "other": "Fancy something else?",
+      "sheetTitle": "Fancy something else?",
+      "sheetSub": "Swap tonight with another dish from this week. Shopping and budget stay the same.",
+      "noRush": "No rush",
+      "minutes": "{{n}} min",
+      "none": "No other dish this week under {{n}} min",
+      "noneAny": "No other dish this week to swap",
+      "planned": "Planned {{day}} {{slot}}",
+      "hint": "Tonight's dish will take its place."
     }
   },
   "counts": {
