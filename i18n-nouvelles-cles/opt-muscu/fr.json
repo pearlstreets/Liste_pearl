@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "Voir les exercices ({{n}})",
+      "hero_hideExercises": "Masquer les exercices",
+      "hero_backToday": "Revenir à aujourd'hui",
+      "hero_noProgramSub": "Trois questions et votre programme est prêt.",
+      "hero_walk": "Marche",
+      "hero_customTitle": "Créer une séance sur mesure",
+      "hero_customSub": "Dites ce que vous voulez, on prépare la séance",
+      "hero_nutritionTitle": "Nutrition du jour",
+      "hero_nutritionSub": "Calories, protéines et repas",
+      "set_grpPersons": "Personnes suivies",
+      "set_addPersonSub": "Suivez l'entraînement d'un proche"
+    }
+  }
+}

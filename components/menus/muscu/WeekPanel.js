@@ -2,8 +2,9 @@
 import { MARCHE, RAYON, TYPO, ESPACE } from '../../ui/marche';// Volet « Ma semaine » de la section Muscu : les 7 jours comme la semaine des recettes, et pour le jour choisi
 // tout ce qu'il y a à faire, dans l'ordre : la séance (exercices, séries, répétitions, charge) ou le repos, puis
 // la journée heure par heure (réveil, repas en grammes, séance, coucher). Rendu dans le ScrollView de MuscuScreen.
-// vue : 'semaine' (tout, comme avant), 'aujourdhui' (séance, eau, montée et suivi du jour, sans la nutrition ;
-// les actions rares de la séance passent dans un menu ⋯) ou 'nutrition' (les 7 jours et la nutrition du jour).
+// vue : 'semaine' (tout, comme avant), 'aujourdhui' (accueil : la carte du jour avec une seule action principale,
+// la bande de progrès, la semaine compacte, les accès secondaires (entrees), l'eau, la montée et le suivi du jour,
+// sans la nutrition) ou 'nutrition' (les 7 jours et la nutrition du jour).
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -19,7 +20,7 @@ import {
   Card,
   BlackButton,
   TextLink,
-  InfoLine,
+  MuscleTag,
   Bar,
   IconBtn,
   ask,
@@ -36,6 +37,7 @@ import {
   movePairAt,
   SKIP,
 } from '../../../lib/menus/muscuMoves';
+import { resumeAccueil, musclesSeance } from '../../../lib/menus/muscuAccueil';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -83,6 +85,9 @@ export default function WeekPanel({
   vue = 'semaine',
   suiviJour,
   renderSuivi,
+  entrees,
+  onCreateProgram,
+  onOpenProgres,
 }) {
   const rangee = useRangeeSens();
   const compact = vue === 'aujourdhui';
@@ -275,107 +280,159 @@ export default function WeekPanel({
     ? React.cloneElement(suiviRendu, { appui: appuiJour })
     : suiviRendu;
 
-  // Menu ⋯ (vue Aujourd'hui) : actions rares de la carte, en feuille à libellés texte.
-  const plus = (titre, actions) =>
-    compact && actions.length ? (
-      <View style={s.plus}>
-        <IconBtn
-          name="ellipsis-horizontal"
-          size={36}
-          label={t('muscu.wk_plus', "Plus d'actions")}
-          onPress={() =>
-            ask(titre, undefined, [{ text: t('muscu.wk_cancel'), style: 'cancel' }, ...actions])
-          }
-        />
-      </View>
+  // Accueil (vue Aujourd'hui) : bande de progrès d'après le journal (séances de la semaine, régularité,
+  // dernier record).
+  const resume = useMemo(
+    () => (compact ? resumeAccueil(log, profile.trainDays, today) : null),
+    [compact, log, profile.trainDays, today]
+  );
+  // Liste des exercices de la carte : repliée pour aujourd'hui (la carte reste lisible d'un coup d'œil),
+  // dépliée pour un autre jour (c'est ce qu'on vient voir) et hors de l'accueil.
+  const [voirExos, setVoirExos] = useState(false);
+  useEffect(() => {
+    setVoirExos(false);
+  }, [sel]);
+  const listeOuverte = !compact || !isToday || voirExos;
+  const jourLbl = isToday ? t('muscu.v2_today') : dayLabel;
+
+  const basculeExos = (n) =>
+    compact && isToday ? (
+      <TouchableOpacity
+        onPress={() => setVoirExos((v) => !v)}
+        activeOpacity={0.7}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: voirExos }}
+        style={s.toggle}
+      >
+        <Text style={s.toggleTxt}>
+          {voirExos
+            ? t('muscu.hero_hideExercises', 'Masquer les exercices')
+            : t('muscu.hero_showExercises', { n, defaultValue: 'Voir les exercices ({{n}})' })}
+        </Text>
+        <Ionicons name={voirExos ? 'chevron-up' : 'chevron-down'} size={16} color={A.muted} />
+      </TouchableOpacity>
     ) : null;
+
+  // Autre jour affiché à l'accueil : retour direct à aujourd'hui.
+  const retourAujourdhui =
+    compact && !isToday ? (
+      <TextLink
+        label={t('muscu.hero_backToday', "Revenir à aujourd'hui")}
+        onPress={() => {
+          setSel(todayIdx);
+          setAppuiJour((n) => n + 1);
+        }}
+        style={s.anyway}
+      />
+    ) : null;
+
+  const etiquette = (txt, icone) => (
+    <View style={s.row}>
+      {icone ? <Ionicons name={icone} size={16} color={A.greenText} style={s.etiquetteIcone} /> : null}
+      <Text style={[TYPE.label, s.etiquette]} numberOfLines={1}>
+        {txt}
+      </Text>
+    </View>
+  );
 
   let sessionBlock = null;
   if (isToday && active) {
     sessionBlock = (
-      <Card style={s.card}>
-        <Text style={TYPE.label}>{t('muscu.av_today_inProgress')}</Text>
-        <Text style={s.sessionName}>{dayName(active)}</Text>
-        <BlackButton label={t('muscu.av_today_resume')} onPress={onOpenWorkout} style={s.btn} />
+      <Card style={[s.card, compact && s.hero]}>
+        {etiquette(t('muscu.av_today_inProgress'), 'time-outline')}
+        <Text style={[s.sessionName, compact && s.heroName]}>{dayName(active)}</Text>
+        <BlackButton
+          label={t('muscu.av_today_resume')}
+          icon="play"
+          onPress={onOpenWorkout}
+          style={s.btnHero}
+        />
       </Card>
     );
   } else if (done) {
     sessionBlock = (
-      <Card style={s.card}>
-        <View style={s.row}>
-          <Ionicons name="checkmark-circle" size={22} color={A.green} />
-          <Text style={[TYPE.label, { marginLeft: 8 }]}>{t('muscu.wk_done')}</Text>
-        </View>
-        <Text style={s.sessionName}>{dayName(done)}</Text>
-        <View style={s.exList}>
-          {done.exercises.map((x, i) => {
-            const sets = x.sets.filter((st) => st.done);
-            const first = sets[0] || {};
-            const sec = (exerciseById(x.exId) || {}).unit === 'sec';
-            // Séries toutes pareilles : « 3 séries de 10 répétitions à 20 kg » ; sinon chaque série faite.
-            const same = sets.every(
-              (st) => st.reps === first.reps && (st.kg || 0) === (first.kg || 0)
-            );
-            const one = (st) => {
-              const r = sec ? t('muscu.wk_sec', { n: st.reps }) : String(st.reps);
-              if (st.kg > 0) return `${fmt(st.kg)} kg x ${r}`;
-              return sec ? r : `${t('muscu.wk_bw')} x ${r}`;
-            };
-            return (
-              <TouchableOpacity
-                key={`${x.exId}-${i}`}
-                activeOpacity={0.8}
-                accessibilityRole="button"
-                onPress={() => setDetail(x.exId)}
-                style={[s.exRow, i > 0 && s.exSep]}
-              >
-                <Text style={s.exNum}>{i + 1}</Text>
-                <AnimPoster anim={animFor(x.exId)} style={s.poster} />
-                <View style={{ flex: 1 }}>
-                  <Text style={s.exName} numberOfLines={2}>
-                    {exName(x.exId)}
-                  </Text>
-                  {sets.length && same ? (
-                    <Text style={s.exSets}>
-                      {t(sec ? 'muscu.wk_setsSec' : 'muscu.wk_sets', {
-                        n: sets.length,
-                        reps: first.reps,
-                      })}
-                      {first.kg > 0 ? t('muscu.wk_atKg', { kg: fmt(first.kg) }) : ''}
+      <Card style={[s.card, compact && s.hero]}>
+        {etiquette(
+          compact ? `${jourLbl} · ${t('muscu.wk_done')}` : t('muscu.wk_done'),
+          'checkmark-circle'
+        )}
+        <Text style={[s.sessionName, compact && s.heroName]}>{dayName(done)}</Text>
+        {basculeExos(done.exercises.length)}
+        {listeOuverte ? (
+          <View style={s.exList}>
+            {done.exercises.map((x, i) => {
+              const sets = x.sets.filter((st) => st.done);
+              const first = sets[0] || {};
+              const sec = (exerciseById(x.exId) || {}).unit === 'sec';
+              // Séries toutes pareilles : « 3 séries de 10 répétitions à 20 kg » ; sinon chaque série faite.
+              const same = sets.every(
+                (st) => st.reps === first.reps && (st.kg || 0) === (first.kg || 0)
+              );
+              const one = (st) => {
+                const r = sec ? t('muscu.wk_sec', { n: st.reps }) : String(st.reps);
+                if (st.kg > 0) return `${fmt(st.kg)} kg x ${r}`;
+                return sec ? r : `${t('muscu.wk_bw')} x ${r}`;
+              };
+              return (
+                <TouchableOpacity
+                  key={`${x.exId}-${i}`}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  onPress={() => setDetail(x.exId)}
+                  style={[s.exRow, i > 0 && s.exSep]}
+                >
+                  <Text style={s.exNum}>{i + 1}</Text>
+                  <AnimPoster anim={animFor(x.exId)} style={s.poster} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.exName} numberOfLines={2}>
+                      {exName(x.exId)}
                     </Text>
-                  ) : sets.length ? (
-                    <Text style={s.exSets}>{sets.map(one).join(', ')}</Text>
-                  ) : null}
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+                    {sets.length && same ? (
+                      <Text style={s.exSets}>
+                        {t(sec ? 'muscu.wk_setsSec' : 'muscu.wk_sets', {
+                          n: sets.length,
+                          reps: first.reps,
+                        })}
+                        {first.kg > 0 ? t('muscu.wk_atKg', { kg: fmt(first.kg) }) : ''}
+                      </Text>
+                    ) : sets.length ? (
+                      <Text style={s.exSets}>{sets.map(one).join(', ')}</Text>
+                    ) : null}
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        ) : null}
+        {retourAujourdhui}
       </Card>
     );
   } else if (!program || !program.days.length) {
+    // Pas de programme : les trois questions du démarrage (objectif, lieu, séances par semaine) le créent.
     sessionBlock = (
-      <Card style={s.card}>
-        <TexteEquilibre style={s.sessionName}>{t('muscu.td_noProgram')}</TexteEquilibre>
-        <BlackButton label={t('muscu.td_create')} onPress={() => regenerate()} style={s.btn} />
+      <Card style={[s.card, compact && s.hero]}>
+        <TexteEquilibre style={[s.sessionName, compact && s.heroName]}>
+          {t('muscu.td_noProgram')}
+        </TexteEquilibre>
+        <TexteEquilibre style={s.heroSub}>
+          {t('muscu.hero_noProgramSub', 'Trois questions et votre programme est prêt.')}
+        </TexteEquilibre>
+        <BlackButton
+          label={t('muscu.td_create')}
+          onPress={() => (onCreateProgram ? onCreateProgram() : regenerate())}
+          style={s.btnHero}
+        />
       </Card>
     );
   } else if (session) {
-    const actionsPlus = [];
-    if (missed)
-      actionsPlus.push({ text: t('muscu.planning_skip'), onPress: () => skipSession(dates[sel]) });
-    if (pair && pair.to === sel) actionsPlus.push({ text: t('muscu.planning_unskip'), onPress: unmove });
+    const muscles = musclesSeance(session, exerciseById);
+    const quand = isPast
+      ? t('muscu.wk_missed')
+      : t('muscu.wk_sessionAt', { hour: hourLabel(profile.trainHour * 60) });
     sessionBlock = (
-      <Card style={s.card}>
-        {plus(dayName(session), actionsPlus)}
-        <Text style={[TYPE.label, compact && actionsPlus.length ? s.avecPlus : null]}>
-          {isPast
-            ? t('muscu.wk_missed')
-            : t('muscu.wk_sessionAt', { hour: hourLabel(profile.trainHour * 60) })}
-        </Text>
-        <Text style={[s.sessionName, compact && actionsPlus.length ? s.avecPlus : null]}>
-          {dayName(session)}
-        </Text>
+      <Card style={[s.card, compact && s.hero]}>
+        {etiquette(compact ? `${jourLbl} · ${quand}` : quand, isPast ? 'alert-circle-outline' : 'barbell-outline')}
+        <Text style={[s.sessionName, compact && s.heroName]}>{dayName(session)}</Text>
         <Text style={s.sessionMeta}>
           {t('muscu.wk_sessionMeta', {
             // Même durée que Programme et la journée heure par heure (durée estimée de la séance).
@@ -383,37 +440,49 @@ export default function WeekPanel({
             count: session.exercises.length,
           })}
         </Text>
+        {compact && muscles.length ? (
+          <View style={s.tags}>
+            {muscles.map((m) => (
+              <MuscleTag key={m} muscle={m} label={muscleName(m)} small />
+            ))}
+          </View>
+        ) : null}
         {/* Commencer : sous le nom de la séance, visible sans défiler (au-dessus de la barre d'onglets) */}
-        {isToday ? <BlackButton label={t('muscu.wk_start')} onPress={go} style={s.btn} /> : null}
-        <View style={s.exList}>
-          {lines.map(({ p, n, reps, kg, step }, i) => (
-            <TouchableOpacity
-              key={`${p.exId}-${i}`}
-              activeOpacity={0.8}
-              accessibilityRole="button"
-              onPress={() => setDetail(p.exId)}
-              style={[s.exRow, i > 0 && s.exSep]}
-            >
-              <Text style={s.exNum}>{i + 1}</Text>
-              <AnimPoster anim={animFor(p.exId)} style={s.poster} />
-              <View style={{ flex: 1 }}>
-                <Text style={s.exName} numberOfLines={2}>
-                  {exName(p.exId)}
-                </Text>
-                <Text style={s.exSets}>
-                  {t(
-                    (exerciseById(p.exId) || {}).unit === 'sec'
-                      ? 'muscu.wk_setsSec'
-                      : 'muscu.wk_sets',
-                    { n, reps }
-                  )}
-                  {kg > 0 ? `${t('muscu.wk_atKg', { kg: fmt(kg) })}` : ''}
-                </Text>
-                {step ? <Text style={s.exStep}>{step}</Text> : null}
-              </View>
-            </TouchableOpacity>
-          ))}
-        </View>
+        {isToday ? (
+          <BlackButton label={t('muscu.wk_start')} icon="play" onPress={go} style={s.btnHero} />
+        ) : null}
+        {basculeExos(lines.length)}
+        {listeOuverte ? (
+          <View style={s.exList}>
+            {lines.map(({ p, n, reps, kg, step }, i) => (
+              <TouchableOpacity
+                key={`${p.exId}-${i}`}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                onPress={() => setDetail(p.exId)}
+                style={[s.exRow, i > 0 && s.exSep]}
+              >
+                <Text style={s.exNum}>{i + 1}</Text>
+                <AnimPoster anim={animFor(p.exId)} style={s.poster} />
+                <View style={{ flex: 1 }}>
+                  <Text style={s.exName} numberOfLines={2}>
+                    {exName(p.exId)}
+                  </Text>
+                  <Text style={s.exSets}>
+                    {t(
+                      (exerciseById(p.exId) || {}).unit === 'sec'
+                        ? 'muscu.wk_setsSec'
+                        : 'muscu.wk_sets',
+                      { n, reps }
+                    )}
+                    {kg > 0 ? `${t('muscu.wk_atKg', { kg: fmt(kg) })}` : ''}
+                  </Text>
+                  {step ? <Text style={s.exStep}>{step}</Text> : null}
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+        ) : null}
         {missed && (todayFree || freeIdx >= 0) ? (
           <BlackButton
             label={
@@ -425,38 +494,40 @@ export default function WeekPanel({
             style={s.btn}
           />
         ) : null}
-        {missed && !compact ? (
+        {/* Actions rares, visibles seulement quand elles servent (plus de menu ⋯ caché). */}
+        {missed ? (
           <TextLink
             label={t('muscu.planning_skip')}
             onPress={() => skipSession(dates[sel])}
             style={s.anyway}
           />
         ) : null}
-        {pair && pair.to === sel && !compact ? (
+        {pair && pair.to === sel ? (
           <TextLink label={t('muscu.planning_unskip')} onPress={unmove} style={s.anyway} />
         ) : null}
+        {retourAujourdhui}
       </Card>
     );
   } else if (pair && pair.from === sel && planned[pair.to]) {
     sessionBlock = (
-      <Card style={s.card}>
-        <Text style={TYPE.label}>
-          {t('muscu.planning_moved', { day: t(`days.long.${pair.to}`) })}
-        </Text>
-        <Text style={s.sessionName}>{dayName(planned[pair.to])}</Text>
+      <Card style={[s.card, compact && s.hero]}>
+        {etiquette(t('muscu.planning_moved', { day: t(`days.long.${pair.to}`) }), 'swap-horizontal')}
+        <Text style={[s.sessionName, compact && s.heroName]}>{dayName(planned[pair.to])}</Text>
         <TextLink label={t('muscu.planning_unskip')} onPress={unmove} style={s.anyway} />
+        {retourAujourdhui}
       </Card>
     );
   } else if (skipped) {
     sessionBlock = (
-      <Card style={s.card}>
-        <Text style={TYPE.label}>{t('muscu.planning_skipped')}</Text>
-        <Text style={s.sessionName}>{dayName(skipped)}</Text>
+      <Card style={[s.card, compact && s.hero]}>
+        {etiquette(t('muscu.planning_skipped'))}
+        <Text style={[s.sessionName, compact && s.heroName]}>{dayName(skipped)}</Text>
         <TextLink
           label={t('muscu.planning_unskip')}
           onPress={() => unskipSession(dates[sel])}
           style={s.anyway}
         />
+        {retourAujourdhui}
       </Card>
     );
   } else {
@@ -465,42 +536,158 @@ export default function WeekPanel({
       onOpenWorkout();
     };
     const peutForcer = isToday && !!program && program.days.length > 0;
+    // Trois conseils de récupération, en tuiles compactes : coucher, eau, marche.
+    const conseils = [
+      { icone: 'moon-outline', valeur: hourLabel(profile.sleepHour * 60), lbl: t('muscu.av_st_k_dodo') },
+      {
+        icone: 'water-outline',
+        valeur: waterGoal ? t('muscu.planning_liters', { n: fmt(waterGoal) }) : t('muscu.av_today_waterVal'),
+        lbl: t('muscu.planning_water'),
+      },
+      { icone: 'walk-outline', valeur: t('muscu.av_today_walkVal'), lbl: t('muscu.hero_walk', 'Marche') },
+    ];
     sessionBlock = (
-      <Card style={s.card}>
-        {plus(
-          t('muscu.av_today_recovery'),
-          peutForcer ? [{ text: t('muscu.av_today_trainAnyway'), onPress: entrainerQuandMeme }] : []
-        )}
-        <Text style={[TYPE.label, compact && peutForcer ? s.avecPlus : null]}>
-          {t('muscu.av_today_recovery')}
-        </Text>
-        <TexteEquilibre style={[s.sessionName, compact && peutForcer ? s.avecPlus : null]}>
+      <Card style={[s.card, compact && s.hero]}>
+        {etiquette(compact ? jourLbl : t('muscu.av_today_recovery'), 'leaf-outline')}
+        <Text style={[s.sessionName, compact && s.heroName]}>{t('muscu.av_today_restDay')}</Text>
+        <TexteEquilibre style={s.heroSub}>
           {isToday ? t('muscu.av_today_restSub') : t('muscu.planning_restSub')}
         </TexteEquilibre>
-        <View style={{ marginTop: 6 }}>
-          <InfoLine
-            first
-            label={t('muscu.av_today_sleep')}
-            value={hourLabel(profile.sleepHour * 60)}
-          />
-          <InfoLine
-            label={t('muscu.planning_water')}
-            value={
-              waterGoal
-                ? t('muscu.planning_liters', { n: fmt(waterGoal) })
-                : t('muscu.av_today_waterVal')
-            }
-          />
-          <InfoLine label={t('muscu.av_today_walk')} value={t('muscu.av_today_walkVal')} />
+        <View style={[s.tips, rangee]}>
+          {conseils.map((c) => (
+            <View
+              key={c.icone}
+              style={s.tip}
+              accessible
+              accessibilityLabel={`${c.lbl}, ${c.valeur}`}
+            >
+              <Ionicons name={c.icone} size={18} color={A.greenText} />
+              <Text style={s.tipVal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                {c.valeur}
+              </Text>
+              <Text style={s.tipLbl} numberOfLines={1}>
+                {c.lbl}
+              </Text>
+            </View>
+          ))}
         </View>
-        {peutForcer && !compact ? (
-          <TextLink
+        {peutForcer ? (
+          <BlackButton
+            white
             label={t('muscu.av_today_trainAnyway')}
             onPress={entrainerQuandMeme}
-            style={s.anyway}
+            style={[s.btnHero, s.btnSecond]}
           />
         ) : null}
+        {retourAujourdhui}
       </Card>
+    );
+  }
+
+  // Bande de progrès (accueil) : touchée, elle ouvre le volet Progrès.
+  let bande = null;
+  if (compact && resume && hasProgram) {
+    const rec = resume.record;
+    const tuiles = [
+      {
+        cle: 'semaine',
+        icone: 'calendar-outline',
+        valeur: `${resume.seances}/${resume.objectif}`,
+        lbl: t('muscu.pr_thisWeek'),
+      },
+    ];
+    if (resume.semaines > 0)
+      tuiles.push({
+        cle: 'regularite',
+        icone: 'flame-outline',
+        valeur: `${resume.semaines} ${t('muscu.av_st_weeksUnit', { count: resume.semaines })}`,
+        lbl: t('muscu.av_st_regularity'),
+      });
+    if (rec)
+      tuiles.push({
+        cle: 'record',
+        icone: 'trophy-outline',
+        valeur:
+          rec.kg > 0
+            ? `${t('muscu.kg', { n: fmt(rec.kg) })} ${t('muscu.av_st_times', { n: rec.reps })}`
+            : t('muscu.av_st_times', { n: rec.reps }),
+        lbl: exName(rec.exId),
+      });
+    const Conteneur = onOpenProgres ? TouchableOpacity : View;
+    bande = (
+      <Conteneur
+        onPress={onOpenProgres}
+        activeOpacity={0.8}
+        accessibilityRole={onOpenProgres ? 'button' : undefined}
+        accessibilityLabel={tuiles.map((x) => `${x.lbl} ${x.valeur}`).join(', ')}
+        style={[s.bande, rangee]}
+      >
+        {tuiles.map((x, i) => (
+          <View key={x.cle} style={[s.tuile, i > 0 && s.tuileSep]}>
+            <View style={s.row}>
+              <Ionicons name={x.icone} size={14} color={A.greenText} />
+              <Text style={s.tuileLbl} numberOfLines={1}>
+                {x.lbl}
+              </Text>
+            </View>
+            <Text style={s.tuileVal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              {x.valeur}
+            </Text>
+          </View>
+        ))}
+      </Conteneur>
+    );
+  }
+
+  const eauCarte =
+    avecSeance && isToday && waterGoal ? (
+      <Card style={[s.card, s.waterCard]}>
+        <View style={s.row}>
+          <View style={{ flex: 1 }}>
+            <Text style={TYPE.label}>{t('muscu.planning_water')}</Text>
+            <Text style={s.waterVal}>
+              {t('muscu.planning_waterOf', {
+                n: fmt(glasses * WATER_GLASS_L, 2),
+                goal: fmt(waterGoal),
+              })}
+            </Text>
+            <Text style={s.sessionMeta}>{t('muscu.planning_glasses', { n: glasses })}</Text>
+          </View>
+          <IconBtn
+            name="remove"
+            label={t('muscu.planning_waterLess')}
+            onPress={() => changerEau(-1)}
+          />
+          <View style={{ width: 10 }} />
+          <IconBtn
+            name="add"
+            dark
+            label={t('muscu.planning_waterMore')}
+            onPress={() => changerEau(1)}
+          />
+        </View>
+        <View style={{ marginTop: 12 }}>
+          <Bar value={glasses * WATER_GLASS_L} max={waterGoal} />
+        </View>
+      </Card>
+    ) : null;
+
+  // Accueil : la carte du jour d'abord (une seule action principale), puis la bande de progrès, la semaine
+  // compacte (toucher un jour l'affiche dans la carte), les accès secondaires, l'eau, la montée et le suivi.
+  if (compact) {
+    return (
+      <View>
+        {sessionBlock}
+        {bande}
+        <Text style={s.sectionLbl}>{t('muscu.v2_yourWeek')}</Text>
+        <View style={[s.pills, rangee]}>{pills}</View>
+        {entrees || null}
+        {eauCarte}
+        <MonteeCard />
+        {/* Suivi du jour (humeur, repas, énergie) : jours passés et aujourd'hui, jamais un jour à venir. */}
+        {suiviDuJour}
+        <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+      </View>
     );
   }
 
@@ -514,39 +701,8 @@ export default function WeekPanel({
         {isTrainDay || missed || (isToday && active) ? t('muscu.trainDay') : t('muscu.restDay')}
       </Text>
       {avecSeance ? sessionBlock : null}
-      {avecSeance && isToday && waterGoal ? (
-        <Card style={[s.card, s.waterCard]}>
-          <View style={s.row}>
-            <View style={{ flex: 1 }}>
-              <Text style={TYPE.label}>{t('muscu.planning_water')}</Text>
-              <Text style={s.waterVal}>
-                {t('muscu.planning_waterOf', {
-                  n: fmt(glasses * WATER_GLASS_L, 2),
-                  goal: fmt(waterGoal),
-                })}
-              </Text>
-              <Text style={s.sessionMeta}>{t('muscu.planning_glasses', { n: glasses })}</Text>
-            </View>
-            <IconBtn
-              name="remove"
-              label={t('muscu.planning_waterLess')}
-              onPress={() => changerEau(-1)}
-            />
-            <View style={{ width: 10 }} />
-            <IconBtn
-              name="add"
-              dark
-              label={t('muscu.planning_waterMore')}
-              onPress={() => changerEau(1)}
-            />
-          </View>
-          <View style={{ marginTop: 12 }}>
-            <Bar value={glasses * WATER_GLASS_L} max={waterGoal} />
-          </View>
-        </Card>
-      ) : null}
+      {eauCarte}
       {avecSeance ? <MonteeCard /> : null}
-      {/* Suivi du jour (humeur, repas, énergie) : jours passés et aujourd'hui, jamais un jour à venir. */}
       {suiviDuJour}
       {avecNutrition ? (
         <>
@@ -576,7 +732,7 @@ const s = creerStyles(() => ({
   },
   pillOn: { backgroundColor: A.black },
   pillTxt: { ...TYPO.boutonPetit, color: A.ink },
-  pillIcon: { height: 18, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
+  pillIcon: { height: 18, marginTop: 2, alignItems: 'center', justifyContent: 'center' },
   restDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: A.line },
   todayMark: {
     position: 'absolute',
@@ -589,10 +745,16 @@ const s = creerStyles(() => ({
   dayTitle: { ...TYPE.title, fontSize: 26, lineHeight: 31, marginTop: ESPACE.xl },
   daySub: { fontSize: 14, color: A.muted, marginTop: 2, marginBottom: 12 },
   card: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
+  hero: { paddingVertical: ESPACE.xl },
   row: { flexDirection: 'row', alignItems: 'center' },
+  etiquette: { flexShrink: 1 },
+  etiquetteIcone: { marginRight: 6 },
   sessionName: { ...TYPE.title, fontSize: 21, lineHeight: 26, marginTop: 4 },
+  heroName: { fontSize: 26, lineHeight: 31, letterSpacing: -0.6, marginTop: ESPACE.s },
+  heroSub: { ...TYPE.small, marginTop: ESPACE.xs },
   sessionMeta: { fontSize: 14, color: A.muted, marginTop: 2 },
-  exList: { marginTop: 12 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.m, marginBottom: -6 },
+  exList: { marginTop: ESPACE.s },
   exRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: ESPACE.m },
   exSep: { borderTopWidth: 1, borderTopColor: A.line },
   exNum: { width: 24, fontSize: 14, fontWeight: '700', color: MARCHE.terra, marginTop: 1 },
@@ -601,9 +763,42 @@ const s = creerStyles(() => ({
   exSets: { fontSize: 13, color: A.muted, marginTop: 2 },
   exStep: { fontSize: 13, color: A.greenText, marginTop: 2, fontWeight: '600' },
   btn: { marginTop: ESPACE.m },
+  btnHero: { marginTop: ESPACE.l },
+  btnSecond: { borderWidth: 1, borderColor: A.line },
   anyway: { alignSelf: 'center', marginTop: 12 },
+  toggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+    marginTop: ESPACE.s,
+  },
+  toggleTxt: { fontSize: 14, fontWeight: '600', color: A.muted, marginRight: 4 },
+  tips: { flexDirection: 'row', marginTop: ESPACE.m, gap: ESPACE.s },
+  tip: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: ESPACE.m,
+    paddingHorizontal: ESPACE.xs,
+    borderRadius: RAYON.petit,
+    backgroundColor: MARCHE.terraSoft,
+  },
+  tipVal: { ...TYPE.title, fontSize: 16, marginTop: 4 },
+  tipLbl: { ...TYPE.label, marginTop: 1 },
+  bande: {
+    flexDirection: 'row',
+    marginTop: ESPACE.m,
+    paddingVertical: ESPACE.m,
+    borderRadius: RAYON.carte,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: A.line,
+  },
+  tuile: { flex: 1, minWidth: 0, paddingHorizontal: ESPACE.m },
+  tuileSep: { borderLeftWidth: 1, borderLeftColor: A.line },
+  tuileLbl: { ...TYPE.label, fontSize: 12, marginLeft: 4, flexShrink: 1 },
+  tuileVal: { ...TYPE.title, fontSize: 17, marginTop: 4 },
+  sectionLbl: { ...TYPE.label, marginTop: ESPACE.xl, marginBottom: ESPACE.s, marginLeft: ESPACE.xs },
   waterCard: { marginTop: 12 },
-  plus: { position: 'absolute', top: ESPACE.m, end: ESPACE.m, zIndex: 2 },
-  avecPlus: { marginEnd: 44 },
   waterVal: { ...TYPE.title, fontSize: 21, lineHeight: 26, marginTop: 4 },
 }));

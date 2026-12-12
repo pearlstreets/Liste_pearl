@@ -325,7 +325,7 @@ function Summary({ result, onClose, insets }) {
       <ScrollView
         contentContainerStyle={{
           paddingTop: insets.top + 32,
-          paddingHorizontal: 20,
+          paddingHorizontal: TAILLES.marge,
           paddingBottom: 24,
         }}
         showsVerticalScrollIndicator={false}
@@ -1495,7 +1495,7 @@ const s = creerStyles(() => ({
   repBtnTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   doneHi: { backgroundColor: A.greenMid },
   tempo: { marginTop: -4, marginBottom: ESPACE.m },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
   content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: ESPACE.xl },
