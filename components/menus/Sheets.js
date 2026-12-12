@@ -44,6 +44,116 @@ export function Sheet({ onClose, children, label }) {
   );
 }
 
+/**
+ * Feuille d'actions à libellés texte (menu « ⋯ ») : actions = [{ key, icon, label, onPress, danger, hint }].
+ * Toucher une action ferme la feuille puis lance l'action (une seule feuille ouverte à la fois).
+ */
+export const FeuilleActions = memo(function FeuilleActions({ titre, actions, onClose }) {
+  const t = useT();
+  const liste = (Array.isArray(actions) ? actions : []).filter((a) => a && a.onPress);
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      {titre ? (
+        <Text style={[s.title, { marginBottom: 4 }]} numberOfLines={2}>
+          {titre}
+        </Text>
+      ) : null}
+      <ScrollView style={{ maxHeight: 480 }} showsVerticalScrollIndicator={false}>
+        {liste.map((a, i) => (
+          <TouchableOpacity
+            key={a.key || String(i)}
+            activeOpacity={0.7}
+            onPress={() => {
+              onClose && onClose();
+              try {
+                a.onPress();
+              } catch {
+                Alert.alert(t('added.err.error'));
+              }
+            }}
+            style={[s.action, i > 0 && s.actionSep]}
+            accessibilityRole="button"
+            accessibilityLabel={a.label}
+          >
+            {a.icon ? (
+              <Ionicons
+                name={a.icon}
+                size={20}
+                color={a.danger ? T.danger : T.ink}
+                style={{ marginRight: 16 }}
+              />
+            ) : null}
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[s.actionTxt, a.danger && { color: T.danger }]} numberOfLines={2}>
+                {a.label}
+              </Text>
+              {a.hint ? (
+                <Text style={s.ideaMeta} numberOfLines={1}>
+                  {a.hint}
+                </Text>
+              ) : null}
+            </View>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+      <GhostButton label={t('common.cancel')} onPress={onClose} />
+    </Sheet>
+  );
+});
+
+/** Accompagnement de légumes d'un repas : 2 ou 3 idées (mêmes que la fiche recette), une touche l'ajoute. */
+export const SidePickSheet = memo(function SidePickSheet({ mealKey, onClose }) {
+  const t = useT();
+  const { plan, recipeById, sidesFor, setMealSide, texts } = useMenus();
+  const meal = plan && Array.isArray(plan.meals) ? plan.meals.find((x) => x && x.key === mealKey) : null;
+  const recipe = meal && meal.recipeId && recipeById ? recipeById.get(meal.recipeId) : null;
+  const options = useMemo(() => {
+    if (!recipe || typeof sidesFor !== 'function') return [];
+    try {
+      return (sidesFor(recipe) || []).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }, [recipe, sidesFor]);
+  const pick = async (id) => {
+    onClose();
+    try {
+      await setMealSide(mealKey, id);
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
+  };
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>{t('sides.title')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('sides.hintWeek')}</TexteEquilibre>
+      {options.length === 0 ? (
+        <TexteEquilibre style={s.hint}>{t('week.noSideIdea', 'Aucune idée d\'accompagnement pour ce plat.')}</TexteEquilibre>
+      ) : (
+        <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
+          {options.map((r) => (
+            <TouchableOpacity
+              key={r.id}
+              activeOpacity={0.85}
+              onPress={() => pick(r.id)}
+              style={s.idea}
+              accessibilityRole="button"
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={s.ideaTitle} numberOfLines={2}>
+                  {texts && texts.recipeTitle ? texts.recipeTitle(r.id) : r.id}
+                </Text>
+              </View>
+              <Ionicons name="add-circle-outline" size={22} color={T.brandDark} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      )}
+      <GhostButton label={t('common.cancel')} onPress={onClose} />
+    </Sheet>
+  );
+});
+
 /** "gluten, lait" : ce que l'avertissement a repéré, en clair. */
 export function warningList(w, t) {
   const propres = ['porc', 'viande', 'alcool'];
@@ -397,6 +507,9 @@ export const AddedSheet = memo(function AddedSheet({
   onClose,
   onSeeList,
   onCompare,
+  onSeeShopping,
+  onBuy,
+  buying,
 }) {
   const t = useT();
   const st = result && result.status;
@@ -440,6 +553,17 @@ export const AddedSheet = memo(function AddedSheet({
             <PrimaryButton soft icon="pricetags" label={t('added.compareList')} onPress={onCompare} />
             <TexteEquilibre style={s.hint}>{t('added.compareHint')}</TexteEquilibre>
           </>
+        ) : null}
+        {/* Facultatifs (Ma semaine) : les deux suites de l'ajout, auparavant sous le bouton du bas. */}
+        {onSeeShopping ? (
+          <GhostButton icon="basket-outline" label={t('week.reviewShopping')} onPress={onSeeShopping} />
+        ) : null}
+        {onBuy ? (
+          <GhostButton
+            icon="storefront-outline"
+            label={buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
+            onPress={buying ? undefined : onBuy}
+          />
         ) : null}
         <GhostButton label={t('common.close')} onPress={onClose} />
       </View>
@@ -547,6 +671,9 @@ const s = creerStyles(() => ({
   ecoLigne: { fontSize: 15, color: T.ink, lineHeight: 21 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
+  action: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
+  actionSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: T.border },
+  actionTxt: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
   badge: {
     width: 72,
