@@ -4,6 +4,7 @@ import { View, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
 import { Chip } from '../ui';
+import { useTranslation } from 'react-i18next';
 import useT from '../useT';
 
 const MAX = 500;
@@ -11,6 +12,8 @@ const MAX = 500;
 // onPhoto : si fourni, une icône appareil photo ouvre l'analyse d'une photo (Pearl One).
 const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto, style }) {
   const t = useT();
+  // Clé rangée à la racine des langues (photo.frigoBouton), hors du namespace « menus ».
+  const { t: tRacine } = useTranslation();
   const [texte, setTexte] = useState('');
   const envoyer = (phrase) => {
     const q = String(phrase === undefined ? texte : phrase).trim();
@@ -53,7 +56,7 @@ const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto,
           <TouchableOpacity
             onPress={onPhoto}
             accessibilityRole="button"
-            accessibilityLabel={t('photo.frigoBouton')}
+            accessibilityLabel={tRacine('photo.frigoBouton')}
             hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
             style={{ marginRight: 8 }}
           >

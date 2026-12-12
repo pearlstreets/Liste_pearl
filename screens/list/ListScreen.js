@@ -1035,7 +1035,7 @@ export default function ListScreen() {
             ))}</View>
           ) : null
         }
-        contentContainerStyle={(activeItems.length === 0 && crossedItems.length === 0) ? { flexGrow: 1, paddingBottom: 180 } : { paddingBottom: 180 }}
+        contentContainerStyle={(activeItems.length === 0 && crossedItems.length === 0) ? { flexGrow: 1 } : { paddingBottom: 180 }}
       />
 
       {!readOnly && (

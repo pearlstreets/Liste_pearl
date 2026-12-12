@@ -443,7 +443,8 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
       <Text style={s.dayTitle}>{dayLabel}</Text>
       <Text style={s.daySub}>
         {isToday ? `${t('muscu.av_st_today')} · ` : ''}
-        {isTrainDay ? t('muscu.trainDay') : t('muscu.restDay')}
+        {/* Titre : séance manquée ou en cours = jour d'entraînement (la nutrition garde isTrainDay). */}
+        {isTrainDay || missed || (isToday && active) ? t('muscu.trainDay') : t('muscu.restDay')}
       </Text>
       {sessionBlock}
       {isToday && waterGoal ? (
