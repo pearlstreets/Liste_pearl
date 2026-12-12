@@ -1,7 +1,7 @@
 // Réglages de la section Muscu : rangées groupées avec un résumé d'une ligne, chacune ouvre une feuille
 // qui reprend les champs détaillés de la fiche (ProfileForm). Tout est facultatif.
 import React, { useCallback, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Share } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, TYPE, Sheet, BlackButton, ScreenTitle, ask } from './kit';
@@ -12,6 +12,7 @@ import { lieuAffiche } from '../../../lib/menus/sport';
 import MaterielManquant, { useSportPrefs } from './MaterielManquant';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { exporterCsv, lireSuivi } from '../../../lib/menus/suivi';
 
 // Rangées : clé, rubrique de ProfileForm, partie des champs.
 const GROUPS = [
@@ -83,7 +84,7 @@ const planKey = (p) =>
   ]);
 
 export default function SettingsPanel({ onBack, bottomPad = 60 }) {
-  const { t, profile, patchProfile, program, regenerate } = useMuscu();
+  const { t, profile, patchProfile, program, regenerate, log, personneId } = useMuscu();
   const { kg: fmt, days } = useFmt();
   const [sport] = useSportPrefs();
   const [open, setOpen] = useState(null);
@@ -112,6 +113,40 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
     }
     before.current = null;
   }, [program, profile, t]);
+
+  // Séances et suivi en CSV (texte), partagés par la feuille de partage du téléphone.
+  const [exportEnCours, setExportEnCours] = useState(false);
+  const exporter = useCallback(async () => {
+    if (exportEnCours) return;
+    setExportEnCours(true);
+    try {
+      const suivi = await lireSuivi(personneId).catch(() => null);
+      const csv = exporterCsv(
+        suivi,
+        { muscu: profile, log },
+        {
+          seances: t('muscu.export_seances'),
+          suivi: t('muscu.export_suivi'),
+          date: t('muscu.export_date'),
+          seance: t('muscu.export_seance'),
+          duree: t('muscu.export_duree'),
+          series: t('muscu.export_series'),
+          volume: t('muscu.export_volume'),
+          poids: t('muscu.export_poids'),
+          eau: t('muscu.export_eau'),
+          sommeil: t('muscu.export_sommeil'),
+          humeur: t('muscu.export_humeur'),
+          kcal: t('muscu.export_kcal'),
+          faite: t('muscu.export_faite'),
+        }
+      );
+      await Share.share({ title: t('muscu.export_titre'), message: csv });
+    } catch {
+      // partage annulé ou indisponible : rien à faire
+    } finally {
+      setExportEnCours(false);
+    }
+  }, [exportEnCours, personneId, profile, log, t]);
 
   const sum = (row) => {
     const v = profile;
@@ -178,6 +213,26 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
       <TexteEquilibre style={s.note}>{t('muscu.av_hub_optional')}</TexteEquilibre>
 
       <MaterielManquant profile={profile} t={t} />
+
+      <Text style={s.grp}>{t('muscu.export_grp')}</Text>
+      <View style={s.list}>
+        <TouchableOpacity
+          onPress={exporter}
+          disabled={exportEnCours}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityState={{ busy: exportEnCours }}
+          style={s.row}
+        >
+          <View style={{ flex: 1 }}>
+            <Text style={s.rowT}>{t('muscu.export_titre')}</Text>
+            <Text style={s.rowS} numberOfLines={2}>
+              {t('muscu.export_aide')}
+            </Text>
+          </View>
+          <Ionicons name="share-outline" size={18} color={A.faint} />
+        </TouchableOpacity>
+      </View>
 
       <Text style={s.grp}>{t('muscu.snd_about')}</Text>
       <View style={[s.list, s.about]}>

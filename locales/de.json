@@ -1219,7 +1219,14 @@
       "shopBody": "Ihre Einkaufsliste finden Sie unter Menüs.",
       "prepTitle": "Für das Essen von morgen",
       "prepBody": "Morgen: {{recipes}}. Denken Sie bei Bedarf daran, heute Abend etwas aufzutauen oder eine Marinade anzusetzen.",
-      "prepBodyPlain": "Denken Sie bei Bedarf daran, heute Abend für das Essen von morgen etwas aufzutauen oder eine Marinade anzusetzen."
+      "prepBodyPlain": "Denken Sie bei Bedarf daran, heute Abend für das Essen von morgen etwas aufzutauen oder eine Marinade anzusetzen.",
+      "seance": "Heutiges Training",
+      "seanceHint": "An Trainingstagen um {{heure}}, eine Stunde vor deinem üblichen Training.",
+      "seanceTitle": "Dein Training heute",
+      "seanceBody": "Training geplant um {{heure}}. Dein Programm wartet in Fitness.",
+      "pesee": "Morgendliches Wiegen",
+      "peseeTitle": "Morgendliches Wiegen",
+      "peseeBody": "Trag dein heutiges Gewicht in wenigen Sekunden ein."
     },
     "nav": {
       "week": "Meine Woche",
@@ -3371,7 +3378,26 @@
       "prog_rest_shoulders": "Pause empfohlen, Ihre Schultern erholen sich noch, {{h}} Std.",
       "prog_rest_arms": "Pause empfohlen, Ihre Arme erholen sich noch, {{h}} Std.",
       "prog_rest_core": "Pause empfohlen, Ihre Bauchmuskeln erholen sich noch, {{h}} Std.",
-      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std."
+      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std.",
+      "reposFiniTitre": "Pause vorbei",
+      "reposFiniTexte": "Weiter geht's: Zeit für den nächsten Satz.",
+      "seancePour": "Training von {{prenom}}",
+      "export_grp": "Meine Daten",
+      "export_titre": "Meine Trainings und mein Tracking exportieren",
+      "export_aide": "CSV-Tabelle zum Teilen oder Speichern: Trainings, Gewicht, Wasser, Schlaf, Stimmung, Kalorien.",
+      "export_seances": "Trainings",
+      "export_suivi": "Tracking",
+      "export_date": "Datum",
+      "export_seance": "Training",
+      "export_duree": "Dauer (Min.)",
+      "export_series": "Sätze",
+      "export_volume": "Volumen (kg)",
+      "export_poids": "Gewicht (kg)",
+      "export_eau": "Wasser (Gläser)",
+      "export_sommeil": "Schlaf (Std.)",
+      "export_humeur": "Stimmung (1 bis 5)",
+      "export_kcal": "Kalorien",
+      "export_faite": "Training erledigt (Min.)"
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -3690,7 +3716,10 @@
       "serie_other": "erfolgreiche Tage in Folge",
       "seancesN_one": "{{n}} Training",
       "seancesN_other": "{{n}} Trainings",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Gewicht eintippen",
+      "toutLePlanMange": "Ganzen Tagesplan gegessen",
+      "commeHier": "Wie gestern"
     },
     "demander": {
       "titre": "Fragen",
@@ -3821,7 +3850,12 @@
       "reinitConfirmTexte": "Tracking, Muscu-Profil, Programm und Einheiten von {{prenom}} werden gelöscht. Die anderen Personen und Ihr Haushalt bleiben unverändert. Dies kann nicht rückgängig gemacht werden.",
       "reinitOk": "Zurücksetzen",
       "reinitErreur": "Das Zurücksetzen konnte nicht durchgeführt werden. Bitte versuchen Sie es erneut.",
-      "reinitNote": "Eine zurückgesetzte weitere Person wird nicht mehr verfolgt; Sie können sie erneut hinzufügen."
+      "reinitNote": "Eine zurückgesetzte weitere Person wird nicht mehr verfolgt; Sie können sie erneut hinzufügen.",
+      "finAboTitre": "Dein Pearl One Abo ist beendet",
+      "finAboTexte": "Das Tracking von {{prenoms}} ist jetzt schreibgeschützt. Wiegungen, Mahlzeiten, Trainings, Maße und Fotos bleiben sichtbar und gespeichert, nichts wird gelöscht.",
+      "finAboReactiver": "Um das Tracking wieder zu bearbeiten, aktiviere Pearl One erneut: Alles geht dort weiter, wo du aufgehört hast.",
+      "finAboBouton": "Pearl One reaktivieren",
+      "finAboCompris": "Verstanden"
     },
     "viral": {
       "shareWeek": "Meine Woche teilen",

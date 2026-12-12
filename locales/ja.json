@@ -1217,7 +1217,14 @@
       "shopBody": "買い物リストはメニューからご覧いただけます。",
       "prepTitle": "明日の食事のために",
       "prepBody": "明日：{{recipes}}。必要に応じて、今晩のうちに解凍やマリネの準備をご検討ください。",
-      "prepBodyPlain": "必要に応じて、明日の食事のために今晩のうちに解凍やマリネの準備をご検討ください。"
+      "prepBodyPlain": "必要に応じて、明日の食事のために今晩のうちに解凍やマリネの準備をご検討ください。",
+      "seance": "今日のトレーニング",
+      "seanceHint": "トレーニング日の {{heure}}、いつものトレーニングの1時間前にお知らせします。",
+      "seanceTitle": "今日のトレーニング",
+      "seanceBody": "{{heure}} にトレーニング予定です。筋トレでプログラムが待っています。",
+      "pesee": "朝の体重測定",
+      "peseeTitle": "朝の体重測定",
+      "peseeBody": "今日の体重を数秒で記録しましょう。"
     },
     "nav": {
       "week": "私の週間",
@@ -3313,7 +3320,26 @@
       "prog_rest_shoulders": "休息をおすすめします。肩はまだ回復中です（あと{{h}}時間）",
       "prog_rest_arms": "休息をおすすめします。腕はまだ回復中です（あと{{h}}時間）",
       "prog_rest_core": "休息をおすすめします。腹筋はまだ回復中です（あと{{h}}時間）",
-      "prog_rest_many": "休息をおすすめします。複数の筋肉がまだ回復中です（あと{{h}}時間）"
+      "prog_rest_many": "休息をおすすめします。複数の筋肉がまだ回復中です（あと{{h}}時間）",
+      "reposFiniTitre": "休憩終了",
+      "reposFiniTexte": "再開：次のセットへ。",
+      "seancePour": "{{prenom}}さんのトレーニング",
+      "export_grp": "マイデータ",
+      "export_titre": "トレーニングと記録をエクスポート",
+      "export_aide": "共有や保存ができる CSV 表：トレーニング、体重、水分、睡眠、気分、カロリー。",
+      "export_seances": "トレーニング",
+      "export_suivi": "記録",
+      "export_date": "日付",
+      "export_seance": "トレーニング",
+      "export_duree": "時間（分）",
+      "export_series": "セット数",
+      "export_volume": "ボリューム（kg）",
+      "export_poids": "体重（kg）",
+      "export_eau": "水分（杯）",
+      "export_sommeil": "睡眠（時間）",
+      "export_humeur": "気分（1から5）",
+      "export_kcal": "カロリー",
+      "export_faite": "トレーニング実施（分）"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -3625,7 +3651,10 @@
       "serie_other": "日連続で達成",
       "seancesN_one": "{{n}} 回",
       "seancesN_other": "{{n}} 回",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "体重を入力",
+      "toutLePlanMange": "今日のプランをすべて食べた",
+      "commeHier": "昨日と同じ"
     },
     "demander": {
       "titre": "質問する",
@@ -3756,7 +3785,12 @@
       "reinitConfirmTexte": "{{prenom}}さんの記録、Muscuプロフィール、プログラム、セッションが消去されます。他の人や世帯は変わりません。この操作は元に戻せません。",
       "reinitOk": "リセット",
       "reinitErreur": "リセットできませんでした。もう一度お試しください。",
-      "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。"
+      "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。",
+      "finAboTitre": "Pearl One の購読が終了しました",
+      "finAboTexte": "{{prenoms}}さんの記録は閲覧のみになりました。体重、食事、トレーニング、サイズ、写真はそのまま表示・保存され、何も削除されません。",
+      "finAboReactiver": "記録を再び編集するには Pearl One を再開してください。中断したところから続けられます。",
+      "finAboBouton": "Pearl One を再開",
+      "finAboCompris": "わかりました"
     },
     "viral": {
       "shareWeek": "今週を共有",

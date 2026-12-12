@@ -2,7 +2,7 @@
 // repas libres, séance du jour et « Ce qui a été accompli » avec la série de jours réussis.
 // Données : lib/menus/suivi.js (MENUS_SUIVI), Muscu et plan de la semaine en lecture.
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
@@ -11,6 +11,7 @@ import useProposal from '../useProposal';
 import { progressShareText } from '../../../lib/menus/partage';
 import useSuivi from './useSuivi';
 import AjoutRepas from './AjoutRepas';
+import AvisLecture from './AvisLecture';
 import RepasPhoto from '../photo/RepasPhoto';
 import { useDroitsPearlOne } from '../../../services/pearlOne';
 import usePersonnes from '../personnes/usePersonnes';
@@ -48,6 +49,10 @@ import {
   basculerRepas,
   repasDuPlan,
   repasMange,
+  lirePoidsSaisi,
+  toutLePlanMange,
+  libresDeLaVeille,
+  commeHier,
 } from '../../../lib/menus/suivi';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -93,6 +98,37 @@ export default function AujourdhuiScreen({
   // Poids ajusté mais pas enregistré : jamais reporté sur un autre jour.
   useEffect(() => setBrouillonPoids(null), [date]);
 
+  // Pesée enregistrée d'elle-même 1,5 s après le dernier changement, et en quittant l'écran ou le jour affiché.
+  const [saisie, setSaisie] = useState(null); // texte tapé au clavier, null = pas de saisie en cours
+  const enAttente = useRef(null); // { date, kg } pas encore enregistré
+  const modifierRef = useRef(modifier);
+  modifierRef.current = modifier;
+  const enregistrerAttente = useCallback(() => {
+    const x = enAttente.current;
+    enAttente.current = null;
+    return x ? Promise.resolve(modifierRef.current((v) => setPoids(v, x.date, x.kg))) : null;
+  }, []);
+  useEffect(() => {
+    if (brouillonPoids === null) return undefined;
+    enAttente.current = { date, kg: brouillonPoids };
+    const kg = brouillonPoids;
+    const id = setTimeout(() => {
+      // Brouillon retiré une fois la pesée écrite (aucun retour visible à l'ancienne valeur).
+      const p = enregistrerAttente();
+      if (p) p.finally(() => setBrouillonPoids((b) => (b === kg ? null : b)));
+    }, 1500);
+    return () => clearTimeout(id);
+  }, [brouillonPoids, date, enregistrerAttente]);
+  useEffect(() => {
+    if (!visible) enregistrerAttente();
+  }, [visible, enregistrerAttente]);
+  useEffect(() => () => enregistrerAttente(), [enregistrerAttente]);
+  const changerJour = (d) => {
+    enregistrerAttente();
+    setSaisie(null);
+    setDate(d);
+  };
+
   const recetteDe = useCallback(
     (id) => (m.recipeById && typeof m.recipeById.get === 'function' ? m.recipeById.get(id) : null),
     [m.recipeById]
@@ -121,17 +157,23 @@ export default function AujourdhuiScreen({
   const peseeFaite = jour.poids !== undefined && brouillonPoids === null;
   const sommeil = jour.sommeilH !== undefined ? jour.sommeilH : SOMMEIL_DEFAUT;
 
-  const changerPoids = (d) =>
-    setBrouillonPoids(
-      Math.max(
-        20,
-        Math.round(((brouillonPoids !== null ? brouillonPoids : poidsAffiche) + d) * 10) / 10
-      )
+  // Forme fonctionnelle : l'appui long répète le changement sans valeur périmée entre deux pas.
+  const changerPoids = (d) => {
+    setSaisie(null);
+    setBrouillonPoids((b) =>
+      Math.min(400, Math.max(20, Math.round(((b !== null ? b : poidsAffiche) + d) * 10) / 10))
     );
+  };
   const enregistrerPoids = () => {
     const kg = poidsAffiche;
+    enAttente.current = null;
     setBrouillonPoids(null);
     modifier((s) => setPoids(s, date, kg));
+  };
+  const taperPoids = (txt) => {
+    setSaisie(txt);
+    const kg = lirePoidsSaisi(txt);
+    if (kg !== null) setBrouillonPoids(kg);
   };
 
   // Accompagnement compris, comme la case « Mangé » de la carte du repas (même entrée enregistrée).
@@ -143,6 +185,7 @@ export default function AujourdhuiScreen({
   };
 
   const libres = jour.repas.filter((r) => r.source === 'libre');
+  const hier = useMemo(() => libresDeLaVeille(suivi, date), [suivi, date]);
   const manges = prevus.filter((x) => repasMange(suivi, date, `menu:${x.key}`, x.recipeId)).length;
   const fiche = ext.muscu;
   const minutesSeance = fiche && fiche.trainMin ? fiche.trainMin : 45;
@@ -156,13 +199,14 @@ export default function AujourdhuiScreen({
       showsVerticalScrollIndicator={false}
     >
       <SelecteurPersonne p={p} />
+      <AvisLecture p={p} />
 
       {/* Jour affiché : aujourd'hui par défaut, jours passés pour compléter un oubli. */}
       <View style={s.tete}>
         <Rond
           icone="chevron-back"
           label={t('suivi.jourPrecedent')}
-          onPress={() => setDate(decaler(date, -1))}
+          onPress={() => changerJour(decaler(date, -1))}
         />
         <View style={{ flex: 1, alignItems: 'center' }}>
           <Text style={s.grandTitre}>
@@ -179,7 +223,7 @@ export default function AujourdhuiScreen({
         <Rond
           icone="chevron-forward"
           label={t('suivi.jourSuivant')}
-          onPress={() => setDate(decaler(date, 1))}
+          onPress={() => changerJour(decaler(date, 1))}
           disabled={estAujourdhui}
         />
       </View>
@@ -190,11 +234,45 @@ export default function AujourdhuiScreen({
           {p.principale ? t('suivi.poids') : t('personnes.poidsDe', { prenom: p.prenom })}
         </Etiquette>
         <View style={s.ligne}>
-          <Rond icone="remove" label={t('suivi.moins')} onPress={() => changerPoids(-0.1)} />
-          <Text style={s.valeur} numberOfLines={1} accessibilityLiveRegion="polite">
-            {t('suivi.kg', { n: fmt1(poidsAffiche, lang) })}
-          </Text>
-          <Rond icone="add" label={t('suivi.plus')} onPress={() => changerPoids(0.1)} />
+          <Rond
+            icone="remove"
+            label={t('suivi.moins')}
+            onPress={() => changerPoids(-0.1)}
+            onRepeat={() => changerPoids(-0.1)}
+          />
+          {saisie !== null ? (
+            <TextInput
+              style={[s.valeur, s.saisie]}
+              value={saisie}
+              onChangeText={taperPoids}
+              onBlur={() => setSaisie(null)}
+              onSubmitEditing={() => setSaisie(null)}
+              keyboardType="decimal-pad"
+              returnKeyType="done"
+              maxLength={5}
+              autoFocus
+              selectTextOnFocus
+              accessibilityLabel={t('suivi.taperPoids')}
+            />
+          ) : (
+            <TouchableOpacity
+              onPress={() => setSaisie(fmt1(poidsAffiche, lang))}
+              accessibilityRole="button"
+              accessibilityLabel={t('suivi.taperPoids')}
+              accessibilityHint={t('suivi.kg', { n: fmt1(poidsAffiche, lang) })}
+              style={s.valeurZone}
+            >
+              <Text style={s.valeur} numberOfLines={1} accessibilityLiveRegion="polite">
+                {t('suivi.kg', { n: fmt1(poidsAffiche, lang) })}
+              </Text>
+            </TouchableOpacity>
+          )}
+          <Rond
+            icone="add"
+            label={t('suivi.plus')}
+            onPress={() => changerPoids(0.1)}
+            onRepeat={() => changerPoids(0.1)}
+          />
         </View>
         {peseeFaite ? (
           <View style={s.fait}>
@@ -349,7 +427,41 @@ export default function AujourdhuiScreen({
             </TouchableOpacity>
           </View>
         ))}
+        {prevus.length > 0 && manges < prevus.length ? (
+          <Bouton
+            petit
+            icone="checkmark-done-outline"
+            label={t('suivi.toutLePlanMange')}
+            onPress={() =>
+              modifier((x) =>
+                toutLePlanMange(
+                  x,
+                  date,
+                  prevus.map((meal) =>
+                    repasDuPlan(
+                      meal,
+                      recetteDe(meal.recipeId),
+                      m.texts ? m.texts.recipeTitle(meal.recipeId) : '',
+                      accompagnement(meal)
+                    )
+                  )
+                )
+              )
+            }
+            style={{ marginTop: ESPACE.m, alignSelf: 'flex-start' }}
+          />
+        ) : null}
         <View style={s.boutons}>
+          {hier.length > 0 ? (
+            <Bouton
+              blanc
+              petit
+              icone="repeat-outline"
+              label={t('suivi.commeHier')}
+              onPress={() => modifier((x) => commeHier(x, date))}
+              style={{ marginTop: ESPACE.m, marginRight: ESPACE.m }}
+            />
+          ) : null}
           <Bouton
             blanc
             petit
@@ -491,6 +603,8 @@ const s = creerStyles(() => ({
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
   },
+  valeurZone: { flex: 1, minHeight: 44, justifyContent: 'center' },
+  saisie: { flex: 1, minHeight: 44, paddingVertical: 0 },
   valeurPetite: { fontWeight: '700', fontSize: 22, color: C.ink },
   aide: { fontSize: 13, color: C.muted, marginTop: 2 },
   note: { fontSize: 12, color: C.faint, marginTop: ESPACE.s },

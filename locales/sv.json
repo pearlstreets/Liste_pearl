@@ -1219,7 +1219,14 @@
       "shopBody": "Din inköpslista finns under Menyer.",
       "prepTitle": "Inför morgondagens måltid",
       "prepBody": "I morgon: {{recipes}}. Kom vid behov ihåg att tina eller göra en marinad i kväll.",
-      "prepBodyPlain": "Kom vid behov ihåg att tina eller göra en marinad i kväll inför morgondagens måltid."
+      "prepBodyPlain": "Kom vid behov ihåg att tina eller göra en marinad i kväll inför morgondagens måltid.",
+      "seance": "Dagens träning",
+      "seanceHint": "På träningsdagar klockan {{heure}}, en timme före ditt vanliga pass.",
+      "seanceTitle": "Ditt pass i dag",
+      "seanceBody": "Passet är planerat klockan {{heure}}. Ditt program väntar i Fitness.",
+      "pesee": "Morgonvägning",
+      "peseeTitle": "Morgonvägning",
+      "peseeBody": "Logga dagens vikt på några sekunder."
     },
     "nav": {
       "week": "Min vecka",
@@ -3371,7 +3378,26 @@
       "prog_rest_shoulders": "Vila rekommenderas, era axlar återhämtar sig fortfarande, {{h}} tim",
       "prog_rest_arms": "Vila rekommenderas, era armar återhämtar sig fortfarande, {{h}} tim",
       "prog_rest_core": "Vila rekommenderas, era magmuskler återhämtar sig fortfarande, {{h}} tim",
-      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim"
+      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim",
+      "reposFiniTitre": "Vilan är slut",
+      "reposFiniTexte": "Nu kör vi: dags för nästa set.",
+      "seancePour": "Pass för {{prenom}}",
+      "export_grp": "Mina data",
+      "export_titre": "Exportera mina pass och min uppföljning",
+      "export_aide": "CSV-tabell att dela eller spara: pass, vikt, vatten, sömn, humör, kalorier.",
+      "export_seances": "Pass",
+      "export_suivi": "Uppföljning",
+      "export_date": "Datum",
+      "export_seance": "Pass",
+      "export_duree": "Längd (min)",
+      "export_series": "Set",
+      "export_volume": "Volym (kg)",
+      "export_poids": "Vikt (kg)",
+      "export_eau": "Vatten (glas)",
+      "export_sommeil": "Sömn (h)",
+      "export_humeur": "Humör (1 till 5)",
+      "export_kcal": "Kalorier",
+      "export_faite": "Pass gjort (min)"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -3690,7 +3716,10 @@
       "serie_other": "lyckade dagar i rad",
       "seancesN_one": "{{n}} pass",
       "seancesN_other": "{{n}} pass",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Skriv in vikten",
+      "toutLePlanMange": "Åt hela dagens plan",
+      "commeHier": "Som igår"
     },
     "demander": {
       "titre": "Fråga",
@@ -3821,7 +3850,12 @@
       "reinitConfirmTexte": "Uppföljning, Muscu-profil, program och pass för {{prenom}} raderas. Övriga personer och ditt hushåll påverkas inte. Det går inte att ångra.",
       "reinitOk": "Återställ",
       "reinitErreur": "Återställningen kunde inte genomföras. Försök igen.",
-      "reinitNote": "En annan person som återställs följs inte längre; du kan lägga till personen igen."
+      "reinitNote": "En annan person som återställs följs inte längre; du kan lägga till personen igen.",
+      "finAboTitre": "Ditt Pearl One abonnemang har upphört",
+      "finAboTexte": "Uppföljningen för {{prenoms}} är nu skrivskyddad. Vägningar, måltider, pass, mått och foton syns och sparas som förut, inget raderas.",
+      "finAboReactiver": "För att redigera uppföljningen igen, återaktivera Pearl One: allt fortsätter där du slutade.",
+      "finAboBouton": "Återaktivera Pearl One",
+      "finAboCompris": "Jag förstår"
     },
     "viral": {
       "shareWeek": "Dela min vecka",

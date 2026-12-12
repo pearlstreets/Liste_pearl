@@ -1221,7 +1221,14 @@
       "shopBody": "Encontre a sua lista de compras em Menus.",
       "prepTitle": "Para a refeição de amanhã",
       "prepBody": "Amanhã: {{recipes}}. Se necessário, lembre-se de descongelar ou preparar uma marinada esta noite.",
-      "prepBodyPlain": "Se necessário, lembre-se de descongelar ou preparar uma marinada esta noite para a refeição de amanhã."
+      "prepBodyPlain": "Se necessário, lembre-se de descongelar ou preparar uma marinada esta noite para a refeição de amanhã.",
+      "seance": "Treino do dia",
+      "seanceHint": "Nos dias de treino, às {{heure}}, uma hora antes do seu treino habitual.",
+      "seanceTitle": "O seu treino de hoje",
+      "seanceBody": "Treino previsto às {{heure}}. O seu programa espera por si em Fitness.",
+      "pesee": "Pesagem da manhã",
+      "peseeTitle": "Pesagem da manhã",
+      "peseeBody": "Registe o seu peso de hoje em poucos segundos."
     },
     "nav": {
       "week": "A minha semana",
@@ -3399,7 +3406,26 @@
       "prog_rest_shoulders": "Descanso recomendado, os seus ombros ainda estão a recuperar, {{h}} h",
       "prog_rest_arms": "Descanso recomendado, os seus braços ainda estão a recuperar, {{h}} h",
       "prog_rest_core": "Descanso recomendado, os seus abdominais ainda estão a recuperar, {{h}} h",
-      "prog_rest_many": "Descanso recomendado, vários músculos ainda estão a recuperar, {{h}} h"
+      "prog_rest_many": "Descanso recomendado, vários músculos ainda estão a recuperar, {{h}} h",
+      "reposFiniTitre": "Descanso terminado",
+      "reposFiniTexte": "Vamos lá: hora da série seguinte.",
+      "seancePour": "Treino de {{prenom}}",
+      "export_grp": "Os meus dados",
+      "export_titre": "Exportar os meus treinos e o meu acompanhamento",
+      "export_aide": "Tabela CSV para partilhar ou guardar: treinos, peso, água, sono, humor, calorias.",
+      "export_seances": "Treinos",
+      "export_suivi": "Acompanhamento",
+      "export_date": "Data",
+      "export_seance": "Treino",
+      "export_duree": "Duração (min)",
+      "export_series": "Séries",
+      "export_volume": "Volume (kg)",
+      "export_poids": "Peso (kg)",
+      "export_eau": "Água (copos)",
+      "export_sommeil": "Sono (h)",
+      "export_humeur": "Humor (1 a 5)",
+      "export_kcal": "Calorias",
+      "export_faite": "Treino feito (min)"
     },
     "courses": {
       "byAisle": "Por corredor",
@@ -3723,7 +3749,10 @@
       "serie_other": "dias conseguidos seguidos",
       "seancesN_one": "{{n}} treino",
       "seancesN_other": "{{n}} treinos",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Digitar o peso",
+      "toutLePlanMange": "Comi todo o plano do dia",
+      "commeHier": "Como ontem"
     },
     "demander": {
       "titre": "Perguntar",
@@ -3854,7 +3883,12 @@
       "reinitConfirmTexte": "O acompanhamento, a ficha de Muscu, o programa e os treinos de {{prenom}} serão apagados. As outras pessoas e o seu agregado não mudam. Esta ação é definitiva.",
       "reinitOk": "Repor",
       "reinitErreur": "Não foi possível repor. Tente novamente.",
-      "reinitNote": "Outra pessoa reposta deixa de ser acompanhada; pode adicioná-la novamente."
+      "reinitNote": "Outra pessoa reposta deixa de ser acompanhada; pode adicioná-la novamente.",
+      "finAboTitre": "A sua assinatura Pearl One terminou",
+      "finAboTexte": "O acompanhamento de {{prenoms}} está agora só de leitura. Pesagens, refeições, treinos, medidas e fotos continuam visíveis e guardados, nada é apagado.",
+      "finAboReactiver": "Para voltar a editar este acompanhamento, reative o Pearl One: tudo continua onde parou.",
+      "finAboBouton": "Reativar Pearl One",
+      "finAboCompris": "Entendi"
     },
     "viral": {
       "shareWeek": "Partilhar a minha semana",

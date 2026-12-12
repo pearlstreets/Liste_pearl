@@ -6,6 +6,8 @@ import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
+import AvisLecture from '../suivi/AvisLecture';
+import usePersonnes from '../personnes/usePersonnes';
 import NutritionPanel from './NutritionPanel';
 import MonteeCard, { stepLabel } from './MonteeCard';
 import ExerciseDetail from './ExerciseDetail';
@@ -77,6 +79,8 @@ const DayPill = memo(function DayPill({ label, selected, today, state, onPress, 
 
 export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
   const rangee = useRangeeSens();
+  // Fin de Pearl One : personne passée en lecture seule signalée une fois (même message qu'Aujourd'hui).
+  const personnes = usePersonnes();
   const {
     t,
     profile,
@@ -444,6 +448,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
 
   return (
     <View>
+      <AvisLecture p={personnes} />
       <View style={[s.pills, rangee]}>{pills}</View>
       <Text style={s.dayTitle}>{dayLabel}</Text>
       <Text style={s.daySub}>

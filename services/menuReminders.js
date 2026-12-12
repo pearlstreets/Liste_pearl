@@ -9,7 +9,13 @@
 import { Platform } from 'react-native';
 import { getIngredients, getRecipeIndex, getTexts, normalizeLang } from '../lib/menus/recipes';
 import { withMyTexts } from '../lib/menus/myRecipes';
-import { loadMyRecipes, loadPlan, loadReminders, onMenusLocalWrite } from '../lib/menus/storage';
+import {
+  loadMuscu,
+  loadMyRecipes,
+  loadPlan,
+  loadReminders,
+  onMenusLocalWrite,
+} from '../lib/menus/storage';
 import {
   anyReminderOn,
   buildReminderSchedule,
@@ -20,7 +26,9 @@ import { onMenusRemoteChange } from './menusSync';
 
 export const REMINDER_CHANNEL_ID = 'menus-rappels';
 export const REFRESH_DELAY_MS = 800;
-const CLES_UTILES = ['plan', 'reminders', 'myRecipes'];
+const CLES_UTILES = ['plan', 'reminders', 'myRecipes', 'muscu'];
+// Fin du repos d'une séance Muscu : une seule notification à la fois (même identifiant = remplacement).
+export const REPOS_NOTIF_ID = 'muscu-fin-repos';
 
 let notifications; // undefined = pas encore essayé, null = indisponible
 let i18nRef = null;
@@ -145,7 +153,11 @@ async function annuler(nat, ids) {
 async function calendrierVoulu(permission) {
   const reminders = await loadReminders();
   if (!permission.granted || !anyReminderOn(reminders)) return [];
-  const [plan, myRecipes] = await Promise.all([loadPlan(), loadMyRecipes()]);
+  const [plan, myRecipes, muscu] = await Promise.all([
+    loadPlan(),
+    loadMyRecipes(),
+    loadMuscu().catch(() => null),
+  ]);
   const recipeById = getRecipeIndex({ extra: myRecipes });
   const lang = normalizeLang(i18nRef && i18nRef.language);
   return buildReminderSchedule({
@@ -155,6 +167,7 @@ async function calendrierVoulu(permission) {
     ingredients: getIngredients(),
     texts: withMyTexts(getTexts(lang), myRecipes),
     t: traduire,
+    muscu,
   });
 }
 
@@ -162,7 +175,12 @@ function versExpo(nat, trigger) {
   const types = nat.SchedulableTriggerInputTypes || {};
   return {
     ...trigger,
-    type: trigger.type === 'date' ? types.DATE || 'date' : types.WEEKLY || 'weekly',
+    type:
+      trigger.type === 'date'
+        ? types.DATE || 'date'
+        : trigger.type === 'daily'
+          ? types.DAILY || 'daily'
+          : types.WEEKLY || 'weekly',
     channelId: REMINDER_CHANNEL_ID,
   };
 }
@@ -232,6 +250,55 @@ export async function cancelMenuReminders() {
   await file;
 }
 
+/* ------------------------------ fin du repos (séance Muscu) ------------------------------ */
+
+let reposFile = Promise.resolve();
+
+/**
+ * Programme la notification de fin du repos à `finMs` (heure de fin), en remplaçant la précédente : elle
+ * s'affiche écran verrouillé ou application en arrière-plan. La permission est demandée une seule fois si
+ * elle n'a jamais été demandée. Un repos de moins de 3 s n'est pas notifié. Ne lève jamais.
+ */
+export function programmerFinRepos(finMs, { title, body } = {}) {
+  const nat = native();
+  if (!nat) return Promise.resolve();
+  reposFile = reposFile.then(async () => {
+    try {
+      if (!(Number(finMs) - Date.now() >= 3000)) {
+        await annuler(nat, [REPOS_NOTIF_ID]);
+        return;
+      }
+      const p = await askMenuReminderPermissionOnce();
+      if (!p.granted) return;
+      await creerCanal(nat);
+      const types = nat.SchedulableTriggerInputTypes || {};
+      await nat.scheduleNotificationAsync({
+        identifier: REPOS_NOTIF_ID,
+        content: {
+          title: title || traduire('muscu.reposFiniTitre'),
+          body: body || traduire('muscu.reposFiniTexte'),
+          sound: 'default',
+          data: { muscuRepos: true },
+        },
+        trigger: {
+          type: types.DATE || 'date',
+          date: new Date(Number(finMs)),
+          channelId: REMINDER_CHANNEL_ID,
+        },
+      });
+    } catch {}
+  });
+  return reposFile;
+}
+
+/** Annule la notification de fin du repos (repos passé, terminé ou séance finie). Ne lève jamais. */
+export function annulerFinRepos() {
+  const nat = native();
+  if (!nat) return Promise.resolve();
+  reposFile = reposFile.then(() => annuler(nat, [REPOS_NOTIF_ID]).catch(() => {}));
+  return reposFile;
+}
+
 /* ------------------------------ notification touchée ------------------------------ */
 
 function surReponse(reponse) {
@@ -289,19 +356,29 @@ export function startMenuReminders(AppState, i18n) {
       nat.setNotificationHandler({
         // la fin d'une cuisson du mode cuisine sonne, même application ouverte, sauf si l'écran de
         // cuisine joue déjà son propre son
-        handleNotification: async (n) => ({
-          shouldShowBanner: true,
-          shouldShowList: true,
-          shouldPlaySound: !!(
+        // fin du repos Muscu application ouverte : l'écran de séance vibre déjà, pas de bandeau en plus
+        handleNotification: async (n) => {
+          const repos = !!(
             n &&
             n.request &&
             n.request.content &&
             n.request.content.data &&
-            n.request.content.data.cuisine === true &&
-            !require('./cookAlerts').cookScreenPlaysSounds()
-          ),
-          shouldSetBadge: false,
-        }),
+            n.request.content.data.muscuRepos === true
+          );
+          return {
+            shouldShowBanner: !repos,
+            shouldShowList: !repos,
+            shouldPlaySound: !!(
+              n &&
+              n.request &&
+              n.request.content &&
+              n.request.content.data &&
+              n.request.content.data.cuisine === true &&
+              !require('./cookAlerts').cookScreenPlaysSounds()
+            ),
+            shouldSetBadge: false,
+          };
+        },
       });
     const sub = nat.addNotificationResponseReceivedListener(surReponse);
     if (sub && sub.remove) arrets.push(() => sub.remove());
@@ -340,6 +417,7 @@ export function _resetMenuRemindersForTests() {
   if (timer) clearTimeout(timer);
   timer = null;
   file = Promise.resolve();
+  reposFile = Promise.resolve();
   notifications = undefined;
   i18nRef = null;
   demarre = false;

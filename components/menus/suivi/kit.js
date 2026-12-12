@@ -1,11 +1,12 @@
 // Petits éléments des écrans de suivi (Aujourd'hui, tableau, avant / après) : style épuré, fond clair,
 // cartes blanches, titres à empattements, boutons noirs pleins ou blancs à contour (jamais verts pleins).
-import React, { memo } from 'react';
+import React, { memo, useCallback, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE, TAILLES as TAILLES_UI, SERIF, RAYON, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { delaiRepetition } from '../../../lib/menus/suivi';
 
 const TAILLES = TAILLES_UI || {};
 export const C = MARCHE || {};
@@ -68,10 +69,32 @@ export const Bouton = memo(function Bouton({
 });
 
 /** Bouton rond d'icône à contour (plus, moins). */
-export const Rond = memo(function Rond({ icone, onPress, label, disabled }) {
+// `onRepeat` : appui long = répétition de plus en plus rapide (delaiRepetition), arrêtée au relâchement.
+export const Rond = memo(function Rond({ icone, onPress, onRepeat, label, disabled }) {
+  const minuteur = useRef(null);
+  const rappel = useRef(onRepeat);
+  rappel.current = onRepeat;
+  const arreter = useCallback(() => {
+    clearTimeout(minuteur.current);
+    minuteur.current = null;
+  }, []);
+  useEffect(() => arreter, [arreter]);
+  const repeter = useCallback(() => {
+    if (!rappel.current) return;
+    let n = 0;
+    const pas = () => {
+      if (rappel.current) rappel.current();
+      n += 1;
+      minuteur.current = setTimeout(pas, delaiRepetition(n));
+    };
+    pas();
+  }, []);
   return (
     <TouchableOpacity
       onPress={onPress}
+      onLongPress={onRepeat ? repeter : undefined}
+      onPressOut={onRepeat ? arreter : undefined}
+      delayLongPress={300}
       disabled={disabled}
       activeOpacity={0.8}
       accessibilityRole="button"
@@ -244,7 +267,11 @@ export const k = creerStyles(() => ({
     flexDirection: 'row',
     paddingHorizontal: 20,
   },
-  boutonPetit: { height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, paddingHorizontal: ESPACE.l },
+  boutonPetit: {
+    height: TAILLES.boutonPetit,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: ESPACE.l,
+  },
   boutonBlanc: { backgroundColor: C.second, borderWidth: 1, borderColor: C.border },
   boutonTxt: { color: C.blanc, ...TYPO.bouton },
   rond: {
@@ -276,7 +303,12 @@ export const k = creerStyles(() => ({
     borderRadius: RAYON.segment,
     padding: ESPACE.xs,
   },
-  segBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: RAYON.segmentInterieur },
+  segBtn: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: RAYON.segmentInterieur,
+  },
   segOn: { backgroundColor: C.noir },
   segTxt: { ...TYPO.boutonPetit, color: C.muted },
   visage: {
