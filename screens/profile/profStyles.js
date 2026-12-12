@@ -153,6 +153,9 @@ export const profStyles = creerStyles(() => ({
   // Primary full-width button
   primaryBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
   primaryBtnDisabled: { opacity: 0.45 },
+  // Seule action d'une fenêtre (Confirmer la langue, Ouvrir Pearl Delivery) : bouton plein vert fluo.
+  boutonPlein: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  boutonPleinTxt: { color: MARCHE.blanc },
   primaryBtnTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
 
   // Picker rows (language / currency)
@@ -164,7 +167,7 @@ export const profStyles = creerStyles(() => ({
   pickerSub: { fontSize: 12, color: THEME.faint, marginTop: 2, fontWeight: '600' },
 
   // Sheet footer (confirm button area)
-  sheetFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 34 : 16 + INSET_BAS },
+  sheetFooter: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 34 : 16 + INSET_BAS },
 
   // Driver info modal hero
   driverHero: { alignItems: 'center', marginBottom: 24 },
@@ -261,7 +264,7 @@ export const profStyles = creerStyles(() => ({
   addrEmpty: { alignItems: 'center', paddingVertical: 44 },
   addrEmptyIcon: { width: 58, height: 58, borderRadius: 16, borderWidth: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addrEmptyTxt: { fontSize: 14, fontWeight: '700', color: THEME.muted },
-  addrFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 30 : 16 + INSET_BAS, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
+  addrFooter: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 30 : 16 + INSET_BAS, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
   addrTypeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.champ, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
   addrTypeBtnOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   addrTypeBtnTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 8 },
@@ -274,10 +277,10 @@ export const profStyles = creerStyles(() => ({
   pastilleTxt: { color: MARCHE.blanc, fontWeight: '800', fontSize: 12, fontVariant: ['tabular-nums'] },
 
   // Contenu défilant des fenêtres plein écran
-  modalContenu: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24 },
-  modalContenuLong: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 40 },
-  modalContenuForm: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 20 },
-  modalContenuListe: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 20 },
+  modalContenu: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 24 },
+  modalContenuLong: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 40 },
+  modalContenuForm: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 20 },
+  modalContenuListe: { paddingHorizontal: TAILLES.marge, paddingTop: 16, paddingBottom: 20 },
   modalCentre: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   pickerIcone: { marginRight: 12 },
   pickerCorps: { flex: 1, minWidth: 0 },
