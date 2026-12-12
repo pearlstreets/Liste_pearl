@@ -2,7 +2,7 @@
 // Les champs sont repris du profil à chaque ouverture ; l'enregistrement
 // (serveur puis appareil) reste dans ProfileScreen via `onEnregistrer`.
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Platform, KeyboardAvoidingView, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, Platform, KeyboardAvoidingView, ActivityIndicator, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../../components/DeuxEcrans';
@@ -10,6 +10,7 @@ import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { profStyles } from '../profStyles';
 import EnTeteModale from './EnTeteModale';
+import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
 import SecuriteCompte from './SecuriteCompte';
 
 export default function ModaleEditionProfil({ visible, profile, onClose, onDismiss, onEnregistrer }) {
@@ -39,49 +40,54 @@ export default function ModaleEditionProfil({ visible, profile, onClose, onDismi
     if (vivant.current) setEnvoi(false);
   };
 
+  // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
+  const glisser = useGlisserPourFermer(onClose);
+
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
-      <SafeAreaView style={profStyles.modalScreen} edges={[]}>
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-          <EnTeteModale titre={t('profile.editProfile')} onRetour={onClose} />
-          <ScrollView contentContainerStyle={profStyles.modalContenuForm} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-            <View style={profStyles.fieldGroup}>
-              <Text style={profStyles.fieldLabel}>{t('profile.pseudo')}</Text>
-              <TextInput value={pseudo} onChangeText={setPseudo} placeholder={t('profile.pseudoPlaceholder')}
-                placeholderTextColor={THEME.faint} style={profStyles.field} />
-            </View>
+      <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
+        <SafeAreaView style={profStyles.modalScreen} edges={[]}>
+          <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+            <EnTeteModale titre={t('profile.editProfile')} onRetour={onClose} glisser={glisser} />
+            <ScrollView contentContainerStyle={profStyles.modalContenuForm} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+              <View style={profStyles.fieldGroup}>
+                <Text style={profStyles.fieldLabel}>{t('profile.pseudo')}</Text>
+                <TextInput value={pseudo} onChangeText={setPseudo} placeholder={t('profile.pseudoPlaceholder')}
+                  placeholderTextColor={THEME.faint} style={profStyles.field} />
+              </View>
 
-            <View style={profStyles.fieldGroup}>
-              <Text style={profStyles.fieldLabel}>{t('profile.firstName')}</Text>
-              <TextInput value={prenom} onChangeText={setPrenom} placeholder={t('profile.firstNamePlaceholder')}
-                placeholderTextColor={THEME.faint} style={profStyles.field} />
-            </View>
+              <View style={profStyles.fieldGroup}>
+                <Text style={profStyles.fieldLabel}>{t('profile.firstName')}</Text>
+                <TextInput value={prenom} onChangeText={setPrenom} placeholder={t('profile.firstNamePlaceholder')}
+                  placeholderTextColor={THEME.faint} style={profStyles.field} />
+              </View>
 
-            <View style={profStyles.fieldGroup}>
-              <Text style={profStyles.fieldLabel}>{t('profile.lastName')}</Text>
-              <TextInput value={nom} onChangeText={setNom} placeholder={t('profile.lastNamePlaceholder')}
-                placeholderTextColor={THEME.faint} style={profStyles.field} />
-            </View>
+              <View style={profStyles.fieldGroup}>
+                <Text style={profStyles.fieldLabel}>{t('profile.lastName')}</Text>
+                <TextInput value={nom} onChangeText={setNom} placeholder={t('profile.lastNamePlaceholder')}
+                  placeholderTextColor={THEME.faint} style={profStyles.field} />
+              </View>
 
-            <View style={profStyles.fieldGroup}>
-              <Text style={profStyles.fieldLabel}>{t('profile.email')}</Text>
-              <TextInput value={email} onChangeText={setEmail} placeholder={t('profile.emailPlaceholder')} keyboardType="email-address" autoCapitalize="none"
-                placeholderTextColor={THEME.faint} style={profStyles.field} />
-            </View>
+              <View style={profStyles.fieldGroup}>
+                <Text style={profStyles.fieldLabel}>{t('profile.email')}</Text>
+                <TextInput value={email} onChangeText={setEmail} placeholder={t('profile.emailPlaceholder')} keyboardType="email-address" autoCapitalize="none"
+                  placeholderTextColor={THEME.faint} style={profStyles.field} />
+              </View>
 
-            {visible ? <SecuriteCompte /> : null}
+              {visible ? <SecuriteCompte /> : null}
 
-            <View style={profStyles.btnRow}>
-              <TouchableOpacity activeOpacity={0.85} onPress={onClose} style={[profStyles.cancelBtn, profStyles.annulerSecondaire]}>
-                <Text numberOfLines={1} style={[profStyles.cancelBtnTxt, profStyles.annulerSecondaireTxt]}>{t('profile.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity activeOpacity={0.85} onPress={enregistrer} disabled={envoi} style={profStyles.saveBtn}>
-                {envoi ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
-              </TouchableOpacity>
-            </View>
-          </ScrollView>
-        </KeyboardAvoidingView>
-      </SafeAreaView>
+              <View style={profStyles.btnRow}>
+                <TouchableOpacity activeOpacity={0.85} onPress={onClose} style={[profStyles.cancelBtn, profStyles.annulerSecondaire]}>
+                  <Text numberOfLines={1} style={[profStyles.cancelBtnTxt, profStyles.annulerSecondaireTxt]}>{t('profile.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity activeOpacity={0.85} onPress={enregistrer} disabled={envoi} style={profStyles.saveBtn}>
+                  {envoi ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
+        </SafeAreaView>
+      </Animated.View>
     </Modal>
   );
 }

@@ -1,7 +1,7 @@
 // Profil > Langue : choix puis Confirmer (l'app se recharge et rouvre le Profil).
 // Liste partagée avec la page de connexion (components/commun/SelecteurLangue).
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,7 @@ import SelecteurLangue, { estLangueCourante } from '../../../components/commun/S
 import { definirOngletApresRechargement } from '../../../i18n';
 import { profStyles } from '../profStyles';
 import EnTeteModale from './EnTeteModale';
+import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
 
 export default function ModaleLangue({ visible, onClose, onDismiss }) {
   const { t, i18n } = useTranslation();
@@ -34,26 +35,31 @@ export default function ModaleLangue({ visible, onClose, onDismiss }) {
     onClose();
   };
 
+  // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
+  const glisser = useGlisserPourFermer(fermer);
+
   return (
     <Modal onRequestClose={fermer} onDismiss={onDismiss} visible={visible} animationType="slide" onShow={() => setEnAttente(null)}>
-      <SafeAreaView style={profStyles.modalScreen} edges={[]}>
-        <EnTeteModale titre={t('profile.language')} onRetour={fermer} />
-        <SelecteurLangue
-          style={{ flex: 1 }}
-          estChoisie={estChoisie}
-          onChoisir={setEnAttente}
-          styles={{ row: profStyles.pickerRow, rowOn: profStyles.pickerRowOn, flag: profStyles.pickerFlag, label: profStyles.pickerName, labelOn: profStyles.pickerNameOn }}
-          couleurCoche={THEME.terra}
-          contentContainerStyle={profStyles.modalContenu}
-        />
-        <SafeAreaView style={{ backgroundColor: THEME.bg }} edges={[]}>
-          <View style={profStyles.sheetFooter}>
-            <TouchableOpacity activeOpacity={0.85} onPress={confirmer} style={[profStyles.primaryBtn, !enAttente && profStyles.primaryBtnDisabled]}>
-              <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
-            </TouchableOpacity>
-          </View>
+      <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
+        <SafeAreaView style={profStyles.modalScreen} edges={[]}>
+          <EnTeteModale titre={t('profile.language')} onRetour={fermer} glisser={glisser} />
+          <SelecteurLangue
+            style={{ flex: 1 }}
+            estChoisie={estChoisie}
+            onChoisir={setEnAttente}
+            styles={{ row: profStyles.pickerRow, rowOn: profStyles.pickerRowOn, flag: profStyles.pickerFlag, label: profStyles.pickerName, labelOn: profStyles.pickerNameOn }}
+            couleurCoche={THEME.terra}
+            contentContainerStyle={profStyles.modalContenu}
+          />
+          <SafeAreaView style={{ backgroundColor: THEME.bg }} edges={[]}>
+            <View style={profStyles.sheetFooter}>
+              <TouchableOpacity activeOpacity={0.85} onPress={confirmer} style={[profStyles.primaryBtn, !enAttente && profStyles.primaryBtnDisabled]}>
+                <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
+              </TouchableOpacity>
+            </View>
+          </SafeAreaView>
         </SafeAreaView>
-      </SafeAreaView>
+      </Animated.View>
     </Modal>
   );
 }

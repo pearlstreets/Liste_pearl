@@ -110,6 +110,11 @@ export const profStyles = creerStyles(() => ({
   modalScreen: { flex: 1, backgroundColor: THEME.bg },
   modalHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 56, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   modalBack: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  // Avec poignée (glisser vers le bas pour fermer) : poignée au-dessus de la ligne flèche + titre.
+  modalHeaderPoignee: { flexDirection: 'column', alignItems: 'stretch' },
+  modalPoigneeZone: { minHeight: 22, paddingVertical: 4, marginBottom: 4 },
+  modalGlisser: { flex: 1 },
+  modalHeaderLigne: { flexDirection: 'row', alignItems: 'center' },
   modalTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, flex: 1, letterSpacing: -0.4 },
   modalHeaderPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: RAYON.puce, backgroundColor: THEME.terraSoft },
   modalHeaderPillTxt: { fontSize: 12, fontWeight: '600', color: THEME.terraDark },

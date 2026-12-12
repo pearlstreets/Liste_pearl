@@ -1,6 +1,6 @@
 // Profil > Devise : un toucher choisit la devise et ferme la fenêtre.
 import React from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../../components/DeuxEcrans';
@@ -10,6 +10,7 @@ import { useCurrency } from '../../../components/commun/devise';
 import { CURRENCIES } from '../../../data/currencies';
 import { profStyles } from '../profStyles';
 import EnTeteModale from './EnTeteModale';
+import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
 
 export default function ModaleDevise({ visible, onClose, onDismiss }) {
   const { t } = useTranslation();
@@ -22,31 +23,36 @@ export default function ModaleDevise({ visible, onClose, onDismiss }) {
     onClose();
   };
 
+  // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
+  const glisser = useGlisserPourFermer(onClose);
+
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
-      <SafeAreaView style={profStyles.modalScreen} edges={['bottom']}>
-        <EnTeteModale titre={t('profile.currency')} onRetour={onClose} />
-        <FlatList
-          data={CURRENCIES}
-          keyExtractor={(c) => c.code}
-          contentContainerStyle={profStyles.modalContenu}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item: curr }) => {
-            const isSelected = codeCourant === curr.code;
-            return (
-              <TouchableOpacity activeOpacity={0.8} onPress={() => choisir(curr.code)} style={[profStyles.pickerRow, isSelected && profStyles.pickerRowOn]}
-                accessibilityRole="radio" accessibilityState={{ selected: isSelected }}>
-                <Text style={profStyles.pickerFlag}>{curr.flag}</Text>
-                <View style={profStyles.pickerCorps}>
-                  <Text numberOfLines={1} style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn]}>{t(`currencies.${curr.code}`, curr.name)}</Text>
-                  <Text numberOfLines={1} style={profStyles.pickerSub}>{curr.code}</Text>
-                </View>
-                {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} />}
-              </TouchableOpacity>
-            );
-          }}
-        />
-      </SafeAreaView>
+      <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
+        <SafeAreaView style={profStyles.modalScreen} edges={['bottom']}>
+          <EnTeteModale titre={t('profile.currency')} onRetour={onClose} glisser={glisser} />
+          <FlatList
+            data={CURRENCIES}
+            keyExtractor={(c) => c.code}
+            contentContainerStyle={profStyles.modalContenu}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item: curr }) => {
+              const isSelected = codeCourant === curr.code;
+              return (
+                <TouchableOpacity activeOpacity={0.8} onPress={() => choisir(curr.code)} style={[profStyles.pickerRow, isSelected && profStyles.pickerRowOn]}
+                  accessibilityRole="radio" accessibilityState={{ selected: isSelected }}>
+                  <Text style={profStyles.pickerFlag}>{curr.flag}</Text>
+                  <View style={profStyles.pickerCorps}>
+                    <Text numberOfLines={1} style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn]}>{t(`currencies.${curr.code}`, curr.name)}</Text>
+                    <Text numberOfLines={1} style={profStyles.pickerSub}>{curr.code}</Text>
+                  </View>
+                  {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} />}
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </SafeAreaView>
+      </Animated.View>
     </Modal>
   );
 }
