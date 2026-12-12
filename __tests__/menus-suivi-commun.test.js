@@ -262,3 +262,31 @@ describe('rappels Séance du jour et Pesée du matin', () => {
     expect(R.reminderTarget(out[2].content.data).target).toBe('today');
   });
 });
+
+describe('pesée en attente jamais reportée sur un autre jour', () => {
+  test('brouillon du jour affiché : en attente', () => {
+    expect(S.peseeEnAttente('2026-12-12', '2026-12-12', 72.4)).toEqual({
+      date: '2026-12-12',
+      kg: 72.4,
+    });
+  });
+  test('brouillon vide : rien en attente', () => {
+    expect(S.peseeEnAttente('2026-12-12', '2026-12-12', null)).toBeNull();
+  });
+  test('pesée modifiée, jour changé avant 1,5 s, puis sortie : rien écrit sur le nouveau jour', () => {
+    // Suite des rendus de l'écran : chaque rendu repart de la date du rendu précédent.
+    let dateAvant = '2026-12-12';
+    let attente = null;
+    const rendu = (date, kg) => {
+      attente = S.peseeEnAttente(dateAvant, date, kg);
+      dateAvant = date;
+    };
+    rendu('2026-12-12', 72.4); // pesée ajustée
+    expect(attente).toEqual({ date: '2026-12-12', kg: 72.4 });
+    attente = null; // changerJour enregistre la pesée du 12 puis change de jour
+    rendu('2026-12-11', 72.4); // même rendu : ancien brouillon, nouvelle date
+    expect(attente).toBeNull();
+    rendu('2026-12-11', null); // brouillon remis à zéro
+    expect(attente).toBeNull(); // sortie de l'écran : rien à écrire
+  });
+});

@@ -50,6 +50,7 @@ import {
   repasDuPlan,
   repasMange,
   lirePoidsSaisi,
+  peseeEnAttente,
   toutLePlanMange,
   libresDeLaVeille,
   commeHier,
@@ -108,9 +109,12 @@ export default function AujourdhuiScreen({
     enAttente.current = null;
     return x ? Promise.resolve(modifierRef.current((v) => setPoids(v, x.date, x.kg))) : null;
   }, []);
+  const dateDuBrouillon = useRef(date); // jour affiché au rendu précédent
   useEffect(() => {
-    if (brouillonPoids === null) return undefined;
-    enAttente.current = { date, kg: brouillonPoids };
+    const dateAvant = dateDuBrouillon.current;
+    dateDuBrouillon.current = date;
+    enAttente.current = peseeEnAttente(dateAvant, date, brouillonPoids);
+    if (!enAttente.current) return undefined;
     const kg = brouillonPoids;
     const id = setTimeout(() => {
       // Brouillon retiré une fois la pesée écrite (aucun retour visible à l'ancienne valeur).
