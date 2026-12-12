@@ -16,6 +16,21 @@ export const cartStyles = creerStyles(() => ({
   lienCommandes: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: TAILLES.boutonPetit - 8, paddingHorizontal: 12, borderRadius: RAYON.segment, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, gap: 6 },
   lienCommandesTxt: { ...TYPO.boutonPetit, color: THEME.ink, flexShrink: 1 },
   ligneLien: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
+  // Acheter : lien compact « Mes commandes » à droite de la ligne du panier.
+  lienCommandesCompact: { flexDirection: 'row', alignItems: 'center', minHeight: 36, paddingLeft: 8, paddingRight: 2, marginRight: 4, gap: 5, flexShrink: 1, maxWidth: '50%' },
+  lienCommandesCompactTxt: { ...TYPO.detail, fontWeight: '700', color: THEME.ink, flexShrink: 1, textDecorationLine: 'underline' },
+  // Panier vide (Acheter) : une seule ligne, état et cagnotte à gauche, Mes commandes à droite.
+  ligneEtat: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4, minHeight: 44 },
+  ligneEtatGauche: { flex: 1, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginRight: 8 },
+  videLigne: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  videLigneTxt: { ...TYPO.corpsGras, color: THEME.muted },
+  // Panier garni (Acheter) : « Dans le panier (n) · total ».
+  titrePanierBloc: { alignSelf: 'stretch', alignItems: 'flex-start', paddingRight: 8 },
+  titrePanier: { ...TYPO.titreSection, color: THEME.ink },
+  titrePanierTotal: { fontSize: 16, fontWeight: '700', fontStyle: 'normal', color: MARCHE.terra },
+  // Pastille de la cagnotte (affichage seul).
+  puceCagnotte: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: RAYON.petit, backgroundColor: MARCHE.accent, gap: 5, marginTop: 2 },
+  puceCagnotteTxt: { fontSize: 12, fontWeight: '800', color: MARCHE.surAccent },
   // Titre « Dans le panier » au-dessus des boutiques du panier, et ligne courte du panier vide.
   titreSection: { ...TYPO.titreSection, color: THEME.ink, marginHorizontal: TAILLES.marge, marginTop: 8 },
   videCourt: { ...TYPO.corps, color: THEME.muted, marginHorizontal: TAILLES.marge, marginTop: 4, marginBottom: 12 },

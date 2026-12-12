@@ -1,7 +1,21 @@
 {
   "achats": {
     "dansLePanier": "I varukorgen",
-    "aAcheter": "Att köpa"
+    "aAcheter": "Att köpa",
+    "panierVide": "Varukorgen är tom",
+    "videTitre": "Din handling till bästa pris",
+    "videTexte": "Skriv upp det du behöver i Min lista: vi jämför butikerna nära dig.",
+    "remplirListe": "Fyll min lista",
+    "coursesMenus": "Jämför inköpen till mina menyer",
+    "suggestions": "Förslag till dig",
+    "parcourirRayons": "Bläddra bland avdelningar",
+    "economie": "Spara upp till {{montant}} genom att jämföra",
+    "meilleursPrix": "De bästa priserna nära dig",
+    "meilleurPrix": "Bästa pris",
+    "partager": "Dela",
+    "partageEconomie": "Jag sparar upp till {{montant}} på min matkasse genom att jämföra butiker nära mig med Pearl List.",
+    "partageTexte": "Jag jämför priserna på mina inköp i butiker nära mig med Pearl List.",
+    "cagnotte": "Saldo: {{montant}}"
   },
   "favorites": {
     "introuvablesTitre": "Favoriter som inte längre säljs nära dig",

@@ -4,7 +4,7 @@ import { matchProduct, nameMatches, termesDeRecherche, SEUIL_SUR } from "../../l
 import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
 import { allerA } from "../../app/onglets";
 import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
-import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet, separerAuPanier } from "./logiqueAcheter";
+import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet, separerAuPanier, analyseComparaison, estMeilleurPrix, textePartageComparaison } from "./logiqueAcheter";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiques } from "../../lib/shopsCache";
 import { libelleDetail } from "../../lib/libelleDetail";
@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TouchableOpacity, FlatList, ScrollView, Alert, Animated } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ScrollView, Alert, Animated, Share } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -61,6 +61,14 @@ const prodStyles = creerStyles(() => ({
 
   infoBanner: { marginHorizontal: TAILLES.marge, marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: THEME.brandSoft, flexDirection: 'row', alignItems: 'center' },
   infoTxt: { flex: 1, fontSize: 13, color: THEME.ink, fontWeight: '600', marginLeft: 8, lineHeight: 18 },
+  // « À acheter » dans le Panier : bandeau des économies (vert doux) et bouton Partager.
+  gainBanner: { marginHorizontal: TAILLES.marge, marginTop: 12, paddingVertical: 12, paddingLeft: 14, paddingRight: 8, borderRadius: RAYON.carte, backgroundColor: MARCHE.terraSoft, borderWidth: 1, borderColor: MARCHE.reussiContour, flexDirection: 'row', alignItems: 'center' },
+  gainIcone: { width: 36, height: 36, borderRadius: 18, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
+  gainTxt: { flex: 1, ...TYPO.boutonPetit, color: THEME.ink, marginLeft: 10, lineHeight: 19 },
+  gainPartager: { flexDirection: 'row', alignItems: 'center', minHeight: 36, paddingHorizontal: 10, marginLeft: 6, borderRadius: RAYON.bouton, backgroundColor: MARCHE.noir },
+  gainPartagerTxt: { ...TYPO.detail, fontWeight: '700', color: MARCHE.blanc, marginLeft: 6 },
+  badgeMeilleur: { flexDirection: 'row', alignItems: 'center', marginLeft: 8, paddingHorizontal: 6, paddingVertical: 2, borderRadius: RAYON.petit, backgroundColor: MARCHE.accent },
+  badgeMeilleurTxt: { fontSize: 11, fontWeight: '800', color: MARCHE.surAccent, marginLeft: 3 },
 
   card: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginHorizontal: TAILLES.marge, marginTop: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   cardOn: { borderColor: THEME.brand, borderWidth: 2 },
@@ -181,7 +189,11 @@ const prodStyles = creerStyles(() => ({
 // articles déjà au panier non proposés une deuxième fois).
 // Rapprochement sûr entre un article de la liste et les lignes du panier.
 const trouverAuPanier = (noms, lignes) => matchProduct(noms, lignes, { seuil: SEUIL_SUR });
-const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, masquerBarreLocale = false, enSection = false } = {}) => {
+// onEtat({ pret, nbAAcheter, nbBoutiques, economie }) : état de « À acheter » (enSection) remonté au Panier, qui
+// en déduit sa disposition (état vide unique, ordre des parties). Appelé seulement quand il change.
+const ANALYSE_VIDE = { meilleurs: {}, economie: 0, compares: 0 };
+const LIEN_APP = 'https://pearlstreets.com/list';
+const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, masquerBarreLocale = false, enSection = false, onEtat = null } = {}) => {
   const { t } = useTranslation();
   const estFocus = useIsFocused();
   const visible = estFocus && actif !== false;
@@ -254,6 +266,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   const strat = (strategy === 'fast' && !DELAIS_CONNUS) ? 'balanced' : strategy;
   const [loading,setLoading]=React.useState(true);
   const [groups,setGroups]=React.useState([]);   // [{name,distance,time,deliveryFee,products:[{title,qty,price}],subtotal,grandTotal}]
+  // Articles de la liste encore à acheter (null : pas encore lus) et comparaison des prix réels.
+  const [nbAAcheter,setNbAAcheter]=React.useState(null);
+  const [comparaison,setComparaison]=React.useState(ANALYSE_VIDE);
   const [summary,setSummary]=React.useState({price:0,time:0,shops:0});
   const [unmatchedNames,setUnmatchedNames]=React.useState([]); // articles de la liste sans correspondance dans les vraies boutiques
   // Vrais shops product_purchase Pearl Streets (null = pas encore chargé → fallback échantillon)
@@ -617,7 +632,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     });
     const priceTotal=groups.reduce((a,g)=>a+g.grandTotal,0);
     const time=(mode==='collect')?groups.reduce((a,g)=>a+parseMin(g.time),0):Math.max(...groups.map(g=>parseMin(g.time)),0);
-    return {groups,summary:{price:priceTotal,time,shops:groups.length},unmatched};
+    return {groups,summary:{price:priceTotal,time,shops:groups.length},unmatched,inv};
   };
 
   // Damerau-Levenshtein distance for fuzzy matching
@@ -714,6 +729,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         signatureAuPanierRef.current=rep.signature;
         items=rep.aAcheter;
       }
+      setNbAAcheter(Array.isArray(items)?items.length:0);
       // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque article est donc
       // aussi cherché auprès du serveur (4 requêtes à la fois). On attend 2 s au plus (recherches déjà en cache :
       // immédiat) ; le reste s'ajoute aux boutiques dès qu'il arrive. Les boutiques enrichies remplacent
@@ -728,8 +744,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
           if (enrichi !== realShops) { relance=true; setRealShops(enrichi); return; }
         }
       }
-      const {groups,summary,unmatched}=buildProposal(items);
+      const {groups,summary,unmatched,inv}=buildProposal(items);
       setGroups(groups); setSummary(summary);
+      setComparaison(enSection ? analyseComparaison(inv) : ANALYSE_VIDE);
       setUnmatchedNames(Array.isArray(unmatched) ? unmatched : []);
       // Par DÉFAUT : on résout chaque article trouvé vers le VRAI produit le plus
       // proche de la boutique (nom, prix, image réels) et on l'affiche pré-coché.
@@ -765,7 +782,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       });
       setPopupSelectedItems(picked);
       setCheckedShops(csAuto);
-    }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); }
+    }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); setComparaison(ANALYSE_VIDE); }
     finally{ if(!relance) setLoading(false); }
   },[mode,strat,realShops,enSection]);
 
@@ -898,6 +915,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     try { await rayerDansLaListe(nomsDeListe(pousses)); } catch {}
     try { await AsyncStorage.setItem(KEY_SELECTED, JSON.stringify([])); } catch {}
     setGroups([]); setSummary({price:0,time:0,shops:0});
+    setNbAAcheter(0); setComparaison(ANALYSE_VIDE);
     setShowingDefaults(true);
     setCartPushed(true);
     setCheckedShops({});
@@ -974,6 +992,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         try {
           await AsyncStorage.setItem(KEY_SELECTED, JSON.stringify([]));
           setGroups([]); setSummary({price:0,time:0,shops:0});
+          setNbAAcheter(0); setComparaison(ANALYSE_VIDE);
           setPopupSelectedItems([]); setCheckedShops({});
           setShowingDefaults(true);
           setFeuille(null);
@@ -985,6 +1004,26 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   const fermerFeuille = () => setFeuille(null);
   // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
   const glisserFeuille = useGlisserPourFermer(fermerFeuille);
+  // État remonté au Panier (enSection) : seulement quand une valeur change.
+  const onEtatRef = React.useRef(onEtat);
+  onEtatRef.current = onEtat;
+  const nbBoutiquesAffichees = shopsAffiches.length;
+  const economie = comparaison.economie;
+  React.useEffect(() => {
+    if (!enSection || typeof onEtatRef.current !== 'function') return;
+    try { onEtatRef.current({ pret: nbAAcheter !== null, nbAAcheter: nbAAcheter || 0, nbBoutiques: nbBoutiquesAffichees, economie }); } catch {}
+  }, [enSection, nbAAcheter, nbBoutiquesAffichees, economie]);
+  // Dans le Panier, rien à comparer : ni réglages, ni état vide ici (le Panier montre un seul état vide).
+  const rienAComparer = enSection && nbAAcheter === 0;
+  const montrerReglages = !enSection || (nbAAcheter > 0 && (loading || realShops === null || groups.length > 0));
+  const montrerGain = enSection && !loading && nbBoutiquesAffichees > 0;
+  const gainVisible = economie >= 0.5;
+  const partagerComparaison = async () => {
+    const phrase = gainVisible
+      ? t('achats.partageEconomie', { montant: fmtPrice(economie), defaultValue: "J'économise jusqu'à {{montant}} sur mes courses en comparant les boutiques près de chez moi avec Pearl List." })
+      : t('achats.partageTexte', 'Je compare les prix de mes courses dans les boutiques près de chez moi avec Pearl List.');
+    try { await Share.share({ message: textePartageComparaison(phrase, LIEN_APP) }); } catch {}
+  };
   const nbPastille = new Set((Array.isArray(popupSelectedItems) ? popupSelectedItems : []).map(si => si.shop).filter(Boolean)).size;
   const basFeuille = Math.max(24, INSET_BAS + 12);
 
@@ -1161,7 +1200,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         extraData={[checkedShops, popupSelectedItems, infosShops, favShops, mode, favProductNames]}
         ListHeaderComponent={(
           <View>
-            {/* Une ligne de réglages : mode de réception + Options (stratégie, vider). */}
+            {/* Une ligne de réglages : mode de réception + Options (stratégie, vider), seulement quand il y a à comparer. */}
+            {montrerReglages ? (
             <View style={[prodStyles.reglages, sansTitre && { marginTop: 8 }]}>
               <View style={prodStyles.segmentLigne}>
                 <TouchableOpacity activeOpacity={0.8} onPress={()=>setMode("collect")} style={[prodStyles.segBtn, mode==="collect" && prodStyles.segBtnOn]}
@@ -1182,6 +1222,26 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
                 <Text style={[prodStyles.optionsTxt, strat !== 'balanced' && { color: MARCHE.blanc }]} numberOfLines={1}>{t('productsScreen.options', 'Options')}</Text>
               </TouchableOpacity>
             </View>
+            ) : null}
+
+            {/* Résultat de la comparaison (Panier) : économie possible si connue, et partage. */}
+            {montrerGain ? (
+              <View style={prodStyles.gainBanner}>
+                <View style={prodStyles.gainIcone}>
+                  <Ionicons name={gainVisible ? 'trending-down' : 'sparkles'} size={18} color={MARCHE.terra} />
+                </View>
+                <TexteEquilibre style={prodStyles.gainTxt}>
+                  {gainVisible
+                    ? t('achats.economie', { montant: fmtPrice(economie), defaultValue: "Jusqu'à {{montant}} d'économies en comparant" })
+                    : t('achats.meilleursPrix', 'Les meilleurs prix près de chez vous')}
+                </TexteEquilibre>
+                <TouchableOpacity activeOpacity={0.85} onPress={partagerComparaison} style={prodStyles.gainPartager}
+                  accessibilityRole="button" accessibilityLabel={t('achats.partager', 'Partager')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+                  <Ionicons name="share-social-outline" size={15} color={MARCHE.blanc} />
+                  <Text style={prodStyles.gainPartagerTxt} numberOfLines={1}>{t('achats.partager', 'Partager')}</Text>
+                </TouchableOpacity>
+              </View>
+            ) : null}
 
             {/* Rien de choisi : invite à choisir les produits pour voir le prix. */}
             {realShops !== null && groups.length > 0 && popupSelectedItems.length === 0 ? (
@@ -1263,6 +1323,12 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
                             <View style={prodStyles.pickedPriceRow}>
                               <Text style={prodStyles.pickedPrice}>{fmtPrice(selectedItem.price)}</Text>
                               {selectedItem.unitPrice ? <Text style={prodStyles.pickedUnit}>{selectedItem.unitPrice}</Text> : null}
+                              {enSection && estMeilleurPrix(selectedItem, comparaison.meilleurs) ? (
+                                <View style={prodStyles.badgeMeilleur} accessibilityLabel={t('achats.meilleurPrix', 'Meilleur prix')}>
+                                  <Ionicons name="trophy" size={10} color={MARCHE.surAccent} />
+                                  <Text style={prodStyles.badgeMeilleurTxt} numberOfLines={1}>{t('achats.meilleurPrix', 'Meilleur prix')}</Text>
+                                </View>
+                              ) : null}
                               <TouchableOpacity onPress={() => toggleProductFav(selectedItem)} style={prodStyles.pickedFav}
                                 accessibilityRole="button" accessibilityLabel={`${t('tabs.favorites')} ${selectedItem.name}`} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                                 <Ionicons name={favProductNames.has(selectedItem.name) ? "heart" : "heart-outline"} size={18} color={favProductNames.has(selectedItem.name) ? THEME.danger : THEME.faint} />
@@ -1324,7 +1390,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
           );
         }}
         ListEmptyComponent={
-          (loading || realShops === null) ? (
+          rienAComparer ? null : (loading || realShops === null) ? (
             <SqueletteComparer />
           ) : (
           <View style={prodStyles.empty}>

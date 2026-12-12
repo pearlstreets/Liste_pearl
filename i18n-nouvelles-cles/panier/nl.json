@@ -1,7 +1,21 @@
 {
   "achats": {
     "dansLePanier": "In je winkelmand",
-    "aAcheter": "Nog te kopen"
+    "aAcheter": "Nog te kopen",
+    "panierVide": "Winkelwagen leeg",
+    "videTitre": "Je boodschappen voor de beste prijs",
+    "videTexte": "Zet wat je nodig hebt in Mijn lijst: wij vergelijken de winkels bij jou in de buurt.",
+    "remplirListe": "Mijn lijst vullen",
+    "coursesMenus": "Boodschappen van mijn menu's vergelijken",
+    "suggestions": "Suggesties voor jou",
+    "parcourirRayons": "Afdelingen bekijken",
+    "economie": "Bespaar tot {{montant}} door te vergelijken",
+    "meilleursPrix": "De beste prijzen bij jou in de buurt",
+    "meilleurPrix": "Beste prijs",
+    "partager": "Delen",
+    "partageEconomie": "Ik bespaar tot {{montant}} op mijn boodschappen door winkels in de buurt te vergelijken met Pearl List.",
+    "partageTexte": "Ik vergelijk de prijzen van mijn boodschappen in winkels in de buurt met Pearl List.",
+    "cagnotte": "Tegoed: {{montant}}"
   },
   "favorites": {
     "introuvablesTitre": "Favorieten die niet meer in de buurt verkocht worden",

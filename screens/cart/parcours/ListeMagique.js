@@ -1,9 +1,9 @@
-// « Votre liste magique » dans le panier : bouton « Ajouter des produits »
-// (écran Rayons) puis, par rayon, un carrousel des produits habituels de
-// l'utilisateur, tirés de ses commandes réelles et de ses favoris. Sans
-// historique : « Retrouvez ici vos futurs produits habituels. » puis les
-// produits des rayons (l'API ne donne aucun chiffre de ventes, donc jamais
-// de « meilleures ventes »).
+// « Suggestions pour vous » dans le panier (un seul bloc, ancienne « liste
+// magique » et « Produits du rayon ») : par rayon, un carrousel des produits
+// habituels de l'utilisateur, tirés de ses commandes réelles et de ses favoris ;
+// sans historique, les produits des rayons (l'API ne donne aucun chiffre de
+// ventes, donc jamais de « meilleures ventes »). « Voir plus » ouvre ses
+// produits préférés, « Parcourir les rayons » l'écran Rayons.
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +23,6 @@ import {
 } from '../../shop/rayons/useRayons';
 import { rayonsDuPanier, panierNonVide } from './rayonsPanier';
 import { ps } from './styles';
-import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 const MAX_RAYONS = 3;
 const MAX_CARTES = 8;
@@ -70,18 +69,11 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
 
   return (
     <View style={[{ paddingHorizontal: TAILLES.marge }, style]}>
-      <TouchableOpacity
-        onPress={() => onOuvrirRayons({})}
-        activeOpacity={0.9}
-        style={[ps.btnBlanc, { marginTop: 4 }]}
-        accessibilityRole="button"
-      >
-        <Ionicons name="add" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
-        <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('rayons.ajouterProduits')}</Text>
-      </TouchableOpacity>
-
       <View style={[ps.sectionHead, { marginTop: 24 }]}>
-        <Text style={[ps.sectionTitre, { flexShrink: 1 }]} numberOfLines={1}>{t('rayons.listeMagique')}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
+          <Ionicons name="sparkles" size={18} color={MARCHE.terra} style={{ marginRight: 6 }} />
+          <Text style={[ps.sectionTitre, { flexShrink: 1 }]} numberOfLines={1}>{t('achats.suggestions', 'Suggestions pour vous')}</Text>
+        </View>
         <TouchableOpacity
           onPress={() => onOuvrirRayons({ puce: 'preferes' })}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -92,22 +84,6 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
       </View>
       {chargement || !pret ? (
         <ActivityIndicator style={{ marginTop: 16 }} color={THEME.ink} />
-      ) : null}
-      {pret && !habituels.length ? (
-        <View style={[ps.aide, { marginTop: 12 }]}>
-          <Ionicons name="sparkles-outline" size={20} color={THEME.ink} />
-          <TexteEquilibre
-            style={[
-              ps.aideTxt,
-              { flex: 1, marginLeft: 12, marginTop: 0, fontSize: 13.5, color: THEME.ink },
-            ]}
-          >
-            {t('rayons.futursHabituels')}
-          </TexteEquilibre>
-        </View>
-      ) : null}
-      {pret && !habituels.length && groupes.length ? (
-        <Text style={[ps.periode, { marginTop: 16 }]}>{t('rayons.produitsDuRayon')}</Text>
       ) : null}
       {pret
         ? groupes.map((g) => (
@@ -157,6 +133,16 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
             </View>
           ))
         : null}
+      {/* Action explicite : tout le catalogue, rayon par rayon. */}
+      <TouchableOpacity
+        onPress={() => onOuvrirRayons({})}
+        activeOpacity={0.9}
+        style={[ps.btnBlanc, { marginTop: pret && groupes.length ? 4 : 12 }]}
+        accessibilityRole="button"
+      >
+        <Ionicons name="grid-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+        <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('achats.parcourirRayons', 'Parcourir les rayons')}</Text>
+      </TouchableOpacity>
     </View>
   );
 }

@@ -5,6 +5,7 @@ import { plafonner, ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus
 import { clearCart, placeOrder, getMarketplaceOrderStatuses } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
+import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
 import { fetchPhotonSuggestions } from "../../lib/photon";
 import { COUNTRIES } from "../../lib/countries";
 
@@ -99,11 +100,27 @@ const SEARCH_MAP = require('../../data/search-map.json');
 // écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
 const LISTE_VIDE = [];
 const CACHE_VUE = { display: 'none' };
-const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 }) => {
+// aAcheterVide : Acheter montre son état vide unique (rien au panier ni à
+// comparer) : pas de ligne « Panier vide » en plus.
+const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0, aAcheterVide = false }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice } = useCurrency();
   const navigation = useNavigation();
   const [cartItems, setCartItems] = React.useState([]);
+  // Solde de la cagnotte (connecté) : lu une fois, puis relu par CAGNOTTE_CHANGE.
+  // Affichage seul (pastille) ; hors ligne ou nul : rien n'est montré.
+  const [soldeCagnotte, setSoldeCagnotte] = React.useState(0);
+  React.useEffect(() => {
+    if (!isAuth) { setSoldeCagnotte(0); return undefined; }
+    let vivant = true;
+    lireCagnotte()
+      .then((c) => { if (vivant) setSoldeCagnotte(c && Number(c.solde) > 0 ? Number(c.solde) : 0); })
+      .catch(() => {});
+    const sub = DeviceEventEmitter.addListener(CAGNOTTE_CHANGE, (c) => {
+      if (vivant && c) setSoldeCagnotte(Number(c.solde) > 0 ? Number(c.solde) : 0);
+    });
+    return () => { vivant = false; sub.remove(); };
+  }, [isAuth]);
   const [orderVisible, setOrderVisible] = React.useState(false);
   const [confirmVisible, setConfirmVisible] = React.useState(false);
   // Popup intégrée (design app) affichée AU-DESSUS de la feuille Confirmer.
@@ -1389,6 +1406,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <Ionicons name="chevron-back" size={16} color={THEME.ink} />
       <Text style={cartStyles.lienCommandesTxt} numberOfLines={1}>{t('tabs.cart')}</Text>
     </TouchableOpacity>
+  ) : integre ? (
+    // Dans Acheter : petit lien à droite de la ligne du panier (plus de ligne à lui seul).
+    <TouchableOpacity activeOpacity={0.8} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandesCompact}
+      accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 4 }}>
+      <Ionicons name="receipt-outline" size={16} color={THEME.ink} />
+      <Text style={cartStyles.lienCommandesCompactTxt} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
+    </TouchableOpacity>
   ) : (
     <TouchableOpacity activeOpacity={0.8} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandes}
       accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
@@ -1397,6 +1421,16 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <Ionicons name="chevron-forward" size={16} color={THEME.muted} />
     </TouchableOpacity>
   );
+  // Pastille « Cagnotte : X » (affichage seul, rien ne se passe au toucher).
+  const puceCagnotte = soldeCagnotte > 0 ? (
+    <View style={cartStyles.puceCagnotte} accessible accessibilityLabel={t('achats.cagnotte', { montant: fmtPrice(soldeCagnotte), defaultValue: 'Cagnotte : {{montant}}' })}>
+      <Ionicons name="wallet" size={14} color={MARCHE.surAccent} />
+      <Text style={cartStyles.puceCagnotteTxt} numberOfLines={1}>{t('achats.cagnotte', { montant: fmtPrice(soldeCagnotte), defaultValue: 'Cagnotte : {{montant}}' })}</Text>
+    </View>
+  ) : null;
+  // Titre du panier garni (Acheter) : « Dans le panier (n) · total ».
+  const nbArticlesPanier = cartItems.reduce((s, it) => s + (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
+  const totalTousArticles = cartItems.reduce((s, it) => s + (Number(it && it.price) || 0) * (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
   const listeCommandes = <ListeCommandes commandes={mesCommandes} t={t} fmtPrice={fmtPrice} />;
   // Suivi après commande et détail d'une commande : montés dans les deux
   // rendus (panier vide ou non), au même endroit, pour ne pas les démonter
@@ -1428,9 +1462,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length || pied ? { marginTop: 8 } : null} />
     </View>
   );
-  const titreDansLePanier = pied ? (
-    <Text style={cartStyles.titreSection} numberOfLines={1}>{t('achats.dansLePanier', 'Dans le panier')}</Text>
-  ) : null;
 
   // Feuilles du bas : toucher le haut ou glisser vers le bas ferme (même geste partout).
   const glisserConfirm = useGlisserPourFermer(() => setConfirmVisible(false));
@@ -1447,13 +1478,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   ) : null;
 
   if (cartItems.length === 0) {
-    // Avec « À acheter » dessous : une ligne courte, la suite est le contenu principal.
-    const enTeteVide = !panierLu ? <SquelettePanier /> : pied ? (
-      <View>
-        {titreDansLePanier}
-        <TexteEquilibre style={cartStyles.videCourt}>{t('cart.emptyCart')}</TexteEquilibre>
-      </View>
-    ) : (
+    // Avec « À acheter » dessous : la ligne du haut (« Panier vide », cagnotte, Mes commandes) suffit.
+    const enTeteVide = !panierLu ? <SquelettePanier /> : pied ? null : (
       <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
         <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
         {integre ? null : <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>}
@@ -1484,7 +1510,23 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
             </View>
           </View>
           )}
-          <View style={cartStyles.ligneLien}>{lienCommandes}</View>
+          {integre && vue === 'panier' ? (
+            // Une seule ligne : état du panier (rien si l'état vide d'Acheter est montré) et cagnotte à gauche, Mes commandes à droite.
+            <View style={cartStyles.ligneEtat}>
+              <View style={cartStyles.ligneEtatGauche}>
+                {panierLu && !aAcheterVide ? (
+                  <View style={cartStyles.videLigne}>
+                    <Ionicons name="bag-handle-outline" size={16} color={THEME.muted} />
+                    <Text style={cartStyles.videLigneTxt} numberOfLines={1}>{t('achats.panierVide', 'Panier vide')}</Text>
+                  </View>
+                ) : null}
+                {puceCagnotte}
+              </View>
+              {lienCommandes}
+            </View>
+          ) : (
+            <View style={cartStyles.ligneLien}>{lienCommandes}</View>
+          )}
           {vue === 'commandes' ? listeCommandes : null}
           {/* Liste gardée montée sous Mes commandes : « À acheter » garde son état. */}
           <View style={[cartStyles.screen, vue === 'commandes' && CACHE_VUE]}>
@@ -1652,9 +1694,18 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <View style={cartStyles.header}>
         <View style={cartStyles.headerRow}>
           <View style={{ flex: 1, alignItems: 'flex-start' }}>
-            {/* Dans Acheter, le segment « Panier » sert déjà de titre : lien Mes commandes et poubelle. */}
-            {integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
+            {/* Dans Acheter : « Dans le panier (n) · total » et la cagnotte ; Mes commandes et la poubelle à droite. */}
+            {integre && vue === 'panier' ? (
+              <View style={cartStyles.titrePanierBloc}>
+                <Text style={cartStyles.titrePanier} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                  {`${t('achats.dansLePanier', 'Dans le panier')} (${nbArticlesPanier})`}
+                  <Text style={cartStyles.titrePanierTotal}>{` · ${fmtPrice(totalTousArticles)}`}</Text>
+                </Text>
+                {puceCagnotte}
+              </View>
+            ) : integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
+          {integre && vue === 'panier' ? lienCommandes : null}
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
             <Ionicons name="trash-outline" size={19} color={THEME.danger} />
@@ -1672,7 +1723,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
         keyExtractor={(item, i) => item.shop + i}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
-        ListHeaderComponent={titreDansLePanier}
         ListFooterComponent={piedListe}
         renderItem={({ item: group }) => {
           const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
