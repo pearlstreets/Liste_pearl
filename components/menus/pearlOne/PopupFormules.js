@@ -1,5 +1,5 @@
-// Pop-up de proposition d'abonnement Pearl One : trois formules en cartes, la formule du milieu mise en avant,
-// tarif de lancement, prix ensuite, garantie, et un bouton qui ouvre la page d'abonnement du site
+// Pop-up de proposition d'abonnement Pearl One : trois formules en onglets (la formule du milieu mise en avant), prix en grand,
+// prix ensuite et garantie en petit, avantages clés, « Tout comparer » repliable, et un bouton qui ouvre la page d'abonnement du site
 // (paiement sur le site, même compte). Ouvert par ouvrirPopupFormules(raison) depuis une fonction réservée.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -40,21 +40,29 @@ const ouvrirUrl = (url) => {
     .catch(() => null);
 };
 
-const Carte = memo(function Carte({ f, langue, t, choisie, recommandee, actuelle, onPress }) {
+const MAX_CLES = 6; // avantages cités sous le prix : le reste est dans « Tout comparer »
+
+function Coche({ l, t }) {
+  return (
+    <View style={s.ligne}>
+      <Ionicons name="checkmark" size={15} color={T.ink} style={s.coche} />
+      <Text style={s.ligneTxt}>{t(`formules.av.${l.cle}`, l.params)}</Text>
+    </View>
+  );
+}
+
+/** Formule choisie : prix en grand, prix ensuite et garantie en petit, 5 avantages clés. */
+const Detail = memo(function Detail({ f, langue, t, recommandee, actuelle }) {
   const duree = dureeGarantie(f.garantieMois);
   const lancement = f.lancementActif && f.prixBase > f.prix;
   const date = lancement ? formaterDate(f.lancementJusquAu, langue) : '';
   const mois = t('formules.moisCourt');
-  const lignes = lignesAvantages(f.avantages, langue);
+  const lignes = lignesAvantages(f.avantages, langue).slice(0, MAX_CLES);
+  const garantie = duree
+    ? t('formules.garantie', { duree: t(`formules.${duree.cle}`, { count: duree.count }) })
+    : '';
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.9}
-      accessibilityRole="radio"
-      accessibilityState={{ selected: choisie }}
-      accessibilityLabel={`${f.nom}, ${formaterPrix(f.prix, langue)}${mois}`}
-      style={[s.carte, recommandee && s.carteReco, choisie && s.carteOn]}
-    >
+    <View style={s.detail} accessibilityRole="tabpanel">
       <View style={s.entete}>
         <Text style={s.nom} numberOfLines={1} maxFontSizeMultiplier={1.3}>
           {f.nom}
@@ -68,9 +76,6 @@ const Carte = memo(function Carte({ f, langue, t, choisie, recommandee, actuelle
             <Text style={[s.badgeTxt, { color: '#fff' }]}>{t('formules.recommandee')}</Text>
           </View>
         ) : null}
-        <View style={[s.radio, choisie && s.radioOn]}>
-          {choisie ? <Ionicons name="checkmark" size={14} color="#fff" /> : null}
-        </View>
       </View>
       <View style={s.prixLigne}>
         <Text style={s.prix} maxFontSizeMultiplier={1.2}>
@@ -80,25 +85,36 @@ const Carte = memo(function Carte({ f, langue, t, choisie, recommandee, actuelle
       </View>
       {lancement ? (
         <Text style={s.note}>
-          {t('formules.lancement', {
-            prix: `${formaterPrix(f.prix, langue)}${mois}`,
-            base: `${formaterPrix(f.prixBase, langue)}${mois}`,
-            date,
-          })}
-          {duree
-            ? ` ${t('formules.garantie', { duree: t(`formules.${duree.cle}`, { count: duree.count }) })}`
-            : ''}
+          {t('formules.puis', { base: `${formaterPrix(f.prixBase, langue)}${mois}`, date })}
         </Text>
       ) : null}
+      {garantie ? <Text style={s.note}>{garantie}</Text> : null}
       <View style={s.liste}>
         {lignes.map((l) => (
-          <View key={l.cle} style={s.ligne}>
-            <Ionicons name="checkmark" size={15} color={T.ink} style={s.coche} />
-            <Text style={s.ligneTxt}>{t(`formules.av.${l.cle}`, l.params)}</Text>
-          </View>
+          <Coche key={l.cle} l={l} t={t} />
         ))}
       </View>
-    </TouchableOpacity>
+    </View>
+  );
+});
+
+/** « Tout comparer » : tous les avantages de chaque formule. */
+const Comparaison = memo(function Comparaison({ formules, langue, t }) {
+  const mois = t('formules.moisCourt');
+  return (
+    <View style={s.compare}>
+      {formules.map((f) => (
+        <View key={f.code} style={s.compareBloc}>
+          <Text style={s.compareNom}>
+            {f.nom}
+            <Text style={s.compareMois}>{`  ${formaterPrix(f.prix, langue)}${mois}`}</Text>
+          </Text>
+          {lignesAvantages(f.avantages, langue).map((l) => (
+            <Coche key={l.cle} l={l} t={t} />
+          ))}
+        </View>
+      ))}
+    </View>
   );
 });
 
@@ -110,11 +126,13 @@ export function PopupFormules({ visible, raison, onClose }) {
   const [formules, setFormules] = useState(null); // null = chargement
   const [actuelle, setActuelle] = useState(null);
   const [code, setCode] = useState(null);
+  const [tout, setTout] = useState(false);
 
   useEffect(() => {
     if (!visible) return undefined;
     let vivant = true;
     setFormules(null);
+    setTout(false);
     chargerFormules()
       .then((l) => {
         if (!vivant) return;
@@ -181,20 +199,61 @@ export function PopupFormules({ visible, raison, onClose }) {
         </View>
       ) : null}
       {formules && !formules.length ? <Text style={s.muet}>{t('formules.erreur')}</Text> : null}
-      <View accessibilityRole="radiogroup">
-        {liste.map((f) => (
-          <Carte
-            key={f.code}
-            f={f}
-            langue={langue}
-            t={t}
-            choisie={f.code === code}
-            recommandee={f.code === reco && liste.length > 1}
-            actuelle={f.code === actuelle}
-            onPress={() => setCode(f.code)}
-          />
-        ))}
-      </View>
+      {liste.length ? (
+        <View style={s.onglets} accessibilityRole="tablist">
+          {liste.map((f) => {
+            const on = f.code === code;
+            return (
+              <TouchableOpacity
+                key={f.code}
+                onPress={() => setCode(f.code)}
+                activeOpacity={0.85}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                accessibilityLabel={`${f.nom}, ${formaterPrix(f.prix, langue)}${t('formules.moisCourt')}`}
+                style={[s.onglet, on && s.ongletOn]}
+              >
+                <Text
+                  style={[s.ongletNom, on && s.ongletTxtOn]}
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.2}
+                >
+                  {f.nom}
+                </Text>
+                <Text
+                  style={[s.ongletPrix, on && s.ongletTxtOn]}
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.2}
+                >
+                  {formaterPrix(f.prix, langue)}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      ) : null}
+      {choisie ? (
+        <Detail
+          f={choisie}
+          langue={langue}
+          t={t}
+          recommandee={choisie.code === reco && liste.length > 1}
+          actuelle={choisie.code === actuelle}
+        />
+      ) : null}
+      {liste.length > 1 ? (
+        <TouchableOpacity
+          onPress={() => setTout((v) => !v)}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: tout }}
+          style={s.toutBtn}
+        >
+          <Text style={s.toutTxt}>{t(tout ? 'formules.reduire' : 'formules.comparer')}</Text>
+          <Ionicons name={tout ? 'chevron-up' : 'chevron-down'} size={16} color={T.ink} />
+        </TouchableOpacity>
+      ) : null}
+      {tout && liste.length > 1 ? <Comparaison formules={liste} langue={langue} t={t} /> : null}
     </Feuille>
   );
 }
@@ -233,19 +292,41 @@ export function PopupFormulesHost() {
 export default PopupFormules;
 
 const s = StyleSheet.create({
-  intro: { fontSize: 14, lineHeight: 20, color: T.muted, marginBottom: 14 },
+  intro: { fontSize: 14, lineHeight: 20, color: T.muted, marginBottom: 12 },
   centre: { alignItems: 'center', paddingVertical: 28 },
   muet: { marginTop: 10, fontSize: 13, lineHeight: 19, color: T.muted },
-  carte: {
-    backgroundColor: T.card,
-    borderWidth: 1,
-    borderColor: T.border,
-    borderRadius: TAILLES.rayonCarte,
-    padding: 16,
-    marginBottom: 12,
+  onglets: {
+    flexDirection: 'row',
+    backgroundColor: T.subtle,
+    borderRadius: 16,
+    padding: 4,
   },
-  carteReco: { backgroundColor: T.subtle },
-  carteOn: { borderWidth: 2, borderColor: T.noir, padding: 15 },
+  onglet: {
+    flex: 1,
+    minHeight: 52,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+    paddingVertical: 6,
+  },
+  ongletOn: { backgroundColor: T.noir },
+  ongletNom: { fontSize: 13.5, fontWeight: '700', color: T.ink },
+  ongletPrix: { fontSize: 12, color: T.muted, marginTop: 1 },
+  ongletTxtOn: { color: '#fff' },
+  detail: { paddingTop: 16, paddingBottom: 4 },
+  toutBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+    marginTop: 4,
+  },
+  toutTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 6 },
+  compare: { borderTopWidth: 1, borderTopColor: T.border, paddingTop: 4, marginBottom: 8 },
+  compareBloc: { paddingTop: 12 },
+  compareNom: { fontSize: 15, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  compareMois: { fontSize: 13, fontWeight: '400', color: T.muted },
   entete: { flexDirection: 'row', alignItems: 'center' },
   nom: { flexShrink: 1, fontSize: 19, fontWeight: '700', color: T.ink, fontFamily: SERIF },
   badge: {
@@ -258,23 +339,12 @@ const s = StyleSheet.create({
   },
   badgeNoir: { backgroundColor: T.noir, borderColor: T.noir },
   badgeTxt: { fontSize: 11, fontWeight: '700', color: T.ink, letterSpacing: 0.3 },
-  radio: {
-    marginLeft: 'auto',
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 1.5,
-    borderColor: T.borderInput,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  radioOn: { backgroundColor: T.noir, borderColor: T.noir },
-  prixLigne: { flexDirection: 'row', alignItems: 'baseline', marginTop: 8 },
-  prix: { fontSize: 28, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  prixLigne: { flexDirection: 'row', alignItems: 'baseline', marginTop: 4 },
+  prix: { fontSize: 36, fontWeight: '700', color: T.ink, fontFamily: SERIF },
   mois: { fontSize: 14, color: T.muted, marginLeft: 4 },
-  note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 6 },
-  liste: { marginTop: 12 },
-  ligne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 },
+  note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 2 },
+  liste: { marginTop: 10 },
+  ligne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 },
   coche: { marginTop: 2, marginRight: 8 },
   ligneTxt: { flex: 1, fontSize: 13.5, lineHeight: 19, color: T.ink },
   pied: { paddingTop: 10 },

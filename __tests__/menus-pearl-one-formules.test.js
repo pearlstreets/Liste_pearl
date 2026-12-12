@@ -288,7 +288,8 @@ describe('mise en forme du pop-up', () => {
     const u = lignesAvantages(AV.ultime, 'fr').map((l) => l.cle);
     expect(u).toContain('livraison');
     expect(u).toContain('sejourJour');
-    expect(u.length).toBeLessThanOrEqual(7);
+    expect(u).toContain('rencontres');
+    expect(lignesAvantages(AV.ultime, 'fr', 5)).toHaveLength(5);
     expect(lignesAvantages(null)).toEqual([]);
     expect(lignesAvantages({ avant_premiere_heures: -1 }).map((l) => l.cle)).toEqual([
       'avantPremiere',
@@ -326,7 +327,7 @@ describe('textes des formules', () => {
 
   test.each(LANGUES)('%s : marqueurs de variables identiques au français', (l) => {
     const x = require(`../locales/${l}.json`).menus.formules;
-    for (const k of ['lancement', 'garantie', 'choisir']) {
+    for (const k of ['puis', 'garantie', 'choisir']) {
       const vars = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort();
       expect(vars(x[k])).toEqual(vars(fr[k]));
     }

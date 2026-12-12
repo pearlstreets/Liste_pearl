@@ -45,13 +45,11 @@ export function dureeGarantie(mois) {
   return n % 12 === 0 ? { cle: 'dureeAns', count: n / 12 } : { cle: 'dureeMois', count: n };
 }
 
-const MAX_AVANTAGES = 7;
-
 /**
  * Avantages à citer sur une carte, dans l'ordre d'importance : [{ cle, params }].
  * Les clés sont celles de menus.formules.av.* ; les valeurs viennent du serveur.
  */
-export function lignesAvantages(av, langue) {
+export function lignesAvantages(av, langue, max = Infinity) {
   const a = av && typeof av === 'object' ? av : {};
   const n = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const lignes = [];
@@ -79,7 +77,7 @@ export function lignesAvantages(av, langue) {
   if (a.sante) lignes.push({ cle: 'sante' });
   if (a.reduction_boutique) lignes.push({ cle: 'reduction' });
   if (a.rencontres) lignes.push({ cle: 'rencontres' });
-  return lignes.slice(0, MAX_AVANTAGES);
+  return lignes.slice(0, max);
 }
 
 /** Code de la formule mise en avant : « plus », sinon celle du milieu. */
