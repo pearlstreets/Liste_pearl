@@ -1,11 +1,18 @@
 // Partage de listes de courses — appels API (backend marketplace app-prod).
 // Voir Backend/Marketplace/UserApp/views_shared_lists.py.
 
-import { apiGet, apiPost, apiDelete } from './api';
+import { apiGet, apiPost, apiDelete, apiJsonWithStatus } from './api';
 
 // --- Ma liste (synchro serveur pour le partage) ---
-export const syncMyList = (items, title = '') =>
-  apiPost('/users/my-list/', { items, title });
+// `baseVersion` (data.version lue juste avant) : le serveur refuse l'écriture en 409
+// { status:false, data:{ items, version } } si la liste a changé depuis. Sans version
+// (ancien serveur), rien n'est envoyé en plus.
+export const syncMyList = (items, title = '', baseVersion) =>
+  apiPost('/users/my-list/', {
+    items,
+    title,
+    ...(typeof baseVersion === 'number' && Number.isFinite(baseVersion) ? { base_version: baseVersion } : {}),
+  });
 
 export const getMyList = () => apiGet('/users/my-list/');
 
@@ -25,8 +32,16 @@ export const respondRequest = (requestId, action) =>
 export const revokeShare = (identifier) =>
   apiPost('/users/list-share/revoke/', { identifier });
 
-// Les listes que d'autres m'autorisent à consulter (lecture seule).
+// Les listes que d'autres m'autorisent à consulter. Serveur récent : chaque liste porte
+// version et can_edit (true si le partage est accepté) ; sans can_edit, lecture seule.
 export const getSharedWithMe = () => apiGet('/users/list-share/shared-with-me/');
+
+// Modifier la liste partagée par `ownerId` (can_edit). ops (50 au plus) :
+// { op:'add', item:{ name, qty, unit } } | { op:'toggle', name, crossed } | { op:'remove', name }
+// | { op:'qty', name, qty } ; articles identifiés par leur nom normalisé.
+// -> { ok, status, data } (data : { status, data:{ items, version } } ; 403 : plus de partage).
+export const editSharedList = (ownerId, ops) =>
+  apiJsonWithStatus('POST', '/users/list-share/edit/', { owner_id: ownerId, ops });
 
 // Les personnes à qui J'AI donné accès à ma liste (+ demandes en attente).
 // Réponse : { data: { accepted: [{share_id, user}], pending: [...], count } }

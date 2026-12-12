@@ -7,7 +7,8 @@
     "profile": "Profil",
     "shops": "Butiker",
     "menus": "Meny",
-    "acheter": "Handla"
+    "acheter": "Handla",
+    "accueil": "Hem"
   },
   "acheter": {
     "comparer": "Jämför"
@@ -33,6 +34,7 @@
     "deleteItem": "vald vara",
     "deleteItem_one": "vald vara",
     "deleteItem_other": "valda varor",
+    "deleteItem_many": "valda varor",
     "added": "tillagd",
     "itemsAdded": "varor tillagda",
     "newListTitle": "Ny lista",
@@ -200,7 +202,17 @@
     "noShopMatch": "Ingen butik hittades",
     "noProductMatch": "Ingen produkt hittades",
     "instructions": "Särskilda instruktioner",
-    "addComment": "Lägg till en kommentar"
+    "addComment": "Lägg till en kommentar",
+    "openUntil": "Öppet · stänger {{time}}",
+    "openNow": "Öppet",
+    "closedUntil": "Stängt · öppnar {{time}}",
+    "closed": "Stängt",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Utanför leveransområdet",
+    "nearMe": "Nära mig",
+    "openNowFilter": "Öppet nu",
+    "searching": "Söker"
   },
   "common": {
     "euroSymbol": " €",
@@ -383,7 +395,9 @@
     "apparenceAuto": "Automatiskt",
     "apparenceAutoSub": "Följer telefonens inställning",
     "apparenceClair": "Ljust",
-    "apparenceSombre": "Mörkt"
+    "apparenceSombre": "Mörkt",
+    "mealSportSettings": "Inställningar för måltider och träning",
+    "mealSportSettingsHint": "Hushåll, måltider, kostval, påminnelser och träning"
   },
   "auth": {
     "login": "Logga in",
@@ -590,6 +604,7 @@
     "productsSelected": "produkt vald",
     "productsSelected_one": "produkt vald",
     "productsSelected_other": "produkter valda",
+    "productsSelected_many": "produkter valda",
     "addedToCart": "Lagt till i kundvagn",
     "productsAddedToCart": "produkt lagd till i kundvagn",
     "viewCart": "Visa kundvagn",
@@ -1219,7 +1234,14 @@
       "shopBody": "Din inköpslista finns under Menyer.",
       "prepTitle": "Inför morgondagens måltid",
       "prepBody": "I morgon: {{recipes}}. Kom vid behov ihåg att tina eller göra en marinad i kväll.",
-      "prepBodyPlain": "Kom vid behov ihåg att tina eller göra en marinad i kväll inför morgondagens måltid."
+      "prepBodyPlain": "Kom vid behov ihåg att tina eller göra en marinad i kväll inför morgondagens måltid.",
+      "seance": "Dagens träning",
+      "seanceHint": "På träningsdagar klockan {{heure}}, en timme före ditt vanliga pass.",
+      "seanceTitle": "Ditt pass i dag",
+      "seanceBody": "Passet är planerat klockan {{heure}}. Ditt program väntar i Fitness.",
+      "pesee": "Morgonvägning",
+      "peseeTitle": "Morgonvägning",
+      "peseeBody": "Logga dagens vikt på några sekunder."
     },
     "nav": {
       "week": "Min vecka",
@@ -1430,7 +1452,10 @@
       "usageLabel": "Anonym användningsmätning",
       "usageHint": "Vi räknar bara, per dag och språk, skapade menyer, skickade inköp och återbesök från en vecka till nästa. Räknarna innehåller varken konto, enhets-id eller ip-adress.",
       "privacyNote": "Information om vilka uppgifter som används och om dina rättigheter finns i vår integritetspolicy.",
-      "privacyLink": "Integritetspolicy"
+      "privacyLink": "Integritetspolicy",
+      "blocMeals": "Mina måltider",
+      "blocReminders": "Påminnelser",
+      "blocData": "Data och integritet"
     },
     "swap": {
       "title": "Byt ut den här rätten",
@@ -1451,6 +1476,7 @@
       "ok": "{{count}} produkter har lagts till",
       "ok_one": "{{count}} produkt har lagts till",
       "ok_other": "{{count}} produkter har lagts till",
+      "ok_many": "{{count}} produkter har lagts till",
       "already": "Redan tillagd i din lista",
       "okText": "Din lista \"{{name}}\" är uppdaterad.",
       "deltaText": "Bara skillnaden har lagts till i \"{{name}}\".",
@@ -1493,13 +1519,16 @@
       "unsuitable": "{{count}} måltider passar inte längre dina allergier eller koster.",
       "unsuitable_one": "{{count}} måltid passar inte längre dina allergier eller koster.",
       "unsuitable_other": "{{count}} måltider passar inte längre dina allergier eller koster.",
+      "unsuitable_many": "{{count}} måltider passar inte längre dina allergier eller koster.",
       "unsuitableAction": "Byt ut de här måltiderna",
       "unsuitableAction_one": "Byt ut den här måltiden",
       "unsuitableAction_other": "Byt ut de här måltiderna",
+      "unsuitableAction_many": "Byt ut de här måltiderna",
       "unsuitableBadge": "Passar inte längre dina allergier eller koster",
       "unsuitableConfirm": "{{count}} måltider passar inte längre dina allergier eller koster. Ingredienserna skulle läggas till i din lista.",
       "unsuitableConfirm_one": "{{count}} måltid passar inte längre dina allergier eller koster. Ingredienserna skulle läggas till i din lista.",
       "unsuitableConfirm_other": "{{count}} måltider passar inte längre dina allergier eller koster. Ingredienserna skulle läggas till i din lista.",
+      "unsuitableConfirm_many": "{{count}} måltider passar inte längre dina allergier eller koster. Ingredienserna skulle läggas till i din lista.",
       "warn": {
         "no_eligible": "Inga recept matchar dina inställningar. Minska kraven i inställningarna.",
         "few_recipes": "Få recept matchar dina inställningar, vissa rätter upprepas.",
@@ -1527,6 +1556,7 @@
       "persons": "{{count}} personer",
       "persons_one": "{{count}} person",
       "persons_other": "{{count}} personer",
+      "persons_many": "{{count}} personer",
       "alreadyCooked": "Redan lagad",
       "perPerson": "{{price}} per person",
       "composeNext": "Planera nästa vecka",
@@ -1548,6 +1578,7 @@
       "servingsKids": "varav {{count}} barn",
       "servingsKids_one": "varav {{count}} barn",
       "servingsKids_other": "varav {{count}} barn",
+      "servingsKids_many": "varav {{count}} barn",
       "costNote": "Cirka {{total}} totalt, alltså {{per}} per person",
       "ingredients": "Ingredienser",
       "optional": "valfritt",
@@ -1623,6 +1654,7 @@
       "for": "För {{count}} personer",
       "for_one": "För {{count}} person",
       "for_other": "För {{count}} personer",
+      "for_many": "För {{count}} personer",
       "signature": "Skapat med Pearl List"
     },
     "units": {
@@ -1706,6 +1738,7 @@
       "summary": "{{count}} varor, cirka {{total}}",
       "summary_one": "{{count}} vara, cirka {{total}}",
       "summary_other": "{{count}} varor, cirka {{total}}",
+      "summary_many": "{{count}} varor, cirka {{total}}",
       "estimateNote": "Ungefärlig uppskattning (~). Det verkliga priset är butikens, jämför det efteråt.",
       "targetList": "I vilken lista?",
       "defaultList": "Min Lista",
@@ -1715,6 +1748,9 @@
       "haveHint": "Tryck på en vara du redan har för att ta bort den.",
       "packs": "{{count}} x {{size}}",
       "usedIn": "I {{count}} recept",
+      "usedIn_one": "I {{count}} recept",
+      "usedIn_many": "I {{count}} recept",
+      "usedIn_other": "I {{count}} recept",
       "emptyTitle": "Inga inköp än",
       "emptyText": "Planera din vecka först.",
       "goPlan": "Se min vecka",
@@ -1725,20 +1761,28 @@
       "add": "Lägg till på min lista",
       "noun_clove_one": "{{amount}} klyfta",
       "noun_clove_other": "{{amount}} klyftor",
+      "noun_clove_many": "{{amount}} klyftor",
       "noun_cube_one": "{{amount}} kub",
       "noun_cube_other": "{{amount}} kuber",
+      "noun_cube_many": "{{amount}} kuber",
       "pack_head_one": "{{count}} huvud",
       "pack_head_other": "{{count}} huvuden",
+      "pack_head_many": "{{count}} huvuden",
       "pack_box_one": "{{count}} ask med {{size}}",
       "pack_box_other": "{{count}} askar med {{size}}",
+      "pack_box_many": "{{count}} askar med {{size}}",
       "pack_lot_one": "{{count}} förpackning med {{size}}",
       "pack_lot_other": "{{count}} förpackningar med {{size}}",
+      "pack_lot_many": "{{count}} förpackningar med {{size}}",
       "pack_roll_one": "{{count}} rulle",
       "pack_roll_other": "{{count}} rullar",
+      "pack_roll_many": "{{count}} rullar",
       "pack_slices_one": "{{count}} paket skivor",
       "pack_slices_other": "{{count}} paket skivor",
+      "pack_slices_many": "{{count}} paket skivor",
       "pack_cubes_one": "{{count}} ask kuber",
       "pack_cubes_other": "{{count}} askar kuber",
+      "pack_cubes_many": "{{count}} askar kuber",
       "unpriced": "Varor utan uppskattat pris, ej medräknade i totalen: {{count}}",
       "missingRecipes": "Vissa recept i planen är inte längre tillgängliga."
     },
@@ -1810,6 +1854,7 @@
       "usesUp": "Får slut på {{count}} rester.",
       "usesUp_one": "Får slut på {{count}} rest.",
       "usesUp_other": "Får slut på {{count}} rester.",
+      "usesUp_many": "Får slut på {{count}} rester.",
       "noneTitle": "Inga recept hittades",
       "noneText": "Lägg till fler ingredienser."
     },
@@ -1908,6 +1953,9 @@
       "follow": "Följ steg för steg",
       "resume": "Fortsätt där jag var",
       "total": "för {{count}} recept, ugn och spis inräknade",
+      "total_one": "för {{count}} recept, ugn och spis inräknade",
+      "total_many": "för {{count}} recept, ugn och spis inräknade",
+      "total_other": "för {{count}} recept, ugn och spis inräknade",
       "saved": "{{time}} sparat jämfört med ett recept i taget",
       "rest": "Sedan {{time}} vila i kylen",
       "missing": "Borttagna recept togs ur omgången: {{count}}",
@@ -1994,6 +2042,7 @@
       "keepDays": "Rester håller {{count}} dagar i kylskåpet, i en tät burk.",
       "keepDays_one": "Rester håller {{count}} dag i kylskåpet, i en tät burk.",
       "keepDays_other": "Rester håller {{count}} dagar i kylskåpet, i en tät burk.",
+      "keepDays_many": "Rester håller {{count}} dagar i kylskåpet, i en tät burk.",
       "allergen": {
         "gluten": "Gluten",
         "crustaces": "Kräftdjur",
@@ -3371,7 +3420,26 @@
       "prog_rest_shoulders": "Vila rekommenderas, era axlar återhämtar sig fortfarande, {{h}} tim",
       "prog_rest_arms": "Vila rekommenderas, era armar återhämtar sig fortfarande, {{h}} tim",
       "prog_rest_core": "Vila rekommenderas, era magmuskler återhämtar sig fortfarande, {{h}} tim",
-      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim"
+      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim",
+      "reposFiniTitre": "Vilan är slut",
+      "reposFiniTexte": "Nu kör vi: dags för nästa set.",
+      "seancePour": "Pass för {{prenom}}",
+      "export_grp": "Mina data",
+      "export_titre": "Exportera mina pass och min uppföljning",
+      "export_aide": "CSV-tabell att dela eller spara: pass, vikt, vatten, sömn, humör, kalorier.",
+      "export_seances": "Pass",
+      "export_suivi": "Uppföljning",
+      "export_date": "Datum",
+      "export_seance": "Pass",
+      "export_duree": "Längd (min)",
+      "export_series": "Set",
+      "export_volume": "Volym (kg)",
+      "export_poids": "Vikt (kg)",
+      "export_eau": "Vatten (glas)",
+      "export_sommeil": "Sömn (h)",
+      "export_humeur": "Humör (1 till 5)",
+      "export_kcal": "Kalorier",
+      "export_faite": "Pass gjort (min)"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -3403,6 +3471,7 @@
       "ingredients": "{{count}} ingredienser",
       "ingredients_one": "{{count}} ingrediens",
       "ingredients_other": "{{count}} ingredienser",
+      "ingredients_many": "{{count}} ingredienser",
       "orderSplit": "{{n}} i er varukorg, {{m}} tillagda i er lista",
       "orderSplit_one": "{{n}} i er varukorg, {{m}} tillagd i er lista",
       "acheterIngredients": "Köp ingredienserna",
@@ -3450,6 +3519,7 @@
       "recipes": "{{count}} recept",
       "recipes_one": "{{count}} recept",
       "recipes_other": "{{count}} recept",
+      "recipes_many": "{{count}} recept",
       "add": "Lägg till",
       "recipe": {
         "close": "Stäng",
@@ -3529,7 +3599,8 @@
       "modeDelivery": "Leverans",
       "promos": "{{count}} produkter på kampanj hittade för er meny",
       "promos_one": "{{count}} produkt på kampanj hittad för er meny",
-      "promos_other": "{{count}} produkter på kampanj hittade för er meny"
+      "promos_other": "{{count}} produkter på kampanj hittade för er meny",
+      "promos_many": "{{count}} produkter på kampanj hittade för er meny"
     },
     "avis": {
       "titre": "Omdömen",
@@ -3557,9 +3628,11 @@
       "nombreNotes": "{{count}} betyg",
       "nombreNotes_one": "{{count}} betyg",
       "nombreNotes_other": "{{count}} betyg",
+      "nombreNotes_many": "{{count}} betyg",
       "etoiles": "{{count}} stjärnor",
       "etoiles_one": "{{count}} stjärna",
-      "etoiles_other": "{{count}} stjärnor"
+      "etoiles_other": "{{count}} stjärnor",
+      "etoiles_many": "{{count}} stjärnor"
     },
     "suivi": {
       "aujourdhui": "Idag",
@@ -3690,7 +3763,10 @@
       "serie_other": "lyckade dagar i rad",
       "seancesN_one": "{{n}} pass",
       "seancesN_other": "{{n}} pass",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Skriv in vikten",
+      "toutLePlanMange": "Åt hela dagens plan",
+      "commeHier": "Som igår"
     },
     "demander": {
       "titre": "Fråga",
@@ -3821,7 +3897,12 @@
       "reinitConfirmTexte": "Uppföljning, Muscu-profil, program och pass för {{prenom}} raderas. Övriga personer och ditt hushåll påverkas inte. Det går inte att ångra.",
       "reinitOk": "Återställ",
       "reinitErreur": "Återställningen kunde inte genomföras. Försök igen.",
-      "reinitNote": "En annan person som återställs följs inte längre; du kan lägga till personen igen."
+      "reinitNote": "En annan person som återställs följs inte längre; du kan lägga till personen igen.",
+      "finAboTitre": "Ditt Pearl One abonnemang har upphört",
+      "finAboTexte": "Uppföljningen för {{prenoms}} är nu skrivskyddad. Vägningar, måltider, pass, mått och foton syns och sparas som förut, inget raderas.",
+      "finAboReactiver": "För att redigera uppföljningen igen, återaktivera Pearl One: allt fortsätter där du slutade.",
+      "finAboBouton": "Återaktivera Pearl One",
+      "finAboCompris": "Jag förstår"
     },
     "viral": {
       "shareWeek": "Dela min vecka",
@@ -3858,8 +3939,10 @@
       "garantie": "Pris garanterat i {{duree}}.",
       "dureeAns_one": "{{count}} år",
       "dureeAns_other": "{{count}} år",
+      "dureeAns_many": "{{count}} år",
       "dureeMois_one": "{{count}} månad",
       "dureeMois_other": "{{count}} månader",
+      "dureeMois_many": "{{count}} månader",
       "choisir": "Välj {{nom}}",
       "voir": "Se paketen",
       "comparer": "Jämför allt",
@@ -3880,42 +3963,105 @@
         "reduction": "Medlemsrabatt i butiker",
         "rencontres": "Pearl Meet, möten"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Veckan omplanerad",
+        "replaced": "Måltider ersatta",
+        "swapped": "Måltid ersatt",
+        "action": "Ångra"
+      },
+      "shared": {
+        "unsuitable": "Passar inte ditt hushåll: {{list}}",
+        "confirmTitle": "Innan du lägger till",
+        "confirmText": "Den här måltiden passar inte ditt hushålls allergier eller koster ({{list}}). Lägga till ändå?"
+      },
+      "discover": {
+        "easy": "Enkelt"
+      },
+      "sub": {
+        "button": "Ersätt",
+        "replaced": "Ersatt",
+        "a11y": "Ersätt {{name}}",
+        "title": "Ersätt: {{name}}",
+        "text": "Vanliga alternativ, mängden omräknad för det här receptet.",
+        "ratio": "{{pct}} % av mängden",
+        "reset": "Tillbaka till: {{name}}"
+      },
+      "carnets": {
+        "button": "Samlingar",
+        "title": "Samlingar",
+        "all": "Alla",
+        "sheetTitle": "Lägg till i en samling",
+        "sheetText": "Sortera dina favoriter efter tillfälle.",
+        "placeholder": "Ny samling, t.ex. Middag med gäster",
+        "create": "Skapa samling",
+        "exists": "Den här samlingen finns redan.",
+        "full": "Max antal samlingar uppnått.",
+        "deleteTitle": "Ta bort samlingen?",
+        "deleteText": "Samlingen ”{{name}}” tas bort. Recepten finns kvar bland dina favoriter.",
+        "delete": "Ta bort",
+        "deleteNamed": "Ta bort samlingen {{name}}"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timern är klar",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Lägg till en minut",
+        "remove": "Ta bort timern",
+        "pickTitle": "Timerns längd",
+        "min": "{{n}} min",
+        "less": "En minut mindre",
+        "more": "En minut till"
+      }
     }
   },
   "counts": {
     "products": "{{count}} produkter",
     "products_one": "{{count}} produkt",
     "products_other": "{{count}} produkter",
+    "products_many": "{{count}} produkter",
     "items": "{{count}} varor",
     "items_one": "{{count}} vara",
     "items_other": "{{count}} varor",
+    "items_many": "{{count}} varor",
     "shops": "{{count}} butiker",
     "shops_one": "{{count}} butik",
     "shops_other": "{{count}} butiker",
+    "shops_many": "{{count}} butiker",
     "shopUnit": "butiker",
     "shopUnit_one": "butik",
     "shopUnit_other": "butiker",
+    "shopUnit_many": "butiker",
     "productsSelected": "{{count}} produkter valda",
     "productsSelected_one": "{{count}} produkt vald",
     "productsSelected_other": "{{count}} produkter valda",
+    "productsSelected_many": "{{count}} produkter valda",
     "itemsSelected": "{{count}} varor valda",
     "itemsSelected_one": "{{count}} vara vald",
     "itemsSelected_other": "{{count}} varor valda",
+    "itemsSelected_many": "{{count}} varor valda",
     "listSelected": "{{count}} valda varor",
     "listSelected_one": "{{count}} vald vara",
     "listSelected_other": "{{count}} valda varor",
+    "listSelected_many": "{{count}} valda varor",
     "notFound": "{{count}} produkter hittades inte i butik",
     "notFound_one": "{{count}} produkt hittades inte i butik",
     "notFound_other": "{{count}} produkter hittades inte i butik",
+    "notFound_many": "{{count}} produkter hittades inte i butik",
     "duplicates": "{{count}} dubblettprodukter",
     "duplicates_one": "{{count}} dubblettprodukt",
     "duplicates_other": "{{count}} dubblettprodukter",
+    "duplicates_many": "{{count}} dubblettprodukter",
     "addedToCart": "{{count}} produkter tillagda i varukorgen",
     "addedToCart_one": "{{count}} produkt tillagd i varukorgen",
     "addedToCart_other": "{{count}} produkter tillagda i varukorgen",
+    "addedToCart_many": "{{count}} produkter tillagda i varukorgen",
     "pendingRequests": "{{count}} väntande förfrågningar",
     "pendingRequests_one": "{{count}} väntande förfrågan",
-    "pendingRequests_other": "{{count}} väntande förfrågningar"
+    "pendingRequests_other": "{{count}} väntande förfrågningar",
+    "pendingRequests_many": "{{count}} väntande förfrågningar"
   },
   "notifications": {
     "channelOrders": "Beställningar och leveranser"
@@ -4134,5 +4280,79 @@
     "totalMacros": "{{prot}} g protein, {{gluc}} g kolhydrater, {{lip}} g fett",
     "tropLourde": "Fotot är för stort (högst 4 MB). Välj ett mindre.",
     "trouverRecettes": "Hitta recept"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Vara, butik, recept, övning",
+    "annuler": "Avbryt",
+    "effacerSaisie": "Rensa sökningen",
+    "sections": {
+      "produits": "Varor",
+      "boutiques": "Butiker",
+      "recettes": "Recept",
+      "exercices": "Övningar"
+    },
+    "voirTout": "Visa alla ({{n}})",
+    "retour": "Tillbaka till resultaten",
+    "recents": "Senaste sökningar",
+    "effacerRecents": "Rensa alla",
+    "retirerRecent": "Ta bort {{q}} från senaste sökningar",
+    "videTitre": "Sök i hela appen",
+    "videTexte": "Varor, butiker, recept och övningar i en enda sökning.",
+    "aucunTitre": "Inga resultat",
+    "aucunTexte": "Inget matchar ”{{q}}”. Prova ett annat ord.",
+    "ajouter": "Lägg till {{nom}} i Min lista",
+    "ajoute": "Tillagd i Min lista",
+    "prixDes": "Från {{prix}}",
+    "plusieursBoutiques": "Butiker: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Kunde inte lägga till",
+    "erreurPartagee": "Listan är delad med dig: öppna en av dina egna listor för att lägga till varor.",
+    "erreurAutre": "Varan kunde inte läggas till. Försök igen."
+  },
+  "achats": {
+    "connexionTitre": "Det går inte att ansluta",
+    "connexionSous": "Kontrollera din internetanslutning och försök igen.",
+    "fraisIndisponibles": "Leveransavgift inte tillgänglig",
+    "recalculerFrais": "Beräkna avgifter igen",
+    "prixMisAJour": "Priset har uppdaterats"
+  },
+  "listeAvancee": {
+    "habituels": "Vanliga varor",
+    "ajouterNom": "Lägg till {{nom}}",
+    "parRayon": "Per avdelning",
+    "rayonAutres": "Övrigt",
+    "cocher": "Köpt",
+    "decocher": "Att köpa",
+    "supprimer": "Ta bort",
+    "articleSupprime": "{{nom}} borttaget",
+    "annuler": "Ångra",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Uppskattat pris för listan: {{prix}}",
+    "partageModifiable": "Delad lista · kan redigeras",
+    "partageRefuse": "Du kan inte längre redigera den här listan.",
+    "diminuer": "Minska antalet",
+    "augmenter": "Öka antalet"
+  },
+  "accueil": {
+    "bonjour": "God dag",
+    "bonsoir": "God kväll",
+    "rechercher": "Sök ett recept, en produkt, en butik",
+    "commandeEnCours": "Pågående beställning",
+    "suivre": "Följ",
+    "ceMidi": "Lunch i dag",
+    "ceSoir": "Middag i kväll",
+    "voirMenu": "Visa menyn",
+    "seanceDuJour": "Dagens pass",
+    "seanceEnCours": "Pass pågår",
+    "commencer": "Starta",
+    "reprendre": "Återuppta",
+    "reprendreListe": "Tillbaka till min lista",
+    "objectifs": "Dagens mål",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · vatten {{eau}} / {{eauCible}}",
+    "videTitre": "Välkommen",
+    "videTexte": "Var vill du börja?",
+    "faireListe": "Skapa min lista",
+    "composerSemaine": "Planera min vecka",
+    "commencerSeance": "Starta ett pass"
   }
 }

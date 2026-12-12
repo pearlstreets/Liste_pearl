@@ -29,7 +29,7 @@ import {
 import ExerciseDetail, { shortDate } from './ExerciseDetail';
 import { trainingStats, records, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
-import { addWeight, todayKey, weightTrend, currentWeight } from '../../../lib/menus/muscu';
+import { weightTrend, currentWeight } from '../../../lib/menus/muscu';
 import { ETATS, RAYON, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -92,19 +92,8 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
 });
 
 export default function ProgressPanel() {
-  const {
-    t,
-    log,
-    profile,
-    patchProfile,
-    exName,
-    dayName,
-    muscleName,
-    removeSession,
-    recovery,
-    fmt,
-    today,
-  } = useMuscu();
+  const { t, log, profile, exName, dayName, muscleName, removeSession, recovery, fmt, today } =
+    useMuscu();
   const [detail, setDetail] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [weightOpen, setWeightOpen] = useState(false);
@@ -279,12 +268,7 @@ export default function ProgressPanel() {
       >
         {opened ? <SessionDetail session={opened} onDelete={confirmDelete} /> : null}
       </Sheet>
-      <WeightSheet
-        visible={weightOpen}
-        onClose={() => setWeightOpen(false)}
-        profile={profile}
-        patchProfile={patchProfile}
-      />
+      <WeightSheet visible={weightOpen} onClose={() => setWeightOpen(false)} profile={profile} />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -442,8 +426,8 @@ function LineChart({ pts }) {
 }
 
 /** Feuille de saisie du poids : champ, tendance, dernières pesées supprimables. */
-function WeightSheet({ visible, onClose, profile, patchProfile }) {
-  const { t, fmt, lang } = useMuscu();
+function WeightSheet({ visible, onClose, profile }) {
+  const { t, fmt, lang, addWeighIn, removeWeighIn } = useMuscu();
   const [txt, setTxt] = useState('');
   const trend = useMemo(() => (profile ? weightTrend(profile) : null), [profile]);
   const valid = parseNum(txt, 30, 300) != null;
@@ -451,15 +435,12 @@ function WeightSheet({ visible, onClose, profile, patchProfile }) {
   const add = useCallback(() => {
     const n = parseNum(txt, 30, 300);
     if (n === undefined || n === null) return;
-    // La fiche suit la dernière pesée (même poids dans Profil et dans les calculs).
-    patchProfile({ weightKg: n, weights: addWeight(profile, todayKey(), n).weights });
+    // Pesée écrite dans le suivi (même valeur dans « Aujourd'hui ») ; la fiche suit ce poids.
+    addWeighIn(n);
     setTxt('');
-  }, [txt, profile, patchProfile]);
+  }, [txt, addWeighIn]);
 
-  const remove = useCallback(
-    (date) => patchProfile({ weights: profile.weights.filter((x) => x.date !== date) }),
-    [profile, patchProfile]
-  );
+  const remove = useCallback((date) => removeWeighIn(date), [removeWeighIn]);
 
   return (
     <Sheet visible={visible} onClose={onClose} title={t('muscu.av_st_addWeight')}>

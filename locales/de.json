@@ -7,7 +7,8 @@
     "profile": "Profil",
     "shops": "Shops",
     "menus": "Menüs",
-    "acheter": "Einkaufen"
+    "acheter": "Einkaufen",
+    "accueil": "Start"
   },
   "acheter": {
     "comparer": "Vergleichen"
@@ -33,6 +34,7 @@
     "deleteItem": "ausgewählter Artikel",
     "deleteItem_one": "ausgewählter Artikel",
     "deleteItem_other": "ausgewählte Artikel",
+    "deleteItem_many": "ausgewählte Artikel",
     "added": "hinzugefügt",
     "itemsAdded": "Artikel hinzugefügt",
     "newListTitle": "Neue Liste",
@@ -200,7 +202,17 @@
     "noShopMatch": "Kein Shop gefunden",
     "noProductMatch": "Kein Produkt gefunden",
     "instructions": "Besondere Hinweise",
-    "addComment": "Kommentar hinzufügen"
+    "addComment": "Kommentar hinzufügen",
+    "openUntil": "Geöffnet · schließt um {{time}}",
+    "openNow": "Geöffnet",
+    "closedUntil": "Geschlossen · öffnet um {{time}}",
+    "closed": "Geschlossen",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Außerhalb des Liefergebiets",
+    "nearMe": "In meiner Nähe",
+    "openNowFilter": "Jetzt geöffnet",
+    "searching": "Suche läuft"
   },
   "common": {
     "euroSymbol": " €",
@@ -383,7 +395,9 @@
     "apparenceAuto": "Automatisch",
     "apparenceAutoSub": "Folgt der Einstellung des Telefons",
     "apparenceClair": "Hell",
-    "apparenceSombre": "Dunkel"
+    "apparenceSombre": "Dunkel",
+    "mealSportSettings": "Einstellungen für Mahlzeiten und Sport",
+    "mealSportSettingsHint": "Haushalt, Mahlzeiten, Ernährungsweisen, Erinnerungen und Training"
   },
   "auth": {
     "login": "Anmelden",
@@ -590,6 +604,7 @@
     "productsSelected": "Produkt ausgewählt",
     "productsSelected_one": "Produkt ausgewählt",
     "productsSelected_other": "Produkte ausgewählt",
+    "productsSelected_many": "Produkte ausgewählt",
     "addedToCart": "In den Warenkorb hinzugefügt",
     "productsAddedToCart": "Produkt zum Warenkorb hinzugefügt",
     "viewCart": "Warenkorb ansehen",
@@ -1219,7 +1234,14 @@
       "shopBody": "Ihre Einkaufsliste finden Sie unter Menüs.",
       "prepTitle": "Für das Essen von morgen",
       "prepBody": "Morgen: {{recipes}}. Denken Sie bei Bedarf daran, heute Abend etwas aufzutauen oder eine Marinade anzusetzen.",
-      "prepBodyPlain": "Denken Sie bei Bedarf daran, heute Abend für das Essen von morgen etwas aufzutauen oder eine Marinade anzusetzen."
+      "prepBodyPlain": "Denken Sie bei Bedarf daran, heute Abend für das Essen von morgen etwas aufzutauen oder eine Marinade anzusetzen.",
+      "seance": "Heutiges Training",
+      "seanceHint": "An Trainingstagen um {{heure}}, eine Stunde vor deinem üblichen Training.",
+      "seanceTitle": "Dein Training heute",
+      "seanceBody": "Training geplant um {{heure}}. Dein Programm wartet in Fitness.",
+      "pesee": "Morgendliches Wiegen",
+      "peseeTitle": "Morgendliches Wiegen",
+      "peseeBody": "Trag dein heutiges Gewicht in wenigen Sekunden ein."
     },
     "nav": {
       "week": "Meine Woche",
@@ -1430,7 +1452,10 @@
       "usageLabel": "Anonyme Nutzungsmessung",
       "usageHint": "Wir zählen nur pro Tag und Sprache die erstellten Menüs, die gesendeten Einkäufe und die Rückkehr von einer Woche zur nächsten. Diese Zähler enthalten weder Konto noch Gerätekennung noch IP-Adresse.",
       "privacyNote": "Einzelheiten zu den verwendeten Daten und zu Ihren Rechten finden Sie in unserer Datenschutzerklärung.",
-      "privacyLink": "Datenschutzerklärung"
+      "privacyLink": "Datenschutzerklärung",
+      "blocMeals": "Meine Mahlzeiten",
+      "blocReminders": "Erinnerungen",
+      "blocData": "Daten und Datenschutz"
     },
     "swap": {
       "title": "Dieses Gericht austauschen",
@@ -1451,6 +1476,7 @@
       "ok": "{{count}} Produkte hinzugefügt",
       "ok_one": "{{count}} Produkt hinzugefügt",
       "ok_other": "{{count}} Produkte hinzugefügt",
+      "ok_many": "{{count}} Produkte hinzugefügt",
       "already": "Bereits auf Ihrer Liste",
       "okText": "Ihre Liste „{{name}}“ ist aktuell.",
       "deltaText": "Nur die Differenz wurde zu „{{name}}“ hinzugefügt.",
@@ -1493,13 +1519,16 @@
       "unsuitable": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen.",
       "unsuitable_one": "{{count}} Mahlzeit passt nicht mehr zu Ihren Allergien oder Ernährungsweisen.",
       "unsuitable_other": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen.",
+      "unsuitable_many": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen.",
       "unsuitableAction": "Diese Mahlzeiten ersetzen",
       "unsuitableAction_one": "Diese Mahlzeit ersetzen",
       "unsuitableAction_other": "Diese Mahlzeiten ersetzen",
+      "unsuitableAction_many": "Diese Mahlzeiten ersetzen",
       "unsuitableBadge": "Passt nicht mehr zu Ihren Allergien oder Ernährungsweisen",
       "unsuitableConfirm": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen. Die Zutaten würden Ihrer Liste hinzugefügt.",
       "unsuitableConfirm_one": "{{count}} Mahlzeit passt nicht mehr zu Ihren Allergien oder Ernährungsweisen. Die Zutaten würden Ihrer Liste hinzugefügt.",
       "unsuitableConfirm_other": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen. Die Zutaten würden Ihrer Liste hinzugefügt.",
+      "unsuitableConfirm_many": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen. Die Zutaten würden Ihrer Liste hinzugefügt.",
       "warn": {
         "no_eligible": "Kein Rezept entspricht Ihren Vorgaben. Passen Sie diese in den Einstellungen an.",
         "few_recipes": "Wenige Rezepte passen zu Ihren Vorgaben, manche Gerichte wiederholen sich.",
@@ -1527,6 +1556,7 @@
       "persons": "{{count}} Personen",
       "persons_one": "{{count}} Person",
       "persons_other": "{{count}} Personen",
+      "persons_many": "{{count}} Personen",
       "alreadyCooked": "Schon gekocht",
       "perPerson": "{{price}} pro Person",
       "composeNext": "Nächste Woche planen",
@@ -1548,6 +1578,7 @@
       "servingsKids": "davon {{count}} Kinder",
       "servingsKids_one": "davon {{count}} Kind",
       "servingsKids_other": "davon {{count}} Kinder",
+      "servingsKids_many": "davon {{count}} Kinder",
       "costNote": "Ungefähr {{total}} insgesamt, also {{per}} pro Person",
       "ingredients": "Zutaten",
       "optional": "optional",
@@ -1621,6 +1652,7 @@
       "for": "Für {{count}} Personen",
       "for_one": "Für {{count}} Person",
       "for_other": "Für {{count}} Personen",
+      "for_many": "Für {{count}} Personen",
       "signature": "Zusammengestellt mit Pearl List"
     },
     "units": {
@@ -1702,6 +1734,9 @@
     "shop": {
       "title": "Mein Einkauf",
       "summary": "{{count}} Artikel, ca. {{total}}",
+      "summary_one": "{{count}} Artikel, ca. {{total}}",
+      "summary_many": "{{count}} Artikel, ca. {{total}}",
+      "summary_other": "{{count}} Artikel, ca. {{total}}",
       "estimateNote": "Ungefähre Schätzung (~). Der echte Preis ist der des Shops, vergleichen Sie ihn anschließend.",
       "targetList": "In welche Liste?",
       "defaultList": "Meine Liste",
@@ -1713,6 +1748,7 @@
       "usedIn": "In {{count}} Rezepten",
       "usedIn_one": "In {{count}} Rezept",
       "usedIn_other": "In {{count}} Rezepten",
+      "usedIn_many": "In {{count}} Rezepten",
       "emptyTitle": "Noch keine Einkäufe",
       "emptyText": "Stellen Sie zuerst Ihre Woche zusammen.",
       "goPlan": "Woche ansehen",
@@ -1723,20 +1759,28 @@
       "add": "Zur Liste hinzufügen",
       "noun_clove_one": "{{amount}} Zehe",
       "noun_clove_other": "{{amount}} Zehen",
+      "noun_clove_many": "{{amount}} Zehen",
       "noun_cube_one": "{{amount}} Würfel",
       "noun_cube_other": "{{amount}} Würfel",
+      "noun_cube_many": "{{amount}} Würfel",
       "pack_head_one": "{{count}} Knolle",
       "pack_head_other": "{{count}} Knollen",
+      "pack_head_many": "{{count}} Knollen",
       "pack_box_one": "{{count}} Packung à {{size}}",
       "pack_box_other": "{{count}} Packungen à {{size}}",
+      "pack_box_many": "{{count}} Packungen à {{size}}",
       "pack_lot_one": "{{count}} Pack à {{size}}",
       "pack_lot_other": "{{count}} Packs à {{size}}",
+      "pack_lot_many": "{{count}} Packs à {{size}}",
       "pack_roll_one": "{{count}} Rolle",
       "pack_roll_other": "{{count}} Rollen",
+      "pack_roll_many": "{{count}} Rollen",
       "pack_slices_one": "{{count}} Packung Scheiben",
       "pack_slices_other": "{{count}} Packungen Scheiben",
+      "pack_slices_many": "{{count}} Packungen Scheiben",
       "pack_cubes_one": "{{count}} Schachtel Würfel",
       "pack_cubes_other": "{{count}} Schachteln Würfel",
+      "pack_cubes_many": "{{count}} Schachteln Würfel",
       "unpriced": "Artikel ohne geschätzten Preis, nicht in der Summe enthalten: {{count}}",
       "missingRecipes": "Einige Rezepte im Plan sind nicht mehr verfügbar."
     },
@@ -1808,6 +1852,7 @@
       "usesUp": "Verbraucht {{count}} Reste.",
       "usesUp_one": "Verbraucht {{count}} Rest.",
       "usesUp_other": "Verbraucht {{count}} Reste.",
+      "usesUp_many": "Verbraucht {{count}} Reste.",
       "noneTitle": "Keine Rezepte gefunden",
       "noneText": "Fügen Sie weitere Zutaten hinzu."
     },
@@ -1908,6 +1953,7 @@
       "total": "für {{count}} Rezepte, Ofen und Herd eingerechnet",
       "total_one": "für {{count}} Rezept, Ofen und Herd eingerechnet",
       "total_other": "für {{count}} Rezepte, Ofen und Herd eingerechnet",
+      "total_many": "für {{count}} Rezepte, Ofen und Herd eingerechnet",
       "saved": "{{time}} gespart gegenüber einem Rezept nach dem anderen",
       "rest": "Danach {{time}} Ruhezeit im Kühlschrank",
       "missing": "Gelöschte Rezepte aus der Sitzung entfernt: {{count}}",
@@ -1994,6 +2040,7 @@
       "keepDays": "Reste halten sich {{count}} Tage im Kühlschrank, in einer verschlossenen Dose.",
       "keepDays_one": "Reste halten sich {{count}} Tag im Kühlschrank, in einer verschlossenen Dose.",
       "keepDays_other": "Reste halten sich {{count}} Tage im Kühlschrank, in einer verschlossenen Dose.",
+      "keepDays_many": "Reste halten sich {{count}} Tage im Kühlschrank, in einer verschlossenen Dose.",
       "allergen": {
         "gluten": "Gluten",
         "crustaces": "Krebstiere",
@@ -3371,7 +3418,26 @@
       "prog_rest_shoulders": "Pause empfohlen, Ihre Schultern erholen sich noch, {{h}} Std.",
       "prog_rest_arms": "Pause empfohlen, Ihre Arme erholen sich noch, {{h}} Std.",
       "prog_rest_core": "Pause empfohlen, Ihre Bauchmuskeln erholen sich noch, {{h}} Std.",
-      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std."
+      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std.",
+      "reposFiniTitre": "Pause vorbei",
+      "reposFiniTexte": "Weiter geht's: Zeit für den nächsten Satz.",
+      "seancePour": "Training von {{prenom}}",
+      "export_grp": "Meine Daten",
+      "export_titre": "Meine Trainings und mein Tracking exportieren",
+      "export_aide": "CSV-Tabelle zum Teilen oder Speichern: Trainings, Gewicht, Wasser, Schlaf, Stimmung, Kalorien.",
+      "export_seances": "Trainings",
+      "export_suivi": "Tracking",
+      "export_date": "Datum",
+      "export_seance": "Training",
+      "export_duree": "Dauer (Min.)",
+      "export_series": "Sätze",
+      "export_volume": "Volumen (kg)",
+      "export_poids": "Gewicht (kg)",
+      "export_eau": "Wasser (Gläser)",
+      "export_sommeil": "Schlaf (Std.)",
+      "export_humeur": "Stimmung (1 bis 5)",
+      "export_kcal": "Kalorien",
+      "export_faite": "Training erledigt (Min.)"
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -3403,6 +3469,7 @@
       "ingredients": "{{count}} Zutaten",
       "ingredients_one": "{{count}} Zutat",
       "ingredients_other": "{{count}} Zutaten",
+      "ingredients_many": "{{count}} Zutaten",
       "orderSplit": "{{n}} in Ihrem Warenkorb, {{m}} zu Ihrer Liste hinzugefügt",
       "orderSplit_one": "{{n}} in Ihrem Warenkorb, {{m}} zu Ihrer Liste hinzugefügt",
       "acheterIngredients": "Zutaten kaufen",
@@ -3450,6 +3517,7 @@
       "recipes": "{{count}} Rezepte",
       "recipes_one": "{{count}} Rezept",
       "recipes_other": "{{count}} Rezepte",
+      "recipes_many": "{{count}} Rezepte",
       "add": "Hinzufügen",
       "recipe": {
         "close": "Schließen",
@@ -3529,7 +3597,8 @@
       "modeDelivery": "Lieferung",
       "promos": "{{count}} Angebote für Ihr Menü gefunden",
       "promos_one": "{{count}} Angebot für Ihr Menü gefunden",
-      "promos_other": "{{count}} Angebote für Ihr Menü gefunden"
+      "promos_other": "{{count}} Angebote für Ihr Menü gefunden",
+      "promos_many": "{{count}} Angebote für Ihr Menü gefunden"
     },
     "avis": {
       "titre": "Bewertungen",
@@ -3557,9 +3626,11 @@
       "nombreNotes": "{{count}} Bewertungen",
       "nombreNotes_one": "{{count}} Bewertung",
       "nombreNotes_other": "{{count}} Bewertungen",
+      "nombreNotes_many": "{{count}} Bewertungen",
       "etoiles": "{{count}} Sterne",
       "etoiles_one": "{{count}} Stern",
-      "etoiles_other": "{{count}} Sterne"
+      "etoiles_other": "{{count}} Sterne",
+      "etoiles_many": "{{count}} Sterne"
     },
     "suivi": {
       "aujourdhui": "Heute",
@@ -3690,7 +3761,10 @@
       "serie_other": "erfolgreiche Tage in Folge",
       "seancesN_one": "{{n}} Training",
       "seancesN_other": "{{n}} Trainings",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Gewicht eintippen",
+      "toutLePlanMange": "Ganzen Tagesplan gegessen",
+      "commeHier": "Wie gestern"
     },
     "demander": {
       "titre": "Fragen",
@@ -3821,7 +3895,12 @@
       "reinitConfirmTexte": "Tracking, Muscu-Profil, Programm und Einheiten von {{prenom}} werden gelöscht. Die anderen Personen und Ihr Haushalt bleiben unverändert. Dies kann nicht rückgängig gemacht werden.",
       "reinitOk": "Zurücksetzen",
       "reinitErreur": "Das Zurücksetzen konnte nicht durchgeführt werden. Bitte versuchen Sie es erneut.",
-      "reinitNote": "Eine zurückgesetzte weitere Person wird nicht mehr verfolgt; Sie können sie erneut hinzufügen."
+      "reinitNote": "Eine zurückgesetzte weitere Person wird nicht mehr verfolgt; Sie können sie erneut hinzufügen.",
+      "finAboTitre": "Dein Pearl One Abo ist beendet",
+      "finAboTexte": "Das Tracking von {{prenoms}} ist jetzt schreibgeschützt. Wiegungen, Mahlzeiten, Trainings, Maße und Fotos bleiben sichtbar und gespeichert, nichts wird gelöscht.",
+      "finAboReactiver": "Um das Tracking wieder zu bearbeiten, aktiviere Pearl One erneut: Alles geht dort weiter, wo du aufgehört hast.",
+      "finAboBouton": "Pearl One reaktivieren",
+      "finAboCompris": "Verstanden"
     },
     "viral": {
       "shareWeek": "Meine Woche teilen",
@@ -3858,8 +3937,10 @@
       "garantie": "Preis garantiert für {{duree}}.",
       "dureeAns_one": "{{count}} Jahr",
       "dureeAns_other": "{{count}} Jahre",
+      "dureeAns_many": "{{count}} Jahre",
       "dureeMois_one": "{{count}} Monat",
       "dureeMois_other": "{{count}} Monate",
+      "dureeMois_many": "{{count}} Monate",
       "choisir": "{{nom}} wählen",
       "voir": "Pakete ansehen",
       "comparer": "Alles vergleichen",
@@ -3880,42 +3961,105 @@
         "reduction": "Mitgliederrabatt in Geschäften",
         "rencontres": "Pearl Meet, Begegnungen"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Woche neu zusammengestellt",
+        "replaced": "Mahlzeiten ersetzt",
+        "swapped": "Mahlzeit ersetzt",
+        "action": "Rückgängig"
+      },
+      "shared": {
+        "unsuitable": "Nicht passend für Ihren Haushalt: {{list}}",
+        "confirmTitle": "Vor dem Hinzufügen",
+        "confirmText": "Diese Mahlzeit passt nicht zu den Allergien oder Ernährungsweisen Ihres Haushalts ({{list}}). Trotzdem hinzufügen?"
+      },
+      "discover": {
+        "easy": "Einfach"
+      },
+      "sub": {
+        "button": "Ersetzen",
+        "replaced": "Ersetzt",
+        "a11y": "{{name}} ersetzen",
+        "title": "Ersetzen: {{name}}",
+        "text": "Gängige Alternativen, Menge für dieses Rezept neu berechnet.",
+        "ratio": "{{pct}} % der Menge",
+        "reset": "Zurück zu: {{name}}"
+      },
+      "carnets": {
+        "button": "Sammlungen",
+        "title": "Sammlungen",
+        "all": "Alle",
+        "sheetTitle": "Zu einer Sammlung hinzufügen",
+        "sheetText": "Ordnen Sie Ihre Favoriten nach Anlass.",
+        "placeholder": "Neue Sammlung, z. B. Abendessen mit Gästen",
+        "create": "Sammlung erstellen",
+        "exists": "Diese Sammlung gibt es bereits.",
+        "full": "Höchstzahl an Sammlungen erreicht.",
+        "deleteTitle": "Sammlung löschen?",
+        "deleteText": "Die Sammlung „{{name}}“ wird gelöscht. Die Rezepte bleiben in Ihren Favoriten.",
+        "delete": "Löschen",
+        "deleteNamed": "Sammlung {{name}} löschen"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} Min.",
+        "done": "Timer abgelaufen",
+        "plusOne": "+1 Min.",
+        "plusOneA11y": "Eine Minute hinzufügen",
+        "remove": "Timer entfernen",
+        "pickTitle": "Dauer des Timers",
+        "min": "{{n}} Min.",
+        "less": "Eine Minute weniger",
+        "more": "Eine Minute mehr"
+      }
     }
   },
   "counts": {
     "products": "{{count}} Produkte",
     "products_one": "{{count}} Produkt",
     "products_other": "{{count}} Produkte",
+    "products_many": "{{count}} Produkte",
     "items": "{{count}} Artikel",
     "items_one": "{{count}} Artikel",
     "items_other": "{{count}} Artikel",
+    "items_many": "{{count}} Artikel",
     "shops": "{{count}} Shops",
     "shops_one": "{{count}} Shop",
     "shops_other": "{{count}} Shops",
+    "shops_many": "{{count}} Shops",
     "shopUnit": "Shops",
     "shopUnit_one": "Shop",
     "shopUnit_other": "Shops",
+    "shopUnit_many": "Shops",
     "productsSelected": "{{count}} Produkte ausgewählt",
     "productsSelected_one": "{{count}} Produkt ausgewählt",
     "productsSelected_other": "{{count}} Produkte ausgewählt",
+    "productsSelected_many": "{{count}} Produkte ausgewählt",
     "itemsSelected": "{{count}} Artikel ausgewählt",
     "itemsSelected_one": "{{count}} Artikel ausgewählt",
     "itemsSelected_other": "{{count}} Artikel ausgewählt",
+    "itemsSelected_many": "{{count}} Artikel ausgewählt",
     "listSelected": "{{count}} ausgewählte Artikel",
     "listSelected_one": "{{count}} ausgewählter Artikel",
     "listSelected_other": "{{count}} ausgewählte Artikel",
+    "listSelected_many": "{{count}} ausgewählte Artikel",
     "notFound": "{{count}} Produkte nicht im Shop gefunden",
     "notFound_one": "{{count}} Produkt nicht im Shop gefunden",
     "notFound_other": "{{count}} Produkte nicht im Shop gefunden",
+    "notFound_many": "{{count}} Produkte nicht im Shop gefunden",
     "duplicates": "{{count}} doppelte Produkte",
     "duplicates_one": "{{count}} doppeltes Produkt",
     "duplicates_other": "{{count}} doppelte Produkte",
+    "duplicates_many": "{{count}} doppelte Produkte",
     "addedToCart": "{{count}} Produkte zum Warenkorb hinzugefügt",
     "addedToCart_one": "{{count}} Produkt zum Warenkorb hinzugefügt",
     "addedToCart_other": "{{count}} Produkte zum Warenkorb hinzugefügt",
+    "addedToCart_many": "{{count}} Produkte zum Warenkorb hinzugefügt",
     "pendingRequests": "{{count}} ausstehende Anfragen",
     "pendingRequests_one": "{{count}} ausstehende Anfrage",
-    "pendingRequests_other": "{{count}} ausstehende Anfragen"
+    "pendingRequests_other": "{{count}} ausstehende Anfragen",
+    "pendingRequests_many": "{{count}} ausstehende Anfragen"
   },
   "notifications": {
     "channelOrders": "Bestellungen und Lieferungen"
@@ -4134,5 +4278,79 @@
     "totalMacros": "{{prot}} g Eiweiß, {{gluc}} g Kohlenhydrate, {{lip}} g Fett",
     "tropLourde": "Dieses Foto ist zu groß (maximal 4 MB). Wählen Sie ein kleineres.",
     "trouverRecettes": "Rezepte finden"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Artikel, Geschäft, Rezept, Übung",
+    "annuler": "Abbrechen",
+    "effacerSaisie": "Eingabe löschen",
+    "sections": {
+      "produits": "Artikel",
+      "boutiques": "Geschäfte",
+      "recettes": "Rezepte",
+      "exercices": "Übungen"
+    },
+    "voirTout": "Alle anzeigen ({{n}})",
+    "retour": "Zurück zu den Ergebnissen",
+    "recents": "Letzte Suchen",
+    "effacerRecents": "Alle löschen",
+    "retirerRecent": "{{q}} aus den letzten Suchen entfernen",
+    "videTitre": "In der ganzen App suchen",
+    "videTexte": "Artikel, Geschäfte, Rezepte und Übungen in einer einzigen Suche.",
+    "aucunTitre": "Keine Ergebnisse",
+    "aucunTexte": "Nichts passt zu „{{q}}“. Versuchen Sie ein anderes Wort.",
+    "ajouter": "{{nom}} zu Meiner Liste hinzufügen",
+    "ajoute": "Zu Meiner Liste hinzugefügt",
+    "prixDes": "Ab {{prix}}",
+    "plusieursBoutiques": "Geschäfte: {{n}}",
+    "minutes": "{{n}} Min.",
+    "erreurTitre": "Hinzufügen nicht möglich",
+    "erreurPartagee": "Diese Liste wurde mit Ihnen geteilt: Öffnen Sie eine Ihrer eigenen Listen, um Artikel hinzuzufügen.",
+    "erreurAutre": "Der Artikel konnte nicht hinzugefügt werden. Bitte erneut versuchen."
+  },
+  "achats": {
+    "connexionTitre": "Keine Verbindung möglich",
+    "connexionSous": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "fraisIndisponibles": "Liefergebühr nicht verfügbar",
+    "recalculerFrais": "Gebühren neu berechnen",
+    "prixMisAJour": "Preis aktualisiert"
+  },
+  "listeAvancee": {
+    "habituels": "Gewohntes",
+    "ajouterNom": "{{nom}} hinzufügen",
+    "parRayon": "Nach Abteilung",
+    "rayonAutres": "Sonstiges",
+    "cocher": "Gekauft",
+    "decocher": "Zu kaufen",
+    "supprimer": "Löschen",
+    "articleSupprime": "{{nom}} gelöscht",
+    "annuler": "Rückgängig",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Geschätzter Preis der Liste: {{prix}}",
+    "partageModifiable": "Geteilte Liste · bearbeitbar",
+    "partageRefuse": "Sie können diese Liste nicht mehr bearbeiten.",
+    "diminuer": "Menge verringern",
+    "augmenter": "Menge erhöhen"
+  },
+  "accueil": {
+    "bonjour": "Guten Tag",
+    "bonsoir": "Guten Abend",
+    "rechercher": "Rezept, Produkt oder Shop suchen",
+    "commandeEnCours": "Laufende Bestellung",
+    "suivre": "Verfolgen",
+    "ceMidi": "Heute Mittag",
+    "ceSoir": "Heute Abend",
+    "voirMenu": "Menü ansehen",
+    "seanceDuJour": "Training des Tages",
+    "seanceEnCours": "Training läuft",
+    "commencer": "Starten",
+    "reprendre": "Fortsetzen",
+    "reprendreListe": "Zurück zu meiner Liste",
+    "objectifs": "Tagesziele",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · Wasser {{eau}} / {{eauCible}}",
+    "videTitre": "Willkommen",
+    "videTexte": "Womit möchten Sie beginnen?",
+    "faireListe": "Meine Liste erstellen",
+    "composerSemaine": "Meine Woche planen",
+    "commencerSeance": "Training starten"
   }
 }

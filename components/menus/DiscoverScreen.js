@@ -37,6 +37,7 @@ import {
 } from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
 import { Chip, Field, Empty, PrimaryButton, GhostButton } from './ui';
+import { listeCarnets, favorisDuCarnet } from '../../lib/menus/carnets';
 import { warningList } from './Sheets';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { distinctPhotoRecipes } from '../../lib/menus/photoUrls';
@@ -231,6 +232,19 @@ export default function DiscoverScreen({
   // Repères santé, tous éteints par défaut : équilibré, temps maximal, plein de légumes, une cuisine du monde.
   const [balanced, setBalanced] = useState(false);
   const [maxTime, setMaxTime] = useState(null);
+  // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty).
+  const [easy, setEasy] = useState(false);
+  // Carnet choisi en mode favoris (null = tous les favoris).
+  const [carnet, setCarnet] = useState(null);
+  const carnetsListe = useMemo(() => listeCarnets(m.carnets, lang), [m.carnets, lang]);
+  const carnetOk = carnet && carnetsListe.some((c) => c.id === carnet) ? carnet : null;
+  const favFiltre = useMemo(
+    () =>
+      mode === 'favorites' && carnetOk
+        ? favorisDuCarnet(m.carnets, carnetOk, favorites)
+        : favorites,
+    [mode, carnetOk, m.carnets, favorites]
+  );
   const [plentyVeg, setPlentyVeg] = useState(false);
   const [cuisine, setCuisine] = useState(null);
   // Repères santé du catalogue prêts : la rangée « Équilibré » attend ce calcul (jamais fait d'un bloc au rendu).
@@ -245,7 +259,7 @@ export default function DiscoverScreen({
       listRef.current.scrollToOffset({ offset: 0, animated: false });
       offsetRef.current = 0;
     }
-  }, [mode, dq, group, tags, balanced, maxTime, plentyVeg, cuisine]);
+  }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine]);
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
@@ -308,9 +322,10 @@ export default function DiscoverScreen({
         group: group || undefined,
         tags,
         favoritesOnly: mode === 'favorites',
-        favorites,
+        favorites: favFiltre,
         month: mode === 'season' ? month : undefined,
         maxTimeMin: maxTime || undefined,
+        maxDifficulty: easy ? 1 : undefined,
         balanced: balanced || undefined,
         minVeg: plentyVeg ? PLENTY_VEG : undefined,
         cuisine: cuisine || undefined,
@@ -344,9 +359,10 @@ export default function DiscoverScreen({
     tags,
     balanced,
     maxTime,
+    easy,
     plentyVeg,
     cuisine,
-    favorites,
+    favFiltre,
     month,
     texts,
     useCat,
@@ -358,7 +374,7 @@ export default function DiscoverScreen({
 
   // Pagination : 30 recettes d'abord, 30 de plus à chaque fin de liste ; repart à 30 quand les résultats changent.
   // La clé de pagination ignore les favoris hors du mode favoris : cocher un cœur ne ramène pas la liste à 30.
-  const favDep = mode === 'favorites' ? favorites : null;
+  const favDep = mode === 'favorites' ? favFiltre : null;
   const pageKey = useMemo(
     () => ({}),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -370,6 +386,7 @@ export default function DiscoverScreen({
       tags,
       balanced,
       maxTime,
+      easy,
       plentyVeg,
       cuisine,
       month,
@@ -498,6 +515,7 @@ export default function DiscoverScreen({
     tags.length === 0 &&
     !balanced &&
     !maxTime &&
+    !easy &&
     !plentyVeg &&
     !cuisine;
   const healthOk = !useCat || healthReady;
@@ -725,6 +743,12 @@ export default function DiscoverScreen({
         ))}
         <Chip
           small
+          label={t('recettesPlus.discover.easy')}
+          on={easy}
+          onPress={() => setEasy(!easy)}
+        />
+        <Chip
+          small
           label={t('discover.plentyVeg')}
           on={plentyVeg}
           onPress={() => setPlentyVeg(!plentyVeg)}
@@ -794,6 +818,33 @@ export default function DiscoverScreen({
     header = (
       <View>
         {mode === 'season' ? <TexteEquilibre style={s.modeNote}>{t('discover.seasonNote')}</TexteEquilibre> : null}
+        {mode === 'favorites' && carnetsListe.length > 0 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={s.filtersBar}
+            contentContainerStyle={s.filters}
+          >
+            <Text style={[s.tip, { alignSelf: 'center', marginRight: 8, marginBottom: 8 }]}>
+              {t('recettesPlus.carnets.title')}
+            </Text>
+            <Chip
+              small
+              label={t('recettesPlus.carnets.all')}
+              on={!carnetOk}
+              onPress={() => setCarnet(null)}
+            />
+            {carnetsListe.map((c) => (
+              <Chip
+                small
+                key={c.id}
+                label={c.name}
+                on={carnetOk === c.id}
+                onPress={() => setCarnet(carnetOk === c.id ? null : c.id)}
+              />
+            ))}
+          </ScrollView>
+        ) : null}
         {filters}
         {mode === 'ideas' ? suggestRows : null}
       </View>

@@ -6,7 +6,8 @@ import { MARCHE } from '../ui/marche';
 import { Chip, GhostButton, SectionTitle, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import useT from './useT';
-import { anyReminderOn } from '../../lib/menus/reminders';
+import { anyReminderOn, seanceReminderInfo } from '../../lib/menus/reminders';
+import { loadMuscu } from '../../lib/menus/storage';
 import {
   getMenuReminderPermission,
   requestMenuReminderPermission,
@@ -35,6 +36,24 @@ export function Ligne({ label, hint, on, onChange }) {
         trackColor={{ false: T.borderInput, true: MARCHE.terra }}
         thumbColor="#fff"
         ios_backgroundColor={T.borderInput}
+      />
+    </View>
+  );
+}
+
+/** Heure seule (rappel de tous les jours). */
+function Heure({ reglage, onChange }) {
+  const t = useT();
+  return (
+    <View style={s.quand}>
+      <Stepper
+        label={t('reminders.time')}
+        value={reglage.hour * 60 + reglage.minute}
+        min={0}
+        max={DERNIERE_MINUTE}
+        step={PAS_MINUTES}
+        format={heure}
+        onChange={(m) => onChange({ hour: Math.floor(m / 60), minute: m % 60 })}
       />
     </View>
   );
@@ -73,9 +92,14 @@ export default function RemindersSection() {
   const t = useT();
   const { reminders, updateReminders } = useMenus();
   const [permission, setPermission] = useState(null);
+  // Fiche Muscu de la personne principale : jours d'entraînement et heure habituelle de la séance.
+  const [seance, setSeance] = useState(null);
 
   const relire = useCallback(() => {
     getMenuReminderPermission().then(setPermission);
+    loadMuscu()
+      .then((f) => setSeance(seanceReminderInfo(f)))
+      .catch(() => setSeance(null));
   }, []);
   useEffect(() => {
     relire();
@@ -152,6 +176,23 @@ export default function RemindersSection() {
         on={reminders.prep.on}
         onChange={(v) => basculer('prep', v)}
       />
+      {/* Sans jour d'entraînement (ou fiche Muscu vide), le rappel de séance n'est pas proposé. */}
+      {seance ? (
+        <Ligne
+          label={t('reminders.seance')}
+          hint={t('reminders.seanceHint', { heure: heure(seance.hour * 60 + seance.minute) })}
+          on={reminders.seance.on}
+          onChange={(v) => basculer('seance', v)}
+        />
+      ) : null}
+      <Ligne
+        label={t('reminders.pesee')}
+        on={reminders.pesee.on}
+        onChange={(v) => basculer('pesee', v)}
+      />
+      {reminders.pesee.on ? (
+        <Heure reglage={reminders.pesee} onChange={(p) => updateReminders('pesee', p)} />
+      ) : null}
     </>
   );
 }

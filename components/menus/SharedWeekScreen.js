@@ -1,11 +1,11 @@
 // Semaine d'un proche, en lecture seule : on peut en reprendre un repas, jamais la modifier.
 import React, { useCallback, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from './theme';
 import { Empty, GhostButton, SectionTitle } from './ui';
 import RecipeVisual from './RecipeVisual';
-import { PlanPickSheet } from './Sheets';
+import { PlanPickSheet, warningList } from './Sheets';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekLabel } from './WeekScreen';
@@ -19,10 +19,37 @@ function titleOf(meal, known, texts, t) {
   return meal.title || t('shared.personal');
 }
 
+// Ce qui ne convient pas au foyer, en clair : allergènes et ingrédients écartés, puis régimes non respectés.
+function conflictText(c, t) {
+  const parts = [];
+  const liste = warningList(c, t);
+  if (liste) parts.push(liste);
+  for (const d of c.diets || []) parts.push(t(`tags.${d}`, { defaultValue: d }));
+  return parts.join(', ');
+}
+
+/** Accord explicite avant de reprendre un repas qui ne convient pas aux allergies ou régimes du foyer. */
+function confirmConflict(c, t, onOk) {
+  if (!c) {
+    onOk();
+    return;
+  }
+  Alert.alert(
+    t('recettesPlus.shared.confirmTitle'),
+    t('recettesPlus.shared.confirmText', { list: conflictText(c, t) }),
+    [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('myRecipes.confirmAdd'), onPress: onOk },
+    ]
+  );
+}
+
 function Meal({ meal, onAddWeek }) {
   const t = useT();
-  const { recipeById, texts, ingredients, sendRecipeToList, persons } = useMenus();
+  const { recipeById, texts, ingredients, sendRecipeToList, persons, conflictOf } = useMenus();
   const known = meal.recipeId ? recipeById.get(meal.recipeId) : null;
+  // Allergies et régimes du foyer : même verdict que les repas de ma semaine (conflictOf, unsuitableMeals).
+  const conflict = known && !meal.free ? conflictOf(known) : null;
   const [note, setNote] = useState('');
   const visual =
     known || (meal.photo ? { id: meal.key, custom: true, photoUrl: meal.photo } : null);
@@ -60,13 +87,25 @@ function Meal({ meal, onAddWeek }) {
           ) : null}
         </View>
       </View>
+      {conflict ? (
+        <View style={s.warn} accessibilityRole="alert">
+          <Ionicons name="warning" size={16} color={T.danger} />
+          <TexteEquilibre style={s.warnTxt}>
+            {t('recettesPlus.shared.unsuitable', { list: conflictText(conflict, t) })}
+          </TexteEquilibre>
+        </View>
+      ) : null}
       {known ? (
         <View style={s.actions}>
-          <GhostButton icon="cart-outline" label={t('recipe.addToList')} onPress={addShop} />
+          <GhostButton
+            icon="cart-outline"
+            label={t('recipe.addToList')}
+            onPress={() => confirmConflict(conflict, t, addShop)}
+          />
           <GhostButton
             icon="calendar-outline"
             label={t('shared.addWeek')}
-            onPress={() => onAddWeek(known, setNote)}
+            onPress={() => confirmConflict(conflict, t, () => onAddWeek(known, setNote))}
           />
         </View>
       ) : null}
@@ -161,4 +200,6 @@ const s = creerStyles(() => ({
   name: { fontSize: 16, fontWeight: '700', color: T.ink, marginVertical: 2 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, marginTop: 8 },
   note: { fontSize: 13, color: T.brandDark, fontWeight: '700', marginTop: 2 },
+  warn: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 8, columnGap: 6 },
+  warnTxt: { flex: 1, fontSize: 13, color: T.danger, fontWeight: '600', lineHeight: 18 },
 }));

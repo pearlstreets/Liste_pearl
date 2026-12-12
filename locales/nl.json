@@ -7,7 +7,8 @@
     "profile": "Profiel",
     "shops": "Winkels",
     "menus": "Menu's",
-    "acheter": "Kopen"
+    "acheter": "Kopen",
+    "accueil": "Start"
   },
   "acheter": {
     "comparer": "Vergelijken"
@@ -33,6 +34,7 @@
     "deleteItem": "geselecteerde item",
     "deleteItem_one": "geselecteerd item",
     "deleteItem_other": "geselecteerde items",
+    "deleteItem_many": "geselecteerde items",
     "added": "toegevoegd",
     "itemsAdded": "items toegevoegd",
     "newListTitle": "Nieuwe lijst",
@@ -200,7 +202,17 @@
     "noShopMatch": "Geen winkel gevonden",
     "noProductMatch": "Geen product gevonden",
     "instructions": "Speciale instructies",
-    "addComment": "Voeg een opmerking toe"
+    "addComment": "Voeg een opmerking toe",
+    "openUntil": "Open · sluit om {{time}}",
+    "openNow": "Open",
+    "closedUntil": "Gesloten · opent om {{time}}",
+    "closed": "Gesloten",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Buiten bezorggebied",
+    "nearMe": "In de buurt",
+    "openNowFilter": "Nu open",
+    "searching": "Bezig met zoeken"
   },
   "common": {
     "euroSymbol": " €",
@@ -383,7 +395,9 @@
     "apparenceAuto": "Automatisch",
     "apparenceAutoSub": "Volgt de instelling van je telefoon",
     "apparenceClair": "Licht",
-    "apparenceSombre": "Donker"
+    "apparenceSombre": "Donker",
+    "mealSportSettings": "Instellingen voor maaltijden en sport",
+    "mealSportSettingsHint": "Huishouden, maaltijden, diëten, herinneringen en training"
   },
   "auth": {
     "login": "Inloggen",
@@ -590,6 +604,7 @@
     "productsSelected": "product geselecteerd",
     "productsSelected_one": "product geselecteerd",
     "productsSelected_other": "producten geselecteerd",
+    "productsSelected_many": "producten geselecteerd",
     "addedToCart": "Aan winkelwagen toegevoegd",
     "productsAddedToCart": "product aan winkelwagen toegevoegd",
     "viewCart": "Winkelwagen weergeven",
@@ -1219,7 +1234,14 @@
       "shopBody": "U vindt uw boodschappenlijst bij Menu's.",
       "prepTitle": "Voor de maaltijd van morgen",
       "prepBody": "Morgen: {{recipes}}. Denk er zo nodig aan vanavond iets te ontdooien of een marinade te maken.",
-      "prepBodyPlain": "Denk er zo nodig aan vanavond voor de maaltijd van morgen iets te ontdooien of een marinade te maken."
+      "prepBodyPlain": "Denk er zo nodig aan vanavond voor de maaltijd van morgen iets te ontdooien of een marinade te maken.",
+      "seance": "Training van vandaag",
+      "seanceHint": "Op trainingsdagen om {{heure}}, een uur voor je gebruikelijke training.",
+      "seanceTitle": "Je training van vandaag",
+      "seanceBody": "Training gepland om {{heure}}. Je programma wacht in Fitness.",
+      "pesee": "Ochtendweging",
+      "peseeTitle": "Ochtendweging",
+      "peseeBody": "Noteer je gewicht van vandaag in een paar seconden."
     },
     "nav": {
       "week": "Mijn week",
@@ -1430,7 +1452,10 @@
       "usageLabel": "Anonieme gebruiksmeting",
       "usageHint": "We tellen alleen, per dag en per taal, de gemaakte menu's, de verstuurde boodschappen en de terugkeer van de ene week naar de andere. Deze tellers bevatten geen account, apparaat-ID of IP-adres.",
       "privacyNote": "Details over de gebruikte gegevens en over uw rechten vindt u in ons privacybeleid.",
-      "privacyLink": "Privacybeleid"
+      "privacyLink": "Privacybeleid",
+      "blocMeals": "Mijn maaltijden",
+      "blocReminders": "Herinneringen",
+      "blocData": "Gegevens en privacy"
     },
     "swap": {
       "title": "Dit gerecht wijzigen",
@@ -1451,6 +1476,7 @@
       "ok": "{{count}} producten toegevoegd",
       "ok_one": "{{count}} product toegevoegd",
       "ok_other": "{{count}} producten toegevoegd",
+      "ok_many": "{{count}} producten toegevoegd",
       "already": "Reeds aan uw lijst toegevoegd",
       "okText": "Uw lijst « {{name}} » is bijgewerkt.",
       "deltaText": "Alleen het verschil is toegevoegd aan « {{name}} ».",
@@ -1493,13 +1519,16 @@
       "unsuitable": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten.",
       "unsuitable_one": "{{count}} maaltijd past niet meer bij uw allergieën of diëten.",
       "unsuitable_other": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten.",
+      "unsuitable_many": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten.",
       "unsuitableAction": "Deze maaltijden vervangen",
       "unsuitableAction_one": "Deze maaltijd vervangen",
       "unsuitableAction_other": "Deze maaltijden vervangen",
+      "unsuitableAction_many": "Deze maaltijden vervangen",
       "unsuitableBadge": "Past niet meer bij uw allergieën of diëten",
       "unsuitableConfirm": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten. De ingrediënten zouden aan uw lijst worden toegevoegd.",
       "unsuitableConfirm_one": "{{count}} maaltijd past niet meer bij uw allergieën of diëten. De ingrediënten zouden aan uw lijst worden toegevoegd.",
       "unsuitableConfirm_other": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten. De ingrediënten zouden aan uw lijst worden toegevoegd.",
+      "unsuitableConfirm_many": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten. De ingrediënten zouden aan uw lijst worden toegevoegd.",
       "warn": {
         "no_eligible": "Geen enkele recept voldoet aan uw voorwaarden. Maak deze soepeler in de instellingen.",
         "few_recipes": "Weinig recepten voldoen aan uw voorwaarden, sommige gerechten worden herhaald.",
@@ -1527,6 +1556,7 @@
       "persons": "{{count}} personen",
       "persons_one": "{{count}} persoon",
       "persons_other": "{{count}} personen",
+      "persons_many": "{{count}} personen",
       "alreadyCooked": "Al gekookt",
       "perPerson": "{{price}} per persoon",
       "composeNext": "Volgende week plannen",
@@ -1548,6 +1578,7 @@
       "servingsKids": "waarvan {{count}} kinderen",
       "servingsKids_one": "waarvan {{count}} kind",
       "servingsKids_other": "waarvan {{count}} kinderen",
+      "servingsKids_many": "waarvan {{count}} kinderen",
       "costNote": "Ongeveer {{total}} in totaal, oftewel {{per}} per persoon",
       "ingredients": "Ingrediënten",
       "optional": "optioneel",
@@ -1621,6 +1652,7 @@
       "for": "Voor {{count}} personen",
       "for_one": "Voor {{count}} persoon",
       "for_other": "Voor {{count}} personen",
+      "for_many": "Voor {{count}} personen",
       "signature": "Samengesteld met Pearl List"
     },
     "units": {
@@ -1704,6 +1736,7 @@
       "summary": "{{count}} artikelen, ongeveer {{total}}",
       "summary_one": "{{count}} artikel, ongeveer {{total}}",
       "summary_other": "{{count}} artikelen, ongeveer {{total}}",
+      "summary_many": "{{count}} artikelen, ongeveer {{total}}",
       "estimateNote": "Indicatieve schatting (~). De echte prijs is die van de winkel, u kunt die daarna vergelijken.",
       "targetList": "In welke lijst?",
       "defaultList": "Mijn Lijst",
@@ -1715,6 +1748,7 @@
       "usedIn": "In {{count}} recepten",
       "usedIn_one": "In {{count}} recept",
       "usedIn_other": "In {{count}} recepten",
+      "usedIn_many": "In {{count}} recepten",
       "emptyTitle": "Nog geen boodschappen",
       "emptyText": "Stel eerst uw week samen.",
       "goPlan": "Bekijk mijn week",
@@ -1725,20 +1759,28 @@
       "add": "Toevoegen aan mijn lijst",
       "noun_clove_one": "{{amount}} teentje",
       "noun_clove_other": "{{amount}} teentjes",
+      "noun_clove_many": "{{amount}} teentjes",
       "noun_cube_one": "{{amount}} blokje",
       "noun_cube_other": "{{amount}} blokjes",
+      "noun_cube_many": "{{amount}} blokjes",
       "pack_head_one": "{{count}} bol",
       "pack_head_other": "{{count}} bollen",
+      "pack_head_many": "{{count}} bollen",
       "pack_box_one": "{{count}} doos van {{size}}",
       "pack_box_other": "{{count}} dozen van {{size}}",
+      "pack_box_many": "{{count}} dozen van {{size}}",
       "pack_lot_one": "{{count}} pak van {{size}}",
       "pack_lot_other": "{{count}} pakken van {{size}}",
+      "pack_lot_many": "{{count}} pakken van {{size}}",
       "pack_roll_one": "{{count}} rol",
       "pack_roll_other": "{{count}} rollen",
+      "pack_roll_many": "{{count}} rollen",
       "pack_slices_one": "{{count}} pak plakken",
       "pack_slices_other": "{{count}} pakken plakken",
+      "pack_slices_many": "{{count}} pakken plakken",
       "pack_cubes_one": "{{count}} doos blokjes",
       "pack_cubes_other": "{{count}} dozen blokjes",
+      "pack_cubes_many": "{{count}} dozen blokjes",
       "unpriced": "Artikelen zonder geschatte prijs, niet meegeteld in het totaal: {{count}}",
       "missingRecipes": "Sommige recepten in het plan zijn niet meer beschikbaar."
     },
@@ -1810,6 +1852,7 @@
       "usesUp": "Gebruikt {{count}} restjes op.",
       "usesUp_one": "Gebruikt {{count}} restje op.",
       "usesUp_other": "Gebruikt {{count}} restjes op.",
+      "usesUp_many": "Gebruikt {{count}} restjes op.",
       "noneTitle": "Geen recepten gevonden",
       "noneText": "Voeg meer ingrediënten toe."
     },
@@ -1910,6 +1953,7 @@
       "total": "voor {{count}} recepten, oven en kookplaat inbegrepen",
       "total_one": "voor {{count}} recept, oven en kookplaat inbegrepen",
       "total_other": "voor {{count}} recepten, oven en kookplaat inbegrepen",
+      "total_many": "voor {{count}} recepten, oven en kookplaat inbegrepen",
       "saved": "{{time}} bespaard tegenover recept na recept",
       "rest": "Daarna {{time}} rusten in de koelkast",
       "missing": "Verwijderde recepten uit de sessie gehaald: {{count}}",
@@ -1996,6 +2040,7 @@
       "keepDays": "Restjes blijven {{count}} dagen goed in de koelkast, in een afgesloten bakje.",
       "keepDays_one": "Restjes blijven {{count}} dag goed in de koelkast, in een afgesloten bakje.",
       "keepDays_other": "Restjes blijven {{count}} dagen goed in de koelkast, in een afgesloten bakje.",
+      "keepDays_many": "Restjes blijven {{count}} dagen goed in de koelkast, in een afgesloten bakje.",
       "allergen": {
         "gluten": "Gluten",
         "crustaces": "Schaaldieren",
@@ -3373,7 +3418,26 @@
       "prog_rest_shoulders": "Rust aanbevolen, uw schouders herstellen nog, {{h}} u",
       "prog_rest_arms": "Rust aanbevolen, uw armen herstellen nog, {{h}} u",
       "prog_rest_core": "Rust aanbevolen, uw buikspieren herstellen nog, {{h}} u",
-      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u"
+      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u",
+      "reposFiniTitre": "Rust voorbij",
+      "reposFiniTexte": "Daar gaan we: tijd voor de volgende set.",
+      "seancePour": "Training van {{prenom}}",
+      "export_grp": "Mijn gegevens",
+      "export_titre": "Mijn trainingen en voortgang exporteren",
+      "export_aide": "CSV-tabel om te delen of op te slaan: trainingen, gewicht, water, slaap, stemming, calorieën.",
+      "export_seances": "Trainingen",
+      "export_suivi": "Voortgang",
+      "export_date": "Datum",
+      "export_seance": "Training",
+      "export_duree": "Duur (min)",
+      "export_series": "Sets",
+      "export_volume": "Volume (kg)",
+      "export_poids": "Gewicht (kg)",
+      "export_eau": "Water (glazen)",
+      "export_sommeil": "Slaap (u)",
+      "export_humeur": "Stemming (1 tot 5)",
+      "export_kcal": "Calorieën",
+      "export_faite": "Training gedaan (min)"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -3405,6 +3469,7 @@
       "ingredients": "{{count}} ingrediënten",
       "ingredients_one": "{{count}} ingrediënt",
       "ingredients_other": "{{count}} ingrediënten",
+      "ingredients_many": "{{count}} ingrediënten",
       "orderSplit": "{{n}} in uw winkelwagen, {{m}} toegevoegd aan uw lijst",
       "orderSplit_one": "{{n}} in uw winkelwagen, {{m}} toegevoegd aan uw lijst",
       "acheterIngredients": "Ingrediënten kopen",
@@ -3452,6 +3517,7 @@
       "recipes": "{{count}} recepten",
       "recipes_one": "{{count}} recept",
       "recipes_other": "{{count}} recepten",
+      "recipes_many": "{{count}} recepten",
       "add": "Toevoegen",
       "recipe": {
         "close": "Sluiten",
@@ -3531,7 +3597,8 @@
       "modeDelivery": "Bezorging",
       "promos": "{{count}} producten in de aanbieding gevonden voor uw menu",
       "promos_one": "{{count}} product in de aanbieding gevonden voor uw menu",
-      "promos_other": "{{count}} producten in de aanbieding gevonden voor uw menu"
+      "promos_other": "{{count}} producten in de aanbieding gevonden voor uw menu",
+      "promos_many": "{{count}} producten in de aanbieding gevonden voor uw menu"
     },
     "avis": {
       "titre": "Beoordelingen",
@@ -3559,9 +3626,11 @@
       "nombreNotes": "{{count}} beoordelingen",
       "nombreNotes_one": "{{count}} beoordeling",
       "nombreNotes_other": "{{count}} beoordelingen",
+      "nombreNotes_many": "{{count}} beoordelingen",
       "etoiles": "{{count}} sterren",
       "etoiles_one": "{{count}} ster",
-      "etoiles_other": "{{count}} sterren"
+      "etoiles_other": "{{count}} sterren",
+      "etoiles_many": "{{count}} sterren"
     },
     "suivi": {
       "aujourdhui": "Vandaag",
@@ -3692,7 +3761,10 @@
       "serie_other": "geslaagde dagen op rij",
       "seancesN_one": "{{n}} training",
       "seancesN_other": "{{n}} trainingen",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Gewicht intypen",
+      "toutLePlanMange": "Hele dagplan gegeten",
+      "commeHier": "Zoals gisteren"
     },
     "demander": {
       "titre": "Vragen",
@@ -3823,7 +3895,12 @@
       "reinitConfirmTexte": "De tracking, het Muscu-profiel, het programma en de trainingen van {{prenom}} worden gewist. De andere personen en uw huishouden blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
       "reinitOk": "Resetten",
       "reinitErreur": "Het resetten is niet gelukt. Probeer het opnieuw.",
-      "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen."
+      "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen.",
+      "finAboTitre": "Je Pearl One abonnement is gestopt",
+      "finAboTexte": "De voortgang van {{prenoms}} is nu alleen-lezen. Wegingen, maaltijden, trainingen, maten en foto's blijven zichtbaar en bewaard, er wordt niets gewist.",
+      "finAboReactiver": "Om de voortgang weer te bewerken, activeer je Pearl One opnieuw: alles gaat verder waar je gebleven was.",
+      "finAboBouton": "Pearl One opnieuw activeren",
+      "finAboCompris": "Begrepen"
     },
     "viral": {
       "shareWeek": "Mijn week delen",
@@ -3860,8 +3937,10 @@
       "garantie": "Prijs gegarandeerd gedurende {{duree}}.",
       "dureeAns_one": "{{count}} jaar",
       "dureeAns_other": "{{count}} jaar",
+      "dureeAns_many": "{{count}} jaar",
       "dureeMois_one": "{{count}} maand",
       "dureeMois_other": "{{count}} maanden",
+      "dureeMois_many": "{{count}} maanden",
       "choisir": "Kies {{nom}}",
       "voir": "Abonnementen bekijken",
       "comparer": "Alles vergelijken",
@@ -3882,42 +3961,105 @@
         "reduction": "Ledenkorting in winkels",
         "rencontres": "Pearl Meet, ontmoetingen"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Week opnieuw samengesteld",
+        "replaced": "Maaltijden vervangen",
+        "swapped": "Maaltijd vervangen",
+        "action": "Ongedaan maken"
+      },
+      "shared": {
+        "unsuitable": "Niet geschikt voor je huishouden: {{list}}",
+        "confirmTitle": "Voor het toevoegen",
+        "confirmText": "Deze maaltijd past niet bij de allergieën of diëten van je huishouden ({{list}}). Toch toevoegen?"
+      },
+      "discover": {
+        "easy": "Makkelijk"
+      },
+      "sub": {
+        "button": "Vervangen",
+        "replaced": "Vervangen",
+        "a11y": "{{name}} vervangen",
+        "title": "Vervangen: {{name}}",
+        "text": "Gangbare alternatieven, hoeveelheid herberekend voor dit recept.",
+        "ratio": "{{pct}}% van de hoeveelheid",
+        "reset": "Terug naar: {{name}}"
+      },
+      "carnets": {
+        "button": "Collecties",
+        "title": "Collecties",
+        "all": "Alle",
+        "sheetTitle": "Toevoegen aan een collectie",
+        "sheetText": "Orden je favorieten per gelegenheid.",
+        "placeholder": "Nieuwe collectie, bv. Diners met gasten",
+        "create": "Collectie maken",
+        "exists": "Deze collectie bestaat al.",
+        "full": "Maximaal aantal collecties bereikt.",
+        "deleteTitle": "Collectie verwijderen?",
+        "deleteText": "De collectie \"{{name}}\" wordt verwijderd. De recepten blijven in je favorieten.",
+        "delete": "Verwijderen",
+        "deleteNamed": "Collectie {{name}} verwijderen"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timer afgelopen",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Eén minuut toevoegen",
+        "remove": "Timer verwijderen",
+        "pickTitle": "Duur van de timer",
+        "min": "{{n}} min",
+        "less": "Eén minuut minder",
+        "more": "Eén minuut meer"
+      }
     }
   },
   "counts": {
     "products": "{{count}} producten",
     "products_one": "{{count}} product",
     "products_other": "{{count}} producten",
+    "products_many": "{{count}} producten",
     "items": "{{count}} artikelen",
     "items_one": "{{count}} artikel",
     "items_other": "{{count}} artikelen",
+    "items_many": "{{count}} artikelen",
     "shops": "{{count}} winkels",
     "shops_one": "{{count}} winkel",
     "shops_other": "{{count}} winkels",
+    "shops_many": "{{count}} winkels",
     "shopUnit": "winkels",
     "shopUnit_one": "winkel",
     "shopUnit_other": "winkels",
+    "shopUnit_many": "winkels",
     "productsSelected": "{{count}} producten geselecteerd",
     "productsSelected_one": "{{count}} product geselecteerd",
     "productsSelected_other": "{{count}} producten geselecteerd",
+    "productsSelected_many": "{{count}} producten geselecteerd",
     "itemsSelected": "{{count}} items geselecteerd",
     "itemsSelected_one": "{{count}} item geselecteerd",
     "itemsSelected_other": "{{count}} items geselecteerd",
+    "itemsSelected_many": "{{count}} items geselecteerd",
     "listSelected": "{{count}} geselecteerde items",
     "listSelected_one": "{{count}} geselecteerd item",
     "listSelected_other": "{{count}} geselecteerde items",
+    "listSelected_many": "{{count}} geselecteerde items",
     "notFound": "{{count}} producten niet in winkels gevonden",
     "notFound_one": "{{count}} product niet in winkels gevonden",
     "notFound_other": "{{count}} producten niet in winkels gevonden",
+    "notFound_many": "{{count}} producten niet in winkels gevonden",
     "duplicates": "{{count}} dubbele producten",
     "duplicates_one": "{{count}} dubbel product",
     "duplicates_other": "{{count}} dubbele producten",
+    "duplicates_many": "{{count}} dubbele producten",
     "addedToCart": "{{count}} producten toegevoegd aan winkelwagen",
     "addedToCart_one": "{{count}} product toegevoegd aan winkelwagen",
     "addedToCart_other": "{{count}} producten toegevoegd aan winkelwagen",
+    "addedToCart_many": "{{count}} producten toegevoegd aan winkelwagen",
     "pendingRequests": "{{count}} openstaande verzoeken",
     "pendingRequests_one": "{{count}} openstaand verzoek",
-    "pendingRequests_other": "{{count}} openstaande verzoeken"
+    "pendingRequests_other": "{{count}} openstaande verzoeken",
+    "pendingRequests_many": "{{count}} openstaande verzoeken"
   },
   "notifications": {
     "channelOrders": "Bestellingen en leveringen"
@@ -4136,5 +4278,79 @@
     "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
     "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
     "trouverRecettes": "Recepten zoeken"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Artikel, winkel, recept, oefening",
+    "annuler": "Annuleren",
+    "effacerSaisie": "Zoekopdracht wissen",
+    "sections": {
+      "produits": "Artikelen",
+      "boutiques": "Winkels",
+      "recettes": "Recepten",
+      "exercices": "Oefeningen"
+    },
+    "voirTout": "Alles bekijken ({{n}})",
+    "retour": "Terug naar resultaten",
+    "recents": "Recente zoekopdrachten",
+    "effacerRecents": "Alles wissen",
+    "retirerRecent": "{{q}} uit recente zoekopdrachten verwijderen",
+    "videTitre": "Zoek in de hele app",
+    "videTexte": "Artikelen, winkels, recepten en oefeningen in één zoekopdracht.",
+    "aucunTitre": "Geen resultaten",
+    "aucunTexte": "Niets komt overeen met ‘{{q}}’. Probeer een ander woord.",
+    "ajouter": "{{nom}} toevoegen aan Mijn lijst",
+    "ajoute": "Toegevoegd aan Mijn lijst",
+    "prixDes": "Vanaf {{prix}}",
+    "plusieursBoutiques": "Winkels: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Toevoegen niet gelukt",
+    "erreurPartagee": "Deze lijst is met je gedeeld: open een van je eigen lijsten om artikelen toe te voegen.",
+    "erreurAutre": "Het artikel kon niet worden toegevoegd. Probeer het opnieuw."
+  },
+  "achats": {
+    "connexionTitre": "Geen verbinding mogelijk",
+    "connexionSous": "Controleer je internetverbinding en probeer het opnieuw.",
+    "fraisIndisponibles": "Bezorgkosten niet beschikbaar",
+    "recalculerFrais": "Kosten opnieuw berekenen",
+    "prixMisAJour": "Prijs bijgewerkt"
+  },
+  "listeAvancee": {
+    "habituels": "Vaste boodschappen",
+    "ajouterNom": "{{nom}} toevoegen",
+    "parRayon": "Per afdeling",
+    "rayonAutres": "Overig",
+    "cocher": "Gekocht",
+    "decocher": "Te kopen",
+    "supprimer": "Verwijderen",
+    "articleSupprime": "{{nom}} verwijderd",
+    "annuler": "Ongedaan maken",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Geschatte prijs van de lijst: {{prix}}",
+    "partageModifiable": "Gedeelde lijst · bewerkbaar",
+    "partageRefuse": "Je kunt deze lijst niet meer bewerken.",
+    "diminuer": "Aantal verlagen",
+    "augmenter": "Aantal verhogen"
+  },
+  "accueil": {
+    "bonjour": "Goedendag",
+    "bonsoir": "Goedenavond",
+    "rechercher": "Zoek een recept, product of winkel",
+    "commandeEnCours": "Lopende bestelling",
+    "suivre": "Volgen",
+    "ceMidi": "Vanmiddag",
+    "ceSoir": "Vanavond",
+    "voirMenu": "Menu bekijken",
+    "seanceDuJour": "Training van vandaag",
+    "seanceEnCours": "Training bezig",
+    "commencer": "Starten",
+    "reprendre": "Hervatten",
+    "reprendreListe": "Terug naar mijn lijst",
+    "objectifs": "Doelen van vandaag",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · water {{eau}} / {{eauCible}}",
+    "videTitre": "Welkom",
+    "videTexte": "Waarmee wilt u beginnen?",
+    "faireListe": "Mijn lijst maken",
+    "composerSemaine": "Mijn week plannen",
+    "commencerSeance": "Training starten"
   }
 }

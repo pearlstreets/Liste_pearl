@@ -20,8 +20,6 @@ import {
   lateTraining,
   trainingDuringWork,
   currentWeight,
-  addWeight,
-  todayKey,
 } from '../../../lib/menus/muscu';
 import {
   HOME_ITEMS,
@@ -47,6 +45,7 @@ import {
 } from '../../../lib/menus/sport';
 import CorpsCliquable, { MAX_FOCUS_CORPS } from './CorpsCliquable';
 import { useSportPrefs } from './MaterielManquant';
+import { useMuscu } from './MuscuContext';
 import { ETATS, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { selonMode, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -304,65 +303,73 @@ const StepHead = ({ icon, title, sub }) => (
 
 // ---------- Rubriques ----------
 
-const YouFields = ({ v, onPatch, t }) => (
-  <>
-    <Label first>{t('nutri.sex')}</Label>
-    <Segmented
-      value={v.sex}
-      onChange={(x) => onPatch({ sex: x })}
-      options={[
-        { key: 'f', label: t('nutri.female'), icon: 'female' },
-        { key: 'm', label: t('nutri.male'), icon: 'male' },
-      ]}
-    />
-    <View style={s.numRow}>
-      <View style={s.numCol}>
-        <Label>{t('nutri.age')}</Label>
-        <NumField value={v.age} min={14} max={100} required onCommit={(n) => onPatch({ age: n })} />
+const YouFields = ({ v, onPatch, t }) => {
+  // Pesées communes avec « Aujourd'hui » : le poids changé ici devient la pesée du jour, écrite dans le suivi.
+  const mu = useMuscu();
+  return (
+    <>
+      <Label first>{t('nutri.sex')}</Label>
+      <Segmented
+        value={v.sex}
+        onChange={(x) => onPatch({ sex: x })}
+        options={[
+          { key: 'f', label: t('nutri.female'), icon: 'female' },
+          { key: 'm', label: t('nutri.male'), icon: 'male' },
+        ]}
+      />
+      <View style={s.numRow}>
+        <View style={s.numCol}>
+          <Label>{t('nutri.age')}</Label>
+          <NumField
+            value={v.age}
+            min={14}
+            max={100}
+            required
+            onCommit={(n) => onPatch({ age: n })}
+          />
+        </View>
+        <View style={s.numCol}>
+          <Label>{t('nutri.height')}</Label>
+          <NumField
+            value={v.heightCm}
+            min={120}
+            max={230}
+            required
+            onCommit={(n) => onPatch({ heightCm: n })}
+          />
+        </View>
+        <View style={s.numCol}>
+          <Label>{t('nutri.weight')}</Label>
+          {/* Poids actuel : la dernière pesée s'il y en a une ; le changer ici l'enregistre comme pesée du
+          jour, pour que toute l'app (IMC, calories, objectif) suive la valeur saisie. */}
+          <NumField
+            value={currentWeight(v)}
+            min={30}
+            max={300}
+            decimals
+            required
+            onCommit={(n) =>
+              (v.weights || []).length && mu && mu.addWeighIn
+                ? mu.addWeighIn(n)
+                : onPatch({ weightKg: n })
+            }
+          />
+        </View>
       </View>
-      <View style={s.numCol}>
-        <Label>{t('nutri.height')}</Label>
-        <NumField
-          value={v.heightCm}
-          min={120}
-          max={230}
-          required
-          onCommit={(n) => onPatch({ heightCm: n })}
-        />
-      </View>
-      <View style={s.numCol}>
-        <Label>{t('nutri.weight')}</Label>
-        {/* Poids actuel : la dernière pesée s'il y en a une ; le changer ici l'enregistre comme pesée du
-        jour, pour que toute l'app (IMC, calories, objectif) suive la valeur saisie. */}
-        <NumField
-          value={currentWeight(v)}
-          min={30}
-          max={300}
-          decimals
-          required
-          onCommit={(n) =>
-            onPatch(
-              (v.weights || []).length
-                ? { weightKg: n, weights: addWeight(v, todayKey(), n).weights }
-                : { weightKg: n }
-            )
-          }
-        />
-      </View>
-    </View>
-    <Label>{t('muscu.bodyFat')}</Label>
-    <NumField
-      value={v.bodyFat}
-      min={3}
-      max={60}
-      decimals
-      unit="%"
-      placeholder={t('muscu.bodyFatPlaceholder')}
-      onCommit={(n) => onPatch({ bodyFat: n })}
-    />
-    <Hint>{t('muscu.bodyFatHint')}</Hint>
-  </>
-);
+      <Label>{t('muscu.bodyFat')}</Label>
+      <NumField
+        value={v.bodyFat}
+        min={3}
+        max={60}
+        decimals
+        unit="%"
+        placeholder={t('muscu.bodyFatPlaceholder')}
+        onCommit={(n) => onPatch({ bodyFat: n })}
+      />
+      <Hint>{t('muscu.bodyFatHint')}</Hint>
+    </>
+  );
+};
 
 // part : 'goal' (objectif, rythme, niveau), 'focus' (muscles prioritaires) ; absent = tout.
 const GoalFields = ({ v, onPatch, t, part }) => {

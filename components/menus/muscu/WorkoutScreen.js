@@ -81,6 +81,7 @@ import {
 import ExerciseDetail from './ExerciseDetail';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
+import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -468,8 +469,22 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     whereOf,
     loadFor,
     snapFor,
+    prenom,
   } = useMuscu();
   const [rest, setRest] = useState(null); // { end, total, fromI }
+  // Fin du repos notifiée écran verrouillé : programmée à chaque début de repos et reprogrammée quand on
+  // ajoute du temps (même identifiant), annulée quand le repos est passé ou la séance terminée.
+  const restEnd = rest ? rest.end : 0;
+  useEffect(() => {
+    if (restEnd)
+      programmerFinRepos(restEnd, {
+        title: t('muscu.reposFiniTitre'),
+        body: t('muscu.reposFiniTexte'),
+      });
+    else annulerFinRepos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restEnd]);
+  useEffect(() => () => void annulerFinRepos(), []);
   const [menu, setMenu] = useState(null); // { i, mode: 'main' | 'tip' | 'swap' }
   const [picker, setPicker] = useState(false);
   const [summary, setSummary] = useState(null);
@@ -1028,6 +1043,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             size={34}
           />
         </View>
+        {/* Séance d'une autre personne que la principale : son prénom, pour ne pas se tromper. */}
+        {prenom ? (
+          <Text style={s.pour} numberOfLines={1}>
+            {t('muscu.seancePour', { prenom })}
+          </Text>
+        ) : null}
         {/* Musique et Voix de la séance, toujours visibles */}
         <View style={s.sndLine}>
           <SoundPills sound={sound} prefs={sndPrefs} ask={ask} t={t} light />
@@ -1441,6 +1462,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 const s = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: A.bg },
   anim: { width: '100%', marginBottom: ESPACE.m },
+  pour: {
+    ...TYPO.boutonPetit,
+    color: A.muted,
+    textAlign: 'center',
+    paddingHorizontal: ESPACE.l,
+    paddingBottom: ESPACE.xs,
+  },
   sndLine: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
