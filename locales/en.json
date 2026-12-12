@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Scan",
     "inputPlaceholder": "Add an item (ex: \"2 apples, 5 eggs\")",
+    "inputPlaceholderCourt": "Add an item (e.g. 2 apples)",
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
     "strikeAll": "Strike all",
@@ -80,7 +81,23 @@
     "scanUnavailable": "Photo reading is temporarily unavailable. Please try again later.",
     "scanNetwork": "Unable to connect. Please check your network and try again.",
     "scanLoginTitle": "Sign in required",
-    "scanLoginMsg": "Sign in so your photos can be read and the items added to your list."
+    "scanLoginMsg": "Sign in so your photos can be read and the items added to your list.",
+    "listUnreadable": "This list could not be read.",
+    "videTitre": "Your list is empty",
+    "videTexte": "Start with your menus, the essentials or a photo of your list.",
+    "videComposer": "Plan my menus for the week",
+    "videEssentiels": "Add the essentials",
+    "videScanner": "Scan a list or a receipt",
+    "essentiels": {
+      "lait": "Milk",
+      "oeufs": "Eggs",
+      "pain": "Bread",
+      "beurre": "Butter",
+      "pates": "Pasta",
+      "riz": "Rice",
+      "fruits": "Fruit",
+      "legumes": "Vegetables"
+    }
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -123,7 +140,8 @@
     "searchToPriceShop": "Search for a product to see the price.",
     "shopUnit": "shop",
     "shopUnitPlural": "shops",
-    "clearConfirmMsg": "Clear the current comparison? The chosen products will be removed."
+    "clearConfirmMsg": "Clear the current comparison? The chosen products will be removed.",
+    "feesAtCart": "Fees calculated at checkout"
   },
   "searchPopup": {
     "header": "What do you need?",
@@ -190,7 +208,11 @@
     "shop": "store",
     "shops": "stores",
     "ok": "OK",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "erreurTitre": "Something went wrong",
+    "reessayer": "Try again",
+    "back": "Back",
+    "close": "Close"
   },
   "favorites": {
     "noFavorites": "No favorite shops",
@@ -347,7 +369,15 @@
     "menusUnsavedMsg": "Your menus could not be saved to your account. Erase them from this device?",
     "menusUnsavedErase": "Erase and log out",
     "myOrders": "My orders",
-    "myOrdersHint": "Track and find your orders"
+    "myOrdersHint": "Track and find your orders",
+    "logoutUnsavedMsg": "This data is not saved to your account and will be erased from this phone:\n\n{{items}}\n\nSign out anyway?",
+    "unsavedMenus": "Your menus",
+    "unsavedPhotos": "Photos of your recipes ({{count}})",
+    "unsavedLists": "Your lists {{names}}",
+    "unsavedCart": "Your cart",
+    "unsavedMuscu": "Your Fitness section",
+    "unsavedPhotosSuivi_one": "Your before / after photo ({{count}})",
+    "unsavedPhotosSuivi_other": "Your before / after photos ({{count}})"
   },
   "auth": {
     "login": "Login",
@@ -491,7 +521,19 @@
     "forgotErrorGeneric": "Something went wrong. Please try again.",
     "forgotTooMany": "Too many requests. Please try again later.",
     "forgotBackToLogin": "Back to login",
-    "forgotEmailNotFound": "This email address is not linked to any account."
+    "forgotEmailNotFound": "This email address is not linked to any account.",
+    "psContinuer": "Continue with Pearl Streets",
+    "psOu": "or with your email",
+    "psInstaller": "Install the Pearl Streets app or log in with your email.",
+    "psTelecharger": "Download the Pearl Streets app",
+    "psRefus": "Login declined in the Pearl Streets app.",
+    "psCodeInvalide": "This login link has expired or was already used. Please try again.",
+    "psExpire": "The login request has expired. Please try again.",
+    "psTimeout": "Pearl Streets is not responding. Check your connection and try again.",
+    "psEchec": "Logging in with Pearl Streets failed. Please try again.",
+    "psConnecte": "You are signed in with the Pearl Streets account {{compte}}.",
+    "sessionExpiree": "Your session has expired, please sign in again.",
+    "showPassword": "Show password"
   },
   "cart": {
     "today": "Today",
@@ -624,7 +666,8 @@
     "orderConfirmedCollectCart": "Your order will be prepared for pickup. Follow its status in My orders, at the top of the cart.",
     "orderConfirmedDeliveryCart": "A driver will take charge of your order. Follow its status in My orders, at the top of the cart.",
     "noShopProductFound": "No product found for this shop.",
-    "searchAllProducts": "Search all products"
+    "searchAllProducts": "Search all products",
+    "youWillPay": "You will pay {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -1176,7 +1219,8 @@
       "week": "My week",
       "shop": "Shopping",
       "discover": "Recipes",
-      "muscu": "Fitness"
+      "muscu": "Fitness",
+      "today": "Today"
     },
     "common": {
       "back": "Back",
@@ -1546,6 +1590,7 @@
     },
     "group": {
       "petit-dejeuner": "Breakfast",
+      "pains": "Breads and brioches",
       "entrees": "Starters and appetizers",
       "soupes": "Soups",
       "salades": "Salads",
@@ -2502,6 +2547,110 @@
         "burpees": {
           "name": "Burpees",
           "tip": "Plank, push-up, then an explosive jump with arms overhead. Keep your core tight and do not let your hips sag."
+        },
+        "curl-poignets-halteres": {
+          "name": "Dumbbell wrist curl",
+          "tip": "Forearms resting on your thighs, palms up, lift the dumbbells with your wrists only. Lower slowly."
+        },
+        "marche-fermier": {
+          "name": "Farmer's walk",
+          "tip": "A heavy dumbbell in each hand, shoulders down and back straight, walk with short steps while gripping the handles hard."
+        },
+        "suspension-barre": {
+          "name": "Dead hang",
+          "tip": "Hang with straight arms and shoulders slightly engaged, without swinging. Hold for the time shown."
+        },
+        "shrug-halteres": {
+          "name": "Dumbbell shrugs",
+          "tip": "Arms straight by your sides, raise your shoulders toward your ears, pause at the top, then lower slowly. Do not roll your shoulders."
+        },
+        "shrug-barre": {
+          "name": "Barbell shrugs",
+          "tip": "Bar held in front of your thighs, arms straight, raise your shoulders straight up, pause, then lower under control."
+        },
+        "elevations-y-allonge": {
+          "name": "Prone Y raises",
+          "tip": "Lying face down, arms in a Y above your head, thumbs up. Lift your arms off the floor by squeezing your upper back, without arching."
+        },
+        "extension-lombaire": {
+          "name": "Floor back extensions",
+          "tip": "Lying face down, hands by your temples, gently lift your chest while looking at the floor. Rise only a little, without jerking."
+        },
+        "good-morning": {
+          "name": "Good morning",
+          "tip": "Light bar on your upper back, knees slightly bent, hinge forward by pushing your hips back, keeping your back straight. Start light."
+        },
+        "extension-banc-45": {
+          "name": "45° back extensions",
+          "tip": "Hips set on the pad, lower your chest with a straight back, then come up until you are in line with your legs, no further."
+        },
+        "adduction-machine": {
+          "name": "Adductor machine",
+          "tip": "Back against the pad, squeeze your legs together with control, pause, then open slowly without letting the weights slam."
+        },
+        "squat-sumo-haltere": {
+          "name": "Dumbbell sumo squat",
+          "tip": "Feet wide, toes turned out, dumbbell held between your legs. Squat down with your knees in line with your feet, chest up."
+        },
+        "adduction-allonge": {
+          "name": "Side-lying adduction",
+          "tip": "Lying on your side, top leg bent in front, lift the straight bottom leg, then lower slowly. Switch sides."
+        },
+        "gainage-lateral": {
+          "name": "Side plank",
+          "tip": "On one forearm, elbow under your shoulder, body in line from head to feet. Do not let your hip drop. Switch sides."
+        },
+        "rotation-russe": {
+          "name": "Russian twists",
+          "tip": "Seated, leaning back with a straight back, turn your shoulders to one side then the other. Keep your feet on the floor to start."
+        },
+        "bucheron-poulie": {
+          "name": "Cable woodchop",
+          "tip": "Pulley set high, pull the handle diagonally toward the opposite hip while rotating your torso, arms almost straight. Return under control."
+        },
+        "pompes-genoux": {
+          "name": "Knee push-ups",
+          "tip": "Knees on the floor, body straight from knees to head. Do not sag the lower back and lower the chest toward the floor."
+        },
+        "pompes-declinees": {
+          "name": "Decline push-ups",
+          "tip": "Feet on a bench, body braced from head to heels. Do not let the hips drop and keep the neck in line with the back."
+        },
+        "pompes-archer": {
+          "name": "Archer push-ups",
+          "tip": "Hands wide apart, lower to one side while the other arm stays straight. Keep the body braced and do not twist the hips."
+        },
+        "dips-banc-tendu": {
+          "name": "Straight-leg bench dips",
+          "tip": "Hands on the bench, legs straight in front, lower to 90° at the elbows. Keep the back close to the bench and do not shrug the shoulders."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bodyweight Bulgarian split squat",
+          "tip": "Rear foot on a bench, lower straight down. Do not let the front knee collapse inward."
+        },
+        "pistol-assiste": {
+          "name": "Assisted pistol squat",
+          "tip": "Hold a support, lower on one leg with the heel flat on the floor. Do not let the knee collapse inward."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamic plank",
+          "tip": "Move from the forearm plank to the high plank without swaying the hips. Keep the abs and glutes tight."
+        },
+        "tractions-elastique": {
+          "name": "Band-assisted pull-ups",
+          "tip": "Band looped over the bar and under the foot or knee, pull the chest toward the bar. Avoid swinging."
+        },
+        "tractions-negatives": {
+          "name": "Negative pull-ups",
+          "tip": "Get the chin above the bar, then lower in 3 to 5 seconds, under control. Do not just drop."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Elevated pike push-ups",
+          "tip": "Feet on a bench, hips high in an inverted V, lower the head between the hands. Do not put the weight on the neck."
+        },
+        "mollets-une-jambe": {
+          "name": "Single-leg calf raises",
+          "tip": "Hold a support, rise onto the toes of one foot and pause at the top. Do not bounce."
         }
       },
       "muscle_pectoraux": "Chest",
@@ -3136,7 +3285,83 @@
       "seance_reps_n": "{{n}} reps",
       "seance_vs_last": "{{pct}}% volume vs last time",
       "seance_progress": "Progress",
-      "seance_tempo_value": "{{n}} s/rep"
+      "seance_tempo_value": "{{n}} s/rep",
+      "muscle_avant-bras": "Forearms",
+      "muscle_trapezes": "Traps",
+      "muscle_lombaires": "Lower back",
+      "muscle_adducteurs": "Adductors",
+      "muscle_obliques": "Obliques",
+      "sp_corps_face": "Front",
+      "sp_corps_dos": "Back",
+      "sp_corps_hint": "Tap up to {{n}} muscles to develop first, or keep the whole body.",
+      "sp_corps_max": "{{n}} muscles at most. Tap one to remove it.",
+      "sp_corps_retirer": "Remove {{muscle}}",
+      "sp_corps_titre": "What would you like to develop?",
+      "sp_corps_sous": "Tap the muscles on the figure. Optional.",
+      "sp_lieu_exterieur": "Outdoors",
+      "sp_lieu_exterieurCourt": "Outdoors",
+      "sp_lieu_exterieurSub": "Park, bodyweight",
+      "sp_lieu_exterieurHint": "Bodyweight program, with the park pull-up bar and the small equipment you bring, to tick below.",
+      "sp_cout_gratuit": "Free",
+      "sp_cout_payant": "Paid",
+      "sp_temps_total": "About {{duree}} per week",
+      "sp_temps_h": "{{h}} h",
+      "sp_temps_hmin": "{{h}} h {{min}} min",
+      "sp_temps_detail": "Sessions per week: {{s}}, about {{n}} min each",
+      "sp_delai": "With regular training, the first strength gains usually come after {{a}} to {{b}} weeks, and visible changes after {{c}} to {{d}} weeks. It varies from person to person.",
+      "sp_delai_maintien": "With regular training, strength usually improves after {{a}} to {{b}} weeks and your fitness is maintained. It varies from person to person.",
+      "sp_souhaite": "Equipment you would like",
+      "sp_souhaiteHint": "We look for the lowest price in the Pearl catalog. You will find it in the settings.",
+      "sp_item_corde": "Jump rope",
+      "sp_item_traction": "Pull-up bar",
+      "sp_item_halteres": "Dumbbells",
+      "sp_item_elastiques": "Resistance bands",
+      "sp_item_tapis": "Exercise mat",
+      "sp_item_kettlebell": "Kettlebell",
+      "sp_kw_corde": "jump rope, skipping rope",
+      "sp_kw_traction": "pull-up bar, chin-up bar",
+      "sp_kw_halteres": "dumbbell",
+      "sp_kw_elastiques": "resistance band, exercise band",
+      "sp_kw_tapis": "exercise mat, yoga mat",
+      "sp_kw_kettlebell": "kettlebell",
+      "sp_manque_titre": "You are missing",
+      "sp_manque_sous": "Equipment you want or that helps your program, at the lowest price in the Pearl catalog.",
+      "sp_manque_recherche": "Searching",
+      "sp_manque_prix": "From {{prix}} at {{boutique}}",
+      "sp_manque_aucun": "Not yet available near you",
+      "sp_manque_ajouter": "Add to cart",
+      "sp_manque_ajoute": "Added",
+      "sp_manque_options": "Several models exist. Choose yours in the Products tab.",
+      "sp_manque_erreur": "The item could not be added. Please try again.",
+      "sp_manque_prixSeul": "From {{prix}}",
+      "prog_level": "Level {{n}} of {{m}}",
+      "prog_nextKg": "Next step: +{{kg}} kg",
+      "prog_nextSecs": "Next step: +{{n}} s",
+      "prog_nextReps": "Next step: one more repetition",
+      "prog_weekRamp": "Week {{n}} of build-up",
+      "prog_weekDeload": "Lighter week",
+      "prog_why_cycle": "After five weeks of build-up, we ease off to come back stronger. Sets reduced by 40%, weights kept.",
+      "prog_why_stagnation": "Your results have not moved for two sessions. Sets reduced by 40%, weights kept, then back up a notch higher.",
+      "prog_why_recovery": "Your recovery has stayed low. Sets reduced by 40%, weights kept, then back up a notch higher.",
+      "prog_setsTitle": "Sets per muscle this week",
+      "prog_setsOf": "{{done}} of {{total}}",
+      "prog_extraTitle": "Add a session",
+      "prog_extraText": "You have kept your pace for three weeks. If you like, you can add one session per week.",
+      "prog_extraConfirm": "Your program will be rebuilt with one more session per week. Your current program will be replaced.",
+      "prog_extraYes": "Add a session",
+      "prog_newVariant": "New variation, a little harder",
+      "prog_tempo": "Slower tempo: lower yourself in 3 seconds",
+      "prog_superset": "Superset with {{name}}: go straight on without rest, then rest {{s}} s",
+      "prog_restHint": "Rest {{s}} s between sets",
+      "prog_dropLast": "Last set as a drop set: without rest, lower the weight by 20 to 30% and do more repetitions",
+      "prog_rir": "Stop each set 1 or 2 repetitions before failure",
+      "prog_rest_legs": "Rest recommended, your legs are still recovering, {{h}} h",
+      "prog_rest_chest": "Rest recommended, your chest is still recovering, {{h}} h",
+      "prog_rest_back": "Rest recommended, your back is still recovering, {{h}} h",
+      "prog_rest_shoulders": "Rest recommended, your shoulders are still recovering, {{h}} h",
+      "prog_rest_arms": "Rest recommended, your arms are still recovering, {{h}} h",
+      "prog_rest_core": "Rest recommended, your abs are still recovering, {{h}} h",
+      "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3167,7 +3392,13 @@
       "order": "Order · {{total}}",
       "ingredients": "{{count}} ingredients",
       "ingredients_one": "{{count}} ingredient",
-      "ingredients_other": "{{count}} ingredients"
+      "ingredients_other": "{{count}} ingredients",
+      "orderSplit": "{{n}} in your cart, {{m}} added to your list",
+      "orderSplit_one": "{{n}} in your cart, {{m}} added to your list",
+      "acheterIngredients": "Buy the ingredients",
+      "acheterEnCours": "Preparing your cart",
+      "auPanier": "{{count}} added to your cart",
+      "rienAAcheter": "There are no ingredients to buy for now."
     },
     "parcours": {
       "diet": {
@@ -3319,6 +3550,326 @@
       "etoiles": "{{count}} stars",
       "etoiles_one": "{{count}} star",
       "etoiles_other": "{{count}} stars"
+    },
+    "suivi": {
+      "aujourdhui": "Today",
+      "ceJourLa": "That day",
+      "jourPrecedent": "Previous day",
+      "jourSuivant": "Next day",
+      "poids": "Weight",
+      "kg": "{{n}} kg",
+      "moins": "Less",
+      "plus": "More",
+      "peseeFaite": "Weight saved",
+      "peseeMuscu": "Weight taken from Workout",
+      "enregistrerPoids": "Save this weight",
+      "eau": "Water",
+      "objectifVerres": "Goal {{n}} glasses",
+      "moinsVerre": "One glass less",
+      "plusVerre": "One more glass",
+      "nuit": "Night",
+      "nuitNotee": "Night logged",
+      "nuitParDefaut": "Default value, adjust it",
+      "moinsDemiHeure": "30 minutes less",
+      "plusDemiHeure": "30 minutes more",
+      "heures": "{{h}} h",
+      "heuresMinutes": "{{h}} h {{m}}",
+      "heuresN": "{{n}} h",
+      "humeur": "Mood",
+      "humeur1": "Very low",
+      "humeur2": "Low",
+      "humeur3": "Neutral",
+      "humeur4": "Good",
+      "humeur5": "Very good",
+      "energie": "Today's energy",
+      "kcalSur": "{{mange}} of {{vise}} kcal",
+      "proteines": "Protein",
+      "glucides": "Carbs",
+      "lipides": "Fat",
+      "gSur": "{{g}} / {{vise}} g",
+      "g": "{{g}} g",
+      "estimation": "Carbs and fat estimated from calories and protein.",
+      "repasDuJour": "Today's meals",
+      "aucunRepasPrevu": "No meal planned for this day in your week.",
+      "mange": "Eaten",
+      "kcalN": "{{n}} kcal",
+      "ajoute": "Added",
+      "repasLibre": "Free meal",
+      "retirer": "Remove",
+      "ajouterRepas": "Add a meal",
+      "fermer": "Close",
+      "depuisRecettes": "Recipes",
+      "saisieRapide": "Quick entry",
+      "chercherRecette": "Search for a recipe",
+      "rechercheAide": "Type at least two letters.",
+      "aucuneRecette": "No recipe found.",
+      "kcalProt": "{{kcal}} kcal · {{prot}} g protein",
+      "nomRepas": "Meal name",
+      "kcal": "Calories (kcal)",
+      "proteinesG": "Protein (g)",
+      "ajouter": "Add",
+      "seanceDuJour": "Today's workout",
+      "seanceFaite": "Workout done",
+      "seanceFaiteMin": "Workout done, {{n}} min",
+      "seancePrevue": "A workout is planned today.",
+      "repos": "Rest day, no workout planned.",
+      "marquerSeance": "Mark as done",
+      "annulerSeance": "Undo workout",
+      "ouvrirSeance": "Open Workout",
+      "accompli": "What you achieved",
+      "acc_seance": "Workout done",
+      "accRepos": "Rest day",
+      "accRepas": "Meals followed {{x}} of {{y}}",
+      "acc_eau": "Water goal reached",
+      "acc_pesee": "Weighed in",
+      "serieAide": "A day counts as a success with at least 3 of 4 ticks.",
+      "voirTableau": "See the progress dashboard",
+      "tableau": "Progress",
+      "retour": "Back",
+      "vueJour": "Day",
+      "vueSemaine": "Week",
+      "vueMois": "Month",
+      "vueAnnee": "Year",
+      "g_poids": "Weight",
+      "g_kcal": "Calories eaten",
+      "g_seances": "Workouts",
+      "g_eau": "Water",
+      "g_sommeil": "Sleep",
+      "seanceNon": "No workout",
+      "pasDePesee": "No weigh-in in this period.",
+      "tendanceAide": "Curve smoothed over 7 days, light dots for daily weigh-ins.",
+      "moyenneKcal": "Average {{n}} kcal",
+      "objectifTrait": "The thin line marks the goal.",
+      "moyenneVerres": "Average {{n}} glasses",
+      "moyenneHeures": "Average {{n}} h",
+      "avantApres": "Before / after",
+      "avant": "Before",
+      "apres": "After",
+      "vue_face": "Front",
+      "vue_profil": "Side",
+      "vue_dos": "Back",
+      "sansPhoto": "No photo",
+      "prendrePhoto": "Take",
+      "choisirPhoto": "Choose",
+      "photoAide": "Today's photo is saved on this device. Long press to remove it.",
+      "photoRefuseeTitre": "Access denied",
+      "photoRefusee": "Allow access in your phone settings.",
+      "photoErreurTitre": "Photo not saved",
+      "photoErreur": "Please try again.",
+      "retirerPhotoTitre": "Remove the photo?",
+      "retirerPhoto": "It will be deleted from this device.",
+      "annuler": "Cancel",
+      "mesures": "Measurements",
+      "ecart": "Change",
+      "m_poids": "Weight",
+      "m_tourTaille": "Waist",
+      "m_tourBras": "Arm",
+      "m_tourCuisse": "Thigh",
+      "m_tourPoitrine": "Chest",
+      "m_tourHanches": "Hips",
+      "unites": "Weight in kg, measurements in cm.",
+      "enregistrer": "Save",
+      "saisirMesures": "Enter my measurements",
+      "composerSemaineSportive": "Plan my sports week",
+      "composition": "Composing",
+      "verres_one": "{{n}} glass",
+      "verres_other": "{{n}} glasses",
+      "accRepasLibre_one": "{{n}} meal logged",
+      "accRepasLibre_other": "{{n}} meals logged",
+      "serie_one": "successful day in a row",
+      "serie_other": "successful days in a row",
+      "seancesN_one": "{{n}} workout",
+      "seancesN_other": "{{n}} workouts",
+      "cm": "cm"
+    },
+    "demander": {
+      "titre": "Ask",
+      "placeholderRecettes": "E.g. recipes with what I have, light dinner",
+      "placeholderMuscu": "E.g. shoulders, no equipment, 20 min session",
+      "envoyer": "Send your request",
+      "chargement": "Looking for you...",
+      "erreur": "Something went wrong. Please try again in a moment.",
+      "reessayer": "Try again",
+      "voir": "View",
+      "ajoute": "Added",
+      "remplace": "Replaced",
+      "oui": "Yes, confirm",
+      "ajouterRepas": "Add to {{repas}}",
+      "remplacerRepas": "Replace {{repas}}",
+      "ajouterProgramme": "Add to program",
+      "ajouterSeance": "Add to my session",
+      "remplacerExo": "Replace in my program",
+      "aLaPlaceDe": "Instead of {{exo}}",
+      "choisirRepas": "Choose the meal to replace.",
+      "choisirSeance": "Choose the session",
+      "pasDeRepas": "Your week has no meals to replace yet.",
+      "pasDeProgramme": "Create your program first to add exercises to it.",
+      "jourPlein": "This session is full (15 exercises at most).",
+      "manquants": "Missing ingredients: {{n}}",
+      "toutPresent": "You have every ingredient",
+      "upsell": "Detailed answers with Pearl One",
+      "seanceTitre": "Suggested session",
+      "duree": "About {{min}} minutes",
+      "series": "{{series}} sets of {{reps}}",
+      "seriesSec": "{{series}} sets of {{reps}} s",
+      "confirmerExoAjouter": "Add {{exo}} to the session {{seance}}?",
+      "confirmerExoRemplacer": "Replace {{ancien}} with {{nouveau}} in your program?",
+      "confirmerSeance": "Add these exercises to the session {{seance}}?",
+      "note": {
+        "quota": "Your detailed answers quota is reached for now. Here is the simple answer.",
+        "hors": "Detailed answers are unavailable for now. Here is the simple answer."
+      },
+      "sug": {
+        "recettes1": "Recipes with what I have",
+        "recettes2": "A light dinner",
+        "recettes3": "Vegetarian in 20 min",
+        "recettes4": "Replace Thursday dinner with something lighter",
+        "muscu1": "Shoulders, no equipment",
+        "muscu2": "20 minute session",
+        "muscu3": "Sore knee, replace the squats",
+        "muscu4": "Glutes at home"
+      },
+      "rep": {
+        "recettes": "Here are some ideas for you.",
+        "frigo": "Here is what you can cook with what you have, starting with what needs the fewest extra groceries.",
+        "frigoVide": "Your fridge is empty for now. Add your ingredients in the fridge section, or mention them in your request, for example \"I have rice and zucchini\".",
+        "frigoRien": "I found no recipe you can make with these ingredients and just a few extra groceries.",
+        "remplacer": "Here are ideas to replace this meal. Nothing changes without your approval.",
+        "ajouter": "Here is what I suggest adding to your week. Nothing changes without your approval.",
+        "relache": "I did not find exactly that. Here are close ideas.",
+        "aucune": "I found nothing for this request. Try other words.",
+        "sansSemaine": "You have no planned week yet. Here are recipes to look at in the meantime.",
+        "aucunRepas": "I found no editable meal at that point of your week.",
+        "verrouille": "This meal is locked. Unlock it first to replace it.",
+        "exos": "Here are exercises that match your request.",
+        "ajouterExo": "Here are exercises you can add to your program.",
+        "seance": "Here is a session of about {{min}} minutes.",
+        "variantes": "This exercise is not in your program. Here are possible variations.",
+        "aucunExo": "I found no exercise with this equipment. Try other equipment or another muscle.",
+        "rienARemplacer": "I found no exercise to replace in your program.",
+        "sansProgramme": "You have no program yet. Create one to be able to replace exercises.",
+        "aucunRemplacant": "I found no suitable variation with your equipment.",
+        "remplacerExo": "Here are the exercises I suggest replacing. Nothing changes without your approval.",
+        "nonCompris": "I did not understand your request. Try a few words, for example a muscle, a meal or a duration.",
+        "avertDouleur": "As a precaution, these suggestions avoid loading the sore area. If the pain persists, ask a health professional for advice."
+      },
+      "mots": {
+        "ajouter": "add|put|insert",
+        "remplacer": "replace|swap|change|substitute",
+        "frigo": "fridge|what i have|leftovers|pantry",
+        "seance": "workout|session|training|routine",
+        "douleur": "pain|hurt|injury|sore|ache",
+        "sansMateriel": "no equipment|bodyweight|without equipment",
+        "maison": "at home|home",
+        "salle": "gym|fitness center",
+        "rapide": "quick|fast|express",
+        "leger": "light|lighter",
+        "economique": "cheap|budget|inexpensive|affordable",
+        "proteine": "protein|high protein|proteins",
+        "demain": "tomorrow",
+        "aujourdhui": "today",
+        "genou": "knee|knees",
+        "epaule": "shoulder|shoulders",
+        "dos": "back|lower back",
+        "poignet": "wrist|wrists",
+        "coude": "elbow|elbows",
+        "cheville": "ankle|ankles",
+        "minute": "min|minutes|minute|mins",
+        "halteres": "dumbbells|dumbbell",
+        "traction": "pull-up bar|pullup bar",
+        "elastique": "resistance band|band|bands"
+      }
+    },
+    "personnes": {
+      "moi": "Me",
+      "suivie": "Tracked person",
+      "ajouter": "Add a person",
+      "ajouterTitre": "Who would you like to track?",
+      "ajouterAide": "Choose someone from your household or add a new person. Their tracking and Muscu profile will be kept separate from yours.",
+      "nouvelle": "New person",
+      "sansPrenom": "Person without a name",
+      "prenom": "First name",
+      "prenomTitre": "What is their first name?",
+      "prenomAide": "A first name is required to track a person.",
+      "prenomRequis": "Please enter a first name.",
+      "valider": "Confirm",
+      "annuler": "Cancel",
+      "retour": "Back",
+      "erreurAjout": "This person could not be added. Please try again.",
+      "erreurLimite": "You are already tracking the number of people included in your plan.",
+      "pearlOneTitre": "Track a 2nd person with Pearl One",
+      "pearlOneTexte": "With Pearl One, you can track a second person in your household, with their own tracking and their own Muscu profile.",
+      "pearlOneBouton": "Discover Pearl One",
+      "lectureTitre": "{{prenom}}'s tracking is read-only",
+      "lectureTexte": "{{prenom}}'s data is kept safe. Pearl One is needed to edit it.",
+      "poidsDe": "{{prenom}}'s weight",
+      "seanceDe": "{{prenom}}'s session",
+      "reinitTitre": "Tracking by person",
+      "reinitAide": "Erases the tracking, Muscu profile, program and sessions of one person only.",
+      "reinitBouton": "Reset {{prenom}}'s tracking",
+      "reinitConfirmTitre": "Reset {{prenom}}'s tracking?",
+      "reinitConfirmTexte": "The tracking, Muscu profile, program and sessions of {{prenom}} will be erased. The other people and your household are not affected. This cannot be undone.",
+      "reinitOk": "Reset",
+      "reinitErreur": "The reset could not be completed. Please try again.",
+      "reinitNote": "Once reset, another person is no longer tracked; you can add them again."
+    },
+    "viral": {
+      "shareWeek": "Share my week",
+      "weekTitle": "My Pearl List week",
+      "free": "free meal",
+      "weekKcal": "{{kcal}} kcal per day on average",
+      "weekPrice": "About {{price}}",
+      "inviteTitle": "Invite friends",
+      "inviteHint": "Share your Pearl Streets code with your friends and family.",
+      "inviteCode": "Your code",
+      "inviteGet": "Get my link",
+      "inviteShare": "Share my link",
+      "inviteMsg": "Join me on Pearl Streets with my code {{code}}: {{link}}",
+      "prShare": "Share this record",
+      "prMsg": "New record on {{exercise}}: {{set}}.",
+      "weekHeldShare": "Share my week on track",
+      "weekHeldMsg": "Week on track: {{count}} workouts done.",
+      "goalShare": "Share my goal reached",
+      "goalMsg": "Daily goal reached!"
+    },
+    "formules": {
+      "titre": "Choose your Pearl One plan",
+      "intro": "Choose the plan that suits you.",
+      "raison": {
+        "personnes": "Following one more person is part of the Pearl One plans.",
+        "ia": "The smart assistant is part of the Pearl One plans.",
+        "photo": "Photo analysis is part of the Pearl One plans.",
+        "sante": "The connected watch and scale are part of the Pearl One plans."
+      },
+      "recommandee": "Recommended",
+      "votreFormule": "Your plan",
+      "moisCourt": "/month",
+      "puis": "Launch price before {{date}}, then {{base}}.",
+      "garantie": "Price guaranteed for {{duree}}.",
+      "dureeAns_one": "{{count}} year",
+      "dureeAns_other": "{{count}} years",
+      "dureeMois_one": "{{count}} month",
+      "dureeMois_other": "{{count}} months",
+      "choisir": "Choose {{nom}}",
+      "voir": "See the plans",
+      "comparer": "Compare all",
+      "reduire": "Show less",
+      "chargement": "Loading plans",
+      "erreur": "The plans could not be loaded. You can view them on the website.",
+      "paiement": "Payment is made on the Pearl Streets website, with the same account.",
+      "av": {
+        "personnes": "People followed: {{n}}",
+        "ia": "Smart assistant included",
+        "livraison": "Free deliveries per month: {{n}}",
+        "xp": "XP cashback x{{n}}",
+        "avantPremiere": "Early access to promotions",
+        "avantPremiereH": "Early access to promotions, {{n}} h ahead",
+        "sejourMois": "Pearl Séjour: {{n}} per month",
+        "sejourJour": "Pearl Séjour: {{n}} per day",
+        "sante": "Connected watch and scale",
+        "reduction": "Member discount in shops",
+        "rencontres": "Pearl Meet, introductions"
+      }
     }
   },
   "counts": {
@@ -3424,7 +3975,15 @@
     "chatPlaceholder": "Write your message",
     "chatEnvoyer": "Send",
     "chatErreur": "The chat is not responding right now. You can email us instead.",
-    "chatConnexion": "Sign in to your account to chat with us, or email us."
+    "chatConnexion": "Sign in to your account to chat with us, or email us.",
+    "livraisonUniquement": "{{boutique}}: delivery only",
+    "retraitUniquement": "{{boutique}}: in-store pickup only",
+    "surPlaceUniquement": "{{boutique}}: on-site only",
+    "calculEnCours": "Calculating",
+    "fraisEtapeSuivante": "Fees calculated at the next step",
+    "horairesIndicatifs": "Times are indicative, the shop will confirm.",
+    "aucunCreneauCommun": "No common time slot on this day, please choose another day or split the order.",
+    "paiementDansApp": "Payment available in the app"
   },
   "rayons": {
     "titre": "Aisles",
@@ -3446,5 +4005,124 @@
     "epuise": "Sold out",
     "ajouterProduits": "Add products",
     "listeMagique": "Your magic list"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Knee push-ups",
+      "tip": "Hands under your shoulders, body in a line from knees to head. Lower your chest close to the floor without arching your back."
+    },
+    "pompes-declinees": {
+      "name": "Decline push-ups",
+      "tip": "Feet on a bench or chair, body straight. Lower yourself keeping your elbows at 45° from your torso."
+    },
+    "pompes-archer": {
+      "name": "Archer push-ups",
+      "tip": "Hands wide apart, lower yourself to one side while the other arm stays straight. Alternate sides."
+    },
+    "dips-banc-tendu": {
+      "name": "Straight-leg bench dips",
+      "tip": "Hands on the bench, legs straight out in front of you. Lower to 90° at the elbows without raising your shoulders."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bodyweight Bulgarian split squat",
+      "tip": "Rear foot on a bench, lower straight down. Keep your chest up and your front knee in line with your foot."
+    },
+    "pistol-assiste": {
+      "name": "Assisted single-leg squat",
+      "tip": "Hold on to a support and lower yourself on one leg, the other leg straight in front. Push through your heel to stand up."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamic plank",
+      "tip": "In a high plank on your hands, touch one shoulder then the other without swaying your hips."
+    },
+    "tractions-elastique": {
+      "name": "Band-assisted pull-ups",
+      "tip": "A band under your feet or knees helps you up. Pull your chin over the bar without swinging."
+    },
+    "tractions-negatives": {
+      "name": "Negative pull-ups",
+      "tip": "Jump up to the top, then lower yourself as slowly as you can, over 4 to 5 seconds, until your arms are straight."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Elevated pike push-ups",
+      "tip": "Feet on a bench, hips high. Lower your head between your hands then push back up."
+    },
+    "mollets-une-jambe": {
+      "name": "Single-leg calf raises",
+      "tip": "Standing on one foot, rise onto your toes as high as you can then lower slowly. Hold on to a support."
+    }
+  },
+  "drive": {
+    "titre": "Drive",
+    "sousTitre": "Without leaving your car",
+    "vehiculeTitre": "Your vehicle",
+    "vehiculeAide": "The shop brings your order out to your car.",
+    "vehicule": "Vehicle",
+    "vehiculeExemple": "Grey Clio",
+    "plaque": "Plate",
+    "place": "Spot",
+    "placeFacultative": "Optional",
+    "placeN": "Spot {{place}}",
+    "vehiculeRequis": "Enter your vehicle and plate so the shop can find you.",
+    "indisponible": "This shop no longer offers drive. Your order is back to in-store pickup, you can confirm it again.",
+    "arriveTitre": "Drive",
+    "arriveBouton": "I have arrived",
+    "arriveConfirmation": "Let the shop know you have arrived?",
+    "arriveEchec": "The shop could not be notified. Please try again in a moment.",
+    "boutiquePrevenue": "The shop has been notified"
+  },
+  "photo": {
+    "aVerifier": "To check",
+    "abonnementBouton": "Discover Pearl One",
+    "abonnementFrigo": "With Pearl One, one photo of your fridge is enough to recognise your ingredients and find recipes.",
+    "abonnementRepas": "With Pearl One, one photo of your meal is enough to estimate the foods, the calories and the quality of the meal.",
+    "abonnementTitre": "Automatic analysis with Pearl One",
+    "aideFrigo": "Photograph the inside of your fridge or cupboard. You can correct the list before searching for recipes.",
+    "aideRepas": "Photograph your plate. You can correct the quantities before adding it to today's meals.",
+    "ajouterFrigo": "Add to my fridge",
+    "ajouterIngredient": "Add an ingredient",
+    "ajouterRepas": "Add to today's meals",
+    "analyse": "Analysing your photo...",
+    "appareil": "Camera",
+    "aucunAliment": "No food was recognised. You can enter your meal by hand.",
+    "aucunIngredient": "No ingredient recognised. Add them by hand.",
+    "confidentialite": "The photo is used only for the analysis and is not kept.",
+    "erreur": "Something went wrong. Please try again in a moment.",
+    "estimation": "This is an estimate to check, you can correct the values.",
+    "frigoAjoute": "Added to your fridge",
+    "frigoBouton": "Photograph my fridge",
+    "g": "g",
+    "galerie": "Gallery",
+    "grammesDe": "Grams of {{nom}}",
+    "imageInvalide": "This image cannot be analysed. Try another photo.",
+    "inconnus": "Some ingredients are not in the catalogue and are ignored for the search.",
+    "indisponible": "Photo analysis is unavailable at the moment. You can enter your meal by hand or try again later.",
+    "kcal": "kcal",
+    "kcalDe": "Calories of {{nom}}",
+    "nomIngredient": "Ingredient",
+    "nonConnecte": "Sign in to your Pearl Streets account to analyse a photo.",
+    "noteSur10": "{{n}} out of 10",
+    "permission": "Pearl List does not have access to the camera or your photos. You can allow it in your phone settings.",
+    "qualite": "Meal quality",
+    "quota": "You have reached today's limit of 20 photos. You can send more tomorrow, and manual entry is still available.",
+    "reessayer": "Try again",
+    "refaire": "New photo",
+    "refusFrigo": "This photo does not seem to show a fridge or ingredients.",
+    "refusRepas": "This photo does not seem to show a meal.",
+    "reprendre": "Take another photo",
+    "reglages": "Open settings",
+    "repasBouton": "Photograph my meal",
+    "reseau": "Unable to connect. Check your network, then try again.",
+    "retirerAliment": "Remove {{nom}}",
+    "retirerIngredient": "Remove {{nom}}",
+    "saisieManuelle": "Enter by hand",
+    "titreFrigo": "Photo of my fridge",
+    "titreParDefaut": "Photographed meal",
+    "titreRepas": "Photo of my meal",
+    "total": "Total",
+    "totalKcal": "{{n}} kcal",
+    "totalMacros": "{{prot}} g protein, {{gluc}} g carbohydrates, {{lip}} g fat",
+    "tropLourde": "This photo is too large (4 MB maximum). Choose a smaller one.",
+    "trouverRecettes": "Find recipes"
   }
 }

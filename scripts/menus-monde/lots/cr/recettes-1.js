@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'chifrijo-costaricien-haricots-chicharron-pico',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 820, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 1120, protein: 41, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'poitrine-porc 500 g, haricots-rouges 500 g, riz 200 g, tomate 300 g, oignon 120 g, coriandre 20 g, citron-vert 2 u, piment-frais 1 u, avocat 2 u, tortilla-mais 6 u, huile-tournesol 300 ml, sel 2 cc',
+    ing: 'poitrine-porc 500 g, haricots-rouges 500 g, riz 200 g, tomate 300 g, oignon 120 g, coriandre 20 g, citron-vert 2 u, piment-frais 1 u, avocat 2 u, tortilla-mais 6 u, huile-tournesol 3 cs, sel 2 cc',
     timers: { 0: [3000, 'feu'], 1: [1200, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ['Chifrijo costaricien, haricots, chicharrón, riz et pico de gallo',

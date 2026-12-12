@@ -166,7 +166,7 @@ module.exports = [
     id: 'garba-attieke-thon-frit',
     course: 'plat', timeMin: 35, difficulty: 1, kcal: 680, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'steak-thon 800 g, attieke 500 g, oignon 200 g, tomate 250 g, piment-frais 2 u, citron-vert 1 u, huile-tournesol 500 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'steak-thon 800 g, attieke 500 g, oignon 200 g, tomate 250 g, piment-frais 2 u, citron-vert 1 u, huile-tournesol 6 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [600, 'repos'], 2: [300, 'feu'] },
     t: {
       fr: ['Garba, attiéké au thon frit',

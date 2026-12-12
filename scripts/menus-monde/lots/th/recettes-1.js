@@ -350,9 +350,9 @@ module.exports = [
   },
   {
     id: 'khao-soi-poulet-nouilles-curry',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1280, protein: 44, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1250, protein: 52, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
-    ing: 'cuisse-poulet 800 g, nouilles 400 g, pate-curry-jaune 3 cs, curry 1 cc, curcuma 0.5 cc, lait-coco 800 ml, bouillon 1 u, echalote 100 g, citron-vert 2 u, oignon-nouveau 50 g, coriandre 20 g, nuoc-mam 2 cs, sucre-roux 1 cs, huile-tournesol 6 cs',
+    ing: 'cuisse-poulet 800 g, nouilles 400 g, pate-curry-jaune 3 cs, curry 1 cc, curcuma 0.5 cc, lait-coco 600 ml, bouillon 1 u, echalote 100 g, citron-vert 2 u, oignon-nouveau 50 g, coriandre 20 g, nuoc-mam 2 cs, sucre-roux 1 cs, huile-tournesol 4 cs',
     timers: { 0: [300, 'feu'], 1: [2100, 'feu'] },
     t: {
       fr: ['Khao soi, soupe de nouilles au curry et au poulet de Chiang Mai',

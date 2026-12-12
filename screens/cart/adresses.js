@@ -1,4 +1,4 @@
-
+import { sansMotRepete } from '../../lib/adresse';
 
 export const formatSavedAddress = (a) => {
   if (!a) return '';
@@ -11,17 +11,24 @@ export const formatSavedAddress = (a) => {
   // contient déjà ville ET code postal, on l'affiche seule.
   const hbNorm = hb.toLowerCase();
   if (hb && city && pincode && hbNorm.includes(city.toLowerCase()) && hbNorm.includes(pincode.toLowerCase())) {
-    return hb;
+    return sansMotRepete(hb);
   }
-  return [
-    hb,
-    a.road_area_colony,
-    [pincode, city].filter(Boolean).join(' ').trim(),
-    a.state,
-  ]
-    .map((s) => (s || '').toString().trim())
+  // Chaque morceau (code postal, ville, région) n'est ajouté que s'il n'est pas déjà
+  // dans le texte qui précède : jamais « Le Perreux-sur-Marne » deux fois.
+  const norm = (x) => x.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const rue = [hb, a.road_area_colony].map((x) => (x || '').toString().trim()).filter(Boolean);
+  const deja = (txt) => !!txt && norm(rue.join(', ')).includes(norm(txt));
+  // Ville déjà là : seule dans un morceau, ou derrière un code postal (« 94170 Le Perreux »).
+  // Jamais par simple inclusion : « rue de Paris » ne contient pas la ville Paris.
+  const echap = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const villeLa = !!city && new RegExp('(^|,\\s*)(\\d{4,6}\\s+)?' + echap(norm(city)) + '\\s*(,|$)|\\d{4,6}\\s+' + echap(norm(city)) + '(\\s|,|$)')
+    .test(norm(rue.join(', ')));
+  const cpVille = [deja(pincode) ? '' : pincode, villeLa ? '' : city].filter(Boolean).join(' ').trim();
+  const region = (a.state || '').toString().trim();
+  const texte = [...rue, cpVille, deja(region) || (cpVille && norm(cpVille).includes(norm(region))) ? '' : region]
     .filter(Boolean)
     .join(', ');
+  return sansMotRepete(texte);
 };
 
 export const formatAddressContact = (a) =>

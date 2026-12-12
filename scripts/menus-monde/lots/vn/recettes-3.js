@@ -287,7 +287,7 @@ module.exports = [
     id: 'cha-gio-nems-frits-porc-vermicelles',
     course: 'entree', timeMin: 75, difficulty: 3, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['batch'],
-    ing: 'porc-echine 400 g, nouilles-riz 50 g, shiitake 60 g, carotte 150 g, oignon 100 g, ail 2 u, oeuf 1 u, nuoc-mam 5 cs, sucre 36 g, poivre 1 cc, galette-riz 20 u, huile-tournesol 750 ml, salade 1 u, menthe 20 g, citron-vert 1 u, piment-frais 1 u',
+    ing: 'porc-echine 400 g, nouilles-riz 50 g, shiitake 60 g, carotte 150 g, oignon 100 g, ail 2 u, oeuf 1 u, nuoc-mam 5 cs, sucre 36 g, poivre 1 cc, galette-riz 20 u, huile-tournesol 6 cs, salade 1 u, menthe 20 g, citron-vert 1 u, piment-frais 1 u',
     timers: { 0: [600, 'repos'], 3: [600, 'feu'] },
     t: {
       fr: ["Chả giò, nems frits au porc et aux vermicelles",

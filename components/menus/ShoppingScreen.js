@@ -9,7 +9,6 @@ import {
   DeviceEventEmitter,
   Alert,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -26,12 +25,11 @@ import {
   matchLines,
   chooseProducts,
   basketTotals,
-  cartItemsOf,
   offerId,
+  termesPourLignes,
 } from '../../lib/menus/pearl';
+import { enrichirBoutiques } from '../../lib/shopsCache';
 import { planRecipes, groupByRecipe, isBasicLine, isSmallQty } from '../../lib/menus/shopping';
-import { ajouterAuPanier } from '../../lib/panier';
-import { KEY_CART } from '../../lib/constants';
 import AttenteEtapes from '../ui/AttenteEtapes';
 import ProduitLigne, { PetitBouton } from './courses/ProduitLigne';
 import { OffresSheet, BasiquesSheet, EconomieSheet, BoutonNoir } from './courses/Feuilles';
@@ -40,6 +38,7 @@ import { getTexts } from '../../lib/menus/recipes';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { IngredientThumb } from './RecipeVisual';
 import { allerA } from '../../app/onglets';
+import { acheterIngredients, optionsDeChoix } from '../../lib/menus/acheterIngredients';
 
 // Icône de chaque rayon (titres de rayon en style Marché).
 const AISLE_ICON = {
@@ -147,15 +146,41 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const [added, setAdded] = useState(null);
   const [sending, setSending] = useState(false);
   const focused = useIsFocused();
-  const pearlShops = usePearlShops('product_purchase');
+  const pearlShopsBase = usePearlShops('product_purchase');
+  // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque ingrédient est
+  // donc aussi cherché auprès du serveur (4 requêtes à la fois, résultats affichés au fur et à mesure).
+  const [pearlRecherche, setPearlRecherche] = useState(null);
+  const motsRecherche = useMemo(() => {
+    const fr = getTexts('fr');
+    return termesPourLignes(activeLines, (k) => fr.ingredientName(k)).join('|');
+  }, [activeLines]);
+  useEffect(() => {
+    if (!motsRecherche) return undefined;
+    let alive = true;
+    enrichirBoutiques(pearlShopsBase || [], motsRecherche.split('|'), {
+      onProgress: (b) => alive && setPearlRecherche({ base: pearlShopsBase, mots: motsRecherche, boutiques: b }),
+    }).then(
+      (b) => alive && setPearlRecherche({ base: pearlShopsBase, mots: motsRecherche, boutiques: b }),
+      () => {}
+    );
+    return () => {
+      alive = false;
+    };
+  }, [pearlShopsBase, motsRecherche]);
+  const pearlShops =
+    pearlRecherche && pearlRecherche.base === pearlShopsBase && pearlRecherche.mots === motsRecherche
+      ? pearlRecherche.boutiques
+      : pearlShopsBase;
   const pearl = useMemo(() => {
     const fr = getTexts('fr');
     return matchLines(activeLines, pearlShops, (k) => fr.ingredientName(k));
   }, [activeLines, pearlShops]);
   const fiches = useMemo(() => m.ingredients || {}, [m.ingredients]);
   // Produit retenu par ligne (tri choisi, puis choix de l'utilisateur) et total à commander.
+  // Tri « Meilleur rapport qualité/prix » : une seule boutique par défaut, une 2e seulement pour les lignes
+  // manquantes ; « Le moins cher » garde le produit le moins cher de chaque ligne, toutes boutiques.
   const chosen = useMemo(
-    () => chooseProducts(activeLines, pearl.byKey, tri, picks),
+    () => chooseProducts(activeLines, pearl.byKey, tri, picks, optionsDeChoix(tri)),
     [activeLines, pearl, tri, picks]
   );
   const basket = useMemo(() => basketTotals(chosen), [chosen]);
@@ -287,25 +312,24 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       if (ordering) return;
       setOrdering(true);
       try {
-        const keys = activeLines.map((l) => l.key).filter((k) => !out.has(k));
-        const items = cartItemsOf(chosen, keys);
-        const raw = await AsyncStorage.getItem(KEY_CART);
-        const lu = raw ? JSON.parse(raw) : [];
-        await AsyncStorage.setItem(
-          KEY_CART,
-          JSON.stringify(ajouterAuPanier(Array.isArray(lu) ? lu : [], items))
-        );
-        try {
-          DeviceEventEmitter.emit('CART_UPDATED');
-        } catch {}
+        const r = await acheterIngredients({
+          lines: activeLines,
+          chosen,
+          out,
+          envoyerALaListe: (lignes) => m.sendToList(listId, lignes),
+        });
+        if (!r.ok) throw new Error('panier');
         allerA(navigation, 'cart');
+        if (r.m > 0) {
+          Alert.alert(t('courses.orderSplit', { n: r.n, m: r.m, count: r.m }));
+        }
       } catch {
         Alert.alert(t('added.err.error'));
       } finally {
         setOrdering(false);
       }
     },
-    [ordering, activeLines, chosen, navigation, t]
+    [ordering, activeLines, chosen, navigation, t, m, listId]
   );
   // Avant l'envoi : « Vous avez peut-être déjà… » quand des basiques sont dans les courses.
   const askBasics = useCallback(
@@ -804,10 +828,10 @@ const s = StyleSheet.create({
     minHeight: TAILLES.bouton,
     borderRadius: TAILLES.rayonBouton,
   },
-  btnNoir: { backgroundColor: MARCHE.vert },
+  btnNoir: { backgroundColor: MARCHE.noir },
   // Vue par recette : chaque ligne sans produit est une petite carte à part.
   rowAlone: { marginBottom: 8 },
-  listLink: { height: 40, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  listLink: { height: 44, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   listLinkTxt: { fontSize: 14, fontWeight: '600', color: T.ink, textDecorationLine: 'underline' },
   bar: {
     paddingHorizontal: TAILLES.marge,

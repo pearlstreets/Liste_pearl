@@ -21,6 +21,7 @@ import {
   useProduitsHabituels,
   ajouterProduit,
 } from '../../shop/rayons/useRayons';
+import { rayonsDuPanier, panierNonVide } from './rayonsPanier';
 import { ps } from './styles';
 
 const MAX_RAYONS = 3;
@@ -43,10 +44,14 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
       return grouperParRayon(habituels)
         .filter((g) => g.nom)
         .slice(0, MAX_RAYONS);
+    // Panier garni : on ne propose que le rayon des articles du panier (ou rien),
+    // jamais un rayon sans rapport (« Décoration » sous un panier alimentaire).
+    const duPanier = panierNonVide(qtes) ? rayonsDuPanier(produits, qtes) : null;
     return listerRayons(produits)
+      .filter((r) => !duPanier || duPanier.has(r.cle))
       .slice(0, 2)
       .map((r) => ({ ...r, produits: filtrerParRayon(produits, r.cle).slice(0, MAX_CARTES) }));
-  }, [habituels, produits]);
+  }, [habituels, produits, qtes]);
 
   const ajouter = async (p) => {
     if (enCours) return;

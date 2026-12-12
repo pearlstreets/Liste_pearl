@@ -17,6 +17,8 @@
 //                                                                  écrit data/menus/nutrients.json et affiche
 //                                                                  le rapport (écarts avec les kcal existantes)
 //   ... --check                                                    recalcule et compare au fichier du dépôt
+//   ... --usda <dossier-csv-fdc>                                   ingrédients absents de Ciqual : USDA FoodData
+//                                                                  Central et compositions (voir plus bas)
 //   ... --chercher <mots...>                                       liste les aliments Ciqual (table 2025 si
 //                                                                  donnée, sinon 2020) dont le nom contient
 //                                                                  tous les mots (aide à la correspondance)
@@ -24,6 +26,9 @@
 // Correspondance relue ingrédient par ingrédient : scripts/menus-gen/sources/ciqual-correspondance.json
 //   { "<clé ingrédient>": <code aliment Ciqual 2020> | { "ciqual2025": <code aliment Ciqual 2025> } | null, ... }
 //   null = aucune correspondance sûre, pas de valeur.
+//   Ingrédients absents de Ciqual (01/12/2026) : { "usda": <fdc_id USDA FoodData Central> } ou, pour une épice
+//   composée ou une pâte de curry sans fiche, { "composition": [["ciqual2025" | "usda", <code>, <g pour 100 g>], ...] }
+//   (moyenne pondérée, total 100 g) ; sans --usda, leurs lignes sont reprises telles quelles de nutrients.json.
 //   Ce fichier est écrit par node scripts/menus-gen/ciqual-correspondance-source.js (codes retenus, notes et
 //   choix relus dans scripts/menus-gen/sources/ciqual-notes.json).
 // Énergie absente de Ciqual (aliments génériques) : calculée par les coefficients du règlement UE 1169/2011.
@@ -76,6 +81,7 @@ const POIDS_PIECE_AJOUTS = {
   chouchou: 300,
   huitre: 10, // chair d'une huître moyenne
   'papaye-verte': 700, // chair d'une papaye verte moyenne
+  'feuilles-wonton': 8, // feuille de 9 cm de côté, USDA FDC 172802 (portion « wrapper, wonton »)
 };
 
 function echec(msg) {
@@ -236,7 +242,156 @@ function valeursDe(k, codes, aliments) {
   return { ligne, nom: as[0].nom };
 }
 
-function construire(t2020, t2025) {
+/* ------------------------ USDA FoodData Central (repli quand Ciqual n'a rien) ------------------------ */
+// CSV publics de FoodData Central (U.S. Department of Agriculture, Agricultural Research Service, domaine
+// public CC0 1.0), https://fdc.nal.usda.gov/download-datasets : jeux Foundation, SR Legacy et Survey (FNDDS),
+// chacun dézippé dans un sous-dossier du dossier donné à --usda (food.csv, food_nutrient.csv et nutrient.csv lus).
+// En dernier recours, jeu Branded (étiquettes de marques, FoodData_Central_branded_food_csv_2025-04-24) : trop
+// gros pour être lu entier, on n'en garde dans un sous-dossier que les lignes des fdc_id retenus (mêmes fichiers).
+const USDA_TYPES = new Set([
+  'foundation_food',
+  'sr_legacy_food',
+  'survey_fndds_food',
+  'branded_food',
+]);
+// Colonne du fichier écrit -> nutriments FDC, le premier présent l'emporte (énergie : Energy, sinon
+// Atwater spécifique, sinon Atwater général ; sucres : Sugars Total, sinon Total NLEA). Sel = sodium x 2,5.
+const USDA_N = {
+  kj: [1062],
+  kcal: [1008, 2048, 2047],
+  lipides: [1004],
+  satures: [1258],
+  glucides: [1005],
+  sucres: [2000, 1063],
+  fibres: [1079],
+  proteines: [1003],
+  sel: [1093],
+};
+const USDA_CODES = new Set(Object.values(USDA_N).flat());
+
+function csvLigne(l) {
+  const out = [];
+  let cur = '';
+  let q = false;
+  for (let i = 0; i < l.length; i++) {
+    const ch = l[i];
+    if (q) {
+      if (ch === '"' && l[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') q = false;
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') {
+      out.push(cur);
+      cur = '';
+    } else cur += ch;
+  }
+  out.push(cur);
+  return out;
+}
+
+function fichiersCsv(dir, nom, acc = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) fichiersCsv(p, nom, acc);
+    else if (e.name === nom) acc.push(p);
+  }
+  return acc;
+}
+
+function lireUsda(dir) {
+  const aliments = new Map(); // fdc_id -> { code, nom, type, n: { nutrient_id: valeur } }
+  for (const f of fichiersCsv(dir, 'food.csv')) {
+    const ls = fs.readFileSync(f, 'utf8').split(/\r?\n/);
+    for (const l of ls.slice(1)) {
+      if (!l) continue;
+      const [id, type, nom] = csvLigne(l);
+      if (USDA_TYPES.has(type)) aliments.set(Number(id), { code: Number(id), nom, type, n: {} });
+    }
+    const fn = path.join(path.dirname(f), 'food_nutrient.csv');
+    if (!fs.existsSync(fn)) echec(`food_nutrient.csv absent de ${path.dirname(f)}`);
+    // le jeu Survey (FNDDS) note le numéro du nutriment (nutrient_nbr, 208 pour l'énergie...) au lieu de son id
+    const parNbr = {};
+    const fnu = path.join(path.dirname(f), 'nutrient.csv');
+    for (const l of fs.readFileSync(fnu, 'utf8').split(/\r?\n/).slice(1)) {
+      const [id, , , nbr] = csvLigne(l);
+      if (/^[0-9]+$/.test(nbr || '')) parNbr[Number(nbr)] = Number(id);
+    }
+    for (const l of fs.readFileSync(fn, 'utf8').split(/\r?\n/).slice(1)) {
+      const m = /^"[^"]*","([0-9]+)","([0-9]+)","([^"]*)"/.exec(l);
+      if (!m) continue;
+      const id = Number(m[2]) < 1000 ? parNbr[Number(m[2])] : Number(m[2]);
+      if (!USDA_CODES.has(id)) continue;
+      const a = aliments.get(Number(m[1]));
+      if (a && m[3] !== '') a.n[id] = Number(m[3]);
+    }
+  }
+  if (aliments.size < 8000) echec(`tables USDA incomplètes (${aliments.size} aliments)`);
+  return aliments;
+}
+
+const ligneUsdaBrute = (a) => {
+  const ligne = CHAMPS.map(([c]) => {
+    const id = USDA_N[c].find((n) => a.n[n] !== undefined);
+    if (id === undefined) return null;
+    return c === 'sel' ? arrondi((a.n[id] * 2.5) / 1000) : arrondi(a.n[id]);
+  });
+  if (ligne[0] === null && ligne[1] !== null) ligne[0] = Math.round(ligne[1] * 4.184);
+  return ligne;
+};
+
+/** Ligne (ordre de CHAMPS) d'un aliment USDA, pour 100 g. */
+function ligneUsda(k, code, usda) {
+  const a = usda.get(code);
+  if (!a) echec(`${k} : aliment USDA FDC ${code} introuvable`);
+  const ligne = ligneUsdaBrute(a);
+  if (ligne[1] === null) echec(`${k} : aliment USDA FDC ${code} sans énergie`);
+  return { ligne, nom: `${a.nom} (${a.type})` };
+}
+
+function chercherUsda(usda, mots) {
+  const ms = mots.map(sansAccents);
+  for (const a of usda.values()) {
+    const n = sansAccents(a.nom);
+    if (ms.every((w) => n.includes(w)))
+      console.log(
+        [`fdc:${a.code}`, a.type, a.nom, ...ligneUsda('?', a.code, usda).ligne].join('\t')
+      );
+  }
+}
+
+/**
+ * Ligne d'un ingrédient pris dans USDA FDC ({ usda: fdc_id }) ou composé ({ composition: [[source, code, g], ...] },
+ * source « ciqual2025 » ou « usda », g pour 100 g, total 100) : moyenne pondérée, null pour un nutriment
+ * qu'un composant n'a pas. null si une table nécessaire n'est pas donnée.
+ */
+function ligneRepli(k, c, t2025, usda) {
+  if (c.usda !== undefined) {
+    if (!Number.isInteger(c.usda)) echec(`${k} : code USDA FDC invalide`);
+    return usda ? ligneUsda(k, c.usda, usda) : null;
+  }
+  const parts = c.composition;
+  if (!Array.isArray(parts) || !parts.length) echec(`${k} : composition invalide`);
+  for (const p of parts)
+    if (!['ciqual2025', 'usda'].includes(p[0]) || !Number.isInteger(p[1]) || !(p[2] > 0))
+      echec(`${k} : composant invalide ${JSON.stringify(p)}`);
+  const total = parts.reduce((s, p) => s + p[2], 0);
+  if (Math.abs(total - 100) > 1e-9) echec(`${k} : composition à ${total} g au lieu de 100`);
+  if (parts.some((p) => p[0] === 'usda') && !usda) return null;
+  if (parts.some((p) => p[0] === 'ciqual2025') && !t2025) return null;
+  const ls = parts.map(([src, code]) =>
+    src === 'usda' ? ligneUsda(k, code, usda).ligne : valeursDe(k, [code], t2025).ligne
+  );
+  const ligne = CHAMPS.map((_, i) =>
+    ls.some((l) => l[i] === null)
+      ? null
+      : arrondi(ls.reduce((s, l, j) => s + (l[i] * parts[j][2]) / 100, 0))
+  );
+  return { ligne, nom: `composition de ${parts.length} aliments` };
+}
+
+function construire(t2020, t2025, usda) {
   const ings = JSON.parse(fs.readFileSync(INGREDIENTS, 'utf8'));
   const corr = JSON.parse(fs.readFileSync(CORRESP, 'utf8'));
   const cles = Object.keys(ings);
@@ -246,12 +401,10 @@ function construire(t2020, t2025) {
   const pieces = poidsPieces();
   for (const [k, g] of Object.entries(POIDS_PIECE_AJOUTS)) if (!(k in pieces)) pieces[k] = g;
   // sans table 2020 : lignes Ciqual 2020 reprises du fichier en place
-  const enPlace = t2020
-    ? null
-    : fs.existsSync(OUT)
-      ? JSON.parse(fs.readFileSync(OUT, 'utf8')).valeurs
-      : {};
+  const enPlaceTout = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).valeurs : {};
+  const enPlace = t2020 ? null : enPlaceTout;
   let n2025 = 0;
+  let nRepli = 0;
   const valeurs = {};
   const ecarts = [];
   const sans = [];
@@ -260,6 +413,21 @@ function construire(t2020, t2025) {
     const c = corr[k];
     if (c === null) {
       sans.push(k);
+      continue;
+    }
+    // USDA FDC ou composition pondérée ; sans les tables, ligne reprise du fichier en place
+    if (typeof c === 'object' && !Array.isArray(c) && (c.usda !== undefined || c.composition)) {
+      nRepli++;
+      const r = ligneRepli(k, c, t2025, usda);
+      if (!r) {
+        if (!enPlaceTout[k])
+          echec(
+            `${k} : ligne absente de nutrients.json, donner --usda <dossier> et --ciqual2025 <dossier>`
+          );
+        valeurs[k] = enPlaceTout[k];
+        continue;
+      }
+      valeurs[k] = [...r.ligne, c.usda !== undefined ? `fdc:${c.usda}` : 'composition'];
       continue;
     }
     const de2025 = typeof c === 'object' && !Array.isArray(c);
@@ -297,10 +465,14 @@ function construire(t2020, t2025) {
   if (n2025)
     source +=
       ' ; ingrédients ajoutés le 29/11/2026 (code Ciqual 2025 dans la colonne ciqual) : Table de composition nutritionnelle des aliments Ciqual 2025, Anses (version du 03/11/2025), doi:10.57745/RDMHWY';
+  if (nRepli)
+    source +=
+      " ; ingrédients ajoutés le 01/12/2026, absents de Ciqual (colonne ciqual « fdc:<id> » ou « composition ») : USDA FoodData Central, U.S. Department of Agriculture, Agricultural Research Service (jeux Foundation 2025-04-24, SR Legacy 2018-04, Survey FNDDS 2024-10-31), https://fdc.nal.usda.gov/ , ou composition pondérée d'aliments Ciqual 2025 et USDA détaillée dans scripts/menus-gen/sources/ciqual-correspondance.json";
   const out = {
     _source: source,
-    _licence:
-      'Licence Ouverte Etalab 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
+    _licence: nRepli
+      ? 'Ciqual : Licence Ouverte Etalab 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/ ; USDA FoodData Central : domaine public (CC0 1.0), https://creativecommons.org/publicdomain/zero/1.0/'
+      : 'Licence Ouverte Etalab 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
     _script:
       'scripts/menus-gen/ciqual.js, correspondance scripts/menus-gen/sources/ciqual-correspondance.json',
     _unite:
@@ -335,15 +507,22 @@ function main() {
   const dir = argv[0] && !argv[0].startsWith('--') ? argv[0] : null;
   const i25 = argv.indexOf('--ciqual2025');
   const dir25 = i25 >= 0 ? argv[i25 + 1] : null;
+  const iU = argv.indexOf('--usda');
+  const dirU = iU >= 0 ? argv[iU + 1] : null;
   if (!dir && !dir25)
     echec(
       'usage : node scripts/menus-gen/ciqual.js [<dossier-xml-2020>] --ciqual2025 <dossier-xml-2025> [--check | --chercher <mots>]'
     );
   const t2020 = dir ? lireTable(path.resolve(dir)) : null;
   const t2025 = dir25 ? lireTable(path.resolve(dir25)) : null;
+  const usda = dirU ? lireUsda(path.resolve(dirU)) : null;
   const iC = argv.indexOf('--chercher');
-  if (iC >= 0) return chercher(t2025 || t2020, argv.slice(iC + 1));
-  const { out, ecarts, sans, n } = construire(t2020, t2025);
+  if (iC >= 0) {
+    chercher(t2025 || t2020, argv.slice(iC + 1));
+    if (usda) chercherUsda(usda, argv.slice(iC + 1));
+    return;
+  }
+  const { out, ecarts, sans, n } = construire(t2020, t2025, usda);
   const txt = format(out);
   if (argv.includes('--check')) {
     const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';

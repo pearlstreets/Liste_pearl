@@ -7,6 +7,8 @@ import { useMuscu } from './MuscuContext';
 import { A, TYPE, Sheet, BlackButton, ScreenTitle, ask } from './kit';
 import { Fields, summary, useFmt } from './ProfileForm';
 import { hourLabel, clockLabel } from '../../../lib/menus/muscu';
+import { lieuAffiche } from '../../../lib/menus/sport';
+import MaterielManquant, { useSportPrefs } from './MaterielManquant';
 
 // Rangées : clé, rubrique de ProfileForm, partie des champs.
 const GROUPS = [
@@ -32,8 +34,8 @@ const GROUPS = [
 const hourFull = (h) => clockLabel(Math.round(h * 60));
 
 /** Résumé du matériel : disques, haltères, barre, kettlebells et accessoires, sinon le résumé de la fiche. */
-function gearSummary(v, t, fmt) {
-  if (v.place === 'salle') return summary('gear', v, t, fmt);
+function gearSummary(v, t, fmt, sport) {
+  if (v.place === 'salle') return summary('gear', v, t, fmt, sport);
   const h = v.home || {};
   const list = (a) => {
     const x = a.map((n) => fmt(n));
@@ -44,6 +46,8 @@ function gearSummary(v, t, fmt) {
   const parts = [];
   // Salle et maison : le lieu d'abord (« Les deux »), puis tout le matériel de la maison.
   if (v.place === 'mixte') parts.push(t('muscu.pf2_place_mixte'));
+  const dehors = lieuAffiche(v.place, sport) === 'exterieur';
+  if (dehors) parts.push(t('muscu.sp_lieu_exterieur'));
   if (h.halteres === 'disques' && (h.disques || []).length)
     parts.push(
       t('muscu.av_hub_gearPlates', {
@@ -56,9 +60,9 @@ function gearSummary(v, t, fmt) {
   if ((h.kettlebells || []).length)
     parts.push(t('muscu.av_hub_gearKb', { list: list(h.kettlebells) }));
   (h.items || []).forEach((x) => parts.push(t(`muscu.pf2_item_${x}`)));
-  return parts.length > (v.place === 'mixte' ? 1 : 0)
+  return parts.length > (v.place === 'mixte' || dehors ? 1 : 0)
     ? parts.join(', ')
-    : summary('gear', v, t, fmt);
+    : summary('gear', v, t, fmt, sport);
 }
 
 /** Ce qui oblige à refaire le programme quand cela change. */
@@ -78,6 +82,7 @@ const planKey = (p) =>
 export default function SettingsPanel({ onBack, bottomPad = 60 }) {
   const { t, profile, patchProfile, program, regenerate } = useMuscu();
   const { kg: fmt, days } = useFmt();
+  const [sport] = useSportPrefs();
   const [open, setOpen] = useState(null);
   const before = useRef(null);
   const scroll = useRef(null);
@@ -109,7 +114,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
     const v = profile;
     if (row.key === 'profile') return summary('you', v, t, fmt);
     if (row.key === 'goal') return t(`muscu.av_hub_goal_${v.goal}`);
-    if (row.key === 'gear') return gearSummary(v, t, fmt);
+    if (row.key === 'gear') return gearSummary(v, t, fmt, sport);
     if (row.key === 'week')
       return t('muscu.av_hub_weekSum', { count: v.trainDays, h: hourFull(v.trainHour) });
     if (row.key === 'focus') {
@@ -169,6 +174,8 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
       ))}
       <Text style={s.note}>{t('muscu.av_hub_optional')}</Text>
 
+      <MaterielManquant profile={profile} t={t} />
+
       <Text style={s.grp}>{t('muscu.snd_about')}</Text>
       <View style={[s.list, s.about]}>
         <Text style={s.rowS}>{t('muscu.snd_credits')}</Text>
@@ -177,7 +184,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
       <Sheet
         visible={!!open}
         onClose={close}
-        full={!!open && open.key !== 'profile' && open.key !== 'focus'}
+        full={!!open && open.key !== 'profile'}
         title={open ? t(`muscu.av_hub_row_${open.key}`) : ''}
         footer={
           <BlackButton

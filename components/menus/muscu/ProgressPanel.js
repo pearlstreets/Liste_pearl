@@ -5,6 +5,10 @@ import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { GhostButton, Field } from '../ui';
+import ShareLink from '../ShareLink';
+import useProposal from '../useProposal';
+import { mondayISO } from '../../../lib/menus/weeks';
+import { progressShareText } from '../../../lib/menus/partage';
 import { useMuscu } from './MuscuContext';
 import { parseNum } from './ProfileForm';
 import {
@@ -41,6 +45,24 @@ const longDate = (key, lang) => {
 };
 
 const dayMs = (key) => new Date(`${key}T12:00:00`).getTime();
+
+/** Semaine tenue (objectif de séances atteint) : une seule proposition de partage par semaine. */
+function SemaineTenue({ stats }) {
+  const { t } = useMuscu();
+  const tenue = stats.weekGoal > 0 && stats.thisWeek >= stats.weekGoal;
+  const offer = useProposal(`muscu-semaine:${mondayISO()}`, tenue);
+  if (!offer) return null;
+  return (
+    <ShareLink
+      label={t('viral.weekHeldShare')}
+      message={progressShareText({
+        message: t('viral.weekHeldMsg', { count: stats.thisWeek }),
+        signature: t('share.signature'),
+      })}
+      style={{ marginTop: 12 }}
+    />
+  );
+}
 
 /** Une ligne compacte de l'historique. */
 const SessionRow = memo(function SessionRow({ session, onPress, last }) {
@@ -174,6 +196,8 @@ export default function ProgressPanel() {
           <Text style={s.emptyText}>{t('muscu.pr_emptyText')}</Text>
         </Card>
       )}
+
+      {hasLog ? <SemaineTenue stats={stats} /> : null}
 
       <WeightCard profile={profile} onAdd={() => setWeightOpen(true)} />
 
@@ -532,11 +556,11 @@ const s = StyleSheet.create({
   },
   recName: { flex: 1, fontSize: 14, fontWeight: '600', color: A.ink, marginRight: 12 },
   recVal: { fontSize: 14, fontWeight: '600', color: A.ink },
-  recReps: { fontSize: 11, fontWeight: '500', color: A.muted },
+  recReps: { fontSize: 12, fontWeight: '500', color: A.muted },
   recvRow: { flexDirection: 'row', alignItems: 'center', height: 26 },
   recvName: { width: 96, fontSize: 12, fontWeight: '600', color: A.ink },
   recvBar: { flex: 1, marginHorizontal: 10 },
-  recvPct: { width: 40, textAlign: 'right', fontSize: 11, fontWeight: '600', color: A.muted },
+  recvPct: { width: 40, textAlign: 'right', fontSize: 12, fontWeight: '600', color: A.muted },
   histRow: { flexDirection: 'row', alignItems: 'center', height: 62 },
   histTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
   histMeta: { fontSize: 13, color: A.muted, marginTop: 2 },
@@ -562,7 +586,7 @@ const s = StyleSheet.create({
   detailExHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   detailExName: { flex: 1, fontSize: 15, fontWeight: '700', color: A.ink },
   detailSet: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, paddingLeft: 16 },
-  detailSetNum: { width: 24, fontSize: 13, fontWeight: '800', color: A.faint },
+  detailSetNum: { width: 24, fontSize: 13, fontWeight: '800', color: A.muted },
   detailSetTxt: { fontSize: 14, color: A.ink, fontWeight: '600' },
   deleteWrap: { alignItems: 'center', marginTop: 18 },
 });

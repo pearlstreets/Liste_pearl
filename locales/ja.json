@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "スキャン",
     "inputPlaceholder": "アイテムを追加 (例: \"りんご2個、卵5個\")",
+    "inputPlaceholderCourt": "商品を追加(例:りんご2個)",
     "selectAll": "すべて選択",
     "deselectAll": "すべての選択を解除",
     "strikeAll": "すべて取り消す",
@@ -79,7 +80,23 @@
     "scanUnavailable": "写真の読み取りは現在ご利用いただけません。しばらくしてからお試しください。",
     "scanNetwork": "接続できません。ネットワークを確認して、もう一度お試しください。",
     "scanLoginTitle": "ログインが必要です",
-    "scanLoginMsg": "ログインすると、写真が読み取られ、商品がリストに追加されます。"
+    "scanLoginMsg": "ログインすると、写真が読み取られ、商品がリストに追加されます。",
+    "listUnreadable": "このリストを読み込めませんでした。",
+    "videTitre": "リストは空です",
+    "videTexte": "献立、必需品、またはリストの写真から始めましょう。",
+    "videComposer": "今週の献立を作る",
+    "videEssentiels": "必需品を追加",
+    "videScanner": "リストやレシートをスキャン",
+    "essentiels": {
+      "lait": "牛乳",
+      "oeufs": "卵",
+      "pain": "パン",
+      "beurre": "バター",
+      "pates": "パスタ",
+      "riz": "米",
+      "fruits": "果物",
+      "legumes": "野菜"
+    }
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -122,7 +139,8 @@
     "addProduct": "商品を追加",
     "addFromList": "「マイリスト」に商品を追加",
     "addFromListSub": "次に「リストを比較」をタップ",
-    "clearConfirmMsg": "現在の比較を消去しますか？選んだ商品は削除されます。"
+    "clearConfirmMsg": "現在の比較を消去しますか？選んだ商品は削除されます。",
+    "feesAtCart": "料金はカートで計算されます"
   },
   "searchPopup": {
     "header": "何が必要ですか？",
@@ -189,7 +207,11 @@
     "shop": "店舗",
     "shops": "店舗",
     "ok": "OK",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "erreurTitre": "問題が発生しました",
+    "reessayer": "再試行",
+    "back": "戻る",
+    "close": "閉じる"
   },
   "favorites": {
     "noFavorites": "まだお気に入りの店舗はありません",
@@ -346,7 +368,15 @@
     "menusUnsavedMsg": "献立をアカウントに保存できませんでした。この端末から削除しますか？",
     "menusUnsavedErase": "削除してログアウト",
     "myOrders": "注文履歴",
-    "myOrdersHint": "注文の追跡と確認"
+    "myOrdersHint": "注文の追跡と確認",
+    "logoutUnsavedMsg": "以下のデータはアカウントに保存されておらず、この端末から削除されます：\n\n{{items}}\n\nそれでもログアウトしますか？",
+    "unsavedMenus": "メニュー",
+    "unsavedPhotos": "レシピの写真（{{count}}）",
+    "unsavedLists": "リスト {{names}}",
+    "unsavedCart": "カート",
+    "unsavedMuscu": "筋トレセクション",
+    "unsavedPhotosSuivi_one": "ビフォー・アフター写真（{{count}}）",
+    "unsavedPhotosSuivi_other": "ビフォー・アフター写真（{{count}}）"
   },
   "auth": {
     "login": "ログイン",
@@ -490,7 +520,19 @@
     "forgotErrorGeneric": "問題が発生しました。もう一度お試しください。",
     "forgotTooMany": "リクエストが多すぎます。しばらくしてから再度お試しください。",
     "forgotBackToLogin": "ログインに戻る",
-    "forgotEmailNotFound": "このメールアドレスはどのアカウントにも登録されていません。"
+    "forgotEmailNotFound": "このメールアドレスはどのアカウントにも登録されていません。",
+    "psContinuer": "Pearl Streets で続ける",
+    "psOu": "またはメールアドレスで",
+    "psInstaller": "Pearl Streets アプリをインストールするか、メールアドレスでログインしてください。",
+    "psTelecharger": "Pearl Streets アプリをダウンロード",
+    "psRefus": "Pearl Streets アプリでログインが拒否されました。",
+    "psCodeInvalide": "このログインリンクは期限切れか、すでに使用されています。もう一度お試しください。",
+    "psExpire": "ログインリクエストの期限が切れました。もう一度お試しください。",
+    "psTimeout": "Pearl Streets が応答しません。接続を確認して、もう一度お試しください。",
+    "psEchec": "Pearl Streets でのログインに失敗しました。もう一度お試しください。",
+    "psConnecte": "Pearl Streets アカウント {{compte}} でログインしました。",
+    "sessionExpiree": "セッションの有効期限が切れました。再度ログインしてください。",
+    "showPassword": "パスワードを表示"
   },
   "cart": {
     "today": "今日",
@@ -622,7 +664,8 @@
     "orderConfirmedCollectCart": "ご注文は受け取り用に準備されます。カート上部の「注文履歴」で状況をご確認ください。",
     "orderConfirmedDeliveryCart": "配達員がご注文をお届けします。カート上部の「注文履歴」で状況をご確認ください。",
     "noShopProductFound": "このショップの商品が見つかりません。",
-    "searchAllProducts": "すべての商品から検索"
+    "searchAllProducts": "すべての商品から検索",
+    "youWillPay": "お支払い金額 {{amount}}"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",
@@ -1174,7 +1217,8 @@
       "week": "私の週間",
       "shop": "買い物",
       "discover": "レシピ",
-      "muscu": "筋トレ"
+      "muscu": "筋トレ",
+      "today": "今日"
     },
     "common": {
       "back": "戻る",
@@ -1530,6 +1574,7 @@
     },
     "group": {
       "petit-dejeuner": "朝食",
+      "pains": "パンとブリオッシュ",
       "entrees": "前菜・おつまみ",
       "soupes": "スープ",
       "salades": "サラダ",
@@ -2461,6 +2506,110 @@
         "burpees": {
           "name": "バーピー",
           "tip": "プランクから腕立て伏せ、その後、腕を上げて爆発的にジャンプします。体幹を締め、腰を落とさないでください。"
+        },
+        "curl-poignets-halteres": {
+          "name": "ダンベルリストカール",
+          "tip": "前腕を太ももに乗せ、手のひらを上に向けて、手首だけでダンベルを持ち上げてください。ゆっくり下ろします。"
+        },
+        "marche-fermier": {
+          "name": "ファーマーズウォーク",
+          "tip": "両手に重いダンベルを持ち、肩を下げて背すじを伸ばし、グリップを強く握って小さな歩幅で歩いてください。"
+        },
+        "suspension-barre": {
+          "name": "デッドハング",
+          "tip": "腕を伸ばしてぶら下がり、肩を軽く締めて体を揺らさないようにします。表示された時間キープしてください。"
+        },
+        "shrug-halteres": {
+          "name": "ダンベルシュラッグ",
+          "tip": "腕を体の横で伸ばし、肩を耳に向かってすくめ、上で一瞬止めてからゆっくり下ろします。肩を回さないでください。"
+        },
+        "shrug-barre": {
+          "name": "バーベルシュラッグ",
+          "tip": "バーを太ももの前で持ち、腕を伸ばしたまま肩を真上にすくめ、一瞬止めてからコントロールして下ろします。"
+        },
+        "elevations-y-allonge": {
+          "name": "うつ伏せYレイズ",
+          "tip": "うつ伏せで腕を頭上にY字に伸ばし、親指を上に向けます。背中上部を締めて腕を床から浮かせます。腰は反らさないでください。"
+        },
+        "extension-lombaire": {
+          "name": "床でのバックエクステンション",
+          "tip": "うつ伏せで手をこめかみに添え、視線は床に向けたまま上体をゆっくり起こします。上げすぎず、反動を使わないでください。"
+        },
+        "good-morning": {
+          "name": "グッドモーニング",
+          "tip": "軽いバーを背中上部に担ぎ、膝を軽く曲げ、お尻を後ろに引いて上体を前に倒します。背中はまっすぐに。軽い重量から始めてください。"
+        },
+        "extension-banc-45": {
+          "name": "45度バックエクステンション",
+          "tip": "腰骨をパッドに当て、背すじを伸ばしたまま上体を下ろし、脚と一直線になるところまで戻します。それ以上は反らさないでください。"
+        },
+        "adduction-machine": {
+          "name": "アダクションマシン",
+          "tip": "背中を背もたれにつけ、コントロールしながら脚を閉じ、一瞬止めてからゆっくり開きます。ウエイトを落とさないでください。"
+        },
+        "squat-sumo-haltere": {
+          "name": "ダンベルスモウスクワット",
+          "tip": "足を大きく開いてつま先を外に向け、ダンベルを脚の間で持ちます。膝をつま先と同じ向きにして、上体を起こしたまま下がってください。"
+        },
+        "adduction-allonge": {
+          "name": "横向きアダクション",
+          "tip": "横向きに寝て上の脚を前に曲げ、下の脚を伸ばしたまま持ち上げてゆっくり下ろします。反対側も行ってください。"
+        },
+        "gainage-lateral": {
+          "name": "サイドプランク",
+          "tip": "片方の前腕で支え、肘を肩の真下に置き、頭から足まで一直線に保ちます。腰を落とさないでください。反対側も行います。"
+        },
+        "rotation-russe": {
+          "name": "ロシアンツイスト",
+          "tip": "座って上体を後ろに傾け、背すじを伸ばしたまま肩を左右交互にひねります。最初は足を床につけたまま行ってください。"
+        },
+        "bucheron-poulie": {
+          "name": "ケーブルウッドチョップ",
+          "tip": "ケーブルを高い位置にセットし、上体をひねりながらハンドルを反対側の腰へ斜めに引きます。腕はほぼ伸ばしたまま、コントロールして戻します。"
+        },
+        "pompes-genoux": {
+          "name": "膝つき腕立て伏せ",
+          "tip": "膝を床につけ、膝から頭まで一直線に保ちます。腰を反らさず、胸を床に近づけてください。"
+        },
+        "pompes-declinees": {
+          "name": "足上げ腕立て伏せ",
+          "tip": "足をベンチに乗せ、頭からかかとまで体を固めます。骨盤を落とさず、首は背中の延長線上に保ってください。"
+        },
+        "pompes-archer": {
+          "name": "アーチャー腕立て伏せ",
+          "tip": "両手を大きく開き、片側に下げながら反対の腕は伸ばしたままにします。体を固め、腰をひねらないでください。"
+        },
+        "dips-banc-tendu": {
+          "name": "脚を伸ばしたベンチディップ",
+          "tip": "ベンチに手を置き、脚を前に伸ばして、ひじが90°になるまで下げます。背中をベンチに近づけ、肩をすくめないでください。"
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "自重ブルガリアンスクワット",
+          "tip": "後ろ足をベンチに乗せ、真下にしゃがみます。前側のひざが内側に入らないようにしてください。"
+        },
+        "pistol-assiste": {
+          "name": "補助付きピストルスクワット",
+          "tip": "支えにつかまり、かかとを床につけたまま片脚でしゃがみます。ひざが内側に入らないようにしてください。"
+        },
+        "gainage-dynamique": {
+          "name": "ダイナミックプランク",
+          "tip": "前腕のプランクから手のひらのプランクへ、腰を揺らさずに移ります。腹筋とお尻を締めたままにしてください。"
+        },
+        "tractions-elastique": {
+          "name": "ゴムバンド付き懸垂",
+          "tip": "バンドをバーに掛けて足またはひざの下に通し、胸をバーに近づけます。体を揺らさないでください。"
+        },
+        "tractions-negatives": {
+          "name": "ネガティブ懸垂",
+          "tip": "あごをバーの上に出してから、3〜5秒かけてコントロールしながら下ろします。落下しないでください。"
+        },
+        "pompes-pike-surelevees": {
+          "name": "足上げパイク腕立て伏せ",
+          "tip": "足をベンチに乗せ、腰を高く上げて逆V字をつくり、頭を両手の間に下ろします。首に体重をかけないでください。"
+        },
+        "mollets-une-jambe": {
+          "name": "片脚カーフレイズ",
+          "tip": "支えにつかまり、片足のつま先で立ち上がり、上で少し止めます。反動を使わないでください。"
         }
       },
       "muscle_pectoraux": "胸",
@@ -3074,7 +3223,83 @@
       "seance_reps_n": "{{n}} 回",
       "seance_vs_last": "前回比 ボリューム {{pct}}%",
       "seance_progress": "成長",
-      "seance_tempo_value": "1回 {{n}} 秒"
+      "seance_tempo_value": "1回 {{n}} 秒",
+      "muscle_avant-bras": "前腕",
+      "muscle_trapezes": "僧帽筋",
+      "muscle_lombaires": "腰",
+      "muscle_adducteurs": "内転筋",
+      "muscle_obliques": "腹斜筋",
+      "sp_corps_face": "前面",
+      "sp_corps_dos": "背面",
+      "sp_corps_hint": "優先して鍛えたい筋肉を最大{{n}}か所タップするか、全身のままにしてください。",
+      "sp_corps_max": "最大{{n}}か所までです。タップすると解除できます。",
+      "sp_corps_retirer": "{{muscle}}を解除",
+      "sp_corps_titre": "どこを鍛えたいですか？",
+      "sp_corps_sous": "シルエットの筋肉をタップしてください。任意です。",
+      "sp_lieu_exterieur": "屋外",
+      "sp_lieu_exterieurCourt": "屋外",
+      "sp_lieu_exterieurSub": "公園、自重",
+      "sp_lieu_exterieurHint": "自重中心のプログラムです。公園の鉄棒と、持参する小さな器具を使います。下でチェックしてください。",
+      "sp_cout_gratuit": "無料",
+      "sp_cout_payant": "有料",
+      "sp_temps_total": "週に約{{duree}}",
+      "sp_temps_h": "{{h}}時間",
+      "sp_temps_hmin": "{{h}}時間{{min}}分",
+      "sp_temps_detail": "週のトレーニング：{{s}}回、各約{{n}}分",
+      "sp_delai": "定期的にトレーニングすると、一般に{{a}}から{{b}}週間で最初の筋力の伸びを感じ、{{c}}から{{d}}週間で見た目の変化が現れます。個人差があります。",
+      "sp_delai_maintien": "定期的にトレーニングすると、一般に{{a}}から{{b}}週間で筋力が伸び、体の状態を維持できます。個人差があります。",
+      "sp_souhaite": "欲しい器具",
+      "sp_souhaiteHint": "Pearlのカタログで最安値を探します。結果は設定で確認できます。",
+      "sp_item_corde": "縄跳び",
+      "sp_item_traction": "懸垂バー",
+      "sp_item_halteres": "ダンベル",
+      "sp_item_elastiques": "トレーニングチューブ",
+      "sp_item_tapis": "トレーニングマット",
+      "sp_item_kettlebell": "ケトルベル",
+      "sp_kw_corde": "縄跳び",
+      "sp_kw_traction": "懸垂バー",
+      "sp_kw_halteres": "ダンベル",
+      "sp_kw_elastiques": "トレーニングチューブ, エクササイズバンド",
+      "sp_kw_tapis": "トレーニングマット, ヨガマット",
+      "sp_kw_kettlebell": "ケトルベル",
+      "sp_manque_titre": "足りないもの",
+      "sp_manque_sous": "欲しい器具やプログラムに役立つ器具を、Pearlのカタログの最安値で表示します。",
+      "sp_manque_recherche": "検索中",
+      "sp_manque_prix": "{{boutique}}で{{prix}}から",
+      "sp_manque_aucun": "お近くではまだ取り扱いがありません",
+      "sp_manque_ajouter": "カートに追加",
+      "sp_manque_ajoute": "追加しました",
+      "sp_manque_options": "複数のモデルがあります。「商品」タブでお選びください。",
+      "sp_manque_erreur": "追加できませんでした。もう一度お試しください。",
+      "sp_manque_prixSeul": "{{prix}}から",
+      "prog_level": "レベル{{n}}/{{m}}",
+      "prog_nextKg": "次のステップ：+{{kg}} kg",
+      "prog_nextSecs": "次のステップ：+{{n}} 秒",
+      "prog_nextReps": "次のステップ：あと1回増やします",
+      "prog_weekRamp": "強化期の{{n}}週目",
+      "prog_weekDeload": "軽めの週",
+      "prog_why_cycle": "強化期が5週間続いたので、軽めにして次に備えます。セット数は40%減、重量はそのままです。",
+      "prog_why_stagnation": "2回のセッションで記録が伸びていません。セット数を40%減らし、重量はそのまま。その後、より高い水準で再開します。",
+      "prog_why_recovery": "回復が低いままです。セット数を40%減らし、重量はそのまま。その後、より高い水準で再開します。",
+      "prog_setsTitle": "今週の筋肉ごとのセット数",
+      "prog_setsOf": "{{done}}/{{total}}",
+      "prog_extraTitle": "セッションを1回増やす",
+      "prog_extraText": "3週間、予定のペースを守れています。ご希望なら、週に1回セッションを増やせます。",
+      "prog_extraConfirm": "週のセッションを1回増やしてプログラムを作り直します。現在のプログラムは置き換えられます。",
+      "prog_extraYes": "セッションを増やす",
+      "prog_newVariant": "新しいバリエーションです。少し難しくなります",
+      "prog_tempo": "テンポを遅くします。3秒かけて下ろしてください",
+      "prog_superset": "{{name}}とスーパーセットです。休まず続け、その後{{s}}秒休みます",
+      "prog_restHint": "セット間は{{s}}秒休みます",
+      "prog_dropLast": "最後のセットはドロップセットです。休まずに重量を20〜30%下げ、さらに反復します",
+      "prog_rir": "各セットは限界の1〜2回手前で止めてください",
+      "prog_rest_legs": "休息をおすすめします。脚はまだ回復中です（あと{{h}}時間）",
+      "prog_rest_chest": "休息をおすすめします。胸はまだ回復中です（あと{{h}}時間）",
+      "prog_rest_back": "休息をおすすめします。背中はまだ回復中です（あと{{h}}時間）",
+      "prog_rest_shoulders": "休息をおすすめします。肩はまだ回復中です（あと{{h}}時間）",
+      "prog_rest_arms": "休息をおすすめします。腕はまだ回復中です（あと{{h}}時間）",
+      "prog_rest_core": "休息をおすすめします。腹筋はまだ回復中です（あと{{h}}時間）",
+      "prog_rest_many": "休息をおすすめします。複数の筋肉がまだ回復中です（あと{{h}}時間）"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -3103,7 +3328,13 @@
       "savedText": "近くのお店のセールのおかげです。",
       "savedCta": "商品を見る",
       "order": "注文する · {{total}}",
-      "ingredients": "材料{{count}}点"
+      "ingredients": "材料{{count}}点",
+      "orderSplit": "{{n}} 件をカートに追加し、{{m}} 件をリストに追加しました",
+      "orderSplit_one": "{{n}} 件をカートに追加し、{{m}} 件をリストに追加しました",
+      "acheterIngredients": "材料を購入",
+      "acheterEnCours": "カートを準備しています",
+      "auPanier": "{{count}} 件をカートに追加しました",
+      "rienAAcheter": "現在、購入する材料はありません。"
     },
     "parcours": {
       "diet": {
@@ -3250,6 +3481,324 @@
       "nombreNotes_other": "{{count}}件の評価",
       "etoiles": "星{{count}}つ",
       "etoiles_other": "星{{count}}つ"
+    },
+    "suivi": {
+      "aujourdhui": "今日",
+      "ceJourLa": "その日",
+      "jourPrecedent": "前日",
+      "jourSuivant": "翌日",
+      "poids": "体重",
+      "kg": "{{n}} kg",
+      "moins": "減らす",
+      "plus": "増やす",
+      "peseeFaite": "体重を記録しました",
+      "peseeMuscu": "筋トレの体重を使用",
+      "enregistrerPoids": "この体重を保存",
+      "eau": "水分",
+      "objectifVerres": "目標 {{n}} 杯",
+      "moinsVerre": "1杯減らす",
+      "plusVerre": "1杯増やす",
+      "nuit": "睡眠",
+      "nuitNotee": "睡眠を記録済み",
+      "nuitParDefaut": "初期値です。調整してください",
+      "moinsDemiHeure": "30分減らす",
+      "plusDemiHeure": "30分増やす",
+      "heures": "{{h}} 時間",
+      "heuresMinutes": "{{h}} 時間 {{m}} 分",
+      "heuresN": "{{n}} 時間",
+      "humeur": "気分",
+      "humeur1": "とても悪い",
+      "humeur2": "やや悪い",
+      "humeur3": "普通",
+      "humeur4": "やや良い",
+      "humeur5": "とても良い",
+      "energie": "今日のエネルギー",
+      "kcalSur": "{{mange}} / {{vise}} kcal",
+      "proteines": "たんぱく質",
+      "glucides": "炭水化物",
+      "lipides": "脂質",
+      "gSur": "{{g}} / {{vise}} g",
+      "g": "{{g}} g",
+      "estimation": "炭水化物と脂質はカロリーとたんぱく質から推定しています。",
+      "repasDuJour": "今日の食事",
+      "aucunRepasPrevu": "今週のこの日の食事は予定されていません。",
+      "mange": "食べた",
+      "kcalN": "{{n}} kcal",
+      "ajoute": "追加済み",
+      "repasLibre": "自由な食事",
+      "retirer": "削除",
+      "ajouterRepas": "食事を追加",
+      "fermer": "閉じる",
+      "depuisRecettes": "レシピ",
+      "saisieRapide": "クイック入力",
+      "chercherRecette": "レシピを検索",
+      "rechercheAide": "2文字以上入力してください。",
+      "aucuneRecette": "レシピが見つかりません。",
+      "kcalProt": "{{kcal}} kcal · たんぱく質 {{prot}} g",
+      "nomRepas": "食事名",
+      "kcal": "カロリー（kcal）",
+      "proteinesG": "たんぱく質（g）",
+      "ajouter": "追加",
+      "seanceDuJour": "今日のトレーニング",
+      "seanceFaite": "トレーニング完了",
+      "seanceFaiteMin": "トレーニング完了、{{n}} 分",
+      "seancePrevue": "今日はトレーニングの予定があります。",
+      "repos": "休息日、トレーニングの予定はありません。",
+      "marquerSeance": "完了にする",
+      "annulerSeance": "記録を取り消す",
+      "ouvrirSeance": "筋トレを開く",
+      "accompli": "達成したこと",
+      "acc_seance": "トレーニング完了",
+      "accRepos": "休息日",
+      "accRepas": "計画どおりの食事 {{x}} / {{y}}",
+      "acc_eau": "水分目標を達成",
+      "acc_pesee": "体重測定済み",
+      "serieAide": "4項目中3項目以上で達成日になります。",
+      "voirTableau": "進捗ボードを見る",
+      "tableau": "進捗",
+      "retour": "戻る",
+      "vueJour": "日",
+      "vueSemaine": "週",
+      "vueMois": "月",
+      "vueAnnee": "年",
+      "g_poids": "体重",
+      "g_kcal": "摂取カロリー",
+      "g_seances": "トレーニング",
+      "g_eau": "水分",
+      "g_sommeil": "睡眠",
+      "seanceNon": "トレーニングなし",
+      "pasDePesee": "この期間の体重記録はありません。",
+      "tendanceAide": "7日間で平滑化した曲線、薄い点はその日の体重です。",
+      "moyenneKcal": "平均 {{n}} kcal",
+      "objectifTrait": "細い線が目標です。",
+      "moyenneVerres": "平均 {{n}} 杯",
+      "moyenneHeures": "平均 {{n}} 時間",
+      "avantApres": "ビフォー / アフター",
+      "avant": "ビフォー",
+      "apres": "アフター",
+      "vue_face": "正面",
+      "vue_profil": "横",
+      "vue_dos": "背面",
+      "sansPhoto": "写真なし",
+      "prendrePhoto": "撮影",
+      "choisirPhoto": "選択",
+      "photoAide": "今日の写真はこの端末に保存されます。長押しで削除できます。",
+      "photoRefuseeTitre": "アクセスが拒否されました",
+      "photoRefusee": "スマートフォンの設定でアクセスを許可してください。",
+      "photoErreurTitre": "写真を保存できませんでした",
+      "photoErreur": "もう一度お試しください。",
+      "retirerPhotoTitre": "写真を削除しますか？",
+      "retirerPhoto": "この端末から削除されます。",
+      "annuler": "キャンセル",
+      "mesures": "サイズ",
+      "ecart": "差",
+      "m_poids": "体重",
+      "m_tourTaille": "ウエスト",
+      "m_tourBras": "腕",
+      "m_tourCuisse": "太もも",
+      "m_tourPoitrine": "胸囲",
+      "m_tourHanches": "ヒップ",
+      "unites": "体重はkg、サイズはcm。",
+      "enregistrer": "保存",
+      "saisirMesures": "サイズを入力",
+      "composerSemaineSportive": "スポーツ週の献立を作る",
+      "composition": "作成中",
+      "verres_one": "{{n}} 杯",
+      "verres_other": "{{n}} 杯",
+      "accRepasLibre_one": "{{n}} 食を記録",
+      "accRepasLibre_other": "{{n}} 食を記録",
+      "serie_one": "日連続で達成",
+      "serie_other": "日連続で達成",
+      "seancesN_one": "{{n}} 回",
+      "seancesN_other": "{{n}} 回",
+      "cm": "cm"
+    },
+    "demander": {
+      "titre": "質問する",
+      "placeholderRecettes": "例：今あるもので作れるレシピ、軽めの夕食",
+      "placeholderMuscu": "例：器具なしで肩、20分のセッション",
+      "envoyer": "リクエストを送信",
+      "chargement": "お探ししています...",
+      "erreur": "エラーが発生しました。しばらくしてからもう一度お試しください。",
+      "reessayer": "再試行",
+      "voir": "見る",
+      "ajoute": "追加済み",
+      "remplace": "置き換え済み",
+      "oui": "はい、確定します",
+      "ajouterRepas": "{{repas}}に追加",
+      "remplacerRepas": "{{repas}}を置き換え",
+      "ajouterProgramme": "プログラムに追加",
+      "ajouterSeance": "自分のセッションに追加",
+      "remplacerExo": "プログラム内で置き換え",
+      "aLaPlaceDe": "{{exo}}の代わりに",
+      "choisirRepas": "置き換える食事を選んでください。",
+      "choisirSeance": "セッションを選んでください",
+      "pasDeRepas": "置き換えられる食事が、まだ今週にはありません。",
+      "pasDeProgramme": "種目を追加するには、まずプログラムを作成してください。",
+      "jourPlein": "このセッションは満杯です（最大15種目）。",
+      "manquants": "足りない材料：{{n}}",
+      "toutPresent": "材料はすべてそろっています",
+      "upsell": "Pearl Oneで詳しい回答を",
+      "seanceTitre": "おすすめのセッション",
+      "duree": "約{{min}}分",
+      "series": "{{series}}セット×{{reps}}回",
+      "seriesSec": "{{series}}セット×{{reps}}秒",
+      "confirmerExoAjouter": "{{exo}}をセッション「{{seance}}」に追加しますか？",
+      "confirmerExoRemplacer": "プログラム内の{{ancien}}を{{nouveau}}に置き換えますか？",
+      "confirmerSeance": "これらの種目をセッション「{{seance}}」に追加しますか？",
+      "note": {
+        "quota": "詳しい回答の上限に達しました。簡易の回答をお届けします。",
+        "hors": "詳しい回答は現在ご利用いただけません。簡易の回答をお届けします。"
+      },
+      "sug": {
+        "recettes1": "今あるもので作れるレシピ",
+        "recettes2": "軽めの夕食",
+        "recettes3": "20分でできるベジタリアン",
+        "recettes4": "木曜の夕食をもっと軽いものに置き換え",
+        "muscu1": "器具なしで肩",
+        "muscu2": "20分のセッション",
+        "muscu3": "膝が痛い、スクワットを置き換え",
+        "muscu4": "自宅でお尻"
+      },
+      "rep": {
+        "recettes": "おすすめのアイデアです。",
+        "frigo": "今あるもので作れる料理です。買い足しが少ないものから順に表示しています。",
+        "frigoVide": "冷蔵庫はまだ空です。「今あるもの」に材料を追加するか、「米とズッキーニがあります」のようにご入力ください。",
+        "frigoRien": "これらの材料と少しの買い足しで作れるレシピは見つかりませんでした。",
+        "remplacer": "この食事の代わりになるアイデアです。確認なしに変更されることはありません。",
+        "ajouter": "今週に追加するご提案です。確認なしに変更されることはありません。",
+        "relache": "ぴったりのものは見つかりませんでした。近いアイデアをご紹介します。",
+        "aucune": "該当するものは見つかりませんでした。別の言葉でお試しください。",
+        "sansSemaine": "まだ今週の献立がありません。代わりにレシピをご覧ください。",
+        "aucunRepas": "今週のその箇所に変更できる食事は見つかりませんでした。",
+        "verrouille": "この食事はロックされています。置き換えるには先にロックを解除してください。",
+        "exos": "ご希望に合う種目です。",
+        "ajouterExo": "プログラムに追加できる種目です。",
+        "seance": "約{{min}}分のセッションです。",
+        "variantes": "この種目はプログラムにありません。代わりの種目をご紹介します。",
+        "aucunExo": "この器具でできる種目は見つかりませんでした。別の器具や筋肉でお試しください。",
+        "rienARemplacer": "プログラム内に置き換える種目は見つかりませんでした。",
+        "sansProgramme": "まだプログラムがありません。種目を置き換えるには、先に作成してください。",
+        "aucunRemplacant": "お使いの器具に合う代替種目は見つかりませんでした。",
+        "remplacerExo": "置き換えをご提案する種目です。確認なしに変更されることはありません。",
+        "nonCompris": "ご要望を理解できませんでした。筋肉、食事、時間など、短い言葉でお試しください。",
+        "avertDouleur": "念のため、痛む部位に負担をかけにくい種目を提案しています。痛みが続く場合は、医療の専門家にご相談ください。"
+      },
+      "mots": {
+        "ajouter": "追加|加えて|入れて",
+        "remplacer": "置き換え|入れ替え|変更|交換|替えて",
+        "frigo": "冷蔵庫|あるもの|残り物",
+        "seance": "セッション|トレーニング|ワークアウト|筋トレ",
+        "douleur": "痛い|痛み|怪我|違和感",
+        "sansMateriel": "器具なし|道具なし|自重",
+        "maison": "自宅|家で|ホーム",
+        "salle": "ジム|スポーツジム",
+        "rapide": "早い|速い|手早く|時短",
+        "leger": "軽い|あっさり|ライト|ヘルシー",
+        "economique": "安い|節約|お手頃|低予算",
+        "proteine": "タンパク質|たんぱく質|高たんぱく|プロテイン",
+        "demain": "明日|あした",
+        "aujourdhui": "今日|きょう",
+        "genou": "膝|ひざ",
+        "epaule": "肩",
+        "dos": "背中|腰",
+        "poignet": "手首",
+        "coude": "肘",
+        "cheville": "足首",
+        "minute": "分|分間",
+        "halteres": "ダンベル",
+        "traction": "懸垂バー|鉄棒|懸垂",
+        "elastique": "ゴムバンド|チューブ|バンド"
+      }
+    },
+    "personnes": {
+      "moi": "自分",
+      "suivie": "記録する人",
+      "ajouter": "人を追加",
+      "ajouterTitre": "どなたを記録しますか。",
+      "ajouterAide": "世帯の中から選ぶか、新しい人を追加してください。その人の記録とMuscuプロフィールは、あなたのものとは別に管理されます。",
+      "nouvelle": "新しい人",
+      "sansPrenom": "名前のない人",
+      "prenom": "名前",
+      "prenomTitre": "お名前を教えてください。",
+      "prenomAide": "人を記録するには名前が必要です。",
+      "prenomRequis": "名前を入力してください。",
+      "valider": "決定",
+      "annuler": "キャンセル",
+      "retour": "戻る",
+      "erreurAjout": "この人を追加できませんでした。もう一度お試しください。",
+      "erreurLimite": "ご契約に含まれる人数をすでに記録しています。",
+      "pearlOneTitre": "Pearl Oneで2人目も記録",
+      "pearlOneTexte": "Pearl Oneなら、世帯のもう1人を、専用の記録とMuscuプロフィールで管理できます。",
+      "pearlOneBouton": "Pearl Oneを見る",
+      "lectureTitre": "{{prenom}}さんの記録は閲覧のみ",
+      "lectureTexte": "{{prenom}}さんのデータは保存されています。編集するにはPearl Oneが必要です。",
+      "poidsDe": "{{prenom}}さんの体重",
+      "seanceDe": "{{prenom}}さんのセッション",
+      "reinitTitre": "人ごとの記録",
+      "reinitAide": "1人分の記録、Muscuプロフィール、プログラム、セッションだけを消去します。",
+      "reinitBouton": "{{prenom}}さんの記録をリセット",
+      "reinitConfirmTitre": "{{prenom}}さんの記録をリセットしますか。",
+      "reinitConfirmTexte": "{{prenom}}さんの記録、Muscuプロフィール、プログラム、セッションが消去されます。他の人や世帯は変わりません。この操作は元に戻せません。",
+      "reinitOk": "リセット",
+      "reinitErreur": "リセットできませんでした。もう一度お試しください。",
+      "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。"
+    },
+    "viral": {
+      "shareWeek": "今週を共有",
+      "weekTitle": "Pearl List の今週のメニュー",
+      "free": "自由な食事",
+      "weekKcal": "1日平均 {{kcal}} kcal",
+      "weekPrice": "約 {{price}}",
+      "inviteTitle": "友達を招待",
+      "inviteHint": "Pearl Streets のコードを大切な人と共有しましょう。",
+      "inviteCode": "あなたのコード",
+      "inviteGet": "リンクを取得",
+      "inviteShare": "リンクを共有",
+      "inviteMsg": "私のコード {{code}} で Pearl Streets に参加しましょう: {{link}}",
+      "prShare": "この記録を共有",
+      "prMsg": "{{exercise}} の新記録: {{set}}。",
+      "weekHeldShare": "達成した週を共有",
+      "weekHeldMsg": "今週の目標達成: {{count}} 回のトレーニング。",
+      "goalShare": "達成した目標を共有",
+      "goalMsg": "今日の目標を達成しました！"
+    },
+    "formules": {
+      "titre": "Pearl Oneのプランをお選びください",
+      "intro": "ご希望に合うプランをお選びください。",
+      "raison": {
+        "personnes": "もう1人の記録は、Pearl Oneのプランに含まれる機能です。",
+        "ia": "スマートアシスタントは、Pearl Oneのプランに含まれる機能です。",
+        "photo": "写真の解析は、Pearl Oneのプランに含まれる機能です。",
+        "sante": "連携する腕時計と体重計は、Pearl Oneのプランに含まれる機能です。"
+      },
+      "recommandee": "おすすめ",
+      "votreFormule": "ご利用中のプラン",
+      "moisCourt": "/月",
+      "puis": "{{date}}までのご契約はローンチ価格、その後は{{base}}。",
+      "garantie": "価格は{{duree}}保証されます。",
+      "dureeAns_other": "{{count}}年間",
+      "dureeMois_other": "{{count}}か月間",
+      "choisir": "{{nom}}を選ぶ",
+      "voir": "プランを見る",
+      "comparer": "すべて比較",
+      "reduire": "閉じる",
+      "chargement": "プランを読み込み中",
+      "erreur": "プランを読み込めませんでした。サイトでご確認いただけます。",
+      "paiement": "お支払いはPearl Streetsのサイトで、同じアカウントで行います。",
+      "av": {
+        "personnes": "記録できる人数: {{n}}",
+        "ia": "スマートアシスタント付き",
+        "livraison": "毎月の配送無料: {{n}}回",
+        "xp": "XPキャッシュバック x{{n}}",
+        "avantPremiere": "セールを先行公開",
+        "avantPremiereH": "セールを{{n}}時間先行公開",
+        "sejourMois": "Pearl Séjour: 月{{n}}回",
+        "sejourJour": "Pearl Séjour: 1日{{n}}回",
+        "sante": "腕時計と体重計の連携",
+        "reduction": "店舗でのメンバー割引",
+        "rencontres": "Pearl Meet(出会い)"
+      }
     }
   },
   "counts": {
@@ -3344,7 +3893,15 @@
     "chatPlaceholder": "メッセージを入力",
     "chatEnvoyer": "送信",
     "chatErreur": "現在チャットが応答していません。メールでお問い合わせください。",
-    "chatConnexion": "チャットをご利用いただくにはアカウントにログインしてください。メールでもお問い合わせいただけます。"
+    "chatConnexion": "チャットをご利用いただくにはアカウントにログインしてください。メールでもお問い合わせいただけます。",
+    "livraisonUniquement": "{{boutique}}：配達のみ",
+    "retraitUniquement": "{{boutique}}：店頭受け取りのみ",
+    "surPlaceUniquement": "{{boutique}}：店内のみ",
+    "calculEnCours": "計算中",
+    "fraisEtapeSuivante": "料金は次のステップで計算されます",
+    "horairesIndicatifs": "時間は目安です。ショップが確認いたします。",
+    "aucunCreneauCommun": "この日は共通の時間枠がありません。別の日をお選びいただくか、ご注文を分けてください。",
+    "paiementDansApp": "お支払いはアプリでご利用いただけます"
   },
   "rayons": {
     "titre": "売り場",
@@ -3366,5 +3923,124 @@
     "epuise": "品切れ",
     "ajouterProduits": "商品を追加",
     "listeMagique": "マジックリスト"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "膝つき腕立て伏せ",
+      "tip": "手は肩の真下に置き、膝から頭まで一直線にします。背中を反らさずに、胸を床の近くまで下げてください。"
+    },
+    "pompes-declinees": {
+      "name": "デクライン腕立て伏せ",
+      "tip": "足をベンチか椅子に乗せ、体をまっすぐに保ちます。肘は体幹から45度に保ったまま下ろしてください。"
+    },
+    "pompes-archer": {
+      "name": "アーチャー腕立て伏せ",
+      "tip": "手を大きく広げ、片側に体を下ろしてもう片方の腕は伸ばしたままにします。左右交互に行ってください。"
+    },
+    "dips-banc-tendu": {
+      "name": "脚を伸ばしたベンチディップス",
+      "tip": "手をベンチに置き、脚を前に伸ばします。肩をすくめずに、肘が90度になるまで下ろしてください。"
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "自重ブルガリアンスクワット",
+      "tip": "後ろ足をベンチに乗せ、真下に下ろします。上体を起こし、前の膝は足先と同じ向きに保ってください。"
+    },
+    "pistol-assiste": {
+      "name": "補助つき片脚スクワット",
+      "tip": "支えにつかまり、片脚で下ろします。もう片方の脚は前に伸ばします。かかとで押して立ち上がってください。"
+    },
+    "gainage-dynamique": {
+      "name": "ダイナミックプランク",
+      "tip": "手をついたプランクの姿勢で、腰を揺らさずに片方の肩、もう片方の肩の順に触れます。"
+    },
+    "tractions-elastique": {
+      "name": "ゴムバンド補助つき懸垂",
+      "tip": "足か膝の下にバンドを掛けると上がりやすくなります。反動を使わず、あごがバーを越えるまで引き上げてください。"
+    },
+    "tractions-negatives": {
+      "name": "ネガティブ懸垂",
+      "tip": "ジャンプして上まで上がり、4〜5秒かけてできるだけゆっくり、腕が伸びるまで下ろしてください。"
+    },
+    "pompes-pike-surelevees": {
+      "name": "足を高くしたパイク腕立て伏せ",
+      "tip": "足をベンチに乗せ、腰を高く上げます。頭を両手の間に下ろし、押し上げてください。"
+    },
+    "mollets-une-jambe": {
+      "name": "片脚カーフレイズ",
+      "tip": "片足で立ち、できるだけ高くつま先立ちになってからゆっくり下ろします。支えにつかまってください。"
+    }
+  },
+  "drive": {
+    "titre": "ドライブ",
+    "sousTitre": "車から降りずに",
+    "vehiculeTitre": "お車の情報",
+    "vehiculeAide": "店舗がお車まで商品をお届けします。",
+    "vehicule": "車種・色",
+    "vehiculeExemple": "グレーのクリオ",
+    "plaque": "ナンバー",
+    "place": "駐車位置",
+    "placeFacultative": "任意",
+    "placeN": "駐車位置 {{place}}",
+    "vehiculeRequis": "店舗がお客様を見つけられるよう、車種とナンバーを入力してください。",
+    "indisponible": "この店舗ではドライブ受け取りを終了しました。ご注文は店頭受け取りに戻りました。もう一度確定してください。",
+    "arriveTitre": "ドライブ",
+    "arriveBouton": "到着しました",
+    "arriveConfirmation": "到着したことを店舗にお知らせしますか？",
+    "arriveEchec": "店舗に連絡できませんでした。しばらくしてからもう一度お試しください。",
+    "boutiquePrevenue": "店舗に連絡しました"
+  },
+  "photo": {
+    "aVerifier": "要確認",
+    "abonnementBouton": "Pearl Oneを見る",
+    "abonnementFrigo": "Pearl Oneなら、冷蔵庫の写真を1枚撮るだけで食材を認識し、レシピを探せます。",
+    "abonnementRepas": "Pearl Oneなら、食事の写真を1枚撮るだけで、食品、カロリー、食事の質を推定できます。",
+    "abonnementTitre": "Pearl Oneの自動分析",
+    "aideFrigo": "冷蔵庫や食品棚の中を撮影してください。レシピを探す前に、リストを修正できます。",
+    "aideRepas": "お皿を撮影してください。今日の食事に追加する前に、量を修正できます。",
+    "ajouterFrigo": "冷蔵庫に追加",
+    "ajouterIngredient": "食材を追加",
+    "ajouterRepas": "今日の食事に追加",
+    "analyse": "写真を分析しています...",
+    "appareil": "カメラ",
+    "aucunAliment": "食品を認識できませんでした。食事は手入力できます。",
+    "aucunIngredient": "食材を認識できませんでした。手入力で追加してください。",
+    "confidentialite": "写真は分析にのみ使われ、保存されません。",
+    "erreur": "エラーが発生しました。しばらくしてからもう一度お試しください。",
+    "estimation": "推定値です。内容を確認し、必要に応じて修正してください。",
+    "frigoAjoute": "冷蔵庫に追加しました",
+    "frigoBouton": "冷蔵庫を撮影",
+    "g": "g",
+    "galerie": "ギャラリー",
+    "grammesDe": "{{nom}}のグラム数",
+    "imageInvalide": "この画像は分析できません。別の写真をお試しください。",
+    "inconnus": "一部の食材はカタログにないため、検索では無視されます。",
+    "indisponible": "現在、写真の分析をご利用いただけません。食事は手入力するか、後でもう一度お試しください。",
+    "kcal": "kcal",
+    "kcalDe": "{{nom}}のカロリー",
+    "nomIngredient": "食材",
+    "nonConnecte": "写真を分析するには、Pearl Streetsのアカウントにログインしてください。",
+    "noteSur10": "10点中{{n}}点",
+    "permission": "Pearl Listはカメラまたは写真にアクセスできません。スマートフォンの設定で許可してください。",
+    "qualite": "食事の質",
+    "quota": "本日の上限である20枚に達しました。明日また送信できます。手入力は引き続きご利用いただけます。",
+    "reessayer": "再試行",
+    "refaire": "新しい写真",
+    "refusFrigo": "この写真には冷蔵庫や食材が写っていないようです。",
+    "refusRepas": "この写真には食事が写っていないようです。",
+    "reprendre": "写真を撮り直す",
+    "reglages": "設定を開く",
+    "repasBouton": "食事を撮影",
+    "reseau": "接続できません。ネットワークを確認して、もう一度お試しください。",
+    "retirerAliment": "{{nom}}を削除",
+    "retirerIngredient": "{{nom}}を削除",
+    "saisieManuelle": "手入力する",
+    "titreFrigo": "冷蔵庫の写真",
+    "titreParDefaut": "撮影した食事",
+    "titreRepas": "食事の写真",
+    "total": "合計",
+    "totalKcal": "{{n}} kcal",
+    "totalMacros": "タンパク質{{prot}}g、炭水化物{{gluc}}g、脂質{{lip}}g",
+    "tropLourde": "この写真はサイズが大きすぎます（最大4MB）。より小さい写真を選んでください。",
+    "trouverRecettes": "レシピを探す"
   }
 }

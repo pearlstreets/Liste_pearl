@@ -155,11 +155,11 @@ export default function RemindersSection() {
 }
 
 const s = StyleSheet.create({
-  ligne: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
+  ligne: { flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingVertical: 6 },
   ligneTxt: { flex: 1, paddingRight: 12 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink },
   hint: { fontSize: 13, color: T.muted, lineHeight: 18, marginTop: 2 },
-  quand: { paddingBottom: 10, gap: 10, alignItems: 'flex-start' },
+  quand: { paddingBottom: 8, gap: 8, alignItems: 'flex-start' },
   jours: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   alerte: {
     backgroundColor: T.subtle,
@@ -169,5 +169,5 @@ const s = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 8,
   },
-  alerteTxt: { fontSize: 14, color: T.ink, lineHeight: 20 },
+  alerteTxt: { fontSize: 15, color: T.ink, lineHeight: 20 },
 });

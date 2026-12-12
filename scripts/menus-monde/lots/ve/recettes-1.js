@@ -238,9 +238,9 @@ module.exports = [
   },
   {
     id: 'tequenos-batonnets-fromage-pate-croustillante',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 620, protein: 26, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 940, protein: 31, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'farine 300 g, beurre 60 g, oeuf 1 u, sucre 10 g, sel 0.5 cc, halloumi 450 g, huile-tournesol 800 ml',
+    ing: 'farine 300 g, beurre 60 g, oeuf 1 u, sucre 10 g, sel 0.5 cc, halloumi 450 g, huile-tournesol 6 cs',
     timers: { 0: [1800, 'repos'], 3: [210, 'feu'] },
     t: {
       fr: ['Tequeños, bâtonnets de fromage en pâte croustillante',
