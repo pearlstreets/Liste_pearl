@@ -10,7 +10,7 @@ import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME, INSET_BAS } from "../../components/commun/theme";
 import {
   SEGMENT_COMPARER, SEGMENT_BOUTIQUES, SEGMENT_PANIER, SOURCE_LISTE, SOURCE_MENUS,
-  segmentValable, sourceDemandee, vueDemandee, segmentDOuverture, allerA,
+  segmentValable, sourceDemandee, vueDemandee, segmentDOuverture, allerA, compterPanier,
 } from "../../app/onglets";
 import { KEY_CART, KEY_SELECTED } from "../../lib/constants";
 import { peekShops, loadShops } from "../../lib/shopsCache";
@@ -177,6 +177,27 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
     return () => sub.remove();
   }, []);
 
+  // Bande « Voir le panier » : même source que BoutonPanierFlottant (KEY_CART relu aux
+  // mêmes évènements), pour ne jamais réserver une bande vide quand le bouton est caché.
+  const [nbStocke, setNbStocke] = React.useState(0);
+  React.useEffect(() => {
+    let vivant = true;
+    const relire = () => {
+      AsyncStorage.getItem(KEY_CART)
+        .then((raw) => {
+          let arr = [];
+          try { arr = raw ? JSON.parse(raw) : []; } catch { arr = []; }
+          const n = compterPanier(Array.isArray(arr) ? arr.filter(Boolean) : []);
+          if (vivant) setNbStocke(n);
+        })
+        .catch(() => {});
+    };
+    relire();
+    const a = DeviceEventEmitter.addListener('CART_UPDATED', relire);
+    const b = DeviceEventEmitter.addListener('CART_COUNT_CHANGED', relire);
+    return () => { vivant = false; a.remove(); b.remove(); };
+  }, []);
+
   const nbPanier = Number(cartCount) > 0 ? Number(cartCount) : 0;
   const libellePanier = nbPanier > 0 ? `${t('achats.panier')} (${nbPanier})` : t('achats.panier');
   const surComparer = segment === SEGMENT_COMPARER;
@@ -230,7 +251,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         </View>
       ) : null}
       {!segment ? <View style={styles.pane} /> : null}
-      {segment && segment !== SEGMENT_PANIER && nbPanier > 0 ? (
+      {segment && segment !== SEGMENT_PANIER && nbStocke > 0 ? (
         <View style={styles.barrePanier}>
           <BoutonPanierFlottant bas={8 - INSET_BAS} onPress={ouvrirPanier} />
         </View>

@@ -402,14 +402,11 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     setAdded(null);
     try {
       if (screen === 'products') {
-        // Comparer : la source Ma liste d'Acheter. Comparer ne recharge que si la sélection vient d'être
-        // préremplie (une sélection déjà en place et ses quantités restent).
-        const n = await prefillProducts(listId);
-        if (n > 0) {
-          try {
-            DeviceEventEmitter.emit('PRODUCTS_RESET');
-          } catch {}
-        }
+        // Comparer : la source Ma liste d'Acheter, rechargée comme avant.
+        await prefillProducts(listId);
+        try {
+          DeviceEventEmitter.emit('PRODUCTS_RESET');
+        } catch {}
         allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: SOURCE_LISTE, n: Date.now() });
         return;
       }
