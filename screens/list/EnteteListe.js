@@ -1,0 +1,128 @@
+import React, { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Pressable } from "react-native";
+import { MARCHE } from "../../components/ui/marche";
+import { THEME } from "../../components/commun/theme";
+import { lstyles } from "../../components/commun/lstyles";
+import { Ionicons } from "../../components/ui/IoniconsSens";
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
+
+// En-tête de Ma Liste.
+// Ligne 1 : sélecteur de liste (nom, puis « N articles » et l'état de synchro)
+// à gauche ; Scanner, Partage (pastille des demandes reçues) et ⋯ à droite.
+// Ligne 2 : champ « Ajouter un article ». Le texte du champ est local : la
+// saisie ne re-rend pas toute la liste.
+// Mode sélection : pastilles Tout sélectionner, Supprimer (nombre), Terminé.
+export default function EnteteListe({
+  t, readOnly, nomListe, nbArticles, etatSynchro, nbAcces, nbDemandes,
+  onOuvrirListes, onScanner, scanBusy, onPartage, onMenu, onAjouter, inputRef,
+  modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
+}) {
+  const [text, setText] = useState("");
+  const ajouter = (garderClavier) => { if (onAjouter(text, garderClavier)) setText(""); };
+  const morceaux = [t('counts.items', { count: nbArticles })];
+  if (readOnly) morceaux.push(t('listScreen.readOnlyShared', 'Liste partagée · lecture seule'));
+  else if (etatSynchro) morceaux.push(etatSynchro);
+
+  return (
+    <View style={lstyles.header}>
+      <View style={lstyles.headerRow}>
+        <Pressable onPress={onOuvrirListes} style={lstyles.selecteur} accessibilityRole="button"
+          accessibilityLabel={`${t('listScreen.chooseList', 'Choisir une liste')}, ${nomListe}`}>
+          <View style={lstyles.selecteurLigne}>
+            <Text style={lstyles.titreListe} numberOfLines={1}>{nomListe}</Text>
+            <Ionicons name="chevron-down" size={20} color={THEME.faint} style={{ marginLeft: 4, flexShrink: 0 }} />
+          </View>
+          <View style={lstyles.etatLigne}>
+            <Text style={lstyles.etatTxt} numberOfLines={1}>{morceaux.join(' · ')}</Text>
+            {!readOnly && nbAcces > 0 ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 }}
+                accessible accessibilityLabel={`${t('listScreen.grantedTitle', 'Qui a accès à ma liste')} : ${nbAcces}`}>
+                <Ionicons name="people-outline" size={14} color={THEME.muted} />
+                <Text style={[lstyles.etatTxt, { marginLeft: 4, fontVariant: ['tabular-nums'] }]}>{nbAcces}</Text>
+              </View>
+            ) : null}
+          </View>
+        </Pressable>
+
+        {!readOnly && (
+          <TouchableOpacity onPress={onScanner} disabled={scanBusy} activeOpacity={0.8} style={lstyles.iconeBtn}
+            accessibilityRole="button" accessibilityLabel={t('listScreen.videScanner')} accessibilityState={{ busy: !!scanBusy }}>
+            {scanBusy
+              ? <ActivityIndicator size="small" color={THEME.brandDark} />
+              : <Ionicons name="scan-outline" size={20} color={THEME.brandDark} />}
+          </TouchableOpacity>
+        )}
+        {!readOnly && onPartage && (
+          <TouchableOpacity onPress={onPartage} activeOpacity={0.8} style={lstyles.iconeBtn}
+            accessibilityRole="button"
+            accessibilityLabel={nbDemandes > 0 ? `${t('profile.listShares')}, ${t('counts.pendingRequests', { count: nbDemandes })}` : t('profile.listShares')}>
+            <Ionicons name="share-social-outline" size={20} color={THEME.brandDark} />
+            {nbDemandes > 0 && (
+              <View style={lstyles.badge}>
+                <Text style={lstyles.badgeTxt} numberOfLines={1}>{nbDemandes}</Text>
+              </View>
+            )}
+          </TouchableOpacity>
+        )}
+        {!readOnly && (
+          <TouchableOpacity onPress={onMenu} activeOpacity={0.8} style={lstyles.iconeBtn}
+            accessibilityRole="button" accessibilityLabel={t('listScreen.plusDOptions', "Plus d'options")}>
+            <Ionicons name="ellipsis-horizontal" size={20} color={THEME.brandDark} />
+          </TouchableOpacity>
+        )}
+      </View>
+
+      {scanBusy && (
+        <View style={{ flexDirection:'row', alignItems:'center', marginTop:8 }}>
+          <ActivityIndicator size="small" color={THEME.brandDark} />
+          <TexteEquilibre style={{ marginLeft:8, color:THEME.faint, fontSize:13 }}>{t('listScreen.scanReading')}</TexteEquilibre>
+        </View>
+      )}
+
+      {!readOnly && (
+        <View style={lstyles.inputWrap}>
+          <TextInput
+            ref={inputRef}
+            autoCorrect={true}
+            spellCheck={true}
+            autoCapitalize="sentences"
+            keyboardType="default"
+            textContentType="none"
+            secureTextEntry={false}
+            value={text}
+            onChangeText={setText}
+            placeholder={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
+            placeholderTextColor={THEME.faint}
+            numberOfLines={1}
+            style={lstyles.input}
+            returnKeyType="done"
+            blurOnSubmit={false}
+            onSubmitEditing={() => ajouter(true)}
+          />
+          <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={lstyles.addBtn}
+            accessibilityRole="button" accessibilityLabel={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}>
+            <Ionicons name="add" size={26} color={MARCHE.ink} />
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {!readOnly && modeSelection && nbArticles > 0 && (
+        <View style={lstyles.toolRow}>
+          <TouchableOpacity onPress={onToutSelectionner} activeOpacity={0.8} style={[lstyles.pill, toutCoche && lstyles.pillOn]}>
+            <Text style={[lstyles.pillTxt, toutCoche && lstyles.pillTxtOn]} numberOfLines={1}>{t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')}</Text>
+          </TouchableOpacity>
+          {nbCoches > 0 && (
+            <TouchableOpacity onPress={onSupprimerSelection} activeOpacity={0.8} style={[lstyles.delPill, { marginLeft: 0 }]}
+              accessibilityRole="button" accessibilityLabel={`${t('listScreen.deleteConfirm')} ${t('counts.listSelected', { count: nbCoches })}`}>
+              <Ionicons name="trash-outline" size={16} color={THEME.danger} />
+              <Text style={lstyles.delTxt} numberOfLines={1}>{nbCoches}</Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={onFinSelection} activeOpacity={0.8} style={lstyles.finSelection} accessibilityRole="button">
+            <Text style={lstyles.finSelectionTxt} numberOfLines={1}>{t('listScreen.finSelection', 'Terminé')}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+}
