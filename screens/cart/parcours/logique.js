@@ -355,3 +355,11 @@ export function choisirSuggestions({ catalogue, favoris, panier, max = 6, min = 
 export function compterArticles(lignes) {
   return (Array.isArray(lignes) ? lignes : []).reduce((s, it) => s + Number((it && it.qty) || 1), 0);
 }
+
+// Frais de livraison renvoyés par l'estimation : 0 (livraison offerte) est
+// valide ; null si absents, vides, négatifs ou non numériques.
+export function fraisEstimes(valeur) {
+  if (valeur == null || (typeof valeur === 'string' && valeur.trim() === '')) return null;
+  const n = Number(valeur);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}

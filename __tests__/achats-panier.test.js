@@ -3,6 +3,7 @@ import {
   changerQuantite,
   prixCatalogueAppliques,
   livraisonsASuivre,
+  fraisEstimes,
 } from '../screens/cart/parcours/logique';
 
 const pomme = { productId: 1, companyId: 9, name: 'Pomme', shop: 'Primeur', price: 2, qty: 1 };
@@ -101,5 +102,25 @@ describe('livraisonsASuivre', () => {
   it('entrées invalides : liste vide', () => {
     expect(livraisonsASuivre(null, finis)).toEqual([]);
     expect(livraisonsASuivre([null, undefined], null)).toEqual([]);
+  });
+});
+
+describe('fraisEstimes', () => {
+  it('livraison offerte : 0 est un frais valide', () => {
+    expect(fraisEstimes(0)).toBe(0);
+    expect(fraisEstimes('0')).toBe(0);
+    expect(fraisEstimes('0.00')).toBe(0);
+  });
+  it('frais positifs gardés', () => {
+    expect(fraisEstimes(4.9)).toBe(4.9);
+    expect(fraisEstimes('3.5')).toBe(3.5);
+  });
+  it('absents ou invalides : null', () => {
+    expect(fraisEstimes(undefined)).toBeNull();
+    expect(fraisEstimes(null)).toBeNull();
+    expect(fraisEstimes('')).toBeNull();
+    expect(fraisEstimes('abc')).toBeNull();
+    expect(fraisEstimes(-2)).toBeNull();
+    expect(fraisEstimes(NaN)).toBeNull();
   });
 });

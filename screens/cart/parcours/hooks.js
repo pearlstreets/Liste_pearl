@@ -8,7 +8,13 @@ import { getShopDetails } from '../../../services/shops';
 import { getShopCatalogue } from '../../../services/products';
 import { getDeliverySlots, getDeliveryEstimate } from '../../../services/delivery';
 import { KEY_FAV_PRODUCTS } from '../../../lib/constants';
-import { lireInfosBoutique, creneauxDepuisApi, intersecterCreneaux, choisirSuggestions } from './logique';
+import {
+  lireInfosBoutique,
+  creneauxDepuisApi,
+  intersecterCreneaux,
+  choisirSuggestions,
+  fraisEstimes,
+} from './logique';
 
 const DUREE_MS = 5 * 60 * 1000;
 const _cache = new Map(); // cle -> { at, promise }
@@ -171,12 +177,12 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
     memoriser('estim:' + cle, () => getDeliveryEstimate('', noms, extra))
       .then((r) => {
         const d = r && (r.data || r);
-        const frais = d && Number(d.delivery_fee);
+        const frais = fraisEstimes(d && d.delivery_fee);
         const minutes = d && Number(d.estimated_minutes);
         if (!vivant) return;
         setEstimation({
           cle,
-          frais: Number.isFinite(frais) && frais > 0 ? frais : null,
+          frais,
           minutes: Number.isFinite(minutes) && minutes > 0 ? Math.round(minutes) : null,
           chargement: false,
         });
