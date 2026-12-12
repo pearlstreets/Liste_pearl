@@ -55,25 +55,25 @@ const authStyles = StyleSheet.create({
   fieldLabel: { fontSize: 13, fontWeight: '600', color: THEME.muted, marginBottom: 6 },
   field: { height: TAILLES.champ, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, paddingHorizontal: 16, fontSize: 15, color: THEME.ink, borderWidth: 1, borderColor: THEME.border },
   // Erreur affichée SOUS le champ concerné + bordure rouge sur le champ.
-  fieldError: { color: THEME.danger, fontSize: 12.5, fontWeight: '600', marginTop: 6, lineHeight: 17 },
+  fieldError: { color: THEME.danger, fontSize: 13, fontWeight: '600', marginTop: 6, lineHeight: 17 },
   fieldInvalid: { borderWidth: 1, borderColor: THEME.danger },
   pwdRow: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border },
   pwdInput: { flex: 1, height: TAILLES.champ - 2, paddingHorizontal: 16, fontSize: 15, color: THEME.ink },
   pwdEye: { paddingHorizontal: 14, height: TAILLES.champ - 2, alignItems: 'center', justifyContent: 'center' },
   stayRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginTop: 12, paddingVertical: 4 },
   stayBox: { width: 20, height: 20, borderRadius: 5, borderWidth: 1.5, borderColor: THEME.faint, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
-  stayBoxOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  stayBoxOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   stayTxt: { marginLeft: 10, fontSize: 14, color: THEME.ink },
 
   // Primary button
-  primaryBtn: { height: TAILLES.bouton, borderRadius: TAILLES.rayonBouton, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginTop: 10, marginBottom: 4, ...THEME.shadow },
-  primaryBtnDisabled: { opacity: 0.45, shadowOpacity: 0, elevation: 0 },
-  primaryBtnTxt: { color: THEME.ink, fontWeight: '600', fontSize: 16 },
+  primaryBtn: { height: TAILLES.bouton, borderRadius: TAILLES.rayonBouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', marginTop: 10, marginBottom: 4 },
+  primaryBtnDisabled: { opacity: 0.45 },
+  primaryBtnTxt: { color: MARCHE.blanc, fontWeight: '600', fontSize: 16 },
 
   // Toggle-mode link
   toggleLink: { alignItems: 'center', paddingVertical: 18 },
-  toggleTxt: { color: THEME.muted, fontSize: 14.5, fontWeight: '600' },
-  toggleTxtBrand: { color: THEME.terra, fontWeight: '600', fontSize: 14.5 },
+  toggleTxt: { color: THEME.muted, fontSize: 15, fontWeight: '600' },
+  toggleTxtBrand: { color: THEME.terraDark, fontWeight: '600', fontSize: 15 },
 
   // Progress steps (inscription 2 étapes)
   stepRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'center', marginHorizontal: 24, marginBottom: 22, marginTop: 4 },
@@ -89,8 +89,8 @@ const authStyles = StyleSheet.create({
   // Genre (segmented)
   genderRow: { flexDirection: 'row', gap: 8 },
   genderChip: { flex: 1, height: TAILLES.champ, borderRadius: 999, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
-  genderChipActive: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
-  genderChipTxt: { fontSize: 14.5, fontWeight: '700', color: THEME.muted },
+  genderChipActive: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  genderChipTxt: { fontSize: 15, fontWeight: '700', color: THEME.muted },
   genderChipTxtActive: { color: MARCHE.blanc },
 
   // Téléphone + indicatif
@@ -124,7 +124,7 @@ const authStyles = StyleSheet.create({
   langRow: { flexDirection: 'row', alignItems: 'center', minHeight: TAILLES.champ, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 16, marginBottom: 4 },
   langRowActive: { backgroundColor: THEME.subtle },
   langFlag: { fontSize: 24, marginRight: 14 },
-  langLabel: { flex: 1, fontSize: 15.5, fontWeight: '600', color: THEME.ink },
+  langLabel: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink },
   langLabelActive: { fontWeight: '600', color: THEME.ink },
 });
 
@@ -332,16 +332,16 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     <SafeAreaView style={authStyles.screen} edges={[]}>
       <View style={authStyles.topBar}>
         {isLogin && oubli ? (
-          <TouchableOpacity onPress={() => setOubli(oubli === 1 ? 0 : 1)} style={authStyles.topBtn} activeOpacity={0.7}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => setOubli(oubli === 1 ? 0 : 1)} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : !isLogin ? (
-          <TouchableOpacity onPress={() => { if (step === 2) { setStep(1); } else { setIsLogin(true); } setError(''); }} style={authStyles.topBtn} activeOpacity={0.7}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => { if (step === 2) { setStep(1); } else { setIsLogin(true); } setError(''); }} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : <View style={{ width: TAILLES.icone, height: TAILLES.icone }} />}
         {onClose ? (
-          <TouchableOpacity onPress={onClose} style={authStyles.topBtn} activeOpacity={0.7}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={onClose} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="close" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : null}
@@ -395,7 +395,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
               <Text style={authStyles.fieldLabel}>{t('auth.password')}</Text>
               <View style={authStyles.pwdRow}>
                 <TextInput ref={mdpRef} returnKeyType="go" onSubmitEditing={handleLogin} value={password} onChangeText={setPassword} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!showPwd} textContentType="password" autoComplete="password" importantForAutofill="yes" style={authStyles.pwdInput} />
-                <TouchableOpacity onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
                   <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                 </TouchableOpacity>
               </View>
@@ -410,7 +410,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
               </TouchableOpacity>
             </View>
             <TouchableOpacity onPress={handleLogin} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-              {loading ? <ActivityIndicator color="#1C1917" /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.loginBtn')}</Text>}
+              {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.loginBtn')}</Text>}
             </TouchableOpacity>
           </>
         ) : (
@@ -443,7 +443,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   <Text style={authStyles.fieldLabel}>{t('auth.password', 'Mot de passe')}</Text>
                   <View style={[authStyles.pwdRow, fieldErr.password && authStyles.fieldInvalid]}>
                     <TextInput ref={inscMdpRef} returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscConfirmRef.current?.focus()} value={password} onChangeText={(v) => { setPassword(v); clearFE('password'); }} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!showPwd} style={authStyles.pwdInput} />
-                    <TouchableOpacity onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
                       <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                     </TouchableOpacity>
                   </View>
@@ -466,7 +466,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   </Text>
                 ) : null}
                 <TouchableOpacity onPress={goToStep2} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-                  {loading ? <ActivityIndicator color="#1C1917" /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
+                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
                 </TouchableOpacity>
               </>
             ) : (
@@ -537,7 +537,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                         <TouchableOpacity key={i} onPress={() => pickAddrSuggestion(s)} activeOpacity={0.7}
                           style={[authStyles.suggestRow, i < addrSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
                           <Ionicons name="location-outline" size={16} color={THEME.brandDark} style={{ marginRight: 8, marginTop: 2 }} />
-                          <Text style={{ flex: 1, fontSize: 13.5, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
+                          <Text style={{ flex: 1, fontSize: 13, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
                         </TouchableOpacity>
                       ))}
                     </View>
@@ -549,7 +549,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   {fieldErr.address ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.address}</Text> : null}
                 </View>
                 <TouchableOpacity onPress={handleSignup} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-                  {loading ? <ActivityIndicator color="#1C1917" /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
+                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => { setStep(1); setError(''); setFieldErr({}); }} style={authStyles.toggleLink} activeOpacity={0.7}>
                   <Text style={authStyles.toggleTxt}>{t('auth.backToStep1', 'Retour à l\'étape précédente')}</Text>

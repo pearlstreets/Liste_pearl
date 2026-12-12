@@ -328,7 +328,7 @@ module.exports = [
     id: 'daktyla-doigts-feuilletes-amandes-cannelle-sirop',
     course: 'dessert', timeMin: 60, difficulty: 2, kcal: 460, protein: 7, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['hiver'],
-    ing: 'feuille-brick 8 u, amande 200 g, sucre 250 g, cannelle 2 cc, citron 1 u, eau-fleur-oranger 1 cs, huile-tournesol 500 ml',
+    ing: 'feuille-brick 8 u, amande 200 g, sucre 250 g, cannelle 2 cc, citron 1 u, eau-fleur-oranger 1 cs, huile-tournesol 3 cs',
     timers: { 0: [480, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Daktyla, doigts chypriotes croustillants aux amandes et à la cannelle',

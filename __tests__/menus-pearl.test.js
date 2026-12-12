@@ -49,9 +49,31 @@ describe('matchProduct : même règle que App.js', () => {
     P(7, 'Oignons jaunes'),
     P(8, 'Œufs frais'),
   ];
-  const noms = ['eau', 'pain', 'baguette', 'Baguette', 'pates', 'poulet filet', 'filet de poulet', 'oignons', 'oignon', 'oeufs', 'Eau', '', '  ', 'tradition baguette'];
-  test.each(noms)('identique à l\'ancienne règle pour %p', (n) => {
-    expect(matchProduct(n, prods)).toBe(ancienne(n, prods));
+  // Règle à score (lib/matchProduct.js) : le mot principal de l'article est un mot de tête du produit.
+  const attendus = [
+    ['eau', 6],
+    ['Eau', 6],
+    ['pain', undefined], // « Pain au chocolat » est une viennoiserie
+    ['baguette', 3],
+    ['Baguette', 3],
+    ['tradition baguette', 3],
+    ['pates', 4],
+    ['filet de poulet', 5],
+    ['oignons', 7],
+    ['oignon', 7],
+    ['oeufs', 8],
+    ['', undefined],
+    ['  ', undefined],
+  ];
+  test.each(attendus)('article %p -> produit %p', (n, id) => {
+    const m = matchProduct(n, prods);
+    expect(m ? m.id : undefined).toBe(id);
+  });
+  test('l\'ancienne règle stricte reste un sous-ensemble des correspondances', () => {
+    for (const n of ['eau', 'baguette', 'filet de poulet']) {
+      const a = ancienne(n, prods);
+      if (a) expect(matchProducts(n, prods).map((p) => p.id)).toContain(a.id);
+    }
   });
   test('mot seul : nom principal du produit, jamais un mot au milieu (citron et granola)', () => {
     expect(matchProduct('torsades', prods)).toBeUndefined(); // « Pâtes torsades bio » : les pâtes passent devant
@@ -65,8 +87,8 @@ describe('matchProduct : même règle que App.js', () => {
     expect(nameMatches('chocolat', 'Tablette chocolat noir')).toBe(true); // conditionnement devant le nom
     expect(nameMatches('citron', 'Jus de citron')).toBe(false); // un autre produit passe devant
   });
-  test('mot court : seulement en égalité exacte', () => {
-    expect(matchProduct('eau', prods).id).toBe(6);
+  test('mot court : produit simple oui, produit transformé non', () => {
+    expect(matchProduct('eau', prods).id).toBe(6); // « Eau », pas « Eau de parfum »
     expect(matchProduct('pain', prods)).toBeUndefined();
   });
   test('plusieurs noms : le premier qui trouve gagne, ordre respecté', () => {
@@ -141,16 +163,18 @@ describe('matchLines : prix réels, jamais inventés', () => {
   });
   test('sans correspondance : rien d\'inventé', () => {
     expect(r.byKey.curcuma).toBeUndefined();
-    expect(r.byKey.riz).toBeUndefined(); // "riz" trop court pour un produit "Riz basmati"
-    expect(r.covered).toEqual(['poulet-filet', 'oignon']);
+    expect(r.byKey.riz.offers[0].product.name).toBe('Riz basmati'); // mot court : accepté si le produit est le riz lui-même
+    expect(r.byKey.riz.offers[0].score).toBeGreaterThanOrEqual(70);
+    expect(r.covered).toEqual(['poulet-filet', 'oignon', 'riz']);
   });
   test('total réel = paquets x prix le plus bas, seulement sur les articles trouvés', () => {
-    expect(r.totalReal).toBe(Math.round((2 * 8.9 + 1.2) * 100) / 100);
+    expect(r.totalReal).toBe(Math.round((2 * 8.9 + 1.2 + 2.9) * 100) / 100);
   });
   test('boutiques qui couvrent le plus', () => {
-    expect(r.best[0].shop.id).toBe(2);
+    // Les deux boutiques couvrent 2 lignes ; la moins chère passe devant (4,40 contre 19 euros).
+    expect(r.best[0].shop.id).toBe(1);
     expect(r.best[0].count).toBe(2);
-    expect(r.best[1].shop.id).toBe(1);
+    expect(r.best[1].shop.id).toBe(2);
   });
   test('catalogue absent, vide ou hors ligne : résultat vide sans erreur', () => {
     for (const s of [null, undefined, [], [shop(9, 'X', [])], 'x']) {
@@ -182,10 +206,10 @@ describe('matchLines : correspondances incohérentes écartées', () => {
     const seul = matchLines([{ key: 'poireau', packs: 1 }], [shops[0], shops[1]], fr);
     expect(seul.covered).toEqual([]);
   });
-  test('bornes : 4 fois la référence ou référence + 6 €', () => {
-    // référence 1,50 € : plafond max(6 ; 7,50) = 7,50 €
-    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 7.5)).toBe(true);
-    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 9)).toBe(false);
+  test('bornes : environ 4 fois la référence (au moins référence + 2 €)', () => {
+    // référence 1,50 € : plafond max(6 ; 3,50) = 6 € (resserré : avant, référence + 6 € laissait passer 7,50 €)
+    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 6)).toBe(true);
+    expect(plausibleOffer({}, { pricePerKgOrL: 3, pack: { qty: 500, unit: 'g' } }, 7.5)).toBe(false);
     // référence 10 € : plafond 40 €
     expect(plausibleOffer({}, { pricePerKgOrL: 20, pack: { qty: 500, unit: 'g' } }, 39)).toBe(true);
     expect(plausibleOffer({}, { pricePerKgOrL: 20, pack: { qty: 500, unit: 'g' } }, 41)).toBe(false);
@@ -374,7 +398,8 @@ describe('Ma Liste : conditionnement des articles venus de Menus', () => {
   test('ail : « Ail » et « 1 tête », jamais « Ail (gousse) 1 u »', () => {
     const r = toListItems([ail], () => 'Ail (gousse)', [], { force: true, idGen: () => 'a' });
     const it = r.items[0];
-    expect(it).toMatchObject({ name: 'Ail (gousse)', qty: 1, unit: 'u', menusPackFor: 'Ail (gousse)' });
+    // Nom gardé sans « (gousse) » : ailleurs que dans Ma Liste, « Ail (gousse) 1 u » laissait croire à une gousse.
+    expect(it).toMatchObject({ name: 'Ail', qty: 1, unit: 'u', menusPackFor: 'Ail' });
     expect(listItemPack(it, tFr, opts)).toEqual({ name: 'Ail', detail: '1 tête' });
     expect(listItemPack({ ...it, qty: 2 }, tFr, opts).detail).toBe('2 têtes');
   });

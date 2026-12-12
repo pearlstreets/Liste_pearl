@@ -21,6 +21,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
+import ShareLink from '../ShareLink';
+import useProposal from '../useProposal';
+import { progressShareText } from '../../../lib/menus/partage';
 import {
   A,
   TYPE,
@@ -38,6 +41,7 @@ import {
   ask as askNative,
   keyboardDone,
 } from './kit';
+import { IntensityNotes } from './MonteeCard';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
@@ -286,6 +290,8 @@ function Summary({ result, onClose, insets }) {
         ? t('muscu.wk_sec', { n: v })
         : t('muscu.seance_reps_n', { n: v });
   const best = prs[0];
+  // Record battu : le partage est proposé une seule fois pour cette séance.
+  const offerPr = useProposal(`muscu-record:${session.id}`, !!best);
   const post = useMemo(() => {
     const jour = idealDay(profile);
     return jour.find((e) => e.kind === 'post') || jour.find((e) => e.kind === 'diner');
@@ -334,6 +340,19 @@ function Summary({ result, onClose, insets }) {
               : t('muscu.av_wk_no_record_sub')}
           </Text>
         </ImageBackground>
+        {offerPr ? (
+          <ShareLink
+            label={t('viral.prShare')}
+            message={progressShareText({
+              message: t('viral.prMsg', {
+                exercise: exName(best.exId),
+                set: setLine(t, fmt, best, exerciseById(best.exId)),
+              }),
+              signature: t('share.signature'),
+            })}
+            style={{ marginTop: 14 }}
+          />
+        ) : null}
         <View style={s.sumStats}>
           {[
             [t('muscu.wk_stat_time'), String(st.minutes), 'min'],
@@ -1092,6 +1111,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 </TouchableOpacity>
               </View>
               <Text style={[TYPE.h1, s.exName]}>{exName(cx.exId)}</Text>
+              <IntensityNotes
+                ex={cx}
+                partner={
+                  cx.superset
+                    ? active.exercises.find((y, k) => k !== vcur.i && y.superset === cx.superset)
+                    : null
+                }
+                lastSet={vcur.j === cx.sets.length - 1}
+              />
 
               <Card style={s.now}>
                 <Text style={TYPE.small}>{t('muscu.av_wk_now')}</Text>

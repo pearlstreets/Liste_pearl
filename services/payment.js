@@ -2,7 +2,7 @@
 // Une commande payée (is_paid=True) devient visible dans le dashboard du PRO.
 // Endpoints IDENTIQUES à ceux d'AppUser (flux prod éprouvé). BASE_URL inclut déjà
 // /api/v1, donc les chemins commencent à /users et /payment.
-import { apiGet, apiPost, apiPut, apiDelete } from './api';
+import { apiGet, apiPost, apiPut, apiDelete, apiJsonWithStatus } from './api';
 
 // ===== Cartes enregistrées (UserSaveCard) — mêmes endpoints qu'AppUser =====
 // Une carte = { id, stripe_payment_method_id, brand, last4, exp_month, exp_year }.
@@ -39,6 +39,12 @@ export function addToCartApi(body) {
 //    (Attention : mapping distinct de cart/add.)
 export function updateCartMetaApi(companyId, orderType, body) {
   return apiPut(`/users/cart/update-meta/${companyId}/${orderType}/`, body);
+}
+
+// Variante qui garde le statut HTTP : le drive peut être refusé en 400
+// (`drive_indisponible`) quand la boutique ne le propose pas. Rend { ok, status, data }.
+export function updateCartMetaAvecStatut(companyId, orderType, body) {
+  return apiJsonWithStatus('PUT', `/users/cart/update-meta/${companyId}/${orderType}/`, body);
 }
 
 // 3) Crée la commande depuis le panier. SANS card_id → defer_payment :

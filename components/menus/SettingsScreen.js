@@ -2,13 +2,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
-import { T, SERIF, TAILLES } from './theme';
+import { T, SERIF, TAILLES, TYPO, ESPACE } from './theme';
 import { SectionTitle, GhostButton, PrimaryButton } from './ui';
 import Questionnaire from './Questionnaire';
 import { HouseholdSection, MealsSection, DietSection, PrefsSection } from './ProfileForms';
 import RemindersSection from './RemindersSection';
 import { askResetAll } from './Sheets';
 import PrivacySection from './PrivacySection';
+import InviteSection from './InviteSection';
+import ReinitPersonnes from './personnes/ReinitPersonne';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
@@ -74,12 +76,13 @@ export default function SettingsScreen({ onClose }) {
         <TouchableOpacity
           onPress={onClose}
           style={s.close}
+          accessibilityRole="button"
           accessibilityLabel={t('common.back')}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <Ionicons name="chevron-back" size={26} color={T.ink} />
         </TouchableOpacity>
-        <Text style={s.title}>{t('settings.title')}</Text>
+        <Text style={s.title} accessibilityRole="header">{t('settings.title')}</Text>
         <View style={s.close} />
       </View>
       <ScrollView
@@ -100,19 +103,21 @@ export default function SettingsScreen({ onClose }) {
         <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
         <PrefsSection profile={profile} onChange={change} texts={texts} />
         <RemindersSection />
+        <InviteSection />
         <PrivacySection connected={!!(sync && sync.connected)} />
+        <ReinitPersonnes />
         <SectionTitle title={t('settings.sync')} />
         <Text style={s.sync}>{syncLine(t, sync, lang)}</Text>
-        <View style={{ marginTop: 24 }}>
+        <View style={{ marginTop: ESPACE.xl }}>
           <PrimaryButton
             soft
             icon="options-outline"
             label={t('questionnaire.redo')}
             onPress={() => setQuest(true)}
           />
-          <Text style={[s.sync, { marginTop: 8, fontSize: 13 }]}>{t('questionnaire.redoHint')}</Text>
+          <Text style={[s.detail, { marginTop: ESPACE.s }]}>{t('questionnaire.redoHint')}</Text>
         </View>
-        <View style={{ marginTop: 34, alignItems: 'center' }}>
+        <View style={{ marginTop: ESPACE.xl, alignItems: 'center' }}>
           <GhostButton
             danger
             icon="trash-outline"
@@ -130,8 +135,8 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: ESPACE.s,
+    paddingVertical: ESPACE.xs,
   },
   close: {
     width: TAILLES.icone,
@@ -141,13 +146,14 @@ const s = StyleSheet.create({
   },
   title: {
     fontFamily: SERIF,
-    fontSize: 20,
+    fontSize: TYPO.titreSection.fontSize,
     fontWeight: '600',
     color: T.ink,
     flex: 1,
     textAlign: 'center',
   },
-  body: { paddingHorizontal: TAILLES.marge, paddingBottom: 60 },
-  intro: { fontSize: 15, color: T.muted, lineHeight: 21 },
+  body: { paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xxl + ESPACE.xl },
+  intro: { fontSize: 15, color: T.muted, lineHeight: 21, marginBottom: ESPACE.xs },
   sync: { fontSize: 15, color: T.muted, lineHeight: 21 },
+  detail: { fontSize: 13, color: T.muted, lineHeight: 18 },
 });

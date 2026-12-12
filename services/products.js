@@ -179,6 +179,98 @@ export async function getShopsByCategory(slug = 'product_purchase', { pages = 3,
   return Array.from(byShop.values());
 }
 
+// ── Recherche serveur d'un article ──────────────────────────────────────────
+// Route publique /users/search-tab/ (GET, JSON dans ?q=), la même que la recherche des apps : mot
+// cherché (search_name), catégorie (category, slug), pages (page, page_size <= 100) ; elle accepte
+// aussi latitude / longitude / max_distance / subcategories, mais aucun filtre par boutique.
+// Mesures prod (12/12/2026) : 0,1 s quand la requête est déjà en cache serveur, 1 à 7 s à froid.
+// Quand le mot n'a aucun vrai résultat, le serveur complète par des résultats approchants sans
+// rapport (total 400 à 500) : au-delà de TOTAL_BRUIT, seule la 1re page est lue (les vrais
+// résultats y passent en premier) ; le score de lib/matchProduct.js écarte le reste.
+export const TOTAL_BRUIT = 200;
+const TAILLE_PAGE_RECHERCHE = 40;
+
+/** Annonces de la recherche serveur -> boutiques { id, name, ..., products }, même forme que getShopsByCategory. */
+export function boutiquesDeRecherche(items, slug = 'product_purchase') {
+  const byShop = new Map();
+  const liste = Array.isArray(items) ? items : [];
+  const url = (v) => {
+    if (Array.isArray(v)) v = v.find((x) => typeof x === 'string' && x);
+    return absolutizeUrl(typeof v === 'string' ? v : '');
+  };
+  const montant = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : 0;
+  };
+  for (const it of liste) {
+    if (!it || typeof it !== 'object') continue;
+    const c = it.company && typeof it.company === 'object' ? it.company : {};
+    const shopId = c.id ?? c.companyId ?? it.company_id;
+    const nom = it.item_name || it.productname || it.name;
+    if (shopId === undefined || shopId === null || shopId === '' || !nom) continue;
+    // Pas achetable : épuisé, vente fermée, sur devis, abonnement seul.
+    if (it.epuise === true || it.vente_fermee === true || it.on_quote === true || it.abonnement_seul === true) continue;
+    if (!byShop.has(shopId)) {
+      const adr = c.automatic_address && typeof c.automatic_address === 'object' ? c.automatic_address.address || '' : '';
+      byShop.set(shopId, {
+        id: shopId,
+        name: c.company_name || c.companyName || 'Boutique',
+        cover: url(c.coverPhoto) || url(c.profilePhoto),
+        address: sansMotRepete(adr),
+        phone: '',
+        refCode: c.ref_code || '',
+        openingHours: null,
+        category: slug,
+        products: [],
+      });
+    }
+    const promo = montant(it.promotionalPrice) > 0;
+    const co = it.customizationOptions && typeof it.customizationOptions === 'object' ? it.customizationOptions : {};
+    byShop.get(shopId).products.push({
+      id: it.id ?? it.item_id,
+      name: nom,
+      price: montant(promo ? it.promotionalPrice : it.price),
+      basePrice: montant(it.price),
+      promo,
+      image: url(it.image_url) || url(it.ProductImage) || url(it.galleryImage),
+      description: it.description || '',
+      subcategory: it.subcategory_name || it.subcategory_slug || '',
+      subcategorySlug: it.subcategory_slug || '',
+      options: optionsDeLaFiche(it),
+      surPlaceSeul: it.sur_place_seul === true,
+      // Marque connue : elle ne compte pas comme mot de tête dans le rapprochement.
+      brand: typeof co.brandName === 'string' ? co.brandName : typeof co.brand_name === 'string' ? co.brand_name : '',
+    });
+  }
+  return Array.from(byShop.values());
+}
+
+/**
+ * Produits d'une catégorie qui répondent à un mot (recherche serveur) : [boutiques]. Ne lève jamais :
+ * [] si le serveur ne répond pas. `maxPages` pages de 40 au plus (les suivantes seulement si le
+ * total reste sous TOTAL_BRUIT).
+ */
+export async function searchShopProducts(terme, { slug = 'product_purchase', maxPages = 3 } = {}) {
+  const mot = String(terme || '').trim();
+  if (!mot) return [];
+  const lire = (page) => {
+    const q = JSON.stringify({ content_type: 'product', search_name: mot, category: slug, page, page_size: TAILLE_PAGE_RECHERCHE });
+    return apiGet(`/users/search-tab/?q=${encodeURIComponent(q)}&lang=fr`).catch(() => null);
+  };
+  const lignes = (d) => (d && d.data && Array.isArray(d.data.items) ? d.data.items : []);
+  const premiere = await lire(1);
+  let items = lignes(premiere);
+  const total = (premiere && premiere.pagination && Number(premiere.pagination.total)) || 0;
+  if (items.length && total > TAILLE_PAGE_RECHERCHE && total <= TOTAL_BRUIT) {
+    const nb = Math.min(maxPages, Math.ceil(total / TAILLE_PAGE_RECHERCHE));
+    const suite = nb > 1 ? await Promise.all(Array.from({ length: nb - 1 }, (_, i) => lire(i + 2))) : [];
+    suite.forEach((d) => {
+      items = items.concat(lignes(d));
+    });
+  }
+  return boutiquesDeRecherche(items, slug);
+}
+
 // Catalogue complet d'une boutique (ouverture de sa fiche). null si illisible.
 export async function getShopCatalogue(slug, companyId) {
   const shops = await getShopsByCategory(slug, { company: companyId });

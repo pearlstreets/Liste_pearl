@@ -10,13 +10,16 @@ import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems, persistActiveItems } from "../../lib/listStore";
+import { loadListItems, persistActiveItems, loadSyncBase, saveSyncBase } from "../../lib/listStore";
 import { listItemPack } from "../../lib/menus/shopping";
 import { openCamera } from "../../utils/openCamera";
 import RepeatButton from "../../components/ui/RepeatButton";
-import { MARCHE, TAILLES } from "../../components/ui/marche";
+import { MARCHE, TAILLES, SERIF } from "../../components/ui/marche";
+import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
+import { reconcilierListes } from "../../lib/listesCompte";
+import { onMenusRemoteChange } from "../../services/menusSync";
 import { scanListPhoto } from "../../services/listScan";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -241,7 +244,23 @@ export default function ListScreen() {
     const tm = setTimeout(async () => {
       try {
         const tok = await getTokens();
-        if (tok) await syncMyList(items, '');
+        if (!tok) return;
+        // Deux appareils sur le même compte : la liste du serveur est relue et fusionnée
+        // article par article avant l'envoi (plus de « dernier qui écrit gagne »).
+        const instantane = items;
+        const r = await getMyList();
+        const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
+        if (!srv) return; // serveur illisible ou injoignable : rien n'est envoyé
+        // Liste modifiée ou changée pendant la lecture : la prochaine synchro s'en charge.
+        if (activeListIdRef.current !== DEFAULT_LIST_ID || itemsRef.current !== instantane) return;
+        const base = await loadSyncBase();
+        const fusion = fusionnerSynchro(instantane, srv, base);
+        if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+          const env = await syncMyList(fusion, '');
+          if (env && env.status === false) return;
+        }
+        await saveSyncBase(fusion);
+        appliquerFusion(instantane, fusion);
       } catch {}
     }, 1500);
     return () => clearTimeout(tm);
@@ -251,9 +270,22 @@ export default function ListScreen() {
   const externalReload = React.useRef(false); // un rechargement (ajout depuis Menus) a déjà eu lieu
   // « Ma liste » du serveur lue (connecté) : l'envoi vers le serveur est permis.
   const serveurLuRef = React.useRef(false);
-  // Connecté : si « Ma liste » (par défaut) est VIDE sur l'appareil (téléphone
-  // neuf, après une déconnexion), elle est remplie avec celle du serveur ; sinon
-  // la liste locale est gardée. L'envoi n'est permis qu'après cette lecture.
+  // Articles en mémoire (lus par la synchro, qui tourne après un délai).
+  const itemsRef = React.useRef(items);
+  itemsRef.current = items;
+  // Résultat d'une fusion avec le serveur appliqué à « Ma liste » en mémoire. Si la liste a
+  // bougé entre-temps, les changements faits depuis `depart` sont rejoués sur la fusion.
+  const appliquerFusion = React.useCallback((depart, fusion) => {
+    if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
+    setItems(prev => {
+      const next = prev === depart ? fusion : fusionnerSynchro(prev, fusion, depart);
+      return JSON.stringify(next) === JSON.stringify(prev) ? prev : next;
+    });
+  }, []);
+  // Connecté : première lecture de « Ma liste » du serveur. La liste de l'appareil et celle
+  // du compte sont FUSIONNÉES (union par nom et unité, quantité max ; article par article
+  // si une synchro a déjà eu lieu), puis le résultat est envoyé. Une liste locale non vide
+  // n'écrase donc plus celle du compte. L'envoi n'est permis qu'après cette lecture.
   const reprendreMaListe = React.useCallback(async () => {
     try {
       const tok = await getTokens();
@@ -261,25 +293,35 @@ export default function ListScreen() {
       const act = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
       const locale = await loadListItems(DEFAULT_LIST_ID, act);
       if (!locale.ok) return; // illisible : ni reprise ni envoi
-      if (locale.items.length > 0) { serveurLuRef.current = true; return; }
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items))
         ? r.data.items.filter(it => it && typeof it === 'object' && !Array.isArray(it)) : null;
       if (!srv) return; // serveur injoignable : pas d'envoi (la liste du compte est gardée)
-      if (srv.length > 0) {
-        // Toujours vide (rien ajouté pendant la lecture) : sinon la locale prime.
-        const encore = await loadListItems(DEFAULT_LIST_ID, act);
-        if (!encore.ok) return;
-        if (encore.items.length === 0) {
-          const payload = JSON.stringify(srv);
-          await AsyncStorage.setItem(listItemsKey(DEFAULT_LIST_ID), payload);
-          const actNow = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
-          if (actNow === DEFAULT_LIST_ID) {
-            await AsyncStorage.setItem(KEY_ITEMS, payload);
-            setItems(srv);
+      // Relue après la réponse : un ajout fait pendant la lecture est pris en compte.
+      const encore = await loadListItems(DEFAULT_LIST_ID, act);
+      if (!encore.ok) return;
+      const base = await loadSyncBase();
+      const fusion = fusionnerSynchro(encore.items, srv, base);
+      const payload = JSON.stringify(fusion);
+      if (payload !== JSON.stringify(encore.items)) {
+        await AsyncStorage.setItem(listItemsKey(DEFAULT_LIST_ID), payload);
+        const actNow = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
+        if (actNow === DEFAULT_LIST_ID) {
+          await AsyncStorage.setItem(KEY_ITEMS, payload);
+          if (activeListIdRef.current === DEFAULT_LIST_ID) {
+            const depart = itemsRef.current;
+            setItems(prev => {
+              if (prev === depart && JSON.stringify(prev) === JSON.stringify(encore.items)) return fusion;
+              return fusionnerSynchro(prev, fusion, encore.items);
+            });
           }
         }
       }
+      if (payload !== JSON.stringify(srv)) {
+        const env = await syncMyList(fusion, '');
+        if (env && env.status === false) return; // envoi refusé : on réessaiera
+      }
+      await saveSyncBase(fusion);
       serveurLuRef.current = true;
     } catch {}
   }, []);
@@ -291,11 +333,33 @@ export default function ListScreen() {
         const r = await loadListItems(act, act);
         if (!r.ok) return;
         if (!hydrated.current) externalReload.current = true;
+        // Listes nommées reçues du compte : registre relu (nouvelles listes, noms, suppressions).
+        try {
+          const reg = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null');
+          if (Array.isArray(reg) && reg.length > 0) setMyLists(prev => (JSON.stringify(prev) === JSON.stringify(reg) ? prev : reg));
+        } catch {}
+        if (activeListIdRef.current !== act) setActiveListId(act);
         setItems(r.items);
       } catch {}
     });
     return () => sub.remove();
   }, []);
+  // Listes nommées sur le compte : fusion avec celles du compte après chaque changement de listes
+  // ou d'articles (envoi différé), à la reprise et quand le compte en reçoit de nouvelles.
+  const listesCompteRef = React.useRef(null);
+  const fusionnerListesCompte = React.useCallback(async () => {
+    const r = await reconcilierListes();
+    if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED');
+  }, []);
+  useEffect(() => {
+    if (!hydrated.current || viewingShareId != null) return;
+    if (listesCompteRef.current) clearTimeout(listesCompteRef.current);
+    listesCompteRef.current = setTimeout(() => { listesCompteRef.current = null; fusionnerListesCompte(); }, 2000);
+    return () => { if (listesCompteRef.current) { clearTimeout(listesCompteRef.current); listesCompteRef.current = null; } };
+  }, [items, myLists, activeListId, viewingShareId, fusionnerListesCompte]);
+  useEffect(() => onMenusRemoteChange(({ keys }) => {
+    if (Array.isArray(keys) && keys.includes('listes') && hydrated.current) fusionnerListesCompte();
+  }), [fusionnerListesCompte]);
   useEffect(() => { (async () => {
     let lisible = true;
     try {
@@ -338,6 +402,7 @@ export default function ListScreen() {
     if (!lisible) return;
     hydrated.current = true;
     reprendreMaListe();
+    reconcilierListes().then(r => { if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED'); }).catch(() => {});
   })(); }, []);
   // Déconnexion ou suppression du compte : les listes ont été effacées de
   // l'appareil, on vide aussi celles affichées en mémoire.
@@ -355,10 +420,27 @@ export default function ListScreen() {
     });
     return () => sub.remove();
   }, []);
+  // Recharge la liste active depuis le stockage SEULEMENT si sa valeur diffère de celle
+  // écrite en dernier par cet écran (et de l'état en mémoire).
+  const dernierEcritRef = React.useRef(null);
+  const rechargerSiChange = async () => {
+    if (!hydrated.current || viewingShareIdRef.current != null) return;
+    try {
+      const s = await AsyncStorage.getItem(KEY_ITEMS);
+      if (!s || s === dernierEcritRef.current || s === JSON.stringify(itemsRef.current)) return;
+      const act = activeListIdRef.current;
+      const r = await loadListItems(act, act);
+      if (!r.ok || activeListIdRef.current !== act) return;
+      setItems(prev => (JSON.stringify(prev) === JSON.stringify(r.items) ? prev : r.items));
+    } catch {}
+  };
+  const rechargerSiChangeRef = React.useRef(rechargerSiChange);
+  rechargerSiChangeRef.current = rechargerSiChange;
   // Persist only after the initial load — otherwise the empty initial state
   // overwrites the saved list on every cold start.
   useEffect(() => {
     if (!hydrated.current) return;
+    dernierEcritRef.current = JSON.stringify(Array.isArray(items) ? items : []);
     persistActiveItems(activeListId, items).catch(() => {}); // canonique de l'active + miroir (compat panier)
   }, [items, activeListId]);
 
@@ -375,13 +457,15 @@ export default function ListScreen() {
         return;
       }
     }
-    (async () => {
-      try {
-        const s = await AsyncStorage.getItem("SG_ITEMS");
-        if (s) { const v = JSON.parse(s); if (Array.isArray(v)) setItems(v); }
-      } catch {}
-    })();
+    // Plus de relecture systématique : la liste en mémoire n'est remplacée que si la
+    // valeur stockée a changé ailleurs (ajout au panier qui raye, onglet Menus).
+    rechargerSiChangeRef.current();
   }, []));
+  // Ajout au panier (articles rayés) ou écriture venue d'ailleurs : recharge explicite.
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener('CART_UPDATED', () => { rechargerSiChangeRef.current(); });
+    return () => sub.remove();
+  }, []);
 
   const addFromInput = (garderClavier) => {
     const parsed = parseMulti(text);
@@ -417,6 +501,12 @@ export default function ListScreen() {
     }
     setScanArticles(res.items.map((a, i) => ({ ...a, key: String(i), on: true })));
   };
+  // Ma Liste vide : les essentiels en un geste (noms dans la langue de l'app).
+  const ajouterEssentiels = () => {
+    if (readOnly) return;
+    const ajouts = articlesEssentiels(t);
+    if (ajouts.length > 0) setItems(prev => fusionnerArticles(prev, ajouts));
+  };
   const scanCoches = (scanArticles || []).filter(a => a.on);
   const ajouterScan = () => {
     const ajouts = scanCoches.map(({ name, qty, unit }) => ({ name, qty, unit }));
@@ -424,9 +514,9 @@ export default function ListScreen() {
     setScanArticles(null);
   };
 
-  const onMinus = id => setItems(items.map(it => it.id === id ? { ...it, qty: Math.max(1, (it.qty || 1) - 1) } : it));
-  const onPlus  = id => setItems(items.map(it => it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it));
-  const setQty  = (id, q) => setItems(items.map(it => it.id === id ? { ...it, qty: q } : it));
+  const onMinus = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: Math.max(1, (it.qty || 1) - 1) } : it));
+  const onPlus  = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it));
+  const setQty  = (id, q) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: q } : it));
   const setUnit = (id, u) => setItems(items.map(it => it.id === id ? { ...it, unit: u } : it));
   const toggleSelected = id => setItems(items.map(it => it.id === id ? { ...it, selected: !it.selected } : it));
   const toggleCrossed  = id => setItems(items.map(it => it.id === id ? { ...it, crossed: !it.crossed, selected: it.crossed ? it.selected : false } : it));
@@ -489,7 +579,25 @@ export default function ListScreen() {
       // avant ce handler d'événement). On ne ré-écrit donc PAS la liste courante
       // ici : cela éviterait de ressusciter une clé qu'on vient de supprimer
       // (deleteList) et supprime des écritures AsyncStorage redondantes.
-      const parsed = (await loadListItems(id, activeListId)).items;
+      const lu = await loadListItems(id, activeListId);
+      if (!lu.ok) {
+        // Liste illisible : pas de bascule (rien ne serait écrit par-dessus) ; la donnée
+        // brute est copiée dans une clé de secours <clé>_BAK.
+        try {
+          const cle = listItemsKey(id);
+          let brute = await AsyncStorage.getItem(cle);
+          let cleSource = cle;
+          if ((brute === null || brute === undefined) && id === DEFAULT_LIST_ID) {
+            brute = await AsyncStorage.getItem(KEY_ITEMS);
+            cleSource = KEY_ITEMS;
+          }
+          if (brute !== null && brute !== undefined) await AsyncStorage.setItem(`${cleSource}_BAK`, brute);
+        } catch {}
+        setSwitcherOpen(false);
+        Alert.alert(t('listScreen.listUnreadable'));
+        return;
+      }
+      const parsed = lu.items;
       setActiveListId(id);
       setItems(parsed);
       setViewingShareId(null);
@@ -642,7 +750,7 @@ export default function ListScreen() {
             {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
           </View>
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
+            <Text numberOfLines={2} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
             {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
           </View>
           <Text style={lstyles.stepQty}>{(item.qty || 1)}{item.unit && item.unit !== 'u' ? ' ' + item.unit : ''}</Text>
@@ -666,7 +774,7 @@ export default function ListScreen() {
 
       {/* Name — tap to edit, appui long pour déplacer la ligne */}
       <TouchableOpacity onPress={() => openEdit(item)} onLongPress={drag} delayLongPress={220} activeOpacity={0.7} style={{ flex: 1, marginLeft: 12, marginRight: 8 }}>
-        <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
+        <Text numberOfLines={2} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
         {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
       </TouchableOpacity>
 
@@ -746,7 +854,8 @@ export default function ListScreen() {
           <Text style={lstyles.title} numberOfLines={1}>{readOnly ? (activeShared.owner?.name || t('tabs.myList')) : t('tabs.myList')}</Text>
           <Text style={lstyles.subtitle} numberOfLines={1}>{readOnly ? (t('listScreen.readOnlyShared', 'Liste partagée · lecture seule')) : t('counts.listSelected', { count: items.filter(it => it && it.selected && !it.crossed).length })}</Text>
         </View>
-        {!readOnly && (
+        {/* Seule « Ma liste » (par défaut) est partagée et sauvegardée sur le compte. */}
+        {!readOnly && activeListId === DEFAULT_LIST_ID && (
           <TouchableOpacity onPress={ouvrirPartage} activeOpacity={0.8} style={lstyles.scanBtn}>
             <Ionicons name="share-social-outline" size={17} color={THEME.brandDark} />
             <Text style={lstyles.scanTxt}>{t('listScreen.share', 'Partager')}</Text>
@@ -788,7 +897,7 @@ export default function ListScreen() {
             <Ionicons name="mail-outline" size={16} color={THEME.brandDark} />
             {shareRequests.length > 0 && (
               <View style={{ backgroundColor: THEME.danger, borderRadius:10, minWidth:20, height:20, alignItems:'center', justifyContent:'center', paddingHorizontal:5, marginLeft:6 }}>
-                <Text style={{ color:'#fff', fontWeight:'800', fontSize:11.5 }}>{shareRequests.length}</Text>
+                <Text style={{ color:'#fff', fontWeight:'800', fontSize: 12 }}>{shareRequests.length}</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -798,7 +907,7 @@ export default function ListScreen() {
           <TouchableOpacity onPress={() => setGrantedOpen(true)} activeOpacity={0.8}
             style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.terraSoft, borderRadius:TAILLES.boutonPetit / 2, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:10 }}>
             <Ionicons name="people" size={15} color={THEME.terraDark} />
-            <Text style={{ marginLeft:6, fontWeight:'800', color:THEME.terraDark, fontSize:12.5 }}>
+            <Text style={{ marginLeft:6, fontWeight:'800', color:THEME.terraDark, fontSize: 13 }}>
               {granted.accepted.length}
               {granted.pending.length > 0 ? ` (+${granted.pending.length})` : ''}
             </Text>
@@ -818,7 +927,7 @@ export default function ListScreen() {
           secureTextEntry={false}
           value={text}
           onChangeText={setText}
-          placeholder={t('listScreen.inputPlaceholder')}
+          placeholder={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
           placeholderTextColor={THEME.faint}
           numberOfLines={1}
           style={lstyles.input}
@@ -839,19 +948,19 @@ export default function ListScreen() {
         <TouchableOpacity onPress={toggleStrikeAll} activeOpacity={0.8} style={[lstyles.pill, toutBarre && lstyles.pillOnDark]}>
           <Text style={[lstyles.pillTxt, toutBarre && lstyles.pillTxtOn]}>{t('listScreen.strikeAll')}</Text>
         </TouchableOpacity>
-        {items.some(it => it.selected && !it.crossed) && (
+        {items.some(it => it && it.selected && !it.crossed) && (
           <TouchableOpacity onPress={() => {
-            const count = items.filter(it => it.selected && !it.crossed).length;
+            const count = items.filter(it => it && it.selected && !it.crossed).length;
             Alert.alert(t('listScreen.deleteTitle'), `${t('listScreen.deleteConfirm')} ${t('counts.listSelected', { count })}`, [
               { text: t('listScreen.cancel'), style: 'cancel' },
               { text: t('listScreen.delete'), style: 'destructive', onPress: () => {
-                setItems(prev => prev.filter(it => !(it.selected && !it.crossed)));
+                setItems(prev => prev.filter(it => it && !(it.selected && !it.crossed)));
                 setSelectAll(false);
               }}
             ]);
           }} activeOpacity={0.8} style={lstyles.delPill}>
             <Ionicons name="trash-outline" size={15} color={THEME.danger} />
-            <Text style={lstyles.delTxt}>{items.filter(it => it.selected && !it.crossed).length}</Text>
+            <Text style={lstyles.delTxt}>{items.filter(it => it && it.selected && !it.crossed).length}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -875,10 +984,46 @@ export default function ListScreen() {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           sourceItems.length === 0 ? (
-            <View style={lstyles.empty}>
-              <Text style={lstyles.emptyTitle}>{t('listScreen.noItems')}</Text>
-              <Text style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</Text>
-            </View>
+            readOnly ? (
+              <View style={lstyles.empty}>
+                <Text style={lstyles.emptyTitle}>{t('listScreen.noItems')}</Text>
+                <Text style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</Text>
+              </View>
+            ) : (
+              <View style={videStyles.zone}>
+                <Text style={videStyles.titre}>{t('listScreen.videTitre')}</Text>
+                <Text style={videStyles.texte}>{t('listScreen.videTexte')}</Text>
+                <TouchableOpacity
+                  onPress={() => allerA(navigation, 'menus')}
+                  activeOpacity={0.85}
+                  style={[videStyles.bouton, videStyles.boutonNoir]}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="restaurant-outline" size={18} color={MARCHE.blanc} />
+                  <Text style={[videStyles.boutonTxt, { color: MARCHE.blanc }]}>{t('listScreen.videComposer')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={ajouterEssentiels}
+                  activeOpacity={0.85}
+                  style={videStyles.bouton}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="basket-outline" size={18} color={MARCHE.ink} />
+                  <Text style={videStyles.boutonTxt}>{t('listScreen.videEssentiels')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={lancerScan}
+                  disabled={scanBusy}
+                  activeOpacity={0.85}
+                  style={videStyles.bouton}
+                  accessibilityRole="button"
+                  accessibilityState={{ busy: scanBusy }}
+                >
+                  {scanBusy ? <ActivityIndicator size="small" color={MARCHE.ink} /> : <Ionicons name="scan-outline" size={18} color={MARCHE.ink} />}
+                  <Text style={videStyles.boutonTxt}>{t('listScreen.videScanner')}</Text>
+                </TouchableOpacity>
+              </View>
+            )
           ) : null
         }
         // Les articles barrés vivent hors de la zone déplaçable : toujours en
@@ -923,6 +1068,7 @@ export default function ListScreen() {
           const chosen = itemsToSend.map(it=>({
             name: String(it.name||it.title||'').trim(),
             qty: Number(it.qty||it.quantity||1),
+            unit: it.unit || 'u',
             // Article venu de Menus : noms français équivalents pour la correspondance
             // (valables tant que le nom n'a pas été modifié).
             ...((Array.isArray(it.matchNames) && it.matchNames.length && it.matchFor === it.name) ? { matchNames: it.matchNames, matchFor: it.name } : {}),
@@ -1031,7 +1177,7 @@ export default function ListScreen() {
                       <Ionicons name="person" size={38} color={THEME.brandDark} />
                     </View>}
                 <Text style={{ fontSize:18, fontWeight:'800', color:THEME.ink, marginTop:12 }} numberOfLines={1}>{nom}</Text>
-                <Text style={{ fontSize:13.5, color:THEME.faint, marginTop:2 }} numberOfLines={1}>@{pu.username}</Text>
+                <Text style={{ fontSize: 13, color:THEME.faint, marginTop:2 }} numberOfLines={1}>@{pu.username}</Text>
                 {profilPartage.loading ? (
                   <ActivityIndicator style={{ marginTop:16 }} color={THEME.brand} />
                 ) : (
@@ -1040,16 +1186,16 @@ export default function ListScreen() {
                       <View style={{ flexDirection:'row', marginTop:16 }}>
                         <View style={{ alignItems:'center', marginHorizontal:18 }}>
                           <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.followers_count ?? 0}</Text>
-                          <Text style={{ fontSize:12.5, color:THEME.faint }}>{t('listScreen.profileFollowers', 'Abonnés')}</Text>
+                          <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowers', 'Abonnés')}</Text>
                         </View>
                         <View style={{ alignItems:'center', marginHorizontal:18 }}>
                           <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.following_count ?? 0}</Text>
-                          <Text style={{ fontSize:12.5, color:THEME.faint }}>{t('listScreen.profileFollowing', 'Abonnements')}</Text>
+                          <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowing', 'Abonnements')}</Text>
                         </View>
                       </View>
                     )}
                     {!!(pu.bio && String(pu.bio).trim()) && (
-                      <Text style={{ fontSize:13.5, color:THEME.muted, textAlign:'center', marginTop:14 }} numberOfLines={4}>{String(pu.bio).trim()}</Text>
+                      <Text style={{ fontSize: 13, color:THEME.muted, textAlign:'center', marginTop:14 }} numberOfLines={4}>{String(pu.bio).trim()}</Text>
                     )}
                   </>
                 )}
@@ -1085,7 +1231,7 @@ export default function ListScreen() {
                       </View>}
                   <View style={{ flex:1, marginLeft:10 }}>
                     <Text style={{ fontSize:14, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{g.user?.name || g.user?.username}</Text>
-                    <Text style={{ fontSize:12.5, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
+                    <Text style={{ fontSize: 13, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
                   </View>
                   </TouchableOpacity>
                   <TouchableOpacity
@@ -1097,7 +1243,7 @@ export default function ListScreen() {
                       } catch {}
                     }}
                     activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize:12.5 }}>{t('listScreen.revoke', 'Retirer')}</Text>
+                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize: 13 }}>{t('listScreen.revoke', 'Retirer')}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
@@ -1121,7 +1267,7 @@ export default function ListScreen() {
                       } catch {}
                     }}
                     activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize:12.5 }}>{t('listScreen.revoke', 'Retirer')}</Text>
+                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize: 13 }}>{t('listScreen.revoke', 'Retirer')}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
@@ -1214,7 +1360,7 @@ export default function ListScreen() {
                 onPress={() => { setShareModalOpen(false); setTimeout(() => DeviceEventEmitter.emit('OPEN_AUTH'), 350); }}
                 style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.brandSoft, borderRadius:12, padding:10, marginBottom:10 }}>
                 <Ionicons name="information-circle-outline" size={18} color={THEME.brandDark} style={{ marginRight:8 }} />
-                <Text style={{ flex:1, fontSize:12.5, color:THEME.brandDark, fontWeight:'600' }}>
+                <Text style={{ flex:1, fontSize: 13, color:THEME.brandDark, fontWeight:'600' }}>
                   {t('listScreen.shareNeedsLogin', 'Connectez-vous pour pouvoir envoyer une demande de partage.')} {t('auth.loginBtn')}
                 </Text>
               </TouchableOpacity>
@@ -1247,7 +1393,7 @@ export default function ListScreen() {
                         </View>}
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ fontSize: 14, fontWeight: '700', color: THEME.ink }} numberOfLines={1}>{u.display_name || u.firstName || u.username}</Text>
-                      <Text style={{ fontSize: 12.5, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
+                      <Text style={{ fontSize: 13, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
                     </View>
                     <Ionicons name="add-circle-outline" size={20} color={THEME.brand} />
                   </TouchableOpacity>
@@ -1370,3 +1516,25 @@ export default function ListScreen() {
     </View>
   );
 }
+
+// État vide de Ma Liste : titre serif, beaucoup d'air, un bouton noir plein et
+// deux boutons blancs à contour (jetons de components/ui/marche.js).
+const videStyles = StyleSheet.create({
+  zone: { flex: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge + 14, paddingVertical: 40 },
+  titre: { fontFamily: SERIF, fontSize: 24, color: MARCHE.ink, textAlign: 'center' },
+  texte: { fontSize: 15, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 10, marginBottom: 28 },
+  bouton: {
+    height: TAILLES.bouton,
+    borderRadius: TAILLES.rayonBouton,
+    borderWidth: 1,
+    borderColor: MARCHE.borderInput,
+    backgroundColor: MARCHE.card,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+    marginTop: 12,
+  },
+  boutonNoir: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir, marginTop: 0 },
+  boutonTxt: { fontSize: 15, fontWeight: '600', color: MARCHE.ink, marginLeft: 8 },
+});

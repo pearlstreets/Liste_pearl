@@ -524,7 +524,7 @@ const shopStyles = StyleSheet.create({
   prodMain: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   prodImg: { width: 56, height: 56, borderRadius: 16, backgroundColor: THEME.subtle, marginRight: 12 },
   prodName: { fontSize: 14, fontWeight: '700', color: THEME.ink },
-  prodSub: { fontSize: 11, color: THEME.faint, marginTop: 1, fontWeight: '600' },
+  prodSub: { fontSize: 12, color: THEME.faint, marginTop: 1, fontWeight: '600' },
   prodPrice: { fontSize: 15, fontWeight: '600', color: THEME.ink, marginTop: 3 },
   prodBase: { fontSize: 12, color: THEME.faint, marginLeft: 8, marginTop: 4, textDecorationLine: 'line-through' },
   addBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
@@ -567,7 +567,7 @@ const shopStyles = StyleSheet.create({
   // Pastilles d'options (fiche à plusieurs options)
   optWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   optChip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, maxWidth: '100%' },
-  optChipOn: { borderColor: MARCHE.vert, backgroundColor: MARCHE.vert },
+  optChipOn: { borderColor: MARCHE.noir, backgroundColor: MARCHE.noir },
   optChipOff: { backgroundColor: THEME.subtle, borderColor: THEME.border, opacity: 0.5 },
   optChipTxt: { fontSize: 14, fontWeight: '700', color: THEME.ink },
   optChipTxtOn: { color: MARCHE.blanc },

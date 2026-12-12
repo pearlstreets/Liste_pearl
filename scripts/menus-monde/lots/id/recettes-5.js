@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'orek-tempe-tempeh-croustillant-kecap-manis',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 560, protein: 24, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 650, protein: 23, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['economique', 'batch'],
-    ing: 'tempeh 400 g, huile-tournesol 200 ml, echalote 80 g, ail 3 u, piment-frais 3 u, gingembre 10 g, laurier 2 u, kecap-manis 4 cs, sauce-soja 1 cs, sucre-roux 1 cs, sel 0.5 cc, riz 300 g',
+    ing: 'tempeh 400 g, huile-tournesol 5 cs, echalote 80 g, ail 3 u, piment-frais 3 u, gingembre 10 g, laurier 2 u, kecap-manis 4 cs, sauce-soja 1 cs, sucre-roux 1 cs, sel 0.5 cc, riz 300 g',
     timers: { 1: [600, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ['Orek tempe, tempeh croustillant caramélisé au kecap manis',

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'feijoada-bresilienne-haricots-noirs-porc',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 950, protein: 56, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 1140, protein: 59, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
-    ing: 'haricots-noirs 500 g, petit-sale 400 g, saucisse-fumee 300 g, porc-echine 400 g, lardons 150 g, oignon 200 g, ail 4 u, laurier 3 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g, chou-vert 300 g, orange 400 g',
+    ing: 'haricots-noirs 300 g, petit-sale 250 g, saucisse-fumee 200 g, porc-echine 250 g, lardons 100 g, oignon 200 g, ail 4 u, laurier 3 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 250 g, chou-vert 300 g, orange 400 g',
     timers: { 2: [9000, 'feu'] },
     t: {
       fr: ['Feijoada brésilienne aux haricots noirs et au porc',

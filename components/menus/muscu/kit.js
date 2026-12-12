@@ -1164,7 +1164,7 @@ export const k = StyleSheet.create({
     backgroundColor: A.greenLine,
   },
   tlIt: { flexDirection: 'row', alignItems: 'center', height: 26 },
-  tlTm: { width: 50, fontSize: 13.5, fontWeight: '600', color: A.muted },
+  tlTm: { width: 50, fontSize: 13, fontWeight: '600', color: A.muted },
   tlDot: {
     width: 11,
     height: 11,
@@ -1175,7 +1175,7 @@ export const k = StyleSheet.create({
     marginRight: 14,
   },
   tlDotOn: { backgroundColor: A.green, borderColor: A.green },
-  tlLabel: { flex: 1, fontSize: 14.5, color: A.ink },
+  tlLabel: { flex: 1, fontSize: 15, color: A.ink },
   ringIn: {
     position: 'absolute',
     backgroundColor: '#fff',

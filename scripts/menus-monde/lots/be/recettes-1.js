@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'moules-frites-vin-blanc-celeri',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1380, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1150, protein: 64, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'automne'],
-    ing: 'moule 2000 g, pomme-de-terre 1200 g, huile-tournesol 24 cs, echalote 100 g, celeri-branche 150 g, vin-blanc 200 ml, beurre 40 g, persil 20 g, mayonnaise 4 cs, sel 1 cc, poivre 0.5 cc',
+    ing: 'moule 2000 g, pomme-de-terre 1200 g, huile-tournesol 9 cs, echalote 100 g, celeri-branche 150 g, vin-blanc 200 ml, beurre 40 g, persil 20 g, mayonnaise 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [360, 'feu'], 3: [360, 'feu'], 4: [180, 'feu'] },
     t: {
       fr: ['Moules-frites au vin blanc et au céleri',
@@ -189,9 +189,9 @@ module.exports = [
   },
   {
     id: 'boulets-liegeois-sauce-oignons-pruneaux-frites',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 920, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 1160, protein: 51, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
-    ing: 'boeuf-hache 400 g, porc-hache 400 g, pain-mie 2 u, lait 100 ml, oeuf 1 u, oignon 400 g, persil 10 g, muscade 0.25 cc, beurre 40 g, farine 20 g, pruneau 150 g, sucre-roux 2 cs, vinaigre 2 cs, bouillon 1 u, laurier 2 u, thym 1 cc, pomme-de-terre 1000 g, huile-tournesol 1500 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'boeuf-hache 400 g, porc-hache 400 g, pain-mie 2 u, lait 100 ml, oeuf 1 u, oignon 400 g, persil 10 g, muscade 0.25 cc, beurre 40 g, farine 20 g, pruneau 150 g, sucre-roux 2 cs, vinaigre 2 cs, bouillon 1 u, laurier 2 u, thym 1 cc, pomme-de-terre 1000 g, huile-tournesol 7 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [480, 'feu'], 2: [600, 'feu'], 3: [1800, 'feu'] },
     t: {
       fr: ['Boulets à la liégeoise adaptés, sauce aux oignons et pruneaux, frites',

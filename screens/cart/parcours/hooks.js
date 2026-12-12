@@ -119,8 +119,32 @@ export function useCreneauxApi({ actif, date, companyIds }) {
   return etat;
 }
 
+// Premier jour (index dans `jours`, dates AAAA-MM-JJ) qui a des créneaux
+// communs aux boutiques du panier ; -1 si aucun ou si l'information manque
+// (appel échoué). Mêmes lectures gardées que useCreneauxApi.
+export async function prochainJourAvecCreneaux(jours, companyIds) {
+  const ids = [...new Set((companyIds || []).filter((x) => x != null).map(String))].sort();
+  const boutiques = ids.length ? ids : [null];
+  for (let i = 0; i < (jours || []).length; i++) {
+    const jour = jours[i];
+    const listes = await Promise.all(
+      boutiques.map((id) =>
+        memoriser('slots:' + jour + ':' + id, () => getDeliverySlots(jour, id))
+          .then(creneauxDepuisApi)
+          .catch(() => null)
+      )
+    );
+    const communs = intersecterCreneaux(listes);
+    if (communs === null) return -1;
+    if (communs.length) return i;
+  }
+  return -1;
+}
+
 // Estimation de la course (frais et délai) pour l'adresse choisie, depuis la
-// première boutique dont la position est connue. null si inconnue.
+// première boutique dont la position est connue. null si inactive ;
+// { frais: null, minutes: null, chargement: true } tant que la réponse n'est
+// pas revenue ; frais null si inconnus (appel échoué).
 export function useEstimationLivraison({ actif, addressId, boutiques }) {
   const b = (boutiques || []).find((x) => x && x.lat != null && x.lng != null) || null;
   const noms = (boutiques || []).map((x) => (x && x.nom) || '').filter(Boolean);
@@ -132,6 +156,7 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
       return;
     }
     let vivant = true;
+    setEstimation({ cle, frais: null, minutes: null, chargement: true });
     const extra = { address_id: addressId };
     if (b) {
       extra.pickup_lat = b.lat;
@@ -144,12 +169,14 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
         const minutes = d && Number(d.estimated_minutes);
         if (!vivant) return;
         setEstimation({
+          cle,
           frais: Number.isFinite(frais) && frais > 0 ? frais : null,
           minutes: Number.isFinite(minutes) && minutes > 0 ? Math.round(minutes) : null,
+          chargement: false,
         });
       })
       .catch(() => {
-        if (vivant) setEstimation(null);
+        if (vivant) setEstimation({ cle, frais: null, minutes: null, chargement: false });
       });
     return () => {
       vivant = false;
@@ -157,5 +184,8 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
     // b et noms sont lus par la clé.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cle]);
-  return estimation;
+  // Réponse d'une autre adresse (rendu avant l'effet) : encore en calcul,
+  // jamais les frais de l'adresse précédente.
+  if (cle && (!estimation || estimation.cle !== cle)) return { frais: null, minutes: null, chargement: true };
+  return cle ? estimation : null;
 }

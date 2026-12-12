@@ -552,7 +552,7 @@ export default function KitchenMode({ id, persons, onClose }) {
               </View>
             ) : null}
           </View>
-          <Text style={[s.ckTime, c.ok && { color: T.brand, fontSize: 18 }]}>
+          <Text style={[s.ckTime, c.ok && { color: T.brandDark, fontSize: 18 }]}>
             {c.ok ? t('cook.k.ready') : fmt(c.r)}
           </Text>
         </View>

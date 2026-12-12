@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'lechon-kawali-poitrine-porc-frite-sauce-vinaigre',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 890, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 1060, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
     tags: [],
-    ing: 'poitrine-porc 1000 g, laurier 3 u, poivre 1 cc, sel 2 cc, ail 4 u, huile-tournesol 800 ml, vinaigre 6 cs, oignon-rouge 50 g, piment-frais 1 u, sucre-roux 1 cc, riz 300 g',
+    ing: 'poitrine-porc 1000 g, laurier 3 u, poivre 1 cc, sel 2 cc, ail 4 u, huile-tournesol 4 cs, vinaigre 6 cs, oignon-rouge 50 g, piment-frais 1 u, sucre-roux 1 cc, riz 300 g',
     timers: { 0: [2700, 'feu'], 1: [3600, 'repos'], 2: [720, 'feu'] },
     t: {
       fr: ['Lechon kawali, poitrine de porc frite et sauce au vinaigre',

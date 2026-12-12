@@ -110,7 +110,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
 
   const bouton = (libelle, onPress) => (
     <TouchableOpacity onPress={onPress} disabled={chargement} activeOpacity={0.85} style={[styles.primaryBtn, chargement && styles.primaryBtnDisabled]}>
-      {chargement ? <ActivityIndicator color="#1C1917" /> : <Text style={styles.primaryBtnTxt}>{libelle}</Text>}
+      {chargement ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryBtnTxt}>{libelle}</Text>}
     </TouchableOpacity>
   );
 

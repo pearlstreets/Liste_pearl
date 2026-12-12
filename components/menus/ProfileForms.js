@@ -7,6 +7,7 @@ import {
   cleanMembers,
   isChildMember,
   memberNeeds,
+  needsOf,
   ACTIVITIES,
   GOALS,
   ADULT_AGE,
@@ -82,9 +83,10 @@ const nouvelId = () => `p${Date.now().toString(36)}${Math.floor(Math.random() * 
 const vide = (child) => ({ id: nouvelId(), name: '', child: !!child });
 
 // Une personne : un encadré, une phrase, les champs dessous, ses besoins estimés en une ligne.
-const MemberCard = ({ m, index, onPatch, onRemove }) => {
+// `needs` (facultatif) : besoins déjà calculés (fiche Muscu de la personne principale, needsOf).
+const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
   const t = useT();
-  const n = memberNeeds(m);
+  const n = needs || memberNeeds(m);
   const mineur = m.age !== null ? m.age < ADULT_AGE : m.child;
   return (
     <Card style={{ marginTop: 14 }}>
@@ -229,6 +231,7 @@ export const MembersSection = ({ profile, members, onChange }) => {
           key={m.id}
           m={m}
           index={i}
+          needs={profile && profile.sport ? needsOf(profile, m, null) : null}
           onPatch={(patch) => set(members.map((x) => (x.id === m.id ? { ...x, ...patch } : x)))}
           onRemove={() => set(members.filter((x) => x.id !== m.id))}
         />
@@ -1002,7 +1005,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
   },
-  gridOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  gridOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   gridOff: { backgroundColor: '#fff', borderColor: T.borderInput },
   equipGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   equipCard: {

@@ -211,6 +211,7 @@ const MealCard = memo(function MealCard({
                 onPress={() => onPortions(meal.key, Math.max(1, persons - 1))}
                 disabled={persons <= 1}
                 style={[s.miniBtn, persons <= 1 && { opacity: 0.4 }]}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 accessibilityLabel="-"
               >
                 <Ionicons name="remove" size={16} color={T.ink} />
@@ -225,6 +226,7 @@ const MealCard = memo(function MealCard({
                 onPress={() => onPortions(meal.key, Math.min(12, persons + 1))}
                 disabled={persons >= 12}
                 style={[s.miniBtn, persons >= 12 && { opacity: 0.4 }]}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 accessibilityLabel="+"
               >
                 <Ionicons name="add" size={16} color={T.ink} />
@@ -811,9 +813,9 @@ const s = StyleSheet.create({
   cardActions: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
   portions: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
   miniBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: T.borderInput,
     backgroundColor: '#fff',

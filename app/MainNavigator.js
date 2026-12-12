@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from "@react-navigation/native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "../components/ui/IoniconsSens";
@@ -15,8 +16,17 @@ import { ROUTE_ACHETER, ANCIENNES_ROUTES } from "./onglets";
 import CartScreen from "../screens/cart/CartScreen";
 import ListScreen from "../screens/list/ListScreen";
 import FakeProfileScreen from "../screens/profile/ProfileScreen";
+import FiletErreur from "../components/ui/FiletErreur";
 
 const Tab = createBottomTabNavigator();
+
+// Chaque onglet dans son filet : une erreur d'affichage n'emporte que cet onglet (Réessayer le remonte).
+const avecFilet = (Ecran) => function EcranProtege(props) {
+  return <FiletErreur><Ecran {...props} /></FiletErreur>;
+};
+const ListeProtegee = avecFilet(ListScreen);
+const AcheterProtege = avecFilet(AcheterScreen);
+const MenusProtege = avecFilet(MenusScreen);
 
 // Anciens onglets 'products' et 'shops' : écrans cachés de la barre, qui ouvrent
 // aussitôt Acheter sur le bon segment (navigate('products') et navigate('shops')
@@ -33,6 +43,8 @@ const CACHE = { headerShown: false, tabBarButton: () => null, tabBarItemStyle: {
 
 export default function MainNavigator({ onLogout, isAuth }) {
   const { t } = useTranslation();
+  // Barre du bas : la zone sûre est comptée UNE seule fois (ni marge fixe en plus, ni bouton sous la barre système).
+  const insetBas = Math.max(useSafeAreaInsets().bottom, 8);
 
   // Compteur du panier pour le badge de l'onglet Panier (source : KEY_CART).
   const [cartCount, setCartCount] = React.useState(0);
@@ -84,9 +96,9 @@ export default function MainNavigator({ onLogout, isAuth }) {
         headerTitleAlign: "center",
         headerTitle: getTabName(route.name),
         tabBarLabel: ({ color, position }) => <TabLabel label={getTabName(route.name)} color={color} position={position} />,
-        tabBarActiveTintColor: THEME.accent,
+        tabBarActiveTintColor: MARCHE.terraDark,
         tabBarInactiveTintColor: THEME.ink,
-        tabBarStyle: { height: 88, paddingTop: 8, paddingBottom: 28, backgroundColor: THEME.card, borderTopColor: THEME.border, borderTopWidth: StyleSheet.hairlineWidth },
+        tabBarStyle: { height: 56 + insetBas, paddingTop: 8, paddingBottom: insetBas, backgroundColor: THEME.card, borderTopColor: THEME.border, borderTopWidth: StyleSheet.hairlineWidth },
         tabBarIcon: ({ focused, color, size }) => {
           const iconSet = ICONS[route.name] || { focused:"ellipse", unfocused:"ellipse-outline" };
           const name = focused ? iconSet.focused : iconSet.unfocused;
@@ -100,11 +112,11 @@ export default function MainNavigator({ onLogout, isAuth }) {
         },
       })}
     >
-      <Tab.Screen name="myList" component={ListScreen} options={{ headerShown: false }} />
-      <Tab.Screen name="cart" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.noir } }}>{() => <CartScreen isAuth={isAuth} />}</Tab.Screen>
-      <Tab.Screen name="acheter" component={AcheterScreen} options={{ headerShown: false }} />
-      <Tab.Screen name="menus" component={MenusScreen} options={{ headerShown: false }} />
-      <Tab.Screen name="profile" options={{ headerShown: false }}>{() => <FakeProfileScreen onLogout={onLogout} isAuth={isAuth} />}</Tab.Screen>
+      <Tab.Screen name="myList" component={ListeProtegee} options={{ headerShown: false }} />
+      <Tab.Screen name="cart" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.noir } }}>{() => <FiletErreur><CartScreen isAuth={isAuth} /></FiletErreur>}</Tab.Screen>
+      <Tab.Screen name="acheter" component={AcheterProtege} options={{ headerShown: false }} />
+      <Tab.Screen name="menus" component={MenusProtege} options={{ headerShown: false }} />
+      <Tab.Screen name="profile" options={{ headerShown: false }}>{() => <FiletErreur><FakeProfileScreen onLogout={onLogout} isAuth={isAuth} /></FiletErreur>}</Tab.Screen>
       <Tab.Screen name="products" component={AncienProduits} options={CACHE} />
       <Tab.Screen name="shops" component={AncienneBoutiques} options={CACHE} />
     </Tab.Navigator>

@@ -2,7 +2,7 @@
 // volets (Ma semaine jour par jour, Programme, Progrès), les réglages, la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js.
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, DeviceEventEmitter } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
 import { A, AskHost, KeyboardDoneBar, SegmentTabs, TextLink, ask } from './muscu/kit';
@@ -12,6 +12,9 @@ import ProgramPanel from './muscu/ProgramPanel';
 import ProgressPanel from './muscu/ProgressPanel';
 import WeekPanel from './muscu/WeekPanel';
 import WorkoutScreen from './muscu/WorkoutScreen';
+import BarreDemander from './demander/BarreDemander';
+import SelecteurPersonne from './personnes/SelecteurPersonne';
+import usePersonnes, { PERSONNE_REINIT } from './personnes/usePersonnes';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { takeMuscuResume } from '../../lib/menus/muscuResume';
 
@@ -29,7 +32,7 @@ function SaveBanner() {
   );
 }
 
-function Hub({ settingsTick }) {
+function Hub({ settingsTick, p }) {
   const { ready, t, profile, patchProfile, regenerate, program, active } = useMuscu();
   const [tab, setTab] = useState('semaine');
   const [settings, setSettings] = useState(false);
@@ -97,11 +100,23 @@ function Hub({ settingsTick }) {
     [patchProfile]
   );
 
-  if (!ready) return <View style={s.fill} />;
+  // Personnes suivies et barre « Demander » en haut de l'écran (cachées par le lecteur de séance, qui couvre tout).
+  const entete = (
+    <View style={s.entete}>
+      <SelecteurPersonne p={p} />
+      <BarreDemander domaine="muscu" />
+    </View>
+  );
+
+  if (!ready) return <View style={s.fill}>{entete}</View>;
+
+  // Suivi en lecture seule (sans abonnement) et fiche jamais remplie : rien à montrer ni à saisir.
+  if (p.lecture && !muscuComplete(profile)) return <View style={s.fill}>{entete}</View>;
 
   if (onboarding || !muscuComplete(profile)) {
     return (
       <View style={s.fill}>
+        {entete}
         <Onboarding onFinish={finishOnboarding} bottomPad={bottomPad} />
       </View>
     );
@@ -110,6 +125,7 @@ function Hub({ settingsTick }) {
   if (settings) {
     return (
       <View style={s.fill}>
+        {entete}
         <SettingsPanel onBack={() => setSettings(false)} bottomPad={bottomPad} />
       </View>
     );
@@ -119,6 +135,7 @@ function Hub({ settingsTick }) {
 
   return (
     <View style={s.fill}>
+      {entete}
       <ScrollView
         ref={scroll}
         style={s.fill}
@@ -160,10 +177,25 @@ function Hub({ settingsTick }) {
 }
 
 export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
+  const p = usePersonnes();
+  // Réinitialisation d'une personne (réglages) : la section repart de zéro, sans rien de l'ancienne en mémoire.
+  const [epoque, setEpoque] = useState(0);
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(PERSONNE_REINIT, () => setEpoque((n) => n + 1));
+    return () => sub.remove();
+  }, []);
+  // Chaque personne a sa fiche, son programme, son journal et sa séance en cours : le fournisseur est remonté
+  // quand la personne change.
   return (
-    <MuscuProvider onOpenRecipe={onOpenRecipe}>
+    <MuscuProvider
+      key={`${p.personneId || 'moi'}-${epoque}`}
+      onOpenRecipe={onOpenRecipe}
+      personneId={p.personneId}
+      membre={p.active ? p.active.membre : null}
+      lecture={p.lecture}
+    >
       <KeyboardDoneBar />
-      <Hub settingsTick={settingsTick} />
+      <Hub settingsTick={settingsTick} p={p} />
       <AskHost />
     </MuscuProvider>
   );
@@ -171,6 +203,7 @@ export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
 
 const s = StyleSheet.create({
   fill: { flex: 1, backgroundColor: A.bg },
+  entete: { paddingHorizontal: 20, paddingTop: 10 },
   scroll: { flexGrow: 1 },
   segWrap: {
     backgroundColor: A.bg,
@@ -190,6 +223,6 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
     marginBottom: 12,
   },
-  bannerTxt: { flex: 1, fontSize: 13.5, color: A.ink, lineHeight: 18 },
+  bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
 });

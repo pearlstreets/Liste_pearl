@@ -1,0 +1,116 @@
+// Barre « Demander » : champ + suggestions + feuille de résultats. Les deux domaines (recettes, muscu) fournissent
+// leurs fonctions (local, ia) et leurs lignes ; ce composant gère le déroulé, les états et la fermeture.
+import React, { useCallback, useState } from 'react';
+import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
+import { T } from '../theme';
+import { ErrorBox } from '../ui';
+import { ouvrirPopupFormules } from '../../../services/pearlOne';
+import useT from '../useT';
+import Barre from './Barre';
+import Feuille from './Feuille';
+import useDemande from './useDemande';
+
+/** Texte de la réponse : celui de l'IA, sinon la phrase locale traduite. */
+export const texteReponse = (resultat, t) =>
+  resultat.texte || (resultat.cle ? t(`demander.${resultat.cle}`, resultat.params) : '');
+
+export default function Demander({
+  domaine,
+  placeholder,
+  suggestions,
+  local,
+  ia,
+  langue,
+  membre,
+  masque,
+  onPhoto,
+  rendreLignes,
+  style,
+}) {
+  const t = useT();
+  const { etat, lancer, fermer, reessayer } = useDemande({ domaine, local, ia, langue, membre });
+  // Résultats déjà appliqués (boutons « Ajouté ») : gardés ici, la feuille peut se masquer un instant.
+  const [fait, setFait] = useState({});
+  const marquerFait = useCallback((cle) => setFait((f) => ({ ...f, [cle]: true })), []);
+  const envoyer = useCallback(
+    (q) => {
+      setFait({});
+      lancer(q);
+    },
+    [lancer]
+  );
+  const ouvrirAbonnement = useCallback(() => ouvrirPopupFormules('ia'), []);
+  const r = etat && etat.phase === 'ok' ? etat.resultat : null;
+  return (
+    <View style={style}>
+      <Barre
+        placeholder={placeholder}
+        suggestions={suggestions}
+        onSubmit={envoyer}
+        onPhoto={onPhoto}
+      />
+      <Feuille visible={!!etat && !masque} onClose={fermer} titre={etat ? etat.question : ''}>
+        {etat && etat.phase === 'charge' ? (
+          <View style={s.centre}>
+            <ActivityIndicator size="small" color={T.ink} />
+            <Text style={s.muet}>{t('demander.chargement')}</Text>
+          </View>
+        ) : null}
+        {etat && etat.phase === 'erreur' ? (
+          <ErrorBox
+            text={t('demander.erreur')}
+            onRetry={reessayer}
+            retryLabel={t('demander.reessayer')}
+          />
+        ) : null}
+        {r ? (
+          <View style={{ paddingBottom: 6 }}>
+            <View style={s.entete}>
+              {r.source === 'ia' ? (
+                <View style={s.badge}>
+                  <Text style={s.badgeTxt}>Pearl One</Text>
+                </View>
+              ) : null}
+              <Text style={s.reponse}>{texteReponse(r, t)}</Text>
+            </View>
+            {r.avertir ? <Text style={s.avert}>{t('demander.rep.avertDouleur')}</Text> : null}
+            {r.vide ? null : rendreLignes({ resultat: r, fait, marquerFait, fermer })}
+            {r.note === 'quota' || r.note === 'hors' ? (
+              <Text style={s.note}>{t(`demander.note.${r.note}`)}</Text>
+            ) : null}
+            {r.note === 'upsell' ? (
+              <TouchableOpacity
+                onPress={ouvrirAbonnement}
+                accessibilityRole="link"
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                style={{ marginTop: 14 }}
+              >
+                <Text style={s.upsell}>{t('demander.upsell')}</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
+        ) : null}
+      </Feuille>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  centre: { alignItems: 'center', paddingVertical: 28 },
+  muet: { marginTop: 10, fontSize: 13, color: T.muted },
+  entete: { marginBottom: 10 },
+  badge: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginBottom: 8,
+  },
+  badgeTxt: { fontSize: 11, fontWeight: '700', color: T.ink, letterSpacing: 0.3 },
+  reponse: { fontSize: 15, lineHeight: 21, color: T.ink },
+  avert: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginBottom: 12 },
+  note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 14 },
+  upsell: { fontSize: 13, color: T.muted, textDecorationLine: 'underline' },
+});

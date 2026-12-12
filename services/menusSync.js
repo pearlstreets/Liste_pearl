@@ -6,6 +6,7 @@
 import { apiJsonWithStatus, getTokens } from './api';
 import { getSecureItem } from './secureStorage';
 import { SYNC_KEYS, lireEtatServeur, mergeSync, mergeFirstLogin } from '../lib/menus/sync';
+import { personnesPourCompte } from '../lib/menus/personnes';
 import {
   applySyncEntries,
   clearAllMenus,
@@ -136,6 +137,37 @@ function sansCles(data, held, remoteData) {
   return out;
 }
 
+// Envoi trop volumineux : les journaux Muscu en attente d'envoi (le sien et ceux des autres personnes suivies)
+// partent d'abord allégés (séances les plus anciennes gardées sur l'appareil seulement), avant de retenir des
+// clés entières.
+export function allegerJournal(data, toPush, corpsDe, max = MAX_SYNC_BYTES) {
+  const e = data.muscuLog;
+  const p = data.personnes;
+  const journal = toPush.includes('muscuLog') && e && Array.isArray(e.v);
+  const autres = toPush.includes('personnes') && p && p.v && typeof p.v === 'object';
+  if (!journal && !autres) return data;
+  if (tailleOctets(corpsDe(data)) <= max) return data;
+  let essai = data;
+  for (const n of [60, 30, 10, 0]) {
+    essai = { ...data };
+    if (journal) essai.muscuLog = { ...e, v: n ? e.v.slice(-n) : [] };
+    if (autres) essai.personnes = { ...p, v: personnesPourCompte(p.v, n) };
+    if (tailleOctets(corpsDe(essai)) <= max) return essai;
+  }
+  return essai;
+}
+
+/** Sexe et date de naissance du compte (copie locale du profil serveur), ou null. Ne lève jamais. */
+export async function lireMoiDuCompte() {
+  try {
+    const raw = await getSecureItem('KEY_PROFILE');
+    const p = raw ? JSON.parse(raw) : null;
+    return p && typeof p === 'object' ? { gender: p.gender, dob: p.dob } : null;
+  } catch {
+    return null;
+  }
+}
+
 const stampsOf = (data) => {
   const out = {};
   for (const [k, e] of Object.entries(data)) if (e && Number.isFinite(e.u)) out[k] = e.u;
@@ -187,7 +219,14 @@ async function cycle(sess, owner) {
     // Trop volumineux pour le compte : les clés les plus lourdes restent "à envoyer" sur
     // l'appareil, les autres partent.
     const ordre = clesARetenir(data, toPush);
-    const corps = () => ({ base_version: remote.version, data: sansCles(data, held, remote.data) });
+    const envoi = allegerJournal(data, toPush, (d) => ({
+      base_version: remote.version,
+      data: sansCles(d, [], remote.data),
+    }));
+    const corps = () => ({
+      base_version: remote.version,
+      data: sansCles(envoi, held, remote.data),
+    });
     held = ordre.slice(0, retenues);
     while (held.length < ordre.length && tailleOctets(corps()) > MAX_SYNC_BYTES)
       held = ordre.slice(0, held.length + 1);

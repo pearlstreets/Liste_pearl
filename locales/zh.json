@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "扫描",
     "inputPlaceholder": "添加项目（例如：\"2个苹果，5个鸡蛋\"）",
+    "inputPlaceholderCourt": "添加商品(例如 2 个苹果)",
     "selectAll": "全选",
     "deselectAll": "取消全选",
     "strikeAll": "全部划掉",
@@ -79,7 +80,23 @@
     "scanUnavailable": "照片读取功能暂时不可用，请稍后再试。",
     "scanNetwork": "无法连接，请检查网络后重试。",
     "scanLoginTitle": "需要登录",
-    "scanLoginMsg": "登录后，您的照片将被读取，商品会添加到您的清单中。"
+    "scanLoginMsg": "登录后，您的照片将被读取，商品会添加到您的清单中。",
+    "listUnreadable": "无法读取此清单。",
+    "videTitre": "您的清单是空的",
+    "videTexte": "从您的菜单、必备品或清单照片开始。",
+    "videComposer": "安排本周菜单",
+    "videEssentiels": "添加必备品",
+    "videScanner": "扫描清单或小票",
+    "essentiels": {
+      "lait": "牛奶",
+      "oeufs": "鸡蛋",
+      "pain": "面包",
+      "beurre": "黄油",
+      "pates": "意面",
+      "riz": "大米",
+      "fruits": "水果",
+      "legumes": "蔬菜"
+    }
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -122,7 +139,8 @@
     "addProduct": "添加商品",
     "addFromList": "将商品添加到「我的清单」",
     "addFromListSub": "然后点按「比较我的清单」",
-    "clearConfirmMsg": "清除当前比较？已选商品将被移除。"
+    "clearConfirmMsg": "清除当前比较？已选商品将被移除。",
+    "feesAtCart": "费用将在购物车中计算"
   },
   "searchPopup": {
     "header": "您需要什么？",
@@ -189,7 +207,11 @@
     "shop": "店铺",
     "shops": "店铺",
     "ok": "确定",
-    "cancel": "取消"
+    "cancel": "取消",
+    "erreurTitre": "出现了问题",
+    "reessayer": "重试",
+    "back": "返回",
+    "close": "关闭"
   },
   "favorites": {
     "noFavorites": "还没有喜欢的店铺",
@@ -346,7 +368,15 @@
     "menusUnsavedMsg": "您的菜单未能保存到您的账户。要从此设备上删除吗？",
     "menusUnsavedErase": "删除并退出登录",
     "myOrders": "我的订单",
-    "myOrdersHint": "跟踪并查看您的订单"
+    "myOrdersHint": "跟踪并查看您的订单",
+    "logoutUnsavedMsg": "以下数据未保存到您的账户，将从此手机中删除：\n\n{{items}}\n\n仍要退出登录吗？",
+    "unsavedMenus": "您的菜单",
+    "unsavedPhotos": "您的食谱照片（{{count}}）",
+    "unsavedLists": "您的清单 {{names}}",
+    "unsavedCart": "您的购物车",
+    "unsavedMuscu": "您的健身板块",
+    "unsavedPhotosSuivi_one": "您的前后对比照片（{{count}}）",
+    "unsavedPhotosSuivi_other": "您的前后对比照片（{{count}}）"
   },
   "auth": {
     "login": "登录",
@@ -490,7 +520,19 @@
     "forgotErrorGeneric": "出现问题，请重试。",
     "forgotTooMany": "请求过多，请稍后再试。",
     "forgotBackToLogin": "返回登录",
-    "forgotEmailNotFound": "此电子邮件地址未关联任何账户。"
+    "forgotEmailNotFound": "此电子邮件地址未关联任何账户。",
+    "psContinuer": "使用 Pearl Streets 继续",
+    "psOu": "或使用您的电子邮箱",
+    "psInstaller": "请安装 Pearl Streets 应用，或使用您的电子邮箱登录。",
+    "psTelecharger": "下载 Pearl Streets 应用",
+    "psRefus": "已在 Pearl Streets 应用中拒绝登录。",
+    "psCodeInvalide": "此登录链接已过期或已被使用，请重试。",
+    "psExpire": "登录请求已过期，请重试。",
+    "psTimeout": "Pearl Streets 无响应，请检查网络连接后重试。",
+    "psEchec": "使用 Pearl Streets 登录失败，请重试。",
+    "psConnecte": "您已使用 Pearl Streets 账户 {{compte}} 登录。",
+    "sessionExpiree": "您的会话已过期，请重新登录。",
+    "showPassword": "显示密码"
   },
   "cart": {
     "today": "今天",
@@ -622,7 +664,8 @@
     "orderConfirmedCollectCart": "您的订单将备好供您自取。请在购物车顶部的“我的订单”中查看状态。",
     "orderConfirmedDeliveryCart": "配送员将负责您的订单。请在购物车顶部的“我的订单”中查看状态。",
     "noShopProductFound": "未找到该店铺的商品。",
-    "searchAllProducts": "在所有商品中搜索"
+    "searchAllProducts": "在所有商品中搜索",
+    "youWillPay": "您将支付 {{amount}}"
   },
   "orderStatus": {
     "confirmed": "订单已确认",
@@ -1174,7 +1217,8 @@
       "week": "我的一周",
       "shop": "购物清单",
       "discover": "食谱",
-      "muscu": "健身"
+      "muscu": "健身",
+      "today": "今天"
     },
     "common": {
       "back": "返回",
@@ -1530,6 +1574,7 @@
     },
     "group": {
       "petit-dejeuner": "早餐",
+      "pains": "面包与布里欧修",
       "entrees": "前菜和开胃菜",
       "soupes": "汤",
       "salades": "沙拉",
@@ -2461,6 +2506,110 @@
         "burpees": {
           "name": "波比跳",
           "tip": "平板支撑、俯卧撑，然后双臂上举爆发起跳。收紧核心，不要让髋部下塌。"
+        },
+        "curl-poignets-halteres": {
+          "name": "哑铃腕弯举",
+          "tip": "前臂放在大腿上，掌心朝上，只用手腕抬起哑铃。缓慢放下。"
+        },
+        "marche-fermier": {
+          "name": "农夫行走",
+          "tip": "双手各握一只重哑铃，沉肩、背部挺直，小步行走并用力握紧把手。"
+        },
+        "suspension-barre": {
+          "name": "悬垂",
+          "tip": "双臂伸直悬挂，肩部微微发力，不要摆动。保持指定时间。"
+        },
+        "shrug-halteres": {
+          "name": "哑铃耸肩",
+          "tip": "双臂伸直垂于体侧，将肩膀向耳朵方向耸起，顶部稍停，再缓慢放下。不要转动肩膀。"
+        },
+        "shrug-barre": {
+          "name": "杠铃耸肩",
+          "tip": "杠铃置于大腿前，双臂伸直，肩膀垂直向上耸起，稍停后有控制地放下。"
+        },
+        "elevations-y-allonge": {
+          "name": "俯卧 Y 字举",
+          "tip": "俯卧，双臂在头顶呈 Y 字，拇指朝上。收紧上背部将双臂抬离地面，不要塌腰。"
+        },
+        "extension-lombaire": {
+          "name": "俯卧背伸展",
+          "tip": "俯卧，双手放在太阳穴旁，目视地面，缓慢抬起上身。幅度不要太大，避免猛然发力。"
+        },
+        "good-morning": {
+          "name": "早安式体前屈",
+          "tip": "轻杠铃置于上背，膝盖微屈，臀部向后推使上身前倾，背部保持平直。从轻重量开始。"
+        },
+        "extension-banc-45": {
+          "name": "45° 罗马椅背伸展",
+          "tip": "髋部抵住垫子，背部挺直下放上身，再抬起至与双腿成一直线，不要超过。"
+        },
+        "adduction-machine": {
+          "name": "器械内收",
+          "tip": "背部贴紧靠背，有控制地并拢双腿，稍停后缓慢打开，不要让配重片撞击。"
+        },
+        "squat-sumo-haltere": {
+          "name": "哑铃相扑深蹲",
+          "tip": "双脚大幅分开，脚尖朝外，双手握哑铃置于两腿之间。下蹲时膝盖与脚尖方向一致，上身挺直。"
+        },
+        "adduction-allonge": {
+          "name": "侧卧内收抬腿",
+          "tip": "侧卧，上方腿弯曲放在身前，抬起伸直的下方腿，再缓慢放下。换边进行。"
+        },
+        "gainage-lateral": {
+          "name": "侧平板支撑",
+          "tip": "单侧前臂支撑，手肘位于肩膀正下方，身体从头到脚成一直线。不要让髋部下沉。换边进行。"
+        },
+        "rotation-russe": {
+          "name": "俄罗斯转体",
+          "tip": "坐姿，上身后仰、背部挺直，肩膀向一侧转动再转向另一侧。初学时双脚可放在地面上。"
+        },
+        "bucheron-poulie": {
+          "name": "绳索伐木式",
+          "tip": "滑轮置于高位，转动上身，将把手斜向拉至对侧髋部，手臂几乎伸直。有控制地还原。"
+        },
+        "pompes-genoux": {
+          "name": "跪姿俯卧撑",
+          "tip": "双膝着地，身体从膝盖到头部保持一条直线。不要塌腰，胸部向地面下降。"
+        },
+        "pompes-declinees": {
+          "name": "脚抬高俯卧撑",
+          "tip": "双脚放在凳子上，身体从头到脚跟保持紧绷。不要让骨盆下沉，颈部与背部保持在一条线上。"
+        },
+        "pompes-archer": {
+          "name": "射手俯卧撑",
+          "tip": "双手分得很开，向一侧下降，另一只手臂保持伸直。身体保持紧绷，不要扭转髋部。"
+        },
+        "dips-banc-tendu": {
+          "name": "直腿凳上臂屈伸",
+          "tip": "双手撑在凳上，双腿向前伸直，下降到肘部成 90°。背部靠近凳子，肩膀不要耸向耳朵。"
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "徒手保加利亚分腿蹲",
+          "tip": "后脚放在凳子上，垂直向下蹲。前膝不要向内塌。"
+        },
+        "pistol-assiste": {
+          "name": "辅助单腿深蹲",
+          "tip": "扶住支撑物，单腿下蹲，脚跟始终贴地。膝盖不要向内塌。"
+        },
+        "gainage-dynamique": {
+          "name": "动态平板支撑",
+          "tip": "从前臂平板支撑换到手掌平板支撑，髋部不要摇晃。腹部和臀部保持收紧。"
+        },
+        "tractions-elastique": {
+          "name": "弹力带辅助引体向上",
+          "tip": "弹力带挂在横杆上并套在脚或膝盖下，将胸部拉向横杆。避免摆动身体。"
+        },
+        "tractions-negatives": {
+          "name": "离心引体向上",
+          "tip": "先让下巴超过横杆，然后在 3 到 5 秒内控制下放。不要直接掉下来。"
+        },
+        "pompes-pike-surelevees": {
+          "name": "脚抬高派克俯卧撑",
+          "tip": "双脚放在凳子上，髋部抬高成倒 V 形，头部下降到双手之间。不要把重量压在颈部。"
+        },
+        "mollets-une-jambe": {
+          "name": "单腿提踵",
+          "tip": "扶住支撑物，单脚踮起脚尖，在顶端停顿一下。不要弹跳。"
         }
       },
       "muscle_pectoraux": "胸部",
@@ -3074,7 +3223,83 @@
       "seance_reps_n": "{{n}} 次",
       "seance_vs_last": "训练量较上次 {{pct}}%",
       "seance_progress": "进步",
-      "seance_tempo_value": "每次 {{n}} 秒"
+      "seance_tempo_value": "每次 {{n}} 秒",
+      "muscle_avant-bras": "前臂",
+      "muscle_trapezes": "斜方肌",
+      "muscle_lombaires": "下背部",
+      "muscle_adducteurs": "内收肌",
+      "muscle_obliques": "腹斜肌",
+      "sp_corps_face": "正面",
+      "sp_corps_dos": "背面",
+      "sp_corps_hint": "点击最多 {{n}} 块想优先锻炼的肌肉，或保持全身训练。",
+      "sp_corps_max": "最多 {{n}} 块肌肉。再次点击可取消。",
+      "sp_corps_retirer": "取消 {{muscle}}",
+      "sp_corps_titre": "您想锻炼哪里？",
+      "sp_corps_sous": "在人体图上点击肌肉。可选。",
+      "sp_lieu_exterieur": "户外",
+      "sp_lieu_exterieurCourt": "户外",
+      "sp_lieu_exterieurSub": "公园，自重训练",
+      "sp_lieu_exterieurHint": "自重训练计划，可使用公园的单杠和您自带的小器材，请在下方勾选。",
+      "sp_cout_gratuit": "免费",
+      "sp_cout_payant": "付费",
+      "sp_temps_total": "每周约 {{duree}}",
+      "sp_temps_h": "{{h}} 小时",
+      "sp_temps_hmin": "{{h}} 小时 {{min}} 分钟",
+      "sp_temps_detail": "每周训练：{{s}} 次，每次约 {{n}} 分钟",
+      "sp_delai": "坚持规律训练，一般 {{a}} 到 {{b}} 周会看到最初的力量进步，{{c}} 到 {{d}} 周会出现可见的变化。因人而异。",
+      "sp_delai_maintien": "坚持规律训练，力量一般在 {{a}} 到 {{b}} 周后提升，体能得以保持。因人而异。",
+      "sp_souhaite": "想要的器材",
+      "sp_souhaiteHint": "我们会在 Pearl 商品目录中查找最低价。结果可在设置中查看。",
+      "sp_item_corde": "跳绳",
+      "sp_item_traction": "引体向上杆",
+      "sp_item_halteres": "哑铃",
+      "sp_item_elastiques": "弹力带",
+      "sp_item_tapis": "健身垫",
+      "sp_item_kettlebell": "壶铃",
+      "sp_kw_corde": "跳绳",
+      "sp_kw_traction": "引体向上杆",
+      "sp_kw_halteres": "哑铃",
+      "sp_kw_elastiques": "弹力带",
+      "sp_kw_tapis": "健身垫, 瑜伽垫",
+      "sp_kw_kettlebell": "壶铃",
+      "sp_manque_titre": "您还缺少",
+      "sp_manque_sous": "您想要或对训练计划有用的器材，按 Pearl 目录中的最低价显示。",
+      "sp_manque_recherche": "正在搜索",
+      "sp_manque_prix": "{{boutique}}，{{prix}} 起",
+      "sp_manque_aucun": "您附近暂未有售",
+      "sp_manque_ajouter": "加入购物车",
+      "sp_manque_ajoute": "已加入",
+      "sp_manque_options": "有多个型号，请在“商品”标签页中选择。",
+      "sp_manque_erreur": "添加失败，请重试。",
+      "sp_manque_prixSeul": "{{prix}} 起",
+      "prog_level": "第 {{n}} 级，共 {{m}} 级",
+      "prog_nextKg": "下一步：+{{kg}} 公斤",
+      "prog_nextSecs": "下一步：+{{n}} 秒",
+      "prog_nextReps": "下一步：多做 1 次",
+      "prog_weekRamp": "增量第 {{n}} 周",
+      "prog_weekDeload": "减量周",
+      "prog_why_cycle": "增量五周之后，先减轻一周，之后会更有力量。组数减少 40%，重量保持不变。",
+      "prog_why_stagnation": "您的成绩已连续两次训练没有进步。组数减少 40%，重量保持不变，之后会从更高的起点继续。",
+      "prog_why_recovery": "您的恢复情况一直偏低。组数减少 40%，重量保持不变，之后会从更高的起点继续。",
+      "prog_setsTitle": "本周各肌群的组数",
+      "prog_setsOf": "{{done}}/{{total}}",
+      "prog_extraTitle": "增加一次训练",
+      "prog_extraText": "您已连续三周保持训练节奏。如果愿意，可以每周增加一次训练。",
+      "prog_extraConfirm": "将重新生成每周多一次训练的计划，当前计划会被替换。",
+      "prog_extraYes": "增加训练",
+      "prog_newVariant": "新的变式，难度稍高",
+      "prog_tempo": "放慢节奏：用 3 秒下放",
+      "prog_superset": "与「{{name}}」组成超级组：中间不休息，做完后休息 {{s}} 秒",
+      "prog_restHint": "每组之间休息 {{s}} 秒",
+      "prog_dropLast": "最后一组做递减组：不休息，把重量降低 20% 到 30%，再继续做几次",
+      "prog_rir": "每组在力竭前 1 到 2 次时停下",
+      "prog_rest_legs": "建议休息，您的双腿仍在恢复，还需 {{h}} 小时",
+      "prog_rest_chest": "建议休息，您的胸肌仍在恢复，还需 {{h}} 小时",
+      "prog_rest_back": "建议休息，您的背部仍在恢复，还需 {{h}} 小时",
+      "prog_rest_shoulders": "建议休息，您的肩部仍在恢复，还需 {{h}} 小时",
+      "prog_rest_arms": "建议休息，您的手臂仍在恢复，还需 {{h}} 小时",
+      "prog_rest_core": "建议休息，您的腹肌仍在恢复，还需 {{h}} 小时",
+      "prog_rest_many": "建议休息，多个肌群仍在恢复，还需 {{h}} 小时"
     },
     "courses": {
       "byAisle": "按货架",
@@ -3103,7 +3328,13 @@
       "savedText": "得益于您附近商店的促销。",
       "savedCta": "查看我的商品",
       "order": "下单 · {{total}}",
-      "ingredients": "{{count}} 种食材"
+      "ingredients": "{{count}} 种食材",
+      "orderSplit": "{{n}} 件已加入购物车，{{m}} 件已添加到您的清单",
+      "orderSplit_one": "{{n}} 件已加入购物车，{{m}} 件已添加到您的清单",
+      "acheterIngredients": "购买食材",
+      "acheterEnCours": "正在准备您的购物车",
+      "auPanier": "已加入购物车：{{count}}",
+      "rienAAcheter": "目前没有需要购买的食材。"
     },
     "parcours": {
       "diet": {
@@ -3250,6 +3481,324 @@
       "nombreNotes_other": "{{count}} 条评分",
       "etoiles": "{{count}} 星",
       "etoiles_other": "{{count}} 星"
+    },
+    "suivi": {
+      "aujourdhui": "今天",
+      "ceJourLa": "当天",
+      "jourPrecedent": "前一天",
+      "jourSuivant": "后一天",
+      "poids": "体重",
+      "kg": "{{n}} kg",
+      "moins": "减少",
+      "plus": "增加",
+      "peseeFaite": "体重已记录",
+      "peseeMuscu": "体重来自健身",
+      "enregistrerPoids": "保存此体重",
+      "eau": "饮水",
+      "objectifVerres": "目标 {{n}} 杯",
+      "moinsVerre": "减少一杯",
+      "plusVerre": "增加一杯",
+      "nuit": "睡眠",
+      "nuitNotee": "已记录睡眠",
+      "nuitParDefaut": "默认值，请调整",
+      "moinsDemiHeure": "减少 30 分钟",
+      "plusDemiHeure": "增加 30 分钟",
+      "heures": "{{h}} 小时",
+      "heuresMinutes": "{{h}} 小时 {{m}} 分",
+      "heuresN": "{{n}} 小时",
+      "humeur": "心情",
+      "humeur1": "很差",
+      "humeur2": "较差",
+      "humeur3": "一般",
+      "humeur4": "较好",
+      "humeur5": "很好",
+      "energie": "今日能量",
+      "kcalSur": "{{mange}} / {{vise}} 千卡",
+      "proteines": "蛋白质",
+      "glucides": "碳水",
+      "lipides": "脂肪",
+      "gSur": "{{g}} / {{vise}} g",
+      "g": "{{g}} g",
+      "estimation": "碳水和脂肪根据热量和蛋白质估算。",
+      "repasDuJour": "今日餐食",
+      "aucunRepasPrevu": "您的本周计划中这天没有餐食。",
+      "mange": "已吃",
+      "kcalN": "{{n}} 千卡",
+      "ajoute": "已添加",
+      "repasLibre": "自由餐",
+      "retirer": "移除",
+      "ajouterRepas": "添加餐食",
+      "fermer": "关闭",
+      "depuisRecettes": "食谱",
+      "saisieRapide": "快速输入",
+      "chercherRecette": "搜索食谱",
+      "rechercheAide": "请至少输入两个字。",
+      "aucuneRecette": "未找到食谱。",
+      "kcalProt": "{{kcal}} 千卡 · 蛋白质 {{prot}} 克",
+      "nomRepas": "餐食名称",
+      "kcal": "热量（千卡）",
+      "proteinesG": "蛋白质（克）",
+      "ajouter": "添加",
+      "seanceDuJour": "今日训练",
+      "seanceFaite": "训练完成",
+      "seanceFaiteMin": "训练完成，{{n}} 分钟",
+      "seancePrevue": "今天安排了训练。",
+      "repos": "休息日，没有安排训练。",
+      "marquerSeance": "标记为完成",
+      "annulerSeance": "取消训练记录",
+      "ouvrirSeance": "打开健身",
+      "accompli": "已完成",
+      "acc_seance": "完成训练",
+      "accRepos": "休息日",
+      "accRepas": "已按计划用餐 {{x}} / {{y}}",
+      "acc_eau": "达到饮水目标",
+      "acc_pesee": "已称重",
+      "serieAide": "4 项中至少完成 3 项即为达标的一天。",
+      "voirTableau": "查看进度面板",
+      "tableau": "进度",
+      "retour": "返回",
+      "vueJour": "日",
+      "vueSemaine": "周",
+      "vueMois": "月",
+      "vueAnnee": "年",
+      "g_poids": "体重",
+      "g_kcal": "摄入热量",
+      "g_seances": "训练",
+      "g_eau": "饮水",
+      "g_sommeil": "睡眠",
+      "seanceNon": "无训练",
+      "pasDePesee": "此期间没有称重记录。",
+      "tendanceAide": "7 日平滑曲线，浅色点为当日称重。",
+      "moyenneKcal": "平均 {{n}} 千卡",
+      "objectifTrait": "细线表示目标。",
+      "moyenneVerres": "平均 {{n}} 杯",
+      "moyenneHeures": "平均 {{n}} 小时",
+      "avantApres": "前 / 后",
+      "avant": "之前",
+      "apres": "之后",
+      "vue_face": "正面",
+      "vue_profil": "侧面",
+      "vue_dos": "背面",
+      "sansPhoto": "无照片",
+      "prendrePhoto": "拍照",
+      "choisirPhoto": "选择",
+      "photoAide": "今天的照片保存在此设备上。长按可删除。",
+      "photoRefuseeTitre": "访问被拒绝",
+      "photoRefusee": "请在手机设置中允许访问。",
+      "photoErreurTitre": "照片未保存",
+      "photoErreur": "请重试。",
+      "retirerPhotoTitre": "删除照片？",
+      "retirerPhoto": "将从此设备删除。",
+      "annuler": "取消",
+      "mesures": "围度",
+      "ecart": "变化",
+      "m_poids": "体重",
+      "m_tourTaille": "腰围",
+      "m_tourBras": "臂围",
+      "m_tourCuisse": "大腿围",
+      "m_tourPoitrine": "胸围",
+      "m_tourHanches": "臀围",
+      "unites": "体重单位为千克，围度单位为厘米。",
+      "enregistrer": "保存",
+      "saisirMesures": "输入我的围度",
+      "composerSemaineSportive": "生成我的运动周菜单",
+      "composition": "正在生成",
+      "verres_one": "{{n}} 杯",
+      "verres_other": "{{n}} 杯",
+      "accRepasLibre_one": "已记录 {{n}} 餐",
+      "accRepasLibre_other": "已记录 {{n}} 餐",
+      "serie_one": "天连续达标",
+      "serie_other": "天连续达标",
+      "seancesN_one": "{{n}} 次训练",
+      "seancesN_other": "{{n}} 次训练",
+      "cm": "厘米"
+    },
+    "demander": {
+      "titre": "提问",
+      "placeholderRecettes": "例如：用现有食材做的食谱、清淡的晚餐",
+      "placeholderMuscu": "例如：无器械练肩、20分钟训练",
+      "envoyer": "发送请求",
+      "chargement": "正在为您查找...",
+      "erreur": "发生错误，请稍后再试。",
+      "reessayer": "重试",
+      "voir": "查看",
+      "ajoute": "已添加",
+      "remplace": "已替换",
+      "oui": "是，确认",
+      "ajouterRepas": "添加到{{repas}}",
+      "remplacerRepas": "替换{{repas}}",
+      "ajouterProgramme": "添加到训练计划",
+      "ajouterSeance": "添加到我的训练",
+      "remplacerExo": "在我的计划中替换",
+      "aLaPlaceDe": "代替{{exo}}",
+      "choisirRepas": "请选择要替换的餐食。",
+      "choisirSeance": "请选择训练",
+      "pasDeRepas": "您本周还没有可替换的餐食。",
+      "pasDeProgramme": "请先创建训练计划，再添加动作。",
+      "jourPlein": "此训练已满（最多15个动作）。",
+      "manquants": "缺少的食材：{{n}}",
+      "toutPresent": "食材已齐全",
+      "upsell": "使用 Pearl One 获得详细解答",
+      "seanceTitre": "推荐训练",
+      "duree": "约{{min}}分钟",
+      "series": "{{series}}组，每组{{reps}}次",
+      "seriesSec": "{{series}}组，每组{{reps}}秒",
+      "confirmerExoAjouter": "要把{{exo}}添加到训练“{{seance}}”吗？",
+      "confirmerExoRemplacer": "要在您的计划中把{{ancien}}替换为{{nouveau}}吗？",
+      "confirmerSeance": "要把这些动作添加到训练“{{seance}}”吗？",
+      "note": {
+        "quota": "您的详细解答额度暂时已用完。以下是简易解答。",
+        "hors": "详细解答暂时不可用。以下是简易解答。"
+      },
+      "sug": {
+        "recettes1": "用现有食材做的食谱",
+        "recettes2": "清淡的晚餐",
+        "recettes3": "20分钟素食",
+        "recettes4": "把周四的晚餐换成更清淡的",
+        "muscu1": "无器械练肩",
+        "muscu2": "20分钟训练",
+        "muscu3": "膝盖疼，替换深蹲",
+        "muscu4": "在家练臀"
+      },
+      "rep": {
+        "recettes": "为您推荐以下想法。",
+        "frigo": "以下是用现有食材可以做的菜，需要额外购买最少的排在前面。",
+        "frigoVide": "您的冰箱目前是空的。请在相应栏目添加食材，或在请求中说明，例如“我有米饭和西葫芦”。",
+        "frigoRien": "没有找到用这些食材加少量采购即可完成的食谱。",
+        "remplacer": "以下是替换这一餐的想法。未经您同意不会有任何更改。",
+        "ajouter": "以下是建议添加到您本周的内容。未经您同意不会有任何更改。",
+        "relache": "没有找到完全一致的结果。以下是相近的想法。",
+        "aucune": "没有找到相关结果。请换个说法试试。",
+        "sansSemaine": "您还没有本周的菜单。先看看这些食谱吧。",
+        "aucunRepas": "本周该位置没有可修改的餐食。",
+        "verrouille": "这一餐已锁定。请先解锁再替换。",
+        "exos": "以下是符合您要求的动作。",
+        "ajouterExo": "以下是可以添加到您训练计划的动作。",
+        "seance": "这是一节约{{min}}分钟的训练。",
+        "variantes": "此动作不在您的计划中。以下是可选的替代动作。",
+        "aucunExo": "没有找到使用该器械的动作。请换一种器械或肌肉试试。",
+        "rienARemplacer": "在您的计划中没有找到需要替换的动作。",
+        "sansProgramme": "您还没有训练计划。请先创建，才能替换动作。",
+        "aucunRemplacant": "没有找到适合您器械的替代动作。",
+        "remplacerExo": "以下是建议替换的动作。未经您同意不会有任何更改。",
+        "nonCompris": "没有理解您的请求。请用几个词试试，例如肌肉、餐食或时长。",
+        "avertDouleur": "出于谨慎，这些建议会避免刺激疼痛部位。如果疼痛持续，请咨询专业医护人员。"
+      },
+      "mots": {
+        "ajouter": "添加|加入|加上|放入",
+        "remplacer": "替换|更换|换成|替代|换掉",
+        "frigo": "冰箱|现有食材|剩菜|家里有的",
+        "seance": "训练|锻炼|健身|一节课",
+        "douleur": "疼|痛|受伤|不适",
+        "sansMateriel": "无器械|不用器械|徒手|自重",
+        "maison": "在家|家里|居家",
+        "salle": "健身房|健身中心",
+        "rapide": "快速|快捷|简单快",
+        "leger": "清淡|轻食|低脂|清爽",
+        "economique": "便宜|经济|实惠|省钱",
+        "proteine": "蛋白质|高蛋白|蛋白",
+        "demain": "明天",
+        "aujourdhui": "今天",
+        "genou": "膝盖|膝",
+        "epaule": "肩膀|肩",
+        "dos": "背|腰|下背",
+        "poignet": "手腕",
+        "coude": "手肘|肘",
+        "cheville": "脚踝|踝",
+        "minute": "分钟|分鐘|分",
+        "halteres": "哑铃",
+        "traction": "单杠|引体向上杆",
+        "elastique": "弹力带|橡皮筋"
+      }
+    },
+    "personnes": {
+      "moi": "我",
+      "suivie": "被跟踪的人",
+      "ajouter": "添加一个人",
+      "ajouterTitre": "您想跟踪哪位？",
+      "ajouterAide": "请从您的家庭成员中选择，或添加一位新成员。其记录和 Muscu 档案将与您的分开保存。",
+      "nouvelle": "新成员",
+      "sansPrenom": "未命名的人",
+      "prenom": "名字",
+      "prenomTitre": "请问名字是什么？",
+      "prenomAide": "跟踪一个人需要填写名字。",
+      "prenomRequis": "请输入名字。",
+      "valider": "确认",
+      "annuler": "取消",
+      "retour": "返回",
+      "erreurAjout": "无法添加此人，请重试。",
+      "erreurLimite": "您已跟踪了订阅所包含的人数上限。",
+      "pearlOneTitre": "用 Pearl One 跟踪第 2 位成员",
+      "pearlOneTexte": "使用 Pearl One，您可以跟踪家庭中的第二位成员，并拥有其独立的记录和 Muscu 档案。",
+      "pearlOneBouton": "了解 Pearl One",
+      "lectureTitre": "{{prenom}} 的记录为只读",
+      "lectureTexte": "{{prenom}} 的数据已保留。如需修改，需要 Pearl One。",
+      "poidsDe": "{{prenom}} 的体重",
+      "seanceDe": "{{prenom}} 的训练",
+      "reinitTitre": "按成员记录",
+      "reinitAide": "仅清除一位成员的记录、Muscu 档案、计划和训练。",
+      "reinitBouton": "重置 {{prenom}} 的记录",
+      "reinitConfirmTitre": "要重置 {{prenom}} 的记录吗？",
+      "reinitConfirmTexte": "将清除 {{prenom}} 的记录、Muscu 档案、计划和训练。其他成员和您的家庭不受影响。此操作无法撤销。",
+      "reinitOk": "重置",
+      "reinitErreur": "无法完成重置，请重试。",
+      "reinitNote": "重置后的其他成员将不再被跟踪，您可以再次添加。"
+    },
+    "viral": {
+      "shareWeek": "分享我的一周",
+      "weekTitle": "我的 Pearl List 一周菜单",
+      "free": "自由用餐",
+      "weekKcal": "平均每天 {{kcal}} 千卡",
+      "weekPrice": "约 {{price}}",
+      "inviteTitle": "邀请好友",
+      "inviteHint": "与亲友分享您的 Pearl Streets 邀请码。",
+      "inviteCode": "您的邀请码",
+      "inviteGet": "获取我的链接",
+      "inviteShare": "分享我的链接",
+      "inviteMsg": "用我的邀请码 {{code}} 加入 Pearl Streets：{{link}}",
+      "prShare": "分享这个纪录",
+      "prMsg": "{{exercise}} 新纪录：{{set}}。",
+      "weekHeldShare": "分享我完成的一周",
+      "weekHeldMsg": "本周目标完成：训练 {{count}} 次。",
+      "goalShare": "分享我达成的目标",
+      "goalMsg": "今日目标已达成！"
+    },
+    "formules": {
+      "titre": "请选择您的 Pearl One 方案",
+      "intro": "请选择适合您的方案。",
+      "raison": {
+        "personnes": "多跟踪一位成员属于 Pearl One 方案的功能。",
+        "ia": "智能助手属于 Pearl One 方案的功能。",
+        "photo": "照片分析属于 Pearl One 方案的功能。",
+        "sante": "连接手表和体重秤属于 Pearl One 方案的功能。"
+      },
+      "recommandee": "推荐",
+      "votreFormule": "您的方案",
+      "moisCourt": "/月",
+      "puis": "{{date}}前为首发价，之后为{{base}}。",
+      "garantie": "价格保证 {{duree}}。",
+      "dureeAns_other": "{{count}} 年",
+      "dureeMois_other": "{{count}} 个月",
+      "choisir": "选择 {{nom}}",
+      "voir": "查看方案",
+      "comparer": "全部对比",
+      "reduire": "收起",
+      "chargement": "正在加载方案",
+      "erreur": "无法加载方案。您可以在网站上查看。",
+      "paiement": "付款在 Pearl Streets 网站上完成，使用同一账户。",
+      "av": {
+        "personnes": "可跟踪人数：{{n}}",
+        "ia": "含智能助手",
+        "livraison": "每月免费配送：{{n}} 次",
+        "xp": "XP 返现 x{{n}}",
+        "avantPremiere": "优惠抢先看",
+        "avantPremiereH": "优惠提前 {{n}} 小时",
+        "sejourMois": "Pearl Séjour：每月 {{n}} 次",
+        "sejourJour": "Pearl Séjour：每天 {{n}} 次",
+        "sante": "连接手表和体重秤",
+        "reduction": "门店会员折扣",
+        "rencontres": "Pearl Meet，交友"
+      }
     }
   },
   "counts": {
@@ -3344,7 +3893,15 @@
     "chatPlaceholder": "输入您的消息",
     "chatEnvoyer": "发送",
     "chatErreur": "聊天暂时没有响应，您可以通过电子邮件联系我们。",
-    "chatConnexion": "请登录您的账户与我们聊天，或通过电子邮件联系我们。"
+    "chatConnexion": "请登录您的账户与我们聊天，或通过电子邮件联系我们。",
+    "livraisonUniquement": "{{boutique}}：仅限配送",
+    "retraitUniquement": "{{boutique}}：仅限到店自取",
+    "surPlaceUniquement": "{{boutique}}：仅限店内",
+    "calculEnCours": "正在计算",
+    "fraisEtapeSuivante": "费用将在下一步计算",
+    "horairesIndicatifs": "时间仅供参考，店铺将为您确认。",
+    "aucunCreneauCommun": "当天没有共同的时段，请选择其他日期或拆分订单。",
+    "paiementDansApp": "请在应用中付款"
   },
   "rayons": {
     "titre": "货架",
@@ -3366,5 +3923,124 @@
     "epuise": "已售完",
     "ajouterProduits": "添加商品",
     "listeMagique": "您的神奇清单"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "跪姿俯卧撑",
+      "tip": "双手位于肩膀正下方，从膝盖到头部保持一条直线。胸部下降到接近地面，不要塌腰。"
+    },
+    "pompes-declinees": {
+      "name": "下斜俯卧撑",
+      "tip": "双脚放在长凳或椅子上，身体保持笔直。下降时让手肘与躯干呈 45°。"
+    },
+    "pompes-archer": {
+      "name": "射手俯卧撑",
+      "tip": "双手分得很开，向一侧下降，另一只手臂保持伸直。左右交替。"
+    },
+    "dips-banc-tendu": {
+      "name": "直腿凳上臂屈伸",
+      "tip": "双手撑在长凳上，双腿向前伸直。手肘下降到 90°，不要耸肩。"
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "徒手保加利亚分腿蹲",
+      "tip": "后脚放在长凳上，垂直向下蹲。上身保持挺直，前膝与脚尖方向一致。"
+    },
+    "pistol-assiste": {
+      "name": "辅助单腿深蹲",
+      "tip": "扶住支撑物，用一条腿下蹲，另一条腿向前伸直。用脚跟发力站起。"
+    },
+    "gainage-dynamique": {
+      "name": "动态平板支撑",
+      "tip": "以手撑地的平板支撑姿势，先后触碰两侧肩膀，髋部不要晃动。"
+    },
+    "tractions-elastique": {
+      "name": "弹力带辅助引体向上",
+      "tip": "把弹力带套在脚或膝盖下帮助上拉。下巴拉过横杆，不要借力摆动。"
+    },
+    "tractions-negatives": {
+      "name": "负向引体向上",
+      "tip": "跳起到顶部，然后尽量缓慢地下放，用 4 到 5 秒，直到手臂伸直。"
+    },
+    "pompes-pike-surelevees": {
+      "name": "垫高脚的屈体俯卧撑",
+      "tip": "双脚放在长凳上，臀部抬高。头部下降到两手之间，然后向上推起。"
+    },
+    "mollets-une-jambe": {
+      "name": "单腿提踵",
+      "tip": "单脚站立，尽量踮高脚尖，再缓慢放下。请扶住支撑物。"
+    }
+  },
+  "drive": {
+    "titre": "免下车取货",
+    "sousTitre": "无需下车",
+    "vehiculeTitre": "您的车辆",
+    "vehiculeAide": "店家会把订单送到您的车旁。",
+    "vehicule": "车辆",
+    "vehiculeExemple": "灰色 Clio",
+    "plaque": "车牌",
+    "place": "车位",
+    "placeFacultative": "选填",
+    "placeN": "车位 {{place}}",
+    "vehiculeRequis": "请填写车辆和车牌，方便店家找到您。",
+    "indisponible": "该店铺已不再提供免下车取货。您的订单已改为到店自取，可以再次确认。",
+    "arriveTitre": "免下车取货",
+    "arriveBouton": "我已到达",
+    "arriveConfirmation": "是否通知店家您已到达？",
+    "arriveEchec": "无法通知店家，请稍后再试。",
+    "boutiquePrevenue": "店家已收到通知"
+  },
+  "photo": {
+    "aVerifier": "请核对",
+    "abonnementBouton": "了解 Pearl One",
+    "abonnementFrigo": "使用 Pearl One，只需拍一张冰箱照片，即可识别您的食材并查找食谱。",
+    "abonnementRepas": "使用 Pearl One，只需拍一张餐食照片，即可估算食物、热量和这一餐的质量。",
+    "abonnementTitre": "使用 Pearl One 自动分析",
+    "aideFrigo": "请拍摄冰箱或食品柜的内部。搜索食谱之前，您可以修改清单。",
+    "aideRepas": "请拍摄您的餐盘。加入今日餐食之前，您可以修改分量。",
+    "ajouterFrigo": "添加到我的冰箱",
+    "ajouterIngredient": "添加食材",
+    "ajouterRepas": "添加到今日餐食",
+    "analyse": "正在分析您的照片...",
+    "appareil": "相机",
+    "aucunAliment": "未识别到任何食物。您可以手动输入这一餐。",
+    "aucunIngredient": "未识别到任何食材。请手动添加。",
+    "confidentialite": "照片仅用于分析，不会被保存。",
+    "erreur": "发生了错误。请稍后再试。",
+    "estimation": "这是需要核对的估算值，您可以修改数值。",
+    "frigoAjoute": "已添加到您的冰箱",
+    "frigoBouton": "拍摄我的冰箱",
+    "g": "克",
+    "galerie": "相册",
+    "grammesDe": "{{nom}}的克数",
+    "imageInvalide": "无法分析这张图片。请换一张照片试试。",
+    "inconnus": "部分食材不在目录中，搜索时会被忽略。",
+    "indisponible": "目前无法进行照片分析。您可以手动输入这一餐，或稍后再试。",
+    "kcal": "千卡",
+    "kcalDe": "{{nom}}的热量",
+    "nomIngredient": "食材",
+    "nonConnecte": "请登录您的 Pearl Streets 账户以分析照片。",
+    "noteSur10": "{{n}} 分（满分 10 分）",
+    "permission": "Pearl List 无法访问相机或您的照片。您可以在手机设置中允许访问。",
+    "qualite": "餐食质量",
+    "quota": "您今天的 20 张照片额度已用完。明天可继续发送，仍可手动输入。",
+    "reessayer": "重试",
+    "refaire": "重新拍照",
+    "refusFrigo": "这张照片似乎没有拍到冰箱或食材。",
+    "refusRepas": "这张照片似乎没有拍到餐食。",
+    "reprendre": "重新拍一张照片",
+    "reglages": "打开设置",
+    "repasBouton": "拍摄我的餐食",
+    "reseau": "无法连接。请检查网络后重试。",
+    "retirerAliment": "移除{{nom}}",
+    "retirerIngredient": "移除{{nom}}",
+    "saisieManuelle": "手动输入",
+    "titreFrigo": "我的冰箱照片",
+    "titreParDefaut": "拍摄的餐食",
+    "titreRepas": "我的餐食照片",
+    "total": "合计",
+    "totalKcal": "{{n}} 千卡",
+    "totalMacros": "蛋白质 {{prot}} 克，碳水化合物 {{gluc}} 克，脂肪 {{lip}} 克",
+    "tropLourde": "这张照片太大（最大 4 MB）。请选择较小的照片。",
+    "trouverRecettes": "查找食谱"
   }
 }

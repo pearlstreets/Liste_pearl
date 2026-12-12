@@ -4,7 +4,7 @@ import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Card, MUSCLE_TINT, T, MARCHE, keyboardDone } from './kit';
+import { Card, T, MARCHE, keyboardDone } from './kit';
 import { Chip, Stepper, Field, PrimaryButton, GhostButton } from '../ui';
 import useT from '../useT';
 import {
@@ -14,8 +14,6 @@ import {
   TRAIN_MINUTES,
   MEALS_CHOICES,
   LEVELS,
-  PLACES,
-  FOCUS,
   muscuComplete,
   hourLabel,
   trainingWeekdays,
@@ -34,7 +32,21 @@ import {
   bestTrainingHours,
   sleepDuration,
   maxConsecutive,
+  ownedAt,
 } from '../../../lib/menus/muscuSetup';
+import {
+  LIEUX,
+  COUT_LIEU,
+  WANT_ITEMS,
+  lieuAffiche,
+  choisirLieu,
+  materielPossede,
+  tempsParSemaine,
+  heuresMinutes,
+  delaiProgres,
+} from '../../../lib/menus/sport';
+import CorpsCliquable, { MAX_FOCUS_CORPS } from './CorpsCliquable';
+import { useSportPrefs } from './MaterielManquant';
 
 export const parseNum = (txt, min, max) => {
   const brut = String(txt).replace(',', '.').trim();
@@ -82,9 +94,14 @@ const ITEM_ICON = {
   sac: 'hand-left-outline',
   corde: 'pulse-outline',
 };
-const PLACE_ICON = { salle: 'barbell-outline', maison: 'home-outline', mixte: 'swap-horizontal' };
+const PLACE_ICON = {
+  salle: 'barbell-outline',
+  maison: 'home-outline',
+  exterieur: 'sunny-outline',
+  mixte: 'swap-horizontal',
+};
 const FALLBACK_DAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-const MAX_FOCUS = 3;
+const MAX_FOCUS = MAX_FOCUS_CORPS;
 const h2 = (n) => hourLabel(n * 60);
 
 /** Une étape est-elle remplie ? Seule la première a des champs obligatoires. */
@@ -201,31 +218,16 @@ const Segmented = ({ options, value, onChange }) => (
           >
             {o.label}
           </Text>
+          {o.tag ? (
+            <Text style={[s.segTag, on && s.segTxtOn]} numberOfLines={1}>
+              {o.tag}
+            </Text>
+          ) : null}
         </TouchableOpacity>
       );
     })}
   </View>
 );
-
-const MuscleChip = ({ muscle, label, on, onPress }) => {
-  const [soft, strong] = MUSCLE_TINT[muscle] || [T.subtle, T.muted];
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected: on }}
-      style={[s.mChip, on ? { backgroundColor: soft, borderColor: strong } : null]}
-    >
-      {on ? (
-        <Ionicons name="checkmark" size={15} color={strong} style={{ marginRight: 5 }} />
-      ) : (
-        <View style={[s.mDot, { backgroundColor: strong }]} />
-      )}
-      <Text style={[s.mTxt, on && { color: strong }]}>{label}</Text>
-    </TouchableOpacity>
-  );
-};
 
 /** Liste de poids en kg : pastilles retirables et champ d'ajout. */
 const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
@@ -364,10 +366,6 @@ const GoalFields = ({ v, onPatch, t, part }) => {
   const showGoal = !part || part === 'goal';
   const showFocus = !part || part === 'focus';
   const focus = v.focus || [];
-  const toggle = (m) => {
-    if (focus.includes(m)) onPatch({ focus: focus.filter((x) => x !== m) });
-    else if (focus.length < MAX_FOCUS) onPatch({ focus: [...focus, m] });
-  };
   return (
     <>
       {showGoal ? (
@@ -399,28 +397,13 @@ const GoalFields = ({ v, onPatch, t, part }) => {
       {showFocus ? (
         <>
           <Label first={!showGoal}>{t('muscu.pf2_focus')}</Label>
-          <Wrap>
-            <Chip
-              icon="body-outline"
-              label={t('muscu.pf2_focusAll')}
-              on={!focus.length}
-              onPress={() => onPatch({ focus: [] })}
-            />
-          </Wrap>
-          <Wrap>
-            {FOCUS.map((m) => (
-              <MuscleChip
-                key={m}
-                muscle={m}
-                label={t(`muscu.muscle_${m}`)}
-                on={focus.includes(m)}
-                onPress={() => toggle(m)}
-              />
-            ))}
-          </Wrap>
-          <Hint>
-            {focus.length >= MAX_FOCUS ? t('muscu.pf2_focusMax') : t('muscu.pf2_focusHint')}
-          </Hint>
+          {/* Corps cliquable (face et dos) : même champ focus, 4 muscles au plus. */}
+          <CorpsCliquable
+            value={focus}
+            onChange={(f) => onPatch({ focus: f })}
+            t={t}
+            max={MAX_FOCUS}
+          />
         </>
       ) : null}
 
@@ -598,34 +581,110 @@ const HomeInventory = ({ v, onPatch, t, fmt }) => {
   );
 };
 
-const GearFields = ({ v, onPatch, t, fmt }) => (
-  <>
-    <Label first>{t('muscu.place')}</Label>
-    <Segmented
-      value={v.place}
-      onChange={(p) => onPatch({ place: p })}
-      options={PLACES.map((p) => ({
-        key: p,
-        icon: PLACE_ICON[p],
-        label: t(p === 'salle' ? 'muscu.place_salle' : `muscu.pf2_place_${p}`),
-      }))}
-    />
-    {v.place === 'mixte' ? (
-      <LineRow label={t('muscu.pf2_gymDays')}>
-        <Stepper
-          value={Math.min(v.gymDays || 1, Math.max(1, v.trainDays || 1))}
-          min={1}
-          max={Math.max(1, v.trainDays || 1)}
-          onChange={(n) => onPatch({ gymDays: n })}
-          label={t('muscu.pf2_gymDays')}
-        />
-      </LineRow>
-    ) : null}
-    {v.place === 'maison' || v.place === 'mixte' ? (
-      <HomeInventory v={v} onPatch={onPatch} t={t} fmt={fmt} />
-    ) : null}
-  </>
-);
+/** Repère sous le choix du lieu et des séances : temps par semaine et délai prudent des premiers résultats. */
+export const RepereSemaine = ({ v, t, style }) => {
+  const tps = useMemo(
+    () =>
+      tempsParSemaine({
+        days: v.trainDays,
+        place: v.place,
+        level: v.level,
+        goal: v.goal,
+        focus: v.focus,
+        trainMin: v.trainMin,
+        gymDays: v.gymDays,
+        // Même matériel que le programme généré (MuscuContext) : salle complète, maison selon l'inventaire.
+        owned: { salle: ownedAt('salle'), maison: ownedAt('maison', v.home) },
+      }),
+    [v.trainDays, v.place, v.level, v.goal, v.focus, v.trainMin, v.gymDays, v.home]
+  );
+  const d = delaiProgres({ level: v.level, goal: v.goal });
+  if (!tps.seances) return null;
+  const { h, min } = heuresMinutes(tps.total);
+  const duree = h
+    ? min
+      ? t('muscu.sp_temps_hmin', { h, min })
+      : t('muscu.sp_temps_h', { h })
+    : t('muscu.minutes', { n: min });
+  return (
+    <View style={[s.repere, style]}>
+      <Text style={s.repereT}>{t('muscu.sp_temps_total', { duree })}</Text>
+      <Text style={s.repereS}>
+        {t('muscu.sp_temps_detail', { s: tps.seances, n: tps.parSeance })}
+      </Text>
+      <Text style={[s.repereS, { marginTop: 8 }]}>
+        {d.visible
+          ? t('muscu.sp_delai', { a: d.force[0], b: d.force[1], c: d.visible[0], d: d.visible[1] })
+          : t('muscu.sp_delai_maintien', { a: d.force[0], b: d.force[1] })}
+      </Text>
+    </View>
+  );
+};
+
+const GearFields = ({ v, onPatch, t, fmt }) => {
+  const [sport, patchSport] = useSportPrefs();
+  const lieu = lieuAffiche(v.place, sport);
+  const choisir = (l) => {
+    const c = choisirLieu(l);
+    patchSport({ lieu: c.lieu });
+    onPatch({ place: c.place });
+  };
+  const possede = materielPossede(v.home);
+  const souhaite = sport.souhaite || [];
+  const basculerSouhait = (x) =>
+    patchSport({
+      souhaite: souhaite.includes(x) ? souhaite.filter((y) => y !== x) : [...souhaite, x],
+    });
+  return (
+    <>
+      <Label first>{t('muscu.place')}</Label>
+      <Segmented
+        value={lieu}
+        onChange={choisir}
+        options={LIEUX.map((p) => ({
+          key: p,
+          icon: PLACE_ICON[p],
+          label: t(
+            p === 'salle'
+              ? 'muscu.place_salle'
+              : p === 'exterieur'
+                ? 'muscu.sp_lieu_exterieur'
+                : `muscu.pf2_place_${p}`
+          ),
+          tag: t(`muscu.sp_cout_${COUT_LIEU[p]}`),
+        }))}
+      />
+      {lieu === 'exterieur' ? <Hint>{t('muscu.sp_lieu_exterieurHint')}</Hint> : null}
+      <RepereSemaine v={v} t={t} />
+      {v.place === 'mixte' ? (
+        <LineRow label={t('muscu.pf2_gymDays')}>
+          <Stepper
+            value={Math.min(v.gymDays || 1, Math.max(1, v.trainDays || 1))}
+            min={1}
+            max={Math.max(1, v.trainDays || 1)}
+            onChange={(n) => onPatch({ gymDays: n })}
+            label={t('muscu.pf2_gymDays')}
+          />
+        </LineRow>
+      ) : null}
+      {v.place === 'maison' || v.place === 'mixte' ? (
+        <HomeInventory v={v} onPatch={onPatch} t={t} fmt={fmt} />
+      ) : null}
+      <Label>{t('muscu.sp_souhaite')}</Label>
+      <Wrap>
+        {WANT_ITEMS.filter((x) => !possede.has(x) || souhaite.includes(x)).map((x) => (
+          <Chip
+            key={x}
+            label={t(`muscu.sp_item_${x}`)}
+            on={souhaite.includes(x)}
+            onPress={() => basculerSouhait(x)}
+          />
+        ))}
+      </Wrap>
+      <Hint>{t('muscu.sp_souhaiteHint')}</Hint>
+    </>
+  );
+};
 
 // part : 'week' (jours, durée, heure de séance), 'day' (sommeil, travail, métier, repas) ; absent = tout.
 const WeekFields = ({ v, onPatch, t, days, part }) => {
@@ -853,7 +912,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
 };
 
 /** Résumé d'une ligne de chaque rubrique. */
-export function summary(key, v, t, fmt) {
+export function summary(key, v, t, fmt, sport = null) {
   const join = (a) => a.filter(Boolean).join(' · ');
   if (key === 'you')
     return (
@@ -879,7 +938,11 @@ export function summary(key, v, t, fmt) {
     const n = (home.items || []).length + (home.halteres && home.halteres !== 'aucun' ? 1 : 0);
     const nb = n + (home.barre ? 1 : 0) + ((home.kettlebells || []).length ? 1 : 0);
     return join([
-      v.place === 'salle' ? t('muscu.place_salle') : t(`muscu.pf2_place_${v.place}`),
+      v.place === 'salle'
+        ? t('muscu.place_salle')
+        : lieuAffiche(v.place, sport) === 'exterieur'
+          ? t('muscu.sp_lieu_exterieur')
+          : t(`muscu.pf2_place_${v.place}`),
       v.place === 'mixte' ? t('muscu.pf2_gymN', { n: v.gymDays }) : null,
       v.place !== 'salle' ? t('muscu.pf2_itemsN', { count: nb }) : null,
     ]);
@@ -1119,6 +1182,18 @@ const s = StyleSheet.create({
   },
   segTxt: { fontSize: 13, fontWeight: '600', color: T.muted, textAlign: 'center', lineHeight: 16 },
   segTxtOn: { color: T.ink, fontWeight: '700' },
+  segTag: { fontSize: 12, fontWeight: '500', color: T.muted, marginTop: 2, textAlign: 'center' },
+  repere: {
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    marginTop: 14,
+  },
+  repereT: { fontSize: 16, fontWeight: '600', color: MARCHE.ink },
+  repereS: { fontSize: 13, lineHeight: 18, color: MARCHE.muted, marginTop: 3 },
   mChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1151,7 +1226,7 @@ const s = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: MARCHE.vert,
+    backgroundColor: MARCHE.noir,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1183,7 +1258,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dayOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  dayOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   dayTxt: { fontSize: 15, fontWeight: '700', color: T.muted, textTransform: 'uppercase' },
   dayTxtOn: { color: '#fff' },
   sleepPill: {
@@ -1209,7 +1284,7 @@ const s = StyleSheet.create({
     backgroundColor: '#fff',
     marginBottom: 8,
   },
-  bestOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  bestOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   bestTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink },
   progress: { marginBottom: 14 },
   progressBars: { flexDirection: 'row', marginHorizontal: -3 },

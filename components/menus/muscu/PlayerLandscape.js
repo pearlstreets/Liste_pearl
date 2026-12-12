@@ -722,7 +722,7 @@ const s = StyleSheet.create({
   tileLoadKg: { color: '#fff', fontWeight: '700' },
   tileSide: {
     color: A.greenLight,
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     marginTop: 2,
     lineHeight: 15,
