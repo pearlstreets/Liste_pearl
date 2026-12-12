@@ -4180,5 +4180,33 @@
     "totalMacros": "{{prot}} g de proteínas, {{gluc}} g de hidratos de carbono, {{lip}} g de gordura",
     "tropLourde": "Esta foto é demasiado pesada (máximo 4 MB). Escolha uma mais leve.",
     "trouverRecettes": "Procurar receitas"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Artigo, loja, receita, exercício",
+    "annuler": "Cancelar",
+    "effacerSaisie": "Limpar pesquisa",
+    "sections": {
+      "produits": "Artigos",
+      "boutiques": "Lojas",
+      "recettes": "Receitas",
+      "exercices": "Exercícios"
+    },
+    "voirTout": "Ver tudo ({{n}})",
+    "retour": "Voltar aos resultados",
+    "recents": "Pesquisas recentes",
+    "effacerRecents": "Limpar tudo",
+    "retirerRecent": "Remover {{q}} das pesquisas recentes",
+    "videTitre": "Pesquise em toda a app",
+    "videTexte": "Artigos, lojas, receitas e exercícios numa só pesquisa.",
+    "aucunTitre": "Sem resultados",
+    "aucunTexte": "Nada corresponde a «{{q}}». Experimente outra palavra.",
+    "ajouter": "Adicionar {{nom}} à Minha lista",
+    "ajoute": "Adicionado à Minha lista",
+    "prixDes": "Desde {{prix}}",
+    "plusieursBoutiques": "Lojas: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Não foi possível adicionar",
+    "erreurPartagee": "Esta lista foi partilhada consigo: abra uma das suas listas para adicionar artigos.",
+    "erreurAutre": "Não foi possível adicionar o artigo. Tente novamente."
   }
 }

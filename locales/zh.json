@@ -4056,5 +4056,33 @@
     "totalMacros": "蛋白质 {{prot}} 克，碳水化合物 {{gluc}} 克，脂肪 {{lip}} 克",
     "tropLourde": "这张照片太大（最大 4 MB）。请选择较小的照片。",
     "trouverRecettes": "查找食谱"
+  },
+  "rechercheGlobale": {
+    "placeholder": "商品、商店、食谱、训练动作",
+    "annuler": "取消",
+    "effacerSaisie": "清除搜索",
+    "sections": {
+      "produits": "商品",
+      "boutiques": "商店",
+      "recettes": "食谱",
+      "exercices": "训练动作"
+    },
+    "voirTout": "查看全部（{{n}}）",
+    "retour": "返回结果",
+    "recents": "最近搜索",
+    "effacerRecents": "全部清除",
+    "retirerRecent": "从最近搜索中删除“{{q}}”",
+    "videTitre": "在整个应用中搜索",
+    "videTexte": "一次搜索即可查找商品、商店、食谱和训练动作。",
+    "aucunTitre": "没有结果",
+    "aucunTexte": "没有与“{{q}}”匹配的内容。请换个词试试。",
+    "ajouter": "将{{nom}}加入我的清单",
+    "ajoute": "已加入我的清单",
+    "prixDes": "{{prix}}起",
+    "plusieursBoutiques": "商店：{{n}}",
+    "minutes": "{{n}} 分钟",
+    "erreurTitre": "无法添加",
+    "erreurPartagee": "此清单是他人共享给你的：请打开你自己的清单来添加商品。",
+    "erreurAutre": "无法添加该商品，请重试。"
   }
 }
