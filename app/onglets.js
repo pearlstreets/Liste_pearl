@@ -10,7 +10,7 @@ export const SEGMENT_COMPARER = 'comparer';
 export const SEGMENT_BOUTIQUES = 'boutiques';
 export const SEGMENT_PANIER = 'panier';
 // Ordre des segments d'Acheter, de gauche à droite.
-export const SEGMENTS_ACHETER = [SEGMENT_BOUTIQUES, SEGMENT_COMPARER, SEGMENT_PANIER];
+export const SEGMENTS_ACHETER = [SEGMENT_COMPARER, SEGMENT_BOUTIQUES, SEGMENT_PANIER];
 export const ANCIENNES_ROUTES = { products: SEGMENT_COMPARER, shops: SEGMENT_BOUTIQUES, cart: SEGMENT_PANIER };
 
 /** Segment d'Acheter valable, sinon `defaut`. */

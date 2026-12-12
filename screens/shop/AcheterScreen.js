@@ -19,8 +19,8 @@ import FocusDuSegment from "./FocusDuSegment";
 import FiletErreur from "../../components/ui/FiletErreur";
 import { creerStyles } from '../../components/ui/apparence';
 
-// Onglet « Acheter » : segments « Boutiques » (ancien onglet Boutiques),
-// « Comparer ma liste » (ancien onglet Produits) et « Panier » (ancien onglet
+// Onglet « Acheter » : segments « Comparer ma liste » (ancien onglet Produits),
+// « Boutiques » (ancien onglet Boutiques) et « Panier » (ancien onglet
 // Panier). Les écrans restent montés, seul celui du segment choisi est affiché :
 // PRODUCTS_RESET et l'ouverture d'une boutique depuis Menus (lib/openShop)
 // continuent d'arriver à l'écran visé. Le Panier n'est monté qu'à sa première
@@ -35,16 +35,18 @@ DeviceEventEmitter.addListener('OUVRIR_FAVORIS', () => { favorisEnAttente = true
 // 350 ms après) : si le Panier n'était pas encore monté, l'évènement est rejoué
 // juste après son montage (sinon l'écouteur du Panier l'a déjà reçu).
 const EVT_MES_COMMANDES = 'OUVRIR_MES_COMMANDES';
-let commandesEnAttente = false;
-DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = true; });
+// Heure de la demande : périmée après quelques secondes (navigation ratée), elle n'est plus rejouée.
+const DELAI_MES_COMMANDES = 5000;
+let commandesEnAttente = 0;
+DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = Date.now(); });
 function RejouerMesCommandes() {
   React.useEffect(() => {
     // Écouteur d'abord : il passe après celui du module, la demande rejouée ne reste pas en attente.
-    const sub = DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = false; });
-    if (commandesEnAttente) {
+    const sub = DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = 0; });
+    if (commandesEnAttente && Date.now() - commandesEnAttente < DELAI_MES_COMMANDES) {
       try { DeviceEventEmitter.emit(EVT_MES_COMMANDES); } catch {}
-      commandesEnAttente = false;
     }
+    commandesEnAttente = 0;
     return () => sub.remove();
   }, []);
   return null;
@@ -115,8 +117,8 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
     <SafeAreaView style={styles.screen} edges={['top']}>
       <View style={styles.header}>
         <View style={styles.segment}>
-          <Bouton valeur={SEGMENT_BOUTIQUES} icone="storefront" libelle={t('tabs.shops')} />
           <Bouton valeur={SEGMENT_COMPARER} icone="pricetags" libelle={t('acheter.comparer')} />
+          <Bouton valeur={SEGMENT_BOUTIQUES} icone="storefront" libelle={t('tabs.shops')} />
           <Bouton valeur={SEGMENT_PANIER} icone="bag-handle" libelle={libellePanier} />
         </View>
         <TouchableOpacity onPress={() => setRayonsVisible(true)} style={styles.favBtn}

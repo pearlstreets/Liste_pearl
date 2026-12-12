@@ -44,7 +44,7 @@ describe('routeDOnglet', () => {
 
 describe('segments d’Acheter', () => {
   test('ordre : Boutiques, Comparer, Panier', () => {
-    expect(SEGMENTS_ACHETER).toEqual(['boutiques', 'comparer', 'panier']);
+    expect(SEGMENTS_ACHETER).toEqual(['comparer', 'boutiques', 'panier']);
     expect(ANCIENNES_ROUTES).toEqual({ products: 'comparer', shops: 'boutiques', cart: 'panier' });
   });
   test('segmentValable', () => {

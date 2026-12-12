@@ -13,6 +13,7 @@ import { useMenus } from './MenusContext';
 import { AvecMenus } from './MenusPartage';
 import useT from './useT';
 import MuscuScreen from './MuscuScreen';
+import Onboarding from './Onboarding';
 import RecipeScreen from './RecipeScreen';
 import CookMode from './CookMode';
 import RecipeEditScreen from './RecipeEditScreen';
@@ -69,6 +70,8 @@ function Contenu({ navigation }) {
       </View>
     );
   }
+  // Présentation de Menus pas encore faite : la même que dans Menus (Muscu lit le profil de Menus).
+  if (!m.onboarded) return <Onboarding />;
 
   const top = stack[stack.length - 1];
   return (
