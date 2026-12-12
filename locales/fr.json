@@ -7,7 +7,8 @@
     "profile": "Profil",
     "shops": "Boutiques",
     "menus": "Menus",
-    "acheter": "Acheter"
+    "acheter": "Acheter",
+    "accueil": "Accueil"
   },
   "acheter": {
     "comparer": "Comparer"
@@ -4174,5 +4175,27 @@
     "totalMacros": "{{prot}} g de protéines, {{gluc}} g de glucides, {{lip}} g de lipides",
     "tropLourde": "Cette photo est trop lourde (4 Mo au maximum). Choisissez-en une plus légère.",
     "trouverRecettes": "Trouver des recettes"
+  },
+  "accueil": {
+    "bonjour": "Bonjour",
+    "bonsoir": "Bonsoir",
+    "rechercher": "Rechercher une recette, un produit, une boutique",
+    "commandeEnCours": "Commande en cours",
+    "suivre": "Suivre",
+    "ceMidi": "Ce midi",
+    "ceSoir": "Ce soir",
+    "voirMenu": "Voir le menu",
+    "seanceDuJour": "Séance du jour",
+    "seanceEnCours": "Séance en cours",
+    "commencer": "Commencer",
+    "reprendre": "Reprendre",
+    "reprendreListe": "Reprendre ma liste",
+    "objectifs": "Objectifs du jour",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · eau {{eau}} / {{eauCible}}",
+    "videTitre": "Bienvenue",
+    "videTexte": "Par quoi voulez-vous commencer ?",
+    "faireListe": "Faire ma liste",
+    "composerSemaine": "Composer ma semaine",
+    "commencerSeance": "Commencer une séance"
   }
 }

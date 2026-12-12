@@ -7,7 +7,8 @@
     "profile": "Profiel",
     "shops": "Winkels",
     "menus": "Menu's",
-    "acheter": "Kopen"
+    "acheter": "Kopen",
+    "accueil": "Start"
   },
   "acheter": {
     "comparer": "Vergelijken"
@@ -4136,5 +4137,27 @@
     "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
     "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
     "trouverRecettes": "Recepten zoeken"
+  },
+  "accueil": {
+    "bonjour": "Goedendag",
+    "bonsoir": "Goedenavond",
+    "rechercher": "Zoek een recept, product of winkel",
+    "commandeEnCours": "Lopende bestelling",
+    "suivre": "Volgen",
+    "ceMidi": "Vanmiddag",
+    "ceSoir": "Vanavond",
+    "voirMenu": "Menu bekijken",
+    "seanceDuJour": "Training van vandaag",
+    "seanceEnCours": "Training bezig",
+    "commencer": "Starten",
+    "reprendre": "Hervatten",
+    "reprendreListe": "Terug naar mijn lijst",
+    "objectifs": "Doelen van vandaag",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · water {{eau}} / {{eauCible}}",
+    "videTitre": "Welkom",
+    "videTexte": "Waarmee wilt u beginnen?",
+    "faireListe": "Mijn lijst maken",
+    "composerSemaine": "Mijn week plannen",
+    "commencerSeance": "Training starten"
   }
 }

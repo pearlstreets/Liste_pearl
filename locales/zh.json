@@ -7,7 +7,8 @@
     "profile": "个人资料",
     "shops": "商店",
     "menus": "菜单",
-    "acheter": "购买"
+    "acheter": "购买",
+    "accueil": "首页"
   },
   "acheter": {
     "comparer": "比较"
@@ -4056,5 +4057,27 @@
     "totalMacros": "蛋白质 {{prot}} 克，碳水化合物 {{gluc}} 克，脂肪 {{lip}} 克",
     "tropLourde": "这张照片太大（最大 4 MB）。请选择较小的照片。",
     "trouverRecettes": "查找食谱"
+  },
+  "accueil": {
+    "bonjour": "你好",
+    "bonsoir": "晚上好",
+    "rechercher": "搜索食谱、商品、商店",
+    "commandeEnCours": "进行中的订单",
+    "suivre": "跟踪",
+    "ceMidi": "今日午餐",
+    "ceSoir": "今晚晚餐",
+    "voirMenu": "查看菜单",
+    "seanceDuJour": "今日训练",
+    "seanceEnCours": "训练进行中",
+    "commencer": "开始",
+    "reprendre": "继续",
+    "reprendreListe": "返回我的清单",
+    "objectifs": "今日目标",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} 千卡 · 水 {{eau}} / {{eauCible}}",
+    "videTitre": "欢迎",
+    "videTexte": "您想从哪里开始？",
+    "faireListe": "创建我的清单",
+    "composerSemaine": "规划我的一周",
+    "commencerSeance": "开始训练"
   }
 }

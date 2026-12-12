@@ -7,7 +7,8 @@
     "profile": "Profilo",
     "shops": "Negozi",
     "menus": "Menu",
-    "acheter": "Acquista"
+    "acheter": "Acquista",
+    "accueil": "Home"
   },
   "acheter": {
     "comparer": "Confronta"
@@ -4180,5 +4181,27 @@
     "totalMacros": "{{prot}} g di proteine, {{gluc}} g di carboidrati, {{lip}} g di grassi",
     "tropLourde": "Questa foto è troppo pesante (massimo 4 MB). Ne scelga una più leggera.",
     "trouverRecettes": "Trova ricette"
+  },
+  "accueil": {
+    "bonjour": "Buongiorno",
+    "bonsoir": "Buonasera",
+    "rechercher": "Cerca una ricetta, un prodotto, un negozio",
+    "commandeEnCours": "Ordine in corso",
+    "suivre": "Segui",
+    "ceMidi": "Pranzo di oggi",
+    "ceSoir": "Cena di stasera",
+    "voirMenu": "Vedi il menu",
+    "seanceDuJour": "Allenamento del giorno",
+    "seanceEnCours": "Allenamento in corso",
+    "commencer": "Inizia",
+    "reprendre": "Riprendi",
+    "reprendreListe": "Torna alla mia lista",
+    "objectifs": "Obiettivi del giorno",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · acqua {{eau}} / {{eauCible}}",
+    "videTitre": "Benvenuto",
+    "videTexte": "Da dove vuoi iniziare?",
+    "faireListe": "Fare la mia lista",
+    "composerSemaine": "Comporre la mia settimana",
+    "commencerSeance": "Iniziare un allenamento"
   }
 }

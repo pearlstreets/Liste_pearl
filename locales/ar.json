@@ -7,7 +7,8 @@
     "profile": "الملف الشخصي",
     "shops": "المتاجر",
     "menus": "القوائم",
-    "acheter": "شراء"
+    "acheter": "شراء",
+    "accueil": "الرئيسية"
   },
   "acheter": {
     "comparer": "مقارنة"
@@ -4436,5 +4437,27 @@
     "totalMacros": "{{prot}} غ بروتين، {{gluc}} غ كربوهيدرات، {{lip}} غ دهون",
     "tropLourde": "هذه الصورة كبيرة جدًا (4 ميغابايت كحد أقصى). اختاروا صورة أصغر.",
     "trouverRecettes": "البحث عن وصفات"
+  },
+  "accueil": {
+    "bonjour": "مرحبًا",
+    "bonsoir": "مساء الخير",
+    "rechercher": "ابحث عن وصفة أو منتج أو متجر",
+    "commandeEnCours": "طلب قيد التنفيذ",
+    "suivre": "تتبع",
+    "ceMidi": "غداء اليوم",
+    "ceSoir": "عشاء الليلة",
+    "voirMenu": "عرض القائمة",
+    "seanceDuJour": "تمرين اليوم",
+    "seanceEnCours": "تمرين جارٍ",
+    "commencer": "ابدأ",
+    "reprendre": "استئناف",
+    "reprendreListe": "العودة إلى قائمتي",
+    "objectifs": "أهداف اليوم",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} سعرة · ماء {{eau}} / {{eauCible}}",
+    "videTitre": "أهلًا بك",
+    "videTexte": "من أين تريد أن تبدأ؟",
+    "faireListe": "إعداد قائمتي",
+    "composerSemaine": "تخطيط أسبوعي",
+    "commencerSeance": "بدء تمرين"
   }
 }
