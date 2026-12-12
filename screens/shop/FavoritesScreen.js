@@ -13,7 +13,7 @@ import { creerStyles } from '../../components/ui/apparence';
 import { useProduitsBoutiques, useFavorisProduits } from './rayons/useRayons';
 import { repartirFavorisProduits } from './favorisProduits';
 import { peekShops, subscribeShops } from '../../lib/shopsCache';
-import { favorisVisibles } from '../../lib/boutiquesEnLigne';
+import { compteFavorisVisibles } from '../../lib/boutiquesEnLigne';
 
 const favStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -89,8 +89,7 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
   }, []);
 
   // Liste des boutiques pas encore lue : pas de compte (rien d'affirmé avant de savoir).
-  const nbBoutiques = favShops === null ? null : favShops.length === 0 ? 0
-    : boutiques.length ? favorisVisibles(favShops, boutiques).length : null;
+  const nbBoutiques = compteFavorisVisibles(favShops, boutiques);
   const raccourcis = [
     {
       cle: 'shops', icone: 'storefront', titre: t('favorites.shops', 'Boutiques'), onPress: onBoutiques,

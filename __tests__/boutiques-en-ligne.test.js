@@ -11,6 +11,7 @@ jest.mock('../services/api', () => ({ apiGet: jest.fn() }));
 const { apiGet } = require('../services/api');
 const {
   AGE_MAX_LISTE_LOCALE_MS, listeLocaleValable, majHorsLigne, retirerHorsLigne, favorisVisibles,
+  compteFavorisVisibles,
 } = require('../lib/boutiquesEnLigne');
 const { hydrateShops, loadShops, filtrerEnLigne, enrichirBoutiques, resetShopsCache } = require('../lib/shopsCache');
 
@@ -40,6 +41,14 @@ describe('fonctions pures', () => {
     expect(retirerHorsLigne(l, {})).toBe(l);
     expect(retirerHorsLigne(l, { horsLigne: new Set(['9']) })).toBe(l);
   });
+  test('compteFavorisVisibles : rien affirmé avant de savoir, hors ligne non comptés', () => {
+    expect(compteFavorisVisibles(null, [A])).toBeNull();
+    expect(compteFavorisVisibles([], [])).toBe(0);
+    expect(compteFavorisVisibles(['Alpha'], [])).toBeNull();
+    expect(compteFavorisVisibles(['Alpha', 'Zulu'], [A, B])).toBe(1);
+    expect(compteFavorisVisibles(['Zulu'], [A])).toBe(0);
+  });
+
   test('favorisVisibles : favoris gardés seulement si la boutique est listée', () => {
     expect(favorisVisibles(['Alpha', 'Bravo', 'Zulu'], [A, B])).toEqual(['Alpha', 'Bravo']);
     expect(favorisVisibles(['Alpha'], [])).toEqual([]);
