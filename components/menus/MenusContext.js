@@ -103,7 +103,21 @@ import { ingredientQueries } from '../../lib/menus/pearl';
 import { cleanFamilyShare, defaultFamilyShare } from '../../lib/menus/sharedWeek';
 import { noteMenusVisit, startMenusUsage, trackMenusUsage } from '../../services/menusUsage';
 import { onMenusRemoteChange, lireMoiDuCompte } from '../../services/menusSync';
-import { onMenusLocalWrite, noteSuiviModifie, empreinteSuivi } from '../../lib/menus/storage';
+import {
+  onMenusLocalWrite,
+  noteSuiviModifie,
+  empreinteSuivi,
+  loadCarnets,
+  updateCarnets,
+} from '../../lib/menus/storage';
+import {
+  carnetsVides,
+  cleanCarnets,
+  creerCarnet,
+  basculerRecette,
+  supprimerCarnet,
+} from '../../lib/menus/carnets';
+import { noterRetraitsExclus } from '../../lib/menus/registreExclus';
 import { ecouterSuivi, lireSuivi } from '../../lib/menus/suivi';
 import {
   persistPhoto,
@@ -170,6 +184,7 @@ export function MenusProvider({ children }) {
   const [plan, setPlan] = useState(null);
   const [history, setHistory] = useState([]);
   const [favorites, setFavorites] = useState([]);
+  const [carnets, setCarnets] = useState(carnetsVides());
   const [notes, setNotes] = useState({});
   const [cooked, setCooked] = useState({});
   const [fridge, setFridgeState] = useState([]);
@@ -245,6 +260,13 @@ export function MenusProvider({ children }) {
       setPlan(plan0);
       setHistory(Array.isArray(hist) ? hist : []);
       setFavorites(Array.isArray(fa) ? fa : []);
+      // carnets de favoris : lus à part (une lecture qui échoue ne bloque pas le reste)
+      loadCarnets()
+        .then((c) => {
+          if (mounted.current && !(opts.remote && seq !== editSeq.current))
+            setCarnets(cleanCarnets(c));
+        })
+        .catch(() => {});
       setNotes(no || {});
       setCooked(co || {});
       setFridgeState(Array.isArray(fr) ? fr : []);
@@ -421,11 +443,20 @@ export function MenusProvider({ children }) {
     await savePlan(next);
   }, []);
 
+  // Demande de composition arrivée pendant une autre : la dernière seulement est gardée, lancée à la fin.
+  const genNext = useRef(null);
+  const generateRef = useRef(null);
+
   /** Compose (ou recompose) la semaine. Les repas verrouillés sont gardés. Calcul différé après les interactions. */
   const generate = useCallback(
     (opts = {}) =>
       new Promise((resolve) => {
-        if (genBusy.current) return resolve(null);
+        if (genBusy.current) {
+          // demande précédente en attente remplacée : elle rend null, la nouvelle partira à la fin
+          if (genNext.current) genNext.current.resolve(null);
+          genNext.current = { opts, resolve };
+          return undefined;
+        }
         genBusy.current = true;
         setBusy(true);
         setGenError(false);
@@ -495,12 +526,33 @@ export function MenusProvider({ children }) {
               resolve(null);
             } finally {
               genBusy.current = false;
-              if (mounted.current) setBusy(false);
+              const suite = genNext.current;
+              genNext.current = null;
+              if (suite && mounted.current && generateRef.current)
+                generateRef.current(suite.opts).then(suite.resolve);
+              else {
+                if (suite) suite.resolve(null);
+                if (mounted.current) setBusy(false);
+              }
             }
           }, 40);
         });
       }),
     [recipeIndex, ingredients, planProfile]
+  );
+  generateRef.current = generate;
+
+  /** Rétablit exactement un plan précédent de la même semaine (« Annuler » après une recomposition). */
+  const restorePlan = useCallback(
+    async (prev) => {
+      const cur = planRef.current;
+      if (!prev || !Array.isArray(prev.meals) || genBusy.current) return false;
+      if (cur && cur.weekStart !== prev.weekStart) return false;
+      await persist(prev);
+      setDirty(true);
+      return true;
+    },
+    [persist]
   );
 
   const finishOnboarding = useCallback(
@@ -522,8 +574,20 @@ export function MenusProvider({ children }) {
     holdOnboarding.current = true;
   }, []);
 
-  const updateProfile = useCallback(async (patch) => {
+  const updateProfile = useCallback(async (patch0) => {
     noteEdit();
+    // Exclusion retirée volontairement : notée (date) pour qu'un autre appareil ne la ramène pas (sync.js).
+    const patch =
+      patch0 && Array.isArray(patch0.excludedIngredients)
+        ? {
+            ...patch0,
+            excludedRemoved: noterRetraitsExclus(
+              profileRef.current.excludedIngredients,
+              patch0.excludedIngredients,
+              profileRef.current.excludedRemoved
+            ),
+          }
+        : patch0;
     const merged = normalizeProfile({ ...profileRef.current, ...patch });
     profileRef.current = merged;
     setProfile(merged);
@@ -623,6 +687,21 @@ export function MenusProvider({ children }) {
     if (!dataReady || !mondePlanKey) return;
     prefetchPlanSteps(mondePlanKey.split(','), lang).catch(() => null);
   }, [dataReady, mondePlanKey, lang]);
+
+  // Recettes du monde mises en favori : leurs étapes aussi préchargées en tâche de fond (après les interactions),
+  // pour qu'elles s'ouvrent hors ligne. Même mécanisme que celles du plan ; un échec est sans effet.
+  const mondeFavKey = useMemo(() => favorites.filter(isMondeId).sort().join(','), [favorites]);
+  useEffect(() => {
+    if (!dataReady || !mondeFavKey) return undefined;
+    let off = false;
+    const task = InteractionManager.runAfterInteractions(() => {
+      if (!off) prefetchPlanSteps(mondeFavKey.split(','), lang).catch(() => null);
+    });
+    return () => {
+      off = true;
+      if (task && task.cancel) task.cancel();
+    };
+  }, [dataReady, mondeFavKey, lang]);
 
   /** Remplace seulement les repas qui ne conviennent plus ; les autres repas restent. */
   const replaceUnsuitable = useCallback(async () => {
@@ -818,6 +897,37 @@ export function MenusProvider({ children }) {
     const now = await toggleFavorite(id);
     if (now === null) setFavorites(await loadFavorites());
   }, []);
+  /** Carnets de favoris : création (rend l'identifiant), ajout ou retrait d'une recette, suppression. */
+  const changerCarnets = useCallback(async (fn) => {
+    noteEdit();
+    setCarnets((c) => fn(c));
+    const r = await updateCarnets((cur) => fn(cur));
+    if (r && r.ok && r.value && mounted.current) setCarnets(r.value);
+    return !!(r && r.ok);
+  }, []);
+  const addCarnet = useCallback(
+    async (name) => {
+      const id = `c${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
+      const now = Date.now();
+      const ok = await changerCarnets((c) => creerCarnet(c, name, id, now));
+      return ok ? id : null;
+    },
+    [changerCarnets]
+  );
+  const toggleInCarnet = useCallback(
+    (carnetId, recipeId, on) => {
+      const now = Date.now();
+      return changerCarnets((c) => basculerRecette(c, carnetId, recipeId, on, now));
+    },
+    [changerCarnets]
+  );
+  const removeCarnet = useCallback(
+    (carnetId) => {
+      const now = Date.now();
+      return changerCarnets((c) => supprimerCarnet(c, carnetId, now));
+    },
+    [changerCarnets]
+  );
   const setNote = useCallback(async (id, text) => {
     noteEdit();
     setNotes((n) => {
@@ -952,6 +1062,7 @@ export function MenusProvider({ children }) {
     setPlan(null);
     setHistory([]);
     setFavorites([]);
+    setCarnets(carnetsVides());
     setNotes({});
     setCooked({});
     setFridgeState([]);
@@ -1367,6 +1478,7 @@ export function MenusProvider({ children }) {
       genError,
       dirty,
       generate,
+      restorePlan,
       swap,
       toggleLock,
       setFree,
@@ -1379,6 +1491,10 @@ export function MenusProvider({ children }) {
       history,
       favorites,
       toggleFav,
+      carnets,
+      addCarnet,
+      toggleInCarnet,
+      removeCarnet,
       notes,
       setNote,
       cooked,
@@ -1442,6 +1558,7 @@ export function MenusProvider({ children }) {
       genError,
       dirty,
       generate,
+      restorePlan,
       swap,
       toggleLock,
       setFree,
@@ -1454,6 +1571,10 @@ export function MenusProvider({ children }) {
       history,
       favorites,
       toggleFav,
+      carnets,
+      addCarnet,
+      toggleInCarnet,
+      removeCarnet,
       notes,
       setNote,
       cooked,

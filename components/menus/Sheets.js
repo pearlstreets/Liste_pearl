@@ -53,7 +53,7 @@ export function warningList(w, t) {
 }
 
 /** Recette personnelle posée à la main : profil restreint = accord explicite d'abord. */
-function confirmManual(warning, t, onOk) {
+export function confirmManual(warning, t, onOk) {
   if (!warning) {
     onOk();
     return;
@@ -183,7 +183,7 @@ export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDo
 });
 
 /** Changer un plat : 3 idées au choix, ou une surprise. */
-export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
+export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }) {
   const t = useT();
   const { suggest, swap, texts, ingredients, lang, costOf, plan, myRecipes, warningOf, profile } =
     useMenus();
@@ -197,11 +197,13 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
   const pick = async (id) => {
     onClose();
     await swap(mealKey, id);
+    if (onSwapped) onSwapped();
   };
   const pickMine = (r) =>
     confirmManual(warningOf(r), t, async () => {
       onClose();
       await swap(mealKey, r.id, { manual: true });
+      if (onSwapped) onSwapped();
     });
   const mine = myRecipes.filter((r) => !ideas.some((x) => x.id === r.id));
   return (
