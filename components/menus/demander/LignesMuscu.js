@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
+import { RAYON } from '../../ui/marche';
 import Bouton from './Bouton';
 import { useMuscu } from '../muscu/MuscuContext';
 import useT from '../useT';
@@ -15,6 +16,8 @@ import {
   estimateMinutes,
 } from '../../../lib/menus/muscuTraining';
 import { remplacerDansProgramme } from '../../../lib/menus/demander';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const MAX_PAR_SEANCE = 15; // même plafond que cleanProgram
 
@@ -137,7 +140,7 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
 
   return (
     <View>
-      {sansProgramme ? <Text style={s.info}>{t('demander.pasDeProgramme')}</Text> : null}
+      {sansProgramme ? <TexteEquilibre style={s.info}>{t('demander.pasDeProgramme')}</TexteEquilibre> : null}
       {actions.map((a, k) => {
         if (a.type === 'seance') {
           const liste = a.exercices.filter((x) => exerciseById(x.exerciceId));
@@ -173,7 +176,7 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
                       <Text style={s.ligneNom} numberOfLines={1}>
                         {nom(x.exerciceId)}
                       </Text>
-                      <Text style={s.meta}>
+                      <Text style={[s.meta, { flexShrink: 0, fontVariant: ['tabular-nums'] }]} numberOfLines={1}>
                         {t(ex.unit === 'sec' ? 'demander.seriesSec' : 'demander.series', {
                           series: x.series,
                           reps: x.reps,
@@ -213,7 +216,7 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
             </Text>
             <Text style={s.meta}>{sousTitre}</Text>
             {a.type === 'remplacer_exercice' ? (
-              <Text style={s.meta}>{t('demander.aLaPlaceDe', { exo: nom(a.ancienId) })}</Text>
+              <TexteEquilibre style={s.meta}>{t('demander.aLaPlaceDe', { exo: nom(a.ancienId) })}</TexteEquilibre>
             ) : null}
             <View style={s.actions}>
               {voir(id)}
@@ -256,39 +259,40 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
   );
 }
 
-const s = StyleSheet.create({
-  info: { fontSize: 13, color: T.muted, marginBottom: 10 },
+const s = creerStyles(() => ({
+  info: { fontSize: 13, color: T.muted, marginBottom: 12 },
   carte: {
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
-    padding: 12,
-    marginBottom: 10,
+    borderRadius: RAYON.carte,
+    padding: 16,
+    marginBottom: 12,
     backgroundColor: T.card,
   },
   titre: { fontSize: 15, fontWeight: '700', color: T.ink },
   meta: { fontSize: 12.5, color: T.muted, marginTop: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 10, gap: 8 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12, gap: 12 },
   ligne: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    minHeight: 44,
     paddingVertical: 6,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: T.border,
   },
-  ligneNom: { flex: 1, fontSize: 14, color: T.ink, marginRight: 10 },
-  retour: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  ligneNom: { flex: 1, fontSize: 14, color: T.ink, marginRight: 12 },
+  retour: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   retourTxt: { fontSize: 14, fontWeight: '700', color: T.ink, marginLeft: 4 },
   jour: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 14,
+    borderRadius: RAYON.carte,
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     marginBottom: 8,
   },
   jourNom: { flex: 1, fontSize: 14, fontWeight: '700', color: T.ink },
-});
+}));

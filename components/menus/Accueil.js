@@ -1,7 +1,7 @@
 // Accueil de l'onglet Menus : « Bonjour ! », nombre de repas à préparer et composition en un geste,
 // accès aux rayons de l'onglet Acheter, réglage du budget et sélections de vraies recettes du catalogue.
 import React, { useMemo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
@@ -17,6 +17,9 @@ import { weekTarget } from '../../lib/menus/weeks';
 import { groupOfRecipe, visibleGroups } from '../../lib/menus/groups';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { nombreDeRepas, nombreRecettes, selectionsAccueil } from '../../lib/menus/accueil';
+import { MARCHE, RAYON, TYPO } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const TAILLES = TAILLES_THEME || {};
 
@@ -55,10 +58,10 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-        <Text style={s.hello}>
+        <TexteEquilibre style={s.hello}>
           {prenom ? t('accueil.helloName', { name: prenom }) : t('accueil.hello')}
-        </Text>
-        <Text style={s.question}>{t('accueil.howMany')}</Text>
+        </TexteEquilibre>
+        <TexteEquilibre style={s.question}>{t('accueil.howMany')}</TexteEquilibre>
 
         <View style={s.card}>
           <View style={s.countRow}>
@@ -87,7 +90,7 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
               icon="restaurant-outline"
               label={t('accueil.myMenu')}
               onPress={onOpenMenu}
-              style={[s.btn, { marginTop: 10 }]}
+              style={[s.btn, { marginTop: 12 }]}
             />
           ) : null}
         </View>
@@ -97,9 +100,9 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
           style={s.aisles}
           accessibilityRole="link"
         >
-          <Text style={s.aislesTxt}>
+          <TexteEquilibre style={s.aislesTxt}>
             {t('accueil.aislesText')} <Text style={s.aislesLink}>{t('accueil.aislesLink')}</Text>
-          </Text>
+          </TexteEquilibre>
         </TouchableOpacity>
 
         <View style={[s.card, s.budget]}>
@@ -107,11 +110,11 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
             <Ionicons name="wallet-outline" size={22} color={T.brandDark} />
           </View>
           <View style={{ flex: 1, marginHorizontal: 12 }}>
-            <Text style={s.budgetTitle}>{t('accueil.budgetTitle')}</Text>
+            <Text style={s.budgetTitle} numberOfLines={1}>{t('accueil.budgetTitle')}</Text>
             {profile && profile.budget != null ? (
-              <Text style={s.budgetSub}>
+              <TexteEquilibre style={s.budgetSub}>
                 {t('accueil.budgetNow', { price: formatEur(profile.budget, lang) })}
-              </Text>
+              </TexteEquilibre>
             ) : null}
           </View>
           <TouchableOpacity
@@ -120,7 +123,7 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
             style={s.smallBtn}
             accessibilityRole="button"
           >
-            <Text style={s.smallBtnTxt}>{t('accueil.budgetStart')}</Text>
+            <Text style={s.smallBtnTxt} numberOfLines={1}>{t('accueil.budgetStart')}</Text>
           </TouchableOpacity>
         </View>
 
@@ -128,17 +131,17 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
           <View key={x.group} style={s.selection}>
             <RecipeVisual recipe={recipeById.get(x.recipeId)} height={150} radius={0} />
             <View style={s.selectionBody}>
-              <Text style={s.kicker}>{t('accueil.selection')}</Text>
-              <Text style={s.selectionTitle} numberOfLines={2}>
+              <Text style={s.kicker} numberOfLines={1}>{t('accueil.selection')}</Text>
+              <TexteEquilibre style={s.selectionTitle} numberOfLines={2}>
                 {t(`group.${x.group}`)}
-              </Text>
+              </TexteEquilibre>
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={() => onOpenGroup(x.group)}
                 style={s.smallBtn}
                 accessibilityRole="button"
               >
-                <Text style={s.smallBtnTxt}>{t('accueil.seeSelection')}</Text>
+                <Text style={s.smallBtnTxt} numberOfLines={1}>{t('accueil.seeSelection')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -149,9 +152,9 @@ export default function Accueil({ navigation, onOpenMenu, onOpenGroup }) {
   );
 }
 
-const s = StyleSheet.create({
-  scroll: { paddingHorizontal: TAILLES.marge, paddingTop: 18, paddingBottom: 24 },
-  hello: { fontFamily: SERIF, fontSize: 30, fontWeight: '600', color: T.ink },
+const s = creerStyles(() => ({
+  scroll: { paddingHorizontal: TAILLES.marge, paddingTop: 16, paddingBottom: 24 },
+  hello: { fontSize: 34, fontWeight: '800', letterSpacing: -0.68, lineHeight: 40, color: T.ink },
   question: { fontSize: 16, color: T.muted, marginTop: 6, lineHeight: 22 },
   card: {
     backgroundColor: T.card,
@@ -159,17 +162,17 @@ const s = StyleSheet.create({
     borderColor: T.border,
     borderRadius: TAILLES.rayonCarte,
     padding: 16,
-    marginTop: 16,
+    marginTop: 12,
   },
-  countRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
+  countRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   countTxt: { flex: 1, fontSize: 16, fontWeight: '600', color: T.ink, marginLeft: 12 },
   btn: {
     alignSelf: 'stretch',
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
   },
-  noir: { backgroundColor: T.noir },
+  noir: { backgroundColor: MARCHE.accent },
   aisles: { paddingVertical: 16, paddingHorizontal: 4 },
   aislesTxt: { fontSize: 14, color: T.muted, lineHeight: 20, textAlign: 'center' },
   aislesLink: { color: T.brandDark, fontWeight: '700', textDecorationLine: 'underline' },
@@ -178,6 +181,7 @@ const s = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
+    flexShrink: 0,
     backgroundColor: T.brandSoft,
     alignItems: 'center',
     justifyContent: 'center',
@@ -186,23 +190,23 @@ const s = StyleSheet.create({
   budgetSub: { fontSize: 13, color: T.muted, marginTop: 2 },
   smallBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: T.noir,
+    backgroundColor: MARCHE.accent,
     height: TAILLES.boutonPetit,
-    borderRadius: (TAILLES.boutonPetit || 36) / 2,
+    borderRadius: RAYON.bouton,
     paddingHorizontal: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  smallBtnTxt: { color: '#fff', fontSize: 14, fontWeight: '600' },
+  smallBtnTxt: { color: MARCHE.surAccent, ...TYPO.boutonPetit },
   selection: {
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: TAILLES.rayonCarte,
     overflow: 'hidden',
-    marginTop: 16,
+    marginTop: 12,
   },
-  selectionBody: { padding: 14 },
+  selectionBody: { padding: 16 },
   kicker: {
     fontSize: 12,
     fontWeight: '700',
@@ -211,11 +215,10 @@ const s = StyleSheet.create({
     letterSpacing: 0.6,
   },
   selectionTitle: {
-    fontFamily: SERIF,
     fontSize: 22,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     marginTop: 4,
     marginBottom: 12,
   },
-});
+}));

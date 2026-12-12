@@ -1,12 +1,16 @@
-// Questionnaire « Personnaliser mes menus » : une étape par sujet (foyer, régime, ingrédients à exclure,
-// équipement, goûts, quotidien, objectifs), barre de progression, tout est facultatif et chaque réglage est
-// enregistré aussitôt (rien ne se perd si l'app est fermée au milieu). Proposé à la première ouverture
-// (Onboarding.js, suivi de « Restez informé ») et refaisable depuis les réglages. Mêmes blocs que l'écran
-// Réglages (ProfileForms.js).
+// Questionnaire « Personnaliser mes menus ».
+// Première ouverture (prop onboarding, après les diapos d'Onboarding.js) : UN SEUL ÉCRAN, l'essentiel pour
+// composer une bonne semaine : le foyer (adultes, enfants ; 2 adultes par défaut) et le régime (puces, aucun
+// par défaut), puis « Composer ma semaine », qui lance la génération. Pas de barre de progression : un seul
+// appui suffit. Tout le reste (exclusions, équipement, goûts, quotidien, objectifs) garde ses valeurs par
+// défaut (budget 80 €, semaine équilibrée, légumes) et se règle dans Réglages (ProfileForms.js).
+// Refait depuis les réglages : une étape par sujet (foyer, régime, ingrédients à exclure, équipement, goûts,
+// quotidien, objectifs, commerçants), barre de progression. Tout est facultatif et chaque réglage est
+// enregistré aussitôt (rien ne se perd si l'app est fermée au milieu). Mêmes blocs que l'écran Réglages.
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
-import { T, SERIF, TAILLES } from './theme';
+import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { PrimaryButton, GhostButton, Chip } from './ui';
 import {
   HouseholdModeChips,
@@ -35,15 +39,14 @@ import {
   toggleObjective,
   questionnaireSteps,
 } from '../../lib/menus/parcours';
-import {
-  getMenuReminderPermission,
-  requestMenuReminderPermission,
-} from '../../services/menuReminders';
+import { askMenuReminderPermissionOnce } from '../../services/menuReminders';
 import { GOALS, ADULT_AGE, memberNeeds } from '../../lib/menus/needs';
 import { defaultProfile, defaultPrefs } from '../../lib/menus/profile';
 import { useMenus } from './MenusContext';
 import Commercants from './Commercants';
 import useT from './useT';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Titre, texte et icône de chaque étape (lib/menus/parcours.js, questionnaireSteps).
 const PAGES = {
@@ -74,11 +77,6 @@ const PAGES = {
     icon: 'storefront-outline',
     title: 'accueil.shopsTitle',
     text: 'accueil.shopsText',
-  },
-  notifs: {
-    icon: 'notifications-outline',
-    title: 'parcours.q.notifyTitle',
-    text: 'parcours.q.notifyText',
   },
 };
 
@@ -218,7 +216,7 @@ function ObjectivesChecks({ profile, onChange }) {
             <Ionicons name={OBJECTIVE_ICONS[k]} size={20} color={T.brandDark} />
             <Text style={s.checkTxt}>{t(`parcours.objective.${k}`)}</Text>
             <View style={[s.box, on && s.boxOn]}>
-              {on ? <Ionicons name="checkmark" size={15} color="#fff" /> : null}
+              {on ? <Ionicons name="checkmark" size={15} color={MARCHE.surAccent} /> : null}
             </View>
           </TouchableOpacity>
         );
@@ -237,11 +235,11 @@ function PageHousehold({ profile, onChange }) {
   return (
     <View>
       <HouseholdModeChips profile={view} onChange={onChange} />
-      <View style={{ marginTop: 14 }}>
+      <View style={{ marginTop: 12 }}>
         {simple ? (
           <>
             <HouseholdCounts profile={profile} onChange={onChange} />
-            {members.length ? <Text style={s.hint}>{t('questionnaire.keptHint')}</Text> : null}
+            {members.length ? <TexteEquilibre style={s.hint}>{t('questionnaire.keptHint')}</TexteEquilibre> : null}
           </>
         ) : (
           <MembersSection profile={profile} members={members} onChange={onChange} />
@@ -257,9 +255,9 @@ function NeedsLine({ m }) {
   const n = memberNeeds(m);
   return (
     <View style={{ marginTop: 8 }}>
-      <Text style={s.needs}>{t('nutri.needs', { kcal: n.kcal, protein: n.protein })}</Text>
-      <Text style={s.hint}>{t('nutri.needsMacros', { carbs: n.carbs, fat: n.fat })}</Text>
-      {m.goal ? <Text style={s.hint}>{t(`nutri.advice_${m.goal}`)}</Text> : null}
+      <TexteEquilibre style={s.needs}>{t('nutri.needs', { kcal: n.kcal, protein: n.protein })}</TexteEquilibre>
+      <TexteEquilibre style={s.hint}>{t('nutri.needsMacros', { carbs: n.carbs, fat: n.fat })}</TexteEquilibre>
+      {m.goal ? <TexteEquilibre style={s.hint}>{t(`nutri.advice_${m.goal}`)}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -320,10 +318,10 @@ function PageGoals({ profile, onChange, onPersonalize }) {
               </View>
             ))}
           </View>
-          <Text style={s.persoText}>{t('questionnaire.goalNeedsPerso')}</Text>
+          <TexteEquilibre style={s.persoText}>{t('questionnaire.goalNeedsPerso')}</TexteEquilibre>
           <TouchableOpacity activeOpacity={0.85} onPress={onPersonalize} style={s.persoBtn}>
-            <Ionicons name="people-outline" size={18} color="#fff" style={{ marginRight: 8 }} />
-            <Text style={s.persoBtnTxt}>{t('questionnaire.modePerso')}</Text>
+            <Ionicons name="people-outline" size={16} color={MARCHE.surAccent} style={{ marginRight: 8 }} />
+            <Text style={s.persoBtnTxt} numberOfLines={1}>{t('questionnaire.modePerso')}</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -337,7 +335,7 @@ function PageGoals({ profile, onChange, onPersonalize }) {
           </View>
         ) : null
       )}
-      {perso && !members.some(adult) ? <Text style={s.hint}>{t('nutri.goalMinor')}</Text> : null}
+      {perso && !members.some(adult) ? <TexteEquilibre style={s.hint}>{t('nutri.goalMinor')}</TexteEquilibre> : null}
       <View style={s.card}>
         <View style={s.treatIcon}>
           <Ionicons name="pizza-outline" size={22} color={T.brandDark} />
@@ -403,21 +401,8 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
         },
       },
     ]);
-  // Étapes : l'écran « Restez informé » n'est proposé qu'à la première ouverture, si les notifications
-  // ne sont pas déjà accordées.
-  const [notifGranted, setNotifGranted] = useState(null);
-  useEffect(() => {
-    if (!onboarding) return undefined;
-    let vivant = true;
-    getMenuReminderPermission().then((p) => vivant && setNotifGranted(!!(p && p.granted)));
-    return () => {
-      vivant = false;
-    };
-  }, [onboarding]);
-  const steps = useMemo(
-    () => questionnaireSteps({ onboarding, notifGranted }),
-    [onboarding, notifGranted]
-  );
+  // Étapes du mode « refaire depuis les réglages » (la première ouverture tient sur un seul écran).
+  const steps = useMemo(() => questionnaireSteps({}), []);
   const idx = Math.min(step, steps.length - 1);
   const key = steps[idx];
   const last = idx === steps.length - 1;
@@ -432,21 +417,84 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
       setBusy(false);
     }
   };
-  const askNotifs = async () => {
-    if (busy) return;
-    try {
-      await requestMenuReminderPermission();
-    } catch {}
-    finish(true);
-  };
   const goBack = () => {
     if (idx > 0) setStep(idx - 1);
     else if (onClose) onClose();
   };
-  const next = () => {
-    if (onboarding) startOnboarding();
-    setStep(Math.min(steps.length - 1, idx + 1));
+  const next = () => setStep(Math.min(steps.length - 1, idx + 1));
+
+  // « Composer ma semaine » (première ouverture) : la génération part d'abord, sans attendre ; la demande
+  // système des notifications (ancien écran « Restez informé ») suit, une seule fois, sans rien bloquer.
+  const notifDemandee = useRef(false);
+  const composer = () => {
+    if (busy) return;
+    startOnboarding();
+    finish(true);
+    if (notifDemandee.current) return;
+    notifDemandee.current = true;
+    askMenuReminderPermissionOnce().catch(() => {});
   };
+
+  // Première ouverture : un seul écran, foyer et régime pré-remplis, un appui compose la semaine.
+  if (onboarding) {
+    const simple =
+      profile.mode === 'simple' || (!profile.mode && keptMembers(profile).length === 0);
+    return (
+      <View style={{ flex: 1, backgroundColor: T.bg }}>
+        <View style={s.top}>
+          {onClose ? (
+            <TouchableOpacity
+              onPress={onClose}
+              style={s.back}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.back')}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            >
+              <Ionicons name="chevron-back" size={24} color={T.ink} />
+            </TouchableOpacity>
+          ) : (
+            <View style={s.back} />
+          )}
+        </View>
+        <ScrollView
+          contentContainerStyle={s.body}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={s.titleRow}>
+            <Ionicons name="home-outline" size={28} color={T.brandDark} style={{ marginRight: 12 }} />
+            <TexteEquilibre style={[s.title, { flex: 1, alignSelf: 'center' }]}>
+              {t('questionnaire.p1Title')}
+            </TexteEquilibre>
+          </View>
+          <TexteEquilibre style={s.text}>{t('questionnaire.quickText')}</TexteEquilibre>
+          <View style={{ marginTop: 24 }}>
+            {simple ? (
+              <HouseholdCounts profile={profile} onChange={change} />
+            ) : (
+              <PageHousehold profile={profile} onChange={change} />
+            )}
+            <DietSection
+              profile={profile}
+              onChange={change}
+              texts={texts}
+              ingredients={ingredients}
+              only={['diets']}
+            />
+          </View>
+        </ScrollView>
+        <View style={s.footer}>
+          <PrimaryButton
+            label={t('onboarding.finish')}
+            icon="sparkles"
+            loading={busy}
+            onPress={composer}
+            style={s.noir}
+          />
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor: T.bg }}>
@@ -489,11 +537,11 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
       >
         <Text style={s.kicker}>{t('onboarding.step', { n: idx + 1, total: steps.length })}</Text>
         <View style={s.titleRow}>
-          <Ionicons name={pg.icon} size={28} color={T.brandDark} style={{ marginRight: 10 }} />
-          <Text style={[s.title, { flex: 1 }]}>{t(pg.title)}</Text>
+          <Ionicons name={pg.icon} size={28} color={T.brandDark} style={{ marginRight: 12 }} />
+          <TexteEquilibre style={[s.title, { flex: 1, alignSelf: 'center' }]}>{t(pg.title)}</TexteEquilibre>
         </View>
-        <Text style={s.text}>{t(pg.text)}</Text>
-        <View style={{ marginTop: 22 }}>
+        <TexteEquilibre style={s.text}>{t(pg.text)}</TexteEquilibre>
+        <View style={{ marginTop: 24 }}>
           {key === 'foyer' ? (
             <View>
               <PageHousehold profile={profile} onChange={change} />
@@ -534,14 +582,14 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
                 ingredients={ingredients}
                 only={['time']}
               />
-              <BudgetCard profile={profile} onChange={change} style={{ marginTop: 18 }} />
-              <View style={{ marginTop: 18 }}>
+              <BudgetCard profile={profile} onChange={change} style={{ marginTop: 16 }} />
+              <View style={{ marginTop: 16 }}>
                 <PrefsSwitches profile={profile} onChange={change} />
               </View>
               {onboarding ? (
-                <View style={{ marginTop: 18 }}>
+                <View style={{ marginTop: 16 }}>
                   <Text style={s.cardTitle}>{t('settings.meals')}</Text>
-                  <Text style={[s.cardHint, { marginBottom: 12 }]}>{t('settings.mealsHint')}</Text>
+                  <TexteEquilibre style={[s.cardHint, { marginBottom: 12 }]}>{t('settings.mealsHint')}</TexteEquilibre>
                   <MealsSection profile={profile} onChange={change} />
                 </View>
               ) : null}
@@ -561,43 +609,19 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
             </View>
           ) : null}
           {key === 'commercants' ? <Commercants /> : null}
-          {key === 'notifs' ? (
-            <View style={s.notif}>
-              <View style={s.notifIcon}>
-                <Ionicons name="notifications-outline" size={40} color={T.brand} />
-              </View>
-            </View>
-          ) : null}
-          {key !== 'notifs' ? (
-            <TouchableOpacity
-              style={s.resetBtn}
-              onPress={confirmResetAnswers}
-              accessibilityRole="button"
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            >
-              <Ionicons name="refresh" size={16} color={T.ink} />
-              <Text style={s.resetBtnTxt}>{t('questionnaire.reset')}</Text>
-            </TouchableOpacity>
-          ) : null}
+          <TouchableOpacity
+            style={s.resetBtn}
+            onPress={confirmResetAnswers}
+            accessibilityRole="button"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
+            <Ionicons name="refresh" size={16} color={T.ink} />
+            <Text style={s.resetBtnTxt} numberOfLines={1}>{t('questionnaire.reset')}</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
       <View style={s.footer}>
-        {key === 'notifs' ? (
-          <>
-            <PrimaryButton
-              label={t('parcours.q.notifyYes')}
-              loading={busy}
-              onPress={askNotifs}
-              style={s.noir}
-            />
-            <PrimaryButton
-              soft
-              label={t('parcours.q.notifyLater')}
-              onPress={() => finish(true)}
-              style={{ marginTop: 10 }}
-            />
-          </>
-        ) : last ? (
+        {last ? (
           <>
             <PrimaryButton
               label={t('onboarding.finish')}
@@ -621,13 +645,13 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
 // Réglages allumés par défaut dans le questionnaire.
 const ON_PAR_DEFAUT = { budget: 80, prefs: { balanced: true, sides: true } };
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   top: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 12,
-    paddingTop: 6,
+    paddingTop: 8,
   },
   skip: { minWidth: TAILLES.icone, alignItems: 'flex-end' },
   progress: {
@@ -635,73 +659,66 @@ const s = StyleSheet.create({
     height: 6,
     borderRadius: 3,
     backgroundColor: T.border,
-    marginHorizontal: 10,
+    marginHorizontal: 12,
     overflow: 'hidden',
   },
   progressOn: { height: 6, borderRadius: 3, backgroundColor: T.brand },
   noir: { backgroundColor: MARCHE.noir },
-  label: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 18, marginBottom: 10 },
+  label: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 8 },
   iconGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   iconCard: {
     width: '31.5%',
     minHeight: 104,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderRadius: TAILLES.rayonCarte,
     borderWidth: 1,
     borderColor: T.border,
-    padding: 10,
-    marginBottom: 10,
+    padding: 16,
+    marginBottom: 12,
     alignItems: 'center',
   },
-  iconCardOn: { backgroundColor: T.ink, borderColor: T.ink },
+  iconCardOn: { backgroundColor: T.noir, borderColor: T.noir },
   iconRound: {
     width: 44,
     height: 44,
+    flexShrink: 0,
     borderRadius: 22,
     backgroundColor: T.brandSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
   },
-  iconRoundOn: { backgroundColor: '#fff' },
+  iconRoundOn: { backgroundColor: MARCHE.card },
   iconLabel: { fontSize: 13, fontWeight: '600', color: T.ink, textAlign: 'center', lineHeight: 17 },
-  iconLabelOn: { color: '#fff' },
-  checkRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 13 },
+  iconLabelOn: { color: MARCHE.surAccent },
+  checkRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
   checkRowSep: { borderTopWidth: 1, borderTopColor: T.border },
   checkTxt: {
     flex: 1,
     fontSize: 15,
     color: T.ink,
     marginLeft: 12,
-    marginRight: 10,
+    marginRight: 12,
     lineHeight: 20,
   },
   box: {
-    width: 24,
-    height: 24,
-    borderRadius: 7,
+    width: 26,
+    height: 26,
+    flexShrink: 0,
+    borderRadius: 8,
     borderWidth: 2,
-    borderColor: T.borderInput,
+    borderColor: MARCHE.caseVide,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boxOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  notif: { alignItems: 'center', paddingVertical: 24 },
-  notifIcon: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: T.brandSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  boxOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   back: {
     width: TAILLES.icone,
     height: TAILLES.icone,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  body: { paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: 24 },
+  body: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 24 },
   kicker: {
     fontSize: 13,
     fontWeight: '600',
@@ -711,19 +728,19 @@ const s = StyleSheet.create({
     textTransform: 'uppercase',
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  title: { fontFamily: SERIF, fontSize: 26, fontWeight: '600', color: T.ink, lineHeight: 32 },
+  title: { fontSize: 26, fontWeight: '700', color: T.ink, lineHeight: 32 },
   text: { fontSize: 16, color: T.muted, marginTop: 8, lineHeight: 23 },
-  hint: { fontSize: 13, color: T.muted, marginTop: 10, lineHeight: 18 },
+  hint: { fontSize: 13, color: T.muted, marginTop: 8, lineHeight: 18 },
   needs: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 4 },
   later: { fontSize: 13, color: T.faint, textAlign: 'center', marginTop: 24 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderRadius: TAILLES.rayonCarte,
     padding: 16,
     borderWidth: 1,
     borderColor: T.border,
-    marginBottom: 14,
+    marginBottom: 12,
     ...T.shadowSm,
   },
   cardTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
@@ -731,62 +748,65 @@ const s = StyleSheet.create({
   goalCard: {
     width: '48.5%',
     minHeight: 96,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderRadius: TAILLES.rayonCarte,
     borderWidth: 1,
     borderColor: T.border,
-    padding: 12,
-    marginBottom: 10,
+    padding: 16,
+    marginBottom: 12,
   },
-  goalCardOn: { backgroundColor: T.ink, borderColor: T.ink },
+  goalCardOn: { backgroundColor: T.noir, borderColor: T.noir },
   goalIcon: {
     width: 40,
     height: 40,
+    flexShrink: 0,
     borderRadius: 20,
     backgroundColor: T.brandSoft,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10,
+    marginBottom: 12,
   },
-  goalIconOn: { backgroundColor: '#fff' },
+  goalIconOn: { backgroundColor: MARCHE.card },
   goalLabel: { fontSize: 15, fontWeight: '600', color: T.ink, lineHeight: 20 },
-  goalLabelOn: { color: '#fff' },
-  persoCard: { alignItems: 'center', paddingVertical: 22 },
-  persoIcons: { flexDirection: 'row', marginBottom: 14 },
+  goalLabelOn: { color: MARCHE.surAccent },
+  persoCard: { alignItems: 'center', paddingVertical: 24 },
+  persoIcons: { flexDirection: 'row', marginBottom: 16 },
   persoIcon: {
     width: 44,
     height: 44,
+    flexShrink: 0,
     borderRadius: 22,
     backgroundColor: T.brandSoft,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 5,
+    marginHorizontal: 4,
   },
   persoText: { fontSize: 15, color: T.ink, textAlign: 'center', lineHeight: 21 },
   persoBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: T.ink,
-    borderRadius: 999,
-    paddingHorizontal: 22,
-    height: 46,
+    backgroundColor: T.noir,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
+    height: TAILLES.boutonPetit,
     marginTop: 16,
   },
-  persoBtnTxt: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  persoBtnTxt: { color: MARCHE.surAccent, ...TYPO.boutonPetit },
   treatIcon: {
     width: 44,
     height: 44,
+    flexShrink: 0,
     borderRadius: 22,
     backgroundColor: T.brandSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
   },
-  cardHint: { fontSize: 13, color: T.muted, marginTop: 2, marginBottom: 10, lineHeight: 18 },
+  cardHint: { fontSize: 13, color: T.muted, marginTop: 2, marginBottom: 12, lineHeight: 18 },
   footer: {
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 10,
-    paddingBottom: 14,
+    paddingTop: 12,
+    paddingBottom: 16,
     borderTopWidth: 1,
     borderTopColor: T.border,
     backgroundColor: T.bg,
@@ -797,12 +817,13 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     marginTop: 24,
-    paddingVertical: 10,
-    paddingHorizontal: 18,
-    borderRadius: 22,
+    minHeight: TAILLES.boutonPetit,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
-    borderColor: T.line || '#E5E5E5',
-    backgroundColor: '#FFFFFF',
+    borderColor: MARCHE.border,
+    backgroundColor: MARCHE.card,
   },
-  resetBtnTxt: { marginLeft: 6, color: T.ink, fontSize: 14, fontWeight: '600' },
-});
+  resetBtnTxt: { marginLeft: 8, color: T.ink, ...TYPO.boutonPetit },
+}));

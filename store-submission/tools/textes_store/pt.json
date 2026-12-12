@@ -1,0 +1,124 @@
+{
+ "s1": {
+  "titre": [
+   "SUA LISTA"
+  ],
+  "sous": [
+   "Anote suas compras como você fala"
+  ],
+  "pastille": "Compartilhada em família"
+ },
+ "s2": {
+  "titre": [
+   "COMPARE"
+  ],
+  "sous": [
+   "Cada item encontrado nas",
+   "lojas perto de você"
+  ]
+ },
+ "s3": {
+  "titre": [
+   "COMÉRCIO",
+   "DO BAIRRO"
+  ],
+  "sous": [
+   "Hortifrútis, queijarias e",
+   "mercearias perto de você"
+  ]
+ },
+ "s4": {
+  "titre": [
+   "PEÇA JÁ"
+  ],
+  "sous": [
+   "Compre e Retire ou entrega,",
+   "em um só toque"
+  ]
+ },
+ "s5": {
+  "titre": [
+   "ACOMPANHE"
+  ],
+  "sous": [
+   "Seu pedido, passo a passo"
+  ]
+ },
+ "onglets": [
+  "Minha Lista",
+  "Produtos",
+  "Lojas",
+  "Carrinho",
+  "Perfil"
+ ],
+ "maliste": "Minha Lista",
+ "selection": [
+  "8 produtos",
+  "selecionados"
+ ],
+ "partager": "Enviar",
+ "scan": "Scan",
+ "courses": "Compras da semana",
+ "ajouter_ph": "Adicionar um item (ex: \"2 maçãs...",
+ "tout_sel": "Selecionar tudo",
+ "tout_barrer": "Riscar tudo",
+ "tomates": "Tomates",
+ "oeufs": "Ovos",
+ "lait": "Leite",
+ "baguette": "Baguete",
+ "pommes": "Maçãs",
+ "masquer": "Ocultar itens riscados",
+ "trouver": "Encontrar produtos exatos (8)",
+ "produits": "Produtos",
+ "boutiques_n": "lojas",
+ "cc": "Compre e Retire",
+ "livraison": "Entrega",
+ "equilibre": "Equilibrado",
+ "moins_cher": "Mais barato",
+ "plus_rapide": "Mais rápido",
+ "proposition": "Proposta: Equilibrado",
+ "total": "Total",
+ "quantite": "quantidade",
+ "boutiques": "Lojas",
+ "primeur": "Hortifrúti Saint-Martin",
+ "articles2": "2 itens",
+ "tomates_grappe": "Tomates em cacho",
+ "tomates_grappe_2l": [
+  "Tomates",
+  "em cacho"
+ ],
+ "origine": "França · 1kg",
+ "pommes_gala": "Maçãs Gala",
+ "ajouter2": "Adicionar (2)",
+ "rechercher": "Pesquisar um produto...",
+ "legumes": "Legumes",
+ "fruits": "Fruta",
+ "tomates_cerise": "Tomates-cereja",
+ "fraises": "Morangos",
+ "bananes": "Bananas",
+ "carottes": "Cenouras",
+ "salade": "Alface",
+ "panier": "Carrinho",
+ "articles10": "10 itens",
+ "art_prix1": "2 itens • 6.10 €",
+ "ajouter_produit": "Adicionar um produto",
+ "cremerie": "Queijaria des Halles",
+ "art_prix2": "5 itens • 10.80 €",
+ "total_produits": "Total de produtos",
+ "confirmer": "Confirmar pedido",
+ "suivi": "Rastreamento de pedido",
+ "numero": "Nº #482173",
+ "confirmee": "Pedido confirmado",
+ "paragraphe": [
+  "Seu pedido será preparado para",
+  "retirada. Acompanhe o status em",
+  "Perfil · Pedidos."
+ ],
+ "preparation": "Preparando",
+ "prete": "Pronto",
+ "retiree": "Retirado",
+ "recap": "Resumo",
+ "l1": "1x Tomates em cacho",
+ "l2": "1x Maçãs Gala",
+ "termine": "Feito"
+}

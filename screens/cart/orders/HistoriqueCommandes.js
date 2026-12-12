@@ -6,6 +6,9 @@ import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { INSET_BAS, THEME } from "../../../components/commun/theme";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate } from "./useCommandes";
+import { MARCHE } from '../../../components/ui/marche';
+import { SqueletteCommandes } from '../../../components/ui/squelettes/Panier';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 // Carte d'une commande (numéro, statut, boutiques, date, mode, total).
 export function CarteCommande({ order, status, t, fmtPrice, onPress }) {
@@ -43,7 +46,7 @@ export function CarteCommande({ order, status, t, fmtPrice, onPress }) {
 // « Mes commandes » de l'onglet Panier : tout l'historique, dans l'écran
 // (pas de fenêtre), le détail s'ouvre au toucher.
 export function ListeCommandes({ commandes, t, fmtPrice }) {
-  const { orders, setDetailOrder, getOrderStatus, loadOrders } = commandes;
+  const { orders, setDetailOrder, getOrderStatus, loadOrders, commandesChargees } = commandes;
   // Tirer pour rafraîchir (geste seul, aucun élément visuel ajouté).
   const [refreshing, setRefreshing] = React.useState(false);
   const onRefresh = React.useCallback(async () => {
@@ -51,12 +54,15 @@ export function ListeCommandes({ commandes, t, fmtPrice }) {
     try { if (typeof loadOrders === 'function') await loadOrders(); } catch (e) {}
     setRefreshing(false);
   }, [loadOrders]);
+  // Première lecture pas finie et rien à montrer : squelette des cartes, pas
+  // « Aucune commande ».
+  if (!commandesChargees && orders.length === 0) return <SqueletteCommandes />;
   return (
-    <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:32 + INSET_BAS, flexGrow:1, justifyContent: orders.length === 0 ? 'center' : 'flex-start' }} showsVerticalScrollIndicator={false}
+    <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:32 + INSET_BAS, flexGrow:1, justifyContent: orders.length === 0 ? 'center' : 'flex-start' }} showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       {orders.length === 0 ? (
         <View style={{ alignItems: 'center', paddingHorizontal: 24 }}>
-          <Text style={profStyles.emptyTitle}>{t('profile.noOrders')}</Text>
+          <TexteEquilibre style={profStyles.emptyTitle}>{t('profile.noOrders')}</TexteEquilibre>
         </View>
       ) : orders.map((order) => (
         <CarteCommande key={order.id} order={order} status={getOrderStatus(order)} t={t} fmtPrice={fmtPrice} onPress={() => setDetailOrder(order)} />
@@ -77,7 +83,7 @@ export function ApercuCommandes({ commandes, t, fmtPrice }) {
 
           {orders.length === 0 ? (
             <View style={profStyles.empty}>
-              <Text style={profStyles.emptyTitle}>{t('profile.noOrders')}</Text>
+              <TexteEquilibre style={profStyles.emptyTitle}>{t('profile.noOrders')}</TexteEquilibre>
             </View>
           ) : (
             <>
@@ -115,8 +121,8 @@ export function ApercuCommandes({ commandes, t, fmtPrice }) {
               })}
               {orders.length > 0 && (
                 <TouchableOpacity activeOpacity={0.85} onPress={() => setAllOrdersVisible(true)} style={profStyles.primaryBtn}>
-                  <Ionicons name="time-outline" size={18} color="#1C1917" />
-                  <Text style={profStyles.primaryBtnTxt}>{t('profile.openAllHistory')} ({orders.length})</Text>
+                  <Ionicons name="time-outline" size={18} color={MARCHE.ink} />
+                  <Text style={profStyles.primaryBtnTxt} numberOfLines={1}>{t('profile.openAllHistory')} ({orders.length})</Text>
                 </TouchableOpacity>
               )}
             </>
@@ -137,7 +143,7 @@ export function ToutesLesCommandes({ commandes, t, fmtPrice }) {
             </TouchableOpacity>
             <Text style={profStyles.modalTitle}>{t('profile.allOrders')}</Text>
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:32 + INSET_BAS }} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:32 + INSET_BAS }} showsVerticalScrollIndicator={false}>
             {orders.map((order) => {
               const status = getOrderStatus(order);
               return (

@@ -5,6 +5,8 @@ import { THEME } from "../../components/commun/theme";
 import { forgotPassword } from "../../services/auth";
 import { apiPost } from "../../services/api";
 import { EMAIL_RE, PASSWORD_RE } from "./validation";
+import { MARCHE } from '../../components/ui/marche';
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 // Mot de passe oublié, en trois temps comme sur le site et AppUser :
 //   1. e-mail : /users/forgot-password/ (service forgotPassword) envoie un code ;
@@ -110,7 +112,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
 
   const bouton = (libelle, onPress) => (
     <TouchableOpacity onPress={onPress} disabled={chargement} activeOpacity={0.85} style={[styles.primaryBtn, chargement && styles.primaryBtnDisabled]}>
-      {chargement ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryBtnTxt}>{libelle}</Text>}
+      {chargement ? <ActivityIndicator color={MARCHE.surAccent} /> : <Text numberOfLines={1} style={styles.primaryBtnTxt}>{libelle}</Text>}
     </TouchableOpacity>
   );
 
@@ -119,16 +121,16 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
       {erreur ? (
         <View style={styles.errorBanner}>
           <Ionicons name="alert-circle" size={18} color={THEME.danger} />
-          <Text style={styles.errorTxt}>{erreur}</Text>
+          <TexteEquilibre style={styles.errorTxt}>{erreur}</TexteEquilibre>
         </View>
       ) : null}
       {info ? (
-        <Text style={[styles.fieldLabel, { marginBottom: 14 }]}>{info}</Text>
+        <TexteEquilibre style={[styles.fieldLabel, { marginBottom: 12 }]}>{info}</TexteEquilibre>
       ) : null}
 
       {etape === 1 ? (
         <>
-          <Text style={[styles.fieldLabel, { marginBottom: 14, lineHeight: 19 }]}>{t('auth.forgotEmailHint', "Saisissez l'adresse e-mail de votre compte. Nous vous enverrons un code de vérification.")}</Text>
+          <TexteEquilibre style={[styles.fieldLabel, { marginBottom: 12, lineHeight: 19 }]}>{t('auth.forgotEmailHint', "Saisissez l'adresse e-mail de votre compte. Nous vous enverrons un code de vérification.")}</TexteEquilibre>
           <View style={styles.fieldGroup}>
             <Text style={styles.fieldLabel}>{t('profile.email', 'Adresse e-mail')}</Text>
             <TextInput value={email} onChangeText={(v) => { setEmail(v); setErreur(''); }} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={THEME.faint} keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" style={styles.field} />
@@ -137,7 +139,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
         </>
       ) : etape === 2 ? (
         <>
-          <Text style={[styles.fieldLabel, { marginBottom: 14, lineHeight: 19 }]}>{t('auth.forgotCodeHint', { email: email.trim(), defaultValue: 'Saisissez le code reçu par e-mail à l\'adresse {{email}}.' })}</Text>
+          <TexteEquilibre style={[styles.fieldLabel, { marginBottom: 12, lineHeight: 19 }]}>{t('auth.forgotCodeHint', { email: email.trim(), defaultValue: 'Saisissez le code reçu par e-mail à l\'adresse {{email}}.' })}</TexteEquilibre>
           <View style={styles.fieldGroup}>
             <Text style={styles.fieldLabel}>{t('auth.forgotCodeLabel', 'Code de vérification')}</Text>
             <TextInput value={code} onChangeText={(v) => { setCode(v.replace(/\s/g, '')); setErreur(''); }} placeholder={t('auth.forgotCodePlaceholder', 'Code reçu par e-mail')} placeholderTextColor={THEME.faint} keyboardType="number-pad" autoCapitalize="none" textContentType="oneTimeCode" autoComplete="one-time-code" maxLength={10} style={styles.field} />
@@ -149,7 +151,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
         </>
       ) : (
         <>
-          <Text style={[styles.fieldLabel, { marginBottom: 14, lineHeight: 19 }]}>{t('auth.forgotNewPwdHint', 'Choisissez votre nouveau mot de passe.')}</Text>
+          <TexteEquilibre style={[styles.fieldLabel, { marginBottom: 12, lineHeight: 19 }]}>{t('auth.forgotNewPwdHint', 'Choisissez votre nouveau mot de passe.')}</TexteEquilibre>
           <View style={styles.fieldGroup}>
             <Text style={styles.fieldLabel}>{t('profile.newPassword', 'Nouveau mot de passe')}</Text>
             <View style={styles.pwdRow}>
@@ -165,9 +167,9 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
               <TextInput value={mdp2} onChangeText={(v) => { setMdp2(v); setErreur(''); }} placeholder={t('auth.confirmPasswordPlaceholder', 'Retapez votre mot de passe')} placeholderTextColor={THEME.faint} secureTextEntry={!voirMdp} textContentType="newPassword" style={styles.pwdInput} />
             </View>
           </View>
-          <Text numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: -4, marginBottom: 10, lineHeight: 17 }}>
+          <TexteEquilibre numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: -4, marginBottom: 12, lineHeight: 17 }}>
             {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
-          </Text>
+          </TexteEquilibre>
           {bouton(t('auth.forgotSavePwd', 'Enregistrer le mot de passe'), enregistrer)}
         </>
       )}

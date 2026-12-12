@@ -92,6 +92,18 @@ export async function requestMenuReminderPermission() {
   }
 }
 
+/**
+ * Première ouverture des recettes (Questionnaire.js, « Composer ma semaine ») : demande système des
+ * notifications, comme l'ancien écran « Restez informé », mais seulement si elle n'a jamais été posée sur
+ * cet appareil (statut « undetermined ») et si la plateforme le permet. Ne touche à aucun rappel ni
+ * réglage (valeurs par défaut inchangées, acceptation ou refus). Rend la permission, ne lève jamais.
+ */
+export async function askMenuReminderPermissionOnce() {
+  const p = await getMenuReminderPermission();
+  if (!p.available || p.granted || !p.canAskAgain || p.status !== 'undetermined') return p;
+  return requestMenuReminderPermission();
+}
+
 const traduire = (cle, opts) => {
   try {
     return i18nRef ? i18nRef.t(`menus.${cle}`, opts) : '';

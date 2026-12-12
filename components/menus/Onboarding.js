@@ -1,12 +1,10 @@
 // Première ouverture de Menus : carrousel d'accueil (4 diapos, photos de plats du catalogue), puis le
-// questionnaire « Personnaliser mes menus » (tout facultatif, enregistré à chaque étape). Le marqueur
-// `onboarded` est posé à la fin, ou en passant les étapes.
+// questionnaire « Personnaliser mes menus » en un seul écran (foyer et régime pré-remplis, enregistrés
+// aussitôt). Le marqueur `onboarded` est posé par « Composer ma semaine », qui lance la génération.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
-  Text,
   ScrollView,
-  StyleSheet,
   useWindowDimensions,
   DeviceEventEmitter,
 } from 'react-native';
@@ -21,6 +19,8 @@ import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { introRecipeIds } from '../../lib/menus/parcours';
 import { getSecureItem } from '../../services/secureStorage';
 import { KEY_AUTH } from '../../lib/constants';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const SLIDES = ['s1', 's2', 's3', 's4'];
 
@@ -93,9 +93,9 @@ function Intro({ onStart }) {
           <View key={k} style={{ width }}>
             <RecipeVisual recipe={photos[i] ? recipeById.get(photos[i]) : null} height={photoH} />
             <View style={s.slideTxt}>
-              <Text style={s.title}>{t(`parcours.intro.${k}Title`)}</Text>
+              <TexteEquilibre style={s.title} lignesMax={2}>{t(`parcours.intro.${k}Title`)}</TexteEquilibre>
               <View style={s.trait} />
-              <Text style={s.text}>{t(`parcours.intro.${k}Text`)}</Text>
+              <TexteEquilibre style={s.text}>{t(`parcours.intro.${k}Text`)}</TexteEquilibre>
             </View>
           </View>
         ))}
@@ -112,7 +112,7 @@ function Intro({ onStart }) {
             soft
             label={t('parcours.intro.haveAccount')}
             onPress={ouvrirConnexion}
-            style={{ marginTop: 10 }}
+            style={{ marginTop: 12 }}
           />
         )}
       </View>
@@ -132,13 +132,12 @@ export default function Onboarding() {
   return <Questionnaire onboarding onFinish={onFinish} onClose={() => setIntro(true)} />;
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fill: { flex: 1, backgroundColor: T.bg },
-  slideTxt: { paddingHorizontal: TAILLES.marge + 6, paddingTop: 24, alignItems: 'center' },
+  slideTxt: { paddingHorizontal: TAILLES.marge + 4, paddingTop: 24, alignItems: 'center' },
   title: {
-    fontFamily: SERIF,
     fontSize: 26,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     lineHeight: 32,
     textAlign: 'center',
@@ -154,6 +153,6 @@ const s = StyleSheet.create({
   dots: { flexDirection: 'row', justifyContent: 'center', paddingVertical: 12 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: T.border, marginHorizontal: 4 },
   dotOn: { width: 26, backgroundColor: T.brand },
-  footer: { paddingHorizontal: TAILLES.marge, paddingBottom: 14 },
-  noir: { backgroundColor: MARCHE.noir },
-});
+  footer: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
+  noir: { backgroundColor: MARCHE.accent },
+}));

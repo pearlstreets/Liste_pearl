@@ -14,7 +14,7 @@ import { loadListItems, persistActiveItems, loadSyncBase, saveSyncBase } from ".
 import { listItemPack } from "../../lib/menus/shopping";
 import { openCamera } from "../../utils/openCamera";
 import RepeatButton from "../../components/ui/RepeatButton";
-import { MARCHE, TAILLES, SERIF } from "../../components/ui/marche";
+import { MARCHE, TAILLES, SERIF, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
@@ -29,6 +29,9 @@ import { KEY_ITEMS, KEY_LISTS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, K
 import { EVENEMENT_PARTAGE, prendrePartageAOuvrir } from "../../services/pushToucher";
 import { useDemandesPartage, DemandesPartageModale } from "./DemandesPartage";
 import { allerA } from '../../app/onglets';
+import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
+import { creerStyles } from '../../components/ui/apparence';
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 export default function ListScreen() {
   const { t, i18n: i18nListe } = useTranslation();
@@ -50,6 +53,8 @@ export default function ListScreen() {
   const demandeListeTraiteeRef = React.useRef(null);
   const [text, setText] = useState("");
   const [items, setItems] = useState([]);
+  // Faux tant que la liste active n'a pas été lue : squelette au lieu de l'état vide.
+  const [listeLue, setListeLue] = useState(false);
   const [, setSelectAll] = useState(false);
   const [, setStrikeAll] = useState(false);
   const [hideCrossed, setHideCrossed] = useState(false);
@@ -340,6 +345,7 @@ export default function ListScreen() {
         } catch {}
         if (activeListIdRef.current !== act) setActiveListId(act);
         setItems(r.items);
+        setListeLue(true);
       } catch {}
     });
     return () => sub.remove();
@@ -367,14 +373,23 @@ export default function ListScreen() {
       // illisible : repli sur la liste par défaut, sans écrire par-dessus.
       let lists = null;
       let registreLisible = true;
-      try { lists = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null'); }
+      // Registre et liste active lus en parallèle (lectures indépendantes).
+      const [brutListes, brutActive] = await Promise.all([
+        AsyncStorage.getItem(KEY_LISTS).catch(e => ({ erreur: e })),
+        AsyncStorage.getItem(KEY_ACTIVE_LIST).catch(e => ({ erreur: e })),
+      ]);
+      try {
+        if (brutListes && brutListes.erreur) throw brutListes.erreur;
+        lists = JSON.parse(brutListes || 'null');
+      }
       catch { lists = null; registreLisible = false; }
       if (!Array.isArray(lists) || lists.length === 0) {
         lists = [{ id: DEFAULT_LIST_ID, name: '' }];
         if (registreLisible) await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(lists));
       }
       setMyLists(lists);
-      let active = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
+      if (brutActive && brutActive.erreur) throw brutActive.erreur;
+      let active = brutActive || DEFAULT_LIST_ID;
       if (!lists.some(l => l.id === active)) active = DEFAULT_LIST_ID;
       const dem = demandeListeRef.current;
       let bascule = false;
@@ -397,8 +412,10 @@ export default function ListScreen() {
       // Liste illisible : rien n'est affiché ni écrit par-dessus (hydrated reste faux).
       lisible = ok;
       if (ok && (bascule || !externalReload.current)) setItems(parsed);
+      setListeLue(true);
       if (ok && (bascule || !externalReload.current)) await AsyncStorage.setItem(KEY_ITEMS, JSON.stringify(parsed));
     } catch {}
+    setListeLue(true);
     if (!lisible) return;
     hydrated.current = true;
     reprendreMaListe();
@@ -747,13 +764,13 @@ export default function ListScreen() {
       return (
         <View style={[lstyles.card, isCrossed && { opacity: 0.55 }]}>
           <View style={[lstyles.check, item.selected && !isCrossed && lstyles.checkOn]}>
-            {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
+            {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={16} color={MARCHE.surAccent} /> : null}
           </View>
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text numberOfLines={2} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
+            <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
             {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
           </View>
-          <Text style={lstyles.stepQty}>{(item.qty || 1)}{item.unit && item.unit !== 'u' ? ' ' + item.unit : ''}</Text>
+          <Text style={lstyles.stepQty} numberOfLines={1}>{(item.qty || 1)}{item.unit && item.unit !== 'u' ? ' ' + item.unit : ''}</Text>
         </View>
       );
     }
@@ -765,16 +782,16 @@ export default function ListScreen() {
       accessibilityHint={drag ? t('listScreen.dragHint', 'Appui long pour déplacer') : undefined}
     >
       {/* Select checkbox */}
-      <TouchableOpacity onPress={() => !isCrossed && toggleSelected(item.id)} activeOpacity={0.7} hitSlop={{top:8,bottom:8,left:8,right:8}}
+      <TouchableOpacity onPress={() => !isCrossed && toggleSelected(item.id)} activeOpacity={0.7} hitSlop={{top:9,bottom:9,left:9,right:9}}
         accessibilityRole="checkbox" accessibilityState={{ checked: !!(item.selected && !isCrossed) }} accessibilityLabel={paquet.name}>
         <View style={[lstyles.check, item.selected && !isCrossed && lstyles.checkOn]}>
-          {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
+          {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={16} color={MARCHE.surAccent} /> : null}
         </View>
       </TouchableOpacity>
 
       {/* Name — tap to edit, appui long pour déplacer la ligne */}
       <TouchableOpacity onPress={() => openEdit(item)} onLongPress={drag} delayLongPress={220} activeOpacity={0.7} style={{ flex: 1, marginLeft: 12, marginRight: 8 }}>
-        <Text numberOfLines={2} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
+        <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
         {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
       </TouchableOpacity>
 
@@ -782,7 +799,7 @@ export default function ListScreen() {
       <View style={[lstyles.stepper, isCrossed && { opacity: 0.5 }]}>
         <RepeatButton onPress={() => !isCrossed && onMinus(item.id)} onLongAction={() => !isCrossed && onMinus(item.id)} style={lstyles.stepBtn}><Ionicons name="remove" size={14} color={THEME.ink} /></RepeatButton>
         {isCrossed ? (
-          <Text style={lstyles.stepQty}>{item.qty || 1}</Text>
+          <Text style={lstyles.stepQty} numberOfLines={1}>{item.qty || 1}</Text>
         ) : (
           <QtyInput value={item.qty || 1} onCommit={(q) => setQty(item.id, q)} />
         )}
@@ -803,10 +820,10 @@ export default function ListScreen() {
       </TouchableOpacity>
 
       {/* Done toggle */}
-      <TouchableOpacity onPress={() => toggleCrossed(item.id)} activeOpacity={0.7} style={{ marginLeft: 10 }}
+      <TouchableOpacity onPress={() => toggleCrossed(item.id)} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
         accessibilityRole="checkbox" accessibilityState={{ checked: !!isCrossed }} accessibilityLabel={t('listScreen.markBought', 'Marquer comme acheté')}>
         <View style={[lstyles.doneBtn, isCrossed && lstyles.doneBtnOn]}>
-          <Ionicons name="checkmark" size={15} color={isCrossed ? '#fff' : THEME.faint} />
+          <Ionicons name="checkmark" size={15} color={isCrossed ? MARCHE.surAccent : THEME.faint} />
         </View>
       </TouchableOpacity>
     </Pressable>
@@ -857,32 +874,32 @@ export default function ListScreen() {
         {/* Seule « Ma liste » (par défaut) est partagée et sauvegardée sur le compte. */}
         {!readOnly && activeListId === DEFAULT_LIST_ID && (
           <TouchableOpacity onPress={ouvrirPartage} activeOpacity={0.8} style={lstyles.scanBtn}>
-            <Ionicons name="share-social-outline" size={17} color={THEME.brandDark} />
-            <Text style={lstyles.scanTxt}>{t('listScreen.share', 'Partager')}</Text>
+            <Ionicons name="share-social-outline" size={16} color={THEME.brandDark} />
+            <Text style={lstyles.scanTxt} numberOfLines={1}>{t('listScreen.share', 'Partager')}</Text>
           </TouchableOpacity>
         )}
         {!readOnly && (
           <TouchableOpacity onPress={lancerScan} disabled={scanBusy} activeOpacity={0.8} style={lstyles.scanBtn}>
             {scanBusy
               ? <ActivityIndicator size="small" color={THEME.brandDark} />
-              : <Ionicons name="scan-outline" size={17} color={THEME.brandDark} />}
-            <Text style={lstyles.scanTxt}>{t('listScreen.scan')}</Text>
+              : <Ionicons name="scan-outline" size={16} color={THEME.brandDark} />}
+            <Text style={lstyles.scanTxt} numberOfLines={1}>{t('listScreen.scan')}</Text>
           </TouchableOpacity>
         )}
       </View>
       {scanBusy && (
         <View style={{ flexDirection:'row', alignItems:'center', marginTop:8 }}>
           <ActivityIndicator size="small" color={THEME.brandDark} />
-          <Text style={{ marginLeft:8, color:THEME.faint, fontSize:13 }}>{t('listScreen.scanReading')}</Text>
+          <TexteEquilibre style={{ marginLeft:8, color:THEME.faint, fontSize:13 }}>{t('listScreen.scanReading')}</TexteEquilibre>
         </View>
       )}
 
       {/* Nom de liste à gauche, badge de partage aligné à DROITE sur la même ligne. */}
-      <View style={{ flexDirection:'row', alignItems:'center', justifyContent:'space-between', marginTop:10 }}>
+      <View style={{ flexDirection:'row', alignItems:'center', justifyContent:'space-between', marginTop:12 }}>
         <TouchableOpacity onPress={() => setSwitcherOpen(true)} activeOpacity={0.8}
-          style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, borderRadius:TAILLES.boutonPetit / 2, paddingHorizontal:12, height:TAILLES.boutonPetit, flexShrink:1 }}>
+          style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, borderRadius:RAYON.bouton, paddingHorizontal:12, height:TAILLES.boutonPetit, flexShrink:1 }}>
           <Ionicons name="swap-horizontal" size={16} color={THEME.brandDark} />
-          <Text style={{ marginHorizontal:8, fontWeight:'700', color:THEME.ink, maxWidth:190 }} numberOfLines={1}>
+          <Text style={{ marginHorizontal:8, ...TYPO.boutonPetit, color:THEME.ink, maxWidth:190 }} numberOfLines={1}>
             {readOnly ? (activeShared.owner?.name || t('tabs.myList')) : activeListName}
           </Text>
           <Ionicons name="chevron-down" size={15} color={THEME.faint} />
@@ -893,11 +910,11 @@ export default function ListScreen() {
         {!readOnly && isLoggedIn && (
           <TouchableOpacity onPress={() => { loadShareData(); setShareRequestsVisible(true); }} activeOpacity={0.8}
             accessibilityRole="button" accessibilityLabel={shareRequests.length > 0 ? `${t('profile.listShares')}, ${t('counts.pendingRequests', { count: shareRequests.length })}` : t('profile.listShares')}
-            style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, borderRadius:TAILLES.boutonPetit / 2, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:10 }}>
+            style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, borderRadius:RAYON.bouton, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:8 }}>
             <Ionicons name="mail-outline" size={16} color={THEME.brandDark} />
             {shareRequests.length > 0 && (
               <View style={{ backgroundColor: THEME.danger, borderRadius:10, minWidth:20, height:20, alignItems:'center', justifyContent:'center', paddingHorizontal:5, marginLeft:6 }}>
-                <Text style={{ color:'#fff', fontWeight:'800', fontSize: 12 }}>{shareRequests.length}</Text>
+                <Text style={{ color:'#fff', fontWeight:'800', fontSize: 12, fontVariant:['tabular-nums'] }} numberOfLines={1}>{shareRequests.length}</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -905,9 +922,9 @@ export default function ListScreen() {
         {/* Ma liste est partagée : icône + nombre. Un appui montre qui y a accès. */}
         {!readOnly && (granted.accepted.length > 0 || granted.pending.length > 0) && (
           <TouchableOpacity onPress={() => setGrantedOpen(true)} activeOpacity={0.8}
-            style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.terraSoft, borderRadius:TAILLES.boutonPetit / 2, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:10 }}>
-            <Ionicons name="people" size={15} color={THEME.terraDark} />
-            <Text style={{ marginLeft:6, fontWeight:'800', color:THEME.terraDark, fontSize: 13 }}>
+            style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.terraSoft, borderRadius:RAYON.bouton, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:8 }}>
+            <Ionicons name="people" size={16} color={THEME.terraDark} />
+            <Text style={{ marginLeft:8, ...TYPO.boutonPetit, color:THEME.terraDark, fontVariant:['tabular-nums'] }} numberOfLines={1}>
               {granted.accepted.length}
               {granted.pending.length > 0 ? ` (+${granted.pending.length})` : ''}
             </Text>
@@ -936,17 +953,17 @@ export default function ListScreen() {
           onSubmitEditing={() => addFromInput(true)}
         />
         <TouchableOpacity onPress={() => addFromInput(false)} activeOpacity={0.85} style={lstyles.addBtn}>
-          <Ionicons name="add" size={26} color="#1C1917" />
+          <Ionicons name="add" size={26} color={MARCHE.ink} />
         </TouchableOpacity>
       </View>
 
       {items.length > 0 && (
       <View style={lstyles.toolRow}>
         <TouchableOpacity onPress={toggleSelectAll} activeOpacity={0.8} style={[lstyles.pill, toutCoche && lstyles.pillOn]}>
-          <Text style={[lstyles.pillTxt, toutCoche && lstyles.pillTxtOn]}>{t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')}</Text>
+          <Text style={[lstyles.pillTxt, toutCoche && lstyles.pillTxtOn]} numberOfLines={1}>{t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')}</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={toggleStrikeAll} activeOpacity={0.8} style={[lstyles.pill, toutBarre && lstyles.pillOnDark]}>
-          <Text style={[lstyles.pillTxt, toutBarre && lstyles.pillTxtOn]}>{t('listScreen.strikeAll')}</Text>
+          <Text style={[lstyles.pillTxt, toutBarre && lstyles.pillTxtOn]} numberOfLines={1}>{t('listScreen.strikeAll')}</Text>
         </TouchableOpacity>
         {items.some(it => it && it.selected && !it.crossed) && (
           <TouchableOpacity onPress={() => {
@@ -959,8 +976,8 @@ export default function ListScreen() {
               }}
             ]);
           }} activeOpacity={0.8} style={lstyles.delPill}>
-            <Ionicons name="trash-outline" size={15} color={THEME.danger} />
-            <Text style={lstyles.delTxt}>{items.filter(it => it && it.selected && !it.crossed).length}</Text>
+            <Ionicons name="trash-outline" size={16} color={THEME.danger} />
+            <Text style={lstyles.delTxt} numberOfLines={1}>{items.filter(it => it && it.selected && !it.crossed).length}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -984,23 +1001,25 @@ export default function ListScreen() {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           sourceItems.length === 0 ? (
-            readOnly ? (
+            !readOnly && !listeLue ? (
+              <SqueletteListe />
+            ) : readOnly ? (
               <View style={lstyles.empty}>
-                <Text style={lstyles.emptyTitle}>{t('listScreen.noItems')}</Text>
-                <Text style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</Text>
+                <TexteEquilibre style={lstyles.emptyTitle}>{t('listScreen.noItems')}</TexteEquilibre>
+                <TexteEquilibre style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</TexteEquilibre>
               </View>
             ) : (
               <View style={videStyles.zone}>
-                <Text style={videStyles.titre}>{t('listScreen.videTitre')}</Text>
-                <Text style={videStyles.texte}>{t('listScreen.videTexte')}</Text>
+                <TexteEquilibre style={videStyles.titre}>{t('listScreen.videTitre')}</TexteEquilibre>
+                <TexteEquilibre style={videStyles.texte}>{t('listScreen.videTexte')}</TexteEquilibre>
                 <TouchableOpacity
                   onPress={() => allerA(navigation, 'menus')}
                   activeOpacity={0.85}
                   style={[videStyles.bouton, videStyles.boutonNoir]}
                   accessibilityRole="button"
                 >
-                  <Ionicons name="restaurant-outline" size={18} color={MARCHE.blanc} />
-                  <Text style={[videStyles.boutonTxt, { color: MARCHE.blanc }]}>{t('listScreen.videComposer')}</Text>
+                  <Ionicons name="restaurant-outline" size={18} color={MARCHE.surAccent} />
+                  <Text style={[videStyles.boutonTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>{t('listScreen.videComposer')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={ajouterEssentiels}
@@ -1009,7 +1028,7 @@ export default function ListScreen() {
                   accessibilityRole="button"
                 >
                   <Ionicons name="basket-outline" size={18} color={MARCHE.ink} />
-                  <Text style={videStyles.boutonTxt}>{t('listScreen.videEssentiels')}</Text>
+                  <Text style={videStyles.boutonTxt} numberOfLines={1}>{t('listScreen.videEssentiels')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={lancerScan}
@@ -1020,7 +1039,7 @@ export default function ListScreen() {
                   accessibilityState={{ busy: scanBusy }}
                 >
                   {scanBusy ? <ActivityIndicator size="small" color={MARCHE.ink} /> : <Ionicons name="scan-outline" size={18} color={MARCHE.ink} />}
-                  <Text style={videStyles.boutonTxt}>{t('listScreen.videScanner')}</Text>
+                  <Text style={videStyles.boutonTxt} numberOfLines={1}>{t('listScreen.videScanner')}</Text>
                 </TouchableOpacity>
               </View>
             )
@@ -1081,8 +1100,8 @@ export default function ListScreen() {
         DeviceEventEmitter.emit('PRODUCTS_RESET');
         allerA(navigation, 'products');
       }}>
-          <Ionicons name="bag-check-outline" size={20} color={MARCHE.blanc} />
-          <Text style={lstyles.ctaTxt}>{t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
+          <Ionicons name="bag-check-outline" size={18} color={MARCHE.surAccent} />
+          <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
         </TouchableOpacity>
         )}
       </View>
@@ -1092,11 +1111,11 @@ export default function ListScreen() {
       <Modal visible={switcherOpen} transparent animationType="fade" onRequestClose={() => setSwitcherOpen(false)}>
         <Pressable style={lstyles.modalBackdrop} onPress={() => setSwitcherOpen(false)}>
           <Pressable style={lstyles.modalBox} onPress={() => {}}>
-            <View style={{ flexDirection:'row', alignItems:'center', marginBottom:14 }}>
-              <Text style={[lstyles.modalTitle, { flex:1, marginBottom:0 }]}>{t('listScreen.chooseList', 'Choisir une liste')}</Text>
+            <View style={{ flexDirection:'row', alignItems:'center', marginBottom:12 }}>
+              <TexteEquilibre style={[lstyles.modalTitle, { flex:1, marginBottom:0 }]}>{t('listScreen.chooseList', 'Choisir une liste')}</TexteEquilibre>
               <TouchableOpacity onPress={() => setSwitcherOpen(false)} activeOpacity={0.7}
                 hitSlop={{ top:10, bottom:10, left:10, right:10 }}
-                style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center', marginLeft:10 }}>
+                style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center', marginLeft:8 }}>
                 <Ionicons name="close" size={18} color={THEME.muted} />
               </TouchableOpacity>
             </View>
@@ -1108,16 +1127,16 @@ export default function ListScreen() {
                 return (
                   <View key={l.id} style={{ flexDirection:'row', alignItems:'center', borderBottomWidth:1, borderBottomColor:THEME.border }}>
                     <TouchableOpacity onPress={() => switchOwnList(l.id)} activeOpacity={0.8}
-                      style={{ flexDirection:'row', alignItems:'center', paddingVertical:14, flex:1 }}>
+                      style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, flex:1 }}>
                       <Ionicons name="list" size={20} color={THEME.brandDark} />
                       <Text style={{ marginLeft:12, fontWeight: isActive ? '800' : '600', color:THEME.ink, flex:1 }} numberOfLines={1}>{l.name || t('tabs.myList')}</Text>
                       {isActive && <Ionicons name="checkmark" size={18} color={THEME.terra} />}
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={() => renameList(l)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:14 }}>
+                    <TouchableOpacity onPress={() => renameList(l)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:12 }}>
                       <Ionicons name="create-outline" size={18} color={THEME.muted} />
                     </TouchableOpacity>
                     {l.id !== DEFAULT_LIST_ID && (
-                      <TouchableOpacity onPress={() => deleteList(l.id)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:14 }}>
+                      <TouchableOpacity onPress={() => deleteList(l.id)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:12 }}>
                         <Ionicons name="trash-outline" size={18} color={THEME.danger} />
                       </TouchableOpacity>
                     )}
@@ -1125,7 +1144,7 @@ export default function ListScreen() {
                 );
               })}
               <TouchableOpacity onPress={createList} activeOpacity={0.8}
-                style={{ flexDirection:'row', alignItems:'center', paddingVertical:14 }}>
+                style={{ flexDirection:'row', alignItems:'center', paddingVertical:12 }}>
                 <Ionicons name="add-circle-outline" size={20} color={THEME.brand} />
                 <Text style={{ marginLeft:12, fontWeight:'700', color:THEME.brand, flex:1 }}>{t('listScreen.createList', 'Créer une liste')}</Text>
               </TouchableOpacity>
@@ -1133,10 +1152,10 @@ export default function ListScreen() {
               {/* --- Partagées avec moi --- */}
               {sharedLists.length > 0 && (
                 <>
-                  <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:14, marginBottom:2 }}>{t('listScreen.sharedWithMe', 'Partagées avec moi')}</Text>
+                  <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:12, marginBottom:2 }}>{t('listScreen.sharedWithMe', 'Partagées avec moi')}</Text>
                   {sharedLists.map((l) => (
                     <TouchableOpacity key={String(l.share_id)} onPress={() => { setViewingShareId(l.share_id); setSwitcherOpen(false); }} activeOpacity={0.8}
-                      style={{ flexDirection:'row', alignItems:'center', paddingVertical:14, borderBottomWidth:1, borderBottomColor:THEME.border }}>
+                      style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
                       <Ionicons name="people-outline" size={20} color={THEME.brandDark} />
                       <Text style={{ marginLeft:12, fontWeight:'600', color:THEME.ink, flex:1 }} numberOfLines={1}>{l.owner?.name || '-'}</Text>
                       {String(viewingShareId) === String(l.share_id) && <Ionicons name="checkmark" size={18} color={THEME.terra} />}
@@ -1195,41 +1214,41 @@ export default function ListScreen() {
                       </View>
                     )}
                     {!!(pu.bio && String(pu.bio).trim()) && (
-                      <Text style={{ fontSize: 13, color:THEME.muted, textAlign:'center', marginTop:14 }} numberOfLines={4}>{String(pu.bio).trim()}</Text>
+                      <TexteEquilibre style={{ fontSize: 13, color:THEME.muted, textAlign:'center', marginTop:12 }} numberOfLines={4}>{String(pu.bio).trim()}</TexteEquilibre>
                     )}
                   </>
                 )}
                 <TouchableOpacity
                   onPress={() => Linking.openURL(`https://pearlstreets.com/user-profile/share-profile-link?userName=${encodeURIComponent(pu.username || '')}`).catch(() => {})}
                   activeOpacity={0.8}
-                  style={{ alignSelf:'stretch', marginTop:20, height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput, alignItems:'center', justifyContent:'center' }}>
-                  <Text style={{ color:THEME.ink, fontWeight:'700', fontSize:14 }}>{t('listScreen.profileOpenFull', 'Voir le profil sur Pearl Streets')}</Text>
+                  style={{ alignSelf:'stretch', marginTop:24, height:TAILLES.bouton, borderRadius:RAYON.bouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput, alignItems:'center', justifyContent:'center' }}>
+                  <Text style={{ color:THEME.ink, ...TYPO.bouton }} numberOfLines={1}>{t('listScreen.profileOpenFull', 'Voir le profil sur Pearl Streets')}</Text>
                 </TouchableOpacity>
               </View>
             );
           })() : (
           <View style={lstyles.modalBox}>
-            <View style={{ flexDirection:'row', alignItems:'center', marginBottom:14 }}>
-              <Text style={[lstyles.modalTitle, { flex:1, marginBottom:0 }]}>{t('listScreen.grantedTitle', 'Qui a accès à ma liste')}</Text>
+            <View style={{ flexDirection:'row', alignItems:'center', marginBottom:12 }}>
+              <TexteEquilibre style={[lstyles.modalTitle, { flex:1, marginBottom:0 }]}>{t('listScreen.grantedTitle', 'Qui a accès à ma liste')}</TexteEquilibre>
               <TouchableOpacity onPress={() => setGrantedOpen(false)} activeOpacity={0.7}
                 hitSlop={{ top:10, bottom:10, left:10, right:10 }}
-                style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center', marginLeft:10 }}>
+                style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center', marginLeft:8 }}>
                 <Ionicons name="close" size={18} color={THEME.muted} />
               </TouchableOpacity>
             </View>
             <ScrollView style={{ maxHeight: 340 }}>
               {granted.accepted.length === 0 && granted.pending.length === 0 && (
-                <Text style={{ color:THEME.faint, paddingVertical:12 }}>{t('listScreen.grantedNobody', 'Personne pour le moment.')}</Text>
+                <TexteEquilibre style={{ color:THEME.faint, paddingVertical:12 }}>{t('listScreen.grantedNobody', 'Personne pour le moment.')}</TexteEquilibre>
               )}
               {granted.accepted.map((g) => (
-                <View key={`a-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:11, borderBottomWidth:1, borderBottomColor:THEME.border }}>
+                <View key={`a-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
                   <TouchableOpacity onPress={() => ouvrirProfilPartage(g.user)} activeOpacity={0.7} style={{ flex:1, flexDirection:'row', alignItems:'center' }}>
                   {g.user?.profileImage
                     ? <Image source={{ uri: g.user.profileImage }} style={lstyles.suggestAvatar} />
                     : <View style={[lstyles.suggestAvatar, { alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }]}>
                         <Ionicons name="person" size={16} color={THEME.brandDark} />
                       </View>}
-                  <View style={{ flex:1, marginLeft:10 }}>
+                  <View style={{ flex:1, marginLeft:12 }}>
                     <Text style={{ fontSize:14, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{g.user?.name || g.user?.username}</Text>
                     <Text style={{ fontSize: 13, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
                   </View>
@@ -1243,20 +1262,20 @@ export default function ListScreen() {
                       } catch {}
                     }}
                     activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize: 13 }}>{t('listScreen.revoke', 'Retirer')}</Text>
+                    <Text style={{ color:THEME.danger, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.revoke', 'Retirer')}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
               {granted.pending.length > 0 && (
-                <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:14, marginBottom:2 }}>
+                <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:12, marginBottom:2 }}>
                   {t('listScreen.grantedPending', 'En attente de réponse')}
                 </Text>
               )}
               {granted.pending.map((g) => (
-                <View key={`p-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:11 }}>
+                <View key={`p-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12 }}>
                   <TouchableOpacity onPress={() => ouvrirProfilPartage(g.user)} activeOpacity={0.7} style={{ flex:1, flexDirection:'row', alignItems:'center' }}>
                   <Ionicons name="time-outline" size={18} color={THEME.faint} />
-                  <Text style={{ flex:1, marginLeft:10, fontSize:14, color:THEME.muted }} numberOfLines={1}>@{g.user?.username}</Text>
+                  <Text style={{ flex:1, marginLeft:12, fontSize:14, color:THEME.muted }} numberOfLines={1}>@{g.user?.username}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={async () => {
@@ -1267,7 +1286,7 @@ export default function ListScreen() {
                       } catch {}
                     }}
                     activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize: 13 }}>{t('listScreen.revoke', 'Retirer')}</Text>
+                    <Text style={{ color:THEME.danger, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.revoke', 'Retirer')}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
@@ -1275,9 +1294,9 @@ export default function ListScreen() {
             <TouchableOpacity
               onPress={() => { setGrantedOpen(false); setTimeout(ouvrirPartage, 350); }}
               activeOpacity={0.8}
-              style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', marginTop:14, height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput }}>
-              <Ionicons name="person-add-outline" size={17} color={THEME.ink} />
-              <Text style={{ color:THEME.ink, fontWeight:'700', fontSize:14, marginLeft:8 }}>{t('listScreen.grantedAdd', 'Ajouter une personne')}</Text>
+              style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', marginTop:12, height:TAILLES.bouton, borderRadius:RAYON.bouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput }}>
+              <Ionicons name="person-add-outline" size={18} color={THEME.ink} />
+              <Text style={{ color:THEME.ink, ...TYPO.bouton, marginLeft:8 }} numberOfLines={1}>{t('listScreen.grantedAdd', 'Ajouter une personne')}</Text>
             </TouchableOpacity>
           </View>
           )}
@@ -1290,7 +1309,7 @@ export default function ListScreen() {
         <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setCreateListOpen(false)} />
           <View style={lstyles.modalBox}>
-            <Text style={lstyles.modalTitle}>{t('listScreen.newListTitle', 'Nouvelle liste')}</Text>
+            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.newListTitle', 'Nouvelle liste')}</TexteEquilibre>
             <TextInput
               ref={createInputRef}
               key={createListOpen ? 'cl-open' : 'cl-closed'}
@@ -1304,11 +1323,11 @@ export default function ListScreen() {
             />
             <View style={lstyles.modalRow}>
               <TouchableOpacity onPress={() => setCreateListOpen(false)} activeOpacity={0.8} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt}>{t('listScreen.cancel')}</Text>
+                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={confirmCreateList} activeOpacity={0.85} disabled={!newListName.trim()}
                 style={[lstyles.modalSave, { opacity: newListName.trim() ? 1 : 0.5 }]}>
-                <Text style={lstyles.modalSaveTxt}>{t('listScreen.create', 'Créer')}</Text>
+                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.create', 'Créer')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -1321,7 +1340,7 @@ export default function ListScreen() {
         <View style={lstyles.modalBackdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setRenameOpen(false)} />
           <View style={lstyles.modalBox}>
-            <Text style={lstyles.modalTitle}>{t('listScreen.renameListTitle', 'Renommer la liste')}</Text>
+            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.renameListTitle', 'Renommer la liste')}</TexteEquilibre>
             {renameOpen ? (
               <TextInput
                 ref={renameInputRef}
@@ -1336,11 +1355,11 @@ export default function ListScreen() {
             ) : null}
             <View style={lstyles.modalRow}>
               <TouchableOpacity onPress={() => setRenameOpen(false)} activeOpacity={0.8} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt}>{t('listScreen.cancel')}</Text>
+                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={confirmRenameList} activeOpacity={0.85} disabled={!renameName.trim()}
                 style={[lstyles.modalSave, { opacity: renameName.trim() ? 1 : 0.5 }]}>
-                <Text style={lstyles.modalSaveTxt}>{t('listScreen.save', 'Enregistrer')}</Text>
+                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.save', 'Enregistrer')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -1353,16 +1372,16 @@ export default function ListScreen() {
         <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setShareModalOpen(false)} />
           <View style={lstyles.modalBox}>
-            <Text style={lstyles.modalTitle}>{t('listScreen.shareTitle', 'Partager ma liste')}</Text>
-            <Text style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</Text>
+            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.shareTitle', 'Partager ma liste')}</TexteEquilibre>
+            <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</TexteEquilibre>
             {!isLoggedIn && (
               <TouchableOpacity activeOpacity={0.8} accessibilityRole="button"
                 onPress={() => { setShareModalOpen(false); setTimeout(() => DeviceEventEmitter.emit('OPEN_AUTH'), 350); }}
-                style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.brandSoft, borderRadius:12, padding:10, marginBottom:10 }}>
+                style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.brandSoft, borderRadius:12, padding:12, marginBottom:12 }}>
                 <Ionicons name="information-circle-outline" size={18} color={THEME.brandDark} style={{ marginRight:8 }} />
-                <Text style={{ flex:1, fontSize: 13, color:THEME.brandDark, fontWeight:'600' }}>
+                <TexteEquilibre style={{ flex:1, fontSize: 13, color:THEME.brandDark, fontWeight:'600' }}>
                   {t('listScreen.shareNeedsLogin', 'Connectez-vous pour pouvoir envoyer une demande de partage.')} {t('auth.loginBtn')}
-                </Text>
+                </TexteEquilibre>
               </TouchableOpacity>
             )}
             {shareModalOpen ? (
@@ -1391,7 +1410,7 @@ export default function ListScreen() {
                       : <View style={[lstyles.suggestAvatar, { alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.brandSoft }]}>
                           <Ionicons name="person" size={16} color={THEME.brandDark} />
                         </View>}
-                    <View style={{ flex: 1, marginLeft: 10 }}>
+                    <View style={{ flex: 1, marginLeft: 12 }}>
                       <Text style={{ fontSize: 14, fontWeight: '700', color: THEME.ink }} numberOfLines={1}>{u.display_name || u.firstName || u.username}</Text>
                       <Text style={{ fontSize: 13, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
                     </View>
@@ -1401,10 +1420,10 @@ export default function ListScreen() {
               </View>
             )}
             <TouchableOpacity activeOpacity={0.9} disabled={shareBusy}
-              style={[lstyles.cta, { marginTop:14 }, shareBusy && { opacity:0.5 }]}
+              style={[lstyles.cta, { marginTop:12 }, shareBusy && { opacity:0.5 }]}
               onPress={submitShareRequest}>
-              <Ionicons name="paper-plane-outline" size={18} color="#1C1917" />
-              <Text style={lstyles.ctaTxt}>{t('listScreen.sendRequest', 'Envoyer la demande')}</Text>
+              <Ionicons name="paper-plane-outline" size={18} color={MARCHE.surAccent} />
+              <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.sendRequest', 'Envoyer la demande')}</Text>
             </TouchableOpacity>
           </View>
         </KeyboardAvoidingView>
@@ -1425,14 +1444,14 @@ export default function ListScreen() {
                     onPress={() => { setUnit(unitPickerId, u); setUnitPickerId(null); }}
                     style={[lstyles.unitOpt, active && lstyles.unitOptOn]}
                   >
-                    <Text style={[lstyles.unitOptTxt, active && lstyles.unitOptTxtOn]}>{u === 'u' ? t('listScreen.unitPiece', 'u') : u}</Text>
+                    <Text style={[lstyles.unitOptTxt, active && lstyles.unitOptTxtOn]} numberOfLines={1}>{u === 'u' ? t('listScreen.unitPiece', 'u') : u}</Text>
                   </Pressable>
                 );
               })}
             </View>
-            <View style={[lstyles.modalRow, { marginTop: 14 }]}>
+            <View style={[lstyles.modalRow, { marginTop: 16 }]}>
               <Pressable onPress={() => setUnitPickerId(null)} style={[lstyles.modalCancel, { flex: 1, marginRight: 0 }]}>
-                <Text style={lstyles.modalCancelTxt}>{t('listScreen.cancel')}</Text>
+                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
               </Pressable>
             </View>
           </Pressable>
@@ -1444,7 +1463,7 @@ export default function ListScreen() {
         <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={closeEdit} />
           <View style={lstyles.modalBox}>
-            <Text style={lstyles.modalTitle}>{t('listScreen.editItem')}</Text>
+            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.editItem')}</TexteEquilibre>
             {editVisible ? (
             <TextInput
               ref={editInputRef}
@@ -1462,16 +1481,16 @@ export default function ListScreen() {
             ) : null}
             <View style={lstyles.modalRow}>
               <Pressable onPress={closeEdit} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt}>{t('listScreen.cancel')}</Text>
+                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
               </Pressable>
               <Pressable onPress={saveEdit} style={lstyles.modalSave}>
-                <Text style={lstyles.modalSaveTxt}>{t('listScreen.save')}</Text>
+                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.save')}</Text>
               </Pressable>
             </View>
             <Pressable onPress={deleteEditedItem} accessibilityRole="button"
-              style={{ marginTop:10, height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput }}>
-              <Ionicons name="trash-outline" size={16} color={THEME.danger} />
-              <Text style={{ marginLeft:6, color:THEME.danger, fontWeight:'700', fontSize:14 }}>{t('listScreen.deleteThisItem')}</Text>
+              style={{ marginTop:12, height:TAILLES.bouton, borderRadius:RAYON.bouton, flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput }}>
+              <Ionicons name="trash-outline" size={18} color={THEME.danger} />
+              <Text style={{ marginLeft:8, color:THEME.danger, ...TYPO.bouton }} numberOfLines={1}>{t('listScreen.deleteThisItem')}</Text>
             </Pressable>
           </View>
         </KeyboardAvoidingView>
@@ -1482,14 +1501,14 @@ export default function ListScreen() {
         <View style={lstyles.modalBackdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setScanArticles(null)} />
           <View style={lstyles.modalBox}>
-            <Text style={lstyles.modalTitle}>{t('listScreen.scanFoundTitle')}</Text>
+            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.scanFoundTitle')}</TexteEquilibre>
             <ScrollView style={{ maxHeight: 360 }} keyboardShouldPersistTaps="handled">
               {(scanArticles || []).map((a, i) => (
                 <Pressable key={a.key} accessibilityRole="checkbox" accessibilityState={{ checked: a.on }}
                   onPress={() => setScanArticles(prev => (prev || []).map(x => x.key === a.key ? { ...x, on: !x.on } : x))}
-                  style={[{ flexDirection:'row', alignItems:'center', paddingVertical:10 }, i < scanArticles.length - 1 && { borderBottomWidth:1, borderBottomColor:THEME.border }]}>
-                  <Ionicons name={a.on ? 'checkbox' : 'square-outline'} size={22} color={a.on ? MARCHE.noir : THEME.faint} />
-                  <Text style={{ flex:1, marginLeft:10, fontSize:15, color:THEME.ink }} numberOfLines={2}>{a.name}</Text>
+                  style={[{ flexDirection:'row', alignItems:'center', paddingVertical:12 }, i < scanArticles.length - 1 && { borderBottomWidth:1, borderBottomColor:THEME.border }]}>
+                  <Ionicons name={a.on ? 'checkbox' : 'square-outline'} size={22} color={a.on ? MARCHE.terra : THEME.faint} />
+                  <Text style={{ flex:1, marginLeft:12, fontSize:15, color:THEME.ink }} numberOfLines={2}>{a.name}</Text>
                   <Text style={{ marginLeft:8, fontSize:14, fontWeight:'600', color:THEME.ink }}>
                     {a.qty} {a.unit === 'u' ? t('listScreen.unitPiece', 'u') : a.unit}
                   </Text>
@@ -1498,11 +1517,11 @@ export default function ListScreen() {
             </ScrollView>
             <View style={lstyles.modalRow}>
               <Pressable onPress={() => setScanArticles(null)} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt}>{t('listScreen.cancel')}</Text>
+                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
               </Pressable>
               <Pressable onPress={ajouterScan} disabled={scanCoches.length === 0}
                 style={[lstyles.modalSave, { opacity: scanCoches.length > 0 ? 1 : 0.5 }]}>
-                <Text style={lstyles.modalSaveTxt}>{t('listScreen.scanAdd', { count: scanCoches.length })}</Text>
+                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.scanAdd', { count: scanCoches.length })}</Text>
               </Pressable>
             </View>
           </View>
@@ -1519,22 +1538,22 @@ export default function ListScreen() {
 
 // État vide de Ma Liste : titre serif, beaucoup d'air, un bouton noir plein et
 // deux boutons blancs à contour (jetons de components/ui/marche.js).
-const videStyles = StyleSheet.create({
-  zone: { flex: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge + 14, paddingVertical: 40 },
-  titre: { fontFamily: SERIF, fontSize: 24, color: MARCHE.ink, textAlign: 'center' },
-  texte: { fontSize: 15, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 10, marginBottom: 28 },
+const videStyles = creerStyles(() => ({
+  zone: { flex: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge + 12, paddingVertical: 40 },
+  titre: { fontWeight: '700', fontSize: 24, color: MARCHE.ink, textAlign: 'center' },
+  texte: { fontSize: 15, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 12, marginBottom: 24 },
   bouton: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: MARCHE.borderInput,
     backgroundColor: MARCHE.card,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     marginTop: 12,
   },
   boutonNoir: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir, marginTop: 0 },
-  boutonTxt: { fontSize: 15, fontWeight: '600', color: MARCHE.ink, marginLeft: 8 },
-});
+  boutonTxt: { ...TYPO.bouton, color: MARCHE.ink, marginLeft: 8 },
+}));

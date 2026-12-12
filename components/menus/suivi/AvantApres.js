@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import useT from '../useT';
 import { C, Carte, Titre, Etiquette, Bouton, Segments, SERIF } from './kit';
+import { RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { adressePhoto, nouvellePhoto, effacerPhoto } from './photosSuivi';
 import {
   MESURES,
@@ -26,6 +27,8 @@ import {
   ajouterPhoto,
   retirerPhoto,
 } from '../../../lib/menus/suivi';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const fmt = (n, lang) =>
   Number.isFinite(n) ? Number(n).toLocaleString(lang || 'fr', { maximumFractionDigits: 1 }) : '-';
@@ -44,11 +47,12 @@ function ChoixDate({ dates, valeur, onChange, lang }) {
           <TouchableOpacity
             key={d}
             onPress={() => onChange(d)}
+            hitSlop={{ top: 5, bottom: 5, left: 0, right: 0 }}
             style={[s.puce, on && s.puceOn]}
             accessibilityRole="button"
             accessibilityState={{ selected: on }}
           >
-            <Text style={[s.puceTxt, on && { color: C.blanc }]}>
+            <Text style={[s.puceTxt, on && { color: C.blanc }]} numberOfLines={1}>
               {new Date(`${d}T12:00:00`).toLocaleDateString(lang || 'fr', {
                 day: 'numeric',
                 month: 'short',
@@ -169,7 +173,7 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
                 {uri ? (
                   <Image source={{ uri }} style={s.photo} resizeMode="cover" />
                 ) : (
-                  <Text style={s.sansPhoto}>{t('suivi.sansPhoto')}</Text>
+                  <TexteEquilibre style={s.sansPhoto}>{t('suivi.sansPhoto')}</TexteEquilibre>
                 )}
               </TouchableOpacity>
             );
@@ -181,7 +185,7 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
             icone="camera-outline"
             label={t('suivi.prendrePhoto')}
             onPress={() => ajouter('camera')}
-            style={{ flex: 1, marginRight: 8 }}
+            style={{ flex: 1, marginRight: ESPACE.m }}
           />
           <Bouton
             petit
@@ -192,7 +196,7 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
             style={{ flex: 1 }}
           />
         </View>
-        <Text style={s.note}>{t('suivi.photoAide')}</Text>
+        <TexteEquilibre style={s.note}>{t('suivi.photoAide')}</TexteEquilibre>
       </Carte>
 
       <Carte>
@@ -212,7 +216,7 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
             </Text>
           </View>
         ))}
-        <Text style={s.note}>{t('suivi.unites')}</Text>
+        <TexteEquilibre style={s.note}>{t('suivi.unites')}</TexteEquilibre>
 
         {saisie ? (
           <View style={{ marginTop: 12 }}>
@@ -234,7 +238,7 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
                 petit
                 label={t('suivi.enregistrer')}
                 onPress={enregistrerSaisie}
-                style={{ flex: 1, marginRight: 8 }}
+                style={{ flex: 1, marginRight: ESPACE.m }}
               />
               <Bouton
                 petit
@@ -260,24 +264,24 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   puce: {
-    height: 34,
-    paddingHorizontal: 14,
-    borderRadius: 17,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: C.borderInput,
-    backgroundColor: C.blanc,
+    backgroundColor: C.card,
     justifyContent: 'center',
     marginRight: 8,
   },
   puceOn: { backgroundColor: C.noir, borderColor: C.noir },
-  puceTxt: { fontSize: 13, color: C.ink },
-  photos: { flexDirection: 'row', marginTop: 14, marginHorizontal: -5 },
+  puceTxt: { ...TYPO.boutonPetit, color: C.ink },
+  photos: { flexDirection: 'row', marginTop: ESPACE.m, marginHorizontal: -6 },
   photoCadre: {
     flex: 1,
     aspectRatio: 3 / 4,
-    marginHorizontal: 5,
+    marginHorizontal: 6,
     borderRadius: 12,
     backgroundColor: C.subtle,
     overflow: 'hidden',
@@ -285,31 +289,31 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   photo: { width: '100%', height: '100%' },
-  sansPhoto: { fontSize: 13, color: C.faint, textAlign: 'center', paddingHorizontal: 10 },
+  sansPhoto: { fontSize: 13, color: C.faint, textAlign: 'center', paddingHorizontal: ESPACE.s },
   boutons: { flexDirection: 'row', marginTop: 12 },
-  note: { fontSize: 12, color: C.faint, marginTop: 10 },
+  note: { fontSize: 12, color: C.faint, marginTop: ESPACE.s },
   tableTete: { flexDirection: 'row', paddingBottom: 8 },
   teteTxt: { fontSize: 12, color: C.faint, fontWeight: '600' },
   tableLigne: {
     flexDirection: 'row',
-    paddingVertical: 9,
+    paddingVertical: ESPACE.s,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: C.border,
   },
   cellNom: { flex: 1.6, fontSize: 14, color: C.ink },
   cell: { flex: 1, fontSize: 14, color: C.ink, textAlign: 'right' },
   saisie: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  saisieNom: { flex: 1, fontSize: 14, color: C.ink, fontFamily: SERIF },
+  saisieNom: { flex: 1, fontWeight: '700', fontSize: 14, color: C.ink },
   champ: {
     width: 110,
-    height: 44,
+    height: TAILLES.champ,
     borderWidth: 1,
     borderColor: C.borderInput,
-    borderRadius: 12,
+    borderRadius: RAYON.champ,
     paddingHorizontal: 12,
     fontSize: 15,
     color: C.ink,
-    backgroundColor: C.blanc,
+    backgroundColor: C.card,
     textAlign: 'right',
   },
-});
+}));

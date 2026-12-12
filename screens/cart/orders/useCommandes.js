@@ -7,6 +7,15 @@ import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProble
 import { Alert, Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KEY_ORDER_HISTORY } from "../../../lib/constants";
+import { MARCHE } from '../../../components/ui/marche';
+import { selonMode } from '../../../components/ui/apparence';
+
+// Couleurs de statut lisibles dans les deux modes (hex 6 chiffres : un suffixe d'opacité y est ajouté)
+const C_ALERTE = () => selonMode('#B45309', '#F2B630');
+const C_ERREUR = () => selonMode('#D92D20', '#EF4444');
+const C_OK = () => selonMode('#4F6B00', '#D7F25C');
+const C_LIVRAISON = () => selonMode('#C2410C', '#FB923C');
+const C_PROCHE = () => selonMode('#6D28D9', '#A78BFA');
 
 // Historique des commandes de l'appareil (KEY_ORDER_HISTORY) : écritures
 // en file d'attente (une seule à la fois, comme lib/menus/listBridge.js),
@@ -66,10 +75,18 @@ export function useCommandes(t) {
   // Vrai statut backend par order_id Marketplace (dont remboursement). Alimenté
   // au focus ; utilisé par getOrderStatus pour refléter le cycle de vie réel.
   const [marketplaceStatuses, setMarketplaceStatuses] = React.useState({});
+  // Vrai dès que des commandes sont lues sur l'appareil, ou que la première
+  // relecture serveur est finie : avant, « Mes commandes » montre un squelette
+  // au lieu de « Aucune commande ».
+  const [commandesChargees, setCommandesChargees] = React.useState(false);
   const loadOrders = React.useCallback(async () => {
     try {
       const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
-      if (raw) setOrders(JSON.parse(raw));
+      if (raw) {
+        const lues = JSON.parse(raw);
+        setOrders(lues);
+        if (Array.isArray(lues) && lues.length > 0) setCommandesChargees(true);
+      }
     } catch(e) {}
     // Relit les commandes du compte sur le serveur : leur VRAI statut
     // (remboursé/annulé/prête/terminée) remplace le statut simulé, et celles
@@ -86,6 +103,7 @@ export function useCommandes(t) {
         if (Array.isArray(fusion)) setOrders(fusion);
       }
     } catch(e) {}
+    setCommandesChargees(true);
   }, []);
   // Track delivery status from API for delivery orders
   const [deliveryStatuses, setDeliveryStatuses] = React.useState({});
@@ -310,22 +328,22 @@ export function useCommandes(t) {
         const has = (pred) => infos.some(pred);
         const isCollect = order.mode === 'collect';
         if (has(i => i.is_refunded || st(i) === 'refunded'))
-          return { step: -1, label: t('orderStatus.refunded', 'Remboursée'), color: '#6B7280', icon: 'arrow-undo-circle' };
+          return { step: -1, label: t('orderStatus.refunded', 'Remboursée'), color: MARCHE.muted, icon: 'arrow-undo-circle' };
         if (has(i => i.is_partially_refunded || st(i) === 'partially_refunded' || st(i) === 'partial_refunded'))
-          return { step: -1, label: t('orderStatus.partiallyRefunded', 'Partiellement remboursée'), color: '#F59E0B', icon: 'arrow-undo' };
+          return { step: -1, label: t('orderStatus.partiallyRefunded', 'Partiellement remboursée'), color: C_ALERTE(), icon: 'arrow-undo' };
         if (has(i => st(i) === 'cancelled' || st(i) === 'canceled'))
-          return { step: -1, label: t('orderStatus.cancelled'), color: '#EF4444', icon: 'close-circle' };
+          return { step: -1, label: t('orderStatus.cancelled'), color: C_ERREUR(), icon: 'close-circle' };
         if (has(i => st(i) === 'awaiting_payment'))
-          return { step: 0, label: t('orderStatus.awaitingPayment', 'En attente de paiement'), color: '#F59E0B', icon: 'time-outline' };
+          return { step: 0, label: t('orderStatus.awaitingPayment', 'En attente de paiement'), color: C_ALERTE(), icon: 'time-outline' };
         if (has(i => ['completed','fulfilled','delivered','picked_up','served','finished'].includes(st(i))))
-          return { step: 5, label: t('orderStatus.completed', 'Terminée'), color: '#059669', icon: 'checkmark-done' };
+          return { step: 5, label: t('orderStatus.completed', 'Terminée'), color: C_OK(), icon: 'checkmark-done' };
         if (has(i => ['processing','ready','prete','prêt'].includes(st(i))))
           return isCollect
-            ? { step: 2, label: t('orderStatus.ready'), color: '#059669', icon: 'bag-handle' }
-            : { step: 3, label: t('orderStatus.onTheWay'), color: '#F97316', icon: 'bicycle' };
+            ? { step: 2, label: t('orderStatus.ready'), color: C_OK(), icon: 'bag-handle' }
+            : { step: 3, label: t('orderStatus.onTheWay'), color: C_LIVRAISON(), icon: 'bicycle' };
         if (has(i => st(i) === 'accepted'))
-          return { step: 1, label: t('orderStatus.preparing'), color: '#F59E0B', icon: 'storefront' };
-        return { step: 0, label: t('orderStatus.confirmed'), color: '#059669', icon: 'checkmark-circle' };
+          return { step: 1, label: t('orderStatus.preparing'), color: C_ALERTE(), icon: 'storefront' };
+        return { step: 0, label: t('orderStatus.confirmed'), color: C_OK(), icon: 'checkmark-circle' };
       }
     }
     // For delivery orders, check real delivery status from API
@@ -342,11 +360,11 @@ export function useCommandes(t) {
     const elapsed = Date.now() - (order.id || Date.parse(order.date) || 0);
     const minutes = elapsed / 60000;
     const isCollect = order.mode === 'collect';
-    if (minutes < 5) return { step: 0, label: t('orderStatus.confirmed'), color: '#059669', icon: 'checkmark-circle' };
-    if (minutes < 15) return { step: 1, label: t('orderStatus.preparing'), color: '#F59E0B', icon: 'storefront' };
-    if (minutes < 30) return { step: 2, label: isCollect ? t('orderStatus.ready') : t('orderStatus.onTheWay'), color: isCollect ? '#059669' : '#F97316', icon: isCollect ? 'bag-handle' : 'bicycle' };
-    if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: '#8B5CF6', icon: isCollect ? 'walk' : 'location' };
-    return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: '#059669', icon: 'checkmark-done' };
+    if (minutes < 5) return { step: 0, label: t('orderStatus.confirmed'), color: C_OK(), icon: 'checkmark-circle' };
+    if (minutes < 15) return { step: 1, label: t('orderStatus.preparing'), color: C_ALERTE(), icon: 'storefront' };
+    if (minutes < 30) return { step: 2, label: isCollect ? t('orderStatus.ready') : t('orderStatus.onTheWay'), color: isCollect ? C_OK() : C_LIVRAISON(), icon: isCollect ? 'bag-handle' : 'bicycle' };
+    if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: C_PROCHE(), icon: isCollect ? 'walk' : 'location' };
+    return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: C_OK(), icon: 'checkmark-done' };
   };
-  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, getOrderStatus, arrivee, signalerArrivee };
+  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, getOrderStatus, arrivee, signalerArrivee };
 }

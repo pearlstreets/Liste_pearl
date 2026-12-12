@@ -1,12 +1,12 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android (voir le fichier).
 import Modal from "../../components/DeuxEcrans";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { MARCHE, SERIF, TAILLES } from "../../components/ui/marche";
+import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { loginUser, registerUser, checkEmailAvailable, checkUsernameAvailable } from "../../services/auth";
 import { createAddress } from "../../services/addresses";
@@ -18,13 +18,15 @@ import { KEY_RESTER_CONNECTE } from "./session";
 import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import { creerStyles } from '../../components/ui/apparence';
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
-const authStyles = StyleSheet.create({
+const authStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
 
   // Top bar (back / close)
-  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingTop: 60, paddingBottom: 4, minHeight: 46 },
-  topBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 60, paddingBottom: 4, minHeight: 46 },
+  topBtn: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
 
   // Scroll body
   // Pas de justifyContent:'center' : dès que le formulaire dépasse la hauteur
@@ -32,54 +34,54 @@ const authStyles = StyleSheet.create({
   // ET en bas, donnant l'impression que le bouton était coupé. Le contenu part
   // du haut et défile normalement. paddingBottom : le sélecteur de langue est
   // FIXE en bas de l'écran, hors du ScrollView.
-  scrollBody: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 40 },
+  scrollBody: { flexGrow: 1, paddingHorizontal: TAILLES.marge, paddingTop: 24, paddingBottom: 40 },
 
   // Brand header
-  brandHeader: { alignItems: 'center', marginBottom: 28 },
+  brandHeader: { alignItems: 'center', marginBottom: 24 },
   // Inscription : en-tete plus compact pour que « Continuer » tienne a l'ecran.
   scrollBodySignup: { paddingTop: 8 },
   brandHeaderSignup: { marginBottom: 16 },
-  brandLogoSignup: { width: 52, height: 52, borderRadius: 16, marginBottom: 10 },
+  brandLogoSignup: { width: 52, height: 52, borderRadius: 16, marginBottom: 12 },
   brandLogo: { width: 72, height: 72, borderRadius: 24, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16, ...THEME.shadow },
-  brandTitle: { fontSize: 26, fontFamily: SERIF, fontWeight: '600', color: THEME.ink, letterSpacing: -0.5, textAlign: 'center' },
+  brandTitle: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40, textAlign: 'center' },
   brandSubtitle: { fontSize: 13, color: THEME.muted, marginTop: 6, textAlign: 'center', lineHeight: 19, fontWeight: '600' },
 
   // Error banner
-  errorBanner: { backgroundColor: THEME.dangerSoft, borderRadius: 16, padding: 14, marginBottom: 18, flexDirection: 'row', alignItems: 'center' },
+  errorBanner: { backgroundColor: THEME.dangerSoft, borderRadius: 16, padding: 16, marginBottom: 16, flexDirection: 'row', alignItems: 'center' },
   errorTxt: { color: THEME.danger, fontSize: 13, marginLeft: 8, flex: 1, fontWeight: '600' },
-  successBanner: { backgroundColor: THEME.brandSoft, borderRadius: 16, padding: 14, marginBottom: 18, flexDirection: 'row', alignItems: 'center' },
+  successBanner: { backgroundColor: THEME.brandSoft, borderRadius: 16, padding: 16, marginBottom: 16, flexDirection: 'row', alignItems: 'center' },
   successTxt: { color: THEME.brandDark, fontSize: 13, marginLeft: 8, flex: 1, fontWeight: '600' },
   forgotLink: { alignSelf: 'flex-end', paddingVertical: 6, marginTop: 4 },
 
   // Form fields
-  fieldGroup: { marginBottom: 14 },
+  fieldGroup: { marginBottom: 16 },
   fieldLabel: { fontSize: 13, fontWeight: '600', color: THEME.muted, marginBottom: 6 },
-  field: { height: TAILLES.champ, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, paddingHorizontal: 16, fontSize: 15, color: THEME.ink, borderWidth: 1, borderColor: THEME.border },
+  field: { height: TAILLES.champ, backgroundColor: THEME.card, borderRadius: RAYON.champ, paddingHorizontal: 16, fontSize: 15, color: THEME.ink, borderWidth: 1, borderColor: THEME.border },
   // Erreur affichée SOUS le champ concerné + bordure rouge sur le champ.
   fieldError: { color: THEME.danger, fontSize: 13, fontWeight: '600', marginTop: 6, lineHeight: 17 },
   fieldInvalid: { borderWidth: 1, borderColor: THEME.danger },
-  pwdRow: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border },
+  pwdRow: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, backgroundColor: THEME.card, borderRadius: RAYON.champ, borderWidth: 1, borderColor: THEME.border },
   pwdInput: { flex: 1, height: TAILLES.champ - 2, paddingHorizontal: 16, fontSize: 15, color: THEME.ink },
-  pwdEye: { paddingHorizontal: 14, height: TAILLES.champ - 2, alignItems: 'center', justifyContent: 'center' },
-  stayRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginTop: 12, paddingVertical: 4 },
-  stayBox: { width: 20, height: 20, borderRadius: 5, borderWidth: 1.5, borderColor: THEME.faint, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
+  pwdEye: { paddingHorizontal: 16, height: TAILLES.champ - 2, alignItems: 'center', justifyContent: 'center' },
+  stayRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginTop: 12, minHeight: 44 },
+  stayBox: { width: 26, height: 26, flexShrink: 0, borderRadius: 8, borderWidth: 2, borderColor: MARCHE.caseVide, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
   stayBoxOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   stayTxt: { marginLeft: 10, fontSize: 14, color: THEME.ink },
 
   // Primary button
-  primaryBtn: { height: TAILLES.bouton, borderRadius: TAILLES.rayonBouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', marginTop: 10, marginBottom: 4 },
+  primaryBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', marginTop: 12, marginBottom: 4 },
   primaryBtnDisabled: { opacity: 0.45 },
-  primaryBtnTxt: { color: MARCHE.blanc, fontWeight: '600', fontSize: 16 },
+  primaryBtnTxt: { ...TYPO.bouton, color: MARCHE.blanc },
 
   // Toggle-mode link
-  toggleLink: { alignItems: 'center', paddingVertical: 18 },
+  toggleLink: { alignItems: 'center', paddingVertical: 16 },
   toggleTxt: { color: THEME.muted, fontSize: 15, fontWeight: '600' },
   toggleTxtBrand: { color: THEME.terraDark, fontWeight: '600', fontSize: 15 },
 
   // Progress steps (inscription 2 étapes)
-  stepRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'center', marginHorizontal: 24, marginBottom: 22, marginTop: 4 },
+  stepRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'center', marginHorizontal: 24, marginBottom: 24, marginTop: 4 },
   stepItem: { alignItems: 'center', width: 120 },
-  stepDot: { width: 30, height: 30, borderRadius: 15, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: THEME.border },
+  stepDot: { width: 30, height: 30, flexShrink: 0, borderRadius: 15, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: THEME.border },
   stepDotActive: { backgroundColor: THEME.card, borderColor: MARCHE.vert },
   stepDotTxt: { fontSize: 14, fontWeight: '600', color: THEME.muted },
   stepDotTxtActive: { color: THEME.ink },
@@ -89,49 +91,49 @@ const authStyles = StyleSheet.create({
 
   // Genre (segmented)
   genderRow: { flexDirection: 'row', gap: 8 },
-  genderChip: { flex: 1, height: TAILLES.champ, borderRadius: 999, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
+  genderChip: { flex: 1, height: TAILLES.champ, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
   genderChipActive: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  genderChipTxt: { fontSize: 15, fontWeight: '700', color: THEME.muted },
+  genderChipTxt: { ...TYPO.boutonPetit, color: THEME.muted },
   genderChipTxtActive: { color: MARCHE.blanc },
 
   // Téléphone + indicatif
   phoneRow: { flexDirection: 'row', alignItems: 'center' },
-  dialBtn: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, paddingHorizontal: 12, borderRadius: TAILLES.rayonCarte, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, gap: 6 },
+  dialBtn: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, paddingHorizontal: 16, borderRadius: RAYON.champ, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, gap: 6 },
   dialFlag: { fontSize: 18 },
   dialTxt: { fontSize: 15, fontWeight: '700', color: THEME.ink },
 
   // Pays (adresse)
-  countryBtn: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, paddingHorizontal: 14, borderRadius: TAILLES.rayonCarte, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, gap: 8 },
+  countryBtn: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, paddingHorizontal: 16, borderRadius: RAYON.champ, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, gap: 8 },
   countryBtnTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink },
 
   // Dropdown de suggestions d'adresse (autocomplétion Photon)
-  suggestBox: { marginTop: 6, backgroundColor: THEME.card, borderRadius: 16, borderWidth: 1, borderColor: THEME.border, overflow: 'hidden' },
-  suggestRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 12, paddingVertical: 11 },
+  suggestBox: { marginTop: 8, backgroundColor: THEME.card, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, overflow: 'hidden' },
+  suggestRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 12, paddingVertical: 12 },
 
   // Language picker button
-  langBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 24, marginTop: 16, marginBottom: 24, height: TAILLES.boutonPetit, borderRadius: TAILLES.rayonBouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
-  langBtnTxt: { fontSize: 14, fontWeight: '700', color: THEME.ink, marginLeft: 8 },
+  langBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 24, marginTop: 16, marginBottom: 24, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
+  langBtnTxt: { ...TYPO.boutonPetit, color: THEME.ink, marginLeft: 8 },
   // Android (pliable plie) : marges reduites pour que « Continuer » ne soit pas coupe
   // au-dessus de la barre de langue ; la SafeAreaView du bas ajoute deja la barre de navigation.
   langBtnAndroid: { marginTop: 8, marginBottom: 8 },
 
   // Language picker modal
-  langBackdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,0.45)', justifyContent: 'flex-end' },
+  langBackdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   langSheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '62%', paddingBottom: 36 },
   langHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 10, marginBottom: 4 },
-  langHeadRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: THEME.border },
-  langHeadTitle: { fontSize: 18, fontFamily: SERIF, fontWeight: '600', color: THEME.ink, letterSpacing: -0.3 },
-  langClose: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
-  langRow: { flexDirection: 'row', alignItems: 'center', minHeight: TAILLES.champ, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 16, marginBottom: 4 },
+  langHeadRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
+  langHeadTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, letterSpacing: -0.3 },
+  langClose: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
+  langRow: { flexDirection: 'row', alignItems: 'center', minHeight: TAILLES.champ, paddingVertical: 12, paddingHorizontal: 16, borderRadius: RAYON.bouton, marginBottom: 4 },
   langRowActive: { backgroundColor: THEME.subtle },
-  langFlag: { fontSize: 24, marginRight: 14 },
+  langFlag: { fontSize: 24, marginRight: 12 },
   langLabel: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink },
   langLabelActive: { fontWeight: '600', color: THEME.ink },
   // « Continuer avec Pearl Streets » puis séparateur avant le formulaire e-mail.
-  psSeparateur: { flexDirection: 'row', alignItems: 'center', marginTop: 18, marginBottom: 6 },
+  psSeparateur: { flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8 },
   psTrait: { flex: 1, height: 1, backgroundColor: THEME.border },
-  psOu: { marginHorizontal: 10, color: THEME.muted, fontSize: 13, fontWeight: '600' },
-});
+  psOu: { marginHorizontal: 12, color: THEME.muted, fontSize: 13, fontWeight: '600' },
+}));
 
 // Pliable : au pliage, la page de connexion est rendue ailleurs dans l'arbre
 // (moitie droite ou Modal plein ecran) et donc remontee. Le choix connexion /
@@ -354,21 +356,21 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       <ScrollView contentContainerStyle={[authStyles.scrollBody, !isLogin && authStyles.scrollBodySignup]} keyboardShouldPersistTaps="handled">
         <View style={[authStyles.brandHeader, !isLogin && authStyles.brandHeaderSignup]}>
           <Image source={require('../../assets/icon.png')} style={[authStyles.brandLogo, !isLogin && authStyles.brandLogoSignup]} resizeMode="cover" />
-          <Text style={authStyles.brandTitle}>Pearl List</Text>
-          <Text style={authStyles.brandSubtitle}>
+          <Text numberOfLines={1} style={authStyles.brandTitle}>Pearl List</Text>
+          <TexteEquilibre style={authStyles.brandSubtitle}>
             {isLogin && oubli ? t('auth.forgotTitle', 'Réinitialiser votre mot de passe') : isLogin ? (t('auth.pearlLoginHint', 'Connectez-vous avec votre compte Pearl Streets ou Marketplace')) : (t('auth.pearlSignupHint', 'Créez un compte, utilisable sur l\'app et le site Marketplace'))}
-          </Text>
+          </TexteEquilibre>
         </View>
         {error && !(isLogin && oubli) ? (
           <View style={authStyles.errorBanner}>
             <Ionicons name="alert-circle" size={18} color={THEME.danger} />
-            <Text style={authStyles.errorTxt}>{error}</Text>
+            <TexteEquilibre style={authStyles.errorTxt}>{error}</TexteEquilibre>
           </View>
         ) : null}
         {succes && isLogin && !oubli ? (
           <View style={authStyles.successBanner}>
             <Ionicons name="checkmark-circle" size={18} color={THEME.brandDark} />
-            <Text style={authStyles.successTxt}>{succes}</Text>
+            <TexteEquilibre style={authStyles.successTxt}>{succes}</TexteEquilibre>
           </View>
         ) : null}
         {isLogin && !oubli ? (
@@ -416,16 +418,16 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
               </View>
               <TouchableOpacity onPress={basculerResterConnecte} style={authStyles.stayRow} activeOpacity={0.7} accessibilityRole="checkbox" accessibilityState={{ checked: resterConnecte }}>
                 <View style={[authStyles.stayBox, resterConnecte && authStyles.stayBoxOn]}>
-                  {resterConnecte ? <Ionicons name="checkmark" size={14} color="#FFFFFF" /> : null}
+                  {resterConnecte ? <Ionicons name="checkmark" size={16} color={MARCHE.surAccent} /> : null}
                 </View>
-                <Text style={authStyles.stayTxt}>{t('auth.stayConnected', 'Rester connecté')}</Text>
+                <Text numberOfLines={1} style={authStyles.stayTxt}>{t('auth.stayConnected', 'Rester connecté')}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => { setError(''); setSucces(''); setOubli(1); }} style={authStyles.forgotLink} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 8, right: 8 }}>
                 <Text style={authStyles.toggleTxtBrand}>{t('auth.forgotPassword', 'Mot de passe oublié ?')}</Text>
               </TouchableOpacity>
             </View>
             <TouchableOpacity onPress={handleLogin} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-              {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.loginBtn')}</Text>}
+              {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.loginBtn')}</Text>}
             </TouchableOpacity>
           </>
         ) : (
@@ -434,16 +436,16 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
             <View style={authStyles.stepRow}>
               <View style={authStyles.stepItem}>
                 <View style={[authStyles.stepDot, step >= 1 && authStyles.stepDotActive]}>
-                  {step > 1 ? <Ionicons name="checkmark" size={14} color="#1C1917" /> : <Text style={[authStyles.stepDotTxt, step >= 1 && authStyles.stepDotTxtActive]}>1</Text>}
+                  {step > 1 ? <Ionicons name="checkmark" size={14} color={MARCHE.surAccent} /> : <Text style={[authStyles.stepDotTxt, step >= 1 && authStyles.stepDotTxtActive]}>1</Text>}
                 </View>
-                <Text style={[authStyles.stepLabel, step === 1 && authStyles.stepLabelActive]}>{t('auth.stepAuth', 'Authentification')}</Text>
+                <Text numberOfLines={1} style={[authStyles.stepLabel, step === 1 && authStyles.stepLabelActive]}>{t('auth.stepAuth', 'Authentification')}</Text>
               </View>
               <View style={authStyles.stepLine} />
               <View style={authStyles.stepItem}>
                 <View style={[authStyles.stepDot, step >= 2 && authStyles.stepDotActive]}>
                   <Text style={[authStyles.stepDotTxt, step >= 2 && authStyles.stepDotTxtActive]}>2</Text>
                 </View>
-                <Text style={[authStyles.stepLabel, step === 2 && authStyles.stepLabelActive]}>{t('auth.stepDetails', 'Détails personnels')}</Text>
+                <Text numberOfLines={1} style={[authStyles.stepLabel, step === 2 && authStyles.stepLabelActive]}>{t('auth.stepDetails', 'Détails personnels')}</Text>
               </View>
             </View>
 
@@ -452,7 +454,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('profile.email', 'Adresse e-mail')}</Text>
                   <TextInput value={email} onChangeText={(v) => { setEmail(v); clearFE('email'); }} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={THEME.faint} keyboardType="email-address" autoCapitalize="none" returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscMdpRef.current?.focus()} style={[authStyles.field, fieldErr.email && authStyles.fieldInvalid]} />
-                  {fieldErr.email ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.email}</Text> : null}
+                  {fieldErr.email ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.email}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('auth.password', 'Mot de passe')}</Text>
@@ -462,7 +464,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                       <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                     </TouchableOpacity>
                   </View>
-                  {fieldErr.password ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.password}</Text> : null}
+                  {fieldErr.password ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.password}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('auth.confirmPassword', 'Confirmer le mot de passe')}</Text>
@@ -472,16 +474,16 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                       <Ionicons name={showConfirmPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                     </TouchableOpacity>
                   </View>
-                  {fieldErr.confirmPwd ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.confirmPwd}</Text> : null}
+                  {fieldErr.confirmPwd ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.confirmPwd}</TexteEquilibre> : null}
                 </View>
                 {/* Rappel de la règle : masqué si l'erreur rouge dit déjà la même chose. */}
                 {!fieldErr.password ? (
-                  <Text numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: -4, marginBottom: 10, lineHeight: 17 }}>
+                  <TexteEquilibre numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: -4, marginBottom: 12, lineHeight: 17 }}>
                     {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
-                  </Text>
+                  </TexteEquilibre>
                 ) : null}
                 <TouchableOpacity onPress={goToStep2} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
+                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
                 </TouchableOpacity>
               </>
             ) : (
@@ -495,26 +497,26 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                       { key: 'other', label: t('auth.genderOther', 'Autre') },
                     ].map(g => (
                       <TouchableOpacity key={g.key} onPress={() => { setGender(g.key); clearFE('gender'); }} activeOpacity={0.8} style={[authStyles.genderChip, gender === g.key && authStyles.genderChipActive]}>
-                        <Text style={[authStyles.genderChipTxt, gender === g.key && authStyles.genderChipTxtActive]}>{g.label}</Text>
+                        <Text numberOfLines={1} style={[authStyles.genderChipTxt, gender === g.key && authStyles.genderChipTxtActive]}>{g.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
-                  {fieldErr.gender ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.gender}</Text> : null}
+                  {fieldErr.gender ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.gender}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('profile.pseudo', 'Pseudo utilisateur')}</Text>
                   <TextInput value={pseudo} onChangeText={(v) => { setPseudo(v); clearFE('pseudo'); }} placeholder={t('profile.pseudoPlaceholder')} placeholderTextColor={THEME.faint} autoCapitalize="none" style={[authStyles.field, fieldErr.pseudo && authStyles.fieldInvalid]} />
-                  {fieldErr.pseudo ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.pseudo}</Text> : null}
+                  {fieldErr.pseudo ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.pseudo}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('profile.firstName', 'Prénom')}</Text>
                   <TextInput value={prenom} onChangeText={(v) => { setPrenom(v); clearFE('prenom'); }} placeholder={t('profile.firstNamePlaceholder')} placeholderTextColor={THEME.faint} style={[authStyles.field, fieldErr.prenom && authStyles.fieldInvalid]} />
-                  {fieldErr.prenom ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.prenom}</Text> : null}
+                  {fieldErr.prenom ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.prenom}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('profile.lastName', 'Nom')}</Text>
                   <TextInput value={nom} onChangeText={(v) => { setNom(v); clearFE('nom'); }} placeholder={t('profile.lastNamePlaceholder')} placeholderTextColor={THEME.faint} style={[authStyles.field, fieldErr.nom && authStyles.fieldInvalid]} />
-                  {fieldErr.nom ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.nom}</Text> : null}
+                  {fieldErr.nom ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.nom}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('auth.dob', 'Date de naissance')}</Text>
@@ -524,25 +526,25 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                     </Text>
                     <Ionicons name="calendar-outline" size={18} color={THEME.muted} />
                   </TouchableOpacity>
-                  {fieldErr.dob ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.dob}</Text> : null}
+                  {fieldErr.dob ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.dob}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('auth.phone', 'Téléphone')}</Text>
                   <View style={authStyles.phoneRow}>
                     <TouchableOpacity onPress={() => setCountryPickerFor('phone')} activeOpacity={0.8} style={authStyles.dialBtn}>
                       <Text style={authStyles.dialFlag}>{findCountry(dialCountryCode).flag}</Text>
-                      <Text style={authStyles.dialTxt}>{dialCode}</Text>
+                      <Text numberOfLines={1} style={authStyles.dialTxt}>{dialCode}</Text>
                       <Ionicons name="chevron-down" size={14} color={THEME.muted} />
                     </TouchableOpacity>
                     <TextInput value={phone} onChangeText={(v) => { setPhone(v); clearFE('phone'); }} placeholder={t('auth.phonePlaceholder', 'Numéro de téléphone')} placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[authStyles.field, { flex: 1, marginLeft: 8 }, fieldErr.phone && authStyles.fieldInvalid]} />
                   </View>
-                  {fieldErr.phone ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.phone}</Text> : null}
+                  {fieldErr.phone ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.phone}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('auth.address', 'Adresse')}</Text>
                   <TouchableOpacity onPress={() => setCountryPickerFor('address')} activeOpacity={0.8} style={authStyles.countryBtn}>
                     <Text style={authStyles.dialFlag}>{(COUNTRIES.find(c => c.name === addrCountry) || COUNTRIES[0]).flag}</Text>
-                    <Text style={authStyles.countryBtnTxt}>{t('countries.' + (COUNTRIES.find(c => c.name === addrCountry)?.code || ''), { defaultValue: addrCountry })}</Text>
+                    <Text numberOfLines={1} style={authStyles.countryBtnTxt}>{t('countries.' + (COUNTRIES.find(c => c.name === addrCountry)?.code || ''), { defaultValue: addrCountry })}</Text>
                     <Ionicons name="chevron-down" size={14} color={THEME.muted} />
                   </TouchableOpacity>
                   <TextInput value={addrLine} onChangeText={onAddrLineChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} autoCorrect={false} style={[authStyles.field, { marginTop: 8 }]} />
@@ -561,10 +563,10 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                     <TextInput value={addrPostal} onChangeText={setAddrPostal} placeholder={t('auth.postalCode', 'Code postal')} placeholderTextColor={THEME.faint} style={[authStyles.field, { width: 120, marginRight: 8 }]} />
                     <TextInput value={addrCity} onChangeText={(v) => { setAddrCity(v); clearFE('address'); }} placeholder={t('auth.city', 'Ville')} placeholderTextColor={THEME.faint} style={[authStyles.field, { flex: 1 }, fieldErr.address && authStyles.fieldInvalid]} />
                   </View>
-                  {fieldErr.address ? <Text numberOfLines={2} style={authStyles.fieldError}>{fieldErr.address}</Text> : null}
+                  {fieldErr.address ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.address}</TexteEquilibre> : null}
                 </View>
                 <TouchableOpacity onPress={handleSignup} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
+                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => { setStep(1); setError(''); setFieldErr({}); }} style={authStyles.toggleLink} activeOpacity={0.7}>
                   <Text style={authStyles.toggleTxt}>{t('auth.backToStep1', 'Retour à l\'étape précédente')}</Text>
@@ -594,8 +596,8 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       {!isLogin && (
         <SafeAreaView edges={['bottom']} style={{ backgroundColor: THEME.bg }}>
           <TouchableOpacity onPress={() => setLangVisible(true)} style={[authStyles.langBtn, Platform.OS === 'android' && authStyles.langBtnAndroid]} activeOpacity={0.7}>
-            <Ionicons name="globe-outline" size={18} color={THEME.muted} />
-            <Text style={authStyles.langBtnTxt}>{LANGUAGES.find(l => l.code === i18nAuth.language)?.flag || '🌐'} {LANGUAGES.find(l => l.code === i18nAuth.language)?.label || 'Language'}</Text>
+            <Ionicons name="globe-outline" size={16} color={THEME.muted} />
+            <Text numberOfLines={1} style={authStyles.langBtnTxt}>{LANGUAGES.find(l => l.code === i18nAuth.language)?.flag || '🌐'} {LANGUAGES.find(l => l.code === i18nAuth.language)?.label || 'Language'}</Text>
           </TouchableOpacity>
         </SafeAreaView>
       )}
@@ -615,7 +617,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
           <View style={authStyles.langSheet}>
             <View style={authStyles.langHandle} />
             <View style={authStyles.langHeadRow}>
-              <Text style={authStyles.langHeadTitle}>{countryPickerFor === 'phone' ? t('auth.selectDialCode', 'Indicatif téléphonique') : t('auth.selectCountry', 'Pays')}</Text>
+              <Text numberOfLines={1} style={authStyles.langHeadTitle}>{countryPickerFor === 'phone' ? t('auth.selectDialCode', 'Indicatif téléphonique') : t('auth.selectCountry', 'Pays')}</Text>
               <TouchableOpacity onPress={() => setCountryPickerFor(null)} style={authStyles.langClose} activeOpacity={0.7}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
@@ -637,9 +639,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                     style={[authStyles.langRow, selected && authStyles.langRowActive]}
                   >
                     <Text style={authStyles.langFlag}>{c.flag}</Text>
-                    <Text style={[authStyles.langLabel, selected && authStyles.langLabelActive]}>{t('countries.' + c.code, { defaultValue: c.name })}</Text>
-                    {countryPickerFor === 'phone' && <Text style={authStyles.dialTxt}>{c.dial}</Text>}
-                    {selected && <Ionicons name="checkmark-circle" size={20} color={THEME.brand} style={{ marginLeft: 8 }} />}
+                    <Text numberOfLines={1} style={[authStyles.langLabel, selected && authStyles.langLabelActive]}>{t('countries.' + c.code, { defaultValue: c.name })}</Text>
+                    {countryPickerFor === 'phone' && <Text numberOfLines={1} style={authStyles.dialTxt}>{c.dial}</Text>}
+                    {selected && <Ionicons name="checkmark-circle" size={20} color={THEME.terra} style={{ marginLeft: 8 }} />}
                   </TouchableOpacity>
                 );
               }}
@@ -654,7 +656,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
           <View style={authStyles.langSheet}>
             <View style={authStyles.langHandle} />
             <View style={authStyles.langHeadRow}>
-              <Text style={authStyles.langHeadTitle}>{t('profile.language', 'Langue')}</Text>
+              <Text numberOfLines={1} style={authStyles.langHeadTitle}>{t('profile.language', 'Langue')}</Text>
               <TouchableOpacity onPress={() => setLangVisible(false)} style={authStyles.langClose} activeOpacity={0.7}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
@@ -670,8 +672,8 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   style={[authStyles.langRow, i18nAuth.language === lang.code && authStyles.langRowActive]}
                 >
                   <Text style={authStyles.langFlag}>{lang.flag}</Text>
-                  <Text style={[authStyles.langLabel, i18nAuth.language === lang.code && authStyles.langLabelActive]}>{lang.label}</Text>
-                  {i18nAuth.language === lang.code && <Ionicons name="checkmark-circle" size={20} color={THEME.brand} />}
+                  <Text numberOfLines={1} style={[authStyles.langLabel, i18nAuth.language === lang.code && authStyles.langLabelActive]}>{lang.label}</Text>
+                  {i18nAuth.language === lang.code && <Ionicons name="checkmark-circle" size={20} color={THEME.terra} />}
                 </TouchableOpacity>
               )}
             />

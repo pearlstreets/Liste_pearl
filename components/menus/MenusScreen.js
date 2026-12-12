@@ -7,13 +7,12 @@ import {
   BackHandler,
   StyleSheet,
   DeviceEventEmitter,
-  ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { T, TAILLES } from './theme';
-import { Loading, ErrorBox } from './ui';
+import { ErrorBox } from './ui';
 import { MenusProvider, useMenus } from './MenusContext';
 import useT from './useT';
 import { PopupFormulesHost } from './pearlOne/PopupFormules';
@@ -37,12 +36,17 @@ import { usePhotoManifestRefresh } from '../../services/photoManifest';
 import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
 import AujourdhuiScreen from './suivi/AujourdhuiScreen';
 import TableauSuivi from './suivi/TableauSuivi';
-import { loadMuscu } from '../../lib/menus/storage';
+import { loadMuscu, loadMuscuProgram } from '../../lib/menus/storage';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
+import { MARCHE, RAYON, TYPO } from '../ui/marche';
+import SqueletteAccueilMenus from '../ui/squelettes/SqueletteAccueilMenus';
+import { creerStyles } from '../ui/apparence';
 
 // Ordre du segment : Ma semaine, Recettes, Courses, Muscu.
 const TABS = ['week', 'discover', 'shop', 'muscu'];
+// Marge latérale de la barre d'onglets (le contenu garde TAILLES.marge).
+const MARGE_BARRE = 10;
 // Fiche Muscu remplie : « Aujourd'hui » en premier (ouvert par défaut) ; sinon l'ordre ne change pas et
 // « Aujourd'hui » vient en dernier.
 const TABS_FICHE = ['today', ...TABS];
@@ -150,10 +154,11 @@ function Inner({ navigation }) {
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
     let vivant = true;
-    loadMuscu()
-      .then((v) => {
+    // Section Muscu commencée : mesures renseignées (anciennes fiches) ou programme déjà créé.
+    Promise.all([loadMuscu(), loadMuscuProgram().catch(() => null)])
+      .then(([v, prog]) => {
         if (!vivant) return;
-        const ok = !!v && muscuComplete(v);
+        const ok = !!v && (muscuComplete(v) || !!prog);
         setFiche(ok);
         if (ok && !tabChoisi.current) {
           tabChoisi.current = true;
@@ -202,18 +207,70 @@ function Inner({ navigation }) {
     return () => sub.remove();
   }, [focused, stack.length, tab, pop, accueil, home]);
 
+  // En-tête : roue des réglages seule en haut à droite, puis les 5 onglets sur toute la largeur (la roue ne
+  // tient pas dans la même rangée : « Aujourd'hui » et ses voisins demandent ~340 pt à 12 pt en français).
+  // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
+  const entete = (
+    <View style={s.header}>
+      <TouchableOpacity
+        onPress={() =>
+          tab === 'muscu' ? setMuscuSettings((n) => n + 1) : push({ type: 'settings' })
+        }
+        style={s.gear}
+        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+        accessibilityRole="button"
+        accessibilityLabel={t('settings.title')}
+      >
+        <Ionicons name="settings-outline" size={22} color={T.ink} />
+      </TouchableOpacity>
+      <View style={s.seg}>
+        {/* Sans défilement : chaque onglet selon son libellé, 8 pt de chaque côté du texte (pastille active
+            aérée, 16 pt entre deux libellés) ; le texte rétrécit un peu si besoin, jamais sous 12 pt. */}
+        {tabs.map((x) => (
+          <TouchableOpacity
+            key={x}
+            onPress={() => pickTab(x)}
+            style={[s.segBtn, tab === x && s.segOn]}
+            accessibilityRole="button"
+            accessibilityLabel={t(`nav.${x}`)}
+            accessibilityState={{ selected: tab === x }}
+          >
+            <Text
+              style={[s.segTxt, tab === x && { color: MARCHE.surAccent }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.86}
+            >
+              {t(`navCourt.${x}`)}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  );
+
   if (m.loadError)
     return (
       <View style={s.fill}>
         <ErrorBox text={t('week.error')} onRetry={m.reload} />
       </View>
     );
-  if (!m.ready)
+  if (!m.ready) {
+    // Lecture locale finie et présentation à faire : l'écran suivant est la présentation, pas l'accueil.
+    if (m.localReady && !m.onboarded)
+      return (
+        <View style={s.fill}>
+          <SqueletteAccueilMenus variante="diapos" />
+        </View>
+      );
+    // Sinon : forme de l'écran qui va s'ouvrir (en-tête réel, inactif, puis accueil de Ma semaine en gris).
     return (
       <View style={s.fill}>
-        <Loading label={t('week.composing')} />
+        <View pointerEvents="none">{entete}</View>
+        <SqueletteAccueilMenus label={t('week.composing')} />
       </View>
     );
+  }
   if (!m.onboarded) return <Onboarding />;
 
   const top = stack[stack.length - 1];
@@ -222,41 +279,7 @@ function Inner({ navigation }) {
 
   return (
     <View style={s.fill}>
-      <View style={s.header}>
-        <View style={s.seg}>
-          {/* 5 onglets : la barre défile au lieu de couper les libellés. */}
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={s.segRang}
-          >
-            {tabs.map((x) => (
-              <TouchableOpacity
-                key={x}
-                onPress={() => pickTab(x)}
-                style={[s.segBtn, tab === x && s.segOn]}
-                accessibilityRole="button"
-                accessibilityState={{ selected: tab === x }}
-              >
-                <Text style={[s.segTxt, tab === x && { color: '#fff' }]} numberOfLines={1}>
-                  {t(`nav.${x}`)}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </ScrollView>
-        </View>
-        <TouchableOpacity
-          onPress={() =>
-            tab === 'muscu' ? setMuscuSettings((n) => n + 1) : push({ type: 'settings' })
-          }
-          style={s.gear}
-          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-          accessibilityRole="button"
-          accessibilityLabel={t('settings.title')}
-        >
-          <Ionicons name="settings-outline" size={22} color={T.ink} />
-        </TouchableOpacity>
-      </View>
+      {entete}
 
       <View style={s.fill}>
         {tab === 'today' ? (
@@ -364,45 +387,51 @@ export default function MenusScreen({ navigation }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
   fill: { flex: 1 },
   hidden: { display: 'none' },
+  // Barre d'onglets un peu plus large que le contenu (10 pt du bord au lieu de 20) : les 5 libellés tiennent
+  // à 375 pt dans les 13 langues avec 8 pt de chaque côté.
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: TAILLES.marge,
-    paddingTop: 8,
+    paddingHorizontal: MARGE_BARRE,
+    paddingTop: 4,
   },
   seg: {
-    flex: 1,
     flexDirection: 'row',
-    height: TAILLES.bouton,
+    height: TAILLES.champ,
+    marginTop: 4,
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: TAILLES.rayonBouton,
-    padding: 4,
+    borderRadius: RAYON.segment,
+    padding: 3,
     overflow: 'hidden',
   },
-  segRang: { flexGrow: 1 },
   segBtn: {
-    // Largeur selon le libellé (« Ma semaine » plus large que « Muscu ») : plus de libellé coupé.
+    // Largeur selon le libellé (« Semaine » plus large que « Muscu »), les 5 tiennent dans la barre.
     flexGrow: 1,
-    flexShrink: 0,
+    flexShrink: 1,
     flexBasis: 'auto',
+    minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: TAILLES.rayonBouton - 4,
-    paddingHorizontal: 12,
+    borderRadius: RAYON.segmentInterieur,
+    paddingHorizontal: 8,
   },
-  segOn: { backgroundColor: T.noir },
-  segTxt: { fontSize: 13, fontWeight: '600', color: T.muted },
+  segOn: { backgroundColor: MARCHE.accent },
+  segTxt: { ...TYPO.boutonPetit, color: T.muted },
+  // Roue alignée sur la marge du contenu (bord droit à 20 pt), comme un bouton de barre de navigation.
   gear: {
+    alignSelf: 'flex-end',
+    marginRight: TAILLES.marge - MARGE_BARRE,
     width: TAILLES.icone,
     height: TAILLES.icone,
+    borderRadius: TAILLES.icone / 2,
+    backgroundColor: T.card,
+    borderWidth: 1,
+    borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 8,
   },
-});
+}));

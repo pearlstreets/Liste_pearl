@@ -2,16 +2,19 @@
 // boutiques alimentaires Pearl Streets proches avec leur logo et leurs modes réels (retrait, livraison).
 // Lecture seule : un appui ouvre la fiche existante de la boutique. Aucune connexion à un compte tiers.
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
-import { T, TAILLES as TAILLES_THEME } from './theme';
+import { T, TAILLES as TAILLES_THEME, RAYON, TYPO } from './theme';
 import { Field } from './ui';
 import useT from './useT';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { nearbyShops } from '../../lib/menus/pearl';
 import { modesBoutique, codePostalPropre } from '../../lib/menus/accueil';
 import { getShopDetails } from '../../services/shops';
+import { MARCHE } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const TAILLES = TAILLES_THEME || {};
 const MAX = 6;
@@ -78,7 +81,7 @@ export default function Commercants() {
             accessibilityRole="button"
             activeOpacity={0.85}
           >
-            <Text style={s.okTxt}>{t('accueil.postalOk')}</Text>
+            <Text style={s.okTxt} numberOfLines={1}>{t('accueil.postalOk')}</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -92,15 +95,15 @@ export default function Commercants() {
           accessibilityLabel={t('accueil.postalChange')}
         >
           <Ionicons name="location-outline" size={16} color={T.ink} />
-          <Text style={s.chipTxt}>{label || t('accueil.postalAsk')}</Text>
-          <Ionicons name="create-outline" size={15} color={T.muted} />
+          <Text style={s.chipTxt} numberOfLines={1}>{label || t('accueil.postalAsk')}</Text>
+          <Ionicons name="create-outline" size={16} color={T.muted} />
         </TouchableOpacity>
       )}
 
       {!place ? null : shops === null ? (
         <ActivityIndicator color={T.brand} style={{ marginTop: 20 }} />
       ) : liste.length === 0 ? (
-        <Text style={s.none}>{t('accueil.shopsNone')}</Text>
+        <TexteEquilibre style={s.none}>{t('accueil.shopsNone')}</TexteEquilibre>
       ) : (
         <View style={s.list}>
           {liste.map((sh, i) => {
@@ -137,42 +140,43 @@ export default function Commercants() {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    gap: 6,
-    backgroundColor: '#fff',
+    gap: 8,
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.borderInput,
-    borderRadius: 20,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.puce,
+    minHeight: 36,
+    paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  chipTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
-  editRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  chipTxt: { ...TYPO.boutonPetit, color: T.ink, flexShrink: 1 },
+  editRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   ok: {
     backgroundColor: T.noir,
     height: TAILLES.boutonPetit,
-    borderRadius: (TAILLES.boutonPetit || 36) / 2,
-    paddingHorizontal: 18,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  okTxt: { color: '#fff', fontSize: 14, fontWeight: '600' },
-  none: { fontSize: 15, color: T.muted, marginTop: 18, lineHeight: 21 },
+  okTxt: { color: MARCHE.surAccent, ...TYPO.boutonPetit },
+  none: { fontSize: 15, color: T.muted, marginTop: 16, lineHeight: 21 },
   list: {
     marginTop: 16,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: TAILLES.rayonCarte,
   },
-  row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12 },
   rowSep: { borderTopWidth: 1, borderTopColor: T.border },
   logo: { width: 44, height: 44, borderRadius: 22, backgroundColor: T.subtle },
   logoVide: { alignItems: 'center', justifyContent: 'center', backgroundColor: T.brandSoft },
   name: { fontSize: 15, fontWeight: '600', color: T.ink },
   mode: { fontSize: 13, color: T.muted, marginTop: 2 },
-});
+}));

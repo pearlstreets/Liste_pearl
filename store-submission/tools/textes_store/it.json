@@ -1,0 +1,125 @@
+{
+ "decimale": ",",
+ "s1": {
+  "titre": [
+   "LA TUA LISTA"
+  ],
+  "sous": [
+   "Scrivi la spesa come parli"
+  ],
+  "pastille": "Condivisa con i tuoi cari"
+ },
+ "s2": {
+  "titre": [
+   "CONFRONTA"
+  ],
+  "sous": [
+   "Ogni articolo trovato nei",
+   "negozi vicino a te"
+  ]
+ },
+ "s3": {
+  "titre": [
+   "NEGOZI DI",
+   "QUARTIERE"
+  ],
+  "sous": [
+   "Fruttivendoli, latterie e",
+   "alimentari vicino a casa"
+  ]
+ },
+ "s4": {
+  "titre": [
+   "ORDINA"
+  ],
+  "sous": [
+   "Ritiro o consegna, con un solo tocco"
+  ]
+ },
+ "s5": {
+  "titre": [
+   "SEGUI TUTTO"
+  ],
+  "sous": [
+   "Il tuo ordine, passo dopo passo"
+  ]
+ },
+ "onglets": [
+  "La mia Lista",
+  "Prodotti",
+  "Negozi",
+  "Carrello",
+  "Profilo"
+ ],
+ "maliste": "La mia Lista",
+ "selection": [
+  "8 prodotti",
+  "selezionati"
+ ],
+ "partager": "Condividi",
+ "scan": "Scan",
+ "courses": "Spesa della settimana",
+ "ajouter_ph": "Aggiungi un articolo (es. \"2 mele...",
+ "tout_sel": "Selezionare tutto",
+ "tout_barrer": "Barrare tutto",
+ "tomates": "Pomodori",
+ "oeufs": "Uova",
+ "lait": "Latte",
+ "baguette": "Baguette",
+ "pommes": "Mele",
+ "masquer": "Nascondere gli articoli cancellati",
+ "trouver": "Trovare i prodotti esatti (8)",
+ "produits": "Prodotti",
+ "boutiques_n": "negozi",
+ "cc": "Ordinare e ritirare",
+ "livraison": "Consegna",
+ "equilibre": "Equilibrato",
+ "moins_cher": "Economico",
+ "plus_rapide": "Veloce",
+ "proposition": "Proposta: Equilibrato",
+ "total": "Totale",
+ "quantite": "quantità",
+ "boutiques": "Negozi",
+ "primeur": "Primeur Saint-Martin",
+ "articles2": "2 articoli",
+ "tomates_grappe": "Pomodori a grappolo",
+ "tomates_grappe_2l": [
+  "Pomodori a",
+  "grappolo"
+ ],
+ "origine": "Francia · 1kg",
+ "pommes_gala": "Mele Gala",
+ "ajouter2": "Aggiungi (2)",
+ "adresse": "12 Rue du Faubourg Saint-Martin, 75010 Paris",
+ "rechercher": "Cercare un prodotto...",
+ "legumes": "Verdure",
+ "fruits": "Frutta",
+ "tomates_cerise": "Pomodorini",
+ "fraises": "Fragole",
+ "bananes": "Banane",
+ "carottes": "Carote",
+ "salade": "Insalata verde",
+ "panier": "Carrello",
+ "articles10": "10 articoli",
+ "art_prix1": "2 articoli • 6,10 €",
+ "ajouter_produit": "Aggiungere un prodotto",
+ "cremerie": "Crèmerie des Halles",
+ "art_prix2": "5 articoli • 10,80 €",
+ "total_produits": "Totale prodotti",
+ "confirmer": "Confermare l'ordine",
+ "suivi": "Tracciamento ordine",
+ "numero": "N. #482173",
+ "confirmee": "Ordine confermato",
+ "paragraphe": [
+  "Il Suo ordine sarà preparato per il",
+  "ritiro. Segua lo stato in Profilo ·",
+  "Ordini."
+ ],
+ "preparation": "In preparazione",
+ "prete": "Pronto",
+ "retiree": "Ritirato",
+ "recap": "Riepilogo",
+ "l1": "1x Pomodori a grappolo",
+ "l2": "1x Mele Gala",
+ "termine": "Fatto"
+}

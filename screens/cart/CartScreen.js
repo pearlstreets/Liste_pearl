@@ -45,7 +45,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import RepeatButton from "../../components/ui/RepeatButton";
-import { MARCHE, SERIF, TAILLES } from "../../components/ui/marche";
+import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
@@ -57,6 +57,7 @@ import { useCommandes, modifierHistorique } from "./orders/useCommandes";
 import { marquerPaiement } from "../../services/otaRapide";
 import { ListeCommandes } from "./orders/HistoriqueCommandes";
 import { DetailCommande } from "./orders/DetailCommande";
+import { SquelettePanier } from "../../components/ui/squelettes/Panier";
 import { prendreCommandeAOuvrir, trouverCommande, EVENEMENT_OUVRIR } from "../../services/pushToucher";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { getAvailableCouponsApi, validateCouponApi } from "../../services/coupons";
@@ -75,6 +76,7 @@ import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe }
 import { ps } from "./parcours/styles";
 import ListeMagique from "./parcours/ListeMagique";
 import RayonsScreen from "../shop/rayons/RayonsScreen";
+import TexteEquilibre from "../../components/ui/TexteEquilibre";
 
 // Digicode, interphone, étage et commentaire par adresse (l'adresse
 // enregistrée n'a pas ces champs) : gardés sur l'appareil.
@@ -555,6 +557,9 @@ const CartScreen = ({ isAuth }) => {
   cartItemsRef.current = cartItems;
   const selectedCartRef = React.useRef(selectedCart);
   selectedCartRef.current = selectedCart;
+  // Vrai après la première lecture du panier : avant, un squelette remplace
+  // « Votre panier est vide » (qui ne doit apparaître que si c'est vrai).
+  const [panierLu, setPanierLu] = React.useState(false);
   const loadCart = React.useCallback(async () => {
     try {
       const raw = await AsyncStorage.getItem(KEY_CART);
@@ -570,6 +575,7 @@ const CartScreen = ({ isAuth }) => {
     } catch(e) {
       setCartItems([]);
     }
+    setPanierLu(true);
   }, []);
 
   useFocusEffect(React.useCallback(() => { loadCart(); loadAddresses(); loadOrders(); }, [loadCart, loadAddresses, loadOrders]));
@@ -1312,16 +1318,16 @@ const CartScreen = ({ isAuth }) => {
   const lignesCochees = cartItems.filter((_, i) => selectedCart[i]);
   const paiementParCarte = !!StripeAvailable && lignesCochees.length > 0 && !lignesCochees.some(articleSansFiche);
   const segmentVue = (
-    <View style={[cartStyles.segment, { marginTop: 8, marginBottom: 6 }]}>
+    <View style={[cartStyles.segment, { marginTop: 8, marginBottom: 8 }]}>
       <TouchableOpacity activeOpacity={0.8} onPress={() => setVue('panier')} accessibilityRole="button" accessibilityState={{ selected: vue === 'panier' }}
         style={[cartStyles.segBtn, vue === 'panier' && cartStyles.segBtnOn]}>
-        <Ionicons name="cart-outline" size={16} color={vue === 'panier' ? THEME.terra : THEME.muted} />
-        <Text style={[cartStyles.segTxt, vue === 'panier' && cartStyles.segTxtOn]}>{t('tabs.cart')}</Text>
+        <Ionicons name="cart-outline" size={16} color={vue === 'panier' ? MARCHE.surAccent : THEME.muted} />
+        <Text style={[cartStyles.segTxt, vue === 'panier' && cartStyles.segTxtOn]} numberOfLines={1}>{t('tabs.cart')}</Text>
       </TouchableOpacity>
       <TouchableOpacity activeOpacity={0.8} onPress={() => { setVue('commandes'); loadOrders(); }} accessibilityRole="button" accessibilityState={{ selected: vue === 'commandes' }}
         style={[cartStyles.segBtn, vue === 'commandes' && cartStyles.segBtnOn]}>
-        <Ionicons name="receipt-outline" size={16} color={vue === 'commandes' ? THEME.terra : THEME.muted} />
-        <Text style={[cartStyles.segTxt, vue === 'commandes' && cartStyles.segTxtOn]}>{t('cart.myOrders', 'Mes commandes')}</Text>
+        <Ionicons name="receipt-outline" size={16} color={vue === 'commandes' ? MARCHE.surAccent : THEME.muted} />
+        <Text style={[cartStyles.segTxt, vue === 'commandes' && cartStyles.segTxtOn]} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -1361,15 +1367,17 @@ const CartScreen = ({ isAuth }) => {
         {fenetreRayons}
         <SafeAreaView style={cartStyles.screen} edges={['top']}>
           <View style={cartStyles.header}>
-            <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
-            {vue !== 'commandes' ? <Text style={cartStyles.subtitle}>{t('counts.items', { count: 0 })}</Text> : null}
+            {/* Squelette : hauteur de la ligne titre + poubelle du panier rempli. */}
+            <View style={!panierLu && vue === 'panier' ? { minHeight: TAILLES.icone, justifyContent: 'center' } : null}>
+              <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
+            </View>
           </View>
           {segmentVue}
-          {vue === 'commandes' ? listeCommandes : (
+          {vue === 'commandes' ? listeCommandes : !panierLu ? <SquelettePanier /> : (
           <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
             <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
-              <Text style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</Text>
-              <Text style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</Text>
+              <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
+              <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>
             </View>
             <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} />
           </ScrollView>
@@ -1529,7 +1537,6 @@ const CartScreen = ({ isAuth }) => {
         <View style={cartStyles.headerRow}>
           <View style={{ flex: 1 }}>
             <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
-            {vue !== 'commandes' ? <Text style={cartStyles.subtitle}>{t('counts.items', { count: cartItems.reduce((s, it) => s + Number(it.qty || 1), 0) })}</Text> : null}
           </View>
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
@@ -1595,8 +1602,8 @@ const CartScreen = ({ isAuth }) => {
               activeOpacity={0.85}
               style={cartStyles.addMoreBtn}
             >
-              <Ionicons name="add-circle-outline" size={18} color={THEME.brandDark} />
-              <Text style={cartStyles.addMoreTxt}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
+              <Ionicons name="add-circle-outline" size={16} color={THEME.brandDark} />
+              <Text style={cartStyles.addMoreTxt} numberOfLines={1}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
             </TouchableOpacity>
 
             {/* Shop subtotal */}
@@ -1626,8 +1633,8 @@ const CartScreen = ({ isAuth }) => {
           <Text style={cartStyles.bottomTotalVal}>{fmtPrice(totalPrice)}</Text>
         </View>
         <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={cartStyles.cta} accessibilityRole="button">
-          <Ionicons name="bicycle" size={20} color={MARCHE.blanc} />
-          <Text style={cartStyles.ctaTxt}>{t('commande.finaliser')}</Text>
+          <Ionicons name="bicycle" size={18} color={MARCHE.blanc} />
+          <Text style={cartStyles.ctaTxt} numberOfLines={1}>{t('commande.finaliser')}</Text>
         </TouchableOpacity>
       </View>
       )}
@@ -1654,7 +1661,7 @@ const CartScreen = ({ isAuth }) => {
             <View style={cartStyles.sheetGrabber} />
             <View style={cartStyles.sheetHeader}>
               {etape === 'recap' ? (
-                <TouchableOpacity onPress={() => setEtape('livraison')} activeOpacity={0.8} style={[cartStyles.closeBtn, { marginRight: 10 }]}
+                <TouchableOpacity onPress={() => setEtape('livraison')} activeOpacity={0.8} style={[cartStyles.closeBtn, { marginRight: 12 }]}
                   accessibilityRole="button" accessibilityLabel={t('profile.back', 'Retour')}>
                   <Ionicons name="chevron-back" size={20} color={THEME.ink} />
                 </TouchableOpacity>
@@ -1702,7 +1709,7 @@ const CartScreen = ({ isAuth }) => {
                   <TouchableOpacity onPress={ouvrirChoixAdresse} activeOpacity={0.7} style={cartStyles.addrDisplay}>
                     <View style={cartStyles.addrDisplayRow}>
                       <Ionicons name="alert-circle-outline" size={14} color={THEME.faint} />
-                      <Text style={cartStyles.addrDisplaySub}>{t('profile.addrEmpty', 'No saved address yet')}</Text>
+                      <TexteEquilibre style={cartStyles.addrDisplaySub}>{t('profile.addrEmpty', 'No saved address yet')}</TexteEquilibre>
                     </View>
                   </TouchableOpacity>
                 )}
@@ -1768,7 +1775,7 @@ const CartScreen = ({ isAuth }) => {
                     {items.map((it, i) => (
                       <View key={i} style={[cartStyles.miniRow, i < items.length - 1 && cartStyles.productDivider]}>
                         <ProductImage uri={it.image} name={it.name || it.title} size={40} />
-                        <View style={{flex:1, marginLeft:10}}>
+                        <View style={{flex:1, marginLeft:12}}>
                           <Text style={cartStyles.miniName}>{t('productNames.' + (it.name || it.title), { defaultValue: it.name || it.title })}</Text>
                           <Text style={cartStyles.miniPrice}>{fmtPrice(Number(it.price||0) * Number(it.qty||1))}</Text>
                         </View>
@@ -1823,8 +1830,8 @@ const CartScreen = ({ isAuth }) => {
                       }}
                       style={cartStyles.blockAddBtn}
                     >
-                      <Ionicons name="add-circle-outline" size={15} color={THEME.ink} />
-                      <Text style={cartStyles.blockAddTxt}>{t('cart.addProducts')}</Text>
+                      <Ionicons name="add-circle-outline" size={16} color={THEME.ink} />
+                      <Text style={cartStyles.blockAddTxt} numberOfLines={1}>{t('cart.addProducts')}</Text>
                     </TouchableOpacity>
                     <View style={cartStyles.blockSubtotal}>
                       <Text style={cartStyles.blockSubLabel}>{t('cart.subtotal')} {shop === '__other__' ? t('cart.otherShop') : shop}</Text>
@@ -1845,13 +1852,13 @@ const CartScreen = ({ isAuth }) => {
                 {orderMode === 'delivery' ? (
                   <View style={{ marginBottom: 2 }}>
                     <Text style={cartStyles.totalLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
-                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
+                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
                       {[0, 1, 2, 3].map(v => (
                         <TouchableOpacity key={v} activeOpacity={0.85} onPress={() => setDeliveryTip(v)}
-                          style={{ paddingHorizontal: 14, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
-                            borderColor: deliveryTip === v ? MARCHE.noir : THEME.border,
+                          style={{ paddingHorizontal: 16, height: 36, borderRadius: RAYON.puce, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
+                            borderColor: deliveryTip === v ? MARCHE.terra : THEME.border,
                             backgroundColor: deliveryTip === v ? MARCHE.noir : THEME.card }}>
-                          <Text style={{ fontWeight: '700', fontSize: 13, color: deliveryTip === v ? MARCHE.blanc : THEME.ink }}>
+                          <Text style={{ ...TYPO.boutonPetit, color: deliveryTip === v ? MARCHE.blanc : THEME.ink }} numberOfLines={1}>
                             {v === 0 ? t('cart.noTip', 'Aucun') : fmtPrice(v)}
                           </Text>
                         </TouchableOpacity>
@@ -1984,7 +1991,7 @@ const CartScreen = ({ isAuth }) => {
                           }}
                           style={cartStyles.pickerAddBtn}
                         >
-                          <Ionicons name="add" size={20} color="#1C1917" />
+                          <Ionicons name="add" size={20} color={MARCHE.ink} />
                         </TouchableOpacity>
                       ) : (
                         <View style={cartStyles.pickerStepper}>
@@ -2020,7 +2027,7 @@ const CartScreen = ({ isAuth }) => {
                   }}
                   ListEmptyComponent={
                     <View style={cartStyles.pickerEmpty}>
-                      <Text style={cartStyles.pickerEmptyTxt}>{t('cart.noProductsInShop')}</Text>
+                      <TexteEquilibre style={cartStyles.pickerEmptyTxt}>{t('cart.noProductsInShop')}</TexteEquilibre>
                     </View>
                   }
                 />
@@ -2038,7 +2045,7 @@ const CartScreen = ({ isAuth }) => {
                   );
                 })()}
                 {/* Bouton Ajouter en bas */}
-                <View style={{paddingHorizontal:20, paddingTop:10}}>
+                <View style={{paddingHorizontal:20, paddingTop:12}}>
                   <TouchableOpacity
                     activeOpacity={0.9}
                     onPress={() => {
@@ -2060,8 +2067,8 @@ const CartScreen = ({ isAuth }) => {
                     }}
                     style={cartStyles.primaryBtn}
                   >
-                    <Ionicons name="checkmark-circle" size={20} color={MARCHE.blanc} />
-                    <Text style={cartStyles.primaryBtnTxt}>{t('cart.addToOrder')}</Text>
+                    <Ionicons name="checkmark-circle" size={18} color={MARCHE.blanc} />
+                    <Text style={cartStyles.primaryBtnTxt} numberOfLines={1}>{t('cart.addToOrder')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -2077,16 +2084,16 @@ const CartScreen = ({ isAuth }) => {
             };
             const tn = TONES[popup.tone] || TONES.info;
             return (
-              <View style={{ ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(46,28,18,0.55)', alignItems: 'center', justifyContent: 'center', padding: 28, zIndex: 60, elevation: 60 }}>
+              <View style={{ ...StyleSheet.absoluteFillObject, backgroundColor: MARCHE.voile, alignItems: 'center', justifyContent: 'center', padding: 28, zIndex: 60, elevation: 60 }}>
                 <TouchableOpacity activeOpacity={1} style={StyleSheet.absoluteFill} onPress={() => setPopup(null)} />
-                <TouchableOpacity activeOpacity={1} onPress={() => {}} style={{ width: '100%', maxWidth: 340, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: 24, paddingTop: 26, paddingHorizontal: 22, paddingBottom: 16, alignItems: 'center', shadowColor: MARCHE.nuit, shadowOpacity: 0.18, shadowRadius: 24, shadowOffset: { width: 0, height: 10 }, elevation: 8 }}>
-                  <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: tn.s, alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
+                <TouchableOpacity activeOpacity={1} onPress={() => {}} style={{ width: '100%', maxWidth: 340, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.carte, paddingTop: 24, paddingHorizontal: 24, paddingBottom: 16, alignItems: 'center', shadowColor: MARCHE.nuit, shadowOpacity: 0.18, shadowRadius: 24, shadowOffset: { width: 0, height: 10 }, elevation: 8 }}>
+                  <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: tn.s, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                     <Ionicons name={popup.icon || tn.i} size={32} color={tn.c} />
                   </View>
-                  <Text style={{ fontFamily: SERIF, fontSize: 20, fontWeight: '400', color: THEME.ink, textAlign: 'center', marginBottom: 6 }}>{popup.title}</Text>
-                  {!!popup.message && <Text style={{ fontSize: 15, lineHeight: 21, color: THEME.muted, textAlign: 'center', marginBottom: 20 }}>{popup.message}</Text>}
-                  <TouchableOpacity activeOpacity={0.9} onPress={() => setPopup(null)} style={{ alignSelf: 'stretch', backgroundColor: MARCHE.noir, borderRadius: TAILLES.rayonBouton, height: TAILLES.bouton, alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ color: MARCHE.blanc, fontSize: 16, fontWeight: '700' }}>{t('common.ok', 'OK')}</Text>
+                  <TexteEquilibre style={{ fontSize: 20, fontWeight: '700', color: THEME.ink, textAlign: 'center', marginBottom: 6 }}>{popup.title}</TexteEquilibre>
+                  {!!popup.message && <TexteEquilibre style={{ fontSize: 15, lineHeight: 21, color: THEME.muted, textAlign: 'center', marginBottom: 20 }}>{popup.message}</TexteEquilibre>}
+                  <TouchableOpacity activeOpacity={0.9} onPress={() => setPopup(null)} style={{ alignSelf: 'stretch', backgroundColor: MARCHE.noir, borderRadius: RAYON.bouton, height: TAILLES.bouton, alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ color: MARCHE.blanc, ...TYPO.bouton }} numberOfLines={1}>{t('common.ok', 'OK')}</Text>
                   </TouchableOpacity>
                 </TouchableOpacity>
               </View>
@@ -2162,7 +2169,7 @@ const CartScreen = ({ isAuth }) => {
               ListEmptyComponent={(
                 <View style={cartStyles.pickerEmpty}>
                   <Ionicons name="search-outline" size={30} color={THEME.faint} />
-                  <Text style={[cartStyles.pickerEmptyTxt, { marginTop: 8 }]}>{t('cart.noShopProductFound', 'Aucun produit trouvé pour cette boutique.')}</Text>
+                  <TexteEquilibre style={[cartStyles.pickerEmptyTxt, { marginTop: 8 }]}>{t('cart.noShopProductFound', 'Aucun produit trouvé pour cette boutique.')}</TexteEquilibre>
                   <TouchableOpacity
                     onPress={() => {
                       setShopProductsVisible(false);
@@ -2171,9 +2178,9 @@ const CartScreen = ({ isAuth }) => {
                     }}
                     activeOpacity={0.9}
                     accessibilityRole="button"
-                    style={[cartStyles.ghostBtn, { paddingHorizontal: 22, marginTop: 16, alignSelf: 'center' }]}
+                    style={[cartStyles.ghostBtn, { paddingHorizontal: 24, marginTop: 16, alignSelf: 'center' }]}
                   >
-                    <Text style={cartStyles.ghostBtnTxt}>{t('cart.searchAllProducts', 'Rechercher dans tous les produits')}</Text>
+                    <Text style={cartStyles.ghostBtnTxt} numberOfLines={1}>{t('cart.searchAllProducts', 'Rechercher dans tous les produits')}</Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -2214,8 +2221,8 @@ const CartScreen = ({ isAuth }) => {
                       }}
                       style={cartStyles.pickerAddPill}
                     >
-                      <Ionicons name="add" size={16} color="#1C1917" />
-                      <Text style={cartStyles.pickerAddPillTxt}>{t('cart.add', 'Ajouter')}</Text>
+                      <Ionicons name="add" size={16} color={MARCHE.ink} />
+                      <Text style={cartStyles.pickerAddPillTxt} numberOfLines={1}>{t('cart.add', 'Ajouter')}</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -2240,7 +2247,7 @@ const CartScreen = ({ isAuth }) => {
               </TouchableOpacity>
             </View>
             <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 12 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-              <View style={{ flexDirection: 'row', gap: 10 }}>
+              <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1 }}>
                   <Text style={cartStyles.addrFieldLabel}>{t('profile.firstName')}</Text>
                   <TextInput value={addrForm.first_name} onChangeText={(v) => setAF('first_name', v)} placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
@@ -2265,7 +2272,7 @@ const CartScreen = ({ isAuth }) => {
               )}
               <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('commande.complementAdresse')}</Text>
               <TextInput value={addrForm.road_area_colony} onChangeText={(v) => setAF('road_area_colony', v)} placeholder={t('commande.complementExemple')} placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
-              <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+              <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
                 <View style={{ flex: 1 }}>
                   <Text style={cartStyles.addrFieldLabel}>{t('profile.postalCode')}</Text>
                   <TextInput value={addrForm.pincode} onChangeText={(v) => setAF('pincode', v)} keyboardType="number-pad" placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
@@ -2276,14 +2283,14 @@ const CartScreen = ({ isAuth }) => {
                 </View>
               </View>
               <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('profile.addrPhone')}</Text>
-              <View style={{ flexDirection: 'row', gap: 10 }}>
+              <View style={{ flexDirection: 'row', gap: 12 }}>
                 <TextInput value={addrForm.phone_code} onChangeText={(v) => setAF('phone_code', v)} placeholder="+33" placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[cartStyles.addrInput, { width: 88 }]} />
                 <TextInput value={addrForm.phone_number} onChangeText={(v) => setAF('phone_number', v)} placeholder="6 12 34 56 78" placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[cartStyles.addrInput, { flex: 1 }]} />
               </View>
               {/* Accès au domicile : digicode, interphone, étage, commentaires */}
               <InstructionsLivraison valeurs={addrInstr} onChange={setAddrInstr} t={t} />
-              <TouchableOpacity onPress={enregistrerAdresse} disabled={addrSaving} activeOpacity={0.9} style={[cartStyles.addrSaveBtn, { flex: 0, marginTop: 18 }]}>
-                {addrSaving ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={cartStyles.addrSaveTxt}>{t('auth.continue', 'Continuer')}</Text>}
+              <TouchableOpacity onPress={enregistrerAdresse} disabled={addrSaving} activeOpacity={0.9} style={[cartStyles.addrSaveBtn, { flex: 0, marginTop: 16 }]}>
+                {addrSaving ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={cartStyles.addrSaveTxt} numberOfLines={1}>{t('auth.continue', 'Continuer')}</Text>}
               </TouchableOpacity>
             </ScrollView>
           </View>
@@ -2299,7 +2306,7 @@ const CartScreen = ({ isAuth }) => {
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
-                <Text style={cartStyles.subtitle}>{t('profile.addrSelect', 'Select delivery address')}</Text>
+                <TexteEquilibre style={cartStyles.subtitle}>{t('profile.addrSelect', 'Select delivery address')}</TexteEquilibre>
               </View>
               <TouchableOpacity onPress={() => setAddressPickerVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
@@ -2312,7 +2319,7 @@ const CartScreen = ({ isAuth }) => {
             ) : addresses.length === 0 ? (
               <View style={cartStyles.pickerEmpty}>
                 <Ionicons name="location-outline" size={30} color={THEME.faint} />
-                <Text style={[cartStyles.pickerEmptyTxt, { marginTop: 8 }]}>{t('profile.addrEmpty', 'No saved address yet')}</Text>
+                <TexteEquilibre style={[cartStyles.pickerEmptyTxt, { marginTop: 8 }]}>{t('profile.addrEmpty', 'No saved address yet')}</TexteEquilibre>
                 <TouchableOpacity
                   onPress={() => {
                     retourConfirmRef.current = false;
@@ -2324,9 +2331,9 @@ const CartScreen = ({ isAuth }) => {
                     setTimeout(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
                   }}
                   activeOpacity={0.9}
-                  style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 22, marginTop: 16 }]}
+                  style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 24, marginTop: 16 }]}
                 >
-                  <Text style={cartStyles.addrSaveTxt}>{t('profile.addrAdd', 'Add New Address')}</Text>
+                  <Text style={cartStyles.addrSaveTxt} numberOfLines={1}>{t('profile.addrAdd', 'Add New Address')}</Text>
                 </TouchableOpacity>
               </View>
             ) : (
@@ -2375,9 +2382,9 @@ const CartScreen = ({ isAuth }) => {
                     setTimeout(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
                   }}
                   activeOpacity={0.9}
-                  style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 22, marginTop: 16 }]}
+                  style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 24, marginTop: 16 }]}
                 >
-                  <Text style={cartStyles.addrSaveTxt}>{t('profile.addrAdd', 'Add New Address')}</Text>
+                  <Text style={cartStyles.addrSaveTxt} numberOfLines={1}>{t('profile.addrAdd', 'Add New Address')}</Text>
                 </TouchableOpacity>
               </ScrollView>
             )}

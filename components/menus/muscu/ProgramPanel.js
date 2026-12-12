@@ -3,7 +3,7 @@
 // (séries, répétitions, repos, remplacement, ordre, ajout) et bibliothèque d'exercices.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { Stepper } from '../ui';
 import { useMuscu } from './MuscuContext';
@@ -33,6 +33,9 @@ import {
 import { movedWeekPlan } from '../../../lib/menus/muscuMoves';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
+import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** Plage de répétitions lisible : « 8-12 » ou « 30-60 s » pour un exercice tenu. */
 const repsRange = (x, ex, t) => {
@@ -154,8 +157,8 @@ export default function ProgramPanel() {
     return (
       <View>
         <Card style={s.emptyCard}>
-          <Text style={s.emptyTitle}>{t('muscu.pg_emptyTitle')}</Text>
-          <Text style={s.emptyText}>{t('muscu.pg_emptyText')}</Text>
+          <TexteEquilibre style={s.emptyTitle}>{t('muscu.pg_emptyTitle')}</TexteEquilibre>
+          <TexteEquilibre style={s.emptyText}>{t('muscu.pg_emptyText')}</TexteEquilibre>
           <BlackButton
             label={t('muscu.pg_create')}
             icon="sparkles"
@@ -241,7 +244,7 @@ export default function ProgramPanel() {
   return (
     <View>
       <Text style={s.title}>{t('muscu.v2_yourWeek')}</Text>
-      {editing ? <Text style={s.hint}>{t('muscu.pg_editHint')}</Text> : null}
+      {editing ? <TexteEquilibre style={s.hint}>{t('muscu.pg_editHint')}</TexteEquilibre> : null}
 
       <View style={s.week}>
         {week.map((r) => {
@@ -285,7 +288,7 @@ export default function ProgramPanel() {
                     />
                   ))
                 ) : (
-                  <Text style={s.emptyDay}>{t('muscu.pg_emptyDay')}</Text>
+                  <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
                 )}
                 {editing ? (
                   <TouchableOpacity
@@ -294,8 +297,8 @@ export default function ProgramPanel() {
                     accessibilityRole="button"
                     style={s.addBtn}
                   >
-                    <Ionicons name="add" size={18} color={A.greenText} />
-                    <Text style={s.addTxt}>{t('muscu.pg_addExercise')}</Text>
+                    <Ionicons name="add" size={16} color={A.greenText} />
+                    <Text style={s.addTxt} numberOfLines={1}>{t('muscu.pg_addExercise')}</Text>
                   </TouchableOpacity>
                 ) : null}
                 <TouchableOpacity
@@ -421,8 +424,8 @@ export default function ProgramPanel() {
                 accessibilityRole="button"
                 style={[s.moveBtn, edit.index === 0 && s.off]}
               >
-                <Ionicons name="arrow-up" size={18} color={A.ink} />
-                <Text style={s.moveTxt}>{t('muscu.pg_moveUp')}</Text>
+                <Ionicons name="arrow-up" size={16} color={A.ink} />
+                <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.pg_moveUp')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => move(1)}
@@ -431,8 +434,8 @@ export default function ProgramPanel() {
                 accessibilityRole="button"
                 style={[s.moveBtn, edit.index >= editDay.exercises.length - 1 && s.off]}
               >
-                <Ionicons name="arrow-down" size={18} color={A.ink} />
-                <Text style={s.moveTxt}>{t('muscu.pg_moveDown')}</Text>
+                <Ionicons name="arrow-down" size={16} color={A.ink} />
+                <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.pg_moveDown')}</Text>
               </TouchableOpacity>
             </View>
 
@@ -498,7 +501,7 @@ export default function ProgramPanel() {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   title: { ...TYPE.h1, fontSize: 26, lineHeight: 28, letterSpacing: -0.8, marginTop: 2 },
   modify: { alignSelf: 'flex-end', paddingTop: 8 },
   modifyTxt: {
@@ -506,10 +509,10 @@ const s = StyleSheet.create({
     fontWeight: '500',
     color: A.muted,
     textDecorationLine: 'underline',
-    textDecorationColor: '#C9C1AE',
+    textDecorationColor: MARCHE.faint,
   },
   hint: { ...TYPE.small, marginTop: 8 },
-  week: { marginTop: 10 },
+  week: { marginTop: ESPACE.m },
   dy: { minHeight: 44, flexDirection: 'row', alignItems: 'center' },
   dySep: { borderTopWidth: 1, borderTopColor: A.line },
   dyDay: { width: 48, fontSize: 14, fontWeight: '700', color: A.muted },
@@ -523,15 +526,15 @@ const s = StyleSheet.create({
     backgroundColor: A.green,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10,
+    marginRight: ESPACE.s,
   },
   openCard: {
-    backgroundColor: A.white,
-    borderRadius: 22,
-    paddingHorizontal: 16,
-    paddingTop: 6,
-    paddingBottom: 14,
-    marginVertical: 8,
+    backgroundColor: A.card,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: ESPACE.l,
+    paddingTop: ESPACE.s,
+    paddingBottom: ESPACE.l,
+    marginVertical: 6,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
     shadowRadius: 10,
@@ -551,23 +554,23 @@ const s = StyleSheet.create({
   exLine: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
   exLineSep: { borderTopWidth: 1, borderTopColor: A.line },
   poster: { marginRight: 12 },
-  exName: { flex: 1, fontSize: 15, fontWeight: '500', color: A.ink, marginRight: 10 },
+  exName: { flex: 1, fontSize: 15, fontWeight: '500', color: A.ink, marginRight: ESPACE.s },
   exSets: { fontSize: 14, fontWeight: '700', color: A.ink },
   emptyDay: { ...TYPE.small, paddingVertical: 12 },
   addBtn: {
-    height: 44,
+    height: TAILLES.boutonPetit,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 22,
+    borderRadius: RAYON.bouton,
     backgroundColor: A.greenSoft,
-    marginTop: 8,
+    marginTop: ESPACE.s,
   },
-  addTxt: { fontSize: 15, fontWeight: '700', color: A.greenText, marginLeft: 6 },
-  links: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 22 },
-  emptyCard: { alignItems: 'center', paddingVertical: 32, paddingHorizontal: 22 },
+  addTxt: { ...TYPO.boutonPetit, color: A.greenText, marginLeft: ESPACE.s },
+  links: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.xl },
+  emptyCard: { alignItems: 'center', paddingVertical: ESPACE.xxl, paddingHorizontal: ESPACE.xl },
   emptyTitle: { ...TYPE.h2, textAlign: 'center' },
-  emptyText: { ...TYPE.small, textAlign: 'center', marginTop: 8, marginBottom: 22 },
+  emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.xl },
   emptyBtn: { alignSelf: 'stretch' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
   setting: {
@@ -579,28 +582,28 @@ const s = StyleSheet.create({
     borderTopColor: A.line,
   },
   settingFirst: { borderTopWidth: 0 },
-  settingLabel: { flex: 1, fontSize: 16, fontWeight: '500', color: A.ink, marginRight: 10 },
-  moveRow: { flexDirection: 'row', marginTop: 12 },
+  settingLabel: { flex: 1, fontSize: 16, fontWeight: '500', color: A.ink, marginRight: ESPACE.m },
+  moveRow: { flexDirection: 'row', marginTop: ESPACE.m, marginHorizontal: -6 },
   moveBtn: {
     flex: 1,
-    height: 48,
+    height: TAILLES.boutonPetit,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 24,
-    backgroundColor: A.white,
+    borderRadius: RAYON.bouton,
+    backgroundColor: A.card,
     borderWidth: 1,
     borderColor: A.line,
-    marginHorizontal: 4,
+    marginHorizontal: 6,
   },
-  moveTxt: { fontSize: 14, fontWeight: '700', color: A.ink, marginLeft: 6 },
+  moveTxt: { ...TYPO.boutonPetit, color: A.ink, marginLeft: ESPACE.s },
   off: { opacity: 0.4 },
   sheetSection: { ...TYPE.title, marginTop: 24, marginBottom: 4 },
   altRow: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 56,
-    paddingVertical: 10,
+    paddingVertical: ESPACE.m,
     borderTopWidth: 1,
     borderTopColor: A.line,
   },
@@ -609,4 +612,4 @@ const s = StyleSheet.create({
   altName: { fontSize: 15, fontWeight: '600', color: A.ink },
   altMeta: { fontSize: 12, color: A.muted, marginTop: 2 },
   removeWrap: { alignItems: 'center', marginTop: 20 },
-});
+}));

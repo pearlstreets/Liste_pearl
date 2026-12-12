@@ -9,7 +9,7 @@ import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView }
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
-import { SERIF, TAILLES, MARCHE } from "../../../components/ui/marche";
+import { SERIF, TAILLES, MARCHE, RAYON, TYPO } from "../../../components/ui/marche";
 import { lireDriveCommande, arriveePossible } from "../../../lib/drive";
 import { sansMotRepete } from "../../../lib/adresse";
 import { INSET_BAS, THEME } from "../../../components/commun/theme";
@@ -18,6 +18,7 @@ import { Square } from "../../../components/commun/Coches";
 import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
+import TexteEquilibre from "../../../components/ui/TexteEquilibre";
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
 // annulation) et fenêtre « Recommander », au même niveau.
@@ -47,7 +48,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
             )}
           </View>
           {detailOrder && (
-            <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:20 + INSET_BAS }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 + INSET_BAS }} showsVerticalScrollIndicator={false}>
               {/* Infos commande */}
               <View style={[profStyles.modalCard, { marginBottom: 12 }]}>
                 <View style={profStyles.detailInfoRow}>
@@ -91,7 +92,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 {detailOrder.mode === 'delivery' && (detailOrder.driverName || deliveryStatuses[detailOrder.id]?.driver_name) ? (
                   <View style={profStyles.driverChip}>
                     <View style={profStyles.driverChipIcon}>
-                      <Ionicons name="bicycle" size={18} color="#1C1917" />
+                      <Ionicons name="bicycle" size={18} color={MARCHE.ink} />
                     </View>
                     <View style={{ flex:1 }}>
                       <Text style={profStyles.driverChipName}>
@@ -104,7 +105,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                     {numeroAppel(deliveryStatuses[detailOrder.id]?.driver_phone || detailOrder.driverPhone) ? (
                       <TouchableOpacity style={profStyles.driverChipCall} accessibilityRole="button"
                         onPress={() => { Linking.openURL('tel:' + numeroAppel(deliveryStatuses[detailOrder.id]?.driver_phone || detailOrder.driverPhone)).catch(() => {}); }}>
-                        <Ionicons name="call" size={16} color="#1C1917" />
+                        <Ionicons name="call" size={16} color={MARCHE.ink} />
                       </TouchableOpacity>
                     ) : null}
                   </View>
@@ -117,19 +118,19 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   const tipped = Number(deliveryStatuses[detailOrder.id]?.tip_amount
                     || deliveryStatuses[detailOrder.id]?.data?.tip_amount || 0);
                   return (
-                    <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, padding: 14 }}>
-                      <Text style={{ fontFamily: SERIF, fontWeight: '600', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
+                    <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: 10, borderWidth: 1, borderColor: THEME.border, padding: 16 }}>
+                      <TexteEquilibre style={{ fontWeight: '700', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
                         {tipped > 0
                           ? t('cart.tipThanks', 'Merci pour votre pourboire !') + ' · ' + fmtPrice(tipped)
                           : t('cart.tipDriver', 'Remercier votre livreur')}
-                      </Text>
+                      </TexteEquilibre>
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         {[1, 2, 3, 5].map(v => (
                           <TouchableOpacity key={v} activeOpacity={0.85} disabled={tipLoading}
                             onPress={() => submitPostTip(detailOrder.id, v)}
-                            style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: TAILLES.rayonBouton,
+                            style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton,
                               borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, opacity: tipLoading ? 0.5 : 1 }}>
-                            <Text style={{ fontWeight: '600', color: THEME.ink }}>{fmtPrice(v)}</Text>
+                            <Text style={{ ...TYPO.boutonPetit, color: THEME.ink }} numberOfLines={1}>{fmtPrice(v)}</Text>
                           </TouchableOpacity>
                         ))}
                       </View>
@@ -145,21 +146,21 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   const plainte = deliveryStatuses[detailOrder.id]?.plainte;
                   const plainteEnCours = !!plainte && plainte.status !== 'resolved' && plainte.status !== 'rejected';
                   return (
-                    <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, padding: 14 }}>
-                      <Text style={{ fontFamily: SERIF, fontWeight: '600', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
+                    <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: 10, borderWidth: 1, borderColor: THEME.border, padding: 16 }}>
+                      <Text style={{ fontWeight: '700', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
                         {rated > 0 ? t('rating.yourRating', 'Votre note') : t('rating.rateDriver', 'Noter votre livreur')}
                       </Text>
-                      <View style={{ flexDirection: 'row', gap: 6 }}>
+                      <View style={{ flexDirection: 'row', gap: 8 }}>
                         {[1, 2, 3, 4, 5].map(v => (
                           <TouchableOpacity key={v} activeOpacity={0.8} disabled={rated > 0} onPress={() => submitRating(detailOrder.id, v)}>
-                            <Ionicons name={v <= rated ? 'star' : 'star-outline'} size={28} color={v <= rated ? '#f5a623' : '#ccc'} />
+                            <Ionicons name={v <= rated ? 'star' : 'star-outline'} size={28} color={v <= rated ? '#F5A623' : MARCHE.caseVide} />
                           </TouchableOpacity>
                         ))}
                       </View>
                       <TouchableOpacity activeOpacity={0.8} onPress={() => submitReport(detailOrder.id)}
-                        style={{ marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                        <Ionicons name="alert-circle-outline" size={18} color="#e74c3c" />
-                        <Text style={{ color: '#e74c3c', fontWeight: '700', fontSize: 14 }}>{t('report.title', 'Signaler un problème')}</Text>
+                        style={{ marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <Ionicons name="alert-circle-outline" size={18} color={MARCHE.danger} />
+                        <Text style={{ color: MARCHE.danger, fontWeight: '700', fontSize: 14 }}>{t('report.title', 'Signaler un problème')}</Text>
                       </TouchableOpacity>
                       {plainteEnCours ? (
                         <Text style={{ fontSize: 14, color: THEME.muted, marginTop: 6 }}>{t('report.sentTitle', 'Signalement envoyé')}</Text>
@@ -173,11 +174,11 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   if (!plainte || (plainte.status !== 'resolved' && plainte.status !== 'rejected')) return null;
                   const note = String(plainte.resolution_note || '').trim();
                   return (
-                    <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, padding: 14 }}>
-                      <Text style={{ fontFamily: SERIF, fontWeight: '600', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
+                    <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: 10, borderWidth: 1, borderColor: THEME.border, padding: 16 }}>
+                      <TexteEquilibre style={{ fontWeight: '700', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
                         {t('report.answerTitle')}
-                      </Text>
-                      <Text style={{ fontSize: 14, color: THEME.muted }}>{note || t('report.handled')}</Text>
+                      </TexteEquilibre>
+                      <TexteEquilibre style={{ fontSize: 14, color: THEME.muted }}>{note || t('report.handled')}</TexteEquilibre>
                     </View>
                   );
                 })()}
@@ -188,12 +189,12 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   if (detailOrder.mode !== 'delivery' || !code
                       || st === DELIVERY_STATUS.DELIVERED || st === DELIVERY_STATUS.CANCELLED) return null;
                   return (
-                    <View style={{ marginTop: 10, marginBottom: 4, padding: 12, borderRadius: 12,
-                      backgroundColor: '#EAF9F3', borderWidth: 1, borderColor: '#62D4AC', alignItems: 'center' }}>
-                      <Text style={{ fontSize: 12, color: '#0B7A5B', fontWeight: '600' }}>
+                    <View style={{ marginTop: 12, marginBottom: 4, padding: 12, borderRadius: 12,
+                      backgroundColor: MARCHE.reussiFond, borderWidth: 1, borderColor: MARCHE.reussiContour, alignItems: 'center' }}>
+                      <Text style={{ fontSize: 12, color: MARCHE.terra, fontWeight: '600' }}>
                         {t('orderStatus.deliveryCode', 'Code à donner au livreur')}
                       </Text>
-                      <Text style={{ fontSize: 26, letterSpacing: 6, fontWeight: '800', color: '#0B7A5B', marginTop: 4 }}>
+                      <Text style={{ fontSize: 26, letterSpacing: 6, fontWeight: '800', color: MARCHE.terra, marginTop: 4 }}>
                         {code}
                       </Text>
                     </View>
@@ -243,19 +244,19 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 const ligne = [d.vehicule, d.plaque, d.place ? t('drive.placeN', { place: d.place }) : ''].filter(Boolean).join(' · ');
                 return (
                   <View style={[profStyles.modalCard, { marginTop: 12 }]}>
-                    <Text style={{ fontFamily: SERIF, fontWeight: '600', fontSize: 15, color: THEME.ink }}>{t('drive.titre')}</Text>
-                    {ligne ? <Text style={{ fontSize: 14, color: THEME.muted, marginTop: 6 }}>{ligne}</Text> : null}
+                    <Text style={{ fontWeight: '700', fontSize: 15, color: THEME.ink }}>{t('drive.titre')}</Text>
+                    {ligne ? <TexteEquilibre style={{ fontSize: 14, color: THEME.muted, marginTop: 6 }}>{ligne}</TexteEquilibre> : null}
                     {d.arrive_le ? (
-                      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12 }}>
                         <Ionicons name="checkmark-circle" size={18} color={THEME.ink} />
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: THEME.ink, marginLeft: 8, flex: 1 }}>{t('drive.boutiquePrevenue')}</Text>
+                        <TexteEquilibre style={{ fontSize: 14, fontWeight: '600', color: THEME.ink, marginLeft: 8, flex: 1 }}>{t('drive.boutiquePrevenue')}</TexteEquilibre>
                       </View>
                     ) : peut ? (
                       <TouchableOpacity activeOpacity={0.85} disabled={occupe} onPress={() => signalerArrivee(detailOrder)}
-                        style={{ marginTop: 12, minHeight: 48, borderRadius: 24, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', opacity: occupe ? 0.6 : 1 }}
+                        style={{ marginTop: 12, height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', opacity: occupe ? 0.6 : 1 }}
                         accessibilityRole="button" accessibilityLabel={t('drive.arriveBouton')}>
                         {occupe ? <ActivityIndicator color={MARCHE.blanc} /> : (
-                          <Text style={{ color: MARCHE.blanc, fontWeight: '700', fontSize: 15 }}>{t('drive.arriveBouton')}</Text>
+                          <Text style={{ color: MARCHE.blanc, ...TYPO.bouton }} numberOfLines={1}>{t('drive.arriveBouton')}</Text>
                         )}
                       </TouchableOpacity>
                     ) : null}
@@ -276,7 +277,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 if (!bouton && !msg) return null;
                 return (
                   <View style={profStyles.cancelWrap}>
-                    {msg ? <Text style={profStyles.cancelMsg}>{msg}</Text> : null}
+                    {msg ? <TexteEquilibre style={profStyles.cancelMsg}>{msg}</TexteEquilibre> : null}
                     {bouton ? (
                       <TouchableOpacity activeOpacity={0.85} disabled={etat === 'busy'}
                         onPress={() => annulerCommande(detailOrder.id)} style={profStyles.cancelBtn}
@@ -291,7 +292,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
               })()}
 
               {/* Produits par shop */}
-              <View style={[profStyles.sectionHeadRow, { marginTop: 6 }]}>
+              <View style={[profStyles.sectionHeadRow, { marginTop: 8 }]}>
                 <Text style={profStyles.sectionTitle}>{t('profile.productDetails')}</Text>
               </View>
               {(() => {
@@ -351,8 +352,8 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 }}
                 style={profStyles.primaryBtn}
               >
-                <Ionicons name="cart-outline" size={20} color="#1C1917" />
-                <Text style={profStyles.primaryBtnTxt}>{t('profile.reorder', 'Recommander')}</Text>
+                <Ionicons name="cart-outline" size={18} color={MARCHE.ink} />
+                <Text style={profStyles.primaryBtnTxt} numberOfLines={1}>{t('profile.reorder', 'Recommander')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -435,11 +436,11 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 disabled={!reorderItems.some(it => it.selected)}
                 style={[profStyles.primaryBtn, !reorderItems.some(it => it.selected) && profStyles.primaryBtnDisabled]}
               >
-                <Ionicons name="cart-outline" size={20} color="#1C1917" />
-                <Text style={profStyles.primaryBtnTxt}>{t('cart.addToCart', 'Ajouter au panier')} ({reorderItems.filter(it => it.selected).reduce((s, it) => s + (it.qty||1), 0)})</Text>
+                <Ionicons name="cart-outline" size={18} color={MARCHE.ink} />
+                <Text style={profStyles.primaryBtnTxt} numberOfLines={1}>{t('cart.addToCart', 'Ajouter au panier')} ({reorderItems.filter(it => it.selected).reduce((s, it) => s + (it.qty||1), 0)})</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => setReorderVisible(false)} style={[profStyles.cancelBtn, { marginTop: 10 }]}>
-                <Text style={profStyles.cancelBtnTxt}>{t('profile.cancel')}</Text>
+              <TouchableOpacity onPress={() => setReorderVisible(false)} style={[profStyles.cancelBtn, { marginTop: 12 }]}>
+                <Text style={profStyles.cancelBtnTxt} numberOfLines={1}>{t('profile.cancel')}</Text>
               </TouchableOpacity>
             </View>
           </View>

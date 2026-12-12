@@ -19,14 +19,14 @@ export function ouvrirItineraire(b) {
 
 export default function ListeRetrait({ boutiques, choisie, onChoisir, t }) {
   return (
-    <View style={{ marginTop: 6 }}>
+    <View style={{ marginTop: 8 }}>
       {(boutiques || []).map((b) => {
         const on = choisie === b.cle;
         return (
           <TouchableOpacity key={b.cle} activeOpacity={0.85} onPress={() => onChoisir && onChoisir(b)}
             style={[ps.creneau, on && ps.creneauOn, { alignItems: 'flex-start' }]} accessibilityRole="button" accessibilityState={{ selected: on }}>
-            <Ionicons name="storefront" size={18} color={on ? MARCHE.noir : THEME.muted} style={{ marginTop: 2 }} />
-            <View style={{ flex: 1, marginLeft: 10 }}>
+            <Ionicons name="storefront" size={18} color={on ? MARCHE.terra : THEME.muted} style={{ marginTop: 2 }} />
+            <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={ps.boutiqueNom} numberOfLines={1}>{b.nom}</Text>
               {b.adresse ? <Text style={ps.sectionSub} numberOfLines={2}>{b.adresse}</Text> : null}
               <Text style={ps.sectionSub}>

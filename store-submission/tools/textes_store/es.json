@@ -1,0 +1,123 @@
+{
+ "s1": {
+  "titre": [
+   "TU LISTA"
+  ],
+  "sous": [
+   "Escribe tu compra como hablas"
+  ],
+  "pastille": "Compartida con los tuyos"
+ },
+ "s2": {
+  "titre": [
+   "COMPARA"
+  ],
+  "sous": [
+   "Cada artículo encontrado en",
+   "las tiendas cercanas"
+  ]
+ },
+ "s3": {
+  "titre": [
+   "TIENDAS",
+   "DE BARRIO"
+  ],
+  "sous": [
+   "Fruterías, queserías y",
+   "colmados cerca de ti"
+  ]
+ },
+ "s4": {
+  "titre": [
+   "PIDE"
+  ],
+  "sous": [
+   "Recogida o entrega, en un gesto"
+  ]
+ },
+ "s5": {
+  "titre": [
+   "SIGUE TODO"
+  ],
+  "sous": [
+   "Tu pedido, paso a paso"
+  ]
+ },
+ "onglets": [
+  "Mi Lista",
+  "Productos",
+  "Tiendas",
+  "Carrito",
+  "Perfil"
+ ],
+ "maliste": "Mi Lista",
+ "selection": [
+  "8 productos",
+  "seleccionados"
+ ],
+ "partager": "Compartir",
+ "scan": "Escáner",
+ "courses": "Compra de la semana",
+ "ajouter_ph": "Agregar un artículo (ej: \"2 man...",
+ "tout_sel": "Seleccionar todo",
+ "tout_barrer": "Tachar todo",
+ "tomates": "Tomates",
+ "oeufs": "Huevos",
+ "lait": "Leche",
+ "baguette": "Baguette",
+ "pommes": "Manzanas",
+ "masquer": "Ocultar artículos tachados",
+ "trouver": "Encontrar productos exactos (8)",
+ "produits": "Productos",
+ "boutiques_n": "tiendas",
+ "cc": "Compra y Recoge",
+ "livraison": "Entrega",
+ "equilibre": "Equilibrado",
+ "moins_cher": "Más barato",
+ "plus_rapide": "Más rápido",
+ "proposition": "Propuesta: Equilibrado",
+ "total": "Total",
+ "quantite": "cantidad",
+ "boutiques": "Tiendas",
+ "primeur": "Frutería Saint-Martin",
+ "articles2": "2 uds.",
+ "tomates_grappe": "Tomates en rama",
+ "tomates_grappe_2l": [
+  "Tomates",
+  "en rama"
+ ],
+ "origine": "Origen Francia · 1kg",
+ "pommes_gala": "Manzanas Gala",
+ "ajouter2": "Añadir (2)",
+ "adresse": "12 Rue du Faubourg Saint-Martin, 75010 París",
+ "rechercher": "Buscar un producto...",
+ "legumes": "Verduras",
+ "fruits": "Fruta",
+ "tomates_cerise": "Tomates cherry",
+ "fraises": "Fresas",
+ "bananes": "Plátanos",
+ "carottes": "Zanahorias",
+ "salade": "Lechuga",
+ "panier": "Carrito",
+ "articles10": "10 artículos",
+ "art_prix1": "2 artículos • 6.10 €",
+ "ajouter_produit": "Añadir un producto",
+ "cremerie": "Quesería des Halles",
+ "art_prix2": "5 artículos • 10.80 €",
+ "total_produits": "Total de productos",
+ "confirmer": "Confirmar pedido",
+ "suivi": "Seguimiento de pedido",
+ "numero": "N.º #482173",
+ "confirmee": "Pedido confirmado",
+ "paragraphe": [
+  "Tu pedido se preparará para recogida.",
+  "Sigue su estado en Perfil · Pedidos."
+ ],
+ "preparation": "Preparando",
+ "prete": "Listo",
+ "retiree": "Recogido",
+ "recap": "Resumen",
+ "l1": "1x Tomates en rama",
+ "l2": "1x Manzanas Gala",
+ "termine": "Hecho"
+}

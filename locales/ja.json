@@ -377,7 +377,12 @@
     "unsavedCart": "カート",
     "unsavedMuscu": "筋トレセクション",
     "unsavedPhotosSuivi_one": "ビフォー・アフター写真（{{count}}）",
-    "unsavedPhotosSuivi_other": "ビフォー・アフター写真（{{count}}）"
+    "unsavedPhotosSuivi_other": "ビフォー・アフター写真（{{count}}）",
+    "apparence": "外観",
+    "apparenceAuto": "自動",
+    "apparenceAutoSub": "スマートフォンの設定に合わせる",
+    "apparenceClair": "ライト",
+    "apparenceSombre": "ダーク"
   },
   "auth": {
     "login": "ログイン",
@@ -1221,6 +1226,13 @@
       "muscu": "筋トレ",
       "today": "今日"
     },
+    "navCourt": {
+      "week": "週間",
+      "shop": "買い物",
+      "discover": "レシピ",
+      "muscu": "筋トレ",
+      "today": "今日"
+    },
     "common": {
       "back": "戻る",
       "close": "閉じる",
@@ -1377,7 +1389,8 @@
       "redoHint": "メニューを自分好みにするための数ステップです。すべて任意で、入力のたびに保存されます。",
       "reset": "回答をリセット",
       "resetTitle": "回答をリセットしますか？",
-      "resetText": "アンケートの回答が初期設定に戻ります。週の献立とお気に入りは残ります。"
+      "resetText": "アンケートの回答が初期設定に戻ります。週の献立とお気に入りは残ります。",
+      "quickText": "2つ答えるだけで準備完了。好み、調理器具、予算などは設定からいつでも変更できます。"
     },
     "onboarding": {
       "skip": "スキップ",

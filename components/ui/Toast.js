@@ -1,13 +1,12 @@
 import React from 'react';
-import { Animated, Platform, Text } from 'react-native';
+import { Animated, Platform } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, TAILLES } from './marche';
-
-const BRAND_DEFAULT = MARCHE.terra;
+import TexteEquilibre from './TexteEquilibre';
 
 // Accepts an optional `brand` color override to avoid a cross-file constant dependency.
-const Toast = ({ visible, message, brand = BRAND_DEFAULT }) => {
+const Toast = ({ visible, message, brand = MARCHE.terra }) => {
   const opacity = React.useRef(new Animated.Value(0)).current;
   const insets = React.useContext(SafeAreaInsetsContext);
   const natif = Platform.OS !== 'web';
@@ -32,10 +31,12 @@ const Toast = ({ visible, message, brand = BRAND_DEFAULT }) => {
         left: TAILLES.marge,
         right: TAILLES.marge,
         zIndex: 9999,
-        backgroundColor: MARCHE.noir,
+        backgroundColor: MARCHE.subtle,
+        borderWidth: 1,
+        borderColor: MARCHE.border,
         borderRadius: TAILLES.rayonCarte,
         minHeight: TAILLES.boutonPetit + 4,
-        paddingVertical: 10,
+        paddingVertical: 12,
         paddingHorizontal: 16,
         flexDirection: 'row',
         alignItems: 'center',
@@ -47,10 +48,10 @@ const Toast = ({ visible, message, brand = BRAND_DEFAULT }) => {
         elevation: 5,
       }}
     >
-      <Ionicons name="checkmark-circle" size={20} color={brand} style={{ marginRight: 8 }} />
-      <Text style={{ color: '#fff', fontWeight: '600', fontSize: 14, flexShrink: 1 }}>
+      <Ionicons name="checkmark-circle" size={20} color={brand} style={{ marginRight: 8, flexShrink: 0 }} />
+      <TexteEquilibre numberOfLines={2} style={{ color: MARCHE.ink, fontWeight: '600', fontSize: 14, flexShrink: 1 }}>
         {message}
-      </Text>
+      </TexteEquilibre>
     </Animated.View>
   );
 };

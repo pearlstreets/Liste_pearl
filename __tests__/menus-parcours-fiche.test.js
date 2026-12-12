@@ -80,11 +80,10 @@ describe('questionnaire', () => {
     expect(toggleObjective(['moins-cher', 'decouvrir'], 'moins-cher')).toEqual(['decouvrir']);
     expect(toggleObjective(['moins-cher'], 'xx')).toEqual(['moins-cher']);
   });
-  it('étapes : écran notifications seulement à la première ouverture, si pas encore accordées', () => {
+  it('étapes : plus d écran notifications (demande faite au lancement de la génération)', () => {
     expect(questionnaireSteps({})).not.toContain('notifs');
-    expect(questionnaireSteps({ onboarding: true })).toContain('notifs');
-    expect(questionnaireSteps({ onboarding: true, notifGranted: true })).not.toContain('notifs');
-    expect(questionnaireSteps({ onboarding: true })[0]).toBe('foyer');
+    expect(questionnaireSteps({ onboarding: true })).not.toContain('notifs');
+    expect(questionnaireSteps()[0]).toBe('foyer');
     const etapes = questionnaireSteps({});
     expect(etapes.indexOf('commercants')).toBe(etapes.indexOf('objectifs') + 1);
   });

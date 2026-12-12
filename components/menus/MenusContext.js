@@ -1336,6 +1336,8 @@ export function MenusProvider({ children }) {
   const value = useMemo(
     () => ({
       ready: ready && dataReady,
+      // Lecture locale (stockage) finie, catalogue peut-être encore en préparation : choisit le squelette.
+      localReady: ready,
       catalogStatus,
       loadError,
       reload: load,

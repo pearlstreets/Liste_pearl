@@ -5,7 +5,6 @@ import {
   Text,
   SectionList,
   TouchableOpacity,
-  StyleSheet,
   DeviceEventEmitter,
   Alert,
 } from 'react-native';
@@ -15,7 +14,7 @@ import { Ionicons } from '../ui/IoniconsSens';
 import { useIsFocused } from '@react-navigation/native';
 import { formatEur, readMyLists, pendingLines } from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import { Chip, PrimaryButton, Empty } from './ui';
 import { AddedSheet } from './Sheets';
 import { useMenus } from './MenusContext';
@@ -39,6 +38,8 @@ import { usePearlShops, openShopFromMenus } from './usePearl';
 import { IngredientThumb } from './RecipeVisual';
 import { allerA } from '../../app/onglets';
 import { acheterIngredients, optionsDeChoix } from '../../lib/menus/acheterIngredients';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Icône de chaque rayon (titres de rayon en style Marché).
 const AISLE_ICON = {
@@ -90,7 +91,7 @@ const Row = React.memo(function Row({
         size={40}
         style={[{ marginRight: 12 }, have && { opacity: 0.5 }]}
       />
-      <View style={{ flex: 1, marginRight: 10 }}>
+      <View style={{ flex: 1, marginRight: 12 }}>
         <Text style={[s.name, have && s.nameHave]} numberOfLines={1}>
           {name}
         </Text>
@@ -111,7 +112,7 @@ const Row = React.memo(function Row({
         </Text>
         {priceText ? <Text style={[s.price, have && { color: T.faint }]}>{priceText}</Text> : null}
         {haveAction && !have ? (
-          <View style={{ marginTop: 6 }}>
+          <View style={{ marginTop: 8 }}>
             <PetitBouton
               icon="home-outline"
               label={haveAction.label}
@@ -498,9 +499,9 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         : t('recipe.addToList');
 
   const header = (
-    <View style={{ paddingBottom: 6 }}>
-      <Text style={s.sub}>{t('shop.summary', { count, total: formatEur(total, lang) })}</Text>
-      <Text style={s.big}>{t('shop.title')}</Text>
+    <View style={{ paddingBottom: 8 }}>
+      <TexteEquilibre style={s.sub}>{t('shop.summary', { count, total: formatEur(total, lang) })}</TexteEquilibre>
+      <TexteEquilibre style={s.big}>{t('shop.title')}</TexteEquilibre>
       <Segments
         value={vue}
         onChange={changeVue}
@@ -521,23 +522,23 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           ]}
         />
       ) : null}
-      <Text style={s.note}>{t('shop.estimateNote')}</Text>
+      <TexteEquilibre style={s.note}>{t('shop.estimateNote')}</TexteEquilibre>
       {shopping && shopping.unpricedCount > 0 ? (
-        <Text style={s.note}>{t('shop.unpriced', { count: shopping.unpricedCount })}</Text>
+        <TexteEquilibre style={s.note}>{t('shop.unpriced', { count: shopping.unpricedCount })}</TexteEquilibre>
       ) : null}
       {shopping && shopping.missingRecipes && shopping.missingRecipes.length > 0 ? (
-        <Text style={s.note}>{t('shop.missingRecipes')}</Text>
+        <TexteEquilibre style={s.note}>{t('shop.missingRecipes')}</TexteEquilibre>
       ) : null}
       {pearl.covered.length > 0 ? (
         <View style={s.pearlBox}>
-          <Text style={s.pearlTitle}>
+          <TexteEquilibre style={s.pearlTitle}>
             {t('pearl.summary', {
               count: pearl.covered.length,
               total: formatEur(pearl.totalReal, lang),
             })}
-          </Text>
-          <Text style={s.pearlNote}>{t('pearl.realNote')}</Text>
-          {pearl.best.length > 0 ? <Text style={s.pearlSub}>{t('pearl.coverTitle')}</Text> : null}
+          </TexteEquilibre>
+          <TexteEquilibre style={s.pearlNote}>{t('pearl.realNote')}</TexteEquilibre>
+          {pearl.best.length > 0 ? <TexteEquilibre style={s.pearlSub}>{t('pearl.coverTitle')}</TexteEquilibre> : null}
           {pearl.best.map((b) => (
             <TouchableOpacity
               key={String(b.shop.id)}
@@ -585,7 +586,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           onPress={() => setPantryOn(!pantryOn)}
         />
       </View>
-      <Text style={s.hint}>{t('shop.haveHint')}</Text>
+      <TexteEquilibre style={s.hint}>{t('shop.haveHint')}</TexteEquilibre>
     </View>
   );
 
@@ -726,27 +727,27 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   big: {
-    fontFamily: SERIF,
+    
     fontSize: 26,
-    fontWeight: '400',
+    fontWeight: '700',
     color: T.ink,
     letterSpacing: -0.3,
     marginTop: 2,
   },
   sub: { fontSize: 12, color: T.muted, fontWeight: '600', marginTop: 8, letterSpacing: 0.3 },
   note: { fontSize: 12, color: T.faint, marginTop: 4, lineHeight: 17 },
-  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 18, marginBottom: 10 },
+  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 12 },
   hint: { fontSize: 12, color: T.muted, marginTop: 8 },
   sectionHead: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 20,
-    marginBottom: 8,
+    marginTop: 24,
+    marginBottom: 12,
     paddingHorizontal: 4,
   },
-  sectionTxt: { flex: 1, fontFamily: SERIF, fontSize: 15, fontWeight: '600', color: T.ink },
+  sectionTxt: { flex: 1, fontSize: 15, fontWeight: '700', color: T.ink },
   sectionCount: {
     fontSize: 13,
     fontWeight: '600',
@@ -766,21 +767,21 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.card,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     borderLeftWidth: 1,
     borderRightWidth: 1,
     borderColor: T.border,
   },
   rowFirst: {
     borderTopWidth: 1,
-    borderTopLeftRadius: TAILLES.rayonCarte,
-    borderTopRightRadius: TAILLES.rayonCarte,
+    borderTopLeftRadius: RAYON.carte,
+    borderTopRightRadius: RAYON.carte,
   },
   rowLast: {
     borderBottomWidth: 1,
-    borderBottomLeftRadius: TAILLES.rayonCarte,
-    borderBottomRightRadius: TAILLES.rayonCarte,
+    borderBottomLeftRadius: RAYON.carte,
+    borderBottomRightRadius: RAYON.carte,
   },
   rowSep: { borderTopWidth: 1, borderTopColor: T.border },
   name: { fontSize: 16, fontWeight: '600', color: T.ink },
@@ -793,20 +794,20 @@ const s = StyleSheet.create({
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: TAILLES.rayonCarte,
-    padding: 12,
+    borderRadius: RAYON.carte,
+    padding: 16,
     marginTop: 12,
   },
   pearlTitle: { fontSize: 14, fontWeight: '600', color: T.ink },
   pearlNote: { fontSize: 12, color: T.muted, marginTop: 2 },
-  pearlSub: { fontSize: 13, fontWeight: '600', color: T.ink, marginTop: 10, marginBottom: 4 },
+  pearlSub: { fontSize: 13, fontWeight: '600', color: T.ink, marginTop: 12, marginBottom: 4 },
   pearlShop: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.card,
-    borderRadius: TAILLES.rayonCarte,
-    paddingVertical: 9,
-    marginTop: 6,
+    borderRadius: 10,
+    paddingVertical: 8,
+    marginTop: 8,
   },
   pearlShopName: { fontSize: 14, fontWeight: '600', color: T.ink },
   pearlShopSub: { fontSize: 12, color: T.muted, marginTop: 1 },
@@ -822,23 +823,23 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 12,
   },
-  checkOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  checkOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   btnMain: {
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
   },
   btnNoir: { backgroundColor: MARCHE.noir },
   // Vue par recette : chaque ligne sans produit est une petite carte à part.
-  rowAlone: { marginBottom: 8 },
+  rowAlone: { marginBottom: 12 },
   listLink: { height: 44, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
-  listLinkTxt: { fontSize: 14, fontWeight: '600', color: T.ink, textDecorationLine: 'underline' },
+  listLinkTxt: { ...TYPO.boutonPetit, color: T.ink, textDecorationLine: 'underline' },
   bar: {
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 10,
+    paddingTop: 12,
     paddingBottom: 8,
     backgroundColor: T.card,
     borderTopWidth: 1,
     borderTopColor: T.border,
   },
-});
+}));

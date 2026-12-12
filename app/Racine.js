@@ -28,14 +28,14 @@ import { DeviceEventEmitter, AppState } from 'react-native';
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android :
 // liste a gauche, page ouverte a droite (voir le fichier).
 import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
-import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert } from "react-native";
+import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert, InteractionManager } from "react-native";
 import { brancherLiensPearlStreets, ecouterConnexionPearlStreets, boutonVisible } from "../services/connexionPearlStreets";
 import { messageErreurPearlStreets } from "../components/auth/BoutonPearlStreets";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { NavigationContainer, DefaultTheme, createNavigationContainerRef } from "@react-navigation/native";
+import { NavigationContainer, DarkTheme, DefaultTheme, createNavigationContainerRef, CommonActions } from "@react-navigation/native";
 import { startMenusSync } from "../services/menusSync";
 import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder } from "../services/menuReminders";
 import { demarrerOtaRapide } from "../services/otaRapide";
@@ -45,6 +45,7 @@ import { PRODUCT_IMAGES, DEFAULT_PRODUCT, CATEGORY_FALLBACKS } from "../lib/prod
 import { CURRENCIES } from "../data/currencies";
 import { RATES_CACHE_MS, fetchLiveRates, getCurrencyWithLiveRate, getCachedLiveRates } from "../lib/rates";
 import { BRAND, THEME } from "../components/commun/theme";
+import { SOMBRE, abonnerTheme, versionTheme } from "../components/ui/apparence";
 import { CurrencyContext } from "../components/commun/devise";
 import { KEY_AUTH } from "../lib/constants";
 import AuthScreen, { oublierModeAuth } from "../screens/auth/AuthScreen";
@@ -54,6 +55,8 @@ import MainNavigator from "./MainNavigator";
 import FiletErreur, { installerJournalErreurs } from "../components/ui/FiletErreur";
 import MargesCotes from "./MargesCotes";
 import { routeDOnglet } from "./onglets";
+import { MARCHE } from '../components/ui/marche';
+import SqueletteDemarrage from '../components/ui/squelettes/SqueletteDemarrage';
 
 
 
@@ -109,11 +112,34 @@ const ouvrirOngletApresRechargement = () => {
     try { if (r.params === undefined) navRef.navigate(r.name); else navRef.navigate(r.name, r.params); } catch {}
   });
 };
+// Onglets montés en arrière-plan une fois l'app affichée et calme, pour que
+// leur premier passage soit instantané. Seulement ceux dont le montage ne
+// déclenche rien de visible ni de métier (leurs lectures attendent le focus) :
+// pas le Panier (reprise d'un paiement en attente au montage) ni Menus
+// (rappel de menu et séance de muscu pris au montage).
+const ONGLETS_A_PRECHARGER = ['acheter', 'profile'];
+const prechargerOnglets = () => {
+  InteractionManager.runAfterInteractions(() => {
+    ONGLETS_A_PRECHARGER.forEach((nom, i) => setTimeout(() => {
+      try {
+        if (!navRef.isReady()) return;
+        const actuel = navRef.getCurrentRoute();
+        if (actuel && actuel.name === nom) return;
+        navRef.dispatch(CommonActions.preload(nom));
+      } catch {}
+    }, 1500 + i * 600));
+  });
+};
 // Erreurs JavaScript globales : dernière erreur gardée (PL_DERNIERE_ERREUR), gestionnaire précédent conservé.
 installerJournalErreurs();
 // Écran de chargement levé au plus tard après ce délai, même si une étape du démarrage traîne.
 const DEMARRAGE_MAX_MS = 4000;
-const navTheme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: BRAND, background: "#fff" } };
+// Thème de la navigation, recalculé à chaque changement de mode (Profil > Apparence).
+const construireNavTheme = () => ({ ...(SOMBRE ? DarkTheme : DefaultTheme), dark: SOMBRE, colors: { ...(SOMBRE ? DarkTheme : DefaultTheme).colors, primary: MARCHE.terra, background: MARCHE.bg, card: MARCHE.card, text: MARCHE.ink, border: MARCHE.border } });
+
+// État de navigation gardé pour redessiner l'app au même endroit après un
+// changement de mode, sans les onglets préchargés (premier rendu plus court).
+const etatNavSansPrecharges = (etat) => (etat && Array.isArray(etat.preloadedRouteKeys) ? { ...etat, preloadedRouteKeys: [] } : etat);
 
 
 
@@ -151,6 +177,14 @@ export default function App() {
   const [authVisible, setAuthVisible] = React.useState(false);
   const [authSignup, setAuthSignup] = React.useState(false);
   const authRetour = React.useRef(null);
+  // Changement de mode instantané : nouveau numéro de thème = arbre redessiné
+  // avec les couleurs à jour, au même onglet (aucun rechargement de l'app).
+  const [numeroTheme, setNumeroTheme] = React.useState(versionTheme);
+  React.useEffect(() => abonnerTheme(setNumeroTheme), []);
+  const navTheme = React.useMemo(construireNavTheme, [numeroTheme]);
+  const etatNav = React.useRef(undefined);
+  // Séance de muscu reprise au lancement seulement, pas à chaque arbre redessiné (changement de mode).
+  const navPreteUneFois = React.useRef(false);
 
   React.useEffect(() => {
     const sub = DeviceEventEmitter.addListener('OPEN_AUTH', (params) => {
@@ -289,21 +323,27 @@ export default function App() {
       setIsAuth((avant) => (avant === null ? false : avant));
     }, DEMARRAGE_MAX_MS);
     (async () => {
-      try { await purgerSessionSiNonConservee(); } catch (e) {}
-      try { await purgeLegacyLocalAccounts(); } catch (e) {}
-      try { startMenusSync(AppState); } catch (e) {}
-      try { startMenuReminders(AppState, i18nApp); } catch (e) {}
-      let raw = null;
-      try { raw = await getSecureItem(KEY_AUTH); } catch (e) { raw = null; }
+      // Lectures indépendantes lancées ensemble (avant : 5 attentes en série).
+      // La session reste lue APRÈS sa purge éventuelle, et la synchro des menus
+      // comme les rappels démarrent toujours après la purge.
+      const lectureSession = (async () => {
+        try { await purgerSessionSiNonConservee(); } catch (e) {}
+        try { startMenusSync(AppState); } catch (e) {}
+        try { startMenuReminders(AppState, i18nApp); } catch (e) {}
+        try { return await getSecureItem(KEY_AUTH); } catch (e) { return null; }
+      })();
+      const purgeAnciensComptes = (async () => { try { await purgeLegacyLocalAccounts(); } catch (e) {} })();
+      const lectureLangue = AsyncStorage.getItem('APP_LANGUAGE').then((v) => ({ ok: true, v }), () => ({ ok: false, v: null }));
+      const lectureDevise = AsyncStorage.getItem('APP_CURRENCY').catch(() => null);
+      const [raw, langue, savedCurLu] = await Promise.all([lectureSession, lectureLangue, lectureDevise, purgeAnciensComptes]);
       // 1er lancement = aucune langue enregistrée → on présentera le choix de langue.
       // Lecture impossible : langue de l'appareil, sans écran de choix.
-      let besoinLangue = false;
-      try { besoinLangue = !(await AsyncStorage.getItem('APP_LANGUAGE')); } catch (e) { besoinLangue = false; }
+      const besoinLangue = langue.ok ? !langue.v : false;
       setNeedLangChoice((avant) => (avant === null ? besoinLangue : avant));
       // Restaure la devise choisie AVANT de lever l'écran de chargement (setIsAuth) :
       // sinon un utilisateur non-EUR voit une frame de prix en € (taux 1) au cold boot.
       try {
-        const savedCur = await AsyncStorage.getItem('APP_CURRENCY');
+        const savedCur = savedCurLu;
         if (savedCur) {
           const found = CURRENCIES.find(c => c.code === savedCur);
           if (found) {
@@ -320,30 +360,34 @@ export default function App() {
     return () => clearTimeout(delai);
   }, []);
 
+  // Même fonction à chaque rendu : l'onglet Profil n'est pas redessiné pour rien.
+  const surDeconnexion = React.useCallback(() => setIsAuth(false), []);
+
   const deviseValeur = React.useMemo(() => ({ currency, setCurrency, fmtPrice }), [currency, setCurrency, fmtPrice]);
 
   if (isAuth === null || needLangChoice === null) {
     return (
-      <View style={{flex:1, backgroundColor:THEME.bg, alignItems:'center', justifyContent:'center'}}>
-        <StatusBar style="dark" />
-        <ActivityIndicator size="large" color={BRAND} />
-      </View>
+      <MargesCotes>
+        <StatusBar style={SOMBRE ? "light" : "dark"} />
+        <SqueletteDemarrage />
+      </MargesCotes>
     );
   }
 
   if (needLangChoice) {
-    return <MargesCotes><AuMilieu><StatusBar style="dark" /><FirstLaunchLanguage onDone={() => setNeedLangChoice(false)} /></AuMilieu></MargesCotes>;
+    return <MargesCotes><AuMilieu><StatusBar style={SOMBRE ? "light" : "dark"} /><FirstLaunchLanguage onDone={() => setNeedLangChoice(false)} /></AuMilieu></MargesCotes>;
   }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-    <StatusBar style="dark" />
+    <StatusBar style={SOMBRE ? "light" : "dark"} />
+    <React.Fragment key={numeroTheme}>
     <CurrencyContext.Provider value={deviseValeur}>
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuEnCours(); consommerDestination(); }} theme={navTheme}>
-        <MainNavigator onLogout={() => setIsAuth(false)} isAuth={isAuth} />
+      <NavigationContainer ref={navRef} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); }} theme={navTheme}>
+        <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>
       </MargesCotes>
@@ -361,6 +405,7 @@ export default function App() {
       </Modal>
       </DeuxEcrans>
     </CurrencyContext.Provider>
+    </React.Fragment>
     </GestureHandlerRootView>
   );
 }

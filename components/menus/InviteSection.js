@@ -6,6 +6,7 @@ import { SectionTitle, PrimaryButton } from './ui';
 import ShareLink from './ShareLink';
 import useT from './useT';
 import { fetchReferral, hasAccount } from '../../services/partageMenus';
+import { creerStyles } from '../ui/apparence';
 
 export default function InviteSection() {
   const t = useT();
@@ -60,9 +61,9 @@ export default function InviteSection() {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   card: {
-    marginTop: 8,
+    marginTop: 12,
     padding: 16,
     borderRadius: RAYON.carte,
     borderWidth: StyleSheet.hairlineWidth,
@@ -71,5 +72,5 @@ const s = StyleSheet.create({
     alignItems: 'center',
   },
   label: { fontSize: 13, color: T.muted },
-  code: { fontFamily: SERIF, fontSize: 26, letterSpacing: 2, color: T.ink, marginTop: 4 },
-});
+  code: { fontWeight: '700', fontSize: 26, letterSpacing: 2, color: T.ink, marginTop: 4 },
+}));

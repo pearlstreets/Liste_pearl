@@ -4,9 +4,9 @@
 // natif) → n'est actif qu'en build natif ; en Expo Go on l'indique proprement.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, StyleSheet, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { MARCHE, SERIF, TAILLES } from './ui/marche';
+import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
 import useSecureScreen from '../lib/useSecureScreen';
 import { marquerPaiement } from '../services/otaRapide';
@@ -14,8 +14,9 @@ import { marquerPaiement } from '../services/otaRapide';
 import Modal from './DeuxEcrans';
 import { StripeAvailable, StripeProvider, useStripe, CardField } from '../services/stripeNative';
 import { getSavedCardsApi, saveCardApi, deleteSavedCardApi, createStripeCustomerApi } from '../services/payment';
+import { creerStyles } from './ui/apparence';
+import TexteEquilibre from './ui/TexteEquilibre';
 
-const BRAND = MARCHE.noir;
 
 function brandIcon(brand) {
   const b = String(brand || '').toLowerCase();
@@ -100,7 +101,7 @@ function PaymentMethodsInner({ t, onClose }) {
       <View style={styles.sheet}>
         <View style={styles.handle} />
         <View style={styles.headRow}>
-          <Text style={styles.title}>{tr('cart.paymentMethods', 'Moyens de paiement')}</Text>
+          <TexteEquilibre style={styles.title}>{tr('cart.paymentMethods', 'Moyens de paiement')}</TexteEquilibre>
           <TouchableOpacity onPress={onClose} style={styles.closeBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
             <Ionicons name="close" size={24} color={MARCHE.muted} />
           </TouchableOpacity>
@@ -108,14 +109,14 @@ function PaymentMethodsInner({ t, onClose }) {
 
         <ScrollView contentContainerStyle={{ paddingBottom: 8 }} showsVerticalScrollIndicator={false}>
           {loading ? (
-            <ActivityIndicator style={{ marginVertical: 26 }} color={BRAND} />
+            <ActivityIndicator style={{ marginVertical: 24 }} color={MARCHE.terra} />
           ) : cards.length === 0 ? (
-            <Text style={styles.empty}>{tr('cart.noCards', 'Aucune carte enregistrée.')}</Text>
+            <TexteEquilibre style={styles.empty}>{tr('cart.noCards', 'Aucune carte enregistrée.')}</TexteEquilibre>
           ) : (
             cards.map((card) => (
               <View key={String(card.id)} style={styles.cardRow}>
                 <View style={styles.cardIcon}>
-                  <Ionicons name={brandIcon(card.brand)} size={20} color={BRAND} />
+                  <Ionicons name={brandIcon(card.brand)} size={20} color={MARCHE.terra} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardBrand}>
@@ -128,7 +129,7 @@ function PaymentMethodsInner({ t, onClose }) {
                   )}
                 </View>
                 <TouchableOpacity onPress={() => handleDelete(card)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <Ionicons name="trash-outline" size={20} color="#EF4444" />
+                  <Ionicons name="trash-outline" size={20} color={MARCHE.danger} />
                 </TouchableOpacity>
               </View>
             ))
@@ -140,32 +141,32 @@ function PaymentMethodsInner({ t, onClose }) {
                 <CardField
                   postalCodeEnabled={false}
                   placeholders={{ number: '4242 4242 4242 4242' }}
-                  cardStyle={{ backgroundColor: '#FFFFFF', textColor: MARCHE.ink, borderColor: MARCHE.border, borderWidth: 1, borderRadius: TAILLES.rayonCarte }}
+                  cardStyle={{ backgroundColor: MARCHE.card, textColor: MARCHE.ink, borderColor: MARCHE.border, borderWidth: 1, borderRadius: RAYON.champ }}
                   style={styles.cardField}
                   onCardChange={(d) => setCardDetails(d)}
                 />
               ) : (
-                <Text style={styles.info}>{tr('cart.addCardNeedsBuild', "L'ajout de carte nécessite la version complète de l'app.")}</Text>
+                <TexteEquilibre style={styles.info}>{tr('cart.addCardNeedsBuild', "L'ajout de carte nécessite la version complète de l'app.")}</TexteEquilibre>
               )}
-              {error ? <Text style={styles.err}>{error}</Text> : null}
+              {error ? <TexteEquilibre style={styles.err}>{error}</TexteEquilibre> : null}
               <TouchableOpacity activeOpacity={0.9} onPress={handleAdd} disabled={busy} style={[styles.saveBtn, busy && { opacity: 0.6 }]}>
-                {busy ? <ActivityIndicator color={MARCHE.noir} /> : <Text style={styles.saveTxt}>{tr('cart.saveCard', 'Enregistrer la carte')}</Text>}
+                {busy ? <ActivityIndicator color={MARCHE.ink} /> : <Text style={styles.saveTxt} numberOfLines={1}>{tr('cart.saveCard', 'Enregistrer la carte')}</Text>}
               </TouchableOpacity>
             </View>
           ) : (
             <>
-              {error ? <Text style={styles.err}>{error}</Text> : null}
+              {error ? <TexteEquilibre style={styles.err}>{error}</TexteEquilibre> : null}
               <TouchableOpacity activeOpacity={0.85} onPress={() => { setError(''); setAdding(true); }} style={styles.addBtn}>
-                <Ionicons name="add-circle-outline" size={20} color={BRAND} />
-                <Text style={styles.addTxt}>{tr('cart.addCard', 'Ajouter une carte')}</Text>
+                <Ionicons name="add-circle-outline" size={18} color={MARCHE.terra} />
+                <Text style={styles.addTxt} numberOfLines={1}>{tr('cart.addCard', 'Ajouter une carte')}</Text>
               </TouchableOpacity>
             </>
           )}
         </ScrollView>
 
-        <Text style={styles.secure}>
+        <TexteEquilibre style={styles.secure}>
           <Ionicons name="shield-checkmark" size={12} color={MARCHE.faint} /> {tr('cart.securedByStripe', 'Paiement sécurisé par Stripe')}
-        </Text>
+        </TexteEquilibre>
       </View>
     </View>
   );
@@ -193,25 +194,25 @@ export default function PaymentMethodsModal({ visible, t, onClose }) {
   );
 }
 
-const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(46,28,18,0.45)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: Platform.OS === 'ios' ? 34 : 22, maxHeight: '82%' },
-  handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 14 },
+const styles = creerStyles(() => ({
+  backdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
+  sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 34 : 24, maxHeight: '82%' },
+  handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
   closeBtn: { width: TAILLES.icone, height: TAILLES.icone, alignItems: 'center', justifyContent: 'center', marginRight: -8 },
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  title: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: MARCHE.ink },
-  empty: { color: MARCHE.faint, fontSize: 14, textAlign: 'center', marginVertical: 22 },
-  cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62, backgroundColor: MARCHE.card, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 14, marginBottom: 10, borderWidth: 1, borderColor: MARCHE.border },
+  title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink },
+  empty: { color: MARCHE.faint, fontSize: 14, textAlign: 'center', marginVertical: 24 },
+  cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 12, borderWidth: 1, borderColor: MARCHE.border },
   cardIcon: { width: 38, height: 38, borderRadius: 10, backgroundColor: MARCHE.subtle, alignItems: 'center', justifyContent: 'center' },
   cardBrand: { fontSize: 15, fontWeight: '600', color: MARCHE.ink },
   cardExp: { fontSize: 12.5, color: MARCHE.faint, marginTop: 2 },
   addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: TAILLES.bouton, marginTop: 4 },
-  addTxt: { color: BRAND, fontSize: 15, fontWeight: '600' },
-  addBox: { marginTop: 8, backgroundColor: MARCHE.card, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: MARCHE.border },
+  addTxt: { color: MARCHE.terra, ...TYPO.bouton },
+  addBox: { marginTop: 8, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, padding: 16, borderWidth: 1, borderColor: MARCHE.border },
   cardField: { width: '100%', height: TAILLES.champ, marginBottom: 8 },
   info: { color: MARCHE.faint, fontSize: 13, textAlign: 'center', marginVertical: 8 },
-  err: { color: '#EF4444', fontSize: 13, textAlign: 'center', marginTop: 6, marginBottom: 2 },
-  saveBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: '#FFFFFF', borderRadius: TAILLES.rayonBouton, height: TAILLES.bouton, marginTop: 10 },
-  saveTxt: { color: MARCHE.noir, fontSize: 15, fontWeight: '600' },
+  err: { color: MARCHE.danger, fontSize: 13, textAlign: 'center', marginTop: 6, marginBottom: 2 },
+  saveBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card, borderRadius: RAYON.bouton, height: TAILLES.bouton, marginTop: 12 },
+  saveTxt: { color: MARCHE.ink, ...TYPO.bouton },
   secure: { fontSize: 11.5, color: MARCHE.faint, textAlign: 'center', marginTop: 8 },
-});
+}));

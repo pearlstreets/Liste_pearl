@@ -352,6 +352,19 @@ describe('programmation', () => {
     });
   });
 
+  it('première ouverture : demande les notifications seulement si jamais demandées', async () => {
+    mockPerm = { status: 'granted', granted: true };
+    await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: true });
+    mockPerm = { status: 'denied', granted: false, canAskAgain: false };
+    await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: false });
+    expect(mockNotif.requestPermissionsAsync).not.toHaveBeenCalled();
+    mockPerm = { status: 'undetermined', granted: false, canAskAgain: true };
+    await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: true });
+    expect(mockNotif.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    await expect(storage.loadReminders()).resolves.toEqual(defaultReminders());
+    expect(mockNotif.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
   it('garde la destination d une notification touchée, une seule fois', async () => {
     const reponse = {
       actionIdentifier: 'defaut',
@@ -399,6 +412,7 @@ describe('module natif absent', () => {
     await expect(s.cancelMenuReminders()).resolves.toBeUndefined();
     await expect(s.getMenuReminderPermission()).resolves.toMatchObject({ available: false });
     await expect(s.requestMenuReminderPermission()).resolves.toMatchObject({ granted: false });
+    await expect(s.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: false });
     jest.dontMock('expo-notifications');
   });
 });

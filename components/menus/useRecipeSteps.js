@@ -2,11 +2,13 @@
 // Recette du monde (w-...) : etapes du CDN, en memoire, sur le disque ou telechargees (lib/menus/mondePacks.js).
 // Sans reseau ni cache : status 'offline' (message menus.recipe.stepsOffline et bouton menus.common.retry).
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { isMondeId } from '../../lib/menus/catalog';
 import { mondeStepsCached, ensureSteps, forgetMondeFailures } from '../../lib/menus/mondePacks';
 import { T } from './theme';
 import { PrimaryButton } from './ui';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 /** -> { steps: string[], status: 'ready' | 'loading' | 'offline', retry() } ; id null : aucune etape. */
 export default function useRecipeSteps(id, texts) {
@@ -68,14 +70,14 @@ export function StepsPending({ status, retry, t, style }) {
   if (status !== 'offline') return null;
   return (
     <View style={[st.box, style]}>
-      <Text style={st.txt}>{t('recipe.stepsOffline')}</Text>
+      <TexteEquilibre style={st.txt}>{t('recipe.stepsOffline')}</TexteEquilibre>
       <PrimaryButton soft icon="refresh" label={t('common.retry')} onPress={retry} style={st.btn} />
     </View>
   );
 }
 
-const st = StyleSheet.create({
+const st = creerStyles(() => ({
   box: { paddingVertical: 16, alignItems: 'stretch', justifyContent: 'center' },
   txt: { color: T.ink, fontSize: 15, lineHeight: 21, textAlign: 'center', marginBottom: 12 },
   btn: { alignSelf: 'center', minWidth: 180 },
-});
+}));

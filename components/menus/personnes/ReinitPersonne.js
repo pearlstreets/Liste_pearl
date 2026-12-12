@@ -1,7 +1,7 @@
 // Réglages : « Réinitialiser le suivi de <prénom> » pour une seule personne suivie (suivi, fiche Muscu,
 // programme, séances), avec confirmation. « Tout réinitialiser » reste à part et efface tout.
 import React, { memo, useCallback } from 'react';
-import { View, Text, Alert, StyleSheet, DeviceEventEmitter } from 'react-native';
+import { View, Text, Alert, DeviceEventEmitter } from 'react-native';
 import useT from '../useT';
 import { T } from '../theme';
 import { SectionTitle, GhostButton } from '../ui';
@@ -9,6 +9,8 @@ import usePersonnes, { PERSONNE_REINIT } from './usePersonnes';
 import { nomPersonne } from './SelecteurPersonne';
 import { reinitialiserPersonne } from '../../../lib/menus/storage';
 import { lireSuivi } from '../../../lib/menus/suivi';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 export default memo(function ReinitPersonnes() {
   const t = useT();
@@ -66,12 +68,12 @@ export default memo(function ReinitPersonnes() {
           />
         </View>
       ))}
-      {p.suivis.length > 1 ? <Text style={s.note}>{t('personnes.reinitNote')}</Text> : null}
+      {p.suivis.length > 1 ? <TexteEquilibre style={s.note}>{t('personnes.reinitNote')}</TexteEquilibre> : null}
     </View>
   );
 });
 
-const s = StyleSheet.create({
-  ligne: { marginTop: 10, alignItems: 'flex-start' },
+const s = creerStyles(() => ({
+  ligne: { marginTop: 12, alignItems: 'flex-start' },
   note: { fontSize: 13, color: T.muted, marginTop: 8, lineHeight: 18 },
-});
+}));

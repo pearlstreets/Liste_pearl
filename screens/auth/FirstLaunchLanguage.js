@@ -20,11 +20,11 @@ export default function FirstLaunchLanguage({ onDone }) {
   };
   return (
     <View style={{ flex: 1, backgroundColor: THEME.bg }}>
-      <View style={{ alignItems: 'center', paddingTop: 90, paddingBottom: 18, paddingHorizontal: 24 }}>
-        <View style={{ width: 72, height: 72, borderRadius: 22, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+      <View style={{ alignItems: 'center', paddingTop: 90, paddingBottom: 24, paddingHorizontal: TAILLES.marge }}>
+        <View style={{ width: 72, height: 72, flexShrink: 0, borderRadius: 24, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
           <Ionicons name="language" size={34} color={THEME.ink} />
         </View>
-        <Text style={{ fontSize: 26, fontFamily: SERIF, fontWeight: '600', color: THEME.ink, textAlign: 'center' }}>{tFL('auth.chooseYourLanguage', 'Choose your language')}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontSize: 34, fontWeight: '800', letterSpacing: -0.68, lineHeight: 40, color: THEME.ink, textAlign: 'center' }}>{tFL('auth.chooseYourLanguage', 'Choose your language')}</Text>
         {/* Rappel en anglais tant que la langue de l'appareil n'est pas l'anglais. */}
         {!(i18nFL.language || '').startsWith('en') ? (
           <Text style={{ fontSize: 14, color: THEME.muted, marginTop: 6 }}>{tFL('auth.chooseYourLanguage', { lng: 'en', defaultValue: 'Choose your language' })}</Text>
@@ -33,16 +33,16 @@ export default function FirstLaunchLanguage({ onDone }) {
       <FlatList
         data={LANGUAGES}
         keyExtractor={(i) => i.code}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 30 }}
+        contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 32 }}
         renderItem={({ item }) => (
           <TouchableOpacity
             onPress={() => choose(item.code)}
             activeOpacity={0.7}
-            style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderRadius: TAILLES.rayonCarte, marginTop: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: selected === item.code ? MARCHE.noir : THEME.border }}
+            style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderRadius: TAILLES.rayonCarte, marginTop: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: selected === item.code ? MARCHE.vert : THEME.border }}
           >
             <Text style={{ fontSize: 22, marginRight: 12 }}>{item.flag}</Text>
             <Text numberOfLines={1} style={{ flex: 1, fontSize: 16, fontWeight: '600', color: THEME.ink }}>{item.label}</Text>
-            {selected === item.code && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} />}
+            {selected === item.code && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} style={{ flexShrink: 0 }} />}
           </TouchableOpacity>
         )}
       />

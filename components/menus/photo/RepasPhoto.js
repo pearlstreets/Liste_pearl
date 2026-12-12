@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
+import { RAYON } from '../../ui/marche';
 import Feuille from '../demander/Feuille';
 import Bouton from '../demander/Bouton';
 import useT from '../useT';
@@ -16,6 +17,8 @@ import {
   totalRepas,
   repasDepuisLignes,
 } from '../../../services/photoIA';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const fmt = (n, lang) =>
   Number(n).toLocaleString(lang || 'fr', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
@@ -36,7 +39,7 @@ function Resultat({ donnees, langue, onAjouter, onRecommencer }) {
 
   return (
     <View>
-      {lignes.length === 0 ? <Text style={s.texte}>{t('photo.aucunAliment')}</Text> : null}
+      {lignes.length === 0 ? <TexteEquilibre style={s.texte}>{t('photo.aucunAliment')}</TexteEquilibre> : null}
       {lignes.map((l) => (
         <View key={l.id} style={s.ligne}>
           <View style={{ flex: 1, marginRight: 8 }}>
@@ -55,7 +58,7 @@ function Resultat({ donnees, langue, onAjouter, onRecommencer }) {
             style={s.champ}
             accessibilityLabel={t('photo.grammesDe', { nom: l.nom })}
           />
-          <Text style={s.unite}>{t('photo.g')}</Text>
+          <Text style={s.unite} numberOfLines={1}>{t('photo.g')}</Text>
           <TextInput
             value={String(l.kcal || '')}
             onChangeText={(v) => maj(l.id, (x) => changerKcal(x, v))}
@@ -64,13 +67,13 @@ function Resultat({ donnees, langue, onAjouter, onRecommencer }) {
             style={s.champ}
             accessibilityLabel={t('photo.kcalDe', { nom: l.nom })}
           />
-          <Text style={s.unite}>{t('photo.kcal')}</Text>
+          <Text style={s.unite} numberOfLines={1}>{t('photo.kcal')}</Text>
           <TouchableOpacity
             onPress={() => setLignes((x) => x.filter((y) => y.id !== l.id))}
             accessibilityRole="button"
             accessibilityLabel={t('photo.retirerAliment', { nom: l.nom })}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            style={{ marginLeft: 8 }}
+            hitSlop={{ top: 13, bottom: 13, left: 13, right: 13 }}
+            style={{ marginLeft: 8, flexShrink: 0 }}
           >
             <Ionicons name="close" size={18} color={T.faint} />
           </TouchableOpacity>
@@ -80,7 +83,7 @@ function Resultat({ donnees, langue, onAjouter, onRecommencer }) {
       {lignes.length ? (
         <View style={s.total}>
           <Text style={s.totalTitre}>{t('photo.total')}</Text>
-          <Text style={s.totalValeur}>{t('photo.totalKcal', { n: fmt(total.kcal, langue) })}</Text>
+          <Text style={s.totalValeur} numberOfLines={1}>{t('photo.totalKcal', { n: fmt(total.kcal, langue) })}</Text>
           <Text style={s.texteMuet}>
             {t('photo.totalMacros', {
               prot: fmt(total.proteines, langue),
@@ -95,11 +98,11 @@ function Resultat({ donnees, langue, onAjouter, onRecommencer }) {
         <View style={s.qualite}>
           <Text style={s.totalTitre}>{t('photo.qualite')}</Text>
           <Text style={s.texte}>{t('photo.noteSur10', { n: q.note })}</Text>
-          {q.commentaire ? <Text style={s.texteMuet}>{q.commentaire}</Text> : null}
+          {q.commentaire ? <TexteEquilibre style={s.texteMuet}>{q.commentaire}</TexteEquilibre> : null}
         </View>
       ) : null}
 
-      {lignes.length ? <Text style={s.texteMuet}>{t('photo.estimation')}</Text> : null}
+      {lignes.length ? <TexteEquilibre style={s.texteMuet}>{t('photo.estimation')}</TexteEquilibre> : null}
       <Mention />
       <View style={s.actions}>
         <Bouton
@@ -113,7 +116,7 @@ function Resultat({ donnees, langue, onAjouter, onRecommencer }) {
           icon="camera-outline"
           label={t('photo.refaire')}
           onPress={onRecommencer}
-          style={{ marginLeft: 10 }}
+          style={{ marginLeft: 12 }}
         />
       </View>
     </View>
@@ -171,7 +174,7 @@ export default function RepasPhoto({
           <MessageErreur raison={etat.raison} onReessayer={reinitialiser} onSaisie={saisie} />
         ) : (
           <View>
-            <Text style={s.texte}>{t('photo.aideRepas')}</Text>
+            <TexteEquilibre style={s.texte}>{t('photo.aideRepas')}</TexteEquilibre>
             <View style={{ marginTop: 4 }}>
               <ChoixPhoto onChoix={lancer} />
             </View>
@@ -183,13 +186,13 @@ export default function RepasPhoto({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   texte: { fontSize: 14, lineHeight: 20, color: T.ink },
   texteMuet: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 4 },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: T.border,
   },
@@ -197,10 +200,12 @@ const s = StyleSheet.create({
   aVerifier: { fontSize: 11.5, color: T.muted, marginTop: 2 },
   champ: {
     width: 56,
-    height: 38,
+    height: 44,
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
     borderWidth: 1,
     borderColor: T.borderInput,
-    borderRadius: 10,
+    borderRadius: RAYON.champ,
     textAlign: 'center',
     fontSize: 14,
     color: T.ink,
@@ -208,7 +213,7 @@ const s = StyleSheet.create({
     paddingVertical: 0,
   },
   unite: { fontSize: 12, color: T.muted, marginLeft: 4, marginRight: 4, width: 28 },
-  total: { marginTop: 14 },
+  total: { marginTop: 16 },
   totalTitre: {
     fontSize: 12,
     fontWeight: '700',
@@ -216,7 +221,7 @@ const s = StyleSheet.create({
     letterSpacing: 0.6,
     textTransform: 'uppercase',
   },
-  totalValeur: { fontSize: 22, color: T.ink, marginTop: 2 },
-  qualite: { marginTop: 14 },
+  totalValeur: { fontSize: 22, color: T.ink, marginTop: 2, fontVariant: ['tabular-nums'] },
+  qualite: { marginTop: 16 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 16 },
-});
+}));

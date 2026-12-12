@@ -2,6 +2,7 @@
 import React, { memo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { C } from './kit';
+import { creerStyles } from '../../ui/apparence';
 
 /**
  * Barres verticales. valeurs : [{ cle, v (nombre ou null), objectif? }], etiquettes : textes sous les barres
@@ -116,7 +117,7 @@ export const Courbe = memo(function Courbe({ points, secondaire, hauteur = 110 }
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   zone: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -136,4 +137,4 @@ const s = StyleSheet.create({
     borderRadius: 2,
     backgroundColor: C.faint,
   },
-});
+}));

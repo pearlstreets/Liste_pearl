@@ -1,6 +1,6 @@
 // Réglages : partage de la semaine avec les proches, mesure d'usage anonyme.
 import React, { useCallback, useEffect, useState } from 'react';
-import { Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Linking, Text, TouchableOpacity, View } from 'react-native';
 import { SectionTitle } from './ui';
 import { Ligne } from './RemindersSection';
 import { useMenus } from './MenusContext';
@@ -9,6 +9,8 @@ import { isMenusUsageEnabled, setMenusUsageEnabled } from '../../services/menusU
 import { LEGAL_URLS } from '../../services/config';
 import { T } from './theme';
 import { MARCHE } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 export default function PrivacySection({ connected }) {
   const t = useT();
@@ -43,11 +45,11 @@ export default function PrivacySection({ connected }) {
         onChange={changeUsage}
       />
       <View style={s.legal}>
-        <Text style={s.legalTxt}>
+        <TexteEquilibre style={s.legalTxt}>
           {t('settings.privacyNote', {
             defaultValue: 'Le détail des données utilisées et de vos droits figure dans notre politique de confidentialité.',
           })}
-        </Text>
+        </TexteEquilibre>
         <TouchableOpacity
           onPress={() => Linking.openURL(LEGAL_URLS.privacy).catch(() => {})}
           accessibilityRole="link"
@@ -60,8 +62,8 @@ export default function PrivacySection({ connected }) {
   );
 }
 
-const s = StyleSheet.create({
-  legal: { paddingVertical: 6 },
+const s = creerStyles(() => ({
+  legal: { paddingVertical: 8 },
   legalTxt: { fontSize: 13, color: T.muted, lineHeight: 18 },
   legalLink: { fontSize: 15, fontWeight: '600', color: MARCHE.terraDark, marginTop: 4, textDecorationLine: 'underline' },
-});
+}));

@@ -4,9 +4,9 @@
 // Aussi : préférences sport (lieu extérieur, matériel souhaité) sous la clé MENUS_MUSCU_SPORT, partagées par
 // les écrans ouverts (useSportPrefs).
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { MARCHE, SERIF, TAILLES } from '../../ui/marche';
+import { MARCHE, SERIF, TAILLES, RAYON as RAYONS, TYPO, ESPACE } from '../../ui/marche';
 import { useCurrency } from '../../commun/devise';
 import {
   SPORT_KEY,
@@ -18,6 +18,8 @@ import {
   meilleurProduit,
 } from '../../../lib/menus/sport';
 import { optionDOffice } from '../../../lib/variantes';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /* ------------------------------------- préférences partagées ------------------------------------- */
 
@@ -172,8 +174,8 @@ function MaterielManquant({ profile, t }) {
 
   return (
     <View style={s.card}>
-      <Text style={s.title}>{t('muscu.sp_manque_titre')}</Text>
-      <Text style={s.sub}>{t('muscu.sp_manque_sous')}</Text>
+      <TexteEquilibre style={s.title}>{t('muscu.sp_manque_titre')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('muscu.sp_manque_sous')}</TexteEquilibre>
       {manquants.map((item, i) => {
         const p = trouves[item];
         const etat = ajoutes[item];
@@ -190,12 +192,12 @@ function MaterielManquant({ profile, t }) {
                     : t('muscu.sp_manque_prixSeul', { prix: prix(p.price) })}
                 </Text>
               ) : (
-                <Text style={s.meta}>{t('muscu.sp_manque_aucun')}</Text>
+                <TexteEquilibre style={s.meta}>{t('muscu.sp_manque_aucun')}</TexteEquilibre>
               )}
               {etat === 'options' ? (
-                <Text style={s.warn}>{t('muscu.sp_manque_options')}</Text>
+                <TexteEquilibre style={s.warn}>{t('muscu.sp_manque_options')}</TexteEquilibre>
               ) : null}
-              {etat === 'erreur' ? <Text style={s.warn}>{t('muscu.sp_manque_erreur')}</Text> : null}
+              {etat === 'erreur' ? <TexteEquilibre style={s.warn}>{t('muscu.sp_manque_erreur')}</TexteEquilibre> : null}
             </View>
             {produits === null ? (
               <ActivityIndicator color={MARCHE.muted} />
@@ -212,7 +214,7 @@ function MaterielManquant({ profile, t }) {
                 {enCours === item ? (
                   <ActivityIndicator color={MARCHE.blanc} />
                 ) : (
-                  <Text style={[s.btnTxt, etat === 'ok' && s.btnTxtDone]}>
+                  <Text style={[s.btnTxt, etat === 'ok' && s.btnTxtDone]} numberOfLines={1}>
                     {etat === 'ok' ? t('muscu.sp_manque_ajoute') : t('muscu.sp_manque_ajouter')}
                   </Text>
                 )}
@@ -231,33 +233,33 @@ export default memo(MaterielManquant);
 const RAYON = (TAILLES && TAILLES.rayonCarte) || 16;
 const BTN = (TAILLES && TAILLES.boutonPetit) || 40;
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   card: {
     backgroundColor: MARCHE.card,
     borderRadius: RAYON,
     borderWidth: 1,
     borderColor: MARCHE.border,
-    paddingHorizontal: 20,
-    paddingVertical: 18,
-    marginTop: 20,
+    paddingHorizontal: ESPACE.l,
+    paddingVertical: ESPACE.l,
+    marginTop: ESPACE.xl,
   },
-  title: { fontFamily: SERIF, fontSize: 22, lineHeight: 28, color: MARCHE.ink },
-  sub: { fontSize: 14, lineHeight: 20, color: MARCHE.muted, marginTop: 4, marginBottom: 6 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14 },
+  title: { fontWeight: '700', fontSize: 22, lineHeight: 28, color: MARCHE.ink },
+  sub: { fontSize: 14, lineHeight: 20, color: MARCHE.muted, marginTop: ESPACE.xs, marginBottom: ESPACE.s },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.m },
   sep: { borderTopWidth: 1, borderTopColor: MARCHE.border },
   item: { fontSize: 16, fontWeight: '600', color: MARCHE.ink },
   meta: { fontSize: 13, lineHeight: 18, color: MARCHE.muted, marginTop: 3 },
   warn: { fontSize: 13, lineHeight: 18, color: MARCHE.terraDark, marginTop: 3 },
   btn: {
     height: BTN,
-    paddingHorizontal: 16,
-    borderRadius: BTN / 2,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYONS.bouton,
     backgroundColor: MARCHE.noir,
     alignItems: 'center',
     justifyContent: 'center',
     minWidth: 120,
   },
-  btnDone: { backgroundColor: MARCHE.blanc, borderWidth: 1, borderColor: MARCHE.ink },
-  btnTxt: { fontSize: 14, fontWeight: '600', color: MARCHE.blanc },
+  btnDone: { backgroundColor: MARCHE.second, borderWidth: 1, borderColor: MARCHE.noir },
+  btnTxt: { ...TYPO.boutonPetit, color: MARCHE.blanc },
   btnTxtDone: { color: MARCHE.ink },
-});
+}));

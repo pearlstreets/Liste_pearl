@@ -2,14 +2,16 @@
 // déconnecté) : ouvre l'app Pearl Streets, qui renvoie un code de connexion
 // (services/connexionPearlStreets.js). Erreurs affichées sous le bouton.
 import React from 'react';
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, StyleSheet, Linking, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Linking, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { MARCHE, TAILLES } from '../ui/marche';
+import { MARCHE, TAILLES, RAYON, TYPO } from '../ui/marche';
 import { THEME } from '../commun/theme';
 import {
   demarrerConnexionPearlStreets, ecouterConnexionPearlStreets, boutonMonte, echangeEnCours, STORE_PEARL_STREETS,
   connexionPearlStreetsDisponible,
 } from '../../services/connexionPearlStreets';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 export function messageErreurPearlStreets(t, erreur) {
   switch (erreur) {
@@ -70,7 +72,7 @@ export default function BoutonPearlStreets({ style }) {
       </TouchableOpacity>
       {erreur ? (
         <View style={styles.erreur}>
-          <Text style={styles.erreurTxt}>{messageErreurPearlStreets(t, erreur)}</Text>
+          <TexteEquilibre style={styles.erreurTxt}>{messageErreurPearlStreets(t, erreur)}</TexteEquilibre>
           {erreur === 'installer' ? (
             <TouchableOpacity onPress={() => Linking.openURL(store).catch(() => {})} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 8, right: 8 }}>
               <Text style={styles.lien}>{t('auth.psTelecharger', "Télécharger l'app Pearl Streets")}</Text>
@@ -82,15 +84,15 @@ export default function BoutonPearlStreets({ style }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = creerStyles(() => ({
   bouton: {
-    height: TAILLES.bouton, borderRadius: TAILLES.rayonBouton, backgroundColor: MARCHE.noir,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18,
+    height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.noir,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16,
   },
   boutonAttente: { opacity: 0.8 },
-  logo: { width: 26, height: 26, borderRadius: 7, marginRight: 10 },
-  texte: { color: MARCHE.blanc, fontWeight: '600', fontSize: 16, flexShrink: 1 },
-  erreur: { marginTop: 10, alignItems: 'center' },
+  logo: { width: 26, height: 26, borderRadius: 7, marginRight: 8 },
+  texte: { ...TYPO.bouton, color: MARCHE.blanc, flexShrink: 1 },
+  erreur: { marginTop: 12, alignItems: 'center' },
   erreurTxt: { color: THEME.danger, fontSize: 13, fontWeight: '600', textAlign: 'center' },
-  lien: { color: THEME.terra, fontWeight: '600', fontSize: 14, marginTop: 6, textAlign: 'center' },
-});
+  lien: { color: THEME.terra, fontWeight: '600', fontSize: 14, marginTop: 8, textAlign: 'center' },
+}));

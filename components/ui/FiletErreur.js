@@ -5,7 +5,9 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18nApi from '../../i18n';
-import { BRAND, THEME } from '../commun/theme';
+import { THEME } from '../commun/theme';
+import { MARCHE, TAILLES, RAYON, TYPO } from './marche';
+import TexteEquilibre from './TexteEquilibre';
 
 export const CLE_DERNIERE_ERREUR = 'PL_DERNIERE_ERREUR';
 const PILE_MAX = 2000;
@@ -77,17 +79,17 @@ export default class FiletErreur extends React.Component {
   render() {
     if (this.state.erreur) {
       return (
-        <View style={{ flex: 1, backgroundColor: THEME.bg, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <Text style={{ fontSize: 17, fontWeight: '600', color: THEME.ink, textAlign: 'center', marginBottom: 20 }}>
+        <View style={{ flex: 1, backgroundColor: THEME.bg, alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+          <TexteEquilibre style={{ fontSize: 17, fontWeight: '600', color: THEME.ink, textAlign: 'center', marginBottom: 24 }}>
             {t('common.erreurTitre', 'Un problème est survenu')}
-          </Text>
+          </TexteEquilibre>
           <TouchableOpacity
             onPress={this.reessayer}
             activeOpacity={0.85}
             accessibilityRole="button"
-            style={{ backgroundColor: BRAND, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 12 }}
+            style={{ backgroundColor: MARCHE.accent, paddingHorizontal: 24, height: TAILLES.bouton, justifyContent: 'center', borderRadius: RAYON.bouton }}
           >
-            <Text style={{ color: '#fff', fontWeight: '600', fontSize: 15 }}>{t('common.reessayer', 'Réessayer')}</Text>
+            <Text numberOfLines={1} style={{ ...TYPO.bouton, color: MARCHE.surAccent }}>{t('common.reessayer', 'Réessayer')}</Text>
           </TouchableOpacity>
         </View>
       );

@@ -1,14 +1,16 @@
 // Pastilles des personnes suivies, en haut de l'écran Aujourd'hui et de Muscu : un prénom par pastille, un
 // « + » pour suivre une autre personne du foyer (limite atteinte : le pop-up des formules Pearl One).
 import React, { memo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import { C } from '../suivi/kit';
+import { RAYON, TAILLES, TYPO } from '../../ui/marche';
 import { prenomDe } from '../../../lib/menus/personnes';
 import CartePearlOne from './CartePearlOne';
 import AjoutPersonne from './AjoutPersonne';
 import { ouvrirAbonnement } from './usePersonnes';
+import { creerStyles } from '../../ui/apparence';
 
 /** Libellé d'une personne suivie : son prénom, « Moi » pour la personne principale sans prénom. */
 export const nomPersonne = (t, x) =>
@@ -54,8 +56,8 @@ export default memo(function SelecteurPersonne({ p, ajout = true, style }) {
                 <Ionicons
                   name="lock-closed-outline"
                   size={13}
-                  color={on ? C.blanc : C.faint}
-                  style={{ marginLeft: 6 }}
+                  color={on ? C.surAccent : C.faint}
+                  style={{ marginLeft: 8 }}
                 />
               ) : null}
             </TouchableOpacity>
@@ -85,25 +87,32 @@ export default memo(function SelecteurPersonne({ p, ajout = true, style }) {
   );
 });
 
-const s = StyleSheet.create({
-  wrap: { marginBottom: 14 },
-  rangee: { alignItems: 'center', paddingVertical: 2 },
+const s = creerStyles(() => ({
+  wrap: { marginBottom: 12 },
+  rangee: { alignItems: 'center' },
   pastille: {
+    flexShrink: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 40,
+    // Pastille et rond « + » : même hauteur fixe que les boutons en ligne.
+    height: TAILLES.boutonPetit,
     maxWidth: 200,
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     marginRight: 8,
-    borderRadius: 20,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
-    borderColor: C.borderInput,
-    backgroundColor: C.blanc,
+    borderColor: C.border,
+    backgroundColor: C.second,
   },
-  pastilleOn: { backgroundColor: C.noir, borderColor: C.noir },
-  plus: { paddingHorizontal: 0, width: 40 },
-  nom: { fontSize: 15, color: C.ink },
-  nomOn: { color: C.blanc },
+  pastilleOn: { backgroundColor: C.accent, borderColor: C.accent },
+  plus: {
+    paddingHorizontal: 0,
+    width: TAILLES.boutonPetit,
+    flexShrink: 0,
+    borderRadius: TAILLES.boutonPetit / 2,
+  },
+  nom: { ...TYPO.boutonPetit, color: C.ink },
+  nomOn: { color: C.surAccent, fontWeight: '600' },
   carte: { marginTop: 12, marginBottom: 0 },
-});
+}));

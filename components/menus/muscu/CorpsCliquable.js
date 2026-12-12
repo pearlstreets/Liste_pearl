@@ -2,8 +2,8 @@
 // (View arrondies), sans dépendance : chaque zone est une case à cocher accessible avec le nom du muscle.
 // Même champ que les anciennes puces : `value` = liste des muscles (focus de la fiche), vide = tout le corps.
 import React, { memo, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { MARCHE, SERIF } from '../../ui/marche';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { MARCHE, SERIF, RAYON, TYPO, ESPACE } from '../../ui/marche';
 import {
   MAX_FOCUS_CORPS,
   CORPS_W,
@@ -12,6 +12,8 @@ import {
   ZONES,
   basculerMuscle,
 } from '../../../lib/menus/sport';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 export { MAX_FOCUS_CORPS };
 
@@ -100,44 +102,44 @@ function CorpsCliquable({ value, onChange, t, width = 220, max = MAX_FOCUS_CORPS
           </TouchableOpacity>
         ))}
       </View>
-      <Text style={s.hint}>
+      <TexteEquilibre style={s.hint}>
         {plein ? t('muscu.sp_corps_max', { n: max }) : t('muscu.sp_corps_hint', { n: max })}
-      </Text>
+      </TexteEquilibre>
     </View>
   );
 }
 
 export default memo(CorpsCliquable);
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   wrap: { marginTop: 4 },
   faces: {
     flexDirection: 'row',
     alignSelf: 'center',
     backgroundColor: MARCHE.subtle,
-    borderRadius: 20,
-    padding: 3,
-    marginBottom: 16,
+    borderRadius: RAYON.segment,
+    padding: ESPACE.xs,
+    marginBottom: ESPACE.l,
   },
   faceBtn: {
     minWidth: 92,
-    height: 34,
-    borderRadius: 17,
+    height: 36,
+    borderRadius: RAYON.segmentInterieur,
     alignItems: 'center',
     justifyContent: 'center',
   },
   faceOn: { backgroundColor: MARCHE.card, borderWidth: 1, borderColor: MARCHE.border },
-  faceTxt: { fontSize: 14, fontWeight: '600', color: MARCHE.muted },
-  faceTxtOn: { color: MARCHE.ink, fontFamily: SERIF },
-  sil: { backgroundColor: '#ECEFEB' },
-  zone: { backgroundColor: '#DCE1DB', borderWidth: 1, borderColor: MARCHE.card },
-  zoneOn: { backgroundColor: MARCHE.ink },
+  faceTxt: { ...TYPO.boutonPetit, color: MARCHE.muted },
+  faceTxtOn: { color: MARCHE.ink },
+  sil: { backgroundColor: MARCHE.subtle },
+  zone: { backgroundColor: MARCHE.anneau, borderWidth: 1, borderColor: MARCHE.card },
+  zoneOn: { backgroundColor: MARCHE.noir },
   zoneOff: { opacity: 0.55 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 18, justifyContent: 'center' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.l, justifyContent: 'center' },
   chip: {
-    height: 34,
-    paddingHorizontal: 14,
-    borderRadius: 17,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: MARCHE.borderInput,
     backgroundColor: MARCHE.card,
@@ -145,8 +147,8 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     margin: 4,
   },
-  chipOn: { borderColor: MARCHE.ink },
-  chipTxt: { fontSize: 14, fontWeight: '500', color: MARCHE.muted },
+  chipOn: { borderColor: MARCHE.terra },
+  chipTxt: { ...TYPO.boutonPetit, color: MARCHE.muted },
   chipTxtOn: { color: MARCHE.ink, fontWeight: '600' },
   hint: { fontSize: 13, lineHeight: 18, color: MARCHE.faint, textAlign: 'center', marginTop: 8 },
-});
+}));

@@ -1,8 +1,8 @@
-// Onglet Muscu : coach de musculation complet. Démarrage en trois écrans au premier lancement, puis quatre
+// Onglet Muscu : coach de musculation complet. Démarrage en un écran au premier lancement, puis quatre
 // volets (Ma semaine jour par jour, Programme, Progrès), les réglages, la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js.
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, DeviceEventEmitter } from 'react-native';
+import { View, ScrollView, StyleSheet, DeviceEventEmitter } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
 import { A, AskHost, KeyboardDoneBar, SegmentTabs, TextLink, ask } from './muscu/kit';
@@ -17,6 +17,9 @@ import SelecteurPersonne from './personnes/SelecteurPersonne';
 import usePersonnes, { PERSONNE_REINIT } from './personnes/usePersonnes';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { takeMuscuResume } from '../../lib/menus/muscuResume';
+import { creerStyles } from '../ui/apparence';
+import { TAILLES } from './theme';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const TABS = ['semaine', 'programme', 'progres'];
 
@@ -26,7 +29,7 @@ function SaveBanner() {
   if (!saveFailed) return null;
   return (
     <View style={s.banner} accessibilityRole="alert">
-      <Text style={s.bannerTxt}>{t('muscu.planning_saveFailed')}</Text>
+      <TexteEquilibre style={[s.bannerTxt, { alignSelf: 'center' }]}>{t('muscu.planning_saveFailed')}</TexteEquilibre>
       <TextLink label={t('muscu.planning_retry')} onPress={retrySave} style={s.bannerBtn} />
     </View>
   );
@@ -34,10 +37,12 @@ function SaveBanner() {
 
 function Hub({ settingsTick, p }) {
   const { ready, t, profile, patchProfile, regenerate, program, active } = useMuscu();
+  // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
+  // demande plus sexe, âge, taille ni poids).
+  const started = muscuComplete(profile) || !!program;
   const [tab, setTab] = useState('semaine');
   const [settings, setSettings] = useState(false);
-  // Démarrage : ouvert au premier lancement (fiche incomplète) et gardé jusqu'à « C'est parti », même quand
-  // la fiche devient complète en cours de route.
+  // Démarrage : ouvert au premier lancement (section pas commencée) et gardé jusqu'à « C'est parti ».
   const [onboarding, setOnboarding] = useState(false);
   // Fiche envoyée : le programme se crée dès que la fiche à jour (matériel compris) est dans le contexte.
   const [building, setBuilding] = useState(false);
@@ -55,7 +60,7 @@ function Hub({ settingsTick, p }) {
   }, [settingsTick]);
 
   useEffect(() => {
-    if (ready && !muscuComplete(profile)) setOnboarding(true);
+    if (ready && !started) setOnboarding(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
@@ -63,7 +68,7 @@ function Hub({ settingsTick, p }) {
   useEffect(() => {
     if (!ready) return;
     // Consommée dès le chargement, même sans séance (déjà enregistrée) : jamais rouverte plus tard.
-    if (takeMuscuResume() && active && muscuComplete(profile)) setWorkout(true);
+    if (takeMuscuResume() && active && started) setWorkout(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, active]);
 
@@ -110,10 +115,10 @@ function Hub({ settingsTick, p }) {
 
   if (!ready) return <View style={s.fill}>{entete}</View>;
 
-  // Suivi en lecture seule (sans abonnement) et fiche jamais remplie : rien à montrer ni à saisir.
-  if (p.lecture && !muscuComplete(profile)) return <View style={s.fill}>{entete}</View>;
+  // Suivi en lecture seule (sans abonnement) et section jamais commencée : rien à montrer ni à saisir.
+  if (p.lecture && !started) return <View style={s.fill}>{entete}</View>;
 
-  if (onboarding || !muscuComplete(profile)) {
+  if (onboarding || !started) {
     return (
       <View style={s.fill}>
         {entete}
@@ -201,14 +206,15 @@ export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fill: { flex: 1, backgroundColor: A.bg },
-  entete: { paddingHorizontal: 20, paddingTop: 10 },
+  // Même marge que l'en-tête des Menus, 8 sous le segment (comme entre le haut et le segment).
+  entete: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   scroll: { flexGrow: 1 },
   segWrap: {
     backgroundColor: A.bg,
-    paddingHorizontal: 12,
-    paddingTop: 10,
+    paddingHorizontal: 20,
+    paddingTop: 8,
     paddingBottom: 8,
     zIndex: 10,
   },
@@ -219,10 +225,10 @@ const s = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: A.rest,
     borderRadius: 14,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
     marginBottom: 12,
   },
   bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
-});
+}));

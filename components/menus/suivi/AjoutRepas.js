@@ -9,7 +9,6 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
-  StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -18,6 +17,9 @@ import { searchCatalog, catalogActive } from '../../../lib/menus';
 import { repasLibre } from '../../../lib/menus/suivi';
 import useT from '../useT';
 import { C, Bouton, Segments, SERIF, TAILLES } from './kit';
+import { RAYON, ESPACE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const LIMITE = 30;
 
@@ -114,7 +116,9 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <View style={s.tete}>
-            <Text style={s.titre}>{t('suivi.ajouterRepas')}</Text>
+            <Text style={s.titre} numberOfLines={1}>
+              {t('suivi.ajouterRepas')}
+            </Text>
             <TouchableOpacity
               onPress={fermer}
               accessibilityRole="button"
@@ -125,7 +129,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
             </TouchableOpacity>
           </View>
           <Segments
-            style={{ marginHorizontal: TAILLES.marge, marginBottom: 14 }}
+            style={{ marginHorizontal: TAILLES.marge, marginBottom: ESPACE.m }}
             valeur={mode}
             onChange={setMode}
             options={[
@@ -151,11 +155,11 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                 data={resultats}
                 keyExtractor={(r) => String(r.id)}
                 keyboardShouldPersistTaps="handled"
-                contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 30 }}
+                contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xxl }}
                 ListEmptyComponent={
-                  <Text style={s.vide}>
+                  <TexteEquilibre style={s.vide}>
                     {q.trim().length < 2 ? t('suivi.rechercheAide') : t('suivi.aucuneRecette')}
-                  </Text>
+                  </TexteEquilibre>
                 }
                 renderItem={({ item }) => (
                   <TouchableOpacity
@@ -167,7 +171,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                       <Text style={s.ligneTitre} numberOfLines={2}>
                         {m.texts ? m.texts.recipeTitle(item.id) : item.id}
                       </Text>
-                      <Text style={s.ligneSous}>
+                      <Text style={s.ligneSous} numberOfLines={1}>
                         {t('suivi.kcalProt', {
                           kcal: Math.round(Number(item.kcal) || 0),
                           prot: Math.round(Number(item.protein) || 0),
@@ -190,7 +194,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                 style={s.champ}
               />
               <View style={{ flexDirection: 'row' }}>
-                <View style={{ flex: 1, marginRight: 10 }}>
+                <View style={{ flex: 1, marginRight: ESPACE.m }}>
                   <Text style={s.label}>{t('suivi.kcal')}</Text>
                   <TextInput
                     value={kcal}
@@ -217,7 +221,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                 label={t('suivi.ajouter')}
                 onPress={valider}
                 disabled={k <= 0}
-                style={{ marginTop: 10 }}
+                style={{ marginTop: ESPACE.m }}
               />
             </View>
           )}
@@ -227,16 +231,16 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: C.bg },
   tete: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 14,
-    paddingBottom: 14,
+    paddingTop: ESPACE.m,
+    paddingBottom: ESPACE.m,
   },
-  titre: { flex: 1, fontFamily: SERIF, fontSize: 24, color: C.ink },
+  titre: { flex: 1, fontWeight: '700', fontSize: 24, color: C.ink },
   fermer: {
     width: TAILLES.icone,
     height: TAILLES.icone,
@@ -248,37 +252,37 @@ const s = StyleSheet.create({
     alignItems: 'center',
     height: TAILLES.champ,
     marginHorizontal: TAILLES.marge,
-    marginBottom: 10,
-    paddingHorizontal: 14,
+    marginBottom: ESPACE.m,
+    paddingHorizontal: ESPACE.l,
     backgroundColor: C.card,
     borderWidth: 1,
     borderColor: C.borderInput,
-    borderRadius: 24,
+    borderRadius: RAYON.champ,
   },
   champRecherche: { flex: 1, fontSize: 15, color: C.ink },
-  vide: { color: C.faint, fontSize: 14, textAlign: 'center', marginTop: 30 },
+  vide: { color: C.faint, fontSize: 14, textAlign: 'center', marginTop: ESPACE.xxl },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: C.card,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 8,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.l,
+    marginBottom: ESPACE.m,
   },
-  ligneTitre: { fontSize: 15, color: C.ink, fontWeight: '500' },
-  ligneSous: { fontSize: 13, color: C.faint, marginTop: 3 },
-  label: { fontSize: 13, color: C.muted, marginBottom: 6, marginTop: 8 },
+  ligneTitre: { fontSize: 16, color: C.ink, fontWeight: '600' },
+  ligneSous: { fontSize: 13, color: C.muted, marginTop: 3 },
+  label: { fontSize: 13, color: C.muted, marginBottom: ESPACE.s, marginTop: ESPACE.s },
   champ: {
     height: TAILLES.champ,
     backgroundColor: C.card,
     borderWidth: 1,
     borderColor: C.borderInput,
-    borderRadius: 12,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.champ,
+    paddingHorizontal: ESPACE.l,
     fontSize: 16,
     color: C.ink,
-    marginBottom: 6,
+    marginBottom: ESPACE.xs,
   },
-});
+}));

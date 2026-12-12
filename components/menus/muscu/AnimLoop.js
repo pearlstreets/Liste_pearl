@@ -8,6 +8,7 @@ import { View, Image, StyleSheet } from 'react-native';
 import { A } from './kit';
 import { frameUri } from '../../../lib/menus/muscuAnim';
 import { prefetchAll, isReady } from '../../../lib/menus/muscuPrefetch';
+import { creerStyles } from '../../ui/apparence';
 
 const PREFETCH_LIMIT = 4;
 
@@ -117,9 +118,9 @@ const Frame = memo(function Frame({ uri, on, resizeMode }) {
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   box: { overflow: 'hidden', backgroundColor: A.greenSoft, aspectRatio: 16 / 9 },
   full: { width: '100%', height: '100%' },
   on: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', opacity: 1 },
   off: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', opacity: 0 },
-});
+}));

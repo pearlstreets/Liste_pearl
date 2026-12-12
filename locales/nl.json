@@ -378,7 +378,12 @@
     "unsavedCart": "Uw winkelwagen",
     "unsavedMuscu": "Uw sectie Fitness",
     "unsavedPhotosSuivi_one": "Uw voor-en-na-foto ({{count}})",
-    "unsavedPhotosSuivi_other": "Uw voor-en-na-foto's ({{count}})"
+    "unsavedPhotosSuivi_other": "Uw voor-en-na-foto's ({{count}})",
+    "apparence": "Weergave",
+    "apparenceAuto": "Automatisch",
+    "apparenceAutoSub": "Volgt de instelling van je telefoon",
+    "apparenceClair": "Licht",
+    "apparenceSombre": "Donker"
   },
   "auth": {
     "login": "Inloggen",
@@ -1223,6 +1228,13 @@
       "muscu": "Fitness",
       "today": "Vandaag"
     },
+    "navCourt": {
+      "week": "Week",
+      "shop": "Inkopen",
+      "discover": "Recepten",
+      "muscu": "Fitness",
+      "today": "Vandaag"
+    },
     "common": {
       "back": "Terug",
       "close": "Sluiten",
@@ -1379,7 +1391,8 @@
       "redoHint": "Een paar stappen om uw menu's aan te passen. Alles is optioneel en wordt direct bewaard.",
       "reset": "Mijn antwoorden resetten",
       "resetTitle": "Uw antwoorden resetten?",
-      "resetText": "Uw antwoorden op de vragenlijst gaan terug naar de standaardinstellingen. Uw week en favorieten blijven bewaard."
+      "resetText": "Uw antwoorden op de vragenlijst gaan terug naar de standaardinstellingen. Uw week en favorieten blijven bewaard.",
+      "quickText": "Twee antwoorden en klaar. De rest (smaken, keukenapparatuur, budget…) stelt u wanneer u wilt in bij de instellingen."
     },
     "onboarding": {
       "skip": "Overslaan",

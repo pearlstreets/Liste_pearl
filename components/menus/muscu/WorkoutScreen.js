@@ -1,4 +1,5 @@
-// Séance en cours, plein écran (écran « Atelier Vert ») : une série à la fois. L'application décide des
+
+import { ETATS, MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';// Séance en cours, plein écran (écran « Atelier Vert ») : une série à la fois. L'application décide des
 // répétitions et de la charge, l'utilisateur touche « C'est fait » (ou « J'ai fait moins » pour saisir ce
 // qu'il a vraiment fait), le repos démarre tout seul. Le lecteur paysage (PlayerLandscape) suit le même
 // déroulé. Chaque changement passe par setActive, écrit tout de suite sur l'appareil.
@@ -80,6 +81,8 @@ import {
 import ExerciseDetail from './ExerciseDetail';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 // Exercices tenus avec UN seul haltère : la charge n'est pas « par haltère ».
 const ONE_DUMBBELL = [
@@ -165,7 +168,7 @@ const RestLine = memo(function RestLine({ rest, next, onAdd, onSkip, onDone, t }
         progress={left / Math.max(1, rest.total)}
         size={58}
         thickness={6}
-        style={{ marginRight: 14 }}
+        style={{ marginRight: ESPACE.m }}
       >
         <Text style={s.restSecs} maxFontSizeMultiplier={1.1}>
           {Math.ceil(left)}
@@ -241,22 +244,22 @@ function LessSheet({ ctx, ex, onClose, onSave, t, sep }) {
         ) : null}
       </View>
       {r === undefined || r === 0 ? (
-        <Text style={s.lessBad}>
+        <TexteEquilibre style={s.lessBad}>
           {t('muscu.av_range', {
             min: 1,
             max: sec ? 600 : 100,
             unit: t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps'),
           })}
-        </Text>
+        </TexteEquilibre>
       ) : null}
       {showKg && g === undefined ? (
-        <Text style={s.lessBad}>{t('muscu.av_range', { min: 0, max: 1000, unit: 'kg' })}</Text>
+        <TexteEquilibre style={s.lessBad}>{t('muscu.av_range', { min: 0, max: 1000, unit: 'kg' })}</TexteEquilibre>
       ) : null}
       <BlackButton
         label={t('muscu.av_wk_save')}
         disabled={!ok}
-        height={54}
-        style={{ marginTop: 18 }}
+        height={TAILLES.bouton}
+        style={{ marginTop: ESPACE.l }}
         onPress={() => onSave({ reps: r, kg: showKg ? g : undefined })}
       />
     </Sheet>
@@ -326,14 +329,19 @@ function Summary({ result, onClose, insets }) {
         showsVerticalScrollIndicator={false}
       >
         <Text style={s.sumKicker}>{t('muscu.wk_done_title')}</Text>
-        <Text style={TYPE.h1}>{t('muscu.av_wk_well_done')}</Text>
-        <ImageBackground source={IMG_HERO} resizeMode="cover" style={s.sumHero}>
+        <TexteEquilibre style={TYPE.h1}>{t('muscu.av_wk_well_done')}</TexteEquilibre>
+        <ImageBackground
+          source={IMG_HERO}
+          resizeMode="cover"
+          style={s.sumHero}
+          imageStyle={{ width: '100%', height: '100%' }}
+        >
           <Ionicons name="trophy" size={78} color="#F2B630" />
-          <Text style={s.sumHeroTitle}>
+          <TexteEquilibre style={s.sumHeroTitle}>
             {prs.length
               ? t('muscu.av_wk_record', { count: prs.length })
               : t('muscu.av_wk_no_record')}
-          </Text>
+          </TexteEquilibre>
           <Text style={s.sumHeroSub} numberOfLines={2}>
             {best
               ? `${exName(best.exId)}, ${setLine(t, fmt, best, exerciseById(best.exId))}`
@@ -350,7 +358,7 @@ function Summary({ result, onClose, insets }) {
               }),
               signature: t('share.signature'),
             })}
-            style={{ marginTop: 14 }}
+            style={{ marginTop: ESPACE.m }}
           />
         ) : null}
         <View style={s.sumStats}>
@@ -425,7 +433,7 @@ function Summary({ result, onClose, insets }) {
             ) : null}
           </View>
         ) : null}
-        <View style={{ marginTop: 14 }}>
+        <View style={{ marginTop: ESPACE.m }}>
           {post ? (
             <InfoLine first label={t('muscu.av_wk_meal')} value={hourLabel(post.at)} />
           ) : null}
@@ -1076,8 +1084,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       accessibilityRole="button"
                       style={[s.repBtn, (paused || repsReached) && { opacity: 0.4 }]}
                     >
-                      <Ionicons name="checkmark" size={15} color={A.ink} />
-                      <Text style={s.repBtnTxt}>{t('muscu.rep_done')}</Text>
+                      <Ionicons name="checkmark" size={16} color={A.ink} />
+                      <Text style={s.repBtnTxt} numberOfLines={1}>{t('muscu.rep_done')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => setPaused((p) => !p)}
@@ -1087,8 +1095,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       accessibilityRole="button"
                       style={[s.repBtn, repsReached && { opacity: 0.4 }]}
                     >
-                      <Ionicons name={paused ? 'play' : 'pause'} size={15} color={A.ink} />
-                      <Text style={s.repBtnTxt}>
+                      <Ionicons name={paused ? 'play' : 'pause'} size={16} color={A.ink} />
+                      <Text style={s.repBtnTxt} numberOfLines={1}>
                         {t(paused ? 'muscu.av_wk_p_resume' : 'muscu.av_wk_p_pause')}
                       </Text>
                     </TouchableOpacity>
@@ -1106,8 +1114,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   hitSlop={6}
                   style={s.chip}
                 >
-                  <Ionicons name="expand-outline" size={14} color={A.ink} />
-                  <Text style={s.chipTxt}>{t('muscu.av_wk_fullscreen')}</Text>
+                  <Ionicons name="expand-outline" size={16} color={A.ink} />
+                  <Text style={s.chipTxt} numberOfLines={1}>{t('muscu.av_wk_fullscreen')}</Text>
                 </TouchableOpacity>
               </View>
               <Text style={[TYPE.h1, s.exName]}>{exName(cx.exId)}</Text>
@@ -1211,10 +1219,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             </>
           ) : (
             <>
-              <Text style={[TYPE.h1, s.exName]}>
+              <TexteEquilibre style={[TYPE.h1, s.exName]}>
                 {t(exCount ? 'muscu.wk_done_title' : 'muscu.wk_empty_list_title')}
-              </Text>
-              {exCount ? null : <Text style={TYPE.small}>{t('muscu.wk_empty_list_text')}</Text>}
+              </TexteEquilibre>
+              {exCount ? null : <TexteEquilibre style={TYPE.small}>{t('muscu.wk_empty_list_text')}</TexteEquilibre>}
             </>
           )}
         </ScrollView>
@@ -1222,7 +1230,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         {recordAt ? (
           <View pointerEvents="none" style={[s.recWrap, { top: insets.top + 60 }]}>
             <View style={s.recBadge} accessibilityLiveRegion="polite">
-              <Ionicons name="trophy" size={15} color={A.ink} />
+              <Ionicons name="trophy" size={16} color={A.ink} />
               <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
                 {t('muscu.seance_new_record')}
               </Text>
@@ -1243,7 +1251,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               <TextLink
                 label={t('muscu.av_wk_less')}
                 onPress={onLessPress}
-                style={{ marginTop: 10 }}
+                style={{ marginTop: ESPACE.m }}
               />
             </>
           ) : (
@@ -1298,7 +1306,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               {menuEx ? (
                 <MuscleTag muscle={menuEx.muscle} label={muscleName(menuEx.muscle)} />
               ) : null}
-              <Text style={s.tipTxt}>{exTip(menuX.exId)}</Text>
+              <TexteEquilibre style={s.tipTxt}>{exTip(menuX.exId)}</TexteEquilibre>
               <TextLink
                 label={t('muscu.wk_back')}
                 onPress={() => setMenu({ ...menu, mode: 'main' })}
@@ -1319,7 +1327,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   />
                 ))}
               {alternativesOf(menuX.exId, owned).length === 0 ? (
-                <Text style={s.tipTxt}>{t('muscu.wk_swap_none')}</Text>
+                <TexteEquilibre style={s.tipTxt}>{t('muscu.wk_swap_none')}</TexteEquilibre>
               ) : null}
               <TextLink
                 label={t('muscu.wk_back')}
@@ -1352,7 +1360,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             ))}
             <View style={s.musicHint}>
               <Ionicons name="information-circle-outline" size={15} color={A.muted} />
-              <Text style={s.musicHintTxt}>{t('muscu.v2_musicHint')}</Text>
+              <TexteEquilibre style={s.musicHintTxt}>{t('muscu.v2_musicHint')}</TexteEquilibre>
             </View>
           </View>
         </Sheet>
@@ -1365,20 +1373,23 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           <View style={s.cfBack}>
             <View style={s.cfBox}>
-              <Text style={s.cfTitle}>{confirm ? confirm.title : ''}</Text>
-              <Text style={s.cfText}>{confirm ? confirm.text : ''}</Text>
+              <TexteEquilibre style={s.cfTitle}>{confirm ? confirm.title : ''}</TexteEquilibre>
+              <TexteEquilibre style={s.cfText}>{confirm ? confirm.text : ''}</TexteEquilibre>
               <View style={s.cfBtns}>
                 {(confirm ? confirm.buttons : []).map((b) => (
                   <Pressable
                     key={b.text}
                     accessibilityRole="button"
-                    style={[s.cfBtn, { backgroundColor: b.style === 'cancel' ? '#fff' : A.ink }]}
+                    style={[s.cfBtn, { backgroundColor: b.style === 'cancel' ? A.rest : A.black }]}
                     onPress={() => {
                       setConfirm(null);
                       if (b.onPress) b.onPress();
                     }}
                   >
-                    <Text style={[s.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}>
+                    <Text
+                      style={[s.cfBtnTxt, b.style !== 'cancel' && { color: MARCHE.surAccent }]}
+                      numberOfLines={1}
+                    >
                       {b.text}
                     </Text>
                   </Pressable>
@@ -1427,21 +1438,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: A.bg },
-  anim: { width: '100%', marginBottom: 14 },
+  anim: { width: '100%', marginBottom: ESPACE.m },
   sndLine: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    paddingHorizontal: 10,
-    paddingBottom: 6,
+    paddingHorizontal: ESPACE.s,
+    paddingBottom: ESPACE.s,
   },
   repBox: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
-    marginBottom: 14,
+    marginBottom: ESPACE.m,
   },
   repHead: { flexDirection: 'row', alignItems: 'center', marginRight: 8, marginVertical: 4 },
   repTxt: {
@@ -1457,28 +1468,28 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     height: 36,
-    paddingHorizontal: 12,
-    borderRadius: 18,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     backgroundColor: A.card,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: A.line,
-    marginLeft: 6,
+    marginLeft: ESPACE.s,
   },
-  repBtnTxt: { marginLeft: 5, fontSize: 13, fontWeight: '700', color: A.ink },
+  repBtnTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   doneHi: { backgroundColor: A.greenMid },
-  tempo: { marginTop: -4, marginBottom: 14 },
+  tempo: { marginTop: -4, marginBottom: ESPACE.m },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
-  headBars: { flex: 1, marginHorizontal: 10 },
+  headBars: { flex: 1, marginHorizontal: ESPACE.s },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
-  content: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 24 },
+  content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: ESPACE.xl },
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   setLabel: { fontSize: 15, fontWeight: '700', color: A.greenText },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 32,
-    paddingHorizontal: 12,
-    borderRadius: 16,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     backgroundColor: A.card,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
@@ -1486,36 +1497,36 @@ const s = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
-  chipTxt: { marginLeft: 6, fontSize: 13, fontWeight: '600', color: A.ink },
-  exName: { marginTop: 6, marginBottom: 18 },
-  now: { padding: 20 },
+  chipTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
+  exName: { marginTop: 6, marginBottom: ESPACE.l },
+  now: { padding: ESPACE.l },
   nums: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
   numCol: { flex: 1 },
   numSep: { width: 1, height: 52, backgroundColor: A.line, marginRight: 20 },
   num: { ...TYPE.number, fontSize: 32 },
   numSmall: { fontSize: 22, lineHeight: 36, fontWeight: '700', color: A.ink },
   numUnit: { fontSize: 20, fontWeight: '600', letterSpacing: 0 },
-  lastBox: { backgroundColor: A.greenPale, borderRadius: 16, padding: 14, marginTop: 16 },
-  lastTxt: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: A.greenDark },
+  lastBox: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.l },
+  lastTxt: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: MARCHE.terra },
   plateRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
   plateTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink },
   dots: { flexDirection: 'row', alignItems: 'center' },
   dot: { height: 22, borderRadius: 11, backgroundColor: A.greenDark, marginLeft: 4 },
-  possible: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  possible: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s },
   possibleTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText },
   restLine: { flexDirection: 'row', alignItems: 'center', marginTop: 24, paddingHorizontal: 4 },
   restSecs: { fontSize: 17, fontWeight: '700', color: A.ink, fontVariant: ['tabular-nums'] },
   restTitle: { fontSize: 17, fontWeight: '700', letterSpacing: -0.3, color: A.ink },
   restSub: { ...TYPE.small, marginTop: 2 },
   restSide: { alignItems: 'flex-end', marginLeft: 8 },
-  footer: { paddingHorizontal: 20, paddingTop: 10 },
+  footer: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m },
   lessRow: { flexDirection: 'row', marginTop: 4 },
   lessCol: { flex: 1 },
   lessLab: { ...TYPE.label, marginBottom: 6 },
-  lessBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: '#C77700', marginTop: 10 },
+  lessBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: ETATS.alerte.texte, marginTop: ESPACE.s },
   lessInput: {
-    height: 58,
-    borderRadius: 18,
+    height: TAILLES.champ,
+    borderRadius: RAYON.champ,
     backgroundColor: A.card,
     borderWidth: 1,
     borderColor: A.line,
@@ -1525,9 +1536,9 @@ const s = StyleSheet.create({
     color: A.ink,
   },
   tipBox: { paddingBottom: 8 },
-  tipTxt: { ...TYPE.body, marginTop: 10, marginBottom: 6 },
+  tipTxt: { ...TYPE.body, marginTop: ESPACE.s, marginBottom: ESPACE.s },
   sndRow: { flexDirection: 'row', paddingBottom: 12, paddingHorizontal: 4 },
-  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingHorizontal: 4 },
+  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: ESPACE.m, paddingHorizontal: 4 },
   musicHintTxt: { flex: 1, fontSize: 13, color: A.muted, marginLeft: 6, lineHeight: 18 },
   sumWrap: { flex: 1 },
   recWrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
@@ -1535,8 +1546,8 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     height: 36,
-    paddingHorizontal: 16,
-    borderRadius: 18,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.puce,
     backgroundColor: '#F2B630',
     shadowColor: A.shadow,
     shadowOpacity: 0.15,
@@ -1544,11 +1555,11 @@ const s = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     elevation: 3,
   },
-  recTxt: { marginLeft: 6, fontSize: 14, fontWeight: '700', color: A.ink },
+  recTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   cmpBox: {
-    marginTop: 14,
-    backgroundColor: '#fff',
-    borderRadius: 24,
+    marginTop: ESPACE.m,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
     padding: 16,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
@@ -1571,48 +1582,54 @@ const s = StyleSheet.create({
   sumKicker: { fontSize: 16, fontWeight: '700', color: A.greenText, marginBottom: 2 },
   sumHero: {
     height: 232,
-    marginTop: 18,
-    borderRadius: 32,
+    marginTop: ESPACE.l,
+    borderRadius: RAYON.carte,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
   cfBack: {
     flex: 1,
-    backgroundColor: 'rgba(17,26,21,0.45)',
+    backgroundColor: MARCHE.voile,
     justifyContent: 'center',
-    padding: 28,
+    padding: ESPACE.xl,
   },
-  cfBox: { backgroundColor: A.bg, borderRadius: 24, padding: 22 },
+  cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
   cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 20 },
-  cfBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, marginLeft: 8 },
-  cfBtnTxt: { fontSize: 15, fontWeight: '700', color: A.ink },
+  cfBtn: {
+    height: TAILLES.boutonPetit,
+    justifyContent: 'center',
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.bouton,
+    marginLeft: ESPACE.s,
+  },
+  cfBtnTxt: { ...TYPO.boutonPetit, color: A.ink },
   sumHeroTitle: {
     fontSize: 26,
     fontWeight: '700',
     letterSpacing: -0.8,
     color: '#fff',
-    marginTop: 10,
+    marginTop: ESPACE.s,
   },
   sumHeroSub: { fontSize: 14, color: A.greenLight, marginTop: 4, textAlign: 'center' },
   sumStats: {
     flexDirection: 'row',
     alignSelf: 'stretch',
-    marginTop: 14,
-    backgroundColor: '#fff',
-    borderRadius: 24,
-    paddingVertical: 16,
+    marginTop: ESPACE.m,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    paddingVertical: ESPACE.l,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 5 },
     elevation: 1,
   },
-  sumStatCol: { flex: 1, paddingHorizontal: 14 },
-  sumStatDiv: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: '#E3E8E3' },
+  sumStatCol: { flex: 1, paddingHorizontal: ESPACE.m },
+  sumStatDiv: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: MARCHE.border },
   sumStatLab: { fontSize: 14, fontWeight: '600', color: A.muted },
   sumStatVal: { fontSize: 28, fontWeight: '700', letterSpacing: -1, color: A.ink, marginTop: 6 },
   sumStatUnit: { fontSize: 15, fontWeight: '600', color: A.muted, letterSpacing: 0 },
-});
+}));

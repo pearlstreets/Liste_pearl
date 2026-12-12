@@ -1,12 +1,14 @@
 // Feuille « Rédiger un avis » : 5 étoiles et texte facultatif ; modifier ou supprimer mon avis.
 import React, { memo, useEffect, useState } from 'react';
-import { Text, View, StyleSheet, Alert, ScrollView } from 'react-native';
+import { Text, View, Alert, ScrollView } from 'react-native';
 import { T, SERIF } from '../theme';
 import { PrimaryButton, GhostButton, Field } from '../ui';
 import { Sheet } from '../Sheets';
 import { EtoilesChoix } from './Etoiles';
 import { TEXTE_AVIS_MAX, texteAEnvoyer } from '../../../lib/menus/avis';
 import useT from '../useT';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const MESSAGES = {
   customer_account_required: 'avis.erreurCompte',
@@ -77,8 +79,8 @@ export const AvisSheet = memo(function AvisSheet({ avis }) {
   return (
     <Sheet onClose={avis.fermerFeuille} label={t('common.close')}>
       <ScrollView keyboardShouldPersistTaps="handled" bounces={false}>
-        <Text style={s.titre}>{t('avis.feuilleTitre')}</Text>
-        <Text style={s.sous}>{t('avis.votreNote')}</Text>
+        <TexteEquilibre style={s.titre}>{t('avis.feuilleTitre')}</TexteEquilibre>
+        <TexteEquilibre style={s.sous}>{t('avis.votreNote')}</TexteEquilibre>
         <EtoilesChoix
           note={note}
           onChange={(n) => {
@@ -96,7 +98,7 @@ export const AvisSheet = memo(function AvisSheet({ avis }) {
           style={s.champ}
         />
         <Text style={s.compteur}>{`${texte.length}/${TEXTE_AVIS_MAX}`}</Text>
-        {erreur ? <Text style={s.erreur}>{erreur}</Text> : null}
+        {erreur ? <TexteEquilibre style={s.erreur}>{erreur}</TexteEquilibre> : null}
         <PrimaryButton
           label={t('avis.publier')}
           onPress={publier}
@@ -104,7 +106,7 @@ export const AvisSheet = memo(function AvisSheet({ avis }) {
           style={{ marginTop: 12 }}
         />
         {mien ? (
-          <View style={{ alignItems: 'center', marginTop: 6 }}>
+          <View style={{ alignItems: 'center', marginTop: 8 }}>
             <GhostButton
               label={t('avis.supprimer')}
               onPress={supprimer}
@@ -118,10 +120,10 @@ export const AvisSheet = memo(function AvisSheet({ avis }) {
   );
 });
 
-const s = StyleSheet.create({
-  titre: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: T.ink, textAlign: 'center' },
-  sous: { fontSize: 14, color: T.muted, textAlign: 'center', marginTop: 6, marginBottom: 10 },
+const s = creerStyles(() => ({
+  titre: { fontSize: 20, fontWeight: '700', color: T.ink, textAlign: 'center' },
+  sous: { fontSize: 14, color: T.muted, textAlign: 'center', marginTop: 8, marginBottom: 12 },
   champ: { minHeight: 110, maxHeight: 200, textAlignVertical: 'top', marginTop: 16 },
   compteur: { fontSize: 12, color: T.faint, textAlign: 'right', marginTop: 4 },
   erreur: { fontSize: 14, color: T.danger, marginTop: 8, textAlign: 'center' },
-});
+}));

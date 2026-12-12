@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
-import { MARCHE, SERIF, TAILLES } from '../../../components/ui/marche';
+import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { SUPPORT_EMAIL } from '../../../services/config';
 import {
@@ -29,6 +29,8 @@ import {
   ouvrirSalon,
 } from '../../../services/supportChat';
 import { lireTrame, fusionnerMessages } from '../../../lib/chatAide';
+import { creerStyles } from '../../../components/ui/apparence';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 const ATTENTE_MAX_MS = 90 * 1000;
 
@@ -231,16 +233,16 @@ export default function ChatAide({ onFermer, t }) {
               size={28}
               color={THEME.ink}
             />
-            <Text style={st.infoTxt}>
+            <TexteEquilibre style={st.infoTxt}>
               {statut === 'erreur' ? t('commande.chatErreur') : t('commande.chatConnexion')}
-            </Text>
+            </TexteEquilibre>
             <TouchableOpacity
               onPress={ecrire}
               activeOpacity={0.9}
-              style={[st.btnBlanc, { marginTop: 14 }]}
+              style={[st.btnBlanc, { marginTop: 16 }]}
               accessibilityRole="link"
             >
-              <Text style={st.btnBlancTxt}>{t('commande.nousEcrire')}</Text>
+              <Text style={st.btnBlancTxt} numberOfLines={1}>{t('commande.nousEcrire')}</Text>
             </TouchableOpacity>
             {statut === 'erreur' ? (
               <TouchableOpacity
@@ -268,11 +270,11 @@ export default function ChatAide({ onFermer, t }) {
               ListHeaderComponent={
                 <View style={[st.bulle, st.bulleEux]}>
                   <Text style={st.auteur}>{t('commande.chatAssistant')}</Text>
-                  <Text style={st.bulleTxt}>{t('commande.chatBienvenue')}</Text>
+                  <TexteEquilibre style={st.bulleTxt}>{t('commande.chatBienvenue')}</TexteEquilibre>
                 </View>
               }
               ListFooterComponent={
-                attenteReponse ? <Text style={st.attente}>{t('commande.chatAttente')}</Text> : null
+                attenteReponse ? <TexteEquilibre style={st.attente}>{t('commande.chatAttente')}</TexteEquilibre> : null
               }
             />
             <View style={[st.pied, { paddingBottom: Math.max(insets.bottom, 10) }]}>
@@ -308,7 +310,7 @@ export default function ChatAide({ onFermer, t }) {
   );
 }
 
-const st = StyleSheet.create({
+const st = creerStyles(() => ({
   ecran: { flex: 1, backgroundColor: THEME.bg },
   entete: {
     flexDirection: 'row',
@@ -329,12 +331,12 @@ const st = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titre: { flex: 1, textAlign: 'center', fontFamily: SERIF, fontSize: 20, color: THEME.ink },
+  titre: { flex: 1, textAlign: 'center', fontWeight: '700', fontSize: 20, color: THEME.ink },
   bulle: {
     maxWidth: '84%',
     borderRadius: 18,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     marginTop: 8,
   },
   bulleMoi: { alignSelf: 'flex-end', backgroundColor: MARCHE.noir, borderBottomRightRadius: 6 },
@@ -347,7 +349,7 @@ const st = StyleSheet.create({
   },
   auteur: { fontSize: 11.5, fontWeight: '700', color: THEME.terraDark, marginBottom: 3 },
   bulleTxt: { fontSize: 14.5, color: THEME.ink, lineHeight: 20 },
-  attente: { fontSize: 12.5, color: THEME.muted, marginTop: 10, fontStyle: 'italic' },
+  attente: { fontSize: 12.5, color: THEME.muted, marginTop: 8, fontStyle: 'italic' },
   pied: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -361,11 +363,11 @@ const st = StyleSheet.create({
     flex: 1,
     minHeight: 44,
     maxHeight: 120,
-    borderRadius: 22,
+    borderRadius: RAYON.champ,
     borderWidth: 1,
     borderColor: THEME.borderInput,
-    backgroundColor: MARCHE.blanc,
-    paddingHorizontal: 14,
+    backgroundColor: MARCHE.second,
+    paddingHorizontal: 12,
     paddingTop: 11,
     paddingBottom: 11,
     fontSize: 15,
@@ -381,17 +383,17 @@ const st = StyleSheet.create({
     marginLeft: 8,
   },
   info: { alignItems: 'center', paddingHorizontal: 32, marginTop: 40 },
-  infoTxt: { fontSize: 14.5, color: THEME.ink, textAlign: 'center', marginTop: 10, lineHeight: 21 },
+  infoTxt: { fontSize: 14.5, color: THEME.ink, textAlign: 'center', marginTop: 12, lineHeight: 21 },
   btnBlanc: {
     height: TAILLES.boutonPetit,
-    borderRadius: TAILLES.boutonPetit / 2,
-    paddingHorizontal: 18,
-    backgroundColor: MARCHE.blanc,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
+    backgroundColor: MARCHE.second,
     borderWidth: 1,
     borderColor: THEME.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnBlancTxt: { fontSize: 14.5, fontWeight: '700', color: THEME.ink },
+  btnBlancTxt: { ...TYPO.boutonPetit, color: THEME.ink },
   lien: { fontSize: 14, fontWeight: '700', color: THEME.terraDark },
-});
+}));

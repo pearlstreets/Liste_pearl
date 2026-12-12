@@ -1,9 +1,10 @@
 // « Photographier mon frigo » (barre Demander des recettes) : photo, ingrédients reconnus (modifiables), puis
 // recherche « avec ce que j'ai » dans le moteur local, ou ajout à MENUS_FRIDGE. Sans Pearl One : carte d'abonnement.
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
+import { RAYON, TAILLES } from '../../ui/marche';
 import Feuille from '../demander/Feuille';
 import Bouton from '../demander/Bouton';
 import LignesRecettes from '../demander/LignesRecettes';
@@ -11,6 +12,8 @@ import useT from '../useT';
 import usePhotoIA from './usePhotoIA';
 import { Mention, CarteAbonnement, ChoixPhoto, Analyse, MessageErreur, MessageRefus } from './Commun';
 import { clesDepuisNoms, recettesAvecIngredients } from '../../../lib/menus/demanderRecettes';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const MAX_LIGNES = 40;
 
@@ -75,7 +78,7 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
 
   return (
     <View>
-      {lignes.length === 0 ? <Text style={s.texte}>{t('photo.aucunIngredient')}</Text> : null}
+      {lignes.length === 0 ? <TexteEquilibre style={s.texte}>{t('photo.aucunIngredient')}</TexteEquilibre> : null}
       {lignes.map((l) => (
         <View key={l.id} style={s.ligne}>
           <TextInput
@@ -91,8 +94,8 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
             onPress={() => retirer(l.id)}
             accessibilityRole="button"
             accessibilityLabel={t('photo.retirerIngredient', { nom: l.nom })}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            style={{ marginLeft: 10 }}
+            hitSlop={{ top: 13, bottom: 13, left: 13, right: 13 }}
+            style={{ marginLeft: 10, flexShrink: 0 }}
           >
             <Ionicons name="close" size={18} color={T.faint} />
           </TouchableOpacity>
@@ -103,9 +106,9 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
         icon="add"
         label={t('photo.ajouterIngredient')}
         onPress={plus}
-        style={{ alignSelf: 'flex-start', marginTop: 10 }}
+        style={{ alignSelf: 'flex-start', marginTop: 12 }}
       />
-      {inconnus > 0 ? <Text style={s.texteMuet}>{t('photo.inconnus')}</Text> : null}
+      {inconnus > 0 ? <TexteEquilibre style={s.texteMuet}>{t('photo.inconnus')}</TexteEquilibre> : null}
 
       <View style={s.actions}>
         <Bouton
@@ -120,15 +123,15 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
           label={ajoute ? t('photo.frigoAjoute') : t('photo.ajouterFrigo')}
           disabled={!remplies || ajoute}
           onPress={ajouterFrigo}
-          style={{ marginLeft: 10 }}
+          style={{ marginLeft: 12 }}
         />
       </View>
 
       {recettes ? (
         <View style={{ marginTop: 16 }}>
-          <Text style={s.texte}>{t(`demander.${recettes.cle}`, recettes.params || {})}</Text>
+          <TexteEquilibre style={s.texte}>{t(`demander.${recettes.cle}`, recettes.params || {})}</TexteEquilibre>
           {recettes.vide ? null : (
-            <View style={{ marginTop: 10 }}>
+            <View style={{ marginTop: 12 }}>
               <LignesRecettes
                 actions={recettes.actions}
                 meta={recettes.meta}
@@ -146,9 +149,9 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
         onPress={onRecommencer}
         accessibilityRole="button"
         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        style={{ marginTop: 14, alignSelf: 'flex-start' }}
+        style={{ marginTop: 16, alignSelf: 'flex-start' }}
       >
-        <Text style={s.lien}>{t('photo.refaire')}</Text>
+        <Text style={s.lien} numberOfLines={1}>{t('photo.refaire')}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -208,7 +211,7 @@ export default function FrigoPhoto({
           <MessageErreur raison={etat.raison} onReessayer={reinitialiser} />
         ) : (
           <View>
-            <Text style={s.texte}>{t('photo.aideFrigo')}</Text>
+            <TexteEquilibre style={s.texte}>{t('photo.aideFrigo')}</TexteEquilibre>
             <View style={{ marginTop: 4 }}>
               <ChoixPhoto onChoix={lancer} />
             </View>
@@ -220,22 +223,22 @@ export default function FrigoPhoto({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   texte: { fontSize: 14, lineHeight: 20, color: T.ink },
-  texteMuet: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 10 },
+  texteMuet: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 12 },
   ligne: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   champ: {
     flex: 1,
-    height: 42,
+    height: TAILLES.champ,
     borderWidth: 1,
     borderColor: T.borderInput,
-    borderRadius: 12,
-    paddingHorizontal: 12,
+    borderRadius: RAYON.champ,
+    paddingHorizontal: 16,
     fontSize: 15,
     color: T.ink,
     backgroundColor: T.card,
     paddingVertical: 0,
   },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 16 },
-  lien: { fontSize: 13, color: T.muted, textDecorationLine: 'underline' },
-});
+  lien: { fontSize: 13, fontWeight: '600', color: T.brand, textDecorationLine: 'underline' },
+}));

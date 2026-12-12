@@ -1,10 +1,11 @@
 // En-têtes des courses par recette : sélecteur de vue, menu de tri, bandeau d'une recette.
 import React, { memo, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { T, SERIF, TAILLES } from '../theme';
-import { MARCHE } from '../../ui/marche';
+import { T, SERIF } from '../theme';
+import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import RecipeVisual from '../RecipeVisual';
+import { creerStyles } from '../../ui/apparence';
 
 /** Sélecteur à deux segments (« Par rayon » / « Par recette »). */
 export const Segments = memo(function Segments({ options, value, onChange }) {
@@ -24,9 +25,9 @@ export const Segments = memo(function Segments({ options, value, onChange }) {
             {o.icon ? (
               <Ionicons
                 name={o.icon}
-                size={15}
+                size={16}
                 color={on ? MARCHE.blanc : T.muted}
-                style={{ marginRight: 6 }}
+                style={{ marginRight: 8 }}
               />
             ) : null}
             <Text style={[s.segmentTxt, on && { color: MARCHE.blanc }]} numberOfLines={1}>
@@ -44,7 +45,7 @@ export const BarreTri = memo(function BarreTri({ countText, options, value, onCh
   const [open, setOpen] = useState(false);
   const cur = options.find((o) => o.value === value) || options[0];
   return (
-    <View style={{ marginTop: 14 }}>
+    <View style={{ marginTop: 12 }}>
       <View style={s.barre}>
         <Text style={s.count} numberOfLines={1}>
           {countText}
@@ -55,15 +56,16 @@ export const BarreTri = memo(function BarreTri({ countText, options, value, onCh
           accessibilityRole="button"
           accessibilityLabel={`${title}, ${cur.label}`}
           accessibilityState={{ expanded: open }}
+          hitSlop={{ top: 4, bottom: 4 }}
           style={s.tri}
         >
-          <Ionicons name="swap-vertical" size={15} color={T.ink} style={{ marginRight: 5 }} />
+          <Ionicons name="swap-vertical" size={16} color={T.ink} style={{ marginRight: 8 }} />
           <Text style={s.triTxt} numberOfLines={1}>
             {cur.label}
           </Text>
           <Ionicons
             name={open ? 'chevron-up' : 'chevron-down'}
-            size={15}
+            size={16}
             color={T.muted}
             style={{ marginLeft: 4 }}
           />
@@ -121,55 +123,55 @@ export const BandeauRecette = memo(function BandeauRecette({ recipe, title, meta
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   segments: {
     flexDirection: 'row',
     backgroundColor: T.subtle,
-    borderRadius: 999,
-    padding: 3,
-    marginTop: 14,
+    borderRadius: RAYON.segment,
+    padding: 4,
+    marginTop: 12,
   },
   segment: {
     flex: 1,
     height: 36,
-    borderRadius: 999,
+    borderRadius: RAYON.segmentInterieur,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
   },
   segmentOn: { backgroundColor: MARCHE.noir },
-  segmentTxt: { fontSize: 14, fontWeight: '600', color: T.muted, flexShrink: 1 },
+  segmentTxt: { ...TYPO.boutonPetit, color: T.muted, flexShrink: 1 },
   barre: { flexDirection: 'row', alignItems: 'center' },
   count: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 8 },
   tri: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 34,
+    height: 36,
     paddingHorizontal: 12,
-    borderRadius: 999,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: T.borderInput,
     backgroundColor: T.card,
     maxWidth: '68%',
   },
-  triTxt: { fontSize: 13, fontWeight: '600', color: T.ink, flexShrink: 1 },
+  triTxt: { ...TYPO.boutonPetit, color: T.ink, flexShrink: 1 },
   menu: {
-    marginTop: 6,
+    marginTop: 8,
     backgroundColor: T.card,
-    borderRadius: TAILLES.rayonCarte,
+    borderRadius: RAYON.carte,
     borderWidth: 1,
     borderColor: T.border,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   menuLigne: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 46,
+    minHeight: 48,
   },
   menuTxt: { fontSize: 15, color: T.ink },
-  bandeau: { flexDirection: 'row', alignItems: 'center', marginTop: 22, marginBottom: 10 },
+  bandeau: { flexDirection: 'row', alignItems: 'center', marginTop: 24, marginBottom: 12 },
   rondVide: {
     width: 52,
     height: 52,
@@ -178,6 +180,6 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titre: { fontFamily: SERIF, fontSize: 17, fontWeight: '600', color: T.ink },
+  titre: { fontSize: 17, fontWeight: '700', color: T.ink },
   meta: { fontSize: 13, color: T.muted, marginTop: 2 },
-});
+}));

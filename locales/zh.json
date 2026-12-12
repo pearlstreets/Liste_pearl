@@ -377,7 +377,12 @@
     "unsavedCart": "您的购物车",
     "unsavedMuscu": "您的健身板块",
     "unsavedPhotosSuivi_one": "您的前后对比照片（{{count}}）",
-    "unsavedPhotosSuivi_other": "您的前后对比照片（{{count}}）"
+    "unsavedPhotosSuivi_other": "您的前后对比照片（{{count}}）",
+    "apparence": "外观",
+    "apparenceAuto": "自动",
+    "apparenceAutoSub": "跟随手机设置",
+    "apparenceClair": "浅色",
+    "apparenceSombre": "深色"
   },
   "auth": {
     "login": "登录",
@@ -1221,6 +1226,13 @@
       "muscu": "健身",
       "today": "今天"
     },
+    "navCourt": {
+      "week": "本周",
+      "shop": "购物清单",
+      "discover": "食谱",
+      "muscu": "健身",
+      "today": "今天"
+    },
     "common": {
       "back": "返回",
       "close": "关闭",
@@ -1377,7 +1389,8 @@
       "redoHint": "只需几步，为您定制菜单。一切均为可选，并会随时保存。",
       "reset": "重置我的回答",
       "resetTitle": "重置您的回答？",
-      "resetText": "您的问卷回答将恢复为初始设置。您的一周菜单和收藏将保留。"
+      "resetText": "您的问卷回答将恢复为初始设置。您的一周菜单和收藏将保留。",
+      "quickText": "回答两个问题即可开始。其他内容（口味、厨具、预算……）可随时在设置中调整。"
     },
     "onboarding": {
       "skip": "跳过",

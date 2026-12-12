@@ -1,0 +1,125 @@
+{
+ "decimale": ",",
+ "s1": {
+  "titre": [
+   "IHRE LISTE"
+  ],
+  "sous": [
+   "Einkäufe notieren, so wie Sie sprechen"
+  ],
+  "pastille": "Mit Ihren Liebsten geteilt"
+ },
+ "s2": {
+  "titre": [
+   "VERGLEICHEN"
+  ],
+  "sous": [
+   "Jeder Artikel, gefunden in",
+   "Geschäften ganz in der Nähe"
+  ]
+ },
+ "s3": {
+  "titre": [
+   "LÄDEN IM",
+   "VIERTEL"
+  ],
+  "sous": [
+   "Gemüsehändler, Käsereien und",
+   "Feinkostläden um die Ecke"
+  ]
+ },
+ "s4": {
+  "titre": [
+   "BESTELLEN"
+  ],
+  "sous": [
+   "Abholen oder liefern lassen, mit einem Tipp"
+  ]
+ },
+ "s5": {
+  "titre": [
+   "ALLES IM BLICK"
+  ],
+  "sous": [
+   "Ihre Bestellung, Schritt für Schritt"
+  ]
+ },
+ "onglets": [
+  "Meine Liste",
+  "Produkte",
+  "Shops",
+  "Warenkorb",
+  "Profil"
+ ],
+ "maliste": "Meine Liste",
+ "selection": [
+  "8 Produkte",
+  "ausgewählt"
+ ],
+ "partager": "Teilen",
+ "scan": "Scan",
+ "courses": "Wocheneinkauf",
+ "ajouter_ph": "Artikel hinzufügen (z. B. \"2 Äpfel...",
+ "tout_sel": "Alles auswählen",
+ "tout_barrer": "Alle streichen",
+ "tomates": "Tomaten",
+ "oeufs": "Eier",
+ "lait": "Milch",
+ "baguette": "Baguette",
+ "pommes": "Äpfel",
+ "masquer": "Gestrichene ausblenden",
+ "trouver": "Exakte Produkte finden (8)",
+ "produits": "Produkte",
+ "boutiques_n": "Shops",
+ "cc": "Abholen",
+ "livraison": "Lieferung",
+ "equilibre": "Ausgewogen",
+ "moins_cher": "Günstig",
+ "plus_rapide": "Schnell",
+ "proposition": "Vorschlag: Ausgewogen",
+ "total": "Gesamt",
+ "quantite": "Menge",
+ "boutiques": "Shops",
+ "primeur": "Primeur Saint-Martin",
+ "articles2": "2 Artikel",
+ "tomates_grappe": "Rispentomaten",
+ "tomates_grappe_2l": [
+  "Rispen-",
+  "tomaten"
+ ],
+ "origine": "Frankreich · 1kg",
+ "pommes_gala": "Gala-Äpfel",
+ "ajouter2": "Hinzufügen (2)",
+ "adresse": "12 Rue du Faubourg Saint-Martin, 75010 Paris",
+ "rechercher": "Produkt suchen...",
+ "legumes": "Gemüse",
+ "fruits": "Obst",
+ "tomates_cerise": "Kirschtomaten",
+ "fraises": "Erdbeeren",
+ "bananes": "Bananen",
+ "carottes": "Karotten",
+ "salade": "Grüner Salat",
+ "panier": "Warenkorb",
+ "articles10": "10 Artikel",
+ "art_prix1": "2 Artikel • 6,10 €",
+ "ajouter_produit": "Produkt hinzufügen",
+ "cremerie": "Crèmerie des Halles",
+ "art_prix2": "5 Artikel • 10,80 €",
+ "total_produits": "Produktsumme",
+ "confirmer": "Bestellung bestätigen",
+ "suivi": "Bestellverfolgung",
+ "numero": "Nr. #482173",
+ "confirmee": "Bestellung bestätigt",
+ "paragraphe": [
+  "Ihre Bestellung wird für die Abholung",
+  "vorbereitet. Status unter Profil ·",
+  "Bestellungen."
+ ],
+ "preparation": "Wird vorbereitet",
+ "prete": "Bereit",
+ "retiree": "Abgeholt",
+ "recap": "Zusammenfassung",
+ "l1": "1x Rispentomaten",
+ "l2": "1x Gala-Äpfel",
+ "termine": "Fertig"
+}

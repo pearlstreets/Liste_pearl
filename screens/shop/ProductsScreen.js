@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TouchableOpacity, StyleSheet, FlatList, ActivityIndicator, Image, Platform, Alert } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Image, Platform, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
@@ -19,13 +19,15 @@ import { SqueletteComparer } from "../../components/ui/Squelette";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { loadListItems } from "../../lib/listStore";
 import RepeatButton from "../../components/ui/RepeatButton";
-import { MARCHE, SERIF, TAILLES } from "../../components/ui/marche";
+import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from "../../components/ui/marche";
 import { BRAND, THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
 import { Square } from "../../components/commun/Coches";
 import { KEY_ITEMS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { sousCategorie } from "../../lib/sousCategorie";
+import { creerStyles } from '../../components/ui/apparence';
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 // Aucun vrai délai de livraison par boutique n'est connu de l'app : la
 // stratégie « Le plus rapide » reste masquée tant que c'est le cas.
@@ -45,47 +47,47 @@ async function lireInfosBoutiqueMemo(id) {
 
 const SEARCH_MAP = require('../../data/search-map.json');
 
-const prodStyles = StyleSheet.create({
+const prodStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
-  header: { paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: 6 },
+  header: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 8 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontFamily: SERIF, fontSize: 26, fontWeight: '400', color: THEME.ink, letterSpacing: -0.3 },
+  title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
-  clearBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
+  clearBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
 
-  segment: { flexDirection: 'row', marginTop: 16, backgroundColor: THEME.subtle, borderRadius: TAILLES.rayonCarte, padding: 4 },
-  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: 12 },
-  segBtnOn: { backgroundColor: THEME.card, ...THEME.shadowSm, borderWidth: 1, borderColor: THEME.border },
-  segTxt: { fontSize: 13, fontWeight: '700', color: THEME.muted, marginLeft: 6 },
-  segTxtOn: { color: THEME.ink },
+  segment: { flexDirection: 'row', marginTop: 16, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.segment, padding: 4 },
+  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 8 },
+  segBtnOn: { backgroundColor: MARCHE.accent },
+  segTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 8, flexShrink: 1 },
+  segTxtOn: { color: MARCHE.surAccent },
 
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 },
-  chip: { height: TAILLES.boutonPetit, justifyContent: 'center', paddingHorizontal: 14, borderRadius: TAILLES.boutonPetit / 2, marginRight: 8, marginBottom: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12 },
+  chip: { height: 36, justifyContent: 'center', paddingHorizontal: 16, borderRadius: RAYON.puce, marginRight: 8, marginBottom: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   chipOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  chipTxt: { fontSize: 13, fontWeight: '700', color: THEME.muted },
+  chipTxt: { ...TYPO.boutonPetit, color: THEME.muted },
   chipTxtOn: { color: MARCHE.blanc },
 
-  summaryCard: { marginTop: 12, marginHorizontal: TAILLES.marge, padding: 14, borderRadius: 16, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  summaryCard: { marginTop: 12, marginHorizontal: TAILLES.marge, padding: 16, borderRadius: RAYON.carte, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   summaryTitle: { fontSize: 13, fontWeight: '700', color: THEME.muted },
-  summaryStats: { flexDirection: 'row', marginTop: 10 },
+  summaryStats: { flexDirection: 'row', marginTop: 12 },
   statBox: { flex: 1 },
   statValue: { fontSize: 18, fontWeight: '600', color: THEME.ink },
   statLabel: { fontSize: 12, fontWeight: '600', color: THEME.faint, marginTop: 1 },
   statDivider: { width: 1, backgroundColor: THEME.border, marginHorizontal: 4 },
 
-  infoBanner: { marginHorizontal: TAILLES.marge, marginTop: 10, padding: 14, borderRadius: 16, backgroundColor: THEME.brandSoft, flexDirection: 'row', alignItems: 'center' },
-  infoTxt: { flex: 1, fontSize: 13, color: THEME.ink, fontWeight: '600', marginLeft: 10, lineHeight: 18 },
+  infoBanner: { marginHorizontal: TAILLES.marge, marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: THEME.brandSoft, flexDirection: 'row', alignItems: 'center' },
+  infoTxt: { flex: 1, fontSize: 13, color: THEME.ink, fontWeight: '600', marginLeft: 8, lineHeight: 18 },
 
-  card: { backgroundColor: THEME.card, borderRadius: 16, padding: 14, marginHorizontal: TAILLES.marge, marginTop: 10, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  card: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginHorizontal: TAILLES.marge, marginTop: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   cardOn: { borderColor: THEME.brand, borderWidth: 2 },
   cardHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   cardHeadLeft: { flexDirection: 'row', alignItems: 'center', flex: 1 },
-  shopIcon: { width: 44, height: 44, borderRadius: 16, backgroundColor: THEME.brandSoft, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  shopName: { fontSize: 15, fontWeight: '700', color: THEME.ink },
+  shopIcon: { width: 44, height: 44, flexShrink: 0, borderRadius: 12, backgroundColor: THEME.brandSoft, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  shopName: { fontSize: 16, fontWeight: '600', color: THEME.ink },
   metaRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4, flexWrap: 'wrap' },
-  metaChip: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.subtle, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4, marginRight: 6, marginTop: 2 },
+  metaChip: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.subtle, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 4, marginRight: 6, marginTop: 2 },
   metaTxt: { fontSize: 12, color: THEME.muted, marginLeft: 4, fontWeight: '600' },
-  shopFavBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  shopFavBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
 
   feeRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   feeTxt: { fontSize: 13, color: THEME.muted, fontWeight: '600', marginLeft: 4 },
@@ -94,29 +96,29 @@ const prodStyles = StyleSheet.create({
   productLine: { flexDirection: 'row', alignItems: 'center' },
   qtyBadge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, marginRight: 8 },
   qtyBadgeTxt: { fontSize: 13, fontWeight: '600' },
-  productTitle: { flex: 1, fontSize: 15, fontWeight: '700', color: THEME.ink, marginRight: 10 },
-  addedTag: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.terraSoft, paddingHorizontal: 10, height: 32, borderRadius: 16 },
+  productTitle: { flex: 1, fontSize: 15, fontWeight: '700', color: THEME.ink, marginRight: 12 },
+  addedTag: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.terraSoft, paddingHorizontal: 12, height: 32, borderRadius: RAYON.puce },
   addedTagTxt: { color: THEME.terraDark, fontWeight: '700', fontSize: 13, marginLeft: 4 },
-  searchBtn: { borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, paddingHorizontal: 14, height: 32, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  searchBtnTxt: { color: MARCHE.noir, fontWeight: '700', fontSize: 13, marginLeft: 4 },
+  searchBtn: { borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, paddingHorizontal: 16, height: 36, borderRadius: RAYON.puce, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  searchBtnTxt: { ...TYPO.boutonPetit, color: MARCHE.ink, marginLeft: 8 },
 
-  picked: { marginTop: 10, padding: 12, backgroundColor: THEME.subtle, borderRadius: 16 },
+  picked: { marginTop: 12, padding: 12, backgroundColor: THEME.subtle, borderRadius: 10 },
   pickedRow: { flexDirection: 'row', alignItems: 'center' },
-  pickedBody: { flex: 1, marginLeft: 10 },
+  pickedBody: { flex: 1, marginLeft: 12 },
   pickedName: { fontSize: 15, fontWeight: '700', color: THEME.ink },
   pickedDetail: { fontSize: 12, color: THEME.muted, marginTop: 2, fontWeight: '600' },
   pickedPriceRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
   pickedPrice: { fontSize: 15, fontWeight: '600', color: THEME.ink },
   pickedUnit: { fontSize: 12, color: THEME.faint, marginLeft: 6, fontWeight: '600' },
   pickedFav: { marginLeft: 8 },
-  stepper: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: 16, height: 34, paddingHorizontal: 3, borderWidth: 1, borderColor: THEME.border, marginLeft: 'auto' },
+  stepper: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.puce, height: 36, paddingHorizontal: 3, borderWidth: 1, borderColor: THEME.border, marginLeft: 'auto' },
   stepBtn: { width: 28, height: 28, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   stepBtnAdd: { width: 28, height: 28, borderRadius: 9, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
   stepBtnDel: { width: 28, height: 28, borderRadius: 9, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
   stepQty: { fontSize: 15, fontWeight: '700', color: THEME.ink, marginHorizontal: 6, minWidth: 18, textAlign: 'center' },
 
-  addMoreBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: TAILLES.boutonPetit / 2, borderWidth: 1, borderColor: THEME.borderInput, borderStyle: 'dashed', backgroundColor: THEME.card },
-  addMoreTxt: { color: MARCHE.noir, fontWeight: '700', fontSize: 13, marginLeft: 6 },
+  addMoreBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, borderStyle: 'dashed', backgroundColor: THEME.card },
+  addMoreTxt: { ...TYPO.boutonPetit, color: MARCHE.ink, marginLeft: 8 },
   totalsBox: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: THEME.border },
   totalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   totalLabel: { fontSize: 13, fontWeight: '700', color: THEME.muted },
@@ -124,25 +126,25 @@ const prodStyles = StyleSheet.create({
   grandLabel: { fontSize: 15, fontWeight: '600', color: THEME.ink },
   grandValue: { fontSize: 15, fontWeight: '600', color: THEME.brand },
 
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 50 },
-  emptyCircle: { width: 96, height: 96, borderRadius: 48, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
-  emptyTitle: { fontFamily: SERIF, fontSize: 18, fontWeight: '400', color: THEME.ink, textAlign: 'center' },
-  emptyHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 6, lineHeight: 19 },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 48 },
+  emptyCircle: { width: 96, height: 96, flexShrink: 0, borderRadius: 48, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
+  emptyTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, textAlign: 'center' },
+  emptyHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19 },
 
-  bottomWrap: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: THEME.card, borderRadius: 24, borderWidth: 1, borderColor: THEME.border, paddingTop: 6, paddingBottom: 12, ...THEME.shadow },
-  bottomList: { maxHeight: 220, paddingHorizontal: TAILLES.marge, paddingTop: 6 },
+  bottomWrap: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: THEME.card, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, paddingTop: 8, paddingBottom: 12, ...THEME.shadow },
+  bottomList: { maxHeight: 220, paddingHorizontal: TAILLES.marge, paddingTop: 4 },
   bottomItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: THEME.border },
-  bottomItemBody: { flex: 1, marginLeft: 10 },
+  bottomItemBody: { flex: 1, marginLeft: 12 },
   bottomItemName: { fontSize: 13, fontWeight: '700', color: THEME.ink },
   bottomItemShop: { fontSize: 12, color: THEME.muted, fontWeight: '600', marginTop: 1 },
-  bottomItemQty: { fontSize: 13, fontWeight: '700', color: THEME.muted, marginRight: 10 },
+  bottomItemQty: { fontSize: 13, fontWeight: '700', color: THEME.muted, marginRight: 12 },
   bottomItemPrice: { fontSize: 13, fontWeight: '600', color: THEME.brand },
-  bottomSummary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: 8 },
+  bottomSummary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 8 },
   bottomCount: { fontSize: 14, fontWeight: '700', color: THEME.muted },
   bottomTotal: { fontSize: 18, fontWeight: '600', color: THEME.brand },
-  cta: { marginHorizontal: TAILLES.marge, height: TAILLES.bouton, borderRadius: TAILLES.rayonBouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
-  ctaTxt: { color: MARCHE.blanc, fontWeight: '600', fontSize: 16, marginLeft: 8 },
-});
+  cta: { marginHorizontal: TAILLES.marge, height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
+  ctaTxt: { ...TYPO.bouton, color: MARCHE.blanc, marginLeft: 8 },
+}));
 
 // integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
 // actif : segment « Comparer ma liste » choisi ; l'écran se recharge quand il
@@ -201,7 +203,6 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
   const [__activeShopIndex, __setActiveShopIndex] = React.useState(null);
   const [__activeShopProducts, __setActiveShopProducts] = React.useState([]); // vrais produits de la boutique active (recherche)
 
-  const BRAND="#1C1917";
   const [mode,setMode]=React.useState("collect");
   const [favShops,setFavShops]=React.useState([]);
   const loadFavShops = React.useCallback(async()=>{ try{ const raw=await AsyncStorage.getItem(KEY_FAV_SHOPS); const arr=raw?JSON.parse(raw):[]; setFavShops(Array.isArray(arr)?arr:[]); }catch(e){ setFavShops([]);} },[]);
@@ -810,7 +811,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
 
   const Chip=({label,active,onPress})=>(
     <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[prodStyles.chip, active && prodStyles.chipOn]}>
-      <Text style={[prodStyles.chipTxt, active && prodStyles.chipTxtOn]}>{label}</Text>
+      <Text style={[prodStyles.chipTxt, active && prodStyles.chipTxtOn]} numberOfLines={1}>{label}</Text>
     </TouchableOpacity>
   );
 
@@ -821,7 +822,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       <View style={prodStyles.header}>
         <View style={prodStyles.headerRow}>
           <View style={{flex:1}}>
-            <Text style={prodStyles.title}>{integre ? t('acheter.comparer') : t('tabs.products')}</Text>
+            <Text style={prodStyles.title} numberOfLines={1}>{integre ? t('acheter.comparer') : t('tabs.products')}</Text>
           </View>
           {/* Nombre de boutiques de la proposition, aligné à droite du titre.
               Même calcul que la carte résumé (Set des shops de popupSelectedItems)
@@ -830,7 +831,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
             const n = new Set((Array.isArray(popupSelectedItems) ? popupSelectedItems : []).map(si => si.shop).filter(Boolean)).size;
             if (n <= 0) return null;
             return (
-              <View style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.terraSoft, paddingHorizontal:12, height:32, borderRadius:16 }}>
+              <View style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.terraSoft, paddingHorizontal:12, height:32, borderRadius:RAYON.puce }}>
                 <Ionicons name="storefront" size={15} color={THEME.terraDark} />
                 <Text style={{ marginLeft:6, fontSize:15, fontWeight:'800', color:THEME.ink }}>{n}</Text>
                 <Text style={{ marginLeft:4, fontSize:12, fontWeight:'700', color:THEME.muted }}>{t('counts.shopUnit', { count: n })}</Text>
@@ -852,12 +853,12 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
         {/* Mode */}
         <View style={[prodStyles.segment, { marginTop: 4 }]}>
           <TouchableOpacity activeOpacity={0.8} onPress={()=>setMode("collect")} style={[prodStyles.segBtn, mode==="collect" && prodStyles.segBtnOn]}>
-            <Ionicons name="bag-handle-outline" size={16} color={mode==="collect" ? THEME.terra : THEME.muted} />
-            <Text style={[prodStyles.segTxt, mode==="collect" && prodStyles.segTxtOn]}>{t('productsScreen.clickAndCollect')}</Text>
+            <Ionicons name="bag-handle-outline" size={16} color={mode==="collect" ? MARCHE.surAccent : THEME.muted} />
+            <Text style={[prodStyles.segTxt, mode==="collect" && prodStyles.segTxtOn]} numberOfLines={1}>{t('productsScreen.clickAndCollect')}</Text>
           </TouchableOpacity>
           <TouchableOpacity activeOpacity={0.8} onPress={()=>setMode("delivery")} style={[prodStyles.segBtn, mode==="delivery" && prodStyles.segBtnOn]}>
-            <Ionicons name="bicycle-outline" size={16} color={mode==="delivery" ? THEME.terra : THEME.muted} />
-            <Text style={[prodStyles.segTxt, mode==="delivery" && prodStyles.segTxtOn]}>{t('productsScreen.delivery')}</Text>
+            <Ionicons name="bicycle-outline" size={16} color={mode==="delivery" ? MARCHE.surAccent : THEME.muted} />
+            <Text style={[prodStyles.segTxt, mode==="delivery" && prodStyles.segTxtOn]} numberOfLines={1}>{t('productsScreen.delivery')}</Text>
           </TouchableOpacity>
         </View>
 
@@ -898,12 +899,12 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
         if (sel.length === 0) {
           return (
             <View style={prodStyles.summaryCard}>
-              <Text style={prodStyles.summaryTitle}>{title}</Text>
-              <View style={{ flexDirection:'row', alignItems:'center', marginTop:10 }}>
+              <TexteEquilibre style={prodStyles.summaryTitle}>{title}</TexteEquilibre>
+              <View style={{ flexDirection:'row', alignItems:'center', marginTop:12 }}>
                 <Ionicons name="search-outline" size={18} color={THEME.brand} />
-                <Text style={{ flex:1, marginLeft:10, fontSize:13, color:THEME.muted, fontWeight:'600', lineHeight:18 }}>
+                <TexteEquilibre style={{ flex:1, marginLeft:8, fontSize:13, color:THEME.muted, fontWeight:'600', lineHeight:18 }}>
                   {t('productsScreen.searchToPrice', 'Appuyez sur « Ajouter un produit » pour choisir vos produits et voir le prix.')}
-                </Text>
+                </TexteEquilibre>
               </View>
             </View>
           );
@@ -913,7 +914,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
         const shopsN = new Set(sel.map(si=>si.shop).filter(Boolean)).size;
         return (
         <View style={prodStyles.summaryCard}>
-          <Text style={prodStyles.summaryTitle}>{title}</Text>
+          <TexteEquilibre style={prodStyles.summaryTitle}>{title}</TexteEquilibre>
           <View style={prodStyles.summaryStats}>
             <View style={prodStyles.statBox}>
               <Text style={prodStyles.statValue}>{fmtPrice(price)}</Text>
@@ -938,7 +939,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       {showingDefaults && !loading && realShops !== null && (
         <View style={prodStyles.infoBanner}>
           <Ionicons name="information-circle" size={18} color={THEME.brand} />
-          <Text style={prodStyles.infoTxt}>{t('productsScreen.defaultProducts', 'Ajoutez des articles dans Ma Liste puis appuyez sur « Comparer ma liste » pour voir les résultats ici.')}</Text>
+          <TexteEquilibre style={prodStyles.infoTxt}>{t('productsScreen.defaultProducts', 'Ajoutez des articles dans Ma Liste puis appuyez sur « Comparer ma liste » pour voir les résultats ici.')}</TexteEquilibre>
         </View>
       )}
 
@@ -946,9 +947,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       {!loading && realShops !== null && !showingDefaults && groups.length > 0 && unmatchedNames.length > 0 && (
         <View style={[prodStyles.infoBanner, { backgroundColor: THEME.dangerSoft }]}>
           <Ionicons name="alert-circle" size={18} color={THEME.danger} />
-          <Text style={[prodStyles.infoTxt, { color: THEME.danger }]}>
+          <TexteEquilibre style={[prodStyles.infoTxt, { color: THEME.danger }]}>
             {t('counts.notFound', { count: unmatchedNames.length })} : {unmatchedNames.slice(0,6).join(', ')}{unmatchedNames.length > 6 ? '…' : ''}
-          </Text>
+          </TexteEquilibre>
         </View>
       )}
           </View>
@@ -964,9 +965,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                     setPopupSelectedItems(prev => prev.map(si => si.shopIndex === index ? {...si, checked: !wasChecked} : si));
                   }} />
                   {item?.cover ? (
-                    <Image source={{ uri: item.cover }} style={[prodStyles.shopIcon, { marginLeft: 10 }]} resizeMode="cover" />
+                    <Image source={{ uri: item.cover }} style={[prodStyles.shopIcon, { marginLeft: 12 }]} resizeMode="cover" />
                   ) : (
-                    <View style={[prodStyles.shopIcon, { marginLeft: 10 }]}>
+                    <View style={[prodStyles.shopIcon, { marginLeft: 12 }]}>
                       <Ionicons name="storefront" size={22} color={THEME.brand} />
                     </View>
                   )}
@@ -1059,7 +1060,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                               });
                             }}
                           />
-                          <View style={{width:10}} />
+                          <View style={{width:12}} />
                           <ProductImage uri={selectedItem.image} name={selectedItem.name} size={44} />
                           <View style={prodStyles.pickedBody}>
                             <Text style={prodStyles.pickedName}>{selectedItem.name}</Text>
@@ -1098,7 +1099,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                               style={prodStyles.stepBtnAdd}
                             >
-                              <Ionicons name="add" size={14} color="#1C1917" />
+                              <Ionicons name="add" size={14} color={MARCHE.ink} />
                             </RepeatButton>
                           </View>
                         </View>
@@ -1120,16 +1121,16 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                     onPress={() => openShopSearch(String(item?.name||''), index, '')}
                     style={prodStyles.addMoreBtn}
                   >
-                    <Ionicons name="add-circle-outline" size={18} color={THEME.brandDark} />
-                    <Text style={prodStyles.addMoreTxt}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
+                    <Ionicons name="add-circle-outline" size={16} color={THEME.brandDark} />
+                    <Text style={prodStyles.addMoreTxt} numberOfLines={1}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
                   </TouchableOpacity>
 
                   {shopSelected.length === 0 ? (
                     <View style={[prodStyles.totalsBox, { flexDirection:'row', alignItems:'center' }]}>
                       <Ionicons name="search-outline" size={16} color={THEME.faint} />
-                      <Text style={{ marginLeft:8, fontSize: 13, color:THEME.faint, fontWeight:'600', flex:1 }}>
+                      <TexteEquilibre style={{ marginLeft:8, fontSize: 13, color:THEME.faint, fontWeight:'600', flex:1 }}>
                         {t('productsScreen.searchToPriceShop', 'Recherchez un produit pour voir le prix.')}
-                      </Text>
+                      </TexteEquilibre>
                     </View>
                   ) : (
                     <View style={prodStyles.totalsBox}>
@@ -1160,13 +1161,13 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
             <View style={prodStyles.empty}>
               {unmatchedNames.length > 0 ? (
                 <>
-                  <Text style={prodStyles.emptyTitle}>{t('productsScreen.noMatchTitle', 'Aucun produit trouvé\npour votre liste')}</Text>
-                  <Text style={prodStyles.emptyHint}>{t('productsScreen.noMatchSub', 'Ces boutiques ne vendent pas ces articles. Vérifiez les noms ou parcourez les Boutiques.')}</Text>
+                  <TexteEquilibre style={prodStyles.emptyTitle}>{t('productsScreen.noMatchTitle', 'Aucun produit trouvé\npour votre liste')}</TexteEquilibre>
+                  <TexteEquilibre style={prodStyles.emptyHint}>{t('productsScreen.noMatchSub', 'Ces boutiques ne vendent pas ces articles. Vérifiez les noms ou parcourez les Boutiques.')}</TexteEquilibre>
                 </>
               ) : (
                 <>
-                  <Text style={prodStyles.emptyTitle}>{t('productsScreen.addFromList', 'Ajoutez des produits dans Ma Liste')}</Text>
-                  <Text style={prodStyles.emptyHint}>{t('productsScreen.addFromListSub', 'Puis appuyez sur « Comparer ma liste »')}</Text>
+                  <TexteEquilibre style={prodStyles.emptyTitle}>{t('productsScreen.addFromList', 'Ajoutez des produits dans Ma Liste')}</TexteEquilibre>
+                  <TexteEquilibre style={prodStyles.emptyHint}>{t('productsScreen.addFromListSub', 'Puis appuyez sur « Comparer ma liste »')}</TexteEquilibre>
                 </>
               )}
             </View>
@@ -1242,8 +1243,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
               }}
               style={prodStyles.cta}
             >
-              <Ionicons name="cart" size={20} color={MARCHE.blanc} />
-              <Text style={prodStyles.ctaTxt}>
+              <Ionicons name="cart" size={18} color={MARCHE.blanc} />
+              <Text style={prodStyles.ctaTxt} numberOfLines={1}>
                 {t('cart.addToCart')} ({popupSelectedItems.filter(si => checkedShops[si.shopIndex]).reduce((s, si) => s + (si.qty||1), 0)})
               </Text>
             </TouchableOpacity>
@@ -1281,15 +1282,15 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
 
       {/* Modal doublons panier */}
       <Modal onRequestClose={() => setDupModalVisible(false)} visible={dupModalVisible} animationType="slide" transparent={true}>
-        <View style={{flex:1, backgroundColor:'rgba(0,0,0,0.5)', justifyContent:'flex-end'}}>
+        <View style={{flex:1, backgroundColor:MARCHE.voile, justifyContent:'flex-end'}}>
           <View style={{backgroundColor:THEME.card, borderTopLeftRadius:24, borderTopRightRadius:24, maxHeight:'80%', paddingBottom:40}}>
             {/* Header */}
-            <View style={{flexDirection:'row', justifyContent:'space-between', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:18, borderBottomWidth:1, borderBottomColor:THEME.border}}>
-              <View style={{flex:1, marginRight:10}}>
-                <Text style={{fontFamily:SERIF, fontSize:20, fontWeight:'400', color:THEME.ink}}>{t('cart.duplicateProducts')}</Text>
+            <View style={{flexDirection:'row', justifyContent:'space-between', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:16, borderBottomWidth:1, borderBottomColor:THEME.border}}>
+              <View style={{flex:1, marginRight:12}}>
+                <TexteEquilibre style={{fontSize:20, fontWeight: '700', color:THEME.ink}}>{t('cart.duplicateProducts')}</TexteEquilibre>
                 <Text style={{fontSize:13, color:THEME.muted, marginTop:4}}>{t('counts.duplicates', { count: dupItems.length })}</Text>
               </View>
-              <TouchableOpacity onPress={() => setDupModalVisible(false)} style={{width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, borderWidth:1, borderColor:THEME.border, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}>
+              <TouchableOpacity onPress={() => setDupModalVisible(false)} style={{width:TAILLES.icone, height:TAILLES.icone, flexShrink:0, borderRadius:TAILLES.icone / 2, borderWidth:1, borderColor:THEME.border, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>
@@ -1303,7 +1304,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                 const existingQty = dupMerged[dup.existingIndex]?.qty || 1;
                 return (
                   <View style={{
-                    flexDirection:'row', alignItems:'center', padding:14, marginBottom:10,
+                    flexDirection:'row', alignItems:'center', padding: 16, marginBottom:12,
                     backgroundColor: THEME.card, borderRadius:TAILLES.rayonCarte,
                     borderWidth:1, borderColor: THEME.border
                   }}>
@@ -1313,24 +1314,24 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                       <Text numberOfLines={1} style={{fontSize:12, color:THEME.muted, marginTop:2}}>{dup.newItem.shop}</Text>
                       <Text style={{fontSize:12, color:THEME.faint, marginTop:2}}>{t('cart.alreadyInCart')} {existingQty}</Text>
                     </View>
-                    <View style={{flexDirection:'row', gap:6}}>
+                    <View style={{flexDirection:'row', gap:8}}>
                       <TouchableOpacity
                         onPress={() => setDupItems(prev => prev.map((d, i) => i === di ? {...d, add: false} : d))}
                         style={{
-                          paddingHorizontal:12, height:32, borderRadius:16, alignItems:'center', justifyContent:'center', borderWidth:1,
+                          paddingHorizontal:12, height:36, borderRadius:RAYON.puce, alignItems:'center', justifyContent:'center', borderWidth:1,
                           borderColor: !dup.add ? MARCHE.noir : THEME.border, backgroundColor: !dup.add ? MARCHE.noir : THEME.card
                         }}
                       >
-                        <Text style={{color: !dup.add ? MARCHE.blanc : THEME.muted, fontWeight:'700', fontSize:12}}>{t('cart.ignore')}</Text>
+                        <Text style={{...TYPO.boutonPetit, color: !dup.add ? MARCHE.blanc : THEME.muted}} numberOfLines={1}>{t('cart.ignore')}</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => setDupItems(prev => prev.map((d, i) => i === di ? {...d, add: true} : d))}
                         style={{
-                          paddingHorizontal:12, height:32, borderRadius:16, alignItems:'center', justifyContent:'center', borderWidth:1,
+                          paddingHorizontal:12, height:36, borderRadius:RAYON.puce, alignItems:'center', justifyContent:'center', borderWidth:1,
                           borderColor: dup.add ? MARCHE.noir : THEME.border, backgroundColor: dup.add ? MARCHE.noir : THEME.card
                         }}
                       >
-                        <Text style={{color: dup.add ? MARCHE.blanc : THEME.muted, fontWeight:'700', fontSize:12}}>{t('cart.addItem')}</Text>
+                        <Text style={{...TYPO.boutonPetit, color: dup.add ? MARCHE.blanc : THEME.muted}} numberOfLines={1}>{t('cart.addItem')}</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -1339,7 +1340,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
             />
 
             {/* Boutons de confirmation */}
-            <View style={{paddingHorizontal:16, gap:10}}>
+            <View style={{paddingHorizontal:TAILLES.marge, gap:12}}>
               <TouchableOpacity
                 onPress={async () => {
                   try {
@@ -1371,15 +1372,15 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                   setCartSuccessVisible(true);
                   } catch(e) {}
                 }}
-                style={{height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems:'center', justifyContent:'center'}}
+                style={{height:TAILLES.bouton, borderRadius:RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems:'center', justifyContent:'center'}}
               >
-                <Text style={{color:MARCHE.blanc, fontWeight:'700', fontSize:16}}>{t('profile.confirm')}</Text>
+                <Text style={{...TYPO.bouton, color:MARCHE.blanc}} numberOfLines={1}>{t('profile.confirm')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => setDupModalVisible(false)}
-                style={{height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, borderWidth:1, borderColor:THEME.borderInput, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}
+                style={{height:TAILLES.bouton, borderRadius:RAYON.bouton, borderWidth:1, borderColor:MARCHE.border, backgroundColor:MARCHE.second, alignItems:'center', justifyContent:'center'}}
               >
-                <Text style={{color:THEME.ink, fontWeight:'600', fontSize:16}}>{t('profile.cancel')}</Text>
+                <Text style={{...TYPO.bouton, color:THEME.ink}} numberOfLines={1}>{t('profile.cancel')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -1388,11 +1389,11 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
 
       {/* Modal confirmation ajout panier */}
       <Modal onRequestClose={() => setConfirmCartVisible(false)} visible={confirmCartVisible} animationType="slide" transparent={true}>
-        <View style={{flex:1, backgroundColor:'rgba(0,0,0,0.5)', justifyContent:'flex-end'}}>
+        <View style={{flex:1, backgroundColor:MARCHE.voile, justifyContent:'flex-end'}}>
           <View style={{backgroundColor:THEME.card, borderTopLeftRadius:24, borderTopRightRadius:24, maxHeight:'70%', paddingBottom:40}}>
-            <View style={{flexDirection:'row', justifyContent:'space-between', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:18, borderBottomWidth:1, borderBottomColor:THEME.border}}>
-              <View style={{flex:1, marginRight:10}}>
-                <Text style={{fontFamily:SERIF, fontSize:20, fontWeight:'400', color:THEME.ink}}>{t('cart.addToCart')}</Text>
+            <View style={{flexDirection:'row', justifyContent:'space-between', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:16, borderBottomWidth:1, borderBottomColor:THEME.border}}>
+              <View style={{flex:1, marginRight:12}}>
+                <TexteEquilibre style={{fontSize:20, fontWeight: '700', color:THEME.ink}}>{t('cart.addToCart')}</TexteEquilibre>
                 {(() => {
                   const active = popupSelectedItems.filter(si => checkedShops[si.shopIndex]);
                   const shopCount = new Set(active.map(si => si.shop)).size;
@@ -1402,7 +1403,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                   </Text>;
                 })()}
               </View>
-              <TouchableOpacity onPress={() => setConfirmCartVisible(false)} style={{width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, borderWidth:1, borderColor:THEME.border, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}>
+              <TouchableOpacity onPress={() => setConfirmCartVisible(false)} style={{width:TAILLES.icone, height:TAILLES.icone, flexShrink:0, borderRadius:TAILLES.icone / 2, borderWidth:1, borderColor:THEME.border, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>
@@ -1428,9 +1429,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                     <Text style={{fontSize:13, color:THEME.muted, marginLeft:8}}>{fmtPrice(group.items.reduce((s, si) => s + (Number(si.price||0) * Number(si.qty||1)), 0))}</Text>
                   </View>
                   {group.items.map(si => (
-                    <View key={si.id} style={{flexDirection:'row', alignItems:'center', padding:10, marginBottom:6, backgroundColor:THEME.subtle, borderRadius:12}}>
+                    <View key={si.id} style={{flexDirection:'row', alignItems:'center', padding:12, marginBottom:8, backgroundColor:THEME.subtle, borderRadius:12}}>
                       <ProductImage uri={si.image} name={si.name} size={36} />
-                      <View style={{flex:1, marginLeft:10, marginRight:8}}>
+                      <View style={{flex:1, marginLeft:12, marginRight:8}}>
                         <Text numberOfLines={2} style={{fontSize:14, fontWeight:'600', color:THEME.ink}}>{si.name}</Text>
                         <Text numberOfLines={1} style={{fontSize: 12, color:THEME.muted}}>{libelleDetail(si.detail)}</Text>
                       </View>
@@ -1440,7 +1441,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                             <RepeatButton
                               onPress={() => setPopupSelectedItems(prev => prev.filter(p => p.id !== si.id))}
                               onLongAction={() => setPopupSelectedItems(prev => prev.filter(p => p.id !== si.id))}
-                              style={{width:24,height:24,borderRadius:12,borderWidth:1,borderColor:THEME.danger,backgroundColor:THEME.card,alignItems:'center',justifyContent:'center'}}
+                              style={{width:24,height:24,flexShrink:0,borderRadius:12,borderWidth:1,borderColor:THEME.danger,backgroundColor:THEME.card,alignItems:'center',justifyContent:'center'}}
                             >
                               <Ionicons name="trash-outline" size={11} color={THEME.danger} />
                             </RepeatButton>
@@ -1448,7 +1449,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                             <RepeatButton
                               onPress={() => setPopupSelectedItems(prev => prev.map(p => p.id === si.id ? {...p, qty: (p.qty||1)-1} : p))}
                               onLongAction={() => setPopupSelectedItems(prev => prev.map(p => p.id === si.id ? {...p, qty: Math.max(1,(p.qty||1)-1)} : p))}
-                              style={{width:24,height:24,borderRadius:12,borderWidth:1,borderColor:THEME.borderInput,backgroundColor:THEME.card,alignItems:'center',justifyContent:'center'}}
+                              style={{width:24,height:24,flexShrink:0,borderRadius:12,borderWidth:1,borderColor:THEME.borderInput,backgroundColor:THEME.card,alignItems:'center',justifyContent:'center'}}
                             >
                               <Ionicons name="remove" size={11} color={THEME.ink} />
                             </RepeatButton>
@@ -1457,9 +1458,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                           <RepeatButton
                             onPress={() => setPopupSelectedItems(prev => prev.map(p => p.id === si.id ? {...p, qty: (p.qty||1)+1} : p))}
                             onLongAction={() => setPopupSelectedItems(prev => prev.map(p => p.id === si.id ? {...p, qty: (p.qty||1)+1} : p))}
-                            style={{width:24,height:24,borderRadius:12,borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card,alignItems:'center',justifyContent:'center'}}
+                            style={{width:24,height:24,flexShrink:0,borderRadius:12,borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card,alignItems:'center',justifyContent:'center'}}
                           >
-                            <Ionicons name="add" size={11} color={MARCHE.noir} />
+                            <Ionicons name="add" size={11} color={MARCHE.ink} />
                           </RepeatButton>
                         </View>
                         <Text style={{fontSize:12, color:THEME.ink, fontWeight:'700'}}>{fmtPrice(si.price * (si.qty || 1))}</Text>
@@ -1470,7 +1471,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
               )}
             />
 
-            <View style={{paddingHorizontal:TAILLES.marge, gap:10}}>
+            <View style={{paddingHorizontal:TAILLES.marge, gap:12}}>
               {/* Total */}
               <View style={{flexDirection:'row', justifyContent:'space-between', alignItems:'center', paddingTop:8, borderTopWidth:1, borderTopColor:THEME.border}}>
                 <Text style={{fontSize:16, fontWeight:'700', color:THEME.ink}}>{t('productsScreen.productsTotal')}</Text>
@@ -1509,15 +1510,15 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                     setCartSuccessVisible(true);
                   } catch(e) {}
                 }}
-                style={{height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems:'center', justifyContent:'center'}}
+                style={{height:TAILLES.bouton, borderRadius:RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems:'center', justifyContent:'center'}}
               >
-                <Text style={{color:MARCHE.blanc, fontWeight:'700', fontSize:16}}>{t('profile.confirm')} ({popupSelectedItems.filter(si => checkedShops[si.shopIndex]).reduce((s, si) => s + (si.qty || 1), 0)})</Text>
+                <Text style={{...TYPO.bouton, color:MARCHE.blanc}} numberOfLines={1}>{t('profile.confirm')} ({popupSelectedItems.filter(si => checkedShops[si.shopIndex]).reduce((s, si) => s + (si.qty || 1), 0)})</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => setConfirmCartVisible(false)}
-                style={{height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, borderWidth:1, borderColor:THEME.borderInput, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}
+                style={{height:TAILLES.bouton, borderRadius:RAYON.bouton, borderWidth:1, borderColor:MARCHE.border, backgroundColor:MARCHE.second, alignItems:'center', justifyContent:'center'}}
               >
-                <Text style={{color:THEME.ink, fontWeight:'600', fontSize:16}}>{t('profile.cancel')}</Text>
+                <Text style={{...TYPO.bouton, color:THEME.ink}} numberOfLines={1}>{t('profile.cancel')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -1526,24 +1527,24 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
 
       {/* Modal succès ajout panier */}
       <Modal onRequestClose={() => setCartSuccessVisible(false)} visible={cartSuccessVisible} transparent animationType="fade">
-        <View style={{flex:1, backgroundColor:'rgba(0,0,0,0.5)', justifyContent:'center', alignItems:'center'}}>
-          <View style={{backgroundColor:THEME.card, borderRadius:24, borderWidth:1, borderColor:THEME.border, padding:30, marginHorizontal:30, alignItems:'center', width:'85%'}}>
-            <View style={{width:64, height:64, borderRadius:32, backgroundColor:THEME.terraSoft, alignItems:'center', justifyContent:'center', marginBottom:16}}>
+        <View style={{flex:1, backgroundColor:MARCHE.voile, justifyContent:'center', alignItems:'center'}}>
+          <View style={{backgroundColor:THEME.card, borderRadius:RAYON.carte, borderWidth:1, borderColor:THEME.border, padding:24, marginHorizontal:32, alignItems:'center', width:'85%'}}>
+            <View style={{width:64, height:64, flexShrink:0, borderRadius:32, backgroundColor:THEME.terraSoft, alignItems:'center', justifyContent:'center', marginBottom:16}}>
               <Ionicons name="checkmark-circle" size={40} color={THEME.terra} />
             </View>
-            <Text style={{fontFamily:SERIF, fontSize:22, fontWeight:'400', color:THEME.ink, textAlign:'center'}}>{t('cart.addedToCart')}</Text>
-            <Text style={{fontSize:14, color:THEME.muted, marginTop:8, textAlign:'center'}}>{t('counts.addedToCart', { count: cartSuccessCount })}</Text>
+            <TexteEquilibre style={{fontSize:22, fontWeight: '700', color:THEME.ink, textAlign:'center'}}>{t('cart.addedToCart')}</TexteEquilibre>
+            <TexteEquilibre style={{fontSize:14, color:THEME.muted, marginTop:8, textAlign:'center'}}>{t('counts.addedToCart', { count: cartSuccessCount })}</TexteEquilibre>
             <TouchableOpacity
               onPress={() => { setCartSuccessVisible(false); navigation.navigate('cart', { mode, n: Date.now() }); }}
-              style={{marginTop:20, width:'100%', height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems:'center', justifyContent:'center'}}
+              style={{marginTop:24, width:'100%', height:TAILLES.bouton, borderRadius:RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems:'center', justifyContent:'center'}}
             >
-              <Text style={{color:MARCHE.blanc, fontWeight:'700', fontSize:16}}>{t('cart.viewCart')}</Text>
+              <Text style={{...TYPO.bouton, color:MARCHE.blanc}} numberOfLines={1}>{t('cart.viewCart')}</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setCartSuccessVisible(false)}
-              style={{marginTop:10, width:'100%', height:TAILLES.bouton, borderRadius:TAILLES.rayonBouton, borderWidth:1, borderColor:THEME.borderInput, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center'}}
+              style={{marginTop:12, width:'100%', height:TAILLES.bouton, borderRadius:RAYON.bouton, borderWidth:1, borderColor:MARCHE.border, backgroundColor:MARCHE.second, alignItems:'center', justifyContent:'center'}}
             >
-              <Text style={{color:THEME.ink, fontWeight:'600', fontSize:16}}>{t('productsScreen.continueShopping', 'Continuer les courses')}</Text>
+              <Text style={{...TYPO.bouton, color:THEME.ink}} numberOfLines={1}>{t('productsScreen.continueShopping', 'Continuer les courses')}</Text>
             </TouchableOpacity>
           </View>
         </View>

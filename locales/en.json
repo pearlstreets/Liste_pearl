@@ -378,7 +378,12 @@
     "unsavedCart": "Your cart",
     "unsavedMuscu": "Your Fitness section",
     "unsavedPhotosSuivi_one": "Your before / after photo ({{count}})",
-    "unsavedPhotosSuivi_other": "Your before / after photos ({{count}})"
+    "unsavedPhotosSuivi_other": "Your before / after photos ({{count}})",
+    "apparence": "Appearance",
+    "apparenceAuto": "Automatic",
+    "apparenceAutoSub": "Follows your phone setting",
+    "apparenceClair": "Light",
+    "apparenceSombre": "Dark"
   },
   "auth": {
     "login": "Login",
@@ -1223,6 +1228,13 @@
       "muscu": "Fitness",
       "today": "Today"
     },
+    "navCourt": {
+      "week": "Week",
+      "shop": "Shopping",
+      "discover": "Recipes",
+      "muscu": "Fitness",
+      "today": "Today"
+    },
     "common": {
       "back": "Back",
       "close": "Close",
@@ -1379,7 +1391,8 @@
       "redoHint": "A few steps to personalize your menus. Everything is optional and saved as you go.",
       "reset": "Reset my answers",
       "resetTitle": "Reset your answers?",
-      "resetText": "Your questionnaire answers will go back to the default settings. Your week and favourites are kept."
+      "resetText": "Your questionnaire answers will go back to the default settings. Your week and favourites are kept.",
+      "quickText": "Two answers and you're set. Everything else (tastes, equipment, budget…) can be changed anytime in settings."
     },
     "onboarding": {
       "skip": "Skip",

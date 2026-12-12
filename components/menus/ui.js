@@ -13,6 +13,8 @@ import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, ESPACE, RAYON, TYPO, ETATS } from '../ui/marche';
 import { Squelette, SqueletteLignes } from '../ui/Squelette';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Toast : import direct depuis components/ui/Toast (dépend des marges système, donc non ré-exporté ici).
 export { Squelette, SqueletteLignes };
@@ -30,13 +32,13 @@ export const Chip = memo(function Chip({ label, on, onPress, icon, small }) {
       {icon ? (
         <Ionicons
           name={icon}
-          size={small ? 13 : 15}
-          color={on ? '#fff' : T.muted}
-          style={{ marginRight: 5 }}
+          size={small ? 13 : 16}
+          color={on ? MARCHE.surAccent : T.muted}
+          style={{ marginRight: small ? 4 : 8 }}
         />
       ) : null}
       <Text
-        style={[s.chipTxt, small && { fontSize: 12 }, on && { color: '#fff' }, { flexShrink: 1 }]}
+        style={[s.chipTxt, small && { fontSize: 12 }, on && { color: MARCHE.surAccent }, { flexShrink: 1 }]}
         numberOfLines={1}
       >
         {label}
@@ -72,14 +74,14 @@ export const PrimaryButton = memo(function PrimaryButton({
       style={[s.btn, fond, off && { opacity: 0.55 }, style]}
     >
       {loading ? (
-        <ActivityIndicator color={plein ? '#fff' : T.ink} />
+        <ActivityIndicator color={plein ? MARCHE.surAccent : T.ink} />
       ) : (
         <>
           {icon ? (
             <Ionicons
               name={icon}
-              size={19}
-              color={plein ? '#fff' : T.ink}
+              size={18}
+              color={plein ? MARCHE.surAccent : T.ink}
               style={{ marginRight: 8 }}
             />
           ) : null}
@@ -114,10 +116,10 @@ export const GhostButton = memo(function GhostButton({ label, onPress, icon, dan
           name={icon}
           size={16}
           color={danger ? T.danger : T.muted}
-          style={{ marginRight: 6 }}
+          style={{ marginRight: 8 }}
         />
       ) : null}
-      <Text style={[s.ghostTxt, danger && { color: T.danger }]}>{label}</Text>
+      <Text style={[s.ghostTxt, danger && { color: T.danger }]} numberOfLines={1}>{label}</Text>
     </TouchableOpacity>
   );
 });
@@ -145,12 +147,13 @@ export const RoundIcon = memo(function RoundIcon({
           borderRadius: size / 2,
           alignItems: 'center',
           justifyContent: 'center',
+          flexShrink: 0,
         },
-        { backgroundColor: bg || (active ? MARCHE.noir : '#fff') },
-        !bg && !active && { borderWidth: 1, borderColor: T.borderInput },
+        { backgroundColor: bg || (active ? MARCHE.accent : MARCHE.second) },
+        !bg && !active && { borderWidth: 1, borderColor: MARCHE.border },
       ]}
     >
-      <Ionicons name={name} size={size * 0.5} color={color || (active ? '#fff' : T.ink)} />
+      <Ionicons name={name} size={size * 0.5} color={color || (active ? MARCHE.surAccent : T.ink)} />
     </TouchableOpacity>
   );
 });
@@ -178,7 +181,7 @@ export const Stepper = memo(function Stepper({
       >
         <Ionicons name="remove" size={17} color={T.ink} />
       </TouchableOpacity>
-      <Text style={[s.stepVal, compact && s.stepValC]}>{format ? format(v) : String(v)}</Text>
+      <Text style={[s.stepVal, compact && s.stepValC]} numberOfLines={1}>{format ? format(v) : String(v)}</Text>
       <TouchableOpacity
         onPress={() => onChange(Math.min(max, v + step))}
         style={[s.stepBtn, compact && s.stepBtnC, v >= max && { opacity: 0.4 }]}
@@ -213,8 +216,8 @@ export const SectionTitle = memo(function SectionTitle({ title, hint, right }) {
   return (
     <View style={s.sectionRow} accessibilityRole="header">
       <View style={{ flex: 1 }}>
-        <Text style={s.sectionTitle}>{title}</Text>
-        {hint ? <Text style={s.sectionHint}>{hint}</Text> : null}
+        <Text style={s.sectionTitle} numberOfLines={1}>{title}</Text>
+        {hint ? <TexteEquilibre style={s.sectionHint} numberOfLines={2}>{hint}</TexteEquilibre> : null}
       </View>
       {right || null}
     </View>
@@ -229,8 +232,8 @@ export const Empty = memo(function Empty({ icon = 'restaurant-outline', title, t
       <View style={s.emptyBubble}>
         <Ionicons name={icon} size={30} color={T.brandDark} />
       </View>
-      <Text style={s.emptyTitle}>{title}</Text>
-      {text ? <Text style={s.emptyText}>{text}</Text> : null}
+      <TexteEquilibre style={s.emptyTitle}>{title}</TexteEquilibre>
+      {text ? <TexteEquilibre style={s.emptyText}>{text}</TexteEquilibre> : null}
       {action || null}
     </View>
   );
@@ -242,7 +245,7 @@ export const Loading = memo(function Loading({ label }) {
   return (
     <View style={s.empty} accessibilityRole="progressbar" accessibilityState={{ busy: true }}>
       <ActivityIndicator size="large" color={T.brand} />
-      {label ? <Text style={[s.emptyText, { marginTop: 14 }]}>{label}</Text> : null}
+      {label ? <TexteEquilibre style={[s.emptyText, { marginTop: 16 }]}>{label}</TexteEquilibre> : null}
     </View>
   );
 });
@@ -251,7 +254,7 @@ export const ErrorBox = memo(function ErrorBox({ text, onRetry, retryLabel }) {
   return (
     <View style={s.errBox} accessibilityRole="alert">
       <Ionicons name="alert-circle" size={20} color={T.danger} />
-      <Text style={s.errTxt}>{text}</Text>
+      <TexteEquilibre style={[s.errTxt, { alignSelf: 'center' }]}>{text}</TexteEquilibre>
       {onRetry ? (
         <TouchableOpacity
           onPress={onRetry}
@@ -290,7 +293,7 @@ export const Carte = memo(function Carte({ children, onPress, compact, style, ac
 // Pastille d'état : neutre, succes, alerte, erreur, info, accent (texte AA sur fond doux), `plein` = noire.
 export const Pastille = memo(function Pastille({ label, ton = 'neutre', icon, plein, style }) {
   const c = plein
-    ? { texte: '#fff', fond: MARCHE.noir }
+    ? { texte: MARCHE.surAccent, fond: MARCHE.accent }
     : ton === 'neutre'
       ? { texte: T.muted, fond: T.subtle }
       : ton === 'accent'
@@ -329,7 +332,7 @@ export const LigneInfo = memo(function LigneInfo({ icon, label, value, onPress, 
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   carte: {
     backgroundColor: T.card,
     borderRadius: RAYON.carte,
@@ -357,31 +360,31 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
-    height: TAILLES.boutonPetit,
+    paddingHorizontal: ESPACE.l,
+    height: 36,
     maxWidth: '100%',
-    borderRadius: 999,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     marginRight: 8,
     marginBottom: 8,
   },
-  chipSmall: { paddingHorizontal: 11, height: 32 },
-  chipOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  chipOff: { backgroundColor: '#fff', borderColor: T.border },
-  chipTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
+  chipSmall: { paddingHorizontal: ESPACE.m, height: 36 },
+  chipOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  chipOff: { backgroundColor: MARCHE.card, borderColor: T.border },
+  chipTxt: { ...TYPO.boutonPetit, color: T.ink },
   btn: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnOn: { backgroundColor: MARCHE.noir },
+  btnOn: { backgroundColor: MARCHE.accent },
   btnDiscret: { backgroundColor: 'transparent' },
-  btnSoft: { backgroundColor: '#fff', borderWidth: 1, borderColor: T.borderInput },
+  btnSoft: { backgroundColor: MARCHE.second, borderWidth: 1, borderColor: MARCHE.border },
   // flexShrink : le libellé reste dans la marge intérieure (réduit par adjustsFontSizeToFit) au lieu de déborder.
-  btnTxt: { color: '#fff', fontSize: 16, fontWeight: '600', flexShrink: 1 },
+  btnTxt: { color: MARCHE.surAccent, ...TYPO.bouton, flexShrink: 1 },
   ghost: {
     height: TAILLES.boutonPetit,
     flexDirection: 'row',
@@ -389,14 +392,15 @@ const s = StyleSheet.create({
     paddingHorizontal: 8,
     justifyContent: 'center',
   },
-  ghostTxt: { color: T.muted, fontSize: 14, fontWeight: '600' },
+  ghostTxt: { color: T.muted, ...TYPO.boutonPetit },
   stepper: { flexDirection: 'row', alignItems: 'center' },
   stepBtn: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#fff',
-    borderWidth: 1, borderColor: T.borderInput,
+    backgroundColor: MARCHE.second,
+    borderWidth: 1, borderColor: MARCHE.border,
+    flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -405,18 +409,18 @@ const s = StyleSheet.create({
   stepValC: { minWidth: 24, marginHorizontal: 4, lineHeight: 30, fontSize: 15 },
   stepVal: { minWidth: 44, marginHorizontal: 8, textAlign: 'center', fontSize: 16, lineHeight: 34, fontWeight: '600', fontVariant: ['tabular-nums'], color: T.ink },
   input: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.borderInput,
-    borderRadius: TAILLES.rayonCarte,
+    borderRadius: RAYON.champ,
     minHeight: TAILLES.champ,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
     color: T.ink,
   },
   sectionRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: ESPACE.xl, marginBottom: ESPACE.m },
-  sectionTitle: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: T.ink },
+  sectionTitle: { fontSize: 20, fontWeight: '800', fontStyle: 'italic', letterSpacing: -0.2, lineHeight: 28, color: T.ink },
   sectionHint: { fontSize: 13, color: T.muted, marginTop: 2 },
   empty: {
     // Prend la hauteur libre de l'écran : écrans vides centrés verticalement.
@@ -430,16 +434,16 @@ const s = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#fff',
+    flexShrink: 0,
+    backgroundColor: MARCHE.card,
     borderWidth: 1, borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14,
+    marginBottom: 16,
   },
   emptyTitle: {
-    fontFamily: SERIF,
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     textAlign: 'center',
   },
@@ -457,8 +461,8 @@ const s = StyleSheet.create({
     flexWrap: 'wrap',
     backgroundColor: T.dangerSoft,
     borderRadius: TAILLES.rayonCarte,
-    padding: 12,
+    padding: 16,
     marginVertical: 8,
   },
   errTxt: { color: T.danger, fontSize: 14, fontWeight: '600', marginLeft: 8, flexShrink: 1 },
-});
+}));

@@ -1,0 +1,123 @@
+{
+ "s1": {
+  "titre": [
+   "YOUR LIST"
+  ],
+  "sous": [
+   "Write your groceries the way you talk"
+  ],
+  "pastille": "Shared with your family"
+ },
+ "s2": {
+  "titre": [
+   "COMPARE"
+  ],
+  "sous": [
+   "Every item found in",
+   "the shops near you"
+  ]
+ },
+ "s3": {
+  "titre": [
+   "LOCAL",
+   "SHOPS"
+  ],
+  "sous": [
+   "Greengrocers, cheese shops",
+   "and delis near you"
+  ]
+ },
+ "s4": {
+  "titre": [
+   "ORDER"
+  ],
+  "sous": [
+   "Click &amp; Collect or delivery, in one tap"
+  ]
+ },
+ "s5": {
+  "titre": [
+   "TRACK IT ALL"
+  ],
+  "sous": [
+   "Your order, step by step"
+  ]
+ },
+ "onglets": [
+  "My List",
+  "Products",
+  "Shops",
+  "Cart",
+  "Profile"
+ ],
+ "maliste": "My List",
+ "selection": [
+  "8 products",
+  "selected"
+ ],
+ "partager": "Share",
+ "scan": "Scan",
+ "courses": "Weekly groceries",
+ "ajouter_ph": "Add an item (ex: \"2 apples...",
+ "tout_sel": "Select all",
+ "tout_barrer": "Strike all",
+ "tomates": "Tomatoes",
+ "oeufs": "Eggs",
+ "lait": "Milk",
+ "baguette": "Baguette",
+ "pommes": "Apples",
+ "masquer": "Hide crossed items",
+ "trouver": "Find exact products (8)",
+ "produits": "Products",
+ "boutiques_n": "shops",
+ "cc": "Click &amp; Collect",
+ "livraison": "Delivery",
+ "equilibre": "Balanced",
+ "moins_cher": "Cheapest",
+ "plus_rapide": "Fastest",
+ "proposition": "Proposal: Balanced",
+ "total": "Total",
+ "quantite": "quantity",
+ "boutiques": "Shops",
+ "primeur": "Saint-Martin Produce",
+ "articles2": "2 items",
+ "tomates_grappe": "Vine tomatoes",
+ "tomates_grappe_2l": [
+  "Vine",
+  "tomatoes"
+ ],
+ "origine": "Origin France · 1kg",
+ "pommes_gala": "Gala apples",
+ "ajouter2": "Add (2)",
+ "adresse": "12 Rue du Faubourg Saint-Martin, 75010 Paris",
+ "rechercher": "Search for a product...",
+ "legumes": "Vegetables",
+ "fruits": "Fruit",
+ "tomates_cerise": "Cherry tomatoes",
+ "fraises": "Strawberries",
+ "bananes": "Bananas",
+ "carottes": "Carrots",
+ "salade": "Green salad",
+ "panier": "Cart",
+ "articles10": "10 items",
+ "art_prix1": "2 items • 6.10 €",
+ "ajouter_produit": "Add a product",
+ "cremerie": "Les Halles Dairy",
+ "art_prix2": "5 items • 10.80 €",
+ "total_produits": "Products total",
+ "confirmer": "Confirm order",
+ "suivi": "Order tracking",
+ "numero": "No. #482173",
+ "confirmee": "Order confirmed",
+ "paragraphe": [
+  "Your order will be prepared for pickup.",
+  "Track its status in Profile · Orders."
+ ],
+ "preparation": "Preparing",
+ "prete": "Ready",
+ "retiree": "Collected",
+ "recap": "Summary",
+ "l1": "1x Vine tomatoes",
+ "l2": "1x Gala apples",
+ "termine": "Done"
+}

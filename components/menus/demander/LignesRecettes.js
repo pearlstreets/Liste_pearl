@@ -1,15 +1,18 @@
 // Lignes de résultats côté recettes : Voir, Ajouter à ma semaine, Remplacer le repas. Toute modification de la
 // semaine passe par une confirmation ; un repas n'est jamais changé sans accord.
 import React, { useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
+import { RAYON } from '../../ui/marche';
 import Bouton from './Bouton';
 import RecipeVisual from '../RecipeVisual';
 import { warningList } from '../Sheets';
 import { useMenus, conflictList } from '../MenusContext';
 import useT from '../useT';
 import { jourDeDate, repasDuPlan } from '../../../lib/menus/demanderRecettes';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const cap = (s) => (typeof s === 'string' && s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
@@ -96,8 +99,8 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
           <Ionicons name="chevron-back" size={16} color={T.ink} />
           <Text style={s.retourTxt}>{titreRecette(choix.id)}</Text>
         </TouchableOpacity>
-        <Text style={s.sous}>{t('demander.choisirRepas')}</Text>
-        {repas.length === 0 ? <Text style={s.sous}>{t('demander.pasDeRepas')}</Text> : null}
+        <TexteEquilibre style={s.sous}>{t('demander.choisirRepas')}</TexteEquilibre>
+        {repas.length === 0 ? <TexteEquilibre style={s.sous}>{t('demander.pasDeRepas')}</TexteEquilibre> : null}
         {repas.map((r) => (
           <TouchableOpacity
             key={r.key}
@@ -201,33 +204,33 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   carte: {
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
-    padding: 12,
-    marginBottom: 10,
+    borderRadius: RAYON.carte,
+    padding: 16,
+    marginBottom: 12,
     backgroundColor: T.card,
   },
   haut: { flexDirection: 'row', alignItems: 'center' },
   titre: { fontSize: 15, fontWeight: '700', color: T.ink },
   meta: { fontSize: 12.5, color: T.muted, marginTop: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 10, gap: 8 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12, gap: 12 },
   retour: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   retourTxt: { fontSize: 14, fontWeight: '700', color: T.ink, marginLeft: 4, flex: 1 },
-  sous: { fontSize: 13, color: T.muted, marginBottom: 10 },
+  sous: { fontSize: 13, color: T.muted, marginBottom: 12 },
   repas: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 14,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    borderRadius: RAYON.carte,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
     marginBottom: 8,
     backgroundColor: T.card,
   },
   repasJour: { fontSize: 13, fontWeight: '700', color: T.ink },
   repasTitre: { fontSize: 12.5, color: T.muted, marginTop: 1 },
-});
+}));

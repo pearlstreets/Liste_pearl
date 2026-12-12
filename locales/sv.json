@@ -378,7 +378,12 @@
     "unsavedCart": "Er varukorg",
     "unsavedMuscu": "Er sektion Fitness",
     "unsavedPhotosSuivi_one": "Ert före och efter-foto ({{count}})",
-    "unsavedPhotosSuivi_other": "Era före och efter-foton ({{count}})"
+    "unsavedPhotosSuivi_other": "Era före och efter-foton ({{count}})",
+    "apparence": "Utseende",
+    "apparenceAuto": "Automatiskt",
+    "apparenceAutoSub": "Följer telefonens inställning",
+    "apparenceClair": "Ljust",
+    "apparenceSombre": "Mörkt"
   },
   "auth": {
     "login": "Logga in",
@@ -1223,6 +1228,13 @@
       "muscu": "Fitness",
       "today": "Idag"
     },
+    "navCourt": {
+      "week": "Vecka",
+      "shop": "Inköp",
+      "discover": "Recept",
+      "muscu": "Fitness",
+      "today": "Idag"
+    },
     "common": {
       "back": "Tillbaka",
       "close": "Stäng",
@@ -1379,7 +1391,8 @@
       "redoHint": "Några steg för att anpassa dina menyer. Allt är frivilligt och sparas efter hand.",
       "reset": "Återställ mina svar",
       "resetTitle": "Återställa era svar?",
-      "resetText": "Era svar i frågeformuläret återgår till standardinställningarna. Er vecka och era favoriter sparas."
+      "resetText": "Era svar i frågeformuläret återgår till standardinställningarna. Er vecka och era favoriter sparas.",
+      "quickText": "Två svar och sedan kör vi. Resten (smaker, utrustning, budget…) ställer ni in när ni vill i inställningarna."
     },
     "onboarding": {
       "skip": "Hoppa över",

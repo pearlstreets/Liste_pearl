@@ -8,7 +8,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
-import { MARCHE } from '../../../components/ui/marche';
+import { MARCHE, TAILLES } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { useCurrency } from '../../../components/commun/devise';
 import { ProductImage } from '../../../components/commun/ProductImage';
@@ -23,6 +23,7 @@ import {
 } from '../../shop/rayons/useRayons';
 import { rayonsDuPanier, panierNonVide } from './rayonsPanier';
 import { ps } from './styles';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 const MAX_RAYONS = 3;
 const MAX_CARTES = 8;
@@ -68,41 +69,41 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
   };
 
   return (
-    <View style={[{ paddingHorizontal: 12 }, style]}>
+    <View style={[{ paddingHorizontal: TAILLES.marge }, style]}>
       <TouchableOpacity
         onPress={() => onOuvrirRayons({})}
         activeOpacity={0.9}
         style={[ps.btnBlanc, { marginTop: 4 }]}
         accessibilityRole="button"
       >
-        <Ionicons name="add" size={20} color={THEME.ink} style={{ marginRight: 6 }} />
-        <Text style={ps.btnBlancTxt}>{t('rayons.ajouterProduits')}</Text>
+        <Ionicons name="add" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+        <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('rayons.ajouterProduits')}</Text>
       </TouchableOpacity>
 
-      <View style={[ps.sectionHead, { marginTop: 22 }]}>
-        <Text style={[ps.sectionTitre, { fontSize: 19 }]}>{t('rayons.listeMagique')}</Text>
+      <View style={[ps.sectionHead, { marginTop: 24 }]}>
+        <Text style={[ps.sectionTitre, { flexShrink: 1 }]} numberOfLines={1}>{t('rayons.listeMagique')}</Text>
         <TouchableOpacity
           onPress={() => onOuvrirRayons({ puce: 'preferes' })}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           accessibilityRole="button"
         >
-          <Text style={ps.lien}>{t('rayons.voirPlus')}</Text>
+          <Text style={ps.lien} numberOfLines={1}>{t('rayons.voirPlus')}</Text>
         </TouchableOpacity>
       </View>
       {chargement || !pret ? (
         <ActivityIndicator style={{ marginTop: 16 }} color={THEME.ink} />
       ) : null}
       {pret && !habituels.length ? (
-        <View style={[ps.aide, { marginTop: 10 }]}>
+        <View style={[ps.aide, { marginTop: 12 }]}>
           <Ionicons name="sparkles-outline" size={20} color={THEME.ink} />
-          <Text
+          <TexteEquilibre
             style={[
               ps.aideTxt,
-              { flex: 1, marginLeft: 10, marginTop: 0, fontSize: 13.5, color: THEME.ink },
+              { flex: 1, marginLeft: 12, marginTop: 0, fontSize: 13.5, color: THEME.ink },
             ]}
           >
             {t('rayons.futursHabituels')}
-          </Text>
+          </TexteEquilibre>
         </View>
       ) : null}
       {pret && !habituels.length && groupes.length ? (
@@ -117,7 +118,7 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingVertical: 10 }}
+                contentContainerStyle={{ paddingVertical: 12 }}
               >
                 {g.produits.map((p) => {
                   const qte = qtes[`${p.shopId}:${p.id}`] || 0;

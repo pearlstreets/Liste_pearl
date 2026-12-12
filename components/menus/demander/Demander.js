@@ -1,7 +1,7 @@
 // Barre « Demander » : champ + suggestions + feuille de résultats. Les deux domaines (recettes, muscu) fournissent
 // leurs fonctions (local, ia) et leurs lignes ; ce composant gère le déroulé, les états et la fermeture.
 import React, { useCallback, useState } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { T } from '../theme';
 import { ErrorBox } from '../ui';
 import { ouvrirPopupFormules } from '../../../services/pearlOne';
@@ -9,6 +9,8 @@ import useT from '../useT';
 import Barre from './Barre';
 import Feuille from './Feuille';
 import useDemande from './useDemande';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** Texte de la réponse : celui de l'IA, sinon la phrase locale traduite. */
 export const texteReponse = (resultat, t) =>
@@ -71,21 +73,21 @@ export default function Demander({
                   <Text style={s.badgeTxt}>Pearl One</Text>
                 </View>
               ) : null}
-              <Text style={s.reponse}>{texteReponse(r, t)}</Text>
+              <TexteEquilibre style={s.reponse}>{texteReponse(r, t)}</TexteEquilibre>
             </View>
-            {r.avertir ? <Text style={s.avert}>{t('demander.rep.avertDouleur')}</Text> : null}
+            {r.avertir ? <TexteEquilibre style={s.avert}>{t('demander.rep.avertDouleur')}</TexteEquilibre> : null}
             {r.vide ? null : rendreLignes({ resultat: r, fait, marquerFait, fermer })}
             {r.note === 'quota' || r.note === 'hors' ? (
-              <Text style={s.note}>{t(`demander.note.${r.note}`)}</Text>
+              <TexteEquilibre style={s.note}>{t(`demander.note.${r.note}`)}</TexteEquilibre>
             ) : null}
             {r.note === 'upsell' ? (
               <TouchableOpacity
                 onPress={ouvrirAbonnement}
                 accessibilityRole="link"
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                style={{ marginTop: 14 }}
+                style={{ marginTop: 16 }}
               >
-                <Text style={s.upsell}>{t('demander.upsell')}</Text>
+                <TexteEquilibre style={s.upsell}>{t('demander.upsell')}</TexteEquilibre>
               </TouchableOpacity>
             ) : null}
           </View>
@@ -95,22 +97,22 @@ export default function Demander({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   centre: { alignItems: 'center', paddingVertical: 28 },
-  muet: { marginTop: 10, fontSize: 13, color: T.muted },
-  entete: { marginBottom: 10 },
+  muet: { marginTop: 12, fontSize: 13, color: T.muted },
+  entete: { marginBottom: 12 },
   badge: {
     alignSelf: 'flex-start',
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
     marginBottom: 8,
   },
   badgeTxt: { fontSize: 11, fontWeight: '700', color: T.ink, letterSpacing: 0.3 },
   reponse: { fontSize: 15, lineHeight: 21, color: T.ink },
   avert: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginBottom: 12 },
-  note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 14 },
-  upsell: { fontSize: 13, color: T.muted, textDecorationLine: 'underline' },
-});
+  note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 16 },
+  upsell: { fontSize: 13, fontWeight: '600', color: T.brand, textDecorationLine: 'underline' },
+}));

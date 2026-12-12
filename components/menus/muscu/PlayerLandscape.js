@@ -41,6 +41,8 @@ import {
   releaseSoon,
   useSoundPrefs,
 } from '../../../services/muscuAudio';
+import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
 
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
 // Cibles tactiles d'au moins 44 px pour les boutons de 34 à 38 px de haut.
@@ -566,8 +568,8 @@ export default function PlayerLandscape({
                           accessibilityRole="button"
                           style={[s.btnWhite, (paused || count >= target) && s.btnOff]}
                         >
-                          <Ionicons name="checkmark" size={15} color={A.ink} />
-                          <Text style={s.btnWhiteTxt}>{t('muscu.rep_done')}</Text>
+                          <Ionicons name="checkmark" size={16} color={A.ink} />
+                          <Text style={s.btnWhiteTxt} numberOfLines={1}>{t('muscu.rep_done')}</Text>
                         </TouchableOpacity>
                       ) : null}
                       <TouchableOpacity
@@ -577,8 +579,8 @@ export default function PlayerLandscape({
                         accessibilityRole="button"
                         style={s.btnWhite}
                       >
-                        <Ionicons name={paused ? 'play' : 'pause'} size={15} color={A.ink} />
-                        <Text style={s.btnWhiteTxt}>
+                        <Ionicons name={paused ? 'play' : 'pause'} size={16} color={A.ink} />
+                        <Text style={s.btnWhiteTxt} numberOfLines={1}>
                           {t(paused ? 'muscu.av_wk_p_resume' : 'muscu.av_wk_p_pause')}
                         </Text>
                       </TouchableOpacity>
@@ -589,8 +591,10 @@ export default function PlayerLandscape({
                         accessibilityRole="button"
                         style={s.btnBlack}
                       >
-                        <Text style={s.btnBlackTxt}>{t('muscu.av_wk_p_next')}</Text>
-                        <Ionicons name="play" size={13} color="#fff" style={{ marginLeft: 6 }} />
+                        <Text style={s.btnBlackTxt} numberOfLines={1}>
+                          {t('muscu.av_wk_p_next')}
+                        </Text>
+                        <Ionicons name="play" size={16} color={MARCHE.surAccent} style={{ marginLeft: ESPACE.s }} />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -636,7 +640,9 @@ export default function PlayerLandscape({
                       accessibilityRole="button"
                       style={[s.restBtn, s.restBtnWhite]}
                     >
-                      <Text style={s.restBtnTxt}>{t('muscu.av_wk_plus15')}</Text>
+                      <Text style={s.restBtnTxt} numberOfLines={1}>
+                        {t('muscu.av_wk_plus15')}
+                      </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={skipRest}
@@ -644,7 +650,7 @@ export default function PlayerLandscape({
                       accessibilityRole="button"
                       style={[s.restBtn, s.restBtnBlack]}
                     >
-                      <Text style={[s.restBtnTxt, { color: '#fff' }]}>
+                      <Text style={[s.restBtnTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>
                         {t('muscu.wk_rest_skip')}
                       </Text>
                     </TouchableOpacity>
@@ -660,7 +666,7 @@ export default function PlayerLandscape({
           {recordAt ? (
             <View pointerEvents="none" style={s.recWrap}>
               <View style={s.recBadge} accessibilityLiveRegion="polite">
-                <Ionicons name="trophy" size={15} color={A.ink} />
+                <Ionicons name="trophy" size={16} color={A.ink} />
                 <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
                   {t('muscu.seance_new_record')}
                 </Text>
@@ -673,7 +679,7 @@ export default function PlayerLandscape({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: A.bg, overflow: 'hidden' },
   rotated: { position: 'absolute', backgroundColor: A.bg, transform: [{ rotate: '90deg' }] },
   body: { flex: 1, paddingTop: 16, paddingBottom: 16 },
@@ -681,9 +687,9 @@ const s = StyleSheet.create({
   left: { width: 196, marginRight: 16 },
   tileNow: {
     backgroundColor: A.greenMid,
-    borderRadius: 22,
-    padding: 12,
-    marginBottom: 8,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.m,
+    marginBottom: ESPACE.s,
     shadowColor: A.green,
     shadowOpacity: 0.3,
     shadowRadius: 10,
@@ -706,10 +712,10 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: 'rgba(255,255,255,0.14)',
-    borderRadius: 14,
-    paddingHorizontal: 12,
+    borderRadius: 10,
+    paddingHorizontal: ESPACE.m,
     height: 40,
-    marginTop: 10,
+    marginTop: ESPACE.s,
   },
   tileCountLab: { color: A.greenLight, fontSize: 12, fontWeight: '600' },
   tileCountVal: {
@@ -733,9 +739,9 @@ const s = StyleSheet.create({
   recBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 34,
-    paddingHorizontal: 16,
-    borderRadius: 17,
+    height: 36,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.puce,
     backgroundColor: '#F2B630',
     shadowColor: A.shadow,
     shadowOpacity: 0.15,
@@ -743,14 +749,14 @@ const s = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     elevation: 3,
   },
-  recTxt: { marginLeft: 6, fontSize: 14, fontWeight: '700', color: A.ink },
+  recTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   tile: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: A.card,
-    borderRadius: 20,
-    padding: 10,
-    marginBottom: 8,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.s,
+    marginBottom: ESPACE.s,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
     shadowRadius: 8,
@@ -771,15 +777,15 @@ const s = StyleSheet.create({
   right: { flex: 1 },
   titleRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   title: { ...TYPE.h2, flex: 1, fontSize: 20 },
-  titleSide: { ...TYPE.label, marginHorizontal: 10, flexShrink: 0 },
+  titleSide: { ...TYPE.label, marginHorizontal: ESPACE.s, flexShrink: 0 },
   stage: {
     flex: 1,
-    backgroundColor: '#D6F0CF',
-    borderRadius: 24,
+    backgroundColor: MARCHE.reussiFond,
+    borderRadius: RAYON.carte,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    marginBottom: 10,
+    marginBottom: ESPACE.s,
   },
   stageTap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end' },
   stageRing: {
@@ -813,36 +819,36 @@ const s = StyleSheet.create({
   btnWhite: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 38,
-    paddingHorizontal: 16,
-    borderRadius: 19,
+    height: TAILLES.boutonPetit,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.bouton,
     backgroundColor: A.card,
-    marginRight: 8,
+    marginRight: ESPACE.m,
   },
   btnOff: { opacity: 0.45 },
-  btnWhiteTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.ink },
+  btnWhiteTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   btnBlack: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 38,
-    paddingHorizontal: 18,
-    borderRadius: 19,
-    backgroundColor: A.ink,
+    height: TAILLES.boutonPetit,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.bouton,
+    backgroundColor: A.black,
   },
-  btnBlackTxt: { fontSize: 13, fontWeight: '700', color: '#fff' },
+  btnBlackTxt: { ...TYPO.boutonPetit, color: MARCHE.surAccent },
   restRow: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  restRingBox: { marginRight: 28, alignItems: 'center', justifyContent: 'center' },
+  restRingBox: { marginRight: ESPACE.xl, alignItems: 'center', justifyContent: 'center' },
   restNum: { fontSize: 64, lineHeight: 66, fontWeight: '700', letterSpacing: -2, color: A.ink },
   restUnit: { fontSize: 15, fontWeight: '500', color: A.muted, marginTop: 2 },
   restInfo: { flex: 1 },
   restKicker: { fontSize: 15, fontWeight: '700', color: A.greenText },
-  restTitle: { ...TYPE.h1, marginTop: 4, marginBottom: 14 },
+  restTitle: { ...TYPE.h1, marginTop: ESPACE.xs, marginBottom: ESPACE.m },
   restNext: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: A.card,
-    borderRadius: 22,
-    padding: 12,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.m,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
     shadowRadius: 10,
@@ -860,12 +866,12 @@ const s = StyleSheet.create({
   },
   restNextLab: { ...TYPE.small },
   restNextName: { fontSize: 20, fontWeight: '700', letterSpacing: -0.5, color: A.ink },
-  restBtns: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 18 },
-  restBtn: { height: 48, paddingHorizontal: 28, borderRadius: 24, justifyContent: 'center' },
+  restBtns: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.l },
+  restBtn: { height: TAILLES.bouton, paddingHorizontal: ESPACE.xl, borderRadius: RAYON.bouton, justifyContent: 'center' },
   restBtnWhite: { backgroundColor: A.card },
-  restBtnBlack: { backgroundColor: A.ink },
-  restBtnTxt: { fontSize: 16, fontWeight: '700', color: A.ink },
+  restBtnBlack: { backgroundColor: A.black },
+  restBtnTxt: { ...TYPO.bouton, color: A.ink },
   restClose: { position: 'absolute', right: 0, top: 0, flexDirection: 'row', alignItems: 'center' },
   sndStage: { position: 'absolute', top: 10, right: 10 },
   tempoStage: { position: 'absolute', top: 10, left: 10 },
-});
+}));

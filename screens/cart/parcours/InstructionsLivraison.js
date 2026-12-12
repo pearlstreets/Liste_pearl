@@ -10,7 +10,7 @@ export default function InstructionsLivraison({ valeurs, onChange, t }) {
   const set = (k) => (txt) => onChange({ ...v, [k]: txt });
   return (
     <View>
-      <View style={{ flexDirection: 'row', gap: 10 }}>
+      <View style={{ flexDirection: 'row', gap: 12 }}>
         <View style={{ flex: 1 }}>
           <Text style={ps.label}>{t('commande.digicode')}</Text>
           <TextInput value={v.digicode || ''} onChangeText={set('digicode')} autoCapitalize="characters" autoCorrect={false} style={ps.champ} placeholderTextColor={THEME.faint} />

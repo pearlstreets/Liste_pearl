@@ -6,12 +6,12 @@ import {
   View,
   Text,
   ScrollView,
-  StyleSheet,
   TouchableOpacity,
   DeviceEventEmitter,
 } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES } from '../theme';
+import { RAYON, ESPACE } from '../../ui/marche';
 import { SectionTitle } from '../ui';
 import RecipeVisual from '../RecipeVisual';
 import { useMenus } from '../MenusContext';
@@ -19,7 +19,8 @@ import useT from '../useT';
 import { useMuscu } from './MuscuContext';
 import { nextDay, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { OUVRIR_SEGMENT } from '../../../lib/menus/suivi';
-import { A, TYPE, Card, Bar, ChipToggle, TextLink, BlackButton, MARCHE } from './kit';
+import { A, TYPE, Card, Bar, ChipToggle, TextLink, BlackButton, MARCHE, Sheet } from './kit';
+import { Fields, useFmt } from './ProfileForm';
 import {
   muscuComplete,
   bodyStats,
@@ -35,6 +36,8 @@ import {
   clockLabel,
   currentWeight,
 } from '../../../lib/menus/muscu';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const Tile = memo(function Tile({ label, value, hint, strong }) {
   return (
@@ -50,9 +53,9 @@ const Tile = memo(function Tile({ label, value, hint, strong }) {
         {value}
       </Text>
       {hint ? (
-        <Text style={s.tileHint} numberOfLines={2}>
+        <TexteEquilibre style={s.tileHint} numberOfLines={2}>
           {hint}
-        </Text>
+        </TexteEquilibre>
       ) : null}
     </View>
   );
@@ -105,14 +108,14 @@ const MealBlock = memo(function MealBlock({ meal, nameOf, diets, excluded, fmt }
           </Text>
         ))}
         {swaps.length ? (
-          <Text style={s.swaps}>
+          <TexteEquilibre style={s.swaps}>
             {t('muscu.swaps', {
               name: nameOf(main.key),
               list: swaps
                 .map((x) => t('muscu.grams', { g: fmt(x.grams), name: nameOf(x.key) }))
                 .join(', '),
             })}
-          </Text>
+          </TexteEquilibre>
         ) : null}
       </View>
     </View>
@@ -172,16 +175,16 @@ const DayList = memo(function DayList({ items, t, fmt, nameOf }) {
         const on = x.kind === 'seance';
         return (
           <View key={x.key} style={[s.dayRow, on && s.dayRowOn]}>
-            <Text style={[s.dayTime, on && { color: '#fff' }]}>{x.time}</Text>
+            <Text style={[s.dayTime, on && { color: MARCHE.surAccent }]}>{x.time}</Text>
             <View style={[s.dayIcon, on && s.dayIconOn]}>
               <Ionicons
                 name={DAY_ICON[x.icon] || 'ellipse-outline'}
                 size={17}
-                color={on ? A.greenDark : A.greenDark}
+                color={MARCHE.terra}
               />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={[s.dayTitle, on && { color: '#fff' }]}>{x.title}</Text>
+              <Text style={[s.dayTitle, on && { color: MARCHE.surAccent }]}>{x.title}</Text>
               {x.foods && x.foods.length ? (
                 <Text style={[s.daySub, on && s.daySubOn]}>
                   {x.foods
@@ -206,6 +209,53 @@ const DayList = memo(function DayList({ items, t, fmt, nameOf }) {
     </View>
   );
 });
+
+/**
+ * Sexe, âge, taille ou poids manquants (plus demandés au démarrage) : invitation à les renseigner, qui ouvre
+ * les champs Profil des réglages dans une feuille. Aucun chiffre n'est calculé sans eux.
+ */
+function ProfilInvite() {
+  const { t, profile, patchProfile } = useMuscu();
+  const { kg: fmt, days } = useFmt();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <TouchableOpacity
+        onPress={() => setOpen(true)}
+        activeOpacity={0.7}
+        accessibilityRole="button"
+        accessibilityLabel={`${t('muscu.av_hub_youTitle')}, ${t('muscu.av_hub_youSub')}`}
+      >
+        <Card style={s.invite}>
+          <View style={{ flex: 1 }}>
+            <Text style={TYPE.title}>{t('muscu.av_hub_youTitle')}</Text>
+            <TexteEquilibre style={s.inviteSub}>{t('muscu.av_hub_youSub')}</TexteEquilibre>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={A.faint} />
+        </Card>
+      </TouchableOpacity>
+      <Sheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        title={t('muscu.av_hub_row_profile')}
+        footer={
+          <BlackButton
+            label={t('muscu.av_hub_done')}
+            onPress={() => setOpen(false)}
+            height={54}
+            style={{ marginTop: 12 }}
+          />
+        }
+      >
+        {open ? (
+          <View style={{ paddingBottom: 32 }}>
+            <Fields step="you" v={profile} onPatch={patchProfile} t={t} fmt={fmt} days={days} />
+          </View>
+        ) : null}
+      </Sheet>
+    </>
+  );
+}
 
 /**
  * Props (vue « Ma semaine ») : dayTraining (le jour choisi est un jour d'entraînement : bascule masquée),
@@ -376,7 +426,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
     [ideal, trainPlan, t, nextSession, sleepH, isTraining]
   );
 
-  if (!ready) return null;
+  if (!ready) return <ProfilInvite />;
 
   // « Composer ma semaine sportive » : même composition que le bouton Composer de Menus, puis Ma semaine.
   const composerSemaine = async () => {
@@ -440,7 +490,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         {/* Ajustement conseillé par les pesées : visible ici, sans ouvrir le détail. */}
         {isToday && applicable && !undoable && trend && trend.confidence ? (
           <View style={{ marginTop: 12 }}>
-            <Text style={s.trendAdvice}>{adviceText}</Text>
+            <TexteEquilibre style={s.trendAdvice}>{adviceText}</TexteEquilibre>
             <TextLink
               label={t('muscu.planning_kcalApply', {
                 n: (applicable.kcal > 0 ? '+' : '') + fmt(applicable.kcal),
@@ -453,11 +503,11 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         {/* Ajustement appliqué aujourd'hui : confirmation et « Annuler » sur place (comme dans le détail). */}
         {isToday && undoable && v.kcalOffsetDate === today ? (
           <View style={{ marginTop: 12 }}>
-            <Text style={s.trendAdvice}>
+            <TexteEquilibre style={s.trendAdvice}>
               {t('muscu.planning_kcalApplied', {
                 n: (v.kcalOffset > 0 ? '+' : '') + fmt(v.kcalOffset),
               })}
-            </Text>
+            </TexteEquilibre>
             <TextLink
               label={t('muscu.wk_cancel')}
               onPress={undoKcal}
@@ -481,15 +531,15 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         {controlled ? t('muscu.wk_hours', { day: dayLabel || '' }) : t('muscu.av_day_title')}
       </Text>
       {controlled ? null : (
-        <Text style={s.dayHeadSub}>
+        <TexteEquilibre style={s.dayHeadSub}>
           {t('muscu.av_day_subtitle', {
             wake: clockLabel(v.wakeHour * 60),
             train: clockLabel(v.trainHour * 60),
             sleep: clockLabel(v.sleepHour * 60),
           })}
-        </Text>
+        </TexteEquilibre>
       )}
-      {controlled ? <View style={{ height: 14 }} /> : null}
+      {controlled ? <View style={{ height: ESPACE.m }} /> : null}
       <DayList items={dayItems} t={t} fmt={fmt} nameOf={nameOf} />
 
       {suggestion ? (
@@ -500,9 +550,9 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
           accessibilityRole="button"
         >
           <View style={s.suggPic}>
-            <RecipeVisual recipe={suggestion.item.recipe} height={64} radius={16} />
+            <RecipeVisual recipe={suggestion.item.recipe} height={64} radius={RAYON.petit} />
           </View>
-          <View style={{ flex: 1, marginLeft: 14 }}>
+          <View style={{ flex: 1, marginLeft: ESPACE.m }}>
             <Text style={s.suggLabel} numberOfLines={1}>
               {`${t('muscu.av_st_suggest_alt')} · ${t(`muscu.meal_${suggestion.meal.kind}`)}`}
             </Text>
@@ -546,7 +596,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
               />
               <Tile label={t('muscu.lean')} value={t('muscu.kg', { n: fmt(body.leanKg) })} />
             </View>
-            <Text style={s.note}>{t('muscu.idealNote')}</Text>
+            <TexteEquilibre style={s.note}>{t('muscu.idealNote')}</TexteEquilibre>
           </Card>
 
           <SectionTitle title={t('muscu.target')} />
@@ -574,18 +624,18 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
                 hint={t('muscu.bmr', { n: fmt(needs.bmr) })}
               />
             </View>
-            <Text style={s.note}>{t(`muscu.targetNote_${v.goal}`)}</Text>
+            <TexteEquilibre style={s.note}>{t(`muscu.targetNote_${v.goal}`)}</TexteEquilibre>
           </Card>
 
           <SectionTitle title={t('muscu.daily')} hint={t('muscu.dailyHint')} />
           <Card>
-            <Text style={s.note}>
+            <TexteEquilibre style={s.note}>
               {t('muscu.extras', {
                 fiber: needs.fiber,
                 water: fmt(needs.waterL),
                 pkg: fmt(Math.round((dayNeeds.protein / currentWeight(v)) * 10) / 10),
               })}
-            </Text>
+            </TexteEquilibre>
           </Card>
 
           <SectionTitle title={t('muscu.dayPlan')} hint={t('muscu.dayPlanHint')} />
@@ -617,7 +667,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             <>
               <SectionTitle title={t('muscu.recipes')} hint={t('muscu.recipesHint')} />
               {recipeRows.map((row) => (
-                <View key={row.kind} style={{ marginBottom: 14 }}>
+                <View key={row.kind} style={{ marginBottom: ESPACE.m }}>
                   <Text style={s.rowLabel}>
                     {t('muscu.recipesFor', {
                       meal: t(`muscu.meal_${row.kind}`),
@@ -645,23 +695,23 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
             <>
               <SectionTitle title={t('muscu.tracking')} />
               <Card>
-                <Text style={s.trendTxt}>
+                <TexteEquilibre style={s.trendTxt}>
                   {t('muscu.trend', {
                     change: (trend.change > 0 ? '+' : '') + fmt(trend.change),
                     days: trend.days,
                     perWeek: (trend.perWeek > 0 ? '+' : '') + fmt(trend.perWeek),
                   })}
-                </Text>
+                </TexteEquilibre>
                 {undoable ? (
-                  <Text style={s.trendAdvice}>
+                  <TexteEquilibre style={s.trendAdvice}>
                     {t('muscu.planning_kcalApplied', {
                       n: (v.kcalOffset > 0 ? '+' : '') + fmt(v.kcalOffset),
                     })}
-                  </Text>
+                  </TexteEquilibre>
                 ) : trend.confidence ? (
-                  <Text style={s.trendAdvice}>{adviceText}</Text>
+                  <TexteEquilibre style={s.trendAdvice}>{adviceText}</TexteEquilibre>
                 ) : (
-                  <Text style={s.trendAdvice}>{t('muscu.planning_trendMore')}</Text>
+                  <TexteEquilibre style={s.trendAdvice}>{t('muscu.planning_trendMore')}</TexteEquilibre>
                 )}
                 {applicable && !undoable ? (
                   <BlackButton
@@ -696,21 +746,28 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
                   color={MARCHE.vert}
                   style={{ marginTop: 1 }}
                 />
-                <Text style={s.tipTxt}>{t(`muscu.tip_${key}`)}</Text>
+                <TexteEquilibre style={s.tipTxt}>{t(`muscu.tip_${key}`)}</TexteEquilibre>
               </View>
             ))}
           </Card>
-          <Text style={s.disclaimer}>{t('muscu.disclaimer')}</Text>
+          <TexteEquilibre style={s.disclaimer}>{t('muscu.disclaimer')}</TexteEquilibre>
         </View>
       ) : null}
     </View>
   );
 }
 
-const s = StyleSheet.create({
-  composer: { marginTop: 14 },
+const s = creerStyles(() => ({
+  composer: { marginTop: ESPACE.m },
+  invite: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: ESPACE.l,
+    paddingHorizontal: ESPACE.l,
+  },
+  inviteSub: { ...TYPE.small, marginTop: 3 },
   toggles: { flexDirection: 'row', gap: 8, marginBottom: 12 },
-  todayCard: { paddingVertical: 18, paddingHorizontal: 20 },
+  todayCard: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
   todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   todayGoal: { fontSize: 13, fontWeight: '600', color: A.muted },
   kcalNum: { ...TYPE.number, marginTop: 6 },
@@ -730,19 +787,19 @@ const s = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: -0.4,
     color: A.ink,
-    marginTop: 28,
+    marginTop: ESPACE.xl,
   },
-  dayHeadSub: { fontSize: 14, lineHeight: 20, color: A.muted, marginTop: 4, marginBottom: 14 },
+  dayHeadSub: { fontSize: 14, lineHeight: 20, color: A.muted, marginTop: ESPACE.xs, marginBottom: ESPACE.m },
   dayList: { gap: 8 },
   dayRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    paddingVertical: ESPACE.m,
+    paddingHorizontal: ESPACE.l,
   },
-  dayRowOn: { backgroundColor: A.greenDark },
+  dayRowOn: { backgroundColor: MARCHE.accent },
   dayTime: { width: 50, fontSize: 14, fontWeight: '700', color: A.ink, marginTop: 8 },
   dayIcon: {
     width: 34,
@@ -753,10 +810,10 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 12,
   },
-  dayIconOn: { backgroundColor: '#fff' },
+  dayIconOn: { backgroundColor: MARCHE.card },
   dayTitle: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: A.ink, marginTop: 6 },
   daySub: { fontSize: 13, lineHeight: 19, color: A.muted, marginTop: 2 },
-  daySubOn: { color: 'rgba(255,255,255,0.82)' },
+  daySubOn: { color: MARCHE.surAccent, opacity: 0.75 },
   dayKcal: {
     fontSize: 13,
     lineHeight: 17,
@@ -769,28 +826,28 @@ const s = StyleSheet.create({
     lineHeight: 16,
     fontWeight: '500',
     color: A.muted,
-    marginTop: 22,
-    marginBottom: 8,
+    marginTop: ESPACE.xl,
+    marginBottom: ESPACE.s,
   },
   sugg: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: A.white,
-    borderRadius: 22,
-    padding: 12,
-    marginTop: 18,
+    backgroundColor: A.card,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.m,
+    marginTop: ESPACE.l,
   },
-  suggPic: { width: 64, height: 64, borderRadius: 16, overflow: 'hidden' },
+  suggPic: { width: 64, height: 64, borderRadius: RAYON.petit, overflow: 'hidden' },
   suggLabel: { fontSize: 12, fontWeight: '600', color: A.muted },
   suggTitle: { fontSize: 16, fontWeight: '700', color: A.ink, marginTop: 3, lineHeight: 21 },
-  detailLink: { alignSelf: 'center', marginTop: 22, marginBottom: 6 },
+  detailLink: { alignSelf: 'center', marginTop: ESPACE.xl, marginBottom: 6 },
   rowLabel: { fontSize: 14, fontWeight: '600', color: T.ink, marginBottom: 8 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
   tile: { width: '50%', paddingHorizontal: 6, paddingVertical: 8 },
   tileLabel: { fontSize: 12, fontWeight: '600', color: T.muted },
   tileValue: { fontSize: 22, fontWeight: '700', color: T.ink, marginTop: 2 },
   tileHint: { fontSize: 12, color: T.muted, marginTop: 2, lineHeight: 16 },
-  note: { fontSize: 12, color: T.muted, marginTop: 10, lineHeight: 17 },
+  note: { fontSize: 12, color: T.muted, marginTop: ESPACE.s, lineHeight: 17 },
   meal: { flexDirection: 'row', paddingVertical: 12 },
   mealTime: { width: 56 },
   mealHour: { fontSize: 15, fontWeight: '700', color: T.brandDark },
@@ -815,12 +872,12 @@ const s = StyleSheet.create({
     paddingVertical: 12,
     textAlign: 'center',
   },
-  rc: { width: 150, marginRight: 10 },
+  rc: { width: 150, marginRight: ESPACE.m },
   rcTitle: { fontSize: 13, fontWeight: '600', color: T.ink, marginTop: 6, lineHeight: 17 },
   rcMeta: { fontSize: 12, color: T.muted, marginTop: 3, lineHeight: 16 },
   trendTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
   trendAdvice: { fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 18 },
-  tip: { flexDirection: 'row', marginVertical: 5 },
+  tip: { flexDirection: 'row', marginVertical: ESPACE.xs },
   tipTxt: { flex: 1, fontSize: 14, color: T.ink, marginLeft: 8, lineHeight: 20 },
   disclaimer: { fontSize: 12, color: T.faint, marginTop: 16, lineHeight: 16, textAlign: 'center' },
-});
+}));

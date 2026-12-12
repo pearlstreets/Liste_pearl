@@ -11,6 +11,7 @@ import SelecteurPersonne from '../personnes/SelecteurPersonne';
 import AvantApres from './AvantApres';
 import { Barres, Courbe } from './Graphiques';
 import { C, Carte, Etiquette, Segments, SERIF, TAILLES } from './kit';
+import { ESPACE } from '../../ui/marche';
 import {
   dateDe,
   contexteJour,
@@ -19,6 +20,8 @@ import {
   tendancePoids,
   totauxJour,
 } from '../../../lib/menus/suivi';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const VUES = ['jour', 'semaine', 'mois', 'annee'];
 const fmt = (n, lang, d = 1) =>
@@ -31,7 +34,7 @@ function Bloc({ titre, valeur, children }) {
     <Carte>
       <View style={s.blocTete}>
         <Etiquette style={{ marginBottom: 0, flex: 1 }}>{titre}</Etiquette>
-        {valeur ? <Text style={s.blocValeur}>{valeur}</Text> : null}
+        {valeur ? <Text style={s.blocValeur} numberOfLines={1}>{valeur}</Text> : null}
       </View>
       <View style={{ marginTop: 12 }}>{children}</View>
     </Carte>
@@ -116,7 +119,9 @@ export default function TableauSuivi({ m, onClose }) {
         >
           <Ionicons name="chevron-back" size={24} color={C.ink} />
         </TouchableOpacity>
-        <Text style={s.titre}>{t('suivi.tableau')}</Text>
+        <Text style={s.titre} numberOfLines={1}>
+          {t('suivi.tableau')}
+        </Text>
       </View>
       <ScrollView
         style={s.fill}
@@ -162,8 +167,8 @@ export default function TableauSuivi({ m, onClose }) {
               ],
             ].map(([k, v]) => (
               <View key={k} style={s.ligneJour}>
-                <Text style={s.ligneNom}>{t(`suivi.g_${k}`)}</Text>
-                <Text style={s.ligneVal}>{v}</Text>
+                <Text style={s.ligneNom} numberOfLines={1}>{t(`suivi.g_${k}`)}</Text>
+                <Text style={s.ligneVal} numberOfLines={1}>{v}</Text>
               </View>
             ))}
           </Carte>
@@ -180,9 +185,9 @@ export default function TableauSuivi({ m, onClose }) {
               {poids.courbe.some((v) => Number.isFinite(v)) ? (
                 <Courbe points={poids.courbe} secondaire={poids.brut} />
               ) : (
-                <Text style={s.vide}>{t('suivi.pasDePesee')}</Text>
+                <TexteEquilibre style={s.vide}>{t('suivi.pasDePesee')}</TexteEquilibre>
               )}
-              {vue !== 'annee' ? <Text style={s.note}>{t('suivi.tendanceAide')}</Text> : null}
+              {vue !== 'annee' ? <TexteEquilibre style={s.note}>{t('suivi.tendanceAide')}</TexteEquilibre> : null}
             </Bloc>
             <Bloc
               titre={t('suivi.g_kcal')}
@@ -196,7 +201,7 @@ export default function TableauSuivi({ m, onClose }) {
                 valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
                 etiquettes={etiquettes}
               />
-              <Text style={s.note}>{t('suivi.objectifTrait')}</Text>
+              <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
             </Bloc>
             <Bloc
               titre={t('suivi.g_seances')}
@@ -247,14 +252,14 @@ export default function TableauSuivi({ m, onClose }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fill: { flex: 1, backgroundColor: C.bg },
   tete: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge - 6,
-    paddingTop: 8,
-    paddingBottom: 6,
+    paddingTop: ESPACE.s,
+    paddingBottom: ESPACE.s,
   },
   retour: {
     width: TAILLES.icone,
@@ -262,19 +267,38 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titre: { fontFamily: SERIF, fontSize: 26, color: C.ink, marginLeft: 4 },
-  page: { paddingHorizontal: TAILLES.marge, paddingTop: 10 },
+  titre: {
+    flexShrink: 1,
+    fontWeight: '800',
+    fontSize: 34,
+    letterSpacing: -0.68,
+    color: C.ink,
+    marginLeft: 4,
+  },
+  page: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.s },
   blocTete: { flexDirection: 'row', alignItems: 'baseline' },
-  blocValeur: { fontFamily: SERIF, fontSize: 18, color: C.ink },
+  blocValeur: {
+    fontWeight: '700',
+    fontSize: 18,
+    color: C.ink,
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
   note: { fontSize: 12, color: C.faint, marginTop: 8 },
   vide: { fontSize: 13, color: C.faint, paddingVertical: 20, textAlign: 'center' },
   ligneJour: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 11,
+    paddingVertical: ESPACE.m,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: C.border,
   },
   ligneNom: { fontSize: 15, color: C.muted },
-  ligneVal: { fontSize: 15, color: C.ink, fontWeight: '500' },
-});
+  ligneVal: {
+    fontSize: 15,
+    color: C.ink,
+    fontWeight: '500',
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
+}));

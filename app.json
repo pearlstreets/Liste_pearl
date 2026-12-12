@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#3DBE4A"
+      "backgroundColor": "#D7F25C"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -57,7 +57,7 @@
       },
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#3DBE4A"
+        "backgroundColor": "#D7F25C"
       },
       "permissions": [
         "CAMERA",

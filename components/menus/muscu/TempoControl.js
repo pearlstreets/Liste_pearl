@@ -2,8 +2,9 @@
 // écrits en toutes lettres (un « + » pouvait se lire « plus de secondes »). Le choix est
 // gardé par exercice sur l'appareil (lib/menus/muscuTempo.js) et partagé entre l'écran portrait et le lecteur.
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { A } from './kit';
+import { RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
 import {
   TEMPO_MIN,
@@ -13,6 +14,7 @@ import {
   stepTempo,
   tempoFor,
 } from '../../../lib/menus/muscuTempo';
+import { creerStyles } from '../../ui/apparence';
 
 // Rythmes gardés, lus une fois et partagés par tous les écrans ouverts.
 let cache = null;
@@ -83,15 +85,15 @@ export default function TempoControl({ value, onChange, style }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    height: 38,
-    paddingLeft: 12,
-    paddingRight: 4,
-    borderRadius: 19,
+    height: TAILLES.boutonPetit,
+    paddingLeft: ESPACE.m,
+    paddingRight: ESPACE.xs,
+    borderRadius: RAYON.segment,
     backgroundColor: A.card,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
@@ -102,14 +104,14 @@ const s = StyleSheet.create({
   lab: { fontSize: 13, fontWeight: '700', color: A.ink, marginRight: 8 },
   btn: {
     flexDirection: 'row',
-    height: 30,
-    paddingHorizontal: 10,
-    borderRadius: 15,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.segmentInterieur,
     backgroundColor: A.greenSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnTxt: { fontSize: 13, fontWeight: '700', color: A.ink },
+  btnTxt: { ...TYPO.boutonPetit, color: A.ink },
   off: { opacity: 0.35 },
   val: {
     minWidth: 58,
@@ -120,4 +122,4 @@ const s = StyleSheet.create({
     color: A.ink,
     fontVariant: ['tabular-nums'],
   },
-});
+}));

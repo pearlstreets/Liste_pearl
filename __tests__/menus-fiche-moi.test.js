@@ -161,6 +161,30 @@ describe('fiche Muscu et fiche « Moi »', () => {
     expect(moi).toEqual({ sex: 'm', age: 30, heightCm: 180, weightKg: 78.4, goal: 'perdre' });
     expect(moiFromMuscu({ sex: 'm' }).goal).toBeNull();
   });
+  test('moiFromMuscu : objectif choisi au démarrage transmis sans les mesures, sans calcul', () => {
+    // Démarrage Muscu fait sans sexe, âge, taille ni poids : l'objectif choisi passe quand même aux menus.
+    const fiche = cleanMuscu({ goal: 'seche', goalChosen: true, trainDays: 3 });
+    expect(fiche.goalChosen).toBe(true);
+    expect(moiFromMuscu(fiche)).toEqual({
+      sex: null,
+      age: null,
+      heightCm: null,
+      weightKg: null,
+      goal: 'perdre',
+    });
+    // Calories et protéines : seulement avec des mesures complètes.
+    expect(muscuNeeds(fiche)).toBeNull();
+    expect(sportFromMuscu(fiche, PROGRAMME, 'm1')).toBeNull();
+    // Objectif par défaut jamais choisi : rien de transmis.
+    expect(moiFromMuscu({ goal: 'masse' }).goal).toBeNull();
+    expect(moiFromMuscu({ goal: 'masse', goalChosen: 'oui' }).goal).toBeNull();
+    // Objectif venu des menus sur une fiche sans mesures : retenu comme choisi, il revient tel quel.
+    const venu = muscuWithMoi(cleanMuscu({}), { goal: 'prendre' }, '2026-12-11');
+    expect(venu.goal).toBe('masse');
+    expect(moiFromMuscu(venu).goal).toBe('prendre');
+    // Fiche remplie : rien ne change (pas de champ de plus écrit).
+    expect(muscuWithMoi(cleanMuscu(FICHE), { goal: 'perdre' }, '2026-12-11').goalChosen).toBe(false);
+  });
   test('muscuWithMoi : un nouveau poids devient la pesée du jour quand il y a des pesées', () => {
     const avant = cleanMuscu({ ...FICHE, weights: [{ date: '2026-12-01', kg: 79 }] });
     const apres = muscuWithMoi(avant, { weightKg: 77, goal: 'prendre', age: 10 }, '2026-12-11');

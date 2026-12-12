@@ -1,6 +1,6 @@
 // Réglages des menus : foyer, repas voulus, régimes. Tout est enregistré à chaque changement.
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES, TYPO, ESPACE } from './theme';
 import { SectionTitle, GhostButton, PrimaryButton } from './ui';
@@ -14,6 +14,8 @@ import ReinitPersonnes from './personnes/ReinitPersonne';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 function syncLine(t, st, lang) {
   if (!st || !st.connected) return t('settings.syncGuest');
@@ -82,7 +84,7 @@ export default function SettingsScreen({ onClose }) {
         >
           <Ionicons name="chevron-back" size={26} color={T.ink} />
         </TouchableOpacity>
-        <Text style={s.title} accessibilityRole="header">{t('settings.title')}</Text>
+        <TexteEquilibre style={s.title} accessibilityRole="header">{t('settings.title')}</TexteEquilibre>
         <View style={s.close} />
       </View>
       <ScrollView
@@ -93,7 +95,7 @@ export default function SettingsScreen({ onClose }) {
         keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={s.intro}>{t('settings.intro')}</Text>
+        <TexteEquilibre style={s.intro}>{t('settings.intro')}</TexteEquilibre>
         <SectionTitle title={t('settings.household')} />
         <HouseholdSection profile={profile} onChange={change} />
         <SectionTitle title={t('settings.meals')} hint={t('settings.mealsHint')} />
@@ -107,7 +109,7 @@ export default function SettingsScreen({ onClose }) {
         <PrivacySection connected={!!(sync && sync.connected)} />
         <ReinitPersonnes />
         <SectionTitle title={t('settings.sync')} />
-        <Text style={s.sync}>{syncLine(t, sync, lang)}</Text>
+        <TexteEquilibre style={s.sync}>{syncLine(t, sync, lang)}</TexteEquilibre>
         <View style={{ marginTop: ESPACE.xl }}>
           <PrimaryButton
             soft
@@ -115,7 +117,7 @@ export default function SettingsScreen({ onClose }) {
             label={t('questionnaire.redo')}
             onPress={() => setQuest(true)}
           />
-          <Text style={[s.detail, { marginTop: ESPACE.s }]}>{t('questionnaire.redoHint')}</Text>
+          <TexteEquilibre style={[s.detail, { marginTop: ESPACE.s }]}>{t('questionnaire.redoHint')}</TexteEquilibre>
         </View>
         <View style={{ marginTop: ESPACE.xl, alignItems: 'center' }}>
           <GhostButton
@@ -130,7 +132,7 @@ export default function SettingsScreen({ onClose }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   head: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -145,9 +147,9 @@ const s = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontFamily: SERIF,
+    
     fontSize: TYPO.titreSection.fontSize,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     flex: 1,
     textAlign: 'center',
@@ -156,4 +158,4 @@ const s = StyleSheet.create({
   intro: { fontSize: 15, color: T.muted, lineHeight: 21, marginBottom: ESPACE.xs },
   sync: { fontSize: 15, color: T.muted, lineHeight: 21 },
   detail: { fontSize: 13, color: T.muted, lineHeight: 18 },
-});
+}));

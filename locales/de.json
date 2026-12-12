@@ -378,7 +378,12 @@
     "unsavedCart": "Ihr Warenkorb",
     "unsavedMuscu": "Ihr Bereich Fitness",
     "unsavedPhotosSuivi_one": "Ihr Vorher-Nachher-Foto ({{count}})",
-    "unsavedPhotosSuivi_other": "Ihre Vorher-Nachher-Fotos ({{count}})"
+    "unsavedPhotosSuivi_other": "Ihre Vorher-Nachher-Fotos ({{count}})",
+    "apparence": "Darstellung",
+    "apparenceAuto": "Automatisch",
+    "apparenceAutoSub": "Folgt der Einstellung des Telefons",
+    "apparenceClair": "Hell",
+    "apparenceSombre": "Dunkel"
   },
   "auth": {
     "login": "Anmelden",
@@ -1223,6 +1228,13 @@
       "muscu": "Fitness",
       "today": "Heute"
     },
+    "navCourt": {
+      "week": "Woche",
+      "shop": "Einkauf",
+      "discover": "Rezepte",
+      "muscu": "Fitness",
+      "today": "Heute"
+    },
     "common": {
       "back": "Zurück",
       "close": "Schließen",
@@ -1379,7 +1391,8 @@
       "redoHint": "Ein paar Schritte, um Ihre Menüs anzupassen. Alles ist freiwillig und wird laufend gespeichert.",
       "reset": "Meine Antworten zurücksetzen",
       "resetTitle": "Antworten zurücksetzen?",
-      "resetText": "Ihre Antworten im Fragebogen werden auf die Standardeinstellungen zurückgesetzt. Ihre Woche und Favoriten bleiben erhalten."
+      "resetText": "Ihre Antworten im Fragebogen werden auf die Standardeinstellungen zurückgesetzt. Ihre Woche und Favoriten bleiben erhalten.",
+      "quickText": "Zwei Antworten und los geht's. Alles andere (Vorlieben, Ausstattung, Budget…) können Sie jederzeit in den Einstellungen anpassen."
     },
     "onboarding": {
       "skip": "Überspringen",

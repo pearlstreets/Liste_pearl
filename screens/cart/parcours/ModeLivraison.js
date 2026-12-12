@@ -9,6 +9,7 @@ import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { ps } from './styles';
 import { restrictionsModes } from './logique';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 function Choix({ actif, inactif, icone, titre, sous, onPress, etroit }) {
   return (
@@ -23,7 +24,7 @@ function Choix({ actif, inactif, icone, titre, sous, onPress, etroit }) {
         ) : null}
       </View>
       <Text style={ps.modeTxt}>{titre}</Text>
-      {sous ? <Text style={ps.modeSub}>{sous}</Text> : null}
+      {sous ? <TexteEquilibre style={ps.modeSub}>{sous}</TexteEquilibre> : null}
     </TouchableOpacity>
   );
 }
@@ -48,7 +49,7 @@ export default function ModeLivraison({ mode, onMode, boutiques, driveDispo, dri
   return (
     <View style={ps.section}>
       <Text style={ps.sectionTitre}>{t('commande.modeLivraison')}</Text>
-      <View style={[ps.modes, { marginTop: 14 }]}>
+      <View style={[ps.modes, { marginTop: 16 }]}>
         <Choix etroit={!!driveDispo} actif={mode === 'delivery'} inactif={livraisonRefusee} icone="home-outline" titre={t('commande.livraisonDomicile')}
           sous={livraisonRefusee ? raison(refus.delivery, t) : sousLivraison} onPress={() => onMode('delivery')} />
         <Choix etroit={!!driveDispo} actif={mode === 'collect' && !(driveDispo && drive)} inactif={retraitRefuse} icone="storefront-outline" titre={t('commande.retraitMagasin')}
@@ -59,7 +60,7 @@ export default function ModeLivraison({ mode, onMode, boutiques, driveDispo, dri
         ) : null}
       </View>
       {(boutiques || []).length ? (
-        <View style={{ marginTop: 14 }}>
+        <View style={{ marginTop: 16 }}>
           {boutiques.map((b) => {
             const infos = [
               b.minimum ? t('commande.minimumCourt', { montant: fmtPrice(b.minimum) }) : '',

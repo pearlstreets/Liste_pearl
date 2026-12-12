@@ -14,7 +14,6 @@ import {
   FlatList,
   ScrollView,
   TouchableOpacity,
-  StyleSheet,
   Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -49,6 +48,9 @@ import useT from './useT';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import BarreDemander from './demander/BarreDemander';
+import { MARCHE, RAYON } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const MODES = ['ideas', 'myRecipes', 'favorites', 'season', 'fridge', 'batch', 'history'];
 const MODE_ICON = {
@@ -128,7 +130,7 @@ const SuggestCard = memo(function SuggestCard({ recipe, title, meta, onPress }) 
       accessibilityRole="button"
       accessibilityLabel={title}
     >
-      <RecipeVisual recipe={recipe} height={96} radius={TAILLES.rayonCarte - 6} />
+      <RecipeVisual recipe={recipe} height={96} radius={RAYON.carte - 8} />
       <Text style={s.sugTitle} numberOfLines={2}>
         {title}
       </Text>
@@ -791,7 +793,7 @@ export default function DiscoverScreen({
   } else if (mode === 'ideas' || mode === 'favorites' || mode === 'season') {
     header = (
       <View>
-        {mode === 'season' ? <Text style={s.modeNote}>{t('discover.seasonNote')}</Text> : null}
+        {mode === 'season' ? <TexteEquilibre style={s.modeNote}>{t('discover.seasonNote')}</TexteEquilibre> : null}
         {filters}
         {mode === 'ideas' ? suggestRows : null}
       </View>
@@ -814,9 +816,9 @@ export default function DiscoverScreen({
     data = fridgeResults;
     header = (
       <View>
-        <Text style={s.modeNote}>{t('fridge.intro')}</Text>
+        <TexteEquilibre style={s.modeNote}>{t('fridge.intro')}</TexteEquilibre>
         {fridge.length ? (
-          <View style={{ marginTop: 6 }}>
+          <View style={{ marginTop: 8 }}>
             <Text style={s.label}>{t('fridge.mine')}</Text>
             <View style={s.wrap}>
               {fridge.map((k) => (
@@ -831,7 +833,7 @@ export default function DiscoverScreen({
                 />
               ))}
             </View>
-            <Text style={s.tip}>{t('fridge.starTip')}</Text>
+            <TexteEquilibre style={s.tip}>{t('fridge.starTip')}</TexteEquilibre>
             <GhostButton
               icon="close-circle-outline"
               label={t('fridge.clear')}
@@ -874,14 +876,14 @@ export default function DiscoverScreen({
     return (
       <View style={{ flex: 1 }}>
         <View style={s.head}>
-          <Text style={s.big}>{t('discover.title')}</Text>
+          <TexteEquilibre style={s.big}>{t('discover.title')}</TexteEquilibre>
         </View>
         {modeBar}
         <FlatList
           data={list}
           keyExtractor={(p, i) => `${p.weekStart || ''}-${p.fingerprint || ''}-${i}`}
           contentContainerStyle={s.listContent}
-          ListHeaderComponent={<Text style={s.modeNote}>{t('history.intro')}</Text>}
+          ListHeaderComponent={<TexteEquilibre style={s.modeNote}>{t('history.intro')}</TexteEquilibre>}
           ListEmptyComponent={
             <Empty
               icon="calendar-outline"
@@ -923,7 +925,7 @@ export default function DiscoverScreen({
                   {thumbs.length ? (
                     <View style={{ flexDirection: 'row', marginTop: 8 }}>
                       {thumbs.map((r) => (
-                        <View key={r.id} style={{ marginRight: 6 }}>
+                        <View key={r.id} style={{ marginRight: 8 }}>
                           <RecipeVisual recipe={r} height={30} round />
                         </View>
                       ))}
@@ -958,7 +960,7 @@ export default function DiscoverScreen({
             <Text style={s.countBadgeText}>{t('discover.countBadge')}</Text>
           </View>
         </View>
-        <BarreDemander domaine="recettes" onOpenRecipe={onOpenRecipe} style={{ marginTop: 10, marginBottom: 12 }} />
+        <BarreDemander domaine="recettes" onOpenRecipe={onOpenRecipe} style={{ marginTop: 12, marginBottom: 12 }} />
         {mode !== 'fridge' ? (
           <View style={s.search}>
             <Ionicons name="search" size={18} color={T.faint} style={{ marginRight: 8 }} />
@@ -1010,15 +1012,15 @@ export default function DiscoverScreen({
   );
 }
 
-const s = StyleSheet.create({
-  head: { paddingHorizontal: TAILLES.marge, paddingTop: 6 },
-  big: { fontFamily: SERIF, fontSize: 26, fontWeight: '400', color: T.ink, letterSpacing: -0.3 },
+const s = creerStyles(() => ({
+  head: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
+  big: { fontSize: 34, fontWeight: '800', color: T.ink, letterSpacing: -0.68, lineHeight: 40 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   countBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.brandSoft,
-    borderRadius: 999,
+    borderRadius: RAYON.puce,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginLeft: 12,
@@ -1028,11 +1030,11 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     height: TAILLES.champ,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.borderInput,
-    borderRadius: TAILLES.champ / 2,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.champ,
+    paddingHorizontal: 16,
     marginTop: 12,
   },
   // Le champ remplit la barre : hauteur fixe, texte centré verticalement.
@@ -1046,74 +1048,74 @@ const s = StyleSheet.create({
     paddingVertical: 0,
   },
   modesBar: { flexGrow: 0, flexShrink: 0 },
-  modes: { paddingHorizontal: TAILLES.marge, paddingTop: 14, paddingBottom: 4 },
-  listContent: { paddingHorizontal: TAILLES.marge, paddingBottom: 30, flexGrow: 1 },
+  modes: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 4 },
+  listContent: { paddingHorizontal: TAILLES.marge, paddingBottom: 32, flexGrow: 1 },
   addBtn: {
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     marginBottom: 12,
   },
   redoBtn: {
     height: TAILLES.boutonPetit,
     minHeight: TAILLES.boutonPetit,
-    borderRadius: TAILLES.boutonPetit / 2,
-    paddingHorizontal: 14,
-    marginLeft: 10,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
+    marginLeft: 12,
   },
   // Rangées de filtres pleine largeur (comme la rangée des modes) : défilent jusqu'au bord de l'écran.
   filtersBar: { marginHorizontal: -TAILLES.marge },
-  filters: { paddingHorizontal: TAILLES.marge, paddingTop: 6, paddingBottom: 0, alignItems: 'center' },
+  filters: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 0, alignItems: 'center' },
   mineRow: { flexDirection: 'row', marginBottom: 4 },
   modeNote: { fontSize: 14, color: T.muted, lineHeight: 20, marginVertical: 8 },
-  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 14, marginBottom: 10 },
+  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 12, marginBottom: 12 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   tip: { fontSize: 12, color: T.faint },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: TAILLES.rayonCarte,
-    padding: 10,
-    marginVertical: 6,
-    borderWidth: 1,
-    borderColor: T.border,
-    ...T.shadowSm,
-  },
-  rowBody: { flex: 1, marginHorizontal: 14 },
-  rowTitle: { fontFamily: SERIF, fontSize: 16, fontWeight: '600', color: T.ink, lineHeight: 21 },
-  rowMeta: { fontSize: 13, color: T.muted, marginTop: 3, fontWeight: '600' },
-  rowExtra: { fontSize: 12, color: T.brandDark, marginTop: 3, fontWeight: '700' },
-  sugList: { paddingHorizontal: TAILLES.marge, paddingTop: 2, paddingBottom: 8 },
-  sugCard: {
-    width: 140,
-    backgroundColor: '#fff',
-    borderRadius: TAILLES.rayonCarte,
-    padding: 6,
-    marginRight: 10,
-    borderWidth: 1,
-    borderColor: T.border,
-    ...T.shadowSm,
-  },
-  sugTitle: {
-    fontFamily: SERIF,
-    fontSize: 14,
-    fontWeight: '600',
-    color: T.ink,
-    lineHeight: 18,
-    height: 36,
-    marginTop: 6,
-  },
-  sugMeta: { fontSize: 12, color: T.muted, marginTop: 3, fontWeight: '600' },
-  hist: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: TAILLES.rayonCarte,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
     padding: 16,
     marginVertical: 6,
     borderWidth: 1,
     borderColor: T.border,
     ...T.shadowSm,
   },
-});
+  rowBody: { flex: 1, marginHorizontal: 12 },
+  rowTitle: { fontSize: 16, fontWeight: '700', color: T.ink, lineHeight: 21 },
+  rowMeta: { fontSize: 13, color: T.muted, marginTop: 3, fontWeight: '600' },
+  rowExtra: { fontSize: 12, color: T.brandDark, marginTop: 3, fontWeight: '700' },
+  sugList: { paddingHorizontal: TAILLES.marge, paddingTop: 2, paddingBottom: 8 },
+  sugCard: {
+    width: 140,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    padding: 8,
+    marginRight: 12,
+    borderWidth: 1,
+    borderColor: T.border,
+    ...T.shadowSm,
+  },
+  sugTitle: {
+    
+    fontSize: 14,
+    fontWeight: '700',
+    color: T.ink,
+    lineHeight: 18,
+    height: 36,
+    marginTop: 8,
+  },
+  sugMeta: { fontSize: 12, color: T.muted, marginTop: 3, fontWeight: '600' },
+  hist: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    padding: 16,
+    marginVertical: 6,
+    borderWidth: 1,
+    borderColor: T.border,
+    ...T.shadowSm,
+  },
+}));

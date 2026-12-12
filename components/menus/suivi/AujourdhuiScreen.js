@@ -29,6 +29,7 @@ import {
   SERIF,
   TAILLES,
 } from './kit';
+import { ESPACE } from '../../ui/marche';
 import {
   SOMMEIL_DEFAUT,
   dateDe,
@@ -48,6 +49,8 @@ import {
   repasDuPlan,
   repasMange,
 } from '../../../lib/menus/suivi';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const fmt1 = (n, lang) =>
   Number(n).toLocaleString(lang || 'fr', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -188,7 +191,7 @@ export default function AujourdhuiScreen({
         </Etiquette>
         <View style={s.ligne}>
           <Rond icone="remove" label={t('suivi.moins')} onPress={() => changerPoids(-0.1)} />
-          <Text style={s.valeur} accessibilityLiveRegion="polite">
+          <Text style={s.valeur} numberOfLines={1} accessibilityLiveRegion="polite">
             {t('suivi.kg', { n: fmt1(poidsAffiche, lang) })}
           </Text>
           <Rond icone="add" label={t('suivi.plus')} onPress={() => changerPoids(0.1)} />
@@ -196,15 +199,15 @@ export default function AujourdhuiScreen({
         {peseeFaite ? (
           <View style={s.fait}>
             <Ionicons name="checkmark-circle" size={16} color={C.terraDark} />
-            <Text style={s.faitTxt}>
+            <TexteEquilibre style={s.faitTxt}>
               {jour.poidsSource === 'muscu' ? t('suivi.peseeMuscu') : t('suivi.peseeFaite')}
-            </Text>
+            </TexteEquilibre>
           </View>
         ) : (
           <Bouton
             label={t('suivi.enregistrerPoids')}
             onPress={enregistrerPoids}
-            style={{ marginTop: 14 }}
+            style={{ marginTop: ESPACE.m }}
           />
         )}
       </Carte>
@@ -214,8 +217,8 @@ export default function AujourdhuiScreen({
         <Carte style={s.demi}>
           <Etiquette>{t('suivi.eau')}</Etiquette>
           <Text style={s.valeurPetite}>{t('suivi.verres', { count: jour.eau, n: jour.eau })}</Text>
-          <Text style={s.aide}>{t('suivi.objectifVerres', { n: objectifs.eauVerres })}</Text>
-          <View style={[s.ligne, { marginTop: 10 }]}>
+          <TexteEquilibre style={s.aide}>{t('suivi.objectifVerres', { n: objectifs.eauVerres })}</TexteEquilibre>
+          <View style={[s.ligne, { marginTop: ESPACE.m }]}>
             <Rond
               icone="remove"
               label={t('suivi.moinsVerre')}
@@ -232,10 +235,10 @@ export default function AujourdhuiScreen({
         <Carte style={s.demi}>
           <Etiquette>{t('suivi.nuit')}</Etiquette>
           <Text style={s.valeurPetite}>{heures(sommeil, t)}</Text>
-          <Text style={s.aide}>
+          <TexteEquilibre style={s.aide}>
             {jour.sommeilH !== undefined ? t('suivi.nuitNotee') : t('suivi.nuitParDefaut')}
-          </Text>
-          <View style={[s.ligne, { marginTop: 10 }]}>
+          </TexteEquilibre>
+          <View style={[s.ligne, { marginTop: ESPACE.m }]}>
             <Rond
               icone="remove"
               label={t('suivi.moinsDemiHeure')}
@@ -275,7 +278,7 @@ export default function AujourdhuiScreen({
         <Text style={s.valeur}>
           {t('suivi.kcalSur', { mange: tot.kcal, vise: objectifs.kcal })}
         </Text>
-        <View style={{ marginTop: 10, flexDirection: 'row' }}>
+        <View style={{ marginTop: ESPACE.m, flexDirection: 'row' }}>
           <BarreFine valeur={tot.kcal} max={objectifs.kcal} hauteur={6} />
         </View>
         {[
@@ -284,22 +287,22 @@ export default function AujourdhuiScreen({
           ['lipides', tot.lip, objectifs.lip],
         ].map(([cle, g, vise]) => (
           <View key={cle} style={s.macro}>
-            <Text style={s.macroNom}>{t(`suivi.${cle}`)}</Text>
+            <Text style={s.macroNom} numberOfLines={1}>{t(`suivi.${cle}`)}</Text>
             <BarreFine valeur={g} max={vise || Math.max(g, 1)} couleur={C.muted} />
-            <Text style={s.macroVal}>
+            <Text style={s.macroVal} numberOfLines={1}>
               {vise
                 ? t('suivi.gSur', { g: Math.round(g), vise })
                 : t('suivi.g', { g: Math.round(g) })}
             </Text>
           </View>
         ))}
-        {tot.n > 0 ? <Text style={s.note}>{t('suivi.estimation')}</Text> : null}
+        {tot.n > 0 ? <TexteEquilibre style={s.note}>{t('suivi.estimation')}</TexteEquilibre> : null}
       </Carte>
 
       {/* Repas du jour */}
       <Carte>
         <Titre>{t('suivi.repasDuJour')}</Titre>
-        {prevus.length === 0 ? <Text style={s.aide}>{t('suivi.aucunRepasPrevu')}</Text> : null}
+        {prevus.length === 0 ? <TexteEquilibre style={s.aide}>{t('suivi.aucunRepasPrevu')}</TexteEquilibre> : null}
         {prevus.map((meal) => {
           const on = repasMange(suivi, date, `menu:${meal.key}`, meal.recipeId);
           const r = recetteDe(meal.recipeId);
@@ -317,7 +320,7 @@ export default function AujourdhuiScreen({
                   {m.texts ? m.texts.recipeTitle(meal.recipeId) : ''}
                 </Text>
               </TouchableOpacity>
-              <Text style={s.repasKcal}>
+              <Text style={s.repasKcal} numberOfLines={1}>
                 {t('suivi.kcalN', {
                   n: Math.round((Number(r && r.kcal) || 0) + (Number(side && side.kcal) || 0)),
                 })}
@@ -334,13 +337,13 @@ export default function AujourdhuiScreen({
                 {r.titre || t('suivi.repasLibre')}
               </Text>
             </View>
-            <Text style={s.repasKcal}>{t('suivi.kcalN', { n: r.kcal })}</Text>
+            <Text style={s.repasKcal} numberOfLines={1}>{t('suivi.kcalN', { n: r.kcal })}</Text>
             <TouchableOpacity
               onPress={() => modifier((x) => retirerRepas(x, date, r.id))}
               accessibilityRole="button"
               accessibilityLabel={t('suivi.retirer')}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              style={{ marginLeft: 10 }}
+              style={{ marginLeft: ESPACE.m }}
             >
               <Ionicons name="close" size={18} color={C.faint} />
             </TouchableOpacity>
@@ -353,7 +356,7 @@ export default function AujourdhuiScreen({
             icone="add"
             label={t('suivi.ajouterRepas')}
             onPress={() => setAjout(true)}
-            style={{ marginTop: 12, marginRight: 10 }}
+            style={{ marginTop: ESPACE.m, marginRight: ESPACE.m }}
           />
           <Bouton
             blanc
@@ -374,14 +377,14 @@ export default function AujourdhuiScreen({
         {jour.seance.faite ? (
           <View style={s.fait}>
             <Ionicons name="checkmark-circle" size={16} color={C.terraDark} />
-            <Text style={s.faitTxt}>
+            <TexteEquilibre style={s.faitTxt}>
               {jour.seance.minutes
                 ? t('suivi.seanceFaiteMin', { n: jour.seance.minutes })
                 : t('suivi.seanceFaite')}
-            </Text>
+            </TexteEquilibre>
           </View>
         ) : (
-          <Text style={s.aide}>{entrainement ? t('suivi.seancePrevue') : t('suivi.repos')}</Text>
+          <TexteEquilibre style={s.aide}>{entrainement ? t('suivi.seancePrevue') : t('suivi.repos')}</TexteEquilibre>
         )}
         <View style={s.boutons}>
           {jour.seance.source !== 'muscu' ? (
@@ -398,7 +401,7 @@ export default function AujourdhuiScreen({
                   )
                 )
               }
-              style={{ marginRight: 10, marginTop: 10 }}
+              style={{ marginRight: ESPACE.m, marginTop: ESPACE.m }}
             />
           ) : null}
           {onOpenMuscu && fiche ? (
@@ -408,7 +411,7 @@ export default function AujourdhuiScreen({
               icone="barbell-outline"
               label={t('suivi.ouvrirSeance')}
               onPress={onOpenMuscu}
-              style={{ marginTop: 10 }}
+              style={{ marginTop: ESPACE.m }}
             />
           ) : null}
         </View>
@@ -435,7 +438,7 @@ export default function AujourdhuiScreen({
           <Text style={s.serieN}>{serie}</Text>
           <Text style={s.serieTxt}>{t('suivi.serie', { count: serie })}</Text>
         </View>
-        <Text style={s.note}>{t('suivi.serieAide')}</Text>
+        <TexteEquilibre style={s.note}>{t('suivi.serieAide')}</TexteEquilibre>
         {offerGoal ? (
           <ShareLink
             label={t('viral.goalShare')}
@@ -474,25 +477,38 @@ export default function AujourdhuiScreen({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fill: { flex: 1 },
   page: { paddingHorizontal: TAILLES.marge, paddingTop: 16 },
-  tete: { flexDirection: 'row', alignItems: 'center', marginBottom: 18 },
-  grandTitre: { fontFamily: SERIF, fontSize: 28, color: C.ink },
+  tete: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.l },
+  grandTitre: { fontWeight: '800', fontSize: 34, letterSpacing: -0.68, color: C.ink },
   date: { fontSize: 14, color: C.muted, marginTop: 2 },
   ligne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  valeur: { fontFamily: SERIF, fontSize: 26, color: C.ink, textAlign: 'center' },
-  valeurPetite: { fontFamily: SERIF, fontSize: 22, color: C.ink },
-  aide: { fontSize: 13, color: C.faint, marginTop: 2 },
-  note: { fontSize: 12, color: C.faint, marginTop: 10 },
+  valeur: {
+    fontWeight: '700',
+    fontSize: 26,
+    color: C.ink,
+    textAlign: 'center',
+    fontVariant: ['tabular-nums'],
+  },
+  valeurPetite: { fontWeight: '700', fontSize: 22, color: C.ink },
+  aide: { fontSize: 13, color: C.muted, marginTop: 2 },
+  note: { fontSize: 12, color: C.faint, marginTop: ESPACE.s },
   fait: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
-  faitTxt: { fontSize: 14, color: C.muted, marginLeft: 6 },
+  faitTxt: { fontSize: 14, color: C.muted, marginLeft: ESPACE.s },
   duo: { flexDirection: 'row', marginHorizontal: -6 },
   demi: { flex: 1, marginHorizontal: 6 },
   visages: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   macro: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
   macroNom: { width: 84, fontSize: 13, color: C.muted },
-  macroVal: { width: 92, fontSize: 13, color: C.ink, textAlign: 'right' },
+  macroVal: {
+    width: 92,
+    fontSize: 13,
+    color: C.ink,
+    textAlign: 'right',
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
   repas: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -503,11 +519,24 @@ const s = StyleSheet.create({
   repasCreneau: { fontSize: 12, color: C.faint, marginBottom: 2 },
   repasTitre: { fontSize: 15, color: C.ink },
   repasFait: { color: C.muted },
-  repasKcal: { fontSize: 13, color: C.muted, marginLeft: 10 },
+  repasKcal: {
+    fontSize: 13,
+    color: C.muted,
+    marginLeft: ESPACE.s,
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
   boutons: { flexDirection: 'row', flexWrap: 'wrap' },
-  acc: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7 },
+  acc: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.s },
   accTxt: { fontSize: 15, color: C.ink, marginLeft: 12, flex: 1 },
-  serie: { flexDirection: 'row', alignItems: 'baseline', marginTop: 14 },
-  serieN: { fontFamily: SERIF, fontSize: 34, color: C.ink, marginRight: 8 },
+  serie: { flexDirection: 'row', alignItems: 'baseline', marginTop: ESPACE.m },
+  serieN: {
+    fontWeight: '700',
+    fontSize: 34,
+    color: C.ink,
+    marginRight: 8,
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
   serieTxt: { fontSize: 15, color: C.muted, flex: 1 },
-});
+}));

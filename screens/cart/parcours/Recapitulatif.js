@@ -6,11 +6,12 @@ import { View, Text, TouchableOpacity, TextInput, ActivityIndicator, Linking } f
 import Modal from '../../../components/DeuxEcrans';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
-import { MARCHE } from '../../../components/ui/marche';
+import { MARCHE, TAILLES, TYPO } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { LEGAL_URLS } from '../../../services/config';
 import { ps } from './styles';
 import ChatAide from './ChatAide';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 export function LigneInfo({ icone, titre, texte, sous, onChanger, t }) {
   return (
@@ -28,7 +29,7 @@ export function LigneInfo({ icone, titre, texte, sous, onChanger, t }) {
         ) : null}
       </View>
       {texte ? <Text style={ps.sectionTxt}>{texte}</Text> : null}
-      {sous ? <Text style={ps.sectionSub}>{sous}</Text> : null}
+      {sous ? <TexteEquilibre style={ps.sectionSub}>{sous}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -57,33 +58,33 @@ export function CodePromo({ applique, verification, erreur, onAppliquer, onRetir
   return (
     <View style={ps.section}>
       <Text style={[ps.sectionTitre, { fontSize: 16 }]}>{t('commande.codePromo')}</Text>
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12, gap: 8 }}>
         <TextInput value={code} onChangeText={setCode} autoCapitalize="characters" autoCorrect={false}
           placeholder={t('commande.codePromoExemple')} placeholderTextColor={THEME.faint} style={[ps.champ, { flex: 1 }]}
           returnKeyType="done" onSubmitEditing={() => code.trim() && onAppliquer(code.trim())} />
         <TouchableOpacity onPress={() => code.trim() && onAppliquer(code.trim())} disabled={verification || !code.trim()}
-          activeOpacity={0.9} style={[ps.btnNoir, { height: 48 }, (!code.trim() || verification) && ps.btnInactif]} accessibilityRole="button">
-          {verification ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={[ps.btnNoirTxt, { fontSize: 14.5 }]}>{t('commande.appliquer')}</Text>}
+          activeOpacity={0.9} style={[ps.btnNoir, { height: TAILLES.champ }, (!code.trim() || verification) && ps.btnInactif]} accessibilityRole="button">
+          {verification ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={[ps.btnNoirTxt, TYPO.boutonPetit]} numberOfLines={1}>{t('commande.appliquer')}</Text>}
         </TouchableOpacity>
       </View>
-      {erreur ? <Text style={[ps.sectionSub, { color: THEME.danger }]}>{erreur}</Text> : null}
-      <TouchableOpacity onPress={() => { setOuvert((o) => !o); if (!ouvert) onVoirCodes(); }} style={{ marginTop: 10 }} accessibilityRole="button">
+      {erreur ? <TexteEquilibre style={[ps.sectionSub, { color: THEME.danger }]}>{erreur}</TexteEquilibre> : null}
+      <TouchableOpacity onPress={() => { setOuvert((o) => !o); if (!ouvert) onVoirCodes(); }} style={{ marginTop: 12 }} accessibilityRole="button">
         <Text style={ps.lien}>{t('commande.voirMesCodes')}</Text>
       </TouchableOpacity>
       {ouvert ? (
-        chargementCodes ? <ActivityIndicator style={{ marginTop: 10 }} color={THEME.ink} /> : (codesDispo || []).length ? (
+        chargementCodes ? <ActivityIndicator style={{ marginTop: 12 }} color={THEME.ink} /> : (codesDispo || []).length ? (
           (codesDispo || []).map((c) => (
             <TouchableOpacity key={c.code} activeOpacity={0.85} onPress={() => { setCode(c.code); onAppliquer(c.code); }}
               style={[ps.creneau, { marginTop: 8 }]} accessibilityRole="button">
               <Ionicons name="pricetag-outline" size={18} color={THEME.ink} />
-              <View style={{ flex: 1, marginLeft: 10 }}>
+              <View style={{ flex: 1, marginLeft: 12 }}>
                 <Text style={ps.boutiqueNom}>{c.code}</Text>
                 {c.nom ? <Text style={ps.sectionSub} numberOfLines={2}>{c.nom}</Text> : null}
               </View>
               <Text style={ps.lien}>{t('commande.appliquer')}</Text>
             </TouchableOpacity>
           ))
-        ) : <Text style={ps.sectionSub}>{t('commande.aucunCode')}</Text>
+        ) : <TexteEquilibre style={ps.sectionSub}>{t('commande.aucunCode')}</TexteEquilibre>
       ) : null}
     </View>
   );
@@ -113,7 +114,7 @@ export function DetailFrais({ nbArticles, lignes, total, mentionPaiement, t }) {
         <Text style={ps.grandLabel}>{t('cart.total')}</Text>
         <Text style={ps.grandVal}>{total}</Text>
       </View>
-      {mentionPaiement ? <Text style={[ps.sectionSub, { marginTop: 6 }]}>{mentionPaiement}</Text> : null}
+      {mentionPaiement ? <TexteEquilibre style={[ps.sectionSub, { marginTop: 6 }]}>{mentionPaiement}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -127,12 +128,12 @@ export function CaseCGV({ cochee, onBasculer, t }) {
           {cochee ? <Ionicons name="checkmark" size={15} color={MARCHE.blanc} /> : null}
         </View>
       </TouchableOpacity>
-      <Text style={ps.caseTxt} onPress={onBasculer}>
+      <TexteEquilibre style={ps.caseTxt} onPress={onBasculer}>
         {t('commande.accepteCgvDebut')}
         <Text style={ps.lien} onPress={() => Linking.openURL(LEGAL_URLS.terms).catch(() => {})} accessibilityRole="link">
           {t('commande.cgv')}
         </Text>
-      </Text>
+      </TexteEquilibre>
     </View>
   );
 }
@@ -144,13 +145,13 @@ export function BesoinAide({ t }) {
   return (
     <View style={ps.aide}>
       <Ionicons name="help-buoy-outline" size={22} color={THEME.ink} />
-      <View style={{ flex: 1, marginLeft: 10 }}>
+      <View style={{ flex: 1, marginLeft: 12 }}>
         <Text style={ps.aideTitre}>{t('commande.besoinAide')}</Text>
-        <Text style={ps.aideTxt}>{t('commande.besoinAideChat')}</Text>
+        <TexteEquilibre style={ps.aideTxt}>{t('commande.besoinAideChat')}</TexteEquilibre>
       </View>
       <TouchableOpacity onPress={() => setChat(true)} activeOpacity={0.9}
-        style={[ps.btnBlanc, { height: 38, paddingHorizontal: 14 }]} accessibilityRole="button">
-        <Text style={[ps.btnBlancTxt, { fontSize: 13.5 }]}>{t('commande.commencerChat')}</Text>
+        style={[ps.btnBlanc, { height: TAILLES.boutonPetit, paddingHorizontal: 16 }]} accessibilityRole="button">
+        <Text style={[ps.btnBlancTxt, TYPO.boutonPetit]} numberOfLines={1}>{t('commande.commencerChat')}</Text>
       </TouchableOpacity>
       {chat ? (
         <Modal visible animationType="slide" onRequestClose={() => setChat(false)}>

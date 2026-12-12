@@ -2,9 +2,10 @@ import React from "react";
 import { View, Text, TouchableOpacity, Pressable, ScrollView } from "react-native";
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android (voir le fichier).
 import Modal from "../../components/DeuxEcrans";
-import { TAILLES } from "../../components/ui/marche";
+import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
+import TexteEquilibre from "../../components/ui/TexteEquilibre";
 
 // ---- Roulette de date (JS pur, sans module natif) ----
 const WHEEL_ITEM_H = 42;
@@ -47,8 +48,12 @@ function WheelColumn({ data, initialIndex, onSettle, width, formatItem }) {
   );
 }
 
-export default function WheelDatePicker({ visible, value, onCancel, onConfirm, t }) {
-  if (!visible) return null;
+// Caché : rien n'est monté, donc aucun hook appelé de façon conditionnelle.
+export default function WheelDatePicker(props) {
+  return props.visible ? <Roues {...props} /> : null;
+}
+
+function Roues({ value, onCancel, onConfirm, t }) {
   const now = new Date();
   const maxYear = now.getFullYear() - 13;      // 13+ (comme un compte user)
   const minYear = now.getFullYear() - 100;
@@ -74,7 +79,7 @@ export default function WheelDatePicker({ visible, value, onCancel, onConfirm, t
     <Modal visible transparent animationType="fade" onRequestClose={onCancel}>
       <Pressable style={lstyles.modalBackdrop} onPress={onCancel}>
         <Pressable style={[lstyles.modalBox, { paddingHorizontal: 10 }]} onPress={() => {}}>
-          <Text style={[lstyles.modalTitle, { textAlign: 'center' }]}>{t('auth.dob', 'Date de naissance')}</Text>
+          <TexteEquilibre style={[lstyles.modalTitle, { textAlign: 'center' }]}>{t('auth.dob', 'Date de naissance')}</TexteEquilibre>
           <View style={{ height: WHEEL_ITEM_H * WHEEL_VISIBLE, justifyContent: 'center' }}>
             {/* bande de sélection centrale */}
             <View pointerEvents="none" style={{ position: 'absolute', left: 8, right: 8, top: WHEEL_ITEM_H * 2, height: WHEEL_ITEM_H, borderTopWidth: 1, borderBottomWidth: 1, borderColor: THEME.border, backgroundColor: THEME.brandSoft, borderRadius: 10 }} />
@@ -84,12 +89,12 @@ export default function WheelDatePicker({ visible, value, onCancel, onConfirm, t
               <WheelColumn data={years} initialIndex={sel.current.y} onSettle={(i) => { sel.current.y = i; }} width={90} />
             </View>
           </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginTop: 8, gap: 10 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginTop: 8, gap: 12 }}>
             <TouchableOpacity onPress={onCancel} activeOpacity={0.8} style={{ paddingHorizontal: 16, height: TAILLES.boutonPetit, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontWeight: '700', color: THEME.muted }}>{t('listScreen.cancel', 'Annuler')}</Text>
+              <Text numberOfLines={1} style={{ ...TYPO.boutonPetit, color: THEME.muted }}>{t('listScreen.cancel', 'Annuler')}</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={confirm} activeOpacity={0.85} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, borderRadius: TAILLES.rayonBouton, paddingHorizontal: 22, height: TAILLES.boutonPetit, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontWeight: '600', color: THEME.ink }}>{t('auth.confirm', 'Confirmer')}</Text>
+            <TouchableOpacity onPress={confirm} activeOpacity={0.85} style={{ backgroundColor: MARCHE.accent, borderRadius: RAYON.bouton, paddingHorizontal: 24, height: TAILLES.boutonPetit, alignItems: 'center', justifyContent: 'center' }}>
+              <Text numberOfLines={1} style={{ ...TYPO.boutonPetit, color: MARCHE.surAccent }}>{t('auth.confirm', 'Confirmer')}</Text>
             </TouchableOpacity>
           </View>
         </Pressable>

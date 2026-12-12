@@ -1,6 +1,6 @@
 // Blocs de réglages partagés entre la présentation (3 écrans) et l'écran Réglages.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Switch } from 'react-native';
+import { View, Text, TouchableOpacity, Switch } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { norm, ALLERGEN_CHOICES } from '../../lib/menus';
 import {
@@ -27,6 +27,8 @@ import { T, TAILLES } from './theme';
 import { MARCHE } from '../ui/marche';
 import { Chip, Stepper, Field, GhostButton } from './ui';
 import useT from './useT';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 export const DIETS = [
   'vegetarien',
@@ -45,7 +47,7 @@ const Card = ({ children, style }) => <View style={[s.card, style]}>{children}</
 const RowLabel = ({ title, hint }) => (
   <View style={{ flex: 1, paddingRight: 12 }}>
     <Text style={s.rowTitle}>{title}</Text>
-    {hint ? <Text style={s.rowHint}>{hint}</Text> : null}
+    {hint ? <TexteEquilibre style={s.rowHint}>{hint}</TexteEquilibre> : null}
   </View>
 );
 
@@ -89,9 +91,9 @@ const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
   const n = needs || memberNeeds(m);
   const mineur = m.age !== null ? m.age < ADULT_AGE : m.child;
   return (
-    <Card style={{ marginTop: 14 }}>
+    <Card style={{ marginTop: 12 }}>
       <Text style={s.rowTitle}>{m.name.trim() || t('nutri.person', { n: index + 1 })}</Text>
-      <Text style={s.rowHint}>{t('nutri.personHint')}</Text>
+      <TexteEquilibre style={s.rowHint}>{t('nutri.personHint')}</TexteEquilibre>
       <Text style={s.fieldLabel}>{t('nutri.name')}</Text>
       <Field
         value={m.name}
@@ -146,10 +148,10 @@ const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
           />
         ))}
       </View>
-      {m.activity ? <Text style={s.rowHint}>{t(`nutri.actHint_${m.activity}`)}</Text> : null}
+      {m.activity ? <TexteEquilibre style={s.rowHint}>{t(`nutri.actHint_${m.activity}`)}</TexteEquilibre> : null}
       <Text style={s.fieldLabel}>{t('nutri.goal')}</Text>
       {mineur ? (
-        <Text style={s.rowHint}>{t('nutri.goalMinor')}</Text>
+        <TexteEquilibre style={s.rowHint}>{t('nutri.goalMinor')}</TexteEquilibre>
       ) : (
         <View style={s.wrap}>
           {GOALS.map((g) => (
@@ -163,10 +165,10 @@ const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
         </View>
       )}
       <View style={s.sep} />
-      <Text style={s.needs}>{t('nutri.needs', { kcal: n.kcal, protein: n.protein })}</Text>
-      <Text style={s.rowHint}>{t('nutri.needsMacros', { carbs: n.carbs, fat: n.fat })}</Text>
-      {!mineur && m.goal ? <Text style={s.rowHint}>{t(`nutri.advice_${m.goal}`)}</Text> : null}
-      <View style={{ alignItems: 'flex-start', marginTop: 6 }}>
+      <TexteEquilibre style={s.needs}>{t('nutri.needs', { kcal: n.kcal, protein: n.protein })}</TexteEquilibre>
+      <TexteEquilibre style={s.rowHint}>{t('nutri.needsMacros', { carbs: n.carbs, fat: n.fat })}</TexteEquilibre>
+      {!mineur && m.goal ? <TexteEquilibre style={s.rowHint}>{t(`nutri.advice_${m.goal}`)}</TexteEquilibre> : null}
+      <View style={{ alignItems: 'flex-start', marginTop: 8 }}>
         <GhostButton label={t('nutri.remove')} icon="trash-outline" danger onPress={onRemove} />
       </View>
     </Card>
@@ -212,7 +214,7 @@ export const MembersSection = ({ profile, members, onChange }) => {
   if (!members.length) {
     const depart = () => set(starterMembers(profile));
     return (
-      <Card style={{ marginTop: 14 }}>
+      <Card style={{ marginTop: 12 }}>
         <View style={s.row}>
           <RowLabel title={t('nutri.title')} hint={t('nutri.intro')} />
         </View>
@@ -225,7 +227,7 @@ export const MembersSection = ({ profile, members, onChange }) => {
   return (
     <View>
       <Text style={[s.label, { marginTop: 0 }]}>{t('nutri.title')}</Text>
-      <Text style={s.rowHint}>{t('nutri.intro')}</Text>
+      <TexteEquilibre style={s.rowHint}>{t('nutri.intro')}</TexteEquilibre>
       {members.map((m, i) => (
         <MemberCard
           key={m.id}
@@ -252,8 +254,8 @@ export const MembersSection = ({ profile, members, onChange }) => {
           />
         </View>
       ) : null}
-      <Text style={[s.rowHint, { marginTop: 10 }]}>{t('nutri.disclaimer')}</Text>
-      <View style={{ alignItems: 'flex-start', marginTop: 6 }}>
+      <TexteEquilibre style={[s.rowHint, { marginTop: 10 }]}>{t('nutri.disclaimer')}</TexteEquilibre>
+      <View style={{ alignItems: 'flex-start', marginTop: 8 }}>
         <GhostButton
           label={t('nutri.clear')}
           icon="close-circle-outline"
@@ -283,9 +285,9 @@ export const HouseholdModeChips = memo(function HouseholdModeChips({ profile, on
           onPress={() => mode !== 'perso' && changeMode(profile, onChange, 'perso')}
         />
       </View>
-      <Text style={s.rowHint}>
+      <TexteEquilibre style={s.rowHint}>
         {t(mode === 'simple' ? 'questionnaire.modeSimpleHint' : 'questionnaire.modePersoHint')}
-      </Text>
+      </TexteEquilibre>
     </View>
   );
 });
@@ -336,7 +338,7 @@ export const BudgetCard = memo(function BudgetCard({ profile, onChange, style })
             setLocal(on ? 80 : null);
             onChange({ budget: on ? 80 : null });
           }}
-          trackColor={{ true: MARCHE.noir, false: T.borderInput }}
+          trackColor={{ true: MARCHE.terra, false: T.borderInput }}
           thumbColor="#fff"
         />
       </View>
@@ -394,16 +396,16 @@ export const HouseholdSection = memo(function HouseholdSection({ profile, onChan
   return (
     <View>
       {members.length ? (
-        <View style={{ marginBottom: 14 }}>
+        <View style={{ marginBottom: 12 }}>
           <HouseholdModeChips profile={profile} onChange={onChange} />
         </View>
       ) : null}
       {simple || !members.length ? <HouseholdCounts profile={profile} onChange={onChange} /> : null}
       {simple && members.length ? (
-        <Text style={[s.rowHint, { marginTop: 10 }]}>{t('questionnaire.keptHint')}</Text>
+        <TexteEquilibre style={[s.rowHint, { marginTop: 10 }]}>{t('questionnaire.keptHint')}</TexteEquilibre>
       ) : null}
       {simple ? null : <MembersSection profile={profile} members={members} onChange={onChange} />}
-      <BudgetCard profile={profile} onChange={onChange} style={{ marginTop: 14 }} />
+      <BudgetCard profile={profile} onChange={onChange} style={{ marginTop: 12 }} />
     </View>
   );
 });
@@ -484,7 +486,7 @@ export const MealsSection = memo(function MealsSection({ profile, onChange }) {
                   style={s.gridCellWrap}
                 >
                   <View style={[s.gridCell, on ? s.gridOn : s.gridOff]}>
-                    {on ? <Ionicons name="checkmark" size={16} color="#fff" /> : null}
+                    {on ? <Ionicons name="checkmark" size={16} color={MARCHE.surAccent} /> : null}
                   </View>
                 </TouchableOpacity>
               );
@@ -492,7 +494,7 @@ export const MealsSection = memo(function MealsSection({ profile, onChange }) {
           </View>
         ))}
       </Card>
-      <Card style={{ marginTop: 14 }}>
+      <Card style={{ marginTop: 12 }}>
         {profile.children > 0 ? (
           <>
             <View style={s.row}>
@@ -500,7 +502,7 @@ export const MealsSection = memo(function MealsSection({ profile, onChange }) {
               <Switch
                 value={profile.kidsCantine}
                 onValueChange={(v) => onChange({ kidsCantine: v })}
-                trackColor={{ true: MARCHE.noir, false: T.borderInput }}
+                trackColor={{ true: MARCHE.terra, false: T.borderInput }}
                 thumbColor="#fff"
               />
             </View>
@@ -512,7 +514,7 @@ export const MealsSection = memo(function MealsSection({ profile, onChange }) {
           <Switch
             value={matinOn}
             onValueChange={setMatin}
-            trackColor={{ true: MARCHE.noir, false: T.borderInput }}
+            trackColor={{ true: MARCHE.terra, false: T.borderInput }}
             thumbColor="#fff"
           />
         </View>
@@ -522,7 +524,7 @@ export const MealsSection = memo(function MealsSection({ profile, onChange }) {
           <Switch
             value={profile.useLeftovers}
             onValueChange={(v) => onChange({ useLeftovers: v })}
-            trackColor={{ true: MARCHE.noir, false: T.borderInput }}
+            trackColor={{ true: MARCHE.terra, false: T.borderInput }}
             thumbColor="#fff"
           />
         </View>
@@ -626,7 +628,7 @@ export const DietSection = memo(function DietSection({
               accessibilityLabel={t('diet.dislikes')}
               style={[s.addRound, !found.length && { opacity: 0.35 }]}
             >
-              <Ionicons name="add" size={24} color="#fff" />
+              <Ionicons name="add" size={24} color={MARCHE.surAccent} />
             </TouchableOpacity>
           </View>
           {found.length ? (
@@ -721,7 +723,7 @@ export const EquipmentSection = memo(function EquipmentSection({ profile, onChan
           );
         })}
       </View>
-      <Text style={s.rowHint}>{t('parcours.equipmentHint')}</Text>
+      <TexteEquilibre style={s.rowHint}>{t('parcours.equipmentHint')}</TexteEquilibre>
     </View>
   );
 });
@@ -731,7 +733,7 @@ export const PetsCounts = memo(function PetsCounts({ profile, onChange }) {
   const t = useT();
   const pets = profile.pets || { dogs: 0, cats: 0 };
   return (
-    <Card style={{ marginTop: 14 }}>
+    <Card style={{ marginTop: 12 }}>
       <View style={s.row}>
         <RowLabel title={t('parcours.pets.dogs')} />
         <Stepper
@@ -776,7 +778,7 @@ export const PrefsSwitches = memo(function PrefsSwitches({ profile, onChange }) 
           <Switch
             value={pf.balanced}
             onValueChange={(v) => set({ balanced: v })}
-            trackColor={{ true: MARCHE.noir, false: T.borderInput }}
+            trackColor={{ true: MARCHE.terra, false: T.borderInput }}
             thumbColor="#fff"
           />
         </View>
@@ -786,7 +788,7 @@ export const PrefsSwitches = memo(function PrefsSwitches({ profile, onChange }) 
           <Switch
             value={pf.sides}
             onValueChange={(v) => set({ sides: v })}
-            trackColor={{ true: MARCHE.noir, false: T.borderInput }}
+            trackColor={{ true: MARCHE.terra, false: T.borderInput }}
             thumbColor="#fff"
           />
         </View>
@@ -822,7 +824,7 @@ export const TreatsPicker = memo(function TreatsPicker({ profile, onChange }) {
   return (
     <View>
       <Text style={s.label}>{t('prefs.treats')}</Text>
-      <Text style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>{t('prefs.treatsHint')}</Text>
+      <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>{t('prefs.treatsHint')}</TexteEquilibre>
       <View style={s.wrap}>
         {[null, ...TREAT_CHOICES].map((n) => (
           <Chip
@@ -848,7 +850,7 @@ export const CuisinesPicker = memo(function CuisinesPicker({ profile, onChange }
   return (
     <View>
       <Text style={s.label}>{t('prefs.cuisines')}</Text>
-      <Text style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>{t('prefs.cuisinesHint')}</Text>
+      <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>{t('prefs.cuisinesHint')}</TexteEquilibre>
       <View style={s.wrap}>
         {CUISINES.map((c) => (
           <Chip
@@ -883,7 +885,7 @@ export const LikesPicker = memo(function LikesPicker({ profile, onChange, texts 
   return (
     <View>
       <Text style={s.label}>{t('likes.title')}</Text>
-      <Text style={[s.rowHint, { marginTop: -6 }]}>{t('prefs.cuisinesHint')}</Text>
+      <TexteEquilibre style={[s.rowHint, { marginTop: -6 }]}>{t('prefs.cuisinesHint')}</TexteEquilibre>
       {group(t('likes.proteins'), LIKE_PROTEINS, (k) => t(`likes.p_${k}`))}
       {group(t('likes.bases'), LIKE_BASES, (k) => t(`likes.b_${k}`))}
       {group(t('likes.veg'), LIKE_VEG, vegName)}
@@ -911,7 +913,7 @@ export const FridgeSection = memo(function FridgeSection({ fridge, setFridge, te
   return (
     <View>
       <Text style={s.label}>{t('fridge.mine')}</Text>
-      <Text style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>{t('likes.fridgeHint')}</Text>
+      <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>{t('likes.fridgeHint')}</TexteEquilibre>
       <Field
         value={q}
         onChangeText={setQ}
@@ -963,18 +965,18 @@ export const PrefsSection = memo(function PrefsSection({ profile, onChange, text
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   addRound: {
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: T.ink,
+    backgroundColor: T.noir,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 8,
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderRadius: TAILLES.rayonCarte,
     padding: 16,
     borderWidth: 1,
@@ -984,15 +986,15 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   rowTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   rowHint: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
-  sep: { height: 1, backgroundColor: T.border, marginVertical: 14 },
+  sep: { height: 1, backgroundColor: T.border, marginVertical: 12 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 18, marginBottom: 10 },
-  fieldLabel: { fontSize: 13, fontWeight: '600', color: T.muted, marginTop: 12, marginBottom: 6 },
+  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 8 },
+  fieldLabel: { fontSize: 13, fontWeight: '600', color: T.muted, marginTop: 12, marginBottom: 8 },
   numRow: { flexDirection: 'row', marginHorizontal: -4 },
   numCol: { flex: 1, paddingHorizontal: 4 },
   numField: { textAlign: 'center' },
   needs: { fontSize: 15, fontWeight: '600', color: T.ink },
-  gridRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 5 },
+  gridRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 4 },
   gridHead: { width: 54, paddingRight: 4 },
   gridHeadTxt: { fontSize: 12, fontWeight: '600', color: T.muted },
   gridDay: { flex: 1, textAlign: 'center', fontSize: 12, fontWeight: '600', color: T.muted },
@@ -1006,19 +1008,19 @@ const s = StyleSheet.create({
     borderWidth: 1,
   },
   gridOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  gridOff: { backgroundColor: '#fff', borderColor: T.borderInput },
+  gridOff: { backgroundColor: MARCHE.card, borderColor: T.borderInput },
   equipGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   equipCard: {
     width: '31.5%',
     minHeight: 96,
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderRadius: TAILLES.rayonCarte,
     borderWidth: 1,
     borderColor: T.border,
     paddingVertical: 12,
-    paddingHorizontal: 6,
-    marginBottom: 10,
+    paddingHorizontal: 8,
+    marginBottom: 12,
   },
   equipCardOn: { backgroundColor: T.noir, borderColor: T.noir },
   equipIcon: {
@@ -1030,7 +1032,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 8,
   },
-  equipIconOn: { backgroundColor: '#fff' },
+  equipIconOn: { backgroundColor: MARCHE.card },
   equipLabel: { fontSize: 13, fontWeight: '600', color: T.ink, textAlign: 'center' },
-  equipLabelOn: { color: '#fff' },
-});
+  equipLabelOn: { color: MARCHE.surAccent },
+}));

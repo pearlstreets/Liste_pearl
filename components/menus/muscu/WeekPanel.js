@@ -1,8 +1,9 @@
-// Volet « Ma semaine » de la section Muscu : les 7 jours comme la semaine des recettes, et pour le jour choisi
+
+import { MARCHE, RAYON, TYPO, ESPACE } from '../../ui/marche';// Volet « Ma semaine » de la section Muscu : les 7 jours comme la semaine des recettes, et pour le jour choisi
 // tout ce qu'il y a à faire, dans l'ordre : la séance (exercices, séries, répétitions, charge) ou le repos, puis
 // la journée heure par heure (réveil, repas en grammes, séance, coucher). Rendu dans le ScrollView de MuscuScreen.
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import NutritionPanel from './NutritionPanel';
@@ -33,6 +34,8 @@ import {
   movePairAt,
   SKIP,
 } from '../../../lib/menus/muscuMoves';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const DAY_MS = 86400000;
 
@@ -55,14 +58,16 @@ const DayPill = memo(function DayPill({ label, selected, today, state, onPress, 
       accessibilityState={{ selected }}
       style={[s.pill, selected && s.pillOn]}
     >
-      <Text style={[s.pillTxt, selected && { color: '#fff' }]}>{label}</Text>
+      <Text style={[s.pillTxt, selected && { color: MARCHE.surAccent }]} numberOfLines={1}>
+        {label}
+      </Text>
       <View style={s.pillIcon}>
         {state === 'done' ? (
-          <Ionicons name="checkmark-circle" size={16} color={selected ? '#fff' : A.green} />
+          <Ionicons name="checkmark-circle" size={16} color={selected ? MARCHE.surAccent : A.green} />
         ) : state === 'train' ? (
-          <Ionicons name="barbell-outline" size={16} color={selected ? '#fff' : A.greenDark} />
+          <Ionicons name="barbell-outline" size={16} color={selected ? MARCHE.surAccent : MARCHE.terra} />
         ) : (
-          <View style={[s.restDot, selected && { backgroundColor: 'rgba(255,255,255,0.5)' }]} />
+          <View style={[s.restDot, selected && { backgroundColor: MARCHE.surAccent, opacity: 0.5 }]} />
         )}
       </View>
       {today && !selected ? <View style={s.todayMark} /> : null}
@@ -304,7 +309,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
   } else if (!program || !program.days.length) {
     sessionBlock = (
       <Card style={s.card}>
-        <Text style={s.sessionName}>{t('muscu.td_noProgram')}</Text>
+        <TexteEquilibre style={s.sessionName}>{t('muscu.td_noProgram')}</TexteEquilibre>
         <BlackButton label={t('muscu.td_create')} onPress={() => regenerate()} style={s.btn} />
       </Card>
     );
@@ -404,9 +409,9 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     sessionBlock = (
       <Card style={s.card}>
         <Text style={TYPE.label}>{t('muscu.av_today_recovery')}</Text>
-        <Text style={s.sessionName}>
+        <TexteEquilibre style={s.sessionName}>
           {isToday ? t('muscu.av_today_restSub') : t('muscu.planning_restSub')}
-        </Text>
+        </TexteEquilibre>
         <View style={{ marginTop: 6 }}>
           <InfoLine
             first
@@ -479,7 +484,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
         </Card>
       ) : null}
       <MonteeCard />
-      <View style={{ height: 18 }} />
+      <View style={{ height: ESPACE.l }} />
       <NutritionPanel
         dayTraining={isTrainDay}
         isToday={isToday}
@@ -491,18 +496,18 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   pills: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   pill: {
     flex: 1,
-    marginHorizontal: 3,
-    paddingVertical: 10,
-    borderRadius: 16,
-    backgroundColor: '#fff',
+    marginHorizontal: ESPACE.xs,
+    paddingVertical: ESPACE.s,
+    borderRadius: RAYON.bouton,
+    backgroundColor: MARCHE.card,
     alignItems: 'center',
   },
-  pillOn: { backgroundColor: A.ink },
-  pillTxt: { fontSize: 13, fontWeight: '700', color: A.ink },
+  pillOn: { backgroundColor: A.black },
+  pillTxt: { ...TYPO.boutonPetit, color: A.ink },
   pillIcon: { height: 18, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
   restDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: A.line },
   todayMark: {
@@ -511,24 +516,24 @@ const s = StyleSheet.create({
     width: 16,
     height: 3,
     borderRadius: 2,
-    backgroundColor: A.green,
+    backgroundColor: MARCHE.accent,
   },
-  dayTitle: { ...TYPE.title, fontSize: 26, lineHeight: 31, marginTop: 20 },
+  dayTitle: { ...TYPE.title, fontSize: 26, lineHeight: 31, marginTop: ESPACE.xl },
   daySub: { fontSize: 14, color: A.muted, marginTop: 2, marginBottom: 12 },
-  card: { paddingVertical: 18, paddingHorizontal: 20 },
+  card: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
   row: { flexDirection: 'row', alignItems: 'center' },
   sessionName: { ...TYPE.title, fontSize: 21, lineHeight: 26, marginTop: 4 },
   sessionMeta: { fontSize: 14, color: A.muted, marginTop: 2 },
   exList: { marginTop: 12 },
-  exRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10 },
+  exRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: ESPACE.m },
   exSep: { borderTopWidth: 1, borderTopColor: A.line },
-  exNum: { width: 24, fontSize: 14, fontWeight: '700', color: A.greenDark, marginTop: 1 },
+  exNum: { width: 24, fontSize: 14, fontWeight: '700', color: MARCHE.terra, marginTop: 1 },
   poster: { marginRight: 12 },
   exName: { fontSize: 15, fontWeight: '700', color: A.ink, lineHeight: 20 },
   exSets: { fontSize: 13, color: A.muted, marginTop: 2 },
   exStep: { fontSize: 13, color: A.greenText, marginTop: 2, fontWeight: '600' },
-  btn: { marginTop: 14 },
+  btn: { marginTop: ESPACE.m },
   anyway: { alignSelf: 'center', marginTop: 12 },
   waterCard: { marginTop: 12 },
   waterVal: { ...TYPE.title, fontSize: 21, lineHeight: 26, marginTop: 4 },
-});
+}));
