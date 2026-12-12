@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
   Alert,
   Share,
+  BackHandler,
 } from 'react-native';
 import { prefillProducts, readMyLists, pendingLines } from '../../lib/menus/listBridge';
 import { useIsFocused } from '@react-navigation/native';
@@ -23,7 +24,7 @@ import {
   headsFor,
 } from '../../lib/menus';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
-import { PrimaryButton, GhostButton, Empty, ErrorBox, RoundIcon, Stepper } from './ui';
+import { PrimaryButton, Empty, ErrorBox, Stepper, EnTete } from './ui';
 import MealCard, { isolerPrix } from './MealCard';
 import { CeSoirCard, CeSoirSheet } from './CeSoir';
 import { repasCeSoir } from '../../lib/menus/ceSoir';
@@ -34,6 +35,8 @@ import {
   BudgetSheet,
   BudgetUpdateSheet,
   EconomieSheet,
+  FeuilleActions,
+  SidePickSheet,
   askResetAll,
   guestsText,
 } from './Sheets';
@@ -42,7 +45,7 @@ import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekTarget, parseISO, dayIndexIn } from '../../lib/menus/weeks';
 import { nearbyShops } from '../../lib/menus/pearl';
-import { promosReperees } from '../../lib/menus/accueil';
+import { promosReperees, nombreDeRepas } from '../../lib/menus/accueil';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
@@ -55,8 +58,37 @@ import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
-// Écran d'attente de la composition : affiché au moins ce temps, pour ne pas clignoter.
-const WAIT_MIN_MS = 900;
+// Écran d'attente de la composition : affiché au moins ce temps (plancher court), pour ne pas clignoter.
+const WAIT_MIN_MS = 300;
+
+/**
+ * Entrées du menu « ⋯ » de Ma semaine, dans l'ordre d'affichage. Rien n'est perdu de l'ancien en-tête et des liens :
+ * chaque fonction disponible y figure (2 touches au plus). `dispo` dit ce que l'écran sait ouvrir.
+ */
+export function menuSemaineCles(dispo = {}) {
+  const d = dispo || {};
+  const out = [];
+  if (d.month) out.push('month');
+  if (d.batch) out.push('batch');
+  if (d.express) out.push('express');
+  if (d.plan && d.shop) out.push('shop');
+  if (d.plan && d.buy) out.push('buy');
+  if (d.plan && d.share) out.push('share');
+  if (d.shared) out.push('shared');
+  out.push('settings');
+  if (d.plan) out.push('regenerate');
+  if (d.reset) out.push('reset');
+  return out;
+}
+
+/** Entrées de la feuille « ⋯ » d'une carte repas (plat posé) : convives, garder, accompagnement, retirer. */
+export function menuRepasCles(dispo = {}) {
+  const d = dispo || {};
+  const out = ['guests', 'lock'];
+  if (d.side) out.push('side');
+  out.push('remove');
+  return out;
+}
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -151,6 +183,10 @@ export default function WeekScreen({
   onOpenExpress,
   onOpenShared,
   onOpenMonth,
+  // Ouverture directe (sans l'ancien Accueil) : l'état vide reprend le nombre de repas et le budget, sans retour.
+  directe = false,
+  // Réglages complets des menus (facultatif) ; sans lui, « Réglages » ouvre la fenêtre du foyer.
+  onOpenSettings,
 }) {
   const t = useT();
   // Petit écran : en-tête et pied resserrés, le premier repas reste visible sans défiler.
@@ -202,6 +238,12 @@ export default function WeekScreen({
     return () => clearTimeout(id);
   }, [busy]);
   const [guestsKey, setGuestsKey] = useState(null);
+  // Feuilles « ⋯ » : celle de l'en-tête, celle d'une carte repas (clé du repas), et le choix d'un accompagnement.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [mealMenuKey, setMealMenuKey] = useState(null);
+  const [sideKey, setSideKey] = useState(null);
+  // État vide (ouverture directe) : nombre de repas choisi avant de composer.
+  const [nChoisi, setNChoisi] = useState(null);
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Budget changé dans la fenêtre : à la fermeture, proposer de recomposer la semaine pour qu'elle colle au budget.
   const budgetStart = useRef(undefined);
@@ -385,12 +427,21 @@ export default function WeekScreen({
   const send = useCallback(async () => {
     if (sending) return;
     setSending(true);
-    const r = await m.sendToList(null, m.activeLines);
-    const { lists, activeId } = await readMyLists().catch(() => ({ lists: [], activeId: null }));
-    const l = lists.find((x) => x.id === activeId);
-    setAddedName((l && l.name) || t('shop.defaultList'));
+    let r;
+    try {
+      r = await m.sendToList(null, m.activeLines);
+    } catch {
+      r = { status: 'error' };
+    }
+    try {
+      const { lists, activeId } = await readMyLists().catch(() => ({ lists: [], activeId: null }));
+      const l = (Array.isArray(lists) ? lists : []).find((x) => x && x.id === activeId);
+      setAddedName((l && l.name) || t('shop.defaultList'));
+    } catch {
+      setAddedName(t('shop.defaultList'));
+    }
     setSending(false);
-    setAdded(r);
+    setAdded(r || { status: 'error' });
   }, [m, sending, t]);
 
   // Repas qui ne conviennent plus : jamais envoyés à la liste sans accord explicite.
@@ -432,20 +483,183 @@ export default function WeekScreen({
 
   const goList = async (screen) => {
     setAdded(null);
-    if (screen === 'products') {
-      await prefillProducts();
-      try {
-        DeviceEventEmitter.emit('PRODUCTS_RESET');
-      } catch {}
-    }
     try {
+      if (screen === 'products') {
+        await prefillProducts();
+        DeviceEventEmitter.emit('PRODUCTS_RESET');
+      }
       allerA(navigation, screen);
-    } catch {}
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
   };
+
+  // Retour Android : ferme d'abord la feuille ouverte de Ma semaine (le reste est géré par l'onglet Menus).
+  const feuilleOuverte = !!(
+    menuOpen ||
+    mealMenuKey ||
+    sideKey ||
+    swapKey ||
+    guestsKey ||
+    budgetOpen ||
+    economieInfo ||
+    settingsKind ||
+    added ||
+    ceSoirOpen
+  );
+  useEffect(() => {
+    if (!focused || !feuilleOuverte || !BackHandler || !BackHandler.addEventListener) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setMenuOpen(false);
+      setMealMenuKey(null);
+      setSideKey(null);
+      setSwapKey(null);
+      setGuestsKey(null);
+      setBudgetOpen(false);
+      setEconomieInfo(false);
+      setSettingsKind(null);
+      setAdded(null);
+      setCeSoirOpen(false);
+      return true;
+    });
+    return () => sub && sub.remove && sub.remove();
+  }, [focused, feuilleOuverte]);
+
+  const askRegenerate = () =>
+    Alert.alert(
+      t('week.regenerate'),
+      t('week.regenerateConfirm', 'Les repas non gardés seront remplacés par de nouvelles idées.'),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('week.regenerate'), onPress: () => m.generate() },
+      ]
+    );
+
+  // Menu « ⋯ » de l'en-tête : les actions rares, en libellés texte (clés existantes).
+  const hasMealsMenu = !!plan && plan.meals.some((x) => x && (x.recipeId || x.free));
+  const canBuy = hasMealsMenu && Array.isArray(m.activeLines) && m.activeLines.length > 0;
+  const shareRef = useRef(null);
+  const menuDefs = {
+    month: { icon: 'calendar-outline', label: t('month.view'), onPress: onOpenMonth },
+    batch: { icon: 'layers-outline', label: t(m.batch ? 'batch.resumeOpen' : 'batch.open'), onPress: onOpenBatch },
+    express: { icon: 'mic-outline', label: t('express.open'), onPress: onOpenExpress },
+    shop: { icon: 'basket-outline', label: t('week.reviewShopping'), onPress: onOpenShop },
+    buy: {
+      icon: 'storefront-outline',
+      label: buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients'),
+      onPress: acheter,
+    },
+    share: { icon: 'share-outline', label: t('viral.shareWeek'), onPress: () => shareRef.current && shareRef.current() },
+    shared: { icon: 'people-outline', label: t('week.sharedLink'), onPress: onOpenShared },
+    settings: onOpenSettings
+      ? { icon: 'settings-outline', label: t('settings.title'), onPress: () => onOpenSettings('foyer') }
+      : { icon: 'settings-outline', label: t('parcours.sheet.foyer'), onPress: () => setSettingsKind('foyer') },
+    regenerate: { icon: 'refresh', label: t('week.regenerate'), onPress: askRegenerate },
+    reset: {
+      icon: 'trash-outline',
+      label: t('settings.reset'),
+      danger: true,
+      onPress: () => askResetAll({ t, resetAll: m.resetAll }),
+    },
+  };
+  const menuActions = menuSemaineCles({
+    plan: !!plan,
+    month: !!onOpenMonth,
+    batch: !!onOpenBatch,
+    express: !!onOpenExpress,
+    shop: !!onOpenShop,
+    buy: canBuy,
+    share: hasMealsMenu,
+    shared: !!onOpenShared,
+    reset: true,
+  }).map((k) => ({ key: k, ...menuDefs[k] }));
+  const plusAction = {
+    key: 'plus',
+    icon: 'ellipsis-horizontal',
+    label: t('week.moreActions', "Plus d'actions"),
+    onPress: () => setMenuOpen(true),
+  };
+  const menuSheet = menuOpen ? (
+    <FeuilleActions titre={t('week.title')} actions={menuActions} onClose={() => setMenuOpen(false)} />
+  ) : null;
 
   if (busy && !plan) return <ComposingScreen profile={m.profile} />;
 
   if (!plan) {
+    if (directe) {
+      // Ouverture directe : l'état vide reprend l'ancien Accueil (nombre de repas, composition, budget).
+      const max = nombreDeRepas(m.profile, null);
+      const n = Math.max(1, Math.min(Math.max(1, max), nChoisi == null ? max || 1 : nChoisi));
+      return (
+        <View style={{ flex: 1 }}>
+          <ScrollView contentContainerStyle={[s.scroll, s.vide]} showsVerticalScrollIndicator={false}>
+            <EnTete
+              titre={t('week.title')}
+              sousTitre={weekLabel(target0.start, lang, t)}
+              compact={compact}
+              actions={[plusAction]}
+            />
+            <View style={s.videCentre}>
+              <TexteEquilibre style={s.videQuestion}>{t('accueil.howMany')}</TexteEquilibre>
+              <View style={s.videCarte}>
+                <View style={s.videCompte}>
+                  <Stepper
+                    value={n}
+                    min={1}
+                    max={Math.max(1, max)}
+                    onChange={setNChoisi}
+                    label={t('parcours.recipes', { count: n })}
+                  />
+                  <Text style={s.countTxt} numberOfLines={1}>
+                    {t('parcours.recipes', { count: n })}
+                  </Text>
+                </View>
+                <PrimaryButton
+                  icon="sparkles"
+                  label={t('week.compose')}
+                  loading={busy}
+                  disabled={max <= 0}
+                  onPress={() => m.generate({ fresh: true, count: n })}
+                  style={[s.btn, s.btnNoir]}
+                />
+              </View>
+              <View style={[s.videCarte, s.videBudget]}>
+                <Ionicons name="wallet-outline" size={22} color={T.brandDark} />
+                <View style={{ flex: 1, marginHorizontal: 12 }}>
+                  <TexteEquilibre style={s.videBudgetTitre}>{t('accueil.budgetTitle')}</TexteEquilibre>
+                  {curBudget != null ? (
+                    <TexteEquilibre style={s.videBudgetSous}>
+                      {t('accueil.budgetNow', { price: formatEur(curBudget, lang) })}
+                    </TexteEquilibre>
+                  ) : null}
+                </View>
+                <TouchableOpacity
+                  activeOpacity={0.85}
+                  onPress={() => setBudgetOpen(true)}
+                  style={s.gaugeNoBudget}
+                  accessibilityRole="button"
+                >
+                  <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('accueil.budgetStart')}</Text>
+                </TouchableOpacity>
+              </View>
+              {genError ? (
+                <ErrorBox
+                  text={t('week.error')}
+                  onRetry={() => m.generate({ fresh: true, count: n })}
+                  retryLabel={t('common.retry')}
+                />
+              ) : null}
+            </View>
+          </ScrollView>
+          {menuSheet}
+          {settingsKind ? (
+            <SettingsSheet kind={settingsKind} onClose={() => setSettingsKind(null)} />
+          ) : null}
+          {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
+          {waiting ? <ComposingScreen profile={m.profile} /> : null}
+        </View>
+      );
+    }
     return (
       <View style={{ flex: 1 }}>
         <Empty
@@ -551,8 +765,59 @@ export default function WeekScreen({
     });
     try {
       await Share.share({ message, title: t('viral.weekTitle') });
-    } catch {}
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
   };
+  shareRef.current = shareWeek;
+
+  // Feuille « ⋯ » de la carte repas : convives, garder, accompagnement de légumes, retirer (avec confirmation).
+  const mealMenu = (() => {
+    if (!mealMenuKey) return null;
+    const meal = plan.meals.find((x) => x && x.key === mealMenuKey);
+    const recipe = meal && meal.recipeId ? recipeById.get(meal.recipeId) : null;
+    if (!meal || !recipe) return null;
+    const side = mealSide(meal, recipeById);
+    let sideOk = false;
+    try {
+      sideOk = !side && needsSide(recipe, ingredients);
+    } catch {
+      sideOk = false;
+    }
+    const gt = guestsText(m.profile, meal, t);
+    const defs = {
+      guests: {
+        icon: 'people-outline',
+        label: t('guests.title'),
+        hint: gt || undefined,
+        onPress: () => setGuestsKey(meal.key),
+      },
+      lock: {
+        icon: meal.locked ? 'lock-open-outline' : 'lock-closed-outline',
+        label: meal.locked ? t('week.unlock') : t('week.lock'),
+        onPress: () => m.toggleLock(meal.key),
+      },
+      side: { icon: 'leaf-outline', label: t('sides.title'), onPress: () => setSideKey(meal.key) },
+      remove: {
+        icon: 'trash-outline',
+        label: t('parcours.removeMeal'),
+        danger: true,
+        onPress: () =>
+          Alert.alert(
+            t('parcours.removeMeal'),
+            t('week.removeMealConfirm', 'Ce repas devient libre. Vous pourrez reprendre une recette à tout moment.'),
+            [
+              { text: t('common.cancel'), style: 'cancel' },
+              { text: t('parcours.removeMeal'), style: 'destructive', onPress: () => m.setFree(meal.key, true) },
+            ]
+          ),
+      },
+    };
+    return {
+      titre: texts.recipeTitle(recipe.id),
+      actions: menuRepasCles({ side: sideOk }).map((k) => ({ key: k, ...defs[k] })),
+    };
+  })();
 
   const renderMeal = (meal) => {
     if (!meal) return null;
@@ -574,6 +839,7 @@ export default function WeekScreen({
             : headcountFor(m.profile, meal.day, meal.slot)
         }
         onGuests={() => setGuestsKey(meal.key)}
+        onMore={() => setMealMenuKey(meal.key)}
         guestsText={guestsText(m.profile, meal, t)}
         priceLevel={priceLevel(price)}
         mainText={
@@ -582,16 +848,6 @@ export default function WeekScreen({
                 .map((k) => texts.ingredientName(k))
                 .join(', ')
             : ''
-        }
-        onPeople={
-          // couverts en un geste sans personnes détaillées ; sinon « Pour qui ? » choisit les personnes
-          m.profile && m.profile.members
-            ? undefined
-            : (v) =>
-                m.setGuests(
-                  meal.key,
-                  v === headcountFor(m.profile, meal.day, meal.slot) ? {} : { heads: v }
-                )
         }
         onOpen={() => onOpenRecipe(meal.recipeId, meal.key)}
         onChange={() => setSwapKey(meal.key)}
@@ -624,57 +880,17 @@ export default function WeekScreen({
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-        <View style={s.titleRow}>
-          {onBack ? (
-            <TouchableOpacity
-              onPress={onBack}
-              style={s.back}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.back')}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            >
-              <Ionicons name="chevron-back" size={24} color={T.ink} />
-            </TouchableOpacity>
-          ) : null}
-          <View style={{ flex: 1 }}>
-            <Text style={[s.big, compact && s.bigCompact]} numberOfLines={1}>{t('week.title')}</Text>
-            <Text style={s.sub} numberOfLines={1}>{weekLabel(plan.weekStart, lang, t)}</Text>
-          </View>
-          <RoundIcon
-            name="layers"
-            label={t(m.batch ? 'batch.resumeOpen' : 'batch.open')}
-            onPress={onOpenBatch}
-            color={T.brandDark}
-          />
-          {onOpenMonth ? (
-            <View style={{ marginLeft: 8 }}>
-              <RoundIcon
-                name="calendar-outline"
-                label={t('month.view')}
-                onPress={onOpenMonth}
-                color={T.brandDark}
-              />
-            </View>
-          ) : null}
-          {onOpenExpress ? (
-            <View style={{ marginLeft: 8 }}>
-              <RoundIcon
-                name="mic-outline"
-                label={t('express.open')}
-                onPress={onOpenExpress}
-                color={T.brandDark}
-              />
-            </View>
-          ) : null}
-          <View style={{ marginLeft: 8 }}>
-            <RoundIcon
-              name="refresh"
-              label={t('week.regenerate')}
-              onPress={() => m.generate()}
-              color={T.brandDark}
-            />
-          </View>
-        </View>
+        <EnTete
+          titre={t('week.title')}
+          sousTitre={weekLabel(plan.weekStart, lang, t)}
+          onRetour={onBack && !directe ? onBack : undefined}
+          retourLabel={t('common.back')}
+          compact={compact}
+          actions={[plusAction]}
+        />
+        {genError ? (
+          <ErrorBox text={t('week.error')} onRetry={() => m.generate()} retryLabel={t('common.retry')} />
+        ) : null}
 
         {soir && soirRecipe ? (
           <CeSoirCard
@@ -705,24 +921,6 @@ export default function WeekScreen({
             <Ionicons name="chevron-forward" size={18} color={T.brandDark} />
           </TouchableOpacity>
         ) : null}
-
-        <View style={s.barLinks}>
-          {hasMeals ? (
-            <TouchableOpacity
-              onPress={shareWeek}
-              style={s.barLink}
-              accessibilityRole="button"
-              accessibilityLabel={t('viral.shareWeek')}
-            >
-              <Text style={s.barLinkTxt} numberOfLines={1}>{t('viral.shareWeek')}</Text>
-            </TouchableOpacity>
-          ) : null}
-          {onOpenShared ? (
-            <TouchableOpacity onPress={onOpenShared} style={s.barLink} accessibilityRole="button">
-              <Text style={s.barLinkTxt} numberOfLines={1}>{t('week.sharedLink')}</Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
 
         <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 12 }} />
 
@@ -889,14 +1087,6 @@ export default function WeekScreen({
         {warn && warn.code !== 'over_budget' ? (
           <ErrorBox text={t(`week.warn.${warn.code}`)} />
         ) : null}
-        {genError ? (
-          <ErrorBox
-            text={t('week.error')}
-            onRetry={() => m.generate()}
-            retryLabel={t('common.retry')}
-          />
-        ) : null}
-
         <View style={[s.pills, compact && { marginTop: 12 }]}>
           {days.map((dd) => {
             const count = [dd.matin, dd.midi, dd.soir].filter(
@@ -955,15 +1145,6 @@ export default function WeekScreen({
         {!cur.matin && !cur.midi && !cur.soir ? (
           <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
         ) : null}
-        {/* Même confirmation et même effacement que « Tout réinitialiser » des réglages. */}
-        <View style={{ marginTop: 0, alignItems: 'center' }}>
-          <GhostButton
-            danger
-            icon="trash-outline"
-            label={t('settings.reset')}
-            onPress={() => askResetAll({ t, resetAll: m.resetAll })}
-          />
-        </View>
       </ScrollView>
 
       <View style={s.bar}>
@@ -981,28 +1162,6 @@ export default function WeekScreen({
           onPress={onValidate}
           style={[s.btn, s.btnNoir]}
         />
-        <View style={s.barLinks}>
-          <TouchableOpacity
-            onPress={onOpenShop}
-            style={[s.barLink, compact && { paddingTop: 8 }]}
-            accessibilityRole="button"
-          >
-            <Text style={s.barLinkTxt} numberOfLines={1}>{t('week.reviewShopping')}</Text>
-          </TouchableOpacity>
-          {hasMeals && m.activeLines.length > 0 ? (
-            <TouchableOpacity
-              onPress={acheter}
-              disabled={buying}
-              style={[s.barLink, compact && { paddingTop: 8 }]}
-              accessibilityRole="button"
-              accessibilityState={{ busy: buying }}
-            >
-              <Text style={s.barLinkTxt} numberOfLines={1}>
-                {buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
-              </Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
       </View>
 
       {swapKey ? <SwapSheet mealKey={swapKey} onClose={() => setSwapKey(null)} /> : null}
@@ -1042,8 +1201,34 @@ export default function WeekScreen({
           onClose={() => setAdded(null)}
           onSeeList={() => goList('myList')}
           onCompare={() => goList('products')}
+          onSeeShopping={
+            onOpenShop
+              ? () => {
+                  setAdded(null);
+                  onOpenShop();
+                }
+              : undefined
+          }
+          onBuy={
+            canBuy
+              ? () => {
+                  setAdded(null);
+                  acheter();
+                }
+              : undefined
+          }
+          buying={buying}
         />
       ) : null}
+      {menuSheet}
+      {mealMenu ? (
+        <FeuilleActions
+          titre={mealMenu.titre}
+          actions={mealMenu.actions}
+          onClose={() => setMealMenuKey(null)}
+        />
+      ) : null}
+      {sideKey ? <SidePickSheet mealKey={sideKey} onClose={() => setSideKey(null)} /> : null}
     </View>
   );
 }
@@ -1060,8 +1245,23 @@ const s = creerStyles(() => ({
   },
   nextTxt: { color: T.brandDark, fontSize: 14, fontWeight: '600', lineHeight: 20 },
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  back: { marginRight: 6, marginLeft: -4 },
+  // État vide (ouverture directe) : en-tête en haut, contenu centré verticalement dans la hauteur libre.
+  vide: { flexGrow: 1 },
+  videCentre: { flexGrow: 1, justifyContent: 'center', paddingVertical: 24 },
+  videQuestion: { fontSize: 20, fontWeight: '700', color: T.ink, lineHeight: 26, marginBottom: 12 },
+  videCarte: {
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: T.border,
+    padding: 16,
+    marginBottom: 12,
+    gap: 12,
+  },
+  videCompte: { flexDirection: 'row', alignItems: 'center' },
+  videBudget: { flexDirection: 'row', alignItems: 'center', gap: 0 },
+  videBudgetTitre: { fontSize: 15, fontWeight: '700', color: T.ink, lineHeight: 20 },
+  videBudgetSous: { fontSize: 13, color: T.muted, marginTop: 2 },
   promo: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1072,9 +1272,6 @@ const s = creerStyles(() => ({
     marginTop: 12,
   },
   promoTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.brandDark, marginHorizontal: 12 },
-  big: { fontSize: 34, fontWeight: '800', color: T.ink, letterSpacing: -0.68, lineHeight: 40 },
-  bigCompact: { fontSize: 24 },
-  sub: { fontSize: 14, color: T.muted, fontWeight: '600', marginTop: 2 },
   gauge: {
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,

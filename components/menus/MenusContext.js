@@ -271,7 +271,9 @@ export function MenusProvider({ children }) {
   // Données des recettes (catalogue généré, titres de la langue) : préparées en tranches courtes une fois les
   // interactions finies. Jamais bloquant : sans elles, les textes se chargent à la demande, et un échec
   // laisse seules les recettes écrites à la main (catalogStatus 'degraded').
+  // Ordre : plan et profil d'abord (lecture locale, `ready`), catalogue ensuite ; le squelette couvre l'attente.
   useEffect(() => {
+    if (!ready) return undefined;
     let off = false;
     const task = InteractionManager.runAfterInteractions(() => {
       preloadMenusData(lang)
@@ -300,7 +302,7 @@ export function MenusProvider({ children }) {
       clearTimeout(guard);
       if (task && typeof task.cancel === 'function') task.cancel();
     };
-  }, [lang]);
+  }, [lang, ready]);
 
   // Mesure d'usage anonyme : jamais bloquante, désactivable dans les réglages.
   useEffect(() => {

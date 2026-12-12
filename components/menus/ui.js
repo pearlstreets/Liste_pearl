@@ -241,6 +241,49 @@ export const Empty = memo(function Empty({ icon = 'restaurant-outline', title, t
 
 export const EtatVide = Empty;
 
+/**
+ * En-tête d'écran unique : flèche retour (écrans empilés, `onRetour`), titre 28 px, sous-titre facultatif, et à
+ * droite une ou deux actions rondes ({ icon, label, onPress }) ; `label` sert d'accessibilityLabel (icône seule).
+ * Pour les actions rares : une seule action « ⋯ » qui ouvre une feuille à libellés texte.
+ */
+export const EnTete = memo(function EnTete({ titre, sousTitre, onRetour, retourLabel, actions, compact, style }) {
+  const liste = (Array.isArray(actions) ? actions : []).filter((a) => a && a.onPress);
+  return (
+    <View style={[s.enTete, style]}>
+      {onRetour ? (
+        <TouchableOpacity
+          onPress={onRetour}
+          style={s.enTeteRetour}
+          accessibilityRole="button"
+          accessibilityLabel={retourLabel}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
+          <Ionicons name="chevron-back" size={24} color={T.ink} />
+        </TouchableOpacity>
+      ) : null}
+      <View style={s.enTeteTextes}>
+        <Text
+          style={[s.enTeteTitre, compact && s.enTeteTitreCompact]}
+          numberOfLines={1}
+          accessibilityRole="header"
+        >
+          {titre}
+        </Text>
+        {sousTitre ? (
+          <Text style={s.enTeteSous} numberOfLines={1}>
+            {sousTitre}
+          </Text>
+        ) : null}
+      </View>
+      {liste.map((a, i) => (
+        <View key={a.key || a.icon || i} style={i > 0 ? s.enTeteEcart : null}>
+          <RoundIcon name={a.icon} label={a.label} onPress={a.onPress} color={a.color} />
+        </View>
+      ))}
+    </View>
+  );
+});
+
 export const Loading = memo(function Loading({ label }) {
   return (
     <View style={s.empty} accessibilityRole="progressbar" accessibilityState={{ busy: true }}>
@@ -419,6 +462,13 @@ const s = creerStyles(() => ({
     fontSize: 16,
     color: T.ink,
   },
+  enTete: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  enTeteRetour: { marginRight: 6, marginLeft: -4 },
+  enTeteTextes: { flex: 1, minWidth: 0 },
+  enTeteTitre: { fontSize: 28, fontWeight: '800', color: T.ink, letterSpacing: -0.56, lineHeight: 34 },
+  enTeteTitreCompact: { fontSize: 24, lineHeight: 30 },
+  enTeteSous: { fontSize: 14, color: T.muted, fontWeight: '600', marginTop: 2 },
+  enTeteEcart: { marginLeft: 8 },
   sectionRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: ESPACE.xl, marginBottom: ESPACE.m },
   sectionTitle: { fontSize: 20, fontWeight: '800', fontStyle: 'italic', letterSpacing: -0.2, lineHeight: 28, color: T.ink },
   sectionHint: { fontSize: 13, color: T.muted, marginTop: 2 },
