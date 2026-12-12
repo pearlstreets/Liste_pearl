@@ -55,9 +55,10 @@ const heures = (h, t) => {
  * série. Flèches ‹ › : jour précédent / suivant sans limite dans le passé (jamais un jour à venir), pour
  * compléter un oubli. Le poids et l'eau du jour sont dans Muscu (Progrès, carte Eau) ; ceux d'un jour passé se
  * saisissent ici. L'état (suivi, ext, modifier) vient du parent (useSuivi), rien n'est relu ici.
- * date : 'AAAA-MM-JJ' (jour choisi dans la semaine, jamais à venir). onOpenTableau : graphiques (volet Progrès).
+ * date : 'AAAA-MM-JJ' (jour choisi dans la semaine, jamais à venir). appui : compteur des pilules touchées
+ * (même pilule retouchée = retour à son jour). onOpenTableau : graphiques (volet Progrès).
  */
-export function SuiviDuJour({ m, date, suivi, ext, modifier, onOpenRecipe, onOpenTableau }) {
+export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe, onOpenTableau }) {
   const t = useT();
   // Libellé de la photo du repas : clé hors du namespace « menus » (photo.repasBouton).
   const { t: tRacine } = useTranslation();
@@ -67,15 +68,24 @@ export function SuiviDuJour({ m, date, suivi, ext, modifier, onOpenRecipe, onOpe
   const { iaAutorisee, pret } = useDroitsPearlOne();
   const menus = m || {};
   const lang = menus.lang;
-  // Jour choisi aux flèches ‹ › ; null = le jour donné par le parent (pilule de la semaine). Une autre
-  // pilule touchée reprend la main.
+  // Jour choisi aux flèches ‹ › ; null = le jour donné par le parent (pilule de la semaine). Toute pilule
+  // touchée, même celle déjà choisie, reprend la main.
   const [jourChoisi, setJourChoisi] = useState(null);
-  useEffect(() => setJourChoisi(null), [date]);
+  useEffect(() => setJourChoisi(null), [date, appui]);
   const aujourdhui = dateDe();
   const jourVu = jourChoisi || date || aujourdhui;
   const estAujourdhui = jourVu === aujourdhui;
   const veille = jourVoisin(jourVu, -1, aujourdhui);
   const lendemain = jourVoisin(jourVu, 1, aujourdhui);
+  // Jour des flèches différent de la pilule de la semaine : lien pour revenir au jour de la pilule.
+  const jourPilule = date || aujourdhui;
+  const horsPilule = !!jourChoisi && jourChoisi !== jourPilule;
+  const libelleJour = (d) =>
+    new Date(`${d}T12:00:00`).toLocaleDateString(lang || 'fr', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
   // Poids ajusté mais pas enregistré : jamais reporté sur un autre jour.
   const [brouillonPoids, setBrouillonPoids] = useState(null);
   useEffect(() => setBrouillonPoids(null), [jourVu]);
@@ -173,11 +183,7 @@ export function SuiviDuJour({ m, date, suivi, ext, modifier, onOpenRecipe, onOpe
                 {estAujourdhui ? t('suivi.aujourdhui') : t('suivi.ceJourLa')}
               </Text>
               <Text style={s.date} numberOfLines={1} accessibilityLiveRegion="polite">
-                {new Date(`${jourVu}T12:00:00`).toLocaleDateString(lang || 'fr', {
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long',
-                })}
+                {libelleJour(jourVu)}
               </Text>
             </View>
             <Rond
@@ -187,6 +193,21 @@ export function SuiviDuJour({ m, date, suivi, ext, modifier, onOpenRecipe, onOpe
               onPress={() => lendemain && setJourChoisi(lendemain)}
             />
           </View>
+          {horsPilule ? (
+            <TouchableOpacity
+              onPress={() => setJourChoisi(null)}
+              accessibilityRole="button"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              style={s.sdjRevenir}
+            >
+              <Text style={s.sdjRevenirTxt} numberOfLines={1}>
+                {t('suivi.revenirAuJour', {
+                  jour: libelleJour(jourPilule),
+                  defaultValue: 'Revenir au {{jour}}',
+                })}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
 
           {/* Jour passé : poids et eau de ce jour-là (oubli à compléter). */}
           {!estAujourdhui ? (
@@ -544,6 +565,8 @@ const s = creerStyles(() => ({
   sdjJour: { marginTop: ESPACE.l },
   sdjJourMilieu: { flex: 1, alignItems: 'center', marginHorizontal: ESPACE.s },
   sdjJourTitre: { fontWeight: '700', fontSize: 17, color: C.ink },
+  sdjRevenir: { alignSelf: 'center', marginTop: ESPACE.s },
+  sdjRevenirTxt: { fontSize: 14, fontWeight: '600', color: C.ink, textDecorationLine: 'underline' },
   sdjBloc: {
     marginTop: ESPACE.l,
     paddingTop: ESPACE.l,

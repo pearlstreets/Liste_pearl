@@ -116,6 +116,8 @@ export default function WeekPanel({
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
   const [sel, setSel] = useState(todayIdx);
+  // Pilules touchées (même la pilule déjà choisie) : le suivi du jour revient au jour de la pilule.
+  const [appuiJour, setAppuiJour] = useState(0);
   const [detail, setDetail] = useState(null);
 
   // Séances déjà faites cette semaine, par jour.
@@ -258,9 +260,20 @@ export default function WeekPanel({
       selected={i === sel}
       today={i === todayIdx}
       state={doneByDay[i] ? 'done' : trainAt(i) ? 'train' : 'rest'}
-      onPress={() => setSel(i)}
+      onPress={() => {
+        setSel(i);
+        setAppuiJour((n) => n + 1);
+      }}
     />
   ));
+
+  // Suivi du jour : « appui » transmis au volet (même pilule retouchée = retour à son jour), que le parent
+  // le relaie ou non.
+  const suiviRendu =
+    compact && typeof renderSuivi === 'function' && sel <= todayIdx ? renderSuivi(dates[sel], appuiJour) : null;
+  const suiviDuJour = React.isValidElement(suiviRendu)
+    ? React.cloneElement(suiviRendu, { appui: appuiJour })
+    : suiviRendu;
 
   // Menu ⋯ (vue Aujourd'hui) : actions rares de la carte, en feuille à libellés texte.
   const plus = (titre, actions) =>
@@ -534,7 +547,7 @@ export default function WeekPanel({
       ) : null}
       {avecSeance ? <MonteeCard /> : null}
       {/* Suivi du jour (humeur, repas, énergie) : jours passés et aujourd'hui, jamais un jour à venir. */}
-      {compact && typeof renderSuivi === 'function' && sel <= todayIdx ? renderSuivi(dates[sel]) : null}
+      {suiviDuJour}
       {avecNutrition ? (
         <>
           {avecSeance ? <View style={{ height: ESPACE.l }} /> : null}
