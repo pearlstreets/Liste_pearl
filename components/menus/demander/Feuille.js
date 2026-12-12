@@ -33,9 +33,13 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
     >
       <View style={s.grab} />
       <View style={s.head}>
-        <TexteEquilibre style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
-          {titre}
-        </TexteEquilibre>
+        {/* Le titre prend toute la place restante : la croix reste collée au bord droit, même quand le titre
+            équilibré est plus étroit que la ligne. */}
+        <View style={s.titreZone}>
+          <TexteEquilibre style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
+            {titre}
+          </TexteEquilibre>
+        </View>
         <TouchableOpacity
           onPress={onClose}
           accessibilityRole="button"
@@ -105,17 +109,17 @@ const s = creerStyles(() => ({
     marginBottom: 8,
   },
   head: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  titreZone: { flex: 1, marginRight: 12 },
   titre: {
-    flex: 1,
     fontSize: 20,
     fontWeight: '800',
     fontStyle: 'italic',
     letterSpacing: -0.2,
     lineHeight: 28,
     color: T.ink,
-    marginRight: 12,
   },
   fermer: {
+    alignSelf: 'flex-start',
     width: 44,
     height: 44,
     flexShrink: 0,
