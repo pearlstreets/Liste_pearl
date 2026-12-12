@@ -30,6 +30,8 @@ import { DeviceEventEmitter, AppState } from 'react-native';
 // liste a gauche, page ouverte a droite (voir le fichier).
 import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
 import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert, InteractionManager } from "react-native";
+import { recevoirUrl, lienEnAttente } from "../lib/liensUniversels";
+import { noterLancement } from "../services/avisStore";
 import { brancherLiensPearlStreets, ecouterConnexionPearlStreets, boutonVisible } from "../services/connexionPearlStreets";
 import { messageErreurPearlStreets } from "../components/auth/BoutonPearlStreets";
 import { StatusBar } from "expo-status-bar";
@@ -97,6 +99,16 @@ try {
   }).catch(() => {});
   Linking.addEventListener('url', (e) => { if (estLienPartage(e && e.url)) ouvrirDemandesPartage(); });
 } catch {}
+// Liens universels https://pearlstreets.com/list/... (recette, semaine, invitation) : l'onglet Menus s'ouvre
+// et prend la destination (lib/liensUniversels.js), au lancement comme app déjà ouverte.
+const ouvrirMenusDepuisLien = () => {
+  if (navRef.isReady() && lienEnAttente()) navRef.navigate('menus');
+};
+try {
+  Linking.getInitialURL().then((u) => { if (recevoirUrl(u)) ouvrirMenusDepuisLien(); }).catch(() => {});
+  Linking.addEventListener('url', (e) => { if (recevoirUrl(e && e.url)) ouvrirMenusDepuisLien(); });
+} catch {}
+noterLancement().catch(() => {});
 // Retour de l'app Pearl Streets (pearl-list://connexion-pearlstreets) : au
 // lancement comme app déjà ouverte (services/connexionPearlStreets.js).
 brancherLiensPearlStreets();
@@ -428,7 +440,7 @@ export default function App() {
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>

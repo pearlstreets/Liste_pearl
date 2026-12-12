@@ -10,6 +10,7 @@ import { photoSources } from '../../services/recipePhotos';
 import { useManifestVersion } from '../../services/photoManifest';
 import { COURSE_TINT, T } from './theme';
 import PhotoViewer from './PhotoViewer';
+import ImageCache from '../commun/ImageCache';
 import useT from './useT';
 
 const ICONE = {
@@ -102,7 +103,7 @@ const RecipeVisual = memo(function RecipeVisual({
         importantForAccessibility="no-hide-descendants"
       >
         {repli}
-        <Image
+        <ImageCache
           source={source}
           onError={onError}
           resizeMode="cover"
