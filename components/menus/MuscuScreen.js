@@ -1,27 +1,60 @@
 // Onglet Muscu : coach de musculation complet. Démarrage en un écran au premier lancement, puis quatre
-// volets (Ma semaine jour par jour, Programme, Progrès), les réglages, la séance en cours (lecteur paysage compris).
-// Moteur : lib/menus/muscu*.js.
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { View, ScrollView, StyleSheet, DeviceEventEmitter } from 'react-native';
+// volets (Aujourd'hui : séance, eau et suivi du jour ; Programme ; Nutrition ; Progrès), la roue des
+// réglages en haut à droite (la seule de l'onglet), la séance en cours (lecteur paysage compris).
+// Moteur : lib/menus/muscu*.js. Suivi du jour (humeur, repas, poids, eau) : lib/menus/suivi.js.
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  DeviceEventEmitter,
+} from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
 import { A, AskHost, KeyboardDoneBar, SegmentTabs, TextLink, ask } from './muscu/kit';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
-import ProgressPanel from './muscu/ProgressPanel';
 import WeekPanel from './muscu/WeekPanel';
-import WorkoutScreen from './muscu/WorkoutScreen';
 import BarreDemander from './demander/BarreDemander';
 import SelecteurPersonne from './personnes/SelecteurPersonne';
 import usePersonnes, { PERSONNE_REINIT } from './personnes/usePersonnes';
+import useSuivi from './suivi/useSuivi';
+import { SuiviDuJour } from './suivi/AujourdhuiScreen';
+import { useMenus } from './MenusContext';
 import { muscuComplete } from '../../lib/menus/muscu';
-import { takeMuscuResume } from '../../lib/menus/muscuResume';
+import { muscuResumeAtLaunch, takeMuscuResume } from '../../lib/menus/muscuResume';
+import { addEau } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
-import { TAILLES } from './theme';
+import { T, TAILLES } from './theme';
+import { RAYON, ESPACE } from '../ui/marche';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
-const TABS = ['semaine', 'programme', 'progres'];
+const TABS = ['aujourdhui', 'programme', 'nutrition', 'progres'];
+// Libellés existants (aucun renommé) : « Aujourd'hui » est celui de la semaine type du Programme.
+const LIBELLES = {
+  aujourdhui: 'muscu.v2_today',
+  programme: 'muscu.hub_tab_programme',
+  nutrition: 'muscu.hub_tab_nutrition',
+  progres: 'muscu.hub_tab_progres',
+};
+
+// Écrans lourds chargés à la première ouverture (séance et lecteur paysage, Progrès et ses graphiques).
+let WorkoutCharge = null;
+function WorkoutDiffere(props) {
+  if (!WorkoutCharge) WorkoutCharge = require('./muscu/WorkoutScreen').default;
+  const Ecran = WorkoutCharge;
+  return <Ecran {...props} />;
+}
+let ProgresCharge = null;
+function ProgresDiffere(props) {
+  if (!ProgresCharge) ProgresCharge = require('./muscu/ProgressPanel').default;
+  const Ecran = ProgresCharge;
+  return <Ecran {...props} />;
+}
 
 /** Bandeau discret quand l'appareil refuse durablement d'écrire (stockage plein) : « Réessayer ». */
 function SaveBanner() {
@@ -29,64 +62,92 @@ function SaveBanner() {
   if (!saveFailed) return null;
   return (
     <View style={s.banner} accessibilityRole="alert">
-      <TexteEquilibre style={[s.bannerTxt, { alignSelf: 'center' }]}>{t('muscu.planning_saveFailed')}</TexteEquilibre>
+      <TexteEquilibre style={[s.bannerTxt, { alignSelf: 'center' }]}>
+        {t('muscu.planning_saveFailed')}
+      </TexteEquilibre>
       <TextLink label={t('muscu.planning_retry')} onPress={retrySave} style={s.bannerBtn} />
     </View>
   );
 }
 
-function Hub({ settingsTick, p }) {
-  const { ready, t, profile, patchProfile, regenerate, program, active } = useMuscu();
+/** Squelette du premier chargement (fiche, programme et journal pas encore lus). */
+function Squelette() {
+  return (
+    <View
+      style={s.body}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      <View style={[s.squelette, { height: 44, marginTop: 0 }]} />
+      <View style={[s.squelette, { height: 160 }]} />
+      <View style={[s.squelette, { height: 96 }]} />
+    </View>
+  );
+}
+
+function Hub({ p, m }) {
+  const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe } =
+    useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
   // demande plus sexe, âge, taille ni poids).
   const started = muscuComplete(profile) || !!program;
-  const [tab, setTab] = useState('semaine');
+  const [tab, setTab] = useState('aujourdhui');
   const [settings, setSettings] = useState(false);
   // Démarrage : ouvert au premier lancement (section pas commencée) et gardé jusqu'à « C'est parti ».
   const [onboarding, setOnboarding] = useState(false);
-  // Fiche envoyée : le programme se crée dès que la fiche à jour (matériel compris) est dans le contexte.
-  const [building, setBuilding] = useState(false);
   const [workout, setWorkout] = useState(false);
   const scroll = useRef(null);
   // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
   const tabH = useContext(BottomTabBarHeightContext);
   const bottomPad = Math.max(60, (tabH || 0) + 24);
 
-  // Roue des réglages du haut de l'écran Menus (une seule roue) : ouvre les réglages Muscu.
-  // Seuls les appuis après l'ouverture de l'onglet comptent (pas la valeur déjà là au montage).
-  const tick0 = useRef(settingsTick);
-  useEffect(() => {
-    if (settingsTick !== tick0.current) setSettings(true);
-  }, [settingsTick]);
+  // Suivi du jour de la personne affichée (MENUS_SUIVI) : eau, poids, humeur, repas. La fiche et le journal
+  // Muscu viennent du contexte (à jour en mémoire), pas d'une seconde lecture.
+  const sv = useSuivi(true, p.personneId, p.lecture);
+  const extMuscu = useMemo(() => ({ muscu: profile, log }), [profile, log]);
+  const modifierSuivi = sv.modifier;
+  const jourSuivi = sv.suivi && sv.suivi.jours ? sv.suivi.jours[today] : null;
+  const eauSuivi = jourSuivi && Number.isFinite(jourSuivi.eau) ? jourSuivi.eau : undefined;
+  const suiviJour = useMemo(
+    () => ({
+      eau: eauSuivi,
+      ajouterEau: (delta, base) =>
+        Promise.resolve(modifierSuivi((x) => addEau(x, today, delta, base))).catch(() => {}),
+    }),
+    [eauSuivi, modifierSuivi, today]
+  );
+  const suiviPartage = useMemo(
+    () => ({ m, suivi: sv.suivi, modifier: modifierSuivi, lecture: !!p.lecture }),
+    [m, sv.suivi, modifierSuivi, p.lecture]
+  );
 
   useEffect(() => {
     if (ready && !started) setOnboarding(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
-  // Séance en cours au lancement de l'app (fermée, mise à jour, page rechargée) : rouverte une seule fois.
+  // Séance en cours au lancement de l'app (fermée, mise à jour, page rechargée) : rouverte une seule fois,
+  // pour la personne principale (la séance relue au lancement est la sienne). Une autre personne affichée
+  // ne consomme pas la reprise : elle reste due quand la personne principale revient.
+  const repriseFaite = useRef(false);
+  const etat = useRef({ active, started });
+  etat.current = { active, started };
   useEffect(() => {
-    if (!ready) return;
-    // Consommée dès le chargement, même sans séance (déjà enregistrée) : jamais rouverte plus tard.
-    if (takeMuscuResume() && active && started) setWorkout(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, active]);
-
-  useEffect(() => {
-    if (!building) return;
-    setBuilding(false);
-    // Programme déjà là (exercices changés, ajoutés, réordonnés) : on demande avant de le remplacer.
-    if (program) {
-      const regen = regenerate;
-      ask(t('muscu.hub_updateTitle'), t('muscu.av_hub_updateText'), [
-        { text: t('muscu.hub_keep'), style: 'cancel' },
-        { text: t('muscu.hub_update'), onPress: () => regen() },
-      ]);
-    } else regenerate();
-    setOnboarding(false);
-    setTab('semaine');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [building, profile]);
+    if (!ready || repriseFaite.current || p.personneId) return undefined;
+    repriseFaite.current = true;
+    let vivant = true;
+    Promise.resolve(muscuResumeAtLaunch())
+      .then(() => {
+        if (!vivant) return;
+        const { active: a, started: st } = etat.current;
+        // Consommée dès le chargement, même sans séance (déjà enregistrée) : jamais rouverte plus tard.
+        if (takeMuscuResume() && a && st) setWorkout(true);
+      })
+      .catch(() => {});
+    return () => {
+      vivant = false;
+    };
+  }, [ready, p.personneId]);
 
   const openTab = useCallback((x) => {
     setTab(x);
@@ -97,26 +158,87 @@ function Hub({ settingsTick, p }) {
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: true });
   }, []);
 
+  // Fiche envoyée : enregistrée, puis le programme est créé d'après la fiche à jour (rendue par patchProfile).
+  // Programme déjà là (exercices changés, ajoutés, réordonnés) : on demande avant de le remplacer.
   const finishOnboarding = useCallback(
     (patch) => {
-      patchProfile(patch);
-      setBuilding(true);
+      const fiche = patchProfile(patch) || patch || {};
+      if (program) {
+        ask(t('muscu.hub_updateTitle'), t('muscu.av_hub_updateText'), [
+          { text: t('muscu.hub_keep'), style: 'cancel' },
+          { text: t('muscu.hub_update'), onPress: () => regenerate(fiche) },
+        ]);
+      } else regenerate(fiche);
+      setOnboarding(false);
+      setTab('aujourdhui');
     },
-    [patchProfile]
+    [patchProfile, program, regenerate, t]
   );
 
-  // Personnes suivies et barre « Demander » en haut de l'écran (cachées par le lecteur de séance, qui couvre tout).
+  const renderSuivi = useCallback(
+    (date) =>
+      m ? (
+        <SuiviDuJour
+          m={m}
+          date={date}
+          suivi={sv.suivi}
+          ext={extMuscu}
+          modifier={modifierSuivi}
+          onOpenRecipe={onOpenRecipe}
+          onOpenTableau={() => openTab('progres')}
+        />
+      ) : null,
+    [m, sv.suivi, extMuscu, modifierSuivi, onOpenRecipe, openTab]
+  );
+
+  const avecRoue = ready && started && !onboarding;
+  // En-tête : titre, roue des réglages, personnes suivies et barre « Demander » (cachés par le lecteur de
+  // séance, qui couvre tout).
   const entete = (
     <View style={s.entete}>
+      <View style={s.titreRang}>
+        <Text style={s.titre} numberOfLines={1} accessibilityRole="header">
+          {t('muscu.hub_title')}
+        </Text>
+        {avecRoue ? (
+          <TouchableOpacity
+            onPress={() => setSettings((v) => !v)}
+            style={s.gear}
+            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+            accessibilityRole="button"
+            accessibilityLabel={t('settings.title')}
+            accessibilityState={{ selected: settings }}
+          >
+            <Ionicons name="settings-outline" size={22} color={T.ink} />
+          </TouchableOpacity>
+        ) : null}
+      </View>
       <SelecteurPersonne p={p} />
       <BarreDemander domaine="muscu" />
     </View>
   );
 
-  if (!ready) return <View style={s.fill}>{entete}</View>;
+  if (!ready) {
+    return (
+      <View style={s.fill}>
+        {entete}
+        <Squelette />
+      </View>
+    );
+  }
 
-  // Suivi en lecture seule (sans abonnement) et section jamais commencée : rien à montrer ni à saisir.
-  if (p.lecture && !started) return <View style={s.fill}>{entete}</View>;
+  // Suivi en lecture seule (sans abonnement) et section jamais commencée : rien à saisir, message centré.
+  if (p.lecture && !started) {
+    return (
+      <View style={s.fill}>
+        {entete}
+        <View style={s.vide}>
+          <Ionicons name="barbell-outline" size={32} color={A.faint} />
+          <TexteEquilibre style={s.videTxt}>{t('muscu.td_noProgram')}</TexteEquilibre>
+        </View>
+      </View>
+    );
+  }
 
   if (onboarding || !started) {
     return (
@@ -158,31 +280,48 @@ function Hub({ settingsTick, p }) {
             value={tab}
             onChange={openTab}
             style={s.seg}
-            tabs={TABS.map((x) => ({ key: x, label: t(`muscu.hub_tab_${x}`) }))}
+            tabs={TABS.map((x) => ({ key: x, label: t(LIBELLES[x]) }))}
           />
         </View>
         <View style={s.body}>
           <SaveBanner />
-          {tab === 'semaine' ? (
-            <WeekPanel onOpenWorkout={openWorkout} onScrollTop={scrollTop} />
+          {tab === 'aujourdhui' ? (
+            <WeekPanel
+              vue="aujourdhui"
+              onOpenWorkout={openWorkout}
+              onScrollTop={scrollTop}
+              suiviJour={suiviJour}
+              renderSuivi={renderSuivi}
+            />
           ) : null}
           {tab === 'programme' ? <ProgramPanel /> : null}
-          {tab === 'progres' ? <ProgressPanel /> : null}
+          {/* Nutrition montée seulement quand son volet est affiché. */}
+          {tab === 'nutrition' ? (
+            <WeekPanel
+              vue="nutrition"
+              onOpenWorkout={openWorkout}
+              onScrollTop={scrollTop}
+              suiviJour={suiviJour}
+            />
+          ) : null}
+          {tab === 'progres' ? <ProgresDiffere suivi={suiviPartage} /> : null}
         </View>
       </ScrollView>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
       {workout ? (
         <View style={StyleSheet.absoluteFill}>
-          <WorkoutScreen onClose={() => setWorkout(false)} />
+          <WorkoutDiffere onClose={() => setWorkout(false)} />
         </View>
       ) : null}
     </View>
   );
 }
 
-export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
+export default function MuscuScreen({ onOpenRecipe }) {
   const p = usePersonnes();
+  // Données de Menus (plan, recettes) pour le suivi du jour : un seul fournisseur, monté par l'onglet.
+  const m = useMenus();
   // Réinitialisation d'une personne (réglages) : la section repart de zéro, sans rien de l'ancienne en mémoire.
   const [epoque, setEpoque] = useState(0);
   useEffect(() => {
@@ -200,7 +339,7 @@ export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
       lecture={p.lecture}
     >
       <KeyboardDoneBar />
-      <Hub settingsTick={settingsTick} p={p} />
+      <Hub p={p} m={m} />
       <AskHost />
     </MuscuProvider>
   );
@@ -209,7 +348,35 @@ export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
 const s = creerStyles(() => ({
   fill: { flex: 1, backgroundColor: A.bg },
   // Même marge que l'en-tête des Menus, 8 sous le segment (comme entre le haut et le segment).
-  entete: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
+  entete: { paddingHorizontal: TAILLES.marge, paddingTop: 4 },
+  titreRang: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: TAILLES.icone,
+    marginBottom: 4,
+  },
+  titre: {
+    flex: 1,
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '800',
+    letterSpacing: -0.6,
+    color: A.ink,
+  },
+  // Roue des réglages : même aspect que celle de l'écran Menus.
+  gear: {
+    width: TAILLES.icone,
+    height: TAILLES.icone,
+    borderRadius: TAILLES.icone / 2,
+    backgroundColor: T.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  squelette: { borderRadius: RAYON.carte, backgroundColor: A.rest, marginTop: ESPACE.m },
+  vide: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: ESPACE.xl },
+  videTxt: { fontSize: 15, color: A.muted, textAlign: 'center', marginTop: ESPACE.m },
   scroll: { flexGrow: 1 },
   segWrap: {
     backgroundColor: A.bg,

@@ -315,6 +315,8 @@ export function MuscuProvider({
       clearTimeout(waterTimer.current);
       waterTimer.current = null;
       persist('muscu', sv.muscu, next);
+      // Fiche à jour rendue : un appel qui suit (regenerate) part de la fiche réelle, sans attendre le rendu.
+      return next;
     },
     [persist, sv]
   );
@@ -429,6 +431,12 @@ export function MuscuProvider({
   const regenerate = useCallback(
     (over = {}) => {
       const p = { ...profile, ...over };
+      // Matériel de la maison changé dans `over` (fiche tout juste envoyée) : inventaire recalculé ici, celui
+      // du rendu précédent serait périmé.
+      const ow =
+        p.home === profile.home
+          ? owned
+          : { salle: ownedAt('salle'), maison: ownedAt('maison', p.home) };
       return setProgram(
         buildProgram({
           days: p.trainDays || 3,
@@ -438,7 +446,7 @@ export function MuscuProvider({
           focus: p.focus,
           gymDays: p.gymDays,
           trainMin: p.trainMin,
-          owned,
+          owned: ow,
         })
       );
     },

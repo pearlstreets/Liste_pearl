@@ -5,6 +5,7 @@ import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } 
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '../../ui/IoniconsSens';
+import { useTranslation } from 'react-i18next';
 import useT from '../useT';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
@@ -32,6 +33,7 @@ import {
 import { ESPACE } from '../../ui/marche';
 import {
   SOMMEIL_DEFAUT,
+  defaultSuivi,
   dateDe,
   decaler,
   contexteJour,
@@ -217,7 +219,9 @@ export default function AujourdhuiScreen({
         <Carte style={s.demi}>
           <Etiquette>{t('suivi.eau')}</Etiquette>
           <Text style={s.valeurPetite}>{t('suivi.verres', { count: jour.eau, n: jour.eau })}</Text>
-          <TexteEquilibre style={s.aide}>{t('suivi.objectifVerres', { n: objectifs.eauVerres })}</TexteEquilibre>
+          <TexteEquilibre style={s.aide}>
+            {t('suivi.objectifVerres', { n: objectifs.eauVerres })}
+          </TexteEquilibre>
           <View style={[s.ligne, { marginTop: ESPACE.m }]}>
             <Rond
               icone="remove"
@@ -287,7 +291,9 @@ export default function AujourdhuiScreen({
           ['lipides', tot.lip, objectifs.lip],
         ].map(([cle, g, vise]) => (
           <View key={cle} style={s.macro}>
-            <Text style={s.macroNom} numberOfLines={1}>{t(`suivi.${cle}`)}</Text>
+            <Text style={s.macroNom} numberOfLines={1}>
+              {t(`suivi.${cle}`)}
+            </Text>
             <BarreFine valeur={g} max={vise || Math.max(g, 1)} couleur={C.muted} />
             <Text style={s.macroVal} numberOfLines={1}>
               {vise
@@ -302,7 +308,9 @@ export default function AujourdhuiScreen({
       {/* Repas du jour */}
       <Carte>
         <Titre>{t('suivi.repasDuJour')}</Titre>
-        {prevus.length === 0 ? <TexteEquilibre style={s.aide}>{t('suivi.aucunRepasPrevu')}</TexteEquilibre> : null}
+        {prevus.length === 0 ? (
+          <TexteEquilibre style={s.aide}>{t('suivi.aucunRepasPrevu')}</TexteEquilibre>
+        ) : null}
         {prevus.map((meal) => {
           const on = repasMange(suivi, date, `menu:${meal.key}`, meal.recipeId);
           const r = recetteDe(meal.recipeId);
@@ -337,7 +345,9 @@ export default function AujourdhuiScreen({
                 {r.titre || t('suivi.repasLibre')}
               </Text>
             </View>
-            <Text style={s.repasKcal} numberOfLines={1}>{t('suivi.kcalN', { n: r.kcal })}</Text>
+            <Text style={s.repasKcal} numberOfLines={1}>
+              {t('suivi.kcalN', { n: r.kcal })}
+            </Text>
             <TouchableOpacity
               onPress={() => modifier((x) => retirerRepas(x, date, r.id))}
               accessibilityRole="button"
@@ -384,7 +394,9 @@ export default function AujourdhuiScreen({
             </TexteEquilibre>
           </View>
         ) : (
-          <TexteEquilibre style={s.aide}>{entrainement ? t('suivi.seancePrevue') : t('suivi.repos')}</TexteEquilibre>
+          <TexteEquilibre style={s.aide}>
+            {entrainement ? t('suivi.seancePrevue') : t('suivi.repos')}
+          </TexteEquilibre>
         )}
         <View style={s.boutons}>
           {jour.seance.source !== 'muscu' ? (
@@ -477,6 +489,326 @@ export default function AujourdhuiScreen({
   );
 }
 
+/**
+ * Carte repliable « Mon suivi du jour » de l'onglet Muscu (volet Aujourd'hui) : humeur, nuit, énergie, repas
+ * du jour à cocher, ajout d'un repas (saisie ou photo), séance notée à la main, ce qui a été accompli et la
+ * série. Mêmes données et mêmes écritures que l'écran Aujourd'hui (MENUS_SUIVI) ; le poids et l'eau sont
+ * dans Muscu (Progrès, carte Eau). L'état (suivi, ext, modifier) vient du parent (useSuivi), rien n'est relu ici.
+ * date : 'AAAA-MM-JJ' (jamais un jour à venir). onOpenTableau : graphiques (volet Progrès).
+ */
+export function SuiviDuJour({ m, date, suivi, ext, modifier, onOpenRecipe, onOpenTableau }) {
+  const t = useT();
+  // Libellé de la photo du repas : clé hors du namespace « menus » (photo.repasBouton).
+  const { t: tRacine } = useTranslation();
+  const [ouvert, setOuvert] = useState(false);
+  const [ajout, setAjout] = useState(false);
+  const [photo, setPhoto] = useState(false);
+  const { iaAutorisee, pret } = useDroitsPearlOne();
+  const menus = m || {};
+  const lang = menus.lang;
+  const jourVu = date || dateDe();
+  const suiviSur = suivi || defaultSuiviVide;
+  const extSur = ext || EXT_VIDE;
+  const ecrire = useCallback(
+    (fn) => (typeof modifier === 'function' ? modifier(fn) : Promise.resolve(null)),
+    [modifier]
+  );
+
+  const recetteDe = useCallback(
+    (id) =>
+      menus.recipeById && typeof menus.recipeById.get === 'function'
+        ? menus.recipeById.get(id)
+        : null,
+    [menus.recipeById]
+  );
+  const opts = useMemo(
+    () => ({ muscu: extSur.muscu, log: extSur.log, plan: menus.plan, recetteDe }),
+    [extSur, menus.plan, recetteDe]
+  );
+  const ctx = useMemo(() => contexteJour(suiviSur, jourVu, opts), [suiviSur, jourVu, opts]);
+  const { jour, objectifs, entrainement, prevus, acc } = ctx;
+  const tot = useMemo(() => totauxJour(jour), [jour]);
+  // Série calculée seulement carte ouverte (jusqu'à 120 jours relus) ; repliée, le résumé s'en passe.
+  const serie = useMemo(
+    () => (ouvert ? serieJours((d) => contexteJour(suiviSur, d, opts).acc.reussi, jourVu, 120) : 0),
+    [ouvert, suiviSur, jourVu, opts]
+  );
+  const offerGoal = useProposal(`suivi-jour:${jourVu}`, !!acc.reussi && jourVu === dateDe());
+
+  const sommeil = jour.sommeilH !== undefined ? jour.sommeilH : SOMMEIL_DEFAUT;
+  const accompagnement = (meal) => (menus.recipeById ? mealSide(meal, menus.recipeById) : null);
+  const basculer = (meal) => {
+    const r = recetteDe(meal.recipeId);
+    const titre = menus.texts ? menus.texts.recipeTitle(meal.recipeId) : '';
+    ecrire((x) => basculerRepas(x, jourVu, repasDuPlan(meal, r, titre, accompagnement(meal))));
+  };
+  const libres = jour.repas.filter((r) => r.source === 'libre');
+  const manges = prevus.filter((x) =>
+    repasMange(suiviSur, jourVu, `menu:${x.key}`, x.recipeId)
+  ).length;
+  const fiche = extSur.muscu;
+  const minutesSeance = fiche && fiche.trainMin ? fiche.trainMin : 45;
+
+  return (
+    <Carte style={s.sdjCarte}>
+      <TouchableOpacity
+        onPress={() => setOuvert((v) => !v)}
+        activeOpacity={0.75}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: ouvert }}
+        style={s.sdjTete}
+      >
+        <View style={{ flex: 1 }}>
+          <Titre style={{ marginBottom: 0 }}>
+            {t('suivi.monSuiviDuJour', 'Mon suivi du jour')}
+          </Titre>
+          <Text style={s.aide} numberOfLines={1}>
+            {t('suivi.kcalSur', { mange: tot.kcal, vise: objectifs.kcal })}
+            {prevus.length ? ` · ${t('suivi.accRepas', { x: manges, y: prevus.length })}` : ''}
+          </Text>
+        </View>
+        <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={20} color={C.muted} />
+      </TouchableOpacity>
+
+      {ouvert ? (
+        <View>
+          <Etiquette style={s.sdjEtiquette}>{t('suivi.humeur')}</Etiquette>
+          <View style={s.visages}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <TouchableOpacity
+                key={n}
+                onPress={() => ecrire((x) => setHumeur(x, jourVu, jour.humeur === n ? null : n))}
+                accessibilityRole="button"
+                accessibilityState={{ selected: jour.humeur === n }}
+                accessibilityLabel={t(`suivi.humeur${n}`)}
+              >
+                <Visage n={n} on={jour.humeur === n} taille={40} />
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <View style={[s.ligne, s.sdjBloc]}>
+            <View style={{ flex: 1 }}>
+              <Etiquette style={{ marginBottom: 0 }}>{t('suivi.nuit')}</Etiquette>
+              <Text style={s.valeurPetite}>{heures(sommeil, t)}</Text>
+              <TexteEquilibre style={s.aide}>
+                {jour.sommeilH !== undefined ? t('suivi.nuitNotee') : t('suivi.nuitParDefaut')}
+              </TexteEquilibre>
+            </View>
+            <Rond
+              icone="remove"
+              label={t('suivi.moinsDemiHeure')}
+              disabled={sommeil <= 0}
+              onPress={() => ecrire((x) => setSommeil(x, jourVu, sommeil - 0.5))}
+            />
+            <View style={{ width: ESPACE.s }} />
+            <Rond
+              icone="add"
+              label={t('suivi.plusDemiHeure')}
+              onPress={() => ecrire((x) => setSommeil(x, jourVu, sommeil + 0.5))}
+            />
+          </View>
+
+          <View style={s.sdjBloc}>
+            <Etiquette>{t('suivi.energie')}</Etiquette>
+            <View style={{ flexDirection: 'row' }}>
+              <BarreFine valeur={tot.kcal} max={objectifs.kcal} hauteur={6} />
+            </View>
+            {[
+              ['proteines', tot.prot, objectifs.prot],
+              ['glucides', tot.gluc, objectifs.gluc],
+              ['lipides', tot.lip, objectifs.lip],
+            ].map(([cle, g, vise]) => (
+              <View key={cle} style={s.macro}>
+                <Text style={s.macroNom} numberOfLines={1}>
+                  {t(`suivi.${cle}`)}
+                </Text>
+                <BarreFine valeur={g} max={vise || Math.max(g, 1)} couleur={C.muted} />
+                <Text style={s.macroVal} numberOfLines={1}>
+                  {vise
+                    ? t('suivi.gSur', { g: Math.round(g), vise })
+                    : t('suivi.g', { g: Math.round(g) })}
+                </Text>
+              </View>
+            ))}
+            {tot.n > 0 ? (
+              <TexteEquilibre style={s.note}>{t('suivi.estimation')}</TexteEquilibre>
+            ) : null}
+          </View>
+
+          <View style={s.sdjBloc}>
+            <Etiquette>{t('suivi.repasDuJour')}</Etiquette>
+            {prevus.length === 0 ? (
+              <TexteEquilibre style={s.aide}>{t('suivi.aucunRepasPrevu')}</TexteEquilibre>
+            ) : null}
+            {prevus.map((meal) => {
+              const on = repasMange(suiviSur, jourVu, `menu:${meal.key}`, meal.recipeId);
+              const r = recetteDe(meal.recipeId);
+              const side = accompagnement(meal);
+              return (
+                <View key={meal.key} style={s.repas}>
+                  <Coche on={on} onPress={() => basculer(meal)} label={t('suivi.mange')} />
+                  <TouchableOpacity
+                    style={{ flex: 1, marginStart: 12 }}
+                    onPress={() => onOpenRecipe && onOpenRecipe(meal.recipeId, meal.key)}
+                    accessibilityRole="button"
+                  >
+                    <Text style={s.repasCreneau}>{t(`slot.${meal.slot}`)}</Text>
+                    <Text style={[s.repasTitre, on && s.repasFait]} numberOfLines={2}>
+                      {menus.texts ? menus.texts.recipeTitle(meal.recipeId) : ''}
+                    </Text>
+                  </TouchableOpacity>
+                  <Text style={s.repasKcal} numberOfLines={1}>
+                    {t('suivi.kcalN', {
+                      n: Math.round((Number(r && r.kcal) || 0) + (Number(side && side.kcal) || 0)),
+                    })}
+                  </Text>
+                </View>
+              );
+            })}
+            {libres.map((r) => (
+              <View key={r.id} style={s.repas}>
+                <Coche on />
+                <View style={{ flex: 1, marginStart: 12 }}>
+                  <Text style={s.repasCreneau}>{t('suivi.ajoute')}</Text>
+                  <Text style={s.repasTitre} numberOfLines={2}>
+                    {r.titre || t('suivi.repasLibre')}
+                  </Text>
+                </View>
+                <Text style={s.repasKcal} numberOfLines={1}>
+                  {t('suivi.kcalN', { n: r.kcal })}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => ecrire((x) => retirerRepas(x, jourVu, r.id))}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('suivi.retirer')}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  style={{ marginStart: ESPACE.m }}
+                >
+                  <Ionicons name="close" size={18} color={C.faint} />
+                </TouchableOpacity>
+              </View>
+            ))}
+            <View style={s.boutons}>
+              <Bouton
+                blanc
+                petit
+                icone="add"
+                label={t('suivi.ajouterRepas')}
+                onPress={() => setAjout(true)}
+                style={{ marginTop: ESPACE.m, marginEnd: ESPACE.m }}
+              />
+              <Bouton
+                blanc
+                petit
+                icone="camera-outline"
+                label={tRacine('photo.repasBouton')}
+                onPress={() => setPhoto(true)}
+                style={{ marginTop: ESPACE.m }}
+              />
+            </View>
+          </View>
+
+          {/* Séance notée à la main (sport hors Muscu) : la séance terminée dans Muscu est reprise d'elle-même. */}
+          {jour.seance.source !== 'muscu' ? (
+            <View style={s.sdjBloc}>
+              <Etiquette>{t('suivi.seanceDuJour')}</Etiquette>
+              <TexteEquilibre style={s.aide}>
+                {jour.seance.faite
+                  ? jour.seance.minutes
+                    ? t('suivi.seanceFaiteMin', { n: jour.seance.minutes })
+                    : t('suivi.seanceFaite')
+                  : entrainement
+                    ? t('suivi.seancePrevue')
+                    : t('suivi.repos')}
+              </TexteEquilibre>
+              <View style={s.boutons}>
+                <Bouton
+                  petit
+                  blanc
+                  label={jour.seance.faite ? t('suivi.annulerSeance') : t('suivi.marquerSeance')}
+                  onPress={() =>
+                    ecrire((x) =>
+                      setSeance(
+                        x,
+                        jourVu,
+                        jour.seance.faite ? null : { faite: true, minutes: minutesSeance }
+                      )
+                    )
+                  }
+                  style={{ marginTop: ESPACE.m }}
+                />
+              </View>
+            </View>
+          ) : null}
+
+          <View style={s.sdjBloc}>
+            <Etiquette>{t('suivi.accompli')}</Etiquette>
+            {acc.items.map((it) => (
+              <View key={it.cle} style={s.acc}>
+                <Coche on={it.ok} taille={22} />
+                <Text style={[s.accTxt, !it.ok && { color: C.muted }]}>
+                  {it.cle === 'repas'
+                    ? prevus.length
+                      ? t('suivi.accRepas', { x: manges, y: prevus.length })
+                      : t('suivi.accRepasLibre', { count: it.x, n: it.x })
+                    : it.cle === 'seance' && it.repos
+                      ? t('suivi.accRepos')
+                      : t(`suivi.acc_${it.cle}`)}
+                </Text>
+              </View>
+            ))}
+            <View style={s.serie}>
+              <Text style={s.serieN}>{serie}</Text>
+              <Text style={s.serieTxt}>{t('suivi.serie', { count: serie })}</Text>
+            </View>
+            <TexteEquilibre style={s.note}>{t('suivi.serieAide')}</TexteEquilibre>
+            {offerGoal ? (
+              <ShareLink
+                label={t('viral.goalShare')}
+                message={progressShareText({
+                  message: t('viral.goalMsg'),
+                  signature: t('share.signature'),
+                })}
+                style={{ marginTop: 12 }}
+              />
+            ) : null}
+          </View>
+
+          {onOpenTableau ? (
+            <Bouton
+              blanc
+              petit
+              icone="stats-chart-outline"
+              label={t('suivi.voirTableau')}
+              onPress={onOpenTableau}
+              style={{ marginTop: ESPACE.l }}
+            />
+          ) : null}
+        </View>
+      ) : null}
+
+      <AjoutRepas
+        visible={ajout}
+        m={menus}
+        onClose={() => setAjout(false)}
+        onAjouter={(r) => ecrire((x) => ajouterRepas(x, jourVu, r))}
+      />
+      <RepasPhoto
+        visible={photo}
+        onClose={() => setPhoto(false)}
+        langue={lang}
+        membre={iaAutorisee && pret}
+        onAjouter={(r) => ecrire((x) => ajouterRepas(x, jourVu, r))}
+        onSaisieManuelle={() => setAjout(true)}
+      />
+    </Carte>
+  );
+}
+
+const EXT_VIDE = { muscu: null, log: [] };
+const defaultSuiviVide = defaultSuivi();
+
 const s = creerStyles(() => ({
   fill: { flex: 1 },
   page: { paddingHorizontal: TAILLES.marge, paddingTop: 16 },
@@ -539,4 +871,13 @@ const s = creerStyles(() => ({
     fontVariant: ['tabular-nums'],
   },
   serieTxt: { fontSize: 15, color: C.muted, flex: 1 },
+  sdjCarte: { marginTop: ESPACE.m },
+  sdjTete: { flexDirection: 'row', alignItems: 'center' },
+  sdjEtiquette: { marginTop: ESPACE.l },
+  sdjBloc: {
+    marginTop: ESPACE.l,
+    paddingTop: ESPACE.l,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: C.border,
+  },
 }));
