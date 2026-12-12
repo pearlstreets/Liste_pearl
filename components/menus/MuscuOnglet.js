@@ -1,13 +1,12 @@
 // Onglet Muscu du bas (à droite de Menus) : la section Muscu, sortie du segment de Menus. Mêmes données que
-// Menus (MenusPartage : un seul fournisseur), même roue des réglages Muscu en haut à droite. Une recette
+// Menus (MenusPartage : un seul fournisseur) ; la roue des réglages Muscu est dans l'en-tête de MuscuScreen. Une recette
 // ouverte depuis Muscu (Nutrition) s'ouvre par-dessus cet onglet ; « Composer » (OUVRIR_SEGMENT) ouvre Menus
 // sur le bon segment.
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, TouchableOpacity, BackHandler, StyleSheet, DeviceEventEmitter } from 'react-native';
+import { View, BackHandler, StyleSheet, DeviceEventEmitter } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
-import { T, TAILLES } from './theme';
+import { T } from './theme';
 import { ErrorBox, Loading } from './ui';
 import { useMenus } from './MenusContext';
 import { AvecMenus } from './MenusPartage';
@@ -24,8 +23,6 @@ function Contenu({ navigation }) {
   const t = useT();
   const m = useMenus();
   const focused = useIsFocused();
-  // Roue des réglages : ouvre les réglages Muscu (compteur d'appuis, comme avant dans Menus).
-  const [reglages, setReglages] = useState(0);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'recipeEdit',id}
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
@@ -76,19 +73,8 @@ function Contenu({ navigation }) {
   const top = stack[stack.length - 1];
   return (
     <View style={s.fill}>
-      <View style={s.header}>
-        <TouchableOpacity
-          onPress={() => setReglages((n) => n + 1)}
-          style={s.gear}
-          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-          accessibilityRole="button"
-          accessibilityLabel={t('settings.title')}
-        >
-          <Ionicons name="settings-outline" size={22} color={T.ink} />
-        </TouchableOpacity>
-      </View>
       <View style={s.fill}>
-        <MuscuScreen onOpenRecipe={openRecipe} settingsTick={reglages} />
+        <MuscuScreen onOpenRecipe={openRecipe} />
       </View>
       {top ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: T.bg }]}>
@@ -125,17 +111,4 @@ export default function MuscuOnglet({ navigation }) {
 const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
   fill: { flex: 1 },
-  // Même place que la roue de l'écran Menus : alignée sur la marge du contenu, en haut à droite.
-  header: { paddingHorizontal: TAILLES.marge, paddingTop: 4 },
-  gear: {
-    alignSelf: 'flex-end',
-    width: TAILLES.icone,
-    height: TAILLES.icone,
-    borderRadius: TAILLES.icone / 2,
-    backgroundColor: T.card,
-    borderWidth: 1,
-    borderColor: T.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 }));

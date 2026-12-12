@@ -5,7 +5,7 @@
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Stepper } from '../ui';
+import { Stepper, GhostButton } from '../ui';
 import { useMuscu } from './MuscuContext';
 import {
   Card,
@@ -20,6 +20,8 @@ import {
   ask,
 } from './kit';
 import ExercisePicker from './ExercisePicker';
+import MaterielManquant, { useSportPrefs } from './MaterielManquant';
+import { materielManquant } from '../../../lib/menus/sport';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import {
@@ -92,6 +94,20 @@ export default function ProgramPanel() {
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
   const [openW, setOpenW] = useState(null);
+  // Matériel manquant (aussi dans les réglages) : nombre affiché sur le lien, détail dans une feuille.
+  const [sport] = useSportPrefs();
+  const [materielOpen, setMaterielOpen] = useState(false);
+  const nbManquants = useMemo(() => {
+    try {
+      return materielManquant({
+        place: profile && profile.place,
+        home: profile && profile.home,
+        souhaite: sport && sport.souhaite,
+      }).length;
+    } catch {
+      return 0;
+    }
+  }, [profile, sport]);
 
   const confirmRegenerate = useCallback(() => {
     ask(t('muscu.pg_regenTitle'), t('muscu.pg_regenText'), [
@@ -349,9 +365,41 @@ export default function ProgramPanel() {
             onPress={() => setEditing((v) => !v)}
           />
         ) : null}
-        <TextLink label={t('muscu.pg_regenerate')} onPress={confirmRegenerate} />
-        <TextLink label={t('muscu.pg_library')} onPress={() => setPicker('browse')} />
+        <GhostButton
+          label={t('muscu.pg_library')}
+          icon="search"
+          onPress={() => setPicker('browse')}
+        />
+        {nbManquants > 0 ? (
+          <GhostButton
+            label={t('muscu.pg_materielManquant', {
+              n: nbManquants,
+              defaultValue: 'Matériel manquant ({{n}})',
+            })}
+            icon="cart-outline"
+            onPress={() => setMaterielOpen(true)}
+          />
+        ) : null}
+        <GhostButton
+          label={t('muscu.pg_regenerate')}
+          icon="refresh"
+          danger
+          onPress={confirmRegenerate}
+        />
       </View>
+
+      <Sheet
+        visible={materielOpen}
+        onClose={() => setMaterielOpen(false)}
+        title={t('muscu.pg_materielTitre', 'Matériel manquant')}
+        full
+      >
+        {materielOpen ? (
+          <View style={{ paddingBottom: 24 }}>
+            <MaterielManquant profile={profile} t={t} />
+          </View>
+        ) : null}
+      </Sheet>
 
       <Sheet
         visible={!!editItem}
@@ -567,7 +615,14 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.s,
   },
   addTxt: { ...TYPO.boutonPetit, color: A.greenText, marginLeft: ESPACE.s },
-  links: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.xl },
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    columnGap: ESPACE.l,
+    marginTop: ESPACE.xl,
+  },
   emptyCard: { alignItems: 'center', paddingVertical: ESPACE.xxl, paddingHorizontal: ESPACE.xl },
   emptyTitle: { ...TYPE.h2, textAlign: 'center' },
   emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.xl },

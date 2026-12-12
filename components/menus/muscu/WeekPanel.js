@@ -2,6 +2,8 @@
 import { MARCHE, RAYON, TYPO, ESPACE } from '../../ui/marche';// Volet « Ma semaine » de la section Muscu : les 7 jours comme la semaine des recettes, et pour le jour choisi
 // tout ce qu'il y a à faire, dans l'ordre : la séance (exercices, séries, répétitions, charge) ou le repos, puis
 // la journée heure par heure (réveil, repas en grammes, séance, coucher). Rendu dans le ScrollView de MuscuScreen.
+// vue : 'semaine' (tout, comme avant), 'aujourdhui' (séance, eau, montée et suivi du jour, sans la nutrition ;
+// les actions rares de la séance passent dans un menu ⋯) ou 'nutrition' (les 7 jours et la nutrition du jour).
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -75,8 +77,17 @@ const DayPill = memo(function DayPill({ label, selected, today, state, onPress, 
   );
 });
 
-export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
+export default function WeekPanel({
+  onOpenWorkout,
+  onScrollTop,
+  vue = 'semaine',
+  suiviJour,
+  renderSuivi,
+}) {
   const rangee = useRangeeSens();
+  const compact = vue === 'aujourdhui';
+  const avecSeance = vue !== 'nutrition';
+  const avecNutrition = vue !== 'aujourdhui';
   const {
     t,
     profile,
@@ -229,7 +240,15 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
 
   // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos).
   const waterGoal = waterGoalL(profile, isTrainDay);
-  const glasses = waterOf(profile, today);
+  // Une source pour l'eau : le suivi du jour d'abord (MENUS_SUIVI), sinon la fiche Muscu ; chaque appui écrit
+  // dans les deux (aucune des deux n'est retirée).
+  const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
+  const glasses = eauSuivi !== null ? eauSuivi : waterOf(profile, today);
+  const changerEau = (delta) => {
+    if (delta < 0 && glasses <= 0) return;
+    addWaterGlass(delta);
+    if (suiviJour && typeof suiviJour.ajouterEau === 'function') suiviJour.ajouterEau(delta, glasses);
+  };
 
   const pills = Array.from({ length: 7 }, (_, i) => (
     <DayPill
@@ -242,6 +261,21 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
       onPress={() => setSel(i)}
     />
   ));
+
+  // Menu ⋯ (vue Aujourd'hui) : actions rares de la carte, en feuille à libellés texte.
+  const plus = (titre, actions) =>
+    compact && actions.length ? (
+      <View style={s.plus}>
+        <IconBtn
+          name="ellipsis-horizontal"
+          size={36}
+          label={t('muscu.wk_plus', "Plus d'actions")}
+          onPress={() =>
+            ask(titre, undefined, [{ text: t('muscu.wk_cancel'), style: 'cancel' }, ...actions])
+          }
+        />
+      </View>
+    ) : null;
 
   let sessionBlock = null;
   if (isToday && active) {
@@ -314,14 +348,21 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
       </Card>
     );
   } else if (session) {
+    const actionsPlus = [];
+    if (missed)
+      actionsPlus.push({ text: t('muscu.planning_skip'), onPress: () => skipSession(dates[sel]) });
+    if (pair && pair.to === sel) actionsPlus.push({ text: t('muscu.planning_unskip'), onPress: unmove });
     sessionBlock = (
       <Card style={s.card}>
-        <Text style={TYPE.label}>
+        {plus(dayName(session), actionsPlus)}
+        <Text style={[TYPE.label, compact && actionsPlus.length ? s.avecPlus : null]}>
           {isPast
             ? t('muscu.wk_missed')
             : t('muscu.wk_sessionAt', { hour: hourLabel(profile.trainHour * 60) })}
         </Text>
-        <Text style={s.sessionName}>{dayName(session)}</Text>
+        <Text style={[s.sessionName, compact && actionsPlus.length ? s.avecPlus : null]}>
+          {dayName(session)}
+        </Text>
         <Text style={s.sessionMeta}>
           {t('muscu.wk_sessionMeta', {
             // Même durée que Programme et la journée heure par heure (durée estimée de la séance).
@@ -371,14 +412,14 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
             style={s.btn}
           />
         ) : null}
-        {missed ? (
+        {missed && !compact ? (
           <TextLink
             label={t('muscu.planning_skip')}
             onPress={() => skipSession(dates[sel])}
             style={s.anyway}
           />
         ) : null}
-        {pair && pair.to === sel ? (
+        {pair && pair.to === sel && !compact ? (
           <TextLink label={t('muscu.planning_unskip')} onPress={unmove} style={s.anyway} />
         ) : null}
       </Card>
@@ -406,10 +447,21 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
       </Card>
     );
   } else {
+    const entrainerQuandMeme = () => {
+      start(nextDay(program, log));
+      onOpenWorkout();
+    };
+    const peutForcer = isToday && !!program && program.days.length > 0;
     sessionBlock = (
       <Card style={s.card}>
-        <Text style={TYPE.label}>{t('muscu.av_today_recovery')}</Text>
-        <TexteEquilibre style={s.sessionName}>
+        {plus(
+          t('muscu.av_today_recovery'),
+          peutForcer ? [{ text: t('muscu.av_today_trainAnyway'), onPress: entrainerQuandMeme }] : []
+        )}
+        <Text style={[TYPE.label, compact && peutForcer ? s.avecPlus : null]}>
+          {t('muscu.av_today_recovery')}
+        </Text>
+        <TexteEquilibre style={[s.sessionName, compact && peutForcer ? s.avecPlus : null]}>
           {isToday ? t('muscu.av_today_restSub') : t('muscu.planning_restSub')}
         </TexteEquilibre>
         <View style={{ marginTop: 6 }}>
@@ -428,13 +480,10 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
           />
           <InfoLine label={t('muscu.av_today_walk')} value={t('muscu.av_today_walkVal')} />
         </View>
-        {isToday && program && program.days.length ? (
+        {peutForcer && !compact ? (
           <TextLink
             label={t('muscu.av_today_trainAnyway')}
-            onPress={() => {
-              start(nextDay(program, log));
-              onOpenWorkout();
-            }}
+            onPress={entrainerQuandMeme}
             style={s.anyway}
           />
         ) : null}
@@ -451,8 +500,8 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
         {/* Titre : séance manquée ou en cours = jour d'entraînement (la nutrition garde isTrainDay). */}
         {isTrainDay || missed || (isToday && active) ? t('muscu.trainDay') : t('muscu.restDay')}
       </Text>
-      {sessionBlock}
-      {isToday && waterGoal ? (
+      {avecSeance ? sessionBlock : null}
+      {avecSeance && isToday && waterGoal ? (
         <Card style={[s.card, s.waterCard]}>
           <View style={s.row}>
             <View style={{ flex: 1 }}>
@@ -468,14 +517,14 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
             <IconBtn
               name="remove"
               label={t('muscu.planning_waterLess')}
-              onPress={() => (glasses > 0 ? addWaterGlass(-1) : null)}
+              onPress={() => changerEau(-1)}
             />
             <View style={{ width: 10 }} />
             <IconBtn
               name="add"
               dark
               label={t('muscu.planning_waterMore')}
-              onPress={() => addWaterGlass(1)}
+              onPress={() => changerEau(1)}
             />
           </View>
           <View style={{ marginTop: 12 }}>
@@ -483,14 +532,20 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
           </View>
         </Card>
       ) : null}
-      <MonteeCard />
-      <View style={{ height: ESPACE.l }} />
-      <NutritionPanel
-        dayTraining={isTrainDay}
-        isToday={isToday}
-        dayLabel={dayLabel}
-        sessionDay={isTrainDay ? session || done || undefined : undefined}
-      />
+      {avecSeance ? <MonteeCard /> : null}
+      {/* Suivi du jour (humeur, repas, énergie) : jours passés et aujourd'hui, jamais un jour à venir. */}
+      {compact && typeof renderSuivi === 'function' && sel <= todayIdx ? renderSuivi(dates[sel]) : null}
+      {avecNutrition ? (
+        <>
+          {avecSeance ? <View style={{ height: ESPACE.l }} /> : null}
+          <NutritionPanel
+            dayTraining={isTrainDay}
+            isToday={isToday}
+            dayLabel={dayLabel}
+            sessionDay={isTrainDay ? session || done || undefined : undefined}
+          />
+        </>
+      ) : null}
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -535,5 +590,7 @@ const s = creerStyles(() => ({
   btn: { marginTop: ESPACE.m },
   anyway: { alignSelf: 'center', marginTop: 12 },
   waterCard: { marginTop: 12 },
+  plus: { position: 'absolute', top: ESPACE.m, end: ESPACE.m, zIndex: 2 },
+  avecPlus: { marginEnd: 44 },
   waterVal: { ...TYPE.title, fontSize: 21, lineHeight: 26, marginTop: 4 },
 }));

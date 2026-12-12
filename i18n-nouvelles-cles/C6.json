@@ -1,0 +1,20 @@
+{
+  "menus.muscu.wk_plus": {
+    "fr": "Plus d'actions", "en": "More actions", "de": "Weitere Aktionen", "es": "Más acciones", "it": "Altre azioni", "nl": "Meer acties", "pt": "Mais ações", "ru": "Другие действия", "sv": "Fler åtgärder", "ar": "مزيد من الإجراءات", "ja": "その他の操作", "zh": "更多操作", "th": "การดำเนินการเพิ่มเติม"
+  },
+  "menus.suivi.monSuiviDuJour": {
+    "fr": "Mon suivi du jour", "en": "My daily tracking", "de": "Mein Tagesprotokoll", "es": "Mi seguimiento del día", "it": "Il mio diario di oggi", "nl": "Mijn dagoverzicht", "pt": "O meu registo do dia", "ru": "Мой дневник за день", "sv": "Min dagsuppföljning", "ar": "متابعتي اليومية", "ja": "今日の記録", "zh": "我的今日记录", "th": "บันทึกประจำวันของฉัน"
+  },
+  "menus.muscu.pr_deleted": {
+    "fr": "Séance supprimée", "en": "Workout deleted", "de": "Training gelöscht", "es": "Sesión eliminada", "it": "Allenamento eliminato", "nl": "Training verwijderd", "pt": "Treino eliminado", "ru": "Тренировка удалена", "sv": "Passet har tagits bort", "ar": "تم حذف الحصة", "ja": "トレーニングを削除しました", "zh": "训练已删除", "th": "ลบการฝึกแล้ว"
+  },
+  "menus.muscu.pr_photos": {
+    "fr": "Photos et mesures", "en": "Photos and measurements", "de": "Fotos und Maße", "es": "Fotos y medidas", "it": "Foto e misure", "nl": "Foto's en maten", "pt": "Fotos e medidas", "ru": "Фото и замеры", "sv": "Foton och mått", "ar": "الصور والقياسات", "ja": "写真とサイズ", "zh": "照片和身体数据", "th": "รูปภาพและสัดส่วน"
+  },
+  "menus.muscu.pg_materielManquant": {
+    "fr": "Matériel manquant ({{n}})", "en": "Missing equipment ({{n}})", "de": "Fehlende Ausrüstung ({{n}})", "es": "Material que falta ({{n}})", "it": "Attrezzatura mancante ({{n}})", "nl": "Ontbrekende uitrusting ({{n}})", "pt": "Material em falta ({{n}})", "ru": "Не хватает инвентаря ({{n}})", "sv": "Utrustning som saknas ({{n}})", "ar": "المعدات الناقصة ({{n}})", "ja": "足りない器具（{{n}}）", "zh": "缺少的器材（{{n}}）", "th": "อุปกรณ์ที่ขาด ({{n}})"
+  },
+  "menus.muscu.pg_materielTitre": {
+    "fr": "Matériel manquant", "en": "Missing equipment", "de": "Fehlende Ausrüstung", "es": "Material que falta", "it": "Attrezzatura mancante", "nl": "Ontbrekende uitrusting", "pt": "Material em falta", "ru": "Не хватает инвентаря", "sv": "Utrustning som saknas", "ar": "المعدات الناقصة", "ja": "足りない器具", "zh": "缺少的器材", "th": "อุปกรณ์ที่ขาด"
+  }
+}
