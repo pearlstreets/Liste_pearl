@@ -52,6 +52,8 @@ import {
 import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
+import useLectureVoix from './useLectureVoix';
+import BoutonLectureVoix from './BoutonLectureVoix';
 import useT from './useT';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { IngredientThumb } from './RecipeVisual';
@@ -430,6 +432,19 @@ export default function KitchenMode({ id, persons, onClose }) {
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [up, anim]);
+
+  // Lecture à voix haute : l'étape « Maintenant », relue à chaque nouvelle étape tant qu'elle est active.
+  const texteVoix = useMemo(() => {
+    try {
+      if (!plan.tasks.length || S.st.length !== plan.tasks.length || S.pz || allDone(plan, S)) return '';
+      let c = current(plan, S);
+      if (c < 0) c = stuck(plan, S);
+      return c >= 0 ? textOf(plan.tasks[c]) : '';
+    } catch {
+      return '';
+    }
+  }, [plan, S, textOf]);
+  const voix = useLectureVoix(texteVoix, lang);
 
   /* ------------------------------ rendu ------------------------------ */
 
@@ -822,6 +837,7 @@ export default function KitchenMode({ id, persons, onClose }) {
             {fini ? t('cook.k.finished') : t('cook.k.readyInMin', { min: minutes(rest) })}
           </Text>
         </View>
+        {fini ? null : <BoutonLectureVoix voix={voix} style={{ alignSelf: 'center', marginTop: 10 }} />}
         {best > 0 && plan.seqSec - best >= 60 ? (
           <TexteEquilibre style={[s.h2Txt, { marginTop: 2, paddingHorizontal: 4 }]}>
             {t('cook.k.optimized', { opt: minutes(best), seq: minutes(plan.seqSec) })}

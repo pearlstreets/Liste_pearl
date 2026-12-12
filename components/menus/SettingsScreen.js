@@ -131,6 +131,7 @@ export default function SettingsScreen({ onClose }) {
         </Bloc>
         <Bloc titre={t('settings.blocReminders')}>
           <RemindersSection />
+          <SanteSection />
         </Bloc>
         <InviteSection />
         <SanteSection />

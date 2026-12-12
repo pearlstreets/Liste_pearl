@@ -32,6 +32,8 @@ import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
 import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert, InteractionManager } from "react-native";
 import { recevoirUrl, lienEnAttente } from "../lib/liensUniversels";
 import { noterLancement } from "../services/avisStore";
+import { analyserPartage, poserPartage, partageEnAttente, estUrlPartageEntrant, lienPourNavigation } from "../lib/partageEntrant";
+import { utiliserPartageEntrant } from "../lib/natif/partageEntrant";
 import { brancherLiensPearlStreets, ecouterConnexionPearlStreets, boutonVisible } from "../services/connexionPearlStreets";
 import { messageErreurPearlStreets } from "../components/auth/BoutonPearlStreets";
 import { StatusBar } from "expo-status-bar";
@@ -89,12 +91,13 @@ const ouvrirMuscuEnCours = () => {
 };
 // Lien pearl-list://partage (notification touchée dans l'app Pearl Streets) :
 // Ma Liste puis « Demandes de partage », au lancement comme app déjà ouverte.
-const estLienPartage = (url) => typeof url === 'string' && /^pearl-list:\/\/+partage/i.test(url);
+const estLienPartage = (url) => typeof url === 'string' && !estUrlPartageEntrant(url) && /^pearl-list:\/\/+partage/i.test(url);
 // Lien d'ouverture de l'app : lu une seule fois ici (pas par la navigation, qui est
 // recréée à chaque changement de mode). Les autres liens pearl-list:// (recette,
 // boutique, commande, séance, liste) passent par services/pushToucher.js.
 try {
   Linking.getInitialURL().then((u) => {
+    if (estUrlPartageEntrant(u)) return;
     if (estLienPartage(u)) ouvrirDemandesPartage();
     else ouvrirLien(analyserLien(u));
   }).catch(() => {});
@@ -106,8 +109,8 @@ const ouvrirMenusDepuisLien = () => {
   if (navRef.isReady() && lienEnAttente()) navRef.navigate('menus');
 };
 try {
-  Linking.getInitialURL().then((u) => { if (recevoirUrl(u)) ouvrirMenusDepuisLien(); }).catch(() => {});
-  Linking.addEventListener('url', (e) => { if (recevoirUrl(e && e.url)) ouvrirMenusDepuisLien(); });
+  Linking.getInitialURL().then((u) => { if (!estUrlPartageEntrant(u) && recevoirUrl(u)) ouvrirMenusDepuisLien(); }).catch(() => {});
+  Linking.addEventListener('url', (e) => { const u = e && e.url; if (!estUrlPartageEntrant(u) && recevoirUrl(u)) ouvrirMenusDepuisLien(); });
 } catch {}
 noterLancement().catch(() => {});
 // Retour de l'app Pearl Streets (pearl-list://connexion-pearlstreets) : au
@@ -156,12 +159,15 @@ const prechargerOnglets = () => {
 // retour Stripe) gardent leur propre traitement : analyserLien les ignore.
 const LIENS = {
   prefixes: [SCHEMA],
+  // URL du partage entrant (pearl-list://dataUrl=...) : RecepteurPartage seul s'en occupe.
+  filter: lienPourNavigation,
   getInitialURL: () => null,
   subscribe: (ecouter) => {
     const sub = Linking.addEventListener('url', (e) => ecouter(e && e.url));
     return () => { try { sub.remove(); } catch {} };
   },
   getStateFromPath: (chemin) => {
+    if (typeof chemin === 'string' && /^\/*dataUrl=/i.test(chemin)) return undefined;
     ouvrirLien(analyserLien(chemin));
     return undefined;
   },
@@ -216,6 +222,29 @@ const etatNavSansPrecharges = (etat) => (etat && Array.isArray(etat.preloadedRou
 
 
 
+
+// Contenu partagé vers Pearl List (feuille de partage du téléphone, expo-share-intent par
+// lib/natif/partageEntrant.js, sans effet sur un ancien binaire) : un lien ouvre « Ma recette »
+// dans Menus, un texte s'ajoute à Ma Liste. La destination attend l'écran (lib/partageEntrant.js).
+const ouvrirPartageEnAttente = () => {
+  try {
+    if (!navRef.isReady()) return;
+    if (partageEnAttente('recette')) navRef.navigate('menus');
+    else if (partageEnAttente('liste')) navRef.navigate('myList');
+  } catch {}
+};
+function RecepteurPartage() {
+  const { hasShareIntent, shareIntent, resetShareIntent } = utiliserPartageEntrant();
+  React.useEffect(() => {
+    if (!hasShareIntent) return;
+    const dest = analyserPartage(shareIntent);
+    try { resetShareIntent(); } catch {}
+    if (!dest) return;
+    poserPartage(dest);
+    ouvrirPartageEnAttente();
+  }, [hasShareIntent, shareIntent, resetShareIntent]);
+  return null;
+}
 
 export default function App() {
   const { i18n: i18nApp } = useTranslation();
@@ -436,12 +465,13 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <StatusBar style={SOMBRE ? "light" : "dark"} />
+    <RecepteurPartage />
     <React.Fragment key={numeroTheme}>
     <CurrencyContext.Provider value={deviseValeur}>
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>

@@ -1,7 +1,7 @@
 // Ligne d'ingrédient avec le produit retenu chez une boutique Pearl Streets proche :
 // photo, nom, boutique, format, prix, quantité, « Changer » et « J'ai déjà » (petites quantités).
 import React, { memo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
 import { MARCHE, RAYON, TYPO } from '../../ui/marche';

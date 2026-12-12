@@ -41,6 +41,13 @@ import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '
 import LigneGlissable from './LigneGlissable';
 import { ecouterReseau } from '../../lib/natif/reseau';
 import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
+import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
+import { cameraDisponible } from '../../lib/natif/camera';
+import { dicteeDisponible, demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
+import { produitDepuisCode } from '../../lib/codeBarres';
+import { articlesDictes } from '../../lib/dicteeTexte';
+import { peekShops, hydrateShops } from '../../lib/shopsCache';
+import { prendrePartage, onPartage } from '../../lib/partageEntrant';
 import ToastAnnuler from './ToastAnnuler';
 import PucesSuggestions from './PucesSuggestions';
 import {
@@ -609,6 +616,76 @@ export default function ListScreen() {
     } else return;
     noterHistorique(ajouts.map(a => a.name));
   };
+
+  // --- Code-barres (expo-camera), dictée (expo-speech-recognition), texte partagé vers l'app ---
+  // Modules natifs par lib/natif : sur un binaire qui ne les a pas, boutons cachés et rien ne se passe.
+  const scanCodePossible = cameraDisponible();
+  const dicteePossible = dicteeDisponible();
+  const [scanCodeOuvert, setScanCodeOuvert] = useState(false);
+  const [ecoute, setEcoute] = useState(false);
+  const champRef = React.useRef(null);
+  const texteAvantDictee = React.useRef('');
+  const texteDicte = React.useRef('');
+  const ajouterArticlesRef = React.useRef(ajouterArticles);
+  ajouterArticlesRef.current = ajouterArticles;
+  const ouvrirReglages = () => { Linking.openSettings().catch(() => {}); };
+  // Produit reconnu : catalogue des boutiques en cache, sinon Open Food Facts, sinon saisie du nom.
+  const surCodeBarres = async (code) => {
+    let boutiques = peekShops('product_purchase');
+    if (!boutiques) boutiques = await hydrateShops('product_purchase');
+    const r = await produitDepuisCode(code, { boutiques, lang: langueListe });
+    setScanCodeOuvert(false);
+    if (r && r.nom) {
+      ajouterArticles([{ name: r.nom, qty: 1, unit: 'u' }]);
+      return;
+    }
+    Alert.alert(t('natif.scannerInconnuTitre'), t('natif.scannerInconnuMsg'), [
+      { text: t('natif.annuler'), style: 'cancel' },
+      { text: t('natif.scannerSaisir'), onPress: () => { if (champRef.current) champRef.current.focus(); } },
+    ]);
+  };
+  // Dictée : le texte s'écrit dans le champ pendant l'écoute, puis devient des articles (parseMulti).
+  const finirDictee = () => {
+    const dit = texteDicte.current;
+    texteDicte.current = '';
+    setEcoute(false);
+    setText(texteAvantDictee.current);
+    if (!dit.trim()) return;
+    const ajouts = articlesDictes(dit, langueListe);
+    if (ajouts.length > 0) ajouterArticlesRef.current(ajouts);
+    else Alert.alert(t('natif.dicter'), t('natif.dicteeRien'));
+  };
+  const basculerDictee = async () => {
+    if (ecoute) { arreterDictee(); return; }
+    texteAvantDictee.current = text;
+    texteDicte.current = '';
+    const r = await demarrerDictee({
+      lang: langueListe,
+      onPartiel: (p) => { texteDicte.current = p; setText(p); },
+      onFinal: (f) => { texteDicte.current = f; },
+      onFin: finirDictee,
+    });
+    if (r === 'ok') { setEcoute(true); return; }
+    if (r === 'refus') {
+      Alert.alert(t('natif.dicter'), t('natif.dicteeRefus'), [
+        { text: t('natif.annuler'), style: 'cancel' },
+        { text: t('natif.reglages'), onPress: ouvrirReglages },
+      ]);
+    } else Alert.alert(t('natif.dicter'), t('natif.dicteeIndispo'));
+  };
+  useEffect(() => () => annulerDictee(), []);
+  // Texte partagé vers Pearl List depuis une autre app : ajouté à la liste, une fois la liste lue.
+  useEffect(() => {
+    if (!listeLue) return undefined;
+    const prendre = () => {
+      const d = prendrePartage('liste');
+      if (!d || !d.texte) return;
+      const ajouts = parseMulti(d.texte);
+      if (ajouts.length > 0) ajouterArticlesRef.current(ajouts);
+    };
+    prendre();
+    return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
+  }, [listeLue]);
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
   // les articles déjà tapés avant la virgule restent dans le champ.
   const choisirPuce = (p) => {
@@ -1303,7 +1380,9 @@ export default function ListScreen() {
 
       {peutAjouter && (<>
       <View style={lstyles.inputWrap}>
+        <View style={{ flex: 1, justifyContent: 'center' }}>
         <TextInput
+          ref={champRef}
           autoCorrect={true}
           spellCheck={true}
           autoCapitalize="sentences"
@@ -1312,14 +1391,32 @@ export default function ListScreen() {
           secureTextEntry={false}
           value={text}
           onChangeText={setText}
-          placeholder={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
+          placeholder={ecoute ? t('natif.dicteeEcoute') : t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
           placeholderTextColor={THEME.faint}
           numberOfLines={1}
-          style={lstyles.input}
+          style={[lstyles.input, dicteePossible && { paddingEnd: 48 }]}
+          editable={!ecoute}
           returnKeyType="done"
           blurOnSubmit={false}
           onSubmitEditing={() => addFromInput(true)}
         />
+        {dicteePossible && (
+          <TouchableOpacity onPress={basculerDictee} activeOpacity={0.85}
+            style={[natifStyles.micBtn, ecoute && natifStyles.micBtnOn]}
+            accessibilityRole="button"
+            accessibilityLabel={ecoute ? t('natif.dicteeArreter') : t('natif.dicter')}
+            accessibilityState={{ selected: ecoute }}
+            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+            <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={20} color={ecoute ? MARCHE.surAccent : THEME.ink} />
+          </TouchableOpacity>
+        )}
+        </View>
+        {scanCodePossible && (
+          <TouchableOpacity onPress={() => setScanCodeOuvert(true)} activeOpacity={0.85} style={lstyles.addBtn}
+            accessibilityRole="button" accessibilityLabel={t('natif.scannerA11y')}>
+            <Ionicons name="barcode-outline" size={22} color={MARCHE.ink} />
+          </TouchableOpacity>
+        )}
         <TouchableOpacity onPress={() => addFromInput(false)} activeOpacity={0.85} style={lstyles.addBtn}>
           <Ionicons name="add" size={26} color={MARCHE.ink} />
         </TouchableOpacity>
@@ -1494,6 +1591,9 @@ export default function ListScreen() {
       )}
 
       <ToastAnnuler annulable={annulable} libelleAnnuler={t('listeAvancee.annuler')} onFin={finAnnulation} />
+      {scanCodePossible && (
+        <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} />
+      )}
 
       {/* Switcher : Mes listes (+ créer) / listes partagées avec moi */}
       <Modal visible={switcherOpen} transparent animationType="fade" onRequestClose={() => setSwitcherOpen(false)}>
@@ -1926,6 +2026,12 @@ export default function ListScreen() {
 
 // État vide de Ma Liste : titre serif, beaucoup d'air, un bouton noir plein et
 // deux boutons blancs à contour (jetons de components/ui/marche.js).
+// Bouton micro posé dans le champ d'ajout (dictée), à droite en lecture gauche-droite.
+const natifStyles = creerStyles(() => ({
+  micBtn: { position: 'absolute', end: 6, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  micBtnOn: { backgroundColor: MARCHE.accent },
+}));
+
 const rayonStyles = creerStyles(() => ({
   titre: { ...TYPO.boutonPetit, fontSize: 13, color: THEME.muted, letterSpacing: 0.4, textTransform: 'uppercase', marginTop: 20, marginBottom: 0, marginHorizontal: TAILLES.marge },
   prix: { marginTop: 8, textAlign: 'center', fontSize: 13, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },

@@ -24,6 +24,8 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
 import { plusUneMinute } from '../../lib/menus/minuteurs';
+import useLectureVoix from './useLectureVoix';
+import BoutonLectureVoix from './BoutonLectureVoix';
 
 // minuteurs de la cuisine en lot : alarmes à part de celles des recettes, fins gardées si l'app est tuée
 const LOT_GROUP = 'lot';
@@ -238,6 +240,9 @@ function StepCook({ id, persons, onClose, guided }) {
     [t]
   );
 
+  // Lecture à voix haute : l'étape affichée, relue à chaque changement d'étape tant qu'elle est active.
+  const voix = useLectureVoix(steps.length ? steps[Math.min(idx, steps.length - 1)] : '', lang);
+
   if ((!recipe && !seq) || steps.length === 0) {
     const pending = !seq && recipe && stepsSt.status !== 'ready';
     return (
@@ -376,6 +381,7 @@ function StepCook({ id, persons, onClose, guided }) {
             })}
           </View>
         ) : null}
+        <BoutonLectureVoix voix={voix} style={{ marginBottom: 20 }} />
         <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(steps[cur], lang)}</TexteEquilibre>
         {tm ? (
           <View style={s.timer}>

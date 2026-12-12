@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
   Alert,
   Share,
+  Linking,
 } from 'react-native';
 import { prefillProducts, readMyLists, pendingLines } from '../../lib/menus/listBridge';
 import { useIsFocused } from '@react-navigation/native';
@@ -42,6 +43,11 @@ import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useTranslation } from 'react-i18next';
+import { loadMuscu } from '../../lib/menus/storage';
+import { heuresDesCreneaux, evenementsSemaine } from '../../lib/menus/calendrierSemaine';
+import { calendrierDisponible, ajouterSemaineAuCalendrier } from '../../lib/natif/calendrier';
 
 // Écran d'attente de la composition : affiché au moins ce temps, pour ne pas clignoter.
 const WAIT_MIN_MS = 900;
@@ -191,6 +197,9 @@ export default function WeekScreen({
     if (!plan || !Array.isArray(pearlShops) || !pearlShops.length) return 0;
     return promosReperees(choisirPourAchat(m.activeLines || [], pearlShops));
   }, [plan, pearlShops, m.activeLines]);
+  const { t: tn } = useTranslation();
+  const calendrierPossible = calendrierDisponible();
+  const [calBusy, setCalBusy] = useState(false);
   const [swapKey, setSwapKey] = useState(null);
   // Plan d'avant une recomposition ou un remplacement : « Annuler » le rétablit tel quel pendant 8 s.
   const [undo, setUndo] = useState(null);
@@ -592,6 +601,40 @@ export default function WeekScreen({
     } catch {}
   };
 
+  // « Ajouter à mon calendrier » : un événement par repas aux heures des créneaux (journée type de la
+  // fiche Muscu, sinon 8 h, 12 h 30, 19 h 30), dans le calendrier « Pearl List » ; refait = mis à jour.
+  const ajouterAuCalendrier = async () => {
+    if (calBusy) return;
+    const titreAlerte = tn('natif.calendrierTitre');
+    let fiche = null;
+    try {
+      fiche = await loadMuscu();
+    } catch {}
+    const moments = { matin: tn('natif.repasMatin'), midi: tn('natif.repasMidi'), soir: tn('natif.repasSoir') };
+    const evenements = evenementsSemaine({
+      plan,
+      heures: heuresDesCreneaux(fiche),
+      titreDe: (meal) => {
+        const plat = meal.free ? tn('natif.repasLibre') : meal.recipeId ? texts.recipeTitle(meal.recipeId) : '';
+        return plat ? { titre: tn('natif.titreEvenement', { moment: moments[meal.slot], plat }), notes: 'Pearl List' } : null;
+      },
+    });
+    if (!evenements.length) {
+      Alert.alert(titreAlerte, tn('natif.calendrierRien'));
+      return;
+    }
+    setCalBusy(true);
+    const r = await ajouterSemaineAuCalendrier({ evenements, weekStart: plan.weekStart, stockage: AsyncStorage });
+    setCalBusy(false);
+    if (r.statut === 'ok') Alert.alert(titreAlerte, tn('natif.calendrierOk'));
+    else if (r.statut === 'refus')
+      Alert.alert(titreAlerte, tn('natif.calendrierRefus'), [
+        { text: tn('natif.annuler'), style: 'cancel' },
+        { text: tn('natif.reglages'), onPress: () => Linking.openSettings().catch(() => {}) },
+      ]);
+    else Alert.alert(titreAlerte, tn('natif.calendrierErreur'));
+  };
+
   const renderMeal = (meal) => {
     if (!meal) return null;
     const recipe = meal.recipeId ? recipeById.get(meal.recipeId) : null;
@@ -736,6 +779,19 @@ export default function WeekScreen({
               accessibilityLabel={t('viral.shareWeek')}
             >
               <Text style={s.barLinkTxt} numberOfLines={1}>{t('viral.shareWeek')}</Text>
+            </TouchableOpacity>
+          ) : null}
+          {hasMeals && calendrierPossible ? (
+            <TouchableOpacity
+              onPress={ajouterAuCalendrier}
+              disabled={calBusy}
+              style={s.barLink}
+              accessibilityRole="button"
+              accessibilityState={{ busy: calBusy }}
+            >
+              <Text style={s.barLinkTxt} numberOfLines={1}>
+                {calBusy ? tn('natif.calendrierEnCours') : tn('natif.calendrierAjouter')}
+              </Text>
             </TouchableOpacity>
           ) : null}
           {onOpenShared ? (

@@ -165,6 +165,8 @@ export async function getShopsByCategory(slug = 'product_purchase', { pages = 3,
         // Plat d'un restaurant au seul sur place : pas d'achat en ligne
         // (champ absent des anciens serveurs = achetable, comme avant).
         surPlaceSeul: p.sur_place_seul === true,
+        // Code-barres (EAN/UPC) quand la boutique l'a saisi : retrouvé par le scan de Ma Liste.
+        gtin: typeof p.gtin === 'string' || typeof p.gtin === 'number' ? String(p.gtin) : '',
       });
     });
     // Nombre réel d'annonces de chaque boutique quand la liste est bornée.
@@ -238,6 +240,7 @@ export function boutiquesDeRecherche(items, slug = 'product_purchase') {
       subcategorySlug: it.subcategory_slug || '',
       options: optionsDeLaFiche(it),
       surPlaceSeul: it.sur_place_seul === true,
+      gtin: typeof it.gtin === 'string' || typeof it.gtin === 'number' ? String(it.gtin) : '',
       // Marque connue : elle ne compte pas comme mot de tête dans le rapprochement.
       brand: typeof co.brandName === 'string' ? co.brandName : typeof co.brand_name === 'string' ? co.brand_name : '',
     });
