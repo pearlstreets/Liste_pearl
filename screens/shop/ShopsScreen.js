@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import Modal from "../../components/DeuxEcrans";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl, Animated } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SqueletteBoutiques } from "../../components/ui/Squelette";
@@ -25,6 +25,8 @@ import { allerA } from "../../app/onglets";
 import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
 import { filtrerBoutiques, modesConnus } from "./logiqueAcheter";
 import { favorisVisibles } from "../../lib/boutiquesEnLigne";
+import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
+import { usePoigneePage } from "../cart/orders/PoigneePage";
 
 
 // ── Écran BOUTIQUES : vrais shops Pearl Streets (product_purchase) + produits ──
@@ -171,6 +173,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   };
 
   const onRefresh = () => { setRefreshing(true); load(true); };
+  // Fiche boutique : poignée en haut, la toucher ou glisser vers le bas la ferme (même geste partout).
+  const fermerBoutique = React.useCallback(() => setSelectedShop(null), []);
+  const hautFiche = usePoigneePage(fermerBoutique, 56);
 
   // `option` = option choisie (fiche à plusieurs options) ou prise d'office :
   // gardée dans l'article (`variant`) et envoyée à la création de la course.
@@ -435,8 +440,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
 
       {/* Détail d'une boutique : ses vrais produits */}
       <Modal visible={!!selectedShop} animationType="slide" onRequestClose={() => { if (selectedProduct) setSelectedProduct(null); else setSelectedShop(null); }}>
-        <View style={shopStyles.screen}>
-          <View style={shopStyles.detailHeader}>
+        <Animated.View style={[shopStyles.screen, hautFiche.glisser.style]}>
+          <ZoneFermer glisser={hautFiche.glisser} label={t('profile.close', 'Fermer')} style={hautFiche.zoneStyle} />
+          <View style={[shopStyles.detailHeader, { paddingTop: hautFiche.paddingTopEntete }]}>
             <TouchableOpacity onPress={() => setSelectedShop(null)} style={shopStyles.backBtn}
               accessibilityRole="button" accessibilityLabel={t('profile.back', 'Retour')}>
               <Ionicons name="chevron-back" size={24} color={THEME.ink} />
@@ -557,7 +563,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
                 const bloque = enLecture || epuise || aChoisir;
                 const auPlafond = cap !== null && pdQty >= cap;
                 return (
-              <View style={shopStyles.pdFooter}>
+              <View style={[shopStyles.pdFooter, { paddingBottom: Math.max(16, INSET_BAS + 8) }]}>
                 <TouchableOpacity style={[shopStyles.pdQtyBtn, pdQty <= 1 && { opacity: 0.4 }]} onPress={() => setPdQty((q) => Math.max(1, q - 1))}
                   accessibilityRole="button" accessibilityLabel={t('cart.qtyMinus', 'moins')}>
                   <Ionicons name="remove" size={20} color={THEME.ink} />
@@ -580,7 +586,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
               })()}
             </View>
           ) : null}
-        </View>
+        </Animated.View>
       </Modal>
 
       {toast ? (
@@ -652,7 +658,8 @@ const shopStyles = creerStyles(() => ({
   pdLocTxt: { fontSize: 13, color: THEME.muted, fontWeight: '600', flex: 1, marginLeft: 6 },
   pdSectionTitle: { fontSize: 16, fontWeight: '700', color: THEME.ink, marginTop: 24, marginBottom: 12 },
   pdNoteInput: { minHeight: 96, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.champ, padding: 16, fontSize: 14, color: THEME.ink, textAlignVertical: 'top', backgroundColor: THEME.card },
-  pdFooter: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
+  // paddingBottom posé au rendu : au-dessus de la barre système (Android) et de la barre d'accueil (iOS).
+  pdFooter: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
   pdQtyBtn: { width: TAILLES.bouton, height: TAILLES.bouton, flexShrink: 0, borderRadius: TAILLES.bouton / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
   pdAddBig: { flex: 1, marginHorizontal: 12, borderWidth: 1, borderColor: MARCHE.accent, backgroundColor: MARCHE.accent, borderRadius: RAYON.bouton, height: TAILLES.bouton, alignItems: 'center', justifyContent: 'center' },
   pdAddBigTxt: { ...TYPO.bouton, color: MARCHE.surAccent },

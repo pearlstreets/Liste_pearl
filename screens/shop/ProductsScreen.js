@@ -106,8 +106,9 @@ const prodStyles = creerStyles(() => ({
 
   bottomWrap: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: THEME.card, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, paddingTop: 8, paddingBottom: 12, ...THEME.shadow },
   // Dans le Panier : le pied suit les boutiques dans la liste qui défile.
-  bottomWrapSection: { position: 'relative', left: 0, right: 0, bottom: 0, marginHorizontal: 12, marginTop: 8, marginBottom: 8 },
-  bottomItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: THEME.border },
+  bottomWrapSection: { position: 'relative', left: 0, right: 0, bottom: 0, marginHorizontal: TAILLES.marge, marginTop: 12, marginBottom: 8 },
+  // Mêmes marges que le résumé et le bouton du pied (jamais collé au bord de la carte).
+  bottomItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, marginHorizontal: TAILLES.marge, borderBottomWidth: 1, borderBottomColor: THEME.border },
   bottomItemBody: { flex: 1, marginLeft: 12 },
   bottomItemName: { fontSize: 13, fontWeight: '700', color: THEME.ink },
   bottomItemShop: { fontSize: 12, color: THEME.muted, fontWeight: '600', marginTop: 1 },

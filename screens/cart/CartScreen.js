@@ -1803,13 +1803,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       />
       {Object.values(selectedCart).some(v => v) ? (
       <View style={cartStyles.bottomWrap}>
+        {/* Une seule ligne : sous-total et nombre d'articles cochés à gauche, montant à droite. */}
         <View style={cartStyles.bottomRow}>
-          <Text style={cartStyles.bottomCount}>{t('productsScreen.productsTotal')}</Text>
-          <Text style={cartStyles.bottomCountVal}>{cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0)}</Text>
-        </View>
-        <View style={[cartStyles.bottomRow, { marginTop: 6 }]}>
-          <Text style={cartStyles.bottomTotalLabel}>{t('cart.subtotal')}</Text>
-          <Text style={cartStyles.bottomTotalVal}>{fmtPrice(totalPrice)}</Text>
+          <Text style={cartStyles.bottomTotalLabel} numberOfLines={1}>
+            {t('cart.subtotal')}
+            <Text style={cartStyles.bottomCount}>{` · ${t('counts.items', { count: cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0) })}`}</Text>
+          </Text>
+          <Text style={cartStyles.bottomTotalVal} numberOfLines={1}>{fmtPrice(totalPrice)}</Text>
         </View>
         <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={cartStyles.cta} accessibilityRole="button">
           <Ionicons name="bicycle" size={18} color={MARCHE.blanc} />

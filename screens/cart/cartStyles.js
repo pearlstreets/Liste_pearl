@@ -74,7 +74,7 @@ export const cartStyles = creerStyles(() => ({
   bottomRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   bottomCount: { fontSize: 13, fontWeight: '700', color: THEME.muted },
   bottomCountVal: { fontSize: 13, fontWeight: '700', color: THEME.ink },
-  bottomTotalLabel: { fontSize: 16, fontWeight: '600', color: THEME.ink },
+  bottomTotalLabel: { fontSize: 16, fontWeight: '600', color: THEME.ink, flexShrink: 1, marginRight: 12 },
   bottomTotalVal: { fontSize: 20, fontWeight: '600', color: THEME.brand },
   cta: { marginTop: 12, height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
   ctaTxt: { color: MARCHE.blanc, ...TYPO.bouton, marginLeft: 8 },
