@@ -103,6 +103,8 @@ export async function createDeliveryOrder(orderData) {
       delivery_slot: orderData.slot || '',
       delivery_date: orderData.deliveryDate || '',
       mode: orderData.mode || 'delivery',
+      // Code promo (revalidé par le serveur) : absent sans code.
+      ...(orderData.couponCode ? { coupon_code: orderData.couponCode, coupon_company_id: orderData.couponCompanyId ?? null } : {}),
     }),
   });
 }

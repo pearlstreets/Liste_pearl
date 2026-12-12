@@ -4,6 +4,8 @@ import {
   View,
   Text,
   Modal,
+  Platform,
+  KeyboardAvoidingView,
   Pressable,
   ScrollView,
   TouchableOpacity,
@@ -14,9 +16,43 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { T, SERIF } from '../theme';
 import useT from '../useT';
 
-export default function Feuille({ visible, onClose, titre, children, pied }) {
+// clavier : la feuille remonte au-dessus du clavier (feuilles avec champs de saisie).
+export default function Feuille({ visible, onClose, titre, children, pied, clavier }) {
   const insets = useSafeAreaInsets();
   const t = useT();
+  const feuille = (
+    <View
+      style={[
+        s.sheet,
+        { paddingBottom: Math.max(16, insets.bottom + 8) },
+        clavier && { maxHeight: undefined, flexShrink: 1 },
+      ]}
+    >
+      <View style={s.grab} />
+      <View style={s.head}>
+        <Text style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
+          {titre}
+        </Text>
+        <TouchableOpacity
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={s.fermer}
+        >
+          <Ionicons name="close" size={18} color={T.ink} />
+        </TouchableOpacity>
+      </View>
+      <ScrollView
+        style={s.scroll}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        {children}
+      </ScrollView>
+      {pied || null}
+    </View>
+  );
   return (
     <Modal
       visible={!!visible}
@@ -32,31 +68,16 @@ export default function Feuille({ visible, onClose, titre, children, pied }) {
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
         />
-        <View style={[s.sheet, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
-          <View style={s.grab} />
-          <View style={s.head}>
-            <Text style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
-              {titre}
-            </Text>
-            <TouchableOpacity
-              onPress={onClose}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.close')}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              style={s.fermer}
-            >
-              <Ionicons name="close" size={18} color={T.ink} />
-            </TouchableOpacity>
-          </View>
-          <ScrollView
-            style={s.scroll}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
+        {clavier ? (
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={s.clavier}
           >
-            {children}
-          </ScrollView>
-          {pied || null}
-        </View>
+            {feuille}
+          </KeyboardAvoidingView>
+        ) : (
+          feuille
+        )}
       </View>
     </Modal>
   );
@@ -98,4 +119,5 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   scroll: { flexGrow: 0, flexShrink: 1 },
+  clavier: { maxHeight: '90%' },
 });

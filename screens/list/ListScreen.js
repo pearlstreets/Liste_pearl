@@ -18,6 +18,8 @@ import { MARCHE, TAILLES, SERIF } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
+import { reconcilierListes } from "../../lib/listesCompte";
+import { onMenusRemoteChange } from "../../services/menusSync";
 import { scanListPhoto } from "../../services/listScan";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -331,11 +333,33 @@ export default function ListScreen() {
         const r = await loadListItems(act, act);
         if (!r.ok) return;
         if (!hydrated.current) externalReload.current = true;
+        // Listes nommées reçues du compte : registre relu (nouvelles listes, noms, suppressions).
+        try {
+          const reg = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null');
+          if (Array.isArray(reg) && reg.length > 0) setMyLists(prev => (JSON.stringify(prev) === JSON.stringify(reg) ? prev : reg));
+        } catch {}
+        if (activeListIdRef.current !== act) setActiveListId(act);
         setItems(r.items);
       } catch {}
     });
     return () => sub.remove();
   }, []);
+  // Listes nommées sur le compte : fusion avec celles du compte après chaque changement de listes
+  // ou d'articles (envoi différé), à la reprise et quand le compte en reçoit de nouvelles.
+  const listesCompteRef = React.useRef(null);
+  const fusionnerListesCompte = React.useCallback(async () => {
+    const r = await reconcilierListes();
+    if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED');
+  }, []);
+  useEffect(() => {
+    if (!hydrated.current || viewingShareId != null) return;
+    if (listesCompteRef.current) clearTimeout(listesCompteRef.current);
+    listesCompteRef.current = setTimeout(() => { listesCompteRef.current = null; fusionnerListesCompte(); }, 2000);
+    return () => { if (listesCompteRef.current) { clearTimeout(listesCompteRef.current); listesCompteRef.current = null; } };
+  }, [items, myLists, activeListId, viewingShareId, fusionnerListesCompte]);
+  useEffect(() => onMenusRemoteChange(({ keys }) => {
+    if (Array.isArray(keys) && keys.includes('listes') && hydrated.current) fusionnerListesCompte();
+  }), [fusionnerListesCompte]);
   useEffect(() => { (async () => {
     let lisible = true;
     try {
@@ -378,6 +402,7 @@ export default function ListScreen() {
     if (!lisible) return;
     hydrated.current = true;
     reprendreMaListe();
+    reconcilierListes().then(r => { if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED'); }).catch(() => {});
   })(); }, []);
   // Déconnexion ou suppression du compte : les listes ont été effacées de
   // l'appareil, on vide aussi celles affichées en mémoire.

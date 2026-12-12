@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from './api';
+import { apiGet, apiPost, apiJsonWithStatus } from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const KEY_CART = 'KEY_CART';
@@ -95,6 +95,22 @@ export async function getOrders() {
   return raw ? JSON.parse(raw) : [];
 }
 
+// Commandes de la réponse de /users/orders-new/ : { orders: [...] } (forme
+// réelle), ou ses anciennes formes (tableau, { data }, { results }, entrées
+// groupées { orders: [...] }). Illisible : [].
+export function listeCommandesServeur(data) {
+  const racine =
+    data && typeof data === 'object' && !Array.isArray(data)
+      ? data.orders || data.data || data.results || null
+      : data;
+  const out = [];
+  (Array.isArray(racine) ? racine : []).forEach((e) => {
+    if (e && Array.isArray(e.orders)) out.push(...e.orders.filter(Boolean));
+    else if (e && e.order_id != null) out.push(e);
+  });
+  return out;
+}
+
 // Lit les VRAIES commandes Marketplace de l'user (statut réel, dont remboursement)
 // depuis /users/orders-new/. Retourne une map order_id(STRING) -> {status,
 // is_refunded, is_partially_refunded, status_text, refunded_amount}. Sert à refléter
@@ -102,32 +118,42 @@ export async function getOrders() {
 // au lieu du statut simulé local. Tolérant : {} si indispo (garde le repli local).
 export async function getMarketplaceOrderStatuses() {
   try {
-    const data = await apiGet('/users/orders-new/');
-    // Réponse possible : tableau, ou {data:[...]} , ou groupée {data:[{orders:[...]}]}.
-    let list = [];
-    const root = (data && (data.data || data.results)) || data;
-    if (Array.isArray(root)) {
-      root.forEach((entry) => {
-        if (entry && Array.isArray(entry.orders)) list.push(...entry.orders);
-        else if (entry && entry.order_id != null) list.push(entry);
-      });
-    }
-    const map = {};
-    list.forEach((o) => {
-      const oid = o && o.order_id != null ? String(o.order_id) : null;
-      if (!oid) return;
-      map[oid] = {
-        status: String(o.status || o.raw_status || '').toLowerCase(),
-        status_text: o.status_text || '',
-        is_refunded: !!o.is_refunded,
-        is_partially_refunded: !!o.is_partially_refunded,
-        refunded_amount: Number(o.refunded_amount || 0),
-      };
-    });
-    return map;
+    return statutsDepuisCommandes(listeCommandesServeur(await apiGet('/users/orders-new/')));
   } catch (e) {
     return {};
   }
+}
+
+export function statutsDepuisCommandes(list) {
+  const map = {};
+  (Array.isArray(list) ? list : []).forEach((o) => {
+    const oid = o && o.order_id != null ? String(o.order_id) : null;
+    if (!oid) return;
+    map[oid] = {
+      status: String(o.status || o.raw_status || '').toLowerCase(),
+      status_text: o.status_text || '',
+      is_refunded: !!o.is_refunded,
+      is_partially_refunded: !!o.is_partially_refunded,
+      refunded_amount: Number(o.refunded_amount || 0),
+    };
+  });
+  return map;
+}
+
+// Commandes du compte, lues une fois : { commandes, statuts }, ou null si le
+// serveur ne répond pas (le repli local reste en place).
+export async function getMarketplaceOrdersCompte() {
+  try {
+    const commandes = listeCommandesServeur(await apiGet('/users/orders-new/'));
+    return { commandes, statuts: statutsDepuisCommandes(commandes) };
+  } catch (_e) {
+    return null;
+  }
+}
+
+// Drive : « Je suis arrivé ». Idempotent côté serveur. Rend { ok, status, data }.
+export function driveArrive(orderId) {
+  return apiJsonWithStatus('POST', `/users/orders/${encodeURIComponent(orderId)}/drive-arrive/`, {});
 }
 
 // Get order by ID

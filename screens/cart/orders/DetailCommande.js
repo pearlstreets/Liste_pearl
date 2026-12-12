@@ -9,7 +9,8 @@ import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView }
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
-import { SERIF, TAILLES } from "../../../components/ui/marche";
+import { SERIF, TAILLES, MARCHE } from "../../../components/ui/marche";
+import { lireDriveCommande, arriveePossible } from "../../../lib/drive";
 import { sansMotRepete } from "../../../lib/adresse";
 import { INSET_BAS, THEME } from "../../../components/commun/theme";
 import { ProductThumb } from "../../../components/commun/ProductImage";
@@ -24,7 +25,7 @@ import { fmtDate, cleanPickupDate } from "./useCommandes";
 const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
-  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus } = commandes;
+  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
   return (
     <>
       {/* Order Detail Full Page Modal */}
@@ -229,6 +230,35 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                       <Text style={profStyles.statusCardLabel}>{t('profile.orderTracking')}</Text>
                       <Text style={[profStyles.statusCardValue, { color: status.color }]}>{status.label}</Text>
                     </View>
+                  </View>
+                );
+              })()}
+
+              {/* Drive : véhicule indiqué à la commande et bouton « Je suis arrivé ». */}
+              {(() => {
+                const d = lireDriveCommande(detailOrder);
+                if (!d) return null;
+                const peut = arriveePossible(detailOrder, marketplaceStatuses);
+                const occupe = arrivee && arrivee[detailOrder.id] === 'busy';
+                const ligne = [d.vehicule, d.plaque, d.place ? t('drive.placeN', { place: d.place }) : ''].filter(Boolean).join(' · ');
+                return (
+                  <View style={[profStyles.modalCard, { marginTop: 12 }]}>
+                    <Text style={{ fontFamily: SERIF, fontWeight: '600', fontSize: 15, color: THEME.ink }}>{t('drive.titre')}</Text>
+                    {ligne ? <Text style={{ fontSize: 14, color: THEME.muted, marginTop: 6 }}>{ligne}</Text> : null}
+                    {d.arrive_le ? (
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+                        <Ionicons name="checkmark-circle" size={18} color={THEME.ink} />
+                        <Text style={{ fontSize: 14, fontWeight: '600', color: THEME.ink, marginLeft: 8, flex: 1 }}>{t('drive.boutiquePrevenue')}</Text>
+                      </View>
+                    ) : peut ? (
+                      <TouchableOpacity activeOpacity={0.85} disabled={occupe} onPress={() => signalerArrivee(detailOrder)}
+                        style={{ marginTop: 12, minHeight: 48, borderRadius: 24, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', opacity: occupe ? 0.6 : 1 }}
+                        accessibilityRole="button" accessibilityLabel={t('drive.arriveBouton')}>
+                        {occupe ? <ActivityIndicator color={MARCHE.blanc} /> : (
+                          <Text style={{ color: MARCHE.blanc, fontWeight: '700', fontSize: 15 }}>{t('drive.arriveBouton')}</Text>
+                        )}
+                      </TouchableOpacity>
+                    ) : null}
                   </View>
                 );
               })()}

@@ -2,6 +2,7 @@
 // vrai créneau. Fonctions pures (sauf lecture et écriture de la clé), testées
 // dans __tests__/parcours-lot23.test.js.
 import { heureDebutComplete } from './logique';
+import { nettoyerDrive } from '../../../lib/drive';
 
 // Nouvelle clé (lot 23) : { mode: 'delivery' | 'collect', addressId, at }.
 export const KEY_DERNIERE_RECEPTION = 'PL_DERNIERE_RECEPTION';
@@ -22,18 +23,31 @@ export function lireDerniereReception(raw) {
   const mode = MODES.includes(v.mode) ? v.mode : null;
   const id = v.addressId;
   const addressId = (typeof id === 'string' && id.trim()) || (typeof id === 'number' && Number.isFinite(id)) ? id : null;
-  if (!mode && addressId === null) return null;
-  return { mode, addressId };
+  // Drive : dernier véhicule saisi (plaque, véhicule, place) et choix du drive.
+  const d = v.drive && typeof v.drive === 'object' ? nettoyerDrive(v.drive) : null;
+  const drive = d && (d.plaque || d.vehicule || d.place) ? d : null;
+  if (!mode && addressId === null && !drive) return null;
+  const out = { mode, addressId };
+  if (drive) out.drive = drive;
+  if (v.driveOn === true) out.driveOn = true;
+  return out;
 }
 
 /** Valeur à enregistrer après une commande. L'adresse précédente est gardée si aucune n'est choisie. */
-export function valeurDerniereReception(mode, addressId, precedente, maintenant = Date.now()) {
+export function valeurDerniereReception(mode, addressId, precedente, maintenant = Date.now(), drive = undefined) {
   const p = lireDerniereReception(precedente) || {};
-  return {
+  const out = {
     mode: MODES.includes(mode) ? mode : p.mode || null,
     addressId: addressId != null && addressId !== '' ? addressId : p.addressId != null ? p.addressId : null,
     at: maintenant,
   };
+  // drive = { on, vehicule } : le dernier véhicule est gardé tant qu'un autre n'est pas saisi.
+  const veh = drive && drive.vehicule ? nettoyerDrive(drive.vehicule) : null;
+  const vehicule = veh && (veh.plaque || veh.vehicule || veh.place) ? veh : p.drive || null;
+  if (vehicule) out.drive = vehicule;
+  const on = drive && typeof drive.on === 'boolean' ? drive.on : p.driveOn === true;
+  if (on) out.driveOn = true;
+  return out;
 }
 
 /** Adresse mémorisée encore présente dans le carnet : son identifiant tel que le carnet l'écrit, sinon null. */

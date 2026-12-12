@@ -4,6 +4,7 @@
 
 import { memeArticle } from '../../../lib/panier';
 import { sansMotRepete } from '../../../lib/adresse';
+import { driveActifBoutique } from '../../../lib/drive';
 
 const nombre = (v) => {
   if (v === null || v === undefined || v === '') return null;
@@ -44,6 +45,8 @@ export function lireInfosBoutique(res) {
     preparationRetrait: prepMin !== null && prepMin > 0 ? prepMin : null,
     retraitPossible: types ? types.clickAndCollect !== false : null,
     livraisonPossible: types ? types.delivery !== false : null,
+    // Drive (retrait sans descendre de voiture) : absent = non.
+    driveActif: driveActifBoutique(d),
   };
 }
 

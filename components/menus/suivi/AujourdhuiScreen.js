@@ -8,6 +8,8 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import useSuivi from './useSuivi';
 import AjoutRepas from './AjoutRepas';
+import RepasPhoto from '../photo/RepasPhoto';
+import { usePearlOne } from '../../../services/pearlOne';
 import usePersonnes from '../personnes/usePersonnes';
 import SelecteurPersonne from '../personnes/SelecteurPersonne';
 import { mealSide } from '../../../lib/menus/sides';
@@ -66,6 +68,8 @@ export default function AujourdhuiScreen({
   const { suivi, ext, modifier } = useSuivi(visible, p.personneId, p.lecture);
   const [date, setDate] = useState(() => dateDe());
   const [ajout, setAjout] = useState(false);
+  const [photo, setPhoto] = useState(false);
+  const { membre, pret } = usePearlOne();
   const [brouillonPoids, setBrouillonPoids] = useState(null);
   const tabH = useContext(BottomTabBarHeightContext);
   const lang = m.lang;
@@ -336,14 +340,24 @@ export default function AujourdhuiScreen({
             </TouchableOpacity>
           </View>
         ))}
-        <Bouton
-          blanc
-          petit
-          icone="add"
-          label={t('suivi.ajouterRepas')}
-          onPress={() => setAjout(true)}
-          style={{ marginTop: 12, alignSelf: 'flex-start' }}
-        />
+        <View style={s.boutons}>
+          <Bouton
+            blanc
+            petit
+            icone="add"
+            label={t('suivi.ajouterRepas')}
+            onPress={() => setAjout(true)}
+            style={{ marginTop: 12, marginRight: 10 }}
+          />
+          <Bouton
+            blanc
+            petit
+            icone="camera-outline"
+            label={t('photo.repasBouton')}
+            onPress={() => setPhoto(true)}
+            style={{ marginTop: 12 }}
+          />
+        </View>
       </Carte>
 
       {/* Séance du jour */}
@@ -431,6 +445,14 @@ export default function AujourdhuiScreen({
         m={m}
         onClose={() => setAjout(false)}
         onAjouter={(r) => modifier((x) => ajouterRepas(x, date, r))}
+      />
+      <RepasPhoto
+        visible={photo}
+        onClose={() => setPhoto(false)}
+        langue={lang}
+        membre={membre && pret}
+        onAjouter={(r) => modifier((x) => ajouterRepas(x, date, r))}
+        onSaisieManuelle={() => setAjout(true)}
       />
     </ScrollView>
   );

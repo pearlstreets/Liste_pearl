@@ -23,6 +23,7 @@ export default function Demander({
   langue,
   membre,
   masque,
+  onPhoto,
   rendreLignes,
   style,
 }) {
@@ -46,7 +47,12 @@ export default function Demander({
   const r = etat && etat.phase === 'ok' ? etat.resultat : null;
   return (
     <View style={style}>
-      <Barre placeholder={placeholder} suggestions={suggestions} onSubmit={envoyer} />
+      <Barre
+        placeholder={placeholder}
+        suggestions={suggestions}
+        onSubmit={envoyer}
+        onPhoto={onPhoto}
+      />
       <Feuille visible={!!etat && !masque} onClose={fermer} titre={etat ? etat.question : ''}>
         {etat && etat.phase === 'charge' ? (
           <View style={s.centre}>
