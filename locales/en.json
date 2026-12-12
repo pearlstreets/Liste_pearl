@@ -4138,5 +4138,12 @@
     "totalMacros": "{{prot}} g protein, {{gluc}} g carbohydrates, {{lip}} g fat",
     "tropLourde": "This photo is too large (4 MB maximum). Choose a smaller one.",
     "trouverRecettes": "Find recipes"
+  },
+  "achats": {
+    "connexionTitre": "Unable to connect",
+    "connexionSous": "Check your internet connection and try again.",
+    "fraisIndisponibles": "Delivery fee unavailable",
+    "recalculerFrais": "Recalculate fees",
+    "prixMisAJour": "Price updated"
   }
 }

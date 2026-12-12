@@ -4,7 +4,9 @@ import { getMarketplaceOrdersCompte, driveArrive } from "../../../services/order
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
 import { lireDriveCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
-import { Alert, Platform } from "react-native";
+import { Alert, Platform, AppState } from "react-native";
+import { useIsFocused } from "@react-navigation/native";
+import { livraisonsASuivre } from "../parcours/logique";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KEY_ORDER_HISTORY } from "../../../lib/constants";
 import { MARCHE } from '../../../components/ui/marche';
@@ -114,11 +116,21 @@ export function useCommandes(t) {
   const ordersRef = React.useRef(orders);
   ordersRef.current = orders;
   const aDesCommandes = orders.length > 0;
+  // Sondage suspendu quand l'app passe en arrière-plan ou que l'écran perd le
+  // focus ; repris (avec un appel immédiat) au retour.
+  const ecranVisible = useIsFocused();
+  const [appActive, setAppActive] = React.useState(AppState.currentState == null || AppState.currentState === 'active');
+  React.useEffect(() => {
+    const sub = AppState.addEventListener('change', (etat) => setAppActive(etat === 'active'));
+    return () => sub.remove();
+  }, []);
+  const sondageActif = ecranVisible && appActive;
   React.useEffect(() => {
     let mounted = true;
     const pollDeliveryStatuses = async () => {
-      const recentDeliveryOrders = ordersRef.current.filter(o => o.mode === 'delivery' && o.deliveryStatus && o.deliveryStatus !== DELIVERY_STATUS.DELIVERED && o.deliveryStatus !== DELIVERY_STATUS.CANCELLED);
-      for (const order of recentDeliveryOrders.slice(0, 5)) {
+      const recentDeliveryOrders = livraisonsASuivre(ordersRef.current, [DELIVERY_STATUS.DELIVERED, DELIVERY_STATUS.CANCELLED], 5);
+      // Commandes actives interrogées en parallèle (les écritures d'historique restent en file).
+      await Promise.all(recentDeliveryOrders.map(async (order) => {
         try {
           const status = await getDeliveryStatus(order.id);
           if (mounted && status && status.status) {
@@ -139,15 +151,15 @@ export function useCommandes(t) {
             });
           }
         } catch(e) {}
-      }
+      }));
     };
-    if (aDesCommandes) {
+    if (aDesCommandes && sondageActif) {
       pollDeliveryStatuses();
       const interval = setInterval(pollDeliveryStatuses, 30000); // Poll every 30s
       return () => { mounted = false; clearInterval(interval); };
     }
     return () => { mounted = false; };
-  }, [aDesCommandes]);
+  }, [aDesCommandes, sondageActif]);
 
   // Suivi LIVE (type Uber Eats) : quand le modal détail est ouvert sur une
   // livraison EN COURS, on rafraîchit la position du livreur toutes les 5 s

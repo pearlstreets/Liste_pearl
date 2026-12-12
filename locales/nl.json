@@ -4136,5 +4136,12 @@
     "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
     "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
     "trouverRecettes": "Recepten zoeken"
+  },
+  "achats": {
+    "connexionTitre": "Geen verbinding mogelijk",
+    "connexionSous": "Controleer je internetverbinding en probeer het opnieuw.",
+    "fraisIndisponibles": "Bezorgkosten niet beschikbaar",
+    "recalculerFrais": "Kosten opnieuw berekenen",
+    "prixMisAJour": "Prijs bijgewerkt"
   }
 }

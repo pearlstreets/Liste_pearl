@@ -150,6 +150,12 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
   const noms = (boutiques || []).map((x) => (x && x.nom) || '').filter(Boolean);
   const cle = actif && addressId != null ? [addressId, b ? `${b.lat},${b.lng}` : '', noms.join('|')].join('#') : '';
   const [estimation, setEstimation] = React.useState(null);
+  // « Recalculer les frais » : oublie la réponse gardée et relance l'appel.
+  const [essai, setEssai] = React.useState(0);
+  const recalculer = React.useCallback(() => {
+    if (cle) _cache.delete('estim:' + cle);
+    setEssai((n) => n + 1);
+  }, [cle]);
   React.useEffect(() => {
     if (!cle) {
       setEstimation(null);
@@ -183,9 +189,9 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
     };
     // b et noms sont lus par la clé.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cle]);
+  }, [cle, essai]);
   // Réponse d'une autre adresse (rendu avant l'effet) : encore en calcul,
   // jamais les frais de l'adresse précédente.
-  if (cle && (!estimation || estimation.cle !== cle)) return { frais: null, minutes: null, chargement: true };
-  return cle ? estimation : null;
+  if (cle && (!estimation || estimation.cle !== cle)) return { frais: null, minutes: null, chargement: true, recalculer };
+  return cle ? { ...estimation, recalculer } : null;
 }

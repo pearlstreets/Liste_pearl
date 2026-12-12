@@ -4134,5 +4134,12 @@
     "totalMacros": "{{prot}} g Eiweiß, {{gluc}} g Kohlenhydrate, {{lip}} g Fett",
     "tropLourde": "Dieses Foto ist zu groß (maximal 4 MB). Wählen Sie ein kleineres.",
     "trouverRecettes": "Rezepte finden"
+  },
+  "achats": {
+    "connexionTitre": "Keine Verbindung möglich",
+    "connexionSous": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "fraisIndisponibles": "Liefergebühr nicht verfügbar",
+    "recalculerFrais": "Gebühren neu berechnen",
+    "prixMisAJour": "Preis aktualisiert"
   }
 }

@@ -4056,5 +4056,12 @@
     "totalMacros": "蛋白质 {{prot}} 克，碳水化合物 {{gluc}} 克，脂肪 {{lip}} 克",
     "tropLourde": "这张照片太大（最大 4 MB）。请选择较小的照片。",
     "trouverRecettes": "查找食谱"
+  },
+  "achats": {
+    "connexionTitre": "无法连接",
+    "connexionSous": "请检查网络连接后重试。",
+    "fraisIndisponibles": "无法获取配送费",
+    "recalculerFrais": "重新计算费用",
+    "prixMisAJour": "价格已更新"
   }
 }

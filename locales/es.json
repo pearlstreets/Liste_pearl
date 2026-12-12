@@ -4180,5 +4180,12 @@
     "totalMacros": "{{prot}} g de proteínas, {{gluc}} g de carbohidratos, {{lip}} g de grasas",
     "tropLourde": "Esta foto pesa demasiado (4 MB como máximo). Elija una más ligera.",
     "trouverRecettes": "Buscar recetas"
+  },
+  "achats": {
+    "connexionTitre": "No se puede conectar",
+    "connexionSous": "Comprueba tu conexión a internet e inténtalo de nuevo.",
+    "fraisIndisponibles": "Gastos de envío no disponibles",
+    "recalculerFrais": "Recalcular gastos",
+    "prixMisAJour": "Precio actualizado"
   }
 }

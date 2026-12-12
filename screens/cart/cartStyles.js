@@ -84,6 +84,7 @@ export const cartStyles = creerStyles(() => ({
   miniRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8 },
   miniName: { fontSize: 14, fontWeight: '700', color: THEME.ink },
   miniPrice: { fontSize: 12, color: THEME.muted, marginTop: 1, fontWeight: '600' },
+  prixMisAJour: { fontSize: 11, color: THEME.ink, marginTop: 2, fontWeight: '700' },
   miniStepper: { flexDirection: 'row', alignItems: 'center', width: 96, justifyContent: 'space-between' },
   miniStepBtn: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card },
   miniStepBtnDel: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card },

@@ -4056,5 +4056,12 @@
     "totalMacros": "タンパク質{{prot}}g、炭水化物{{gluc}}g、脂質{{lip}}g",
     "tropLourde": "この写真はサイズが大きすぎます（最大4MB）。より小さい写真を選んでください。",
     "trouverRecettes": "レシピを探す"
+  },
+  "achats": {
+    "connexionTitre": "接続できません",
+    "connexionSous": "インターネット接続を確認して、もう一度お試しください。",
+    "fraisIndisponibles": "配送料を取得できません",
+    "recalculerFrais": "送料を再計算",
+    "prixMisAJour": "価格が更新されました"
   }
 }
