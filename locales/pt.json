@@ -379,7 +379,12 @@
     "unsavedCart": "O seu carrinho",
     "unsavedMuscu": "A sua secção Fitness",
     "unsavedPhotosSuivi_one": "A sua foto de antes / depois ({{count}})",
-    "unsavedPhotosSuivi_other": "As suas fotos de antes / depois ({{count}})"
+    "unsavedPhotosSuivi_other": "As suas fotos de antes / depois ({{count}})",
+    "apparence": "Aparência",
+    "apparenceAuto": "Automática",
+    "apparenceAutoSub": "Segue a configuração do telefone",
+    "apparenceClair": "Clara",
+    "apparenceSombre": "Escura"
   },
   "auth": {
     "login": "Entrar",
@@ -1225,6 +1230,13 @@
       "muscu": "Fitness",
       "today": "Hoje"
     },
+    "navCourt": {
+      "week": "Semana",
+      "shop": "Compras",
+      "discover": "Receitas",
+      "muscu": "Fitness",
+      "today": "Hoje"
+    },
     "common": {
       "back": "Voltar",
       "close": "Fechar",
@@ -1381,7 +1393,8 @@
       "redoHint": "Alguns passos para personalizar os seus menus. Tudo é opcional e guardado à medida.",
       "reset": "Repor as minhas respostas",
       "resetTitle": "Repor as suas respostas?",
-      "resetText": "As suas respostas ao questionário voltam às definições iniciais. A sua semana e os favoritos são mantidos."
+      "resetText": "As suas respostas ao questionário voltam às definições iniciais. A sua semana e os favoritos são mantidos.",
+      "quickText": "Duas respostas e está pronto. O resto (gostos, equipamento, orçamento…) ajusta-se quando quiser nas definições."
     },
     "onboarding": {
       "skip": "Saltar",

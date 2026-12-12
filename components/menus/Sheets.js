@@ -21,6 +21,8 @@ import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 export function Sheet({ onClose, children, label }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
@@ -101,9 +103,9 @@ export const BudgetSheet = memo(function BudgetSheet({ onClose }) {
   const { profile, updateProfile } = useMenus();
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.title}>{t('week.budget')}</Text>
+      <TexteEquilibre style={s.title}>{t('week.budget')}</TexteEquilibre>
       <BudgetCard profile={profile} onChange={updateProfile} style={{ marginTop: 12 }} />
-      <View style={{ marginTop: 14 }}>
+      <View style={{ marginTop: 16 }}>
         <PrimaryButton label={t('common.close')} onPress={onClose} />
       </View>
     </Sheet>
@@ -115,16 +117,16 @@ export const BudgetUpdateSheet = memo(function BudgetUpdateSheet({ onClose, onUp
   const t = useT();
   return (
     <Sheet onClose={onClose} label={t('week.budgetUpdateLater')}>
-      <View style={{ alignItems: 'center', paddingTop: 6 }}>
+      <View style={{ alignItems: 'center', paddingTop: 8 }}>
         <View style={s.badge}>
-          <Ionicons name="refresh" size={34} color="#fff" />
+          <Ionicons name="refresh" size={34} color={MARCHE.surAccent} />
         </View>
-        <Text style={[s.title, { textAlign: 'center', marginTop: 14 }]}>
+        <TexteEquilibre style={[s.title, { textAlign: 'center', marginTop: 16 }]}>
           {t('week.budgetUpdateTitle')}
-        </Text>
-        <Text style={[s.sub, { textAlign: 'center' }]}>{t('week.budgetUpdateText')}</Text>
+        </TexteEquilibre>
+        <TexteEquilibre style={[s.sub, { textAlign: 'center' }]}>{t('week.budgetUpdateText')}</TexteEquilibre>
       </View>
-      <View style={{ marginTop: 6 }}>
+      <View style={{ marginTop: 8 }}>
         <PrimaryButton label={t('week.budgetUpdateGo')} onPress={onUpdate} />
         <GhostButton label={t('week.budgetUpdateLater')} onPress={onClose} />
       </View>
@@ -145,7 +147,7 @@ export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDo
     });
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.title}>{t('myRecipes.planTitle')}</Text>
+      <TexteEquilibre style={s.title}>{t('myRecipes.planTitle')}</TexteEquilibre>
       {meals.length === 0 ? (
         <Empty
           icon="calendar-outline"
@@ -204,8 +206,8 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
   const mine = myRecipes.filter((r) => !ideas.some((x) => x.id === r.id));
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.title}>{t('swap.title')}</Text>
-      <Text style={s.sub}>{t('swap.sub')}</Text>
+      <TexteEquilibre style={s.title}>{t('swap.title')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('swap.sub')}</TexteEquilibre>
       <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
         {ideas.length === 0 ? (
           <Empty icon="help-circle-outline" title={t('swap.noneTitle')} text={t('swap.noneText')} />
@@ -225,7 +227,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
                 accessibilityRole="button"
               >
                 <RecipeVisual recipe={r} ingredients={ingredients} height={64} round />
-                <View style={{ flex: 1, marginLeft: 14 }}>
+                <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={s.ideaTitle} numberOfLines={2}>
                     {texts.recipeTitle(r.id)}
                   </Text>
@@ -251,7 +253,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
             accessibilityRole="button"
           >
             <RecipeVisual recipe={r} ingredients={ingredients} height={64} round />
-            <View style={{ flex: 1, marginLeft: 14 }}>
+            <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={s.ideaTitle} numberOfLines={2}>
                 {r.title}
               </Text>
@@ -261,7 +263,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
           </TouchableOpacity>
         ))}
       </ScrollView>
-      <View style={{ marginTop: 14 }}>
+      <View style={{ marginTop: 16 }}>
         <PrimaryButton
           soft
           icon="shuffle"
@@ -322,8 +324,8 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
   };
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.title}>{t('guests.title')}</Text>
-      <Text style={s.sub}>{t(detailed ? 'guests.sub' : 'guests.subHeads')}</Text>
+      <TexteEquilibre style={s.title}>{t('guests.title')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t(detailed ? 'guests.sub' : 'guests.subHeads')}</TexteEquilibre>
       {detailed ? (
         <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
           {members.map((m, i) => {
@@ -355,7 +357,7 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
           <Stepper value={heads} onChange={setHeads} min={1} max={24} label={t('guests.title')} />
         </View>
       )}
-      {!ok ? <Text style={s.hint}>{t('guests.atLeast')}</Text> : null}
+      {!ok ? <TexteEquilibre style={s.hint}>{t('guests.atLeast')}</TexteEquilibre> : null}
       <View style={{ marginTop: 12 }}>
         <PrimaryButton label={t('guests.done')} onPress={save} disabled={!ok} />
         {have ? <GhostButton label={t('guests.all')} onPress={reset} /> : null}
@@ -381,39 +383,39 @@ export const AddedSheet = memo(function AddedSheet({
   const icon = ok ? 'checkmark' : already ? 'checkmark-done' : 'alert';
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <View style={{ alignItems: 'center', paddingTop: 6 }}>
+      <View style={{ alignItems: 'center', paddingTop: 8 }}>
         <View style={[s.badge, bad && { backgroundColor: T.dangerSoft }]}>
           <Ionicons
             name={icon}
             size={34}
-            color={bad ? T.danger : '#fff'}
+            color={bad ? T.danger : MARCHE.surAccent}
             style={bad ? null : undefined}
           />
         </View>
-        <Text style={[s.title, { textAlign: 'center', marginTop: 14 }]}>
+        <TexteEquilibre style={[s.title, { textAlign: 'center', marginTop: 16 }]}>
           {ok
             ? t('added.ok', { count: result.count })
             : already
               ? t('added.already')
               : t(`added.err.${st}`, { defaultValue: t('added.err.error') })}
-        </Text>
+        </TexteEquilibre>
         {!bad ? (
-          <Text style={[s.sub, { textAlign: 'center' }]}>
+          <TexteEquilibre style={[s.sub, { textAlign: 'center' }]}>
             {ok
               ? result.delta
                 ? t('added.deltaText', { name: listName })
                 : t('added.okText', { name: listName })
               : t('added.alreadyText', { name: listName })}
-          </Text>
+          </TexteEquilibre>
         ) : null}
       </View>
-      <View style={{ marginTop: 18 }}>
+      <View style={{ marginTop: 16 }}>
         {!bad ? (
           <>
             <PrimaryButton icon="list" label={t('added.seeList')} onPress={onSeeList} />
-            <View style={{ height: 10 }} />
+            <View style={{ height: 12 }} />
             <PrimaryButton soft icon="pricetags" label={t('added.compareList')} onPress={onCompare} />
-            <Text style={s.hint}>{t('added.compareHint')}</Text>
+            <TexteEquilibre style={s.hint}>{t('added.compareHint')}</TexteEquilibre>
           </>
         ) : null}
         <GhostButton label={t('common.close')} onPress={onClose} />
@@ -467,10 +469,10 @@ export const PickProductsSheet = memo(function PickProductsSheet({
               accessibilityState={{ checked: on }}
             >
               <View style={[s.pickBox, on && s.pickBoxOn]}>
-                {on ? <Ionicons name="checkmark" size={14} color={T.card} /> : null}
+                {on ? <Ionicons name="checkmark" size={14} color={MARCHE.surAccent} /> : null}
               </View>
-              <IngredientThumb ingKey={l.key} style={{ marginLeft: 10 }} />
-              <View style={{ width: 10 }} />
+              <IngredientThumb ingKey={l.key} style={{ marginLeft: 12 }} />
+              <View style={{ width: 12 }} />
               <Text style={s.pickName} numberOfLines={2}>
                 {texts.ingredientName(l.key)}
               </Text>
@@ -478,7 +480,7 @@ export const PickProductsSheet = memo(function PickProductsSheet({
           );
         })}
       </ScrollView>
-      <View style={{ marginTop: 14 }}>
+      <View style={{ marginTop: 16 }}>
         <PrimaryButton
           icon="cart"
           label={t('recipe.addCount', { count: chosen.length })}
@@ -491,59 +493,61 @@ export const PickProductsSheet = memo(function PickProductsSheet({
   );
 });
 
-const s = StyleSheet.create({
-  mineLabel: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 14, marginBottom: 8 },
+const s = creerStyles(() => ({
+  mineLabel: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 8 },
   overlay: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'flex-end',
     zIndex: 50,
     elevation: 0,
   },
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(46,28,18,0.45)' },
+  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: MARCHE.voile },
   sheet: {
     flexShrink: 1,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: TAILLES.marge,
-    paddingBottom: 22,
-    paddingTop: 10,
+    paddingBottom: 24,
+    paddingTop: 8,
     ...T.shadow, borderWidth: 1, borderColor: T.border },
   grab: {
     alignSelf: 'center',
     width: 44,
     height: 5,
-    borderRadius: 3,
+    borderRadius: 2.5,
     backgroundColor: T.border,
-    marginBottom: 14,
+    marginBottom: 16,
   },
-  title: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: T.ink },
+  title: { fontSize: 20, fontWeight: '700', color: T.ink },
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
-  idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 10 },
+  idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
   badge: {
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: MARCHE.vert,
+    flexShrink: 0,
+    backgroundColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   hint: { fontSize: 12, color: T.faint, textAlign: 'center', marginTop: 8 },
   pickHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  pickAll: { fontSize: 14, fontWeight: '600', color: T.brandDark, marginLeft: 10 },
-  pickRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 9 },
+  pickAll: { fontSize: 14, fontWeight: '600', color: T.brandDark, marginLeft: 12 },
+  pickRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   pickBox: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    flexShrink: 0,
     borderWidth: 2,
-    borderColor: T.borderInput,
+    borderColor: MARCHE.caseVide,
     backgroundColor: T.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pickBoxOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  pickBoxOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   pickName: { flex: 1, fontSize: 16, fontWeight: '600', color: T.ink },
-});
+}));

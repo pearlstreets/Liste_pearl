@@ -7,7 +7,7 @@ export const ProductThumb = ({ name, size = 44 }) => {
   const img = getProductImage(name);
   return (
     <View style={{
-      width: size, height: size, borderRadius: Math.round(size * 0.3),
+      width: size, height: size, flexShrink: 0, borderRadius: 12,
       backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center'
     }}>
       <Text style={{ fontSize: size * 0.5 }}>{img.emoji}</Text>
@@ -23,7 +23,7 @@ export const ProductImage = ({ uri, name, size = 44 }) => {
     return (
       <Image
         source={{ uri }}
-        style={{ width: size, height: size, borderRadius: Math.max(10, Math.round(size * 0.28)), backgroundColor: THEME.subtle }}
+        style={{ width: size, height: size, flexShrink: 0, borderRadius: 12, backgroundColor: THEME.subtle }}
         resizeMode="cover"
       />
     );

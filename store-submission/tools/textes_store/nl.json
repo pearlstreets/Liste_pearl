@@ -1,0 +1,124 @@
+{
+ "s1": {
+  "titre": [
+   "JOUW LIJST"
+  ],
+  "sous": [
+   "Schrijf je boodschappen zoals je praat"
+  ],
+  "pastille": "Gedeeld met je dierbaren"
+ },
+ "s2": {
+  "titre": [
+   "VERGELIJK"
+  ],
+  "sous": [
+   "Elk product gevonden bij",
+   "winkels bij jou in de buurt"
+  ]
+ },
+ "s3": {
+  "titre": [
+   "BUURTWINKELS"
+  ],
+  "sous": [
+   "Groenteboer, kaaswinkel en",
+   "kruidenier om de hoek"
+  ]
+ },
+ "s4": {
+  "titre": [
+   "BESTEL"
+  ],
+  "sous": [
+   "Klik en Afhaal of bezorging,",
+   "met één tik geregeld"
+  ]
+ },
+ "s5": {
+  "titre": [
+   "VOLG ALLES"
+  ],
+  "sous": [
+   "Je bestelling, stap voor stap"
+  ]
+ },
+ "onglets": [
+  "Mijn Lijst",
+  "Producten",
+  "Winkels",
+  "Winkelwagen",
+  "Profiel"
+ ],
+ "maliste": "Mijn Lijst",
+ "selection": [
+  "8 producten",
+  "geselecteerd"
+ ],
+ "partager": "Delen",
+ "scan": "Scan",
+ "courses": "Weekboodschappen",
+ "ajouter_ph": "Artikel toevoegen (bijv. 2 appels...",
+ "tout_sel": "Alles selecteren",
+ "tout_barrer": "Doorhalen",
+ "tomates": "Tomaten",
+ "oeufs": "Eieren",
+ "lait": "Melk",
+ "baguette": "Stokbrood",
+ "pommes": "Appels",
+ "masquer": "Doorgestreepte items verbergen",
+ "trouver": "Exacte producten zoeken (8)",
+ "produits": "Producten",
+ "boutiques_n": "winkels",
+ "cc": "Klik en Afhaal",
+ "livraison": "Bezorging",
+ "equilibre": "Evenwichtig",
+ "moins_cher": "Goedkoopst",
+ "plus_rapide": "Snelst",
+ "proposition": "Voorstel: Evenwichtig",
+ "total": "Totaal",
+ "quantite": "aantal",
+ "boutiques": "Winkels",
+ "primeur": "Primeur Saint-Martin",
+ "articles2": "2 artikelen",
+ "tomates_grappe": "Trostomaten",
+ "tomates_grappe_2l": [
+  "Tros-",
+  "tomaten"
+ ],
+ "origine": "Frankrijk · 1kg",
+ "pommes_gala": "Gala-appels",
+ "ajouter2": "Toevoegen (2)",
+ "adresse": "12 Rue du Faubourg Saint-Martin, 75010 Parijs",
+ "rechercher": "Zoek een product...",
+ "legumes": "Groenten",
+ "fruits": "Fruit",
+ "tomates_cerise": "Cherrytomaten",
+ "fraises": "Aardbeien",
+ "bananes": "Bananen",
+ "carottes": "Wortels",
+ "salade": "Groene sla",
+ "panier": "Winkelwagen",
+ "articles10": "10 artikelen",
+ "art_prix1": "2 artikelen • 6.10 €",
+ "ajouter_produit": "Product toevoegen",
+ "cremerie": "Kaashandel Les Halles",
+ "art_prix2": "5 artikelen • 10.80 €",
+ "total_produits": "Producten totaal",
+ "confirmer": "Bestelling bevestigen",
+ "suivi": "Bestellingstracking",
+ "numero": "Nr. #482173",
+ "confirmee": "Bestelling bevestigd",
+ "paragraphe": [
+  "Je bestelling wordt klaargezet om af",
+  "te halen. Volg de status via Profiel ·",
+  "Bestellingen."
+ ],
+ "preparation": "Aan het bereiden",
+ "prete": "Klaar",
+ "retiree": "Afgehaald",
+ "recap": "Samenvatting",
+ "l1": "1x Trostomaten",
+ "l2": "1x Gala-appels",
+ "termine": "Klaar"
+}

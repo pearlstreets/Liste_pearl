@@ -8,7 +8,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  StyleSheet,
   Animated,
   AppState,
   Platform,
@@ -50,12 +49,14 @@ import {
   scheduleCookAlarms,
   cancelCookAlarms,
 } from '../../services/cookAlerts';
-import { T, SERIF, TAILLES } from './theme';
+import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { IngredientThumb } from './RecipeVisual';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // ancienne clé unique (un seul repas en cours pour toutes les recettes) : relue une fois pour migrer
 export const SAVE_KEY = 'menus.cuisineEnCours';
@@ -435,13 +436,13 @@ export default function KitchenMode({ id, persons, onClose }) {
             style={{ alignSelf: 'stretch' }}
           />
         ) : (
-          <Text style={s.nt}>{t('cook.none')}</Text>
+          <TexteEquilibre style={s.nt}>{t('cook.none')}</TexteEquilibre>
         )}
         <TouchableOpacity
           style={[s.btn, { marginTop: 16, alignSelf: 'stretch' }]}
           onPress={onClose}
         >
-          <Text style={s.btnTxt}>{t('common.close')}</Text>
+          <Text style={s.btnTxt} numberOfLines={1}>{t('common.close')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -469,19 +470,19 @@ export default function KitchenMode({ id, persons, onClose }) {
   if (fini) {
     body.push(
       <View key="fin" style={s.fin}>
-        <Text style={s.finTitle}>{t('cook.k.bonAppetit')}</Text>
-        <Text style={s.nd}>{t('cook.k.readyAfter', { min: minutes(S.t) })}</Text>
+        <TexteEquilibre style={s.finTitle}>{t('cook.k.bonAppetit')}</TexteEquilibre>
+        <TexteEquilibre style={s.nd}>{t('cook.k.readyAfter', { min: minutes(S.t) })}</TexteEquilibre>
         <TouchableOpacity
-          style={[s.btn, { marginTop: 22, alignSelf: 'stretch' }]}
+          style={[s.btn, { marginTop: 24, alignSelf: 'stretch' }]}
           onPress={onFinish}
         >
           <Ionicons
             name="checkmark-circle"
-            size={20}
-            color={MARCHE.noir}
+            size={18}
+            color={MARCHE.surAccent}
             style={{ marginRight: 8 }}
           />
-          <Text style={s.btnTxt}>{t('cook.done')}</Text>
+          <Text style={s.btnTxt} numberOfLines={1}>{t('cook.done')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -531,7 +532,7 @@ export default function KitchenMode({ id, persons, onClose }) {
         <View key={`c-${i}`} style={[s.ck, c.ok && s.ckOk]}>
           <View style={[s.dot, c.ok ? s.dotOk : s.dotCook]}>
             {c.ok ? (
-              <Ionicons name="checkmark" size={16} color={T.brand} />
+              <Ionicons name="checkmark" size={16} color={MARCHE.accent} />
             ) : (
               <Ionicons name="flame-outline" size={15} color={ORANGE} />
             )}
@@ -544,15 +545,15 @@ export default function KitchenMode({ id, persons, onClose }) {
             {!c.ok && !S.pz ? (
               <View style={s.mini}>
                 <TouchableOpacity style={s.miniBtn} onPress={() => onCookPause(c.k)}>
-                  <Text style={s.miniTxt}>{c.pz ? t('cook.resume') : t('cook.pause')}</Text>
+                  <Text style={s.miniTxt} numberOfLines={1}>{c.pz ? t('cook.resume') : t('cook.pause')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={s.miniBtn} onPress={() => onCancel(c.k)}>
-                  <Text style={s.miniTxt}>{t('cook.k.cancel')}</Text>
+                  <Text style={s.miniTxt} numberOfLines={1}>{t('cook.k.cancel')}</Text>
                 </TouchableOpacity>
               </View>
             ) : null}
           </View>
-          <Text style={[s.ckTime, c.ok && { color: T.brandDark, fontSize: 18 }]}>
+          <Text style={[s.ckTime, c.ok && { color: MARCHE.accent, fontSize: 18 }]}>
             {c.ok ? t('cook.k.ready') : fmt(c.r)}
           </Text>
         </View>
@@ -564,7 +565,7 @@ export default function KitchenMode({ id, persons, onClose }) {
         <View key="pz" style={s.wait}>
           <Text style={s.nt}>{t('cook.k.allPaused')}</Text>
           <TouchableOpacity style={[s.btn, { marginTop: 12 }]} onPress={onAll}>
-            <Text style={s.btnTxt}>{t('cook.k.resumeAll')}</Text>
+            <Text style={s.btnTxt} numberOfLines={1}>{t('cook.k.resumeAll')}</Text>
           </TouchableOpacity>
         </View>
       );
@@ -589,11 +590,11 @@ export default function KitchenMode({ id, persons, onClose }) {
           }}
         >
           <Text style={s.nl}>{t('cook.k.now')}</Text>
-          <Text style={s.nowTitle}>{textOf(x)}</Text>
+          <TexteEquilibre style={s.nowTitle}>{textOf(x)}</TexteEquilibre>
           {quantity(x)}
           {st.s === 'todo' ? (
             <>
-              <Text style={s.nd}>
+              <TexteEquilibre style={s.nd}>
                 {x.cook
                   ? x.cook.kind === 'eau' || x.cook.kind === 'four'
                     ? t('cook.k.heatSelf', { min: minutes(x.d) })
@@ -601,15 +602,15 @@ export default function KitchenMode({ id, persons, onClose }) {
                   : x.sync
                     ? t('cook.k.aboutSync', { min: minutes(x.d) })
                     : t('cook.k.about', { min: minutes(x.d) })}
-              </Text>
+              </TexteEquilibre>
               <TouchableOpacity style={[s.btn, s.btnBig]} onPress={() => onLaunch(cur)}>
                 <Ionicons
                   name={x.cook ? 'flame' : 'play'}
-                  size={20}
-                  color={MARCHE.noir}
+                  size={18}
+                  color={MARCHE.surAccent}
                   style={{ marginRight: 8 }}
                 />
-                <Text style={s.btnBigTxt}>{x.cook ? t('cook.k.launchCook') : t('cook.start')}</Text>
+                <Text style={s.btnBigTxt} numberOfLines={1}>{x.cook ? t('cook.k.launchCook') : t('cook.start')}</Text>
               </TouchableOpacity>
             </>
           ) : (
@@ -631,20 +632,20 @@ export default function KitchenMode({ id, persons, onClose }) {
                   ]}
                 />
               </View>
-              {st.r <= 0 ? <Text style={s.over}>{t('cook.k.timeUp')}</Text> : null}
+              {st.r <= 0 ? <TexteEquilibre style={s.over}>{t('cook.k.timeUp')}</TexteEquilibre> : null}
               <View style={s.btns}>
                 <TouchableOpacity
                   style={[s.btn, s.btnBig, { flex: 1, marginTop: 0 }]}
                   onPress={() => onDone(cur)}
                 >
-                  <Text style={s.btnBigTxt}>{t('cook.k.done')}</Text>
+                  <Text style={s.btnBigTxt} numberOfLines={1}>{t('cook.k.done')}</Text>
                 </TouchableOpacity>
                 {st.r > 0 ? (
                   <TouchableOpacity
-                    style={[s.btnSec, { marginLeft: 8 }]}
+                    style={[s.btnSec, { marginLeft: 12 }]}
                     onPress={() => onStepPause(cur)}
                   >
-                    <Text style={s.btnSecTxt}>{st.pz ? t('cook.resume') : t('cook.pause')}</Text>
+                    <Text style={s.btnSecTxt} numberOfLines={1}>{st.pz ? t('cook.resume') : t('cook.pause')}</Text>
                   </TouchableOpacity>
                 ) : null}
               </View>
@@ -669,15 +670,15 @@ export default function KitchenMode({ id, persons, onClose }) {
         body.push(
           <View key="wait" style={s.wait} onLayout={(e) => (nowY.current = e.nativeEvent.layout.y)}>
             <Text style={[s.nl, { color: ORANGE }]}>{t('cook.k.idle')}</Text>
-            <Text style={[s.nt, { textAlign: 'center' }]}>
+            <TexteEquilibre style={[s.nt, { textAlign: 'center' }]}>
               {m
                 ? byKind(m, 'cook.k.waterIn', 'cook.k.ovenIn', 'cook.k.cookIn')
                 : t('cook.k.launchInTitle')}
-            </Text>
+            </TexteEquilibre>
             <Text style={[s.big, { color: ORANGE }]}>{fmt(bestW)}</Text>
-            <Text style={[s.nd, { textAlign: 'center' }]}>
+            <TexteEquilibre style={[s.nd, { textAlign: 'center' }]}>
               {t('cook.k.then', { what: textOf(plan.tasks[w]) })}
-            </Text>
+            </TexteEquilibre>
           </View>
         );
       }
@@ -689,7 +690,7 @@ export default function KitchenMode({ id, persons, onClose }) {
       const st = S.st[i];
       body.push(
         <View key={`r-${i}`} style={s.ec}>
-          <View style={[s.dot, { borderColor: T.brand }]}>
+          <View style={[s.dot, { borderColor: MARCHE.accent }]}>
             <Text style={[s.dotTxt, { color: CREME }]}>{i + 1}</Text>
           </View>
           <View style={{ flex: 1 }}>
@@ -698,11 +699,11 @@ export default function KitchenMode({ id, persons, onClose }) {
             </Text>
             <View style={s.mini}>
               <TouchableOpacity style={[s.miniBtn, s.miniOn]} onPress={() => onDone(i)}>
-                <Text style={[s.miniTxt, { color: MARCHE.noir }]}>{t('cook.k.done')}</Text>
+                <Text style={[s.miniTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>{t('cook.k.done')}</Text>
               </TouchableOpacity>
               {st.r > 0 ? (
                 <TouchableOpacity style={s.miniBtn} onPress={() => onStepPause(i)}>
-                  <Text style={s.miniTxt}>{st.pz ? t('cook.resume') : t('cook.pause')}</Text>
+                  <Text style={s.miniTxt} numberOfLines={1}>{st.pz ? t('cook.resume') : t('cook.pause')}</Text>
                 </TouchableOpacity>
               ) : null}
             </View>
@@ -764,7 +765,7 @@ export default function KitchenMode({ id, persons, onClose }) {
             <Ionicons
               name={showIng ? 'list' : 'list-outline'}
               size={24}
-              color={showIng ? T.brand : CREME}
+              color={showIng ? MARCHE.accent : CREME}
             />
           </TouchableOpacity>
         </View>
@@ -778,9 +779,9 @@ export default function KitchenMode({ id, persons, onClose }) {
           </Text>
         </View>
         {best > 0 && plan.seqSec - best >= 60 ? (
-          <Text style={[s.h2Txt, { marginTop: 2, paddingHorizontal: 4 }]}>
+          <TexteEquilibre style={[s.h2Txt, { marginTop: 2, paddingHorizontal: 4 }]}>
             {t('cook.k.optimized', { opt: minutes(best), seq: minutes(plan.seqSec) })}
-          </Text>
+          </TexteEquilibre>
         ) : null}
         <View style={s.pb}>
           {plan.tasks.map((_, i) => (
@@ -789,19 +790,19 @@ export default function KitchenMode({ id, persons, onClose }) {
               style={[
                 s.seg,
                 i > 0 && { marginLeft: 3 },
-                { backgroundColor: i < nDone ? T.brand : AVENIR },
+                { backgroundColor: i < nDone ? MARCHE.accent : AVENIR },
               ]}
             />
           ))}
         </View>
         {resumed && !fini ? (
           <View style={s.resumed}>
-            <Text style={s.resumedTxt}>{t('cook.k.resumed')}</Text>
+            <TexteEquilibre style={[s.resumedTxt, { alignSelf: 'center' }]}>{t('cook.k.resumed')}</TexteEquilibre>
             <TouchableOpacity
               onPress={onRestart}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              <Text style={s.restart}>{t('cook.k.restart')}</Text>
+              <Text style={s.restart} numberOfLines={1}>{t('cook.k.restart')}</Text>
             </TouchableOpacity>
           </View>
         ) : null}
@@ -812,7 +813,7 @@ export default function KitchenMode({ id, persons, onClose }) {
         style={s.ls}
         contentContainerStyle={{
           paddingHorizontal: TAILLES.marge,
-          paddingTop: 14,
+          paddingTop: 16,
           paddingBottom: 24,
         }}
       >
@@ -840,25 +841,26 @@ export default function KitchenMode({ id, persons, onClose }) {
               name="arrow-undo-outline"
               size={18}
               color={hist.length ? CREME : ETEINT}
-              style={{ marginRight: 6 }}
+              style={{ marginRight: 8 }}
             />
-            <Text style={[s.ftTxt, !hist.length && { color: ETEINT }]}>{t('cook.k.undo')}</Text>
+            <Text style={[s.ftTxt, !hist.length && { color: ETEINT }]} numberOfLines={1}>{t('cook.k.undo')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[s.ftBtn, { marginLeft: 8 }, S.pz && s.ftOn, !(active(S) || S.pz) && s.ftOff]}
+            style={[s.ftBtn, { marginLeft: 12 }, S.pz && s.ftOn, !(active(S) || S.pz) && s.ftOff]}
             onPress={onAll}
             disabled={!(active(S) || S.pz)}
           >
             <Ionicons
               name={S.pz ? 'play' : 'pause'}
               size={18}
-              color={S.pz ? MARCHE.noir : active(S) ? CREME : ETEINT}
-              style={{ marginRight: 6 }}
+              color={S.pz ? MARCHE.surAccent : active(S) ? CREME : ETEINT}
+              style={{ marginRight: 8 }}
             />
             <Text
+              numberOfLines={1}
               style={[
                 s.ftTxt,
-                S.pz && { color: MARCHE.noir },
+                S.pz && { color: MARCHE.surAccent },
                 !(active(S) || S.pz) && { color: ETEINT },
               ]}
             >
@@ -871,23 +873,22 @@ export default function KitchenMode({ id, persons, onClose }) {
   );
 }
 
-// Mode cuisine en style Marché : fond brun moyen (moins sombre), textes crème,
-// accents terracotta. Crème sur le fond : contraste 8,7.
-const FOND = '#5A3D2E';
-const CREME = '#F7F1E8';
-const SECOND = '#D9BFAE';
-const AVENIR = '#7A5949';
-const CONTOUR = '#8A6958';
-const CARTE = '#684938';
-const ETEINT = '#A08575'; // bouton désactivé
-const ORANGE = '#E59A6B'; // attente, lisible sur fond sombre
-const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: FOND },
+// Mode cuisine en style Marché : fond sombre dans les deux modes, textes clairs,
+// accent vert fluo.
+const CREME = '#F5F6F0'; // fixe : le mode cuisine reste sombre en clair comme en sombre
+const SECOND = '#A9AEA4';
+const AVENIR = '#34373C';
+const CONTOUR = '#42464C';
+const CARTE = '#1E2024';
+const ETEINT = '#6E737A'; // bouton désactivé
+const ORANGE = '#F5B04C'; // attente, lisible sur fond sombre
+const s = creerStyles(() => ({
+  root: { flex: 1, backgroundColor: MARCHE.nuit },
   center: { alignItems: 'center', justifyContent: 'center', padding: 24 },
   hd: {
-    backgroundColor: FOND,
+    backgroundColor: MARCHE.nuit,
     paddingHorizontal: TAILLES.marge - 4,
-    paddingTop: 6,
+    paddingTop: 8,
     paddingBottom: 12,
   },
   hdTop: { flexDirection: 'row', alignItems: 'center' },
@@ -899,18 +900,18 @@ const s = StyleSheet.create({
   },
   h1: {
     flex: 1,
-    fontFamily: SERIF,
+    
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '700',
     color: CREME,
     textAlign: 'center',
-    marginHorizontal: 6,
+    marginHorizontal: 8,
   },
   h2: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 6,
+    marginTop: 8,
     paddingHorizontal: 4,
   },
   // Lignes d'infos et barre de progression alignées sur le bord de la carte du dessous.
@@ -922,31 +923,31 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 10,
+    marginTop: 12,
     paddingHorizontal: 8,
   },
   resumedTxt: { fontSize: 13, color: SECOND, flexShrink: 1 },
-  restart: { fontSize: 13, fontWeight: '700', color: CREME, marginLeft: 10 },
+  restart: { ...TYPO.boutonPetit, color: CREME, marginLeft: 12 },
   ls: { flex: 1 },
   ingBox: {
     backgroundColor: CARTE,
     borderRadius: TAILLES.rayonCarte,
-    padding: 14,
-    marginBottom: 10,
+    padding: 16,
+    marginBottom: 12,
   },
   ingTxt: { fontSize: 15, color: CREME, fontWeight: '600', lineHeight: 26 },
   al: {
-    backgroundColor: MARCHE.blanc,
+    backgroundColor: MARCHE.second,
     borderRadius: TAILLES.rayonCarte,
     borderLeftWidth: 4,
-    borderLeftColor: T.brand,
+    borderLeftColor: MARCHE.accent,
     paddingVertical: 12,
-    paddingHorizontal: 14,
-    marginBottom: 8,
+    paddingHorizontal: 16,
+    marginBottom: 12,
   },
-  alTitle: { color: MARCHE.noir, fontSize: 17, fontWeight: '600' },
+  alTitle: { color: MARCHE.ink, fontSize: 17, fontWeight: '600' },
   alTxt: { color: MARCHE.ink, fontSize: 14, marginTop: 2 },
-  rw: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10, paddingHorizontal: 4 },
+  rw: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 12, paddingHorizontal: 4 },
   dot: {
     width: 28,
     height: 28,
@@ -959,9 +960,9 @@ const s = StyleSheet.create({
     marginRight: 12,
   },
   dotTxt: { fontSize: 13, color: SECOND, fontWeight: '700' },
-  dotDone: { backgroundColor: T.brand, borderColor: T.brand },
+  dotDone: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   dotCook: { borderColor: ORANGE },
-  dotOk: { borderColor: T.brand },
+  dotOk: { borderColor: MARCHE.accent },
   rt: { fontSize: 15, lineHeight: 20, color: CREME, paddingTop: 4 },
   rtDone: { flex: 1, color: MARCHE.faint, textDecorationLine: 'line-through' },
   rs: { fontSize: 13, color: SECOND, marginTop: 2 },
@@ -970,10 +971,10 @@ const s = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: CARTE,
     borderRadius: TAILLES.rayonCarte,
-    padding: 12,
-    marginVertical: 4,
+    padding: 16,
+    marginVertical: 6,
   },
-  ckOk: { borderWidth: 1, borderColor: T.brand },
+  ckOk: { borderWidth: 1, borderColor: MARCHE.accent },
   ckName: { fontSize: 15, fontWeight: '700', color: CREME, lineHeight: 20 },
   ckTime: {
     fontSize: 24,
@@ -987,33 +988,33 @@ const s = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: CARTE,
     borderWidth: 2,
-    borderColor: T.brand,
+    borderColor: MARCHE.accent,
     borderRadius: TAILLES.rayonCarte,
-    padding: 12,
-    marginVertical: 4,
+    padding: 16,
+    marginVertical: 6,
   },
   mini: { flexDirection: 'row', marginTop: 8 },
   miniBtn: {
     height: TAILLES.boutonPetit,
-    paddingHorizontal: 14,
-    borderRadius: TAILLES.boutonPetit / 2,
+    paddingHorizontal: 16,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: CONTOUR,
     backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 8,
+    marginRight: 12,
   },
-  miniOn: { backgroundColor: MARCHE.blanc, borderColor: MARCHE.blanc },
-  miniTxt: { fontSize: 13, fontWeight: '600', color: CREME, textAlign: 'center' },
+  miniOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  miniTxt: { ...TYPO.boutonPetit, color: CREME, textAlign: 'center' },
   nw: {
     backgroundColor: CARTE,
-    borderRadius: 22,
+    borderRadius: RAYON.carte,
     padding: 16,
-    marginTop: 6,
-    marginBottom: 8,
+    marginTop: 0,
+    marginBottom: 12,
     borderWidth: 2,
-    borderColor: T.brand,
+    borderColor: MARCHE.accent,
     ...T.shadow,
   },
   nl: {
@@ -1024,20 +1025,20 @@ const s = StyleSheet.create({
     textTransform: 'uppercase',
   },
   nowTitle: {
-    fontFamily: SERIF,
+    
     fontSize: 24,
-    fontWeight: '400',
+    fontWeight: '700',
     lineHeight: 34,
     color: CREME,
     marginTop: 8,
     marginBottom: 8,
   },
-  nt: { fontSize: 18, fontWeight: '700', color: CREME, marginTop: 6 },
+  nt: { fontSize: 18, fontWeight: '700', color: CREME, marginTop: 8 },
   qt: {
     alignSelf: 'flex-start',
     backgroundColor: AVENIR,
-    borderRadius: 999,
-    paddingHorizontal: 10,
+    borderRadius: RAYON.puce,
+    paddingHorizontal: 12,
     paddingVertical: 4,
     marginBottom: 8,
   },
@@ -1049,12 +1050,12 @@ const s = StyleSheet.create({
     height: 180,
     borderRadius: 90,
     borderWidth: 6,
-    borderColor: T.brand,
+    borderColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     marginTop: 8,
-    marginBottom: 14,
+    marginBottom: 16,
   },
   big: {
     fontSize: 50,
@@ -1065,51 +1066,51 @@ const s = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   bar: { height: 6, backgroundColor: AVENIR, borderRadius: 3, overflow: 'hidden' },
-  barIn: { height: 6, backgroundColor: T.brand },
+  barIn: { height: 6, backgroundColor: MARCHE.accent },
   over: { textAlign: 'center', color: ORANGE, fontWeight: '700', fontSize: 15, marginTop: 8 },
-  btns: { flexDirection: 'row', marginTop: 14 },
+  btns: { flexDirection: 'row', marginTop: 16 },
   btn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: MARCHE.blanc,
-    borderRadius: TAILLES.rayonBouton,
+    backgroundColor: MARCHE.accent,
+    borderRadius: RAYON.bouton,
     height: TAILLES.bouton,
     paddingHorizontal: 16,
   },
-  btnTxt: { color: MARCHE.noir, fontSize: 16, fontWeight: '700', textAlign: 'center' },
-  btnBig: { height: TAILLES.bouton, marginTop: 14 },
-  btnBigTxt: { color: MARCHE.noir, fontSize: 17, fontWeight: '700', textAlign: 'center' },
+  btnTxt: { color: MARCHE.surAccent, ...TYPO.bouton, textAlign: 'center' },
+  btnBig: { height: TAILLES.bouton, marginTop: 16 },
+  btnBigTxt: { color: MARCHE.surAccent, ...TYPO.bouton, textAlign: 'center' },
   btnSec: {
     minWidth: 100,
     height: TAILLES.bouton,
     paddingHorizontal: 16,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: CONTOUR,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnSecTxt: { color: CREME, fontSize: 16, fontWeight: '600', textAlign: 'center' },
+  btnSecTxt: { color: CREME, ...TYPO.bouton, textAlign: 'center' },
   wait: {
     backgroundColor: CARTE,
-    borderRadius: 22,
+    borderRadius: RAYON.carte,
     padding: 16,
-    marginTop: 6,
-    marginBottom: 8,
+    marginTop: 0,
+    marginBottom: 12,
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: ORANGE,
     alignItems: 'stretch',
   },
-  fin: { alignItems: 'center', paddingVertical: 30, paddingHorizontal: 10 },
+  fin: { alignItems: 'center', paddingVertical: 32, paddingHorizontal: 8 },
   finTitle: {
-    fontFamily: SERIF,
+    
     fontSize: 28,
-    fontWeight: '600',
+    fontWeight: '700',
     color: CREME,
-    marginBottom: 6,
+    marginBottom: 8,
     textAlign: 'center',
   },
   ft: {
@@ -1117,7 +1118,7 @@ const s = StyleSheet.create({
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
     paddingBottom: 16,
-    backgroundColor: FOND,
+    backgroundColor: MARCHE.nuit,
     borderTopWidth: 1,
     borderTopColor: AVENIR,
   },
@@ -1125,7 +1126,7 @@ const s = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: CONTOUR,
     backgroundColor: 'transparent',
@@ -1133,7 +1134,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
-  ftOn: { backgroundColor: MARCHE.blanc, borderColor: MARCHE.blanc },
+  ftOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   ftOff: { borderColor: AVENIR },
-  ftTxt: { fontSize: 15, fontWeight: '600', color: CREME },
-});
+  ftTxt: { ...TYPO.bouton, color: CREME, flexShrink: 1 },
+}));

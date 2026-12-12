@@ -1,15 +1,16 @@
-// Jetons de style de l'onglet Menus : mêmes valeurs que THEME dans App.js (design Graphite),
-// avec le terracotta du style Marché comme couleur d'accent (jamais en fond de bouton).
+// Jetons de style de l'onglet Menus : mêmes valeurs que THEME (components/commun/theme.js),
+// en clair ou en sombre selon Profil > Apparence.
 import { MARCHE, SERIF, TAILLES, ESPACE, RAYON, TYPO, OMBRE, ETATS } from '../ui/marche';
+import { SOMBRE, surChangementTheme } from '../ui/apparence';
 
 export { SERIF, TAILLES, ESPACE, RAYON, TYPO, OMBRE, ETATS };
 
-export const T = {
+const construireT = () => ({
   brand: MARCHE.terra,
   brandDark: MARCHE.terraDark,
   brandSoft: MARCHE.terraSoft,
   bg: MARCHE.bg,
-  card: '#FFFFFF',
+  card: MARCHE.card,
   subtle: MARCHE.subtle,
   ink: MARCHE.ink,
   noir: MARCHE.noir, // fond des boutons et pastilles pleins
@@ -30,12 +31,14 @@ export const T = {
   // Cartes à contour fin, sans ombre.
   shadow: { shadowOpacity: 0, elevation: 0 },
   shadowSm: { shadowOpacity: 0, elevation: 0 },
-};
+});
+export const T = construireT();
 
 // Teinte du visuel d'une recette selon son type (repli quand il n'y a pas de photo).
-export const COURSE_TINT = {
-  plat: '#E8F6EA',
-  entree: '#EEF5E3',
-  dessert: '#E5F2EC',
-  'petit-dejeuner': '#F2F6E1',
-};
+const teinteCourses = () => (SOMBRE
+  ? { plat: MARCHE.subtle, entree: MARCHE.subtle, dessert: MARCHE.subtle, 'petit-dejeuner': MARCHE.subtle }
+  : { plat: '#E8F6EA', entree: '#EEF5E3', dessert: '#E5F2EC', 'petit-dejeuner': '#F2F6E1' });
+export const COURSE_TINT = teinteCourses();
+
+// Changement de mode : mêmes objets, nouvelles valeurs.
+surChangementTheme(() => { Object.assign(T, construireT()); Object.assign(COURSE_TINT, teinteCourses()); });

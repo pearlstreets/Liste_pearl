@@ -11,7 +11,7 @@ export function formaterPrix(cents, langue) {
       minimumFractionDigits: Number.isInteger(v) ? 0 : 2,
     }).format(v);
   } catch {
-    return `${v.toFixed(2).replace('.', ',')} €`;
+    return `${v.toFixed(2).replace('.', ',')}\u00A0€`;
   }
 }
 

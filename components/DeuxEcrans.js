@@ -46,6 +46,7 @@ import {
 } from 'react-native';
 import { NavigationContext, NavigationRouteContext } from '@react-navigation/native';
 import { MARCHE } from './ui/marche';
+import { creerStyles } from './ui/apparence';
 
 // Grand ecran (plus petit cote >= 600 dp : pliable deplie, tablette Android,
 // iPad ; user 20/11/2026 pour les tablettes) :
@@ -120,10 +121,6 @@ function Agrandi({ echelle, width, height, children }) {
 const HoteContext = createContext(null);
 // Page (moitie droite) dans laquelle un contenu est rendu.
 const PageContext = createContext(null);
-
-const COULEUR_SEPARATION = MARCHE.border;
-const FOND_REPOS = MARCHE.bg;
-const TEINTE_LOGO = MARCHE.borderInput;
 
 let compteur = 0;
 
@@ -329,20 +326,20 @@ export function AuMilieu({ children }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = creerStyles(() => ({
   racine: { flex: 1, flexDirection: 'row', backgroundColor: MARCHE.bg },
   plein: { flex: 1 },
   cote: { overflow: 'hidden' },
   droite: { flex: 1 },
   cache: { display: 'none' },
-  repos: { backgroundColor: FOND_REPOS, alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 120, height: 164, tintColor: TEINTE_LOGO },
+  repos: { backgroundColor: MARCHE.bg, alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 120, height: 164, tintColor: MARCHE.borderInput },
   separation: {
     position: 'absolute',
     top: 0,
     bottom: 0,
     width: StyleSheet.hairlineWidth,
-    backgroundColor: COULEUR_SEPARATION,
+    backgroundColor: MARCHE.border,
   },
   milieu: { flex: 1, flexDirection: 'row', justifyContent: 'center', backgroundColor: MARCHE.bg },
   agrandi: {
@@ -352,4 +349,4 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: MARCHE.bg,
   },
-});
+}));

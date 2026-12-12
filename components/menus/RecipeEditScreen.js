@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
-  StyleSheet,
   Alert,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -22,10 +21,12 @@ import {
 import { importRecipe } from '../../services/myRecipesApi';
 import { pickPhoto, photoSources } from '../../services/recipePhotos';
 import { T, SERIF, TAILLES } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, RAYON } from '../ui/marche';
 import { Chip, Field, PrimaryButton, GhostButton, RoundIcon, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import useT from './useT';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const IMPORT_MSG = {
   invalid_url: 'importInvalid',
@@ -157,10 +158,10 @@ export default function RecipeEditScreen({ id, onClose }) {
               loading={importing}
               disabled={!url.trim()}
               onPress={doImport}
-              style={[s.btn, { marginTop: 10 }]}
+              style={[s.btn, { marginTop: 12 }]}
             />
             {importMsg ? (
-              <Text style={[s.msg, !importMsg.ok && { color: T.danger }]}>{importMsg.text}</Text>
+              <TexteEquilibre style={[s.msg, !importMsg.ok && { color: T.danger }]}>{importMsg.text}</TexteEquilibre>
             ) : null}
           </View>
         )}
@@ -173,7 +174,7 @@ export default function RecipeEditScreen({ id, onClose }) {
           maxLength={120}
           style={s.field}
         />
-        {errors.includes('title') ? <Text style={s.err}>{tr('errTitle')}</Text> : null}
+        {errors.includes('title') ? <TexteEquilibre style={s.err}>{tr('errTitle')}</TexteEquilibre> : null}
 
         <View style={s.line}>
           <Text style={s.inlineLabel}>{tr('servings')}</Text>
@@ -233,7 +234,7 @@ export default function RecipeEditScreen({ id, onClose }) {
                 style={{ flex: 1, marginLeft: 8 }}
               >
                 {UNITS.map((u) => (
-                  <View key={u} style={{ marginRight: 6 }}>
+                  <View key={u} style={{ marginRight: 8 }}>
                     <Chip
                       small
                       label={unitLabel(u)}
@@ -246,7 +247,7 @@ export default function RecipeEditScreen({ id, onClose }) {
             </View>
           </View>
         ))}
-        {errors.includes('ingredients') ? <Text style={s.err}>{tr('errIngredients')}</Text> : null}
+        {errors.includes('ingredients') ? <TexteEquilibre style={s.err}>{tr('errIngredients')}</TexteEquilibre> : null}
         <GhostButton
           icon="add"
           label={tr('addIngredient')}
@@ -301,7 +302,7 @@ export default function RecipeEditScreen({ id, onClose }) {
         ) : null}
       </ScrollView>
       <View style={s.bar}>
-        {saveError ? <Text style={s.err}>{saveError}</Text> : null}
+        {saveError ? <TexteEquilibre style={s.err}>{saveError}</TexteEquilibre> : null}
         <PrimaryButton
           icon="checkmark"
           label={tr('save')}
@@ -314,42 +315,42 @@ export default function RecipeEditScreen({ id, onClose }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   head: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge,
-    paddingVertical: 14,
+    paddingVertical: 12,
   },
   title: {
     flex: 1,
     marginLeft: 12,
-    fontFamily: SERIF,
+    
     fontSize: 21,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
   },
-  body: { paddingHorizontal: TAILLES.marge, paddingBottom: 30 },
+  body: { paddingHorizontal: TAILLES.marge, paddingBottom: 32 },
   // Champs d'une ligne : même hauteur partout, texte centré verticalement.
   field: { height: TAILLES.champ, paddingVertical: 0 },
-  btn: { height: TAILLES.bouton, minHeight: TAILLES.bouton, borderRadius: TAILLES.rayonBouton },
-  btnNoir: { backgroundColor: MARCHE.vert },
-  box: { backgroundColor: T.subtle, borderRadius: 16, padding: 14 },
+  btn: { height: TAILLES.bouton, minHeight: TAILLES.bouton, borderRadius: RAYON.bouton },
+  btnNoir: { backgroundColor: MARCHE.accent },
+  box: { backgroundColor: T.subtle, borderRadius: RAYON.carte, padding: 16 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 20, marginBottom: 8 },
   inlineLabel: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink },
   line: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
-  msg: { fontSize: 14, lineHeight: 20, color: T.brandDark, marginTop: 10, fontWeight: '600' },
-  err: { fontSize: 14, color: T.danger, marginTop: 6, marginBottom: 6, fontWeight: '600' },
+  msg: { fontSize: 14, lineHeight: 20, color: T.brandDark, marginTop: 12, fontWeight: '600' },
+  err: { fontSize: 14, color: T.danger, marginTop: 8, marginBottom: 8, fontWeight: '600' },
   ingBox: { marginBottom: 12 },
   rowCenter: { flexDirection: 'row', alignItems: 'center' },
   remove: { marginLeft: 8 },
   qty: { width: 96 },
-  photo: { height: 180, borderRadius: 16, backgroundColor: T.subtle, marginBottom: 6 },
+  photo: { width: '100%', height: 180, borderRadius: 16, backgroundColor: T.subtle, marginBottom: 8 },
   bar: {
     paddingHorizontal: TAILLES.marge,
-    paddingVertical: 14,
+    paddingVertical: 12,
     borderTopWidth: 1,
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
-});
+}));

@@ -379,7 +379,12 @@
     "unsavedCart": "Votre panier",
     "unsavedMuscu": "Votre section Muscu",
     "unsavedPhotosSuivi_one": "Votre photo avant / après ({{count}})",
-    "unsavedPhotosSuivi_other": "Vos photos avant / après ({{count}})"
+    "unsavedPhotosSuivi_other": "Vos photos avant / après ({{count}})",
+    "apparence": "Apparence",
+    "apparenceAuto": "Automatique",
+    "apparenceAutoSub": "Suit le réglage du téléphone",
+    "apparenceClair": "Clair",
+    "apparenceSombre": "Sombre"
   },
   "auth": {
     "login": "Connexion",
@@ -1225,6 +1230,13 @@
       "muscu": "Muscu",
       "today": "Aujourd'hui"
     },
+    "navCourt": {
+      "week": "Semaine",
+      "shop": "Courses",
+      "discover": "Recettes",
+      "muscu": "Muscu",
+      "today": "Aujourd'hui"
+    },
     "common": {
       "back": "Retour",
       "close": "Fermer",
@@ -1381,7 +1393,8 @@
       "redoHint": "Quelques étapes pour personnaliser vos menus. Tout est facultatif et enregistré au fur et à mesure.",
       "reset": "Réinitialiser mes réponses",
       "resetTitle": "Réinitialiser vos réponses ?",
-      "resetText": "Vos réponses au questionnaire reviendront aux réglages de départ. Votre semaine et vos favoris sont gardés."
+      "resetText": "Vos réponses au questionnaire reviendront aux réglages de départ. Votre semaine et vos favoris sont gardés.",
+      "quickText": "Deux réponses et c'est parti. Le reste (goûts, équipement, budget…) se règle quand vous voulez dans les réglages."
     },
     "onboarding": {
       "skip": "Passer",

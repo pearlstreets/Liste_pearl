@@ -36,6 +36,9 @@ import { Sheet, SwapSheet, warningList } from './Sheets';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import { weekLabel } from './WeekScreen';
+import { MARCHE, RAYON } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Majuscule en tete seulement : le reste suit la langue (« mardi 3 novembre » en francais au milieu,
 // « Dienstag, 3. November » en allemand, « Tuesday, November 3 » en anglais).
@@ -111,7 +114,7 @@ export const AddToWeekSheet = memo(function AddToWeekSheet({ recipe, onClose, on
     });
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.sheetTitle}>{t('month.addTitle')}</Text>
+      <TexteEquilibre style={s.sheetTitle}>{t('month.addTitle')}</TexteEquilibre>
       {meals.length === 0 ? (
         <Empty
           icon="calendar-outline"
@@ -120,11 +123,11 @@ export const AddToWeekSheet = memo(function AddToWeekSheet({ recipe, onClose, on
         />
       ) : (
         <>
-          <Text style={s.sheetSub}>
+          <TexteEquilibre style={s.sheetSub}>
             {weekLabel(plan.weekStart, lang, t)}
             {'\n'}
             {t('month.addSub')}
-          </Text>
+          </TexteEquilibre>
           <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
             {meals.map((x) => (
               <TouchableOpacity
@@ -235,8 +238,8 @@ function RecipePicker({ onPick, onClose }) {
         data={list}
         keyExtractor={(r) => r.id}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 30, flexGrow: 1 }}
-        ListHeaderComponent={!dq ? <Text style={s.hint}>{t('month.searchHint')}</Text> : null}
+        contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 32, flexGrow: 1 }}
+        ListHeaderComponent={!dq ? <TexteEquilibre style={s.hint}>{t('month.searchHint')}</TexteEquilibre> : null}
         ListEmptyComponent={
           dq ? (
             <Empty
@@ -254,7 +257,7 @@ function RecipePicker({ onPick, onClose }) {
             accessibilityRole="button"
           >
             <RecipeVisual recipe={r} ingredients={ingredients} height={64} round />
-            <View style={{ flex: 1, marginLeft: 14 }}>
+            <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={s.ideaTitle} numberOfLines={2}>
                 {texts.recipeTitle(r.id)}
               </Text>
@@ -278,20 +281,20 @@ const Cell = memo(function Cell({ iso, date, inMonth, selected, today, count, on
       accessibilityState={{ selected }}
       style={[s.cell, selected && s.cellOn, !inMonth && s.cellOut]}
     >
-      <Text style={[s.cellTxt, selected && { color: '#fff' }]}>{date}</Text>
+      <Text style={[s.cellTxt, selected && { color: MARCHE.surAccent }]} numberOfLines={1}>{date}</Text>
       <View style={s.dots}>
         {(count > 2 ? [0, 1, 2] : [0, 1]).map((i) => (
           <View
             key={i}
             style={[
               s.dot,
-              i < count && { backgroundColor: selected ? '#fff' : T.brand },
-              selected && i >= count && { backgroundColor: 'rgba(255,255,255,0.4)' },
+              i < count && { backgroundColor: selected ? MARCHE.surAccent : T.brand },
+              selected && i >= count && { backgroundColor: 'rgba(20,22,10,0.3)' },
             ]}
           />
         ))}
       </View>
-      {today ? <View style={[s.today, selected && { backgroundColor: '#fff' }]} /> : null}
+      {today ? <View style={[s.today, selected && { backgroundColor: MARCHE.card }]} /> : null}
     </TouchableOpacity>
   );
 });
@@ -530,17 +533,17 @@ export default function MonthScreen({ onClose, onOpenRecipe, onOpenWeek }) {
           );
         })}
 
-        <Text style={s.dayTitle}>{dayTitle}</Text>
+        <TexteEquilibre style={s.dayTitle}>{dayTitle}</TexteEquilibre>
         {weekStart ? <Text style={s.weekSub}>{weekLabel(weekStart, lang, t)}</Text> : null}
 
         {known ? (
           <>
             {/* petit-déjeuner affiché seulement s'il est au menu de ce jour */}
             {SLOTS.filter((k) => k !== 'matin' || (dayMeals && dayMeals.matin)).map(renderMeal)}
-            {kind === 'past' ? <Text style={s.note}>{t('month.past')}</Text> : null}
+            {kind === 'past' ? <TexteEquilibre style={s.note}>{t('month.past')}</TexteEquilibre> : null}
           </>
         ) : (
-          <Text style={s.none}>{t('week.noMeal')}</Text>
+          <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
         )}
 
         {kind === 'past' ? (
@@ -573,11 +576,11 @@ export default function MonthScreen({ onClose, onOpenRecipe, onOpenWeek }) {
               style={[s.action, s.actionNoir]}
             />
             {plan && plan.weekStart && plan.weekStart !== weekStart ? (
-              <Text style={s.note}>{t('month.prepareNote')}</Text>
+              <TexteEquilibre style={s.note}>{t('month.prepareNote')}</TexteEquilibre>
             ) : null}
           </>
         ) : null}
-        {kind === 'far' ? <Text style={s.note}>{t('month.far')}</Text> : null}
+        {kind === 'far' ? <TexteEquilibre style={s.note}>{t('month.far')}</TexteEquilibre> : null}
       </ScrollView>
       {swapKey ? <SwapSheet mealKey={swapKey} onClose={() => setSwapKey(null)} /> : null}
       {picking ? <RecipePicker onPick={onPickRecipe} onClose={() => setPicking(null)} /> : null}
@@ -585,12 +588,12 @@ export default function MonthScreen({ onClose, onOpenRecipe, onOpenWeek }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   head: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingVertical: 8,
   },
   close: {
@@ -602,18 +605,16 @@ const s = StyleSheet.create({
   title: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: SERIF,
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
   },
   monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   monthTitle: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: SERIF,
     fontSize: 22,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
   },
   line: { flexDirection: 'row', marginTop: 6 },
@@ -629,18 +630,18 @@ const s = StyleSheet.create({
     flex: 1,
     marginHorizontal: 2,
     height: 48,
-    borderRadius: 14,
+    borderRadius: RAYON.bouton,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
   },
-  cellOn: { backgroundColor: T.noir, borderColor: T.noir },
+  cellOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   cellOut: { opacity: 0.45 },
   cellTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
   dots: { flexDirection: 'row', marginTop: 5 },
-  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: T.border, marginHorizontal: 1.5 },
+  dot: { width: 5, height: 5, borderRadius: 2.5, flexShrink: 0, backgroundColor: T.border, marginHorizontal: 1.5 },
   today: {
     position: 'absolute',
     top: 4,
@@ -648,35 +649,35 @@ const s = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
+    flexShrink: 0,
     backgroundColor: T.brand,
   },
   dayTitle: {
-    fontFamily: SERIF,
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
-    marginTop: 22,
+    marginTop: 24,
   },
   weekSub: { fontSize: 13, color: T.muted, marginTop: 2, marginBottom: 8 },
-  meal: { paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: T.border },
+  meal: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: T.border },
   mealMain: { flexDirection: 'row', alignItems: 'center' },
   slot: { fontSize: 13, color: T.muted },
-  mealTitle: { fontFamily: SERIF, fontSize: 16, fontWeight: '600', color: T.ink, marginTop: 2 },
+  mealTitle: { fontSize: 16, fontWeight: '700', color: T.ink, marginTop: 2 },
   acts: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },
-  note: { fontSize: 13, color: T.muted, marginTop: 10, lineHeight: 19 },
+  note: { fontSize: 13, color: T.muted, marginTop: 12, lineHeight: 19 },
   none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 20 },
   action: {
     alignSelf: 'stretch',
-    marginTop: 14,
+    marginTop: 16,
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
   },
-  actionNoir: { backgroundColor: T.noir },
+  actionNoir: { backgroundColor: MARCHE.accent },
   hint: { fontSize: 14, color: T.muted, marginVertical: 12, lineHeight: 20 },
-  sheetTitle: { fontFamily: SERIF, fontSize: 22, fontWeight: '600', color: T.ink },
+  sheetTitle: { fontSize: 22, fontWeight: '700', color: T.ink },
   sheetSub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
-  idea: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
-  ideaTitle: { fontFamily: SERIF, fontSize: 16, fontWeight: '600', color: T.ink },
+  idea: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8 },
+  ideaTitle: { fontSize: 16, fontWeight: '700', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
-});
+}));

@@ -7,9 +7,12 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-nati
 import { Ionicons } from '../../ui/IoniconsSens';
 import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, A, keyboardDone, a11yLabel } from './kit';
 import { Field } from '../ui';
+import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
 import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
 import { norm } from '../../../lib/menus/util';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) {
   const [bg, fg] = MUSCLE_TINT[ex.muscle] || [A.greenPale, A.muted];
@@ -151,7 +154,7 @@ export default function ExercisePicker({
       ) : (
         <View style={s.empty}>
           <Ionicons name="search-outline" size={28} color={A.faint} />
-          <Text style={s.emptyTxt}>{t('muscu.wk_pick_none')}</Text>
+          <TexteEquilibre style={s.emptyTxt}>{t('muscu.wk_pick_none')}</TexteEquilibre>
         </View>
       )}
       <View style={{ height: 12 }} />
@@ -159,23 +162,23 @@ export default function ExercisePicker({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   search: { justifyContent: 'center' },
   searchIcon: { position: 'absolute', left: 14, zIndex: 1 },
   searchField: {
     paddingLeft: 42,
-    borderRadius: 26,
-    height: 52,
-    backgroundColor: A.white,
+    borderRadius: RAYON.champ,
+    height: TAILLES.champ,
+    backgroundColor: A.card,
     borderColor: A.line,
   },
-  chips: { paddingVertical: 12, gap: 8, alignItems: 'center' },
+  chips: { paddingVertical: ESPACE.m, gap: ESPACE.s, alignItems: 'center' },
   sep: { width: 1, height: 22, backgroundColor: A.line, marginHorizontal: 2 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 64,
-    paddingVertical: 10,
+    paddingVertical: ESPACE.m,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: A.line,
   },
@@ -192,4 +195,4 @@ const s = StyleSheet.create({
   equip: { fontSize: 12, color: A.muted, marginBottom: 6, flexShrink: 1 },
   empty: { alignItems: 'center', paddingVertical: 40 },
   emptyTxt: { fontSize: 14, color: A.muted, marginTop: 8, textAlign: 'center' },
-});
+}));

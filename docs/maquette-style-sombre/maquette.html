@@ -1,0 +1,161 @@
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,700..800&display=block">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#050506;font-family:Inter,-apple-system,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+.w{display:flex;gap:48px;justify-content:center;padding:48px}
+.dev{padding:10px;background:#1F2023;border-radius:65px;box-shadow:0 0 0 2px #34363A}
+.ph{position:relative;width:393px;height:852px;background:#0E0F11;border-radius:55px;overflow:hidden}
+.sb{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 44px;font-size:17px;font-weight:600}
+.sb .ic{display:flex;gap:6px;font-size:18px;align-items:center}
+.di{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#000;border-radius:99px}
+.ct{padding:0 20px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;padding:8px 0 24px}
+.ey{font-size:13px;color:#8B9097;font-weight:500;line-height:18px;margin-bottom:2px;white-space:nowrap}
+.tt{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:40px}
+.rb{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#1A1C1F;border:1px solid #2A2D31;color:#fff}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
+.sh .t{font-size:20px;font-weight:800;font-style:italic;letter-spacing:-.01em;line-height:28px}
+.sh .a{font-size:15px;font-weight:600;color:#D7F25C;white-space:nowrap}
+.sh .m{font-size:13px;color:#8B9097;white-space:nowrap}
+.cd{background:#1A1C1F;border:1px solid #2A2D31;border-radius:24px}
+.mu{color:#8B9097}.li{color:#D7F25C}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gap{height:24px}
+.row{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;border-bottom:1px solid #24262A}
+.row:last-child{border-bottom:0}
+.ck{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #5A5F67;display:grid;place-items:center}
+.ck.on{background:#D7F25C;border-color:#D7F25C}
+.th{width:40px;height:40px;flex:none;border-radius:12px;background:#24262A;display:grid;place-items:center;font-size:22px}
+.nm{font-size:16px;font-weight:600;line-height:20px}
+.sub{font-size:13px;color:#8B9097;line-height:18px}
+.qt{flex:none;min-width:44px;height:28px;padding:0 10px;border-radius:99px;background:#24262A;font-size:14px;font-weight:600;display:grid;place-items:center}
+.done .nm{color:#6E737A;text-decoration:line-through;text-decoration-color:#6E737A}
+.cta{position:absolute;left:20px;right:20px;bottom:99px;height:56px;border-radius:99px;background:#D7F25C;color:#14160A;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.fade{position:absolute;left:0;right:0;bottom:83px;height:110px;background:linear-gradient(rgba(14,15,17,0),#0E0F11 55%)}
+.tb{position:absolute;left:0;right:0;bottom:0;height:83px;background:rgba(20,21,24,.94);border-top:1px solid #23252A;display:grid;grid-template-columns:repeat(5,1fr);padding-top:7px}
+.tb div{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8B9097;font-size:10px;font-weight:600;height:44px;justify-content:flex-start}
+.tb i{font-size:24px;line-height:24px}
+.tb .on{color:#D7F25C}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:99px;background:#fff}
+.chip{height:36px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;border:1px solid #2A2D31;background:#1A1C1F;white-space:nowrap;flex:none}
+.chip.on{background:#D7F25C;border-color:#D7F25C;color:#14160A}
+.glass{position:absolute;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;background:rgba(14,15,17,.72);backdrop-filter:blur(12px);font-size:13px;font-weight:600;white-space:nowrap}
+.hero{position:relative;height:184px;border-radius:24px;overflow:hidden;background:#2A2D31 center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
+.hero>*{z-index:1}
+.panel{position:absolute;left:8px;right:8px;bottom:8px;border-radius:16px;background:rgba(22,23,26,.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);padding:12px 16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#D7F25C;flex:none}
+</style></head><body><div class="w">
+
+<!-- ÉCRAN 1 : MA LISTE -->
+<div class="dev"><div class="ph">
+<div class="di"></div>
+<div class="sb"><span>9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-4"></i></span></div>
+<div class="ct">
+ <div class="hd"><div><div class="ey">Partagée avec Léa</div><div class="tt">Ma Liste</div></div><span class="rb"><i class="ti ti-plus"></i></span></div>
+ <div class="cd" style="padding:16px">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="el" style="font-size:17px;font-weight:700">Courses de la semaine</span><span class="num li" style="font-size:17px;font-weight:700">2 / 6</span></div>
+  <div style="height:6px;border-radius:99px;background:#2A2D31;margin:12px 0"><div style="width:33.3%;height:6px;border-radius:99px;background:#D7F25C"></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:13px" class="mu"><span>4 articles restants</span><span class="num">≈&nbsp;38,40&nbsp;€</span></div>
+ </div>
+ <div class="gap"></div>
+ <div class="sh"><span class="t">À acheter</span><span class="a">Trier</span></div>
+ <div class="cd">
+  <div class="row"><span class="ck"></span><span class="th">🍅</span><div style="flex:1;min-width:0"><div class="nm el">Tomates cerises</div><div class="sub el">Fruits et légumes</div></div><span class="qt num">×2</span></div>
+  <div class="row"><span class="ck"></span><span class="th">🥛</span><div style="flex:1;min-width:0"><div class="nm el">Lait demi-écrémé</div><div class="sub el">Crèmerie</div></div><span class="qt num">1&nbsp;L</span></div>
+  <div class="row"><span class="ck"></span><span class="th">🍌</span><div style="flex:1;min-width:0"><div class="nm el">Bananes</div><div class="sub el">Fruits et légumes</div></div><span class="qt num">×6</span></div>
+  <div class="row"><span class="ck"></span><span class="th">🍝</span><div style="flex:1;min-width:0"><div class="nm el">Pâtes complètes</div><div class="sub el">Épicerie</div></div><span class="qt num">500&nbsp;g</span></div>
+ </div>
+ <div class="gap"></div>
+ <div class="sh"><span class="t">Dans le panier</span><span class="m num">2</span></div>
+ <div class="cd">
+  <div class="row done"><span class="ck on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#14160A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.7 2.7L11 4.4"/></svg></span><span class="th" style="opacity:.6">🍞</span><div style="flex:1;min-width:0"><div class="nm el">Pain complet</div></div></div>
+  <div class="row done"><span class="ck on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#14160A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.7 2.7L11 4.4"/></svg></span><span class="th" style="opacity:.6">🥚</span><div style="flex:1;min-width:0"><div class="nm el">Œufs bio</div></div></div>
+ </div>
+</div>
+<div class="fade"></div>
+<div class="cta"><i class="ti ti-search" style="font-size:20px"></i>Trouver les produits</div>
+<div class="tb"><div class="on"><i class="ti ti-list-check"></i>Ma Liste</div><div><i class="ti ti-tools-kitchen-2"></i>Menus</div><div><i class="ti ti-building-store"></i>Boutiques</div><div><i class="ti ti-shopping-cart"></i>Panier</div><div><i class="ti ti-user"></i>Profil</div></div>
+<div class="hi"></div>
+</div></div>
+
+<!-- ÉCRAN 2 : MENUS -->
+<div class="dev"><div class="ph">
+<div class="di"></div>
+<div class="sb"><span>9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-4"></i></span></div>
+<div class="ct">
+ <div class="hd"><div><div class="ey">Semaine du 14 décembre</div><div class="tt">Menus</div></div><span class="rb"><i class="ti ti-calendar"></i></span></div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:24px">
+  <div style="height:56px;border-radius:16px;background:#D7F25C;color:#14160A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:12px;font-weight:600">Lun</span><span class="num" style="font-size:18px;font-weight:800">14</span></div>
+  <div class="cd" style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mu" style="font-size:12px;font-weight:600">Mar</span><span class="num" style="font-size:18px;font-weight:700">15</span></div>
+  <div class="cd" style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mu" style="font-size:12px;font-weight:600">Mer</span><span class="num" style="font-size:18px;font-weight:700">16</span></div>
+  <div class="cd" style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mu" style="font-size:12px;font-weight:600">Jeu</span><span class="num" style="font-size:18px;font-weight:700">17</span></div>
+  <div class="cd" style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mu" style="font-size:12px;font-weight:600">Ven</span><span class="num" style="font-size:18px;font-weight:700">18</span></div>
+  <div class="cd" style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mu" style="font-size:12px;font-weight:600">Sam</span><span class="num" style="font-size:18px;font-weight:700">19</span></div>
+  <div class="cd" style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="mu" style="font-size:12px;font-weight:600">Dim</span><span class="num" style="font-size:18px;font-weight:700">20</span></div>
+ </div>
+ <div class="hero" style="background-image:url('file:///Users/remsko/Liste_Pearl/assets/menus/brochettes-poulet-poivrons-yaourt.webp')">
+  <span class="glass" style="top:12px;left:12px">Ce soir · Dîner</span>
+  <span class="glass" style="top:12px;right:12px;background:#D7F25C;color:#14160A;backdrop-filter:none"><i class="ti ti-clock" style="font-size:15px"></i><span class="num">25 min</span></span>
+  <div class="panel">
+   <div class="el" style="font-size:17px;font-weight:700;line-height:22px">Brochettes de poulet, poivrons</div>
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:2px;font-size:13px"><span class="mu el">4 pers. · 520 kcal</span><span class="li num" style="font-weight:700">≈&nbsp;3,10&nbsp;€ / pers.</span></div>
+  </div>
+ </div>
+ <div class="gap"></div>
+ <div class="sh"><span class="t">Défis de la semaine</span><span class="m">fin dimanche</span></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+  <div class="cd" style="height:76px;padding:0 12px;display:flex;align-items:center;gap:10px">
+   <span style="position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 44 44" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="22" cy="22" r="19" fill="none" stroke="#2F3237" stroke-width="4"/><circle cx="22" cy="22" r="19" fill="none" stroke="#D7F25C" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="33.3 100"/></svg><span class="num" style="font-size:12px;font-weight:700">1/3</span></span>
+   <div style="min-width:0"><div class="el" style="font-size:15px;font-weight:700;line-height:20px">Plats verts</div><div class="sub el">Encore 2</div></div>
+  </div>
+  <div style="height:76px;padding:0 12px;display:flex;align-items:center;gap:10px;border-radius:24px;border:1px solid #55702A;background:#1A2214">
+   <span style="position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 44 44" style="position:absolute;inset:0"><circle cx="22" cy="22" r="19" fill="none" stroke="#D7F25C" stroke-width="4"/></svg><span class="num li" style="font-size:12px;font-weight:700">2/2</span></span>
+   <div style="min-width:0"><div class="el li" style="font-size:15px;font-weight:700;line-height:20px">Fait maison</div><div class="sub el" style="color:#A9C24A">Réussi</div></div>
+  </div>
+ </div>
+ <div class="gap"></div>
+ <div class="sh"><span class="t">Aujourd'hui</span><span class="a">Tout voir</span></div>
+ <div class="cd">
+  <div class="row" style="height:72px"><span style="width:48px;height:48px;flex:none;border-radius:12px;background:#2A2D31 url('file:///Users/remsko/Liste_Pearl/assets/menus/tartines-ricotta-miel-fraises.webp') center/cover"></span><div style="flex:1;min-width:0"><div class="sub">Petit-déjeuner</div><div class="nm el">Tartines ricotta, miel, fraises</div></div><i class="ti ti-chevron-right mu" style="font-size:20px;flex:none"></i></div>
+  <div class="row" style="height:72px"><span style="width:48px;height:48px;flex:none;border-radius:12px;background:#2A2D31 url('file:///Users/remsko/Liste_Pearl/assets/menus/buddha-bowl-quinoa-patate-douce.webp') center/cover"></span><div style="flex:1;min-width:0"><div class="sub">Déjeuner</div><div class="nm el">Buddha bowl, patate douce</div></div><i class="ti ti-chevron-right mu" style="font-size:20px;flex:none"></i></div>
+ </div>
+</div>
+<div class="tb"><div><i class="ti ti-list-check"></i>Ma Liste</div><div class="on"><i class="ti ti-tools-kitchen-2"></i>Menus</div><div><i class="ti ti-building-store"></i>Boutiques</div><div><i class="ti ti-shopping-cart"></i>Panier</div><div><i class="ti ti-user"></i>Profil</div></div>
+<div class="hi"></div>
+</div></div>
+
+<!-- ÉCRAN 3 : BOUTIQUES -->
+<div class="dev"><div class="ph">
+<div class="di"></div>
+<div class="sb"><span>9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-4"></i></span></div>
+<div class="ct">
+ <div class="hd"><div><div class="ey">Paris · 18 boutiques</div><div class="tt">Boutiques</div></div><span class="rb"><i class="ti ti-map-2"></i></span></div>
+ <div class="cd" style="height:48px;border-radius:99px;display:flex;align-items:center;gap:10px;padding:0 16px;margin-bottom:12px"><i class="ti ti-search mu" style="font-size:20px;flex:none"></i><span class="mu el" style="font-size:16px">De quoi avez-vous besoin&nbsp;?</span></div>
+ <div style="display:flex;gap:8px;margin:0 -20px 24px 0;padding-right:20px;overflow:hidden"><span class="chip on">Livraison</span><span class="chip">Click &amp; collect</span><span class="chip">Ouvert maintenant</span></div>
+ <div class="sh"><span class="t">À la une</span><span style="display:flex;gap:4px;align-items:center;align-self:center"><span style="width:16px;height:6px;border-radius:99px;background:#D7F25C"></span><span style="width:6px;height:6px;border-radius:50%;background:#3A3D42"></span><span style="width:6px;height:6px;border-radius:50%;background:#3A3D42"></span><span style="width:6px;height:6px;border-radius:50%;background:#3A3D42"></span></span></div>
+ <div style="display:flex;gap:12px;margin-right:-20px">
+  <div class="hero" style="flex:none;width:313px;background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=75')">
+   <span class="glass" style="top:12px;left:12px"><span class="dot"></span>Ouvert</span>
+   <div class="panel" style="display:flex;align-items:center;gap:12px">
+    <div style="flex:1;min-width:0"><div class="el" style="font-size:17px;font-weight:700;line-height:22px">Primeur du Marais</div><div class="sub el" style="display:flex;align-items:center;gap:4px;color:#B4B8BE"><span class="num">1,2&nbsp;km</span>·<i class="ti ti-star" style="font-size:13px;color:#D7F25C"></i><span class="num">4,8</span>·<span>Livraison 30 min</span></div></div>
+    <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#D7F25C;color:#14160A;display:grid;place-items:center;font-size:20px"><i class="ti ti-arrow-right"></i></span>
+   </div>
+  </div>
+  <div class="hero" style="flex:none;width:313px;background-image:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=75')"></div>
+ </div>
+ <div class="gap"></div>
+ <div class="sh"><span class="t">Près de vous</span><span class="a">Tout voir</span></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+  <div class="cd" style="padding:8px 8px 12px"><div style="aspect-ratio:16/10;border-radius:16px;background:#2A2D31 url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=70') center/cover"></div><div style="padding:10px 4px 0"><div class="el" style="font-size:15px;font-weight:700;line-height:20px">Fournil Lemoine</div><div class="sub el num">400&nbsp;m · 8 min à pied</div></div></div>
+  <div class="cd" style="padding:8px 8px 12px"><div style="aspect-ratio:16/10;border-radius:16px;background:#2A2D31 url('https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=500&q=70') center/cover"></div><div style="padding:10px 4px 0"><div class="el" style="font-size:15px;font-weight:700;line-height:20px">Marée du Port</div><div class="sub el num">900&nbsp;m · Click &amp; collect</div></div></div>
+ </div>
+</div>
+<div class="tb"><div><i class="ti ti-list-check"></i>Ma Liste</div><div><i class="ti ti-tools-kitchen-2"></i>Menus</div><div class="on"><i class="ti ti-building-store"></i>Boutiques</div><div><i class="ti ti-shopping-cart"></i>Panier</div><div><i class="ti ti-user"></i>Profil</div></div>
+<div class="hi"></div>
+</div></div>
+
+</div></body></html>

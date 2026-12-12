@@ -5,7 +5,6 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import {
   View,
-  Text,
   Animated,
   Easing,
   Pressable,
@@ -14,6 +13,8 @@ import {
 } from 'react-native';
 import { Ionicons } from './IoniconsSens';
 import { MARCHE, SERIF, TAILLES } from './marche';
+import { creerStyles } from './apparence';
+import TexteEquilibre from './TexteEquilibre';
 
 const Etape = memo(function Etape({ label, etat, anim }) {
   const fait = etat === 'fait';
@@ -31,14 +32,14 @@ const Etape = memo(function Etape({ label, etat, anim }) {
     >
       <View style={[s.puce, fait && s.puceFaite]}>
         {fait ? (
-          <Ionicons name="checkmark" size={14} color={MARCHE.blanc} />
+          <Ionicons name="checkmark" size={14} color={MARCHE.surAccent} />
         ) : (
-          <ActivityIndicator size="small" color={MARCHE.noir} />
+          <ActivityIndicator size="small" color={MARCHE.ink} />
         )}
       </View>
-      <Text style={[s.txt, !fait && s.txtEnCours]} numberOfLines={2}>
+      <TexteEquilibre style={[s.txt, !fait && s.txtEnCours]} numberOfLines={2}>
         {label}
-      </Text>
+      </TexteEquilibre>
     </Animated.View>
   );
 });
@@ -123,7 +124,7 @@ export default function AttenteEtapes({
       accessibilityLabel={labelPasser || titre || liste[courante] || ''}
     >
       <View style={s.carte}>
-        {titre ? <Text style={s.titre}>{titre}</Text> : null}
+        {titre ? <TexteEquilibre style={s.titre} numberOfLines={2}>{titre}</TexteEquilibre> : null}
         <View style={s.piste}>
           <Animated.View style={[s.barre, { width: largeur }]} />
         </View>
@@ -140,7 +141,7 @@ export default function AttenteEtapes({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fond: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 60,
@@ -156,14 +157,16 @@ const s = StyleSheet.create({
     borderRadius: TAILLES.rayonCarte,
     borderWidth: 1,
     borderColor: MARCHE.border,
-    padding: 20,
+    padding: 16,
   },
   titre: {
-    fontFamily: SERIF,
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '800',
+    fontStyle: 'italic',
+    letterSpacing: -0.2,
+    lineHeight: 28,
     color: MARCHE.ink,
-    marginBottom: 14,
+    marginBottom: 12,
   },
   piste: {
     height: 6,
@@ -172,17 +175,18 @@ const s = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: 16,
   },
-  barre: { height: 6, borderRadius: 3, backgroundColor: MARCHE.vert },
+  barre: { height: 6, borderRadius: 3, backgroundColor: MARCHE.accent },
   etape: { flexDirection: 'row', alignItems: 'center', minHeight: 36, marginTop: 4 },
   puce: {
     width: 24,
     height: 24,
+    flexShrink: 0,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
   },
-  puceFaite: { backgroundColor: MARCHE.vert },
+  puceFaite: { backgroundColor: MARCHE.accent },
   txt: { flex: 1, fontSize: 15, fontWeight: '600', color: MARCHE.ink },
   txtEnCours: { color: MARCHE.muted },
-});
+}));

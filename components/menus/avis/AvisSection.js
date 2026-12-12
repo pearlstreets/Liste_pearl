@@ -1,13 +1,16 @@
 // Avis d'une recette : note sous le titre, et section « Avis » en bas de la fiche.
 // Rien n'est affiché tant que le serveur n'a pas répondu ; sans avis, seulement l'invitation.
 import React, { memo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, SERIF } from '../theme';
 import { PrimaryButton } from '../ui';
 import { Etoiles } from './Etoiles';
 import { dateAvis, noteTexte, partsRepartition } from '../../../lib/menus/avis';
 import useT from '../useT';
+import { MARCHE, RAYON, TYPO } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** Sous le titre : étoiles et « N notes », seulement s'il y a au moins un avis. */
 export const NoteEnTete = memo(function NoteEnTete({ avis, lang }) {
@@ -55,16 +58,16 @@ const AvisLigne = memo(function AvisLigne({ a, lang, onUtile }) {
           activeOpacity={0.7}
           onPress={() => onUtile(a.id)}
           style={[s.utile, a.jeTrouveUtile && s.utileOn]}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           accessibilityRole="button"
           accessibilityState={{ selected: a.jeTrouveUtile }}
         >
           <Ionicons
             name={a.jeTrouveUtile ? 'thumbs-up' : 'thumbs-up-outline'}
-            size={15}
+            size={16}
             color={a.jeTrouveUtile ? T.brandDark : T.muted}
           />
-          <Text style={[s.utileTxt, a.jeTrouveUtile && { color: T.brandDark }]}>
+          <Text style={[s.utileTxt, a.jeTrouveUtile && { color: T.brandDark }]} numberOfLines={1}>
             {t('avis.utile', { count: a.utile })}
           </Text>
         </TouchableOpacity>
@@ -83,14 +86,14 @@ export const AvisSection = memo(function AvisSection({ avis, lang }) {
       icon="create-outline"
       label={t(r.monAvis ? 'avis.modifier' : 'avis.rediger')}
       onPress={avis.ouvrirFeuille}
-      style={{ marginTop: 14 }}
+      style={{ marginTop: 12 }}
     />
   );
   if (!r.nombre) {
     return (
       <View style={s.bloc}>
         <Text style={s.h2}>{t('avis.titre')}</Text>
-        <Text style={s.premier}>{t('avis.premier')}</Text>
+        <TexteEquilibre style={s.premier}>{t('avis.premier')}</TexteEquilibre>
         {bouton}
       </View>
     );
@@ -144,7 +147,7 @@ export const AvisSection = memo(function AvisSection({ avis, lang }) {
           {avis.plusEnCours ? (
             <ActivityIndicator color={T.brand} />
           ) : (
-            <Text style={s.plusTxt}>{t('avis.voirPlus')}</Text>
+            <Text style={s.plusTxt} numberOfLines={1}>{t('avis.voirPlus')}</Text>
           )}
         </TouchableOpacity>
       ) : null}
@@ -152,7 +155,7 @@ export const AvisSection = memo(function AvisSection({ avis, lang }) {
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   entete: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -162,25 +165,25 @@ const s = StyleSheet.create({
   enteteTxt: { fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 6 },
   bloc: { marginTop: 8 },
   h2: {
-    fontFamily: SERIF,
+    
     fontSize: 22,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
-    marginTop: 28,
-    marginBottom: 10,
+    marginTop: 16,
+    marginBottom: 12,
   },
   premier: { fontSize: 15, color: T.muted, lineHeight: 21 },
   resume: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
+    borderRadius: RAYON.carte,
     padding: 16,
   },
   moyenne: { alignItems: 'center', minWidth: 92 },
-  moyenneTxt: { fontFamily: SERIF, fontSize: 28, fontWeight: '600', color: T.ink },
+  moyenneTxt: { fontSize: 28, fontWeight: '700', color: T.ink },
   nombre: { fontSize: 12, color: T.muted, marginTop: 4 },
   barreLigne: { flexDirection: 'row', alignItems: 'center', height: 18 },
   barreNote: {
@@ -201,7 +204,7 @@ const s = StyleSheet.create({
   },
   barrePleine: { height: 6, borderRadius: 3, backgroundColor: T.brand },
   barreNombre: { minWidth: 22, fontSize: 12, color: T.muted, textAlign: 'right' },
-  avis: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: T.border },
+  avis: { paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: T.border },
   avisHaut: { flexDirection: 'row', alignItems: 'center' },
   initiale: {
     width: 28,
@@ -210,7 +213,7 @@ const s = StyleSheet.create({
     backgroundColor: T.subtle,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10,
+    marginRight: 12,
   },
   prenom: { fontSize: 14, fontWeight: '700', color: T.ink },
   date: { fontSize: 12, color: T.muted, marginTop: 1 },
@@ -219,16 +222,16 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    marginTop: 10,
-    paddingHorizontal: 10,
-    height: 30,
-    borderRadius: 15,
+    marginTop: 12,
+    paddingHorizontal: 12,
+    height: 36,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: T.border,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
   },
   utileOn: { borderColor: T.brand, backgroundColor: T.brandSoft },
-  utileTxt: { fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 6 },
-  plus: { height: 44, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
-  plusTxt: { fontSize: 14, fontWeight: '700', color: T.ink, textDecorationLine: 'underline' },
-});
+  utileTxt: { ...TYPO.boutonPetit, color: T.muted, marginLeft: 8 },
+  plus: { height: 44, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
+  plusTxt: { ...TYPO.boutonPetit, color: T.ink, textDecorationLine: 'underline' },
+}));

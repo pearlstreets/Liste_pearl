@@ -1,14 +1,17 @@
 // Fiche d'un exercice de la section Muscu : muscles, matériel, conseil, record, courbe du meilleur 1RM
 // estimé par séance et dernières séances. Feuille du bas (kit Sheet).
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { Sheet, MuscleTag, Stat, muscleColor, A, TYPE } from './kit';
+import { RAYON, ESPACE } from '../../ui/marche';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import AnimLoop from './AnimLoop';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** Date 'AAAA-MM-JJ' en libellé court localisé (« 12 nov. »). */
 export const shortDate = (key, lang, numeric) => {
@@ -74,7 +77,7 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
               <Ionicons name="bulb-outline" size={17} color={A.greenText} />
               <Text style={s.tipTitle}>{t('muscu.ed_tip')}</Text>
             </View>
-            <Text style={s.tipTxt}>{exTip(ex.id)}</Text>
+            <TexteEquilibre style={s.tipTxt}>{exTip(ex.id)}</TexteEquilibre>
           </View>
 
           {!history.length ? (
@@ -82,8 +85,8 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
               <View style={s.emptyIcon}>
                 <Ionicons name="trending-up" size={26} color={A.greenText} />
               </View>
-              <Text style={s.emptyTitle}>{t('muscu.ed_emptyTitle')}</Text>
-              <Text style={s.emptyText}>{t('muscu.ed_emptyText')}</Text>
+              <TexteEquilibre style={s.emptyTitle}>{t('muscu.ed_emptyTitle')}</TexteEquilibre>
+              <TexteEquilibre style={s.emptyText}>{t('muscu.ed_emptyText')}</TexteEquilibre>
             </View>
           ) : (
             <>
@@ -180,37 +183,37 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
   );
 }
 
-const s = StyleSheet.create({
-  anim: { width: '100%', marginBottom: 14 },
+const s = creerStyles(() => ({
+  anim: { width: '100%', marginBottom: ESPACE.m },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
-  facts: { flexDirection: 'row', marginHorizontal: -5, marginTop: 4 },
+  facts: { flexDirection: 'row', marginHorizontal: -6, marginTop: ESPACE.xs },
   fact: {
     flex: 1,
-    backgroundColor: A.white,
-    borderRadius: 22,
-    padding: 16,
-    marginHorizontal: 5,
+    backgroundColor: A.card,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.l,
+    marginHorizontal: 6,
   },
   factLabel: { fontSize: 12, color: A.muted, marginTop: 8 },
   factValue: { fontSize: 15, fontWeight: '700', color: A.ink, marginTop: 2 },
-  tip: { backgroundColor: A.greenPale, borderRadius: 22, padding: 18, marginTop: 12 },
-  tipHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
-  tipTitle: { fontSize: 14, fontWeight: '800', color: A.greenText, marginLeft: 6 },
+  tip: { backgroundColor: A.greenPale, borderRadius: RAYON.carte, padding: ESPACE.l, marginTop: ESPACE.m },
+  tipHead: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.s },
+  tipTitle: { fontSize: 14, fontWeight: '800', color: A.greenText, marginLeft: ESPACE.s },
   tipTxt: { fontSize: 15, color: A.ink, lineHeight: 22 },
-  section: { ...TYPE.title, marginTop: 26, marginBottom: 10 },
+  section: { ...TYPE.title, marginTop: ESPACE.xl, marginBottom: ESPACE.m },
   statRow: {
     flexDirection: 'row',
-    backgroundColor: A.white,
-    borderRadius: 22,
-    paddingVertical: 12,
+    backgroundColor: A.card,
+    borderRadius: RAYON.carte,
+    paddingVertical: ESPACE.m,
   },
   chart: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     height: 150,
-    backgroundColor: A.white,
-    borderRadius: 22,
-    paddingHorizontal: 12,
+    backgroundColor: A.card,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: ESPACE.m,
     paddingTop: 12,
     paddingBottom: 8,
   },
@@ -232,7 +235,7 @@ const s = StyleSheet.create({
     marginBottom: 6,
   },
   setTxt: { fontSize: 13, fontWeight: '600', color: A.ink },
-  empty: { alignItems: 'center', paddingVertical: 26, paddingHorizontal: 12 },
+  empty: { alignItems: 'center', paddingVertical: ESPACE.xl, paddingHorizontal: ESPACE.m },
   emptyIcon: {
     width: 56,
     height: 56,
@@ -243,5 +246,5 @@ const s = StyleSheet.create({
     marginBottom: 12,
   },
   emptyTitle: { fontSize: 17, fontWeight: '800', color: A.ink, textAlign: 'center' },
-  emptyText: { fontSize: 14, color: A.muted, textAlign: 'center', lineHeight: 20, marginTop: 6 },
-});
+  emptyText: { fontSize: 14, color: A.muted, textAlign: 'center', lineHeight: 20, marginTop: ESPACE.s },
+}));

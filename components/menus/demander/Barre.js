@@ -1,11 +1,13 @@
 // Champ « Demander » sobre : icône, saisie courte, envoi, et quelques suggestions à toucher.
 import React, { memo, useState } from 'react';
-import { View, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
+import { View, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
 import { Chip } from '../ui';
 import { useTranslation } from 'react-i18next';
 import useT from '../useT';
+import { MARCHE, RAYON, TAILLES } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
 
 const MAX = 500;
 
@@ -72,7 +74,7 @@ const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto,
           hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
           style={[s.envoi, !texte.trim() && { opacity: 0.35 }]}
         >
-          <Ionicons name="arrow-up" size={16} color="#fff" />
+          <Ionicons name="arrow-up" size={16} color={MARCHE.surAccent} />
         </TouchableOpacity>
       </View>
       {suggestions && suggestions.length ? (
@@ -93,26 +95,27 @@ const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto,
 
 export default Barre;
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   champ: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
-    paddingLeft: 14,
+    borderRadius: RAYON.champ,
+    paddingLeft: 16,
     paddingRight: 8,
-    minHeight: 48,
+    minHeight: TAILLES.champ,
   },
   saisie: { flex: 1, fontSize: 15, color: T.ink, paddingVertical: 10 },
   envoi: {
     width: 32,
     height: 32,
+    flexShrink: 0,
     borderRadius: 16,
     backgroundColor: T.noir,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sugs: { paddingTop: 10, paddingRight: 8 },
-});
+  sugs: { paddingTop: 12, paddingRight: 8 },
+}));

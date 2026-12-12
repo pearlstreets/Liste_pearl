@@ -1,6 +1,6 @@
 // Cuisine en lot : choisir de 2 à 5 recettes, voir la session, la suivre pas à pas, la reprendre.
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
   MIN_RECIPES,
@@ -15,12 +15,15 @@ import {
   normalizeLang,
 } from '../../lib/menus';
 import { parseISO, toISO } from '../../lib/menus/weeks';
-import { T, SERIF, TAILLES } from './theme';
+import { T, SERIF, TAILLES, RAYON } from './theme';
+import { MARCHE } from '../ui/marche';
 import { Empty, PrimaryButton, GhostButton, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import CookMode from './CookMode';
 import useT from './useT';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const KIND_ICON = { four: 'flame', feu: 'bonfire-outline', repos: 'hourglass-outline' };
 
@@ -36,11 +39,9 @@ const Check = memo(function Check({ on, onPress, disabled, title, text, meta, ic
         accessibilityLabel={title}
         style={[s.rowMain, disabled && { opacity: 0.45 }]}
       >
-        <Ionicons
-          name={on ? 'checkbox' : 'square-outline'}
-          size={24}
-          color={on ? T.brandDark : T.muted}
-        />
+        <View style={[s.box, on && s.boxOn]}>
+          {on ? <Ionicons name="checkmark" size={15} color={MARCHE.surAccent} /> : null}
+        </View>
         <View style={{ flex: 1, marginLeft: 12 }}>
           {meta ? (
             <View style={s.metaRow}>
@@ -142,7 +143,7 @@ function Chooser({ onClose }) {
     <View style={s.root}>
       <Header title={t('batch.title')} onClose={onClose} t={t} />
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-        <Text style={s.intro}>{t('batch.intro', { min: MIN_RECIPES, max: MAX_RECIPES })}</Text>
+        <TexteEquilibre style={s.intro}>{t('batch.intro', { min: MIN_RECIPES, max: MAX_RECIPES })}</TexteEquilibre>
         {fromWeek.length ? <Text style={s.section}>{t('batch.fromWeek')}</Text> : null}
         {fromWeek.map(row)}
         {proposed.length ? <Text style={s.section}>{t('batch.proposed')}</Text> : null}
@@ -309,17 +310,17 @@ function Session({ onClose, onOpenRecipe }) {
           ) : null}
         </View>
         {view.missing.length ? (
-          <Text style={s.warn}>{t('batch.missing', { count: view.missing.length })}</Text>
+          <TexteEquilibre style={s.warn}>{t('batch.missing', { count: view.missing.length })}</TexteEquilibre>
         ) : null}
 
         {progress.complete ? (
-          <Text style={s.doneAll}>{t('batch.doneAll')}</Text>
+          <TexteEquilibre style={s.doneAll}>{t('batch.doneAll')}</TexteEquilibre>
         ) : (
           <PrimaryButton
             icon="play"
             label={t(progress.done > 0 ? 'batch.resume' : 'batch.follow')}
             onPress={() => setFollowing(progress.nextIndex)}
-            style={[s.btn, s.btnNoir, { marginTop: 14 }]}
+            style={[s.btn, s.btnNoir, { marginTop: 12 }]}
           />
         )}
         <PrimaryButton
@@ -328,9 +329,9 @@ function Session({ onClose, onOpenRecipe }) {
           label={t('recipe.addToList')}
           loading={adding}
           onPress={addShopping}
-          style={[s.btn, { marginTop: 10 }]}
+          style={[s.btn, { marginTop: 12 }]}
         />
-        {shopMsg ? <Text style={s.note}>{shopMsg}</Text> : null}
+        {shopMsg ? <TexteEquilibre style={s.note}>{shopMsg}</TexteEquilibre> : null}
         {linked.length ? (
           <Check
             on={prepared}
@@ -366,8 +367,8 @@ function Session({ onClose, onOpenRecipe }) {
         ))}
 
         <Text style={s.section}>{t('batch.storageTitle')}</Text>
-        <Text style={s.note}>{t('batch.cooling')}</Text>
-        {!batch.cookedOn ? <Text style={s.note}>{t('batch.storageHint')}</Text> : null}
+        <TexteEquilibre style={s.note}>{t('batch.cooling')}</TexteEquilibre>
+        {!batch.cookedOn ? <TexteEquilibre style={s.note}>{t('batch.storageHint')}</TexteEquilibre> : null}
         {view.storage.map((x) => (
           <View key={x.recipeId} style={s.keep}>
             <TouchableOpacity
@@ -385,8 +386,8 @@ function Session({ onClose, onOpenRecipe }) {
                 ? t('batch.freezerUntil', { date: dateText(x.freezerUntil) })
                 : t('batch.noFreeze')}
             </Text>
-            {x.mustFreeze ? <Text style={s.warn}>{t('batch.mustFreeze')}</Text> : null}
-            {x.tooLate ? <Text style={s.warn}>{t('batch.tooLate')}</Text> : null}
+            {x.mustFreeze ? <TexteEquilibre style={s.warn}>{t('batch.mustFreeze')}</TexteEquilibre> : null}
+            {x.tooLate ? <TexteEquilibre style={s.warn}>{t('batch.tooLate')}</TexteEquilibre> : null}
           </View>
         ))}
         <GhostButton
@@ -408,15 +409,15 @@ export default function BatchScreen({ onClose, onOpenRecipe }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
-  top: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8 },
+  top: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 8 },
   topTitle: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: SERIF,
+    
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
   },
   x: {
@@ -428,12 +429,14 @@ const s = StyleSheet.create({
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 32 },
   intro: { fontSize: 15, lineHeight: 22, color: T.muted, fontWeight: '600', marginTop: 4 },
   section: {
-    fontFamily: SERIF,
+    
     fontSize: 20,
-    fontWeight: '600',
+    lineHeight: 28,
+    fontWeight: '800',
+    fontStyle: 'italic',
     color: T.ink,
-    marginTop: 22,
-    marginBottom: 6,
+    marginTop: 24,
+    marginBottom: 12,
   },
   row: { borderBottomWidth: 1, borderBottomColor: T.border },
   rowMain: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 12, minHeight: 48 },
@@ -442,11 +445,11 @@ const s = StyleSheet.create({
   rowText: { fontSize: 13, lineHeight: 19, color: T.muted, fontWeight: '600', marginTop: 2 },
   metaRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 2 },
   meta: { flexShrink: 1, fontSize: 12, fontWeight: '600', color: T.brandDark },
-  stepper: { paddingBottom: 12, paddingLeft: 36, alignItems: 'flex-start' },
+  stepper: { paddingBottom: 12, paddingLeft: 38, alignItems: 'flex-start' },
   bottom: {
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 10,
-    paddingBottom: 14,
+    paddingTop: 12,
+    paddingBottom: 16,
     borderTopWidth: 1,
     borderTopColor: T.border,
   },
@@ -454,21 +457,32 @@ const s = StyleSheet.create({
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
-    padding: 18,
+    borderRadius: RAYON.carte,
+    padding: 16,
     marginTop: 4,
   },
   summaryVal: { fontSize: 32, fontWeight: '600', color: T.ink },
   summaryTxt: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: T.ink, marginTop: 2 },
   note: { fontSize: 13, lineHeight: 19, color: T.muted, fontWeight: '600', marginTop: 8 },
-  warn: { fontSize: 13, lineHeight: 19, color: T.danger, fontWeight: '700', marginTop: 6 },
-  doneAll: { fontSize: 15, fontWeight: '600', color: T.brandDark, marginTop: 14 },
+  warn: { fontSize: 13, lineHeight: 19, color: T.danger, fontWeight: '700', marginTop: 8 },
+  doneAll: { fontSize: 15, fontWeight: '600', color: T.brandDark, marginTop: 16 },
   btn: {
     alignSelf: 'stretch',
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
   },
   btnNoir: { backgroundColor: T.noir },
+  box: {
+    width: 26,
+    height: 26,
+    flexShrink: 0,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: MARCHE.caseVide,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   keep: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: T.border },
-});
+}));

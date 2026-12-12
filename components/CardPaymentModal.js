@@ -6,9 +6,9 @@
 // Puis reprise 3DS via handleNextAction, réconciliation is_paid côté serveur/webhook.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash Expo Go.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, StyleSheet, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { MARCHE, SERIF, TAILLES } from './ui/marche';
+import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
 import useSecureScreen from '../lib/useSecureScreen';
 import { marquerPaiement } from '../services/otaRapide';
@@ -16,8 +16,9 @@ import { marquerPaiement } from '../services/otaRapide';
 import Modal from './DeuxEcrans';
 import { StripeAvailable, StripeProvider, useStripe, CardField } from '../services/stripeNative';
 import { createStripeCustomerApi, payOrderApi, getSavedCardsApi } from '../services/payment';
+import { creerStyles } from './ui/apparence';
+import TexteEquilibre from './ui/TexteEquilibre';
 
-const BRAND = MARCHE.noir;
 const NEW_CARD = '__new__';
 // URL de retour app (scheme enregistré dans Info.plist) : permet au SDK Stripe de
 // refermer automatiquement la vue 3DS et de revenir dans l'app après validation banque.
@@ -144,12 +145,12 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
     const on = selectedCardId === id;
     return (
       <TouchableOpacity activeOpacity={0.85} onPress={() => { setError(''); setSelectedCardId(id); }} style={[styles.optRow, on && styles.optRowOn]}>
-        <Ionicons name={icon} size={20} color={on ? BRAND : MARCHE.faint} />
+        <Ionicons name={icon} size={20} color={on ? MARCHE.terra : MARCHE.faint} />
         <View style={{ flex: 1 }}>
           <Text style={styles.optLabel}>{label}</Text>
-          {sub ? <Text style={styles.optSub}>{sub}</Text> : null}
+          {sub ? <TexteEquilibre style={styles.optSub}>{sub}</TexteEquilibre> : null}
         </View>
-        <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? BRAND : MARCHE.borderInput} />
+        <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? MARCHE.terra : MARCHE.borderInput} />
       </TouchableOpacity>
     );
   };
@@ -158,29 +159,29 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
     <View style={styles.backdrop}>
       <View style={styles.sheet}>
         <View style={styles.handle} />
-        <Text style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</Text>
+        <TexteEquilibre style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</TexteEquilibre>
         {/* Montant exact rendu par le serveur à la création des commandes. */}
         {montantExact ? (
-          <Text style={styles.exact}>{typeof t === 'function' ? t('cart.youWillPay', { amount: montantExact }) : montantExact}</Text>
+          <TexteEquilibre style={styles.exact}>{typeof t === 'function' ? t('cart.youWillPay', { amount: montantExact }) : montantExact}</TexteEquilibre>
         ) : null}
-        <Text style={styles.total}>{tr('cart.subtotal', 'Sous-total produits')} · {totalLabel}</Text>
-        {montantExact ? <View style={{ height: 10 }} /> : (
-          <Text style={styles.subtotalNote}>{tr('cart.amountConfirmedByShop', 'Montant indicatif. Frais et total définitifs confirmés par la boutique.')}</Text>
+        <TexteEquilibre style={styles.total}>{tr('cart.subtotal', 'Sous-total produits')} · {totalLabel}</TexteEquilibre>
+        {montantExact ? <View style={{ height: 12 }} /> : (
+          <TexteEquilibre style={styles.subtotalNote}>{tr('cart.amountConfirmedByShop', 'Montant indicatif. Frais et total définitifs confirmés par la boutique.')}</TexteEquilibre>
         )}
         {/* Écarts de stock à la création de la course (lignes neutres). */}
         {Array.isArray(notices) && notices.length ? (
           <View style={styles.notices}>
             {notices.map((n, i) => (
-              <Text key={i} style={styles.notice}>
+              <TexteEquilibre key={i} style={styles.notice}>
                 {String(n)}
-              </Text>
+              </TexteEquilibre>
             ))}
           </View>
         ) : null}
 
         <ScrollView style={{ maxHeight: 260 }} contentContainerStyle={{ paddingVertical: 2 }} showsVerticalScrollIndicator={false}>
           {cardsLoading ? (
-            <ActivityIndicator style={{ marginVertical: 18 }} color={BRAND} />
+            <ActivityIndicator style={{ marginVertical: 16 }} color={MARCHE.terra} />
           ) : (
             <>
               {savedCards.map((card) => (
@@ -198,36 +199,36 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
                   <CardField
                     postalCodeEnabled={false}
                     placeholders={{ number: '4242 4242 4242 4242' }}
-                    cardStyle={{ backgroundColor: '#FFFFFF', textColor: MARCHE.ink, borderColor: MARCHE.border, borderWidth: 1, borderRadius: TAILLES.rayonCarte }}
+                    cardStyle={{ backgroundColor: MARCHE.card, textColor: MARCHE.ink, borderColor: MARCHE.border, borderWidth: 1, borderRadius: RAYON.champ }}
                     style={styles.cardField}
                     onCardChange={(d) => setCardDetails(d)}
                   />
                 ) : (
-                  <Text style={styles.err}>{tr('cart.paymentUnavailable', 'Paiement par nouvelle carte indisponible dans cette version (build requis).')}</Text>
+                  <TexteEquilibre style={styles.err}>{tr('cart.paymentUnavailable', 'Paiement par nouvelle carte indisponible dans cette version (build requis).')}</TexteEquilibre>
                 )
               ) : null}
             </>
           )}
         </ScrollView>
 
-        {error ? <Text style={styles.err}>{error}</Text> : null}
+        {error ? <TexteEquilibre style={styles.err}>{error}</TexteEquilibre> : null}
 
         <TouchableOpacity activeOpacity={0.9} onPress={handlePay} disabled={busy || cardsLoading} style={[styles.payBtn, (busy || cardsLoading) && { opacity: 0.6 }]}>
-          {busy ? <ActivityIndicator color={MARCHE.noir} /> : (
+          {busy ? <ActivityIndicator color={MARCHE.ink} /> : (
             <>
-              <Ionicons name="lock-closed" size={18} color={MARCHE.noir} />
-              <Text style={styles.payTxt}>{tr('cart.payNow', 'Payer maintenant')}</Text>
+              <Ionicons name="lock-closed" size={18} color={MARCHE.ink} />
+              <Text style={styles.payTxt} numberOfLines={1}>{tr('cart.payNow', 'Payer maintenant')}</Text>
             </>
           )}
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => { if (!busy) onCancel && onCancel(); }} style={styles.cancelBtn}>
-          <Text style={styles.cancelTxt}>{tr('cart.cancel', 'Annuler')}</Text>
+          <Text style={styles.cancelTxt} numberOfLines={1}>{tr('cart.cancel', 'Annuler')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.secure}>
+        <TexteEquilibre style={styles.secure}>
           <Ionicons name="shield-checkmark" size={12} color={MARCHE.faint} /> {tr('cart.securedByStripe', 'Paiement sécurisé par Stripe')}
-        </Text>
+        </TexteEquilibre>
       </View>
     </View>
   );
@@ -265,31 +266,31 @@ export default function CardPaymentModal({
   );
 }
 
-const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(46,28,18,0.45)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 10, paddingBottom: Platform.OS === 'ios' ? 34 : 22 },
-  handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 14 },
-  title: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: MARCHE.ink, textAlign: 'center' },
-  exact: { fontFamily: SERIF, fontSize: 24, fontWeight: '700', color: MARCHE.ink, textAlign: 'center', marginTop: 6 },
-  total: { fontSize: 15, fontWeight: '600', color: BRAND, textAlign: 'center', marginTop: 4 },
-  subtotalNote: { fontSize: 11.5, color: MARCHE.faint, textAlign: 'center', marginTop: 3, marginBottom: 10, paddingHorizontal: 8 },
+const styles = creerStyles(() => ({
+  backdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
+  sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 34 : 24 },
+  handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
+  title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink, textAlign: 'center' },
+  exact: { fontSize: 24, fontWeight: '700', color: MARCHE.ink, textAlign: 'center', marginTop: 6 },
+  total: { fontSize: 15, fontWeight: '600', color: MARCHE.terra, textAlign: 'center', marginTop: 4 },
+  subtotalNote: { fontSize: 11.5, color: MARCHE.faint, textAlign: 'center', marginTop: 3, marginBottom: 12, paddingHorizontal: 8 },
   notices: {
     backgroundColor: MARCHE.subtle,
     borderRadius: 16,
     paddingVertical: 8,
     paddingHorizontal: 12,
-    marginBottom: 10,
+    marginBottom: 12,
   },
   notice: { fontSize: 12.5, lineHeight: 17, color: MARCHE.muted, fontWeight: '600' },
-  optRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: MARCHE.card, borderRadius: 16, minHeight: 56, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 8, borderWidth: 1, borderColor: MARCHE.border },
-  optRowOn: { borderColor: BRAND, backgroundColor: MARCHE.subtle },
+  optRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 8, borderWidth: 1, borderColor: MARCHE.border },
+  optRowOn: { borderColor: MARCHE.terra, backgroundColor: MARCHE.subtle },
   optLabel: { fontSize: 15, fontWeight: '600', color: MARCHE.ink },
   optSub: { fontSize: 12.5, color: MARCHE.faint, marginTop: 2 },
   cardField: { width: '100%', height: TAILLES.champ, marginTop: 2, marginBottom: 6 },
-  err: { color: '#EF4444', fontSize: 13, textAlign: 'center', marginTop: 8, marginBottom: 2 },
-  payBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: '#FFFFFF', borderRadius: TAILLES.rayonBouton, height: TAILLES.bouton, marginTop: 12 },
-  payTxt: { color: MARCHE.noir, fontSize: 16, fontWeight: '600' },
+  err: { color: MARCHE.danger, fontSize: 13, textAlign: 'center', marginTop: 8, marginBottom: 2 },
+  payBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card, borderRadius: RAYON.bouton, height: TAILLES.bouton, marginTop: 12 },
+  payTxt: { color: MARCHE.ink, ...TYPO.bouton },
   cancelBtn: { alignItems: 'center', justifyContent: 'center', height: TAILLES.bouton },
-  cancelTxt: { color: MARCHE.muted, fontSize: 15, fontWeight: '600' },
+  cancelTxt: { color: MARCHE.muted, ...TYPO.bouton },
   secure: { fontSize: 11.5, color: MARCHE.faint, textAlign: 'center', marginTop: 2 },
-});
+}));

@@ -17,6 +17,7 @@ import { Ionicons } from '../ui/IoniconsSens';
 import { containRect, shouldDismissSwipe } from '../../lib/menus/photoUrls';
 import { T, TAILLES } from './theme';
 import useT from './useT';
+import { creerStyles } from '../ui/apparence';
 
 function useNaturalSize(source) {
   const [size, setSize] = useState(null);
@@ -126,7 +127,7 @@ const PhotoViewer = memo(function PhotoViewer({ source, visible, onClose }) {
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           style={[s.close, { top: insets.top + 12, right: insets.right + 16 }]}
         >
-          <Ionicons name="close" size={22} color={T.ink} />
+          <Ionicons name="close" size={22} color="#14160A" />
         </TouchableOpacity>
       </View>
     </Modal>
@@ -135,16 +136,17 @@ const PhotoViewer = memo(function PhotoViewer({ source, visible, onClose }) {
 
 export default PhotoViewer;
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   // Seul écran à fond sombre de l'onglet : la photo plein écran.
   backdrop: { backgroundColor: 'rgba(12,10,9,0.94)' },
   close: {
     position: 'absolute',
     width: TAILLES.icone,
     height: TAILLES.icone,
+    flexShrink: 0,
     borderRadius: TAILLES.icone / 2,
     backgroundColor: 'rgba(255,255,255,0.95)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

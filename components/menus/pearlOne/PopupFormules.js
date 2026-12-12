@@ -10,7 +10,6 @@ import {
   AppState,
   DeviceEventEmitter,
   Linking,
-  StyleSheet,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -31,6 +30,9 @@ import {
   lignesAvantages,
   formuleRecommandee,
 } from './formulesLogique';
+import { MARCHE, RAYON, TYPO } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const RAISONS = ['personnes', 'ia', 'photo', 'sante'];
 
@@ -46,7 +48,7 @@ function Coche({ l, t }) {
   return (
     <View style={s.ligne}>
       <Ionicons name="checkmark" size={15} color={T.ink} style={s.coche} />
-      <Text style={s.ligneTxt}>{t(`formules.av.${l.cle}`, l.params)}</Text>
+      <TexteEquilibre style={s.ligneTxt}>{t(`formules.av.${l.cle}`, l.params)}</TexteEquilibre>
     </View>
   );
 }
@@ -69,26 +71,26 @@ const Detail = memo(function Detail({ f, langue, t, recommandee, actuelle }) {
         </Text>
         {actuelle ? (
           <View style={s.badge}>
-            <Text style={s.badgeTxt}>{t('formules.votreFormule')}</Text>
+            <Text style={s.badgeTxt} numberOfLines={1}>{t('formules.votreFormule')}</Text>
           </View>
         ) : recommandee ? (
           <View style={[s.badge, s.badgeNoir]}>
-            <Text style={[s.badgeTxt, { color: '#fff' }]}>{t('formules.recommandee')}</Text>
+            <Text style={[s.badgeTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>{t('formules.recommandee')}</Text>
           </View>
         ) : null}
       </View>
       <View style={s.prixLigne}>
-        <Text style={s.prix} maxFontSizeMultiplier={1.2}>
+        <Text style={s.prix} numberOfLines={1} maxFontSizeMultiplier={1.2}>
           {formaterPrix(f.prix, langue)}
         </Text>
         <Text style={s.mois}>{mois}</Text>
       </View>
       {lancement ? (
-        <Text style={s.note}>
+        <TexteEquilibre style={s.note}>
           {t('formules.puis', { base: `${formaterPrix(f.prixBase, langue)}${mois}`, date })}
-        </Text>
+        </TexteEquilibre>
       ) : null}
-      {garantie ? <Text style={s.note}>{garantie}</Text> : null}
+      {garantie ? <TexteEquilibre style={s.note}>{garantie}</TexteEquilibre> : null}
       <View style={s.liste}>
         {lignes.map((l) => (
           <Coche key={l.cle} l={l} t={t} />
@@ -185,20 +187,20 @@ export function PopupFormules({ visible, raison, onClose }) {
           </Text>
         </TouchableOpacity>
       ) : null}
-      <Text style={s.paiement}>{t('formules.paiement')}</Text>
+      <TexteEquilibre style={s.paiement}>{t('formules.paiement')}</TexteEquilibre>
     </View>
   );
 
   return (
     <Feuille visible={visible} onClose={onClose} titre={t('formules.titre')} pied={pied}>
-      <Text style={s.intro}>{intro}</Text>
+      <TexteEquilibre style={s.intro}>{intro}</TexteEquilibre>
       {formules === null ? (
         <View style={s.centre}>
           <ActivityIndicator size="small" color={T.ink} />
           <Text style={s.muet}>{t('formules.chargement')}</Text>
         </View>
       ) : null}
-      {formules && !formules.length ? <Text style={s.muet}>{t('formules.erreur')}</Text> : null}
+      {formules && !formules.length ? <TexteEquilibre style={s.muet}>{t('formules.erreur')}</TexteEquilibre> : null}
       {liste.length ? (
         <View style={s.onglets} accessibilityRole="tablist">
           {liste.map((f) => {
@@ -249,7 +251,7 @@ export function PopupFormules({ visible, raison, onClose }) {
           accessibilityState={{ expanded: tout }}
           style={s.toutBtn}
         >
-          <Text style={s.toutTxt}>{t(tout ? 'formules.reduire' : 'formules.comparer')}</Text>
+          <Text style={s.toutTxt} numberOfLines={1}>{t(tout ? 'formules.reduire' : 'formules.comparer')}</Text>
           <Ionicons name={tout ? 'chevron-up' : 'chevron-down'} size={16} color={T.ink} />
         </TouchableOpacity>
       ) : null}
@@ -291,29 +293,29 @@ export function PopupFormulesHost() {
 
 export default PopupFormules;
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   intro: { fontSize: 14, lineHeight: 20, color: T.muted, marginBottom: 12 },
   centre: { alignItems: 'center', paddingVertical: 28 },
-  muet: { marginTop: 10, fontSize: 13, lineHeight: 19, color: T.muted },
+  muet: { marginTop: 12, fontSize: 13, lineHeight: 19, color: T.muted },
   onglets: {
     flexDirection: 'row',
     backgroundColor: T.subtle,
-    borderRadius: 16,
+    borderRadius: RAYON.segment,
     padding: 4,
   },
   onglet: {
     flex: 1,
     minHeight: 52,
-    borderRadius: 12,
+    borderRadius: RAYON.segmentInterieur,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
     paddingVertical: 6,
   },
   ongletOn: { backgroundColor: T.noir },
-  ongletNom: { fontSize: 13.5, fontWeight: '700', color: T.ink },
-  ongletPrix: { fontSize: 12, color: T.muted, marginTop: 1 },
-  ongletTxtOn: { color: '#fff' },
+  ongletNom: { ...TYPO.boutonPetit, color: T.ink },
+  ongletPrix: { fontSize: 12, color: T.muted, marginTop: 1, fontVariant: ['tabular-nums'] },
+  ongletTxtOn: { color: MARCHE.surAccent },
   detail: { paddingTop: 16, paddingBottom: 4 },
   toutBtn: {
     flexDirection: 'row',
@@ -322,40 +324,41 @@ const s = StyleSheet.create({
     minHeight: 44,
     marginTop: 4,
   },
-  toutTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 6 },
+  toutTxt: { ...TYPO.boutonPetit, color: T.ink, marginRight: 8 },
   compare: { borderTopWidth: 1, borderTopColor: T.border, paddingTop: 4, marginBottom: 8 },
   compareBloc: { paddingTop: 12 },
-  compareNom: { fontSize: 15, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  compareNom: { fontSize: 15, fontWeight: '700', color: T.ink },
   compareMois: { fontSize: 13, fontWeight: '400', color: T.muted },
   entete: { flexDirection: 'row', alignItems: 'center' },
-  nom: { flexShrink: 1, fontSize: 19, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  nom: { flexShrink: 1, fontSize: 19, fontWeight: '700', color: T.ink },
   badge: {
     borderWidth: 1,
     borderColor: T.borderInput,
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    marginLeft: 10,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    marginLeft: 8,
+    flexShrink: 0,
   },
   badgeNoir: { backgroundColor: T.noir, borderColor: T.noir },
   badgeTxt: { fontSize: 11, fontWeight: '700', color: T.ink, letterSpacing: 0.3 },
   prixLigne: { flexDirection: 'row', alignItems: 'baseline', marginTop: 4 },
-  prix: { fontSize: 36, fontWeight: '700', color: T.ink, fontFamily: SERIF },
-  mois: { fontSize: 14, color: T.muted, marginLeft: 4 },
+  prix: { fontSize: 36, fontWeight: '700', color: T.ink, flexShrink: 0, fontVariant: ['tabular-nums'] },
+  mois: { fontSize: 14, color: T.muted, marginLeft: 4, flexShrink: 0 },
   note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 2 },
-  liste: { marginTop: 10 },
+  liste: { marginTop: 12 },
   ligne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 },
   coche: { marginTop: 2, marginRight: 8 },
   ligneTxt: { flex: 1, fontSize: 13.5, lineHeight: 19, color: T.ink },
-  pied: { paddingTop: 10 },
+  pied: { paddingTop: 12 },
   bouton: {
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.bouton / 2,
+    borderRadius: RAYON.bouton,
     backgroundColor: T.noir,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
-  boutonTxt: { fontSize: 15, fontWeight: '700', color: '#fff' },
+  boutonTxt: { ...TYPO.bouton, color: MARCHE.surAccent },
   paiement: { fontSize: 12, lineHeight: 17, color: T.muted, textAlign: 'center', marginTop: 8 },
-});
+}));

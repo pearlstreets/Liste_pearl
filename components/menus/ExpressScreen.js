@@ -7,14 +7,13 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  StyleSheet,
   ActivityIndicator,
   DeviceEventEmitter,
   Keyboard,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
-import { T, SERIF, TAILLES } from './theme';
+import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { MARCHE } from '../ui/marche';
 import { Chip, PrimaryButton, GhostButton, Field } from './ui';
 import { useMenus } from './MenusContext';
@@ -35,6 +34,8 @@ import {
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { allerA } from '../../app/onglets';
 import { trackMenusBasket } from '../../services/menusUsage';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const STORE_KEY = 'menus.express.store'; // dernière enseigne et dernier mode choisis
 const LOADING_MIN_MS = 1400; // l'écran « menu parfait » reste lisible même quand le calcul est immédiat
@@ -94,8 +95,8 @@ const Ask = memo(function Ask({ text, setText, onCompose, onClose, t, error }) {
         keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={s.big}>{t('express.title')}</Text>
-        <Text style={s.intro}>{t('express.intro')}</Text>
+        <TexteEquilibre style={s.big}>{t('express.title')}</TexteEquilibre>
+        <TexteEquilibre style={s.intro}>{t('express.intro')}</TexteEquilibre>
         <Field
           value={text}
           onChangeText={setText}
@@ -110,7 +111,7 @@ const Ask = memo(function Ask({ text, setText, onCompose, onClose, t, error }) {
         />
         <View style={s.hintRow}>
           <Ionicons name="mic-outline" size={16} color={T.muted} />
-          <Text style={s.hint}>{t('express.dictate')}</Text>
+          <TexteEquilibre style={s.hint}>{t('express.dictate')}</TexteEquilibre>
         </View>
         {ok && chips.length ? (
           <>
@@ -140,7 +141,7 @@ const Ask = memo(function Ask({ text, setText, onCompose, onClose, t, error }) {
             ))}
           </>
         ) : null}
-        {error ? <Text style={s.warn}>{error}</Text> : null}
+        {error ? <TexteEquilibre style={s.warn}>{error}</TexteEquilibre> : null}
       </ScrollView>
       <View style={s.bottom}>
         <PrimaryButton
@@ -168,10 +169,10 @@ function Composing({ t }) {
       <View style={s.bubble}>
         <Ionicons name="restaurant" size={40} color={T.brandDark} />
       </View>
-      <Text style={[s.big, { textAlign: 'center', marginTop: 22 }]}>
+      <TexteEquilibre style={[s.big, { textAlign: 'center', marginTop: 22 }]}>
         {t(`express.loading${i + 1}`)}
-      </Text>
-      <ActivityIndicator style={{ marginTop: 22 }} color={T.brand} />
+      </TexteEquilibre>
+      <ActivityIndicator style={{ marginTop: 24 }} color={T.brand} />
     </View>
   );
 }
@@ -245,15 +246,15 @@ const MealCard = memo(function MealCard({
           accessibilityRole="button"
         >
           <Ionicons name="swap-horizontal" size={16} color={T.ink} />
-          <Text style={s.actionTxt}>{t('express.replace')}</Text>
+          <Text style={s.actionTxt} numberOfLines={1}>{t('express.replace')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => onDrop(meal.key)}
-          style={[s.action, { marginLeft: 8 }]}
+          style={[s.action, { marginLeft: 12 }]}
           accessibilityRole="button"
         >
           <Ionicons name="trash-outline" size={16} color={T.danger} />
-          <Text style={[s.actionTxt, { color: T.danger }]}>{t('express.remove')}</Text>
+          <Text style={[s.actionTxt, { color: T.danger }]} numberOfLines={1}>{t('express.remove')}</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -447,9 +448,9 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
       <View style={s.root}>
         <Header title={t('express.menuTitle')} onBack={() => setStep('ask')} t={t} icon="back" />
         <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-          <Text style={s.intro}>
+          <TexteEquilibre style={s.intro}>
             {t('express.menuSub', { count: meals.length, price: formatEur(menuTotal, lang) })}
-          </Text>
+          </TexteEquilibre>
           {meals.map((meal) => {
             const r = recipeById.get(meal.recipeId);
             return (
@@ -469,9 +470,9 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
             );
           })}
           {m.plan && m.plan.meals && m.plan.meals.some((x) => x && x.recipeId) ? (
-            <Text style={s.note}>{t('express.keepsHistory')}</Text>
+            <TexteEquilibre style={s.note}>{t('express.keepsHistory')}</TexteEquilibre>
           ) : null}
-          {error ? <Text style={s.warn}>{error}</Text> : null}
+          {error ? <TexteEquilibre style={s.warn}>{error}</TexteEquilibre> : null}
         </ScrollView>
         <View style={s.bottom}>
           <PrimaryButton
@@ -494,13 +495,13 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
       <View style={s.root}>
         <Header title={t('express.haveTitle')} onBack={() => setStep('menu')} t={t} icon="back" />
         <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-          <Text style={s.intro}>{t('express.haveIntro')}</Text>
+          <TexteEquilibre style={s.intro}>{t('express.haveIntro')}</TexteEquilibre>
           <TouchableOpacity
             onPress={() => setRemoved(haveLines.map((l) => l.key))}
             style={s.removeAll}
             accessibilityRole="button"
           >
-            <Text style={s.removeAllTxt}>{t('express.removeAll')}</Text>
+            <Text style={s.removeAllTxt} numberOfLines={1}>{t('express.removeAll')}</Text>
           </TouchableOpacity>
           {haveLines.map((l) => {
             const off = rem.has(l.key);
@@ -521,14 +522,14 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
                   style={s.action}
                   accessibilityRole="button"
                 >
-                  <Text style={[s.actionTxt, !off && { color: T.danger }]}>
+                  <Text style={[s.actionTxt, !off && { color: T.danger }]} numberOfLines={1}>
                     {t(off ? 'express.putBack' : 'express.remove')}
                   </Text>
                 </TouchableOpacity>
               </View>
             );
           })}
-          {error ? <Text style={s.warn}>{error}</Text> : null}
+          {error ? <TexteEquilibre style={s.warn}>{error}</TexteEquilibre> : null}
         </ScrollView>
         <View style={s.bottom}>
           <PrimaryButton
@@ -558,7 +559,7 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
                 accessibilityRole="button"
                 accessibilityState={{ selected: mode === x }}
               >
-                <Text style={[s.segTxt, mode === x && { color: '#fff' }]} numberOfLines={1}>
+                <Text style={[s.segTxt, mode === x && { color: MARCHE.surAccent }]} numberOfLines={1}>
                   {t(`express.mode_${x}`)}
                 </Text>
               </TouchableOpacity>
@@ -610,13 +611,13 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         {cart.items.length ? (
           <>
-            <Text style={s.intro}>
+            <TexteEquilibre style={s.intro}>
               {t('express.cartSub', {
                 count: cart.items.length,
                 price: formatEur(cart.total, lang),
               })}
-            </Text>
-            {ad && ad.partner ? null : <Text style={s.note}>{info}</Text>}
+            </TexteEquilibre>
+            {ad && ad.partner ? null : <TexteEquilibre style={s.note}>{info}</TexteEquilibre>}
             {cart.items.map((it) => {
               const lt = lineTexts(it.line, t, { lang, labels: qtyLabels });
               return (
@@ -641,8 +642,8 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
                       style={s.action}
                       accessibilityRole="link"
                     >
-                      <Ionicons name="search" size={15} color={T.ink} />
-                      <Text style={s.actionTxt}>{t('express.search')}</Text>
+                      <Ionicons name="search" size={16} color={T.ink} />
+                      <Text style={s.actionTxt} numberOfLines={1}>{t('express.search')}</Text>
                     </TouchableOpacity>
                   ) : null}
                 </View>
@@ -650,9 +651,9 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
             })}
           </>
         ) : (
-          <Text style={s.intro}>{t('express.cartEmpty')}</Text>
+          <TexteEquilibre style={s.intro}>{t('express.cartEmpty')}</TexteEquilibre>
         )}
-        {error ? <Text style={s.warn}>{error}</Text> : null}
+        {error ? <TexteEquilibre style={s.warn}>{error}</TexteEquilibre> : null}
       </ScrollView>
       <View style={s.bottom}>
         {cart.items.length ? (
@@ -713,7 +714,7 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
               count();
               sendList();
             }}
-            style={[s.btn, { marginTop: 10 }]}
+            style={[s.btn, { marginTop: 12 }]}
           />
         ) : null}
         <GhostButton label={t('express.done')} onPress={onDone} />
@@ -730,14 +731,14 @@ const StoreRow = memo(function StoreRow({ color, initial, name, text, onPress })
       </View>
       <View style={{ flex: 1 }}>
         <Text style={s.storeName}>{name}</Text>
-        <Text style={s.meta}>{text}</Text>
+        <TexteEquilibre style={s.meta}>{text}</TexteEquilibre>
       </View>
       <Ionicons name="chevron-forward" size={20} color={T.faint} />
     </TouchableOpacity>
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
   center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
   top: {
@@ -750,9 +751,9 @@ const s = StyleSheet.create({
   topTitle: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: SERIF,
+    
     fontSize: 19,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
   },
   x: {
@@ -762,36 +763,46 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 32 },
-  big: { fontFamily: SERIF, fontSize: 26, fontWeight: '600', color: T.ink, marginTop: 8 },
-  intro: { fontSize: 15, lineHeight: 22, color: T.muted, fontWeight: '600', marginTop: 6 },
-  input: { minHeight: 110, marginTop: 16, paddingTop: 14, textAlignVertical: 'top', fontSize: 16 },
-  hintRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  hint: { marginLeft: 6, fontSize: 13, color: T.muted, fontWeight: '600', flexShrink: 1 },
-  section: {
-    fontFamily: SERIF,
-    fontSize: 19,
-    fontWeight: '600',
+  big: {
+    fontSize: 34,
+    lineHeight: 40,
+    fontWeight: '800',
+    letterSpacing: -0.68,
     color: T.ink,
-    marginTop: 22,
-    marginBottom: 8,
+    marginTop: 8,
+  },
+  intro: { fontSize: 15, lineHeight: 22, color: T.muted, fontWeight: '600', marginTop: 8 },
+  input: { minHeight: 110, marginTop: 16, paddingTop: 12, textAlignVertical: 'top', fontSize: 16 },
+  hintRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  hint: { marginLeft: 8, fontSize: 13, color: T.muted, fontWeight: '600', flexShrink: 1 },
+  section: {
+    
+    fontSize: 20,
+    lineHeight: 28,
+    fontWeight: '800',
+    fontStyle: 'italic',
+    color: T.ink,
+    marginTop: 24,
+    marginBottom: 12,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },
-  chipGap: { marginRight: 6, marginBottom: 6 },
+  chipGap: { marginRight: 8, marginBottom: 8 },
   example: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 14,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
     paddingVertical: 12,
-    marginBottom: 8,
+    marginBottom: 12,
   },
   exampleTxt: { marginLeft: 8, fontSize: 15, color: T.ink, fontWeight: '600', flexShrink: 1 },
   bubble: {
     width: 88,
     height: 88,
+    flexShrink: 0,
     borderRadius: 44,
     backgroundColor: T.brandSoft,
     alignItems: 'center',
@@ -802,7 +813,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: TAILLES.rayonCarte,
-    padding: 12,
+    padding: 16,
     marginTop: 12,
   },
   cardRow: { flexDirection: 'row', alignItems: 'center' },
@@ -810,15 +821,16 @@ const s = StyleSheet.create({
   when: { fontSize: 12, fontWeight: '700', color: T.brandDark },
   cardTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: T.ink, marginTop: 2 },
   meta: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
-  cardActions: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
-  portions: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  cardActions: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  portions: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   miniBtn: {
     width: 36,
     height: 36,
+    flexShrink: 0,
     borderRadius: 18,
     borderWidth: 1,
     borderColor: T.borderInput,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -826,27 +838,28 @@ const s = StyleSheet.create({
   action: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 32,
-    paddingHorizontal: 11,
-    borderRadius: 16,
+    gap: 8,
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: T.borderInput,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
   },
-  actionTxt: { marginLeft: 4, fontSize: 13, fontWeight: '700', color: T.ink },
+  actionTxt: { ...TYPO.boutonPetit, color: T.ink },
   note: { fontSize: 13, lineHeight: 19, color: T.muted, fontWeight: '600', marginTop: 12 },
-  warn: { fontSize: 13, lineHeight: 19, color: T.danger, fontWeight: '700', marginTop: 10 },
+  warn: { fontSize: 13, lineHeight: 19, color: T.danger, fontWeight: '700', marginTop: 12 },
   removeAll: { alignSelf: 'flex-end', paddingVertical: 8 },
-  removeAllTxt: { fontSize: 14, fontWeight: '700', color: T.danger },
+  removeAllTxt: { ...TYPO.boutonPetit, color: T.danger },
   line: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: T.border,
     minHeight: 56,
   },
-  lineBody: { flex: 1, marginLeft: 10, marginRight: 8 },
+  lineBody: { flex: 1, marginLeft: 12, marginRight: 8 },
   lineName: { fontSize: 15, fontWeight: '700', color: T.ink },
   lineOff: { color: T.faint, textDecorationLine: 'line-through' },
   seg: {
@@ -855,7 +868,7 @@ const s = StyleSheet.create({
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.segment,
     padding: 4,
     marginTop: 8,
     marginBottom: 8,
@@ -864,10 +877,10 @@ const s = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: TAILLES.rayonBouton - 4,
+    borderRadius: RAYON.segmentInterieur,
   },
   segOn: { backgroundColor: MARCHE.noir },
-  segTxt: { fontSize: 14, fontWeight: '600', color: T.muted },
+  segTxt: { ...TYPO.boutonPetit, color: T.muted },
   store: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -875,12 +888,13 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: TAILLES.rayonCarte,
-    padding: 14,
-    marginTop: 10,
+    padding: 16,
+    marginTop: 12,
   },
   logo: {
     width: 44,
     height: 44,
+    flexShrink: 0,
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
@@ -890,8 +904,8 @@ const s = StyleSheet.create({
   storeName: { fontSize: 16, fontWeight: '700', color: T.ink },
   bottom: {
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 10,
-    paddingBottom: 14,
+    paddingTop: 12,
+    paddingBottom: 16,
     borderTopWidth: 1,
     borderTopColor: T.border,
   },
@@ -899,7 +913,7 @@ const s = StyleSheet.create({
     alignSelf: 'stretch',
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
   },
   btnNoir: { backgroundColor: MARCHE.noir },
-});
+}));

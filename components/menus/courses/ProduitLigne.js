@@ -1,13 +1,14 @@
 // Ligne d'ingrédient avec le produit retenu chez une boutique Pearl Streets proche :
 // photo, nom, boutique, format, prix, quantité, « Changer » et « J'ai déjà » (petites quantités).
 import React, { memo } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { T, TAILLES } from '../theme';
-import { MARCHE } from '../../ui/marche';
+import { T } from '../theme';
+import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { Stepper } from '../ui';
 import { productFormat, QTY_MAX } from '../../../lib/menus/pearl';
 import { formatEur } from '../../../lib/menus';
+import { creerStyles } from '../../ui/apparence';
 
 export const PetitBouton = memo(function PetitBouton({ label, onPress, icon, plein }) {
   return (
@@ -16,15 +17,15 @@ export const PetitBouton = memo(function PetitBouton({ label, onPress, icon, ple
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
       style={[s.petit, plein && s.petitPlein]}
     >
       {icon ? (
         <Ionicons
           name={icon}
-          size={14}
+          size={16}
           color={plein ? MARCHE.blanc : T.ink}
-          style={{ marginRight: 5 }}
+          style={{ marginRight: 8 }}
         />
       ) : null}
       <Text style={[s.petitTxt, plein && { color: MARCHE.blanc }]} numberOfLines={1}>
@@ -124,14 +125,14 @@ const ProduitLigne = memo(function ProduitLigne({
 
 export default ProduitLigne;
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   carte: {
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: TAILLES.rayonCarte,
-    padding: 12,
-    marginBottom: 8,
+    borderRadius: RAYON.carte,
+    padding: 16,
+    marginBottom: 12,
   },
   haut: { flexDirection: 'row', alignItems: 'baseline', marginBottom: 8 },
   ingredient: { flex: 1, fontSize: 13, fontWeight: '600', color: T.muted, marginRight: 8 },
@@ -147,18 +148,18 @@ const s = StyleSheet.create({
     textDecorationLine: 'line-through',
     marginLeft: 6,
   },
-  bas: { flexDirection: 'row', alignItems: 'center', marginTop: 10, flexWrap: 'wrap' },
+  bas: { flexDirection: 'row', alignItems: 'center', marginTop: 12, flexWrap: 'wrap' },
   petit: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 32,
-    paddingHorizontal: 11,
-    borderRadius: 999,
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: T.borderInput,
-    backgroundColor: MARCHE.blanc,
-    marginLeft: 6,
+    backgroundColor: MARCHE.second,
+    marginLeft: 8,
   },
   petitPlein: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  petitTxt: { fontSize: 13, fontWeight: '600', color: T.ink },
-});
+  petitTxt: { ...TYPO.boutonPetit, color: T.ink },
+}));

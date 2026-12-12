@@ -3,9 +3,9 @@ import { logoutUser, deleteAccount as apiDeleteAccount, updatePassword as apiUpd
 import { getProfile as apiGetProfile, updateProfile as apiUpdateProfile, uploadProfilePhoto } from "../../services/profile";
 import { fetchAddresses, createAddress, updateAddress, deleteAddressById, makeAddressDefault } from "../../services/addresses";
 import { getSecureItem, setSecureItem } from "../../services/secureStorage";
-import { isDriverMode, getDriverEarnings, canDeliver, getDriverCountry } from "../../services/delivery";
+import { isDriverMode, getDriverEarnings, getDriverCountry } from "../../services/delivery";
 import PaymentMethodsModal from "../../components/PaymentMethodsModal";
-import { definirOngletApresRechargement } from '../../i18n';
+import { definirOngletApresRechargement, CLE_ONGLET_APRES_RECHARGEMENT } from '../../i18n';
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter } from 'react-native';
 import Modal from '../../components/DeuxEcrans';
@@ -16,7 +16,12 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import * as ImagePicker from 'expo-image-picker';
-import { MARCHE } from "../../components/ui/marche";
+import { MARCHE, ETATS } from "../../components/ui/marche";
+import { PREFERENCE_APPARENCE, PREFERENCES_APPARENCE, changerApparence } from "../../components/ui/apparence";
+
+// Profil > Apparence : libellé et icône de chaque choix.
+const LIBELLE_APPARENCE = { auto: 'profile.apparenceAuto', clair: 'profile.apparenceClair', sombre: 'profile.apparenceSombre' };
+const ICONE_APPARENCE = { auto: 'phone-portrait-outline', clair: 'sunny-outline', sombre: 'moon-outline' };
 import { CURRENCIES } from "../../data/currencies";
 import { PASSWORD_RE } from "../auth/validation";
 import { BRAND, THEME } from "../../components/commun/theme";
@@ -30,6 +35,8 @@ import LegalLinks from "./LegalLinks";
 import { useDemandesPartage } from "../list/DemandesPartage";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 import CartePearlOne from "./CartePearlOne";
+import SqueletteProfil from "../../components/ui/squelettes/SqueletteProfil";
+import TexteEquilibre from "../../components/ui/TexteEquilibre";
 
 // Le Profil ne garde que le compte. Les commandes vivent dans Panier > Mes
 // commandes, les favoris dans Acheter, les demandes de partage dans Ma Liste :
@@ -51,6 +58,9 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const { currency, setCurrency } = useCurrency();
   const navigation = useNavigation();
   const [profile, setProfile] = React.useState({ nom: '', prenom: '', pseudo: '', photo: null });
+  // Faux tant que le profil n'est lu ni dans le cache ni sur le serveur : la
+  // carte d'en-tête montre alors son squelette au lieu d'un nom vide.
+  const [profilConnu, setProfilConnu] = React.useState(false);
   const [editVisible, setEditVisible] = React.useState(false);
   const [editNom, setEditNom] = React.useState('');
   const [editPrenom, setEditPrenom] = React.useState('');
@@ -79,6 +89,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const [langVisible, setLangVisible] = React.useState(false);
   const [pendingLang, setPendingLang] = React.useState(null);
   const [currencyVisible, setCurrencyVisible] = React.useState(false);
+  const [apparenceVisible, setApparenceVisible] = React.useState(false);
   const [pendingCurrency, setPendingCurrency] = React.useState(null);
   const [paymentMethodsVisible, setPaymentMethodsVisible] = React.useState(false); // section Moyens de paiement (cartes)
   // Partage de listes : seul le nombre de demandes reçues reste ici (pastille).
@@ -101,19 +112,28 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const [driverBlocked, setDriverBlocked] = React.useState(false);
 
   const loadProfile = React.useCallback(async () => {
+    // Le cache local est lu EN MÊME TEMPS que l'appel serveur et affiché tout
+    // de suite ; la réponse du serveur le remplace dès qu'elle arrive (un cache
+    // lu après elle est ignoré). Résultat final identique à avant.
+    let serveurRepondu = false;
+    const lectureCache = getSecureItem(KEY_PROFILE)
+      .then((raw) => {
+        if (raw && !serveurRepondu) { setProfile(JSON.parse(raw)); setProfilConnu(true); }
+      })
+      .catch(() => {});
     try {
       // Try to fetch from Marketplace API first
       const apiProfile = await apiGetProfile();
       if (apiProfile && apiProfile.id) {
+        serveurRepondu = true;
         setProfile(apiProfile);
+        setProfilConnu(true);
         return;
       }
     } catch(e) {}
-    // Fallback to local storage
-    try {
-      const raw = await getSecureItem(KEY_PROFILE);
-      if (raw) setProfile(JSON.parse(raw));
-    } catch(e) {}
+    // Fallback to local storage (lecture déjà lancée ci-dessus)
+    await lectureCache;
+    setProfilConnu(true);
   }, []);
   const loadAddresses = React.useCallback(async () => {
     setAddressLoading(true);
@@ -136,7 +156,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   // deux Modal : une autre fenêtre du Profil est fermée d'abord. Invité : la
   // page de connexion (les adresses sont rattachées au compte).
   const autreModaleOuverte = React.useRef(false);
-  autreModaleOuverte.current = driverInfoVisible || editVisible || langVisible || currencyVisible || paymentMethodsVisible;
+  autreModaleOuverte.current = driverInfoVisible || editVisible || langVisible || currencyVisible || apparenceVisible || paymentMethodsVisible;
   const addressListVisibleRef = React.useRef(false);
   addressListVisibleRef.current = addressListVisible;
   const isAuthRef = React.useRef(isAuth);
@@ -174,15 +194,16 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
     // Load driver mode status for regular users
     (async () => {
       try {
-        const dm = await isDriverMode();
+        // Deux lectures locales indépendantes : en parallèle.
+        const [dm, cc] = await Promise.all([isDriverMode(), getDriverCountry()]);
         setDriverMode(dm);
-        const cc = await getDriverCountry();
         setDriverCountryState(cc);
         if (dm) {
           const earnings = await getDriverEarnings();
           setDriverEarnings(earnings);
-          const ok = await canDeliver();
-          setDriverBlocked(!ok);
+          // Même calcul que canDeliver(), sur les gains déjà reçus : évite un
+          // second appel serveur identique.
+          setDriverBlocked(!((earnings.total_year || 0) < earnings.limit));
         }
       } catch(e) {}
     })();
@@ -213,6 +234,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
 
   React.useEffect(() => {
     if (isAuth) { loadProfile(); loadOrders(); }
+    else setProfilConnu(false);
   }, [isAuth, loadProfile, loadOrders]);
 
   const saveProfile = async () => {
@@ -437,7 +459,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
 
   const initials = (profile.prenom || profile.nom || '').trim().charAt(0).toUpperCase();
   // Avatar ring reflects the user's status — a new user (no orders yet) gets a blue ring.
-  const statusRingColor = (nbCommandes === 0) ? '#3B82F6' : BRAND;
+  const statusRingColor = (nbCommandes === 0) ? THEME.info : BRAND;
 
   const OrderSteps = ({ mode }) => {
     const isCollect = mode === 'collect';
@@ -455,10 +477,10 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       { icon: "home", label: t('orderStatus.delivered') },
     ];
     return (
-      <View style={{ marginBottom:10 }}>
+      <View style={{ marginBottom:12 }}>
         {steps.map((step, i) => (
           <View key={i} style={{ flexDirection:'row', alignItems:'center', marginBottom:6 }}>
-            <View style={{ width:24, height:24, borderRadius:12, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center' }}>
+            <View style={{ width:24, height:24, flexShrink:0, borderRadius:12, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, alignItems:'center', justifyContent:'center' }}>
               <Ionicons name={step.icon} size={12} color={THEME.ink} />
             </View>
             {i < steps.length - 1 && (
@@ -489,18 +511,18 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
           {/* Hero connexion — design soigné */}
           <View style={profStyles.guestHero}>
             <View style={profStyles.guestHeroIcon}>
-              <Ionicons name="person-circle-outline" size={54} color="#1C1917" />
+              <Ionicons name="person-circle-outline" size={54} color={MARCHE.ink} />
             </View>
-            <Text style={profStyles.guestHeroTitle}>{t('profile.guestTitle', 'Vous n\'êtes pas connecté')}</Text>
-            <Text style={profStyles.guestHeroHint}>{t('profile.guestHint', 'Connectez-vous pour gérer votre profil, vos commandes et la livraison.')}</Text>
-            <BoutonPearlStreets style={{ alignSelf: 'stretch', marginTop: 18 }} />
+            <TexteEquilibre style={profStyles.guestHeroTitle}>{t('profile.guestTitle', 'Vous n\'êtes pas connecté')}</TexteEquilibre>
+            <TexteEquilibre style={profStyles.guestHeroHint}>{t('profile.guestHint', 'Connectez-vous pour gérer votre profil, vos commandes et la livraison.')}</TexteEquilibre>
+            <BoutonPearlStreets style={{ alignSelf: 'stretch', marginTop: 16 }} />
             <TouchableOpacity activeOpacity={0.85} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH')} style={profStyles.guestHeroBtn}>
-              <Ionicons name="log-in-outline" size={20} color={MARCHE.blanc} />
-              <Text style={profStyles.guestHeroBtnTxt}>{t('auth.loginBtn', 'Se connecter')}</Text>
+              <Ionicons name="log-in-outline" size={18} color={MARCHE.blanc} />
+              <Text numberOfLines={1} style={profStyles.guestHeroBtnTxt}>{t('auth.loginBtn', 'Se connecter')}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={0.85} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH', { signup: true })} style={profStyles.guestHeroBtnAlt}>
-              <Ionicons name="person-add-outline" size={19} color="#1C1917" />
-              <Text style={profStyles.guestHeroBtnAltTxt}>{t('auth.signupBtn', 'Créer un compte')}</Text>
+              <Ionicons name="person-add-outline" size={18} color={MARCHE.ink} />
+              <Text numberOfLines={1} style={profStyles.guestHeroBtnAltTxt}>{t('auth.signupBtn', 'Créer un compte')}</Text>
             </TouchableOpacity>
           </View>
           <CartePearlOne />
@@ -508,6 +530,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         ) : (
           <>
           {/* Profile Card */}
+          {!profilConnu ? <SqueletteProfil style={profStyles.profileCard} /> : (
           <View style={profStyles.profileCard}>
             <TouchableOpacity onPress={pickPhoto} activeOpacity={0.8} style={profStyles.avatarWrap}>
               <View style={[profStyles.avatar, { borderColor: statusRingColor }]}>
@@ -518,28 +541,29 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 )}
               </View>
               <View style={profStyles.avatarBadge}>
-                <Ionicons name="camera" size={14} color="#1C1917" />
+                <Ionicons name="camera" size={14} color={MARCHE.ink} />
               </View>
             </TouchableOpacity>
-            <Text style={profStyles.profileName}>{(profile.prenom || '') + ' ' + (profile.nom || '')}</Text>
-            {profile.pseudo ? <Text style={profStyles.profileHandle}>@{profile.pseudo}</Text> : null}
+            <Text numberOfLines={1} style={profStyles.profileName}>{(profile.prenom || '') + ' ' + (profile.nom || '')}</Text>
+            {profile.pseudo ? <Text numberOfLines={1} style={profStyles.profileHandle}>@{profile.pseudo}</Text> : null}
 
             <TouchableOpacity activeOpacity={0.85} onPress={() => { setEditNom(profile.nom); setEditPrenom(profile.prenom); setEditPseudo(profile.pseudo||''); setEditEmail(profile.email||''); setShowPwdChange(false); setPwdError(''); setPwdSuccess(''); setEditVisible(true); }} style={profStyles.editBtn}>
               <Ionicons name="create-outline" size={16} color={THEME.brandDark} />
-              <Text style={profStyles.editBtnTxt}>{t('profile.editProfile')}</Text>
+              <Text numberOfLines={1} style={profStyles.editBtnTxt}>{t('profile.editProfile')}</Text>
             </TouchableOpacity>
           </View>
+          )}
 
           {/* Document Verification Status (Pro users) */}
           {profile.role === 'professionaluser' && (
             <View style={profStyles.section}>
               <View style={profStyles.sectionHeadRow}>
-                <Text style={profStyles.sectionTitle}>{t('profile.verificationStatus', 'Statut de vérification')}</Text>
+                <Text numberOfLines={1} style={profStyles.sectionTitle}>{t('profile.verificationStatus', 'Statut de vérification')}</Text>
               </View>
               {!profile.isVerified && (
                 <View style={[profStyles.banner, profStyles.bannerWarn]}>
-                  <Ionicons name="time-outline" size={20} color="#B45309" />
-                  <Text style={[profStyles.bannerTxt, { color:'#92400E' }]}>{t('profile.verificationPending', 'Votre compte est en cours de vérification par notre équipe.')}</Text>
+                  <Ionicons name="time-outline" size={20} color={ETATS.alerte.texte} />
+                  <TexteEquilibre style={[profStyles.bannerTxt, { color:ETATS.alerte.texte }]}>{t('profile.verificationPending', 'Votre compte est en cours de vérification par notre équipe.')}</TexteEquilibre>
                 </View>
               )}
               {profile.isVerified && (
@@ -567,7 +591,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                         <View style={[profStyles.docIcon, { backgroundColor: tint }]}>
                           <Ionicons name={icon} size={17} color={color} />
                         </View>
-                        <Text style={profStyles.docLabel}>{doc.label}</Text>
+                        <Text numberOfLines={1} style={profStyles.docLabel}>{doc.label}</Text>
                         <View style={[profStyles.docStatusPill, { backgroundColor: tint }]}>
                           <Text style={[profStyles.docStatusTxt, { color }]}>{label}</Text>
                         </View>
@@ -588,11 +612,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {isAuth ? (
             <TouchableOpacity activeOpacity={0.8} onPress={() => allerVers('cart', EVT_OUVRIR_MES_COMMANDES)} style={[profStyles.settingRow, profStyles.settingDivider]}>
               <View style={profStyles.settingIcon}>
-                <Ionicons name="receipt-outline" size={19} color="#1C1917" />
+                <Ionicons name="receipt-outline" size={19} color={MARCHE.ink} />
               </View>
               <View style={profStyles.settingBody}>
-                <Text style={profStyles.settingLabel}>{t('profile.myOrders', 'Mes commandes')}</Text>
-                <Text style={profStyles.settingValue}>{t('profile.myOrdersHint', 'Suivez et retrouvez vos commandes')}</Text>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('profile.myOrders', 'Mes commandes')}</Text>
+                <TexteEquilibre style={profStyles.settingValue}>{t('profile.myOrdersHint', 'Suivez et retrouvez vos commandes')}</TexteEquilibre>
               </View>
               <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
             </TouchableOpacity>
@@ -600,11 +624,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {/* Favoris : onglet Acheter (accessibles SANS connexion, stockés localement) */}
             <TouchableOpacity activeOpacity={0.8} onPress={() => allerVers('acheter', EVT_OUVRIR_FAVORIS)} style={[profStyles.settingRow, isAuth && profStyles.settingDivider]}>
               <View style={profStyles.settingIcon}>
-                <Ionicons name="heart-outline" size={19} color="#1C1917" />
+                <Ionicons name="heart-outline" size={19} color={MARCHE.ink} />
               </View>
               <View style={profStyles.settingBody}>
-                <Text style={profStyles.settingLabel}>{t('tabs.favorites')}</Text>
-                <Text style={profStyles.settingValue}>{t('favorites.manageHint', 'Vos boutiques et produits favoris')}</Text>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('tabs.favorites')}</Text>
+                <TexteEquilibre style={profStyles.settingValue}>{t('favorites.manageHint', 'Vos boutiques et produits favoris')}</TexteEquilibre>
               </View>
               <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
             </TouchableOpacity>
@@ -613,15 +637,15 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 {/* Demandes de partage de liste */}
                 <TouchableOpacity activeOpacity={0.8} onPress={() => allerVers('myList', EVT_OUVRIR_DEMANDES_PARTAGE)} style={profStyles.settingRow}>
                   <View style={profStyles.settingIcon}>
-                    <Ionicons name="git-network-outline" size={19} color="#1C1917" />
+                    <Ionicons name="git-network-outline" size={19} color={MARCHE.ink} />
                   </View>
                   <View style={profStyles.settingBody}>
-                    <Text style={profStyles.settingLabel}>{t('profile.listShares', 'Partage de listes')}</Text>
-                    <Text style={profStyles.settingValue}>{shareRequests.length > 0 ? t('counts.pendingRequests', { count: shareRequests.length }) : (t('profile.manageShares', 'Demandes reçues · utilisateurs bloqués'))}</Text>
+                    <Text numberOfLines={1} style={profStyles.settingLabel}>{t('profile.listShares', 'Partage de listes')}</Text>
+                    <TexteEquilibre style={profStyles.settingValue}>{shareRequests.length > 0 ? t('counts.pendingRequests', { count: shareRequests.length }) : (t('profile.manageShares', 'Demandes reçues · utilisateurs bloqués'))}</TexteEquilibre>
                   </View>
                   {shareRequests.length > 0 && (
-                    <View style={{ backgroundColor: THEME.danger, borderRadius:11, minWidth:22, height:22, alignItems:'center', justifyContent:'center', paddingHorizontal:6, marginRight:6 }}>
-                      <Text style={{ color:'#fff', fontWeight:'800', fontSize:12 }}>{shareRequests.length}</Text>
+                    <View style={{ backgroundColor: THEME.danger, borderRadius:11, minWidth:22, height:22, flexShrink:0, alignItems:'center', justifyContent:'center', paddingHorizontal:6, marginRight:6 }}>
+                      <Text numberOfLines={1} style={{ color:'#fff', fontWeight:'800', fontSize:12, fontVariant:['tabular-nums'] }}>{shareRequests.length}</Text>
                     </View>
                   )}
                   <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
@@ -638,10 +662,10 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {/* Address */}
             <TouchableOpacity activeOpacity={0.8} onPress={openAddressList} style={[profStyles.settingRow, profStyles.settingDivider]}>
               <View style={profStyles.settingIcon}>
-                <Ionicons name="location-outline" size={19} color="#1C1917" />
+                <Ionicons name="location-outline" size={19} color={MARCHE.ink} />
               </View>
               <View style={profStyles.settingBody}>
-                <Text style={profStyles.settingLabel}>{t('profile.deliveryAddress')}</Text>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('profile.deliveryAddress')}</Text>
                 <Text style={profStyles.settingValue} numberOfLines={1}>
                   {defaultAddress ? formatSavedAddress(defaultAddress) : (registrationAddress || t('profile.noAddress'))}
                 </Text>
@@ -651,11 +675,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {/* Moyens de paiement (cartes enregistrées) */}
             <TouchableOpacity activeOpacity={0.8} onPress={() => setPaymentMethodsVisible(true)} style={profStyles.settingRow}>
               <View style={profStyles.settingIcon}>
-                <Ionicons name="card-outline" size={19} color="#1C1917" />
+                <Ionicons name="card-outline" size={19} color={MARCHE.ink} />
               </View>
               <View style={profStyles.settingBody}>
-                <Text style={profStyles.settingLabel}>{t('cart.paymentMethods', 'Moyens de paiement')}</Text>
-                <Text style={profStyles.settingValue}>{t('cart.paymentMethodsHint', 'Vos cartes pour payer')}</Text>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('cart.paymentMethods', 'Moyens de paiement')}</Text>
+                <TexteEquilibre style={profStyles.settingValue}>{t('cart.paymentMethodsHint', 'Vos cartes pour payer')}</TexteEquilibre>
               </View>
               <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
             </TouchableOpacity>
@@ -670,23 +694,35 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {/* Language */}
             <TouchableOpacity activeOpacity={0.8} onPress={() => setLangVisible(true)} style={[profStyles.settingRow, profStyles.settingDivider]}>
               <View style={profStyles.settingIcon}>
-                <Ionicons name="language-outline" size={19} color="#1C1917" />
+                <Ionicons name="language-outline" size={19} color={MARCHE.ink} />
               </View>
               <View style={profStyles.settingBody}>
-                <Text style={profStyles.settingLabel}>{t('profile.language')}</Text>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('profile.language')}</Text>
                 <Text style={profStyles.settingValue}>
                   {LANGUAGES.find(l => l.code === i18nInstance.language)?.flag || '🌐'} {({'fr':'Français','en':'English','es':'Español','zh':'中文','ar':'العربية','de':'Deutsch','nl':'Nederlands','it':'Italiano','pt':'Português','ja':'日本語','th':'ไทย','sv':'Svenska','ru':'Русский'})[i18nInstance.language] || i18nInstance.language}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
             </TouchableOpacity>
+            {/* Apparence : Automatique, Clair ou Sombre */}
+            <TouchableOpacity activeOpacity={0.8} onPress={() => setApparenceVisible(true)} style={[profStyles.settingRow, profStyles.settingDivider]}
+              accessibilityRole="button" accessibilityLabel={`${t('profile.apparence')}, ${t(LIBELLE_APPARENCE[PREFERENCE_APPARENCE])}`}>
+              <View style={profStyles.settingIcon}>
+                <Ionicons name={ICONE_APPARENCE[PREFERENCE_APPARENCE]} size={19} color={MARCHE.ink} />
+              </View>
+              <View style={profStyles.settingBody}>
+                <Text style={profStyles.settingLabel} numberOfLines={1}>{t('profile.apparence')}</Text>
+                <Text style={profStyles.settingValue} numberOfLines={1}>{t(LIBELLE_APPARENCE[PREFERENCE_APPARENCE])}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
+            </TouchableOpacity>
             {/* Currency */}
             <TouchableOpacity activeOpacity={0.8} onPress={() => setCurrencyVisible(true)} style={profStyles.settingRow}>
               <View style={profStyles.settingIcon}>
-                <Ionicons name="cash-outline" size={19} color="#1C1917" />
+                <Ionicons name="cash-outline" size={19} color={MARCHE.ink} />
               </View>
               <View style={profStyles.settingBody}>
-                <Text style={profStyles.settingLabel}>{t('profile.currency')}</Text>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('profile.currency')}</Text>
                 <Text style={profStyles.settingValue}>{currency.flag} {currency.code}</Text>
               </View>
               <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
@@ -702,11 +738,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <View style={profStyles.section}>
               <TouchableOpacity activeOpacity={0.85} onPress={() => setDriverInfoVisible(true)} style={profStyles.driverCard}>
                 <View style={profStyles.driverIcon}>
-                  <Ionicons name="bicycle" size={22} color="#1C1917" />
+                  <Ionicons name="bicycle" size={22} color={MARCHE.ink} />
                 </View>
                 <View style={profStyles.driverBody}>
-                  <Text style={profStyles.driverTitle}>{t('profile.becomeDriver', 'Devenir livreur')}</Text>
-                  <Text style={profStyles.driverSub}>{t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')}</Text>
+                  <Text numberOfLines={1} style={profStyles.driverTitle}>{t('profile.becomeDriver', 'Devenir livreur')}</Text>
+                  <TexteEquilibre style={profStyles.driverSub}>{t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')}</TexteEquilibre>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={THEME.faint} />
               </TouchableOpacity>
@@ -754,8 +790,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   }}
                 ]);
               }} style={profStyles.logoutBtn}>
-                <Ionicons name="log-out-outline" size={20} color={THEME.danger} />
-                <Text style={profStyles.logoutTxt}>{t('profile.logout')}</Text>
+                <Ionicons name="log-out-outline" size={18} color={THEME.danger} />
+                <Text numberOfLines={1} style={profStyles.logoutTxt}>{t('profile.logout')}</Text>
               </TouchableOpacity>
             </View>
 
@@ -800,8 +836,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               }} style={profStyles.deleteAccountBtn}>
                 {deletingAccount
                   ? <ActivityIndicator size="small" color={THEME.danger} />
-                  : <Ionicons name="trash-outline" size={18} color={THEME.danger} />}
-                <Text style={profStyles.deleteAccountTxt}>{t('profile.deleteAccount', 'Supprimer mon compte')}</Text>
+                  : <Ionicons name="trash-outline" size={16} color={THEME.danger} />}
+                <Text numberOfLines={1} style={profStyles.deleteAccountTxt}>{t('profile.deleteAccount', 'Supprimer mon compte')}</Text>
               </TouchableOpacity>
             </View>
           </>
@@ -815,23 +851,23 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <TouchableOpacity onPress={() => setDriverInfoVisible(false)} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
-            <Text style={profStyles.modalTitle}>{t('profile.becomeDriver', 'Devenir livreur')}</Text>
+            <Text numberOfLines={1} style={profStyles.modalTitle}>{t('profile.becomeDriver', 'Devenir livreur')}</Text>
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:40 }} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:40 }} showsVerticalScrollIndicator={false}>
             {/* Hero */}
             <View style={profStyles.driverHero}>
               <View style={profStyles.driverHeroIcon}>
-                <Ionicons name="bicycle" size={36} color="#1C1917" />
+                <Ionicons name="bicycle" size={36} color={MARCHE.ink} />
               </View>
               <Text style={profStyles.driverHeroTitle}>Pearl Delivery</Text>
-              <Text style={profStyles.driverHeroSub}>
+              <TexteEquilibre style={profStyles.driverHeroSub}>
                 {t('profile.driverInfoDesc', 'Gagnez un complément de revenu en livrant des commandes dans votre ville.')}
-              </Text>
+              </TexteEquilibre>
             </View>
 
             {/* Two types */}
             <View style={profStyles.sectionHeadRow}>
-              <Text style={profStyles.sectionTitle}>{t('profile.driverTypes', 'Deux façons de livrer')}</Text>
+              <Text numberOfLines={1} style={profStyles.sectionTitle}>{t('profile.driverTypes', 'Deux façons de livrer')}</Text>
             </View>
 
             <View style={profStyles.driverTypeCard}>
@@ -841,26 +877,26 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 </View>
                 <Text style={profStyles.driverTypeTitle}>{t('profile.driverParticulier', 'Livreur Particulier')}</Text>
               </View>
-              <Text style={profStyles.driverTypeTxt}>
+              <TexteEquilibre style={profStyles.driverTypeTxt}>
                 {t('profile.driverParticulierInfo', 'Aucun statut professionnel requis. Livrez quand vous voulez en complément de revenu, dans la limite du plafond annuel de votre pays.')}
-              </Text>
+              </TexteEquilibre>
             </View>
 
-            <View style={[profStyles.driverTypeCard, { marginBottom: 18 }]}>
+            <View style={[profStyles.driverTypeCard, { marginBottom: 16 }]}>
               <View style={profStyles.driverTypeHead}>
                 <View style={profStyles.driverTypeIcon}>
                   <Ionicons name="storefront" size={19} color={THEME.brand} />
                 </View>
                 <Text style={profStyles.driverTypeTitle}>{t('profile.driverPro', 'Livreur Pro')}</Text>
               </View>
-              <Text style={profStyles.driverTypeTxt}>
+              <TexteEquilibre style={profStyles.driverTypeTxt}>
                 {t('profile.driverProInfo', 'Vous avez un statut professionnel (auto-entrepreneur, société). Pas de limite de revenus. Documents requis : carte d\'identité, IBAN, Kbis.')}
-              </Text>
+              </TexteEquilibre>
             </View>
 
             {/* Country limits */}
             <View style={profStyles.sectionHeadRow}>
-              <Text style={profStyles.sectionTitle}>{t('profile.driverLimits', 'Plafonds par pays (particuliers)')}</Text>
+              <Text numberOfLines={1} style={profStyles.sectionTitle}>{t('profile.driverLimits', 'Plafonds par pays (particuliers)')}</Text>
             </View>
 
             {[
@@ -891,7 +927,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             })}
 
             {/* CTA */}
-            <View style={{ marginTop:18 }}>
+            <View style={{ marginTop:16 }}>
               <TouchableOpacity activeOpacity={0.85} onPress={async () => {
                 const { Linking, Platform } = require('react-native');
                 try {
@@ -915,12 +951,12 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   );
                 }
               }} style={profStyles.primaryBtn}>
-                <Ionicons name="bicycle" size={22} color="#1C1917" />
-                <Text style={profStyles.primaryBtnTxt}>{t('profile.openDeliveryApp') || "Ouvrir l'app Pearl Delivery"}</Text>
+                <Ionicons name="bicycle" size={18} color={MARCHE.ink} />
+                <Text numberOfLines={1} style={profStyles.primaryBtnTxt}>{t('profile.openDeliveryApp') || "Ouvrir l'app Pearl Delivery"}</Text>
               </TouchableOpacity>
-              <Text style={profStyles.legalNote}>
+              <TexteEquilibre style={profStyles.legalNote}>
                 {t('profile.driverLegalNote') || "L'inscription se fait directement dans l'app Pearl Delivery. Vous pouvez choisir entre livreur particulier ou professionnel."}
-              </Text>
+              </TexteEquilibre>
             </View>
           </ScrollView>
         </SafeAreaView>
@@ -934,9 +970,9 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               <TouchableOpacity onPress={() => setEditVisible(false)} style={profStyles.modalBack}>
                 <Ionicons name="arrow-back" size={20} color={THEME.ink} />
               </TouchableOpacity>
-              <Text style={profStyles.modalTitle}>{t('profile.editProfile')}</Text>
+              <Text numberOfLines={1} style={profStyles.modalTitle}>{t('profile.editProfile')}</Text>
             </View>
-            <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:20 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <View style={profStyles.fieldGroup}>
                 <Text style={profStyles.fieldLabel}>{t('profile.pseudo')}</Text>
                 <TextInput value={editPseudo} onChangeText={setEditPseudo} placeholder={t('profile.pseudoPlaceholder')}
@@ -966,16 +1002,16 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 <TouchableOpacity activeOpacity={0.8} onPress={() => { setShowPwdChange(true); setPwdError(''); setPwdSuccess(''); setOldPassword(''); setNewPassword(''); setConfirmPassword(''); }}
                   style={profStyles.pwdToggle}>
                   <View style={profStyles.settingIcon}>
-                    <Ionicons name="lock-closed-outline" size={18} color="#1C1917" />
+                    <Ionicons name="lock-closed-outline" size={18} color={MARCHE.ink} />
                   </View>
-                  <Text style={profStyles.pwdToggleTxt}>{t('profile.changePassword')}</Text>
+                  <Text numberOfLines={1} style={profStyles.pwdToggleTxt}>{t('profile.changePassword')}</Text>
                   <Ionicons name="chevron-forward" size={18} color={THEME.faint} />
                 </TouchableOpacity>
               ) : (
                 <View style={profStyles.pwdPanel}>
                   <View style={profStyles.pwdPanelHead}>
                     <Ionicons name="lock-closed-outline" size={18} color={THEME.brand} />
-                    <Text style={profStyles.pwdPanelTitle}>{t('profile.changePassword')}</Text>
+                    <TexteEquilibre style={profStyles.pwdPanelTitle}>{t('profile.changePassword')}</TexteEquilibre>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setShowPwdChange(false)} style={profStyles.closeBtn}>
                       <Ionicons name="close" size={18} color={THEME.muted} />
                     </TouchableOpacity>
@@ -984,13 +1020,13 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   {pwdError ? (
                     <View style={[profStyles.pwdAlert, { backgroundColor: THEME.dangerSoft }]}>
                       <Ionicons name="alert-circle" size={16} color={THEME.danger} />
-                      <Text style={[profStyles.pwdAlertTxt, { color: THEME.danger }]}>{pwdError}</Text>
+                      <TexteEquilibre style={[profStyles.pwdAlertTxt, { color: THEME.danger }]}>{pwdError}</TexteEquilibre>
                     </View>
                   ) : null}
                   {pwdSuccess ? (
                     <View style={[profStyles.pwdAlert, { backgroundColor: THEME.brandSoft }]}>
                       <Ionicons name="checkmark-circle" size={16} color={THEME.brandDark} />
-                      <Text style={[profStyles.pwdAlertTxt, { color: THEME.brandDark }]}>{pwdSuccess}</Text>
+                      <TexteEquilibre style={[profStyles.pwdAlertTxt, { color: THEME.brandDark }]}>{pwdSuccess}</TexteEquilibre>
                     </View>
                   ) : null}
 
@@ -1004,7 +1040,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                     <Text style={profStyles.fieldLabel}>{t('profile.newPassword')}</Text>
                     <TextInput value={newPassword} onChangeText={setNewPassword} placeholder={t('profile.newPassword')} secureTextEntry
                       placeholderTextColor={THEME.faint} style={profStyles.field} />
-                    <Text numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: 6, lineHeight: 17 }}>{t('auth.passwordRuleHint')}</Text>
+                    <TexteEquilibre numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: 6, lineHeight: 17 }}>{t('auth.passwordRuleHint')}</TexteEquilibre>
                   </View>
 
                   <View style={[profStyles.fieldGroup, { marginBottom: 4 }]}>
@@ -1014,17 +1050,17 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   </View>
 
                   <TouchableOpacity activeOpacity={0.85} onPress={handleChangePassword} style={[profStyles.primaryBtn, { marginTop: 12 }]}>
-                    <Text style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.validate')}</Text>
+                    <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.validate')}</Text>
                   </TouchableOpacity>
                 </View>
               )}
 
               <View style={profStyles.btnRow}>
-                <TouchableOpacity activeOpacity={0.85} onPress={() => setEditVisible(false)} style={[profStyles.cancelBtn, { flex: 1 }]}>
-                  <Text style={profStyles.cancelBtnTxt}>{t('profile.cancel')}</Text>
+                <TouchableOpacity activeOpacity={0.85} onPress={() => setEditVisible(false)} style={[profStyles.cancelBtn, { flex: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.second }]}>
+                  <Text numberOfLines={1} style={[profStyles.cancelBtnTxt, { color: MARCHE.ink }]}>{t('profile.cancel')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={0.85} onPress={saveProfile} style={profStyles.saveBtn}>
-                  <Text style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>
+                  <Text numberOfLines={1} style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>
                 </TouchableOpacity>
               </View>
             </ScrollView>
@@ -1039,9 +1075,9 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <TouchableOpacity onPress={() => { setPendingLang(null); setLangVisible(false); }} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
-            <Text style={profStyles.modalTitle}>{t('profile.language')}</Text>
+            <Text numberOfLines={1} style={profStyles.modalTitle}>{t('profile.language')}</Text>
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:24 }} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:24 }} showsVerticalScrollIndicator={false}>
             {LANGUAGES.map(lang => {
               const currentLang = i18nInstance.language || 'fr';
               const isActive = currentLang === lang.code || currentLang.startsWith(lang.code);
@@ -1049,8 +1085,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               return (
                 <TouchableOpacity key={lang.code} activeOpacity={0.8} onPress={() => setPendingLang(lang.code)} style={[profStyles.pickerRow, isSelected && profStyles.pickerRowOn]}>
                   <Text style={profStyles.pickerFlag}>{lang.flag}</Text>
-                  <Text style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn, { flex:1 }]}>{lang.label}</Text>
-                  {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.brand} />}
+                  <Text numberOfLines={1} style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn, { flex:1 }]}>{lang.label}</Text>
+                  {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} />}
                 </TouchableOpacity>
               );
             })}
@@ -1066,10 +1102,46 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 setPendingLang(null);
                 setLangVisible(false);
               }} style={[profStyles.primaryBtn, !pendingLang && profStyles.primaryBtnDisabled]}>
-                <Text style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
+                <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
               </TouchableOpacity>
             </View>
           </SafeAreaView>
+        </SafeAreaView>
+      </Modal>
+
+      {/* Apparence : choix appliqué tout de suite (l'app se recharge, Profil reste ouvert). */}
+      <Modal onRequestClose={() => setApparenceVisible(false)} visible={apparenceVisible} animationType="slide">
+        <SafeAreaView style={profStyles.modalScreen} edges={['bottom']}>
+          <View style={profStyles.modalHeader}>
+            <TouchableOpacity onPress={() => setApparenceVisible(false)} style={profStyles.modalBack} accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')}>
+              <Ionicons name="arrow-back" size={20} color={THEME.ink} />
+            </TouchableOpacity>
+            <Text style={profStyles.modalTitle} numberOfLines={1}>{t('profile.apparence')}</Text>
+          </View>
+          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:24 }} showsVerticalScrollIndicator={false}>
+            {PREFERENCES_APPARENCE.map(pref => {
+              const isSelected = PREFERENCE_APPARENCE === pref;
+              return (
+                <TouchableOpacity key={pref} activeOpacity={0.8}
+                  accessibilityRole="radio" accessibilityState={{ selected: isSelected }}
+                  onPress={async () => {
+                    if (isSelected) { setApparenceVisible(false); return; }
+                    // Instantané : la fenêtre se ferme et l'app se redessine au même endroit, sans recharger.
+                    setApparenceVisible(false);
+                    changerApparence(pref);
+                  }} style={[profStyles.pickerRow, isSelected && profStyles.pickerRowOn]}>
+                  <View style={[profStyles.settingIcon, { marginRight: 12 }]}>
+                    <Ionicons name={ICONE_APPARENCE[pref]} size={19} color={MARCHE.ink} />
+                  </View>
+                  <View style={{ flex:1, minWidth:0 }}>
+                    <Text style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn]} numberOfLines={1}>{t(LIBELLE_APPARENCE[pref])}</Text>
+                    {pref === 'auto' ? <Text style={profStyles.pickerSub} numberOfLines={1}>{t('profile.apparenceAutoSub')}</Text> : null}
+                  </View>
+                  {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} />}
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
         </SafeAreaView>
       </Modal>
 
@@ -1080,9 +1152,9 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <TouchableOpacity onPress={() => { setPendingCurrency(null); setCurrencyVisible(false); }} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
-            <Text style={profStyles.modalTitle}>{t('profile.currency')}</Text>
+            <Text numberOfLines={1} style={profStyles.modalTitle}>{t('profile.currency')}</Text>
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:10, paddingBottom:24 }} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:24 }} showsVerticalScrollIndicator={false}>
             {CURRENCIES.map(curr => {
               const isSelected = pendingCurrency === curr.code || (!pendingCurrency && currency.code === curr.code);
               return (
@@ -1094,10 +1166,10 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 }} style={[profStyles.pickerRow, isSelected && profStyles.pickerRowOn]}>
                   <Text style={profStyles.pickerFlag}>{curr.flag}</Text>
                   <View style={{ flex:1 }}>
-                    <Text style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn]}>{t(`currencies.${curr.code}`, curr.name)}</Text>
-                    <Text style={profStyles.pickerSub}>{curr.code}</Text>
+                    <Text numberOfLines={1} style={[profStyles.pickerName, isSelected && profStyles.pickerNameOn]}>{t(`currencies.${curr.code}`, curr.name)}</Text>
+                    <Text numberOfLines={1} style={profStyles.pickerSub}>{curr.code}</Text>
                   </View>
-                  {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.brand} />}
+                  {isSelected && <Ionicons name="checkmark-circle" size={22} color={THEME.terra} />}
                 </TouchableOpacity>
               );
             })}
@@ -1112,7 +1184,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 setPendingCurrency(null);
                 setCurrencyVisible(false);
               }} style={[profStyles.primaryBtn, !pendingCurrency && profStyles.primaryBtnDisabled]}>
-                <Text style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
+                <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
               </TouchableOpacity>
             </View>
           </SafeAreaView>
@@ -1126,7 +1198,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <TouchableOpacity onPress={() => setAddressListVisible(false)} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
-            <Text style={profStyles.modalTitle}>{t('profile.deliveryAddress')}</Text>
+            <Text numberOfLines={1} style={profStyles.modalTitle}>{t('profile.deliveryAddress')}</Text>
           </View>
           {addressLoading && addresses.length === 0 ? (
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -1134,13 +1206,13 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             </View>
           ) : (
             <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 20 }} showsVerticalScrollIndicator={false}>
-              <Text style={profStyles.addrSectionTitle}>{t('profile.addrSelect', 'Select delivery address')}</Text>
+              <TexteEquilibre style={profStyles.addrSectionTitle}>{t('profile.addrSelect', 'Select delivery address')}</TexteEquilibre>
               {addresses.length === 0 ? (
                 <View style={profStyles.addrEmpty}>
                   <View style={profStyles.addrEmptyIcon}>
-                    <Ionicons name="location-outline" size={26} color="#1C1917" />
+                    <Ionicons name="location-outline" size={26} color={MARCHE.ink} />
                   </View>
-                  <Text style={profStyles.addrEmptyTxt}>{t('profile.addrEmpty', 'No saved address yet')}</Text>
+                  <TexteEquilibre style={profStyles.addrEmptyTxt}>{t('profile.addrEmpty', 'No saved address yet')}</TexteEquilibre>
                 </View>
               ) : addresses.map((item) => {
                 const isDef = !!item.is_default;
@@ -1152,18 +1224,18 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   <TouchableOpacity key={String(item.id)} activeOpacity={0.85} onPress={() => !isDef && selectDefaultAddress(item.id)} style={[profStyles.addrCard, isDef && profStyles.addrCardOn]}>
                     <View style={profStyles.addrCardHead}>
                       <View style={profStyles.addrTypeIcon}>
-                        <Ionicons name={isWork ? 'briefcase' : 'home'} size={14} color="#1C1917" />
+                        <Ionicons name={isWork ? 'briefcase' : 'home'} size={14} color={MARCHE.ink} />
                       </View>
-                      <Text style={profStyles.addrType}>{isWork ? t('profile.addrWork', 'Work') : t('profile.addrHome', 'Home')}</Text>
+                      <Text numberOfLines={1} style={profStyles.addrType}>{isWork ? t('profile.addrWork', 'Work') : t('profile.addrHome', 'Home')}</Text>
                       {isDef && (
                         <View style={profStyles.addrBadge}>
-                          <Text style={profStyles.addrBadgeTxt}>{t('profile.addrDefault', 'Default')}</Text>
+                          <Text numberOfLines={1} style={profStyles.addrBadgeTxt}>{t('profile.addrDefault', 'Default')}</Text>
                         </View>
                       )}
                       <View style={{ flex: 1 }} />
                       {isDef && (
                         <View style={profStyles.addrCheck}>
-                          <Ionicons name="checkmark" size={15} color="#1C1917" />
+                          <Ionicons name="checkmark" size={15} color={MARCHE.ink} />
                         </View>
                       )}
                     </View>
@@ -1174,12 +1246,12 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                     <View style={profStyles.addrDivider} />
                     <View style={profStyles.addrActions}>
                       <TouchableOpacity activeOpacity={0.7} onPress={() => openEditAddress(item)} style={profStyles.addrAction} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                        <Ionicons name="create-outline" size={17} color={THEME.ink} />
-                        <Text style={profStyles.addrActionTxt}>{t('profile.edit', 'Edit')}</Text>
+                        <Ionicons name="create-outline" size={16} color={THEME.ink} />
+                        <Text numberOfLines={1} style={profStyles.addrActionTxt}>{t('profile.edit', 'Edit')}</Text>
                       </TouchableOpacity>
                       <TouchableOpacity activeOpacity={0.7} onPress={() => confirmDeleteAddress(item.id)} style={profStyles.addrAction} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                        <Ionicons name="trash-outline" size={17} color={THEME.danger} />
-                        <Text style={[profStyles.addrActionTxt, { color: THEME.danger }]}>{t('profile.delete', 'Delete')}</Text>
+                        <Ionicons name="trash-outline" size={16} color={THEME.danger} />
+                        <Text numberOfLines={1} style={[profStyles.addrActionTxt, { color: THEME.danger }]}>{t('profile.delete', 'Delete')}</Text>
                       </TouchableOpacity>
                     </View>
                   </TouchableOpacity>
@@ -1189,8 +1261,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
           )}
           <View style={profStyles.addrFooter}>
             <TouchableOpacity activeOpacity={0.9} onPress={openAddAddress} style={profStyles.primaryBtn}>
-              <Ionicons name="add" size={20} color="#1C1917" />
-              <Text style={profStyles.primaryBtnTxt}>{t('profile.addrAdd', 'Add New Address')}</Text>
+              <Ionicons name="add" size={18} color={MARCHE.ink} />
+              <Text numberOfLines={1} style={profStyles.primaryBtnTxt}>{t('profile.addrAdd', 'Add New Address')}</Text>
             </TouchableOpacity>
           </View>
         </SafeAreaView>
@@ -1204,16 +1276,16 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               <TouchableOpacity onPress={() => setAddressFormVisible(false)} style={profStyles.modalBack}>
                 <Ionicons name="arrow-back" size={20} color={THEME.ink} />
               </TouchableOpacity>
-              <Text style={profStyles.modalTitle}>{editingAddressId ? t('profile.addrEditTitle', 'Edit Address') : t('profile.addrAdd', 'Add New Address')}</Text>
+              <Text numberOfLines={1} style={profStyles.modalTitle}>{editingAddressId ? t('profile.addrEditTitle', 'Edit Address') : t('profile.addrAdd', 'Add New Address')}</Text>
             </View>
             <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 20 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <TouchableOpacity activeOpacity={0.85} onPress={addressGeo} disabled={geoLoading} style={[profStyles.geoBtn, geoLoading && { backgroundColor: THEME.subtle }]}>
                 {geoLoading ? (
                   <ActivityIndicator color={THEME.brand} />
                 ) : (
-                  <Ionicons name="navigate" size={19} color={THEME.brandDark} />
+                  <Ionicons name="navigate" size={18} color={THEME.brandDark} />
                 )}
-                <Text style={profStyles.geoBtnTxt}>{geoLoading ? t('profile.locating') : t('profile.useMyLocation')}</Text>
+                <Text numberOfLines={1} style={profStyles.geoBtnTxt}>{geoLoading ? t('profile.locating') : t('profile.useMyLocation')}</Text>
               </TouchableOpacity>
 
               <View style={profStyles.fieldGroup}>
@@ -1223,8 +1295,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                     const on = addrForm.address_type === key;
                     return (
                       <TouchableOpacity key={key} activeOpacity={0.8} onPress={() => setAF('address_type', key)} style={[profStyles.addrTypeBtn, on && profStyles.addrTypeBtnOn]}>
-                        <Ionicons name={on ? icon : icon + '-outline'} size={17} color={on ? MARCHE.blanc : THEME.muted} />
-                        <Text style={[profStyles.addrTypeBtnTxt, on && profStyles.addrTypeBtnTxtOn]}>{label}</Text>
+                        <Ionicons name={on ? icon : icon + '-outline'} size={16} color={on ? MARCHE.blanc : THEME.muted} />
+                        <Text numberOfLines={1} style={[profStyles.addrTypeBtnTxt, on && profStyles.addrTypeBtnTxtOn]}>{label}</Text>
                       </TouchableOpacity>
                     );
                   })}
@@ -1288,11 +1360,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               </View>
 
               <View style={profStyles.btnRow}>
-                <TouchableOpacity activeOpacity={0.85} onPress={() => setAddressFormVisible(false)} style={[profStyles.cancelBtn, { flex: 1 }]}>
-                  <Text style={profStyles.cancelBtnTxt}>{t('profile.cancel')}</Text>
+                <TouchableOpacity activeOpacity={0.85} onPress={() => setAddressFormVisible(false)} style={[profStyles.cancelBtn, { flex: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.second }]}>
+                  <Text numberOfLines={1} style={[profStyles.cancelBtnTxt, { color: MARCHE.ink }]}>{t('profile.cancel')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={0.85} onPress={submitAddress} disabled={addrSaving} style={profStyles.saveBtn}>
-                  {addrSaving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
+                  {addrSaving ? <ActivityIndicator color={MARCHE.surAccent} /> : <Text numberOfLines={1} style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
                 </TouchableOpacity>
               </View>
             </ScrollView>

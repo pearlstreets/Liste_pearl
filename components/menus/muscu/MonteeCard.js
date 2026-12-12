@@ -2,10 +2,13 @@
 // prévues), proposition d'une séance de plus, et petits textes réutilisés par les séances (étape suivante,
 // consignes d'intensité). Design épuré : jetons du kit, une barre sobre par muscle.
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { useMuscu } from './MuscuContext';
 import { A, TYPE, Card, Bar, TextLink, ask } from './kit';
+import { ESPACE } from '../../ui/marche';
 import { doneThisWeek, extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** « Niveau 2 sur 4 », « Prochaine étape : +2,5 kg »... (étape de muscuProgression.nextStep). */
 export function stepLabel(t, fmt, step) {
@@ -30,7 +33,7 @@ export function WeekLine({ style }) {
   return (
     <View style={style}>
       <Text style={s.week}>{weekLabel(t, st)}</Text>
-      {st.deload && st.why ? <Text style={TYPE.small}>{t(`muscu.prog_why_${st.why}`)}</Text> : null}
+      {st.deload && st.why ? <TexteEquilibre style={TYPE.small}>{t(`muscu.prog_why_${st.why}`)}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -50,17 +53,17 @@ export function IntensityNotes({ ex, partner, lastSet }) {
   return (
     <View style={s.notes}>
       {step ? <Text style={s.step}>{step}</Text> : null}
-      {planned && planned.from ? <Text style={TYPE.small}>{t('muscu.prog_newVariant')}</Text> : null}
-      {planned && planned.tempo ? <Text style={TYPE.small}>{t('muscu.prog_tempo')}</Text> : null}
+      {planned && planned.from ? <TexteEquilibre style={TYPE.small}>{t('muscu.prog_newVariant')}</TexteEquilibre> : null}
+      {planned && planned.tempo ? <TexteEquilibre style={TYPE.small}>{t('muscu.prog_tempo')}</TexteEquilibre> : null}
       {partner ? (
-        <Text style={TYPE.small}>
+        <TexteEquilibre style={TYPE.small}>
           {t('muscu.prog_superset', { name: exName(partner.exId), s: rest })}
-        </Text>
+        </TexteEquilibre>
       ) : ex.rest > 0 ? (
-        <Text style={TYPE.small}>{t('muscu.prog_restHint', { s: ex.rest })}</Text>
+        <TexteEquilibre style={TYPE.small}>{t('muscu.prog_restHint', { s: ex.rest })}</TexteEquilibre>
       ) : null}
-      {ex.dropLast && lastSet ? <Text style={TYPE.small}>{t('muscu.prog_dropLast')}</Text> : null}
-      <Text style={TYPE.small}>{t('muscu.prog_rir')}</Text>
+      {ex.dropLast && lastSet ? <TexteEquilibre style={TYPE.small}>{t('muscu.prog_dropLast')}</TexteEquilibre> : null}
+      <TexteEquilibre style={TYPE.small}>{t('muscu.prog_rir')}</TexteEquilibre>
     </View>
   );
 }
@@ -91,7 +94,7 @@ export default function MonteeCard() {
     <Card style={s.card}>
       <Text style={s.week}>{weekLabel(t, plan.state)}</Text>
       {plan.state.deload && plan.state.why ? (
-        <Text style={TYPE.small}>{t(`muscu.prog_why_${plan.state.why}`)}</Text>
+        <TexteEquilibre style={TYPE.small}>{t(`muscu.prog_why_${plan.state.why}`)}</TexteEquilibre>
       ) : null}
       <Text style={[TYPE.label, s.head]}>{t('muscu.prog_setsTitle')}</Text>
       {rows.map(([m, n]) => (
@@ -107,7 +110,7 @@ export default function MonteeCard() {
       ))}
       {extra.suggest && !lecture ? (
         <View style={s.extra}>
-          <Text style={TYPE.small}>{t('muscu.prog_extraText', { n: extra.days })}</Text>
+          <TexteEquilibre style={TYPE.small}>{t('muscu.prog_extraText', { n: extra.days })}</TexteEquilibre>
           <TextLink label={t('muscu.prog_extraYes')} onPress={addSession} style={s.link} />
         </View>
       ) : null}
@@ -115,15 +118,15 @@ export default function MonteeCard() {
   );
 }
 
-const s = StyleSheet.create({
-  card: { marginTop: 12, padding: 18 },
-  notes: { marginBottom: 14, marginTop: -8 },
+const s = creerStyles(() => ({
+  card: { marginTop: ESPACE.m, padding: ESPACE.l },
+  notes: { marginBottom: ESPACE.m, marginTop: -8 },
   step: { fontSize: 14, fontWeight: '600', color: A.greenText, marginBottom: 2 },
   week: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: A.ink, letterSpacing: -0.3 },
-  head: { marginTop: 14, marginBottom: 6 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5 },
+  head: { marginTop: ESPACE.m, marginBottom: ESPACE.s },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
   name: { width: 104, fontSize: 14, fontWeight: '500', color: A.ink, textTransform: 'capitalize' },
-  bar: { flex: 1, marginHorizontal: 10 },
+  bar: { flex: 1, marginHorizontal: ESPACE.s },
   val: {
     width: 64,
     textAlign: 'right',
@@ -134,4 +137,4 @@ const s = StyleSheet.create({
   },
   extra: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: A.line },
   link: { alignSelf: 'flex-start' },
-});
+}));

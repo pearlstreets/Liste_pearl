@@ -2,7 +2,7 @@
 // corps avec courbe et saisie, records, récupération par muscle et historique des séances.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { GhostButton, Field } from '../ui';
 import ShareLink from '../ShareLink';
@@ -30,6 +30,9 @@ import ExerciseDetail, { shortDate } from './ExerciseDetail';
 import { trainingStats, records, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { addWeight, todayKey, weightTrend, currentWeight } from '../../../lib/menus/muscu';
+import { ETATS, RAYON, ESPACE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const HISTORY_SHORT = 5;
 const RECORDS_MAX = 4;
@@ -173,7 +176,7 @@ export default function ProgressPanel() {
             <ProgressSegments
               total={Math.max(1, stats.weekGoal)}
               current={Math.min(stats.thisWeek, stats.weekGoal)}
-              style={{ marginTop: 10 }}
+              style={{ marginTop: ESPACE.m }}
             />
           </StatBox>
           <StatBox
@@ -185,15 +188,15 @@ export default function ProgressPanel() {
             <ProgressSegments
               total={4}
               current={Math.min(4, stats.streakWeeks)}
-              style={{ marginTop: 10 }}
+              style={{ marginTop: ESPACE.m }}
             />
           </StatBox>
         </View>
       ) : (
         <Card style={s.empty}>
           <Ionicons name="trending-up" size={28} color={A.greenText} />
-          <Text style={s.emptyTitle}>{t('muscu.pr_emptyTitle')}</Text>
-          <Text style={s.emptyText}>{t('muscu.pr_emptyText')}</Text>
+          <TexteEquilibre style={s.emptyTitle}>{t('muscu.pr_emptyTitle')}</TexteEquilibre>
+          <TexteEquilibre style={s.emptyText}>{t('muscu.pr_emptyText')}</TexteEquilibre>
         </Card>
       )}
 
@@ -248,7 +251,7 @@ export default function ProgressPanel() {
       {hasLog ? (
         <>
           <Text style={s.sectionLabel}>{t('muscu.pr_history')}</Text>
-          <Card style={{ paddingVertical: 4, paddingHorizontal: 18 }}>
+          <Card style={{ paddingVertical: ESPACE.xs, paddingHorizontal: ESPACE.l }}>
             {shown.map((x, i) => (
               <SessionRow
                 key={x.id}
@@ -389,7 +392,7 @@ function WeightCard({ profile, onAdd }) {
       {pts.length >= 2 ? (
         <LineChart pts={pts} />
       ) : (
-        <Text style={s.weightEmpty}>{t('muscu.av_st_weightEmpty')}</Text>
+        <TexteEquilibre style={s.weightEmpty}>{t('muscu.av_st_weightEmpty')}</TexteEquilibre>
       )}
       <TextLink label={t('muscu.av_st_addWeight')} onPress={onAdd} style={s.addLink} />
     </Card>
@@ -471,7 +474,7 @@ function WeightSheet({ visible, onClose, profile, patchProfile }) {
           onSubmitEditing={add}
         />
         {txt.trim() && !valid ? (
-          <Text style={s.rangeBad}>{t('muscu.av_range', { min: 30, max: 300, unit: 'kg' })}</Text>
+          <TexteEquilibre style={s.rangeBad}>{t('muscu.av_range', { min: 30, max: 300, unit: 'kg' })}</TexteEquilibre>
         ) : null}
         <BlackButton
           label={t('muscu.add')}
@@ -482,16 +485,16 @@ function WeightSheet({ visible, onClose, profile, patchProfile }) {
         />
         {trend ? (
           <View style={s.trend}>
-            <Text style={s.trendTxt}>
+            <TexteEquilibre style={s.trendTxt}>
               {t('muscu.trend', {
                 change: (trend.change > 0 ? '+' : '') + fmt(trend.change),
                 days: trend.days,
                 perWeek: (trend.perWeek > 0 ? '+' : '') + fmt(trend.perWeek),
               })}
-            </Text>
+            </TexteEquilibre>
           </View>
         ) : (
-          <Text style={s.trendEmpty}>{t('muscu.trendEmpty')}</Text>
+          <TexteEquilibre style={s.trendEmpty}>{t('muscu.trendEmpty')}</TexteEquilibre>
         )}
         {((profile && profile.weights) || [])
           .slice(-8)
@@ -515,21 +518,21 @@ function WeightSheet({ visible, onClose, profile, patchProfile }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   statsRow: { flexDirection: 'row', gap: 12 },
   statBox: { flex: 1 },
-  empty: { alignItems: 'center', paddingVertical: 28, paddingHorizontal: 24 },
-  emptyTitle: { ...TYPE.title, marginTop: 10, textAlign: 'center' },
-  emptyText: { ...TYPE.small, textAlign: 'center', marginTop: 6 },
+  empty: { alignItems: 'center', paddingVertical: ESPACE.xl, paddingHorizontal: ESPACE.xl },
+  emptyTitle: { ...TYPE.title, marginTop: ESPACE.m, textAlign: 'center' },
+  emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s },
   sectionLabel: {
     fontSize: 12,
     lineHeight: 16,
     fontWeight: '500',
     color: A.muted,
-    marginTop: 22,
-    marginBottom: 8,
+    marginTop: ESPACE.xl,
+    marginBottom: ESPACE.s,
   },
-  weightCard: { marginTop: 12, paddingVertical: 18, paddingHorizontal: 20 },
+  weightCard: { marginTop: ESPACE.m, paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
   weightTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   weightChange: { fontSize: 13, fontWeight: '700', color: A.greenText },
   weightNow: { ...TYPE.number, marginTop: 6 },
@@ -542,11 +545,11 @@ const s = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: A.white,
+    backgroundColor: A.card,
     borderWidth: 3,
     borderColor: A.green,
   },
-  addLink: { alignSelf: 'flex-start', marginTop: 14 },
+  addLink: { alignSelf: 'flex-start', marginTop: ESPACE.m },
   divider: { borderBottomWidth: 1, borderBottomColor: A.line },
   recRow: {
     flexDirection: 'row',
@@ -559,34 +562,34 @@ const s = StyleSheet.create({
   recReps: { fontSize: 12, fontWeight: '500', color: A.muted },
   recvRow: { flexDirection: 'row', alignItems: 'center', height: 26 },
   recvName: { width: 96, fontSize: 12, fontWeight: '600', color: A.ink },
-  recvBar: { flex: 1, marginHorizontal: 10 },
+  recvBar: { flex: 1, marginHorizontal: ESPACE.s },
   recvPct: { width: 40, textAlign: 'right', fontSize: 12, fontWeight: '600', color: A.muted },
   histRow: { flexDirection: 'row', alignItems: 'center', height: 62 },
   histTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
   histMeta: { fontSize: 13, color: A.muted, marginTop: 2 },
-  seeAll: { alignSelf: 'center', marginTop: 14 },
-  trend: { backgroundColor: A.greenPale, borderRadius: 14, padding: 12, marginTop: 14 },
+  seeAll: { alignSelf: 'center', marginTop: ESPACE.m },
+  trend: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.m },
   trendTxt: { fontSize: 14, fontWeight: '600', color: A.ink },
-  trendEmpty: { ...TYPE.small, marginTop: 14 },
-  rangeBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: '#C77700', marginTop: 8 },
-  wRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
+  trendEmpty: { ...TYPE.small, marginTop: ESPACE.m },
+  rangeBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: ETATS.alerte.texte, marginTop: 8 },
+  wRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.m },
   wDate: { flex: 1, fontSize: 14, color: A.muted },
-  wKg: { fontSize: 14, fontWeight: '700', color: A.ink, marginRight: 14 },
+  wKg: { fontSize: 14, fontWeight: '700', color: A.ink, marginRight: ESPACE.m },
   muscleDot: { width: 8, height: 8, borderRadius: 4, marginRight: 8 },
   detailDate: { fontSize: 14, color: A.muted, marginBottom: 12 },
   detailStats: {
     flexDirection: 'row',
     borderWidth: 1,
     borderColor: A.line,
-    borderRadius: 20,
-    paddingVertical: 10,
-    marginBottom: 8,
+    borderRadius: RAYON.carte,
+    paddingVertical: ESPACE.m,
+    marginBottom: ESPACE.s,
   },
-  detailEx: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: A.line },
+  detailEx: { paddingVertical: ESPACE.m, borderBottomWidth: 1, borderBottomColor: A.line },
   detailExHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   detailExName: { flex: 1, fontSize: 15, fontWeight: '700', color: A.ink },
   detailSet: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, paddingLeft: 16 },
   detailSetNum: { width: 24, fontSize: 13, fontWeight: '800', color: A.muted },
   detailSetTxt: { fontSize: 14, color: A.ink, fontWeight: '600' },
-  deleteWrap: { alignItems: 'center', marginTop: 18 },
-});
+  deleteWrap: { alignItems: 'center', marginTop: ESPACE.l },
+}));

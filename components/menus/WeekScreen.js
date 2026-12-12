@@ -5,7 +5,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  StyleSheet,
   DeviceEventEmitter,
   InteractionManager,
   useWindowDimensions,
@@ -40,6 +39,9 @@ import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/me
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
 import { weekShareText, weekLink } from '../../lib/menus/partage';
 import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
+import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Écran d'attente de la composition : affiché au moins ce temps, pour ne pas clignoter.
 const WAIT_MIN_MS = 900;
@@ -108,15 +110,15 @@ const DayPill = React.memo(function DayPill({
       accessibilityState={{ selected }}
       style={[s.pill, selected && s.pillOn]}
     >
-      <Text style={[s.pillTxt, selected && { color: '#fff' }]}>{label}</Text>
+      <Text style={[s.pillTxt, selected && { color: MARCHE.surAccent }]}>{label}</Text>
       <View style={s.pillDots}>
         {(count > 2 ? [0, 1, 2] : [0, 1]).map((i) => (
           <View
             key={i}
             style={[
               s.pillDot,
-              i < count && { backgroundColor: selected ? '#fff' : T.brand },
-              selected && i >= count && { backgroundColor: 'rgba(255,255,255,0.4)' },
+              i < count && { backgroundColor: selected ? MARCHE.surAccent : T.brand },
+              selected && i >= count && { backgroundColor: 'rgba(20,22,10,0.3)' },
             ]}
           />
         ))}
@@ -441,12 +443,12 @@ export default function WeekScreen({
         />
         {onOpenExpress ? (
           <TouchableOpacity onPress={onOpenExpress} style={s.barLink} accessibilityRole="button">
-            <Text style={s.barLinkTxt}>{t('express.open')}</Text>
+            <Text style={s.barLinkTxt} numberOfLines={1}>{t('express.open')}</Text>
           </TouchableOpacity>
         ) : null}
         {onOpenShared ? (
           <TouchableOpacity onPress={onOpenShared} style={s.barLink} accessibilityRole="button">
-            <Text style={s.barLinkTxt}>{t('week.sharedLink')}</Text>
+            <Text style={s.barLinkTxt} numberOfLines={1}>{t('week.sharedLink')}</Text>
           </TouchableOpacity>
         ) : null}
         {genError ? (
@@ -591,7 +593,7 @@ export default function WeekScreen({
       <View key={meal.key} style={s.badCard}>
         <View style={s.badHead}>
           <Ionicons name="warning" size={16} color={T.danger} />
-          <Text style={s.badHeadTxt}>{t('week.unsuitableBadge')}</Text>
+          <Text style={s.badHeadTxt} numberOfLines={1}>{t('week.unsuitableBadge')}</Text>
         </View>
         {card}
       </View>
@@ -614,8 +616,8 @@ export default function WeekScreen({
             </TouchableOpacity>
           ) : null}
           <View style={{ flex: 1 }}>
-            <Text style={[s.big, compact && s.bigCompact]}>{t('week.title')}</Text>
-            <Text style={s.sub}>{weekLabel(plan.weekStart, lang, t)}</Text>
+            <Text style={[s.big, compact && s.bigCompact]} numberOfLines={1}>{t('week.title')}</Text>
+            <Text style={s.sub} numberOfLines={1}>{weekLabel(plan.weekStart, lang, t)}</Text>
           </View>
           <RoundIcon
             name="layers"
@@ -661,7 +663,7 @@ export default function WeekScreen({
             accessibilityRole="button"
           >
             <Ionicons name="pricetag-outline" size={18} color={T.brandDark} />
-            <Text style={s.promoTxt}>{t('accueil.promos', { count: nPromos })}</Text>
+            <Text style={s.promoTxt} numberOfLines={1}>{t('accueil.promos', { count: nPromos })}</Text>
             <Ionicons name="chevron-forward" size={18} color={T.brandDark} />
           </TouchableOpacity>
         ) : null}
@@ -674,17 +676,17 @@ export default function WeekScreen({
               accessibilityRole="button"
               accessibilityLabel={t('viral.shareWeek')}
             >
-              <Text style={s.barLinkTxt}>{t('viral.shareWeek')}</Text>
+              <Text style={s.barLinkTxt} numberOfLines={1}>{t('viral.shareWeek')}</Text>
             </TouchableOpacity>
           ) : null}
           {onOpenShared ? (
             <TouchableOpacity onPress={onOpenShared} style={s.barLink} accessibilityRole="button">
-              <Text style={s.barLinkTxt}>{t('week.sharedLink')}</Text>
+              <Text style={s.barLinkTxt} numberOfLines={1}>{t('week.sharedLink')}</Text>
             </TouchableOpacity>
           ) : null}
         </View>
 
-        <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 14 }} />
+        <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 12 }} />
 
         <View style={s.countRow}>
           <Stepper
@@ -703,7 +705,7 @@ export default function WeekScreen({
             style={s.addBtn}
             accessibilityRole="button"
           >
-            <Ionicons name="add" size={18} color="#fff" />
+            <Ionicons name="add" size={16} color={MARCHE.surAccent} />
             <Text style={s.addBtnTxt}>{t('parcours.add')}</Text>
           </TouchableOpacity>
         </View>
@@ -712,7 +714,7 @@ export default function WeekScreen({
           <View style={s.alert} accessibilityRole="alert">
             <View style={s.alertRow}>
               <Ionicons name="warning" size={20} color={T.danger} />
-              <Text style={s.alertTxt}>{t('week.unsuitable', { count: unsuitable.length })}</Text>
+              <TexteEquilibre style={[s.alertTxt, { alignSelf: 'center' }]}>{t('week.unsuitable', { count: unsuitable.length })}</TexteEquilibre>
             </View>
             <PrimaryButton
               icon="swap-horizontal"
@@ -726,9 +728,9 @@ export default function WeekScreen({
 
         {target0.proposeNext && plan.weekStart !== target0.next ? (
           <View style={s.nextBox}>
-            <Text style={s.nextTxt}>
+            <TexteEquilibre style={s.nextTxt}>
               {t('week.nextBanner', { date: weekLabel(target0.next, lang, t) })}
-            </Text>
+            </TexteEquilibre>
             <PrimaryButton
               icon="sparkles"
               label={t('week.composeNext')}
@@ -742,8 +744,8 @@ export default function WeekScreen({
         <View style={[s.gauge, s.gaugeCompact]}>
           <View style={s.gaugeTop}>
             <View>
-              <Text style={s.gaugeLabel}>{t('week.estimated')}</Text>
-              <Text style={[s.gaugeVal, s.gaugeValCompact]}>
+              <Text style={s.gaugeLabel} numberOfLines={1}>{t('week.estimated')}</Text>
+              <Text style={[s.gaugeVal, s.gaugeValCompact]} numberOfLines={1}>
                 {formatEur(b.estimated || 0, lang)}
               </Text>
             </View>
@@ -758,10 +760,10 @@ export default function WeekScreen({
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
                 <View style={s.gaugeEdit}>
-                  <Text style={s.gaugeLabel}>{t('week.budget')}</Text>
+                  <Text style={s.gaugeLabel} numberOfLines={1}>{t('week.budget')}</Text>
                   <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
                 </View>
-                <Text style={s.gaugeTarget}>{formatEur(target, lang)}</Text>
+                <Text style={s.gaugeTarget} numberOfLines={1}>{formatEur(target, lang)}</Text>
               </TouchableOpacity>
             ) : (
               <TouchableOpacity
@@ -772,7 +774,7 @@ export default function WeekScreen({
                 accessibilityLabel={t('week.budgetChange')}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <Text style={s.gaugeNoBudgetTxt}>{t('week.noBudget')}</Text>
+                <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('week.noBudget')}</Text>
                 <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
               </TouchableOpacity>
             )}
@@ -790,15 +792,15 @@ export default function WeekScreen({
                   ]}
                 />
               </View>
-              <Text style={[s.gaugeNote, over && { color: '#B45309' }]}>
+              <TexteEquilibre style={[s.gaugeNote, over && { color: ETATS.alerte.texte }]}>
                 {over
                   ? t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })
                   : t('week.underBudget', {
                       amount: formatEur(Math.max(0, target - (b.estimated || 0)), lang),
                     })}
-              </Text>
+              </TexteEquilibre>
               {over && b.unreachable && b.minimum > 0 ? (
-                <Text style={[s.gaugeNote, { color: '#B45309' }]}>
+                <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
                   {isolerPrix(
                     b.cheaper
                       ? t('week.warn.budget_unreachable_recompose', {
@@ -808,14 +810,14 @@ export default function WeekScreen({
                       : t('week.warn.budget_unreachable', { minimum: formatEur(b.minimum, lang) }),
                     lang
                   )}
-                </Text>
+                </TexteEquilibre>
               ) : null}
             </>
           ) : null}
           {m.shopping && m.shopping.unpricedCount > 0 ? (
-            <Text style={s.gaugeFoot}>
+            <TexteEquilibre style={s.gaugeFoot}>
               {t('shop.unpriced', { count: m.shopping.unpricedCount })}
-            </Text>
+            </TexteEquilibre>
           ) : null}
         </View>
 
@@ -850,7 +852,7 @@ export default function WeekScreen({
             );
           })}
         </View>
-        <Text style={[s.dayTitle, compact && s.dayTitleCompact]}>{t(`days.long.${day}`)}</Text>
+        <Text style={[s.dayTitle, compact && s.dayTitleCompact]} numberOfLines={1}>{t(`days.long.${day}`)}</Text>
         {totals[day] && totals[day].meals > 0 && totals[day].members.length > 0 ? (
           <Text style={s.dayNutri}>
             {totals[day].members.length <= 4
@@ -881,12 +883,12 @@ export default function WeekScreen({
           </Text>
         ) : null}
 
-        {busy ? <Text style={s.composing}>{t('week.composing')}</Text> : null}
+        {busy ? <TexteEquilibre style={s.composing}>{t('week.composing')}</TexteEquilibre> : null}
         {renderMeal(cur.matin)}
         {renderMeal(cur.midi)}
         {renderMeal(cur.soir)}
         {!cur.matin && !cur.midi && !cur.soir ? (
-          <Text style={s.none}>{t('week.noMeal')}</Text>
+          <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
         ) : null}
         {/* Même confirmation et même effacement que « Tout réinitialiser » des réglages. */}
         <View style={{ marginTop: 0, alignItems: 'center' }}>
@@ -917,20 +919,20 @@ export default function WeekScreen({
         <View style={s.barLinks}>
           <TouchableOpacity
             onPress={onOpenShop}
-            style={[s.barLink, compact && { paddingTop: 6 }]}
+            style={[s.barLink, compact && { paddingTop: 8 }]}
             accessibilityRole="button"
           >
-            <Text style={s.barLinkTxt}>{t('week.reviewShopping')}</Text>
+            <Text style={s.barLinkTxt} numberOfLines={1}>{t('week.reviewShopping')}</Text>
           </TouchableOpacity>
           {hasMeals && m.activeLines.length > 0 ? (
             <TouchableOpacity
               onPress={acheter}
               disabled={buying}
-              style={[s.barLink, compact && { paddingTop: 6 }]}
+              style={[s.barLink, compact && { paddingTop: 8 }]}
               accessibilityRole="button"
               accessibilityState={{ busy: buying }}
             >
-              <Text style={s.barLinkTxt}>
+              <Text style={s.barLinkTxt} numberOfLines={1}>
                 {buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
               </Text>
             </TouchableOpacity>
@@ -971,43 +973,43 @@ export default function WeekScreen({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   nextBox: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
-    padding: 14,
+    borderRadius: RAYON.carte,
+    padding: 16,
     marginTop: 12,
-    gap: 10,
+    gap: 12,
   },
   nextTxt: { color: T.brandDark, fontSize: 14, fontWeight: '600', lineHeight: 20 },
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   back: { marginRight: 6, marginLeft: -4 },
   promo: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.brandSoft,
-    borderRadius: 14,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     marginTop: 12,
   },
-  promoTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.brandDark, marginHorizontal: 10 },
-  big: { fontFamily: SERIF, fontSize: 26, fontWeight: '400', color: T.ink, letterSpacing: -0.3 },
+  promoTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.brandDark, marginHorizontal: 12 },
+  big: { fontSize: 34, fontWeight: '800', color: T.ink, letterSpacing: -0.68, lineHeight: 40 },
   bigCompact: { fontSize: 24 },
   sub: { fontSize: 14, color: T.muted, fontWeight: '600', marginTop: 2 },
   gauge: {
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    padding: 18,
-    marginTop: 16,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    padding: 16,
+    marginTop: 12,
     borderWidth: 1,
     borderColor: T.border,
     ...T.shadow,
   },
-  gaugeCompact: { padding: 12, marginTop: 10, borderRadius: 16 },
+  gaugeCompact: { padding: 16, marginTop: 12, borderRadius: RAYON.carte },
   gaugeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   gaugeLabel: {
     fontSize: 12,
@@ -1016,57 +1018,60 @@ const s = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  gaugeVal: { fontSize: 32, fontWeight: '600', color: T.ink, marginTop: 2 },
+  gaugeVal: { flexShrink: 0, fontSize: 32, fontWeight: '800', color: T.ink, marginTop: 2, fontVariant: ['tabular-nums'] },
   gaugeValCompact: { fontSize: 24 },
-  gaugeTarget: { fontSize: 18, fontWeight: '600', color: T.ink, marginTop: 2 },
+  gaugeTarget: { flexShrink: 0, fontSize: 18, fontWeight: '700', color: T.ink, marginTop: 2, fontVariant: ['tabular-nums'] },
   gaugeNoBudget: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 999,
+    borderRadius: RAYON.puce,
+    minHeight: 36,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   gaugeEdit: { flexDirection: 'row', alignItems: 'center' },
-  gaugeNoBudgetTxt: { fontSize: 12, fontWeight: '700', color: T.muted },
+  gaugeNoBudgetTxt: { ...TYPO.boutonPetit, color: T.muted },
   track: {
-    height: 8,
-    borderRadius: 4,
+    height: 6,
+    borderRadius: 3,
     backgroundColor: T.subtle,
-    marginTop: 10,
+    marginTop: 12,
     overflow: 'hidden',
   },
-  fill: { height: 10, borderRadius: 5 },
+  fill: { height: 6, borderRadius: 3 },
   gaugeNote: { fontSize: 13, fontWeight: '700', color: T.brandDark, marginTop: 6 },
   gaugeFoot: { fontSize: 12, color: T.faint, marginTop: 8, lineHeight: 17 },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: T.accentSoft,
-    borderRadius: 16,
-    padding: 12,
+    borderRadius: RAYON.carte,
+    padding: 16,
     marginTop: 12,
   },
-  bannerTxt: { flex: 1, fontSize: 13, color: '#92400E', fontWeight: '600', marginHorizontal: 8 },
-  bannerAct: { fontSize: 13, fontWeight: '600', color: '#92400E', textDecorationLine: 'underline' },
-  pills: { flexDirection: 'row', marginTop: 20, gap: 6 },
+  bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
+  bannerAct: { fontSize: 13, fontWeight: '600', color: ETATS.alerte.texte, textDecorationLine: 'underline' },
+  pills: { flexDirection: 'row', marginTop: 24, gap: 8 },
   pill: {
     flex: 1,
-    height: 40,
-    borderRadius: 12,
+    minWidth: 0,
+    height: TAILLES.bouton,
+    borderRadius: RAYON.bouton,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
   },
-  pillOn: { backgroundColor: T.noir, borderColor: T.noir },
-  pillTxt: { fontSize: 13, fontWeight: '600', color: T.muted },
+  pillOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  pillTxt: { ...TYPO.boutonPetit, color: T.muted, fontVariant: ['tabular-nums'] },
   pillDots: { flexDirection: 'row', marginTop: 4 },
   pillDot: {
     width: 5,
     height: 5,
-    borderRadius: 3,
+    borderRadius: 2.5,
+    flexShrink: 0,
     backgroundColor: T.border,
     marginHorizontal: 1.5,
   },
@@ -1077,14 +1082,15 @@ const s = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
+    flexShrink: 0,
     backgroundColor: T.brand,
   },
   alert: {
     backgroundColor: T.dangerSoft,
-    borderRadius: 16,
-    padding: 14,
+    borderRadius: RAYON.carte,
+    padding: 16,
     marginTop: 12,
-    gap: 10,
+    gap: 12,
     borderWidth: 1,
     borderColor: T.danger,
   },
@@ -1100,9 +1106,9 @@ const s = StyleSheet.create({
   badCard: {
     borderWidth: 2,
     borderColor: T.danger,
-    borderRadius: 22,
+    borderRadius: RAYON.grand,
     padding: 4,
-    marginBottom: 16,
+    marginBottom: 12,
   },
   cardInBad: { marginBottom: 0 },
   badHead: {
@@ -1116,37 +1122,40 @@ const s = StyleSheet.create({
     position: 'absolute',
     top: 7,
     left: 9,
-    width: 7,
-    height: 7,
+    width: 8,
+    height: 8,
     borderRadius: 4,
+    flexShrink: 0,
     backgroundColor: T.danger,
   },
   dayTitle: {
-    fontFamily: SERIF,
-    fontSize: 22,
-    fontWeight: '600',
+    fontSize: 20,
+    fontWeight: '800',
+    fontStyle: 'italic',
+    letterSpacing: -0.2,
+    lineHeight: 28,
     color: T.ink,
-    marginTop: 20,
+    marginTop: 24,
     marginBottom: 12,
   },
-  dayTitleCompact: { fontSize: 18, marginTop: 10, marginBottom: 8 },
+  dayTitleCompact: { fontSize: 18, marginTop: 12, marginBottom: 8 },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },
   countRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
-  countTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 10 },
+  countTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 12 },
   addBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: T.noir,
+    backgroundColor: MARCHE.accent,
     height: TAILLES.boutonPetit,
-    borderRadius: TAILLES.boutonPetit / 2,
+    borderRadius: RAYON.bouton,
     paddingHorizontal: 16,
   },
-  addBtnTxt: { color: '#fff', fontSize: 14, fontWeight: '600', marginLeft: 4 },
+  addBtnTxt: { color: MARCHE.surAccent, ...TYPO.boutonPetit, marginLeft: 8 },
   dayNutri: { fontSize: 13, color: T.muted, marginTop: -6, marginBottom: 12, lineHeight: 18 },
   none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 24 },
   bar: {
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 10,
+    paddingTop: 12,
     paddingBottom: 8,
     backgroundColor: T.bg,
     borderTopWidth: 1,
@@ -1156,10 +1165,10 @@ const s = StyleSheet.create({
     alignSelf: 'stretch',
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
   },
-  btnNoir: { backgroundColor: T.noir },
-  barLink: { alignItems: 'center', paddingTop: 10, paddingBottom: 2 },
-  barLinks: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: 22 },
-  barLinkTxt: { fontSize: 14, fontWeight: '600', color: T.muted },
-});
+  btnNoir: { backgroundColor: MARCHE.accent },
+  barLink: { alignItems: 'center', paddingTop: 12, paddingBottom: 2 },
+  barLinks: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: 24 },
+  barLinkTxt: { ...TYPO.boutonPetit, color: T.muted },
+}));

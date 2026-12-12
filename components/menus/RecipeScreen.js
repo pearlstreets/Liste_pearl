@@ -25,7 +25,7 @@ import {
 import { needsSide, mealSide, withSideNutrition, mealTargetOf } from '../../lib/menus/sides';
 import { recipePortionScale } from '../../lib/menus/needs';
 import { T, SERIF, TAILLES } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import { PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import { AddedSheet, PlanPickSheet, PickProductsSheet, warningList } from './Sheets';
@@ -52,6 +52,8 @@ import {
 import useAvisRecette from './avis/useAvisRecette';
 import { NoteEnTete, AvisSection } from './avis/AvisSection';
 import { AvisSheet } from './avis/AvisSheet';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 const Dots = ({ n }) => (
   <View style={{ flexDirection: 'row', marginRight: 6 }}>
@@ -119,7 +121,7 @@ function FicheInfos({ fiche, t, name }) {
               {x}
             </Text>
           ))}
-          {r.note ? <Text style={s.nutriNote}>{r.note}</Text> : null}
+          {r.note ? <TexteEquilibre style={s.nutriNote}>{r.note}</TexteEquilibre> : null}
         </View>
       ))}
     </View>
@@ -171,7 +173,7 @@ function NutritionTable({ n, t, lang }) {
           {c ? <Text style={s.nutriNum}>{val(c, k)}</Text> : null}
         </View>
       ))}
-      <Text style={s.nutriNote}>{t('fiche.nutri.source')}</Text>
+      <TexteEquilibre style={s.nutriNote}>{t('fiche.nutri.source')}</TexteEquilibre>
     </View>
   );
 }
@@ -458,7 +460,7 @@ export default function RecipeScreen({
   if (!recipe) {
     return (
       <View style={{ flex: 1, backgroundColor: T.bg }}>
-        <View style={{ paddingHorizontal: TAILLES.marge, paddingVertical: 14 }}>
+        <View style={{ paddingHorizontal: TAILLES.marge, paddingVertical: 12 }}>
           <RoundIcon name="chevron-back" onPress={onClose} label={t('common.back')} />
         </View>
         <Empty
@@ -525,7 +527,7 @@ export default function RecipeScreen({
   return (
     <View style={{ flex: 1, backgroundColor: T.bg }}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 30 }}
+        contentContainerStyle={{ paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
         // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
         automaticallyAdjustKeyboardInsets
@@ -544,7 +546,7 @@ export default function RecipeScreen({
               name="close"
               onPress={onClose}
               label={t('parcours.recipe.close')}
-              bg="#fff"
+              bg={MARCHE.card}
             />
             <View style={{ flexDirection: 'row' }}>
               {mine ? (
@@ -553,14 +555,14 @@ export default function RecipeScreen({
                     name="trash-outline"
                     onPress={askDelete}
                     label={t('myRecipes.delete')}
-                    bg="#fff"
+                    bg={MARCHE.card}
                   />
                   <View style={{ width: 10 }} />
                   <RoundIcon
                     name="create-outline"
                     onPress={() => onEdit(id)}
                     label={t('myRecipes.edit')}
-                    bg="#fff"
+                    bg={MARCHE.card}
                   />
                   <View style={{ width: 10 }} />
                 </>
@@ -569,7 +571,7 @@ export default function RecipeScreen({
                 name={fav ? 'heart' : 'heart-outline'}
                 onPress={() => m.toggleFav(id)}
                 label={t('recipe.favorite')}
-                bg="#fff"
+                bg={MARCHE.card}
                 color={fav ? T.brand : T.ink}
               />
             </View>
@@ -577,10 +579,10 @@ export default function RecipeScreen({
         </View>
         <View style={s.sheet}>
           <Text style={[s.course, s.center]}>{t(`course.${recipe.course}`)}</Text>
-          <Text style={[s.title, s.center]}>{texts.recipeTitle(id)}</Text>
+          <TexteEquilibre style={[s.title, s.center]}>{texts.recipeTitle(id)}</TexteEquilibre>
           <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
           <View style={s.trait} />
-          {desc ? <Text style={s.desc}>{desc}</Text> : null}
+          {desc ? <TexteEquilibre style={s.desc}>{desc}</TexteEquilibre> : null}
 
           <View style={s.infoRow}>
             {pLevel ? (
@@ -626,10 +628,10 @@ export default function RecipeScreen({
               style={s.act}
               accessibilityRole="button"
             >
-              <Ionicons name="share-outline" size={18} color={T.ink} />
-              <Text style={s.actTxt}>{t('recipe.share')}</Text>
+              <Ionicons name="share-outline" size={16} color={T.ink} />
+              <Text style={s.actTxt} numberOfLines={1}>{t('recipe.share')}</Text>
             </TouchableOpacity>
-            <View style={{ width: 10 }} />
+            <View style={{ width: 12 }} />
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={() => m.toggleFav(id)}
@@ -639,10 +641,10 @@ export default function RecipeScreen({
             >
               <Ionicons
                 name={fav ? 'heart' : 'heart-outline'}
-                size={18}
+                size={16}
                 color={fav ? T.brand : T.ink}
               />
-              <Text style={s.actTxt}>{t('recipe.favorite')}</Text>
+              <Text style={s.actTxt} numberOfLines={1}>{t('recipe.favorite')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -683,13 +685,13 @@ export default function RecipeScreen({
                 size={20}
                 color={warning.found ? T.danger : T.muted}
               />
-              <Text style={s.warnTxt}>
+              <TexteEquilibre style={s.warnTxt}>
                 {!mine
                   ? t('recipe.unsuitable', { list: conflictList(warning, t) })
                   : warning.found
                     ? t('myRecipes.warnFound', { list: warningList(warning, t) })
                     : t('myRecipes.warnUnknown')}
-              </Text>
+              </TexteEquilibre>
             </View>
           ) : null}
           <View style={s.tags}>
@@ -715,9 +717,9 @@ export default function RecipeScreen({
             />
           </View>
           {kidsShown > 0 ? (
-            <Text style={s.portionHint}>{t('recipe.servingsKids', { count: kidsShown })}</Text>
+            <TexteEquilibre style={s.portionHint}>{t('recipe.servingsKids', { count: kidsShown })}</TexteEquilibre>
           ) : null}
-          {costText ? <Text style={s.portionHint}>{costText}</Text> : null}
+          {costText ? <TexteEquilibre style={s.portionHint}>{costText}</TexteEquilibre> : null}
           {lines.length > 0 ? (
             <TouchableOpacity
               activeOpacity={0.7}
@@ -730,9 +732,9 @@ export default function RecipeScreen({
               }
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               accessibilityRole="button"
-              style={{ alignSelf: 'flex-end', marginTop: 6 }}
+              style={{ alignSelf: 'flex-end', marginTop: 8 }}
             >
-              <Text style={s.h2Link}>
+              <Text style={s.h2Link} numberOfLines={1}>
                 {t(lines.every((l) => have[l.key]) ? 'recipe.selectNone' : 'recipe.selectAll')}
               </Text>
             </TouchableOpacity>
@@ -757,7 +759,7 @@ export default function RecipeScreen({
                   </View>
                   {on ? (
                     <View style={s.bubbleCheck}>
-                      <Ionicons name="checkmark" size={13} color="#fff" />
+                      <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
                     </View>
                   ) : null}
                   <Text style={[s.bubbleQty, on && { opacity: 0.45 }]} numberOfLines={1}>
@@ -780,7 +782,7 @@ export default function RecipeScreen({
 
           {pearlRows.length > 0 ? (
             <View style={s.pearl}>
-              <Text style={s.pearlTitle}>{t('pearl.recipeTitle')}</Text>
+              <TexteEquilibre style={s.pearlTitle}>{t('pearl.recipeTitle')}</TexteEquilibre>
               {pearlRows.map((r) => (
                 <TouchableOpacity
                   key={r.key}
@@ -814,7 +816,7 @@ export default function RecipeScreen({
                 accessibilityLabel={texts.recipeTitle(side.id)}
               >
                 <Ionicons name="leaf-outline" size={18} color={T.brandDark} />
-                <View style={{ flex: 1, marginLeft: 10 }}>
+                <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={s.sideName} numberOfLines={2}>
                     {texts.recipeTitle(side.id)}
                   </Text>
@@ -824,14 +826,14 @@ export default function RecipeScreen({
                   <Ionicons name="chevron-forward" size={16} color={T.muted} />
                 ) : null}
               </TouchableOpacity>
-              {m.conflictOf(side) ? <Text style={s.sideWarn}>{t('sides.unsuitable')}</Text> : null}
-              <Text style={s.sideHint}>{t('sides.inShopping')}</Text>
+              {m.conflictOf(side) ? <TexteEquilibre style={s.sideWarn}>{t('sides.unsuitable')}</TexteEquilibre> : null}
+              <TexteEquilibre style={s.sideHint}>{t('sides.inShopping')}</TexteEquilibre>
               <TouchableOpacity
                 onPress={() => setMealSide(meal.key, null)}
                 style={s.sideRemove}
                 accessibilityRole="button"
               >
-                <Text style={s.sideRemoveTxt}>{t('sides.remove')}</Text>
+                <Text style={s.sideRemoveTxt} numberOfLines={1}>{t('sides.remove')}</Text>
               </TouchableOpacity>
             </View>
           ) : null}
@@ -839,7 +841,7 @@ export default function RecipeScreen({
           {!side && sideOptions.length > 0 ? (
             <View style={s.side}>
               <Text style={s.sideTitle}>{t('sides.title')}</Text>
-              <Text style={s.sideHint}>{t(meal ? 'sides.hintWeek' : 'sides.hintList')}</Text>
+              <TexteEquilibre style={s.sideHint}>{t(meal ? 'sides.hintWeek' : 'sides.hintList')}</TexteEquilibre>
               {sideOptions.map((o) => (
                 <View key={o.id} style={s.sideRow}>
                   <TouchableOpacity
@@ -851,7 +853,7 @@ export default function RecipeScreen({
                     accessibilityLabel={`${t('sides.add')} ${texts.recipeTitle(o.id)}`}
                   >
                     <Ionicons name="add-circle-outline" size={22} color={T.brandDark} />
-                    <View style={{ flex: 1, marginLeft: 10 }}>
+                    <View style={{ flex: 1, marginLeft: 12 }}>
                       <Text style={s.sideName} numberOfLines={2}>
                         {texts.recipeTitle(o.id)}
                       </Text>
@@ -867,7 +869,7 @@ export default function RecipeScreen({
                       style={s.sideSee}
                       accessibilityRole="button"
                     >
-                      <Text style={s.sideSeeTxt}>{t('sides.see')}</Text>
+                      <Text style={s.sideSeeTxt} numberOfLines={1}>{t('sides.see')}</Text>
                     </TouchableOpacity>
                   ) : null}
                 </View>
@@ -878,7 +880,7 @@ export default function RecipeScreen({
           {nut ? (
             <View style={s.nutri}>
               <Text style={s.nutriTitle}>{t('recipe.nutrition')}</Text>
-              <View style={{ flexDirection: 'row', marginTop: 10 }}>
+              <View style={{ flexDirection: 'row', marginTop: 12 }}>
                 <View style={s.nutriBox}>
                   <Text style={s.nutriVal}>{nut.kcal}</Text>
                   <Text style={s.nutriLab}>{t('kcal')}</Text>
@@ -889,31 +891,31 @@ export default function RecipeScreen({
                 </View>
               </View>
               {side ? (
-                <Text style={s.nutriExtra}>
+                <TexteEquilibre style={s.nutriExtra}>
                   {t('sides.withSide', {
                     kcal: withSideNutrition(recipe, side).kcal,
                     protein: Math.round(withSideNutrition(recipe, side).protein),
                   })}
-                </Text>
+                </TexteEquilibre>
               ) : null}
               {mealNeed ? (
-                <Text style={s.nutriExtra}>
+                <TexteEquilibre style={s.nutriExtra}>
                   {t('kcalInfo.mealTarget', { kcal: mealNeed.kcal, protein: mealNeed.protein })}
-                </Text>
+                </TexteEquilibre>
               ) : null}
               {fiche && fiche.per100 ? (
-                <Text style={s.nutriNote}>
+                <TexteEquilibre style={s.nutriNote}>
                   {t('fiche.per100', {
                     kcal: fiche.per100.kcal,
                     protein: dec(fiche.per100.protein, normalizeLang(lang)),
                     g: fiche.per100.portionG,
                   })}
-                </Text>
+                </TexteEquilibre>
               ) : null}
               {fiche && fiche.nutrition ? (
                 <NutritionTable n={fiche.nutrition} t={t} lang={normalizeLang(lang)} />
               ) : null}
-              {side ? null : <Text style={s.nutriNote}>{t('recipe.nutritionNote')}</Text>}
+              {side ? null : <TexteEquilibre style={s.nutriNote}>{t('recipe.nutritionNote')}</TexteEquilibre>}
             </View>
           ) : null}
 
@@ -927,7 +929,7 @@ export default function RecipeScreen({
                 <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
                 {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
               </View>
-              <Text style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</Text>
+              <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</TexteEquilibre>
             </View>
           ))}
 
@@ -956,14 +958,14 @@ export default function RecipeScreen({
             icon="remove-circle-outline"
             label={t('parcours.recipe.removeFromMenu')}
             onPress={removeFromMenu}
-            style={[s.barBtn, { marginBottom: compact ? 6 : 10 }]}
+            style={[s.barBtn, { marginBottom: compact ? 8 : 12 }]}
           />
         ) : (
           <PrimaryButton
             icon="calendar-outline"
             label={t('parcours.recipe.addToMenu')}
             onPress={addToMenu}
-            style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 6 : 10 }]}
+            style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 8 : 12 }]}
           />
         )}
         <View style={s.barRow}>
@@ -977,7 +979,7 @@ export default function RecipeScreen({
           />
           {steps.length ? (
             <>
-              <View style={{ width: 10 }} />
+              <View style={{ width: 12 }} />
               <PrimaryButton
                 icon="play"
                 label={t('recipe.cook')}
@@ -990,11 +992,11 @@ export default function RecipeScreen({
         <TouchableOpacity
           onPress={acheter}
           disabled={buying}
-          style={[s.acheterLien, compact && { paddingTop: 6 }]}
+          style={[s.acheterLien, compact && { paddingTop: 8 }]}
           accessibilityRole="button"
           accessibilityState={{ busy: buying }}
         >
-          <Text style={s.acheterLienTxt}>
+          <Text style={s.acheterLienTxt} numberOfLines={1}>
             {buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
           </Text>
         </TouchableOpacity>
@@ -1027,7 +1029,7 @@ export default function RecipeScreen({
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   warn: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -1059,7 +1061,7 @@ const s = StyleSheet.create({
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 22,
+    paddingTop: 24,
   },
   course: {
     fontSize: 12,
@@ -1069,9 +1071,9 @@ const s = StyleSheet.create({
     letterSpacing: 0.6,
   },
   title: {
-    fontFamily: SERIF,
+    
     fontSize: 24,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     lineHeight: 30,
     marginTop: 4,
@@ -1080,62 +1082,62 @@ const s = StyleSheet.create({
   meta: { flexDirection: 'row', alignItems: 'center', marginRight: 16, marginBottom: 4 },
   metaTxt: { fontSize: 14, lineHeight: 18, color: T.muted, fontWeight: '600', marginLeft: 5 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: T.border, marginRight: 3 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 },
   tag: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 999,
-    paddingHorizontal: 11,
-    paddingVertical: 5,
-    marginRight: 6,
-    marginBottom: 6,
+    borderRadius: RAYON.puce,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    marginRight: 8,
+    marginBottom: 8,
     maxWidth: '100%',
   },
   tagTxt: { fontSize: 12, fontWeight: '700', color: T.ink, flexShrink: 1 },
   portion: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
+    borderRadius: RAYON.carte,
     padding: 16,
-    marginTop: 18,
+    marginTop: 16,
   },
   portionTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   portionHint: { fontSize: 12, color: T.muted, marginTop: 3, paddingRight: 8, lineHeight: 17 },
-  pearl: { marginTop: 18 },
+  pearl: { marginTop: 16 },
   pearlTitle: { fontSize: 14, fontWeight: '600', color: T.muted, marginBottom: 4 },
   pearlRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 7,
+    paddingVertical: 8,
   },
   pearlName: { flex: 1, fontSize: 14, color: T.ink, marginRight: 8 },
   pearlVal: { fontSize: 13, fontWeight: '700', color: T.brandDark },
   h2: {
-    fontFamily: SERIF,
+    
     fontSize: 22,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
-    marginTop: 28,
-    marginBottom: 10,
+    marginTop: 24,
+    marginBottom: 12,
   },
   h2Row: {
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-    marginTop: 28,
-    marginBottom: 10,
+    marginTop: 24,
+    marginBottom: 12,
   },
   h2InRow: { marginTop: 0, marginBottom: 0, flexShrink: 1 },
-  h2Link: { fontSize: 14, fontWeight: '600', color: T.ink, marginLeft: 12 },
+  h2Link: { ...TYPO.boutonPetit, color: T.ink, marginLeft: 12 },
   ing: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 11,
+    paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: T.border,
   },
@@ -1148,32 +1150,32 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  checkOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  checkOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   ingName: { flex: 1, fontSize: 16, fontWeight: '700', color: T.ink },
   ingQty: { fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 8 },
   nutri: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
+    borderRadius: RAYON.carte,
     padding: 16,
     marginTop: 24,
     ...T.shadowSm,
   },
-  nutriTitle: { fontFamily: SERIF, fontSize: 17, fontWeight: '600', color: T.ink },
+  nutriTitle: { fontSize: 17, fontWeight: '700', color: T.ink },
   nutriBox: {
     flex: 1,
     backgroundColor: T.subtle,
-    borderRadius: 16,
+    borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',
-    marginRight: 10,
+    marginRight: 12,
   },
   nutriVal: { fontSize: 22, fontWeight: '600', color: T.ink },
   nutriLab: { fontSize: 12, color: T.muted, fontWeight: '700', marginTop: 2 },
-  nutriNote: { fontSize: 12, color: T.faint, marginTop: 10, lineHeight: 17 },
-  nutriExtra: { fontSize: 13, color: T.ink, marginTop: 10, lineHeight: 18, fontWeight: '600' },
-  nutriTable: { marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: T.border },
+  nutriNote: { fontSize: 12, color: T.faint, marginTop: 12, lineHeight: 17 },
+  nutriExtra: { fontSize: 13, color: T.ink, marginTop: 12, lineHeight: 18, fontWeight: '600' },
+  nutriTable: { marginTop: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: T.border },
   nutriTr: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1189,19 +1191,19 @@ const s = StyleSheet.create({
   ficheLab: { fontSize: 12, color: T.muted, fontWeight: '700', marginBottom: 2 },
   ficheTxt: { fontSize: 14, color: T.ink, lineHeight: 20 },
   side: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
+    borderRadius: RAYON.carte,
     padding: 16,
     marginTop: 24,
   },
-  sideTitle: { fontFamily: SERIF, fontSize: 17, fontWeight: '600', color: T.ink },
+  sideTitle: { fontSize: 17, fontWeight: '700', color: T.ink },
   sideHint: { fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 17 },
   sideRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: T.border,
   },
@@ -1211,21 +1213,22 @@ const s = StyleSheet.create({
   sideSee: {
     height: TAILLES.boutonPetit,
     justifyContent: 'center',
-    paddingHorizontal: 10,
-    marginLeft: 6,
+    paddingHorizontal: 12,
+    marginLeft: 8,
   },
-  sideSeeTxt: { fontSize: 13, fontWeight: '700', color: T.brandDark },
+  sideSeeTxt: { ...TYPO.boutonPetit, color: T.brandDark },
   sideRemove: {
     alignSelf: 'flex-start',
     height: TAILLES.boutonPetit,
     justifyContent: 'center',
     marginTop: 4,
   },
-  sideRemoveTxt: { fontSize: 14, fontWeight: '700', color: T.brandDark },
-  step: { marginBottom: 18 },
+  sideRemoveTxt: { ...TYPO.boutonPetit, color: T.brandDark },
+  step: { marginBottom: 16 },
   stepNum: {
     width: 30,
     height: 30,
+    flexShrink: 0,
     borderRadius: 15,
     backgroundColor: MARCHE.noir,
     alignItems: 'center',
@@ -1233,11 +1236,11 @@ const s = StyleSheet.create({
     marginRight: 12,
     marginTop: 1,
   },
-  stepNumTxt: { color: '#fff', fontWeight: '600', fontSize: 14 },
+  stepNumTxt: { color: MARCHE.surAccent, fontWeight: '600', fontSize: 14 },
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 10,
+    paddingTop: 12,
     paddingBottom: 12,
     borderTopWidth: 1,
     borderTopColor: T.border,
@@ -1248,12 +1251,12 @@ const s = StyleSheet.create({
   barBtn: {
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
   },
   barBtnFlex: { flex: 1 },
-  acheterLien: { alignItems: 'center', paddingTop: 10, paddingBottom: 2 },
-  acheterLienTxt: { fontSize: 14, fontWeight: '600', color: MARCHE.muted },
+  acheterLien: { alignItems: 'center', paddingTop: 12, paddingBottom: 2 },
+  acheterLienTxt: { ...TYPO.boutonPetit, color: MARCHE.muted },
   barBtnNoir: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   center: { textAlign: 'center' },
@@ -1276,46 +1279,47 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 8,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   euros: { fontSize: 15, fontWeight: '700', color: T.faint, letterSpacing: 1 },
   grade: {
     width: 22,
     height: 22,
+    flexShrink: 0,
     borderRadius: 11,
     backgroundColor: MARCHE.noir,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 6,
   },
-  gradeTxt: { color: '#fff', fontSize: 12, fontWeight: '700' },
-  actRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 14 },
+  gradeTxt: { color: MARCHE.surAccent, fontSize: 12, fontWeight: '700' },
+  actRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 16 },
   act: {
     flexDirection: 'row',
     alignItems: 'center',
     height: TAILLES.boutonPetit,
     paddingHorizontal: 16,
-    borderRadius: 999,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: T.borderInput,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
   },
-  actTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginLeft: 6 },
+  actTxt: { ...TYPO.boutonPetit, color: T.ink, marginLeft: 8 },
   timeBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
-    paddingVertical: 14,
-    marginTop: 18,
+    borderRadius: RAYON.carte,
+    paddingVertical: 16,
+    marginTop: 16,
   },
-  timeCell: { flex: 1, alignItems: 'center', paddingHorizontal: 6 },
+  timeCell: { flex: 1, alignItems: 'center', paddingHorizontal: 8 },
   timeSep: { width: 1, alignSelf: 'stretch', backgroundColor: T.border },
   timeLab: { fontSize: 12, color: T.muted, fontWeight: '600', textAlign: 'center' },
   timeVal: { fontSize: 16, color: T.ink, fontWeight: '700', marginTop: 3, textAlign: 'center' },
-  forRow: { flexDirection: 'row', alignItems: 'center', marginTop: 28 },
+  forRow: { flexDirection: 'row', alignItems: 'center', marginTop: 24 },
   bubbles: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12, marginHorizontal: -4 },
   bubbleCell: { width: '25%', alignItems: 'center', paddingHorizontal: 4, marginBottom: 16 },
   bubble: {
@@ -1346,15 +1350,15 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 6,
+    marginBottom: 8,
   },
   stepLab: { fontSize: 15, fontWeight: '700', color: T.brandDark },
   tip: {
     backgroundColor: T.brandSoft,
     borderRadius: 16,
-    padding: 14,
+    padding: 16,
     marginTop: 24,
   },
   tipHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  tipTitle: { fontSize: 16, fontWeight: '700', color: T.ink, marginLeft: 6 },
-});
+  tipTitle: { fontSize: 16, fontWeight: '700', color: T.ink, marginLeft: 8 },
+}));

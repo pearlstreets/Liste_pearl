@@ -1,6 +1,6 @@
 // Semaine d'un proche, en lecture seule : on peut en reprendre un repas, jamais la modifier.
 import React, { useCallback, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from './theme';
 import { Empty, GhostButton, SectionTitle } from './ui';
@@ -9,6 +9,8 @@ import { PlanPickSheet } from './Sheets';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekLabel } from './WeekScreen';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 function titleOf(meal, known, texts, t) {
   if (meal.free) return t('week.free');
@@ -68,7 +70,7 @@ function Meal({ meal, onAddWeek }) {
           />
         </View>
       ) : null}
-      {note ? <Text style={s.note}>{note}</Text> : null}
+      {note ? <TexteEquilibre style={s.note}>{note}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -129,12 +131,12 @@ export default function SharedWeekScreen({ weeks, onClose }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   head: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingVertical: 8,
   },
   close: {
@@ -146,17 +148,17 @@ const s = StyleSheet.create({
   title: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: SERIF,
+    
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
   },
-  body: { paddingHorizontal: TAILLES.marge, paddingBottom: 60 },
+  body: { paddingHorizontal: TAILLES.marge, paddingBottom: 64 },
   meal: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: T.border },
   row: { flexDirection: 'row', alignItems: 'center' },
   thumb: { width: 52, height: 52, marginRight: 12, borderRadius: 12, overflow: 'hidden' },
   when: { fontSize: 13, color: T.muted },
-  name: { fontFamily: SERIF, fontSize: 16, fontWeight: '600', color: T.ink, marginVertical: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },
+  name: { fontSize: 16, fontWeight: '700', color: T.ink, marginVertical: 2 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, marginTop: 8 },
   note: { fontSize: 13, color: T.brandDark, fontWeight: '700', marginTop: 2 },
-});
+}));

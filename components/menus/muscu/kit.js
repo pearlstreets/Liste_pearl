@@ -18,10 +18,12 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { T, TAILLES, SERIF } from '../theme';
+import { T, TAILLES, SERIF, RAYON, TYPO, ESPACE } from '../theme';
 import { MARCHE } from '../../ui/marche';
+import { SOMBRE, surChangementTheme, creerStyles } from '../../ui/apparence';
 import useT from '../useT';
 import { langueEstRTL } from '../../../lib/sensEcriture';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 export { T, TAILLES, SERIF, MARCHE };
 
@@ -54,15 +56,39 @@ export function a11yLabel(...parts) {
 }
 
 /** Palette Atelier Vert (reprise du CSS de la maquette app-atelier.html). */
-export const A = {
-  bg: '#FAF6EE', // fond crème
+const A_SOMBRE = {
+  bg: '#0E0F11',
+  card: '#1A1C1F',
+  ink: '#FFFFFF', // encre
+  black: '#D7F25C', // fond des boutons pleins : vert fluo
+  muted: '#8B9097',
+  faint: '#6E737A', // chevrons, cases vides
+  line: '#2A2D31', // filets
+  ring: '#5A5F67', // contour d'une case non cochée
+  green: '#D7F25C',
+  greenText: '#D7F25C', // accent lisible pour du texte
+  greenDark: '#1A2214',
+  greenMid: '#55702A',
+  greenSoft: '#1A2214', // fond de puce active
+  greenPale: '#1A2214', // fond d'encart
+  greenLine: '#2A2D31', // fil de la frise
+  greenDot: '#3A3D42',
+  greenLight: '#D7F25C', // texte clair sur fond vert
+  rest: '#24262A', // jour de repos
+  white: '#14160A', // texte posé sur le vert fluo
+  shadow: '#000000',
+};
+
+/** Palette Atelier Vert (maquette app-atelier.html), boutons pleins en vert fluo. */
+const A_CLAIRE = {
+  bg: '#F5F6F3',
   card: '#FFFFFF',
-  ink: '#14211A', // encre et boutons noirs
-  black: '#14211A',
+  ink: '#14211A', // encre
+  black: '#D7F25C', // fond des boutons pleins : vert fluo
   muted: '#5F6B62',
-  faint: '#B9B2A2', // chevrons, cases vides
-  line: '#E8E1D3', // filets
-  ring: '#D8D0BF', // contour d'une case non cochée
+  faint: '#9AA39C', // chevrons, cases vides
+  line: '#E3E6E1', // filets
+  ring: '#B7BCC2', // contour d'une case non cochée
   green: '#4AA552',
   greenText: '#2F7D38', // vert lisible pour du texte
   greenDark: '#1F4D2B',
@@ -73,20 +99,23 @@ export const A = {
   greenDot: '#C9D9C3',
   greenLight: '#C9F0C3', // texte clair sur fond vert
   rest: '#F1EBDD', // jour de repos
-  white: '#FFFFFF',
+  white: '#14160A', // texte posé sur le vert fluo
   shadow: '#503C14',
 };
 
+export const A = { ...(SOMBRE ? A_SOMBRE : A_CLAIRE) };
+
 /** Échelle typographique (tailles de la maquette, interlettrage en pixels). */
-export const TYPE = {
+const construireType = () => ({
   h1: { fontSize: 32, lineHeight: 34, fontWeight: '700', letterSpacing: -1.1, color: A.ink },
-  h2: { fontSize: 22, lineHeight: 26, fontWeight: '700', letterSpacing: -0.7, color: A.ink },
+  h2: { fontSize: 20, lineHeight: 28, fontWeight: '800', fontStyle: 'italic', letterSpacing: -0.2, color: A.ink },
   title: { fontSize: 17, lineHeight: 22, fontWeight: '700', letterSpacing: -0.3, color: A.ink },
   body: { fontSize: 16, lineHeight: 22, fontWeight: '500', color: A.ink },
   small: { fontSize: 14, lineHeight: 19, fontWeight: '500', color: A.muted },
   label: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: A.muted },
   number: { fontSize: 34, lineHeight: 36, fontWeight: '700', letterSpacing: -1.4, color: A.ink },
-};
+});
+export const TYPE = construireType();
 
 /** Ombres douces de la maquette (carte et bouton vert). */
 const SOFT = {
@@ -105,7 +134,7 @@ const GREEN_SHADOW = {
 };
 
 /** Teinte douce et couleur franche de chaque groupe musculaire (étiquettes, barres). */
-export const MUSCLE_TINT = {
+const MUSCLE_TINT_CLAIR = {
   pectoraux: ['#FDECEC', '#D9534F'],
   dos: ['#E8F0FB', '#3B6FB6'],
   epaules: ['#FFF4E0', '#D98A1E'],
@@ -118,10 +147,33 @@ export const MUSCLE_TINT = {
   abdos: ['#FFF8D6', '#A88400'],
   cardio: ['#FFEDE5', '#E0592A'],
 };
-export const muscleColor = (m) => (MUSCLE_TINT[m] || ['#F1F4F0', T.muted])[1];
+const MUSCLE_TINT_SOMBRE = {
+  pectoraux: ['#24262A', '#D9534F'],
+  dos: ['#24262A', '#3B6FB6'],
+  epaules: ['#24262A', '#D98A1E'],
+  biceps: ['#24262A', '#7A5BC7'],
+  triceps: ['#24262A', '#2E8C8C'],
+  quadriceps: ['#24262A', '#237A2E'],
+  ischios: ['#24262A', '#8A6A35'],
+  fessiers: ['#24262A', '#C2477F'],
+  mollets: ['#24262A', '#55697A'],
+  abdos: ['#24262A', '#A88400'],
+  cardio: ['#24262A', '#E0592A'],
+};
+export const MUSCLE_TINT = { ...(SOMBRE ? MUSCLE_TINT_SOMBRE : MUSCLE_TINT_CLAIR) };
+export const muscleColor = (m) => (MUSCLE_TINT[m] || [SOMBRE ? '#24262A' : '#F1F4F0', T.muted])[1];
+
+// Changement de mode : mêmes objets, nouvelles valeurs.
+surChangementTheme((sombre) => {
+  Object.assign(A, sombre ? A_SOMBRE : A_CLAIRE);
+  const ty = construireType();
+  for (const k of Object.keys(ty)) Object.assign(TYPE[k], ty[k]);
+  Object.assign(MUSCLE_TINT, sombre ? MUSCLE_TINT_SOMBRE : MUSCLE_TINT_CLAIR);
+  SOFT.shadowColor = A.shadow;
+  GREEN_SHADOW.shadowColor = A.greenDark;
+});
 
 const IMG_HERO = require('../../../assets/muscu/hero-green.png');
-const IMG_CHOICE = require('../../../assets/muscu/choice-green.png');
 
 /** Carte blanche très arrondie, ombre douce (props : style). */
 export const Card = ({ children, style }) => <View style={[k.card, style]}>{children}</View>;
@@ -136,7 +188,7 @@ export const HeroCard = ({ children, style }) => (
       source={IMG_HERO}
       resizeMode="cover"
       style={[k.hero, style]}
-      imageStyle={{ borderRadius: 32 }}
+      imageStyle={{ borderRadius: RAYON.carte, width: '100%', height: '100%' }}
     >
       <View pointerEvents="none" style={k.heroRing1} />
       <View pointerEvents="none" style={k.heroRing2} />
@@ -171,7 +223,7 @@ export const Pill = memo(function Pill({ label, icon, dark, style }) {
         <Ionicons
           name={icon}
           size={13}
-          color={dark ? '#fff' : A.greenDark}
+          color={dark ? '#fff' : MARCHE.terra}
           style={{ marginRight: 4 }}
         />
       ) : null}
@@ -189,7 +241,7 @@ export const Pill = memo(function Pill({ label, icon, dark, style }) {
 export const Stat = memo(function Stat({ value, label, icon, color }) {
   return (
     <View style={k.stat}>
-      {icon ? <Ionicons name={icon} size={18} color={color || A.greenDark} /> : null}
+      {icon ? <Ionicons name={icon} size={18} color={color || MARCHE.terra} /> : null}
       {/* Valeur longue (« 37,5 kg x 6 ») : plus petite pour rester lisible en entier (le web ne réduit pas
       tout seul). */}
       <Text
@@ -235,10 +287,10 @@ export const IconBtn = memo(function IconBtn({ name, onPress, label, dark, size 
       style={[
         k.iconBtn,
         { width: size, height: size, borderRadius: size / 2 },
-        dark && { backgroundColor: A.ink },
+        dark && { backgroundColor: A.black },
       ]}
     >
-      <Ionicons name={name} size={size * 0.5} color={color || (dark ? '#fff' : A.ink)} />
+      <Ionicons name={name} size={size * 0.5} color={color || (dark ? MARCHE.surAccent : A.ink)} />
     </TouchableOpacity>
   );
 });
@@ -249,7 +301,7 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
     <View style={k.row}>
       {icon ? (
         <View style={[k.rowIcon, tint && { backgroundColor: tint }]}>
-          <Ionicons name={icon} size={18} color={A.greenDark} />
+          <Ionicons name={icon} size={18} color={MARCHE.terra} />
         </View>
       ) : null}
       <View style={{ flex: 1 }}>
@@ -319,9 +371,9 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
         >
           <View style={k.handle} />
           <View style={k.sheetHead}>
-            <Text maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
+            <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
               {title}
-            </Text>
+            </TexteEquilibre>
             <IconBtn name="close" onPress={onClose} size={34} label={closeLabel} />
           </View>
           <ScrollView
@@ -342,9 +394,9 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
 /** Titre de section (props : children, right = élément à droite, style). */
 export const H2 = ({ children, right, style }) => (
   <View style={[k.h2Row, style]}>
-    <Text maxFontSizeMultiplier={MAX_FONT} style={k.h2}>
+    <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.h2}>
       {children}
-    </Text>
+    </TexteEquilibre>
     {right || null}
   </View>
 );
@@ -352,16 +404,16 @@ export const H2 = ({ children, right, style }) => (
 /** Grand titre d'écran avec sous-titre facultatif (props : title, subtitle, style, small = 28 px). */
 export const ScreenTitle = ({ title, subtitle, small, style }) => (
   <View style={style}>
-    <Text
+    <TexteEquilibre
       maxFontSizeMultiplier={MAX_FONT}
       style={[TYPE.h1, small && { fontSize: 28, lineHeight: 30, letterSpacing: -1 }]}
     >
       {title}
-    </Text>
+    </TexteEquilibre>
     {subtitle ? (
-      <Text maxFontSizeMultiplier={MAX_FONT} style={k.screenSub}>
+      <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.screenSub}>
         {subtitle}
-      </Text>
+      </TexteEquilibre>
     ) : null}
   </View>
 );
@@ -399,7 +451,7 @@ export const SegmentTabs = ({ tabs, value, onChange, style }) => (
         >
           <Text
             maxFontSizeMultiplier={MAX_FONT}
-            style={[k.segTxt, on && { color: '#fff' }]}
+            style={[k.segTxt, on && { color: MARCHE.surAccent }]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.85}
@@ -413,7 +465,7 @@ export const SegmentTabs = ({ tabs, value, onChange, style }) => (
 );
 
 /**
- * Bouton principal en pilule de 62 px, noir (ou blanc sur fond sombre avec white).
+ * Bouton principal de 52 px aux coins arrondis 14, noir (ou blanc sur fond sombre avec white).
  * Props : label, onPress, white, disabled, icon (nom Ionicons), height, style, textStyle.
  */
 export const BlackButton = ({
@@ -422,7 +474,7 @@ export const BlackButton = ({
   white,
   disabled,
   icon,
-  height = 62,
+  height = TAILLES.bouton,
   style,
   textStyle,
 }) => (
@@ -435,14 +487,14 @@ export const BlackButton = ({
     accessibilityState={{ disabled: !!disabled }}
     style={[
       k.btn,
-      { height, borderRadius: height / 2 },
+      { height, borderRadius: RAYON.bouton },
       white && k.btnWhite,
       disabled && { opacity: 0.4 },
       style,
     ]}
   >
     {icon ? (
-      <Ionicons name={icon} size={20} color={white ? A.ink : '#fff'} style={{ marginRight: 8 }} />
+      <Ionicons name={icon} size={18} color={white ? A.ink : MARCHE.surAccent} style={{ marginRight: ESPACE.s }} />
     ) : null}
     <Text
       maxFontSizeMultiplier={MAX_FONT}
@@ -483,27 +535,27 @@ export const ChoiceCard = ({ title, subtitle, selected, onPress, small, style })
       <View style={{ flex: 1 }}>
         <Text
           maxFontSizeMultiplier={MAX_FONT}
-          style={[k.choiceT, small && { fontSize: 20 }, selected && { color: '#fff' }]}
+          style={[k.choiceT, small && { fontSize: 20 }, selected && { color: MARCHE.surAccent }]}
           numberOfLines={2}
         >
           {title}
         </Text>
         {subtitle ? (
-          <Text
+          <TexteEquilibre
             maxFontSizeMultiplier={MAX_FONT}
             style={[
               k.choiceSub,
               small && { fontSize: 14 },
-              selected && { color: 'rgba(255,255,255,0.85)' },
+              selected && { color: MARCHE.surAccent, opacity: 0.7 },
             ]}
             numberOfLines={2}
           >
             {subtitle}
-          </Text>
+          </TexteEquilibre>
         ) : null}
       </View>
       <View style={[k.choiceDot, selected && k.choiceDotOn]}>
-        {selected ? <Ionicons name="checkmark" size={18} color={A.greenDark} /> : null}
+        {selected ? <Ionicons name="checkmark" size={18} color={MARCHE.accent} /> : null}
       </View>
     </View>
   );
@@ -517,9 +569,7 @@ export const ChoiceCard = ({ title, subtitle, selected, onPress, small, style })
       style={[k.choice, selected ? GREEN_SHADOW : SOFT, style]}
     >
       {selected ? (
-        <ImageBackground source={IMG_CHOICE} resizeMode="cover" style={{ borderRadius: 26 }}>
-          {body}
-        </ImageBackground>
+        <View style={{ borderRadius: RAYON.carte, backgroundColor: MARCHE.accent }}>{body}</View>
       ) : (
         body
       )}
@@ -538,19 +588,11 @@ export const RoundChoice = ({ label, selected, onPress, size = 56, style }) => (
     style={[
       k.round,
       { width: size, height: size, borderRadius: size / 2 },
-      selected ? [k.roundOn, GREEN_SHADOW] : SOFT,
+      selected ? [k.roundOn, { backgroundColor: MARCHE.accent }, GREEN_SHADOW] : SOFT,
       style,
     ]}
   >
-    {selected ? (
-      <ImageBackground
-        source={IMG_CHOICE}
-        resizeMode="cover"
-        style={[StyleSheet.absoluteFill]}
-        imageStyle={{ borderRadius: size / 2 }}
-      />
-    ) : null}
-    <Text maxFontSizeMultiplier={MAX_FONT} style={[k.roundTxt, selected && { color: '#fff' }]}>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={[k.roundTxt, selected && { color: MARCHE.surAccent }]}>
       {label}
     </Text>
   </TouchableOpacity>
@@ -568,7 +610,7 @@ export const ChipToggle = ({ label, on, onPress, style }) => (
   >
     <Text
       maxFontSizeMultiplier={MAX_FONT}
-      style={[k.chipTxt, on && { color: A.greenDark }]}
+      style={[k.chipTxt, on && { color: MARCHE.surAccent }]}
       numberOfLines={1}
     >
       {label}
@@ -606,11 +648,11 @@ export const DayStrip = ({ days, style }) => (
             style={[
               k.wkCap,
               st === 'done' && { backgroundColor: A.green, borderColor: A.green },
-              st === 'today' && { borderColor: A.ink, borderWidth: 2 },
+              st === 'today' && { borderColor: MARCHE.terra, borderWidth: 2 },
               st === 'rest' && { backgroundColor: A.rest, borderColor: A.rest },
             ]}
           >
-            {st === 'done' ? <Ionicons name="checkmark" size={20} color="#fff" /> : null}
+            {st === 'done' ? <Ionicons name="checkmark" size={20} color={MARCHE.surAccent} /> : null}
             {st === 'today' ? <View style={k.wkDot} /> : null}
           </View>
         </Cap>
@@ -798,7 +840,7 @@ export const ProgressSegments = ({ total, current, cursor, height = 4, gap = 6, 
             height,
             borderRadius: height / 2,
             marginLeft: i ? gap : 0,
-            backgroundColor: on ? A.green : isCur ? '#fff' : A.line,
+            backgroundColor: on ? A.green : isCur ? A.card : A.line,
             borderWidth: isCur ? 2 : 0,
             borderColor: A.green,
           }}
@@ -856,25 +898,26 @@ export function AskHost() {
     <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
       <View style={k.cfBack}>
         <View style={k.cfBox}>
-          <Text maxFontSizeMultiplier={MAX_FONT} style={k.cfTitle}>
+          <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.cfTitle}>
             {q.title}
-          </Text>
+          </TexteEquilibre>
           {q.text ? (
-            <Text maxFontSizeMultiplier={MAX_FONT} style={k.cfText}>
+            <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.cfText}>
               {q.text}
-            </Text>
+            </TexteEquilibre>
           ) : null}
           <View style={k.cfBtns}>
             {q.buttons.filter(Boolean).map((b) => (
               <Pressable
                 key={b.text}
                 accessibilityRole="button"
-                style={[k.cfBtn, { backgroundColor: b.style === 'cancel' ? '#fff' : A.ink }]}
+                style={[k.cfBtn, { backgroundColor: b.style === 'cancel' ? A.rest : A.black }]}
                 onPress={() => press(b)}
               >
                 <Text
                   maxFontSizeMultiplier={MAX_FONT}
-                  style={[k.cfBtnTxt, b.style !== 'cancel' && { color: '#fff' }]}
+                  numberOfLines={1}
+                  style={[k.cfBtnTxt, b.style !== 'cancel' && { color: MARCHE.surAccent }]}
                 >
                   {b.text}
                 </Text>
@@ -919,31 +962,37 @@ export function clock(sec) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
 }
 
-export const k = StyleSheet.create({
+export const k = creerStyles(() => ({
   cfBack: {
     flex: 1,
-    backgroundColor: 'rgba(17,26,21,0.45)',
+    backgroundColor: MARCHE.voile,
     justifyContent: 'center',
-    padding: 28,
+    padding: ESPACE.xl,
   },
-  cfBox: { backgroundColor: A.bg, borderRadius: 24, padding: 22 },
+  cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
   cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: 20 },
-  cfBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, marginLeft: 8 },
-  cfBtnTxt: { fontSize: 15, fontWeight: '700', color: A.ink },
+  cfBtn: {
+    height: TAILLES.boutonPetit,
+    justifyContent: 'center',
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.bouton,
+    marginLeft: ESPACE.s,
+  },
+  cfBtnTxt: { ...TYPO.boutonPetit, color: A.ink },
   card: {
     backgroundColor: A.card,
-    borderRadius: 26,
-    padding: 18,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.l,
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 5 },
     elevation: 1,
   },
-  heroShadow: { borderRadius: 32, ...GREEN_SHADOW },
-  hero: { borderRadius: 32, padding: 26, overflow: 'hidden' },
+  heroShadow: { borderRadius: RAYON.carte, ...GREEN_SHADOW },
+  hero: { borderRadius: RAYON.carte, padding: ESPACE.xl, overflow: 'hidden' },
   heroRing1: {
     position: 'absolute',
     right: -70,
@@ -986,7 +1035,7 @@ export const k = StyleSheet.create({
     marginBottom: 6,
   },
   pillDark: { backgroundColor: 'rgba(255,255,255,0.16)' },
-  pillTxt: { fontSize: 12, fontWeight: '700', color: A.greenDark },
+  pillTxt: { fontSize: 12, fontWeight: '700', color: MARCHE.terra },
   stat: { flex: 1, alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4 },
   statValue: { fontSize: 24, fontWeight: '700', letterSpacing: -0.8, color: A.ink, marginTop: 4 },
   statLabel: { fontSize: 12, color: A.muted, marginTop: 2, textAlign: 'center', lineHeight: 15 },
@@ -1014,14 +1063,14 @@ export const k = StyleSheet.create({
   },
   rowTitle: { fontSize: 16, fontWeight: '600', color: A.ink },
   rowSub: { fontSize: 14, color: A.muted, marginTop: 2, lineHeight: 19 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(20,33,26,0.45)' },
-  sheetWrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(20,33,26,0.45)' },
+  backdrop: { flex: 1, backgroundColor: MARCHE.voile },
+  sheetWrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: MARCHE.voile },
   sheet: {
     flexShrink: 1,
     backgroundColor: A.bg,
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
-    paddingHorizontal: 22,
+    borderTopLeftRadius: RAYON.grand,
+    borderTopRightRadius: RAYON.grand,
+    paddingHorizontal: TAILLES.marge,
     paddingTop: 8,
   },
   handle: {
@@ -1032,23 +1081,23 @@ export const k = StyleSheet.create({
     backgroundColor: A.line,
     marginBottom: 8,
   },
-  sheetHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
-  sheetTitle: { flex: 1, ...TYPE.h2, marginRight: 10 },
+  sheetHead: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.m },
+  sheetTitle: { flex: 1, ...TYPE.h2, marginRight: ESPACE.s },
   h2Row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 26,
-    marginBottom: 12,
+    marginTop: ESPACE.xl,
+    marginBottom: ESPACE.m,
   },
-  h2: { fontSize: 20, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
-  screenSub: { fontSize: 16, lineHeight: 22, color: A.muted, marginTop: 10 },
+  h2: { fontSize: 20, lineHeight: 28, fontWeight: '800', fontStyle: 'italic', letterSpacing: -0.2, color: A.ink },
+  screenSub: { fontSize: 16, lineHeight: 22, color: A.muted, marginTop: ESPACE.s },
   seg: {
     flexDirection: 'row',
     backgroundColor: A.card,
-    borderRadius: 22,
-    padding: 4,
-    height: 44,
+    borderRadius: RAYON.segment,
+    padding: ESPACE.xs,
+    height: TAILLES.boutonPetit,
     shadowColor: A.shadow,
     shadowOpacity: 0.06,
     shadowRadius: 4,
@@ -1061,33 +1110,33 @@ export const k = StyleSheet.create({
     paddingHorizontal: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 18,
+    borderRadius: RAYON.segmentInterieur,
   },
-  segItemOn: { backgroundColor: A.ink },
-  segTxt: { fontSize: 12, fontWeight: '600', letterSpacing: -0.2, color: A.muted },
+  segItemOn: { backgroundColor: A.black },
+  segTxt: { ...TYPO.boutonPetit, letterSpacing: -0.2, color: A.muted },
   btn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: A.ink,
+    backgroundColor: A.black,
     paddingHorizontal: 24,
   },
-  btnWhite: { backgroundColor: '#fff' },
-  btnTxt: { fontSize: 18, fontWeight: '600', color: '#fff', letterSpacing: -0.2 },
+  btnWhite: { backgroundColor: MARCHE.card },
+  btnTxt: { ...TYPO.bouton, color: MARCHE.surAccent, letterSpacing: -0.2 },
   link: {
     fontSize: 15,
     fontWeight: '500',
     color: A.muted,
     textDecorationLine: 'underline',
-    textDecorationColor: '#C9C1AE',
+    textDecorationColor: MARCHE.faint,
   },
-  choice: { borderRadius: 26, backgroundColor: '#fff', marginBottom: 12 },
+  choice: { borderRadius: RAYON.carte, backgroundColor: MARCHE.card, marginBottom: ESPACE.m },
   choiceIn: {
     height: 94,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingLeft: 24,
-    paddingRight: 22,
+    paddingLeft: ESPACE.xl,
+    paddingRight: ESPACE.xl,
   },
   choiceT: { fontSize: 24, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
   choiceSub: { fontSize: 15, fontWeight: '500', color: A.muted, marginTop: 3 },
@@ -1101,53 +1150,53 @@ export const k = StyleSheet.create({
     justifyContent: 'center',
     marginLeft: 12,
   },
-  choiceDotOn: { backgroundColor: '#fff', borderColor: '#fff' },
+  choiceDotOn: { backgroundColor: MARCHE.surAccent, borderColor: MARCHE.surAccent },
   round: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
   },
   roundOn: { overflow: 'hidden' },
   roundTxt: { fontSize: 22, fontWeight: '700', letterSpacing: -0.4, color: A.ink },
   chip: {
-    height: 34,
-    paddingHorizontal: 12,
-    borderRadius: 17,
-    backgroundColor: '#fff',
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
+    backgroundColor: MARCHE.card,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
     borderColor: 'transparent',
-    marginRight: 6,
-    marginBottom: 6,
+    marginRight: ESPACE.s,
+    marginBottom: ESPACE.s,
   },
-  chipOn: { backgroundColor: A.greenSoft, borderColor: A.green },
-  chipTxt: { fontSize: 13, fontWeight: '600', color: A.ink },
+  chipOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  chipTxt: { ...TYPO.boutonPetit, color: A.ink },
   wk: { flexDirection: 'row', justifyContent: 'space-between' },
   wkCol: { alignItems: 'center', width: 39 },
   wkLab: { fontSize: 14, fontWeight: '600', color: A.muted },
   wkCap: {
     width: 39,
     height: 48,
-    borderRadius: 20,
-    marginTop: 8,
-    backgroundColor: '#fff',
+    borderRadius: RAYON.puce,
+    marginTop: ESPACE.s,
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: A.line,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  wkDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: A.ink },
+  wkDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: MARCHE.terra },
   li: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   liSep: { borderTopWidth: StyleSheet.hairlineWidth * 2, borderTopColor: A.line },
   liL: { flex: 1, fontSize: 16, color: A.ink, marginRight: 12 },
   liV: { fontSize: 16, fontWeight: '700', color: A.ink, maxWidth: '60%' },
   sb: {
     flex: 1,
-    backgroundColor: '#fff',
-    borderRadius: 24,
-    paddingVertical: 16,
-    paddingHorizontal: 18,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    paddingVertical: ESPACE.l,
+    paddingHorizontal: ESPACE.l,
   },
   sbTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   sbLab: { fontSize: 14, fontWeight: '600', color: A.muted },
@@ -1169,16 +1218,16 @@ export const k = StyleSheet.create({
     width: 11,
     height: 11,
     borderRadius: 6,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 2.5,
     borderColor: A.greenDot,
-    marginRight: 14,
+    marginRight: ESPACE.m,
   },
   tlDotOn: { backgroundColor: A.green, borderColor: A.green },
   tlLabel: { flex: 1, fontSize: 15, color: A.ink },
   ringIn: {
     position: 'absolute',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: A.shadow,
@@ -1193,15 +1242,16 @@ export const k = StyleSheet.create({
     alignItems: 'center',
     height: 44,
     paddingHorizontal: 12,
-    backgroundColor: '#F2F3F2',
+    backgroundColor: MARCHE.subtle,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: T.borderInput,
   },
   kbBtn: {
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: A.ink,
+    height: 36,
+    justifyContent: 'center',
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.puce,
+    backgroundColor: A.black,
   },
-  kbTxt: { color: '#fff', fontSize: 15, fontWeight: '700' },
-});
+  kbTxt: { color: MARCHE.surAccent, ...TYPO.boutonPetit },
+}));

@@ -1,9 +1,11 @@
 // Petits éléments des écrans de suivi (Aujourd'hui, tableau, avant / après) : style épuré, fond clair,
 // cartes blanches, titres à empattements, boutons noirs pleins ou blancs à contour (jamais verts pleins).
 import React, { memo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { MARCHE, TAILLES as TAILLES_UI, SERIF } from '../../ui/marche';
+import { MARCHE, TAILLES as TAILLES_UI, SERIF, RAYON, TYPO, ESPACE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const TAILLES = TAILLES_UI || {};
 export const C = MARCHE || {};
@@ -12,16 +14,16 @@ export { SERIF, TAILLES };
 export const Carte = ({ children, style }) => <View style={[k.carte, style]}>{children}</View>;
 
 export const Titre = ({ children, style }) => (
-  <Text style={[k.titre, style]} accessibilityRole="header">
+  <TexteEquilibre style={[k.titre, style]} accessibilityRole="header">
     {children}
-  </Text>
+  </TexteEquilibre>
 );
 
 export const Etiquette = ({ children, style }) => (
   <Text style={[k.etiquette, style]}>{children}</Text>
 );
 
-/** Bouton pilule : noir plein par défaut, blanc à contour avec `blanc`. */
+/** Bouton aux coins arrondis : noir plein par défaut, blanc à contour avec `blanc`. */
 export const Bouton = memo(function Bouton({
   label,
   onPress,
@@ -52,11 +54,11 @@ export const Bouton = memo(function Bouton({
           name={icone}
           size={petit ? 16 : 18}
           color={blanc ? C.ink : C.blanc}
-          style={{ marginRight: 6 }}
+          style={{ marginRight: ESPACE.s }}
         />
       ) : null}
       <Text
-        style={[k.boutonTxt, blanc && { color: C.ink }, petit && { fontSize: 14 }]}
+        style={[k.boutonTxt, blanc && { color: C.ink }, petit && TYPO.boutonPetit]}
         numberOfLines={1}
       >
         {label}
@@ -89,7 +91,7 @@ export const Coche = memo(function Coche({ on, onPress, label, taille = 26 }) {
       style={[
         k.coche,
         { width: taille, height: taille, borderRadius: taille / 2 },
-        on && { backgroundColor: C.noir, borderColor: C.noir },
+        on && { backgroundColor: C.accent, borderColor: C.accent },
       ]}
     >
       {on ? <Ionicons name="checkmark" size={taille * 0.62} color={C.blanc} /> : null}
@@ -103,7 +105,7 @@ export const Coche = memo(function Coche({ on, onPress, label, taille = 26 }) {
       accessibilityRole="checkbox"
       accessibilityState={{ checked: !!on }}
       accessibilityLabel={label}
-      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      hitSlop={{ top: 9, bottom: 9, left: 9, right: 9 }}
     >
       {contenu}
     </TouchableOpacity>
@@ -208,50 +210,59 @@ export const Visage = memo(function Visage({ n, on, taille = 40 }) {
   );
 });
 
-export const k = StyleSheet.create({
+export const k = creerStyles(() => ({
   carte: {
     backgroundColor: C.card,
     borderRadius: TAILLES.rayonCarte,
     borderWidth: 1,
     borderColor: C.border,
-    padding: 18,
-    marginBottom: 14,
+    padding: ESPACE.l,
+    marginBottom: ESPACE.m,
   },
-  titre: { fontFamily: SERIF, fontSize: 20, color: C.ink, marginBottom: 10 },
+  titre: {
+    fontWeight: '800',
+    fontStyle: 'italic',
+    fontSize: 20,
+    lineHeight: 28,
+    color: C.ink,
+    marginBottom: 12,
+  },
   etiquette: {
     fontSize: 12,
     fontWeight: '600',
     color: C.faint,
     letterSpacing: 0.6,
     textTransform: 'uppercase',
-    marginBottom: 6,
+    marginBottom: ESPACE.s,
   },
   bouton: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     backgroundColor: C.noir,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
     paddingHorizontal: 20,
   },
-  boutonPetit: { height: TAILLES.boutonPetit, borderRadius: 20, paddingHorizontal: 14 },
-  boutonBlanc: { backgroundColor: C.blanc, borderWidth: 1, borderColor: C.ink },
-  boutonTxt: { color: C.blanc, fontSize: 15, fontWeight: '600' },
+  boutonPetit: { height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, paddingHorizontal: ESPACE.l },
+  boutonBlanc: { backgroundColor: C.second, borderWidth: 1, borderColor: C.border },
+  boutonTxt: { color: C.blanc, ...TYPO.bouton },
   rond: {
     width: TAILLES.icone,
     height: TAILLES.icone,
-    borderRadius: 20,
+    borderRadius: TAILLES.icone / 2,
+    flexShrink: 0,
     borderWidth: 1,
     borderColor: C.borderInput,
-    backgroundColor: C.blanc,
+    backgroundColor: C.second,
     alignItems: 'center',
     justifyContent: 'center',
   },
   coche: {
-    borderWidth: 1.5,
-    borderColor: C.borderInput,
-    backgroundColor: C.blanc,
+    flexShrink: 0,
+    borderWidth: 2,
+    borderColor: C.caseVide,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -262,17 +273,18 @@ export const k = StyleSheet.create({
     backgroundColor: C.card,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 20,
-    padding: 3,
+    borderRadius: RAYON.segment,
+    padding: ESPACE.xs,
   },
-  segBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 17 },
+  segBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: RAYON.segmentInterieur },
   segOn: { backgroundColor: C.noir },
-  segTxt: { fontSize: 13, fontWeight: '600', color: C.muted },
+  segTxt: { ...TYPO.boutonPetit, color: C.muted },
   visage: {
     borderWidth: 1.5,
     borderColor: C.borderInput,
     alignItems: 'center',
-    backgroundColor: C.blanc,
+    flexShrink: 0,
+    backgroundColor: C.card,
   },
   oeil: { width: 3.5, height: 3.5, borderRadius: 2 },
-});
+}));

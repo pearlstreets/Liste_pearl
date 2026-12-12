@@ -37,7 +37,7 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
           {coche ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
         </View>
       </TouchableOpacity>
-      <View style={{ marginLeft: 10 }}>
+      <View style={{ marginLeft: 12 }}>
         <ProductImage uri={item.image} name={item.name || item.title} size={60} />
       </View>
       <View style={ps.ligneCorps}>
@@ -59,7 +59,7 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
           {onChanger ? (
             <TouchableOpacity onPress={onChanger} activeOpacity={0.85} style={ps.changer} accessibilityRole="button"
               accessibilityLabel={t('commande.changerProduit', { produit: nom })}>
-              <Text style={ps.changerTxt}>{t('commande.changer')}</Text>
+              <Text style={ps.changerTxt} numberOfLines={1}>{t('commande.changer')}</Text>
             </TouchableOpacity>
           ) : null}
         </View>

@@ -32,7 +32,7 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
               <Ionicons name="close" size={20} color={THEME.muted} />
             </TouchableOpacity>
           </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingVertical: 12 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 12 }}>
             {produits.map((p) => {
               const fait = !!ajoutes[String(p.id)];
               return (
@@ -53,7 +53,7 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
               );
             })}
           </ScrollView>
-          <View style={{ paddingHorizontal: 18, paddingTop: 4 }}>
+          <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
             <TouchableOpacity onPress={onFinaliser} activeOpacity={0.9} style={ps.btnNoir} accessibilityRole="button">
               <Text style={ps.btnNoirTxt} numberOfLines={1}>{t('commande.finaliserTotal', { total: totalLabel })}</Text>
             </TouchableOpacity>

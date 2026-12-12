@@ -1,11 +1,14 @@
 // Éléments communs des photos Pearl One : choix appareil / galerie, carte d'abonnement, messages d'erreur,
 // phrase de confidentialité. Boutons noirs ou blancs, jetons existants.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, Linking, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, Linking } from 'react-native';
 import { T } from '../theme';
+import { RAYON } from '../../ui/marche';
 import Bouton from '../demander/Bouton';
 import useT from '../useT';
 import { ouvrirPopupFormules } from '../../../services/pearlOne';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 export const ouvrirAbonnement = () => ouvrirPopupFormules('photo');
 
@@ -17,7 +20,7 @@ const ouvrirReglages = () => {
 
 export function Mention() {
   const t = useT();
-  return <Text style={s.mention}>{t('photo.confidentialite')}</Text>;
+  return <TexteEquilibre style={s.mention}>{t('photo.confidentialite')}</TexteEquilibre>;
 }
 
 /** Sans Pearl One : carte sobre qui mène à la page d'abonnement. */
@@ -25,8 +28,8 @@ export function CarteAbonnement({ texte, onSaisie }) {
   const t = useT();
   return (
     <View style={s.carte}>
-      <Text style={s.carteTitre}>{t('photo.abonnementTitre')}</Text>
-      <Text style={s.texte}>{texte}</Text>
+      <TexteEquilibre style={s.carteTitre}>{t('photo.abonnementTitre')}</TexteEquilibre>
+      <TexteEquilibre style={s.texte}>{texte}</TexteEquilibre>
       <View style={s.ligne}>
         <Bouton
           icon="sparkles-outline"
@@ -83,7 +86,7 @@ export function MessageErreur({ raison, onReessayer, onSaisie }) {
   const t = useT();
   return (
     <View style={s.carte} accessibilityLiveRegion="polite">
-      <Text style={s.texte}>{t(CLES_ERREUR[raison] || 'photo.erreur')}</Text>
+      <TexteEquilibre style={s.texte}>{t(CLES_ERREUR[raison] || 'photo.erreur')}</TexteEquilibre>
       <View style={s.ligne}>
         {raison === 'permission' ? (
           <Bouton icon="settings-outline" label={t('photo.reglages')} onPress={ouvrirReglages} />
@@ -104,7 +107,7 @@ export function MessageRefus({ mode, reponse, onReprendre, onSaisie }) {
   const phrase = reponse || t(mode === 'frigo' ? 'photo.refusFrigo' : 'photo.refusRepas');
   return (
     <View style={s.carte} accessibilityLiveRegion="polite">
-      <Text style={s.texte}>{phrase}</Text>
+      <TexteEquilibre style={s.texte}>{phrase}</TexteEquilibre>
       <View style={s.ligne}>
         <Bouton icon="camera-outline" label={t('photo.reprendre')} onPress={onReprendre} />
         {onSaisie ? (
@@ -122,25 +125,25 @@ export function LienTexte({ label, onPress }) {
       accessibilityRole="button"
       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
     >
-      <Text style={s.lien}>{label}</Text>
+      <Text style={s.lien} numberOfLines={1}>{label}</Text>
     </TouchableOpacity>
   );
 }
 
-const s = StyleSheet.create({
-  mention: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 14 },
+const s = creerStyles(() => ({
+  mention: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 16 },
   carte: {
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 16,
+    borderRadius: RAYON.carte,
     padding: 16,
     backgroundColor: T.card,
   },
-  carteTitre: { fontSize: 16, fontWeight: '700', color: T.ink, marginBottom: 6 },
+  carteTitre: { fontSize: 16, fontWeight: '700', color: T.ink, marginBottom: 8 },
   texte: { fontSize: 14, lineHeight: 20, color: T.ink },
-  ligne: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 14 },
-  espace: { marginLeft: 10 },
+  ligne: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 16 },
+  espace: { marginLeft: 12 },
   centre: { alignItems: 'center', paddingVertical: 28 },
-  muet: { marginTop: 10, fontSize: 13, color: T.muted },
-  lien: { fontSize: 13, color: T.muted, textDecorationLine: 'underline' },
-});
+  muet: { marginTop: 12, fontSize: 13, color: T.muted },
+  lien: { fontSize: 13, fontWeight: '600', color: T.brand, textDecorationLine: 'underline' },
+}));

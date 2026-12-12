@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter, StyleSheet, View } from 'react-native';
+import { DeviceEventEmitter, View } from 'react-native';
 import { useFocusEffect } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -10,6 +10,7 @@ import MenusScreen from "../components/menus/MenusScreen";
 import TabLabel from "../components/menus/TabLabel";
 import { THEME } from "../components/commun/theme";
 import { MARCHE } from "../components/ui/marche";
+import { SOMBRE } from "../components/ui/apparence";
 import { KEY_CART } from "../lib/constants";
 import AcheterScreen from "../screens/shop/AcheterScreen";
 import { ROUTE_ACHETER, ANCIENNES_ROUTES } from "./onglets";
@@ -27,6 +28,15 @@ const avecFilet = (Ecran) => function EcranProtege(props) {
 const ListeProtegee = avecFilet(ListScreen);
 const AcheterProtege = avecFilet(AcheterScreen);
 const MenusProtege = avecFilet(MenusScreen);
+// Panier et Profil reçoivent des props du navigateur : mémorisés, ils ne sont
+// plus redessinés à chaque rendu du navigateur (badge du panier qui change),
+// seulement quand isAuth ou onLogout changent.
+const PanierProtege = React.memo(function PanierProtege({ isAuth }) {
+  return <FiletErreur><CartScreen isAuth={isAuth} /></FiletErreur>;
+});
+const ProfilProtege = React.memo(function ProfilProtege({ onLogout, isAuth }) {
+  return <FiletErreur><FakeProfileScreen onLogout={onLogout} isAuth={isAuth} /></FiletErreur>;
+});
 
 // Anciens onglets 'products' et 'shops' : écrans cachés de la barre, qui ouvrent
 // aussitôt Acheter sur le bon segment (navigate('products') et navigate('shops')
@@ -96,27 +106,38 @@ export default function MainNavigator({ onLogout, isAuth }) {
         headerTitleAlign: "center",
         headerTitle: getTabName(route.name),
         tabBarLabel: ({ color, position }) => <TabLabel label={getTabName(route.name)} color={color} position={position} />,
-        tabBarActiveTintColor: MARCHE.terraDark,
-        tabBarInactiveTintColor: THEME.ink,
-        tabBarStyle: { height: 56 + insetBas, paddingTop: 8, paddingBottom: insetBas, backgroundColor: THEME.card, borderTopColor: THEME.border, borderTopWidth: StyleSheet.hairlineWidth },
+        tabBarActiveTintColor: SOMBRE ? MARCHE.accent : MARCHE.ink,
+        tabBarInactiveTintColor: MARCHE.muted,
+        tabBarIconStyle: { height: 32, minHeight: 32 },
+        tabBarStyle: { height: 64 + insetBas, paddingTop: 6, paddingBottom: insetBas, backgroundColor: MARCHE.ongletsFond, borderTopColor: MARCHE.ongletsContour, borderTopWidth: 1, elevation: 0 },
         tabBarIcon: ({ focused, color, size }) => {
           const iconSet = ICONS[route.name] || { focused:"ellipse", unfocused:"ellipse-outline" };
           const name = focused ? iconSet.focused : iconSet.unfocused;
-          // Onglet actif : petit point jaune au-dessus de l'icône, comme dans le logo.
+          // Onglet actif, même vert fluo que les boutons : en sombre l'icône et le
+          // libellé sont vert fluo (maquette) avec le petit point ; en clair, le vert
+          // fluo étant illisible en trait fin sur blanc, l'icône foncée est posée
+          // sur un rond vert fluo (choix du user le 12/12/2026), comme sur un bouton.
+          if (focused && !SOMBRE) {
+            return (
+              <View style={{ width: 32, height: 32, borderRadius: 16, flexShrink: 0, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name={name} size={20} color={MARCHE.surAccent} />
+              </View>
+            );
+          }
           return (
             <View style={{ alignItems: 'center' }}>
-              <Ionicons name={name} size={22} color={color} />
-              {focused ? <View style={{ position: 'absolute', top: -9, width: 5, height: 5, borderRadius: 2.5, backgroundColor: MARCHE.jaune }} /> : null}
+              <Ionicons name={name} size={24} color={color} />
+              {focused ? <View style={{ position: 'absolute', top: -9, width: 5, height: 5, borderRadius: 2.5, backgroundColor: MARCHE.accent }} /> : null}
             </View>
           );
         },
       })}
     >
       <Tab.Screen name="myList" component={ListeProtegee} options={{ headerShown: false }} />
-      <Tab.Screen name="cart" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.noir } }}>{() => <FiletErreur><CartScreen isAuth={isAuth} /></FiletErreur>}</Tab.Screen>
+      <Tab.Screen name="cart" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <PanierProtege isAuth={isAuth} />}</Tab.Screen>
       <Tab.Screen name="acheter" component={AcheterProtege} options={{ headerShown: false }} />
       <Tab.Screen name="menus" component={MenusProtege} options={{ headerShown: false }} />
-      <Tab.Screen name="profile" options={{ headerShown: false }}>{() => <FiletErreur><FakeProfileScreen onLogout={onLogout} isAuth={isAuth} /></FiletErreur>}</Tab.Screen>
+      <Tab.Screen name="profile" options={{ headerShown: false }}>{() => <ProfilProtege onLogout={onLogout} isAuth={isAuth} />}</Tab.Screen>
       <Tab.Screen name="products" component={AncienProduits} options={CACHE} />
       <Tab.Screen name="shops" component={AncienneBoutiques} options={CACHE} />
     </Tab.Navigator>

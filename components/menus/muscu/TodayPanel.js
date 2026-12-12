@@ -1,8 +1,10 @@
-// Onglet Séance de la section Muscu (design Atelier Vert) : bonjour, séance du jour en grand (ou celle en
+
+import { MARCHE } from '../../ui/marche';
+import { selonMode, creerStyles } from '../../ui/apparence';// Onglet Séance de la section Muscu (design Atelier Vert) : bonjour, séance du jour en grand (ou celle en
 // cours), semaine, repas après la séance et muscle le moins récupéré. Un jour de repos affiche à la place
 // un écran apaisant avec trois conseils de récupération. Rendu dans le ScrollView de MuscuScreen.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import {
@@ -16,11 +18,13 @@ import {
   InfoLine,
   clock,
 } from './kit';
+import { RAYON, TYPO, ESPACE } from '../../ui/marche';
 import { nextDay, estimateMinutes, trainingStats, dateKey } from '../../../lib/menus/muscuTraining';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
 import { restAdvice } from '../../../lib/menus/muscuMontee';
 import { WeekLine } from './MonteeCard';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const MEALS = ['petitdej', 'collation', 'dejeuner', 'pre', 'post', 'diner'];
 const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
@@ -54,11 +58,11 @@ const WeekStrip = ({ days, style }) => (
           style={[
             s.wkCap,
             d.state === 'done' && { backgroundColor: A.green, borderColor: A.green },
-            d.state === 'today' && { borderColor: A.ink, borderWidth: 2 },
+            d.state === 'today' && { borderColor: MARCHE.terra, borderWidth: 2 },
             d.state === 'rest' && { backgroundColor: A.rest, borderColor: A.rest },
           ]}
         >
-          {d.state === 'done' ? <Ionicons name="checkmark" size={18} color="#fff" /> : null}
+          {d.state === 'done' ? <Ionicons name="checkmark" size={18} color={MARCHE.surAccent} /> : null}
           {d.state === 'today' ? <View style={s.wkDot} /> : null}
         </View>
       </View>
@@ -222,8 +226,8 @@ function TodayPanelBody({ onOpenWorkout }) {
       <View>
         <ScreenTitle small title={hello} subtitle={t('muscu.av_today_helloSub')} style={s.title} />
         <HeroCard style={s.hero}>
-          <Text style={s.heroTitle}>{t('muscu.td_noProgram')}</Text>
-          <Text style={s.statUnit}>{t('muscu.td_noProgramHint')}</Text>
+          <TexteEquilibre style={s.heroTitle}>{t('muscu.td_noProgram')}</TexteEquilibre>
+          <TexteEquilibre style={s.statUnit}>{t('muscu.td_noProgramHint')}</TexteEquilibre>
           <View style={{ flex: 1 }} />
           <BlackButton white label={t('muscu.td_create')} onPress={() => regenerate()} />
         </HeroCard>
@@ -258,7 +262,7 @@ function TodayPanelBody({ onOpenWorkout }) {
           <View pointerEvents="none" style={s.panRing} />
           <Silhouette />
           <Text style={s.panLab}>{t('muscu.av_today_recovery')}</Text>
-          <Text style={s.panTitle}>{t('muscu.av_today_restTitle')}</Text>
+          <TexteEquilibre style={s.panTitle}>{t('muscu.av_today_restTitle')}</TexteEquilibre>
         </View>
         <Card style={s.tips}>
           <InfoLine
@@ -286,7 +290,7 @@ function TodayPanelBody({ onOpenWorkout }) {
             </Text>
           </View>
           <View style={s.chip}>
-            <Text style={s.chipTxt}>{t('muscu.av_today_min', { n: estimateMinutes(day) })}</Text>
+            <Text style={s.chipTxt} numberOfLines={1}>{t('muscu.av_today_min', { n: estimateMinutes(day) })}</Text>
           </View>
         </Card>
         <WeekStrip days={strip} style={s.strip} />
@@ -323,7 +327,7 @@ function TodayPanelBody({ onOpenWorkout }) {
       <WeekLine style={s.weekLine} />
       {tired.length ? (
         <View style={s.tired}>
-          <Text style={TYPE.small}>
+          <TexteEquilibre style={TYPE.small}>
             {advice.kind !== 'go'
               ? t(
                   advice.groups.length === 1
@@ -335,7 +339,7 @@ function TodayPanelBody({ onOpenWorkout }) {
                   muscles: tired.map((x) => muscleName(x.muscle)).join(', '),
                   h: Math.max(...tired.map((x) => x.hoursLeft)),
                 })}
-          </Text>
+          </TexteEquilibre>
           {altDay ? (
             <TextLink
               label={t('muscu.v2_insteadDo', { name: dayName(altDay) })}
@@ -349,10 +353,10 @@ function TodayPanelBody({ onOpenWorkout }) {
   );
 }
 
-const s = StyleSheet.create({
-  // Le conteneur parent pose 20 px : 4 px de plus donnent les 24 px de la maquette.
-  root: { marginHorizontal: 4 },
-  title: { marginTop: 14 },
+const s = creerStyles(() => ({
+  // Le conteneur parent pose déjà la marge d'écran de 20 px.
+  root: { marginHorizontal: 0 },
+  title: { marginTop: ESPACE.m },
   hero: { height: 280, marginTop: 16, justifyContent: 'space-between' },
   lab: { color: A.greenLight, fontSize: 15, fontWeight: '600' },
   heroTitle: {
@@ -371,10 +375,10 @@ const s = StyleSheet.create({
     letterSpacing: -1.2,
     fontVariant: ['tabular-nums'],
   },
-  statGap: { marginLeft: 22 },
+  statGap: { marginLeft: ESPACE.xl },
   statUnit: { color: A.greenLight, fontSize: 16, fontWeight: '500', marginLeft: 6 },
-  strip: { marginTop: 18 },
-  weekLine: { marginTop: 14 },
+  strip: { marginTop: ESPACE.l },
+  weekLine: { marginTop: ESPACE.m },
   wk: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   wkCol: { alignItems: 'center', alignSelf: 'flex-start', flex: 1, maxWidth: 44 },
   wkLab: { fontSize: 14, fontWeight: '600', color: A.muted },
@@ -385,26 +389,26 @@ const s = StyleSheet.create({
     flexShrink: 0,
     borderRadius: 16,
     marginTop: 8,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: A.line,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  wkDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: A.ink },
+  wkDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: MARCHE.terra },
   lines: { marginTop: 6 },
-  tired: { marginTop: 10 },
+  tired: { marginTop: ESPACE.m },
   tiredLink: { marginTop: 6 },
   // Jour de repos.
   restRoot: { paddingBottom: 24 },
   pan: {
     height: 170,
     marginTop: 16,
-    borderRadius: 28,
+    borderRadius: RAYON.carte,
     overflow: 'hidden',
-    backgroundColor: '#D8E8D0',
-    paddingHorizontal: 24,
-    paddingTop: 22,
+    backgroundColor: MARCHE.reussiFond,
+    paddingHorizontal: ESPACE.xl,
+    paddingTop: ESPACE.xl,
   },
   panGlow: {
     position: 'absolute',
@@ -413,7 +417,7 @@ const s = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: 130,
-    backgroundColor: 'rgba(190,240,170,0.55)',
+    backgroundColor: selonMode('rgba(190,240,170,0.55)', 'rgba(215,242,92,0.08)'),
   },
   panRing: {
     position: 'absolute',
@@ -423,7 +427,7 @@ const s = StyleSheet.create({
     height: 190,
     borderRadius: 95,
     borderWidth: 1.5,
-    borderColor: 'rgba(31,77,43,0.12)',
+    borderColor: MARCHE.border,
   },
   panLab: { color: A.greenText, fontSize: 14, fontWeight: '600' },
   panTitle: {
@@ -455,30 +459,30 @@ const s = StyleSheet.create({
     borderTopRightRadius: 60,
     backgroundColor: A.greenMid,
   },
-  tips: { marginTop: 14, paddingHorizontal: 20, paddingVertical: 0 },
+  tips: { marginTop: ESPACE.m, paddingHorizontal: ESPACE.l, paddingVertical: 0 },
   tipLine: { paddingHorizontal: 0 },
   next: {
-    marginTop: 14,
+    marginTop: ESPACE.m,
     height: 72,
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 0,
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACE.l,
   },
   nextName: { ...TYPE.title, fontSize: 18, marginTop: 3 },
   chip: {
-    height: 34,
-    paddingHorizontal: 14,
-    borderRadius: 17,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     backgroundColor: A.greenSoft,
     borderWidth: 1.5,
     borderColor: A.green,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chipTxt: { color: A.greenText, fontSize: 13, fontWeight: '700' },
-  anyway: { alignSelf: 'center', marginTop: 18 },
-});
+  chipTxt: { color: A.greenText, ...TYPO.boutonPetit },
+  anyway: { alignSelf: 'center', marginTop: ESPACE.l },
+}));
 
 export default function TodayPanel(props) {
   const rootRef = useRef(null);

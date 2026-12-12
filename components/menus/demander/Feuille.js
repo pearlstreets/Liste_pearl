@@ -15,6 +15,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, SERIF } from '../theme';
 import useT from '../useT';
+import { MARCHE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 // clavier : la feuille remonte au-dessus du clavier (feuilles avec champs de saisie).
 export default function Feuille({ visible, onClose, titre, children, pied, clavier }) {
@@ -30,9 +33,9 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
     >
       <View style={s.grab} />
       <View style={s.head}>
-        <Text style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
+        <TexteEquilibre style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
           {titre}
-        </Text>
+        </TexteEquilibre>
         <TouchableOpacity
           onPress={onClose}
           accessibilityRole="button"
@@ -83,13 +86,13 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
   );
 }
 
-const s = StyleSheet.create({
-  wrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
+const s = creerStyles(() => ({
+  wrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: MARCHE.voile },
   sheet: {
     backgroundColor: T.card,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingHorizontal: 18,
+    paddingHorizontal: 20,
     paddingTop: 8,
     maxHeight: '90%',
   },
@@ -99,25 +102,28 @@ const s = StyleSheet.create({
     height: 4,
     borderRadius: 2,
     backgroundColor: T.border,
-    marginBottom: 10,
+    marginBottom: 8,
   },
-  head: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  head: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   titre: {
     flex: 1,
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 20,
+    fontWeight: '800',
+    fontStyle: 'italic',
+    letterSpacing: -0.2,
+    lineHeight: 28,
     color: T.ink,
-    fontFamily: SERIF,
-    marginRight: 10,
+    marginRight: 12,
   },
   fermer: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    flexShrink: 0,
+    borderRadius: 22,
     backgroundColor: T.subtle,
     alignItems: 'center',
     justifyContent: 'center',
   },
   scroll: { flexGrow: 0, flexShrink: 1 },
   clavier: { maxHeight: '90%' },
-});
+}));

@@ -17,13 +17,14 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
-import { MARCHE, SERIF, TAILLES } from '../../../components/ui/marche';
+import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from '../../../components/ui/marche';
 import { THEME, INSET_BAS } from '../../../components/commun/theme';
 import { useCurrency } from '../../../components/commun/devise';
 import { ProductImage } from '../../../components/commun/ProductImage';
 import { sousCategorie } from '../../../lib/sousCategorie';
 import { optionEpuisee } from '../../../lib/variantes';
 import BoutonPanierFlottant from '../../cart/parcours/BoutonPanierFlottant';
+import { SqueletteRayons } from '../../../components/ui/squelettes/Acheter';
 import {
   listerRayons,
   filtrerParRayon,
@@ -39,6 +40,8 @@ import {
   useProduitsHabituels,
   ajouterProduit,
 } from './useRayons';
+import { creerStyles } from '../../../components/ui/apparence';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 export const PUCE_PREFERES = 'preferes';
 export const PUCE_TOUT = 'tout';
@@ -140,9 +143,9 @@ export default function RayonsScreen({
         {icone ? (
           <Ionicons
             name={on ? icone : `${icone}-outline`}
-            size={14}
-            color={on ? MARCHE.blanc : THEME.ink}
-            style={{ marginRight: 5 }}
+            size={16}
+            color={on ? MARCHE.surAccent : THEME.ink}
+            style={{ marginRight: 8 }}
           />
         ) : null}
         <Text style={[st.puceTxt, on && st.puceTxtOn]} numberOfLines={1}>
@@ -176,9 +179,9 @@ export default function RayonsScreen({
             </Text>
           ) : null}
           <View style={st.prixLigne}>
-            <Text style={st.prix}>{fmtPrice(Number(p.price) || 0)}</Text>
+            <Text style={st.prix} numberOfLines={1}>{fmtPrice(Number(p.price) || 0)}</Text>
             {p.promo && Number(p.basePrice) > Number(p.price) ? (
-              <Text style={st.prixBarre}>{fmtPrice(Number(p.basePrice))}</Text>
+              <Text style={st.prixBarre} numberOfLines={1}>{fmtPrice(Number(p.basePrice))}</Text>
             ) : null}
           </View>
           {auKg ? (
@@ -217,11 +220,11 @@ export default function RayonsScreen({
             hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
           >
             {enCours === p.cle ? (
-              <ActivityIndicator size="small" color={MARCHE.blanc} />
+              <ActivityIndicator size="small" color={MARCHE.surAccent} />
             ) : qte > 0 ? (
               <Text style={st.plusTxt}>{qte}</Text>
             ) : (
-              <Ionicons name="add" size={22} color={MARCHE.blanc} />
+              <Ionicons name="add" size={22} color={MARCHE.surAccent} />
             )}
           </TouchableOpacity>
         </View>
@@ -243,7 +246,7 @@ export default function RayonsScreen({
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               accessibilityRole="button"
             >
-              <Text style={st.lien}>{t('rayons.voirPlus')}</Text>
+              <Text style={st.lien} numberOfLines={1}>{t('rayons.voirPlus')}</Text>
             </TouchableOpacity>
           ) : null}
         </View>
@@ -254,11 +257,11 @@ export default function RayonsScreen({
       return (
         <View style={st.message}>
           <Ionicons name="sparkles-outline" size={20} color={THEME.ink} />
-          <Text style={st.messageTxt}>{item.texte}</Text>
+          <TexteEquilibre style={st.messageTxt}>{item.texte}</TexteEquilibre>
         </View>
       );
     }
-    return <Text style={st.vide}>{item.texte}</Text>;
+    return <TexteEquilibre style={st.vide}>{item.texte}</TexteEquilibre>;
   };
 
   const opts =
@@ -275,7 +278,7 @@ export default function RayonsScreen({
         >
           <Ionicons name="close" size={20} color={THEME.ink} />
         </TouchableOpacity>
-        <Text style={st.titreEcran}>{t('rayons.titre')}</Text>
+        <Text style={st.titreEcran} numberOfLines={1}>{t('rayons.titre')}</Text>
         <View style={{ width: TAILLES.icone }} />
       </View>
       <View style={st.recherche}>
@@ -320,16 +323,16 @@ export default function RayonsScreen({
         </ScrollView>
       </View>
       {chargement ? (
-        <ActivityIndicator style={{ marginTop: 40 }} color={THEME.ink} />
+        <SqueletteRayons />
       ) : erreur ? (
         <View style={st.centre}>
-          <Text style={st.vide}>{t('rayons.erreur')}</Text>
+          <TexteEquilibre style={st.vide}>{t('rayons.erreur')}</TexteEquilibre>
           <TouchableOpacity
             onPress={recharger}
             style={[st.btnBlanc, { marginTop: 12 }]}
             accessibilityRole="button"
           >
-            <Text style={st.btnBlancTxt}>{t('rayons.reessayer')}</Text>
+            <Text style={st.btnBlancTxt} numberOfLines={1}>{t('rayons.reessayer')}</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -345,9 +348,11 @@ export default function RayonsScreen({
           }}
           ListEmptyComponent={
             pret || puce !== PUCE_PREFERES ? (
-              <Text style={st.vide}>{t('rayons.aucunProduit')}</Text>
+              <TexteEquilibre style={st.vide}>{t('rayons.aucunProduit')}</TexteEquilibre>
             ) : (
-              <ActivityIndicator style={{ marginTop: 30 }} color={THEME.ink} />
+              <View style={{ marginHorizontal: -TAILLES.marge }}>
+                <SqueletteRayons nombre={5} />
+              </View>
             )
           }
           initialNumToRender={12}
@@ -401,18 +406,19 @@ export default function RayonsScreen({
   );
 }
 
-const st = StyleSheet.create({
+const st = creerStyles(() => ({
   ecran: { flex: 1, backgroundColor: THEME.bg },
   entete: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge,
     paddingTop: 8,
-    paddingBottom: 6,
+    paddingBottom: 8,
   },
   rond: {
     width: TAILLES.icone,
     height: TAILLES.icone,
+    flexShrink: 0,
     borderRadius: TAILLES.icone / 2,
     backgroundColor: THEME.card,
     borderWidth: 1,
@@ -420,15 +426,15 @@ const st = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titreEcran: { flex: 1, textAlign: 'center', fontFamily: SERIF, fontSize: 22, color: THEME.ink },
+  titreEcran: { flex: 1, textAlign: 'center', fontWeight: '700', fontSize: 22, color: THEME.ink },
   recherche: {
     flexDirection: 'row',
     alignItems: 'center',
     height: TAILLES.champ,
     marginHorizontal: TAILLES.marge,
-    marginTop: 6,
-    paddingHorizontal: 14,
-    borderRadius: TAILLES.champ / 2,
+    marginTop: 12,
+    paddingHorizontal: 16,
+    borderRadius: RAYON.champ,
     backgroundColor: THEME.card,
     borderWidth: 1,
     borderColor: THEME.borderInput,
@@ -439,16 +445,16 @@ const st = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     height: 36,
-    paddingHorizontal: 14,
-    borderRadius: 18,
+    paddingHorizontal: 16,
+    borderRadius: RAYON.puce,
     marginRight: 8,
     backgroundColor: THEME.card,
     borderWidth: 1,
     borderColor: THEME.border,
   },
-  puceOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  puceTxt: { fontSize: 13.5, fontWeight: '700', color: THEME.ink, maxWidth: 180 },
-  puceTxtOn: { color: MARCHE.blanc },
+  puceOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  puceTxt: { ...TYPO.boutonPetit, color: THEME.ink, maxWidth: 180 },
+  puceTxtOn: { color: MARCHE.surAccent },
   ligne: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -457,16 +463,18 @@ const st = StyleSheet.create({
     borderBottomColor: THEME.border,
   },
   corps: { flex: 1, marginLeft: 12 },
-  nom: { fontSize: 15, fontWeight: '700', color: THEME.ink, lineHeight: 20 },
+  nom: { fontSize: 16, fontWeight: '600', color: THEME.ink, lineHeight: 20 },
   marque: { fontSize: 12.5, color: THEME.muted, marginTop: 2 },
   format: { fontSize: 12.5, color: THEME.faint, marginTop: 1 },
   prixLigne: { flexDirection: 'row', alignItems: 'baseline', marginTop: 6 },
-  prix: { fontSize: 15.5, fontWeight: '800', color: THEME.ink },
+  prix: { fontSize: 15.5, fontWeight: '800', color: THEME.ink, flexShrink: 0, fontVariant: ['tabular-nums'] },
   prixBarre: {
     fontSize: 12.5,
     color: THEME.faint,
     textDecorationLine: 'line-through',
     marginLeft: 6,
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
   },
   unite: { fontSize: 11.5, color: THEME.faint, marginTop: 2 },
   actions: {
@@ -478,6 +486,7 @@ const st = StyleSheet.create({
   coeur: {
     width: 34,
     height: 34,
+    flexShrink: 0,
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
@@ -485,22 +494,23 @@ const st = StyleSheet.create({
   plus: {
     width: 38,
     height: 38,
+    flexShrink: 0,
     borderRadius: 19,
-    backgroundColor: MARCHE.noir,
+    backgroundColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
   },
-  plusQte: { backgroundColor: MARCHE.terra },
-  plusTxt: { color: MARCHE.blanc, fontWeight: '800', fontSize: 15 },
+  plusQte: { borderWidth: 2, borderColor: MARCHE.terra },
+  plusTxt: { color: MARCHE.surAccent, fontWeight: '800', fontSize: 15 },
   titreLigne: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 18,
+    marginTop: 24,
     marginBottom: 2,
   },
-  titre: { flex: 1, fontFamily: SERIF, fontSize: 18, color: THEME.ink },
+  titre: { flex: 1, fontWeight: '800', fontStyle: 'italic', fontSize: 20, lineHeight: 28, color: THEME.ink },
   surtitre: {
     fontSize: 12.5,
     fontWeight: '700',
@@ -509,32 +519,32 @@ const st = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
-  lien: { fontSize: 14, fontWeight: '700', color: THEME.terraDark, marginLeft: 10 },
+  lien: { fontSize: 15, fontWeight: '600', color: MARCHE.terra, marginLeft: 8, flexShrink: 0 },
   message: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: THEME.subtle,
     borderRadius: TAILLES.rayonCarte,
-    padding: 14,
+    padding: 16,
     marginTop: 4,
   },
-  messageTxt: { flex: 1, marginLeft: 10, fontSize: 14, color: THEME.ink, lineHeight: 20 },
-  vide: { textAlign: 'center', color: THEME.muted, fontSize: 14, marginTop: 30 },
+  messageTxt: { flex: 1, marginLeft: 12, fontSize: 14, color: THEME.ink, lineHeight: 20 },
+  vide: { textAlign: 'center', color: THEME.muted, fontSize: 14, marginTop: 32 },
   centre: { alignItems: 'center', paddingHorizontal: TAILLES.marge },
   btnBlanc: {
     height: TAILLES.boutonPetit,
-    borderRadius: TAILLES.boutonPetit / 2,
-    paddingHorizontal: 18,
-    backgroundColor: MARCHE.blanc,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
+    backgroundColor: MARCHE.second,
     borderWidth: 1,
     borderColor: THEME.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnBlancTxt: { fontSize: 14.5, fontWeight: '700', color: THEME.ink },
+  btnBlancTxt: { ...TYPO.boutonPetit, color: THEME.ink },
   fond: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(31,36,33,0.45)',
+    backgroundColor: MARCHE.voile,
     justifyContent: 'flex-end',
   },
   feuille: {
@@ -542,16 +552,16 @@ const st = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 18,
+    paddingTop: 16,
   },
-  feuilleTitre: { fontFamily: SERIF, fontSize: 19, color: THEME.ink },
+  feuilleTitre: { fontWeight: '700', fontSize: 19, color: THEME.ink },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: THEME.border,
   },
-  optionTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink, marginRight: 10 },
-});
+  optionTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink, marginRight: 12 },
+}));

@@ -6,6 +6,8 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { cartStyles } from "./cartStyles";
+import { MARCHE } from '../../components/ui/marche';
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo, notices, paid, onTrack }) => {
   const { t } = useTranslation();
@@ -36,7 +38,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
         {/* Header */}
         <View style={cartStyles.trackerHeader}>
           <View style={cartStyles.trackerHeaderRow}>
-            <Text style={cartStyles.trackerTitle}>{t('cart.orderTracking')}</Text>
+            <TexteEquilibre style={cartStyles.trackerTitle}>{t('cart.orderTracking')}</TexteEquilibre>
             <TouchableOpacity onPress={onCancel || onClose} activeOpacity={0.8} style={cartStyles.closeBtn}>
               <Ionicons name="close" size={20} color={THEME.muted} />
             </TouchableOpacity>
@@ -50,9 +52,9 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
             <Ionicons name="checkmark" size={50} color={THEME.terra} />
           </View>
           <Text style={cartStyles.etaCaption}>{t('cart.orderConfirmedTitle', 'Commande confirmée')}</Text>
-          <Text style={[cartStyles.stepLabel, cartStyles.stepLabelOff, { textAlign: 'center', marginTop: 6, paddingHorizontal: 34 }]}>
+          <TexteEquilibre style={[cartStyles.stepLabel, cartStyles.stepLabelOff, { textAlign: 'center', marginTop: 6, paddingHorizontal: 32 }]}>
             {isCollect ? t('cart.orderConfirmedCollectCart', 'Votre commande sera préparée pour le retrait. Suivez son statut dans Mes commandes, en haut du panier.') : t('cart.orderConfirmedDeliveryCart', 'Un livreur va prendre en charge votre commande. Suivez son statut dans Mes commandes, en haut du panier.')}
-          </Text>
+          </TexteEquilibre>
         </View>
 
         {/* Steps */}
@@ -60,7 +62,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
           {steps.map((step, i) => (
             <View key={i} style={cartStyles.stepItem}>
               <View style={[cartStyles.stepDot, i <= currentStep ? cartStyles.stepDotOn : cartStyles.stepDotOff]}>
-                <Ionicons name={step.icon} size={18} color={i <= currentStep ? '#fff' : THEME.faint} />
+                <Ionicons name={step.icon} size={18} color={i <= currentStep ? MARCHE.surAccent : THEME.faint} />
               </View>
               {i < steps.length - 1 && (
                 <View style={[cartStyles.stepConnector, { backgroundColor: i < currentStep ? THEME.terra : THEME.border }]} />
@@ -81,8 +83,8 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
             <Text style={cartStyles.trackerSummaryTitle}>{t('cart.summary')}</Text>
             {/* Écarts de stock à la création de la course : lignes neutres. */}
             {Array.isArray(notices) && notices.length ? (
-              <View style={{ marginBottom: 10 }}>
-                {notices.map((n, i) => <Text key={i} style={cartStyles.stockNotice}>{String(n)}</Text>)}
+              <View style={{ marginBottom: 12 }}>
+                {notices.map((n, i) => <TexteEquilibre key={i} style={cartStyles.stockNotice}>{String(n)}</TexteEquilibre>)}
               </View>
             ) : null}
             {(() => {
@@ -93,7 +95,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
                 grouped[shop].push(it);
               });
               return Object.entries(grouped).map(([shop, shopItems], si) => (
-                <View key={si} style={{ marginBottom: 10 }}>
+                <View key={si} style={{ marginBottom: 12 }}>
                   <View style={cartStyles.trackerShopRow}>
                     <Ionicons name="storefront" size={14} color={THEME.terra} />
                     <Text style={cartStyles.trackerShopName}>{shop === '__other__' ? t('cart.otherShop') : shop}</Text>
@@ -121,13 +123,13 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
         {/* Terminé — toujours disponible (la commande est déjà enregistrée) */}
         <View style={cartStyles.trackerFooter}>
           {typeof onTrack === 'function' ? (
-            <TouchableOpacity onPress={onTrack} activeOpacity={0.9} style={[cartStyles.ghostBtn, { flexDirection: 'row', marginBottom: 10 }]} accessibilityRole="button" accessibilityLabel={t('cart.trackMyOrder', 'Suivre ma commande')}>
-              <Ionicons name="navigate-outline" size={18} color="#1C1917" />
-              <Text style={[cartStyles.ghostBtnTxt, { marginLeft: 8 }]}>{t('cart.trackMyOrder', 'Suivre ma commande')}</Text>
+            <TouchableOpacity onPress={onTrack} activeOpacity={0.9} style={[cartStyles.ghostBtn, { flexDirection: 'row', marginBottom: 12 }]} accessibilityRole="button" accessibilityLabel={t('cart.trackMyOrder', 'Suivre ma commande')}>
+              <Ionicons name="navigate-outline" size={18} color={MARCHE.ink} />
+              <Text style={[cartStyles.ghostBtnTxt, { marginLeft: 8 }]} numberOfLines={1}>{t('cart.trackMyOrder', 'Suivre ma commande')}</Text>
             </TouchableOpacity>
           ) : null}
           <TouchableOpacity onPress={onClose} activeOpacity={0.9} style={cartStyles.primaryBtn} accessibilityRole="button" accessibilityLabel={t('cart.done')}>
-            <Ionicons name="checkmark-circle" size={20} color="#1C1917" />
+            <Ionicons name="checkmark-circle" size={20} color={MARCHE.ink} />
             <Text style={cartStyles.primaryBtnTxt}>{t('cart.done')}</Text>
           </TouchableOpacity>
         </View>

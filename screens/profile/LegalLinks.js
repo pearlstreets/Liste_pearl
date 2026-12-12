@@ -5,6 +5,7 @@ import { LEGAL_URLS } from "../../services/config";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { THEME } from "../../components/commun/theme";
 import { profStyles } from "./profStyles";
+import { MARCHE } from '../../components/ui/marche';
 
 // Pages légales publiques (politique de confidentialité, conditions d'utilisation), visibles avec ou sans compte.
 export default function LegalLinks() {
@@ -16,7 +17,7 @@ export default function LegalLinks() {
       <View style={profStyles.settingsCard}>
         <TouchableOpacity activeOpacity={0.8} accessibilityRole="link" onPress={() => ouvrir(LEGAL_URLS.privacy)} style={[profStyles.settingRow, profStyles.settingDivider]}>
           <View style={profStyles.settingIcon}>
-            <Ionicons name="shield-checkmark-outline" size={19} color="#1C1917" />
+            <Ionicons name="shield-checkmark-outline" size={19} color={MARCHE.ink} />
           </View>
           <View style={profStyles.settingBody}>
             <Text style={profStyles.settingLabel}>{t('profile.privacyPolicy', 'Politique de confidentialité')}</Text>
@@ -25,7 +26,7 @@ export default function LegalLinks() {
         </TouchableOpacity>
         <TouchableOpacity activeOpacity={0.8} accessibilityRole="link" onPress={() => ouvrir(LEGAL_URLS.terms)} style={profStyles.settingRow}>
           <View style={profStyles.settingIcon}>
-            <Ionicons name="document-text-outline" size={19} color="#1C1917" />
+            <Ionicons name="document-text-outline" size={19} color={MARCHE.ink} />
           </View>
           <View style={profStyles.settingBody}>
             <Text style={profStyles.settingLabel}>{t('profile.termsOfUse', "Conditions d'utilisation")}</Text>

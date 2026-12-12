@@ -8,6 +8,7 @@ import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { heureDebut } from './logique';
 import { ps } from './styles';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 // mention : texte affiché au-dessus des créneaux (horaires indicatifs) ;
 // messageVide : texte quand le jour n'a aucun créneau (sinon cart.noSlots).
@@ -32,14 +33,14 @@ export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, cr
         })}
       </ScrollView>
       {chargement ? (
-        <View style={{ paddingVertical: 22, alignItems: 'center' }}><ActivityIndicator color={THEME.ink} /></View>
+        <View style={{ paddingVertical: 24, alignItems: 'center' }}><ActivityIndicator color={THEME.ink} /></View>
       ) : !(creneaux || []).length ? (
-        <View style={{ paddingVertical: 18, alignItems: 'center' }}>
+        <View style={{ paddingVertical: 16, alignItems: 'center' }}>
           <Ionicons name="time-outline" size={26} color={THEME.faint} />
-          <Text style={[ps.sectionSub, { marginTop: 6, textAlign: 'center' }]}>{messageVide || t('cart.noSlots')}</Text>
+          <TexteEquilibre style={[ps.sectionSub, { marginTop: 6, textAlign: 'center' }]}>{messageVide || t('cart.noSlots')}</TexteEquilibre>
         </View>
       ) : (<>
-        {mention ? <Text style={[ps.sectionSub, { marginTop: 10 }]}>{mention}</Text> : null}
+        {mention ? <TexteEquilibre style={[ps.sectionSub, { marginTop: 8 }]}>{mention}</TexteEquilibre> : null}
         {periodes.map((p) => {
           const liste = creneaux.filter((c) => {
             const h = heureDebut(c);
@@ -54,7 +55,7 @@ export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, cr
                 return (
                   <TouchableOpacity key={c} activeOpacity={0.85} onPress={() => onCreneau(c)} style={[ps.creneau, on && ps.creneauOn]}
                     accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={c}>
-                    <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? MARCHE.noir : THEME.borderInput} />
+                    <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? MARCHE.terra : THEME.borderInput} />
                     <Text style={ps.creneauTxt}>{c}</Text>
                     <Text style={gratuit ? ps.creneauGratuit : ps.creneauPrix}>{gratuit ? t('cart.free') : prixLabel}</Text>
                   </TouchableOpacity>

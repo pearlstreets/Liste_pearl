@@ -1,14 +1,17 @@
 // Réglages de la section Muscu : rangées groupées avec un résumé d'une ligne, chacune ouvre une feuille
 // qui reprend les champs détaillés de la fiche (ProfileForm). Tout est facultatif.
 import React, { useCallback, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, TYPE, Sheet, BlackButton, ScreenTitle, ask } from './kit';
+import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { Fields, summary, useFmt } from './ProfileForm';
 import { hourLabel, clockLabel } from '../../../lib/menus/muscu';
 import { lieuAffiche } from '../../../lib/menus/sport';
 import MaterielManquant, { useSportPrefs } from './MaterielManquant';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 // Rangées : clé, rubrique de ProfileForm, partie des champs.
 const GROUPS = [
@@ -172,13 +175,13 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
           </View>
         </View>
       ))}
-      <Text style={s.note}>{t('muscu.av_hub_optional')}</Text>
+      <TexteEquilibre style={s.note}>{t('muscu.av_hub_optional')}</TexteEquilibre>
 
       <MaterielManquant profile={profile} t={t} />
 
       <Text style={s.grp}>{t('muscu.snd_about')}</Text>
       <View style={[s.list, s.about]}>
-        <Text style={s.rowS}>{t('muscu.snd_credits')}</Text>
+        <TexteEquilibre style={s.rowS}>{t('muscu.snd_credits')}</TexteEquilibre>
       </View>
 
       <Sheet
@@ -213,9 +216,9 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fill: { flex: 1 },
-  scroll: { paddingHorizontal: 24, paddingBottom: 60 },
+  scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 60 },
   back: { flexDirection: 'row', alignItems: 'center', height: 44, marginTop: 6 },
   backTxt: { fontSize: 15, fontWeight: '500', color: A.muted, marginLeft: 4 },
   grp: {
@@ -223,13 +226,13 @@ const s = StyleSheet.create({
     fontWeight: '600',
     color: A.muted,
     textTransform: 'uppercase',
-    marginTop: 20,
-    marginBottom: 8,
-    marginLeft: 4,
+    marginTop: ESPACE.xl,
+    marginBottom: ESPACE.s,
+    marginLeft: ESPACE.xs,
   },
   list: {
     backgroundColor: A.card,
-    borderRadius: 26,
+    borderRadius: RAYON.carte,
     overflow: 'hidden',
     shadowColor: A.shadow,
     shadowOpacity: 0.07,
@@ -241,13 +244,13 @@ const s = StyleSheet.create({
     minHeight: 70,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingLeft: 22,
-    paddingRight: 18,
+    paddingVertical: ESPACE.m,
+    paddingLeft: ESPACE.l,
+    paddingRight: ESPACE.l,
   },
   sep: { borderTopWidth: 1, borderTopColor: A.line },
   rowT: { ...TYPE.title },
   rowS: { ...TYPE.small, marginTop: 3 },
-  note: { ...TYPE.small, lineHeight: 20, marginTop: 18, marginHorizontal: 4 },
-  about: { paddingVertical: 16, paddingHorizontal: 22 },
-});
+  note: { ...TYPE.small, lineHeight: 20, marginTop: ESPACE.l, marginHorizontal: ESPACE.xs },
+  about: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
+}));

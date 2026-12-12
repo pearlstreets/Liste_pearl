@@ -20,9 +20,9 @@ import { autocorrectName } from '../utils/spellcheck';
 import SEARCH_MAP from '../data/search-map.json';
 import { libelleDetail } from '../lib/libelleDetail';
 import { Ionicons } from '@expo/vector-icons';
-import { MARCHE, ETATS, SERIF, TAILLES } from './ui/marche';
+import { MARCHE, ETATS, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
+import TexteEquilibre from './ui/TexteEquilibre';
 
-const BRAND = MARCHE.noir;
 
 const RptBtn = ({ onPress, onLongAction, style, children }) => {
   const ref = React.useRef(null);
@@ -267,18 +267,18 @@ const SearchItem = React.memo(
       <View
         style={{
           backgroundColor: hasQty ? MARCHE.subtle : MARCHE.card,
-          borderRadius: TAILLES.rayonCarte,
-          padding: 14,
+          borderRadius: RAYON.carte,
+          padding: 16,
           marginVertical: 6,
           borderWidth: hasQty ? 1.5 : 1,
-          borderColor: hasQty ? BRAND : MARCHE.border,
+          borderColor: hasQty ? MARCHE.terra : MARCHE.border,
         }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {(!hasQty && item.image) ? (
             <Image
               source={{ uri: item.image }}
-              style={{ width: 44, height: 44, borderRadius: 14, marginRight: 12, backgroundColor: MARCHE.subtle }}
+              style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 12, marginRight: 12, backgroundColor: MARCHE.subtle }}
               resizeMode="cover"
             />
           ) : (
@@ -286,6 +286,7 @@ const SearchItem = React.memo(
               style={{
                 width: 44,
                 height: 44,
+                flexShrink: 0,
                 borderRadius: 22,
                 backgroundColor: hasQty ? MARCHE.terraSoft : MARCHE.subtle,
                 alignItems: 'center',
@@ -300,21 +301,21 @@ const SearchItem = React.memo(
               )}
             </View>
           )}
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: MARCHE.ink }} numberOfLines={1}>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={{ fontSize: 16, fontWeight: '600', color: MARCHE.ink }} numberOfLines={1}>
               {translatedName}
             </Text>
             {!!translatedDetail && (
-              <Text style={{ fontSize: 12, color: MARCHE.muted, marginTop: 2 }} numberOfLines={1}>
+              <Text style={{ fontSize: 13, color: MARCHE.muted, marginTop: 2 }} numberOfLines={1}>
                 {translatedDetail}
               </Text>
             )}
             <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 8 }}>
-              <Text style={{ fontSize: 18, fontWeight: '700', color: MARCHE.ink }}>
+              <Text style={{ fontSize: 18, fontWeight: '700', color: MARCHE.ink, flexShrink: 0, fontVariant: ['tabular-nums'] }} numberOfLines={1}>
                 {formatPrice(item.price)}
               </Text>
               {!!item.unitPrice && (
-                <Text style={{ marginLeft: 8, color: MARCHE.faint }}>{item.unitPrice}</Text>
+                <Text style={{ marginLeft: 8, color: MARCHE.faint, flexShrink: 1 }} numberOfLines={1}>{item.unitPrice}</Text>
               )}
             </View>
           </View>
@@ -325,13 +326,14 @@ const SearchItem = React.memo(
               style={{
                 width: 32,
                 height: 32,
+                flexShrink: 0,
                 borderRadius: 16,
-                borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: '#FFFFFF',
+                borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Ionicons name="add" size={18} color={MARCHE.noir} />
+              <Ionicons name="add" size={18} color={MARCHE.ink} />
             </RptBtn>
           ) : (
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -342,6 +344,7 @@ const SearchItem = React.memo(
                   style={{
                     width: 32,
                     height: 32,
+                    flexShrink: 0,
                     borderRadius: 16,
                     borderWidth: 1.5,
                     borderColor: ETATS.erreur.texte,
@@ -349,7 +352,7 @@ const SearchItem = React.memo(
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name="trash-outline" size={16} color="#EF4444" />
+                  <Ionicons name="trash-outline" size={16} color={ETATS.erreur.texte} />
                 </RptBtn>
               ) : (
                 <RptBtn
@@ -358,6 +361,7 @@ const SearchItem = React.memo(
                   style={{
                     width: 32,
                     height: 32,
+                    flexShrink: 0,
                     borderRadius: 16,
                     borderWidth: 1.5,
                     borderColor: MARCHE.borderInput,
@@ -376,7 +380,10 @@ const SearchItem = React.memo(
                   marginHorizontal: 6,
                   minWidth: 18,
                   textAlign: 'center',
+                  flexShrink: 0,
+                  fontVariant: ['tabular-nums'],
                 }}
+                numberOfLines={1}
               >
                 {qty}
               </Text>
@@ -386,13 +393,14 @@ const SearchItem = React.memo(
                 style={{
                   width: 32,
                   height: 32,
+                  flexShrink: 0,
                   borderRadius: 16,
-                  borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: '#FFFFFF',
+                  borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Ionicons name="add" size={16} color={MARCHE.noir} />
+                <Ionicons name="add" size={16} color={MARCHE.ink} />
               </RptBtn>
             </View>
           )}
@@ -610,7 +618,7 @@ export default function SearchPopup({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={0}
       >
-        <View style={{ flex: 1, backgroundColor: 'rgba(46,28,18,0.45)' }}>
+        <View style={{ flex: 1, backgroundColor: MARCHE.voile }}>
           <TouchableWithoutFeedback onPress={handleCancel}>
             <View style={{ height: '10%' }} />
           </TouchableWithoutFeedback>
@@ -625,23 +633,27 @@ export default function SearchPopup({
             }}
           >
             {/* Header */}
-            <View style={{ paddingHorizontal: TAILLES.marge, paddingTop: 10 }}>
+            <View style={{ paddingHorizontal: TAILLES.marge, paddingTop: 8 }}>
               <View
                 style={{
                   flexDirection: 'row',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  marginBottom: 10,
+                  marginBottom: 12,
                 }}
               >
                 <Text
                   style={{
-                    fontFamily: SERIF,
+                    
                     color: MARCHE.ink,
-                    fontWeight: '600',
+                    fontWeight: '800',
+                    fontStyle: 'italic',
+                    letterSpacing: -0.2,
+                    lineHeight: 28,
                     fontSize: 20,
                     flexShrink: 1,
                   }}
+                  numberOfLines={1}
                 >
                   {shopName || t('searchPopup.title') || 'What do you need?'}
                 </Text>
@@ -676,8 +688,8 @@ export default function SearchPopup({
                   borderWidth: 1,
                   borderColor: MARCHE.borderInput,
                   height: TAILLES.champ,
-                  paddingHorizontal: 14,
-                  borderRadius: TAILLES.rayonCarte,
+                  paddingHorizontal: 16,
+                  borderRadius: RAYON.champ,
                   fontSize: 16,
                   color: MARCHE.ink,
                 }}
@@ -691,14 +703,14 @@ export default function SearchPopup({
               renderItem={renderItem}
               extraData={selectedItems}
               ListEmptyComponent={
-                <Text style={{ textAlign: 'center', color: MARCHE.faint, marginTop: 24 }}>
+                <TexteEquilibre style={{ textAlign: 'center', color: MARCHE.faint, marginTop: 24 }}>
                   {t('searchPopup.noResults') || 'No results'}
-                </Text>
+                </TexteEquilibre>
               }
               contentContainerStyle={{
                 paddingHorizontal: TAILLES.marge,
                 paddingBottom: 20,
-                paddingTop: 10,
+                paddingTop: 8,
               }}
               keyboardShouldPersistTaps="handled"
               style={{ flex: 1 }}
@@ -741,7 +753,10 @@ export default function SearchPopup({
                               fontWeight: '700',
                               color: MARCHE.ink,
                               marginRight: 8,
+                              flexShrink: 0,
+                              fontVariant: ['tabular-nums'],
                             }}
+                            numberOfLines={1}
                           >
                             {formatPrice(lineTotal)}
                           </Text>
@@ -753,6 +768,7 @@ export default function SearchPopup({
                                 style={{
                                   width: 28,
                                   height: 28,
+                                  flexShrink: 0,
                                   borderRadius: 14,
                                   borderWidth: 1.5,
                                   borderColor: ETATS.erreur.texte,
@@ -760,7 +776,7 @@ export default function SearchPopup({
                                   justifyContent: 'center',
                                 }}
                               >
-                                <Ionicons name="trash-outline" size={14} color="#EF4444" />
+                                <Ionicons name="trash-outline" size={14} color={ETATS.erreur.texte} />
                               </RptBtn>
                             ) : (
                               <RptBtn
@@ -769,6 +785,7 @@ export default function SearchPopup({
                                 style={{
                                   width: 28,
                                   height: 28,
+                                  flexShrink: 0,
                                   borderRadius: 14,
                                   borderWidth: 1.5,
                                   borderColor: MARCHE.borderInput,
@@ -787,7 +804,10 @@ export default function SearchPopup({
                                 marginHorizontal: 5,
                                 minWidth: 16,
                                 textAlign: 'center',
+                                flexShrink: 0,
+                                fontVariant: ['tabular-nums'],
                               }}
+                              numberOfLines={1}
                             >
                               {a.qty}
                             </Text>
@@ -797,13 +817,14 @@ export default function SearchPopup({
                               style={{
                                 width: 28,
                                 height: 28,
+                                flexShrink: 0,
                                 borderRadius: 14,
-                                borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: '#FFFFFF',
+                                borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card,
                                 alignItems: 'center',
                                 justifyContent: 'center',
                               }}
                             >
-                              <Ionicons name="add" size={14} color={MARCHE.noir} />
+                              <Ionicons name="add" size={14} color={MARCHE.ink} />
                             </RptBtn>
                           </View>
                         </View>
@@ -820,30 +841,30 @@ export default function SearchPopup({
                       paddingVertical: 6,
                     }}
                   >
-                    <Text style={{ fontSize: 14, fontWeight: '700', color: MARCHE.ink }}>
+                    <Text style={{ fontSize: 14, fontWeight: '700', color: MARCHE.ink }} numberOfLines={1}>
                       {t('counts.items', { count: selList.reduce((s, a) => s + a.qty, 0) })}
                     </Text>
-                    <Text style={{ fontSize: 15, fontWeight: '700', color: BRAND }}>
+                    <Text style={{ fontSize: 15, fontWeight: '700', color: MARCHE.terra, flexShrink: 0, fontVariant: ['tabular-nums'] }} numberOfLines={1}>
                       {formatPrice(selList.reduce((s, a) => s + a.item.price * a.qty, 0))}
                     </Text>
                   </View>
                 </View>
               )}
-              <View style={{ paddingHorizontal: TAILLES.marge, paddingVertical: 10 }}>
+              <View style={{ paddingHorizontal: TAILLES.marge, paddingVertical: 12 }}>
                 <TouchableOpacity
                   onPress={handleFinish}
                   activeOpacity={0.9}
                   style={{
-                    borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: '#FFFFFF',
+                    borderWidth: 1, borderColor: MARCHE.accent, backgroundColor: MARCHE.accent,
                     height: TAILLES.bouton,
-                    borderRadius: TAILLES.rayonBouton,
+                    borderRadius: RAYON.bouton,
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name="cart" size={18} color={MARCHE.noir} style={{ marginRight: 8 }} />
-                  <Text style={{ color: MARCHE.noir, fontWeight: '700', fontSize: 16 }}>
+                  <Ionicons name="cart" size={18} color={MARCHE.surAccent} style={{ marginRight: 8 }} />
+                  <Text style={{ color: MARCHE.surAccent, ...TYPO.bouton, flexShrink: 1 }} numberOfLines={1}>
                     {libelleValider || t('cart.addToCart') || 'Ajouter'} ({totalCount})
                   </Text>
                 </TouchableOpacity>

@@ -5,6 +5,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Platform, Linking } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { A } from './kit';
+import { RAYON, TYPO, ESPACE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
 
 // Fiche Pearl List dans les stores : identifiant App Store (eas.json, ascAppId) et paquet Android (app.json).
 const STORE = {
@@ -59,19 +61,19 @@ export default function SoundPills({ sound, prefs, ask, t, style, light }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   row: { flexDirection: 'row', alignItems: 'center', marginRight: 8 },
   btn: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 34,
-    paddingHorizontal: 12,
-    borderRadius: 17,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     backgroundColor: A.card,
-    marginLeft: 6,
+    marginLeft: ESPACE.s,
   },
   btnLight: { borderWidth: StyleSheet.hairlineWidth, borderColor: A.line },
-  off: { backgroundColor: 'rgba(255,255,255,0.55)' },
+  off: { opacity: 0.6 },
   none: { opacity: 0.55 },
-  txt: { marginLeft: 5, fontSize: 13, fontWeight: '700', color: A.ink },
-});
+  txt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
+}));

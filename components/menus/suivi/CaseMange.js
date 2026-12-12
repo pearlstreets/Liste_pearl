@@ -1,7 +1,7 @@
 // Case « Mangé » discrète d'une carte de repas (jour même et jours passés) : écrit dans MENUS_SUIVI avec la
 // même fonction que l'écran Aujourd'hui (basculerRepasPlan).
 import React, { memo, useEffect, useState } from 'react';
-import { Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import {
@@ -14,6 +14,7 @@ import {
   suiviEnMemoire,
 } from '../../../lib/menus/suivi';
 import { MARCHE } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
 
 const C = MARCHE || {};
 let lecture = null;
@@ -48,14 +49,14 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
       accessibilityRole="checkbox"
       accessibilityState={{ checked: on }}
       accessibilityLabel={t('suivi.mange')}
-      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+      hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
     >
       <Ionicons
         name={on ? 'checkmark-circle' : 'ellipse-outline'}
         size={16}
-        color={on ? C.ink : C.faint}
+        color={on ? C.terra : C.faint}
       />
-      <Text style={[s.txt, on && { color: C.ink }]}>{t('suivi.mange')}</Text>
+      <Text style={[s.txt, on && { color: C.ink }]} numberOfLines={1}>{t('suivi.mange')}</Text>
     </TouchableOpacity>
   );
 }
@@ -71,7 +72,7 @@ function CaseMange({ meal, recipe, title, side }) {
 
 export default memo(CaseMange);
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   case: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -82,4 +83,4 @@ const s = StyleSheet.create({
   },
   caseOn: {},
   txt: { fontSize: 13, color: C.faint, marginLeft: 5 },
-});
+}));

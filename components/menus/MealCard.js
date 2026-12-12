@@ -1,7 +1,7 @@
 // Carte d'un repas de la semaine : photo ronde, titre, temps, niveau de prix, calories, ingrédients
 // principaux, badges, et les gestes (remplacer, couverts, verrouiller, retirer = repas libre).
 import React, { memo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
@@ -10,6 +10,9 @@ import { Stepper } from './ui';
 import useT from './useT';
 import CaseMange from './suivi/CaseMange';
 import { langueEstRTL } from '../../lib/sensEcriture';
+import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -41,7 +44,7 @@ const Badge = ({ icon, label, tone }) => (
       <Ionicons
         name={icon}
         size={12}
-        color={tone === 'accent' ? T.brandDark : tone === 'info' ? '#1D4ED8' : T.ink}
+        color={tone === 'accent' ? T.brandDark : tone === 'info' ? ETATS.info.texte : T.ink}
         style={{ marginRight: 4 }}
       />
     ) : null}
@@ -49,7 +52,7 @@ const Badge = ({ icon, label, tone }) => (
       style={[
         s.badgeTxt,
         tone === 'accent' && { color: T.brandDark },
-        tone === 'info' && { color: '#1D4ED8' },
+        tone === 'info' && { color: ETATS.info.texte },
       ]}
       textBreakStrategy="simple"
     >
@@ -65,7 +68,7 @@ const Action = ({ icon, label, onPress, active, style }) => (
     accessibilityRole="button"
     style={[s.action, active && { backgroundColor: T.brandSoft }, style]}
   >
-    <Ionicons name={icon} size={17} color={active ? T.brandDark : T.ink} />
+    <Ionicons name={icon} size={16} color={active ? T.brandDark : T.ink} />
     <Text
       style={[s.actionTxt, active && { color: T.brandDark }]}
       numberOfLines={1}
@@ -115,15 +118,15 @@ function MealCard({
           <View style={s.freeIcon}>
             <Ionicons name="restaurant" size={24} color={T.brandDark} />
           </View>
-          <View style={{ flex: 1, marginLeft: 14 }}>
+          <View style={{ flex: 1, marginLeft: 12 }}>
             <Text style={s.slot}>{slotLabel}</Text>
-            <Text style={s.freeTitle}>{t('week.freeTitle')}</Text>
-            <Text style={s.freeText}>{t('week.freeText')}</Text>
+            <TexteEquilibre style={s.freeTitle}>{t('week.freeTitle')}</TexteEquilibre>
+            <TexteEquilibre style={s.freeText}>{t('week.freeText')}</TexteEquilibre>
           </View>
         </View>
         {Array.isArray(nearby) && nearby.length > 0 ? (
           <View style={s.nearby}>
-            <Text style={s.nearbyTitle}>{t('pearl.freeCta')}</Text>
+            <TexteEquilibre style={s.nearbyTitle}>{t('pearl.freeCta')}</TexteEquilibre>
             {nearby.map((sh) => (
               <TouchableOpacity
                 key={String(sh.id)}
@@ -152,7 +155,7 @@ function MealCard({
     return (
       <View style={[s.card, s.free, style]}>
         <Text style={s.slot}>{slotLabel}</Text>
-        <Text style={s.freeText}>{t(meal.recipeId ? 'week.unavailable' : 'week.noMeal')}</Text>
+        <TexteEquilibre style={s.freeText}>{t(meal.recipeId ? 'week.unavailable' : 'week.noMeal')}</TexteEquilibre>
         <View style={[s.actions, s.actionsFree]}>
           <Action icon="shuffle" label={t('week.change')} onPress={onChange} />
           <Action icon="restaurant-outline" label={t('week.free')} onPress={() => onFree(true)} />
@@ -176,7 +179,7 @@ function MealCard({
       >
         <RecipeVisual recipe={recipe} ingredients={ingredients} height={88} round />
         <View style={s.rowBody}>
-          <Text style={s.slot}>
+          <Text style={s.slot} numberOfLines={1}>
             {slotLabel} · {t('week.persons', { count: nPeople })}
           </Text>
           <Text style={s.title} numberOfLines={2}>
@@ -185,7 +188,7 @@ function MealCard({
           <View style={s.metaRow}>
             <View style={s.meta}>
               <Ionicons name="time-outline" size={14} color={T.muted} />
-              <Text style={s.metaTxt}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
+              <Text style={s.metaTxt} numberOfLines={1}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
             </View>
             {priceLevel && !left && !recipe.custom ? (
               <View style={s.meta} accessibilityLabel={t('parcours.priceLevel', { count: priceLevel })}>
@@ -198,7 +201,7 @@ function MealCard({
             {!recipe.custom ? (
               <View style={s.meta}>
                 <Ionicons name="flame-outline" size={14} color={T.muted} />
-                <Text style={s.metaTxt}>
+                <Text style={s.metaTxt} numberOfLines={1}>
                   {kcalShown} {t('kcal')}
                 </Text>
               </View>
@@ -259,7 +262,7 @@ function MealCard({
             accessibilityRole="button"
             accessibilityLabel={`${t('sides.add')} ${sideIdeaTitle}`}
           >
-            <Text style={s.sideAddTxt}>{t('sides.add')}</Text>
+            <Text style={s.sideAddTxt} numberOfLines={1}>{t('sides.add')}</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -280,7 +283,7 @@ function MealCard({
         </TouchableOpacity>
       ) : null}
       {/* Remplacer, couverts, verrouiller, retirer (repas libre) : toutes les actions de la carte. */}
-      <View style={s.actions}>
+      <View style={[s.actions, s.actionsCarte]}>
         <Action
           icon="shuffle"
           label={t('parcours.replace')}
@@ -331,11 +334,11 @@ function MealCard({
 
 export default memo(MealCard);
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    marginBottom: 16,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: T.border,
     ...T.shadow,
@@ -345,24 +348,24 @@ const s = StyleSheet.create({
   freeIcon: {
     width: 52,
     height: 52,
-    borderRadius: 16,
-    backgroundColor: '#fff',
+    borderRadius: RAYON.petit,
+    backgroundColor: MARCHE.card,
     borderWidth: 1, borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  freeTitle: { fontFamily: SERIF, fontSize: 18, fontWeight: '600', color: T.ink, marginTop: 2 },
+  freeTitle: { fontSize: 18, fontWeight: '700', color: T.ink, marginTop: 2 },
   freeText: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
   badges: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 12,
     marginTop: -4,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   row: { flexDirection: 'row', alignItems: 'center', padding: 12 },
-  rowBody: { flex: 1, marginLeft: 14 },
-  euros: { fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
+  rowBody: { flex: 1, minWidth: 0, marginLeft: 16 },
+  euros: { flexShrink: 0, fontVariant: ['tabular-nums'], fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
   priceLine: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
   mainIng: { fontSize: 13, color: T.faint, marginTop: 3 },
   people: { marginHorizontal: 4 },
@@ -371,8 +374,9 @@ const s = StyleSheet.create({
     height: TAILLES.boutonPetit,
     borderRadius: TAILLES.boutonPetit / 2,
     borderWidth: 1,
-    borderColor: T.border,
-    backgroundColor: '#fff',
+    borderColor: MARCHE.border,
+    backgroundColor: MARCHE.second,
+    flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
     marginHorizontal: 4,
@@ -397,34 +401,33 @@ const s = StyleSheet.create({
     letterSpacing: 0.5,
   },
   title: {
-    fontFamily: SERIF,
     fontSize: 17,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     marginTop: 3,
     lineHeight: 22,
   },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6 },
-  meta: { flexDirection: 'row', alignItems: 'center', marginRight: 14, marginBottom: 2 },
-  metaTxt: { fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 4 },
+  meta: { flexDirection: 'row', alignItems: 'center', marginRight: 12, marginBottom: 2 },
+  metaTxt: { flexShrink: 0, fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 4 },
   // prix : une seule ligne, qui se resserre au lieu de se couper en deux (arabe : montant + للشخص)
   metaPrix: { flexShrink: 1, maxWidth: '100%' },
   metaPrixTxt: { flexShrink: 1 },
-  nearby: { paddingTop: 10 },
+  nearby: { paddingTop: 12 },
   nearbyTitle: { fontSize: 13, fontWeight: '600', color: T.ink, marginBottom: 4 },
   nearbyRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#fff',
-    borderRadius: 16,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: T.border,
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     minHeight: TAILLES.boutonPetit,
-    marginTop: 6,
+    marginTop: 8,
   },
-  nearbyName: { flex: 1, fontSize: 14, fontWeight: '700', color: T.ink },
+  nearbyName: { flex: 1, ...TYPO.boutonPetit, color: T.ink },
   actions: { flexDirection: 'row', paddingHorizontal: 12, paddingBottom: 12, paddingTop: 2 },
   // carte libre : déjà 16 de marge intérieure, boutons alignés sur le texte
   actionsFree: {
@@ -438,32 +441,36 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 16,
-    marginBottom: 10,
+    marginBottom: 8,
   },
   sideLineTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: T.ink, marginLeft: 6 },
   sideAdd: {
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: 999,
-    minHeight: 30,
+    borderRadius: RAYON.puce,
+    minHeight: 36,
     justifyContent: 'center',
     paddingHorizontal: 12,
     marginLeft: 8,
   },
-  sideAddTxt: { fontSize: 13, fontWeight: '700', color: T.brandDark },
+  sideAddTxt: { ...TYPO.boutonPetit, color: T.brandDark },
   action: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
-    borderWidth: 1, borderColor: T.border,
+    backgroundColor: MARCHE.second,
+    borderWidth: 1, borderColor: MARCHE.border,
     height: TAILLES.boutonPetit,
-    borderRadius: TAILLES.boutonPetit / 2,
-    paddingHorizontal: 6,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 8,
     marginHorizontal: 4,
   },
-  // Remplacer garde la place de son libellé à côté du stepper et des boutons ronds.
-  actionReplace: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', paddingHorizontal: 10 },
-  actionTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginLeft: 6, flexShrink: 1 },
-});
+  // Rangée de la carte repas : tout centré en hauteur (stepper 32, boutons 44) ; si Remplacer n'a
+  // plus sa largeur minimale (petit écran, langue longue), il prend une rangée entière au-dessus.
+  actionsCarte: { flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
+  // Remplacer prend toute la place laissée par le stepper et les boutons ronds (flex: 1 de
+  // s.action : base 0, un flexBasis 'auto' y serait ignoré), jamais moins que son icône + libellé.
+  actionReplace: { minWidth: 104, paddingHorizontal: 8 },
+  actionTxt: { ...TYPO.boutonPetit, color: T.ink, marginLeft: 8, flexShrink: 1 },
+}));

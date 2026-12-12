@@ -1,11 +1,11 @@
 // Mode cuisine. Une recette : mode optimisé (KitchenMode, maquette v15). Cuisine en lot (guided) :
 // une étape à la fois, en grand, avec minuteurs, dans l'ordre calculé par la session.
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
-import { T, SERIF, TAILLES } from './theme';
+import { SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
 import useT from './useT';
@@ -20,6 +20,8 @@ import {
   scheduleCookAlarms,
   cancelCookAlarms,
 } from '../../services/cookAlerts';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // minuteurs de la cuisine en lot : alarmes à part de celles des recettes, fins gardées si l'app est tuée
 const LOT_GROUP = 'lot';
@@ -32,16 +34,16 @@ const lotSig = (steps) => {
   return `${steps.length}:${h}`;
 };
 
-// Mode cuisine en style Marché : fond sombre, textes crème, accents terracotta.
-const CREME = '#F7F1E8';
-const SECOND = '#D9BFAE';
-const AVENIR = '#5E4234';
-const CONTOUR = '#6E5143';
-const CARTE = '#4A2F21';
+// Mode cuisine en style Marché : fond sombre dans les deux modes, textes clairs, accent vert fluo.
+const CREME = '#F5F6F0';
+const SECOND = '#A9AEA4';
+const AVENIR = '#34373C';
+const CONTOUR = '#42464C';
+const CARTE = '#1E2024';
 
 // Bouton du mode cuisine : plein (fond blanc, texte noir) ou contour fin (texte crème), même hauteur.
 function CookButton({ label, icon, onPress, disabled, outline, style }) {
-  const color = outline ? CREME : MARCHE.noir;
+  const color = outline ? CREME : MARCHE.surAccent;
   return (
     <TouchableOpacity
       activeOpacity={0.85}
@@ -50,7 +52,7 @@ function CookButton({ label, icon, onPress, disabled, outline, style }) {
       accessibilityState={{ disabled: !!disabled }}
       style={[s.btn, outline ? s.btnOutline : s.btnFull, disabled && { opacity: 0.45 }, style]}
     >
-      {icon ? <Ionicons name={icon} size={19} color={color} style={{ marginRight: 8 }} /> : null}
+      {icon ? <Ionicons name={icon} size={18} color={color} style={{ marginRight: 8 }} /> : null}
       <Text
         style={[s.btnTxt, { color }]}
         numberOfLines={1}
@@ -236,7 +238,7 @@ function StepCook({ id, persons, onClose, guided }) {
             style={{ alignSelf: 'stretch' }}
           />
         ) : (
-          <Text style={s.stepTxt}>{t('cook.none')}</Text>
+          <TexteEquilibre style={s.stepTxt}>{t('cook.none')}</TexteEquilibre>
         )}
         <View style={{ height: 16 }} />
         <CookButton label={t('common.close')} onPress={onClose} style={{ alignSelf: 'stretch' }} />
@@ -293,7 +295,7 @@ function StepCook({ id, persons, onClose, guided }) {
             <Ionicons
               name={showIng ? 'list' : 'list-outline'}
               size={24}
-              color={showIng ? T.brand : CREME}
+              color={showIng ? MARCHE.accent : CREME}
             />
           </TouchableOpacity>
         )}
@@ -305,7 +307,7 @@ function StepCook({ id, persons, onClose, guided }) {
             style={[
               s.seg,
               i > 0 && { marginLeft: 4 },
-              { backgroundColor: i <= cur ? T.brand : AVENIR },
+              { backgroundColor: i <= cur ? MARCHE.accent : AVENIR },
             ]}
           />
         ))}
@@ -315,8 +317,8 @@ function StepCook({ id, persons, onClose, guided }) {
         <View style={s.running}>
           {others.map((k) => (
             <TouchableOpacity key={k} onPress={() => setIdx(k)} style={s.runPill}>
-              <Ionicons name="timer-outline" size={15} color={T.brand} />
-              <Text style={s.runTxt}>
+              <Ionicons name="timer-outline" size={16} color={MARCHE.accent} />
+              <Text style={s.runTxt} numberOfLines={1}>
                 {t('cook.stepShort', { n: k + 1 })} {fmt(timerOf(k).left)}
               </Text>
             </TouchableOpacity>
@@ -348,7 +350,7 @@ function StepCook({ id, persons, onClose, guided }) {
             })}
           </View>
         ) : null}
-        <Text style={s.stepTxt}>{isolerUnitesLatines(steps[cur], lang)}</Text>
+        <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(steps[cur], lang)}</TexteEquilibre>
         {tm ? (
           <View style={s.timer}>
             <View style={[s.ring, tm.left === 0 && !tm.endAt && s.ringDone]}>
@@ -361,7 +363,7 @@ function StepCook({ id, persons, onClose, guided }) {
             </View>
             <View style={s.timerBtns}>
               <CookButton
-                style={{ flex: 1, marginRight: 10 }}
+                style={{ flex: 1, marginRight: 12 }}
                 icon={tm.endAt ? 'pause' : 'play'}
                 label={
                   tm.endAt
@@ -387,7 +389,7 @@ function StepCook({ id, persons, onClose, guided }) {
       <View style={s.nav}>
         <CookButton
           outline
-          style={{ flex: 1, marginRight: 10 }}
+          style={{ flex: 1, marginRight: 12 }}
           icon="chevron-back"
           label={t('cook.prev')}
           disabled={cur === 0}
@@ -413,14 +415,14 @@ function StepCook({ id, persons, onClose, guided }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: MARCHE.nuit },
   top: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge - 8,
     paddingTop: 8,
-    paddingBottom: 10,
+    paddingBottom: 8,
   },
   x: {
     width: TAILLES.icone,
@@ -453,19 +455,19 @@ const s = StyleSheet.create({
     backgroundColor: CARTE,
     borderWidth: 1,
     borderColor: CONTOUR,
-    borderRadius: TAILLES.boutonPetit / 2,
-    paddingHorizontal: 14,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
     marginRight: 8,
     marginBottom: 8,
   },
-  runTxt: { fontSize: 13, fontWeight: '600', color: CREME, marginLeft: 6 },
-  body: { paddingHorizontal: TAILLES.marge, paddingTop: 24, paddingBottom: 30 },
-  stepTxt: { fontFamily: SERIF, fontSize: 24, lineHeight: 36, fontWeight: '400', color: CREME },
+  runTxt: { ...TYPO.boutonPetit, color: CREME, marginLeft: 8 },
+  body: { paddingHorizontal: TAILLES.marge, paddingTop: 24, paddingBottom: 32 },
+  stepTxt: { fontSize: 24, lineHeight: 36, fontWeight: '700', color: CREME },
   ingBox: {
     backgroundColor: CARTE,
     borderRadius: TAILLES.rayonCarte,
     padding: 16,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   ingTxt: { fontSize: 16, color: CREME, fontWeight: '600', lineHeight: 28 },
   timer: { marginTop: 32, alignItems: 'center' },
@@ -474,12 +476,12 @@ const s = StyleSheet.create({
     height: 200,
     borderRadius: 100,
     borderWidth: 6,
-    borderColor: T.brand,
+    borderColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 22,
+    paddingHorizontal: 24,
   },
-  ringDone: { backgroundColor: 'rgba(200, 98, 59, 0.22)' },
+  ringDone: { backgroundColor: 'rgba(215, 242, 92, 0.18)' },
   timerLabel: {
     fontSize: 12,
     fontWeight: '600',
@@ -499,22 +501,22 @@ const s = StyleSheet.create({
   timerBtns: { flexDirection: 'row', alignSelf: 'stretch', marginTop: 24 },
   btn: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnFull: { backgroundColor: MARCHE.blanc },
+  btnFull: { backgroundColor: MARCHE.accent },
   btnOutline: { borderWidth: 1, borderColor: CONTOUR, backgroundColor: 'transparent' },
-  btnTxt: { fontSize: 16, fontWeight: '600', textAlign: 'center' },
+  btnTxt: { ...TYPO.bouton, textAlign: 'center' },
   nav: {
     flexDirection: 'row',
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
-    paddingBottom: 14,
+    paddingBottom: 16,
     borderTopWidth: 1,
     borderTopColor: AVENIR,
     backgroundColor: MARCHE.nuit,
   },
-});
+}));

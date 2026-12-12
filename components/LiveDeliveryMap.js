@@ -4,12 +4,14 @@
 // alerte de proximité via le statut ('arrived'). react-native-maps est fourni
 // par Expo Go (SDK 54) → rendu OK en build natif ET en Go.
 import React, { useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, Platform } from 'react-native';
+import { View, Platform } from 'react-native';
 import MapView, { Marker, Polyline, PROVIDER_DEFAULT } from 'react-native-maps';
 import { Ionicons } from '@expo/vector-icons';
 import { cheminRestant } from '../lib/cheminRestant';
+import { MARCHE } from './ui/marche';
+import { creerStyles } from './ui/apparence';
+import TexteEquilibre from './ui/TexteEquilibre';
 
-const BRAND = '#1C1917';
 
 function num(v) {
   return typeof v === 'number' && !Number.isNaN(v) ? v : null;
@@ -79,29 +81,29 @@ export default function LiveDeliveryMap({ status, t }) {
       >
         {hasPickup && (
           <Marker coordinate={pickup} title={tr('tracking.pickup', 'Boutique')} anchor={{ x: 0.5, y: 0.5 }}>
-            <View style={[s.pin, { backgroundColor: '#fff', borderColor: BRAND }]}>
-              <Ionicons name="storefront" size={14} color={BRAND} />
+            <View style={[s.pin, { backgroundColor: MARCHE.card, borderColor: MARCHE.terra }]}>
+              <Ionicons name="storefront" size={14} color={MARCHE.terra} />
             </View>
           </Marker>
         )}
         {hasDropoff && (
           <Marker coordinate={dropoff} title={tr('tracking.you', 'Vous')} anchor={{ x: 0.5, y: 0.5 }}>
-            <View style={[s.pin, { backgroundColor: '#fff', borderColor: '#111' }]}>
-              <Ionicons name="home" size={14} color="#111" />
+            <View style={[s.pin, { backgroundColor: MARCHE.card, borderColor: MARCHE.terra }]}>
+              <Ionicons name="home" size={14} color={MARCHE.ink} />
             </View>
           </Marker>
         )}
         {hasDriver && (
           <Marker coordinate={driver} title={status?.driver_name || tr('tracking.driver', 'Livreur')} anchor={{ x: 0.5, y: 0.5 }}>
             <View style={[s.pin, s.driverPin]}>
-              <Ionicons name="bicycle" size={16} color="#1C1917" />
+              <Ionicons name="bicycle" size={16} color={MARCHE.ink} />
             </View>
           </Marker>
         )}
         {chemin && (
           <Polyline
             coordinates={chemin}
-            strokeColor={BRAND}
+            strokeColor={MARCHE.terra}
             strokeWidth={4}
             lineDashPattern={Platform.OS === 'ios' ? [0] : undefined}
           />
@@ -110,34 +112,34 @@ export default function LiveDeliveryMap({ status, t }) {
 
       {/* Bandeau ETA / proximité */}
       <View style={s.banner}>
-        <Ionicons name={arriving ? 'location' : 'time-outline'} size={18} color={BRAND} />
-        <Text style={s.bannerTxt}>
+        <Ionicons name={arriving ? 'location' : 'time-outline'} size={18} color={MARCHE.terra} />
+        <TexteEquilibre style={s.bannerTxt}>
           {arriving
             ? tr('tracking.arriving', 'Votre livreur est arrivé')
             : eta
               ? `${tr('tracking.eta', 'Arrivée estimée')} · ${eta}`
               : tr('tracking.onTheWay', 'En route vers vous')}
-        </Text>
+        </TexteEquilibre>
       </View>
     </View>
   );
 }
 
-const s = StyleSheet.create({
-  wrap: { borderRadius: 16, overflow: 'hidden', backgroundColor: '#e9eef0' },
+const s = creerStyles(() => ({
+  wrap: { borderRadius: 16, overflow: 'hidden', backgroundColor: MARCHE.subtle },
   map: { width: '100%', height: 200 },
   pin: {
     width: 30, height: 30, borderRadius: 15, borderWidth: 2,
     alignItems: 'center', justifyContent: 'center',
     shadowColor: '#000', shadowOpacity: 0, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 0,
   },
-  driverPin: { backgroundColor: '#FFFFFF', borderColor: '#fff', width: 34, height: 34, borderRadius: 17 },
+  driverPin: { backgroundColor: MARCHE.card, borderColor: MARCHE.card, width: 34, height: 34, borderRadius: 17 },
   banner: {
     position: 'absolute', left: 12, right: 12, bottom: 12,
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: 'rgba(255,255,255,0.96)', borderRadius: 12,
-    paddingHorizontal: 14, paddingVertical: 10,
+    backgroundColor: MARCHE.card, borderRadius: 12,
+    paddingHorizontal: 16, paddingVertical: 12,
     shadowColor: '#000', shadowOpacity: 0, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 0,
   },
-  bannerTxt: { fontWeight: '600', fontSize: 14, color: '#111', flex: 1 },
-});
+  bannerTxt: { fontWeight: '600', fontSize: 14, color: MARCHE.ink, flex: 1 },
+}));

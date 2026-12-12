@@ -6,18 +6,19 @@ import {
   Text,
   TouchableOpacity,
   ScrollView,
-  StyleSheet,
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from '../theme';
-import { MARCHE } from '../../ui/marche';
+import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { Sheet } from '../Sheets';
 import { GhostButton } from '../ui';
 import { IngredientThumb } from '../RecipeVisual';
 import { PhotoProduit, PetitBouton } from './ProduitLigne';
 import { offerId, productFormat } from '../../../lib/menus/pearl';
 import { formatEur } from '../../../lib/menus';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** Bouton plein noir (règle : boutons pleins noirs ou blancs). */
 export const BoutonNoir = memo(function BoutonNoir({ label, onPress, icon, disabled, style }) {
@@ -30,7 +31,7 @@ export const BoutonNoir = memo(function BoutonNoir({ label, onPress, icon, disab
       style={[s.noir, disabled && { opacity: 0.55 }, style]}
     >
       {icon ? (
-        <Ionicons name={icon} size={19} color={MARCHE.blanc} style={{ marginRight: 8 }} />
+        <Ionicons name={icon} size={18} color={MARCHE.blanc} style={{ marginRight: 8 }} />
       ) : null}
       <Text style={s.noirTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
         {label}
@@ -52,8 +53,8 @@ export const OffresSheet = memo(function OffresSheet({
   const { height } = useWindowDimensions();
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.titre}>{t('courses.offersTitle')}</Text>
-      <Text style={s.sous}>{t('courses.offersSub', { name })}</Text>
+      <TexteEquilibre style={s.titre}>{t('courses.offersTitle')}</TexteEquilibre>
+      <TexteEquilibre style={s.sous}>{t('courses.offersSub', { name })}</TexteEquilibre>
       <ScrollView style={{ maxHeight: height * 0.55 }} showsVerticalScrollIndicator={false}>
         {(sorted || []).map((o) => {
           const id = offerId(o);
@@ -110,8 +111,8 @@ export const BasiquesSheet = memo(function BasiquesSheet({
   const tous = lines.length > 0 && lines.every((l) => retires.has(l.key));
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.titre}>{t('courses.basicsTitle')}</Text>
-      <Text style={s.sous}>{t('courses.basicsSub')}</Text>
+      <TexteEquilibre style={s.titre}>{t('courses.basicsTitle')}</TexteEquilibre>
+      <TexteEquilibre style={s.sous}>{t('courses.basicsSub')}</TexteEquilibre>
       <ScrollView style={{ maxHeight: height * 0.45 }} showsVerticalScrollIndicator={false}>
         {lines.map((l) => {
           const off = retires.has(l.key);
@@ -120,7 +121,7 @@ export const BasiquesSheet = memo(function BasiquesSheet({
               <IngredientThumb
                 ingKey={String(l.key).split('|')[0]}
                 size={34}
-                style={{ marginRight: 10 }}
+                style={{ marginRight: 12 }}
               />
               <Text style={[s.nom, { flex: 1 }, off && s.barre]} numberOfLines={1}>
                 {nameOf(l.key)}
@@ -134,7 +135,7 @@ export const BasiquesSheet = memo(function BasiquesSheet({
           );
         })}
       </ScrollView>
-      <View style={{ marginTop: 14 }}>
+      <View style={{ marginTop: 12 }}>
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={onAll}
@@ -142,9 +143,9 @@ export const BasiquesSheet = memo(function BasiquesSheet({
           accessibilityRole="button"
           style={[s.blanc, tous && { opacity: 0.55 }]}
         >
-          <Text style={s.blancTxt}>{t('courses.removeAll')}</Text>
+          <Text style={s.blancTxt} numberOfLines={1}>{t('courses.removeAll')}</Text>
         </TouchableOpacity>
-        <View style={{ height: 10 }} />
+        <View style={{ height: 12 }} />
         <BoutonNoir icon="checkmark" label={t('courses.confirm')} onPress={onConfirm} />
       </View>
     </Sheet>
@@ -159,33 +160,33 @@ export const EconomieSheet = memo(function EconomieSheet({ amount, lang, t, onCl
         <View style={s.pastille}>
           <Ionicons name="pricetag" size={30} color={MARCHE.blanc} />
         </View>
-        <Text style={[s.titre, { textAlign: 'center', marginTop: 14 }]}>
+        <TexteEquilibre style={[s.titre, { textAlign: 'center', marginTop: 12 }]}>
           {t('courses.savedTitle', { amount: formatEur(amount, lang) })}
-        </Text>
-        <Text style={[s.sous, { textAlign: 'center' }]}>{t('courses.savedText')}</Text>
+        </TexteEquilibre>
+        <TexteEquilibre style={[s.sous, { textAlign: 'center' }]}>{t('courses.savedText')}</TexteEquilibre>
       </View>
       <BoutonNoir label={t('courses.savedCta')} onPress={onClose} style={{ marginTop: 8 }} />
     </Sheet>
   );
 });
 
-const s = StyleSheet.create({
-  titre: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: T.ink },
+const s = creerStyles(() => ({
+  titre: { fontSize: 20, fontWeight: '700', color: T.ink },
   sous: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   offre: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 10,
-    borderRadius: TAILLES.rayonCarte,
+    padding: 16,
+    borderRadius: RAYON.carte,
     borderWidth: 1,
     borderColor: T.border,
-    marginBottom: 8,
+    marginBottom: 12,
     backgroundColor: T.card,
   },
-  offreOn: { borderColor: MARCHE.noir, borderWidth: 2, padding: 9 },
+  offreOn: { borderColor: MARCHE.terra, borderWidth: 2, padding: 15 },
   nom: { fontSize: 15, fontWeight: '600', color: T.ink },
   meta: { fontSize: 12, color: T.muted, marginTop: 2 },
-  prix: { fontSize: 15, fontWeight: '700', color: T.ink, marginRight: 10 },
+  prix: { fontSize: 15, fontWeight: '700', color: T.ink, marginRight: 12 },
   radio: {
     width: 22,
     height: 22,
@@ -206,30 +207,31 @@ const s = StyleSheet.create({
   barre: { color: T.faint, textDecorationLine: 'line-through' },
   noir: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
+    borderRadius: RAYON.bouton,
     backgroundColor: MARCHE.noir,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
-  noirTxt: { color: MARCHE.blanc, fontSize: 16, fontWeight: '600', flexShrink: 1 },
+  noirTxt: { color: MARCHE.blanc, ...TYPO.bouton, flexShrink: 1 },
   blanc: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.rayonBouton,
-    backgroundColor: MARCHE.blanc,
+    borderRadius: RAYON.bouton,
+    backgroundColor: MARCHE.second,
     borderWidth: 1,
     borderColor: T.borderInput,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  blancTxt: { color: T.ink, fontSize: 16, fontWeight: '600' },
+  blancTxt: { color: T.ink, ...TYPO.bouton },
   pastille: {
     width: 72,
     height: 72,
+    flexShrink: 0,
     borderRadius: 36,
     backgroundColor: MARCHE.noir,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

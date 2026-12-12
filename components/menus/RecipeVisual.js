@@ -76,7 +76,9 @@ const RecipeVisual = memo(function RecipeVisual({
   const { source, onError } = useRecipePhoto(recipe);
   const shape = {
     height,
-    width: round ? height : undefined,
+    // Largeur toujours imposée : sans elle, dans un parent qui ne l'étire pas, le cadre se
+    // réduirait à l'icône et la photo n'en montrerait qu'une bande.
+    width: round ? height : '100%',
     borderRadius: round ? height / 2 : radius,
     borderTopLeftRadius: round ? height / 2 : radius,
     borderTopRightRadius: round ? height / 2 : radius,
@@ -104,7 +106,9 @@ const RecipeVisual = memo(function RecipeVisual({
           source={source}
           onError={onError}
           resizeMode="cover"
-          style={StyleSheet.absoluteFill}
+          // Taille du cadre imposée : une photo du paquet (require) porte sa taille naturelle
+          // (640 x 640), qui l'emporterait sur absoluteFill et la montrerait agrandie, coin haut-gauche.
+          style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
         />
       </View>
     );

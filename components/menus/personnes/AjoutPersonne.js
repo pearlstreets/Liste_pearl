@@ -22,6 +22,9 @@ import { cleanMember, memberWithMoi } from '../../../lib/menus/needs';
 import { moiFromMuscu } from '../../../lib/menus/muscu';
 import { nouvelIdMembre, prenomDe } from '../../../lib/menus/personnes';
 import { choisirPersonne } from './usePersonnes';
+import { MARCHE, RAYON, TAILLES } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 export default function AjoutPersonne({ p, onClose }) {
   const t = useT();
@@ -132,7 +135,7 @@ export default function AjoutPersonne({ p, onClose }) {
           {etape === 'liste' ? (
             <>
               <Titre>{t('personnes.ajouterTitre')}</Titre>
-              <Text style={s.aide}>{t('personnes.ajouterAide')}</Text>
+              <TexteEquilibre style={s.aide}>{t('personnes.ajouterAide')}</TexteEquilibre>
               <ScrollView style={s.liste} keyboardShouldPersistTaps="handled">
                 {p.candidats.map((x) => (
                   <TouchableOpacity
@@ -154,15 +157,15 @@ export default function AjoutPersonne({ p, onClose }) {
                   disabled={occupe}
                   accessibilityRole="button"
                 >
-                  <Ionicons name="add" size={20} color={C.ink} style={{ marginRight: 10 }} />
-                  <Text style={[s.ligneNom, { marginLeft: 0 }]}>{t('personnes.nouvelle')}</Text>
+                  <Ionicons name="add" size={20} color={C.ink} style={{ marginRight: 8 }} />
+                  <Text style={[s.ligneNom, { marginLeft: 0 }]} numberOfLines={1}>{t('personnes.nouvelle')}</Text>
                 </TouchableOpacity>
               </ScrollView>
             </>
           ) : (
             <>
               <Titre>{t('personnes.prenomTitre')}</Titre>
-              <Text style={s.aide}>{t('personnes.prenomAide')}</Text>
+              <TexteEquilibre style={s.aide}>{t('personnes.prenomAide')}</TexteEquilibre>
               <TextInput
                 value={nom}
                 onChangeText={(v) => {
@@ -182,7 +185,7 @@ export default function AjoutPersonne({ p, onClose }) {
                 label={t('personnes.valider')}
                 onPress={valider}
                 disabled={occupe}
-                style={{ marginTop: 14 }}
+                style={{ marginTop: 16 }}
               />
               <Bouton
                 blanc
@@ -192,14 +195,14 @@ export default function AjoutPersonne({ p, onClose }) {
                   setEtape('liste');
                 }}
                 disabled={occupe}
-                style={{ marginTop: 10 }}
+                style={{ marginTop: 12 }}
               />
             </>
           )}
           {erreur ? (
-            <Text style={s.erreur} accessibilityRole="alert">
+            <TexteEquilibre style={s.erreur} accessibilityRole="alert">
               {erreur}
-            </Text>
+            </TexteEquilibre>
           ) : null}
           {etape === 'liste' ? (
             <Bouton
@@ -215,19 +218,19 @@ export default function AjoutPersonne({ p, onClose }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   fond: { flex: 1, justifyContent: 'flex-end' },
-  voile: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.35)' },
+  voile: { ...StyleSheet.absoluteFillObject, backgroundColor: MARCHE.voile },
   feuille: {
     backgroundColor: C.card,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 20,
-    paddingTop: 22,
+    paddingTop: 24,
     maxHeight: '85%',
   },
   aide: { fontSize: 14, color: C.muted, lineHeight: 20, marginBottom: 8 },
-  liste: { flexGrow: 0, marginTop: 6 },
+  liste: { flexGrow: 0, marginTop: 8 },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -238,15 +241,15 @@ const s = StyleSheet.create({
   },
   ligneNom: { flex: 1, fontSize: 16, color: C.ink },
   champ: {
-    fontFamily: SERIF,
-    fontSize: 18,
+    
+    fontWeight: '700', fontSize: 18,
     color: C.ink,
     borderWidth: 1,
     borderColor: C.borderInput,
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    minHeight: 50,
+    borderRadius: RAYON.champ,
+    paddingHorizontal: 16,
+    minHeight: TAILLES.champ,
     marginTop: 8,
   },
-  erreur: { fontSize: 13.5, color: '#B42318', marginTop: 12, lineHeight: 19 },
-});
+  erreur: { fontSize: 13.5, color: MARCHE.danger, marginTop: 12, lineHeight: 19 },
+}));

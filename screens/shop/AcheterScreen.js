@@ -1,11 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { View, Text, TouchableOpacity, StyleSheet, DeviceEventEmitter } from "react-native";
+import { View, Text, TouchableOpacity, DeviceEventEmitter } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import Modal from "../../components/DeuxEcrans";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { TAILLES } from "../../components/ui/marche";
+import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { SEGMENT_COMPARER, SEGMENT_BOUTIQUES } from "../../app/onglets";
 import { peekShops, loadShops } from "../../lib/shopsCache";
@@ -14,6 +14,7 @@ import ProductsScreen from "./ProductsScreen";
 import ShopsScreen from "./ShopsScreen";
 import FavoritesScreen from "./FavoritesScreen";
 import RayonsScreen from "./rayons/RayonsScreen";
+import { creerStyles } from '../../components/ui/apparence';
 
 // Onglet « Acheter » : segment « Comparer ma liste » (ancien onglet Produits) /
 // « Boutiques » (ancien onglet Boutiques). Les deux écrans restent montés, seul
@@ -73,7 +74,7 @@ const AcheterScreen = () => {
     return (
       <TouchableOpacity activeOpacity={0.8} onPress={() => setSegment(valeur)} style={[styles.segBtn, on && styles.segBtnOn]}
         accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={libelle}>
-        <Ionicons name={on ? icone : `${icone}-outline`} size={16} color={on ? THEME.ink : THEME.muted} />
+        <Ionicons name={on ? icone : `${icone}-outline`} size={16} color={on ? MARCHE.surAccent : THEME.muted} />
         <Text style={[styles.segTxt, on && styles.segTxtOn]} numberOfLines={1}>{libelle}</Text>
       </TouchableOpacity>
     );
@@ -118,17 +119,17 @@ const AcheterScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
-  segment: { flex: 1, flexDirection: 'row', backgroundColor: THEME.subtle, borderRadius: TAILLES.rayonCarte, padding: 4 },
-  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: 12, paddingHorizontal: 6 },
-  segBtnOn: { backgroundColor: THEME.card, ...THEME.shadowSm, borderWidth: 1, borderColor: THEME.border },
-  segTxt: { fontSize: 13, fontWeight: '700', color: THEME.muted, marginLeft: 6, flexShrink: 1 },
-  segTxtOn: { color: THEME.ink },
-  favBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 10 },
+  segment: { flex: 1, flexDirection: 'row', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.segment, padding: 4 },
+  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 8 },
+  segBtnOn: { backgroundColor: MARCHE.accent },
+  segTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 8, flexShrink: 1 },
+  segTxtOn: { color: MARCHE.surAccent },
+  favBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 12 },
   pane: { flex: 1 },
   cache: { display: 'none' },
-});
+}));
 
 export default AcheterScreen;

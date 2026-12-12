@@ -10,6 +10,9 @@ import { Sheet } from './Sheets';
 import { settingsCounts } from '../../lib/menus/parcours';
 import { useMenus } from './MenusContext';
 import useT from './useT';
+import { MARCHE } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -77,7 +80,7 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
   };
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <Text style={s.sheetTitle}>{t(`parcours.sheet.${kind}`)}</Text>
+      <TexteEquilibre style={s.sheetTitle}>{t(`parcours.sheet.${kind}`)}</TexteEquilibre>
       <ScrollView
         style={{ maxHeight: 460 }}
         keyboardShouldPersistTaps="handled"
@@ -113,7 +116,7 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
         {kind === 'equipement' ? <EquipmentSection profile={profile} onChange={change} /> : null}
         {kind === 'repas' ? (
           <>
-            <Text style={s.hint}>{t('settings.mealsHint')}</Text>
+            <TexteEquilibre style={s.hint}>{t('settings.mealsHint')}</TexteEquilibre>
             <MealsSection profile={profile} onChange={change} />
           </>
         ) : null}
@@ -167,22 +170,22 @@ export const ComposingScreen = memo(function ComposingScreen({ profile }) {
   const t = useT();
   return (
     <View style={s.wait} accessibilityLiveRegion="polite">
-      <Text style={s.waitTitle}>{t('parcours.composingTitle')}</Text>
+      <TexteEquilibre style={s.waitTitle}>{t('parcours.composingTitle')}</TexteEquilibre>
       <Dots />
-      <SettingsBar profile={profile} style={{ marginTop: 28, alignSelf: 'stretch' }} />
-      <Text style={s.waitHint}>{t('parcours.composingHint')}</Text>
+      <SettingsBar profile={profile} style={{ marginTop: 24, alignSelf: 'stretch' }} />
+      <TexteEquilibre style={s.waitHint}>{t('parcours.composingHint')}</TexteEquilibre>
     </View>
   );
 });
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   bar: {
     flexDirection: 'row',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: TAILLES.rayonCarte,
-    paddingVertical: 10,
+    paddingVertical: 8,
   },
   cell: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 52 },
   cellSep: { borderLeftWidth: 1, borderLeftColor: T.border },
@@ -194,19 +197,20 @@ const s = StyleSheet.create({
     minWidth: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: T.noir,
+    flexShrink: 0,
+    backgroundColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  badgeTxt: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  badgeTxt: { color: MARCHE.surAccent, fontSize: 11, fontWeight: '700', fontVariant: ['tabular-nums'] },
   sheetTitle: {
-    fontFamily: SERIF,
+    
     fontSize: 22,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     marginTop: 4,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   hint: { fontSize: 13, color: T.muted, lineHeight: 18, marginBottom: 12 },
   wait: {
@@ -217,14 +221,14 @@ const s = StyleSheet.create({
     paddingHorizontal: TAILLES.marge,
   },
   waitTitle: {
-    fontFamily: SERIF,
+    
     fontSize: 26,
-    fontWeight: '600',
+    fontWeight: '700',
     color: T.ink,
     textAlign: 'center',
     lineHeight: 32,
   },
-  waitHint: { fontSize: 14, color: T.muted, textAlign: 'center', marginTop: 14, lineHeight: 20 },
-  dots: { flexDirection: 'row', marginTop: 18 },
+  waitHint: { fontSize: 14, color: T.muted, textAlign: 'center', marginTop: 16, lineHeight: 20 },
+  dots: { flexDirection: 'row', marginTop: 16 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: T.brand, marginHorizontal: 5 },
-});
+}));

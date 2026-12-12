@@ -1,7 +1,7 @@
 // Fiche sportive de la section Muscu. Première fois : parcours guidé en 5 étapes (vous, objectif, matériel,
 // semaine et horaires, récapitulatif). Modification : les mêmes rubriques en cartes repliables.
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { Card, T, MARCHE, keyboardDone } from './kit';
@@ -47,6 +47,9 @@ import {
 } from '../../../lib/menus/sport';
 import CorpsCliquable, { MAX_FOCUS_CORPS } from './CorpsCliquable';
 import { useSportPrefs } from './MaterielManquant';
+import { ETATS, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
+import { selonMode, creerStyles } from '../../ui/apparence';
+import TexteEquilibre from '../../ui/TexteEquilibre';
 
 export const parseNum = (txt, min, max) => {
   const brut = String(txt).replace(',', '.').trim();
@@ -175,9 +178,9 @@ const Label = ({ children, first }) => (
 const Hint = ({ children, warn, style }) => (
   <View style={[s.hintRow, style]}>
     {warn ? (
-      <Ionicons name="alert-circle" size={16} color="#C77700" style={{ marginRight: 6 }} />
+      <Ionicons name="alert-circle" size={16} color={ETATS.alerte.texte} style={{ marginRight: 6 }} />
     ) : null}
-    <Text style={[s.hint, warn && s.hintWarn]}>{children}</Text>
+    <TexteEquilibre style={[s.hint, warn && s.hintWarn]}>{children}</TexteEquilibre>
   </View>
 );
 const Wrap = ({ children }) => <View style={s.wrap}>{children}</View>;
@@ -277,7 +280,7 @@ const KgList = ({ list, onChange, fmt, placeholder, addLabel }) => {
           accessibilityLabel={addLabel}
           style={[s.addBtn, n == null && { opacity: 0.4 }]}
         >
-          <Ionicons name="add" size={22} color="#fff" />
+          <Ionicons name="add" size={22} color={MARCHE.surAccent} />
         </TouchableOpacity>
       </View>
       {n === undefined ? (
@@ -293,8 +296,8 @@ const StepHead = ({ icon, title, sub }) => (
       <Ionicons name={icon} size={20} color={T.brandDark} />
     </View>
     <View style={{ flex: 1 }}>
-      <Text style={s.headTitle}>{title}</Text>
-      {sub ? <Text style={s.headSub}>{sub}</Text> : null}
+      <TexteEquilibre style={s.headTitle}>{title}</TexteEquilibre>
+      {sub ? <TexteEquilibre style={s.headSub}>{sub}</TexteEquilibre> : null}
     </View>
   </View>
 );
@@ -377,7 +380,7 @@ const GoalFields = ({ v, onPatch, t, part }) => {
                 key={g}
                 label={t(`muscu.goal_${g}`)}
                 on={v.goal === g}
-                onPress={() => onPatch({ goal: g })}
+                onPress={() => onPatch({ goal: g, goalChosen: true })}
               />
             ))}
           </Wrap>
@@ -488,7 +491,7 @@ const HomeInventory = ({ v, onPatch, t, fmt }) => {
       />
       {home.halteres === 'fixes' ? (
         <>
-          <Hint style={{ marginBottom: 10 }}>{t('muscu.pf2_fixesHint')}</Hint>
+          <Hint style={{ marginBottom: ESPACE.m }}>{t('muscu.pf2_fixesHint')}</Hint>
           <KgList
             list={home.fixes || []}
             onChange={(fixes) => set({ fixes })}
@@ -537,7 +540,7 @@ const HomeInventory = ({ v, onPatch, t, fmt }) => {
       {usesPlates ? (
         <>
           <Label>{t('muscu.pf2_plates')}</Label>
-          <Hint style={{ marginTop: 0, marginBottom: 10 }}>{t('muscu.pf2_platesHint')}</Hint>
+          <Hint style={{ marginTop: 0, marginBottom: ESPACE.m }}>{t('muscu.pf2_platesHint')}</Hint>
           <View style={s.plateGrid}>
             {PLATE_SIZES.map((kg) => {
               const n = plateN(kg);
@@ -608,15 +611,15 @@ export const RepereSemaine = ({ v, t, style }) => {
     : t('muscu.minutes', { n: min });
   return (
     <View style={[s.repere, style]}>
-      <Text style={s.repereT}>{t('muscu.sp_temps_total', { duree })}</Text>
-      <Text style={s.repereS}>
+      <TexteEquilibre style={s.repereT}>{t('muscu.sp_temps_total', { duree })}</TexteEquilibre>
+      <TexteEquilibre style={s.repereS}>
         {t('muscu.sp_temps_detail', { s: tps.seances, n: tps.parSeance })}
-      </Text>
-      <Text style={[s.repereS, { marginTop: 8 }]}>
+      </TexteEquilibre>
+      <TexteEquilibre style={[s.repereS, { marginTop: 8 }]}>
         {d.visible
           ? t('muscu.sp_delai', { a: d.force[0], b: d.force[1], c: d.visible[0], d: d.visible[1] })
           : t('muscu.sp_delai_maintien', { a: d.force[0], b: d.force[1] })}
-      </Text>
+      </TexteEquilibre>
     </View>
   );
 };
@@ -793,8 +796,8 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
             />
           </LineRow>
           <View style={[s.sleepPill, sleep < 7 && s.sleepPillWarn]}>
-            <Ionicons name="moon-outline" size={16} color={sleep < 7 ? '#C77700' : T.brandDark} />
-            <Text style={[s.sleepTxt, sleep < 7 && { color: '#8A5300' }]}>
+            <Ionicons name="moon-outline" size={16} color={sleep < 7 ? ETATS.alerte.texte : T.brandDark} />
+            <Text style={[s.sleepTxt, sleep < 7 && { color: ETATS.alerte.texte }]}>
               {t('muscu.pf2_sleep', { n: sleep })}
             </Text>
           </View>
@@ -802,7 +805,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
           {lateHint}
 
           <Wrap>
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: ESPACE.m }}>
               <Chip
                 icon={hasWork ? 'checkmark' : 'briefcase-outline'}
                 label={t('muscu.pf2_work')}
@@ -861,11 +864,11 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                   >
                     <Ionicons
                       name={on ? 'checkmark-circle' : 'time-outline'}
-                      size={20}
-                      color={on ? '#fff' : T.brandDark}
-                      style={{ marginRight: 10 }}
+                      size={18}
+                      color={on ? MARCHE.surAccent : T.brandDark}
+                      style={{ marginRight: ESPACE.s }}
                     />
-                    <Text style={[s.bestTxt, on && { color: '#fff' }]}>
+                    <Text style={[s.bestTxt, on && { color: MARCHE.surAccent }]}>
                       {t(`muscu.pf2_why_${b.why}`, { h: h2(b.hour) })}
                     </Text>
                   </TouchableOpacity>
@@ -1004,7 +1007,7 @@ function Wizard({ v, onPatch, onDone, doneLabel, t, fmt, days, onStep }) {
                 <View style={s.recapIcon}>
                   <Ionicons name={STEP_ICON[k]} size={17} color={T.brandDark} />
                 </View>
-                <View style={{ flex: 1, marginRight: 10 }}>
+                <View style={{ flex: 1, marginRight: ESPACE.m }}>
                   <Text style={s.recapTitle}>{t(`muscu.pf2_s_${k}`)}</Text>
                   <Text style={s.recapSub}>{summary(k, v, t, fmt)}</Text>
                 </View>
@@ -1031,9 +1034,9 @@ function Wizard({ v, onPatch, onDone, doneLabel, t, fmt, days, onStep }) {
             icon="barbell-outline"
             disabled={!muscuComplete(v)}
             onPress={onDone}
-            style={{ marginTop: 18 }}
+            style={{ marginTop: ESPACE.l }}
           />
-          <View style={{ marginTop: 10 }}>
+          <View style={{ marginTop: ESPACE.m }}>
             <GhostButton
               label={t('muscu.pf2_back')}
               icon="arrow-back"
@@ -1063,7 +1066,7 @@ function Wizard({ v, onPatch, onDone, doneLabel, t, fmt, days, onStep }) {
           </View>
         </View>
       )}
-      {!ok ? <Text style={s.missing}>{t('muscu.pf2_required')}</Text> : null}
+      {!ok ? <TexteEquilibre style={s.missing}>{t('muscu.pf2_required')}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -1089,7 +1092,7 @@ function Accordion({ v, onPatch, onDone, doneLabel, t, fmt, days }) {
               <View style={s.headIcon}>
                 <Ionicons name={STEP_ICON[k]} size={20} color={T.brandDark} />
               </View>
-              <View style={{ flex: 1, marginRight: 10 }}>
+              <View style={{ flex: 1, marginRight: ESPACE.m }}>
                 <Text style={s.headTitle}>{t(`muscu.pf2_s_${k}`)}</Text>
                 {!on ? (
                   <Text style={s.recapSub} numberOfLines={1}>
@@ -1114,7 +1117,7 @@ function Accordion({ v, onPatch, onDone, doneLabel, t, fmt, days }) {
         onPress={onDone}
         style={{ marginTop: 8 }}
       />
-      {!ok ? <Text style={s.missing}>{t('muscu.missing')}</Text> : null}
+      {!ok ? <TexteEquilibre style={s.missing}>{t('muscu.missing')}</TexteEquilibre> : null}
     </View>
   );
 }
@@ -1128,11 +1131,9 @@ const ProfileForm = memo(function ProfileForm({ v, onPatch, onDone, doneLabel, w
 
 export default ProfileForm;
 
-const AMBRE_SOFT = '#FFF4E0';
-
-const s = StyleSheet.create({
-  card: { borderRadius: 20, padding: 20 },
-  head: { flexDirection: 'row', alignItems: 'center', marginBottom: 18 },
+const s = creerStyles(() => ({
+  card: { borderRadius: RAYON.carte, padding: ESPACE.l },
+  head: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.l },
   headIcon: {
     width: 42,
     height: 42,
@@ -1144,14 +1145,14 @@ const s = StyleSheet.create({
   },
   headTitle: { fontSize: 18, fontWeight: '800', color: T.ink },
   headSub: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
-  label: { fontSize: 14, fontWeight: '700', color: T.ink, marginTop: 22, marginBottom: 10 },
+  label: { fontSize: 14, fontWeight: '700', color: T.ink, marginTop: ESPACE.xl, marginBottom: ESPACE.m },
   subTitle: { fontSize: 16, fontWeight: '800', color: T.ink, marginBottom: 12 },
   hintRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 },
   hint: { flex: 1, fontSize: 13, color: T.muted, lineHeight: 18 },
-  hintWarn: { color: '#8A5300' },
+  hintWarn: { color: ETATS.alerte.texte },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  numRow: { flexDirection: 'row', marginHorizontal: -5 },
-  numCol: { flex: 1, paddingHorizontal: 5 },
+  numRow: { flexDirection: 'row', marginHorizontal: -6 },
+  numCol: { flex: 1, paddingHorizontal: 6 },
   numWrap: { justifyContent: 'center' },
   numField: { textAlign: 'center', fontSize: 17, fontWeight: '600' },
   numUnit: { position: 'absolute', right: 16, fontSize: 15, color: T.muted },
@@ -1159,69 +1160,69 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 14,
+    marginTop: ESPACE.m,
   },
-  lineLabel: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginRight: 10 },
-  seg: { flexDirection: 'row', backgroundColor: T.subtle, borderRadius: 16, padding: 4 },
+  lineLabel: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginRight: ESPACE.m },
+  seg: { flexDirection: 'row', backgroundColor: T.subtle, borderRadius: RAYON.segment, padding: ESPACE.xs },
   segBtn: {
     flex: 1,
-    minHeight: 46,
-    borderRadius: 12,
+    minHeight: TAILLES.boutonPetit,
+    borderRadius: RAYON.segmentInterieur,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
     paddingVertical: 6,
   },
   segOn: {
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     shadowColor: '#000',
     shadowOpacity: 0.08,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  segTxt: { fontSize: 13, fontWeight: '600', color: T.muted, textAlign: 'center', lineHeight: 16 },
+  segTxt: { ...TYPO.boutonPetit, color: T.muted, textAlign: 'center', lineHeight: 18 },
   segTxtOn: { color: T.ink, fontWeight: '700' },
   segTag: { fontSize: 12, fontWeight: '500', color: T.muted, marginTop: 2, textAlign: 'center' },
   repere: {
     backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: MARCHE.border,
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    marginTop: 14,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: ESPACE.l,
+    paddingVertical: ESPACE.l,
+    marginTop: ESPACE.m,
   },
   repereT: { fontSize: 16, fontWeight: '600', color: MARCHE.ink },
   repereS: { fontSize: 13, lineHeight: 18, color: MARCHE.muted, marginTop: 3 },
   mChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 40,
-    paddingHorizontal: 14,
-    borderRadius: 999,
+    height: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: T.border,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     marginRight: 8,
     marginBottom: 8,
   },
-  mDot: { width: 8, height: 8, borderRadius: 4, marginRight: 7 },
-  mTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
+  mDot: { width: 8, height: 8, borderRadius: 4, marginRight: ESPACE.s },
+  mTxt: { ...TYPO.boutonPetit, color: T.ink },
   kgChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 38,
-    paddingLeft: 14,
-    paddingRight: 8,
-    borderRadius: 999,
+    height: 36,
+    paddingLeft: ESPACE.m,
+    paddingRight: ESPACE.s,
+    borderRadius: RAYON.puce,
     backgroundColor: T.brandSoft,
     marginRight: 8,
     marginBottom: 8,
   },
-  kgTxt: { fontSize: 14, fontWeight: '700', color: T.brandDark, marginRight: 6 },
+  kgTxt: { ...TYPO.boutonPetit, color: T.brandDark, marginRight: 6 },
   addRow: { flexDirection: 'row', alignItems: 'center' },
-  addField: { flex: 1, marginRight: 10 },
+  addField: { flex: 1, marginRight: ESPACE.m },
   addBtn: {
     width: 48,
     height: 48,
@@ -1230,20 +1231,20 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  homeBox: { marginTop: 22, paddingTop: 20, borderTopWidth: 1, borderTopColor: T.border },
-  plateGrid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -5 },
-  plateCell: { width: '50%', padding: 5 },
+  homeBox: { marginTop: ESPACE.xl, paddingTop: 20, borderTopWidth: 1, borderTopColor: T.border },
+  plateGrid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
+  plateCell: { width: '50%', padding: 6 },
   plate: {
-    borderRadius: 16,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: T.border,
     paddingVertical: 12,
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
   },
   plateOn: { borderColor: MARCHE.vert, backgroundColor: T.brandSoft },
   plateKg: { fontSize: 15, fontWeight: '800', color: T.ink, marginBottom: 8 },
-  previewBox: { marginTop: 22, borderRadius: 16, backgroundColor: T.brandSoft, padding: 16 },
+  previewBox: { marginTop: ESPACE.xl, borderRadius: RAYON.petit, backgroundColor: T.brandSoft, padding: ESPACE.l },
   previewTitle: { fontSize: 14, fontWeight: '800', color: T.brandDark, marginBottom: 8 },
   loadLine: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 4 },
   loadTxt: { flex: 1, fontSize: 14, color: T.ink, lineHeight: 20 },
@@ -1254,39 +1255,39 @@ const s = StyleSheet.create({
     borderRadius: 21,
     borderWidth: 1,
     borderColor: T.border,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
   dayOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  dayTxt: { fontSize: 15, fontWeight: '700', color: T.muted, textTransform: 'uppercase' },
-  dayTxtOn: { color: '#fff' },
+  dayTxt: { ...TYPO.boutonPetit, color: T.muted, textTransform: 'uppercase' },
+  dayTxtOn: { color: MARCHE.surAccent },
   sleepPill: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    marginTop: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
+    marginTop: ESPACE.m,
+    paddingHorizontal: ESPACE.m,
+    paddingVertical: ESPACE.s,
+    borderRadius: RAYON.puce,
     backgroundColor: T.brandSoft,
   },
-  sleepPillWarn: { backgroundColor: AMBRE_SOFT },
-  sleepTxt: { marginLeft: 6, fontSize: 14, fontWeight: '700', color: T.brandDark },
+  sleepPillWarn: { backgroundColor: selonMode('#FFF4E0', '#3A2A10') },
+  sleepTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: T.brandDark },
   best: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 50,
-    paddingHorizontal: 14,
-    borderRadius: 16,
+    minHeight: TAILLES.bouton,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: T.border,
-    backgroundColor: '#fff',
-    marginBottom: 8,
+    backgroundColor: MARCHE.card,
+    marginBottom: ESPACE.m,
   },
   bestOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   bestTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink },
-  progress: { marginBottom: 14 },
+  progress: { marginBottom: ESPACE.m },
   progressBars: { flexDirection: 'row', marginHorizontal: -3 },
   progressBar: {
     flex: 1,
@@ -1295,22 +1296,22 @@ const s = StyleSheet.create({
     marginHorizontal: 3,
     backgroundColor: T.border,
   },
-  progressOn: { backgroundColor: MARCHE.vert },
+  progressOn: { backgroundColor: MARCHE.accent },
   progressTxt: { fontSize: 13, fontWeight: '700', color: T.muted, marginTop: 8 },
-  navRow: { flexDirection: 'row', alignItems: 'center', marginTop: 18 },
+  navRow: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.l },
   backBtn: {
     width: 52,
     height: 52,
     borderRadius: 26,
     borderWidth: 1,
     borderColor: T.borderInput,
-    backgroundColor: '#fff',
+    backgroundColor: MARCHE.card,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10,
+    marginRight: ESPACE.m,
   },
-  missing: { fontSize: 13, color: T.muted, textAlign: 'center', marginTop: 10 },
-  recapRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14 },
+  missing: { fontSize: 13, color: T.muted, textAlign: 'center', marginTop: ESPACE.s },
+  recapRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.m },
   recapSep: { borderTopWidth: 1, borderTopColor: T.border },
   recapIcon: {
     width: 34,
@@ -1327,4 +1328,4 @@ const s = StyleSheet.create({
   accCard: { marginBottom: 12, paddingVertical: 16 },
   accHead: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   accBody: { marginTop: 8 },
-});
+}));
