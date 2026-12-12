@@ -45,6 +45,30 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Écran d'attente de la composition : affiché au moins ce temps, pour ne pas clignoter.
 const WAIT_MIN_MS = 900;
+// « Annuler » proposé 8 s après une recomposition ou un repas remplacé.
+const UNDO_MS = 8000;
+
+/** Bandeau « Semaine recomposée · Annuler » : en bas de l'écran (au-dessus des onglets), 8 s. */
+function UndoToast({ message, actionLabel, onUndo }) {
+  return (
+    <View style={s.undo} accessibilityLiveRegion="polite" accessibilityRole="alert">
+      <Text style={s.undoTxt} numberOfLines={2}>
+        {message}
+      </Text>
+      <TouchableOpacity
+        onPress={onUndo}
+        style={s.undoBtn}
+        accessibilityRole="button"
+        accessibilityLabel={actionLabel}
+        hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+      >
+        <Text style={s.undoBtnTxt} numberOfLines={1}>
+          {actionLabel}
+        </Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -168,6 +192,39 @@ export default function WeekScreen({
     return promosReperees(choisirPourAchat(m.activeLines || [], pearlShops));
   }, [plan, pearlShops, m.activeLines]);
   const [swapKey, setSwapKey] = useState(null);
+  // Plan d'avant une recomposition ou un remplacement : « Annuler » le rétablit tel quel pendant 8 s.
+  const [undo, setUndo] = useState(null);
+  const swapBase = useRef(null);
+  const offerUndo = useCallback(
+    (prev, msgKey) => {
+      if (prev && Array.isArray(prev.meals)) setUndo({ prev, msg: t(msgKey), at: Date.now() });
+    },
+    [t]
+  );
+  useEffect(() => {
+    if (!undo) return undefined;
+    const id = setTimeout(() => setUndo(null), UNDO_MS);
+    return () => clearTimeout(id);
+  }, [undo]);
+  const onUndo = useCallback(async () => {
+    const prev = undo && undo.prev;
+    setUndo(null);
+    if (prev) await m.restorePlan(prev);
+  }, [undo, m]);
+  // Recomposer la même semaine, avec « Annuler ».
+  const regenerate = useCallback(async () => {
+    const prev = m.plan;
+    const next = await m.generate();
+    if (next && prev && next.weekStart === prev.weekStart)
+      offerUndo(prev, 'recettesPlus.undo.recomposed');
+  }, [m, offerUndo]);
+  const openSwap = useCallback(
+    (key) => {
+      swapBase.current = m.plan;
+      setSwapKey(key);
+    },
+    [m.plan]
+  );
   // Réglage ouvert depuis la barre (foyer, regime, gouts, equipement) ou les repas de la semaine (repas).
   const [settingsKind, setSettingsKind] = useState(null);
   // Écran d'attente : suit `busy` (composition en cours), gardé WAIT_MIN_MS au minimum.
@@ -354,12 +411,14 @@ export default function WeekScreen({
   const onReplace = useCallback(async () => {
     if (replacing) return;
     setReplacing(true);
+    const prev = m.plan;
     try {
-      await m.replaceUnsuitable();
+      const n = await m.replaceUnsuitable();
+      if (n > 0) offerUndo(prev, 'recettesPlus.undo.replaced');
     } finally {
       setReplacing(false);
     }
-  }, [m, replacing]);
+  }, [m, replacing, offerUndo]);
 
   const send = useCallback(async () => {
     if (sending) return;
@@ -573,7 +632,7 @@ export default function WeekScreen({
                 )
         }
         onOpen={() => onOpenRecipe(meal.recipeId, meal.key)}
-        onChange={() => setSwapKey(meal.key)}
+        onChange={() => openSwap(meal.key)}
         onLock={() => m.toggleLock(meal.key)}
         onFree={(free) => m.setFree(meal.key, free)}
         nearby={meal.free ? nearby : undefined}
@@ -649,7 +708,7 @@ export default function WeekScreen({
             <RoundIcon
               name="refresh"
               label={t('week.regenerate')}
-              onPress={() => m.generate()}
+              onPress={regenerate}
               color={T.brandDark}
             />
           </View>
@@ -940,12 +999,18 @@ export default function WeekScreen({
         </View>
       </View>
 
-      {swapKey ? <SwapSheet mealKey={swapKey} onClose={() => setSwapKey(null)} /> : null}
+      {swapKey ? (
+        <SwapSheet
+          mealKey={swapKey}
+          onClose={() => setSwapKey(null)}
+          onSwapped={() => offerUndo(swapBase.current, 'recettesPlus.undo.swapped')}
+        />
+      ) : null}
       {settingsKind ? (
         <SettingsSheet
           kind={settingsKind}
           onClose={() => setSettingsKind(null)}
-          onRegenerate={() => m.generate()}
+          onRegenerate={regenerate}
         />
       ) : null}
       {waiting ? <ComposingScreen profile={m.profile} /> : null}
@@ -956,8 +1021,16 @@ export default function WeekScreen({
           onClose={() => setBudgetAsk(false)}
           onUpdate={() => {
             setBudgetAsk(false);
-            m.generate();
+            regenerate();
           }}
+        />
+      ) : null}
+      {undo && !waiting ? (
+        <UndoToast
+          key={undo.at}
+          message={undo.msg}
+          actionLabel={t('recettesPlus.undo.action')}
+          onUndo={onUndo}
         />
       ) : null}
       {added ? (
@@ -974,6 +1047,32 @@ export default function WeekScreen({
 }
 
 const s = creerStyles(() => ({
+  undo: {
+    position: 'absolute',
+    left: TAILLES.marge,
+    right: TAILLES.marge,
+    bottom: 12,
+    minHeight: 52,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: MARCHE.ink,
+    borderRadius: RAYON.carte,
+    paddingLeft: 16,
+    paddingRight: 4,
+    shadowColor: '#000',
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 6,
+  },
+  undoTxt: { flex: 1, color: MARCHE.bg, fontSize: 14, fontWeight: '600', paddingVertical: 12 },
+  undoBtn: { minHeight: 44, minWidth: 44, paddingHorizontal: 14, justifyContent: 'center' },
+  undoBtnTxt: {
+    color: MARCHE.bg,
+    fontSize: 14,
+    fontWeight: '800',
+    textDecorationLine: 'underline',
+  },
   nextBox: {
     backgroundColor: MARCHE.card,
     borderWidth: 1,

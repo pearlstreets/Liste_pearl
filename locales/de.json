@@ -3927,6 +3927,58 @@
         "reduction": "Mitgliederrabatt in Geschäften",
         "rencontres": "Pearl Meet, Begegnungen"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Woche neu zusammengestellt",
+        "replaced": "Mahlzeiten ersetzt",
+        "swapped": "Mahlzeit ersetzt",
+        "action": "Rückgängig"
+      },
+      "shared": {
+        "unsuitable": "Nicht passend für Ihren Haushalt: {{list}}",
+        "confirmTitle": "Vor dem Hinzufügen",
+        "confirmText": "Diese Mahlzeit passt nicht zu den Allergien oder Ernährungsweisen Ihres Haushalts ({{list}}). Trotzdem hinzufügen?"
+      },
+      "discover": {
+        "easy": "Einfach"
+      },
+      "sub": {
+        "button": "Ersetzen",
+        "replaced": "Ersetzt",
+        "a11y": "{{name}} ersetzen",
+        "title": "Ersetzen: {{name}}",
+        "text": "Gängige Alternativen, Menge für dieses Rezept neu berechnet.",
+        "ratio": "{{pct}} % der Menge",
+        "reset": "Zurück zu: {{name}}"
+      },
+      "carnets": {
+        "button": "Sammlungen",
+        "title": "Sammlungen",
+        "all": "Alle",
+        "sheetTitle": "Zu einer Sammlung hinzufügen",
+        "sheetText": "Ordnen Sie Ihre Favoriten nach Anlass.",
+        "placeholder": "Neue Sammlung, z. B. Abendessen mit Gästen",
+        "create": "Sammlung erstellen",
+        "exists": "Diese Sammlung gibt es bereits.",
+        "full": "Höchstzahl an Sammlungen erreicht.",
+        "deleteTitle": "Sammlung löschen?",
+        "deleteText": "Die Sammlung „{{name}}“ wird gelöscht. Die Rezepte bleiben in Ihren Favoriten.",
+        "delete": "Löschen",
+        "deleteNamed": "Sammlung {{name}} löschen"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} Min.",
+        "done": "Timer abgelaufen",
+        "plusOne": "+1 Min.",
+        "plusOneA11y": "Eine Minute hinzufügen",
+        "remove": "Timer entfernen",
+        "pickTitle": "Dauer des Timers",
+        "min": "{{n}} Min.",
+        "less": "Eine Minute weniger",
+        "more": "Eine Minute mehr"
+      }
     }
   },
   "counts": {

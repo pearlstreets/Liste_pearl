@@ -1,0 +1,358 @@
+// Minuteurs libres du mode cuisine (« + Minuteur », durée choisie) : en plus des minuteurs des étapes.
+// Chacun a « +1 min », pause et retrait ; ils sonnent par la notification du mode cuisine (services/cookAlerts.js)
+// et survivent à la fermeture de l'écran (sauvegarde par recette ou par lot). Logique pure : lib/menus/minuteurs.js.
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Ionicons } from '@expo/vector-icons';
+import {
+  creerLibre,
+  plusUneMinute,
+  basculerLibre,
+  arreterFinis,
+  cleanLibres,
+  resteDe,
+  LIBRES_MAX,
+  LIBRES_DUREES,
+  MINUTEUR_MIN,
+  MINUTEUR_MAX,
+} from '../../lib/menus/minuteurs';
+import {
+  feedback,
+  askCookPermission,
+  scheduleCookAlarms,
+  cancelCookAlarms,
+} from '../../services/cookAlerts';
+import { MARCHE } from '../ui/marche';
+import { TAILLES, RAYON } from './theme';
+import useT from './useT';
+import { creerStyles } from '../ui/apparence';
+
+// Mode cuisine : fond sombre dans les deux modes (mêmes teintes que KitchenMode et CookMode).
+const CREME = '#F5F6F0';
+const SECOND = '#A9AEA4';
+const CONTOUR = '#42464C';
+const CARTE = '#1E2024';
+
+const fmt = (sec) => {
+  const x = Math.max(0, Math.ceil(sec));
+  const h = Math.floor(x / 3600);
+  const m = Math.floor((x % 3600) / 60);
+  const s = x % 60;
+  const ss = `${s < 10 ? '0' : ''}${s}`;
+  return h ? `${h}:${m < 10 ? '0' : ''}${m}:${ss}` : `${m}:${ss}`;
+};
+
+const groupeDe = (group) => `${group}-libres`;
+
+/** Efface les minuteurs libres d'une recette ou d'un lot (repas terminé). */
+export function oublierMinuteursLibres(storageKey, group) {
+  cancelCookAlarms(groupeDe(group));
+  AsyncStorage.removeItem(storageKey).catch(() => {});
+}
+
+export default function MinuteursLibres({ storageKey, group, style }) {
+  const t = useT();
+  const [list, setList] = useState([]);
+  const [now, setNow] = useState(Date.now());
+  const [loaded, setLoaded] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [minutes, setMinutes] = useState(5);
+  const asked = useRef(false);
+
+  // reprise après fermeture de l'écran ou de l'application
+  useEffect(() => {
+    let vivant = true;
+    AsyncStorage.getItem(storageKey)
+      .then((raw) => {
+        if (!vivant) return;
+        try {
+          setList(cleanLibres(raw ? JSON.parse(raw) : [], Date.now()));
+        } catch {}
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (vivant) setLoaded(true);
+      });
+    return () => {
+      vivant = false;
+    };
+  }, [storageKey]);
+
+  // sauvegarde et alarmes à chaque changement (ajout, +1 min, pause, retrait)
+  useEffect(() => {
+    if (!loaded) return;
+    const at = Date.now();
+    const alarmes = list
+      .filter((m) => m.endAt)
+      .map((m) => ({
+        id: m.id,
+        inSec: (m.endAt - at) / 1000,
+        title: t('recettesPlus.timer.done'),
+        body: t('recettesPlus.timer.label', { min: Math.round(m.total / 60) }),
+      }));
+    scheduleCookAlarms(alarmes, t('cook.k.channel'), groupeDe(group));
+    if (list.length) AsyncStorage.setItem(storageKey, JSON.stringify(list)).catch(() => {});
+    else AsyncStorage.removeItem(storageKey).catch(() => {});
+  }, [list, loaded, storageKey, group, t]);
+
+  const running = list.some((m) => m.endAt);
+  useEffect(() => {
+    if (!running) return undefined;
+    const h = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(h);
+  }, [running]);
+
+  // arrivé à zéro : arrêté à zéro, et il sonne
+  useEffect(() => {
+    if (!running) return;
+    const r = arreterFinis(list, now);
+    if (r.finis.length) {
+      feedback('timer');
+      setList(r.list);
+    }
+  }, [now, running, list]);
+
+  const changer = useCallback((id, fn) => {
+    const at = Date.now();
+    setNow(at);
+    setList((cur) => cur.map((m) => (m.id === id ? fn(m, at) : m)));
+  }, []);
+
+  const lancer = () => {
+    if (!asked.current) {
+      asked.current = true;
+      // permission accordée : les alarmes sont reprogrammées
+      askCookPermission()
+        .then(() => setList((cur) => [...cur]))
+        .catch(() => {});
+    }
+    const at = Date.now();
+    const id = `l${at.toString(36)}`;
+    setNow(at);
+    setList((cur) => [...cur, creerLibre(minutes, id, at)].slice(-LIBRES_MAX));
+    setPicking(false);
+  };
+
+  return (
+    <View style={style}>
+      {list.map((m) => {
+        const reste = resteDe(m, now);
+        const fini = reste === 0 && !m.endAt;
+        return (
+          <View key={m.id} style={[s.row, fini && s.rowDone]}>
+            <View style={{ flex: 1 }}>
+              <Text style={s.label} numberOfLines={1}>
+                {fini
+                  ? t('recettesPlus.timer.done')
+                  : t('recettesPlus.timer.label', { min: Math.round(m.total / 60) })}
+              </Text>
+              <Text style={[s.time, !m.endAt && !fini && { color: SECOND }]}>{fmt(reste)}</Text>
+            </View>
+            <TouchableOpacity
+              style={s.mini}
+              onPress={() => changer(m.id, plusUneMinute)}
+              accessibilityRole="button"
+              accessibilityLabel={t('recettesPlus.timer.plusOneA11y')}
+            >
+              <Text style={s.miniTxt} numberOfLines={1}>
+                {t('recettesPlus.timer.plusOne')}
+              </Text>
+            </TouchableOpacity>
+            {fini ? null : (
+              <TouchableOpacity
+                style={s.icon}
+                onPress={() => changer(m.id, basculerLibre)}
+                accessibilityRole="button"
+                accessibilityLabel={m.endAt ? t('cook.pause') : t('cook.resume')}
+              >
+                <Ionicons name={m.endAt ? 'pause' : 'play'} size={18} color={CREME} />
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity
+              style={s.icon}
+              onPress={() => setList((cur) => cur.filter((x) => x.id !== m.id))}
+              accessibilityRole="button"
+              accessibilityLabel={t('recettesPlus.timer.remove')}
+            >
+              <Ionicons name="close" size={20} color={SECOND} />
+            </TouchableOpacity>
+          </View>
+        );
+      })}
+
+      {picking ? (
+        <View style={s.picker}>
+          <Text style={s.pickTitle}>{t('recettesPlus.timer.pickTitle')}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            {LIBRES_DUREES.map((d) => (
+              <TouchableOpacity
+                key={d}
+                style={[s.chip, minutes === d && s.chipOn]}
+                onPress={() => setMinutes(d)}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: minutes === d }}
+              >
+                <Text style={[s.chipTxt, minutes === d && s.chipTxtOn]} numberOfLines={1}>
+                  {t('recettesPlus.timer.min', { n: d })}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          <View style={s.stepper}>
+            <TouchableOpacity
+              style={s.icon}
+              onPress={() => setMinutes((v) => Math.max(MINUTEUR_MIN, v - 1))}
+              accessibilityRole="button"
+              accessibilityLabel={t('recettesPlus.timer.less')}
+            >
+              <Ionicons name="remove" size={22} color={CREME} />
+            </TouchableOpacity>
+            <Text style={s.stepVal}>{t('recettesPlus.timer.min', { n: minutes })}</Text>
+            <TouchableOpacity
+              style={s.icon}
+              onPress={() => setMinutes((v) => Math.min(MINUTEUR_MAX, v + 1))}
+              accessibilityRole="button"
+              accessibilityLabel={t('recettesPlus.timer.more')}
+            >
+              <Ionicons name="add" size={22} color={CREME} />
+            </TouchableOpacity>
+          </View>
+          <View style={s.btns}>
+            <TouchableOpacity
+              style={[s.btnSec, { flex: 1, marginRight: 12 }]}
+              onPress={() => setPicking(false)}
+              accessibilityRole="button"
+            >
+              <Text style={s.btnSecTxt} numberOfLines={1}>
+                {t('common.cancel')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[s.btn, { flex: 1 }]}
+              onPress={lancer}
+              accessibilityRole="button"
+            >
+              <Ionicons name="play" size={16} color={MARCHE.surAccent} style={{ marginRight: 6 }} />
+              <Text style={s.btnTxt} numberOfLines={1}>
+                {t('cook.start')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      ) : list.length < LIBRES_MAX ? (
+        <TouchableOpacity
+          style={s.add}
+          onPress={() => setPicking(true)}
+          accessibilityRole="button"
+          accessibilityLabel={t('recettesPlus.timer.add')}
+        >
+          <Ionicons name="timer-outline" size={18} color={CREME} style={{ marginRight: 8 }} />
+          <Text style={s.addTxt} numberOfLines={1}>
+            {t('recettesPlus.timer.add')}
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
+const s = creerStyles(() => ({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: CARTE,
+    borderWidth: 1,
+    borderColor: CONTOUR,
+    borderRadius: RAYON.carte,
+    paddingLeft: 16,
+    paddingRight: 4,
+    paddingVertical: 8,
+    marginBottom: 8,
+  },
+  rowDone: { borderColor: MARCHE.accent },
+  label: { color: SECOND, fontSize: 13, fontWeight: '600' },
+  time: { color: CREME, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  mini: {
+    minHeight: 44,
+    minWidth: 44,
+    paddingHorizontal: 12,
+    borderRadius: TAILLES.rayonBouton,
+    borderWidth: 1,
+    borderColor: CONTOUR,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 4,
+  },
+  miniTxt: { color: CREME, fontSize: 14, fontWeight: '700' },
+  icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  add: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: TAILLES.rayonBouton,
+    borderWidth: 1,
+    borderColor: CONTOUR,
+    paddingHorizontal: 16,
+    marginBottom: 12,
+  },
+  addTxt: { color: CREME, fontSize: 15, fontWeight: '700' },
+  picker: {
+    backgroundColor: CARTE,
+    borderWidth: 1,
+    borderColor: CONTOUR,
+    borderRadius: RAYON.carte,
+    padding: 16,
+    marginBottom: 12,
+  },
+  pickTitle: { color: CREME, fontSize: 16, fontWeight: '700', marginBottom: 12 },
+  chip: {
+    minHeight: 44,
+    paddingHorizontal: 14,
+    borderRadius: TAILLES.rayonBouton,
+    borderWidth: 1,
+    borderColor: CONTOUR,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+  chipOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  chipTxt: { color: CREME, fontSize: 14, fontWeight: '600' },
+  chipTxtOn: { color: MARCHE.surAccent },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+  },
+  stepVal: {
+    color: CREME,
+    fontSize: 22,
+    fontWeight: '800',
+    minWidth: 110,
+    textAlign: 'center',
+    fontVariant: ['tabular-nums'],
+  },
+  btns: { flexDirection: 'row', marginTop: 12 },
+  btn: {
+    minHeight: 48,
+    borderRadius: TAILLES.rayonBouton,
+    backgroundColor: MARCHE.accent,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
+  btnTxt: { color: MARCHE.surAccent, fontSize: 15, fontWeight: '800' },
+  btnSec: {
+    minHeight: 48,
+    borderRadius: TAILLES.rayonBouton,
+    borderWidth: 1,
+    borderColor: CONTOUR,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
+  btnSecTxt: { color: CREME, fontSize: 15, fontWeight: '700' },
+}));

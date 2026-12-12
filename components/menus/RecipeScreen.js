@@ -28,7 +28,21 @@ import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import { PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
-import { AddedSheet, PlanPickSheet, PickProductsSheet, warningList } from './Sheets';
+import {
+  AddedSheet,
+  PlanPickSheet,
+  PickProductsSheet,
+  SubstituteSheet,
+  CarnetsSheet,
+  warningList,
+} from './Sheets';
+import {
+  appliquerSubstitutions,
+  substitutsDe,
+  cleanSubstitutions,
+  choisirSubstitution,
+} from '../../lib/menus/substitutions';
+import { loadSubstitutions, updateSubstitutions } from '../../lib/menus/storage';
 import { AddToWeekSheet } from './MonthScreen';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
@@ -254,6 +268,39 @@ export default function RecipeScreen({
         : [],
     [recipe, fitPersons, lang, ingredients]
   );
+  // Ingrédients remplacés pour cette recette (« Remplacer ») : mémorisés sur l'appareil, quantités recalculées.
+  const [subs, setSubs] = useState({});
+  const [subFor, setSubFor] = useState(null);
+  const [carnetsOpen, setCarnetsOpen] = useState(false);
+  useEffect(() => {
+    let vivant = true;
+    setSubs({});
+    loadSubstitutions()
+      .then((v) => {
+        if (vivant) setSubs(cleanSubstitutions(v)[id] || {});
+      })
+      .catch(() => {});
+    return () => {
+      vivant = false;
+    };
+  }, [id]);
+  const choisirSub = useCallback(
+    (de, par) => {
+      setSubs((cur) => {
+        const next = { ...cur };
+        if (par) next[de] = par;
+        else delete next[de];
+        return next;
+      });
+      setSubFor(null);
+      updateSubstitutions((cur) => choisirSubstitution(cur, id, de, par)).catch(() => {});
+    },
+    [id]
+  );
+  const shownLines = useMemo(
+    () => appliquerSubstitutions(lines, subs, { lang: normalizeLang(lang) }),
+    [lines, subs, lang]
+  );
   const pearlRows = useMemo(() => {
     const fr = getTexts('fr');
     const r = matchLines(
@@ -437,7 +484,7 @@ export default function RecipeScreen({
       t('share.for', { count: heads }),
       '',
       t('recipe.ingredients') + ' :',
-      ...lines
+      ...shownLines
         .filter((l) => !l.optional)
         .map((l) => {
           const q = qtyText(l);
@@ -455,7 +502,7 @@ export default function RecipeScreen({
     try {
       await Share.share({ message, title: texts.recipeTitle(id) });
     } catch {}
-  }, [recipe, texts, id, heads, lines, steps, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [recipe, texts, id, heads, shownLines, steps, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!recipe) {
     return (
@@ -646,6 +693,23 @@ export default function RecipeScreen({
               />
               <Text style={s.actTxt} numberOfLines={1}>{t('recipe.favorite')}</Text>
             </TouchableOpacity>
+            {fav ? (
+              <>
+                <View style={{ width: 12 }} />
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  onPress={() => setCarnetsOpen(true)}
+                  style={s.act}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('recettesPlus.carnets.button')}
+                >
+                  <Ionicons name="bookmark-outline" size={16} color={T.ink} />
+                  <Text style={s.actTxt} numberOfLines={1}>
+                    {t('recettesPlus.carnets.button')}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            ) : null}
           </View>
 
           <View style={s.timeBox}>
@@ -740,42 +804,60 @@ export default function RecipeScreen({
             </TouchableOpacity>
           ) : null}
           <View style={s.bubbles}>
-            {lines.map((l, i) => {
+            {shownLines.map((l, i) => {
               const on = !!have[l.key];
               const ing = ingredients ? ingredients[l.key] : null;
+              const orig = l.remplace || l.key;
+              const peutRemplacer = mine ? false : substitutsDe(orig, ingredients).length > 0;
               return (
-                <TouchableOpacity
-                  key={`${l.key}-${i}`}
-                  activeOpacity={0.8}
-                  onPress={() => setHave((h) => ({ ...h, [l.key]: !h[l.key] }))}
-                  style={s.bubbleCell}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: on }}
-                  accessibilityLabel={`${nameOf(l)} ${qtyText(l)}`}
-                >
-                  <View style={[s.bubble, on && { opacity: 0.45 }]}>
-                    <Text style={s.bubbleEmoji}>{ing && ing.emoji ? ing.emoji : ''}</Text>
-                    <IngredientThumb ingKey={l.key} size={64} style={s.bubbleImg} />
-                  </View>
-                  {on ? (
-                    <View style={s.bubbleCheck}>
-                      <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
-                    </View>
-                  ) : null}
-                  <Text style={[s.bubbleQty, on && { opacity: 0.45 }]} numberOfLines={1}>
-                    {qtyText(l)}
-                  </Text>
-                  <Text
-                    style={[
-                      s.bubbleName,
-                      on && { opacity: 0.45, textDecorationLine: 'line-through' },
-                    ]}
-                    numberOfLines={2}
+                <View key={`${orig}-${i}`} style={s.bubbleCell}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => setHave((h) => ({ ...h, [l.key]: !h[l.key] }))}
+                    style={{ alignItems: 'center', alignSelf: 'stretch' }}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: on }}
+                    accessibilityLabel={`${nameOf(l)} ${qtyText(l)}`}
                   >
-                    {nameOf(l)}
-                    {l.optional ? ` (${t('recipe.optional')})` : ''}
-                  </Text>
-                </TouchableOpacity>
+                    <View style={[s.bubble, on && { opacity: 0.45 }]}>
+                      <Text style={s.bubbleEmoji}>{ing && ing.emoji ? ing.emoji : ''}</Text>
+                      <IngredientThumb ingKey={l.key} size={64} style={s.bubbleImg} />
+                    </View>
+                    {on ? (
+                      <View style={s.bubbleCheck}>
+                        <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
+                      </View>
+                    ) : null}
+                    <Text style={[s.bubbleQty, on && { opacity: 0.45 }]} numberOfLines={1}>
+                      {qtyText(l)}
+                    </Text>
+                    <Text
+                      style={[
+                        s.bubbleName,
+                        on && { opacity: 0.45, textDecorationLine: 'line-through' },
+                      ]}
+                      numberOfLines={2}
+                    >
+                      {nameOf(l)}
+                      {l.optional ? ` (${t('recipe.optional')})` : ''}
+                    </Text>
+                  </TouchableOpacity>
+                  {peutRemplacer ? (
+                    <TouchableOpacity
+                      onPress={() => setSubFor(orig)}
+                      style={s.subBtn}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('recettesPlus.sub.a11y', {
+                        name: texts.ingredientName(orig),
+                      })}
+                    >
+                      <Text style={s.subBtnTxt} numberOfLines={1}>
+                        {l.remplace ? t('recettesPlus.sub.replaced') : t('recettesPlus.sub.button')}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
               );
             })}
           </View>
@@ -1001,6 +1083,19 @@ export default function RecipeScreen({
           </Text>
         </TouchableOpacity>
       </View>
+      {subFor ? (
+        <SubstituteSheet
+          ingKey={subFor}
+          options={substitutsDe(subFor, ingredients)}
+          current={subs[subFor] || null}
+          onPick={(par) => choisirSub(subFor, par)}
+          onReset={() => choisirSub(subFor, null)}
+          onClose={() => setSubFor(null)}
+        />
+      ) : null}
+      {carnetsOpen && fav ? (
+        <CarnetsSheet recipeId={id} onClose={() => setCarnetsOpen(false)} />
+      ) : null}
       {planPick ? (
         <PlanPickSheet recipe={recipe} onClose={() => setPlanPick(false)} onDone={onClose} />
       ) : null}
@@ -1346,6 +1441,8 @@ const s = creerStyles(() => ({
   },
   bubbleQty: { fontSize: 13, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
   bubbleName: { fontSize: 12, color: T.muted, marginTop: 1, textAlign: 'center', lineHeight: 16 },
+  subBtn: { marginTop: 4, minHeight: 28, justifyContent: 'center', paddingHorizontal: 4 },
+  subBtnTxt: { fontSize: 12, fontWeight: '700', color: T.ink, textDecorationLine: 'underline' },
   stepHead: {
     flexDirection: 'row',
     alignItems: 'center',

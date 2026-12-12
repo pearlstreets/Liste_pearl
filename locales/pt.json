@@ -3931,6 +3931,58 @@
         "reduction": "Desconto de membro nas lojas",
         "rencontres": "Pearl Meet, encontros"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Semana recomposta",
+        "replaced": "Refeições substituídas",
+        "swapped": "Refeição substituída",
+        "action": "Desfazer"
+      },
+      "shared": {
+        "unsuitable": "Não adequado ao seu agregado: {{list}}",
+        "confirmTitle": "Antes de adicionar",
+        "confirmText": "Esta refeição não se adequa às alergias ou dietas do seu agregado ({{list}}). Adicionar mesmo assim?"
+      },
+      "discover": {
+        "easy": "Fácil"
+      },
+      "sub": {
+        "button": "Substituir",
+        "replaced": "Substituído",
+        "a11y": "Substituir {{name}}",
+        "title": "Substituir: {{name}}",
+        "text": "Equivalências comuns, quantidade recalculada para esta receita.",
+        "ratio": "{{pct}}% da quantidade",
+        "reset": "Voltar a: {{name}}"
+      },
+      "carnets": {
+        "button": "Coleções",
+        "title": "Coleções",
+        "all": "Todas",
+        "sheetTitle": "Adicionar a uma coleção",
+        "sheetText": "Organize os seus favoritos por ocasião.",
+        "placeholder": "Nova coleção, ex. Jantares com convidados",
+        "create": "Criar coleção",
+        "exists": "Esta coleção já existe.",
+        "full": "Número máximo de coleções atingido.",
+        "deleteTitle": "Eliminar a coleção?",
+        "deleteText": "A coleção «{{name}}» será eliminada. As receitas ficam nos seus favoritos.",
+        "delete": "Eliminar",
+        "deleteNamed": "Eliminar a coleção {{name}}"
+      },
+      "timer": {
+        "add": "+ Temporizador",
+        "label": "Temporizador {{min}} min",
+        "done": "Temporizador terminado",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Adicionar um minuto",
+        "remove": "Remover o temporizador",
+        "pickTitle": "Duração do temporizador",
+        "min": "{{n}} min",
+        "less": "Menos um minuto",
+        "more": "Mais um minuto"
+      }
     }
   },
   "counts": {

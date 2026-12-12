@@ -3927,6 +3927,58 @@
         "reduction": "Ledenkorting in winkels",
         "rencontres": "Pearl Meet, ontmoetingen"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Week opnieuw samengesteld",
+        "replaced": "Maaltijden vervangen",
+        "swapped": "Maaltijd vervangen",
+        "action": "Ongedaan maken"
+      },
+      "shared": {
+        "unsuitable": "Niet geschikt voor je huishouden: {{list}}",
+        "confirmTitle": "Voor het toevoegen",
+        "confirmText": "Deze maaltijd past niet bij de allergieën of diëten van je huishouden ({{list}}). Toch toevoegen?"
+      },
+      "discover": {
+        "easy": "Makkelijk"
+      },
+      "sub": {
+        "button": "Vervangen",
+        "replaced": "Vervangen",
+        "a11y": "{{name}} vervangen",
+        "title": "Vervangen: {{name}}",
+        "text": "Gangbare alternatieven, hoeveelheid herberekend voor dit recept.",
+        "ratio": "{{pct}}% van de hoeveelheid",
+        "reset": "Terug naar: {{name}}"
+      },
+      "carnets": {
+        "button": "Collecties",
+        "title": "Collecties",
+        "all": "Alle",
+        "sheetTitle": "Toevoegen aan een collectie",
+        "sheetText": "Orden je favorieten per gelegenheid.",
+        "placeholder": "Nieuwe collectie, bv. Diners met gasten",
+        "create": "Collectie maken",
+        "exists": "Deze collectie bestaat al.",
+        "full": "Maximaal aantal collecties bereikt.",
+        "deleteTitle": "Collectie verwijderen?",
+        "deleteText": "De collectie \"{{name}}\" wordt verwijderd. De recepten blijven in je favorieten.",
+        "delete": "Verwijderen",
+        "deleteNamed": "Collectie {{name}} verwijderen"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timer afgelopen",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Eén minuut toevoegen",
+        "remove": "Timer verwijderen",
+        "pickTitle": "Duur van de timer",
+        "min": "{{n}} min",
+        "less": "Eén minuut minder",
+        "more": "Eén minuut meer"
+      }
     }
   },
   "counts": {
