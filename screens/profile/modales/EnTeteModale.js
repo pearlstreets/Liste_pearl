@@ -16,8 +16,9 @@ function EnTeteModale({ titre, onRetour, glisser, onGlisserFermer }) {
   const insets = useSafeAreaInsets();
   const interne = useGlisserPourFermer(onGlisserFermer);
   const g = glisser || (onGlisserFermer ? interne : null);
-  // Poignée sous la barre d'état (iOS : la page couvre l'écran ; Android : la Modal commence sous la barre).
-  const haut = Platform.OS === 'ios' ? Math.max((insets && insets.top) || 0, 20) : 6;
+  // Poignée sous la barre d'état, sur les deux systèmes : Android est en edge-to-edge (Expo 54),
+  // la Modal ou la page en ligne (DeuxEcrans) peut passer sous la barre d'état.
+  const haut = Math.max((insets && insets.top) || 0, Platform.OS === 'ios' ? 20 : 6);
   const ligne = (
     <>
       <TouchableOpacity onPress={onRetour} style={profStyles.modalBack} accessibilityRole="button"
