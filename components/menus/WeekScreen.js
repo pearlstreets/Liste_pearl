@@ -1409,9 +1409,13 @@ const s = creerStyles(() => ({
     rowGap: 8,
     columnGap: 12,
   },
+  // flexGrow : sur la même ligne que le compteur, le bouton prend la place restante ; s'il ne tient pas
+  // (langue longue, petit écran), il passe seul en dessous sur toute la largeur, texte centré.
   addBtn: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    flexGrow: 1,
     flexShrink: 1,
     backgroundColor: MARCHE.card,
     borderWidth: 1,
