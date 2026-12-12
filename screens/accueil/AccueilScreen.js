@@ -1,14 +1,13 @@
 // Onglet Accueil : premier onglet, celui sur lequel l'app s'ouvre. En haut, la recherche globale ;
 // puis des cartes sobres, chacune seulement si elle a quelque chose à dire (screens/accueil/logique.js) :
 // commande en cours, repas du jour du plan Menus, séance du jour, liste à reprendre, objectifs du jour.
-// Rien à dire : accueil simple avec 3 raccourcis. Les lectures partent après l'affichage (InteractionManager).
+// Rien à dire : accueil simple avec 3 raccourcis. Les lectures partent juste après l'affichage.
 import React from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   ScrollView,
-  InteractionManager,
   DeviceEventEmitter,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -137,10 +136,8 @@ function SuiviCommande({ t, onCommande }) {
   const { orders, loadOrders, getOrderStatus, commandesChargees } = mesCommandes;
 
   React.useEffect(() => {
-    const tache = InteractionManager.runAfterInteractions(() => {
-      loadOrders();
-    });
-    return () => tache.cancel();
+    const tache = setTimeout(() => loadOrders(), 0);
+    return () => clearTimeout(tache);
   }, [loadOrders]);
 
   const commande = React.useMemo(
@@ -171,18 +168,25 @@ export default function AccueilScreen() {
   useFocusEffect(
     React.useCallback(() => {
       let vivant = true;
-      const tache = InteractionManager.runAfterInteractions(() => {
+      const vide = { repas: [], seance: null, restants: 0, objectifs: null };
+      // Jamais de squelette sans fin : au-delà de 4 s, l'écran montre ses raccourcis.
+      const delai = setTimeout(() => {
+        if (vivant) setDonnees((d) => d || vide);
+      }, 4000);
+      // Pas d'InteractionManager : une animation en boucle peut le retenir indéfiniment.
+      const tache = setTimeout(() => {
         lireDonnees(lang)
           .then((d) => {
             if (vivant) setDonnees(d);
           })
           .catch(() => {
-            if (vivant) setDonnees({ repas: [], seance: null, restants: 0, objectifs: null });
+            if (vivant) setDonnees((d) => d || vide);
           });
-      });
+      }, 0);
       return () => {
         vivant = false;
-        tache.cancel();
+        clearTimeout(tache);
+        clearTimeout(delai);
       };
     }, [lang])
   );
