@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "エクササイズを見る（{{n}}）",
+      "hero_hideExercises": "エクササイズを隠す",
+      "hero_backToday": "今日に戻る",
+      "hero_noProgramSub": "3つの質問でプログラムが完成します。",
+      "hero_walk": "ウォーキング",
+      "hero_customTitle": "オーダーメイドのトレーニングを作る",
+      "hero_customSub": "希望を伝えるだけでトレーニングを用意します",
+      "hero_nutritionTitle": "今日の食事",
+      "hero_nutritionSub": "カロリー、たんぱく質、食事",
+      "set_grpPersons": "フォロー中の人",
+      "set_addPersonSub": "身近な人のトレーニングを見守る"
+    }
+  }
+}
