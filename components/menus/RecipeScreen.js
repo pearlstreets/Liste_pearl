@@ -41,7 +41,7 @@ import { usePearlShops } from './usePearl';
 import { requestOpenShop } from '../../lib/openShop';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
 import { recipeLink, withLink } from '../../lib/menus/partage';
-import { allerA } from '../../app/onglets';
+import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
 import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
 import {
   priceLevel,
@@ -426,15 +426,21 @@ export default function RecipeScreen({
   };
   const goList = async (screen) => {
     setAdded(null);
-    if (screen === 'products') {
-      await prefillProducts();
-      try {
-        DeviceEventEmitter.emit('PRODUCTS_RESET');
-      } catch {}
-    }
     try {
       onClose();
       allerA(navigation, screen);
+    } catch {}
+  };
+  // Fin d'ajout : les ingrédients de la recette viennent d'entrer dans Ma liste, donc source Ma liste (rechargée).
+  const goAcheter = async () => {
+    setAdded(null);
+    try {
+      await prefillProducts();
+      DeviceEventEmitter.emit('PRODUCTS_RESET');
+    } catch {}
+    try {
+      onClose();
+      allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: SOURCE_LISTE, n: Date.now() });
     } catch {}
   };
 
@@ -1072,11 +1078,7 @@ export default function RecipeScreen({
           listName={addedName}
           onClose={() => setAdded(null)}
           onSeeList={() => goList('myList')}
-          onCompare={() => goList('products')}
-          onBuy={() => {
-            setAdded(null);
-            acheter();
-          }}
+          onBuy={goAcheter}
         />
       ) : null}
       <AvisSheet avis={avis} />
