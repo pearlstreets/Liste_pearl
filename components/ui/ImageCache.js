@@ -37,5 +37,6 @@ export default function ImageCache({ source, resizeMode = 'cover', style, onErro
     const { fadeDuration, ...props } = reste; // eslint-disable-line no-unused-vars
     return <ExpoImage {...proprietesExpoImage({ source, resizeMode, style, onError, ...props })} />;
   }
+  // image-taille-ok: enveloppe générique, la taille vient du style passé par l'appelant (contrôlé là-bas).
   return <Image source={source} resizeMode={resizeMode} style={style} onError={onError} {...reste} />;
 }
