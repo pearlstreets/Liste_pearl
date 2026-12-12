@@ -131,7 +131,10 @@
     "supprimes_two": "{{count}} varor borttagna",
     "supprimes_few": "{{count}} varor borttagna",
     "supprimes_many": "{{count}} varor borttagna",
-    "supprimes_other": "{{count}} varor borttagna"
+    "supprimes_other": "{{count}} varor borttagna",
+    "sectionAchetes": "Köpta",
+    "comparerSelection": "Jämför urvalet",
+    "selectionAide": "Tryck på varor"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -433,7 +436,9 @@
     "addrDeleteError": "Det gick inte att ta bort adressen. Kontrollera anslutningen och försök igen.",
     "addrDefaultError": "Det gick inte att ändra standardadressen. Kontrollera anslutningen och försök igen.",
     "lienErreur": "Det gick inte att öppna sidan. Försök igen.",
-    "photoEnvoiErreur": "Fotot sparas på den här telefonen men kunde inte skickas till ditt konto. Försök igen senare."
+    "photoEnvoiErreur": "Fotot sparas på den här telefonen men kunde inte skickas till ditt konto. Försök igen senare.",
+    "groupeAchats": "Mina köp",
+    "groupePlus": "Mer"
   },
   "auth": {
     "login": "Logga in",
@@ -1599,7 +1604,8 @@
       "regenerateConfirm": "Måltider du inte har behållit ersätts med nya idéer.",
       "removeMealConfirm": "Den här måltiden blir fri. Du kan välja ett recept igen när som helst.",
       "mealMore": "Fler åtgärder för måltiden",
-      "noSideIdea": "Inga tillbehörsidéer för den här rätten."
+      "noSideIdea": "Inga tillbehörsidéer för den här rätten.",
+      "choisirPlat": "Välj en rätt"
     },
     "recipe": {
       "stepsOffline": "Stegen i det här receptet finns inte på er telefon ännu. Anslut till internet och försök sedan igen.",
@@ -1910,7 +1916,9 @@
       "coverTitle": "Butikerna som täcker mest av din lista",
       "coverItem": "Varor {{count}}/{{total}}: {{price}}",
       "recipeTitle": "Ingredienser som finns hos Pearl Streets",
-      "freeCta": "Beställ eller boka hos Pearl Streets"
+      "freeCta": "Beställ eller boka hos Pearl Streets",
+      "trouves_one": "{{count}} vara hittad hos Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} varor hittade hos Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Lägg till ett recept",
@@ -3465,7 +3473,18 @@
       "pr_deleted": "Passet har tagits bort",
       "pr_photos": "Foton och mått",
       "pg_materielManquant": "Utrustning som saknas ({{n}})",
-      "pg_materielTitre": "Utrustning som saknas"
+      "pg_materielTitre": "Utrustning som saknas",
+      "hero_showExercises": "Visa övningar ({{n}})",
+      "hero_hideExercises": "Dölj övningar",
+      "hero_backToday": "Tillbaka till i dag",
+      "hero_noProgramSub": "Tre frågor så är ditt program klart.",
+      "hero_walk": "Promenad",
+      "hero_customTitle": "Skapa ett eget pass",
+      "hero_customSub": "Säg vad du vill, vi gör passet",
+      "hero_nutritionTitle": "Dagens kost",
+      "hero_nutritionSub": "Kalorier, protein och måltider",
+      "set_grpPersons": "Personer du följer",
+      "set_addPersonSub": "Följ en närståendes träning"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -3503,7 +3522,8 @@
       "acheterEnCours": "Er varukorg förbereds",
       "auPanier": "{{count}} i varukorgen",
       "rienAAcheter": "Det finns inga ingredienser att köpa just nu.",
-      "reglages": "Inställningar"
+      "reglages": "Inställningar",
+      "noteCourte": "Uppskattade priser (~), endast vägledande"
     },
     "parcours": {
       "diet": {

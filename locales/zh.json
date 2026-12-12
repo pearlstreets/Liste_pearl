@@ -130,7 +130,10 @@
     "supprimes_two": "已删除 {{count}} 件商品",
     "supprimes_few": "已删除 {{count}} 件商品",
     "supprimes_many": "已删除 {{count}} 件商品",
-    "supprimes_other": "已删除 {{count}} 件商品"
+    "supprimes_other": "已删除 {{count}} 件商品",
+    "sectionAchetes": "已购买",
+    "comparerSelection": "比较所选",
+    "selectionAide": "点按商品进行选择"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -432,7 +435,9 @@
     "addrDeleteError": "无法删除该地址，请检查网络连接后重试。",
     "addrDefaultError": "无法更改默认地址，请检查网络连接后重试。",
     "lienErreur": "无法打开此页面，请重试。",
-    "photoEnvoiErreur": "照片已保存在此手机上，但无法上传到您的账户，请稍后重试。"
+    "photoEnvoiErreur": "照片已保存在此手机上，但无法上传到您的账户，请稍后重试。",
+    "groupeAchats": "我的购买",
+    "groupePlus": "更多"
   },
   "auth": {
     "login": "登录",
@@ -1587,7 +1592,8 @@
       "regenerateConfirm": "未保留的餐食将被新的建议替换。",
       "removeMealConfirm": "这一餐将变为自由安排。你随时可以重新选择食谱。",
       "mealMore": "该餐的更多操作",
-      "noSideIdea": "这道菜暂无配菜建议。"
+      "noSideIdea": "这道菜暂无配菜建议。",
+      "choisirPlat": "选择菜品"
     },
     "recipe": {
       "stepsOffline": "此食谱的步骤尚未下载到您的手机。请连接网络后重试。",
@@ -1876,7 +1882,8 @@
       "coverTitle": "覆盖您清单最多的店铺",
       "coverItem": "商品 {{count}}/{{total}}：{{price}}",
       "recipeTitle": "Pearl Streets 可购买的食材",
-      "freeCta": "在 Pearl Streets 订购或预订"
+      "freeCta": "在 Pearl Streets 订购或预订",
+      "trouves_other": "在 Pearl Streets 找到 {{count}} 件商品 · {{total}}"
     },
     "myRecipes": {
       "add": "添加食谱",
@@ -3407,7 +3414,18 @@
       "pr_deleted": "训练已删除",
       "pr_photos": "照片和身体数据",
       "pg_materielManquant": "缺少的器材（{{n}}）",
-      "pg_materielTitre": "缺少的器材"
+      "pg_materielTitre": "缺少的器材",
+      "hero_showExercises": "查看动作（{{n}}）",
+      "hero_hideExercises": "隐藏动作",
+      "hero_backToday": "回到今天",
+      "hero_noProgramSub": "回答三个问题，您的计划就准备好了。",
+      "hero_walk": "散步",
+      "hero_customTitle": "创建定制训练",
+      "hero_customSub": "说出您的需求，我们来安排训练",
+      "hero_nutritionTitle": "今日营养",
+      "hero_nutritionSub": "热量、蛋白质和餐食",
+      "set_grpPersons": "关注的人",
+      "set_addPersonSub": "关注亲友的训练"
     },
     "courses": {
       "byAisle": "按货架",
@@ -3443,7 +3461,8 @@
       "acheterEnCours": "正在准备您的购物车",
       "auPanier": "已加入购物车：{{count}}",
       "rienAAcheter": "目前没有需要购买的食材。",
-      "reglages": "设置"
+      "reglages": "设置",
+      "noteCourte": "估算价格(~),仅供参考"
     },
     "parcours": {
       "diet": {

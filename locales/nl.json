@@ -131,7 +131,10 @@
     "supprimes_two": "{{count}} artikelen verwijderd",
     "supprimes_few": "{{count}} artikelen verwijderd",
     "supprimes_many": "{{count}} artikelen verwijderd",
-    "supprimes_other": "{{count}} artikelen verwijderd"
+    "supprimes_other": "{{count}} artikelen verwijderd",
+    "sectionAchetes": "Gekocht",
+    "comparerSelection": "Selectie vergelijken",
+    "selectionAide": "Tik op artikelen"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -433,7 +436,9 @@
     "addrDeleteError": "Het adres kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.",
     "addrDefaultError": "Het standaardadres kon niet worden gewijzigd. Controleer je verbinding en probeer het opnieuw.",
     "lienErreur": "Deze pagina kon niet worden geopend. Probeer het opnieuw.",
-    "photoEnvoiErreur": "De foto blijft op deze telefoon, maar kon niet naar je account worden verzonden. Probeer het later opnieuw."
+    "photoEnvoiErreur": "De foto blijft op deze telefoon, maar kon niet naar je account worden verzonden. Probeer het later opnieuw.",
+    "groupeAchats": "Mijn aankopen",
+    "groupePlus": "Meer"
   },
   "auth": {
     "login": "Inloggen",
@@ -1599,7 +1604,8 @@
       "regenerateConfirm": "Maaltijden die je niet hebt bewaard, worden vervangen door nieuwe ideeën.",
       "removeMealConfirm": "Deze maaltijd wordt vrij. Je kunt op elk moment weer een recept kiezen.",
       "mealMore": "Meer acties voor deze maaltijd",
-      "noSideIdea": "Geen bijgerechtidee voor dit gerecht."
+      "noSideIdea": "Geen bijgerechtidee voor dit gerecht.",
+      "choisirPlat": "Gerecht kiezen"
     },
     "recipe": {
       "stepsOffline": "De stappen van dit recept staan nog niet op uw telefoon. Maak verbinding met internet en probeer het opnieuw.",
@@ -1910,7 +1916,9 @@
       "coverTitle": "De winkels die het grootste deel van uw lijst dekken",
       "coverItem": "Artikelen {{count}}/{{total}}: {{price}}",
       "recipeTitle": "Ingrediënten beschikbaar bij Pearl Streets",
-      "freeCta": "Bestellen of reserveren bij Pearl Streets"
+      "freeCta": "Bestellen of reserveren bij Pearl Streets",
+      "trouves_one": "{{count}} artikel gevonden bij Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} artikelen gevonden bij Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Recept toevoegen",
@@ -3467,7 +3475,18 @@
       "pr_deleted": "Training verwijderd",
       "pr_photos": "Foto's en maten",
       "pg_materielManquant": "Ontbrekende uitrusting ({{n}})",
-      "pg_materielTitre": "Ontbrekende uitrusting"
+      "pg_materielTitre": "Ontbrekende uitrusting",
+      "hero_showExercises": "Oefeningen bekijken ({{n}})",
+      "hero_hideExercises": "Oefeningen verbergen",
+      "hero_backToday": "Terug naar vandaag",
+      "hero_noProgramSub": "Drie vragen en je programma staat klaar.",
+      "hero_walk": "Wandelen",
+      "hero_customTitle": "Training op maat maken",
+      "hero_customSub": "Zeg wat je wilt, wij maken de training",
+      "hero_nutritionTitle": "Voeding van vandaag",
+      "hero_nutritionSub": "Calorieën, eiwitten en maaltijden",
+      "set_grpPersons": "Gevolgde personen",
+      "set_addPersonSub": "Volg de training van een naaste"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -3505,7 +3524,8 @@
       "acheterEnCours": "Uw winkelmand wordt klaargezet",
       "auPanier": "{{count}} in de winkelmand",
       "rienAAcheter": "Er zijn op dit moment geen ingrediënten om te kopen.",
-      "reglages": "Instellingen"
+      "reglages": "Instellingen",
+      "noteCourte": "Geschatte prijzen (~), ter indicatie"
     },
     "parcours": {
       "diet": {

@@ -133,7 +133,10 @@
     "supprimes_two": "{{count}} товара удалено",
     "supprimes_few": "{{count}} товара удалено",
     "supprimes_many": "{{count}} товаров удалено",
-    "supprimes_other": "{{count}} товара удалено"
+    "supprimes_other": "{{count}} товара удалено",
+    "sectionAchetes": "Куплено",
+    "comparerSelection": "Сравнить выбранное",
+    "selectionAide": "Нажмите на товары"
   },
   "productsScreen": {
     "clickAndCollect": "Заказать и забрать",
@@ -435,7 +438,9 @@
     "addrDeleteError": "Не удалось удалить адрес. Проверьте подключение и повторите попытку.",
     "addrDefaultError": "Не удалось изменить основной адрес. Проверьте подключение и повторите попытку.",
     "lienErreur": "Не удалось открыть эту страницу. Повторите попытку.",
-    "photoEnvoiErreur": "Фото сохранено на этом телефоне, но не отправлено в ваш аккаунт. Повторите попытку позже."
+    "photoEnvoiErreur": "Фото сохранено на этом телефоне, но не отправлено в ваш аккаунт. Повторите попытку позже.",
+    "groupeAchats": "Мои покупки",
+    "groupePlus": "Ещё"
   },
   "auth": {
     "login": "Вход",
@@ -1613,7 +1618,8 @@
       "regenerateConfirm": "Неоставленные блюда будут заменены новыми идеями.",
       "removeMealConfirm": "Этот приём пищи станет свободным. Вы сможете снова выбрать рецепт в любой момент.",
       "mealMore": "Другие действия с блюдом",
-      "noSideIdea": "Нет идей гарнира для этого блюда."
+      "noSideIdea": "Нет идей гарнира для этого блюда.",
+      "choisirPlat": "Выбрать блюдо"
     },
     "recipe": {
       "stepsOffline": "Шаги этого рецепта ещё не загружены на ваш телефон. Подключитесь к интернету и повторите попытку.",
@@ -1960,7 +1966,11 @@
       "coverTitle": "Магазины, которые покрывают большую часть вашего списка",
       "coverItem": "Товары {{count}}/{{total}}: {{price}}",
       "recipeTitle": "Ингредиенты, доступные в Pearl Streets",
-      "freeCta": "Заказать или забронировать в Pearl Streets"
+      "freeCta": "Заказать или забронировать в Pearl Streets",
+      "trouves_one": "{{count}} товар найден в Pearl Streets · {{total}}",
+      "trouves_few": "{{count}} товара найдено в Pearl Streets · {{total}}",
+      "trouves_many": "{{count}} товаров найдено в Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} товара найдено в Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Добавить рецепт",
@@ -3579,7 +3589,18 @@
       "pr_deleted": "Тренировка удалена",
       "pr_photos": "Фото и замеры",
       "pg_materielManquant": "Не хватает инвентаря ({{n}})",
-      "pg_materielTitre": "Не хватает инвентаря"
+      "pg_materielTitre": "Не хватает инвентаря",
+      "hero_showExercises": "Упражнения ({{n}})",
+      "hero_hideExercises": "Скрыть упражнения",
+      "hero_backToday": "Вернуться к сегодня",
+      "hero_noProgramSub": "Три вопроса, и ваша программа готова.",
+      "hero_walk": "Прогулка",
+      "hero_customTitle": "Создать тренировку под себя",
+      "hero_customSub": "Скажите, что хотите, мы подготовим тренировку",
+      "hero_nutritionTitle": "Питание на сегодня",
+      "hero_nutritionSub": "Калории, белок и приёмы пищи",
+      "set_grpPersons": "Отслеживаемые люди",
+      "set_addPersonSub": "Следите за тренировками близкого человека"
     },
     "courses": {
       "byAisle": "По отделам",
@@ -3619,7 +3640,8 @@
       "acheterEnCours": "Готовим вашу корзину",
       "auPanier": "В корзине: {{count}}",
       "rienAAcheter": "Сейчас нет ингредиентов для покупки.",
-      "reglages": "Настройки"
+      "reglages": "Настройки",
+      "noteCourte": "Примерные цены (~), только для ориентира"
     },
     "parcours": {
       "diet": {

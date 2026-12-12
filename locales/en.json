@@ -131,7 +131,10 @@
     "supprimes_two": "{{count}} items deleted",
     "supprimes_few": "{{count}} items deleted",
     "supprimes_many": "{{count}} items deleted",
-    "supprimes_other": "{{count}} items deleted"
+    "supprimes_other": "{{count}} items deleted",
+    "sectionAchetes": "Bought",
+    "comparerSelection": "Compare selection",
+    "selectionAide": "Tap items to select"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -433,7 +436,9 @@
     "addrDeleteError": "Could not delete the address. Check your connection and try again.",
     "addrDefaultError": "Could not change the default address. Check your connection and try again.",
     "lienErreur": "Could not open this page. Please try again.",
-    "photoEnvoiErreur": "The photo is kept on this phone but could not be sent to your account. Please try again later."
+    "photoEnvoiErreur": "The photo is kept on this phone but could not be sent to your account. Please try again later.",
+    "groupeAchats": "My purchases",
+    "groupePlus": "More"
   },
   "auth": {
     "login": "Login",
@@ -1599,7 +1604,8 @@
       "regenerateConfirm": "Meals you haven't kept will be replaced with new ideas.",
       "removeMealConfirm": "This meal becomes free. You can pick a recipe again at any time.",
       "mealMore": "More meal actions",
-      "noSideIdea": "No side dish idea for this dish."
+      "noSideIdea": "No side dish idea for this dish.",
+      "choisirPlat": "Pick a dish"
     },
     "recipe": {
       "stepsOffline": "The steps of this recipe are not on your phone yet. Please connect to the internet, then try again.",
@@ -1912,7 +1918,9 @@
       "coverTitle": "Shops covering most of your list",
       "coverItem": "Items {{count}}/{{total}}: {{price}}",
       "recipeTitle": "Ingredients available at Pearl Streets",
-      "freeCta": "Order or book at Pearl Streets"
+      "freeCta": "Order or book at Pearl Streets",
+      "trouves_one": "{{count}} item found at Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} items found at Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Add a recipe",
@@ -3469,7 +3477,18 @@
       "pr_deleted": "Workout deleted",
       "pr_photos": "Photos and measurements",
       "pg_materielManquant": "Missing equipment ({{n}})",
-      "pg_materielTitre": "Missing equipment"
+      "pg_materielTitre": "Missing equipment",
+      "hero_showExercises": "See exercises ({{n}})",
+      "hero_hideExercises": "Hide exercises",
+      "hero_backToday": "Back to today",
+      "hero_noProgramSub": "Three questions and your program is ready.",
+      "hero_walk": "Walk",
+      "hero_customTitle": "Create a custom workout",
+      "hero_customSub": "Say what you want, we build the workout",
+      "hero_nutritionTitle": "Today's nutrition",
+      "hero_nutritionSub": "Calories, protein and meals",
+      "set_grpPersons": "People you follow",
+      "set_addPersonSub": "Follow a loved one's training"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3507,7 +3526,8 @@
       "acheterEnCours": "Preparing your cart",
       "auPanier": "{{count}} added to your cart",
       "rienAAcheter": "There are no ingredients to buy for now.",
-      "reglages": "Settings"
+      "reglages": "Settings",
+      "noteCourte": "Estimated prices (~), for guidance only"
     },
     "parcours": {
       "diet": {

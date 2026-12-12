@@ -130,7 +130,10 @@
     "supprimes_two": "ลบ {{count}} รายการแล้ว",
     "supprimes_few": "ลบ {{count}} รายการแล้ว",
     "supprimes_many": "ลบ {{count}} รายการแล้ว",
-    "supprimes_other": "ลบ {{count}} รายการแล้ว"
+    "supprimes_other": "ลบ {{count}} รายการแล้ว",
+    "sectionAchetes": "ซื้อแล้ว",
+    "comparerSelection": "เปรียบเทียบที่เลือก",
+    "selectionAide": "แตะรายการเพื่อเลือก"
   },
   "productsScreen": {
     "clickAndCollect": "คลิกและรับสินค้า",
@@ -432,7 +435,9 @@
     "addrDeleteError": "ไม่สามารถลบที่อยู่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
     "addrDefaultError": "ไม่สามารถเปลี่ยนที่อยู่เริ่มต้นได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
     "lienErreur": "ไม่สามารถเปิดหน้านี้ได้ โปรดลองอีกครั้ง",
-    "photoEnvoiErreur": "รูปภาพถูกเก็บไว้ในโทรศัพท์นี้ แต่ไม่สามารถส่งไปยังบัญชีของคุณได้ โปรดลองอีกครั้งภายหลัง"
+    "photoEnvoiErreur": "รูปภาพถูกเก็บไว้ในโทรศัพท์นี้ แต่ไม่สามารถส่งไปยังบัญชีของคุณได้ โปรดลองอีกครั้งภายหลัง",
+    "groupeAchats": "การซื้อของฉัน",
+    "groupePlus": "เพิ่มเติม"
   },
   "auth": {
     "login": "เข้าสู่ระบบ",
@@ -1587,7 +1592,8 @@
       "regenerateConfirm": "มื้ออาหารที่ไม่ได้เก็บไว้จะถูกแทนที่ด้วยไอเดียใหม่",
       "removeMealConfirm": "มื้อนี้จะเป็นมื้ออิสระ คุณเลือกสูตรอาหารได้อีกครั้งทุกเมื่อ",
       "mealMore": "การทำงานอื่นของมื้อนี้",
-      "noSideIdea": "ไม่มีไอเดียเครื่องเคียงสำหรับเมนูนี้"
+      "noSideIdea": "ไม่มีไอเดียเครื่องเคียงสำหรับเมนูนี้",
+      "choisirPlat": "เลือกเมนู"
     },
     "recipe": {
       "stepsOffline": "ขั้นตอนของสูตรนี้ยังไม่มีในโทรศัพท์ของคุณ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
@@ -1876,7 +1882,8 @@
       "coverTitle": "ร้านค้าที่ครอบคลุมรายการของท่านมากที่สุด",
       "coverItem": "สินค้า {{count}}/{{total}}: {{price}}",
       "recipeTitle": "วัตถุดิบที่มีที่ Pearl Streets",
-      "freeCta": "สั่งหรือจองที่ Pearl Streets"
+      "freeCta": "สั่งหรือจองที่ Pearl Streets",
+      "trouves_other": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "เพิ่มสูตรอาหาร",
@@ -3407,7 +3414,18 @@
       "pr_deleted": "ลบการฝึกแล้ว",
       "pr_photos": "รูปภาพและสัดส่วน",
       "pg_materielManquant": "อุปกรณ์ที่ขาด ({{n}})",
-      "pg_materielTitre": "อุปกรณ์ที่ขาด"
+      "pg_materielTitre": "อุปกรณ์ที่ขาด",
+      "hero_showExercises": "ดูท่าออกกำลังกาย ({{n}})",
+      "hero_hideExercises": "ซ่อนท่าออกกำลังกาย",
+      "hero_backToday": "กลับไปวันนี้",
+      "hero_noProgramSub": "ตอบสามคำถาม แล้วโปรแกรมของคุณก็พร้อม",
+      "hero_walk": "เดิน",
+      "hero_customTitle": "สร้างการฝึกตามใจคุณ",
+      "hero_customSub": "บอกสิ่งที่ต้องการ เราจัดการฝึกให้",
+      "hero_nutritionTitle": "โภชนาการวันนี้",
+      "hero_nutritionSub": "แคลอรี โปรตีน และมื้ออาหาร",
+      "set_grpPersons": "คนที่ติดตาม",
+      "set_addPersonSub": "ติดตามการฝึกของคนใกล้ชิด"
     },
     "courses": {
       "byAisle": "ตามแผนก",
@@ -3443,7 +3461,8 @@
       "acheterEnCours": "กำลังเตรียมตะกร้าของคุณ",
       "auPanier": "เพิ่มลงตะกร้าแล้ว {{count}} รายการ",
       "rienAAcheter": "ขณะนี้ยังไม่มีวัตถุดิบที่ต้องซื้อ",
-      "reglages": "การตั้งค่า"
+      "reglages": "การตั้งค่า",
+      "noteCourte": "ราคาประมาณ (~) เพื่อเป็นแนวทางเท่านั้น"
     },
     "parcours": {
       "diet": {

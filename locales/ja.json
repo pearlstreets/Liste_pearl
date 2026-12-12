@@ -130,7 +130,10 @@
     "supprimes_two": "{{count}} 点を削除しました",
     "supprimes_few": "{{count}} 点を削除しました",
     "supprimes_many": "{{count}} 点を削除しました",
-    "supprimes_other": "{{count}} 点を削除しました"
+    "supprimes_other": "{{count}} 点を削除しました",
+    "sectionAchetes": "購入済み",
+    "comparerSelection": "選択した品を比較",
+    "selectionAide": "品目をタップして選択"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -432,7 +435,9 @@
     "addrDeleteError": "住所を削除できませんでした。接続を確認して、もう一度お試しください。",
     "addrDefaultError": "既定の住所を変更できませんでした。接続を確認して、もう一度お試しください。",
     "lienErreur": "このページを開けませんでした。もう一度お試しください。",
-    "photoEnvoiErreur": "写真はこの端末に保存されていますが、アカウントに送信できませんでした。後でもう一度お試しください。"
+    "photoEnvoiErreur": "写真はこの端末に保存されていますが、アカウントに送信できませんでした。後でもう一度お試しください。",
+    "groupeAchats": "購入履歴",
+    "groupePlus": "その他"
   },
   "auth": {
     "login": "ログイン",
@@ -1587,7 +1592,8 @@
       "regenerateConfirm": "キープしていない食事は新しいアイデアに置き換えられます。",
       "removeMealConfirm": "この食事はフリーになります。いつでもレシピを選び直せます。",
       "mealMore": "この食事のその他の操作",
-      "noSideIdea": "この料理に合う付け合わせのアイデアはありません。"
+      "noSideIdea": "この料理に合う付け合わせのアイデアはありません。",
+      "choisirPlat": "料理を選ぶ"
     },
     "recipe": {
       "stepsOffline": "このレシピの手順はまだお使いの端末にありません。インターネットに接続してから、もう一度お試しください。",
@@ -1876,7 +1882,8 @@
       "coverTitle": "リストを最も多くカバーする店舗",
       "coverItem": "商品 {{count}}/{{total}}：{{price}}",
       "recipeTitle": "Pearl Streetsで購入できる材料",
-      "freeCta": "Pearl Streetsで注文または予約"
+      "freeCta": "Pearl Streetsで注文または予約",
+      "trouves_other": "Pearl Streetsで{{count}}点見つかりました · {{total}}"
     },
     "myRecipes": {
       "add": "レシピを追加",
@@ -3407,7 +3414,18 @@
       "pr_deleted": "トレーニングを削除しました",
       "pr_photos": "写真とサイズ",
       "pg_materielManquant": "足りない器具（{{n}}）",
-      "pg_materielTitre": "足りない器具"
+      "pg_materielTitre": "足りない器具",
+      "hero_showExercises": "エクササイズを見る（{{n}}）",
+      "hero_hideExercises": "エクササイズを隠す",
+      "hero_backToday": "今日に戻る",
+      "hero_noProgramSub": "3つの質問でプログラムが完成します。",
+      "hero_walk": "ウォーキング",
+      "hero_customTitle": "オーダーメイドのトレーニングを作る",
+      "hero_customSub": "希望を伝えるだけでトレーニングを用意します",
+      "hero_nutritionTitle": "今日の食事",
+      "hero_nutritionSub": "カロリー、たんぱく質、食事",
+      "set_grpPersons": "フォロー中の人",
+      "set_addPersonSub": "身近な人のトレーニングを見守る"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -3443,7 +3461,8 @@
       "acheterEnCours": "カートを準備しています",
       "auPanier": "{{count}} 件をカートに追加しました",
       "rienAAcheter": "現在、購入する材料はありません。",
-      "reglages": "設定"
+      "reglages": "設定",
+      "noteCourte": "推定価格(~)、目安です"
     },
     "parcours": {
       "diet": {

@@ -132,7 +132,10 @@
     "supprimes_two": "{{count}} articles supprimés",
     "supprimes_few": "{{count}} articles supprimés",
     "supprimes_many": "{{count}} articles supprimés",
-    "supprimes_other": "{{count}} articles supprimés"
+    "supprimes_other": "{{count}} articles supprimés",
+    "sectionAchetes": "Achetés",
+    "comparerSelection": "Comparer la sélection",
+    "selectionAide": "Touchez les articles"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -434,7 +437,9 @@
     "addrDeleteError": "Impossible de supprimer l'adresse. Vérifiez votre connexion et réessayez.",
     "addrDefaultError": "Impossible de changer l'adresse par défaut. Vérifiez votre connexion et réessayez.",
     "lienErreur": "Impossible d'ouvrir cette page. Réessayez.",
-    "photoEnvoiErreur": "La photo est gardée sur ce téléphone mais n'a pas pu être envoyée sur votre compte. Réessayez plus tard."
+    "photoEnvoiErreur": "La photo est gardée sur ce téléphone mais n'a pas pu être envoyée sur votre compte. Réessayez plus tard.",
+    "groupeAchats": "Mes achats",
+    "groupePlus": "Plus"
   },
   "auth": {
     "login": "Connexion",
@@ -1606,7 +1611,8 @@
       "regenerateConfirm": "Les repas non gardés seront remplacés par de nouvelles idées.",
       "removeMealConfirm": "Ce repas devient libre. Vous pourrez reprendre une recette à tout moment.",
       "mealMore": "Autres actions du repas",
-      "noSideIdea": "Aucune idée d'accompagnement pour ce plat."
+      "noSideIdea": "Aucune idée d'accompagnement pour ce plat.",
+      "choisirPlat": "Choisir un plat"
     },
     "recipe": {
       "stepsOffline": "Les étapes de cette recette ne sont pas encore sur votre téléphone. Connectez-vous à Internet, puis réessayez.",
@@ -1928,7 +1934,9 @@
       "coverTitle": "Les boutiques qui couvrent le plus votre liste",
       "coverItem": "Articles {{count}}/{{total}} : {{price}}",
       "recipeTitle": "Ingrédients disponibles chez Pearl Streets",
-      "freeCta": "Commander ou réserver chez Pearl Streets"
+      "freeCta": "Commander ou réserver chez Pearl Streets",
+      "trouves_one": "{{count}} article trouvé chez Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} articles trouvés chez Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Ajouter une recette",
@@ -3487,7 +3495,18 @@
       "pr_deleted": "Séance supprimée",
       "pr_photos": "Photos et mesures",
       "pg_materielManquant": "Matériel manquant ({{n}})",
-      "pg_materielTitre": "Matériel manquant"
+      "pg_materielTitre": "Matériel manquant",
+      "hero_showExercises": "Voir les exercices ({{n}})",
+      "hero_hideExercises": "Masquer les exercices",
+      "hero_backToday": "Revenir à aujourd'hui",
+      "hero_noProgramSub": "Trois questions et votre programme est prêt.",
+      "hero_walk": "Marche",
+      "hero_customTitle": "Créer une séance sur mesure",
+      "hero_customSub": "Dites ce que vous voulez, on prépare la séance",
+      "hero_nutritionTitle": "Nutrition du jour",
+      "hero_nutritionSub": "Calories, protéines et repas",
+      "set_grpPersons": "Personnes suivies",
+      "set_addPersonSub": "Suivez l'entraînement d'un proche"
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -3526,7 +3545,8 @@
       "acheterEnCours": "Préparation du panier",
       "auPanier": "{{count}} au panier",
       "rienAAcheter": "Aucun ingrédient à acheter pour le moment.",
-      "reglages": "Réglages"
+      "reglages": "Réglages",
+      "noteCourte": "Prix estimés (~), à titre indicatif"
     },
     "parcours": {
       "diet": {

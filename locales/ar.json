@@ -135,7 +135,10 @@
     "supprimes_two": "تم حذف منتجين",
     "supprimes_few": "تم حذف {{count}} منتجات",
     "supprimes_many": "تم حذف {{count}} منتجًا",
-    "supprimes_other": "تم حذف {{count}} منتج"
+    "supprimes_other": "تم حذف {{count}} منتج",
+    "sectionAchetes": "تم الشراء",
+    "comparerSelection": "قارن المحدد",
+    "selectionAide": "اضغط على العناصر"
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",
@@ -437,7 +440,9 @@
     "addrDeleteError": "تعذّر حذف العنوان. تحقّق من اتصالك وحاول مرة أخرى.",
     "addrDefaultError": "تعذّر تغيير العنوان الافتراضي. تحقّق من اتصالك وحاول مرة أخرى.",
     "lienErreur": "تعذّر فتح هذه الصفحة. حاول مرة أخرى.",
-    "photoEnvoiErreur": "تم الاحتفاظ بالصورة على هذا الهاتف لكن تعذّر إرسالها إلى حسابك. حاول لاحقًا."
+    "photoEnvoiErreur": "تم الاحتفاظ بالصورة على هذا الهاتف لكن تعذّر إرسالها إلى حسابك. حاول لاحقًا.",
+    "groupeAchats": "مشترياتي",
+    "groupePlus": "المزيد"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -1627,7 +1632,8 @@
       "regenerateConfirm": "سيتم استبدال الوجبات غير المحفوظة بأفكار جديدة.",
       "removeMealConfirm": "تصبح هذه الوجبة حرة. يمكنك اختيار وصفة مجددًا في أي وقت.",
       "mealMore": "إجراءات أخرى للوجبة",
-      "noSideIdea": "لا توجد فكرة طبق جانبي لهذا الطبق."
+      "noSideIdea": "لا توجد فكرة طبق جانبي لهذا الطبق.",
+      "choisirPlat": "اختر طبقًا"
     },
     "recipe": {
       "stepsOffline": "خطوات هذه الوصفة غير موجودة على هاتفكم بعد. يرجى الاتصال بالإنترنت ثم المحاولة مرة أخرى.",
@@ -2002,7 +2008,13 @@
       "coverTitle": "المتاجر التي تغطي أكبر جزء من قائمتكم",
       "coverItem": "المنتجات {{count}}/{{total}}: {{price}}",
       "recipeTitle": "المكونات المتوفرة لدى Pearl Streets",
-      "freeCta": "اطلبوا أو احجزوا لدى Pearl Streets"
+      "freeCta": "اطلبوا أو احجزوا لدى Pearl Streets",
+      "trouves_zero": "لم يُعثر على أي منتج في Pearl Streets · {{total}}",
+      "trouves_one": "منتج واحد متوفر في Pearl Streets · {{total}}",
+      "trouves_two": "منتجان متوفران في Pearl Streets · {{total}}",
+      "trouves_few": "{{count}} منتجات متوفرة في Pearl Streets · {{total}}",
+      "trouves_many": "{{count}} منتجًا متوفرًا في Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} منتج متوفر في Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "إضافة وصفة",
@@ -3679,7 +3691,18 @@
       "pr_deleted": "تم حذف الحصة",
       "pr_photos": "الصور والقياسات",
       "pg_materielManquant": "المعدات الناقصة ({{n}})",
-      "pg_materielTitre": "المعدات الناقصة"
+      "pg_materielTitre": "المعدات الناقصة",
+      "hero_showExercises": "عرض التمارين ({{n}})",
+      "hero_hideExercises": "إخفاء التمارين",
+      "hero_backToday": "العودة إلى اليوم",
+      "hero_noProgramSub": "ثلاثة أسئلة وبرنامجك جاهز.",
+      "hero_walk": "المشي",
+      "hero_customTitle": "إنشاء حصة مخصصة",
+      "hero_customSub": "قل ما تريد ونحن نحضّر الحصة",
+      "hero_nutritionTitle": "تغذية اليوم",
+      "hero_nutritionSub": "السعرات والبروتين والوجبات",
+      "set_grpPersons": "الأشخاص المتابَعون",
+      "set_addPersonSub": "تابع تمارين شخص قريب منك"
     },
     "courses": {
       "byAisle": "حسب القسم",
@@ -3721,7 +3744,8 @@
       "acheterEnCours": "جارٍ تجهيز سلتكم",
       "auPanier": "{{count}} في سلة التسوق",
       "rienAAcheter": "لا توجد مكونات للشراء حاليًا.",
-      "reglages": "الإعدادات"
+      "reglages": "الإعدادات",
+      "noteCourte": "أسعار تقديرية (~) للاسترشاد فقط"
     },
     "parcours": {
       "diet": {
