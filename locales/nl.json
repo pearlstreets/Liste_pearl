@@ -4136,5 +4136,22 @@
     "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
     "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
     "trouverRecettes": "Recepten zoeken"
+  },
+  "listeAvancee": {
+    "habituels": "Vaste boodschappen",
+    "ajouterNom": "{{nom}} toevoegen",
+    "parRayon": "Per afdeling",
+    "rayonAutres": "Overig",
+    "cocher": "Gekocht",
+    "decocher": "Te kopen",
+    "supprimer": "Verwijderen",
+    "articleSupprime": "{{nom}} verwijderd",
+    "annuler": "Ongedaan maken",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Geschatte prijs van de lijst: {{prix}}",
+    "partageModifiable": "Gedeelde lijst · bewerkbaar",
+    "partageRefuse": "Je kunt deze lijst niet meer bewerken.",
+    "diminuer": "Aantal verlagen",
+    "augmenter": "Aantal verhogen"
   }
 }

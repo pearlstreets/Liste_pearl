@@ -4436,5 +4436,22 @@
     "totalMacros": "{{prot}} غ بروتين، {{gluc}} غ كربوهيدرات، {{lip}} غ دهون",
     "tropLourde": "هذه الصورة كبيرة جدًا (4 ميغابايت كحد أقصى). اختاروا صورة أصغر.",
     "trouverRecettes": "البحث عن وصفات"
+  },
+  "listeAvancee": {
+    "habituels": "المعتاد",
+    "ajouterNom": "إضافة {{nom}}",
+    "parRayon": "حسب القسم",
+    "rayonAutres": "أخرى",
+    "cocher": "تم الشراء",
+    "decocher": "للشراء",
+    "supprimer": "حذف",
+    "articleSupprime": "تم حذف {{nom}}",
+    "annuler": "تراجع",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "السعر التقديري للقائمة: {{prix}}",
+    "partageModifiable": "قائمة مشتركة · قابلة للتعديل",
+    "partageRefuse": "لم يعد بإمكانك تعديل هذه القائمة.",
+    "diminuer": "تقليل الكمية",
+    "augmenter": "زيادة الكمية"
   }
 }

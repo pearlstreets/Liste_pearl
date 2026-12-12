@@ -4180,5 +4180,22 @@
     "totalMacros": "{{prot}} g de proteínas, {{gluc}} g de carbohidratos, {{lip}} g de grasas",
     "tropLourde": "Esta foto pesa demasiado (4 MB como máximo). Elija una más ligera.",
     "trouverRecettes": "Buscar recetas"
+  },
+  "listeAvancee": {
+    "habituels": "Habituales",
+    "ajouterNom": "Añadir {{nom}}",
+    "parRayon": "Por pasillo",
+    "rayonAutres": "Otros",
+    "cocher": "Comprado",
+    "decocher": "Por comprar",
+    "supprimer": "Eliminar",
+    "articleSupprime": "{{nom}} eliminado",
+    "annuler": "Deshacer",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Precio estimado de la lista: {{prix}}",
+    "partageModifiable": "Lista compartida · editable",
+    "partageRefuse": "Ya no puedes modificar esta lista.",
+    "diminuer": "Reducir la cantidad",
+    "augmenter": "Aumentar la cantidad"
   }
 }

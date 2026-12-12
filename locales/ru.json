@@ -4292,5 +4292,22 @@
     "totalMacros": "{{prot}} г белков, {{gluc}} г углеводов, {{lip}} г жиров",
     "tropLourde": "Это фото слишком большое (не более 4 МБ). Выберите файл поменьше.",
     "trouverRecettes": "Найти рецепты"
+  },
+  "listeAvancee": {
+    "habituels": "Обычные покупки",
+    "ajouterNom": "Добавить {{nom}}",
+    "parRayon": "По отделам",
+    "rayonAutres": "Другое",
+    "cocher": "Куплено",
+    "decocher": "Купить",
+    "supprimer": "Удалить",
+    "articleSupprime": "{{nom}}: удалено",
+    "annuler": "Отменить",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Примерная стоимость списка: {{prix}}",
+    "partageModifiable": "Общий список · можно изменять",
+    "partageRefuse": "Вы больше не можете изменять этот список.",
+    "diminuer": "Уменьшить количество",
+    "augmenter": "Увеличить количество"
   }
 }

@@ -4056,5 +4056,22 @@
     "totalMacros": "タンパク質{{prot}}g、炭水化物{{gluc}}g、脂質{{lip}}g",
     "tropLourde": "この写真はサイズが大きすぎます（最大4MB）。より小さい写真を選んでください。",
     "trouverRecettes": "レシピを探す"
+  },
+  "listeAvancee": {
+    "habituels": "いつもの",
+    "ajouterNom": "{{nom}}を追加",
+    "parRayon": "売り場別",
+    "rayonAutres": "その他",
+    "cocher": "購入済み",
+    "decocher": "未購入",
+    "supprimer": "削除",
+    "articleSupprime": "{{nom}}を削除しました",
+    "annuler": "元に戻す",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "リストの概算価格：{{prix}}",
+    "partageModifiable": "共有リスト · 編集可",
+    "partageRefuse": "このリストはもう編集できません。",
+    "diminuer": "数量を減らす",
+    "augmenter": "数量を増やす"
   }
 }
