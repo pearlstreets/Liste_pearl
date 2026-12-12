@@ -3817,6 +3817,19 @@
         "reduction": "门店会员折扣",
         "rencontres": "Pearl Meet，交友"
       }
+    },
+    "ceSoir": {
+      "title": "今晚",
+      "seeRecipe": "查看食谱",
+      "other": "想换点别的？",
+      "sheetTitle": "想换点别的？",
+      "sheetSub": "把今晚的菜和本周另一道菜对调。购物清单和预算不变。",
+      "noRush": "不着急",
+      "minutes": "{{n}} 分钟",
+      "none": "本周没有其他 {{n}} 分钟以内的菜",
+      "noneAny": "本周没有其他可对调的菜",
+      "planned": "原定 {{day}} {{slot}}",
+      "hint": "今晚的菜会换到那一天。"
     }
   },
   "counts": {

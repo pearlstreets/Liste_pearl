@@ -3919,6 +3919,19 @@
         "reduction": "Sconto socio nei negozi",
         "rencontres": "Pearl Meet, incontri"
       }
+    },
+    "ceSoir": {
+      "title": "Stasera",
+      "seeRecipe": "Vedi la ricetta",
+      "other": "Voglia di altro?",
+      "sheetTitle": "Voglia di altro?",
+      "sheetSub": "Scambia stasera con un altro piatto della settimana. Spesa e budget restano uguali.",
+      "noRush": "Nessuna fretta",
+      "minutes": "{{n}} min",
+      "none": "Nessun altro piatto della settimana in meno di {{n}} min",
+      "noneAny": "Nessun altro piatto della settimana da scambiare",
+      "planned": "Previsto {{day}} {{slot}}",
+      "hint": "Il piatto di stasera prenderà il suo posto."
     }
   },
   "counts": {

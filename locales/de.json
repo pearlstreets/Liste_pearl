@@ -3884,6 +3884,19 @@
         "reduction": "Mitgliederrabatt in Geschäften",
         "rencontres": "Pearl Meet, Begegnungen"
       }
+    },
+    "ceSoir": {
+      "title": "Heute Abend",
+      "seeRecipe": "Rezept ansehen",
+      "other": "Lust auf etwas anderes?",
+      "sheetTitle": "Lust auf etwas anderes?",
+      "sheetSub": "Tausche heute Abend mit einem anderen Gericht der Woche. Einkauf und Budget bleiben gleich.",
+      "noRush": "Keine Eile",
+      "minutes": "{{n}} Min.",
+      "none": "Kein anderes Gericht der Woche unter {{n}} Min.",
+      "noneAny": "Kein anderes Gericht der Woche zum Tauschen",
+      "planned": "Geplant {{day}} {{slot}}",
+      "hint": "Das Gericht von heute Abend nimmt seinen Platz ein."
     }
   },
   "counts": {

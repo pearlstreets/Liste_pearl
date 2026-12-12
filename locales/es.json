@@ -3919,6 +3919,19 @@
         "reduction": "Descuento de miembro en tiendas",
         "rencontres": "Pearl Meet, encuentros"
       }
+    },
+    "ceSoir": {
+      "title": "Esta noche",
+      "seeRecipe": "Ver la receta",
+      "other": "¿Te apetece otra cosa?",
+      "sheetTitle": "¿Te apetece otra cosa?",
+      "sheetSub": "Cambia esta noche por otro plato de la semana. La compra y el presupuesto no cambian.",
+      "noRush": "Sin prisa",
+      "minutes": "{{n}} min",
+      "none": "Ningún otro plato de la semana en menos de {{n}} min",
+      "noneAny": "Ningún otro plato de la semana para cambiar",
+      "planned": "Previsto {{day}} {{slot}}",
+      "hint": "El plato de esta noche ocupará su lugar."
     }
   },
   "counts": {
