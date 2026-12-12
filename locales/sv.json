@@ -2600,6 +2600,50 @@
         "bucheron-poulie": {
           "name": "Vedhuggare i kabel",
           "tip": "Kabeln högt, dra handtaget diagonalt mot motsatt höft medan du vrider bålen, armarna nästan raka. Gå tillbaka kontrollerat."
+        },
+        "pompes-genoux": {
+          "name": "Armhävningar på knä",
+          "tip": "Knäna i golvet, kroppen rak från knän till huvud. Svanka inte i ländryggen och sänk bröstet mot golvet."
+        },
+        "pompes-declinees": {
+          "name": "Armhävningar med fötterna upphöjda",
+          "tip": "Fötterna på en bänk, kroppen spänd från huvud till hälar. Låt inte bäckenet sjunka och håll nacken i linje med ryggen."
+        },
+        "pompes-archer": {
+          "name": "Bågskytte-armhävningar",
+          "tip": "Händerna brett isär, sänk dig åt ena sidan medan den andra armen hålls sträckt. Håll kroppen spänd och vrid inte höfterna."
+        },
+        "dips-banc-tendu": {
+          "name": "Bänkdips med raka ben",
+          "tip": "Händerna på bänken, benen raka framför dig, sänk till 90° i armbågarna. Håll ryggen nära bänken och dra inte upp axlarna mot öronen."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bulgarisk utfallsböj utan vikt",
+          "tip": "Bakre foten på en bänk, sänk dig rakt ner. Låt inte främre knäet falla inåt."
+        },
+        "pistol-assiste": {
+          "name": "Assisterad pistolböj",
+          "tip": "Håll i ett stöd och sänk dig på ett ben med hälen i golvet. Låt inte knät falla inåt."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamisk planka",
+          "tip": "Växla från planka på underarmarna till planka på händerna utan att svaja med höfterna. Håll mage och säte spända."
+        },
+        "tractions-elastique": {
+          "name": "Chins med gummiband",
+          "tip": "Fäst gummibandet i stången och placera det under foten eller knät, dra bröstet mot stången. Undvik att svinga."
+        },
+        "tractions-negatives": {
+          "name": "Negativa chins",
+          "tip": "Ta dig upp med hakan över stången och sänk dig kontrollerat på 3 till 5 sekunder. Släpp dig inte."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Pike-armhävningar med fötterna upphöjda",
+          "tip": "Fötterna på en bänk, höfterna högt i ett omvänt V, sänk huvudet mellan händerna. Lägg inte vikten på nacken."
+        },
+        "mollets-une-jambe": {
+          "name": "Vadpress på ett ben",
+          "tip": "Håll i ett stöd, res dig på tå på ett ben och håll kort i toppen. Studsa inte."
         }
       },
       "muscle_pectoraux": "Bröst",
@@ -3282,7 +3326,35 @@
       "sp_manque_ajoute": "Tillagd",
       "sp_manque_options": "Det finns flera modeller. Välj din under fliken Produkter.",
       "sp_manque_erreur": "Det gick inte att lägga till. Försök igen.",
-      "sp_manque_prixSeul": "Från {{prix}}"
+      "sp_manque_prixSeul": "Från {{prix}}",
+      "prog_level": "Nivå {{n}} av {{m}}",
+      "prog_nextKg": "Nästa steg: +{{kg}} kg",
+      "prog_nextSecs": "Nästa steg: +{{n}} s",
+      "prog_nextReps": "Nästa steg: en repetition till",
+      "prog_weekRamp": "Uppbyggnadsvecka {{n}}",
+      "prog_weekDeload": "Lättare vecka",
+      "prog_why_cycle": "Efter fem uppbyggnadsveckor lättar vi på för att ni ska komma tillbaka starkare. 40 % färre set, vikterna behålls.",
+      "prog_why_stagnation": "Era resultat har stått stilla i två pass. 40 % färre set, vikterna behålls och sedan fortsätter ni på en högre nivå.",
+      "prog_why_recovery": "Er återhämtning är fortsatt låg. 40 % färre set, vikterna behålls och sedan fortsätter ni på en högre nivå.",
+      "prog_setsTitle": "Set per muskel den här veckan",
+      "prog_setsOf": "{{done}} av {{total}}",
+      "prog_extraTitle": "Lägg till ett pass",
+      "prog_extraText": "Ni har hållit er takt i tre veckor. Om ni vill kan ni lägga till ett pass i veckan.",
+      "prog_extraConfirm": "Ert program görs om med ett pass till i veckan. Ert nuvarande program ersätts.",
+      "prog_extraYes": "Lägg till ett pass",
+      "prog_newVariant": "Ny variant, lite svårare",
+      "prog_tempo": "Långsammare tempo: sänk er på 3 sekunder",
+      "prog_superset": "Superset med {{name}}: fortsätt utan vila och vila sedan {{s}} s",
+      "prog_restHint": "Vila {{s}} s mellan seten",
+      "prog_dropLast": "Sista setet som dropset: utan vila, sänk vikten med 20 till 30 % och gör fler repetitioner",
+      "prog_rir": "Avsluta varje set 1 eller 2 repetitioner före failure",
+      "prog_rest_legs": "Vila rekommenderas, era ben återhämtar sig fortfarande, {{h}} tim",
+      "prog_rest_chest": "Vila rekommenderas, era bröstmuskler återhämtar sig fortfarande, {{h}} tim",
+      "prog_rest_back": "Vila rekommenderas, er rygg återhämtar sig fortfarande, {{h}} tim",
+      "prog_rest_shoulders": "Vila rekommenderas, era axlar återhämtar sig fortfarande, {{h}} tim",
+      "prog_rest_arms": "Vila rekommenderas, era armar återhämtar sig fortfarande, {{h}} tim",
+      "prog_rest_core": "Vila rekommenderas, era magmuskler återhämtar sig fortfarande, {{h}} tim",
+      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -3868,5 +3940,51 @@
     "epuise": "Slutsåld",
     "ajouterProduits": "Lägg till produkter",
     "listeMagique": "Din magiska lista"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Armhävningar på knä",
+      "tip": "Händerna under axlarna, kroppen i en rak linje från knäna till huvudet. Sänk bröstet nära golvet utan att svanka."
+    },
+    "pompes-declinees": {
+      "name": "Armhävningar med fötterna upphöjda",
+      "tip": "Fötterna på en bänk eller stol, kroppen rak. Sänk er med armbågarna i 45° från bålen."
+    },
+    "pompes-archer": {
+      "name": "Bågskyttearmhävningar",
+      "tip": "Händerna brett isär, sänk er åt ena sidan medan den andra armen förblir rak. Växla sida."
+    },
+    "dips-banc-tendu": {
+      "name": "Bänkdips med raka ben",
+      "tip": "Händerna på bänken, benen raka framför er. Sänk er till 90° i armbågarna utan att dra upp axlarna."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bulgarisk knäböj med kroppsvikt",
+      "tip": "Bakre foten på en bänk, sänk er rakt ned. Håll överkroppen upprätt och främre knät i linje med foten."
+    },
+    "pistol-assiste": {
+      "name": "Enbensknäböj med stöd",
+      "tip": "Håll i ett stöd och sänk er på ett ben med det andra rakt framför. Tryck genom hälen för att resa er."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamisk planka",
+      "tip": "I planka på händerna rör ni vid ena axeln och sedan den andra utan att gunga med höften."
+    },
+    "tractions-elastique": {
+      "name": "Pull-ups med gummiband",
+      "tip": "Ett band under fötterna eller knäna hjälper er upp. Dra hakan över stången utan att svinga."
+    },
+    "tractions-negatives": {
+      "name": "Negativa pull-ups",
+      "tip": "Hoppa upp och sänk er sedan så långsamt som möjligt, under 4 till 5 sekunder, tills armarna är raka."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Pike-armhävningar med upphöjda fötter",
+      "tip": "Fötterna på en bänk, höfterna högt. Sänk huvudet mellan händerna och tryck upp igen."
+    },
+    "mollets-une-jambe": {
+      "name": "Vadpress på ett ben",
+      "tip": "Stå på ett ben, res er så högt som möjligt upp på tå och sänk er långsamt. Håll i ett stöd."
+    }
   }
 }

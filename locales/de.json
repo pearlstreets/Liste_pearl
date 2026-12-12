@@ -2600,6 +2600,50 @@
         "bucheron-poulie": {
           "name": "Holzhacker am Kabelzug",
           "tip": "Seilzug oben, ziehen Sie den Griff diagonal zur gegenüberliegenden Hüfte und drehen Sie dabei den Oberkörper, Arme fast gestreckt. Kontrolliert zurück."
+        },
+        "pompes-genoux": {
+          "name": "Liegestütze auf den Knien",
+          "tip": "Knie am Boden, Körper von den Knien bis zum Kopf gerade. Das Hohlkreuz vermeiden und die Brust Richtung Boden senken."
+        },
+        "pompes-declinees": {
+          "name": "Liegestütze mit erhöhten Füßen",
+          "tip": "Füße auf einer Bank, Körper von Kopf bis Fersen gespannt. Das Becken nicht absacken lassen und den Nacken in Verlängerung des Rückens halten."
+        },
+        "pompes-archer": {
+          "name": "Bogenschützen-Liegestütze",
+          "tip": "Hände weit auseinander, zu einer Seite absenken, der andere Arm bleibt gestreckt. Den Körper gespannt halten und die Hüfte nicht verdrehen."
+        },
+        "dips-banc-tendu": {
+          "name": "Bankdips mit gestreckten Beinen",
+          "tip": "Hände auf der Bank, Beine gestreckt nach vorn, bis 90° in den Ellbogen absenken. Den Rücken nah an der Bank halten und die Schultern nicht hochziehen."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bulgarische Kniebeuge ohne Gewicht",
+          "tip": "Hinteren Fuß auf einer Bank, senkrecht nach unten gehen. Das vordere Knie nicht nach innen einknicken lassen."
+        },
+        "pistol-assiste": {
+          "name": "Assistierte Pistol Squats",
+          "tip": "An einer Stütze festhalten und auf einem Bein absenken, die Ferse bleibt am Boden. Das Knie nicht nach innen einknicken lassen."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamische Planke",
+          "tip": "Vom Unterarmstütz in den Liegestütz wechseln, ohne die Hüfte zu schwingen. Bauch und Gesäß angespannt halten."
+        },
+        "tractions-elastique": {
+          "name": "Klimmzüge mit Band",
+          "tip": "Das Band an der Stange einhängen und unter Fuß oder Knie legen, die Brust zur Stange ziehen. Nicht schwingen."
+        },
+        "tractions-negatives": {
+          "name": "Negative Klimmzüge",
+          "tip": "Das Kinn über die Stange bringen und dann kontrolliert in 3 bis 5 Sekunden absenken. Sich nicht fallen lassen."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Pike-Liegestütze mit erhöhten Füßen",
+          "tip": "Füße auf einer Bank, Hüfte hoch im umgekehrten V, den Kopf zwischen die Hände senken. Das Gewicht nicht auf den Nacken legen."
+        },
+        "mollets-une-jambe": {
+          "name": "Einbeiniges Wadenheben",
+          "tip": "An einer Stütze festhalten, auf die Zehenspitzen eines Fußes steigen und oben kurz halten. Nicht federn."
         }
       },
       "muscle_pectoraux": "Brust",
@@ -3282,7 +3326,35 @@
       "sp_manque_ajoute": "Hinzugefügt",
       "sp_manque_options": "Es gibt mehrere Modelle. Wählen Sie Ihres im Tab Produkte.",
       "sp_manque_erreur": "Das Hinzufügen hat nicht geklappt. Bitte versuchen Sie es erneut.",
-      "sp_manque_prixSeul": "Ab {{prix}}"
+      "sp_manque_prixSeul": "Ab {{prix}}",
+      "prog_level": "Stufe {{n}} von {{m}}",
+      "prog_nextKg": "Nächster Schritt: +{{kg}} kg",
+      "prog_nextSecs": "Nächster Schritt: +{{n}} s",
+      "prog_nextReps": "Nächster Schritt: eine Wiederholung mehr",
+      "prog_weekRamp": "Aufbauwoche {{n}}",
+      "prog_weekDeload": "Entlastungswoche",
+      "prog_why_cycle": "Nach fünf Aufbauwochen nehmen wir etwas zurück, damit Sie stärker weitermachen. 40 % weniger Sätze, die Gewichte bleiben.",
+      "prog_why_stagnation": "Ihre Ergebnisse stagnieren seit zwei Einheiten. 40 % weniger Sätze, die Gewichte bleiben, danach geht es höher weiter.",
+      "prog_why_recovery": "Ihre Erholung bleibt niedrig. 40 % weniger Sätze, die Gewichte bleiben, danach geht es höher weiter.",
+      "prog_setsTitle": "Sätze pro Muskel diese Woche",
+      "prog_setsOf": "{{done}} von {{total}}",
+      "prog_extraTitle": "Einheit hinzufügen",
+      "prog_extraText": "Sie halten Ihren Rhythmus seit drei Wochen. Wenn Sie möchten, können Sie eine Einheit pro Woche hinzufügen.",
+      "prog_extraConfirm": "Ihr Programm wird mit einer Einheit mehr pro Woche neu erstellt. Ihr aktuelles Programm wird ersetzt.",
+      "prog_extraYes": "Einheit hinzufügen",
+      "prog_newVariant": "Neue Variante, etwas schwerer",
+      "prog_tempo": "Langsameres Tempo: Gehen Sie in 3 Sekunden nach unten",
+      "prog_superset": "Supersatz mit {{name}}: ohne Pause weitermachen, danach {{s}} s ausruhen",
+      "prog_restHint": "{{s}} s Pause zwischen den Sätzen",
+      "prog_dropLast": "Letzter Satz als Dropsatz: ohne Pause das Gewicht um 20 bis 30 % senken und weitere Wiederholungen machen",
+      "prog_rir": "Beenden Sie jeden Satz 1 oder 2 Wiederholungen vor dem Muskelversagen",
+      "prog_rest_legs": "Pause empfohlen, Ihre Beine erholen sich noch, {{h}} Std.",
+      "prog_rest_chest": "Pause empfohlen, Ihre Brustmuskeln erholen sich noch, {{h}} Std.",
+      "prog_rest_back": "Pause empfohlen, Ihr Rücken erholt sich noch, {{h}} Std.",
+      "prog_rest_shoulders": "Pause empfohlen, Ihre Schultern erholen sich noch, {{h}} Std.",
+      "prog_rest_arms": "Pause empfohlen, Ihre Arme erholen sich noch, {{h}} Std.",
+      "prog_rest_core": "Pause empfohlen, Ihre Bauchmuskeln erholen sich noch, {{h}} Std.",
+      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std."
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -3868,5 +3940,51 @@
     "epuise": "Ausverkauft",
     "ajouterProduits": "Produkte hinzufügen",
     "listeMagique": "Ihre magische Liste"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Liegestütze auf den Knien",
+      "tip": "Hände unter den Schultern, Körper in einer Linie von den Knien bis zum Kopf. Senken Sie die Brust nah zum Boden, ohne ins Hohlkreuz zu fallen."
+    },
+    "pompes-declinees": {
+      "name": "Liegestütze mit erhöhten Füßen",
+      "tip": "Füße auf einer Bank oder einem Stuhl, Körper gerade. Gehen Sie nach unten und halten Sie die Ellbogen in 45° zum Oberkörper."
+    },
+    "pompes-archer": {
+      "name": "Bogenschützen-Liegestütze",
+      "tip": "Hände weit auseinander, gehen Sie zu einer Seite nach unten, während der andere Arm gestreckt bleibt. Wechseln Sie die Seiten."
+    },
+    "dips-banc-tendu": {
+      "name": "Bankdips mit gestreckten Beinen",
+      "tip": "Hände auf der Bank, Beine gestreckt vor Ihnen. Gehen Sie bis 90° in den Ellbogen nach unten, ohne die Schultern hochzuziehen."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bulgarische Kniebeuge mit Körpergewicht",
+      "tip": "Hinterer Fuß auf einer Bank, senken Sie sich senkrecht ab. Halten Sie den Oberkörper aufrecht und das vordere Knie in Linie mit dem Fuß."
+    },
+    "pistol-assiste": {
+      "name": "Einbeinige Kniebeuge mit Hilfe",
+      "tip": "Halten Sie sich an einer Stütze fest und gehen Sie auf einem Bein nach unten, das andere Bein gestreckt vor Ihnen. Drücken Sie sich über die Ferse hoch."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamischer Unterarmstütz",
+      "tip": "Im Stütz auf den Händen berühren Sie erst die eine, dann die andere Schulter, ohne das Becken zu schwingen."
+    },
+    "tractions-elastique": {
+      "name": "Klimmzüge mit Band",
+      "tip": "Ein Band unter den Füßen oder Knien hilft Ihnen nach oben. Ziehen Sie das Kinn über die Stange, ohne zu schwingen."
+    },
+    "tractions-negatives": {
+      "name": "Negative Klimmzüge",
+      "tip": "Springen Sie nach oben und lassen Sie sich dann so langsam wie möglich in 4 bis 5 Sekunden ab, bis die Arme gestreckt sind."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Pike-Liegestütze mit erhöhten Füßen",
+      "tip": "Füße auf einer Bank, Hüfte hoch. Senken Sie den Kopf zwischen die Hände und drücken Sie sich wieder hoch."
+    },
+    "mollets-une-jambe": {
+      "name": "Einbeiniges Wadenheben",
+      "tip": "Stehen Sie auf einem Fuß, heben Sie sich so hoch wie möglich auf die Zehenspitzen und senken Sie sich langsam ab. Halten Sie sich fest."
+    }
   }
 }

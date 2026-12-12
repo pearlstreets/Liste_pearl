@@ -2845,6 +2845,50 @@
         "bucheron-poulie": {
           "name": "Bûcheron à la poulie",
           "tip": "Poulie en haut, tirez la poignée en diagonale vers la hanche opposée en tournant le buste, bras presque tendus. Revenez sous contrôle."
+        },
+        "pompes-genoux": {
+          "name": "Pompes sur les genoux",
+          "tip": "Genoux au sol, corps aligné des genoux à la tête. Ne creusez pas les reins et descendez poitrine vers le sol."
+        },
+        "pompes-declinees": {
+          "name": "Pompes pieds surélevés",
+          "tip": "Pieds sur un banc, corps gainé de la tête aux talons. Ne laissez pas le bassin tomber et gardez la nuque dans le prolongement du dos."
+        },
+        "pompes-archer": {
+          "name": "Pompes archer",
+          "tip": "Mains très écartées, descendez d'un côté en gardant l'autre bras tendu. Gardez le corps gainé et ne tournez pas les hanches."
+        },
+        "dips-banc-tendu": {
+          "name": "Dips sur banc jambes tendues",
+          "tip": "Mains sur le banc, jambes tendues devant vous, descendez à 90° aux coudes. Gardez le dos près du banc et ne montez pas les épaules vers les oreilles."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Squat bulgare au poids du corps",
+          "tip": "Pied arrière sur un banc, descendez à la verticale. Ne laissez pas le genou avant rentrer vers l'intérieur."
+        },
+        "pistol-assiste": {
+          "name": "Squat pistolet assisté",
+          "tip": "Tenez-vous à un support, descendez sur une jambe en gardant le talon au sol. Ne laissez pas le genou rentrer vers l'intérieur."
+        },
+        "gainage-dynamique": {
+          "name": "Gainage dynamique",
+          "tip": "Passez de la planche sur les avant-bras à la planche sur les mains, sans balancer les hanches. Gardez les abdos et les fessiers serrés."
+        },
+        "tractions-elastique": {
+          "name": "Tractions avec élastique",
+          "tip": "Élastique accroché à la barre et placé sous le pied ou le genou, tirez la poitrine vers la barre. Évitez de vous balancer."
+        },
+        "tractions-negatives": {
+          "name": "Tractions négatives",
+          "tip": "Montez jusqu'à passer le menton au-dessus de la barre, puis descendez en 3 à 5 secondes, de façon contrôlée. Ne vous laissez pas tomber."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Pompes pike pieds surélevés",
+          "tip": "Pieds sur un banc, hanches hautes en V inversé, descendez la tête entre les mains. Ne placez pas le poids sur la nuque."
+        },
+        "mollets-une-jambe": {
+          "name": "Mollets sur une jambe",
+          "tip": "Tenez-vous à un support, montez sur la pointe d'un pied et marquez une pause en haut. Ne rebondissez pas."
         }
       },
       "muscle_pectoraux": "Pectoraux",
@@ -3304,7 +3348,35 @@
       "sp_manque_ajoute": "Ajouté",
       "sp_manque_options": "Plusieurs modèles existent, choisissez le vôtre dans l'onglet Produits.",
       "sp_manque_erreur": "L'ajout n'a pas abouti. Réessayez.",
-      "sp_manque_prixSeul": "Dès {{prix}}"
+      "sp_manque_prixSeul": "Dès {{prix}}",
+      "prog_level": "Niveau {{n}} sur {{m}}",
+      "prog_nextKg": "Prochaine étape : +{{kg}} kg",
+      "prog_nextSecs": "Prochaine étape : +{{n}} s",
+      "prog_nextReps": "Prochaine étape : une répétition de plus",
+      "prog_weekRamp": "Semaine {{n}} de montée",
+      "prog_weekDeload": "Semaine allégée",
+      "prog_why_cycle": "Après cinq semaines de montée, on allège pour mieux repartir. Séries réduites de 40 %, charges gardées.",
+      "prog_why_stagnation": "Vos résultats n'avancent plus depuis deux séances. Séries réduites de 40 %, charges gardées, puis reprise plus haut.",
+      "prog_why_recovery": "Votre récupération reste basse. Séries réduites de 40 %, charges gardées, puis reprise plus haut.",
+      "prog_setsTitle": "Séries par muscle cette semaine",
+      "prog_setsOf": "{{done}} sur {{total}}",
+      "prog_extraTitle": "Ajouter une séance",
+      "prog_extraText": "Vous tenez votre rythme depuis trois semaines. Si vous le souhaitez, vous pouvez ajouter une séance par semaine.",
+      "prog_extraConfirm": "Votre programme sera refait avec une séance de plus par semaine. Votre programme actuel sera remplacé.",
+      "prog_extraYes": "Ajouter une séance",
+      "prog_newVariant": "Nouvelle variante, un peu plus difficile",
+      "prog_tempo": "Tempo plus lent : descendez en 3 secondes",
+      "prog_superset": "Superset avec {{name}} : enchaînez sans repos, puis reposez-vous {{s}} s",
+      "prog_restHint": "Repos de {{s}} s entre les séries",
+      "prog_dropLast": "Dernière série dégressive : sans repos, baissez la charge de 20 à 30 % et refaites des répétitions",
+      "prog_rir": "Arrêtez chaque série à 1 ou 2 répétitions de l'échec",
+      "prog_rest_legs": "Repos conseillé, vos jambes récupèrent encore, {{h}} h",
+      "prog_rest_chest": "Repos conseillé, vos pectoraux récupèrent encore, {{h}} h",
+      "prog_rest_back": "Repos conseillé, votre dos récupère encore, {{h}} h",
+      "prog_rest_shoulders": "Repos conseillé, vos épaules récupèrent encore, {{h}} h",
+      "prog_rest_arms": "Repos conseillé, vos bras récupèrent encore, {{h}} h",
+      "prog_rest_core": "Repos conseillé, vos abdominaux récupèrent encore, {{h}} h",
+      "prog_rest_many": "Repos conseillé, plusieurs muscles récupèrent encore, {{h}} h"
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -3906,5 +3978,51 @@
     "epuise": "Épuisé",
     "ajouterProduits": "Ajouter des produits",
     "listeMagique": "Votre liste magique"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Pompes sur les genoux",
+      "tip": "Mains sous les épaules, corps aligné des genoux à la tête. Descendez la poitrine près du sol sans cambrer le dos."
+    },
+    "pompes-declinees": {
+      "name": "Pompes déclinées",
+      "tip": "Pieds sur un banc ou une chaise, corps bien droit. Descendez en gardant les coudes à 45° du buste."
+    },
+    "pompes-archer": {
+      "name": "Pompes archer",
+      "tip": "Mains très écartées, descendez d'un côté en gardant l'autre bras tendu. Alternez les côtés."
+    },
+    "dips-banc-tendu": {
+      "name": "Dips sur banc jambes tendues",
+      "tip": "Mains sur le banc, jambes tendues devant vous. Descendez à 90° aux coudes sans monter les épaules."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Squat bulgare au poids du corps",
+      "tip": "Pied arrière posé sur un banc, descendez à la verticale. Gardez le buste droit et le genou avant dans l'axe du pied."
+    },
+    "pistol-assiste": {
+      "name": "Squat sur une jambe assisté",
+      "tip": "Tenez-vous à un appui et descendez sur une jambe, l'autre tendue devant. Poussez dans le talon pour remonter."
+    },
+    "gainage-dynamique": {
+      "name": "Gainage dynamique",
+      "tip": "Position de gainage sur les mains, touchez une épaule puis l'autre sans balancer le bassin."
+    },
+    "tractions-elastique": {
+      "name": "Tractions avec élastique",
+      "tip": "Un élastique sous les pieds ou les genoux vous aide à monter. Tirez le menton au-dessus de la barre sans vous balancer."
+    },
+    "tractions-negatives": {
+      "name": "Tractions négatives",
+      "tip": "Montez par un saut, puis descendez le plus lentement possible, en 4 à 5 secondes, jusqu'aux bras tendus."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Pompes pike pieds surélevés",
+      "tip": "Pieds sur un banc, hanches hautes. Descendez la tête entre les mains puis poussez vers le haut."
+    },
+    "mollets-une-jambe": {
+      "name": "Mollets sur une jambe",
+      "tip": "Debout sur un pied, montez sur la pointe le plus haut possible puis redescendez lentement. Tenez-vous à un appui."
+    }
   }
 }

@@ -2563,6 +2563,50 @@
         "bucheron-poulie": {
           "name": "绳索伐木式",
           "tip": "滑轮置于高位，转动上身，将把手斜向拉至对侧髋部，手臂几乎伸直。有控制地还原。"
+        },
+        "pompes-genoux": {
+          "name": "跪姿俯卧撑",
+          "tip": "双膝着地，身体从膝盖到头部保持一条直线。不要塌腰，胸部向地面下降。"
+        },
+        "pompes-declinees": {
+          "name": "脚抬高俯卧撑",
+          "tip": "双脚放在凳子上，身体从头到脚跟保持紧绷。不要让骨盆下沉，颈部与背部保持在一条线上。"
+        },
+        "pompes-archer": {
+          "name": "射手俯卧撑",
+          "tip": "双手分得很开，向一侧下降，另一只手臂保持伸直。身体保持紧绷，不要扭转髋部。"
+        },
+        "dips-banc-tendu": {
+          "name": "直腿凳上臂屈伸",
+          "tip": "双手撑在凳上，双腿向前伸直，下降到肘部成 90°。背部靠近凳子，肩膀不要耸向耳朵。"
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "徒手保加利亚分腿蹲",
+          "tip": "后脚放在凳子上，垂直向下蹲。前膝不要向内塌。"
+        },
+        "pistol-assiste": {
+          "name": "辅助单腿深蹲",
+          "tip": "扶住支撑物，单腿下蹲，脚跟始终贴地。膝盖不要向内塌。"
+        },
+        "gainage-dynamique": {
+          "name": "动态平板支撑",
+          "tip": "从前臂平板支撑换到手掌平板支撑，髋部不要摇晃。腹部和臀部保持收紧。"
+        },
+        "tractions-elastique": {
+          "name": "弹力带辅助引体向上",
+          "tip": "弹力带挂在横杆上并套在脚或膝盖下，将胸部拉向横杆。避免摆动身体。"
+        },
+        "tractions-negatives": {
+          "name": "离心引体向上",
+          "tip": "先让下巴超过横杆，然后在 3 到 5 秒内控制下放。不要直接掉下来。"
+        },
+        "pompes-pike-surelevees": {
+          "name": "脚抬高派克俯卧撑",
+          "tip": "双脚放在凳子上，髋部抬高成倒 V 形，头部下降到双手之间。不要把重量压在颈部。"
+        },
+        "mollets-une-jambe": {
+          "name": "单腿提踵",
+          "tip": "扶住支撑物，单脚踮起脚尖，在顶端停顿一下。不要弹跳。"
         }
       },
       "muscle_pectoraux": "胸部",
@@ -3224,7 +3268,35 @@
       "sp_manque_ajoute": "已加入",
       "sp_manque_options": "有多个型号，请在“商品”标签页中选择。",
       "sp_manque_erreur": "添加失败，请重试。",
-      "sp_manque_prixSeul": "{{prix}} 起"
+      "sp_manque_prixSeul": "{{prix}} 起",
+      "prog_level": "第 {{n}} 级，共 {{m}} 级",
+      "prog_nextKg": "下一步：+{{kg}} 公斤",
+      "prog_nextSecs": "下一步：+{{n}} 秒",
+      "prog_nextReps": "下一步：多做 1 次",
+      "prog_weekRamp": "增量第 {{n}} 周",
+      "prog_weekDeload": "减量周",
+      "prog_why_cycle": "增量五周之后，先减轻一周，之后会更有力量。组数减少 40%，重量保持不变。",
+      "prog_why_stagnation": "您的成绩已连续两次训练没有进步。组数减少 40%，重量保持不变，之后会从更高的起点继续。",
+      "prog_why_recovery": "您的恢复情况一直偏低。组数减少 40%，重量保持不变，之后会从更高的起点继续。",
+      "prog_setsTitle": "本周各肌群的组数",
+      "prog_setsOf": "{{done}}/{{total}}",
+      "prog_extraTitle": "增加一次训练",
+      "prog_extraText": "您已连续三周保持训练节奏。如果愿意，可以每周增加一次训练。",
+      "prog_extraConfirm": "将重新生成每周多一次训练的计划，当前计划会被替换。",
+      "prog_extraYes": "增加训练",
+      "prog_newVariant": "新的变式，难度稍高",
+      "prog_tempo": "放慢节奏：用 3 秒下放",
+      "prog_superset": "与「{{name}}」组成超级组：中间不休息，做完后休息 {{s}} 秒",
+      "prog_restHint": "每组之间休息 {{s}} 秒",
+      "prog_dropLast": "最后一组做递减组：不休息，把重量降低 20% 到 30%，再继续做几次",
+      "prog_rir": "每组在力竭前 1 到 2 次时停下",
+      "prog_rest_legs": "建议休息，您的双腿仍在恢复，还需 {{h}} 小时",
+      "prog_rest_chest": "建议休息，您的胸肌仍在恢复，还需 {{h}} 小时",
+      "prog_rest_back": "建议休息，您的背部仍在恢复，还需 {{h}} 小时",
+      "prog_rest_shoulders": "建议休息，您的肩部仍在恢复，还需 {{h}} 小时",
+      "prog_rest_arms": "建议休息，您的手臂仍在恢复，还需 {{h}} 小时",
+      "prog_rest_core": "建议休息，您的腹肌仍在恢复，还需 {{h}} 小时",
+      "prog_rest_many": "建议休息，多个肌群仍在恢复，还需 {{h}} 小时"
     },
     "courses": {
       "byAisle": "按货架",
@@ -3792,5 +3864,51 @@
     "epuise": "已售完",
     "ajouterProduits": "添加商品",
     "listeMagique": "您的神奇清单"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "跪姿俯卧撑",
+      "tip": "双手位于肩膀正下方，从膝盖到头部保持一条直线。胸部下降到接近地面，不要塌腰。"
+    },
+    "pompes-declinees": {
+      "name": "下斜俯卧撑",
+      "tip": "双脚放在长凳或椅子上，身体保持笔直。下降时让手肘与躯干呈 45°。"
+    },
+    "pompes-archer": {
+      "name": "射手俯卧撑",
+      "tip": "双手分得很开，向一侧下降，另一只手臂保持伸直。左右交替。"
+    },
+    "dips-banc-tendu": {
+      "name": "直腿凳上臂屈伸",
+      "tip": "双手撑在长凳上，双腿向前伸直。手肘下降到 90°，不要耸肩。"
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "徒手保加利亚分腿蹲",
+      "tip": "后脚放在长凳上，垂直向下蹲。上身保持挺直，前膝与脚尖方向一致。"
+    },
+    "pistol-assiste": {
+      "name": "辅助单腿深蹲",
+      "tip": "扶住支撑物，用一条腿下蹲，另一条腿向前伸直。用脚跟发力站起。"
+    },
+    "gainage-dynamique": {
+      "name": "动态平板支撑",
+      "tip": "以手撑地的平板支撑姿势，先后触碰两侧肩膀，髋部不要晃动。"
+    },
+    "tractions-elastique": {
+      "name": "弹力带辅助引体向上",
+      "tip": "把弹力带套在脚或膝盖下帮助上拉。下巴拉过横杆，不要借力摆动。"
+    },
+    "tractions-negatives": {
+      "name": "负向引体向上",
+      "tip": "跳起到顶部，然后尽量缓慢地下放，用 4 到 5 秒，直到手臂伸直。"
+    },
+    "pompes-pike-surelevees": {
+      "name": "垫高脚的屈体俯卧撑",
+      "tip": "双脚放在长凳上，臀部抬高。头部下降到两手之间，然后向上推起。"
+    },
+    "mollets-une-jambe": {
+      "name": "单腿提踵",
+      "tip": "单脚站立，尽量踮高脚尖，再缓慢放下。请扶住支撑物。"
+    }
   }
 }

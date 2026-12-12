@@ -2604,6 +2604,50 @@
         "bucheron-poulie": {
           "name": "Cable woodchop",
           "tip": "Pulley set high, pull the handle diagonally toward the opposite hip while rotating your torso, arms almost straight. Return under control."
+        },
+        "pompes-genoux": {
+          "name": "Knee push-ups",
+          "tip": "Knees on the floor, body straight from knees to head. Do not sag the lower back and lower the chest toward the floor."
+        },
+        "pompes-declinees": {
+          "name": "Decline push-ups",
+          "tip": "Feet on a bench, body braced from head to heels. Do not let the hips drop and keep the neck in line with the back."
+        },
+        "pompes-archer": {
+          "name": "Archer push-ups",
+          "tip": "Hands wide apart, lower to one side while the other arm stays straight. Keep the body braced and do not twist the hips."
+        },
+        "dips-banc-tendu": {
+          "name": "Straight-leg bench dips",
+          "tip": "Hands on the bench, legs straight in front, lower to 90° at the elbows. Keep the back close to the bench and do not shrug the shoulders."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bodyweight Bulgarian split squat",
+          "tip": "Rear foot on a bench, lower straight down. Do not let the front knee collapse inward."
+        },
+        "pistol-assiste": {
+          "name": "Assisted pistol squat",
+          "tip": "Hold a support, lower on one leg with the heel flat on the floor. Do not let the knee collapse inward."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamic plank",
+          "tip": "Move from the forearm plank to the high plank without swaying the hips. Keep the abs and glutes tight."
+        },
+        "tractions-elastique": {
+          "name": "Band-assisted pull-ups",
+          "tip": "Band looped over the bar and under the foot or knee, pull the chest toward the bar. Avoid swinging."
+        },
+        "tractions-negatives": {
+          "name": "Negative pull-ups",
+          "tip": "Get the chin above the bar, then lower in 3 to 5 seconds, under control. Do not just drop."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Elevated pike push-ups",
+          "tip": "Feet on a bench, hips high in an inverted V, lower the head between the hands. Do not put the weight on the neck."
+        },
+        "mollets-une-jambe": {
+          "name": "Single-leg calf raises",
+          "tip": "Hold a support, rise onto the toes of one foot and pause at the top. Do not bounce."
         }
       },
       "muscle_pectoraux": "Chest",
@@ -3286,7 +3330,35 @@
       "sp_manque_ajoute": "Added",
       "sp_manque_options": "Several models exist. Choose yours in the Products tab.",
       "sp_manque_erreur": "The item could not be added. Please try again.",
-      "sp_manque_prixSeul": "From {{prix}}"
+      "sp_manque_prixSeul": "From {{prix}}",
+      "prog_level": "Level {{n}} of {{m}}",
+      "prog_nextKg": "Next step: +{{kg}} kg",
+      "prog_nextSecs": "Next step: +{{n}} s",
+      "prog_nextReps": "Next step: one more repetition",
+      "prog_weekRamp": "Week {{n}} of build-up",
+      "prog_weekDeload": "Lighter week",
+      "prog_why_cycle": "After five weeks of build-up, we ease off to come back stronger. Sets reduced by 40%, weights kept.",
+      "prog_why_stagnation": "Your results have not moved for two sessions. Sets reduced by 40%, weights kept, then back up a notch higher.",
+      "prog_why_recovery": "Your recovery has stayed low. Sets reduced by 40%, weights kept, then back up a notch higher.",
+      "prog_setsTitle": "Sets per muscle this week",
+      "prog_setsOf": "{{done}} of {{total}}",
+      "prog_extraTitle": "Add a session",
+      "prog_extraText": "You have kept your pace for three weeks. If you like, you can add one session per week.",
+      "prog_extraConfirm": "Your program will be rebuilt with one more session per week. Your current program will be replaced.",
+      "prog_extraYes": "Add a session",
+      "prog_newVariant": "New variation, a little harder",
+      "prog_tempo": "Slower tempo: lower yourself in 3 seconds",
+      "prog_superset": "Superset with {{name}}: go straight on without rest, then rest {{s}} s",
+      "prog_restHint": "Rest {{s}} s between sets",
+      "prog_dropLast": "Last set as a drop set: without rest, lower the weight by 20 to 30% and do more repetitions",
+      "prog_rir": "Stop each set 1 or 2 repetitions before failure",
+      "prog_rest_legs": "Rest recommended, your legs are still recovering, {{h}} h",
+      "prog_rest_chest": "Rest recommended, your chest is still recovering, {{h}} h",
+      "prog_rest_back": "Rest recommended, your back is still recovering, {{h}} h",
+      "prog_rest_shoulders": "Rest recommended, your shoulders are still recovering, {{h}} h",
+      "prog_rest_arms": "Rest recommended, your arms are still recovering, {{h}} h",
+      "prog_rest_core": "Rest recommended, your abs are still recovering, {{h}} h",
+      "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3872,5 +3944,51 @@
     "epuise": "Sold out",
     "ajouterProduits": "Add products",
     "listeMagique": "Your magic list"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Knee push-ups",
+      "tip": "Hands under your shoulders, body in a line from knees to head. Lower your chest close to the floor without arching your back."
+    },
+    "pompes-declinees": {
+      "name": "Decline push-ups",
+      "tip": "Feet on a bench or chair, body straight. Lower yourself keeping your elbows at 45° from your torso."
+    },
+    "pompes-archer": {
+      "name": "Archer push-ups",
+      "tip": "Hands wide apart, lower yourself to one side while the other arm stays straight. Alternate sides."
+    },
+    "dips-banc-tendu": {
+      "name": "Straight-leg bench dips",
+      "tip": "Hands on the bench, legs straight out in front of you. Lower to 90° at the elbows without raising your shoulders."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bodyweight Bulgarian split squat",
+      "tip": "Rear foot on a bench, lower straight down. Keep your chest up and your front knee in line with your foot."
+    },
+    "pistol-assiste": {
+      "name": "Assisted single-leg squat",
+      "tip": "Hold on to a support and lower yourself on one leg, the other leg straight in front. Push through your heel to stand up."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamic plank",
+      "tip": "In a high plank on your hands, touch one shoulder then the other without swaying your hips."
+    },
+    "tractions-elastique": {
+      "name": "Band-assisted pull-ups",
+      "tip": "A band under your feet or knees helps you up. Pull your chin over the bar without swinging."
+    },
+    "tractions-negatives": {
+      "name": "Negative pull-ups",
+      "tip": "Jump up to the top, then lower yourself as slowly as you can, over 4 to 5 seconds, until your arms are straight."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Elevated pike push-ups",
+      "tip": "Feet on a bench, hips high. Lower your head between your hands then push back up."
+    },
+    "mollets-une-jambe": {
+      "name": "Single-leg calf raises",
+      "tip": "Standing on one foot, rise onto your toes as high as you can then lower slowly. Hold on to a support."
+    }
   }
 }

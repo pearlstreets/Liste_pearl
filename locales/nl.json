@@ -2602,6 +2602,50 @@
         "bucheron-poulie": {
           "name": "Houthakker aan de kabel",
           "tip": "Kabel hoog, trek de handgreep diagonaal naar de andere heup terwijl u het bovenlichaam draait, armen bijna gestrekt. Gecontroleerd terug."
+        },
+        "pompes-genoux": {
+          "name": "Push-ups op de knieën",
+          "tip": "Knieën op de grond, lichaam recht van knieën tot hoofd. Zak niet door in de onderrug en breng de borst naar de grond."
+        },
+        "pompes-declinees": {
+          "name": "Push-ups met verhoogde voeten",
+          "tip": "Voeten op een bank, lichaam gespannen van hoofd tot hielen. Laat het bekken niet zakken en houd de nek in lijn met de rug."
+        },
+        "pompes-archer": {
+          "name": "Boogschutter push-ups",
+          "tip": "Handen ver uit elkaar, zak naar één kant terwijl de andere arm gestrekt blijft. Houd het lichaam gespannen en draai de heupen niet."
+        },
+        "dips-banc-tendu": {
+          "name": "Bankdips met gestrekte benen",
+          "tip": "Handen op de bank, benen gestrekt voor je, zak tot 90° in de ellebogen. Houd de rug dicht bij de bank en trek de schouders niet op."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bulgaarse split squat met lichaamsgewicht",
+          "tip": "Achterste voet op een bank, zak recht naar beneden. Laat de voorste knie niet naar binnen zakken."
+        },
+        "pistol-assiste": {
+          "name": "Begeleide pistol squat",
+          "tip": "Houd je vast aan een steun en zak op één been met de hiel op de grond. Laat de knie niet naar binnen zakken."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamische plank",
+          "tip": "Wissel van de plank op de onderarmen naar de plank op de handen zonder met de heupen te zwaaien. Houd buik en billen aangespannen."
+        },
+        "tractions-elastique": {
+          "name": "Optrekken met elastiek",
+          "tip": "Hang de elastiek aan de stang en plaats hem onder de voet of knie, trek de borst naar de stang. Vermijd zwaaien."
+        },
+        "tractions-negatives": {
+          "name": "Negatieve optrekkingen",
+          "tip": "Breng de kin boven de stang en zak gecontroleerd in 3 tot 5 seconden. Laat je niet vallen."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Pike push-ups met verhoogde voeten",
+          "tip": "Voeten op een bank, heupen hoog in een omgekeerde V, zak met het hoofd tussen de handen. Leg het gewicht niet op de nek."
+        },
+        "mollets-une-jambe": {
+          "name": "Kuitheffen op één been",
+          "tip": "Houd je vast aan een steun, kom op de tenen van één voet omhoog en pauzeer bovenaan. Veer niet."
         }
       },
       "muscle_pectoraux": "Borst",
@@ -3284,7 +3328,35 @@
       "sp_manque_ajoute": "Toegevoegd",
       "sp_manque_options": "Er zijn meerdere modellen. Kies het uwe in het tabblad Producten.",
       "sp_manque_erreur": "Toevoegen is niet gelukt. Probeer het opnieuw.",
-      "sp_manque_prixSeul": "Vanaf {{prix}}"
+      "sp_manque_prixSeul": "Vanaf {{prix}}",
+      "prog_level": "Niveau {{n}} van {{m}}",
+      "prog_nextKg": "Volgende stap: +{{kg}} kg",
+      "prog_nextSecs": "Volgende stap: +{{n}} s",
+      "prog_nextReps": "Volgende stap: één herhaling meer",
+      "prog_weekRamp": "Opbouwweek {{n}}",
+      "prog_weekDeload": "Lichte week",
+      "prog_why_cycle": "Na vijf opbouwweken nemen we gas terug om sterker verder te gaan. 40 % minder sets, de gewichten blijven.",
+      "prog_why_stagnation": "Uw resultaten staan al twee trainingen stil. 40 % minder sets, de gewichten blijven, daarna gaat u hoger verder.",
+      "prog_why_recovery": "Uw herstel blijft laag. 40 % minder sets, de gewichten blijven, daarna gaat u hoger verder.",
+      "prog_setsTitle": "Sets per spier deze week",
+      "prog_setsOf": "{{done}} van {{total}}",
+      "prog_extraTitle": "Training toevoegen",
+      "prog_extraText": "U houdt uw tempo al drie weken vol. Als u wilt, kunt u één training per week toevoegen.",
+      "prog_extraConfirm": "Uw programma wordt opnieuw opgebouwd met één training meer per week. Uw huidige programma wordt vervangen.",
+      "prog_extraYes": "Training toevoegen",
+      "prog_newVariant": "Nieuwe variant, iets zwaarder",
+      "prog_tempo": "Langzamer tempo: zak in 3 seconden naar beneden",
+      "prog_superset": "Superset met {{name}}: ga zonder rust door, rust daarna {{s}} s",
+      "prog_restHint": "{{s}} s rust tussen de sets",
+      "prog_dropLast": "Laatste set als dropset: zonder rust het gewicht 20 tot 30 % verlagen en nog herhalingen doen",
+      "prog_rir": "Stop elke set 1 of 2 herhalingen voor het falen",
+      "prog_rest_legs": "Rust aanbevolen, uw benen herstellen nog, {{h}} u",
+      "prog_rest_chest": "Rust aanbevolen, uw borstspieren herstellen nog, {{h}} u",
+      "prog_rest_back": "Rust aanbevolen, uw rug herstelt nog, {{h}} u",
+      "prog_rest_shoulders": "Rust aanbevolen, uw schouders herstellen nog, {{h}} u",
+      "prog_rest_arms": "Rust aanbevolen, uw armen herstellen nog, {{h}} u",
+      "prog_rest_core": "Rust aanbevolen, uw buikspieren herstellen nog, {{h}} u",
+      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -3870,5 +3942,51 @@
     "epuise": "Uitverkocht",
     "ajouterProduits": "Producten toevoegen",
     "listeMagique": "Uw magische lijst"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Push-ups op de knieën",
+      "tip": "Handen onder de schouders, lichaam in één lijn van knieën tot hoofd. Zak met de borst dicht bij de grond zonder uw rug te hol te maken."
+    },
+    "pompes-declinees": {
+      "name": "Decline push-ups",
+      "tip": "Voeten op een bank of stoel, lichaam recht. Zak naar beneden met de ellebogen op 45° van de romp."
+    },
+    "pompes-archer": {
+      "name": "Archer push-ups",
+      "tip": "Handen ver uit elkaar, zak naar één kant terwijl de andere arm gestrekt blijft. Wissel van kant."
+    },
+    "dips-banc-tendu": {
+      "name": "Bankdips met gestrekte benen",
+      "tip": "Handen op de bank, benen gestrekt voor u. Zak tot 90° in de ellebogen zonder de schouders op te trekken."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bulgaarse split squat met eigen lichaamsgewicht",
+      "tip": "Achterste voet op een bank, zak recht naar beneden. Houd uw romp rechtop en de voorste knie in lijn met de voet."
+    },
+    "pistol-assiste": {
+      "name": "Eenbenige squat met steun",
+      "tip": "Houd u vast aan een steun en zak op één been, het andere been gestrekt voor u. Duw door uw hiel omhoog."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamische plank",
+      "tip": "In plankpositie op de handen raakt u eerst de ene en dan de andere schouder aan, zonder met het bekken te zwaaien."
+    },
+    "tractions-elastique": {
+      "name": "Pull-ups met weerstandsband",
+      "tip": "Een band onder uw voeten of knieën helpt u omhoog. Trek uw kin boven de stang zonder te zwaaien."
+    },
+    "tractions-negatives": {
+      "name": "Negatieve pull-ups",
+      "tip": "Spring omhoog en laat u daarna zo langzaam mogelijk zakken, in 4 tot 5 seconden, tot uw armen gestrekt zijn."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Pike push-ups met verhoogde voeten",
+      "tip": "Voeten op een bank, heupen hoog. Zak met uw hoofd tussen uw handen en duw weer omhoog."
+    },
+    "mollets-une-jambe": {
+      "name": "Kuitheffen op één been",
+      "tip": "Sta op één voet, kom zo hoog mogelijk op uw tenen en zak langzaam terug. Houd u vast aan een steun."
+    }
   }
 }

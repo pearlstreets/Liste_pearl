@@ -38,6 +38,7 @@ import {
   ask as askNative,
   keyboardDone,
 } from './kit';
+import { IntensityNotes } from './MonteeCard';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape, { findCursor, targetOf } from './PlayerLandscape';
@@ -1092,6 +1093,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 </TouchableOpacity>
               </View>
               <Text style={[TYPE.h1, s.exName]}>{exName(cx.exId)}</Text>
+              <IntensityNotes
+                ex={cx}
+                partner={
+                  cx.superset
+                    ? active.exercises.find((y, k) => k !== vcur.i && y.superset === cx.superset)
+                    : null
+                }
+                lastSet={vcur.j === cx.sets.length - 1}
+              />
 
               <Card style={s.now}>
                 <Text style={TYPE.small}>{t('muscu.av_wk_now')}</Text>
