@@ -1,6 +1,7 @@
 // Feuille du bas des barres « Demander » : fond blanc, coins arrondis, jamais sous la barre système (Android).
 import React from 'react';
 import {
+  Animated,
   View,
   Text,
   Modal,
@@ -18,21 +19,25 @@ import useT from '../useT';
 import { MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 // clavier : la feuille remonte au-dessus du clavier (feuilles avec champs de saisie).
 // titreCentre : titre centré sur la largeur de la feuille (un vide à gauche fait le pendant de la croix).
 export default function Feuille({ visible, onClose, titre, children, pied, clavier, titreCentre = false }) {
   const insets = useSafeAreaInsets();
   const t = useT();
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
   const feuille = (
-    <View
+    <Animated.View
       style={[
         s.sheet,
         { paddingBottom: Math.max(16, insets.bottom + 8) },
         clavier && { maxHeight: undefined, flexShrink: 1 },
+        glisser.style,
       ]}
     >
-      <View style={s.grab} />
+      <ZoneFermer glisser={glisser} label={t('common.close')} poigneeStyle={s.grab} style={s.zoneFermer} />
       <View style={s.head}>
         {/* Le titre prend toute la place restante : la croix reste collée au bord droit, même quand le titre
             équilibré est plus étroit que la ligne. */}
@@ -60,7 +65,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
         {children}
       </ScrollView>
       {pied || null}
-    </View>
+    </Animated.View>
   );
   return (
     <Modal
@@ -110,6 +115,7 @@ const s = creerStyles(() => ({
     backgroundColor: T.border,
     marginBottom: 8,
   },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -20 },
   head: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   titreZone: { flex: 1, marginRight: 12 },
   titreZoneCentre: { marginLeft: 4, marginRight: 4 },

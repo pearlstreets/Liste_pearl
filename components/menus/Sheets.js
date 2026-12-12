@@ -8,6 +8,7 @@ import {
   StyleSheet,
   ScrollView,
   Alert,
+  Animated,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { formatEur, cleanMembers, guestsOf, headsFor } from '../../lib/menus';
@@ -24,11 +25,14 @@ import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 
 export function Sheet({ onClose, children, label }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
   const box = useRef(null);
   const lift = useKeyboardLift(box);
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
   return (
     <View
       ref={box}
@@ -36,10 +40,10 @@ export function Sheet({ onClose, children, label }) {
       pointerEvents="box-none"
     >
       <Pressable style={s.backdrop} onPress={onClose} accessibilityLabel={label} />
-      <View style={s.sheet}>
-        <View style={s.grab} />
+      <Animated.View style={[s.sheet, glisser.style]}>
+        <ZoneFermer glisser={glisser} label={label} poigneeStyle={s.grab} style={s.zoneFermer} />
         {children}
-      </View>
+      </Animated.View>
     </View>
   );
 }
@@ -664,8 +668,9 @@ const s = creerStyles(() => ({
     height: 5,
     borderRadius: 2.5,
     backgroundColor: T.border,
-    marginBottom: 16,
   },
+  // Haut de la feuille : la poignée garde sa place (16 px dessous comme avant), zone plus haute pour le doigt.
+  zoneFermer: { marginTop: -8, marginBottom: 8, marginHorizontal: -TAILLES.marge },
   title: { fontSize: 20, fontWeight: '700', color: T.ink },
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   ecoLigne: { fontSize: 15, color: T.ink, lineHeight: 21 },
