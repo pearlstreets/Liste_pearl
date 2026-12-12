@@ -96,7 +96,7 @@ export const profStyles = creerStyles(() => ({
   guestBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', marginTop: 24 },
   guestBtnTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
   // Guest hero (design soigné) + préférences accessibles sans connexion
-  guestHero: { marginHorizontal: TAILLES.marge, marginVertical: 20, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, paddingVertical: 24, paddingHorizontal: 24, alignItems: 'center', ...THEME.shadow },
+  guestHero: { marginHorizontal: TAILLES.marge, marginTop: 8, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, paddingVertical: 24, paddingHorizontal: 24, alignItems: 'center', ...THEME.shadow },
   guestHeroIcon: { width: 78, height: 78, flexShrink: 0, borderRadius: 39, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   guestHeroTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, textAlign: 'center', letterSpacing: -0.3 },
   guestHeroHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19, fontWeight: '600' },
@@ -104,6 +104,10 @@ export const profStyles = creerStyles(() => ({
   guestHeroBtnTxt: { ...TYPO.bouton, color: MARCHE.blanc, marginLeft: 8 },
   guestHeroBtnAlt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.borderInput, paddingHorizontal: 24, height: TAILLES.bouton, borderRadius: RAYON.bouton, marginTop: 12 },
   guestHeroBtnAltTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
+  // Lien « Pas de compte ? S'inscrire » sous les boutons de l'invité.
+  guestHeroLien: { marginTop: 16, alignSelf: 'center', paddingVertical: 4 },
+  guestHeroLienTxt: { fontSize: 14, fontWeight: '600', color: THEME.muted, textAlign: 'center' },
+  guestHeroLienFort: { color: THEME.ink, fontWeight: '700', textDecorationLine: 'underline' },
   guestPrefTitle: { fontSize: 12, fontWeight: '600', color: THEME.faint, marginBottom: 12, marginLeft: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
 
   // Full-page modal header

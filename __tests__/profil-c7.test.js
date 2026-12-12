@@ -174,7 +174,7 @@ describe('aucune fonction perdue (sources)', () => {
 
   test('KYC pro : 5 documents ; Pearl One ; livreur ; paiement', () => {
     for (const k of ['kbiss_status', 'iban_status', 'identityCardFront_status', 'identityCardBack_status', 'proofOfAddress_status']) expect(profil).toContain(k);
-    expect(profil).toContain('<CartePearlOne integre connecte />');
+    expect(profil).toContain('<CartePearlOne integre connecte={!!isAuth} />');
     expect(profil).toContain('ModaleLivreur');
     expect(profil).toContain('PaymentMethodsModal');
     expect(profil).not.toMatch(/OrderSteps/);
@@ -186,6 +186,30 @@ describe('aucune fonction perdue (sources)', () => {
     expect(adresses).toContain('fetchPhotonSuggestions');
     expect(adresses).toContain('reverseGeocodeAsync');
     expect(auth).toContain('<SelecteurLangue');
+  });
+
+  test('groupes dans l ordre : Mes achats, Mon compte, Préférences, Plus', () => {
+    const ordre = ["'profile.groupeAchats'", "'profile.groupeCompte'", "'profile.preferences'", "'profile.groupePlus'"].map((k) => profil.indexOf(k));
+    ordre.forEach((i) => expect(i).toBeGreaterThan(-1));
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    // Plus de groupe « Mes listes » ni de carte Pearl One isolée.
+    expect(profil).not.toContain("'profile.groupeListes'");
+    expect(profil).not.toMatch(/<CartePearlOne \/>/);
+  });
+
+  test('Mes commandes : visible avec ou sans compte, connexion demandée sans compte', () => {
+    expect((profil.match(/'profile\.myOrders'/g) || []).length).toBe(1);
+    expect(profil).toContain('onPress={isAuth ? ouvrirCommandes : demanderConnexion}');
+    const debut = profil.indexOf("'profile.groupeAchats'");
+    const fin = profil.indexOf("'profile.groupeCompte'");
+    const achats = profil.slice(debut, fin);
+    expect(achats).toContain("'profile.myOrders'");
+    expect(achats).toContain("t('tabs.favorites')");
+  });
+
+  test('invité : une seule action pleine, inscription en lien', () => {
+    expect(profil).toContain('psDisponible ? profStyles.guestHeroBtnAlt : profStyles.guestHeroBtn');
+    expect(profil).toContain("emit('OPEN_AUTH', { signup: true })");
   });
 
   test('aucun minuteur 350 ms de navigation dans le Profil', () => {
