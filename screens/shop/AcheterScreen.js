@@ -241,6 +241,15 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // panier » ici (on est déjà dans le panier).
   // Panier vide et rien à comparer : un seul état vide, centré, avec deux chemins
   // clairs (et les courses des menus en lien discret, pour ne rien rendre inaccessible).
+  // Lien discret vers les courses des menus : dans l'état vide, et sous le panier
+  // garni quand Ma liste n'a rien à acheter (titre et puces alors cachés).
+  const lienCoursesMenus = (
+    <TouchableOpacity activeOpacity={0.8} onPress={voirCoursesMenus} style={styles.lienMenus} accessibilityRole="button"
+      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name="restaurant-outline" size={15} color={MARCHE.terra} />
+      <Text style={styles.lienMenusTxt} numberOfLines={1}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
+    </TouchableOpacity>
+  );
   const accueilVide = disposition.accueil ? (
     <View style={styles.accueil}>
       <View style={styles.accueilCercle}>
@@ -259,11 +268,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={styles.btnIcone} />
         <Text style={styles.btnContourTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
       </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.8} onPress={voirCoursesMenus} style={styles.lienMenus} accessibilityRole="button"
-        hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-        <Ionicons name="restaurant-outline" size={15} color={MARCHE.terra} />
-        <Text style={styles.lienMenusTxt} numberOfLines={1}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
-      </TouchableOpacity>
+      {lienCoursesMenus}
     </View>
   ) : null;
 
@@ -281,6 +286,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
           </View>
         </>
       ) : null}
+      {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus}</View> : null}
       {/* Ma liste reste montée même cachée : elle remonte son état (onEtat). */}
       {montes[`aacheter:${SOURCE_LISTE}`] ? (
         <View style={source !== SOURCE_LISTE && styles.cache}>
@@ -373,6 +379,7 @@ const styles = creerStyles(() => ({
   btnContourTxt: { ...TYPO.bouton, color: THEME.ink, flexShrink: 1 },
   btnIcone: { marginRight: 8 },
   lienMenus: { flexDirection: 'row', alignItems: 'center', marginTop: 16, paddingVertical: 4, gap: 6 },
+  lienMenusSeul: { alignItems: 'flex-start', paddingHorizontal: TAILLES.marge, paddingTop: 4 },
   lienMenusTxt: { ...TYPO.boutonPetit, color: MARCHE.terra, flexShrink: 1 },
   attente: { paddingVertical: 32 },
   ligne2: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 4, paddingBottom: 4 },

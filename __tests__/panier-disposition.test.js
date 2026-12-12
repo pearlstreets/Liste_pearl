@@ -29,13 +29,16 @@ describe('estMeilleurPrix', () => {
 
 describe('dispositionPanier', () => {
   it('panier garni : À acheter seulement s il reste à comparer', () => {
-    expect(dispositionPanier({ nbPanier: 2, pret: true, nbAAcheter: 0 })).toEqual({ accueil: false, aAcheter: false, panierVideCourt: false });
+    expect(dispositionPanier({ nbPanier: 2, pret: true, nbAAcheter: 0 })).toEqual({ accueil: false, aAcheter: false, panierVideCourt: false, lienMenus: true });
     expect(dispositionPanier({ nbPanier: 2, pret: true, nbAAcheter: 3 }).aAcheter).toBe(true);
     expect(dispositionPanier({ nbPanier: 2, source: 'menus', pret: true, nbAAcheter: 0 }).aAcheter).toBe(true);
+    // Panier garni, Ma liste vide : les Menus restent accessibles par le lien.
+    expect(dispositionPanier({ nbPanier: 2, pret: true, nbAAcheter: 3 }).lienMenus).toBe(false);
+    expect(dispositionPanier({ nbPanier: 2, source: 'menus', pret: true }).lienMenus).toBe(false);
   });
   it('panier vide : À acheter en tête, ou un seul état vide', () => {
-    expect(dispositionPanier({ nbPanier: 0, pret: true, nbAAcheter: 1 })).toEqual({ accueil: false, aAcheter: true, panierVideCourt: true });
-    expect(dispositionPanier({ nbPanier: 0, pret: true, nbAAcheter: 0 })).toEqual({ accueil: true, aAcheter: false, panierVideCourt: false });
+    expect(dispositionPanier({ nbPanier: 0, pret: true, nbAAcheter: 1 })).toEqual({ accueil: false, aAcheter: true, panierVideCourt: true, lienMenus: false });
+    expect(dispositionPanier({ nbPanier: 0, pret: true, nbAAcheter: 0 })).toEqual({ accueil: true, aAcheter: false, panierVideCourt: false, lienMenus: false });
     expect(dispositionPanier({ nbPanier: 0, source: 'menus', pret: true }).accueil).toBe(false);
   });
   it('rien de décidé avant lecture', () => {

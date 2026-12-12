@@ -193,15 +193,17 @@ export function estMeilleurPrix(choisi, meilleurs) {
  * - panier vide et rien à comparer (Ma liste) : UN seul état vide (`accueil`).
  * nbPanier null : panier pas encore lu (rien n'est décidé, aucun état vide).
  * La source Menus garde ses propres états (« À acheter » toujours montré).
+ * `lienMenus` : panier garni (ou pas lu) et Ma liste sans rien à acheter : le
+ * titre et les puces sont cachés, un lien discret garde les Menus accessibles.
  */
 export function dispositionPanier({ nbPanier = null, source = 'liste', pret = false, nbAAcheter = 0 } = {}) {
   const inconnu = nbPanier === null || nbPanier === undefined;
   const aComparer = source !== 'liste' || !pret || Number(nbAAcheter) > 0;
   if (inconnu || Number(nbPanier) > 0) {
-    return { accueil: false, aAcheter: aComparer, panierVideCourt: false };
+    return { accueil: false, aAcheter: aComparer, panierVideCourt: false, lienMenus: !aComparer };
   }
-  if (aComparer) return { accueil: false, aAcheter: true, panierVideCourt: true };
-  return { accueil: true, aAcheter: false, panierVideCourt: false };
+  if (aComparer) return { accueil: false, aAcheter: true, panierVideCourt: true, lienMenus: false };
+  return { accueil: true, aAcheter: false, panierVideCourt: false, lienMenus: false };
 }
 
 /** Texte à partager du résultat « À acheter » : phrase (avec l'économie si connue) puis lien. */
