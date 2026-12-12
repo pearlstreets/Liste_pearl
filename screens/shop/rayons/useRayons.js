@@ -103,11 +103,17 @@ export function useFavorisProduits(actif = true) {
 export function useQuantitesPanier() {
   const [qtes, setQtes] = React.useState({});
   React.useEffect(() => {
-    const relire = () => lireJson(KEY_CART).then((c) => setQtes(quantitesAuPanier(c)));
+    let vivant = true;
+    // Aucune mise à jour après le démontage (lecture encore en cours).
+    const relire = () =>
+      lireJson(KEY_CART).then((c) => {
+        if (vivant) setQtes(quantitesAuPanier(c));
+      });
     relire();
     const a = DeviceEventEmitter.addListener('CART_UPDATED', relire);
     const b = DeviceEventEmitter.addListener('CART_COUNT_CHANGED', relire);
     return () => {
+      vivant = false;
       a.remove();
       b.remove();
     };
@@ -161,7 +167,10 @@ export async function ajouterProduit(p, option) {
     stock,
     detail: sousCategorie(p) || p.description || '',
   });
-  const panier = await lireJson(KEY_CART);
+  // Panier illisible : l'erreur remonte, rien n'est écrit (jamais un panier écrasé).
+  const raw = await AsyncStorage.getItem(KEY_CART);
+  const lu = raw ? JSON.parse(raw) : [];
+  const panier = Array.isArray(lu) ? lu : [];
   await AsyncStorage.setItem(KEY_CART, JSON.stringify(ajouterAuPanier(panier, [article])));
   DeviceEventEmitter.emit('CART_UPDATED');
   return { ajoute: true };

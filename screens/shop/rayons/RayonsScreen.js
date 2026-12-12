@@ -50,9 +50,12 @@ const RAYONS_DECOUVERTE = 5;
 
 const libelleRayon = (p) => sousCategorie(p);
 
+// masquerBarreLocale : la barre « Voir le panier » est montée par Acheter (pas de
+// seconde barre ici).
 export default function RayonsScreen({
   onFermer,
   onVoirPanier,
+  masquerBarreLocale = false,
   puceInitiale = PUCE_TOUT,
   rechercheInitiale = '',
 }) {
@@ -359,7 +362,7 @@ export default function RayonsScreen({
           windowSize={7}
         />
       )}
-      {!choix ? <BoutonPanierFlottant onPress={onVoirPanier} /> : null}
+      {!choix && !masquerBarreLocale ? <BoutonPanierFlottant onPress={onVoirPanier} /> : null}
 
       {choix ? (
         <View style={st.fond}>
