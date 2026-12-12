@@ -32,6 +32,8 @@ import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
 import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert, InteractionManager } from "react-native";
 import { recevoirUrl, lienEnAttente } from "../lib/liensUniversels";
 import { noterLancement } from "../services/avisStore";
+import { analyserPartage, poserPartage, partageEnAttente } from "../lib/partageEntrant";
+import { utiliserPartageEntrant } from "../lib/natif/partageEntrant";
 import { brancherLiensPearlStreets, ecouterConnexionPearlStreets, boutonVisible } from "../services/connexionPearlStreets";
 import { messageErreurPearlStreets } from "../components/auth/BoutonPearlStreets";
 import { StatusBar } from "expo-status-bar";
@@ -215,6 +217,29 @@ const etatNavSansPrecharges = (etat) => (etat && Array.isArray(etat.preloadedRou
 
 
 
+
+// Contenu partagé vers Pearl List (feuille de partage du téléphone, expo-share-intent par
+// lib/natif/partageEntrant.js, sans effet sur un ancien binaire) : un lien ouvre « Ma recette »
+// dans Menus, un texte s'ajoute à Ma Liste. La destination attend l'écran (lib/partageEntrant.js).
+const ouvrirPartageEnAttente = () => {
+  try {
+    if (!navRef.isReady()) return;
+    if (partageEnAttente('recette')) navRef.navigate('menus');
+    else if (partageEnAttente('liste')) navRef.navigate('myList');
+  } catch {}
+};
+function RecepteurPartage() {
+  const { hasShareIntent, shareIntent, resetShareIntent } = utiliserPartageEntrant();
+  React.useEffect(() => {
+    if (!hasShareIntent) return;
+    const dest = analyserPartage(shareIntent);
+    try { resetShareIntent(); } catch {}
+    if (!dest) return;
+    poserPartage(dest);
+    ouvrirPartageEnAttente();
+  }, [hasShareIntent, shareIntent, resetShareIntent]);
+  return null;
+}
 
 export default function App() {
   const { i18n: i18nApp } = useTranslation();
@@ -435,12 +460,13 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <StatusBar style={SOMBRE ? "light" : "dark"} />
+    <RecepteurPartage />
     <React.Fragment key={numeroTheme}>
     <CurrencyContext.Provider value={deviseValeur}>
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>

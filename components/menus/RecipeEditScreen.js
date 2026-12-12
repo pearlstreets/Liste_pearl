@@ -1,5 +1,5 @@
 // Créer ou modifier une recette personnelle : import par lien (facultatif), puis un formulaire simple.
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -37,7 +37,7 @@ const IMPORT_MSG = {
   unavailable: 'importUnavailable',
 };
 
-export default function RecipeEditScreen({ id, onClose }) {
+export default function RecipeEditScreen({ id, onClose, urlInitiale }) {
   const t = useT();
   const m = useMenus();
   const existing = id ? m.recipeById.get(id) : null;
@@ -46,7 +46,8 @@ export default function RecipeEditScreen({ id, onClose }) {
     existing && existing.custom ? draftFromRecipe(existing, m.texts) : emptyDraft()
   );
   const initial = useRef(JSON.stringify(draft));
-  const [url, setUrl] = useState('');
+  // Lien reçu par le partage du téléphone (page web partagée vers Pearl List) : pré-rempli, import lancé.
+  const [url, setUrl] = useState(() => (typeof urlInitiale === 'string' ? urlInitiale : ''));
   const [importing, setImporting] = useState(false);
   const [importMsg, setImportMsg] = useState(null);
   const [errors, setErrors] = useState([]);
@@ -67,11 +68,12 @@ export default function RecipeEditScreen({ id, onClose }) {
     return photoSources({ custom: true, photoFile: draft.photoFile, photoUrl: draft.photoUrl })[0];
   }, [draft.photoTemp, draft.photoFile, draft.photoUrl]);
 
-  const doImport = async () => {
-    if (importing || !url.trim()) return;
+  const doImport = async (lien) => {
+    const adresse = typeof lien === 'string' ? lien : url;
+    if (importing || !adresse.trim()) return;
     setImporting(true);
     setImportMsg(null);
-    const r = await importRecipe(url);
+    const r = await importRecipe(adresse);
     setImporting(false);
     if (r.status === 'ok') {
       setDraft((d) => draftFromImport(r.data, d));
@@ -79,6 +81,11 @@ export default function RecipeEditScreen({ id, onClose }) {
       setImportMsg({ ok: true, text: tr('importDone') });
     } else setImportMsg({ ok: false, text: tr(IMPORT_MSG[r.status] || 'importUnavailable') });
   };
+
+  useEffect(() => {
+    if (typeof urlInitiale === 'string' && urlInitiale.trim()) doImport(urlInitiale);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlInitiale]);
 
   const choosePhoto = async () => {
     const r = await pickPhoto();

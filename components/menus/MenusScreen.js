@@ -37,6 +37,7 @@ import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume
 import AujourdhuiScreen from './suivi/AujourdhuiScreen';
 import TableauSuivi from './suivi/TableauSuivi';
 import { prendreLien, onLienOuvert } from '../../lib/liensUniversels';
+import { prendrePartage, onPartage } from '../../lib/partageEntrant';
 import { demanderAvisSiOpportun } from '../../services/avisStore';
 import { loadMuscu, loadMuscuProgram } from '../../lib/menus/storage';
 import { muscuComplete } from '../../lib/menus/muscu';
@@ -197,6 +198,22 @@ function Inner({ navigation }) {
     ouvrir();
     return onLienOuvert(ouvrir);
   }, [ready, onboarded, recipeById]);
+
+  // Page web partagée vers Pearl List (feuille de partage du téléphone) : « Ma recette » s'ouvre avec le
+  // lien pré-rempli et l'import lancé (lib/partageEntrant.js, posé par app/Racine.js).
+  useEffect(() => {
+    if (!ready || !onboarded) return undefined;
+    const ouvrir = () => {
+      const d = prendrePartage('recette');
+      if (!d || !d.url) return;
+      tabChoisi.current = true;
+      setStack([{ type: 'recipeEdit', id: null, url: d.url, at: d.at }]);
+    };
+    ouvrir();
+    return onPartage((d) => {
+      if (d && d.type === 'recette') ouvrir();
+    });
+  }, [ready, onboarded]);
 
   // Avis sur le store : la règle (3 semaines composées ou 5 séances, 120 jours entre deux demandes, jamais au
   // premier lancement) est dans lib/menus/avisStoreRegle.js ; la demande attend que l'écran soit posé.
@@ -443,7 +460,7 @@ function Inner({ navigation }) {
           {top.type === 'express' ? (
             <ExpressScreen onClose={pop} onDone={goWeek} navigation={navigation} />
           ) : null}
-          {top.type === 'recipeEdit' ? <RecipeEditScreen id={top.id} onClose={pop} /> : null}
+          {top.type === 'recipeEdit' ? <RecipeEditScreen key={top.url ? `${top.url}-${top.at}` : 'edit'} id={top.id} urlInitiale={top.url} onClose={pop} /> : null}
           {top.type === 'settings' ? <SettingsScreen onClose={pop} /> : null}
           {top.type === 'suivi' ? <TableauSuivi m={m} onClose={pop} /> : null}
           {top.type === 'sharedWeek' ? (
