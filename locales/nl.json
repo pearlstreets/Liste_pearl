@@ -229,6 +229,7 @@
   "profile": {
     "guestTitle": "U bent niet ingelogd",
     "guestHint": "Log in om uw profiel, uw bestellingen en de bezorging te beheren.",
+    "pearlOneDes": "Vanaf {{prix}}/maand",
     "editProfile": "Profiel bewerken",
     "driverSection": "Bezorging",
     "pseudo": "Gebruikersnaam",
