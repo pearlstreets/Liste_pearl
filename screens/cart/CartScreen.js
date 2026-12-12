@@ -51,7 +51,7 @@ import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche"
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
-import { KEY_CART, KEY_PENDING_PAYMENT, KEY_PROFILE } from "../../lib/constants";
+import { KEY_CART, KEY_PENDING_PAYMENT, KEY_PROFILE, KEY_ORDER_HISTORY } from "../../lib/constants";
 import { cartStyles } from "./cartStyles";
 import OrderTracker from "./OrderTracker";
 import { formatSavedAddress, formatAddressContact } from "./adresses";
@@ -100,9 +100,7 @@ const SEARCH_MAP = require('../../data/search-map.json');
 // écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
 const LISTE_VIDE = [];
 const CACHE_VUE = { display: 'none' };
-// aAcheterVide : Acheter montre son état vide unique (rien au panier ni à
-// comparer) : pas de ligne « Panier vide » en plus.
-const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0, aAcheterVide = false }) => {
+const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice } = useCurrency();
   const navigation = useNavigation();
@@ -1286,6 +1284,22 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const sub = DeviceEventEmitter.addListener('OUVRIR_MES_COMMANDES', () => { setVue('commandes'); loadOrders(); });
     return () => sub.remove();
   }, [loadOrders]);
+  // Commandes gardées sur l'appareil (KEY_ORDER_HISTORY) : décide si la ligne
+  // « Mes commandes » du bas est montrée. Relu au retour sur le panier et après une commande.
+  const [aDesCommandesLocales, setADesCommandesLocales] = React.useState(false);
+  React.useEffect(() => {
+    if (!integre || vue !== 'panier') return undefined;
+    let vivant = true;
+    AsyncStorage.getItem(KEY_ORDER_HISTORY)
+      .then((raw) => {
+        let arr = [];
+        try { arr = raw ? JSON.parse(raw) : []; } catch { arr = []; }
+        if (vivant) setADesCommandesLocales(Array.isArray(arr) && arr.length > 0);
+      })
+      .catch(() => {});
+    return () => { vivant = false; };
+  }, [integre, vue, orderVisible]);
+  const aDesCommandes = aDesCommandesLocales || (Array.isArray(mesCommandes.orders) && mesCommandes.orders.length > 0);
   // Même demande par les paramètres : allerA(navigation, 'cart', { vue: 'commandes', n }).
   const vueDemandee = route && route.params ? route.params.vue : undefined;
   const vueDemandeeN = route && route.params ? route.params.n : undefined;
@@ -1398,7 +1412,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   // la commande (build natif, toutes les lignes cochées sont de vraies fiches).
   const lignesCochees = cartItems.filter((_, i) => selectedCart[i]);
   const paiementParCarte = !!StripeAvailable && lignesCochees.length > 0 && !lignesCochees.some(articleSansFiche);
-  // En haut du panier : lien « Mes commandes » ; dans Mes commandes : retour au panier.
+  // Hors Acheter : lien « Mes commandes » en haut du panier ; dans Mes commandes : retour au panier.
+  // Dans Acheter : « Mes commandes » en petite ligne tout en bas du Panier (lienCommandesBas).
   const ouvrirMesCommandes = () => { setVue('commandes'); loadOrders(); };
   const lienCommandes = vue === 'commandes' ? (
     <TouchableOpacity activeOpacity={0.8} onPress={() => setVue('panier')} style={cartStyles.lienCommandes}
@@ -1406,14 +1421,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       <Ionicons name="chevron-back" size={16} color={THEME.ink} />
       <Text style={cartStyles.lienCommandesTxt} numberOfLines={1}>{t('tabs.cart')}</Text>
     </TouchableOpacity>
-  ) : integre ? (
-    // Dans Acheter : petit lien à droite de la ligne du panier (plus de ligne à lui seul).
-    <TouchableOpacity activeOpacity={0.8} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandesCompact}
-      accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 4 }}>
-      <Ionicons name="receipt-outline" size={16} color={THEME.ink} />
-      <Text style={cartStyles.lienCommandesCompactTxt} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
-    </TouchableOpacity>
-  ) : (
+  ) : integre ? null : (
     <TouchableOpacity activeOpacity={0.8} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandes}
       accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
       <Ionicons name="receipt-outline" size={16} color={THEME.ink} />
@@ -1456,10 +1464,21 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   // Partie « À acheter » (Acheter) juste sous le panier, puis la liste magique, dans la
   // liste du panier : même place dans les deux rendus (panier vide ou non), jamais
   // démontée quand le panier se remplit ou se vide.
+  // Dans Acheter, « Mes commandes » en petite ligne tout en bas, après le contenu
+  // (montrée si l'appareil garde des commandes, ou si le compte est connecté).
+  const lienCommandesBas = integre && (aDesCommandes || isAuth) ? (
+    <TouchableOpacity activeOpacity={0.7} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandesBas}
+      accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')}>
+      <Ionicons name="receipt-outline" size={18} color={THEME.muted} />
+      <Text style={cartStyles.lienCommandesBasTxt} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
+      <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
+    </TouchableOpacity>
+  ) : null;
   const piedListe = (
     <View>
       {pied ? <View ref={blocPiedRef} collapsable={false} style={cartItems.length ? { marginTop: 8 } : null}>{pied}</View> : null}
       <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length || pied ? { marginTop: 8 } : null} />
+      {lienCommandesBas}
     </View>
   );
 
@@ -1511,19 +1530,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
           </View>
           )}
           {integre && vue === 'panier' ? (
-            // Une seule ligne : état du panier (rien si l'état vide d'Acheter est montré) et cagnotte à gauche, Mes commandes à droite.
-            <View style={cartStyles.ligneEtat}>
-              <View style={cartStyles.ligneEtatGauche}>
-                {panierLu && !aAcheterVide ? (
-                  <View style={cartStyles.videLigne}>
-                    <Ionicons name="bag-handle-outline" size={16} color={THEME.muted} />
-                    <Text style={cartStyles.videLigneTxt} numberOfLines={1}>{t('achats.panierVide', 'Panier vide')}</Text>
-                  </View>
-                ) : null}
-                {puceCagnotte}
-              </View>
-              {lienCommandes}
-            </View>
+            // Dans Acheter, panier vide : rien sur le panier (« À acheter » ou l'état vide le disent déjà) ;
+            // seule la cagnotte reste, si elle n'est pas vide. Mes commandes : tout en bas.
+            puceCagnotte ? <View style={cartStyles.ligneEtat}>{puceCagnotte}</View> : null
           ) : (
             <View style={cartStyles.ligneLien}>{lienCommandes}</View>
           )}
@@ -1694,7 +1703,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       <View style={cartStyles.header}>
         <View style={cartStyles.headerRow}>
           <View style={{ flex: 1, alignItems: 'flex-start' }}>
-            {/* Dans Acheter : « Dans le panier (n) · total » et la cagnotte ; Mes commandes et la poubelle à droite. */}
+            {/* Dans Acheter : « Dans le panier (n) · total » et la cagnotte ; la poubelle à droite (Mes commandes : en bas). */}
             {integre && vue === 'panier' ? (
               <View style={cartStyles.titrePanierBloc}>
                 <Text style={cartStyles.titrePanier} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
@@ -1705,7 +1714,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
               </View>
             ) : integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
-          {integre && vue === 'panier' ? lienCommandes : null}
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
             <Ionicons name="trash-outline" size={19} color={THEME.danger} />

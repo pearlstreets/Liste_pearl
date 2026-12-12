@@ -16,14 +16,11 @@ export const cartStyles = creerStyles(() => ({
   lienCommandes: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: TAILLES.boutonPetit - 8, paddingHorizontal: 12, borderRadius: RAYON.segment, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, gap: 6 },
   lienCommandesTxt: { ...TYPO.boutonPetit, color: THEME.ink, flexShrink: 1 },
   ligneLien: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
-  // Acheter : lien compact « Mes commandes » à droite de la ligne du panier.
-  lienCommandesCompact: { flexDirection: 'row', alignItems: 'center', minHeight: 36, paddingLeft: 8, paddingRight: 2, marginRight: 4, gap: 5, flexShrink: 1, maxWidth: '50%' },
-  lienCommandesCompactTxt: { ...TYPO.detail, fontWeight: '700', color: THEME.ink, flexShrink: 1, textDecorationLine: 'underline' },
-  // Panier vide (Acheter) : une seule ligne, état et cagnotte à gauche, Mes commandes à droite.
-  ligneEtat: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4, minHeight: 44 },
-  ligneEtatGauche: { flex: 1, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginRight: 8 },
-  videLigne: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  videLigneTxt: { ...TYPO.corpsGras, color: THEME.muted },
+  // Acheter : « Mes commandes » en petite ligne tout en bas du Panier, après le contenu.
+  lienCommandesBas: { flexDirection: 'row', alignItems: 'center', minHeight: 48, marginHorizontal: TAILLES.marge, marginTop: 16, paddingVertical: 8, borderTopWidth: 1, borderTopColor: THEME.border, gap: 10 },
+  lienCommandesBasTxt: { ...TYPO.corps, color: THEME.muted, flex: 1 },
+  // Panier vide (Acheter) : la cagnotte seule, si elle n'est pas vide.
+  ligneEtat: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
   // Panier garni (Acheter) : « Dans le panier (n) · total ».
   titrePanierBloc: { alignSelf: 'stretch', alignItems: 'flex-start', paddingRight: 8 },
   titrePanier: { ...TYPO.titreSection, color: THEME.ink },

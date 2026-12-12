@@ -188,8 +188,8 @@ export function estMeilleurPrix(choisi, meilleurs) {
  * Disposition du segment Panier selon l'état :
  * - panier garni : le panier d'abord, « À acheter » seulement s'il reste des
  *   articles à comparer (ou source Menus, ou pas encore lu), jamais d'état vide ;
- * - panier vide et articles à comparer : « À acheter » en tête, une ligne courte
- *   « Panier vide » au-dessus ;
+ * - panier vide et articles à comparer : « À acheter » en tête (ses puces
+ *   seules, sans titre ni ligne « Panier vide ») ;
  * - panier vide et rien à comparer (Ma liste) : UN seul état vide (`accueil`).
  * nbPanier null : panier pas encore lu (rien n'est décidé, aucun état vide).
  * La source Menus garde ses propres états (« À acheter » toujours montré).

@@ -275,16 +275,18 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   const aAcheter = montes[SEGMENT_PANIER] ? (
     <View>
       {accueilVide}
+      {/* « À acheter » : une seule ligne, titre à gauche et choix de la source à droite.
+          Panier vide : pas de titre (le segment « Panier » en sert déjà), les puces seules. */}
       {disposition.aAcheter ? (
-        <>
-          <Text style={[styles.titreSection, disposition.panierVideCourt && styles.titreEnTete]} numberOfLines={1}>{t('achats.aAcheter', 'À acheter')}</Text>
-          <View style={styles.ligne2}>
-            <View style={styles.sources} accessibilityRole="tablist">
-              <Chip small icon="list" label={t('tabs.myList')} on={source === SOURCE_LISTE} onPress={() => setSource(SOURCE_LISTE)} />
-              <Chip small icon="restaurant-outline" label={t('tabs.menus')} on={source === SOURCE_MENUS} onPress={() => setSource(SOURCE_MENUS)} />
-            </View>
+        <View style={[styles.ligneSources, disposition.panierVideCourt && styles.ligneSourcesEnTete]}>
+          {disposition.panierVideCourt ? null : (
+            <Text style={styles.titreSection} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t('achats.aAcheter', 'À acheter')}</Text>
+          )}
+          <View style={styles.sources} accessibilityRole="tablist">
+            <Chip small icon="list" label={t('tabs.myList')} on={source === SOURCE_LISTE} onPress={() => setSource(SOURCE_LISTE)} />
+            <Chip small icon="restaurant-outline" label={t('tabs.menus')} on={source === SOURCE_MENUS} onPress={() => setSource(SOURCE_MENUS)} />
           </View>
-        </>
+        </View>
       ) : null}
       {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus}</View> : null}
       {/* Ma liste reste montée même cachée : elle remonte son état (onEtat). */}
@@ -317,7 +319,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         <View style={[styles.pane, !surPanier && styles.cache]}>
           <FiletErreur>
             <FocusDuSegment actif={surPanier}>
-              <CartScreen integre isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} aAcheterVide={disposition.accueil} />
+              <CartScreen integre isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} />
             </FocusDuSegment>
           </FiletErreur>
           <RejouerMesCommandes />
@@ -363,10 +365,11 @@ const styles = creerStyles(() => ({
   segTxtOn: { color: MARCHE.surAccent },
   pane: { flex: 1 },
   cache: { display: 'none' },
-  // « À acheter » : titre puis choix de la source, Ma liste ou Menus.
-  titreSection: { ...TYPO.titreSection, color: THEME.ink, marginHorizontal: TAILLES.marge, marginTop: 20 },
-  // Panier vide : « À acheter » est la partie principale, juste sous la ligne du panier.
-  titreEnTete: { marginTop: 4 },
+  // « À acheter » : titre et choix de la source (Ma liste ou Menus) sur une ligne, à la marge des pages.
+  ligneSources: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', paddingHorizontal: TAILLES.marge, marginTop: 20, marginBottom: 12, columnGap: 8, rowGap: 8 },
+  // Panier vide : les puces seules, juste sous le segment.
+  ligneSourcesEnTete: { marginTop: 8 },
+  titreSection: { ...TYPO.titreSection, color: THEME.ink, flexShrink: 1, marginRight: 'auto' },
   // État vide unique du Panier : centré, cercle vert fluo, deux boutons (plein puis contour).
   accueil: { minHeight: 380, alignItems: 'center', justifyContent: 'center', paddingHorizontal: TAILLES.marge + 8, paddingVertical: 24 },
   accueilCercle: { width: 96, height: 96, borderRadius: 48, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
@@ -382,8 +385,8 @@ const styles = creerStyles(() => ({
   lienMenusSeul: { alignItems: 'flex-start', paddingHorizontal: TAILLES.marge, paddingTop: 4 },
   lienMenusTxt: { ...TYPO.boutonPetit, color: MARCHE.terra, flexShrink: 1 },
   attente: { paddingVertical: 32 },
-  ligne2: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 4, paddingBottom: 4 },
-  sources: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  // Les puces portent leur marge droite et basse : annulées ici pour tomber pile sur la marge de la page.
+  sources: { flexDirection: 'row', alignItems: 'center', marginRight: -8, marginBottom: -8 },
   // Barre « Voir le panier » sous l'écran : la zone sûre du bas est déjà comptée par la barre d'onglets.
   barrePanier: { height: TAILLES.bouton + 16, backgroundColor: THEME.bg },
 }));
