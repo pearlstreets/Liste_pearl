@@ -711,6 +711,7 @@
     "walletUse": "Använd mitt saldo",
     "walletDeducted": "Dras från saldot",
     "walletToPay": "Att betala",
+    "walletToPayFrom": "Att betala, från",
     "walletCoversAll": "Ditt saldo täcker allt: kortet debiteras inte.",
     "walletMinOrder": "Saldot kan användas på beställningar från {{amount}}"
   },

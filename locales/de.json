@@ -711,6 +711,7 @@
     "walletUse": "Mein Guthaben nutzen",
     "walletDeducted": "Vom Guthaben abgezogen",
     "walletToPay": "Zu zahlen",
+    "walletToPayFrom": "Zu zahlen, ab",
     "walletCoversAll": "Ihr Guthaben deckt alles ab: Ihre Karte wird nicht belastet.",
     "walletMinOrder": "Guthaben ab einem Bestellwert von {{amount}} nutzbar"
   },

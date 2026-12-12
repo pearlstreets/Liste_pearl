@@ -719,6 +719,7 @@
     "walletUse": "استخدام رصيدي",
     "walletDeducted": "مخصوم من الرصيد",
     "walletToPay": "المبلغ المستحق",
+    "walletToPayFrom": "المبلغ المستحق، ابتداءً من",
     "walletCoversAll": "رصيدك يغطي المبلغ كله: لن تُخصم أي مبالغ من بطاقتك.",
     "walletMinOrder": "يمكن استخدام الرصيد للطلبات ابتداءً من {{amount}}"
   },

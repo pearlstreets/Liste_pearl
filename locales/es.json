@@ -713,6 +713,7 @@
     "walletUse": "Usar mi saldo",
     "walletDeducted": "Descontado del saldo",
     "walletToPay": "A pagar",
+    "walletToPayFrom": "A pagar, desde",
     "walletCoversAll": "Tu saldo lo cubre todo: no se cobrará nada en tu tarjeta.",
     "walletMinOrder": "Saldo utilizable en pedidos desde {{amount}}"
   },

@@ -711,6 +711,7 @@
     "walletUse": "Use my wallet balance",
     "walletDeducted": "Paid from wallet",
     "walletToPay": "To pay",
+    "walletToPayFrom": "To pay, from",
     "walletCoversAll": "Your wallet covers everything: your card won't be charged.",
     "walletMinOrder": "Wallet usable on orders from {{amount}}"
   },

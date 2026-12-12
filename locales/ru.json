@@ -715,6 +715,7 @@
     "walletUse": "Оплатить с баланса",
     "walletDeducted": "Списано с баланса",
     "walletToPay": "К оплате",
+    "walletToPayFrom": "К оплате, от",
     "walletCoversAll": "Баланса хватает на всё: с карты ничего не спишется.",
     "walletMinOrder": "Баланс можно использовать для заказов от {{amount}}"
   },

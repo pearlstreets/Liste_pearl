@@ -711,6 +711,7 @@
     "walletUse": "Mijn tegoed gebruiken",
     "walletDeducted": "Betaald met tegoed",
     "walletToPay": "Te betalen",
+    "walletToPayFrom": "Te betalen, vanaf",
     "walletCoversAll": "Je tegoed dekt alles: je kaart wordt niet belast.",
     "walletMinOrder": "Tegoed te gebruiken vanaf een bestelling van {{amount}}"
   },

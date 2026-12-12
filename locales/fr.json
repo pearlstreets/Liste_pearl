@@ -713,6 +713,7 @@
     "walletUse": "Utiliser ma cagnotte",
     "walletDeducted": "Remis (cagnotte)",
     "walletToPay": "À payer",
+    "walletToPayFrom": "À payer, à partir de",
     "walletCoversAll": "Votre cagnotte couvre tout : la carte ne sera pas débitée.",
     "walletMinOrder": "Cagnotte utilisable à partir de {{amount}} de commande"
   },

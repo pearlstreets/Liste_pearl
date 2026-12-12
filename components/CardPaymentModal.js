@@ -72,9 +72,13 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   }, []);
 
   const listeCommandes = Array.isArray(orders) ? orders : [];
-  // Total de chaque commande : montant du serveur, sinon sous-total indicatif.
+  // Total de chaque commande : montant du serveur, sinon sous-total indicatif
+  // plus les frais connus de l'écran (livraison, pourboire). Le serveur déduit
+  // de son total réel, frais compris : sans montant serveur, « À payer » n'est
+  // qu'une estimation et la carte peut encore être débitée.
   const bases = listeCommandes.map((o) => (o && Number.isFinite(o.montant) ? o.montant
-    : (o && Number.isFinite(o.sousTotal) ? o.sousTotal : null)));
+    : (o && Number.isFinite(o.sousTotal) ? o.sousTotal + (Number.isFinite(o.fraisIndicatifs) ? o.fraisIndicatifs : 0) : null)));
+  const totalIndicatif = listeCommandes.some((o) => !(o && Number.isFinite(o.montant)));
   const solde = cagnotte ? cagnotte.solde : 0;
   const plan = repartirCagnotte(solde, bases, cagnotte ? cagnotte.minimum : 0);
   const cagnotteUtilisable = plan.totalDeduit > 0;
@@ -225,11 +229,11 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
                 </View>
                 {plan.totalAPayer !== null ? (
                   <View style={styles.cagnotteLigne}>
-                    <Text style={styles.cagnotteAPayer}>{tr('cart.walletToPay', 'À payer')}</Text>
+                    <Text style={styles.cagnotteAPayer}>{totalIndicatif ? tr('cart.walletToPayFrom', 'À payer, à partir de') : tr('cart.walletToPay', 'À payer')}</Text>
                     <Text style={styles.cagnotteAPayer}>{fmtPrice(plan.totalAPayer)}</Text>
                   </View>
                 ) : null}
-                {plan.totalAPayer === 0 ? (
+                {plan.totalAPayer === 0 && !totalIndicatif ? (
                   <TexteEquilibre style={styles.cagnotteNote}>{tr('cart.walletCoversAll', 'Votre cagnotte couvre tout : la carte ne sera pas débitée.')}</TexteEquilibre>
                 ) : null}
               </>

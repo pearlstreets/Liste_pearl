@@ -709,6 +709,7 @@
     "walletUse": "使用我的余额",
     "walletDeducted": "余额抵扣",
     "walletToPay": "待支付",
+    "walletToPayFrom": "待支付（起）",
     "walletCoversAll": "余额足以支付全部金额，银行卡不会被扣款。",
     "walletMinOrder": "订单满 {{amount}} 可使用余额"
   },

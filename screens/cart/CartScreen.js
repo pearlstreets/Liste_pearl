@@ -1041,6 +1041,13 @@ const CartScreen = ({ isAuth, integre = false }) => {
       setPopup({ tone: 'error', title: t('cart.confirmOrder'), message: t('cart.orderCreateFailed', 'Impossible de créer la commande. Réessayez.') });
       return 'error';
     }
+    // Frais connus de l'écran (livraison + pourboire) : ajoutés à la base
+    // indicative de la dernière commande pour estimer la cagnotte et le reste
+    // à payer, seulement quand le serveur n'a rendu aucun montant exact.
+    const fraisEcran = orderMode === 'delivery' ? (Number(fraisLivraison) || 0) + (Number(deliveryTip) || 0) : 0;
+    if (fraisEcran > 0 && orders.every((o) => !Number.isFinite(o.montant))) {
+      orders[orders.length - 1] = { ...orders[orders.length - 1], fraisIndicatifs: fraisEcran };
+    }
     // Total INDICATIF : sous-total des prix catalogue réels (pas de frais inventés).
     // Le montant final (frais boutique/taxes) est calculé et débité côté serveur.
     const grand = Math.max(0, eligible.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0) - remiseCoupon);
@@ -1049,7 +1056,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule]);
+  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule, fraisLivraison, deliveryTip]);
 
   // Commandes en attente lues sans attendre un rendu (paiements enchaînés).
   const pendingPaymentRef = React.useRef(pendingPayment);

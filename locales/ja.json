@@ -709,6 +709,7 @@
     "walletUse": "残高を使う",
     "walletDeducted": "残高から充当",
     "walletToPay": "お支払い額",
+    "walletToPayFrom": "お支払い額（目安）",
     "walletCoversAll": "残高で全額まかなえます。カードへの請求はありません。",
     "walletMinOrder": "残高は{{amount}}以上のご注文で使えます"
   },

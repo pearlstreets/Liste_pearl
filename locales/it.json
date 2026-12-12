@@ -713,6 +713,7 @@
     "walletUse": "Usa il mio credito",
     "walletDeducted": "Scalato dal credito",
     "walletToPay": "Da pagare",
+    "walletToPayFrom": "Da pagare, a partire da",
     "walletCoversAll": "Il tuo credito copre tutto: la carta non verrà addebitata.",
     "walletMinOrder": "Credito utilizzabile per ordini da {{amount}}"
   },
