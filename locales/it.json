@@ -230,6 +230,7 @@
   "profile": {
     "guestTitle": "Non ha effettuato l'accesso",
     "guestHint": "Acceda per gestire il Suo profilo, i Suoi ordini e la consegna.",
+    "pearlOneDes": "Da {{prix}}/mese",
     "editProfile": "Modificare il profilo",
     "driverSection": "Consegna",
     "pseudo": "Nome utente",

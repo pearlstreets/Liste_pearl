@@ -87,3 +87,11 @@ export function formuleRecommandee(formules) {
   const plus = l.find((f) => f.code === 'plus');
   return (plus || l[Math.floor((l.length - 1) / 2)]).code;
 }
+
+/** Prix le plus bas des formules (centimes), null sans formule. */
+export function prixDepart(formules) {
+  const prix = (Array.isArray(formules) ? formules : [])
+    .map((f) => f && f.prix)
+    .filter((p) => typeof p === 'number' && p > 0);
+  return prix.length ? Math.min(...prix) : null;
+}

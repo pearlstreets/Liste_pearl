@@ -229,6 +229,7 @@
   "profile": {
     "guestTitle": "You're not logged in",
     "guestHint": "Log in to manage your profile, your orders and delivery.",
+    "pearlOneDes": "From {{prix}}/month",
     "editProfile": "Edit profile",
     "driverSection": "Delivery",
     "becomeDriver": "Become a driver",
