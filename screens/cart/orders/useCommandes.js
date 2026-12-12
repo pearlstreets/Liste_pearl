@@ -1,6 +1,8 @@
 import React from "react";
 import { refusAnnulation } from "../../../lib/annulation";
-import { getMarketplaceOrderStatuses } from "../../../services/orders";
+import { getMarketplaceOrdersCompte, driveArrive } from "../../../services/orders";
+import { fusionnerHistorique } from "../../../lib/historiqueServeur";
+import { lireDriveCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
 import { Alert, Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -69,11 +71,20 @@ export function useCommandes(t) {
       const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
       if (raw) setOrders(JSON.parse(raw));
     } catch(e) {}
-    // Relit le VRAI statut des commandes Marketplace (remboursé/annulé/prête/
-    // terminée) pour l'afficher à la place du statut simulé. Silencieux si KO.
+    // Relit les commandes du compte sur le serveur : leur VRAI statut
+    // (remboursé/annulé/prête/terminée) remplace le statut simulé, et celles
+    // qui manquent à cet appareil rejoignent l'historique (compte utilisé sur
+    // un autre téléphone). Silencieux si KO : l'historique local reste.
     try {
-      const map = await getMarketplaceOrderStatuses();
-      if (map && typeof map === 'object') setMarketplaceStatuses(map);
+      const srv = await getMarketplaceOrdersCompte();
+      if (srv) {
+        setMarketplaceStatuses(srv.statuts);
+        const fusion = await modifierHistorique((hist) => {
+          const r = fusionnerHistorique(hist, srv.commandes, MAX_HISTORIQUE);
+          return r.change ? r.liste : null;
+        });
+        if (Array.isArray(fusion)) setOrders(fusion);
+      }
     } catch(e) {}
   }, []);
   // Track delivery status from API for delivery orders
@@ -258,6 +269,35 @@ export function useCommandes(t) {
     );
   }, [t, majCommandeLocale]);
 
+  // Drive : « Je suis arrivé » prévient la boutique (confirmation d'abord).
+  // Idempotent côté serveur : un nouvel essai après un échec est sans risque.
+  const [arrivee, setArrivee] = React.useState({}); // orderId -> 'busy' | 'failed'
+  const signalerArrivee = React.useCallback((order) => {
+    const d = lireDriveCommande(order);
+    const ids = order && Array.isArray(order.marketplaceOrderIds) ? order.marketplaceOrderIds : [];
+    if (!d || !ids.length) return;
+    Alert.alert(
+      t('drive.arriveTitre'),
+      t('drive.arriveConfirmation'),
+      [
+        { text: t('common.cancel', 'Annuler'), style: 'cancel' },
+        { text: t('drive.arriveBouton'), onPress: async () => {
+          setArrivee(p => ({ ...p, [order.id]: 'busy' }));
+          try {
+            const reponses = await Promise.all(ids.map(id => driveArrive(id)));
+            if (!reponses.every(r => r && r.ok)) throw new Error('drive-arrive');
+            const quand = (reponses.map(r => r.data && r.data.data && r.data.data.arrive_le).find(Boolean)) || new Date().toISOString();
+            await majCommandeLocale(order.id, { drive: { ...d, arrive_le: quand } });
+            setArrivee(p => { const n = { ...p }; delete n[order.id]; return n; });
+          } catch (e) {
+            setArrivee(p => ({ ...p, [order.id]: 'failed' }));
+            Alert.alert(t('drive.arriveTitre'), t('drive.arriveEchec'));
+          }
+        } },
+      ],
+    );
+  }, [t, majCommandeLocale]);
+
   // Get order status - uses delivery API for delivery orders, simulated for collect
   const getOrderStatus = (order) => {
     // VRAI statut backend (dont remboursement) si la commande a un order_id
@@ -308,5 +348,5 @@ export function useCommandes(t) {
     if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: '#8B5CF6', icon: isCollect ? 'walk' : 'location' };
     return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: '#059669', icon: 'checkmark-done' };
   };
-  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, getOrderStatus };
+  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, getOrderStatus, arrivee, signalerArrivee };
 }

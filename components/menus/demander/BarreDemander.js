@@ -4,6 +4,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Demander from './Demander';
+import FrigoPhoto from '../photo/FrigoPhoto';
 import LignesRecettes from './LignesRecettes';
 import LignesMuscu from './LignesMuscu';
 import ExerciseDetail from '../muscu/ExerciseDetail';
@@ -66,6 +67,7 @@ function BarreRecettes({ onOpenRecipe, style }) {
   const { membre, pret } = usePearlOne();
   const lexique = useMemo(() => construireLexique(t), [t]);
   const suggestions = useSuggestions('recettes', t);
+  const [photo, setPhoto] = useState(false);
   const noms = useRef({ cle: null, liste: [] });
   const mRef = useRef(m);
   mRef.current = m;
@@ -157,18 +159,41 @@ function BarreRecettes({ onOpenRecipe, style }) {
     [onOpenRecipe]
   );
 
+  // Contexte du moteur local pour la recherche « avec ce que j'ai » après une photo du frigo.
+  const contextePhoto = useCallback(() => {
+    const c = contexte();
+    c.base = baseRecettes(c);
+    return c;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <Demander
-      domaine="recettes"
-      placeholder={t('demander.placeholderRecettes')}
-      suggestions={suggestions}
-      local={local}
-      ia={ia}
-      langue={langue}
-      membre={membre && pret}
-      rendreLignes={rendre}
-      style={style}
-    />
+    <>
+      <Demander
+        domaine="recettes"
+        placeholder={t('demander.placeholderRecettes')}
+        suggestions={suggestions}
+        local={local}
+        ia={ia}
+        langue={langue}
+        membre={membre && pret}
+        onPhoto={() => setPhoto(true)}
+        rendreLignes={rendre}
+        style={style}
+      />
+      <FrigoPhoto
+        visible={photo}
+        onClose={() => setPhoto(false)}
+        langue={langue}
+        membre={membre && pret}
+        lexique={lexique}
+        noms={nomsIngredients}
+        contexte={contextePhoto}
+        fridge={m.fridge}
+        setFridge={m.setFridge}
+        onOpenRecipe={onOpenRecipe}
+      />
+    </>
   );
 }
 

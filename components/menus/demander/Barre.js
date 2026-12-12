@@ -8,7 +8,8 @@ import useT from '../useT';
 
 const MAX = 500;
 
-const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, style }) {
+// onPhoto : si fourni, une icône appareil photo ouvre l'analyse d'une photo (Pearl One).
+const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto, style }) {
   const t = useT();
   const [texte, setTexte] = useState('');
   const envoyer = (phrase) => {
@@ -46,6 +47,17 @@ const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, style })
             style={{ marginRight: 6 }}
           >
             <Ionicons name="close-circle" size={18} color={T.faint} />
+          </TouchableOpacity>
+        ) : null}
+        {onPhoto ? (
+          <TouchableOpacity
+            onPress={onPhoto}
+            accessibilityRole="button"
+            accessibilityLabel={t('photo.frigoBouton')}
+            hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+            style={{ marginRight: 8 }}
+          >
+            <Ionicons name="camera-outline" size={22} color={T.ink} />
           </TouchableOpacity>
         ) : null}
         <TouchableOpacity

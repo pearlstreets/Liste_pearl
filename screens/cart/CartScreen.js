@@ -29,7 +29,8 @@ const decouperTelephone = (raw, pays) => {
 import { getSecureItem } from "../../services/secureStorage";
 import { createDeliveryOrder, DELIVERY_STATUS } from "../../services/delivery";
 // Paiement carte réel (Option A) : tunnel commande Marketplace + SDK Stripe natif.
-import { addToCartApi, updateCartMetaApi, createOrderApi } from "../../services/payment";
+import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderApi } from "../../services/payment";
+import { driveComplet, corpsDrive, codeErreur, nettoyerDrive } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
 import { libelleDetail } from "../../lib/libelleDetail";
 import { StripeAvailable } from "../../services/stripeNative";
@@ -65,6 +66,7 @@ import BandeauMinimum from "./parcours/BandeauMinimum";
 import LigneProduit from "./parcours/LigneProduit";
 import FeuilleEtAvecCeci from "./parcours/FeuilleEtAvecCeci";
 import ModeLivraison from "./parcours/ModeLivraison";
+import FormulaireDrive from "./parcours/FormulaireDrive";
 import Creneaux from "./parcours/Creneaux";
 import { KEY_DERNIERE_RECEPTION, lireDerniereReception, valeurDerniereReception, adresseEncoreValide, creneauPreselectionne } from "./parcours/memoireCommande";
 import InstructionsLivraison from "./parcours/InstructionsLivraison";
@@ -100,6 +102,9 @@ const CartScreen = ({ isAuth }) => {
   const placingRef = React.useRef(false); // garde d'idempotence anti double-création
   const [selectedCart, setSelectedCart] = React.useState({});
   const [orderMode, setOrderMode] = React.useState('delivery'); // 'delivery' | 'collect'
+  // Drive : retrait sans descendre de voiture, option du retrait (orderMode reste 'collect').
+  const [driveOn, setDriveOn] = React.useState(false);
+  const [vehicule, setVehicule] = React.useState({ plaque: '', vehicule: '', place: '' });
   const [cartSearchVisible, setCartSearchVisible] = React.useState(false);
   const [cartSearchShop, setCartSearchShop] = React.useState('');
   const [shopProductsVisible, setShopProductsVisible] = React.useState(false);
@@ -383,8 +388,19 @@ const CartScreen = ({ isAuth }) => {
       minimum: info ? info.minimum : null, preparationRetrait: info ? info.preparationRetrait : null,
       adresse: info ? info.adresse : '', lat: info ? info.lat : null, lng: info ? info.lng : null,
       livraisonPossible: info ? info.livraisonPossible : null, retraitPossible: info ? info.retraitPossible : null,
+      driveActif: !!(info && info.driveActif),
     };
   }), [groupesCoches, infosBoutiques, t]);
+  // Drive proposé quand TOUTES les boutiques du panier le proposent ; actif
+  // seulement en retrait (livraison choisie ou drive retiré : formulaire masqué).
+  const driveDispo = boutiquesCommande.length > 0 && boutiquesCommande.every((b) => b.driveActif);
+  const driveActif = driveOn && driveDispo && orderMode === 'collect';
+  const changerMode = React.useCallback((m) => {
+    if (m === 'drive') { setDriveOn(true); setOrderMode('collect'); return; }
+    setDriveOn(false);
+    setOrderMode(m);
+  }, []);
+  React.useEffect(() => { if (orderMode !== 'collect') setDriveOn(false); }, [orderMode]);
   // Frais et délai de la course estimés par l'API (même barème que la
   // création de la course). Jamais de frais inventés : null tant qu'ils sont
   // inconnus (« Calcul en cours », puis « Frais calculés à l'étape suivante »).
@@ -465,8 +481,8 @@ const CartScreen = ({ isAuth }) => {
     { ...instructions, etage: instructions.etage || (selectedAddress && selectedAddress.floor != null ? String(selectedAddress.floor) : '') },
     { digicode: t('commande.digicode'), interphone: t('commande.interphone'), etage: t('commande.etage') },
   );
-  // Code promo (commandes Marketplace payées par carte, en retrait : la route
-  // order/create le revalide ; la course de livraison n'en prend pas).
+  // Code promo (commandes Marketplace payées par carte, retrait ou livraison :
+  // le serveur le revalide ; remise sur les articles, jamais sur la course).
   const [coupon, setCoupon] = React.useState(null); // { code, companyId, remise }
   const [couponVerif, setCouponVerif] = React.useState(false);
   const [couponErreur, setCouponErreur] = React.useState('');
@@ -706,8 +722,10 @@ const CartScreen = ({ isAuth }) => {
       tip: orderMode === 'delivery' ? (deliveryTip || 0) : 0,
       // Digicode, interphone, étage, commentaire : instructions de la course.
       deliveryInfo: instructionsCourse,
+      // Code promo validé : la course le revalide côté serveur.
+      ...(coupon ? { couponCode: coupon.code, couponCompanyId: coupon.companyId } : {}),
     };
-  }, [cartItems, selectedCart, orderMode, deliveryDays, selectedDateIndex, deliveryAddress, selectedAddressId, selectedAddress, selectedSlot, deliveryTip, fraisLivraison, instructionsCourse]);
+  }, [cartItems, selectedCart, orderMode, deliveryDays, selectedDateIndex, deliveryAddress, selectedAddressId, selectedAddress, selectedSlot, deliveryTip, fraisLivraison, instructionsCourse, coupon]);
 
   const placeOrder = React.useCallback(async (backendOrderIds = [], opts = {}) => {
     const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
@@ -750,11 +768,14 @@ const CartScreen = ({ isAuth }) => {
     }
     const subtotal = commandes.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
     const shops = [...new Set(commandes.map(i => i.shop).filter(Boolean))];
+    // Code promo : remise sur les articles seulement (jamais sur la course), et
+    // seulement si la boutique du code est encore dans la commande.
+    const remiseLivraison = orderMode === 'delivery' && coupon && commandes.some((it) => String(it.companyId) === String(coupon.companyId)) ? Math.min(remiseCoupon, subtotal) : 0;
     const order = {
       id: orderId,
       date: new Date().toISOString(),
       items: commandes,
-      total: subtotal + deliveryFee,
+      total: Math.max(0, subtotal - remiseLivraison) + deliveryFee,
       subtotal,
       deliveryFee,
       shops,
@@ -767,6 +788,8 @@ const CartScreen = ({ isAuth }) => {
       // order_id(s) Marketplace créés par le tunnel carte → permet de relire le
       // VRAI statut backend (dont remboursement) via /users/orders-new/.
       marketplaceOrderIds: Array.isArray(backendOrderIds) ? backendOrderIds : [],
+      // Drive : véhicule indiqué (le bouton « Je suis arrivé » du suivi s'en sert).
+      ...(driveActif ? { drive: { ...nettoyerDrive(vehicule), arrive_le: null } } : {}),
     };
     try {
       await modifierHistorique((history) => [order, ...history]);
@@ -780,10 +803,10 @@ const CartScreen = ({ isAuth }) => {
     setSelectedCart(sel);
     await AsyncStorage.setItem(KEY_CART, JSON.stringify(remaining));
     DeviceEventEmitter.emit('CART_COUNT_CHANGED');
-    setPlacedOrder({ items: commandes, total: subtotal + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
+    setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     loadOrders();
     return order;
-  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison]);
+  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon]);
 
   // ===== Option A — paiement carte réel (le PRO reçoit la commande payée) =====
   const [cardModalVisible, setCardModalVisible] = React.useState(false);
@@ -817,7 +840,11 @@ const CartScreen = ({ isAuth }) => {
         if (!vivant || !memo) return;
         receptionMemoRef.current = memo;
         setReceptionMemo(memo);
-        if (memo.mode && !modeDemande && !placingRef.current && !cardModalVisibleRef.current) setOrderMode(memo.mode);
+        if (memo.drive) setVehicule((prev) => (prev.plaque || prev.vehicule || prev.place ? prev : memo.drive));
+        if (memo.mode && !modeDemande && !placingRef.current && !cardModalVisibleRef.current) {
+          setOrderMode(memo.mode);
+          if (memo.mode === 'collect' && memo.driveOn) setDriveOn(true);
+        }
       })
       .catch(() => {});
     return () => { vivant = false; };
@@ -830,8 +857,8 @@ const CartScreen = ({ isAuth }) => {
     const id = adresseEncoreValide(addresses, receptionMemo.addressId);
     if (id != null) setSelectedAddressId(id);
   }, [receptionMemo, addresses]);
-  const memoriserReception = React.useCallback((mode, addressId) => {
-    const valeur = valeurDerniereReception(mode, addressId, receptionMemoRef.current);
+  const memoriserReception = React.useCallback((mode, addressId, drive) => {
+    const valeur = valeurDerniereReception(mode, addressId, receptionMemoRef.current, undefined, drive);
     receptionMemoRef.current = lireDerniereReception(valeur);
     AsyncStorage.setItem(KEY_DERNIERE_RECEPTION, JSON.stringify(valeur)).catch(() => {});
   }, []);
@@ -843,7 +870,7 @@ const CartScreen = ({ isAuth }) => {
   // change vraiment, elles sont ignorées au tap : de nouvelles commandes cohérentes
   // sont créées (jamais payer une sélection périmée).
   // Code promo appliqué : il fait partie de la commande (autre code = autres commandes).
-  const modeSignature = orderMode + (coupon ? '#' + coupon.code : '');
+  const modeSignature = orderMode + (driveActif ? '#drive:' + JSON.stringify(corpsDrive(vehicule)) : '') + (coupon ? '#' + coupon.code : '');
   const signatureCommande = React.useMemo(
     () => signaturePanier(cartItems.filter((_, i) => selectedCart[i]), modeSignature),
     [cartItems, selectedCart, modeSignature]
@@ -948,7 +975,19 @@ const CartScreen = ({ isAuth }) => {
             const heure = heureDebutComplete(selectedSlot);
             if (heure) meta.time = heure;
           }
-          try { await updateCartMetaApi(companyId, otKeyStr, meta); } catch (_) {}
+          if (driveActif) {
+            // Drive : véhicule transmis avec le retrait. Refusé (400
+            // `drive_indisponible`) ou en échec : la commande n'est pas créée,
+            // jamais un retrait ordinaire à la place d'un drive.
+            meta.drive = corpsDrive(vehicule);
+            let rd = null;
+            try { rd = await updateCartMetaAvecStatut(companyId, otKeyStr, meta); } catch (_) {}
+            if (!rd || !rd.ok) throw Object.assign(new Error('drive'), { driveRefus: true, driveIndispo: !!rd && rd.status === 400 && codeErreur(rd.data) === 'drive_indisponible' });
+          } else {
+            // Retrait ordinaire : retire un véhicule drive resté sur le panier
+            // serveur (sinon il serait copié sur la commande).
+            try { await updateCartMetaApi(companyId, otKeyStr, { ...meta, drive: null }); } catch (_) {}
+          }
         }
         const body = {};
         if (orderMode === 'delivery' && selectedAddressId) body.address_id = selectedAddressId;
@@ -962,7 +1001,11 @@ const CartScreen = ({ isAuth }) => {
         orders.push({ orderId, shopName: group[0].shop || '', companyId, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
       }
     } catch (e) {
-      if (estRefusSurPlaceSeul(e)) setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('cart.onsiteOnly') });
+      if (e && e.driveIndispo) {
+        // La boutique ne propose plus le drive : retour au retrait ordinaire.
+        setDriveOn(false);
+        setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('drive.indisponible') });
+      } else if (estRefusSurPlaceSeul(e)) setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('cart.onsiteOnly') });
       else setPopup({ tone: 'error', title: t('cart.confirmOrder'), message: t('cart.orderCreateFailed', 'Impossible de créer la commande côté Marketplace. Réessayez.') });
       setPendingPayment(null);
       return 'error';
@@ -979,7 +1022,7 @@ const CartScreen = ({ isAuth }) => {
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot]);
+  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule]);
 
   // Commandes en attente lues sans attendre un rendu (paiements enchaînés).
   const pendingPaymentRef = React.useRef(pendingPayment);
@@ -1063,8 +1106,8 @@ const CartScreen = ({ isAuth }) => {
     // Commande payée retirée des commandes en attente dans tous les cas
     // (jamais repayée au tap suivant) ; signature recalculée si le panier a changé.
     const sel = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
-    majEnAttente({ ...p, orders: restantes, sig: inscrite ? signaturePanier(sel, orderMode) : p.sig });
-  }, [enregistrerCommandePayee, majEnAttente, orderMode]);
+    majEnAttente({ ...p, orders: restantes, sig: inscrite ? signaturePanier(sel, modeSignature) : p.sig });
+  }, [enregistrerCommandePayee, majEnAttente, modeSignature]);
 
   // Paiement réussi → on rejoue la confirmation LOCALE existante (historique +
   // course livreur + tracker). La commande pro est désormais payée.
@@ -1375,7 +1418,7 @@ const CartScreen = ({ isAuth }) => {
                   if (placingRef.current) return; // idempotence : ignore les taps rapides
                   placingRef.current = true;
                   setPlacing(true);
-                  memoriserReception(orderMode, selectedAddressId);
+                  memoriserReception(orderMode, selectedAddressId, { on: driveActif, vehicule: driveActif ? vehicule : null });
                   let cardRes = 'local';
                   try {
                     // Sécurité : un article sans vraie fiche (productId + companyId)
@@ -1441,9 +1484,9 @@ const CartScreen = ({ isAuth }) => {
                         const grand = selCommandee.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
                         setPendingPayment({
                           orders: payable.map(o => ({ orderId: o.order_id, shopName: o.shop || '', ...(o.amount != null && o.amount !== '' && Number.isFinite(Number(o.amount)) ? { montant: Number(o.amount) } : {}) })),
-                          totalLabel: fmtPrice(grand), _delivery: true, orderId: did,
+                          totalLabel: fmtPrice(Math.max(0, grand - (coupon && selCommandee.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0))), _delivery: true, orderId: did,
                           ecarts: ecartsCourse, notices: lignesStock(lignesCourse),
-                          sig: signaturePanier(sel, orderMode),
+                          sig: signaturePanier(sel, modeSignature),
                         });
                         cardRes = 'started';
                         setConfirmVisible(false);
@@ -1626,11 +1669,12 @@ const CartScreen = ({ isAuth }) => {
             <ScrollView style={{paddingHorizontal:20}} contentContainerStyle={{paddingBottom:16}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               {etape === 'livraison' ? (<>
               {/* Mode de livraison : deux grands choix ronds */}
-              <ModeLivraison mode={orderMode} onMode={setOrderMode} boutiques={boutiquesCommande}
+              <ModeLivraison mode={orderMode} onMode={changerMode} boutiques={boutiquesCommande} driveDispo={driveDispo} drive={driveActif}
                 fraisLivraison={fraisLivraison} delaiMinutes={estimation ? estimation.minutes : null} fmtPrice={fmtPrice} t={t} />
 
               {/* Adresse de livraison ou lieux de retrait */}
               {orderMode === 'collect' ? <CarteRetrait boutiques={boutiquesCommande} t={t} /> : null}
+              {driveActif ? <FormulaireDrive valeurs={vehicule} onChange={setVehicule} t={t} /> : null}
               {orderMode === 'delivery' && <View style={cartStyles.addrCard}>
                 <View style={cartStyles.addrHeadRow}>
                   <View style={cartStyles.addrHeadLeft}>
@@ -1815,8 +1859,8 @@ const CartScreen = ({ isAuth }) => {
                 ) : null}
               </View> : null}
 
-              {/* Code promo : seulement quand la commande part par order/create */}
-              {orderMode === 'collect' && paiementParCarte ? (
+              {/* Code promo : retrait (order/create) et livraison (course), paiement par carte */}
+              {paiementParCarte ? (
                 <CodePromo
                   applique={coupon}
                   verification={couponVerif}
@@ -1856,6 +1900,10 @@ const CartScreen = ({ isAuth }) => {
                 libelle={orderMode === 'delivery' && !selectedAddress ? t('auth.continue', 'Continuer') : t('commande.continuerVersRecap')}
                 onPress={() => {
                   if (orderMode === 'delivery' && !selectedAddress) { ouvrirFormulaireAdresse(); return; }
+                  if (driveActif && !driveComplet(vehicule)) {
+                    setPopup({ tone: 'warning', icon: 'car-outline', title: t('drive.vehiculeTitre'), message: t('drive.vehiculeRequis') });
+                    return;
+                  }
                   if (!selectedSlot) {
                     setPopup({ tone: 'warning', icon: 'time-outline', title: t('cart.slotRequired'), message: t('cart.slotRequiredMsg') });
                     return;
