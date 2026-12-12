@@ -3813,6 +3813,58 @@
         "reduction": "店舗でのメンバー割引",
         "rencontres": "Pearl Meet(出会い)"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "1週間を組み直しました",
+        "replaced": "食事を置き換えました",
+        "swapped": "食事を置き換えました",
+        "action": "元に戻す"
+      },
+      "shared": {
+        "unsuitable": "ご家庭に合いません：{{list}}",
+        "confirmTitle": "追加する前に",
+        "confirmText": "この食事はご家庭のアレルギーや食事制限に合いません（{{list}}）。それでも追加しますか？"
+      },
+      "discover": {
+        "easy": "かんたん"
+      },
+      "sub": {
+        "button": "置き換え",
+        "replaced": "置き換え済み",
+        "a11y": "{{name}}を置き換え",
+        "title": "置き換え：{{name}}",
+        "text": "よく使われる代用品です。このレシピの分量を再計算します。",
+        "ratio": "分量の{{pct}}%",
+        "reset": "元に戻す：{{name}}"
+      },
+      "carnets": {
+        "button": "コレクション",
+        "title": "コレクション",
+        "all": "すべて",
+        "sheetTitle": "コレクションに追加",
+        "sheetText": "お気に入りをシーン別に整理できます。",
+        "placeholder": "新しいコレクション（例：おもてなしディナー）",
+        "create": "コレクションを作成",
+        "exists": "このコレクションはすでにあります。",
+        "full": "コレクションの上限に達しました。",
+        "deleteTitle": "コレクションを削除しますか？",
+        "deleteText": "コレクション「{{name}}」を削除します。レシピはお気に入りに残ります。",
+        "delete": "削除",
+        "deleteNamed": "コレクション{{name}}を削除"
+      },
+      "timer": {
+        "add": "+ タイマー",
+        "label": "タイマー {{min}}分",
+        "done": "タイマー終了",
+        "plusOne": "+1分",
+        "plusOneA11y": "1分追加",
+        "remove": "タイマーを削除",
+        "pickTitle": "タイマーの時間",
+        "min": "{{n}}分",
+        "less": "1分減らす",
+        "more": "1分増やす"
+      }
     }
   },
   "counts": {

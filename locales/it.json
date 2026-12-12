@@ -3915,6 +3915,58 @@
         "reduction": "Sconto socio nei negozi",
         "rencontres": "Pearl Meet, incontri"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Settimana ricomposta",
+        "replaced": "Pasti sostituiti",
+        "swapped": "Pasto sostituito",
+        "action": "Annulla"
+      },
+      "shared": {
+        "unsuitable": "Non adatto alla tua famiglia: {{list}}",
+        "confirmTitle": "Prima di aggiungere",
+        "confirmText": "Questo pasto non è adatto alle allergie o alle diete della tua famiglia ({{list}}). Aggiungerlo comunque?"
+      },
+      "discover": {
+        "easy": "Facile"
+      },
+      "sub": {
+        "button": "Sostituisci",
+        "replaced": "Sostituito",
+        "a11y": "Sostituisci {{name}}",
+        "title": "Sostituisci: {{name}}",
+        "text": "Equivalenze comuni, quantità ricalcolata per questa ricetta.",
+        "ratio": "{{pct}}% della quantità",
+        "reset": "Torna a: {{name}}"
+      },
+      "carnets": {
+        "button": "Raccolte",
+        "title": "Raccolte",
+        "all": "Tutte",
+        "sheetTitle": "Aggiungi a una raccolta",
+        "sheetText": "Organizza i tuoi preferiti per occasione.",
+        "placeholder": "Nuova raccolta, es. Cene con ospiti",
+        "create": "Crea raccolta",
+        "exists": "Questa raccolta esiste già.",
+        "full": "Numero massimo di raccolte raggiunto.",
+        "deleteTitle": "Eliminare la raccolta?",
+        "deleteText": "La raccolta «{{name}}» sarà eliminata. Le ricette restano nei tuoi preferiti.",
+        "delete": "Elimina",
+        "deleteNamed": "Elimina la raccolta {{name}}"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timer terminato",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Aggiungi un minuto",
+        "remove": "Rimuovi il timer",
+        "pickTitle": "Durata del timer",
+        "min": "{{n}} min",
+        "less": "Un minuto in meno",
+        "more": "Un minuto in più"
+      }
     }
   },
   "counts": {

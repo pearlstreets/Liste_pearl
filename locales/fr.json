@@ -3909,6 +3909,58 @@
         "reduction": "Réduction membre en boutique",
         "rencontres": "Pearl Meet, les rencontres"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Semaine recomposée",
+        "replaced": "Repas remplacés",
+        "swapped": "Repas remplacé",
+        "action": "Annuler"
+      },
+      "shared": {
+        "unsuitable": "Ne convient pas à votre foyer : {{list}}",
+        "confirmTitle": "Avant d'ajouter",
+        "confirmText": "Ce repas ne convient pas aux allergies ou régimes de votre foyer ({{list}}). L'ajouter quand même ?"
+      },
+      "discover": {
+        "easy": "Facile"
+      },
+      "sub": {
+        "button": "Remplacer",
+        "replaced": "Remplacé",
+        "a11y": "Remplacer {{name}}",
+        "title": "Remplacer : {{name}}",
+        "text": "Équivalences courantes, quantité recalculée pour cette recette.",
+        "ratio": "{{pct}} % de la quantité",
+        "reset": "Revenir à : {{name}}"
+      },
+      "carnets": {
+        "button": "Carnets",
+        "title": "Carnets",
+        "all": "Tous",
+        "sheetTitle": "Ajouter à un carnet",
+        "sheetText": "Rangez vos favoris par occasion.",
+        "placeholder": "Nouveau carnet, ex. Dîners d'invités",
+        "create": "Créer le carnet",
+        "exists": "Ce carnet existe déjà.",
+        "full": "Nombre maximal de carnets atteint.",
+        "deleteTitle": "Supprimer le carnet ?",
+        "deleteText": "Le carnet « {{name}} » sera supprimé. Les recettes restent dans vos favoris.",
+        "delete": "Supprimer",
+        "deleteNamed": "Supprimer le carnet {{name}}"
+      },
+      "timer": {
+        "add": "+ Minuteur",
+        "label": "Minuteur {{min}} min",
+        "done": "Minuteur terminé",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Ajouter une minute",
+        "remove": "Retirer le minuteur",
+        "pickTitle": "Durée du minuteur",
+        "min": "{{n}} min",
+        "less": "Une minute de moins",
+        "more": "Une minute de plus"
+      }
     }
   },
   "counts": {

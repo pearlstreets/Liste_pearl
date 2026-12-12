@@ -3880,6 +3880,58 @@
         "reduction": "Medlemsrabatt i butiker",
         "rencontres": "Pearl Meet, möten"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Veckan omplanerad",
+        "replaced": "Måltider ersatta",
+        "swapped": "Måltid ersatt",
+        "action": "Ångra"
+      },
+      "shared": {
+        "unsuitable": "Passar inte ditt hushåll: {{list}}",
+        "confirmTitle": "Innan du lägger till",
+        "confirmText": "Den här måltiden passar inte ditt hushålls allergier eller koster ({{list}}). Lägga till ändå?"
+      },
+      "discover": {
+        "easy": "Enkelt"
+      },
+      "sub": {
+        "button": "Ersätt",
+        "replaced": "Ersatt",
+        "a11y": "Ersätt {{name}}",
+        "title": "Ersätt: {{name}}",
+        "text": "Vanliga alternativ, mängden omräknad för det här receptet.",
+        "ratio": "{{pct}} % av mängden",
+        "reset": "Tillbaka till: {{name}}"
+      },
+      "carnets": {
+        "button": "Samlingar",
+        "title": "Samlingar",
+        "all": "Alla",
+        "sheetTitle": "Lägg till i en samling",
+        "sheetText": "Sortera dina favoriter efter tillfälle.",
+        "placeholder": "Ny samling, t.ex. Middag med gäster",
+        "create": "Skapa samling",
+        "exists": "Den här samlingen finns redan.",
+        "full": "Max antal samlingar uppnått.",
+        "deleteTitle": "Ta bort samlingen?",
+        "deleteText": "Samlingen ”{{name}}” tas bort. Recepten finns kvar bland dina favoriter.",
+        "delete": "Ta bort",
+        "deleteNamed": "Ta bort samlingen {{name}}"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timern är klar",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Lägg till en minut",
+        "remove": "Ta bort timern",
+        "pickTitle": "Timerns längd",
+        "min": "{{n}} min",
+        "less": "En minut mindre",
+        "more": "En minut till"
+      }
     }
   },
   "counts": {

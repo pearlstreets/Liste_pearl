@@ -3813,6 +3813,58 @@
         "reduction": "门店会员折扣",
         "rencontres": "Pearl Meet，交友"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "已重新安排本周",
+        "replaced": "已替换餐食",
+        "swapped": "已替换餐食",
+        "action": "撤销"
+      },
+      "shared": {
+        "unsuitable": "不适合您的家庭：{{list}}",
+        "confirmTitle": "添加之前",
+        "confirmText": "这道餐食不符合您家庭的过敏或饮食要求（{{list}}）。仍要添加吗？"
+      },
+      "discover": {
+        "easy": "简单"
+      },
+      "sub": {
+        "button": "替换",
+        "replaced": "已替换",
+        "a11y": "替换{{name}}",
+        "title": "替换：{{name}}",
+        "text": "常见替代食材，已为此食谱重新计算用量。",
+        "ratio": "用量的 {{pct}}%",
+        "reset": "恢复为：{{name}}"
+      },
+      "carnets": {
+        "button": "合集",
+        "title": "合集",
+        "all": "全部",
+        "sheetTitle": "添加到合集",
+        "sheetText": "按场合整理您的收藏。",
+        "placeholder": "新合集，例如：宴客晚餐",
+        "create": "创建合集",
+        "exists": "该合集已存在。",
+        "full": "合集数量已达上限。",
+        "deleteTitle": "删除合集？",
+        "deleteText": "合集「{{name}}」将被删除。食谱仍保留在收藏中。",
+        "delete": "删除",
+        "deleteNamed": "删除合集{{name}}"
+      },
+      "timer": {
+        "add": "+ 计时器",
+        "label": "计时器 {{min}} 分钟",
+        "done": "计时结束",
+        "plusOne": "+1 分钟",
+        "plusOneA11y": "增加一分钟",
+        "remove": "移除计时器",
+        "pickTitle": "计时时长",
+        "min": "{{n}} 分钟",
+        "less": "减少一分钟",
+        "more": "增加一分钟"
+      }
     }
   },
   "counts": {

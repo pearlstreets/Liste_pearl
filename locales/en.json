@@ -3884,6 +3884,58 @@
         "reduction": "Member discount in shops",
         "rencontres": "Pearl Meet, introductions"
       }
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Week rebuilt",
+        "replaced": "Meals replaced",
+        "swapped": "Meal replaced",
+        "action": "Undo"
+      },
+      "shared": {
+        "unsuitable": "Not suitable for your household: {{list}}",
+        "confirmTitle": "Before adding",
+        "confirmText": "This meal doesn't suit your household's allergies or diets ({{list}}). Add it anyway?"
+      },
+      "discover": {
+        "easy": "Easy"
+      },
+      "sub": {
+        "button": "Replace",
+        "replaced": "Replaced",
+        "a11y": "Replace {{name}}",
+        "title": "Replace: {{name}}",
+        "text": "Common swaps, quantity recalculated for this recipe.",
+        "ratio": "{{pct}}% of the quantity",
+        "reset": "Back to: {{name}}"
+      },
+      "carnets": {
+        "button": "Collections",
+        "title": "Collections",
+        "all": "All",
+        "sheetTitle": "Add to a collection",
+        "sheetText": "Sort your favourites by occasion.",
+        "placeholder": "New collection, e.g. Dinner guests",
+        "create": "Create collection",
+        "exists": "This collection already exists.",
+        "full": "Maximum number of collections reached.",
+        "deleteTitle": "Delete collection?",
+        "deleteText": "The collection \"{{name}}\" will be deleted. The recipes stay in your favourites.",
+        "delete": "Delete",
+        "deleteNamed": "Delete collection {{name}}"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timer finished",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Add one minute",
+        "remove": "Remove timer",
+        "pickTitle": "Timer length",
+        "min": "{{n}} min",
+        "less": "One minute less",
+        "more": "One minute more"
+      }
     }
   },
   "counts": {
