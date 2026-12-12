@@ -38,6 +38,8 @@ jest.mock('../services/api', () => ({
   // services/delivery.js lit les jetons par la fonction commune (stockage chiffré).
   getTokens: jest.fn(() => Promise.resolve({ access: 'tok', refresh: 'r' })),
   refreshTokens: jest.fn(() => Promise.resolve(null)),
+  // Délai maximal commun (services/api.js) : ici un simple appel à fetch.
+  fetchWithTimeout: jest.fn((url, options) => global.fetch(url, options)),
 }));
 
 const multi = (rows, categories = ['Taille']) => ({
