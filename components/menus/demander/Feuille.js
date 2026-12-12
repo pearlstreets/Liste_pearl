@@ -20,7 +20,8 @@ import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
 // clavier : la feuille remonte au-dessus du clavier (feuilles avec champs de saisie).
-export default function Feuille({ visible, onClose, titre, children, pied, clavier }) {
+// titreCentre : titre centré sur la largeur de la feuille (un vide à gauche fait le pendant de la croix).
+export default function Feuille({ visible, onClose, titre, children, pied, clavier, titreCentre = false }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const feuille = (
@@ -35,8 +36,9 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
       <View style={s.head}>
         {/* Le titre prend toute la place restante : la croix reste collée au bord droit, même quand le titre
             équilibré est plus étroit que la ligne. */}
-        <View style={s.titreZone}>
-          <TexteEquilibre style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
+        {titreCentre ? <View style={s.pendant} /> : null}
+        <View style={[s.titreZone, titreCentre && s.titreZoneCentre]}>
+          <TexteEquilibre style={[s.titre, titreCentre && s.titreCentre]} numberOfLines={titreCentre ? 3 : 2} maxFontSizeMultiplier={1.3}>
             {titre}
           </TexteEquilibre>
         </View>
@@ -110,6 +112,9 @@ const s = creerStyles(() => ({
   },
   head: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   titreZone: { flex: 1, marginRight: 12 },
+  titreZoneCentre: { marginLeft: 4, marginRight: 4 },
+  titreCentre: { textAlign: 'center' },
+  pendant: { width: 44, height: 44, flexShrink: 0 },
   titre: {
     fontSize: 20,
     fontWeight: '800',

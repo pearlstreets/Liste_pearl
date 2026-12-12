@@ -81,7 +81,7 @@ const A_SOMBRE = {
 
 /** Palette Atelier Vert (maquette app-atelier.html), boutons pleins en vert fluo. */
 const A_CLAIRE = {
-  bg: '#F5F6F3',
+  bg: '#FFFFFF',
   card: '#FFFFFF',
   ink: '#14211A', // encre
   black: '#D7F25C', // fond des boutons pleins : vert fluo

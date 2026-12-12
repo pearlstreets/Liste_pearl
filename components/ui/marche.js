@@ -46,7 +46,7 @@ const PALETTE_SOMBRE = {
 
 const PALETTE_CLAIRE = {
   ...COMMUN,
-  bg: '#F5F6F3',
+  bg: '#FFFFFF', // fond blanc par défaut
   card: '#FFFFFF',
   second: '#FFFFFF',
   subtle: '#EEF0EC',

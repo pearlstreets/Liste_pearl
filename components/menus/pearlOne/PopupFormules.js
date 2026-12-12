@@ -225,7 +225,7 @@ export function PopupFormules({ visible, raison, onClose }) {
   );
 
   return (
-    <Feuille visible={visible} onClose={onClose} titre={t('formules.titre')} pied={pied}>
+    <Feuille visible={visible} onClose={onClose} titre={t('formules.titre')} pied={pied} titreCentre>
       <TexteEquilibre style={s.intro}>{intro}</TexteEquilibre>
       {formules === null ? (
         <View style={s.centre}>
