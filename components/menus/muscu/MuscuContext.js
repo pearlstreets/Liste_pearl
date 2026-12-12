@@ -34,11 +34,21 @@ import {
   muscuComplete,
   trainingWeekdays,
   setHourLang,
-  addWater,
+  waterOf,
   applyKcalAdvice,
   undoKcalAdvice,
 } from '../../../lib/menus/muscu';
 import { skipDay, unskipDay, moveDay, unmoveDay } from '../../../lib/menus/muscuMoves';
+import {
+  addEau,
+  setPoids,
+  ecouterSuivi,
+  lireSuivi,
+  modifierSuivi,
+  suiviEnMemoire,
+  ficheMuscuAvecSuivi,
+} from '../../../lib/menus/suivi';
+import { prenomDe } from '../../../lib/menus/personnes';
 import {
   ownedAt,
   nearestLoad,
@@ -90,13 +100,33 @@ export function MuscuProvider({
     [pid]
   );
   const [ready, setReady] = useState(false);
-  const [profile, setProfile] = useState(cleanMuscu(null));
+  // Fiche telle qu'elle est stockée (écritures) ; `profile` = la même vue avec les pesées et l'eau du suivi,
+  // source unique de ces deux valeurs (« Aujourd'hui » et Muscu y écrivent).
+  const [ficheBrute, setProfile] = useState(cleanMuscu(null));
+  const [suivi, setSuivi] = useState(() => suiviEnMemoire(pid));
+  const suiviRef = useRef(suivi);
+  suiviRef.current = suivi;
+  useEffect(() => {
+    let vivant = true;
+    lireSuivi(pid).then(
+      (v) => {
+        if (vivant) setSuivi(v);
+      },
+      () => {}
+    );
+    const off = ecouterSuivi((v) => setSuivi(v), pid);
+    return () => {
+      vivant = false;
+      off();
+    };
+  }, [pid]);
+  const profile = useMemo(() => ficheMuscuAvecSuivi(ficheBrute, suivi), [ficheBrute, suivi]);
   const [program, setProgramState] = useState(null);
   const [log, setLog] = useState([]);
   const [active, setActiveState] = useState(null);
   // Dernières valeurs connues, lues par les actions appelées dans le même instant qu'un changement (la
   // dernière série validée puis la fin de séance tout de suite, par exemple).
-  const profileRef = useRef(profile);
+  const profileRef = useRef(ficheBrute);
   const activeRef = useRef(active);
   const logRef = useRef(log);
   // Jour en cours ('AAAA-MM-JJ') : suit minuit et le retour au premier plan (semaine, aujourd'hui, stats).
@@ -319,20 +349,41 @@ export function MuscuProvider({
     [persist, sv]
   );
 
-  /** +1 ou -1 verre d'eau (25 cl) aujourd'hui. */
+  /**
+   * +1 ou -1 verre d'eau (25 cl) aujourd'hui, écrit dans le suivi (même valeur que dans « Aujourd'hui »).
+   * Base : verres d'une ancienne version restés dans la fiche, si le suivi n'a rien ce jour-là.
+   */
   const addWaterGlass = useCallback(
     (delta) => {
       if (lecRef.current) return;
-      const next = addWater(profileRef.current, dateKey(Date.now()), delta);
-      profileRef.current = next;
-      setProfile(next);
-      clearTimeout(waterTimer.current);
-      waterTimer.current = setTimeout(() => {
-        waterTimer.current = null;
-        persist('muscu', sv.muscu, profileRef.current);
-      }, 1200);
+      const d = dateKey(Date.now());
+      const base = waterOf(profileRef.current, d);
+      modifierSuivi((x) => addEau(x, d, delta, base), pid);
     },
-    [persist, sv]
+    [pid]
+  );
+
+  /** Pesée du jour : écrite dans le suivi (vue aussi dans « Aujourd'hui ») ; la fiche suit ce poids. */
+  const addWeighIn = useCallback(
+    (kg) => {
+      if (lecRef.current) return;
+      const d = dateKey(Date.now());
+      modifierSuivi((x) => setPoids(x, d, kg), pid);
+      patchProfile({ weightKg: kg });
+    },
+    [pid, patchProfile]
+  );
+
+  /** Retire la pesée d'une date, du suivi et de la fiche (pesée d'une ancienne version). */
+  const removeWeighIn = useCallback(
+    (date) => {
+      if (lecRef.current) return;
+      modifierSuivi((x) => setPoids(x, date, null), pid);
+      const ws = profileRef.current.weights || [];
+      if (ws.some((x) => x.date === date))
+        patchProfile({ weights: ws.filter((x) => x.date !== date) });
+    },
+    [pid, patchProfile]
   );
 
   /** Séance manquée « Passer » (date 'AAAA-MM-JJ'). */
@@ -363,10 +414,16 @@ export function MuscuProvider({
     [patchProfile]
   );
   /** Conseil des pesées : appliquer l'ajustement calorique, ou l'annuler. */
-  const applyKcal = useCallback(
-    () => patchProfile(applyKcalAdvice(profileRef.current, dateKey(Date.now()))),
-    [patchProfile]
-  );
+  // Conseil calculé sur les pesées du suivi aussi ; seuls les champs de l'ajustement sont écrits.
+  const applyKcal = useCallback(() => {
+    const vue = ficheMuscuAvecSuivi(profileRef.current, suiviRef.current);
+    const n = applyKcalAdvice(vue, dateKey(Date.now()));
+    patchProfile({
+      kcalOffset: n.kcalOffset,
+      kcalOffsetDate: n.kcalOffsetDate,
+      kcalUndo: n.kcalUndo,
+    });
+  }, [patchProfile]);
   const undoKcal = useCallback(
     () => patchProfile(undoKcalAdvice(profileRef.current)),
     [patchProfile]
@@ -580,6 +637,8 @@ export function MuscuProvider({
     [lang]
   );
 
+  // Prénom affiché quand la séance n'est pas celle de la personne principale.
+  const prenom = pid && membre ? prenomDe(membre) : '';
   const value = useMemo(
     () => ({
       ready,
@@ -621,6 +680,9 @@ export function MuscuProvider({
       saveFailed,
       retrySave,
       addWaterGlass,
+      addWeighIn,
+      removeWeighIn,
+      prenom,
       skipSession,
       unskipSession,
       moveSession,
@@ -667,6 +729,9 @@ export function MuscuProvider({
       saveFailed,
       retrySave,
       addWaterGlass,
+      addWeighIn,
+      removeWeighIn,
+      prenom,
       skipSession,
       unskipSession,
       moveSession,

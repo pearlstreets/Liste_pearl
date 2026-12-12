@@ -1234,7 +1234,14 @@
       "shopBody": "Your shopping list is waiting in Menus.",
       "prepTitle": "For tomorrow's meal",
       "prepBody": "Tomorrow: {{recipes}}. If needed, remember to defrost or start a marinade this evening.",
-      "prepBodyPlain": "If needed, remember to defrost or start a marinade this evening for tomorrow's meal."
+      "prepBodyPlain": "If needed, remember to defrost or start a marinade this evening for tomorrow's meal.",
+      "seance": "Today's workout",
+      "seanceHint": "On training days, at {{heure}}, one hour before your usual workout.",
+      "seanceTitle": "Your workout today",
+      "seanceBody": "Workout planned at {{heure}}. Your program is waiting in Fitness.",
+      "pesee": "Morning weigh-in",
+      "peseeTitle": "Morning weigh-in",
+      "peseeBody": "Log today's weight in a few seconds."
     },
     "nav": {
       "week": "My week",
@@ -3413,7 +3420,26 @@
       "prog_rest_shoulders": "Rest recommended, your shoulders are still recovering, {{h}} h",
       "prog_rest_arms": "Rest recommended, your arms are still recovering, {{h}} h",
       "prog_rest_core": "Rest recommended, your abs are still recovering, {{h}} h",
-      "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h"
+      "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h",
+      "reposFiniTitre": "Rest is over",
+      "reposFiniTexte": "Let's go: time for your next set.",
+      "seancePour": "{{prenom}}'s workout",
+      "export_grp": "My data",
+      "export_titre": "Export my workouts and tracking",
+      "export_aide": "CSV table to share or save: workouts, weight, water, sleep, mood, calories.",
+      "export_seances": "Workouts",
+      "export_suivi": "Tracking",
+      "export_date": "Date",
+      "export_seance": "Workout",
+      "export_duree": "Duration (min)",
+      "export_series": "Sets",
+      "export_volume": "Volume (kg)",
+      "export_poids": "Weight (kg)",
+      "export_eau": "Water (glasses)",
+      "export_sommeil": "Sleep (h)",
+      "export_humeur": "Mood (1 to 5)",
+      "export_kcal": "Calories",
+      "export_faite": "Workout done (min)"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3737,7 +3763,10 @@
       "serie_other": "successful days in a row",
       "seancesN_one": "{{n}} workout",
       "seancesN_other": "{{n}} workouts",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Type your weight",
+      "toutLePlanMange": "Ate the whole day's plan",
+      "commeHier": "Same as yesterday"
     },
     "demander": {
       "titre": "Ask",
@@ -3868,7 +3897,12 @@
       "reinitConfirmTexte": "The tracking, Muscu profile, program and sessions of {{prenom}} will be erased. The other people and your household are not affected. This cannot be undone.",
       "reinitOk": "Reset",
       "reinitErreur": "The reset could not be completed. Please try again.",
-      "reinitNote": "Once reset, another person is no longer tracked; you can add them again."
+      "reinitNote": "Once reset, another person is no longer tracked; you can add them again.",
+      "finAboTitre": "Your Pearl One subscription has ended",
+      "finAboTexte": "{{prenoms}}'s tracking is now read only. Weigh-ins, meals, workouts, measurements and photos stay visible and saved, nothing is deleted.",
+      "finAboReactiver": "To edit this tracking again, reactivate Pearl One: everything picks up where you left off.",
+      "finAboBouton": "Reactivate Pearl One",
+      "finAboCompris": "Got it"
     },
     "viral": {
       "shareWeek": "Share my week",

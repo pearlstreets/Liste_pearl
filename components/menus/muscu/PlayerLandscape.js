@@ -43,6 +43,7 @@ import {
 } from '../../../services/muscuAudio';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
+import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
 // Cibles tactiles d'au moins 44 px pour les boutons de 34 à 38 px de haut.
@@ -84,7 +85,7 @@ export default function PlayerLandscape({
 }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { active, setActive, exName, t, fmt, log } = useMuscu();
+  const { active, setActive, exName, t, fmt, log, prenom } = useMuscu();
   const activeRef = useRef(active);
   activeRef.current = active;
   const startedAt = active ? active.startedAt : 0;
@@ -319,6 +320,20 @@ export default function PlayerLandscape({
     return () => clearInterval(id);
   }, [phase, rest.end]);
 
+  // Fin du repos notifiée écran verrouillé : programmée au début du repos, reprogrammée avec « +15 s »,
+  // annulée quand on passe le repos, à sa fin ou en quittant le lecteur.
+  const restDue = phase === 'rest' ? rest.end : 0;
+  useEffect(() => {
+    if (restDue)
+      programmerFinRepos(restDue, {
+        title: t('muscu.reposFiniTitre'),
+        body: t('muscu.reposFiniTexte'),
+      });
+    else annulerFinRepos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restDue]);
+  useEffect(() => () => void annulerFinRepos(), []);
+
   // Légère respiration de l'athlète pendant l'effort.
   const bob = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -416,6 +431,12 @@ export default function PlayerLandscape({
               <View style={s.workRow}>
                 {/* Colonne de gauche : série en cours, étape suivante, exercice suivant */}
                 <View style={s.left}>
+                  {/* Séance d'une autre personne que la principale : son prénom. */}
+                  {prenom ? (
+                    <Text style={s.pour} numberOfLines={1}>
+                      {t('muscu.seancePour', { prenom })}
+                    </Text>
+                  ) : null}
                   <View style={s.tileNow}>
                     <View style={s.tileHead}>
                       <View style={s.icoNow}>
@@ -685,6 +706,7 @@ const s = creerStyles(() => ({
   body: { flex: 1, paddingTop: 16, paddingBottom: 16 },
   workRow: { flex: 1, flexDirection: 'row' },
   left: { width: 196, marginRight: 16 },
+  pour: { ...TYPO.boutonPetit, color: A.muted, marginBottom: ESPACE.xs },
   tileNow: {
     backgroundColor: A.greenMid,
     borderRadius: RAYON.carte,

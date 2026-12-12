@@ -99,6 +99,8 @@ describe('réglages', () => {
       plan: { on: false, weekday: 6, hour: 10, minute: 0 },
       shop: { on: false, weekday: 5, hour: 10, minute: 0 },
       prep: { on: false },
+      seance: { on: false },
+      pesee: { on: false, hour: 7, minute: 30 },
     });
   });
 
@@ -393,6 +395,41 @@ describe('programmation', () => {
     mockReponse({ notification: { request: { identifier: 'x', content: { data: {} } } } });
     mockReponse(null);
     expect(service.hasPendingMenuReminder()).toBe(false);
+  });
+});
+
+describe('fin du repos Muscu', () => {
+  beforeEach(() => {
+    service._resetMenuRemindersForTests();
+    mockCal.clear();
+    mockPerm = { status: 'granted', granted: true };
+    jest.clearAllMocks();
+  });
+
+  it('programme la fin du repos, la reprogramme quand on ajoute du temps, puis l’annule', async () => {
+    const fin = Date.now() + 90000;
+    await service.programmerFinRepos(fin, { title: 'Repos terminé', body: 'Série suivante' });
+    const n = mockCal.get(service.REPOS_NOTIF_ID);
+    expect(n.trigger).toMatchObject({ type: 'date', channelId: 'menus-rappels' });
+    expect(n.trigger.date.getTime()).toBe(fin);
+    expect(n.content).toMatchObject({ title: 'Repos terminé', data: { muscuRepos: true } });
+    await service.programmerFinRepos(fin + 15000, { title: 'a', body: 'b' });
+    expect([...mockCal.keys()]).toEqual([service.REPOS_NOTIF_ID]);
+    expect(mockCal.get(service.REPOS_NOTIF_ID).trigger.date.getTime()).toBe(fin + 15000);
+    await service.annulerFinRepos();
+    expect(mockCal.size).toBe(0);
+  });
+
+  it('rien pour un repos déjà fini, ni sans permission ; jamais touchée par les rappels', async () => {
+    await service.programmerFinRepos(Date.now() + 1000);
+    expect(mockCal.size).toBe(0);
+    mockPerm = { status: 'denied', granted: false, canAskAgain: false };
+    await service.programmerFinRepos(Date.now() + 60000);
+    expect(mockCal.size).toBe(0);
+    mockPerm = { status: 'granted', granted: true };
+    await service.programmerFinRepos(Date.now() + 60000);
+    await service.refreshMenuReminders();
+    expect(mockCal.has(service.REPOS_NOTIF_ID)).toBe(true);
   });
 });
 

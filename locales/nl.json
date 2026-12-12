@@ -1234,7 +1234,14 @@
       "shopBody": "U vindt uw boodschappenlijst bij Menu's.",
       "prepTitle": "Voor de maaltijd van morgen",
       "prepBody": "Morgen: {{recipes}}. Denk er zo nodig aan vanavond iets te ontdooien of een marinade te maken.",
-      "prepBodyPlain": "Denk er zo nodig aan vanavond voor de maaltijd van morgen iets te ontdooien of een marinade te maken."
+      "prepBodyPlain": "Denk er zo nodig aan vanavond voor de maaltijd van morgen iets te ontdooien of een marinade te maken.",
+      "seance": "Training van vandaag",
+      "seanceHint": "Op trainingsdagen om {{heure}}, een uur voor je gebruikelijke training.",
+      "seanceTitle": "Je training van vandaag",
+      "seanceBody": "Training gepland om {{heure}}. Je programma wacht in Fitness.",
+      "pesee": "Ochtendweging",
+      "peseeTitle": "Ochtendweging",
+      "peseeBody": "Noteer je gewicht van vandaag in een paar seconden."
     },
     "nav": {
       "week": "Mijn week",
@@ -3411,7 +3418,26 @@
       "prog_rest_shoulders": "Rust aanbevolen, uw schouders herstellen nog, {{h}} u",
       "prog_rest_arms": "Rust aanbevolen, uw armen herstellen nog, {{h}} u",
       "prog_rest_core": "Rust aanbevolen, uw buikspieren herstellen nog, {{h}} u",
-      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u"
+      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u",
+      "reposFiniTitre": "Rust voorbij",
+      "reposFiniTexte": "Daar gaan we: tijd voor de volgende set.",
+      "seancePour": "Training van {{prenom}}",
+      "export_grp": "Mijn gegevens",
+      "export_titre": "Mijn trainingen en voortgang exporteren",
+      "export_aide": "CSV-tabel om te delen of op te slaan: trainingen, gewicht, water, slaap, stemming, calorieën.",
+      "export_seances": "Trainingen",
+      "export_suivi": "Voortgang",
+      "export_date": "Datum",
+      "export_seance": "Training",
+      "export_duree": "Duur (min)",
+      "export_series": "Sets",
+      "export_volume": "Volume (kg)",
+      "export_poids": "Gewicht (kg)",
+      "export_eau": "Water (glazen)",
+      "export_sommeil": "Slaap (u)",
+      "export_humeur": "Stemming (1 tot 5)",
+      "export_kcal": "Calorieën",
+      "export_faite": "Training gedaan (min)"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -3735,7 +3761,10 @@
       "serie_other": "geslaagde dagen op rij",
       "seancesN_one": "{{n}} training",
       "seancesN_other": "{{n}} trainingen",
-      "cm": "cm"
+      "cm": "cm",
+      "taperPoids": "Gewicht intypen",
+      "toutLePlanMange": "Hele dagplan gegeten",
+      "commeHier": "Zoals gisteren"
     },
     "demander": {
       "titre": "Vragen",
@@ -3866,7 +3895,12 @@
       "reinitConfirmTexte": "De tracking, het Muscu-profiel, het programma en de trainingen van {{prenom}} worden gewist. De andere personen en uw huishouden blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
       "reinitOk": "Resetten",
       "reinitErreur": "Het resetten is niet gelukt. Probeer het opnieuw.",
-      "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen."
+      "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen.",
+      "finAboTitre": "Je Pearl One abonnement is gestopt",
+      "finAboTexte": "De voortgang van {{prenoms}} is nu alleen-lezen. Wegingen, maaltijden, trainingen, maten en foto's blijven zichtbaar en bewaard, er wordt niets gewist.",
+      "finAboReactiver": "Om de voortgang weer te bewerken, activeer je Pearl One opnieuw: alles gaat verder waar je gebleven was.",
+      "finAboBouton": "Pearl One opnieuw activeren",
+      "finAboCompris": "Begrepen"
     },
     "viral": {
       "shareWeek": "Mijn week delen",
