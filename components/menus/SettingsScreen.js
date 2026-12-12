@@ -10,6 +10,7 @@ import RemindersSection from './RemindersSection';
 import { askResetAll } from './Sheets';
 import PrivacySection from './PrivacySection';
 import InviteSection from './InviteSection';
+import SanteSection from './SanteSection';
 import ReinitPersonnes from './personnes/ReinitPersonne';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync';
@@ -132,6 +133,7 @@ export default function SettingsScreen({ onClose }) {
           <RemindersSection />
         </Bloc>
         <InviteSection />
+        <SanteSection />
         <Bloc titre={t('settings.blocData')}>
           <PrivacySection connected={!!(sync && sync.connected)} />
           <ReinitPersonnes />
