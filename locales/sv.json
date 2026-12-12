@@ -3908,6 +3908,15 @@
       "noneAny": "Ingen annan rätt i veckan att byta",
       "planned": "Planerad {{day}} {{slot}}",
       "hint": "Kvällens rätt tar dess plats."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} sparat den här veckan",
+      "detail": "Hemlagat: ~{{maison}}/pers., mot ~{{dehors}} ute",
+      "infoTitre": "Så beräknas det",
+      "info1": "Varje måltid lagad hemma jämförs med en måltid ute, för ~{{dehors}} per person.",
+      "info2": "Kostnaden för dina måltider är den uppskattade för veckan. Frukostar och fria måltider räknas inte, rester gör det.",
+      "info3": "Summan begränsas till {{plafond}} per vecka.",
+      "infoNote": "Detta är en ungefärlig uppskattning, inte en uppmätt utgift."
     }
   },
   "counts": {

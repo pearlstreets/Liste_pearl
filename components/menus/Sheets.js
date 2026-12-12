@@ -17,6 +17,7 @@ import { PrimaryButton, GhostButton, Empty, Stepper } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { BudgetCard } from './ProfileForms';
+import { PRIX_REPAS_DEHORS_PAR_PERS, PLAFOND_SEMAINE } from '../../lib/menus/economie';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
@@ -106,6 +107,28 @@ export const BudgetSheet = memo(function BudgetSheet({ onClose }) {
       <TexteEquilibre style={s.title}>{t('week.budget')}</TexteEquilibre>
       <BudgetCard profile={profile} onChange={updateProfile} style={{ marginTop: 12 }} />
       <View style={{ marginTop: 16 }}>
+        <PrimaryButton label={t('common.close')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
+/** Économie estimée de Ma semaine : la méthode en 3 lignes, et le rappel que c'est une estimation indicative. */
+export const EconomieSheet = memo(function EconomieSheet({ onClose }) {
+  const t = useT();
+  const { lang } = useMenus();
+  const dehors = formatEur(PRIX_REPAS_DEHORS_PAR_PERS, lang);
+  const plafond = formatEur(PLAFOND_SEMAINE, lang);
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>{t('economie.infoTitre')}</TexteEquilibre>
+      <View style={{ marginTop: 12, gap: 8 }}>
+        <TexteEquilibre style={s.ecoLigne}>{t('economie.info1', { dehors })}</TexteEquilibre>
+        <TexteEquilibre style={s.ecoLigne}>{t('economie.info2')}</TexteEquilibre>
+        <TexteEquilibre style={s.ecoLigne}>{t('economie.info3', { plafond })}</TexteEquilibre>
+      </View>
+      <TexteEquilibre style={[s.sub, { marginTop: 12 }]}>{t('economie.infoNote')}</TexteEquilibre>
+      <View style={{ marginTop: 4 }}>
         <PrimaryButton label={t('common.close')} onPress={onClose} />
       </View>
     </Sheet>
@@ -521,6 +544,7 @@ const s = creerStyles(() => ({
   },
   title: { fontSize: 20, fontWeight: '700', color: T.ink },
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
+  ecoLigne: { fontSize: 15, color: T.ink, lineHeight: 21 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },

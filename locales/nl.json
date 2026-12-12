@@ -3910,6 +3910,15 @@
       "noneAny": "Geen ander gerecht deze week om te ruilen",
       "planned": "Gepland {{day}} {{slot}}",
       "hint": "Het gerecht van vanavond neemt zijn plaats in."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} bespaard deze week",
+      "detail": "Thuis eten: ~{{maison}}/pers., tegen ~{{dehors}} buiten de deur",
+      "infoTitre": "Zo wordt het geschat",
+      "info1": "Elke thuis gekookte maaltijd wordt vergeleken met een maaltijd buiten de deur, à ~{{dehors}} per persoon.",
+      "info2": "De kosten van je maaltijden zijn de geschatte kosten voor de week. Ontbijt en vrije maaltijden tellen niet mee, restjes wel.",
+      "info3": "Het totaal is begrensd op {{plafond}} per week.",
+      "infoNote": "Dit is een indicatieve schatting, geen gemeten uitgave."
     }
   },
   "counts": {

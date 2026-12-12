@@ -3912,6 +3912,15 @@
       "noneAny": "No other dish this week to swap",
       "planned": "Planned {{day}} {{slot}}",
       "hint": "Tonight's dish will take its place."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} saved this week",
+      "detail": "Home meals: ~{{maison}}/person, vs ~{{dehors}} eating out",
+      "infoTitre": "How it's estimated",
+      "info1": "Each meal cooked at home is compared with a meal eaten out, at ~{{dehors}} per person.",
+      "info2": "Your meal cost is the one estimated for the week. Breakfasts and free meals don't count, leftovers do.",
+      "info3": "The total is capped at {{plafond}} per week.",
+      "infoNote": "This is an indicative estimate, not a measured expense."
     }
   },
   "counts": {

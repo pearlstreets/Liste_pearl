@@ -3943,6 +3943,15 @@
       "noneAny": "Ningún otro plato de la semana para cambiar",
       "planned": "Previsto {{day}} {{slot}}",
       "hint": "El plato de esta noche ocupará su lugar."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} ahorrados esta semana",
+      "detail": "Comida en casa: ~{{maison}}/pers., frente a ~{{dehors}} fuera",
+      "infoTitre": "Cómo se estima",
+      "info1": "Cada comida cocinada en casa se compara con una comida fuera, a ~{{dehors}} por persona.",
+      "info2": "El coste de tus comidas es el estimado para la semana. Los desayunos y las comidas libres no cuentan, las sobras sí.",
+      "info3": "El total tiene un tope de {{plafond}} por semana.",
+      "infoNote": "Es una estimación orientativa, no un gasto medido."
     }
   },
   "counts": {

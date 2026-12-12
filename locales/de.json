@@ -3908,6 +3908,15 @@
       "noneAny": "Kein anderes Gericht der Woche zum Tauschen",
       "planned": "Geplant {{day}} {{slot}}",
       "hint": "Das Gericht von heute Abend nimmt seinen Platz ein."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} diese Woche gespart",
+      "detail": "Zu Hause: ~{{maison}}/Pers., statt ~{{dehors}} auswärts",
+      "infoTitre": "So wird geschätzt",
+      "info1": "Jede zu Hause gekochte Mahlzeit wird mit einer Mahlzeit auswärts verglichen, zu ~{{dehors}} pro Person.",
+      "info2": "Die Kosten Ihrer Mahlzeiten sind die für die Woche geschätzten. Frühstück und freie Mahlzeiten zählen nicht, Reste schon.",
+      "info3": "Die Summe ist auf {{plafond}} pro Woche begrenzt.",
+      "infoNote": "Dies ist eine Richtschätzung, keine gemessene Ausgabe."
     }
   },
   "counts": {
