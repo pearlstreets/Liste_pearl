@@ -388,9 +388,9 @@ export default function ModaleAdresses({
             <>
               {rendreListe()}
               <View style={profStyles.addrFooter}>
-                <TouchableOpacity activeOpacity={0.9} onPress={ouvrirAjout} style={profStyles.primaryBtn}>
-                  <Ionicons name="add" size={18} color={MARCHE.ink} />
-                  <Text numberOfLines={1} style={profStyles.primaryBtnTxt}>{t('profile.addrAdd', 'Ajouter une adresse')}</Text>
+                <TouchableOpacity activeOpacity={0.9} onPress={ouvrirAjout} style={[profStyles.primaryBtn, profStyles.boutonPlein]} accessibilityRole="button">
+                  <Ionicons name="add" size={18} color={MARCHE.blanc} />
+                  <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, profStyles.boutonPleinTxt]}>{t('profile.addrAdd', 'Ajouter une adresse')}</Text>
                 </TouchableOpacity>
               </View>
             </>

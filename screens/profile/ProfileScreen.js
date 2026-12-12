@@ -24,6 +24,7 @@ import LegalLinks from "./LegalLinks";
 import RowReglage from "./RowReglage";
 import { useDemandesPartage } from "../list/DemandesPartage";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import { connexionPearlStreetsDisponible } from "../../services/connexionPearlStreets";
 import CartePearlOne from "./CartePearlOne";
 import SqueletteProfil from "../../components/ui/squelettes/SqueletteProfil";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
@@ -38,8 +39,10 @@ import CarteErreur from "./modales/CarteErreur";
 import { adresseParDefaut, adresseInscription } from "./modales/adresseLogique";
 import { doitRecharger, toutCharger } from "./modales/chargement";
 
-// Le Profil ne garde que le compte. Les commandes vivent dans Acheter > Panier >
-// Mes commandes, les favoris dans Acheter, les demandes de partage dans Ma liste :
+// Profil rangé en groupes : Mes achats (commandes, favoris, Pearl One),
+// Mon compte (adresse, paiement, partage de listes), Préférences, puis Plus
+// (livreur, pages légales). Les commandes vivent dans Acheter > Panier > Mes
+// commandes, les favoris dans Acheter, les demandes de partage dans Ma liste :
 // les lignes du Profil ouvrent l'onglet par un lien typé (navigationInterne.js),
 // l'ancien évènement d'ouverture restant émis en secours. Noms gardés ici pour
 // les anciens importeurs.
@@ -89,6 +92,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const [, setDriverCountryState] = React.useState('FR');
   const [, setDriverEarnings] = React.useState({ total_year: 0, remaining: 3000, limit: 3000 });
   const [, setDriverBlocked] = React.useState(false);
+  // Bouton « Continuer avec Pearl Streets » présent : il devient l'action
+  // principale de l'invité, « Se connecter » passe en bouton secondaire.
+  const [psDisponible] = React.useState(() => {
+    try { return connexionPearlStreetsDisponible(); } catch { return false; }
+  });
 
   // --- Une seule fenêtre à la fois (iOS n'empile pas deux Modal) ---
   // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur'.
@@ -281,6 +289,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   }, [navigation, t]);
   const ouvrirCommandes = React.useCallback(() => ouvrir('commandes'), [ouvrir]);
   const ouvrirFavoris = React.useCallback(() => ouvrir('favoris'), [ouvrir]);
+  // Ligne d'un compte touchée sans connexion : la page de connexion.
+  const demanderConnexion = React.useCallback(() => DeviceEventEmitter.emit('OPEN_AUTH'), []);
   const ouvrirPartage = React.useCallback(() => ouvrir('partage'), [ouvrir]);
   const ouvrirEdition = React.useCallback(() => ouvrirFeuille('edition'), [ouvrirFeuille]);
   const ouvrirPaiement = React.useCallback(() => ouvrirFeuille('paiement'), [ouvrirFeuille]);
@@ -421,6 +431,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
 
   const p = profile || {};
   const nomComplet = (p.prenom || '') + ' ' + (p.nom || '');
+  // Sans prénom ni nom : le pseudo, sinon l'e-mail (jamais une ligne vide).
+  const nomAffiche = nomComplet.trim() || (p.pseudo ? '@' + p.pseudo : '') || p.email || '';
   const initials = (p.prenom || p.nom || '').trim().charAt(0).toUpperCase();
   // Anneau de l'avatar : bleu tant qu'aucune commande.
   const statusRingColor = (nbCommandes === 0) ? THEME.info : BRAND;
@@ -433,7 +445,6 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
     <SafeAreaView style={profStyles.screen} edges={['top']}>
       <View style={profStyles.header}>
         <Text style={profStyles.title}>{t('tabs.profile')}</Text>
-        {isAuth ? <Text style={profStyles.subtitle}>{nomComplet}</Text> : null}
       </View>
       <ScrollView
         contentContainerStyle={{ paddingBottom: 28 }}
@@ -443,7 +454,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       >
         {!isAuth ? (
           <>
-            {/* Invité : se connecter (action principale) ou créer un compte, puis Pearl One */}
+            {/* Invité : une action principale (Pearl Streets, sinon Se connecter), puis le lien d'inscription */}
             <View style={profStyles.guestHero}>
               <View style={profStyles.guestHeroIcon}>
                 <Ionicons name="person-circle-outline" size={54} color={MARCHE.ink} />
@@ -451,26 +462,27 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               <TexteEquilibre style={profStyles.guestHeroTitle}>{t('profile.guestTitle', 'Vous n\'êtes pas connecté')}</TexteEquilibre>
               <TexteEquilibre style={profStyles.guestHeroHint}>{t('profile.guestHint', 'Connectez-vous pour gérer votre profil, vos commandes et la livraison.')}</TexteEquilibre>
               <BoutonPearlStreets style={{ alignSelf: 'stretch', marginTop: 16 }} />
-              <TouchableOpacity activeOpacity={0.85} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH')} style={profStyles.guestHeroBtn} accessibilityRole="button">
-                <Ionicons name="log-in-outline" size={18} color={MARCHE.blanc} />
-                <Text numberOfLines={1} style={profStyles.guestHeroBtnTxt}>{t('auth.loginBtn', 'Se connecter')}</Text>
+              <TouchableOpacity activeOpacity={0.85} onPress={demanderConnexion} style={psDisponible ? profStyles.guestHeroBtnAlt : profStyles.guestHeroBtn} accessibilityRole="button">
+                <Ionicons name="log-in-outline" size={18} color={psDisponible ? MARCHE.ink : MARCHE.blanc} />
+                <Text numberOfLines={1} style={psDisponible ? profStyles.guestHeroBtnAltTxt : profStyles.guestHeroBtnTxt}>{t('auth.loginBtn', 'Se connecter')}</Text>
               </TouchableOpacity>
-              <TouchableOpacity activeOpacity={0.85} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH', { signup: true })} style={profStyles.guestHeroBtnAlt} accessibilityRole="button">
-                <Ionicons name="person-add-outline" size={18} color={MARCHE.ink} />
-                <Text numberOfLines={1} style={profStyles.guestHeroBtnAltTxt}>{t('auth.signupBtn', 'Créer un compte')}</Text>
+              <TouchableOpacity activeOpacity={0.7} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH', { signup: true })} style={profStyles.guestHeroLien} accessibilityRole="button"
+                hitSlop={{ top: 6, bottom: 6, left: 8, right: 8 }}>
+                <Text style={profStyles.guestHeroLienTxt}>
+                  {t('auth.noAccountPearl', 'Pas de compte ? ')}
+                  <Text style={profStyles.guestHeroLienFort}>{t('auth.signupBtn', "S'inscrire")}</Text>
+                </Text>
               </TouchableOpacity>
             </View>
-            <CartePearlOne />
           </>
         ) : (
           <>
             {erreurProfil ? (
               <CarteErreur texte={t('profile.chargementErreur', 'Impossible de charger votre profil. Vérifiez votre connexion.')} onReessayer={actualiser} />
             ) : null}
-            {/* Carte identité : un toucher ouvre « Modifier le profil », l'avatar change la photo */}
+            {/* Carte identité : l'avatar change la photo, le bouton ouvre « Modifier le profil » */}
             {!profilConnu ? <SqueletteProfil style={profStyles.profileCard} /> : (
-              <TouchableOpacity activeOpacity={0.9} onPress={ouvrirEdition} style={profStyles.profileCard}
-                accessibilityRole="button" accessibilityLabel={`${nomComplet.trim()}, ${t('profile.editProfile')}`}>
+              <View style={profStyles.profileCard}>
                 <TouchableOpacity onPress={pickPhoto} activeOpacity={0.8} style={profStyles.avatarWrap}
                   accessibilityRole="button" accessibilityLabel={t('profile.photoPermissionTitle', 'Photo')}>
                   <View style={[profStyles.avatar, { borderColor: statusRingColor }]}>
@@ -484,21 +496,19 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                     <Ionicons name="camera" size={14} color={MARCHE.ink} />
                   </View>
                 </TouchableOpacity>
-                <Text numberOfLines={1} style={profStyles.profileName}>{nomComplet}</Text>
-                {p.pseudo ? <Text numberOfLines={1} style={profStyles.profileHandle}>@{p.pseudo}</Text> : null}
+                {nomAffiche ? <Text numberOfLines={1} style={profStyles.profileName}>{nomAffiche}</Text> : null}
+                {p.pseudo && nomComplet.trim() ? <Text numberOfLines={1} style={profStyles.profileHandle}>@{p.pseudo}</Text> : null}
                 <TouchableOpacity activeOpacity={0.85} onPress={ouvrirEdition} style={profStyles.editBtn} accessibilityRole="button">
                   <Ionicons name="create-outline" size={16} color={THEME.brandDark} />
                   <Text numberOfLines={1} style={profStyles.editBtnTxt}>{t('profile.editProfile')}</Text>
                 </TouchableOpacity>
-              </TouchableOpacity>
+              </View>
             )}
 
             {/* Statut de vérification (compte pro) */}
             {p.role === 'professionaluser' && (
               <View style={profStyles.section}>
-                <View style={profStyles.sectionHeadRow}>
-                  <Text numberOfLines={1} style={profStyles.sectionTitle}>{t('profile.verificationStatus', 'Statut de vérification')}</Text>
-                </View>
+                <Text numberOfLines={1} style={profStyles.guestPrefTitle}>{t('profile.verificationStatus', 'Statut de vérification')}</Text>
                 {!p.isVerified && (
                   <View style={[profStyles.banner, profStyles.bannerWarn]}>
                     <Ionicons name="time-outline" size={20} color={ETATS.alerte.texte} />
@@ -542,31 +552,33 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               </View>
             )}
 
-            {/* Mon compte : adresse, paiement, commandes, Pearl One */}
-            <View style={profStyles.section}>
-              <Text style={profStyles.guestPrefTitle}>{t('profile.groupeCompte', 'Mon compte')}</Text>
-              <View style={profStyles.settingsCard}>
-                <RowReglage icone="location-outline" libelle={t('profile.deliveryAddress')} valeur={valeurAdresse} onPress={ouvrirAdresses} separateur />
-                <RowReglage icone="card-outline" libelle={t('cart.paymentMethods', 'Moyens de paiement')} valeur={t('cart.paymentMethodsHint', 'Vos cartes pour payer')} valeurEquilibree onPress={ouvrirPaiement} separateur />
-                <RowReglage icone="receipt-outline" libelle={t('profile.myOrders', 'Mes commandes')} valeur={t('profile.myOrdersHint', 'Suivez et retrouvez vos commandes')} valeurEquilibree onPress={ouvrirCommandes} separateur />
-                <CartePearlOne integre connecte />
-              </View>
-            </View>
           </>
         )}
 
-        {/* Mes listes : favoris (sans compte, stockés sur l'appareil), partage de listes */}
+        {/* Mes achats : commandes (connexion demandée sans compte), favoris (gardés
+            sur l'appareil, sans compte), Pearl One et la cagnotte */}
         <View style={profStyles.section}>
-          <Text style={profStyles.guestPrefTitle}>{t('profile.groupeListes', 'Mes listes')}</Text>
+          <Text style={profStyles.guestPrefTitle}>{t('profile.groupeAchats', 'Mes achats')}</Text>
           <View style={profStyles.settingsCard}>
-            <RowReglage icone="heart-outline" libelle={t('tabs.favorites')} valeur={t('favorites.manageHint', 'Vos boutiques et produits favoris')} valeurEquilibree onPress={ouvrirFavoris} separateur={!!isAuth} />
-            {isAuth ? (
+            <RowReglage icone="receipt-outline" libelle={t('profile.myOrders', 'Mes commandes')} valeur={t('profile.myOrdersHint', 'Suivez et retrouvez vos commandes')} valeurEquilibree onPress={isAuth ? ouvrirCommandes : demanderConnexion} separateur />
+            <RowReglage icone="heart-outline" libelle={t('tabs.favorites')} valeur={t('favorites.manageHint', 'Vos boutiques et produits favoris')} valeurEquilibree onPress={ouvrirFavoris} separateur />
+            <CartePearlOne integre connecte={!!isAuth} />
+          </View>
+        </View>
+
+        {/* Mon compte : adresse, paiement, partage de listes */}
+        {isAuth ? (
+          <View style={profStyles.section}>
+            <Text style={profStyles.guestPrefTitle}>{t('profile.groupeCompte', 'Mon compte')}</Text>
+            <View style={profStyles.settingsCard}>
+              <RowReglage icone="location-outline" libelle={t('profile.deliveryAddress')} valeur={valeurAdresse} onPress={ouvrirAdresses} separateur />
+              <RowReglage icone="card-outline" libelle={t('cart.paymentMethods', 'Moyens de paiement')} valeur={t('cart.paymentMethodsHint', 'Vos cartes pour payer')} valeurEquilibree onPress={ouvrirPaiement} separateur />
               <RowReglage icone="git-network-outline" libelle={t('profile.listShares', 'Partage de listes')}
                 valeur={nbDemandes > 0 ? t('counts.pendingRequests', { count: nbDemandes }) : t('profile.manageShares', 'Demandes reçues · utilisateurs bloqués')}
                 valeurEquilibree pastille={nbDemandes} onPress={ouvrirPartage} />
-            ) : null}
+            </View>
           </View>
-        </View>
+        ) : null}
 
         {/* Préférences : accessibles SANS connexion */}
         <View style={profStyles.section}>
@@ -578,9 +590,9 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
           </View>
         </View>
 
-        {/* Aide et légal : pages légales, et Devenir livreur pour un compte connecté */}
-        <LegalLinks apres={isAuth ? (
-          <RowReglage icone="bicycle" libelle={t('profile.becomeDriver', 'Devenir livreur')} valeur={t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')} valeurEquilibree onPress={ouvrirLivreur} />
+        {/* Plus : Devenir livreur (compte connecté) puis les pages légales */}
+        <LegalLinks titre={isAuth ? t('profile.groupePlus', 'Plus') : undefined} avant={isAuth ? (
+          <RowReglage icone="bicycle" libelle={t('profile.becomeDriver', 'Devenir livreur')} valeur={t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')} valeurEquilibree onPress={ouvrirLivreur} separateur />
         ) : null} />
 
         {isAuth ? (

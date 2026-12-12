@@ -1,7 +1,6 @@
 // Profil : ligne « Pearl One · dès X/mois » qui ouvre le pop-up des 3 formules.
 // Voir les formules ne demande pas de compte (plans/ est public) ; s'abonner se fait sur le site, connecté.
-// Sans connexion : carte seule sous le hero. Connecté (`integre`) : ligne du groupe
-// « Mon compte » ; le statut « Membre » n'apparaît que si le serveur l'a déjà donné
+// Avec ou sans compte : ligne (`integre`) du groupe « Mes achats » ; connecté, le statut « Membre » n'apparaît que si le serveur l'a déjà donné
 // (lireDroitsPearlOne, cache 6 h), sinon le prix de départ comme sans compte.
 // Connecté avec un solde de cagnotte Pearl Streets : une ligne « Ma cagnotte » sous Pearl One,
 // relue après chaque paiement (CAGNOTTE_CHANGE). Hors ligne ou solde nul : aucune ligne.

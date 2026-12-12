@@ -53,8 +53,9 @@ export default function ModaleLangue({ visible, onClose, onDismiss }) {
           />
           <SafeAreaView style={{ backgroundColor: THEME.bg }} edges={[]}>
             <View style={profStyles.sheetFooter}>
-              <TouchableOpacity activeOpacity={0.85} onPress={confirmer} style={[profStyles.primaryBtn, !enAttente && profStyles.primaryBtnDisabled]}>
-                <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
+              <TouchableOpacity activeOpacity={0.85} onPress={confirmer} style={[profStyles.primaryBtn, profStyles.boutonPlein, !enAttente && profStyles.primaryBtnDisabled]}
+                accessibilityRole="button" accessibilityState={{ disabled: !enAttente }}>
+                <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, profStyles.boutonPleinTxt, { marginLeft: 0 }]}>{t('profile.confirm')}</Text>
               </TouchableOpacity>
             </View>
           </SafeAreaView>

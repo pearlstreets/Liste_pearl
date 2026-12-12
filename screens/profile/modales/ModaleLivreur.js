@@ -124,9 +124,9 @@ export default function ModaleLivreur({ visible, onClose, onDismiss }) {
             })}
 
             <View style={profStyles.livreurCta}>
-              <TouchableOpacity activeOpacity={0.85} onPress={ouvrirApp} style={profStyles.primaryBtn}>
-                <Ionicons name="bicycle" size={18} color={MARCHE.ink} />
-                <Text numberOfLines={1} style={profStyles.primaryBtnTxt}>{t('profile.openDeliveryApp') || "Ouvrir l'app Pearl Delivery"}</Text>
+              <TouchableOpacity activeOpacity={0.85} onPress={ouvrirApp} style={[profStyles.primaryBtn, profStyles.boutonPlein]} accessibilityRole="button">
+                <Ionicons name="bicycle" size={18} color={MARCHE.blanc} />
+                <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, profStyles.boutonPleinTxt]}>{t('profile.openDeliveryApp') || "Ouvrir l'app Pearl Delivery"}</Text>
               </TouchableOpacity>
               <TexteEquilibre style={profStyles.legalNote}>
                 {t('profile.driverLegalNote') || "L'inscription se fait directement dans l'app Pearl Delivery. Vous pouvez choisir entre livreur particulier ou professionnel."}
