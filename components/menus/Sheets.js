@@ -186,7 +186,7 @@ function confirmManual(warning, t, onOk) {
 }
 
 /**
- * « Tout réinitialiser » : même confirmation depuis les réglages et depuis Ma semaine. Sur un compte, le texte dit que
+ * « Tout réinitialiser » (Réglages > Zone dangereuse). Sur un compte, le texte dit que
  * l'effacement part aussi sur le compte (`connected` absent : état de synchronisation lu ici).
  */
 export async function askResetAll({ t, resetAll, connected, onDone }) {
@@ -510,10 +510,7 @@ export const AddedSheet = memo(function AddedSheet({
   listName,
   onClose,
   onSeeList,
-  onCompare,
-  onSeeShopping,
   onBuy,
-  buying,
 }) {
   const t = useT();
   const st = result && result.status;
@@ -553,21 +550,19 @@ export const AddedSheet = memo(function AddedSheet({
         {!bad ? (
           <>
             <PrimaryButton icon="list" label={t('added.seeList')} onPress={onSeeList} />
-            <View style={{ height: 12 }} />
-            <PrimaryButton soft icon="pricetags" label={t('added.compareList')} onPress={onCompare} />
-            <TexteEquilibre style={s.hint}>{t('added.compareHint')}</TexteEquilibre>
+            {/* Un seul bouton d'achat : Acheter > Panier > À acheter, avec la source de ce qui vient d'être ajouté. */}
+            {onBuy ? (
+              <>
+                <View style={{ height: 12 }} />
+                <PrimaryButton
+                  soft
+                  icon="storefront-outline"
+                  label={t('courses.acheterIngredients')}
+                  onPress={onBuy}
+                />
+              </>
+            ) : null}
           </>
-        ) : null}
-        {/* Facultatifs (Ma semaine) : les deux suites de l'ajout, auparavant sous le bouton du bas. */}
-        {onSeeShopping ? (
-          <GhostButton icon="basket-outline" label={t('week.reviewShopping')} onPress={onSeeShopping} />
-        ) : null}
-        {onBuy ? (
-          <GhostButton
-            icon="storefront-outline"
-            label={buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
-            onPress={buying ? undefined : onBuy}
-          />
         ) : null}
         <GhostButton label={t('common.close')} onPress={onClose} />
       </View>

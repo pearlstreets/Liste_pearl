@@ -63,7 +63,6 @@ describe('ecran Ma semaine : convives et bandeau', () => {
       buy: true,
       share: true,
       shared: true,
-      reset: true,
     };
     expect(menuSemaineCles(tout)).toEqual([
       'month',
@@ -75,20 +74,30 @@ describe('ecran Ma semaine : convives et bandeau', () => {
       'shared',
       'settings',
       'regenerate',
-      'reset',
     ]);
     // sans semaine : ni courses, ni achat, ni partage, ni recomposition ; reglages toujours la
-    expect(menuSemaineCles({ ...tout, plan: false })).toEqual([
-      'month',
-      'batch',
-      'express',
-      'shared',
-      'settings',
-      'reset',
-    ]);
-    // une seule occurrence de « Tout reinitialiser »
-    expect(menuSemaineCles(tout).filter((k) => k === 'reset')).toHaveLength(1);
+    expect(menuSemaineCles({ ...tout, plan: false })).toEqual(['month', 'batch', 'express', 'shared', 'settings']);
+    // « Tout reinitialiser » n'est plus dans le ⋯ (seulement Reglages > Zone dangereuse), meme demande
+    expect(menuSemaineCles({ ...tout, reset: true })).not.toContain('reset');
     expect(menuSemaineCles(null)).toEqual(['settings']);
+  });
+
+  test('fin d ajout : « Voir ma liste » et un seul bouton d achat vers Acheter (source selon ce qui a ete ajoute)', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const lire = (f) => fs.readFileSync(path.join(__dirname, '..', 'components', 'menus', f), 'utf8');
+    const sheets = lire('Sheets.js');
+    const added = sheets.slice(sheets.indexOf('export const AddedSheet'), sheets.indexOf('export const PickProductsSheet'));
+    expect(added).not.toMatch(/compareHint|compareList|onCompare|onSeeShopping|reviewShopping/);
+    expect(added).toMatch(/added\.seeList/);
+    expect(added.match(/courses\.acheterIngredients/g)).toHaveLength(1);
+    // Ma semaine : les menus de la semaine -> source Menus ; recette et Courses : Ma liste -> source Ma liste
+    expect(lire('WeekScreen.js')).toMatch(/segment: SEGMENT_COMPARER, source: SOURCE_MENUS/);
+    expect(lire('RecipeScreen.js')).toMatch(/segment: SEGMENT_COMPARER, source: SOURCE_LISTE/);
+    expect(lire('ShoppingScreen.js')).toMatch(/segment: SEGMENT_COMPARER, source: SOURCE_LISTE/);
+    // « Tout reinitialiser » reste dans Reglages > Zone dangereuse, avec la meme fonction
+    expect(lire('SettingsScreen.js')).toMatch(/askResetAll\(\{ t, resetAll/);
+    expect(lire('WeekScreen.js')).not.toMatch(/askResetAll/);
   });
 
   test('feuille ⋯ de la carte repas : convives, garder, accompagnement si utile, retirer', () => {

@@ -5,14 +5,13 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  DeviceEventEmitter,
   InteractionManager,
   useWindowDimensions,
   Alert,
   Share,
   BackHandler,
 } from 'react-native';
-import { prefillProducts, readMyLists, pendingLines } from '../../lib/menus/listBridge';
+import { readMyLists, pendingLines } from '../../lib/menus/listBridge';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import {
@@ -37,7 +36,6 @@ import {
   EconomieSheet,
   FeuilleActions,
   SidePickSheet,
-  askResetAll,
   guestsText,
 } from './Sheets';
 import { economieSemaine } from '../../lib/menus/economie';
@@ -49,7 +47,7 @@ import { promosReperees, nombreDeRepas } from '../../lib/menus/accueil';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
-import { allerA } from '../../app/onglets';
+import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_MENUS } from '../../app/onglets';
 import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/menus/acheterIngredients';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
 import { weekShareText, weekLink } from '../../lib/menus/partage';
@@ -77,7 +75,6 @@ export function menuSemaineCles(dispo = {}) {
   if (d.shared) out.push('shared');
   out.push('settings');
   if (d.plan) out.push('regenerate');
-  if (d.reset) out.push('reset');
   return out;
 }
 
@@ -481,14 +478,19 @@ export default function WeekScreen({
     }
   }, [buying, sending, m, pearlShops, navigation, t]);
 
-  const goList = async (screen) => {
+  const goList = (screen) => {
     setAdded(null);
     try {
-      if (screen === 'products') {
-        await prefillProducts();
-        DeviceEventEmitter.emit('PRODUCTS_RESET');
-      }
       allerA(navigation, screen);
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
+  };
+  // Fin d'ajout : ce sont les courses des menus de la semaine qui viennent d'être ajoutées, donc source Menus.
+  const goAcheter = () => {
+    setAdded(null);
+    try {
+      allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: SOURCE_MENUS, n: Date.now() });
     } catch {
       Alert.alert(t('added.err.error'));
     }
@@ -555,12 +557,6 @@ export default function WeekScreen({
       ? { icon: 'settings-outline', label: t('settings.title'), onPress: () => onOpenSettings('foyer') }
       : { icon: 'settings-outline', label: t('parcours.sheet.foyer'), onPress: () => setSettingsKind('foyer') },
     regenerate: { icon: 'refresh', label: t('week.regenerate'), onPress: askRegenerate },
-    reset: {
-      icon: 'trash-outline',
-      label: t('settings.reset'),
-      danger: true,
-      onPress: () => askResetAll({ t, resetAll: m.resetAll }),
-    },
   };
   const menuActions = menuSemaineCles({
     plan: !!plan,
@@ -571,7 +567,6 @@ export default function WeekScreen({
     buy: canBuy,
     share: hasMealsMenu,
     shared: !!onOpenShared,
-    reset: true,
   }).map((k) => ({ key: k, ...menuDefs[k] }));
   const plusAction = {
     key: 'plus',
@@ -1200,24 +1195,7 @@ export default function WeekScreen({
           listName={addedName}
           onClose={() => setAdded(null)}
           onSeeList={() => goList('myList')}
-          onCompare={() => goList('products')}
-          onSeeShopping={
-            onOpenShop
-              ? () => {
-                  setAdded(null);
-                  onOpenShop();
-                }
-              : undefined
-          }
-          onBuy={
-            canBuy
-              ? () => {
-                  setAdded(null);
-                  acheter();
-                }
-              : undefined
-          }
-          buying={buying}
+          onBuy={goAcheter}
         />
       ) : null}
       {menuSheet}

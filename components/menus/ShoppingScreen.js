@@ -402,7 +402,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     setAdded(null);
     try {
       if (screen === 'products') {
-        // Comparer : la source Ma liste d'Acheter, rechargée comme avant.
+        // Acheter > Panier > À acheter : les courses viennent d'entrer dans cette liste, donc source Ma liste
+        // (rechargée comme avant).
         await prefillProducts(listId);
         try {
           DeviceEventEmitter.emit('PRODUCTS_RESET');
@@ -855,7 +856,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           listName={listName}
           onClose={() => setAdded(null)}
           onSeeList={() => goList('myList')}
-          onCompare={() => goList('products')}
+          onBuy={() => goList('products')}
         />
       ) : null}
     </View>
