@@ -210,16 +210,20 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
           <BoutonSegment valeur={SEGMENT_BOUTIQUES} icone="storefront" libelle={t('tabs.shops')} on={segment === SEGMENT_BOUTIQUES} onChoisir={setSegment} />
           <BoutonSegment valeur={SEGMENT_PANIER} icone="bag-handle" libelle={libellePanier} on={segment === SEGMENT_PANIER} onChoisir={setSegment} />
         </View>
+      </View>
+      {/* Comparer : choix de la source à gauche, cœur des Favoris à droite. Dans Boutiques, les Favoris
+          sont une puce de la ligne des filtres ; dans le Panier, ils restent dans Comparer, Boutiques et Profil. */}
+      {surComparer ? (
+      <View style={styles.ligne2}>
+        <View style={styles.sources} accessibilityRole="tablist">
+          <Chip small icon="list" label={t('tabs.myList')} on={source === SOURCE_LISTE} onPress={() => setSource(SOURCE_LISTE)} />
+          <Chip small icon="restaurant-outline" label={t('tabs.menus')} on={source === SOURCE_MENUS} onPress={() => setSource(SOURCE_MENUS)} />
+        </View>
         <TouchableOpacity onPress={() => setFavVisible(true)} style={styles.favBtn}
           accessibilityRole="button" accessibilityLabel={t('tabs.favorites')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
           <Ionicons name="heart-outline" size={20} color={THEME.ink} />
         </TouchableOpacity>
       </View>
-      {surComparer ? (
-        <View style={styles.sources} accessibilityRole="tablist">
-          <Chip small icon="list" label={t('tabs.myList')} on={source === SOURCE_LISTE} onPress={() => setSource(SOURCE_LISTE)} />
-          <Chip small icon="restaurant-outline" label={t('tabs.menus')} on={source === SOURCE_MENUS} onPress={() => setSource(SOURCE_MENUS)} />
-        </View>
       ) : null}
       {montes[`${SEGMENT_COMPARER}:${SOURCE_LISTE}`] ? (
         <View style={[styles.pane, !(surComparer && source === SOURCE_LISTE) && styles.cache]}>
@@ -237,7 +241,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
       ) : null}
       {montes[SEGMENT_BOUTIQUES] ? (
         <View style={[styles.pane, segment !== SEGMENT_BOUTIQUES && styles.cache]}>
-          <ShopsScreen integre sansTitre masquerBarreLocale actif={segment === SEGMENT_BOUTIQUES} favTick={favTick} onOpenRayons={ouvrirRayons} />
+          <ShopsScreen integre sansTitre masquerBarreLocale actif={segment === SEGMENT_BOUTIQUES} favTick={favTick} onOpenRayons={ouvrirRayons} onOpenFavoris={() => setFavVisible(true)} />
         </View>
       ) : null}
       {montes[SEGMENT_PANIER] ? (
@@ -282,11 +286,12 @@ const styles = creerStyles(() => ({
   segTxt: { ...TYPO.boutonPetit, color: THEME.muted, flexShrink: 1 },
   segIcone: { marginRight: 6 },
   segTxtOn: { color: MARCHE.surAccent },
-  favBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 12 },
+  favBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
   pane: { flex: 1 },
   cache: { display: 'none' },
   // Choix de la source de Comparer : Ma liste ou Menus.
-  sources: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: TAILLES.marge, paddingTop: 4 },
+  ligne2: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 4, paddingBottom: 4 },
+  sources: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   // Barre « Voir le panier » sous l'écran : la zone sûre du bas est déjà comptée par la barre d'onglets.
   barrePanier: { height: TAILLES.bouton + 16, backgroundColor: THEME.bg },
 }));

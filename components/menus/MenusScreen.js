@@ -10,7 +10,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
 import { T, TAILLES } from './theme';
 import { ErrorBox } from './ui';
 import { useMenus } from './MenusContext';
@@ -194,7 +193,7 @@ function Inner({ navigation, route }) {
     return () => sub.remove();
   }, [focused, stack.length, tab, pop, home]);
 
-  // En-tête sur une seule ligne : les deux onglets (Ma semaine, Recettes), puis la roue des réglages à droite.
+  // En-tête : les deux onglets (Ma semaine, Recettes) sur toute la largeur. Les réglages sont dans le menu « ⋯ » de Ma semaine.
   // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
   const entete = (
     <View style={s.header}>
@@ -221,15 +220,6 @@ function Inner({ navigation, route }) {
           </TouchableOpacity>
         ))}
       </View>
-      <TouchableOpacity
-        onPress={() => push({ type: 'settings' })}
-        style={s.gear}
-        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-        accessibilityRole="button"
-        accessibilityLabel={t('settings.title')}
-      >
-        <Ionicons name="settings-outline" size={22} color={T.ink} />
-      </TouchableOpacity>
     </View>
   );
 
@@ -277,6 +267,7 @@ function Inner({ navigation, route }) {
             onOpenExpress={openExpress}
             onOpenShared={sharedWeeks.length ? openShared : null}
             onOpenMonth={openMonth}
+            onOpenSettings={() => push({ type: 'settings' })}
           />
         </View>
         {tab === 'discover' ? (
@@ -382,16 +373,4 @@ const s = creerStyles(() => ({
   },
   segOn: { backgroundColor: MARCHE.accent },
   segTxt: { ...TYPO.boutonPetit, color: T.muted },
-  // Roue alignée sur la marge du contenu (bord droit à 20 pt), comme un bouton de barre de navigation.
-  gear: {
-    marginTop: 4,
-    width: TAILLES.icone,
-    height: TAILLES.icone,
-    borderRadius: TAILLES.icone / 2,
-    backgroundColor: T.card,
-    borderWidth: 1,
-    borderColor: T.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 }));
