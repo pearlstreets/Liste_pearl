@@ -14,7 +14,9 @@
     "comparer": "Vergelijken"
   },
   "achats": {
-    "panier": "Mandje"
+    "panier": "Mandje",
+    "dansLePanier": "In je winkelmand",
+    "aAcheter": "Nog te kopen"
   },
   "listScreen": {
     "scan": "Scannen",
@@ -246,7 +248,9 @@
     "searchProductPlaceholder": "Zoek een product...",
     "noFavProducts": "Geen favoriete producten",
     "addProductHint": "Tik op het hartje van een product om het toe te voegen",
-    "addFromBuy": "Voeg ze toe via het tabblad Kopen"
+    "addFromBuy": "Voeg ze toe via het tabblad Kopen",
+    "introuvablesTitre": "Favorieten die niet meer in de buurt verkocht worden",
+    "introuvablesAide": "Winkels in de buurt bieden ze niet meer aan: verwijder ze hier als je wilt."
   },
   "profile": {
     "guestTitle": "U bent niet ingelogd",
@@ -3771,7 +3775,8 @@
       "seancesN_one": "{{n}} training",
       "seancesN_other": "{{n}} trainingen",
       "cm": "cm",
-      "monSuiviDuJour": "Mijn dagoverzicht"
+      "monSuiviDuJour": "Mijn dagoverzicht",
+      "revenirAuJour": "Terug naar {{jour}}"
     },
     "demander": {
       "titre": "Vragen",

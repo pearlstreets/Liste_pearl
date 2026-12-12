@@ -14,7 +14,9 @@
     "comparer": "比较"
   },
   "achats": {
-    "panier": "购物车"
+    "panier": "购物车",
+    "dansLePanier": "购物车中",
+    "aAcheter": "待购买"
   },
   "listScreen": {
     "scan": "扫描",
@@ -245,7 +247,9 @@
     "searchProductPlaceholder": "搜索商品...",
     "noFavProducts": "没有收藏的商品",
     "addProductHint": "点按商品上的爱心即可添加",
-    "addFromBuy": "请从“购买”标签页添加"
+    "addFromBuy": "请从“购买”标签页添加",
+    "introuvablesTitre": "附近已不再出售的收藏",
+    "introuvablesAide": "附近的店铺已不再提供这些商品，如有需要可在此移除。"
   },
   "profile": {
     "guestTitle": "您尚未登录",
@@ -3704,7 +3708,8 @@
       "seancesN_one": "{{n}} 次训练",
       "seancesN_other": "{{n}} 次训练",
       "cm": "厘米",
-      "monSuiviDuJour": "我的今日记录"
+      "monSuiviDuJour": "我的今日记录",
+      "revenirAuJour": "返回{{jour}}"
     },
     "demander": {
       "titre": "提问",

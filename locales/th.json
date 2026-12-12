@@ -14,7 +14,9 @@
     "comparer": "เปรียบเทียบ"
   },
   "achats": {
-    "panier": "ตะกร้า"
+    "panier": "ตะกร้า",
+    "dansLePanier": "ในตะกร้า",
+    "aAcheter": "ที่ต้องซื้อ"
   },
   "listScreen": {
     "scan": "สแกน",
@@ -245,7 +247,9 @@
     "searchProductPlaceholder": "ค้นหาสินค้า...",
     "noFavProducts": "ไม่มีสินค้าที่ชื่นชอบ",
     "addProductHint": "แตะรูปหัวใจบนสินค้าเพื่อเพิ่ม",
-    "addFromBuy": "เพิ่มได้จากแท็บ ซื้อ"
+    "addFromBuy": "เพิ่มได้จากแท็บ ซื้อ",
+    "introuvablesTitre": "รายการโปรดที่ไม่มีขายใกล้คุณแล้ว",
+    "introuvablesAide": "ร้านใกล้เคียงไม่มีจำหน่ายแล้ว ลบออกได้ที่นี่หากต้องการ"
   },
   "profile": {
     "guestTitle": "คุณยังไม่ได้เข้าสู่ระบบ",
@@ -3704,7 +3708,8 @@
       "seancesN_one": "{{n}} ครั้ง",
       "seancesN_other": "{{n}} ครั้ง",
       "cm": "ซม.",
-      "monSuiviDuJour": "บันทึกประจำวันของฉัน"
+      "monSuiviDuJour": "บันทึกประจำวันของฉัน",
+      "revenirAuJour": "กลับไปที่ {{jour}}"
     },
     "demander": {
       "titre": "ถาม",

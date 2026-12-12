@@ -14,7 +14,9 @@
     "comparer": "Compare"
   },
   "achats": {
-    "panier": "Cart"
+    "panier": "Cart",
+    "dansLePanier": "In your cart",
+    "aAcheter": "To buy"
   },
   "listScreen": {
     "scan": "Scan",
@@ -246,7 +248,9 @@
     "shops": "Shops",
     "products": "Products",
     "manageHint": "Your favorite shops and products",
-    "addFromBuy": "Add them from the Shop tab"
+    "addFromBuy": "Add them from the Shop tab",
+    "introuvablesTitre": "Favourites no longer sold near you",
+    "introuvablesAide": "Nearby shops no longer offer them: remove them here if you like."
   },
   "profile": {
     "guestTitle": "You're not logged in",
@@ -3773,7 +3777,8 @@
       "seancesN_one": "{{n}} workout",
       "seancesN_other": "{{n}} workouts",
       "cm": "cm",
-      "monSuiviDuJour": "My daily tracking"
+      "monSuiviDuJour": "My daily tracking",
+      "revenirAuJour": "Back to {{jour}}"
     },
     "demander": {
       "titre": "Ask",

@@ -14,7 +14,9 @@
     "comparer": "مقارنة"
   },
   "achats": {
-    "panier": "السلة"
+    "panier": "السلة",
+    "dansLePanier": "في السلة",
+    "aAcheter": "للشراء"
   },
   "listScreen": {
     "scan": "مسح ضوئي",
@@ -250,7 +252,9 @@
     "searchProductPlaceholder": "البحث عن منتج...",
     "noFavProducts": "لا توجد منتجات مفضلة",
     "addProductHint": "اضغطوا على أيقونة القلب في المنتج لإضافته",
-    "addFromBuy": "أضيفوها من تبويب شراء"
+    "addFromBuy": "أضيفوها من تبويب شراء",
+    "introuvablesTitre": "مفضلات لم تعد تُباع بالقرب منك",
+    "introuvablesAide": "لم تعد المتاجر القريبة تعرضها: يمكنك إزالتها من هنا."
   },
   "profile": {
     "guestTitle": "لم تسجّلوا الدخول",
@@ -4019,7 +4023,8 @@
       "seancesN_zero": "{{n}} تمرين",
       "seancesN_two": "{{n}} تمرينان",
       "cm": "سم",
-      "monSuiviDuJour": "متابعتي اليومية"
+      "monSuiviDuJour": "متابعتي اليومية",
+      "revenirAuJour": "العودة إلى {{jour}}"
     },
     "demander": {
       "titre": "اسأل",

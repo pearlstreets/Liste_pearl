@@ -14,7 +14,9 @@
     "comparer": "比較"
   },
   "achats": {
-    "panier": "カート"
+    "panier": "カート",
+    "dansLePanier": "カートの中",
+    "aAcheter": "買うもの"
   },
   "listScreen": {
     "scan": "スキャン",
@@ -245,7 +247,9 @@
     "searchProductPlaceholder": "商品を検索...",
     "noFavProducts": "お気に入りの商品はありません",
     "addProductHint": "商品のハートをタップして追加します",
-    "addFromBuy": "「購入」タブから追加してください"
+    "addFromBuy": "「購入」タブから追加してください",
+    "introuvablesTitre": "近くで販売されなくなったお気に入り",
+    "introuvablesAide": "近くのお店では取り扱いがなくなりました。必要ならここで削除できます。"
   },
   "profile": {
     "guestTitle": "ログインしていません",
@@ -3704,7 +3708,8 @@
       "seancesN_one": "{{n}} 回",
       "seancesN_other": "{{n}} 回",
       "cm": "cm",
-      "monSuiviDuJour": "今日の記録"
+      "monSuiviDuJour": "今日の記録",
+      "revenirAuJour": "{{jour}}に戻る"
     },
     "demander": {
       "titre": "質問する",

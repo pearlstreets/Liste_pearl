@@ -14,7 +14,9 @@
     "comparer": "Jämför"
   },
   "achats": {
-    "panier": "Korg"
+    "panier": "Korg",
+    "dansLePanier": "I varukorgen",
+    "aAcheter": "Att köpa"
   },
   "listScreen": {
     "scan": "Skanna",
@@ -246,7 +248,9 @@
     "searchProductPlaceholder": "Sök en produkt...",
     "noFavProducts": "Inga favoritprodukter",
     "addProductHint": "Tryck på hjärtat på en produkt för att lägga till den",
-    "addFromBuy": "Lägg till från fliken Handla"
+    "addFromBuy": "Lägg till från fliken Handla",
+    "introuvablesTitre": "Favoriter som inte längre säljs nära dig",
+    "introuvablesAide": "Butiker i närheten erbjuder dem inte längre: ta bort dem här om du vill."
   },
   "profile": {
     "guestTitle": "Du är inte inloggad",
@@ -3769,7 +3773,8 @@
       "seancesN_one": "{{n}} pass",
       "seancesN_other": "{{n}} pass",
       "cm": "cm",
-      "monSuiviDuJour": "Min dagsuppföljning"
+      "monSuiviDuJour": "Min dagsuppföljning",
+      "revenirAuJour": "Tillbaka till {{jour}}"
     },
     "demander": {
       "titre": "Fråga",

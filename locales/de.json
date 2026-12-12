@@ -14,7 +14,9 @@
     "comparer": "Vergleichen"
   },
   "achats": {
-    "panier": "Korb"
+    "panier": "Korb",
+    "dansLePanier": "Im Warenkorb",
+    "aAcheter": "Noch zu kaufen"
   },
   "listScreen": {
     "scan": "Scannen",
@@ -246,7 +248,9 @@
     "searchProductPlaceholder": "Produkt suchen...",
     "noFavProducts": "Keine Lieblingsprodukte",
     "addProductHint": "Tippen Sie auf das Herz eines Produkts, um es hinzuzufügen",
-    "addFromBuy": "Fügen Sie sie über den Tab Einkaufen hinzu"
+    "addFromBuy": "Fügen Sie sie über den Tab Einkaufen hinzu",
+    "introuvablesTitre": "Favoriten, die in Ihrer Nähe nicht mehr verkauft werden",
+    "introuvablesAide": "Geschäfte in der Nähe bieten sie nicht mehr an: Entfernen Sie sie bei Bedarf hier."
   },
   "profile": {
     "guestTitle": "Sie sind nicht angemeldet",
@@ -3769,7 +3773,8 @@
       "seancesN_one": "{{n}} Training",
       "seancesN_other": "{{n}} Trainings",
       "cm": "cm",
-      "monSuiviDuJour": "Mein Tagesprotokoll"
+      "monSuiviDuJour": "Mein Tagesprotokoll",
+      "revenirAuJour": "Zurück zu {{jour}}"
     },
     "demander": {
       "titre": "Fragen",

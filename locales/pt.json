@@ -14,7 +14,9 @@
     "comparer": "Comparar"
   },
   "achats": {
-    "panier": "Carrinho"
+    "panier": "Carrinho",
+    "dansLePanier": "No carrinho",
+    "aAcheter": "Para comprar"
   },
   "listScreen": {
     "scan": "Digitalizar",
@@ -247,7 +249,9 @@
     "searchProductPlaceholder": "Buscar um produto...",
     "noFavProducts": "Nenhum produto favorito",
     "addProductHint": "Toque no coração de um produto para adicioná-lo",
-    "addFromBuy": "Adicione a partir do separador Comprar"
+    "addFromBuy": "Adicione a partir do separador Comprar",
+    "introuvablesTitre": "Favoritos que já não são vendidos perto de si",
+    "introuvablesAide": "As lojas próximas já não os oferecem: remova-os aqui se quiser."
   },
   "profile": {
     "guestTitle": "Você não está conectado",
@@ -3802,7 +3806,8 @@
       "seancesN_one": "{{n}} treino",
       "seancesN_other": "{{n}} treinos",
       "cm": "cm",
-      "monSuiviDuJour": "O meu registo do dia"
+      "monSuiviDuJour": "O meu registo do dia",
+      "revenirAuJour": "Voltar para {{jour}}"
     },
     "demander": {
       "titre": "Perguntar",

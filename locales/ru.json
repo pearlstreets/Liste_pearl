@@ -14,7 +14,9 @@
     "comparer": "Сравнить"
   },
   "achats": {
-    "panier": "Корзина"
+    "panier": "Корзина",
+    "dansLePanier": "В корзине",
+    "aAcheter": "Купить"
   },
   "listScreen": {
     "scan": "Сканировать",
@@ -248,7 +250,9 @@
     "searchProductPlaceholder": "Поиск товара...",
     "noFavProducts": "Нет избранных товаров",
     "addProductHint": "Нажмите на сердечко у товара, чтобы добавить его",
-    "addFromBuy": "Добавьте их во вкладке «Покупки»"
+    "addFromBuy": "Добавьте их во вкладке «Покупки»",
+    "introuvablesTitre": "Избранное, которое больше не продаётся рядом",
+    "introuvablesAide": "Ближайшие магазины их больше не предлагают: при желании удалите их здесь."
   },
   "profile": {
     "guestTitle": "Вы не вошли в систему",
@@ -3901,7 +3905,8 @@
       "seancesN_few": "{{n}} тренировки",
       "seancesN_many": "{{n}} тренировок",
       "cm": "см",
-      "monSuiviDuJour": "Мой дневник за день"
+      "monSuiviDuJour": "Мой дневник за день",
+      "revenirAuJour": "Вернуться к дню: {{jour}}"
     },
     "demander": {
       "titre": "Спросить",

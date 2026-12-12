@@ -14,7 +14,9 @@
     "comparer": "Comparer"
   },
   "achats": {
-    "panier": "Panier"
+    "panier": "Panier",
+    "dansLePanier": "Dans le panier",
+    "aAcheter": "À acheter"
   },
   "listScreen": {
     "scan": "Scan",
@@ -247,7 +249,9 @@
     "shops": "Boutiques",
     "products": "Produits",
     "manageHint": "Vos boutiques et produits favoris",
-    "addFromBuy": "Ajoutez depuis l'onglet Acheter"
+    "addFromBuy": "Ajoutez depuis l'onglet Acheter",
+    "introuvablesTitre": "Favoris plus vendus près de vous",
+    "introuvablesAide": "Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin."
   },
   "profile": {
     "guestTitle": "Vous n'êtes pas connecté",
@@ -3796,7 +3800,8 @@
       "seancesN_one": "{{n}} séance",
       "seancesN_other": "{{n}} séances",
       "cm": "cm",
-      "monSuiviDuJour": "Mon suivi du jour"
+      "monSuiviDuJour": "Mon suivi du jour",
+      "revenirAuJour": "Revenir au {{jour}}"
     },
     "demander": {
       "titre": "Demander",
