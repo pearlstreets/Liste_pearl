@@ -653,7 +653,7 @@ export default function DiscoverScreen({
     <View>
       {suggestions.map((row) => (
         <View key={row.key}>
-          <Text style={s.label}>{t(`discover.suggest.${row.key}`)}</Text>
+          <Text style={s.sectionTitre} numberOfLines={1} accessibilityRole="header">{t(`discover.suggest.${row.key}`)}</Text>
           <FlatList
             horizontal
             data={row.recipes}
@@ -1171,7 +1171,7 @@ const s = creerStyles(() => ({
   filtersBar: { marginHorizontal: -TAILLES.marge },
   filters: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 0, alignItems: 'center' },
   // Cartes d'accès en tête d'Idées : trois cases égales.
-  cartes: { flexDirection: 'row', marginTop: 4, marginBottom: 4, marginHorizontal: -4 },
+  cartes: { flexDirection: 'row', marginTop: 12, marginBottom: 4, marginHorizontal: -4 },
   carte: {
     flex: 1,
     minHeight: 92,
@@ -1228,6 +1228,8 @@ const s = creerStyles(() => ({
   retourTxt: { fontSize: 17, fontWeight: '700', color: T.ink, marginLeft: 4 },
   modeNote: { fontSize: 14, color: T.muted, lineHeight: 20, marginVertical: 8 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 12, marginBottom: 12 },
+  // Titre d'une rangée de suggestions : plus marqué que les libellés, pour lire la page par sections.
+  sectionTitre: { fontSize: 17, fontWeight: '700', color: T.ink, marginTop: 16, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   tip: { fontSize: 12, color: T.faint },
   row: {
