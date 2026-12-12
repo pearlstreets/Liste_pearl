@@ -2,17 +2,20 @@
 // produits de la même boutique à ajouter d'un appui, puis « Finaliser la
 // commande · total ». Fermable à tout moment, jamais bloquante.
 import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Modal from '../../../components/DeuxEcrans';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { ProductImage } from '../../../components/commun/ProductImage';
+import { useGlisserPourFermer, ZoneFermer } from '../../../components/ui/GlisserPourFermer';
 import { ps } from './styles';
 
 export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onFinaliser, onFermer, totalLabel, fmtPrice, t }) {
   const insets = useSafeAreaInsets();
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onFermer);
   const [ajoutes, setAjoutes] = React.useState({});
   React.useEffect(() => { if (visible) setAjoutes({}); }, [visible]);
   const produits = (suggestions && suggestions.produits) || [];
@@ -21,8 +24,8 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onFermer}>
       <View style={ps.fond}>
         <TouchableOpacity activeOpacity={1} style={{ flex: 1 }} onPress={onFermer} accessibilityLabel={t('profile.close', 'Fermer')} />
-        <View style={[ps.feuille, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-          <View style={ps.poignee} />
+        <Animated.View style={[ps.feuille, { paddingBottom: Math.max(insets.bottom, 12) }, glisser.style]}>
+          <ZoneFermer glisser={glisser} label={t('profile.close', 'Fermer')} poigneeStyle={ps.poignee} style={ps.zoneFermer} />
           <View style={ps.feuilleHead}>
             <View style={{ flex: 1 }}>
               <Text style={ps.feuilleTitre}>{t('commande.etAvecCeci')}</Text>
@@ -58,7 +61,7 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
               <Text style={ps.btnNoirTxt} numberOfLines={1}>{t('commande.finaliserTotal', { total: totalLabel })}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

@@ -39,7 +39,8 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
@@ -1431,6 +1432,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     <Text style={cartStyles.titreSection} numberOfLines={1}>{t('achats.dansLePanier', 'Dans le panier')}</Text>
   ) : null;
 
+  // Feuilles du bas : toucher le haut ou glisser vers le bas ferme (même geste partout).
+  const glisserConfirm = useGlisserPourFermer(() => setConfirmVisible(false));
+  const glisserAjoutProduits = useGlisserPourFermer(() => setAddProductShop(null));
+  const glisserProduitsBoutique = useGlisserPourFermer(() => setShopProductsVisible(false));
+  const glisserFormAdresse = useGlisserPourFermer(() => setAddrFormVisible(false));
+  const glisserChoixAdresse = useGlisserPourFermer(() => setAddressPickerVisible(false));
+
   const fenetreRayons = rayons ? (
     <Modal visible animationType="slide" onRequestClose={() => setRayons(null)}>
       <RayonsScreen puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
@@ -1769,9 +1777,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <Modal onRequestClose={() => setConfirmVisible(false)} visible={confirmVisible} animationType="slide" transparent={true}>
         <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '92%', paddingBottom: 0 }]}>
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '92%', paddingBottom: 0 }, glisserConfirm.style]}>
             {/* Header */}
-            <View style={cartStyles.sheetGrabber} />
+            <ZoneFermer glisser={glisserConfirm} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               {etape === 'recap' ? (
                 <TouchableOpacity onPress={() => setEtape('livraison')} activeOpacity={0.8} style={[cartStyles.closeBtn, { marginRight: 12 }]}
@@ -2044,12 +2052,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                 onPress={validerCommande}
               />
             )}
-          </View>
+          </Animated.View>
           {/* Popup ajouter produits - overlay dans la modal */}
           {!!addProductShop && (
             <View style={cartStyles.sheetBackdrop}>
-              <View style={[cartStyles.sheet, { maxHeight: '74%', paddingBottom: 36 }]}>
-                <View style={cartStyles.sheetGrabber} />
+              <Animated.View style={[cartStyles.sheet, { maxHeight: '74%', paddingBottom: 36 }, glisserAjoutProduits.style]}>
+                <ZoneFermer glisser={glisserAjoutProduits} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
                 <View style={cartStyles.sheetHeader}>
                   <View style={cartStyles.sheetTitleRow}>
                     <Ionicons name="storefront" size={18} color={THEME.brand} />
@@ -2184,7 +2192,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                     <Text style={cartStyles.primaryBtnTxt} numberOfLines={1}>{t('cart.addToOrder')}</Text>
                   </TouchableOpacity>
                 </View>
-              </View>
+              </Animated.View>
             </View>
           )}
           {/* Popup intégrée (design app) — overlay DANS le Modal confirm.
@@ -2237,8 +2245,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       {/* Modal liste produits du shop */}
       <Modal onRequestClose={() => setShopProductsVisible(false)} visible={shopProductsVisible} animationType="none" transparent={true} page>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 36 }]}>
-            <View style={cartStyles.sheetGrabber} />
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 36 }, glisserProduitsBoutique.style]}>
+            <ZoneFermer glisser={glisserProduitsBoutique} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{flex:1}}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]} numberOfLines={1}>{shopProductsName}</Text>
@@ -2341,7 +2349,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                 </View>
               )}
             />
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 
@@ -2349,8 +2357,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <Modal visible={addrFormVisible} animationType="none" transparent={true} onRequestClose={() => setAddrFormVisible(false)}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 32 }]}>
-            <View style={cartStyles.sheetGrabber} />
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 32 }, glisserFormAdresse.style]}>
+            <ZoneFermer glisser={glisserFormAdresse} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
@@ -2406,7 +2414,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                 {addrSaving ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={cartStyles.addrSaveTxt} numberOfLines={1}>{t('auth.continue', 'Continuer')}</Text>}
               </TouchableOpacity>
             </ScrollView>
-          </View>
+          </Animated.View>
         </View>
         </KeyboardAvoidingView>
       </Modal>
@@ -2414,8 +2422,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       {/* Modal sélection adresse de livraison */}
       <Modal visible={addressPickerVisible} animationType="none" transparent={true} onRequestClose={() => setAddressPickerVisible(false)}>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '82%', paddingBottom: 32 }]}>
-            <View style={cartStyles.sheetGrabber} />
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '82%', paddingBottom: 32 }, glisserChoixAdresse.style]}>
+            <ZoneFermer glisser={glisserChoixAdresse} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
@@ -2501,7 +2509,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                 </TouchableOpacity>
               </ScrollView>
             )}
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 

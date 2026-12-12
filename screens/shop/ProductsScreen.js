@@ -12,7 +12,8 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TouchableOpacity, FlatList, ScrollView, Alert } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ScrollView, Alert, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
@@ -137,6 +138,8 @@ const prodStyles = creerStyles(() => ({
   // Feuille unique (Options, Voir tout, doublons)
   voile: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   feuille: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '82%' },
+  // Poignée « toucher / glisser pour fermer » en haut de la feuille, collée à l'en-tête.
+  feuilleZoneFermer: { marginBottom: -8 },
   feuilleTete: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: THEME.border },
   feuilleTitre: { fontSize: 20, fontWeight: '700', color: THEME.ink },
   feuilleSousTitre: { fontSize: 13, color: THEME.muted, marginTop: 4 },
@@ -980,6 +983,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   };
 
   const fermerFeuille = () => setFeuille(null);
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisserFeuille = useGlisserPourFermer(fermerFeuille);
   const nbPastille = new Set((Array.isArray(popupSelectedItems) ? popupSelectedItems : []).map(si => si.shop).filter(Boolean)).size;
   const basFeuille = Math.max(24, INSET_BAS + 12);
 
@@ -1427,9 +1432,10 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       <Modal onRequestClose={fermerFeuille} visible={!!feuille} animationType="slide" transparent={true}>
         <View style={prodStyles.voile}>
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={fermerFeuille} accessibilityLabel={t('profile.close', 'Fermer')} />
-          <View style={[prodStyles.feuille, { paddingBottom: basFeuille }]}>
+          <Animated.View style={[prodStyles.feuille, { paddingBottom: basFeuille }, glisserFeuille.style]}>
+            <ZoneFermer glisser={glisserFeuille} label={t('profile.close', 'Fermer')} style={prodStyles.feuilleZoneFermer} />
             {feuille === 'options' ? contenuOptions : feuille === 'tout' ? contenuTout : feuille === 'doublons' ? contenuDoublons : null}
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 
