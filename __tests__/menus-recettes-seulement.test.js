@@ -56,14 +56,32 @@ describe('MenusScreen : recettes seulement', () => {
   });
 });
 
-describe("Muscu : suivi complet atteignable", () => {
-  test("lien « Voir tout mon suivi » et écran Aujourd'hui empilé", () => {
-    const muscu = lire('components/menus/MuscuScreen.js');
+describe("Muscu : un seul suivi (volet Aujourd'hui) et un seul tableau (volet Progrès)", () => {
+  test("plus de page plein écran « Voir tout mon suivi » ni « Tableau de suivi »", () => {
     const onglet = lire('components/menus/MuscuOnglet.js');
-    expect(muscu).toMatch(/suivi\.voirToutSuivi/);
-    expect(onglet).toMatch(/<AujourdhuiScreen[\s\S]*?onClose=\{pop\}/);
-    expect(onglet).toMatch(/<TableauSuivi/);
+    expect(onglet).not.toMatch(/AujourdhuiScreen/);
+    expect(onglet).not.toMatch(/TableauSuivi/);
+    expect(onglet).not.toMatch(/onOpenSuivi/);
+    expect(onglet).not.toMatch(/type: 'tableau'/);
     expect(onglet).toMatch(/route\.params\.volet/);
+    const suivi = lire('components/menus/suivi/AujourdhuiScreen.js');
+    expect(suivi).not.toMatch(/export default function AujourdhuiScreen/);
+    expect(lire('components/menus/suivi/TableauSuivi.js')).not.toMatch(/export default/);
+  });
+  test('volet : flèches jour précédent / suivant, poids et eau d\'un jour passé', () => {
+    const suivi = lire('components/menus/suivi/AujourdhuiScreen.js');
+    expect(suivi).toMatch(/suivi\.jourPrecedent/);
+    expect(suivi).toMatch(/suivi\.jourSuivant/);
+    expect(suivi).toMatch(/jourVoisin\(/);
+    expect(suivi).toMatch(/setPoids\(x, jourVu/);
+    expect(suivi).toMatch(/addEau\(x, jourVu/);
+  });
+  test('Progrès garde les graphiques (sélecteur Jour / Semaine / Mois / Année)', () => {
+    const prog = lire('components/menus/muscu/ProgressPanel.js');
+    expect(prog).toMatch(/import \{ GraphiquesSuivi \} from '\.\.\/suivi\/TableauSuivi'/);
+    expect(lire('components/menus/suivi/TableauSuivi.js')).toMatch(
+      /const VUES = \['jour', 'semaine', 'mois', 'annee'\]/
+    );
   });
   test('clé traduite dans les 13 langues', () => {
     const langues = ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh'];

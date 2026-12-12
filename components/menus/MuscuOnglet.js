@@ -16,8 +16,6 @@ import Onboarding from './Onboarding';
 import RecipeScreen from './RecipeScreen';
 import CookMode from './CookMode';
 import RecipeEditScreen from './RecipeEditScreen';
-import AujourdhuiScreen from './suivi/AujourdhuiScreen';
-import TableauSuivi from './suivi/TableauSuivi';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
 
@@ -31,9 +29,8 @@ function Contenu({ navigation, route }) {
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
   const openCook = useCallback((id, persons) => push({ type: 'cook', id, persons }), [push]);
   const openEdit = useCallback((id) => push({ type: 'recipeEdit', id: id || null }), [push]);
-  // Suivi complet (ancien segment « Aujourd'hui » de Menus) : tous les jours passés, poids, eau, nuit, repas…
-  const openSuivi = useCallback(() => push({ type: 'suivi' }), [push]);
-  const openTableau = useCallback(() => push({ type: 'tableau' }), [push]);
+  // Plus de page plein écran « Voir tout mon suivi » ni « Tableau de suivi » : le suivi vit dans le volet
+  // Aujourd'hui (jours passés aux flèches ‹ ›) et les graphiques dans le volet Progrès.
   // Volet demandé ({ volet, n }) : paramètres de la route (allerA(navigation, 'muscu', { volet, n })) ou ancien
   // segment 'today' émis par un écran.
   const [voletDemande, setVoletDemande] = useState(null);
@@ -95,11 +92,7 @@ function Contenu({ navigation, route }) {
   return (
     <View style={s.fill}>
       <View style={s.fill}>
-        <MuscuScreen
-          onOpenRecipe={openRecipe}
-          onOpenSuivi={openSuivi}
-          voletDemande={voletDemande}
-        />
+        <MuscuScreen onOpenRecipe={openRecipe} voletDemande={voletDemande} />
       </View>
       {top ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: T.bg }]}>
@@ -117,16 +110,6 @@ function Contenu({ navigation, route }) {
           ) : null}
           {top.type === 'cook' ? <CookMode id={top.id} persons={top.persons} onClose={pop} /> : null}
           {top.type === 'recipeEdit' ? <RecipeEditScreen id={top.id} onClose={pop} /> : null}
-          {top.type === 'suivi' ? (
-            <AujourdhuiScreen
-              m={m}
-              visible={focused}
-              onOpenRecipe={openRecipe}
-              onOpenTableau={openTableau}
-              onClose={pop}
-            />
-          ) : null}
-          {top.type === 'tableau' ? <TableauSuivi m={m} onClose={pop} /> : null}
         </View>
       ) : null}
     </View>
