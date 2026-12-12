@@ -1,7 +1,7 @@
 // Onglet Muscu : coach de musculation complet. Démarrage en un écran au premier lancement (trois questions),
 // puis trois volets (Aujourd'hui : la carte du jour, la bande de progrès, la semaine, l'eau et le suivi du jour ;
 // Programme ; Progrès). Nutrition s'ouvre depuis Aujourd'hui (page avec retour), la séance sur mesure (barre
-// « Demander ») se déplie depuis Aujourd'hui. La roue des réglages en haut à droite (la seule de l'onglet, avec
+// « Demander ») s'ouvre en feuille depuis Aujourd'hui. La roue des réglages en haut à droite (la seule de l'onglet, avec
 // l'ajout d'une personne), la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js. Suivi du jour (humeur, repas, poids, eau) : lib/menus/suivi.js.
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -18,7 +18,7 @@ import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { A, AskHost, Card, KeyboardDoneBar, Row, SegmentTabs, TextLink, ask } from './muscu/kit';
+import { A, AskHost, Card, KeyboardDoneBar, Row, SegmentTabs, Sheet, TextLink, ask } from './muscu/kit';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
@@ -103,7 +103,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
   // Démarrage : ouvert au premier lancement (section pas commencée) et gardé jusqu'à « C'est parti ».
   const [onboarding, setOnboarding] = useState(false);
   const [workout, setWorkout] = useState(false);
-  // Séance sur mesure (barre « Demander ») : dépliée seulement quand on la demande.
+  // Séance sur mesure (barre « Demander ») : feuille ouverte seulement quand on la demande.
   const [surMesure, setSurMesure] = useState(false);
   const scroll = useRef(null);
   const focused = useIsFocused();
@@ -312,19 +312,15 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
 
   const openWorkout = () => setWorkout(true);
 
-  // Accès secondaires de l'accueil, sous la semaine : séance sur mesure (se déplie) et nutrition du jour.
+  // Accès secondaires de l'accueil, sous la semaine : séance sur mesure (feuille) et nutrition du jour.
   const entrees = (
     <Card style={s.entrees}>
       <Row
         icon="sparkles-outline"
         title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
         subtitle={t('muscu.hero_customSub', 'Dites ce que vous voulez, on prépare la séance')}
-        onPress={() => setSurMesure((v) => !v)}
-        right={
-          <Ionicons name={surMesure ? 'chevron-up' : 'chevron-down'} size={18} color={A.faint} />
-        }
+        onPress={() => setSurMesure(true)}
       />
-      {surMesure ? <BarreDemander domaine="muscu" style={s.demander} /> : null}
       <View style={s.entreeSep} />
       <Row
         icon="nutrition-outline"
@@ -404,6 +400,14 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
           {tab === 'progres' ? <ProgresDiffere suivi={suiviPartage} /> : null}
         </View>
       </ScrollView>
+      {/* Séance sur mesure : le champ et ses suggestions dans une feuille (glisser vers le bas la ferme). */}
+      <Sheet
+        visible={surMesure && !workout}
+        onClose={() => setSurMesure(false)}
+        title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
+      >
+        <BarreDemander domaine="muscu" style={s.demander} />
+      </Sheet>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
       {workout ? (
