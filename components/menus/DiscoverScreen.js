@@ -48,6 +48,7 @@ import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
+import BarreDemander from './demander/BarreDemander';
 
 const MODES = ['ideas', 'myRecipes', 'favorites', 'season', 'fridge', 'batch', 'history'];
 const MODE_ICON = {
@@ -957,6 +958,7 @@ export default function DiscoverScreen({
             <Text style={s.countBadgeText}>{t('discover.countBadge')}</Text>
           </View>
         </View>
+        <BarreDemander domaine="recettes" onOpenRecipe={onOpenRecipe} style={{ marginTop: 10, marginBottom: 12 }} />
         {mode !== 'fridge' ? (
           <View style={s.search}>
             <Ionicons name="search" size={18} color={T.faint} style={{ marginRight: 8 }} />

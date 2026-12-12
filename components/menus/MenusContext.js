@@ -328,7 +328,9 @@ export function MenusProvider({ children }) {
     let seq = 0;
     const off = onMenusLocalWrite((names, info) => {
       if (info && info.source === 'profile') return;
-      if (!names.includes('muscu') && !names.includes('muscuProgram')) return;
+      // Fiche d'une autre personne suivie (MENUS_PERSONNES, source 'personneMuscu') : ses besoins aussi.
+      const autre = names.includes('personnes') && info && info.source === 'personneMuscu';
+      if (!names.includes('muscu') && !names.includes('muscuProgram') && !autre) return;
       const mien = ++seq;
       const edit = editSeq.current;
       loadProfile()

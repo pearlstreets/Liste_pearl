@@ -62,7 +62,7 @@ function ChoixDate({ dates, valeur, onChange, lang }) {
   );
 }
 
-export default function AvantApres({ suivi, ext, modifier, lang }) {
+export default function AvantApres({ suivi, ext, modifier, lang, lecture = false }) {
   const t = useT();
   const today = dateDe();
   const dates = useMemo(() => {
@@ -86,6 +86,7 @@ export default function AvantApres({ suivi, ext, modifier, lang }) {
   const photo = (d) => suivi.photos.find((p) => p.date === d && p.vue === vue);
 
   const ajouter = async (source) => {
+    if (lecture) return;
     const r = await nouvellePhoto(source);
     if (r.statut === 'ok') {
       const ancienne = suivi.photos.find((p) => p.date === today && p.vue === vue);
@@ -109,6 +110,7 @@ export default function AvantApres({ suivi, ext, modifier, lang }) {
   };
 
   const retirer = (p) =>
+    !lecture &&
     Alert.alert(t('suivi.retirerPhotoTitre'), t('suivi.retirerPhoto'), [
       { text: t('suivi.annuler'), style: 'cancel' },
       {
@@ -123,6 +125,7 @@ export default function AvantApres({ suivi, ext, modifier, lang }) {
     ]);
 
   const ouvrirSaisie = () => {
+    if (lecture) return;
     const m = suivi.mesures.find((x) => x.date === today) || mesureVers(suivi, today) || {};
     const o = {};
     for (const k of MESURES) o[k] = Number.isFinite(m[k]) ? String(m[k]) : '';

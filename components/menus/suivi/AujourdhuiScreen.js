@@ -8,6 +8,8 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import useSuivi from './useSuivi';
 import AjoutRepas from './AjoutRepas';
+import usePersonnes from '../personnes/usePersonnes';
+import SelecteurPersonne from '../personnes/SelecteurPersonne';
 import { mealSide } from '../../../lib/menus/sides';
 import {
   C,
@@ -60,7 +62,8 @@ export default function AujourdhuiScreen({
   onOpenRecipe,
 }) {
   const t = useT();
-  const { suivi, ext, modifier } = useSuivi(visible);
+  const p = usePersonnes();
+  const { suivi, ext, modifier } = useSuivi(visible, p.personneId, p.lecture);
   const [date, setDate] = useState(() => dateDe());
   const [ajout, setAjout] = useState(false);
   const [brouillonPoids, setBrouillonPoids] = useState(null);
@@ -139,6 +142,8 @@ export default function AujourdhuiScreen({
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
+      <SelecteurPersonne p={p} />
+
       {/* Jour affiché : aujourd'hui par défaut, jours passés pour compléter un oubli. */}
       <View style={s.tete}>
         <Rond
@@ -168,7 +173,9 @@ export default function AujourdhuiScreen({
 
       {/* Poids */}
       <Carte>
-        <Etiquette>{t('suivi.poids')}</Etiquette>
+        <Etiquette>
+          {p.principale ? t('suivi.poids') : t('personnes.poidsDe', { prenom: p.prenom })}
+        </Etiquette>
         <View style={s.ligne}>
           <Rond icone="remove" label={t('suivi.moins')} onPress={() => changerPoids(-0.1)} />
           <Text style={s.valeur} accessibilityLiveRegion="polite">
@@ -341,7 +348,9 @@ export default function AujourdhuiScreen({
 
       {/* Séance du jour */}
       <Carte>
-        <Titre>{t('suivi.seanceDuJour')}</Titre>
+        <Titre>
+          {p.principale ? t('suivi.seanceDuJour') : t('personnes.seanceDe', { prenom: p.prenom })}
+        </Titre>
         {jour.seance.faite ? (
           <View style={s.fait}>
             <Ionicons name="checkmark-circle" size={16} color={C.terraDark} />

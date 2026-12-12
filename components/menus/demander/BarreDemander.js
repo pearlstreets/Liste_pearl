@@ -1,0 +1,259 @@
+// Barre « Demander » des recettes (domaine « recettes ») et de Muscu (domaine « muscu »).
+// Gratuit : moteur local sans IA. Pearl One : réponses détaillées du serveur, converties en mêmes actions.
+// Toute modification de la semaine ou du programme demande une confirmation.
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import Demander from './Demander';
+import LignesRecettes from './LignesRecettes';
+import LignesMuscu from './LignesMuscu';
+import ExerciseDetail from '../muscu/ExerciseDetail';
+import { useMenus } from '../MenusContext';
+import { useMuscu } from '../muscu/MuscuContext';
+import useT from '../useT';
+import { usePearlOne } from '../../../services/pearlOne';
+import {
+  comprendre,
+  construireLexique,
+  repondreMuscu,
+  materielDe,
+  SUGGESTIONS,
+} from '../../../lib/menus/demander';
+import {
+  repondreRecettes,
+  candidatsRecettes,
+  baseRecettes,
+} from '../../../lib/menus/demanderRecettes';
+import {
+  contexteRecettes,
+  contexteMuscu,
+  exercicesCompacts,
+  profilCompact,
+} from '../../../lib/menus/demanderIA';
+import { dayIndexIn } from '../../../lib/menus/weeks';
+
+const NON_COMPRIS = {
+  cle: 'rep.nonCompris',
+  params: {},
+  actions: [],
+  meta: {},
+  vide: true,
+  avertir: false,
+};
+
+function useLangue() {
+  const { i18n } = useTranslation();
+  return String((i18n && i18n.language) || 'fr').slice(0, 2);
+}
+
+function useSuggestions(domaine, t) {
+  return useMemo(
+    () =>
+      SUGGESTIONS[domaine].map((id) => ({
+        id,
+        label: t(`demander.sug.${id}`),
+        phrase: t(`demander.sug.${id}`),
+      })),
+    [domaine, t]
+  );
+}
+
+/* ------------------------------------------------- recettes ------------------------------------------------- */
+
+function BarreRecettes({ onOpenRecipe, style }) {
+  const t = useT();
+  const m = useMenus();
+  const langue = useLangue();
+  const { membre, pret } = usePearlOne();
+  const lexique = useMemo(() => construireLexique(t), [t]);
+  const suggestions = useSuggestions('recettes', t);
+  const noms = useRef({ cle: null, liste: [] });
+  const mRef = useRef(m);
+  mRef.current = m;
+
+  // Noms des ingrédients dans la langue, construits à la première demande seulement.
+  const nomsIngredients = () => {
+    const cur = mRef.current;
+    const cle = `${cur.lang}|${cur.ingredients ? Object.keys(cur.ingredients).length : 0}`;
+    if (noms.current.cle !== cle) {
+      const liste = [];
+      for (const key of Object.keys(cur.ingredients || {})) {
+        try {
+          liste.push({ key, name: cur.texts.ingredientName(key) });
+        } catch {
+          /* ingrédient sans nom : ignoré */
+        }
+      }
+      noms.current = { cle, liste };
+    }
+    return noms.current.liste;
+  };
+  const contexte = () => {
+    const cur = mRef.current;
+    return {
+      catalog: cur.recipeById,
+      recipes: cur.recipes,
+      myRecipes: cur.myRecipes,
+      ingredients: cur.ingredients,
+      profile: cur.profile,
+      texts: cur.texts,
+      lang: cur.texts.lang || cur.lang,
+      fridge: cur.fridge,
+      plan: cur.plan,
+      aujourdhui: cur.plan && cur.plan.weekStart ? Math.max(0, dayIndexIn(cur.plan.weekStart)) : 0,
+    };
+  };
+
+  const local = useCallback(
+    (phrase) => {
+      const c = contexte();
+      c.base = baseRecettes(c);
+      const intention = comprendre(phrase, {
+        domaine: 'recettes',
+        lexique,
+        ingredients: nomsIngredients(),
+        mois: new Date().getMonth(),
+        aujourdhui: c.aujourdhui,
+      });
+      if (intention.vide) return { intention, rep: NON_COMPRIS };
+      return { intention, rep: repondreRecettes(intention, c) };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lexique]
+  );
+  const ia = useCallback((intention) => {
+    const c = contexte();
+    c.base = baseRecettes(c);
+    const candidats = candidatsRecettes(intention, c, 80);
+    return {
+      contexte: contexteRecettes({
+        profil: profilCompact(null),
+        plan: c.plan,
+        texts: c.texts,
+        fridge: c.fridge,
+        candidats,
+      }),
+      valid: { plan: c.plan, existeRecette: (id) => !!c.catalog.get(id), programme: null },
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const rendre = useCallback(
+    ({ resultat, fait, marquerFait, fermer }) => (
+      <LignesRecettes
+        actions={resultat.actions}
+        meta={resultat.meta}
+        fait={fait}
+        marquerFait={marquerFait}
+        onVoir={
+          onOpenRecipe
+            ? (id) => {
+                fermer();
+                onOpenRecipe(id);
+              }
+            : null
+        }
+      />
+    ),
+    [onOpenRecipe]
+  );
+
+  return (
+    <Demander
+      domaine="recettes"
+      placeholder={t('demander.placeholderRecettes')}
+      suggestions={suggestions}
+      local={local}
+      ia={ia}
+      langue={langue}
+      membre={membre && pret}
+      rendreLignes={rendre}
+      style={style}
+    />
+  );
+}
+
+/* --------------------------------------------------- muscu --------------------------------------------------- */
+
+function BarreMuscu({ style }) {
+  const t = useT();
+  const mu = useMuscu();
+  const langue = useLangue();
+  const { membre, pret } = usePearlOne();
+  const lexique = useMemo(() => construireLexique(t), [t]);
+  const suggestions = useSuggestions('muscu', t);
+  const [detail, setDetail] = useState(null);
+  const muRef = useRef(mu);
+  muRef.current = mu;
+
+  const materiels = () => {
+    const cur = muRef.current;
+    const lieux = { maison: cur.ownedFor('maison'), salle: cur.ownedFor('salle') };
+    const usuel = cur.ownedFor(cur.whereOf(null));
+    return { lieux, usuel };
+  };
+
+  const local = useCallback(
+    (phrase) => {
+      const cur = muRef.current;
+      const intention = comprendre(phrase, { domaine: 'muscu', lexique });
+      if (intention.vide) return { intention, rep: NON_COMPRIS };
+      const { lieux, usuel } = materiels();
+      return {
+        intention,
+        rep: repondreMuscu(intention, { owned: usuel, lieux, programme: cur.program }),
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lexique]
+  );
+  const ia = useCallback((intention) => {
+    const cur = muRef.current;
+    const { lieux, usuel } = materiels();
+    const owned = materielDe(intention, usuel, lieux);
+    return {
+      contexte: contexteMuscu({
+        profil: profilCompact(cur.profile),
+        exercices: exercicesCompacts(intention, { owned, nomDe: cur.exName }),
+        programme: cur.program,
+      }),
+      valid: { plan: null, existeRecette: () => false, programme: cur.program },
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const rendre = useCallback(
+    ({ resultat, fait, marquerFait }) => (
+      <LignesMuscu
+        actions={resultat.actions}
+        fait={fait}
+        marquerFait={marquerFait}
+        onVoir={setDetail}
+      />
+    ),
+    []
+  );
+
+  return (
+    <>
+      <Demander
+        domaine="muscu"
+        placeholder={t('demander.placeholderMuscu')}
+        suggestions={suggestions}
+        local={local}
+        ia={ia}
+        langue={langue}
+        membre={membre && pret}
+        masque={!!detail}
+        rendreLignes={rendre}
+        style={style}
+      />
+      <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+    </>
+  );
+}
+
+/** Barre « Demander ». domaine : 'recettes' | 'muscu'. onOpenRecipe : ouvre la fiche d'une recette (recettes). */
+export default function BarreDemander({ domaine, onOpenRecipe, style }) {
+  if (domaine === 'muscu') return <BarreMuscu style={style} />;
+  return <BarreRecettes onOpenRecipe={onOpenRecipe} style={style} />;
+}

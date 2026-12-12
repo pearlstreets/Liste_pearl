@@ -6,6 +6,8 @@ import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import useSuivi from './useSuivi';
+import usePersonnes from '../personnes/usePersonnes';
+import SelecteurPersonne from '../personnes/SelecteurPersonne';
 import AvantApres from './AvantApres';
 import { Barres, Courbe } from './Graphiques';
 import { C, Carte, Etiquette, Segments, SERIF, TAILLES } from './kit';
@@ -38,7 +40,8 @@ function Bloc({ titre, valeur, children }) {
 
 export default function TableauSuivi({ m, onClose }) {
   const t = useT();
-  const { suivi, ext, modifier } = useSuivi(true);
+  const p = usePersonnes();
+  const { suivi, ext, modifier } = useSuivi(true, p.personneId, p.lecture);
   const [vue, setVue] = useState('semaine');
   const tabH = useContext(BottomTabBarHeightContext);
   const lang = m.lang;
@@ -121,6 +124,7 @@ export default function TableauSuivi({ m, onClose }) {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
+        <SelecteurPersonne p={p} ajout={false} />
         <Segments
           style={{ marginBottom: 16 }}
           valeur={vue}
@@ -237,7 +241,7 @@ export default function TableauSuivi({ m, onClose }) {
           </>
         )}
 
-        <AvantApres suivi={suivi} ext={ext} modifier={modifier} lang={lang} />
+        <AvantApres suivi={suivi} ext={ext} modifier={modifier} lang={lang} lecture={p.lecture} />
       </ScrollView>
     </View>
   );

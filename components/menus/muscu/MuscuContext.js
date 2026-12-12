@@ -61,9 +61,33 @@ import { exerciseById } from '../../../lib/menus/muscuExercises';
 
 const Ctx = createContext(null);
 
-export function MuscuProvider({ children, onOpenRecipe }) {
+/**
+ * personneId : autre personne suivie du foyer (null = personne principale, clés d'avant). membre : sa fiche du
+ * foyer (reprise à la première ouverture). lecture : sans abonnement, rien ne s'écrit ni ne change.
+ * Le fournisseur est remonté (key) quand la personne change : chaque personne a sa fiche, son programme, son
+ * journal et sa séance en cours.
+ */
+export function MuscuProvider({
+  children,
+  onOpenRecipe,
+  personneId = null,
+  membre = null,
+  lecture = false,
+}) {
   const t = useT();
   const m = useMenus();
+  const pid = personneId || null;
+  const lecRef = useRef(lecture);
+  lecRef.current = lecture;
+  // Écritures de la personne affichée.
+  const sv = useMemo(
+    () => ({
+      muscu: (v) => saveMuscu(v, pid),
+      program: (v) => saveMuscuProgram(v, pid),
+      active: (v) => saveMuscuActive(v, pid),
+    }),
+    [pid]
+  );
   const [ready, setReady] = useState(false);
   const [profile, setProfile] = useState(cleanMuscu(null));
   const [program, setProgramState] = useState(null);
@@ -99,6 +123,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   const persist = useCallback((k, fn, v) => {
     const seq = (seqs.current[k] || 0) + 1;
     seqs.current[k] = seq;
+    if (lecRef.current) return;
     Promise.resolve(fn(v))
       .catch(() => false)
       .then((ok) => {
@@ -140,8 +165,8 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     if (!waterTimer.current) return;
     clearTimeout(waterTimer.current);
     waterTimer.current = null;
-    persist('muscu', saveMuscu, profileRef.current);
-  }, [persist]);
+    persist('muscu', sv.muscu, profileRef.current);
+  }, [persist, sv]);
 
   useEffect(() => {
     const rt = retryRef.current;
@@ -160,14 +185,15 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   useEffect(() => {
     let vivant = true;
     // Fiche « Moi » accordée avec le foyer (et le compte pour le sexe et l'âge vides) avant la lecture.
-    lireMoiDuCompte()
+    // (Autre personne : sa fiche vient de MENUS_PERSONNES, reprise du membre du foyer à la première ouverture.)
+    (pid ? Promise.resolve(null) : lireMoiDuCompte())
       .then(async (compte) => {
-        await accorderFicheMoi({ compte });
+        if (!pid) await accorderFicheMoi({ compte });
         return Promise.all([
-          loadMuscu(),
-          loadMuscuProgram(),
-          loadMuscuLog(),
-          loadMuscuActive(),
+          loadMuscu(pid),
+          loadMuscuProgram(pid),
+          loadMuscuLog(pid),
+          loadMuscuActive(pid),
           compte,
         ]);
       })
@@ -176,7 +202,9 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         let next = cleanMuscu(p);
         // Première ouverture : reprise de la personne principale du foyer, puis du compte.
         if (!muscuComplete(next)) {
-          const moi = principalMember(m.profile && (m.profile.members || m.profile.dormant));
+          const moi = pid
+            ? membre
+            : principalMember(m.profile && (m.profile.members || m.profile.dormant));
           const duCompte = moiFromAccount(compte) || {};
           next = cleanMuscu({
             ...next,
@@ -195,7 +223,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         // Séance déjà au journal (app fermée juste après l'enregistrement) : elle n'est plus en cours.
         if (act && logRef.current.some((x) => x.id === act.id)) {
           act = null;
-          persist('active', saveMuscuActive, null);
+          persist('active', sv.active, null);
         }
         activeRef.current = act;
         setActiveState(act);
@@ -215,7 +243,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   useEffect(() => {
     let vivant = true;
     const relireFiche = (entiere) =>
-      loadMuscu().then(
+      loadMuscu(pid).then(
         (p) => {
           if (!vivant || waterTimer.current) return;
           const lu = cleanMuscu(p);
@@ -238,21 +266,28 @@ export function MuscuProvider({ children, onOpenRecipe }) {
         () => {}
       );
     const offLocal = onMenusLocalWrite((names, info) => {
+      // Autre personne : sa fiche est relue quand le foyer la modifie (source 'profile').
+      if (pid) {
+        if (names.includes('personnes') && info && info.source === 'profile') relireFiche(false);
+        return;
+      }
       if (!names.includes('muscu') || (info && info.source === 'muscu')) return;
       relireFiche(false);
     });
     // Sauvegarde du compte : fiche, programme et journal reçus d'un autre appareil.
     const offRemote = onMenusRemoteChange(({ keys }) => {
-      if (keys.includes('muscu')) relireFiche(true);
-      if (keys.includes('muscuProgram'))
-        loadMuscuProgram().then(
+      // Autre personne : tout vient de MENUS_PERSONNES.
+      const fiche = pid ? keys.includes('personnes') : keys.includes('muscu');
+      if (fiche) relireFiche(true);
+      if (pid ? keys.includes('personnes') : keys.includes('muscuProgram'))
+        loadMuscuProgram(pid).then(
           (pr) => {
             if (vivant) setProgramState(cleanProgram(pr));
           },
           () => {}
         );
-      if (keys.includes('muscuLog'))
-        loadMuscuLog().then(
+      if (pid ? keys.includes('personnes') : keys.includes('muscuLog'))
+        loadMuscuLog(pid).then(
           (l) => {
             if (!vivant || !Array.isArray(l)) return;
             logRef.current = l;
@@ -271,30 +306,32 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   // La fiche suivante est calculée d'après la dernière connue, puis écrite une seule fois (hors du rendu).
   const patchProfile = useCallback(
     (p) => {
+      if (lecRef.current) return;
       const next = cleanMuscu({ ...profileRef.current, ...p });
       profileRef.current = next;
       setProfile(next);
       // Écriture complète : les verres d'eau en attente partent avec.
       clearTimeout(waterTimer.current);
       waterTimer.current = null;
-      persist('muscu', saveMuscu, next);
+      persist('muscu', sv.muscu, next);
     },
-    [persist]
+    [persist, sv]
   );
 
   /** +1 ou -1 verre d'eau (25 cl) aujourd'hui. */
   const addWaterGlass = useCallback(
     (delta) => {
+      if (lecRef.current) return;
       const next = addWater(profileRef.current, dateKey(Date.now()), delta);
       profileRef.current = next;
       setProfile(next);
       clearTimeout(waterTimer.current);
       waterTimer.current = setTimeout(() => {
         waterTimer.current = null;
-        persist('muscu', saveMuscu, profileRef.current);
+        persist('muscu', sv.muscu, profileRef.current);
       }, 1200);
     },
-    [persist]
+    [persist, sv]
   );
 
   /** Séance manquée « Passer » (date 'AAAA-MM-JJ'). */
@@ -336,12 +373,13 @@ export function MuscuProvider({ children, onOpenRecipe }) {
 
   const setProgram = useCallback(
     (p) => {
+      if (lecRef.current) return null;
       const next = cleanProgram(p);
       setProgramState(next);
-      persist('program', saveMuscuProgram, next);
+      persist('program', sv.program, next);
       return next;
     },
-    [persist]
+    [persist, sv]
   );
 
   // Matériel de chaque lieu : la salle a tout, la maison son inventaire.
@@ -426,13 +464,14 @@ export function MuscuProvider({ children, onOpenRecipe }) {
 
   const setActive = useCallback(
     (s) => {
+      if (lecRef.current) return activeRef.current;
       const next = s ? cleanSession(s) : null;
       activeRef.current = next;
       setActiveState(next);
-      persist('active', saveMuscuActive, next);
+      persist('active', sv.active, next);
       return next;
     },
-    [persist]
+    [persist, sv]
   );
 
   /** Démarre une séance (journée du programme, ou null pour une séance libre). */
@@ -459,7 +498,7 @@ export function MuscuProvider({ children, onOpenRecipe }) {
    */
   const finish = useCallback(async () => {
     const cur = activeRef.current;
-    if (!cur) return null;
+    if (!cur || lecRef.current) return null;
     const session = cleanSession({
       ...cur,
       endedAt: Date.now(),
@@ -472,25 +511,29 @@ export function MuscuProvider({ children, onOpenRecipe }) {
       setActive(null);
       return { session, prs: [], empty: true };
     }
-    const r = await addMuscuSession(session);
+    const r = await addMuscuSession(session, pid);
     if (!r || !r.ok || !Array.isArray(r.value)) return { session, prs, error: true };
     logRef.current = r.value;
     setLog(r.value);
     // Une séance reprise entre-temps (autre id) n'est pas effacée.
     if (!activeRef.current || activeRef.current.id === cur.id) setActive(null);
     return { session, prs, empty: false };
-  }, [setActive]);
+  }, [setActive, pid]);
 
   const discard = useCallback(() => setActive(null), [setActive]);
 
   /** Retire une séance du journal. Rend false si rien n'a pu être écrit (la liste reste telle quelle). */
-  const removeSession = useCallback(async (id) => {
-    const r = await removeMuscuSession(id);
-    if (!r.ok || !Array.isArray(r.value)) return false;
-    logRef.current = r.value;
-    setLog(r.value);
-    return true;
-  }, []);
+  const removeSession = useCallback(
+    async (id) => {
+      if (lecRef.current) return false;
+      const r = await removeMuscuSession(id, pid);
+      if (!r.ok || !Array.isArray(r.value)) return false;
+      logRef.current = r.value;
+      setLog(r.value);
+      return true;
+    },
+    [pid]
+  );
 
   const exName = useCallback((id) => t(`muscu.ex.${id}.name`), [t]);
   const exTip = useCallback((id) => t(`muscu.ex.${id}.tip`), [t]);
@@ -516,6 +559,8 @@ export function MuscuProvider({ children, onOpenRecipe }) {
   const value = useMemo(
     () => ({
       ready,
+      personneId: pid,
+      lecture,
       profile,
       patchProfile,
       program,
@@ -559,6 +604,8 @@ export function MuscuProvider({ children, onOpenRecipe }) {
     }),
     [
       ready,
+      pid,
+      lecture,
       profile,
       patchProfile,
       program,

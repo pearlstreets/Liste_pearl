@@ -6,6 +6,7 @@
 import { apiJsonWithStatus, getTokens } from './api';
 import { getSecureItem } from './secureStorage';
 import { SYNC_KEYS, lireEtatServeur, mergeSync, mergeFirstLogin } from '../lib/menus/sync';
+import { personnesPourCompte } from '../lib/menus/personnes';
 import {
   applySyncEntries,
   clearAllMenus,
@@ -136,15 +137,21 @@ function sansCles(data, held, remoteData) {
   return out;
 }
 
-// Envoi trop volumineux : le journal Muscu en attente d'envoi part d'abord allégé (séances les plus
-// anciennes gardées sur l'appareil seulement), avant de retenir des clés entières.
+// Envoi trop volumineux : les journaux Muscu en attente d'envoi (le sien et ceux des autres personnes suivies)
+// partent d'abord allégés (séances les plus anciennes gardées sur l'appareil seulement), avant de retenir des
+// clés entières.
 export function allegerJournal(data, toPush, corpsDe, max = MAX_SYNC_BYTES) {
   const e = data.muscuLog;
-  if (!toPush.includes('muscuLog') || !e || !Array.isArray(e.v)) return data;
+  const p = data.personnes;
+  const journal = toPush.includes('muscuLog') && e && Array.isArray(e.v);
+  const autres = toPush.includes('personnes') && p && p.v && typeof p.v === 'object';
+  if (!journal && !autres) return data;
   if (tailleOctets(corpsDe(data)) <= max) return data;
   let essai = data;
   for (const n of [60, 30, 10, 0]) {
-    essai = { ...data, muscuLog: { ...e, v: n ? e.v.slice(-n) : [] } };
+    essai = { ...data };
+    if (journal) essai.muscuLog = { ...e, v: n ? e.v.slice(-n) : [] };
+    if (autres) essai.personnes = { ...p, v: personnesPourCompte(p.v, n) };
     if (tailleOctets(corpsDe(essai)) <= max) return essai;
   }
   return essai;
