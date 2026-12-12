@@ -93,7 +93,12 @@ const CGV_VERSION = '1';
 const SEARCH_MAP = require('../../data/search-map.json');
 
 // integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
-const CartScreen = ({ isAuth, integre = false }) => {
+// pied : partie « À acheter » montée par Acheter sous le panier, dans la même
+// liste qui défile (panier vide : une ligne courte au-dessus, pas de grand
+// écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
+const LISTE_VIDE = [];
+const CACHE_VUE = { display: 'none' };
+const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice } = useCurrency();
   const navigation = useNavigation();
@@ -181,7 +186,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
   const [selectedSlot, setSelectedSlot] = React.useState(null);
   const [addProductShop, setAddProductShop] = React.useState(null); // shop name for add product popup
   const [addProductSearch, setAddProductSearch] = React.useState('');
-  // Segment en haut de l'onglet : 'panier' ou 'commandes' (Mes commandes).
+  // Vue affichée : 'panier' ou 'commandes' (Mes commandes, ouverte par le lien en haut du panier).
   const [vue, setVue] = React.useState('panier');
   // Historique, détail et suivi live des commandes (une seule instance : le
   // relevé livraison 30 s et le suivi 5 s du détail vivent ici).
@@ -629,6 +634,28 @@ const CartScreen = ({ isAuth, integre = false }) => {
     const sub = DeviceEventEmitter.addListener('CART_UPDATED', loadCart);
     return () => sub.remove();
   }, [loadCart]);
+
+  // « À acheter » demandé (ancien Comparer, Courses de Menus, Comparer ma liste) :
+  // vue panier puis défilement jusqu'au début du pied, une fois le panier lu et dessiné.
+  const listeRef = React.useRef(null);
+  const blocPiedRef = React.useRef(null);
+  React.useEffect(() => {
+    if (!defilerVersPied) return undefined;
+    setVue('panier');
+    if (!panierLu) return undefined;
+    const id = setTimeout(() => {
+      try {
+        const liste = listeRef.current;
+        const bloc = blocPiedRef.current;
+        const vueDefilante = liste && liste.getNativeScrollRef ? liste.getNativeScrollRef() : null;
+        if (!bloc || !vueDefilante) return;
+        bloc.measureLayout(vueDefilante, (_x, y) => {
+          try { liste.scrollToOffset({ offset: Math.max(0, y - 8), animated: true }); } catch {}
+        }, () => {});
+      } catch {}
+    }, 450);
+    return () => clearTimeout(id);
+  }, [defilerVersPied, panierLu]);
 
   const removeFromCart = async (index) => {
     const updated = cartItems.filter((_, i) => i !== index);
@@ -1353,19 +1380,21 @@ const CartScreen = ({ isAuth, integre = false }) => {
   // la commande (build natif, toutes les lignes cochées sont de vraies fiches).
   const lignesCochees = cartItems.filter((_, i) => selectedCart[i]);
   const paiementParCarte = !!StripeAvailable && lignesCochees.length > 0 && !lignesCochees.some(articleSansFiche);
-  const segmentVue = (
-    <View style={[cartStyles.segment, { marginTop: 8, marginBottom: 8 }]}>
-      <TouchableOpacity activeOpacity={0.8} onPress={() => setVue('panier')} accessibilityRole="button" accessibilityState={{ selected: vue === 'panier' }}
-        style={[cartStyles.segBtn, vue === 'panier' && cartStyles.segBtnOn]}>
-        <Ionicons name="cart-outline" size={16} color={vue === 'panier' ? MARCHE.surAccent : THEME.muted} />
-        <Text style={[cartStyles.segTxt, vue === 'panier' && cartStyles.segTxtOn]} numberOfLines={1}>{t('tabs.cart')}</Text>
-      </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.8} onPress={() => { setVue('commandes'); loadOrders(); }} accessibilityRole="button" accessibilityState={{ selected: vue === 'commandes' }}
-        style={[cartStyles.segBtn, vue === 'commandes' && cartStyles.segBtnOn]}>
-        <Ionicons name="receipt-outline" size={16} color={vue === 'commandes' ? MARCHE.surAccent : THEME.muted} />
-        <Text style={[cartStyles.segTxt, vue === 'commandes' && cartStyles.segTxtOn]} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
-      </TouchableOpacity>
-    </View>
+  // En haut du panier : lien « Mes commandes » ; dans Mes commandes : retour au panier.
+  const ouvrirMesCommandes = () => { setVue('commandes'); loadOrders(); };
+  const lienCommandes = vue === 'commandes' ? (
+    <TouchableOpacity activeOpacity={0.8} onPress={() => setVue('panier')} style={cartStyles.lienCommandes}
+      accessibilityRole="button" accessibilityLabel={`${t('profile.back', 'Retour')} · ${t('tabs.cart')}`} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name="chevron-back" size={16} color={THEME.ink} />
+      <Text style={cartStyles.lienCommandesTxt} numberOfLines={1}>{t('tabs.cart')}</Text>
+    </TouchableOpacity>
+  ) : (
+    <TouchableOpacity activeOpacity={0.8} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandes}
+      accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name="receipt-outline" size={16} color={THEME.ink} />
+      <Text style={cartStyles.lienCommandesTxt} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
+      <Ionicons name="chevron-forward" size={16} color={THEME.muted} />
+    </TouchableOpacity>
   );
   const listeCommandes = <ListeCommandes commandes={mesCommandes} t={t} fmtPrice={fmtPrice} />;
   // Suivi après commande et détail d'une commande : montés dans les deux
@@ -1389,6 +1418,19 @@ const CartScreen = ({ isAuth, integre = false }) => {
     </>
   );
 
+  // Partie « À acheter » (Acheter) sous la liste magique, dans la liste du panier :
+  // même place dans les deux rendus (panier vide ou non), jamais démontée quand le
+  // panier se remplit ou se vide.
+  const piedListe = (
+    <View>
+      <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length ? { marginTop: 8 } : null} />
+      {pied ? <View ref={blocPiedRef} collapsable={false}>{pied}</View> : null}
+    </View>
+  );
+  const titreDansLePanier = pied ? (
+    <Text style={cartStyles.titreSection} numberOfLines={1}>{t('achats.dansLePanier', 'Dans le panier')}</Text>
+  ) : null;
+
   const fenetreRayons = rayons ? (
     <Modal visible animationType="slide" onRequestClose={() => setRayons(null)}>
       <RayonsScreen puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
@@ -1397,6 +1439,29 @@ const CartScreen = ({ isAuth, integre = false }) => {
   ) : null;
 
   if (cartItems.length === 0) {
+    // Avec « À acheter » dessous : une ligne courte, la suite est le contenu principal.
+    const enTeteVide = !panierLu ? <SquelettePanier /> : pied ? (
+      <View>
+        {titreDansLePanier}
+        <TexteEquilibre style={cartStyles.videCourt}>{t('cart.emptyCart')}</TexteEquilibre>
+      </View>
+    ) : (
+      <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
+        <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
+        {integre ? null : <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>}
+        {/* Deux chemins pour remplir le panier, dans l'onglet Acheter. */}
+        <View style={VIDE_ACTIONS}>
+          <TouchableOpacity onPress={() => allerA(navigation, 'shops')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
+            <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+            <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => allerA(navigation, 'products')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
+            <Ionicons name="pricetags-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+            <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('listScreen.compareMyList')}</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
     return (
       <View style={cartStyles.screen}>
         {/* Premier enfant dans les deux rendus : l'écran Rayons reste ouvert quand le panier se remplit. */}
@@ -1411,27 +1476,20 @@ const CartScreen = ({ isAuth, integre = false }) => {
             </View>
           </View>
           )}
-          {segmentVue}
-          {vue === 'commandes' ? listeCommandes : !panierLu ? <SquelettePanier /> : (
-          <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-            <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
-              <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
-              {integre ? null : <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>}
-              {/* Deux chemins pour remplir le panier, dans l'onglet Acheter. */}
-              <View style={VIDE_ACTIONS}>
-                <TouchableOpacity onPress={() => allerA(navigation, 'shops')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
-                  <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
-                  <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => allerA(navigation, 'products')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
-                  <Ionicons name="pricetags-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
-                  <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('listScreen.compareMyList')}</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-            <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} />
-          </ScrollView>
-          )}
+          <View style={cartStyles.ligneLien}>{lienCommandes}</View>
+          {vue === 'commandes' ? listeCommandes : null}
+          {/* Liste gardée montée sous Mes commandes : « À acheter » garde son état. */}
+          <View style={[cartStyles.screen, vue === 'commandes' && CACHE_VUE]}>
+            <FlatList
+              ref={listeRef}
+              data={LISTE_VIDE}
+              renderItem={null}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 40 }}
+              ListHeaderComponent={enTeteVide}
+              ListFooterComponent={panierLu ? piedListe : null}
+            />
+          </View>
         </SafeAreaView>
         {modalesCommandes}
       </View>
@@ -1585,9 +1643,9 @@ const CartScreen = ({ isAuth, integre = false }) => {
       {/* Header avec titre + poubelle */}
       <View style={cartStyles.header}>
         <View style={cartStyles.headerRow}>
-          <View style={{ flex: 1 }}>
-            {/* Dans Acheter, le segment « Panier » sert déjà de titre : seule la poubelle reste. */}
-            {integre ? null : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
+          <View style={{ flex: 1, alignItems: 'flex-start' }}>
+            {/* Dans Acheter, le segment « Panier » sert déjà de titre : lien Mes commandes et poubelle. */}
+            {integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
@@ -1596,14 +1654,18 @@ const CartScreen = ({ isAuth, integre = false }) => {
           ) : null}
         </View>
       </View>
-      {segmentVue}
-      {vue === 'commandes' ? listeCommandes : (<>
+      {integre ? null : <View style={cartStyles.ligneLien}>{lienCommandes}</View>}
+      {vue === 'commandes' ? listeCommandes : null}
+      {/* Liste gardée montée sous Mes commandes : « À acheter » garde son état. */}
+      <View style={[cartStyles.screen, vue === 'commandes' && CACHE_VUE]}>
       <FlatList
+        ref={listeRef}
         data={groupedCart}
         keyExtractor={(item, i) => item.shop + i}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
-        ListFooterComponent={<ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={{ marginTop: 8 }} />}
+        ListHeaderComponent={titreDansLePanier}
+        ListFooterComponent={piedListe}
         renderItem={({ item: group }) => {
           const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
           const someSelected = group.items.some(it => selectedCart[it._originalIndex]);
@@ -1673,7 +1735,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
           );
         }}
       />
-      {Object.values(selectedCart).some(v => v) && (
+      {Object.values(selectedCart).some(v => v) ? (
       <View style={cartStyles.bottomWrap}>
         <View style={cartStyles.bottomRow}>
           <Text style={cartStyles.bottomCount}>{t('productsScreen.productsTotal')}</Text>
@@ -1688,8 +1750,8 @@ const CartScreen = ({ isAuth, integre = false }) => {
           <Text style={cartStyles.ctaTxt} numberOfLines={1}>{t('commande.finaliser')}</Text>
         </TouchableOpacity>
       </View>
-      )}
-      </>)}
+      ) : null}
+      </View>
 
       {/* « Et avec ceci ? » avant la feuille de commande */}
       <FeuilleEtAvecCeci

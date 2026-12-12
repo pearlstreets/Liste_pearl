@@ -1,0 +1,10 @@
+{
+  "achats": {
+    "dansLePanier": "Dans le panier",
+    "aAcheter": "À acheter"
+  },
+  "favorites": {
+    "introuvablesTitre": "Favoris plus vendus près de vous",
+    "introuvablesAide": "Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin."
+  }
+}

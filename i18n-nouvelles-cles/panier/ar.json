@@ -1,0 +1,10 @@
+{
+  "achats": {
+    "dansLePanier": "في السلة",
+    "aAcheter": "للشراء"
+  },
+  "favorites": {
+    "introuvablesTitre": "مفضلات لم تعد تُباع بالقرب منك",
+    "introuvablesAide": "لم تعد المتاجر القريبة تعرضها: يمكنك إزالتها من هنا."
+  }
+}

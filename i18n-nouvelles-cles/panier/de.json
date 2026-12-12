@@ -1,0 +1,10 @@
+{
+  "achats": {
+    "dansLePanier": "Im Warenkorb",
+    "aAcheter": "Noch zu kaufen"
+  },
+  "favorites": {
+    "introuvablesTitre": "Favoriten, die in Ihrer Nähe nicht mehr verkauft werden",
+    "introuvablesAide": "Geschäfte in der Nähe bieten sie nicht mehr an: Entfernen Sie sie bei Bedarf hier."
+  }
+}

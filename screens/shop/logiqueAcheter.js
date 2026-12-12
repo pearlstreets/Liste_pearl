@@ -100,3 +100,32 @@ export function libelleNet(v, defaut = '') {
   const s = String(v == null ? '' : v).replace(/[:•]/g, '').trim();
   return s || defaut;
 }
+
+/** Noms à rapprocher d'un article de liste (noms français équivalents d'un article venu de Menus). */
+export function nomsArticle(it) {
+  if (!it) return '';
+  return (it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length) ? it.matchNames : it.name;
+}
+
+/**
+ * Articles de « À acheter » (Ma liste) répartis entre ceux qui restent à acheter
+ * et ceux déjà au panier : un article dont un produit du panier est le
+ * rapprochement sûr (`trouver(noms, lignesDuPanier)`, lib/matchProduct) n'est
+ * pas proposé une deuxième fois. Panier illisible ou vide : tout reste à acheter.
+ * `signature` change seulement quand la répartition change.
+ */
+export function separerAuPanier(items, panier, trouver) {
+  let lignes = panier;
+  try { if (typeof panier === 'string') lignes = JSON.parse(panier); } catch { lignes = null; }
+  lignes = (Array.isArray(lignes) ? lignes : []).filter((l) => l && typeof l === 'object' && l.name);
+  const liste = (Array.isArray(items) ? items : []).filter(Boolean);
+  if (!lignes.length || typeof trouver !== 'function') return { aAcheter: liste, auPanier: [], signature: '' };
+  const aAcheter = [];
+  const auPanier = [];
+  liste.forEach((it) => {
+    let m = null;
+    try { m = trouver(nomsArticle(it), lignes); } catch { m = null; }
+    (m ? auPanier : aAcheter).push(it);
+  });
+  return { aAcheter, auPanier, signature: auPanier.map((it) => String(it.name || '')).join('\u0001') };
+}

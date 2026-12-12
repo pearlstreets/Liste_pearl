@@ -1,0 +1,10 @@
+{
+  "achats": {
+    "dansLePanier": "In your cart",
+    "aAcheter": "To buy"
+  },
+  "favorites": {
+    "introuvablesTitre": "Favourites no longer sold near you",
+    "introuvablesAide": "Nearby shops no longer offer them: remove them here if you like."
+  }
+}

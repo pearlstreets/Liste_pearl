@@ -1,8 +1,10 @@
 // Noms des onglets du bas et passage d'un onglet à l'autre.
-// L'onglet « Acheter » réunit les anciens onglets Produits (segment « Comparer
-// ma liste »), Boutiques (segment « Boutiques ») et Panier (segment « Panier »).
+// L'onglet « Acheter » a deux segments : « Panier » (le panier, puis « À acheter » :
+// l'ancien segment Comparer, sources Ma liste et Menus) et « Boutiques ».
 // Les anciens noms de route 'products', 'shops' et 'cart' restent valables :
-// ils ouvrent Acheter sur le bon segment, avec tous leurs paramètres.
+// ils ouvrent Acheter sur le bon segment, avec tous leurs paramètres. Le segment
+// 'comparer' (constante SEGMENT_COMPARER, route 'products', 'shop' de Menus)
+// reste accepté partout : il ouvre le Panier sur « À acheter ».
 
 export const ROUTE_ACHETER = 'acheter';
 export const ROUTE_MUSCU = 'muscu';
@@ -10,13 +12,19 @@ export const SEGMENT_COMPARER = 'comparer';
 export const SEGMENT_BOUTIQUES = 'boutiques';
 export const SEGMENT_PANIER = 'panier';
 // Ordre des segments d'Acheter, de gauche à droite.
-export const SEGMENTS_ACHETER = [SEGMENT_COMPARER, SEGMENT_BOUTIQUES, SEGMENT_PANIER];
+export const SEGMENTS_ACHETER = [SEGMENT_PANIER, SEGMENT_BOUTIQUES];
 export const ANCIENNES_ROUTES = { products: SEGMENT_COMPARER, shops: SEGMENT_BOUTIQUES, cart: SEGMENT_PANIER };
 
-/** Segment d'Acheter valable, sinon `defaut`. */
-export const segmentValable = (s, defaut) => (SEGMENTS_ACHETER.includes(s) ? s : defaut);
+// Ancien segment Comparer : c'est désormais la partie « À acheter » du Panier.
+const normaliserSegment = (s) => (s === SEGMENT_COMPARER ? SEGMENT_PANIER : s);
 
-// Source du segment « Comparer » : la liste de l'utilisateur (Ma liste) ou les
+/** Segment d'Acheter valable ('comparer' devient 'panier'), sinon `defaut` (même règle). */
+export const segmentValable = (s, defaut) => {
+  const n = normaliserSegment(s);
+  return SEGMENTS_ACHETER.includes(n) ? n : normaliserSegment(defaut);
+};
+
+// Source de « À acheter » (ancien segment Comparer) : la liste de l'utilisateur (Ma liste) ou les
 // courses du menu de la semaine (Menus). Paramètres de route : { segment:
 // 'comparer', source, vue, n } ; vue = 'rayon' | 'recette' (courses du menu).
 export const SOURCE_LISTE = 'liste';
@@ -40,6 +48,16 @@ export function sourceDemandee(params) {
   return params.segment === SEGMENT_COMPARER ? SOURCE_LISTE : null;
 }
 
+/**
+ * Vrai quand une route Acheter demande la partie « À acheter » du Panier :
+ * segment 'comparer' (ancienne route 'products', « Comparer » d'une recette, de
+ * Ma semaine, de Ma liste, 'shop' de Menus) ou source donnée (Ma liste, Menus).
+ */
+export function aAcheterDemande(params) {
+  if (!params || typeof params !== 'object') return false;
+  return params.segment === SEGMENT_COMPARER || !!sourceValable(params.source, null);
+}
+
 /** Vue des courses demandée ({ vue, n }) ou null. */
 export function vueDemandee(params) {
   if (!params || typeof params !== 'object' || !VUES_COURSES.includes(params.vue)) return null;
@@ -48,8 +66,8 @@ export function vueDemandee(params) {
 
 /**
  * Segment d'ouverture d'Acheter sans demande : Boutiques si le panier est vide et
- * qu'aucune sélection n'attend dans Comparer, sinon Comparer. Valeurs brutes de
- * KEY_CART et KEY_SELECTED ; illisible = vide.
+ * qu'aucune sélection n'attend dans « À acheter », sinon le Panier. Valeurs
+ * brutes de KEY_CART et KEY_SELECTED ; illisible = vide.
  */
 export function segmentDOuverture(panierBrut, selectionBrute) {
   let selection = 0;
@@ -59,7 +77,7 @@ export function segmentDOuverture(panierBrut, selectionBrute) {
   } catch {
     selection = 0;
   }
-  return compterPanier(panierBrut) > 0 || selection > 0 ? SEGMENT_COMPARER : SEGMENT_BOUTIQUES;
+  return compterPanier(panierBrut) > 0 || selection > 0 ? SEGMENT_PANIER : SEGMENT_BOUTIQUES;
 }
 
 /**
@@ -79,7 +97,7 @@ export const VOLET_MUSCU_SUIVI = 'aujourdhui';
 
 /**
  * Destination d'un segment de Menus demandé (route { segment, n }, MENUS_OUVRIR_SEGMENT, rappel) :
- * { menus: 'week' | 'discover' } reste dans Menus ; 'shop' (Courses) va dans Acheter > Comparer > Menus ;
+ * { menus: 'week' | 'discover' } reste dans Menus ; 'shop' (Courses) va dans Acheter > Panier > À acheter > Menus ;
  * l'ancien 'today' (suivi du jour) va dans l'onglet Muscu, volet Aujourd'hui ; tout le reste : null.
  */
 export function destinationSegmentMenus(x) {
