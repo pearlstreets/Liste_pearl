@@ -3959,6 +3959,47 @@
       "weekHeldMsg": "Неделя выполнена: тренировок {{count}}.",
       "goalShare": "Поделиться достигнутой целью",
       "goalMsg": "Цель дня достигнута!"
+    },
+    "formules": {
+      "titre": "Выберите тариф Pearl One",
+      "intro": "Выберите тариф, который вам подходит.",
+      "raison": {
+        "personnes": "Отслеживание ещё одного человека входит в тарифы Pearl One.",
+        "ia": "Умный помощник входит в тарифы Pearl One.",
+        "photo": "Анализ ваших фотографий входит в тарифы Pearl One.",
+        "sante": "Подключённые часы и весы входят в тарифы Pearl One."
+      },
+      "recommandee": "Рекомендуем",
+      "votreFormule": "Ваш тариф",
+      "moisCourt": "/мес.",
+      "lancement": "Стартовая цена {{prix}}, затем {{base}} для подписок, оформленных с {{date}}.",
+      "garantie": "Цена гарантирована: {{duree}}.",
+      "dureeAns_one": "{{count}} год",
+      "dureeAns_few": "{{count}} года",
+      "dureeAns_many": "{{count}} лет",
+      "dureeAns_other": "{{count}} года",
+      "dureeMois_one": "{{count}} месяц",
+      "dureeMois_few": "{{count}} месяца",
+      "dureeMois_many": "{{count}} месяцев",
+      "dureeMois_other": "{{count}} месяца",
+      "choisir": "Выбрать {{nom}}",
+      "voir": "Посмотреть тарифы",
+      "chargement": "Загрузка тарифов",
+      "erreur": "Не удалось загрузить тарифы. Вы можете посмотреть их на сайте.",
+      "paiement": "Оплата проходит на сайте Pearl Streets, с той же учётной записью.",
+      "av": {
+        "personnes": "Отслеживаемых людей: {{n}}",
+        "ia": "Умный помощник включён",
+        "livraison": "Бесплатных доставок в месяц: {{n}}",
+        "xp": "Кэшбэк XP x{{n}}",
+        "avantPremiere": "Акции раньше всех",
+        "avantPremiereH": "Акции раньше всех, на {{n}} ч раньше",
+        "sejourMois": "Pearl Séjour: {{n}} в месяц",
+        "sejourJour": "Pearl Séjour: {{n}} в день",
+        "sante": "Подключённые часы и весы",
+        "reduction": "Скидка для участников в магазинах",
+        "rencontres": "Pearl Meet, знакомства"
+      }
     }
   },
   "counts": {

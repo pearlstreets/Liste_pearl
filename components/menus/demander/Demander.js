@@ -1,10 +1,10 @@
 // Barre « Demander » : champ + suggestions + feuille de résultats. Les deux domaines (recettes, muscu) fournissent
 // leurs fonctions (local, ia) et leurs lignes ; ce composant gère le déroulé, les états et la fermeture.
 import React, { useCallback, useState } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, Linking, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
 import { T } from '../theme';
 import { ErrorBox } from '../ui';
-import { URL_ABONNEMENT } from '../../../services/pearlOne';
+import { ouvrirPopupFormules } from '../../../services/pearlOne';
 import useT from '../useT';
 import Barre from './Barre';
 import Feuille from './Feuille';
@@ -39,11 +39,7 @@ export default function Demander({
     },
     [lancer]
   );
-  const ouvrirAbonnement = useCallback(() => {
-    Promise.resolve()
-      .then(() => Linking.openURL(URL_ABONNEMENT))
-      .catch(() => null);
-  }, []);
+  const ouvrirAbonnement = useCallback(() => ouvrirPopupFormules('ia'), []);
   const r = etat && etat.phase === 'ok' ? etat.resultat : null;
   return (
     <View style={style}>

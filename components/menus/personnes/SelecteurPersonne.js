@@ -1,5 +1,5 @@
 // Pastilles des personnes suivies, en haut de l'écran Aujourd'hui et de Muscu : un prénom par pastille, un
-// « + » pour suivre une autre personne du foyer (ou, sans abonnement, la carte Pearl One).
+// « + » pour suivre une autre personne du foyer (limite atteinte : le pop-up des formules Pearl One).
 import React, { memo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -8,6 +8,7 @@ import { C } from '../suivi/kit';
 import { prenomDe } from '../../../lib/menus/personnes';
 import CartePearlOne from './CartePearlOne';
 import AjoutPersonne from './AjoutPersonne';
+import { ouvrirAbonnement } from './usePersonnes';
 
 /** Libellé d'une personne suivie : son prénom, « Moi » pour la personne principale sans prénom. */
 export const nomPersonne = (t, x) =>
@@ -15,13 +16,12 @@ export const nomPersonne = (t, x) =>
 
 /**
  * p : résultat de usePersonnes(). ajout : montre le « + » (faux : pastilles seules).
- * Les cartes Pearl One (lecture seule, 2e personne) s'affichent sous les pastilles.
+ * La carte Pearl One (suivi en lecture seule) s'affiche sous les pastilles.
  */
 export default memo(function SelecteurPersonne({ p, ajout = true, style }) {
   const t = useT();
   const [modal, setModal] = useState(false);
-  const [carte, setCarte] = useState(false);
-  const montrerPlus = ajout && p.pret && (p.peutAjouter || (!p.membre && p.suivis.length === 1));
+  const montrerPlus = ajout && p.pret && (p.peutAjouter || p.limiteAtteinte);
 
   return (
     <View style={[s.wrap, style]}>
@@ -39,7 +39,6 @@ export default memo(function SelecteurPersonne({ p, ajout = true, style }) {
             <TouchableOpacity
               key={x.id || 'moi'}
               onPress={() => {
-                setCarte(false);
                 p.choisir(x.id);
               }}
               activeOpacity={0.85}
@@ -64,7 +63,7 @@ export default memo(function SelecteurPersonne({ p, ajout = true, style }) {
         })}
         {montrerPlus ? (
           <TouchableOpacity
-            onPress={() => (p.peutAjouter ? setModal(true) : setCarte((v) => !v))}
+            onPress={() => (p.peutAjouter ? setModal(true) : ouvrirAbonnement())}
             activeOpacity={0.85}
             accessibilityRole="button"
             accessibilityLabel={t('personnes.ajouter')}
@@ -80,8 +79,6 @@ export default memo(function SelecteurPersonne({ p, ajout = true, style }) {
           texte={t('personnes.lectureTexte', { prenom: p.prenom })}
           style={s.carte}
         />
-      ) : carte ? (
-        <CartePearlOne style={s.carte} />
       ) : null}
       {modal ? <AjoutPersonne p={p} onClose={() => setModal(false)} /> : null}
     </View>

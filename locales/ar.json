@@ -4077,6 +4077,51 @@
       "weekHeldMsg": "أنجزتُ أسبوعي: {{count}} حصص تدريب.",
       "goalShare": "مشاركة هدفي المحقق",
       "goalMsg": "تم تحقيق هدف اليوم!"
+    },
+    "formules": {
+      "titre": "اختاروا باقة Pearl One",
+      "intro": "اختاروا الباقة التي تناسبكم.",
+      "raison": {
+        "personnes": "متابعة شخص إضافي جزء من باقات Pearl One.",
+        "ia": "المساعد الذكي جزء من باقات Pearl One.",
+        "photo": "تحليل صوركم جزء من باقات Pearl One.",
+        "sante": "الساعة والميزان المتصلان جزء من باقات Pearl One."
+      },
+      "recommandee": "موصى بها",
+      "votreFormule": "باقتكم",
+      "moisCourt": "/شهر",
+      "lancement": "سعر الإطلاق {{prix}}، ثم {{base}} للاشتراكات المبرمة ابتداءً من {{date}}.",
+      "garantie": "السعر مضمون لمدة {{duree}}.",
+      "dureeAns_zero": "{{count}} سنة",
+      "dureeAns_one": "سنة واحدة",
+      "dureeAns_two": "سنتان",
+      "dureeAns_few": "{{count}} سنوات",
+      "dureeAns_many": "{{count}} سنة",
+      "dureeAns_other": "{{count}} سنة",
+      "dureeMois_zero": "{{count}} شهر",
+      "dureeMois_one": "شهر واحد",
+      "dureeMois_two": "شهران",
+      "dureeMois_few": "{{count}} أشهر",
+      "dureeMois_many": "{{count}} شهرًا",
+      "dureeMois_other": "{{count}} شهر",
+      "choisir": "اختيار {{nom}}",
+      "voir": "عرض الباقات",
+      "chargement": "جارٍ تحميل الباقات",
+      "erreur": "تعذر تحميل الباقات. يمكنكم الاطلاع عليها في الموقع.",
+      "paiement": "يتم الدفع على موقع Pearl Streets، بالحساب نفسه.",
+      "av": {
+        "personnes": "الأشخاص المتابعون: {{n}}",
+        "ia": "المساعد الذكي مشمول",
+        "livraison": "توصيلات مجانية شهريًا: {{n}}",
+        "xp": "استرداد نقدي XP x{{n}}",
+        "avantPremiere": "العروض قبل الجميع",
+        "avantPremiereH": "العروض قبل الجميع، بسبق {{n}} ساعة",
+        "sejourMois": "Pearl Séjour: {{n}} شهريًا",
+        "sejourJour": "Pearl Séjour: {{n}} يوميًا",
+        "sante": "ساعة وميزان متصلان",
+        "reduction": "خصم للأعضاء في المتاجر",
+        "rencontres": "Pearl Meet، لقاءات"
+      }
     }
   },
   "counts": {

@@ -16,6 +16,7 @@ import { T, TAILLES } from './theme';
 import { Loading, ErrorBox } from './ui';
 import { MenusProvider, useMenus } from './MenusContext';
 import useT from './useT';
+import { PopupFormulesHost } from './pearlOne/PopupFormules';
 import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
 import Accueil from './Accueil';
@@ -358,6 +359,7 @@ export default function MenusScreen({ navigation }) {
       <MenusProvider>
         <Inner navigation={navigation} />
       </MenusProvider>
+      <PopupFormulesHost />
     </SafeAreaView>
   );
 }

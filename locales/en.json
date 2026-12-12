@@ -3831,6 +3831,43 @@
       "weekHeldMsg": "Week on track: {{count}} workouts done.",
       "goalShare": "Share my goal reached",
       "goalMsg": "Daily goal reached!"
+    },
+    "formules": {
+      "titre": "Choose your Pearl One plan",
+      "intro": "Choose the plan that suits you.",
+      "raison": {
+        "personnes": "Following one more person is part of the Pearl One plans.",
+        "ia": "The smart assistant is part of the Pearl One plans.",
+        "photo": "Photo analysis is part of the Pearl One plans.",
+        "sante": "The connected watch and scale are part of the Pearl One plans."
+      },
+      "recommandee": "Recommended",
+      "votreFormule": "Your plan",
+      "moisCourt": "/month",
+      "lancement": "Launch price {{prix}}, then {{base}} for subscriptions taken out from {{date}}.",
+      "garantie": "Price guaranteed for {{duree}}.",
+      "dureeAns_one": "{{count}} year",
+      "dureeAns_other": "{{count}} years",
+      "dureeMois_one": "{{count}} month",
+      "dureeMois_other": "{{count}} months",
+      "choisir": "Choose {{nom}}",
+      "voir": "See the plans",
+      "chargement": "Loading plans",
+      "erreur": "The plans could not be loaded. You can view them on the website.",
+      "paiement": "Payment is made on the Pearl Streets website, with the same account.",
+      "av": {
+        "personnes": "People followed: {{n}}",
+        "ia": "Smart assistant included",
+        "livraison": "Free deliveries per month: {{n}}",
+        "xp": "XP cashback x{{n}}",
+        "avantPremiere": "Early access to promotions",
+        "avantPremiereH": "Early access to promotions, {{n}} h ahead",
+        "sejourMois": "Pearl Séjour: {{n}} per month",
+        "sejourJour": "Pearl Séjour: {{n}} per day",
+        "sante": "Connected watch and scale",
+        "reduction": "Member discount in shops",
+        "rencontres": "Pearl Meet, introductions"
+      }
     }
   },
   "counts": {

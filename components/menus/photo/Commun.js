@@ -5,13 +5,9 @@ import { View, Text, TouchableOpacity, ActivityIndicator, Linking, StyleSheet } 
 import { T } from '../theme';
 import Bouton from '../demander/Bouton';
 import useT from '../useT';
-import { URL_ABONNEMENT } from '../../../services/pearlOne';
+import { ouvrirPopupFormules } from '../../../services/pearlOne';
 
-export const ouvrirAbonnement = () => {
-  Promise.resolve()
-    .then(() => Linking.openURL(URL_ABONNEMENT))
-    .catch(() => null);
-};
+export const ouvrirAbonnement = () => ouvrirPopupFormules('photo');
 
 const ouvrirReglages = () => {
   Promise.resolve()

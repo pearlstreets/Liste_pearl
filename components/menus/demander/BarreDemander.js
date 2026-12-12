@@ -11,7 +11,7 @@ import ExerciseDetail from '../muscu/ExerciseDetail';
 import { useMenus } from '../MenusContext';
 import { useMuscu } from '../muscu/MuscuContext';
 import useT from '../useT';
-import { usePearlOne } from '../../../services/pearlOne';
+import { useDroitsPearlOne } from '../../../services/pearlOne';
 import {
   comprendre,
   construireLexique,
@@ -64,7 +64,7 @@ function BarreRecettes({ onOpenRecipe, style }) {
   const t = useT();
   const m = useMenus();
   const langue = useLangue();
-  const { membre, pret } = usePearlOne();
+  const { iaAutorisee, pret } = useDroitsPearlOne();
   const lexique = useMemo(() => construireLexique(t), [t]);
   const suggestions = useSuggestions('recettes', t);
   const [photo, setPhoto] = useState(false);
@@ -176,7 +176,7 @@ function BarreRecettes({ onOpenRecipe, style }) {
         local={local}
         ia={ia}
         langue={langue}
-        membre={membre && pret}
+        membre={iaAutorisee && pret}
         onPhoto={() => setPhoto(true)}
         rendreLignes={rendre}
         style={style}
@@ -185,7 +185,7 @@ function BarreRecettes({ onOpenRecipe, style }) {
         visible={photo}
         onClose={() => setPhoto(false)}
         langue={langue}
-        membre={membre && pret}
+        membre={iaAutorisee && pret}
         lexique={lexique}
         noms={nomsIngredients}
         contexte={contextePhoto}
@@ -203,7 +203,7 @@ function BarreMuscu({ style }) {
   const t = useT();
   const mu = useMuscu();
   const langue = useLangue();
-  const { membre, pret } = usePearlOne();
+  const { iaAutorisee, pret } = useDroitsPearlOne();
   const lexique = useMemo(() => construireLexique(t), [t]);
   const suggestions = useSuggestions('muscu', t);
   const [detail, setDetail] = useState(null);
@@ -267,7 +267,7 @@ function BarreMuscu({ style }) {
         local={local}
         ia={ia}
         langue={langue}
-        membre={membre && pret}
+        membre={iaAutorisee && pret}
         masque={!!detail}
         rendreLignes={rendre}
         style={style}

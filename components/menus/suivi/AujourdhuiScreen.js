@@ -12,7 +12,7 @@ import { progressShareText } from '../../../lib/menus/partage';
 import useSuivi from './useSuivi';
 import AjoutRepas from './AjoutRepas';
 import RepasPhoto from '../photo/RepasPhoto';
-import { usePearlOne } from '../../../services/pearlOne';
+import { useDroitsPearlOne } from '../../../services/pearlOne';
 import usePersonnes from '../personnes/usePersonnes';
 import SelecteurPersonne from '../personnes/SelecteurPersonne';
 import { mealSide } from '../../../lib/menus/sides';
@@ -72,7 +72,7 @@ export default function AujourdhuiScreen({
   const [date, setDate] = useState(() => dateDe());
   const [ajout, setAjout] = useState(false);
   const [photo, setPhoto] = useState(false);
-  const { membre, pret } = usePearlOne();
+  const { iaAutorisee, pret } = useDroitsPearlOne();
   const [brouillonPoids, setBrouillonPoids] = useState(null);
   const tabH = useContext(BottomTabBarHeightContext);
   const lang = m.lang;
@@ -466,7 +466,7 @@ export default function AujourdhuiScreen({
         visible={photo}
         onClose={() => setPhoto(false)}
         langue={lang}
-        membre={membre && pret}
+        membre={iaAutorisee && pret}
         onAjouter={(r) => modifier((x) => ajouterRepas(x, date, r))}
         onSaisieManuelle={() => setAjout(true)}
       />

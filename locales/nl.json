@@ -3829,6 +3829,43 @@
       "weekHeldMsg": "Week gehaald: {{count}} trainingen gedaan.",
       "goalShare": "Mijn bereikte doel delen",
       "goalMsg": "Dagdoel bereikt!"
+    },
+    "formules": {
+      "titre": "Kies uw Pearl One abonnement",
+      "intro": "Kies het abonnement dat bij u past.",
+      "raison": {
+        "personnes": "Nog een persoon volgen hoort bij de Pearl One abonnementen.",
+        "ia": "De slimme assistent hoort bij de Pearl One abonnementen.",
+        "photo": "De analyse van uw foto's hoort bij de Pearl One abonnementen.",
+        "sante": "Het verbonden horloge en de weegschaal horen bij de Pearl One abonnementen."
+      },
+      "recommandee": "Aanbevolen",
+      "votreFormule": "Uw abonnement",
+      "moisCourt": "/maand",
+      "lancement": "Introductieprijs {{prix}}, daarna {{base}} voor abonnementen afgesloten vanaf {{date}}.",
+      "garantie": "Prijs gegarandeerd gedurende {{duree}}.",
+      "dureeAns_one": "{{count}} jaar",
+      "dureeAns_other": "{{count}} jaar",
+      "dureeMois_one": "{{count}} maand",
+      "dureeMois_other": "{{count}} maanden",
+      "choisir": "Kies {{nom}}",
+      "voir": "Abonnementen bekijken",
+      "chargement": "Abonnementen laden",
+      "erreur": "De abonnementen konden niet worden geladen. U kunt ze bekijken op de website.",
+      "paiement": "De betaling gebeurt op de website van Pearl Streets, met hetzelfde account.",
+      "av": {
+        "personnes": "Gevolgde personen: {{n}}",
+        "ia": "Slimme assistent inbegrepen",
+        "livraison": "Gratis leveringen per maand: {{n}}",
+        "xp": "XP-cashback x{{n}}",
+        "avantPremiere": "Aanbiedingen als eerste",
+        "avantPremiereH": "Aanbiedingen als eerste, {{n}} u voorsprong",
+        "sejourMois": "Pearl Séjour: {{n}} per maand",
+        "sejourJour": "Pearl Séjour: {{n}} per dag",
+        "sante": "Verbonden horloge en weegschaal",
+        "reduction": "Ledenkorting in winkels",
+        "rencontres": "Pearl Meet, ontmoetingen"
+      }
     }
   },
   "counts": {
