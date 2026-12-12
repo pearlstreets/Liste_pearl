@@ -201,7 +201,17 @@
     "noShopMatch": "No shop found",
     "noProductMatch": "No product found",
     "instructions": "Special instructions",
-    "addComment": "Add a comment"
+    "addComment": "Add a comment",
+    "openUntil": "Open · closes at {{time}}",
+    "openNow": "Open",
+    "closedUntil": "Closed · opens at {{time}}",
+    "closed": "Closed",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Outside delivery area",
+    "nearMe": "Near me",
+    "openNowFilter": "Open now",
+    "searching": "Searching"
   },
   "common": {
     "euroSymbol": " €",

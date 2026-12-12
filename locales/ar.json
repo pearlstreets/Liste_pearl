@@ -204,7 +204,17 @@
     "noShopMatch": "لم يتم العثور على متجر",
     "noProductMatch": "لم يتم العثور على منتج",
     "instructions": "تعليمات خاصة",
-    "addComment": "إضافة تعليق"
+    "addComment": "إضافة تعليق",
+    "openUntil": "مفتوح · يغلق الساعة {{time}}",
+    "openNow": "مفتوح",
+    "closedUntil": "مغلق · يفتح الساعة {{time}}",
+    "closed": "مغلق",
+    "distanceKm": "{{value}} كم",
+    "distanceM": "{{value}} م",
+    "outOfZone": "خارج منطقة التوصيل",
+    "nearMe": "بالقرب مني",
+    "openNowFilter": "مفتوح الآن",
+    "searching": "جارٍ البحث"
   },
   "common": {
     "euroSymbol": " €",

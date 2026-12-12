@@ -201,7 +201,17 @@
     "noShopMatch": "Ingen butik hittades",
     "noProductMatch": "Ingen produkt hittades",
     "instructions": "Särskilda instruktioner",
-    "addComment": "Lägg till en kommentar"
+    "addComment": "Lägg till en kommentar",
+    "openUntil": "Öppet · stänger {{time}}",
+    "openNow": "Öppet",
+    "closedUntil": "Stängt · öppnar {{time}}",
+    "closed": "Stängt",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Utanför leveransområdet",
+    "nearMe": "Nära mig",
+    "openNowFilter": "Öppet nu",
+    "searching": "Söker"
   },
   "common": {
     "euroSymbol": " €",

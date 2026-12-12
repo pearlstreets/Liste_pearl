@@ -201,7 +201,17 @@
     "noShopMatch": "Geen winkel gevonden",
     "noProductMatch": "Geen product gevonden",
     "instructions": "Speciale instructies",
-    "addComment": "Voeg een opmerking toe"
+    "addComment": "Voeg een opmerking toe",
+    "openUntil": "Open · sluit om {{time}}",
+    "openNow": "Open",
+    "closedUntil": "Gesloten · opent om {{time}}",
+    "closed": "Gesloten",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Buiten bezorggebied",
+    "nearMe": "In de buurt",
+    "openNowFilter": "Nu open",
+    "searching": "Bezig met zoeken"
   },
   "common": {
     "euroSymbol": " €",

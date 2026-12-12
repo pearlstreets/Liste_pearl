@@ -201,7 +201,17 @@
     "noShopMatch": "未找到商店",
     "noProductMatch": "未找到商品",
     "instructions": "特殊说明",
-    "addComment": "添加备注"
+    "addComment": "添加备注",
+    "openUntil": "营业中 · {{time}}打烊",
+    "openNow": "营业中",
+    "closedUntil": "已打烊 · {{time}}开门",
+    "closed": "已打烊",
+    "distanceKm": "{{value}} 公里",
+    "distanceM": "{{value}} 米",
+    "outOfZone": "超出配送范围",
+    "nearMe": "附近",
+    "openNowFilter": "正在营业",
+    "searching": "正在搜索"
   },
   "common": {
     "euroSymbol": " €",
