@@ -897,7 +897,7 @@ export default function ListScreen() {
             <Ionicons name="mail-outline" size={16} color={THEME.brandDark} />
             {shareRequests.length > 0 && (
               <View style={{ backgroundColor: THEME.danger, borderRadius:10, minWidth:20, height:20, alignItems:'center', justifyContent:'center', paddingHorizontal:5, marginLeft:6 }}>
-                <Text style={{ color:'#fff', fontWeight:'800', fontSize:11.5 }}>{shareRequests.length}</Text>
+                <Text style={{ color:'#fff', fontWeight:'800', fontSize: 12 }}>{shareRequests.length}</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -907,7 +907,7 @@ export default function ListScreen() {
           <TouchableOpacity onPress={() => setGrantedOpen(true)} activeOpacity={0.8}
             style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.terraSoft, borderRadius:TAILLES.boutonPetit / 2, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:10 }}>
             <Ionicons name="people" size={15} color={THEME.terraDark} />
-            <Text style={{ marginLeft:6, fontWeight:'800', color:THEME.terraDark, fontSize:12.5 }}>
+            <Text style={{ marginLeft:6, fontWeight:'800', color:THEME.terraDark, fontSize: 13 }}>
               {granted.accepted.length}
               {granted.pending.length > 0 ? ` (+${granted.pending.length})` : ''}
             </Text>
@@ -1177,7 +1177,7 @@ export default function ListScreen() {
                       <Ionicons name="person" size={38} color={THEME.brandDark} />
                     </View>}
                 <Text style={{ fontSize:18, fontWeight:'800', color:THEME.ink, marginTop:12 }} numberOfLines={1}>{nom}</Text>
-                <Text style={{ fontSize:13.5, color:THEME.faint, marginTop:2 }} numberOfLines={1}>@{pu.username}</Text>
+                <Text style={{ fontSize: 13, color:THEME.faint, marginTop:2 }} numberOfLines={1}>@{pu.username}</Text>
                 {profilPartage.loading ? (
                   <ActivityIndicator style={{ marginTop:16 }} color={THEME.brand} />
                 ) : (
@@ -1186,16 +1186,16 @@ export default function ListScreen() {
                       <View style={{ flexDirection:'row', marginTop:16 }}>
                         <View style={{ alignItems:'center', marginHorizontal:18 }}>
                           <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.followers_count ?? 0}</Text>
-                          <Text style={{ fontSize:12.5, color:THEME.faint }}>{t('listScreen.profileFollowers', 'Abonnés')}</Text>
+                          <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowers', 'Abonnés')}</Text>
                         </View>
                         <View style={{ alignItems:'center', marginHorizontal:18 }}>
                           <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.following_count ?? 0}</Text>
-                          <Text style={{ fontSize:12.5, color:THEME.faint }}>{t('listScreen.profileFollowing', 'Abonnements')}</Text>
+                          <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowing', 'Abonnements')}</Text>
                         </View>
                       </View>
                     )}
                     {!!(pu.bio && String(pu.bio).trim()) && (
-                      <Text style={{ fontSize:13.5, color:THEME.muted, textAlign:'center', marginTop:14 }} numberOfLines={4}>{String(pu.bio).trim()}</Text>
+                      <Text style={{ fontSize: 13, color:THEME.muted, textAlign:'center', marginTop:14 }} numberOfLines={4}>{String(pu.bio).trim()}</Text>
                     )}
                   </>
                 )}
@@ -1231,7 +1231,7 @@ export default function ListScreen() {
                       </View>}
                   <View style={{ flex:1, marginLeft:10 }}>
                     <Text style={{ fontSize:14, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{g.user?.name || g.user?.username}</Text>
-                    <Text style={{ fontSize:12.5, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
+                    <Text style={{ fontSize: 13, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
                   </View>
                   </TouchableOpacity>
                   <TouchableOpacity
@@ -1243,7 +1243,7 @@ export default function ListScreen() {
                       } catch {}
                     }}
                     activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize:12.5 }}>{t('listScreen.revoke', 'Retirer')}</Text>
+                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize: 13 }}>{t('listScreen.revoke', 'Retirer')}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
@@ -1267,7 +1267,7 @@ export default function ListScreen() {
                       } catch {}
                     }}
                     activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize:12.5 }}>{t('listScreen.revoke', 'Retirer')}</Text>
+                    <Text style={{ color:THEME.danger, fontWeight:'700', fontSize: 13 }}>{t('listScreen.revoke', 'Retirer')}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
@@ -1360,7 +1360,7 @@ export default function ListScreen() {
                 onPress={() => { setShareModalOpen(false); setTimeout(() => DeviceEventEmitter.emit('OPEN_AUTH'), 350); }}
                 style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.brandSoft, borderRadius:12, padding:10, marginBottom:10 }}>
                 <Ionicons name="information-circle-outline" size={18} color={THEME.brandDark} style={{ marginRight:8 }} />
-                <Text style={{ flex:1, fontSize:12.5, color:THEME.brandDark, fontWeight:'600' }}>
+                <Text style={{ flex:1, fontSize: 13, color:THEME.brandDark, fontWeight:'600' }}>
                   {t('listScreen.shareNeedsLogin', 'Connectez-vous pour pouvoir envoyer une demande de partage.')} {t('auth.loginBtn')}
                 </Text>
               </TouchableOpacity>
@@ -1393,7 +1393,7 @@ export default function ListScreen() {
                         </View>}
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ fontSize: 14, fontWeight: '700', color: THEME.ink }} numberOfLines={1}>{u.display_name || u.firstName || u.username}</Text>
-                      <Text style={{ fontSize: 12.5, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
+                      <Text style={{ fontSize: 13, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
                     </View>
                     <Ionicons name="add-circle-outline" size={20} color={THEME.brand} />
                   </TouchableOpacity>
@@ -1522,7 +1522,7 @@ export default function ListScreen() {
 const videStyles = StyleSheet.create({
   zone: { flex: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge + 14, paddingVertical: 40 },
   titre: { fontFamily: SERIF, fontSize: 24, color: MARCHE.ink, textAlign: 'center' },
-  texte: { fontSize: 14.5, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 10, marginBottom: 28 },
+  texte: { fontSize: 15, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 10, marginBottom: 28 },
   bouton: {
     height: TAILLES.bouton,
     borderRadius: TAILLES.rayonBouton,

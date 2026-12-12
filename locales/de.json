@@ -210,7 +210,9 @@
     "ok": "OK",
     "cancel": "Abbrechen",
     "erreurTitre": "Es ist ein Problem aufgetreten",
-    "reessayer": "Erneut versuchen"
+    "reessayer": "Erneut versuchen",
+    "back": "Zurück",
+    "close": "Schließen"
   },
   "favorites": {
     "noFavorites": "Noch keine Lieblingsgeschäfte",
@@ -530,7 +532,8 @@
     "psTimeout": "Pearl Streets antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "psConnecte": "Sie sind mit dem Pearl Streets Konto {{compte}} angemeldet.",
-    "sessionExpiree": "Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an."
+    "sessionExpiree": "Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.",
+    "showPassword": "Passwort anzeigen"
   },
   "cart": {
     "today": "Heute",

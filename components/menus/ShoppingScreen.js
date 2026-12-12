@@ -828,10 +828,10 @@ const s = StyleSheet.create({
     minHeight: TAILLES.bouton,
     borderRadius: TAILLES.rayonBouton,
   },
-  btnNoir: { backgroundColor: MARCHE.vert },
+  btnNoir: { backgroundColor: MARCHE.noir },
   // Vue par recette : chaque ligne sans produit est une petite carte à part.
   rowAlone: { marginBottom: 8 },
-  listLink: { height: 40, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  listLink: { height: 44, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   listLinkTxt: { fontSize: 14, fontWeight: '600', color: T.ink, textDecorationLine: 'underline' },
   bar: {
     paddingHorizontal: TAILLES.marge,

@@ -477,7 +477,7 @@ export default function Onboarding({ onFinish }) {
                 <Card style={s.box}>
                   <Text style={k.sbLab}>{t('muscu.av_hub_sex')}</Text>
                   <Text
-                    style={[s.sexVal, !sex && { color: A.faint }]}
+                    style={[s.sexVal, !sex && { color: A.muted }]}
                     numberOfLines={1}
                     adjustsFontSizeToFit
                   >

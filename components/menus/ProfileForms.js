@@ -1005,7 +1005,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
   },
-  gridOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  gridOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   gridOff: { backgroundColor: '#fff', borderColor: T.borderInput },
   equipGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   equipCard: {

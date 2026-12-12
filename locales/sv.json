@@ -210,7 +210,9 @@
     "ok": "OK",
     "cancel": "Avbryt",
     "erreurTitre": "Ett problem har uppstått",
-    "reessayer": "Försök igen"
+    "reessayer": "Försök igen",
+    "back": "Tillbaka",
+    "close": "Stäng"
   },
   "favorites": {
     "noFavorites": "Inga favoritbutiker ännu",
@@ -530,7 +532,8 @@
     "psTimeout": "Pearl Streets svarar inte. Kontrollera din anslutning och försök igen.",
     "psEchec": "Inloggningen med Pearl Streets misslyckades. Försök igen.",
     "psConnecte": "Du är inloggad med Pearl Streets kontot {{compte}}.",
-    "sessionExpiree": "Er session har gått ut, logga in igen."
+    "sessionExpiree": "Er session har gått ut, logga in igen.",
+    "showPassword": "Visa lösenord"
   },
   "cart": {
     "today": "Idag",

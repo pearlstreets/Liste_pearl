@@ -126,7 +126,7 @@ const s = StyleSheet.create({
   col: { flex: 1, justifyContent: 'flex-end', height: '100%' },
   objectif: { position: 'absolute', left: -2, right: -2, height: 1, backgroundColor: C.faint },
   etiquettes: { flexDirection: 'row', marginTop: 6 },
-  etiquette: { flex: 1, fontSize: 10, color: C.faint, textAlign: 'center' },
+  etiquette: { flex: 1, fontSize: 11, color: C.faint, textAlign: 'center' },
   segment: { position: 'absolute', height: 2, backgroundColor: C.ink, borderRadius: 1 },
   point: { position: 'absolute', width: 7, height: 7, borderRadius: 4, backgroundColor: C.ink },
   pointClair: {

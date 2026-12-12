@@ -1,5 +1,5 @@
 import { initialWindowMetrics } from "react-native-safe-area-context";
-import { MARCHE } from "../ui/marche";
+import { MARCHE, ETATS } from "../ui/marche";
 
 export const BRAND = "#1C1917";
 
@@ -11,8 +11,9 @@ export const THEME = {
   brand: MARCHE.noir, brandDark: MARCHE.noir, brandSoft: MARCHE.subtle,
   bg: MARCHE.bg, card: MARCHE.card, subtle: MARCHE.subtle,
   ink: MARCHE.ink, muted: MARCHE.muted, faint: MARCHE.faint,
-  border: MARCHE.border, borderInput: MARCHE.borderInput, danger: '#EF4444', dangerSoft: '#FEE2E2',
-  accent: MARCHE.terra, accentSoft: MARCHE.terraSoft, info: '#3B82F6', infoSoft: '#DBEAFE',
+  border: MARCHE.border, borderInput: MARCHE.borderInput, danger: ETATS.erreur.texte, dangerSoft: ETATS.erreur.fond,
+  success: ETATS.succes.texte, successSoft: ETATS.succes.fond, warn: ETATS.alerte.texte, warnSoft: ETATS.alerte.fond,
+  accent: MARCHE.terra, accentSoft: MARCHE.terraSoft, info: ETATS.info.texte, infoSoft: ETATS.info.fond,
   terra: MARCHE.terra, terraDark: MARCHE.terraDark, terraSoft: MARCHE.terraSoft,
   // Cartes à contour fin, sans ombre.
   // Ombre très douce des boutons blancs, pour qu'ils ressortent sur le fond crème.

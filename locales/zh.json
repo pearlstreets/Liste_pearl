@@ -209,7 +209,9 @@
     "ok": "确定",
     "cancel": "取消",
     "erreurTitre": "出现了问题",
-    "reessayer": "重试"
+    "reessayer": "重试",
+    "back": "返回",
+    "close": "关闭"
   },
   "favorites": {
     "noFavorites": "还没有喜欢的店铺",
@@ -529,7 +531,8 @@
     "psTimeout": "Pearl Streets 无响应，请检查网络连接后重试。",
     "psEchec": "使用 Pearl Streets 登录失败，请重试。",
     "psConnecte": "您已使用 Pearl Streets 账户 {{compte}} 登录。",
-    "sessionExpiree": "您的会话已过期，请重新登录。"
+    "sessionExpiree": "您的会话已过期，请重新登录。",
+    "showPassword": "显示密码"
   },
   "cart": {
     "today": "今天",

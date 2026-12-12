@@ -91,6 +91,6 @@ const styles = StyleSheet.create({
   logo: { width: 26, height: 26, borderRadius: 7, marginRight: 10 },
   texte: { color: MARCHE.blanc, fontWeight: '600', fontSize: 16, flexShrink: 1 },
   erreur: { marginTop: 10, alignItems: 'center' },
-  erreurTxt: { color: THEME.danger, fontSize: 13.5, fontWeight: '600', textAlign: 'center' },
+  erreurTxt: { color: THEME.danger, fontSize: 13, fontWeight: '600', textAlign: 'center' },
   lien: { color: THEME.terra, fontWeight: '600', fontSize: 14, marginTop: 6, textAlign: 'center' },
 });

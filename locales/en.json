@@ -210,7 +210,9 @@
     "ok": "OK",
     "cancel": "Cancel",
     "erreurTitre": "Something went wrong",
-    "reessayer": "Try again"
+    "reessayer": "Try again",
+    "back": "Back",
+    "close": "Close"
   },
   "favorites": {
     "noFavorites": "No favorite shops",
@@ -530,7 +532,8 @@
     "psTimeout": "Pearl Streets is not responding. Check your connection and try again.",
     "psEchec": "Logging in with Pearl Streets failed. Please try again.",
     "psConnecte": "You are signed in with the Pearl Streets account {{compte}}.",
-    "sessionExpiree": "Your session has expired, please sign in again."
+    "sessionExpiree": "Your session has expired, please sign in again.",
+    "showPassword": "Show password"
   },
   "cart": {
     "today": "Today",

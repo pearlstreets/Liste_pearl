@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from "@react-navigation/native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "../components/ui/IoniconsSens";
@@ -42,6 +43,8 @@ const CACHE = { headerShown: false, tabBarButton: () => null, tabBarItemStyle: {
 
 export default function MainNavigator({ onLogout, isAuth }) {
   const { t } = useTranslation();
+  // Barre du bas : la zone sûre est comptée UNE seule fois (ni marge fixe en plus, ni bouton sous la barre système).
+  const insetBas = Math.max(useSafeAreaInsets().bottom, 8);
 
   // Compteur du panier pour le badge de l'onglet Panier (source : KEY_CART).
   const [cartCount, setCartCount] = React.useState(0);
@@ -93,9 +96,9 @@ export default function MainNavigator({ onLogout, isAuth }) {
         headerTitleAlign: "center",
         headerTitle: getTabName(route.name),
         tabBarLabel: ({ color, position }) => <TabLabel label={getTabName(route.name)} color={color} position={position} />,
-        tabBarActiveTintColor: THEME.accent,
+        tabBarActiveTintColor: MARCHE.terraDark,
         tabBarInactiveTintColor: THEME.ink,
-        tabBarStyle: { height: 88, paddingTop: 8, paddingBottom: 28, backgroundColor: THEME.card, borderTopColor: THEME.border, borderTopWidth: StyleSheet.hairlineWidth },
+        tabBarStyle: { height: 56 + insetBas, paddingTop: 8, paddingBottom: insetBas, backgroundColor: THEME.card, borderTopColor: THEME.border, borderTopWidth: StyleSheet.hairlineWidth },
         tabBarIcon: ({ focused, color, size }) => {
           const iconSet = ICONS[route.name] || { focused:"ellipse", unfocused:"ellipse-outline" };
           const name = focused ? iconSet.focused : iconSet.unfocused;

@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   segment: { flex: 1, flexDirection: 'row', backgroundColor: THEME.subtle, borderRadius: TAILLES.rayonCarte, padding: 4 },
   segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: 12, paddingHorizontal: 6 },
   segBtnOn: { backgroundColor: THEME.card, ...THEME.shadowSm, borderWidth: 1, borderColor: THEME.border },
-  segTxt: { fontSize: 13.5, fontWeight: '700', color: THEME.muted, marginLeft: 6, flexShrink: 1 },
+  segTxt: { fontSize: 13, fontWeight: '700', color: THEME.muted, marginLeft: 6, flexShrink: 1 },
   segTxtOn: { color: THEME.ink },
   favBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 10 },
   pane: { flex: 1 },

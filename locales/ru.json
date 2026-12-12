@@ -212,7 +212,9 @@
     "ok": "ОК",
     "cancel": "Отмена",
     "erreurTitre": "Произошла ошибка",
-    "reessayer": "Повторить"
+    "reessayer": "Повторить",
+    "back": "Назад",
+    "close": "Закрыть"
   },
   "favorites": {
     "noFavorites": "Нет избранных магазинов",
@@ -532,7 +534,8 @@
     "psTimeout": "Pearl Streets не отвечает. Проверьте подключение и попробуйте ещё раз.",
     "psEchec": "Не удалось войти через Pearl Streets. Попробуйте ещё раз.",
     "psConnecte": "Вы вошли с аккаунтом Pearl Streets {{compte}}.",
-    "sessionExpiree": "Ваш сеанс истёк, пожалуйста, войдите снова."
+    "sessionExpiree": "Ваш сеанс истёк, пожалуйста, войдите снова.",
+    "showPassword": "Показать пароль"
   },
   "cart": {
     "today": "Сегодня",

@@ -211,7 +211,9 @@
     "ok": "OK",
     "cancel": "Cancelar",
     "erreurTitre": "Ocorreu um problema",
-    "reessayer": "Tentar novamente"
+    "reessayer": "Tentar novamente",
+    "back": "Voltar",
+    "close": "Fechar"
   },
   "favorites": {
     "noFavorites": "Nenhuma loja favorita ainda",
@@ -531,7 +533,8 @@
     "psTimeout": "A Pearl Streets não responde. Verifique a sua ligação e tente novamente.",
     "psEchec": "Não foi possível iniciar sessão com a Pearl Streets. Tente novamente.",
     "psConnecte": "Iniciou sessão com a conta Pearl Streets {{compte}}.",
-    "sessionExpiree": "A sua sessão expirou, inicie sessão novamente."
+    "sessionExpiree": "A sua sessão expirou, inicie sessão novamente.",
+    "showPassword": "Mostrar a senha"
   },
   "cart": {
     "today": "Hoje",

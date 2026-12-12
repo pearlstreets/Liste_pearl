@@ -20,7 +20,7 @@ import { autocorrectName } from '../utils/spellcheck';
 import SEARCH_MAP from '../data/search-map.json';
 import { libelleDetail } from '../lib/libelleDetail';
 import { Ionicons } from '@expo/vector-icons';
-import { MARCHE, SERIF, TAILLES } from './ui/marche';
+import { MARCHE, ETATS, SERIF, TAILLES } from './ui/marche';
 
 const BRAND = MARCHE.noir;
 
@@ -344,7 +344,7 @@ const SearchItem = React.memo(
                     height: 32,
                     borderRadius: 16,
                     borderWidth: 1.5,
-                    borderColor: '#EF4444',
+                    borderColor: ETATS.erreur.texte,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
@@ -755,7 +755,7 @@ export default function SearchPopup({
                                   height: 28,
                                   borderRadius: 14,
                                   borderWidth: 1.5,
-                                  borderColor: '#EF4444',
+                                  borderColor: ETATS.erreur.texte,
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                 }}

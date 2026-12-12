@@ -557,8 +557,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   ].map((doc, i) => {
                     const status = docStatuses[doc.key] || 'pending';
                     const icon = status === 'approved' ? 'checkmark-circle' : status === 'rejected' ? 'close-circle' : 'time-outline';
-                    const color = status === 'approved' ? THEME.brand : status === 'rejected' ? THEME.danger : '#F59E0B';
-                    const tint = status === 'approved' ? THEME.brandSoft : status === 'rejected' ? THEME.dangerSoft : '#FEF3C7';
+                    const color = status === 'approved' ? THEME.brand : status === 'rejected' ? THEME.danger : THEME.warn;
+                    const tint = status === 'approved' ? THEME.brandSoft : status === 'rejected' ? THEME.dangerSoft : THEME.warnSoft;
                     const label = status === 'approved' ? (t('profile.docApproved', 'Approuvé')) : status === 'rejected' ? (t('profile.docRejected', 'Rejeté')) : (t('profile.docPending', 'En attente'));
                     return (
                       <View key={i} style={[profStyles.docRow, i < 4 && profStyles.docDivider]}>
@@ -872,7 +872,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               { flag: '🇳🇱', name: t('countries.NL', 'Pays-Bas'), limit: '-', status: 'strict', info: t('profile.limitRequalification', 'Risque de requalification') },
               { flag: '🇵🇹', name: t('countries.PT', 'Portugal'), limit: '-', status: 'gray', info: t('profile.limitNoFramework', 'Pas de cadre spécifique') },
             ].map((c, i) => {
-              const limitColor = c.status === 'ok' ? THEME.brand : c.status === 'blocked' ? THEME.danger : '#F59E0B';
+              const limitColor = c.status === 'ok' ? THEME.brand : c.status === 'blocked' ? THEME.danger : THEME.warn;
               return (
               <View key={i} style={profStyles.limitRow}>
                 <Text style={profStyles.limitFlag}>{c.flag}</Text>
@@ -974,7 +974,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   <View style={profStyles.pwdPanelHead}>
                     <Ionicons name="lock-closed-outline" size={18} color={THEME.brand} />
                     <Text style={profStyles.pwdPanelTitle}>{t('profile.changePassword')}</Text>
-                    <TouchableOpacity onPress={() => setShowPwdChange(false)} style={profStyles.closeBtn}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setShowPwdChange(false)} style={profStyles.closeBtn}>
                       <Ionicons name="close" size={18} color={THEME.muted} />
                     </TouchableOpacity>
                   </View>
@@ -1257,7 +1257,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                       <TouchableOpacity key={i} onPress={() => pickProfileAddress(s)} activeOpacity={0.7}
                         style={[lstyles.suggestRow, i < addrPhotonSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
                         <Ionicons name="location-outline" size={16} color={THEME.brandDark} style={{ marginRight: 8 }} />
-                        <Text style={{ flex: 1, fontSize: 13.5, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
@@ -1290,7 +1290,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   <Text style={profStyles.cancelBtnTxt}>{t('profile.cancel')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={0.85} onPress={submitAddress} disabled={addrSaving} style={profStyles.saveBtn}>
-                  {addrSaving ? <ActivityIndicator color="#1C1917" /> : <Text style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
+                  {addrSaving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
                 </TouchableOpacity>
               </View>
             </ScrollView>
