@@ -7,6 +7,7 @@ import { DeviceEventEmitter, Linking } from 'react-native';
 import Modal from '../../../components/DeuxEcrans';
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
+import { usePoigneePage } from "./PoigneePage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
@@ -33,12 +34,16 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
   const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
   // Feuille « Recommander » : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
+  // Page du détail : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la flèche).
+  const haut = usePoigneePage(() => setDetailOrder(null), 56);
   return (
     <>
       {/* Order Detail Full Page Modal */}
       <Modal onRequestClose={() => setDetailOrder(null)} visible={!!detailOrder} animationType="none">
+        <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
-          <View style={profStyles.modalHeader}>
+          <ZoneFermer glisser={haut.glisser} label={t('common.close')} style={haut.zoneStyle} />
+          <View style={[profStyles.modalHeader, { paddingTop: haut.paddingTopEntete }]}>
             <TouchableOpacity onPress={() => setDetailOrder(null)} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
@@ -365,6 +370,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
           )}
 
         </SafeAreaView>
+        </Animated.View>
       </Modal>
 
       {/* Modal sélection recommander — AU MÊME NIVEAU */}

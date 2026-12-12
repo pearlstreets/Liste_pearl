@@ -15,8 +15,11 @@ import {
   Platform,
   Linking,
   StyleSheet,
+  Animated,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ZoneFermer } from '../../../components/ui/GlisserPourFermer';
+import { usePoigneePage } from '../orders/PoigneePage';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
@@ -36,6 +39,8 @@ const ATTENTE_MAX_MS = 90 * 1000;
 
 export default function ChatAide({ onFermer, t }) {
   const insets = useSafeAreaInsets();
+  // Poignée en haut : la toucher ou glisser la page vers le bas ferme le chat (comme la croix).
+  const haut = usePoigneePage(onFermer, 8, true);
   const [statut, setStatut] = React.useState('init'); // init | pret | nonConnecte | erreur
   const [messages, setMessages] = React.useState([]);
   const [texte, setTexte] = React.useState('');
@@ -204,8 +209,10 @@ export default function ChatAide({ onFermer, t }) {
   );
 
   return (
+    <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
     <SafeAreaView style={st.ecran} edges={['top']}>
-      <View style={st.entete}>
+      <ZoneFermer glisser={haut.glisser} label={t('profile.close', 'Fermer')} style={haut.zoneStyle} />
+      <View style={[st.entete, { paddingTop: haut.paddingTopEntete }]}>
         <TouchableOpacity
           onPress={onFermer}
           style={st.rond}
@@ -307,6 +314,7 @@ export default function ChatAide({ onFermer, t }) {
         ) : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
+    </Animated.View>
   );
 }
 
