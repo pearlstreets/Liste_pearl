@@ -12,7 +12,7 @@ import {
   DeviceEventEmitter,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../../components/ui/IoniconsSens';
@@ -129,13 +129,42 @@ async function lireDonnees(lang) {
   };
 }
 
+// Commande en cours : monté seulement quand l'onglet Accueil est affiché. useCommandes relève
+// les livraisons toutes les 30 s tant qu'il est monté : démonté hors de l'onglet, aucun relevé
+// ne tourne en tâche de fond ni en double avec celui du Panier. Ne rend rien, remonte la commande.
+function SuiviCommande({ t, onCommande }) {
+  const mesCommandes = useCommandes(t);
+  const { orders, loadOrders, getOrderStatus, commandesChargees } = mesCommandes;
+
+  React.useEffect(() => {
+    const tache = InteractionManager.runAfterInteractions(() => {
+      loadOrders();
+    });
+    return () => tache.cancel();
+  }, [loadOrders]);
+
+  const commande = React.useMemo(
+    () => commandeEnCours(orders, getOrderStatus),
+    // getOrderStatus change à chaque rendu : la commande suit les commandes et leurs statuts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [orders, mesCommandes.marketplaceStatuses, mesCommandes.deliveryStatuses]
+  );
+
+  // Avant la première lecture, la dernière commande connue reste affichée (pas de clignement).
+  React.useEffect(() => {
+    if (commandesChargees) onCommande(commande);
+  }, [commande, commandesChargees, onCommande]);
+
+  return null;
+}
+
 export default function AccueilScreen() {
   const { t, i18n } = useTranslation();
   const navigation = useNavigation();
+  const focus = useIsFocused();
   const [recherche, setRecherche] = React.useState(false);
   const [donnees, setDonnees] = React.useState(null);
-  const mesCommandes = useCommandes(t);
-  const { orders, loadOrders, getOrderStatus } = mesCommandes;
+  const [commande, setCommande] = React.useState(null);
   const lang = i18n.language;
 
   // Relu à chaque passage sur l'onglet, une fois l'écran affiché.
@@ -143,7 +172,6 @@ export default function AccueilScreen() {
     React.useCallback(() => {
       let vivant = true;
       const tache = InteractionManager.runAfterInteractions(() => {
-        loadOrders();
         lireDonnees(lang)
           .then((d) => {
             if (vivant) setDonnees(d);
@@ -156,14 +184,7 @@ export default function AccueilScreen() {
         vivant = false;
         tache.cancel();
       };
-    }, [loadOrders, lang])
-  );
-
-  const commande = React.useMemo(
-    () => commandeEnCours(orders, getOrderStatus),
-    // getOrderStatus change à chaque rendu : la commande suit les commandes et leurs statuts.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [orders, mesCommandes.marketplaceStatuses, mesCommandes.deliveryStatuses]
+    }, [lang])
   );
 
   const allerListe = () => {
@@ -189,6 +210,7 @@ export default function AccueilScreen() {
 
   return (
     <SafeAreaView style={s.root} edges={['top']}>
+      {focus ? <SuiviCommande t={t} onCommande={setCommande} /> : null}
       <ScrollView
         contentContainerStyle={s.contenu}
         keyboardShouldPersistTaps="handled"
