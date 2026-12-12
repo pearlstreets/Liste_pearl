@@ -19,7 +19,6 @@ import useT from './useT';
 import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
 import Accueil from './Accueil';
-import ShoppingScreen from './ShoppingScreen';
 import DiscoverScreen from './DiscoverScreen';
 import RecipeScreen from './RecipeScreen';
 import CookMode from './CookMode';
@@ -41,10 +40,12 @@ import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import SqueletteAccueilMenus from '../ui/squelettes/SqueletteAccueilMenus';
 import { creerStyles } from '../ui/apparence';
-import { ROUTE_MUSCU } from '../../app/onglets';
+import { ROUTE_MUSCU, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_MENUS, allerA } from '../../app/onglets';
 
-// Ordre du segment : Ma semaine, Recettes, Courses. Muscu a son propre onglet en bas (à droite de Menus).
-const TABS = ['week', 'discover', 'shop'];
+// Ordre du segment : Ma semaine, Recettes. Muscu a son propre onglet en bas (à droite de Menus) ; les Courses
+// du menu vivent dans Acheter > Comparer > Menus (ouvertes par goShop, un rappel ou un ancien segment 'shop').
+const TABS = ['week', 'discover'];
+const SEGMENT_COURSES = 'shop';
 // Marge latérale de la barre d'onglets (le contenu garde TAILLES.marge).
 const MARGE_BARRE = 10;
 // Fiche Muscu remplie : « Aujourd'hui » en premier (ouvert par défaut) ; sinon l'ordre ne change pas et
@@ -61,8 +62,6 @@ function Inner({ navigation, route }) {
   const [accueil, setAccueil] = useState(true);
   // Sélection de l'accueil : Découvrir s'ouvre filtré sur ce groupe.
   const [discoverGroup, setDiscoverGroup] = useState(null);
-  // Bandeau des promotions de Ma semaine : Courses s'ouvre en vue Par recette.
-  const [shopVue, setShopVue] = useState(null);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
   // Fiche Muscu remplie (null = pas encore lue) : décide de l'ordre du segment et de l'onglet d'ouverture.
   const [fiche, setFiche] = useState(null);
@@ -85,11 +84,19 @@ function Inner({ navigation, route }) {
     setTab('week');
     setAccueil(false);
   }, []);
-  const goShop = useCallback(() => setTab('shop'), []);
-  const goShopRecipes = useCallback(() => {
-    setShopVue({ vue: 'recette', n: Date.now() });
-    setTab('shop');
-  }, []);
+  // Courses du menu : onglet Acheter, segment Comparer, source Menus (vue Par recette pour le bandeau des
+  // promotions de Ma semaine).
+  const goShop = useCallback(
+    (vue) =>
+      allerA(navigation, ROUTE_ACHETER, {
+        segment: SEGMENT_COMPARER,
+        source: SOURCE_MENUS,
+        ...(typeof vue === 'string' ? { vue } : {}),
+        n: Date.now(),
+      }),
+    [navigation]
+  );
+  const goShopRecipes = useCallback(() => goShop('recette'), [goShop]);
   const openGroup = useCallback((g) => {
     setDiscoverGroup(g);
     setTab('discover');
@@ -119,6 +126,11 @@ function Inner({ navigation, route }) {
     const ouvrir = () => {
       const c = takePendingMenuReminder();
       if (!c) return;
+      // Rappel des courses : les courses du menu, dans Acheter.
+      if (c.target === SEGMENT_COURSES) {
+        goShop();
+        return;
+      }
       tabChoisi.current = true;
       setTab(c.target);
       if (c.target === 'week') setAccueil(false);
@@ -130,7 +142,7 @@ function Inner({ navigation, route }) {
     };
     ouvrir();
     return onMenuReminderOpen(ouvrir);
-  }, [ready, onboarded, recipeById]);
+  }, [ready, onboarded, recipeById, goShop]);
 
   // Séance de muscu en cours au lancement : l'onglet Muscu du bas s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
@@ -174,13 +186,17 @@ function Inner({ navigation, route }) {
 
   // Écran enfant (Nutrition de Muscu) : ouvre un segment, par exemple Ma semaine après « Composer ».
   const ouvrirSegment = useCallback((x) => {
+    if (x === SEGMENT_COURSES) {
+      goShop();
+      return;
+    }
     if (![...TABS, 'today'].includes(x)) return;
     tabChoisi.current = true;
     setStack([]);
     setDiscoverGroup(null);
     if (x === 'week') setAccueil(false);
     setTab(x);
-  }, []);
+  }, [goShop]);
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => ouvrirSegment(e && e.tab));
     return () => sub.remove();
@@ -310,16 +326,13 @@ function Inner({ navigation, route }) {
             navigation={navigation}
             onBack={() => setAccueil(true)}
             onOpenRecipe={openRecipe}
-            onOpenShop={goShop}
+            onOpenShop={() => goShop()}
             onOpenShopRecipes={goShopRecipes}
             onOpenBatch={openBatch}
             onOpenExpress={openExpress}
             onOpenShared={sharedWeeks.length ? openShared : null}
             onOpenMonth={openMonth}
           />
-        </View>
-        <View style={[s.fill, tab !== 'shop' && s.hidden]}>
-          <ShoppingScreen navigation={navigation} onOpenPlan={goWeek} vueDemandee={shopVue} />
         </View>
         {tab === 'discover' ? (
           <DiscoverScreen
@@ -391,7 +404,7 @@ const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
   fill: { flex: 1 },
   hidden: { display: 'none' },
-  // Barre d'onglets un peu plus large que le contenu (10 pt du bord au lieu de 20) : les 5 libellés tiennent
+  // Barre d'onglets un peu plus large que le contenu (10 pt du bord au lieu de 20) : les libellés tiennent
   // à 375 pt dans les 13 langues avec 8 pt de chaque côté.
   header: {
     paddingHorizontal: MARGE_BARRE,

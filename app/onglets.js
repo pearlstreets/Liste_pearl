@@ -16,6 +16,52 @@ export const ANCIENNES_ROUTES = { products: SEGMENT_COMPARER, shops: SEGMENT_BOU
 /** Segment d'Acheter valable, sinon `defaut`. */
 export const segmentValable = (s, defaut) => (SEGMENTS_ACHETER.includes(s) ? s : defaut);
 
+// Source du segment « Comparer » : la liste de l'utilisateur (Ma liste) ou les
+// courses du menu de la semaine (Menus). Paramètres de route : { segment:
+// 'comparer', source, vue, n } ; vue = 'rayon' | 'recette' (courses du menu).
+export const SOURCE_LISTE = 'liste';
+export const SOURCE_MENUS = 'menus';
+const SOURCES = [SOURCE_LISTE, SOURCE_MENUS];
+export const VUES_COURSES = ['rayon', 'recette'];
+
+/** Source valable, sinon `defaut`. */
+export const sourceValable = (s, defaut) => (SOURCES.includes(s) ? s : defaut);
+
+/**
+ * Source demandée par les paramètres d'une route Acheter : celle des paramètres,
+ * sinon Ma liste quand le segment Comparer est demandé sans source (ancienne route
+ * 'products', « Comparer » depuis une recette ou Ma semaine), sinon null (rien à
+ * changer).
+ */
+export function sourceDemandee(params) {
+  if (!params || typeof params !== 'object') return null;
+  const s = sourceValable(params.source, null);
+  if (s) return s;
+  return params.segment === SEGMENT_COMPARER ? SOURCE_LISTE : null;
+}
+
+/** Vue des courses demandée ({ vue, n }) ou null. */
+export function vueDemandee(params) {
+  if (!params || typeof params !== 'object' || !VUES_COURSES.includes(params.vue)) return null;
+  return { vue: params.vue, n: params.n };
+}
+
+/**
+ * Segment d'ouverture d'Acheter sans demande : Boutiques si le panier est vide et
+ * qu'aucune sélection n'attend dans Comparer, sinon Comparer. Valeurs brutes de
+ * KEY_CART et KEY_SELECTED ; illisible = vide.
+ */
+export function segmentDOuverture(panierBrut, selectionBrute) {
+  let selection = 0;
+  try {
+    const arr = typeof selectionBrute === 'string' ? JSON.parse(selectionBrute) : selectionBrute;
+    selection = Array.isArray(arr) ? arr.filter(Boolean).length : 0;
+  } catch {
+    selection = 0;
+  }
+  return compterPanier(panierBrut) > 0 || selection > 0 ? SEGMENT_COMPARER : SEGMENT_BOUTIQUES;
+}
+
 /**
  * Route réelle d'un nom d'onglet : { name, params }. Un ancien nom ('products',
  * 'shops', 'cart', par exemple lu dans CLE_ONGLET_APRES_RECHARGEMENT) devient

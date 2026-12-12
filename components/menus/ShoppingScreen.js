@@ -1,4 +1,7 @@
 // Courses du menu : par rayon, "je l'ai déjà", choix de la liste Pearl, ajout (différence seulement).
+// Monté dans Acheter > Comparer > Menus. En-tête : résumé et Réglages (liste cible, basiques, tri), enseigne
+// favorite, vue Par rayon / Par recette, notes d'estimation en une ligne (détail en feuille), couverture Pearl
+// repliée.
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import {
   View,
@@ -8,14 +11,13 @@ import {
   DeviceEventEmitter,
   Alert,
 } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
 import { useIsFocused } from '@react-navigation/native';
 import { formatEur, readMyLists, pendingLines } from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
-import { Chip, PrimaryButton, Empty } from './ui';
+import { PrimaryButton, Empty } from './ui';
 import { AddedSheet } from './Sheets';
 import { useMenus } from './MenusContext';
 import useT from './useT';
@@ -31,12 +33,19 @@ import { enrichirBoutiques } from '../../lib/shopsCache';
 import { planRecipes, groupByRecipe, isBasicLine, isSmallQty } from '../../lib/menus/shopping';
 import AttenteEtapes from '../ui/AttenteEtapes';
 import ProduitLigne, { PetitBouton } from './courses/ProduitLigne';
-import { OffresSheet, BasiquesSheet, EconomieSheet, BoutonNoir } from './courses/Feuilles';
-import { Segments, BarreTri, BandeauRecette } from './courses/Entetes';
+import {
+  OffresSheet,
+  BasiquesSheet,
+  EconomieSheet,
+  BoutonNoir,
+  ReglagesCoursesSheet,
+  NotesCoursesSheet,
+} from './courses/Feuilles';
+import { Segments, BandeauRecette } from './courses/Entetes';
 import { getTexts } from '../../lib/menus/recipes';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { IngredientThumb } from './RecipeVisual';
-import { allerA } from '../../app/onglets';
+import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
 import { acheterIngredients, optionsDeChoix } from '../../lib/menus/acheterIngredients';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
@@ -147,7 +156,6 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const t = useT();
   const m = useMenus();
   const { shopping, activeLines, removedSet, toggleHave, texts, lang, pantryOn, setPantryOn } = m;
-  const { t: tg } = useTranslation();
   // Vue « Par rayon » (l'existant) ou « Par recette » (produits des boutiques proches).
   const [vue, setVue] = useState('rayon');
   const [tri, setTri] = useState('value');
@@ -164,6 +172,10 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const [state, setState] = useState({ kind: 'new', count: 0 });
   const [added, setAdded] = useState(null);
   const [sending, setSending] = useState(false);
+  // Feuille des réglages (liste cible, basiques, tri), détail des notes, couverture Pearl dépliée.
+  const [reglages, setReglages] = useState(false);
+  const [notesOuvertes, setNotesOuvertes] = useState(false);
+  const [pearlOuvert, setPearlOuvert] = useState(false);
   // Enseigne favorite : Pearl (ou rien choisi) garde le comportement d'aujourd'hui.
   const [enseigneFav, chooseEnseigne] = useEnseigneFavorite();
   const [choixEnseigne, setChoixEnseigne] = useState(false);
@@ -388,13 +400,19 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
 
   const goList = async (screen) => {
     setAdded(null);
-    if (screen === 'products') {
-      await prefillProducts(listId);
-      try {
-        DeviceEventEmitter.emit('PRODUCTS_RESET');
-      } catch {}
-    }
     try {
+      if (screen === 'products') {
+        // Comparer : la source Ma liste d'Acheter. Comparer ne recharge que si la sélection vient d'être
+        // préremplie (une sélection déjà en place et ses quantités restent).
+        const n = await prefillProducts(listId);
+        if (n > 0) {
+          try {
+            DeviceEventEmitter.emit('PRODUCTS_RESET');
+          } catch {}
+        }
+        allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: SOURCE_LISTE, n: Date.now() });
+        return;
+      }
       // Liste remplie autre que l'active : Ma Liste l'ouvre (paramètre lu par ListScreen).
       if (screen === 'myList' && listId !== lists.activeId) {
         allerA(navigation, screen, { listId, n: Date.now() });
@@ -530,10 +548,48 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         ? t('shop.addDelta', { count: state.count })
         : t('recipe.addToList');
 
+  // Notes d'estimation fondues en une ligne : la plus importante d'abord, toutes dans le détail.
+  const notes = [
+    shopping && shopping.missingRecipes && shopping.missingRecipes.length > 0 ? t('shop.missingRecipes') : '',
+    shopping && shopping.unpricedCount > 0 ? t('shop.unpriced', { count: shopping.unpricedCount }) : '',
+    t('shop.estimateNote'),
+    t('shop.haveHint'),
+  ].filter(Boolean);
+  const reglagesLabel = String(t('courses.reglages', 'Réglages') || '');
+  const triOptions = [
+    { value: 'value', label: t('courses.sortValue') },
+    { value: 'cheap', label: t('courses.sortCheap') },
+  ];
+
   const header = (
     <View style={{ paddingBottom: 8 }}>
-      <TexteEquilibre style={s.sub}>{t('shop.summary', { count, total: formatEur(total, lang) })}</TexteEquilibre>
-      <TexteEquilibre style={s.big}>{t('shop.title')}</TexteEquilibre>
+      <View style={s.resume}>
+        <View style={{ flex: 1, marginRight: 12 }}>
+          <TexteEquilibre style={s.resumeTxt}>
+            {t('shop.summary', { count, total: formatEur(total, lang) })}
+          </TexteEquilibre>
+          {lists.lists.length > 1 ? (
+            <View style={s.listeCible}>
+              <Ionicons name="list" size={14} color={T.muted} style={{ marginRight: 4 }} />
+              <Text style={s.listeCibleTxt} numberOfLines={1}>
+                {listName}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        <TouchableOpacity
+          onPress={() => setReglages(true)}
+          style={s.reglagesBtn}
+          accessibilityRole="button"
+          accessibilityLabel={reglagesLabel}
+          hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+        >
+          <Ionicons name="options-outline" size={18} color={T.ink} style={{ marginRight: 6 }} />
+          <Text style={s.reglagesTxt} numberOfLines={1}>
+            {reglagesLabel}
+          </Text>
+        </TouchableOpacity>
+      </View>
       <View style={s.chez}>
         <PastilleEnseigne {...pastilleDe(favActions.enseigne)} size={22} />
         <Text style={s.chezTxt} numberOfLines={1}>
@@ -573,83 +629,74 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           { value: 'recette', label: t('courses.byRecipe'), icon: 'restaurant-outline' },
         ]}
       />
-      {vue === 'recette' ? (
-        <BarreTri
-          countText={tg('counts.items', { count })}
-          title={t('courses.sortTitle')}
-          value={tri}
-          onChange={setTri}
-          options={[
-            { value: 'value', label: t('courses.sortValue') },
-            { value: 'cheap', label: t('courses.sortCheap') },
-          ]}
-        />
-      ) : null}
-      <TexteEquilibre style={s.note}>{t('shop.estimateNote')}</TexteEquilibre>
-      {shopping && shopping.unpricedCount > 0 ? (
-        <TexteEquilibre style={s.note}>{t('shop.unpriced', { count: shopping.unpricedCount })}</TexteEquilibre>
-      ) : null}
-      {shopping && shopping.missingRecipes && shopping.missingRecipes.length > 0 ? (
-        <TexteEquilibre style={s.note}>{t('shop.missingRecipes')}</TexteEquilibre>
-      ) : null}
+      <TouchableOpacity
+        activeOpacity={0.7}
+        onPress={() => setNotesOuvertes(true)}
+        style={s.noteLigne}
+        accessibilityRole="button"
+        accessibilityLabel={notes.join(' ')}
+      >
+        <Text style={[s.note, { flex: 1, marginTop: 0 }]} numberOfLines={1}>
+          {notes[0]}
+        </Text>
+        <Ionicons name="information-circle-outline" size={18} color={T.muted} style={{ marginLeft: 8 }} />
+      </TouchableOpacity>
       {pearl.covered.length > 0 ? (
         <View style={s.pearlBox}>
-          <TexteEquilibre style={s.pearlTitle}>
-            {t('pearl.summary', {
-              count: pearl.covered.length,
-              total: formatEur(pearl.totalReal, lang),
-            })}
-          </TexteEquilibre>
-          <TexteEquilibre style={s.pearlNote}>{t('pearl.realNote')}</TexteEquilibre>
-          {pearl.best.length > 0 ? <TexteEquilibre style={s.pearlSub}>{t('pearl.coverTitle')}</TexteEquilibre> : null}
-          {pearl.best.map((b) => (
-            <TouchableOpacity
-              key={String(b.shop.id)}
-              activeOpacity={0.8}
-              onPress={() => openShopFromMenus(navigation, b.shop)}
-              style={s.pearlShop}
-              accessibilityRole="button"
-              accessibilityLabel={b.shop.name}
-            >
-              <View style={{ flex: 1 }}>
-                <Text style={s.pearlShopName} numberOfLines={1}>
-                  {b.shop.name}
-                </Text>
-                <Text style={s.pearlShopSub} numberOfLines={2}>
-                  {t('pearl.coverItem', {
-                    count: b.count,
-                    total: activeLines.length,
-                    price: formatEur(b.total, lang),
-                  })}
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color={T.muted} />
-            </TouchableOpacity>
-          ))}
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => setPearlOuvert((x) => !x)}
+            style={s.pearlTete}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: pearlOuvert }}
+          >
+            <TexteEquilibre style={[s.pearlTitle, { flex: 1 }]}>
+              {t('pearl.summary', {
+                count: pearl.covered.length,
+                total: formatEur(pearl.totalReal, lang),
+              })}
+            </TexteEquilibre>
+            <Ionicons
+              name={pearlOuvert ? 'chevron-up' : 'chevron-down'}
+              size={18}
+              color={T.muted}
+              style={{ marginLeft: 8 }}
+            />
+          </TouchableOpacity>
+          {pearlOuvert ? (
+            <>
+              <TexteEquilibre style={s.pearlNote}>{t('pearl.realNote')}</TexteEquilibre>
+              {pearl.best.length > 0 ? (
+                <TexteEquilibre style={s.pearlSub}>{t('pearl.coverTitle')}</TexteEquilibre>
+              ) : null}
+              {pearl.best.map((b) => (
+                <TouchableOpacity
+                  key={String(b.shop.id)}
+                  activeOpacity={0.8}
+                  onPress={() => openShopFromMenus(navigation, b.shop)}
+                  style={s.pearlShop}
+                  accessibilityRole="button"
+                  accessibilityLabel={b.shop.name}
+                >
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.pearlShopName} numberOfLines={1}>
+                      {b.shop.name}
+                    </Text>
+                    <Text style={s.pearlShopSub} numberOfLines={2}>
+                      {t('pearl.coverItem', {
+                        count: b.count,
+                        total: activeLines.length,
+                        price: formatEur(b.total, lang),
+                      })}
+                    </Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={T.muted} />
+                </TouchableOpacity>
+              ))}
+            </>
+          ) : null}
         </View>
       ) : null}
-      <Text style={s.label}>{t('shop.targetList')}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-        {lists.lists.map((l) => (
-          <Chip
-            key={l.id}
-            icon="list"
-            label={l.name || t('shop.defaultList')}
-            on={l.id === listId}
-            onPress={() => setTarget(l.id)}
-          />
-        ))}
-      </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 2 }}>
-        <Chip
-          small
-          icon={pantryOn ? 'checkmark' : 'add'}
-          label={t('shop.showBasics')}
-          on={pantryOn}
-          onPress={() => setPantryOn(!pantryOn)}
-        />
-      </View>
-      <TexteEquilibre style={s.hint}>{t('shop.haveHint')}</TexteEquilibre>
     </View>
   );
 
@@ -765,6 +812,23 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           t={t}
         />
       ) : null}
+      {reglages ? (
+        <ReglagesCoursesSheet
+          t={t}
+          lists={lists.lists}
+          listId={listId}
+          onPickList={setTarget}
+          pantryOn={pantryOn}
+          onTogglePantry={() => setPantryOn(!pantryOn)}
+          tri={tri}
+          triOptions={triOptions}
+          onTri={setTri}
+          onClose={() => setReglages(false)}
+        />
+      ) : null}
+      {notesOuvertes ? (
+        <NotesCoursesSheet notes={notes} t={t} onClose={() => setNotesOuvertes(false)} />
+      ) : null}
       {economie > 0 ? (
         <EconomieSheet amount={economie} lang={lang} t={t} onClose={() => setEconomie(0)} />
       ) : null}
@@ -802,8 +866,25 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
 }
 
 const s = creerStyles(() => ({
+  resume: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  resumeTxt: { fontSize: 15, fontWeight: '600', color: T.ink },
+  listeCible: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
+  listeCibleTxt: { fontSize: 13, color: T.muted, flexShrink: 1 },
+  reglagesBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: RAYON.puce,
+    borderWidth: 1,
+    borderColor: T.borderInput,
+    backgroundColor: T.card,
+    maxWidth: '50%',
+  },
+  reglagesTxt: { ...TYPO.boutonPetit, color: T.ink, flexShrink: 1 },
+  noteLigne: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginTop: 4 },
+  pearlTete: { flexDirection: 'row', alignItems: 'center', minHeight: 24 },
   big: {
-    
     fontSize: 26,
     fontWeight: '700',
     color: T.ink,
