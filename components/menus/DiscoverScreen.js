@@ -1181,7 +1181,9 @@ const s = creerStyles(() => ({
     borderColor: T.border,
     padding: 12,
     marginHorizontal: 4,
-    justifyContent: 'space-between',
+    // Icône et libellé centrés ensemble dans la tuile.
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   carteIcone: {
     width: 36,
@@ -1191,7 +1193,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  carteTxt: { fontSize: 14, fontWeight: '700', color: T.ink, lineHeight: 18, marginTop: 8 },
+  carteTxt: { fontSize: 14, fontWeight: '700', color: T.ink, lineHeight: 18, marginTop: 8, textAlign: 'center' },
   // Bannières « Sélection » (mêmes styles que l'accueil de Menus), en rangée défilante.
   selection: {
     width: 240,
