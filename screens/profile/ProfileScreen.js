@@ -29,6 +29,7 @@ import { profStyles } from "./profStyles";
 import LegalLinks from "./LegalLinks";
 import { useDemandesPartage } from "../list/DemandesPartage";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import CartePearlOne from "./CartePearlOne";
 
 // Le Profil ne garde que le compte. Les commandes vivent dans Panier > Mes
 // commandes, les favoris dans Acheter, les demandes de partage dans Ma Liste :
@@ -502,6 +503,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               <Text style={profStyles.guestHeroBtnAltTxt}>{t('auth.signupBtn', 'Créer un compte')}</Text>
             </TouchableOpacity>
           </View>
+          <CartePearlOne />
           </>
         ) : (
           <>

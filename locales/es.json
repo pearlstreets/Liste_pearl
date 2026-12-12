@@ -230,6 +230,7 @@
   "profile": {
     "guestTitle": "No ha iniciado sesión",
     "guestHint": "Inicie sesión para gestionar su perfil, sus pedidos y la entrega.",
+    "pearlOneDes": "Desde {{prix}}/mes",
     "editProfile": "Editar perfil",
     "driverSection": "Entrega",
     "pseudo": "Nombre de usuario",
