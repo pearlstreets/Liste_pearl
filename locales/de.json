@@ -3827,6 +3827,45 @@
       "weekHeldMsg": "Woche geschafft: {{count}} Einheiten absolviert.",
       "goalShare": "Mein erreichtes Ziel teilen",
       "goalMsg": "Tagesziel erreicht!"
+    },
+    "formules": {
+      "titre": "Wählen Sie Ihr Pearl One Paket",
+      "intro": "Wählen Sie das Paket, das zu Ihnen passt.",
+      "raison": {
+        "personnes": "Eine weitere Person zu verfolgen gehört zu den Pearl One Paketen.",
+        "ia": "Der intelligente Assistent gehört zu den Pearl One Paketen.",
+        "photo": "Die Analyse Ihrer Fotos gehört zu den Pearl One Paketen.",
+        "sante": "Die verbundene Uhr und Waage gehören zu den Pearl One Paketen."
+      },
+      "recommandee": "Empfohlen",
+      "votreFormule": "Ihr Paket",
+      "moisCourt": "/Monat",
+      "puis": "Einführungspreis vor dem {{date}}, danach {{base}}.",
+      "garantie": "Preis garantiert für {{duree}}.",
+      "dureeAns_one": "{{count}} Jahr",
+      "dureeAns_other": "{{count}} Jahre",
+      "dureeMois_one": "{{count}} Monat",
+      "dureeMois_other": "{{count}} Monate",
+      "choisir": "{{nom}} wählen",
+      "voir": "Pakete ansehen",
+      "comparer": "Alles vergleichen",
+      "reduire": "Weniger anzeigen",
+      "chargement": "Pakete werden geladen",
+      "erreur": "Die Pakete konnten nicht geladen werden. Sie finden sie auf der Website.",
+      "paiement": "Die Zahlung erfolgt auf der Website von Pearl Streets, mit demselben Konto.",
+      "av": {
+        "personnes": "Verfolgte Personen: {{n}}",
+        "ia": "Intelligenter Assistent inklusive",
+        "livraison": "Kostenlose Lieferungen pro Monat: {{n}}",
+        "xp": "XP-Cashback x{{n}}",
+        "avantPremiere": "Angebote vorab",
+        "avantPremiereH": "Angebote vorab, {{n}} Std. Vorsprung",
+        "sejourMois": "Pearl Séjour: {{n}} pro Monat",
+        "sejourJour": "Pearl Séjour: {{n}} pro Tag",
+        "sante": "Verbundene Uhr und Waage",
+        "reduction": "Mitgliederrabatt in Geschäften",
+        "rencontres": "Pearl Meet, Begegnungen"
+      }
     }
   },
   "counts": {

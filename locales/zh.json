@@ -3762,6 +3762,43 @@
       "weekHeldMsg": "本周目标完成：训练 {{count}} 次。",
       "goalShare": "分享我达成的目标",
       "goalMsg": "今日目标已达成！"
+    },
+    "formules": {
+      "titre": "请选择您的 Pearl One 方案",
+      "intro": "请选择适合您的方案。",
+      "raison": {
+        "personnes": "多跟踪一位成员属于 Pearl One 方案的功能。",
+        "ia": "智能助手属于 Pearl One 方案的功能。",
+        "photo": "照片分析属于 Pearl One 方案的功能。",
+        "sante": "连接手表和体重秤属于 Pearl One 方案的功能。"
+      },
+      "recommandee": "推荐",
+      "votreFormule": "您的方案",
+      "moisCourt": "/月",
+      "puis": "{{date}}前为首发价，之后为{{base}}。",
+      "garantie": "价格保证 {{duree}}。",
+      "dureeAns_other": "{{count}} 年",
+      "dureeMois_other": "{{count}} 个月",
+      "choisir": "选择 {{nom}}",
+      "voir": "查看方案",
+      "comparer": "全部对比",
+      "reduire": "收起",
+      "chargement": "正在加载方案",
+      "erreur": "无法加载方案。您可以在网站上查看。",
+      "paiement": "付款在 Pearl Streets 网站上完成，使用同一账户。",
+      "av": {
+        "personnes": "可跟踪人数：{{n}}",
+        "ia": "含智能助手",
+        "livraison": "每月免费配送：{{n}} 次",
+        "xp": "XP 返现 x{{n}}",
+        "avantPremiere": "优惠抢先看",
+        "avantPremiereH": "优惠提前 {{n}} 小时",
+        "sejourMois": "Pearl Séjour：每月 {{n}} 次",
+        "sejourJour": "Pearl Séjour：每天 {{n}} 次",
+        "sante": "连接手表和体重秤",
+        "reduction": "门店会员折扣",
+        "rencontres": "Pearl Meet，交友"
+      }
     }
   },
   "counts": {

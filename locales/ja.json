@@ -3762,6 +3762,43 @@
       "weekHeldMsg": "今週の目標達成: {{count}} 回のトレーニング。",
       "goalShare": "達成した目標を共有",
       "goalMsg": "今日の目標を達成しました！"
+    },
+    "formules": {
+      "titre": "Pearl Oneのプランをお選びください",
+      "intro": "ご希望に合うプランをお選びください。",
+      "raison": {
+        "personnes": "もう1人の記録は、Pearl Oneのプランに含まれる機能です。",
+        "ia": "スマートアシスタントは、Pearl Oneのプランに含まれる機能です。",
+        "photo": "写真の解析は、Pearl Oneのプランに含まれる機能です。",
+        "sante": "連携する腕時計と体重計は、Pearl Oneのプランに含まれる機能です。"
+      },
+      "recommandee": "おすすめ",
+      "votreFormule": "ご利用中のプラン",
+      "moisCourt": "/月",
+      "puis": "{{date}}までのご契約はローンチ価格、その後は{{base}}。",
+      "garantie": "価格は{{duree}}保証されます。",
+      "dureeAns_other": "{{count}}年間",
+      "dureeMois_other": "{{count}}か月間",
+      "choisir": "{{nom}}を選ぶ",
+      "voir": "プランを見る",
+      "comparer": "すべて比較",
+      "reduire": "閉じる",
+      "chargement": "プランを読み込み中",
+      "erreur": "プランを読み込めませんでした。サイトでご確認いただけます。",
+      "paiement": "お支払いはPearl Streetsのサイトで、同じアカウントで行います。",
+      "av": {
+        "personnes": "記録できる人数: {{n}}",
+        "ia": "スマートアシスタント付き",
+        "livraison": "毎月の配送無料: {{n}}回",
+        "xp": "XPキャッシュバック x{{n}}",
+        "avantPremiere": "セールを先行公開",
+        "avantPremiereH": "セールを{{n}}時間先行公開",
+        "sejourMois": "Pearl Séjour: 月{{n}}回",
+        "sejourJour": "Pearl Séjour: 1日{{n}}回",
+        "sante": "腕時計と体重計の連携",
+        "reduction": "店舗でのメンバー割引",
+        "rencontres": "Pearl Meet(出会い)"
+      }
     }
   },
   "counts": {

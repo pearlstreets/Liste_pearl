@@ -1,11 +1,11 @@
 // Personnes suivies du foyer : qui est suivi, qui est affiché (choix partagé entre Aujourd'hui, le tableau de
 // suivi et Muscu), ce que permet l'abonnement. Données : lib/menus/personnes.js, MENUS_PERSONNES.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { DeviceEventEmitter, Linking } from 'react-native';
+import { DeviceEventEmitter } from 'react-native';
 import { useMenus } from '../MenusContext';
 import { loadPersonnes, onMenusLocalWrite } from '../../../lib/menus/storage';
 import { onMenusRemoteChange } from '../../../services/menusSync';
-import { usePearlOne, LIMITE_PERSONNES, URL_ABONNEMENT } from '../../../services/pearlOne';
+import { useDroitsPearlOne, ouvrirPopupFormules } from '../../../services/pearlOne';
 import {
   cleanPersonnes,
   defaultPersonnes,
@@ -40,14 +40,9 @@ export const _reinitialiserPersonneActive = () => {
   ecoutes.clear();
 };
 
-/** Ouvre la page d'abonnement Pearl One. Ne lève jamais. */
+/** Ouvre le pop-up des formules Pearl One (suivre plus de personnes). Ne lève jamais. */
 export function ouvrirAbonnement() {
-  try {
-    const p = Linking.openURL(URL_ABONNEMENT);
-    if (p && typeof p.catch === 'function') p.catch(() => {});
-  } catch {
-    // rien à faire : le bouton reste disponible
-  }
+  ouvrirPopupFormules('personnes');
 }
 
 /** Personnes du foyer (le mode simple garde les personnes en réserve : elles restent suivables). */
@@ -65,7 +60,7 @@ export const membresDuProfil = (profile) =>
  */
 export default function usePersonnes() {
   const m = useMenus();
-  const { membre, pret: aboPret } = usePearlOne();
+  const { membre, pret: aboPret, personnes: personnesPermises } = useDroitsPearlOne();
   const [bundle, setBundle] = useState(defaultPersonnes);
   const [lu, setLu] = useState(false);
   const [id, setId] = useState(actifId);
@@ -106,11 +101,8 @@ export default function usePersonnes() {
 
   const members = useMemo(() => membresDuProfil(m && m.profile), [m && m.profile]);
   // Abonnement pas encore connu : aucune personne n'est mise en lecture seule le temps de le savoir.
-  const limite = !aboPret
-    ? LIMITE_PERSONNES.pearlOne
-    : membre
-      ? LIMITE_PERSONNES.pearlOne
-      : LIMITE_PERSONNES.gratuit;
+  // Limite de la formule (gratuit : 1) ; avant la lecture du serveur, au moins celle de l'ancien abonnement.
+  const limite = aboPret ? personnesPermises : Math.max(personnesPermises, 2);
   const etat = useMemo(() => etatPersonnes(members, bundle, limite), [members, bundle, limite]);
   const active = entreePersonne(etat, id);
   const personneId = active ? active.id : null;

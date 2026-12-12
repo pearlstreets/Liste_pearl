@@ -3827,6 +3827,45 @@
       "weekHeldMsg": "Veckan klarad: {{count}} pass genomförda.",
       "goalShare": "Dela mitt uppnådda mål",
       "goalMsg": "Dagens mål är nått!"
+    },
+    "formules": {
+      "titre": "Välj ditt Pearl One-paket",
+      "intro": "Välj det paket som passar dig.",
+      "raison": {
+        "personnes": "Att följa ytterligare en person ingår i Pearl One-paketen.",
+        "ia": "Den smarta assistenten ingår i Pearl One-paketen.",
+        "photo": "Analysen av dina foton ingår i Pearl One-paketen.",
+        "sante": "Den anslutna klockan och vågen ingår i Pearl One-paketen."
+      },
+      "recommandee": "Rekommenderas",
+      "votreFormule": "Ditt paket",
+      "moisCourt": "/månad",
+      "puis": "Lanseringspris före {{date}}, sedan {{base}}.",
+      "garantie": "Pris garanterat i {{duree}}.",
+      "dureeAns_one": "{{count}} år",
+      "dureeAns_other": "{{count}} år",
+      "dureeMois_one": "{{count}} månad",
+      "dureeMois_other": "{{count}} månader",
+      "choisir": "Välj {{nom}}",
+      "voir": "Se paketen",
+      "comparer": "Jämför allt",
+      "reduire": "Visa mindre",
+      "chargement": "Paketen laddas",
+      "erreur": "Paketen kunde inte laddas. Du kan se dem på webbplatsen.",
+      "paiement": "Betalningen sker på Pearl Streets webbplats, med samma konto.",
+      "av": {
+        "personnes": "Personer som följs: {{n}}",
+        "ia": "Smart assistent ingår",
+        "livraison": "Gratis leveranser per månad: {{n}}",
+        "xp": "XP-cashback x{{n}}",
+        "avantPremiere": "Erbjudanden i förväg",
+        "avantPremiereH": "Erbjudanden i förväg, {{n}} tim försprång",
+        "sejourMois": "Pearl Séjour: {{n}} per månad",
+        "sejourJour": "Pearl Séjour: {{n}} per dag",
+        "sante": "Ansluten klocka och våg",
+        "reduction": "Medlemsrabatt i butiker",
+        "rencontres": "Pearl Meet, möten"
+      }
     }
   },
   "counts": {

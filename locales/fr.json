@@ -3854,6 +3854,47 @@
       "weekHeldMsg": "Semaine tenue : {{count}} séances faites.",
       "goalShare": "Partager mon objectif atteint",
       "goalMsg": "Objectif du jour atteint !"
+    },
+    "formules": {
+      "titre": "Choisissez votre formule Pearl One",
+      "intro": "Choisissez la formule qui vous convient.",
+      "raison": {
+        "personnes": "Suivre une personne de plus fait partie des formules Pearl One.",
+        "ia": "L'assistant intelligent fait partie des formules Pearl One.",
+        "photo": "L'analyse de vos photos fait partie des formules Pearl One.",
+        "sante": "La montre et la balance connectées font partie des formules Pearl One."
+      },
+      "recommandee": "Recommandée",
+      "votreFormule": "Votre formule",
+      "moisCourt": "/mois",
+      "puis": "Tarif de lancement avant le {{date}}, puis {{base}}.",
+      "garantie": "Tarif garanti {{duree}}.",
+      "dureeAns_one": "{{count}} an",
+      "dureeAns_other": "{{count}} ans",
+      "dureeAns_many": "{{count}} ans",
+      "dureeMois_one": "{{count}} mois",
+      "dureeMois_other": "{{count}} mois",
+      "dureeMois_many": "{{count}} mois",
+      "choisir": "Choisir {{nom}}",
+      "voir": "Voir les formules",
+      "comparer": "Tout comparer",
+      "reduire": "Réduire",
+      "chargement": "Chargement des formules",
+      "erreur": "Les formules n'ont pas pu être chargées. Vous pouvez les consulter sur le site.",
+      "paiement": "Le paiement se fait sur le site Pearl Streets, avec le même compte.",
+      "av": {
+        "personnes": "Personnes suivies : {{n}}",
+        "ia": "Assistant intelligent inclus",
+        "livraison": "Livraisons offertes par mois : {{n}}",
+        "xp": "Cashback XP x{{n}}",
+        "avantPremiere": "Promos en avant-première",
+        "avantPremiereH": "Promos en avant-première, {{n}} h d'avance",
+        "sejourMois": "Pearl Séjour : {{n}} par mois",
+        "sejourJour": "Pearl Séjour : {{n}} par jour",
+        "sante": "Montre et balance connectées",
+        "reduction": "Réduction membre en boutique",
+        "rencontres": "Pearl Meet, les rencontres"
+      }
     }
   },
   "counts": {
