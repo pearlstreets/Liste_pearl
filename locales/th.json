@@ -7,7 +7,8 @@
     "profile": "โปรไฟล์",
     "shops": "ร้านค้า",
     "menus": "เมนู",
-    "acheter": "ซื้อ"
+    "acheter": "ซื้อ",
+    "accueil": "หน้าแรก"
   },
   "acheter": {
     "comparer": "เปรียบเทียบ"
@@ -4241,5 +4242,27 @@
     "partageRefuse": "คุณไม่สามารถแก้ไขรายการนี้ได้อีกต่อไป",
     "diminuer": "ลดจำนวน",
     "augmenter": "เพิ่มจำนวน"
+  },
+  "accueil": {
+    "bonjour": "สวัสดี",
+    "bonsoir": "สวัสดีตอนเย็น",
+    "rechercher": "ค้นหาสูตรอาหาร สินค้า ร้านค้า",
+    "commandeEnCours": "คำสั่งซื้อที่กำลังดำเนินการ",
+    "suivre": "ติดตาม",
+    "ceMidi": "มื้อกลางวันวันนี้",
+    "ceSoir": "มื้อเย็นคืนนี้",
+    "voirMenu": "ดูเมนู",
+    "seanceDuJour": "การฝึกวันนี้",
+    "seanceEnCours": "กำลังฝึก",
+    "commencer": "เริ่ม",
+    "reprendre": "ทำต่อ",
+    "reprendreListe": "กลับไปที่รายการของฉัน",
+    "objectifs": "เป้าหมายวันนี้",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · น้ำ {{eau}} / {{eauCible}}",
+    "videTitre": "ยินดีต้อนรับ",
+    "videTexte": "คุณอยากเริ่มจากอะไร",
+    "faireListe": "สร้างรายการของฉัน",
+    "composerSemaine": "วางแผนสัปดาห์ของฉัน",
+    "commencerSeance": "เริ่มการฝึก"
   }
 }

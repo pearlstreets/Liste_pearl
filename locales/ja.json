@@ -7,7 +7,8 @@
     "profile": "プロフィール",
     "shops": "ショップ",
     "menus": "メニュー",
-    "acheter": "購入"
+    "acheter": "購入",
+    "accueil": "ホーム"
   },
   "acheter": {
     "comparer": "比較"
@@ -4241,5 +4242,27 @@
     "partageRefuse": "このリストはもう編集できません。",
     "diminuer": "数量を減らす",
     "augmenter": "数量を増やす"
+  },
+  "accueil": {
+    "bonjour": "こんにちは",
+    "bonsoir": "こんばんは",
+    "rechercher": "レシピ、商品、ショップを検索",
+    "commandeEnCours": "進行中の注文",
+    "suivre": "追跡",
+    "ceMidi": "今日のランチ",
+    "ceSoir": "今夜のディナー",
+    "voirMenu": "メニューを見る",
+    "seanceDuJour": "今日のトレーニング",
+    "seanceEnCours": "トレーニング中",
+    "commencer": "開始",
+    "reprendre": "再開",
+    "reprendreListe": "リストに戻る",
+    "objectifs": "今日の目標",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · 水 {{eau}} / {{eauCible}}",
+    "videTitre": "ようこそ",
+    "videTexte": "何から始めますか？",
+    "faireListe": "リストを作る",
+    "composerSemaine": "1週間の献立を作る",
+    "commencerSeance": "トレーニングを始める"
   }
 }

@@ -7,7 +7,8 @@
     "profile": "Profil",
     "shops": "Butiker",
     "menus": "Meny",
-    "acheter": "Handla"
+    "acheter": "Handla",
+    "accueil": "Hem"
   },
   "acheter": {
     "comparer": "Jämför"
@@ -4245,5 +4246,27 @@
     "partageRefuse": "Du kan inte längre redigera den här listan.",
     "diminuer": "Minska antalet",
     "augmenter": "Öka antalet"
+  },
+  "accueil": {
+    "bonjour": "God dag",
+    "bonsoir": "God kväll",
+    "rechercher": "Sök ett recept, en produkt, en butik",
+    "commandeEnCours": "Pågående beställning",
+    "suivre": "Följ",
+    "ceMidi": "Lunch i dag",
+    "ceSoir": "Middag i kväll",
+    "voirMenu": "Visa menyn",
+    "seanceDuJour": "Dagens pass",
+    "seanceEnCours": "Pass pågår",
+    "commencer": "Starta",
+    "reprendre": "Återuppta",
+    "reprendreListe": "Tillbaka till min lista",
+    "objectifs": "Dagens mål",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · vatten {{eau}} / {{eauCible}}",
+    "videTitre": "Välkommen",
+    "videTexte": "Var vill du börja?",
+    "faireListe": "Skapa min lista",
+    "composerSemaine": "Planera min vecka",
+    "commencerSeance": "Starta ett pass"
   }
 }

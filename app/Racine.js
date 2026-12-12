@@ -1,6 +1,7 @@
 // Toucher des notifications de commande : importé en premier, l'abonnement est
 // pris au chargement du module (toucher qui lance l'app compris).
-import { brancherNavigation, consommerDestination, oublierDestination, definirConnexion, ouvrirDemandesPartage } from "../services/pushToucher";
+import { brancherNavigation, consommerDestination, oublierDestination, definirConnexion, ouvrirDemandesPartage, ouvrirLien } from "../services/pushToucher";
+import { analyserLien, SCHEMA } from "../screens/accueil/liens";
 import { demanderPermission, enregistrerAppareil } from "../services/pushDirect";
 import { autocorrectName } from "../utils/spellcheck";
 import React from "react";
@@ -38,7 +39,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationContainer, DarkTheme, DefaultTheme, createNavigationContainerRef, CommonActions } from "@react-navigation/native";
 import { startMenusSync } from "../services/menusSync";
 import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder } from "../services/menuReminders";
-import { demarrerOtaRapide } from "../services/otaRapide";
 import { muscuResumeAtLaunch } from "../lib/menus/muscuResume";
 
 import { PRODUCT_IMAGES, DEFAULT_PRODUCT, CATEGORY_FALLBACKS } from "../lib/productImages";
@@ -87,8 +87,14 @@ const ouvrirMuscuEnCours = () => {
 // Lien pearl-list://partage (notification touchée dans l'app Pearl Streets) :
 // Ma Liste puis « Demandes de partage », au lancement comme app déjà ouverte.
 const estLienPartage = (url) => typeof url === 'string' && /^pearl-list:\/\/+partage/i.test(url);
+// Lien d'ouverture de l'app : lu une seule fois ici (pas par la navigation, qui est
+// recréée à chaque changement de mode). Les autres liens pearl-list:// (recette,
+// boutique, commande, séance, liste) passent par services/pushToucher.js.
 try {
-  Linking.getInitialURL().then((u) => { if (estLienPartage(u)) ouvrirDemandesPartage(); }).catch(() => {});
+  Linking.getInitialURL().then((u) => {
+    if (estLienPartage(u)) ouvrirDemandesPartage();
+    else ouvrirLien(analyserLien(u));
+  }).catch(() => {});
   Linking.addEventListener('url', (e) => { if (estLienPartage(e && e.url)) ouvrirDemandesPartage(); });
 } catch {}
 // Retour de l'app Pearl Streets (pearl-list://connexion-pearlstreets) : au
@@ -117,7 +123,9 @@ const ouvrirOngletApresRechargement = () => {
 // déclenche rien de visible ni de métier (leurs lectures attendent le focus) :
 // pas le Panier (reprise d'un paiement en attente au montage) ni Menus
 // (rappel de menu et séance de muscu pris au montage).
-const ONGLETS_A_PRECHARGER = ['acheter', 'profile'];
+// Ma Liste en premier : avant l'Accueil, c'était l'onglet monté au lancement
+// (demandes de partage ouvertes depuis le Profil, « Reprendre ma liste »).
+const ONGLETS_A_PRECHARGER = ['myList', 'acheter', 'profile'];
 const prechargerOnglets = () => {
   InteractionManager.runAfterInteractions(() => {
     ONGLETS_A_PRECHARGER.forEach((nom, i) => setTimeout(() => {
@@ -128,6 +136,33 @@ const prechargerOnglets = () => {
         navRef.dispatch(CommonActions.preload(nom));
       } catch {}
     }, 1500 + i * 600));
+  });
+};
+// Liens profonds pearl-list:// pendant que l'app tourne (lien d'ouverture : plus haut).
+// Les liens que la navigation ne connaît pas (partage, connexion Pearl Streets,
+// retour Stripe) gardent leur propre traitement : analyserLien les ignore.
+const LIENS = {
+  prefixes: [SCHEMA],
+  getInitialURL: () => null,
+  subscribe: (ecouter) => {
+    const sub = Linking.addEventListener('url', (e) => ecouter(e && e.url));
+    return () => { try { sub.remove(); } catch {} };
+  },
+  getStateFromPath: (chemin) => {
+    ouvrirLien(analyserLien(chemin));
+    return undefined;
+  },
+};
+// Synchro des menus et rappels : démarrés une fois, après le premier écran
+// affiché (aucun des deux ne sert à ce premier rendu ; un rappel touché au
+// lancement est relu par getLastNotificationResponseAsync à leur démarrage).
+let servicesDemarres = false;
+const demarrerServicesDifferes = (i18n) => {
+  if (servicesDemarres) return;
+  servicesDemarres = true;
+  InteractionManager.runAfterInteractions(() => {
+    try { startMenusSync(AppState); } catch (e) {}
+    try { startMenuReminders(AppState, i18n); } catch (e) {}
   });
 };
 // Erreurs JavaScript globales : dernière erreur gardée (PL_DERNIERE_ERREUR), gestionnaire précédent conservé.
@@ -249,9 +284,10 @@ export default function App() {
       const rates = await fetchLiveRates();
       if (mounted && rates) setLiveRates(rates);
     };
-    load();
+    // Premier relevé après l'affichage (taux en cache ou statiques d'ici là).
+    const tache = InteractionManager.runAfterInteractions(load);
     const interval = setInterval(load, RATES_CACHE_MS);
-    return () => { mounted = false; clearInterval(interval); };
+    return () => { mounted = false; tache.cancel(); clearInterval(interval); };
   }, []);
 
   // When liveRates arrive, update current currency rate
@@ -312,8 +348,15 @@ export default function App() {
     return () => { sub.remove(); i18nApp.off('languageChanged', surLangue); };
   }, [isAuth]);
 
-  // Mises à jour OTA appliquées dès ce lancement quand c'est rapide (voir services/otaRapide.js).
-  React.useEffect(() => demarrerOtaRapide(AppState), []);
+  // Mises à jour OTA appliquées dès ce lancement quand c'est rapide (voir services/otaRapide.js),
+  // module chargé et vérification lancée une fois l'écran affiché.
+  React.useEffect(() => {
+    let arret = null;
+    const tache = InteractionManager.runAfterInteractions(() => {
+      try { arret = require("../services/otaRapide").demarrerOtaRapide(AppState); } catch (e) {}
+    });
+    return () => { tache.cancel(); if (typeof arret === 'function') arret(); };
+  }, []);
 
   React.useEffect(() => {
     // Chaque étape a son filet : en cas d'échec, valeurs par défaut (non connecté, langue de
@@ -324,12 +367,11 @@ export default function App() {
     }, DEMARRAGE_MAX_MS);
     (async () => {
       // Lectures indépendantes lancées ensemble (avant : 5 attentes en série).
-      // La session reste lue APRÈS sa purge éventuelle, et la synchro des menus
-      // comme les rappels démarrent toujours après la purge.
+      // La session reste lue APRÈS sa purge éventuelle ; la synchro des menus
+      // comme les rappels démarrent après le premier écran (onReady), donc
+      // toujours après la purge.
       const lectureSession = (async () => {
         try { await purgerSessionSiNonConservee(); } catch (e) {}
-        try { startMenusSync(AppState); } catch (e) {}
-        try { startMenuReminders(AppState, i18nApp); } catch (e) {}
         try { return await getSecureItem(KEY_AUTH); } catch (e) { return null; }
       })();
       const purgeAnciensComptes = (async () => { try { await purgeLegacyLocalAccounts(); } catch (e) {} })();
@@ -386,7 +428,7 @@ export default function App() {
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>

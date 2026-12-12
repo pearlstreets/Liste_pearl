@@ -251,3 +251,88 @@ describe('recherche de la commande locale', () => {
     expect(await toucher.trouverCommande({ external_order_id: 'ORD-1' })).toBeNull();
   });
 });
+
+describe('liens profonds', () => {
+  // Segment de Menus renvoyé 500 ms plus tard : minuteries simulées, vidées à la fin de chaque test.
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => {
+    jest.runOnlyPendingTimers();
+    jest.useRealTimers();
+  });
+  const segments = () =>
+    mockRN.DeviceEventEmitter.emit.mock.calls.filter((c) => c[0] === 'MENUS_OUVRIR_SEGMENT');
+
+  test('liste et séance : sans session, onglet et segment Muscu', () => {
+    toucher.definirConnexion(false);
+    expect(toucher.ouvrirLien({ type: 'liste' })).toBe(true);
+    expect(navRef.navigate).toHaveBeenCalledWith('myList');
+    toucher.ouvrirLien({ type: 'seance' });
+    expect(navRef.navigate).toHaveBeenCalledWith('menus');
+    expect(segments()[0][1]).toEqual({ tab: 'muscu' });
+  });
+
+  test('recette : gardée pour Menus, évènement envoyé', () => {
+    toucher.ouvrirLien({ type: 'recette', id: 'r9' });
+    expect(navRef.navigate).toHaveBeenCalledWith('menus');
+    expect(
+      mockRN.DeviceEventEmitter.emit.mock.calls.some(
+        (c) => c[0] === toucher.EVENEMENT_RECETTE && c[1].id === 'r9'
+      )
+    ).toBe(true);
+    expect(toucher.prendreRecetteAOuvrir()).toBe('r9');
+    expect(toucher.prendreRecetteAOuvrir()).toBeNull();
+  });
+
+  test('commande : attend la session, sauf depuis l Accueil', () => {
+    toucher.definirConnexion(false);
+    toucher.ouvrirLien({ type: 'commande', id: '123' });
+    expect(navRef.navigate).not.toHaveBeenCalled();
+    toucher.definirConnexion(true);
+    toucher.consommerDestination();
+    expect(navRef.navigate).toHaveBeenCalledWith('cart');
+    expect(toucher.prendreCommandeAOuvrir()).toEqual({
+      route: 'commande',
+      client_order_id: '123',
+      external_order_id: '123',
+    });
+    navRef.navigate.mockClear();
+    toucher.definirConnexion(false);
+    toucher.ouvrirLien({ type: 'commande', id: '456' }, { compte: false });
+    expect(navRef.navigate).toHaveBeenCalledWith('cart');
+    expect(toucher.prendreCommandeAOuvrir().client_order_id).toBe('456');
+  });
+
+  test('navigation pas prête : ouvert au onReady', () => {
+    navPret = false;
+    toucher.ouvrirLien({ type: 'liste' });
+    expect(navRef.navigate).not.toHaveBeenCalled();
+    navPret = true;
+    toucher.consommerDestination();
+    expect(navRef.navigate).toHaveBeenCalledWith('myList');
+  });
+
+  test('lien vide : rien', () => {
+    expect(toucher.ouvrirLien(null)).toBe(false);
+    expect(navRef.navigate).not.toHaveBeenCalled();
+  });
+
+  test('push avec data.url ou data.screen : la bonne page', async () => {
+    await mockReponse(
+      reponse({ content: { data: { app: 'liste', notification_id: 'u1', url: 'pearl-list://liste' } } })
+    );
+    expect(navRef.navigate).toHaveBeenCalledWith('myList');
+    navRef.navigate.mockClear();
+    await mockReponse(
+      reponse({ content: { data: { app: 'liste', notification_id: 'u2', screen: 'seance' } } })
+    );
+    expect(navRef.navigate).toHaveBeenCalledWith('menus');
+  });
+
+  test('push de commande avec data.url : reste une commande', async () => {
+    await mockReponse(
+      reponse({ content: { data: donnees({ url: 'pearl-list://liste', notification_id: 'u3' }) } })
+    );
+    expect(navRef.navigate).toHaveBeenCalledWith('cart');
+    expect(navRef.navigate).not.toHaveBeenCalledWith('myList');
+  });
+});

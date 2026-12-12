@@ -7,7 +7,8 @@
     "profile": "Профиль",
     "shops": "Магазины",
     "menus": "Меню",
-    "acheter": "Покупки"
+    "acheter": "Покупки",
+    "accueil": "Главная"
   },
   "acheter": {
     "comparer": "Сравнить"
@@ -4359,5 +4360,27 @@
     "partageRefuse": "Вы больше не можете изменять этот список.",
     "diminuer": "Уменьшить количество",
     "augmenter": "Увеличить количество"
+  },
+  "accueil": {
+    "bonjour": "Добрый день",
+    "bonsoir": "Добрый вечер",
+    "rechercher": "Найти рецепт, товар, магазин",
+    "commandeEnCours": "Текущий заказ",
+    "suivre": "Отследить",
+    "ceMidi": "Сегодня на обед",
+    "ceSoir": "Сегодня на ужин",
+    "voirMenu": "Открыть меню",
+    "seanceDuJour": "Тренировка дня",
+    "seanceEnCours": "Тренировка идёт",
+    "commencer": "Начать",
+    "reprendre": "Продолжить",
+    "reprendreListe": "Вернуться к списку",
+    "objectifs": "Цели на день",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} ккал · вода {{eau}} / {{eauCible}}",
+    "videTitre": "Добро пожаловать",
+    "videTexte": "С чего хотите начать?",
+    "faireListe": "Составить список",
+    "composerSemaine": "Спланировать неделю",
+    "commencerSeance": "Начать тренировку"
   }
 }

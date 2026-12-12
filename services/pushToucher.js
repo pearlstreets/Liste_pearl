@@ -12,6 +12,7 @@
 // (data.cuisine === true) ne passent jamais par ici : services/menuReminders.js
 // garde la main sur eux.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { analyserDonneesPush } from '../screens/accueil/liens';
 
 export const CLE_DERNIER_TAP = 'push.dernierTap';
 export const DUREE_DERNIER_TAP = 5 * 60 * 1000;
@@ -26,6 +27,14 @@ const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
 const ONGLET_COMMANDES = 'cart';
 const ONGLET_PARTAGE = 'myList';
 const ROUTES = ['commande', 'suivi', 'plainte'];
+// Lien profond (pearl-list://recette/<id>, data.url ou data.screen d'une push) : screens/accueil/liens.js.
+const ROUTE_LIEN = 'lien';
+// Recette demandée par un lien : gardée pour l'onglet Menus, qui peut la prendre
+// (prendreRecetteAOuvrir) ; l'évènement part aussi quand Menus est déjà monté.
+export const EVENEMENT_RECETTE = 'PUSH_OUVRIR_RECETTE';
+// Segment de l'onglet Menus (même valeur que OUVRIR_SEGMENT de lib/menus/suivi.js).
+const OUVRIR_SEGMENT_MENUS = 'MENUS_OUVRIR_SEGMENT';
+const SLUG_BOUTIQUES = 'product_purchase';
 
 let notifications; // undefined = pas encore essayé, null = indisponible
 let _navRef = null;
@@ -33,6 +42,7 @@ let _connecte = false;
 let _destination = null; // { route, client_order_id, external_order_id, at }
 let _commandeAOuvrir = null; // { route, client_order_id, external_order_id }
 let _partageAOuvrir = false;
+let _recetteAOuvrir = null;
 const _vus = new Set();
 const _arrets = [];
 
@@ -121,8 +131,13 @@ export async function traiterReponse(reponse) {
     } catch {
       /* sans gravité */
     }
+    const route = data.type === 'list_share_request' ? ROUTE_PARTAGE : String(data.route || '');
+    // Commande et partage gardent leur chemin ; sinon data.url / data.screen ouvrent la bonne page.
+    const lien =
+      route === ROUTE_PARTAGE || ROUTES.includes(route) ? null : analyserDonneesPush(data);
     _destination = {
-      route: data.type === 'list_share_request' ? ROUTE_PARTAGE : String(data.route || ''),
+      route: lien ? ROUTE_LIEN : route,
+      lien,
       client_order_id: String(data.client_order_id || ''),
       external_order_id: String(data.external_order_id || ''),
       at: Date.now(),
@@ -155,10 +170,22 @@ export function consommerDestination() {
       _destination = null;
       return;
     }
-    if (!_connecte || !_navRef || typeof _navRef.isReady !== 'function' || !_navRef.isReady())
+    // Liens profonds : sans compte, sauf une commande (comme une push de commande).
+    const l = _destination.lien;
+    const sansCompte = !!l && (l.type !== 'commande' || l.sansCompte === true);
+    if (
+      (!_connecte && !sansCompte) ||
+      !_navRef ||
+      typeof _navRef.isReady !== 'function' ||
+      !_navRef.isReady()
+    )
       return;
     const d = _destination;
     _destination = null;
+    if (d.lien) {
+      executerLien(d.lien);
+      return;
+    }
     if (d.route === ROUTE_PARTAGE) {
       _commandeAOuvrir = null;
       _partageAOuvrir = true;
@@ -181,6 +208,113 @@ export function consommerDestination() {
   } catch {
     /* jamais bloquant */
   }
+}
+
+function emettre(nom, valeur) {
+  const e = emetteur();
+  if (e) e.emit(nom, valeur);
+}
+
+// Segment de Menus : l'onglet peut se monter juste après navigate, l'évènement repart un peu plus tard.
+function segmentMenus(tab) {
+  _navRef.navigate('menus');
+  emettre(OUVRIR_SEGMENT_MENUS, { tab });
+  setTimeout(() => {
+    try {
+      emettre(OUVRIR_SEGMENT_MENUS, { tab });
+    } catch {
+      /* sans gravité */
+    }
+  }, 500);
+}
+
+// Fiche d'une boutique : onglet Acheter, segment Boutiques, puis la boutique retrouvée dans le catalogue.
+function ouvrirBoutique(id) {
+  _navRef.navigate('acheter', { segment: 'boutiques', n: Date.now() });
+  let cache;
+  let ouvrir;
+  try {
+    cache = require('../lib/shopsCache');
+    ouvrir = require('../lib/openShop').requestOpenShop;
+  } catch {
+    return;
+  }
+  const trouver = (liste) =>
+    (Array.isArray(liste) ? liste : []).find((s) => s && String(s.id) === String(id));
+  const deja = trouver(cache.peekShops(SLUG_BOUTIQUES));
+  // Après le passage sur Boutiques (fiche ouverte par ShopsScreen, monté avec Acheter).
+  if (deja) {
+    setTimeout(() => ouvrir(deja), 400);
+    return;
+  }
+  Promise.resolve(cache.loadShops(SLUG_BOUTIQUES))
+    .then((liste) => {
+      const s = trouver(liste);
+      if (s) ouvrir(s);
+    })
+    .catch(() => {});
+}
+
+function executerLien(lien) {
+  switch (lien.type) {
+    case 'liste':
+      _navRef.navigate(ONGLET_PARTAGE);
+      return;
+    case 'accueil':
+      _navRef.navigate('accueil');
+      return;
+    case 'seance':
+      segmentMenus('muscu');
+      return;
+    case 'recette':
+      _recetteAOuvrir = lien.id;
+      segmentMenus('discover');
+      emettre(EVENEMENT_RECETTE, { id: lien.id });
+      return;
+    case 'boutique':
+      ouvrirBoutique(lien.id);
+      return;
+    case 'commande':
+      _commandeAOuvrir = {
+        route: 'commande',
+        client_order_id: lien.id,
+        external_order_id: lien.sansCompte ? '' : lien.id,
+      };
+      _navRef.navigate(ONGLET_COMMANDES);
+      emettre(EVENEMENT_OUVRIR);
+      return;
+    default:
+  }
+}
+
+/**
+ * Lien profond déjà lu (screens/accueil/liens.js) : ouvert dès que la navigation est prête.
+ * opts.compte = false : une commande s'ouvre aussi sans session (carte de l'Accueil, historique
+ * de l'appareil). Rend false si le lien est vide. Ne lève jamais.
+ */
+export function ouvrirLien(lien, opts) {
+  try {
+    if (!lien || typeof lien !== 'object' || !lien.type) return false;
+    const sansCompte = !!opts && opts.compte === false;
+    _destination = {
+      route: ROUTE_LIEN,
+      lien: sansCompte && lien.type === 'commande' ? { ...lien, sansCompte: true } : lien,
+      client_order_id: '',
+      external_order_id: '',
+      at: Date.now(),
+    };
+    consommerDestination();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Rend la recette demandée par un lien et l'oublie (onglet Menus). */
+export function prendreRecetteAOuvrir() {
+  const r = _recetteAOuvrir;
+  _recetteAOuvrir = null;
+  return r;
 }
 
 /**
@@ -211,6 +345,7 @@ export function oublierDestination() {
   _destination = null;
   _commandeAOuvrir = null;
   _partageAOuvrir = false;
+  _recetteAOuvrir = null;
 }
 
 /**
@@ -293,6 +428,7 @@ export function _resetPushToucherForTests() {
   _destination = null;
   _commandeAOuvrir = null;
   _partageAOuvrir = false;
+  _recetteAOuvrir = null;
   _vus.clear();
   demarrer();
 }

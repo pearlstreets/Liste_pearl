@@ -7,7 +7,8 @@
     "profile": "Profile",
     "shops": "Shops",
     "menus": "Menus",
-    "acheter": "Shop"
+    "acheter": "Shop",
+    "accueil": "Home"
   },
   "acheter": {
     "comparer": "Compare"
@@ -4245,5 +4246,27 @@
     "partageRefuse": "You can no longer edit this list.",
     "diminuer": "Decrease quantity",
     "augmenter": "Increase quantity"
+  },
+  "accueil": {
+    "bonjour": "Good morning",
+    "bonsoir": "Good evening",
+    "rechercher": "Search for a recipe, a product, a shop",
+    "commandeEnCours": "Order in progress",
+    "suivre": "Track",
+    "ceMidi": "Lunch today",
+    "ceSoir": "Dinner tonight",
+    "voirMenu": "See the menu",
+    "seanceDuJour": "Today's workout",
+    "seanceEnCours": "Workout in progress",
+    "commencer": "Start",
+    "reprendre": "Resume",
+    "reprendreListe": "Back to my list",
+    "objectifs": "Today's goals",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · water {{eau}} / {{eauCible}}",
+    "videTitre": "Welcome",
+    "videTexte": "Where would you like to start?",
+    "faireListe": "Make my list",
+    "composerSemaine": "Plan my week",
+    "commencerSeance": "Start a workout"
   }
 }

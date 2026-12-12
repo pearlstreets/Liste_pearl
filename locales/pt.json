@@ -7,7 +7,8 @@
     "profile": "Perfil",
     "shops": "Lojas",
     "menus": "Ementas",
-    "acheter": "Comprar"
+    "acheter": "Comprar",
+    "accueil": "Início"
   },
   "acheter": {
     "comparer": "Comparar"
@@ -4247,5 +4248,27 @@
     "partageRefuse": "Já não pode modificar esta lista.",
     "diminuer": "Diminuir a quantidade",
     "augmenter": "Aumentar a quantidade"
+  },
+  "accueil": {
+    "bonjour": "Bom dia",
+    "bonsoir": "Boa noite",
+    "rechercher": "Pesquisar uma receita, um produto, uma loja",
+    "commandeEnCours": "Encomenda em curso",
+    "suivre": "Acompanhar",
+    "ceMidi": "Almoço de hoje",
+    "ceSoir": "Jantar de hoje",
+    "voirMenu": "Ver a ementa",
+    "seanceDuJour": "Treino do dia",
+    "seanceEnCours": "Treino em curso",
+    "commencer": "Começar",
+    "reprendre": "Retomar",
+    "reprendreListe": "Voltar à minha lista",
+    "objectifs": "Objetivos do dia",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · água {{eau}} / {{eauCible}}",
+    "videTitre": "Bem-vindo",
+    "videTexte": "Por onde quer começar?",
+    "faireListe": "Fazer a minha lista",
+    "composerSemaine": "Planear a minha semana",
+    "commencerSeance": "Começar um treino"
   }
 }
