@@ -3947,7 +3947,7 @@
         "personnes": "Up to {{n}} people tracked",
         "ia": "Smart assistant included",
         "livraison": "Free delivery: {{n}} per month",
-        "xp": "XP cashback multiplied by {{n}}",
+        "xp": "XP bonus multiplied by {{n}}",
         "avantPremiere": "Deals before everyone else",
         "avantPremiereH": "Deals {{n}} h before everyone else",
         "sejourMois": "Pearl Séjour: {{n}} per month",
@@ -3960,7 +3960,7 @@
       "ligne": {
         "personnes": "People tracked",
         "ia": "Smart assistant",
-        "xp": "XP cashback",
+        "xp": "XP bonus",
         "livraison": "Free deliveries per month",
         "avantPremiere": "Early access to deals",
         "sejour": "Pearl Séjour",

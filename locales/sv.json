@@ -3943,7 +3943,7 @@
         "personnes": "Upp till {{n}} personer följs",
         "ia": "Smart assistent ingår",
         "livraison": "Fri leverans: {{n}} per månad",
-        "xp": "XP-cashback gånger {{n}}",
+        "xp": "XP-bonus gånger {{n}}",
         "avantPremiere": "Erbjudanden före alla andra",
         "avantPremiereH": "Erbjudanden {{n}} h före alla andra",
         "sejourMois": "Pearl Séjour: {{n}} per månad",
@@ -3956,7 +3956,7 @@
       "ligne": {
         "personnes": "Personer som följs",
         "ia": "Smart assistent",
-        "xp": "XP-cashback",
+        "xp": "XP-bonus",
         "livraison": "Fria leveranser per månad",
         "avantPremiere": "Erbjudanden i förväg",
         "sejour": "Pearl Séjour",

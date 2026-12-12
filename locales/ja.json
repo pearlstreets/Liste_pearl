@@ -3876,7 +3876,7 @@
         "personnes": "最大{{n}}人までサポート",
         "ia": "スマートアシスタント付き",
         "livraison": "送料無料：月{{n}}回",
-        "xp": "XPキャッシュバック{{n}}倍",
+        "xp": "XPボーナス{{n}}倍",
         "avantPremiere": "セールを誰よりも先に",
         "avantPremiereH": "セールを{{n}}時間早く",
         "sejourMois": "Pearl Séjour: 月{{n}}回",
@@ -3889,7 +3889,7 @@
       "ligne": {
         "personnes": "サポート人数",
         "ia": "スマートアシスタント",
-        "xp": "XPキャッシュバック",
+        "xp": "XPボーナス",
         "livraison": "月の送料無料回数",
         "avantPremiere": "セール先行アクセス",
         "sejour": "Pearl Séjour",

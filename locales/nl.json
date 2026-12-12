@@ -3945,7 +3945,7 @@
         "personnes": "Tot {{n}} gevolgde personen",
         "ia": "Slimme assistent inbegrepen",
         "livraison": "Gratis bezorging: {{n}} per maand",
-        "xp": "XP-cashback keer {{n}}",
+        "xp": "XP-bonus keer {{n}}",
         "avantPremiere": "Aanbiedingen eerder dan iedereen",
         "avantPremiereH": "Aanbiedingen {{n}} u eerder dan iedereen",
         "sejourMois": "Pearl Séjour: {{n}} per maand",
@@ -3958,7 +3958,7 @@
       "ligne": {
         "personnes": "Gevolgde personen",
         "ia": "Slimme assistent",
-        "xp": "XP-cashback",
+        "xp": "XP-bonus",
         "livraison": "Gratis bezorgingen per maand",
         "avantPremiere": "Aanbiedingen vooraf",
         "sejour": "Pearl Séjour",

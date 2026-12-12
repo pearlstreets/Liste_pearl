@@ -3978,7 +3978,7 @@
         "personnes": "Hasta {{n}} personas seguidas",
         "ia": "Asistente inteligente incluido",
         "livraison": "Envío gratis: {{n}} al mes",
-        "xp": "Cashback XP multiplicado por {{n}}",
+        "xp": "Bonus de XP multiplicado por {{n}}",
         "avantPremiere": "Las ofertas antes que nadie",
         "avantPremiereH": "Las ofertas {{n}} h antes que nadie",
         "sejourMois": "Pearl Séjour: {{n}} al mes",
@@ -3991,7 +3991,7 @@
       "ligne": {
         "personnes": "Personas seguidas",
         "ia": "Asistente inteligente",
-        "xp": "Cashback XP",
+        "xp": "Bonus de XP",
         "livraison": "Envíos gratis al mes",
         "avantPremiere": "Ofertas por adelantado",
         "sejour": "Pearl Séjour",

@@ -3876,7 +3876,7 @@
         "personnes": "最多追踪 {{n}} 人",
         "ia": "含智能助手",
         "livraison": "免费配送：每月 {{n}} 次",
-        "xp": "XP 返现 ×{{n}}",
+        "xp": "XP 奖励 ×{{n}}",
         "avantPremiere": "抢先享受优惠",
         "avantPremiereH": "提前 {{n}} 小时享受优惠",
         "sejourMois": "Pearl Séjour：每月 {{n}} 次",
@@ -3889,7 +3889,7 @@
       "ligne": {
         "personnes": "追踪人数",
         "ia": "智能助手",
-        "xp": "XP 返现",
+        "xp": "XP 奖励",
         "livraison": "每月免费配送",
         "avantPremiere": "优惠抢先享",
         "sejour": "Pearl Séjour",
