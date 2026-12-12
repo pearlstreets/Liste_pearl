@@ -6,7 +6,7 @@
 // Puis reprise 3DS via handleNextAction, réconciliation is_paid côté serveur/webhook.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash Expo Go.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Switch, DeviceEventEmitter } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Switch, DeviceEventEmitter, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
@@ -18,6 +18,7 @@ import { StripeAvailable, StripeProvider, useStripe, CardField } from '../servic
 import { createStripeCustomerApi, payOrderApi, getSavedCardsApi } from '../services/payment';
 import { creerStyles } from './ui/apparence';
 import TexteEquilibre from './ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
 import { useCurrency } from './commun/devise';
 import { repartirCagnotte, corpsCagnotte } from '../lib/cagnotte';
 import { lireCagnotte, rafraichirCagnotte, CAGNOTTE_CHANGE } from '../services/cagnotte';
@@ -55,6 +56,8 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
   const busyRef = React.useRef(false);
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme, sauf paiement en cours (comme Annuler).
+  const glisser = useGlisserPourFermer(() => { if (!busyRef.current) onCancel && onCancel(); });
   const { fmtPrice } = useCurrency();
   // Cagnotte : solde lu à l'ouverture. Hors ligne ou erreur : ligne masquée,
   // le paiement par carte marche comme avant. `utiliser` null = choix par
@@ -193,8 +196,8 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
 
   return (
     <View style={styles.backdrop}>
-      <View style={styles.sheet}>
-        <View style={styles.handle} />
+      <Animated.View style={[styles.sheet, glisser.style]}>
+        <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
         <TexteEquilibre style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</TexteEquilibre>
         {/* Montant exact rendu par le serveur à la création des commandes. */}
         {montantExact ? (
@@ -306,7 +309,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         <TexteEquilibre style={styles.secure}>
           <Ionicons name="shield-checkmark" size={12} color={MARCHE.faint} /> {tr('cart.securedByStripe', 'Paiement sécurisé par Stripe')}
         </TexteEquilibre>
-      </View>
+      </Animated.View>
     </View>
   );
 }
@@ -347,6 +350,7 @@ const styles = creerStyles(() => ({
   backdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 34 : 24 },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink, textAlign: 'center' },
   exact: { fontSize: 24, fontWeight: '700', color: MARCHE.ink, textAlign: 'center', marginTop: 6 },
   total: { fontSize: 15, fontWeight: '600', color: MARCHE.terra, textAlign: 'center', marginTop: 4 },

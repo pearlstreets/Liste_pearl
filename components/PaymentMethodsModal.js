@@ -4,7 +4,7 @@
 // natif) → n'est actif qu'en build natif ; en Expo Go on l'indique proprement.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Platform, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
@@ -16,6 +16,7 @@ import { StripeAvailable, StripeProvider, useStripe, CardField } from '../servic
 import { getSavedCardsApi, saveCardApi, deleteSavedCardApi, createStripeCustomerApi } from '../services/payment';
 import { creerStyles } from './ui/apparence';
 import TexteEquilibre from './ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
 
 
 function brandIcon(brand) {
@@ -34,6 +35,8 @@ function PaymentMethodsInner({ t, onClose }) {
   const [cardDetails, setCardDetails] = React.useState(null);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -98,8 +101,8 @@ function PaymentMethodsInner({ t, onClose }) {
 
   return (
     <View style={styles.backdrop}>
-      <View style={styles.sheet}>
-        <View style={styles.handle} />
+      <Animated.View style={[styles.sheet, glisser.style]}>
+        <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
         <View style={styles.headRow}>
           <TexteEquilibre style={styles.title}>{tr('cart.paymentMethods', 'Moyens de paiement')}</TexteEquilibre>
           <TouchableOpacity onPress={onClose} style={styles.closeBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
@@ -167,7 +170,7 @@ function PaymentMethodsInner({ t, onClose }) {
         <TexteEquilibre style={styles.secure}>
           <Ionicons name="shield-checkmark" size={12} color={MARCHE.faint} /> {tr('cart.securedByStripe', 'Paiement sécurisé par Stripe')}
         </TexteEquilibre>
-      </View>
+      </Animated.View>
     </View>
   );
 }
@@ -198,6 +201,7 @@ const styles = creerStyles(() => ({
   backdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 34 : 24, maxHeight: '82%' },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   closeBtn: { width: TAILLES.icone, height: TAILLES.icone, alignItems: 'center', justifyContent: 'center', marginRight: -8 },
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink },

@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -21,6 +21,7 @@ import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 import SelecteurLangue, { estLangueCourante } from "../../components/commun/SelecteurLangue";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../components/ui/GlisserPourFermer';
 
 const authStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -122,6 +123,7 @@ const authStyles = creerStyles(() => ({
   langBackdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   langSheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '62%', paddingBottom: 36 },
   langHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 10, marginBottom: 4 },
+  zoneFermer: { marginTop: -8, marginBottom: -8 },
   langHeadRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   langHeadTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, letterSpacing: -0.3 },
   langClose: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
@@ -198,6 +200,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const [addrLat, setAddrLat] = React.useState(null);
   const [addrLng, setAddrLng] = React.useState(null);
   const [countryPickerFor, setCountryPickerFor] = React.useState(null); // 'phone' | 'address' | null
+  // Feuilles Pays et Langue : toucher le haut ou glisser vers le bas les ferme (même geste partout).
+  const glisserPays = useGlisserPourFermer(() => setCountryPickerFor(null));
+  const glisserLangue = useGlisserPourFermer(() => setLangVisible(false));
   const [dobPickerOpen, setDobPickerOpen] = React.useState(false);
   const [addrSuggestions, setAddrSuggestions] = React.useState([]);
   const addrDebounce = React.useRef(null);
@@ -626,8 +631,8 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       {/* Country / dial-code Picker Modal (inscription étape 2) */}
       <Modal onRequestClose={() => setCountryPickerFor(null)} visible={countryPickerFor !== null} animationType="none" transparent={true}>
         <View style={authStyles.langBackdrop}>
-          <View style={authStyles.langSheet}>
-            <View style={authStyles.langHandle} />
+          <Animated.View style={[authStyles.langSheet, glisserPays.style]}>
+            <ZoneFermer glisser={glisserPays} label={t('common.close')} poigneeStyle={authStyles.langHandle} style={authStyles.zoneFermer} />
             <View style={authStyles.langHeadRow}>
               <Text numberOfLines={1} style={authStyles.langHeadTitle}>{countryPickerFor === 'phone' ? t('auth.selectDialCode', 'Indicatif téléphonique') : t('auth.selectCountry', 'Pays')}</Text>
               <TouchableOpacity onPress={() => setCountryPickerFor(null)} style={authStyles.langClose} activeOpacity={0.7}>
@@ -658,15 +663,15 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 );
               }}
             />
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 
       {/* Language Picker Modal */}
       <Modal onRequestClose={() => setLangVisible(false)} visible={langVisible} animationType="none" transparent={true}>
         <View style={authStyles.langBackdrop}>
-          <View style={authStyles.langSheet}>
-            <View style={authStyles.langHandle} />
+          <Animated.View style={[authStyles.langSheet, glisserLangue.style]}>
+            <ZoneFermer glisser={glisserLangue} label={t('common.close')} poigneeStyle={authStyles.langHandle} style={authStyles.zoneFermer} />
             <View style={authStyles.langHeadRow}>
               <Text numberOfLines={1} style={authStyles.langHeadTitle}>{t('profile.language', 'Langue')}</Text>
               <TouchableOpacity onPress={() => setLangVisible(false)} style={authStyles.langClose} activeOpacity={0.7}>
@@ -680,7 +685,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
               tailleCoche={20}
               contentContainerStyle={{paddingHorizontal:14, paddingVertical:10}}
             />
-          </View>
+          </Animated.View>
         </View>
       </Modal>
     </View>

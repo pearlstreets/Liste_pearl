@@ -10,6 +10,7 @@ import {
   Platform,
   ScrollView,
   Image,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 // Ecran deplie d'un pliable : rendue sur la moitie qui l'ouvre.
@@ -22,6 +23,7 @@ import { libelleDetail } from '../lib/libelleDetail';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, ETATS, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import TexteEquilibre from './ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
 
 
 const RptBtn = ({ onPress, onLongAction, style, children }) => {
@@ -592,6 +594,8 @@ export default function SearchPopup({
     setSelectedItems({});
     onClose();
   }, [onClose]);
+  // Toucher le haut de la feuille ou la glisser vers le bas annule, comme la croix et le fond.
+  const glisser = useGlisserPourFermer(handleCancel);
 
   const selList = Object.values(selectedItems).reverse();
   const totalCount = selList.reduce((s, a) => s + a.qty, 0);
@@ -623,15 +627,19 @@ export default function SearchPopup({
             <View style={{ height: '10%' }} />
           </TouchableWithoutFeedback>
 
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: MARCHE.card,
-              borderTopLeftRadius: 24,
-              borderTopRightRadius: 24,
-              overflow: 'hidden',
-            }}
+          <Animated.View
+            style={[
+              {
+                flex: 1,
+                backgroundColor: MARCHE.card,
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                overflow: 'hidden',
+              },
+              glisser.style,
+            ]}
           >
+            <ZoneFermer glisser={glisser} label={t('common.close')} style={{ marginBottom: -8 }} />
             {/* Header */}
             <View style={{ paddingHorizontal: TAILLES.marge, paddingTop: 8 }}>
               <View
@@ -870,7 +878,7 @@ export default function SearchPopup({
                 </TouchableOpacity>
               </View>
             </SafeAreaView>
-          </View>
+          </Animated.View>
         </View>
       </KeyboardAvoidingView>
     </Modal>
