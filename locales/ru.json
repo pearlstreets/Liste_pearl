@@ -202,7 +202,17 @@
     "noShopMatch": "Магазины не найдены",
     "noProductMatch": "Товары не найдены",
     "instructions": "Особые пожелания",
-    "addComment": "Добавить комментарий"
+    "addComment": "Добавить комментарий",
+    "openUntil": "Открыто · закроется в {{time}}",
+    "openNow": "Открыто",
+    "closedUntil": "Закрыто · откроется в {{time}}",
+    "closed": "Закрыто",
+    "distanceKm": "{{value}} км",
+    "distanceM": "{{value}} м",
+    "outOfZone": "Вне зоны доставки",
+    "nearMe": "Рядом со мной",
+    "openNowFilter": "Открыто сейчас",
+    "searching": "Идёт поиск"
   },
   "common": {
     "euroSymbol": " €",

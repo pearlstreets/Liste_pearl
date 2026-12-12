@@ -1,0 +1,170 @@
+// Écran Boutiques : horaires, distance, zone de livraison, tri, filtre et recherche (logique pure).
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  getItem: jest.fn(async () => null),
+  setItem: jest.fn(async () => {}),
+}));
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { extra: {} } } }));
+jest.mock('../services/api', () => ({ apiGet: jest.fn() }));
+
+const { apiGet } = require('../services/api');
+const { champsOuverture, getShopsInfos } = require('../services/shops');
+const {
+  loadInfosBoutiques,
+  ajouterInfos,
+  distanceKm,
+  formatDistance,
+  horsZone,
+  heureCourte,
+  etatOuverture,
+  boutiquesPourRecherche,
+  trierBoutiques,
+  resetShopsCache,
+} = require('../lib/shopsCache');
+
+beforeEach(() => {
+  apiGet.mockReset();
+  resetShopsCache();
+});
+
+describe('champsOuverture', () => {
+  test('lit les champs du contrat, sur le pro ou sa société', () => {
+    expect(champsOuverture({ is_open_now: true, closes_at: '19:00' }, { opens_at: null, latitude: 48.85, longitude: '2.35', delivery_radius_km: 5 })).toEqual({
+      isOpenNow: true,
+      opensAt: null,
+      closesAt: '19:00',
+      latitude: 48.85,
+      longitude: 2.35,
+      deliveryRadiusKm: 5,
+    });
+  });
+  test('ancien serveur ou valeurs illisibles : tout à null, sans plantage', () => {
+    const vide = { isOpenNow: null, opensAt: null, closesAt: null, latitude: null, longitude: null, deliveryRadiusKm: null };
+    expect(champsOuverture({}, {})).toEqual(vide);
+    expect(champsOuverture(null, undefined)).toEqual(vide);
+    expect(champsOuverture({ is_open_now: 'oui', opens_at: '25:00', latitude: 0, longitude: 0, delivery_radius_km: 0 }, {})).toEqual(vide);
+    expect(champsOuverture({ latitude: 120, longitude: 2 }, {})).toEqual(vide);
+  });
+});
+
+describe('getShopsInfos / loadInfosBoutiques', () => {
+  test('lit toutes les pages et ne garde que les boutiques avec une info', async () => {
+    apiGet
+      .mockResolvedValueOnce({ next: 'p2', results: [{ id: 1, company: { id: 10, is_open_now: false, opens_at: '09:00' } }, { id: 2, company: { id: 11 } }] })
+      .mockResolvedValueOnce({ next: null, results: [{ id: 3, company: { id: 12, latitude: 48.8, longitude: 2.3 } }] });
+    const r = await getShopsInfos();
+    expect(r.map((x) => x.id)).toEqual([10, 12]);
+    expect(apiGet).toHaveBeenCalledTimes(2);
+    expect(apiGet.mock.calls[0][0]).toContain('page_size=100');
+  });
+  test('refus du serveur (403) ou erreur : Map vide, jamais d’erreur', async () => {
+    apiGet.mockResolvedValueOnce({ detail: 'forbidden' });
+    expect((await loadInfosBoutiques()).size).toBe(0);
+    apiGet.mockRejectedValueOnce(new Error('réseau'));
+    expect((await loadInfosBoutiques()).size).toBe(0);
+  });
+  test('réponse gardée en mémoire', async () => {
+    apiGet.mockResolvedValueOnce({ next: null, results: [{ id: 1, company: { id: 10, is_open_now: true } }] });
+    const a = await loadInfosBoutiques();
+    const b = await loadInfosBoutiques();
+    expect(a.get('10').isOpenNow).toBe(true);
+    expect(b).toBe(a);
+    expect(apiGet).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ajouterInfos', () => {
+  test('ajoute par id, rend le même tableau sans info', () => {
+    const base = [{ id: 10, name: 'A' }, { id: 11, name: 'B' }];
+    expect(ajouterInfos(base, null)).toBe(base);
+    expect(ajouterInfos(base, new Map())).toBe(base);
+    expect(ajouterInfos(base, new Map([['99', { isOpenNow: true }]]))).toBe(base);
+    const out = ajouterInfos(base, new Map([['10', { id: 10, isOpenNow: true, closesAt: '19:00', latitude: null }]]));
+    expect(out).not.toBe(base);
+    expect(out[0]).toEqual({ id: 10, name: 'A', isOpenNow: true, closesAt: '19:00' });
+    expect(out[1]).toBe(base[1]);
+    expect(base[0].isOpenNow).toBeUndefined();
+  });
+});
+
+describe('distance et zone', () => {
+  const paris = { latitude: 48.8566, longitude: 2.3522 };
+  test('distanceKm : Paris Versailles ≈ 17 km, null sans coordonnées', () => {
+    const d = distanceKm(paris, { latitude: 48.8049, longitude: 2.1204 });
+    expect(d).toBeGreaterThan(16);
+    expect(d).toBeLessThan(18.5);
+    expect(distanceKm(paris, { latitude: null, longitude: 2 })).toBeNull();
+    expect(distanceKm(null, paris)).toBeNull();
+  });
+  test('formatDistance selon la langue', () => {
+    expect(formatDistance(1.234, 'fr')).toEqual({ unite: 'km', valeur: '1,2' });
+    expect(formatDistance(1.234, 'en')).toEqual({ unite: 'km', valeur: '1.2' });
+    expect(formatDistance(0.853, 'fr')).toEqual({ unite: 'm', valeur: '850' });
+    expect(formatDistance(0.001, 'fr')).toEqual({ unite: 'm', valeur: '10' });
+    expect(formatDistance(23.6, 'fr')).toEqual({ unite: 'km', valeur: '24' });
+    expect(formatDistance(null)).toBeNull();
+    expect(formatDistance(NaN)).toBeNull();
+  });
+  test('horsZone seulement si le rayon est connu et dépassé', () => {
+    expect(horsZone({ deliveryRadiusKm: 5 }, 6)).toBe(true);
+    expect(horsZone({ deliveryRadiusKm: 5 }, 4)).toBe(false);
+    expect(horsZone({ deliveryRadiusKm: null }, 60)).toBe(false);
+    expect(horsZone({}, 60)).toBe(false);
+    expect(horsZone({ deliveryRadiusKm: 5 }, null)).toBe(false);
+  });
+});
+
+describe('ouverture', () => {
+  test('heureCourte', () => {
+    expect(heureCourte('09:00')).toBe('9:00');
+    expect(heureCourte('19:30')).toBe('19:30');
+    expect(heureCourte(null)).toBeNull();
+    expect(heureCourte('midi')).toBeNull();
+  });
+  test('etatOuverture : heure de fermeture si ouvert, d’ouverture si fermé, null si inconnu', () => {
+    expect(etatOuverture({ isOpenNow: true, closesAt: '19:00', opensAt: '09:00' })).toEqual({ ouvert: true, heure: '19:00' });
+    expect(etatOuverture({ isOpenNow: false, opensAt: '09:00' })).toEqual({ ouvert: false, heure: '9:00' });
+    expect(etatOuverture({ isOpenNow: false })).toEqual({ ouvert: false, heure: null });
+    expect(etatOuverture({ isOpenNow: null })).toBeNull();
+    expect(etatOuverture({})).toBeNull();
+  });
+});
+
+describe('boutiquesPourRecherche', () => {
+  const shops = [
+    { id: 1, name: 'Épicerie Coreewa', address: 'Paris 5e', products: [{ id: 1, name: 'Riz basmati 1 kg' }] },
+    { id: 2, name: 'Primeur', address: 'Lyon', products: [{ id: 2, name: 'Tomates cerises' }] },
+    { id: 3, name: 'Bazar', address: '', products: [{ id: 3, name: 'Câble USB' }] },
+  ];
+  test('nom, adresse ou produit, sans accent ni casse', () => {
+    expect(boutiquesPourRecherche(shops, 'epicerie').map((s) => s.id)).toEqual([1]);
+    expect(boutiquesPourRecherche(shops, 'lyon').map((s) => s.id)).toEqual([2]);
+    expect(boutiquesPourRecherche(shops, 'tomate').map((s) => s.id)).toEqual([2]);
+    expect(boutiquesPourRecherche(shops, '  ')).toBe(shops);
+  });
+  test('résultats serveur sans rapport écartés', () => {
+    expect(boutiquesPourRecherche(shops, 'chocolat')).toEqual([]);
+  });
+});
+
+describe('trierBoutiques', () => {
+  const pos = { latitude: 48.8566, longitude: 2.3522 };
+  const shops = [
+    { id: 'loin', name: 'Loin', latitude: 48.8049, longitude: 2.1204, isOpenNow: true },
+    { id: 'sans', name: 'Sans position', isOpenNow: false },
+    { id: 'pres', name: 'Près', latitude: 48.857, longitude: 2.353 },
+    { id: 'fav', name: 'Favori', latitude: 48.9, longitude: 2.5, isOpenNow: true },
+  ];
+  const fav = (b) => b.name === 'Favori';
+  test('favoris en tête, ordre d’origine sans position', () => {
+    expect(trierBoutiques(shops, { estFavori: fav }).map((l) => l.boutique.id)).toEqual(['fav', 'loin', 'sans', 'pres']);
+  });
+  test('position connue : favoris puis plus proches, sans position à la fin', () => {
+    const r = trierBoutiques(shops, { estFavori: fav, position: pos });
+    expect(r.map((l) => l.boutique.id)).toEqual(['fav', 'pres', 'loin', 'sans']);
+    expect(r[1].km).toBeLessThan(0.2);
+    expect(r[3].km).toBeNull();
+  });
+  test('ouvert maintenant : seulement isOpenNow === true', () => {
+    expect(trierBoutiques(shops, { ouvertSeul: true }).map((l) => l.boutique.id)).toEqual(['loin', 'fav']);
+  });
+});

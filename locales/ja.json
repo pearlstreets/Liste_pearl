@@ -199,7 +199,17 @@
     "noShopMatch": "ショップが見つかりません",
     "noProductMatch": "商品が見つかりません",
     "instructions": "特別な指示",
-    "addComment": "コメントを追加"
+    "addComment": "コメントを追加",
+    "openUntil": "営業中 · {{time}}に閉店",
+    "openNow": "営業中",
+    "closedUntil": "閉店 · {{time}}に開店",
+    "closed": "閉店",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "配達エリア外",
+    "nearMe": "近くの店",
+    "openNowFilter": "営業中のみ",
+    "searching": "検索中"
   },
   "common": {
     "euroSymbol": " €",

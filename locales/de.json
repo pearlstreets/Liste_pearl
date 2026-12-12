@@ -200,7 +200,17 @@
     "noShopMatch": "Kein Shop gefunden",
     "noProductMatch": "Kein Produkt gefunden",
     "instructions": "Besondere Hinweise",
-    "addComment": "Kommentar hinzufügen"
+    "addComment": "Kommentar hinzufügen",
+    "openUntil": "Geöffnet · schließt um {{time}}",
+    "openNow": "Geöffnet",
+    "closedUntil": "Geschlossen · öffnet um {{time}}",
+    "closed": "Geschlossen",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Außerhalb des Liefergebiets",
+    "nearMe": "In meiner Nähe",
+    "openNowFilter": "Jetzt geöffnet",
+    "searching": "Suche läuft"
   },
   "common": {
     "euroSymbol": " €",

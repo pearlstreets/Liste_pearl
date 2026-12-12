@@ -199,7 +199,17 @@
     "noShopMatch": "ไม่พบร้านค้า",
     "noProductMatch": "ไม่พบสินค้า",
     "instructions": "คำแนะนำพิเศษ",
-    "addComment": "เพิ่มความคิดเห็น"
+    "addComment": "เพิ่มความคิดเห็น",
+    "openUntil": "เปิดอยู่ · ปิด {{time}} น.",
+    "openNow": "เปิดอยู่",
+    "closedUntil": "ปิดแล้ว · เปิด {{time}} น.",
+    "closed": "ปิดแล้ว",
+    "distanceKm": "{{value}} กม.",
+    "distanceM": "{{value}} ม.",
+    "outOfZone": "นอกพื้นที่จัดส่ง",
+    "nearMe": "ใกล้ฉัน",
+    "openNowFilter": "เปิดอยู่ตอนนี้",
+    "searching": "กำลังค้นหา"
   },
   "common": {
     "euroSymbol": " €",

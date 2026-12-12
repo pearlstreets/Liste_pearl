@@ -201,7 +201,17 @@
     "noShopMatch": "No se encontró ninguna tienda",
     "noProductMatch": "No se encontró ningún producto",
     "instructions": "Instrucciones especiales",
-    "addComment": "Añadir un comentario"
+    "addComment": "Añadir un comentario",
+    "openUntil": "Abierto · cierra a las {{time}}",
+    "openNow": "Abierto",
+    "closedUntil": "Cerrado · abre a las {{time}}",
+    "closed": "Cerrado",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Fuera de la zona de entrega",
+    "nearMe": "Cerca de mí",
+    "openNowFilter": "Abierto ahora",
+    "searching": "Buscando"
   },
   "common": {
     "euroSymbol": " €",
