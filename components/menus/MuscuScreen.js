@@ -1,6 +1,8 @@
-// Onglet Muscu : coach de musculation complet. Démarrage en un écran au premier lancement, puis quatre
-// volets (Aujourd'hui : séance, eau et suivi du jour ; Programme ; Nutrition ; Progrès), la roue des
-// réglages en haut à droite (la seule de l'onglet), la séance en cours (lecteur paysage compris).
+// Onglet Muscu : coach de musculation complet. Démarrage en un écran au premier lancement (trois questions),
+// puis trois volets (Aujourd'hui : la carte du jour, la bande de progrès, la semaine, l'eau et le suivi du jour ;
+// Programme ; Progrès). Nutrition s'ouvre depuis Aujourd'hui (page avec retour), la séance sur mesure (barre
+// « Demander ») se déplie depuis Aujourd'hui. La roue des réglages en haut à droite (la seule de l'onglet, avec
+// l'ajout d'une personne), la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js. Suivi du jour (humeur, repas, poids, eau) : lib/menus/suivi.js.
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -10,11 +12,13 @@ import {
   StyleSheet,
   TouchableOpacity,
   DeviceEventEmitter,
+  BackHandler,
 } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
+import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { A, AskHost, KeyboardDoneBar, SegmentTabs, TextLink, ask } from './muscu/kit';
+import { A, AskHost, Card, KeyboardDoneBar, Row, SegmentTabs, TextLink, ask } from './muscu/kit';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
@@ -33,7 +37,10 @@ import { T, TAILLES } from './theme';
 import { RAYON, ESPACE } from '../ui/marche';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
-const TABS = ['aujourdhui', 'programme', 'nutrition', 'progres'];
+// Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
+// route, « Composer ») mais s'ouvre depuis Aujourd'hui, en page avec retour.
+const TABS = ['aujourdhui', 'programme', 'progres'];
+const VOLETS = [...TABS, 'nutrition'];
 // Libellés existants (aucun renommé) : « Aujourd'hui » est celui de la semaine type du Programme.
 const LIBELLES = {
   aujourdhui: 'muscu.v2_today',
@@ -96,7 +103,10 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
   // Démarrage : ouvert au premier lancement (section pas commencée) et gardé jusqu'à « C'est parti ».
   const [onboarding, setOnboarding] = useState(false);
   const [workout, setWorkout] = useState(false);
+  // Séance sur mesure (barre « Demander ») : dépliée seulement quand on la demande.
+  const [surMesure, setSurMesure] = useState(false);
   const scroll = useRef(null);
+  const focused = useIsFocused();
   // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
   const tabH = useContext(BottomTabBarHeightContext);
   const bottomPad = Math.max(60, (tabH || 0) + 24);
@@ -158,10 +168,23 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
   const voletN = voletDemande ? voletDemande.n : undefined;
   const voletV = voletDemande ? voletDemande.volet : undefined;
   useEffect(() => {
-    if (!TABS.includes(voletV)) return;
+    if (!VOLETS.includes(voletV)) return;
     setSettings(false);
     openTab(voletV);
   }, [voletV, voletN, openTab]);
+
+  // Retour Android : la page ouverte dans l'onglet (réglages, nutrition, démarrage relancé) se ferme d'abord.
+  const pageOuverte = settings || tab === 'nutrition' || (onboarding && started);
+  useEffect(() => {
+    if (!focused || !pageOuverte || workout) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (settings) setSettings(false);
+      else if (onboarding) setOnboarding(false);
+      else openTab('aujourdhui');
+      return true;
+    });
+    return () => sub.remove();
+  }, [focused, pageOuverte, workout, settings, onboarding, openTab]);
 
   const scrollTop = useCallback(() => {
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: true });
@@ -201,8 +224,10 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
   );
 
   const avecRoue = ready && started && !onboarding;
-  // En-tête : titre, roue des réglages, personnes suivies et barre « Demander » (cachés par le lecteur de
-  // séance, qui couvre tout).
+  // Pastilles des personnes : seulement quand plusieurs sont suivies (l'ajout est dans les réglages).
+  const personnes =
+    p.suivis && p.suivis.length > 1 ? <SelecteurPersonne p={p} ajout={false} /> : null;
+  // En-tête : titre, roue des réglages et personnes suivies (cachés par le lecteur de séance, qui couvre tout).
   const entete = (
     <View style={s.entete}>
       <View style={s.titreRang}>
@@ -222,8 +247,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
           </TouchableOpacity>
         ) : null}
       </View>
-      <SelecteurPersonne p={p} />
-      <BarreDemander domaine="muscu" />
+      {personnes}
     </View>
   );
 
@@ -253,21 +277,63 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
     return (
       <View style={s.fill}>
         {entete}
+        {/* Démarrage relancé depuis Aujourd'hui (pas encore de programme) : on peut revenir sans rien changer. */}
+        {started ? (
+          <TouchableOpacity
+            onPress={() => setOnboarding(false)}
+            style={s.retour}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={t('muscu.av_hub_back')}
+          >
+            <Ionicons name="chevron-back" size={20} color={A.ink} />
+            <Text style={s.retourTxt}>{t('muscu.av_hub_back')}</Text>
+          </TouchableOpacity>
+        ) : null}
         <Onboarding onFinish={finishOnboarding} bottomPad={bottomPad} />
       </View>
     );
   }
 
   if (settings) {
+    // Réglages : page à part (retour « ‹ Muscu » et titre « Réglages » en haut), sans répéter l'en-tête de
+    // l'onglet ; les pastilles des personnes passent sous le titre (les réglages sont ceux de la personne choisie).
     return (
       <View style={s.fill}>
-        {entete}
-        <SettingsPanel onBack={() => setSettings(false)} bottomPad={bottomPad} />
+        <SettingsPanel
+          onBack={() => setSettings(false)}
+          bottomPad={bottomPad}
+          p={p}
+          personnes={personnes}
+        />
       </View>
     );
   }
 
   const openWorkout = () => setWorkout(true);
+
+  // Accès secondaires de l'accueil, sous la semaine : séance sur mesure (se déplie) et nutrition du jour.
+  const entrees = (
+    <Card style={s.entrees}>
+      <Row
+        icon="sparkles-outline"
+        title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
+        subtitle={t('muscu.hero_customSub', 'Dites ce que vous voulez, on prépare la séance')}
+        onPress={() => setSurMesure((v) => !v)}
+        right={
+          <Ionicons name={surMesure ? 'chevron-up' : 'chevron-down'} size={18} color={A.faint} />
+        }
+      />
+      {surMesure ? <BarreDemander domaine="muscu" style={s.demander} /> : null}
+      <View style={s.entreeSep} />
+      <Row
+        icon="nutrition-outline"
+        title={t('muscu.hero_nutritionTitle', 'Nutrition du jour')}
+        subtitle={t('muscu.hero_nutritionSub', 'Calories, protéines et repas')}
+        onPress={() => openTab('nutrition')}
+      />
+    </Card>
+  );
 
   return (
     <View style={s.fill}>
@@ -283,14 +349,30 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
         keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
       >
-        {/* Bandeau collant : fond opaque, au-dessus du contenu qui défile. */}
+        {/* Bandeau collant : fond opaque, au-dessus du contenu qui défile. Nutrition : retour à Aujourd'hui. */}
         <View style={s.segWrap}>
-          <SegmentTabs
-            value={tab}
-            onChange={openTab}
-            style={s.seg}
-            tabs={TABS.map((x) => ({ key: x, label: t(LIBELLES[x]) }))}
-          />
+          {tab === 'nutrition' ? (
+            <TouchableOpacity
+              onPress={() => openTab('aujourdhui')}
+              style={s.retourNutri}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={t('muscu.v2_today')}
+            >
+              <Ionicons name="chevron-back" size={20} color={A.ink} />
+              <Text style={s.retourTxt}>{t('muscu.v2_today')}</Text>
+              <Text style={s.pageTitre} numberOfLines={1} accessibilityRole="header">
+                {t(LIBELLES.nutrition)}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <SegmentTabs
+              value={tab}
+              onChange={openTab}
+              style={s.seg}
+              tabs={TABS.map((x) => ({ key: x, label: t(LIBELLES[x]) }))}
+            />
+          )}
         </View>
         <View style={s.body}>
           <SaveBanner />
@@ -301,6 +383,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
               onScrollTop={scrollTop}
               suiviJour={suiviJour}
               renderSuivi={renderSuivi}
+              entrees={entrees}
+              onCreateProgram={() => setOnboarding(true)}
+              onOpenProgres={() => openTab('progres')}
             />
           ) : null}
           {tab === 'aujourdhui' && onOpenSuivi ? (
@@ -392,13 +477,13 @@ const s = creerStyles(() => ({
   scroll: { flexGrow: 1 },
   segWrap: {
     backgroundColor: A.bg,
-    paddingHorizontal: 20,
+    paddingHorizontal: TAILLES.marge,
     paddingTop: 8,
     paddingBottom: 8,
     zIndex: 10,
   },
   seg: { padding: 2 },
-  body: { paddingHorizontal: 20, paddingTop: 8 },
+  body: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -411,4 +496,23 @@ const s = creerStyles(() => ({
   bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
   toutSuivi: { alignSelf: 'center', marginTop: ESPACE.m },
+  entrees: { marginTop: ESPACE.m, paddingVertical: ESPACE.xs, paddingHorizontal: ESPACE.l },
+  entreeSep: { height: 1, backgroundColor: A.line },
+  demander: { paddingBottom: ESPACE.m },
+  retour: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 44,
+    paddingHorizontal: TAILLES.marge,
+  },
+  retourNutri: { flexDirection: 'row', alignItems: 'center', height: TAILLES.boutonPetit },
+  retourTxt: { fontSize: 15, fontWeight: '500', color: A.muted, marginLeft: 4 },
+  pageTitre: {
+    flex: 1,
+    textAlign: 'right',
+    fontSize: 17,
+    fontWeight: '700',
+    color: A.ink,
+    marginLeft: ESPACE.m,
+  },
 }));
