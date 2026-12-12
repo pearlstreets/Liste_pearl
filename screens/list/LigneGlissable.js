@@ -47,6 +47,9 @@ export default function LigneGlissable({
     <ReanimatedSwipeable
       ref={ref}
       friction={2}
+      // Toute la largeur : sans cela, le nom de l'article peut se réduire à 0 (web, certains Android).
+      containerStyle={styles.conteneur}
+      childrenContainerStyle={styles.conteneur}
       leftThreshold={72}
       rightThreshold={72}
       overshootLeft={false}
@@ -75,6 +78,7 @@ export default function LigneGlissable({
 }
 
 const styles = creerStyles(() => ({
+  conteneur: { width: '100%', alignSelf: 'stretch' },
   action: {
     width: 104,
     marginTop: 12,
