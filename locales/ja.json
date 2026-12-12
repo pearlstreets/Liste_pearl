@@ -228,6 +228,7 @@
   "profile": {
     "guestTitle": "ログインしていません",
     "guestHint": "プロフィール、注文、配達を管理するにはログインしてください。",
+    "pearlOneDes": "月額{{prix}}から",
     "editProfile": "プロフィールを編集",
     "driverSection": "配達",
     "pseudo": "ユーザー名",
