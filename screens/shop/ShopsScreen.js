@@ -21,6 +21,9 @@ import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import { allerA } from "../../app/onglets";
+import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
+import { filtrerBoutiques, modesConnus } from "./logiqueAcheter";
 
 
 // ── Écran BOUTIQUES : vrais shops Pearl Streets (product_purchase) + produits ──
@@ -29,7 +32,11 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 // existant. Aucune donnée mockée.
 // integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
 // actif : segment « Boutiques » choisi (favoris relus quand il devient visible).
-const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
+// sansTitre : la coche d'Acheter porte déjà le titre (titre et sous-titre masqués).
+// onOpenRayons : puce « Parcourir les rayons » (masquée sans lui).
+// masquerBarreLocale : la barre « Voir le panier » est montée par Acheter (pas
+// de seconde barre dans la fiche boutique).
+const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, onOpenRayons, masquerBarreLocale = false } = {}) => {
   const { t } = useTranslation();
   const estFocus = useIsFocused();
   const visible = estFocus && actif !== false;
@@ -57,6 +64,13 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
   const [pdOption, setPdOption] = React.useState(null);
   const [busyAdd, setBusyAdd] = React.useState(null); // id du produit dont on lit les options
   const pdReqRef = React.useRef(0);
+  // Filtres de la liste : favoris seuls, mode de réception (null = tous).
+  const [favorisSeuls, setFavorisSeuls] = React.useState(false);
+  const [filtreMode, setFiltreMode] = React.useState(null);
+  // Boutiques vues à l'écran : leurs infos (modes, minimum) sont lues.
+  const [idsVus, setIdsVus] = React.useState('');
+  const toastTimer = React.useRef(null);
+  React.useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
 
   const load = React.useCallback(async (force) => {
     setError(false);
@@ -183,7 +197,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
       await AsyncStorage.setItem(KEY_CART, JSON.stringify(existing));
       DeviceEventEmitter.emit('CART_UPDATED');
       setToast(`${product.name} : ${t('shops.added', 'ajouté au panier')}`);
-      setTimeout(() => setToast(''), 1600);
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => { toastTimer.current = null; setToast(''); }, 1600);
     } catch (e) {}
   };
 
@@ -221,35 +236,25 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
     ouvrirFiche(item, o);
   };
 
+  const ouvrirBoutique = (item) => {
+    setSelectedProduct(null); setSelectedShop(item); setProductSearch('');
+    if ((item.products || []).some((p) => p.options === undefined)) prefetchShopOptions(item.id);
+    chargerCatalogue(item);
+  };
+
   const renderShopCard = ({ item }) => (
-    <View style={shopStyles.card}>
-    <TouchableOpacity activeOpacity={0.9} style={shopStyles.cardMain} onPress={() => { setSelectedProduct(null); setSelectedShop(item); setProductSearch(''); if ((item.products || []).some((p) => p.options === undefined)) prefetchShopOptions(item.id); chargerCatalogue(item); }}>
-      <View style={shopStyles.cover}>
-        {item.cover ? (
-          <Image source={{ uri: item.cover }} style={shopStyles.coverImg} resizeMode="cover" />
-        ) : (
-          <View style={[shopStyles.coverImg, shopStyles.coverPlaceholder]}>
-            <Ionicons name="storefront" size={30} color={BRAND} />
-          </View>
-        )}
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={shopStyles.shopName} numberOfLines={1}>{item.name}</Text>
-        {item.address ? <Text style={shopStyles.shopAddr} numberOfLines={1}>{item.address}</Text> : null}
-        <View style={shopStyles.badgeRow}>
-          <View style={shopStyles.badge}><Text style={shopStyles.badgeTxt} numberOfLines={1}>{t('counts.products', { count: item.total || item.products.length })}</Text></View>
-          <Ionicons name="chevron-forward" size={18} color={THEME.faint} />
-        </View>
-      </View>
-    </TouchableOpacity>
-      {/* Cœur favori : frère de la zone de la carte (jamais un touchable dans un autre côté iOS). */}
-      <TouchableOpacity activeOpacity={0.8} onPress={() => toggleShopFav(item)}
-        style={[shopStyles.favBtn, isShopFav(item.name) && shopStyles.favBtnOn]}
-        accessibilityRole="button" accessibilityState={{ selected: isShopFav(item.name) }} accessibilityLabel={`${t('tabs.favorites')} ${item.name}`}
-        hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-        <Ionicons name={isShopFav(item.name) ? 'heart' : 'heart-outline'} size={17} color={isShopFav(item.name) ? THEME.terra : THEME.muted} />
-      </TouchableOpacity>
-    </View>
+    <CarteBoutique
+      nom={item.name}
+      image={item.cover}
+      adresse={item.address}
+      nbProduits={item.total || (item.products || []).length}
+      favori={isShopFav(item.name)}
+      onFavori={() => toggleShopFav(item)}
+      onPress={() => ouvrirBoutique(item)}
+      infos={item.id != null ? infosShops[String(item.id)] || null : null}
+      fmtPrice={fmtPrice}
+      chevron
+    />
   );
 
   const renderProduct = ({ item }) => (
@@ -285,12 +290,33 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
 
   // Filtres de recherche (boutiques + produits d'une boutique). Insensible à la casse.
   const _q = (s) => String(s || '').toLowerCase().trim();
-  const boutiquesFiltrees = shopSearch.trim()
-    ? shops.filter((s) => _q(s.name).includes(_q(shopSearch)) || _q(s.address).includes(_q(shopSearch))
-      || (s.products || []).some((p) => _q(p.name).includes(_q(shopSearch))))
-    : shops;
+  // Infos des boutiques vues à l'écran ; toutes quand un filtre de mode est choisi.
+  const idsAInformer = filtreMode
+    ? (Array.isArray(shops) ? shops : []).map((s) => s && s.id).filter((id) => id != null).map(String).join(',')
+    : idsVus;
+  const infosShops = useInfosCartesBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
+  const modes = modesConnus(infosShops);
   // Favoris en tête, ordre d'origine gardé (tri stable), comme Comparer.
-  const filteredShops = [...boutiquesFiltrees].sort((a, b) => (isShopFav(a.name) ? 0 : 1) - (isShopFav(b.name) ? 0 : 1));
+  const filteredShops = filtrerBoutiques(shops, { recherche: shopSearch, favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
+  const filtreActif = !!shopSearch.trim() || favorisSeuls || !!filtreMode;
+  // Un filtre dont la donnée a disparu (plus aucun favori) est relâché.
+  React.useEffect(() => { if (favorisSeuls && favShops.length === 0) setFavorisSeuls(false); }, [favorisSeuls, favShops.length]);
+  const onVusChange = React.useRef(({ viewableItems }) => {
+    const ids = (viewableItems || []).map((v) => v && v.item && v.item.id).filter((id) => id != null).map(String);
+    if (!ids.length) return;
+    setIdsVus((prev) => {
+      const set = new Set(prev ? prev.split(',') : []);
+      const avant = set.size;
+      ids.forEach((id) => set.add(id));
+      return set.size === avant ? prev : [...set].join(',');
+    });
+  }).current;
+  const vuesConfig = React.useRef({ itemVisiblePercentThreshold: 30, minimumViewTime: 250 }).current;
+  const puces = [];
+  if (favShops.length > 0) puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: favorisSeuls ? 'heart' : 'heart-outline', on: favorisSeuls, onPress: () => setFavorisSeuls((v) => !v) });
+  if (modes.collect || filtreMode === 'collect') puces.push({ cle: 'collect', libelle: t('productsScreen.clickAndCollect'), icone: 'bag-handle-outline', on: filtreMode === 'collect', onPress: () => setFiltreMode((m) => (m === 'collect' ? null : 'collect')) });
+  if (modes.delivery || filtreMode === 'delivery') puces.push({ cle: 'delivery', libelle: t('productsScreen.delivery'), icone: 'bicycle-outline', on: filtreMode === 'delivery', onPress: () => setFiltreMode((m) => (m === 'delivery' ? null : 'delivery')) });
+  if (typeof onOpenRayons === 'function') puces.push({ cle: 'rayons', libelle: t('shops.parcourirRayons', 'Parcourir les rayons'), icone: 'basket-outline', on: false, onPress: () => onOpenRayons() });
   const _shopProducts = selectedShop?.products || [];
   const filteredProducts = productSearch.trim()
     ? _shopProducts.filter((p) => _q(p.name).includes(_q(productSearch)) || _q(sousCategorie(p)).includes(_q(productSearch)))
@@ -298,10 +324,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
 
   return (
     <SafeAreaView style={shopStyles.screen} edges={integre ? [] : ['top']}>
-      <View style={shopStyles.header}>
-        <Text style={shopStyles.title}>{t('shops.title', 'Boutiques')}</Text>
-        <Text style={shopStyles.subtitle} numberOfLines={1}>{t('shops.subtitle', 'Achat de produits, click & collect ou livraison')}</Text>
-      </View>
+      {sansTitre ? <View style={shopStyles.headerCompact} /> : (
+        <View style={shopStyles.header}>
+          <Text style={shopStyles.title}>{t('shops.title', 'Boutiques')}</Text>
+          <Text style={shopStyles.subtitle} numberOfLines={1}>{t('shops.subtitle', 'Achat de produits, click & collect ou livraison')}</Text>
+        </View>
+      )}
 
       {!loading && !error && shops.length > 0 ? (
         <View style={shopStyles.searchWrap}>
@@ -315,11 +343,25 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
             returnKeyType="search"
           />
           {shopSearch.length > 0 ? (
-            <TouchableOpacity onPress={() => setShopSearch('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+            <TouchableOpacity onPress={() => setShopSearch('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button" accessibilityLabel={t('rayons.effacer')}>
               <Ionicons name="close-circle" size={18} color={THEME.faint} />
             </TouchableOpacity>
           ) : null}
         </View>
+      ) : null}
+
+      {!loading && !error && shops.length > 0 && puces.length > 0 ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={shopStyles.pucesWrap}
+          contentContainerStyle={shopStyles.puces} keyboardShouldPersistTaps="handled">
+          {puces.map((p) => (
+            <TouchableOpacity key={p.cle} activeOpacity={0.8} onPress={p.onPress} style={[shopStyles.puce, p.on && shopStyles.puceOn]}
+              accessibilityRole="button" accessibilityState={{ selected: p.on }} accessibilityLabel={p.libelle}>
+              <Ionicons name={p.icone} size={15} color={p.on ? MARCHE.blanc : THEME.muted} />
+              <Text style={[shopStyles.puceTxt, p.on && shopStyles.puceTxtOn]} numberOfLines={1}>{p.libelle}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
       ) : null}
 
       {loading ? (
@@ -350,11 +392,18 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
           data={filteredShops}
           keyExtractor={(s) => String(s.id)}
           renderItem={renderShopCard}
-          extraData={favShops}
-          contentContainerStyle={{ padding: TAILLES.marge, paddingBottom: 40 }}
+          extraData={[favShops, infosShops]}
+          contentContainerStyle={filteredShops.length ? { padding: TAILLES.marge, paddingTop: 4, paddingBottom: 40 } : { flexGrow: 1, padding: TAILLES.marge }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BRAND} />}
           keyboardShouldPersistTaps="handled"
-          ListEmptyComponent={shopSearch.trim() ? <TexteEquilibre style={[shopStyles.emptyTxt, { marginTop: 24 }]}>{t('shops.noShopMatch', 'Aucune boutique trouvée')}</TexteEquilibre> : null}
+          onViewableItemsChanged={onVusChange}
+          viewabilityConfig={vuesConfig}
+          ListEmptyComponent={filtreActif ? (
+            <View style={shopStyles.center}>
+              <Ionicons name="search-outline" size={36} color={THEME.faint} />
+              <TexteEquilibre style={shopStyles.emptyTxt}>{t('shops.noShopMatch', 'Aucune boutique trouvée')}</TexteEquilibre>
+            </View>
+          ) : null}
         />
       )}
 
@@ -396,12 +445,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
             ListEmptyComponent={<TexteEquilibre style={[shopStyles.emptyTxt, { marginTop: 24 }]}>{productSearch.trim() ? t('shops.noProductMatch', 'Aucun produit trouvé') : t('shops.noProducts', 'Aucun produit')}</TexteEquilibre>}
           />
           {/* Panier flottant avec son total pendant qu'on parcourt la boutique */}
-          {!toast && !selectedProduct ? (
-            <BoutonPanierFlottant onPress={() => { setSelectedShop(null); navigation.navigate('cart'); }} />
+          {!toast && !selectedProduct && !masquerBarreLocale ? (
+            <BoutonPanierFlottant onPress={() => { setSelectedShop(null); allerA(navigation, 'cart'); }} />
           ) : null}
           {toast ? (
             <TouchableOpacity activeOpacity={0.8} style={shopStyles.toast}
-              onPress={() => { setSelectedShop(null); navigation.navigate('cart'); }}
+              onPress={() => { setSelectedShop(null); allerA(navigation, 'cart'); }}
               accessibilityRole="button" accessibilityLabel={`${toast} · ${t('cart.viewCart')}`}>
               <Ionicons name="checkmark-circle" size={18} color={MARCHE.ink} /><TexteEquilibre style={shopStyles.toastTxt}>{toast} · {t('cart.viewCart')}</TexteEquilibre>
             </TouchableOpacity>
@@ -518,24 +567,23 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
 const shopStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
   header: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 12 },
+  headerCompact: { height: 8 },
+  // Puces de filtre sous la recherche (défilent si elles débordent).
+  pucesWrap: { flexGrow: 0, marginBottom: 4 },
+  puces: { paddingHorizontal: TAILLES.marge, paddingBottom: 4, alignItems: 'center' },
+  puce: { flexDirection: 'row', alignItems: 'center', height: 36, paddingHorizontal: 14, borderRadius: RAYON.puce, marginRight: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
+  puceOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  puceTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 6 },
+  puceTxtOn: { color: MARCHE.blanc },
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 4, fontWeight: '600' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   emptyTxt: { fontSize: 14, color: THEME.muted, marginTop: 12, fontWeight: '600', textAlign: 'center' },
   retryBtn: { marginTop: 16, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, paddingHorizontal: 24, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, alignItems: 'center', justifyContent: 'center' },
   retryTxt: { ...TYPO.boutonPetit, color: THEME.ink },
-  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
-  cardMain: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  favBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, marginLeft: 12, alignSelf: 'flex-start' },
-  favBtnOn: { borderColor: THEME.terra, backgroundColor: THEME.terraSoft },
-  cover: { marginRight: 12, flexShrink: 0 },
-  coverImg: { width: 64, height: 64, flexShrink: 0, borderRadius: 12, backgroundColor: THEME.subtle },
   coverPlaceholder: { alignItems: 'center', justifyContent: 'center' },
   shopName: { fontSize: 16, fontWeight: '600', color: THEME.ink },
   shopAddr: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '400' },
-  badgeRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
-  badge: { flexShrink: 1, backgroundColor: THEME.terraSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
-  badgeTxt: { color: THEME.terraDark, fontSize: 12, fontWeight: '600' },
   detailHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingTop: 56, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   backBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
   detailTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, flexShrink: 1 },

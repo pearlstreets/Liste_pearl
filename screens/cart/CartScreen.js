@@ -77,6 +77,10 @@ import { ps } from "./parcours/styles";
 import ListeMagique from "./parcours/ListeMagique";
 import RayonsScreen from "../shop/rayons/RayonsScreen";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
+import { allerA } from "../../app/onglets";
+
+// Panier vide : boutons « Parcourir les boutiques » et « Comparer ma liste » (mise en page seule).
+const VIDE_ACTIONS = { alignSelf: 'stretch', marginTop: 16, gap: 10 };
 
 // Digicode, interphone, étage et commentaire par adresse (l'adresse
 // enregistrée n'a pas ces champs) : gardés sur l'appareil.
@@ -160,6 +164,19 @@ const CartScreen = ({ isAuth, integre = false }) => {
   const [addrSaving, setAddrSaving] = React.useState(false);
   const [addrSugg, setAddrSugg] = React.useState([]);
   const addrSuggTimer = React.useRef(null);
+  // Minuteries entre deux fenêtres (iOS n'en empile pas deux) : toutes
+  // annulées au démontage, jamais un setState sur un écran disparu.
+  const minuteries = React.useRef(new Set());
+  const planifier = React.useCallback((fn, ms) => {
+    const id = setTimeout(() => { minuteries.current.delete(id); fn(); }, ms);
+    minuteries.current.add(id);
+    return id;
+  }, []);
+  React.useEffect(() => () => {
+    minuteries.current.forEach((id) => clearTimeout(id));
+    minuteries.current.clear();
+    if (addrSuggTimer.current) clearTimeout(addrSuggTimer.current);
+  }, []);
   const [selectedDateIndex, setSelectedDateIndex] = React.useState(0);
   const [selectedSlot, setSelectedSlot] = React.useState(null);
   const [addProductShop, setAddProductShop] = React.useState(null); // shop name for add product popup
@@ -299,20 +316,20 @@ const CartScreen = ({ isAuth, integre = false }) => {
     // le formulaire suit, puis la feuille revient à la fermeture du formulaire.
     retourConfirmRef.current = true;
     setConfirmVisible(false);
-    setTimeout(() => setAddrFormVisible(true), 450);
+    planifier(() => setAddrFormVisible(true), 450);
   }, []);
   const retourConfirmRef = React.useRef(false);
   React.useEffect(() => {
     if (addrFormVisible || addressPickerVisible || !retourConfirmRef.current) return;
     retourConfirmRef.current = false;
-    setTimeout(() => setConfirmVisible(true), 450);
+    planifier(() => setConfirmVisible(true), 450);
   }, [addrFormVisible, addressPickerVisible]);
   // Choix d'adresse depuis la feuille « Confirmer » : même règle, la feuille se
   // ferme, le choix s'ouvre, puis la feuille revient à sa fermeture.
   const ouvrirChoixAdresse = React.useCallback(() => {
     retourConfirmRef.current = true;
     setConfirmVisible(false);
-    setTimeout(() => setAddressPickerVisible(true), 450);
+    planifier(() => setAddressPickerVisible(true), 450);
   }, []);
   const setAF = (k, v) => setAddrForm(f => ({ ...f, [k]: v }));
   const onAddrRueChange = (v) => {
@@ -591,7 +608,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
     loadOrders();
     if (veutConfirmerRef.current) {
       veutConfirmerRef.current = false;
-      setTimeout(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
+      planifier(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
     }
   }, [isAuth, loadOrders]);
 
@@ -1185,7 +1202,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
       setConfirmVisible(false); setShopProductsVisible(false); setEtAvecCeciVisible(false);
       setAddressPickerVisible(false); setAddrFormVisible(false); setCartSearchVisible(false);
       mesCommandes.setReorderVisible(false); mesCommandes.setAllOrdersVisible(false);
-      setTimeout(() => setDetailOrder(order), 300);
+      planifier(() => setDetailOrder(order), 300);
     } else {
       setDetailOrder(order);
     }
@@ -1214,6 +1231,14 @@ const CartScreen = ({ isAuth, integre = false }) => {
     const sub = DeviceEventEmitter.addListener('OUVRIR_MES_COMMANDES', () => { setVue('commandes'); loadOrders(); });
     return () => sub.remove();
   }, [loadOrders]);
+  // Même demande par les paramètres : allerA(navigation, 'cart', { vue: 'commandes', n }).
+  const vueDemandee = route && route.params ? route.params.vue : undefined;
+  const vueDemandeeN = route && route.params ? route.params.n : undefined;
+  React.useEffect(() => {
+    if (vueDemandee !== 'commandes' && vueDemandee !== 'panier') return;
+    setVue(vueDemandee);
+    if (vueDemandee === 'commandes') loadOrders();
+  }, [vueDemandee, vueDemandeeN, loadOrders]);
 
   // « Suivre ma commande » du suivi après paiement : détail dans Mes commandes.
   const suivreCommande = React.useCallback(() => {
@@ -1222,7 +1247,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
     if (!order) return;
     setVue('commandes');
     loadOrders();
-    setTimeout(() => setDetailOrder(order), 300);
+    planifier(() => setDetailOrder(order), 300);
   }, [placedOrder, loadOrders]);
 
   // « Et avec ceci ? » : produit de la boutique ajouté au panier, coché
@@ -1379,6 +1404,17 @@ const CartScreen = ({ isAuth, integre = false }) => {
             <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
               <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
               <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>
+              {/* Deux chemins pour remplir le panier, dans l'onglet Acheter. */}
+              <View style={VIDE_ACTIONS}>
+                <TouchableOpacity onPress={() => allerA(navigation, 'shops')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
+                  <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+                  <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => allerA(navigation, 'products')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
+                  <Ionicons name="pricetags-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+                  <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('listScreen.compareMyList')}</Text>
+                </TouchableOpacity>
+              </View>
             </View>
             <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} />
           </ScrollView>
@@ -1466,7 +1502,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
                       if (enAttente && enAttente._delivery) {
                         cardRes = 'started';
                         setConfirmVisible(false);
-                        setTimeout(() => setCardModalVisible(true), 450);
+                        planifier(() => setCardModalVisible(true), 450);
                         setPlacing(false);
                         return;
                       }
@@ -1499,7 +1535,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
                         });
                         cardRes = 'started';
                         setConfirmVisible(false);
-                        setTimeout(() => setCardModalVisible(true), 450);
+                        planifier(() => setCardModalVisible(true), 450);
                         setPlacing(false);
                         return; // le modal de paiement prend le relais
                       }
@@ -1518,7 +1554,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
                       // Ferme la feuille "Confirmer" AVANT d'ouvrir le modal de paiement
                       // (iOS ne présente pas 2 Modals en même temps → sinon écran bloqué).
                       setConfirmVisible(false);
-                      setTimeout(() => setCardModalVisible(true), 450);
+                      planifier(() => setCardModalVisible(true), 450);
                       setPlacing(false);
                       return; // le modal de paiement prend le relais
                     }
@@ -1647,7 +1683,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
         suggestions={suggestions}
         onAjouter={ajouterSuggestion}
         onFermer={() => setEtAvecCeciVisible(false)}
-        onFinaliser={() => { setEtAvecCeciVisible(false); setTimeout(ouvrirConfirm, 450); }}
+        onFinaliser={() => { setEtAvecCeciVisible(false); planifier(ouvrirConfirm, 450); }}
         totalLabel={fmtPrice(totalPrice)}
         fmtPrice={fmtPrice}
         t={t}
@@ -2175,7 +2211,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
                     onPress={() => {
                       setShopProductsVisible(false);
                       setCartSearchShop(shopProductsName);
-                      setTimeout(() => setCartSearchVisible(true), 350);
+                      planifier(() => setCartSearchVisible(true), 350);
                     }}
                     activeOpacity={0.9}
                     accessibilityRole="button"
@@ -2329,7 +2365,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
                     navigation.navigate('profile');
                     // Le Profil ouvre son formulaire d'adresse (laissé le temps
                     // de monter l'onglet et de fermer la feuille).
-                    setTimeout(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
+                    planifier(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
                   }}
                   activeOpacity={0.9}
                   style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 24, marginTop: 16 }]}
@@ -2380,7 +2416,7 @@ const CartScreen = ({ isAuth, integre = false }) => {
                     navigation.navigate('profile');
                     // Le Profil ouvre son formulaire d'adresse (laissé le temps
                     // de monter l'onglet et de fermer la feuille).
-                    setTimeout(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
+                    planifier(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
                   }}
                   activeOpacity={0.9}
                   style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 24, marginTop: 16 }]}

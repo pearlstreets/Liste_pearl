@@ -19,6 +19,7 @@ import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
+import { allerA } from "../../../app/onglets";
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
 // annulation) et fenêtre « Recommander », au même niveau.
@@ -430,7 +431,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   setReorderVisible(false);
                   setDetailOrder(null);
                   setAllOrdersVisible(false);
-                  navigation.navigate('cart');
+                  allerA(navigation, 'cart');
                   if (typeof apresRecommande === 'function') apresRecommande();
                 }}
                 disabled={!reorderItems.some(it => it.selected)}
