@@ -3868,5 +3868,20 @@
     "epuise": "Ausverkauft",
     "ajouterProduits": "Produkte hinzufügen",
     "listeMagique": "Ihre magische Liste"
+  },
+  "sante": {
+    "titre": "Verbundene Gesundheit",
+    "hintApple": "Verbinden Sie Apple Health, um Ihre Schritte, Ihren Schlaf, Ihr Gewicht (Waage) und die Kalorien Ihrer Uhr automatisch zu übernehmen. Diese Daten bleiben auf Ihrem Telefon.",
+    "hintAndroid": "Verbinden Sie Health Connect, um Ihre Schritte, Ihren Schlaf, Ihr Gewicht (Waage) und die Kalorien Ihrer Uhr automatisch zu übernehmen. Diese Daten bleiben auf Ihrem Telefon.",
+    "connecterApple": "Apple Health verbinden",
+    "connecterAndroid": "Health Connect verbinden",
+    "connecte": "Verbunden. Ihre Schritte, Ihr Schlaf, Ihr Gewicht und die Kalorien Ihrer Uhr erscheinen automatisch unter Heute.",
+    "retirerAcces": "Um den Zugriff zu entziehen, öffnen Sie die Gesundheitseinstellungen Ihres Telefons.",
+    "deconnecter": "Auslesen beenden",
+    "refus": "Der Zugriff wurde nicht erteilt. Sie können ihn jederzeit in den Gesundheitseinstellungen Ihres Telefons erteilen.",
+    "indisponible": "Diese Funktion ist auf diesem Gerät nicht verfügbar."
+  },
+  "suivi": {
+    "peseeSante": "Wiegung aus Ihren verbundenen Gesundheitsdaten übernommen"
   }
 }

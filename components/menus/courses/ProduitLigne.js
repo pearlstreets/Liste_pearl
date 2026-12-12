@@ -1,11 +1,12 @@
 // Ligne d'ingrédient avec le produit retenu chez une boutique Pearl Streets proche :
 // photo, nom, boutique, format, prix, quantité, « Changer » et « J'ai déjà » (petites quantités).
 import React, { memo } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES } from '../theme';
 import { MARCHE } from '../../ui/marche';
 import { Stepper } from '../ui';
+import ImageCache from '../../commun/ImageCache';
 import { productFormat, QTY_MAX } from '../../../lib/menus/pearl';
 import { formatEur } from '../../../lib/menus';
 
@@ -39,7 +40,7 @@ export const PhotoProduit = memo(function PhotoProduit({ uri, size = 56 }) {
   const box = { width: size, height: size, borderRadius: 12 };
   if (uri) {
     return (
-      <Image
+      <ImageCache
         source={{ uri }}
         resizeMode="cover"
         style={[box, { backgroundColor: T.subtle }]}

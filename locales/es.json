@@ -3912,5 +3912,20 @@
     "epuise": "Agotado",
     "ajouterProduits": "Añadir productos",
     "listeMagique": "Su lista mágica"
+  },
+  "sante": {
+    "titre": "Salud conectada",
+    "hintApple": "Conecte Apple Salud para recuperar automáticamente sus pasos, su sueño, su peso (báscula) y las calorías de su reloj. Estos datos se quedan en su teléfono.",
+    "hintAndroid": "Conecte Health Connect para recuperar automáticamente sus pasos, su sueño, su peso (báscula) y las calorías de su reloj. Estos datos se quedan en su teléfono.",
+    "connecterApple": "Conectar Apple Salud",
+    "connecterAndroid": "Conectar Health Connect",
+    "connecte": "Conectado. Sus pasos, su sueño, su peso y las calorías de su reloj se recuperan en Hoy.",
+    "retirerAcces": "Para retirar el acceso, abra los ajustes de Salud de su teléfono.",
+    "deconnecter": "Detener la lectura",
+    "refus": "No se ha concedido el acceso. Puede concederlo en cualquier momento en los ajustes de Salud de su teléfono.",
+    "indisponible": "Esta función no está disponible en este dispositivo."
+  },
+  "suivi": {
+    "peseeSante": "Pesaje recuperado de su salud conectada"
   }
 }

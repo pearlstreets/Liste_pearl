@@ -3912,5 +3912,20 @@
     "epuise": "Esgotado",
     "ajouterProduits": "Adicionar produtos",
     "listeMagique": "A sua lista mágica"
+  },
+  "sante": {
+    "titre": "Saúde conectada",
+    "hintApple": "Ligue o Apple Saúde para importar automaticamente os seus passos, o seu sono, o seu peso (balança) e as calorias do seu relógio. Estes dados ficam no seu telemóvel.",
+    "hintAndroid": "Ligue o Health Connect para importar automaticamente os seus passos, o seu sono, o seu peso (balança) e as calorias do seu relógio. Estes dados ficam no seu telemóvel.",
+    "connecterApple": "Ligar o Apple Saúde",
+    "connecterAndroid": "Ligar o Health Connect",
+    "connecte": "Ligado. Os seus passos, o seu sono, o seu peso e as calorias do seu relógio são importados para Hoje.",
+    "retirerAcces": "Para retirar o acesso, abra as definições de Saúde do seu telemóvel.",
+    "deconnecter": "Parar a leitura",
+    "refus": "O acesso não foi concedido. Pode concedê-lo a qualquer momento nas definições de Saúde do seu telemóvel.",
+    "indisponible": "Esta função não está disponível neste dispositivo."
+  },
+  "suivi": {
+    "peseeSante": "Pesagem importada da sua saúde conectada"
   }
 }

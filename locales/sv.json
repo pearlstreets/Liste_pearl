@@ -3868,5 +3868,20 @@
     "epuise": "Slutsåld",
     "ajouterProduits": "Lägg till produkter",
     "listeMagique": "Din magiska lista"
+  },
+  "sante": {
+    "titre": "Ansluten hälsa",
+    "hintApple": "Anslut Apple Hälsa för att automatiskt hämta dina steg, din sömn, din vikt (våg) och kalorierna från din klocka. Uppgifterna stannar på din telefon.",
+    "hintAndroid": "Anslut Health Connect för att automatiskt hämta dina steg, din sömn, din vikt (våg) och kalorierna från din klocka. Uppgifterna stannar på din telefon.",
+    "connecterApple": "Anslut Apple Hälsa",
+    "connecterAndroid": "Anslut Health Connect",
+    "connecte": "Ansluten. Dina steg, din sömn, din vikt och kalorierna från din klocka hämtas till Idag.",
+    "retirerAcces": "Öppna hälsoinställningarna på din telefon om du vill ta bort åtkomsten.",
+    "deconnecter": "Sluta läsa",
+    "refus": "Åtkomst beviljades inte. Du kan ge den när som helst i hälsoinställningarna på din telefon.",
+    "indisponible": "Den här funktionen är inte tillgänglig på den här enheten."
+  },
+  "suivi": {
+    "peseeSante": "Vägning hämtad från din anslutna hälsodata"
   }
 }

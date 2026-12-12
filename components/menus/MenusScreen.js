@@ -36,6 +36,8 @@ import { usePhotoManifestRefresh } from '../../services/photoManifest';
 import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
 import AujourdhuiScreen from './suivi/AujourdhuiScreen';
 import TableauSuivi from './suivi/TableauSuivi';
+import { prendreLien, onLienOuvert } from '../../lib/liensUniversels';
+import { demanderAvisSiOpportun } from '../../services/avisStore';
 import { loadMuscu } from '../../lib/menus/storage';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
@@ -128,6 +130,34 @@ function Inner({ navigation }) {
     ouvrir();
     return onMenuReminderOpen(ouvrir);
   }, [ready, onboarded, recipeById]);
+
+  // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine ou une invitation
+  // ouvre la semaine partagée en famille.
+  useEffect(() => {
+    if (!ready || !onboarded) return undefined;
+    const ouvrir = () => {
+      const d = prendreLien();
+      if (!d) return;
+      tabChoisi.current = true;
+      if (d.type === 'recette') {
+        setTab('week');
+        setAccueil(false);
+        setStack(recipeById.has(d.id) ? [{ type: 'recipe', id: d.id }] : []);
+      } else {
+        setStack([{ type: 'sharedWeek' }]);
+      }
+    };
+    ouvrir();
+    return onLienOuvert(ouvrir);
+  }, [ready, onboarded, recipeById]);
+
+  // Avis sur le store : la règle (3 semaines composées ou 5 séances, 120 jours entre deux demandes, jamais au
+  // premier lancement) est dans lib/menus/avisStoreRegle.js ; la demande attend que l'écran soit posé.
+  useEffect(() => {
+    if (!focused || !ready || !onboarded) return undefined;
+    const id = setTimeout(() => demanderAvisSiOpportun().catch(() => {}), 4000);
+    return () => clearTimeout(id);
+  }, [focused, ready, onboarded]);
 
   // Séance de muscu en cours au lancement : l'onglet Muscu s'ouvre (Muscu rouvre la séance).
   useEffect(() => {

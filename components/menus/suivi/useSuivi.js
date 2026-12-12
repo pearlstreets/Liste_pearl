@@ -11,6 +11,7 @@ import {
 } from '../../../lib/menus/suivi';
 import { loadMuscu, loadMuscuLog } from '../../../lib/menus/storage';
 import { onMenusRemoteChange } from '../../../services/menusSync';
+import { lireCache, synchroniser, ecouterSante } from '../../../services/sante';
 
 /**
  * { suivi, ext: { muscu, log }, pret, recharger, modifier(fn) }.
@@ -22,14 +23,16 @@ export default function useSuivi(actif = true, personneId = null, lecture = fals
   const pid = personneId || null;
   const pidRef = useRef(pid);
   pidRef.current = pid;
+  const actifRef = useRef(actif);
+  actifRef.current = actif;
   const [suivi, setSuivi] = useState(() => suiviEnMemoire(pid) || defaultSuivi());
-  const [ext, setExt] = useState({ muscu: null, log: [] });
+  const [ext, setExt] = useState({ muscu: null, log: [], sante: {} });
   const [pret, setPret] = useState(!!suiviEnMemoire(pid));
 
   // Autre personne affichée : rien de la précédente ne reste à l'écran le temps de la lecture.
   useEffect(() => {
     setSuivi(suiviEnMemoire(pid) || defaultSuivi());
-    setExt({ muscu: null, log: [] });
+    setExt({ muscu: null, log: [], sante: {} });
     setPret(!!suiviEnMemoire(pid));
     return ecouterSuivi((v) => setSuivi(v), pid);
   }, [pid]);
@@ -37,13 +40,17 @@ export default function useSuivi(actif = true, personneId = null, lecture = fals
   const recharger = useCallback(async () => {
     const pour = pid;
     try {
-      const [, muscu, log] = await Promise.all([
+      // Santé connectée : personne principale seulement (la montre et la balance sont les siennes).
+      const [, muscu, log, sante] = await Promise.all([
         lireSuivi(pour),
         loadMuscu(pour).catch(() => null),
         loadMuscuLog(pour).catch(() => []),
+        pour ? Promise.resolve({}) : lireCache().catch(() => ({})),
       ]);
       if (pidRef.current !== pour) return;
-      setExt({ muscu: muscu || null, log: Array.isArray(log) ? log : [] });
+      setExt({ muscu: muscu || null, log: Array.isArray(log) ? log : [], sante: sante || {} });
+      // Lecture au premier plan : recharger() tourne quand l'écran s'ouvre et quand l'app redevient active.
+      if (!pour && actifRef.current) synchroniser().catch(() => {});
     } catch {
       /* valeurs par défaut gardées */
     }
@@ -58,6 +65,12 @@ export default function useSuivi(actif = true, personneId = null, lecture = fals
     });
     return () => sub && sub.remove && sub.remove();
   }, [actif, recharger]);
+
+  // Nouvelles valeurs de la santé connectée (lecture terminée) : l'écran se remplit tout seul.
+  useEffect(() => {
+    if (pid) return undefined;
+    return ecouterSante((sante) => setExt((e) => ({ ...e, sante: sante || {} })));
+  }, [pid]);
 
   // Données d'une autre personne reçues du compte : relues.
   useEffect(() => {

@@ -3872,5 +3872,20 @@
     "epuise": "Sold out",
     "ajouterProduits": "Add products",
     "listeMagique": "Your magic list"
+  },
+  "sante": {
+    "titre": "Connected health",
+    "hintApple": "Link Apple Health to automatically import your steps, sleep, weight (scale) and the calories from your watch. This data stays on your phone.",
+    "hintAndroid": "Link Health Connect to automatically import your steps, sleep, weight (scale) and the calories from your watch. This data stays on your phone.",
+    "connecterApple": "Connect Apple Health",
+    "connecterAndroid": "Connect Health Connect",
+    "connecte": "Connected. Your steps, sleep, weight and watch calories are imported into Today.",
+    "retirerAcces": "To remove access, open your phone's Health settings.",
+    "deconnecter": "Stop reading",
+    "refus": "Access was not granted. You can grant it at any time in your phone's Health settings.",
+    "indisponible": "This feature is not available on this device."
+  },
+  "suivi": {
+    "peseeSante": "Weigh-in imported from your connected health data"
   }
 }

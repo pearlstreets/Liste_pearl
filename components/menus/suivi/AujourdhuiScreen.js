@@ -88,7 +88,7 @@ export default function AujourdhuiScreen({
     [m.recipeById]
   );
   const opts = useMemo(
-    () => ({ muscu: ext.muscu, log: ext.log, plan: m.plan, recetteDe }),
+    () => ({ muscu: ext.muscu, log: ext.log, sante: ext.sante, plan: m.plan, recetteDe }),
     [ext, m.plan, recetteDe]
   );
   const ctx = useMemo(() => contexteJour(suivi, date, opts), [suivi, date, opts]);
@@ -187,7 +187,11 @@ export default function AujourdhuiScreen({
           <View style={s.fait}>
             <Ionicons name="checkmark-circle" size={16} color={C.terraDark} />
             <Text style={s.faitTxt}>
-              {jour.poidsSource === 'muscu' ? t('suivi.peseeMuscu') : t('suivi.peseeFaite')}
+              {jour.poidsSource === 'muscu'
+                ? t('suivi.peseeMuscu')
+                : jour.poidsSource === 'sante'
+                  ? t('suivi.peseeSante', { defaultValue: 'Pesée reprise de votre santé connectée' })
+                  : t('suivi.peseeFaite')}
             </Text>
           </View>
         ) : (

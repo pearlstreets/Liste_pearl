@@ -3912,5 +3912,20 @@
     "epuise": "Esaurito",
     "ajouterProduits": "Aggiunga prodotti",
     "listeMagique": "La Sua lista magica"
+  },
+  "sante": {
+    "titre": "Salute collegata",
+    "hintApple": "Colleghi Apple Salute per riprendere automaticamente i Suoi passi, il Suo sonno, il Suo peso (bilancia) e le calorie del Suo orologio. Questi dati restano sul Suo telefono.",
+    "hintAndroid": "Colleghi Health Connect per riprendere automaticamente i Suoi passi, il Suo sonno, il Suo peso (bilancia) e le calorie del Suo orologio. Questi dati restano sul Suo telefono.",
+    "connecterApple": "Collega Apple Salute",
+    "connecterAndroid": "Collega Health Connect",
+    "connecte": "Collegato. I Suoi passi, il Suo sonno, il Suo peso e le calorie del Suo orologio vengono ripresi in Oggi.",
+    "retirerAcces": "Per revocare l'accesso, apra le impostazioni Salute del Suo telefono.",
+    "deconnecter": "Interrompi la lettura",
+    "refus": "L'accesso non è stato concesso. Potrà concederlo in qualsiasi momento nelle impostazioni Salute del Suo telefono.",
+    "indisponible": "Questa funzione non è disponibile su questo dispositivo."
+  },
+  "suivi": {
+    "peseeSante": "Pesata ripresa dalla Sua salute collegata"
   }
 }

@@ -3792,5 +3792,20 @@
     "epuise": "已售完",
     "ajouterProduits": "添加商品",
     "listeMagique": "您的神奇清单"
+  },
+  "sante": {
+    "titre": "连接健康数据",
+    "hintApple": "连接 Apple 健康后,将自动读取您的步数、睡眠、体重(体重秤)和手表消耗的卡路里。这些数据只保存在您的手机上。",
+    "hintAndroid": "连接 Health Connect 后,将自动读取您的步数、睡眠、体重(体重秤)和手表消耗的卡路里。这些数据只保存在您的手机上。",
+    "connecterApple": "连接 Apple 健康",
+    "connecterAndroid": "连接 Health Connect",
+    "connecte": "已连接。您的步数、睡眠、体重和手表消耗的卡路里会自动出现在“今天”中。",
+    "retirerAcces": "如需撤销访问权限,请打开手机的健康设置。",
+    "deconnecter": "停止读取",
+    "refus": "未授予访问权限。您可以随时在手机的健康设置中授权。",
+    "indisponible": "此设备不支持该功能。"
+  },
+  "suivi": {
+    "peseeSante": "体重已从连接的健康数据中读取"
   }
 }

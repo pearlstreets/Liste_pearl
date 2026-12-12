@@ -3906,5 +3906,20 @@
     "epuise": "Épuisé",
     "ajouterProduits": "Ajouter des produits",
     "listeMagique": "Votre liste magique"
+  },
+  "sante": {
+    "titre": "Santé connectée",
+    "hintApple": "Reliez Apple Santé pour reprendre automatiquement vos pas, votre sommeil, votre poids (balance) et les calories de votre montre. Ces données restent sur votre téléphone.",
+    "hintAndroid": "Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids (balance) et les calories de votre montre. Ces données restent sur votre téléphone.",
+    "connecterApple": "Connecter Apple Santé",
+    "connecterAndroid": "Connecter Health Connect",
+    "connecte": "Connecté. Vos pas, votre sommeil, votre poids et les calories de votre montre se reprennent dans Aujourd'hui.",
+    "retirerAcces": "Pour retirer l'accès, ouvrez les réglages Santé de votre téléphone.",
+    "deconnecter": "Arrêter la lecture",
+    "refus": "L'accès n'a pas été accordé. Vous pourrez le donner à tout moment dans les réglages Santé de votre téléphone.",
+    "indisponible": "Cette fonction n'est pas disponible sur cet appareil."
+  },
+  "suivi": {
+    "peseeSante": "Pesée reprise de votre santé connectée"
   }
 }

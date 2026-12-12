@@ -9,6 +9,7 @@ import { HouseholdSection, MealsSection, DietSection, PrefsSection } from './Pro
 import RemindersSection from './RemindersSection';
 import { askResetAll } from './Sheets';
 import PrivacySection from './PrivacySection';
+import SanteSection from './SanteSection';
 import ReinitPersonnes from './personnes/ReinitPersonne';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync';
@@ -101,6 +102,7 @@ export default function SettingsScreen({ onClose }) {
         <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
         <PrefsSection profile={profile} onChange={change} texts={texts} />
         <RemindersSection />
+        <SanteSection />
         <PrivacySection connected={!!(sync && sync.connected)} />
         <ReinitPersonnes />
         <SectionTitle title={t('settings.sync')} />

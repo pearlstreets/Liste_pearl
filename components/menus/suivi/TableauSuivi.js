@@ -52,7 +52,7 @@ export default function TableauSuivi({ m, onClose }) {
     [m.recipeById]
   );
   const opts = useMemo(
-    () => ({ muscu: ext.muscu, log: ext.log, plan: m.plan, recetteDe }),
+    () => ({ muscu: ext.muscu, log: ext.log, sante: ext.sante, plan: m.plan, recetteDe }),
     [ext, m.plan, recetteDe]
   );
 

@@ -3870,5 +3870,20 @@
     "epuise": "Uitverkocht",
     "ajouterProduits": "Producten toevoegen",
     "listeMagique": "Uw magische lijst"
+  },
+  "sante": {
+    "titre": "Verbonden gezondheid",
+    "hintApple": "Koppel Apple Gezondheid om uw stappen, slaap, gewicht (weegschaal) en de calorieën van uw horloge automatisch over te nemen. Deze gegevens blijven op uw telefoon.",
+    "hintAndroid": "Koppel Health Connect om uw stappen, slaap, gewicht (weegschaal) en de calorieën van uw horloge automatisch over te nemen. Deze gegevens blijven op uw telefoon.",
+    "connecterApple": "Apple Gezondheid koppelen",
+    "connecterAndroid": "Health Connect koppelen",
+    "connecte": "Gekoppeld. Uw stappen, slaap, gewicht en de calorieën van uw horloge worden overgenomen in Vandaag.",
+    "retirerAcces": "Om de toegang in te trekken, opent u de gezondheidsinstellingen van uw telefoon.",
+    "deconnecter": "Lezen stoppen",
+    "refus": "De toegang is niet verleend. U kunt die op elk moment geven in de gezondheidsinstellingen van uw telefoon.",
+    "indisponible": "Deze functie is niet beschikbaar op dit toestel."
+  },
+  "suivi": {
+    "peseeSante": "Weging overgenomen uit uw gekoppelde gezondheidsgegevens"
   }
 }
