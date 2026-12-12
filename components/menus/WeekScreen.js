@@ -1067,7 +1067,12 @@ const s = creerStyles(() => ({
   },
   undoTxt: { flex: 1, color: MARCHE.bg, fontSize: 14, fontWeight: '600', paddingVertical: 12 },
   undoBtn: { minHeight: 44, minWidth: 44, paddingHorizontal: 14, justifyContent: 'center' },
-  undoBtnTxt: { color: MARCHE.bg, fontSize: 14, fontWeight: '800', textDecorationLine: 'underline' },
+  undoBtnTxt: {
+    color: MARCHE.bg,
+    fontSize: 14,
+    fontWeight: '800',
+    textDecorationLine: 'underline',
+  },
   nextBox: {
     backgroundColor: MARCHE.card,
     borderWidth: 1,
