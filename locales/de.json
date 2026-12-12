@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Scannen",
     "inputPlaceholder": "Ein Element hinzufügen (z. B: \"2 Äpfel, 5 Eier\")",
+    "inputPlaceholderCourt": "Artikel hinzufügen (z. B. 2 Äpfel)",
     "selectAll": "Alles auswählen",
     "deselectAll": "Alle abwählen",
     "strikeAll": "Alle durchstreichen",

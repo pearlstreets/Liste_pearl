@@ -9,9 +9,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  SafeAreaView,
   Image,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 // Ecran deplie d'un pliable : rendue sur la moitie qui l'ouvre.
 import Modal from './DeuxEcrans';
 import { useTranslation } from 'react-i18next';
@@ -705,7 +705,7 @@ export default function SearchPopup({
             />
 
             {/* Bottom: selected items list + Terminer */}
-            <SafeAreaView style={{ backgroundColor: MARCHE.card }}>
+            <SafeAreaView edges={['bottom']} style={{ backgroundColor: MARCHE.card }}>
               {selList.length > 0 && (
                 <View style={{ borderTopWidth: 1, borderTopColor: MARCHE.border }}>
                   <ScrollView

@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Escanear",
     "inputPlaceholder": "Agregar un artículo (ej: \"2 manzanas, 5 huevos\")",
+    "inputPlaceholderCourt": "Añadir un artículo (p. ej. 2 manzanas)",
     "selectAll": "Seleccionar todo",
     "deselectAll": "Deseleccionar todo",
     "strikeAll": "Tachar todo",

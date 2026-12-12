@@ -10,6 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { SERIF, TAILLES } from "../../../components/ui/marche";
+import { sansMotRepete } from "../../../lib/adresse";
 import { INSET_BAS, THEME } from "../../../components/commun/theme";
 import { ProductThumb } from "../../../components/commun/ProductImage";
 import { Square } from "../../../components/commun/Coches";
@@ -66,7 +67,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   <View style={profStyles.detailInfoRow}>
                     <Ionicons name="home-outline" size={16} color={THEME.brand} />
                     <Text style={profStyles.detailInfoLabel}>{t('profile.address')}</Text>
-                    <Text style={[profStyles.detailInfoValue, { flex:1 }]} numberOfLines={2}>{detailOrder.address}</Text>
+                    <Text style={[profStyles.detailInfoValue, { flex:1 }]} numberOfLines={2}>{sansMotRepete(String(detailOrder.address))}</Text>
                   </View>
                 ) : null}
                 {detailOrder.mode === 'collect' ? (

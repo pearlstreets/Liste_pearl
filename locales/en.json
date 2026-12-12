@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Scan",
     "inputPlaceholder": "Add an item (ex: \"2 apples, 5 eggs\")",
+    "inputPlaceholderCourt": "Add an item (e.g. 2 apples)",
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
     "strikeAll": "Strike all",

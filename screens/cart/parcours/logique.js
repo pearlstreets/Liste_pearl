@@ -3,6 +3,7 @@
 // Aucune dépendance React : testées dans __tests__/panier-parcours.test.js.
 
 import { memeArticle } from '../../../lib/panier';
+import { sansMotRepete } from '../../../lib/adresse';
 
 const nombre = (v) => {
   if (v === null || v === undefined || v === '') return null;
@@ -37,7 +38,7 @@ export function lireInfosBoutique(res) {
     id: d.id != null ? d.id : null,
     nom: d.companyName || '',
     minimum: min !== null && min > 0 ? arrondi(min) : null,
-    adresse: (adr && (adr.address1 || adr.address2)) || '',
+    adresse: sansMotRepete((adr && (adr.address1 || adr.address2)) || ''),
     lat,
     lng,
     preparationRetrait: prepMin !== null && prepMin > 0 ? prepMin : null,

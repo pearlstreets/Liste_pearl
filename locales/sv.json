@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Skanna",
     "inputPlaceholder": "Lägg till en vara (ex: \"2 äpplen, 5 ägg\")",
+    "inputPlaceholderCourt": "Lägg till en vara (t.ex. 2 äpplen)",
     "selectAll": "Välj alla",
     "deselectAll": "Avmarkera alla",
     "strikeAll": "Stryk alla",

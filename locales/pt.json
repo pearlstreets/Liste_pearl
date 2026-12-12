@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Digitalizar",
     "inputPlaceholder": "Adicionar um item (ex: \"2 maçãs, 5 ovos\")",
+    "inputPlaceholderCourt": "Adicionar um artigo (ex.: 2 maçãs)",
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "strikeAll": "Riscar tudo",

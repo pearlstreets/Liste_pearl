@@ -725,7 +725,7 @@ export default function ListScreen() {
             {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
           </View>
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
+            <Text numberOfLines={2} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
             {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
           </View>
           <Text style={lstyles.stepQty}>{(item.qty || 1)}{item.unit && item.unit !== 'u' ? ' ' + item.unit : ''}</Text>
@@ -749,7 +749,7 @@ export default function ListScreen() {
 
       {/* Name — tap to edit, appui long pour déplacer la ligne */}
       <TouchableOpacity onPress={() => openEdit(item)} onLongPress={drag} delayLongPress={220} activeOpacity={0.7} style={{ flex: 1, marginLeft: 12, marginRight: 8 }}>
-        <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
+        <Text numberOfLines={2} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
         {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
       </TouchableOpacity>
 
@@ -902,7 +902,7 @@ export default function ListScreen() {
           secureTextEntry={false}
           value={text}
           onChangeText={setText}
-          placeholder={t('listScreen.inputPlaceholder')}
+          placeholder={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
           placeholderTextColor={THEME.faint}
           numberOfLines={1}
           style={lstyles.input}
