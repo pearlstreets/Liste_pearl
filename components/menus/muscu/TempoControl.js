@@ -109,7 +109,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnTxt: { fontSize: 12.5, fontWeight: '700', color: A.ink },
+  btnTxt: { fontSize: 13, fontWeight: '700', color: A.ink },
   off: { opacity: 0.35 },
   val: {
     minWidth: 58,

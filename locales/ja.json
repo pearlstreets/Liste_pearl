@@ -209,7 +209,9 @@
     "ok": "OK",
     "cancel": "キャンセル",
     "erreurTitre": "問題が発生しました",
-    "reessayer": "再試行"
+    "reessayer": "再試行",
+    "back": "戻る",
+    "close": "閉じる"
   },
   "favorites": {
     "noFavorites": "まだお気に入りの店舗はありません",
@@ -529,7 +531,8 @@
     "psTimeout": "Pearl Streets が応答しません。接続を確認して、もう一度お試しください。",
     "psEchec": "Pearl Streets でのログインに失敗しました。もう一度お試しください。",
     "psConnecte": "Pearl Streets アカウント {{compte}} でログインしました。",
-    "sessionExpiree": "セッションの有効期限が切れました。再度ログインしてください。"
+    "sessionExpiree": "セッションの有効期限が切れました。再度ログインしてください。",
+    "showPassword": "パスワードを表示"
   },
   "cart": {
     "today": "今日",

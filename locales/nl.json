@@ -210,7 +210,9 @@
     "ok": "OK",
     "cancel": "Annuleren",
     "erreurTitre": "Er is een probleem opgetreden",
-    "reessayer": "Opnieuw proberen"
+    "reessayer": "Opnieuw proberen",
+    "back": "Terug",
+    "close": "Sluiten"
   },
   "favorites": {
     "noFavorites": "Nog geen favoriete winkels",
@@ -530,7 +532,8 @@
     "psTimeout": "Pearl Streets reageert niet. Controleer uw verbinding en probeer het opnieuw.",
     "psEchec": "Inloggen met Pearl Streets is mislukt. Probeer het opnieuw.",
     "psConnecte": "U bent ingelogd met het Pearl Streets account {{compte}}.",
-    "sessionExpiree": "Uw sessie is verlopen, meld u opnieuw aan."
+    "sessionExpiree": "Uw sessie is verlopen, meld u opnieuw aan.",
+    "showPassword": "Wachtwoord tonen"
   },
   "cart": {
     "today": "Vandaag",

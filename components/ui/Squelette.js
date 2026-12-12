@@ -2,10 +2,9 @@
 // pulse, à la place d'un rond d'attente. Boutiques et Comparer.
 import React from 'react';
 import { View, Animated, StyleSheet, Platform } from 'react-native';
-import { THEME } from '../commun/theme';
-import { TAILLES } from './marche';
+import { MARCHE, TAILLES } from './marche';
 
-function usePulsation() {
+export function usePulsation() {
   const valeur = React.useRef(new Animated.Value(0.55)).current;
   React.useEffect(() => {
     const natif = Platform.OS !== 'web';
@@ -22,6 +21,30 @@ function usePulsation() {
 }
 
 const Bloc = ({ style }) => <View style={[s.bloc, style]} />;
+
+/** Bloc gris générique (largeur, hauteur, rayon au choix) : à poser dans un <Squelette>. */
+export const BlocSquelette = Bloc;
+
+/** Conteneur pulsant et annoncé « chargement » : enveloppe quelques blocs pour un état de chargement léger. */
+export function Squelette({ children, style }) {
+  const opacite = usePulsation();
+  return (
+    <Animated.View style={[{ opacity: opacite }, style]} accessibilityRole="progressbar" accessibilityState={{ busy: true }}>
+      {children}
+    </Animated.View>
+  );
+}
+
+/** Lignes de texte grises (dernière plus courte), pour un bloc de texte ou une liste simple en chargement. */
+export function SqueletteLignes({ nombre = 3, hauteur = 14, style }) {
+  return (
+    <Squelette style={style}>
+      {Array.from({ length: nombre }).map((_, i) => (
+        <Bloc key={i} style={{ height: hauteur, width: i === nombre - 1 && nombre > 1 ? '60%' : '100%', marginTop: i ? 10 : 0 }} />
+      ))}
+    </Squelette>
+  );
+}
 
 /** Liste des boutiques : carte photo carrée, nom, adresse, pastille. */
 export function SqueletteBoutiques({ nombre = 6 }) {
@@ -76,11 +99,11 @@ export function SqueletteComparer({ nombre = 3 }) {
 }
 
 const s = StyleSheet.create({
-  bloc: { backgroundColor: THEME.subtle, borderRadius: 6 },
-  carteBoutique: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: 16, padding: 12, marginBottom: 12, borderWidth: 1, borderColor: THEME.border },
+  bloc: { backgroundColor: MARCHE.subtle, borderRadius: 6 },
+  carteBoutique: { flexDirection: 'row', alignItems: 'center', backgroundColor: MARCHE.card, borderRadius: 16, padding: 12, marginBottom: 12, borderWidth: 1, borderColor: MARCHE.border },
   photo: { width: 64, height: 64, borderRadius: 16, marginRight: 12 },
   rond: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, marginLeft: 10, alignSelf: 'flex-start' },
-  carteComparer: { backgroundColor: THEME.card, borderRadius: 16, padding: 14, marginHorizontal: TAILLES.marge, marginTop: 10, borderWidth: 1, borderColor: THEME.border },
+  carteComparer: { backgroundColor: MARCHE.card, borderRadius: 16, padding: 14, marginHorizontal: TAILLES.marge, marginTop: 10, borderWidth: 1, borderColor: MARCHE.border },
   tete: { flexDirection: 'row', alignItems: 'center' },
   ligne: { flexDirection: 'row', alignItems: 'center', marginTop: 14 },
 });

@@ -223,6 +223,6 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
     marginBottom: 12,
   },
-  bannerTxt: { flex: 1, fontSize: 13.5, color: A.ink, lineHeight: 18 },
+  bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
 });

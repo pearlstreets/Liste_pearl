@@ -1,5 +1,6 @@
 import React from 'react';
 import { Animated, Platform, Text } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, TAILLES } from './marche';
 
@@ -8,21 +9,26 @@ const BRAND_DEFAULT = MARCHE.terra;
 // Accepts an optional `brand` color override to avoid a cross-file constant dependency.
 const Toast = ({ visible, message, brand = BRAND_DEFAULT }) => {
   const opacity = React.useRef(new Animated.Value(0)).current;
+  const insets = React.useContext(SafeAreaInsetsContext);
+  const natif = Platform.OS !== 'web';
   React.useEffect(() => {
     if (visible) {
       Animated.sequence([
-        Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: natif }),
         Animated.delay(1200),
-        Animated.timing(opacity, { toValue: 0, duration: 300, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0, duration: 300, useNativeDriver: natif }),
       ]).start();
     }
-  }, [visible, message, opacity]);
+  }, [visible, message, opacity, natif]);
   if (!visible) return null;
   return (
     <Animated.View
+      pointerEvents="none"
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
       style={{
         position: 'absolute',
-        top: Platform.OS === 'ios' ? 50 : 30,
+        top: (insets ? insets.top : 0) + 8,
         left: TAILLES.marge,
         right: TAILLES.marge,
         zIndex: 9999,

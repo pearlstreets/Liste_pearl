@@ -8,6 +8,7 @@ import useT from './useT';
 import { isMenusUsageEnabled, setMenusUsageEnabled } from '../../services/menusUsage';
 import { LEGAL_URLS } from '../../services/config';
 import { T } from './theme';
+import { MARCHE } from '../ui/marche';
 
 export default function PrivacySection({ connected }) {
   const t = useT();
@@ -50,7 +51,7 @@ export default function PrivacySection({ connected }) {
         <TouchableOpacity
           onPress={() => Linking.openURL(LEGAL_URLS.privacy).catch(() => {})}
           accessibilityRole="link"
-          hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+          hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
         >
           <Text style={s.legalLink}>{t('settings.privacyLink', { defaultValue: 'Politique de confidentialité' })}</Text>
         </TouchableOpacity>
@@ -62,5 +63,5 @@ export default function PrivacySection({ connected }) {
 const s = StyleSheet.create({
   legal: { paddingVertical: 6 },
   legalTxt: { fontSize: 13, color: T.muted, lineHeight: 18 },
-  legalLink: { fontSize: 14, fontWeight: '600', color: T.brandDark, marginTop: 4, textDecorationLine: 'underline' },
+  legalLink: { fontSize: 15, fontWeight: '600', color: MARCHE.terraDark, marginTop: 4, textDecorationLine: 'underline' },
 });

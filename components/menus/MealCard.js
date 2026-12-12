@@ -363,8 +363,8 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', padding: 12 },
   rowBody: { flex: 1, marginLeft: 14 },
   euros: { fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
-  priceLine: { fontSize: 12.5, color: T.muted, fontWeight: '600', marginTop: 2 },
-  mainIng: { fontSize: 12.5, color: T.faint, marginTop: 3 },
+  priceLine: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
+  mainIng: { fontSize: 13, color: T.faint, marginTop: 3 },
   people: { marginHorizontal: 4 },
   roundAct: {
     width: TAILLES.boutonPetit,
@@ -450,7 +450,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 12,
     marginLeft: 8,
   },
-  sideAddTxt: { fontSize: 12.5, fontWeight: '700', color: T.brandDark },
+  sideAddTxt: { fontSize: 13, fontWeight: '700', color: T.brandDark },
   action: {
     flex: 1,
     flexDirection: 'row',
@@ -465,5 +465,5 @@ const s = StyleSheet.create({
   },
   // Remplacer garde la place de son libellé à côté du stepper et des boutons ronds.
   actionReplace: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', paddingHorizontal: 10 },
-  actionTxt: { fontSize: 12.5, fontWeight: '600', color: T.ink, marginLeft: 6, flexShrink: 1 },
+  actionTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginLeft: 6, flexShrink: 1 },
 });

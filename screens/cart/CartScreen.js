@@ -1790,6 +1790,7 @@ const CartScreen = ({ isAuth }) => {
                               keepTipRef.current = true;
                               updateQty(it._origIdx, -1);
                             }}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                             style={(it.qty || 1) <= 1 ? cartStyles.miniStepBtnDel : cartStyles.miniStepBtn}
                           >
                             <Ionicons name={(it.qty || 1) <= 1 ? "trash-outline" : "remove"} size={14} color={(it.qty || 1) <= 1 ? THEME.danger : THEME.ink} />
@@ -1804,6 +1805,7 @@ const CartScreen = ({ isAuth }) => {
                               keepTipRef.current = true;
                               updateQty(it._origIdx, 1);
                             }}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                             style={cartStyles.miniStepBtn}
                           >
                             <Ionicons name="add" size={14} color={THEME.ink} />
@@ -1993,6 +1995,7 @@ const CartScreen = ({ isAuth }) => {
                             onLongAction={() => {
                               setCartItems(prev => { const u = [...prev]; u[item._idx] = {...u[item._idx], _addQty: Math.max(0, (u[item._idx]._addQty || 0) - 1)}; return u; });
                             }}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                             style={cartStyles.pickerStepBtn}
                           >
                             <Ionicons name="remove" size={16} color={THEME.ink} />
@@ -2005,6 +2008,7 @@ const CartScreen = ({ isAuth }) => {
                             onLongAction={() => {
                               setCartItems(prev => { const u = [...prev]; u[item._idx] = {...u[item._idx], _addQty: (u[item._idx]._addQty || 0) + 1}; return u; });
                             }}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                             style={cartStyles.pickerStepBtn}
                           >
                             <Ionicons name="add" size={16} color={THEME.ink} />
@@ -2068,7 +2072,7 @@ const CartScreen = ({ isAuth }) => {
           {popup && (() => {
             const TONES = {
               error:   { c: THEME.danger, s: THEME.dangerSoft, i: 'alert-circle' },
-              warning: { c: '#F59E0B',    s: '#FEF3C7',        i: 'time' },
+              warning: { c: THEME.warn, s: THEME.warnSoft,        i: 'time' },
               info:    { c: THEME.brand,  s: THEME.brandSoft,  i: 'information-circle' },
             };
             const tn = TONES[popup.tone] || TONES.info;
@@ -2080,8 +2084,8 @@ const CartScreen = ({ isAuth }) => {
                     <Ionicons name={popup.icon || tn.i} size={32} color={tn.c} />
                   </View>
                   <Text style={{ fontFamily: SERIF, fontSize: 20, fontWeight: '400', color: THEME.ink, textAlign: 'center', marginBottom: 6 }}>{popup.title}</Text>
-                  {!!popup.message && <Text style={{ fontSize: 14.5, lineHeight: 21, color: THEME.muted, textAlign: 'center', marginBottom: 20 }}>{popup.message}</Text>}
-                  <TouchableOpacity activeOpacity={0.9} onPress={() => setPopup(null)} style={{ alignSelf: 'stretch', backgroundColor: MARCHE.vert, borderRadius: TAILLES.rayonBouton, height: TAILLES.bouton, alignItems: 'center', justifyContent: 'center' }}>
+                  {!!popup.message && <Text style={{ fontSize: 15, lineHeight: 21, color: THEME.muted, textAlign: 'center', marginBottom: 20 }}>{popup.message}</Text>}
+                  <TouchableOpacity activeOpacity={0.9} onPress={() => setPopup(null)} style={{ alignSelf: 'stretch', backgroundColor: MARCHE.noir, borderRadius: TAILLES.rayonBouton, height: TAILLES.bouton, alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={{ color: MARCHE.blanc, fontSize: 16, fontWeight: '700' }}>{t('common.ok', 'OK')}</Text>
                   </TouchableOpacity>
                 </TouchableOpacity>
