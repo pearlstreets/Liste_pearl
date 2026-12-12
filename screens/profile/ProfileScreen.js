@@ -691,6 +691,18 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         <View style={profStyles.section}>
           <Text style={profStyles.guestPrefTitle}>{t('profile.preferences', 'Préférences')}</Text>
           <View style={profStyles.settingsCard}>
+            {/* Réglages des repas et du sport : ouverts depuis l'onglet Menus (roue en haut à droite) */}
+            <TouchableOpacity activeOpacity={0.8} onPress={() => { try { navigation.navigate('menus'); } catch (e) {} }} style={[profStyles.settingRow, profStyles.settingDivider]}
+              accessibilityRole="button" accessibilityLabel={t('profile.mealSportSettings')}>
+              <View style={profStyles.settingIcon}>
+                <Ionicons name="restaurant-outline" size={19} color={MARCHE.ink} />
+              </View>
+              <View style={profStyles.settingBody}>
+                <Text numberOfLines={1} style={profStyles.settingLabel}>{t('profile.mealSportSettings')}</Text>
+                <TexteEquilibre style={profStyles.settingValue}>{t('profile.mealSportSettingsHint')}</TexteEquilibre>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
+            </TouchableOpacity>
             {/* Language */}
             <TouchableOpacity activeOpacity={0.8} onPress={() => setLangVisible(true)} style={[profStyles.settingRow, profStyles.settingDivider]}>
               <View style={profStyles.settingIcon}>
