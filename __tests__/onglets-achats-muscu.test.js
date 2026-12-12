@@ -43,13 +43,16 @@ describe('routeDOnglet', () => {
 });
 
 describe('segments d’Acheter', () => {
-  test('ordre : Boutiques, Comparer, Panier', () => {
-    expect(SEGMENTS_ACHETER).toEqual(['comparer', 'boutiques', 'panier']);
+  test('ordre : Panier, Boutiques (Comparer fusionné dans le Panier)', () => {
+    expect(SEGMENTS_ACHETER).toEqual(['panier', 'boutiques']);
     expect(ANCIENNES_ROUTES).toEqual({ products: 'comparer', shops: 'boutiques', cart: 'panier' });
   });
   test('segmentValable', () => {
     expect(segmentValable('panier', 'comparer')).toBe('panier');
-    expect(segmentValable(undefined, 'comparer')).toBe('comparer');
+    expect(segmentValable(undefined, 'comparer')).toBe('panier');
+    expect(segmentValable('comparer', null)).toBe('panier');
+    expect(segmentValable(SEGMENT_COMPARER, 'boutiques')).toBe(SEGMENT_PANIER);
+    expect(segmentValable('boutiques', null)).toBe('boutiques');
     expect(segmentValable('nimporte', null)).toBe(null);
   });
 });

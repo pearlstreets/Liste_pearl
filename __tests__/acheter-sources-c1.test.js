@@ -1,7 +1,7 @@
-// Acheter > Comparer : source Ma liste ou Menus (courses du menu), vue des courses, segment d'ouverture.
+// Acheter > Panier > À acheter (ancien Comparer) : source Ma liste ou Menus (courses du menu), vue des courses, segment d'ouverture.
 import {
   SEGMENT_BOUTIQUES,
-  SEGMENT_COMPARER,
+  SEGMENT_PANIER,
   SOURCE_LISTE,
   SOURCE_MENUS,
   sourceValable,
@@ -47,11 +47,11 @@ describe("segmentDOuverture", () => {
     expect(segmentDOuverture(null, null)).toBe(SEGMENT_BOUTIQUES);
     expect(segmentDOuverture('[]', '[]')).toBe(SEGMENT_BOUTIQUES);
   });
-  test('panier non vide : Comparer', () => {
-    expect(segmentDOuverture(JSON.stringify([{ id: 1, qty: 2 }]), null)).toBe(SEGMENT_COMPARER);
+  test('panier non vide : Panier', () => {
+    expect(segmentDOuverture(JSON.stringify([{ id: 1, qty: 2 }]), null)).toBe(SEGMENT_PANIER);
   });
-  test('sélection en attente : Comparer', () => {
-    expect(segmentDOuverture(null, JSON.stringify([{ name: 'lait' }]))).toBe(SEGMENT_COMPARER);
+  test('sélection en attente (À acheter) : Panier', () => {
+    expect(segmentDOuverture(null, JSON.stringify([{ name: 'lait' }]))).toBe(SEGMENT_PANIER);
   });
   test('valeurs illisibles : vides', () => {
     expect(segmentDOuverture('{oups', '{oups')).toBe(SEGMENT_BOUTIQUES);

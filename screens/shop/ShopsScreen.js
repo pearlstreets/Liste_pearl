@@ -34,10 +34,11 @@ import { filtrerBoutiques, modesConnus } from "./logiqueAcheter";
 // actif : segment « Boutiques » choisi (favoris relus quand il devient visible).
 // sansTitre : la coche d'Acheter porte déjà le titre (titre et sous-titre masqués).
 // onOpenRayons : puce « Parcourir les rayons » (masquée sans lui).
-// onOpenFavoris : sans boutique favorite, puce « Favoris » qui ouvre l'écran des Favoris (boutiques et produits).
+// favorisDemande : compteur ; chaque hausse active le filtre « Favoris » (raccourci
+// « Boutiques » de la fenêtre Favoris), s'il y a au moins une boutique favorite.
 // masquerBarreLocale : la barre « Voir le panier » est montée par Acheter (pas
 // de seconde barre dans la fiche boutique).
-const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, onOpenRayons, onOpenFavoris, masquerBarreLocale = false } = {}) => {
+const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, onOpenRayons, favorisDemande = 0, masquerBarreLocale = false } = {}) => {
   const { t } = useTranslation();
   const estFocus = useIsFocused();
   const visible = estFocus && actif !== false;
@@ -130,6 +131,21 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     catch (e) { setFavShops([]); }
   }, []);
   React.useEffect(() => { if (visible) loadFavShops(); }, [visible, loadFavShops, favTick]);
+  // Raccourci « Boutiques » des Favoris : favoris relus, filtre activé s'il y en a.
+  React.useEffect(() => {
+    if (!favorisDemande) return undefined;
+    let vivant = true;
+    AsyncStorage.getItem(KEY_FAV_SHOPS)
+      .then((raw) => {
+        let arr = [];
+        try { arr = raw ? JSON.parse(raw) : []; } catch { arr = []; }
+        if (!vivant || !Array.isArray(arr)) return;
+        setFavShops(arr);
+        if (arr.length > 0) setFavorisSeuls(true);
+      })
+      .catch(() => {});
+    return () => { vivant = false; };
+  }, [favorisDemande]);
   const isShopFav = (name) => favShops.includes(String(name || ''));
   const toggleShopFav = async (shop) => {
     try {
@@ -314,8 +330,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   }).current;
   const vuesConfig = React.useRef({ itemVisiblePercentThreshold: 30, minimumViewTime: 250 }).current;
   const puces = [];
+  // « Favoris » ne fait que filtrer, et n'apparaît qu'avec au moins une boutique favorite.
   if (favShops.length > 0) puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: favorisSeuls ? 'heart' : 'heart-outline', on: favorisSeuls, onPress: () => setFavorisSeuls((v) => !v) });
-  else if (typeof onOpenFavoris === 'function') puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: 'heart-outline', on: false, onPress: () => onOpenFavoris() });
   if (modes.collect || filtreMode === 'collect') puces.push({ cle: 'collect', libelle: t('productsScreen.clickAndCollect'), icone: 'bag-handle-outline', on: filtreMode === 'collect', onPress: () => setFiltreMode((m) => (m === 'collect' ? null : 'collect')) });
   if (modes.delivery || filtreMode === 'delivery') puces.push({ cle: 'delivery', libelle: t('productsScreen.delivery'), icone: 'bicycle-outline', on: filtreMode === 'delivery', onPress: () => setFiltreMode((m) => (m === 'delivery' ? null : 'delivery')) });
   if (typeof onOpenRayons === 'function') puces.push({ cle: 'rayons', libelle: t('shops.parcourirRayons', 'Parcourir les rayons'), icone: 'basket-outline', on: false, onPress: () => onOpenRayons() });

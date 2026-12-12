@@ -12,6 +12,13 @@ export const cartStyles = creerStyles(() => ({
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
   clearBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
+  // Lien « Mes commandes » en haut du panier (et retour au panier depuis Mes commandes).
+  lienCommandes: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: TAILLES.boutonPetit - 8, paddingHorizontal: 12, borderRadius: RAYON.segment, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, gap: 6 },
+  lienCommandesTxt: { ...TYPO.boutonPetit, color: THEME.ink, flexShrink: 1 },
+  ligneLien: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
+  // Titre « Dans le panier » au-dessus des boutiques du panier, et ligne courte du panier vide.
+  titreSection: { ...TYPO.titreSection, color: THEME.ink, marginHorizontal: TAILLES.marge, marginTop: 8 },
+  videCourt: { ...TYPO.corps, color: THEME.muted, marginHorizontal: TAILLES.marge, marginTop: 4, marginBottom: 12 },
 
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 50 },
   emptyCircle: { width: 96, height: 96, borderRadius: 48, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },

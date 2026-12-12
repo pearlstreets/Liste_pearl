@@ -4,7 +4,7 @@ import { matchProduct, nameMatches, termesDeRecherche, SEUIL_SUR } from "../../l
 import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
 import { allerA } from "../../app/onglets";
 import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
-import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet } from "./logiqueAcheter";
+import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet, separerAuPanier } from "./logiqueAcheter";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiques } from "../../lib/shopsCache";
 import { libelleDetail } from "../../lib/libelleDetail";
@@ -96,6 +96,8 @@ const prodStyles = creerStyles(() => ({
   emptyHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19 },
 
   bottomWrap: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: THEME.card, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, paddingTop: 8, paddingBottom: 12, ...THEME.shadow },
+  // Dans le Panier : le pied suit les boutiques dans la liste qui défile.
+  bottomWrapSection: { position: 'relative', left: 0, right: 0, bottom: 0, marginHorizontal: 12, marginTop: 8, marginBottom: 8 },
   bottomItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: THEME.border },
   bottomItemBody: { flex: 1, marginLeft: 12 },
   bottomItemName: { fontSize: 13, fontWeight: '700', color: THEME.ink },
@@ -171,7 +173,12 @@ const prodStyles = creerStyles(() => ({
 // devient visible (onglet au premier plan ET segment choisi), comme avant au focus.
 // sansTitre : la coque d'Acheter porte déjà le titre (titre et pastille masqués).
 // masquerBarreLocale : la barre « Voir le panier » est montée par Acheter.
-const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, masquerBarreLocale = false } = {}) => {
+// enSection : partie « À acheter » du Panier, dans la liste qui défile du panier
+// (pied de sélection à la suite des boutiques, sans toast « Voir le panier »,
+// articles déjà au panier non proposés une deuxième fois).
+// Rapprochement sûr entre un article de la liste et les lignes du panier.
+const trouverAuPanier = (noms, lignes) => matchProduct(noms, lignes, { seuil: SEUIL_SUR });
+const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, masquerBarreLocale = false, enSection = false } = {}) => {
   const { t } = useTranslation();
   const estFocus = useIsFocused();
   const visible = estFocus && actif !== false;
@@ -325,6 +332,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   // changé (sinon la sélection et les quantités faites à la main restent).
   const dernierSelRef = React.useRef(undefined);
   const realShopsVusRef = React.useRef(undefined);
+  // Dernière liste lue et articles alors trouvés au panier (enSection).
+  const derniersArticlesRef = React.useRef(null);
+  const signatureAuPanierRef = React.useRef('');
   const loadSelected=async()=>{
     // Only load from KEY_SELECTED — set by "Trouver produits exacts" button
     const raw = await AsyncStorage.getItem(KEY_SELECTED);
@@ -691,7 +701,16 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     setLoading(true);
     let relance=false; // boutiques enrichies : un nouveau calcul suit tout de suite, l'attente continue
     try{
-      const items=await loadSelected();
+      const tous=await loadSelected();
+      derniersArticlesRef.current=tous;
+      // Dans le Panier : les articles déjà au panier (au-dessus) ne sont pas proposés deux fois.
+      let items=tous;
+      if (enSection) {
+        let panierBrut=null; try{ panierBrut=await AsyncStorage.getItem(KEY_CART); }catch(e){}
+        const rep=separerAuPanier(tous, panierBrut, trouverAuPanier);
+        signatureAuPanierRef.current=rep.signature;
+        items=rep.aAcheter;
+      }
       // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque article est donc
       // aussi cherché auprès du serveur (4 requêtes à la fois). On attend 2 s au plus (recherches déjà en cache :
       // immédiat) ; le reste s'ajoute aux boutiques dès qu'il arrive. Les boutiques enrichies remplacent
@@ -745,9 +764,26 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       setCheckedShops(csAuto);
     }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); }
     finally{ if(!relance) setLoading(false); }
-  },[mode,strat,realShops]);
+  },[mode,strat,realShops,enSection]);
 
   React.useEffect(()=>{ refresh(); },[refresh]);
+  // Panier modifié (ajout, retrait, quantité) : nouveau calcul seulement si la
+  // liste des articles déjà au panier a changé (les choix faits à la main restent sinon).
+  React.useEffect(()=>{
+    if (!enSection) return undefined;
+    let vivant = true;
+    const verifier = async () => {
+      if (cartPushed || !Array.isArray(derniersArticlesRef.current)) return;
+      let raw = null;
+      try { raw = await AsyncStorage.getItem(KEY_CART); } catch(e) { return; }
+      if (!vivant) return;
+      const sig = separerAuPanier(derniersArticlesRef.current, raw, trouverAuPanier).signature;
+      if (sig !== signatureAuPanierRef.current) refresh();
+    };
+    const a = DeviceEventEmitter.addListener('CART_UPDATED', verifier);
+    const b = DeviceEventEmitter.addListener('CART_COUNT_CHANGED', verifier);
+    return ()=>{ vivant = false; a.remove(); b.remove(); };
+  },[enSection, cartPushed, refresh]);
   React.useEffect(()=>{
     if (!visible) return;
     let vivant = true;
@@ -848,7 +884,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   const toastTimer = React.useRef(null);
   React.useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
   const annoncerAjout = () => {
-    if (!masquerBarreLocale) return;
+    if (!masquerBarreLocale || enSection) return;
     if (toastTimer.current) clearTimeout(toastTimer.current);
     setAjoutToast(true);
     toastTimer.current = setTimeout(() => { toastTimer.current = null; setAjoutToast(false); }, 2600);
@@ -1302,7 +1338,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
           )
         }
         contentContainerStyle={
-          ((loading || realShops === null) || !(Array.isArray(groups) && groups.length > 0))
+          enSection ? { paddingBottom: 16 }
+          : ((loading || realShops === null) || !(Array.isArray(groups) && groups.length > 0))
             ? { flexGrow: 1, paddingBottom: masquerBarreLocale ? 24 : 24 + TAILLES.bouton + 12 }
             : { paddingBottom: 280 }
         }
@@ -1310,7 +1347,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
 
       {/* Pied de la sélection : 2 lignes, « Voir tout », une ligne résumé, l'ajout. */}
       {panneauVisible && (
-        <View style={prodStyles.bottomWrap}>
+        <View style={[prodStyles.bottomWrap, enSection && prodStyles.bottomWrapSection]}>
           {choisis.slice(0, 2).map(si => (
             <View key={si.id} style={prodStyles.bottomItem}>
               <ProductImage uri={si.image} name={si.name} size={36} />
