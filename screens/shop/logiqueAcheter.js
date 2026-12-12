@@ -129,3 +129,86 @@ export function separerAuPanier(items, panier, trouver) {
   });
   return { aAcheter, auPanier, signature: auPanier.map((it) => String(it.name || '')).join('\u0001') };
 }
+
+const prixFini = (v) => {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+
+/**
+ * Comparaison des prix réels de l'inventaire (boutiques × articles de la liste,
+ * lignes { name, qty, price, available }) :
+ * - `meilleurs` : { [article]: plus petit prix unitaire } pour les articles
+ *   trouvés dans au moins 2 boutiques (badge « Meilleur prix ») ;
+ * - `economie` : somme, sur ces articles, de l'écart entre la boutique la plus
+ *   chère et la moins chère (prix × quantité), arrondie au centime ;
+ * - `compares` : nombre d'articles comparés.
+ * Jamais de prix inventé : une ligne sans prix réel est ignorée. Ne lève jamais.
+ */
+export function analyseComparaison(inv) {
+  const parArticle = {};
+  (Array.isArray(inv) ? inv : []).forEach((s) => {
+    if (!s || !Array.isArray(s.items)) return;
+    s.items.forEach((r) => {
+      if (!r || !r.available || !r.name) return;
+      const prix = prixFini(r.price);
+      if (prix === null) return;
+      const q = prixFini(r.qty) || 1;
+      const a = parArticle[r.name] || (parArticle[r.name] = { min: Infinity, coutMin: Infinity, coutMax: 0, nb: 0 });
+      a.nb += 1;
+      a.min = Math.min(a.min, prix);
+      a.coutMin = Math.min(a.coutMin, prix * q);
+      a.coutMax = Math.max(a.coutMax, prix * q);
+    });
+  });
+  const meilleurs = {};
+  let economie = 0;
+  let compares = 0;
+  Object.keys(parArticle).forEach((nom) => {
+    const a = parArticle[nom];
+    if (a.nb < 2) return;
+    compares += 1;
+    meilleurs[nom] = a.min;
+    economie += Math.max(0, a.coutMax - a.coutMin);
+  });
+  return { meilleurs, economie: Math.round(economie * 100) / 100, compares };
+}
+
+/** Vrai si le produit choisi (prix unitaire) est le moins cher des boutiques comparées pour son article. */
+export function estMeilleurPrix(choisi, meilleurs) {
+  if (!choisi || !meilleurs || typeof meilleurs !== 'object') return false;
+  const nom = choisi.listName;
+  if (!nom || !Object.prototype.hasOwnProperty.call(meilleurs, nom)) return false;
+  const prix = prixFini(choisi.price);
+  return prix !== null && prix <= meilleurs[nom] + 0.005;
+}
+
+/**
+ * Disposition du segment Panier selon l'état :
+ * - panier garni : le panier d'abord, « À acheter » seulement s'il reste des
+ *   articles à comparer (ou source Menus, ou pas encore lu), jamais d'état vide ;
+ * - panier vide et articles à comparer : « À acheter » en tête, une ligne courte
+ *   « Panier vide » au-dessus ;
+ * - panier vide et rien à comparer (Ma liste) : UN seul état vide (`accueil`).
+ * nbPanier null : panier pas encore lu (rien n'est décidé, aucun état vide).
+ * La source Menus garde ses propres états (« À acheter » toujours montré).
+ * `lienMenus` : panier garni (ou pas lu) et Ma liste sans rien à acheter : le
+ * titre et les puces sont cachés, un lien discret garde les Menus accessibles.
+ */
+export function dispositionPanier({ nbPanier = null, source = 'liste', pret = false, nbAAcheter = 0 } = {}) {
+  const inconnu = nbPanier === null || nbPanier === undefined;
+  const aComparer = source !== 'liste' || !pret || Number(nbAAcheter) > 0;
+  if (inconnu || Number(nbPanier) > 0) {
+    return { accueil: false, aAcheter: aComparer, panierVideCourt: false, lienMenus: !aComparer };
+  }
+  if (aComparer) return { accueil: false, aAcheter: true, panierVideCourt: true, lienMenus: false };
+  return { accueil: true, aAcheter: false, panierVideCourt: false, lienMenus: false };
+}
+
+/** Texte à partager du résultat « À acheter » : phrase (avec l'économie si connue) puis lien. */
+export function textePartageComparaison(phrase, lien) {
+  const p = String(phrase || '').trim();
+  const l = String(lien || '').trim();
+  return l ? (p ? `${p}\n\n${l}` : l) : p;
+}
