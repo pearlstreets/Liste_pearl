@@ -90,6 +90,18 @@ describe('stockage et rejeu', () => {
     expect(r).toMatchObject({ envoyes: 1, abandonnes: 1, restants: 0 });
   });
 
+  test.each([401, 408, 429, 500, 503])('statut %i : file gardée', async (status) => {
+    await F.mettreOpsEnAttente(7, [op(1)]);
+    const r = await F.rejouerFile({ envoyerOps: async () => ({ ok: false, status }) });
+    expect(r).toMatchObject({ envoyes: 0, abandonnes: 0, restants: 1 });
+  });
+
+  test.each([400, 403, 404, 409, 410])('statut %i : opération abandonnée', async (status) => {
+    await F.mettreOpsEnAttente(7, [op(1)]);
+    const r = await F.rejouerFile({ envoyerOps: async () => ({ ok: false, status }) });
+    expect(r).toMatchObject({ envoyes: 0, abandonnes: 1, restants: 0 });
+  });
+
   test('deux rejeux simultanés : un seul passage', async () => {
     await F.mettreOpsEnAttente(7, [op(1)]);
     const envoyerOps = jest.fn(async () => ({ ok: true, status: 200 }));
