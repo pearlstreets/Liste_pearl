@@ -350,9 +350,9 @@ module.exports = [
   },
   {
     id: 'malakoffs-beignets-gruyere-pain',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 780, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 820, protein: 37, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'gruyere 400 g, pain-mie 8 u, oeuf 2 u, vin-blanc 50 ml, farine 20 g, ail 1 u, huile-tournesol 750 ml, poivre 0.5 cc, salade 1 u, cornichon 100 g',
+    ing: 'gruyere 400 g, pain-mie 8 u, oeuf 2 u, vin-blanc 50 ml, farine 20 g, ail 1 u, huile-tournesol 5 cs, poivre 0.5 cc, salade 1 u, cornichon 100 g',
     timers: { 2: [150, 'feu'] },
     t: {
       fr: ['Malakoffs, beignets de gruyère sur pain croustillant',

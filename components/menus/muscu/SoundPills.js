@@ -73,5 +73,5 @@ const s = StyleSheet.create({
   btnLight: { borderWidth: StyleSheet.hairlineWidth, borderColor: A.line },
   off: { backgroundColor: 'rgba(255,255,255,0.55)' },
   none: { opacity: 0.55 },
-  txt: { marginLeft: 5, fontSize: 12.5, fontWeight: '700', color: A.ink },
+  txt: { marginLeft: 5, fontSize: 13, fontWeight: '700', color: A.ink },
 });

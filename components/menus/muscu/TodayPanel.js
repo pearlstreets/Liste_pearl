@@ -19,6 +19,8 @@ import {
 import { nextDay, estimateMinutes, trainingStats, dateKey } from '../../../lib/menus/muscuTraining';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
+import { restAdvice } from '../../../lib/menus/muscuMontee';
+import { WeekLine } from './MonteeCard';
 
 const MEALS = ['petitdej', 'collation', 'dejeuner', 'pre', 'post', 'diner'];
 const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
@@ -92,12 +94,14 @@ function TodayPanelBody({ onOpenWorkout }) {
     recovery,
     weekdays: trainWeekdays,
     isTrainingDay,
+    adaptDay,
+    plan,
   } = useMuscu();
   const [picked, setPicked] = useState(null);
   const elapsed = useElapsed(active && active.startedAt);
 
-  const suggested = useMemo(() => nextDay(program, log), [program, log]);
-  const day = (program && program.days.find((d) => d.id === picked)) || suggested;
+  const suggested = useMemo(() => adaptDay(nextDay(program, log)), [program, log, adaptDay]);
+  const day = adaptDay(program && program.days.find((d) => d.id === picked)) || suggested;
   const stats = useMemo(
     () => trainingStats(log, profile.trainDays || 3, dateKey(Date.now())),
     [log, profile.trainDays]
@@ -154,18 +158,12 @@ function TodayPanelBody({ onOpenWorkout }) {
     () => (day ? tiredFor(day, recovery || {}, exerciseById) : []),
     [day, recovery, exerciseById]
   );
-  const altDay = useMemo(
-    () =>
-      tired.length && program
-        ? program.days.find(
-            (d) =>
-              d.id !== day.id &&
-              d.exercises.length &&
-              !tiredFor(d, recovery || {}, exerciseById).length
-          ) || null
-        : null,
-    [tired, program, day, recovery, exerciseById]
+  // Repos imposé : trop de muscles de la séance récupèrent encore -> repos conseillé, ou une autre séance.
+  const advice = useMemo(
+    () => restAdvice(day, plan ? plan.program : program, recovery),
+    [day, plan, program, recovery]
   );
+  const altDay = advice.alt;
 
   const nextWeekday = useMemo(() => {
     for (let n = 1; n <= 7; n++) {
@@ -322,13 +320,21 @@ function TodayPanelBody({ onOpenWorkout }) {
       </HeroCard>
       <WeekStrip days={strip} style={s.strip} />
       <View style={s.lines}>{lines}</View>
+      <WeekLine style={s.weekLine} />
       {tired.length ? (
         <View style={s.tired}>
           <Text style={TYPE.small}>
-            {t('muscu.v2_tired', {
-              muscles: tired.map((x) => muscleName(x.muscle)).join(', '),
-              h: Math.max(...tired.map((x) => x.hoursLeft)),
-            })}
+            {advice.kind !== 'go'
+              ? t(
+                  advice.groups.length === 1
+                    ? `muscu.prog_rest_${advice.groups[0]}`
+                    : 'muscu.prog_rest_many',
+                  { h: advice.hours }
+                )
+              : t('muscu.v2_tired', {
+                  muscles: tired.map((x) => muscleName(x.muscle)).join(', '),
+                  h: Math.max(...tired.map((x) => x.hoursLeft)),
+                })}
           </Text>
           {altDay ? (
             <TextLink
@@ -368,6 +374,7 @@ const s = StyleSheet.create({
   statGap: { marginLeft: 22 },
   statUnit: { color: A.greenLight, fontSize: 16, fontWeight: '500', marginLeft: 6 },
   strip: { marginTop: 18 },
+  weekLine: { marginTop: 14 },
   wk: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   wkCol: { alignItems: 'center', alignSelf: 'flex-start', flex: 1, maxWidth: 44 },
   wkLab: { fontSize: 14, fontWeight: '600', color: A.muted },

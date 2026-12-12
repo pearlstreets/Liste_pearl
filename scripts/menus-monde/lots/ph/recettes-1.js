@@ -313,7 +313,7 @@ module.exports = [
     id: 'lumpia-shanghai-rouleaux-porc-frits',
     course: 'entree', timeMin: 50, difficulty: 2, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'porc-hache 500 g, carotte 150 g, oignon 100 g, ail 3 u, oeuf 1 u, sauce-soja 1 cs, sel 0.5 cc, poivre 0.5 cc, feuille-brick 12 u, huile-tournesol 500 ml, ketchup 4 cs',
+    ing: 'porc-hache 500 g, carotte 150 g, oignon 100 g, ail 3 u, oeuf 1 u, sauce-soja 1 cs, sel 0.5 cc, poivre 0.5 cc, feuille-brick 12 u, huile-tournesol 6 cs, ketchup 4 cs',
     timers: { 2: [360, 'feu'] },
     t: {
       fr: ['Lumpia shanghai, petits rouleaux frits au porc',

@@ -13,7 +13,20 @@ const API_TIMEOUT = 8000; // 8s timeout
 // migration depuis l'ancienne clé AsyncStorage et repli AsyncStorage en cas
 // d'échec : voir services/secureStorage.js.
 
+// Session expirée annoncée une seule fois (plusieurs requêtes peuvent échouer ensemble) ; une
+// nouvelle paire de jetons (connexion) réarme l'annonce.
+let sessionExpireeEmise = false;
+function annoncerSessionExpiree() {
+  if (sessionExpireeEmise) return;
+  sessionExpireeEmise = true;
+  try {
+    // Chargé ici : `api` reste utilisable sans react-native (tests).
+    require('react-native').DeviceEventEmitter.emit('SESSION_EXPIREE');
+  } catch {}
+}
+
 export async function saveTokens(access, refresh) {
+  sessionExpireeEmise = false;
   await setSecureItem(TOKEN_KEY, JSON.stringify({ access, refresh, savedAt: Date.now() }));
 }
 
@@ -70,6 +83,7 @@ export function refreshTokens(staleRefresh) {
           if (!now?.refresh || now.refresh === staleRefresh) {
             await clearTokens();
             await removeSecureItem('KEY_AUTH');
+            annoncerSessionExpiree();
           }
         }
         return null;

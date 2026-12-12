@@ -150,9 +150,9 @@ module.exports = [
   },
   {
     id: 'badjias-mozambicains-beignets-niebe-coriandre',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 330, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 440, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'niebe 300 g, oignon 100 g, ail 2 u, piment-frais 1 u, coriandre 20 g, cumin 0.5 cc, sel 1 cc, huile-tournesol 500 ml, citron 1 u',
+    ing: 'niebe 300 g, oignon 100 g, ail 2 u, piment-frais 1 u, coriandre 20 g, cumin 0.5 cc, sel 1 cc, huile-tournesol 5 cs, citron 1 u',
     timers: { 3: [900, 'feu'] },
     t: {
       fr: ['Badjias mozambicains, beignets de niébé à la coriandre et au piment',
@@ -226,7 +226,7 @@ module.exports = [
     id: 'chamucas-mozambicaines-boeuf-epice-coriandre',
     course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
-    ing: 'feuille-brick 12 u, boeuf-hache 400 g, oignon 150 g, ail 2 u, gingembre 15 g, piment-frais 1 u, coriandre 20 g, curry 1 cs, citron 1 u, farine 10 g, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'feuille-brick 12 u, boeuf-hache 400 g, oignon 150 g, ail 2 u, gingembre 15 g, piment-frais 1 u, coriandre 20 g, curry 1 cs, citron 1 u, farine 10 g, sel 1 cc, huile-tournesol 8 cs',
     timers: { 0: [600, 'feu'], 3: [900, 'feu'] },
     t: {
       fr: ['Chamuças mozambicaines, triangles croustillants au bœuf épicé et coriandre',

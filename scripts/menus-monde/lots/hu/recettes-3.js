@@ -164,9 +164,9 @@ module.exports = [
   },
   {
     id: 'rantott-sajt-fromage-pane-sauce-tartare-riz',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 730, protein: 33, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 1350, protein: 55, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
-    ing: 'emmental 600 g, farine 60 g, oeuf 2 u, chapelure 120 g, riz 250 g, sel 0.5 cc, mayonnaise 6 cs, cornichon 60 g, persil 10 g, huile-tournesol 500 ml',
+    ing: 'emmental 600 g, farine 60 g, oeuf 2 u, chapelure 120 g, riz 250 g, sel 0.5 cc, mayonnaise 6 cs, cornichon 60 g, persil 10 g, huile-tournesol 6 cs',
     timers: { 2: [900, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Rántott sajt, fromage pané hongrois, riz et sauce tartare',

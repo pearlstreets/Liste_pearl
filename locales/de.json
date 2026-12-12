@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Scannen",
     "inputPlaceholder": "Ein Element hinzufügen (z. B: \"2 Äpfel, 5 Eier\")",
+    "inputPlaceholderCourt": "Artikel hinzufügen (z. B. 2 Äpfel)",
     "selectAll": "Alles auswählen",
     "deselectAll": "Alle abwählen",
     "strikeAll": "Alle durchstreichen",
@@ -80,7 +81,23 @@
     "scanUnavailable": "Das Lesen von Fotos ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
     "scanNetwork": "Keine Verbindung. Bitte prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
     "scanLoginTitle": "Anmeldung erforderlich",
-    "scanLoginMsg": "Melden Sie sich an, damit Ihre Fotos gelesen und die Artikel Ihrer Liste hinzugefügt werden."
+    "scanLoginMsg": "Melden Sie sich an, damit Ihre Fotos gelesen und die Artikel Ihrer Liste hinzugefügt werden.",
+    "listUnreadable": "Diese Liste konnte nicht gelesen werden.",
+    "videTitre": "Ihre Liste ist leer",
+    "videTexte": "Beginnen Sie mit Ihren Menüs, dem Wichtigsten oder einem Foto Ihrer Liste.",
+    "videComposer": "Meine Wochenmenüs zusammenstellen",
+    "videEssentiels": "Das Wichtigste hinzufügen",
+    "videScanner": "Liste oder Kassenbon scannen",
+    "essentiels": {
+      "lait": "Milch",
+      "oeufs": "Eier",
+      "pain": "Brot",
+      "beurre": "Butter",
+      "pates": "Nudeln",
+      "riz": "Reis",
+      "fruits": "Obst",
+      "legumes": "Gemüse"
+    }
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",
@@ -123,7 +140,8 @@
     "addProduct": "Produkt hinzufügen",
     "addFromList": "Fügen Sie Produkte zu Meine Liste hinzu",
     "addFromListSub": "Tippen Sie dann auf \"Meine Liste vergleichen\"",
-    "clearConfirmMsg": "Den aktuellen Vergleich löschen? Die gewählten Produkte werden entfernt."
+    "clearConfirmMsg": "Den aktuellen Vergleich löschen? Die gewählten Produkte werden entfernt.",
+    "feesAtCart": "Kosten werden im Warenkorb berechnet"
   },
   "searchPopup": {
     "header": "Was brauchen Sie?",
@@ -190,7 +208,11 @@
     "shop": "Geschäft",
     "shops": "Geschäfte",
     "ok": "OK",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "erreurTitre": "Es ist ein Problem aufgetreten",
+    "reessayer": "Erneut versuchen",
+    "back": "Zurück",
+    "close": "Schließen"
   },
   "favorites": {
     "noFavorites": "Noch keine Lieblingsgeschäfte",
@@ -347,7 +369,15 @@
     "menusUnsavedMsg": "Ihre Menüs konnten nicht in Ihrem Konto gespeichert werden. Von diesem Gerät löschen?",
     "menusUnsavedErase": "Löschen und abmelden",
     "myOrders": "Meine Bestellungen",
-    "myOrdersHint": "Verfolgen und finden Sie Ihre Bestellungen"
+    "myOrdersHint": "Verfolgen und finden Sie Ihre Bestellungen",
+    "logoutUnsavedMsg": "Diese Daten sind nicht in Ihrem Konto gespeichert und werden von diesem Telefon gelöscht:\n\n{{items}}\n\nTrotzdem abmelden?",
+    "unsavedMenus": "Ihre Menüs",
+    "unsavedPhotos": "Fotos Ihrer Rezepte ({{count}})",
+    "unsavedLists": "Ihre Listen {{names}}",
+    "unsavedCart": "Ihr Warenkorb",
+    "unsavedMuscu": "Ihr Bereich Fitness",
+    "unsavedPhotosSuivi_one": "Ihr Vorher-Nachher-Foto ({{count}})",
+    "unsavedPhotosSuivi_other": "Ihre Vorher-Nachher-Fotos ({{count}})"
   },
   "auth": {
     "login": "Anmelden",
@@ -491,7 +521,19 @@
     "forgotErrorGeneric": "Ein Problem ist aufgetreten. Bitte versuchen Sie es erneut.",
     "forgotTooMany": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
     "forgotBackToLogin": "Zurück zur Anmeldung",
-    "forgotEmailNotFound": "Diese E-Mail-Adresse ist mit keinem Konto verknüpft."
+    "forgotEmailNotFound": "Diese E-Mail-Adresse ist mit keinem Konto verknüpft.",
+    "psContinuer": "Weiter mit Pearl Streets",
+    "psOu": "oder mit Ihrer E-Mail",
+    "psInstaller": "Installieren Sie die Pearl Streets App oder melden Sie sich mit Ihrer E-Mail an.",
+    "psTelecharger": "Pearl Streets App herunterladen",
+    "psRefus": "Anmeldung in der Pearl Streets App abgelehnt.",
+    "psCodeInvalide": "Dieser Anmeldelink ist abgelaufen oder wurde bereits verwendet. Bitte versuchen Sie es erneut.",
+    "psExpire": "Die Anmeldeanfrage ist abgelaufen. Bitte versuchen Sie es erneut.",
+    "psTimeout": "Pearl Streets antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "psConnecte": "Sie sind mit dem Pearl Streets Konto {{compte}} angemeldet.",
+    "sessionExpiree": "Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.",
+    "showPassword": "Passwort anzeigen"
   },
   "cart": {
     "today": "Heute",
@@ -624,7 +666,8 @@
     "orderConfirmedCollectCart": "Ihre Bestellung wird zur Abholung vorbereitet. Verfolgen Sie den Status unter „Meine Bestellungen“ oben im Warenkorb.",
     "orderConfirmedDeliveryCart": "Ein Fahrer wird Ihre Bestellung übernehmen. Verfolgen Sie den Status unter „Meine Bestellungen“ oben im Warenkorb.",
     "noShopProductFound": "Für diesen Shop wurde kein Produkt gefunden.",
-    "searchAllProducts": "In allen Produkten suchen"
+    "searchAllProducts": "In allen Produkten suchen",
+    "youWillPay": "Sie zahlen {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Bestellung bestätigt",
@@ -1176,7 +1219,8 @@
       "week": "Meine Woche",
       "shop": "Einkauf",
       "discover": "Rezepte",
-      "muscu": "Fitness"
+      "muscu": "Fitness",
+      "today": "Heute"
     },
     "common": {
       "back": "Zurück",
@@ -1544,6 +1588,7 @@
     },
     "group": {
       "petit-dejeuner": "Frühstück",
+      "pains": "Brote und Brioches",
       "entrees": "Vorspeisen und Häppchen",
       "soupes": "Suppen",
       "salades": "Salate",
@@ -2498,6 +2543,110 @@
         "burpees": {
           "name": "Burpees",
           "tip": "Liegestützposition, Liegestütz, dann explosiver Sprung mit Armen über dem Kopf. Spannen Sie den Rumpf an und lassen Sie die Hüfte nicht durchhängen."
+        },
+        "curl-poignets-halteres": {
+          "name": "Handgelenk-Curls mit Kurzhanteln",
+          "tip": "Unterarme auf den Oberschenkeln, Handflächen nach oben, heben Sie die Hanteln nur mit den Handgelenken an. Senken Sie sie langsam ab."
+        },
+        "marche-fermier": {
+          "name": "Farmer's Walk",
+          "tip": "Eine schwere Kurzhantel in jeder Hand, Schultern unten und Rücken gerade, gehen Sie mit kleinen Schritten und greifen Sie fest zu."
+        },
+        "suspension-barre": {
+          "name": "Hängen an der Stange",
+          "tip": "Hängen Sie mit gestreckten Armen und leicht aktivierten Schultern, ohne zu schwingen. Halten Sie die angegebene Zeit."
+        },
+        "shrug-halteres": {
+          "name": "Shrugs mit Kurzhanteln",
+          "tip": "Arme gestreckt neben dem Körper, ziehen Sie die Schultern zu den Ohren, halten Sie oben kurz und senken Sie langsam ab. Kreisen Sie nicht mit den Schultern."
+        },
+        "shrug-barre": {
+          "name": "Shrugs mit der Langhantel",
+          "tip": "Stange vor den Oberschenkeln, Arme gestreckt, ziehen Sie die Schultern gerade nach oben, halten Sie kurz und senken Sie kontrolliert ab."
+        },
+        "elevations-y-allonge": {
+          "name": "Y-Heben in Bauchlage",
+          "tip": "In Bauchlage, Arme in Y-Form über dem Kopf, Daumen nach oben. Heben Sie die Arme vom Boden, indem Sie den oberen Rücken anspannen, ohne ins Hohlkreuz zu gehen."
+        },
+        "extension-lombaire": {
+          "name": "Rückenstrecken am Boden",
+          "tip": "In Bauchlage, Hände an den Schläfen, heben Sie den Oberkörper sanft an und blicken Sie zum Boden. Nur wenig anheben, ohne Ruck."
+        },
+        "good-morning": {
+          "name": "Good Morning",
+          "tip": "Leichte Stange auf dem oberen Rücken, Knie leicht gebeugt, beugen Sie den Oberkörper vor, indem Sie die Hüfte nach hinten schieben, Rücken gerade. Beginnen Sie leicht."
+        },
+        "extension-banc-45": {
+          "name": "Rückenstrecken an der 45°-Bank",
+          "tip": "Hüfte auf dem Polster, senken Sie den Oberkörper mit geradem Rücken und kommen Sie bis zur Linie mit den Beinen hoch, nicht weiter."
+        },
+        "adduction-machine": {
+          "name": "Adduktorenmaschine",
+          "tip": "Rücken an der Lehne, drücken Sie die Beine kontrolliert zusammen, halten Sie kurz und öffnen Sie langsam, ohne die Gewichte aufschlagen zu lassen."
+        },
+        "squat-sumo-haltere": {
+          "name": "Sumo-Kniebeuge mit Kurzhantel",
+          "tip": "Füße weit auseinander, Fußspitzen nach außen, Kurzhantel zwischen den Beinen. Gehen Sie mit den Knien in Fußrichtung nach unten, Oberkörper aufrecht."
+        },
+        "adduction-allonge": {
+          "name": "Adduktion in Seitenlage",
+          "tip": "In Seitenlage, oberes Bein angewinkelt davor, heben Sie das gestreckte untere Bein und senken Sie es langsam. Wechseln Sie die Seite."
+        },
+        "gainage-lateral": {
+          "name": "Seitstütz",
+          "tip": "Auf einem Unterarm, Ellbogen unter der Schulter, Körper von Kopf bis Fuß in einer Linie. Lassen Sie die Hüfte nicht absinken. Wechseln Sie die Seite."
+        },
+        "rotation-russe": {
+          "name": "Russian Twists",
+          "tip": "Im Sitzen, Oberkörper zurückgelehnt und Rücken gerade, drehen Sie die Schultern zu einer Seite und dann zur anderen. Lassen Sie die Füße anfangs am Boden."
+        },
+        "bucheron-poulie": {
+          "name": "Holzhacker am Kabelzug",
+          "tip": "Seilzug oben, ziehen Sie den Griff diagonal zur gegenüberliegenden Hüfte und drehen Sie dabei den Oberkörper, Arme fast gestreckt. Kontrolliert zurück."
+        },
+        "pompes-genoux": {
+          "name": "Liegestütze auf den Knien",
+          "tip": "Knie am Boden, Körper von den Knien bis zum Kopf gerade. Das Hohlkreuz vermeiden und die Brust Richtung Boden senken."
+        },
+        "pompes-declinees": {
+          "name": "Liegestütze mit erhöhten Füßen",
+          "tip": "Füße auf einer Bank, Körper von Kopf bis Fersen gespannt. Das Becken nicht absacken lassen und den Nacken in Verlängerung des Rückens halten."
+        },
+        "pompes-archer": {
+          "name": "Bogenschützen-Liegestütze",
+          "tip": "Hände weit auseinander, zu einer Seite absenken, der andere Arm bleibt gestreckt. Den Körper gespannt halten und die Hüfte nicht verdrehen."
+        },
+        "dips-banc-tendu": {
+          "name": "Bankdips mit gestreckten Beinen",
+          "tip": "Hände auf der Bank, Beine gestreckt nach vorn, bis 90° in den Ellbogen absenken. Den Rücken nah an der Bank halten und die Schultern nicht hochziehen."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bulgarische Kniebeuge ohne Gewicht",
+          "tip": "Hinteren Fuß auf einer Bank, senkrecht nach unten gehen. Das vordere Knie nicht nach innen einknicken lassen."
+        },
+        "pistol-assiste": {
+          "name": "Assistierte Pistol Squats",
+          "tip": "An einer Stütze festhalten und auf einem Bein absenken, die Ferse bleibt am Boden. Das Knie nicht nach innen einknicken lassen."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamische Planke",
+          "tip": "Vom Unterarmstütz in den Liegestütz wechseln, ohne die Hüfte zu schwingen. Bauch und Gesäß angespannt halten."
+        },
+        "tractions-elastique": {
+          "name": "Klimmzüge mit Band",
+          "tip": "Das Band an der Stange einhängen und unter Fuß oder Knie legen, die Brust zur Stange ziehen. Nicht schwingen."
+        },
+        "tractions-negatives": {
+          "name": "Negative Klimmzüge",
+          "tip": "Das Kinn über die Stange bringen und dann kontrolliert in 3 bis 5 Sekunden absenken. Sich nicht fallen lassen."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Pike-Liegestütze mit erhöhten Füßen",
+          "tip": "Füße auf einer Bank, Hüfte hoch im umgekehrten V, den Kopf zwischen die Hände senken. Das Gewicht nicht auf den Nacken legen."
+        },
+        "mollets-une-jambe": {
+          "name": "Einbeiniges Wadenheben",
+          "tip": "An einer Stütze festhalten, auf die Zehenspitzen eines Fußes steigen und oben kurz halten. Nicht federn."
         }
       },
       "muscle_pectoraux": "Brust",
@@ -3132,7 +3281,83 @@
       "seance_reps_n": "{{n}} Wdh.",
       "seance_vs_last": "{{pct}} % Volumen gegenüber dem letzten Mal",
       "seance_progress": "Fortschritt",
-      "seance_tempo_value": "{{n}} s/Wdh."
+      "seance_tempo_value": "{{n}} s/Wdh.",
+      "muscle_avant-bras": "Unterarme",
+      "muscle_trapezes": "Trapezmuskeln",
+      "muscle_lombaires": "Unterer Rücken",
+      "muscle_adducteurs": "Adduktoren",
+      "muscle_obliques": "Schräge Bauchmuskeln",
+      "sp_corps_face": "Vorne",
+      "sp_corps_dos": "Hinten",
+      "sp_corps_hint": "Tippen Sie bis zu {{n}} Muskeln an, die Sie vorrangig entwickeln möchten, oder behalten Sie den ganzen Körper.",
+      "sp_corps_max": "Höchstens {{n}} Muskeln. Tippen Sie einen an, um ihn zu entfernen.",
+      "sp_corps_retirer": "{{muscle}} entfernen",
+      "sp_corps_titre": "Was möchten Sie entwickeln?",
+      "sp_corps_sous": "Tippen Sie die Muskeln auf der Figur an. Freiwillig.",
+      "sp_lieu_exterieur": "Draußen",
+      "sp_lieu_exterieurCourt": "Draußen",
+      "sp_lieu_exterieurSub": "Park, Körpergewicht",
+      "sp_lieu_exterieurHint": "Programm mit Körpergewicht, mit der Klimmzugstange im Park und der kleinen Ausrüstung, die Sie mitbringen, unten anzukreuzen.",
+      "sp_cout_gratuit": "Kostenlos",
+      "sp_cout_payant": "Kostenpflichtig",
+      "sp_temps_total": "Etwa {{duree}} pro Woche",
+      "sp_temps_h": "{{h}} Std.",
+      "sp_temps_hmin": "{{h}} Std. {{min}} Min.",
+      "sp_temps_detail": "Einheiten pro Woche: {{s}}, jeweils etwa {{n}} Min.",
+      "sp_delai": "Bei regelmäßigem Training zeigen sich erste Kraftfortschritte meist nach {{a}} bis {{b}} Wochen und sichtbare Veränderungen nach {{c}} bis {{d}} Wochen. Das ist bei jedem anders.",
+      "sp_delai_maintien": "Bei regelmäßigem Training steigt die Kraft meist nach {{a}} bis {{b}} Wochen, und Ihre Form bleibt erhalten. Das ist bei jedem anders.",
+      "sp_souhaite": "Gewünschte Ausrüstung",
+      "sp_souhaiteHint": "Wir suchen den günstigsten Preis im Pearl-Katalog. Sie finden ihn in den Einstellungen.",
+      "sp_item_corde": "Springseil",
+      "sp_item_traction": "Klimmzugstange",
+      "sp_item_halteres": "Kurzhanteln",
+      "sp_item_elastiques": "Widerstandsbänder",
+      "sp_item_tapis": "Trainingsmatte",
+      "sp_item_kettlebell": "Kettlebell",
+      "sp_kw_corde": "Springseil",
+      "sp_kw_traction": "Klimmzugstange",
+      "sp_kw_halteres": "Kurzhantel",
+      "sp_kw_elastiques": "Widerstandsband, Fitnessband",
+      "sp_kw_tapis": "Trainingsmatte, Yogamatte",
+      "sp_kw_kettlebell": "Kettlebell",
+      "sp_manque_titre": "Ihnen fehlt",
+      "sp_manque_sous": "Gewünschte oder für Ihr Programm nützliche Ausrüstung, zum günstigsten Preis im Pearl-Katalog.",
+      "sp_manque_recherche": "Suche läuft",
+      "sp_manque_prix": "Ab {{prix}} bei {{boutique}}",
+      "sp_manque_aucun": "In Ihrer Nähe noch nicht verfügbar",
+      "sp_manque_ajouter": "In den Warenkorb",
+      "sp_manque_ajoute": "Hinzugefügt",
+      "sp_manque_options": "Es gibt mehrere Modelle. Wählen Sie Ihres im Tab Produkte.",
+      "sp_manque_erreur": "Das Hinzufügen hat nicht geklappt. Bitte versuchen Sie es erneut.",
+      "sp_manque_prixSeul": "Ab {{prix}}",
+      "prog_level": "Stufe {{n}} von {{m}}",
+      "prog_nextKg": "Nächster Schritt: +{{kg}} kg",
+      "prog_nextSecs": "Nächster Schritt: +{{n}} s",
+      "prog_nextReps": "Nächster Schritt: eine Wiederholung mehr",
+      "prog_weekRamp": "Aufbauwoche {{n}}",
+      "prog_weekDeload": "Entlastungswoche",
+      "prog_why_cycle": "Nach fünf Aufbauwochen nehmen wir etwas zurück, damit Sie stärker weitermachen. 40 % weniger Sätze, die Gewichte bleiben.",
+      "prog_why_stagnation": "Ihre Ergebnisse stagnieren seit zwei Einheiten. 40 % weniger Sätze, die Gewichte bleiben, danach geht es höher weiter.",
+      "prog_why_recovery": "Ihre Erholung bleibt niedrig. 40 % weniger Sätze, die Gewichte bleiben, danach geht es höher weiter.",
+      "prog_setsTitle": "Sätze pro Muskel diese Woche",
+      "prog_setsOf": "{{done}} von {{total}}",
+      "prog_extraTitle": "Einheit hinzufügen",
+      "prog_extraText": "Sie halten Ihren Rhythmus seit drei Wochen. Wenn Sie möchten, können Sie eine Einheit pro Woche hinzufügen.",
+      "prog_extraConfirm": "Ihr Programm wird mit einer Einheit mehr pro Woche neu erstellt. Ihr aktuelles Programm wird ersetzt.",
+      "prog_extraYes": "Einheit hinzufügen",
+      "prog_newVariant": "Neue Variante, etwas schwerer",
+      "prog_tempo": "Langsameres Tempo: Gehen Sie in 3 Sekunden nach unten",
+      "prog_superset": "Supersatz mit {{name}}: ohne Pause weitermachen, danach {{s}} s ausruhen",
+      "prog_restHint": "{{s}} s Pause zwischen den Sätzen",
+      "prog_dropLast": "Letzter Satz als Dropsatz: ohne Pause das Gewicht um 20 bis 30 % senken und weitere Wiederholungen machen",
+      "prog_rir": "Beenden Sie jeden Satz 1 oder 2 Wiederholungen vor dem Muskelversagen",
+      "prog_rest_legs": "Pause empfohlen, Ihre Beine erholen sich noch, {{h}} Std.",
+      "prog_rest_chest": "Pause empfohlen, Ihre Brustmuskeln erholen sich noch, {{h}} Std.",
+      "prog_rest_back": "Pause empfohlen, Ihr Rücken erholt sich noch, {{h}} Std.",
+      "prog_rest_shoulders": "Pause empfohlen, Ihre Schultern erholen sich noch, {{h}} Std.",
+      "prog_rest_arms": "Pause empfohlen, Ihre Arme erholen sich noch, {{h}} Std.",
+      "prog_rest_core": "Pause empfohlen, Ihre Bauchmuskeln erholen sich noch, {{h}} Std.",
+      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std."
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -3163,7 +3388,13 @@
       "order": "Bestellen · {{total}}",
       "ingredients": "{{count}} Zutaten",
       "ingredients_one": "{{count}} Zutat",
-      "ingredients_other": "{{count}} Zutaten"
+      "ingredients_other": "{{count}} Zutaten",
+      "orderSplit": "{{n}} in Ihrem Warenkorb, {{m}} zu Ihrer Liste hinzugefügt",
+      "orderSplit_one": "{{n}} in Ihrem Warenkorb, {{m}} zu Ihrer Liste hinzugefügt",
+      "acheterIngredients": "Zutaten kaufen",
+      "acheterEnCours": "Ihr Warenkorb wird vorbereitet",
+      "auPanier": "{{count}} im Warenkorb",
+      "rienAAcheter": "Im Moment sind keine Zutaten zu kaufen."
     },
     "parcours": {
       "diet": {
@@ -3315,6 +3546,326 @@
       "etoiles": "{{count}} Sterne",
       "etoiles_one": "{{count}} Stern",
       "etoiles_other": "{{count}} Sterne"
+    },
+    "suivi": {
+      "aujourdhui": "Heute",
+      "ceJourLa": "An diesem Tag",
+      "jourPrecedent": "Vorheriger Tag",
+      "jourSuivant": "Nächster Tag",
+      "poids": "Gewicht",
+      "kg": "{{n}} kg",
+      "moins": "Weniger",
+      "plus": "Mehr",
+      "peseeFaite": "Gewicht gespeichert",
+      "peseeMuscu": "Gewicht aus Training übernommen",
+      "enregistrerPoids": "Dieses Gewicht speichern",
+      "eau": "Wasser",
+      "objectifVerres": "Ziel {{n}} Gläser",
+      "moinsVerre": "Ein Glas weniger",
+      "plusVerre": "Ein Glas mehr",
+      "nuit": "Nacht",
+      "nuitNotee": "Nacht erfasst",
+      "nuitParDefaut": "Standardwert, bitte anpassen",
+      "moinsDemiHeure": "30 Minuten weniger",
+      "plusDemiHeure": "30 Minuten mehr",
+      "heures": "{{h}} Std.",
+      "heuresMinutes": "{{h}} Std. {{m}}",
+      "heuresN": "{{n}} Std.",
+      "humeur": "Stimmung",
+      "humeur1": "Sehr schlecht",
+      "humeur2": "Eher schlecht",
+      "humeur3": "Neutral",
+      "humeur4": "Eher gut",
+      "humeur5": "Sehr gut",
+      "energie": "Energie des Tages",
+      "kcalSur": "{{mange}} von {{vise}} kcal",
+      "proteines": "Eiweiß",
+      "glucides": "Kohlenhydrate",
+      "lipides": "Fett",
+      "gSur": "{{g}} / {{vise}} g",
+      "g": "{{g}} g",
+      "estimation": "Kohlenhydrate und Fett aus Kalorien und Eiweiß geschätzt.",
+      "repasDuJour": "Mahlzeiten des Tages",
+      "aucunRepasPrevu": "Für diesen Tag ist in Ihrer Woche keine Mahlzeit geplant.",
+      "mange": "Gegessen",
+      "kcalN": "{{n}} kcal",
+      "ajoute": "Hinzugefügt",
+      "repasLibre": "Freie Mahlzeit",
+      "retirer": "Entfernen",
+      "ajouterRepas": "Mahlzeit hinzufügen",
+      "fermer": "Schließen",
+      "depuisRecettes": "Rezepte",
+      "saisieRapide": "Schnelleingabe",
+      "chercherRecette": "Rezept suchen",
+      "rechercheAide": "Geben Sie mindestens zwei Buchstaben ein.",
+      "aucuneRecette": "Kein Rezept gefunden.",
+      "kcalProt": "{{kcal}} kcal · {{prot}} g Eiweiß",
+      "nomRepas": "Name der Mahlzeit",
+      "kcal": "Kalorien (kcal)",
+      "proteinesG": "Eiweiß (g)",
+      "ajouter": "Hinzufügen",
+      "seanceDuJour": "Training des Tages",
+      "seanceFaite": "Training erledigt",
+      "seanceFaiteMin": "Training erledigt, {{n}} Min.",
+      "seancePrevue": "Heute ist ein Training geplant.",
+      "repos": "Ruhetag, kein Training geplant.",
+      "marquerSeance": "Als erledigt markieren",
+      "annulerSeance": "Training zurücknehmen",
+      "ouvrirSeance": "Training öffnen",
+      "accompli": "Was erreicht wurde",
+      "acc_seance": "Training erledigt",
+      "accRepos": "Ruhetag eingehalten",
+      "accRepas": "Mahlzeiten eingehalten {{x}} von {{y}}",
+      "acc_eau": "Wasserziel erreicht",
+      "acc_pesee": "Gewogen",
+      "serieAide": "Ein Tag gilt mit mindestens 3 von 4 Häkchen als geschafft.",
+      "voirTableau": "Fortschrittsübersicht ansehen",
+      "tableau": "Fortschritt",
+      "retour": "Zurück",
+      "vueJour": "Tag",
+      "vueSemaine": "Woche",
+      "vueMois": "Monat",
+      "vueAnnee": "Jahr",
+      "g_poids": "Gewicht",
+      "g_kcal": "Gegessene Kalorien",
+      "g_seances": "Trainings",
+      "g_eau": "Wasser",
+      "g_sommeil": "Schlaf",
+      "seanceNon": "Kein Training",
+      "pasDePesee": "Keine Wägung in diesem Zeitraum.",
+      "tendanceAide": "Über 7 Tage geglättete Kurve, helle Punkte für die Tageswägungen.",
+      "moyenneKcal": "Durchschnitt {{n}} kcal",
+      "objectifTrait": "Die dünne Linie zeigt das Ziel.",
+      "moyenneVerres": "Durchschnitt {{n}} Gläser",
+      "moyenneHeures": "Durchschnitt {{n}} Std.",
+      "avantApres": "Vorher / nachher",
+      "avant": "Vorher",
+      "apres": "Nachher",
+      "vue_face": "Vorne",
+      "vue_profil": "Seite",
+      "vue_dos": "Rücken",
+      "sansPhoto": "Kein Foto",
+      "prendrePhoto": "Aufnehmen",
+      "choisirPhoto": "Auswählen",
+      "photoAide": "Das Foto des Tages wird auf diesem Gerät gespeichert. Lange drücken zum Entfernen.",
+      "photoRefuseeTitre": "Zugriff verweigert",
+      "photoRefusee": "Erlauben Sie den Zugriff in den Einstellungen Ihres Telefons.",
+      "photoErreurTitre": "Foto nicht gespeichert",
+      "photoErreur": "Bitte versuchen Sie es erneut.",
+      "retirerPhotoTitre": "Foto entfernen?",
+      "retirerPhoto": "Es wird von diesem Gerät gelöscht.",
+      "annuler": "Abbrechen",
+      "mesures": "Maße",
+      "ecart": "Differenz",
+      "m_poids": "Gewicht",
+      "m_tourTaille": "Taille",
+      "m_tourBras": "Oberarm",
+      "m_tourCuisse": "Oberschenkel",
+      "m_tourPoitrine": "Brust",
+      "m_tourHanches": "Hüfte",
+      "unites": "Gewicht in kg, Maße in cm.",
+      "enregistrer": "Speichern",
+      "saisirMesures": "Meine Maße eingeben",
+      "composerSemaineSportive": "Meine Sportwoche zusammenstellen",
+      "composition": "Wird zusammengestellt",
+      "verres_one": "{{n}} Glas",
+      "verres_other": "{{n}} Gläser",
+      "accRepasLibre_one": "{{n}} Mahlzeit erfasst",
+      "accRepasLibre_other": "{{n}} Mahlzeiten erfasst",
+      "serie_one": "erfolgreicher Tag in Folge",
+      "serie_other": "erfolgreiche Tage in Folge",
+      "seancesN_one": "{{n}} Training",
+      "seancesN_other": "{{n}} Trainings",
+      "cm": "cm"
+    },
+    "demander": {
+      "titre": "Fragen",
+      "placeholderRecettes": "z. B. Rezepte mit dem, was ich habe, leichtes Abendessen",
+      "placeholderMuscu": "z. B. Schultern ohne Geräte, 20 Minuten Training",
+      "envoyer": "Anfrage senden",
+      "chargement": "Ich suche für Sie...",
+      "erreur": "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+      "reessayer": "Erneut versuchen",
+      "voir": "Ansehen",
+      "ajoute": "Hinzugefügt",
+      "remplace": "Ersetzt",
+      "oui": "Ja, bestätigen",
+      "ajouterRepas": "Zu {{repas}} hinzufügen",
+      "remplacerRepas": "{{repas}} ersetzen",
+      "ajouterProgramme": "Zum Programm hinzufügen",
+      "ajouterSeance": "Zu meiner Einheit hinzufügen",
+      "remplacerExo": "In meinem Programm ersetzen",
+      "aLaPlaceDe": "Anstelle von {{exo}}",
+      "choisirRepas": "Wählen Sie die Mahlzeit, die ersetzt werden soll.",
+      "choisirSeance": "Wählen Sie die Einheit",
+      "pasDeRepas": "Ihre Woche enthält noch keine Mahlzeiten, die ersetzt werden können.",
+      "pasDeProgramme": "Erstellen Sie zuerst Ihr Programm, um Übungen hinzuzufügen.",
+      "jourPlein": "Diese Einheit ist voll (höchstens 15 Übungen).",
+      "manquants": "Fehlende Zutaten: {{n}}",
+      "toutPresent": "Alle Zutaten sind vorhanden",
+      "upsell": "Ausführliche Antworten mit Pearl One",
+      "seanceTitre": "Vorgeschlagene Einheit",
+      "duree": "Etwa {{min}} Minuten",
+      "series": "{{series}} Sätze à {{reps}}",
+      "seriesSec": "{{series}} Sätze à {{reps}} Sek.",
+      "confirmerExoAjouter": "{{exo}} zur Einheit {{seance}} hinzufügen?",
+      "confirmerExoRemplacer": "{{ancien}} in Ihrem Programm durch {{nouveau}} ersetzen?",
+      "confirmerSeance": "Diese Übungen zur Einheit {{seance}} hinzufügen?",
+      "note": {
+        "quota": "Ihr Kontingent an ausführlichen Antworten ist vorerst aufgebraucht. Hier ist die einfache Antwort.",
+        "hors": "Ausführliche Antworten sind im Moment nicht verfügbar. Hier ist die einfache Antwort."
+      },
+      "sug": {
+        "recettes1": "Rezepte mit dem, was ich habe",
+        "recettes2": "Ein leichtes Abendessen",
+        "recettes3": "Vegetarisch in 20 Min.",
+        "recettes4": "Abendessen am Donnerstag durch etwas Leichteres ersetzen",
+        "muscu1": "Schultern ohne Geräte",
+        "muscu2": "Training von 20 Minuten",
+        "muscu3": "Knieschmerzen, Kniebeugen ersetzen",
+        "muscu4": "Gesäß zu Hause"
+      },
+      "rep": {
+        "recettes": "Hier sind einige Ideen für Sie.",
+        "frigo": "Das können Sie mit dem kochen, was Sie haben, beginnend mit dem, wofür am wenigsten eingekauft werden muss.",
+        "frigoVide": "Ihr Kühlschrank ist im Moment leer. Fügen Sie Ihre Zutaten im Bereich für Vorhandenes hinzu oder nennen Sie sie in Ihrer Anfrage, zum Beispiel „Ich habe Reis und Zucchini“.",
+        "frigoRien": "Ich habe kein Rezept gefunden, das sich mit diesen Zutaten und wenigen Einkäufen zubereiten lässt.",
+        "remplacer": "Hier sind Ideen, um diese Mahlzeit zu ersetzen. Ohne Ihre Zustimmung ändert sich nichts.",
+        "ajouter": "Das schlage ich zum Hinzufügen zu Ihrer Woche vor. Ohne Ihre Zustimmung ändert sich nichts.",
+        "relache": "Genau das habe ich nicht gefunden. Hier sind ähnliche Ideen.",
+        "aucune": "Zu dieser Anfrage habe ich nichts gefunden. Versuchen Sie es mit anderen Wörtern.",
+        "sansSemaine": "Sie haben noch keine geplante Woche. Hier sind in der Zwischenzeit einige Rezepte.",
+        "aucunRepas": "An dieser Stelle Ihrer Woche habe ich keine änderbare Mahlzeit gefunden.",
+        "verrouille": "Diese Mahlzeit ist gesperrt. Entsperren Sie sie zuerst, um sie zu ersetzen.",
+        "exos": "Hier sind Übungen, die zu Ihrer Anfrage passen.",
+        "ajouterExo": "Hier sind Übungen, die Sie Ihrem Programm hinzufügen können.",
+        "seance": "Hier ist eine Einheit von etwa {{min}} Minuten.",
+        "variantes": "Diese Übung ist nicht in Ihrem Programm. Hier sind mögliche Varianten.",
+        "aucunExo": "Mit diesem Equipment habe ich keine Übung gefunden. Versuchen Sie anderes Equipment oder einen anderen Muskel.",
+        "rienARemplacer": "In Ihrem Programm habe ich keine Übung zum Ersetzen gefunden.",
+        "sansProgramme": "Sie haben noch kein Programm. Erstellen Sie eines, um Übungen ersetzen zu können.",
+        "aucunRemplacant": "Mit Ihrem Equipment habe ich keine passende Variante gefunden.",
+        "remplacerExo": "Diese Übungen schlage ich zum Ersetzen vor. Ohne Ihre Zustimmung ändert sich nichts.",
+        "nonCompris": "Ich habe Ihre Anfrage nicht verstanden. Versuchen Sie es mit ein paar Wörtern, zum Beispiel einem Muskel, einer Mahlzeit oder einer Dauer.",
+        "avertDouleur": "Vorsichtshalber vermeiden diese Vorschläge die schmerzende Stelle. Bei anhaltenden Schmerzen fragen Sie bitte medizinisches Fachpersonal um Rat."
+      },
+      "mots": {
+        "ajouter": "füge hinzu|hinzufügen|füge|setze",
+        "remplacer": "ersetze|ersetzen|tausche|wechsle|ändere",
+        "frigo": "kühlschrank|was ich habe|resteverwertung|vorrat",
+        "seance": "training|einheit|workout|trainingseinheit",
+        "douleur": "schmerz|schmerzen|verletzung|tut weh|weh",
+        "sansMateriel": "ohne geräte|ohne equipment|körpergewicht|ohne ausrüstung",
+        "maison": "zuhause|zu hause|daheim",
+        "salle": "fitnessstudio|studio|gym",
+        "rapide": "schnell|fix|rasch",
+        "leger": "leicht|leichter|leichte",
+        "economique": "günstig|billig|preiswert|budget",
+        "proteine": "eiweiß|protein|proteinreich|eiweissreich",
+        "demain": "morgen",
+        "aujourdhui": "heute",
+        "genou": "knie",
+        "epaule": "schulter|schultern",
+        "dos": "rücken|unterer rücken",
+        "poignet": "handgelenk|handgelenke",
+        "coude": "ellbogen|ellenbogen",
+        "cheville": "knöchel|sprunggelenk",
+        "minute": "min|minuten|minute",
+        "halteres": "hanteln|kurzhanteln|hantel",
+        "traction": "klimmzugstange",
+        "elastique": "widerstandsband|gummiband|fitnessband"
+      }
+    },
+    "personnes": {
+      "moi": "Ich",
+      "suivie": "Verfolgte Person",
+      "ajouter": "Person hinzufügen",
+      "ajouterTitre": "Wen möchten Sie verfolgen?",
+      "ajouterAide": "Wählen Sie eine Person aus Ihrem Haushalt oder fügen Sie eine neue hinzu. Ihr Tracking und ihr Muscu-Profil bleiben getrennt von Ihren.",
+      "nouvelle": "Neue Person",
+      "sansPrenom": "Person ohne Vornamen",
+      "prenom": "Vorname",
+      "prenomTitre": "Wie lautet der Vorname?",
+      "prenomAide": "Für das Verfolgen einer Person ist ein Vorname erforderlich.",
+      "prenomRequis": "Bitte geben Sie einen Vornamen ein.",
+      "valider": "Bestätigen",
+      "annuler": "Abbrechen",
+      "retour": "Zurück",
+      "erreurAjout": "Diese Person konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",
+      "erreurLimite": "Sie verfolgen bereits die in Ihrem Abonnement enthaltene Anzahl an Personen.",
+      "pearlOneTitre": "Verfolgen Sie eine 2. Person mit Pearl One",
+      "pearlOneTexte": "Mit Pearl One verfolgen Sie eine zweite Person Ihres Haushalts, mit eigenem Tracking und eigenem Muscu-Profil.",
+      "pearlOneBouton": "Pearl One entdecken",
+      "lectureTitre": "Tracking von {{prenom}} nur lesbar",
+      "lectureTexte": "Die Daten von {{prenom}} bleiben erhalten. Zum Bearbeiten ist Pearl One erforderlich.",
+      "poidsDe": "Gewicht von {{prenom}}",
+      "seanceDe": "Training von {{prenom}}",
+      "reinitTitre": "Tracking pro Person",
+      "reinitAide": "Löscht Tracking, Muscu-Profil, Programm und Einheiten nur einer Person.",
+      "reinitBouton": "Tracking von {{prenom}} zurücksetzen",
+      "reinitConfirmTitre": "Tracking von {{prenom}} zurücksetzen?",
+      "reinitConfirmTexte": "Tracking, Muscu-Profil, Programm und Einheiten von {{prenom}} werden gelöscht. Die anderen Personen und Ihr Haushalt bleiben unverändert. Dies kann nicht rückgängig gemacht werden.",
+      "reinitOk": "Zurücksetzen",
+      "reinitErreur": "Das Zurücksetzen konnte nicht durchgeführt werden. Bitte versuchen Sie es erneut.",
+      "reinitNote": "Eine zurückgesetzte weitere Person wird nicht mehr verfolgt; Sie können sie erneut hinzufügen."
+    },
+    "viral": {
+      "shareWeek": "Meine Woche teilen",
+      "weekTitle": "Meine Pearl-List-Woche",
+      "free": "freies Essen",
+      "weekKcal": "durchschnittlich {{kcal}} kcal pro Tag",
+      "weekPrice": "Etwa {{price}}",
+      "inviteTitle": "Freunde einladen",
+      "inviteHint": "Teilen Sie Ihren Pearl-Streets-Code mit Ihren Liebsten.",
+      "inviteCode": "Ihr Code",
+      "inviteGet": "Meinen Link erhalten",
+      "inviteShare": "Meinen Link teilen",
+      "inviteMsg": "Kommen Sie zu Pearl Streets mit meinem Code {{code}}: {{link}}",
+      "prShare": "Diesen Rekord teilen",
+      "prMsg": "Neuer Rekord bei {{exercise}}: {{set}}.",
+      "weekHeldShare": "Meine geschaffte Woche teilen",
+      "weekHeldMsg": "Woche geschafft: {{count}} Einheiten absolviert.",
+      "goalShare": "Mein erreichtes Ziel teilen",
+      "goalMsg": "Tagesziel erreicht!"
+    },
+    "formules": {
+      "titre": "Wählen Sie Ihr Pearl One Paket",
+      "intro": "Wählen Sie das Paket, das zu Ihnen passt.",
+      "raison": {
+        "personnes": "Eine weitere Person zu verfolgen gehört zu den Pearl One Paketen.",
+        "ia": "Der intelligente Assistent gehört zu den Pearl One Paketen.",
+        "photo": "Die Analyse Ihrer Fotos gehört zu den Pearl One Paketen.",
+        "sante": "Die verbundene Uhr und Waage gehören zu den Pearl One Paketen."
+      },
+      "recommandee": "Empfohlen",
+      "votreFormule": "Ihr Paket",
+      "moisCourt": "/Monat",
+      "puis": "Einführungspreis vor dem {{date}}, danach {{base}}.",
+      "garantie": "Preis garantiert für {{duree}}.",
+      "dureeAns_one": "{{count}} Jahr",
+      "dureeAns_other": "{{count}} Jahre",
+      "dureeMois_one": "{{count}} Monat",
+      "dureeMois_other": "{{count}} Monate",
+      "choisir": "{{nom}} wählen",
+      "voir": "Pakete ansehen",
+      "comparer": "Alles vergleichen",
+      "reduire": "Weniger anzeigen",
+      "chargement": "Pakete werden geladen",
+      "erreur": "Die Pakete konnten nicht geladen werden. Sie finden sie auf der Website.",
+      "paiement": "Die Zahlung erfolgt auf der Website von Pearl Streets, mit demselben Konto.",
+      "av": {
+        "personnes": "Verfolgte Personen: {{n}}",
+        "ia": "Intelligenter Assistent inklusive",
+        "livraison": "Kostenlose Lieferungen pro Monat: {{n}}",
+        "xp": "XP-Cashback x{{n}}",
+        "avantPremiere": "Angebote vorab",
+        "avantPremiereH": "Angebote vorab, {{n}} Std. Vorsprung",
+        "sejourMois": "Pearl Séjour: {{n}} pro Monat",
+        "sejourJour": "Pearl Séjour: {{n}} pro Tag",
+        "sante": "Verbundene Uhr und Waage",
+        "reduction": "Mitgliederrabatt in Geschäften",
+        "rencontres": "Pearl Meet, Begegnungen"
+      }
     }
   },
   "counts": {
@@ -3420,7 +3971,15 @@
     "chatPlaceholder": "Ihre Nachricht",
     "chatEnvoyer": "Senden",
     "chatErreur": "Der Chat antwortet gerade nicht. Sie können uns eine E-Mail schreiben.",
-    "chatConnexion": "Melden Sie sich an, um mit uns zu chatten, oder schreiben Sie uns eine E-Mail."
+    "chatConnexion": "Melden Sie sich an, um mit uns zu chatten, oder schreiben Sie uns eine E-Mail.",
+    "livraisonUniquement": "{{boutique}}: nur Lieferung",
+    "retraitUniquement": "{{boutique}}: nur Abholung im Geschäft",
+    "surPlaceUniquement": "{{boutique}}: nur vor Ort",
+    "calculEnCours": "Wird berechnet",
+    "fraisEtapeSuivante": "Gebühren werden im nächsten Schritt berechnet",
+    "horairesIndicatifs": "Unverbindliche Zeiten, das Geschäft bestätigt sie Ihnen.",
+    "aucunCreneauCommun": "An diesem Tag gibt es kein gemeinsames Zeitfenster. Bitte wählen Sie einen anderen Tag oder teilen Sie die Bestellung auf.",
+    "paiementDansApp": "Zahlung in der App verfügbar"
   },
   "rayons": {
     "titre": "Regale",
@@ -3442,5 +4001,124 @@
     "epuise": "Ausverkauft",
     "ajouterProduits": "Produkte hinzufügen",
     "listeMagique": "Ihre magische Liste"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Liegestütze auf den Knien",
+      "tip": "Hände unter den Schultern, Körper in einer Linie von den Knien bis zum Kopf. Senken Sie die Brust nah zum Boden, ohne ins Hohlkreuz zu fallen."
+    },
+    "pompes-declinees": {
+      "name": "Liegestütze mit erhöhten Füßen",
+      "tip": "Füße auf einer Bank oder einem Stuhl, Körper gerade. Gehen Sie nach unten und halten Sie die Ellbogen in 45° zum Oberkörper."
+    },
+    "pompes-archer": {
+      "name": "Bogenschützen-Liegestütze",
+      "tip": "Hände weit auseinander, gehen Sie zu einer Seite nach unten, während der andere Arm gestreckt bleibt. Wechseln Sie die Seiten."
+    },
+    "dips-banc-tendu": {
+      "name": "Bankdips mit gestreckten Beinen",
+      "tip": "Hände auf der Bank, Beine gestreckt vor Ihnen. Gehen Sie bis 90° in den Ellbogen nach unten, ohne die Schultern hochzuziehen."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bulgarische Kniebeuge mit Körpergewicht",
+      "tip": "Hinterer Fuß auf einer Bank, senken Sie sich senkrecht ab. Halten Sie den Oberkörper aufrecht und das vordere Knie in Linie mit dem Fuß."
+    },
+    "pistol-assiste": {
+      "name": "Einbeinige Kniebeuge mit Hilfe",
+      "tip": "Halten Sie sich an einer Stütze fest und gehen Sie auf einem Bein nach unten, das andere Bein gestreckt vor Ihnen. Drücken Sie sich über die Ferse hoch."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamischer Unterarmstütz",
+      "tip": "Im Stütz auf den Händen berühren Sie erst die eine, dann die andere Schulter, ohne das Becken zu schwingen."
+    },
+    "tractions-elastique": {
+      "name": "Klimmzüge mit Band",
+      "tip": "Ein Band unter den Füßen oder Knien hilft Ihnen nach oben. Ziehen Sie das Kinn über die Stange, ohne zu schwingen."
+    },
+    "tractions-negatives": {
+      "name": "Negative Klimmzüge",
+      "tip": "Springen Sie nach oben und lassen Sie sich dann so langsam wie möglich in 4 bis 5 Sekunden ab, bis die Arme gestreckt sind."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Pike-Liegestütze mit erhöhten Füßen",
+      "tip": "Füße auf einer Bank, Hüfte hoch. Senken Sie den Kopf zwischen die Hände und drücken Sie sich wieder hoch."
+    },
+    "mollets-une-jambe": {
+      "name": "Einbeiniges Wadenheben",
+      "tip": "Stehen Sie auf einem Fuß, heben Sie sich so hoch wie möglich auf die Zehenspitzen und senken Sie sich langsam ab. Halten Sie sich fest."
+    }
+  },
+  "drive": {
+    "titre": "Drive",
+    "sousTitre": "Ohne auszusteigen",
+    "vehiculeTitre": "Ihr Fahrzeug",
+    "vehiculeAide": "Das Geschäft bringt Ihnen die Bestellung zum Auto.",
+    "vehicule": "Fahrzeug",
+    "vehiculeExemple": "Grauer Clio",
+    "plaque": "Kennzeichen",
+    "place": "Parkplatz",
+    "placeFacultative": "Optional",
+    "placeN": "Parkplatz {{place}}",
+    "vehiculeRequis": "Geben Sie Fahrzeug und Kennzeichen an, damit das Geschäft Sie findet.",
+    "indisponible": "Dieses Geschäft bietet kein Drive mehr an. Ihre Bestellung ist wieder auf Abholung im Geschäft gestellt, Sie können sie erneut bestätigen.",
+    "arriveTitre": "Drive",
+    "arriveBouton": "Ich bin da",
+    "arriveConfirmation": "Dem Geschäft mitteilen, dass Sie angekommen sind?",
+    "arriveEchec": "Das Geschäft konnte nicht benachrichtigt werden. Bitte versuchen Sie es gleich noch einmal.",
+    "boutiquePrevenue": "Das Geschäft ist benachrichtigt"
+  },
+  "photo": {
+    "aVerifier": "Prüfen",
+    "abonnementBouton": "Pearl One entdecken",
+    "abonnementFrigo": "Mit Pearl One genügt ein Foto Ihres Kühlschranks, um Ihre Zutaten zu erkennen und Rezepte zu finden.",
+    "abonnementRepas": "Mit Pearl One genügt ein Foto Ihrer Mahlzeit, um Lebensmittel, Kalorien und die Qualität der Mahlzeit zu schätzen.",
+    "abonnementTitre": "Automatische Analyse mit Pearl One",
+    "aideFrigo": "Fotografieren Sie das Innere Ihres Kühlschranks oder Vorratsschranks. Sie können die Liste korrigieren, bevor Sie nach Rezepten suchen.",
+    "aideRepas": "Fotografieren Sie Ihren Teller. Sie können die Mengen korrigieren, bevor Sie ihn zu den heutigen Mahlzeiten hinzufügen.",
+    "ajouterFrigo": "Zu meinem Kühlschrank hinzufügen",
+    "ajouterIngredient": "Zutat hinzufügen",
+    "ajouterRepas": "Zu den heutigen Mahlzeiten hinzufügen",
+    "analyse": "Ihr Foto wird analysiert...",
+    "appareil": "Kamera",
+    "aucunAliment": "Es wurden keine Lebensmittel erkannt. Sie können Ihre Mahlzeit von Hand eingeben.",
+    "aucunIngredient": "Keine Zutat erkannt. Fügen Sie sie von Hand hinzu.",
+    "confidentialite": "Das Foto dient nur der Analyse und wird nicht gespeichert.",
+    "erreur": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+    "estimation": "Dies ist eine Schätzung zur Kontrolle, Sie können die Werte korrigieren.",
+    "frigoAjoute": "Zu Ihrem Kühlschrank hinzugefügt",
+    "frigoBouton": "Meinen Kühlschrank fotografieren",
+    "g": "g",
+    "galerie": "Galerie",
+    "grammesDe": "Gramm von {{nom}}",
+    "imageInvalide": "Dieses Bild kann nicht analysiert werden. Versuchen Sie es mit einem anderen Foto.",
+    "inconnus": "Einige Zutaten sind nicht im Katalog und werden bei der Suche ignoriert.",
+    "indisponible": "Die Fotoanalyse ist im Moment nicht verfügbar. Sie können Ihre Mahlzeit von Hand eingeben oder es später erneut versuchen.",
+    "kcal": "kcal",
+    "kcalDe": "Kalorien von {{nom}}",
+    "nomIngredient": "Zutat",
+    "nonConnecte": "Melden Sie sich bei Ihrem Pearl-Streets-Konto an, um ein Foto zu analysieren.",
+    "noteSur10": "{{n}} von 10",
+    "permission": "Pearl List hat keinen Zugriff auf die Kamera oder Ihre Fotos. Sie können dies in den Einstellungen Ihres Telefons erlauben.",
+    "qualite": "Qualität der Mahlzeit",
+    "quota": "Sie haben das Tageslimit von 20 Fotos erreicht. Morgen können Sie weitere senden, und die manuelle Eingabe bleibt möglich.",
+    "reessayer": "Erneut versuchen",
+    "refaire": "Neues Foto",
+    "refusFrigo": "Dieses Foto scheint keinen Kühlschrank und keine Zutaten zu zeigen.",
+    "refusRepas": "Dieses Foto scheint keine Mahlzeit zu zeigen.",
+    "reprendre": "Neues Foto aufnehmen",
+    "reglages": "Einstellungen öffnen",
+    "repasBouton": "Meine Mahlzeit fotografieren",
+    "reseau": "Verbindung nicht möglich. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+    "retirerAliment": "{{nom}} entfernen",
+    "retirerIngredient": "{{nom}} entfernen",
+    "saisieManuelle": "Von Hand eingeben",
+    "titreFrigo": "Foto meines Kühlschranks",
+    "titreParDefaut": "Fotografierte Mahlzeit",
+    "titreRepas": "Foto meiner Mahlzeit",
+    "total": "Gesamt",
+    "totalKcal": "{{n}} kcal",
+    "totalMacros": "{{prot}} g Eiweiß, {{gluc}} g Kohlenhydrate, {{lip}} g Fett",
+    "tropLourde": "Dieses Foto ist zu groß (maximal 4 MB). Wählen Sie ein kleineres.",
+    "trouverRecettes": "Rezepte finden"
   }
 }

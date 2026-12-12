@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'bandeja-paisa-adaptee-haricots-rouges-porc-croustillant-plantain',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1150, protein: 55, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1320, protein: 54, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
-    ing: 'haricots-rouges 500 g, poitrine-porc 400 g, boeuf-hache 400 g, chorizo 150 g, riz 300 g, oeuf 4 u, plantain 500 g, avocat 2 u, tomate 250 g, oignon 200 g, ail 3 u, cumin 1 cc, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc',
+    ing: 'haricots-rouges 400 g, poitrine-porc 250 g, boeuf-hache 250 g, chorizo 100 g, riz 250 g, oeuf 4 u, plantain 400 g, avocat 2 u, tomate 250 g, oignon 200 g, ail 3 u, cumin 1 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'feu'], 1: [1500, 'feu'], 2: [480, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: ['Bandeja paisa adaptée aux haricots rouges, porc croustillant et plantain',
@@ -163,9 +163,9 @@ module.exports = [
   },
   {
     id: 'sancocho-colombien-poulet-plantain-manioc-mais',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1340, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1240, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
-    ing: 'cuisse-poulet 1000 g, plantain 400 g, manioc 500 g, epi-mais 2 u, pomme-de-terre 400 g, oignon 150 g, oignon-nouveau 100 g, ail 3 u, tomate 200 g, cumin 1 cc, coriandre 50 g, riz 250 g, avocat 2 u, citron-vert 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
+    ing: 'cuisse-poulet 800 g, plantain 400 g, manioc 500 g, epi-mais 2 u, pomme-de-terre 400 g, oignon 150 g, oignon-nouveau 100 g, ail 3 u, tomate 200 g, cumin 1 cc, coriandre 50 g, riz 200 g, avocat 1 u, citron-vert 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [1800, 'feu'] },
     t: {
       fr: ['Sancocho colombien au poulet, plantain, manioc et maïs',

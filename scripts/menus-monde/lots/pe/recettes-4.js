@@ -237,9 +237,9 @@ module.exports = [
   },
   {
     id: 'pan-con-chicharron-porc-croustillant-patate-douce-salsa-criolla',
-    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 780, protein: 32, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 1150, protein: 48, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'poitrine-porc 800 g, sel 2 cc, ail 3 u, cumin 0.5 cc, patate-douce 500 g, huile-tournesol 300 ml, oignon-rouge 200 g, citron-vert 2 u, piment-frais 1 u, coriandre 10 g, baguette 2 u',
+    ing: 'poitrine-porc 800 g, sel 2 cc, ail 3 u, cumin 0.5 cc, patate-douce 500 g, huile-tournesol 4 cs, oignon-rouge 200 g, citron-vert 2 u, piment-frais 1 u, coriandre 10 g, baguette 2 u',
     timers: { 0: [3600, 'feu'], 1: [900, 'feu'] },
     t: {
       fr: ['Pan con chicharrón, porc croustillant, patate douce et salsa criolla',

@@ -108,3 +108,12 @@ export async function flushPendingPhotos() {
   enCours = false;
   return liste;
 }
+
+/** Nombre de photos de recettes encore seulement sur l'appareil (pas encore envoyées au compte). */
+export async function countPendingPhotos() {
+  try {
+    return photosToUpload(await loadMyRecipes()).length;
+  } catch {
+    return 0;
+  }
+}

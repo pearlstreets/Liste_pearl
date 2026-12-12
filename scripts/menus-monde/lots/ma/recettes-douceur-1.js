@@ -79,7 +79,7 @@ module.exports = [
     id: 'briouates-sucrees-miel-farce-amande-fleur-oranger',
     course: 'dessert', timeMin: 50, difficulty: 2, kcal: 460, protein: 9, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['batch'],
-    ing: 'feuille-brick 8 u, amande-poudre 200 g, sucre 80 g, beurre 60 g, eau-fleur-oranger 2 cs, cannelle 0.5 cc, miel 250 g, huile-tournesol 300 ml, sesame 1 cs',
+    ing: 'feuille-brick 8 u, amande-poudre 200 g, sucre 80 g, beurre 60 g, eau-fleur-oranger 2 cs, cannelle 0.5 cc, miel 250 g, huile-tournesol 3 cs, sesame 1 cs',
     timers: { 2: [300, 'feu'] },
     t: {
       fr: ["Briouates sucrées au miel, farcies d'amande et fleur d'oranger",
@@ -153,7 +153,7 @@ module.exports = [
     id: 'jaouhara-pastilla-au-lait-amandes-fleur-oranger',
     course: 'dessert', timeMin: 40, difficulty: 2, kcal: 420, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'feuille-brick 6 u, lait 750 ml, maizena 4 cs, sucre 90 g, eau-fleur-oranger 2 cs, amande-effilee 80 g, huile-tournesol 200 ml, cannelle 0.5 cc',
+    ing: 'feuille-brick 6 u, lait 750 ml, maizena 4 cs, sucre 90 g, eau-fleur-oranger 2 cs, amande-effilee 80 g, huile-tournesol 3 cs, cannelle 0.5 cc',
     timers: { 0: [480, 'feu'] },
     t: {
       fr: ["Jaouhara, pastilla au lait aux amandes et à la fleur d'oranger",

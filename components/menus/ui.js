@@ -1,4 +1,5 @@
-// Petits composants communs aux écrans Menus.
+// Petits composants communs aux écrans Menus (socle visuel : voir le guide lot4-socle).
+// Noms français = nouvelle API ; anciens noms (PrimaryButton, SectionTitle, Empty...) gardés en alias.
 import React, { memo } from 'react';
 import {
   View,
@@ -10,7 +11,11 @@ import {
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, ESPACE, RAYON, TYPO, ETATS } from '../ui/marche';
+import { Squelette, SqueletteLignes } from '../ui/Squelette';
+
+// Toast : import direct depuis components/ui/Toast (dépend des marges système, donc non ré-exporté ici).
+export { Squelette, SqueletteLignes };
 
 export const Chip = memo(function Chip({ label, on, onPress, icon, small }) {
   return (
@@ -40,6 +45,8 @@ export const Chip = memo(function Chip({ label, on, onPress, icon, small }) {
   );
 });
 
+// Bouton : primaire (noir plein), secondaire (blanc bordé, `soft` ou variant="secondaire"),
+// discret (sans fond, variant="discret"). Hauteur 50 (44 minimum garanti), libellé réduit plutôt que coupé.
 export const PrimaryButton = memo(function PrimaryButton({
   label,
   onPress,
@@ -48,30 +55,36 @@ export const PrimaryButton = memo(function PrimaryButton({
   loading,
   style,
   soft,
+  variant,
+  accessibilityLabel,
 }) {
   const off = disabled || loading;
+  const v = variant || (soft ? 'secondaire' : 'primaire');
+  const plein = v === 'primaire';
+  const fond = v === 'primaire' ? s.btnOn : v === 'secondaire' ? s.btnSoft : s.btnDiscret;
   return (
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={off ? undefined : onPress}
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!off }}
-      style={[s.btn, soft ? s.btnSoft : s.btnOn, off && { opacity: 0.55 }, style]}
+      accessibilityLabel={accessibilityLabel || label}
+      accessibilityState={{ disabled: !!off, busy: !!loading }}
+      style={[s.btn, fond, off && { opacity: 0.55 }, style]}
     >
       {loading ? (
-        <ActivityIndicator color={soft ? T.brand : '#fff'} />
+        <ActivityIndicator color={plein ? '#fff' : T.ink} />
       ) : (
         <>
           {icon ? (
             <Ionicons
               name={icon}
               size={19}
-              color={soft ? T.brand : '#fff'}
+              color={plein ? '#fff' : T.ink}
               style={{ marginRight: 8 }}
             />
           ) : null}
           <Text
-            style={[s.btnTxt, soft && { color: T.ink }]}
+            style={[s.btnTxt, !plein && { color: T.ink }]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.75}
@@ -84,12 +97,16 @@ export const PrimaryButton = memo(function PrimaryButton({
   );
 });
 
+export const Bouton = PrimaryButton;
+
 export const GhostButton = memo(function GhostButton({ label, onPress, icon, danger }) {
   return (
     <TouchableOpacity
       activeOpacity={0.7}
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={{ top: 2, bottom: 2, left: 4, right: 4 }}
       style={s.ghost}
     >
       {icon ? (
@@ -155,7 +172,8 @@ export const Stepper = memo(function Stepper({
         onPress={() => onChange(Math.max(min, v - step))}
         style={[s.stepBtn, compact && s.stepBtnC, v <= min && { opacity: 0.4 }]}
         disabled={v <= min}
-        hitSlop={6}
+        hitSlop={compact ? 8 : 6}
+        accessibilityRole="button"
         accessibilityLabel="-"
       >
         <Ionicons name="remove" size={17} color={T.ink} />
@@ -165,7 +183,8 @@ export const Stepper = memo(function Stepper({
         onPress={() => onChange(Math.min(max, v + step))}
         style={[s.stepBtn, compact && s.stepBtnC, v >= max && { opacity: 0.4 }]}
         disabled={v >= max}
-        hitSlop={6}
+        hitSlop={compact ? 8 : 6}
+        accessibilityRole="button"
         accessibilityLabel="+"
       >
         <Ionicons name="add" size={17} color={T.ink} />
@@ -192,7 +211,7 @@ export const Field = React.forwardRef(function Field(props, ref) {
 
 export const SectionTitle = memo(function SectionTitle({ title, hint, right }) {
   return (
-    <View style={s.sectionRow}>
+    <View style={s.sectionRow} accessibilityRole="header">
       <View style={{ flex: 1 }}>
         <Text style={s.sectionTitle}>{title}</Text>
         {hint ? <Text style={s.sectionHint}>{hint}</Text> : null}
@@ -202,11 +221,13 @@ export const SectionTitle = memo(function SectionTitle({ title, hint, right }) {
   );
 });
 
+export const EnteteSection = SectionTitle;
+
 export const Empty = memo(function Empty({ icon = 'restaurant-outline', title, text, action }) {
   return (
     <View style={s.empty}>
       <View style={s.emptyBubble}>
-        <Ionicons name={icon} size={36} color={T.brandDark} />
+        <Ionicons name={icon} size={30} color={T.brandDark} />
       </View>
       <Text style={s.emptyTitle}>{title}</Text>
       {text ? <Text style={s.emptyText}>{text}</Text> : null}
@@ -215,9 +236,11 @@ export const Empty = memo(function Empty({ icon = 'restaurant-outline', title, t
   );
 });
 
+export const EtatVide = Empty;
+
 export const Loading = memo(function Loading({ label }) {
   return (
-    <View style={s.empty}>
+    <View style={s.empty} accessibilityRole="progressbar" accessibilityState={{ busy: true }}>
       <ActivityIndicator size="large" color={T.brand} />
       {label ? <Text style={[s.emptyText, { marginTop: 14 }]}>{label}</Text> : null}
     </View>
@@ -226,11 +249,16 @@ export const Loading = memo(function Loading({ label }) {
 
 export const ErrorBox = memo(function ErrorBox({ text, onRetry, retryLabel }) {
   return (
-    <View style={s.errBox}>
+    <View style={s.errBox} accessibilityRole="alert">
       <Ionicons name="alert-circle" size={20} color={T.danger} />
       <Text style={s.errTxt}>{text}</Text>
       {onRetry ? (
-        <TouchableOpacity onPress={onRetry}>
+        <TouchableOpacity
+          onPress={onRetry}
+          accessibilityRole="button"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={s.errRetry}
+        >
           <Text
             style={[s.errTxt, { color: T.ink, fontWeight: '700', textDecorationLine: 'underline' }]}
           >
@@ -242,7 +270,89 @@ export const ErrorBox = memo(function ErrorBox({ text, onRetry, retryLabel }) {
   );
 });
 
+// Carte : fond blanc, contour fin, sans ombre. `compact` réduit le remplissage ; `onPress` la rend touchable.
+export const Carte = memo(function Carte({ children, onPress, compact, style, accessibilityLabel }) {
+  const base = [s.carte, compact && s.carteCompacte, style];
+  if (!onPress) return <View style={base}>{children}</View>;
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={base}
+    >
+      {children}
+    </TouchableOpacity>
+  );
+});
+
+// Pastille d'état : neutre, succes, alerte, erreur, info, accent (texte AA sur fond doux), `plein` = noire.
+export const Pastille = memo(function Pastille({ label, ton = 'neutre', icon, plein, style }) {
+  const c = plein
+    ? { texte: '#fff', fond: MARCHE.noir }
+    : ton === 'neutre'
+      ? { texte: T.muted, fond: T.subtle }
+      : ton === 'accent'
+        ? { texte: MARCHE.terraDark, fond: MARCHE.terraSoft }
+        : ETATS[ton] || ETATS.info;
+  return (
+    <View style={[s.pastille, { backgroundColor: c.fond }, style]}>
+      {icon ? <Ionicons name={icon} size={12} color={c.texte} style={{ marginRight: 4 }} /> : null}
+      <Text style={[s.pastilleTxt, { color: c.texte }]} numberOfLines={1}>
+        {label}
+      </Text>
+    </View>
+  );
+});
+
+// Ligne d'information : icône, libellé (gauche), valeur (droite). Touchable (44 px) quand `onPress` est donné.
+export const LigneInfo = memo(function LigneInfo({ icon, label, value, onPress, danger, last }) {
+  const Cmp = onPress ? TouchableOpacity : View;
+  return (
+    <Cmp
+      {...(onPress ? { onPress, activeOpacity: 0.7, accessibilityRole: 'button' } : null)}
+      accessibilityLabel={value != null && value !== '' ? `${label} ${value}` : label}
+      style={[s.ligne, !last && s.ligneSep]}
+    >
+      {icon ? <Ionicons name={icon} size={18} color={danger ? T.danger : T.muted} style={{ marginRight: ESPACE.m }} /> : null}
+      <Text style={[s.ligneLabel, danger && { color: T.danger }]} numberOfLines={2}>
+        {label}
+      </Text>
+      {value != null && value !== '' ? (
+        <Text style={s.ligneValeur} numberOfLines={1}>
+          {value}
+        </Text>
+      ) : null}
+      {onPress ? <Ionicons name="chevron-forward" size={16} color={T.faint} style={{ marginLeft: ESPACE.s }} /> : null}
+    </Cmp>
+  );
+});
+
 const s = StyleSheet.create({
+  carte: {
+    backgroundColor: T.card,
+    borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: T.border,
+    padding: ESPACE.l,
+    marginBottom: ESPACE.m,
+  },
+  carteCompacte: { padding: ESPACE.m, marginBottom: ESPACE.s },
+  pastille: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    height: 24,
+    paddingHorizontal: ESPACE.s + 2,
+    borderRadius: RAYON.pilule,
+  },
+  pastilleTxt: { fontSize: 12, fontWeight: '700', flexShrink: 1 },
+  ligne: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingVertical: ESPACE.s },
+  ligneSep: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: T.border },
+  ligneLabel: { ...TYPO.corps, color: T.ink, flex: 1 },
+  ligneValeur: { ...TYPO.corpsGras, color: T.muted, marginLeft: ESPACE.s, maxWidth: '50%' },
+  errRetry: { minHeight: 32, justifyContent: 'center', marginLeft: ESPACE.s },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -256,7 +366,7 @@ const s = StyleSheet.create({
     marginBottom: 8,
   },
   chipSmall: { paddingHorizontal: 11, height: 32 },
-  chipOn: { backgroundColor: MARCHE.vert, borderColor: MARCHE.vert },
+  chipOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   chipOff: { backgroundColor: '#fff', borderColor: T.border },
   chipTxt: { fontSize: 14, fontWeight: '600', color: T.ink },
   btn: {
@@ -267,7 +377,8 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnOn: { backgroundColor: MARCHE.vert, ...T.shadowSm },
+  btnOn: { backgroundColor: MARCHE.noir },
+  btnDiscret: { backgroundColor: 'transparent' },
   btnSoft: { backgroundColor: '#fff', borderWidth: 1, borderColor: T.borderInput },
   // flexShrink : le libellé reste dans la marge intérieure (réduit par adjustsFontSizeToFit) au lieu de déborder.
   btnTxt: { color: '#fff', fontSize: 16, fontWeight: '600', flexShrink: 1 },
@@ -290,7 +401,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   // Variante compacte (cartes de Ma semaine) : laisse la place au libellé « Remplacer ».
-  stepBtnC: { width: 30, height: 30, borderRadius: 15 },
+  stepBtnC: { width: 32, height: 32, borderRadius: 16 },
   stepValC: { minWidth: 24, marginHorizontal: 4, lineHeight: 30, fontSize: 15 },
   stepVal: { minWidth: 44, marginHorizontal: 8, textAlign: 'center', fontSize: 16, lineHeight: 34, fontWeight: '600', fontVariant: ['tabular-nums'], color: T.ink },
   input: {
@@ -304,7 +415,7 @@ const s = StyleSheet.create({
     fontSize: 16,
     color: T.ink,
   },
-  sectionRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: 24, marginBottom: 12 },
+  sectionRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: ESPACE.xl, marginBottom: ESPACE.m },
   sectionTitle: { fontFamily: SERIF, fontSize: 20, fontWeight: '600', color: T.ink },
   sectionHint: { fontSize: 13, color: T.muted, marginTop: 2 },
   empty: {
@@ -313,17 +424,17 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 28,
-    paddingVertical: 40,
+    paddingVertical: 32,
   },
   emptyBubble: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     backgroundColor: '#fff',
     borderWidth: 1, borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 18,
+    marginBottom: 14,
   },
   emptyTitle: {
     fontFamily: SERIF,

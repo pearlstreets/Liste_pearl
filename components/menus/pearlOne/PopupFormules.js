@@ -1,0 +1,361 @@
+// Pop-up de proposition d'abonnement Pearl One : trois formules en onglets (la formule du milieu mise en avant), prix en grand,
+// prix ensuite et garantie en petit, avantages clés, « Tout comparer » repliable, et un bouton qui ouvre la page d'abonnement du site
+// (paiement sur le site, même compte). Ouvert par ouvrirPopupFormules(raison) depuis une fonction réservée.
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ActivityIndicator,
+  AppState,
+  DeviceEventEmitter,
+  Linking,
+  StyleSheet,
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Ionicons } from '../../ui/IoniconsSens';
+import { T, SERIF, TAILLES } from '../theme';
+import useT from '../useT';
+import Feuille from '../demander/Feuille';
+import {
+  OUVRIR_POPUP_FORMULES,
+  URL_ABONNEMENT,
+  urlFormule,
+  chargerFormules,
+  lireDroitsPearlOne,
+} from '../../../services/pearlOne';
+import {
+  formaterPrix,
+  formaterDate,
+  dureeGarantie,
+  lignesAvantages,
+  formuleRecommandee,
+} from './formulesLogique';
+
+const RAISONS = ['personnes', 'ia', 'photo', 'sante'];
+
+const ouvrirUrl = (url) => {
+  Promise.resolve()
+    .then(() => Linking.openURL(url))
+    .catch(() => null);
+};
+
+const MAX_CLES = 6; // avantages cités sous le prix : le reste est dans « Tout comparer »
+
+function Coche({ l, t }) {
+  return (
+    <View style={s.ligne}>
+      <Ionicons name="checkmark" size={15} color={T.ink} style={s.coche} />
+      <Text style={s.ligneTxt}>{t(`formules.av.${l.cle}`, l.params)}</Text>
+    </View>
+  );
+}
+
+/** Formule choisie : prix en grand, prix ensuite et garantie en petit, 5 avantages clés. */
+const Detail = memo(function Detail({ f, langue, t, recommandee, actuelle }) {
+  const duree = dureeGarantie(f.garantieMois);
+  const lancement = f.lancementActif && f.prixBase > f.prix;
+  const date = lancement ? formaterDate(f.lancementJusquAu, langue) : '';
+  const mois = t('formules.moisCourt');
+  const lignes = lignesAvantages(f.avantages, langue).slice(0, MAX_CLES);
+  const garantie = duree
+    ? t('formules.garantie', { duree: t(`formules.${duree.cle}`, { count: duree.count }) })
+    : '';
+  return (
+    <View style={s.detail} accessibilityRole="tabpanel">
+      <View style={s.entete}>
+        <Text style={s.nom} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+          {f.nom}
+        </Text>
+        {actuelle ? (
+          <View style={s.badge}>
+            <Text style={s.badgeTxt}>{t('formules.votreFormule')}</Text>
+          </View>
+        ) : recommandee ? (
+          <View style={[s.badge, s.badgeNoir]}>
+            <Text style={[s.badgeTxt, { color: '#fff' }]}>{t('formules.recommandee')}</Text>
+          </View>
+        ) : null}
+      </View>
+      <View style={s.prixLigne}>
+        <Text style={s.prix} maxFontSizeMultiplier={1.2}>
+          {formaterPrix(f.prix, langue)}
+        </Text>
+        <Text style={s.mois}>{mois}</Text>
+      </View>
+      {lancement ? (
+        <Text style={s.note}>
+          {t('formules.puis', { base: `${formaterPrix(f.prixBase, langue)}${mois}`, date })}
+        </Text>
+      ) : null}
+      {garantie ? <Text style={s.note}>{garantie}</Text> : null}
+      <View style={s.liste}>
+        {lignes.map((l) => (
+          <Coche key={l.cle} l={l} t={t} />
+        ))}
+      </View>
+    </View>
+  );
+});
+
+/** « Tout comparer » : tous les avantages de chaque formule. */
+const Comparaison = memo(function Comparaison({ formules, langue, t }) {
+  const mois = t('formules.moisCourt');
+  return (
+    <View style={s.compare}>
+      {formules.map((f) => (
+        <View key={f.code} style={s.compareBloc}>
+          <Text style={s.compareNom}>
+            {f.nom}
+            <Text style={s.compareMois}>{`  ${formaterPrix(f.prix, langue)}${mois}`}</Text>
+          </Text>
+          {lignesAvantages(f.avantages, langue).map((l) => (
+            <Coche key={l.cle} l={l} t={t} />
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+});
+
+/** Contenu et feuille. `raison` : pourquoi le pop-up s'ouvre (phrase d'introduction). */
+export function PopupFormules({ visible, raison, onClose }) {
+  const t = useT();
+  const { i18n } = useTranslation();
+  const langue = (i18n && i18n.language) || 'fr';
+  const [formules, setFormules] = useState(null); // null = chargement
+  const [actuelle, setActuelle] = useState(null);
+  const [code, setCode] = useState(null);
+  const [tout, setTout] = useState(false);
+
+  useEffect(() => {
+    if (!visible) return undefined;
+    let vivant = true;
+    setFormules(null);
+    setTout(false);
+    chargerFormules()
+      .then((l) => {
+        if (!vivant) return;
+        setFormules(l);
+        setCode((c) => (c && l.some((f) => f.code === c) ? c : formuleRecommandee(l)));
+      })
+      .catch(() => vivant && setFormules([]));
+    lireDroitsPearlOne()
+      .then((d) => vivant && setActuelle(d && d.membre ? d.formule : null))
+      .catch(() => null);
+    return () => {
+      vivant = false;
+    };
+  }, [visible]);
+
+  const reco = useMemo(() => formuleRecommandee(formules), [formules]);
+  const choisie = formules && formules.find((f) => f.code === code);
+  const intro = RAISONS.includes(raison) ? t(`formules.raison.${raison}`) : t('formules.intro');
+  const liste = formules || [];
+
+  const valider = useCallback(() => {
+    ouvrirUrl(choisie ? urlFormule(choisie.code) : URL_ABONNEMENT);
+  }, [choisie]);
+
+  const pied = (
+    <View style={s.pied}>
+      {formules && formules.length && choisie ? (
+        <TouchableOpacity
+          onPress={choisie.code === actuelle ? undefined : valider}
+          activeOpacity={0.85}
+          accessibilityRole="button"
+          accessibilityLabel={t('formules.choisir', { nom: choisie.nom })}
+          accessibilityState={{ disabled: choisie.code === actuelle }}
+          style={[s.bouton, choisie.code === actuelle && { opacity: 0.4 }]}
+        >
+          <Text style={s.boutonTxt} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+            {t('formules.choisir', { nom: choisie.nom })}
+          </Text>
+        </TouchableOpacity>
+      ) : formules ? (
+        <TouchableOpacity
+          onPress={valider}
+          activeOpacity={0.85}
+          accessibilityRole="button"
+          accessibilityLabel={t('formules.voir')}
+          style={s.bouton}
+        >
+          <Text style={s.boutonTxt} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+            {t('formules.voir')}
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+      <Text style={s.paiement}>{t('formules.paiement')}</Text>
+    </View>
+  );
+
+  return (
+    <Feuille visible={visible} onClose={onClose} titre={t('formules.titre')} pied={pied}>
+      <Text style={s.intro}>{intro}</Text>
+      {formules === null ? (
+        <View style={s.centre}>
+          <ActivityIndicator size="small" color={T.ink} />
+          <Text style={s.muet}>{t('formules.chargement')}</Text>
+        </View>
+      ) : null}
+      {formules && !formules.length ? <Text style={s.muet}>{t('formules.erreur')}</Text> : null}
+      {liste.length ? (
+        <View style={s.onglets} accessibilityRole="tablist">
+          {liste.map((f) => {
+            const on = f.code === code;
+            return (
+              <TouchableOpacity
+                key={f.code}
+                onPress={() => setCode(f.code)}
+                activeOpacity={0.85}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                accessibilityLabel={`${f.nom}, ${formaterPrix(f.prix, langue)}${t('formules.moisCourt')}`}
+                style={[s.onglet, on && s.ongletOn]}
+              >
+                <Text
+                  style={[s.ongletNom, on && s.ongletTxtOn]}
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.2}
+                >
+                  {f.nom}
+                </Text>
+                <Text
+                  style={[s.ongletPrix, on && s.ongletTxtOn]}
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.2}
+                >
+                  {formaterPrix(f.prix, langue)}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      ) : null}
+      {choisie ? (
+        <Detail
+          f={choisie}
+          langue={langue}
+          t={t}
+          recommandee={choisie.code === reco && liste.length > 1}
+          actuelle={choisie.code === actuelle}
+        />
+      ) : null}
+      {liste.length > 1 ? (
+        <TouchableOpacity
+          onPress={() => setTout((v) => !v)}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: tout }}
+          style={s.toutBtn}
+        >
+          <Text style={s.toutTxt}>{t(tout ? 'formules.reduire' : 'formules.comparer')}</Text>
+          <Ionicons name={tout ? 'chevron-up' : 'chevron-down'} size={16} color={T.ink} />
+        </TouchableOpacity>
+      ) : null}
+      {tout && liste.length > 1 ? <Comparaison formules={liste} langue={langue} t={t} /> : null}
+    </Feuille>
+  );
+}
+
+/** À monter une fois dans l'onglet Menus : ouvre le pop-up sur ouvrirPopupFormules(raison). */
+export function PopupFormulesHost() {
+  const [etat, setEtat] = useState({ visible: false, raison: null });
+  const parti = useRef(false); // la page d'abonnement a été ouverte : au retour, on relit le statut
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(OUVRIR_POPUP_FORMULES, (e) => {
+      parti.current = false;
+      setEtat({ visible: true, raison: (e && e.raison) || null });
+    });
+    const app = AppState.addEventListener('change', (st) => {
+      if (st === 'background' || st === 'inactive') {
+        if (etat.visible) parti.current = true;
+        return;
+      }
+      if (st === 'active' && parti.current) {
+        parti.current = false;
+        lireDroitsPearlOne({ forcer: true })
+          .then((d) => d && d.membre && setEtat((x) => ({ ...x, visible: false })))
+          .catch(() => null);
+      }
+    });
+    return () => {
+      sub.remove();
+      app.remove();
+    };
+  }, [etat.visible]);
+  const fermer = useCallback(() => setEtat((x) => ({ ...x, visible: false })), []);
+  if (!etat.visible) return null;
+  return <PopupFormules visible raison={etat.raison} onClose={fermer} />;
+}
+
+export default PopupFormules;
+
+const s = StyleSheet.create({
+  intro: { fontSize: 14, lineHeight: 20, color: T.muted, marginBottom: 12 },
+  centre: { alignItems: 'center', paddingVertical: 28 },
+  muet: { marginTop: 10, fontSize: 13, lineHeight: 19, color: T.muted },
+  onglets: {
+    flexDirection: 'row',
+    backgroundColor: T.subtle,
+    borderRadius: 16,
+    padding: 4,
+  },
+  onglet: {
+    flex: 1,
+    minHeight: 52,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+    paddingVertical: 6,
+  },
+  ongletOn: { backgroundColor: T.noir },
+  ongletNom: { fontSize: 13.5, fontWeight: '700', color: T.ink },
+  ongletPrix: { fontSize: 12, color: T.muted, marginTop: 1 },
+  ongletTxtOn: { color: '#fff' },
+  detail: { paddingTop: 16, paddingBottom: 4 },
+  toutBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+    marginTop: 4,
+  },
+  toutTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 6 },
+  compare: { borderTopWidth: 1, borderTopColor: T.border, paddingTop: 4, marginBottom: 8 },
+  compareBloc: { paddingTop: 12 },
+  compareNom: { fontSize: 15, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  compareMois: { fontSize: 13, fontWeight: '400', color: T.muted },
+  entete: { flexDirection: 'row', alignItems: 'center' },
+  nom: { flexShrink: 1, fontSize: 19, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  badge: {
+    borderWidth: 1,
+    borderColor: T.borderInput,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginLeft: 10,
+  },
+  badgeNoir: { backgroundColor: T.noir, borderColor: T.noir },
+  badgeTxt: { fontSize: 11, fontWeight: '700', color: T.ink, letterSpacing: 0.3 },
+  prixLigne: { flexDirection: 'row', alignItems: 'baseline', marginTop: 4 },
+  prix: { fontSize: 36, fontWeight: '700', color: T.ink, fontFamily: SERIF },
+  mois: { fontSize: 14, color: T.muted, marginLeft: 4 },
+  note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 2 },
+  liste: { marginTop: 10 },
+  ligne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 },
+  coche: { marginTop: 2, marginRight: 8 },
+  ligneTxt: { flex: 1, fontSize: 13.5, lineHeight: 19, color: T.ink },
+  pied: { paddingTop: 10 },
+  bouton: {
+    minHeight: TAILLES.bouton,
+    borderRadius: TAILLES.bouton / 2,
+    backgroundColor: T.noir,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+  },
+  boutonTxt: { fontSize: 15, fontWeight: '700', color: '#fff' },
+  paiement: { fontSize: 12, lineHeight: 17, color: T.muted, textAlign: 'center', marginTop: 8 },
+});

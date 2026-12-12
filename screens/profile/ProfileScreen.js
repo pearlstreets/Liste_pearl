@@ -1,5 +1,5 @@
 import React from "react";
-import { logoutUser, deleteAccount as apiDeleteAccount, updatePassword as apiUpdatePassword, getDocumentStatus, clearLocalUserData } from "../../services/auth";
+import { logoutUser, deleteAccount as apiDeleteAccount, updatePassword as apiUpdatePassword, getDocumentStatus, clearLocalUserData, listerDonneesNonSauvegardees } from "../../services/auth";
 import { getProfile as apiGetProfile, updateProfile as apiUpdateProfile, uploadProfilePhoto } from "../../services/profile";
 import { fetchAddresses, createAddress, updateAddress, deleteAddressById, makeAddressDefault } from "../../services/addresses";
 import { getSecureItem, setSecureItem } from "../../services/secureStorage";
@@ -15,8 +15,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems } from "../../lib/listStore";
-import { flushMenusSync } from "../../services/menusSync";
 import * as ImagePicker from 'expo-image-picker';
 import { MARCHE } from "../../components/ui/marche";
 import { CURRENCIES } from "../../data/currencies";
@@ -24,7 +22,7 @@ import { PASSWORD_RE } from "../auth/validation";
 import { BRAND, THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { useCurrency } from "../../components/commun/devise";
-import { KEY_LISTS, DEFAULT_LIST_ID, KEY_PROFILE, KEY_AUTH, KEY_ORDER_HISTORY, LANGUAGES } from "../../lib/constants";
+import { KEY_PROFILE, KEY_AUTH, KEY_ORDER_HISTORY, LANGUAGES } from "../../lib/constants";
 import { fetchPhotonSuggestions } from "../../lib/photon";
 import { formatSavedAddress } from "../cart/adresses";
 import { profStyles } from "./profStyles";
@@ -557,8 +555,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   ].map((doc, i) => {
                     const status = docStatuses[doc.key] || 'pending';
                     const icon = status === 'approved' ? 'checkmark-circle' : status === 'rejected' ? 'close-circle' : 'time-outline';
-                    const color = status === 'approved' ? THEME.brand : status === 'rejected' ? THEME.danger : '#F59E0B';
-                    const tint = status === 'approved' ? THEME.brandSoft : status === 'rejected' ? THEME.dangerSoft : '#FEF3C7';
+                    const color = status === 'approved' ? THEME.brand : status === 'rejected' ? THEME.danger : THEME.warn;
+                    const tint = status === 'approved' ? THEME.brandSoft : status === 'rejected' ? THEME.dangerSoft : THEME.warnSoft;
                     const label = status === 'approved' ? (t('profile.docApproved', 'Approuvé')) : status === 'rejected' ? (t('profile.docRejected', 'Rejeté')) : (t('profile.docPending', 'En attente'));
                     return (
                       <View key={i} style={[profStyles.docRow, i < 4 && profStyles.docDivider]}>
@@ -713,53 +711,42 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {/* Logout */}
             <View style={[profStyles.section, { marginBottom: 8 }]}>
               <TouchableOpacity activeOpacity={0.85} onPress={async () => {
-                // Les listes nommées n'ont aucune copie sur le compte : prévenir
-                // seulement si elles contiennent des articles.
-                let listesPerdues = [];
-                try {
-                  const reg = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || '[]');
-                  for (const l of (Array.isArray(reg) ? reg : [])) {
-                    if (!l || !l.id || l.id === DEFAULT_LIST_ID) continue;
-                    const r = await loadListItems(l.id, DEFAULT_LIST_ID);
-                    const nom = String(l.name || '').trim();
-                    if (nom && r.ok && r.items.length > 0) listesPerdues.push(nom);
-                  }
-                } catch (e) { listesPerdues = []; }
-                const msgDeconnexion = listesPerdues.length
-                  ? t('profile.logoutConfirm') + '\n\n' + t('profile.logoutListsLost', { names: listesPerdues.join(', ') })
+                if (loggingOutRef.current) return;
+                loggingOutRef.current = true;
+                // Menus et photos en attente partent d'abord (jetons encore valables) ; ce qui
+                // n'est pas sur le compte (menus non envoyés, photos, listes nommées, panier,
+                // Muscu) est annoncé AVANT tout effacement.
+                let perdues = [];
+                try { perdues = (await listerDonneesNonSauvegardees()).perdues || []; } catch (e) { perdues = []; }
+                loggingOutRef.current = false;
+                const libelles = perdues.map((p) => {
+                  if (p.type === 'menus') return t('profile.unsavedMenus', 'Vos menus');
+                  if (p.type === 'photos') return t('profile.unsavedPhotos', { count: p.nombre, defaultValue: 'Photos de vos recettes ({{count}})' });
+                  if (p.type === 'listes') return t('profile.unsavedLists', { names: (p.noms || []).join(', '), defaultValue: 'Vos listes {{names}}' });
+                  if (p.type === 'panier') return t('profile.unsavedCart', 'Votre panier');
+                  if (p.type === 'muscu') return t('profile.unsavedMuscu', 'Votre section Muscu');
+                  if (p.type === 'photosSuivi') return t('profile.unsavedPhotosSuivi', { count: p.nombre, defaultValue: 'Vos photos avant / après ({{count}})' });
+                  return null;
+                }).filter(Boolean);
+                const msgDeconnexion = libelles.length
+                  ? t('profile.logoutUnsavedMsg', { items: libelles.map((l) => '• ' + l).join('\n'), defaultValue: 'Ces données ne sont pas sauvegardées sur votre compte et seront effacées de ce téléphone :\n\n{{items}}\n\nSe déconnecter quand même ?' })
                   : t('profile.logoutConfirm');
                 Alert.alert(t('profile.logoutTitle'), msgDeconnexion, [
                   { text: t('profile.cancel'), style: 'cancel' },
                   { text: t('profile.logoutAction'), style: 'destructive', onPress: async () => {
                     if (loggingOutRef.current) return;
                     loggingOutRef.current = true;
-                    // Les menus en attente partent d'abord (jetons encore valables) ; s'ils n'ont pas pu
-                    // partir (hors ligne, trop volumineux, délai), rien n'est effacé sans votre accord.
-                    let menusOk = false;
-                    try { menusOk = await flushMenusSync(); } catch (e) { menusOk = false; }
-                    const terminer = async () => {
-                      // Logout from Marketplace API first (needs tokens)
-                      try { await logoutUser({ menusFlushed: true }); } catch(e) {}
-                      // Effacer TOUTES les données du compte gardées sur l'appareil
-                      // (jetons, profil, listes, panier, favoris, commandes).
-                      try {
-                        await clearLocalUserData({ menusFlushed: true });
-                        DeviceEventEmitter.emit('USER_DATA_CLEARED');
-                        DeviceEventEmitter.emit('CART_COUNT_CHANGED');
-                      } catch(e) {}
-                      loggingOutRef.current = false;
-                      if (onLogout) onLogout();
-                    };
-                    if (menusOk) { await terminer(); return; }
-                    Alert.alert(
-                      t('profile.menusUnsavedTitle', 'Menus non sauvegardés'),
-                      t('profile.menusUnsavedMsg', "Vos menus n'ont pas pu être sauvegardés sur votre compte. Les effacer de cet appareil ?"),
-                      [
-                        { text: t('profile.cancel', 'Annuler'), style: 'cancel', onPress: () => { loggingOutRef.current = false; } },
-                        { text: t('profile.menusUnsavedErase', 'Effacer et me déconnecter'), style: 'destructive', onPress: terminer },
-                      ],
-                      { cancelable: false }
-                    );
+                    // Logout from Marketplace API first (needs tokens)
+                    try { await logoutUser({ menusFlushed: true }); } catch(e) {}
+                    // Effacer TOUTES les données du compte gardées sur l'appareil
+                    // (jetons, profil, listes, panier, favoris, commandes).
+                    try {
+                      await clearLocalUserData({ menusFlushed: true });
+                      DeviceEventEmitter.emit('USER_DATA_CLEARED');
+                      DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+                    } catch(e) {}
+                    loggingOutRef.current = false;
+                    if (onLogout) onLogout();
                   }}
                 ]);
               }} style={profStyles.logoutBtn}>
@@ -883,7 +870,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               { flag: '🇳🇱', name: t('countries.NL', 'Pays-Bas'), limit: '-', status: 'strict', info: t('profile.limitRequalification', 'Risque de requalification') },
               { flag: '🇵🇹', name: t('countries.PT', 'Portugal'), limit: '-', status: 'gray', info: t('profile.limitNoFramework', 'Pas de cadre spécifique') },
             ].map((c, i) => {
-              const limitColor = c.status === 'ok' ? THEME.brand : c.status === 'blocked' ? THEME.danger : '#F59E0B';
+              const limitColor = c.status === 'ok' ? THEME.brand : c.status === 'blocked' ? THEME.danger : THEME.warn;
               return (
               <View key={i} style={profStyles.limitRow}>
                 <Text style={profStyles.limitFlag}>{c.flag}</Text>
@@ -985,7 +972,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   <View style={profStyles.pwdPanelHead}>
                     <Ionicons name="lock-closed-outline" size={18} color={THEME.brand} />
                     <Text style={profStyles.pwdPanelTitle}>{t('profile.changePassword')}</Text>
-                    <TouchableOpacity onPress={() => setShowPwdChange(false)} style={profStyles.closeBtn}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setShowPwdChange(false)} style={profStyles.closeBtn}>
                       <Ionicons name="close" size={18} color={THEME.muted} />
                     </TouchableOpacity>
                   </View>
@@ -1268,7 +1255,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                       <TouchableOpacity key={i} onPress={() => pickProfileAddress(s)} activeOpacity={0.7}
                         style={[lstyles.suggestRow, i < addrPhotonSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
                         <Ionicons name="location-outline" size={16} color={THEME.brandDark} style={{ marginRight: 8 }} />
-                        <Text style={{ flex: 1, fontSize: 13.5, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
@@ -1301,7 +1288,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   <Text style={profStyles.cancelBtnTxt}>{t('profile.cancel')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={0.85} onPress={submitAddress} disabled={addrSaving} style={profStyles.saveBtn}>
-                  {addrSaving ? <ActivityIndicator color="#1C1917" /> : <Text style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
+                  {addrSaving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={profStyles.saveBtnTxt}>{t('profile.save')}</Text>}
                 </TouchableOpacity>
               </View>
             </ScrollView>

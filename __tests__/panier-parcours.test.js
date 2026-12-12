@@ -7,6 +7,10 @@ import {
   intersecterCreneaux,
   choisirCreneaux,
   heureDebut,
+  heureDebutComplete,
+  restrictionsModes,
+  modeImpose,
+  selectionConservee,
   etageNumerique,
   fusionnerInstructions,
   lireContenance,
@@ -79,8 +83,14 @@ describe('créneaux', () => {
   });
   it('repli sur les créneaux générés si l\'API ne donne rien', () => {
     expect(choisirCreneaux(['09:00 - 10:00'], ['08h00 - 08h30'])).toEqual({ creneaux: ['09:00 - 10:00'], source: 'api' });
-    expect(choisirCreneaux([], ['08h00 - 08h30'])).toEqual({ creneaux: ['08h00 - 08h30'], source: 'repli' });
+    // Liste vide de l'API : aucun créneau commun ce jour, plus de faux créneaux 8h-22h.
+    expect(choisirCreneaux([], ['08h00 - 08h30'])).toEqual({ creneaux: [], source: 'vide' });
     expect(choisirCreneaux(null, ['x'])).toEqual({ creneaux: ['x'], source: 'repli' });
+  });
+  it('heure de début complète pour cart/update-meta', () => {
+    expect(heureDebutComplete('09:00 - 10:00')).toBe('09:00:00');
+    expect(heureDebutComplete('18h30 - 19h00')).toBe('18:30:00');
+    expect(heureDebutComplete('x')).toBeNull();
   });
   it('lit l\'heure de début des deux formats', () => {
     expect(heureDebut('09:00 - 10:00')).toBe(9);
@@ -147,5 +157,34 @@ describe('Et avec ceci', () => {
   });
   it('compte les articles', () => {
     expect(compterArticles([{ qty: 2 }, {}, null])).toBe(4);
+  });
+});
+
+describe('modes de réception', () => {
+  it('grise le mode refusé par une boutique, laisse les deux si inconnu', () => {
+    const r = restrictionsModes([
+      { nom: 'A', livraisonPossible: true, retraitPossible: false },
+      { nom: 'B', livraisonPossible: null, retraitPossible: null },
+    ]);
+    expect(r).toEqual({ delivery: [], collect: [{ nom: 'A', seul: 'livraison' }] });
+    expect(modeImpose(r, 'collect')).toBe('delivery');
+    expect(modeImpose(r, 'delivery')).toBe('delivery');
+    expect(restrictionsModes([{ nom: 'C' }])).toEqual({ delivery: [], collect: [] });
+  });
+  it("ne force rien quand aucun mode n'est possible", () => {
+    const r = restrictionsModes([
+      { nom: 'A', livraisonPossible: false, retraitPossible: true },
+      { nom: 'B', livraisonPossible: true, retraitPossible: false },
+    ]);
+    expect(modeImpose(r, 'collect')).toBe('collect');
+  });
+});
+
+describe('sélection du panier', () => {
+  it('garde les coches des articles déjà présents, coche les nouveaux', () => {
+    const avant = [{ productId: 1, name: 'a' }, { productId: 2, name: 'b' }];
+    const apres = [{ productId: 2, name: 'b', qty: 3 }, { productId: 1, name: 'a' }, { productId: 3, name: 'c' }];
+    expect(selectionConservee(avant, { 0: true, 1: false }, apres)).toEqual({ 0: false, 1: true, 2: true });
+    expect(selectionConservee([], {}, apres)).toEqual({ 0: true, 1: true, 2: true });
   });
 });

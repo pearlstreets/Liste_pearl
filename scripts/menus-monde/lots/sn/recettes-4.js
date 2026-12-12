@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'beignets-senegalais-muscade',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 420, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 500, protein: 8, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
-    ing: 'farine 300 g, sucre 60 g, sucre-vanille 1 cc, levure-boulangere 7 g, muscade 0.25 cc, sel 0.25 cc, huile-tournesol 500 ml',
+    ing: 'farine 300 g, sucre 60 g, sucre-vanille 1 cc, levure-boulangere 7 g, muscade 0.25 cc, sel 0.25 cc, huile-tournesol 5 cs',
     timers: { 1: [5400, 'repos'], 2: [240, 'feu'] },
     t: {
       fr: ['Beignets sénégalais à la muscade',

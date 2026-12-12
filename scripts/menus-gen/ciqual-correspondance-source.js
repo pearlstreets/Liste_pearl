@@ -465,6 +465,173 @@ const M2025 = {
   'pate-kadaif': 23445,
   'cafe-moulu': 18003,
 };
+// Ingrédients encore sans valeur le 01/12/2026, aucun aliment Ciqual 2025 assez proche : USDA FoodData Central
+// (domaine public), jeux Foundation, SR Legacy et Survey (FNDDS) de préférence, Branded (étiquette d'une marque)
+// en dernier recours ; épices composées et pâtes de curry sans fiche : composition pondérée d'aliments Ciqual 2025
+// et USDA ([source, code, g pour 100 g]). Choix et compositions notés dans ciqual-notes.json.
+const C = (...parts) => ({ composition: parts });
+const MREPLI = {
+  citronnelle: { usda: 168573 },
+  shiitake: { usda: 169242 },
+  agar: { usda: 170090 },
+  niebe: { usda: 173758 },
+  choucroute: { usda: 169279 },
+  kimchi: { usda: 170392 },
+  soba: { usda: 168906 },
+  'graines-moutarde': { usda: 170929 },
+  'piment-jamaique': { usda: 171315 },
+  'poudre-baobab': { usda: 167806 },
+  'farine-teff': { usda: 169747 },
+  fonio: { usda: 2710829 },
+  'sauce-hoisin': { usda: 172886 },
+  'feuilles-vigne': { usda: 169393 },
+  'feuilles-wonton': { usda: 172802 },
+  'fruits-confits': { usda: 167781 },
+  'pate-tamarin': { usda: 167763 },
+  'pate-azuki': { usda: 2710309 },
+  // Branded, dernier recours
+  halloumi: { usda: 411202 },
+  mirin: { usda: 2039206 },
+  gochujang: { usda: 2410981 },
+  skyr: { usda: 2664809 },
+  paneer: { usda: 2429587 },
+  'fromage-grains': { usda: 2553988 },
+  guanciale: { usda: 2671410 },
+  udon: { usda: 2430260 },
+  tteok: { usda: 2167323 },
+  'pulpe-acai': { usda: 616208 },
+  'melasse-grenade': { usda: 2560758 },
+  'pate-aji-amarillo': { usda: 451512 },
+  // épices sans fiche, employées en petite quantité : fiche de l'épice la plus proche (approximation notée)
+  badiane: { usda: 171316 },
+  'poivre-sichuan': { ciqual2025: 11015 },
+  sumac: { ciqual2025: 11081 },
+  // hydrolats : eau distillée parfumée
+  'eau-fleur-oranger': { ciqual2025: 18066 },
+  'eau-rose': { ciqual2025: 18066 },
+  // compositions pondérées (Ciqual 2025 sauf mention usda)
+  'pate-curry-rouge': C(
+    ['ciqual2025', 11088, 12],
+    ['ciqual2025', 20097, 26],
+    ['ciqual2025', 11000, 20],
+    ['usda', 168573, 15],
+    ['ciqual2025', 11074, 9],
+    ['ciqual2025', 11026, 2],
+    ['ciqual2025', 11042, 1],
+    ['ciqual2025', 11017, 10],
+    ['ciqual2025', 17440, 5]
+  ),
+  'pate-curry-vert': C(
+    ['ciqual2025', 20151, 23],
+    ['ciqual2025', 20097, 20],
+    ['ciqual2025', 11000, 18],
+    ['usda', 168573, 14],
+    ['ciqual2025', 11074, 8],
+    ['ciqual2025', 11094, 4],
+    ['ciqual2025', 11026, 2],
+    ['ciqual2025', 11042, 1],
+    ['ciqual2025', 11017, 10]
+  ),
+  'pate-curry-jaune': C(
+    ['ciqual2025', 11088, 6],
+    ['ciqual2025', 20097, 26],
+    ['ciqual2025', 11000, 20],
+    ['usda', 168573, 14],
+    ['ciqual2025', 11074, 8],
+    ['ciqual2025', 11089, 6],
+    ['ciqual2025', 11005, 5],
+    ['ciqual2025', 11026, 2],
+    ['ciqual2025', 11042, 1],
+    ['ciqual2025', 11017, 10],
+    ['ciqual2025', 17440, 2]
+  ),
+  'pate-curry-massaman': C(
+    ['ciqual2025', 11088, 6],
+    ['ciqual2025', 20097, 24],
+    ['ciqual2025', 11000, 20],
+    ['usda', 168573, 12],
+    ['ciqual2025', 11074, 6],
+    ['ciqual2025', 11026, 4],
+    ['ciqual2025', 11042, 3],
+    ['ciqual2025', 11025, 2],
+    ['ciqual2025', 11075, 1],
+    ['ciqual2025', 11052, 1],
+    ['ciqual2025', 11017, 10],
+    ['ciqual2025', 17440, 11]
+  ),
+  'pate-curry-korma': C(
+    ['ciqual2025', 18066, 20],
+    ['ciqual2025', 17440, 20],
+    ['ciqual2025', 15007, 10],
+    ['ciqual2025', 11026, 10],
+    ['ciqual2025', 11042, 5],
+    ['ciqual2025', 11089, 3],
+    ['ciqual2025', 11074, 10],
+    ['ciqual2025', 11000, 8],
+    ['ciqual2025', 11017, 7],
+    ['ciqual2025', 31016, 5],
+    ['ciqual2025', 11075, 2]
+  ),
+  'garam-masala': C(
+    ['ciqual2025', 11026, 28],
+    ['ciqual2025', 11042, 20],
+    ['ciqual2025', 11015, 15],
+    ['ciqual2025', 11075, 12],
+    ['ciqual2025', 11025, 12],
+    ['ciqual2025', 11052, 6],
+    ['ciqual2025', 11048, 4],
+    ['ciqual2025', 11066, 3]
+  ),
+  'ras-el-hanout': C(
+    ['ciqual2025', 11042, 15],
+    ['ciqual2025', 11026, 15],
+    ['ciqual2025', 11006, 12],
+    ['ciqual2025', 11089, 12],
+    ['ciqual2025', 11025, 12],
+    ['ciqual2025', 11049, 10],
+    ['ciqual2025', 11015, 8],
+    ['ciqual2025', 11075, 5],
+    ['ciqual2025', 11048, 4],
+    ['usda', 171315, 4],
+    ['ciqual2025', 11052, 3]
+  ),
+  berbere: C(
+    ['ciqual2025', 11088, 35],
+    ['ciqual2025', 11049, 25],
+    ['ciqual2025', 11077, 8],
+    ['ciqual2025', 11026, 8],
+    ['ciqual2025', 11006, 6],
+    ['ciqual2025', 11015, 5],
+    ['ciqual2025', 11042, 4],
+    ['ciqual2025', 11075, 3],
+    ['ciqual2025', 11052, 2],
+    ['usda', 171315, 2],
+    ['ciqual2025', 11017, 2]
+  ),
+  'cinq-epices': C(
+    ['usda', 171316, 20],
+    ['ciqual2025', 11025, 20],
+    ['ciqual2025', 11052, 20],
+    ['ciqual2025', 11066, 20],
+    ['ciqual2025', 11015, 20]
+  ),
+  zaatar: C(
+    ['ciqual2025', 11038, 40],
+    ['ciqual2025', 11081, 20],
+    ['ciqual2025', 15010, 25],
+    ['ciqual2025', 11035, 10],
+    ['ciqual2025', 11017, 5]
+  ),
+  'poudre-colombo': C(
+    ['ciqual2025', 11089, 30],
+    ['ciqual2025', 11026, 25],
+    ['ciqual2025', 11042, 15],
+    ['ciqual2025', 11077, 10],
+    ['usda', 170929, 8],
+    ['ciqual2025', 11015, 5],
+    ['ciqual2025', 9520, 7]
+  ),
+};
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
@@ -482,6 +649,7 @@ cs.forEach(([k, v], i) =>
 l.push(' },');
 const ks = Object.keys(I);
 const corr = (k) => {
+  if (MREPLI[k] !== undefined) return MREPLI[k];
   if (M2025[k] === undefined || (M2025[k] === null && M[k] === null)) return M[k];
   return M2025[k] === null ? null : { ciqual2025: M2025[k] };
 };

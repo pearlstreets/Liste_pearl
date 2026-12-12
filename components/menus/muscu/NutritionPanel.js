@@ -2,7 +2,14 @@
 // une recette conseillée après la séance, puis « Le détail » (poids idéal, journée type en grammes,
 // recettes, conseils). Calculs : lib/menus/muscu.js. Rendu dans le ScrollView de MuscuScreen.
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  DeviceEventEmitter,
+} from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES } from '../theme';
 import { SectionTitle } from '../ui';
@@ -11,6 +18,7 @@ import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { useMuscu } from './MuscuContext';
 import { nextDay, estimateMinutes } from '../../../lib/menus/muscuTraining';
+import { OUVRIR_SEGMENT } from '../../../lib/menus/suivi';
 import { A, TYPE, Card, Bar, ChipToggle, TextLink, BlackButton, MARCHE } from './kit';
 import {
   muscuComplete,
@@ -370,6 +378,14 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
 
   if (!ready) return null;
 
+  // « Composer ma semaine sportive » : même composition que le bouton Composer de Menus, puis Ma semaine.
+  const composerSemaine = async () => {
+    // Semaine déjà composée : on recompose en gardant les repas verrouillés, rien n'est perdu.
+    const dejaComposee = !!(m.plan && Array.isArray(m.plan.meals) && m.plan.meals.length);
+    const plan = await m.generate(dejaComposee ? undefined : { fresh: true });
+    if (plan) DeviceEventEmitter.emit(OUVRIR_SEGMENT, { tab: 'week' });
+  };
+
   const reachDate =
     needs && needs.weeks
       ? new Date(Date.now() + needs.weeks * 7 * 86400000).toLocaleDateString(m.lang || 'fr', {
@@ -450,6 +466,16 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
           </View>
         ) : null}
       </Card>
+
+      <BlackButton
+        white
+        icon="restaurant-outline"
+        label={m.busy ? t('suivi.composition') : t('suivi.composerSemaineSportive')}
+        onPress={composerSemaine}
+        disabled={m.busy}
+        height={TAILLES.bouton || 50}
+        style={s.composer}
+      />
 
       <Text style={s.dayHead}>
         {controlled ? t('muscu.wk_hours', { day: dayLabel || '' }) : t('muscu.av_day_title')}
@@ -682,6 +708,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
 }
 
 const s = StyleSheet.create({
+  composer: { marginTop: 14 },
   toggles: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   todayCard: { paddingVertical: 18, paddingHorizontal: 20 },
   todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -727,11 +754,11 @@ const s = StyleSheet.create({
     marginRight: 12,
   },
   dayIconOn: { backgroundColor: '#fff' },
-  dayTitle: { fontSize: 15.5, lineHeight: 21, fontWeight: '700', color: A.ink, marginTop: 6 },
-  daySub: { fontSize: 13.5, lineHeight: 19, color: A.muted, marginTop: 2 },
+  dayTitle: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: A.ink, marginTop: 6 },
+  daySub: { fontSize: 13, lineHeight: 19, color: A.muted, marginTop: 2 },
   daySubOn: { color: 'rgba(255,255,255,0.82)' },
   dayKcal: {
-    fontSize: 12.5,
+    fontSize: 13,
     lineHeight: 17,
     fontWeight: '600',
     color: A.greenText || A.greenDark,
@@ -775,10 +802,10 @@ const s = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  badgeTxt: { fontSize: 11, fontWeight: '700', color: T.brandDark },
+  badgeTxt: { fontSize: 12, fontWeight: '700', color: T.brandDark },
   mealMacros: { fontSize: 12, color: T.muted, marginTop: 3, marginBottom: 6 },
   food: { fontSize: 14, color: T.ink, lineHeight: 21 },
-  foodRaw: { fontSize: 12, color: T.faint },
+  foodRaw: { fontSize: 12, color: T.muted },
   swaps: { fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 17, fontStyle: 'italic' },
   sep: { height: 1, backgroundColor: T.border },
   dayTotal: {
@@ -795,5 +822,5 @@ const s = StyleSheet.create({
   trendAdvice: { fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 18 },
   tip: { flexDirection: 'row', marginVertical: 5 },
   tipTxt: { flex: 1, fontSize: 14, color: T.ink, marginLeft: 8, lineHeight: 20 },
-  disclaimer: { fontSize: 11, color: T.faint, marginTop: 16, lineHeight: 16, textAlign: 'center' },
+  disclaimer: { fontSize: 12, color: T.faint, marginTop: 16, lineHeight: 16, textAlign: 'center' },
 });

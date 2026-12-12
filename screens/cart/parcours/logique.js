@@ -2,6 +2,10 @@
 // créneaux, instructions d'adresse, prix au kilo ou au litre, suggestions).
 // Aucune dépendance React : testées dans __tests__/panier-parcours.test.js.
 
+import { memeArticle } from '../../../lib/panier';
+import { sansMotRepete } from '../../../lib/adresse';
+import { driveActifBoutique } from '../../../lib/drive';
+
 const nombre = (v) => {
   if (v === null || v === undefined || v === '') return null;
   const n = Number(String(v).replace(',', '.'));
@@ -35,12 +39,63 @@ export function lireInfosBoutique(res) {
     id: d.id != null ? d.id : null,
     nom: d.companyName || '',
     minimum: min !== null && min > 0 ? arrondi(min) : null,
-    adresse: (adr && (adr.address1 || adr.address2)) || '',
+    adresse: sansMotRepete((adr && (adr.address1 || adr.address2)) || ''),
     lat,
     lng,
     preparationRetrait: prepMin !== null && prepMin > 0 ? prepMin : null,
     retraitPossible: types ? types.clickAndCollect !== false : null,
+    livraisonPossible: types ? types.delivery !== false : null,
+    // Drive (retrait sans descendre de voiture) : absent = non.
+    driveActif: driveActifBoutique(d),
   };
+}
+
+// Modes de réception refusés par au moins une boutique du panier.
+// boutiques = [{ nom, livraisonPossible, retraitPossible }] (null = inconnu,
+// le mode reste possible). Rend { delivery: [...], collect: [...] } où
+// chaque entrée est { nom, seul: 'livraison' | 'retrait' | 'surPlace' }.
+export function restrictionsModes(boutiques) {
+  const out = { delivery: [], collect: [] };
+  (Array.isArray(boutiques) ? boutiques : []).forEach((b) => {
+    if (!b) return;
+    const liv = b.livraisonPossible === false;
+    const ret = b.retraitPossible === false;
+    const seul = liv && ret ? 'surPlace' : liv ? 'retrait' : ret ? 'livraison' : null;
+    if (liv) out.delivery.push({ nom: b.nom || '', seul });
+    if (ret) out.collect.push({ nom: b.nom || '', seul });
+  });
+  return out;
+}
+
+// Mode à appliquer : le seul mode possible quand le mode choisi est refusé
+// par une boutique ; sinon le mode choisi (aussi quand aucun n'est possible).
+export function modeImpose(restrictions, mode) {
+  const r = restrictions || { delivery: [], collect: [] };
+  const livOk = !(r.delivery || []).length;
+  const retOk = !(r.collect || []).length;
+  if (mode === 'delivery' && !livOk && retOk) return 'collect';
+  if (mode === 'collect' && !retOk && livOk) return 'delivery';
+  return mode;
+}
+
+// Sélection du panier après relecture : un article déjà présent garde sa
+// coche (même article au sens de memeArticle), seul un nouvel article est
+// coché d'office. Sélection indexée par position, comme l'écran.
+export function selectionConservee(anciens, ancienneSelection, nouveaux) {
+  const avant = Array.isArray(anciens) ? anciens : [];
+  const sel = ancienneSelection && typeof ancienneSelection === 'object' ? ancienneSelection : {};
+  const pris = new Set();
+  const out = {};
+  (Array.isArray(nouveaux) ? nouveaux : []).forEach((it, i) => {
+    const j = avant.findIndex((a, k) => !pris.has(k) && memeArticle(a, it));
+    if (j >= 0) {
+      pris.add(j);
+      out[i] = !!sel[j];
+    } else {
+      out[i] = true;
+    }
+  });
+  return out;
 }
 
 // Minimum de commande d'une boutique comparé au sous-total coché.
@@ -98,10 +153,12 @@ export function intersecterCreneaux(listes) {
   return ok[0].filter((c) => ok.every((l) => l.includes(c)));
 }
 
-// Créneaux de l'API quand il y en a, sinon repli sur les créneaux générés
-// dans l'app (comportement d'avant).
+// Créneaux de l'API quand il y en a. Liste vide ([]) : aucun créneau commun
+// ce jour (source 'vide', rien à proposer). Appel échoué (null) : repli sur
+// les créneaux générés dans l'app, horaires indicatifs (source 'repli').
 export function choisirCreneaux(api, repli) {
   if (Array.isArray(api) && api.length) return { creneaux: api, source: 'api' };
+  if (Array.isArray(api)) return { creneaux: [], source: 'vide' };
   return { creneaux: Array.isArray(repli) ? repli : [], source: 'repli' };
 }
 
@@ -109,6 +166,18 @@ export function choisirCreneaux(api, repli) {
 export function heureDebut(creneau) {
   const m = String(creneau || '').match(/^(\d{1,2})\s*[h:]/);
   return m ? Number(m[1]) : null;
+}
+
+// Heure de début d'un créneau au format « HH:MM:SS » (champ `time` de
+// cart/update-meta), ou null si illisible.
+export function heureDebutComplete(creneau) {
+  const m = String(creneau || '').match(/^(\d{1,2})\s*[h:]\s*(\d{2})?/);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const mn = m[2] ? Number(m[2]) : 0;
+  if (h > 23 || mn > 59) return null;
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(h)}:${p(mn)}:00`;
 }
 
 // « Lundi 30 novembre » dans la langue de l'app ; repli fourni si Intl manque.

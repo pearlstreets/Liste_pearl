@@ -9,7 +9,9 @@ import { THEME } from '../../../components/commun/theme';
 import { heureDebut } from './logique';
 import { ps } from './styles';
 
-export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, creneau, onCreneau, prixLabel, gratuit, chargement, t }) {
+// mention : texte affiché au-dessus des créneaux (horaires indicatifs) ;
+// messageVide : texte quand le jour n'a aucun créneau (sinon cart.noSlots).
+export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, creneau, onCreneau, prixLabel, gratuit, chargement, mention, messageVide, t }) {
   const periodes = [
     { cle: 'matin', label: t('cart.morning'), de: 0, a: 12 },
     { cle: 'aprem', label: t('cart.afternoon'), de: 12, a: 18 },
@@ -34,10 +36,11 @@ export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, cr
       ) : !(creneaux || []).length ? (
         <View style={{ paddingVertical: 18, alignItems: 'center' }}>
           <Ionicons name="time-outline" size={26} color={THEME.faint} />
-          <Text style={[ps.sectionSub, { marginTop: 6 }]}>{t('cart.noSlots')}</Text>
+          <Text style={[ps.sectionSub, { marginTop: 6, textAlign: 'center' }]}>{messageVide || t('cart.noSlots')}</Text>
         </View>
-      ) : (
-        periodes.map((p) => {
+      ) : (<>
+        {mention ? <Text style={[ps.sectionSub, { marginTop: 10 }]}>{mention}</Text> : null}
+        {periodes.map((p) => {
           const liste = creneaux.filter((c) => {
             const h = heureDebut(c);
             return h !== null && h >= p.de && h < p.a;
@@ -59,8 +62,8 @@ export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, cr
               })}
             </View>
           );
-        })
-      )}
+        })}
+      </>)}
     </View>
   );
 }

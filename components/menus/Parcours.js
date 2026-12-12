@@ -186,7 +186,7 @@ const s = StyleSheet.create({
   },
   cell: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 52 },
   cellSep: { borderLeftWidth: 1, borderLeftColor: T.border },
-  cellTxt: { fontSize: 12.5, fontWeight: '600', color: T.ink, marginTop: 5, paddingHorizontal: 4 },
+  cellTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginTop: 5, paddingHorizontal: 4 },
   badge: {
     position: 'absolute',
     top: -6,

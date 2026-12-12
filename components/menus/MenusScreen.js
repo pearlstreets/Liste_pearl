@@ -1,6 +1,14 @@
 // Onglet Menus : racine. Navigation interne par calques (pas de navigateur supplémentaire).
-import React, { useState, useCallback, useEffect } from 'react';
-import { View, Text, TouchableOpacity, BackHandler, StyleSheet } from 'react-native';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  BackHandler,
+  StyleSheet,
+  DeviceEventEmitter,
+  ScrollView,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,6 +16,7 @@ import { T, TAILLES } from './theme';
 import { Loading, ErrorBox } from './ui';
 import { MenusProvider, useMenus } from './MenusContext';
 import useT from './useT';
+import { PopupFormulesHost } from './pearlOne/PopupFormules';
 import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
 import Accueil from './Accueil';
@@ -26,9 +35,18 @@ import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
 import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
+import AujourdhuiScreen from './suivi/AujourdhuiScreen';
+import TableauSuivi from './suivi/TableauSuivi';
+import { loadMuscu } from '../../lib/menus/storage';
+import { muscuComplete } from '../../lib/menus/muscu';
+import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 
-// Ordre du segment : Ma semaine, Recettes, Courses.
+// Ordre du segment : Ma semaine, Recettes, Courses, Muscu.
 const TABS = ['week', 'discover', 'shop', 'muscu'];
+// Fiche Muscu remplie : « Aujourd'hui » en premier (ouvert par défaut) ; sinon l'ordre ne change pas et
+// « Aujourd'hui » vient en dernier.
+const TABS_FICHE = ['today', ...TABS];
+const TABS_SANS_FICHE = [...TABS, 'today'];
 
 function Inner({ navigation }) {
   const t = useT();
@@ -44,6 +62,12 @@ function Inner({ navigation }) {
   // Roue des réglages sur l'onglet Muscu : ouvre les réglages Muscu (compteur d'appuis).
   const [muscuSettings, setMuscuSettings] = useState(0);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
+  // Fiche Muscu remplie (null = pas encore lue) : décide de l'ordre du segment et de l'onglet d'ouverture.
+  const [fiche, setFiche] = useState(null);
+  // Onglet choisi par l'utilisateur ou par un rappel : « Aujourd'hui » ne s'ouvre plus tout seul.
+  const tabChoisi = useRef(false);
+  const tabs = fiche ? TABS_FICHE : TABS_SANS_FICHE;
+  const home = tabs[0];
 
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
@@ -54,6 +78,7 @@ function Inner({ navigation }) {
   const openBatch = useCallback(() => push({ type: 'batch' }), [push]);
   const openExpress = useCallback(() => push({ type: 'express' }), [push]);
   const goWeek = useCallback(() => {
+    tabChoisi.current = true;
     setStack([]);
     setTab('week');
     setAccueil(false);
@@ -72,6 +97,7 @@ function Inner({ navigation }) {
       setDiscoverGroup(null);
       // « Ma semaine » touché depuis le menu : retour à l'accueil.
       if (x === 'week' && tab === 'week') setAccueil(true);
+      tabChoisi.current = true;
       setTab(x);
     },
     [tab]
@@ -91,6 +117,7 @@ function Inner({ navigation }) {
     const ouvrir = () => {
       const c = takePendingMenuReminder();
       if (!c) return;
+      tabChoisi.current = true;
       setTab(c.target);
       if (c.target === 'week') setAccueil(false);
       setStack(
@@ -109,6 +136,7 @@ function Inner({ navigation }) {
     let vivant = true;
     muscuResumeAtLaunch().then((ok) => {
       if (vivant && ok && hasMuscuResume()) {
+        tabChoisi.current = true;
         setStack([]);
         setTab('muscu');
       }
@@ -118,6 +146,42 @@ function Inner({ navigation }) {
     };
   }, [ready, onboarded]);
 
+  // Fiche Muscu relue à l'ouverture et à chaque changement d'onglet (elle peut avoir été remplie dans Muscu).
+  useEffect(() => {
+    if (!ready || !onboarded) return undefined;
+    let vivant = true;
+    loadMuscu()
+      .then((v) => {
+        if (!vivant) return;
+        const ok = !!v && muscuComplete(v);
+        setFiche(ok);
+        if (ok && !tabChoisi.current) {
+          tabChoisi.current = true;
+          setTab('today');
+        }
+      })
+      .catch(() => {
+        if (vivant) setFiche(false);
+      });
+    return () => {
+      vivant = false;
+    };
+  }, [ready, onboarded, tab]);
+
+  // Écran enfant (Nutrition de Muscu) : ouvre un segment, par exemple Ma semaine après « Composer ».
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => {
+      const x = e && e.tab;
+      if (![...TABS, 'today'].includes(x)) return;
+      tabChoisi.current = true;
+      setStack([]);
+      setDiscoverGroup(null);
+      if (x === 'week') setAccueil(false);
+      setTab(x);
+    });
+    return () => sub.remove();
+  }, []);
+
   useEffect(() => {
     if (!focused) return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -125,18 +189,18 @@ function Inner({ navigation }) {
         pop();
         return true;
       }
-      if (tab !== 'week') {
-        setTab('week');
+      if (tab !== home) {
+        setTab(home);
         return true;
       }
-      if (!accueil) {
+      if (tab === 'week' && !accueil) {
         setAccueil(true);
         return true;
       }
       return false;
     });
     return () => sub.remove();
-  }, [focused, stack.length, tab, pop, accueil]);
+  }, [focused, stack.length, tab, pop, accueil, home]);
 
   if (m.loadError)
     return (
@@ -160,24 +224,26 @@ function Inner({ navigation }) {
     <View style={s.fill}>
       <View style={s.header}>
         <View style={s.seg}>
-          {TABS.map((x) => (
-            <TouchableOpacity
-              key={x}
-              onPress={() => pickTab(x)}
-              style={[s.segBtn, tab === x && s.segOn]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: tab === x }}
-            >
-              <Text
-                style={[s.segTxt, tab === x && { color: '#fff' }]}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.75}
+          {/* 5 onglets : la barre défile au lieu de couper les libellés. */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={s.segRang}
+          >
+            {tabs.map((x) => (
+              <TouchableOpacity
+                key={x}
+                onPress={() => pickTab(x)}
+                style={[s.segBtn, tab === x && s.segOn]}
+                accessibilityRole="button"
+                accessibilityState={{ selected: tab === x }}
               >
-                {t(`nav.${x}`)}
-              </Text>
-            </TouchableOpacity>
-          ))}
+                <Text style={[s.segTxt, tab === x && { color: '#fff' }]} numberOfLines={1}>
+                  {t(`nav.${x}`)}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
         </View>
         <TouchableOpacity
           onPress={() =>
@@ -193,6 +259,18 @@ function Inner({ navigation }) {
       </View>
 
       <View style={s.fill}>
+        {tab === 'today' ? (
+          <AujourdhuiScreen
+            m={m}
+            visible={focused && !top}
+            onOpenRecipe={openRecipe}
+            onOpenTableau={() => push({ type: 'suivi' })}
+            onOpenMuscu={() => {
+              tabChoisi.current = true;
+              setTab('muscu');
+            }}
+          />
+        ) : null}
         {tab === 'week' && accueil ? (
           <Accueil
             navigation={navigation}
@@ -265,6 +343,7 @@ function Inner({ navigation }) {
           ) : null}
           {top.type === 'recipeEdit' ? <RecipeEditScreen id={top.id} onClose={pop} /> : null}
           {top.type === 'settings' ? <SettingsScreen onClose={pop} /> : null}
+          {top.type === 'suivi' ? <TableauSuivi m={m} onClose={pop} /> : null}
           {top.type === 'sharedWeek' ? (
             <SharedWeekScreen weeks={sharedWeeks} onClose={pop} />
           ) : null}
@@ -280,6 +359,7 @@ export default function MenusScreen({ navigation }) {
       <MenusProvider>
         <Inner navigation={navigation} />
       </MenusProvider>
+      <PopupFormulesHost />
     </SafeAreaView>
   );
 }
@@ -303,16 +383,18 @@ const s = StyleSheet.create({
     borderColor: T.border,
     borderRadius: TAILLES.rayonBouton,
     padding: 4,
+    overflow: 'hidden',
   },
+  segRang: { flexGrow: 1 },
   segBtn: {
     // Largeur selon le libellé (« Ma semaine » plus large que « Muscu ») : plus de libellé coupé.
     flexGrow: 1,
-    flexShrink: 1,
+    flexShrink: 0,
     flexBasis: 'auto',
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: TAILLES.rayonBouton - 4,
-    paddingHorizontal: 4,
+    paddingHorizontal: 12,
   },
   segOn: { backgroundColor: T.noir },
   segTxt: { fontSize: 13, fontWeight: '600', color: T.muted },

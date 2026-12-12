@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Scannen",
     "inputPlaceholder": "Voeg een item toe (bijv: \"2 appels, 5 eieren\")",
+    "inputPlaceholderCourt": "Artikel toevoegen (bijv. 2 appels)",
     "selectAll": "Alles selecteren",
     "deselectAll": "Alles deselecteren",
     "strikeAll": "Alles doorhalen",
@@ -80,7 +81,23 @@
     "scanUnavailable": "Het lezen van foto's is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
     "scanNetwork": "Geen verbinding. Controleer uw netwerk en probeer het opnieuw.",
     "scanLoginTitle": "Inloggen vereist",
-    "scanLoginMsg": "Log in zodat uw foto's worden gelezen en de artikelen aan uw lijst worden toegevoegd."
+    "scanLoginMsg": "Log in zodat uw foto's worden gelezen en de artikelen aan uw lijst worden toegevoegd.",
+    "listUnreadable": "Deze lijst kon niet worden gelezen.",
+    "videTitre": "Uw lijst is leeg",
+    "videTexte": "Begin met uw menu's, de basisproducten of een foto van uw lijst.",
+    "videComposer": "Mijn weekmenu's samenstellen",
+    "videEssentiels": "Basisproducten toevoegen",
+    "videScanner": "Een lijst of kassabon scannen",
+    "essentiels": {
+      "lait": "Melk",
+      "oeufs": "Eieren",
+      "pain": "Brood",
+      "beurre": "Boter",
+      "pates": "Pasta",
+      "riz": "Rijst",
+      "fruits": "Fruit",
+      "legumes": "Groenten"
+    }
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -123,7 +140,8 @@
     "addProduct": "Product toevoegen",
     "addFromList": "Voeg producten toe aan Mijn Lijst",
     "addFromListSub": "Tik daarna op \"Mijn lijst vergelijken\"",
-    "clearConfirmMsg": "De huidige vergelijking wissen? De gekozen producten worden verwijderd."
+    "clearConfirmMsg": "De huidige vergelijking wissen? De gekozen producten worden verwijderd.",
+    "feesAtCart": "Kosten worden in het winkelmandje berekend"
   },
   "searchPopup": {
     "header": "Wat hebt u nodig?",
@@ -190,7 +208,11 @@
     "shop": "winkel",
     "shops": "winkels",
     "ok": "OK",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "erreurTitre": "Er is een probleem opgetreden",
+    "reessayer": "Opnieuw proberen",
+    "back": "Terug",
+    "close": "Sluiten"
   },
   "favorites": {
     "noFavorites": "Nog geen favoriete winkels",
@@ -347,7 +369,15 @@
     "menusUnsavedMsg": "Uw menu's konden niet in uw account worden opgeslagen. Wilt u ze van dit apparaat wissen?",
     "menusUnsavedErase": "Wissen en afmelden",
     "myOrders": "Mijn bestellingen",
-    "myOrdersHint": "Volg en vind uw bestellingen"
+    "myOrdersHint": "Volg en vind uw bestellingen",
+    "logoutUnsavedMsg": "Deze gegevens zijn niet in uw account opgeslagen en worden van deze telefoon gewist:\n\n{{items}}\n\nToch afmelden?",
+    "unsavedMenus": "Uw menu's",
+    "unsavedPhotos": "Foto's van uw recepten ({{count}})",
+    "unsavedLists": "Uw lijsten {{names}}",
+    "unsavedCart": "Uw winkelwagen",
+    "unsavedMuscu": "Uw sectie Fitness",
+    "unsavedPhotosSuivi_one": "Uw voor-en-na-foto ({{count}})",
+    "unsavedPhotosSuivi_other": "Uw voor-en-na-foto's ({{count}})"
   },
   "auth": {
     "login": "Inloggen",
@@ -491,7 +521,19 @@
     "forgotErrorGeneric": "Er is iets misgegaan. Probeer het opnieuw.",
     "forgotTooMany": "Te veel verzoeken. Probeer het later opnieuw.",
     "forgotBackToLogin": "Terug naar inloggen",
-    "forgotEmailNotFound": "Dit e-mailadres is niet aan een account gekoppeld."
+    "forgotEmailNotFound": "Dit e-mailadres is niet aan een account gekoppeld.",
+    "psContinuer": "Doorgaan met Pearl Streets",
+    "psOu": "of met uw e-mailadres",
+    "psInstaller": "Installeer de Pearl Streets-app of log in met uw e-mailadres.",
+    "psTelecharger": "Pearl Streets-app downloaden",
+    "psRefus": "Inloggen geweigerd in de Pearl Streets-app.",
+    "psCodeInvalide": "Deze inloglink is verlopen of al gebruikt. Probeer het opnieuw.",
+    "psExpire": "Het inlogverzoek is verlopen. Probeer het opnieuw.",
+    "psTimeout": "Pearl Streets reageert niet. Controleer uw verbinding en probeer het opnieuw.",
+    "psEchec": "Inloggen met Pearl Streets is mislukt. Probeer het opnieuw.",
+    "psConnecte": "U bent ingelogd met het Pearl Streets account {{compte}}.",
+    "sessionExpiree": "Uw sessie is verlopen, meld u opnieuw aan.",
+    "showPassword": "Wachtwoord tonen"
   },
   "cart": {
     "today": "Vandaag",
@@ -624,7 +666,8 @@
     "orderConfirmedCollectCart": "Uw bestelling wordt klaargemaakt om af te halen. Volg de status in Mijn bestellingen, bovenaan het winkelmandje.",
     "orderConfirmedDeliveryCart": "Een bezorger neemt uw bestelling op zich. Volg de status in Mijn bestellingen, bovenaan het winkelmandje.",
     "noShopProductFound": "Geen product gevonden voor deze winkel.",
-    "searchAllProducts": "Zoeken in alle producten"
+    "searchAllProducts": "Zoeken in alle producten",
+    "youWillPay": "U betaalt {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Bestelling bevestigd",
@@ -1176,7 +1219,8 @@
       "week": "Mijn week",
       "shop": "Boodschappen",
       "discover": "Recepten",
-      "muscu": "Fitness"
+      "muscu": "Fitness",
+      "today": "Vandaag"
     },
     "common": {
       "back": "Terug",
@@ -1544,6 +1588,7 @@
     },
     "group": {
       "petit-dejeuner": "Ontbijt",
+      "pains": "Brood en brioches",
       "entrees": "Voorgerechten en hapjes",
       "soupes": "Soepen",
       "salades": "Salades",
@@ -2500,6 +2545,110 @@
         "burpees": {
           "name": "Burpees",
           "tip": "Plank, push-up en dan een explosieve sprong met de armen omhoog. Houd uw buik aangespannen en laat uw heupen niet zakken."
+        },
+        "curl-poignets-halteres": {
+          "name": "Polscurl met dumbbells",
+          "tip": "Onderarmen op de dijen, handpalmen omhoog, til de dumbbells alleen met de polsen op. Laat ze langzaam zakken."
+        },
+        "marche-fermier": {
+          "name": "Farmer's walk",
+          "tip": "Een zware dumbbell in elke hand, schouders laag en rug recht, loop met kleine passen en knijp stevig in de handgrepen."
+        },
+        "suspension-barre": {
+          "name": "Hangen aan de stang",
+          "tip": "Hang met gestrekte armen en licht aangespannen schouders, zonder te zwaaien. Houd de aangegeven tijd vol."
+        },
+        "shrug-halteres": {
+          "name": "Shrugs met dumbbells",
+          "tip": "Armen gestrekt langs het lichaam, trek de schouders naar de oren, pauzeer bovenaan en laat langzaam zakken. Draai niet met de schouders."
+        },
+        "shrug-barre": {
+          "name": "Shrugs met de halter",
+          "tip": "Stang voor de dijen, armen gestrekt, trek de schouders recht omhoog, pauzeer en laat gecontroleerd zakken."
+        },
+        "elevations-y-allonge": {
+          "name": "Y-raises op de buik",
+          "tip": "Op de buik, armen in een Y boven het hoofd, duimen omhoog. Til de armen van de grond door de bovenrug aan te spannen, zonder hol te trekken."
+        },
+        "extension-lombaire": {
+          "name": "Rugextensies op de grond",
+          "tip": "Op de buik, handen bij de slapen, til het bovenlichaam rustig op met de blik naar de grond. Kom maar een klein stukje omhoog, zonder schokken."
+        },
+        "good-morning": {
+          "name": "Good morning",
+          "tip": "Lichte stang op de bovenrug, knieën licht gebogen, buig voorover door de heupen naar achteren te duwen, met een rechte rug. Begin licht."
+        },
+        "extension-banc-45": {
+          "name": "Rugextensies op de 45°-bank",
+          "tip": "Heupen op het kussen, laat het bovenlichaam zakken met een rechte rug en kom omhoog tot u in lijn bent met de benen, niet verder."
+        },
+        "adduction-machine": {
+          "name": "Adductiemachine",
+          "tip": "Rug tegen de leuning, druk de benen gecontroleerd samen, pauzeer en open langzaam zonder de gewichten te laten klappen."
+        },
+        "squat-sumo-haltere": {
+          "name": "Sumosquat met dumbbell",
+          "tip": "Voeten wijd, tenen naar buiten, dumbbell tussen de benen. Zak door met de knieën in lijn met de voeten, bovenlichaam rechtop."
+        },
+        "adduction-allonge": {
+          "name": "Adductie in zijlig",
+          "tip": "In zijlig, bovenste been gebogen voor u, til het gestrekte onderste been op en laat langzaam zakken. Wissel van kant."
+        },
+        "gainage-lateral": {
+          "name": "Zijplank",
+          "tip": "Op één onderarm, elleboog onder de schouder, lichaam in één lijn van hoofd tot voeten. Laat de heup niet zakken. Wissel van kant."
+        },
+        "rotation-russe": {
+          "name": "Russian twists",
+          "tip": "Zittend, bovenlichaam naar achteren gekanteld en rug recht, draai de schouders naar de ene en dan naar de andere kant. Houd de voeten eerst op de grond."
+        },
+        "bucheron-poulie": {
+          "name": "Houthakker aan de kabel",
+          "tip": "Kabel hoog, trek de handgreep diagonaal naar de andere heup terwijl u het bovenlichaam draait, armen bijna gestrekt. Gecontroleerd terug."
+        },
+        "pompes-genoux": {
+          "name": "Push-ups op de knieën",
+          "tip": "Knieën op de grond, lichaam recht van knieën tot hoofd. Zak niet door in de onderrug en breng de borst naar de grond."
+        },
+        "pompes-declinees": {
+          "name": "Push-ups met verhoogde voeten",
+          "tip": "Voeten op een bank, lichaam gespannen van hoofd tot hielen. Laat het bekken niet zakken en houd de nek in lijn met de rug."
+        },
+        "pompes-archer": {
+          "name": "Boogschutter push-ups",
+          "tip": "Handen ver uit elkaar, zak naar één kant terwijl de andere arm gestrekt blijft. Houd het lichaam gespannen en draai de heupen niet."
+        },
+        "dips-banc-tendu": {
+          "name": "Bankdips met gestrekte benen",
+          "tip": "Handen op de bank, benen gestrekt voor je, zak tot 90° in de ellebogen. Houd de rug dicht bij de bank en trek de schouders niet op."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Bulgaarse split squat met lichaamsgewicht",
+          "tip": "Achterste voet op een bank, zak recht naar beneden. Laat de voorste knie niet naar binnen zakken."
+        },
+        "pistol-assiste": {
+          "name": "Begeleide pistol squat",
+          "tip": "Houd je vast aan een steun en zak op één been met de hiel op de grond. Laat de knie niet naar binnen zakken."
+        },
+        "gainage-dynamique": {
+          "name": "Dynamische plank",
+          "tip": "Wissel van de plank op de onderarmen naar de plank op de handen zonder met de heupen te zwaaien. Houd buik en billen aangespannen."
+        },
+        "tractions-elastique": {
+          "name": "Optrekken met elastiek",
+          "tip": "Hang de elastiek aan de stang en plaats hem onder de voet of knie, trek de borst naar de stang. Vermijd zwaaien."
+        },
+        "tractions-negatives": {
+          "name": "Negatieve optrekkingen",
+          "tip": "Breng de kin boven de stang en zak gecontroleerd in 3 tot 5 seconden. Laat je niet vallen."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Pike push-ups met verhoogde voeten",
+          "tip": "Voeten op een bank, heupen hoog in een omgekeerde V, zak met het hoofd tussen de handen. Leg het gewicht niet op de nek."
+        },
+        "mollets-une-jambe": {
+          "name": "Kuitheffen op één been",
+          "tip": "Houd je vast aan een steun, kom op de tenen van één voet omhoog en pauzeer bovenaan. Veer niet."
         }
       },
       "muscle_pectoraux": "Borst",
@@ -3134,7 +3283,83 @@
       "seance_reps_n": "{{n}} herh.",
       "seance_vs_last": "{{pct}}% volume ten opzichte van de vorige keer",
       "seance_progress": "Vooruitgang",
-      "seance_tempo_value": "{{n}} s/herh."
+      "seance_tempo_value": "{{n}} s/herh.",
+      "muscle_avant-bras": "Onderarmen",
+      "muscle_trapezes": "Trapeziusspieren",
+      "muscle_lombaires": "Onderrug",
+      "muscle_adducteurs": "Adductoren",
+      "muscle_obliques": "Schuine buikspieren",
+      "sp_corps_face": "Voorkant",
+      "sp_corps_dos": "Achterkant",
+      "sp_corps_hint": "Tik tot {{n}} spieren aan die u eerst wilt ontwikkelen, of houd het hele lichaam.",
+      "sp_corps_max": "Maximaal {{n}} spieren. Tik er een aan om hem te verwijderen.",
+      "sp_corps_retirer": "{{muscle}} verwijderen",
+      "sp_corps_titre": "Wat wilt u ontwikkelen?",
+      "sp_corps_sous": "Tik de spieren aan op het silhouet. Optioneel.",
+      "sp_lieu_exterieur": "Buiten",
+      "sp_lieu_exterieurCourt": "Buiten",
+      "sp_lieu_exterieurSub": "Park, eigen gewicht",
+      "sp_lieu_exterieurHint": "Programma met eigen gewicht, met de optrekstang in het park en het kleine materiaal dat u meeneemt, hieronder aan te vinken.",
+      "sp_cout_gratuit": "Gratis",
+      "sp_cout_payant": "Betaald",
+      "sp_temps_total": "Ongeveer {{duree}} per week",
+      "sp_temps_h": "{{h}} u",
+      "sp_temps_hmin": "{{h}} u {{min}} min",
+      "sp_temps_detail": "Trainingen per week: {{s}}, elk ongeveer {{n}} min",
+      "sp_delai": "Met regelmatig trainen komen de eerste krachtwinsten meestal na {{a}} tot {{b}} weken, en zichtbare veranderingen na {{c}} tot {{d}} weken. Dat verschilt per persoon.",
+      "sp_delai_maintien": "Met regelmatig trainen neemt de kracht meestal toe na {{a}} tot {{b}} weken en blijft uw conditie behouden. Dat verschilt per persoon.",
+      "sp_souhaite": "Gewenst materiaal",
+      "sp_souhaiteHint": "We zoeken de laagste prijs in de Pearl-catalogus. U vindt die in de instellingen.",
+      "sp_item_corde": "Springtouw",
+      "sp_item_traction": "Optrekstang",
+      "sp_item_halteres": "Dumbbells",
+      "sp_item_elastiques": "Weerstandsbanden",
+      "sp_item_tapis": "Trainingsmat",
+      "sp_item_kettlebell": "Kettlebell",
+      "sp_kw_corde": "springtouw",
+      "sp_kw_traction": "optrekstang",
+      "sp_kw_halteres": "dumbbell",
+      "sp_kw_elastiques": "weerstandsband",
+      "sp_kw_tapis": "trainingsmat, yogamat",
+      "sp_kw_kettlebell": "kettlebell",
+      "sp_manque_titre": "U mist nog",
+      "sp_manque_sous": "Gewenst of nuttig materiaal voor uw programma, tegen de laagste prijs in de Pearl-catalogus.",
+      "sp_manque_recherche": "Bezig met zoeken",
+      "sp_manque_prix": "Vanaf {{prix}} bij {{boutique}}",
+      "sp_manque_aucun": "Nog niet beschikbaar bij u in de buurt",
+      "sp_manque_ajouter": "In winkelwagen",
+      "sp_manque_ajoute": "Toegevoegd",
+      "sp_manque_options": "Er zijn meerdere modellen. Kies het uwe in het tabblad Producten.",
+      "sp_manque_erreur": "Toevoegen is niet gelukt. Probeer het opnieuw.",
+      "sp_manque_prixSeul": "Vanaf {{prix}}",
+      "prog_level": "Niveau {{n}} van {{m}}",
+      "prog_nextKg": "Volgende stap: +{{kg}} kg",
+      "prog_nextSecs": "Volgende stap: +{{n}} s",
+      "prog_nextReps": "Volgende stap: één herhaling meer",
+      "prog_weekRamp": "Opbouwweek {{n}}",
+      "prog_weekDeload": "Lichte week",
+      "prog_why_cycle": "Na vijf opbouwweken nemen we gas terug om sterker verder te gaan. 40 % minder sets, de gewichten blijven.",
+      "prog_why_stagnation": "Uw resultaten staan al twee trainingen stil. 40 % minder sets, de gewichten blijven, daarna gaat u hoger verder.",
+      "prog_why_recovery": "Uw herstel blijft laag. 40 % minder sets, de gewichten blijven, daarna gaat u hoger verder.",
+      "prog_setsTitle": "Sets per spier deze week",
+      "prog_setsOf": "{{done}} van {{total}}",
+      "prog_extraTitle": "Training toevoegen",
+      "prog_extraText": "U houdt uw tempo al drie weken vol. Als u wilt, kunt u één training per week toevoegen.",
+      "prog_extraConfirm": "Uw programma wordt opnieuw opgebouwd met één training meer per week. Uw huidige programma wordt vervangen.",
+      "prog_extraYes": "Training toevoegen",
+      "prog_newVariant": "Nieuwe variant, iets zwaarder",
+      "prog_tempo": "Langzamer tempo: zak in 3 seconden naar beneden",
+      "prog_superset": "Superset met {{name}}: ga zonder rust door, rust daarna {{s}} s",
+      "prog_restHint": "{{s}} s rust tussen de sets",
+      "prog_dropLast": "Laatste set als dropset: zonder rust het gewicht 20 tot 30 % verlagen en nog herhalingen doen",
+      "prog_rir": "Stop elke set 1 of 2 herhalingen voor het falen",
+      "prog_rest_legs": "Rust aanbevolen, uw benen herstellen nog, {{h}} u",
+      "prog_rest_chest": "Rust aanbevolen, uw borstspieren herstellen nog, {{h}} u",
+      "prog_rest_back": "Rust aanbevolen, uw rug herstelt nog, {{h}} u",
+      "prog_rest_shoulders": "Rust aanbevolen, uw schouders herstellen nog, {{h}} u",
+      "prog_rest_arms": "Rust aanbevolen, uw armen herstellen nog, {{h}} u",
+      "prog_rest_core": "Rust aanbevolen, uw buikspieren herstellen nog, {{h}} u",
+      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -3165,7 +3390,13 @@
       "order": "Bestellen · {{total}}",
       "ingredients": "{{count}} ingrediënten",
       "ingredients_one": "{{count}} ingrediënt",
-      "ingredients_other": "{{count}} ingrediënten"
+      "ingredients_other": "{{count}} ingrediënten",
+      "orderSplit": "{{n}} in uw winkelwagen, {{m}} toegevoegd aan uw lijst",
+      "orderSplit_one": "{{n}} in uw winkelwagen, {{m}} toegevoegd aan uw lijst",
+      "acheterIngredients": "Ingrediënten kopen",
+      "acheterEnCours": "Uw winkelmand wordt klaargezet",
+      "auPanier": "{{count}} in de winkelmand",
+      "rienAAcheter": "Er zijn op dit moment geen ingrediënten om te kopen."
     },
     "parcours": {
       "diet": {
@@ -3317,6 +3548,326 @@
       "etoiles": "{{count}} sterren",
       "etoiles_one": "{{count}} ster",
       "etoiles_other": "{{count}} sterren"
+    },
+    "suivi": {
+      "aujourdhui": "Vandaag",
+      "ceJourLa": "Die dag",
+      "jourPrecedent": "Vorige dag",
+      "jourSuivant": "Volgende dag",
+      "poids": "Gewicht",
+      "kg": "{{n}} kg",
+      "moins": "Minder",
+      "plus": "Meer",
+      "peseeFaite": "Gewicht opgeslagen",
+      "peseeMuscu": "Gewicht overgenomen uit Training",
+      "enregistrerPoids": "Dit gewicht opslaan",
+      "eau": "Water",
+      "objectifVerres": "Doel {{n}} glazen",
+      "moinsVerre": "Eén glas minder",
+      "plusVerre": "Eén glas meer",
+      "nuit": "Nacht",
+      "nuitNotee": "Nacht genoteerd",
+      "nuitParDefaut": "Standaardwaarde, pas deze aan",
+      "moinsDemiHeure": "30 minuten minder",
+      "plusDemiHeure": "30 minuten meer",
+      "heures": "{{h}} u",
+      "heuresMinutes": "{{h}} u {{m}}",
+      "heuresN": "{{n}} u",
+      "humeur": "Stemming",
+      "humeur1": "Heel slecht",
+      "humeur2": "Eerder slecht",
+      "humeur3": "Neutraal",
+      "humeur4": "Eerder goed",
+      "humeur5": "Heel goed",
+      "energie": "Energie van de dag",
+      "kcalSur": "{{mange}} van {{vise}} kcal",
+      "proteines": "Eiwitten",
+      "glucides": "Koolhydraten",
+      "lipides": "Vetten",
+      "gSur": "{{g}} / {{vise}} g",
+      "g": "{{g}} g",
+      "estimation": "Koolhydraten en vetten geschat op basis van calorieën en eiwitten.",
+      "repasDuJour": "Maaltijden van de dag",
+      "aucunRepasPrevu": "Geen maaltijd gepland op deze dag in uw week.",
+      "mange": "Gegeten",
+      "kcalN": "{{n}} kcal",
+      "ajoute": "Toegevoegd",
+      "repasLibre": "Vrije maaltijd",
+      "retirer": "Verwijderen",
+      "ajouterRepas": "Maaltijd toevoegen",
+      "fermer": "Sluiten",
+      "depuisRecettes": "Recepten",
+      "saisieRapide": "Snel invoeren",
+      "chercherRecette": "Recept zoeken",
+      "rechercheAide": "Typ minstens twee letters.",
+      "aucuneRecette": "Geen recept gevonden.",
+      "kcalProt": "{{kcal}} kcal · {{prot}} g eiwit",
+      "nomRepas": "Naam van de maaltijd",
+      "kcal": "Calorieën (kcal)",
+      "proteinesG": "Eiwit (g)",
+      "ajouter": "Toevoegen",
+      "seanceDuJour": "Training van de dag",
+      "seanceFaite": "Training gedaan",
+      "seanceFaiteMin": "Training gedaan, {{n}} min",
+      "seancePrevue": "Vandaag staat een training gepland.",
+      "repos": "Rustdag, geen training gepland.",
+      "marquerSeance": "Markeren als gedaan",
+      "annulerSeance": "Training ongedaan maken",
+      "ouvrirSeance": "Training openen",
+      "accompli": "Wat er bereikt is",
+      "acc_seance": "Training gedaan",
+      "accRepos": "Rustdag gerespecteerd",
+      "accRepas": "Maaltijden gevolgd {{x}} van {{y}}",
+      "acc_eau": "Waterdoel bereikt",
+      "acc_pesee": "Gewogen",
+      "serieAide": "Een dag is geslaagd met minstens 3 van de 4 vinkjes.",
+      "voirTableau": "Voortgangsoverzicht bekijken",
+      "tableau": "Voortgang",
+      "retour": "Terug",
+      "vueJour": "Dag",
+      "vueSemaine": "Week",
+      "vueMois": "Maand",
+      "vueAnnee": "Jaar",
+      "g_poids": "Gewicht",
+      "g_kcal": "Gegeten calorieën",
+      "g_seances": "Trainingen",
+      "g_eau": "Water",
+      "g_sommeil": "Slaap",
+      "seanceNon": "Geen training",
+      "pasDePesee": "Geen weging in deze periode.",
+      "tendanceAide": "Curve afgevlakt over 7 dagen, lichte punten voor de dagelijkse wegingen.",
+      "moyenneKcal": "Gemiddeld {{n}} kcal",
+      "objectifTrait": "De dunne lijn toont het doel.",
+      "moyenneVerres": "Gemiddeld {{n}} glazen",
+      "moyenneHeures": "Gemiddeld {{n}} u",
+      "avantApres": "Voor / na",
+      "avant": "Voor",
+      "apres": "Na",
+      "vue_face": "Voorkant",
+      "vue_profil": "Zijkant",
+      "vue_dos": "Rug",
+      "sansPhoto": "Geen foto",
+      "prendrePhoto": "Maken",
+      "choisirPhoto": "Kiezen",
+      "photoAide": "De foto van vandaag wordt op dit apparaat bewaard. Lang drukken om te verwijderen.",
+      "photoRefuseeTitre": "Toegang geweigerd",
+      "photoRefusee": "Sta toegang toe in de instellingen van uw telefoon.",
+      "photoErreurTitre": "Foto niet opgeslagen",
+      "photoErreur": "Probeer het opnieuw.",
+      "retirerPhotoTitre": "Foto verwijderen?",
+      "retirerPhoto": "Deze wordt van dit apparaat gewist.",
+      "annuler": "Annuleren",
+      "mesures": "Metingen",
+      "ecart": "Verschil",
+      "m_poids": "Gewicht",
+      "m_tourTaille": "Taille",
+      "m_tourBras": "Arm",
+      "m_tourCuisse": "Dij",
+      "m_tourPoitrine": "Borst",
+      "m_tourHanches": "Heupen",
+      "unites": "Gewicht in kg, omtrekken in cm.",
+      "enregistrer": "Opslaan",
+      "saisirMesures": "Mijn maten invoeren",
+      "composerSemaineSportive": "Mijn sportweek samenstellen",
+      "composition": "Bezig met samenstellen",
+      "verres_one": "{{n}} glas",
+      "verres_other": "{{n}} glazen",
+      "accRepasLibre_one": "{{n}} maaltijd genoteerd",
+      "accRepasLibre_other": "{{n}} maaltijden genoteerd",
+      "serie_one": "geslaagde dag op rij",
+      "serie_other": "geslaagde dagen op rij",
+      "seancesN_one": "{{n}} training",
+      "seancesN_other": "{{n}} trainingen",
+      "cm": "cm"
+    },
+    "demander": {
+      "titre": "Vragen",
+      "placeholderRecettes": "Bijv. recepten met wat ik heb, lichte avondmaaltijd",
+      "placeholderMuscu": "Bijv. schouders zonder materiaal, sessie van 20 min",
+      "envoyer": "Verzoek versturen",
+      "chargement": "Ik zoek voor u...",
+      "erreur": "Er is iets misgegaan. Probeer het zo meteen opnieuw.",
+      "reessayer": "Opnieuw proberen",
+      "voir": "Bekijken",
+      "ajoute": "Toegevoegd",
+      "remplace": "Vervangen",
+      "oui": "Ja, bevestigen",
+      "ajouterRepas": "Toevoegen aan {{repas}}",
+      "remplacerRepas": "{{repas}} vervangen",
+      "ajouterProgramme": "Aan programma toevoegen",
+      "ajouterSeance": "Aan mijn sessie toevoegen",
+      "remplacerExo": "In mijn programma vervangen",
+      "aLaPlaceDe": "In plaats van {{exo}}",
+      "choisirRepas": "Kies de maaltijd die u wilt vervangen.",
+      "choisirSeance": "Kies de sessie",
+      "pasDeRepas": "Uw week bevat nog geen maaltijden om te vervangen.",
+      "pasDeProgramme": "Maak eerst uw programma aan om oefeningen toe te voegen.",
+      "jourPlein": "Deze sessie is vol (maximaal 15 oefeningen).",
+      "manquants": "Ontbrekende ingrediënten: {{n}}",
+      "toutPresent": "Alle ingrediënten zijn aanwezig",
+      "upsell": "Uitgebreide antwoorden met Pearl One",
+      "seanceTitre": "Voorgestelde sessie",
+      "duree": "Ongeveer {{min}} minuten",
+      "series": "{{series}} sets van {{reps}}",
+      "seriesSec": "{{series}} sets van {{reps}} sec.",
+      "confirmerExoAjouter": "{{exo}} toevoegen aan sessie {{seance}}?",
+      "confirmerExoRemplacer": "{{ancien}} in uw programma vervangen door {{nouveau}}?",
+      "confirmerSeance": "Deze oefeningen toevoegen aan sessie {{seance}}?",
+      "note": {
+        "quota": "Uw quotum aan uitgebreide antwoorden is voorlopig bereikt. Hier is het eenvoudige antwoord.",
+        "hors": "Uitgebreide antwoorden zijn momenteel niet beschikbaar. Hier is het eenvoudige antwoord."
+      },
+      "sug": {
+        "recettes1": "Recepten met wat ik heb",
+        "recettes2": "Een lichte avondmaaltijd",
+        "recettes3": "Vegetarisch in 20 min",
+        "recettes4": "Het avondeten van donderdag vervangen door iets lichters",
+        "muscu1": "Schouders zonder materiaal",
+        "muscu2": "Sessie van 20 minuten",
+        "muscu3": "Pijn aan de knie, squats vervangen",
+        "muscu4": "Billen thuis"
+      },
+      "rep": {
+        "recettes": "Hier zijn enkele ideeën voor u.",
+        "frigo": "Dit kunt u koken met wat u heeft, te beginnen met wat de minste boodschappen vraagt.",
+        "frigoVide": "Uw koelkast is voorlopig leeg. Voeg uw ingrediënten toe in het betreffende onderdeel of noem ze in uw vraag, bijvoorbeeld \"ik heb rijst en courgette\".",
+        "frigoRien": "Ik vond geen recept dat met deze ingrediënten en een paar boodschappen te maken is.",
+        "remplacer": "Hier zijn ideeën om deze maaltijd te vervangen. Er verandert niets zonder uw akkoord.",
+        "ajouter": "Dit stel ik voor om aan uw week toe te voegen. Er verandert niets zonder uw akkoord.",
+        "relache": "Precies dat vond ik niet. Hier zijn vergelijkbare ideeën.",
+        "aucune": "Ik vond niets voor deze vraag. Probeer andere woorden.",
+        "sansSemaine": "U heeft nog geen weekplanning. Hier zijn intussen enkele recepten.",
+        "aucunRepas": "Ik vond geen aanpasbare maaltijd op dat moment van uw week.",
+        "verrouille": "Deze maaltijd is vergrendeld. Ontgrendel hem eerst om hem te vervangen.",
+        "exos": "Hier zijn oefeningen die bij uw vraag passen.",
+        "ajouterExo": "Hier zijn oefeningen die u aan uw programma kunt toevoegen.",
+        "seance": "Hier is een sessie van ongeveer {{min}} minuten.",
+        "variantes": "Deze oefening staat niet in uw programma. Hier zijn mogelijke varianten.",
+        "aucunExo": "Ik vond geen oefening met dit materiaal. Probeer ander materiaal of een andere spier.",
+        "rienARemplacer": "Ik vond geen oefening om te vervangen in uw programma.",
+        "sansProgramme": "U heeft nog geen programma. Maak er een aan om oefeningen te kunnen vervangen.",
+        "aucunRemplacant": "Ik vond geen geschikte variant met uw materiaal.",
+        "remplacerExo": "Dit zijn de oefeningen die ik voorstel te vervangen. Er verandert niets zonder uw akkoord.",
+        "nonCompris": "Ik begreep uw vraag niet. Probeer een paar woorden, bijvoorbeeld een spier, een maaltijd of een duur.",
+        "avertDouleur": "Uit voorzorg vermijden deze voorstellen de pijnlijke zone. Houdt de pijn aan, vraag dan advies aan een zorgprofessional."
+      },
+      "mots": {
+        "ajouter": "voeg toe|toevoegen|zet",
+        "remplacer": "vervang|vervangen|wissel|verander",
+        "frigo": "koelkast|wat ik heb|restjes|voorraad",
+        "seance": "training|sessie|workout|oefensessie",
+        "douleur": "pijn|blessure|doet pijn|last van",
+        "sansMateriel": "zonder materiaal|zonder apparatuur|lichaamsgewicht",
+        "maison": "thuis|bij mij thuis",
+        "salle": "sportschool|gym",
+        "rapide": "snel|vlot|rap",
+        "leger": "licht|lichter|lichte",
+        "economique": "goedkoop|budget|voordelig",
+        "proteine": "eiwit|eiwitten|eiwitrijk",
+        "demain": "morgen",
+        "aujourdhui": "vandaag",
+        "genou": "knie|knieën",
+        "epaule": "schouder|schouders",
+        "dos": "rug|onderrug",
+        "poignet": "pols|polsen",
+        "coude": "elleboog|ellebogen",
+        "cheville": "enkel|enkels",
+        "minute": "min|minuten|minuut",
+        "halteres": "dumbbells|halters",
+        "traction": "optrekstang|pull-up stang",
+        "elastique": "weerstandsband|elastiek|elastieken"
+      }
+    },
+    "personnes": {
+      "moi": "Ik",
+      "suivie": "Gevolgde persoon",
+      "ajouter": "Persoon toevoegen",
+      "ajouterTitre": "Wie wilt u volgen?",
+      "ajouterAide": "Kies iemand uit uw huishouden of voeg een nieuwe persoon toe. Hun tracking en Muscu-profiel staan los van de uwe.",
+      "nouvelle": "Nieuwe persoon",
+      "sansPrenom": "Persoon zonder voornaam",
+      "prenom": "Voornaam",
+      "prenomTitre": "Wat is de voornaam?",
+      "prenomAide": "Voor het volgen van een persoon is een voornaam nodig.",
+      "prenomRequis": "Voer een voornaam in.",
+      "valider": "Bevestigen",
+      "annuler": "Annuleren",
+      "retour": "Terug",
+      "erreurAjout": "Deze persoon kon niet worden toegevoegd. Probeer het opnieuw.",
+      "erreurLimite": "U volgt al het aantal personen dat in uw abonnement is inbegrepen.",
+      "pearlOneTitre": "Volg een 2e persoon met Pearl One",
+      "pearlOneTexte": "Met Pearl One volgt u een tweede persoon uit uw huishouden, met eigen tracking en een eigen Muscu-profiel.",
+      "pearlOneBouton": "Ontdek Pearl One",
+      "lectureTitre": "Tracking van {{prenom}} is alleen-lezen",
+      "lectureTexte": "De gegevens van {{prenom}} blijven bewaard. Om ze te wijzigen is Pearl One nodig.",
+      "poidsDe": "Gewicht van {{prenom}}",
+      "seanceDe": "Training van {{prenom}}",
+      "reinitTitre": "Tracking per persoon",
+      "reinitAide": "Wist de tracking, het Muscu-profiel, het programma en de trainingen van slechts één persoon.",
+      "reinitBouton": "Tracking van {{prenom}} resetten",
+      "reinitConfirmTitre": "Tracking van {{prenom}} resetten?",
+      "reinitConfirmTexte": "De tracking, het Muscu-profiel, het programma en de trainingen van {{prenom}} worden gewist. De andere personen en uw huishouden blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
+      "reinitOk": "Resetten",
+      "reinitErreur": "Het resetten is niet gelukt. Probeer het opnieuw.",
+      "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen."
+    },
+    "viral": {
+      "shareWeek": "Mijn week delen",
+      "weekTitle": "Mijn Pearl List-week",
+      "free": "vrije maaltijd",
+      "weekKcal": "gemiddeld {{kcal}} kcal per dag",
+      "weekPrice": "Ongeveer {{price}}",
+      "inviteTitle": "Vrienden uitnodigen",
+      "inviteHint": "Deel uw Pearl Streets-code met uw naasten.",
+      "inviteCode": "Uw code",
+      "inviteGet": "Mijn link ophalen",
+      "inviteShare": "Mijn link delen",
+      "inviteMsg": "Kom bij mij op Pearl Streets met mijn code {{code}}: {{link}}",
+      "prShare": "Dit record delen",
+      "prMsg": "Nieuw record bij {{exercise}}: {{set}}.",
+      "weekHeldShare": "Mijn gehaalde week delen",
+      "weekHeldMsg": "Week gehaald: {{count}} trainingen gedaan.",
+      "goalShare": "Mijn bereikte doel delen",
+      "goalMsg": "Dagdoel bereikt!"
+    },
+    "formules": {
+      "titre": "Kies uw Pearl One abonnement",
+      "intro": "Kies het abonnement dat bij u past.",
+      "raison": {
+        "personnes": "Nog een persoon volgen hoort bij de Pearl One abonnementen.",
+        "ia": "De slimme assistent hoort bij de Pearl One abonnementen.",
+        "photo": "De analyse van uw foto's hoort bij de Pearl One abonnementen.",
+        "sante": "Het verbonden horloge en de weegschaal horen bij de Pearl One abonnementen."
+      },
+      "recommandee": "Aanbevolen",
+      "votreFormule": "Uw abonnement",
+      "moisCourt": "/maand",
+      "puis": "Introductieprijs vóór {{date}}, daarna {{base}}.",
+      "garantie": "Prijs gegarandeerd gedurende {{duree}}.",
+      "dureeAns_one": "{{count}} jaar",
+      "dureeAns_other": "{{count}} jaar",
+      "dureeMois_one": "{{count}} maand",
+      "dureeMois_other": "{{count}} maanden",
+      "choisir": "Kies {{nom}}",
+      "voir": "Abonnementen bekijken",
+      "comparer": "Alles vergelijken",
+      "reduire": "Minder tonen",
+      "chargement": "Abonnementen laden",
+      "erreur": "De abonnementen konden niet worden geladen. U kunt ze bekijken op de website.",
+      "paiement": "De betaling gebeurt op de website van Pearl Streets, met hetzelfde account.",
+      "av": {
+        "personnes": "Gevolgde personen: {{n}}",
+        "ia": "Slimme assistent inbegrepen",
+        "livraison": "Gratis leveringen per maand: {{n}}",
+        "xp": "XP-cashback x{{n}}",
+        "avantPremiere": "Aanbiedingen als eerste",
+        "avantPremiereH": "Aanbiedingen als eerste, {{n}} u voorsprong",
+        "sejourMois": "Pearl Séjour: {{n}} per maand",
+        "sejourJour": "Pearl Séjour: {{n}} per dag",
+        "sante": "Verbonden horloge en weegschaal",
+        "reduction": "Ledenkorting in winkels",
+        "rencontres": "Pearl Meet, ontmoetingen"
+      }
     }
   },
   "counts": {
@@ -3422,7 +3973,15 @@
     "chatPlaceholder": "Schrijf uw bericht",
     "chatEnvoyer": "Versturen",
     "chatErreur": "De chat reageert op dit moment niet. U kunt ons een e-mail sturen.",
-    "chatConnexion": "Log in op uw account om met ons te chatten, of stuur ons een e-mail."
+    "chatConnexion": "Log in op uw account om met ons te chatten, of stuur ons een e-mail.",
+    "livraisonUniquement": "{{boutique}}: alleen bezorging",
+    "retraitUniquement": "{{boutique}}: alleen afhalen in de winkel",
+    "surPlaceUniquement": "{{boutique}}: alleen ter plaatse",
+    "calculEnCours": "Bezig met berekenen",
+    "fraisEtapeSuivante": "Kosten worden in de volgende stap berekend",
+    "horairesIndicatifs": "Tijden zijn indicatief, de winkel bevestigt ze.",
+    "aucunCreneauCommun": "Geen gemeenschappelijk tijdvak op deze dag, kies een andere dag of splits de bestelling.",
+    "paiementDansApp": "Betalen kan in de app"
   },
   "rayons": {
     "titre": "Schappen",
@@ -3444,5 +4003,124 @@
     "epuise": "Uitverkocht",
     "ajouterProduits": "Producten toevoegen",
     "listeMagique": "Uw magische lijst"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Push-ups op de knieën",
+      "tip": "Handen onder de schouders, lichaam in één lijn van knieën tot hoofd. Zak met de borst dicht bij de grond zonder uw rug te hol te maken."
+    },
+    "pompes-declinees": {
+      "name": "Decline push-ups",
+      "tip": "Voeten op een bank of stoel, lichaam recht. Zak naar beneden met de ellebogen op 45° van de romp."
+    },
+    "pompes-archer": {
+      "name": "Archer push-ups",
+      "tip": "Handen ver uit elkaar, zak naar één kant terwijl de andere arm gestrekt blijft. Wissel van kant."
+    },
+    "dips-banc-tendu": {
+      "name": "Bankdips met gestrekte benen",
+      "tip": "Handen op de bank, benen gestrekt voor u. Zak tot 90° in de ellebogen zonder de schouders op te trekken."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Bulgaarse split squat met eigen lichaamsgewicht",
+      "tip": "Achterste voet op een bank, zak recht naar beneden. Houd uw romp rechtop en de voorste knie in lijn met de voet."
+    },
+    "pistol-assiste": {
+      "name": "Eenbenige squat met steun",
+      "tip": "Houd u vast aan een steun en zak op één been, het andere been gestrekt voor u. Duw door uw hiel omhoog."
+    },
+    "gainage-dynamique": {
+      "name": "Dynamische plank",
+      "tip": "In plankpositie op de handen raakt u eerst de ene en dan de andere schouder aan, zonder met het bekken te zwaaien."
+    },
+    "tractions-elastique": {
+      "name": "Pull-ups met weerstandsband",
+      "tip": "Een band onder uw voeten of knieën helpt u omhoog. Trek uw kin boven de stang zonder te zwaaien."
+    },
+    "tractions-negatives": {
+      "name": "Negatieve pull-ups",
+      "tip": "Spring omhoog en laat u daarna zo langzaam mogelijk zakken, in 4 tot 5 seconden, tot uw armen gestrekt zijn."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Pike push-ups met verhoogde voeten",
+      "tip": "Voeten op een bank, heupen hoog. Zak met uw hoofd tussen uw handen en duw weer omhoog."
+    },
+    "mollets-une-jambe": {
+      "name": "Kuitheffen op één been",
+      "tip": "Sta op één voet, kom zo hoog mogelijk op uw tenen en zak langzaam terug. Houd u vast aan een steun."
+    }
+  },
+  "drive": {
+    "titre": "Drive",
+    "sousTitre": "Zonder uit te stappen",
+    "vehiculeTitre": "Uw voertuig",
+    "vehiculeAide": "De winkel brengt uw bestelling naar uw auto.",
+    "vehicule": "Voertuig",
+    "vehiculeExemple": "Grijze Clio",
+    "plaque": "Kenteken",
+    "place": "Plek",
+    "placeFacultative": "Optioneel",
+    "placeN": "Plek {{place}}",
+    "vehiculeRequis": "Vul uw voertuig en kenteken in, zodat de winkel u kan vinden.",
+    "indisponible": "Deze winkel biedt geen drive meer aan. Uw bestelling staat weer op afhalen in de winkel, u kunt opnieuw bevestigen.",
+    "arriveTitre": "Drive",
+    "arriveBouton": "Ik ben er",
+    "arriveConfirmation": "De winkel laten weten dat u er bent?",
+    "arriveEchec": "De winkel kon niet worden gewaarschuwd. Probeer het zo opnieuw.",
+    "boutiquePrevenue": "De winkel is gewaarschuwd"
+  },
+  "photo": {
+    "aVerifier": "Controleren",
+    "abonnementBouton": "Pearl One ontdekken",
+    "abonnementFrigo": "Met Pearl One volstaat een foto van uw koelkast om uw ingrediënten te herkennen en recepten te vinden.",
+    "abonnementRepas": "Met Pearl One volstaat een foto van uw maaltijd om de voedingsmiddelen, de calorieën en de kwaliteit van de maaltijd te schatten.",
+    "abonnementTitre": "Automatische analyse met Pearl One",
+    "aideFrigo": "Fotografeer de binnenkant van uw koelkast of voorraadkast. U kunt de lijst aanpassen voordat u naar recepten zoekt.",
+    "aideRepas": "Fotografeer uw bord. U kunt de hoeveelheden aanpassen voordat u het aan de maaltijden van vandaag toevoegt.",
+    "ajouterFrigo": "Aan mijn koelkast toevoegen",
+    "ajouterIngredient": "Ingrediënt toevoegen",
+    "ajouterRepas": "Aan de maaltijden van vandaag toevoegen",
+    "analyse": "Uw foto wordt geanalyseerd...",
+    "appareil": "Camera",
+    "aucunAliment": "Er is geen voedsel herkend. U kunt uw maaltijd handmatig invoeren.",
+    "aucunIngredient": "Geen ingrediënt herkend. Voeg ze handmatig toe.",
+    "confidentialite": "De foto wordt alleen voor de analyse gebruikt en niet bewaard.",
+    "erreur": "Er is een fout opgetreden. Probeer het zo meteen opnieuw.",
+    "estimation": "Dit is een schatting om te controleren, u kunt de waarden aanpassen.",
+    "frigoAjoute": "Aan uw koelkast toegevoegd",
+    "frigoBouton": "Mijn koelkast fotograferen",
+    "g": "g",
+    "galerie": "Galerij",
+    "grammesDe": "Gram {{nom}}",
+    "imageInvalide": "Deze afbeelding kan niet worden geanalyseerd. Probeer een andere foto.",
+    "inconnus": "Sommige ingrediënten staan niet in de catalogus en worden bij het zoeken genegeerd.",
+    "indisponible": "De foto-analyse is momenteel niet beschikbaar. U kunt uw maaltijd handmatig invoeren of het later opnieuw proberen.",
+    "kcal": "kcal",
+    "kcalDe": "Calorieën van {{nom}}",
+    "nomIngredient": "Ingrediënt",
+    "nonConnecte": "Log in op uw Pearl Streets-account om een foto te analyseren.",
+    "noteSur10": "{{n}} op 10",
+    "permission": "Pearl List heeft geen toegang tot de camera of uw foto's. U kunt dit toestaan in de instellingen van uw telefoon.",
+    "qualite": "Kwaliteit van de maaltijd",
+    "quota": "U heeft de limiet van 20 foto's voor vandaag bereikt. Morgen kunt u er weer sturen en handmatig invoeren blijft mogelijk.",
+    "reessayer": "Opnieuw proberen",
+    "refaire": "Nieuwe foto",
+    "refusFrigo": "Deze foto lijkt geen koelkast of ingrediënten te tonen.",
+    "refusRepas": "Deze foto lijkt geen maaltijd te tonen.",
+    "reprendre": "Maak een nieuwe foto",
+    "reglages": "Instellingen openen",
+    "repasBouton": "Mijn maaltijd fotograferen",
+    "reseau": "Verbinding mislukt. Controleer uw netwerk en probeer het opnieuw.",
+    "retirerAliment": "{{nom}} verwijderen",
+    "retirerIngredient": "{{nom}} verwijderen",
+    "saisieManuelle": "Handmatig invoeren",
+    "titreFrigo": "Foto van mijn koelkast",
+    "titreParDefaut": "Gefotografeerde maaltijd",
+    "titreRepas": "Foto van mijn maaltijd",
+    "total": "Totaal",
+    "totalKcal": "{{n}} kcal",
+    "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
+    "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
+    "trouverRecettes": "Recepten zoeken"
   }
 }

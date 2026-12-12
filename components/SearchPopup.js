@@ -9,9 +9,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  SafeAreaView,
   Image,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 // Ecran deplie d'un pliable : rendue sur la moitie qui l'ouvre.
 import Modal from './DeuxEcrans';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +20,7 @@ import { autocorrectName } from '../utils/spellcheck';
 import SEARCH_MAP from '../data/search-map.json';
 import { libelleDetail } from '../lib/libelleDetail';
 import { Ionicons } from '@expo/vector-icons';
-import { MARCHE, SERIF, TAILLES } from './ui/marche';
+import { MARCHE, ETATS, SERIF, TAILLES } from './ui/marche';
 
 const BRAND = MARCHE.noir;
 
@@ -344,7 +344,7 @@ const SearchItem = React.memo(
                     height: 32,
                     borderRadius: 16,
                     borderWidth: 1.5,
-                    borderColor: '#EF4444',
+                    borderColor: ETATS.erreur.texte,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
@@ -705,7 +705,7 @@ export default function SearchPopup({
             />
 
             {/* Bottom: selected items list + Terminer */}
-            <SafeAreaView style={{ backgroundColor: MARCHE.card }}>
+            <SafeAreaView edges={['bottom']} style={{ backgroundColor: MARCHE.card }}>
               {selList.length > 0 && (
                 <View style={{ borderTopWidth: 1, borderTopColor: MARCHE.border }}>
                   <ScrollView
@@ -755,7 +755,7 @@ export default function SearchPopup({
                                   height: 28,
                                   borderRadius: 14,
                                   borderWidth: 1.5,
-                                  borderColor: '#EF4444',
+                                  borderColor: ETATS.erreur.texte,
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                 }}

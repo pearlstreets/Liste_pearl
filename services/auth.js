@@ -1,6 +1,23 @@
-import { apiPost, apiPut, apiUpload, apiDeleteWithStatus, saveTokens, clearTokens, getTokens, apiGet } from './api';
+import {
+  apiPost,
+  apiPut,
+  apiUpload,
+  apiDeleteWithStatus,
+  saveTokens,
+  clearTokens,
+  getTokens,
+  apiGet,
+} from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { clearAllMenus } from '../lib/menus/storage';
+import {
+  clearAllMenus,
+  hasMuscuData,
+  hasMuscuHorsCompte,
+  MUSCU_LOG_ARCHIVE_PREFIX,
+  MENUS_KEY,
+  compterPhotosSuiviPersonnes,
+} from '../lib/menus/storage';
+import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
 import { setSecureItem, removeSecureItem, removeSecureItems, SECURE_KEYS } from './secureStorage';
 import { flushMenusSync, resetMenusSyncSession, requestMenusSync } from './menusSync';
 
@@ -25,16 +42,15 @@ export async function registerUser({
   // (manualAddress + automatic_address) en JSON string. Pearl List n'a pas de
   // champ adresse à l'inscription → placeholder, complété plus tard dans le
   // profil / à la livraison. Contrat vérifié sur app-prod (201 Created).
-  const addr =
-    address || {
-      address1: '',
-      address2: '',
-      postalCode: '',
-      city: '',
-      country: 'France',
-      lat: '',
-      lang: '',
-    };
+  const addr = address || {
+    address1: '',
+    address2: '',
+    postalCode: '',
+    city: '',
+    country: 'France',
+    lat: '',
+    lang: '',
+  };
   const addrStr = JSON.stringify(addr);
   const fd = new FormData();
   fd.append('username', username);
@@ -192,7 +208,84 @@ const isUserScopedKey = (k) =>
   typeof k === 'string' &&
   (k.startsWith('SG_ITEMS__') || // listes nommées
     (k.startsWith('USER_') && k.endsWith('_DATA')) || // anciennes copies par compte
-    k.startsWith('__SECURE__'));
+    k.startsWith('__SECURE__') ||
+    // Archives du journal Muscu : sinon lisibles par le compte suivant.
+    (typeof MUSCU_LOG_ARCHIVE_PREFIX === 'string' && k.startsWith(MUSCU_LOG_ARCHIVE_PREFIX)));
+
+const PHOTOS_FLUSH_MAX_MS = 5000;
+
+/**
+ * Avant une déconnexion : fait partir les menus et les photos en attente, puis rend ce qui serait
+ * perdu en effaçant l'appareil (données absentes du compte). Ne lève jamais.
+ * -> { menusFlushed: true, perdues: [{ type: 'menus' } | { type: 'photos', nombre }
+ *      | { type: 'listes', noms } | { type: 'panier' } | { type: 'muscu' }
+ *      | { type: 'photosSuivi', nombre }] }
+ * La fiche, le programme et le journal Muscu (120 dernières séances) et le suivi (sans ses photos) font
+ * partie des menus sauvegardés : annoncés seulement si la sauvegarde n'est pas confirmée, ou pour ce
+ * qui n'y part pas (séance en cours, séances plus anciennes, archives).
+ */
+export async function listerDonneesNonSauvegardees() {
+  const perdues = [];
+  let menusOk = false;
+  try {
+    menusOk = await flushMenusSync();
+  } catch {
+    menusOk = false;
+  }
+  if (!menusOk) perdues.push({ type: 'menus' });
+  try {
+    // Chargé ici : `auth` reste utilisable sans react-native, le module des photos ne l'est pas.
+    const photos = require('./recipePhotos');
+    let limite;
+    await Promise.race([
+      Promise.resolve(photos.flushPendingPhotos()).catch(() => null),
+      new Promise((r) => {
+        limite = setTimeout(r, PHOTOS_FLUSH_MAX_MS);
+      }),
+    ]);
+    clearTimeout(limite);
+    const nombre = await photos.countPendingPhotos();
+    if (nombre > 0) perdues.push({ type: 'photos', nombre });
+  } catch {}
+  try {
+    const reg = JSON.parse((await AsyncStorage.getItem('SG_LISTS')) || '[]');
+    const noms = [];
+    for (const l of Array.isArray(reg) ? reg : []) {
+      if (!l || !l.id || l.id === DEFAULT_LIST_ID) continue;
+      try {
+        const r = await loadListItems(l.id, DEFAULT_LIST_ID);
+        const nom = String(l.name || '').trim();
+        if (nom && r.ok && r.items.length > 0) noms.push(nom);
+      } catch {}
+    }
+    if (noms.length) perdues.push({ type: 'listes', noms });
+  } catch {}
+  try {
+    const panier = JSON.parse((await AsyncStorage.getItem('KEY_CART')) || '[]');
+    if (Array.isArray(panier) && panier.length > 0) perdues.push({ type: 'panier' });
+  } catch {}
+  try {
+    // Sauvegarde confirmée : seuls la séance en cours, les séances au-delà des 120 envoyées et les
+    // archives du journal restent sur l'appareil.
+    if (menusOk ? await hasMuscuHorsCompte() : await hasMuscuData())
+      perdues.push({ type: 'muscu' });
+  } catch {}
+  try {
+    // Photos avant / après du suivi : des fichiers de l'appareil, jamais sur le compte.
+    const raw = await AsyncStorage.getItem((MENUS_KEY && MENUS_KEY.suivi) || 'MENUS_SUIVI');
+    let suivi = raw ? JSON.parse(raw) : null;
+    if (suivi && typeof suivi === 'object' && Number.isInteger(suivi.v) && 'data' in suivi)
+      suivi = suivi.data;
+    let nombre = suivi && Array.isArray(suivi.photos) ? suivi.photos.length : 0;
+    // Photos des autres personnes suivies (MENUS_PERSONNES) : aussi des fichiers de l'appareil.
+    try {
+      nombre +=
+        typeof compterPhotosSuiviPersonnes === 'function' ? await compterPhotosSuiviPersonnes() : 0;
+    } catch {}
+    if (nombre > 0) perdues.push({ type: 'photosSuivi', nombre });
+  } catch {}
+  return { menusFlushed: true, perdues };
+}
 
 export async function clearLocalUserData(opts = {}) {
   if (!(opts && opts.menusFlushed)) await flushMenusSync();

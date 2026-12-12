@@ -265,7 +265,7 @@ module.exports = [
     id: "chun-juan-rouleaux-printemps-chinois",
     course: "entree", timeMin: 50, difficulty: 2, kcal: 350, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
-    ing: "porc-hache 200 g, huile-tournesol 400 ml, shiitake 100 g, chou 250 g, carotte 150 g, germes-soja 150 g, sauce-soja 2 cs, sauce-huitre 1 cs, poivre 0.5 cc, feuille-brick 10 u, maizena 1 cs",
+    ing: "porc-hache 200 g, huile-tournesol 7 cs, shiitake 100 g, chou 250 g, carotte 150 g, germes-soja 150 g, sauce-soja 2 cs, sauce-huitre 1 cs, poivre 0.5 cc, feuille-brick 10 u, maizena 1 cs",
     timers: { 0: [420, "feu"], 3: [240, "feu"] },
     t: {
       fr: ["Chun juan, rouleaux de printemps chinois croustillants",

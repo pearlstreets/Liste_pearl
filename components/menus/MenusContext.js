@@ -102,7 +102,9 @@ import { recipeListLines } from '../../lib/menus/recipeList';
 import { ingredientQueries } from '../../lib/menus/pearl';
 import { cleanFamilyShare, defaultFamilyShare } from '../../lib/menus/sharedWeek';
 import { noteMenusVisit, startMenusUsage, trackMenusUsage } from '../../services/menusUsage';
-import { onMenusRemoteChange } from '../../services/menusSync';
+import { onMenusRemoteChange, lireMoiDuCompte } from '../../services/menusSync';
+import { onMenusLocalWrite, noteSuiviModifie, empreinteSuivi } from '../../lib/menus/storage';
+import { ecouterSuivi, lireSuivi } from '../../lib/menus/suivi';
 import {
   persistPhoto,
   deletePhotoFile,
@@ -211,7 +213,8 @@ export function MenusProvider({ children }) {
     setLoadError(false);
     try {
       const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs] = await Promise.all([
-        loadProfile(),
+        // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
+        lireMoiDuCompte().then((compte) => loadProfile({ compte })),
         loadPlan(),
         loadHistory(),
         loadFavorites(),
@@ -317,6 +320,49 @@ export function MenusProvider({ children }) {
     });
     return () => sub.remove();
   }, [ready, flushPhotos]);
+
+  // Fiche Muscu ou programme modifiés (pesée, objectif, jours d'entraînement) : la fiche « Moi » et les
+  // besoins sportifs du profil sont relus, pour les menus suivants. Les écritures des menus eux-mêmes
+  // (source 'profile') sont ignorées : le profil en mémoire est déjà à jour.
+  useEffect(() => {
+    let seq = 0;
+    const off = onMenusLocalWrite((names, info) => {
+      if (info && info.source === 'profile') return;
+      // Fiche d'une autre personne suivie (MENUS_PERSONNES, source 'personneMuscu') : ses besoins aussi.
+      const autre = names.includes('personnes') && info && info.source === 'personneMuscu';
+      if (!names.includes('muscu') && !names.includes('muscuProgram') && !autre) return;
+      const mien = ++seq;
+      const edit = editSeq.current;
+      loadProfile()
+        .then((pr) => {
+          if (!mounted.current || mien !== seq || edit !== editSeq.current) return;
+          profileRef.current = normalizeProfile(pr);
+          setProfile(profileRef.current);
+        })
+        .catch(() => {});
+    });
+    return off;
+  }, []);
+
+  // Suivi (journées, mesures) : écrit par son propre module, il part sur le compte dès qu'il change ;
+  // reçu d'un autre appareil, il est relu pour les écrans de suivi.
+  useEffect(() => {
+    let vu = null;
+    const off = ecouterSuivi((v) => {
+      try {
+        const sig = empreinteSuivi(v);
+        if (sig !== vu) noteSuiviModifie();
+        vu = sig;
+      } catch {}
+    });
+    const offRemote = onMenusRemoteChange(({ keys }) => {
+      if (keys.includes('suivi')) lireSuivi().catch(() => {});
+    });
+    return () => {
+      off();
+      offRemote();
+    };
+  }, []);
 
   // Données du compte fusionnées : on relit le stockage, sans écraser ce qui vient d'être saisi.
   useEffect(() => {
