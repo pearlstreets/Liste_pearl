@@ -1,5 +1,6 @@
-// Fiche recette : visuel, portions, ingrédients cochables, nutrition estimée, favori, note, étapes.
-import React, { useMemo, useState, useEffect, useCallback, useRef } from 'react';
+// Fiche recette : photo (croix, cœur, menu ⋯), titre et note, infos, portions, ingrédients cochables, étapes ;
+// boutiques, accompagnement, nutrition et note perso en sections repliables ; barre basse à action unique.
+import React, { memo, useMemo, useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -26,10 +27,9 @@ import { needsSide, mealSide, withSideNutrition, mealTargetOf } from '../../lib/
 import { recipePortionScale } from '../../lib/menus/needs';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
-import { PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
+import { PrimaryButton, Stepper, Field, Empty, RoundIcon, LigneInfo } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
-import { AddedSheet, PlanPickSheet, PickProductsSheet, warningList } from './Sheets';
-import { AddToWeekSheet } from './MonthScreen';
+import { AddedSheet, PlanPickSheet, PickProductsSheet, Sheet, warningList } from './Sheets';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
@@ -37,7 +37,8 @@ import { matchLines } from '../../lib/menus/pearl';
 import { getTexts } from '../../lib/menus/recipes';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { isolerPrix } from './MealCard';
-import { usePearlShops, openShopFromMenus } from './usePearl';
+import { usePearlShops } from './usePearl';
+import { requestOpenShop } from '../../lib/openShop';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
 import { recipeLink, withLink } from '../../lib/menus/partage';
 import { allerA } from '../../app/onglets';
@@ -54,6 +55,35 @@ import { NoteEnTete, AvisSection } from './avis/AvisSection';
 import { AvisSheet } from './avis/AvisSheet';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+
+// Ajout à la semaine : écran du calendrier chargé au premier ajout seulement.
+const AddToWeekSheet = (props) => {
+  const Feuille = require('./MonthScreen').AddToWeekSheet;
+  return <Feuille {...props} />;
+};
+
+// Section repliable de la fiche : en-tête touchable (titre + chevron), contenu monté seulement une fois ouvert.
+const Repli = memo(function Repli({ titre, ouvert: ouvertInitial, children }) {
+  const [ouvert, setOuvert] = useState(!!ouvertInitial);
+  return (
+    <View style={s.side}>
+      <TouchableOpacity
+        activeOpacity={0.7}
+        onPress={() => setOuvert((o) => !o)}
+        style={s.repliTete}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: ouvert }}
+        accessibilityLabel={titre}
+      >
+        <Text style={[s.sideTitle, { flex: 1 }]} numberOfLines={2}>
+          {titre}
+        </Text>
+        <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={18} color={T.muted} />
+      </TouchableOpacity>
+      {ouvert ? children : null}
+    </View>
+  );
+});
 
 const Dots = ({ n }) => (
   <View style={{ flexDirection: 'row', marginRight: 6 }}>
@@ -226,6 +256,7 @@ export default function RecipeScreen({
   const [planPick, setPlanPick] = useState(false);
   const [addWeek, setAddWeek] = useState(false);
   const [pickLines, setPickLines] = useState(null);
+  const [menu, setMenu] = useState(false);
   const [note, setNoteTxt] = useState(notes[id] || '');
   const noteFocused = useRef(false);
   useEffect(() => setNoteTxt(notes[id] || ''), [id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -389,6 +420,10 @@ export default function RecipeScreen({
       setBuying(false);
     }
   }, [buying, adding, m, id, fitPersons, have, pearlShops, onClose, navigation, t]);
+  // Boutique d'un ingrédient : ouverte dans Acheter, segment Boutiques.
+  const ouvrirBoutique = (shop) => {
+    if (requestOpenShop(shop)) allerA(navigation, 'shops');
+  };
   const goList = async (screen) => {
     setAdded(null);
     if (screen === 'products') {
@@ -507,6 +542,57 @@ export default function RecipeScreen({
           lang
         )
       : null;
+  // Cuisiner pas à pas : sans étapes, un message au lieu d'un bouton masqué.
+  const texteSansEtapes = t(
+    'recipe.noSteps',
+    'Les étapes de cette recette ne sont pas encore disponibles.'
+  );
+  const cuisiner = () => {
+    if (steps.length) {
+      onCook(id, fitPersons);
+      return;
+    }
+    if (stepsSt.status === 'offline') {
+      Alert.alert(t('recipe.stepsOffline'), '', [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('common.retry'), onPress: stepsSt.retry },
+      ]);
+      return;
+    }
+    if (stepsSt.status !== 'loading') Alert.alert(texteSansEtapes);
+  };
+  // Menu ⋯ : actions rares, en libellés texte.
+  const actionsMenu = [
+    weekMeal
+      ? null
+      : { key: 'cook', icon: 'play-outline', label: t('recipe.cook'), run: cuisiner },
+    {
+      key: 'buy',
+      icon: 'bag-handle-outline',
+      label: buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients'),
+      run: acheter,
+    },
+    weekMeal
+      ? {
+          key: 'remove',
+          icon: 'remove-circle-outline',
+          label: t('parcours.recipe.removeFromMenu'),
+          run: removeFromMenu,
+        }
+      : null,
+    mine
+      ? { key: 'edit', icon: 'create-outline', label: t('myRecipes.edit'), run: () => onEdit(id) }
+      : null,
+    mine
+      ? {
+          key: 'delete',
+          icon: 'trash-outline',
+          label: t('myRecipes.delete'),
+          danger: true,
+          run: askDelete,
+        }
+      : null,
+  ].filter(Boolean);
   const noteField = (
     <Field
       value={note}
@@ -549,24 +635,13 @@ export default function RecipeScreen({
               bg={MARCHE.card}
             />
             <View style={{ flexDirection: 'row' }}>
-              {mine ? (
-                <>
-                  <RoundIcon
-                    name="trash-outline"
-                    onPress={askDelete}
-                    label={t('myRecipes.delete')}
-                    bg={MARCHE.card}
-                  />
-                  <View style={{ width: 10 }} />
-                  <RoundIcon
-                    name="create-outline"
-                    onPress={() => onEdit(id)}
-                    label={t('myRecipes.edit')}
-                    bg={MARCHE.card}
-                  />
-                  <View style={{ width: 10 }} />
-                </>
-              ) : null}
+              <RoundIcon
+                name="ellipsis-horizontal"
+                onPress={() => setMenu(true)}
+                label={t('recipe.more', 'Plus d’actions')}
+                bg={MARCHE.card}
+              />
+              <View style={{ width: 10 }} />
               <RoundIcon
                 name={fav ? 'heart' : 'heart-outline'}
                 onPress={() => m.toggleFav(id)}
@@ -630,21 +705,6 @@ export default function RecipeScreen({
             >
               <Ionicons name="share-outline" size={16} color={T.ink} />
               <Text style={s.actTxt} numberOfLines={1}>{t('recipe.share')}</Text>
-            </TouchableOpacity>
-            <View style={{ width: 12 }} />
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => m.toggleFav(id)}
-              style={s.act}
-              accessibilityRole="button"
-              accessibilityState={{ selected: fav }}
-            >
-              <Ionicons
-                name={fav ? 'heart' : 'heart-outline'}
-                size={16}
-                color={fav ? T.brand : T.ink}
-              />
-              <Text style={s.actTxt} numberOfLines={1}>{t('recipe.favorite')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -780,14 +840,30 @@ export default function RecipeScreen({
             })}
           </View>
 
+          <Text style={s.h2}>{t('recipe.steps')}</Text>
+          <StepsPending status={stepsSt.status} retry={stepsSt.retry} t={t} />
+          {stepsSt.status === 'ready' && !steps.length ? (
+            <TexteEquilibre style={s.portionHint}>{texteSansEtapes}</TexteEquilibre>
+          ) : null}
+          {steps.map((st, i) => (
+            <View key={i} style={s.step}>
+              <View style={s.stepHead}>
+                <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
+                {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
+              </View>
+              <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</TexteEquilibre>
+            </View>
+          ))}
+
+          {fiche ? <FicheInfos fiche={fiche} t={t} name={texts.ingredientName} /> : null}
+
           {pearlRows.length > 0 ? (
-            <View style={s.pearl}>
-              <TexteEquilibre style={s.pearlTitle}>{t('pearl.recipeTitle')}</TexteEquilibre>
+            <Repli titre={t('pearl.recipeTitle')}>
               {pearlRows.map((r) => (
                 <TouchableOpacity
                   key={r.key}
                   activeOpacity={0.8}
-                  onPress={() => openShopFromMenus(navigation, r.shop)}
+                  onPress={() => ouvrirBoutique(r.shop)}
                   style={s.pearlRow}
                   accessibilityRole="button"
                 >
@@ -802,12 +878,11 @@ export default function RecipeScreen({
                   </Text>
                 </TouchableOpacity>
               ))}
-            </View>
+            </Repli>
           ) : null}
 
           {side ? (
-            <View style={s.side}>
-              <Text style={s.sideTitle}>{t('sides.chosenTitle')}</Text>
+            <Repli titre={t('sides.chosenTitle')} ouvert>
               <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={() => onOpenRecipe && onOpenRecipe(side.id)}
@@ -835,12 +910,11 @@ export default function RecipeScreen({
               >
                 <Text style={s.sideRemoveTxt} numberOfLines={1}>{t('sides.remove')}</Text>
               </TouchableOpacity>
-            </View>
+            </Repli>
           ) : null}
 
           {!side && sideOptions.length > 0 ? (
-            <View style={s.side}>
-              <Text style={s.sideTitle}>{t('sides.title')}</Text>
+            <Repli titre={t('sides.title')}>
               <TexteEquilibre style={s.sideHint}>{t(meal ? 'sides.hintWeek' : 'sides.hintList')}</TexteEquilibre>
               {sideOptions.map((o) => (
                 <View key={o.id} style={s.sideRow}>
@@ -874,12 +948,11 @@ export default function RecipeScreen({
                   ) : null}
                 </View>
               ))}
-            </View>
+            </Repli>
           ) : null}
 
           {nut ? (
-            <View style={s.nutri}>
-              <Text style={s.nutriTitle}>{t('recipe.nutrition')}</Text>
+            <Repli titre={t('recipe.nutrition')}>
               <View style={{ flexDirection: 'row', marginTop: 12 }}>
                 <View style={s.nutriBox}>
                   <Text style={s.nutriVal}>{nut.kcal}</Text>
@@ -916,22 +989,8 @@ export default function RecipeScreen({
                 <NutritionTable n={fiche.nutrition} t={t} lang={normalizeLang(lang)} />
               ) : null}
               {side ? null : <TexteEquilibre style={s.nutriNote}>{t('recipe.nutritionNote')}</TexteEquilibre>}
-            </View>
+            </Repli>
           ) : null}
-
-          {fiche ? <FicheInfos fiche={fiche} t={t} name={texts.ingredientName} /> : null}
-
-          <Text style={s.h2}>{t('recipe.steps')}</Text>
-          <StepsPending status={stepsSt.status} retry={stepsSt.retry} t={t} />
-          {steps.map((st, i) => (
-            <View key={i} style={s.step}>
-              <View style={s.stepHead}>
-                <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
-                {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
-              </View>
-              <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</TexteEquilibre>
-            </View>
-          ))}
 
           {tip ? (
             <View style={s.tip}>
@@ -942,10 +1001,9 @@ export default function RecipeScreen({
               {noteField}
             </View>
           ) : (
-            <>
-              <Text style={s.h2}>{t('recipe.note')}</Text>
-              {noteField}
-            </>
+            <Repli titre={t('recipe.note')}>
+              <View style={{ marginTop: 12 }}>{noteField}</View>
+            </Repli>
           )}
 
           <AvisSection avis={avis} lang={normalizeLang(lang)} />
@@ -954,11 +1012,11 @@ export default function RecipeScreen({
       <View style={s.bar}>
         {weekMeal ? (
           <PrimaryButton
-            soft
-            icon="remove-circle-outline"
-            label={t('parcours.recipe.removeFromMenu')}
-            onPress={removeFromMenu}
-            style={[s.barBtn, { marginBottom: compact ? 8 : 12 }]}
+            icon="play"
+            label={t('recipe.cook')}
+            loading={stepsSt.status === 'loading'}
+            onPress={cuisiner}
+            style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 8 : 12 }]}
           />
         ) : (
           <PrimaryButton
@@ -968,39 +1026,32 @@ export default function RecipeScreen({
             style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 8 : 12 }]}
           />
         )}
-        <View style={s.barRow}>
-          <PrimaryButton
-            soft
-            icon="cart"
-            label={t('recipe.addToList')}
-            loading={adding}
-            onPress={openPick}
-            style={[s.barBtn, s.barBtnFlex]}
-          />
-          {steps.length ? (
-            <>
-              <View style={{ width: 12 }} />
-              <PrimaryButton
-                icon="play"
-                label={t('recipe.cook')}
-                onPress={() => onCook(id, fitPersons)}
-                style={[s.barBtn, s.barBtnFlex, s.barBtnNoir]}
-              />
-            </>
-          ) : null}
-        </View>
-        <TouchableOpacity
-          onPress={acheter}
-          disabled={buying}
-          style={[s.acheterLien, compact && { paddingTop: 8 }]}
-          accessibilityRole="button"
-          accessibilityState={{ busy: buying }}
-        >
-          <Text style={s.acheterLienTxt} numberOfLines={1}>
-            {buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients')}
-          </Text>
-        </TouchableOpacity>
+        <PrimaryButton
+          soft
+          icon="cart"
+          label={t('recipe.addToList')}
+          loading={adding}
+          onPress={openPick}
+          style={s.barBtn}
+        />
       </View>
+      {menu ? (
+        <Sheet onClose={() => setMenu(false)} label={t('common.close')}>
+          {actionsMenu.map((x, i) => (
+            <LigneInfo
+              key={x.key}
+              icon={x.icon}
+              label={x.label}
+              danger={x.danger}
+              last={i === actionsMenu.length - 1}
+              onPress={() => {
+                setMenu(false);
+                x.run();
+              }}
+            />
+          ))}
+        </Sheet>
+      ) : null}
       {planPick ? (
         <PlanPickSheet recipe={recipe} onClose={() => setPlanPick(false)} onDone={onClose} />
       ) : null}
@@ -1022,6 +1073,10 @@ export default function RecipeScreen({
           onClose={() => setAdded(null)}
           onSeeList={() => goList('myList')}
           onCompare={() => goList('products')}
+          onBuy={() => {
+            setAdded(null);
+            acheter();
+          }}
         />
       ) : null}
       <AvisSheet avis={avis} />
@@ -1107,8 +1162,6 @@ const s = creerStyles(() => ({
   },
   portionTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   portionHint: { fontSize: 12, color: T.muted, marginTop: 3, paddingRight: 8, lineHeight: 17 },
-  pearl: { marginTop: 16 },
-  pearlTitle: { fontSize: 14, fontWeight: '600', color: T.muted, marginBottom: 4 },
   pearlRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1153,16 +1206,6 @@ const s = creerStyles(() => ({
   checkOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   ingName: { flex: 1, fontSize: 16, fontWeight: '700', color: T.ink },
   ingQty: { fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 8 },
-  nutri: {
-    backgroundColor: MARCHE.card,
-    borderWidth: 1,
-    borderColor: T.border,
-    borderRadius: RAYON.carte,
-    padding: 16,
-    marginTop: 24,
-    ...T.shadowSm,
-  },
-  nutriTitle: { fontSize: 17, fontWeight: '700', color: T.ink },
   nutriBox: {
     flex: 1,
     backgroundColor: T.subtle,
@@ -1199,6 +1242,7 @@ const s = creerStyles(() => ({
     marginTop: 24,
   },
   sideTitle: { fontSize: 17, fontWeight: '700', color: T.ink },
+  repliTete: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginVertical: -8 },
   sideHint: { fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 17 },
   sideRow: {
     flexDirection: 'row',
@@ -1246,7 +1290,6 @@ const s = creerStyles(() => ({
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
-  barRow: { flexDirection: 'row', alignItems: 'center' },
   // Boutons du bas : même hauteur, texte centré ; un blanc à contour fin et un noir.
   barBtn: {
     height: TAILLES.bouton,
@@ -1254,10 +1297,6 @@ const s = creerStyles(() => ({
     borderRadius: RAYON.bouton,
     paddingHorizontal: 16,
   },
-  barBtnFlex: { flex: 1 },
-  acheterLien: { alignItems: 'center', paddingTop: 12, paddingBottom: 2 },
-  acheterLienTxt: { ...TYPO.boutonPetit, color: MARCHE.muted },
-  barBtnNoir: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   center: { textAlign: 'center' },
   trait: {
