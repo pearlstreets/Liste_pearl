@@ -27,6 +27,7 @@ import { optionEpuisee } from '../../../lib/variantes';
 import BoutonPanierFlottant from '../../cart/parcours/BoutonPanierFlottant';
 import { SqueletteRayons } from '../../../components/ui/squelettes/Acheter';
 import { useGlisserPourFermer, ZoneFermer } from '../../../components/ui/GlisserPourFermer';
+import { usePoigneePage } from '../../cart/orders/PoigneePage';
 import {
   listerRayons,
   filtrerParRayon,
@@ -74,6 +75,8 @@ export default function RayonsScreen({
   const [choix, setChoix] = React.useState(null); // { produit, options }
   // Feuille du choix d'option : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserChoix = useGlisserPourFermer(() => setChoix(null));
+  // Page Rayons : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la croix).
+  const haut = usePoigneePage(onFermer, 8, true);
 
   const rayons = React.useMemo(() => listerRayons(produits), [produits]);
 
@@ -275,8 +278,10 @@ export default function RayonsScreen({
     choix && choix.options && Array.isArray(choix.options.options) ? choix.options.options : [];
 
   return (
+    <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
     <SafeAreaView style={st.ecran} edges={['top']}>
-      <View style={st.entete}>
+      <ZoneFermer glisser={haut.glisser} label={t('profile.close', 'Fermer')} style={haut.zoneStyle} />
+      <View style={[st.entete, { paddingTop: haut.paddingTopEntete }]}>
         <TouchableOpacity
           onPress={onFermer}
           style={st.rond}
@@ -411,6 +416,7 @@ export default function RayonsScreen({
         </View>
       ) : null}
     </SafeAreaView>
+    </Animated.View>
   );
 }
 

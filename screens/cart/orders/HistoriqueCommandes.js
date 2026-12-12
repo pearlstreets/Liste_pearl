@@ -1,6 +1,8 @@
 import React from "react";
 import Modal from '../../../components/DeuxEcrans';
-import { View, Text, TouchableOpacity, ScrollView, RefreshControl } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, RefreshControl, Animated } from "react-native";
+import { ZoneFermer } from "../../../components/ui/GlisserPourFermer";
+import { usePoigneePage } from "./PoigneePage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { INSET_BAS, THEME } from "../../../components/commun/theme";
@@ -134,10 +136,14 @@ export function ApercuCommandes({ commandes, t, fmtPrice }) {
 // Fenêtre « Toutes les commandes ».
 export function ToutesLesCommandes({ commandes, t, fmtPrice }) {
   const { orders, allOrdersVisible, setAllOrdersVisible, setDetailOrder, getOrderStatus } = commandes;
+  // Poignée en haut : la toucher ou glisser la page vers le bas la ferme (comme la flèche).
+  const haut = usePoigneePage(() => setAllOrdersVisible(false), 56);
   return (
       <Modal onRequestClose={() => setAllOrdersVisible(false)} visible={allOrdersVisible} animationType="none">
+        <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
-          <View style={profStyles.modalHeader}>
+          <ZoneFermer glisser={haut.glisser} label={t('common.close')} style={haut.zoneStyle} />
+          <View style={[profStyles.modalHeader, { paddingTop: haut.paddingTopEntete }]}>
             <TouchableOpacity onPress={() => setAllOrdersVisible(false)} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
@@ -179,6 +185,7 @@ export function ToutesLesCommandes({ commandes, t, fmtPrice }) {
             })}
           </ScrollView>
         </SafeAreaView>
+        </Animated.View>
       </Modal>
   );
 }

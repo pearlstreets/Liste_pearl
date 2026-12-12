@@ -1,6 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { View, Text, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Animated } from "react-native";
+import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
+import { usePoigneePage } from "../cart/orders/PoigneePage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../components/ui/IoniconsSens";
@@ -50,6 +52,8 @@ const favStyles = creerStyles(() => ({
 // un bouton de retrait, et le compteur « Produits » ne compte que les favoris
 // visibles dans Rayons. Catalogue : même cache que Rayons (pas de second appel).
 const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
+  // Ouverte en page (avec retour) : poignée en haut, la toucher ou glisser la page vers le bas la ferme.
+  const haut = usePoigneePage(onClose, 54, true);
   const { t } = useTranslation();
   const [nbBoutiques, setNbBoutiques] = React.useState(null);
   const [nbProduits, setNbProduits] = React.useState(null);
@@ -91,10 +95,11 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
   ];
 
   return (
-    <View style={favStyles.screen}>
+    <Animated.View style={[favStyles.screen, onClose ? haut.glisser.style : null]}>
     <SafeAreaView style={favStyles.screen} edges={['top']}>
+      {onClose ? <ZoneFermer glisser={haut.glisser} label={t('profile.close', 'Fermer')} style={haut.zoneStyle} /> : null}
       <ScrollView contentContainerStyle={{ paddingBottom: 24 + INSET_BAS }} showsVerticalScrollIndicator={false}>
-        <View style={[favStyles.header, onClose && { paddingTop: 54 }]}>
+        <View style={[favStyles.header, onClose && { paddingTop: haut.paddingTopEntete }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             {onClose ? (
               <TouchableOpacity onPress={onClose} accessibilityRole="button" accessibilityLabel={t('profile.back', 'Retour')}
@@ -147,7 +152,7 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
         ) : null}
       </ScrollView>
     </SafeAreaView>
-    </View>
+    </Animated.View>
   );
 };
 

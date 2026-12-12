@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Animated } from "react-native";
+import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
+import { usePoigneePage } from "./orders/PoigneePage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { THEME } from "../../components/commun/theme";
@@ -29,14 +31,18 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
     { icon: "home", label: t('orderStatus.delivered') },
   ];
   const currentStep = 0; // « confirmée » uniquement — les étapes suivantes sont informatives
+  // Poignée en haut : la toucher ou glisser la page vers le bas la ferme (comme la croix).
+  const haut = usePoigneePage(onCancel || onClose, 56);
 
   if (!visible) return null;
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
       <SafeAreaView style={cartStyles.screen} edges={[]}>
+        <ZoneFermer glisser={haut.glisser} label={t('common.close')} style={haut.zoneStyle} />
         {/* Header */}
-        <View style={cartStyles.trackerHeader}>
+        <View style={[cartStyles.trackerHeader, { paddingTop: haut.paddingTopEntete }]}>
           <View style={cartStyles.trackerHeaderRow}>
             <TexteEquilibre style={cartStyles.trackerTitle}>{t('cart.orderTracking')}</TexteEquilibre>
             <TouchableOpacity onPress={onCancel || onClose} activeOpacity={0.8} style={cartStyles.closeBtn}>
@@ -134,6 +140,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
           </TouchableOpacity>
         </View>
       </SafeAreaView>
+      </Animated.View>
     </Modal>
   );
 };
