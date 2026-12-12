@@ -882,6 +882,7 @@ export function ask(title, text, buttons = []) {
 
 /** Fenêtre de confirmation du web pour ask() (même aspect que celle de la séance). Rien sur iOS et Android. */
 export function AskHost() {
+  const t = useT();
   const [q, setQ] = useState(null);
   useEffect(() => {
     if (Platform.OS !== 'web') return undefined;
@@ -891,6 +892,12 @@ export function AskHost() {
       if (askHost === fn) askHost = null;
     };
   }, []);
+  // Poignée du haut de la fenêtre : la toucher ou la glisser vers le bas vaut « Annuler » (comme le retour).
+  const glisser = useGlisserPourFermer(() => {
+    const c = q && q.buttons.find((b) => b && b.style === 'cancel');
+    setQ(null);
+    if (c && c.onPress) c.onPress();
+  });
   // Montée seulement à la question : la fenêtre s'ajoute alors en dernier à la page, au-dessus d'un volet
   // déjà ouvert (sinon elle resterait cachée derrière lui).
   if (Platform.OS !== 'web' || !q) return null;
@@ -902,7 +909,8 @@ export function AskHost() {
   return (
     <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
       <View style={k.cfBack}>
-        <View style={k.cfBox}>
+        <Animated.View style={[k.cfBox, glisser.style]}>
+          <ZoneFermer glisser={glisser} label={t('common.close')} style={k.cfZone} />
           <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.cfTitle}>
             {q.title}
           </TexteEquilibre>
@@ -929,7 +937,7 @@ export function AskHost() {
               </Pressable>
             ))}
           </View>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -975,6 +983,8 @@ export const k = creerStyles(() => ({
     padding: ESPACE.xl,
   },
   cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
+  // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
+  cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
   cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: 20 },
