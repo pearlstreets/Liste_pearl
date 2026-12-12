@@ -2,7 +2,8 @@ import React from "react";
 import { getIncomingRequests, respondRequest, getBlocks, blockUserById, unblockUser } from "../../services/sharedLists";
 import { getTokens } from "../../services/api";
 import Modal from '../../components/DeuxEcrans';
-import { View, Text, TouchableOpacity, Alert, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, Alert, ScrollView, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { TAILLES, RAYON, TYPO } from "../../components/ui/marche";
@@ -94,10 +95,14 @@ export function DemandesPartageContenu({ t, partage, styleTitre }) {
 // Fenêtre « Partage de listes » (version invité et version connectée, même contenu).
 export function DemandesPartageModale({ t, partage }) {
   const { shareRequestsVisible, setShareRequestsVisible } = partage;
+  // Poignée en haut de la page : la toucher ou la glisser vers le bas ferme (comme la flèche).
+  const glisser = useGlisserPourFermer(() => setShareRequestsVisible(false));
   return (
     <Modal visible={shareRequestsVisible} animationType="slide" onRequestClose={() => setShareRequestsVisible(false)}>
+      <Animated.View style={[{ flex:1, backgroundColor:THEME.bg }, glisser.style]}>
       <SafeAreaView style={{ flex:1, backgroundColor:THEME.bg }}>
-        <View style={{ flexDirection:'row', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:16, borderBottomWidth:1, borderBottomColor:THEME.border }}>
+        <ZoneFermer glisser={glisser} label={t('common.close', 'Fermer')} style={{ minHeight:20, paddingTop:6, paddingBottom:0 }} />
+        <View style={{ flexDirection:'row', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingTop:8, paddingBottom:16, borderBottomWidth:1, borderBottomColor:THEME.border }}>
           <TouchableOpacity onPress={() => setShareRequestsVisible(false)} hitSlop={{top:10,bottom:10,left:10,right:10}}
             accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')}>
             <Ionicons name="arrow-back" size={24} color={THEME.ink} />
@@ -108,6 +113,7 @@ export function DemandesPartageModale({ t, partage }) {
           <DemandesPartageContenu t={t} partage={partage} />
         </ScrollView>
       </SafeAreaView>
+      </Animated.View>
     </Modal>
   );
 }

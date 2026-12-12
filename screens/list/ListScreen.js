@@ -3,7 +3,8 @@ import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, 
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter } from 'react-native';
-import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
 import { SafeAreaView } from "react-native-safe-area-context";
 import ReorderableList from "react-native-reorderable-list";
@@ -36,6 +37,10 @@ import FeuilleEdition from "./FeuilleEdition";
 import FeuilleScan from "./FeuilleScan";
 import MenuListe from "./MenuListe";
 import { articlesCoches, articlesAEnvoyer, retirerArticles, restaurerArticles } from "./logiqueListe";
+
+// Zone « toucher / glisser pour fermer » posée sur la marge haute (24 px) des boîtes centrées,
+// en retrait des bords pour laisser la croix libre (aucune couleur : rien à lire au thème).
+const ZONE_FERMER_BOITE = { position: 'absolute', top: 1, left: 64, right: 64, height: 23, minHeight: 23, paddingVertical: 0 };
 
 export default function ListScreen() {
   const { t, i18n: i18nListe } = useTranslation();
@@ -907,6 +912,8 @@ export default function ListScreen() {
     else if (f === 'scan') { setScanArticles(null); fermerFeuille(); }
     else fermerFeuille();
   };
+  // Haut de la fenêtre : toucher la poignée ou glisser vers le bas = même fermeture que le fond.
+  const glisserFeuille = useGlisserPourFermer(fermerFeuilleCourante);
   const retourFeuille = () => {
     if (feuilleActiveRef.current === 'profilInvite') setFeuilleActive('partage');
     else fermerFeuilleCourante();
@@ -1058,7 +1065,11 @@ export default function ListScreen() {
       <Modal visible={feuilleActive !== null} transparent animationType="fade" onRequestClose={retourFeuille} onDismiss={lancerApresFermeture}>
         <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={fermerFeuilleCourante} accessibilityLabel={t('common.close', 'Fermer')} />
-          {contenuFeuille(feuilleActive || derniereFeuilleRef.current)}
+          <Animated.View style={glisserFeuille.style}>
+            {contenuFeuille(feuilleActive || derniereFeuilleRef.current)}
+            {/* Poignée dans la marge haute de la boîte (24 px), hors de la croix : rien ne bouge dans la boîte. */}
+            <ZoneFermer glisser={glisserFeuille} label={t('common.close', 'Fermer')} style={ZONE_FERMER_BOITE} />
+          </Animated.View>
         </KeyboardAvoidingView>
       </Modal>
     </SafeAreaView>
