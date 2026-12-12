@@ -12,6 +12,8 @@ import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { creerStyles } from '../../components/ui/apparence';
 import { useProduitsBoutiques, useFavorisProduits } from './rayons/useRayons';
 import { repartirFavorisProduits } from './favorisProduits';
+import { peekShops, subscribeShops } from '../../lib/shopsCache';
+import { favorisVisibles } from '../../lib/boutiquesEnLigne';
 
 const favStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -55,7 +57,10 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
   // Ouverte en page (avec retour) : poignée en haut, la toucher ou glisser la page vers le bas la ferme.
   const haut = usePoigneePage(onClose, 54, true);
   const { t } = useTranslation();
-  const [nbBoutiques, setNbBoutiques] = React.useState(null);
+  // Noms des boutiques favorites enregistrées ; seules celles en ligne sont comptées.
+  const [favShops, setFavShops] = React.useState(null);
+  const [boutiques, setBoutiques] = React.useState(() => peekShops('product_purchase') || []);
+  React.useEffect(() => subscribeShops('product_purchase', (d) => { if (Array.isArray(d) && d.length) setBoutiques(d); }), []);
   const [nbProduits, setNbProduits] = React.useState(null);
   const { produits, chargement } = useProduitsBoutiques(true);
   const { favoris, basculer } = useFavorisProduits(true);
@@ -69,20 +74,23 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
 
   React.useEffect(() => {
     let vivant = true;
-    const compter = (raw) => {
-      try { const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.filter(Boolean).length : 0; } catch { return 0; }
+    const lire = (raw) => {
+      try { const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.filter(Boolean) : []; } catch { return []; }
     };
     AsyncStorage.multiGet([KEY_FAV_SHOPS, KEY_FAV_PRODUCTS])
       .then((paires) => {
         if (!vivant) return;
         const lu = Object.fromEntries(paires || []);
-        setNbBoutiques(compter(lu[KEY_FAV_SHOPS]));
-        setNbProduits(compter(lu[KEY_FAV_PRODUCTS]));
+        setFavShops(lire(lu[KEY_FAV_SHOPS]));
+        setNbProduits(lire(lu[KEY_FAV_PRODUCTS]).length);
       })
-      .catch(() => { if (vivant) { setNbBoutiques(0); setNbProduits(0); } });
+      .catch(() => { if (vivant) { setFavShops([]); setNbProduits(0); } });
     return () => { vivant = false; };
   }, []);
 
+  // Liste des boutiques pas encore lue : pas de compte (rien d'affirmé avant de savoir).
+  const nbBoutiques = favShops === null ? null : favShops.length === 0 ? 0
+    : boutiques.length ? favorisVisibles(favShops, boutiques).length : null;
   const raccourcis = [
     {
       cle: 'shops', icone: 'storefront', titre: t('favorites.shops', 'Boutiques'), onPress: onBoutiques,

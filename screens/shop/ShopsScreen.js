@@ -24,6 +24,7 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { allerA } from "../../app/onglets";
 import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
 import { filtrerBoutiques, modesConnus } from "./logiqueAcheter";
+import { favorisVisibles } from "../../lib/boutiquesEnLigne";
 
 
 // ── Écran BOUTIQUES : vrais shops Pearl Streets (product_purchase) + produits ──
@@ -131,6 +132,11 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     catch (e) { setFavShops([]); }
   }, []);
   React.useEffect(() => { if (visible) loadFavShops(); }, [visible, loadFavShops, favTick]);
+  // Favoris montrés : seulement les boutiques de la liste en ligne (un favori
+  // hors ligne reste enregistré, caché tant qu'elle n'est pas revenue).
+  const shopsRef = React.useRef(shops);
+  shopsRef.current = shops;
+  const favVisibles = React.useMemo(() => favorisVisibles(favShops, shops), [favShops, shops]);
   // Raccourci « Boutiques » des Favoris : favoris relus, filtre activé s'il y en a.
   React.useEffect(() => {
     if (!favorisDemande) return undefined;
@@ -141,7 +147,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         try { arr = raw ? JSON.parse(raw) : []; } catch { arr = []; }
         if (!vivant || !Array.isArray(arr)) return;
         setFavShops(arr);
-        if (arr.length > 0) setFavorisSeuls(true);
+        // Liste pas encore lue : filtre posé, relâché ensuite s'il ne montre rien.
+        const l = shopsRef.current || [];
+        if ((l.length ? favorisVisibles(arr, l).length : arr.length) > 0) setFavorisSeuls(true);
       })
       .catch(() => {});
     return () => { vivant = false; };
@@ -317,7 +325,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const filteredShops = filtrerBoutiques(shops, { recherche: shopSearch, favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
   const filtreActif = !!shopSearch.trim() || favorisSeuls || !!filtreMode;
   // Un filtre dont la donnée a disparu (plus aucun favori) est relâché.
-  React.useEffect(() => { if (favorisSeuls && favShops.length === 0) setFavorisSeuls(false); }, [favorisSeuls, favShops.length]);
+  React.useEffect(() => { if (favorisSeuls && shops.length > 0 && favVisibles.length === 0) setFavorisSeuls(false); }, [favorisSeuls, favVisibles.length, shops.length]);
   const onVusChange = React.useRef(({ viewableItems }) => {
     const ids = (viewableItems || []).map((v) => v && v.item && v.item.id).filter((id) => id != null).map(String);
     if (!ids.length) return;
@@ -331,7 +339,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const vuesConfig = React.useRef({ itemVisiblePercentThreshold: 30, minimumViewTime: 250 }).current;
   const puces = [];
   // « Favoris » ne fait que filtrer, et n'apparaît qu'avec au moins une boutique favorite.
-  if (favShops.length > 0) puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: favorisSeuls ? 'heart' : 'heart-outline', on: favorisSeuls, onPress: () => setFavorisSeuls((v) => !v) });
+  if (favVisibles.length > 0) puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: favorisSeuls ? 'heart' : 'heart-outline', on: favorisSeuls, onPress: () => setFavorisSeuls((v) => !v) });
   if (modes.collect || filtreMode === 'collect') puces.push({ cle: 'collect', libelle: t('productsScreen.clickAndCollect'), icone: 'bag-handle-outline', on: filtreMode === 'collect', onPress: () => setFiltreMode((m) => (m === 'collect' ? null : 'collect')) });
   if (modes.delivery || filtreMode === 'delivery') puces.push({ cle: 'delivery', libelle: t('productsScreen.delivery'), icone: 'bicycle-outline', on: filtreMode === 'delivery', onPress: () => setFiltreMode((m) => (m === 'delivery' ? null : 'delivery')) });
   if (typeof onOpenRayons === 'function') puces.push({ cle: 'rayons', libelle: t('shops.parcourirRayons', 'Parcourir les rayons'), icone: 'basket-outline', on: false, onPress: () => onOpenRayons() });
