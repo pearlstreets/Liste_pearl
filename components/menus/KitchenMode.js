@@ -57,11 +57,15 @@ import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { IngredientThumb } from './RecipeVisual';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
+import { plusUneMinuteCuisson, plusUneMinuteEtape } from '../../lib/menus/minuteurs';
 
 // ancienne clé unique (un seul repas en cours pour toutes les recettes) : relue une fois pour migrer
 export const SAVE_KEY = 'menus.cuisineEnCours';
 // une sauvegarde par recette : cuisiner B ne fait plus perdre la progression ni les alarmes de A
 export const saveKeyOf = (id) => `${SAVE_KEY}.${id}`;
+// minuteurs libres (« + Minuteur ») d'une recette : à part du déroulé, eux aussi gardés à la fermeture
+const libresKeyOf = (id) => `menus.minuteursLibres.${id}`;
 const SAVE_MAX_MS = 12 * 3600 * 1000;
 const TICK_MS = 500;
 
@@ -368,6 +372,9 @@ export default function KitchenMode({ id, persons, onClose }) {
   const onStepPause = (i) => act((St) => toggleStep(St, i), 'pause', { history: false });
   const onCookPause = (k) => act((St) => toggleCook(St, k), 'pause', { history: false });
   const onCancel = (k) => act((St) => cancelCook(plan, St, k), 'cancel');
+  // « +1 min » sur une cuisson ou une étape minutée en cours : l'alarme suit (syncAlarms dans act)
+  const onPlusCook = (k) => act((St) => plusUneMinuteCuisson(St, k), 'ok', { history: false });
+  const onPlusStep = (i) => act((St) => plusUneMinuteEtape(St, i), 'ok', { history: false });
   const onAll = () => {
     last.current = Date.now();
     act((St) => toggleAll(St), 'pause', { history: false });
@@ -395,6 +402,7 @@ export default function KitchenMode({ id, persons, onClose }) {
     } catch {}
     AsyncStorage.removeItem(saveKey).catch(() => {});
     cancelCookAlarms(alarmGroup);
+    oublierMinuteursLibres(libresKeyOf(id), alarmGroup);
     onClose();
   };
 
@@ -550,6 +558,16 @@ export default function KitchenMode({ id, persons, onClose }) {
                 <TouchableOpacity style={s.miniBtn} onPress={() => onCancel(c.k)}>
                   <Text style={s.miniTxt} numberOfLines={1}>{t('cook.k.cancel')}</Text>
                 </TouchableOpacity>
+                <TouchableOpacity
+                  style={s.miniBtn}
+                  onPress={() => onPlusCook(c.k)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('recettesPlus.timer.plusOneA11y')}
+                >
+                  <Text style={s.miniTxt} numberOfLines={1}>
+                    {t('recettesPlus.timer.plusOne')}
+                  </Text>
+                </TouchableOpacity>
               </View>
             ) : null}
           </View>
@@ -649,6 +667,20 @@ export default function KitchenMode({ id, persons, onClose }) {
                   </TouchableOpacity>
                 ) : null}
               </View>
+              {x.est ? null : (
+                <View style={s.mini}>
+                  <TouchableOpacity
+                    style={s.miniBtn}
+                    onPress={() => onPlusStep(cur)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('recettesPlus.timer.plusOneA11y')}
+                  >
+                    <Text style={s.miniTxt} numberOfLines={1}>
+                      {t('recettesPlus.timer.plusOne')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
             </>
           )}
         </Animated.View>
@@ -706,6 +738,18 @@ export default function KitchenMode({ id, persons, onClose }) {
                   <Text style={s.miniTxt} numberOfLines={1}>{st.pz ? t('cook.resume') : t('cook.pause')}</Text>
                 </TouchableOpacity>
               ) : null}
+              {x.est ? null : (
+                <TouchableOpacity
+                  style={s.miniBtn}
+                  onPress={() => onPlusStep(i)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('recettesPlus.timer.plusOneA11y')}
+                >
+                  <Text style={s.miniTxt} numberOfLines={1}>
+                    {t('recettesPlus.timer.plusOne')}
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
           <Text style={s.ckTime}>{fmt(st.r)}</Text>
@@ -827,6 +871,7 @@ export default function KitchenMode({ id, persons, onClose }) {
             ))}
           </View>
         ) : null}
+        {fini ? null : <MinuteursLibres storageKey={libresKeyOf(id)} group={alarmGroup} />}
         {body}
       </ScrollView>
 
@@ -993,7 +1038,7 @@ const s = creerStyles(() => ({
     padding: 16,
     marginVertical: 6,
   },
-  mini: { flexDirection: 'row', marginTop: 8 },
+  mini: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, marginTop: 8 },
   miniBtn: {
     height: TAILLES.boutonPetit,
     paddingHorizontal: 16,
