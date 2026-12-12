@@ -1852,7 +1852,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
               </TouchableOpacity>
             </View>
 
-            <ScrollView style={{paddingHorizontal:20}} contentContainerStyle={{paddingBottom:16}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            <ScrollView style={{paddingHorizontal:TAILLES.marge}} contentContainerStyle={{paddingBottom:16}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               {etape === 'livraison' ? (<>
               {/* Mode de livraison : deux grands choix ronds */}
               <ModeLivraison mode={orderMode} onMode={changerMode} boutiques={boutiquesCommande} driveDispo={driveDispo} drive={driveActif}
@@ -1867,7 +1867,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                     <Ionicons name="location" size={18} color={THEME.brand} />
                     <Text style={cartStyles.addrTitle}>{t('cart.deliveryAddress')}</Text>
                   </View>
-                  <TouchableOpacity onPress={ouvrirChoixAdresse}>
+                  <TouchableOpacity onPress={ouvrirChoixAdresse} accessibilityRole="button" hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Text style={cartStyles.addrEditTxt}>{selectedAddress ? t('cart.edit') : t('profile.addrAdd', 'Add New Address')}</Text>
                   </TouchableOpacity>
                 </View>
@@ -2031,7 +2031,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                 {orderMode === 'delivery' ? (
                   <View style={{ marginBottom: 2 }}>
                     <Text style={cartStyles.totalLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
-                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
                       {[0, 1, 2, 3].map(v => (
                         <TouchableOpacity key={v} activeOpacity={0.85} onPress={() => setDeliveryTip(v)}
                           style={{ paddingHorizontal: 16, height: 36, borderRadius: RAYON.puce, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
