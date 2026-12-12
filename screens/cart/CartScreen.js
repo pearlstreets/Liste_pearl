@@ -1418,13 +1418,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     </>
   );
 
-  // Partie « À acheter » (Acheter) sous la liste magique, dans la liste du panier :
-  // même place dans les deux rendus (panier vide ou non), jamais démontée quand le
-  // panier se remplit ou se vide.
+  // Partie « À acheter » (Acheter) juste sous le panier, puis la liste magique, dans la
+  // liste du panier : même place dans les deux rendus (panier vide ou non), jamais
+  // démontée quand le panier se remplit ou se vide.
   const piedListe = (
     <View>
-      <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length ? { marginTop: 8 } : null} />
-      {pied ? <View ref={blocPiedRef} collapsable={false}>{pied}</View> : null}
+      {pied ? <View ref={blocPiedRef} collapsable={false} style={cartItems.length ? { marginTop: 8 } : null}>{pied}</View> : null}
+      <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length || pied ? { marginTop: 8 } : null} />
     </View>
   );
   const titreDansLePanier = pied ? (

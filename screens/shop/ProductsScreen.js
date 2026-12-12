@@ -1190,7 +1190,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             {showingDefaults && !loading && realShops !== null && shopsAffiches.length > 0 && (
               <View style={prodStyles.infoBanner}>
                 <Ionicons name="information-circle" size={18} color={THEME.brand} />
-                <TexteEquilibre style={prodStyles.infoTxt}>{t('productsScreen.defaultProducts', 'Ajoutez des articles dans Ma Liste puis appuyez sur « Comparer ma liste » pour voir les résultats ici.')}</TexteEquilibre>
+                <TexteEquilibre style={prodStyles.infoTxt}>{t('productsScreen.defaultProducts', 'Ajoutez des articles dans Ma liste pour voir ici leurs meilleurs prix.')}</TexteEquilibre>
               </View>
             )}
 
@@ -1331,7 +1331,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             ) : (
               <>
                 <TexteEquilibre style={prodStyles.emptyTitle}>{t('productsScreen.addFromList', 'Ajoutez des produits dans Ma Liste')}</TexteEquilibre>
-                <TexteEquilibre style={prodStyles.emptyHint}>{t('productsScreen.addFromListSub', 'Puis appuyez sur « Comparer ma liste »')}</TexteEquilibre>
+                <TexteEquilibre style={prodStyles.emptyHint}>{t('productsScreen.addFromListSub', "Leurs meilleurs prix s'affichent ici.")}</TexteEquilibre>
               </>
             )}
           </View>
