@@ -57,6 +57,8 @@ import {
 } from '../../../lib/menus/suivi';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { leger, selection } from '../../../lib/natif/haptique';
+import { demanderAvisApresMoment } from '../../../services/avisStore';
 
 const fmt1 = (n, lang) =>
   Number(n).toLocaleString(lang || 'fr', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -149,6 +151,15 @@ export default function AujourdhuiScreen({
     [suivi, date, opts]
   );
 
+  // 7 jours de série réussie (serieJours) : avis sur le store proposé, au plus une fois tous les 120 jours
+  // (services/avisStore.js), pour la personne principale et sur la journée en cours seulement.
+  const surAujourdhui = date === dateDe();
+  useEffect(() => {
+    if (!visible || p.personneId || p.lecture || !surAujourdhui || serie < 7) return undefined;
+    const id = setTimeout(() => demanderAvisApresMoment({ moment: 'serie', serie }).catch(() => {}), 2500);
+    return () => clearTimeout(id);
+  }, [visible, p.personneId, p.lecture, surAujourdhui, serie]);
+
   // Objectif du jour atteint (3 coches sur 4) : partage proposé une seule fois pour ce jour, jamais sur un autre jour.
   const offerGoal = useProposal(`suivi-jour:${date}`, !!acc.reussi && date === dateDe());
 
@@ -185,6 +196,9 @@ export default function AujourdhuiScreen({
   const basculer = (meal) => {
     const r = recetteDe(meal.recipeId);
     const titre = m.texts ? m.texts.recipeTitle(meal.recipeId) : '';
+    // Repas coché mangé : tapotement léger ; décoché : retour de sélection.
+    if (repasMange(suivi, date, `menu:${meal.key}`, meal.recipeId)) selection();
+    else leger();
     modifier((s) => basculerRepas(s, date, repasDuPlan(meal, r, titre, accompagnement(meal))));
   };
 

@@ -1,19 +1,13 @@
-// Demande d'avis sur le store (fenêtre du système, expo-store-review). Module natif chargé dans un try/catch :
-// sur un ancien binaire, rien ne se passe. Règle : lib/menus/avisStoreRegle.js.
+// Demande d'avis sur le store (fenêtre du système, expo-store-review via lib/natif/avis.js). Module natif
+// chargé dans un try/catch : sur un ancien binaire, rien ne se passe. Règles : lib/menus/avisStoreRegle.js.
+// Deux occasions, un seul délai de 120 jours : l'usage installé (demanderAvisSiOpportun) et les moments
+// forts (demanderAvisApresMoment : commande livrée, 7 jours de série réussie). Jamais pendant un paiement.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { doitDemanderAvis } from '../lib/menus/avisStoreRegle';
+import { doitDemanderAvis, doitDemanderAvisMoment } from '../lib/menus/avisStoreRegle';
+import { avisDisponible, avisPossible, demanderAvisSysteme } from '../lib/natif/avis';
 import { loadHistory, loadMuscuLog, loadPlan } from '../lib/menus/storage';
 
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
-
-function moduleAvis() {
-  try {
-    const m = require('expo-store-review');
-    return m && typeof m.requestReview === 'function' && typeof m.isAvailableAsync === 'function' ? m : null;
-  } catch {
-    return null;
-  }
-}
 
 async function lireEtat() {
   try {
@@ -39,8 +33,18 @@ export async function noterLancement() {
   await ecrireEtat({ ...e, lancements: e.lancements + 1 });
 }
 
+// Paiements en cours (carte du panier, pourboire) : aucune fenêtre d'avis ne s'ouvre par-dessus.
+const paiements = new Set();
+/** Signale le début (actif = true) ou la fin (false) d'un paiement, par source ('panier', 'pourboire'). */
+export function signalerPaiement(source, actif) {
+  if (actif) paiements.add(String(source));
+  else paiements.delete(String(source));
+}
+export const paiementActif = () => paiements.size > 0;
+
 export function _reinitialiser() {
   lancementNote = false;
+  paiements.clear();
 }
 
 /** Semaines de menus composées (historique + semaine en cours) et séances de muscu terminées. */
@@ -69,17 +73,35 @@ async function usage() {
 /** Propose la fenêtre d'avis si la règle le permet. -> true quand elle a été demandée. Jamais d'exception. */
 export async function demanderAvisSiOpportun({ now = Date.now(), semaines, seances } = {}) {
   try {
-    const m = moduleAvis();
-    if (!m) return false;
+    if (!avisDisponible() || paiementActif()) return false;
     const e = await lireEtat();
     const u = semaines === undefined || seances === undefined ? await usage() : { semaines, seances };
     if (!doitDemanderAvis({ ...e, ...u, now })) return false;
-    if (!(await m.isAvailableAsync())) return false;
-    // Écrit d'abord : même si la fenêtre échoue, on ne redemande pas avant 120 jours.
-    await ecrireEtat({ ...e, dernier: now });
-    await m.requestReview();
-    return true;
+    return await ouvrirFenetre(e, now);
   } catch {
     return false;
   }
+}
+
+/**
+ * Moment fort : moment = 'commandeLivree' (commande livrée) ou 'serie' (avec serie = jours réussis de suite).
+ * -> true quand la fenêtre a été demandée. Jamais d'exception.
+ */
+export async function demanderAvisApresMoment({ moment, serie = 0, now = Date.now() } = {}) {
+  try {
+    if (!avisDisponible() || paiementActif()) return false;
+    const e = await lireEtat();
+    if (!doitDemanderAvisMoment({ ...e, moment, serie, paiementEnCours: paiementActif(), now })) return false;
+    return await ouvrirFenetre(e, now);
+  } catch {
+    return false;
+  }
+}
+
+async function ouvrirFenetre(e, now) {
+  if (!(await avisPossible())) return false;
+  if (paiementActif()) return false; // paiement commencé pendant la vérification
+  // Écrit d'abord : même si la fenêtre échoue, on ne redemande pas avant 120 jours.
+  await ecrireEtat({ ...e, dernier: now });
+  return demanderAvisSysteme();
 }

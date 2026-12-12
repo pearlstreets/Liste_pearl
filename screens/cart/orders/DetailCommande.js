@@ -19,6 +19,7 @@ import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
+import { demanderAvisApresMoment, signalerPaiement } from "../../../services/avisStore";
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
 // annulation) et fenêtre « Recommander », au même niveau.
@@ -27,6 +28,20 @@ const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
   const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  // Commande livrée ouverte : avis sur le store proposé après un court instant, au plus une fois tous les
+  // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire.
+  const stDetail = detailOrder ? (deliveryStatuses[detailOrder.id]?.status || detailOrder.deliveryStatus) : null;
+  const livree = !!detailOrder && detailOrder.mode === 'delivery'
+    && (stDetail === 'delivered' || stDetail === DELIVERY_STATUS.DELIVERED);
+  React.useEffect(() => {
+    signalerPaiement('pourboire', !!tipLoading);
+    return () => signalerPaiement('pourboire', false);
+  }, [tipLoading]);
+  React.useEffect(() => {
+    if (!livree || tipLoading) return undefined;
+    const id = setTimeout(() => { demanderAvisApresMoment({ moment: 'commandeLivree' }).catch(() => {}); }, 3000);
+    return () => clearTimeout(id);
+  }, [livree, tipLoading]);
   return (
     <>
       {/* Order Detail Full Page Modal */}
