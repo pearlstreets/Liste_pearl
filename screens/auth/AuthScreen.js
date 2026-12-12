@@ -18,6 +18,7 @@ import { KEY_RESTER_CONNECTE } from "./session";
 import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import SelecteurLangue, { estLangueCourante } from "../../components/commun/SelecteurLangue";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
@@ -171,6 +172,17 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const clearFE = (k) => setFieldErr((p) => (p[k] ? { ...p, [k]: '' } : p));
   const [loading, setLoading] = React.useState(false);
   const [langVisible, setLangVisible] = React.useState(false);
+  // Sélecteur de langue partagé avec le Profil (components/commun/SelecteurLangue) :
+  // choix immédiat ici, comme avant.
+  const estLangueAuth = React.useCallback((code) => estLangueCourante(i18nAuth.language, code), [i18nAuth.language]);
+  const choisirLangueAuth = React.useCallback(async (code) => {
+    try {
+      await i18nAuth.changeLanguage(code);
+      await AsyncStorage.setItem('APP_LANGUAGE', code);
+    } catch {}
+    setLangVisible(false);
+  }, [i18nAuth]);
+  const stylesLangueAuth = { row: authStyles.langRow, rowOn: authStyles.langRowActive, flag: authStyles.langFlag, label: authStyles.langLabel, labelOn: authStyles.langLabelActive };
   // Inscription en 2 étapes (comme AppUser)
   const [step, setStep] = React.useState(1);            // 1 = Authentification, 2 = Détails personnels
   const [confirmPwd, setConfirmPwd] = React.useState('');
@@ -661,21 +673,12 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>
-            <FlatList
-              data={LANGUAGES}
-              keyExtractor={(item) => item.code}
+            <SelecteurLangue
+              estChoisie={estLangueAuth}
+              onChoisir={choisirLangueAuth}
+              styles={stylesLangueAuth}
+              tailleCoche={20}
               contentContainerStyle={{paddingHorizontal:14, paddingVertical:10}}
-              renderItem={({item: lang}) => (
-                <TouchableOpacity
-                  onPress={async () => { await i18nAuth.changeLanguage(lang.code); await AsyncStorage.setItem('APP_LANGUAGE', lang.code); setLangVisible(false); }}
-                  activeOpacity={0.7}
-                  style={[authStyles.langRow, i18nAuth.language === lang.code && authStyles.langRowActive]}
-                >
-                  <Text style={authStyles.langFlag}>{lang.flag}</Text>
-                  <Text numberOfLines={1} style={[authStyles.langLabel, i18nAuth.language === lang.code && authStyles.langLabelActive]}>{lang.label}</Text>
-                  {i18nAuth.language === lang.code && <Ionicons name="checkmark-circle" size={20} color={THEME.terra} />}
-                </TouchableOpacity>
-              )}
             />
           </View>
         </View>

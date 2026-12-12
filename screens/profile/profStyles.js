@@ -252,9 +252,38 @@ export const profStyles = creerStyles(() => ({
   addrEmpty: { alignItems: 'center', paddingVertical: 44 },
   addrEmptyIcon: { width: 58, height: 58, borderRadius: 16, borderWidth: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addrEmptyTxt: { fontSize: 14, fontWeight: '700', color: THEME.muted },
-  addrFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 30 : 16, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
+  addrFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 30 : 16 + INSET_BAS, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
   addrTypeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.champ, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
   addrTypeBtnOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   addrTypeBtnTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 8 },
   addrTypeBtnTxtOn: { color: MARCHE.blanc, fontWeight: '600' },
+  // Liste d'adresses vide : message centré verticalement dans la fenêtre.
+  addrVideWrap: { flexGrow: 1, justifyContent: 'center' },
+
+  // Pastille de compteur sur une ligne (demandes de partage)
+  pastille: { backgroundColor: THEME.danger, borderRadius: 11, minWidth: 22, height: 22, flexShrink: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, marginRight: 6 },
+  pastilleTxt: { color: MARCHE.blanc, fontWeight: '800', fontSize: 12, fontVariant: ['tabular-nums'] },
+
+  // Contenu défilant des fenêtres plein écran
+  modalContenu: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24 },
+  modalContenuLong: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 40 },
+  modalContenuForm: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 20 },
+  modalContenuListe: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 20 },
+  modalCentre: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  pickerIcone: { marginRight: 12 },
+  pickerCorps: { flex: 1, minWidth: 0 },
+  limitCorps: { flex: 1 },
+  limitDroite: { alignItems: 'flex-end' },
+  limitIcone: { marginTop: 2 },
+  livreurCta: { marginTop: 16 },
+  pwdAide: { fontSize: 12, color: THEME.faint, marginTop: 6, lineHeight: 17 },
+  annulerSecondaire: { flex: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.second },
+  annulerSecondaireTxt: { color: MARCHE.ink },
+
+  // Carte d'erreur avec Réessayer (chargement du profil, des adresses)
+  erreurCarte: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.dangerSoft, borderRadius: RAYON.carte, padding: 16, marginHorizontal: TAILLES.marge, marginTop: 8 },
+  erreurCarteDansModale: { marginHorizontal: 0, marginTop: 0, marginBottom: 12 },
+  erreurTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: THEME.danger, marginLeft: 10, lineHeight: 18 },
+  erreurBtn: { marginLeft: 10, paddingHorizontal: 12, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.danger, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  erreurBtnTxt: { ...TYPO.boutonPetit, color: THEME.danger },
 }));
