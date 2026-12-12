@@ -67,6 +67,12 @@ export const lstyles = creerStyles(() => ({
   finSelectionTxt: { ...TYPO.boutonPetit, color: THEME.terraDark },
   // --- Ligne d'article : case « acheté », nom, quantité en texte ---
   caseSelection: { marginRight: 12, flexShrink: 0 },
+  cardChoisie: { borderColor: THEME.ink, borderWidth: 2, paddingVertical: 11, paddingHorizontal: 15 },
+  // --- Mode sélection : titre « N articles sélectionnés », Annuler à droite ---
+  titreSelection: { fontSize: 22, fontWeight: '800', color: THEME.ink, letterSpacing: -0.3, lineHeight: 28, flex: 1, minWidth: 0 },
+  // --- Section repliable des articles achetés (cochés), en bas de liste ---
+  sectionAchetes: { flexDirection: 'row', alignItems: 'center', minHeight: TAILLES.boutonPetit, marginHorizontal: TAILLES.marge, marginTop: 20 },
+  sectionAchetesTxt: { ...TYPO.boutonPetit, color: THEME.muted, flex: 1 },
   qteBtn: { marginLeft: 8, minWidth: 44, height: 36, flexShrink: 0, paddingHorizontal: 12, borderRadius: RAYON.puce, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center' },
   qteTxt: { fontSize: 14, fontWeight: '600', fontVariant: ['tabular-nums'], color: THEME.ink },
   // --- Feuilles (une seule fenêtre à la fois) ---

@@ -12,7 +12,7 @@ import { useFocusDiffere } from "./FeuilleListes";
 const UNITES = ['u','g','kg','mL','cL','L','mg'];
 
 // « Modifier l'article » : nom (enregistré par Enregistrer), quantité −/+ et
-// unité (appliquées tout de suite, comme le stepper de la ligne d'avant),
+// unité (appliquées tout de suite ; Annuler les remet comme à l'ouverture),
 // « Supprimer cet article ». Ouverte depuis la quantité : pas de clavier.
 export default function FeuilleEdition({ t, item, focusQuantite, editText, setEditText, editInputRef, closeEdit, saveEdit, deleteEditedItem, onMinus, onPlus, setQty, setUnit }) {
   useFocusDiffere(editInputRef, !focusQuantite);

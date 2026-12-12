@@ -36,7 +36,7 @@ import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
 import FeuilleScan from "./FeuilleScan";
 import MenuListe from "./MenuListe";
-import { articlesCoches, articlesAEnvoyer, retirerArticles, restaurerArticles } from "./logiqueListe";
+import { articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles } from "./logiqueListe";
 
 // Zone « toucher / glisser pour fermer » posée sur la marge haute (24 px) des boîtes centrées,
 // en retrait des bords pour laisser la croix libre (aucune couleur : rien à lire au thème).
@@ -64,8 +64,6 @@ export default function ListScreen() {
   const [items, setItems] = useState([]);
   // Faux tant que la liste active n'a pas été lue : squelette au lieu de l'état vide.
   const [listeLue, setListeLue] = useState(false);
-  const [, setSelectAll] = useState(false);
-  const [, setStrikeAll] = useState(false);
   const [hideCrossed, setHideCrossed] = useState(false);
 
   // Une seule fenêtre à la fois (iOS n'empile pas deux Modal) : 'listes' |
@@ -94,9 +92,11 @@ export default function ListScreen() {
   useEffect(() => {
     if (feuilleActive === null && Platform.OS !== 'ios') lancerApresFermeture();
   }, [feuilleActive, lancerApresFermeture]);
-  // Mode « Sélectionner » : choisi au menu ⋯, ou dès qu'un article est coché
-  // (un article venu de Menus arrive coché : la case reste donc visible).
-  const [modeSelectionManuel, setModeSelectionManuel] = useState(false);
+  // Mode sélection : ouvert SEULEMENT par « Sélectionner » du menu ⋯ (null =
+  // fermé, sinon Set des ids choisis, en mémoire). Le drapeau `selected` stocké
+  // (true pour tout article ajouté) n'y entre plus : avant, il ouvrait le mode
+  // avec tout coché dès « Ajouter les essentiels ».
+  const [selection, setSelection] = useState(null);
   // Suppression d'articles : immédiate, « Annuler » pendant 5 s.
   const [annulation, setAnnulation] = useState(null); // { retires, listId, n }
   // État de la synchro de « Ma liste » avec le compte : null | 'envoi' | 'ok' | 'erreur'.
@@ -106,6 +106,8 @@ export default function ListScreen() {
   const [editId, setEditId] = useState(null);
   const [editFocusQte, setEditFocusQte] = useState(false);
   const [editText, setEditText] = useState("");
+  // Quantité et unité à l'ouverture : « Annuler » les remet (elles changent en direct).
+  const editOrigRef = React.useRef(null);
 
   // Scan : lecture de la photo en cours, puis articles trouvés (null = feuille fermée).
   const [scanBusy, setScanBusy] = useState(false);
@@ -585,16 +587,17 @@ export default function ListScreen() {
   const onPlus  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it)), []);
   const setQty  = React.useCallback((id, q) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: q } : it)), []);
   const setUnit = React.useCallback((id, u) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, unit: u } : it)), []);
-  const toggleSelected = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, selected: !it.selected } : it)), []);
-  const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, selected: it.crossed ? it.selected : false } : it)), []);
+  const toggleSelected = React.useCallback(id => setSelection(prev => (prev ? basculerDansSelection(prev, id) : prev)), []);
+  // Décoché : l'article redevient « à acheter » (selected: true, lu par Menus
+  // pour préparer l'onglet Produits).
+  const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, ...(it.crossed ? { selected: true } : {}) } : it)), []);
 
   const toggleSelectAll = () => {
-    const v = !toutCoche; setSelectAll(v);
-    setItems(items.map(it => (!it || it.crossed) ? it : { ...it, selected: v }));
+    setSelection(toutCoche ? new Set() : new Set(activeItems.map(it => it.id)));
   };
   const toggleStrikeAll = () => {
-    const v = !toutBarre; setStrikeAll(v);
-    setItems(items.map(it => it ? ({ ...it, crossed: v, selected: v ? false : it.selected }) : it));
+    const v = !toutBarre;
+    setItems(items.map(it => it ? ({ ...it, crossed: v, ...(v ? {} : { selected: true }) }) : it));
   };
 
   // Suppression immédiate d'articles avec « Annuler » (5 s, ordre d'origine rendu).
@@ -616,18 +619,14 @@ export default function ListScreen() {
     if (!a || a.listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
     setItems(prev => restaurerArticles(prev, a.retires));
   };
-  // Autre liste affichée : plus d'annulation possible ni de sélection manuelle.
-  useEffect(() => { setAnnulation(null); setModeSelectionManuel(false); }, [activeListId, viewingShareId]);
+  // Autre liste affichée : plus d'annulation possible ni de mode sélection.
+  useEffect(() => { setAnnulation(null); setSelection(null); }, [activeListId, viewingShareId]);
   const supprimerSelection = () => {
-    supprimerAvecAnnulation(it => !!it.selected && !it.crossed);
-    setSelectAll(false);
-    setModeSelectionManuel(false);
+    const sel = selection;
+    if (sel) supprimerAvecAnnulation(it => sel.has(it.id) && !it.crossed);
+    setSelection(null);
   };
-  const finSelection = () => {
-    setModeSelectionManuel(false);
-    setSelectAll(false);
-    setItems(prev => (prev.some(it => it && it.selected) ? prev.map(it => (it && it.selected ? { ...it, selected: false } : it)) : prev));
-  };
+  const finSelection = () => setSelection(null);
 
   // Les articles barrés descendent TOUJOURS en bas de liste, sans perdre leur
   // ordre relatif (tri stable) ni celui des articles restants. L'ordre manuel
@@ -638,16 +637,16 @@ export default function ListScreen() {
   // atteindre — c'est ce qui garantit que l'affichage ne peut pas se
   // désynchroniser des données.
   const activeItems = useMemo(() => sourceItems.filter(i => i && !i.crossed), [sourceItems]);
-  const crossedItems = useMemo(
-    () => (hideCrossed ? [] : sourceItems.filter(i => i && i.crossed)),
-    [sourceItems, hideCrossed],
-  );
+  const tousAchetes = useMemo(() => sourceItems.filter(i => i && i.crossed), [sourceItems]);
+  const nbAchetes = tousAchetes.length;
+  const crossedItems = hideCrossed ? [] : tousAchetes;
   // États des pastilles calculés sur les articles (et non un état local).
-  const toutCoche = activeItems.length > 0 && activeItems.every(i => i.selected);
+  const toutCoche = !!selection && activeItems.length > 0 && activeItems.every(i => selection.has(i.id));
   const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
 
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
+    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit };
     setEditId(it.id); setEditText(it.name || ''); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
   }, []);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
@@ -656,6 +655,11 @@ export default function ListScreen() {
   useEffect(() => {
     if (feuilleActive === 'edition' && !editItem) setFeuilleActive(null);
   }, [feuilleActive, editItem]);
+  const annulerEdit = () => {
+    const o = editOrigRef.current;
+    if (o) setItems(prev => prev.map(it => (it && it.id === o.id && (it.qty !== o.qty || it.unit !== o.unit) ? { ...it, qty: o.qty, unit: o.unit } : it)));
+    closeEdit();
+  };
   const saveEdit = () => {
     if (!editText.trim()) { closeEdit(); return; }
     setItems(prev => prev.map(it => it && it.id === editId ? { ...it, name: editText.trim() } : it));
@@ -699,7 +703,6 @@ export default function ListScreen() {
       setActiveListId(id);
       setItems(parsed);
       setViewingShareId(null);
-      setSelectAll(false); setStrikeAll(false);
       await AsyncStorage.setItem(KEY_ITEMS, JSON.stringify(parsed)); // miroir immédiat (panier)
       await AsyncStorage.setItem(KEY_ACTIVE_LIST, id);
     } catch {}
@@ -853,10 +856,11 @@ export default function ListScreen() {
 
   // Rendu d'une ligne. `drag` n'est fourni que pour les articles actifs de la
   // liste déplaçable ; les barrés sont rendus sans lui (pied de liste fixe).
-  const nbCoches = articlesCoches(items).length;
-  const modeSelection = !readOnly && (modeSelectionManuel || nbCoches > 0);
+  const modeSelection = !readOnly && selection !== null;
+  const nbCoches = modeSelection ? articlesSelectionnes(items, selection).length : 0;
   const renderRow = (item, drag) => (
-    <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+    <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
+      t={t} tMenus={tMenus} optsPaquet={optsPaquet}
       onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={toggleCrossed} />
   );
 
@@ -886,9 +890,15 @@ export default function ListScreen() {
   };
 
   // Articles envoyés vers « Comparer ma liste » : JAMAIS les articles barrés.
-  // S'il y a une sélection, seul le coché part ; sinon tous les non barrés.
+  // En mode sélection, seuls les choisis partent ; sinon tous les non barrés.
   // Le nombre est visible dans le libellé du bouton.
-  const itemsToSend = articlesAEnvoyer(items);
+  const itemsToSend = articlesAEnvoyer(items, modeSelection ? selection : null);
+  // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bordures + bouton)
+  // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
+  const barreBasVisible = !readOnly && itemsToSend.length > 0;
+  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton : 0;
+  const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
+  const margeBasListe = hauteurBarreBas + hauteurToast + 24;
   const etatSynchroTexte = (!readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID && etatSynchro)
     ? t('listScreen.synchro_' + etatSynchro, { envoi: 'Synchronisation…', ok: 'Enregistrée sur votre compte', erreur: 'Hors ligne, gardée sur l\'appareil' }[etatSynchro])
     : null;
@@ -922,10 +932,9 @@ export default function ListScreen() {
     if (f === 'menu') {
       return (
         <MenuListe t={t} onFermer={fermerFeuille} nbArticles={items.filter(Boolean).length} toutBarre={toutBarre}
-          modeSelection={modeSelection} hideCrossed={hideCrossed}
-          onSelectionner={() => { setModeSelectionManuel(true); fermerFeuille(); }}
+          modeSelection={modeSelection}
+          onSelectionner={() => { setSelection(new Set()); fermerFeuille(); }}
           onToutBarrer={() => { toggleStrikeAll(); fermerFeuille(); }}
-          onMasquerBarres={() => setHideCrossed(v => !v)}
           onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }} />
       );
     }
@@ -951,7 +960,7 @@ export default function ListScreen() {
     if (f === 'edition') {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
-          closeEdit={closeEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
+          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
           onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit} />
       );
     }
@@ -973,6 +982,8 @@ export default function ListScreen() {
         onReorder={onReorder}
         keyExtractor={(it) => it.id}
         renderItem={renderItem}
+        // La sélection vit hors des articles : les lignes sont redessinées quand elle change.
+        extraData={selection}
         ListHeaderComponent={Header}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -983,8 +994,8 @@ export default function ListScreen() {
               <SqueletteListe />
             ) : readOnly ? (
               <View style={lstyles.empty}>
+                {/* Liste d'un autre en lecture seule : pas d'invitation à ajouter (impossible ici). */}
                 <TexteEquilibre style={lstyles.emptyTitle}>{t('listScreen.noItems')}</TexteEquilibre>
-                <TexteEquilibre style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</TexteEquilibre>
               </View>
             ) : (
               <View style={lstyles.videZone}>
@@ -1010,21 +1021,30 @@ export default function ListScreen() {
         }
         // Les articles barrés vivent hors de la zone déplaçable : toujours en
         // bas, jamais déplaçables, donc jamais de conflit avec le drag.
+        // Titre « Achetés (n) » : un appui replie ou déplie la section.
         ListFooterComponent={
-          crossedItems.length ? (
-            <View>{crossedItems.map(it => (
-              <View key={it.id}>{renderRow(it, undefined)}</View>
-            ))}</View>
+          nbAchetes > 0 ? (
+            <View>
+              <TouchableOpacity onPress={() => setHideCrossed(v => !v)} activeOpacity={0.7} style={lstyles.sectionAchetes}
+                accessibilityRole="button" accessibilityState={{ expanded: !hideCrossed }}
+                accessibilityLabel={`${t('listScreen.sectionAchetes', 'Achetés')} (${nbAchetes})`}>
+                <Text style={lstyles.sectionAchetesTxt} numberOfLines={1}>{t('listScreen.sectionAchetes', 'Achetés')} ({nbAchetes})</Text>
+                <Ionicons name={hideCrossed ? 'chevron-down' : 'chevron-up'} size={18} color={THEME.muted} />
+              </TouchableOpacity>
+              {crossedItems.map(it => (
+                <View key={it.id}>{renderRow(it, undefined)}</View>
+              ))}
+            </View>
           ) : null
         }
-        contentContainerStyle={(activeItems.length === 0 && crossedItems.length === 0) ? { flexGrow: 1 } : { paddingBottom: 150 }}
+        contentContainerStyle={(activeItems.length === 0 && nbAchetes === 0) ? { flexGrow: 1 } : { paddingBottom: margeBasListe }}
       />
 
       {/* Bouton du bas permanent : cochés s'il y en a, sinon tous les non barrés. */}
-      {!readOnly && itemsToSend.length > 0 && (
+      {barreBasVisible && (
       <View style={lstyles.bottomWrap}>
         <TouchableOpacity activeOpacity={0.9} style={lstyles.cta}
-        accessibilityRole="button" accessibilityLabel={`${t('listScreen.compareMyList')} (${itemsToSend.length})`} onPress={async ()=>{
+        accessibilityRole="button" accessibilityLabel={`${modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} (${itemsToSend.length})`} onPress={async ()=>{
         try{
           // Un seul critère : les articles à envoyer (non barrés), jamais les barrés.
           const chosen = itemsToSend.map(it=>({
@@ -1042,15 +1062,16 @@ export default function ListScreen() {
         }catch(e){}
         DeviceEventEmitter.emit('PRODUCTS_RESET');
         allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: 'liste', n: Date.now() });
+        setSelection(null);
       }}>
           <Ionicons name="bag-check-outline" size={18} color={MARCHE.surAccent} />
-          <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
+          <Text style={lstyles.ctaTxt} numberOfLines={1}>{modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
         </TouchableOpacity>
       </View>
       )}
 
       {annulation && (
-        <View style={[lstyles.toastAnnuler, { bottom: (!readOnly && itemsToSend.length > 0) ? 12 + 32 + TAILLES.bouton + 8 : 12 }]}
+        <View style={[lstyles.toastAnnuler, { bottom: barreBasVisible ? hauteurBarreBas + 8 : 12 }]}
           accessibilityLiveRegion="polite">
           <Text style={lstyles.toastAnnulerTxt} numberOfLines={1}>
             {t('listScreen.supprimes', { count: annulation.retires.length, defaultValue_one: '{{count}} article supprimé', defaultValue_other: '{{count}} articles supprimés' })}

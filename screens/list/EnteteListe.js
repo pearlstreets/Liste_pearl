@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Pressable } from "react-native";
-import { MARCHE } from "../../components/ui/marche";
+import { MARCHE, TAILLES } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
@@ -11,13 +11,43 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 // à gauche ; Scanner, Partage (pastille des demandes reçues) et ⋯ à droite.
 // Ligne 2 : champ « Ajouter un article ». Le texte du champ est local : la
 // saisie ne re-rend pas toute la liste.
-// Mode sélection : pastilles Tout sélectionner, Supprimer (nombre), Terminé.
+// Mode sélection (ouvert seulement par « Sélectionner » du menu ⋯) : l'en-tête
+// devient « N articles sélectionnés » avec Annuler, puis Tout sélectionner et
+// Supprimer (nombre). Le champ d'ajout et les icônes sont cachés : c'est un mode.
 export default function EnteteListe({
   t, readOnly, nomListe, nbArticles, etatSynchro, nbAcces, nbDemandes,
   onOuvrirListes, onScanner, scanBusy, onPartage, onMenu, onAjouter, inputRef,
   modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
 }) {
   const [text, setText] = useState("");
+  if (!readOnly && modeSelection) {
+    return (
+      <View style={lstyles.header}>
+        <View style={[lstyles.headerRow, { minHeight: TAILLES.icone }]}>
+          <Text style={lstyles.titreSelection} numberOfLines={1} accessibilityRole="header">
+            {nbCoches > 0 ? t('counts.listSelected', { count: nbCoches }) : t('listScreen.selectionAide', 'Touchez les articles')}
+          </Text>
+          <TouchableOpacity onPress={onFinSelection} activeOpacity={0.8} style={[lstyles.finSelection, { marginLeft: 8 }]} accessibilityRole="button">
+            <Text style={lstyles.finSelectionTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
+          </TouchableOpacity>
+        </View>
+        {nbArticles > 0 && (
+          <View style={lstyles.toolRow}>
+            <TouchableOpacity onPress={onToutSelectionner} activeOpacity={0.8} style={[lstyles.pill, toutCoche && lstyles.pillOn]} accessibilityRole="button">
+              <Text style={[lstyles.pillTxt, toutCoche && lstyles.pillTxtOn]} numberOfLines={1}>{t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')}</Text>
+            </TouchableOpacity>
+            {nbCoches > 0 && (
+              <TouchableOpacity onPress={onSupprimerSelection} activeOpacity={0.8} style={lstyles.delPill}
+                accessibilityRole="button" accessibilityLabel={`${t('listScreen.deleteConfirm')} ${t('counts.listSelected', { count: nbCoches })}`}>
+                <Ionicons name="trash-outline" size={16} color={THEME.danger} />
+                <Text style={lstyles.delTxt} numberOfLines={1}>{t('listScreen.deleteConfirm')} ({nbCoches})</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+      </View>
+    );
+  }
   const ajouter = (garderClavier) => { if (onAjouter(text, garderClavier)) setText(""); };
   const morceaux = [t('counts.items', { count: nbArticles })];
   if (readOnly) morceaux.push(t('listScreen.readOnlyShared', 'Liste partagée · lecture seule'));
@@ -106,23 +136,6 @@ export default function EnteteListe({
         </View>
       )}
 
-      {!readOnly && modeSelection && nbArticles > 0 && (
-        <View style={lstyles.toolRow}>
-          <TouchableOpacity onPress={onToutSelectionner} activeOpacity={0.8} style={[lstyles.pill, toutCoche && lstyles.pillOn]}>
-            <Text style={[lstyles.pillTxt, toutCoche && lstyles.pillTxtOn]} numberOfLines={1}>{t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')}</Text>
-          </TouchableOpacity>
-          {nbCoches > 0 && (
-            <TouchableOpacity onPress={onSupprimerSelection} activeOpacity={0.8} style={[lstyles.delPill, { marginLeft: 0 }]}
-              accessibilityRole="button" accessibilityLabel={`${t('listScreen.deleteConfirm')} ${t('counts.listSelected', { count: nbCoches })}`}>
-              <Ionicons name="trash-outline" size={16} color={THEME.danger} />
-              <Text style={lstyles.delTxt} numberOfLines={1}>{nbCoches}</Text>
-            </TouchableOpacity>
-          )}
-          <TouchableOpacity onPress={onFinSelection} activeOpacity={0.8} style={lstyles.finSelection} accessibilityRole="button">
-            <Text style={lstyles.finSelectionTxt} numberOfLines={1}>{t('listScreen.finSelection', 'Terminé')}</Text>
-          </TouchableOpacity>
-        </View>
-      )}
     </View>
   );
 }
