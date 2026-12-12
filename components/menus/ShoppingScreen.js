@@ -559,64 +559,89 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     { value: 'cheap', label: t('courses.sortCheap') },
   ];
 
+  // Note d'estimation : une ligne courte (la plus importante si une alerte existe), le détail sous (i).
+  const noteCourte =
+    notes[0] === t('shop.estimateNote')
+      ? t('courses.noteCourte', 'Prix estimés (~), à titre indicatif')
+      : notes[0];
+  const chezNom = favActions.enseigne ? favActions.enseigne.name : t('express.pearlName');
+
+  // En-tête compact, une seule carte à la marge des pages : résumé et Réglages,
+  // enseigne des courses (Changer), note d'estimation en une ligne avec (i).
   const header = (
     <View style={{ paddingBottom: 8 }}>
-      <View style={s.resume}>
-        <View style={{ flex: 1, marginRight: 12 }}>
-          <TexteEquilibre style={s.resumeTxt}>
-            {t('shop.summary', { count, total: formatEur(total, lang) })}
-          </TexteEquilibre>
-          {lists.lists.length > 1 ? (
-            <View style={s.listeCible}>
-              <Ionicons name="list" size={14} color={T.muted} style={{ marginRight: 4 }} />
-              <Text style={s.listeCibleTxt} numberOfLines={1}>
-                {listName}
-              </Text>
-            </View>
-          ) : null}
-        </View>
-        <TouchableOpacity
-          onPress={() => setReglages(true)}
-          style={s.reglagesBtn}
-          accessibilityRole="button"
-          accessibilityLabel={reglagesLabel}
-          hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-        >
-          <Ionicons name="options-outline" size={18} color={T.ink} style={{ marginRight: 6 }} />
-          <Text style={s.reglagesTxt} numberOfLines={1}>
-            {reglagesLabel}
-          </Text>
-        </TouchableOpacity>
-      </View>
-      <View style={s.chez}>
-        <PastilleEnseigne {...pastilleDe(favActions.enseigne)} size={22} />
-        <Text style={s.chezTxt} numberOfLines={1}>
-          {t('enseigneFav.chez', {
-            name: favActions.enseigne ? favActions.enseigne.name : t('express.pearlName'),
-          })}
-        </Text>
-        {favActions.siteUrl ? (
+      <View style={s.entete}>
+        <View style={s.resume}>
+          <View style={{ flex: 1, marginRight: 12 }}>
+            <Text style={s.resumeTxt} numberOfLines={2}>
+              {t('shop.summary', { count, total: formatEur(total, lang) })}
+            </Text>
+            {lists.lists.length > 1 ? (
+              <View style={s.listeCible}>
+                <Ionicons name="list" size={14} color={T.muted} style={{ marginRight: 4 }} />
+                <Text style={s.listeCibleTxt} numberOfLines={1}>
+                  {listName}
+                </Text>
+              </View>
+            ) : null}
+          </View>
           <TouchableOpacity
-            onPress={() => openUrl(favActions.siteUrl)}
-            accessibilityRole="link"
+            onPress={() => setReglages(true)}
+            style={s.reglagesBtn}
+            accessibilityRole="button"
+            accessibilityLabel={reglagesLabel}
+            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+          >
+            <Ionicons name="options-outline" size={18} color={T.ink} style={{ marginRight: 6 }} />
+            <Text style={s.reglagesTxt} numberOfLines={1}>
+              {reglagesLabel}
+            </Text>
+          </TouchableOpacity>
+        </View>
+        <View style={s.chez}>
+          <PastilleEnseigne {...pastilleDe(favActions.enseigne)} size={22} />
+          <Text
+            style={s.chezTxt}
+            numberOfLines={2}
+            accessibilityLabel={t('enseigneFav.chez', { name: chezNom })}
+          >
+            {chezNom}
+          </Text>
+          {favActions.siteUrl ? (
+            <TouchableOpacity
+              onPress={() => openUrl(favActions.siteUrl)}
+              accessibilityRole="link"
+              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+              style={s.chezLien}
+            >
+              <Text style={s.chezLienTxt} numberOfLines={1}>
+                {t('enseigneFav.openSite')}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+          <TouchableOpacity
+            onPress={() => setChoixEnseigne(true)}
+            accessibilityRole="button"
+            accessibilityLabel={t('enseigneFav.changeA11y')}
             hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
             style={s.chezLien}
           >
             <Text style={s.chezLienTxt} numberOfLines={1}>
-              {t('enseigneFav.openSite')}
+              {t('enseigneFav.change')}
             </Text>
           </TouchableOpacity>
-        ) : null}
+        </View>
         <TouchableOpacity
-          onPress={() => setChoixEnseigne(true)}
+          activeOpacity={0.7}
+          onPress={() => setNotesOuvertes(true)}
+          style={s.noteLigne}
           accessibilityRole="button"
-          accessibilityLabel={t('enseigneFav.changeA11y')}
-          hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
-          style={s.chezLien}
+          accessibilityLabel={notes.join(' ')}
         >
-          <Text style={s.chezLienTxt} numberOfLines={1}>
-            {t('enseigneFav.change')}
+          <Text style={[s.note, { flex: 1, marginTop: 0 }]} numberOfLines={1}>
+            {noteCourte}
           </Text>
+          <Ionicons name="information-circle-outline" size={18} color={T.muted} style={{ marginLeft: 8 }} />
         </TouchableOpacity>
       </View>
       <Segments
@@ -627,18 +652,6 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           { value: 'recette', label: t('courses.byRecipe'), icon: 'restaurant-outline' },
         ]}
       />
-      <TouchableOpacity
-        activeOpacity={0.7}
-        onPress={() => setNotesOuvertes(true)}
-        style={s.noteLigne}
-        accessibilityRole="button"
-        accessibilityLabel={notes.join(' ')}
-      >
-        <Text style={[s.note, { flex: 1, marginTop: 0 }]} numberOfLines={1}>
-          {notes[0]}
-        </Text>
-        <Ionicons name="information-circle-outline" size={18} color={T.muted} style={{ marginLeft: 8 }} />
-      </TouchableOpacity>
       {pearl.covered.length > 0 ? (
         <View style={s.pearlBox}>
           <TouchableOpacity
@@ -649,9 +662,11 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
             accessibilityState={{ expanded: pearlOuvert }}
           >
             <TexteEquilibre style={[s.pearlTitle, { flex: 1 }]}>
-              {t('pearl.summary', {
+              {t('pearl.trouves', {
                 count: pearl.covered.length,
                 total: formatEur(pearl.totalReal, lang),
+                defaultValue_one: '{{count}} article trouvé chez Pearl Streets · {{total}}',
+                defaultValue_other: '{{count}} articles trouvés chez Pearl Streets · {{total}}',
               })}
             </TexteEquilibre>
             <Ionicons
@@ -741,7 +756,10 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         ListEmptyComponent={
           <Empty icon="basket-outline" title={t('shop.noneTitle')} text={t('shop.noneText')} />
         }
-        contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 24 }}
+        // Liste imbriquée dans celle du Panier : rendue comme une simple vue, son
+        // contentContainerStyle est ignoré. La marge des pages passe donc par style.
+        style={s.liste}
+        contentContainerStyle={{ paddingBottom: 24 }}
         stickySectionHeadersEnabled={false}
         initialNumToRender={14}
         windowSize={7}
@@ -864,7 +882,18 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
 }
 
 const s = creerStyles(() => ({
-  resume: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  // Carte d'en-tête : résumé, enseigne et note, séparés par un trait fin.
+  entete: {
+    backgroundColor: T.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    marginTop: 4,
+    marginBottom: 12,
+  },
+  resume: { flexDirection: 'row', alignItems: 'center', paddingBottom: 8 },
   resumeTxt: { fontSize: 15, fontWeight: '600', color: T.ink },
   listeCible: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   listeCibleTxt: { fontSize: 13, color: T.muted, flexShrink: 1 },
@@ -880,7 +909,8 @@ const s = creerStyles(() => ({
     maxWidth: '50%',
   },
   reglagesTxt: { ...TYPO.boutonPetit, color: T.ink, flexShrink: 1 },
-  noteLigne: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginTop: 4 },
+  liste: { paddingHorizontal: TAILLES.marge },
+  noteLigne: { flexDirection: 'row', alignItems: 'center', minHeight: 44, borderTopWidth: 1, borderTopColor: T.border },
   pearlTete: { flexDirection: 'row', alignItems: 'center', minHeight: 24 },
   big: {
     fontSize: 26,
@@ -893,7 +923,7 @@ const s = creerStyles(() => ({
   note: { fontSize: 12, color: T.faint, marginTop: 4, lineHeight: 17 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 12 },
   hint: { fontSize: 12, color: T.muted, marginTop: 8 },
-  chez: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginTop: 4 },
+  chez: { flexDirection: 'row', alignItems: 'center', minHeight: 48, borderTopWidth: 1, borderTopColor: T.border },
   chezTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink, marginLeft: 8 },
   chezLien: { marginLeft: 12, minHeight: 44, justifyContent: 'center' },
   chezLienTxt: { ...TYPO.boutonPetit, color: T.ink, textDecorationLine: 'underline' },
