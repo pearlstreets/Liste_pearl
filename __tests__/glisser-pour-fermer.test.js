@@ -1,4 +1,4 @@
-import { decisionRelacher } from '../components/ui/GlisserPourFermer';
+import { decisionRelacher } from '../components/ui/glisserDecision';
 
 describe('glisser pour fermer', () => {
   test('simple toucher du haut de la feuille : ferme', () => {
