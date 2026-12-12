@@ -229,6 +229,7 @@
   "profile": {
     "guestTitle": "Sie sind nicht angemeldet",
     "guestHint": "Melden Sie sich an, um Ihr Profil, Ihre Bestellungen und die Lieferung zu verwalten.",
+    "pearlOneDes": "Ab {{prix}}/Monat",
     "editProfile": "Profil bearbeiten",
     "driverSection": "Lieferung",
     "pseudo": "Benutzername",

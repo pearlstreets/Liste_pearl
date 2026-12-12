@@ -229,6 +229,7 @@
   "profile": {
     "guestTitle": "Du är inte inloggad",
     "guestHint": "Logga in för att hantera din profil, dina beställningar och leverans.",
+    "pearlOneDes": "Från {{prix}}/månad",
     "editProfile": "Redigera profil",
     "driverSection": "Leverans",
     "pseudo": "Användarnamn",
