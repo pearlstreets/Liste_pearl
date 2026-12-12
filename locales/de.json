@@ -16,7 +16,21 @@
   "achats": {
     "panier": "Korb",
     "dansLePanier": "Im Warenkorb",
-    "aAcheter": "Noch zu kaufen"
+    "aAcheter": "Noch zu kaufen",
+    "panierVide": "Warenkorb leer",
+    "videTitre": "Dein Einkauf zum besten Preis",
+    "videTexte": "Trag in Meine Liste ein, was du brauchst: Wir vergleichen die Läden in deiner Nähe.",
+    "remplirListe": "Meine Liste füllen",
+    "coursesMenus": "Einkäufe meiner Menüs vergleichen",
+    "suggestions": "Vorschläge für dich",
+    "parcourirRayons": "Regale durchstöbern",
+    "economie": "Bis zu {{montant}} sparen durch Vergleichen",
+    "meilleursPrix": "Die besten Preise in deiner Nähe",
+    "meilleurPrix": "Bester Preis",
+    "partager": "Teilen",
+    "partageEconomie": "Ich spare bis zu {{montant}} bei meinem Einkauf, weil ich mit Pearl List die Läden in meiner Nähe vergleiche.",
+    "partageTexte": "Ich vergleiche mit Pearl List die Preise meiner Einkäufe in den Läden in meiner Nähe.",
+    "cagnotte": "Guthaben: {{montant}}"
   },
   "listScreen": {
     "scan": "Scannen",

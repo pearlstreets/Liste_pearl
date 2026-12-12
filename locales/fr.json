@@ -16,7 +16,21 @@
   "achats": {
     "panier": "Panier",
     "dansLePanier": "Dans le panier",
-    "aAcheter": "À acheter"
+    "aAcheter": "À acheter",
+    "panierVide": "Panier vide",
+    "videTitre": "Vos courses au meilleur prix",
+    "videTexte": "Notez ce qu’il vous faut dans Ma liste : on compare les boutiques près de chez vous.",
+    "remplirListe": "Remplir ma liste",
+    "coursesMenus": "Comparer les courses de mes menus",
+    "suggestions": "Suggestions pour vous",
+    "parcourirRayons": "Parcourir les rayons",
+    "economie": "Jusqu'à {{montant}} d'économies en comparant",
+    "meilleursPrix": "Les meilleurs prix près de chez vous",
+    "meilleurPrix": "Meilleur prix",
+    "partager": "Partager",
+    "partageEconomie": "J'économise jusqu'à {{montant}} sur mes courses en comparant les boutiques près de chez moi avec Pearl List.",
+    "partageTexte": "Je compare les prix de mes courses dans les boutiques près de chez moi avec Pearl List.",
+    "cagnotte": "Cagnotte : {{montant}}"
   },
   "listScreen": {
     "scan": "Scan",

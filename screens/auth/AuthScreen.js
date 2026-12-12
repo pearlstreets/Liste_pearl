@@ -124,7 +124,8 @@ const authStyles = creerStyles(() => ({
   langSheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '62%', paddingBottom: 36 },
   langHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 10, marginBottom: 4 },
   zoneFermer: { marginTop: -8, marginBottom: -8 },
-  zoneFermerPage: { flex: 1, alignSelf: 'stretch', minHeight: TAILLES.icone, marginHorizontal: 12 },
+  zoneFermerLigne: { flex: 1, alignItems: 'center', marginHorizontal: 12 },
+  zoneFermerPage: { width: 120, alignSelf: 'center', minHeight: TAILLES.icone },
   langHeadRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   langHeadTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, letterSpacing: -0.3 },
   langClose: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
@@ -368,8 +369,11 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : <View style={{ width: TAILLES.icone, height: TAILLES.icone }} />}
+        {/* Zone étroite autour de la poignée : un toucher perdu sur la ligne ne ferme pas la page. */}
         {onClose ? (
-          <ZoneFermer glisser={glisserPage} label={t('common.close', 'Fermer')} style={authStyles.zoneFermerPage} />
+          <View style={authStyles.zoneFermerLigne}>
+            <ZoneFermer glisser={glisserPage} label={t('common.close', 'Fermer')} style={authStyles.zoneFermerPage} />
+          </View>
         ) : null}
         {onClose ? (
           <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={onClose} style={authStyles.topBtn} activeOpacity={0.7}>

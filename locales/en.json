@@ -16,7 +16,21 @@
   "achats": {
     "panier": "Cart",
     "dansLePanier": "In your cart",
-    "aAcheter": "To buy"
+    "aAcheter": "To buy",
+    "panierVide": "Cart empty",
+    "videTitre": "Your groceries at the best price",
+    "videTexte": "Add what you need to My list: we compare the shops near you.",
+    "remplirListe": "Fill my list",
+    "coursesMenus": "Compare my meal plan groceries",
+    "suggestions": "Suggestions for you",
+    "parcourirRayons": "Browse aisles",
+    "economie": "Save up to {{montant}} by comparing",
+    "meilleursPrix": "The best prices near you",
+    "meilleurPrix": "Best price",
+    "partager": "Share",
+    "partageEconomie": "I'm saving up to {{montant}} on my groceries by comparing nearby shops with Pearl List.",
+    "partageTexte": "I compare grocery prices in shops near me with Pearl List.",
+    "cagnotte": "Wallet: {{montant}}"
   },
   "listScreen": {
     "scan": "Scan",

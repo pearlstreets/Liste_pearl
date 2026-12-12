@@ -16,7 +16,21 @@
   "achats": {
     "panier": "购物车",
     "dansLePanier": "购物车中",
-    "aAcheter": "待购买"
+    "aAcheter": "待购买",
+    "panierVide": "购物车为空",
+    "videTitre": "以最优价格购物",
+    "videTexte": "把需要的东西记在我的清单里：我们会比较您附近的商店。",
+    "remplirListe": "填写我的清单",
+    "coursesMenus": "比较我的菜单所需食材",
+    "suggestions": "为您推荐",
+    "parcourirRayons": "浏览货架",
+    "economie": "比较可节省多达 {{montant}}",
+    "meilleursPrix": "您附近的最低价",
+    "meilleurPrix": "最低价",
+    "partager": "分享",
+    "partageEconomie": "我用 Pearl List 比较附近的商店，买菜最多省了 {{montant}}。",
+    "partageTexte": "我用 Pearl List 比较附近商店的购物价格。",
+    "cagnotte": "余额：{{montant}}"
   },
   "listScreen": {
     "scan": "扫描",

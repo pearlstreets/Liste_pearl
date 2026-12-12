@@ -16,7 +16,21 @@
   "achats": {
     "panier": "カート",
     "dansLePanier": "カートの中",
-    "aAcheter": "買うもの"
+    "aAcheter": "買うもの",
+    "panierVide": "カートは空です",
+    "videTitre": "お買い物をいちばん安く",
+    "videTexte": "マイリストに必要なものを書くだけ。近くのお店を比較します。",
+    "remplirListe": "マイリストを作る",
+    "coursesMenus": "献立の買い物を比較",
+    "suggestions": "あなたへのおすすめ",
+    "parcourirRayons": "売り場を見る",
+    "economie": "比較で最大{{montant}}おトク",
+    "meilleursPrix": "近くのいちばん安い価格",
+    "meilleurPrix": "最安値",
+    "partager": "シェア",
+    "partageEconomie": "Pearl Listで近くのお店を比較して、買い物が最大{{montant}}おトクになりました。",
+    "partageTexte": "Pearl Listで近くのお店の買い物の値段を比較しています。",
+    "cagnotte": "ポイント残高：{{montant}}"
   },
   "listScreen": {
     "scan": "スキャン",
