@@ -2,6 +2,7 @@
 // ou une nouvelle personne créée avec son prénom. Le prénom est obligatoire pour suivre une personne.
 import React, { useCallback, useState } from 'react';
 import {
+  Animated,
   Modal,
   View,
   Text,
@@ -25,6 +26,7 @@ import { choisirPersonne } from './usePersonnes';
 import { MARCHE, RAYON, TAILLES } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 export default function AjoutPersonne({ p, onClose }) {
   const t = useT();
@@ -36,6 +38,8 @@ export default function AjoutPersonne({ p, onClose }) {
   const [nom, setNom] = useState('');
   const [erreur, setErreur] = useState('');
   const [occupe, setOccupe] = useState(false);
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
 
   const suivre = useCallback(
     async (id) => {
@@ -131,7 +135,8 @@ export default function AjoutPersonne({ p, onClose }) {
           accessibilityRole="button"
           accessibilityLabel={t('personnes.annuler')}
         />
-        <View style={[s.feuille, { paddingBottom: Math.max(insets.bottom, 12) + 20 }]}>
+        <Animated.View style={[s.feuille, { paddingBottom: Math.max(insets.bottom, 12) + 20 }, glisser.style]}>
+          <ZoneFermer glisser={glisser} label={t('personnes.annuler')} style={s.zoneFermer} />
           {etape === 'liste' ? (
             <>
               <Titre>{t('personnes.ajouterTitre')}</Titre>
@@ -212,7 +217,7 @@ export default function AjoutPersonne({ p, onClose }) {
               style={{ marginTop: 12 }}
             />
           ) : null}
-        </View>
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -229,6 +234,7 @@ const s = creerStyles(() => ({
     paddingTop: 24,
     maxHeight: '85%',
   },
+  zoneFermer: { marginTop: -24, marginBottom: 0, marginHorizontal: -20 },
   aide: { fontSize: 14, color: C.muted, lineHeight: 20, marginBottom: 8 },
   liste: { flexGrow: 0, marginTop: 8 },
   ligne: {

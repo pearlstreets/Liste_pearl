@@ -2,6 +2,7 @@
 // en dégradé pour l'action du jour, boutons pleins noirs ou blancs, pastilles et feuille du bas.
 import React, { memo, useEffect, useState } from 'react';
 import {
+  Animated,
   View,
   Text,
   TouchableOpacity,
@@ -24,6 +25,7 @@ import { SOMBRE, surChangementTheme, creerStyles } from '../../ui/apparence';
 import useT from '../useT';
 import { langueEstRTL } from '../../../lib/sensEcriture';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 export { T, TAILLES, SERIF, MARCHE };
 
@@ -340,6 +342,8 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
   return (
     <Modal
       visible={!!visible}
@@ -362,14 +366,15 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
           accessibilityRole="button"
           accessibilityLabel={closeLabel}
         />
-        <View
+        <Animated.View
           style={[
             k.sheet,
             full && { height: '88%' },
             { paddingBottom: Math.max(16, insets.bottom + 8) },
+            glisser.style,
           ]}
         >
-          <View style={k.handle} />
+          <ZoneFermer glisser={glisser} label={closeLabel} poigneeStyle={k.handle} style={k.zoneFermer} />
           <View style={k.sheetHead}>
             <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
               {title}
@@ -385,7 +390,7 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
             {children}
           </ScrollView>
           {footer || null}
-        </View>
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -1081,6 +1086,7 @@ export const k = creerStyles(() => ({
     backgroundColor: A.line,
     marginBottom: 8,
   },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   sheetHead: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.m },
   sheetTitle: { flex: 1, ...TYPE.h2, marginRight: ESPACE.s },
   h2Row: {
