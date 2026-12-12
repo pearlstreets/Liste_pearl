@@ -394,6 +394,8 @@
     "apparence": "Weergave",
     "apparenceAuto": "Automatisch",
     "apparenceAutoSub": "Volgt de instelling van je telefoon",
+    "vibrations": "Trillingen",
+    "vibrationsSub": "Een lichte tastbare feedback bij afvinken, toevoegen aan het mandje of bevestigen",
     "apparenceClair": "Licht",
     "apparenceSombre": "Donker",
     "mealSportSettings": "Instellingen voor maaltijden en sport",
@@ -4367,5 +4369,8 @@
   },
   "suivi": {
     "peseeSante": "Weging overgenomen uit uw gekoppelde gezondheidsgegevens"
+  },
+  "reseau": {
+    "horsConnexion": "Offline"
   }
 }

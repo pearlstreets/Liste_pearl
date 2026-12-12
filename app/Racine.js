@@ -59,6 +59,7 @@ import MargesCotes from "./MargesCotes";
 import { routeDOnglet } from "./onglets";
 import { MARCHE } from '../components/ui/marche';
 import SqueletteDemarrage from '../components/ui/squelettes/SqueletteDemarrage';
+import BandeauHorsConnexion from '../components/ui/BandeauHorsConnexion';
 
 
 
@@ -458,6 +459,8 @@ export default function App() {
         />
       </Modal>
       </DeuxEcrans>
+      {/* Hors connexion : bandeau discret en haut, sous la barre d'état (lib/natif/reseau.js). */}
+      <BandeauHorsConnexion />
     </CurrencyContext.Provider>
     </React.Fragment>
     </GestureHandlerRootView>

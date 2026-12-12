@@ -394,6 +394,8 @@
     "apparence": "外観",
     "apparenceAuto": "自動",
     "apparenceAutoSub": "スマートフォンの設定に合わせる",
+    "vibrations": "バイブレーション",
+    "vibrationsSub": "チェック、カートへの追加、確定のときに軽い触覚フィードバック",
     "apparenceClair": "ライト",
     "apparenceSombre": "ダーク",
     "mealSportSettings": "食事とスポーツの設定",
@@ -4365,5 +4367,8 @@
   },
   "suivi": {
     "peseeSante": "連携したヘルスデータから体重を取り込みました"
+  },
+  "reseau": {
+    "horsConnexion": "オフライン"
   }
 }

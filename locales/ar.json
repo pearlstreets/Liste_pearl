@@ -397,6 +397,8 @@
     "apparence": "المظهر",
     "apparenceAuto": "تلقائي",
     "apparenceAutoSub": "يتبع إعداد الهاتف",
+    "vibrations": "الاهتزاز",
+    "vibrationsSub": "استجابة لمسية خفيفة عند التأشير أو الإضافة إلى السلة أو التأكيد",
     "apparenceClair": "فاتح",
     "apparenceSombre": "داكن",
     "mealSportSettings": "إعدادات الوجبات والرياضة",
@@ -4630,5 +4632,8 @@
   },
   "suivi": {
     "peseeSante": "تم أخذ الوزن من بياناتكم الصحية المتصلة"
+  },
+  "reseau": {
+    "horsConnexion": "غير متصل"
   }
 }

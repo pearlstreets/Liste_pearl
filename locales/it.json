@@ -394,6 +394,8 @@
     "apparence": "Aspetto",
     "apparenceAuto": "Automatico",
     "apparenceAutoSub": "Segue l'impostazione del telefono",
+    "vibrations": "Vibrazioni",
+    "vibrationsSub": "Un leggero riscontro tattile quando spunti, aggiungi al carrello o confermi",
     "apparenceClair": "Chiaro",
     "apparenceSombre": "Scuro",
     "mealSportSettings": "Impostazioni di pasti e sport",
@@ -4371,5 +4373,8 @@
   },
   "suivi": {
     "peseeSante": "Pesata ripresa dalla Sua salute collegata"
+  },
+  "reseau": {
+    "horsConnexion": "Offline"
   }
 }

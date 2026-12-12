@@ -394,6 +394,8 @@
     "apparence": "Appearance",
     "apparenceAuto": "Automatic",
     "apparenceAutoSub": "Follows your phone setting",
+    "vibrations": "Vibrations",
+    "vibrationsSub": "A light touch feedback when you tick, add to cart or confirm",
     "apparenceClair": "Light",
     "apparenceSombre": "Dark",
     "mealSportSettings": "Meal and workout settings",
@@ -4369,5 +4371,8 @@
   },
   "suivi": {
     "peseeSante": "Weigh-in imported from your connected health data"
+  },
+  "reseau": {
+    "horsConnexion": "Offline"
   }
 }

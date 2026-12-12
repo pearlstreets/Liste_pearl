@@ -4,8 +4,11 @@ import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState } from 'react-native';
 import ImageCache from "../../components/ui/ImageCache";
+import { leger, selection } from "../../lib/natif/haptique";
+// Coche d'un article : tapotement léger ; décoche : retour de sélection.
+const vibrerCoche = (dejaBarre) => (dejaBarre ? selection() : leger());
 import Modal from '../../components/DeuxEcrans';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Switch, Keyboard, Pressable, Alert, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Linking } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Switch, Keyboard, Pressable, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Linking } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -36,6 +39,8 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { useCurrency } from '../../components/commun/devise';
 import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '../shop/rayons/useRayons';
 import LigneGlissable from './LigneGlissable';
+import { ecouterReseau } from '../../lib/natif/reseau';
+import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
 import ToastAnnuler from './ToastAnnuler';
 import PucesSuggestions from './PucesSuggestions';
 import {
@@ -235,10 +240,13 @@ export default function ListScreen() {
     return () => setEcranVisible(false);
   }, []));
   const opsPartageEnCoursRef = React.useRef(0);
+  // Opérations de listes reçues gardées hors connexion (lib/fileEnvois.js) : tant qu'il en reste, les
+  // nouvelles passent derrière elles (ordre gardé) et l'affichage immédiat n'est pas écrasé.
+  const opsEnAttenteRef = React.useRef(false);
   const rafraichirPartages = React.useCallback(async () => {
     try {
       const res = await getSharedWithMe();
-      if (opsPartageEnCoursRef.current > 0) return;
+      if (opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current) return;
       if (res && res.status) {
         const lists = res.data?.lists || [];
         setSharedLists(prev => (JSON.stringify(prev) === JSON.stringify(lists) ? prev : lists));
@@ -320,6 +328,18 @@ export default function ListScreen() {
   // fusionne (union par nom, l'état barré le plus récent gagne) et on renvoie.
   const synchroEnCoursRef = React.useRef(false);
   const synchroARefaireRef = React.useRef(false);
+  // Envoi de « Ma liste » impossible (hors connexion) : noté, puis relancé au retour du réseau.
+  const synchroEnAttenteRef = React.useRef(false);
+  const noterSynchroEnAttente = () => {
+    if (synchroEnAttenteRef.current) return;
+    synchroEnAttenteRef.current = true;
+    marquerSynchroMaListe(true).catch(() => {});
+  };
+  const effacerSynchroEnAttente = () => {
+    if (!synchroEnAttenteRef.current) return;
+    synchroEnAttenteRef.current = false;
+    marquerSynchroMaListe(false).catch(() => {});
+  };
   const synchroniserMaListe = React.useCallback(async () => {
     if (!hydrated.current || activeListIdRef.current !== DEFAULT_LIST_ID || !serveurLuRef.current) return;
     if (synchroEnCoursRef.current) { synchroARefaireRef.current = true; return; }
@@ -331,7 +351,7 @@ export default function ListScreen() {
       const instantane = itemsRef.current;
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
-      if (!srv) return; // serveur illisible ou injoignable : rien n'est envoyé
+      if (!srv) { noterSynchroEnAttente(); return; } // serveur illisible ou injoignable : rien n'est envoyé, refait au retour du réseau
       // Liste modifiée ou changée pendant la lecture : refaite juste après.
       if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
       if (itemsRef.current !== instantane) { synchroARefaireRef.current = true; return; }
@@ -346,8 +366,9 @@ export default function ListScreen() {
         if (!env || env.status === false) return;
       }
       await saveSyncBase(fusion);
+      effacerSynchroEnAttente();
       appliquerFusion(instantane, fusion);
-    } catch {} finally {
+    } catch { noterSynchroEnAttente(); } finally {
       synchroEnCoursRef.current = false;
       if (synchroARefaireRef.current) {
         synchroARefaireRef.current = false;
@@ -371,7 +392,7 @@ export default function ListScreen() {
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items))
         ? r.data.items.filter(it => it && typeof it === 'object' && !Array.isArray(it)) : null;
-      if (!srv) return; // serveur injoignable : pas d'envoi (la liste du compte est gardée)
+      if (!srv) { noterSynchroEnAttente(); return; } // serveur injoignable : pas d'envoi (la liste du compte est gardée), refait au retour du réseau
       // Relue après la réponse : un ajout fait pendant la lecture est pris en compte.
       const encore = await loadListItems(DEFAULT_LIST_ID, act);
       if (!encore.ok) return;
@@ -398,8 +419,9 @@ export default function ListScreen() {
       }
       await saveSyncBase(fusion);
       serveurLuRef.current = true;
-    } catch {}
-  }, []);
+      effacerSynchroEnAttente();
+    } catch { noterSynchroEnAttente(); }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Une écriture venue d'ailleurs (onglet Menus) recharge la liste active depuis le stockage.
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener('LISTS_UPDATED', async () => {
@@ -677,9 +699,16 @@ export default function ListScreen() {
     const lot = ops.slice(0, MAX_OPS);
     const majListe = (fn) => setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? fn(x) : x)));
     majListe(x => ({ ...x, items: appliquerOps(x.items, lot) }));
+    // Des opérations attendent déjà le réseau : celle-ci passe derrière elles, dans l'ordre.
+    if (opsEnAttenteRef.current) {
+      await mettreOpsEnAttente(liste.owner.id, lot);
+      rejouerEnvois(false);
+      return;
+    }
     opsPartageEnCoursRef.current += 1;
     let ok = false;
     let refus = false;
+    let horsLigne = false;
     try {
       const r = await editSharedList(liste.owner.id, lot);
       const d = r && r.data && r.data.data;
@@ -687,11 +716,38 @@ export default function ListScreen() {
         ok = true;
         majListe(x => ({ ...x, items: d.items, version: typeof d.version === 'number' ? d.version : x.version }));
       } else if (r && r.status === 403) refus = true;
-    } catch {}
+    } catch {
+      // Pas de réponse (hors connexion) : l'opération est gardée et renvoyée au retour du réseau.
+      horsLigne = true;
+      opsEnAttenteRef.current = true;
+      await mettreOpsEnAttente(liste.owner.id, lot);
+    }
     opsPartageEnCoursRef.current -= 1;
     if (refus) Alert.alert(t('listeAvancee.partageRefuse'));
-    if (!ok) rafraichirPartages();
+    if (!ok && !horsLigne) rafraichirPartages();
   };
+  // Rejoue la file d'envois (opérations de listes reçues, puis synchro de « Ma liste » si elle attend).
+  const rejouerEnvois = React.useCallback((avecSynchro = true) => {
+    rejouerFile({
+      envoyerOps: editSharedList,
+      synchroniser: avecSynchro ? () => (serveurLuRef.current ? synchroRef.current() : reprendreMaListe()) : undefined,
+    }).then((r) => {
+      opsEnAttenteRef.current = r.restants > 0;
+      if (r.envoyes > 0 || r.abandonnes > 0) rafraichirPartages();
+    }).catch(() => {});
+  }, [rafraichirPartages, reprendreMaListe]);
+  const rejouerEnvoisRef = React.useRef(rejouerEnvois);
+  rejouerEnvoisRef.current = rejouerEnvois;
+  // Retour du réseau : la file est rejouée. Au montage aussi (envois restés d'une session hors ligne).
+  useEffect(() => {
+    lireFile().then((f) => {
+      opsEnAttenteRef.current = f.lots.length > 0;
+      synchroEnAttenteRef.current = f.maListe;
+      // « Ma liste » est relue et envoyée par le chargement de l'écran (reprendreMaListe) : ici, les opérations seulement.
+      if (f.lots.length > 0) rejouerEnvoisRef.current(false);
+    }).catch(() => {});
+    return ecouterReseau((connecte) => { if (connecte) rejouerEnvoisRef.current(); });
+  }, []);
   // Quantité d'une liste reçue : affichée tout de suite, envoyée 400 ms après le dernier appui.
   const qtePartageRef = React.useRef(new Map());
   const changerQtePartage = (item, qty) => {
@@ -1048,7 +1104,7 @@ export default function ListScreen() {
               <RepeatButton onPress={() => !isCrossed && changerQtePartage(item, (Number(item.qty) || 1) + 1)} onLongAction={() => {}} style={lstyles.stepBtn}
                 accessibilityLabel={t('listeAvancee.augmenter')}><Ionicons name="add" size={14} color={THEME.ink} /></RepeatButton>
             </View>
-            <TouchableOpacity onPress={() => basculerPartage(item)} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
+            <TouchableOpacity onPress={() => { vibrerCoche(isCrossed); basculerPartage(item); }} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
               accessibilityRole="checkbox" accessibilityState={{ checked: !!isCrossed }} accessibilityLabel={t('listScreen.markBought', 'Marquer comme acheté')}>
               <View style={[lstyles.doneBtn, isCrossed && lstyles.doneBtnOn]}>
                 <Ionicons name="checkmark" size={15} color={isCrossed ? MARCHE.surAccent : THEME.faint} />
@@ -1121,7 +1177,7 @@ export default function ListScreen() {
       </TouchableOpacity>
 
       {/* Done toggle */}
-      <TouchableOpacity onPress={() => toggleCrossed(item.id)} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
+      <TouchableOpacity onPress={() => { vibrerCoche(isCrossed); toggleCrossed(item.id); }} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
         accessibilityRole="checkbox" accessibilityState={{ checked: !!isCrossed }} accessibilityLabel={t('listScreen.markBought', 'Marquer comme acheté')}>
         <View style={[lstyles.doneBtn, isCrossed && lstyles.doneBtnOn]}>
           <Ionicons name="checkmark" size={15} color={isCrossed ? MARCHE.surAccent : THEME.faint} />

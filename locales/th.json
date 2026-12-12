@@ -394,6 +394,8 @@
     "apparence": "ลักษณะที่ปรากฏ",
     "apparenceAuto": "อัตโนมัติ",
     "apparenceAutoSub": "ตามการตั้งค่าของโทรศัพท์",
+    "vibrations": "การสั่น",
+    "vibrationsSub": "การตอบสนองแบบสัมผัสเบาๆ เมื่อคุณทำเครื่องหมาย เพิ่มลงตะกร้า หรือยืนยัน",
     "apparenceClair": "สว่าง",
     "apparenceSombre": "มืด",
     "mealSportSettings": "การตั้งค่ามื้ออาหารและการออกกำลังกาย",
@@ -4365,5 +4367,8 @@
   },
   "suivi": {
     "peseeSante": "นำน้ำหนักมาจากข้อมูลสุขภาพที่เชื่อมต่อ"
+  },
+  "reseau": {
+    "horsConnexion": "ออฟไลน์"
   }
 }

@@ -394,6 +394,8 @@
     "apparence": "Darstellung",
     "apparenceAuto": "Automatisch",
     "apparenceAutoSub": "Folgt der Einstellung des Telefons",
+    "vibrations": "Vibrationen",
+    "vibrationsSub": "Leichtes haptisches Feedback beim Abhaken, Hinzufügen zum Warenkorb oder Bestätigen",
     "apparenceClair": "Hell",
     "apparenceSombre": "Dunkel",
     "mealSportSettings": "Einstellungen für Mahlzeiten und Sport",
@@ -4367,5 +4369,8 @@
   },
   "suivi": {
     "peseeSante": "Wiegung aus Ihren verbundenen Gesundheitsdaten übernommen"
+  },
+  "reseau": {
+    "horsConnexion": "Offline"
   }
 }

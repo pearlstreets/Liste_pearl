@@ -394,6 +394,8 @@
     "apparence": "Utseende",
     "apparenceAuto": "Automatiskt",
     "apparenceAutoSub": "Följer telefonens inställning",
+    "vibrations": "Vibrationer",
+    "vibrationsSub": "En lätt haptisk återkoppling när du bockar av, lägger i varukorgen eller bekräftar",
     "apparenceClair": "Ljust",
     "apparenceSombre": "Mörkt",
     "mealSportSettings": "Inställningar för måltider och träning",
@@ -4369,5 +4371,8 @@
   },
   "suivi": {
     "peseeSante": "Vägning hämtad från din anslutna hälsodata"
+  },
+  "reseau": {
+    "horsConnexion": "Offline"
   }
 }

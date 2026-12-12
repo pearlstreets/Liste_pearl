@@ -394,6 +394,8 @@
     "apparence": "外观",
     "apparenceAuto": "自动",
     "apparenceAutoSub": "跟随手机设置",
+    "vibrations": "振动",
+    "vibrationsSub": "勾选、加入购物车或确认时的轻微触感反馈",
     "apparenceClair": "浅色",
     "apparenceSombre": "深色",
     "mealSportSettings": "餐食与运动设置",
@@ -4365,5 +4367,8 @@
   },
   "suivi": {
     "peseeSante": "体重已从连接的健康数据中读取"
+  },
+  "reseau": {
+    "horsConnexion": "离线"
   }
 }

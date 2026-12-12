@@ -394,6 +394,8 @@
     "apparence": "Aparência",
     "apparenceAuto": "Automática",
     "apparenceAutoSub": "Segue a configuração do telefone",
+    "vibrations": "Vibrações",
+    "vibrationsSub": "Um leve retorno tátil ao marcar, adicionar ao carrinho ou confirmar",
     "apparenceClair": "Clara",
     "apparenceSombre": "Escura",
     "mealSportSettings": "Definições de refeições e desporto",
@@ -4371,5 +4373,8 @@
   },
   "suivi": {
     "peseeSante": "Pesagem importada da sua saúde conectada"
+  },
+  "reseau": {
+    "horsConnexion": "Sem ligação"
   }
 }
