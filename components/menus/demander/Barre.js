@@ -12,15 +12,30 @@ import { creerStyles } from '../../ui/apparence';
 const MAX = 500;
 
 // onPhoto : si fourni, une icône appareil photo ouvre l'analyse d'une photo (Pearl One).
-const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto, style }) {
+// valeur + onChangeValeur (facultatifs) : texte tenu par l'écran, qui s'en sert aussi de recherche ; la touche
+// Entrée garde alors le texte (recherche), seule la flèche l'envoie en demande.
+const Barre = memo(function Barre({
+  placeholder,
+  suggestions,
+  onSubmit,
+  onPhoto,
+  style,
+  valeur,
+  onChangeValeur,
+  icone = 'sparkles-outline',
+}) {
   const t = useT();
   // Clé rangée à la racine des langues (photo.frigoBouton), hors du namespace « menus ».
   const { t: tRacine } = useTranslation();
-  const [texte, setTexte] = useState('');
+  const [texteLocal, setTexteLocal] = useState('');
+  const pilote = typeof onChangeValeur === 'function';
+  const texte = pilote ? String(valeur == null ? '' : valeur) : texteLocal;
+  const setTexte = pilote ? onChangeValeur : setTexteLocal;
   const envoyer = (phrase) => {
     const q = String(phrase === undefined ? texte : phrase).trim();
     if (!q) return;
-    setTexte('');
+    // Suggestion touchée sur une barre de recherche : la recherche en cours reste.
+    if (!pilote || phrase === undefined) setTexte('');
     try {
       onSubmit(q);
     } catch {
@@ -30,7 +45,7 @@ const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto,
   return (
     <View style={style}>
       <View style={s.champ}>
-        <Ionicons name="sparkles-outline" size={18} color={T.ink} style={{ marginRight: 8 }} />
+        <Ionicons name={icone} size={18} color={T.ink} style={{ marginRight: 8 }} />
         <TextInput
           value={texte}
           onChangeText={setTexte}
@@ -38,8 +53,8 @@ const Barre = memo(function Barre({ placeholder, suggestions, onSubmit, onPhoto,
           placeholderTextColor={T.faint}
           style={s.saisie}
           maxLength={MAX}
-          returnKeyType="send"
-          onSubmitEditing={() => envoyer()}
+          returnKeyType={pilote ? 'search' : 'send'}
+          onSubmitEditing={pilote ? undefined : () => envoyer()}
           autoCorrect={false}
           accessibilityLabel={t('demander.titre')}
         />

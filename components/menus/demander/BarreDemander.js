@@ -60,7 +60,15 @@ function useSuggestions(domaine, t) {
 
 /* ------------------------------------------------- recettes ------------------------------------------------- */
 
-function BarreRecettes({ onOpenRecipe, style }) {
+function BarreRecettes({
+  onOpenRecipe,
+  style,
+  valeur,
+  onChangeValeur,
+  placeholder,
+  icone,
+  sansSuggestions,
+}) {
   const t = useT();
   const m = useMenus();
   const langue = useLangue();
@@ -171,8 +179,8 @@ function BarreRecettes({ onOpenRecipe, style }) {
     <>
       <Demander
         domaine="recettes"
-        placeholder={t('demander.placeholderRecettes')}
-        suggestions={suggestions}
+        placeholder={placeholder || t('demander.placeholderRecettes')}
+        suggestions={sansSuggestions ? null : suggestions}
         local={local}
         ia={ia}
         langue={langue}
@@ -180,6 +188,9 @@ function BarreRecettes({ onOpenRecipe, style }) {
         onPhoto={() => setPhoto(true)}
         rendreLignes={rendre}
         style={style}
+        valeur={valeur}
+        onChangeValeur={onChangeValeur}
+        icone={icone}
       />
       <FrigoPhoto
         visible={photo}
@@ -277,8 +288,31 @@ function BarreMuscu({ style }) {
   );
 }
 
-/** Barre « Demander ». domaine : 'recettes' | 'muscu'. onOpenRecipe : ouvre la fiche d'une recette (recettes). */
-export default function BarreDemander({ domaine, onOpenRecipe, style }) {
+/**
+ * Barre « Demander ». domaine : 'recettes' | 'muscu'. onOpenRecipe : ouvre la fiche d'une recette (recettes).
+ * Recettes, barre unique de l'écran : valeur + onChangeValeur font du même champ la recherche par mots-clés
+ * (la flèche envoie la phrase à l'assistant) ; placeholder, icone et sansSuggestions l'habillent.
+ */
+export default function BarreDemander({
+  domaine,
+  onOpenRecipe,
+  style,
+  valeur,
+  onChangeValeur,
+  placeholder,
+  icone,
+  sansSuggestions,
+}) {
   if (domaine === 'muscu') return <BarreMuscu style={style} />;
-  return <BarreRecettes onOpenRecipe={onOpenRecipe} style={style} />;
+  return (
+    <BarreRecettes
+      onOpenRecipe={onOpenRecipe}
+      style={style}
+      valeur={valeur}
+      onChangeValeur={onChangeValeur}
+      placeholder={placeholder}
+      icone={icone}
+      sansSuggestions={sansSuggestions}
+    />
+  );
 }
