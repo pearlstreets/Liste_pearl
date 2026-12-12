@@ -40,6 +40,14 @@ import { allerA } from '../../app/onglets';
 import { acheterIngredients, optionsDeChoix } from '../../lib/menus/acheterIngredients';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import {
+  useEnseigneFavorite,
+  EnseigneFavoriteSheet,
+  PastilleEnseigne,
+  pastilleDe,
+} from './courses/EnseigneFavorite';
+import { favoriteActions } from '../../lib/menus/enseigneFavorite';
+import { openUrl } from '../../lib/menus/enseignes';
 
 // Icône de chaque rayon (titres de rayon en style Marché).
 const AISLE_ICON = {
@@ -67,6 +75,7 @@ const Row = React.memo(function Row({
   pearlText,
   alone,
   haveAction,
+  searchAction,
 }) {
   return (
     <TouchableOpacity
@@ -120,6 +129,15 @@ const Row = React.memo(function Row({
             />
           </View>
         ) : null}
+        {searchAction && !have ? (
+          <View style={{ marginTop: 8 }}>
+            <PetitBouton
+              icon="search"
+              label={searchAction.label}
+              onPress={() => searchAction.onPress(line.key)}
+            />
+          </View>
+        ) : null}
       </View>
     </TouchableOpacity>
   );
@@ -146,6 +164,18 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const [state, setState] = useState({ kind: 'new', count: 0 });
   const [added, setAdded] = useState(null);
   const [sending, setSending] = useState(false);
+  // Enseigne favorite : Pearl (ou rien choisi) garde le comportement d'aujourd'hui.
+  const [enseigneFav, chooseEnseigne] = useEnseigneFavorite();
+  const [choixEnseigne, setChoixEnseigne] = useState(false);
+  const favActions = useMemo(() => favoriteActions(enseigneFav), [enseigneFav]);
+  const searchAction = useMemo(() => {
+    const url = favActions.searchUrl;
+    if (!url) return null;
+    return {
+      label: t('enseigneFav.search'),
+      onPress: (key) => openUrl(url(texts.ingredientName(key))),
+    };
+  }, [favActions, t, texts]);
   const focused = useIsFocused();
   const pearlShopsBase = usePearlShops('product_purchase');
   // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque ingrédient est
@@ -428,6 +458,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           lastRow={parRecette || index === section.data.length - 1}
           alone={parRecette}
           haveAction={petit ? { label: t('courses.have'), onPress: onHave } : null}
+          searchAction={searchAction}
           name={texts.ingredientName(item.key)}
           have={removedSet.has(item.key)}
           onToggle={toggleHave}
@@ -467,6 +498,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       onQty,
       onHave,
       produitLabels,
+      searchAction,
     ]
   );
 
@@ -502,6 +534,37 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     <View style={{ paddingBottom: 8 }}>
       <TexteEquilibre style={s.sub}>{t('shop.summary', { count, total: formatEur(total, lang) })}</TexteEquilibre>
       <TexteEquilibre style={s.big}>{t('shop.title')}</TexteEquilibre>
+      <View style={s.chez}>
+        <PastilleEnseigne {...pastilleDe(favActions.enseigne)} size={22} />
+        <Text style={s.chezTxt} numberOfLines={1}>
+          {t('enseigneFav.chez', {
+            name: favActions.enseigne ? favActions.enseigne.name : t('express.pearlName'),
+          })}
+        </Text>
+        {favActions.siteUrl ? (
+          <TouchableOpacity
+            onPress={() => openUrl(favActions.siteUrl)}
+            accessibilityRole="link"
+            hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+            style={s.chezLien}
+          >
+            <Text style={s.chezLienTxt} numberOfLines={1}>
+              {t('enseigneFav.openSite')}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+        <TouchableOpacity
+          onPress={() => setChoixEnseigne(true)}
+          accessibilityRole="button"
+          accessibilityLabel={t('enseigneFav.changeA11y')}
+          hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+          style={s.chezLien}
+        >
+          <Text style={s.chezLienTxt} numberOfLines={1}>
+            {t('enseigneFav.change')}
+          </Text>
+        </TouchableOpacity>
+      </View>
       <Segments
         value={vue}
         onChange={changeVue}
@@ -714,6 +777,17 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           labelPasser={t('courses.skip')}
         />
       ) : null}
+      {choixEnseigne ? (
+        <EnseigneFavoriteSheet
+          value={enseigneFav}
+          t={t}
+          onPick={(id, mode) => {
+            setChoixEnseigne(false);
+            chooseEnseigne(id, mode);
+          }}
+          onClose={() => setChoixEnseigne(false)}
+        />
+      ) : null}
       {added ? (
         <AddedSheet
           result={added}
@@ -740,6 +814,10 @@ const s = creerStyles(() => ({
   note: { fontSize: 12, color: T.faint, marginTop: 4, lineHeight: 17 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 12 },
   hint: { fontSize: 12, color: T.muted, marginTop: 8 },
+  chez: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginTop: 4 },
+  chezTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink, marginLeft: 8 },
+  chezLien: { marginLeft: 12, minHeight: 44, justifyContent: 'center' },
+  chezLienTxt: { ...TYPO.boutonPetit, color: T.ink, textDecorationLine: 'underline' },
   sectionHead: {
     flexDirection: 'row',
     alignItems: 'center',

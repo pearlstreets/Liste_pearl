@@ -2133,6 +2133,17 @@
       "done": "Klaar",
       "error": "Er is een fout opgetreden, probeer het opnieuw."
     },
+    "enseigneFav": {
+      "chez": "Mijn boodschappen bij: {{name}}",
+      "change": "Wijzigen",
+      "changeA11y": "Favoriete winkel wijzigen",
+      "openSite": "Website openen",
+      "search": "Zoeken",
+      "sheetTitle": "Favoriete winkel",
+      "sheetSub": "Uw boodschappen volgen deze winkel. De prijzen blijven de schatting van Pearl, gemarkeerd met „~”.",
+      "settingsSection": "Boodschappen",
+      "settingsLabel": "Favoriete winkel"
+    },
     "muscu": {
       "title": "Spieropbouw en voeding",
       "subtitle": "Uw ideale gewicht, uw behoeften van de dag en wat u wanneer en in welke hoeveelheid moet eten om uw doel te bereiken.",

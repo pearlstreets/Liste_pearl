@@ -2159,6 +2159,17 @@
       "done": "Hecho",
       "error": "Se ha producido un error, inténtelo de nuevo."
     },
+    "enseigneFav": {
+      "chez": "Mi compra en: {{name}}",
+      "change": "Cambiar",
+      "changeA11y": "Cambiar tienda favorita",
+      "openSite": "Abrir la web",
+      "search": "Buscar",
+      "sheetTitle": "Tienda favorita",
+      "sheetSub": "Su compra sigue a esta tienda. Los precios siguen siendo la estimación de Pearl, marcados con «~».",
+      "settingsSection": "Compras",
+      "settingsLabel": "Tienda favorita"
+    },
     "muscu": {
       "title": "Musculación y nutrición",
       "subtitle": "Su peso ideal, sus necesidades del día y qué comer, a qué hora y en qué cantidad para alcanzar su objetivo.",
