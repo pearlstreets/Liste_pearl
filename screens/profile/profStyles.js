@@ -1,6 +1,6 @@
 import { StyleSheet, Platform } from "react-native";
 import { MARCHE, SERIF, TAILLES } from "../../components/ui/marche";
-import { THEME } from "../../components/commun/theme";
+import { INSET_BAS, THEME } from "../../components/commun/theme";
 
 export const profStyles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -154,7 +154,7 @@ export const profStyles = StyleSheet.create({
   pickerSub: { fontSize: 12, color: THEME.faint, marginTop: 2, fontWeight: '600' },
 
   // Sheet footer (confirm button area)
-  sheetFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 34 : 16 },
+  sheetFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 34 : 16 + INSET_BAS },
 
   // Driver info modal hero
   driverHero: { alignItems: 'center', marginBottom: 22 },
