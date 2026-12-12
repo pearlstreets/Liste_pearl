@@ -384,7 +384,9 @@
     "apparenceAuto": "Automatico",
     "apparenceAutoSub": "Segue l'impostazione del telefono",
     "apparenceClair": "Chiaro",
-    "apparenceSombre": "Scuro"
+    "apparenceSombre": "Scuro",
+    "mealSportSettings": "Impostazioni di pasti e sport",
+    "mealSportSettingsHint": "Famiglia, pasti, diete, promemoria e allenamento"
   },
   "auth": {
     "login": "Accedere",
@@ -1432,7 +1434,10 @@
       "usageLabel": "Misurazione anonima dell'utilizzo",
       "usageHint": "Contiamo solo, per giorno e per lingua, i menu generati, le spese inviate e i ritorni da una settimana all'altra. Questi contatori non contengono account, identificativo del dispositivo né indirizzo IP.",
       "privacyNote": "Il dettaglio dei dati utilizzati e dei Suoi diritti è riportato nella nostra informativa sulla privacy.",
-      "privacyLink": "Informativa sulla privacy"
+      "privacyLink": "Informativa sulla privacy",
+      "blocMeals": "I miei pasti",
+      "blocReminders": "Promemoria",
+      "blocData": "Dati e privacy"
     },
     "swap": {
       "title": "Cambiare questo piatto",

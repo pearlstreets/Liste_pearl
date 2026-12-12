@@ -33,6 +33,27 @@ function syncLine(t, st, lang) {
   return base ? `${base}\n${quand}` : quand;
 }
 
+// Bloc dépliable : en-tête touchable (44 pt), contenu monté seulement une fois ouvert.
+function Bloc({ titre, ouvertParDefaut = false, children }) {
+  const [ouvert, setOuvert] = useState(ouvertParDefaut);
+  return (
+    <View style={s.bloc}>
+      <TouchableOpacity
+        onPress={() => setOuvert((o) => !o)}
+        activeOpacity={0.7}
+        style={s.blocTete}
+        accessibilityRole="button"
+        accessibilityLabel={titre}
+        accessibilityState={{ expanded: ouvert }}
+      >
+        <TexteEquilibre style={s.blocTitre} numberOfLines={2}>{titre}</TexteEquilibre>
+        <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={20} color={T.muted} />
+      </TouchableOpacity>
+      {ouvert ? <View style={s.blocCorps}>{children}</View> : null}
+    </View>
+  );
+}
+
 export default function SettingsScreen({ onClose }) {
   const t = useT();
   const { profile, updateProfile, texts, ingredients, resetAll, lang, generate } = useMenus();
@@ -96,37 +117,44 @@ export default function SettingsScreen({ onClose }) {
         showsVerticalScrollIndicator={false}
       >
         <TexteEquilibre style={s.intro}>{t('settings.intro')}</TexteEquilibre>
-        <SectionTitle title={t('settings.household')} />
-        <HouseholdSection profile={profile} onChange={change} />
-        <SectionTitle title={t('settings.meals')} hint={t('settings.mealsHint')} />
-        <MealsSection profile={profile} onChange={change} />
-        <SectionTitle title={t('settings.diet')} />
-        <DietSection profile={profile} onChange={change} texts={texts} ingredients={ingredients} />
-        <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
-        <PrefsSection profile={profile} onChange={change} texts={texts} />
-        <RemindersSection />
+        {/* Réglages rangés en blocs dépliables : seul « Mes repas » est ouvert à l'arrivée. */}
+        <Bloc titre={t('settings.blocMeals')} ouvertParDefaut>
+          <SectionTitle title={t('settings.household')} />
+          <HouseholdSection profile={profile} onChange={change} />
+          <SectionTitle title={t('settings.meals')} hint={t('settings.mealsHint')} />
+          <MealsSection profile={profile} onChange={change} />
+          <SectionTitle title={t('settings.diet')} />
+          <DietSection profile={profile} onChange={change} texts={texts} ingredients={ingredients} />
+          <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
+          <PrefsSection profile={profile} onChange={change} texts={texts} />
+        </Bloc>
+        <Bloc titre={t('settings.blocReminders')}>
+          <RemindersSection />
+        </Bloc>
         <InviteSection />
-        <PrivacySection connected={!!(sync && sync.connected)} />
-        <ReinitPersonnes />
-        <SectionTitle title={t('settings.sync')} />
-        <TexteEquilibre style={s.sync}>{syncLine(t, sync, lang)}</TexteEquilibre>
-        <View style={{ marginTop: ESPACE.xl }}>
-          <PrimaryButton
-            soft
-            icon="options-outline"
-            label={t('questionnaire.redo')}
-            onPress={() => setQuest(true)}
-          />
-          <TexteEquilibre style={[s.detail, { marginTop: ESPACE.s }]}>{t('questionnaire.redoHint')}</TexteEquilibre>
-        </View>
-        <View style={{ marginTop: ESPACE.xl, alignItems: 'center' }}>
-          <GhostButton
-            danger
-            icon="trash-outline"
-            label={t('settings.reset')}
-            onPress={confirmReset}
-          />
-        </View>
+        <Bloc titre={t('settings.blocData')}>
+          <PrivacySection connected={!!(sync && sync.connected)} />
+          <ReinitPersonnes />
+          <SectionTitle title={t('settings.sync')} />
+          <TexteEquilibre style={s.sync}>{syncLine(t, sync, lang)}</TexteEquilibre>
+          <View style={{ marginTop: ESPACE.xl }}>
+            <PrimaryButton
+              soft
+              icon="options-outline"
+              label={t('questionnaire.redo')}
+              onPress={() => setQuest(true)}
+            />
+            <TexteEquilibre style={[s.detail, { marginTop: ESPACE.s }]}>{t('questionnaire.redoHint')}</TexteEquilibre>
+          </View>
+          <View style={{ marginTop: ESPACE.xl, alignItems: 'center' }}>
+            <GhostButton
+              danger
+              icon="trash-outline"
+              label={t('settings.reset')}
+              onPress={confirmReset}
+            />
+          </View>
+        </Bloc>
       </ScrollView>
     </View>
   );
@@ -158,4 +186,14 @@ const s = creerStyles(() => ({
   intro: { fontSize: 15, color: T.muted, lineHeight: 21, marginBottom: ESPACE.xs },
   sync: { fontSize: 15, color: T.muted, lineHeight: 21 },
   detail: { fontSize: 13, color: T.muted, lineHeight: 18 },
+  bloc: { marginTop: ESPACE.l, borderTopWidth: 1, borderTopColor: T.border },
+  blocTete: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: ESPACE.m,
+  },
+  blocTitre: { flex: 1, fontSize: 18, fontWeight: '700', color: T.ink, marginRight: ESPACE.s },
+  blocCorps: { paddingBottom: ESPACE.m },
 }));

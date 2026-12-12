@@ -384,7 +384,9 @@
     "apparenceAuto": "Automática",
     "apparenceAutoSub": "Sigue el ajuste del teléfono",
     "apparenceClair": "Clara",
-    "apparenceSombre": "Oscura"
+    "apparenceSombre": "Oscura",
+    "mealSportSettings": "Ajustes de comidas y deporte",
+    "mealSportSettingsHint": "Hogar, comidas, dietas, recordatorios y entrenamiento"
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -1432,7 +1434,10 @@
       "usageLabel": "Medición de uso anónima",
       "usageHint": "Solo contamos, por día e idioma, los menús generados, las compras enviadas y los regresos de una semana a otra. Estos contadores no contienen cuenta, identificador de dispositivo ni dirección IP.",
       "privacyNote": "El detalle de los datos utilizados y de sus derechos figura en nuestra política de privacidad.",
-      "privacyLink": "Política de privacidad"
+      "privacyLink": "Política de privacidad",
+      "blocMeals": "Mis comidas",
+      "blocReminders": "Recordatorios",
+      "blocData": "Datos y privacidad"
     },
     "swap": {
       "title": "Cambiar este plato",

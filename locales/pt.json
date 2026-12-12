@@ -384,7 +384,9 @@
     "apparenceAuto": "Automática",
     "apparenceAutoSub": "Segue a configuração do telefone",
     "apparenceClair": "Clara",
-    "apparenceSombre": "Escura"
+    "apparenceSombre": "Escura",
+    "mealSportSettings": "Definições de refeições e desporto",
+    "mealSportSettingsHint": "Agregado, refeições, dietas, lembretes e treino"
   },
   "auth": {
     "login": "Entrar",
@@ -1432,7 +1434,10 @@
       "usageLabel": "Medição de utilização anónima",
       "usageHint": "Contamos apenas, por dia e por idioma, os menus gerados, as compras enviadas e os regressos de uma semana para a outra. Estes contadores não contêm conta, identificador do dispositivo nem endereço IP.",
       "privacyNote": "O detalhe dos dados utilizados e dos seus direitos consta da nossa política de privacidade.",
-      "privacyLink": "Política de privacidade"
+      "privacyLink": "Política de privacidade",
+      "blocMeals": "As minhas refeições",
+      "blocReminders": "Lembretes",
+      "blocData": "Dados e privacidade"
     },
     "swap": {
       "title": "Mudar este prato",
