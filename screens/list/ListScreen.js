@@ -914,15 +914,11 @@ export default function ListScreen() {
   const contenuFeuille = (f) => {
     if (f === 'menu') {
       return (
-        <MenuListe t={t} onFermer={fermerFeuille} nbArticles={items.filter(Boolean).length} toutCoche={toutCoche} toutBarre={toutBarre}
-          nbCoches={nbCoches} modeSelection={modeSelection} hideCrossed={hideCrossed}
+        <MenuListe t={t} onFermer={fermerFeuille} nbArticles={items.filter(Boolean).length} toutBarre={toutBarre}
+          modeSelection={modeSelection} hideCrossed={hideCrossed}
           onSelectionner={() => { setModeSelectionManuel(true); fermerFeuille(); }}
-          onToutSelectionner={() => { toggleSelectAll(); fermerFeuille(); }}
           onToutBarrer={() => { toggleStrikeAll(); fermerFeuille(); }}
-          onSupprimerSelection={() => { supprimerSelection(); fermerFeuille(); }}
           onMasquerBarres={() => setHideCrossed(v => !v)}
-          onMesListes={() => setFeuilleActive('listes')}
-          onScanner={() => fermerPuis(lancerScan)}
           onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }} />
       );
     }

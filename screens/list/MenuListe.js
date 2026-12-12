@@ -18,9 +18,8 @@ function Ligne({ icone, libelle, onPress, danger, droite, etat }) {
 
 // Menu ⋯ de Ma Liste : les actions rares, libellés actuels.
 export default function MenuListe({
-  t, onFermer, nbArticles, toutCoche, toutBarre, nbCoches, modeSelection, hideCrossed,
-  onSelectionner, onToutSelectionner, onToutBarrer, onSupprimerSelection, onMasquerBarres,
-  onMesListes, onScanner, onEssentiels,
+  t, onFermer, nbArticles, toutBarre, modeSelection, hideCrossed,
+  onSelectionner, onToutBarrer, onMasquerBarres, onEssentiels,
 }) {
   return (
     <View style={lstyles.modalBox}>
@@ -35,14 +34,8 @@ export default function MenuListe({
         <Ligne icone="checkbox-outline" libelle={t('listScreen.selectionner', 'Sélectionner')} onPress={onSelectionner} />
       )}
       {nbArticles > 0 && (
-        <Ligne icone="checkmark-done-outline" libelle={t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')} onPress={onToutSelectionner} />
-      )}
-      {nbArticles > 0 && (
         <Ligne icone="checkmark-circle-outline" libelle={t('listScreen.strikeAll')} onPress={onToutBarrer}
           droite={toutBarre ? <Ionicons name="checkmark" size={18} color={THEME.terra} /> : null} />
-      )}
-      {nbCoches > 0 && (
-        <Ligne icone="trash-outline" danger libelle={`${t('listScreen.deleteConfirm')} · ${t('counts.listSelected', { count: nbCoches })}`} onPress={onSupprimerSelection} />
       )}
       {nbArticles > 0 && (
         <Ligne icone="eye-off-outline" libelle={t('listScreen.hideStriked')} onPress={onMasquerBarres} etat={{ checked: !!hideCrossed }}
@@ -51,8 +44,6 @@ export default function MenuListe({
               trackColor={{ true: THEME.terra, false: THEME.borderInput }} thumbColor="#fff" style={{ transform: [{ scale: 0.85 }] }} />
           )} />
       )}
-      <Ligne icone="list-outline" libelle={t('listScreen.myLists', 'Mes listes')} onPress={onMesListes} />
-      <Ligne icone="scan-outline" libelle={t('listScreen.videScanner')} onPress={onScanner} />
       <Ligne icone="basket-outline" libelle={t('listScreen.videEssentiels')} onPress={onEssentiels} />
     </View>
   );
