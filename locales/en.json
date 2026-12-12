@@ -101,7 +101,21 @@
       "riz": "Rice",
       "fruits": "Fruit",
       "legumes": "Vegetables"
-    }
+    },
+    "quantite": "Quantity",
+    "plusDOptions": "More options",
+    "finSelection": "Done",
+    "selectionner": "Select",
+    "synchro_envoi": "Syncing…",
+    "synchro_ok": "Saved to your account",
+    "synchro_erreur": "Offline, kept on this device",
+    "supprimes": "{{count}} items deleted",
+    "supprimes_zero": "{{count}} items deleted",
+    "supprimes_one": "{{count}} item deleted",
+    "supprimes_two": "{{count}} items deleted",
+    "supprimes_few": "{{count}} items deleted",
+    "supprimes_many": "{{count}} items deleted",
+    "supprimes_other": "{{count}} items deleted"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -145,7 +159,10 @@
     "shopUnit": "shop",
     "shopUnitPlural": "shops",
     "clearConfirmMsg": "Clear the current comparison? The chosen products will be removed.",
-    "feesAtCart": "Fees calculated at checkout"
+    "feesAtCart": "Fees calculated at checkout",
+    "options": "Options",
+    "voirTout": "See all",
+    "viderSelection": "Clear selection"
   },
   "searchPopup": {
     "header": "What do you need?",
@@ -204,7 +221,8 @@
     "noShopMatch": "No shop found",
     "noProductMatch": "No product found",
     "instructions": "Special instructions",
-    "addComment": "Add a comment"
+    "addComment": "Add a comment",
+    "parcourirRayons": "Browse aisles"
   },
   "common": {
     "euroSymbol": " €",
@@ -387,7 +405,16 @@
     "apparenceAuto": "Automatic",
     "apparenceAutoSub": "Follows your phone setting",
     "apparenceClair": "Light",
-    "apparenceSombre": "Dark"
+    "apparenceSombre": "Dark",
+    "groupeCompte": "My account",
+    "groupeListes": "My lists",
+    "pearlOneMembre": "Member",
+    "chargementErreur": "Could not load your profile. Check your connection.",
+    "addrChargementErreur": "Could not load your addresses. Check your connection.",
+    "addrDeleteError": "Could not delete the address. Check your connection and try again.",
+    "addrDefaultError": "Could not change the default address. Check your connection and try again.",
+    "lienErreur": "Could not open this page. Please try again.",
+    "photoEnvoiErreur": "The photo is kept on this phone but could not be sent to your account. Please try again later."
   },
   "auth": {
     "login": "Login",
@@ -677,7 +704,9 @@
     "orderConfirmedDeliveryCart": "A driver will take charge of your order. Follow its status in My orders, at the top of the cart.",
     "noShopProductFound": "No product found for this shop.",
     "searchAllProducts": "Search all products",
-    "youWillPay": "You will pay {{amount}}"
+    "youWillPay": "You will pay {{amount}}",
+    "parcourirBoutiques": "Browse shops",
+    "remove": "Remove"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -1434,7 +1463,10 @@
       "usageLabel": "Anonymous usage statistics",
       "usageHint": "We only count, per day and per language, the menus generated, the shopping lists sent and the returns from one week to the next. These counts contain no account, device identifier or IP address.",
       "privacyNote": "Details of the data used and of your rights are given in our privacy policy.",
-      "privacyLink": "Privacy policy"
+      "privacyLink": "Privacy policy",
+      "rubriqueProches": "Family and sharing",
+      "rubriqueCompte": "Account and sync",
+      "rubriqueDanger": "Danger zone"
     },
     "swap": {
       "title": "Change this dish",
@@ -1537,7 +1569,12 @@
       "nextBanner": "The weekend is coming. Get ahead: {{date}}.",
       "unavailable": "This recipe is no longer available",
       "prepared": "Batch prepared",
-      "sharedLink": "See my loved ones' week"
+      "sharedLink": "See my loved ones' week",
+      "moreActions": "More actions",
+      "regenerateConfirm": "Meals you haven't kept will be replaced with new ideas.",
+      "removeMealConfirm": "This meal becomes free. You can pick a recipe again at any time.",
+      "mealMore": "More meal actions",
+      "noSideIdea": "No side dish idea for this dish."
     },
     "recipe": {
       "stepsOffline": "The steps of this recipe are not on your phone yet. Please connect to the internet, then try again.",
@@ -1597,7 +1634,9 @@
         "pate-sablee": "Sweet shortcrust pastry sheets",
         "pate-pizza": "Pizza doughs",
         "baguette": "Baguettes"
-      }
+      },
+      "more": "More actions",
+      "noSteps": "The steps for this recipe aren't available yet."
     },
     "course": {
       "plat": "Main course",
@@ -1797,7 +1836,17 @@
         "quick30": "Ready in 30 min",
         "budget": "Budget friendly",
         "balanced": "Balanced"
-      }
+      },
+      "barPlaceholder": "Search 12,000+ recipes",
+      "filters": {
+        "title": "Filters",
+        "button": "Filters ({{n}})",
+        "count": "Results: {{n}}",
+        "show": "Show results",
+        "groups": "Categories",
+        "health": "Cravings"
+      },
+      "clearFilters": "Clear filters"
     },
     "fridge": {
       "intro": "Indicate what you have left, we will find recipes that use it.",
@@ -3390,7 +3439,12 @@
       "prog_rest_shoulders": "Rest recommended, your shoulders are still recovering, {{h}} h",
       "prog_rest_arms": "Rest recommended, your arms are still recovering, {{h}} h",
       "prog_rest_core": "Rest recommended, your abs are still recovering, {{h}} h",
-      "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h"
+      "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h",
+      "wk_plus": "More actions",
+      "pr_deleted": "Workout deleted",
+      "pr_photos": "Photos and measurements",
+      "pg_materielManquant": "Missing equipment ({{n}})",
+      "pg_materielTitre": "Missing equipment"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3427,7 +3481,8 @@
       "acheterIngredients": "Buy the ingredients",
       "acheterEnCours": "Preparing your cart",
       "auPanier": "{{count}} added to your cart",
-      "rienAAcheter": "There are no ingredients to buy for now."
+      "rienAAcheter": "There are no ingredients to buy for now.",
+      "reglages": "Settings"
     },
     "parcours": {
       "diet": {
@@ -3709,7 +3764,8 @@
       "serie_other": "successful days in a row",
       "seancesN_one": "{{n}} workout",
       "seancesN_other": "{{n}} workouts",
-      "cm": "cm"
+      "cm": "cm",
+      "monSuiviDuJour": "My daily tracking"
     },
     "demander": {
       "titre": "Ask",

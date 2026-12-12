@@ -102,7 +102,21 @@
       "riz": "Arroz",
       "fruits": "Fruta",
       "legumes": "Verduras"
-    }
+    },
+    "quantite": "Cantidad",
+    "plusDOptions": "Más opciones",
+    "finSelection": "Listo",
+    "selectionner": "Seleccionar",
+    "synchro_envoi": "Sincronizando…",
+    "synchro_ok": "Guardada en tu cuenta",
+    "synchro_erreur": "Sin conexión, guardada en el dispositivo",
+    "supprimes": "{{count}} artículos eliminados",
+    "supprimes_zero": "{{count}} artículos eliminados",
+    "supprimes_one": "{{count}} artículo eliminado",
+    "supprimes_two": "{{count}} artículos eliminados",
+    "supprimes_few": "{{count}} artículos eliminados",
+    "supprimes_many": "{{count}} artículos eliminados",
+    "supprimes_other": "{{count}} artículos eliminados"
   },
   "productsScreen": {
     "clickAndCollect": "Compra y Recoge",
@@ -146,7 +160,10 @@
     "addFromList": "Añada productos a Mi Lista",
     "addFromListSub": "Luego toque \"Comparar mi lista\"",
     "clearConfirmMsg": "¿Borrar la comparación actual? Los productos elegidos se quitarán.",
-    "feesAtCart": "Gastos calculados en la cesta"
+    "feesAtCart": "Gastos calculados en la cesta",
+    "options": "Opciones",
+    "voirTout": "Ver todo",
+    "viderSelection": "Vaciar la selección"
   },
   "searchPopup": {
     "header": "¿Qué necesita?",
@@ -205,7 +222,8 @@
     "noShopMatch": "No se encontró ninguna tienda",
     "noProductMatch": "No se encontró ningún producto",
     "instructions": "Instrucciones especiales",
-    "addComment": "Añadir un comentario"
+    "addComment": "Añadir un comentario",
+    "parcourirRayons": "Explorar los pasillos"
   },
   "common": {
     "euroSymbol": " €",
@@ -388,7 +406,16 @@
     "apparenceAuto": "Automática",
     "apparenceAutoSub": "Sigue el ajuste del teléfono",
     "apparenceClair": "Clara",
-    "apparenceSombre": "Oscura"
+    "apparenceSombre": "Oscura",
+    "groupeCompte": "Mi cuenta",
+    "groupeListes": "Mis listas",
+    "pearlOneMembre": "Miembro",
+    "chargementErreur": "No se pudo cargar tu perfil. Comprueba tu conexión.",
+    "addrChargementErreur": "No se pudieron cargar tus direcciones. Comprueba tu conexión.",
+    "addrDeleteError": "No se pudo eliminar la dirección. Comprueba tu conexión e inténtalo de nuevo.",
+    "addrDefaultError": "No se pudo cambiar la dirección predeterminada. Comprueba tu conexión e inténtalo de nuevo.",
+    "lienErreur": "No se pudo abrir esta página. Inténtalo de nuevo.",
+    "photoEnvoiErreur": "La foto se guarda en este teléfono, pero no se pudo enviar a tu cuenta. Inténtalo más tarde."
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -679,7 +706,9 @@
     "orderConfirmedDeliveryCart": "Un repartidor se encargará de su pedido. Siga su estado en Mis pedidos, en la parte superior del carrito.",
     "noShopProductFound": "No se ha encontrado ningún producto para esta tienda.",
     "searchAllProducts": "Buscar en todos los productos",
-    "youWillPay": "Va a pagar {{amount}}"
+    "youWillPay": "Va a pagar {{amount}}",
+    "parcourirBoutiques": "Explorar las tiendas",
+    "remove": "Quitar"
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",
@@ -1436,7 +1465,10 @@
       "usageLabel": "Medición de uso anónima",
       "usageHint": "Solo contamos, por día e idioma, los menús generados, las compras enviadas y los regresos de una semana a otra. Estos contadores no contienen cuenta, identificador de dispositivo ni dirección IP.",
       "privacyNote": "El detalle de los datos utilizados y de sus derechos figura en nuestra política de privacidad.",
-      "privacyLink": "Política de privacidad"
+      "privacyLink": "Política de privacidad",
+      "rubriqueProches": "Allegados y compartir",
+      "rubriqueCompte": "Cuenta y sincronización",
+      "rubriqueDanger": "Zona de peligro"
     },
     "swap": {
       "title": "Cambiar este plato",
@@ -1544,7 +1576,12 @@
       "nextBanner": "El fin de semana se acerca. Prepare la siguiente: {{date}}.",
       "unavailable": "Esta receta ya no está disponible",
       "prepared": "Preparado por lotes",
-      "sharedLink": "Ver la semana de mis allegados"
+      "sharedLink": "Ver la semana de mis allegados",
+      "moreActions": "Más acciones",
+      "regenerateConfirm": "Las comidas no guardadas se sustituirán por nuevas ideas.",
+      "removeMealConfirm": "Esta comida queda libre. Podrás volver a elegir una receta en cualquier momento.",
+      "mealMore": "Más acciones de la comida",
+      "noSideIdea": "No hay ideas de acompañamiento para este plato."
     },
     "recipe": {
       "stepsOffline": "Los pasos de esta receta aún no están en su teléfono. Conéctese a Internet y vuelva a intentarlo.",
@@ -1606,7 +1643,9 @@
         "pate-sablee": "Masas sablées",
         "pate-pizza": "Masas de pizza",
         "baguette": "Baguettes"
-      }
+      },
+      "more": "Más acciones",
+      "noSteps": "Los pasos de esta receta aún no están disponibles."
     },
     "course": {
       "plat": "Plato principal",
@@ -1817,7 +1856,17 @@
         "quick30": "Listo en 30 min",
         "budget": "Bajo presupuesto",
         "balanced": "Equilibrado"
-      }
+      },
+      "barPlaceholder": "Buscar entre más de 12 000 recetas",
+      "filters": {
+        "title": "Filtros",
+        "button": "Filtros ({{n}})",
+        "count": "Resultados: {{n}}",
+        "show": "Ver resultados",
+        "groups": "Categorías",
+        "health": "Antojos"
+      },
+      "clearFilters": "Borrar filtros"
     },
     "fridge": {
       "intro": "Indique qué le queda e identificamos recetas que lo usan.",
@@ -3414,7 +3463,12 @@
       "prog_rest_shoulders": "Descanso recomendado, sus hombros aún se están recuperando, {{h}} h",
       "prog_rest_arms": "Descanso recomendado, sus brazos aún se están recuperando, {{h}} h",
       "prog_rest_core": "Descanso recomendado, sus abdominales aún se están recuperando, {{h}} h",
-      "prog_rest_many": "Descanso recomendado, varios músculos aún se están recuperando, {{h}} h"
+      "prog_rest_many": "Descanso recomendado, varios músculos aún se están recuperando, {{h}} h",
+      "wk_plus": "Más acciones",
+      "pr_deleted": "Sesión eliminada",
+      "pr_photos": "Fotos y medidas",
+      "pg_materielManquant": "Material que falta ({{n}})",
+      "pg_materielTitre": "Material que falta"
     },
     "courses": {
       "byAisle": "Por pasillo",
@@ -3452,7 +3506,8 @@
       "acheterIngredients": "Comprar los ingredientes",
       "acheterEnCours": "Preparando su carrito",
       "auPanier": "{{count}} en el carrito",
-      "rienAAcheter": "No hay ingredientes que comprar por ahora."
+      "rienAAcheter": "No hay ingredientes que comprar por ahora.",
+      "reglages": "Ajustes"
     },
     "parcours": {
       "diet": {
@@ -3738,7 +3793,8 @@
       "serie_other": "días logrados seguidos",
       "seancesN_one": "{{n}} sesión",
       "seancesN_other": "{{n}} sesiones",
-      "cm": "cm"
+      "cm": "cm",
+      "monSuiviDuJour": "Mi seguimiento del día"
     },
     "demander": {
       "titre": "Preguntar",

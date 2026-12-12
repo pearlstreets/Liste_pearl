@@ -105,7 +105,21 @@
       "riz": "أرز",
       "fruits": "فواكه",
       "legumes": "خضروات"
-    }
+    },
+    "quantite": "الكمية",
+    "plusDOptions": "خيارات أخرى",
+    "finSelection": "تم",
+    "selectionner": "تحديد",
+    "synchro_envoi": "جارٍ المزامنة…",
+    "synchro_ok": "محفوظة في حسابك",
+    "synchro_erreur": "غير متصل، محفوظة على الجهاز",
+    "supprimes": "تم حذف {{count}} منتج",
+    "supprimes_zero": "تم حذف {{count}} منتج",
+    "supprimes_one": "تم حذف منتج واحد",
+    "supprimes_two": "تم حذف منتجين",
+    "supprimes_few": "تم حذف {{count}} منتجات",
+    "supprimes_many": "تم حذف {{count}} منتجًا",
+    "supprimes_other": "تم حذف {{count}} منتج"
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",
@@ -149,7 +163,10 @@
     "addFromList": "أضيفوا منتجات إلى قائمتي",
     "addFromListSub": "ثم اضغطوا على \"مقارنة قائمتي\"",
     "clearConfirmMsg": "مسح المقارنة الحالية؟ ستتم إزالة المنتجات التي اخترتموها.",
-    "feesAtCart": "تُحسب الرسوم في السلة"
+    "feesAtCart": "تُحسب الرسوم في السلة",
+    "options": "خيارات",
+    "voirTout": "عرض الكل",
+    "viderSelection": "مسح التحديد"
   },
   "searchPopup": {
     "header": "ماذا تحتاجون؟",
@@ -208,7 +225,8 @@
     "noShopMatch": "لم يتم العثور على متجر",
     "noProductMatch": "لم يتم العثور على منتج",
     "instructions": "تعليمات خاصة",
-    "addComment": "إضافة تعليق"
+    "addComment": "إضافة تعليق",
+    "parcourirRayons": "تصفح الأقسام"
   },
   "common": {
     "euroSymbol": " €",
@@ -391,7 +409,16 @@
     "apparenceAuto": "تلقائي",
     "apparenceAutoSub": "يتبع إعداد الهاتف",
     "apparenceClair": "فاتح",
-    "apparenceSombre": "داكن"
+    "apparenceSombre": "داكن",
+    "groupeCompte": "حسابي",
+    "groupeListes": "قوائمي",
+    "pearlOneMembre": "عضو",
+    "chargementErreur": "تعذّر تحميل ملفك الشخصي. تحقّق من اتصالك.",
+    "addrChargementErreur": "تعذّر تحميل عناوينك. تحقّق من اتصالك.",
+    "addrDeleteError": "تعذّر حذف العنوان. تحقّق من اتصالك وحاول مرة أخرى.",
+    "addrDefaultError": "تعذّر تغيير العنوان الافتراضي. تحقّق من اتصالك وحاول مرة أخرى.",
+    "lienErreur": "تعذّر فتح هذه الصفحة. حاول مرة أخرى.",
+    "photoEnvoiErreur": "تم الاحتفاظ بالصورة على هذا الهاتف لكن تعذّر إرسالها إلى حسابك. حاول لاحقًا."
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -685,7 +712,9 @@
     "orderConfirmedDeliveryCart": "سيتولى أحد السائقين توصيل طلبكم. تابعوا حالته في «طلباتي» أعلى السلة.",
     "noShopProductFound": "لم يتم العثور على أي منتج لهذا المتجر.",
     "searchAllProducts": "البحث في جميع المنتجات",
-    "youWillPay": "ستدفع {{amount}}"
+    "youWillPay": "ستدفع {{amount}}",
+    "parcourirBoutiques": "تصفح المتاجر",
+    "remove": "إزالة"
   },
   "orderStatus": {
     "confirmed": "تم تأكيد الطلب",
@@ -1442,7 +1471,10 @@
       "usageLabel": "قياس استخدام مجهول",
       "usageHint": "نحسب فقط، حسب اليوم واللغة، القوائم المُنشأة والمشتريات المُرسلة والعودة من أسبوع إلى آخر. لا تتضمن هذه العدّادات أي حساب أو معرّف للجهاز أو عنوان IP.",
       "privacyNote": "تجدون تفاصيل البيانات المستخدمة وحقوقكم في سياسة الخصوصية الخاصة بنا.",
-      "privacyLink": "سياسة الخصوصية"
+      "privacyLink": "سياسة الخصوصية",
+      "rubriqueProches": "المقربون والمشاركة",
+      "rubriqueCompte": "الحساب والمزامنة",
+      "rubriqueDanger": "منطقة الخطر"
     },
     "swap": {
       "title": "تغيير هذا الطبق",
@@ -1565,7 +1597,12 @@
       "nextBanner": "نهاية الأسبوع تقترب. جهّزوا الأسبوع التالي: {{date}}.",
       "unavailable": "هذه الوصفة لم تعد متاحة",
       "prepared": "مُحضَّر مسبقًا",
-      "sharedLink": "عرض أسبوع أحبائي"
+      "sharedLink": "عرض أسبوع أحبائي",
+      "moreActions": "مزيد من الإجراءات",
+      "regenerateConfirm": "سيتم استبدال الوجبات غير المحفوظة بأفكار جديدة.",
+      "removeMealConfirm": "تصبح هذه الوجبة حرة. يمكنك اختيار وصفة مجددًا في أي وقت.",
+      "mealMore": "إجراءات أخرى للوجبة",
+      "noSideIdea": "لا توجد فكرة طبق جانبي لهذا الطبق."
     },
     "recipe": {
       "stepsOffline": "خطوات هذه الوصفة غير موجودة على هاتفكم بعد. يرجى الاتصال بالإنترنت ثم المحاولة مرة أخرى.",
@@ -1633,7 +1670,9 @@
         "pate-sablee": "عجينة سابليه",
         "pate-pizza": "عجينة بيتزا",
         "baguette": "خبز باغيت"
-      }
+      },
+      "more": "إجراءات أخرى",
+      "noSteps": "خطوات هذه الوصفة غير متاحة بعد."
     },
     "course": {
       "plat": "طبق رئيسي",
@@ -1877,7 +1916,17 @@
         "quick30": "جاهز في 30 دقيقة",
         "budget": "ميزانية صغيرة",
         "balanced": "متوازن"
-      }
+      },
+      "barPlaceholder": "ابحث بين أكثر من 12000 وصفة",
+      "filters": {
+        "title": "عوامل التصفية",
+        "button": "عوامل التصفية ({{n}})",
+        "count": "النتائج: {{n}}",
+        "show": "عرض النتائج",
+        "groups": "الفئات",
+        "health": "الرغبات"
+      },
+      "clearFilters": "مسح عوامل التصفية"
     },
     "fridge": {
       "intro": "اختاروا ما تبقى لديكم وسنقترح وصفات تستعمله.",
@@ -3600,7 +3649,12 @@
       "prog_rest_shoulders": "يُنصح بالراحة، ما زالت أكتافكم تتعافى، {{h}} ساعة",
       "prog_rest_arms": "يُنصح بالراحة، ما زالت أذرعكم تتعافى، {{h}} ساعة",
       "prog_rest_core": "يُنصح بالراحة، ما زالت عضلات بطنكم تتعافى، {{h}} ساعة",
-      "prog_rest_many": "يُنصح بالراحة، ما زالت عدة عضلات تتعافى، {{h}} ساعة"
+      "prog_rest_many": "يُنصح بالراحة، ما زالت عدة عضلات تتعافى، {{h}} ساعة",
+      "wk_plus": "مزيد من الإجراءات",
+      "pr_deleted": "تم حذف الحصة",
+      "pr_photos": "الصور والقياسات",
+      "pg_materielManquant": "المعدات الناقصة ({{n}})",
+      "pg_materielTitre": "المعدات الناقصة"
     },
     "courses": {
       "byAisle": "حسب القسم",
@@ -3641,7 +3695,8 @@
       "acheterIngredients": "شراء المكونات",
       "acheterEnCours": "جارٍ تجهيز سلتكم",
       "auPanier": "{{count}} في سلة التسوق",
-      "rienAAcheter": "لا توجد مكونات للشراء حاليًا."
+      "rienAAcheter": "لا توجد مكونات للشراء حاليًا.",
+      "reglages": "الإعدادات"
     },
     "parcours": {
       "diet": {
@@ -3955,7 +4010,8 @@
       "serie_two": "يومان ناجحان متتاليان",
       "seancesN_zero": "{{n}} تمرين",
       "seancesN_two": "{{n}} تمرينان",
-      "cm": "سم"
+      "cm": "سم",
+      "monSuiviDuJour": "متابعتي اليومية"
     },
     "demander": {
       "titre": "اسأل",

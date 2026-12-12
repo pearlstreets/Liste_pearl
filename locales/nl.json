@@ -101,7 +101,21 @@
       "riz": "Rijst",
       "fruits": "Fruit",
       "legumes": "Groenten"
-    }
+    },
+    "quantite": "Hoeveelheid",
+    "plusDOptions": "Meer opties",
+    "finSelection": "Klaar",
+    "selectionner": "Selecteren",
+    "synchro_envoi": "Synchroniseren…",
+    "synchro_ok": "Opgeslagen in je account",
+    "synchro_erreur": "Offline, bewaard op dit apparaat",
+    "supprimes": "{{count}} artikelen verwijderd",
+    "supprimes_zero": "{{count}} artikelen verwijderd",
+    "supprimes_one": "{{count}} artikel verwijderd",
+    "supprimes_two": "{{count}} artikelen verwijderd",
+    "supprimes_few": "{{count}} artikelen verwijderd",
+    "supprimes_many": "{{count}} artikelen verwijderd",
+    "supprimes_other": "{{count}} artikelen verwijderd"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -145,7 +159,10 @@
     "addFromList": "Voeg producten toe aan Mijn Lijst",
     "addFromListSub": "Tik daarna op \"Mijn lijst vergelijken\"",
     "clearConfirmMsg": "De huidige vergelijking wissen? De gekozen producten worden verwijderd.",
-    "feesAtCart": "Kosten worden in het winkelmandje berekend"
+    "feesAtCart": "Kosten worden in het winkelmandje berekend",
+    "options": "Opties",
+    "voirTout": "Alles bekijken",
+    "viderSelection": "Selectie wissen"
   },
   "searchPopup": {
     "header": "Wat hebt u nodig?",
@@ -204,7 +221,8 @@
     "noShopMatch": "Geen winkel gevonden",
     "noProductMatch": "Geen product gevonden",
     "instructions": "Speciale instructies",
-    "addComment": "Voeg een opmerking toe"
+    "addComment": "Voeg een opmerking toe",
+    "parcourirRayons": "Afdelingen bekijken"
   },
   "common": {
     "euroSymbol": " €",
@@ -387,7 +405,16 @@
     "apparenceAuto": "Automatisch",
     "apparenceAutoSub": "Volgt de instelling van je telefoon",
     "apparenceClair": "Licht",
-    "apparenceSombre": "Donker"
+    "apparenceSombre": "Donker",
+    "groupeCompte": "Mijn account",
+    "groupeListes": "Mijn lijsten",
+    "pearlOneMembre": "Lid",
+    "chargementErreur": "Je profiel kon niet worden geladen. Controleer je verbinding.",
+    "addrChargementErreur": "Je adressen konden niet worden geladen. Controleer je verbinding.",
+    "addrDeleteError": "Het adres kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.",
+    "addrDefaultError": "Het standaardadres kon niet worden gewijzigd. Controleer je verbinding en probeer het opnieuw.",
+    "lienErreur": "Deze pagina kon niet worden geopend. Probeer het opnieuw.",
+    "photoEnvoiErreur": "De foto blijft op deze telefoon, maar kon niet naar je account worden verzonden. Probeer het later opnieuw."
   },
   "auth": {
     "login": "Inloggen",
@@ -677,7 +704,9 @@
     "orderConfirmedDeliveryCart": "Een bezorger neemt uw bestelling op zich. Volg de status in Mijn bestellingen, bovenaan het winkelmandje.",
     "noShopProductFound": "Geen product gevonden voor deze winkel.",
     "searchAllProducts": "Zoeken in alle producten",
-    "youWillPay": "U betaalt {{amount}}"
+    "youWillPay": "U betaalt {{amount}}",
+    "parcourirBoutiques": "Winkels bekijken",
+    "remove": "Verwijderen"
   },
   "orderStatus": {
     "confirmed": "Bestelling bevestigd",
@@ -1434,7 +1463,10 @@
       "usageLabel": "Anonieme gebruiksmeting",
       "usageHint": "We tellen alleen, per dag en per taal, de gemaakte menu's, de verstuurde boodschappen en de terugkeer van de ene week naar de andere. Deze tellers bevatten geen account, apparaat-ID of IP-adres.",
       "privacyNote": "Details over de gebruikte gegevens en over uw rechten vindt u in ons privacybeleid.",
-      "privacyLink": "Privacybeleid"
+      "privacyLink": "Privacybeleid",
+      "rubriqueProches": "Naasten en delen",
+      "rubriqueCompte": "Account en synchronisatie",
+      "rubriqueDanger": "Gevarenzone"
     },
     "swap": {
       "title": "Dit gerecht wijzigen",
@@ -1537,7 +1569,12 @@
       "nextBanner": "Het weekend komt eraan. Bereid alvast voor: {{date}}.",
       "unavailable": "Dit recept is niet meer beschikbaar",
       "prepared": "Vooraf bereid",
-      "sharedLink": "Week van mijn naasten bekijken"
+      "sharedLink": "Week van mijn naasten bekijken",
+      "moreActions": "Meer acties",
+      "regenerateConfirm": "Maaltijden die je niet hebt bewaard, worden vervangen door nieuwe ideeën.",
+      "removeMealConfirm": "Deze maaltijd wordt vrij. Je kunt op elk moment weer een recept kiezen.",
+      "mealMore": "Meer acties voor deze maaltijd",
+      "noSideIdea": "Geen bijgerechtidee voor dit gerecht."
     },
     "recipe": {
       "stepsOffline": "De stappen van dit recept staan nog niet op uw telefoon. Maak verbinding met internet en probeer het opnieuw.",
@@ -1595,7 +1632,9 @@
         "pate-sablee": "Zanddeeg (rollen)",
         "pate-pizza": "Pizzadeeg (rollen)",
         "baguette": "Stokbroden"
-      }
+      },
+      "more": "Meer acties",
+      "noSteps": "De stappen van dit recept zijn nog niet beschikbaar."
     },
     "course": {
       "plat": "Hoofdgerecht",
@@ -1795,7 +1834,17 @@
         "quick30": "Klaar in 30 min",
         "budget": "Klein budget",
         "balanced": "Gebalanceerd"
-      }
+      },
+      "barPlaceholder": "Zoek in 12.000+ recepten",
+      "filters": {
+        "title": "Filters",
+        "button": "Filters ({{n}})",
+        "count": "Resultaten: {{n}}",
+        "show": "Resultaten bekijken",
+        "groups": "Categorieën",
+        "health": "Waar heb je zin in"
+      },
+      "clearFilters": "Filters wissen"
     },
     "fridge": {
       "intro": "Geef aan wat u nog heeft, wij zoeken recepten die het gebruiken.",
@@ -3388,7 +3437,12 @@
       "prog_rest_shoulders": "Rust aanbevolen, uw schouders herstellen nog, {{h}} u",
       "prog_rest_arms": "Rust aanbevolen, uw armen herstellen nog, {{h}} u",
       "prog_rest_core": "Rust aanbevolen, uw buikspieren herstellen nog, {{h}} u",
-      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u"
+      "prog_rest_many": "Rust aanbevolen, meerdere spieren herstellen nog, {{h}} u",
+      "wk_plus": "Meer acties",
+      "pr_deleted": "Training verwijderd",
+      "pr_photos": "Foto's en maten",
+      "pg_materielManquant": "Ontbrekende uitrusting ({{n}})",
+      "pg_materielTitre": "Ontbrekende uitrusting"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -3425,7 +3479,8 @@
       "acheterIngredients": "Ingrediënten kopen",
       "acheterEnCours": "Uw winkelmand wordt klaargezet",
       "auPanier": "{{count}} in de winkelmand",
-      "rienAAcheter": "Er zijn op dit moment geen ingrediënten om te kopen."
+      "rienAAcheter": "Er zijn op dit moment geen ingrediënten om te kopen.",
+      "reglages": "Instellingen"
     },
     "parcours": {
       "diet": {
@@ -3707,7 +3762,8 @@
       "serie_other": "geslaagde dagen op rij",
       "seancesN_one": "{{n}} training",
       "seancesN_other": "{{n}} trainingen",
-      "cm": "cm"
+      "cm": "cm",
+      "monSuiviDuJour": "Mijn dagoverzicht"
     },
     "demander": {
       "titre": "Vragen",

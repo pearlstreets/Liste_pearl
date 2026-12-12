@@ -100,7 +100,21 @@
       "riz": "米",
       "fruits": "果物",
       "legumes": "野菜"
-    }
+    },
+    "quantite": "数量",
+    "plusDOptions": "その他のオプション",
+    "finSelection": "完了",
+    "selectionner": "選択",
+    "synchro_envoi": "同期中…",
+    "synchro_ok": "アカウントに保存済み",
+    "synchro_erreur": "オフライン、端末に保存済み",
+    "supprimes": "{{count}} 点を削除しました",
+    "supprimes_zero": "{{count}} 点を削除しました",
+    "supprimes_one": "{{count}} 点を削除しました",
+    "supprimes_two": "{{count}} 点を削除しました",
+    "supprimes_few": "{{count}} 点を削除しました",
+    "supprimes_many": "{{count}} 点を削除しました",
+    "supprimes_other": "{{count}} 点を削除しました"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -144,7 +158,10 @@
     "addFromList": "「マイリスト」に商品を追加",
     "addFromListSub": "次に「リストを比較」をタップ",
     "clearConfirmMsg": "現在の比較を消去しますか？選んだ商品は削除されます。",
-    "feesAtCart": "料金はカートで計算されます"
+    "feesAtCart": "料金はカートで計算されます",
+    "options": "オプション",
+    "voirTout": "すべて表示",
+    "viderSelection": "選択をクリア"
   },
   "searchPopup": {
     "header": "何が必要ですか？",
@@ -203,7 +220,8 @@
     "noShopMatch": "ショップが見つかりません",
     "noProductMatch": "商品が見つかりません",
     "instructions": "特別な指示",
-    "addComment": "コメントを追加"
+    "addComment": "コメントを追加",
+    "parcourirRayons": "売り場を見る"
   },
   "common": {
     "euroSymbol": " €",
@@ -386,7 +404,16 @@
     "apparenceAuto": "自動",
     "apparenceAutoSub": "スマートフォンの設定に合わせる",
     "apparenceClair": "ライト",
-    "apparenceSombre": "ダーク"
+    "apparenceSombre": "ダーク",
+    "groupeCompte": "マイアカウント",
+    "groupeListes": "マイリスト",
+    "pearlOneMembre": "メンバー",
+    "chargementErreur": "プロフィールを読み込めませんでした。接続を確認してください。",
+    "addrChargementErreur": "住所を読み込めませんでした。接続を確認してください。",
+    "addrDeleteError": "住所を削除できませんでした。接続を確認して、もう一度お試しください。",
+    "addrDefaultError": "既定の住所を変更できませんでした。接続を確認して、もう一度お試しください。",
+    "lienErreur": "このページを開けませんでした。もう一度お試しください。",
+    "photoEnvoiErreur": "写真はこの端末に保存されていますが、アカウントに送信できませんでした。後でもう一度お試しください。"
   },
   "auth": {
     "login": "ログイン",
@@ -675,7 +702,9 @@
     "orderConfirmedDeliveryCart": "配達員がご注文をお届けします。カート上部の「注文履歴」で状況をご確認ください。",
     "noShopProductFound": "このショップの商品が見つかりません。",
     "searchAllProducts": "すべての商品から検索",
-    "youWillPay": "お支払い金額 {{amount}}"
+    "youWillPay": "お支払い金額 {{amount}}",
+    "parcourirBoutiques": "ショップを見る",
+    "remove": "削除"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",
@@ -1432,7 +1461,10 @@
       "usageLabel": "匿名の利用状況の計測",
       "usageHint": "日付と言語ごとに、作成された献立、送信された買い物、翌週の再訪の回数のみを数えます。これらの集計にアカウント、端末識別子、IPアドレスは含まれません。",
       "privacyNote": "使用するデータとお客様の権利の詳細は、プライバシーポリシーに記載しています。",
-      "privacyLink": "プライバシーポリシー"
+      "privacyLink": "プライバシーポリシー",
+      "rubriqueProches": "家族と共有",
+      "rubriqueCompte": "アカウントと同期",
+      "rubriqueDanger": "危険な操作"
     },
     "swap": {
       "title": "この料理を変更する",
@@ -1525,7 +1557,12 @@
       "nextBanner": "週末が近づいています。次の週の準備をしましょう: {{date}}。",
       "unavailable": "このレシピは利用できなくなりました",
       "prepared": "作り置き済み",
-      "sharedLink": "家族の1週間を見る"
+      "sharedLink": "家族の1週間を見る",
+      "moreActions": "その他の操作",
+      "regenerateConfirm": "キープしていない食事は新しいアイデアに置き換えられます。",
+      "removeMealConfirm": "この食事はフリーになります。いつでもレシピを選び直せます。",
+      "mealMore": "この食事のその他の操作",
+      "noSideIdea": "この料理に合う付け合わせのアイデアはありません。"
     },
     "recipe": {
       "stepsOffline": "このレシピの手順はまだお使いの端末にありません。インターネットに接続してから、もう一度お試しください。",
@@ -1581,7 +1618,9 @@
         "pate-sablee": "サブレ生地",
         "pate-pizza": "ピザ生地",
         "baguette": "バゲット"
-      }
+      },
+      "more": "その他の操作",
+      "noSteps": "このレシピの手順はまだありません。"
     },
     "course": {
       "plat": "メイン",
@@ -1767,7 +1806,17 @@
         "quick30": "30分でできる",
         "budget": "お手頃",
         "balanced": "バランスの良い食事"
-      }
+      },
+      "barPlaceholder": "12,000以上のレシピから検索",
+      "filters": {
+        "title": "絞り込み",
+        "button": "絞り込み（{{n}}）",
+        "count": "結果：{{n}}件",
+        "show": "結果を見る",
+        "groups": "カテゴリー",
+        "health": "気分"
+      },
+      "clearFilters": "絞り込みを解除"
     },
     "fridge": {
       "intro": "ご自宅に残っている食材を入力してください。それを活用したレシピをご提案します。",
@@ -3328,7 +3377,12 @@
       "prog_rest_shoulders": "休息をおすすめします。肩はまだ回復中です（あと{{h}}時間）",
       "prog_rest_arms": "休息をおすすめします。腕はまだ回復中です（あと{{h}}時間）",
       "prog_rest_core": "休息をおすすめします。腹筋はまだ回復中です（あと{{h}}時間）",
-      "prog_rest_many": "休息をおすすめします。複数の筋肉がまだ回復中です（あと{{h}}時間）"
+      "prog_rest_many": "休息をおすすめします。複数の筋肉がまだ回復中です（あと{{h}}時間）",
+      "wk_plus": "その他の操作",
+      "pr_deleted": "トレーニングを削除しました",
+      "pr_photos": "写真とサイズ",
+      "pg_materielManquant": "足りない器具（{{n}}）",
+      "pg_materielTitre": "足りない器具"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -3363,7 +3417,8 @@
       "acheterIngredients": "材料を購入",
       "acheterEnCours": "カートを準備しています",
       "auPanier": "{{count}} 件をカートに追加しました",
-      "rienAAcheter": "現在、購入する材料はありません。"
+      "rienAAcheter": "現在、購入する材料はありません。",
+      "reglages": "設定"
     },
     "parcours": {
       "diet": {
@@ -3640,7 +3695,8 @@
       "serie_other": "日連続で達成",
       "seancesN_one": "{{n}} 回",
       "seancesN_other": "{{n}} 回",
-      "cm": "cm"
+      "cm": "cm",
+      "monSuiviDuJour": "今日の記録"
     },
     "demander": {
       "titre": "質問する",

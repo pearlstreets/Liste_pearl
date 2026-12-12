@@ -100,7 +100,21 @@
       "riz": "大米",
       "fruits": "水果",
       "legumes": "蔬菜"
-    }
+    },
+    "quantite": "数量",
+    "plusDOptions": "更多选项",
+    "finSelection": "完成",
+    "selectionner": "选择",
+    "synchro_envoi": "正在同步…",
+    "synchro_ok": "已保存到您的账户",
+    "synchro_erreur": "离线，已保存在设备上",
+    "supprimes": "已删除 {{count}} 件商品",
+    "supprimes_zero": "已删除 {{count}} 件商品",
+    "supprimes_one": "已删除 {{count}} 件商品",
+    "supprimes_two": "已删除 {{count}} 件商品",
+    "supprimes_few": "已删除 {{count}} 件商品",
+    "supprimes_many": "已删除 {{count}} 件商品",
+    "supprimes_other": "已删除 {{count}} 件商品"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -144,7 +158,10 @@
     "addFromList": "将商品添加到「我的清单」",
     "addFromListSub": "然后点按「比较我的清单」",
     "clearConfirmMsg": "清除当前比较？已选商品将被移除。",
-    "feesAtCart": "费用将在购物车中计算"
+    "feesAtCart": "费用将在购物车中计算",
+    "options": "选项",
+    "voirTout": "查看全部",
+    "viderSelection": "清空所选"
   },
   "searchPopup": {
     "header": "您需要什么？",
@@ -203,7 +220,8 @@
     "noShopMatch": "未找到商店",
     "noProductMatch": "未找到商品",
     "instructions": "特殊说明",
-    "addComment": "添加备注"
+    "addComment": "添加备注",
+    "parcourirRayons": "浏览货架"
   },
   "common": {
     "euroSymbol": " €",
@@ -386,7 +404,16 @@
     "apparenceAuto": "自动",
     "apparenceAutoSub": "跟随手机设置",
     "apparenceClair": "浅色",
-    "apparenceSombre": "深色"
+    "apparenceSombre": "深色",
+    "groupeCompte": "我的账户",
+    "groupeListes": "我的清单",
+    "pearlOneMembre": "会员",
+    "chargementErreur": "无法加载您的个人资料，请检查网络连接。",
+    "addrChargementErreur": "无法加载您的地址，请检查网络连接。",
+    "addrDeleteError": "无法删除该地址，请检查网络连接后重试。",
+    "addrDefaultError": "无法更改默认地址，请检查网络连接后重试。",
+    "lienErreur": "无法打开此页面，请重试。",
+    "photoEnvoiErreur": "照片已保存在此手机上，但无法上传到您的账户，请稍后重试。"
   },
   "auth": {
     "login": "登录",
@@ -675,7 +702,9 @@
     "orderConfirmedDeliveryCart": "配送员将负责您的订单。请在购物车顶部的“我的订单”中查看状态。",
     "noShopProductFound": "未找到该店铺的商品。",
     "searchAllProducts": "在所有商品中搜索",
-    "youWillPay": "您将支付 {{amount}}"
+    "youWillPay": "您将支付 {{amount}}",
+    "parcourirBoutiques": "浏览商店",
+    "remove": "移除"
   },
   "orderStatus": {
     "confirmed": "订单已确认",
@@ -1432,7 +1461,10 @@
       "usageLabel": "匿名使用统计",
       "usageHint": "我们仅按日期和语言统计生成的菜单、发送的购物清单以及隔周回访次数。这些计数不包含账户、设备标识符或 IP 地址。",
       "privacyNote": "有关所用数据及您的权利的详细信息，请参阅我们的隐私政策。",
-      "privacyLink": "隐私政策"
+      "privacyLink": "隐私政策",
+      "rubriqueProches": "亲友与分享",
+      "rubriqueCompte": "账户与同步",
+      "rubriqueDanger": "危险操作"
     },
     "swap": {
       "title": "更换此菜品",
@@ -1525,7 +1557,12 @@
       "nextBanner": "周末将至，请提前准备下一周: {{date}}。",
       "unavailable": "此食谱已不可用",
       "prepared": "已批量备好",
-      "sharedLink": "查看亲友的一周"
+      "sharedLink": "查看亲友的一周",
+      "moreActions": "更多操作",
+      "regenerateConfirm": "未保留的餐食将被新的建议替换。",
+      "removeMealConfirm": "这一餐将变为自由安排。你随时可以重新选择食谱。",
+      "mealMore": "该餐的更多操作",
+      "noSideIdea": "这道菜暂无配菜建议。"
     },
     "recipe": {
       "stepsOffline": "此食谱的步骤尚未下载到您的手机。请连接网络后重试。",
@@ -1581,7 +1618,9 @@
         "pate-sablee": "沙布雷挞皮面团",
         "pate-pizza": "披萨面团",
         "baguette": "法棍面包"
-      }
+      },
+      "more": "更多操作",
+      "noSteps": "此食谱的步骤暂不可用。"
     },
     "course": {
       "plat": "主菜",
@@ -1767,7 +1806,17 @@
         "quick30": "30分钟搞定",
         "budget": "省钱之选",
         "balanced": "营养均衡"
-      }
+      },
+      "barPlaceholder": "在 12,000+ 道食谱中搜索",
+      "filters": {
+        "title": "筛选",
+        "button": "筛选（{{n}}）",
+        "count": "结果：{{n}}",
+        "show": "查看结果",
+        "groups": "类别",
+        "health": "口味偏好"
+      },
+      "clearFilters": "清除筛选"
     },
     "fridge": {
       "intro": "请告诉我们您还有什么，系统会帮您找使用这些食材的食谱。",
@@ -3328,7 +3377,12 @@
       "prog_rest_shoulders": "建议休息，您的肩部仍在恢复，还需 {{h}} 小时",
       "prog_rest_arms": "建议休息，您的手臂仍在恢复，还需 {{h}} 小时",
       "prog_rest_core": "建议休息，您的腹肌仍在恢复，还需 {{h}} 小时",
-      "prog_rest_many": "建议休息，多个肌群仍在恢复，还需 {{h}} 小时"
+      "prog_rest_many": "建议休息，多个肌群仍在恢复，还需 {{h}} 小时",
+      "wk_plus": "更多操作",
+      "pr_deleted": "训练已删除",
+      "pr_photos": "照片和身体数据",
+      "pg_materielManquant": "缺少的器材（{{n}}）",
+      "pg_materielTitre": "缺少的器材"
     },
     "courses": {
       "byAisle": "按货架",
@@ -3363,7 +3417,8 @@
       "acheterIngredients": "购买食材",
       "acheterEnCours": "正在准备您的购物车",
       "auPanier": "已加入购物车：{{count}}",
-      "rienAAcheter": "目前没有需要购买的食材。"
+      "rienAAcheter": "目前没有需要购买的食材。",
+      "reglages": "设置"
     },
     "parcours": {
       "diet": {
@@ -3640,7 +3695,8 @@
       "serie_other": "天连续达标",
       "seancesN_one": "{{n}} 次训练",
       "seancesN_other": "{{n}} 次训练",
-      "cm": "厘米"
+      "cm": "厘米",
+      "monSuiviDuJour": "我的今日记录"
     },
     "demander": {
       "titre": "提问",

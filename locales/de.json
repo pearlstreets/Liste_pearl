@@ -101,7 +101,21 @@
       "riz": "Reis",
       "fruits": "Obst",
       "legumes": "Gemüse"
-    }
+    },
+    "quantite": "Menge",
+    "plusDOptions": "Weitere Optionen",
+    "finSelection": "Fertig",
+    "selectionner": "Auswählen",
+    "synchro_envoi": "Synchronisierung…",
+    "synchro_ok": "In Ihrem Konto gespeichert",
+    "synchro_erreur": "Offline, auf dem Gerät gespeichert",
+    "supprimes": "{{count}} Artikel gelöscht",
+    "supprimes_zero": "{{count}} Artikel gelöscht",
+    "supprimes_one": "{{count}} Artikel gelöscht",
+    "supprimes_two": "{{count}} Artikel gelöscht",
+    "supprimes_few": "{{count}} Artikel gelöscht",
+    "supprimes_many": "{{count}} Artikel gelöscht",
+    "supprimes_other": "{{count}} Artikel gelöscht"
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",
@@ -145,7 +159,10 @@
     "addFromList": "Fügen Sie Produkte zu Meine Liste hinzu",
     "addFromListSub": "Tippen Sie dann auf \"Meine Liste vergleichen\"",
     "clearConfirmMsg": "Den aktuellen Vergleich löschen? Die gewählten Produkte werden entfernt.",
-    "feesAtCart": "Kosten werden im Warenkorb berechnet"
+    "feesAtCart": "Kosten werden im Warenkorb berechnet",
+    "options": "Optionen",
+    "voirTout": "Alle anzeigen",
+    "viderSelection": "Auswahl leeren"
   },
   "searchPopup": {
     "header": "Was brauchen Sie?",
@@ -204,7 +221,8 @@
     "noShopMatch": "Kein Shop gefunden",
     "noProductMatch": "Kein Produkt gefunden",
     "instructions": "Besondere Hinweise",
-    "addComment": "Kommentar hinzufügen"
+    "addComment": "Kommentar hinzufügen",
+    "parcourirRayons": "Regale durchstöbern"
   },
   "common": {
     "euroSymbol": " €",
@@ -387,7 +405,16 @@
     "apparenceAuto": "Automatisch",
     "apparenceAutoSub": "Folgt der Einstellung des Telefons",
     "apparenceClair": "Hell",
-    "apparenceSombre": "Dunkel"
+    "apparenceSombre": "Dunkel",
+    "groupeCompte": "Mein Konto",
+    "groupeListes": "Meine Listen",
+    "pearlOneMembre": "Mitglied",
+    "chargementErreur": "Ihr Profil konnte nicht geladen werden. Prüfen Sie Ihre Verbindung.",
+    "addrChargementErreur": "Ihre Adressen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung.",
+    "addrDeleteError": "Die Adresse konnte nicht gelöscht werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "addrDefaultError": "Die Standardadresse konnte nicht geändert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "lienErreur": "Diese Seite konnte nicht geöffnet werden. Bitte erneut versuchen.",
+    "photoEnvoiErreur": "Das Foto bleibt auf diesem Telefon, konnte aber nicht an Ihr Konto gesendet werden. Bitte später erneut versuchen."
   },
   "auth": {
     "login": "Anmelden",
@@ -677,7 +704,9 @@
     "orderConfirmedDeliveryCart": "Ein Fahrer wird Ihre Bestellung übernehmen. Verfolgen Sie den Status unter „Meine Bestellungen“ oben im Warenkorb.",
     "noShopProductFound": "Für diesen Shop wurde kein Produkt gefunden.",
     "searchAllProducts": "In allen Produkten suchen",
-    "youWillPay": "Sie zahlen {{amount}}"
+    "youWillPay": "Sie zahlen {{amount}}",
+    "parcourirBoutiques": "Geschäfte durchstöbern",
+    "remove": "Entfernen"
   },
   "orderStatus": {
     "confirmed": "Bestellung bestätigt",
@@ -1434,7 +1463,10 @@
       "usageLabel": "Anonyme Nutzungsmessung",
       "usageHint": "Wir zählen nur pro Tag und Sprache die erstellten Menüs, die gesendeten Einkäufe und die Rückkehr von einer Woche zur nächsten. Diese Zähler enthalten weder Konto noch Gerätekennung noch IP-Adresse.",
       "privacyNote": "Einzelheiten zu den verwendeten Daten und zu Ihren Rechten finden Sie in unserer Datenschutzerklärung.",
-      "privacyLink": "Datenschutzerklärung"
+      "privacyLink": "Datenschutzerklärung",
+      "rubriqueProches": "Angehörige und Teilen",
+      "rubriqueCompte": "Konto und Synchronisierung",
+      "rubriqueDanger": "Gefahrenbereich"
     },
     "swap": {
       "title": "Dieses Gericht austauschen",
@@ -1537,7 +1569,12 @@
       "nextBanner": "Das Wochenende naht. Planen Sie schon jetzt voraus: {{date}}.",
       "unavailable": "Dieses Rezept ist nicht mehr verfügbar",
       "prepared": "Vorgekocht",
-      "sharedLink": "Woche meiner Liebsten ansehen"
+      "sharedLink": "Woche meiner Liebsten ansehen",
+      "moreActions": "Weitere Aktionen",
+      "regenerateConfirm": "Nicht behaltene Mahlzeiten werden durch neue Ideen ersetzt.",
+      "removeMealConfirm": "Diese Mahlzeit wird frei. Sie können jederzeit wieder ein Rezept wählen.",
+      "mealMore": "Weitere Aktionen für diese Mahlzeit",
+      "noSideIdea": "Keine Beilagenidee für dieses Gericht."
     },
     "recipe": {
       "stepsOffline": "Die Schritte dieses Rezepts sind noch nicht auf Ihrem Telefon. Bitte verbinden Sie sich mit dem Internet und versuchen Sie es erneut.",
@@ -1595,7 +1632,9 @@
         "pate-sablee": "Sandteig (Rollen)",
         "pate-pizza": "Pizzateig (Rollen)",
         "baguette": "Baguettes"
-      }
+      },
+      "more": "Weitere Aktionen",
+      "noSteps": "Die Schritte für dieses Rezept sind noch nicht verfügbar."
     },
     "course": {
       "plat": "Hauptgericht",
@@ -1793,7 +1832,17 @@
         "quick30": "In 30 Min. fertig",
         "budget": "Kleines Budget",
         "balanced": "Ausgewogen"
-      }
+      },
+      "barPlaceholder": "In über 12.000 Rezepten suchen",
+      "filters": {
+        "title": "Filter",
+        "button": "Filter ({{n}})",
+        "count": "Ergebnisse: {{n}}",
+        "show": "Ergebnisse anzeigen",
+        "groups": "Kategorien",
+        "health": "Wünsche"
+      },
+      "clearFilters": "Filter löschen"
     },
     "fridge": {
       "intro": "Geben Sie an, was Sie noch haben, wir finden passende Rezepte dafür.",
@@ -3386,7 +3435,12 @@
       "prog_rest_shoulders": "Pause empfohlen, Ihre Schultern erholen sich noch, {{h}} Std.",
       "prog_rest_arms": "Pause empfohlen, Ihre Arme erholen sich noch, {{h}} Std.",
       "prog_rest_core": "Pause empfohlen, Ihre Bauchmuskeln erholen sich noch, {{h}} Std.",
-      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std."
+      "prog_rest_many": "Pause empfohlen, mehrere Muskeln erholen sich noch, {{h}} Std.",
+      "wk_plus": "Weitere Aktionen",
+      "pr_deleted": "Training gelöscht",
+      "pr_photos": "Fotos und Maße",
+      "pg_materielManquant": "Fehlende Ausrüstung ({{n}})",
+      "pg_materielTitre": "Fehlende Ausrüstung"
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -3423,7 +3477,8 @@
       "acheterIngredients": "Zutaten kaufen",
       "acheterEnCours": "Ihr Warenkorb wird vorbereitet",
       "auPanier": "{{count}} im Warenkorb",
-      "rienAAcheter": "Im Moment sind keine Zutaten zu kaufen."
+      "rienAAcheter": "Im Moment sind keine Zutaten zu kaufen.",
+      "reglages": "Einstellungen"
     },
     "parcours": {
       "diet": {
@@ -3705,7 +3760,8 @@
       "serie_other": "erfolgreiche Tage in Folge",
       "seancesN_one": "{{n}} Training",
       "seancesN_other": "{{n}} Trainings",
-      "cm": "cm"
+      "cm": "cm",
+      "monSuiviDuJour": "Mein Tagesprotokoll"
     },
     "demander": {
       "titre": "Fragen",

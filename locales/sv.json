@@ -101,7 +101,21 @@
       "riz": "Ris",
       "fruits": "Frukt",
       "legumes": "Grönsaker"
-    }
+    },
+    "quantite": "Antal",
+    "plusDOptions": "Fler alternativ",
+    "finSelection": "Klar",
+    "selectionner": "Välj",
+    "synchro_envoi": "Synkroniserar…",
+    "synchro_ok": "Sparad på ditt konto",
+    "synchro_erreur": "Offline, sparad på enheten",
+    "supprimes": "{{count}} varor borttagna",
+    "supprimes_zero": "{{count}} varor borttagna",
+    "supprimes_one": "{{count}} vara borttagen",
+    "supprimes_two": "{{count}} varor borttagna",
+    "supprimes_few": "{{count}} varor borttagna",
+    "supprimes_many": "{{count}} varor borttagna",
+    "supprimes_other": "{{count}} varor borttagna"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -145,7 +159,10 @@
     "addFromList": "Lägg till produkter i Min Lista",
     "addFromListSub": "Tryck sedan på \"Jämför min lista\"",
     "clearConfirmMsg": "Rensa den pågående jämförelsen? De valda produkterna tas bort.",
-    "feesAtCart": "Avgifter beräknas i varukorgen"
+    "feesAtCart": "Avgifter beräknas i varukorgen",
+    "options": "Alternativ",
+    "voirTout": "Visa alla",
+    "viderSelection": "Töm urvalet"
   },
   "searchPopup": {
     "header": "Vad behöver du?",
@@ -204,7 +221,8 @@
     "noShopMatch": "Ingen butik hittades",
     "noProductMatch": "Ingen produkt hittades",
     "instructions": "Särskilda instruktioner",
-    "addComment": "Lägg till en kommentar"
+    "addComment": "Lägg till en kommentar",
+    "parcourirRayons": "Bläddra bland avdelningar"
   },
   "common": {
     "euroSymbol": " €",
@@ -387,7 +405,16 @@
     "apparenceAuto": "Automatiskt",
     "apparenceAutoSub": "Följer telefonens inställning",
     "apparenceClair": "Ljust",
-    "apparenceSombre": "Mörkt"
+    "apparenceSombre": "Mörkt",
+    "groupeCompte": "Mitt konto",
+    "groupeListes": "Mina listor",
+    "pearlOneMembre": "Medlem",
+    "chargementErreur": "Det gick inte att läsa in din profil. Kontrollera anslutningen.",
+    "addrChargementErreur": "Det gick inte att läsa in dina adresser. Kontrollera anslutningen.",
+    "addrDeleteError": "Det gick inte att ta bort adressen. Kontrollera anslutningen och försök igen.",
+    "addrDefaultError": "Det gick inte att ändra standardadressen. Kontrollera anslutningen och försök igen.",
+    "lienErreur": "Det gick inte att öppna sidan. Försök igen.",
+    "photoEnvoiErreur": "Fotot sparas på den här telefonen men kunde inte skickas till ditt konto. Försök igen senare."
   },
   "auth": {
     "login": "Logga in",
@@ -677,7 +704,9 @@
     "orderConfirmedDeliveryCart": "Ett bud tar hand om din beställning. Följ statusen under Mina beställningar, högst upp i varukorgen.",
     "noShopProductFound": "Ingen produkt hittades för den här butiken.",
     "searchAllProducts": "Sök bland alla produkter",
-    "youWillPay": "Ni kommer att betala {{amount}}"
+    "youWillPay": "Ni kommer att betala {{amount}}",
+    "parcourirBoutiques": "Bläddra bland butiker",
+    "remove": "Ta bort"
   },
   "orderStatus": {
     "confirmed": "Beställning bekräftad",
@@ -1434,7 +1463,10 @@
       "usageLabel": "Anonym användningsmätning",
       "usageHint": "Vi räknar bara, per dag och språk, skapade menyer, skickade inköp och återbesök från en vecka till nästa. Räknarna innehåller varken konto, enhets-id eller ip-adress.",
       "privacyNote": "Information om vilka uppgifter som används och om dina rättigheter finns i vår integritetspolicy.",
-      "privacyLink": "Integritetspolicy"
+      "privacyLink": "Integritetspolicy",
+      "rubriqueProches": "Närstående och delning",
+      "rubriqueCompte": "Konto och synk",
+      "rubriqueDanger": "Farozon"
     },
     "swap": {
       "title": "Byt ut den här rätten",
@@ -1537,7 +1569,12 @@
       "nextBanner": "Helgen närmar sig. Förbered nästa vecka: {{date}}.",
       "unavailable": "Det här receptet är inte längre tillgängligt",
       "prepared": "Förberedd",
-      "sharedLink": "Se mina näras vecka"
+      "sharedLink": "Se mina näras vecka",
+      "moreActions": "Fler åtgärder",
+      "regenerateConfirm": "Måltider du inte har behållit ersätts med nya idéer.",
+      "removeMealConfirm": "Den här måltiden blir fri. Du kan välja ett recept igen när som helst.",
+      "mealMore": "Fler åtgärder för måltiden",
+      "noSideIdea": "Inga tillbehörsidéer för den här rätten."
     },
     "recipe": {
       "stepsOffline": "Stegen i det här receptet finns inte på er telefon ännu. Anslut till internet och försök sedan igen.",
@@ -1597,7 +1634,9 @@
         "pate-sablee": "Mördeg (rullar)",
         "pate-pizza": "Pizzadeg (rullar)",
         "baguette": "Baguetter"
-      }
+      },
+      "more": "Fler åtgärder",
+      "noSteps": "Stegen för det här receptet är inte tillgängliga än."
     },
     "course": {
       "plat": "Varmrätt",
@@ -1795,7 +1834,17 @@
         "quick30": "Klart på 30 min",
         "budget": "Liten budget",
         "balanced": "Balanserat"
-      }
+      },
+      "barPlaceholder": "Sök bland 12 000+ recept",
+      "filters": {
+        "title": "Filter",
+        "button": "Filter ({{n}})",
+        "count": "Resultat: {{n}}",
+        "show": "Visa resultat",
+        "groups": "Kategorier",
+        "health": "Önskemål"
+      },
+      "clearFilters": "Rensa filter"
     },
     "fridge": {
       "intro": "Berätta vad du har kvar, så hittar vi recept som använder det.",
@@ -3386,7 +3435,12 @@
       "prog_rest_shoulders": "Vila rekommenderas, era axlar återhämtar sig fortfarande, {{h}} tim",
       "prog_rest_arms": "Vila rekommenderas, era armar återhämtar sig fortfarande, {{h}} tim",
       "prog_rest_core": "Vila rekommenderas, era magmuskler återhämtar sig fortfarande, {{h}} tim",
-      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim"
+      "prog_rest_many": "Vila rekommenderas, flera muskler återhämtar sig fortfarande, {{h}} tim",
+      "wk_plus": "Fler åtgärder",
+      "pr_deleted": "Passet har tagits bort",
+      "pr_photos": "Foton och mått",
+      "pg_materielManquant": "Utrustning som saknas ({{n}})",
+      "pg_materielTitre": "Utrustning som saknas"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -3423,7 +3477,8 @@
       "acheterIngredients": "Köp ingredienserna",
       "acheterEnCours": "Er varukorg förbereds",
       "auPanier": "{{count}} i varukorgen",
-      "rienAAcheter": "Det finns inga ingredienser att köpa just nu."
+      "rienAAcheter": "Det finns inga ingredienser att köpa just nu.",
+      "reglages": "Inställningar"
     },
     "parcours": {
       "diet": {
@@ -3705,7 +3760,8 @@
       "serie_other": "lyckade dagar i rad",
       "seancesN_one": "{{n}} pass",
       "seancesN_other": "{{n}} pass",
-      "cm": "cm"
+      "cm": "cm",
+      "monSuiviDuJour": "Min dagsuppföljning"
     },
     "demander": {
       "titre": "Fråga",
