@@ -4209,5 +4209,12 @@
     "erreurTitre": "Toevoegen niet gelukt",
     "erreurPartagee": "Deze lijst is met je gedeeld: open een van je eigen lijsten om artikelen toe te voegen.",
     "erreurAutre": "Het artikel kon niet worden toegevoegd. Probeer het opnieuw."
+  },
+  "achats": {
+    "connexionTitre": "Geen verbinding mogelijk",
+    "connexionSous": "Controleer je internetverbinding en probeer het opnieuw.",
+    "fraisIndisponibles": "Bezorgkosten niet beschikbaar",
+    "recalculerFrais": "Kosten opnieuw berekenen",
+    "prixMisAJour": "Prijs bijgewerkt"
   }
 }

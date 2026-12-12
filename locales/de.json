@@ -4209,5 +4209,12 @@
     "erreurTitre": "Hinzufügen nicht möglich",
     "erreurPartagee": "Diese Liste wurde mit Ihnen geteilt: Öffnen Sie eine Ihrer eigenen Listen, um Artikel hinzuzufügen.",
     "erreurAutre": "Der Artikel konnte nicht hinzugefügt werden. Bitte erneut versuchen."
+  },
+  "achats": {
+    "connexionTitre": "Keine Verbindung möglich",
+    "connexionSous": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "fraisIndisponibles": "Liefergebühr nicht verfügbar",
+    "recalculerFrais": "Gebühren neu berechnen",
+    "prixMisAJour": "Preis aktualisiert"
   }
 }

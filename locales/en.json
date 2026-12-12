@@ -4211,5 +4211,12 @@
     "erreurTitre": "Could not add",
     "erreurPartagee": "This list is shared with you: open one of your own lists to add items.",
     "erreurAutre": "The item could not be added. Please try again."
+  },
+  "achats": {
+    "connexionTitre": "Unable to connect",
+    "connexionSous": "Check your internet connection and try again.",
+    "fraisIndisponibles": "Delivery fee unavailable",
+    "recalculerFrais": "Recalculate fees",
+    "prixMisAJour": "Price updated"
   }
 }

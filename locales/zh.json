@@ -4207,5 +4207,12 @@
     "erreurTitre": "无法添加",
     "erreurPartagee": "此清单是他人共享给你的：请打开你自己的清单来添加商品。",
     "erreurAutre": "无法添加该商品，请重试。"
+  },
+  "achats": {
+    "connexionTitre": "无法连接",
+    "connexionSous": "请检查网络连接后重试。",
+    "fraisIndisponibles": "无法获取配送费",
+    "recalculerFrais": "重新计算费用",
+    "prixMisAJour": "价格已更新"
   }
 }

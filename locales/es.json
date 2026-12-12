@@ -4213,5 +4213,12 @@
     "erreurTitre": "No se pudo añadir",
     "erreurPartagee": "Esta lista se ha compartido contigo: abre una de tus listas para añadir artículos.",
     "erreurAutre": "No se pudo añadir el artículo. Inténtalo de nuevo."
+  },
+  "achats": {
+    "connexionTitre": "No se puede conectar",
+    "connexionSous": "Comprueba tu conexión a internet e inténtalo de nuevo.",
+    "fraisIndisponibles": "Gastos de envío no disponibles",
+    "recalculerFrais": "Recalcular gastos",
+    "prixMisAJour": "Precio actualizado"
   }
 }

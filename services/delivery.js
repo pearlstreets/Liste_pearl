@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CONFIG, APP_HEADERS } from './config';
 import { champsVariante } from '../lib/variantes';
-import { refreshTokens as refreshSharedTokens, getTokens } from './api';
+import { refreshTokens as refreshSharedTokens, getTokens, fetchWithTimeout } from './api';
 
 // Delivery API - connects to the same backend as Livraison-app
 // This allows Liste_Pearl orders to be picked up by delivery drivers
@@ -32,13 +32,13 @@ async function refreshTokens(tokens) {
 async function deliveryFetch(endpoint, options = {}) {
   const tokens = await getStoredTokens();
   const url = `${DELIVERY_BASE}${endpoint}`;
-  let res = await fetch(url, { ...options, headers: authHeaders(tokens, options.headers || {}) });
+  let res = await fetchWithTimeout(url, { ...options, headers: authHeaders(tokens, options.headers || {}) });
   // Sur 401 (access token expiré), on rafraîchit une fois et on rejoue —
   // sinon la synchro commande/statut échouerait en silence (perte d'info).
   if (res.status === 401) {
     const refreshed = await refreshTokens(tokens);
     if (refreshed) {
-      res = await fetch(url, { ...options, headers: authHeaders(refreshed, options.headers || {}) });
+      res = await fetchWithTimeout(url, { ...options, headers: authHeaders(refreshed, options.headers || {}) });
     }
   }
   if (!res.ok) {

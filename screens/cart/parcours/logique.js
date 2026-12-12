@@ -3,6 +3,7 @@
 // Aucune dépendance React : testées dans __tests__/panier-parcours.test.js.
 
 import { memeArticle } from '../../../lib/panier';
+import { plafonner } from '../../../lib/variantes';
 import { sansMotRepete } from '../../../lib/adresse';
 import { driveActifBoutique } from '../../../lib/drive';
 
@@ -96,6 +97,60 @@ export function selectionConservee(anciens, ancienneSelection, nouveaux) {
     }
   });
   return out;
+}
+
+// Retire du panier l'article désigné, repéré par memeArticle (fiche + option,
+// sinon nom + boutique), jamais par sa position : un panier relu entre-temps
+// ne fait jamais retirer l'article voisin. Panier rendu tel quel si absent.
+export function retirerArticle(panier, cible) {
+  const base = Array.isArray(panier) ? panier : [];
+  const i = cible ? base.findIndex((it) => memeArticle(it, cible)) : -1;
+  if (i < 0) return base;
+  return base.filter((_, k) => k !== i);
+}
+
+// Change la quantité de l'article désigné (même repérage), au moins 1 et au
+// plus le stock de l'option gardé à l'ajout (maxQty).
+export function changerQuantite(panier, cible, delta) {
+  const base = Array.isArray(panier) ? panier : [];
+  const i = cible ? base.findIndex((it) => memeArticle(it, cible)) : -1;
+  if (i < 0) return base;
+  const d = Number(delta) || 0;
+  return base.map((it, k) => (k === i ? { ...it, qty: plafonner(Math.max(1, (it.qty || 1) + d), it.maxQty) } : it));
+}
+
+// Prix du catalogue des boutiques ({ [companyId]: produits }) appliqués au
+// panier : seule une vraie fiche (productId + companyId) retrouvée dans le
+// catalogue de sa boutique, avec un prix valide différent de celui gardé à
+// l'ajout, est mise à jour. Rend { panier, changes } ; changes = articles mis
+// à jour (nouvelle version). Panier rendu tel quel si rien ne change.
+export function prixCatalogueAppliques(panier, catalogues) {
+  const base = Array.isArray(panier) ? panier : [];
+  const cats = catalogues && typeof catalogues === 'object' ? catalogues : {};
+  const changes = [];
+  const out = base.map((it) => {
+    if (!it || it.productId == null || it.companyId == null) return it;
+    const liste = cats[String(it.companyId)];
+    if (!Array.isArray(liste)) return it;
+    const p = liste.find((x) => x && x.id != null && String(x.id) === String(it.productId));
+    const prix = p ? nombre(p.price) : null;
+    if (prix === null || prix <= 0) return it;
+    const avant = nombre(it.price);
+    if (avant !== null && Math.abs(prix - avant) < 0.005) return it;
+    const nouveau = { ...it, price: prix };
+    changes.push(nouveau);
+    return nouveau;
+  });
+  return { panier: changes.length ? out : base, changes };
+}
+
+// Livraisons encore en cours à suivre (statut connu, ni livrée ni annulée),
+// au plus `max`, dans l'ordre de l'historique.
+export function livraisonsASuivre(commandes, statutsFinis, max = 5) {
+  const finis = Array.isArray(statutsFinis) ? statutsFinis : [];
+  return (Array.isArray(commandes) ? commandes : [])
+    .filter((o) => o && o.mode === 'delivery' && o.deliveryStatus && !finis.includes(o.deliveryStatus))
+    .slice(0, Math.max(0, max));
 }
 
 // Minimum de commande d'une boutique comparé au sous-total coché.
@@ -299,4 +354,12 @@ export function choisirSuggestions({ catalogue, favoris, panier, max = 6, min = 
 // Nombre d'articles (quantités) d'une liste de lignes.
 export function compterArticles(lignes) {
   return (Array.isArray(lignes) ? lignes : []).reduce((s, it) => s + Number((it && it.qty) || 1), 0);
+}
+
+// Frais de livraison renvoyés par l'estimation : 0 (livraison offerte) est
+// valide ; null si absents, vides, négatifs ou non numériques.
+export function fraisEstimes(valeur) {
+  if (valeur == null || (typeof valeur === 'string' && valeur.trim() === '')) return null;
+  const n = Number(valeur);
+  return Number.isFinite(n) && n >= 0 ? n : null;
 }

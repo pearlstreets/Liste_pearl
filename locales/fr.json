@@ -4207,5 +4207,12 @@
     "erreurTitre": "Ajout impossible",
     "erreurPartagee": "Cette liste est partagée avec vous : ouvrez une de vos listes pour y ajouter des articles.",
     "erreurAutre": "L'article n'a pas pu être ajouté. Réessayez."
+  },
+  "achats": {
+    "connexionTitre": "Connexion impossible",
+    "connexionSous": "Vérifiez votre connexion internet puis réessayez.",
+    "fraisIndisponibles": "Frais de livraison indisponibles",
+    "recalculerFrais": "Recalculer les frais",
+    "prixMisAJour": "Prix mis à jour"
   }
 }

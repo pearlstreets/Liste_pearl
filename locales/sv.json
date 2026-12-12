@@ -4211,5 +4211,12 @@
     "erreurTitre": "Kunde inte lägga till",
     "erreurPartagee": "Listan är delad med dig: öppna en av dina egna listor för att lägga till varor.",
     "erreurAutre": "Varan kunde inte läggas till. Försök igen."
+  },
+  "achats": {
+    "connexionTitre": "Det går inte att ansluta",
+    "connexionSous": "Kontrollera din internetanslutning och försök igen.",
+    "fraisIndisponibles": "Leveransavgift inte tillgänglig",
+    "recalculerFrais": "Beräkna avgifter igen",
+    "prixMisAJour": "Priset har uppdaterats"
   }
 }

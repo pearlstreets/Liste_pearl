@@ -4207,5 +4207,12 @@
     "erreurTitre": "追加できません",
     "erreurPartagee": "このリストは共有されたものです。自分のリストを開いて商品を追加してください。",
     "erreurAutre": "商品を追加できませんでした。もう一度お試しください。"
+  },
+  "achats": {
+    "connexionTitre": "接続できません",
+    "connexionSous": "インターネット接続を確認して、もう一度お試しください。",
+    "fraisIndisponibles": "配送料を取得できません",
+    "recalculerFrais": "送料を再計算",
+    "prixMisAJour": "価格が更新されました"
   }
 }

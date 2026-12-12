@@ -145,8 +145,8 @@ async function apiFetch(endpoint, { multipart, timeoutMs, ...options } = {}) {
   return res;
 }
 
-// Fetch with AbortController timeout
-async function fetchWithTimeout(url, options = {}, timeoutMs = API_TIMEOUT) {
+// Fetch with AbortController timeout (exporté : délai commun des autres services)
+export async function fetchWithTimeout(url, options = {}, timeoutMs = API_TIMEOUT) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
