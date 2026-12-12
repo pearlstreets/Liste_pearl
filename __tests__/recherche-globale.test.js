@@ -16,6 +16,7 @@ import {
   ajouterALaListe,
   demanderFiche,
   prendreFiche,
+  DUREE_FICHE_MS,
 } from '../lib/rechercheGlobale';
 
 const mockStore = new Map();
@@ -190,5 +191,13 @@ describe('fiche demandee', () => {
     expect(prendreFiche('exercice')).toBeNull();
     expect(prendreFiche('recette')).toEqual({ type: 'recette', id: 'r1' });
     expect(prendreFiche()).toBeNull();
+  });
+
+  test('expire si personne ne la prend a temps', () => {
+    expect(demanderFiche('exercice', 'e1', 1000)).toBe(true);
+    expect(prendreFiche('exercice', 1000 + DUREE_FICHE_MS + 1)).toBeNull();
+    expect(prendreFiche('exercice', 1000)).toBeNull();
+    demanderFiche('exercice', 'e2', 1000);
+    expect(prendreFiche('exercice', 1000 + DUREE_FICHE_MS)).toEqual({ type: 'exercice', id: 'e2' });
   });
 });
