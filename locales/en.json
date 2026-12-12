@@ -4183,5 +4183,33 @@
     "totalMacros": "{{prot}} g protein, {{gluc}} g carbohydrates, {{lip}} g fat",
     "tropLourde": "This photo is too large (4 MB maximum). Choose a smaller one.",
     "trouverRecettes": "Find recipes"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Item, shop, recipe, exercise",
+    "annuler": "Cancel",
+    "effacerSaisie": "Clear search",
+    "sections": {
+      "produits": "Items",
+      "boutiques": "Shops",
+      "recettes": "Recipes",
+      "exercices": "Exercises"
+    },
+    "voirTout": "See all ({{n}})",
+    "retour": "Back to results",
+    "recents": "Recent searches",
+    "effacerRecents": "Clear all",
+    "retirerRecent": "Remove {{q}} from recent searches",
+    "videTitre": "Search the whole app",
+    "videTexte": "Items, shops, recipes and exercises in a single search.",
+    "aucunTitre": "No results",
+    "aucunTexte": "Nothing matches \"{{q}}\". Try another word.",
+    "ajouter": "Add {{nom}} to My list",
+    "ajoute": "Added to My list",
+    "prixDes": "From {{prix}}",
+    "plusieursBoutiques": "Shops: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Could not add",
+    "erreurPartagee": "This list is shared with you: open one of your own lists to add items.",
+    "erreurAutre": "The item could not be added. Please try again."
   }
 }

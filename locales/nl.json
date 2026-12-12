@@ -4181,5 +4181,33 @@
     "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
     "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
     "trouverRecettes": "Recepten zoeken"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Artikel, winkel, recept, oefening",
+    "annuler": "Annuleren",
+    "effacerSaisie": "Zoekopdracht wissen",
+    "sections": {
+      "produits": "Artikelen",
+      "boutiques": "Winkels",
+      "recettes": "Recepten",
+      "exercices": "Oefeningen"
+    },
+    "voirTout": "Alles bekijken ({{n}})",
+    "retour": "Terug naar resultaten",
+    "recents": "Recente zoekopdrachten",
+    "effacerRecents": "Alles wissen",
+    "retirerRecent": "{{q}} uit recente zoekopdrachten verwijderen",
+    "videTitre": "Zoek in de hele app",
+    "videTexte": "Artikelen, winkels, recepten en oefeningen in één zoekopdracht.",
+    "aucunTitre": "Geen resultaten",
+    "aucunTexte": "Niets komt overeen met ‘{{q}}’. Probeer een ander woord.",
+    "ajouter": "{{nom}} toevoegen aan Mijn lijst",
+    "ajoute": "Toegevoegd aan Mijn lijst",
+    "prixDes": "Vanaf {{prix}}",
+    "plusieursBoutiques": "Winkels: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Toevoegen niet gelukt",
+    "erreurPartagee": "Deze lijst is met je gedeeld: open een van je eigen lijsten om artikelen toe te voegen.",
+    "erreurAutre": "Het artikel kon niet worden toegevoegd. Probeer het opnieuw."
   }
 }

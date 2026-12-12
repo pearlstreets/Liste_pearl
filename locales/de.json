@@ -4181,5 +4181,33 @@
     "totalMacros": "{{prot}} g Eiweiß, {{gluc}} g Kohlenhydrate, {{lip}} g Fett",
     "tropLourde": "Dieses Foto ist zu groß (maximal 4 MB). Wählen Sie ein kleineres.",
     "trouverRecettes": "Rezepte finden"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Artikel, Geschäft, Rezept, Übung",
+    "annuler": "Abbrechen",
+    "effacerSaisie": "Eingabe löschen",
+    "sections": {
+      "produits": "Artikel",
+      "boutiques": "Geschäfte",
+      "recettes": "Rezepte",
+      "exercices": "Übungen"
+    },
+    "voirTout": "Alle anzeigen ({{n}})",
+    "retour": "Zurück zu den Ergebnissen",
+    "recents": "Letzte Suchen",
+    "effacerRecents": "Alle löschen",
+    "retirerRecent": "{{q}} aus den letzten Suchen entfernen",
+    "videTitre": "In der ganzen App suchen",
+    "videTexte": "Artikel, Geschäfte, Rezepte und Übungen in einer einzigen Suche.",
+    "aucunTitre": "Keine Ergebnisse",
+    "aucunTexte": "Nichts passt zu „{{q}}“. Versuchen Sie ein anderes Wort.",
+    "ajouter": "{{nom}} zu Meiner Liste hinzufügen",
+    "ajoute": "Zu Meiner Liste hinzugefügt",
+    "prixDes": "Ab {{prix}}",
+    "plusieursBoutiques": "Geschäfte: {{n}}",
+    "minutes": "{{n}} Min.",
+    "erreurTitre": "Hinzufügen nicht möglich",
+    "erreurPartagee": "Diese Liste wurde mit Ihnen geteilt: Öffnen Sie eine Ihrer eigenen Listen, um Artikel hinzuzufügen.",
+    "erreurAutre": "Der Artikel konnte nicht hinzugefügt werden. Bitte erneut versuchen."
   }
 }

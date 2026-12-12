@@ -4179,5 +4179,33 @@
     "totalMacros": "タンパク質{{prot}}g、炭水化物{{gluc}}g、脂質{{lip}}g",
     "tropLourde": "この写真はサイズが大きすぎます（最大4MB）。より小さい写真を選んでください。",
     "trouverRecettes": "レシピを探す"
+  },
+  "rechercheGlobale": {
+    "placeholder": "商品、ショップ、レシピ、エクササイズ",
+    "annuler": "キャンセル",
+    "effacerSaisie": "検索をクリア",
+    "sections": {
+      "produits": "商品",
+      "boutiques": "ショップ",
+      "recettes": "レシピ",
+      "exercices": "エクササイズ"
+    },
+    "voirTout": "すべて表示（{{n}}）",
+    "retour": "検索結果に戻る",
+    "recents": "最近の検索",
+    "effacerRecents": "すべて消去",
+    "retirerRecent": "最近の検索から「{{q}}」を削除",
+    "videTitre": "アプリ全体を検索",
+    "videTexte": "商品、ショップ、レシピ、エクササイズをまとめて検索できます。",
+    "aucunTitre": "結果がありません",
+    "aucunTexte": "「{{q}}」に一致するものはありません。別の言葉でお試しください。",
+    "ajouter": "{{nom}}をマイリストに追加",
+    "ajoute": "マイリストに追加しました",
+    "prixDes": "{{prix}}から",
+    "plusieursBoutiques": "ショップ：{{n}}",
+    "minutes": "{{n}}分",
+    "erreurTitre": "追加できません",
+    "erreurPartagee": "このリストは共有されたものです。自分のリストを開いて商品を追加してください。",
+    "erreurAutre": "商品を追加できませんでした。もう一度お試しください。"
   }
 }

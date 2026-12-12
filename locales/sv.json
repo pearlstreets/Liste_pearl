@@ -4183,5 +4183,33 @@
     "totalMacros": "{{prot}} g protein, {{gluc}} g kolhydrater, {{lip}} g fett",
     "tropLourde": "Fotot är för stort (högst 4 MB). Välj ett mindre.",
     "trouverRecettes": "Hitta recept"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Vara, butik, recept, övning",
+    "annuler": "Avbryt",
+    "effacerSaisie": "Rensa sökningen",
+    "sections": {
+      "produits": "Varor",
+      "boutiques": "Butiker",
+      "recettes": "Recept",
+      "exercices": "Övningar"
+    },
+    "voirTout": "Visa alla ({{n}})",
+    "retour": "Tillbaka till resultaten",
+    "recents": "Senaste sökningar",
+    "effacerRecents": "Rensa alla",
+    "retirerRecent": "Ta bort {{q}} från senaste sökningar",
+    "videTitre": "Sök i hela appen",
+    "videTexte": "Varor, butiker, recept och övningar i en enda sökning.",
+    "aucunTitre": "Inga resultat",
+    "aucunTexte": "Inget matchar ”{{q}}”. Prova ett annat ord.",
+    "ajouter": "Lägg till {{nom}} i Min lista",
+    "ajoute": "Tillagd i Min lista",
+    "prixDes": "Från {{prix}}",
+    "plusieursBoutiques": "Butiker: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Kunde inte lägga till",
+    "erreurPartagee": "Listan är delad med dig: öppna en av dina egna listor för att lägga till varor.",
+    "erreurAutre": "Varan kunde inte läggas till. Försök igen."
   }
 }

@@ -4179,5 +4179,33 @@
     "totalMacros": "{{prot}} g de protéines, {{gluc}} g de glucides, {{lip}} g de lipides",
     "tropLourde": "Cette photo est trop lourde (4 Mo au maximum). Choisissez-en une plus légère.",
     "trouverRecettes": "Trouver des recettes"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Article, boutique, recette, exercice",
+    "annuler": "Annuler",
+    "effacerSaisie": "Effacer la saisie",
+    "sections": {
+      "produits": "Articles",
+      "boutiques": "Boutiques",
+      "recettes": "Recettes",
+      "exercices": "Exercices"
+    },
+    "voirTout": "Voir tout ({{n}})",
+    "retour": "Retour aux résultats",
+    "recents": "Recherches récentes",
+    "effacerRecents": "Tout effacer",
+    "retirerRecent": "Retirer {{q}} des recherches récentes",
+    "videTitre": "Cherchez dans toute l'app",
+    "videTexte": "Articles, boutiques, recettes et exercices, en une seule recherche.",
+    "aucunTitre": "Aucun résultat",
+    "aucunTexte": "Rien ne correspond à « {{q}} ». Essayez un autre mot.",
+    "ajouter": "Ajouter {{nom}} à Ma liste",
+    "ajoute": "Ajouté à Ma liste",
+    "prixDes": "Dès {{prix}}",
+    "plusieursBoutiques": "Boutiques : {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Ajout impossible",
+    "erreurPartagee": "Cette liste est partagée avec vous : ouvrez une de vos listes pour y ajouter des articles.",
+    "erreurAutre": "L'article n'a pas pu être ajouté. Réessayez."
   }
 }
