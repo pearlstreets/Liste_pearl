@@ -6,6 +6,9 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-nati
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
+import ShareLink from '../ShareLink';
+import useProposal from '../useProposal';
+import { progressShareText } from '../../../lib/menus/partage';
 import useSuivi from './useSuivi';
 import AjoutRepas from './AjoutRepas';
 import RepasPhoto from '../photo/RepasPhoto';
@@ -102,6 +105,9 @@ export default function AujourdhuiScreen({
     () => serieJours((d) => contexteJour(suivi, d, opts).acc.reussi, date, 120),
     [suivi, date, opts]
   );
+
+  // Objectif du jour atteint (3 coches sur 4) : partage proposé une seule fois pour ce jour, jamais sur un autre jour.
+  const offerGoal = useProposal(`suivi-jour:${date}`, !!acc.reussi && date === dateDe());
 
   const poidsRef = useMemo(() => {
     const fiche = ext.muscu;
@@ -430,6 +436,16 @@ export default function AujourdhuiScreen({
           <Text style={s.serieTxt}>{t('suivi.serie', { count: serie })}</Text>
         </View>
         <Text style={s.note}>{t('suivi.serieAide')}</Text>
+        {offerGoal ? (
+          <ShareLink
+            label={t('viral.goalShare')}
+            message={progressShareText({
+              message: t('viral.goalMsg'),
+              signature: t('share.signature'),
+            })}
+            style={{ marginTop: 12 }}
+          />
+        ) : null}
       </Carte>
 
       {onOpenTableau ? (

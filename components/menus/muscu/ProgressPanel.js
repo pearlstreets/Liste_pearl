@@ -5,6 +5,10 @@ import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { GhostButton, Field } from '../ui';
+import ShareLink from '../ShareLink';
+import useProposal from '../useProposal';
+import { mondayISO } from '../../../lib/menus/weeks';
+import { progressShareText } from '../../../lib/menus/partage';
 import { useMuscu } from './MuscuContext';
 import { parseNum } from './ProfileForm';
 import {
@@ -41,6 +45,24 @@ const longDate = (key, lang) => {
 };
 
 const dayMs = (key) => new Date(`${key}T12:00:00`).getTime();
+
+/** Semaine tenue (objectif de séances atteint) : une seule proposition de partage par semaine. */
+function SemaineTenue({ stats }) {
+  const { t } = useMuscu();
+  const tenue = stats.weekGoal > 0 && stats.thisWeek >= stats.weekGoal;
+  const offer = useProposal(`muscu-semaine:${mondayISO()}`, tenue);
+  if (!offer) return null;
+  return (
+    <ShareLink
+      label={t('viral.weekHeldShare')}
+      message={progressShareText({
+        message: t('viral.weekHeldMsg', { count: stats.thisWeek }),
+        signature: t('share.signature'),
+      })}
+      style={{ marginTop: 12 }}
+    />
+  );
+}
 
 /** Une ligne compacte de l'historique. */
 const SessionRow = memo(function SessionRow({ session, onPress, last }) {
@@ -174,6 +196,8 @@ export default function ProgressPanel() {
           <Text style={s.emptyText}>{t('muscu.pr_emptyText')}</Text>
         </Card>
       )}
+
+      {hasLog ? <SemaineTenue stats={stats} /> : null}
 
       <WeightCard profile={profile} onAdd={() => setWeightOpen(true)} />
 

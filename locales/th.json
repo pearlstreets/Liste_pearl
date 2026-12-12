@@ -3740,6 +3740,25 @@
       "reinitOk": "รีเซ็ต",
       "reinitErreur": "ไม่สามารถรีเซ็ตได้ กรุณาลองอีกครั้ง",
       "reinitNote": "บุคคลอื่นที่รีเซ็ตแล้วจะไม่ถูกติดตามอีก คุณสามารถเพิ่มได้อีกครั้ง"
+    },
+    "viral": {
+      "shareWeek": "แชร์สัปดาห์ของฉัน",
+      "weekTitle": "สัปดาห์ของฉันใน Pearl List",
+      "free": "มื้ออิสระ",
+      "weekKcal": "เฉลี่ยวันละ {{kcal}} กิโลแคลอรี",
+      "weekPrice": "ประมาณ {{price}}",
+      "inviteTitle": "เชิญเพื่อน",
+      "inviteHint": "แชร์โค้ด Pearl Streets ของคุณกับคนใกล้ชิด",
+      "inviteCode": "โค้ดของคุณ",
+      "inviteGet": "รับลิงก์ของฉัน",
+      "inviteShare": "แชร์ลิงก์ของฉัน",
+      "inviteMsg": "มาร่วมกับฉันที่ Pearl Streets ด้วยโค้ด {{code}}: {{link}}",
+      "prShare": "แชร์สถิตินี้",
+      "prMsg": "สถิติใหม่ใน {{exercise}}: {{set}}",
+      "weekHeldShare": "แชร์สัปดาห์ที่ทำสำเร็จ",
+      "weekHeldMsg": "ทำสำเร็จทั้งสัปดาห์: ออกกำลังกาย {{count}} ครั้ง",
+      "goalShare": "แชร์เป้าหมายที่ทำได้",
+      "goalMsg": "บรรลุเป้าหมายของวันนี้แล้ว!"
     }
   },
   "counts": {

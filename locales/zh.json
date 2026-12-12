@@ -3740,6 +3740,25 @@
       "reinitOk": "重置",
       "reinitErreur": "无法完成重置，请重试。",
       "reinitNote": "重置后的其他成员将不再被跟踪，您可以再次添加。"
+    },
+    "viral": {
+      "shareWeek": "分享我的一周",
+      "weekTitle": "我的 Pearl List 一周菜单",
+      "free": "自由用餐",
+      "weekKcal": "平均每天 {{kcal}} 千卡",
+      "weekPrice": "约 {{price}}",
+      "inviteTitle": "邀请好友",
+      "inviteHint": "与亲友分享您的 Pearl Streets 邀请码。",
+      "inviteCode": "您的邀请码",
+      "inviteGet": "获取我的链接",
+      "inviteShare": "分享我的链接",
+      "inviteMsg": "用我的邀请码 {{code}} 加入 Pearl Streets：{{link}}",
+      "prShare": "分享这个纪录",
+      "prMsg": "{{exercise}} 新纪录：{{set}}。",
+      "weekHeldShare": "分享我完成的一周",
+      "weekHeldMsg": "本周目标完成：训练 {{count}} 次。",
+      "goalShare": "分享我达成的目标",
+      "goalMsg": "今日目标已达成！"
     }
   },
   "counts": {

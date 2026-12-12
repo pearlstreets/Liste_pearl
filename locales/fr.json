@@ -3832,6 +3832,25 @@
       "reinitOk": "Réinitialiser",
       "reinitErreur": "La réinitialisation n'a pas pu être faite. Veuillez réessayer.",
       "reinitNote": "Une autre personne réinitialisée n'est plus suivie ; vous pourrez l'ajouter de nouveau."
+    },
+    "viral": {
+      "shareWeek": "Partager ma semaine",
+      "weekTitle": "Ma semaine Pearl List",
+      "free": "repas libre",
+      "weekKcal": "{{kcal}} kcal par jour en moyenne",
+      "weekPrice": "Environ {{price}}",
+      "inviteTitle": "Inviter des amis",
+      "inviteHint": "Partagez votre code Pearl Streets avec vos proches.",
+      "inviteCode": "Votre code",
+      "inviteGet": "Obtenir mon lien",
+      "inviteShare": "Partager mon lien",
+      "inviteMsg": "Rejoignez-moi sur Pearl Streets avec mon code {{code}} : {{link}}",
+      "prShare": "Partager ce record",
+      "prMsg": "Nouveau record sur {{exercise}} : {{set}}.",
+      "weekHeldShare": "Partager ma semaine tenue",
+      "weekHeldMsg": "Semaine tenue : {{count}} séances faites.",
+      "goalShare": "Partager mon objectif atteint",
+      "goalMsg": "Objectif du jour atteint !"
     }
   },
   "counts": {

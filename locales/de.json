@@ -3805,6 +3805,25 @@
       "reinitOk": "Zurücksetzen",
       "reinitErreur": "Das Zurücksetzen konnte nicht durchgeführt werden. Bitte versuchen Sie es erneut.",
       "reinitNote": "Eine zurückgesetzte weitere Person wird nicht mehr verfolgt; Sie können sie erneut hinzufügen."
+    },
+    "viral": {
+      "shareWeek": "Meine Woche teilen",
+      "weekTitle": "Meine Pearl-List-Woche",
+      "free": "freies Essen",
+      "weekKcal": "durchschnittlich {{kcal}} kcal pro Tag",
+      "weekPrice": "Etwa {{price}}",
+      "inviteTitle": "Freunde einladen",
+      "inviteHint": "Teilen Sie Ihren Pearl-Streets-Code mit Ihren Liebsten.",
+      "inviteCode": "Ihr Code",
+      "inviteGet": "Meinen Link erhalten",
+      "inviteShare": "Meinen Link teilen",
+      "inviteMsg": "Kommen Sie zu Pearl Streets mit meinem Code {{code}}: {{link}}",
+      "prShare": "Diesen Rekord teilen",
+      "prMsg": "Neuer Rekord bei {{exercise}}: {{set}}.",
+      "weekHeldShare": "Meine geschaffte Woche teilen",
+      "weekHeldMsg": "Woche geschafft: {{count}} Einheiten absolviert.",
+      "goalShare": "Mein erreichtes Ziel teilen",
+      "goalMsg": "Tagesziel erreicht!"
     }
   },
   "counts": {
