@@ -1,0 +1,7 @@
+{
+  "menus": {
+    "suivi": {
+      "revenirAuJour": "{{jour}}に戻る"
+    }
+  }
+}

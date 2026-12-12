@@ -1,0 +1,7 @@
+{
+  "menus": {
+    "suivi": {
+      "revenirAuJour": "Tillbaka till {{jour}}"
+    }
+  }
+}

@@ -1,16 +1,11 @@
-// Tableau de suivi : vues Jour / Semaine / Mois / Année, petits graphiques (poids, kcal mangées et objectif,
-// séances, eau, sommeil), puis « Avant / après ». Calculs purs : lib/menus/suivi.js.
-import React, { useCallback, useContext, useMemo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
-import { Ionicons } from '../../ui/IoniconsSens';
+// Graphiques du suivi (volet Progrès de Muscu) : vues Jour / Semaine / Mois / Année, petits graphiques (poids,
+// kcal mangées et objectif, séances, eau, sommeil). L'ancien écran plein écran « Tableau de suivi » est retiré
+// (doublon du volet Progrès, qui monte aussi « Avant / après »). Calculs purs : lib/menus/suivi.js.
+import React, { useCallback, useMemo, useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
 import useT from '../useT';
-import useSuivi from './useSuivi';
-import usePersonnes from '../personnes/usePersonnes';
-import SelecteurPersonne from '../personnes/SelecteurPersonne';
-import AvantApres from './AvantApres';
 import { Barres, Courbe } from './Graphiques';
-import { C, Carte, Etiquette, Segments, SERIF, TAILLES } from './kit';
+import { C, Carte, Etiquette, Segments } from './kit';
 import { ESPACE } from '../../ui/marche';
 import {
   dateDe,
@@ -48,7 +43,7 @@ function Bloc({ titre, valeur, children }) {
 
 /**
  * Vues Jour / Semaine / Mois / Année et leurs petits graphiques (poids, kcal, séances, eau, sommeil), sans
- * défilement ni en-tête : rendu dans l'écran Tableau de suivi et dans le volet Progrès de Muscu.
+ * défilement ni en-tête : rendu dans le volet Progrès de Muscu.
  * suivi, ext ({ muscu, log }) : données déjà lues par le parent (useSuivi).
  */
 export function GraphiquesSuivi({ m, suivi, ext, style }) {
@@ -248,70 +243,10 @@ export function GraphiquesSuivi({ m, suivi, ext, style }) {
   );
 }
 
-export default function TableauSuivi({ m, onClose }) {
-  const t = useT();
-  const p = usePersonnes();
-  const { suivi, ext, modifier } = useSuivi(true, p.personneId, p.lecture);
-  const tabH = useContext(BottomTabBarHeightContext);
-  const lang = m.lang;
-
-  return (
-    <View style={s.fill}>
-      <View style={s.tete}>
-        <TouchableOpacity
-          onPress={onClose}
-          style={s.retour}
-          accessibilityRole="button"
-          accessibilityLabel={t('suivi.retour')}
-        >
-          <Ionicons name="chevron-back" size={24} color={C.ink} />
-        </TouchableOpacity>
-        <Text style={s.titre} numberOfLines={1}>
-          {t('suivi.tableau')}
-        </Text>
-      </View>
-      <ScrollView
-        style={s.fill}
-        contentContainerStyle={[s.page, { paddingBottom: Math.max(60, (tabH || 0) + 24) }]}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        <SelecteurPersonne p={p} ajout={false} />
-        <GraphiquesSuivi m={m} suivi={suivi} ext={ext} />
-
-        <AvantApres suivi={suivi} ext={ext} modifier={modifier} lang={lang} lecture={p.lecture} />
-      </ScrollView>
-    </View>
-  );
-}
-
 const SUIVI_VIDE = defaultSuivi();
 const EXT_VIDE = { muscu: null, log: [] };
 
 const s = creerStyles(() => ({
-  fill: { flex: 1, backgroundColor: C.bg },
-  tete: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: TAILLES.marge - 6,
-    paddingTop: ESPACE.s,
-    paddingBottom: ESPACE.s,
-  },
-  retour: {
-    width: TAILLES.icone,
-    height: TAILLES.icone,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  titre: {
-    flexShrink: 1,
-    fontWeight: '800',
-    fontSize: 34,
-    letterSpacing: -0.68,
-    color: C.ink,
-    marginLeft: 4,
-  },
-  page: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.s },
   blocTete: { flexDirection: 'row', alignItems: 'baseline' },
   blocValeur: {
     fontWeight: '700',
