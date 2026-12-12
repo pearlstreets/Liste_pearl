@@ -11,7 +11,6 @@ import {
   DeviceEventEmitter,
   Keyboard,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { MARCHE } from '../ui/marche';
@@ -36,8 +35,7 @@ import { allerA } from '../../app/onglets';
 import { trackMenusBasket } from '../../services/menusUsage';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
-
-const STORE_KEY = 'menus.express.store'; // dernière enseigne et dernier mode choisis
+import { loadFavorite, saveFavorite } from '../../lib/menus/enseigneFavorite';
 const LOADING_MIN_MS = 1400; // l'écran « menu parfait » reste lisible même quand le calcul est immédiat
 
 function Header({ title, onBack, t, icon = 'close' }) {
@@ -277,6 +275,7 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
   const [saving, setSaving] = useState(false);
   const [mode, setMode] = useState('livraison');
   const [store, setStore] = useState(null); // id d'enseigne ou 'pearl'
+  const [fav, setFav] = useState(null); // enseigne favorite { id, mode } (même source que Courses)
   const [sent, setSent] = useState(false);
   const alive = useRef(true);
   // Un seul comptage par enseigne et par parcours, même si on touche plusieurs boutons.
@@ -296,12 +295,13 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
     []
   );
 
-  // Dernier choix d'enseigne gardé (comme une enseigne favorite).
+  // Enseigne favorite pré-choisie (son mode, et sa ligne marquée) ; ancien dernier choix repris s'il n'y en a pas.
   useEffect(() => {
-    AsyncStorage.getItem(STORE_KEY)
-      .then((raw) => {
-        const v = raw ? JSON.parse(raw) : null;
-        if (v && MODES.includes(v.mode)) setMode(v.mode);
+    loadFavorite()
+      .then((v) => {
+        if (!alive.current || !v) return;
+        if (MODES.includes(v.mode)) setMode(v.mode);
+        if (v.id) setFav(v);
       })
       .catch(() => {});
   }, []);
@@ -397,7 +397,9 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
       setStore(id);
       setSent(false);
       setStep('cart');
-      AsyncStorage.setItem(STORE_KEY, JSON.stringify({ mode, id })).catch(() => {});
+      saveFavorite({ mode, id })
+        .then((v) => v && alive.current && setFav(v))
+        .catch(() => {});
     },
     [mode]
   );
@@ -571,6 +573,8 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
             name={t('express.pearlName')}
             text={t(mode === 'livraison' ? 'express.pearlText' : `express.pearlText_${mode}`)}
             onPress={() => chooseStore('pearl')}
+            fav={!!fav && fav.id === 'pearl' && fav.mode === mode}
+            favLabel={t('enseigneFav.sheetTitle')}
           />
           {list.map((e) => (
             <StoreRow
@@ -580,6 +584,8 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
               name={e.name}
               text={t(mode === 'magasin' ? 'express.storeShop' : 'express.storeSite')}
               onPress={() => chooseStore(e.id)}
+              fav={!!fav && fav.id === e.id && fav.mode === mode}
+              favLabel={t('enseigneFav.sheetTitle')}
             />
           ))}
         </ScrollView>
@@ -723,9 +729,15 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
   );
 }
 
-const StoreRow = memo(function StoreRow({ color, initial, name, text, onPress }) {
+const StoreRow = memo(function StoreRow({ color, initial, name, text, onPress, fav, favLabel }) {
   return (
-    <TouchableOpacity onPress={onPress} style={s.store} accessibilityRole="button">
+    <TouchableOpacity
+      onPress={onPress}
+      style={[s.store, fav && s.storeFav]}
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!fav }}
+      accessibilityHint={fav ? favLabel : undefined}
+    >
       <View style={[s.logo, { backgroundColor: color }]}>
         <Text style={s.logoTxt}>{initial}</Text>
       </View>
@@ -733,7 +745,11 @@ const StoreRow = memo(function StoreRow({ color, initial, name, text, onPress })
         <Text style={s.storeName}>{name}</Text>
         <TexteEquilibre style={s.meta}>{text}</TexteEquilibre>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={T.faint} />
+      {fav ? (
+        <Ionicons name="star" size={18} color={T.ink} />
+      ) : (
+        <Ionicons name="chevron-forward" size={20} color={T.faint} />
+      )}
     </TouchableOpacity>
   );
 });
@@ -891,6 +907,7 @@ const s = creerStyles(() => ({
     padding: 16,
     marginTop: 12,
   },
+  storeFav: { borderColor: MARCHE.terra, borderWidth: 2, padding: 15 },
   logo: {
     width: 44,
     height: 44,

@@ -2163,6 +2163,17 @@
       "done": "Fatto",
       "error": "Si è verificato un errore, riprovi."
     },
+    "enseigneFav": {
+      "chez": "La mia spesa da: {{name}}",
+      "change": "Cambi",
+      "changeA11y": "Cambi negozio preferito",
+      "openSite": "Apra il sito",
+      "search": "Cerca",
+      "sheetTitle": "Negozio preferito",
+      "sheetSub": "La Sua spesa segue questo negozio. I prezzi restano la stima Pearl, segnati con «~».",
+      "settingsSection": "Spesa",
+      "settingsLabel": "Negozio preferito"
+    },
     "muscu": {
       "title": "Muscolazione e nutrizione",
       "subtitle": "Il Suo peso ideale, il fabbisogno del giorno e cosa mangiare, a che ora e in quale quantità per raggiungere il Suo obiettivo.",

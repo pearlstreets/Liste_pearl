@@ -2100,6 +2100,17 @@
       "done": "完了",
       "error": "エラーが発生しました。もう一度お試しください。"
     },
+    "enseigneFav": {
+      "chez": "買い物先：{{name}}",
+      "change": "変更",
+      "changeA11y": "お気に入りの店を変更",
+      "openSite": "サイトを開く",
+      "search": "検索",
+      "sheetTitle": "お気に入りの店",
+      "sheetSub": "買い物リストはこの店に合わせて表示されます。価格はPearlの見積もりのままで、「~」で示されます。",
+      "settingsSection": "買い物",
+      "settingsLabel": "お気に入りの店"
+    },
     "muscu": {
       "title": "筋トレと栄養",
       "subtitle": "理想体重、1日に必要な量、目標達成のために何をいつどれだけ食べるかをご案内します。",

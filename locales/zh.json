@@ -2100,6 +2100,17 @@
       "done": "完成",
       "error": "出现错误,请重试。"
     },
+    "enseigneFav": {
+      "chez": "我的购物商店：{{name}}",
+      "change": "更改",
+      "changeA11y": "更改常用商店",
+      "openSite": "打开网站",
+      "search": "搜索",
+      "sheetTitle": "常用商店",
+      "sheetSub": "购物清单将跟随此商店。价格仍为 Pearl 估算价，标有“~”。",
+      "settingsSection": "购物",
+      "settingsLabel": "常用商店"
+    },
     "muscu": {
       "title": "健身与营养",
       "subtitle": "您的理想体重、每日所需，以及为达成目标应在什么时间吃什么、吃多少。",

@@ -2135,6 +2135,17 @@
       "done": "Klart",
       "error": "Något gick fel, försök igen."
     },
+    "enseigneFav": {
+      "chez": "Mina inköp hos: {{name}}",
+      "change": "Ändra",
+      "changeA11y": "Ändra favoritbutik",
+      "openSite": "Öppna webbplatsen",
+      "search": "Sök",
+      "sheetTitle": "Favoritbutik",
+      "sheetSub": "Era inköp följer den här butiken. Priserna är fortfarande Pearls uppskattning, märkta med ”~”.",
+      "settingsSection": "Inköp",
+      "settingsLabel": "Favoritbutik"
+    },
     "muscu": {
       "title": "Styrketräning och nutrition",
       "subtitle": "Din idealvikt, dina behov för dagen och vad du ska äta, när och hur mycket för att nå ditt mål.",

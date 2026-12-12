@@ -2157,6 +2157,17 @@
       "done": "Terminé",
       "error": "Une erreur est survenue, réessayez."
     },
+    "enseigneFav": {
+      "chez": "Mes courses chez : {{name}}",
+      "change": "Changer",
+      "changeA11y": "Changer d'enseigne favorite",
+      "openSite": "Ouvrir le site",
+      "search": "Chercher",
+      "sheetTitle": "Enseigne favorite",
+      "sheetSub": "Vos courses suivent cette enseigne. Les prix restent l'estimation Pearl, marqués « ~ ».",
+      "settingsSection": "Courses",
+      "settingsLabel": "Enseigne favorite"
+    },
     "muscu": {
       "title": "Muscu et nutrition",
       "subtitle": "Votre poids idéal, vos besoins du jour et quoi manger, à quelle heure et en quelle quantité pour atteindre votre objectif.",

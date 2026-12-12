@@ -2135,6 +2135,17 @@
       "done": "Fertig",
       "error": "Ein Fehler ist aufgetreten, bitte versuchen Sie es erneut."
     },
+    "enseigneFav": {
+      "chez": "Meine Einkäufe bei: {{name}}",
+      "change": "Ändern",
+      "changeA11y": "Lieblingsgeschäft ändern",
+      "openSite": "Website öffnen",
+      "search": "Suchen",
+      "sheetTitle": "Lieblingsgeschäft",
+      "sheetSub": "Ihre Einkäufe folgen diesem Geschäft. Die Preise bleiben die Pearl-Schätzung, markiert mit „~“.",
+      "settingsSection": "Einkäufe",
+      "settingsLabel": "Lieblingsgeschäft"
+    },
     "muscu": {
       "title": "Muskelaufbau und Ernährung",
       "subtitle": "Ihr Idealgewicht, Ihr Tagesbedarf und was Sie wann und in welcher Menge essen sollten, um Ihr Ziel zu erreichen.",

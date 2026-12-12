@@ -2139,6 +2139,17 @@
       "done": "Done",
       "error": "Something went wrong, please try again."
     },
+    "enseigneFav": {
+      "chez": "My shopping at: {{name}}",
+      "change": "Change",
+      "changeA11y": "Change favourite store",
+      "openSite": "Open website",
+      "search": "Search",
+      "sheetTitle": "Favourite store",
+      "sheetSub": "Your shopping follows this store. Prices stay the Pearl estimate, marked “~”.",
+      "settingsSection": "Shopping",
+      "settingsLabel": "Favourite store"
+    },
     "muscu": {
       "title": "Bodybuilding and nutrition",
       "subtitle": "Your ideal weight, your daily needs, and what to eat, when and how much to reach your goal.",

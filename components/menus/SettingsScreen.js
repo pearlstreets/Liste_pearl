@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES, TYPO, ESPACE } from './theme';
-import { SectionTitle, GhostButton, PrimaryButton } from './ui';
+import { SectionTitle, GhostButton, PrimaryButton, LigneInfo } from './ui';
 import Questionnaire from './Questionnaire';
 import { HouseholdSection, MealsSection, DietSection, PrefsSection } from './ProfileForms';
 import RemindersSection from './RemindersSection';
@@ -16,6 +16,8 @@ import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync
 import useT from './useT';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { useEnseigneFavorite, EnseigneFavoriteSheet } from './courses/EnseigneFavorite';
+import { favoriteActions } from '../../lib/menus/enseigneFavorite';
 
 function syncLine(t, st, lang) {
   if (!st || !st.connected) return t('settings.syncGuest');
@@ -39,6 +41,8 @@ export default function SettingsScreen({ onClose }) {
   const [quest, setQuest] = useState(false);
   const change = useCallback((patch) => updateProfile(patch), [updateProfile]);
   const [sync, setSync] = useState(null);
+  const [enseigneFav, chooseEnseigne] = useEnseigneFavorite();
+  const [choixEnseigne, setChoixEnseigne] = useState(false);
   useEffect(() => {
     let vivant = true;
     const lire = () =>
@@ -104,6 +108,17 @@ export default function SettingsScreen({ onClose }) {
         <DietSection profile={profile} onChange={change} texts={texts} ingredients={ingredients} />
         <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
         <PrefsSection profile={profile} onChange={change} texts={texts} />
+        <SectionTitle title={t('enseigneFav.settingsSection')} />
+        <LigneInfo
+          icon="storefront-outline"
+          label={t('enseigneFav.settingsLabel')}
+          value={(() => {
+            const a = favoriteActions(enseigneFav);
+            return a.enseigne ? a.enseigne.name : t('express.pearlName');
+          })()}
+          onPress={() => setChoixEnseigne(true)}
+          last
+        />
         <RemindersSection />
         <InviteSection />
         <PrivacySection connected={!!(sync && sync.connected)} />
@@ -128,6 +143,17 @@ export default function SettingsScreen({ onClose }) {
           />
         </View>
       </ScrollView>
+      {choixEnseigne ? (
+        <EnseigneFavoriteSheet
+          value={enseigneFav}
+          t={t}
+          onPick={(id, mode) => {
+            setChoixEnseigne(false);
+            chooseEnseigne(id, mode);
+          }}
+          onClose={() => setChoixEnseigne(false)}
+        />
+      ) : null}
     </View>
   );
 }
