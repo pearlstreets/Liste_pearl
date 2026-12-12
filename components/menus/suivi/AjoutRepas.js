@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   Modal,
+  Animated,
   View,
   Text,
   TextInput,
@@ -20,6 +21,7 @@ import { C, Bouton, Segments, SERIF, TAILLES } from './kit';
 import { RAYON, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 const LIMITE = 30;
 
@@ -77,6 +79,8 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
     setProt('');
     onClose();
   };
+  // Toucher la poignée du haut ou glisser la fenêtre vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(fermer);
 
   const choisir = (r) => {
     onAjouter(
@@ -111,121 +115,127 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
       presentationStyle="pageSheet"
     >
       <SafeAreaView style={s.root} edges={['top', 'bottom']}>
-        <KeyboardAvoidingView
-          style={{ flex: 1 }}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
-          <View style={s.tete}>
-            <Text style={s.titre} numberOfLines={1}>
-              {t('suivi.ajouterRepas')}
-            </Text>
-            <TouchableOpacity
-              onPress={fermer}
-              accessibilityRole="button"
-              accessibilityLabel={t('suivi.fermer')}
-              style={s.fermer}
-            >
-              <Ionicons name="close" size={24} color={C.ink} />
-            </TouchableOpacity>
-          </View>
-          <Segments
-            style={{ marginHorizontal: TAILLES.marge, marginBottom: ESPACE.m }}
-            valeur={mode}
-            onChange={setMode}
-            options={[
-              { cle: 'recette', label: t('suivi.depuisRecettes') },
-              { cle: 'rapide', label: t('suivi.saisieRapide') },
-            ]}
-          />
-          {mode === 'recette' ? (
-            <View style={{ flex: 1 }}>
-              <View style={s.recherche}>
-                <Ionicons name="search" size={18} color={C.faint} style={{ marginRight: 8 }} />
-                <TextInput
-                  value={q}
-                  onChangeText={setQ}
-                  placeholder={t('suivi.chercherRecette')}
-                  placeholderTextColor={C.faint}
-                  style={s.champRecherche}
-                  autoFocus
-                  returnKeyType="search"
+        <Animated.View style={[{ flex: 1 }, glisser.style]}>
+          <ZoneFermer glisser={glisser} label={t('suivi.fermer')} style={s.zoneFermer} />
+          <KeyboardAvoidingView
+            style={{ flex: 1 }}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          >
+            <View style={s.tete}>
+              <Text style={s.titre} numberOfLines={1}>
+                {t('suivi.ajouterRepas')}
+              </Text>
+              <TouchableOpacity
+                onPress={fermer}
+                accessibilityRole="button"
+                accessibilityLabel={t('suivi.fermer')}
+                style={s.fermer}
+              >
+                <Ionicons name="close" size={24} color={C.ink} />
+              </TouchableOpacity>
+            </View>
+            <Segments
+              style={{ marginHorizontal: TAILLES.marge, marginBottom: ESPACE.m }}
+              valeur={mode}
+              onChange={setMode}
+              options={[
+                { cle: 'recette', label: t('suivi.depuisRecettes') },
+                { cle: 'rapide', label: t('suivi.saisieRapide') },
+              ]}
+            />
+            {mode === 'recette' ? (
+              <View style={{ flex: 1 }}>
+                <View style={s.recherche}>
+                  <Ionicons name="search" size={18} color={C.faint} style={{ marginRight: 8 }} />
+                  <TextInput
+                    value={q}
+                    onChangeText={setQ}
+                    placeholder={t('suivi.chercherRecette')}
+                    placeholderTextColor={C.faint}
+                    style={s.champRecherche}
+                    autoFocus
+                    returnKeyType="search"
+                  />
+                </View>
+                <FlatList
+                  data={resultats}
+                  keyExtractor={(r) => String(r.id)}
+                  keyboardShouldPersistTaps="handled"
+                  contentContainerStyle={{
+                    paddingHorizontal: TAILLES.marge,
+                    paddingBottom: ESPACE.xxl,
+                  }}
+                  ListEmptyComponent={
+                    <TexteEquilibre style={s.vide}>
+                      {q.trim().length < 2 ? t('suivi.rechercheAide') : t('suivi.aucuneRecette')}
+                    </TexteEquilibre>
+                  }
+                  renderItem={({ item }) => (
+                    <TouchableOpacity
+                      style={s.ligne}
+                      onPress={() => choisir(item)}
+                      accessibilityRole="button"
+                    >
+                      <View style={{ flex: 1 }}>
+                        <Text style={s.ligneTitre} numberOfLines={2}>
+                          {m.texts ? m.texts.recipeTitle(item.id) : item.id}
+                        </Text>
+                        <Text style={s.ligneSous} numberOfLines={1}>
+                          {t('suivi.kcalProt', {
+                            kcal: Math.round(Number(item.kcal) || 0),
+                            prot: Math.round(Number(item.protein) || 0),
+                          })}
+                        </Text>
+                      </View>
+                      <Ionicons name="add" size={22} color={C.ink} />
+                    </TouchableOpacity>
+                  )}
                 />
               </View>
-              <FlatList
-                data={resultats}
-                keyExtractor={(r) => String(r.id)}
-                keyboardShouldPersistTaps="handled"
-                contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xxl }}
-                ListEmptyComponent={
-                  <TexteEquilibre style={s.vide}>
-                    {q.trim().length < 2 ? t('suivi.rechercheAide') : t('suivi.aucuneRecette')}
-                  </TexteEquilibre>
-                }
-                renderItem={({ item }) => (
-                  <TouchableOpacity
-                    style={s.ligne}
-                    onPress={() => choisir(item)}
-                    accessibilityRole="button"
-                  >
-                    <View style={{ flex: 1 }}>
-                      <Text style={s.ligneTitre} numberOfLines={2}>
-                        {m.texts ? m.texts.recipeTitle(item.id) : item.id}
-                      </Text>
-                      <Text style={s.ligneSous} numberOfLines={1}>
-                        {t('suivi.kcalProt', {
-                          kcal: Math.round(Number(item.kcal) || 0),
-                          prot: Math.round(Number(item.protein) || 0),
-                        })}
-                      </Text>
-                    </View>
-                    <Ionicons name="add" size={22} color={C.ink} />
-                  </TouchableOpacity>
-                )}
-              />
-            </View>
-          ) : (
-            <View style={{ paddingHorizontal: TAILLES.marge }}>
-              <Text style={s.label}>{t('suivi.nomRepas')}</Text>
-              <TextInput
-                value={titre}
-                onChangeText={setTitre}
-                placeholder={t('suivi.repasLibre')}
-                placeholderTextColor={C.faint}
-                style={s.champ}
-              />
-              <View style={{ flexDirection: 'row' }}>
-                <View style={{ flex: 1, marginRight: ESPACE.m }}>
-                  <Text style={s.label}>{t('suivi.kcal')}</Text>
-                  <TextInput
-                    value={kcal}
-                    onChangeText={setKcal}
-                    keyboardType="number-pad"
-                    placeholder="500"
-                    placeholderTextColor={C.faint}
-                    style={s.champ}
-                  />
+            ) : (
+              <View style={{ paddingHorizontal: TAILLES.marge }}>
+                <Text style={s.label}>{t('suivi.nomRepas')}</Text>
+                <TextInput
+                  value={titre}
+                  onChangeText={setTitre}
+                  placeholder={t('suivi.repasLibre')}
+                  placeholderTextColor={C.faint}
+                  style={s.champ}
+                />
+                <View style={{ flexDirection: 'row' }}>
+                  <View style={{ flex: 1, marginRight: ESPACE.m }}>
+                    <Text style={s.label}>{t('suivi.kcal')}</Text>
+                    <TextInput
+                      value={kcal}
+                      onChangeText={setKcal}
+                      keyboardType="number-pad"
+                      placeholder="500"
+                      placeholderTextColor={C.faint}
+                      style={s.champ}
+                    />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.label}>{t('suivi.proteinesG')}</Text>
+                    <TextInput
+                      value={prot}
+                      onChangeText={setProt}
+                      keyboardType="decimal-pad"
+                      placeholder="25"
+                      placeholderTextColor={C.faint}
+                      style={s.champ}
+                    />
+                  </View>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={s.label}>{t('suivi.proteinesG')}</Text>
-                  <TextInput
-                    value={prot}
-                    onChangeText={setProt}
-                    keyboardType="decimal-pad"
-                    placeholder="25"
-                    placeholderTextColor={C.faint}
-                    style={s.champ}
-                  />
-                </View>
+                <Bouton
+                  label={t('suivi.ajouter')}
+                  onPress={valider}
+                  disabled={k <= 0}
+                  style={{ marginTop: ESPACE.m }}
+                />
               </View>
-              <Bouton
-                label={t('suivi.ajouter')}
-                onPress={valider}
-                disabled={k <= 0}
-                style={{ marginTop: ESPACE.m }}
-              />
-            </View>
-          )}
-        </KeyboardAvoidingView>
+            )}
+          </KeyboardAvoidingView>
+        </Animated.View>
       </SafeAreaView>
     </Modal>
   );
@@ -237,9 +247,10 @@ const s = creerStyles(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge,
-    paddingTop: ESPACE.m,
+    paddingTop: 4,
     paddingBottom: ESPACE.m,
   },
+  zoneFermer: { minHeight: 0, paddingTop: 8, paddingBottom: 0 },
   titre: { flex: 1, fontWeight: '700', fontSize: 24, color: C.ink },
   fermer: {
     width: TAILLES.icone,

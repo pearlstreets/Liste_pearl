@@ -16,6 +16,7 @@ import {
   Vibration,
   Linking,
   Modal,
+  Animated,
   ImageBackground,
   Pressable,
   AppState,
@@ -83,6 +84,7 @@ import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises'
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 // Exercices tenus avec UN seul haltère : la charge n'est pas « par haltère ».
 const ONE_DUMBBELL = [
@@ -474,6 +476,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [picker, setPicker] = useState(false);
   const [summary, setSummary] = useState(null);
   const [confirm, setConfirm] = useState(null);
+  // Poignée du haut : la toucher ou glisser l'écran vers le bas réduit la séance, comme la croix (la séance
+  // reste enregistrée). Même geste sur la fenêtre de confirmation du web (vaut « fermer », comme le retour).
+  const glisser = useGlisserPourFermer(onClose);
+  const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
   /** Confirmation : fenêtre maison sur le web (Alert y est muet, window.confirm peut être bloqué). */
   const ask = (title, text, buttons = []) => {
     if (Platform.OS !== 'web') return askNative(title, text, buttons);
@@ -944,9 +950,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   if (summary)
     return (
       <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
-        <View style={s.screen}>
+        <Animated.View style={[s.screen, glisser.style]}>
           <Summary result={summary} onClose={onClose} insets={insets} />
-        </View>
+          <ZoneFermer
+            glisser={glisser}
+            label={t('common.close')}
+            style={[s.zoneResume, { top: insets.top + 4 }]}
+          />
+        </Animated.View>
       </Modal>
     );
   if (!active) return null;
@@ -999,9 +1010,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
   return (
     <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
-      <View style={s.screen}>
+      <Animated.View style={[s.screen, glisser.style]}>
+        <ZoneFermer
+          glisser={glisser}
+          label={t('muscu.wk_minimize')}
+          style={[s.zoneHaut, { paddingTop: insets.top + 4 }]}
+        />
         {/* En-tête : fermer, progression par exercice, musique, menu */}
-        <View style={[s.header, { paddingTop: insets.top + 10 }]}>
+        <View style={s.header}>
           <IconBtn name="close" onPress={onClose} label={t('muscu.wk_minimize')} size={34} />
           <View style={s.headBars}>
             <ProgressSegments total={Math.max(1, exCount)} current={vcur ? vcur.i + 1 : exCount} />
@@ -1372,7 +1388,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           onRequestClose={() => setConfirm(null)}
         >
           <View style={s.cfBack}>
-            <View style={s.cfBox}>
+            <Animated.View style={[s.cfBox, glisserConfirm.style]}>
+              <ZoneFermer glisser={glisserConfirm} label={t('common.close')} style={s.cfZone} />
               <TexteEquilibre style={s.cfTitle}>{confirm ? confirm.title : ''}</TexteEquilibre>
               <TexteEquilibre style={s.cfText}>{confirm ? confirm.text : ''}</TexteEquilibre>
               <View style={s.cfBtns}>
@@ -1395,7 +1412,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </Pressable>
                 ))}
               </View>
-            </View>
+            </Animated.View>
           </View>
         </Modal>
 
@@ -1433,7 +1450,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             }}
           />
         ) : null}
-      </View>
+      </Animated.View>
     </Modal>
   );
 }
@@ -1595,6 +1612,12 @@ const s = creerStyles(() => ({
     padding: ESPACE.xl,
   },
   cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
+  // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
+  cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
+  // Poignée en haut de la séance : à la place des 10 pt au-dessus de l'en-tête (même hauteur au total).
+  zoneHaut: { minHeight: 0, paddingBottom: 2 },
+  // Poignée du bilan : posée dans l'espace vide au-dessus du titre, au centre.
+  zoneResume: { position: 'absolute', left: 72, right: 72 },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
   cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 20 },

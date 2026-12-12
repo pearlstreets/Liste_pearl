@@ -18,6 +18,7 @@ import { containRect, shouldDismissSwipe } from '../../lib/menus/photoUrls';
 import { T, TAILLES } from './theme';
 import useT from './useT';
 import { creerStyles } from '../ui/apparence';
+import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 
 function useNaturalSize(source) {
   const [size, setSize] = useState(null);
@@ -51,6 +52,8 @@ const PhotoViewer = memo(function PhotoViewer({ source, visible, onClose }) {
   const dy = useRef(new Animated.Value(0)).current;
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  // Poignée du haut : la toucher ou la glisser vers le bas ferme (même geste que partout ailleurs).
+  const glisser = useGlisserPourFermer(onClose);
 
   useEffect(() => {
     if (visible) dy.setValue(0);
@@ -95,30 +98,38 @@ const PhotoViewer = memo(function PhotoViewer({ source, visible, onClose }) {
           accessible={false}
           importantForAccessibility="no"
         />
-        <Animated.View
-          pointerEvents="box-none"
-          style={[StyleSheet.absoluteFill, { transform: [{ translateY: dy }] }]}
-        >
-          {/* La photo garde les touchers pour elle : seul un toucher hors de la photo ferme. */}
-          <Pressable
-            onPress={() => {}}
-            accessible={false}
-            style={{
-              position: 'absolute',
-              left: rect.x,
-              top: rect.y,
-              width: rect.width,
-              height: rect.height,
-            }}
+        <Animated.View pointerEvents="box-none" style={[StyleSheet.absoluteFill, glisser.style]}>
+          <Animated.View
+            pointerEvents="box-none"
+            style={[StyleSheet.absoluteFill, { transform: [{ translateY: dy }] }]}
           >
-            <Image
-              source={source}
-              resizeMode="contain"
-              style={{ width: rect.width, height: rect.height }}
-              accessibilityIgnoresInvertColors
-            />
-          </Pressable>
+            {/* La photo garde les touchers pour elle : seul un toucher hors de la photo ferme. */}
+            <Pressable
+              onPress={() => {}}
+              accessible={false}
+              style={{
+                position: 'absolute',
+                left: rect.x,
+                top: rect.y,
+                width: rect.width,
+                height: rect.height,
+              }}
+            >
+              <Image
+                source={source}
+                resizeMode="contain"
+                style={{ width: rect.width, height: rect.height }}
+                accessibilityIgnoresInvertColors
+              />
+            </Pressable>
+          </Animated.View>
         </Animated.View>
+        <ZoneFermer
+          glisser={glisser}
+          label={t('recipe.photoClose')}
+          poigneeStyle={s.poignee}
+          style={[s.zoneFermer, { top: insets.top + 4 }]}
+        />
         <TouchableOpacity
           onPress={onClose}
           activeOpacity={0.8}
@@ -139,6 +150,9 @@ export default PhotoViewer;
 const s = creerStyles(() => ({
   // Seul écran à fond sombre de l'onglet : la photo plein écran.
   backdrop: { backgroundColor: 'rgba(12,10,9,0.94)' },
+  // Zone du haut, centrée, loin du bouton de fermeture à droite ; barre claire sur le fond sombre.
+  zoneFermer: { position: 'absolute', left: 72, right: 72 },
+  poignee: { width: 44, height: 5, borderRadius: 2.5, backgroundColor: 'rgba(255,255,255,0.55)' },
   close: {
     position: 'absolute',
     width: TAILLES.icone,

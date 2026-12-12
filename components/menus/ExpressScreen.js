@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   DeviceEventEmitter,
   Keyboard,
+  Animated,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
@@ -35,25 +36,31 @@ import { allerA } from '../../app/onglets';
 import { trackMenusBasket } from '../../services/menusUsage';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { loadFavorite, saveFavorite } from '../../lib/menus/enseigneFavorite';
 const LOADING_MIN_MS = 1400; // l'écran « menu parfait » reste lisible même quand le calcul est immédiat
 
-function Header({ title, onBack, t, icon = 'close' }) {
+// Poignée du haut (glisser fourni, écrans à croix) : la toucher ou glisser l'écran vers le bas ferme,
+// comme la croix. Les étapes à flèche retour n'en ont pas (fermer y perdrait le menu en cours).
+function Header({ title, onBack, t, icon = 'close', glisser }) {
   return (
-    <View style={s.top}>
-      <TouchableOpacity
-        onPress={onBack}
-        style={s.x}
-        accessibilityRole="button"
-        accessibilityLabel={t(icon === 'close' ? 'common.close' : 'common.back')}
-      >
-        <Ionicons name={icon === 'close' ? 'close' : 'chevron-back'} size={26} color={T.ink} />
-      </TouchableOpacity>
-      <Text style={s.topTitle} numberOfLines={1}>
-        {title}
-      </Text>
-      <View style={s.x} />
-    </View>
+    <>
+      {glisser ? <ZoneFermer glisser={glisser} label={t('common.close')} style={s.zoneFermer} /> : null}
+      <View style={s.top}>
+        <TouchableOpacity
+          onPress={onBack}
+          style={s.x}
+          accessibilityRole="button"
+          accessibilityLabel={t(icon === 'close' ? 'common.close' : 'common.back')}
+        >
+          <Ionicons name={icon === 'close' ? 'close' : 'chevron-back'} size={26} color={T.ink} />
+        </TouchableOpacity>
+        <Text style={s.topTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <View style={s.x} />
+      </View>
+    </>
   );
 }
 
@@ -82,9 +89,10 @@ const Ask = memo(function Ask({ text, setText, onCompose, onClose, t, error }) {
   const req = useMemo(() => parseRequest(text), [text]);
   const chips = useMemo(() => understoodChips(req, t), [req, t]);
   const ok = text.trim().length > 0;
+  const glisser = useGlisserPourFermer(onClose);
   return (
-    <View style={s.root}>
-      <Header title={t('express.open')} onBack={onClose} t={t} />
+    <Animated.View style={[s.root, glisser.style]}>
+      <Header title={t('express.open')} onBack={onClose} t={t} glisser={glisser} />
       <ScrollView
         contentContainerStyle={s.scroll}
         keyboardShouldPersistTaps="handled"
@@ -150,7 +158,7 @@ const Ask = memo(function Ask({ text, setText, onCompose, onClose, t, error }) {
           style={[s.btn, s.btnNoir]}
         />
       </View>
-    </View>
+    </Animated.View>
   );
 });
 
@@ -278,6 +286,8 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
   const [fav, setFav] = useState(null); // enseigne favorite { id, mode } (même source que Courses)
   const [sent, setSent] = useState(false);
   const alive = useRef(true);
+  // Étape enseigne : la croix mène à la semaine (onDone), la poignée du haut fait pareil.
+  const glisserStore = useGlisserPourFermer(onDone);
   // Un seul comptage par enseigne et par parcours, même si on touche plusieurs boutons.
   const counted = useRef(new Set());
   const countBasket = useCallback(
@@ -549,8 +559,8 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
   if (step === 'store') {
     const list = enseignesFor(mode);
     return (
-      <View style={s.root}>
-        <Header title={t('express.storeTitle')} onBack={onDone} t={t} />
+      <Animated.View style={[s.root, glisserStore.style]}>
+        <Header title={t('express.storeTitle')} onBack={onDone} t={t} glisser={glisserStore} />
         <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
           <View style={s.seg}>
             {MODES.map((x) => (
@@ -589,7 +599,7 @@ export default function ExpressScreen({ onClose, onDone, navigation }) {
             />
           ))}
         </ScrollView>
-      </View>
+      </Animated.View>
     );
   }
 
@@ -764,6 +774,7 @@ const s = creerStyles(() => ({
     paddingTop: 8,
     paddingBottom: 4,
   },
+  zoneFermer: { minHeight: 20, paddingTop: 6, paddingBottom: 2 },
   topTitle: {
     flex: 1,
     textAlign: 'center',

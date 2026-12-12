@@ -1,6 +1,6 @@
 // Cuisine en lot : choisir de 2 à 5 recettes, voir la session, la suivre pas à pas, la reprendre.
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
   MIN_RECIPES,
@@ -24,6 +24,7 @@ import useT from './useT';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 
 const KIND_ICON = { four: 'flame', feu: 'bonfire-outline', repos: 'hourglass-outline' };
 
@@ -60,28 +61,33 @@ const Check = memo(function Check({ on, onPress, disabled, title, text, meta, ic
   );
 });
 
-function Header({ title, onClose, t }) {
+// Poignée du haut (glisser fourni) : la toucher ou glisser l'écran vers le bas ferme, comme la croix.
+function Header({ title, onClose, t, glisser }) {
   return (
-    <View style={s.top}>
-      <TouchableOpacity
-        onPress={onClose}
-        style={s.x}
-        accessibilityRole="button"
-        accessibilityLabel={t('common.close')}
-      >
-        <Ionicons name="close" size={26} color={T.ink} />
-      </TouchableOpacity>
-      <Text style={s.topTitle} numberOfLines={1}>
-        {title}
-      </Text>
-      <View style={s.x} />
-    </View>
+    <>
+      {glisser ? <ZoneFermer glisser={glisser} label={t('common.close')} style={s.zoneFermer} /> : null}
+      <View style={s.top}>
+        <TouchableOpacity
+          onPress={onClose}
+          style={s.x}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
+        >
+          <Ionicons name="close" size={26} color={T.ink} />
+        </TouchableOpacity>
+        <Text style={s.topTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <View style={s.x} />
+      </View>
+    </>
   );
 }
 
 function Chooser({ onClose }) {
   const t = useT();
   const m = useMenus();
+  const glisser = useGlisserPourFermer(onClose);
   const { plan, ingredients, profile, recipeById, texts } = m;
   const fromWeek = useMemo(() => planBatchMeals(plan, recipeById), [plan, recipeById]);
   const proposed = useMemo(() => {
@@ -140,8 +146,8 @@ function Chooser({ onClose }) {
   };
 
   return (
-    <View style={s.root}>
-      <Header title={t('batch.title')} onClose={onClose} t={t} />
+    <Animated.View style={[s.root, glisser.style]}>
+      <Header title={t('batch.title')} onClose={onClose} t={t} glisser={glisser} />
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         <TexteEquilibre style={s.intro}>{t('batch.intro', { min: MIN_RECIPES, max: MAX_RECIPES })}</TexteEquilibre>
         {fromWeek.length ? <Text style={s.section}>{t('batch.fromWeek')}</Text> : null}
@@ -159,13 +165,15 @@ function Chooser({ onClose }) {
           style={[s.btn, s.btnNoir]}
         />
       </View>
-    </View>
+    </Animated.View>
   );
 }
 
 function Session({ onClose, onOpenRecipe }) {
   const t = useT();
   const m = useMenus();
+  // Rien n'est perdu en fermant : la session est enregistrée et se reprend.
+  const glisser = useGlisserPourFermer(onClose);
   const { batch, plan, recipeById, ingredients, profile, texts, lang } = m;
   const today = toISO(new Date());
   const view = useMemo(
@@ -266,8 +274,8 @@ function Session({ onClose, onOpenRecipe }) {
 
   if (view.items.length === 0)
     return (
-      <View style={s.root}>
-        <Header title={t('batch.title')} onClose={onClose} t={t} />
+      <Animated.View style={[s.root, glisser.style]}>
+        <Header title={t('batch.title')} onClose={onClose} t={t} glisser={glisser} />
         <Empty icon="restaurant-outline" title={t('batch.goneTitle')} text={t('batch.goneText')} />
         <View style={s.bottom}>
           <PrimaryButton
@@ -276,7 +284,7 @@ function Session({ onClose, onOpenRecipe }) {
             style={[s.btn, s.btnNoir]}
           />
         </View>
-      </View>
+      </Animated.View>
     );
 
   if (following !== null)
@@ -296,8 +304,8 @@ function Session({ onClose, onOpenRecipe }) {
 
   const saved = view.sequentialMin - view.totalMin;
   return (
-    <View style={s.root}>
-      <Header title={t('batch.title')} onClose={onClose} t={t} />
+    <Animated.View style={[s.root, glisser.style]}>
+      <Header title={t('batch.title')} onClose={onClose} t={t} glisser={glisser} />
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         <View style={s.summary}>
           <Text style={s.summaryVal}>{timeText(view.totalMin)}</Text>
@@ -396,7 +404,7 @@ function Session({ onClose, onOpenRecipe }) {
           style={{ alignSelf: 'center', marginTop: 16 }}
         />
       </ScrollView>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -412,6 +420,7 @@ export default function BatchScreen({ onClose, onOpenRecipe }) {
 const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
   top: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 8 },
+  zoneFermer: { minHeight: 20, paddingTop: 6, paddingBottom: 2 },
   topTitle: {
     flex: 1,
     textAlign: 'center',
