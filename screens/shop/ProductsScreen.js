@@ -3,7 +3,7 @@ import { separerDoublons, cumulerQuantite, ajouterAuPanier, champsCommande } fro
 import { matchProduct, nameMatches, termesDeRecherche, SEUIL_SUR } from "../../lib/matchProduct";
 import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
 import { allerA } from "../../app/onglets";
-import CarteBoutique, { useInfosBoutiques } from "./CarteBoutique";
+import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
 import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet } from "./logiqueAcheter";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiques } from "../../lib/shopsCache";
@@ -817,7 +817,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   // Infos réelles des boutiques affichées (minimum de commande, modes), lues
   // au plus 4 à la fois et gardées 5 minutes (CarteBoutique).
   const idsAffiches = shopsAffiches.map(g => g.shopId).filter(id => id != null).map(String);
-  const infosShops = useInfosBoutiques(idsAffiches, visible);
+  const infosShops = useInfosCartesBoutiques(idsAffiches, visible && mode === "delivery");
 
   // Produits choisis dont la boutique est cochée (et le produit coché) : source
   // unique du pied, de « Voir tout » et de l'ajout au panier.

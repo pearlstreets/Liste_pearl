@@ -3,7 +3,7 @@
 // commande et frais. Une donnée inconnue n'est jamais affichée (pas de
 // « 0 € », pas de mode supposé).
 // Infos réelles (minimum, modes) : /users/company/<id>/details, lues au plus
-// 4 à la fois et gardées 5 minutes (lireInfosBoutiqueMemo, useInfosBoutiques).
+// 4 à la fois et gardées 5 minutes (lireInfosBoutiqueMemo, useInfosCartesBoutiques).
 import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +42,7 @@ function infosConnues(ids) {
  * { [id]: infos } des boutiques demandées, lues quand `actif` (segment visible).
  * Chaque id n'est lu qu'une fois par montage ; aucune mise à jour après démontage.
  */
-export function useInfosBoutiques(ids, actif = true) {
+export function useInfosCartesBoutiques(ids, actif = true) {
   const cle = (Array.isArray(ids) ? ids : []).filter((id) => id != null && id !== '').map(String).join(',');
   const [infos, setInfos] = React.useState(() => infosConnues(cle ? cle.split(',') : []));
   const demandes = React.useRef(new Set());

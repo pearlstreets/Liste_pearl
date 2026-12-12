@@ -22,7 +22,7 @@ import { sousCategorie } from "../../lib/sousCategorie";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { allerA } from "../../app/onglets";
-import CarteBoutique, { useInfosBoutiques } from "./CarteBoutique";
+import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
 import { filtrerBoutiques, modesConnus } from "./logiqueAcheter";
 
 
@@ -294,7 +294,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const idsAInformer = filtreMode
     ? (Array.isArray(shops) ? shops : []).map((s) => s && s.id).filter((id) => id != null).map(String).join(',')
     : idsVus;
-  const infosShops = useInfosBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
+  const infosShops = useInfosCartesBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
   const modes = modesConnus(infosShops);
   // Favoris en tête, ordre d'origine gardé (tri stable), comme Comparer.
   const filteredShops = filtrerBoutiques(shops, { recherche: shopSearch, favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
