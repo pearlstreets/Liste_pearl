@@ -12,6 +12,7 @@ import ProgramPanel from './muscu/ProgramPanel';
 import ProgressPanel from './muscu/ProgressPanel';
 import WeekPanel from './muscu/WeekPanel';
 import WorkoutScreen from './muscu/WorkoutScreen';
+import ExerciseDetail from './muscu/ExerciseDetail';
 import BarreDemander from './demander/BarreDemander';
 import SelecteurPersonne from './personnes/SelecteurPersonne';
 import usePersonnes, { PERSONNE_REINIT } from './personnes/usePersonnes';
@@ -181,7 +182,7 @@ function Hub({ settingsTick, p }) {
   );
 }
 
-export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
+export default function MuscuScreen({ onOpenRecipe, settingsTick, exoAOuvrir = null, onFermerExo }) {
   const p = usePersonnes();
   // Réinitialisation d'une personne (réglages) : la section repart de zéro, sans rien de l'ancienne en mémoire.
   const [epoque, setEpoque] = useState(0);
@@ -201,6 +202,8 @@ export default function MuscuScreen({ onOpenRecipe, settingsTick }) {
     >
       <KeyboardDoneBar />
       <Hub settingsTick={settingsTick} p={p} />
+      {/* Exercice demandé par la recherche globale : sa fiche s'ouvre par-dessus Muscu. */}
+      <ExerciseDetail exId={exoAOuvrir} visible={!!exoAOuvrir} onClose={() => onFermerExo && onFermerExo()} />
       <AskHost />
     </MuscuProvider>
   );

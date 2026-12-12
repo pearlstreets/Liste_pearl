@@ -39,6 +39,8 @@ import TableauSuivi from './suivi/TableauSuivi';
 import { loadMuscu, loadMuscuProgram } from '../../lib/menus/storage';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
+import { prendreFiche, surFicheDemandee } from '../../lib/rechercheGlobale';
+import { prendreRecetteAOuvrir, EVENEMENT_RECETTE } from '../../services/pushToucher';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import SqueletteAccueilMenus from '../ui/squelettes/SqueletteAccueilMenus';
 import { creerStyles } from '../ui/apparence';
@@ -134,6 +136,46 @@ function Inner({ navigation }) {
     return onMenuReminderOpen(ouvrir);
   }, [ready, onboarded, recipeById]);
 
+  // Fiche demandée par la recherche globale (recette ou exercice) ou par un lien pearl-list://recette/<id>.
+  const ficheGardee = useRef(0);
+  const [exoAOuvrir, setExoAOuvrir] = useState(null);
+  useEffect(() => {
+    if (!ready || !onboarded) return undefined;
+    const idRecette = (id) => {
+      if (id === undefined || id === null) return null;
+      if (recipeById.has(id)) return id;
+      const n = Number(id);
+      if (Number.isFinite(n) && recipeById.has(n)) return n;
+      const str = String(id);
+      return recipeById.has(str) ? str : null;
+    };
+    const ouvrir = () => {
+      const f = prendreFiche();
+      if (f && f.type === 'exercice') {
+        ficheGardee.current = Date.now() + 1500;
+        tabChoisi.current = true;
+        setStack([]);
+        setTab('muscu');
+        setExoAOuvrir(f.id);
+        return;
+      }
+      const id = idRecette(f ? f.id : prendreRecetteAOuvrir());
+      if (id === null) return;
+      ficheGardee.current = Date.now() + 1500;
+      tabChoisi.current = true;
+      setDiscoverGroup(null);
+      setTab('discover');
+      setStack([{ type: 'recipe', id }]);
+    };
+    ouvrir();
+    const fin = surFicheDemandee(ouvrir);
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, ouvrir);
+    return () => {
+      fin();
+      sub.remove();
+    };
+  }, [ready, onboarded, recipeById]);
+
   // Séance de muscu en cours au lancement : l'onglet Muscu s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
@@ -178,6 +220,8 @@ function Inner({ navigation }) {
     const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => {
       const x = e && e.tab;
       if (![...TABS, 'today'].includes(x)) return;
+      // Une fiche (recette, exercice) vient d'être ouverte par la recherche ou un lien : ne pas la refermer.
+      if (Date.now() < ficheGardee.current) return;
       tabChoisi.current = true;
       setStack([]);
       setDiscoverGroup(null);
@@ -327,7 +371,12 @@ function Inner({ navigation }) {
           />
         ) : null}
         {tab === 'muscu' ? (
-          <MuscuScreen onOpenRecipe={openRecipe} settingsTick={muscuSettings} />
+          <MuscuScreen
+            onOpenRecipe={openRecipe}
+            settingsTick={muscuSettings}
+            exoAOuvrir={exoAOuvrir}
+            onFermerExo={() => setExoAOuvrir(null)}
+          />
         ) : null}
       </View>
 
