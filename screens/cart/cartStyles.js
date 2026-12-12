@@ -72,6 +72,8 @@ export const cartStyles = creerStyles(() => ({
   sheetBackdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   sheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, ...THEME.shadow, borderWidth: 1, borderColor: THEME.border },
   sheetGrabber: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 8, marginBottom: 4 },
+  // Zone « toucher / glisser pour fermer » autour de la poignée : marges négatives = même espacement qu'avant.
+  sheetZoneFermer: { marginTop: -8, marginBottom: -8 },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 12 },
   sheetTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, letterSpacing: -0.2 },
   sheetTitleRow: { flexDirection: 'row', alignItems: 'center', flex: 1 },

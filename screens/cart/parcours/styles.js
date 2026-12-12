@@ -92,6 +92,8 @@ export const ps = creerStyles(() => ({
   fond: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   feuille: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '86%' },
   poignee: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 8 },
+  // Zone « toucher / glisser pour fermer » autour de la poignée : même espacement qu'avant.
+  zoneFermer: { marginTop: -8, marginBottom: -8 },
   feuilleHead: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 8 },
   feuilleTitre: { flex: 1, fontWeight: '700', fontSize: 21, color: THEME.ink },
   fermer: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center' },

@@ -5,7 +5,8 @@ import { DELIVERY_STATUS } from "../../../services/delivery";
 import LiveDeliveryMap from "../../../components/LiveDeliveryMap";
 import { DeviceEventEmitter, Linking } from 'react-native';
 import Modal from '../../../components/DeuxEcrans';
-import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
@@ -25,9 +26,13 @@ import { allerA } from "../../../app/onglets";
 // annulation) et fenêtre « Recommander », au même niveau.
 // Numéro du livreur gardé pour l'appel (chiffres et « + » seulement).
 const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
+// Zone « toucher / glisser pour fermer » autour de la poignée : même espacement qu'avant.
+const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
   const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  // Feuille « Recommander » : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
+  const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
   return (
     <>
       {/* Order Detail Full Page Modal */}
@@ -365,8 +370,8 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
       {/* Modal sélection recommander — AU MÊME NIVEAU */}
       <Modal onRequestClose={() => setReorderVisible(false)} visible={reorderVisible} animationType="slide" transparent={true}>
         <View style={profStyles.sheetBackdrop}>
-          <View style={profStyles.sheet}>
-            <View style={profStyles.sheetGrabber} />
+          <Animated.View style={[profStyles.sheet, glisserRecommander.style]}>
+            <ZoneFermer glisser={glisserRecommander} label={t('profile.close', 'Fermer')} poigneeStyle={profStyles.sheetGrabber} style={ZONE_FERMER} />
             <View style={profStyles.sheetHeader}>
               <Text style={profStyles.sheetTitle}>{t('profile.reorder', 'Recommander')}</Text>
               <View style={{flexDirection:'row', alignItems:'center'}}>
@@ -444,7 +449,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 <Text style={profStyles.cancelBtnTxt} numberOfLines={1}>{t('profile.cancel')}</Text>
               </TouchableOpacity>
             </View>
-          </View>
+          </Animated.View>
         </View>
       </Modal>
     </>

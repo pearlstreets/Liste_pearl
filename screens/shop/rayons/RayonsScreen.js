@@ -13,6 +13,7 @@ import {
   ScrollView,
   ActivityIndicator,
   StyleSheet,
+  Animated,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +26,7 @@ import { sousCategorie } from '../../../lib/sousCategorie';
 import { optionEpuisee } from '../../../lib/variantes';
 import BoutonPanierFlottant from '../../cart/parcours/BoutonPanierFlottant';
 import { SqueletteRayons } from '../../../components/ui/squelettes/Acheter';
+import { useGlisserPourFermer, ZoneFermer } from '../../../components/ui/GlisserPourFermer';
 import {
   listerRayons,
   filtrerParRayon,
@@ -70,6 +72,8 @@ export default function RayonsScreen({
   const [puce, setPuce] = React.useState(puceInitiale);
   const [enCours, setEnCours] = React.useState(null); // cle du produit dont on lit les options
   const [choix, setChoix] = React.useState(null); // { produit, options }
+  // Feuille du choix d'option : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
+  const glisserChoix = useGlisserPourFermer(() => setChoix(null));
 
   const rayons = React.useMemo(() => listerRayons(produits), [produits]);
 
@@ -372,7 +376,8 @@ export default function RayonsScreen({
             onPress={() => setChoix(null)}
             accessibilityLabel={t('profile.close', 'Fermer')}
           />
-          <View style={[st.feuille, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+          <Animated.View style={[st.feuille, { paddingBottom: Math.max(insets.bottom, 12) }, glisserChoix.style]}>
+            <ZoneFermer glisser={glisserChoix} label={t('profile.close', 'Fermer')} style={st.zoneFermer} />
             <Text style={st.feuilleTitre} numberOfLines={2}>
               {choix.produit.name}
             </Text>
@@ -402,7 +407,7 @@ export default function RayonsScreen({
                 );
               })}
             </ScrollView>
-          </View>
+          </Animated.View>
         </View>
       ) : null}
     </SafeAreaView>
@@ -557,6 +562,8 @@ const st = creerStyles(() => ({
     paddingHorizontal: TAILLES.marge,
     paddingTop: 16,
   },
+  // Poignée « toucher / glisser pour fermer » sur toute la largeur, en haut de la feuille.
+  zoneFermer: { marginTop: -16, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   feuilleTitre: { fontWeight: '700', fontSize: 19, color: THEME.ink },
   option: {
     flexDirection: 'row',
