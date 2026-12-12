@@ -101,6 +101,21 @@ describe('economieSemaine', () => {
     expect(r.coutParPers).toBe(3);
   });
 
+  test('reste : même coût total que le budget (prix × cookPersons du repas source)', () => {
+    // lundi soir pour 2 à 6 €/pers., reste mardi midi pour 2 : le budget achète 4 portions au lundi (cookPersons 4)
+    const r = economieSemaine({
+      meals: [
+        repas('0-soir', { persons: 2, cookPersons: 4 }),
+        repas('1-midi', { persons: 2, leftoverOf: '0-soir' }),
+      ],
+      costs: { '0-soir': 6, '1-midi': 6 },
+    });
+    // coût total 6 × 4 = 24 € (comme le budget), gain 15 × 4 − 24 = 36
+    expect(r.portions).toBe(4);
+    expect(r.coutParPers).toBe(6);
+    expect(r.economie).toBe(36);
+  });
+
   test('convives propres à chaque repas', () => {
     const r = economieSemaine({
       meals: [repas('0-midi', { persons: 1 }), repas('0-soir', { persons: 3 })],
