@@ -7,10 +7,14 @@
     "profile": "Профиль",
     "shops": "Магазины",
     "menus": "Меню",
-    "acheter": "Покупки"
+    "acheter": "Покупки",
+    "muscu": "Фитнес"
   },
   "acheter": {
     "comparer": "Сравнить"
+  },
+  "achats": {
+    "panier": "Корзина"
   },
   "listScreen": {
     "scan": "Сканировать",

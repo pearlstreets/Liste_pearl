@@ -7,10 +7,14 @@
     "profile": "Profilo",
     "shops": "Negozi",
     "menus": "Menu",
-    "acheter": "Acquista"
+    "acheter": "Acquista",
+    "muscu": "Fitness"
   },
   "acheter": {
     "comparer": "Confronta"
+  },
+  "achats": {
+    "panier": "Carrello"
   },
   "listScreen": {
     "scan": "Scansionare",

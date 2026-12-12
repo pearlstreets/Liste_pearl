@@ -7,14 +7,15 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "../components/ui/IoniconsSens";
 import MenusScreen from "../components/menus/MenusScreen";
+import MuscuOnglet from "../components/menus/MuscuOnglet";
+import { MenusPartage } from "../components/menus/MenusPartage";
 import TabLabel from "../components/menus/TabLabel";
 import { THEME } from "../components/commun/theme";
 import { MARCHE } from "../components/ui/marche";
 import { SOMBRE } from "../components/ui/apparence";
 import { KEY_CART } from "../lib/constants";
 import AcheterScreen from "../screens/shop/AcheterScreen";
-import { ROUTE_ACHETER, ANCIENNES_ROUTES } from "./onglets";
-import CartScreen from "../screens/cart/CartScreen";
+import { ROUTE_ACHETER, ANCIENNES_ROUTES, routeurOnglets, compterPanier } from "./onglets";
 import ListScreen from "../screens/list/ListScreen";
 import FakeProfileScreen from "../screens/profile/ProfileScreen";
 import FiletErreur from "../components/ui/FiletErreur";
@@ -26,21 +27,22 @@ const avecFilet = (Ecran) => function EcranProtege(props) {
   return <FiletErreur><Ecran {...props} /></FiletErreur>;
 };
 const ListeProtegee = avecFilet(ListScreen);
-const AcheterProtege = avecFilet(AcheterScreen);
 const MenusProtege = avecFilet(MenusScreen);
-// Panier et Profil reçoivent des props du navigateur : mémorisés, ils ne sont
-// plus redessinés à chaque rendu du navigateur (badge du panier qui change),
-// seulement quand isAuth ou onLogout changent.
-const PanierProtege = React.memo(function PanierProtege({ isAuth }) {
-  return <FiletErreur><CartScreen isAuth={isAuth} /></FiletErreur>;
+const MuscuProtege = avecFilet(MuscuOnglet);
+// Acheter (avec le Panier) et Profil reçoivent des props du navigateur :
+// mémorisés, ils ne sont redessinés que quand ces props changent.
+const AcheterProtege = React.memo(function AcheterProtege({ isAuth, cartCount }) {
+  return <FiletErreur><AcheterScreen isAuth={isAuth} cartCount={cartCount} /></FiletErreur>;
 });
 const ProfilProtege = React.memo(function ProfilProtege({ onLogout, isAuth }) {
   return <FiletErreur><FakeProfileScreen onLogout={onLogout} isAuth={isAuth} /></FiletErreur>;
 });
 
-// Anciens onglets 'products' et 'shops' : écrans cachés de la barre, qui ouvrent
-// aussitôt Acheter sur le bon segment (navigate('products') et navigate('shops')
-// marchent toujours, comme le reste des paramètres passés).
+// Anciens onglets 'products', 'shops' et 'cart' : écrans cachés de la barre.
+// navigate('products' | 'shops' | 'cart', params) est réécrit par le routeur des
+// onglets vers Acheter et son segment (routeurOnglets, app/onglets.js) ; ces
+// écrans ne servent plus qu'à un état de navigation restauré qui les affiche :
+// ils ouvrent aussitôt Acheter sur le bon segment, paramètres compris.
 const redirection = (segment) => function AncienOnglet({ navigation, route }) {
   useFocusEffect(React.useCallback(() => {
     try { navigation.navigate(ROUTE_ACHETER, { ...(route.params || {}), segment, n: Date.now() }); } catch {}
@@ -49,6 +51,7 @@ const redirection = (segment) => function AncienOnglet({ navigation, route }) {
 };
 const AncienProduits = redirection(ANCIENNES_ROUTES.products);
 const AncienneBoutiques = redirection(ANCIENNES_ROUTES.shops);
+const AncienPanier = redirection(ANCIENNES_ROUTES.cart);
 const CACHE = { headerShown: false, tabBarButton: () => null, tabBarItemStyle: { display: 'none' } };
 
 export default function MainNavigator({ onLogout, isAuth }) {
@@ -56,15 +59,14 @@ export default function MainNavigator({ onLogout, isAuth }) {
   // Barre du bas : la zone sûre est comptée UNE seule fois (ni marge fixe en plus, ni bouton sous la barre système).
   const insetBas = Math.max(useSafeAreaInsets().bottom, 8);
 
-  // Compteur du panier pour le badge de l'onglet Panier (source : KEY_CART).
+  // Compteur du panier pour le badge de l'onglet Acheter et son segment Panier (source : KEY_CART).
   const [cartCount, setCartCount] = React.useState(0);
   React.useEffect(() => {
     let mounted = true;
     const load = async () => {
       try {
         const raw = await AsyncStorage.getItem(KEY_CART);
-        const arr = raw ? JSON.parse(raw) : [];
-        const n = Array.isArray(arr) ? arr.reduce((s, it) => s + Number(it.qty || 1), 0) : 0;
+        const n = raw ? compterPanier(raw) : 0;
         if (mounted) setCartCount(n);
       } catch (e) { if (mounted) setCartCount(0); }
     };
@@ -83,7 +85,7 @@ export default function MainNavigator({ onLogout, isAuth }) {
     // Optimiseur = comparaison de prix (icône distincte du Panier)
     "menus": { focused: "restaurant", unfocused: "restaurant-outline" },
     "acheter": { focused: "storefront",      unfocused: "storefront-outline" },
-    "cart":   { focused: "bag-handle",     unfocused: "bag-handle-outline" }
+    "muscu": { focused: "barbell", unfocused: "barbell-outline" }
   };
 
   const getTabName = (key) => {
@@ -91,6 +93,7 @@ export default function MainNavigator({ onLogout, isAuth }) {
       myList: t('tabs.myList'),
       menus: t('tabs.menus'),
       acheter: t('tabs.acheter'),
+      muscu: t('tabs.muscu'),
       cart: t('tabs.cart'),
       profile: t('tabs.profile')
     };
@@ -98,9 +101,12 @@ export default function MainNavigator({ onLogout, isAuth }) {
   };
 
   return (
+    <MenusPartage>
     <Tab.Navigator
       // Retour Android : onglet précédent, plus toujours Ma Liste.
       backBehavior="history"
+      // Anciens onglets (Panier, Produits, Boutiques) : Acheter et son segment, sans détour par l'historique.
+      UNSTABLE_router={routeurOnglets}
       screenOptions={({ route }) => ({
         headerShown: true,
         headerTitleAlign: "center",
@@ -134,12 +140,14 @@ export default function MainNavigator({ onLogout, isAuth }) {
       })}
     >
       <Tab.Screen name="myList" component={ListeProtegee} options={{ headerShown: false }} />
-      <Tab.Screen name="cart" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <PanierProtege isAuth={isAuth} />}</Tab.Screen>
-      <Tab.Screen name="acheter" component={AcheterProtege} options={{ headerShown: false }} />
+      <Tab.Screen name="acheter" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <AcheterProtege isAuth={isAuth} cartCount={cartCount} />}</Tab.Screen>
       <Tab.Screen name="menus" component={MenusProtege} options={{ headerShown: false }} />
+      <Tab.Screen name="muscu" component={MuscuProtege} options={{ headerShown: false }} />
       <Tab.Screen name="profile" options={{ headerShown: false }}>{() => <ProfilProtege onLogout={onLogout} isAuth={isAuth} />}</Tab.Screen>
       <Tab.Screen name="products" component={AncienProduits} options={CACHE} />
       <Tab.Screen name="shops" component={AncienneBoutiques} options={CACHE} />
+      <Tab.Screen name="cart" component={AncienPanier} options={CACHE} />
     </Tab.Navigator>
+    </MenusPartage>
   );
 }

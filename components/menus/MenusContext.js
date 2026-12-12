@@ -114,6 +114,8 @@ import {
 
 const Ctx = createContext(null);
 export const useMenus = () => useContext(Ctx);
+// Contexte lui-même : relayé par MenusPartage aux onglets Menus et Muscu (un seul fournisseur pour les deux).
+export const MenusContexte = Ctx;
 // Durée maximale d'attente du préchargement des recettes avant d'afficher les Menus (les textes se chargent à la demande).
 const DATA_READY_MAX_MS = 1500;
 

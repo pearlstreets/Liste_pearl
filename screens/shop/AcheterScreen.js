@@ -7,31 +7,58 @@ import Modal from "../../components/DeuxEcrans";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
-import { SEGMENT_COMPARER, SEGMENT_BOUTIQUES } from "../../app/onglets";
+import { SEGMENT_COMPARER, SEGMENT_BOUTIQUES, SEGMENT_PANIER, segmentValable } from "../../app/onglets";
 import { peekShops, loadShops } from "../../lib/shopsCache";
 import { requestOpenShop } from "../../lib/openShop";
 import ProductsScreen from "./ProductsScreen";
 import ShopsScreen from "./ShopsScreen";
 import FavoritesScreen from "./FavoritesScreen";
 import RayonsScreen from "./rayons/RayonsScreen";
+import CartScreen from "../cart/CartScreen";
+import FocusDuSegment from "./FocusDuSegment";
+import FiletErreur from "../../components/ui/FiletErreur";
 import { creerStyles } from '../../components/ui/apparence';
 
-// Onglet « Acheter » : segment « Comparer ma liste » (ancien onglet Produits) /
-// « Boutiques » (ancien onglet Boutiques). Les deux écrans restent montés, seul
-// celui du segment choisi est affiché : PRODUCTS_RESET et l'ouverture d'une
-// boutique depuis Menus (lib/openShop) continuent d'arriver à l'écran visé.
+// Onglet « Acheter » : segments « Boutiques » (ancien onglet Boutiques),
+// « Comparer ma liste » (ancien onglet Produits) et « Panier » (ancien onglet
+// Panier). Les écrans restent montés, seul celui du segment choisi est affiché :
+// PRODUCTS_RESET et l'ouverture d'une boutique depuis Menus (lib/openShop)
+// continuent d'arriver à l'écran visé. Le Panier n'est monté qu'à sa première
+// ouverture (reprise d'un paiement en attente au montage, écran lourd), puis
+// gardé : la sélection de l'utilisateur survit au changement de segment.
 // Le cœur en haut ouvre les Favoris.
 
 // Demande d'ouverture des Favoris arrivée avant le montage de l'onglet.
 let favorisEnAttente = false;
 DeviceEventEmitter.addListener('OUVRIR_FAVORIS', () => { favorisEnAttente = true; });
+// « Mes commandes » demandé par le Profil (navigate('cart') puis l'évènement
+// 350 ms après) : si le Panier n'était pas encore monté, l'évènement est rejoué
+// juste après son montage (sinon l'écouteur du Panier l'a déjà reçu).
+const EVT_MES_COMMANDES = 'OUVRIR_MES_COMMANDES';
+let commandesEnAttente = false;
+DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = true; });
+function RejouerMesCommandes() {
+  React.useEffect(() => {
+    // Écouteur d'abord : il passe après celui du module, la demande rejouée ne reste pas en attente.
+    const sub = DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = false; });
+    if (commandesEnAttente) {
+      try { DeviceEventEmitter.emit(EVT_MES_COMMANDES); } catch {}
+      commandesEnAttente = false;
+    }
+    return () => sub.remove();
+  }, []);
+  return null;
+}
 
-const AcheterScreen = () => {
+const AcheterScreen = ({ isAuth, cartCount }) => {
   const { t } = useTranslation();
   const route = useRoute();
   const demande = route && route.params ? route.params.segment : undefined;
   const nonce = route && route.params ? route.params.n : undefined;
-  const [segment, setSegment] = React.useState(demande === SEGMENT_BOUTIQUES ? SEGMENT_BOUTIQUES : SEGMENT_COMPARER);
+  const [segment, setSegment] = React.useState(segmentValable(demande, SEGMENT_COMPARER));
+  // Panier monté à sa première ouverture, puis gardé.
+  const [panierMonte, setPanierMonte] = React.useState(segment === SEGMENT_PANIER);
+  if (segment === SEGMENT_PANIER && !panierMonte) setPanierMonte(true);
   const [favVisible, setFavVisible] = React.useState(false);
   // Écran « Rayons » (recherche dans les produits des boutiques proches).
   const [rayonsVisible, setRayonsVisible] = React.useState(false);
@@ -39,9 +66,9 @@ const AcheterScreen = () => {
   // Incrémenté à la fermeture des Favoris : les deux écrans relisent leurs favoris.
   const [favTick, setFavTick] = React.useState(0);
 
-  // navigate('acheter', { segment }) ou ancienne route 'products' / 'shops'.
+  // navigate('acheter', { segment }) ou ancienne route 'products' / 'shops' / 'cart'.
   React.useEffect(() => {
-    if (demande === SEGMENT_COMPARER || demande === SEGMENT_BOUTIQUES) setSegment(demande);
+    if (segmentValable(demande, null)) setSegment(demande);
   }, [demande, nonce]);
 
   const fermerFavoris = () => { setFavVisible(false); setFavTick((n) => n + 1); };
@@ -69,16 +96,20 @@ const AcheterScreen = () => {
     return () => sub.remove();
   }, []);
 
+  // Trois segments et deux boutons sur une ligne : l'icône n'est montrée que sur
+  // le segment choisi, le libellé rétrécit un peu si besoin (13 langues).
   const Bouton = ({ valeur, icone, libelle }) => {
     const on = segment === valeur;
     return (
       <TouchableOpacity activeOpacity={0.8} onPress={() => setSegment(valeur)} style={[styles.segBtn, on && styles.segBtnOn]}
         accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={libelle}>
-        <Ionicons name={on ? icone : `${icone}-outline`} size={16} color={on ? MARCHE.surAccent : THEME.muted} />
-        <Text style={[styles.segTxt, on && styles.segTxtOn]} numberOfLines={1}>{libelle}</Text>
+        {on ? <Ionicons name={icone} size={16} color={MARCHE.surAccent} style={styles.segIcone} /> : null}
+        <Text style={[styles.segTxt, on && styles.segTxtOn]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{libelle}</Text>
       </TouchableOpacity>
     );
   };
+  const nbPanier = Number(cartCount) > 0 ? Number(cartCount) : 0;
+  const libellePanier = nbPanier > 0 ? `${t('achats.panier')} (${nbPanier})` : t('achats.panier');
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -86,6 +117,7 @@ const AcheterScreen = () => {
         <View style={styles.segment}>
           <Bouton valeur={SEGMENT_BOUTIQUES} icone="storefront" libelle={t('tabs.shops')} />
           <Bouton valeur={SEGMENT_COMPARER} icone="pricetags" libelle={t('acheter.comparer')} />
+          <Bouton valeur={SEGMENT_PANIER} icone="bag-handle" libelle={libellePanier} />
         </View>
         <TouchableOpacity onPress={() => setRayonsVisible(true)} style={styles.favBtn}
           accessibilityRole="button" accessibilityLabel={t('rayons.titre')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
@@ -102,6 +134,16 @@ const AcheterScreen = () => {
       <View style={[styles.pane, segment !== SEGMENT_BOUTIQUES && styles.cache]}>
         <ShopsScreen integre actif={segment === SEGMENT_BOUTIQUES} favTick={favTick} />
       </View>
+      {panierMonte ? (
+        <View style={[styles.pane, segment !== SEGMENT_PANIER && styles.cache]}>
+          <FiletErreur>
+            <FocusDuSegment actif={segment === SEGMENT_PANIER}>
+              <CartScreen integre isAuth={isAuth} />
+            </FocusDuSegment>
+          </FiletErreur>
+          <RejouerMesCommandes />
+        </View>
+      ) : null}
       {favVisible ? (
         <Modal visible animationType="slide" onRequestClose={fermerFavoris}>
           <FavoritesScreen onClose={fermerFavoris} onOpenShop={ouvrirBoutiqueFavorite} />
@@ -123,9 +165,10 @@ const styles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
   segment: { flex: 1, flexDirection: 'row', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.segment, padding: 4 },
-  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 8 },
+  segBtn: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 8 },
   segBtnOn: { backgroundColor: MARCHE.accent },
-  segTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 8, flexShrink: 1 },
+  segTxt: { ...TYPO.boutonPetit, color: THEME.muted, flexShrink: 1 },
+  segIcone: { marginRight: 6 },
   segTxtOn: { color: MARCHE.surAccent },
   favBtn: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginLeft: 12 },
   pane: { flex: 1 },

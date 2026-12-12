@@ -88,7 +88,8 @@ const CGV_VERSION = '1';
 
 const SEARCH_MAP = require('../../data/search-map.json');
 
-const CartScreen = ({ isAuth }) => {
+// integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
+const CartScreen = ({ isAuth, integre = false }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice } = useCurrency();
   const navigation = useNavigation();
@@ -1365,7 +1366,7 @@ const CartScreen = ({ isAuth }) => {
       <View style={cartStyles.screen}>
         {/* Premier enfant dans les deux rendus : l'écran Rayons reste ouvert quand le panier se remplit. */}
         {fenetreRayons}
-        <SafeAreaView style={cartStyles.screen} edges={['top']}>
+        <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
           <View style={cartStyles.header}>
             {/* Squelette : hauteur de la ligne titre + poubelle du panier rempli. */}
             <View style={!panierLu && vue === 'panier' ? { minHeight: TAILLES.icone, justifyContent: 'center' } : null}>
@@ -1531,7 +1532,7 @@ const CartScreen = ({ isAuth }) => {
   return (
     <View style={cartStyles.screen}>
     {fenetreRayons}
-    <SafeAreaView style={cartStyles.screen} edges={['top']}>
+    <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
       {/* Header avec titre + poubelle */}
       <View style={cartStyles.header}>
         <View style={cartStyles.headerRow}>

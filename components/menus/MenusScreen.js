@@ -13,9 +13,9 @@ import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { T, TAILLES } from './theme';
 import { ErrorBox } from './ui';
-import { MenusProvider, useMenus } from './MenusContext';
+import { useMenus } from './MenusContext';
+import { AvecMenus } from './MenusPartage';
 import useT from './useT';
-import { PopupFormulesHost } from './pearlOne/PopupFormules';
 import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
 import Accueil from './Accueil';
@@ -29,7 +29,6 @@ import RecipeEditScreen from './RecipeEditScreen';
 import SettingsScreen from './SettingsScreen';
 import SharedWeekScreen from './SharedWeekScreen';
 import MonthScreen from './MonthScreen';
-import MuscuScreen from './MuscuScreen';
 import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
@@ -42,9 +41,10 @@ import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import SqueletteAccueilMenus from '../ui/squelettes/SqueletteAccueilMenus';
 import { creerStyles } from '../ui/apparence';
+import { ROUTE_MUSCU } from '../../app/onglets';
 
-// Ordre du segment : Ma semaine, Recettes, Courses, Muscu.
-const TABS = ['week', 'discover', 'shop', 'muscu'];
+// Ordre du segment : Ma semaine, Recettes, Courses. Muscu a son propre onglet en bas (à droite de Menus).
+const TABS = ['week', 'discover', 'shop'];
 // Marge latérale de la barre d'onglets (le contenu garde TAILLES.marge).
 const MARGE_BARRE = 10;
 // Fiche Muscu remplie : « Aujourd'hui » en premier (ouvert par défaut) ; sinon l'ordre ne change pas et
@@ -52,7 +52,7 @@ const MARGE_BARRE = 10;
 const TABS_FICHE = ['today', ...TABS];
 const TABS_SANS_FICHE = [...TABS, 'today'];
 
-function Inner({ navigation }) {
+function Inner({ navigation, route }) {
   const t = useT();
   const m = useMenus();
   const focused = useIsFocused();
@@ -63,8 +63,6 @@ function Inner({ navigation }) {
   const [discoverGroup, setDiscoverGroup] = useState(null);
   // Bandeau des promotions de Ma semaine : Courses s'ouvre en vue Par recette.
   const [shopVue, setShopVue] = useState(null);
-  // Roue des réglages sur l'onglet Muscu : ouvre les réglages Muscu (compteur d'appuis).
-  const [muscuSettings, setMuscuSettings] = useState(0);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
   // Fiche Muscu remplie (null = pas encore lue) : décide de l'ordre du segment et de l'onglet d'ouverture.
   const [fiche, setFiche] = useState(null);
@@ -134,23 +132,24 @@ function Inner({ navigation }) {
     return onMenuReminderOpen(ouvrir);
   }, [ready, onboarded, recipeById]);
 
-  // Séance de muscu en cours au lancement : l'onglet Muscu s'ouvre (Muscu rouvre la séance).
+  // Séance de muscu en cours au lancement : l'onglet Muscu du bas s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
     let vivant = true;
     muscuResumeAtLaunch().then((ok) => {
       if (vivant && ok && hasMuscuResume()) {
-        tabChoisi.current = true;
-        setStack([]);
-        setTab('muscu');
+        try {
+          navigation.navigate(ROUTE_MUSCU);
+        } catch {}
       }
     });
     return () => {
       vivant = false;
     };
-  }, [ready, onboarded]);
+  }, [ready, onboarded, navigation]);
 
-  // Fiche Muscu relue à l'ouverture et à chaque changement d'onglet (elle peut avoir été remplie dans Muscu).
+  // Fiche Muscu relue à l'ouverture, à chaque changement d'onglet et au retour sur Menus (elle peut avoir été
+  // remplie dans l'onglet Muscu).
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
     let vivant = true;
@@ -171,21 +170,27 @@ function Inner({ navigation }) {
     return () => {
       vivant = false;
     };
-  }, [ready, onboarded, tab]);
+  }, [ready, onboarded, tab, focused]);
 
   // Écran enfant (Nutrition de Muscu) : ouvre un segment, par exemple Ma semaine après « Composer ».
-  useEffect(() => {
-    const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => {
-      const x = e && e.tab;
-      if (![...TABS, 'today'].includes(x)) return;
-      tabChoisi.current = true;
-      setStack([]);
-      setDiscoverGroup(null);
-      if (x === 'week') setAccueil(false);
-      setTab(x);
-    });
-    return () => sub.remove();
+  const ouvrirSegment = useCallback((x) => {
+    if (![...TABS, 'today'].includes(x)) return;
+    tabChoisi.current = true;
+    setStack([]);
+    setDiscoverGroup(null);
+    if (x === 'week') setAccueil(false);
+    setTab(x);
   }, []);
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => ouvrirSegment(e && e.tab));
+    return () => sub.remove();
+  }, [ouvrirSegment]);
+  // Même demande venue de l'onglet Muscu (navigate('menus', { segment, n })) : Menus pas encore monté compris.
+  const segmentDemande = route && route.params ? route.params.segment : undefined;
+  const segmentNonce = route && route.params ? route.params.n : undefined;
+  useEffect(() => {
+    if (segmentDemande) ouvrirSegment(segmentDemande);
+  }, [segmentDemande, segmentNonce, ouvrirSegment]);
 
   useEffect(() => {
     if (!focused) return undefined;
@@ -213,9 +218,7 @@ function Inner({ navigation }) {
   const entete = (
     <View style={s.header}>
       <TouchableOpacity
-        onPress={() =>
-          tab === 'muscu' ? setMuscuSettings((n) => n + 1) : push({ type: 'settings' })
-        }
+        onPress={() => push({ type: 'settings' })}
         style={s.gear}
         hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
         accessibilityRole="button"
@@ -289,8 +292,9 @@ function Inner({ navigation }) {
             onOpenRecipe={openRecipe}
             onOpenTableau={() => push({ type: 'suivi' })}
             onOpenMuscu={() => {
-              tabChoisi.current = true;
-              setTab('muscu');
+              try {
+                navigation.navigate(ROUTE_MUSCU);
+              } catch {}
             }}
           />
         ) : null}
@@ -325,9 +329,6 @@ function Inner({ navigation }) {
             onAddRecipe={openEdit}
             onOpenBatch={openBatch}
           />
-        ) : null}
-        {tab === 'muscu' ? (
-          <MuscuScreen onOpenRecipe={openRecipe} settingsTick={muscuSettings} />
         ) : null}
       </View>
 
@@ -376,13 +377,12 @@ function Inner({ navigation }) {
   );
 }
 
-export default function MenusScreen({ navigation }) {
+export default function MenusScreen({ navigation, route }) {
   return (
     <SafeAreaView style={s.root} edges={['top']}>
-      <MenusProvider>
-        <Inner navigation={navigation} />
-      </MenusProvider>
-      <PopupFormulesHost />
+      <AvecMenus>
+        <Inner navigation={navigation} route={route} />
+      </AvecMenus>
     </SafeAreaView>
   );
 }

@@ -7,10 +7,14 @@
     "profile": "الملف الشخصي",
     "shops": "المتاجر",
     "menus": "القوائم",
-    "acheter": "شراء"
+    "acheter": "شراء",
+    "muscu": "اللياقة"
   },
   "acheter": {
     "comparer": "مقارنة"
+  },
+  "achats": {
+    "panier": "السلة"
   },
   "listScreen": {
     "scan": "مسح ضوئي",

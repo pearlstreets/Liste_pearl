@@ -7,10 +7,14 @@
     "profile": "Profil",
     "shops": "Shops",
     "menus": "Menüs",
-    "acheter": "Einkaufen"
+    "acheter": "Einkaufen",
+    "muscu": "Fitness"
   },
   "acheter": {
     "comparer": "Vergleichen"
+  },
+  "achats": {
+    "panier": "Korb"
   },
   "listScreen": {
     "scan": "Scannen",

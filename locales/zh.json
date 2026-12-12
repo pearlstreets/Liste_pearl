@@ -7,10 +7,14 @@
     "profile": "个人资料",
     "shops": "商店",
     "menus": "菜单",
-    "acheter": "购买"
+    "acheter": "购买",
+    "muscu": "健身"
   },
   "acheter": {
     "comparer": "比较"
+  },
+  "achats": {
+    "panier": "购物车"
   },
   "listScreen": {
     "scan": "扫描",

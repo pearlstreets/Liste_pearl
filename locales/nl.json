@@ -7,10 +7,14 @@
     "profile": "Profiel",
     "shops": "Winkels",
     "menus": "Menu's",
-    "acheter": "Kopen"
+    "acheter": "Kopen",
+    "muscu": "Fitness"
   },
   "acheter": {
     "comparer": "Vergelijken"
+  },
+  "achats": {
+    "panier": "Mandje"
   },
   "listScreen": {
     "scan": "Scannen",

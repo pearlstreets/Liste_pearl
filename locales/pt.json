@@ -7,10 +7,14 @@
     "profile": "Perfil",
     "shops": "Lojas",
     "menus": "Ementas",
-    "acheter": "Comprar"
+    "acheter": "Comprar",
+    "muscu": "Fitness"
   },
   "acheter": {
     "comparer": "Comparar"
+  },
+  "achats": {
+    "panier": "Carrinho"
   },
   "listScreen": {
     "scan": "Digitalizar",

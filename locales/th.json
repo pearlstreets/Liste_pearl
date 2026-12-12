@@ -7,10 +7,14 @@
     "profile": "โปรไฟล์",
     "shops": "ร้านค้า",
     "menus": "เมนู",
-    "acheter": "ซื้อ"
+    "acheter": "ซื้อ",
+    "muscu": "ฟิตเนส"
   },
   "acheter": {
     "comparer": "เปรียบเทียบ"
+  },
+  "achats": {
+    "panier": "ตะกร้า"
   },
   "listScreen": {
     "scan": "สแกน",

@@ -7,10 +7,14 @@
     "profile": "プロフィール",
     "shops": "ショップ",
     "menus": "メニュー",
-    "acheter": "購入"
+    "acheter": "購入",
+    "muscu": "筋トレ"
   },
   "acheter": {
     "comparer": "比較"
+  },
+  "achats": {
+    "panier": "カート"
   },
   "listScreen": {
     "scan": "スキャン",
