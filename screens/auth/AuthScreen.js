@@ -365,7 +365,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : !isLogin ? (
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => { if (step === 2) { setStep(1); } else { setIsLogin(true); } setError(''); }} style={authStyles.topBtn} activeOpacity={0.7}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => { if (step === 2) { setStep(1); setFieldErr({}); } else { setIsLogin(true); } setError(''); }} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : <View style={{ width: TAILLES.icone, height: TAILLES.icone }} />}
@@ -596,9 +596,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 <TouchableOpacity onPress={handleSignup} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
                   {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => { setStep(1); setError(''); setFieldErr({}); }} style={authStyles.toggleLink} activeOpacity={0.7}>
-                  <Text style={authStyles.toggleTxt}>{t('auth.backToStep1', 'Retour à l\'étape précédente')}</Text>
-                </TouchableOpacity>
+                {/* Retour à l'étape 1 : la flèche en haut (un seul geste pour la même chose). */}
               </>
             )}
           </>
