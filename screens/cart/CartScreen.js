@@ -2130,7 +2130,7 @@ const CartScreen = ({ isAuth }) => {
                   <ProductThumb name={product.name} size={40} />
                   <View style={cartStyles.pickerBody}>
                     <Text style={cartStyles.pickerName}>{product.name}</Text>
-                    {product.detail ? <Text style={cartStyles.pickerDetail}>{libelleDetail(product.detail)}</Text> : null}
+                    {product.detail ? <Text style={cartStyles.pickerDetail}>{libelleDetail(product.detail, t)}</Text> : null}
                     <View style={cartStyles.pickerPriceRow}>
                       <Text style={cartStyles.pickerPrice}>{fmtPrice(product.price||0)}</Text>
                       {product.unitPrice ? <Text style={cartStyles.pickerUnit}>{product.unitPrice}</Text> : null}

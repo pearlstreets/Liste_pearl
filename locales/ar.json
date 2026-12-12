@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "مسح ضوئي",
     "inputPlaceholder": "إضافة عنصر (مثال: \"2 تفاح، 5 بيض\")",
+    "inputPlaceholderCourt": "أضف عنصرًا (مثال: 2 تفاحتان)",
     "selectAll": "تحديد الكل",
     "deselectAll": "إلغاء تحديد الكل",
     "strikeAll": "شطب الكل",

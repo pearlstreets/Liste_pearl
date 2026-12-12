@@ -1,7 +1,7 @@
 // Visuel d'une recette : sa photo (paquet, puis adresses distantes), sinon un fond teinté avec une
 // icône discrète (jamais d'émoji, jamais d'image vide). zoomable : toucher la photo l'ouvre en grand.
 import React, { memo, useMemo, useState, useEffect, useCallback } from 'react';
-import { View, Image, Pressable } from 'react-native';
+import { View, Image, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { uniqueUris, pickPhotoSource } from '../../lib/menus/photoUrls';
@@ -37,7 +37,12 @@ const Zoom = memo(function Zoom({ source, children }) {
   );
 });
 
-/** Photo à montrer pour une recette (null : pas de photo), avec le repli si elle ne charge pas. */
+/**
+ * Photo à montrer pour une recette (null : pas de photo), avec le repli si elle ne charge pas.
+ * Les adresses en échec sont retenues une par une (jamais « la suivante » à l'aveugle) : une erreur
+ * tardive de l'ancienne photo ne peut pas écarter la bonne photo d'une autre recette. Les échecs
+ * sont oubliés quand le manifeste change, pour réessayer.
+ */
 export function useRecipePhoto(recipe) {
   const local = (recipe && RECIPE_IMAGES[recipe.id]) || null;
   const mv = useManifestVersion(); // photo en ligne seulement si le manifeste la liste
@@ -46,10 +51,17 @@ export function useRecipePhoto(recipe) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [recipe, local, mv]
   );
-  const [failed, setFailed] = useState(0); // adresse absente : la suivante, puis le repli
-  useEffect(() => setFailed(0), [uris]);
-  const source = pickPhotoSource(local, uris, failed);
-  const onError = source && !local ? () => setFailed((n) => n + 1) : undefined;
+  const [ko, setKo] = useState([]);
+  useEffect(() => setKo([]), [mv]);
+  const source = pickPhotoSource(
+    local,
+    uris.filter((u) => !ko.includes(u)),
+    0
+  );
+  const courante = source && !local ? source.uri : null;
+  const onError = courante
+    ? () => setKo((l) => (l.includes(courante) ? l : [...l, courante]))
+    : undefined;
   return { source, onError };
 }
 
@@ -70,16 +82,31 @@ const RecipeVisual = memo(function RecipeVisual({
     borderTopRightRadius: round ? height / 2 : radius,
     backgroundColor: tint,
   };
+  // Repli : fond teinté et icône du type de plat. Il reste derrière la photo, donc visible tant
+  // qu'elle charge, et seul si elle n'existe pas ou ne charge pas : jamais de case vide.
+  const repli = (
+    <Ionicons
+      name={(recipe && ICONE[recipe.course]) || 'restaurant-outline'}
+      size={Math.max(16, Math.min(56, Math.round(height * 0.3)))}
+      color={T.brandDark}
+      style={{ opacity: 0.45 }}
+    />
+  );
   if (source) {
     const img = (
-      <Image
-        source={source}
-        onError={onError}
-        resizeMode="cover"
-        style={shape}
+      <View
+        style={[shape, { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-      />
+      >
+        {repli}
+        <Image
+          source={source}
+          onError={onError}
+          resizeMode="cover"
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
     );
     return zoomable ? <Zoom source={source}>{img}</Zoom> : img;
   }
@@ -89,12 +116,7 @@ const RecipeVisual = memo(function RecipeVisual({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Ionicons
-        name={(recipe && ICONE[recipe.course]) || 'restaurant-outline'}
-        size={Math.max(16, Math.min(56, Math.round(height * 0.3)))}
-        color={T.brandDark}
-        style={{ opacity: 0.45 }}
-      />
+      {repli}
     </View>
   );
 });

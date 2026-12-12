@@ -1,11 +1,11 @@
 import React from "react";
 import { separerDoublons, cumulerQuantite, ajouterAuPanier, champsCommande } from "../../lib/panier";
-import { matchProduct, nameMatches } from "../../lib/matchProduct";
+import { matchProduct, nameMatches, termesDeRecherche, SEUIL_SUR } from "../../lib/matchProduct";
 import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
 import { avecConcurrence } from "../../lib/limiteConcurrence";
 import { getShopDetails } from "../../services/shops";
 import { lireInfosBoutique } from "../cart/parcours/logique";
-import { loadShops, peekShops, hydrateShops } from "../../lib/shopsCache";
+import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiques } from "../../lib/shopsCache";
 import { libelleDetail } from "../../lib/libelleDetail";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
@@ -345,9 +345,11 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
           items: items.map(it=>{
             // Règle de correspondance : lib/matchProduct.js (partagée avec Menus).
             // Un article venu de Menus porte ses noms français équivalents (matchNames).
+            // Seuil « sûr » : un rapprochement moyen n'est ni au panier ni compté (l'article reste « à vérifier »).
             const match = matchProduct(
               (it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length) ? it.matchNames : it.name,
-              shop.products || []
+              shop.products || [],
+              { seuil: SEUIL_SUR }
             );
             return {
               name: it.name,
@@ -666,8 +668,23 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
     if (cartPushed) { setLoading(false); return; }
     realShopsVusRef.current = realShops;
     setLoading(true);
+    let relance=false; // boutiques enrichies : un nouveau calcul suit tout de suite, l'attente continue
     try{
       const items=await loadSelected();
+      // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque article est donc
+      // aussi cherché auprès du serveur (4 requêtes à la fois). On attend 2 s au plus (recherches déjà en cache :
+      // immédiat) ; le reste s'ajoute aux boutiques dès qu'il arrive. Les boutiques enrichies remplacent
+      // realShops, ce qui relance ce calcul ; au 2e passage plus rien n'est à ajouter (même tableau).
+      if (Array.isArray(realShops)) {
+        const mots=[]; (items||[]).forEach(it=>{ if(!it) return; termesDeRecherche((it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length) ? it.matchNames : it.name, 2).forEach(m=>{ if(!mots.includes(m)) mots.push(m); }); });
+        if (mots.length) {
+          const enrichi=await enrichirBoutiques(realShops, mots, {
+            timeoutMs: 2000,
+            onComplete: (b)=>setRealShops(prev=>Array.isArray(prev)&&prev.length?fusionnerBoutiques(prev,[b]):prev),
+          });
+          if (enrichi !== realShops) { relance=true; setRealShops(enrichi); return; }
+        }
+      }
       const {groups,summary,unmatched}=buildProposal(items);
       setGroups(groups); setSummary(summary);
       setUnmatchedNames(Array.isArray(unmatched) ? unmatched : []);
@@ -686,7 +703,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
         }
         const it = items.find(x => x && x.name === p.title);
         const noms = (it && it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length) ? it.matchNames : p.title;
-        return matchProduct(noms, list) || null;
+        return matchProduct(noms, list, { seuil: SEUIL_SUR }) || null;
       };
       const picked = []; let __idc = Date.now(); const csAuto = {};
       groups.forEach((g, shopIndex) => {
@@ -705,7 +722,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
       setPopupSelectedItems(picked);
       setCheckedShops(csAuto);
     }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); }
-    finally{ setLoading(false); }
+    finally{ if(!relance) setLoading(false); }
   },[mode,strat,realShops]);
 
   React.useEffect(()=>{ refresh(); },[refresh]);

@@ -26,7 +26,9 @@ import {
   chooseProducts,
   basketTotals,
   offerId,
+  termesPourLignes,
 } from '../../lib/menus/pearl';
+import { enrichirBoutiques } from '../../lib/shopsCache';
 import { planRecipes, groupByRecipe, isBasicLine, isSmallQty } from '../../lib/menus/shopping';
 import AttenteEtapes from '../ui/AttenteEtapes';
 import ProduitLigne, { PetitBouton } from './courses/ProduitLigne';
@@ -144,7 +146,31 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const [added, setAdded] = useState(null);
   const [sending, setSending] = useState(false);
   const focused = useIsFocused();
-  const pearlShops = usePearlShops('product_purchase');
+  const pearlShopsBase = usePearlShops('product_purchase');
+  // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque ingrédient est
+  // donc aussi cherché auprès du serveur (4 requêtes à la fois, résultats affichés au fur et à mesure).
+  const [pearlRecherche, setPearlRecherche] = useState(null);
+  const motsRecherche = useMemo(() => {
+    const fr = getTexts('fr');
+    return termesPourLignes(activeLines, (k) => fr.ingredientName(k)).join('|');
+  }, [activeLines]);
+  useEffect(() => {
+    if (!motsRecherche) return undefined;
+    let alive = true;
+    enrichirBoutiques(pearlShopsBase || [], motsRecherche.split('|'), {
+      onProgress: (b) => alive && setPearlRecherche({ base: pearlShopsBase, mots: motsRecherche, boutiques: b }),
+    }).then(
+      (b) => alive && setPearlRecherche({ base: pearlShopsBase, mots: motsRecherche, boutiques: b }),
+      () => {}
+    );
+    return () => {
+      alive = false;
+    };
+  }, [pearlShopsBase, motsRecherche]);
+  const pearlShops =
+    pearlRecherche && pearlRecherche.base === pearlShopsBase && pearlRecherche.mots === motsRecherche
+      ? pearlRecherche.boutiques
+      : pearlShopsBase;
   const pearl = useMemo(() => {
     const fr = getTexts('fr');
     return matchLines(activeLines, pearlShops, (k) => fr.ingredientName(k));

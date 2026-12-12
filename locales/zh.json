@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "扫描",
     "inputPlaceholder": "添加项目（例如：\"2个苹果，5个鸡蛋\"）",
+    "inputPlaceholderCourt": "添加商品(例如 2 个苹果)",
     "selectAll": "全选",
     "deselectAll": "取消全选",
     "strikeAll": "全部划掉",

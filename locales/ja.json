@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "スキャン",
     "inputPlaceholder": "アイテムを追加 (例: \"りんご2個、卵5個\")",
+    "inputPlaceholderCourt": "商品を追加(例:りんご2個)",
     "selectAll": "すべて選択",
     "deselectAll": "すべての選択を解除",
     "strikeAll": "すべて取り消す",

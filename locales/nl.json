@@ -15,6 +15,7 @@
   "listScreen": {
     "scan": "Scannen",
     "inputPlaceholder": "Voeg een item toe (bijv: \"2 appels, 5 eieren\")",
+    "inputPlaceholderCourt": "Artikel toevoegen (bijv. 2 appels)",
     "selectAll": "Alles selecteren",
     "deselectAll": "Alles deselecteren",
     "strikeAll": "Alles doorhalen",
