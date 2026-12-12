@@ -408,6 +408,7 @@
     "groupeCompte": "マイアカウント",
     "groupeListes": "マイリスト",
     "pearlOneMembre": "メンバー",
+    "cagnotte": "マイ残高",
     "chargementErreur": "プロフィールを読み込めませんでした。接続を確認してください。",
     "addrChargementErreur": "住所を読み込めませんでした。接続を確認してください。",
     "addrDeleteError": "住所を削除できませんでした。接続を確認して、もう一度お試しください。",
@@ -704,7 +705,12 @@
     "searchAllProducts": "すべての商品から検索",
     "youWillPay": "お支払い金額 {{amount}}",
     "parcourirBoutiques": "ショップを見る",
-    "remove": "削除"
+    "remove": "削除",
+    "walletUse": "残高を使う",
+    "walletDeducted": "残高から充当",
+    "walletToPay": "お支払い額",
+    "walletCoversAll": "残高で全額まかなえます。カードへの請求はありません。",
+    "walletMinOrder": "残高は{{amount}}以上のご注文で使えます"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",

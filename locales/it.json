@@ -410,6 +410,7 @@
     "groupeCompte": "Il mio account",
     "groupeListes": "Le mie liste",
     "pearlOneMembre": "Membro",
+    "cagnotte": "Il mio credito",
     "chargementErreur": "Impossibile caricare il tuo profilo. Controlla la connessione.",
     "addrChargementErreur": "Impossibile caricare i tuoi indirizzi. Controlla la connessione.",
     "addrDeleteError": "Impossibile eliminare l'indirizzo. Controlla la connessione e riprova.",
@@ -708,7 +709,12 @@
     "searchAllProducts": "Cerca in tutti i prodotti",
     "youWillPay": "Pagherà {{amount}}",
     "parcourirBoutiques": "Sfoglia i negozi",
-    "remove": "Rimuovi"
+    "remove": "Rimuovi",
+    "walletUse": "Usa il mio credito",
+    "walletDeducted": "Scalato dal credito",
+    "walletToPay": "Da pagare",
+    "walletCoversAll": "Il tuo credito copre tutto: la carta non verrà addebitata.",
+    "walletMinOrder": "Credito utilizzabile per ordini da {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Ordine confermato",

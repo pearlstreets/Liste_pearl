@@ -408,6 +408,7 @@
     "groupeCompte": "บัญชีของฉัน",
     "groupeListes": "รายการของฉัน",
     "pearlOneMembre": "สมาชิก",
+    "cagnotte": "ยอดเงินของฉัน",
     "chargementErreur": "ไม่สามารถโหลดโปรไฟล์ของคุณได้ โปรดตรวจสอบการเชื่อมต่อ",
     "addrChargementErreur": "ไม่สามารถโหลดที่อยู่ของคุณได้ โปรดตรวจสอบการเชื่อมต่อ",
     "addrDeleteError": "ไม่สามารถลบที่อยู่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
@@ -704,7 +705,12 @@
     "searchAllProducts": "ค้นหาในสินค้าทั้งหมด",
     "youWillPay": "ท่านจะชำระ {{amount}}",
     "parcourirBoutiques": "เลือกดูร้านค้า",
-    "remove": "นำออก"
+    "remove": "นำออก",
+    "walletUse": "ใช้ยอดเงินของฉัน",
+    "walletDeducted": "หักจากยอดเงิน",
+    "walletToPay": "ยอดที่ต้องชำระ",
+    "walletCoversAll": "ยอดเงินของคุณครอบคลุมทั้งหมด จะไม่มีการตัดเงินจากบัตร",
+    "walletMinOrder": "ใช้ยอดเงินได้เมื่อสั่งซื้อตั้งแต่ {{amount}}"
   },
   "orderStatus": {
     "confirmed": "ยืนยันคำสั่งซื้อแล้ว",

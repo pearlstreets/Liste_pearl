@@ -410,6 +410,7 @@
     "groupeCompte": "A minha conta",
     "groupeListes": "As minhas listas",
     "pearlOneMembre": "Membro",
+    "cagnotte": "Meu saldo",
     "chargementErreur": "Não foi possível carregar o seu perfil. Verifique a sua ligação.",
     "addrChargementErreur": "Não foi possível carregar os seus endereços. Verifique a sua ligação.",
     "addrDeleteError": "Não foi possível eliminar o endereço. Verifique a sua ligação e tente novamente.",
@@ -708,7 +709,12 @@
     "searchAllProducts": "Pesquisar em todos os produtos",
     "youWillPay": "Vai pagar {{amount}}",
     "parcourirBoutiques": "Explorar as lojas",
-    "remove": "Remover"
+    "remove": "Remover",
+    "walletUse": "Usar meu saldo",
+    "walletDeducted": "Descontado do saldo",
+    "walletToPay": "A pagar",
+    "walletCoversAll": "Seu saldo cobre tudo: nada será cobrado no seu cartão.",
+    "walletMinOrder": "Saldo utilizável em pedidos a partir de {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",

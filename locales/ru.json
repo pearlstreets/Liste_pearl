@@ -411,6 +411,7 @@
     "groupeCompte": "Мой аккаунт",
     "groupeListes": "Мои списки",
     "pearlOneMembre": "Участник",
+    "cagnotte": "Мой баланс",
     "chargementErreur": "Не удалось загрузить профиль. Проверьте подключение.",
     "addrChargementErreur": "Не удалось загрузить адреса. Проверьте подключение.",
     "addrDeleteError": "Не удалось удалить адрес. Проверьте подключение и повторите попытку.",
@@ -710,7 +711,12 @@
     "searchAllProducts": "Искать среди всех товаров",
     "youWillPay": "Вы оплатите {{amount}}",
     "parcourirBoutiques": "Смотреть магазины",
-    "remove": "Убрать"
+    "remove": "Убрать",
+    "walletUse": "Оплатить с баланса",
+    "walletDeducted": "Списано с баланса",
+    "walletToPay": "К оплате",
+    "walletCoversAll": "Баланса хватает на всё: с карты ничего не спишется.",
+    "walletMinOrder": "Баланс можно использовать для заказов от {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Заказ подтверждён",

@@ -410,6 +410,7 @@
     "groupeCompte": "Mon compte",
     "groupeListes": "Mes listes",
     "pearlOneMembre": "Membre",
+    "cagnotte": "Ma cagnotte",
     "chargementErreur": "Impossible de charger votre profil. Vérifiez votre connexion.",
     "addrChargementErreur": "Impossible de charger vos adresses. Vérifiez votre connexion.",
     "addrDeleteError": "Impossible de supprimer l'adresse. Vérifiez votre connexion et réessayez.",
@@ -708,7 +709,12 @@
     "searchAllProducts": "Rechercher dans tous les produits",
     "youWillPay": "Vous allez payer {{amount}}",
     "parcourirBoutiques": "Parcourir les boutiques",
-    "remove": "Retirer"
+    "remove": "Retirer",
+    "walletUse": "Utiliser ma cagnotte",
+    "walletDeducted": "Remis (cagnotte)",
+    "walletToPay": "À payer",
+    "walletCoversAll": "Votre cagnotte couvre tout : la carte ne sera pas débitée.",
+    "walletMinOrder": "Cagnotte utilisable à partir de {{amount}} de commande"
   },
   "orderStatus": {
     "confirmed": "Commande confirmée",

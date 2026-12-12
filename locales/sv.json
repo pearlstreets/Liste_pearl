@@ -409,6 +409,7 @@
     "groupeCompte": "Mitt konto",
     "groupeListes": "Mina listor",
     "pearlOneMembre": "Medlem",
+    "cagnotte": "Mitt saldo",
     "chargementErreur": "Det gick inte att läsa in din profil. Kontrollera anslutningen.",
     "addrChargementErreur": "Det gick inte att läsa in dina adresser. Kontrollera anslutningen.",
     "addrDeleteError": "Det gick inte att ta bort adressen. Kontrollera anslutningen och försök igen.",
@@ -706,7 +707,12 @@
     "searchAllProducts": "Sök bland alla produkter",
     "youWillPay": "Ni kommer att betala {{amount}}",
     "parcourirBoutiques": "Bläddra bland butiker",
-    "remove": "Ta bort"
+    "remove": "Ta bort",
+    "walletUse": "Använd mitt saldo",
+    "walletDeducted": "Dras från saldot",
+    "walletToPay": "Att betala",
+    "walletCoversAll": "Ditt saldo täcker allt: kortet debiteras inte.",
+    "walletMinOrder": "Saldot kan användas på beställningar från {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Beställning bekräftad",

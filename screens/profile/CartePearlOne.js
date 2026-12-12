@@ -3,6 +3,8 @@
 // Sans connexion : carte seule sous le hero. Connecté (`integre`) : ligne du groupe
 // « Mon compte » ; le statut « Membre » n'apparaît que si le serveur l'a déjà donné
 // (lireDroitsPearlOne, cache 6 h), sinon le prix de départ comme sans compte.
+// Connecté avec un solde de cagnotte Pearl Streets : une ligne « Ma cagnotte » sous Pearl One,
+// relue après chaque paiement (CAGNOTTE_CHANGE). Hors ligne ou solde nul : aucune ligne.
 import React, { useEffect, useState } from 'react';
 import { View, DeviceEventEmitter } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +13,8 @@ import RowReglage from './RowReglage';
 import { PopupFormules } from '../../components/menus/pearlOne/PopupFormules';
 import { formaterPrix, prixDepart } from '../../components/menus/pearlOne/formulesLogique';
 import { chargerFormules, lireDroitsPearlOne, PEARL_ONE_CHANGE } from '../../services/pearlOne';
+import { lireCagnotte, CAGNOTTE_CHANGE } from '../../services/cagnotte';
+import { useCurrency } from '../../components/commun/devise';
 
 export default function CartePearlOne({ integre = false, connecte = false, separateur = false }) {
   const { t, i18n } = useTranslation();
@@ -18,6 +22,8 @@ export default function CartePearlOne({ integre = false, connecte = false, separ
   const [depart, setDepart] = useState(null);
   const [membre, setMembre] = useState(false);
   const [ouvert, setOuvert] = useState(false);
+  const [solde, setSolde] = useState(0);
+  const { fmtPrice } = useCurrency();
 
   useEffect(() => {
     let vivant = true;
@@ -47,6 +53,24 @@ export default function CartePearlOne({ integre = false, connecte = false, separ
     };
   }, [connecte]);
 
+  useEffect(() => {
+    if (!connecte) {
+      setSolde(0);
+      return undefined;
+    }
+    let vivant = true;
+    lireCagnotte()
+      .then((c) => vivant && setSolde(c ? c.solde : 0))
+      .catch(() => null);
+    const sub = DeviceEventEmitter.addListener(CAGNOTTE_CHANGE, (c) => {
+      if (vivant && c) setSolde(c.solde);
+    });
+    return () => {
+      vivant = false;
+      sub.remove();
+    };
+  }, [connecte]);
+
   const valeur = membre
     ? t('profile.pearlOneMembre', 'Membre')
     : depart !== null
@@ -59,23 +83,37 @@ export default function CartePearlOne({ integre = false, connecte = false, separ
       libelle="Pearl One"
       valeur={valeur}
       onPress={() => setOuvert(true)}
-      separateur={separateur}
+      separateur={separateur || (connecte && solde > 0)}
       accessibilityLabel={`Pearl One, ${valeur}`}
     />
   );
+  const ligneCagnotte = connecte && solde > 0 ? (
+    <RowReglage
+      icone="wallet-outline"
+      libelle={t('profile.cagnotte', 'Ma cagnotte')}
+      valeur={fmtPrice(solde)}
+      chevron={null}
+      accessibilityRole="text"
+      separateur={separateur}
+    />
+  ) : null;
   const popup = ouvert ? <PopupFormules visible onClose={() => setOuvert(false)} /> : null;
 
   if (integre) {
     return (
       <>
         {ligne}
+        {ligneCagnotte}
         {popup}
       </>
     );
   }
   return (
     <View style={[profStyles.section, { marginTop: 0 }]}>
-      <View style={profStyles.settingsCard}>{ligne}</View>
+      <View style={profStyles.settingsCard}>
+        {ligne}
+        {ligneCagnotte}
+      </View>
       {popup}
     </View>
   );

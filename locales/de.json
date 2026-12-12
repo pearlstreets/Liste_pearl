@@ -409,6 +409,7 @@
     "groupeCompte": "Mein Konto",
     "groupeListes": "Meine Listen",
     "pearlOneMembre": "Mitglied",
+    "cagnotte": "Mein Guthaben",
     "chargementErreur": "Ihr Profil konnte nicht geladen werden. Prüfen Sie Ihre Verbindung.",
     "addrChargementErreur": "Ihre Adressen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung.",
     "addrDeleteError": "Die Adresse konnte nicht gelöscht werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
@@ -706,7 +707,12 @@
     "searchAllProducts": "In allen Produkten suchen",
     "youWillPay": "Sie zahlen {{amount}}",
     "parcourirBoutiques": "Geschäfte durchstöbern",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "walletUse": "Mein Guthaben nutzen",
+    "walletDeducted": "Vom Guthaben abgezogen",
+    "walletToPay": "Zu zahlen",
+    "walletCoversAll": "Ihr Guthaben deckt alles ab: Ihre Karte wird nicht belastet.",
+    "walletMinOrder": "Guthaben ab einem Bestellwert von {{amount}} nutzbar"
   },
   "orderStatus": {
     "confirmed": "Bestellung bestätigt",

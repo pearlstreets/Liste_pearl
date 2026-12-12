@@ -1022,7 +1022,10 @@ const CartScreen = ({ isAuth, integre = false }) => {
         // Montant exact rendu par le serveur (si présent) : affiché avant le paiement.
         const montantBrut = [oc.total, oc.data && oc.data.total, oc.data && oc.data.total_price, oc.data && oc.data.grand_total]
           .find((v) => v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)));
-        orders.push({ orderId, shopName: group[0].shop || '', companyId, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
+        // Sous-total indicatif de la boutique (coupon déduit) : sert à répartir
+        // la cagnotte quand le serveur ne rend pas le montant exact.
+        const sousTotal = Math.max(0, group.reduce((s2, it) => s2 + Number(it.price || 0) * Number(it.qty || 1), 0) - (coupon && String(coupon.companyId) === k ? remiseCoupon : 0));
+        orders.push({ orderId, shopName: group[0].shop || '', companyId, sousTotal, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
       }
     } catch (e) {
       if (e && e.driveIndispo) {

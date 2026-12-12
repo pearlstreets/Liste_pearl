@@ -409,6 +409,7 @@
     "groupeCompte": "Mijn account",
     "groupeListes": "Mijn lijsten",
     "pearlOneMembre": "Lid",
+    "cagnotte": "Mijn tegoed",
     "chargementErreur": "Je profiel kon niet worden geladen. Controleer je verbinding.",
     "addrChargementErreur": "Je adressen konden niet worden geladen. Controleer je verbinding.",
     "addrDeleteError": "Het adres kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.",
@@ -706,7 +707,12 @@
     "searchAllProducts": "Zoeken in alle producten",
     "youWillPay": "U betaalt {{amount}}",
     "parcourirBoutiques": "Winkels bekijken",
-    "remove": "Verwijderen"
+    "remove": "Verwijderen",
+    "walletUse": "Mijn tegoed gebruiken",
+    "walletDeducted": "Betaald met tegoed",
+    "walletToPay": "Te betalen",
+    "walletCoversAll": "Je tegoed dekt alles: je kaart wordt niet belast.",
+    "walletMinOrder": "Tegoed te gebruiken vanaf een bestelling van {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Bestelling bevestigd",

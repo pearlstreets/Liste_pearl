@@ -413,6 +413,7 @@
     "groupeCompte": "حسابي",
     "groupeListes": "قوائمي",
     "pearlOneMembre": "عضو",
+    "cagnotte": "رصيدي",
     "chargementErreur": "تعذّر تحميل ملفك الشخصي. تحقّق من اتصالك.",
     "addrChargementErreur": "تعذّر تحميل عناوينك. تحقّق من اتصالك.",
     "addrDeleteError": "تعذّر حذف العنوان. تحقّق من اتصالك وحاول مرة أخرى.",
@@ -714,7 +715,12 @@
     "searchAllProducts": "البحث في جميع المنتجات",
     "youWillPay": "ستدفع {{amount}}",
     "parcourirBoutiques": "تصفح المتاجر",
-    "remove": "إزالة"
+    "remove": "إزالة",
+    "walletUse": "استخدام رصيدي",
+    "walletDeducted": "مخصوم من الرصيد",
+    "walletToPay": "المبلغ المستحق",
+    "walletCoversAll": "رصيدك يغطي المبلغ كله: لن تُخصم أي مبالغ من بطاقتك.",
+    "walletMinOrder": "يمكن استخدام الرصيد للطلبات ابتداءً من {{amount}}"
   },
   "orderStatus": {
     "confirmed": "تم تأكيد الطلب",

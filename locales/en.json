@@ -409,6 +409,7 @@
     "groupeCompte": "My account",
     "groupeListes": "My lists",
     "pearlOneMembre": "Member",
+    "cagnotte": "My wallet",
     "chargementErreur": "Could not load your profile. Check your connection.",
     "addrChargementErreur": "Could not load your addresses. Check your connection.",
     "addrDeleteError": "Could not delete the address. Check your connection and try again.",
@@ -706,7 +707,12 @@
     "searchAllProducts": "Search all products",
     "youWillPay": "You will pay {{amount}}",
     "parcourirBoutiques": "Browse shops",
-    "remove": "Remove"
+    "remove": "Remove",
+    "walletUse": "Use my wallet balance",
+    "walletDeducted": "Paid from wallet",
+    "walletToPay": "To pay",
+    "walletCoversAll": "Your wallet covers everything: your card won't be charged.",
+    "walletMinOrder": "Wallet usable on orders from {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
