@@ -24,6 +24,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
+import { succes } from '../../../lib/natif/haptique';
 import { progressShareText } from '../../../lib/menus/partage';
 import {
   A,
@@ -680,6 +681,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             : s2
       ),
     }));
+    succes(); // fin de série : retour haptique de réussite
     Keyboard.dismiss();
     if (!findCursor(ref.current)) {
       doFinish();

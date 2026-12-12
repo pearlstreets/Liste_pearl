@@ -10,9 +10,10 @@ import { libelleDetail } from "../../lib/libelleDetail";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import ImageCache from "../../components/ui/ImageCache";
+import { leger } from "../../lib/natif/haptique";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Image, Platform, Alert } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Platform, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
@@ -1390,6 +1391,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                   const pousses = [...(dupNewOnly > 0 ? dupMerged.slice(-dupNewOnly) : []), ...dupItems.filter(d => d.add).map(d => d.newItem)];
                   await AsyncStorage.setItem(KEY_CART, JSON.stringify(finalMerged.map(({ listName: _ln, ...it }) => it)));
                   DeviceEventEmitter.emit('CART_UPDATED');
+                  leger();
 
                   // Cross off added items in Ma Liste
                   try { await rayerDansLaListe(nomsDeListe(pousses)); } catch {}
@@ -1526,6 +1528,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                     const newCart = ajouterAuPanier(Array.isArray(luCart) ? luCart : [], activeItems.map(versArticlePanier));
                     await AsyncStorage.setItem(KEY_CART, JSON.stringify(newCart));
                     DeviceEventEmitter.emit('CART_UPDATED');
+                    leger();
 
                     // Cross off added items in Ma Liste (seulement ceux mis au panier)
                     try { await rayerDansLaListe(nomsDeListe(activeItems)); } catch {}

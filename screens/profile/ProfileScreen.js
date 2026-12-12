@@ -11,7 +11,7 @@ import { DeviceEventEmitter } from 'react-native';
 import ImageCache from "../../components/ui/ImageCache";
 import Modal from '../../components/DeuxEcrans';
 import * as Location from 'expo-location';
-import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Switch } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
@@ -19,6 +19,7 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import * as ImagePicker from 'expo-image-picker';
 import { MARCHE, ETATS } from "../../components/ui/marche";
 import { PREFERENCE_APPARENCE, PREFERENCES_APPARENCE, changerApparence } from "../../components/ui/apparence";
+import { vibrationsActives, definirVibrations, surVibrations, selection as vibrerSelection } from "../../lib/natif/haptique";
 
 // Profil > Apparence : libellé et icône de chaque choix.
 const LIBELLE_APPARENCE = { auto: 'profile.apparenceAuto', clair: 'profile.apparenceClair', sombre: 'profile.apparenceSombre' };
@@ -91,6 +92,13 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const [pendingLang, setPendingLang] = React.useState(null);
   const [currencyVisible, setCurrencyVisible] = React.useState(false);
   const [apparenceVisible, setApparenceVisible] = React.useState(false);
+  // Profil > Apparence > Vibrations : activé par défaut, mémorisé (lib/natif/haptique.js).
+  const [vibrations, setVibrations] = React.useState(vibrationsActives());
+  React.useEffect(() => surVibrations(setVibrations), []);
+  const changerVibrations = (v) => {
+    definirVibrations(v);
+    if (v) vibrerSelection();
+  };
   const [pendingCurrency, setPendingCurrency] = React.useState(null);
   const [paymentMethodsVisible, setPaymentMethodsVisible] = React.useState(false); // section Moyens de paiement (cartes)
   // Partage de listes : seul le nombre de demandes reçues reste ici (pastille).
@@ -1154,6 +1162,26 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                 </TouchableOpacity>
               );
             })}
+            {/* Vibrations : retour haptique sur les gestes (coche, panier, commande, série, repas). */}
+            <TouchableOpacity activeOpacity={0.8} onPress={() => changerVibrations(!vibrations)}
+              accessibilityRole="switch" accessibilityState={{ checked: vibrations }} accessibilityLabel={t('profile.vibrations')}
+              style={[profStyles.pickerRow, { marginTop: 16 }]}>
+              <View style={[profStyles.settingIcon, { marginRight: 12 }]}>
+                <Ionicons name="pulse-outline" size={19} color={MARCHE.ink} />
+              </View>
+              <View style={{ flex:1, minWidth:0 }}>
+                <Text style={profStyles.pickerName} numberOfLines={1}>{t('profile.vibrations')}</Text>
+                <TexteEquilibre style={profStyles.pickerSub}>{t('profile.vibrationsSub')}</TexteEquilibre>
+              </View>
+              <Switch
+                value={vibrations}
+                onValueChange={changerVibrations}
+                trackColor={{ true: THEME.terra, false: THEME.borderInput }}
+                thumbColor="#fff"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+            </TouchableOpacity>
           </ScrollView>
         </SafeAreaView>
       </Modal>

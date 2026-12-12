@@ -11,7 +11,7 @@ import { DeviceEventEmitter } from "react-native";
 import ImageCache from "../../components/ui/ImageCache";
 import Modal from "../../components/DeuxEcrans";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SqueletteBoutiques } from "../../components/ui/Squelette";
