@@ -986,8 +986,8 @@ export default function ListScreen() {
               <SqueletteListe />
             ) : readOnly ? (
               <View style={lstyles.empty}>
+                {/* Liste d'un autre en lecture seule : pas d'invitation à ajouter (impossible ici). */}
                 <TexteEquilibre style={lstyles.emptyTitle}>{t('listScreen.noItems')}</TexteEquilibre>
-                <TexteEquilibre style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</TexteEquilibre>
               </View>
             ) : (
               <View style={lstyles.videZone}>
