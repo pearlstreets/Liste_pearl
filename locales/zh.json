@@ -4224,5 +4224,22 @@
     "fraisIndisponibles": "无法获取配送费",
     "recalculerFrais": "重新计算费用",
     "prixMisAJour": "价格已更新"
+  },
+  "listeAvancee": {
+    "habituels": "常买",
+    "ajouterNom": "添加{{nom}}",
+    "parRayon": "按货架",
+    "rayonAutres": "其他",
+    "cocher": "已购买",
+    "decocher": "待购买",
+    "supprimer": "删除",
+    "articleSupprime": "已删除{{nom}}",
+    "annuler": "撤销",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "清单预估价格：{{prix}}",
+    "partageModifiable": "共享清单 · 可编辑",
+    "partageRefuse": "您已无法编辑此清单。",
+    "diminuer": "减少数量",
+    "augmenter": "增加数量"
   }
 }

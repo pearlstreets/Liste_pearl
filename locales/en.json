@@ -4228,5 +4228,22 @@
     "fraisIndisponibles": "Delivery fee unavailable",
     "recalculerFrais": "Recalculate fees",
     "prixMisAJour": "Price updated"
+  },
+  "listeAvancee": {
+    "habituels": "Usuals",
+    "ajouterNom": "Add {{nom}}",
+    "parRayon": "By aisle",
+    "rayonAutres": "Other",
+    "cocher": "Bought",
+    "decocher": "To buy",
+    "supprimer": "Delete",
+    "articleSupprime": "{{nom}} deleted",
+    "annuler": "Undo",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Estimated list price: {{prix}}",
+    "partageModifiable": "Shared list · editable",
+    "partageRefuse": "You can no longer edit this list.",
+    "diminuer": "Decrease quantity",
+    "augmenter": "Increase quantity"
   }
 }

@@ -4228,5 +4228,22 @@
     "fraisIndisponibles": "Leveransavgift inte tillgänglig",
     "recalculerFrais": "Beräkna avgifter igen",
     "prixMisAJour": "Priset har uppdaterats"
+  },
+  "listeAvancee": {
+    "habituels": "Vanliga varor",
+    "ajouterNom": "Lägg till {{nom}}",
+    "parRayon": "Per avdelning",
+    "rayonAutres": "Övrigt",
+    "cocher": "Köpt",
+    "decocher": "Att köpa",
+    "supprimer": "Ta bort",
+    "articleSupprime": "{{nom}} borttaget",
+    "annuler": "Ångra",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Uppskattat pris för listan: {{prix}}",
+    "partageModifiable": "Delad lista · kan redigeras",
+    "partageRefuse": "Du kan inte längre redigera den här listan.",
+    "diminuer": "Minska antalet",
+    "augmenter": "Öka antalet"
   }
 }

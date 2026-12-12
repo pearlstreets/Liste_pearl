@@ -4226,5 +4226,22 @@
     "fraisIndisponibles": "Liefergebühr nicht verfügbar",
     "recalculerFrais": "Gebühren neu berechnen",
     "prixMisAJour": "Preis aktualisiert"
+  },
+  "listeAvancee": {
+    "habituels": "Gewohntes",
+    "ajouterNom": "{{nom}} hinzufügen",
+    "parRayon": "Nach Abteilung",
+    "rayonAutres": "Sonstiges",
+    "cocher": "Gekauft",
+    "decocher": "Zu kaufen",
+    "supprimer": "Löschen",
+    "articleSupprime": "{{nom}} gelöscht",
+    "annuler": "Rückgängig",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Geschätzter Preis der Liste: {{prix}}",
+    "partageModifiable": "Geteilte Liste · bearbeitbar",
+    "partageRefuse": "Sie können diese Liste nicht mehr bearbeiten.",
+    "diminuer": "Menge verringern",
+    "augmenter": "Menge erhöhen"
   }
 }

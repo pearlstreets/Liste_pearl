@@ -4224,5 +4224,22 @@
     "fraisIndisponibles": "ไม่สามารถคำนวณค่าจัดส่งได้",
     "recalculerFrais": "คำนวณค่าธรรมเนียมใหม่",
     "prixMisAJour": "อัปเดตราคาแล้ว"
+  },
+  "listeAvancee": {
+    "habituels": "รายการประจำ",
+    "ajouterNom": "เพิ่ม {{nom}}",
+    "parRayon": "ตามแผนก",
+    "rayonAutres": "อื่น ๆ",
+    "cocher": "ซื้อแล้ว",
+    "decocher": "ต้องซื้อ",
+    "supprimer": "ลบ",
+    "articleSupprime": "ลบ {{nom}} แล้ว",
+    "annuler": "เลิกทำ",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "ราคาโดยประมาณของรายการ: {{prix}}",
+    "partageModifiable": "รายการที่แชร์ · แก้ไขได้",
+    "partageRefuse": "คุณไม่สามารถแก้ไขรายการนี้ได้อีกต่อไป",
+    "diminuer": "ลดจำนวน",
+    "augmenter": "เพิ่มจำนวน"
   }
 }

@@ -4230,5 +4230,22 @@
     "fraisIndisponibles": "Costi di consegna non disponibili",
     "recalculerFrais": "Ricalcola i costi",
     "prixMisAJour": "Prezzo aggiornato"
+  },
+  "listeAvancee": {
+    "habituels": "Abituali",
+    "ajouterNom": "Aggiungi {{nom}}",
+    "parRayon": "Per reparto",
+    "rayonAutres": "Altro",
+    "cocher": "Acquistato",
+    "decocher": "Da comprare",
+    "supprimer": "Elimina",
+    "articleSupprime": "{{nom}} eliminato",
+    "annuler": "Annulla",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Prezzo stimato della lista: {{prix}}",
+    "partageModifiable": "Lista condivisa · modificabile",
+    "partageRefuse": "Non puoi più modificare questa lista.",
+    "diminuer": "Diminuisci la quantità",
+    "augmenter": "Aumenta la quantità"
   }
 }

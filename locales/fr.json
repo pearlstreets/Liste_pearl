@@ -4224,5 +4224,22 @@
     "fraisIndisponibles": "Frais de livraison indisponibles",
     "recalculerFrais": "Recalculer les frais",
     "prixMisAJour": "Prix mis à jour"
+  },
+  "listeAvancee": {
+    "habituels": "Habituels",
+    "ajouterNom": "Ajouter {{nom}}",
+    "parRayon": "Par rayon",
+    "rayonAutres": "Autres",
+    "cocher": "Acheté",
+    "decocher": "À acheter",
+    "supprimer": "Supprimer",
+    "articleSupprime": "{{nom}} supprimé",
+    "annuler": "Annuler",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Prix estimé de la liste : {{prix}}",
+    "partageModifiable": "Liste partagée · modifiable",
+    "partageRefuse": "Vous ne pouvez plus modifier cette liste.",
+    "diminuer": "Diminuer la quantité",
+    "augmenter": "Augmenter la quantité"
   }
 }

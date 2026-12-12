@@ -4489,5 +4489,22 @@
     "fraisIndisponibles": "رسوم التوصيل غير متاحة",
     "recalculerFrais": "إعادة حساب الرسوم",
     "prixMisAJour": "تم تحديث السعر"
+  },
+  "listeAvancee": {
+    "habituels": "المعتاد",
+    "ajouterNom": "إضافة {{nom}}",
+    "parRayon": "حسب القسم",
+    "rayonAutres": "أخرى",
+    "cocher": "تم الشراء",
+    "decocher": "للشراء",
+    "supprimer": "حذف",
+    "articleSupprime": "تم حذف {{nom}}",
+    "annuler": "تراجع",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "السعر التقديري للقائمة: {{prix}}",
+    "partageModifiable": "قائمة مشتركة · قابلة للتعديل",
+    "partageRefuse": "لم يعد بإمكانك تعديل هذه القائمة.",
+    "diminuer": "تقليل الكمية",
+    "augmenter": "زيادة الكمية"
   }
 }

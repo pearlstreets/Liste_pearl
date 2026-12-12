@@ -4342,5 +4342,22 @@
     "fraisIndisponibles": "Стоимость доставки недоступна",
     "recalculerFrais": "Пересчитать стоимость",
     "prixMisAJour": "Цена обновлена"
+  },
+  "listeAvancee": {
+    "habituels": "Обычные покупки",
+    "ajouterNom": "Добавить {{nom}}",
+    "parRayon": "По отделам",
+    "rayonAutres": "Другое",
+    "cocher": "Куплено",
+    "decocher": "Купить",
+    "supprimer": "Удалить",
+    "articleSupprime": "{{nom}}: удалено",
+    "annuler": "Отменить",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Примерная стоимость списка: {{prix}}",
+    "partageModifiable": "Общий список · можно изменять",
+    "partageRefuse": "Вы больше не можете изменять этот список.",
+    "diminuer": "Уменьшить количество",
+    "augmenter": "Увеличить количество"
   }
 }
