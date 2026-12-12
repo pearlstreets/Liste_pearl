@@ -1,4 +1,13 @@
-import { apiPost, apiPut, apiUpload, apiDeleteWithStatus, saveTokens, clearTokens, getTokens, apiGet } from './api';
+import {
+  apiPost,
+  apiPut,
+  apiUpload,
+  apiDeleteWithStatus,
+  saveTokens,
+  clearTokens,
+  getTokens,
+  apiGet,
+} from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   clearAllMenus,
@@ -6,6 +15,7 @@ import {
   hasMuscuHorsCompte,
   MUSCU_LOG_ARCHIVE_PREFIX,
   MENUS_KEY,
+  compterPhotosSuiviPersonnes,
 } from '../lib/menus/storage';
 import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
 import { setSecureItem, removeSecureItem, removeSecureItems, SECURE_KEYS } from './secureStorage';
@@ -32,16 +42,15 @@ export async function registerUser({
   // (manualAddress + automatic_address) en JSON string. Pearl List n'a pas de
   // champ adresse à l'inscription → placeholder, complété plus tard dans le
   // profil / à la livraison. Contrat vérifié sur app-prod (201 Created).
-  const addr =
-    address || {
-      address1: '',
-      address2: '',
-      postalCode: '',
-      city: '',
-      country: 'France',
-      lat: '',
-      lang: '',
-    };
+  const addr = address || {
+    address1: '',
+    address2: '',
+    postalCode: '',
+    city: '',
+    country: 'France',
+    lat: '',
+    lang: '',
+  };
   const addrStr = JSON.stringify(addr);
   const fd = new FormData();
   fd.append('username', username);
@@ -273,7 +282,12 @@ export async function listerDonneesNonSauvegardees() {
     let suivi = raw ? JSON.parse(raw) : null;
     if (suivi && typeof suivi === 'object' && Number.isInteger(suivi.v) && 'data' in suivi)
       suivi = suivi.data;
-    const nombre = suivi && Array.isArray(suivi.photos) ? suivi.photos.length : 0;
+    let nombre = suivi && Array.isArray(suivi.photos) ? suivi.photos.length : 0;
+    // Photos des autres personnes suivies (MENUS_PERSONNES) : aussi des fichiers de l'appareil.
+    try {
+      nombre +=
+        typeof compterPhotosSuiviPersonnes === 'function' ? await compterPhotosSuiviPersonnes() : 0;
+    } catch {}
     if (nombre > 0) perdues.push({ type: 'photosSuivi', nombre });
   } catch {}
   return { menusFlushed: true, perdues };

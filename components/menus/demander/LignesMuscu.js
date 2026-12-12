@@ -1,0 +1,294 @@
+// Lignes de résultats côté Muscu : Voir, Ajouter au programme, Remplacer dans le programme, séance proposée.
+// Le programme n'est jamais modifié sans confirmation.
+import React, { useRef, useState } from 'react';
+import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
+import { Ionicons } from '../../ui/IoniconsSens';
+import { T } from '../theme';
+import Bouton from './Bouton';
+import { useMuscu } from '../muscu/MuscuContext';
+import useT from '../useT';
+import { exerciseById } from '../../../lib/menus/muscuExercises';
+import {
+  addToProgram,
+  editInProgram,
+  swapInProgram,
+  estimateMinutes,
+} from '../../../lib/menus/muscuTraining';
+import { remplacerDansProgramme } from '../../../lib/menus/demander';
+
+const MAX_PAR_SEANCE = 15; // même plafond que cleanProgram
+
+export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
+  const t = useT();
+  const mu = useMuscu();
+  const occupe = useRef(false);
+  const [choix, setChoix] = useState(null); // { cle, exercices:[{exerciceId, series, reps}] }
+  const program = mu && mu.program;
+  const jours = (program && program.days) || [];
+  const nom = (id) => {
+    try {
+      return mu.exName(id);
+    } catch {
+      return String(id);
+    }
+  };
+  const nomJour = (d) => {
+    try {
+      return mu.dayName(d);
+    } catch {
+      return String(d && d.id);
+    }
+  };
+
+  const appliquer = (cle, fn, message, titre) => {
+    if (occupe.current) return;
+    Alert.alert(titre, message, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('demander.oui'),
+        onPress: () => {
+          if (occupe.current) return;
+          occupe.current = true;
+          try {
+            const next = fn();
+            if (!next) {
+              Alert.alert(t('demander.erreur'));
+              return;
+            }
+            mu.setProgram(next);
+            marquerFait(cle);
+            setChoix(null);
+          } catch {
+            Alert.alert(t('demander.erreur'));
+          } finally {
+            occupe.current = false;
+          }
+        },
+      },
+    ]);
+  };
+
+  const ajouterA = (jour, liste, cle) => {
+    const d = jours.find((x) => x.id === jour.id);
+    if (!d) return;
+    if (d.exercises.length + liste.length > MAX_PAR_SEANCE) {
+      Alert.alert(t('demander.jourPlein'));
+      return;
+    }
+    const but = (mu.profile && mu.profile.goal) || 'masse';
+    appliquer(
+      cle,
+      () => {
+        let p = program;
+        for (const x of liste) {
+          if (!exerciseById(x.exerciceId)) continue;
+          p = addToProgram(p, d.id, x.exerciceId, but);
+          if (p && x.series) {
+            const j = p.days.find((y) => y.id === d.id);
+            const idx = j ? j.exercises.length - 1 : -1;
+            if (idx >= 0)
+              p = editInProgram(p, d.id, idx, { sets: x.series, repsMin: x.reps, repsMax: x.reps });
+          }
+          if (!p) return null;
+        }
+        return p;
+      },
+      liste.length === 1
+        ? t('demander.confirmerExoAjouter', { exo: nom(liste[0].exerciceId), seance: nomJour(d) })
+        : t('demander.confirmerSeance', { seance: nomJour(d) }),
+      t('demander.ajouterProgramme')
+    );
+  };
+
+  if (choix) {
+    return (
+      <View>
+        <TouchableOpacity
+          onPress={() => setChoix(null)}
+          accessibilityRole="button"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={s.retour}
+        >
+          <Ionicons name="chevron-back" size={16} color={T.ink} />
+          <Text style={s.retourTxt}>{t('demander.choisirSeance')}</Text>
+        </TouchableOpacity>
+        {jours.map((d) => (
+          <TouchableOpacity
+            key={d.id}
+            onPress={() => ajouterA(d, choix.exercices, choix.cle)}
+            accessibilityRole="button"
+            style={s.jour}
+          >
+            <Text style={s.jourNom} numberOfLines={1}>
+              {nomJour(d)}
+            </Text>
+            <Ionicons name="chevron-forward" size={16} color={T.faint} />
+          </TouchableOpacity>
+        ))}
+      </View>
+    );
+  }
+
+  const sansProgramme = jours.length === 0;
+  const voir = (id) =>
+    onVoir ? (
+      <Bouton blanc icon="eye-outline" label={t('demander.voir')} onPress={() => onVoir(id)} />
+    ) : null;
+
+  return (
+    <View>
+      {sansProgramme ? <Text style={s.info}>{t('demander.pasDeProgramme')}</Text> : null}
+      {actions.map((a, k) => {
+        if (a.type === 'seance') {
+          const liste = a.exercices.filter((x) => exerciseById(x.exerciceId));
+          if (!liste.length) return null;
+          const cle = `seance|${liste.map((x) => x.exerciceId).join(',')}`;
+          const ok = !!fait[cle];
+          let min = 0;
+          try {
+            min = estimateMinutes({
+              exercises: liste.map((x) => ({
+                sets: x.series,
+                rest: exerciseById(x.exerciceId).kind === 'poly' ? 90 : 60,
+              })),
+            });
+          } catch {
+            min = 0;
+          }
+          return (
+            <View key={`seance-${k}`} style={s.carte}>
+              <Text style={s.titre}>{t('demander.seanceTitre')}</Text>
+              {min ? <Text style={s.meta}>{t('demander.duree', { min })}</Text> : null}
+              <View style={{ marginTop: 8 }}>
+                {liste.map((x) => {
+                  const ex = exerciseById(x.exerciceId);
+                  return (
+                    <TouchableOpacity
+                      key={x.exerciceId}
+                      disabled={!onVoir}
+                      onPress={() => onVoir && onVoir(x.exerciceId)}
+                      accessibilityRole="button"
+                      style={s.ligne}
+                    >
+                      <Text style={s.ligneNom} numberOfLines={1}>
+                        {nom(x.exerciceId)}
+                      </Text>
+                      <Text style={s.meta}>
+                        {t(ex.unit === 'sec' ? 'demander.seriesSec' : 'demander.series', {
+                          series: x.series,
+                          reps: x.reps,
+                        })}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+              {!sansProgramme ? (
+                <View style={s.actions}>
+                  <Bouton
+                    icon={ok ? 'checkmark' : 'add'}
+                    label={ok ? t('demander.ajoute') : t('demander.ajouterSeance')}
+                    disabled={ok}
+                    onPress={() => setChoix({ cle, exercices: liste })}
+                  />
+                </View>
+              ) : null}
+            </View>
+          );
+        }
+        const id = a.type === 'remplacer_exercice' ? a.nouveauId : a.exerciceId;
+        const ex = exerciseById(id);
+        if (!ex) return null;
+        const cle = `${a.type}|${a.ancienId || ''}|${id}`;
+        const ok = !!fait[cle];
+        const sousTitre = [mu.muscleName(ex.muscle), t(`muscu.equip_${ex.equip}`)]
+          .filter(Boolean)
+          .join(' · ');
+        const jourFixe =
+          a.type === 'ajouter_exercice' && a.jour ? jours.find((d) => d.id === a.jour) : null;
+        return (
+          <View key={`${a.type}-${id}-${k}`} style={s.carte}>
+            <Text style={s.titre} numberOfLines={2}>
+              {nom(id)}
+            </Text>
+            <Text style={s.meta}>{sousTitre}</Text>
+            {a.type === 'remplacer_exercice' ? (
+              <Text style={s.meta}>{t('demander.aLaPlaceDe', { exo: nom(a.ancienId) })}</Text>
+            ) : null}
+            <View style={s.actions}>
+              {voir(id)}
+              {sansProgramme ? null : a.type === 'remplacer_exercice' ? (
+                <Bouton
+                  icon={ok ? 'checkmark' : 'swap-horizontal'}
+                  label={ok ? t('demander.remplace') : t('demander.remplacerExo')}
+                  disabled={ok}
+                  onPress={() =>
+                    appliquer(
+                      cle,
+                      () => remplacerDansProgramme(program, a.ancienId, a.nouveauId, swapInProgram),
+                      t('demander.confirmerExoRemplacer', {
+                        ancien: nom(a.ancienId),
+                        nouveau: nom(a.nouveauId),
+                      }),
+                      t('demander.remplacerExo')
+                    )
+                  }
+                />
+              ) : (
+                <Bouton
+                  icon={ok ? 'checkmark' : 'add'}
+                  label={ok ? t('demander.ajoute') : t('demander.ajouterProgramme')}
+                  disabled={ok}
+                  onPress={() =>
+                    jourFixe
+                      ? ajouterA(jourFixe, [{ exerciceId: id }], cle)
+                      : jours.length === 1
+                        ? ajouterA(jours[0], [{ exerciceId: id }], cle)
+                        : setChoix({ cle, exercices: [{ exerciceId: id }] })
+                  }
+                />
+              )}
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  info: { fontSize: 13, color: T.muted, marginBottom: 10 },
+  carte: {
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: 16,
+    padding: 12,
+    marginBottom: 10,
+    backgroundColor: T.card,
+  },
+  titre: { fontSize: 15, fontWeight: '700', color: T.ink },
+  meta: { fontSize: 12.5, color: T.muted, marginTop: 2 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 10, gap: 8 },
+  ligne: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 6,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: T.border,
+  },
+  ligneNom: { flex: 1, fontSize: 14, color: T.ink, marginRight: 10 },
+  retour: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  retourTxt: { fontSize: 14, fontWeight: '700', color: T.ink, marginLeft: 4 },
+  jour: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    marginBottom: 8,
+  },
+  jourNom: { flex: 1, fontSize: 14, fontWeight: '700', color: T.ink },
+});
