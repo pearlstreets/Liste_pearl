@@ -70,6 +70,8 @@ export default function AujourdhuiScreen({
   onOpenMuscu,
   onOpenTableau,
   onOpenRecipe,
+  // Écran empilé (onglet Muscu, « Voir tout mon suivi ») : flèche retour en haut.
+  onClose,
 }) {
   const t = useT();
   const p = usePersonnes();
@@ -150,7 +152,7 @@ export default function AujourdhuiScreen({
   const minutesSeance = fiche && fiche.trainMin ? fiche.trainMin : 45;
   const estAujourdhui = date === dateDe();
 
-  return (
+  const page = (
     <ScrollView
       style={s.fill}
       contentContainerStyle={[s.page, { paddingBottom: Math.max(60, (tabH || 0) + 24) }]}
@@ -487,6 +489,22 @@ export default function AujourdhuiScreen({
       />
     </ScrollView>
   );
+  if (!onClose) return page;
+  return (
+    <View style={s.fill}>
+      <View style={s.barreRetour}>
+        <TouchableOpacity
+          onPress={onClose}
+          style={s.retour}
+          accessibilityRole="button"
+          accessibilityLabel={t('suivi.retour')}
+        >
+          <Ionicons name="chevron-back" size={24} color={C.ink} />
+        </TouchableOpacity>
+      </View>
+      {page}
+    </View>
+  );
 }
 
 /**
@@ -813,6 +831,14 @@ const s = creerStyles(() => ({
   fill: { flex: 1 },
   page: { paddingHorizontal: TAILLES.marge, paddingTop: 16 },
   tete: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.l },
+  // Flèche retour de l'écran empilé : même place que celle du tableau de suivi.
+  barreRetour: { paddingHorizontal: TAILLES.marge - 6, paddingTop: ESPACE.s },
+  retour: {
+    width: TAILLES.icone,
+    height: TAILLES.icone,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   grandTitre: { fontWeight: '800', fontSize: 34, letterSpacing: -0.68, color: C.ink },
   date: { fontSize: 14, color: C.muted, marginTop: 2 },
   ligne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

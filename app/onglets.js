@@ -73,6 +73,22 @@ export function routeDOnglet(nom, params) {
   return { name: nom, params };
 }
 
+// Segments de l'onglet Menus (les recettes seulement) et anciens segments redirigés.
+export const SEGMENTS_MENUS = ['week', 'discover'];
+export const VOLET_MUSCU_SUIVI = 'aujourdhui';
+
+/**
+ * Destination d'un segment de Menus demandé (route { segment, n }, MENUS_OUVRIR_SEGMENT, rappel) :
+ * { menus: 'week' | 'discover' } reste dans Menus ; 'shop' (Courses) va dans Acheter > Comparer > Menus ;
+ * l'ancien 'today' (suivi du jour) va dans l'onglet Muscu, volet Aujourd'hui ; tout le reste : null.
+ */
+export function destinationSegmentMenus(x) {
+  if (SEGMENTS_MENUS.includes(x)) return { menus: x };
+  if (x === 'shop') return { name: ROUTE_ACHETER, params: { segment: SEGMENT_COMPARER, source: SOURCE_MENUS } };
+  if (x === 'today') return { name: ROUTE_MUSCU, params: { volet: VOLET_MUSCU_SUIVI } };
+  return null;
+}
+
 /** navigation.navigate tolérant aux anciens noms d'onglet. Ne lève jamais. */
 export function allerA(navigation, nom, params) {
   try {

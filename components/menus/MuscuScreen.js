@@ -85,7 +85,7 @@ function Squelette() {
   );
 }
 
-function Hub({ p, m }) {
+function Hub({ p, m, onOpenSuivi, voletDemande }) {
   const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
@@ -153,6 +153,15 @@ function Hub({ p, m }) {
     setTab(x);
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: false });
   }, []);
+
+  // Volet demandé par l'onglet (paramètre de route, ancien segment « Aujourd'hui » de Menus).
+  const voletN = voletDemande ? voletDemande.n : undefined;
+  const voletV = voletDemande ? voletDemande.volet : undefined;
+  useEffect(() => {
+    if (!TABS.includes(voletV)) return;
+    setSettings(false);
+    openTab(voletV);
+  }, [voletV, voletN, openTab]);
 
   const scrollTop = useCallback(() => {
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: true });
@@ -294,6 +303,9 @@ function Hub({ p, m }) {
               renderSuivi={renderSuivi}
             />
           ) : null}
+          {tab === 'aujourdhui' && onOpenSuivi ? (
+            <TextLink label={t('suivi.voirToutSuivi')} onPress={onOpenSuivi} style={s.toutSuivi} />
+          ) : null}
           {tab === 'programme' ? <ProgramPanel /> : null}
           {/* Nutrition montée seulement quand son volet est affiché. */}
           {tab === 'nutrition' ? (
@@ -318,7 +330,7 @@ function Hub({ p, m }) {
   );
 }
 
-export default function MuscuScreen({ onOpenRecipe }) {
+export default function MuscuScreen({ onOpenRecipe, onOpenSuivi, voletDemande }) {
   const p = usePersonnes();
   // Données de Menus (plan, recettes) pour le suivi du jour : un seul fournisseur, monté par l'onglet.
   const m = useMenus();
@@ -339,7 +351,7 @@ export default function MuscuScreen({ onOpenRecipe }) {
       lecture={p.lecture}
     >
       <KeyboardDoneBar />
-      <Hub p={p} m={m} />
+      <Hub p={p} m={m} onOpenSuivi={onOpenSuivi} voletDemande={voletDemande} />
       <AskHost />
     </MuscuProvider>
   );
@@ -398,4 +410,5 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
+  toutSuivi: { alignSelf: 'center', marginTop: ESPACE.m },
 }));

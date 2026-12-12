@@ -16,10 +16,12 @@ import Onboarding from './Onboarding';
 import RecipeScreen from './RecipeScreen';
 import CookMode from './CookMode';
 import RecipeEditScreen from './RecipeEditScreen';
+import AujourdhuiScreen from './suivi/AujourdhuiScreen';
+import TableauSuivi from './suivi/TableauSuivi';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
 
-function Contenu({ navigation }) {
+function Contenu({ navigation, route }) {
   const t = useT();
   const m = useMenus();
   const focused = useIsFocused();
@@ -29,6 +31,19 @@ function Contenu({ navigation }) {
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
   const openCook = useCallback((id, persons) => push({ type: 'cook', id, persons }), [push]);
   const openEdit = useCallback((id) => push({ type: 'recipeEdit', id: id || null }), [push]);
+  // Suivi complet (ancien segment « Aujourd'hui » de Menus) : tous les jours passés, poids, eau, nuit, repas…
+  const openSuivi = useCallback(() => push({ type: 'suivi' }), [push]);
+  const openTableau = useCallback(() => push({ type: 'tableau' }), [push]);
+  // Volet demandé ({ volet, n }) : paramètres de la route (allerA(navigation, 'muscu', { volet, n })) ou ancien
+  // segment 'today' émis par un écran.
+  const [voletDemande, setVoletDemande] = useState(null);
+  const voletParam = route && route.params ? route.params.volet : undefined;
+  const voletNonce = route && route.params ? route.params.n : undefined;
+  useEffect(() => {
+    if (typeof voletParam !== 'string' || !voletParam) return;
+    setStack([]);
+    setVoletDemande({ volet: voletParam, n: voletNonce });
+  }, [voletParam, voletNonce]);
 
   // Segment de Menus demandé depuis Muscu (« Composer » de Nutrition : Ma semaine) : l'onglet Menus s'ouvre
   // sur ce segment (Menus pas encore monté compris, la demande passe par les paramètres de sa route).
@@ -37,6 +52,12 @@ function Contenu({ navigation }) {
     const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => {
       const x = e && e.tab;
       if (typeof x !== 'string' || !x) return;
+      // Ancien segment « Aujourd'hui » : il vit ici (volet Aujourd'hui), Menus n'est pas ouvert.
+      if (x === 'today') {
+        setStack([]);
+        setVoletDemande({ volet: 'aujourdhui', n: Date.now() });
+        return;
+      }
       try {
         navigation.navigate('menus', { segment: x, n: Date.now() });
       } catch {}
@@ -74,7 +95,11 @@ function Contenu({ navigation }) {
   return (
     <View style={s.fill}>
       <View style={s.fill}>
-        <MuscuScreen onOpenRecipe={openRecipe} />
+        <MuscuScreen
+          onOpenRecipe={openRecipe}
+          onOpenSuivi={openSuivi}
+          voletDemande={voletDemande}
+        />
       </View>
       {top ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: T.bg }]}>
@@ -92,17 +117,27 @@ function Contenu({ navigation }) {
           ) : null}
           {top.type === 'cook' ? <CookMode id={top.id} persons={top.persons} onClose={pop} /> : null}
           {top.type === 'recipeEdit' ? <RecipeEditScreen id={top.id} onClose={pop} /> : null}
+          {top.type === 'suivi' ? (
+            <AujourdhuiScreen
+              m={m}
+              visible={focused}
+              onOpenRecipe={openRecipe}
+              onOpenTableau={openTableau}
+              onClose={pop}
+            />
+          ) : null}
+          {top.type === 'tableau' ? <TableauSuivi m={m} onClose={pop} /> : null}
         </View>
       ) : null}
     </View>
   );
 }
 
-export default function MuscuOnglet({ navigation }) {
+export default function MuscuOnglet({ navigation, route }) {
   return (
     <SafeAreaView style={s.root} edges={['top']}>
       <AvecMenus>
-        <Contenu navigation={navigation} />
+        <Contenu navigation={navigation} route={route} />
       </AvecMenus>
     </SafeAreaView>
   );
