@@ -367,8 +367,8 @@ const styles = creerStyles(() => ({
   cache: { display: 'none' },
   // « À acheter » : titre et choix de la source (Ma liste ou Menus) sur une ligne, à la marge des pages.
   ligneSources: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', paddingHorizontal: TAILLES.marge, marginTop: 20, marginBottom: 12, columnGap: 8, rowGap: 8 },
-  // Panier vide : les puces seules, juste sous le segment.
-  ligneSourcesEnTete: { marginTop: 8 },
+  // Panier vide : les puces seules, centrées juste sous le segment.
+  ligneSourcesEnTete: { marginTop: 8, justifyContent: 'center' },
   titreSection: { ...TYPO.titreSection, color: THEME.ink, flexShrink: 1, marginRight: 'auto' },
   // État vide unique du Panier : centré, cercle vert fluo, deux boutons (plein puis contour).
   accueil: { minHeight: 380, alignItems: 'center', justifyContent: 'center', paddingHorizontal: TAILLES.marge + 8, paddingVertical: 24 },
