@@ -2,5 +2,9 @@
   "achats": {
     "dansLePanier": "Nel carrello",
     "aAcheter": "Da comprare"
+  },
+  "favorites": {
+    "introuvablesTitre": "Preferiti non più venduti vicino a te",
+    "introuvablesAide": "I negozi vicini non li propongono più: rimuovili qui se vuoi."
   }
 }

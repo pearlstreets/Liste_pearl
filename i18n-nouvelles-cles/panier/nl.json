@@ -2,5 +2,9 @@
   "achats": {
     "dansLePanier": "In je winkelmand",
     "aAcheter": "Nog te kopen"
+  },
+  "favorites": {
+    "introuvablesTitre": "Favorieten die niet meer in de buurt verkocht worden",
+    "introuvablesAide": "Winkels in de buurt bieden ze niet meer aan: verwijder ze hier als je wilt."
   }
 }

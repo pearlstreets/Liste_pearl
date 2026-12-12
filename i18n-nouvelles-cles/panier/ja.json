@@ -2,5 +2,9 @@
   "achats": {
     "dansLePanier": "カートの中",
     "aAcheter": "買うもの"
+  },
+  "favorites": {
+    "introuvablesTitre": "近くで販売されなくなったお気に入り",
+    "introuvablesAide": "近くのお店では取り扱いがなくなりました。必要ならここで削除できます。"
   }
 }

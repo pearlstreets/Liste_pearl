@@ -8,6 +8,8 @@ import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { INSET_BAS, THEME } from "../../components/commun/theme";
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { creerStyles } from '../../components/ui/apparence';
+import { useProduitsBoutiques, useFavorisProduits } from './rayons/useRayons';
+import { repartirFavorisProduits } from './favorisProduits';
 
 const favStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -43,11 +45,23 @@ const favStyles = creerStyles(() => ({
 // Fenêtre Favoris (ligne « Favoris » du Profil) : deux raccourcis.
 // « Boutiques » → segment Boutiques avec le filtre Favoris (onBoutiques) ;
 // « Produits » → Rayons sur « Mes produits préférés » (onProduits), où chaque
-// produit favori se retire avec son cœur. Aucune donnée n'est modifiée ici.
+// produit favori se retire avec son cœur. Les favoris que Rayons ne peut plus
+// montrer (produit plus vendu par une boutique proche) sont listés ici avec
+// un bouton de retrait, et le compteur « Produits » ne compte que les favoris
+// visibles dans Rayons. Catalogue : même cache que Rayons (pas de second appel).
 const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
   const { t } = useTranslation();
   const [nbBoutiques, setNbBoutiques] = React.useState(null);
   const [nbProduits, setNbProduits] = React.useState(null);
+  const { produits, chargement } = useProduitsBoutiques(true);
+  const { favoris, basculer } = useFavorisProduits(true);
+  // Catalogue lu : sinon on ne sait pas encore ce qui est introuvable.
+  const catalogueLu = !chargement && produits.length > 0;
+  const { visibles, introuvables } = React.useMemo(
+    () => repartirFavorisProduits(favoris, produits),
+    [favoris, produits]
+  );
+  const nbProduitsAffiche = catalogueLu ? visibles.length : nbProduits;
 
   React.useEffect(() => {
     let vivant = true;
@@ -72,7 +86,7 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
     },
     {
       cle: 'products', icone: 'heart', titre: t('favorites.products', 'Produits'), onPress: onProduits,
-      sous: nbProduits === null ? '' : nbProduits > 0 ? t('counts.products', { count: nbProduits }) : t('favorites.noFavProducts', 'Aucun produit favori'),
+      sous: nbProduitsAffiche === null ? '' : nbProduitsAffiche > 0 ? t('counts.products', { count: nbProduitsAffiche }) : t('favorites.noFavProducts', 'Aucun produit favori'),
     },
   ];
 
@@ -109,6 +123,28 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
             </View>
           </TouchableOpacity>
         ))}
+        {catalogueLu && introuvables.length > 0 ? (
+          <View style={{ marginTop: 20 }}>
+            <View style={{ paddingHorizontal: TAILLES.marge }}>
+              <Text style={favStyles.cardTitle}>{t('favorites.introuvablesTitre', 'Favoris plus vendus près de vous')}</Text>
+              <Text style={favStyles.cardSub}>{t('favorites.introuvablesAide', 'Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin.')}</Text>
+            </View>
+            {introuvables.map((f) => (
+              <View key={f.name} style={favStyles.card}>
+                <View style={favStyles.cardRow}>
+                  <View style={favStyles.cardBody}>
+                    <Text style={favStyles.cardTitle} numberOfLines={2}>{f.name}</Text>
+                    {f.detail ? <Text style={favStyles.cardSub} numberOfLines={1}>{f.detail}</Text> : null}
+                  </View>
+                  <TouchableOpacity onPress={() => basculer(f)} activeOpacity={0.8} style={favStyles.favBtn}
+                    accessibilityRole="button" accessibilityLabel={t('rayons.retirerFavori', { produit: f.name })}>
+                    <Ionicons name="heart" size={18} color={THEME.brand} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ))}
+          </View>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
     </View>

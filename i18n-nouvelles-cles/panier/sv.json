@@ -2,5 +2,9 @@
   "achats": {
     "dansLePanier": "I varukorgen",
     "aAcheter": "Att köpa"
+  },
+  "favorites": {
+    "introuvablesTitre": "Favoriter som inte längre säljs nära dig",
+    "introuvablesAide": "Butiker i närheten erbjuder dem inte längre: ta bort dem här om du vill."
   }
 }

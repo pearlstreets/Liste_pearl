@@ -2,5 +2,9 @@
   "achats": {
     "dansLePanier": "购物车中",
     "aAcheter": "待购买"
+  },
+  "favorites": {
+    "introuvablesTitre": "附近已不再出售的收藏",
+    "introuvablesAide": "附近的店铺已不再提供这些商品，如有需要可在此移除。"
   }
 }

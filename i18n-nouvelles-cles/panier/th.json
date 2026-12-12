@@ -2,5 +2,9 @@
   "achats": {
     "dansLePanier": "ในตะกร้า",
     "aAcheter": "ที่ต้องซื้อ"
+  },
+  "favorites": {
+    "introuvablesTitre": "รายการโปรดที่ไม่มีขายใกล้คุณแล้ว",
+    "introuvablesAide": "ร้านใกล้เคียงไม่มีจำหน่ายแล้ว ลบออกได้ที่นี่หากต้องการ"
   }
 }
