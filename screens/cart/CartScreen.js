@@ -1392,18 +1392,21 @@ const CartScreen = ({ isAuth, integre = false }) => {
         {/* Premier enfant dans les deux rendus : l'écran Rayons reste ouvert quand le panier se remplit. */}
         {fenetreRayons}
         <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
+          {/* Dans Acheter, le segment « Panier » sert déjà de titre. */}
+          {integre ? null : (
           <View style={cartStyles.header}>
             {/* Squelette : hauteur de la ligne titre + poubelle du panier rempli. */}
             <View style={!panierLu && vue === 'panier' ? { minHeight: TAILLES.icone, justifyContent: 'center' } : null}>
               <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
             </View>
           </View>
+          )}
           {segmentVue}
           {vue === 'commandes' ? listeCommandes : !panierLu ? <SquelettePanier /> : (
           <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
             <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
               <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
-              <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>
+              {integre ? null : <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>}
               {/* Deux chemins pour remplir le panier, dans l'onglet Acheter. */}
               <View style={VIDE_ACTIONS}>
                 <TouchableOpacity onPress={() => allerA(navigation, 'shops')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
@@ -1573,7 +1576,8 @@ const CartScreen = ({ isAuth, integre = false }) => {
       <View style={cartStyles.header}>
         <View style={cartStyles.headerRow}>
           <View style={{ flex: 1 }}>
-            <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
+            {/* Dans Acheter, le segment « Panier » sert déjà de titre : seule la poubelle reste. */}
+            {integre ? null : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>

@@ -1151,7 +1151,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             ) : null}
 
             {/* Bandeau info quand liste vide */}
-            {showingDefaults && !loading && realShops !== null && (
+            {showingDefaults && !loading && realShops !== null && shopsAffiches.length > 0 && (
               <View style={prodStyles.infoBanner}>
                 <Ionicons name="information-circle" size={18} color={THEME.brand} />
                 <TexteEquilibre style={prodStyles.infoTxt}>{t('productsScreen.defaultProducts', 'Ajoutez des articles dans Ma Liste puis appuyez sur « Comparer ma liste » pour voir les résultats ici.')}</TexteEquilibre>

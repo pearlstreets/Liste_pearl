@@ -194,19 +194,10 @@ function Inner({ navigation, route }) {
     return () => sub.remove();
   }, [focused, stack.length, tab, pop, home]);
 
-  // En-tête : roue des réglages seule en haut à droite, puis les onglets (Ma semaine, Recettes) sur toute la largeur.
+  // En-tête sur une seule ligne : les deux onglets (Ma semaine, Recettes), puis la roue des réglages à droite.
   // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
   const entete = (
     <View style={s.header}>
-      <TouchableOpacity
-        onPress={() => push({ type: 'settings' })}
-        style={s.gear}
-        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-        accessibilityRole="button"
-        accessibilityLabel={t('settings.title')}
-      >
-        <Ionicons name="settings-outline" size={22} color={T.ink} />
-      </TouchableOpacity>
       <View style={s.seg}>
         {/* Sans défilement : chaque onglet selon son libellé, 8 pt de chaque côté du texte (pastille active
             aérée, 16 pt entre deux libellés) ; le texte rétrécit un peu si besoin, jamais sous 12 pt. */}
@@ -230,6 +221,15 @@ function Inner({ navigation, route }) {
           </TouchableOpacity>
         ))}
       </View>
+      <TouchableOpacity
+        onPress={() => push({ type: 'settings' })}
+        style={s.gear}
+        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+        accessibilityRole="button"
+        accessibilityLabel={t('settings.title')}
+      >
+        <Ionicons name="settings-outline" size={22} color={T.ink} />
+      </TouchableOpacity>
     </View>
   );
 
@@ -351,10 +351,14 @@ const s = creerStyles(() => ({
   // Barre d'onglets un peu plus large que le contenu (10 pt du bord au lieu de 20) : les libellés tiennent
   // à 375 pt dans les 13 langues avec 8 pt de chaque côté.
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     paddingHorizontal: MARGE_BARRE,
     paddingTop: 4,
   },
   seg: {
+    flex: 1,
     flexDirection: 'row',
     height: TAILLES.champ,
     marginTop: 4,
@@ -380,8 +384,7 @@ const s = creerStyles(() => ({
   segTxt: { ...TYPO.boutonPetit, color: T.muted },
   // Roue alignée sur la marge du contenu (bord droit à 20 pt), comme un bouton de barre de navigation.
   gear: {
-    alignSelf: 'flex-end',
-    marginRight: TAILLES.marge - MARGE_BARRE,
+    marginTop: 4,
     width: TAILLES.icone,
     height: TAILLES.icone,
     borderRadius: TAILLES.icone / 2,
