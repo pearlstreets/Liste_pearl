@@ -4,7 +4,7 @@
 // (lib/photon), tous les champs. Ouverte directement sur le formulaire depuis
 // le Panier (`direct`) : le retour ferme la fenêtre.
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import * as Location from 'expo-location';
@@ -19,6 +19,7 @@ import { fetchPhotonSuggestions } from '../../../lib/photon';
 import { formatSavedAddress } from '../../cart/adresses';
 import { profStyles } from '../profStyles';
 import EnTeteModale from './EnTeteModale';
+import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
 import CarteErreur from './CarteErreur';
 import { FORMULAIRE_ADRESSE_VIDE, formulaireDepuisAdresse, adresseComplete, corpsAdresse, marquerParDefaut } from './adresseLogique';
 
@@ -375,22 +376,27 @@ export default function ModaleAdresses({
     </KeyboardAvoidingView>
   );
 
+  // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
+  const glisser = useGlisserPourFermer(retour);
+
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={retour} onDismiss={onDismiss}>
-      <SafeAreaView style={profStyles.modalScreen} edges={[]}>
-        <EnTeteModale titre={titre} onRetour={retour} />
-        {vue === 'formulaire' ? rendreFormulaire() : (
-          <>
-            {rendreListe()}
-            <View style={profStyles.addrFooter}>
-              <TouchableOpacity activeOpacity={0.9} onPress={ouvrirAjout} style={profStyles.primaryBtn}>
-                <Ionicons name="add" size={18} color={MARCHE.ink} />
-                <Text numberOfLines={1} style={profStyles.primaryBtnTxt}>{t('profile.addrAdd', 'Ajouter une adresse')}</Text>
-              </TouchableOpacity>
-            </View>
-          </>
-        )}
-      </SafeAreaView>
+      <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
+        <SafeAreaView style={profStyles.modalScreen} edges={[]}>
+          <EnTeteModale titre={titre} onRetour={retour} glisser={glisser} />
+          {vue === 'formulaire' ? rendreFormulaire() : (
+            <>
+              {rendreListe()}
+              <View style={profStyles.addrFooter}>
+                <TouchableOpacity activeOpacity={0.9} onPress={ouvrirAjout} style={profStyles.primaryBtn}>
+                  <Ionicons name="add" size={18} color={MARCHE.ink} />
+                  <Text numberOfLines={1} style={profStyles.primaryBtnTxt}>{t('profile.addrAdd', 'Ajouter une adresse')}</Text>
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
+        </SafeAreaView>
+      </Animated.View>
     </Modal>
   );
 }
