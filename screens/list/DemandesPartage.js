@@ -5,7 +5,7 @@ import Modal from '../../components/DeuxEcrans';
 import { View, Text, TouchableOpacity, Alert, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
+import { TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { profStyles } from "../profile/profStyles";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
@@ -41,9 +41,12 @@ export function useDemandesPartage(t) {
   return { shareRequests, setShareRequests, blockedUsers, setBlockedUsers, shareRequestsVisible, setShareRequestsVisible, loadShareData, runShareAction };
 }
 
-// Fenêtre « Partage de listes » (version invité et version connectée, inchangées).
-export function DemandesPartageModale({ t, partage, invite }) {
-  const { shareRequests, blockedUsers, shareRequestsVisible, setShareRequestsVisible, runShareAction } = partage;
+// Contenu « Demandes reçues » (Accepter, Refuser, Bloquer) puis « Utilisateurs
+// bloqués » (Débloquer). Partagé par la fenêtre ci-dessous et la feuille de
+// partage de Ma Liste. `styleTitre` : style des titres de section.
+export function DemandesPartageContenu({ t, partage, styleTitre }) {
+  const { shareRequests, blockedUsers, runShareAction } = partage;
+  const titre = styleTitre || profStyles.sectionTitle;
   // Bloquer est rare et lourd : une confirmation évite un blocage par erreur.
   const confirmerBlocage = (r) => {
     if (!r.from?.id) return;
@@ -52,92 +55,59 @@ export function DemandesPartageModale({ t, partage, invite }) {
       { text: t('listScreen.blockUser', 'Bloquer cette personne'), style: 'destructive', onPress: () => runShareAction(() => blockUserById(r.from.id)) },
     ]);
   };
-  if (invite) return (
-        <Modal visible={shareRequestsVisible} animationType="slide" onRequestClose={() => setShareRequestsVisible(false)}>
-          <SafeAreaView style={{ flex:1, backgroundColor:THEME.bg }}>
-            <View style={{ flexDirection:'row', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:16, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-              <TouchableOpacity onPress={() => setShareRequestsVisible(false)} hitSlop={{top:10,bottom:10,left:10,right:10}}>
-                <Ionicons name="arrow-back" size={24} color={THEME.ink} />
-              </TouchableOpacity>
-              <Text style={{ flex:1, marginLeft:12, fontSize:18, fontWeight: '700', color:THEME.ink }} numberOfLines={1}>{t('profile.listShares', 'Partage de listes')}</Text>
-            </View>
-            <ScrollView contentContainerStyle={{ padding:TAILLES.marge }}>
-              <Text style={profStyles.sectionTitle}>{t('profile.pendingRequestsTitle', 'Demandes reçues')}</Text>
-              {shareRequests.length === 0 && <TexteEquilibre style={{ color:THEME.faint, marginBottom:16 }}>{t('profile.noRequests', 'Aucune demande pour le moment.')}</TexteEquilibre>}
-              {shareRequests.map((r) => (
-                <View key={String(r.request_id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                  <Ionicons name="person-circle-outline" size={34} color={THEME.brandDark} style={{ flexShrink:0 }} />
-                  <Text style={{ flex:1, marginHorizontal:12, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{r.from?.name || '-'}</Text>
-                  <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'accept'))} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center', marginRight:8 }}>
-                    <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.accept', 'Accepter')}</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'reject'))} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6, marginRight:2 }}
-                  accessibilityRole="button" accessibilityLabel={t('listScreen.rejectRequest', 'Refuser la demande')}>
-                    <Ionicons name="close" size={20} color={THEME.faint} />
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={() => confirmerBlocage(r)} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6 }}
-                  accessibilityRole="button" accessibilityLabel={t('listScreen.blockUser', 'Bloquer cette personne')}>
-                    <Ionicons name="ban-outline" size={20} color={THEME.danger} />
-                  </TouchableOpacity>
-                </View>
-              ))}
-              <Text style={[profStyles.sectionTitle, { marginTop:24 }]}>{t('profile.blockedUsers', 'Utilisateurs bloqués')}</Text>
-              {blockedUsers.length === 0 && <TexteEquilibre style={{ color:THEME.faint }}>{t('profile.noBlocked', 'Aucun utilisateur bloqué.')}</TexteEquilibre>}
-              {blockedUsers.map((u) => (
-                <View key={String(u.id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                  <Ionicons name="ban" size={22} color={THEME.danger} />
-                  <Text style={{ flex:1, marginHorizontal:12, color:THEME.ink }} numberOfLines={1}>{u.name || u.username}</Text>
-                  <TouchableOpacity onPress={() => runShareAction(() => unblockUser(u.username))} style={{ borderWidth:1, borderColor:THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center' }}>
-                    <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.unblock', 'Débloquer')}</Text>
-                  </TouchableOpacity>
-                </View>
-              ))}
-            </ScrollView>
-          </SafeAreaView>
-        </Modal>
-  );
   return (
-      <Modal visible={shareRequestsVisible} animationType="slide" onRequestClose={() => setShareRequestsVisible(false)}>
-        <SafeAreaView style={{ flex:1, backgroundColor:THEME.bg }}>
-          <View style={{ flexDirection:'row', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:16, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-            <TouchableOpacity onPress={() => setShareRequestsVisible(false)} hitSlop={{top:10,bottom:10,left:10,right:10}}>
-              <Ionicons name="arrow-back" size={24} color={THEME.ink} />
-            </TouchableOpacity>
-            <Text style={{ flex:1, marginLeft:12, fontSize:18, fontWeight: '700', color:THEME.ink }} numberOfLines={1}>{t('profile.listShares', 'Partage de listes')}</Text>
-          </View>
-          <ScrollView contentContainerStyle={{ padding:TAILLES.marge }}>
-            <Text style={profStyles.sectionTitle}>{t('profile.pendingRequestsTitle', 'Demandes reçues')}</Text>
-            {shareRequests.length === 0 && <TexteEquilibre style={{ color:THEME.faint, marginBottom:16 }}>{t('profile.noRequests', 'Aucune demande pour le moment.')}</TexteEquilibre>}
-            {shareRequests.map((r) => (
-              <View key={String(r.request_id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                <Ionicons name="person-circle-outline" size={34} color={THEME.brandDark} style={{ flexShrink:0 }} />
-                <Text style={{ flex:1, marginHorizontal:12, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{r.from?.name || '-'}</Text>
-                <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'accept'))} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center', marginRight:8 }}>
-                  <Text style={{ color: THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.accept', 'Accepter')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'reject'))} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6, marginRight:2 }}
-                  accessibilityRole="button" accessibilityLabel={t('listScreen.rejectRequest', 'Refuser la demande')}>
-                  <Ionicons name="close" size={20} color={THEME.faint} />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => confirmerBlocage(r)} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6 }}
-                  accessibilityRole="button" accessibilityLabel={t('listScreen.blockUser', 'Bloquer cette personne')}>
-                  <Ionicons name="ban-outline" size={20} color={THEME.danger} />
-                </TouchableOpacity>
-              </View>
-            ))}
-            <Text style={[profStyles.sectionTitle, { marginTop:24 }]}>{t('profile.blockedUsers', 'Utilisateurs bloqués')}</Text>
-            {blockedUsers.length === 0 && <TexteEquilibre style={{ color:THEME.faint }}>{t('profile.noBlocked', 'Aucun utilisateur bloqué.')}</TexteEquilibre>}
-            {blockedUsers.map((u) => (
-              <View key={String(u.id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                <Ionicons name="ban" size={22} color={THEME.danger} />
-                <Text style={{ flex:1, marginHorizontal:12, color:THEME.ink }} numberOfLines={1}>{u.name || u.username}</Text>
-                <TouchableOpacity onPress={() => runShareAction(() => unblockUser(u.username))} style={{ borderWidth:1, borderColor:THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center' }}>
-                  <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.unblock', 'Débloquer')}</Text>
-                </TouchableOpacity>
-              </View>
-            ))}
-          </ScrollView>
-        </SafeAreaView>
-      </Modal>
+    <>
+      <Text style={titre}>{t('profile.pendingRequestsTitle', 'Demandes reçues')}</Text>
+      {shareRequests.length === 0 && <TexteEquilibre style={{ color:THEME.faint, marginBottom:16 }}>{t('profile.noRequests', 'Aucune demande pour le moment.')}</TexteEquilibre>}
+      {shareRequests.map((r) => (
+        <View key={String(r.request_id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
+          <Ionicons name="person-circle-outline" size={34} color={THEME.brandDark} style={{ flexShrink:0 }} />
+          <Text style={{ flex:1, marginHorizontal:12, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{r.from?.name || '-'}</Text>
+          <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'accept'))} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center', marginRight:8 }}>
+            <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.accept', 'Accepter')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'reject'))} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6, marginRight:2 }}
+            accessibilityRole="button" accessibilityLabel={t('listScreen.rejectRequest', 'Refuser la demande')}>
+            <Ionicons name="close" size={20} color={THEME.faint} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => confirmerBlocage(r)} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6 }}
+            accessibilityRole="button" accessibilityLabel={t('listScreen.blockUser', 'Bloquer cette personne')}>
+            <Ionicons name="ban-outline" size={20} color={THEME.danger} />
+          </TouchableOpacity>
+        </View>
+      ))}
+      <Text style={[titre, { marginTop:24 }]}>{t('profile.blockedUsers', 'Utilisateurs bloqués')}</Text>
+      {blockedUsers.length === 0 && <TexteEquilibre style={{ color:THEME.faint }}>{t('profile.noBlocked', 'Aucun utilisateur bloqué.')}</TexteEquilibre>}
+      {blockedUsers.map((u) => (
+        <View key={String(u.id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
+          <Ionicons name="ban" size={22} color={THEME.danger} />
+          <Text style={{ flex:1, marginHorizontal:12, color:THEME.ink }} numberOfLines={1}>{u.name || u.username}</Text>
+          <TouchableOpacity onPress={() => runShareAction(() => unblockUser(u.username))} style={{ borderWidth:1, borderColor:THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center' }}>
+            <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.unblock', 'Débloquer')}</Text>
+          </TouchableOpacity>
+        </View>
+      ))}
+    </>
+  );
+}
+
+// Fenêtre « Partage de listes » (version invité et version connectée, même contenu).
+export function DemandesPartageModale({ t, partage }) {
+  const { shareRequestsVisible, setShareRequestsVisible } = partage;
+  return (
+    <Modal visible={shareRequestsVisible} animationType="slide" onRequestClose={() => setShareRequestsVisible(false)}>
+      <SafeAreaView style={{ flex:1, backgroundColor:THEME.bg }}>
+        <View style={{ flexDirection:'row', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingVertical:16, borderBottomWidth:1, borderBottomColor:THEME.border }}>
+          <TouchableOpacity onPress={() => setShareRequestsVisible(false)} hitSlop={{top:10,bottom:10,left:10,right:10}}
+            accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')}>
+            <Ionicons name="arrow-back" size={24} color={THEME.ink} />
+          </TouchableOpacity>
+          <Text style={{ flex:1, marginLeft:12, fontSize:18, fontWeight: '700', color:THEME.ink }} numberOfLines={1}>{t('profile.listShares', 'Partage de listes')}</Text>
+        </View>
+        <ScrollView contentContainerStyle={{ padding:TAILLES.marge }}>
+          <DemandesPartageContenu t={t} partage={partage} />
+        </ScrollView>
+      </SafeAreaView>
+    </Modal>
   );
 }
