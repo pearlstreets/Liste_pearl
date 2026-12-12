@@ -25,7 +25,17 @@ import {
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import { PrimaryButton, GhostButton, Empty, ErrorBox, RoundIcon, Stepper } from './ui';
 import MealCard, { isolerPrix } from './MealCard';
-import { SwapSheet, AddedSheet, GuestsSheet, BudgetSheet, BudgetUpdateSheet, askResetAll, guestsText } from './Sheets';
+import {
+  SwapSheet,
+  AddedSheet,
+  GuestsSheet,
+  BudgetSheet,
+  BudgetUpdateSheet,
+  EconomieSheet,
+  askResetAll,
+  guestsText,
+} from './Sheets';
+import { economieSemaine } from '../../lib/menus/economie';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekTarget, parseISO, dayIndexIn } from '../../lib/menus/weeks';
@@ -307,6 +317,10 @@ export default function WeekScreen({
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, recipeById, m.costOf, m.profile]);
+
+  // Économie estimée : mêmes coûts par repas et mêmes convives que les cartes et le budget ; null = carte cachée.
+  const economie = useMemo(() => economieSemaine({ meals: plan && plan.meals, costs }), [plan, costs]);
+  const [economieInfo, setEconomieInfo] = useState(false);
 
   // Jauge : budget et foyer actuels appliques au plan courant (les repas ne sont pas recomposes).
   const [searchTick, setSearchTick] = useState(0);
@@ -821,6 +835,33 @@ export default function WeekScreen({
           ) : null}
         </View>
 
+        {economie ? (
+          <View style={s.eco}>
+            <Ionicons name="leaf-outline" size={20} color={T.brandDark} style={s.ecoIcon} />
+            <View style={s.ecoTxt}>
+              <TexteEquilibre style={s.ecoTitre}>
+                {t('economie.titre', { montant: formatEur(economie.economie, lang) })}
+              </TexteEquilibre>
+              <TexteEquilibre style={s.ecoSous}>
+                {t('economie.detail', {
+                  maison: formatEur(economie.coutParPers, lang),
+                  dehors: formatEur(economie.prixDehors, lang),
+                })}
+              </TexteEquilibre>
+            </View>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => setEconomieInfo(true)}
+              accessibilityRole="button"
+              accessibilityLabel={t('economie.infoTitre')}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              style={s.ecoInfo}
+            >
+              <Ionicons name="information-circle-outline" size={22} color={T.muted} />
+            </TouchableOpacity>
+          </View>
+        ) : null}
+
         {warn && warn.code !== 'over_budget' ? (
           <ErrorBox text={t(`week.warn.${warn.code}`)} />
         ) : null}
@@ -951,6 +992,7 @@ export default function WeekScreen({
       {waiting ? <ComposingScreen profile={m.profile} /> : null}
       {guestsKey ? <GuestsSheet mealKey={guestsKey} onClose={() => setGuestsKey(null)} /> : null}
       {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
+      {economieInfo ? <EconomieSheet onClose={() => setEconomieInfo(false)} /> : null}
       {budgetAsk ? (
         <BudgetUpdateSheet
           onClose={() => setBudgetAsk(false)}
@@ -1042,6 +1084,20 @@ const s = creerStyles(() => ({
   fill: { height: 6, borderRadius: 3 },
   gaugeNote: { fontSize: 13, fontWeight: '700', color: T.brandDark, marginTop: 6 },
   gaugeFoot: { fontSize: 12, color: T.faint, marginTop: 8, lineHeight: 17 },
+  eco: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: T.brandSoft,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    marginTop: 12,
+  },
+  ecoIcon: { marginRight: 12 },
+  ecoTxt: { flex: 1 },
+  ecoTitre: { fontSize: 15, fontWeight: '700', color: T.brandDark },
+  ecoSous: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
+  ecoInfo: { marginLeft: 8 },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',

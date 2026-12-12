@@ -3915,6 +3915,15 @@
         "reduction": "Sconto socio nei negozi",
         "rencontres": "Pearl Meet, incontri"
       }
+    },
+    "economie": {
+      "titre": "≈ {{montant}} risparmiati questa settimana",
+      "detail": "Pasti a casa: ~{{maison}}/pers., contro ~{{dehors}} fuori",
+      "infoTitre": "Come viene stimato",
+      "info1": "Ogni pasto cucinato a casa è confrontato con un pasto fuori, a ~{{dehors}} a persona.",
+      "info2": "Il costo dei tuoi pasti è quello stimato per la settimana. Colazioni e pasti liberi non contano, gli avanzi sì.",
+      "info3": "Il totale è limitato a {{plafond}} a settimana.",
+      "infoNote": "È una stima indicativa, non una spesa misurata."
     }
   },
   "counts": {

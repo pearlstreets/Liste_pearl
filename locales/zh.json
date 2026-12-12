@@ -3813,6 +3813,15 @@
         "reduction": "门店会员折扣",
         "rencontres": "Pearl Meet，交友"
       }
+    },
+    "economie": {
+      "titre": "本周约节省 {{montant}}",
+      "detail": "在家做饭：约 {{maison}}/人，外出就餐约 {{dehors}}",
+      "infoTitre": "如何估算",
+      "info1": "每顿在家做的饭都与外出就餐比较，按每人约 {{dehors}} 计算。",
+      "info2": "餐费为本周的估算费用。早餐和自由餐不计入，剩菜计入。",
+      "info3": "每周合计最多 {{plafond}}。",
+      "infoNote": "这是参考估算，不是实际支出。"
     }
   },
   "counts": {

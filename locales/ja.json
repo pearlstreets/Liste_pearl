@@ -3813,6 +3813,15 @@
         "reduction": "店舗でのメンバー割引",
         "rencontres": "Pearl Meet(出会い)"
       }
+    },
+    "economie": {
+      "titre": "今週の節約額 ≈ {{montant}}",
+      "detail": "自炊：1人あたり約{{maison}}、外食は約{{dehors}}",
+      "infoTitre": "推定の方法",
+      "info1": "家で作る食事を、1人あたり約{{dehors}}の外食と比べています。",
+      "info2": "食事の費用は今週の推定額です。朝食とフリーの食事は含まず、残り物は含みます。",
+      "info3": "合計は週{{plafond}}までです。",
+      "infoNote": "これは目安の推定で、実際の支出ではありません。"
     }
   },
   "counts": {

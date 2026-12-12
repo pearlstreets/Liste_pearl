@@ -3909,6 +3909,15 @@
         "reduction": "Réduction membre en boutique",
         "rencontres": "Pearl Meet, les rencontres"
       }
+    },
+    "economie": {
+      "titre": "≈ {{montant}} économisés cette semaine",
+      "detail": "Repas maison : ~{{maison}}/pers., contre ~{{dehors}} à l'extérieur",
+      "infoTitre": "Comment c'est estimé",
+      "info1": "Chaque repas cuisiné à la maison est comparé à un repas pris à l'extérieur, à ~{{dehors}} par personne.",
+      "info2": "Le coût de vos repas est celui estimé pour la semaine. Les petits-déjeuners et les repas libres ne comptent pas, les restes si.",
+      "info3": "Le total est plafonné à {{plafond}} par semaine.",
+      "infoNote": "C'est une estimation indicative, pas une dépense mesurée."
     }
   },
   "counts": {
