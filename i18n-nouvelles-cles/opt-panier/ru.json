@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "Примерные цены (~), только для ориентира"
+    },
+    "pearl": {
+      "trouves_one": "{{count}} товар найден в Pearl Streets · {{total}}",
+      "trouves_few": "{{count}} товара найдено в Pearl Streets · {{total}}",
+      "trouves_many": "{{count}} товаров найдено в Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} товара найдено в Pearl Streets · {{total}}"
+    }
+  }
+}
