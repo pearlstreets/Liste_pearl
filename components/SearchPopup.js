@@ -9,8 +9,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Image,
 } from 'react-native';
+import ImageCache from './ui/ImageCache';
 import { SafeAreaView } from 'react-native-safe-area-context';
 // Ecran deplie d'un pliable : rendue sur la moitie qui l'ouvre.
 import Modal from './DeuxEcrans';
@@ -276,7 +276,7 @@ const SearchItem = React.memo(
       >
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {(!hasQty && item.image) ? (
-            <Image
+            <ImageCache
               source={{ uri: item.image }}
               style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 12, marginRight: 12, backgroundColor: MARCHE.subtle }}
               resizeMode="cover"

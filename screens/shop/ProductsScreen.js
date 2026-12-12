@@ -9,6 +9,7 @@ import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiqu
 import { libelleDetail } from "../../lib/libelleDetail";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
+import ImageCache from "../../components/ui/ImageCache";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Image, Platform, Alert } from "react-native";
@@ -984,7 +985,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => 
                     setPopupSelectedItems(prev => prev.map(si => si.shopIndex === index ? {...si, checked: !wasChecked} : si));
                   }} />
                   {item?.cover ? (
-                    <Image source={{ uri: item.cover }} style={[prodStyles.shopIcon, { marginLeft: 12 }]} resizeMode="cover" />
+                    <ImageCache source={{ uri: item.cover }} style={[prodStyles.shopIcon, { marginLeft: 12 }]} resizeMode="cover" />
                   ) : (
                     <View style={[prodStyles.shopIcon, { marginLeft: 12 }]}>
                       <Ionicons name="storefront" size={22} color={THEME.brand} />

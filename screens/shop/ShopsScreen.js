@@ -8,6 +8,7 @@ import InfosCarteBoutique from "./InfosCarteBoutique";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
+import ImageCache from "../../components/ui/ImageCache";
 import Modal from "../../components/DeuxEcrans";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl } from "react-native";
@@ -306,7 +307,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
     <TouchableOpacity activeOpacity={0.9} style={shopStyles.cardMain} onPress={() => { setSelectedProduct(null); setSelectedShop(item); setProductSearch(''); if ((item.products || []).some((p) => p.options === undefined)) prefetchShopOptions(item.id); chargerCatalogue(item); }}>
       <View style={shopStyles.cover}>
         {item.cover ? (
-          <Image source={{ uri: item.cover }} style={shopStyles.coverImg} resizeMode="cover" />
+          <ImageCache source={{ uri: item.cover }} style={shopStyles.coverImg} resizeMode="cover" />
         ) : (
           <View style={[shopStyles.coverImg, shopStyles.coverPlaceholder]}>
             <Ionicons name="storefront" size={30} color={BRAND} />
@@ -341,7 +342,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
         onPress={() => ouvrirFiche(item)}
         accessibilityRole="button" accessibilityLabel={item.name}>
         {item.image ? (
-          <Image source={{ uri: item.image }} style={shopStyles.prodImg} resizeMode="cover" />
+          <ImageCache source={{ uri: item.image }} style={shopStyles.prodImg} resizeMode="cover" />
         ) : (
           <View style={[shopStyles.prodImg, shopStyles.coverPlaceholder]}><Ionicons name="cube-outline" size={22} color={THEME.faint} /></View>
         )}
@@ -532,7 +533,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0 } = {}) => {
               <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }} keyboardShouldPersistTaps="handled">
                 <View style={shopStyles.pdHeroWrap}>
                   {selectedProduct?.image ? (
-                    <Image source={{ uri: selectedProduct.image }} style={shopStyles.pdHero} resizeMode="cover" />
+                    <ImageCache source={{ uri: selectedProduct.image }} style={shopStyles.pdHero} resizeMode="cover" />
                   ) : (
                     <View style={[shopStyles.pdHero, shopStyles.coverPlaceholder]}><Ionicons name="cube-outline" size={54} color={THEME.faint} /></View>
                   )}

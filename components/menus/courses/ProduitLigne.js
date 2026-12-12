@@ -6,7 +6,7 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
 import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { Stepper } from '../ui';
-import ImageCache from '../../commun/ImageCache';
+import ImageCache from '../../ui/ImageCache';
 import { productFormat, QTY_MAX } from '../../../lib/menus/pearl';
 import { formatEur } from '../../../lib/menus';
 import { creerStyles } from '../../ui/apparence';

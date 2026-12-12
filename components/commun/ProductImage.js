@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text } from "react-native";
 import { getProductImage } from "../../lib/productImages";
 import { THEME } from "./theme";
-import ImageCache from "./ImageCache";
+import ImageCache from "../ui/ImageCache";
 
 export const ProductThumb = ({ name, size = 44 }) => {
   const img = getProductImage(name);

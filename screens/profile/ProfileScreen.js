@@ -8,6 +8,7 @@ import PaymentMethodsModal from "../../components/PaymentMethodsModal";
 import { definirOngletApresRechargement, CLE_ONGLET_APRES_RECHARGEMENT } from '../../i18n';
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter } from 'react-native';
+import ImageCache from "../../components/ui/ImageCache";
 import Modal from '../../components/DeuxEcrans';
 import * as Location from 'expo-location';
 import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
@@ -535,7 +536,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <TouchableOpacity onPress={pickPhoto} activeOpacity={0.8} style={profStyles.avatarWrap}>
               <View style={[profStyles.avatar, { borderColor: statusRingColor }]}>
                 {profile.photo && (/^(https?:|data:|file:|content:)/i.test(profile.photo) || profile.photo.startsWith('/')) ? (
-                  <Image source={{ uri: profile.photo }} style={profStyles.avatarImg} />
+                  <ImageCache source={{ uri: profile.photo }} style={profStyles.avatarImg} />
                 ) : (
                   <Text style={profStyles.avatarInitials}>{initials || '👤'}</Text>
                 )}

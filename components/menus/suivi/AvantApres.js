@@ -7,10 +7,10 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
-  Image,
   Alert,
   StyleSheet,
 } from 'react-native';
+import ImageCache from '../../ui/ImageCache';
 import useT from '../useT';
 import { C, Carte, Titre, Etiquette, Bouton, Segments, SERIF } from './kit';
 import { RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
@@ -171,7 +171,7 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
                 accessibilityLabel={i === 0 ? t('suivi.avant') : t('suivi.apres')}
               >
                 {uri ? (
-                  <Image source={{ uri }} style={s.photo} resizeMode="cover" />
+                  <ImageCache source={{ uri }} style={s.photo} resizeMode="cover" />
                 ) : (
                   <TexteEquilibre style={s.sansPhoto}>{t('suivi.sansPhoto')}</TexteEquilibre>
                 )}

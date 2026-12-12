@@ -4,12 +4,12 @@ import {
   View,
   Text,
   ScrollView,
-  Image,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
   Alert,
 } from 'react-native';
+import ImageCache from '../ui/ImageCache';
 import { Ionicons } from '../ui/IoniconsSens';
 import {
   emptyDraft,
@@ -285,7 +285,7 @@ export default function RecipeEditScreen({ id, onClose }) {
 
         <Text style={s.label}>{tr('photo')}</Text>
         {photoUri ? (
-          <Image source={{ uri: photoUri }} style={s.photo} resizeMode="cover" />
+          <ImageCache source={{ uri: photoUri }} style={s.photo} resizeMode="cover" />
         ) : null}
         <GhostButton
           icon="image-outline"

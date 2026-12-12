@@ -1,7 +1,7 @@
 // Visuel d'une recette : sa photo (paquet, puis adresses distantes), sinon un fond teinté avec une
 // icône discrète (jamais d'émoji, jamais d'image vide). zoomable : toucher la photo l'ouvre en grand.
 import React, { memo, useMemo, useState, useEffect, useCallback } from 'react';
-import { View, Image, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { uniqueUris, pickPhotoSource } from '../../lib/menus/photoUrls';
@@ -10,7 +10,7 @@ import { photoSources } from '../../services/recipePhotos';
 import { useManifestVersion } from '../../services/photoManifest';
 import { COURSE_TINT, T } from './theme';
 import PhotoViewer from './PhotoViewer';
-import ImageCache from '../commun/ImageCache';
+import ImageCache from '../ui/ImageCache';
 import useT from './useT';
 
 const ICONE = {
@@ -140,7 +140,7 @@ export const IngredientThumb = memo(function IngredientThumb({ ingKey, size = 34
   useEffect(() => setKo(false), [source]);
   if (!source || ko) return null;
   return (
-    <Image
+    <ImageCache
       source={source}
       onError={() => setKo(true)}
       resizeMode="cover"

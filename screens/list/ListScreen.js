@@ -3,6 +3,7 @@ import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, 
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState } from 'react-native';
+import ImageCache from "../../components/ui/ImageCache";
 import Modal from '../../components/DeuxEcrans';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Switch, Keyboard, Pressable, Alert, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Linking } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -1522,7 +1523,7 @@ export default function ListScreen() {
                   </TouchableOpacity>
                 </View>
                 {pu.profileImage
-                  ? <Image source={{ uri: pu.profileImage }} style={{ width:84, height:84, borderRadius:42, backgroundColor:THEME.subtle }} />
+                  ? <ImageCache source={{ uri: pu.profileImage }} style={{ width:84, height:84, borderRadius:42, backgroundColor:THEME.subtle }} />
                   : <View style={{ width:84, height:84, borderRadius:42, alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }}>
                       <Ionicons name="person" size={38} color={THEME.brandDark} />
                     </View>}
@@ -1575,7 +1576,7 @@ export default function ListScreen() {
                 <View key={`a-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
                   <TouchableOpacity onPress={() => ouvrirProfilPartage(g.user)} activeOpacity={0.7} style={{ flex:1, flexDirection:'row', alignItems:'center' }}>
                   {g.user?.profileImage
-                    ? <Image source={{ uri: g.user.profileImage }} style={lstyles.suggestAvatar} />
+                    ? <ImageCache source={{ uri: g.user.profileImage }} style={lstyles.suggestAvatar} />
                     : <View style={[lstyles.suggestAvatar, { alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }]}>
                         <Ionicons name="person" size={16} color={THEME.brandDark} />
                       </View>}
@@ -1737,7 +1738,7 @@ export default function ListScreen() {
                   <TouchableOpacity key={String(u.id ?? i)} onPress={() => pickShareUser(u)} activeOpacity={0.7}
                     style={[lstyles.suggestRow, i < shareSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
                     {u.profileImage
-                      ? <Image source={{ uri: u.profileImage }} style={lstyles.suggestAvatar} />
+                      ? <ImageCache source={{ uri: u.profileImage }} style={lstyles.suggestAvatar} />
                       : <View style={[lstyles.suggestAvatar, { alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.brandSoft }]}>
                           <Ionicons name="person" size={16} color={THEME.brandDark} />
                         </View>}
