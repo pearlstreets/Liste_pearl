@@ -3838,6 +3838,25 @@
       "reinitOk": "Restablecer",
       "reinitErreur": "No se pudo restablecer. Inténtelo de nuevo.",
       "reinitNote": "Una persona adicional restablecida deja de seguirse; podrá añadirla de nuevo."
+    },
+    "viral": {
+      "shareWeek": "Compartir mi semana",
+      "weekTitle": "Mi semana en Pearl List",
+      "free": "comida libre",
+      "weekKcal": "{{kcal}} kcal al día de media",
+      "weekPrice": "Alrededor de {{price}}",
+      "inviteTitle": "Invitar a amigos",
+      "inviteHint": "Comparta su código de Pearl Streets con sus allegados.",
+      "inviteCode": "Su código",
+      "inviteGet": "Obtener mi enlace",
+      "inviteShare": "Compartir mi enlace",
+      "inviteMsg": "Únase a mí en Pearl Streets con mi código {{code}}: {{link}}",
+      "prShare": "Compartir este récord",
+      "prMsg": "Nuevo récord en {{exercise}}: {{set}}.",
+      "weekHeldShare": "Compartir mi semana cumplida",
+      "weekHeldMsg": "Semana cumplida: {{count}} sesiones hechas.",
+      "goalShare": "Compartir mi objetivo logrado",
+      "goalMsg": "¡Objetivo del día conseguido!"
     }
   },
   "counts": {

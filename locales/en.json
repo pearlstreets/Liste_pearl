@@ -3809,6 +3809,25 @@
       "reinitOk": "Reset",
       "reinitErreur": "The reset could not be completed. Please try again.",
       "reinitNote": "Once reset, another person is no longer tracked; you can add them again."
+    },
+    "viral": {
+      "shareWeek": "Share my week",
+      "weekTitle": "My Pearl List week",
+      "free": "free meal",
+      "weekKcal": "{{kcal}} kcal per day on average",
+      "weekPrice": "About {{price}}",
+      "inviteTitle": "Invite friends",
+      "inviteHint": "Share your Pearl Streets code with your friends and family.",
+      "inviteCode": "Your code",
+      "inviteGet": "Get my link",
+      "inviteShare": "Share my link",
+      "inviteMsg": "Join me on Pearl Streets with my code {{code}}: {{link}}",
+      "prShare": "Share this record",
+      "prMsg": "New record on {{exercise}}: {{set}}.",
+      "weekHeldShare": "Share my week on track",
+      "weekHeldMsg": "Week on track: {{count}} workouts done.",
+      "goalShare": "Share my goal reached",
+      "goalMsg": "Daily goal reached!"
     }
   },
   "counts": {

@@ -3807,6 +3807,25 @@
       "reinitOk": "Resetten",
       "reinitErreur": "Het resetten is niet gelukt. Probeer het opnieuw.",
       "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen."
+    },
+    "viral": {
+      "shareWeek": "Mijn week delen",
+      "weekTitle": "Mijn Pearl List-week",
+      "free": "vrije maaltijd",
+      "weekKcal": "gemiddeld {{kcal}} kcal per dag",
+      "weekPrice": "Ongeveer {{price}}",
+      "inviteTitle": "Vrienden uitnodigen",
+      "inviteHint": "Deel uw Pearl Streets-code met uw naasten.",
+      "inviteCode": "Uw code",
+      "inviteGet": "Mijn link ophalen",
+      "inviteShare": "Mijn link delen",
+      "inviteMsg": "Kom bij mij op Pearl Streets met mijn code {{code}}: {{link}}",
+      "prShare": "Dit record delen",
+      "prMsg": "Nieuw record bij {{exercise}}: {{set}}.",
+      "weekHeldShare": "Mijn gehaalde week delen",
+      "weekHeldMsg": "Week gehaald: {{count}} trainingen gedaan.",
+      "goalShare": "Mijn bereikte doel delen",
+      "goalMsg": "Dagdoel bereikt!"
     }
   },
   "counts": {

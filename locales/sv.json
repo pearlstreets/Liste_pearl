@@ -3805,6 +3805,25 @@
       "reinitOk": "Återställ",
       "reinitErreur": "Återställningen kunde inte genomföras. Försök igen.",
       "reinitNote": "En annan person som återställs följs inte längre; du kan lägga till personen igen."
+    },
+    "viral": {
+      "shareWeek": "Dela min vecka",
+      "weekTitle": "Min vecka i Pearl List",
+      "free": "fri måltid",
+      "weekKcal": "i genomsnitt {{kcal}} kcal per dag",
+      "weekPrice": "Cirka {{price}}",
+      "inviteTitle": "Bjud in vänner",
+      "inviteHint": "Dela din Pearl Streets-kod med dina nära och kära.",
+      "inviteCode": "Din kod",
+      "inviteGet": "Hämta min länk",
+      "inviteShare": "Dela min länk",
+      "inviteMsg": "Häng med mig på Pearl Streets med min kod {{code}}: {{link}}",
+      "prShare": "Dela det här rekordet",
+      "prMsg": "Nytt rekord i {{exercise}}: {{set}}.",
+      "weekHeldShare": "Dela min avklarade vecka",
+      "weekHeldMsg": "Veckan klarad: {{count}} pass genomförda.",
+      "goalShare": "Dela mitt uppnådda mål",
+      "goalMsg": "Dagens mål är nått!"
     }
   },
   "counts": {

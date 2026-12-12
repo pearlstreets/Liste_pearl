@@ -3740,6 +3740,25 @@
       "reinitOk": "リセット",
       "reinitErreur": "リセットできませんでした。もう一度お試しください。",
       "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。"
+    },
+    "viral": {
+      "shareWeek": "今週を共有",
+      "weekTitle": "Pearl List の今週のメニュー",
+      "free": "自由な食事",
+      "weekKcal": "1日平均 {{kcal}} kcal",
+      "weekPrice": "約 {{price}}",
+      "inviteTitle": "友達を招待",
+      "inviteHint": "Pearl Streets のコードを大切な人と共有しましょう。",
+      "inviteCode": "あなたのコード",
+      "inviteGet": "リンクを取得",
+      "inviteShare": "リンクを共有",
+      "inviteMsg": "私のコード {{code}} で Pearl Streets に参加しましょう: {{link}}",
+      "prShare": "この記録を共有",
+      "prMsg": "{{exercise}} の新記録: {{set}}。",
+      "weekHeldShare": "達成した週を共有",
+      "weekHeldMsg": "今週の目標達成: {{count}} 回のトレーニング。",
+      "goalShare": "達成した目標を共有",
+      "goalMsg": "今日の目標を達成しました！"
     }
   },
   "counts": {

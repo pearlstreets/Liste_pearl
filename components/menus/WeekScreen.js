@@ -10,6 +10,7 @@ import {
   InteractionManager,
   useWindowDimensions,
   Alert,
+  Share,
 } from 'react-native';
 import { prefillProducts, readMyLists, pendingLines } from '../../lib/menus/listBridge';
 import { useIsFocused } from '@react-navigation/native';
@@ -37,6 +38,7 @@ import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { allerA } from '../../app/onglets';
 import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/menus/acheterIngredients';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
+import { weekShareText, weekLink } from '../../lib/menus/partage';
 import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 
 // Écran d'attente de la composition : affiché au moins ce temps, pour ne pas clignoter.
@@ -491,6 +493,44 @@ export default function WeekScreen({
     else setSettingsKind('repas');
   };
 
+  // Partage de la semaine : texte soigné (7 jours, kcal moyennes, prix estimé) ; le lien n'est ajouté
+  // que si le serveur a donné un code de partage (aucun pour l'instant).
+  const shareWeek = async () => {
+    const start = parseISO(plan.weekStart);
+    const dayLabel = (d) => {
+      const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + d);
+      try {
+        const n = date.toLocaleDateString(lang, { weekday: 'long' });
+        return n.charAt(0).toUpperCase() + n.slice(1);
+      } catch {
+        return String(d + 1);
+      }
+    };
+    const dishes = (x) =>
+      [x.matin, x.midi, x.soir]
+        .filter(Boolean)
+        .map((meal) =>
+          meal.free ? t('viral.free') : meal.recipeId ? texts.recipeTitle(meal.recipeId) : ''
+        )
+        .filter(Boolean);
+    const actifs = totals.filter((x) => x && x.meals > 0 && x.kcal > 0);
+    const kcal = actifs.length
+      ? Math.round(actifs.reduce((a, x) => a + x.kcal, 0) / actifs.length / 10) * 10
+      : 0;
+    const message = weekShareText({
+      title: t('viral.weekTitle'),
+      range: weekLabel(plan.weekStart, lang, t),
+      days: days.map((x) => ({ label: dayLabel(x.day), dishes: dishes(x) })),
+      kcal: kcal ? t('viral.weekKcal', { kcal }) : '',
+      price: b.estimated > 0 ? t('viral.weekPrice', { price: formatEur(b.estimated, lang) }) : '',
+      link: weekLink(plan.shareCode),
+      signature: t('share.signature'),
+    });
+    try {
+      await Share.share({ message, title: t('viral.weekTitle') });
+    } catch {}
+  };
+
   const renderMeal = (meal) => {
     if (!meal) return null;
     const recipe = meal.recipeId ? recipeById.get(meal.recipeId) : null;
@@ -626,11 +666,23 @@ export default function WeekScreen({
           </TouchableOpacity>
         ) : null}
 
-        {onOpenShared ? (
-          <TouchableOpacity onPress={onOpenShared} style={s.barLink} accessibilityRole="button">
-            <Text style={s.barLinkTxt}>{t('week.sharedLink')}</Text>
-          </TouchableOpacity>
-        ) : null}
+        <View style={s.barLinks}>
+          {hasMeals ? (
+            <TouchableOpacity
+              onPress={shareWeek}
+              style={s.barLink}
+              accessibilityRole="button"
+              accessibilityLabel={t('viral.shareWeek')}
+            >
+              <Text style={s.barLinkTxt}>{t('viral.shareWeek')}</Text>
+            </TouchableOpacity>
+          ) : null}
+          {onOpenShared ? (
+            <TouchableOpacity onPress={onOpenShared} style={s.barLink} accessibilityRole="button">
+              <Text style={s.barLinkTxt}>{t('week.sharedLink')}</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
 
         <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 14 }} />
 

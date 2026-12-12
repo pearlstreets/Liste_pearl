@@ -4055,6 +4055,25 @@
       "reinitOk": "إعادة الضبط",
       "reinitErreur": "تعذّرت إعادة الضبط. يرجى المحاولة مرة أخرى.",
       "reinitNote": "الشخص الآخر بعد إعادة ضبطه لا يعود متابَعًا؛ يمكنكم إضافته من جديد."
+    },
+    "viral": {
+      "shareWeek": "مشاركة أسبوعي",
+      "weekTitle": "أسبوعي في Pearl List",
+      "free": "وجبة حرة",
+      "weekKcal": "بمعدل {{kcal}} سعرة في اليوم",
+      "weekPrice": "حوالي {{price}}",
+      "inviteTitle": "دعوة الأصدقاء",
+      "inviteHint": "شاركوا رمز Pearl Streets الخاص بكم مع أحبائكم.",
+      "inviteCode": "رمزكم",
+      "inviteGet": "الحصول على رابطي",
+      "inviteShare": "مشاركة رابطي",
+      "inviteMsg": "انضموا إليّ في Pearl Streets برمزي {{code}}: {{link}}",
+      "prShare": "مشاركة هذا الرقم القياسي",
+      "prMsg": "رقم قياسي جديد في {{exercise}}: {{set}}.",
+      "weekHeldShare": "مشاركة أسبوعي المنجز",
+      "weekHeldMsg": "أنجزتُ أسبوعي: {{count}} حصص تدريب.",
+      "goalShare": "مشاركة هدفي المحقق",
+      "goalMsg": "تم تحقيق هدف اليوم!"
     }
   },
   "counts": {

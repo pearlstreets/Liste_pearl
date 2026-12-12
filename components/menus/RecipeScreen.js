@@ -39,6 +39,7 @@ import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { isolerPrix } from './MealCard';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
+import { recipeLink, withLink } from '../../lib/menus/partage';
 import { allerA } from '../../app/onglets';
 import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
 import {
@@ -446,8 +447,11 @@ export default function RecipeScreen({
       '',
       t('share.signature'),
     ].join('\n');
+    // Lien /list/recette/<id> à rétablir quand la page web existera (recipeLink dans lib/menus/partage.js).
+    const lien = '';
+    const message = withLink(text, lien);
     try {
-      await Share.share({ message: text, title: texts.recipeTitle(id) });
+      await Share.share({ message, title: texts.recipeTitle(id) });
     } catch {}
   }, [recipe, texts, id, heads, lines, steps, t]); // eslint-disable-line react-hooks/exhaustive-deps
 

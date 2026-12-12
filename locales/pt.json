@@ -3838,6 +3838,25 @@
       "reinitOk": "Repor",
       "reinitErreur": "Não foi possível repor. Tente novamente.",
       "reinitNote": "Outra pessoa reposta deixa de ser acompanhada; pode adicioná-la novamente."
+    },
+    "viral": {
+      "shareWeek": "Partilhar a minha semana",
+      "weekTitle": "A minha semana na Pearl List",
+      "free": "refeição livre",
+      "weekKcal": "{{kcal}} kcal por dia em média",
+      "weekPrice": "Cerca de {{price}}",
+      "inviteTitle": "Convidar amigos",
+      "inviteHint": "Partilhe o seu código Pearl Streets com os seus próximos.",
+      "inviteCode": "O seu código",
+      "inviteGet": "Obter a minha ligação",
+      "inviteShare": "Partilhar a minha ligação",
+      "inviteMsg": "Junte-se a mim na Pearl Streets com o meu código {{code}}: {{link}}",
+      "prShare": "Partilhar este recorde",
+      "prMsg": "Novo recorde em {{exercise}}: {{set}}.",
+      "weekHeldShare": "Partilhar a minha semana cumprida",
+      "weekHeldMsg": "Semana cumprida: {{count}} treinos feitos.",
+      "goalShare": "Partilhar o meu objetivo atingido",
+      "goalMsg": "Meta do dia atingida!"
     }
   },
   "counts": {
