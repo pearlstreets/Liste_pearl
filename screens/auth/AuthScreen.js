@@ -124,6 +124,7 @@ const authStyles = creerStyles(() => ({
   langSheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '62%', paddingBottom: 36 },
   langHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 10, marginBottom: 4 },
   zoneFermer: { marginTop: -8, marginBottom: -8 },
+  zoneFermerPage: { flex: 1, alignSelf: 'stretch', minHeight: TAILLES.icone, marginHorizontal: 12 },
   langHeadRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   langHeadTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, letterSpacing: -0.3 },
   langClose: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
@@ -203,6 +204,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   // Feuilles Pays et Langue : toucher le haut ou glisser vers le bas les ferme (même geste partout).
   const glisserPays = useGlisserPourFermer(() => setCountryPickerFor(null));
   const glisserLangue = useGlisserPourFermer(() => setLangVisible(false));
+  // Page ouverte par-dessus l'app : poignée entre la flèche et la croix, la toucher ou la glisser
+  // vers le bas ferme la page (comme la croix). Sans croix (onClose absent) : rien ne change.
+  const glisserPage = useGlisserPourFermer(() => { if (onClose) onClose(); });
   const [dobPickerOpen, setDobPickerOpen] = React.useState(false);
   const [addrSuggestions, setAddrSuggestions] = React.useState([]);
   const addrDebounce = React.useRef(null);
@@ -351,7 +355,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: THEME.bg }}>
+    <Animated.View style={[{ flex: 1, backgroundColor: THEME.bg }, onClose ? glisserPage.style : null]}>
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <SafeAreaView style={authStyles.screen} edges={[]}>
       <View style={authStyles.topBar}>
@@ -364,6 +368,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : <View style={{ width: TAILLES.icone, height: TAILLES.icone }} />}
+        {onClose ? (
+          <ZoneFermer glisser={glisserPage} label={t('common.close', 'Fermer')} style={authStyles.zoneFermerPage} />
+        ) : null}
         {onClose ? (
           <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={onClose} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="close" size={22} color={THEME.ink} />
@@ -688,6 +695,6 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
           </Animated.View>
         </View>
       </Modal>
-    </View>
+    </Animated.View>
   );
 }
