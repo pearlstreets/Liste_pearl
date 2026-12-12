@@ -2628,6 +2628,50 @@
         "bucheron-poulie": {
           "name": "Leñador en polea",
           "tip": "Con la polea arriba, tire del agarre en diagonal hacia la cadera contraria girando el tronco, con los brazos casi estirados. Vuelva con control."
+        },
+        "pompes-genoux": {
+          "name": "Flexiones con rodillas apoyadas",
+          "tip": "Rodillas en el suelo, cuerpo alineado de las rodillas a la cabeza. No hundas la zona lumbar y baja el pecho hacia el suelo."
+        },
+        "pompes-declinees": {
+          "name": "Flexiones con pies elevados",
+          "tip": "Pies sobre un banco, cuerpo firme de la cabeza a los talones. No dejes caer la cadera y mantén el cuello alineado con la espalda."
+        },
+        "pompes-archer": {
+          "name": "Flexiones arquero",
+          "tip": "Manos muy separadas, baja hacia un lado manteniendo el otro brazo estirado. Mantén el cuerpo firme y no gires las caderas."
+        },
+        "dips-banc-tendu": {
+          "name": "Fondos en banco con piernas estiradas",
+          "tip": "Manos en el banco, piernas estiradas delante, baja hasta 90° en los codos. Mantén la espalda cerca del banco y no subas los hombros hacia las orejas."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Sentadilla búlgara con peso corporal",
+          "tip": "Pie trasero sobre un banco, baja en vertical. No dejes que la rodilla delantera se hunda hacia dentro."
+        },
+        "pistol-assiste": {
+          "name": "Sentadilla pistol asistida",
+          "tip": "Agárrate a un soporte, baja sobre una pierna con el talón apoyado en el suelo. No dejes que la rodilla se hunda hacia dentro."
+        },
+        "gainage-dynamique": {
+          "name": "Plancha dinámica",
+          "tip": "Pasa de la plancha sobre antebrazos a la plancha sobre manos sin balancear las caderas. Mantén abdominales y glúteos apretados."
+        },
+        "tractions-elastique": {
+          "name": "Dominadas con banda elástica",
+          "tip": "Banda sujeta a la barra y colocada bajo el pie o la rodilla, lleva el pecho hacia la barra. Evita balancearte."
+        },
+        "tractions-negatives": {
+          "name": "Dominadas negativas",
+          "tip": "Sube hasta tener la barbilla sobre la barra y baja en 3 a 5 segundos, con control. No te dejes caer."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Flexiones pike con pies elevados",
+          "tip": "Pies sobre un banco, caderas altas en V invertida, baja la cabeza entre las manos. No cargues el peso sobre la nuca."
+        },
+        "mollets-une-jambe": {
+          "name": "Elevaciones de gemelos a una pierna",
+          "tip": "Agárrate a un soporte, sube sobre la punta de un pie y haz una pausa arriba. No rebotes."
         }
       },
       "muscle_pectoraux": "Pecho",
@@ -3310,7 +3354,35 @@
       "sp_manque_ajoute": "Añadido",
       "sp_manque_options": "Hay varios modelos. Elija el suyo en la pestaña Productos.",
       "sp_manque_erreur": "No se ha podido añadir. Inténtelo de nuevo.",
-      "sp_manque_prixSeul": "Desde {{prix}}"
+      "sp_manque_prixSeul": "Desde {{prix}}",
+      "prog_level": "Nivel {{n}} de {{m}}",
+      "prog_nextKg": "Próximo paso: +{{kg}} kg",
+      "prog_nextSecs": "Próximo paso: +{{n}} s",
+      "prog_nextReps": "Próximo paso: una repetición más",
+      "prog_weekRamp": "Semana {{n}} de progresión",
+      "prog_weekDeload": "Semana ligera",
+      "prog_why_cycle": "Tras cinco semanas de progresión, aligeramos para retomar con más fuerza. Series reducidas un 40 %, cargas mantenidas.",
+      "prog_why_stagnation": "Sus resultados no avanzan desde hace dos sesiones. Series reducidas un 40 %, cargas mantenidas y después retomará más arriba.",
+      "prog_why_recovery": "Su recuperación sigue baja. Series reducidas un 40 %, cargas mantenidas y después retomará más arriba.",
+      "prog_setsTitle": "Series por músculo esta semana",
+      "prog_setsOf": "{{done}} de {{total}}",
+      "prog_extraTitle": "Añadir una sesión",
+      "prog_extraText": "Mantiene su ritmo desde hace tres semanas. Si lo desea, puede añadir una sesión por semana.",
+      "prog_extraConfirm": "Su programa se rehará con una sesión más por semana. Su programa actual será sustituido.",
+      "prog_extraYes": "Añadir una sesión",
+      "prog_newVariant": "Nueva variante, un poco más difícil",
+      "prog_tempo": "Ritmo más lento: baje en 3 segundos",
+      "prog_superset": "Superserie con {{name}}: encadene sin descanso y luego descanse {{s}} s",
+      "prog_restHint": "Descanso de {{s}} s entre series",
+      "prog_dropLast": "Última serie descendente: sin descanso, baje la carga entre un 20 y un 30 % y haga más repeticiones",
+      "prog_rir": "Detenga cada serie 1 o 2 repeticiones antes del fallo",
+      "prog_rest_legs": "Descanso recomendado, sus piernas aún se están recuperando, {{h}} h",
+      "prog_rest_chest": "Descanso recomendado, sus pectorales aún se están recuperando, {{h}} h",
+      "prog_rest_back": "Descanso recomendado, su espalda aún se está recuperando, {{h}} h",
+      "prog_rest_shoulders": "Descanso recomendado, sus hombros aún se están recuperando, {{h}} h",
+      "prog_rest_arms": "Descanso recomendado, sus brazos aún se están recuperando, {{h}} h",
+      "prog_rest_core": "Descanso recomendado, sus abdominales aún se están recuperando, {{h}} h",
+      "prog_rest_many": "Descanso recomendado, varios músculos aún se están recuperando, {{h}} h"
     },
     "courses": {
       "byAisle": "Por pasillo",
@@ -3912,5 +3984,51 @@
     "epuise": "Agotado",
     "ajouterProduits": "Añadir productos",
     "listeMagique": "Su lista mágica"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Flexiones de rodillas",
+      "tip": "Manos bajo los hombros, cuerpo alineado de las rodillas a la cabeza. Baje el pecho cerca del suelo sin arquear la espalda."
+    },
+    "pompes-declinees": {
+      "name": "Flexiones declinadas",
+      "tip": "Pies sobre un banco o una silla, cuerpo recto. Baje manteniendo los codos a 45° del tronco."
+    },
+    "pompes-archer": {
+      "name": "Flexiones arquero",
+      "tip": "Manos muy separadas, baje hacia un lado manteniendo el otro brazo estirado. Alterne los lados."
+    },
+    "dips-banc-tendu": {
+      "name": "Fondos en banco con piernas estiradas",
+      "tip": "Manos en el banco, piernas estiradas delante de usted. Baje hasta 90° en los codos sin subir los hombros."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Sentadilla búlgara con peso corporal",
+      "tip": "Pie trasero apoyado en un banco, baje en vertical. Mantenga el torso recto y la rodilla delantera alineada con el pie."
+    },
+    "pistol-assiste": {
+      "name": "Sentadilla a una pierna asistida",
+      "tip": "Agárrese a un apoyo y baje sobre una pierna, con la otra estirada delante. Empuje con el talón para subir."
+    },
+    "gainage-dynamique": {
+      "name": "Plancha dinámica",
+      "tip": "En plancha sobre las manos, toque un hombro y después el otro sin balancear la cadera."
+    },
+    "tractions-elastique": {
+      "name": "Dominadas con banda elástica",
+      "tip": "Una banda bajo los pies o las rodillas le ayuda a subir. Lleve la barbilla por encima de la barra sin balancearse."
+    },
+    "tractions-negatives": {
+      "name": "Dominadas negativas",
+      "tip": "Suba con un salto y baje lo más despacio posible, en 4 a 5 segundos, hasta tener los brazos estirados."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Flexiones pike con pies elevados",
+      "tip": "Pies sobre un banco, caderas altas. Baje la cabeza entre las manos y empuje hacia arriba."
+    },
+    "mollets-une-jambe": {
+      "name": "Elevaciones de gemelos a una pierna",
+      "tip": "De pie sobre un pie, suba sobre la punta lo más alto posible y baje despacio. Agárrese a un apoyo."
+    }
   }
 }

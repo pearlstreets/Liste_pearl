@@ -2628,6 +2628,50 @@
         "bucheron-poulie": {
           "name": "Lenhador na polia",
           "tip": "Com a polia no alto, puxe a pega na diagonal em direção ao quadril oposto girando o tronco, com os braços quase estendidos. Volte com controle."
+        },
+        "pompes-genoux": {
+          "name": "Flexões com os joelhos apoiados",
+          "tip": "Joelhos no chão, corpo alinhado dos joelhos à cabeça. Não afunde a zona lombar e desça o peito em direção ao chão."
+        },
+        "pompes-declinees": {
+          "name": "Flexões com os pés elevados",
+          "tip": "Pés num banco, corpo firme da cabeça aos calcanhares. Não deixe a anca descer e mantenha o pescoço alinhado com as costas."
+        },
+        "pompes-archer": {
+          "name": "Flexões arqueiro",
+          "tip": "Mãos bem afastadas, desça para um lado mantendo o outro braço esticado. Mantenha o corpo firme e não rode as ancas."
+        },
+        "dips-banc-tendu": {
+          "name": "Mergulhos no banco com pernas esticadas",
+          "tip": "Mãos no banco, pernas esticadas à frente, desça até 90° nos cotovelos. Mantenha as costas perto do banco e não suba os ombros em direção às orelhas."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Agachamento búlgaro com peso do corpo",
+          "tip": "Pé de trás num banco, desça na vertical. Não deixe o joelho da frente cair para dentro."
+        },
+        "pistol-assiste": {
+          "name": "Agachamento pistol assistido",
+          "tip": "Segure-se a um apoio, desça sobre uma perna com o calcanhar no chão. Não deixe o joelho cair para dentro."
+        },
+        "gainage-dynamique": {
+          "name": "Prancha dinâmica",
+          "tip": "Passe da prancha sobre os antebraços para a prancha sobre as mãos, sem balançar a anca. Mantenha abdominais e glúteos contraídos."
+        },
+        "tractions-elastique": {
+          "name": "Barras com elástico",
+          "tip": "Elástico preso à barra e colocado sob o pé ou o joelho, leve o peito em direção à barra. Evite balançar."
+        },
+        "tractions-negatives": {
+          "name": "Barras negativas",
+          "tip": "Suba até ter o queixo acima da barra e desça em 3 a 5 segundos, com controlo. Não se deixe cair."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Flexões pike com os pés elevados",
+          "tip": "Pés num banco, anca alta em V invertido, desça a cabeça entre as mãos. Não coloque o peso na nuca."
+        },
+        "mollets-une-jambe": {
+          "name": "Elevação de gémeos numa perna",
+          "tip": "Segure-se a um apoio, suba na ponta de um pé e faça uma pausa no topo. Não faça ressalto."
         }
       },
       "muscle_pectoraux": "Peitoral",
@@ -3310,7 +3354,35 @@
       "sp_manque_ajoute": "Adicionado",
       "sp_manque_options": "Existem vários modelos. Escolha o seu no separador Produtos.",
       "sp_manque_erreur": "Não foi possível adicionar. Tente novamente.",
-      "sp_manque_prixSeul": "Desde {{prix}}"
+      "sp_manque_prixSeul": "Desde {{prix}}",
+      "prog_level": "Nível {{n}} de {{m}}",
+      "prog_nextKg": "Próximo passo: +{{kg}} kg",
+      "prog_nextSecs": "Próximo passo: +{{n}} s",
+      "prog_nextReps": "Próximo passo: mais uma repetição",
+      "prog_weekRamp": "Semana {{n}} de progressão",
+      "prog_weekDeload": "Semana leve",
+      "prog_why_cycle": "Depois de cinco semanas de progressão, aliviamos para recomeçar com mais força. Séries reduzidas em 40 %, cargas mantidas.",
+      "prog_why_stagnation": "Os seus resultados não avançam há duas sessões. Séries reduzidas em 40 %, cargas mantidas e depois retoma mais acima.",
+      "prog_why_recovery": "A sua recuperação continua baixa. Séries reduzidas em 40 %, cargas mantidas e depois retoma mais acima.",
+      "prog_setsTitle": "Séries por músculo esta semana",
+      "prog_setsOf": "{{done}} de {{total}}",
+      "prog_extraTitle": "Adicionar uma sessão",
+      "prog_extraText": "Mantém o seu ritmo há três semanas. Se quiser, pode adicionar uma sessão por semana.",
+      "prog_extraConfirm": "O seu programa será refeito com mais uma sessão por semana. O programa atual será substituído.",
+      "prog_extraYes": "Adicionar uma sessão",
+      "prog_newVariant": "Nova variante, um pouco mais difícil",
+      "prog_tempo": "Ritmo mais lento: desça em 3 segundos",
+      "prog_superset": "Superset com {{name}}: encadeie sem descanso e depois descanse {{s}} s",
+      "prog_restHint": "Descanso de {{s}} s entre séries",
+      "prog_dropLast": "Última série decrescente: sem descanso, reduza a carga em 20 a 30 % e faça mais repetições",
+      "prog_rir": "Pare cada série 1 ou 2 repetições antes da falha",
+      "prog_rest_legs": "Descanso recomendado, as suas pernas ainda estão a recuperar, {{h}} h",
+      "prog_rest_chest": "Descanso recomendado, os seus peitorais ainda estão a recuperar, {{h}} h",
+      "prog_rest_back": "Descanso recomendado, as suas costas ainda estão a recuperar, {{h}} h",
+      "prog_rest_shoulders": "Descanso recomendado, os seus ombros ainda estão a recuperar, {{h}} h",
+      "prog_rest_arms": "Descanso recomendado, os seus braços ainda estão a recuperar, {{h}} h",
+      "prog_rest_core": "Descanso recomendado, os seus abdominais ainda estão a recuperar, {{h}} h",
+      "prog_rest_many": "Descanso recomendado, vários músculos ainda estão a recuperar, {{h}} h"
     },
     "courses": {
       "byAisle": "Por corredor",
@@ -3912,5 +3984,51 @@
     "epuise": "Esgotado",
     "ajouterProduits": "Adicionar produtos",
     "listeMagique": "A sua lista mágica"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Flexões de joelhos",
+      "tip": "Mãos sob os ombros, corpo alinhado dos joelhos à cabeça. Desça o peito perto do chão sem arquear as costas."
+    },
+    "pompes-declinees": {
+      "name": "Flexões declinadas",
+      "tip": "Pés num banco ou numa cadeira, corpo bem direito. Desça mantendo os cotovelos a 45° do tronco."
+    },
+    "pompes-archer": {
+      "name": "Flexões arqueiro",
+      "tip": "Mãos bem afastadas, desça para um lado mantendo o outro braço esticado. Alterne os lados."
+    },
+    "dips-banc-tendu": {
+      "name": "Mergulhos no banco com pernas esticadas",
+      "tip": "Mãos no banco, pernas esticadas à sua frente. Desça até 90° nos cotovelos sem subir os ombros."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Agachamento búlgaro com o peso do corpo",
+      "tip": "Pé de trás apoiado num banco, desça na vertical. Mantenha o tronco direito e o joelho da frente alinhado com o pé."
+    },
+    "pistol-assiste": {
+      "name": "Agachamento numa perna assistido",
+      "tip": "Agarre-se a um apoio e desça sobre uma perna, com a outra esticada à frente. Empurre pelo calcanhar para subir."
+    },
+    "gainage-dynamique": {
+      "name": "Prancha dinâmica",
+      "tip": "Em prancha sobre as mãos, toque num ombro e depois no outro sem balançar a anca."
+    },
+    "tractions-elastique": {
+      "name": "Elevações com elástico",
+      "tip": "Um elástico sob os pés ou os joelhos ajuda-o a subir. Leve o queixo acima da barra sem se balançar."
+    },
+    "tractions-negatives": {
+      "name": "Elevações negativas",
+      "tip": "Suba com um salto e desça o mais devagar possível, em 4 a 5 segundos, até ter os braços esticados."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Flexões pike com pés elevados",
+      "tip": "Pés num banco, anca elevada. Desça a cabeça entre as mãos e empurre para cima."
+    },
+    "mollets-une-jambe": {
+      "name": "Elevações de gémeos numa perna",
+      "tip": "De pé sobre um pé, suba o mais alto possível na ponta do pé e desça devagar. Agarre-se a um apoio."
+    }
   }
 }

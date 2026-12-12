@@ -6,6 +6,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import NutritionPanel from './NutritionPanel';
+import MonteeCard, { stepLabel } from './MonteeCard';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import { animFor } from '../../../lib/menus/muscuAnim';
@@ -24,6 +25,7 @@ import {
 import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
+import { stepFor } from '../../../lib/menus/muscuMontee';
 import {
   movedWeekPlan,
   weekDates,
@@ -93,6 +95,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     unskipSession,
     moveSession,
     unmoveSession,
+    adaptDay,
   } = useMuscu();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
@@ -155,7 +158,8 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
   const isToday = sel === todayIdx;
   const isPast = sel < todayIdx;
   const done = doneByDay[sel] || null;
-  const session = planned[sel] || null;
+  // Séance de la semaine : séries ajustées à la montée, variante du jour, repos et supersets.
+  const session = adaptDay(planned[sel]) || null;
   // Séance manquée (jour passé, prévue, pas faite) : la faire aujourd'hui, ou la passer.
   const missed = isPast && !done && !!session;
   // Nutrition et journée heure par heure : jour de repos si la séance est manquée, passée ou déplacée.
@@ -167,11 +171,17 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
     if (!session) return [];
     const snap = snapFor(whereOf(session));
     return session.exercises.map((p) => {
-      const sets = suggestSets(log, p, snap, profile);
+      const sets = suggestSets(log, p, snap, profile, session.deload ? { hold: true } : undefined);
       const first = sets[0] || {};
-      return { p, n: sets.length || p.sets || 3, reps: first.reps || p.repsMin, kg: first.kg };
+      return {
+        p,
+        n: sets.length || p.sets || 3,
+        reps: first.reps || p.repsMin,
+        kg: first.kg,
+        step: stepLabel(t, fmt, stepFor(log, p.exId, snap)),
+      };
     });
-  }, [session, log, snapFor, whereOf, profile]);
+  }, [session, log, snapFor, whereOf, profile, t, fmt]);
 
   const go = () => {
     start(session);
@@ -317,7 +327,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
         {/* Commencer : sous le nom de la séance, visible sans défiler (au-dessus de la barre d'onglets) */}
         {isToday ? <BlackButton label={t('muscu.wk_start')} onPress={go} style={s.btn} /> : null}
         <View style={s.exList}>
-          {lines.map(({ p, n, reps, kg }, i) => (
+          {lines.map(({ p, n, reps, kg, step }, i) => (
             <TouchableOpacity
               key={`${p.exId}-${i}`}
               activeOpacity={0.8}
@@ -340,6 +350,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
                   )}
                   {kg > 0 ? `${t('muscu.wk_atKg', { kg: fmt(kg) })}` : ''}
                 </Text>
+                {step ? <Text style={s.exStep}>{step}</Text> : null}
               </View>
             </TouchableOpacity>
           ))}
@@ -466,6 +477,7 @@ export default function WeekPanel({ onOpenWorkout, onScrollTop }) {
           </View>
         </Card>
       ) : null}
+      <MonteeCard />
       <View style={{ height: 18 }} />
       <NutritionPanel
         dayTraining={isTrainDay}
@@ -513,6 +525,7 @@ const s = StyleSheet.create({
   poster: { marginRight: 12 },
   exName: { fontSize: 15, fontWeight: '700', color: A.ink, lineHeight: 20 },
   exSets: { fontSize: 13.5, color: A.muted, marginTop: 2 },
+  exStep: { fontSize: 12.5, color: A.greenText, marginTop: 2, fontWeight: '600' },
   btn: { marginTop: 14 },
   anyway: { alignSelf: 'center', marginTop: 12 },
   waterCard: { marginTop: 12 },

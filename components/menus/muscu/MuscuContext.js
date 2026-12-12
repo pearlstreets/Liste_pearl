@@ -58,6 +58,7 @@ import {
   nextDay,
 } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { progressiveProgram } from '../../../lib/menus/muscuMontee';
 
 const Ctx = createContext(null);
 
@@ -462,6 +463,29 @@ export function MuscuProvider({
   );
   const bestHours = useMemo(() => bestTrainingHours(profile), [profile]);
 
+  // Programme de cette semaine : séries ajustées au volume de la semaine de montée, variantes débloquées,
+  // repos et supersets (lib/menus/muscuMontee.js). Le programme enregistré ne change pas.
+  const plan = useMemo(
+    () =>
+      progressiveProgram(program, {
+        log,
+        profile: {
+          level: profile.level,
+          focus: profile.focus,
+          trainMin: profile.trainMin,
+          trainDays: profile.trainDays,
+        },
+        today,
+        ownedFor,
+      }),
+    [program, log, today, ownedFor, profile.level, profile.focus, profile.trainMin, profile.trainDays]
+  );
+  /** La séance du programme dans sa version de la semaine (même identifiant), ou telle quelle. */
+  const adaptDay = useCallback(
+    (d) => (d && plan && plan.program.days.find((x) => x.id === d.id)) || d,
+    [plan]
+  );
+
   const setActive = useCallback(
     (s) => {
       if (lecRef.current) return activeRef.current;
@@ -477,7 +501,7 @@ export function MuscuProvider({
   /** Démarre une séance (journée du programme, ou null pour une séance libre). */
   const start = useCallback(
     (day) => {
-      const d = day === undefined ? nextDay(program, log) : day;
+      const d = adaptDay(day === undefined ? nextDay(program, log) : day);
       const where = d ? whereOf(d) : profile.place === 'salle' ? 'salle' : 'maison';
       const s = startSession(
         log,
@@ -488,7 +512,7 @@ export function MuscuProvider({
       );
       return setActive(d ? s : { ...s, dayId: null, split: null });
     },
-    [log, program, setActive, whereOf, snapFor, profile]
+    [log, program, setActive, whereOf, snapFor, profile, adaptDay]
   );
 
   /**
@@ -592,6 +616,8 @@ export function MuscuProvider({
       isTrainingDay,
       bestHours,
       today,
+      plan,
+      adaptDay,
       saveFailed,
       retrySave,
       addWaterGlass,
@@ -636,6 +662,8 @@ export function MuscuProvider({
       isTrainingDay,
       bestHours,
       today,
+      plan,
+      adaptDay,
       saveFailed,
       retrySave,
       addWaterGlass,

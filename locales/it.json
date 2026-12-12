@@ -2628,6 +2628,50 @@
         "bucheron-poulie": {
           "name": "Woodchop al cavo",
           "tip": "Cavo in alto, tiri la maniglia in diagonale verso l'anca opposta ruotando il busto, braccia quasi tese. Torni con controllo."
+        },
+        "pompes-genoux": {
+          "name": "Piegamenti sulle ginocchia",
+          "tip": "Ginocchia a terra, corpo allineato dalle ginocchia alla testa. Non incavare la zona lombare e abbassare il petto verso il pavimento."
+        },
+        "pompes-declinees": {
+          "name": "Piegamenti con piedi rialzati",
+          "tip": "Piedi su una panca, corpo teso dalla testa ai talloni. Non lasciar cadere il bacino e mantenere il collo in linea con la schiena."
+        },
+        "pompes-archer": {
+          "name": "Piegamenti arciere",
+          "tip": "Mani molto distanti, scendere da un lato mantenendo l'altro braccio teso. Mantenere il corpo teso e non ruotare i fianchi."
+        },
+        "dips-banc-tendu": {
+          "name": "Dip su panca a gambe tese",
+          "tip": "Mani sulla panca, gambe tese davanti, scendere a 90° ai gomiti. Tenere la schiena vicino alla panca e non alzare le spalle verso le orecchie."
+        },
+        "squat-bulgare-poids-corps": {
+          "name": "Squat bulgaro a corpo libero",
+          "tip": "Piede posteriore su una panca, scendere in verticale. Non lasciar cedere il ginocchio anteriore verso l'interno."
+        },
+        "pistol-assiste": {
+          "name": "Squat pistol assistito",
+          "tip": "Tenersi a un sostegno, scendere su una gamba con il tallone a terra. Non lasciar cedere il ginocchio verso l'interno."
+        },
+        "gainage-dynamique": {
+          "name": "Plank dinamico",
+          "tip": "Passare dalla plank sugli avambracci alla plank sulle mani senza oscillare i fianchi. Mantenere addominali e glutei contratti."
+        },
+        "tractions-elastique": {
+          "name": "Trazioni con elastico",
+          "tip": "Elastico agganciato alla sbarra e posto sotto il piede o il ginocchio, portare il petto verso la sbarra. Evitare di dondolare."
+        },
+        "tractions-negatives": {
+          "name": "Trazioni negative",
+          "tip": "Portare il mento sopra la sbarra, poi scendere in 3-5 secondi in modo controllato. Non lasciarsi cadere."
+        },
+        "pompes-pike-surelevees": {
+          "name": "Piegamenti pike con piedi rialzati",
+          "tip": "Piedi su una panca, fianchi alti a V rovesciata, abbassare la testa tra le mani. Non caricare il peso sul collo."
+        },
+        "mollets-une-jambe": {
+          "name": "Calf raise su una gamba",
+          "tip": "Tenersi a un sostegno, salire sulla punta di un piede e fare una pausa in alto. Non rimbalzare."
         }
       },
       "muscle_pectoraux": "Pettorali",
@@ -3310,7 +3354,35 @@
       "sp_manque_ajoute": "Aggiunto",
       "sp_manque_options": "Esistono più modelli. Scelga il Suo nella scheda Prodotti.",
       "sp_manque_erreur": "L'aggiunta non è riuscita. Riprovi.",
-      "sp_manque_prixSeul": "Da {{prix}}"
+      "sp_manque_prixSeul": "Da {{prix}}",
+      "prog_level": "Livello {{n}} di {{m}}",
+      "prog_nextKg": "Prossimo passo: +{{kg}} kg",
+      "prog_nextSecs": "Prossimo passo: +{{n}} s",
+      "prog_nextReps": "Prossimo passo: una ripetizione in più",
+      "prog_weekRamp": "Settimana {{n}} di progressione",
+      "prog_weekDeload": "Settimana leggera",
+      "prog_why_cycle": "Dopo cinque settimane di progressione alleggeriamo per ripartire meglio. Serie ridotte del 40 %, carichi mantenuti.",
+      "prog_why_stagnation": "I suoi risultati non progrediscono da due sedute. Serie ridotte del 40 %, carichi mantenuti, poi si riparte più in alto.",
+      "prog_why_recovery": "Il suo recupero resta basso. Serie ridotte del 40 %, carichi mantenuti, poi si riparte più in alto.",
+      "prog_setsTitle": "Serie per muscolo questa settimana",
+      "prog_setsOf": "{{done}} su {{total}}",
+      "prog_extraTitle": "Aggiungere una seduta",
+      "prog_extraText": "Mantiene il suo ritmo da tre settimane. Se lo desidera, può aggiungere una seduta a settimana.",
+      "prog_extraConfirm": "Il suo programma sarà rifatto con una seduta in più a settimana. Il programma attuale sarà sostituito.",
+      "prog_extraYes": "Aggiungere una seduta",
+      "prog_newVariant": "Nuova variante, un po' più difficile",
+      "prog_tempo": "Ritmo più lento: scenda in 3 secondi",
+      "prog_superset": "Superset con {{name}}: prosegua senza riposo, poi riposi {{s}} s",
+      "prog_restHint": "Riposo di {{s}} s tra le serie",
+      "prog_dropLast": "Ultima serie a scalare: senza riposo, riduca il carico del 20-30 % e faccia altre ripetizioni",
+      "prog_rir": "Fermi ogni serie 1 o 2 ripetizioni prima del cedimento",
+      "prog_rest_legs": "Riposo consigliato, le sue gambe si stanno ancora riprendendo, {{h}} h",
+      "prog_rest_chest": "Riposo consigliato, i suoi pettorali si stanno ancora riprendendo, {{h}} h",
+      "prog_rest_back": "Riposo consigliato, la sua schiena si sta ancora riprendendo, {{h}} h",
+      "prog_rest_shoulders": "Riposo consigliato, le sue spalle si stanno ancora riprendendo, {{h}} h",
+      "prog_rest_arms": "Riposo consigliato, le sue braccia si stanno ancora riprendendo, {{h}} h",
+      "prog_rest_core": "Riposo consigliato, i suoi addominali si stanno ancora riprendendo, {{h}} h",
+      "prog_rest_many": "Riposo consigliato, diversi muscoli si stanno ancora riprendendo, {{h}} h"
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -3912,5 +3984,51 @@
     "epuise": "Esaurito",
     "ajouterProduits": "Aggiunga prodotti",
     "listeMagique": "La Sua lista magica"
+  },
+  "ex": {
+    "pompes-genoux": {
+      "name": "Flessioni sulle ginocchia",
+      "tip": "Mani sotto le spalle, corpo allineato dalle ginocchia alla testa. Abbassi il petto vicino al pavimento senza inarcare la schiena."
+    },
+    "pompes-declinees": {
+      "name": "Flessioni declinate",
+      "tip": "Piedi su una panca o una sedia, corpo dritto. Scenda mantenendo i gomiti a 45° dal busto."
+    },
+    "pompes-archer": {
+      "name": "Flessioni dell'arciere",
+      "tip": "Mani molto larghe, scenda da un lato mantenendo l'altro braccio teso. Alterni i lati."
+    },
+    "dips-banc-tendu": {
+      "name": "Dip su panca a gambe tese",
+      "tip": "Mani sulla panca, gambe tese davanti a lei. Scenda fino a 90° ai gomiti senza alzare le spalle."
+    },
+    "squat-bulgare-poids-corps": {
+      "name": "Squat bulgaro a corpo libero",
+      "tip": "Piede posteriore su una panca, scenda in verticale. Tenga il busto dritto e il ginocchio anteriore in linea con il piede."
+    },
+    "pistol-assiste": {
+      "name": "Squat su una gamba assistito",
+      "tip": "Si tenga a un appoggio e scenda su una gamba, con l'altra tesa davanti. Spinga sul tallone per risalire."
+    },
+    "gainage-dynamique": {
+      "name": "Plank dinamico",
+      "tip": "In plank sulle mani, tocchi una spalla e poi l'altra senza oscillare con il bacino."
+    },
+    "tractions-elastique": {
+      "name": "Trazioni con elastico",
+      "tip": "Un elastico sotto i piedi o le ginocchia la aiuta a salire. Porti il mento sopra la sbarra senza dondolare."
+    },
+    "tractions-negatives": {
+      "name": "Trazioni negative",
+      "tip": "Salga con un salto, poi scenda il più lentamente possibile, in 4-5 secondi, fino ad avere le braccia tese."
+    },
+    "pompes-pike-surelevees": {
+      "name": "Flessioni pike con piedi rialzati",
+      "tip": "Piedi su una panca, fianchi alti. Abbassi la testa tra le mani, poi spinga verso l'alto."
+    },
+    "mollets-une-jambe": {
+      "name": "Calf raise su una gamba",
+      "tip": "In piedi su un piede, salga sulla punta il più in alto possibile e scenda lentamente. Si tenga a un appoggio."
+    }
   }
 }
