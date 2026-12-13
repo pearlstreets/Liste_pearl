@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "See exercises ({{n}})",
+      "hero_hideExercises": "Hide exercises",
+      "hero_backToday": "Back to today",
+      "hero_noProgramSub": "Three questions and your program is ready.",
+      "hero_walk": "Walk",
+      "hero_customTitle": "Create a custom workout",
+      "hero_customSub": "Say what you want, we build the workout",
+      "hero_nutritionTitle": "Today's nutrition",
+      "hero_nutritionSub": "Calories, protein and meals",
+      "set_grpPersons": "People you follow",
+      "set_addPersonSub": "Follow a loved one's training"
+    }
+  }
+}

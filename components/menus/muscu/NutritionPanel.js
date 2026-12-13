@@ -1,7 +1,8 @@
 // Onglet Nutrition de la section Muscu (design Atelier Vert, écran 12) : besoins du jour, journée idéale,
 // une recette conseillée après la séance, puis « Le détail » (poids idéal, journée type en grammes,
 // recettes, conseils). Calculs : lib/menus/muscu.js. Rendu dans le ScrollView de MuscuScreen.
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useContext, useMemo, useState } from 'react';
+import { NavigationContext } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -19,6 +20,7 @@ import useT from '../useT';
 import { useMuscu } from './MuscuContext';
 import { nextDay, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { OUVRIR_SEGMENT } from '../../../lib/menus/suivi';
+import { allerA } from '../../../app/onglets';
 import { A, TYPE, Card, Bar, ChipToggle, TextLink, BlackButton, MARCHE, Sheet } from './kit';
 import { Fields, useFmt } from './ProfileForm';
 import {
@@ -266,6 +268,8 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
   const t = useT();
   const m = useMenus();
   const { profile: v, onOpenRecipe } = useMuscu();
+  // Navigation des onglets (absente hors navigateur : alors seul l'événement OUVRIR_SEGMENT part).
+  const navigation = useContext(NavigationContext);
   const controlled = dayTraining !== undefined;
   const [trainingState, setTraining] = useState(true);
   const training = controlled ? !!dayTraining : trainingState;
@@ -433,7 +437,11 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
     // Semaine déjà composée : on recompose en gardant les repas verrouillés, rien n'est perdu.
     const dejaComposee = !!(m.plan && Array.isArray(m.plan.meals) && m.plan.meals.length);
     const plan = await m.generate(dejaComposee ? undefined : { fresh: true });
-    if (plan) DeviceEventEmitter.emit(OUVRIR_SEGMENT, { tab: 'week' });
+    if (!plan) return;
+    // Menus n'est plus le parent (onglet Muscu) et peut ne jamais avoir été ouvert : la demande passe par les
+    // paramètres de sa route. L'événement reste émis pour les écrans qui l'écoutent encore.
+    if (navigation) allerA(navigation, 'menus', { segment: 'week', n: Date.now() });
+    DeviceEventEmitter.emit(OUVRIR_SEGMENT, { tab: 'week' });
   };
 
   const reachDate =

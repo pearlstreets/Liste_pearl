@@ -1,0 +1,182 @@
+import React from "react";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions } from "react-native";
+import ImageCache from "../../components/ui/ImageCache";
+import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
+import { THEME } from "../../components/commun/theme";
+import { lstyles } from "../../components/commun/lstyles";
+import { Ionicons } from "../../components/ui/IoniconsSens";
+import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import { DemandesPartageContenu } from "./DemandesPartage";
+import { TeteFeuille, useFocusDiffere } from "./FeuilleListes";
+
+function Avatar({ uri, style, taille = 16 }) {
+  return uri
+    // image-taille-ok: style toujours lstyles.suggestAvatar (32 x 32) ou lstyles.avatar (84 x 84)
+    ? <ImageCache source={{ uri }} style={style} />
+    : (
+      <View style={[style, { alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }]}>
+        <Ionicons name="person" size={taille} color={THEME.brandDark} />
+      </View>
+    );
+}
+
+// Profil Pearl Streets d'une personne de « Qui a accès à ma liste ».
+function ProfilInvite({ t, profilPartage, onRetour, onFermer }) {
+  const pu = (profilPartage && profilPartage.user) || {};
+  const nom = pu.display_name || pu.name || pu.username;
+  return (
+    <View style={[lstyles.modalBox, { alignItems:'center', flexShrink: 1 }]}>
+      <View style={{ alignSelf:'stretch' }}>
+        <TeteFeuille t={t} titre="" onRetour={onRetour} onFermer={onFermer} />
+      </View>
+      <Avatar uri={pu.profileImage} style={[lstyles.avatar, { backgroundColor: THEME.subtle }]} taille={38} />
+      <Text style={{ fontSize:18, fontWeight:'800', color:THEME.ink, marginTop:12 }} numberOfLines={1}>{nom}</Text>
+      <Text style={{ fontSize: 13, color:THEME.faint, marginTop:2 }} numberOfLines={1}>@{pu.username}</Text>
+      {profilPartage && profilPartage.loading ? (
+        <ActivityIndicator style={{ marginTop:16 }} color={THEME.brand} />
+      ) : (
+        <>
+          {(pu.followers_count != null || pu.following_count != null) && (
+            <View style={{ flexDirection:'row', marginTop:16 }}>
+              <View style={{ alignItems:'center', marginHorizontal:18 }}>
+                <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.followers_count ?? 0}</Text>
+                <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowers', 'Abonnés')}</Text>
+              </View>
+              <View style={{ alignItems:'center', marginHorizontal:18 }}>
+                <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.following_count ?? 0}</Text>
+                <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowing', 'Abonnements')}</Text>
+              </View>
+            </View>
+          )}
+          {!!(pu.bio && String(pu.bio).trim()) && (
+            <TexteEquilibre style={{ fontSize: 13, color:THEME.muted, textAlign:'center', marginTop:12 }} numberOfLines={4}>{String(pu.bio).trim()}</TexteEquilibre>
+          )}
+        </>
+      )}
+      <TouchableOpacity
+        onPress={() => Linking.openURL(`https://pearlstreets.com/user-profile/share-profile-link?userName=${encodeURIComponent(pu.username || '')}`).catch(() => {})}
+        activeOpacity={0.8}
+        style={{ alignSelf:'stretch', marginTop:24, height:TAILLES.bouton, borderRadius:RAYON.bouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput, alignItems:'center', justifyContent:'center' }}>
+        <Text style={{ color:THEME.ink, ...TYPO.bouton }} numberOfLines={1}>{t('listScreen.profileOpenFull', 'Voir le profil sur Pearl Streets')}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+// Personne qui a accès (ou demande en attente) avec « Retirer ».
+function LigneAcces({ t, g, enAttente, onProfil, onRetirer }) {
+  return (
+    <View style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth: enAttente ? 0 : 1, borderBottomColor:THEME.border }}>
+      <TouchableOpacity onPress={() => onProfil(g.user)} activeOpacity={0.7} style={{ flex:1, flexDirection:'row', alignItems:'center' }}>
+        {enAttente ? (
+          <>
+            <Ionicons name="time-outline" size={18} color={THEME.faint} />
+            <Text style={{ flex:1, marginLeft:12, fontSize:14, color:THEME.muted }} numberOfLines={1}>@{g.user?.username}</Text>
+          </>
+        ) : (
+          <>
+            <Avatar uri={g.user?.profileImage} style={lstyles.suggestAvatar} />
+            <View style={{ flex:1, marginLeft:12 }}>
+              <Text style={{ fontSize:14, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{g.user?.name || g.user?.username}</Text>
+              <Text style={{ fontSize: 13, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
+            </View>
+          </>
+        )}
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => onRetirer(g.user?.username)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
+        <Text style={{ color:THEME.danger, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.revoke', 'Retirer')}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+// Feuille unique de partage : Inviter, Ont accès, puis Demandes reçues et
+// Utilisateurs bloqués. Seule « Ma liste » (par défaut) est partageable :
+// sur une autre liste, Inviter et Ont accès ne sont pas montrés.
+// `mode` : 'partage' | 'profilInvite'.
+export default function FeuillePartage({ t, mode, onFermer, onRetour, partageable, isLoggedIn, partage,
+  profilPartage, granted, onRetirer, ouvrirProfilPartage, onConnexion, focusInvite,
+  shareInputRef, shareInputKey, shareInput, onShareInputChange, submitShareRequest, shareSuggestions, pickShareUser, shareBusy }) {
+  const { height } = useWindowDimensions();
+  useFocusDiffere(shareInputRef, mode === 'partage' && !!focusInvite && partageable);
+  if (mode === 'profilInvite') {
+    return <ProfilInvite t={t} profilPartage={profilPartage} onRetour={onRetour} onFermer={onFermer} />;
+  }
+  const accepted = (granted && Array.isArray(granted.accepted)) ? granted.accepted : [];
+  const pending = (granted && Array.isArray(granted.pending)) ? granted.pending : [];
+  return (
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
+      <TeteFeuille t={t} titre={t('profile.listShares', 'Partage de listes')} onFermer={onFermer} />
+      <ScrollView style={{ maxHeight: Math.max(320, height * 0.68) }} keyboardShouldPersistTaps="handled">
+        {partageable && (
+          <>
+            <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{t('listScreen.shareTitle', 'Partager ma liste')}</Text>
+            <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</TexteEquilibre>
+            {!isLoggedIn && (
+              <TouchableOpacity activeOpacity={0.8} accessibilityRole="button" onPress={onConnexion} style={lstyles.noteConnexion}>
+                <Ionicons name="information-circle-outline" size={18} color={THEME.brandDark} style={{ marginRight:8 }} />
+                <TexteEquilibre style={lstyles.noteConnexionTxt}>
+                  {t('listScreen.shareNeedsLogin', 'Connectez-vous pour pouvoir envoyer une demande de partage.')} {t('auth.loginBtn')}
+                </TexteEquilibre>
+              </TouchableOpacity>
+            )}
+            <TextInput
+              ref={shareInputRef}
+              key={`share-${shareInputKey}`}
+              defaultValue={shareInput}
+              onChangeText={onShareInputChange}
+              placeholder={t('listScreen.sharePlaceholder', 'email ou pseudo')}
+              placeholderTextColor={THEME.faint}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="email-address"
+              returnKeyType="send"
+              onSubmitEditing={submitShareRequest}
+              style={[lstyles.input, { flex: 0 }]}
+            />
+            {isLoggedIn && shareSuggestions.length > 0 && (
+              <View style={lstyles.suggestBox}>
+                {shareSuggestions.map((u, i) => (
+                  <TouchableOpacity key={String(u.id ?? i)} onPress={() => pickShareUser(u)} activeOpacity={0.7}
+                    style={[lstyles.suggestRow, i < shareSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
+                    <Avatar uri={u.profileImage} style={lstyles.suggestAvatar} />
+                    <View style={{ flex: 1, marginLeft: 12 }}>
+                      <Text style={{ fontSize: 14, fontWeight: '700', color: THEME.ink }} numberOfLines={1}>{u.display_name || u.firstName || u.username}</Text>
+                      <Text style={{ fontSize: 13, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
+                    </View>
+                    <Ionicons name="add-circle-outline" size={20} color={THEME.brand} />
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+            <TouchableOpacity activeOpacity={0.9} disabled={shareBusy}
+              style={[lstyles.cta, { marginTop:12 }, shareBusy && { opacity:0.5 }]}
+              onPress={submitShareRequest}>
+              <Ionicons name="paper-plane-outline" size={18} color={MARCHE.surAccent} />
+              <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.sendRequest', 'Envoyer la demande')}</Text>
+            </TouchableOpacity>
+
+            <Text style={[lstyles.sectionTitre, { marginTop: 24 }]}>{t('listScreen.grantedTitle', 'Qui a accès à ma liste')}</Text>
+            {accepted.length === 0 && pending.length === 0 && (
+              <TexteEquilibre style={{ color:THEME.faint, paddingVertical:8 }}>{t('listScreen.grantedNobody', 'Personne pour le moment.')}</TexteEquilibre>
+            )}
+            {accepted.map((g) => (
+              <LigneAcces key={`a-${g.share_id}`} t={t} g={g} onProfil={ouvrirProfilPartage} onRetirer={onRetirer} />
+            ))}
+            {pending.length > 0 && (
+              <Text style={lstyles.sectionTitre}>{t('listScreen.grantedPending', 'En attente de réponse')}</Text>
+            )}
+            {pending.map((g) => (
+              <LigneAcces key={`p-${g.share_id}`} t={t} g={g} enAttente onProfil={ouvrirProfilPartage} onRetirer={onRetirer} />
+            ))}
+          </>
+        )}
+        {isLoggedIn && (
+          <View style={{ marginTop: partageable ? 24 : 0 }}>
+            <DemandesPartageContenu t={t} partage={partage} styleTitre={lstyles.sectionTitre} />
+          </View>
+        )}
+      </ScrollView>
+    </View>
+  );
+}

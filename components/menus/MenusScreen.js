@@ -11,16 +11,13 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
 import { T, TAILLES } from './theme';
 import { ErrorBox } from './ui';
-import { MenusProvider, useMenus } from './MenusContext';
+import { useMenus } from './MenusContext';
+import { AvecMenus } from './MenusPartage';
 import useT from './useT';
-import { PopupFormulesHost } from './pearlOne/PopupFormules';
 import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
-import Accueil from './Accueil';
-import ShoppingScreen from './ShoppingScreen';
 import DiscoverScreen from './DiscoverScreen';
 import RecipeScreen from './RecipeScreen';
 import CookMode from './CookMode';
@@ -30,57 +27,71 @@ import RecipeEditScreen from './RecipeEditScreen';
 import SettingsScreen from './SettingsScreen';
 import SharedWeekScreen from './SharedWeekScreen';
 import MonthScreen from './MonthScreen';
-import MuscuScreen from './MuscuScreen';
 import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
 import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
-import AujourdhuiScreen from './suivi/AujourdhuiScreen';
-import TableauSuivi from './suivi/TableauSuivi';
 import { prendreLien, onLienOuvert } from '../../lib/liensUniversels';
 import { prendrePartage, onPartage } from '../../lib/partageEntrant';
 import { demanderAvisSiOpportun } from '../../services/avisStore';
-import { loadMuscu, loadMuscuProgram } from '../../lib/menus/storage';
-import { muscuComplete } from '../../lib/menus/muscu';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { prendreFiche, surFicheDemandee } from '../../lib/rechercheGlobale';
 import { prendreRecetteAOuvrir, EVENEMENT_RECETTE } from '../../services/pushToucher';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import SqueletteAccueilMenus from '../ui/squelettes/SqueletteAccueilMenus';
 import { creerStyles } from '../ui/apparence';
+import {
+  ROUTE_MUSCU,
+  ROUTE_ACHETER,
+  SEGMENT_COMPARER,
+  SOURCE_MENUS,
+  SEGMENTS_MENUS,
+  destinationSegmentMenus,
+  allerA,
+  ongletDOrigine,
+} from '../../app/onglets';
 
-// Ordre du segment : Ma semaine, Recettes, Courses, Muscu.
-const TABS = ['week', 'discover', 'shop', 'muscu'];
+// Menus = les recettes seulement : Ma semaine (ouverte directement, sans l'ancien Accueil) et Recettes. Muscu a
+// son propre onglet en bas (à droite de Menus), suivi du jour compris ; les Courses du menu vivent dans
+// Acheter > Comparer > Menus (ouvertes par goShop, un rappel ou un ancien segment 'shop').
+const TABS = SEGMENTS_MENUS;
+const SEGMENT_COURSES = 'shop';
+// Ancien segment « Aujourd'hui » (suivi du jour) : il vit dans l'onglet Muscu, volet Aujourd'hui.
+const SEGMENT_SUIVI = 'today';
+// Ancien segment Muscu de Menus : c'est l'onglet Muscu du bas.
+const SEGMENT_MUSCU = 'muscu';
 // Marge latérale de la barre d'onglets (le contenu garde TAILLES.marge).
 const MARGE_BARRE = 10;
-// Fiche Muscu remplie : « Aujourd'hui » en premier (ouvert par défaut) ; sinon l'ordre ne change pas et
-// « Aujourd'hui » vient en dernier.
-const TABS_FICHE = ['today', ...TABS];
-const TABS_SANS_FICHE = [...TABS, 'today'];
 
-function Inner({ navigation }) {
+function Inner({ navigation, route }) {
   const t = useT();
   const m = useMenus();
   const focused = useIsFocused();
   const [tab, setTab] = useState('week');
-  // Onglet « Ma semaine » : l'accueil d'abord, puis le menu de la semaine (« Mon menu »).
-  const [accueil, setAccueil] = useState(true);
-  // Sélection de l'accueil : Découvrir s'ouvre filtré sur ce groupe.
+  // Groupe demandé (bannière « Sélection » de Recettes) : Recettes s'ouvre filtré sur ce groupe.
   const [discoverGroup, setDiscoverGroup] = useState(null);
-  // Bandeau des promotions de Ma semaine : Courses s'ouvre en vue Par recette.
-  const [shopVue, setShopVue] = useState(null);
-  // Roue des réglages sur l'onglet Muscu : ouvre les réglages Muscu (compteur d'appuis).
-  const [muscuSettings, setMuscuSettings] = useState(0);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
-  // Fiche Muscu remplie (null = pas encore lue) : décide de l'ordre du segment et de l'onglet d'ouverture.
-  const [fiche, setFiche] = useState(null);
-  // Onglet choisi par l'utilisateur ou par un rappel : « Aujourd'hui » ne s'ouvre plus tout seul.
-  const tabChoisi = useRef(false);
-  const tabs = fiche ? TABS_FICHE : TABS_SANS_FICHE;
-  const home = tabs[0];
+  const tabs = TABS;
+  const home = TABS[0];
+  // Focus lu par l'écouteur d'événement (un ancien segment 'today' ne bascule vers Muscu que si Menus est affiché).
+  const focusedRef = useRef(focused);
+  focusedRef.current = focused;
+  // Segment affiché, lu au moment où une recette est demandée d'un autre onglet (rendu à sa fermeture).
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
 
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
+  // Fiche ouverte depuis un autre onglet (recherche, lien, notification) : la fermer ramène à cet onglet,
+  // Menus retrouvant le segment qu'il affichait avant.
+  const fermerVersOrigine = useCallback(
+    (fiche) => {
+      setStack((s) => s.slice(0, -1));
+      if (fiche.segment) setTab(fiche.segment);
+      allerA(navigation, fiche.origine);
+    },
+    [navigation]
+  );
 
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
   const openCook = useCallback((id, persons) => push({ type: 'cook', id, persons }), [push]);
@@ -88,30 +99,26 @@ function Inner({ navigation }) {
   const openBatch = useCallback(() => push({ type: 'batch' }), [push]);
   const openExpress = useCallback(() => push({ type: 'express' }), [push]);
   const goWeek = useCallback(() => {
-    tabChoisi.current = true;
     setStack([]);
     setTab('week');
-    setAccueil(false);
   }, []);
-  const goShop = useCallback(() => setTab('shop'), []);
-  const goShopRecipes = useCallback(() => {
-    setShopVue({ vue: 'recette', n: Date.now() });
-    setTab('shop');
-  }, []);
-  const openGroup = useCallback((g) => {
-    setDiscoverGroup(g);
-    setTab('discover');
-  }, []);
-  const pickTab = useCallback(
-    (x) => {
-      setDiscoverGroup(null);
-      // « Ma semaine » touché depuis le menu : retour à l'accueil.
-      if (x === 'week' && tab === 'week') setAccueil(true);
-      tabChoisi.current = true;
-      setTab(x);
-    },
-    [tab]
+  // Courses du menu : onglet Acheter, segment Comparer, source Menus (vue Par recette pour le bandeau des
+  // promotions de Ma semaine).
+  const goShop = useCallback(
+    (vue) =>
+      allerA(navigation, ROUTE_ACHETER, {
+        segment: SEGMENT_COMPARER,
+        source: SOURCE_MENUS,
+        ...(typeof vue === 'string' ? { vue } : {}),
+        n: Date.now(),
+      }),
+    [navigation]
   );
+  const goShopRecipes = useCallback(() => goShop('recette'), [goShop]);
+  const pickTab = useCallback((x) => {
+    setDiscoverGroup(null);
+    setTab(x);
+  }, []);
   const openShared = useCallback(() => push({ type: 'sharedWeek' }), [push]);
   const openMonth = useCallback(
     () => setStack((s) => (s.some((x) => x.type === 'month') ? s : [...s, { type: 'month' }])),
@@ -127,9 +134,12 @@ function Inner({ navigation }) {
     const ouvrir = () => {
       const c = takePendingMenuReminder();
       if (!c) return;
-      tabChoisi.current = true;
-      setTab(c.target);
-      if (c.target === 'week') setAccueil(false);
+      // Rappel des courses : les courses du menu, dans Acheter.
+      if (c.target === SEGMENT_COURSES) {
+        goShop();
+        return;
+      }
+      setTab(TABS.includes(c.target) ? c.target : 'week');
       setStack(
         c.recipeId && recipeById.has(c.recipeId)
           ? [{ type: 'recipe', id: c.recipeId, mealKey: c.mealKey || undefined }]
@@ -138,11 +148,13 @@ function Inner({ navigation }) {
     };
     ouvrir();
     return onMenuReminderOpen(ouvrir);
-  }, [ready, onboarded, recipeById]);
+  }, [ready, onboarded, recipeById, goShop]);
 
   // Fiche demandée par la recherche globale (recette ou exercice) ou par un lien pearl-list://recette/<id>.
+  // Recette : Recettes, fiche ouverte par-dessus. Exercice : onglet Muscu du bas (Muscu a son propre onglet),
+  // fiche de l'exercice demandée par les paramètres de sa route ({ exo, n }).
   const ficheGardee = useRef(0);
-  const [exoAOuvrir, setExoAOuvrir] = useState(null);
+  const ici = (route && route.name) || 'menus';
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
     const idRecette = (id) => {
@@ -153,32 +165,44 @@ function Inner({ navigation }) {
       const str = String(id);
       return recipeById.has(str) ? str : null;
     };
-    const ouvrir = () => {
+    // depuisEvenement : demande reçue Menus déjà monté ; s'il était affiché, la fiche s'ouvre sur place
+    // (focusedRef n'a pas encore vu le navigate de la demande, toujours synchrone avant l'événement).
+    const ouvrir = (depuisEvenement) => {
       const f = prendreFiche();
       if (f && f.type === 'exercice') {
         ficheGardee.current = Date.now() + 1500;
-        tabChoisi.current = true;
-        setStack([]);
-        setTab('muscu');
-        setExoAOuvrir(f.id);
+        // Après le navigate('menus') de la recherche, qui suit sa demande de fiche.
+        setTimeout(() => {
+          try {
+            navigation.navigate(ROUTE_MUSCU, { exo: f.id, n: Date.now() });
+          } catch {}
+        }, 0);
         return;
       }
       const id = idRecette(f ? f.id : prendreRecetteAOuvrir());
       if (id === null) return;
       ficheGardee.current = Date.now() + 1500;
-      tabChoisi.current = true;
+      let origine = null;
+      if (!(depuisEvenement && focusedRef.current)) {
+        try {
+          origine = ongletDOrigine(navigation.getState(), ici);
+        } catch {
+          origine = null;
+        }
+      }
+      const segment = tabRef.current;
       setDiscoverGroup(null);
       setTab('discover');
-      setStack([{ type: 'recipe', id }]);
+      setStack([origine ? { type: 'recipe', id, origine, segment } : { type: 'recipe', id }]);
     };
-    ouvrir();
-    const fin = surFicheDemandee(ouvrir);
-    const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, ouvrir);
+    ouvrir(false);
+    const fin = surFicheDemandee(() => ouvrir(true));
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, () => ouvrir(true));
     return () => {
       fin();
       sub.remove();
     };
-  }, [ready, onboarded, recipeById]);
+  }, [ready, onboarded, recipeById, navigation, ici]);
 
   // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine ou une invitation
   // ouvre la semaine partagée en famille.
@@ -187,10 +211,8 @@ function Inner({ navigation }) {
     const ouvrir = () => {
       const d = prendreLien();
       if (!d) return;
-      tabChoisi.current = true;
       if (d.type === 'recette') {
         setTab('week');
-        setAccueil(false);
         setStack(recipeById.has(d.id) ? [{ type: 'recipe', id: d.id }] : []);
       } else {
         setStack([{ type: 'sharedWeek' }]);
@@ -207,7 +229,6 @@ function Inner({ navigation }) {
     const ouvrir = () => {
       const d = prendrePartage('recette');
       if (!d || !d.url) return;
-      tabChoisi.current = true;
       setStack([{ type: 'recipeEdit', id: null, url: d.url, at: d.at }]);
     };
     ouvrir();
@@ -224,97 +245,87 @@ function Inner({ navigation }) {
     return () => clearTimeout(id);
   }, [focused, ready, onboarded]);
 
-  // Séance de muscu en cours au lancement : l'onglet Muscu s'ouvre (Muscu rouvre la séance).
+  // Séance de muscu en cours au lancement : l'onglet Muscu du bas s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
     let vivant = true;
     muscuResumeAtLaunch().then((ok) => {
       if (vivant && ok && hasMuscuResume()) {
-        tabChoisi.current = true;
-        setStack([]);
-        setTab('muscu');
+        try {
+          navigation.navigate(ROUTE_MUSCU);
+        } catch {}
       }
     });
     return () => {
       vivant = false;
     };
-  }, [ready, onboarded]);
-
-  // Fiche Muscu relue à l'ouverture et à chaque changement d'onglet (elle peut avoir été remplie dans Muscu).
-  useEffect(() => {
-    if (!ready || !onboarded) return undefined;
-    let vivant = true;
-    // Section Muscu commencée : mesures renseignées (anciennes fiches) ou programme déjà créé.
-    Promise.all([loadMuscu(), loadMuscuProgram().catch(() => null)])
-      .then(([v, prog]) => {
-        if (!vivant) return;
-        const ok = !!v && (muscuComplete(v) || !!prog);
-        setFiche(ok);
-        if (ok && !tabChoisi.current) {
-          tabChoisi.current = true;
-          setTab('today');
-        }
-      })
-      .catch(() => {
-        if (vivant) setFiche(false);
-      });
-    return () => {
-      vivant = false;
-    };
-  }, [ready, onboarded, tab]);
+  }, [ready, onboarded, navigation]);
 
   // Écran enfant (Nutrition de Muscu) : ouvre un segment, par exemple Ma semaine après « Composer ».
+  const ouvrirSegment = useCallback((x) => {
+    // Ancien segment 'muscu' (recherche globale, lien pearl-list://seance) : l'onglet Muscu du bas, sans
+    // paramètres (une fiche d'exercice demandée juste avant reste dans les siens).
+    if (x === SEGMENT_MUSCU) {
+      try {
+        navigation.navigate(ROUTE_MUSCU);
+      } catch {}
+      return;
+    }
+    const d = destinationSegmentMenus(x);
+    if (!d) return;
+    if (x === SEGMENT_COURSES) {
+      goShop();
+      return;
+    }
+    // Ancien segment « Aujourd'hui » (rappel, lien, événement) : suivi du jour dans l'onglet Muscu.
+    if (d.name) {
+      allerA(navigation, d.name, { ...d.params, n: Date.now() });
+      return;
+    }
+    setStack([]);
+    setDiscoverGroup(null);
+    setTab(d.menus);
+  }, [goShop, navigation]);
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener(OUVRIR_SEGMENT, (e) => {
       const x = e && e.tab;
-      if (![...TABS, 'today'].includes(x)) return;
-      // Une fiche (recette, exercice) vient d'être ouverte par la recherche ou un lien : ne pas la refermer.
-      if (Date.now() < ficheGardee.current) return;
-      tabChoisi.current = true;
-      setStack([]);
-      setDiscoverGroup(null);
-      if (x === 'week') setAccueil(false);
-      setTab(x);
+      // 'today' émis ailleurs (Muscu affiché) : Muscu le traite lui-même, Menus ne l'y renvoie pas.
+      if (x === SEGMENT_SUIVI && !focusedRef.current) return;
+      // Une recette vient d'être ouverte par la recherche ou un lien : ne pas la refermer.
+      if (x !== SEGMENT_MUSCU && Date.now() < ficheGardee.current) return;
+      ouvrirSegment(x);
     });
     return () => sub.remove();
-  }, []);
+  }, [ouvrirSegment]);
+  // Même demande venue de l'onglet Muscu (navigate('menus', { segment, n })) : Menus pas encore monté compris.
+  const segmentDemande = route && route.params ? route.params.segment : undefined;
+  const segmentNonce = route && route.params ? route.params.n : undefined;
+  useEffect(() => {
+    if (segmentDemande) ouvrirSegment(segmentDemande);
+  }, [segmentDemande, segmentNonce, ouvrirSegment]);
 
   useEffect(() => {
     if (!focused) return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (stack.length) {
-        pop();
+        const dessus = stack[stack.length - 1];
+        if (dessus && dessus.origine) fermerVersOrigine(dessus);
+        else pop();
         return true;
       }
       if (tab !== home) {
         setTab(home);
         return true;
       }
-      if (tab === 'week' && !accueil) {
-        setAccueil(true);
-        return true;
-      }
       return false;
     });
     return () => sub.remove();
-  }, [focused, stack.length, tab, pop, accueil, home]);
+  }, [focused, stack, tab, pop, home, fermerVersOrigine]);
 
-  // En-tête : roue des réglages seule en haut à droite, puis les 5 onglets sur toute la largeur (la roue ne
-  // tient pas dans la même rangée : « Aujourd'hui » et ses voisins demandent ~340 pt à 12 pt en français).
+  // En-tête : les deux onglets (Ma semaine, Recettes) sur toute la largeur. Les réglages sont dans le menu « ⋯ » de Ma semaine.
   // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
   const entete = (
     <View style={s.header}>
-      <TouchableOpacity
-        onPress={() =>
-          tab === 'muscu' ? setMuscuSettings((n) => n + 1) : push({ type: 'settings' })
-        }
-        style={s.gear}
-        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-        accessibilityRole="button"
-        accessibilityLabel={t('settings.title')}
-      >
-        <Ionicons name="settings-outline" size={22} color={T.ink} />
-      </TouchableOpacity>
       <View style={s.seg}>
         {/* Sans défilement : chaque onglet selon son libellé, 8 pt de chaque côté du texte (pastille active
             aérée, 16 pt entre deux libellés) ; le texte rétrécit un peu si besoin, jamais sous 12 pt. */}
@@ -374,40 +385,19 @@ function Inner({ navigation }) {
       {entete}
 
       <View style={s.fill}>
-        {tab === 'today' ? (
-          <AujourdhuiScreen
-            m={m}
-            visible={focused && !top}
-            onOpenRecipe={openRecipe}
-            onOpenTableau={() => push({ type: 'suivi' })}
-            onOpenMuscu={() => {
-              tabChoisi.current = true;
-              setTab('muscu');
-            }}
-          />
-        ) : null}
-        {tab === 'week' && accueil ? (
-          <Accueil
-            navigation={navigation}
-            onOpenMenu={() => setAccueil(false)}
-            onOpenGroup={openGroup}
-          />
-        ) : null}
-        <View style={[s.fill, (tab !== 'week' || accueil) && s.hidden]}>
+        <View style={[s.fill, tab !== 'week' && s.hidden]}>
           <WeekScreen
             navigation={navigation}
-            onBack={() => setAccueil(true)}
+            directe
             onOpenRecipe={openRecipe}
-            onOpenShop={goShop}
+            onOpenShop={() => goShop()}
             onOpenShopRecipes={goShopRecipes}
             onOpenBatch={openBatch}
             onOpenExpress={openExpress}
             onOpenShared={sharedWeeks.length ? openShared : null}
             onOpenMonth={openMonth}
+            onOpenSettings={() => push({ type: 'settings' })}
           />
-        </View>
-        <View style={[s.fill, tab !== 'shop' && s.hidden]}>
-          <ShoppingScreen navigation={navigation} onOpenPlan={goWeek} vueDemandee={shopVue} />
         </View>
         {tab === 'discover' ? (
           <DiscoverScreen
@@ -416,14 +406,6 @@ function Inner({ navigation }) {
             onOpenWeek={goWeek}
             onAddRecipe={openEdit}
             onOpenBatch={openBatch}
-          />
-        ) : null}
-        {tab === 'muscu' ? (
-          <MuscuScreen
-            onOpenRecipe={openRecipe}
-            settingsTick={muscuSettings}
-            exoAOuvrir={exoAOuvrir}
-            onFermerExo={() => setExoAOuvrir(null)}
           />
         ) : null}
       </View>
@@ -447,7 +429,7 @@ function Inner({ navigation }) {
               key={`${top.id}|${top.mealKey || ''}`}
               id={top.id}
               mealKey={top.mealKey}
-              onClose={pop}
+              onClose={top.origine ? () => fermerVersOrigine(top) : pop}
               onCook={openCook}
               onEdit={openEdit}
               onOpenRecipe={(rid) => openRecipe(rid)}
@@ -463,7 +445,6 @@ function Inner({ navigation }) {
           ) : null}
           {top.type === 'recipeEdit' ? <RecipeEditScreen key={top.url ? `${top.url}-${top.at}` : 'edit'} id={top.id} urlInitiale={top.url} onClose={pop} /> : null}
           {top.type === 'settings' ? <SettingsScreen onClose={pop} /> : null}
-          {top.type === 'suivi' ? <TableauSuivi m={m} onClose={pop} /> : null}
           {top.type === 'sharedWeek' ? (
             <SharedWeekScreen weeks={sharedWeeks} onClose={pop} />
           ) : null}
@@ -473,13 +454,12 @@ function Inner({ navigation }) {
   );
 }
 
-export default function MenusScreen({ navigation }) {
+export default function MenusScreen({ navigation, route }) {
   return (
     <SafeAreaView style={s.root} edges={['top']}>
-      <MenusProvider>
-        <Inner navigation={navigation} />
-      </MenusProvider>
-      <PopupFormulesHost />
+      <AvecMenus>
+        <Inner navigation={navigation} route={route} />
+      </AvecMenus>
     </SafeAreaView>
   );
 }
@@ -488,13 +468,17 @@ const s = creerStyles(() => ({
   root: { flex: 1, backgroundColor: T.bg },
   fill: { flex: 1 },
   hidden: { display: 'none' },
-  // Barre d'onglets un peu plus large que le contenu (10 pt du bord au lieu de 20) : les 5 libellés tiennent
+  // Barre d'onglets un peu plus large que le contenu (10 pt du bord au lieu de 20) : les libellés tiennent
   // à 375 pt dans les 13 langues avec 8 pt de chaque côté.
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     paddingHorizontal: MARGE_BARRE,
     paddingTop: 4,
   },
   seg: {
+    flex: 1,
     flexDirection: 'row',
     height: TAILLES.champ,
     marginTop: 4,
@@ -527,18 +511,5 @@ const s = creerStyles(() => ({
       web: { fontSize: Math.round(TYPO.boutonPetit.fontSize * 0.86) },
       default: {},
     }),
-  },
-  // Roue alignée sur la marge du contenu (bord droit à 20 pt), comme un bouton de barre de navigation.
-  gear: {
-    alignSelf: 'flex-end',
-    marginRight: TAILLES.marge - MARGE_BARRE,
-    width: TAILLES.icone,
-    height: TAILLES.icone,
-    borderRadius: TAILLES.icone / 2,
-    backgroundColor: T.card,
-    borderWidth: 1,
-    borderColor: T.border,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 }));

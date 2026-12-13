@@ -3,39 +3,43 @@ import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, 
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState } from 'react-native';
-import ImageCache from "../../components/ui/ImageCache";
 import { leger, selection } from "../../lib/natif/haptique";
 // Coche d'un article : tapotement léger ; décoche : retour de sélection.
 const vibrerCoche = (dejaBarre) => (dejaBarre ? selection() : leger());
+import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Switch, Keyboard, Pressable, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Linking } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, loadHistorique, saveHistorique } from "../../lib/listStore";
-import { listItemPack } from "../../lib/menus/shopping";
 import { openCamera } from "../../utils/openCamera";
-import RepeatButton from "../../components/ui/RepeatButton";
-import { MARCHE, TAILLES, SERIF, RAYON, TYPO } from "../../components/ui/marche";
+import { MARCHE, TAILLES, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../lib/fusionListe";
 import { reconcilierListes } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusSync";
 import { scanListPhoto } from "../../services/listScan";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
-import { QtyInput } from "../../components/commun/QtyInput";
 import { DragWrap } from "../../components/commun/DragWrap";
 import { KEY_ITEMS, KEY_LISTS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED } from "../../lib/constants";
 import { EVENEMENT_PARTAGE, prendrePartageAOuvrir } from "../../services/pushToucher";
-import { useDemandesPartage, DemandesPartageModale } from "./DemandesPartage";
-import { allerA } from '../../app/onglets';
+import { useDemandesPartage } from "./DemandesPartage";
+import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER } from '../../app/onglets';
 import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
-import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import EnteteListe from "./EnteteListe";
+import LigneArticle from "./LigneArticle";
+import FeuilleListes from "./FeuilleListes";
+import FeuillePartage from "./FeuillePartage";
+import FeuilleEdition from "./FeuilleEdition";
+import FeuilleScan from "./FeuilleScan";
+import MenuListe from "./MenuListe";
+import { creerStyles } from '../../components/ui/apparence';
 import { useCurrency } from '../../components/commun/devise';
 import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '../shop/rayons/useRayons';
 import LigneGlissable from './LigneGlissable';
@@ -43,21 +47,28 @@ import { ecouterReseau } from '../../lib/natif/reseau';
 import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
 import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
 import { cameraDisponible } from '../../lib/natif/camera';
-import { dicteeDisponible, demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
+import { dicteeDisponible } from '../../lib/natif/dictee';
 import { produitDepuisCode } from '../../lib/codeBarres';
 import { articlesDictes } from '../../lib/dicteeTexte';
 import { peekShops, hydrateShops } from '../../lib/shopsCache';
 import { prendrePartage, onPartage } from '../../lib/partageEntrant';
-import ToastAnnuler from './ToastAnnuler';
-import PucesSuggestions from './PucesSuggestions';
 import {
+  articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
-} from './logiqueListe';
+  creerRayonSecours, RAYON_ESSENTIELS, indexArticle,
+} from "./logiqueListe";
 
 // Préférence « Ranger par rayon » de Ma Liste.
 const KEY_PAR_RAYON = 'SG_LIST_PAR_RAYON';
+// Rafraîchissement en direct des listes partagées et de « Ma liste » (écran affiché).
 const RAFRAICHISSEMENT_MS = 15000;
+// Clé stable d'une ligne (article sans id venu du serveur : son nom).
+const cleArticle = (it) => String(it && it.id != null ? it.id : 'n:' + nomNormalise(it && it.name));
+
+// Zone « toucher / glisser pour fermer » posée sur la marge haute (24 px) des boîtes centrées,
+// en retrait des bords pour laisser la croix libre (aucune couleur : rien à lire au thème).
+const ZONE_FERMER_BOITE = { position: 'absolute', top: 1, left: 64, right: 64, height: 23, minHeight: 23, paddingVertical: 0 };
 
 export default function ListScreen() {
   const { t, i18n: i18nListe } = useTranslation();
@@ -69,6 +80,8 @@ export default function ListScreen() {
   }), [t, langueListe]);
   const tMenus = React.useCallback((k, o) => t('menus.' + k, o), [t]);
   const navigation = useNavigation();
+  // Feuilles de Ma Liste (Modal bord à bord) : jamais sous la barre d'état ni sous les boutons du bas.
+  const insetsListe = useSafeAreaInsets();
   // Liste demandée par l'onglet Menus (navigate('myList', { listId, n })) : ouverte
   // une seule fois par demande (n), au chargement ou au retour sur l'onglet.
   const route = useRoute();
@@ -77,19 +90,66 @@ export default function ListScreen() {
   const demandeListeRef = React.useRef(null);
   demandeListeRef.current = listeDemandee != null && listeDemandeeN != null ? { id: String(listeDemandee), n: listeDemandeeN } : null;
   const demandeListeTraiteeRef = React.useRef(null);
-  const [text, setText] = useState("");
+
   const [items, setItems] = useState([]);
   // Faux tant que la liste active n'a pas été lue : squelette au lieu de l'état vide.
   const [listeLue, setListeLue] = useState(false);
-  const [, setSelectAll] = useState(false);
-  const [, setStrikeAll] = useState(false);
   const [hideCrossed, setHideCrossed] = useState(false);
 
-  const [editVisible, setEditVisible] = useState(false);
-  const [editId, setEditId] = useState(null);
-  const [editText, setEditText] = useState("");
+  // Une seule fenêtre à la fois (iOS n'empile pas deux Modal) : 'listes' |
+  // 'creerListe' | 'renommerListe' | 'partage' | 'profilInvite' | 'edition' |
+  // 'scan' | 'menu' ; null = aucune. Passer d'une feuille à l'autre change le
+  // contenu de la même fenêtre : plus aucun délai d'enchaînement.
+  const [feuilleActive, setFeuilleActive] = useState(null);
+  const derniereFeuilleRef = React.useRef(null);
+  if (feuilleActive) derniereFeuilleRef.current = feuilleActive;
+  const fermerFeuille = React.useCallback(() => setFeuilleActive(null), []);
+  // Action lancée une fois la fenêtre refermée (caméra, connexion, focus) :
+  // sur iOS à onDismiss, ailleurs dès la fermeture.
+  const apresFermetureRef = React.useRef(null);
+  const lancerApresFermeture = React.useCallback(() => {
+    const fn = apresFermetureRef.current;
+    apresFermetureRef.current = null;
+    if (fn) { try { fn(); } catch {} }
+  }, []);
+  const feuilleActiveRef = React.useRef(feuilleActive);
+  feuilleActiveRef.current = feuilleActive;
+  const fermerPuis = (fn) => {
+    if (!feuilleActiveRef.current) { try { fn(); } catch {} return; }
+    apresFermetureRef.current = fn;
+    setFeuilleActive(null);
+  };
+  useEffect(() => {
+    if (feuilleActive === null && Platform.OS !== 'ios') lancerApresFermeture();
+  }, [feuilleActive, lancerApresFermeture]);
+  // Mode sélection : ouvert SEULEMENT par « Sélectionner » du menu ⋯ (null =
+  // fermé, sinon Set des ids choisis, en mémoire). Le drapeau `selected` stocké
+  // (true pour tout article ajouté) n'y entre plus : avant, il ouvrait le mode
+  // avec tout coché dès « Ajouter les essentiels ».
+  const [selection, setSelection] = useState(null);
+  // Suppression d'articles : immédiate, « Annuler » pendant 5 s.
+  const [annulation, setAnnulation] = useState(null); // { retires, listId, n }
+  // État de la synchro de « Ma liste » avec le compte : null | 'envoi' | 'ok' | 'erreur'.
+  const [etatSynchro, setEtatSynchro] = useState(null);
+  const enteteInputRef = React.useRef(null);
+  // Liste (FlatList) et dernier article ajouté à montrer : { nom normalisé, n essais }.
+  const listeRef = React.useRef(null);
+  const aMontrerRef = React.useRef(null);
+  // Clavier ouvert : le bouton flottant « Comparer ma liste » est masqué pendant la saisie.
+  const [clavierOuvert, setClavierOuvert] = useState(false);
+  useEffect(() => {
+    const ios = Platform.OS === 'ios';
+    const montre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () => setClavierOuvert(true));
+    const cache = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setClavierOuvert(false));
+    return () => { montre.remove(); cache.remove(); };
+  }, []);
 
-  const [unitPickerId, setUnitPickerId] = useState(null);
+  const [editId, setEditId] = useState(null);
+  const [editFocusQte, setEditFocusQte] = useState(false);
+  const [editText, setEditText] = useState("");
+  // Quantité et unité à l'ouverture : « Annuler » les remet (elles changent en direct).
+  const editOrigRef = React.useRef(null);
+
   // Scan : lecture de la photo en cours, puis articles trouvés (null = feuille fermée).
   const [scanBusy, setScanBusy] = useState(false);
   const [scanArticles, setScanArticles] = useState(null); // null = feuille fermée
@@ -97,20 +157,22 @@ export default function ListScreen() {
   // --- Partage de listes (compte marketplace unifié) ---
   const [sharedLists, setSharedLists] = useState([]);          // listes partagées AVEC moi (lecture seule)
   const [viewingShareId, setViewingShareId] = useState(null);  // null = MA liste
-  const [switcherOpen, setSwitcherOpen] = useState(false);
-  const [shareModalOpen, setShareModalOpen] = useState(false);
   const [shareInput, setShareInput] = useState("");
   const [shareBusy, setShareBusy] = useState(false);
   const [shareSuggestions, setShareSuggestions] = useState([]);
   const [shareInputKey, setShareInputKey] = useState(0); // remonte l'input non contrôlé après un choix
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [granted, setGranted] = useState({ accepted: [], pending: [], count: 0 }); // qui a accès à MA liste
-  const [grantedOpen, setGrantedOpen] = useState(false);
   // Pop-up « profil Pearl Streets » d'une personne de « Qui a accès à ma liste ».
   const [profilPartage, setProfilPartage] = useState(null); // { username, user?, loading }
-  // Ouvre la fenêtre de partage (bouton « Partager » et « Ajouter une personne »).
-  const ouvrirPartage = () => {
-    setShareInput(''); setShareInputKey((k) => k + 1); setShareModalOpen(true);
+  // Feuille unique « Partage de listes » : Inviter, Ont accès, Demandes reçues
+  // et Bloqués. `focusInvite` : champ d'invitation pris au clavier.
+  const [focusInvite, setFocusInvite] = useState(false);
+  const ouvrirPartage = (focus = false) => {
+    setShareInput(''); setShareInputKey((k) => k + 1);
+    setFocusInvite(!!focus);
+    loadShareData();
+    setFeuilleActive('partage');
     // Connecté : liste des utilisateurs affichée d'emblée (cache -> instantané).
     // Sans compte : aucune suggestion d'autres utilisateurs (vie privée).
     setShareSuggestions(isLoggedIn ? (shareCache.current.get('') || []) : []);
@@ -124,6 +186,7 @@ export default function ListScreen() {
     const username = u?.username;
     if (!username) return;
     setProfilPartage({ username, user: { ...u }, loading: true });
+    setFeuilleActive('profilInvite');
     try {
       const r = await getPublicProfile(username);
       const pu = r && (r.user || r.data?.user);
@@ -136,20 +199,14 @@ export default function ListScreen() {
   const partage = useDemandesPartage(t);
   const { shareRequests, setShareRequestsVisible, loadShareData } = partage;
   // Demande de partage (push ou lien pearl-list://partage, services/pushToucher.js) :
-  // fenêtre « Partage de listes », rechargée. iOS n'empile pas deux Modal : une
-  // autre fenêtre de Ma Liste ouverte est fermée d'abord, la suivante vient 300 ms après.
-  const autreModaleListe = React.useRef(false);
-  const fermerModalesListe = React.useRef(() => {});
+  // feuille « Partage de listes », rechargée. Une autre feuille ouverte est
+  // remplacée dans la même fenêtre (plus de fermeture puis délai).
+  const ouvrirPartageRef = React.useRef(ouvrirPartage);
+  ouvrirPartageRef.current = ouvrirPartage;
   const ouvrirPartageDepuisPush = React.useCallback(() => {
     if (!prendrePartageAOuvrir()) return;
-    loadShareData();
-    if (autreModaleListe.current) {
-      fermerModalesListe.current();
-      setTimeout(() => setShareRequestsVisible(true), 300);
-    } else {
-      setShareRequestsVisible(true);
-    }
-  }, [loadShareData]);
+    ouvrirPartageRef.current(false);
+  }, []);
   React.useEffect(() => {
     const sub = DeviceEventEmitter.addListener(EVENEMENT_PARTAGE, () => { ouvrirPartageDepuisPush(); });
     return () => sub.remove();
@@ -160,16 +217,26 @@ export default function ListScreen() {
   React.useEffect(() => {
     const sub = DeviceEventEmitter.addListener('OUVRIR_DEMANDES_PARTAGE', () => {
       depuisProfilRef.current = true;
-      loadShareData();
-      if (autreModaleListe.current) {
-        fermerModalesListe.current();
-        setTimeout(() => setShareRequestsVisible(true), 300);
-      } else {
-        setShareRequestsVisible(true);
-      }
+      ouvrirPartageRef.current(false);
     });
     return () => sub.remove();
-  }, [loadShareData]);
+  }, []);
+  // navigate('myList', { ouvrir: 'partage', n, depuis? }) : même feuille, une fois par demande (n).
+  const ouvrirDemande = route && route.params ? route.params.ouvrir : undefined;
+  const ouvrirDepuis = route && route.params ? route.params.depuis : undefined;
+  const ouvrirTraiteRef = React.useRef(null);
+  React.useEffect(() => {
+    if (ouvrirDemande !== 'partage') return;
+    const cle = listeDemandeeN == null ? 'sans-n' : String(listeDemandeeN);
+    if (ouvrirTraiteRef.current === cle) return;
+    ouvrirTraiteRef.current = cle;
+    if (ouvrirDepuis === 'profile') depuisProfilRef.current = true;
+    ouvrirPartageRef.current(false);
+  }, [ouvrirDemande, ouvrirDepuis, listeDemandeeN]);
+  // La feuille de partage tient lieu de fenêtre « Partage de listes » : son
+  // ouverture est reflétée dans shareRequestsVisible (rechargements à la fermeture).
+  const partageOuvert = feuilleActive === 'partage' || feuilleActive === 'profilInvite';
+  React.useEffect(() => { setShareRequestsVisible(partageOuvert); }, [partageOuvert, setShareRequestsVisible]);
   // L'onglet peut ne pas être monté quand l'évènement part : la demande est
   // aussi prise au focus, avec le compteur des demandes rechargé.
   useFocusEffect(React.useCallback(() => {
@@ -179,6 +246,7 @@ export default function ListScreen() {
   const shareDebounce = React.useRef(null);
   const shareCache = React.useRef(new Map()); // requête -> résultats (affichage instantané)
   const shareReqId = React.useRef(0);         // ignore les réponses réseau périmées
+  useEffect(() => () => { if (shareDebounce.current) clearTimeout(shareDebounce.current); }, []);
 
   // --- Multi-listes (MES listes) ---
   const [myLists, setMyLists] = useState([{ id: DEFAULT_LIST_ID, name: '' }]);
@@ -189,9 +257,7 @@ export default function ListScreen() {
   viewingShareIdRef.current = viewingShareId;
   const myListsRef = React.useRef(myLists);
   myListsRef.current = myLists;
-  const [createListOpen, setCreateListOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
-  const [renameOpen, setRenameOpen] = useState(false);
   const [renameId, setRenameId] = useState(null);
   const [renameName, setRenameName] = useState('');
   // Refs pour focus fiable des inputs en modale (New Arch : autoFocus peu fiable).
@@ -199,14 +265,6 @@ export default function ListScreen() {
   const renameInputRef = React.useRef(null);
   const shareInputRef = React.useRef(null);
   const editInputRef = React.useRef(null);
-  // Fenêtres de Ma Liste ouvertes (lu par ouvrirPartageDepuisPush).
-  autreModaleListe.current = switcherOpen || shareModalOpen || grantedOpen || createListOpen || renameOpen || editVisible || unitPickerId !== null || scanArticles !== null;
-  fermerModalesListe.current = () => {
-    setSwitcherOpen(false); setShareModalOpen(false); setGrantedOpen(false); setProfilPartage(null);
-    setCreateListOpen(false); setRenameOpen(false); setUnitPickerId(null);
-    setEditVisible(false); setEditId(null); setEditText("");
-    setScanArticles(null);
-  };
   const activeListName = (myLists.find(l => l.id === activeListId)?.name) || t('tabs.myList');
   const activeShared = viewingShareId != null
     ? sharedLists.find(l => String(l.share_id) === String(viewingShareId))
@@ -333,6 +391,8 @@ export default function ListScreen() {
   // serveur est relue et fusionnée article par article avant l'envoi. Serveur récent : l'envoi
   // porte la version lue (base_version) ; refus 409 = quelqu'un a écrit entre-temps, on
   // fusionne (union par nom, l'état barré le plus récent gagne) et on renvoie.
+  // État affiché sous le nom de la liste : « Synchronisation… » seulement pendant un envoi
+  // (pas à chaque relecture des 15 s), « Hors ligne » si le serveur ne répond pas.
   const synchroEnCoursRef = React.useRef(false);
   const synchroARefaireRef = React.useRef(false);
   // Envoi de « Ma liste » impossible (hors connexion) : noté, puis relancé au retour du réseau.
@@ -358,31 +418,33 @@ export default function ListScreen() {
       const instantane = itemsRef.current;
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
-      if (!srv) { noterSynchroEnAttente(); return; } // serveur illisible ou injoignable : rien n'est envoyé, refait au retour du réseau
+      if (!srv) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; } // serveur illisible ou injoignable : rien n'est envoyé, refait au retour du réseau
       // Liste modifiée ou changée pendant la lecture : refaite juste après.
       if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
       if (itemsRef.current !== instantane) { synchroARefaireRef.current = true; return; }
       const base = await loadSyncBase();
       let fusion = fusionnerSynchro(instantane, srv, base);
       if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+        setEtatSynchro('envoi');
         let env = await syncMyList(fusion, '', lireVersion(r));
         for (let essai = 0; essai < 2 && estConflitVersion(env); essai += 1) {
           fusion = fusionConflit(fusion, env.data.items);
           env = await syncMyList(fusion, '', lireVersion(env));
         }
-        if (!env || env.status === false) return;
+        if (!env || env.status === false) { setEtatSynchro('erreur'); return; }
       }
       await saveSyncBase(fusion);
+      setEtatSynchro('ok');
       effacerSynchroEnAttente();
       appliquerFusion(instantane, fusion);
-    } catch { noterSynchroEnAttente(); } finally {
+    } catch { setEtatSynchro('erreur'); noterSynchroEnAttente(); } finally {
       synchroEnCoursRef.current = false;
       if (synchroARefaireRef.current) {
         synchroARefaireRef.current = false;
         setTimeout(() => { synchroRef.current(); }, 300);
       }
     }
-  }, [appliquerFusion]);
+  }, [appliquerFusion]); // eslint-disable-line react-hooks/exhaustive-deps
   const synchroRef = React.useRef(synchroniserMaListe);
   synchroRef.current = synchroniserMaListe;
   // Connecté : première lecture de « Ma liste » du serveur. La liste de l'appareil et celle
@@ -399,7 +461,7 @@ export default function ListScreen() {
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items))
         ? r.data.items.filter(it => it && typeof it === 'object' && !Array.isArray(it)) : null;
-      if (!srv) { noterSynchroEnAttente(); return; } // serveur injoignable : pas d'envoi (la liste du compte est gardée), refait au retour du réseau
+      if (!srv) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; } // serveur injoignable : pas d'envoi (la liste du compte est gardée), refait au retour du réseau
       // Relue après la réponse : un ajout fait pendant la lecture est pris en compte.
       const encore = await loadListItems(DEFAULT_LIST_ID, act);
       if (!encore.ok) return;
@@ -426,6 +488,7 @@ export default function ListScreen() {
       }
       await saveSyncBase(fusion);
       serveurLuRef.current = true;
+      setEtatSynchro('ok');
       effacerSynchroEnAttente();
     } catch { noterSynchroEnAttente(); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -527,6 +590,7 @@ export default function ListScreen() {
       serveurLuRef.current = false;
       persistanceRef.current.annuler();
       setHistorique([]);
+      setEtatSynchro(null);
       setMyLists([{ id: DEFAULT_LIST_ID, name: '' }]);
       setActiveListId(DEFAULT_LIST_ID);
       setItems([]);
@@ -599,36 +663,36 @@ export default function ListScreen() {
     return () => sub.remove();
   }, []);
 
-  const addFromInput = (garderClavier) => {
-    const parsed = parseMulti(text);
-    if (parsed.length === 0) return;
+  // Ajout depuis le champ de l'en-tête : vrai si quelque chose a été ajouté.
+  const addFromInput = (texte, garderClavier) => {
+    const parsed = parseMulti(texte);
+    if (parsed.length === 0) return false;
     ajouterArticles(parsed);
-    setText("");
     if (!garderClavier) Keyboard.dismiss();
+    return true;
   };
   // Ajout d'articles { name, qty, unit } : dans ma liste, ou dans la liste reçue modifiable.
   const ajouterArticles = (ajouts) => {
     if (!ajouts || ajouts.length === 0) return;
     if (partageEditable) {
-      envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: a.name, qty: a.qty || 1, unit: a.unit || 'u' } })));
+      envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: majusculeInitiale(a.name), qty: a.qty || 1, unit: a.unit || 'u' } })));
     } else if (!readOnly) {
       setItems(prev => fusionnerArticles(prev, ajouts));
     } else return;
+    // Dernier article ajouté : montré à l'écran (jamais caché sous le bouton du bas).
+    const dernier = ajouts[ajouts.length - 1];
+    if (dernier && dernier.name) aMontrerRef.current = { nom: nomNormalise(dernier.name), n: 0 };
     noterHistorique(ajouts.map(a => a.name));
   };
 
   // --- Code-barres (expo-camera), dictée (expo-speech-recognition), texte partagé vers l'app ---
   // Modules natifs par lib/natif : sur un binaire qui ne les a pas, boutons cachés et rien ne se passe.
+  // La dictée elle-même (micro, texte entendu dans le champ) vit dans EnteteListe.
   const scanCodePossible = cameraDisponible();
   const dicteePossible = dicteeDisponible();
   const [scanCodeOuvert, setScanCodeOuvert] = useState(false);
-  const [ecoute, setEcoute] = useState(false);
-  const champRef = React.useRef(null);
-  const texteAvantDictee = React.useRef('');
-  const texteDicte = React.useRef('');
   const ajouterArticlesRef = React.useRef(ajouterArticles);
   ajouterArticlesRef.current = ajouterArticles;
-  const ouvrirReglages = () => { Linking.openSettings().catch(() => {}); };
   // Produit reconnu : catalogue des boutiques en cache, sinon Open Food Facts, sinon saisie du nom.
   const surCodeBarres = async (code) => {
     let boutiques = peekShops('product_purchase');
@@ -636,44 +700,21 @@ export default function ListScreen() {
     const r = await produitDepuisCode(code, { boutiques, lang: langueListe });
     setScanCodeOuvert(false);
     if (r && r.nom) {
-      ajouterArticles([{ name: r.nom, qty: 1, unit: 'u' }]);
+      ajouterArticlesRef.current([{ name: r.nom, qty: 1, unit: 'u' }]);
       return;
     }
     Alert.alert(t('natif.scannerInconnuTitre'), t('natif.scannerInconnuMsg'), [
       { text: t('natif.annuler'), style: 'cancel' },
-      { text: t('natif.scannerSaisir'), onPress: () => { if (champRef.current) champRef.current.focus(); } },
+      { text: t('natif.scannerSaisir'), onPress: () => { try { enteteInputRef.current?.focus(); } catch {} } },
     ]);
   };
-  // Dictée : le texte s'écrit dans le champ pendant l'écoute, puis devient des articles (parseMulti).
-  const finirDictee = () => {
-    const dit = texteDicte.current;
-    texteDicte.current = '';
-    setEcoute(false);
-    setText(texteAvantDictee.current);
-    if (!dit.trim()) return;
+  // Fin de dictée : le texte entendu devient des articles (parseMulti).
+  const surDicteeFinie = React.useCallback((dit) => {
+    if (!dit || !dit.trim()) return;
     const ajouts = articlesDictes(dit, langueListe);
     if (ajouts.length > 0) ajouterArticlesRef.current(ajouts);
     else Alert.alert(t('natif.dicter'), t('natif.dicteeRien'));
-  };
-  const basculerDictee = async () => {
-    if (ecoute) { arreterDictee(); return; }
-    texteAvantDictee.current = text;
-    texteDicte.current = '';
-    const r = await demarrerDictee({
-      lang: langueListe,
-      onPartiel: (p) => { texteDicte.current = p; setText(p); },
-      onFinal: (f) => { texteDicte.current = f; },
-      onFin: finirDictee,
-    });
-    if (r === 'ok') { setEcoute(true); return; }
-    if (r === 'refus') {
-      Alert.alert(t('natif.dicter'), t('natif.dicteeRefus'), [
-        { text: t('natif.annuler'), style: 'cancel' },
-        { text: t('natif.reglages'), onPress: ouvrirReglages },
-      ]);
-    } else Alert.alert(t('natif.dicter'), t('natif.dicteeIndispo'));
-  };
-  useEffect(() => () => annulerDictee(), []);
+  }, [langueListe, t]);
   // Texte partagé vers Pearl List depuis une autre app : ajouté à la liste, une fois la liste lue.
   useEffect(() => {
     if (!listeLue) return undefined;
@@ -687,11 +728,11 @@ export default function ListScreen() {
     return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
   }, [listeLue]);
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
-  // les articles déjà tapés avant la virgule restent dans le champ.
-  const choisirPuce = (p) => {
-    const { avant, qty } = decouperSaisie(text);
-    ajouterArticles([{ name: p.name, qty: text.trim() ? qty : 1, unit: 'u' }]);
-    setText(avant ? avant + ', ' : '');
+  // les articles déjà tapés avant la virgule restent dans le champ (texte rendu à l'en-tête).
+  const choisirPuce = (p, texte) => {
+    const { avant, qty } = decouperSaisie(texte);
+    ajouterArticles([{ name: p.name, qty: String(texte || '').trim() ? qty : 1, unit: 'u' }]);
+    return avant ? avant + ', ' : '';
   };
 
   // --- Scan : photo lue par le serveur, articles proposés dans une feuille ---
@@ -719,6 +760,7 @@ export default function ListScreen() {
       return;
     }
     setScanArticles(res.items.map((a, i) => ({ ...a, key: String(i), on: true })));
+    setFeuilleActive('scan');
   };
   // Ma Liste vide : les essentiels en un geste (noms dans la langue de l'app).
   const ajouterEssentiels = () => {
@@ -731,43 +773,71 @@ export default function ListScreen() {
     const ajouts = scanCoches.map(({ name, qty, unit }) => ({ name, qty, unit }));
     if (ajouts.length > 0) setItems(prev => fusionnerArticles(prev, ajouts));
     setScanArticles(null);
+    fermerFeuille();
   };
 
-  const onMinus = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: Math.max(1, (it.qty || 1) - 1) } : it));
-  const onPlus  = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it));
-  const setQty  = (id, q) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: q } : it));
-  const setUnit = (id, u) => setItems(items.map(it => it.id === id ? { ...it, unit: u } : it));
-  const toggleSelected = id => setItems(items.map(it => it.id === id ? { ...it, selected: !it.selected } : it));
-  const toggleCrossed  = id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), selected: it.crossed ? it.selected : false } : it));
+  // Fonctions stables (mises à jour fonctionnelles) : la ligne mémoïsée ne se
+  // redessine que si son article change.
+  const onMinus = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: Math.max(1, (it.qty || 1) - 1) } : it)), []);
+  const onPlus  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it)), []);
+  const setQty  = React.useCallback((id, q) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: q } : it)), []);
+  const setUnit = React.useCallback((id, u) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, unit: u } : it)), []);
+  // Mini « − / + » de la ligne : un pas selon l'unité (1 pièce, 10 ou 100 g, 0,5 kg), jamais sous 1.
+  const changerQteLigne = React.useCallback((item, sens) => {
+    const id = item && item.id;
+    setItems(prev => prev.map(it => {
+      if (!it || it.id !== id) return it;
+      const q = quantiteApres(it, sens);
+      return q === it.qty ? it : { ...it, qty: q };
+    }));
+  }, []);
+  const toggleSelected = React.useCallback(id => setSelection(prev => (prev ? basculerDansSelection(prev, id) : prev)), []);
+  // Décoché : l'article redevient « à acheter » (selected: true, lu par Menus
+  // pour préparer l'onglet Produits).
+  // `crossedAt` : l'état barré le plus récent gagne lors d'une fusion de conflit (409).
+  const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)), []);
+  // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
+  const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed)); toggleCrossed(id); }, [toggleCrossed]);
 
   const toggleSelectAll = () => {
-    const v = !toutCoche; setSelectAll(v);
-    setItems(items.map(it => it.crossed ? it : { ...it, selected: v }));
+    setSelection(toutCoche ? new Set() : new Set(activeItems.map(it => it.id)));
   };
   const toggleStrikeAll = () => {
-    const v = !toutBarre; setStrikeAll(v);
+    const v = !toutBarre;
     const quand = Date.now();
-    setItems(items.map(it => ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, selected: v ? false : it.selected })));
+    setItems(items.map(it => it ? ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, ...(v ? {} : { selected: true }) }) : it));
   };
 
-  // --- Suppression par glissement, avec « Annuler » (5 s) ---
-  const [annulable, setAnnulable] = useState(null); // { message, restaurer }
-  const finAnnulation = React.useCallback(() => setAnnulable(null), []);
-  const supprimerAvecAnnulation = (id) => {
-    const avant = itemsRef.current;
-    const idx = avant.findIndex(it => it && it.id === id);
-    if (idx < 0) return;
-    const article = avant[idx];
-    const listeId = activeListIdRef.current;
-    setItems(prev => prev.filter(it => !(it && it.id === id)));
-    setAnnulable({
-      message: t('listeAvancee.articleSupprime', { nom: article.name }),
-      restaurer: () => {
-        if (activeListIdRef.current !== listeId || viewingShareIdRef.current != null) return;
-        setItems(prev => (prev.some(x => x && x.id === id) ? prev : [...prev.slice(0, idx), article, ...prev.slice(idx)]));
-      },
-    });
+  // Suppression immédiate d'articles avec « Annuler » (5 s, ordre d'origine rendu).
+  const supprimerAvecAnnulation = (doitRetirer) => {
+    if (readOnly) return;
+    const { items: gardes, retires } = retirerArticles(itemsRef.current, doitRetirer);
+    if (retires.length === 0) return;
+    setItems(gardes);
+    setAnnulation({ retires, listId: activeListIdRef.current, n: Date.now() });
   };
+  useEffect(() => {
+    if (!annulation) return undefined;
+    const tm = setTimeout(() => setAnnulation(null), 5000);
+    return () => clearTimeout(tm);
+  }, [annulation]);
+  const annulerSuppression = () => {
+    const a = annulation;
+    setAnnulation(null);
+    if (!a) return;
+    // Liste partagée modifiable : l'annulation renvoie l'article au serveur.
+    if (a.restaurer) { a.restaurer(); return; }
+    if (a.listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
+    setItems(prev => restaurerArticles(prev, a.retires));
+  };
+  // Autre liste affichée : plus d'annulation possible ni de mode sélection.
+  useEffect(() => { setAnnulation(null); setSelection(null); }, [activeListId, viewingShareId]);
+  const supprimerSelection = () => {
+    const sel = selection;
+    if (sel) supprimerAvecAnnulation(it => sel.has(it.id) && !it.crossed);
+    setSelection(null);
+  };
+  const finSelection = () => setSelection(null);
 
   // --- Liste reçue modifiable : opérations envoyées au serveur, affichées tout de suite ---
   const envoyerOpsPartage = async (ops, liste = activeShared) => {
@@ -849,8 +919,9 @@ export default function ListScreen() {
     const liste = activeShared;
     const shareId = String(liste.share_id);
     envoyerOpsPartage([{ op: 'remove', name: item.name }], liste);
-    setAnnulable({
+    setAnnulation({
       message: t('listeAvancee.articleSupprime', { nom: item.name }),
+      n: Date.now(),
       restaurer: () => {
         if (String(viewingShareIdRef.current) !== shareId) return;
         envoyerOpsPartage([
@@ -870,10 +941,13 @@ export default function ListScreen() {
   // atteindre — c'est ce qui garantit que l'affichage ne peut pas se
   // désynchroniser des données.
   const activeItems = useMemo(() => sourceItems.filter(i => i && !i.crossed), [sourceItems]);
-  const crossedItems = useMemo(
-    () => (hideCrossed ? [] : sourceItems.filter(i => i && i.crossed)),
-    [sourceItems, hideCrossed],
-  );
+  const tousAchetes = useMemo(() => sourceItems.filter(i => i && i.crossed), [sourceItems]);
+  const nbAchetes = tousAchetes.length;
+  const crossedItems = hideCrossed ? [] : tousAchetes;
+  // États des pastilles calculés sur les articles (et non un état local).
+  const toutCoche = !!selection && activeItems.length > 0 && activeItems.every(i => selection.has(i.id));
+  const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
+
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
   const { produits } = useProduitsBoutiques(true);
   const { favoris } = useFavorisProduits(true);
@@ -910,28 +984,41 @@ export default function ListScreen() {
   };
   const peutAjouter = !readOnly || partageEditable;
   const nomsHabituels = useMemo(() => habituels.map(p => p.name), [habituels]);
-  const puces = useMemo(() => {
+  // Puces calculées par l'en-tête à partir de son texte local (la saisie ne re-rend pas la liste).
+  const listeVide = sourceItems.length === 0;
+  const suggestionsPour = React.useCallback((texte) => {
     if (!peutAjouter) return [];
-    if (text.trim()) return suggestionsSaisie({ texte: text, habituels: nomsHabituels, historique, catalogue: produits, dejaDansListe: activeItems });
-    if (sourceItems.length === 0) return [];
+    if (String(texte || '').trim()) return suggestionsSaisie({ texte, habituels: nomsHabituels, historique, catalogue: produits, dejaDansListe: activeItems });
+    if (listeVide) return [];
     return pucesHabituels({ habituels: nomsHabituels, historique, dejaDansListe: activeItems });
-  }, [peutAjouter, text, nomsHabituels, historique, produits, activeItems, sourceItems.length]);
+  }, [peutAjouter, nomsHabituels, historique, produits, activeItems, listeVide]);
 
-  // --- Ranger par rayon (préférence mémorisée) : en-têtes de rayon, glisser-déposer coupé ---
+  // --- Ranger par rayon (préférence mémorisée, menu ⋯) : en-têtes de rayon, glisser-déposer coupé ---
   const [parRayon, setParRayon] = useState(false);
   useEffect(() => {
     AsyncStorage.getItem(KEY_PAR_RAYON).then(v => setParRayon(v === '1')).catch(() => {});
   }, []);
-  const basculerParRayon = () => {
-    const v = !parRayon;
-    setParRayon(v);
+  const choisirParRayon = (v) => {
+    setParRayon(!!v);
     AsyncStorage.setItem(KEY_PAR_RAYON, v ? '1' : '0').catch(() => {});
   };
-  const cacheRayonRef = React.useRef({ produits: null, cache: new Map() });
+  // Articles courants (lait, pain, riz…) non trouvés au catalogue : rayon d'après leur nom
+  // dans la langue de l'app, pour que « Par rayon » range aussi une liste sans boutique.
+  const rayonSecours = useMemo(() => {
+    const parRayonCle = new Map();
+    Object.keys(RAYON_ESSENTIELS).forEach((k) => {
+      const cle = RAYON_ESSENTIELS[k];
+      if (!parRayonCle.has(cle)) parRayonCle.set(cle, { cle, nom: t('menus.aisles.' + cle), noms: [] });
+      parRayonCle.get(cle).noms.push(t('listScreen.essentiels.' + k), k);
+    });
+    return creerRayonSecours([...parRayonCle.values()]);
+  }, [t]);
+  const cacheRayonRef = React.useRef({ produits: null, secours: null, cache: new Map() });
   const donneesListe = useMemo(() => {
     if (!parRayon) return activeItems;
-    if (cacheRayonRef.current.produits !== produits) cacheRayonRef.current = { produits, cache: new Map() };
-    const groupes = rangerParRayon(activeItems, produits, cacheRayonRef.current.cache);
+    const c = cacheRayonRef.current;
+    if (c.produits !== produits || c.secours !== rayonSecours) cacheRayonRef.current = { produits, secours: rayonSecours, cache: new Map() };
+    const groupes = rangerParRayon(activeItems, produits, cacheRayonRef.current.cache, rayonSecours);
     // Un seul groupe sans rayon reconnu (catalogue absent) : pas d'en-tête.
     if (groupes.length === 1 && groupes[0].cle === '_') return activeItems;
     const out = [];
@@ -940,7 +1027,46 @@ export default function ListScreen() {
       g.items.forEach(it => out.push(it));
     });
     return out;
-  }, [parRayon, activeItems, produits]);
+  }, [parRayon, activeItems, produits, rayonSecours]);
+
+  // Après un ajout : l'article est centré à l'écran (jamais sous le bouton du bas ni le clavier),
+  // une fois le clavier refermé. Liste partagée modifiable : il arrive au retour du serveur.
+  const donneesListeRef = React.useRef(donneesListe);
+  donneesListeRef.current = donneesListe;
+  const minuterieDefilementRef = React.useRef(null);
+  const reessaiDefilementRef = React.useRef(false);
+  const defilerVers = React.useCallback((nom) => {
+    const i = indexArticle(donneesListeRef.current, nom);
+    if (i < 0 || !listeRef.current) return;
+    reessaiDefilementRef.current = true;
+    try { listeRef.current.scrollToIndex({ index: i, viewPosition: 0.5, animated: true }); } catch {}
+  }, []);
+  useEffect(() => {
+    const m = aMontrerRef.current;
+    if (!m) return;
+    if (indexArticle(donneesListe, m.nom) < 0) {
+      m.n += 1;
+      if (m.n > 5) aMontrerRef.current = null;
+      return;
+    }
+    aMontrerRef.current = null;
+    clearTimeout(minuterieDefilementRef.current);
+    minuterieDefilementRef.current = setTimeout(() => defilerVers(m.nom), 300);
+  }, [donneesListe, defilerVers]);
+  useEffect(() => () => clearTimeout(minuterieDefilementRef.current), []);
+  // Ligne pas encore mesurée : défilement approximatif, puis un second essai précis.
+  const surEchecDefilement = React.useCallback((info) => {
+    const l = listeRef.current;
+    if (!l || !info) return;
+    try { l.scrollToOffset({ offset: Math.max(0, (info.averageItemLength || 0) * info.index), animated: true }); } catch {}
+    // Un seul second essai : jamais de boucle d'échecs.
+    if (!reessaiDefilementRef.current) return;
+    reessaiDefilementRef.current = false;
+    clearTimeout(minuterieDefilementRef.current);
+    minuterieDefilementRef.current = setTimeout(() => {
+      try { listeRef.current && listeRef.current.scrollToIndex({ index: info.index, viewPosition: 0.5, animated: true }); } catch {}
+    }, 150);
+  }, []);
 
   // --- Prix estimé de ma liste (boutique la moins chère couvrant le plus d'articles) ---
   const [prixEstime, setPrixEstime] = useState(null);
@@ -958,37 +1084,38 @@ export default function ListScreen() {
     return () => { vivant = false; clearTimeout(tm); };
   }, [cleEstimation, produits, readOnly]);
 
-  // États des pastilles calculés sur les articles (et non un état local).
-  const toutCoche = activeItems.length > 0 && activeItems.every(i => i.selected);
-  const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
-
-  const openEdit = (it) => { setEditId(it.id); setEditText(it.name); setEditVisible(true); };
-  const closeEdit = () => { setEditVisible(false); setEditId(null); setEditText(""); };
-  const saveEdit = () => {
-    if (!editText.trim()) { closeEdit(); return; }
-    setItems(prev => prev.map(it => it.id === editId ? { ...it, name: editText.trim() } : it));
+  const openEdit = React.useCallback((it, focusQte) => {
+    if (!it) return;
+    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit };
+    setEditId(it.id); setEditText(it.name || ''); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
+  }, []);
+  const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
+  const editItem = editId != null ? items.find(it => it && it.id === editId) : null;
+  // Article disparu pendant l'édition (synchro, autre appareil) : feuille fermée.
+  useEffect(() => {
+    if (feuilleActive === 'edition' && !editItem) setFeuilleActive(null);
+  }, [feuilleActive, editItem]);
+  const annulerEdit = () => {
+    const o = editOrigRef.current;
+    if (o) setItems(prev => prev.map(it => (it && it.id === o.id && (it.qty !== o.qty || it.unit !== o.unit) ? { ...it, qty: o.qty, unit: o.unit } : it)));
     closeEdit();
   };
-  // « Supprimer cet article » depuis « Modifier l'article », après confirmation.
+  const saveEdit = () => {
+    if (!editText.trim()) { closeEdit(); return; }
+    setItems(prev => prev.map(it => it && it.id === editId ? { ...it, name: editText.trim() } : it));
+    closeEdit();
+  };
+  // « Supprimer cet article » depuis « Modifier l'article » : immédiat, avec Annuler.
   const deleteEditedItem = () => {
     const id = editId;
     if (id == null) return;
-    Alert.alert(
-      t('listScreen.deleteThisItem'),
-      t('listScreen.deleteThisItemConfirm'),
-      [
-        { text: t('listScreen.cancel'), style: 'cancel' },
-        { text: t('listScreen.delete'), style: 'destructive', onPress: () => {
-          setItems(prev => prev.filter(it => it.id !== id));
-          closeEdit();
-        }},
-      ]
-    );
+    supprimerAvecAnnulation(it => it.id === id);
+    closeEdit();
   };
 
   // --- Multi-listes : bascule / création / suppression ---
   const switchOwnList = async (id) => {
-    if (id === activeListId && viewingShareId == null) { setSwitcherOpen(false); return; }
+    if (id === activeListId && viewingShareId == null) { fermerFeuille(); return; }
     try {
       // La liste SORTANTE : son écriture différée en attente part d'abord. On ne
       // ré-écrit PAS la liste courante ici : cela ressusciterait une clé qu'on vient
@@ -1008,7 +1135,7 @@ export default function ListScreen() {
           }
           if (brute !== null && brute !== undefined) await AsyncStorage.setItem(`${cleSource}_BAK`, brute);
         } catch {}
-        setSwitcherOpen(false);
+        fermerFeuille();
         Alert.alert(t('listScreen.listUnreadable'));
         return;
       }
@@ -1016,11 +1143,10 @@ export default function ListScreen() {
       setActiveListId(id);
       setItems(parsed);
       setViewingShareId(null);
-      setSelectAll(false); setStrikeAll(false);
       await AsyncStorage.setItem(KEY_ITEMS, JSON.stringify(parsed)); // miroir immédiat (panier)
       await AsyncStorage.setItem(KEY_ACTIVE_LIST, id);
     } catch {}
-    setSwitcherOpen(false);
+    fermerFeuille();
   };
 
   const switchOwnListRef = React.useRef(switchOwnList);
@@ -1028,13 +1154,12 @@ export default function ListScreen() {
 
   // Création via modale custom (cross-platform iOS + Android — Alert.prompt est iOS-only).
   const createList = () => {
-    setSwitcherOpen(false);
     setNewListName('');
-    setCreateListOpen(true);
+    setFeuilleActive('creerListe');
   };
   const confirmCreateList = async () => {
     const nm = (newListName || '').trim();
-    if (!nm) { setCreateListOpen(false); return; }
+    if (!nm) { fermerFeuille(); return; }
     const id = 'l_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const next = [...myLists, { id, name: nm }];
     setMyLists(next);
@@ -1042,7 +1167,9 @@ export default function ListScreen() {
       await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(next));
       await AsyncStorage.setItem(listItemsKey(id), JSON.stringify([]));
     } catch {}
-    setCreateListOpen(false);
+    // Nouvelle liste vide : le champ « Ajouter un article » prend le clavier.
+    apresFermetureRef.current = () => { try { enteteInputRef.current?.focus(); } catch {} };
+    fermerFeuille();
     await switchOwnList(id);
   };
 
@@ -1069,18 +1196,17 @@ export default function ListScreen() {
 
   // Renommage d'une liste (modale custom cross-platform).
   const renameList = (l) => {
-    setSwitcherOpen(false);
     setRenameId(l.id);
     setRenameName(l.name || (l.id === DEFAULT_LIST_ID ? t('tabs.myList') : ''));
-    setRenameOpen(true);
+    setFeuilleActive('renommerListe');
   };
   const confirmRenameList = async () => {
     const nm = (renameName || '').trim();
-    if (!nm || !renameId) { setRenameOpen(false); return; }
+    if (!nm || !renameId) { fermerFeuille(); return; }
     const next = myLists.map(l => l.id === renameId ? { ...l, name: nm } : l);
     setMyLists(next);
     try { await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(next)); } catch {}
-    setRenameOpen(false);
+    fermerFeuille();
     setRenameId(null);
   };
 
@@ -1134,6 +1260,18 @@ export default function ListScreen() {
     setShareSuggestions([]);
   };
 
+  // « Qui a accès à ma liste » relu (après une invitation ou un retrait).
+  const rechargerAcces = async () => {
+    try {
+      const r = await getGrantedShares();
+      if (r && r.status && r.data) setGranted({ accepted: r.data.accepted || [], pending: r.data.pending || [], count: r.data.count || 0 });
+    } catch {}
+  };
+  const retirerAcces = async (username) => {
+    try { await revokeShare(username); } catch {}
+    rechargerAcces();
+  };
+
   // Envoi d'une demande de partage — réutilisé par le bouton ET la touche Entrée du clavier.
   const submitShareRequest = async () => {
     const id = (shareInput || '').trim();
@@ -1142,7 +1280,11 @@ export default function ListScreen() {
     try {
       const res = await sendShareRequest(id);
       const ok = !!(res && res.status);
-      if (ok) { setShareModalOpen(false); setShareInput(''); }
+      if (ok) {
+        // La feuille reste ouverte : la personne invitée apparaît « En attente ».
+        setShareInput(''); setShareInputKey((k) => k + 1); setShareSuggestions([]);
+        rechargerAcces();
+      }
       Alert.alert(
         ok ? t('listScreen.shareSentTitle', 'Demande envoyée') : t('listScreen.shareFailedTitle', 'Échec'),
         (res && res.message) || (ok ? t('listScreen.shareSentMsg', 'La personne recevra votre demande de partage à accepter.') : t('listScreen.shareFailedMsg', "Impossible d'envoyer la demande."))
@@ -1155,113 +1297,34 @@ export default function ListScreen() {
 
   // Rendu d'une ligne. `drag` n'est fourni que pour les articles actifs de la
   // liste déplaçable ; les barrés sont rendus sans lui (pied de liste fixe).
+  const modeSelection = !readOnly && selection !== null;
+  const nbCoches = modeSelection ? articlesSelectionnes(items, selection).length : 0;
+  // Glisser la ligne : vers la droite = acheté / à acheter, vers la gauche = supprimer (avec
+  // « Annuler »). Coupé en mode sélection et en lecture seule.
+  const libellesGlisser = {
+    libelleCocher: t('listeAvancee.cocher'),
+    libelleDecocher: t('listeAvancee.decocher'),
+    libelleSupprimer: t('listeAvancee.supprimer'),
+  };
+  const supprimerLigne = (id) => supprimerAvecAnnulation(it => it.id === id);
   const renderRow = (item, drag) => {
-    const isCrossed = !!item.crossed;
-    const paquet = listItemPack(item, tMenus, optsPaquet);
-    const libellesGlisser = {
-      libelleCocher: t('listeAvancee.cocher'),
-      libelleDecocher: t('listeAvancee.decocher'),
-      libelleSupprimer: t('listeAvancee.supprimer'),
-    };
-    const actionsA11y = [{ name: 'delete', label: t('listeAvancee.supprimer') }];
     if (partageEditable) {
-      // Liste reçue modifiable : cocher, quantité, glisser pour cocher ou supprimer.
+      // Liste reçue modifiable : cocher, quantité −/+, glisser pour cocher ou supprimer.
       return (
-        <LigneGlissable barre={isCrossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
-          <View style={[lstyles.card, isCrossed && { opacity: 0.62 }]}>
-            <View style={{ flex: 1, marginRight: 8 }} accessible accessibilityActions={actionsA11y}
-              onAccessibilityAction={(e) => { if (e.nativeEvent.actionName === 'delete') supprimerPartage(item); }}>
-              <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
-              {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
-            </View>
-            <View style={[lstyles.stepper, isCrossed && { opacity: 0.5 }]}>
-              <RepeatButton onPress={() => !isCrossed && changerQtePartage(item, (Number(item.qty) || 1) - 1)} onLongAction={() => {}} style={lstyles.stepBtn}
-                accessibilityLabel={t('listeAvancee.diminuer')}><Ionicons name="remove" size={14} color={THEME.ink} /></RepeatButton>
-              <Text style={lstyles.stepQty} numberOfLines={1}>{(item.qty || 1)}{item.unit && item.unit !== 'u' ? ' ' + item.unit : ''}</Text>
-              <RepeatButton onPress={() => !isCrossed && changerQtePartage(item, (Number(item.qty) || 1) + 1)} onLongAction={() => {}} style={lstyles.stepBtn}
-                accessibilityLabel={t('listeAvancee.augmenter')}><Ionicons name="add" size={14} color={THEME.ink} /></RepeatButton>
-            </View>
-            <TouchableOpacity onPress={() => { vibrerCoche(isCrossed); basculerPartage(item); }} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
-              accessibilityRole="checkbox" accessibilityState={{ checked: !!isCrossed }} accessibilityLabel={t('listScreen.markBought', 'Marquer comme acheté')}>
-              <View style={[lstyles.doneBtn, isCrossed && lstyles.doneBtnOn]}>
-                <Ionicons name="checkmark" size={15} color={isCrossed ? MARCHE.surAccent : THEME.faint} />
-              </View>
-            </TouchableOpacity>
-          </View>
+        <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
+          <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
+            t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+            onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed); basculerPartage(it); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
       );
     }
-    if (readOnly) {
-      // Vue lecture seule d'une liste partagée par quelqu'un d'autre.
-      return (
-        <View style={[lstyles.card, isCrossed && { opacity: 0.55 }]}>
-          <View style={[lstyles.check, item.selected && !isCrossed && lstyles.checkOn]}>
-            {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={16} color={MARCHE.surAccent} /> : null}
-          </View>
-          <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
-            {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
-          </View>
-          <Text style={lstyles.stepQty} numberOfLines={1}>{(item.qty || 1)}{item.unit && item.unit !== 'u' ? ' ' + item.unit : ''}</Text>
-        </View>
-      );
-    }
     return (
-    <LigneGlissable barre={isCrossed} onCocher={() => toggleCrossed(item.id)} onSupprimer={() => supprimerAvecAnnulation(item.id)} {...libellesGlisser}>
-    <Pressable
-      onLongPress={drag}
-      delayLongPress={220}
-      style={({ pressed }) => [lstyles.card, isCrossed && { opacity: 0.62 }, pressed && drag && { opacity: 0.9 }]}
-      accessibilityHint={drag ? t('listScreen.dragHint', 'Appui long pour déplacer') : undefined}
-    >
-      {/* Select checkbox */}
-      <TouchableOpacity onPress={() => !isCrossed && toggleSelected(item.id)} activeOpacity={0.7} hitSlop={{top:9,bottom:9,left:9,right:9}}
-        accessibilityRole="checkbox" accessibilityState={{ checked: !!(item.selected && !isCrossed) }} accessibilityLabel={paquet.name}>
-        <View style={[lstyles.check, item.selected && !isCrossed && lstyles.checkOn]}>
-          {item.selected && !isCrossed ? <Ionicons name="checkmark-sharp" size={16} color={MARCHE.surAccent} /> : null}
-        </View>
-      </TouchableOpacity>
-
-      {/* Name — tap to edit, appui long pour déplacer la ligne */}
-      <TouchableOpacity onPress={() => openEdit(item)} onLongPress={drag} delayLongPress={220} activeOpacity={0.7} style={{ flex: 1, marginLeft: 12, marginRight: 8 }}
-        accessibilityActions={actionsA11y} onAccessibilityAction={(e) => { if (e.nativeEvent.actionName === 'delete') supprimerAvecAnnulation(item.id); }}>
-        <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>{paquet.name}</Text>
-        {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
-      </TouchableOpacity>
-
-      {/* Quantity stepper */}
-      <View style={[lstyles.stepper, isCrossed && { opacity: 0.5 }]}>
-        <RepeatButton onPress={() => !isCrossed && onMinus(item.id)} onLongAction={() => !isCrossed && onMinus(item.id)} style={lstyles.stepBtn}><Ionicons name="remove" size={14} color={THEME.ink} /></RepeatButton>
-        {isCrossed ? (
-          <Text style={lstyles.stepQty} numberOfLines={1}>{item.qty || 1}</Text>
-        ) : (
-          <QtyInput value={item.qty || 1} onCommit={(q) => setQty(item.id, q)} />
-        )}
-        <RepeatButton onPress={() => !isCrossed && onPlus(item.id)} onLongAction={() => !isCrossed && onPlus(item.id)} style={lstyles.stepBtn}><Ionicons name="add" size={14} color={THEME.ink} /></RepeatButton>
-      </View>
-
-      {/* Unit chip — tap to choose kg/g/L/mL/cL/mg */}
-      <TouchableOpacity
-        onPress={() => !isCrossed && setUnitPickerId(item.id)}
-        activeOpacity={0.7}
-        disabled={isCrossed}
-        hitSlop={{top:6,bottom:6,left:4,right:4}}
-        style={[lstyles.unitChip, (item.unit && item.unit !== 'u') && lstyles.unitChipOn, isCrossed && { opacity: 0.5 }]}
-      >
-        <Text style={[lstyles.unitChipTxt, (item.unit && item.unit !== 'u') && lstyles.unitChipTxtOn]} numberOfLines={1}>
-          {item.unit && item.unit !== 'u' ? item.unit : t('listScreen.unitPiece', 'u')}
-        </Text>
-      </TouchableOpacity>
-
-      {/* Done toggle */}
-      <TouchableOpacity onPress={() => { vibrerCoche(isCrossed); toggleCrossed(item.id); }} activeOpacity={0.7} hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} style={{ marginLeft: 8 }}
-        accessibilityRole="checkbox" accessibilityState={{ checked: !!isCrossed }} accessibilityLabel={t('listScreen.markBought', 'Marquer comme acheté')}>
-        <View style={[lstyles.doneBtn, isCrossed && lstyles.doneBtnOn]}>
-          <Ionicons name="checkmark" size={15} color={isCrossed ? MARCHE.surAccent : THEME.faint} />
-        </View>
-      </TouchableOpacity>
-    </Pressable>
-    </LigneGlissable>
+      <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
+        onCocher={() => toggleCrossed(item.id)} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
+        <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
+          t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+          onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />
+      </LigneGlissable>
     );
   };
 
@@ -1278,7 +1341,7 @@ export default function ListScreen() {
       );
     }
     return (
-      <DragWrap enabled={!parRayon && !partageEditable && activeItems.length > 1}>
+      <DragWrap enabled={!parRayon && !readOnly && activeItems.length > 1}>
         {(drag) => renderRow(item, drag)}
       </DragWrap>
     );
@@ -1300,178 +1363,110 @@ export default function ListScreen() {
     });
   };
 
-  // Articles envoyés vers l'optimiseur : JAMAIS les articles barrés.
-  // Priorité aux articles cochés ; sinon tous les non-barrés. Un seul critère,
-  // visible dans le libellé du bouton (fini le fallback caché « tout envoyer »).
-  const selectableItems = items.filter(it => it && !it.crossed);
-  const selectedForSend = selectableItems.filter(it => it.selected || it.checked);
-  // Plus de repli silencieux vers « tout envoyer » : on n'envoie QUE ce qui est
-  // coché, et le bouton n'apparaît que dans ce cas (demande user).
-  const itemsToSend = selectedForSend;
+  // Articles envoyés vers « Comparer ma liste » : JAMAIS les articles barrés.
+  // En mode sélection, seuls les choisis partent ; sinon tous les non barrés.
+  // Le nombre est visible dans le libellé du bouton.
+  const itemsToSend = articlesAEnvoyer(items, modeSelection ? selection : null);
+  // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bordures + bouton)
+  // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
+  // Clavier ouvert (saisie d'un article) : le bouton flottant est masqué, il cacherait les lignes.
+  const barreBasVisible = !readOnly && itemsToSend.length > 0 && !clavierOuvert;
+  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton + (prixEstime ? 26 : 0) : 0;
+  const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
+  const margeBasListe = hauteurBarreBas + hauteurToast + 24;
+  const etatSynchroTexte = (!readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID && etatSynchro)
+    ? t('listScreen.synchro_' + etatSynchro, { envoi: 'Synchronisation…', ok: 'Enregistrée sur votre compte', erreur: 'Hors ligne, gardée sur l\'appareil' }[etatSynchro])
+    : null;
 
   const Header = (
-    <View style={lstyles.header}>
-      <View style={lstyles.headerRow}>
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={lstyles.title} numberOfLines={1}>{readOnly ? (activeShared.owner?.name || t('tabs.myList')) : t('tabs.myList')}</Text>
-          <Text style={lstyles.subtitle} numberOfLines={1}>{readOnly ? (partageEditable ? t('listeAvancee.partageModifiable') : t('listScreen.readOnlyShared', 'Liste partagée · lecture seule')) : t('counts.listSelected', { count: items.filter(it => it && it.selected && !it.crossed).length })}</Text>
-        </View>
-        {/* Seule « Ma liste » (par défaut) est partagée et sauvegardée sur le compte. */}
-        {!readOnly && activeListId === DEFAULT_LIST_ID && (
-          <TouchableOpacity onPress={ouvrirPartage} activeOpacity={0.8} style={lstyles.scanBtn}>
-            <Ionicons name="share-social-outline" size={16} color={THEME.brandDark} />
-            <Text style={lstyles.scanTxt} numberOfLines={1}>{t('listScreen.share', 'Partager')}</Text>
-          </TouchableOpacity>
-        )}
-        {!readOnly && (
-          <TouchableOpacity onPress={lancerScan} disabled={scanBusy} activeOpacity={0.8} style={lstyles.scanBtn}>
-            {scanBusy
-              ? <ActivityIndicator size="small" color={THEME.brandDark} />
-              : <Ionicons name="scan-outline" size={16} color={THEME.brandDark} />}
-            <Text style={lstyles.scanTxt} numberOfLines={1}>{t('listScreen.scan')}</Text>
-          </TouchableOpacity>
-        )}
-      </View>
-      {scanBusy && (
-        <View style={{ flexDirection:'row', alignItems:'center', marginTop:8 }}>
-          <ActivityIndicator size="small" color={THEME.brandDark} />
-          <TexteEquilibre style={{ marginLeft:8, color:THEME.faint, fontSize:13 }}>{t('listScreen.scanReading')}</TexteEquilibre>
-        </View>
-      )}
-
-      {/* Nom de liste à gauche, badge de partage aligné à DROITE sur la même ligne. */}
-      <View style={{ flexDirection:'row', alignItems:'center', justifyContent:'space-between', marginTop:12 }}>
-        <TouchableOpacity onPress={() => setSwitcherOpen(true)} activeOpacity={0.8}
-          style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, borderRadius:RAYON.bouton, paddingHorizontal:12, height:TAILLES.boutonPetit, flexShrink:1 }}>
-          <Ionicons name="swap-horizontal" size={16} color={THEME.brandDark} />
-          <Text style={{ marginHorizontal:8, ...TYPO.boutonPetit, color:THEME.ink, maxWidth:190 }} numberOfLines={1}>
-            {readOnly ? (activeShared.owner?.name || t('tabs.myList')) : activeListName}
-          </Text>
-          <Ionicons name="chevron-down" size={15} color={THEME.faint} />
-        </TouchableOpacity>
-
-        <View style={{ flexDirection:'row', alignItems:'center' }}>
-        {/* Demandes de partage reçues et utilisateurs bloqués (connecté) : pastille rouge du nombre de demandes. */}
-        {!readOnly && isLoggedIn && (
-          <TouchableOpacity onPress={() => { loadShareData(); setShareRequestsVisible(true); }} activeOpacity={0.8}
-            accessibilityRole="button" accessibilityLabel={shareRequests.length > 0 ? `${t('profile.listShares')}, ${t('counts.pendingRequests', { count: shareRequests.length })}` : t('profile.listShares')}
-            style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, borderRadius:RAYON.bouton, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:8 }}>
-            <Ionicons name="mail-outline" size={16} color={THEME.brandDark} />
-            {shareRequests.length > 0 && (
-              <View style={{ backgroundColor: THEME.danger, borderRadius:10, minWidth:20, height:20, alignItems:'center', justifyContent:'center', paddingHorizontal:5, marginLeft:6 }}>
-                <Text style={{ color:'#fff', fontWeight:'800', fontSize: 12, fontVariant:['tabular-nums'] }} numberOfLines={1}>{shareRequests.length}</Text>
-              </View>
-            )}
-          </TouchableOpacity>
-        )}
-        {/* Ma liste est partagée : icône + nombre. Un appui montre qui y a accès. */}
-        {!readOnly && (granted.accepted.length > 0 || granted.pending.length > 0) && (
-          <TouchableOpacity onPress={() => setGrantedOpen(true)} activeOpacity={0.8}
-            style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.terraSoft, borderRadius:RAYON.bouton, paddingHorizontal:12, height:TAILLES.boutonPetit, marginLeft:8 }}>
-            <Ionicons name="people" size={16} color={THEME.terraDark} />
-            <Text style={{ marginLeft:8, ...TYPO.boutonPetit, color:THEME.terraDark, fontVariant:['tabular-nums'] }} numberOfLines={1}>
-              {granted.accepted.length}
-              {granted.pending.length > 0 ? ` (+${granted.pending.length})` : ''}
-            </Text>
-          </TouchableOpacity>
-        )}
-        </View>
-      </View>
-
-      {peutAjouter && (<>
-      <View style={lstyles.inputWrap}>
-        <View style={{ flex: 1, justifyContent: 'center' }}>
-        <TextInput
-          ref={champRef}
-          autoCorrect={true}
-          spellCheck={true}
-          autoCapitalize="sentences"
-          keyboardType="default"
-          textContentType="none"
-          secureTextEntry={false}
-          value={text}
-          onChangeText={setText}
-          placeholder={ecoute ? t('natif.dicteeEcoute') : t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
-          placeholderTextColor={THEME.faint}
-          numberOfLines={1}
-          style={[lstyles.input, dicteePossible && { paddingEnd: 48 }]}
-          editable={!ecoute}
-          returnKeyType="done"
-          blurOnSubmit={false}
-          onSubmitEditing={() => addFromInput(true)}
-        />
-        {dicteePossible && (
-          <TouchableOpacity onPress={basculerDictee} activeOpacity={0.85}
-            style={[natifStyles.micBtn, ecoute && natifStyles.micBtnOn]}
-            accessibilityRole="button"
-            accessibilityLabel={ecoute ? t('natif.dicteeArreter') : t('natif.dicter')}
-            accessibilityState={{ selected: ecoute }}
-            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-            <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={20} color={ecoute ? MARCHE.surAccent : THEME.ink} />
-          </TouchableOpacity>
-        )}
-        </View>
-        {scanCodePossible && (
-          <TouchableOpacity onPress={() => setScanCodeOuvert(true)} activeOpacity={0.85} style={lstyles.addBtn}
-            accessibilityRole="button" accessibilityLabel={t('natif.scannerA11y')}>
-            <Ionicons name="barcode-outline" size={22} color={MARCHE.ink} />
-          </TouchableOpacity>
-        )}
-        <TouchableOpacity onPress={() => addFromInput(false)} activeOpacity={0.85} style={lstyles.addBtn}>
-          <Ionicons name="add" size={26} color={MARCHE.ink} />
-        </TouchableOpacity>
-      </View>
-      <PucesSuggestions
-        puces={puces}
-        titre={text.trim() ? null : t('listeAvancee.habituels')}
-        onChoisir={choisirPuce}
-        libelleAjouter={(nom) => t('listeAvancee.ajouterNom', { nom })}
-      />
-      </>)}
-
-      {!readOnly && (<>
-      {items.length > 0 && (
-      <View style={[lstyles.toolRow, { flexWrap: 'wrap', rowGap: 8 }]}>
-        <TouchableOpacity onPress={toggleSelectAll} activeOpacity={0.8} style={[lstyles.pill, toutCoche && lstyles.pillOn]}>
-          <Text style={[lstyles.pillTxt, toutCoche && lstyles.pillTxtOn]} numberOfLines={1}>{t(toutCoche ? 'listScreen.deselectAll' : 'listScreen.selectAll')}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={toggleStrikeAll} activeOpacity={0.8} style={[lstyles.pill, toutBarre && lstyles.pillOnDark]}>
-          <Text style={[lstyles.pillTxt, toutBarre && lstyles.pillTxtOn]} numberOfLines={1}>{t('listScreen.strikeAll')}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={basculerParRayon} activeOpacity={0.8} style={[lstyles.pill, parRayon && lstyles.pillOn]}
-          accessibilityRole="switch" accessibilityState={{ checked: parRayon }} accessibilityLabel={t('listeAvancee.parRayon')}>
-          <Text style={[lstyles.pillTxt, parRayon && lstyles.pillTxtOn]} numberOfLines={1}>{t('listeAvancee.parRayon')}</Text>
-        </TouchableOpacity>
-        {items.some(it => it && it.selected && !it.crossed) && (
-          <TouchableOpacity onPress={() => {
-            const count = items.filter(it => it && it.selected && !it.crossed).length;
-            Alert.alert(t('listScreen.deleteTitle'), `${t('listScreen.deleteConfirm')} ${t('counts.listSelected', { count })}`, [
-              { text: t('listScreen.cancel'), style: 'cancel' },
-              { text: t('listScreen.delete'), style: 'destructive', onPress: () => {
-                setItems(prev => prev.filter(it => it && !(it.selected && !it.crossed)));
-                setSelectAll(false);
-              }}
-            ]);
-          }} activeOpacity={0.8} style={lstyles.delPill}>
-            <Ionicons name="trash-outline" size={16} color={THEME.danger} />
-            <Text style={lstyles.delTxt} numberOfLines={1}>{items.filter(it => it && it.selected && !it.crossed).length}</Text>
-          </TouchableOpacity>
-        )}
-      </View>
-      )}
-      </>)}
-    </View>
+    <EnteteListe t={t} readOnly={readOnly}
+      nomListe={readOnly ? (activeShared.owner?.name || t('tabs.myList')) : activeListName}
+      nbArticles={sourceItems.filter(Boolean).length} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
+      nbDemandes={isLoggedIn ? shareRequests.length : 0}
+      onOuvrirListes={() => setFeuilleActive('listes')} onScanner={lancerScan} scanBusy={scanBusy}
+      onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
+      onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
+      dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
+      onScanCode={scanCodePossible ? () => setScanCodeOuvert(true) : undefined}
+      peutAjouter={peutAjouter} libellePartage={partageEditable ? t('listeAvancee.partageModifiable') : null}
+      suggestionsPour={suggestionsPour} onChoisirPuce={choisirPuce} titreHabituels={t('listeAvancee.habituels')}
+      libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
+      modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}
+      onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
   );
+
+  // Contenu de la fenêtre unique selon la feuille active.
+  const fermerFeuilleCourante = () => {
+    const f = feuilleActiveRef.current;
+    if (f === 'edition') closeEdit();
+    else if (f === 'scan') { setScanArticles(null); fermerFeuille(); }
+    else fermerFeuille();
+  };
+  // Haut de la fenêtre : toucher la poignée ou glisser vers le bas = même fermeture que le fond.
+  const glisserFeuille = useGlisserPourFermer(fermerFeuilleCourante);
+  const retourFeuille = () => {
+    if (feuilleActiveRef.current === 'profilInvite') setFeuilleActive('partage');
+    else fermerFeuilleCourante();
+  };
+  const contenuFeuille = (f) => {
+    if (f === 'menu') {
+      return (
+        <MenuListe t={t} onFermer={fermerFeuille} nbArticles={items.filter(Boolean).length} toutBarre={toutBarre}
+          modeSelection={modeSelection}
+          onSelectionner={() => { setSelection(new Set()); fermerFeuille(); }}
+          onToutBarrer={() => { toggleStrikeAll(); fermerFeuille(); }}
+          onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }}
+          parRayon={parRayon} onParRayon={(v) => { choisirParRayon(v); fermerFeuille(); }} />
+      );
+    }
+    if (f === 'listes' || f === 'creerListe' || f === 'renommerListe') {
+      return (
+        <FeuilleListes t={t} mode={f} onFermer={fermerFeuille} myLists={myLists} readOnly={readOnly} activeListId={activeListId}
+          switchOwnList={switchOwnList} renameList={renameList} deleteList={deleteList} createList={createList} sharedLists={sharedLists}
+          viewingShareId={viewingShareId} onVoirPartagee={(id) => { setViewingShareId(id); fermerFeuille(); }}
+          createInputRef={createInputRef} setNewListName={setNewListName} newListName={newListName} confirmCreateList={confirmCreateList}
+          renameInputRef={renameInputRef} renameName={renameName} setRenameName={setRenameName} confirmRenameList={confirmRenameList} />
+      );
+    }
+    if (f === 'partage' || f === 'profilInvite') {
+      return (
+        <FeuillePartage t={t} mode={f} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
+          partageable={!readOnly && activeListId === DEFAULT_LIST_ID} isLoggedIn={isLoggedIn} partage={partage}
+          profilPartage={profilPartage} granted={granted} onRetirer={retirerAcces} ouvrirProfilPartage={ouvrirProfilPartage}
+          onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} focusInvite={focusInvite}
+          shareInputRef={shareInputRef} shareInputKey={shareInputKey} shareInput={shareInput} onShareInputChange={onShareInputChange}
+          submitShareRequest={submitShareRequest} shareSuggestions={shareSuggestions} pickShareUser={pickShareUser} shareBusy={shareBusy} />
+      );
+    }
+    if (f === 'edition') {
+      return (
+        <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
+          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
+          onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit} />
+      );
+    }
+    if (f === 'scan') {
+      return (
+        <FeuilleScan t={t} scanArticles={scanArticles} setScanArticles={setScanArticles} scanCoches={scanCoches} ajouterScan={ajouterScan}
+          onFermer={() => { setScanArticles(null); fermerFeuille(); }} />
+      );
+    }
+    return null;
+  };
 
   return (
     <View style={lstyles.screen}>
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <SafeAreaView style={lstyles.screen} edges={['top']}>
       <ReorderableList
+        ref={listeRef}
+        onScrollToIndexFailed={surEchecDefilement}
         data={donneesListe}
         onReorder={onReorder}
-        keyExtractor={(it) => String(it.id != null ? it.id : 'n:' + nomNormalise(it.name))}
+        keyExtractor={cleArticle}
         renderItem={renderItem}
+        // La sélection vit hors des articles : les lignes sont redessinées quand elle change.
+        extraData={selection}
         ListHeaderComponent={Header}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -1482,41 +1477,26 @@ export default function ListScreen() {
               <SqueletteListe />
             ) : readOnly ? (
               <View style={lstyles.empty}>
+                {/* Liste d'un autre en lecture seule : pas d'invitation à ajouter (impossible ici). */}
                 <TexteEquilibre style={lstyles.emptyTitle}>{t('listScreen.noItems')}</TexteEquilibre>
-                <TexteEquilibre style={lstyles.emptyHint}>{t('listScreen.inputPlaceholder')}</TexteEquilibre>
               </View>
             ) : (
-              <View style={videStyles.zone}>
-                <TexteEquilibre style={videStyles.titre}>{t('listScreen.videTitre')}</TexteEquilibre>
-                <TexteEquilibre style={videStyles.texte}>{t('listScreen.videTexte')}</TexteEquilibre>
-                <TouchableOpacity
-                  onPress={() => allerA(navigation, 'menus')}
-                  activeOpacity={0.85}
-                  style={[videStyles.bouton, videStyles.boutonNoir]}
-                  accessibilityRole="button"
-                >
-                  <Ionicons name="restaurant-outline" size={18} color={MARCHE.surAccent} />
-                  <Text style={[videStyles.boutonTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>{t('listScreen.videComposer')}</Text>
+              <View style={lstyles.videZone}>
+                <TexteEquilibre style={lstyles.videTitre}>{t('listScreen.videTitre')}</TexteEquilibre>
+                <TexteEquilibre style={lstyles.videTexte}>{t('listScreen.videTexte')}</TexteEquilibre>
+                <TouchableOpacity onPress={ajouterEssentiels} activeOpacity={0.85} style={lstyles.cta} accessibilityRole="button">
+                  <Ionicons name="basket-outline" size={18} color={MARCHE.surAccent} />
+                  <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.videEssentiels')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={ajouterEssentiels}
-                  activeOpacity={0.85}
-                  style={videStyles.bouton}
-                  accessibilityRole="button"
-                >
-                  <Ionicons name="basket-outline" size={18} color={MARCHE.ink} />
-                  <Text style={videStyles.boutonTxt} numberOfLines={1}>{t('listScreen.videEssentiels')}</Text>
+                <TouchableOpacity onPress={lancerScan} disabled={scanBusy} activeOpacity={0.7} style={[lstyles.videLien, { marginTop: 16 }]}
+                  accessibilityRole="button" accessibilityState={{ busy: scanBusy }}>
+                  {scanBusy ? <ActivityIndicator size="small" color={THEME.terraDark} /> : <Ionicons name="scan-outline" size={18} color={THEME.terraDark} />}
+                  <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('listScreen.videScanner')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={lancerScan}
-                  disabled={scanBusy}
-                  activeOpacity={0.85}
-                  style={videStyles.bouton}
-                  accessibilityRole="button"
-                  accessibilityState={{ busy: scanBusy }}
-                >
-                  {scanBusy ? <ActivityIndicator size="small" color={MARCHE.ink} /> : <Ionicons name="scan-outline" size={18} color={MARCHE.ink} />}
-                  <Text style={videStyles.boutonTxt} numberOfLines={1}>{t('listScreen.videScanner')}</Text>
+                <TouchableOpacity onPress={() => allerA(navigation, 'menus', { segment: 'discover', n: Date.now() })} activeOpacity={0.7} style={lstyles.videLien}
+                  accessibilityRole="button">
+                  <Ionicons name="restaurant-outline" size={18} color={THEME.terraDark} />
+                  <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('menus.week.takeRecipe')}</Text>
                 </TouchableOpacity>
               </View>
             )
@@ -1524,41 +1504,30 @@ export default function ListScreen() {
         }
         // Les articles barrés vivent hors de la zone déplaçable : toujours en
         // bas, jamais déplaçables, donc jamais de conflit avec le drag.
+        // Titre « Achetés (n) » : un appui replie ou déplie la section.
         ListFooterComponent={
-          crossedItems.length ? (
-            <View>{crossedItems.map(it => (
-              <View key={String(it.id != null ? it.id : 'n:' + nomNormalise(it.name))}>{renderRow(it, undefined)}</View>
-            ))}</View>
+          nbAchetes > 0 ? (
+            <View>
+              <TouchableOpacity onPress={() => setHideCrossed(v => !v)} activeOpacity={0.7} style={lstyles.sectionAchetes}
+                accessibilityRole="button" accessibilityState={{ expanded: !hideCrossed }}
+                accessibilityLabel={`${t('listScreen.sectionAchetes', 'Achetés')} (${nbAchetes})`}>
+                <Text style={lstyles.sectionAchetesTxt} numberOfLines={1}>{t('listScreen.sectionAchetes', 'Achetés')} ({nbAchetes})</Text>
+                <Ionicons name={hideCrossed ? 'chevron-down' : 'chevron-up'} size={18} color={THEME.muted} />
+              </TouchableOpacity>
+              {crossedItems.map(it => (
+                <View key={cleArticle(it)}>{renderRow(it, undefined)}</View>
+              ))}
+            </View>
           ) : null
         }
-        contentContainerStyle={(activeItems.length === 0 && crossedItems.length === 0) ? { flexGrow: 1 } : { paddingBottom: 180 }}
+        contentContainerStyle={(activeItems.length === 0 && nbAchetes === 0) ? { flexGrow: 1 } : { paddingBottom: margeBasListe }}
       />
 
-      {!readOnly && (
+      {/* Bouton du bas permanent : cochés s'il y en a, sinon tous les non barrés. */}
+      {barreBasVisible && (
       <View style={lstyles.bottomWrap}>
-        {/* Toute la ligne bascule l'option : le Switch seul offrait une cible
-            minuscule et restait insensible au toucher. */}
-        <Pressable
-          onPress={() => setHideCrossed(v => !v)}
-          hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
-          style={[lstyles.hideRow, itemsToSend.length > 0 && lstyles.hideRowAvecBouton]}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: hideCrossed }}
-          accessibilityLabel={t('listScreen.hideStriked')}
-        >
-          <Switch
-            value={hideCrossed}
-            onValueChange={setHideCrossed}
-            pointerEvents="none"
-            trackColor={{ true: THEME.terra, false: THEME.borderInput }}
-            thumbColor="#fff"
-            style={{ transform:[{ scale:0.85 }] }}
-          />
-          <Text style={lstyles.hideTxt}>{t('listScreen.hideStriked')}</Text>
-        </Pressable>
-        {itemsToSend.length > 0 && (
         <TouchableOpacity activeOpacity={0.9} style={lstyles.cta}
-        accessibilityRole="button" accessibilityLabel={`${t('listScreen.compareMyList')} (${itemsToSend.length})`} onPress={async ()=>{
+        accessibilityRole="button" accessibilityLabel={`${modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} (${itemsToSend.length})`} onPress={async ()=>{
         try{
           // Un seul critère : les articles à envoyer (non barrés), jamais les barrés.
           const chosen = itemsToSend.map(it=>({
@@ -1575,12 +1544,12 @@ export default function ListScreen() {
           await AsyncStorage.setItem(KEY_SELECTED, JSON.stringify(chosen));
         }catch(e){}
         DeviceEventEmitter.emit('PRODUCTS_RESET');
-        allerA(navigation, 'products');
+        allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: 'liste', n: Date.now() });
+        setSelection(null);
       }}>
           <Ionicons name="bag-check-outline" size={18} color={MARCHE.surAccent} />
-          <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
+          <Text style={lstyles.ctaTxt} numberOfLines={1}>{modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
         </TouchableOpacity>
-        )}
         {prixEstime && (
           <Text style={rayonStyles.prix} numberOfLines={1}
             accessibilityLabel={t('listeAvancee.prixEstimeA11y', { prix: fmtPrice(prixEstime.total) })}>
@@ -1590,469 +1559,43 @@ export default function ListScreen() {
       </View>
       )}
 
-      <ToastAnnuler annulable={annulable} libelleAnnuler={t('listeAvancee.annuler')} onFin={finAnnulation} />
+      {annulation && (
+        <View style={[lstyles.toastAnnuler, { bottom: barreBasVisible ? hauteurBarreBas + 8 : 12 }]}
+          accessibilityLiveRegion="polite">
+          <Text style={lstyles.toastAnnulerTxt} numberOfLines={1}>
+            {annulation.message || t('listScreen.supprimes', { count: annulation.retires.length, defaultValue_one: '{{count}} article supprimé', defaultValue_other: '{{count}} articles supprimés' })}
+          </Text>
+          <TouchableOpacity onPress={annulerSuppression} activeOpacity={0.7} style={lstyles.toastAnnulerBtn} accessibilityRole="button">
+            <Text style={lstyles.toastAnnulerBtnTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
       {scanCodePossible && (
         <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} />
       )}
 
-      {/* Switcher : Mes listes (+ créer) / listes partagées avec moi */}
-      <Modal visible={switcherOpen} transparent animationType="fade" onRequestClose={() => setSwitcherOpen(false)}>
-        <Pressable style={lstyles.modalBackdrop} onPress={() => setSwitcherOpen(false)}>
-          <Pressable style={lstyles.modalBox} onPress={() => {}}>
-            <View style={{ flexDirection:'row', alignItems:'center', marginBottom:12 }}>
-              <TexteEquilibre style={[lstyles.modalTitle, { flex:1, marginBottom:0 }]}>{t('listScreen.chooseList', 'Choisir une liste')}</TexteEquilibre>
-              <TouchableOpacity onPress={() => setSwitcherOpen(false)} activeOpacity={0.7}
-                hitSlop={{ top:10, bottom:10, left:10, right:10 }}
-                style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center', marginLeft:8 }}>
-                <Ionicons name="close" size={18} color={THEME.muted} />
-              </TouchableOpacity>
-            </View>
-            <ScrollView style={{ maxHeight: 380 }} keyboardShouldPersistTaps="handled">
-              {/* --- Mes listes --- */}
-              <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:4, marginBottom:2 }}>{t('listScreen.myLists', 'Mes listes')}</Text>
-              {myLists.map((l) => {
-                const isActive = !readOnly && activeListId === l.id;
-                return (
-                  <View key={l.id} style={{ flexDirection:'row', alignItems:'center', borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                    <TouchableOpacity onPress={() => switchOwnList(l.id)} activeOpacity={0.8}
-                      style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, flex:1 }}>
-                      <Ionicons name="list" size={20} color={THEME.brandDark} />
-                      <Text style={{ marginLeft:12, fontWeight: isActive ? '800' : '600', color:THEME.ink, flex:1 }} numberOfLines={1}>{l.name || t('tabs.myList')}</Text>
-                      {isActive && <Ionicons name="checkmark" size={18} color={THEME.terra} />}
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={() => renameList(l)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:12 }}>
-                      <Ionicons name="create-outline" size={18} color={THEME.muted} />
-                    </TouchableOpacity>
-                    {l.id !== DEFAULT_LIST_ID && (
-                      <TouchableOpacity onPress={() => deleteList(l.id)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:12 }}>
-                        <Ionicons name="trash-outline" size={18} color={THEME.danger} />
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                );
-              })}
-              <TouchableOpacity onPress={createList} activeOpacity={0.8}
-                style={{ flexDirection:'row', alignItems:'center', paddingVertical:12 }}>
-                <Ionicons name="add-circle-outline" size={20} color={THEME.brand} />
-                <Text style={{ marginLeft:12, fontWeight:'700', color:THEME.brand, flex:1 }}>{t('listScreen.createList', 'Créer une liste')}</Text>
-              </TouchableOpacity>
-
-              {/* --- Partagées avec moi --- */}
-              {sharedLists.length > 0 && (
-                <>
-                  <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:12, marginBottom:2 }}>{t('listScreen.sharedWithMe', 'Partagées avec moi')}</Text>
-                  {sharedLists.map((l) => (
-                    <TouchableOpacity key={String(l.share_id)} onPress={() => { setViewingShareId(l.share_id); setSwitcherOpen(false); }} activeOpacity={0.8}
-                      style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                      <Ionicons name="people-outline" size={20} color={THEME.brandDark} />
-                      <Text style={{ marginLeft:12, fontWeight:'600', color:THEME.ink, flex:1 }} numberOfLines={1}>{l.owner?.name || '-'}</Text>
-                      {String(viewingShareId) === String(l.share_id) && <Ionicons name="checkmark" size={18} color={THEME.terra} />}
-                    </TouchableOpacity>
-                  ))}
-                </>
-              )}
-            </ScrollView>
-          </Pressable>
-        </Pressable>
-      </Modal>
-
-      {/* Qui a accès à MA liste */}
-      <Modal visible={grantedOpen} transparent animationType="fade" onRequestClose={() => { if (profilPartage) setProfilPartage(null); else setGrantedOpen(false); }} onDismiss={() => setProfilPartage(null)}>
-        <View style={lstyles.modalBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => { setProfilPartage(null); setGrantedOpen(false); }} />
-          {profilPartage ? (() => {
-            const pu = profilPartage.user || {};
-            const nom = pu.display_name || pu.name || pu.username;
-            return (
-              <View style={[lstyles.modalBox, { alignItems:'center' }]}>
-                <View style={{ alignSelf:'stretch', flexDirection:'row', alignItems:'center', marginBottom:6 }}>
-                  <TouchableOpacity onPress={() => setProfilPartage(null)} activeOpacity={0.7}
-                    hitSlop={{ top:10, bottom:10, left:10, right:10 }}
-                    style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center' }}>
-                    <Ionicons name="chevron-back" size={18} color={THEME.muted} />
-                  </TouchableOpacity>
-                  <View style={{ flex:1 }} />
-                  <TouchableOpacity onPress={() => { setProfilPartage(null); setGrantedOpen(false); }} activeOpacity={0.7}
-                    hitSlop={{ top:10, bottom:10, left:10, right:10 }}
-                    style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center' }}>
-                    <Ionicons name="close" size={18} color={THEME.muted} />
-                  </TouchableOpacity>
-                </View>
-                {pu.profileImage
-                  ? <ImageCache source={{ uri: pu.profileImage }} style={{ width:84, height:84, borderRadius:42, backgroundColor:THEME.subtle }} />
-                  : <View style={{ width:84, height:84, borderRadius:42, alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }}>
-                      <Ionicons name="person" size={38} color={THEME.brandDark} />
-                    </View>}
-                <Text style={{ fontSize:18, fontWeight:'800', color:THEME.ink, marginTop:12 }} numberOfLines={1}>{nom}</Text>
-                <Text style={{ fontSize: 13, color:THEME.faint, marginTop:2 }} numberOfLines={1}>@{pu.username}</Text>
-                {profilPartage.loading ? (
-                  <ActivityIndicator style={{ marginTop:16 }} color={THEME.brand} />
-                ) : (
-                  <>
-                    {(pu.followers_count != null || pu.following_count != null) && (
-                      <View style={{ flexDirection:'row', marginTop:16 }}>
-                        <View style={{ alignItems:'center', marginHorizontal:18 }}>
-                          <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.followers_count ?? 0}</Text>
-                          <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowers', 'Abonnés')}</Text>
-                        </View>
-                        <View style={{ alignItems:'center', marginHorizontal:18 }}>
-                          <Text style={{ fontSize:16, fontWeight:'800', color:THEME.ink }}>{pu.following_count ?? 0}</Text>
-                          <Text style={{ fontSize: 13, color:THEME.faint }}>{t('listScreen.profileFollowing', 'Abonnements')}</Text>
-                        </View>
-                      </View>
-                    )}
-                    {!!(pu.bio && String(pu.bio).trim()) && (
-                      <TexteEquilibre style={{ fontSize: 13, color:THEME.muted, textAlign:'center', marginTop:12 }} numberOfLines={4}>{String(pu.bio).trim()}</TexteEquilibre>
-                    )}
-                  </>
-                )}
-                <TouchableOpacity
-                  onPress={() => Linking.openURL(`https://pearlstreets.com/user-profile/share-profile-link?userName=${encodeURIComponent(pu.username || '')}`).catch(() => {})}
-                  activeOpacity={0.8}
-                  style={{ alignSelf:'stretch', marginTop:24, height:TAILLES.bouton, borderRadius:RAYON.bouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput, alignItems:'center', justifyContent:'center' }}>
-                  <Text style={{ color:THEME.ink, ...TYPO.bouton }} numberOfLines={1}>{t('listScreen.profileOpenFull', 'Voir le profil sur Pearl Streets')}</Text>
-                </TouchableOpacity>
-              </View>
-            );
-          })() : (
-          <View style={lstyles.modalBox}>
-            <View style={{ flexDirection:'row', alignItems:'center', marginBottom:12 }}>
-              <TexteEquilibre style={[lstyles.modalTitle, { flex:1, marginBottom:0 }]}>{t('listScreen.grantedTitle', 'Qui a accès à ma liste')}</TexteEquilibre>
-              <TouchableOpacity onPress={() => setGrantedOpen(false)} activeOpacity={0.7}
-                hitSlop={{ top:10, bottom:10, left:10, right:10 }}
-                style={{ width:TAILLES.icone, height:TAILLES.icone, borderRadius:TAILLES.icone / 2, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.border, alignItems:'center', justifyContent:'center', marginLeft:8 }}>
-                <Ionicons name="close" size={18} color={THEME.muted} />
-              </TouchableOpacity>
-            </View>
-            <ScrollView style={{ maxHeight: 340 }}>
-              {granted.accepted.length === 0 && granted.pending.length === 0 && (
-                <TexteEquilibre style={{ color:THEME.faint, paddingVertical:12 }}>{t('listScreen.grantedNobody', 'Personne pour le moment.')}</TexteEquilibre>
-              )}
-              {granted.accepted.map((g) => (
-                <View key={`a-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
-                  <TouchableOpacity onPress={() => ouvrirProfilPartage(g.user)} activeOpacity={0.7} style={{ flex:1, flexDirection:'row', alignItems:'center' }}>
-                  {g.user?.profileImage
-                    ? <ImageCache source={{ uri: g.user.profileImage }} style={lstyles.suggestAvatar} />
-                    : <View style={[lstyles.suggestAvatar, { alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }]}>
-                        <Ionicons name="person" size={16} color={THEME.brandDark} />
-                      </View>}
-                  <View style={{ flex:1, marginLeft:12 }}>
-                    <Text style={{ fontSize:14, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{g.user?.name || g.user?.username}</Text>
-                    <Text style={{ fontSize: 13, color:THEME.faint }} numberOfLines={1}>@{g.user?.username}</Text>
-                  </View>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={async () => {
-                      try { await revokeShare(g.user?.username); } catch {}
-                      try {
-                        const r = await getGrantedShares();
-                        if (r && r.status && r.data) setGranted({ accepted: r.data.accepted || [], pending: r.data.pending || [], count: r.data.count || 0 });
-                      } catch {}
-                    }}
-                    activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.revoke', 'Retirer')}</Text>
-                  </TouchableOpacity>
-                </View>
-              ))}
-              {granted.pending.length > 0 && (
-                <Text style={{ fontSize:12, fontWeight:'700', color:THEME.terraDark, textTransform:'uppercase', letterSpacing:1, marginTop:12, marginBottom:2 }}>
-                  {t('listScreen.grantedPending', 'En attente de réponse')}
-                </Text>
-              )}
-              {granted.pending.map((g) => (
-                <View key={`p-${g.share_id}`} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12 }}>
-                  <TouchableOpacity onPress={() => ouvrirProfilPartage(g.user)} activeOpacity={0.7} style={{ flex:1, flexDirection:'row', alignItems:'center' }}>
-                  <Ionicons name="time-outline" size={18} color={THEME.faint} />
-                  <Text style={{ flex:1, marginLeft:12, fontSize:14, color:THEME.muted }} numberOfLines={1}>@{g.user?.username}</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={async () => {
-                      try { await revokeShare(g.user?.username); } catch {}
-                      try {
-                        const r = await getGrantedShares();
-                        if (r && r.status && r.data) setGranted({ accepted: r.data.accepted || [], pending: r.data.pending || [], count: r.data.count || 0 });
-                      } catch {}
-                    }}
-                    activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
-                    <Text style={{ color:THEME.danger, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.revoke', 'Retirer')}</Text>
-                  </TouchableOpacity>
-                </View>
-              ))}
-            </ScrollView>
-            <TouchableOpacity
-              onPress={() => { setGrantedOpen(false); setTimeout(ouvrirPartage, 350); }}
-              activeOpacity={0.8}
-              style={{ flexDirection:'row', alignItems:'center', justifyContent:'center', marginTop:12, height:TAILLES.bouton, borderRadius:RAYON.bouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput }}>
-              <Ionicons name="person-add-outline" size={18} color={THEME.ink} />
-              <Text style={{ color:THEME.ink, ...TYPO.bouton, marginLeft:8 }} numberOfLines={1}>{t('listScreen.grantedAdd', 'Ajouter une personne')}</Text>
-            </TouchableOpacity>
-          </View>
-          )}
-        </View>
-      </Modal>
-
-      {/* Créer une liste (modale custom cross-platform) */}
-      <Modal visible={createListOpen} transparent animationType="fade" onRequestClose={() => setCreateListOpen(false)}
-        onShow={() => setTimeout(() => createInputRef.current?.focus(), 80)}>
-        <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setCreateListOpen(false)} />
-          <View style={lstyles.modalBox}>
-            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.newListTitle', 'Nouvelle liste')}</TexteEquilibre>
-            <TextInput
-              ref={createInputRef}
-              key={createListOpen ? 'cl-open' : 'cl-closed'}
-              defaultValue=""
-              onChangeText={setNewListName}
-              placeholder={t('listScreen.newListPrompt', 'Nom de la liste')}
-              placeholderTextColor={THEME.faint}
-              returnKeyType="done"
-              onSubmitEditing={confirmCreateList}
-              style={[lstyles.input, { flex: 0 }]}
-            />
-            <View style={lstyles.modalRow}>
-              <TouchableOpacity onPress={() => setCreateListOpen(false)} activeOpacity={0.8} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={confirmCreateList} activeOpacity={0.85} disabled={!newListName.trim()}
-                style={[lstyles.modalSave, { opacity: newListName.trim() ? 1 : 0.5 }]}>
-                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.create', 'Créer')}</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
+      {/* Fenêtre unique de Ma Liste : une feuille à la fois. */}
+      <Modal visible={feuilleActive !== null} transparent animationType="fade" onRequestClose={retourFeuille} onDismiss={lancerApresFermeture}>
+        <KeyboardAvoidingView behavior="padding" style={[lstyles.modalBackdrop, { paddingTop: insetsListe.top + 8 }]}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={fermerFeuilleCourante} accessibilityLabel={t('common.close', 'Fermer')} />
+          {/* flexShrink : boîte haute + clavier sur petit écran, elle rétrécit (sa liste défile) au lieu
+              de déborder en haut, et sa croix reste touchable. */}
+          <Animated.View style={[{ flexShrink: 1, marginBottom: insetsListe.bottom + 8 }, glisserFeuille.style]}>
+            {contenuFeuille(feuilleActive || derniereFeuilleRef.current)}
+            {/* Poignée dans la marge haute de la boîte (24 px), hors de la croix : rien ne bouge dans la boîte. */}
+            <ZoneFermer glisser={glisserFeuille} label={t('common.close', 'Fermer')} style={ZONE_FERMER_BOITE} />
+          </Animated.View>
         </KeyboardAvoidingView>
       </Modal>
-
-      {/* Renommer une liste */}
-      <Modal visible={renameOpen} transparent animationType="fade" onRequestClose={() => setRenameOpen(false)}
-        onShow={() => setTimeout(() => renameInputRef.current?.focus(), 80)}>
-        <View style={lstyles.modalBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setRenameOpen(false)} />
-          <View style={lstyles.modalBox}>
-            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.renameListTitle', 'Renommer la liste')}</TexteEquilibre>
-            {renameOpen ? (
-              <TextInput
-                ref={renameInputRef}
-                defaultValue={renameName}
-                onChangeText={setRenameName}
-                placeholder={t('listScreen.newListPrompt', 'Nom de la liste')}
-                placeholderTextColor={THEME.faint}
-                returnKeyType="done"
-                onSubmitEditing={confirmRenameList}
-                style={[lstyles.input, { flex: 0 }]}
-              />
-            ) : null}
-            <View style={lstyles.modalRow}>
-              <TouchableOpacity onPress={() => setRenameOpen(false)} activeOpacity={0.8} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={confirmRenameList} activeOpacity={0.85} disabled={!renameName.trim()}
-                style={[lstyles.modalSave, { opacity: renameName.trim() ? 1 : 0.5 }]}>
-                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.save', 'Enregistrer')}</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
-
-      {/* Partager ma liste */}
-      <Modal visible={shareModalOpen} transparent animationType="fade" onRequestClose={() => setShareModalOpen(false)}
-        onShow={() => setTimeout(() => shareInputRef.current?.focus(), 80)}>
-        <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setShareModalOpen(false)} />
-          <View style={lstyles.modalBox}>
-            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.shareTitle', 'Partager ma liste')}</TexteEquilibre>
-            <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</TexteEquilibre>
-            {!isLoggedIn && (
-              <TouchableOpacity activeOpacity={0.8} accessibilityRole="button"
-                onPress={() => { setShareModalOpen(false); setTimeout(() => DeviceEventEmitter.emit('OPEN_AUTH'), 350); }}
-                style={{ flexDirection:'row', alignItems:'center', backgroundColor:THEME.brandSoft, borderRadius:12, padding:12, marginBottom:12 }}>
-                <Ionicons name="information-circle-outline" size={18} color={THEME.brandDark} style={{ marginRight:8 }} />
-                <TexteEquilibre style={{ flex:1, fontSize: 13, color:THEME.brandDark, fontWeight:'600' }}>
-                  {t('listScreen.shareNeedsLogin', 'Connectez-vous pour pouvoir envoyer une demande de partage.')} {t('auth.loginBtn')}
-                </TexteEquilibre>
-              </TouchableOpacity>
-            )}
-            {shareModalOpen ? (
-            <TextInput
-              ref={shareInputRef}
-              key={`share-${shareInputKey}`}
-              defaultValue={shareInput}
-              onChangeText={onShareInputChange}
-              placeholder={t('listScreen.sharePlaceholder', 'email ou pseudo')}
-              placeholderTextColor={THEME.faint}
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="email-address"
-              returnKeyType="send"
-              onSubmitEditing={submitShareRequest}
-              style={[lstyles.input, { flex: 0 }]}
-            />
-            ) : null}
-            {isLoggedIn && shareSuggestions.length > 0 && (
-              <View style={lstyles.suggestBox}>
-                {shareSuggestions.map((u, i) => (
-                  <TouchableOpacity key={String(u.id ?? i)} onPress={() => pickShareUser(u)} activeOpacity={0.7}
-                    style={[lstyles.suggestRow, i < shareSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
-                    {u.profileImage
-                      ? <ImageCache source={{ uri: u.profileImage }} style={lstyles.suggestAvatar} />
-                      : <View style={[lstyles.suggestAvatar, { alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.brandSoft }]}>
-                          <Ionicons name="person" size={16} color={THEME.brandDark} />
-                        </View>}
-                    <View style={{ flex: 1, marginLeft: 12 }}>
-                      <Text style={{ fontSize: 14, fontWeight: '700', color: THEME.ink }} numberOfLines={1}>{u.display_name || u.firstName || u.username}</Text>
-                      <Text style={{ fontSize: 13, color: THEME.faint }} numberOfLines={1}>@{u.username}</Text>
-                    </View>
-                    <Ionicons name="add-circle-outline" size={20} color={THEME.brand} />
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-            <TouchableOpacity activeOpacity={0.9} disabled={shareBusy}
-              style={[lstyles.cta, { marginTop:12 }, shareBusy && { opacity:0.5 }]}
-              onPress={submitShareRequest}>
-              <Ionicons name="paper-plane-outline" size={18} color={MARCHE.surAccent} />
-              <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.sendRequest', 'Envoyer la demande')}</Text>
-            </TouchableOpacity>
-          </View>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      {/* Unit picker modal */}
-      <Modal visible={unitPickerId !== null} transparent animationType="fade" onRequestClose={() => setUnitPickerId(null)}>
-        <Pressable style={lstyles.modalBackdrop} onPress={() => setUnitPickerId(null)}>
-          <Pressable style={lstyles.modalBox} onPress={() => {}}>
-            <Text style={lstyles.modalTitle}>{t('listScreen.unit')}</Text>
-            <View style={lstyles.unitGrid}>
-              {['u','g','kg','mL','cL','L','mg'].map((u) => {
-                const current = items.find(i => i.id === unitPickerId)?.unit || 'u';
-                const active = current === u;
-                return (
-                  <Pressable
-                    key={u}
-                    onPress={() => { setUnit(unitPickerId, u); setUnitPickerId(null); }}
-                    style={[lstyles.unitOpt, active && lstyles.unitOptOn]}
-                  >
-                    <Text style={[lstyles.unitOptTxt, active && lstyles.unitOptTxtOn]} numberOfLines={1}>{u === 'u' ? t('listScreen.unitPiece', 'u') : u}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-            <View style={[lstyles.modalRow, { marginTop: 16 }]}>
-              <Pressable onPress={() => setUnitPickerId(null)} style={[lstyles.modalCancel, { flex: 1, marginRight: 0 }]}>
-                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
-              </Pressable>
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
-
-      <Modal visible={editVisible} transparent animationType="fade" onRequestClose={closeEdit}
-        onShow={() => setTimeout(() => editInputRef.current?.focus(), 80)}>
-        <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={closeEdit} />
-          <View style={lstyles.modalBox}>
-            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.editItem')}</TexteEquilibre>
-            {editVisible ? (
-            <TextInput
-              ref={editInputRef}
-              defaultValue={editText}
-              onChangeText={setEditText}
-              style={lstyles.modalInput}
-              autoCorrect={true}
-              spellCheck={true}
-              autoCapitalize="sentences"
-              keyboardType="default"
-              textContentType="none"
-              returnKeyType="done"
-              onSubmitEditing={saveEdit}
-            />
-            ) : null}
-            <View style={lstyles.modalRow}>
-              <Pressable onPress={closeEdit} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
-              </Pressable>
-              <Pressable onPress={saveEdit} style={lstyles.modalSave}>
-                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.save')}</Text>
-              </Pressable>
-            </View>
-            <Pressable onPress={deleteEditedItem} accessibilityRole="button"
-              style={{ marginTop:12, height:TAILLES.bouton, borderRadius:RAYON.bouton, flexDirection:'row', alignItems:'center', justifyContent:'center', backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput }}>
-              <Ionicons name="trash-outline" size={18} color={THEME.danger} />
-              <Text style={{ marginLeft:8, color:THEME.danger, ...TYPO.bouton }} numberOfLines={1}>{t('listScreen.deleteThisItem')}</Text>
-            </Pressable>
-          </View>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      {/* Scan : articles lus sur la photo, à cocher avant l'ajout */}
-      <Modal visible={scanArticles !== null} transparent animationType="fade" onRequestClose={() => setScanArticles(null)}>
-        <View style={lstyles.modalBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setScanArticles(null)} />
-          <View style={lstyles.modalBox}>
-            <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.scanFoundTitle')}</TexteEquilibre>
-            <ScrollView style={{ maxHeight: 360 }} keyboardShouldPersistTaps="handled">
-              {(scanArticles || []).map((a, i) => (
-                <Pressable key={a.key} accessibilityRole="checkbox" accessibilityState={{ checked: a.on }}
-                  onPress={() => setScanArticles(prev => (prev || []).map(x => x.key === a.key ? { ...x, on: !x.on } : x))}
-                  style={[{ flexDirection:'row', alignItems:'center', paddingVertical:12 }, i < scanArticles.length - 1 && { borderBottomWidth:1, borderBottomColor:THEME.border }]}>
-                  <Ionicons name={a.on ? 'checkbox' : 'square-outline'} size={22} color={a.on ? MARCHE.terra : THEME.faint} />
-                  <Text style={{ flex:1, marginLeft:12, fontSize:15, color:THEME.ink }} numberOfLines={2}>{a.name}</Text>
-                  <Text style={{ marginLeft:8, fontSize:14, fontWeight:'600', color:THEME.ink }}>
-                    {a.qty} {a.unit === 'u' ? t('listScreen.unitPiece', 'u') : a.unit}
-                  </Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-            <View style={lstyles.modalRow}>
-              <Pressable onPress={() => setScanArticles(null)} style={lstyles.modalCancel}>
-                <Text style={lstyles.modalCancelTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
-              </Pressable>
-              <Pressable onPress={ajouterScan} disabled={scanCoches.length === 0}
-                style={[lstyles.modalSave, { opacity: scanCoches.length > 0 ? 1 : 0.5 }]}>
-                <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.scanAdd', { count: scanCoches.length })}</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-
-      {/* Partage de listes : demandes reçues (Accepter, Refuser, Bloquer) et utilisateurs bloqués (Débloquer). */}
-      <DemandesPartageModale t={t} partage={partage} />
     </SafeAreaView>
     </KeyboardAvoidingView>
     </View>
   );
 }
 
-// État vide de Ma Liste : titre serif, beaucoup d'air, un bouton noir plein et
-// deux boutons blancs à contour (jetons de components/ui/marche.js).
-// Bouton micro posé dans le champ d'ajout (dictée), à droite en lecture gauche-droite.
-const natifStyles = creerStyles(() => ({
-  micBtn: { position: 'absolute', end: 6, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  micBtnOn: { backgroundColor: MARCHE.accent },
-}));
-
+// En-têtes de rayon (« Par rayon ») et prix estimé sous le bouton du bas.
 const rayonStyles = creerStyles(() => ({
   titre: { ...TYPO.boutonPetit, fontSize: 13, color: THEME.muted, letterSpacing: 0.4, textTransform: 'uppercase', marginTop: 20, marginBottom: 0, marginHorizontal: TAILLES.marge },
   prix: { marginTop: 8, textAlign: 'center', fontSize: 13, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },
-}));
-
-const videStyles = creerStyles(() => ({
-  zone: { flex: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge + 12, paddingVertical: 40 },
-  titre: { fontWeight: '700', fontSize: 24, color: MARCHE.ink, textAlign: 'center' },
-  texte: { fontSize: 15, lineHeight: 21, color: MARCHE.muted, textAlign: 'center', marginTop: 12, marginBottom: 24 },
-  bouton: {
-    height: TAILLES.bouton,
-    borderRadius: RAYON.bouton,
-    borderWidth: 1,
-    borderColor: MARCHE.borderInput,
-    backgroundColor: MARCHE.card,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    marginTop: 12,
-  },
-  boutonNoir: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir, marginTop: 0 },
-  boutonTxt: { ...TYPO.bouton, color: MARCHE.ink, marginLeft: 8 },
 }));

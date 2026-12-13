@@ -16,6 +16,7 @@ import {
   Vibration,
   Linking,
   Modal,
+  Animated,
   ImageBackground,
   Pressable,
   AppState,
@@ -85,6 +86,7 @@ import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 // Exercices tenus avec UN seul haltère : la charge n'est pas « par haltère ».
 const ONE_DUMBBELL = [
@@ -325,7 +327,7 @@ function Summary({ result, onClose, insets }) {
       <ScrollView
         contentContainerStyle={{
           paddingTop: insets.top + 32,
-          paddingHorizontal: 20,
+          paddingHorizontal: TAILLES.marge,
           paddingBottom: 24,
         }}
         showsVerticalScrollIndicator={false}
@@ -490,6 +492,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [picker, setPicker] = useState(false);
   const [summary, setSummary] = useState(null);
   const [confirm, setConfirm] = useState(null);
+  // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
+  // fermée sans trace, séries notées = « Quitter la séance ? »). Bilan affiché : fermer. Même geste sur la
+  // fenêtre de confirmation du web (vaut « fermer », comme le retour).
+  const quitRef = useRef(onClose);
+  const glisser = useGlisserPourFermer(() => quitRef.current());
+  const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
   /** Confirmation : fenêtre maison sur le web (Alert y est muet, window.confirm peut être bloqué). */
   const ask = (title, text, buttons = []) => {
     if (Platform.OS !== 'web') return askNative(title, text, buttons);
@@ -539,6 +547,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Records des séances d'avant, lus une fois par séance : record battu en direct (pastille et vibration).
   const prevRecs = useMemo(() => records(log, startedAt || Infinity), [log, startedAt]);
   const [recordAt, setRecordAt] = useState(0);
+  // Bas de l'en-tête de séance (mesuré) : la pastille « Nouveau record » se pose dessous, jamais sur la croix.
+  const [basEntete, setBasEntete] = useState(0);
   useEffect(() => {
     if (!recordAt) return undefined;
     const id = setTimeout(() => setRecordAt(0), 1500);
@@ -938,19 +948,41 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     ]);
   };
 
-  // Retour Android : séance commencée, on demande (réduire ou terminer) ; sinon la séance se réduit
-  // directement. Dans les deux cas la séance reste enregistrée sur l'appareil.
-  const onBack = () => {
-    if (!done || !cursor) {
+  // Croix, poignée du haut et retour Android. Aucune série notée : la séance est fermée et oubliée, sans
+  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : « Reprendre plus tard »
+  // (la séance reste enregistrée sur l'appareil), « Abandonner » (seul choix qui efface) ou « Annuler ».
+  const onQuit = () => {
+    Keyboard.dismiss();
+    if (summary || !active) {
       onClose();
       return;
     }
-    ask(t('muscu.seance_back_title'), t('muscu.seance_back_text'), [
-      { text: t('muscu.wk_cancel'), style: 'cancel' },
-      { text: t('muscu.wk_minimize'), onPress: onClose },
-      { text: t('muscu.wk_finish'), onPress: onFinish },
-    ]);
+    if (!done) {
+      setRest(null);
+      discard();
+      onClose();
+      return;
+    }
+    setMenu(null);
+    ask(
+      t('muscu.wk_quit_title', 'Quitter la séance ?'),
+      t('muscu.wk_quit_text', 'Vos séries notées sont gardées si vous reprenez plus tard.'),
+      [
+        { text: t('muscu.wk_cancel'), style: 'cancel' },
+        { text: t('muscu.wk_quit_later', 'Reprendre plus tard'), onPress: onClose },
+        {
+          text: t('muscu.wk_discard_ok'),
+          style: 'destructive',
+          onPress: () => {
+            setRest(null);
+            discard();
+            onClose();
+          },
+        },
+      ]
+    );
   };
+  quitRef.current = onQuit;
 
   const openPlayer = () => {
     setRest(null);
@@ -961,9 +993,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   if (summary)
     return (
       <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
-        <View style={s.screen}>
+        <Animated.View style={[s.screen, glisser.style]}>
           <Summary result={summary} onClose={onClose} insets={insets} />
-        </View>
+          <ZoneFermer
+            glisser={glisser}
+            label={t('common.close')}
+            style={[s.zoneResume, { top: insets.top + 4 }]}
+          />
+        </Animated.View>
       </Modal>
     );
   if (!active) return null;
@@ -1015,11 +1052,19 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       : '';
 
   return (
-    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
-      <View style={s.screen}>
+    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onQuit}>
+      <Animated.View style={[s.screen, glisser.style]}>
+        <ZoneFermer
+          glisser={glisser}
+          label={t('common.close')}
+          style={[s.zoneHaut, { paddingTop: insets.top + 4 }]}
+        />
         {/* En-tête : fermer, progression par exercice, musique, menu */}
-        <View style={[s.header, { paddingTop: insets.top + 10 }]}>
-          <IconBtn name="close" onPress={onClose} label={t('muscu.wk_minimize')} size={34} />
+        <View
+          style={s.header}
+          onLayout={(e) => setBasEntete(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
+        >
+          <IconBtn name="close" onPress={onQuit} label={t('common.close')} size={34} />
           <View style={s.headBars}>
             <ProgressSegments total={Math.max(1, exCount)} current={vcur ? vcur.i + 1 : exCount} />
           </View>
@@ -1251,7 +1296,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         </ScrollView>
 
         {recordAt ? (
-          <View pointerEvents="none" style={[s.recWrap, { top: insets.top + 60 }]}>
+          <View pointerEvents="none" style={[s.recWrap, { top: Math.max(insets.top + 60, basEntete + 8) }]}>
             <View style={s.recBadge} accessibilityLiveRegion="polite">
               <Ionicons name="trophy" size={16} color={A.ink} />
               <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
@@ -1391,11 +1436,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         <Modal
           visible={!!confirm}
           transparent
+          statusBarTranslucent
           animationType="fade"
           onRequestClose={() => setConfirm(null)}
         >
           <View style={s.cfBack}>
-            <View style={s.cfBox}>
+            <Animated.View style={[s.cfBox, glisserConfirm.style]}>
+              <ZoneFermer glisser={glisserConfirm} label={t('common.close')} style={s.cfZone} />
               <TexteEquilibre style={s.cfTitle}>{confirm ? confirm.title : ''}</TexteEquilibre>
               <TexteEquilibre style={s.cfText}>{confirm ? confirm.text : ''}</TexteEquilibre>
               <View style={s.cfBtns}>
@@ -1418,7 +1465,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </Pressable>
                 ))}
               </View>
-            </View>
+            </Animated.View>
           </View>
         </Modal>
 
@@ -1456,7 +1503,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             }}
           />
         ) : null}
-      </View>
+      </Animated.View>
     </Modal>
   );
 }
@@ -1508,7 +1555,7 @@ const s = creerStyles(() => ({
   repBtnTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   doneHi: { backgroundColor: A.greenMid },
   tempo: { marginTop: -4, marginBottom: ESPACE.m },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
   content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: ESPACE.xl },
@@ -1625,9 +1672,22 @@ const s = creerStyles(() => ({
     padding: ESPACE.xl,
   },
   cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
+  // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
+  cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
+  // Poignée en haut de la séance : à la place des 10 pt au-dessus de l'en-tête (même hauteur au total).
+  zoneHaut: { minHeight: 0, paddingBottom: 2 },
+  // Poignée du bilan : posée dans l'espace vide au-dessus du titre, au centre.
+  zoneResume: { position: 'absolute', left: 72, right: 72 },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
-  cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 20 },
+  // Trois choix (« Quitter la séance ? ») : les boutons passent à la ligne plutôt que de déborder.
+  cfBtns: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+    rowGap: ESPACE.s,
+  },
   cfBtn: {
     height: TAILLES.boutonPetit,
     justifyContent: 'center',

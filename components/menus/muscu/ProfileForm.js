@@ -27,7 +27,7 @@ import {
   DUMBBELL_TYPES,
   defaultHome,
   loads,
-  bestTrainingHours,
+  trainingHourChoices,
   sleepDuration,
   maxConsecutive,
   ownedAt,
@@ -325,6 +325,7 @@ const YouFields = ({ v, onPatch, t }) => {
             min={14}
             max={100}
             required
+            placeholder={t('muscu.pf_agePlaceholder', 'ex. 30')}
             onCommit={(n) => onPatch({ age: n })}
           />
         </View>
@@ -335,6 +336,7 @@ const YouFields = ({ v, onPatch, t }) => {
             min={120}
             max={230}
             required
+            placeholder={t('muscu.pf_heightPlaceholder', 'ex. 175 cm')}
             onCommit={(n) => onPatch({ heightCm: n })}
           />
         </View>
@@ -348,6 +350,7 @@ const YouFields = ({ v, onPatch, t }) => {
             max={300}
             decimals
             required
+            placeholder={t('muscu.pf_weightPlaceholder', 'ex. 70 kg')}
             onCommit={(n) =>
               (v.weights || []).length && mu && mu.addWeighIn
                 ? mu.addWeighIn(n)
@@ -729,13 +732,9 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
     </Hint>
   ) : null;
   const hasWork = v.workStart != null && v.workEnd != null;
-  const best = bestTrainingHours({
-    wakeHour: v.wakeHour,
-    sleepHour: v.sleepHour,
-    workStart: v.workStart,
-    workEnd: v.workEnd,
-    trainMin: v.trainMin,
-  });
+  // Meilleurs moments + horaire actuel (toujours visible et coché) ; « au pic de votre forme » seulement
+  // quand la journée (réveil, coucher, travail) a été renseignée.
+  const { known: rythmeConnu, best: meilleurs, choices: best } = trainingHourChoices(v);
   return (
     <>
       {showWeek ? (
@@ -788,7 +787,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
               min={4}
               max={12}
               format={h2}
-              onChange={(n) => onPatch({ wakeHour: n })}
+              onChange={(n) => onPatch({ wakeHour: n, rhythmSet: true })}
               label={t('muscu.wakeHour')}
             />
           </LineRow>
@@ -798,7 +797,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
               min={0}
               max={23}
               format={h2}
-              onChange={(n) => onPatch({ sleepHour: n })}
+              onChange={(n) => onPatch({ sleepHour: n, rhythmSet: true })}
               label={t('muscu.pf2_sleepHour')}
             />
           </LineRow>
@@ -819,7 +818,9 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                 on={hasWork}
                 onPress={() =>
                   onPatch(
-                    hasWork ? { workStart: null, workEnd: null } : { workStart: 9, workEnd: 18 }
+                    hasWork
+                      ? { workStart: null, workEnd: null, rhythmSet: true }
+                      : { workStart: 9, workEnd: 18, rhythmSet: true }
                   )
                 }
               />
@@ -833,7 +834,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                   min={0}
                   max={23}
                   format={h2}
-                  onChange={(n) => onPatch({ workStart: n })}
+                  onChange={(n) => onPatch({ workStart: n, rhythmSet: true })}
                   label={t('muscu.pf2_workStart')}
                 />
               </LineRow>
@@ -843,7 +844,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                   min={0}
                   max={23}
                   format={h2}
-                  onChange={(n) => onPatch({ workEnd: n })}
+                  onChange={(n) => onPatch({ workEnd: n, rhythmSet: true })}
                   label={t('muscu.pf2_workEnd')}
                 />
               </LineRow>
@@ -855,8 +856,12 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
 
       {showWeek && week.length ? (
         <>
-          <Label>{t('muscu.pf2_best')}</Label>
-          {best.length ? (
+          <Label>
+            {rythmeConnu
+              ? t('muscu.pf2_best')
+              : t('muscu.pf2_bestNeutral', 'Horaires proposés pour vos séances')}
+          </Label>
+          {meilleurs.length ? (
             <>
               {best.map((b) => {
                 const on = v.trainHour === b.hour;
@@ -876,7 +881,14 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                       style={{ marginRight: ESPACE.s }}
                     />
                     <Text style={[s.bestTxt, on && { color: MARCHE.surAccent }]}>
-                      {t(`muscu.pf2_why_${b.why}`, { h: h2(b.hour) })}
+                      {b.why === 'neutre'
+                        ? h2(b.hour)
+                        : b.why === 'actuel'
+                          ? t('muscu.pf2_why_actuel', {
+                              h: h2(b.hour),
+                              defaultValue: '{{h}}, votre horaire actuel',
+                            })
+                          : t(`muscu.pf2_why_${b.why}`, { h: h2(b.hour) })}
                     </Text>
                   </TouchableOpacity>
                 );

@@ -1,0 +1,10 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "グループ化しない"
+  },
+  "accueil": {
+    "articlesAAcheter": "購入する商品 {{count}} 点",
+    "articlesAAcheter_one": "購入する商品 {{count}} 点",
+    "articlesAAcheter_other": "購入する商品 {{count}} 点"
+  }
+}

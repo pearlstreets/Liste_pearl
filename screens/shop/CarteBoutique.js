@@ -1,0 +1,176 @@
+// Carte d'une boutique, partagée par Boutiques et Comparer : vignette, nom,
+// adresse, cœur favori, nombre de produits, modes de réception, minimum de
+// commande et frais. Une donnée inconnue n'est jamais affichée (pas de
+// « 0 € », pas de mode supposé).
+// Infos réelles (minimum, modes) : /users/company/<id>/details, lues au plus
+// 4 à la fois et gardées 5 minutes (lireInfosBoutiqueMemo, useInfosCartesBoutiques).
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import ImageCache from '../../components/ui/ImageCache';
+import { useTranslation } from 'react-i18next';
+import { Ionicons } from '../../components/ui/IoniconsSens';
+import { RAYON, TAILLES } from '../../components/ui/marche';
+import { THEME } from '../../components/commun/theme';
+import { creerStyles } from '../../components/ui/apparence';
+import { getShopDetails } from '../../services/shops';
+import { lireInfosBoutique } from '../cart/parcours/logique';
+import { avecConcurrence } from '../../lib/limiteConcurrence';
+
+const INFOS_DUREE_MS = 5 * 60 * 1000;
+const _infosBoutiques = new Map(); // id -> { at, info }
+
+/** Infos réelles d'une boutique (minimum, modes), gardées 5 minutes. Rejette si illisible. */
+export async function lireInfosBoutiqueMemo(id) {
+  const cle = String(id);
+  const deja = _infosBoutiques.get(cle);
+  if (deja && Date.now() - deja.at < INFOS_DUREE_MS) return deja.info;
+  const info = lireInfosBoutique(await getShopDetails(cle));
+  _infosBoutiques.set(cle, { at: Date.now(), info });
+  return info;
+}
+
+/** Infos déjà connues (même anciennes), sans réseau. */
+function infosConnues(ids) {
+  const out = {};
+  (ids || []).forEach((id) => {
+    const e = _infosBoutiques.get(String(id));
+    if (e && e.info) out[String(id)] = e.info;
+  });
+  return out;
+}
+
+/**
+ * { [id]: infos } des boutiques demandées, lues quand `actif` (segment visible).
+ * Chaque id n'est lu qu'une fois par montage ; aucune mise à jour après démontage.
+ */
+export function useInfosCartesBoutiques(ids, actif = true) {
+  const cle = (Array.isArray(ids) ? ids : []).filter((id) => id != null && id !== '').map(String).join(',');
+  const [infos, setInfos] = React.useState(() => infosConnues(cle ? cle.split(',') : []));
+  const demandes = React.useRef(new Set());
+  // Monté : une lecture lancée par un rendu précédent arrive quand même (la
+  // liste des ids grandit au défilement), jamais après le démontage.
+  const monte = React.useRef(true);
+  React.useEffect(() => { monte.current = true; return () => { monte.current = false; }; }, []);
+  React.useEffect(() => {
+    if (!actif || !cle) return;
+    const aLire = cle.split(',').filter((id) => !demandes.current.has(id));
+    if (!aLire.length) return;
+    aLire.forEach((id) => demandes.current.add(id));
+    avecConcurrence(aLire, 4, async (id) => {
+      let info = null;
+      try { info = await lireInfosBoutiqueMemo(id); } catch { info = null; }
+      // Lecture ratée : l'id pourra être redemandé plus tard.
+      if (!info) { demandes.current.delete(id); return null; }
+      if (monte.current) setInfos((prev) => (prev[id] === info ? prev : { ...prev, [id]: info }));
+      return info;
+    });
+  }, [actif, cle]);
+  return infos;
+}
+
+/**
+ * nom, image, adresse : la boutique. nbProduits : badge (masqué si null).
+ * favori, onFavori : cœur (masqué sans onFavori). onPress : carte touchable.
+ * gauche : élément posé avant la vignette (case à cocher de Comparer).
+ * infos : réponse de lireInfosBoutique (modes, minimum), null = inconnues.
+ * montrerModes / montrerMinimum : afficher ces infos quand elles sont connues.
+ * ligneFrais : texte de frais (Comparer, livraison), masqué si vide.
+ * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
+ * taille : côté de la vignette.
+ */
+export default function CarteBoutique({
+  nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
+  infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
+  taille = 64, chevron = false, fmtPrice, style,
+}) {
+  const { t } = useTranslation();
+  const modes = [];
+  if (montrerModes && infos) {
+    if (infos.retraitPossible === true) modes.push({ cle: 'collect', icone: 'bag-handle-outline', libelle: t('productsScreen.clickAndCollect') });
+    if (infos.livraisonPossible === true) modes.push({ cle: 'delivery', icone: 'bicycle-outline', libelle: t('productsScreen.delivery') });
+  }
+  const minimum = montrerMinimum && infos && Number(infos.minimum) > 0 && typeof fmtPrice === 'function'
+    ? t('commande.minimumCourt', { montant: fmtPrice(infos.minimum) }) : '';
+  const vignette = { width: taille, height: taille, borderRadius: taille >= 56 ? 12 : 10 };
+
+  const corps = (
+    <>
+      {gauche ? <View style={st.gauche}>{gauche}</View> : null}
+      <View style={[st.vignette, vignette]}>
+        {image ? (
+          <ImageCache source={{ uri: image }} style={st.image} resizeMode="cover" />
+        ) : (
+          <Ionicons name="storefront" size={Math.round(taille * 0.46)} color={THEME.brand} />
+        )}
+      </View>
+      <View style={st.texte}>
+        <Text style={st.nom} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
+        {adresse ? <Text style={st.adresse} numberOfLines={1}>{adresse}</Text> : null}
+        <View style={st.meta}>
+          {nbProduits != null ? (
+            <View style={st.badge}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
+          ) : null}
+          {modes.map((m) => (
+            <View key={m.cle} style={st.puce}>
+              <Ionicons name={m.icone} size={12} color={THEME.muted} />
+              <Text style={st.puceTxt} numberOfLines={1}>{m.libelle}</Text>
+            </View>
+          ))}
+          {minimum ? <View style={st.puce}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
+        </View>
+        {ligneFrais ? (
+          <View style={st.frais}>
+            <Ionicons name="bicycle-outline" size={14} color={THEME.muted} />
+            <Text style={st.fraisTxt} numberOfLines={2}>{ligneFrais}</Text>
+          </View>
+        ) : null}
+      </View>
+      {chevron && onPress ? <Ionicons name="chevron-forward" size={18} color={THEME.faint} style={st.chevron} /> : null}
+    </>
+  );
+
+  return (
+    <View style={[enCarte ? st.carte : st.entete, style]}>
+      {onPress ? (
+        <TouchableOpacity activeOpacity={0.9} style={st.zone} onPress={onPress} accessibilityRole="button" accessibilityLabel={nom}>
+          {corps}
+        </TouchableOpacity>
+      ) : (
+        <View style={st.zone}>{corps}</View>
+      )}
+      {/* Cœur : frère de la zone touchable (jamais un touchable dans un autre, iOS). */}
+      {onFavori ? (
+        <TouchableOpacity activeOpacity={0.8} onPress={onFavori}
+          style={[st.coeur, favori && st.coeurOn]}
+          accessibilityRole="button" accessibilityState={{ selected: !!favori }} accessibilityLabel={`${t('tabs.favorites')} ${nom || ''}`}
+          hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+          <Ionicons name={favori ? 'heart' : 'heart-outline'} size={17} color={favori ? THEME.terra : THEME.muted} />
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
+const st = creerStyles(() => ({
+  carte: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  entete: { flexDirection: 'row', alignItems: 'center' },
+  zone: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  gauche: { marginRight: 12, flexShrink: 0 },
+  vignette: { flexShrink: 0, overflow: 'hidden', backgroundColor: THEME.brandSoft, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  image: { width: '100%', height: '100%' },
+  texte: { flex: 1, minWidth: 0 },
+  nom: { fontSize: 16, fontWeight: '600', color: THEME.ink },
+  adresse: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '400' },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6 },
+  badge: { flexShrink: 1, backgroundColor: THEME.terraSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, marginRight: 6, marginTop: 2 },
+  badgeTxt: { color: THEME.terraDark, fontSize: 12, fontWeight: '600' },
+  puce: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.subtle, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 4, marginRight: 6, marginTop: 2, flexShrink: 1 },
+  puceTxt: { fontSize: 12, color: THEME.muted, marginLeft: 4, fontWeight: '600', flexShrink: 1 },
+  sansIcone: { marginLeft: 0 },
+  frais: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  fraisTxt: { fontSize: 13, color: THEME.muted, fontWeight: '600', marginLeft: 4, flexShrink: 1 },
+  chevron: { marginLeft: 8 },
+  coeur: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, marginLeft: 12, alignSelf: 'flex-start' },
+  coeurOn: { borderColor: THEME.terra, backgroundColor: THEME.terraSoft },
+}));
+

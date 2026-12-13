@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "هل تريدون مغادرة الحصة؟",
+      "wk_quit_text": "تُحفظ المجموعات التي سجلتموها إذا استأنفتم لاحقًا.",
+      "wk_quit_later": "استأنفوا لاحقًا",
+      "pf2_bestNeutral": "أوقات مقترحة لحصصكم",
+      "pf2_why_actuel": "{{h}}، موعدكم الحالي",
+      "pf_agePlaceholder": "مثال: 30",
+      "pf_heightPlaceholder": "مثال: 175 سم",
+      "pf_weightPlaceholder": "مثال: 70 كغ",
+      "av_st_weightNone": "أضيفوا وزنكم لمتابعة تطوره."
+    }
+  }
+}

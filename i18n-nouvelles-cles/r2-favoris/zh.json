@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "位置权限被拒绝",
+    "localisationRefuseeTexte": "请在“设置”中开启，以查看附近的商店。",
+    "plusTard": "稍后",
+    "ouvrirReglages": "打开设置",
+    "positionIntrouvableTitre": "无法获取位置",
+    "positionIntrouvableTexte": "无法读取您的位置，请稍后再试。",
+    "produitTrouve": "有售：{{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "点按商店的爱心，即可在这里找到它。",
+    "voirBoutiques": "查看商店",
+    "retirerBoutique": "将{{boutique}}从收藏中移除",
+    "horsLigneTitre": "暂时离线",
+    "horsLigneAide": "重新上线后会再次显示在这里。",
+    "aucunProduitAide": "点按商品的爱心，即可在这里找到它。"
+  }
+}

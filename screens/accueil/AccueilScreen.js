@@ -16,7 +16,8 @@ import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../../components/ui/IoniconsSens';
 import { T } from '../../components/menus/theme';
-import { Carte, Bouton, EtatVide, SqueletteLignes } from '../../components/menus/ui';
+import { Carte, Bouton, EtatVide } from '../../components/menus/ui';
+import { SqueletteCorpsAccueil } from '../../components/ui/squelettes/SqueletteDemarrage';
 import { TAILLES, TYPO, ESPACE, RAYON } from '../../components/ui/marche';
 import { creerStyles } from '../../components/ui/apparence';
 import RechercheGlobale from '../../components/RechercheGlobale';
@@ -237,7 +238,8 @@ export default function AccueilScreen() {
           </Text>
         </TouchableOpacity>
 
-        {!pret ? <SqueletteLignes nombre={3} hauteur={72} /> : null}
+        {/* Même squelette que celui du démarrage (cartes grises, même pulsation) : rien ne bouge. */}
+        {!pret ? <SqueletteCorpsAccueil /> : null}
 
         {commande ? (
           <Carte>
@@ -317,7 +319,8 @@ export default function AccueilScreen() {
                   {t('accueil.reprendreListe')}
                 </Text>
                 <Text style={s.detail} numberOfLines={1}>
-                  {t('counts.items', { count: donnees.restants })}
+                  {/* Articles pas encore barrés : « 5 articles à acheter » (la liste peut en compter plus). */}
+                  {t('accueil.articlesAAcheter', { count: donnees.restants, defaultValue_one: '{{count}} article à acheter', defaultValue_other: '{{count}} articles à acheter' })}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={T.ink} />

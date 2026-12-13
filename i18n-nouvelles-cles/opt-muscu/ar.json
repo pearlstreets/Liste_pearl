@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "عرض التمارين ({{n}})",
+      "hero_hideExercises": "إخفاء التمارين",
+      "hero_backToday": "العودة إلى اليوم",
+      "hero_noProgramSub": "ثلاثة أسئلة وبرنامجك جاهز.",
+      "hero_walk": "المشي",
+      "hero_customTitle": "إنشاء حصة مخصصة",
+      "hero_customSub": "قل ما تريد ونحن نحضّر الحصة",
+      "hero_nutritionTitle": "تغذية اليوم",
+      "hero_nutritionSub": "السعرات والبروتين والوجبات",
+      "set_grpPersons": "الأشخاص المتابَعون",
+      "set_addPersonSub": "تابع تمارين شخص قريب منك"
+    }
+  }
+}

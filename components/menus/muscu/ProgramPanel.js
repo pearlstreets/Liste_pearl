@@ -5,7 +5,7 @@
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Stepper } from '../ui';
+import { Stepper, GhostButton } from '../ui';
 import { useMuscu } from './MuscuContext';
 import {
   Card,
@@ -20,6 +20,8 @@ import {
   ask,
 } from './kit';
 import ExercisePicker from './ExercisePicker';
+import MaterielManquant, { useSportPrefs } from './MaterielManquant';
+import { materielManquant } from '../../../lib/menus/sport';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
 import {
@@ -79,6 +81,7 @@ export default function ProgramPanel() {
     lang,
     log,
     today,
+    adaptDay,
   } = useMuscu();
   // Dernier programme, lu par la confirmation de retrait (répondue plus tard).
   const progRef = useRef(program);
@@ -92,6 +95,20 @@ export default function ProgramPanel() {
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
   const [openW, setOpenW] = useState(null);
+  // Matériel manquant (aussi dans les réglages) : nombre affiché sur le lien, détail dans une feuille.
+  const [sport] = useSportPrefs();
+  const [materielOpen, setMaterielOpen] = useState(false);
+  const nbManquants = useMemo(() => {
+    try {
+      return materielManquant({
+        place: profile && profile.place,
+        home: profile && profile.home,
+        souhaite: sport && sport.souhaite,
+      }).length;
+    } catch {
+      return 0;
+    }
+  }, [profile, sport]);
 
   const confirmRegenerate = useCallback(() => {
     ask(t('muscu.pg_regenTitle'), t('muscu.pg_regenText'), [
@@ -132,11 +149,9 @@ export default function ProgramPanel() {
     const sorted = Object.keys(plan)
       .map(Number)
       .sort((a, b) => a - b);
-    // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui.
-    const upcoming = [
-      ...sorted.filter((w) => w >= todayIdx),
-      ...sorted.filter((w) => w < todayIdx),
-    ].filter((w) => !doneIdx[w]);
+    // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui. Un jour passé sans séance
+    // faite est « Séance non faite », comme sur Aujourd'hui, jamais « Prochaine ».
+    const upcoming = sorted.filter((w) => w >= todayIdx && !doneIdx[w]);
     return Array.from({ length: 7 }, (_, w) => {
       const when = whenOf(w);
       const label = when.toLocaleDateString(lang, { weekday: 'short' }).replace('.', '');
@@ -148,6 +163,7 @@ export default function ProgramPanel() {
         label: label.charAt(0).toUpperCase() + label.slice(1),
         day: faitDay || plan[w] || null,
         done: !!fait,
+        missed: !fait && w < todayIdx && !!plan[w],
         order: n >= 0 ? n : 99,
       };
     });
@@ -236,9 +252,20 @@ export default function ProgramPanel() {
     picker && picker !== 'browse' ? program.days.find((d) => d.id === picker) : null;
 
   // Ligne dépliée : celle choisie, sinon la séance d'aujourd'hui, sinon la prochaine à venir.
-  const nextRow = week.filter((r) => r.day).sort((a, b) => a.order - b.order)[0];
+  const nextRow = week.filter((r) => r.day && r.order < 99).sort((a, b) => a.order - b.order)[0];
   const todayRow = week[todayIdx];
-  const autoOpen = todayRow && todayRow.day ? todayIdx : nextRow ? nextRow.w : null;
+  const missedRow = week.find((r) => r.missed);
+  const autoOpen =
+    todayRow && todayRow.day
+      ? todayIdx
+      : nextRow
+        ? nextRow.w
+        : missedRow
+          ? missedRow.w
+          : null;
+  // Séance de la semaine telle qu'elle sera faite (semaine de montée ou allégée : séries ajustées), comme sur
+  // Aujourd'hui ; en modification, la séance du programme elle-même (c'est elle que l'on change).
+  const shownDay = (d) => (editing || !d ? d : adaptDay(d) || d);
   const openIdx = openW === null ? autoOpen : openW;
 
   return (
@@ -250,7 +277,7 @@ export default function ProgramPanel() {
         {week.map((r) => {
           const open = r.day && r.w === openIdx;
           if (open) {
-            const day = r.day;
+            const day = shownDay(r.day);
             const isToday = r.w === todayIdx;
             return (
               <View key={r.w} style={s.openCard}>
@@ -271,7 +298,9 @@ export default function ProgramPanel() {
                         ? t('muscu.v2_today')
                         : r === nextRow
                           ? t('muscu.av_pg_next')
-                          : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                          : r.missed
+                            ? t('muscu.wk_missed')
+                            : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -335,7 +364,9 @@ export default function ProgramPanel() {
                 </View>
               ) : null}
               {r.day ? (
-                <Text style={s.dyMin}>{t('muscu.pg_minutes', { n: estimateMinutes(r.day) })}</Text>
+                <Text style={s.dyMin}>
+                  {t('muscu.pg_minutes', { n: estimateMinutes(shownDay(r.day)) })}
+                </Text>
               ) : null}
             </Row>
           );
@@ -349,9 +380,41 @@ export default function ProgramPanel() {
             onPress={() => setEditing((v) => !v)}
           />
         ) : null}
-        <TextLink label={t('muscu.pg_regenerate')} onPress={confirmRegenerate} />
-        <TextLink label={t('muscu.pg_library')} onPress={() => setPicker('browse')} />
+        <GhostButton
+          label={t('muscu.pg_library')}
+          icon="search"
+          onPress={() => setPicker('browse')}
+        />
+        {nbManquants > 0 ? (
+          <GhostButton
+            label={t('muscu.pg_materielManquant', {
+              n: nbManquants,
+              defaultValue: 'Matériel manquant ({{n}})',
+            })}
+            icon="cart-outline"
+            onPress={() => setMaterielOpen(true)}
+          />
+        ) : null}
+        <GhostButton
+          label={t('muscu.pg_regenerate')}
+          icon="refresh"
+          danger
+          onPress={confirmRegenerate}
+        />
       </View>
+
+      <Sheet
+        visible={materielOpen}
+        onClose={() => setMaterielOpen(false)}
+        title={t('muscu.pg_materielTitre', 'Matériel manquant')}
+        full
+      >
+        {materielOpen ? (
+          <View style={{ paddingBottom: 24 }}>
+            <MaterielManquant profile={profile} t={t} />
+          </View>
+        ) : null}
+      </Sheet>
 
       <Sheet
         visible={!!editItem}
@@ -567,7 +630,14 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.s,
   },
   addTxt: { ...TYPO.boutonPetit, color: A.greenText, marginLeft: ESPACE.s },
-  links: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.xl },
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    columnGap: ESPACE.l,
+    marginTop: ESPACE.xl,
+  },
   emptyCard: { alignItems: 'center', paddingVertical: ESPACE.xxl, paddingHorizontal: ESPACE.xl },
   emptyTitle: { ...TYPE.h2, textAlign: 'center' },
   emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.xl },

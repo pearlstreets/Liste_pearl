@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Posizione negata",
+    "localisationRefuseeTexte": "La attivi nelle Impostazioni per vedere i negozi più vicini.",
+    "plusTard": "Più tardi",
+    "ouvrirReglages": "Apri Impostazioni",
+    "positionIntrouvableTitre": "Posizione non disponibile",
+    "positionIntrouvableTexte": "Non è stato possibile leggere la Sua posizione. Riprovi tra un istante.",
+    "produitTrouve": "Propone: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Tocchi il cuore di un negozio per ritrovarlo qui.",
+    "voirBoutiques": "Vedi i negozi",
+    "retirerBoutique": "Rimuovi {{boutique}} dai preferiti",
+    "horsLigneTitre": "Offline per il momento",
+    "horsLigneAide": "Torneranno qui non appena saranno di nuovo online.",
+    "aucunProduitAide": "Tocchi il cuore di un prodotto per ritrovarlo qui."
+  }
+}

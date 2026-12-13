@@ -8,7 +8,8 @@
     "shops": "ร้านค้า",
     "menus": "เมนู",
     "acheter": "ซื้อ",
-    "accueil": "หน้าแรก"
+    "accueil": "หน้าแรก",
+    "muscu": "ฟิตเนส"
   },
   "acheter": {
     "comparer": "เปรียบเทียบ"
@@ -99,7 +100,24 @@
       "riz": "ข้าวสาร",
       "fruits": "ผลไม้",
       "legumes": "ผัก"
-    }
+    },
+    "quantite": "จำนวน",
+    "plusDOptions": "ตัวเลือกเพิ่มเติม",
+    "finSelection": "เสร็จ",
+    "selectionner": "เลือก",
+    "synchro_envoi": "กำลังซิงค์…",
+    "synchro_ok": "บันทึกในบัญชีของคุณแล้ว",
+    "synchro_erreur": "ออฟไลน์ บันทึกไว้ในเครื่อง",
+    "supprimes": "ลบ {{count}} รายการแล้ว",
+    "supprimes_zero": "ลบ {{count}} รายการแล้ว",
+    "supprimes_one": "ลบ {{count}} รายการแล้ว",
+    "supprimes_two": "ลบ {{count}} รายการแล้ว",
+    "supprimes_few": "ลบ {{count}} รายการแล้ว",
+    "supprimes_many": "ลบ {{count}} รายการแล้ว",
+    "supprimes_other": "ลบ {{count}} รายการแล้ว",
+    "sectionAchetes": "ซื้อแล้ว",
+    "comparerSelection": "เปรียบเทียบที่เลือก",
+    "selectionAide": "แตะรายการเพื่อเลือก"
   },
   "productsScreen": {
     "clickAndCollect": "คลิกและรับสินค้า",
@@ -138,12 +156,15 @@
     "searchToPriceShop": "ค้นหาสินค้าเพื่อดูราคา",
     "shopUnit": "ร้าน",
     "shopUnitPlural": "ร้าน",
-    "defaultProducts": "เพิ่มสินค้าลงในรายการของฉัน แล้วแตะ \"เปรียบเทียบรายการของฉัน\" เพื่อดูผลลัพธ์ที่นี่",
+    "defaultProducts": "เพิ่มสินค้าในรายการของฉันเพื่อดูราคาที่ดีที่สุดที่นี่",
     "addProduct": "เพิ่มสินค้า",
     "addFromList": "เพิ่มสินค้าลงในรายการของฉัน",
-    "addFromListSub": "จากนั้นแตะ \"เปรียบเทียบรายการของฉัน\"",
+    "addFromListSub": "ราคาที่ดีที่สุดจะแสดงที่นี่",
     "clearConfirmMsg": "ล้างการเปรียบเทียบปัจจุบันหรือไม่ สินค้าที่เลือกไว้จะถูกนำออก",
-    "feesAtCart": "ค่าบริการจะคำนวณในตะกร้า"
+    "feesAtCart": "ค่าบริการจะคำนวณในตะกร้า",
+    "options": "ตัวเลือก",
+    "voirTout": "ดูทั้งหมด",
+    "viderSelection": "ล้างรายการที่เลือก"
   },
   "searchPopup": {
     "header": "คุณต้องการอะไร?",
@@ -212,7 +233,17 @@
     "outOfZone": "นอกพื้นที่จัดส่ง",
     "nearMe": "ใกล้ฉัน",
     "openNowFilter": "เปิดอยู่ตอนนี้",
-    "searching": "กำลังค้นหา"
+    "searching": "กำลังค้นหา",
+    "parcourirRayons": "เลือกดูตามแผนก",
+    "openUntilMidnight": "เปิดถึงเที่ยงคืน",
+    "prixSurDemande": "สอบถามราคา",
+    "localisationRefuseeTitre": "ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่ง",
+    "localisationRefuseeTexte": "โปรดเปิดในการตั้งค่าเพื่อดูร้านค้าที่ใกล้ที่สุด",
+    "plusTard": "ภายหลัง",
+    "ouvrirReglages": "เปิดการตั้งค่า",
+    "positionIntrouvableTitre": "ไม่พบตำแหน่ง",
+    "positionIntrouvableTexte": "ไม่สามารถอ่านตำแหน่งของคุณได้ โปรดลองอีกครั้งในอีกสักครู่",
+    "produitTrouve": "มีจำหน่าย: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -236,7 +267,15 @@
     "searchProductPlaceholder": "ค้นหาสินค้า...",
     "noFavProducts": "ไม่มีสินค้าที่ชื่นชอบ",
     "addProductHint": "แตะรูปหัวใจบนสินค้าเพื่อเพิ่ม",
-    "addFromBuy": "เพิ่มได้จากแท็บ ซื้อ"
+    "addFromBuy": "เพิ่มได้จากแท็บ ซื้อ",
+    "introuvablesTitre": "รายการโปรดที่ไม่มีขายใกล้คุณแล้ว",
+    "introuvablesAide": "ร้านใกล้เคียงไม่มีจำหน่ายแล้ว ลบออกได้ที่นี่หากต้องการ",
+    "aucuneBoutiqueAide": "แตะหัวใจของร้านค้าเพื่อให้แสดงที่นี่",
+    "voirBoutiques": "ดูร้านค้า",
+    "retirerBoutique": "นำ {{boutique}} ออกจากรายการโปรด",
+    "horsLigneTitre": "ออฟไลน์ชั่วคราว",
+    "horsLigneAide": "จะกลับมาแสดงที่นี่ทันทีที่ออนไลน์อีกครั้ง",
+    "aucunProduitAide": "แตะหัวใจของสินค้าเพื่อให้แสดงที่นี่"
   },
   "profile": {
     "guestTitle": "คุณยังไม่ได้เข้าสู่ระบบ",
@@ -399,7 +438,19 @@
     "apparenceClair": "สว่าง",
     "apparenceSombre": "มืด",
     "mealSportSettings": "การตั้งค่ามื้ออาหารและการออกกำลังกาย",
-    "mealSportSettingsHint": "ครัวเรือน มื้ออาหาร รูปแบบการกิน การแจ้งเตือน และการฝึก"
+    "mealSportSettingsHint": "ครัวเรือน มื้ออาหาร รูปแบบการกิน การแจ้งเตือน และการฝึก",
+    "groupeCompte": "บัญชีของฉัน",
+    "groupeListes": "รายการของฉัน",
+    "pearlOneMembre": "สมาชิก",
+    "cagnotte": "ยอดเงินของฉัน",
+    "chargementErreur": "ไม่สามารถโหลดโปรไฟล์ของคุณได้ โปรดตรวจสอบการเชื่อมต่อ",
+    "addrChargementErreur": "ไม่สามารถโหลดที่อยู่ของคุณได้ โปรดตรวจสอบการเชื่อมต่อ",
+    "addrDeleteError": "ไม่สามารถลบที่อยู่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "addrDefaultError": "ไม่สามารถเปลี่ยนที่อยู่เริ่มต้นได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "lienErreur": "ไม่สามารถเปิดหน้านี้ได้ โปรดลองอีกครั้ง",
+    "photoEnvoiErreur": "รูปภาพถูกเก็บไว้ในโทรศัพท์นี้ แต่ไม่สามารถส่งไปยังบัญชีของคุณได้ โปรดลองอีกครั้งภายหลัง",
+    "groupeAchats": "การซื้อของฉัน",
+    "groupePlus": "เพิ่มเติม"
   },
   "auth": {
     "login": "เข้าสู่ระบบ",
@@ -690,7 +741,15 @@
     "orderConfirmedDeliveryCart": "พนักงานส่งจะรับคำสั่งซื้อของคุณ ติดตามสถานะได้ที่ คำสั่งซื้อของฉัน ด้านบนของตะกร้า",
     "noShopProductFound": "ไม่พบสินค้าสำหรับร้านนี้",
     "searchAllProducts": "ค้นหาในสินค้าทั้งหมด",
-    "youWillPay": "ท่านจะชำระ {{amount}}"
+    "youWillPay": "ท่านจะชำระ {{amount}}",
+    "parcourirBoutiques": "เลือกดูร้านค้า",
+    "remove": "นำออก",
+    "walletUse": "ใช้ยอดเงินของฉัน",
+    "walletDeducted": "หักจากยอดเงิน",
+    "walletToPay": "ยอดที่ต้องชำระ",
+    "walletToPayFrom": "ยอดที่ต้องชำระ เริ่มต้นที่",
+    "walletCoversAll": "ยอดเงินของคุณครอบคลุมทั้งหมด จะไม่มีการตัดเงินจากบัตร",
+    "walletMinOrder": "ใช้ยอดเงินได้เมื่อสั่งซื้อตั้งแต่ {{amount}}"
   },
   "orderStatus": {
     "confirmed": "ยืนยันคำสั่งซื้อแล้ว",
@@ -1457,7 +1516,10 @@
       "privacyLink": "นโยบายความเป็นส่วนตัว",
       "blocMeals": "มื้ออาหารของฉัน",
       "blocReminders": "การแจ้งเตือน",
-      "blocData": "ข้อมูลและความเป็นส่วนตัว"
+      "blocData": "ข้อมูลและความเป็นส่วนตัว",
+      "rubriqueProches": "คนใกล้ชิดและการแชร์",
+      "rubriqueCompte": "บัญชีและการซิงค์",
+      "rubriqueDanger": "โซนอันตราย"
     },
     "swap": {
       "title": "เปลี่ยนเมนูนี้",
@@ -1565,7 +1627,14 @@
       "nextBanner": "ใกล้สุดสัปดาห์แล้ว เตรียมสัปดาห์ถัดไปได้เลย: {{date}}",
       "unavailable": "สูตรอาหารนี้ไม่พร้อมใช้งานแล้ว",
       "prepared": "เตรียมไว้แล้ว",
-      "sharedLink": "ดูสัปดาห์ของคนใกล้ชิด"
+      "sharedLink": "ดูสัปดาห์ของคนใกล้ชิด",
+      "moreActions": "การทำงานเพิ่มเติม",
+      "regenerateConfirm": "มื้ออาหารที่ไม่ได้เก็บไว้จะถูกแทนที่ด้วยไอเดียใหม่",
+      "removeMealConfirm": "มื้อนี้จะเป็นมื้ออิสระ คุณเลือกสูตรอาหารได้อีกครั้งทุกเมื่อ",
+      "mealMore": "การทำงานอื่นของมื้อนี้",
+      "noSideIdea": "ไม่มีไอเดียเครื่องเคียงสำหรับเมนูนี้",
+      "choisirPlat": "เลือกเมนู",
+      "mesRepas": "มื้ออาหารของฉัน"
     },
     "recipe": {
       "stepsOffline": "ขั้นตอนของสูตรนี้ยังไม่มีในโทรศัพท์ของคุณ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
@@ -1624,7 +1693,9 @@
         "pate-sablee": "แป้งซาเบล",
         "pate-pizza": "แป้งพิซซ่า",
         "baguette": "บาแก็ตต์"
-      }
+      },
+      "more": "การดำเนินการเพิ่มเติม",
+      "noSteps": "ยังไม่มีขั้นตอนสำหรับสูตรนี้"
     },
     "course": {
       "plat": "จานหลัก",
@@ -1835,7 +1906,17 @@
         "quick30": "เสร็จใน 30 นาที",
         "budget": "ประหยัดงบ",
         "balanced": "สมดุล"
-      }
+      },
+      "barPlaceholder": "ค้นหาจากสูตรอาหารกว่า 12,000 สูตร",
+      "filters": {
+        "title": "ตัวกรอง",
+        "button": "ตัวกรอง ({{n}})",
+        "count": "ผลลัพธ์: {{n}}",
+        "show": "ดูผลลัพธ์",
+        "groups": "หมวดหมู่",
+        "health": "ความต้องการ"
+      },
+      "clearFilters": "ล้างตัวกรอง"
     },
     "fridge": {
       "intro": "กรุณาระบุสิ่งที่คุณเหลืออยู่ เราจะแนะนำสูตรที่ใช้วัตถุดิบเหล่านั้น",
@@ -1875,7 +1956,9 @@
       "coverTitle": "ร้านค้าที่ครอบคลุมรายการของท่านมากที่สุด",
       "coverItem": "สินค้า {{count}}/{{total}}: {{price}}",
       "recipeTitle": "วัตถุดิบที่มีที่ Pearl Streets",
-      "freeCta": "สั่งหรือจองที่ Pearl Streets"
+      "freeCta": "สั่งหรือจองที่ Pearl Streets",
+      "trouves_other": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}",
+      "trouves_one": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "เพิ่มสูตรอาหาร",
@@ -3437,7 +3520,32 @@
       "export_sommeil": "การนอน (ชม.)",
       "export_humeur": "อารมณ์ (1 ถึง 5)",
       "export_kcal": "แคลอรี",
-      "export_faite": "ฝึกแล้ว (นาที)"
+      "export_faite": "ฝึกแล้ว (นาที)",
+      "wk_plus": "การดำเนินการเพิ่มเติม",
+      "pr_deleted": "ลบการฝึกแล้ว",
+      "pr_photos": "รูปภาพและสัดส่วน",
+      "pg_materielManquant": "อุปกรณ์ที่ขาด ({{n}})",
+      "pg_materielTitre": "อุปกรณ์ที่ขาด",
+      "hero_showExercises": "ดูท่าออกกำลังกาย ({{n}})",
+      "hero_hideExercises": "ซ่อนท่าออกกำลังกาย",
+      "hero_backToday": "กลับไปวันนี้",
+      "hero_noProgramSub": "ตอบสามคำถาม แล้วโปรแกรมของคุณก็พร้อม",
+      "hero_walk": "เดิน",
+      "hero_customTitle": "สร้างการฝึกตามใจคุณ",
+      "hero_customSub": "บอกสิ่งที่ต้องการ เราจัดการฝึกให้",
+      "hero_nutritionTitle": "โภชนาการวันนี้",
+      "hero_nutritionSub": "แคลอรี โปรตีน และมื้ออาหาร",
+      "set_grpPersons": "คนที่ติดตาม",
+      "set_addPersonSub": "ติดตามการฝึกของคนใกล้ชิด",
+      "wk_quit_title": "ออกจากการฝึกหรือไม่?",
+      "wk_quit_text": "เซ็ตที่คุณบันทึกไว้จะยังอยู่หากกลับมาฝึกต่อภายหลัง",
+      "wk_quit_later": "ฝึกต่อภายหลัง",
+      "pf2_bestNeutral": "เวลาที่แนะนำสำหรับการฝึกของคุณ",
+      "pf2_why_actuel": "{{h}} เวลาปัจจุบันของคุณ",
+      "pf_agePlaceholder": "เช่น 30",
+      "pf_heightPlaceholder": "เช่น 175 ซม.",
+      "pf_weightPlaceholder": "เช่น 70 กก.",
+      "av_st_weightNone": "เพิ่มน้ำหนักของคุณเพื่อติดตามความเปลี่ยนแปลง"
     },
     "courses": {
       "byAisle": "ตามแผนก",
@@ -3475,7 +3583,9 @@
       "acheterIngredients": "ซื้อวัตถุดิบ",
       "acheterEnCours": "กำลังเตรียมตะกร้าของคุณ",
       "auPanier": "เพิ่มลงตะกร้าแล้ว {{count}} รายการ",
-      "rienAAcheter": "ขณะนี้ยังไม่มีวัตถุดิบที่ต้องซื้อ"
+      "rienAAcheter": "ขณะนี้ยังไม่มีวัตถุดิบที่ต้องซื้อ",
+      "reglages": "การตั้งค่า",
+      "noteCourte": "ราคาประมาณ (~) เพื่อเป็นแนวทางเท่านั้น"
     },
     "parcours": {
       "diet": {
@@ -3775,7 +3885,12 @@
       "km": "{{n}} กม.",
       "moyenneBpm": "เฉลี่ย {{n}} ครั้ง/นาที",
       "moyenneKm": "เฉลี่ย {{n}} กม.",
-      "montre": "นาฬิกาและเครื่องชั่ง"
+      "montre": "นาฬิกาและเครื่องชั่ง",
+      "voirToutSuivi": "ดูการติดตามทั้งหมดของฉัน",
+      "monSuiviDuJour": "บันทึกประจำวันของฉัน",
+      "revenirAuJour": "กลับไปที่ {{jour}}",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "บันทึกมื้ออาหารและน้ำหนักของคุณ"
     },
     "demander": {
       "titre": "ถาม",
@@ -3944,8 +4059,8 @@
       "recommandee": "แนะนำ",
       "votreFormule": "แพ็กเกจของคุณ",
       "moisCourt": "/เดือน",
-      "puis": "ราคาเปิดตัวก่อนวันที่ {{date}} หลังจากนั้น {{base}}",
-      "garantie": "รับประกันราคา {{duree}}",
+      "puis": "ราคาเปิดตัวถึง {{date}} จากนั้น {{base}}",
+      "garantie": "รับประกันราคาของคุณ {{duree}}",
       "dureeAns_other": "{{count}} ปี",
       "dureeAns_one": "{{count}} ปี",
       "dureeAns_many": "{{count}} ปี",
@@ -3960,18 +4075,34 @@
       "erreur": "ไม่สามารถโหลดแพ็กเกจได้ คุณดูได้ที่เว็บไซต์",
       "paiement": "ชำระเงินบนเว็บไซต์ Pearl Streets ด้วยบัญชีเดียวกัน",
       "av": {
-        "personnes": "จำนวนคนที่ติดตามได้: {{n}}",
+        "personnes": "ติดตามได้สูงสุด {{n}} คน",
         "ia": "รวมผู้ช่วยอัจฉริยะ",
-        "livraison": "จัดส่งฟรีต่อเดือน: {{n}} ครั้ง",
-        "xp": "แคชแบ็ก XP x{{n}}",
+        "livraison": "ส่งฟรี: {{n}} ครั้งต่อเดือน",
+        "xp": "โบนัส XP คูณ {{n}}",
         "avantPremiere": "โปรโมชันก่อนใคร",
         "avantPremiereH": "โปรโมชันก่อนใคร {{n}} ชม.",
         "sejourMois": "Pearl Séjour: {{n}} ครั้งต่อเดือน",
         "sejourJour": "Pearl Séjour: {{n}} ครั้งต่อวัน",
         "sante": "นาฬิกาและเครื่องชั่งที่เชื่อมต่อ",
-        "reduction": "ส่วนลดสมาชิกในร้านค้า",
+        "reduction": "ราคาสมาชิกในร้านค้า",
         "rencontres": "Pearl Meet การพบปะ"
-      }
+      },
+      "enPlus": "ทุกอย่างใน {{nom}} และเพิ่มเติม:",
+      "ligne": {
+        "personnes": "จำนวนคนที่ติดตาม",
+        "ia": "ผู้ช่วยอัจฉริยะ",
+        "xp": "โบนัส XP",
+        "livraison": "ส่งฟรีต่อเดือน",
+        "avantPremiere": "โปรโมชันล่วงหน้า",
+        "sejour": "Pearl Séjour",
+        "reduction": "ราคาสมาชิกในร้าน",
+        "sante": "นาฬิกาและตาชั่งอัจฉริยะ",
+        "rencontres": "Pearl Meet การพบปะ"
+      },
+      "parJour": "{{n}}/วัน",
+      "comparerN_one": "เปรียบเทียบ {{count}} แพ็กเกจ",
+      "comparerN_other": "เปรียบเทียบ {{count}} แพ็กเกจ",
+      "comparerN_many": "เปรียบเทียบ {{count}} แพ็กเกจ"
     },
     "recettesPlus": {
       "undo": {
@@ -4024,6 +4155,67 @@
         "less": "ลดหนึ่งนาที",
         "more": "เพิ่มหนึ่งนาที"
       }
+    },
+    "enseigneFav": {
+      "chez": "ซื้อของที่: {{name}}",
+      "change": "เปลี่ยน",
+      "changeA11y": "เปลี่ยนร้านโปรด",
+      "openSite": "เปิดเว็บไซต์",
+      "search": "ค้นหา",
+      "sheetTitle": "ร้านโปรด",
+      "sheetSub": "รายการซื้อของจะอิงตามร้านนี้ ราคายังคงเป็นราคาประมาณของ Pearl โดยมีเครื่องหมาย “~”",
+      "settingsSection": "ซื้อของ",
+      "settingsLabel": "ร้านโปรด"
+    },
+    "ceSoir": {
+      "title": "คืนนี้",
+      "seeRecipe": "ดูสูตร",
+      "other": "อยากกินอย่างอื่นไหม?",
+      "sheetTitle": "อยากกินอย่างอื่นไหม?",
+      "sheetSub": "สลับเมนูคืนนี้กับเมนูอื่นในสัปดาห์นี้ รายการซื้อและงบประมาณไม่เปลี่ยน",
+      "noRush": "ไม่รีบ",
+      "minutes": "{{n}} นาที",
+      "none": "ไม่มีเมนูอื่นในสัปดาห์นี้ที่ใช้เวลาน้อยกว่า {{n}} นาที",
+      "noneAny": "ไม่มีเมนูอื่นในสัปดาห์นี้ให้สลับ",
+      "planned": "กำหนดไว้ {{day}} {{slot}}",
+      "hint": "เมนูคืนนี้จะย้ายไปแทนที่"
+    },
+    "economie": {
+      "titre": "ประหยัดได้ ≈ {{montant}} ในสัปดาห์นี้",
+      "detail": "ทำกินที่บ้าน: ~{{maison}}/คน เทียบกับ ~{{dehors}} เมื่อกินนอกบ้าน",
+      "infoTitre": "ประมาณการอย่างไร",
+      "info1": "แต่ละมื้อที่ทำที่บ้านจะเทียบกับมื้อนอกบ้าน ราว {{dehors}} ต่อคน",
+      "info2": "ค่าอาหารคือค่าที่ประมาณไว้สำหรับสัปดาห์นี้ ไม่นับอาหารเช้าและมื้ออิสระ แต่นับอาหารเหลือ",
+      "info3": "ยอดรวมสูงสุด {{plafond}} ต่อสัปดาห์",
+      "infoNote": "นี่เป็นการประมาณการคร่าว ๆ ไม่ใช่ค่าใช้จ่ายที่วัดจริง"
+    },
+    "chezVous": {
+      "titre": "สิ่งที่ฉันมีอยู่แล้ว",
+      "vide": "เพิ่มสิ่งที่คุณมีอยู่แล้ว: เราจะใช้ก่อน",
+      "court": "เพิ่มสิ่งที่คุณมีอยู่แล้ว",
+      "ajouter": "เพิ่ม",
+      "modifier": "แก้ไข",
+      "sous": "เมนูที่ใช้วัตถุดิบเหล่านี้จะขึ้นก่อน และจะไม่ถูกเพิ่มในรายการซื้อของคุณ",
+      "aucun": "ไม่พบวัตถุดิบ",
+      "chezVous_other": "มีที่บ้าน ({{count}})",
+      "chezVous": "มีที่บ้าน ({{count}})",
+      "duMenu": "ในเมนูของสัปดาห์นี้",
+      "frequents": "มักมีที่บ้าน",
+      "termine": "เสร็จสิ้น",
+      "recomposer": "จัดเมนูสัปดาห์ใหม่ด้วยวัตถุดิบเหล่านี้",
+      "aAcheter_other": "ต้องซื้อ ({{count}})",
+      "aAcheter": "ต้องซื้อ ({{count}})",
+      "rienAAcheter": "คุณมีทุกอย่างที่ต้องใช้สำหรับเมนูเหล่านี้แล้ว",
+      "dejaChezVous_other": "มีที่บ้านแล้ว ({{count}})",
+      "dejaChezVous": "มีที่บ้านแล้ว ({{count}})",
+      "dejaLa": "มีที่บ้านแล้ว",
+      "ajouterN_other": "เพิ่ม {{count}} รายการในรายการของฉัน",
+      "ajouterN": "เพิ่ม {{count}} รายการในรายการของฉัน",
+      "utilise": "ใช้: {{noms}} (มีที่บ้านแล้ว)",
+      "dejaChezVous_one": "มีที่บ้านแล้ว ({{count}})",
+      "aAcheter_one": "ต้องซื้อ ({{count}})",
+      "ajouterN_one": "เพิ่ม {{count}} รายการในรายการของฉัน",
+      "chezVous_one": "มีที่บ้าน ({{count}})"
     }
   },
   "counts": {
@@ -4323,7 +4515,24 @@
     "connexionSous": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
     "fraisIndisponibles": "ไม่สามารถคำนวณค่าจัดส่งได้",
     "recalculerFrais": "คำนวณค่าธรรมเนียมใหม่",
-    "prixMisAJour": "อัปเดตราคาแล้ว"
+    "prixMisAJour": "อัปเดตราคาแล้ว",
+    "panier": "ตะกร้า",
+    "dansLePanier": "ในตะกร้า",
+    "aAcheter": "ที่ต้องซื้อ",
+    "panierVide": "ตะกร้าว่าง",
+    "videTitre": "ซื้อของในราคาที่ดีที่สุด",
+    "videTexte": "จดสิ่งที่ต้องการในรายการของฉัน แล้วเราจะเทียบร้านใกล้คุณให้",
+    "remplirListe": "เพิ่มรายการของฉัน",
+    "coursesMenus": "เทียบของที่ต้องซื้อตามเมนู",
+    "suggestions": "แนะนำสำหรับคุณ",
+    "parcourirRayons": "ดูตามหมวดสินค้า",
+    "economie": "ประหยัดได้ถึง {{montant}} เมื่อเปรียบเทียบ",
+    "meilleursPrix": "ราคาดีที่สุดใกล้คุณ",
+    "meilleurPrix": "ราคาดีที่สุด",
+    "partager": "แชร์",
+    "partageEconomie": "ฉันประหยัดค่าซื้อของได้ถึง {{montant}} ด้วยการเทียบร้านใกล้บ้านกับ Pearl List",
+    "partageTexte": "ฉันเทียบราคาของที่ต้องซื้อในร้านใกล้บ้านด้วย Pearl List",
+    "cagnotte": "ยอดเงินสะสม: {{montant}}"
   },
   "listeAvancee": {
     "habituels": "รายการประจำ",
@@ -4340,7 +4549,8 @@
     "partageModifiable": "รายการที่แชร์ · แก้ไขได้",
     "partageRefuse": "คุณไม่สามารถแก้ไขรายการนี้ได้อีกต่อไป",
     "diminuer": "ลดจำนวน",
-    "augmenter": "เพิ่มจำนวน"
+    "augmenter": "เพิ่มจำนวน",
+    "sansRegroupement": "ไม่จัดกลุ่ม"
   },
   "accueil": {
     "bonjour": "สวัสดี",
@@ -4362,7 +4572,11 @@
     "videTexte": "คุณอยากเริ่มจากอะไร",
     "faireListe": "สร้างรายการของฉัน",
     "composerSemaine": "วางแผนสัปดาห์ของฉัน",
-    "commencerSeance": "เริ่มการฝึก"
+    "commencerSeance": "เริ่มการฝึก",
+    "articlesAAcheter": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_one": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_other": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_many": "ต้องซื้อ {{count}} ชิ้น"
   },
   "sante": {
     "titre": "สุขภาพที่เชื่อมต่อ",

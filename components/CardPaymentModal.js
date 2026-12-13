@@ -6,7 +6,7 @@
 // Puis reprise 3DS via handleNextAction, réconciliation is_paid côté serveur/webhook.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash Expo Go.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform } from 'react-native';
+import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Switch, DeviceEventEmitter, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
@@ -18,6 +18,12 @@ import { StripeAvailable, StripeProvider, useStripe, CardField } from '../servic
 import { createStripeCustomerApi, payOrderApi, getSavedCardsApi } from '../services/payment';
 import { creerStyles } from './ui/apparence';
 import TexteEquilibre from './ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur, hautSur } from './ui/zonesSures';
+import { useCurrency } from './commun/devise';
+import { repartirCagnotte, corpsCagnotte } from '../lib/cagnotte';
+import { lireCagnotte, rafraichirCagnotte, CAGNOTTE_CHANGE } from '../services/cagnotte';
 
 const NEW_CARD = '__new__';
 // URL de retour app (scheme enregistré dans Info.plist) : permet au SDK Stripe de
@@ -52,6 +58,39 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
   const busyRef = React.useRef(false);
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme, sauf paiement en cours (comme Annuler).
+  const glisser = useGlisserPourFermer(() => { if (!busyRef.current) onCancel && onCancel(); });
+  // Modal transparente en edge-to-edge : feuille sous la barre d'état et pied au-dessus de la
+  // barre d'accueil / barre Android à 3 boutons (zones lues au fournisseur, fiables dans une Modal).
+  const zones = useSafeAreaInsets();
+  const { fmtPrice } = useCurrency();
+  // Cagnotte : solde lu à l'ouverture. Hors ligne ou erreur : ligne masquée,
+  // le paiement par carte marche comme avant. `utiliser` null = choix par
+  // défaut (activée dès qu'elle est utilisable, un toucher de moins).
+  const [cagnotte, setCagnotte] = React.useState(null);
+  const [utiliser, setUtiliser] = React.useState(null);
+
+  React.useEffect(() => {
+    let alive = true;
+    lireCagnotte()
+      .then((c) => { if (alive) setCagnotte(c); })
+      .catch(() => { if (alive) setCagnotte(null); });
+    const sub = DeviceEventEmitter.addListener(CAGNOTTE_CHANGE, (c) => { if (alive && c) setCagnotte(c); });
+    return () => { alive = false; sub.remove(); };
+  }, []);
+
+  const listeCommandes = Array.isArray(orders) ? orders : [];
+  // Total de chaque commande : montant du serveur, sinon sous-total indicatif
+  // plus les frais connus de l'écran (livraison, pourboire). Le serveur déduit
+  // de son total réel, frais compris : sans montant serveur, « À payer » n'est
+  // qu'une estimation et la carte peut encore être débitée.
+  const bases = listeCommandes.map((o) => (o && Number.isFinite(o.montant) ? o.montant
+    : (o && Number.isFinite(o.sousTotal) ? o.sousTotal + (Number.isFinite(o.fraisIndicatifs) ? o.fraisIndicatifs : 0) : null)));
+  const totalIndicatif = listeCommandes.some((o) => !(o && Number.isFinite(o.montant)));
+  const solde = cagnotte ? cagnotte.solde : 0;
+  const plan = repartirCagnotte(solde, bases, cagnotte ? cagnotte.minimum : 0);
+  const cagnotteUtilisable = plan.totalDeduit > 0;
+  const cagnotteActive = cagnotteUtilisable && utiliser !== false;
 
   React.useEffect(() => {
     let alive = true;
@@ -103,11 +142,14 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         }
         pmId = paymentMethod.id;
       }
-      const list = Array.isArray(orders) ? orders : [];
-      for (const ord of list) {
+      const list = listeCommandes;
+      // Parts de cagnotte figées au tap (le serveur recalcule et borne).
+      const parts = cagnotteActive ? plan.parts : [];
+      for (let i = 0; i < list.length; i += 1) {
+        const ord = list[i];
         let res;
         try {
-          res = await payOrderApi({ orderId: ord.orderId, paymentMode: 'card', payment_method_id: pmId });
+          res = await payOrderApi({ orderId: ord.orderId, paymentMode: 'card', payment_method_id: pmId, ...corpsCagnotte(parts[i]) });
         } catch (e) {
           setError(e?.message || tr('cart.paymentFailed', 'Le paiement a échoué.'));
           return;
@@ -138,6 +180,8 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
     } finally {
       busyRef.current = false;
       setBusy(false);
+      // Solde à jour après paiement (ou échec partiel) : modale et Profil.
+      if (cagnotteActive) rafraichirCagnotte();
     }
   };
 
@@ -156,9 +200,11 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   };
 
   return (
-    <View style={styles.backdrop}>
-      <View style={styles.sheet}>
-        <View style={styles.handle} />
+    // Clavier (saisie de carte) : la feuille remonte au lieu d'être cachée (iOS).
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <View style={[styles.backdrop, { paddingTop: hautSur(zones) + 8 }]}>
+      <Animated.View style={[styles.sheet, { paddingBottom: basSur(zones) }, glisser.style]}>
+        <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
         <TexteEquilibre style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</TexteEquilibre>
         {/* Montant exact rendu par le serveur à la création des commandes. */}
         {montantExact ? (
@@ -168,6 +214,47 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         {montantExact ? <View style={{ height: 12 }} /> : (
           <TexteEquilibre style={styles.subtotalNote}>{tr('cart.amountConfirmedByShop', 'Montant indicatif. Frais et total définitifs confirmés par la boutique.')}</TexteEquilibre>
         )}
+        {/* Cagnotte : solde, part déduite et reste à payer AVANT le paiement. */}
+        {solde > 0 ? (
+          <View style={styles.cagnotte}>
+            <View style={styles.cagnotteLigne}>
+              <Text style={[styles.cagnotteLabel, !cagnotteUtilisable && { color: MARCHE.faint }]}>
+                {tr('cart.walletUse', 'Utiliser ma cagnotte')} ({fmtPrice(solde)})
+              </Text>
+              <Switch
+                value={cagnotteActive}
+                onValueChange={(v) => setUtiliser(v)}
+                disabled={!cagnotteUtilisable || busy}
+                accessibilityLabel={tr('cart.walletUse', 'Utiliser ma cagnotte')}
+                trackColor={{ false: MARCHE.borderInput, true: MARCHE.terra }}
+                thumbColor="#fff"
+                ios_backgroundColor={MARCHE.borderInput}
+              />
+            </View>
+            {cagnotteActive ? (
+              <>
+                <View style={styles.cagnotteLigne}>
+                  <Text style={styles.cagnotteDetail}>{tr('cart.walletDeducted', 'Remis (cagnotte)')}</Text>
+                  <Text style={styles.cagnotteRemise}>−{fmtPrice(plan.totalDeduit)}</Text>
+                </View>
+                {plan.totalAPayer !== null ? (
+                  <View style={styles.cagnotteLigne}>
+                    <Text style={styles.cagnotteAPayer}>{totalIndicatif ? tr('cart.walletToPayFrom', 'À payer, à partir de') : tr('cart.walletToPay', 'À payer')}</Text>
+                    <Text style={styles.cagnotteAPayer}>{fmtPrice(plan.totalAPayer)}</Text>
+                  </View>
+                ) : null}
+                {plan.totalAPayer === 0 && !totalIndicatif ? (
+                  <TexteEquilibre style={styles.cagnotteNote}>{tr('cart.walletCoversAll', 'Votre cagnotte couvre tout : la carte ne sera pas débitée.')}</TexteEquilibre>
+                ) : null}
+              </>
+            ) : null}
+            {plan.sousMinimum && cagnotte && cagnotte.minimum > 0 ? (
+              <TexteEquilibre style={styles.cagnotteNote}>
+                {typeof t === 'function' ? t('cart.walletMinOrder', { amount: fmtPrice(cagnotte.minimum) }) : ''}
+              </TexteEquilibre>
+            ) : null}
+          </View>
+        ) : null}
         {/* Écarts de stock à la création de la course (lignes neutres). */}
         {Array.isArray(notices) && notices.length ? (
           <View style={styles.notices}>
@@ -179,7 +266,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
           </View>
         ) : null}
 
-        <ScrollView style={{ maxHeight: 260 }} contentContainerStyle={{ paddingVertical: 2 }} showsVerticalScrollIndicator={false}>
+        <ScrollView style={{ maxHeight: 260, flexShrink: 1 }} contentContainerStyle={{ paddingVertical: 2 }} showsVerticalScrollIndicator={false}>
           {cardsLoading ? (
             <ActivityIndicator style={{ marginVertical: 16 }} color={MARCHE.terra} />
           ) : (
@@ -229,8 +316,9 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         <TexteEquilibre style={styles.secure}>
           <Ionicons name="shield-checkmark" size={12} color={MARCHE.faint} /> {tr('cart.securedByStripe', 'Paiement sécurisé par Stripe')}
         </TexteEquilibre>
-      </View>
+      </Animated.View>
     </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -268,8 +356,9 @@ export default function CardPaymentModal({
 
 const styles = creerStyles(() => ({
   backdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
-  sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 34 : 24 },
+  sheet: { flexShrink: 1, backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink, textAlign: 'center' },
   exact: { fontSize: 24, fontWeight: '700', color: MARCHE.ink, textAlign: 'center', marginTop: 6 },
   total: { fontSize: 15, fontWeight: '600', color: MARCHE.terra, textAlign: 'center', marginTop: 4 },
@@ -282,6 +371,13 @@ const styles = creerStyles(() => ({
     marginBottom: 12,
   },
   notice: { fontSize: 12.5, lineHeight: 17, color: MARCHE.muted, fontWeight: '600' },
+  cagnotte: { backgroundColor: MARCHE.subtle, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 12, gap: 6 },
+  cagnotteLigne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  cagnotteLabel: { flex: 1, fontSize: 14, fontWeight: '600', color: MARCHE.ink },
+  cagnotteDetail: { fontSize: 13, color: MARCHE.muted, fontWeight: '600' },
+  cagnotteRemise: { fontSize: 13, color: MARCHE.terra, fontWeight: '700' },
+  cagnotteAPayer: { fontSize: 15, color: MARCHE.ink, fontWeight: '700' },
+  cagnotteNote: { fontSize: 12, lineHeight: 16, color: MARCHE.faint },
   optRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 8, borderWidth: 1, borderColor: MARCHE.border },
   optRowOn: { borderColor: MARCHE.terra, backgroundColor: MARCHE.subtle },
   optLabel: { fontSize: 15, fontWeight: '600', color: MARCHE.ink },

@@ -1,0 +1,31 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "Was ich schon habe",
+      "vide": "Fügen Sie hinzu, was Sie schon haben: Wir verwenden es zuerst",
+      "ajouter": "Hinzufügen",
+      "modifier": "Ändern",
+      "sous": "Gerichte, die diese verwenden, kommen zuerst, und sie werden nicht zu Ihrem Einkauf hinzugefügt.",
+      "aucun": "Kein Lebensmittel gefunden.",
+      "chezVous_one": "Zu Hause ({{count}})",
+      "chezVous_other": "Zu Hause ({{count}})",
+      "chezVous": "Zu Hause ({{count}})",
+      "duMenu": "In Ihren Menüs der Woche",
+      "frequents": "Oft zu Hause",
+      "termine": "Fertig",
+      "recomposer": "Woche mit diesen Lebensmitteln neu planen",
+      "aAcheter_one": "Zu kaufen ({{count}})",
+      "aAcheter_other": "Zu kaufen ({{count}})",
+      "aAcheter": "Zu kaufen ({{count}})",
+      "rienAAcheter": "Sie haben schon alles, was Sie für diese Menüs brauchen.",
+      "dejaChezVous_one": "Schon zu Hause ({{count}})",
+      "dejaChezVous_other": "Schon zu Hause ({{count}})",
+      "dejaChezVous": "Schon zu Hause ({{count}})",
+      "dejaLa": "Schon zu Hause",
+      "ajouterN_one": "{{count}} Artikel zu meiner Liste hinzufügen",
+      "ajouterN_other": "{{count}} Artikel zu meiner Liste hinzufügen",
+      "ajouterN": "{{count}} Artikel zu meiner Liste hinzufügen",
+      "utilise": "Verwendet: {{noms}} (schon zu Hause)"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "Visa övningar ({{n}})",
+      "hero_hideExercises": "Dölj övningar",
+      "hero_backToday": "Tillbaka till i dag",
+      "hero_noProgramSub": "Tre frågor så är ditt program klart.",
+      "hero_walk": "Promenad",
+      "hero_customTitle": "Skapa ett eget pass",
+      "hero_customSub": "Säg vad du vill, vi gör passet",
+      "hero_nutritionTitle": "Dagens kost",
+      "hero_nutritionSub": "Kalorier, protein och måltider",
+      "set_grpPersons": "Personer du följer",
+      "set_addPersonSub": "Följ en närståendes träning"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "Выйти из тренировки?",
+      "wk_quit_text": "Отмеченные подходы сохранятся, если вы продолжите позже.",
+      "wk_quit_later": "Продолжить позже",
+      "pf2_bestNeutral": "Предлагаемое время для тренировок",
+      "pf2_why_actuel": "{{h}}, ваше текущее время",
+      "pf_agePlaceholder": "напр. 30",
+      "pf_heightPlaceholder": "напр. 175 см",
+      "pf_weightPlaceholder": "напр. 70 кг",
+      "av_st_weightNone": "Добавьте свой вес, чтобы следить за его изменением."
+    }
+  }
+}

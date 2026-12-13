@@ -1,0 +1,7 @@
+{
+  "menus": {
+    "suivi": {
+      "revenirAuJour": "Вернуться к дню: {{jour}}"
+    }
+  }
+}

@@ -452,6 +452,6 @@ describe('textes dans les 13 langues', () => {
   });
   test('mêmes clés dans les 13 langues pour les formes de base', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'locales', 'fr.json'), 'utf8')).menus.pearl;
-    expect(Object.keys(fr).sort()).toEqual([...SIMPLE, 'line_one', 'line_other', 'summary_one', 'summary_other'].sort());
+    expect(Object.keys(fr).sort()).toEqual([...SIMPLE, 'line_one', 'line_other', 'summary_one', 'summary_other', 'trouves_one', 'trouves_other'].sort());
   });
 });

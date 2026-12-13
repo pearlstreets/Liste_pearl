@@ -8,7 +8,8 @@
     "shops": "Tiendas",
     "menus": "Menús",
     "acheter": "Comprar",
-    "accueil": "Inicio"
+    "accueil": "Inicio",
+    "muscu": "Fitness"
   },
   "acheter": {
     "comparer": "Comparar"
@@ -99,7 +100,24 @@
       "riz": "Arroz",
       "fruits": "Fruta",
       "legumes": "Verduras"
-    }
+    },
+    "quantite": "Cantidad",
+    "plusDOptions": "Más opciones",
+    "finSelection": "Listo",
+    "selectionner": "Seleccionar",
+    "synchro_envoi": "Sincronizando…",
+    "synchro_ok": "Guardada en tu cuenta",
+    "synchro_erreur": "Sin conexión, guardada en el dispositivo",
+    "supprimes": "{{count}} artículos eliminados",
+    "supprimes_zero": "{{count}} artículos eliminados",
+    "supprimes_one": "{{count}} artículo eliminado",
+    "supprimes_two": "{{count}} artículos eliminados",
+    "supprimes_few": "{{count}} artículos eliminados",
+    "supprimes_many": "{{count}} artículos eliminados",
+    "supprimes_other": "{{count}} artículos eliminados",
+    "sectionAchetes": "Comprados",
+    "comparerSelection": "Comparar la selección",
+    "selectionAide": "Toca los artículos"
   },
   "productsScreen": {
     "clickAndCollect": "Compra y Recoge",
@@ -138,12 +156,15 @@
     "searchToPriceShop": "Busque un producto para ver el precio.",
     "shopUnit": "tienda",
     "shopUnitPlural": "tiendas",
-    "defaultProducts": "Añada artículos a Mi Lista y luego toque \"Comparar mi lista\" para ver los resultados aquí.",
+    "defaultProducts": "Añada artículos a Mi lista para ver aquí sus mejores precios.",
     "addProduct": "Añadir un producto",
     "addFromList": "Añada productos a Mi Lista",
-    "addFromListSub": "Luego toque \"Comparar mi lista\"",
+    "addFromListSub": "Sus mejores precios aparecen aquí.",
     "clearConfirmMsg": "¿Borrar la comparación actual? Los productos elegidos se quitarán.",
-    "feesAtCart": "Gastos calculados en la cesta"
+    "feesAtCart": "Gastos calculados en la cesta",
+    "options": "Opciones",
+    "voirTout": "Ver todo",
+    "viderSelection": "Vaciar la selección"
   },
   "searchPopup": {
     "header": "¿Qué necesita?",
@@ -212,7 +233,17 @@
     "outOfZone": "Fuera de la zona de entrega",
     "nearMe": "Cerca de mí",
     "openNowFilter": "Abierto ahora",
-    "searching": "Buscando"
+    "searching": "Buscando",
+    "parcourirRayons": "Explorar los pasillos",
+    "openUntilMidnight": "Abierto hasta medianoche",
+    "prixSurDemande": "Precio a consultar",
+    "localisationRefuseeTitre": "Ubicación denegada",
+    "localisationRefuseeTexte": "Actívela en Ajustes para ver las tiendas más cercanas.",
+    "plusTard": "Más tarde",
+    "ouvrirReglages": "Abrir Ajustes",
+    "positionIntrouvableTitre": "Ubicación no disponible",
+    "positionIntrouvableTexte": "No se ha podido obtener su ubicación. Vuelva a intentarlo en un momento.",
+    "produitTrouve": "Ofrece: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -236,7 +267,15 @@
     "searchProductPlaceholder": "Buscar un producto...",
     "noFavProducts": "No hay productos favoritos",
     "addProductHint": "Toque el corazón de un producto para añadirlo",
-    "addFromBuy": "Añádalas desde la pestaña Comprar"
+    "addFromBuy": "Añádalas desde la pestaña Comprar",
+    "introuvablesTitre": "Favoritos que ya no se venden cerca de ti",
+    "introuvablesAide": "Las tiendas cercanas ya no los ofrecen: quítalos aquí si quieres.",
+    "aucuneBoutiqueAide": "Toque el corazón de una tienda para encontrarla aquí.",
+    "voirBoutiques": "Ver las tiendas",
+    "retirerBoutique": "Quitar {{boutique}} de favoritos",
+    "horsLigneTitre": "Sin conexión por ahora",
+    "horsLigneAide": "Volverán a aparecer aquí en cuanto estén de nuevo en línea.",
+    "aucunProduitAide": "Toque el corazón de un producto para encontrarlo aquí."
   },
   "profile": {
     "guestTitle": "No ha iniciado sesión",
@@ -399,7 +438,19 @@
     "apparenceClair": "Clara",
     "apparenceSombre": "Oscura",
     "mealSportSettings": "Ajustes de comidas y deporte",
-    "mealSportSettingsHint": "Hogar, comidas, dietas, recordatorios y entrenamiento"
+    "mealSportSettingsHint": "Hogar, comidas, dietas, recordatorios y entrenamiento",
+    "groupeCompte": "Mi cuenta",
+    "groupeListes": "Mis listas",
+    "pearlOneMembre": "Miembro",
+    "cagnotte": "Mi saldo",
+    "chargementErreur": "No se pudo cargar tu perfil. Comprueba tu conexión.",
+    "addrChargementErreur": "No se pudieron cargar tus direcciones. Comprueba tu conexión.",
+    "addrDeleteError": "No se pudo eliminar la dirección. Comprueba tu conexión e inténtalo de nuevo.",
+    "addrDefaultError": "No se pudo cambiar la dirección predeterminada. Comprueba tu conexión e inténtalo de nuevo.",
+    "lienErreur": "No se pudo abrir esta página. Inténtalo de nuevo.",
+    "photoEnvoiErreur": "La foto se guarda en este teléfono, pero no se pudo enviar a tu cuenta. Inténtalo más tarde.",
+    "groupeAchats": "Mis compras",
+    "groupePlus": "Más"
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -690,7 +741,15 @@
     "orderConfirmedDeliveryCart": "Un repartidor se encargará de su pedido. Siga su estado en Mis pedidos, en la parte superior del carrito.",
     "noShopProductFound": "No se ha encontrado ningún producto para esta tienda.",
     "searchAllProducts": "Buscar en todos los productos",
-    "youWillPay": "Va a pagar {{amount}}"
+    "youWillPay": "Va a pagar {{amount}}",
+    "parcourirBoutiques": "Explorar las tiendas",
+    "remove": "Quitar",
+    "walletUse": "Usar mi saldo",
+    "walletDeducted": "Descontado del saldo",
+    "walletToPay": "A pagar",
+    "walletToPayFrom": "A pagar, desde",
+    "walletCoversAll": "Tu saldo lo cubre todo: no se cobrará nada en tu tarjeta.",
+    "walletMinOrder": "Saldo utilizable en pedidos desde {{amount}}"
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",
@@ -1457,7 +1516,10 @@
       "privacyLink": "Política de privacidad",
       "blocMeals": "Mis comidas",
       "blocReminders": "Recordatorios",
-      "blocData": "Datos y privacidad"
+      "blocData": "Datos y privacidad",
+      "rubriqueProches": "Allegados y compartir",
+      "rubriqueCompte": "Cuenta y sincronización",
+      "rubriqueDanger": "Zona de peligro"
     },
     "swap": {
       "title": "Cambiar este plato",
@@ -1565,7 +1627,14 @@
       "nextBanner": "El fin de semana se acerca. Prepare la siguiente: {{date}}.",
       "unavailable": "Esta receta ya no está disponible",
       "prepared": "Preparado por lotes",
-      "sharedLink": "Ver la semana de mis allegados"
+      "sharedLink": "Ver la semana de mis allegados",
+      "moreActions": "Más acciones",
+      "regenerateConfirm": "Las comidas no guardadas se sustituirán por nuevas ideas.",
+      "removeMealConfirm": "Esta comida queda libre. Podrás volver a elegir una receta en cualquier momento.",
+      "mealMore": "Más acciones de la comida",
+      "noSideIdea": "No hay ideas de acompañamiento para este plato.",
+      "choisirPlat": "Elegir un plato",
+      "mesRepas": "Mis comidas"
     },
     "recipe": {
       "stepsOffline": "Los pasos de esta receta aún no están en su teléfono. Conéctese a Internet y vuelva a intentarlo.",
@@ -1627,7 +1696,9 @@
         "pate-sablee": "Masas sablées",
         "pate-pizza": "Masas de pizza",
         "baguette": "Baguettes"
-      }
+      },
+      "more": "Más acciones",
+      "noSteps": "Los pasos de esta receta aún no están disponibles."
     },
     "course": {
       "plat": "Plato principal",
@@ -1838,7 +1909,17 @@
         "quick30": "Listo en 30 min",
         "budget": "Bajo presupuesto",
         "balanced": "Equilibrado"
-      }
+      },
+      "barPlaceholder": "Buscar entre más de 12 000 recetas",
+      "filters": {
+        "title": "Filtros",
+        "button": "Filtros ({{n}})",
+        "count": "Resultados: {{n}}",
+        "show": "Ver resultados",
+        "groups": "Categorías",
+        "health": "Antojos"
+      },
+      "clearFilters": "Borrar filtros"
     },
     "fridge": {
       "intro": "Indique qué le queda e identificamos recetas que lo usan.",
@@ -1881,7 +1962,9 @@
       "coverTitle": "Las tiendas que cubren más de su lista",
       "coverItem": "Artículos {{count}}/{{total}}: {{price}}",
       "recipeTitle": "Ingredientes disponibles en Pearl Streets",
-      "freeCta": "Pedir o reservar en Pearl Streets"
+      "freeCta": "Pedir o reservar en Pearl Streets",
+      "trouves_one": "{{count}} artículo encontrado en Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} artículos encontrados en Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Añadir una receta",
@@ -3443,7 +3526,32 @@
       "export_sommeil": "Sueño (h)",
       "export_humeur": "Ánimo (1 a 5)",
       "export_kcal": "Calorías",
-      "export_faite": "Sesión hecha (min)"
+      "export_faite": "Sesión hecha (min)",
+      "wk_plus": "Más acciones",
+      "pr_deleted": "Sesión eliminada",
+      "pr_photos": "Fotos y medidas",
+      "pg_materielManquant": "Material que falta ({{n}})",
+      "pg_materielTitre": "Material que falta",
+      "hero_showExercises": "Ver ejercicios ({{n}})",
+      "hero_hideExercises": "Ocultar ejercicios",
+      "hero_backToday": "Volver a hoy",
+      "hero_noProgramSub": "Tres preguntas y tu programa está listo.",
+      "hero_walk": "Caminar",
+      "hero_customTitle": "Crear una sesión a medida",
+      "hero_customSub": "Di lo que quieres, preparamos la sesión",
+      "hero_nutritionTitle": "Nutrición de hoy",
+      "hero_nutritionSub": "Calorías, proteínas y comidas",
+      "set_grpPersons": "Personas seguidas",
+      "set_addPersonSub": "Sigue el entrenamiento de un ser querido",
+      "wk_quit_title": "¿Salir de la sesión?",
+      "wk_quit_text": "Sus series anotadas se guardan si la retoma más tarde.",
+      "wk_quit_later": "Retomar más tarde",
+      "pf2_bestNeutral": "Horarios sugeridos para sus sesiones",
+      "pf2_why_actuel": "{{h}}, su horario actual",
+      "pf_agePlaceholder": "p. ej. 30",
+      "pf_heightPlaceholder": "p. ej. 175 cm",
+      "pf_weightPlaceholder": "p. ej. 70 kg",
+      "av_st_weightNone": "Añada su peso para seguir su evolución."
     },
     "courses": {
       "byAisle": "Por pasillo",
@@ -3481,7 +3589,9 @@
       "acheterIngredients": "Comprar los ingredientes",
       "acheterEnCours": "Preparando su carrito",
       "auPanier": "{{count}} en el carrito",
-      "rienAAcheter": "No hay ingredientes que comprar por ahora."
+      "rienAAcheter": "No hay ingredientes que comprar por ahora.",
+      "reglages": "Ajustes",
+      "noteCourte": "Precios estimados (~), solo orientativos"
     },
     "parcours": {
       "diet": {
@@ -3781,7 +3891,12 @@
       "km": "{{n}} km",
       "moyenneBpm": "Media {{n}} lpm",
       "moyenneKm": "Media {{n}} km",
-      "montre": "Reloj y báscula"
+      "montre": "Reloj y báscula",
+      "voirToutSuivi": "Ver todo mi seguimiento",
+      "monSuiviDuJour": "Mi seguimiento del día",
+      "revenirAuJour": "Volver al {{jour}}",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Anote sus comidas y su peso"
     },
     "demander": {
       "titre": "Preguntar",
@@ -3950,8 +4065,8 @@
       "recommandee": "Recomendada",
       "votreFormule": "Su fórmula",
       "moisCourt": "/mes",
-      "puis": "Tarifa de lanzamiento antes del {{date}}, después {{base}}.",
-      "garantie": "Tarifa garantizada {{duree}}.",
+      "puis": "Precio de lanzamiento hasta el {{date}}, después {{base}}.",
+      "garantie": "Su precio está garantizado {{duree}}.",
       "dureeAns_one": "{{count}} año",
       "dureeAns_other": "{{count}} años",
       "dureeAns_many": "{{count}} años",
@@ -3966,18 +4081,34 @@
       "erreur": "No se pudieron cargar las fórmulas. Puede consultarlas en el sitio web.",
       "paiement": "El pago se realiza en el sitio web de Pearl Streets, con la misma cuenta.",
       "av": {
-        "personnes": "Personas seguidas: {{n}}",
+        "personnes": "Hasta {{n}} personas seguidas",
         "ia": "Asistente inteligente incluido",
-        "livraison": "Entregas gratuitas al mes: {{n}}",
-        "xp": "Cashback XP x{{n}}",
-        "avantPremiere": "Promociones en primicia",
-        "avantPremiereH": "Promociones en primicia, {{n}} h de antelación",
+        "livraison": "Envío gratis: {{n}} al mes",
+        "xp": "Bonus de XP multiplicado por {{n}}",
+        "avantPremiere": "Las ofertas antes que nadie",
+        "avantPremiereH": "Las ofertas {{n}} h antes que nadie",
         "sejourMois": "Pearl Séjour: {{n}} al mes",
         "sejourJour": "Pearl Séjour: {{n}} al día",
         "sante": "Reloj y báscula conectados",
-        "reduction": "Descuento de miembro en tiendas",
+        "reduction": "Precio de socio en las tiendas",
         "rencontres": "Pearl Meet, encuentros"
-      }
+      },
+      "enPlus": "Todo lo de {{nom}}, y además:",
+      "ligne": {
+        "personnes": "Personas seguidas",
+        "ia": "Asistente inteligente",
+        "xp": "Bonus de XP",
+        "livraison": "Envíos gratis al mes",
+        "avantPremiere": "Ofertas por adelantado",
+        "sejour": "Pearl Séjour",
+        "reduction": "Precio de socio en tiendas",
+        "sante": "Reloj y báscula conectados",
+        "rencontres": "Pearl Meet, encuentros"
+      },
+      "parJour": "{{n}}/día",
+      "comparerN_one": "Comparar los {{count}} planes",
+      "comparerN_other": "Comparar los {{count}} planes",
+      "comparerN_many": "Comparar los {{count}} planes"
     },
     "recettesPlus": {
       "undo": {
@@ -4030,6 +4161,71 @@
         "less": "Un minuto menos",
         "more": "Un minuto más"
       }
+    },
+    "enseigneFav": {
+      "chez": "Mi compra en: {{name}}",
+      "change": "Cambiar",
+      "changeA11y": "Cambiar tienda favorita",
+      "openSite": "Abrir la web",
+      "search": "Buscar",
+      "sheetTitle": "Tienda favorita",
+      "sheetSub": "Su compra sigue a esta tienda. Los precios siguen siendo la estimación de Pearl, marcados con «~».",
+      "settingsSection": "Compras",
+      "settingsLabel": "Tienda favorita"
+    },
+    "ceSoir": {
+      "title": "Esta noche",
+      "seeRecipe": "Ver la receta",
+      "other": "¿Te apetece otra cosa?",
+      "sheetTitle": "¿Te apetece otra cosa?",
+      "sheetSub": "Cambia esta noche por otro plato de la semana. La compra y el presupuesto no cambian.",
+      "noRush": "Sin prisa",
+      "minutes": "{{n}} min",
+      "none": "Ningún otro plato de la semana en menos de {{n}} min",
+      "noneAny": "Ningún otro plato de la semana para cambiar",
+      "planned": "Previsto {{day}} {{slot}}",
+      "hint": "El plato de esta noche ocupará su lugar."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} ahorrados esta semana",
+      "detail": "Comida en casa: ~{{maison}}/pers., frente a ~{{dehors}} fuera",
+      "infoTitre": "Cómo se estima",
+      "info1": "Cada comida cocinada en casa se compara con una comida fuera, a ~{{dehors}} por persona.",
+      "info2": "El coste de tus comidas es el estimado para la semana. Los desayunos y las comidas libres no cuentan, las sobras sí.",
+      "info3": "El total tiene un tope de {{plafond}} por semana.",
+      "infoNote": "Es una estimación orientativa, no un gasto medido."
+    },
+    "chezVous": {
+      "titre": "Lo que ya tengo",
+      "vide": "Añada lo que ya tiene: lo usamos primero",
+      "court": "Añada lo que ya tiene",
+      "ajouter": "Añadir",
+      "modifier": "Modificar",
+      "sous": "Los platos que los usan aparecen primero y no se añaden a su compra.",
+      "aucun": "No se ha encontrado ningún alimento.",
+      "chezVous_one": "En casa ({{count}})",
+      "chezVous_many": "En casa ({{count}})",
+      "chezVous_other": "En casa ({{count}})",
+      "chezVous": "En casa ({{count}})",
+      "duMenu": "En sus menús de la semana",
+      "frequents": "Habituales en casa",
+      "termine": "Listo",
+      "recomposer": "Rehacer la semana con estos alimentos",
+      "aAcheter_one": "Por comprar ({{count}})",
+      "aAcheter_many": "Por comprar ({{count}})",
+      "aAcheter_other": "Por comprar ({{count}})",
+      "aAcheter": "Por comprar ({{count}})",
+      "rienAAcheter": "Ya tiene todo lo necesario para estos menús.",
+      "dejaChezVous_one": "Ya en casa ({{count}})",
+      "dejaChezVous_many": "Ya en casa ({{count}})",
+      "dejaChezVous_other": "Ya en casa ({{count}})",
+      "dejaChezVous": "Ya en casa ({{count}})",
+      "dejaLa": "Ya en casa",
+      "ajouterN_one": "Añadir {{count}} artículo a mi lista",
+      "ajouterN_many": "Añadir {{count}} artículos a mi lista",
+      "ajouterN_other": "Añadir {{count}} artículos a mi lista",
+      "ajouterN": "Añadir {{count}} artículos a mi lista",
+      "utilise": "Usa: {{noms}} (ya en casa)"
     }
   },
   "counts": {
@@ -4329,7 +4525,24 @@
     "connexionSous": "Comprueba tu conexión a internet e inténtalo de nuevo.",
     "fraisIndisponibles": "Gastos de envío no disponibles",
     "recalculerFrais": "Recalcular gastos",
-    "prixMisAJour": "Precio actualizado"
+    "prixMisAJour": "Precio actualizado",
+    "panier": "Carrito",
+    "dansLePanier": "En la cesta",
+    "aAcheter": "Por comprar",
+    "panierVide": "Carrito vacío",
+    "videTitre": "Tu compra al mejor precio",
+    "videTexte": "Apunta lo que necesitas en Mi lista: comparamos las tiendas cerca de ti.",
+    "remplirListe": "Llenar mi lista",
+    "coursesMenus": "Comparar la compra de mis menús",
+    "suggestions": "Sugerencias para ti",
+    "parcourirRayons": "Explorar secciones",
+    "economie": "Ahorra hasta {{montant}} comparando",
+    "meilleursPrix": "Los mejores precios cerca de ti",
+    "meilleurPrix": "Mejor precio",
+    "partager": "Compartir",
+    "partageEconomie": "Ahorro hasta {{montant}} en mi compra comparando las tiendas cercanas con Pearl List.",
+    "partageTexte": "Comparo los precios de mi compra en las tiendas cercanas con Pearl List.",
+    "cagnotte": "Saldo: {{montant}}"
   },
   "listeAvancee": {
     "habituels": "Habituales",
@@ -4346,7 +4559,8 @@
     "partageModifiable": "Lista compartida · editable",
     "partageRefuse": "Ya no puedes modificar esta lista.",
     "diminuer": "Reducir la cantidad",
-    "augmenter": "Aumentar la cantidad"
+    "augmenter": "Aumentar la cantidad",
+    "sansRegroupement": "Sin agrupar"
   },
   "accueil": {
     "bonjour": "Buenos días",
@@ -4368,7 +4582,11 @@
     "videTexte": "¿Por dónde quieres empezar?",
     "faireListe": "Hacer mi lista",
     "composerSemaine": "Planificar mi semana",
-    "commencerSeance": "Empezar una sesión"
+    "commencerSeance": "Empezar una sesión",
+    "articlesAAcheter": "{{count}} artículos por comprar",
+    "articlesAAcheter_many": "{{count}} artículos por comprar",
+    "articlesAAcheter_one": "{{count}} artículo por comprar",
+    "articlesAAcheter_other": "{{count}} artículos por comprar"
   },
   "sante": {
     "titre": "Salud conectada",

@@ -1,6 +1,6 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android (voir le fichier).
@@ -18,14 +18,16 @@ import { KEY_RESTER_CONNECTE } from "./session";
 import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import SelecteurLangue, { estLangueCourante } from "../../components/commun/SelecteurLangue";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../components/ui/GlisserPourFermer';
 
 const authStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
 
   // Top bar (back / close)
-  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 60, paddingBottom: 4, minHeight: 46 },
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 4, minHeight: 46 },
   topBtn: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
 
   // Scroll body
@@ -114,13 +116,16 @@ const authStyles = creerStyles(() => ({
   langBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 24, marginTop: 16, marginBottom: 24, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
   langBtnTxt: { ...TYPO.boutonPetit, color: THEME.ink, marginLeft: 8 },
   // Android (pliable plie) : marges reduites pour que « Continuer » ne soit pas coupe
-  // au-dessus de la barre de langue ; la SafeAreaView du bas ajoute deja la barre de navigation.
+  // au-dessus de la barre de langue ; la marge basse (zone sure) ajoute deja la barre de navigation.
   langBtnAndroid: { marginTop: 8, marginBottom: 8 },
 
   // Language picker modal
   langBackdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   langSheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '62%', paddingBottom: 36 },
   langHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 10, marginBottom: 4 },
+  zoneFermer: { marginTop: -8, marginBottom: -8 },
+  zoneFermerLigne: { flex: 1, alignItems: 'center', marginHorizontal: 12 },
+  zoneFermerPage: { width: 120, alignSelf: 'center', minHeight: TAILLES.icone },
   langHeadRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   langHeadTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, letterSpacing: -0.3 },
   langClose: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
@@ -171,6 +176,17 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const clearFE = (k) => setFieldErr((p) => (p[k] ? { ...p, [k]: '' } : p));
   const [loading, setLoading] = React.useState(false);
   const [langVisible, setLangVisible] = React.useState(false);
+  // Sélecteur de langue partagé avec le Profil (components/commun/SelecteurLangue) :
+  // choix immédiat ici, comme avant.
+  const estLangueAuth = React.useCallback((code) => estLangueCourante(i18nAuth.language, code), [i18nAuth.language]);
+  const choisirLangueAuth = React.useCallback(async (code) => {
+    try {
+      await i18nAuth.changeLanguage(code);
+      await AsyncStorage.setItem('APP_LANGUAGE', code);
+    } catch {}
+    setLangVisible(false);
+  }, [i18nAuth]);
+  const stylesLangueAuth = { row: authStyles.langRow, rowOn: authStyles.langRowActive, flag: authStyles.langFlag, label: authStyles.langLabel, labelOn: authStyles.langLabelActive };
   // Inscription en 2 étapes (comme AppUser)
   const [step, setStep] = React.useState(1);            // 1 = Authentification, 2 = Détails personnels
   const [confirmPwd, setConfirmPwd] = React.useState('');
@@ -186,6 +202,17 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const [addrLat, setAddrLat] = React.useState(null);
   const [addrLng, setAddrLng] = React.useState(null);
   const [countryPickerFor, setCountryPickerFor] = React.useState(null); // 'phone' | 'address' | null
+  // Feuilles Pays et Langue : toucher le haut ou glisser vers le bas les ferme (même geste partout).
+  const glisserPays = useGlisserPourFermer(() => setCountryPickerFor(null));
+  const glisserLangue = useGlisserPourFermer(() => setLangVisible(false));
+  // Page ouverte par-dessus l'app : poignée entre la flèche et la croix, la toucher ou la glisser
+  // vers le bas ferme la page (comme la croix). Sans croix (onClose absent) : rien ne change.
+  const glisserPage = useGlisserPourFermer(() => { if (onClose) onClose(); });
+  // Zone sûre lue au fournisseur racine (aussi dans la Modal, bord à bord sur Android) :
+  // la croix et la flèche restent en dessous de l'encoche / de la barre d'état, la feuille au-dessus des boutons du bas.
+  const insetsAuth = useSafeAreaInsets();
+  const hautBarre = { paddingTop: insetsAuth.top + 8 };
+  const basFeuille = { paddingBottom: Math.max(36, insetsAuth.bottom + 12) };
   const [dobPickerOpen, setDobPickerOpen] = React.useState(false);
   const [addrSuggestions, setAddrSuggestions] = React.useState([]);
   const addrDebounce = React.useRef(null);
@@ -334,26 +361,32 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: THEME.bg }}>
+    <Animated.View style={[{ flex: 1, backgroundColor: THEME.bg }, onClose ? glisserPage.style : null]}>
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <SafeAreaView style={authStyles.screen} edges={[]}>
-      <View style={authStyles.topBar}>
+      <View style={[authStyles.topBar, hautBarre]}>
         {isLogin && oubli ? (
           <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => setOubli(oubli === 1 ? 0 : 1)} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : !isLogin ? (
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => { if (step === 2) { setStep(1); } else { setIsLogin(true); } setError(''); }} style={authStyles.topBtn} activeOpacity={0.7}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => { if (step === 2) { setStep(1); setFieldErr({}); } else { setIsLogin(true); } setError(''); }} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="arrow-back" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : <View style={{ width: TAILLES.icone, height: TAILLES.icone }} />}
+        {/* Zone étroite autour de la poignée : un toucher perdu sur la ligne ne ferme pas la page. */}
+        {onClose ? (
+          <View style={authStyles.zoneFermerLigne}>
+            <ZoneFermer glisser={glisserPage} label={t('common.close', 'Fermer')} style={authStyles.zoneFermerPage} />
+          </View>
+        ) : null}
         {onClose ? (
           <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={onClose} style={authStyles.topBtn} activeOpacity={0.7}>
             <Ionicons name="close" size={22} color={THEME.ink} />
           </TouchableOpacity>
         ) : null}
       </View>
-      <ScrollView contentContainerStyle={[authStyles.scrollBody, !isLogin && authStyles.scrollBodySignup]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[authStyles.scrollBody, !isLogin && authStyles.scrollBodySignup, isLogin && { paddingBottom: 40 + insetsAuth.bottom }]} keyboardShouldPersistTaps="handled">
         <View style={[authStyles.brandHeader, !isLogin && authStyles.brandHeaderSignup]}>
           <Image source={require('../../assets/icon.png')} style={[authStyles.brandLogo, !isLogin && authStyles.brandLogoSignup]} resizeMode="cover" />
           <Text numberOfLines={1} style={authStyles.brandTitle}>Pearl List</Text>
@@ -568,9 +601,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 <TouchableOpacity onPress={handleSignup} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
                   {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => { setStep(1); setError(''); setFieldErr({}); }} style={authStyles.toggleLink} activeOpacity={0.7}>
-                  <Text style={authStyles.toggleTxt}>{t('auth.backToStep1', 'Retour à l\'étape précédente')}</Text>
-                </TouchableOpacity>
+                {/* Retour à l'étape 1 : la flèche en haut (un seul geste pour la même chose). */}
               </>
             )}
           </>
@@ -594,12 +625,12 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       {/* Langue : FIXE en bas de page — hors du KeyboardAvoidingView pour qu'elle
           ne remonte PAS au-dessus du clavier et ne suive pas le scroll. */}
       {!isLogin && (
-        <SafeAreaView edges={['bottom']} style={{ backgroundColor: THEME.bg }}>
+        <View style={{ backgroundColor: THEME.bg, paddingBottom: insetsAuth.bottom }}>
           <TouchableOpacity onPress={() => setLangVisible(true)} style={[authStyles.langBtn, Platform.OS === 'android' && authStyles.langBtnAndroid]} activeOpacity={0.7}>
             <Ionicons name="globe-outline" size={16} color={THEME.muted} />
             <Text numberOfLines={1} style={authStyles.langBtnTxt}>{LANGUAGES.find(l => l.code === i18nAuth.language)?.flag || '🌐'} {LANGUAGES.find(l => l.code === i18nAuth.language)?.label || 'Language'}</Text>
           </TouchableOpacity>
-        </SafeAreaView>
+        </View>
       )}
 
       {/* Roulette de date de naissance */}
@@ -614,8 +645,8 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       {/* Country / dial-code Picker Modal (inscription étape 2) */}
       <Modal onRequestClose={() => setCountryPickerFor(null)} visible={countryPickerFor !== null} animationType="none" transparent={true}>
         <View style={authStyles.langBackdrop}>
-          <View style={authStyles.langSheet}>
-            <View style={authStyles.langHandle} />
+          <Animated.View style={[authStyles.langSheet, basFeuille, glisserPays.style]}>
+            <ZoneFermer glisser={glisserPays} label={t('common.close')} poigneeStyle={authStyles.langHandle} style={authStyles.zoneFermer} />
             <View style={authStyles.langHeadRow}>
               <Text numberOfLines={1} style={authStyles.langHeadTitle}>{countryPickerFor === 'phone' ? t('auth.selectDialCode', 'Indicatif téléphonique') : t('auth.selectCountry', 'Pays')}</Text>
               <TouchableOpacity onPress={() => setCountryPickerFor(null)} style={authStyles.langClose} activeOpacity={0.7}>
@@ -646,40 +677,31 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 );
               }}
             />
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 
       {/* Language Picker Modal */}
       <Modal onRequestClose={() => setLangVisible(false)} visible={langVisible} animationType="none" transparent={true}>
         <View style={authStyles.langBackdrop}>
-          <View style={authStyles.langSheet}>
-            <View style={authStyles.langHandle} />
+          <Animated.View style={[authStyles.langSheet, basFeuille, glisserLangue.style]}>
+            <ZoneFermer glisser={glisserLangue} label={t('common.close')} poigneeStyle={authStyles.langHandle} style={authStyles.zoneFermer} />
             <View style={authStyles.langHeadRow}>
               <Text numberOfLines={1} style={authStyles.langHeadTitle}>{t('profile.language', 'Langue')}</Text>
               <TouchableOpacity onPress={() => setLangVisible(false)} style={authStyles.langClose} activeOpacity={0.7}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>
-            <FlatList
-              data={LANGUAGES}
-              keyExtractor={(item) => item.code}
+            <SelecteurLangue
+              estChoisie={estLangueAuth}
+              onChoisir={choisirLangueAuth}
+              styles={stylesLangueAuth}
+              tailleCoche={20}
               contentContainerStyle={{paddingHorizontal:14, paddingVertical:10}}
-              renderItem={({item: lang}) => (
-                <TouchableOpacity
-                  onPress={async () => { await i18nAuth.changeLanguage(lang.code); await AsyncStorage.setItem('APP_LANGUAGE', lang.code); setLangVisible(false); }}
-                  activeOpacity={0.7}
-                  style={[authStyles.langRow, i18nAuth.language === lang.code && authStyles.langRowActive]}
-                >
-                  <Text style={authStyles.langFlag}>{lang.flag}</Text>
-                  <Text numberOfLines={1} style={[authStyles.langLabel, i18nAuth.language === lang.code && authStyles.langLabelActive]}>{lang.label}</Text>
-                  {i18nAuth.language === lang.code && <Ionicons name="checkmark-circle" size={20} color={THEME.terra} />}
-                </TouchableOpacity>
-              )}
             />
-          </View>
+          </Animated.View>
         </View>
       </Modal>
-    </View>
+    </Animated.View>
   );
 }

@@ -1,5 +1,6 @@
 // Réglages de la section Muscu : rangées groupées avec un résumé d'une ligne, chacune ouvre une feuille
-// qui reprend les champs détaillés de la fiche (ProfileForm). Tout est facultatif.
+// qui reprend les champs détaillés de la fiche (ProfileForm). Tout est facultatif. « Ajouter une personne »
+// (suivre l'entraînement d'un proche) vit ici, plus en haut de l'écran Muscu.
 import React, { useCallback, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Share } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -10,6 +11,8 @@ import { Fields, summary, useFmt } from './ProfileForm';
 import { hourLabel, clockLabel } from '../../../lib/menus/muscu';
 import { lieuAffiche } from '../../../lib/menus/sport';
 import MaterielManquant, { useSportPrefs } from './MaterielManquant';
+import AjoutPersonne from '../personnes/AjoutPersonne';
+import { ouvrirAbonnement } from '../personnes/usePersonnes';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { exporterCsv, lireSuivi } from '../../../lib/menus/suivi';
@@ -83,11 +86,14 @@ const planKey = (p) =>
     p.home,
   ]);
 
-export default function SettingsPanel({ onBack, bottomPad = 60 }) {
+export default function SettingsPanel({ onBack, bottomPad = 60, p, personnes }) {
   const { t, profile, patchProfile, program, regenerate, log, personneId } = useMuscu();
   const { kg: fmt, days } = useFmt();
   const [sport] = useSportPrefs();
   const [open, setOpen] = useState(null);
+  const [ajout, setAjout] = useState(false);
+  // Ajout d'une personne : mêmes conditions que l'ancien « + » des pastilles (limite atteinte : Pearl One).
+  const ajoutPossible = !!(p && p.pret && (p.peutAjouter || p.limiteAtteinte));
   const before = useRef(null);
   const scroll = useRef(null);
   // Dernière version de regenerate : la feuille se ferme avant que la question ne soit posée.
@@ -185,6 +191,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
         <Text style={s.backTxt}>{t('muscu.hub_title')}</Text>
       </TouchableOpacity>
       <ScreenTitle title={t('muscu.av_hub_settings')} small style={{ marginTop: 6 }} />
+      {personnes ? <View style={s.personnes}>{personnes}</View> : null}
 
       {GROUPS.map((g) => (
         <View key={g.key}>
@@ -212,6 +219,29 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
       ))}
       <TexteEquilibre style={s.note}>{t('muscu.av_hub_optional')}</TexteEquilibre>
 
+      {ajoutPossible ? (
+        <>
+          <Text style={s.grp}>{t('muscu.set_grpPersons', 'Personnes suivies')}</Text>
+          <View style={s.list}>
+            <TouchableOpacity
+              onPress={() => (p.peutAjouter ? setAjout(true) : ouvrirAbonnement())}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              style={s.row}
+            >
+              <Ionicons name="person-add-outline" size={20} color={A.ink} style={s.rowIcone} />
+              <View style={{ flex: 1 }}>
+                <Text style={s.rowT}>{t('personnes.ajouter')}</Text>
+                <Text style={s.rowS} numberOfLines={2}>
+                  {t('muscu.set_addPersonSub', "Suivez l'entraînement d'un proche")}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={A.faint} />
+            </TouchableOpacity>
+          </View>
+        </>
+      ) : null}
+
       <MaterielManquant profile={profile} t={t} />
 
       <Text style={s.grp}>{t('muscu.export_grp')}</Text>
@@ -238,6 +268,8 @@ export default function SettingsPanel({ onBack, bottomPad = 60 }) {
       <View style={[s.list, s.about]}>
         <TexteEquilibre style={s.rowS}>{t('muscu.snd_credits')}</TexteEquilibre>
       </View>
+
+      {ajout && p ? <AjoutPersonne p={p} onClose={() => setAjout(false)} /> : null}
 
       <Sheet
         visible={!!open}
@@ -306,6 +338,8 @@ const s = creerStyles(() => ({
   sep: { borderTopWidth: 1, borderTopColor: A.line },
   rowT: { ...TYPE.title },
   rowS: { ...TYPE.small, marginTop: 3 },
+  rowIcone: { marginRight: ESPACE.m },
+  personnes: { marginTop: ESPACE.m },
   note: { ...TYPE.small, lineHeight: 20, marginTop: ESPACE.l, marginHorizontal: ESPACE.xs },
   about: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
 }));

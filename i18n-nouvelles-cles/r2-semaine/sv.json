@@ -1,0 +1,31 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "Det jag redan har",
+      "vide": "Lägg till det du redan har: vi använder det först",
+      "ajouter": "Lägg till",
+      "modifier": "Ändra",
+      "sous": "Rätter som använder dem kommer först, och de läggs inte till i dina inköp.",
+      "aucun": "Inget livsmedel hittades.",
+      "chezVous_one": "Hemma ({{count}})",
+      "chezVous_other": "Hemma ({{count}})",
+      "chezVous": "Hemma ({{count}})",
+      "duMenu": "I veckans menyer",
+      "frequents": "Ofta hemma",
+      "termine": "Klar",
+      "recomposer": "Gör om veckan med de här livsmedlen",
+      "aAcheter_one": "Att köpa ({{count}})",
+      "aAcheter_other": "Att köpa ({{count}})",
+      "aAcheter": "Att köpa ({{count}})",
+      "rienAAcheter": "Du har redan allt du behöver för de här menyerna.",
+      "dejaChezVous_one": "Redan hemma ({{count}})",
+      "dejaChezVous_other": "Redan hemma ({{count}})",
+      "dejaChezVous": "Redan hemma ({{count}})",
+      "dejaLa": "Redan hemma",
+      "ajouterN_one": "Lägg till {{count}} vara i min lista",
+      "ajouterN_other": "Lägg till {{count}} varor i min lista",
+      "ajouterN": "Lägg till {{count}} varor i min lista",
+      "utilise": "Använder: {{noms}} (redan hemma)"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { MARCHE, SERIF, TAILLES, ETATS, RAYON, TYPO } from "../../components/ui/marche";
-import { INSET_BAS, THEME } from "../../components/commun/theme";
+import { INSET_BAS, INSET_HAUT, THEME } from "../../components/commun/theme";
 import { creerStyles } from '../../components/ui/apparence';
 
 export const profStyles = creerStyles(() => ({
@@ -96,7 +96,7 @@ export const profStyles = creerStyles(() => ({
   guestBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', marginTop: 24 },
   guestBtnTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
   // Guest hero (design soigné) + préférences accessibles sans connexion
-  guestHero: { marginHorizontal: TAILLES.marge, marginVertical: 20, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, paddingVertical: 24, paddingHorizontal: 24, alignItems: 'center', ...THEME.shadow },
+  guestHero: { marginHorizontal: TAILLES.marge, marginTop: 8, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, paddingVertical: 24, paddingHorizontal: 24, alignItems: 'center', ...THEME.shadow },
   guestHeroIcon: { width: 78, height: 78, flexShrink: 0, borderRadius: 39, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   guestHeroTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, textAlign: 'center', letterSpacing: -0.3 },
   guestHeroHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19, fontWeight: '600' },
@@ -104,12 +104,25 @@ export const profStyles = creerStyles(() => ({
   guestHeroBtnTxt: { ...TYPO.bouton, color: MARCHE.blanc, marginLeft: 8 },
   guestHeroBtnAlt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.borderInput, paddingHorizontal: 24, height: TAILLES.bouton, borderRadius: RAYON.bouton, marginTop: 12 },
   guestHeroBtnAltTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
+  // Lien « Pas de compte ? S'inscrire » sous les boutons de l'invité.
+  guestHeroLien: { marginTop: 16, alignSelf: 'center', paddingVertical: 4 },
+  guestHeroLienTxt: { fontSize: 14, fontWeight: '600', color: THEME.muted, textAlign: 'center' },
+  guestHeroLienFort: { color: THEME.ink, fontWeight: '700', textDecorationLine: 'underline' },
   guestPrefTitle: { fontSize: 12, fontWeight: '600', color: THEME.faint, marginBottom: 12, marginLeft: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
 
   // Full-page modal header
   modalScreen: { flex: 1, backgroundColor: THEME.bg },
-  modalHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 56, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
+  // paddingTop de repli sous l'encoche ; les écrans le remplacent par useSafeAreaInsets().
+  modalHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: Math.max(56, INSET_HAUT + 12), paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   modalBack: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  // Avec poignée (glisser vers le bas pour fermer) : poignée au-dessus de la ligne flèche + titre.
+  modalHeaderPoignee: { flexDirection: 'column', alignItems: 'stretch' },
+  modalPoigneeZone: { minHeight: 22, paddingVertical: 4, marginBottom: 4 },
+  // Profil > Réglages des repas : attente ou erreur, centrées.
+  reglagesRepasCentre: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 48 },
+  reglagesRepasTexte: { fontSize: 15, color: THEME.muted, textAlign: 'center', lineHeight: 21 },
+  modalGlisser: { flex: 1 },
+  modalHeaderLigne: { flexDirection: 'row', alignItems: 'center' },
   modalTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, flex: 1, letterSpacing: -0.4 },
   modalHeaderPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: RAYON.puce, backgroundColor: THEME.terraSoft },
   modalHeaderPillTxt: { fontSize: 12, fontWeight: '600', color: THEME.terraDark },
@@ -144,6 +157,9 @@ export const profStyles = creerStyles(() => ({
   // Primary full-width button
   primaryBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
   primaryBtnDisabled: { opacity: 0.45 },
+  // Seule action d'une fenêtre (Confirmer la langue, Ouvrir Pearl Delivery) : bouton plein vert fluo.
+  boutonPlein: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  boutonPleinTxt: { color: MARCHE.blanc },
   primaryBtnTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
 
   // Picker rows (language / currency)
@@ -155,7 +171,7 @@ export const profStyles = creerStyles(() => ({
   pickerSub: { fontSize: 12, color: THEME.faint, marginTop: 2, fontWeight: '600' },
 
   // Sheet footer (confirm button area)
-  sheetFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 34 : 16 + INSET_BAS },
+  sheetFooter: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 34 : 16 + INSET_BAS },
 
   // Driver info modal hero
   driverHero: { alignItems: 'center', marginBottom: 24 },
@@ -252,9 +268,38 @@ export const profStyles = creerStyles(() => ({
   addrEmpty: { alignItems: 'center', paddingVertical: 44 },
   addrEmptyIcon: { width: 58, height: 58, borderRadius: 16, borderWidth: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addrEmptyTxt: { fontSize: 14, fontWeight: '700', color: THEME.muted },
-  addrFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 30 : 16, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
+  addrFooter: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: Platform.OS === 'ios' ? 30 : 16 + INSET_BAS, borderTopWidth: 1, borderTopColor: THEME.border, backgroundColor: THEME.card },
   addrTypeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.champ, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
   addrTypeBtnOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   addrTypeBtnTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 8 },
   addrTypeBtnTxtOn: { color: MARCHE.blanc, fontWeight: '600' },
+  // Liste d'adresses vide : message centré verticalement dans la fenêtre.
+  addrVideWrap: { flexGrow: 1, justifyContent: 'center' },
+
+  // Pastille de compteur sur une ligne (demandes de partage)
+  pastille: { backgroundColor: THEME.danger, borderRadius: 11, minWidth: 22, height: 22, flexShrink: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, marginRight: 6 },
+  pastilleTxt: { color: MARCHE.blanc, fontWeight: '800', fontSize: 12, fontVariant: ['tabular-nums'] },
+
+  // Contenu défilant des fenêtres plein écran
+  modalContenu: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 24 },
+  modalContenuLong: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 40 },
+  modalContenuForm: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 20 },
+  modalContenuListe: { paddingHorizontal: TAILLES.marge, paddingTop: 16, paddingBottom: 20 },
+  modalCentre: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  pickerIcone: { marginRight: 12 },
+  pickerCorps: { flex: 1, minWidth: 0 },
+  limitCorps: { flex: 1 },
+  limitDroite: { alignItems: 'flex-end' },
+  limitIcone: { marginTop: 2 },
+  livreurCta: { marginTop: 16 },
+  pwdAide: { fontSize: 12, color: THEME.faint, marginTop: 6, lineHeight: 17 },
+  annulerSecondaire: { flex: 1, borderColor: MARCHE.border, backgroundColor: MARCHE.second },
+  annulerSecondaireTxt: { color: MARCHE.ink },
+
+  // Carte d'erreur avec Réessayer (chargement du profil, des adresses)
+  erreurCarte: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.dangerSoft, borderRadius: RAYON.carte, padding: 16, marginHorizontal: TAILLES.marge, marginTop: 8 },
+  erreurCarteDansModale: { marginHorizontal: 0, marginTop: 0, marginBottom: 12 },
+  erreurTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: THEME.danger, marginLeft: 10, lineHeight: 18 },
+  erreurBtn: { marginLeft: 10, paddingHorizontal: 12, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.danger, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  erreurBtnTxt: { ...TYPO.boutonPetit, color: THEME.danger },
 }));

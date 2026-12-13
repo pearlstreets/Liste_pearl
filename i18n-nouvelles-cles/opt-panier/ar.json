@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "أسعار تقديرية (~) للاسترشاد فقط"
+    },
+    "pearl": {
+      "trouves_zero": "لم يُعثر على أي منتج في Pearl Streets · {{total}}",
+      "trouves_one": "منتج واحد متوفر في Pearl Streets · {{total}}",
+      "trouves_two": "منتجان متوفران في Pearl Streets · {{total}}",
+      "trouves_few": "{{count}} منتجات متوفرة في Pearl Streets · {{total}}",
+      "trouves_many": "{{count}} منتجًا متوفرًا في Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} منتج متوفر في Pearl Streets · {{total}}"
+    }
+  }
+}

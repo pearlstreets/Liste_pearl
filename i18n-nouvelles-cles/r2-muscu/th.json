@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "ออกจากการฝึกหรือไม่?",
+      "wk_quit_text": "เซ็ตที่คุณบันทึกไว้จะยังอยู่หากกลับมาฝึกต่อภายหลัง",
+      "wk_quit_later": "ฝึกต่อภายหลัง",
+      "pf2_bestNeutral": "เวลาที่แนะนำสำหรับการฝึกของคุณ",
+      "pf2_why_actuel": "{{h}} เวลาปัจจุบันของคุณ",
+      "pf_agePlaceholder": "เช่น 30",
+      "pf_heightPlaceholder": "เช่น 175 ซม.",
+      "pf_weightPlaceholder": "เช่น 70 กก.",
+      "av_st_weightNone": "เพิ่มน้ำหนักของคุณเพื่อติดตามความเปลี่ยนแปลง"
+    }
+  }
+}

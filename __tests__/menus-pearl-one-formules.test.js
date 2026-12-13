@@ -33,6 +33,7 @@ import {
   formaterDate,
   dureeGarantie,
   lignesAvantages,
+  lignesEnPlus,
   formuleRecommandee,
 } from '../components/menus/pearlOne/formulesLogique';
 import { etatPersonnes } from '../lib/menus/personnes';
@@ -294,6 +295,28 @@ describe('mise en forme du pop-up', () => {
     expect(lignesAvantages({ avant_premiere_heures: -1 }).map((l) => l.cle)).toEqual([
       'avantPremiere',
     ]);
+  });
+
+  test('formule plus chère : seulement ce qu\'elle ajoute à la précédente', () => {
+    const fs = [
+      { code: 'ultime', nom: 'Ultime', prix: 1999, avantages: AV.ultime },
+      { code: 'essentiel', nom: 'Essentiel', prix: 499, avantages: AV.essentiel },
+      { code: 'plus', nom: 'Plus', prix: 999, avantages: AV.plus },
+    ];
+    // La moins chère : tout.
+    expect(lignesEnPlus(fs, 'essentiel', 'fr')).toEqual({ base: null, lignes: lignesAvantages(AV.essentiel, 'fr') });
+    // Plus : comparée à Essentiel (tri par prix), sans les lignes identiques (assistant, santé).
+    const p = lignesEnPlus(fs, 'plus', 'fr');
+    expect(p.base).toBe('Essentiel');
+    expect(p.lignes.map((l) => l.cle)).toEqual(['personnes', 'avantPremiereH']);
+    // Ultime : comparée à Plus ; l'avance passe de 24 h à 48 h, donc citée.
+    const u = lignesEnPlus(fs, 'ultime', 'fr');
+    expect(u.base).toBe('Plus');
+    expect(u.lignes.map((l) => l.cle)).toContain('avantPremiereH');
+    expect(u.lignes.map((l) => l.cle)).not.toContain('sante');
+    // Formule inconnue ou liste vide : rien, sans planter.
+    expect(lignesEnPlus(fs, 'x', 'fr')).toEqual({ base: null, lignes: [] });
+    expect(lignesEnPlus(null, 'plus', 'fr')).toEqual({ base: null, lignes: [] });
   });
 
   test('formule mise en avant : Plus, sinon celle du milieu', () => {

@@ -1,0 +1,10 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "估算价格(~),仅供参考"
+    },
+    "pearl": {
+      "trouves_other": "在 Pearl Streets 找到 {{count}} 件商品 · {{total}}"
+    }
+  }
+}

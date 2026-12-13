@@ -82,6 +82,10 @@ const POIDS_PIECE_AJOUTS = {
   huitre: 10, // chair d'une huître moyenne
   'papaye-verte': 700, // chair d'une papaye verte moyenne
   'feuilles-wonton': 8, // feuille de 9 cm de côté, USDA FDC 172802 (portion « wrapper, wonton »)
+  laurier: 0.2, // feuille séchée
+  'pain-pita': 60,
+  'feuille-brick': 10,
+  'pain-hot-dog': 50, // valeurs nutritionnelles de pain-burger (même pain au lait)
 };
 
 function echec(msg) {

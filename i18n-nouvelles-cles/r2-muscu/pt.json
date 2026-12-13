@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "Sair do treino?",
+      "wk_quit_text": "As séries registradas ficam guardadas se retomar mais tarde.",
+      "wk_quit_later": "Retomar mais tarde",
+      "pf2_bestNeutral": "Horários sugeridos para os seus treinos",
+      "pf2_why_actuel": "{{h}}, o seu horário atual",
+      "pf_agePlaceholder": "ex. 30",
+      "pf_heightPlaceholder": "ex. 175 cm",
+      "pf_weightPlaceholder": "ex. 70 kg",
+      "av_st_weightNone": "Adicione o seu peso para acompanhar a evolução."
+    }
+  }
+}
