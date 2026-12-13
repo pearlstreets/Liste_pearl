@@ -1311,7 +1311,8 @@ export default function WeekScreen({
                     s.fill,
                     {
                       width: `${Math.max(4, Math.round(ratio * 100))}%`,
-                      backgroundColor: over ? T.accent : MARCHE.accent,
+                      // dépassé : même orange d'alerte que le texte « au-dessus du budget », jamais vert
+                      backgroundColor: over ? ETATS.alerte.texte : MARCHE.accent,
                     },
                   ]}
                 />

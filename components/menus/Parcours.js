@@ -87,10 +87,15 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
     HouseholdSection,
     PetsCounts,
     DietSection,
-    PrefsSection,
+    PrefsSwitches,
+    QuickPicker,
+    TreatsPicker,
+    CuisinesPicker,
+    LikesPicker,
     EquipmentSection,
     MealsSection,
   } = require('./ProfileForms');
+  const { ObjectivesChecks } = require('./Questionnaire');
   // Brouillon : changements accumulés (patch), profil affiché = profil enregistré + patch.
   const [patch, setPatch] = useState({});
   const [applying, setApplying] = useState(false);
@@ -101,6 +106,8 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
   // Goûts : ingrédients aimés ou évités (moteur de goûts, enregistrés à chaque touche), dépliés à la demande.
   // section dépliée d'office quand d'anciens « Ingrédients à éviter » y sont rangés
   const [ingOuvert, setIngOuvert] = useState(() => exclusDuProfil(profile).length > 0);
+  // Goûts : repas plaisir, cuisines et goûts préférés repliés (feuille courte : l'essentiel d'abord).
+  const [plusOuvert, setPlusOuvert] = useState(false);
   const insets = useSafeAreaInsets();
   // Clavier ouvert : les boutons du bas s'effacent, la zone qui défile garde la place (suggestions visibles)
   const clavier = useClavierOuvert();
@@ -331,17 +338,24 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
             </>
           ) : null}
           {kind === 'regime' ? (
-            <DietSection
-              profile={brouillon}
-              onChange={change}
-              texts={texts}
-              ingredients={ingredients}
-              only={['diets', 'allergies']}
-            />
+            <>
+              <DietSection
+                profile={brouillon}
+                onChange={change}
+                texts={texts}
+                ingredients={ingredients}
+                only={['diets', 'allergies']}
+              />
+              {/* objectifs du foyer (dont « Manger plus de protéines »), modifiables après le questionnaire */}
+              <Text style={s.label}>{t('fix4menus.objectifs', 'Vos objectifs')}</Text>
+              <ObjectivesChecks profile={brouillon} onChange={change} />
+            </>
           ) : null}
           {kind === 'gouts' ? (
             <>
-              <PrefsSection profile={brouillon} onChange={change} texts={texts} />
+              <PrefsSwitches profile={brouillon} onChange={change} />
+              {/* deux réglages de temps distincts, côte à côte : préférence du lundi au vendredi, limite stricte */}
+              <QuickPicker profile={brouillon} onChange={change} />
               <DietSection
                 profile={brouillon}
                 onChange={change}
@@ -364,6 +378,25 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
               {ingOuvert ? (
                 <PreferencesIngredients profil={brouillon} onChange={change} onChampFocus={champVisible} />
               ) : null}
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => setPlusOuvert((v) => !v)}
+                style={s.deplier}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: plusOuvert }}
+              >
+                <Text style={s.deplierTxt} numberOfLines={2}>
+                  {t('fix4menus.goutsPlus', 'Repas plaisir, cuisines et goûts préférés')}
+                </Text>
+                <Ionicons name={plusOuvert ? 'chevron-up' : 'chevron-down'} size={18} color={T.muted} />
+              </TouchableOpacity>
+              {plusOuvert ? (
+                <>
+                  <TreatsPicker profile={brouillon} onChange={change} />
+                  <CuisinesPicker profile={brouillon} onChange={change} />
+                  <LikesPicker profile={brouillon} onChange={change} texts={texts} />
+                </>
+              ) : null}
             </>
           ) : null}
           {kind === 'equipement' ? (
@@ -375,7 +408,8 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
               <MealsSection profile={brouillon} onChange={change} />
             </>
           ) : null}
-          <View style={{ height: 8 }} />
+          {/* clavier ouvert : marge de fin pour que le champ remonte en haut, suggestions entières dessous */}
+          <View style={{ height: clavier ? 360 : 8 }} />
           </View>
         </ScrollView>
         <View style={[{ marginTop: 10 }, clavier && s.cache]}>
@@ -470,6 +504,7 @@ const s = creerStyles(() => ({
     borderTopColor: T.border,
   },
   deplierTxt: { flex: 1, fontSize: 16, fontWeight: '600', color: T.ink },
+  label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 8 },
   bar: {
     flexDirection: 'row',
     backgroundColor: MARCHE.card,

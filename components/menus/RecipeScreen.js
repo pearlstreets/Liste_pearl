@@ -979,6 +979,16 @@ export default function RecipeScreen({
               </Text>
             </TouchableOpacity>
           ) : null}
+          {!mine && shownLines.some((l) => substitutsDe(l.remplace || l.key, ingredients).length > 0) ? (
+            <View style={s.subAide}>
+              <View style={s.subAideIcone}>
+                <Ionicons name="swap-horizontal" size={12} color={T.ink} />
+              </View>
+              <Text style={s.subAideTxt} numberOfLines={2}>
+                {t('fix4menus.remplacerAide', 'Ingrédient remplaçable : touchez cette pastille pour choisir un équivalent.')}
+              </Text>
+            </View>
+          ) : null}
           <View style={s.bubbles}>
             {shownLines.map((l, i) => {
               const on = !!have[l.key];
@@ -1027,19 +1037,22 @@ export default function RecipeScreen({
                     </Text>
                   </TouchableOpacity>
                   {peutRemplacer ? (
+                    // « Remplacer » : même pastille ⇄ posée sur la bulle de chaque ingrédient remplaçable
+                    // (pleine une fois remplacé), les cellules gardent toutes la même hauteur
                     <TouchableOpacity
                       onPress={() => setSubFor(orig)}
-                      style={s.subBtn}
-                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      style={[s.subBadge, l.remplace && s.subBadgeOn]}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       accessibilityRole="button"
-                      accessibilityLabel={t('recettesPlus.sub.a11y', {
+                      accessibilityLabel={`${t('recettesPlus.sub.a11y', {
                         name: texts.ingredientName(orig),
-                      })}
+                      })}${l.remplace ? `, ${t('recettesPlus.sub.replaced')}` : ''}`}
                     >
-                      <Ionicons name="swap-horizontal" size={12} color={T.ink} style={{ marginRight: 3 }} />
-                      <Text style={s.subBtnTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                        {l.remplace ? t('recettesPlus.sub.replaced') : t('recettesPlus.sub.button')}
-                      </Text>
+                      <Ionicons
+                        name="swap-horizontal"
+                        size={14}
+                        color={l.remplace ? MARCHE.surAccent : T.ink}
+                      />
                     </TouchableOpacity>
                   ) : null}
                 </View>
@@ -1685,19 +1698,34 @@ const s = creerStyles(() => ({
   },
   bubbleQty: { fontSize: 13, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
   bubbleName: { fontSize: 12, color: T.muted, marginTop: 1, textAlign: 'center', lineHeight: 16 },
-  // « Remplacer » : petite pastille collée sous le nom de son ingrédient (même cellule, même fond)
-  subBtn: {
-    flexDirection: 'row',
+  // « Remplacer » : pastille ⇄ en bas à droite de la bulle (comme la coche en haut à droite)
+  subBadge: {
+    position: 'absolute',
+    top: 42,
+    right: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
-    maxWidth: '100%',
-    marginTop: 2,
-    minHeight: 26,
-    paddingHorizontal: 8,
-    borderRadius: 13,
-    backgroundColor: T.subtle,
   },
-  subBtnTxt: { flexShrink: 1, fontSize: 12, fontWeight: '700', color: T.ink },
+  subBadgeOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  subAide: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  subAideIcone: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: T.border,
+    backgroundColor: MARCHE.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+  subAideTxt: { flex: 1, fontSize: 13, color: T.muted, lineHeight: 18 },
   stepHead: {
     flexDirection: 'row',
     alignItems: 'center',

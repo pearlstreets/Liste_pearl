@@ -200,7 +200,7 @@ const OBJECTIVE_ICONS = {
 };
 
 // Objectifs du foyer : cases à cocher (profile.objectives).
-function ObjectivesChecks({ profile, onChange }) {
+export function ObjectivesChecks({ profile, onChange }) {
   const t = useT();
   const cur = Array.isArray(profile.objectives) ? profile.objectives : [];
   return (

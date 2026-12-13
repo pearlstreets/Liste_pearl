@@ -425,14 +425,30 @@ export default function KitchenMode({ id, persons, onClose }) {
   // Après Lancer / C'est fait / Défaire : la carte « À faire maintenant » est recalée en haut de la
   // liste dès sa nouvelle mise en page (titre entier, boutons visibles au-dessus de la barre du bas).
   const recaler = useRef(false);
-  const surPlaceCarte = (y) => {
+  // Hauteur visible de la liste (entre l'en-tête, parfois sur 2 lignes, et la barre du bas) : petite hauteur =
+  // minuteur compact, et une carte plus haute que la zone est recalée sur ses boutons (jamais rognés).
+  const [hListe, setHListe] = useState(0);
+  const hListeRef = useRef(0);
+  const nowH = useRef(0);
+  const surListe = (e) => {
+    const h = Math.round(e.nativeEvent.layout.height);
+    hListeRef.current = h;
+    if (h !== hListe) setHListe(h);
+  };
+  const serre = hListe > 0 && hListe < 470;
+  const surPlaceCarte = (y, h) => {
     nowY.current = y;
+    nowH.current = h > 0 ? h : 0;
     if (!recaler.current) return;
     recaler.current = false;
     const St = SRef.current;
     // un bandeau d'alerte est en haut de la liste : il reste visible en entier
     const alerte = St.cooks.some((c) => c.ok && consumerOf(St, c.k) >= 0);
-    if (scroll.current) scroll.current.scrollTo({ y: alerte ? 0 : Math.max(0, y - 8), animated: true });
+    let cible = alerte ? 0 : Math.max(0, y - 8);
+    const vue = hListeRef.current;
+    // carte plus haute que la zone visible : son bas (C'est fait, Pause) reste au-dessus de la barre du bas
+    if (!alerte && vue > 0 && nowH.current + 16 > vue) cible = Math.max(0, y + nowH.current - vue + 16);
+    if (scroll.current) scroll.current.scrollTo({ y: cible, animated: true });
   };
   const anim = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -499,7 +515,16 @@ export default function KitchenMode({ id, persons, onClose }) {
     body.push(
       <View key="fin" style={s.fin}>
         <TexteEquilibre style={s.finTitle}>{t('cook.k.bonAppetit')}</TexteEquilibre>
-        <TexteEquilibre style={s.nd}>{t('cook.k.readyAfter', { min: minutes(S.t) })}</TexteEquilibre>
+        {/* durée réelle, nommée comme telle, à côté du temps prévu de la recette (jamais « Prêt en 1 min » seul) */}
+        <TexteEquilibre style={s.nd}>
+          {recipe && Number(recipe.timeMin) > 0
+            ? t('fix4menus.cuisineEnPrevu', {
+                reel: minutes(S.t),
+                prevu: Math.round(Number(recipe.timeMin)),
+                defaultValue: 'Cuisiné en {{reel}} min (temps prévu : {{prevu}} min)',
+              })
+            : t('fix4menus.cuisineEn', { reel: minutes(S.t), defaultValue: 'Cuisiné en {{reel}} min' })}
+        </TexteEquilibre>
         {noteFinOuverte && recipe && !recipe.custom ? (
           <NoteRapide
             sombre
@@ -636,7 +661,7 @@ export default function KitchenMode({ id, persons, onClose }) {
               ],
             },
           ]}
-          onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y)}
+          onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y, e.nativeEvent.layout.height)}
         >
           <Text style={s.nl}>{t('cook.k.now')}</Text>
           <TexteEquilibre style={s.nowTitle}>{textOf(x)}</TexteEquilibre>
@@ -664,9 +689,9 @@ export default function KitchenMode({ id, persons, onClose }) {
             </>
           ) : (
             <>
-              <View style={s.ring}>
+              <View style={[s.ring, serre && s.ringSerre]}>
                 <Text
-                  style={[s.big, st.pz && { color: SECOND }]}
+                  style={[s.big, serre && s.bigSerre, st.pz && { color: SECOND }]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                 >
@@ -886,6 +911,7 @@ export default function KitchenMode({ id, persons, onClose }) {
       <ScrollView
         ref={scroll}
         style={s.ls}
+        onLayout={surListe}
         contentContainerStyle={{
           paddingHorizontal: TAILLES.marge,
           paddingTop: 16,
@@ -1142,6 +1168,9 @@ const s = creerStyles(() => ({
     marginTop: 6,
     fontVariant: ['tabular-nums'],
   },
+  // petite zone visible (titre sur 2 lignes, petit écran) : minuteur plus bas, boutons toujours visibles
+  ringSerre: { width: 92, height: 92, borderRadius: 46, borderWidth: 4, marginBottom: 8 },
+  bigSerre: { fontSize: 28, marginTop: 2 },
   bar: { height: 6, backgroundColor: AVENIR, borderRadius: 3, overflow: 'hidden' },
   barIn: { height: 6, backgroundColor: MARCHE.accent },
   over: { textAlign: 'center', color: ORANGE, fontWeight: '700', fontSize: 15, marginTop: 8 },

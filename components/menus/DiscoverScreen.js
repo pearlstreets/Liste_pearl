@@ -55,6 +55,7 @@ import { remoteRecipePhotoUri } from '../../lib/menus/photoManifest';
 import FeuilleFiltres, { TEMPS } from './FeuilleFiltres';
 import { DejaChezVousCarte, DejaChezVousFeuille } from './DejaChezVous';
 import { clesChezVous } from '../../lib/menus/dejaChezVous';
+import { calculerPrixCatalogue, prixCatalogueEnMemoire } from '../../lib/menus/prixCatalogue';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
@@ -304,9 +305,11 @@ export default function DiscoverScreen({
     setFiltres(filtresInitiaux(null));
     setEasy(false);
   }, []);
+  // Le tri choisi reste tant que l'on est sur Recettes (sélection, onglet) : seul « Effacer les filtres »
+  // ou la croix de sa puce le remet à « Pertinence ».
   const ouvrirGroupe = useCallback(
     (g) => {
-      setFiltres({ ...filtresInitiaux(null), group: g });
+      setFiltres((f) => ({ ...filtresInitiaux(null), group: g, tri: f.tri }));
       setEasy(false);
       setMode('ideas');
     },
@@ -317,7 +320,7 @@ export default function DiscoverScreen({
   const changerMode = useCallback(
     (x) => {
       if (x !== mode) {
-        setFiltres(filtresInitiaux(null));
+        setFiltres((f) => ({ ...filtresInitiaux(null), tri: f.tri }));
         setEasy(false);
         setQ('');
       }
@@ -434,21 +437,57 @@ export default function DiscoverScreen({
 
   // Prix par portion, temps et protéines de chaque case du catalogue (colonnes déjà en mémoire) : filtre
   // « Budget par portion » et tris. Recettes écrites à la main : coût estimé pour une personne.
+  // Tri par prix et budget par portion : le prix exact affiché sur les cartes (convives du foyer, placard
+  // exclu), calculé par tranches en arrière-plan puis gardé ; en attendant, l'arrondi au dixième de la colonne.
+  const persFoyer = useMemo(() => personsFor(profile, null, null), [profile]);
+  const prixVoulu = useCat && (tri === 'prix' || maxCost > 0);
+  const [prixCalc, setPrixCalc] = useState(null);
+  const prixExacts = prixVoulu
+    ? prixCatalogueEnMemoire(ingredients, persFoyer, pantryProfil) ||
+      (prixCalc && prixCalc.ingredients === ingredients && prixCalc.pers === persFoyer && prixCalc.pantry === pantryProfil
+        ? prixCalc.prix
+        : null)
+    : null;
+  const prixManquent = prixVoulu && !prixExacts;
+  useEffect(() => {
+    if (!prixManquent) return undefined;
+    let off = false;
+    calculerPrixCatalogue({
+      ingredients,
+      persons: persFoyer,
+      pantry: pantryProfil,
+      yieldFn: () => new Promise((r) => setTimeout(r, 0)),
+      cancelled: () => off,
+    })
+      .then((prix) => {
+        if (!off && prix) setPrixCalc({ prix, ingredients, pers: persFoyer, pantry: pantryProfil });
+      })
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, [prixManquent, ingredients, persFoyer, pantryProfil]);
   const cols = useMemo(() => {
     if (!useCat || !catalog || typeof catalog.column !== 'function') return null;
     try {
-      return { cost: catalog.column('cost'), time: catalog.column('time'), prot: catalog.column('prot') };
+      return {
+        cost: catalog.column('cost'),
+        time: catalog.column('time'),
+        prot: catalog.column('prot'),
+        prix: prixExacts,
+      };
     } catch {
       return null;
     }
-  }, [useCat, catalog]);
+  }, [useCat, catalog, prixExacts]);
   const coutRecette = m.costOf;
   const infoLegacy = useCallback(
     (r) => {
       let cout = 0;
       try {
-        const c = coutRecette ? coutRecette(r, 1) : null;
-        cout = c && c.total > 0 && !c.unpriced ? c.total : 0;
+        // même prix que la carte : par personne, pour les convives du foyer
+        const c = coutRecette ? coutRecette(r, persFoyer) : null;
+        cout = c && c.perPerson > 0 ? c.perPerson : 0;
       } catch {
         cout = 0;
       }
@@ -459,7 +498,7 @@ export default function DiscoverScreen({
         kcal: Number(r.kcal) || 0,
       };
     },
-    [coutRecette]
+    [coutRecette, persFoyer]
   );
 
   const results = useMemo(() => {
@@ -1186,7 +1225,8 @@ export default function DiscoverScreen({
         icone="search"
         // court : jamais coupé par l'icône photo, sans chiffre qui contredirait le total des filtres
         placeholder={t('fix3.rechercherRecette', 'Rechercher une recette')}
-        sansSuggestions={mode !== 'ideas' || !!q}
+        // filtres actifs : les résultats filtrés juste sous la barre, sans rangée de questions au-dessus
+        sansSuggestions={mode !== 'ideas' || !!q || nFiltres > 0}
         style={{ marginTop: 4 }}
       />
     </View>
