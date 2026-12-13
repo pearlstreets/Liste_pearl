@@ -7,7 +7,7 @@ import { useMuscu } from './MuscuContext';
 import { A, TYPE, Card, TextLink, ask } from './kit';
 import { ESPACE } from '../../ui/marche';
 import { extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
-import { volumeParMuscle } from '../../../lib/menus/muscuStats';
+import { musclesDeLaSemaine } from '../../../lib/menus/muscuStats';
 import { Ligne } from './progres/VolumeSemaine';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -73,29 +73,20 @@ export function IntensityNotes({ ex, partner, lastSet }) {
 export default function MonteeCard() {
   const { t, fmt, plan, program, log, today, profile, patchProfile, regenerate, muscleName, lecture } =
     useMuscu();
-  // Muscles prévus cette semaine (les plus chargés d'abord), chiffrés par le calcul partagé avec Progrès.
-  const prevus = useMemo(
+  // Muscles prévus ou déjà travaillés cette semaine : même liste, même ordre que Progrès (musclesDeLaSemaine).
+  const rows = useMemo(
     () =>
-      plan && plan.planned
-        ? Object.entries(plan.planned)
-            .filter(([, n]) => n > 0)
-            .sort((a, b) => b[1] - a[1])
-            .map(([m]) => m)
+      plan
+        ? musclesDeLaSemaine(log, {
+            today,
+            goal: profile && profile.goal,
+            level: profile && profile.level,
+            program,
+            planned: plan.planned,
+          })
         : [],
-    [plan]
+    [log, today, profile, program, plan]
   );
-  const rows = useMemo(() => {
-    const parMuscle = {};
-    for (const v of volumeParMuscle(log, {
-      today,
-      goal: profile && profile.goal,
-      level: profile && profile.level,
-      program,
-      inclure: prevus,
-    }))
-      parMuscle[v.muscle] = v;
-    return prevus.map((m) => parMuscle[m]).filter(Boolean);
-  }, [log, today, profile, program, prevus]);
   const extra = useMemo(
     () => extraSessionAdvice(log, { trainDays: profile.trainDays, today }),
     [log, profile.trainDays, today]

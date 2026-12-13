@@ -3820,6 +3820,7 @@
       "pg_ilyaH_other": "vor {{count}} Std.",
       "pg_ilyaJ_one": "vor {{count}} Tag",
       "pg_ilyaJ_other": "vor {{count}} Tagen",
+      "pg_ilyaMoinsH": "vor weniger als einer Stunde",
       "pg_impArchive_one": "Das älteste wird ins Archiv verschoben (bleibt erhalten).",
       "pg_impArchive_other": "Die {{count}} ältesten werden ins Archiv verschoben (bleiben erhalten).",
       "pg_impBouton_one": "{{count}} Training importieren",

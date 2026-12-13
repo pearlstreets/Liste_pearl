@@ -3825,6 +3825,7 @@
       "pg_ilyaH_many": "il y a {{count}} h",
       "pg_ilyaJ_one": "il y a {{count}} jour",
       "pg_ilyaJ_other": "il y a {{count}} jours",
+      "pg_ilyaMoinsH": "il y a moins d'une heure",
       "pg_ilyaJ_many": "il y a {{count}} jours",
       "pg_impArchive_one": "La plus ancienne sera rangée dans l’archive (gardée).",
       "pg_impArchive_other": "Les {{count}} plus anciennes seront rangées dans l’archive (gardées).",

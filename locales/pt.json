@@ -3831,6 +3831,7 @@
       "pg_ilyaH_many": "há {{count}} h",
       "pg_ilyaJ_one": "há {{count}} dia",
       "pg_ilyaJ_other": "há {{count}} dias",
+      "pg_ilyaMoinsH": "há menos de uma hora",
       "pg_ilyaJ_many": "há {{count}} dias",
       "pg_impArchive_one": "O mais antigo será guardado no arquivo (mantido).",
       "pg_impArchive_other": "Os {{count}} mais antigos serão guardados no arquivo (mantidos).",

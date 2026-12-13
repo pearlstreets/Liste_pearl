@@ -3929,6 +3929,7 @@
       "pg_ilyaJ_few": "{{count}} дня назад",
       "pg_ilyaJ_many": "{{count}} дней назад",
       "pg_ilyaJ_other": "{{count}} дня назад",
+      "pg_ilyaMoinsH": "меньше часа назад",
       "pg_impArchive_one": "{{count}} самая старая будет перенесена в архив (сохранится).",
       "pg_impArchive_few": "{{count}} самые старые будут перенесены в архив (сохранятся).",
       "pg_impArchive_many": "{{count}} самых старых будут перенесены в архив (сохранятся).",

@@ -3822,6 +3822,7 @@
       "pg_ilyaH_other": "{{count}} h ago",
       "pg_ilyaJ_one": "{{count}} day ago",
       "pg_ilyaJ_other": "{{count}} days ago",
+      "pg_ilyaMoinsH": "less than an hour ago",
       "pg_impArchive_one": "The oldest one will be moved to the archive (kept).",
       "pg_impArchive_other": "The {{count}} oldest will be moved to the archive (kept).",
       "pg_impBouton_one": "Import {{count}} session",

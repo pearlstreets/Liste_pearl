@@ -7,7 +7,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../../ui/IoniconsSens';
 import { useMuscu } from '../MuscuContext';
 import { A, Card, TextLink } from '../kit';
-import { volumeParMuscle } from '../../../../lib/menus/muscuStats';
+import { musclesDeLaSemaine } from '../../../../lib/menus/muscuStats';
 import { ESPACE } from '../../../ui/marche';
 import { creerStyles } from '../../../ui/apparence';
 import TexteEquilibre from '../../../ui/TexteEquilibre';
@@ -72,28 +72,26 @@ export const Ligne = memo(function Ligne({ v, nom, t, fmt, onPress }) {
 /** journal : séances affichées ; onMuscle(muscle) : toucher une ligne (récupération du muscle). */
 function VolumeSemaine({ journal, onMuscle }) {
   const ctx = useMuscu();
-  const { t, profile, program, today, muscleName, fmt } = ctx;
+  const { t, profile, program, plan, today, muscleName, fmt } = ctx;
   const log = Array.isArray(journal) ? journal : ctx.log;
   const [tout, setTout] = useState(false);
   const [aide, setAide] = useState(false);
-  const liste = useMemo(
+  // Même liste et même ordre que la carte de montée d'Aujourd'hui : muscles prévus ou travaillés cette semaine,
+  // les travaillés d'abord (les plus chargés en haut).
+  const tries = useMemo(
     () =>
-      volumeParMuscle(log, {
+      musclesDeLaSemaine(log, {
         today,
         goal: profile && profile.goal,
         level: profile && profile.level,
         program,
+        planned: plan && plan.planned,
       }),
-    [log, today, profile, program]
-  );
-  // Les muscles travaillés d'abord (les plus chargés en haut), puis ceux du programme pas encore faits.
-  const tries = useMemo(
-    () => [...liste].sort((a, b) => (b.sets > 0) - (a.sets > 0) || b.sets / b.max - a.sets / a.max),
-    [liste]
+    [log, today, profile, program, plan]
   );
   if (!tries.length) return null;
   const vus = tout ? tries : tries.slice(0, COURT);
-  const ok = liste.filter((v) => v.zone === 'optimal').length;
+  const ok = tries.filter((v) => v.zone === 'optimal').length;
   return (
     <>
       <Titre>{t('muscu.pg_semaineMuscle', 'Cette semaine par muscle')}</Titre>
@@ -108,7 +106,7 @@ function VolumeSemaine({ journal, onMuscle }) {
           <Text style={s.resume} numberOfLines={2}>
             {t('muscu.pg_zonesOk', {
               count: ok,
-              total: liste.length,
+              total: tries.length,
               defaultValue: '{{count}} muscles sur {{total}} dans la zone',
             })}
           </Text>

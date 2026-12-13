@@ -4048,6 +4048,7 @@
       "pg_ilyaH_many": "قبل {{count}} ساعة",
       "pg_ilyaJ_one": "قبل يوم واحد",
       "pg_ilyaJ_other": "قبل {{count}} يوم",
+      "pg_ilyaMoinsH": "قبل أقل من ساعة",
       "pg_ilyaJ_zero": "قبل {{count}} يوم",
       "pg_ilyaJ_two": "قبل {{count}} يوم",
       "pg_ilyaJ_few": "قبل {{count}} يوم",

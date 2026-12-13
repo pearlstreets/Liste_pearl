@@ -29,7 +29,9 @@ export function Titre({ children, style }) {
 /** « il y a 5 h », « il y a 2 jours » (ms passées), ou '' si inconnu. */
 export function ilYa(t, ms, now = Date.now()) {
   if (!(ms > 0)) return '';
-  const h = Math.max(0, Math.round((now - ms) / 3600000));
+  const ecart = now - ms;
+  if (ecart < 3600000) return t('muscu.pg_ilyaMoinsH', "il y a moins d'une heure");
+  const h = Math.max(1, Math.round(ecart / 3600000));
   if (h < 24) return t('muscu.pg_ilyaH', { count: h, defaultValue: 'il y a {{count}} h' });
   const j = Math.round(h / 24);
   return t('muscu.pg_ilyaJ', { count: j, defaultValue: 'il y a {{count}} jours' });

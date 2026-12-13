@@ -3822,6 +3822,7 @@
       "pg_ilyaH_other": "för {{count}} h sedan",
       "pg_ilyaJ_one": "för {{count}} dag sedan",
       "pg_ilyaJ_other": "för {{count}} dagar sedan",
+      "pg_ilyaMoinsH": "för mindre än en timme sedan",
       "pg_impArchive_one": "Det äldsta flyttas till arkivet (sparas).",
       "pg_impArchive_other": "De {{count}} äldsta flyttas till arkivet (sparas).",
       "pg_impBouton_one": "Importera {{count}} pass",

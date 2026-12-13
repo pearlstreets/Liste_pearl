@@ -3818,6 +3818,7 @@
       "pg_ilyaH_other": "{{count}} ชม. ที่แล้ว",
       "pg_ilyaJ_one": "{{count}} วันที่แล้ว",
       "pg_ilyaJ_other": "{{count}} วันที่แล้ว",
+      "pg_ilyaMoinsH": "ไม่ถึง 1 ชม. ที่แล้ว",
       "pg_impArchive_one": "{{count}} ครั้งที่เก่าที่สุดจะถูกย้ายไปที่คลัง (ยังเก็บไว้)",
       "pg_impArchive_other": "{{count}} ครั้งที่เก่าที่สุดจะถูกย้ายไปที่คลัง (ยังเก็บไว้)",
       "pg_impBouton_one": "นำเข้า {{count}} ครั้ง",

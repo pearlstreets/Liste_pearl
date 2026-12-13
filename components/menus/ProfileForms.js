@@ -719,8 +719,8 @@ export const DietSection = memo(function DietSection({
 // que EQUIPMENT.
 export const EQUIPMENT_ICONS = {
   'micro-ondes': 'microwave',
-  four: 'toaster-oven',
-  plaques: 'stove',
+  four: 'stove', // cuisinière avec porte de four (toaster-oven ressemblait au micro-ondes)
+  plaques: 'induction', // table de cuisson
   friteuse: 'french-fries',
   mixeur: 'blender',
   'robot-cuiseur': 'pot-mix',

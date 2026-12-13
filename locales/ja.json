@@ -3818,6 +3818,7 @@
       "pg_ilyaH_other": "{{count}} 時間前",
       "pg_ilyaJ_one": "{{count}} 日前",
       "pg_ilyaJ_other": "{{count}} 日前",
+      "pg_ilyaMoinsH": "1 時間以内",
       "pg_impArchive_one": "古い {{count}} 件はアーカイブに移されます（保存されます）。",
       "pg_impArchive_other": "古い {{count}} 件はアーカイブに移されます（保存されます）。",
       "pg_impBouton_one": "{{count}} 件をインポート",

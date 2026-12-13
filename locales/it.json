@@ -3831,6 +3831,7 @@
       "pg_ilyaH_many": "{{count}} h fa",
       "pg_ilyaJ_one": "{{count}} giorno fa",
       "pg_ilyaJ_other": "{{count}} giorni fa",
+      "pg_ilyaMoinsH": "meno di un'ora fa",
       "pg_ilyaJ_many": "{{count}} giorni fa",
       "pg_impArchive_one": "La più vecchia sarà spostata nell'archivio (conservata).",
       "pg_impArchive_other": "Le {{count}} più vecchie saranno spostate nell'archivio (conservate).",

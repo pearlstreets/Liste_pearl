@@ -3820,6 +3820,7 @@
       "pg_ilyaH_other": "{{count}} u geleden",
       "pg_ilyaJ_one": "{{count}} dag geleden",
       "pg_ilyaJ_other": "{{count}} dagen geleden",
+      "pg_ilyaMoinsH": "minder dan een uur geleden",
       "pg_impArchive_one": "De oudste wordt naar het archief verplaatst (blijft bewaard).",
       "pg_impArchive_other": "De {{count}} oudste worden naar het archief verplaatst (blijven bewaard).",
       "pg_impBouton_one": "{{count}} training importeren",

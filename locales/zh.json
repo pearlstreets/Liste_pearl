@@ -3818,6 +3818,7 @@
       "pg_ilyaH_other": "{{count}} 小时前",
       "pg_ilyaJ_one": "{{count}} 天前",
       "pg_ilyaJ_other": "{{count}} 天前",
+      "pg_ilyaMoinsH": "不到 1 小时前",
       "pg_impArchive_one": "最早的 {{count}} 次将移入存档（会保留）。",
       "pg_impArchive_other": "最早的 {{count}} 次将移入存档（会保留）。",
       "pg_impBouton_one": "导入 {{count}} 次训练",
