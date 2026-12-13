@@ -97,7 +97,9 @@ import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../li
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
 import { echangerRepas } from '../../lib/menus/ceSoir';
 import { arr } from '../../lib/menus/util';
-import { prefererFrigo } from '../../lib/menus/dejaChezVous';
+import { prefererFrigo, clesChezVous } from '../../lib/menus/dejaChezVous';
+import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
+import { choisirSubstitution } from '../../lib/menus/substitutions';
 import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
 import { recipeListLines } from '../../lib/menus/recipeList';
@@ -113,6 +115,8 @@ import {
   updateCarnets,
   loadFridgeDetails,
   setFridgeDetail as storeFridgeDetail,
+  loadSubstitutions,
+  updateSubstitutions as storeUpdateSubstitutions,
 } from '../../lib/menus/storage';
 import {
   chargerGouts,
@@ -209,6 +213,8 @@ export function MenusProvider({ children }) {
   const [fridge, setFridgeState] = useState([]);
   // Quantités et dates des aliments du frigo { <clé>: { qty?, unit?, expires? } } (MENUS_FRIDGE_DETAILS).
   const [fridgeDetails, setFridgeDetailsState] = useState({});
+  // Ingrédients remplacés par recette (« Remplacer » de la fiche) : appliqués aux courses de la semaine.
+  const [substitutions, setSubstitutions] = useState({});
   // Goûts du foyer (lib/menus/gouts.js) : notes, refus, préférences, semaine type. Lus par le générateur.
   const [gouts, setGouts] = useState(() => lireGouts());
   const [busy, setBusy] = useState(false);
@@ -322,6 +328,11 @@ export function MenusProvider({ children }) {
         .then((d) => {
           if (mounted.current && !(opts.remote && seq !== editSeq.current) && d)
             setFridgeDetailsState(d);
+        })
+        .catch(() => {});
+      loadSubstitutions()
+        .then((v) => {
+          if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
         })
         .catch(() => {});
       setMyRecipes(Array.isArray(my) ? my : []);
@@ -1326,6 +1337,7 @@ export function MenusProvider({ children }) {
     setCooked({});
     setFridgeState([]);
     setFridgeDetailsState({});
+    setSubstitutions({});
     oublierGouts();
     setMyRecipes([]);
     setProfile(defaultProfile());
@@ -1490,12 +1502,16 @@ export function MenusProvider({ children }) {
   /* ------------------------------- courses ------------------------------- */
 
   // Comme unsuitable : rien avant le préchargement (null = pas encore de liste), puis recalculé.
+  // Ingrédients remplacés dans les recettes du plan : achetés à la place de l'ingrédient d'origine (Ma semaine
+  // « À acheter », budget et Courses lisent tous cette même liste).
   const shopping = useMemo(() => {
     if (!dataReady || !hasRecipes(plan)) return null;
     try {
       return buildShoppingList({
         plan,
-        recipes: recipeIndex,
+        recipes: planASubstitutions(plan, substitutions)
+          ? indexAvecSubstitutions(recipeIndex, substitutions)
+          : recipeIndex,
         ingredients,
         profile,
         includePantry: pantryOn,
@@ -1504,7 +1520,27 @@ export function MenusProvider({ children }) {
     } catch {
       return null;
     }
-  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn]);
+  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn, substitutions]);
+
+  /**
+   * Remplace (par) ou remet (par = null) un ingrédient d'une recette : enregistré, puis relu pour que les courses
+   * suivent tout de suite. Rend les remplacements enregistrés (ceux d'avant si l'écriture échoue).
+   */
+  const updateSubstitution = useCallback(async (recipeId, de, par) => {
+    try {
+      const r = await storeUpdateSubstitutions((cur) => choisirSubstitution(cur, recipeId, de, par));
+      const v = r && r.ok && r.value ? r.value : await loadSubstitutions();
+      if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
+      return v;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  // Tout ce qui est déjà chez vous (« Cette semaine » du frigo et « Toujours » du foyer) : une seule source
+  // pour Ma semaine, Courses, la fiche recette et le budget.
+  const pantryList = profile && profile.pantry;
+  const chezVous = useMemo(() => clesChezVous(fridge, pantryList), [fridge, pantryList]);
 
   const removedSet = useMemo(() => new Set(removed), [removed]);
   const toggleHave = useCallback(
@@ -1771,6 +1807,9 @@ export function MenusProvider({ children }) {
       effacerRecurrent,
       annulerMiseDeCote,
       raisonsDe,
+      substitutions,
+      updateSubstitution,
+      chezVous,
       shopping,
       activeLines,
       removedSet,
@@ -1859,6 +1898,9 @@ export function MenusProvider({ children }) {
       effacerRecurrent,
       annulerMiseDeCote,
       raisonsDe,
+      substitutions,
+      updateSubstitution,
+      chezVous,
       shopping,
       activeLines,
       removedSet,
