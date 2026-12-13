@@ -338,7 +338,9 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 });
 
 /** Feuille qui monte du bas, avec poignée, titre et bouton fermer. */
-export function Sheet({ visible, onClose, title, children, footer, full }) {
+// cache : feuille gardée ouverte (rien n'est perdu) mais invisible, quand une autre feuille la remplace
+// (résultats d'une demande) : un seul voile à l'écran.
+export function Sheet({ visible, onClose, title, children, footer, full, cache }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
@@ -357,8 +359,9 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
           correction à la fois : la liste dessous ne s'ajuste plus elle-même, sinon ses champs défilaient
           hors de vue et la feuille paraissait disparaître. */}
       <KeyboardAvoidingView
-        style={[k.sheetWrap, { paddingTop: insets.top + 8 }]}
+        style={[k.sheetWrap, { paddingTop: insets.top + 8 }, cache && k.sheetCache]}
         behavior="padding"
+        pointerEvents={cache ? 'none' : 'auto'}
       >
         <Pressable
           style={StyleSheet.absoluteFill}
@@ -1080,6 +1083,7 @@ export const k = creerStyles(() => ({
   rowSub: { fontSize: 14, color: A.muted, marginTop: 2, lineHeight: 19 },
   backdrop: { flex: 1, backgroundColor: MARCHE.voile },
   sheetWrap: { flex: 1, justifyContent: 'flex-end', backgroundColor: MARCHE.voile },
+  sheetCache: { opacity: 0 },
   sheet: {
     flexShrink: 1,
     backgroundColor: A.bg,

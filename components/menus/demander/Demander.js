@@ -1,6 +1,6 @@
 // Barre « Demander » : champ + suggestions + feuille de résultats. Les deux domaines (recettes, muscu) fournissent
 // leurs fonctions (local, ia) et leurs lignes ; ce composant gère le déroulé, les états et la fermeture.
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { T } from '../theme';
 import { ErrorBox } from '../ui';
@@ -31,9 +31,15 @@ export default function Demander({
   valeur,
   onChangeValeur,
   icone,
+  onOuvert,
 }) {
   const t = useT();
   const { etat, lancer, fermer, reessayer } = useDemande({ domaine, local, ia, langue, membre });
+  // Feuille de résultats ouverte ou non, pour la feuille parente (séance sur mesure) : elle s'efface dessous.
+  const ouvert = !!etat;
+  useEffect(() => {
+    if (onOuvert) onOuvert(ouvert);
+  }, [ouvert, onOuvert]);
   // Résultats déjà appliqués (boutons « Ajouté ») : gardés ici, la feuille peut se masquer un instant.
   const [fait, setFait] = useState({});
   const marquerFait = useCallback((cle) => setFait((f) => ({ ...f, [cle]: true })), []);

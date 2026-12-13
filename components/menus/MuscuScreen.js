@@ -107,6 +107,11 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   const [workout, setWorkout] = useState(false);
   // Séance sur mesure (barre « Demander ») : feuille ouverte seulement quand on la demande.
   const [surMesure, setSurMesure] = useState(false);
+  // Résultats de la séance sur mesure ouverts (la feuille du champ s'efface dessous) ; remis à zéro à la fermeture.
+  const [resultatsSurMesure, setResultatsSurMesure] = useState(false);
+  useEffect(() => {
+    if (!surMesure) setResultatsSurMesure(false);
+  }, [surMesure]);
   const scroll = useRef(null);
   const focused = useIsFocused();
   // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
@@ -416,9 +421,11 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
       <Sheet
         visible={surMesure && !workout}
         onClose={() => setSurMesure(false)}
+        cache={resultatsSurMesure}
         title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
       >
-        <BarreDemander domaine="muscu" style={s.demander} />
+        {/* Résultats ouverts : cette feuille s'efface (un seul voile) et revient quand on les ferme. */}
+        <BarreDemander domaine="muscu" style={s.demander} onOuvert={setResultatsSurMesure} />
       </Sheet>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
