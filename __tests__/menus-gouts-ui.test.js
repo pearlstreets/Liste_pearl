@@ -120,7 +120,9 @@ describe('note privée', () => {
     expect(L.doitDemanderNote('r', cuit, {}, now)).toBe(true);
     expect(L.doitDemanderNote('r', cuit, { r: { at: now - 60000 } }, now)).toBe(false);
     // recuisinée depuis la dernière note : redemandée
-    expect(L.doitDemanderNote('r', cuit, { r: { at: now - 7200000 } }, now)).toBe(true);
+    expect(L.doitDemanderNote('r', cuit, { r: { at: now - 5 * 3600000 } }, now)).toBe(true);
+    // notée (ou écartée) à la fin du mode cuisine, juste avant « Terminé » : pas redemandée sur la fiche
+    expect(L.doitDemanderNote('r', cuit, { r: { at: cuit.last - 10 * 60000 } }, now)).toBe(false);
     // trop ancien
     expect(L.doitDemanderNote('r', { last: now - 8 * 86400000 }, {}, now)).toBe(false);
     expect(L.doitDemanderNote('r', null, {}, now)).toBe(false);
@@ -245,5 +247,26 @@ describe('adaptateur du moteur de goûts', () => {
       ['refuser', 'r', { definitif: true }],
       ['duel', 'a', 'b'],
     ]);
+  });
+});
+
+describe('carte « Par portion » et minuteurs de la fiche', () => {
+  test('seules les valeurs connues et positives', () => {
+    expect(L.resumePortion({ kcal: 512.4, proteines: 31.6, prix: 2.456 })).toEqual([
+      { cle: 'kcal', valeur: 512 },
+      { cle: 'proteines', valeur: 32 },
+      { cle: 'prix', valeur: 2.46 },
+    ]);
+    expect(L.resumePortion({ kcal: 0, proteines: 'x', prix: 1.2 })).toEqual([{ cle: 'prix', valeur: 1.2 }]);
+    expect(L.resumePortion()).toEqual([]);
+    expect(L.resumePortion({ kcal: -5, prix: NaN })).toEqual([]);
+  });
+  test('une durée par étape, texte français prioritaire, jamais d erreur', () => {
+    const r = { stepTimers: { 2: 300 } };
+    expect(
+      L.dureesEtapes(r, ['Couper les oignons.', 'Simmer 20 minutes.', 'Servir.'], ['Couper.', 'Mijoter 25 min.'])
+    ).toEqual([0, 1500, 300]);
+    expect(L.dureesEtapes(null, ['Cuire 10 min'], null)).toEqual([600]);
+    expect(L.dureesEtapes(r, null, null)).toEqual([]);
   });
 });

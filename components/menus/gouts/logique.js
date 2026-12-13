@@ -179,6 +179,9 @@ export const idDuel = (x) =>
 /* ------------------------------- note privée ------------------------------- */
 
 export const NOTE_DELAI_JOURS = 7; // invitation à noter : jusqu'à 7 jours après avoir cuisiné
+// Note donnée (ou écartée) à la fin du mode cuisine, juste AVANT que « Terminé » marque le plat cuisiné :
+// elle compte pour cette fois-là (pas de seconde invitation sur la fiche).
+export const NOTE_MARGE_MS = 3 * 3600000;
 
 /** Vues de l'invitation relues du stockage : { [id]: { at, note? } }. */
 export function nettoyerVuesNote(v) {
@@ -203,7 +206,7 @@ export function doitDemanderNote(id, cuit, vues, now = Date.now()) {
   const last = Number(cuit.last) || 0;
   if (!(last > 0) || now - last > NOTE_DELAI_JOURS * 86400000 || last > now + 60000) return false;
   const v = estObjet(vues) ? vues[id] : null;
-  return !(v && Number(v.at) >= last);
+  return !(v && Number(v.at) >= last - NOTE_MARGE_MS);
 }
 
 /** Note privée connue d'une recette dans l'état du moteur (plusieurs formes acceptées), sinon null. */
@@ -320,4 +323,33 @@ export function listesRemplacement({ favoris, cuits, noteDe, exclus, existe, max
     .slice(0, max)
     .map((x) => x.id);
   return { favoris: fav, apprecies };
+}
+
+/* ------------------------------- carte « Par portion » de la fiche ------------------------------- */
+
+/**
+ * Cases de la carte « Par portion » : [{ cle: 'kcal' | 'proteines' | 'prix', valeur }], seulement les
+ * valeurs connues et positives (kcal et protéines arrondies, prix au centime).
+ */
+export function resumePortion({ kcal, proteines, prix } = {}) {
+  const out = [];
+  const k = Math.round(positif(kcal));
+  const p = Math.round(positif(proteines));
+  const e = Math.round(positif(prix) * 100) / 100;
+  if (k > 0) out.push({ cle: 'kcal', valeur: k });
+  if (p > 0) out.push({ cle: 'proteines', valeur: p });
+  if (e > 0) out.push({ cle: 'prix', valeur: e });
+  return out;
+}
+
+/** Durées des minuteurs des étapes (secondes, 0 = pas de minuteur), une par étape affichée. */
+export function dureesEtapes(recette, etapes, etapesFr) {
+  const fr = arr(etapesFr);
+  return arr(etapes).map((texte, index) => {
+    try {
+      return dureeEtape({ recette, index, texte, texteFr: fr[index] });
+    } catch {
+      return 0;
+    }
+  });
 }
