@@ -11,6 +11,7 @@ import {
   useWindowDimensions,
   DeviceEventEmitter,
   Alert,
+  Platform,
 } from 'react-native';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -47,6 +48,7 @@ import {
 import { loadSubstitutions, updateSubstitutions } from '../../lib/menus/storage';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
+import useKeyboardLift from './useKeyboardLift';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
 import { matchLines } from '../../lib/menus/pearl';
 import { getTexts } from '../../lib/menus/recipes';
@@ -274,6 +276,9 @@ export default function RecipeScreen({
   const [menu, setMenu] = useState(false);
   const [note, setNoteTxt] = useState(notes[id] || '');
   const noteFocused = useRef(false);
+  // Android (bord à bord, la fenêtre ne rétrécit pas) : la page remonte au-dessus du clavier (champ de note).
+  const racine = useRef(null);
+  const leveeClavier = useKeyboardLift(racine, Platform.OS === 'android');
   useEffect(() => setNoteTxt(notes[id] || ''), [id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Note arrivée du compte : affichée, sauf si la personne est en train d'écrire.
   useEffect(() => {
@@ -673,7 +678,7 @@ export default function RecipeScreen({
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: T.bg }}>
+    <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
       <ScrollView
         contentContainerStyle={{ paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
@@ -689,30 +694,6 @@ export default function RecipeScreen({
             height={compact ? 220 : 320}
             zoomable
           />
-          <View style={s.topBtns}>
-            <RoundIcon
-              name="close"
-              onPress={onClose}
-              label={t('parcours.recipe.close')}
-              bg={MARCHE.card}
-            />
-            <View style={{ flexDirection: 'row' }}>
-              <RoundIcon
-                name="ellipsis-horizontal"
-                onPress={() => setMenu(true)}
-                label={t('recipe.more', 'Plus d’actions')}
-                bg={MARCHE.card}
-              />
-              <View style={{ width: 10 }} />
-              <RoundIcon
-                name={fav ? 'heart' : 'heart-outline'}
-                onPress={() => m.toggleFav(id)}
-                label={t('recipe.favorite')}
-                bg={MARCHE.card}
-                color={fav ? T.brand : T.ink}
-              />
-            </View>
-          </View>
         </View>
         <View style={s.sheet}>
           <Text style={[s.course, s.center]}>{t(`course.${recipe.course}`)}</Text>
@@ -1089,6 +1070,31 @@ export default function RecipeScreen({
           <AvisSection avis={avis} lang={normalizeLang(lang)} />
         </View>
       </ScrollView>
+      {/* Croix, menu et favori hors du défilement : toujours à portée, même en bas de la fiche. */}
+      <View style={s.topBtns} pointerEvents="box-none">
+        <RoundIcon
+          name="close"
+          onPress={onClose}
+          label={t('parcours.recipe.close')}
+          bg={MARCHE.card}
+        />
+        <View style={{ flexDirection: 'row' }}>
+          <RoundIcon
+            name="ellipsis-horizontal"
+            onPress={() => setMenu(true)}
+            label={t('recipe.more', 'Plus d’actions')}
+            bg={MARCHE.card}
+          />
+          <View style={{ width: 10 }} />
+          <RoundIcon
+            name={fav ? 'heart' : 'heart-outline'}
+            onPress={() => m.toggleFav(id)}
+            label={t('recipe.favorite')}
+            bg={MARCHE.card}
+            color={fav ? T.brand : T.ink}
+          />
+        </View>
+      </View>
       <View style={s.bar}>
         {weekMeal ? (
           <PrimaryButton
@@ -1193,6 +1199,7 @@ const s = creerStyles(() => ({
   },
   topBtns: {
     position: 'absolute',
+    zIndex: 2,
     left: TAILLES.marge,
     right: TAILLES.marge,
     top: 14,

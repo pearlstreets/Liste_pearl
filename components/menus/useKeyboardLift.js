@@ -1,12 +1,17 @@
 // Hauteur dont une vue est cachée par le clavier, pour la remonter au-dessus (feuilles du bas posées en
 // surimpression, hors Modal). iOS : événements « will » (en même temps que le clavier) ; Android : « did ».
 // Si la fenêtre se redimensionne déjà (adjustResize), le recouvrement mesuré vaut 0 : pas de double décalage.
+// actif = false : aucun écouteur, renvoie 0 (ex. pages Android seulement, iOS ayant déjà son décalage natif).
 import { useEffect, useState } from 'react';
 import { Keyboard, Platform } from 'react-native';
 
-export default function useKeyboardLift(ref) {
+export default function useKeyboardLift(ref, actif = true) {
   const [lift, setLift] = useState(0);
   useEffect(() => {
+    if (!actif) {
+      setLift(0);
+      return undefined;
+    }
     const ios = Platform.OS === 'ios';
     const show = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', (e) => {
       const top = e && e.endCoordinates ? e.endCoordinates.screenY : NaN;
@@ -23,6 +28,6 @@ export default function useKeyboardLift(ref) {
       show.remove();
       hide.remove();
     };
-  }, [ref]);
+  }, [ref, actif]);
   return lift;
 }
