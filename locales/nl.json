@@ -3911,7 +3911,9 @@
       "revenirAuJour": "Terug naar {{jour}}",
       "taperPoids": "Gewicht intypen",
       "toutLePlanMange": "Hele dagplan gegeten",
-      "commeHier": "Zoals gisteren"
+      "commeHier": "Zoals gisteren",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Noteer uw maaltijden en uw gewicht"
     },
     "demander": {
       "titre": "Vragen",

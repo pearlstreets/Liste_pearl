@@ -3913,7 +3913,9 @@
       "revenirAuJour": "Tillbaka till {{jour}}",
       "taperPoids": "Skriv in vikten",
       "toutLePlanMange": "Åt hela dagens plan",
-      "commeHier": "Som igår"
+      "commeHier": "Som igår",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Anteckna dina måltider och din vikt"
     },
     "demander": {
       "titre": "Fråga",

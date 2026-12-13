@@ -3913,7 +3913,9 @@
       "revenirAuJour": "Back to {{jour}}",
       "taperPoids": "Type your weight",
       "toutLePlanMange": "Ate the whole day's plan",
-      "commeHier": "Same as yesterday"
+      "commeHier": "Same as yesterday",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Log your meals and weight"
     },
     "demander": {
       "titre": "Ask",

@@ -3915,7 +3915,9 @@
       "revenirAuJour": "Voltar para {{jour}}",
       "taperPoids": "Digitar o peso",
       "toutLePlanMange": "Comi todo o plano do dia",
-      "commeHier": "Como ontem"
+      "commeHier": "Como ontem",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Registe as suas refeições e o seu peso"
     },
     "demander": {
       "titre": "Perguntar",

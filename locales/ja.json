@@ -3909,7 +3909,9 @@
       "revenirAuJour": "{{jour}}に戻る",
       "taperPoids": "体重を入力",
       "toutLePlanMange": "今日のプランをすべて食べた",
-      "commeHier": "昨日と同じ"
+      "commeHier": "昨日と同じ",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "食事と体重を記録しましょう"
     },
     "demander": {
       "titre": "質問する",

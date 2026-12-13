@@ -4016,7 +4016,9 @@
       "revenirAuJour": "Вернуться к дню: {{jour}}",
       "taperPoids": "Ввести вес",
       "toutLePlanMange": "Весь план дня съеден",
-      "commeHier": "Как вчера"
+      "commeHier": "Как вчера",
+      "kcalSeul": "{{mange}} ккал",
+      "sansObjectif": "Записывайте приёмы пищи и вес"
     },
     "demander": {
       "titre": "Спросить",

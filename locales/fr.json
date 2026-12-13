@@ -3909,7 +3909,9 @@
       "revenirAuJour": "Revenir au {{jour}}",
       "taperPoids": "Saisir le poids au clavier",
       "toutLePlanMange": "Tout le plan du jour mangé",
-      "commeHier": "Comme hier"
+      "commeHier": "Comme hier",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Notez vos repas et votre poids"
     },
     "demander": {
       "titre": "Demander",

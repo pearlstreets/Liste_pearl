@@ -3909,7 +3909,9 @@
       "revenirAuJour": "กลับไปที่ {{jour}}",
       "taperPoids": "พิมพ์น้ำหนัก",
       "toutLePlanMange": "กินตามแผนวันนี้ครบแล้ว",
-      "commeHier": "เหมือนเมื่อวาน"
+      "commeHier": "เหมือนเมื่อวาน",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "บันทึกมื้ออาหารและน้ำหนักของคุณ"
     },
     "demander": {
       "titre": "ถาม",

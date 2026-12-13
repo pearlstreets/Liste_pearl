@@ -4139,7 +4139,9 @@
       "revenirAuJour": "العودة إلى {{jour}}",
       "taperPoids": "اكتب الوزن",
       "toutLePlanMange": "أكلت خطة اليوم كلها",
-      "commeHier": "مثل الأمس"
+      "commeHier": "مثل الأمس",
+      "kcalSeul": "{{mange}} سعرة",
+      "sansObjectif": "سجّلوا وجباتكم ووزنكم"
     },
     "demander": {
       "titre": "اسأل",

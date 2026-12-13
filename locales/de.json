@@ -3911,7 +3911,9 @@
       "revenirAuJour": "Zurück zu {{jour}}",
       "taperPoids": "Gewicht eintippen",
       "toutLePlanMange": "Ganzen Tagesplan gegessen",
-      "commeHier": "Wie gestern"
+      "commeHier": "Wie gestern",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Notieren Sie Ihre Mahlzeiten und Ihr Gewicht"
     },
     "demander": {
       "titre": "Fragen",

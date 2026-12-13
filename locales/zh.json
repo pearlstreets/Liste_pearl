@@ -3909,7 +3909,9 @@
       "revenirAuJour": "返回{{jour}}",
       "taperPoids": "输入体重",
       "toutLePlanMange": "今日计划已全部吃完",
-      "commeHier": "和昨天一样"
+      "commeHier": "和昨天一样",
+      "kcalSeul": "{{mange}} 千卡",
+      "sansObjectif": "记录您的饮食和体重"
     },
     "demander": {
       "titre": "提问",

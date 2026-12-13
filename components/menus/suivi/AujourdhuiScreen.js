@@ -210,7 +210,11 @@ export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe
             {t('suivi.monSuiviDuJour', 'Mon suivi du jour')}
           </Titre>
           <Text style={s.aide} numberOfLines={1}>
-            {t('suivi.kcalSur', { mange: tot.kcal, vise: objectifs.kcal })}
+            {objectifs.kcal > 0
+              ? t('suivi.kcalSur', { mange: tot.kcal, vise: objectifs.kcal })
+              : tot.kcal > 0
+                ? t('suivi.kcalSeul', { mange: tot.kcal, defaultValue: '{{mange}} kcal' })
+                : t('suivi.sansObjectif', 'Notez vos repas et votre poids')}
             {prevus.length ? ` · ${t('suivi.accRepas', { x: manges, y: prevus.length })}` : ''}
           </Text>
         </View>
