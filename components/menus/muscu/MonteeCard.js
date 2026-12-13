@@ -99,7 +99,7 @@ export default function MonteeCard() {
       <Text style={[TYPE.label, s.head]}>{t('muscu.prog_setsTitle')}</Text>
       {rows.map(([m, n]) => (
         <View key={m} style={s.row}>
-          <Text style={s.name} numberOfLines={1}>
+          <Text style={s.name} numberOfLines={2}>
             {muscleName(m)}
           </Text>
           <View style={s.bar}>
@@ -125,7 +125,8 @@ const s = creerStyles(() => ({
   week: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: A.ink, letterSpacing: -0.3 },
   head: { marginTop: ESPACE.m, marginBottom: ESPACE.s },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
-  name: { width: 104, fontSize: 14, fontWeight: '500', color: A.ink, textTransform: 'capitalize' },
+  // Nom sur deux lignes au besoin (« Ischio-jambiers », langues longues), jamais coupé par « … ».
+  name: { width: 112, fontSize: 14, lineHeight: 18, fontWeight: '500', color: A.ink, textTransform: 'capitalize' },
   bar: { flex: 1, marginHorizontal: ESPACE.s },
   val: {
     width: 64,

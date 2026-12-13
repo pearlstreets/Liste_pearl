@@ -121,6 +121,8 @@ export default function WeekPanel({
     moveSession,
     unmoveSession,
     adaptDay,
+    discard,
+    lecture,
   } = useMuscu();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
@@ -339,6 +341,12 @@ export default function WeekPanel({
     </View>
   );
 
+  const abandonner = () =>
+    ask(t('muscu.wk_discard_title'), t('muscu.wk_discard_text'), [
+      { text: t('muscu.wk_cancel'), style: 'cancel' },
+      { text: t('muscu.wk_discard_ok'), style: 'destructive', onPress: () => discard() },
+    ]);
+
   let sessionBlock = null;
   if (isToday && active) {
     sessionBlock = (
@@ -351,6 +359,15 @@ export default function WeekPanel({
           onPress={onOpenWorkout}
           style={s.btnHero}
         />
+        {/* Abandonner sans rouvrir la séance : confirmé, les séries notées ne sont pas enregistrées. */}
+        {!lecture ? (
+          <BlackButton
+            white
+            label={t('muscu.wk_discard_ok')}
+            onPress={abandonner}
+            style={[s.btn, s.btnSecond]}
+          />
+        ) : null}
       </Card>
     );
   } else if (done) {

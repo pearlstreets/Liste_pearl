@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "Training verlassen?",
+      "wk_quit_text": "Ihre eingetragenen Sätze bleiben erhalten, wenn Sie später weitermachen.",
+      "wk_quit_later": "Später fortsetzen",
+      "pf2_bestNeutral": "Vorgeschlagene Zeiten für Ihr Training",
+      "pf2_why_actuel": "{{h}}, Ihre aktuelle Uhrzeit",
+      "pf_agePlaceholder": "z. B. 30",
+      "pf_heightPlaceholder": "z. B. 175 cm",
+      "pf_weightPlaceholder": "z. B. 70 kg",
+      "av_st_weightNone": "Tragen Sie Ihr Gewicht ein, um den Verlauf zu verfolgen."
+    }
+  }
+}

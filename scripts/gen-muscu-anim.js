@@ -34,6 +34,8 @@ const MAX_POSTER = 25 * 1024;
 // Dossier source dont le nom diffère de l'identifiant de l'exercice.
 const ALIAS = { 'squat-goblet': 'goblet-squat' };
 const SKIP = new Set(['audio', 'hero']);
+// Exercice sans animation -> animation du mouvement le plus proche (posée seulement si elle existe).
+const PROCHE = { 'tractions-elastique': 'tractions', 'tractions-negatives': 'tractions' };
 
 // Identifiants connus, lus dans la bibliothèque (E('id', ...)).
 const lib = fs.readFileSync(path.join(ROOT, 'lib/menus/muscuExercises.js'), 'utf8');
@@ -190,10 +192,20 @@ async function main() {
     lines.push('  },');
   }
   lines.push('};', '');
+  lines.push(
+    "// Exercice sans animation propre : celle du mouvement le plus proche (même geste, autre aide).",
+    'const PROCHE = {'
+  );
+  for (const [from, to] of Object.entries(PROCHE))
+    if (anims.some((a) => a.id === to) && !anims.some((a) => a.id === from))
+      lines.push(`  ${q(from)}: ${q(to)},`);
+  lines.push('};', '');
   lines.push("/** Animation d'un exercice : { id, poster, count, fps } ou null. */");
   lines.push(
+    'const own = (id) =>',
+    "  typeof id === 'string' && Object.prototype.hasOwnProperty.call(ANIMS, id) ? ANIMS[id] : null;",
     'export const animFor = (exId) =>',
-    "  (typeof exId === 'string' && Object.prototype.hasOwnProperty.call(ANIMS, exId) && ANIMS[exId]) || null;"
+    "  own(exId) || (typeof exId === 'string' && Object.prototype.hasOwnProperty.call(PROCHE, exId) ? own(PROCHE[exId]) : null);"
   );
   lines.push("/** Vrai quand l'exercice a son animation. */");
   lines.push('export const hasAnim = (exId) => !!animFor(exId);');
