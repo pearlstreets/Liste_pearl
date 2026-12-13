@@ -12,9 +12,9 @@ const NOUVEAUX_VIDES = { fcRepos: null, seances: null, masseGrasse: null, distan
 const VIDE = { pas: null, sommeilH: null, poidsKg: null, kcalActives: null, ...NOUVEAUX_VIDES };
 const D = (y, m, j, h = 0, mi = 0) => new Date(y, m - 1, j, h, mi);
 
-function charger({ os, hk, hc, hkAbsent, hcAbsent }) {
+function charger({ os, hk, hc, hkAbsent, hcAbsent, version = 34 }) {
   jest.resetModules();
-  jest.doMock('react-native', () => ({ Platform: { OS: os } }));
+  jest.doMock('react-native', () => ({ Platform: { OS: os, Version: version } }));
   if (hkAbsent)
     jest.doMock('@kingstinct/react-native-healthkit', () => {
       throw new Error('module natif absent');
@@ -267,6 +267,50 @@ describe('Android, Health Connect', () => {
     expect((await S.lireCache())['2026-12-10'].pas).toBe(5000);
     await S.deconnecter();
     expect(await S.lireCache()).toEqual({});
+  });
+});
+
+describe('Android 7 (API 24 et 25) et lectures en échec', () => {
+  test('Android 7 : Health Connect jamais chargé, rien de disponible', async () => {
+    const hc = hcSimule();
+    const S = charger({ os: 'android', hc, hkAbsent: true, version: 25 });
+    expect(S.moduleNatifPresent()).toBe(false);
+    expect(S.sourceSante()).toBe(null);
+    expect(await S.estDisponible()).toBe(false);
+    expect(await S.demanderAcces()).toEqual({ ok: false, raison: 'indisponible' });
+    expect(hc.getSdkStatus).not.toHaveBeenCalled();
+  });
+
+  test('synchroniser : une relecture en échec garde les valeurs déjà lues', async () => {
+    const hc = hcSimule();
+    const S = charger({ os: 'android', hc, hkAbsent: true });
+    await S.demanderAcces();
+    const c = await S.synchroniser({ force: true, now: D(2026, 12, 10, 12) });
+    expect(c['2026-12-10'].poidsKg).toBe(79.6);
+    // Accès momentanément refusé : chaque lecture lève une erreur.
+    hc.aggregateRecord.mockImplementation(async () => {
+      throw new Error('verrouillé');
+    });
+    hc.readRecords.mockImplementation(async () => {
+      throw new Error('verrouillé');
+    });
+    const c2 = await S.synchroniser({ force: true, now: D(2026, 12, 10, 12) });
+    expect(c2['2026-12-10']).toEqual(c['2026-12-10']);
+    // Service indisponible : rien n'est effacé non plus.
+    hc.getSdkStatus.mockImplementation(async () => 2);
+    const c3 = await S.synchroniser({ force: true, now: D(2026, 12, 10, 12) });
+    expect(c3).toEqual(c);
+  });
+
+  test('fusionnerLectures : champ en échec gardé, champ lu vide confirmé', () => {
+    const S = charger({ os: 'ios', hkAbsent: true, hcAbsent: true });
+    const avant = { '2026-12-10': { ...VIDE, pas: 4000, poidsKg: 80 }, '2026-12-09': { ...VIDE, pas: 10 } };
+    const lus = {
+      '2026-12-10': { lu: true, echecs: new Set(['poidsKg']), valeurs: { ...VIDE, pas: 5000 } },
+      '2026-12-09': { lu: true, echecs: new Set(), valeurs: { ...VIDE } },
+      '2026-12-08': { lu: false, echecs: new Set(), valeurs: { ...VIDE } },
+    };
+    expect(S.fusionnerLectures(avant, lus)).toEqual({ '2026-12-10': { ...VIDE, pas: 5000, poidsKg: 80 } });
   });
 });
 

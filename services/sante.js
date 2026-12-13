@@ -77,6 +77,15 @@ function plateforme() {
   }
 }
 
+function versionAndroid() {
+  try {
+    const v = Number(require('react-native').Platform.Version);
+    return Number.isFinite(v) ? v : 0;
+  } catch {
+    return 0;
+  }
+}
+
 function charger() {
   const os = plateforme();
   if (cache && cache.os === os) return cache;
@@ -85,7 +94,8 @@ function charger() {
     if (os === 'ios') {
       const m = require('@kingstinct/react-native-healthkit');
       c.hk = m && (m.requestAuthorization || (m.default && m.default.requestAuthorization)) ? m : null;
-    } else if (os === 'android') {
+    } else if (os === 'android' && versionAndroid() >= 26) {
+      // Health Connect demande Android 8 (API 26) : sur Android 7 (API 24 et 25), module jamais chargé.
       const m = require('react-native-health-connect');
       c.hc = m && typeof m.requestPermission === 'function' ? m : null;
     }
@@ -259,11 +269,13 @@ async function hkLireJour(hk, b, dateKey) {
   const stats = hkFn(hk, 'queryStatisticsForQuantity');
   const echantillons = hkFn(hk, 'queryQuantitySamples');
   const categories = hkFn(hk, 'queryCategorySamples');
-  const essayer = async (f) => {
+  // Lecture en échec (téléphone verrouillé, accès momentané refusé) : champ noté, l'ancienne valeur est gardée.
+  const echecs = new Set();
+  const essayer = async (f, ...cles) => {
     try {
       await f();
     } catch {
-      /* valeur laissée à null */
+      cles.forEach((c) => echecs.add(c));
     }
   };
   await Promise.all([
@@ -271,17 +283,17 @@ async function hkLireJour(hk, b, dateKey) {
       if (!stats) return;
       const x = await stats(HK.pas, ['cumulativeSum'], { filter: filtre, unit: 'count' });
       r.pas = pasOk(x && x.sumQuantity && x.sumQuantity.quantity);
-    }),
+    }, 'pas'),
     essayer(async () => {
       if (!stats) return;
       const x = await stats(HK.kcal, ['cumulativeSum'], { filter: filtre, unit: 'kcal' });
       r.kcalActives = kcalOk(x && x.sumQuantity && x.sumQuantity.quantity);
-    }),
+    }, 'kcalActives'),
     essayer(async () => {
       if (!echantillons) return;
       const l = await echantillons(HK.poids, { filter: filtre, limit: 1, ascending: false, unit: 'kg' });
       r.poidsKg = poidsOk(l && l[0] && l[0].quantity);
-    }),
+    }, 'poidsKg'),
     essayer(async () => {
       if (!categories) return;
       const l = await categories(HK.sommeil, {
@@ -292,27 +304,27 @@ async function hkLireJour(hk, b, dateKey) {
         .filter((x) => x && HK_ENDORMI.has(Number(x.value)))
         .map((x) => [ms(x.startDate), ms(x.endDate)]);
       r.sommeilH = sommeilOk(dureeUnionHeures(iv));
-    }),
+    }, 'sommeilH'),
     essayer(async () => {
       if (!stats) return;
       const x = await stats(HK.fcRepos, ['discreteAverage'], { filter: filtre, unit: 'count/min' });
       r.fcRepos = fcOk(x && x.averageQuantity && x.averageQuantity.quantity);
-    }),
+    }, 'fcRepos'),
     essayer(async () => {
       if (!echantillons) return;
       const l = await echantillons(HK.gras, { filter: filtre, limit: 1, ascending: false, unit: '%' });
       r.masseGrasse = grasOk(l && l[0] && l[0].quantity);
-    }),
+    }, 'masseGrasse'),
     essayer(async () => {
       if (!stats) return;
       const x = await stats(HK.distance, ['cumulativeSum'], { filter: filtre, unit: 'km' });
       r.distanceKm = distanceOk(x && x.sumQuantity && x.sumQuantity.quantity);
-    }),
+    }, 'distanceKm'),
     essayer(async () => {
       if (!stats) return;
       const x = await stats(HK.eau, ['cumulativeSum'], { filter: filtre, unit: 'mL' });
       r.eauMl = eauOk(x && x.sumQuantity && x.sumQuantity.quantity);
-    }),
+    }, 'eauMl'),
     essayer(async () => {
       const seances = hkFn(hk, 'queryWorkoutSamples');
       if (!seances) return;
@@ -329,9 +341,9 @@ async function hkLireJour(hk, b, dateKey) {
         };
       });
       r.seances = seancesParJour(lues)[dateKey] || null;
-    }),
+    }, 'seances'),
   ]);
-  return r;
+  return { valeurs: r, echecs };
 }
 
 /* ------------------------------------------ Android : Health Connect ------------------------------------------ */
@@ -351,31 +363,33 @@ const entre = (a, b) => ({
 
 async function hcLireJour(hc, b, dateKey) {
   const r = VIDE();
-  const essayer = async (f) => {
+  // Lecture en échec (téléphone verrouillé, accès momentané refusé) : champ noté, l'ancienne valeur est gardée.
+  const echecs = new Set();
+  const essayer = async (f, ...cles) => {
     try {
       await f();
     } catch {
-      /* valeur laissée à null */
+      cles.forEach((c) => echecs.add(c));
     }
   };
   await Promise.all([
     essayer(async () => {
       const x = await hc.aggregateRecord({ recordType: 'Steps', timeRangeFilter: entre(b.debut, b.fin) });
       r.pas = pasOk(x && x.COUNT_TOTAL);
-    }),
+    }, 'pas'),
     essayer(async () => {
       const x = await hc.aggregateRecord({
         recordType: 'ActiveCaloriesBurned',
         timeRangeFilter: entre(b.debut, b.fin),
       });
       r.kcalActives = kcalOk(x && x.ACTIVE_CALORIES_TOTAL && x.ACTIVE_CALORIES_TOTAL.inKilocalories);
-    }),
+    }, 'kcalActives'),
     essayer(async () => {
       const x = await hc.readRecords('Weight', { timeRangeFilter: entre(b.debut, b.fin) });
       const l = (x && Array.isArray(x.records) ? x.records : []).filter((w) => w && w.weight);
       l.sort((p, q) => ms(q.time) - ms(p.time));
       r.poidsKg = poidsOk(l[0] && l[0].weight.inKilograms);
-    }),
+    }, 'poidsKg'),
     essayer(async () => {
       const x = await hc.readRecords('SleepSession', { timeRangeFilter: entre(b.nuitDebut, b.nuitFin) });
       const iv = [];
@@ -387,25 +401,25 @@ async function hcLireJour(hc, b, dateKey) {
         } else iv.push([ms(sess.startTime), ms(sess.endTime)]);
       }
       r.sommeilH = sommeilOk(dureeUnionHeures(iv));
-    }),
+    }, 'sommeilH'),
     essayer(async () => {
       const x = await hc.aggregateRecord({ recordType: 'RestingHeartRate', timeRangeFilter: entre(b.debut, b.fin) });
       r.fcRepos = fcOk(x && x.BPM_AVG);
-    }),
+    }, 'fcRepos'),
     essayer(async () => {
       const x = await hc.readRecords('BodyFat', { timeRangeFilter: entre(b.debut, b.fin) });
       const l = (x && Array.isArray(x.records) ? x.records : []).filter((w) => w && num(w.percentage) !== null);
       l.sort((p, q) => ms(q.time) - ms(p.time));
       r.masseGrasse = grasOk(l[0] && l[0].percentage);
-    }),
+    }, 'masseGrasse'),
     essayer(async () => {
       const x = await hc.aggregateRecord({ recordType: 'Distance', timeRangeFilter: entre(b.debut, b.fin) });
       r.distanceKm = distanceOk(x && x.DISTANCE && x.DISTANCE.inKilometers);
-    }),
+    }, 'distanceKm'),
     essayer(async () => {
       const x = await hc.aggregateRecord({ recordType: 'Hydration', timeRangeFilter: entre(b.debut, b.fin) });
       r.eauMl = eauOk(x && x.VOLUME_TOTAL && x.VOLUME_TOTAL.inMilliliters);
-    }),
+    }, 'eauMl'),
     essayer(async () => {
       const x = await hc.readRecords('ExerciseSession', { timeRangeFilter: entre(b.debut, b.fin) });
       const l = (x && Array.isArray(x.records) ? x.records : []).slice(0, SEANCES_MAX);
@@ -428,9 +442,9 @@ async function hcLireJour(hc, b, dateKey) {
         })
       );
       r.seances = seancesParJour(lues)[dateKey] || null;
-    }),
+    }, 'seances'),
   ]);
-  return r;
+  return { valeurs: r, echecs };
 }
 
 /* ------------------------------------------ API publique ------------------------------------------ */
@@ -498,16 +512,27 @@ export async function deconnecter() {
  * distanceKm, eauMl } d'un jour (YYYY-MM-DD) ; null pour tout ce qui manque.
  */
 export async function lireJour(dateKey) {
+  return (await lireJourDetail(dateKey)).valeurs;
+}
+
+/**
+ * Comme lireJour, avec ce qui n'a pas pu être lu : { valeurs, lu, echecs }. lu = false quand rien n'a été
+ * interrogé (service indisponible, erreur) ; echecs = champs dont la lecture a échoué (valeur inconnue, pas vide).
+ */
+async function lireJourDetail(dateKey) {
+  const rate = { valeurs: VIDE(), lu: false, echecs: new Set() };
   const b = bornes(dateKey);
-  if (!b) return VIDE();
+  if (!b) return rate;
   try {
     const c = charger();
-    if (c.hk) return (await hkDisponible(c.hk)) ? await hkLireJour(c.hk, b, dateKey) : VIDE();
-    if (c.hc) return (await hcPret(c.hc)) ? await hcLireJour(c.hc, b, dateKey) : VIDE();
+    let r = null;
+    if (c.hk && (await hkDisponible(c.hk))) r = await hkLireJour(c.hk, b, dateKey);
+    else if (c.hc && (await hcPret(c.hc))) r = await hcLireJour(c.hc, b, dateKey);
+    if (r) return { valeurs: r.valeurs, lu: true, echecs: r.echecs };
   } catch {
     /* rien */
   }
-  return VIDE();
+  return rate;
 }
 
 /** { 'YYYY-MM-DD': lireJour } de `debut` à `fin` incluses (au plus 60 jours, les plus récents). */
@@ -515,6 +540,24 @@ export async function lirePeriode(debut, fin) {
   const out = {};
   for (const d of datesEntre(debut, fin)) out[d] = await lireJour(d);
   return out;
+}
+
+/**
+ * Fusion d'une relecture avec les valeurs gardées : un jour non lu garde tout, un champ en échec garde son
+ * ancienne valeur ; seul un champ lu avec succès remplace (null = confirmé vide). -> nouvel objet des jours.
+ */
+export function fusionnerLectures(avant, lus) {
+  const fusion = { ...(avant || {}) };
+  for (const d of Object.keys(lus || {})) {
+    const x = lus[d];
+    if (!x || !x.lu) continue;
+    const ancien = fusion[d] || {};
+    const v = { ...x.valeurs };
+    for (const c of x.echecs || []) v[c] = ancien[c] === undefined ? null : ancien[c];
+    if (Object.values(v).some((y) => y !== null)) fusion[d] = v;
+    else delete fusion[d];
+  }
+  return fusion;
 }
 
 /** Dernière pesée connue sur 90 jours : { poidsKg, date } ou null. */
@@ -617,15 +660,10 @@ export function synchroniser({ now = new Date(), force = false } = {}) {
       if (!(await estConnecte())) return {};
       const fin = cleDe(now);
       const debut = cleDe(new Date(now.getFullYear(), now.getMonth(), now.getDate() - (JOURS_SYNC - 1)));
-      const lus = await lirePeriode(debut, fin);
+      const lus = {};
+      for (const d of datesEntre(debut, fin)) lus[d] = await lireJourDetail(d);
       const avant = await lireCache();
-      const fusion = { ...avant };
-      for (const d of Object.keys(lus)) {
-        const v = lus[d];
-        if (Object.values(v).some((x) => x !== null)) fusion[d] = v;
-        else delete fusion[d];
-      }
-      const propre = nettoyerJours(fusion);
+      const propre = nettoyerJours(fusionnerLectures(avant, lus));
       await AsyncStorage.setItem(CLE_JOURS, JSON.stringify(propre)).catch(() => {});
       derniereSync = Date.now();
       prevenir(propre);

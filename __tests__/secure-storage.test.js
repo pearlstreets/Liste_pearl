@@ -130,6 +130,14 @@ test('déconnexion et effacement : copies chiffrées retirées', async () => {
   expect(mockSecure.has('KEY_PROFILE')).toBe(false);
 });
 
+test('changement de compte : la santé connectée du compte précédent est effacée', async () => {
+  mockStore.set('MENUS_SANTE_ACTIF', '1');
+  mockStore.set('MENUS_SANTE_JOURS', JSON.stringify({ '2026-12-10': { poidsKg: 80 } }));
+  await auth.clearLocalUserData();
+  expect(mockStore.has('MENUS_SANTE_ACTIF')).toBe(false);
+  expect(mockStore.has('MENUS_SANTE_JOURS')).toBe(false);
+});
+
 test('envoi de fichier : jeton expiré rafraîchi, sans Content-Type JSON', async () => {
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64');
   const jwt = (s) => `${b64({ alg: 'HS256' })}.${b64({ exp: Math.floor(Date.now() / 1000) + s })}.sig`;
