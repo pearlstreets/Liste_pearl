@@ -1,0 +1,18 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "Gebruikt wat u al heeft",
+      "frigoUrgent": "Tegen verspilling: snel opmaken",
+      "aime": "U vindt dit gerecht lekker",
+      "aimeTraits": "Naar uw smaak",
+      "favori": "In uw favorieten",
+      "budget": "Voordelig",
+      "saison": "Van het seizoen",
+      "proteines": "Rijk aan eiwitten",
+      "nouveau": "Om te ontdekken",
+      "restes": "Ook goed voor de volgende maaltijd",
+      "rapide_one": "Klaar in {{count}} min",
+      "rapide_other": "Klaar in {{count}} min"
+    }
+  }
+}
