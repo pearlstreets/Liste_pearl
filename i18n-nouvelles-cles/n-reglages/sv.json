@@ -9,7 +9,8 @@
         "repas_one": "Inställningar tillämpade: {{count}} måltid ändrad",
         "repas_other": "Inställningar tillämpade: {{count}} måltider ändrade",
         "repas": "Inställningar tillämpade: {{count}} måltider ändrade",
-        "aucun": "Inställningar tillämpade"
+        "aucun": "Inställningar tillämpade",
+        "echec": "Inställningarna har återställts. Måltiderna kunde inte återställas: en meny håller på att skapas."
       },
       "effet": {
         "repas_one": "{{count}} måltid kommer att ändras",

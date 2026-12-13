@@ -9,7 +9,8 @@
         "repas_one": "Instellingen toegepast: {{count}} maaltijd gewijzigd",
         "repas_other": "Instellingen toegepast: {{count}} maaltijden gewijzigd",
         "repas": "Instellingen toegepast: {{count}} maaltijden gewijzigd",
-        "aucun": "Instellingen toegepast"
+        "aucun": "Instellingen toegepast",
+        "echec": "Instellingen hersteld. De maaltijden konden niet worden hersteld: er wordt een menu samengesteld."
       },
       "effet": {
         "repas_one": "{{count}} maaltijd wordt gewijzigd",

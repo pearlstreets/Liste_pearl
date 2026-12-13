@@ -10,7 +10,8 @@
         "repas_other": "Definições aplicadas: {{count}} refeições alteradas",
         "repas_many": "Definições aplicadas: {{count}} refeições alteradas",
         "repas": "Definições aplicadas: {{count}} refeições alteradas",
-        "aucun": "Definições aplicadas"
+        "aucun": "Definições aplicadas",
+        "echec": "Definições repostas. Não foi possível repor as refeições: está a ser composto um menu."
       },
       "effet": {
         "repas_one": "Vai mudar {{count}} refeição",

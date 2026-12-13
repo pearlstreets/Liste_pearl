@@ -10,7 +10,8 @@
         "repas_other": "Réglages appliqués : {{count}} repas changés",
         "repas_many": "Réglages appliqués : {{count}} repas changés",
         "repas": "Réglages appliqués : {{count}} repas changés",
-        "aucun": "Réglages appliqués"
+        "aucun": "Réglages appliqués",
+        "echec": "Réglages remis. Les repas n’ont pas pu être remis : une composition est en cours."
       },
       "effet": {
         "repas_one": "{{count}} repas va changer",

@@ -9,7 +9,8 @@
         "repas_one": "Settings applied: {{count}} meal changed",
         "repas_other": "Settings applied: {{count}} meals changed",
         "repas": "Settings applied: {{count}} meals changed",
-        "aucun": "Settings applied"
+        "aucun": "Settings applied",
+        "echec": "Settings restored. Your meals could not be restored: a menu is being composed."
       },
       "effet": {
         "repas_one": "{{count}} meal will change",

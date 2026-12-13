@@ -9,7 +9,8 @@
         "repas_one": "Einstellungen übernommen: {{count}} Mahlzeit geändert",
         "repas_other": "Einstellungen übernommen: {{count}} Mahlzeiten geändert",
         "repas": "Einstellungen übernommen: {{count}} Mahlzeiten geändert",
-        "aucun": "Einstellungen übernommen"
+        "aucun": "Einstellungen übernommen",
+        "echec": "Einstellungen zurückgesetzt. Die Mahlzeiten konnten nicht zurückgesetzt werden: Ein Menü wird gerade erstellt."
       },
       "effet": {
         "repas_one": "{{count}} Mahlzeit wird geändert",

@@ -10,7 +10,8 @@
         "repas_other": "Ajustes aplicados: {{count}} comidas cambiadas",
         "repas_many": "Ajustes aplicados: {{count}} comidas cambiadas",
         "repas": "Ajustes aplicados: {{count}} comidas cambiadas",
-        "aucun": "Ajustes aplicados"
+        "aucun": "Ajustes aplicados",
+        "echec": "Ajustes restablecidos. No se han podido restablecer las comidas: se está componiendo un menú."
       },
       "effet": {
         "repas_one": "Cambiará {{count}} comida",

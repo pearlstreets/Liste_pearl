@@ -9,7 +9,8 @@
         "repas_one": "设置已应用：{{count}}顿餐已更换",
         "repas_other": "设置已应用：{{count}}顿餐已更换",
         "repas": "设置已应用：{{count}}顿餐已更换",
-        "aucun": "设置已应用"
+        "aucun": "设置已应用",
+        "echec": "设置已恢复。正在生成菜单，餐食无法恢复。"
       },
       "effet": {
         "repas_one": "将更换{{count}}顿餐",

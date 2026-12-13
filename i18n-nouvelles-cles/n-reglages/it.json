@@ -10,7 +10,8 @@
         "repas_other": "Impostazioni applicate: {{count}} pasti cambiati",
         "repas_many": "Impostazioni applicate: {{count}} pasti cambiati",
         "repas": "Impostazioni applicate: {{count}} pasti cambiati",
-        "aucun": "Impostazioni applicate"
+        "aucun": "Impostazioni applicate",
+        "echec": "Impostazioni ripristinate. Non è stato possibile ripristinare i pasti: è in corso la composizione di un menù."
       },
       "effet": {
         "repas_one": "Cambierà {{count}} pasto",
