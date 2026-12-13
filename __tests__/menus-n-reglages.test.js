@@ -14,6 +14,8 @@ import {
   etatAliment,
   poserEtat,
   resumeCourses,
+  clesChezVous,
+  testeurFrigo,
   ETAT_SEMAINE,
   ETAT_TOUJOURS,
 } from '../lib/menus/dejaChezVous';
@@ -32,7 +34,7 @@ import {
   retirerPuce,
   affinerResultats,
 } from '../lib/menus/filtresRecettes';
-import { repasAChanger, clesModifiees } from '../lib/menus/reglagesEffet';
+import { repasAChanger, clesModifiees, planAnnule } from '../lib/menus/reglagesEffet';
 import { buildShoppingList } from '../lib/menus/shopping';
 
 describe('budget proposé selon le foyer', () => {
@@ -292,5 +294,71 @@ describe('effet d’un réglage avant de l’appliquer', () => {
   test('clés modifiées', () => {
     expect(clesModifiees({ a: 1, b: [1] }, { a: 1, b: [1, 2], c: null })).toEqual(['b', 'c']);
     expect(clesModifiees(null, null)).toEqual([]);
+  });
+});
+
+describe('« Toujours » jamais acheté', () => {
+  test('clés de tout le garde-manger, et lignes « Toujours » rangées dans « Déjà chez vous »', () => {
+    expect(clesChezVous(['oeuf', 'sel'], ['sel', 'huile-olive', 3])).toEqual(['oeuf', 'sel', 'huile-olive']);
+    expect(clesChezVous(null, undefined)).toEqual([]);
+    const lignes = [
+      { key: 'huile-olive', estimatedEur: 4, priceKnown: true },
+      { key: 'tomate', estimatedEur: 2, priceKnown: true },
+    ];
+    const r = resumeCourses(lignes, testeurFrigo(clesChezVous([], ['huile-olive'])));
+    expect(r.aAcheter.map((l) => l.key)).toEqual(['tomate']);
+    expect(r.dejaLa.map((l) => l.key)).toEqual(['huile-olive']);
+    expect(r.total).toBe(2);
+  });
+});
+
+describe('« Annuler » après « Appliquer »', () => {
+  const avant = {
+    weekStart: '2026-12-14',
+    meals: [
+      { key: 'a', recipeId: 'r1' },
+      { key: 'b', recipeId: 'r2' },
+      { key: 'c', recipeId: 'r3' },
+    ],
+  };
+  const apres = {
+    weekStart: '2026-12-14',
+    meals: [
+      { key: 'a', recipeId: 'x1' },
+      { key: 'b', recipeId: 'x2' },
+      { key: 'c', recipeId: 'r3' },
+    ],
+  };
+  test('seuls les repas changés et restés tels quels reprennent leur version d’avant', () => {
+    const courant = {
+      weekStart: '2026-12-14',
+      meals: [
+        { key: 'a', recipeId: 'x1' },
+        { key: 'b', recipeId: 'y2', manual: true },
+        { key: 'c', recipeId: 'r3', locked: true },
+      ],
+    };
+    const r = planAnnule(courant, avant, apres, ['a', 'b']);
+    expect(r.n).toBe(1);
+    expect(r.plan.meals.map((m) => m.recipeId)).toEqual(['r1', 'y2', 'r3']);
+    expect(r.plan.meals[2].locked).toBe(true);
+  });
+  test('verrou posé entre-temps gardé ; sans « après », repris s’il diffère', () => {
+    const courant = {
+      weekStart: '2026-12-14',
+      meals: [
+        { key: 'a', recipeId: 'x1', locked: true },
+        { key: 'b', recipeId: 'x2' },
+      ],
+    };
+    const r = planAnnule(courant, avant, null, ['a', 'b']);
+    expect(r.plan.meals.map((m) => m.recipeId)).toEqual(['x1', 'r2']);
+  });
+  test('autre semaine, rien à reprendre ou données invalides : null', () => {
+    expect(planAnnule({ ...apres, weekStart: '2026-12-21' }, avant, apres, ['a'])).toBeNull();
+    expect(planAnnule(avant, avant, apres, ['a'])).toBeNull();
+    expect(planAnnule(apres, avant, apres, [])).toBeNull();
+    expect(planAnnule(null, avant, apres, ['a'])).toBeNull();
+    expect(planAnnule(apres, null, apres, ['a'])).toBeNull();
   });
 });

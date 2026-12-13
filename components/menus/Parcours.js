@@ -16,7 +16,8 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import ToastAnnuler from './courses/ToastAnnuler';
 import { normalizeProfile } from '../../lib/menus/profile';
-import { repasAChanger, clesModifiees } from '../../lib/menus/reglagesEffet';
+import { repasAChanger, clesModifiees, planAnnule } from '../../lib/menus/reglagesEffet';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -91,15 +92,33 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
   // Brouillon : changements accumulés (patch), profil affiché = profil enregistré + patch.
   const [patch, setPatch] = useState({});
   const [applying, setApplying] = useState(false);
-  // Après « Appliquer » : bandeau « Annuler » seul (la fenêtre disparaît), puis fermeture.
+  // Après « Appliquer » : bandeau « Annuler » (8 s). `masque` : la fenêtre a disparu, fermeture à la fin du
+  // bandeau. Autre réglage ouvert pendant le bandeau : sa fenêtre s'affiche, le bandeau reste (en haut).
   const [fait, setFait] = useState(null);
+  const [masque, setMasque] = useState(false);
+  const insets = useSafeAreaInsets();
+  const vivant = useRef(true);
+  useEffect(
+    () => () => {
+      vivant.current = false;
+    },
+    []
+  );
+  // Plan affiché à chaque rendu ; `apres` = plan juste après « Appliquer » (repas touchés depuis : gardés).
+  const planActuel = useRef(plan);
+  planActuel.current = plan;
+  const apresRef = useRef(null);
+  const echecRef = useRef(false);
+  useEffect(() => {
+    if (fait && !fait.echec) apresRef.current = planActuel.current;
+  }, [fait]);
   const kindRef = useRef(kind);
   useEffect(() => {
-    // autre réglage ouvert pendant le bandeau : on repart d'un brouillon vide
+    // autre réglage ouvert pendant le bandeau : brouillon vide, fenêtre visible, bandeau gardé
     if (kindRef.current !== kind) {
       kindRef.current = kind;
       setPatch({});
-      setFait(null);
+      setMasque(false);
     }
   }, [kind]);
   const brouillon = useMemo(() => {
@@ -147,8 +166,12 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
         /* écriture refusée : rien de plus à faire ici */
       }
     }
-    onClose();
-  }, [applying, sale, updateProfile, patchApplique, onClose]);
+    if (fait) {
+      // bandeau « Annuler » encore là : il reste jusqu'à sa fin, puis fermeture
+      setPatch({});
+      setMasque(true);
+    } else onClose();
+  }, [applying, sale, updateProfile, patchApplique, onClose, fait]);
 
   const appliquer = useCallback(async () => {
     if (applying || !sale) return;
@@ -157,50 +180,95 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
     const avantProfil = profile || {};
     const p = patchApplique();
     const retour = {};
-    for (const k of Object.keys(p)) retour[k] = avantProfil[k] === undefined ? null : avantProfil[k];
+    for (const k of Object.keys(p))
+      retour[k] = avantProfil[k] === undefined ? null : avantProfil[k];
     let n = 0;
+    const cles = [];
     try {
       await updateProfile(p);
-      if (avantPlan && effet.regime.length && m.replaceUnsuitable) n += (await m.replaceUnsuitable()) || 0;
+      if (avantPlan && effet.regime.length && m.replaceUnsuitable) {
+        n += (await m.replaceUnsuitable()) || 0;
+        cles.push(...effet.regime);
+      }
+      // un repas à la fois (API du moteur) ; poursuivi même si la fenêtre se ferme entre-temps
       for (const key of effet.autres) {
         await m.swap(key);
+        cles.push(key);
         n++;
       }
     } catch {
       /* repas laissés tels quels : les réglages sont enregistrés, le bandeau le dit */
     }
+    if (!vivant.current) return;
     setApplying(false);
     setPatch({});
-    setFait({ n, retour, avantPlan, at: Date.now() });
+    setMasque(true);
+    apresRef.current = null;
+    echecRef.current = false;
+    setFait({ n, retour, avantPlan, cles, at: Date.now() });
   }, [applying, sale, m, profile, patchApplique, updateProfile, effet]);
 
+  // « Annuler » : réglages d'avant, et seuls les repas changés par « Appliquer » (pas touchés depuis) repris.
   const annuler = useCallback(async () => {
     const f = fait;
-    if (!f) return;
-    await updateProfile(f.retour);
-    if (f.avantPlan && m.restorePlan) await m.restorePlan(f.avantPlan);
+    if (!f || f.echec) return;
+    try {
+      await updateProfile(f.retour);
+    } catch {
+      /* réglages non remis : les repas ne sont pas touchés non plus */
+      return;
+    }
+    if (!f.avantPlan || !f.cles || !f.cles.length || !m.restorePlan) return;
+    let ok = true;
+    try {
+      const r = planAnnule(planActuel.current, f.avantPlan, apresRef.current, f.cles);
+      if (r) ok = (await m.restorePlan(r.plan)) !== false;
+    } catch {
+      ok = false;
+    }
+    if (!ok && vivant.current) {
+      // composition en cours ou autre semaine : on le dit au lieu de se taire
+      echecRef.current = true;
+      setFait({ ...f, echec: true, at: Date.now() });
+    }
   }, [fait, updateProfile, m]);
 
-  if (fait) {
-    return (
-      <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
-        <ToastAnnuler
-          key={fait.at}
-          message={
-            fait.n > 0
+  const finBandeau = useCallback(() => {
+    if (echecRef.current) {
+      // fin du bandeau d'origine juste après l'échec : le message d'échec reste affiché
+      echecRef.current = false;
+      return;
+    }
+    setFait(null);
+    if (masque) onClose();
+  }, [masque, onClose]);
+
+  const bandeau = fait ? (
+    <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+      <ToastAnnuler
+        key={fait.at}
+        message={
+          fait.echec
+            ? t(
+                'nReglages.fait.echec',
+                'Réglages remis. Les repas n’ont pas pu être remis : une composition est en cours.'
+              )
+            : fait.n > 0
               ? t('nReglages.fait.repas', {
                   count: fait.n,
                   defaultValue: 'Réglages appliqués : {{count}} repas changés',
                 })
               : t('nReglages.fait.aucun', 'Réglages appliqués')
-          }
-          actionLabel={t('recettesPlus.undo.action', 'Annuler')}
-          onAnnuler={annuler}
-          onFin={onClose}
-        />
-      </View>
-    );
-  }
+        }
+        actionLabel={t('recettesPlus.undo.action', 'Annuler')}
+        onAnnuler={fait.echec ? undefined : annuler}
+        onFin={finBandeau}
+        style={masque ? undefined : { top: (insets ? insets.top : 0) + 8, bottom: undefined }}
+      />
+    </View>
+  ) : null;
+
+  if (masque) return bandeau;
 
   let effetTxt = null;
   if (sale) {
@@ -216,84 +284,91 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
   }
 
   return (
-    <Sheet onClose={fermer} label={t('common.close')}>
-      <TexteEquilibre style={s.sheetTitle}>{t(`parcours.sheet.${kind}`)}</TexteEquilibre>
-      <ScrollView
-        style={{ maxHeight: 440 }}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        {kind === 'foyer' ? (
-          <>
-            <HouseholdSection profile={brouillon} onChange={change} immediat />
-            <PetsCounts profile={brouillon} onChange={change} />
-          </>
-        ) : null}
-        {kind === 'regime' ? (
-          <DietSection
-            profile={brouillon}
-            onChange={change}
-            texts={texts}
-            ingredients={ingredients}
-            only={['diets', 'allergies']}
-          />
-        ) : null}
-        {kind === 'gouts' ? (
-          <>
-            <PrefsSection profile={brouillon} onChange={change} texts={texts} />
+    <>
+      <Sheet onClose={fermer} label={t('common.close')}>
+        <TexteEquilibre style={s.sheetTitle}>{t(`parcours.sheet.${kind}`)}</TexteEquilibre>
+        <ScrollView
+          style={{ maxHeight: 440 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {kind === 'foyer' ? (
+            <>
+              <HouseholdSection profile={brouillon} onChange={change} immediat />
+              <PetsCounts profile={brouillon} onChange={change} />
+            </>
+          ) : null}
+          {kind === 'regime' ? (
             <DietSection
               profile={brouillon}
               onChange={change}
               texts={texts}
               ingredients={ingredients}
-              only={['dislikes', 'time']}
+              only={['diets', 'allergies']}
             />
-          </>
-        ) : null}
-        {kind === 'equipement' ? <EquipmentSection profile={brouillon} onChange={change} /> : null}
-        {kind === 'repas' ? (
-          <>
-            <TexteEquilibre style={s.hint}>{t('settings.mealsHint')}</TexteEquilibre>
-            <MealsSection profile={brouillon} onChange={change} />
-          </>
-        ) : null}
-        <View style={{ height: 8 }} />
-      </ScrollView>
-      <View style={{ marginTop: 10 }}>
-        {effetTxt ? (
-          <View style={s.effet} accessibilityLiveRegion="polite">
-            <Ionicons
-              name={effet.total > 0 ? 'swap-horizontal' : 'checkmark-circle-outline'}
-              size={16}
-              color={T.ink}
-            />
-            <Text style={s.effetTxt} numberOfLines={2}>
-              {effetTxt}
-            </Text>
-          </View>
-        ) : null}
-        <PrimaryButton
-          icon="checkmark"
-          label={t('nReglages.appliquer', 'Appliquer')}
-          accessibilityLabel={effetTxt ? `${t('nReglages.appliquer', 'Appliquer')}. ${effetTxt}` : undefined}
-          disabled={!sale}
-          loading={applying}
-          onPress={appliquer}
-        />
-        <View style={{ height: 10 }} />
-        <PrimaryButton variant="secondaire" label={t('common.close')} onPress={fermer} />
-        {onRegenerate && !sale ? (
-          <GhostButton
-            icon="sparkles-outline"
-            label={t('nReglages.toutRecomposer', 'Recomposer toute la semaine')}
-            onPress={() => {
-              onClose();
-              onRegenerate();
-            }}
+          ) : null}
+          {kind === 'gouts' ? (
+            <>
+              <PrefsSection profile={brouillon} onChange={change} texts={texts} />
+              <DietSection
+                profile={brouillon}
+                onChange={change}
+                texts={texts}
+                ingredients={ingredients}
+                only={['dislikes', 'time']}
+              />
+            </>
+          ) : null}
+          {kind === 'equipement' ? (
+            <EquipmentSection profile={brouillon} onChange={change} />
+          ) : null}
+          {kind === 'repas' ? (
+            <>
+              <TexteEquilibre style={s.hint}>{t('settings.mealsHint')}</TexteEquilibre>
+              <MealsSection profile={brouillon} onChange={change} />
+            </>
+          ) : null}
+          <View style={{ height: 8 }} />
+        </ScrollView>
+        <View style={{ marginTop: 10 }}>
+          {effetTxt ? (
+            <View style={s.effet} accessibilityLiveRegion="polite">
+              <Ionicons
+                name={effet.total > 0 ? 'swap-horizontal' : 'checkmark-circle-outline'}
+                size={16}
+                color={T.ink}
+              />
+              <Text style={s.effetTxt} numberOfLines={2}>
+                {effetTxt}
+              </Text>
+            </View>
+          ) : null}
+          <PrimaryButton
+            icon="checkmark"
+            label={t('nReglages.appliquer', 'Appliquer')}
+            accessibilityLabel={
+              effetTxt ? `${t('nReglages.appliquer', 'Appliquer')}. ${effetTxt}` : undefined
+            }
+            disabled={!sale}
+            loading={applying}
+            onPress={appliquer}
           />
-        ) : null}
-      </View>
-    </Sheet>
+          <View style={{ height: 10 }} />
+          <PrimaryButton variant="secondaire" label={t('common.close')} onPress={fermer} />
+          {onRegenerate && !sale ? (
+            <GhostButton
+              icon="sparkles-outline"
+              label={t('nReglages.toutRecomposer', 'Recomposer toute la semaine')}
+              onPress={() => {
+                onClose();
+                onRegenerate();
+              }}
+            />
+          ) : null}
+        </View>
+      </Sheet>
+      {bandeau}
+    </>
   );
 });
 
