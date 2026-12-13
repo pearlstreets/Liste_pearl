@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Plats nekad",
+    "localisationRefuseeTexte": "Aktivera den i Inställningar för att se de närmaste butikerna.",
+    "plusTard": "Senare",
+    "ouvrirReglages": "Öppna Inställningar",
+    "positionIntrouvableTitre": "Platsen är inte tillgänglig",
+    "positionIntrouvableTexte": "Din plats kunde inte hämtas. Försök igen om en liten stund.",
+    "produitTrouve": "Säljer: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Tryck på hjärtat för en butik för att hitta den här.",
+    "voirBoutiques": "Visa butiker",
+    "retirerBoutique": "Ta bort {{boutique}} från favoriter",
+    "horsLigneTitre": "Offline just nu",
+    "horsLigneAide": "De dyker upp här igen så snart de är online.",
+    "aucunProduitAide": "Tryck på hjärtat för en produkt för att hitta den här."
+  }
+}

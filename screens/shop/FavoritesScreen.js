@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { View, Text, TouchableOpacity, ScrollView, Animated } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Animated, ActivityIndicator } from "react-native";
 import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "../cart/orders/PoigneePage";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,10 +10,11 @@ import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { creerStyles } from '../../components/ui/apparence';
-import { useProduitsBoutiques, useFavorisProduits } from './rayons/useRayons';
-import { repartirFavorisProduits } from './favorisProduits';
-import { peekShops, subscribeShops } from '../../lib/shopsCache';
-import { compteFavorisVisibles } from '../../lib/boutiquesEnLigne';
+import { useProduitsBoutiques } from './rayons/useRayons';
+import { lignesFavorisProduits, retirerFavoriProduit, lignesFavorisBoutiques } from './favorisProduits';
+import { peekShops, subscribeShops, loadShops, hydrateShops } from '../../lib/shopsCache';
+import { Empty, PrimaryButton } from '../../components/menus/ui';
+import { useCurrency } from '../../components/commun/devise';
 
 const favStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -44,65 +45,241 @@ const favStyles = creerStyles(() => ({
   emptyCircle: { width: 96, height: 96, flexShrink: 0, borderRadius: 48, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   emptyTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, textAlign: 'center' },
   emptyHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19 },
+  cardTouche: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  boutonVide: { marginTop: 20, alignSelf: 'stretch' },
 }));
 
-// Fenêtre Favoris (ligne « Favoris » du Profil) : deux raccourcis.
-// « Boutiques » → segment Boutiques avec le filtre Favoris (onBoutiques) ;
-// « Produits » → Rayons sur « Mes produits préférés » (onProduits), où chaque
-// produit favori se retire avec son cœur. Les favoris que Rayons ne peut plus
-// montrer (produit plus vendu par une boutique proche) sont listés ici avec
-// un bouton de retrait, et le compteur « Produits » ne compte que les favoris
-// visibles dans Rayons. Catalogue : même cache que Rayons (pas de second appel).
-const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
+// Fenêtre Favoris (ligne « Favoris » du Profil) : deux rubriques, ouvertes ICI
+// (jamais un saut vers un autre écran sans le dire) :
+//  - Boutiques : les boutiques favorites en ligne (toucher = sa fiche, cœur =
+//    retirer), puis celles hors ligne pour le moment (gardées, retirables) ;
+//    aucune : message centré et « Voir les boutiques ».
+//  - Produits : les produits favoris (prix et boutique s'ils sont encore vendus
+//    près de vous ; toucher = Rayons sur ce produit, cœur = retirer) ; aucun :
+//    message centré et « Parcourir les rayons ».
+// La flèche d'une rubrique revient à la liste des rubriques ; Retour Android
+// aussi (retourRef). Rien n'est affirmé avant d'avoir lu les favoris.
+// Catalogue : même cache que Rayons (pas de second appel).
+const lireListe = (raw) => {
+  try { const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.filter(Boolean) : []; } catch { return []; }
+};
+
+const FavoritesScreen = ({ onClose, onVoirBoutiques, onOuvrirBoutique, onParcourirRayons, vueInitiale = null, onVue, retourRef = null }) => {
   // Ouverte en page (avec retour) : poignée en haut, la toucher ou glisser la page vers le bas la ferme.
   const haut = usePoigneePage(onClose, 54, true);
   // Page ouverte en fenêtre (Modal) : zone sûre lue au fournisseur de l'app (SafeAreaView
   // dans une Modal peut lire 0 : flèche sous l'encoche, intouchable).
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
-  // Noms des boutiques favorites enregistrées ; seules celles en ligne sont comptées.
+  const { fmtPrice } = useCurrency();
+  // Rubrique ouverte : null (liste des rubriques) | 'boutiques' | 'produits'.
+  const [vue, poserVue] = React.useState(vueInitiale === 'boutiques' || vueInitiale === 'produits' ? vueInitiale : null);
+  // Rubrique gardée par Acheter (onVue) : les Favoris rouverts après les Rayons y reviennent.
+  const onVueRef = React.useRef(onVue);
+  onVueRef.current = onVue;
+  const setVue = React.useCallback((v) => {
+    poserVue(v);
+    try { if (typeof onVueRef.current === 'function') onVueRef.current(v); } catch {}
+  }, []);
+  // Favoris enregistrés (null tant que pas lus).
   const [favShops, setFavShops] = React.useState(null);
+  const [favProduits, setFavProduits] = React.useState(null);
   const [boutiques, setBoutiques] = React.useState(() => peekShops('product_purchase') || []);
-  React.useEffect(() => subscribeShops('product_purchase', (d) => { if (Array.isArray(d) && d.length) setBoutiques(d); }), []);
-  const [nbProduits, setNbProduits] = React.useState(null);
+  // Liste des boutiques illisible (hors connexion, rien gardé) : les favoris sont quand même montrés.
+  const [listeEchec, setListeEchec] = React.useState(false);
+  React.useEffect(() => {
+    let vivant = true;
+    const off = subscribeShops('product_purchase', (d) => { if (vivant && Array.isArray(d) && d.length) setBoutiques(d); });
+    // Liste pas encore en mémoire : celle gardée sur le téléphone, puis le réseau (requête partagée avec Rayons).
+    if (!(peekShops('product_purchase') || []).length) {
+      (async () => {
+        let l = null;
+        try { l = await hydrateShops('product_purchase'); } catch { l = null; }
+        if (vivant && Array.isArray(l) && l.length) setBoutiques(l);
+        try { l = await loadShops('product_purchase'); } catch { l = null; }
+        if (!vivant) return;
+        if (Array.isArray(l) && l.length) setBoutiques(l);
+        else if (!(peekShops('product_purchase') || []).length) setListeEchec(true);
+      })();
+    }
+    return () => { vivant = false; off(); };
+  }, []);
   const { produits, chargement } = useProduitsBoutiques(true);
-  const { favoris, basculer } = useFavorisProduits(true);
-  // Catalogue lu : sinon on ne sait pas encore ce qui est introuvable.
+  // Catalogue lu : sinon on ne sait pas encore ce qui n'est plus vendu.
   const catalogueLu = !chargement && produits.length > 0;
-  const { visibles, introuvables } = React.useMemo(
-    () => repartirFavorisProduits(favoris, produits),
-    [favoris, produits]
-  );
-  const nbProduitsAffiche = catalogueLu ? visibles.length : nbProduits;
 
   React.useEffect(() => {
     let vivant = true;
-    const lire = (raw) => {
-      try { const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.filter(Boolean) : []; } catch { return []; }
-    };
     AsyncStorage.multiGet([KEY_FAV_SHOPS, KEY_FAV_PRODUCTS])
       .then((paires) => {
         if (!vivant) return;
         const lu = Object.fromEntries(paires || []);
-        setFavShops(lire(lu[KEY_FAV_SHOPS]));
-        setNbProduits(lire(lu[KEY_FAV_PRODUCTS]).length);
+        setFavShops(lireListe(lu[KEY_FAV_SHOPS]));
+        setFavProduits(lireListe(lu[KEY_FAV_PRODUCTS]));
       })
-      .catch(() => { if (vivant) { setFavShops([]); setNbProduits(0); } });
+      .catch(() => { if (vivant) { setFavShops([]); setFavProduits([]); } });
     return () => { vivant = false; };
   }, []);
 
-  // Liste des boutiques pas encore lue : pas de compte (rien d'affirmé avant de savoir).
-  const nbBoutiques = compteFavorisVisibles(favShops, boutiques);
+  // Retour Android : une rubrique ouverte revient à la liste (rend true), sinon la fenêtre se ferme.
+  React.useEffect(() => {
+    if (!retourRef) return undefined;
+    retourRef.current = () => {
+      if (vue) { setVue(null); return true; }
+      return false;
+    };
+    return () => { retourRef.current = null; };
+  }, [retourRef, vue, setVue]);
+
+  // Retraits : relus juste avant l'écriture (un favori posé ailleurs n'est pas écrasé).
+  const retirerProduit = React.useCallback(async (nom) => {
+    try {
+      const suite = retirerFavoriProduit(lireListe(await AsyncStorage.getItem(KEY_FAV_PRODUCTS)), nom);
+      setFavProduits(suite);
+      await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(suite));
+    } catch {}
+  }, []);
+  const retirerBoutique = React.useCallback(async (nom) => {
+    try {
+      const cible = String(nom || '').trim();
+      const suite = lireListe(await AsyncStorage.getItem(KEY_FAV_SHOPS)).filter((n) => String(n || '').trim() !== cible);
+      setFavShops(suite);
+      await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(suite));
+    } catch {}
+  }, []);
+
+  const lignesProduits = React.useMemo(
+    () => (favProduits ? lignesFavorisProduits(favProduits, catalogueLu ? produits : []) : null),
+    [favProduits, produits, catalogueLu]
+  );
+  const lignesBoutiques = React.useMemo(() => {
+    if (!favShops) return null;
+    const l = lignesFavorisBoutiques(favShops, boutiques);
+    if (l || !listeEchec) return l;
+    return { enLigne: [], horsLigne: [...new Set(favShops.map((n) => String(n || '').trim()).filter(Boolean))] };
+  }, [favShops, boutiques, listeEchec]);
+  const nbBoutiques = lignesBoutiques ? lignesBoutiques.enLigne.length + lignesBoutiques.horsLigne.length : null;
+  const nbProduits = lignesProduits ? lignesProduits.length : null;
+
   const raccourcis = [
     {
-      cle: 'shops', icone: 'storefront', titre: t('favorites.shops', 'Boutiques'), onPress: onBoutiques,
+      cle: 'boutiques', icone: 'storefront', titre: t('favorites.shops', 'Boutiques'),
       sous: nbBoutiques === null ? '' : nbBoutiques > 0 ? t('counts.shops', { count: nbBoutiques }) : t('favorites.noFavorites', 'Aucune boutique favorite'),
     },
     {
-      cle: 'products', icone: 'heart', titre: t('favorites.products', 'Produits'), onPress: onProduits,
-      sous: nbProduitsAffiche === null ? '' : nbProduitsAffiche > 0 ? t('counts.products', { count: nbProduitsAffiche }) : t('favorites.noFavProducts', 'Aucun produit favori'),
+      cle: 'produits', icone: 'heart', titre: t('favorites.products', 'Produits'),
+      sous: nbProduits === null ? '' : nbProduits > 0 ? t('counts.products', { count: nbProduits }) : t('favorites.noFavProducts', 'Aucun produit favori'),
     },
   ];
+
+  const titre = vue === 'boutiques' ? t('favorites.shops', 'Boutiques') : vue === 'produits' ? t('favorites.products', 'Produits') : t('tabs.favorites');
+  const sousTitre = vue ? t('tabs.favorites') : t('favorites.manageHint', 'Vos boutiques et produits favoris');
+  const retour = vue ? () => setVue(null) : onClose;
+
+  const boutonCoeur = (label, onPress) => (
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={favStyles.favBtn} accessibilityRole="button" accessibilityLabel={label}
+      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name="heart" size={18} color={THEME.brand} />
+    </TouchableOpacity>
+  );
+  const attente = (
+    <View style={favStyles.empty}>
+      <ActivityIndicator color={THEME.muted} />
+    </View>
+  );
+
+  const contenuBoutiques = () => {
+    if (!lignesBoutiques) return attente;
+    if (!lignesBoutiques.enLigne.length && !lignesBoutiques.horsLigne.length) {
+      return (
+        <Empty icon="storefront-outline" title={t('favorites.noFavorites', 'Aucune boutique favorite')}
+          text={t('favorites.aucuneBoutiqueAide', 'Touchez le cœur d\'une boutique pour la retrouver ici.')}
+          action={typeof onVoirBoutiques === 'function' ? <PrimaryButton icon="storefront-outline" label={t('favorites.voirBoutiques', 'Voir les boutiques')} onPress={onVoirBoutiques} style={favStyles.boutonVide} /> : null} />
+      );
+    }
+    return (
+      <>
+        {lignesBoutiques.enLigne.map((b) => (
+          <View key={`b${b.id}`} style={favStyles.card}>
+            <View style={favStyles.cardRow}>
+              <TouchableOpacity activeOpacity={0.8} style={favStyles.cardTouche} disabled={typeof onOuvrirBoutique !== 'function'}
+                onPress={() => onOuvrirBoutique(b)} accessibilityRole="button" accessibilityLabel={b.address ? `${b.name}, ${b.address}` : b.name}>
+                <View style={favStyles.shopIcon}>
+                  <Ionicons name="storefront" size={22} color={THEME.brand} />
+                </View>
+                <View style={favStyles.cardBody}>
+                  <Text style={favStyles.cardTitle} numberOfLines={1}>{b.name}</Text>
+                  {b.address ? <Text style={favStyles.cardSub} numberOfLines={1}>{b.address}</Text> : null}
+                </View>
+              </TouchableOpacity>
+              {boutonCoeur(t('favorites.retirerBoutique', { boutique: b.name, defaultValue: 'Retirer {{boutique}} des favoris' }), () => retirerBoutique(b.name))}
+            </View>
+          </View>
+        ))}
+        {lignesBoutiques.horsLigne.length ? (
+          <View style={{ marginTop: 20 }}>
+            <View style={{ paddingHorizontal: TAILLES.marge }}>
+              <Text style={favStyles.cardTitle}>{t('favorites.horsLigneTitre', 'Hors ligne pour le moment')}</Text>
+              <Text style={favStyles.cardSub}>{t('favorites.horsLigneAide', 'Elles reviendront ici dès qu\'elles seront de nouveau en ligne.')}</Text>
+            </View>
+            {lignesBoutiques.horsLigne.map((nom) => (
+              <View key={`h${nom}`} style={favStyles.card}>
+                <View style={favStyles.cardRow}>
+                  <View style={favStyles.cardBody}>
+                    <Text style={favStyles.cardTitle} numberOfLines={1}>{nom}</Text>
+                  </View>
+                  {boutonCoeur(t('favorites.retirerBoutique', { boutique: nom, defaultValue: 'Retirer {{boutique}} des favoris' }), () => retirerBoutique(nom))}
+                </View>
+              </View>
+            ))}
+          </View>
+        ) : null}
+      </>
+    );
+  };
+
+  const contenuProduits = () => {
+    if (!lignesProduits) return attente;
+    if (!lignesProduits.length) {
+      return (
+        <Empty icon="heart-outline" title={t('favorites.noFavProducts', 'Aucun produit favori')}
+          text={t('favorites.aucunProduitAide', 'Touchez le cœur d\'un produit pour le retrouver ici.')}
+          action={typeof onParcourirRayons === 'function' ? <PrimaryButton icon="basket-outline" label={t('shops.parcourirRayons', 'Parcourir les rayons')} onPress={() => onParcourirRayons('')} style={favStyles.boutonVide} /> : null} />
+      );
+    }
+    const vendus = lignesProduits.filter((l) => l.produit || !catalogueLu);
+    const plusVendus = catalogueLu ? lignesProduits.filter((l) => !l.produit) : [];
+    const ligne = (l) => (
+      <View key={l.cle} style={favStyles.card}>
+        <View style={favStyles.cardRow}>
+          <TouchableOpacity activeOpacity={0.8} style={favStyles.cardTouche} disabled={!l.produit || typeof onParcourirRayons !== 'function'}
+            onPress={() => onParcourirRayons(l.name)} accessibilityRole="button" accessibilityLabel={l.name}>
+            <View style={favStyles.cardBody}>
+              <Text style={favStyles.cardTitle} numberOfLines={2}>{l.name}</Text>
+              {l.produit && l.produit.shopName ? <Text style={favStyles.cardSub} numberOfLines={1}>{l.produit.shopName}</Text>
+                : l.detail ? <Text style={favStyles.cardSub} numberOfLines={1}>{l.detail}</Text> : null}
+              {l.produit && Number(l.produit.price) > 0 ? <Text style={favStyles.price}>{fmtPrice(Number(l.produit.price))}</Text> : null}
+            </View>
+          </TouchableOpacity>
+          {boutonCoeur(t('rayons.retirerFavori', { produit: l.name }), () => retirerProduit(l.name))}
+        </View>
+      </View>
+    );
+    return (
+      <>
+        {vendus.map(ligne)}
+        {plusVendus.length ? (
+          <View style={{ marginTop: 20 }}>
+            <View style={{ paddingHorizontal: TAILLES.marge }}>
+              <Text style={favStyles.cardTitle}>{t('favorites.introuvablesTitre', 'Favoris plus vendus près de vous')}</Text>
+              <Text style={favStyles.cardSub}>{t('favorites.introuvablesAide', 'Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin.')}</Text>
+            </View>
+            {plusVendus.map(ligne)}
+          </View>
+        ) : null}
+      </>
+    );
+  };
 
   return (
     <Animated.View style={[favStyles.screen, onClose ? haut.glisser.style : null]}>
@@ -111,21 +288,21 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
       {/* En-tête hors du défilement : la flèche retour reste toujours visible. */}
         <View style={[favStyles.header, onClose && { paddingTop: haut.paddingTopEntete }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            {onClose ? (
-              <TouchableOpacity onPress={onClose} accessibilityRole="button" accessibilityLabel={t('profile.back', 'Retour')}
+            {onClose || vue ? (
+              <TouchableOpacity onPress={retour} accessibilityRole="button" accessibilityLabel={t('profile.back', 'Retour')}
                 style={{ width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
                 <Ionicons name="arrow-back" size={20} color={THEME.ink} />
               </TouchableOpacity>
             ) : null}
             <View style={{ flex: 1 }}>
-              <Text style={favStyles.title}>{t('tabs.favorites')}</Text>
-              <Text style={favStyles.subtitle} numberOfLines={1}>{t('favorites.manageHint', 'Vos boutiques et produits favoris')}</Text>
+              <Text style={favStyles.title} numberOfLines={1}>{titre}</Text>
+              <Text style={favStyles.subtitle} numberOfLines={1}>{sousTitre}</Text>
             </View>
           </View>
         </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 + insets.bottom }} showsVerticalScrollIndicator={false}>
-        {raccourcis.map((r) => (
-          <TouchableOpacity key={r.cle} activeOpacity={0.8} disabled={typeof r.onPress !== 'function'} onPress={() => r.onPress()}
+      <ScrollView key={vue || 'rubriques'} contentContainerStyle={{ flexGrow: 1, paddingBottom: 24 + insets.bottom }} showsVerticalScrollIndicator={false}>
+        {vue === 'boutiques' ? contenuBoutiques() : vue === 'produits' ? contenuProduits() : raccourcis.map((r) => (
+          <TouchableOpacity key={r.cle} activeOpacity={0.8} onPress={() => setVue(r.cle)}
             style={favStyles.card} accessibilityRole="button" accessibilityLabel={r.sous ? `${r.titre}, ${r.sous}` : r.titre}>
             <View style={favStyles.cardRow}>
               <View style={favStyles.shopIcon}>
@@ -139,28 +316,6 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
             </View>
           </TouchableOpacity>
         ))}
-        {catalogueLu && introuvables.length > 0 ? (
-          <View style={{ marginTop: 20 }}>
-            <View style={{ paddingHorizontal: TAILLES.marge }}>
-              <Text style={favStyles.cardTitle}>{t('favorites.introuvablesTitre', 'Favoris plus vendus près de vous')}</Text>
-              <Text style={favStyles.cardSub}>{t('favorites.introuvablesAide', 'Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin.')}</Text>
-            </View>
-            {introuvables.map((f) => (
-              <View key={f.name} style={favStyles.card}>
-                <View style={favStyles.cardRow}>
-                  <View style={favStyles.cardBody}>
-                    <Text style={favStyles.cardTitle} numberOfLines={2}>{f.name}</Text>
-                    {f.detail ? <Text style={favStyles.cardSub} numberOfLines={1}>{f.detail}</Text> : null}
-                  </View>
-                  <TouchableOpacity onPress={() => basculer(f)} activeOpacity={0.8} style={favStyles.favBtn}
-                    accessibilityRole="button" accessibilityLabel={t('rayons.retirerFavori', { produit: f.name })}>
-                    <Ionicons name="heart" size={18} color={THEME.brand} />
-                  </TouchableOpacity>
-                </View>
-              </View>
-            ))}
-          </View>
-        ) : null}
       </ScrollView>
     </View>
     </Animated.View>

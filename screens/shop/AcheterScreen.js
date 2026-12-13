@@ -16,7 +16,8 @@ import { KEY_CART, KEY_SELECTED } from "../../lib/constants";
 import ProductsScreen from "./ProductsScreen";
 import ShopsScreen from "./ShopsScreen";
 import FavoritesScreen from "./FavoritesScreen";
-import RayonsScreen, { PUCE_PREFERES, PUCE_TOUT } from "./rayons/RayonsScreen";
+import RayonsScreen, { PUCE_TOUT } from "./rayons/RayonsScreen";
+import { requestOpenShop } from "../../lib/openShop";
 import CartScreen from "../cart/CartScreen";
 import FocusDuSegment from "./FocusDuSegment";
 import FiletErreur from "../../components/ui/FiletErreur";
@@ -39,8 +40,9 @@ import { creerStyles } from '../../components/ui/apparence';
 // ouverture (segment ou source choisi, ou demandé par la route), puis gardé : la
 // sélection de l'utilisateur survit au changement de segment. Une boutique
 // demandée depuis Menus (lib/openShop) est prise au montage de ShopsScreen
-// (takePendingShop). La fenêtre Favoris (ligne « Favoris » du Profil) renvoie vers
-// Boutiques filtré sur les favoris ou vers les Rayons sur « Mes produits préférés ».
+// (takePendingShop). La fenêtre Favoris (ligne « Favoris » du Profil) liste elle-même
+// boutiques et produits favoris ; elle ouvre une fiche boutique (Boutiques), les Rayons
+// (fermés : retour aux Favoris) ou Boutiques quand il n'y a encore aucun favori.
 // Les Rayons s'ouvrent aussi depuis Boutiques (onOpenRayons) et depuis « Parcourir
 // les rayons » du Panier. Disposition du Panier selon l'état (dispositionPanier) :
 // panier garni d'abord ; panier vide avec des articles à comparer, « À acheter »
@@ -133,8 +135,11 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // Écran « Rayons » (recherche dans les produits des boutiques proches) et sa puce d'ouverture.
   const [rayonsVisible, setRayonsVisible] = React.useState(false);
   const [rayonsPuce, setRayonsPuce] = React.useState(PUCE_TOUT);
-  // Raccourci « Boutiques » des Favoris : compteur, Boutiques active son filtre Favoris.
-  const [favorisDemande, setFavorisDemande] = React.useState(0);
+  const [rayonsRecherche, setRayonsRecherche] = React.useState('');
+  // Rayons ouverts depuis les Favoris : leur fermeture rouvre les Favoris, sur la même rubrique.
+  const [rayonsDepuisFavoris, setRayonsDepuisFavoris] = React.useState(false);
+  const [favVue, setFavVue] = React.useState(null);
+  const retourFavoris = React.useRef(null);
   const navigation = useNavigation();
   // Incrémenté à la fermeture des Favoris et des Rayons : les écrans relisent leurs favoris.
   const [favTick, setFavTick] = React.useState(0);
@@ -166,37 +171,54 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   }, [params]);
 
   const fermerFavoris = () => { setFavVisible(false); setFavTick((n) => n + 1); };
-  const fermerRayons = () => { setRayonsVisible(false); setFavTick((n) => n + 1); };
+  const retourDansFavoris = () => { if (!(retourFavoris.current && retourFavoris.current())) fermerFavoris(); };
+  // Deux fenêtres à la suite (iOS) : la suivante s'ouvre une fois la première fermée.
+  const minuterie = React.useRef(null);
+  React.useEffect(() => () => { if (minuterie.current) clearTimeout(minuterie.current); }, []);
+  const ensuite = (fn) => {
+    if (minuterie.current) clearTimeout(minuterie.current);
+    minuterie.current = setTimeout(() => { minuterie.current = null; fn(); }, 400);
+  };
+  const fermerRayons = () => {
+    setRayonsVisible(false);
+    setFavTick((n) => n + 1);
+    if (rayonsDepuisFavoris) {
+      setRayonsDepuisFavoris(false);
+      ensuite(() => setFavVisible(true));
+    }
+  };
   // Retour Android dans Rayons : ferme d'abord la fiche ou le choix d'option ouvert.
   const retourRayons = React.useRef(null);
   const retourDansRayons = () => { if (!(retourRayons.current && retourRayons.current())) fermerRayons(); };
-  const ouvrirRayons = React.useCallback(() => { setRayonsPuce(PUCE_TOUT); setRayonsVisible(true); }, []);
+  const ouvrirRayons = React.useCallback(() => { setRayonsPuce(PUCE_TOUT); setRayonsRecherche(''); setRayonsDepuisFavoris(false); setRayonsVisible(true); }, []);
   const ouvrirPanier = React.useCallback(() => setSegment(SEGMENT_PANIER), []);
 
-  // Raccourcis de la fenêtre Favoris. « Produits » : les Rayons s'ouvrent une fois
-  // la fenêtre fermée (deux modales à la suite sur iOS).
-  const minuterie = React.useRef(null);
-  React.useEffect(() => () => { if (minuterie.current) clearTimeout(minuterie.current); }, []);
-  const ouvrirFavorisBoutiques = () => {
+  // Liens de la fenêtre Favoris : Boutiques (aucun favori), fiche d'une boutique favorite,
+  // Rayons (sur un produit favori, ou tous) dont la fermeture ramène aux Favoris.
+  const favorisVersBoutiques = () => {
     fermerFavoris();
     setSegment(SEGMENT_BOUTIQUES);
-    setFavorisDemande((n) => n + 1);
   };
-  const ouvrirFavorisProduits = () => {
+  const favorisVersBoutique = (shop) => {
     fermerFavoris();
-    if (minuterie.current) clearTimeout(minuterie.current);
-    minuterie.current = setTimeout(() => {
-      minuterie.current = null;
-      setRayonsPuce(PUCE_PREFERES);
+    setSegment(SEGMENT_BOUTIQUES);
+    ensuite(() => requestOpenShop(shop));
+  };
+  const favorisVersRayons = (recherche) => {
+    fermerFavoris();
+    ensuite(() => {
+      setRayonsPuce(PUCE_TOUT);
+      setRayonsRecherche(typeof recherche === 'string' ? recherche : '');
+      setRayonsDepuisFavoris(true);
       setRayonsVisible(true);
-    }, 400);
+    });
   };
 
   // Ligne « Favoris » du Profil (EVT_OUVRIR_FAVORIS) : ouvre les Favoris.
   // L'onglet peut ne pas être monté quand l'évènement part : la demande gardée
   // par l'écouteur du module est aussi prise au montage.
   React.useEffect(() => {
-    const ouvrir = () => { favorisEnAttente = false; setFavVisible(true); };
+    const ouvrir = () => { favorisEnAttente = false; setFavVue(null); setFavVisible(true); };
     if (favorisEnAttente) ouvrir();
     const sub = DeviceEventEmitter.addListener('OUVRIR_FAVORIS', ouvrir);
     return () => sub.remove();
@@ -330,7 +352,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
       ) : null}
       {montes[SEGMENT_BOUTIQUES] ? (
         <View style={[styles.pane, segment !== SEGMENT_BOUTIQUES && styles.cache]}>
-          <ShopsScreen integre sansTitre masquerBarreLocale actif={segment === SEGMENT_BOUTIQUES} favTick={favTick} onOpenRayons={ouvrirRayons} favorisDemande={favorisDemande} />
+          <ShopsScreen integre sansTitre masquerBarreLocale actif={segment === SEGMENT_BOUTIQUES} favTick={favTick} onOpenRayons={ouvrirRayons} />
         </View>
       ) : null}
       {!segment ? <View style={styles.pane} /> : null}
@@ -340,8 +362,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         </View>
       ) : null}
       {favVisible ? (
-        <Modal visible animationType="slide" onRequestClose={fermerFavoris}>
-          <FavoritesScreen onClose={fermerFavoris} onBoutiques={ouvrirFavorisBoutiques} onProduits={ouvrirFavorisProduits} />
+        <Modal visible animationType="slide" onRequestClose={retourDansFavoris}>
+          <FavoritesScreen onClose={fermerFavoris} retourRef={retourFavoris} vueInitiale={favVue} onVue={setFavVue}
+            onVoirBoutiques={favorisVersBoutiques} onOuvrirBoutique={favorisVersBoutique} onParcourirRayons={favorisVersRayons} />
         </Modal>
       ) : null}
       {rayonsVisible ? (
@@ -349,8 +372,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
           <RayonsScreen
             retourRef={retourRayons}
             puceInitiale={rayonsPuce}
+            rechercheInitiale={rayonsRecherche}
             onFermer={fermerRayons}
-            onVoirPanier={() => { fermerRayons(); setSegment(SEGMENT_PANIER); }}
+            onVoirPanier={() => { setRayonsDepuisFavoris(false); setRayonsVisible(false); setFavTick((n) => n + 1); setSegment(SEGMENT_PANIER); }}
           />
         </Modal>
       ) : null}

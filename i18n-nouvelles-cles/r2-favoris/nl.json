@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Locatie geweigerd",
+    "localisationRefuseeTexte": "Schakel deze in via Instellingen om de dichtstbijzijnde winkels te zien.",
+    "plusTard": "Later",
+    "ouvrirReglages": "Instellingen openen",
+    "positionIntrouvableTitre": "Locatie niet beschikbaar",
+    "positionIntrouvableTexte": "Uw locatie kon niet worden bepaald. Probeer het zo meteen opnieuw.",
+    "produitTrouve": "Biedt aan: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Tik op het hartje van een winkel om hem hier terug te vinden.",
+    "voirBoutiques": "Winkels bekijken",
+    "retirerBoutique": "{{boutique}} uit favorieten verwijderen",
+    "horsLigneTitre": "Momenteel offline",
+    "horsLigneAide": "Ze verschijnen hier weer zodra ze weer online zijn.",
+    "aucunProduitAide": "Tik op het hartje van een product om het hier terug te vinden."
+  }
+}

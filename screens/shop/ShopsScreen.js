@@ -1,15 +1,16 @@
 import React from "react";
 import { getProductOptions, prefetchShopOptions, getShopCatalogue } from "../../services/products";
 import { optionDOffice } from "../../lib/variantes";
-import { loadShops, peekShops, hydrateShops, enrichirBoutiques, loadInfosBoutiques, ajouterInfos, boutiquesPourRecherche, trierBoutiques, distanceKm } from "../../lib/shopsCache";
+import { loadShops, peekShops, hydrateShops, enrichirBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
 import InfosCarteBoutique from "./InfosCarteBoutique";
+import { chercherBoutiques } from "./rechercheBoutiques";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
 import Modal from "../../components/DeuxEcrans";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, RefreshControl, Animated } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, RefreshControl, Animated, Alert, Linking } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SqueletteBoutiques } from "../../components/ui/Squelette";
@@ -82,6 +83,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const [infos, setInfos] = React.useState(null);
   const [position, setPosition] = React.useState(null); // { latitude, longitude, source: 'gps' | 'adresse' }
   const [triProche, setTriProche] = React.useState(true);
+  // « Près de moi » touché : position GPS en cours de lecture (puce montrée active).
+  const [procheAttente, setProcheAttente] = React.useState(false);
   const [ouvertSeul, setOuvertSeul] = React.useState(false);
   // Recherche serveur par mot (anti-rebond 400 ms) : { q, data } = boutiques enrichies du mot q.
   const [enrichi, setEnrichi] = React.useState(null);
@@ -135,19 +138,21 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   }, [shopSearch, shops]);
 
   // Position GPS sans jamais demander l'autorisation (sauf `demander`, tap sur « Près de moi »).
+  // Rend 'ok', 'refuse' (autorisation refusée) ou 'indisponible' (module absent, position illisible).
   const lirePositionGps = React.useCallback(async (demander) => {
     try {
+      if (!Location || typeof Location.getForegroundPermissionsAsync !== 'function') return 'indisponible';
       let perm = await Location.getForegroundPermissionsAsync();
       if (!perm.granted && demander && perm.canAskAgain !== false) perm = await Location.requestForegroundPermissionsAsync();
-      if (!perm.granted) return false;
+      if (!perm || !perm.granted) return 'refuse';
       let pos = await Location.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1000 }).catch(() => null);
       if (!pos) pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const c = pos && pos.coords;
-      if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return false;
+      if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return 'indisponible';
       setPosition({ latitude: c.latitude, longitude: c.longitude, source: 'gps' });
-      return true;
+      return 'ok';
     } catch (e) {
-      return false;
+      return 'indisponible';
     }
   }, []);
 
@@ -230,7 +235,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     if (!visible || !aPositions || positionLue.current) return;
     positionLue.current = true;
     (async () => {
-      if (await lirePositionGps(false)) return;
+      if ((await lirePositionGps(false)) === 'ok') return;
       try {
         const liste = await fetchAddresses();
         const a = (liste || []).find((x) => x && x.is_default) || (liste || [])[0];
@@ -244,10 +249,36 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   }, [visible, aPositions, lirePositionGps]);
 
   // « Près de moi » : 1er tap = autorisation GPS demandée ; position GPS déjà là = tri par distance activé ou coupé.
+  // Refus ou position introuvable : un message le dit (avec l'accès aux Réglages en cas de refus).
+  const procheEnCours = React.useRef(false);
   const toucherProche = async () => {
     if (position && position.source === 'gps') { setTriProche((v) => !v); return; }
+    if (procheEnCours.current) return;
+    procheEnCours.current = true;
     setTriProche(true);
-    await lirePositionGps(true);
+    setProcheAttente(true);
+    let r = 'indisponible';
+    try { r = await lirePositionGps(true); } catch (e) { r = 'indisponible'; }
+    procheEnCours.current = false;
+    setProcheAttente(false);
+    if (r === 'ok') return;
+    try {
+      if (r === 'refuse') {
+        Alert.alert(
+          t('shops.localisationRefuseeTitre', 'Localisation refusée'),
+          t('shops.localisationRefuseeTexte', 'Activez-la dans Réglages pour voir les boutiques les plus proches.'),
+          [
+            { text: t('shops.plusTard', 'Plus tard'), style: 'cancel' },
+            { text: t('shops.ouvrirReglages', 'Ouvrir Réglages'), onPress: () => { try { Linking.openSettings(); } catch (e) {} } },
+          ],
+        );
+      } else {
+        Alert.alert(
+          t('shops.positionIntrouvableTitre', 'Position introuvable'),
+          t('shops.positionIntrouvableTexte', 'Votre position n\'a pas pu être lue. Réessayez dans un instant.'),
+        );
+      }
+    } catch (e) {}
   };
 
   const onRefresh = () => { setRefreshing(true); load(true); };
@@ -324,6 +355,11 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         chevron
       />
       <View style={shopStyles.carteBoutiqueInfos}>
+        {item.id != null && recherche.produitParId.has(String(item.id)) ? (
+          <Text style={shopStyles.carteTrouve} numberOfLines={1}>
+            {t('shops.produitTrouve', { produit: recherche.produitParId.get(String(item.id)), defaultValue: 'Propose : {{produit}}' })}
+          </Text>
+        ) : null}
         <InfosCarteBoutique boutique={item} km={kmParId.get(String(item.id))} langue={i18n.language} />
       </View>
     </View>
@@ -381,7 +417,13 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   // Recherche : boutiques enrichies par la recherche serveur du mot quand elle est arrivée.
   const qRecherche = shopSearch.trim();
   const baseRecherche = enrichi && enrichi.q === qRecherche ? ajouterInfos(enrichi.data, infos) : shopsInfos;
-  const boutiquesCherchees = qRecherche ? boutiquesPourRecherche(baseRecherche, qRecherche) : shopsInfos;
+  // Chaque mot doit commencer un mot du nom, de l'adresse ou de la ville, sinon d'un produit
+  // (alors montré sur la carte : jamais de boutique trouvée sans raison visible).
+  const recherche = React.useMemo(
+    () => (qRecherche ? chercherBoutiques(baseRecherche, qRecherche) : { boutiques: shopsInfos, produitParId: new Map() }),
+    [qRecherche, baseRecherche, shopsInfos],
+  );
+  const boutiquesCherchees = recherche.boutiques;
   // Puces Favoris / mode de réception, puis favoris en tête (ordre d'origine gardé, comme Comparer),
   // les plus proches si la position est connue, « Ouvert maintenant ».
   const boutiquesFiltrees = filtrerBoutiques(boutiquesCherchees, { favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
@@ -413,7 +455,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   if (favVisibles.length > 0) puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: favorisSeuls ? 'heart' : 'heart-outline', on: favorisSeuls, onPress: () => setFavorisSeuls((v) => !v) });
   if (modes.collect || filtreMode === 'collect') puces.push({ cle: 'collect', libelle: t('productsScreen.clickAndCollect'), icone: 'bag-handle-outline', on: filtreMode === 'collect', onPress: () => setFiltreMode((m) => (m === 'collect' ? null : 'collect')) });
   if (modes.delivery || filtreMode === 'delivery') puces.push({ cle: 'delivery', libelle: t('productsScreen.delivery'), icone: 'bicycle-outline', on: filtreMode === 'delivery', onPress: () => setFiltreMode((m) => (m === 'delivery' ? null : 'delivery')) });
-  if (aPositions) puces.push({ cle: 'proche', libelle: t('shops.nearMe', 'Près de moi'), icone: 'navigate-outline', on: procheActif, onPress: toucherProche });
+  if (aPositions) puces.push({ cle: 'proche', libelle: t('shops.nearMe', 'Près de moi'), icone: 'navigate-outline', on: procheActif || procheAttente, onPress: toucherProche });
   if (aHoraires) puces.push({ cle: 'ouvert', libelle: t('shops.openNowFilter', 'Ouvert maintenant'), icone: 'time-outline', on: ouvertSeul, onPress: () => setOuvertSeul((v) => !v) });
   if (typeof onOpenRayons === 'function') puces.push({ cle: 'rayons', libelle: t('shops.parcourirRayons', 'Parcourir les rayons'), icone: 'basket-outline', on: false, onPress: () => onOpenRayons() });
   // Puce touchée en partie hors de la rangée (coupée au bord gauche ou droit) :
@@ -519,7 +561,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           data={filteredShops}
           keyExtractor={(s) => String(s.id)}
           renderItem={renderShopCard}
-          extraData={[favShops, infosShops, position, infos]}
+          extraData={[favShops, infosShops, position, infos, recherche]}
           contentContainerStyle={filteredShops.length ? { padding: TAILLES.marge, paddingTop: 4, paddingBottom: 40 } : { flexGrow: 1, padding: TAILLES.marge }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BRAND} />}
           keyboardShouldPersistTaps="handled"
@@ -619,6 +661,7 @@ const shopStyles = creerStyles(() => ({
   // Carte boutique : en-tête CarteBoutique (enCarte false) + ligne horaires / distance alignée sur le texte.
   carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   carteBoutiqueInfos: { marginLeft: 64 + 12 },
+  carteTrouve: { fontSize: 12, fontWeight: '600', color: THEME.muted, marginTop: 4 },
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 4, fontWeight: '600' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },

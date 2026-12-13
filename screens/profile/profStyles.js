@@ -118,6 +118,9 @@ export const profStyles = creerStyles(() => ({
   // Avec poignée (glisser vers le bas pour fermer) : poignée au-dessus de la ligne flèche + titre.
   modalHeaderPoignee: { flexDirection: 'column', alignItems: 'stretch' },
   modalPoigneeZone: { minHeight: 22, paddingVertical: 4, marginBottom: 4 },
+  // Profil > Réglages des repas : attente ou erreur, centrées.
+  reglagesRepasCentre: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 48 },
+  reglagesRepasTexte: { fontSize: 15, color: THEME.muted, textAlign: 'center', lineHeight: 21 },
   modalGlisser: { flex: 1 },
   modalHeaderLigne: { flexDirection: 'row', alignItems: 'center' },
   modalTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, flex: 1, letterSpacing: -0.4 },

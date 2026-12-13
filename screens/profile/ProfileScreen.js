@@ -33,6 +33,7 @@ import ModaleEditionProfil from "./modales/ModaleEditionProfil";
 import ModaleAdresses from "./modales/ModaleAdresses";
 import ModaleLangue from "./modales/ModaleLangue";
 import ModaleDevise from "./modales/ModaleDevise";
+import ModaleReglagesRepas from "./modales/ModaleReglagesRepas";
 import ModaleApparence, { LIBELLE_APPARENCE, ICONE_APPARENCE } from "./modales/ModaleApparence";
 import ModaleLivreur from "./modales/ModaleLivreur";
 import CarteErreur from "./modales/CarteErreur";
@@ -99,7 +100,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   });
 
   // --- Une seule fenêtre à la fois (iOS n'empile pas deux Modal) ---
-  // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur'.
+  // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur' | 'repas'.
   // Passer d'une fenêtre ouverte à une autre : la première se ferme, la suivante
   // s'ouvre à son onDismiss (iOS) ; filet si onDismiss ne vient pas.
   const [feuille, setFeuille] = React.useState(null);
@@ -298,6 +299,13 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const ouvrirDevise = React.useCallback(() => ouvrirFeuille('devise'), [ouvrirFeuille]);
   const ouvrirApparence = React.useCallback(() => ouvrirFeuille('apparence'), [ouvrirFeuille]);
   const ouvrirLivreur = React.useCallback(() => ouvrirFeuille('livreur'), [ouvrirFeuille]);
+  // Réglages des repas et du sport : les Réglages des menus, ouverts ici. Menus pas encore
+  // configurés : l'onglet Menus, où se fait la présentation.
+  const ouvrirReglagesRepas = React.useCallback(() => ouvrirFeuille('repas'), [ouvrirFeuille]);
+  const menusPasPrets = React.useCallback(() => {
+    fermerFeuille();
+    try { navigation.navigate('menus'); } catch (e) {}
+  }, [fermerFeuille, navigation]);
 
   // --- Profil ---
   const enregistrerProfil = React.useCallback(async (champs) => {
@@ -584,8 +592,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         <View style={profStyles.section}>
           <Text style={profStyles.guestPrefTitle}>{t('profile.preferences', 'Préférences')}</Text>
           <View style={profStyles.settingsCard}>
-            {/* Réglages des repas et du sport : ouverts depuis l'onglet Menus (roue en haut à droite) */}
-            <RowReglage icone="restaurant-outline" libelle={t('profile.mealSportSettings')} valeur={t('profile.mealSportSettingsHint')} valeurEquilibree onPress={() => { try { navigation.navigate('menus'); } catch (e) {} }} separateur />
+            {/* Réglages des repas et du sport : les Réglages des menus (même écran que Menus > Réglages des menus) */}
+            <RowReglage icone="restaurant-outline" libelle={t('profile.mealSportSettings')} valeur={t('profile.mealSportSettingsHint')} valeurEquilibree onPress={ouvrirReglagesRepas} separateur />
             <RowReglage icone="language-outline" libelle={t('profile.language')} valeur={valeurLangue} onPress={ouvrirLangue} separateur />
             <RowReglage icone="cash-outline" libelle={t('profile.currency')} valeur={valeurDevise} onPress={ouvrirDevise} separateur />
             <RowReglage icone={ICONE_APPARENCE[PREFERENCE_APPARENCE] || ICONE_APPARENCE.clair} libelle={t('profile.apparence')} valeur={libelleApparence} onPress={ouvrirApparence} />
@@ -626,6 +634,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       <ModaleLangue visible={feuille === 'langue'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleApparence visible={feuille === 'apparence'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleDevise visible={feuille === 'devise'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
+      <ModaleReglagesRepas visible={feuille === 'repas'} onClose={fermerFeuille} onDismiss={passerALaSuivante} onPasPret={menusPasPrets} />
       <ModaleAdresses
         visible={feuille === 'adresses'}
         vue={vueAdresses}
