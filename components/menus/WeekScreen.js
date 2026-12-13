@@ -57,6 +57,10 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { DejaChezVousCarte, DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
 import { testeurFrigo, partagerCourses, alimentsUtilises } from '../../lib/menus/dejaChezVous';
+import DuelCarte from './gouts/DuelCarte';
+import { useAntiGaspi, AntiGaspiBandeau, AntiGaspiFeuille } from './gouts/AntiGaspi';
+import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
+import { ligneRaisons } from './gouts/logique';
 
 // Écran d'attente de la composition : affiché au moins ce temps (plancher court), pour ne pas clignoter.
 const WAIT_MIN_MS = 300;
@@ -75,19 +79,27 @@ export function menuSemaineCles(dispo = {}) {
   if (d.plan && d.buy) out.push('buy');
   if (d.plan && d.share) out.push('share');
   if (d.shared) out.push('shared');
+  if (d.antigaspi) out.push('antigaspi');
   out.push('settings');
   if (d.plan) out.push('regenerate');
   return out;
 }
 
-/** Entrées de la feuille « ⋯ » d'une carte repas (plat posé) : convives, garder, accompagnement, retirer. */
+/**
+ * Entrées de la feuille « ⋯ » d'une carte repas (plat posé) : convives, garder, accompagnement,
+ * « Moins souvent » et « Ne plus proposer » (moteur de goûts), retirer.
+ */
 export function menuRepasCles(dispo = {}) {
   const d = dispo || {};
   const out = ['guests', 'lock'];
   if (d.side) out.push('side');
+  if (d.gouts) out.push('less', 'never');
   out.push('remove');
   return out;
 }
+
+// Raisons du moteur de goûts traduites par type (sinon son libellé, en français).
+const RAISONS_TRADUITES = ['aime', 'favori', 'saison', 'rapide', 'budget', 'variete', 'proteines', 'duel', 'nouveau'];
 
 // « Annuler » proposé 8 s après une recomposition ou un repas remplacé.
 const UNDO_MS = 8000;
@@ -251,6 +263,15 @@ export default function WeekScreen({
     },
     [t]
   );
+  // « Annuler » d'un geste de goût (Ne plus proposer, Moins souvent) : plan d'avant facultatif, `annuler` en plus.
+  const offrirAnnuler = useCallback((message, prev, annuler) => {
+    setUndo({
+      prev: prev && Array.isArray(prev.meals) ? prev : null,
+      msg: message,
+      annuler: typeof annuler === 'function' ? annuler : null,
+      at: Date.now(),
+    });
+  }, []);
   useEffect(() => {
     if (!undo) return undefined;
     const id = setTimeout(() => setUndo(null), UNDO_MS);
@@ -258,7 +279,13 @@ export default function WeekScreen({
   }, [undo]);
   const onUndo = useCallback(async () => {
     const prev = undo && undo.prev;
+    const annuler = undo && undo.annuler;
     setUndo(null);
+    if (annuler) {
+      try {
+        await annuler();
+      } catch {}
+    }
     if (prev) await m.restorePlan(prev);
   }, [undo, m]);
   // Recomposer la même semaine, avec « Annuler ».
@@ -345,6 +372,61 @@ export default function WeekScreen({
     [m.activeLines, fridgeTest]
   );
   const activeLines = partage.aAcheter;
+  // Anti-gaspi : produits à utiliser vite (bandeau d'une ligne), feuille des recettes et des dates.
+  const antiGaspi = useAntiGaspi(m.fridge, texts);
+  const [antiGaspiOpen, setAntiGaspiOpen] = useState(false);
+  // « Pourquoi : … » sous les plats du jour affiché (moteur de goûts), calculé hors du rendu.
+  const [raisons, setRaisons] = useState({});
+  const repasDuJour = useMemo(
+    () =>
+      plan && Array.isArray(plan.meals)
+        ? plan.meals.filter((x) => x && x.day === day && x.recipeId && !x.free && !x.leftoverOf)
+        : [],
+    [plan, day]
+  );
+  useEffect(() => {
+    let vivant = true;
+    const fr = String(lang || 'fr').slice(0, 2) === 'fr';
+    const traduire = (r) => {
+      if (fr && r.label) return r.label;
+      const cles = Array.isArray(r.keys) ? r.keys : Array.isArray(r.ingredients) ? r.ingredients : null;
+      if (r.type === 'frigo' && cles && cles.length)
+        return t('gouts.raison.frigo', {
+          noms: cles.slice(0, 2).map((k) => texts.ingredientName(k)).join(', '),
+          defaultValue: r.label,
+        });
+      if (RAISONS_TRADUITES.includes(r.type)) return t(`gouts.raison.${r.type}`, { defaultValue: r.label });
+      return r.label;
+    };
+    (async () => {
+      const out = {};
+      for (const meal of repasDuJour) {
+        const recipe = recipeById.get(meal.recipeId);
+        if (!recipe) continue;
+        const rs = await raisonsRepas(recipe, {
+          meal,
+          plan,
+          profile: m.profile,
+          fridge: m.fridge,
+          favorites: m.favorites,
+          cooked: m.cooked,
+          ingredients,
+        });
+        // « déjà chez vous » est déjà écrit sur la carte : pas deux fois
+        const dejaLa = alimentsUtilises(recipe, fridgeTest).length > 0;
+        const ligne = ligneRaisons(rs, {
+          traduire,
+          exclure: dejaLa ? ['frigo'] : [],
+          prefixe: t('gouts.raison.prefixe', 'Pourquoi :'),
+        });
+        if (ligne) out[meal.key] = ligne;
+      }
+      if (vivant) setRaisons(out);
+    })().catch(() => {});
+    return () => {
+      vivant = false;
+    };
+  }, [repasDuJour, recipeById, plan, m.profile, m.fridge, m.favorites, m.cooked, ingredients, fridgeTest, lang, texts, t]);
   const planWeekStart = (plan && plan.weekStart) || null;
   useEffect(() => {
     let alive = true;
@@ -592,7 +674,8 @@ export default function WeekScreen({
     added ||
     ceSoirOpen ||
     chezVousOpen ||
-    aAcheterOpen
+    aAcheterOpen ||
+    antiGaspiOpen
   );
   useEffect(() => {
     if (!focused || !feuilleOuverte || !BackHandler || !BackHandler.addEventListener) return undefined;
@@ -609,6 +692,7 @@ export default function WeekScreen({
       setCeSoirOpen(false);
       setChezVousOpen(false);
       setAAcheterOpen(false);
+      setAntiGaspiOpen(false);
       return true;
     });
     return () => sub && sub.remove && sub.remove();
@@ -640,6 +724,11 @@ export default function WeekScreen({
     },
     share: { icon: 'share-outline', label: t('viral.shareWeek'), onPress: () => shareRef.current && shareRef.current() },
     shared: { icon: 'people-outline', label: t('week.sharedLink'), onPress: onOpenShared },
+    antigaspi: {
+      icon: 'hourglass-outline',
+      label: t('gouts.antigaspi.titre', 'Produits à utiliser vite'),
+      onPress: () => setAntiGaspiOpen(true),
+    },
     settings: onOpenSettings
       ? { icon: 'settings-outline', label: t('settings.title'), onPress: () => onOpenSettings('foyer') }
       : { icon: 'settings-outline', label: t('parcours.sheet.foyer'), onPress: () => setSettingsKind('foyer') },
@@ -654,6 +743,7 @@ export default function WeekScreen({
     buy: canBuy,
     share: hasMealsMenu,
     shared: !!onOpenShared,
+    antigaspi: Array.isArray(m.fridge) && m.fridge.length > 0,
   }).map((k) => ({ key: k, ...menuDefs[k] }));
   const plusAction = {
     key: 'plus',
@@ -878,6 +968,30 @@ export default function WeekScreen({
         onPress: () => m.toggleLock(meal.key),
       },
       side: { icon: 'leaf-outline', label: t('sides.title'), onPress: () => setSideKey(meal.key) },
+      // Moins souvent : le plat reste ce soir ; Annuler efface le refus.
+      less: {
+        icon: 'trending-down-outline',
+        label: t('gouts.moins', 'Moins souvent'),
+        onPress: async () => {
+          const id = recipe.id;
+          await refuserRecette(id, { definitif: false });
+          offrirAnnuler(t('gouts.moinsFait', 'Ce plat sera proposé moins souvent'), null, () => effacerRefus(id));
+        },
+      },
+      // Ne plus proposer : refus définitif et autre plat tout de suite ; Annuler rétablit les deux.
+      never: {
+        icon: 'close-circle-outline',
+        label: t('gouts.jamais', 'Ne plus proposer'),
+        onPress: async () => {
+          const id = recipe.id;
+          const prev = m.plan;
+          await refuserRecette(id, { definitif: true });
+          try {
+            await m.swap(meal.key, undefined);
+          } catch {}
+          offrirAnnuler(t('gouts.jamaisFait', 'Ce plat ne vous sera plus proposé'), prev, () => effacerRefus(id));
+        },
+      },
       remove: {
         icon: 'trash-outline',
         label: t('parcours.removeMeal'),
@@ -895,7 +1009,7 @@ export default function WeekScreen({
     };
     return {
       titre: texts.recipeTitle(recipe.id),
-      actions: menuRepasCles({ side: sideOk }).map((k) => ({ key: k, ...defs[k] })),
+      actions: menuRepasCles({ side: sideOk, gouts: !recipe.custom }).map((k) => ({ key: k, ...defs[k] })),
     };
   })();
 
@@ -938,6 +1052,7 @@ export default function WeekScreen({
               })
             : ''
         }
+        reasonText={recipe ? raisons[meal.key] || '' : ''}
         onOpen={() => onOpenRecipe(meal.recipeId, meal.key)}
         onChange={() => openSwap(meal.key)}
         onLock={() => m.toggleLock(meal.key)}
@@ -1017,6 +1132,8 @@ export default function WeekScreen({
             <Ionicons name="chevron-forward" size={18} color={T.brandDark} />
           </TouchableOpacity>
         ) : null}
+
+        <AntiGaspiBandeau antiGaspi={antiGaspi} texts={texts} onOpen={() => setAntiGaspiOpen(true)} />
 
         <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact style={{ marginTop: 8 }} />
 
@@ -1243,6 +1360,24 @@ export default function WeekScreen({
         {!cur.matin && !cur.midi && !cur.soir ? (
           <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
         ) : null}
+        {/* « Ce soir, A ou B ? » : sous les repas du jour (le premier repas reste visible sans défiler). */}
+        {hasMeals ? (
+          <DuelCarte
+            ctx={{
+              plan,
+              profile: m.profile,
+              fridge: m.fridge,
+              favorites: m.favorites,
+              cooked: m.cooked,
+              ingredients,
+              recipes: recipeById,
+            }}
+            recipeById={recipeById}
+            texts={texts}
+            ingredients={ingredients}
+            style={{ marginTop: 4 }}
+          />
+        ) : null}
       </ScrollView>
 
       <View style={s.bar}>
@@ -1275,6 +1410,13 @@ export default function WeekScreen({
           dejaLa={partage.dejaLa}
           onClose={() => setAAcheterOpen(false)}
           onConfirm={onConfirmAAcheter}
+        />
+      ) : null}
+      {antiGaspiOpen ? (
+        <AntiGaspiFeuille
+          antiGaspi={antiGaspi}
+          onClose={() => setAntiGaspiOpen(false)}
+          onOpenRecipe={(id) => onOpenRecipe(id)}
         />
       ) : null}
       {swapKey ? (
