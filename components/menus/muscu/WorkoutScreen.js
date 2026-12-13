@@ -739,10 +739,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     if (!st || st.done) return;
     feedback(cur, i, j, inheritedKg(x, j), targetOf(x, st));
     update((c) => validateSet(c, i, j));
-    succes(); // fin de série : retour haptique de réussite
     setLastDone({ i, j, exId: x.exId });
     setOpenRow(null);
     setWhy(false);
+    succes(); // fin de série : retour haptique de réussite
     Keyboard.dismiss();
     const nxt = findCursor(ref.current, focusRef.current);
     if (!nxt) {
