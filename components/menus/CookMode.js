@@ -22,11 +22,15 @@ import {
 } from '../../services/cookAlerts';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
+import { plusUneMinute } from '../../lib/menus/minuteurs';
 
 // minuteurs de la cuisine en lot : alarmes à part de celles des recettes, fins gardées si l'app est tuée
 const LOT_GROUP = 'lot';
 const LOT_KEY = 'menus.cuisineLotMinuteurs';
 const LOT_MAX_MS = 12 * 3600 * 1000;
+// minuteurs libres (« + Minuteur ») de la cuisine en lot
+const LOT_LIBRES_KEY = 'menus.cuisineLotMinuteursLibres';
 const lotSig = (steps) => {
   const str = steps.join('|');
   let h = 0;
@@ -202,6 +206,14 @@ function StepCook({ id, persons, onClose, guided }) {
       return { ...all, [i]: { total: cur.total, left, endAt: Date.now() + left * 1000 } };
     });
   };
+  // « +1 min » sur le minuteur d'une étape (en marche, en pause ou fini) : l'alarme suit
+  const plusOne = (i) => {
+    const cur = timerOf(i);
+    if (!cur) return;
+    const at = Date.now();
+    setNow(at);
+    setTimers((all) => ({ ...all, [i]: plusUneMinute(cur, at) }));
+  };
   const reset = (i) => {
     const cur = timerOf(i);
     if (cur)
@@ -256,6 +268,7 @@ function StepCook({ id, persons, onClose, guided }) {
   const finish = async () => {
     cancelCookAlarms(LOT_GROUP);
     AsyncStorage.removeItem(LOT_KEY).catch(() => {});
+    oublierMinuteursLibres(LOT_LIBRES_KEY, LOT_GROUP);
     if (guided) {
       await guided.onAdvance(cur);
       await guided.onFinish();
@@ -316,17 +329,30 @@ function StepCook({ id, persons, onClose, guided }) {
       {others.length ? (
         <View style={s.running}>
           {others.map((k) => (
-            <TouchableOpacity key={k} onPress={() => setIdx(k)} style={s.runPill}>
-              <Ionicons name="timer-outline" size={16} color={MARCHE.accent} />
-              <Text style={s.runTxt} numberOfLines={1}>
-                {t('cook.stepShort', { n: k + 1 })} {fmt(timerOf(k).left)}
-              </Text>
-            </TouchableOpacity>
+            <React.Fragment key={k}>
+              <TouchableOpacity onPress={() => setIdx(k)} style={s.runPill}>
+                <Ionicons name="timer-outline" size={16} color={MARCHE.accent} />
+                <Text style={s.runTxt} numberOfLines={1}>
+                  {t('cook.stepShort', { n: k + 1 })} {fmt(timerOf(k).left)}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => plusOne(k)}
+                style={s.runPill}
+                accessibilityRole="button"
+                accessibilityLabel={t('recettesPlus.timer.plusOneA11y')}
+              >
+                <Text style={[s.runTxt, { marginLeft: 0 }]} numberOfLines={1}>
+                  {t('recettesPlus.timer.plusOne')}
+                </Text>
+              </TouchableOpacity>
+            </React.Fragment>
           ))}
         </View>
       ) : null}
 
       <ScrollView contentContainerStyle={s.body} showsVerticalScrollIndicator={false}>
+        <MinuteursLibres storageKey={LOT_LIBRES_KEY} group={LOT_GROUP} />
         {showIng ? (
           <View style={s.ingBox}>
             {lines.map((l, i) => {
@@ -382,6 +408,15 @@ function StepCook({ id, persons, onClose, guided }) {
                 onPress={() => reset(cur)}
               />
             </View>
+            {tm.endAt || tm.left < tm.total ? (
+              <CookButton
+                outline
+                style={{ alignSelf: 'stretch', marginTop: 12 }}
+                icon="add"
+                label={t('recettesPlus.timer.plusOne')}
+                onPress={() => plusOne(cur)}
+              />
+            ) : null}
           </View>
         ) : null}
       </ScrollView>

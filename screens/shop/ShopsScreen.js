@@ -1,7 +1,10 @@
 import React from "react";
 import { getProductOptions, prefetchShopOptions, getShopCatalogue } from "../../services/products";
 import { optionDOffice, ficheEpuisee, optionEpuisee, plafonner, varianteDeLOption, cleVariante } from "../../lib/variantes";
-import { loadShops, peekShops, hydrateShops } from "../../lib/shopsCache";
+import { loadShops, peekShops, hydrateShops, enrichirBoutiques, loadInfosBoutiques, ajouterInfos, boutiquesPourRecherche, trierBoutiques, distanceKm } from "../../lib/shopsCache";
+import { fetchAddresses } from "../../services/addresses";
+import * as Location from "expo-location";
+import InfosCarteBoutique from "./InfosCarteBoutique";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
@@ -42,7 +45,7 @@ import { usePoigneePage } from "../cart/orders/PoigneePage";
 // masquerBarreLocale : la barre « Voir le panier » est montée par Acheter (pas
 // de seconde barre dans la fiche boutique).
 const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, onOpenRayons, favorisDemande = 0, masquerBarreLocale = false } = {}) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const estFocus = useIsFocused();
   const visible = estFocus && actif !== false;
   const { fmtPrice } = useCurrency();
@@ -76,6 +79,15 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const [idsVus, setIdsVus] = React.useState('');
   const toastTimer = React.useRef(null);
   React.useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
+  // Horaires / position / rayon des boutiques (serveur récent), position de l'utilisateur
+  // (GPS déjà autorisé, sinon adresse par défaut), tri par distance et filtre « Ouvert maintenant ».
+  const [infos, setInfos] = React.useState(null);
+  const [position, setPosition] = React.useState(null); // { latitude, longitude, source: 'gps' | 'adresse' }
+  const [triProche, setTriProche] = React.useState(true);
+  const [ouvertSeul, setOuvertSeul] = React.useState(false);
+  // Recherche serveur par mot (anti-rebond 400 ms) : { q, data } = boutiques enrichies du mot q.
+  const [enrichi, setEnrichi] = React.useState(null);
+  const [chercheEnCours, setChercheEnCours] = React.useState(false);
 
   const load = React.useCallback(async (force) => {
     setError(false);
@@ -102,6 +114,44 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   }, []);
 
   React.useEffect(() => { load(); }, [load]);
+
+  React.useEffect(() => {
+    let vivant = true;
+    loadInfosBoutiques().then((m) => { if (vivant && m && m.size) setInfos(m); });
+    return () => { vivant = false; };
+  }, []);
+
+  // Recherche dans tout le catalogue (pas seulement les 12 annonces chargées par boutique).
+  React.useEffect(() => {
+    const q = shopSearch.trim();
+    if (q.length < 2 || !shops.length) { setChercheEnCours(false); return undefined; }
+    let annule = false;
+    setChercheEnCours(true);
+    const poser = (data) => { if (!annule && Array.isArray(data)) setEnrichi({ q, data }); };
+    const minuteur = setTimeout(() => {
+      enrichirBoutiques(shops, [q], { timeoutMs: 10000, onComplete: poser })
+        .then(poser, () => {})
+        .finally(() => { if (!annule) setChercheEnCours(false); });
+    }, 400);
+    return () => { annule = true; clearTimeout(minuteur); };
+  }, [shopSearch, shops]);
+
+  // Position GPS sans jamais demander l'autorisation (sauf `demander`, tap sur « Près de moi »).
+  const lirePositionGps = React.useCallback(async (demander) => {
+    try {
+      let perm = await Location.getForegroundPermissionsAsync();
+      if (!perm.granted && demander && perm.canAskAgain !== false) perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted) return false;
+      let pos = await Location.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1000 }).catch(() => null);
+      if (!pos) pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const c = pos && pos.coords;
+      if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return false;
+      setPosition({ latitude: c.latitude, longitude: c.longitude, source: 'gps' });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }, []);
 
   // La liste ne porte que 12 annonces par boutique : à l'ouverture de sa fiche,
   // son catalogue complet remplace ces annonces (rien ne change si la lecture échoue).
@@ -170,6 +220,36 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
       setFavShops(out);
       await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(out));
     } catch (e) {}
+  };
+
+  const shopsInfos = React.useMemo(() => ajouterInfos(shops, infos), [shops, infos]);
+  const aPositions = shopsInfos.some((s) => s && s.latitude != null && s.longitude != null);
+  const aHoraires = shopsInfos.some((s) => s && typeof s.isOpenNow === 'boolean');
+
+  // Une seule lecture de la position, quand l'écran est visible et qu'au moins une boutique a des coordonnées.
+  const positionLue = React.useRef(false);
+  React.useEffect(() => {
+    if (!visible || !aPositions || positionLue.current) return;
+    positionLue.current = true;
+    (async () => {
+      if (await lirePositionGps(false)) return;
+      try {
+        const liste = await fetchAddresses();
+        const a = (liste || []).find((x) => x && x.is_default) || (liste || [])[0];
+        const lat = a ? parseFloat(a.lat) : NaN;
+        const lng = a ? parseFloat(a.lang ?? a.lng) : NaN;
+        if (Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0)) {
+          setPosition((p) => p || { latitude: lat, longitude: lng, source: 'adresse' });
+        }
+      } catch (e) {}
+    })();
+  }, [visible, aPositions, lirePositionGps]);
+
+  // « Près de moi » : 1er tap = autorisation GPS demandée ; position GPS déjà là = tri par distance activé ou coupé.
+  const toucherProche = async () => {
+    if (position && position.source === 'gps') { setTriProche((v) => !v); return; }
+    setTriProche(true);
+    await lirePositionGps(true);
   };
 
   const onRefresh = () => { setRefreshing(true); load(true); };
@@ -273,18 +353,25 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   };
 
   const renderShopCard = ({ item }) => (
-    <CarteBoutique
-      nom={item.name}
-      image={item.cover}
-      adresse={item.address}
-      nbProduits={item.total || (item.products || []).length}
-      favori={isShopFav(item.name)}
-      onFavori={() => toggleShopFav(item)}
-      onPress={() => ouvrirBoutique(item)}
-      infos={item.id != null ? infosShops[String(item.id)] || null : null}
-      fmtPrice={fmtPrice}
-      chevron
-    />
+    // Carte du design Acheter (CarteBoutique) + ligne horaires / distance / hors zone (InfosCarteBoutique).
+    <View style={shopStyles.carteBoutique}>
+      <CarteBoutique
+        nom={item.name}
+        image={item.cover}
+        adresse={item.address}
+        nbProduits={item.total || (item.products || []).length}
+        favori={isShopFav(item.name)}
+        onFavori={() => toggleShopFav(item)}
+        onPress={() => ouvrirBoutique(item)}
+        infos={item.id != null ? infosShops[String(item.id)] || null : null}
+        fmtPrice={fmtPrice}
+        enCarte={false}
+        chevron
+      />
+      <View style={shopStyles.carteBoutiqueInfos}>
+        <InfosCarteBoutique boutique={item} km={kmParId.get(String(item.id))} langue={i18n.language} />
+      </View>
+    </View>
   );
 
   const renderProduct = ({ item }) => (
@@ -326,9 +413,23 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     : idsVus;
   const infosShops = useInfosCartesBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
   const modes = modesConnus(infosShops);
-  // Favoris en tête, ordre d'origine gardé (tri stable), comme Comparer.
-  const filteredShops = filtrerBoutiques(shops, { recherche: shopSearch, favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
-  const filtreActif = !!shopSearch.trim() || favorisSeuls || !!filtreMode;
+  // Recherche : boutiques enrichies par la recherche serveur du mot quand elle est arrivée.
+  const qRecherche = shopSearch.trim();
+  const baseRecherche = enrichi && enrichi.q === qRecherche ? ajouterInfos(enrichi.data, infos) : shopsInfos;
+  const boutiquesCherchees = qRecherche ? boutiquesPourRecherche(baseRecherche, qRecherche) : shopsInfos;
+  // Puces Favoris / mode de réception, puis favoris en tête (ordre d'origine gardé, comme Comparer),
+  // les plus proches si la position est connue, « Ouvert maintenant ».
+  const boutiquesFiltrees = filtrerBoutiques(boutiquesCherchees, { favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
+  const lignesTriees = trierBoutiques(boutiquesFiltrees, {
+    estFavori: (b) => isShopFav(b.name),
+    position: triProche ? position : null,
+    ouvertSeul: ouvertSeul && aHoraires,
+  });
+  const kmParId = new Map();
+  if (position) lignesTriees.forEach((l) => kmParId.set(String(l.boutique.id), distanceKm(position, l.boutique)));
+  const filteredShops = lignesTriees.map((l) => l.boutique);
+  const procheActif = triProche && !!position && position.source === 'gps';
+  const filtreActif = !!qRecherche || favorisSeuls || !!filtreMode || (ouvertSeul && aHoraires);
   // Un filtre dont la donnée a disparu (plus aucun favori) est relâché.
   React.useEffect(() => { if (favorisSeuls && shops.length > 0 && favVisibles.length === 0) setFavorisSeuls(false); }, [favorisSeuls, favVisibles.length, shops.length]);
   const onVusChange = React.useRef(({ viewableItems }) => {
@@ -347,6 +448,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   if (favVisibles.length > 0) puces.push({ cle: 'fav', libelle: t('tabs.favorites'), icone: favorisSeuls ? 'heart' : 'heart-outline', on: favorisSeuls, onPress: () => setFavorisSeuls((v) => !v) });
   if (modes.collect || filtreMode === 'collect') puces.push({ cle: 'collect', libelle: t('productsScreen.clickAndCollect'), icone: 'bag-handle-outline', on: filtreMode === 'collect', onPress: () => setFiltreMode((m) => (m === 'collect' ? null : 'collect')) });
   if (modes.delivery || filtreMode === 'delivery') puces.push({ cle: 'delivery', libelle: t('productsScreen.delivery'), icone: 'bicycle-outline', on: filtreMode === 'delivery', onPress: () => setFiltreMode((m) => (m === 'delivery' ? null : 'delivery')) });
+  if (aPositions) puces.push({ cle: 'proche', libelle: t('shops.nearMe', 'Près de moi'), icone: 'navigate-outline', on: procheActif, onPress: toucherProche });
+  if (aHoraires) puces.push({ cle: 'ouvert', libelle: t('shops.openNowFilter', 'Ouvert maintenant'), icone: 'time-outline', on: ouvertSeul, onPress: () => setOuvertSeul((v) => !v) });
   if (typeof onOpenRayons === 'function') puces.push({ cle: 'rayons', libelle: t('shops.parcourirRayons', 'Parcourir les rayons'), icone: 'basket-outline', on: false, onPress: () => onOpenRayons() });
   const _shopProducts = selectedShop?.products || [];
   const filteredProducts = productSearch.trim()
@@ -364,7 +467,10 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
 
       {!loading && !error && shops.length > 0 ? (
         <View style={shopStyles.searchWrap}>
-          <Ionicons name="search-outline" size={18} color={THEME.faint} />
+          {chercheEnCours ? (
+            <ActivityIndicator size="small" color={THEME.faint} style={shopStyles.searchSpin}
+              accessibilityLabel={t('shops.searching', 'Recherche en cours')} />
+          ) : <Ionicons name="search-outline" size={18} color={THEME.faint} />}
           <TextInput
             value={shopSearch}
             onChangeText={setShopSearch}
@@ -423,13 +529,13 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           data={filteredShops}
           keyExtractor={(s) => String(s.id)}
           renderItem={renderShopCard}
-          extraData={[favShops, infosShops]}
+          extraData={[favShops, infosShops, position, infos]}
           contentContainerStyle={filteredShops.length ? { padding: TAILLES.marge, paddingTop: 4, paddingBottom: 40 } : { flexGrow: 1, padding: TAILLES.marge }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BRAND} />}
           keyboardShouldPersistTaps="handled"
           onViewableItemsChanged={onVusChange}
           viewabilityConfig={vuesConfig}
-          ListEmptyComponent={filtreActif ? (
+          ListEmptyComponent={filtreActif && !chercheEnCours ? (
             <View style={shopStyles.center}>
               <Ionicons name="search-outline" size={36} color={THEME.faint} />
               <TexteEquilibre style={shopStyles.emptyTxt}>{t('shops.noShopMatch', 'Aucune boutique trouvée')}</TexteEquilibre>
@@ -607,6 +713,9 @@ const shopStyles = creerStyles(() => ({
   puceOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   puceTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 6 },
   puceTxtOn: { color: MARCHE.blanc },
+  // Carte boutique : en-tête CarteBoutique (enCarte false) + ligne horaires / distance alignée sur le texte.
+  carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  carteBoutiqueInfos: { marginLeft: 64 + 12 },
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 4, fontWeight: '600' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
@@ -632,6 +741,12 @@ const shopStyles = creerStyles(() => ({
   // Barre de recherche (boutiques + produits)
   searchWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.champ, paddingHorizontal: 16, height: TAILLES.champ, marginHorizontal: TAILLES.marge, marginBottom: 12, borderWidth: 1, borderColor: THEME.border },
   searchInput: { flex: 1, marginLeft: 8, fontSize: 16, color: THEME.ink, paddingVertical: 0 },
+  searchSpin: { width: 18, height: 18 },
+  // Puces « Près de moi » / « Ouvert maintenant »
+  filtres: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: TAILLES.marge, marginBottom: 4 },
+  filtreChip: { flexDirection: 'row', alignItems: 'center', height: 36 },
+  filtreTxt: { marginLeft: 6 },
+  videCentre: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 40 },
   // Pop-up détail produit
   pdOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: MARCHE.voile },
   pdSheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 28, maxHeight: '86%' },

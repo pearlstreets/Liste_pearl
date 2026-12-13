@@ -23,6 +23,7 @@ import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import WeekPanel from './muscu/WeekPanel';
+import ExerciseDetail from './muscu/ExerciseDetail';
 import BarreDemander from './demander/BarreDemander';
 import SelecteurPersonne from './personnes/SelecteurPersonne';
 import usePersonnes, { PERSONNE_REINIT } from './personnes/usePersonnes';
@@ -92,7 +93,7 @@ function Squelette() {
   );
 }
 
-function Hub({ p, m, onOpenSuivi, voletDemande }) {
+function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
@@ -110,6 +111,13 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
   // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
   const tabH = useContext(BottomTabBarHeightContext);
   const bottomPad = Math.max(60, (tabH || 0) + 24);
+
+  // Roue des réglages venue de l'extérieur (settingsTick) : ouvre les réglages Muscu. Seuls les appuis après
+  // le montage comptent (pas la valeur déjà là).
+  const tick0 = useRef(settingsTick);
+  useEffect(() => {
+    if (settingsTick !== tick0.current) setSettings(true);
+  }, [settingsTick]);
 
   // Suivi du jour de la personne affichée (MENUS_SUIVI) : eau, poids, humeur, repas. La fiche et le journal
   // Muscu viennent du contexte (à jour en mémoire), pas d'une seconde lecture.
@@ -419,7 +427,14 @@ function Hub({ p, m, onOpenSuivi, voletDemande }) {
   );
 }
 
-export default function MuscuScreen({ onOpenRecipe, onOpenSuivi, voletDemande }) {
+export default function MuscuScreen({
+  onOpenRecipe,
+  onOpenSuivi,
+  voletDemande,
+  settingsTick,
+  exoAOuvrir = null,
+  onFermerExo,
+}) {
   const p = usePersonnes();
   // Données de Menus (plan, recettes) pour le suivi du jour : un seul fournisseur, monté par l'onglet.
   const m = useMenus();
@@ -440,7 +455,9 @@ export default function MuscuScreen({ onOpenRecipe, onOpenSuivi, voletDemande })
       lecture={p.lecture}
     >
       <KeyboardDoneBar />
-      <Hub p={p} m={m} onOpenSuivi={onOpenSuivi} voletDemande={voletDemande} />
+      <Hub p={p} m={m} onOpenSuivi={onOpenSuivi} voletDemande={voletDemande} settingsTick={settingsTick} />
+      {/* Exercice demandé par la recherche globale : sa fiche s'ouvre par-dessus Muscu. */}
+      <ExerciseDetail exId={exoAOuvrir} visible={!!exoAOuvrir} onClose={() => onFermerExo && onFermerExo()} />
       <AskHost />
     </MuscuProvider>
   );

@@ -8,7 +8,8 @@
     "shops": "ショップ",
     "menus": "メニュー",
     "acheter": "購入",
-    "muscu": "筋トレ"
+    "muscu": "筋トレ",
+    "accueil": "ホーム"
   },
   "acheter": {
     "comparer": "比較"
@@ -30,7 +31,12 @@
     "partager": "シェア",
     "partageEconomie": "Pearl Listで近くのお店を比較して、買い物が最大{{montant}}おトクになりました。",
     "partageTexte": "Pearl Listで近くのお店の買い物の値段を比較しています。",
-    "cagnotte": "ポイント残高：{{montant}}"
+    "cagnotte": "ポイント残高：{{montant}}",
+    "connexionTitre": "接続できません",
+    "connexionSous": "インターネット接続を確認して、もう一度お試しください。",
+    "fraisIndisponibles": "配送料を取得できません",
+    "recalculerFrais": "送料を再計算",
+    "prixMisAJour": "価格が更新されました"
   },
   "listScreen": {
     "scan": "スキャン",
@@ -133,7 +139,9 @@
     "supprimes_other": "{{count}} 点を削除しました",
     "sectionAchetes": "購入済み",
     "comparerSelection": "選択した品を比較",
-    "selectionAide": "品目をタップして選択"
+    "selectionAide": "品目をタップして選択",
+    "deleteItem_one": "選択したアイテム",
+    "deleteItem_many": "選択したアイテム"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -240,7 +248,17 @@
     "noProductMatch": "商品が見つかりません",
     "instructions": "特別な指示",
     "addComment": "コメントを追加",
-    "parcourirRayons": "売り場を見る"
+    "parcourirRayons": "売り場を見る",
+    "openUntil": "営業中 · {{time}}に閉店",
+    "openNow": "営業中",
+    "closedUntil": "閉店 · {{time}}に開店",
+    "closed": "閉店",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "配達エリア外",
+    "nearMe": "近くの店",
+    "openNowFilter": "営業中のみ",
+    "searching": "検索中"
   },
   "common": {
     "euroSymbol": " €",
@@ -437,7 +455,9 @@
     "lienErreur": "このページを開けませんでした。もう一度お試しください。",
     "photoEnvoiErreur": "写真はこの端末に保存されていますが、アカウントに送信できませんでした。後でもう一度お試しください。",
     "groupeAchats": "購入履歴",
-    "groupePlus": "その他"
+    "groupePlus": "その他",
+    "mealSportSettings": "食事とスポーツの設定",
+    "mealSportSettingsHint": "世帯、食事、食事制限、リマインダー、トレーニング"
   },
   "auth": {
     "login": "ログイン",
@@ -734,7 +754,9 @@
     "walletToPay": "お支払い額",
     "walletToPayFrom": "お支払い額（目安）",
     "walletCoversAll": "残高で全額まかなえます。カードへの請求はありません。",
-    "walletMinOrder": "残高は{{amount}}以上のご注文で使えます"
+    "walletMinOrder": "残高は{{amount}}以上のご注文で使えます",
+    "productsSelected_one": "商品選択済み",
+    "productsSelected_many": "商品選択済み"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",
@@ -1280,7 +1302,14 @@
       "shopBody": "買い物リストはメニューからご覧いただけます。",
       "prepTitle": "明日の食事のために",
       "prepBody": "明日：{{recipes}}。必要に応じて、今晩のうちに解凍やマリネの準備をご検討ください。",
-      "prepBodyPlain": "必要に応じて、明日の食事のために今晩のうちに解凍やマリネの準備をご検討ください。"
+      "prepBodyPlain": "必要に応じて、明日の食事のために今晩のうちに解凍やマリネの準備をご検討ください。",
+      "seance": "今日のトレーニング",
+      "seanceHint": "トレーニング日の {{heure}}、いつものトレーニングの1時間前にお知らせします。",
+      "seanceTitle": "今日のトレーニング",
+      "seanceBody": "{{heure}} にトレーニング予定です。筋トレでプログラムが待っています。",
+      "pesee": "朝の体重測定",
+      "peseeTitle": "朝の体重測定",
+      "peseeBody": "今日の体重を数秒で記録しましょう。"
     },
     "nav": {
       "week": "私の週間",
@@ -1494,7 +1523,10 @@
       "privacyLink": "プライバシーポリシー",
       "rubriqueProches": "家族と共有",
       "rubriqueCompte": "アカウントと同期",
-      "rubriqueDanger": "危険な操作"
+      "rubriqueDanger": "危険な操作",
+      "blocMeals": "私の食事",
+      "blocReminders": "リマインダー",
+      "blocData": "データとプライバシー"
     },
     "swap": {
       "title": "この料理を変更する",
@@ -1527,7 +1559,10 @@
         "unknown_list": "このリストは存在しません。",
         "corrupt": "リストが読み取れませんでした。変更はされていません。",
         "empty": "追加するものがありません。"
-      }
+      },
+      "ok_one": "{{count}} 品の商品を追加しました",
+      "ok_many": "{{count}} 品の商品を追加しました",
+      "ok_other": "{{count}} 品の商品を追加しました"
     },
     "week": {
       "title": "私の今週",
@@ -1593,7 +1628,19 @@
       "removeMealConfirm": "この食事はフリーになります。いつでもレシピを選び直せます。",
       "mealMore": "この食事のその他の操作",
       "noSideIdea": "この料理に合う付け合わせのアイデアはありません。",
-      "choisirPlat": "料理を選ぶ"
+      "choisirPlat": "料理を選ぶ",
+      "unsuitable_one": "{{count}}食がアレルギーや食事制限に合わなくなりました。",
+      "unsuitable_many": "{{count}}食がアレルギーや食事制限に合わなくなりました。",
+      "unsuitable_other": "{{count}}食がアレルギーや食事制限に合わなくなりました。",
+      "unsuitableAction_one": "これらの食事を入れ替える",
+      "unsuitableAction_many": "これらの食事を入れ替える",
+      "unsuitableAction_other": "これらの食事を入れ替える",
+      "unsuitableConfirm_one": "{{count}}食がアレルギーや食事制限に合わなくなりました。その材料がリストに追加されます。",
+      "unsuitableConfirm_many": "{{count}}食がアレルギーや食事制限に合わなくなりました。その材料がリストに追加されます。",
+      "unsuitableConfirm_other": "{{count}}食がアレルギーや食事制限に合わなくなりました。その材料がリストに追加されます。",
+      "persons_one": "{{count}}人分",
+      "persons_many": "{{count}}人分",
+      "persons_other": "{{count}}人分"
     },
     "recipe": {
       "stepsOffline": "このレシピの手順はまだお使いの端末にありません。インターネットに接続してから、もう一度お試しください。",
@@ -1651,7 +1698,10 @@
         "baguette": "バゲット"
       },
       "more": "その他の操作",
-      "noSteps": "このレシピの手順はまだありません。"
+      "noSteps": "このレシピの手順はまだありません。",
+      "servingsKids_one": "うち子ども{{count}}人",
+      "servingsKids_many": "うち子ども{{count}}人",
+      "servingsKids_other": "うち子ども{{count}}人"
     },
     "course": {
       "plat": "メイン",
@@ -1679,7 +1729,10 @@
     },
     "share": {
       "for": "{{count}}人用",
-      "signature": "Pearl Listで作成されています"
+      "signature": "Pearl Listで作成されています",
+      "for_one": "{{count}}人用",
+      "for_many": "{{count}}人用",
+      "for_other": "{{count}}人用"
     },
     "units": {
       "g": "g",
@@ -1786,7 +1839,29 @@
       "pack_slices_other": "{{count}}袋（スライス）",
       "pack_cubes_other": "{{count}}箱（キューブ）",
       "unpriced": "推定価格がなく合計に含まれない商品：{{count}}",
-      "missingRecipes": "プラン内の一部のレシピは利用できなくなりました。"
+      "missingRecipes": "プラン内の一部のレシピは利用できなくなりました。",
+      "summary_one": "{{count}}品目、約{{total}}",
+      "summary_many": "{{count}}品目、約{{total}}",
+      "summary_other": "{{count}}品目、約{{total}}",
+      "usedIn_one": "{{count}}レシピで使用",
+      "usedIn_many": "{{count}}レシピで使用",
+      "usedIn_other": "{{count}}レシピで使用",
+      "noun_clove_one": "{{amount}}片",
+      "noun_clove_many": "{{amount}}片",
+      "noun_cube_one": "{{amount}}個",
+      "noun_cube_many": "{{amount}}個",
+      "pack_head_one": "{{count}}玉",
+      "pack_head_many": "{{count}}玉",
+      "pack_box_one": "{{count}}箱（{{size}}個入り）",
+      "pack_box_many": "{{count}}箱（{{size}}個入り）",
+      "pack_lot_one": "{{count}}パック（{{size}}個入り）",
+      "pack_lot_many": "{{count}}パック（{{size}}個入り）",
+      "pack_roll_one": "{{count}}ロール",
+      "pack_roll_many": "{{count}}ロール",
+      "pack_slices_one": "{{count}}袋（スライス）",
+      "pack_slices_many": "{{count}}袋（スライス）",
+      "pack_cubes_one": "{{count}}箱（キューブ）",
+      "pack_cubes_many": "{{count}}箱（キューブ）"
     },
     "aisles": {
       "fruits-legumes": "野菜・果物",
@@ -1865,7 +1940,10 @@
       "missing": "足りないもの：{{list}}",
       "usesUp": "{{count}}個の残り物を消費します。",
       "noneTitle": "レシピが見つかりません",
-      "noneText": "他の食材も追加してください。"
+      "noneText": "他の食材も追加してください。",
+      "usesUp_one": "{{count}}個の残り物を消費します。",
+      "usesUp_many": "{{count}}個の残り物を消費します。",
+      "usesUp_other": "{{count}}個の残り物を消費します。"
     },
     "history": {
       "intro": "確定済みの週が表示されます。",
@@ -1883,7 +1961,9 @@
       "coverItem": "商品 {{count}}/{{total}}：{{price}}",
       "recipeTitle": "Pearl Streetsで購入できる材料",
       "freeCta": "Pearl Streetsで注文または予約",
-      "trouves_other": "Pearl Streetsで{{count}}点見つかりました · {{total}}"
+      "trouves_other": "Pearl Streetsで{{count}}点見つかりました · {{total}}",
+      "line_one": "{{count}}店舗、{{price}}から",
+      "summary_one": "Pearl Streetsでの最安の実際の価格：{{total}}（見つかった商品：{{count}}点）"
     },
     "myRecipes": {
       "add": "レシピを追加",
@@ -1992,7 +2072,10 @@
         "chop": "みじん切り",
         "cut": "切る",
         "prepare": "準備する"
-      }
+      },
+      "total_one": "{{count}}品分、オーブンとコンロを含む",
+      "total_many": "{{count}}品分、オーブンとコンロを含む",
+      "total_other": "{{count}}品分、オーブンとコンロを含む"
     },
     "shared": {
       "title": "家族の1週間",
@@ -2095,7 +2178,9 @@
         "salt": "食塩相当量",
         "source": "出典：Ciqual食品成分表（Anses）",
         "energyValue": "{{kj}}kJ / {{kcal}}kcal"
-      }
+      },
+      "keepDays_one": "残りは密閉容器に入れて冷蔵庫で{{count}}日保存できます。",
+      "keepDays_many": "残りは密閉容器に入れて冷蔵庫で{{count}}日保存できます。"
     },
     "likes": {
       "title": "好きなもの",
@@ -3425,7 +3510,49 @@
       "hero_nutritionTitle": "今日の食事",
       "hero_nutritionSub": "カロリー、たんぱく質、食事",
       "set_grpPersons": "フォロー中の人",
-      "set_addPersonSub": "身近な人のトレーニングを見守る"
+      "set_addPersonSub": "身近な人のトレーニングを見守る",
+      "weeks_one": "{{count}}週間",
+      "recipeMeta_one": "{{n}}人前、{{kcal}} kcal、たんぱく質{{p}} g",
+      "hub_perWeek_one": "週{{count}}回のセッション",
+      "td_exercises_one": "{{count}}種目",
+      "td_more_one": "ほか{{count}}種目",
+      "td_streak_one": "週連続",
+      "wk_finish_confirm_text_one": "未完了のセットが{{count}}つあります。保存されません。",
+      "pg_perWeek_one": "週{{count}}回のセッション",
+      "pg_exercises_one": "{{count}}種目",
+      "pr_sessionsWord_one": "セッション",
+      "pr_weekLeft_one": "目標達成まであと{{count}}セッションです。",
+      "pr_streak_one": "週連続",
+      "pr_sets_one": "{{count}}セット",
+      "ed_sessions_one": "セッション",
+      "pf2_itemsN_one": "{{count}}点の器具",
+      "pf2_preview_db_one": "ダンベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_preview_bar_one": "バーベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_preview_kb_one": "ケトルベル使用時: {{min}}〜{{max}} kg ({{count}}通りの重量)",
+      "pf2_daysCount_one": "週{{count}}回",
+      "av_hub_weekSum_one": "{{count}}回、{{h}}",
+      "av_today_exercisesWord_one": "種目",
+      "av_wk_record_one": "{{count}}件の記録を更新",
+      "av_st_weeksUnit_one": "週",
+      "reposFiniTitre": "休憩終了",
+      "reposFiniTexte": "再開：次のセットへ。",
+      "seancePour": "{{prenom}}さんのトレーニング",
+      "export_grp": "マイデータ",
+      "export_titre": "トレーニングと記録をエクスポート",
+      "export_aide": "共有や保存ができる CSV 表：トレーニング、体重、水分、睡眠、気分、カロリー。",
+      "export_seances": "トレーニング",
+      "export_suivi": "記録",
+      "export_date": "日付",
+      "export_seance": "トレーニング",
+      "export_duree": "時間（分）",
+      "export_series": "セット数",
+      "export_volume": "ボリューム（kg）",
+      "export_poids": "体重（kg）",
+      "export_eau": "水分（杯）",
+      "export_sommeil": "睡眠（時間）",
+      "export_humeur": "気分（1から5）",
+      "export_kcal": "カロリー",
+      "export_faite": "トレーニング実施（分）"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -3462,7 +3589,10 @@
       "auPanier": "{{count}} 件をカートに追加しました",
       "rienAAcheter": "現在、購入する材料はありません。",
       "reglages": "設定",
-      "noteCourte": "推定価格(~)、目安です"
+      "noteCourte": "推定価格(~)、目安です",
+      "ingredients_one": "材料{{count}}点",
+      "ingredients_many": "材料{{count}}点",
+      "ingredients_other": "材料{{count}}点"
     },
     "parcours": {
       "diet": {
@@ -3554,7 +3684,10 @@
         "moins-viande": "肉を減らす",
         "sans-superflu": "無駄な買い物を避ける",
         "decouvrir": "料理して新しいレシピを見つける"
-      }
+      },
+      "recipes_one": "{{count}} レシピ",
+      "recipes_many": "{{count}} レシピ",
+      "recipes_other": "{{count}} レシピ"
     },
     "accueil": {
       "hello": "こんにちは！",
@@ -3580,7 +3713,9 @@
       "modePickup": "店舗での受け取り",
       "modeDelivery": "配達",
       "promos": "メニュー用のセール商品が{{count}}点見つかりました",
-      "promos_other": "メニュー用のセール商品が{{count}}点見つかりました"
+      "promos_other": "メニュー用のセール商品が{{count}}点見つかりました",
+      "promos_one": "メニュー用のセール商品が{{count}}点見つかりました",
+      "promos_many": "メニュー用のセール商品が{{count}}点見つかりました"
     },
     "avis": {
       "titre": "レビュー",
@@ -3608,7 +3743,11 @@
       "nombreNotes": "{{count}}件の評価",
       "nombreNotes_other": "{{count}}件の評価",
       "etoiles": "星{{count}}つ",
-      "etoiles_other": "星{{count}}つ"
+      "etoiles_other": "星{{count}}つ",
+      "nombreNotes_one": "{{count}}件の評価",
+      "nombreNotes_many": "{{count}}件の評価",
+      "etoiles_one": "星{{count}}つ",
+      "etoiles_many": "星{{count}}つ"
     },
     "suivi": {
       "aujourdhui": "今日",
@@ -3742,7 +3881,10 @@
       "seancesN_other": "{{n}} 回",
       "cm": "cm",
       "monSuiviDuJour": "今日の記録",
-      "revenirAuJour": "{{jour}}に戻る"
+      "revenirAuJour": "{{jour}}に戻る",
+      "taperPoids": "体重を入力",
+      "toutLePlanMange": "今日のプランをすべて食べた",
+      "commeHier": "昨日と同じ"
     },
     "demander": {
       "titre": "質問する",
@@ -3873,7 +4015,12 @@
       "reinitConfirmTexte": "{{prenom}}さんの記録、Muscuプロフィール、プログラム、セッションが消去されます。他の人や世帯は変わりません。この操作は元に戻せません。",
       "reinitOk": "リセット",
       "reinitErreur": "リセットできませんでした。もう一度お試しください。",
-      "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。"
+      "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。",
+      "finAboTitre": "Pearl One の購読が終了しました",
+      "finAboTexte": "{{prenoms}}さんの記録は閲覧のみになりました。体重、食事、トレーニング、サイズ、写真はそのまま表示・保存され、何も削除されません。",
+      "finAboReactiver": "記録を再び編集するには Pearl One を再開してください。中断したところから続けられます。",
+      "finAboBouton": "Pearl One を再開",
+      "finAboCompris": "わかりました"
     },
     "viral": {
       "shareWeek": "今週を共有",
@@ -3944,7 +4091,11 @@
       },
       "parJour": "{{n}}/日",
       "comparerN_one": "{{count}}つのプランを比較",
-      "comparerN_other": "{{count}}つのプランを比較"
+      "comparerN_other": "{{count}}つのプランを比較",
+      "dureeAns_one": "{{count}}年間",
+      "dureeAns_many": "{{count}}年間",
+      "dureeMois_one": "{{count}}か月間",
+      "dureeMois_many": "{{count}}か月間"
     },
     "ceSoir": {
       "title": "今夜",
@@ -3967,6 +4118,58 @@
       "info2": "食事の費用は今週の推定額です。朝食とフリーの食事は含まず、残り物は含みます。",
       "info3": "合計は週{{plafond}}までです。",
       "infoNote": "これは目安の推定で、実際の支出ではありません。"
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "1週間を組み直しました",
+        "replaced": "食事を置き換えました",
+        "swapped": "食事を置き換えました",
+        "action": "元に戻す"
+      },
+      "shared": {
+        "unsuitable": "ご家庭に合いません：{{list}}",
+        "confirmTitle": "追加する前に",
+        "confirmText": "この食事はご家庭のアレルギーや食事制限に合いません（{{list}}）。それでも追加しますか？"
+      },
+      "discover": {
+        "easy": "かんたん"
+      },
+      "sub": {
+        "button": "置き換え",
+        "replaced": "置き換え済み",
+        "a11y": "{{name}}を置き換え",
+        "title": "置き換え：{{name}}",
+        "text": "よく使われる代用品です。このレシピの分量を再計算します。",
+        "ratio": "分量の{{pct}}%",
+        "reset": "元に戻す：{{name}}"
+      },
+      "carnets": {
+        "button": "コレクション",
+        "title": "コレクション",
+        "all": "すべて",
+        "sheetTitle": "コレクションに追加",
+        "sheetText": "お気に入りをシーン別に整理できます。",
+        "placeholder": "新しいコレクション（例：おもてなしディナー）",
+        "create": "コレクションを作成",
+        "exists": "このコレクションはすでにあります。",
+        "full": "コレクションの上限に達しました。",
+        "deleteTitle": "コレクションを削除しますか？",
+        "deleteText": "コレクション「{{name}}」を削除します。レシピはお気に入りに残ります。",
+        "delete": "削除",
+        "deleteNamed": "コレクション{{name}}を削除"
+      },
+      "timer": {
+        "add": "+ タイマー",
+        "label": "タイマー {{min}}分",
+        "done": "タイマー終了",
+        "plusOne": "+1分",
+        "plusOneA11y": "1分追加",
+        "remove": "タイマーを削除",
+        "pickTitle": "タイマーの時間",
+        "min": "{{n}}分",
+        "less": "1分減らす",
+        "more": "1分増やす"
+      }
     }
   },
   "counts": {
@@ -3991,7 +4194,29 @@
     "addedToCart": "{{count}}点の商品をカートに追加しました",
     "addedToCart_other": "{{count}}点の商品をカートに追加しました",
     "pendingRequests": "保留中のリクエスト {{count}}件",
-    "pendingRequests_other": "保留中のリクエスト {{count}}件"
+    "pendingRequests_other": "保留中のリクエスト {{count}}件",
+    "products_one": "{{count}} 商品",
+    "products_many": "{{count}} 商品",
+    "items_one": "{{count}} 点",
+    "items_many": "{{count}} 点",
+    "shops_one": "{{count}} 店舗",
+    "shops_many": "{{count}} 店舗",
+    "shopUnit_one": "店舗",
+    "shopUnit_many": "店舗",
+    "productsSelected_one": "{{count}}点の商品を選択済み",
+    "productsSelected_many": "{{count}}点の商品を選択済み",
+    "itemsSelected_one": "{{count}}件を選択済み",
+    "itemsSelected_many": "{{count}}件を選択済み",
+    "listSelected_one": "選択したアイテム {{count}}件",
+    "listSelected_many": "選択したアイテム {{count}}件",
+    "notFound_one": "{{count}}点の商品が店舗に見つかりません",
+    "notFound_many": "{{count}}点の商品が店舗に見つかりません",
+    "duplicates_one": "重複商品 {{count}}点",
+    "duplicates_many": "重複商品 {{count}}点",
+    "addedToCart_one": "{{count}}点の商品をカートに追加しました",
+    "addedToCart_many": "{{count}}点の商品をカートに追加しました",
+    "pendingRequests_one": "保留中のリクエスト {{count}}件",
+    "pendingRequests_many": "保留中のリクエスト {{count}}件"
   },
   "notifications": {
     "channelOrders": "注文と配達"
@@ -4210,5 +4435,72 @@
     "totalMacros": "タンパク質{{prot}}g、炭水化物{{gluc}}g、脂質{{lip}}g",
     "tropLourde": "この写真はサイズが大きすぎます（最大4MB）。より小さい写真を選んでください。",
     "trouverRecettes": "レシピを探す"
+  },
+  "rechercheGlobale": {
+    "placeholder": "商品、ショップ、レシピ、エクササイズ",
+    "annuler": "キャンセル",
+    "effacerSaisie": "検索をクリア",
+    "sections": {
+      "produits": "商品",
+      "boutiques": "ショップ",
+      "recettes": "レシピ",
+      "exercices": "エクササイズ"
+    },
+    "voirTout": "すべて表示（{{n}}）",
+    "retour": "検索結果に戻る",
+    "recents": "最近の検索",
+    "effacerRecents": "すべて消去",
+    "retirerRecent": "最近の検索から「{{q}}」を削除",
+    "videTitre": "アプリ全体を検索",
+    "videTexte": "商品、ショップ、レシピ、エクササイズをまとめて検索できます。",
+    "aucunTitre": "結果がありません",
+    "aucunTexte": "「{{q}}」に一致するものはありません。別の言葉でお試しください。",
+    "ajouter": "{{nom}}をマイリストに追加",
+    "ajoute": "マイリストに追加しました",
+    "prixDes": "{{prix}}から",
+    "plusieursBoutiques": "ショップ：{{n}}",
+    "minutes": "{{n}}分",
+    "erreurTitre": "追加できません",
+    "erreurPartagee": "このリストは共有されたものです。自分のリストを開いて商品を追加してください。",
+    "erreurAutre": "商品を追加できませんでした。もう一度お試しください。"
+  },
+  "listeAvancee": {
+    "habituels": "いつもの",
+    "ajouterNom": "{{nom}}を追加",
+    "parRayon": "売り場別",
+    "rayonAutres": "その他",
+    "cocher": "購入済み",
+    "decocher": "未購入",
+    "supprimer": "削除",
+    "articleSupprime": "{{nom}}を削除しました",
+    "annuler": "元に戻す",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "リストの概算価格：{{prix}}",
+    "partageModifiable": "共有リスト · 編集可",
+    "partageRefuse": "このリストはもう編集できません。",
+    "diminuer": "数量を減らす",
+    "augmenter": "数量を増やす"
+  },
+  "accueil": {
+    "bonjour": "こんにちは",
+    "bonsoir": "こんばんは",
+    "rechercher": "レシピ、商品、ショップを検索",
+    "commandeEnCours": "進行中の注文",
+    "suivre": "追跡",
+    "ceMidi": "今日のランチ",
+    "ceSoir": "今夜のディナー",
+    "voirMenu": "メニューを見る",
+    "seanceDuJour": "今日のトレーニング",
+    "seanceEnCours": "トレーニング中",
+    "commencer": "開始",
+    "reprendre": "再開",
+    "reprendreListe": "リストに戻る",
+    "objectifs": "今日の目標",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · 水 {{eau}} / {{eauCible}}",
+    "videTitre": "ようこそ",
+    "videTexte": "何から始めますか？",
+    "faireListe": "リストを作る",
+    "composerSemaine": "1週間の献立を作る",
+    "commencerSeance": "トレーニングを始める"
   }
 }

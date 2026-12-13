@@ -1,7 +1,7 @@
 import React from "react";
 import { resolveCategoryId } from "../../services/products";
-import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier } from "../../lib/panier";
-import { plafonner, ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus, champsVariantePanier } from "../../lib/variantes";
+import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle } from "../../lib/panier";
+import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus, champsVariantePanier } from "../../lib/variantes";
 import { clearCart, placeOrder, getMarketplaceOrderStatuses } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
@@ -63,7 +63,7 @@ import { SquelettePanier } from "../../components/ui/squelettes/Panier";
 import { prendreCommandeAOuvrir, trouverCommande, EVENEMENT_OUVRIR } from "../../services/pushToucher";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { getAvailableCouponsApi, validateCouponApi } from "../../services/coupons";
-import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles, restrictionsModes, modeImpose, selectionConservee, heureDebutComplete } from "./parcours/logique";
+import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles, restrictionsModes, modeImpose, selectionConservee, heureDebutComplete, retirerArticle, changerQuantite, prixCatalogueAppliques } from "./parcours/logique";
 import { useInfosBoutiques, useSuggestions, useCreneauxApi, useEstimationLivraison, lireCatalogue, prochainJourAvecCreneaux } from "./parcours/hooks";
 import BandeauMinimum from "./parcours/BandeauMinimum";
 import LigneProduit from "./parcours/LigneProduit";
@@ -449,7 +449,16 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   const fraisLivraison = estimation && estimation.frais != null ? estimation.frais : null;
   const estimationEnCours = orderMode === 'delivery' && !!(estimation && estimation.chargement);
   const fraisInconnus = orderMode === 'delivery' && fraisLivraison == null;
-  const libelleFraisInconnus = estimationEnCours ? t('commande.calculEnCours') : t('commande.fraisEtapeSuivante');
+  // Estimation revenue sans frais (réseau, réponse invalide) : paiement bloqué, « Recalculer les frais ».
+  const fraisEnEchec = orderMode === 'delivery' && !!estimation && !estimation.chargement && fraisLivraison == null;
+  // Frais de livraison inconnus : jamais de paiement sur un total qui les ignore, le bouton
+  // du bas propose « Recalculer les frais » à la place de « Payer ».
+  const recalculerFrais = () => {
+    if (estimation && estimation.recalculer) estimation.recalculer();
+    else setEtape('livraison');
+  };
+  const proposerRecalcul = StripeAvailable && fraisInconnus && !estimationEnCours;
+  const libelleFraisInconnus = estimationEnCours ? t('commande.calculEnCours') : fraisEnEchec ? t('achats.fraisIndisponibles') : t('commande.fraisEtapeSuivante');
   // Créneaux de l'API du jour choisi. Appel échoué : repli sur les créneaux
   // générés dans l'app (deliverySlots), horaires indicatifs jamais
   // présélectionnés. Liste vide : aucun créneau commun ce jour.
@@ -673,34 +682,75 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     return () => clearTimeout(id);
   }, [defilerVersPied, panierLu]);
 
-  const removeFromCart = async (index) => {
-    const updated = cartItems.filter((_, i) => i !== index);
-    setCartItems(updated);
-    // Sélection indexée par position : l'index retiré disparaît, les suivants
-    // reculent d'un cran (sinon la coche passe à l'article voisin).
-    setSelectedCart(prev => {
-      const next = {};
-      Object.keys(prev || {}).forEach(k => {
-        const i = Number(k);
-        if (!Number.isInteger(i) || i === index) return;
-        next[i > index ? i - 1 : i] = prev[k];
-      });
-      return next;
+  // Modification du panier : KEY_CART relu juste avant l'écriture (le panier a pu
+  // être rechargé, CART_UPDATED), modifications passées une à la fois (appuis
+  // répétés), sélection gardée par article (selectionConservee).
+  const filePanierRef = React.useRef(Promise.resolve());
+  const modifierPanier = React.useCallback((transformer) => {
+    const tache = filePanierRef.current.then(async () => {
+      let base = cartItemsRef.current;
+      try {
+        const raw = await AsyncStorage.getItem(KEY_CART);
+        const arr = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(arr)) base = arr;
+      } catch (_) {}
+      const updated = transformer(base);
+      if (updated === base) return;
+      const sel = selectionConservee(cartItemsRef.current, selectedCartRef.current, updated);
+      cartItemsRef.current = updated;
+      selectedCartRef.current = sel;
+      setCartItems(updated);
+      setSelectedCart(sel);
+      await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated));
+      DeviceEventEmitter.emit('CART_COUNT_CHANGED');
     });
-    await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated));
-    DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+    filePanierRef.current = tache.catch(() => {});
+    return tache;
+  }, []);
+
+  // L'article est repéré par son identifiant (fiche + option), jamais par sa position.
+  const removeFromCart = async (index) => {
+    const cible = cartItems[index];
+    if (!cible) return;
+    await modifierPanier((base) => retirerArticle(base, cible));
   };
 
+  // Plafond = stock de l'option gardé à l'ajout (maxQty), sans message.
   const updateQty = async (index, delta) => {
-    const updated = cartItems.map((it, i) => {
-      if (i !== index) return it;
-      // Plafond = stock de l'option gardé à l'ajout (maxQty), sans message.
-      return { ...it, qty: plafonner(Math.max(1, (it.qty || 1) + delta), it.maxQty) };
-    });
-    setCartItems(updated);
-    await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated));
-    DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+    const cible = cartItems[index];
+    if (!cible) return;
+    await modifierPanier((base) => changerQuantite(base, cible, delta));
   };
+
+  // Feuille « Confirmer » ouverte : prix relus dans le catalogue des boutiques
+  // (gardé quelques minutes) ; une ligne dont le prix a changé depuis l'ajout
+  // est mise à jour et marquée « Prix mis à jour ».
+  const [prixMisAJour, setPrixMisAJour] = React.useState([]);
+  React.useEffect(() => {
+    setPrixMisAJour([]);
+    if (!confirmVisible) return;
+    let vivant = true;
+    (async () => {
+      const boutiques = {};
+      (cartItemsRef.current || []).forEach((it) => {
+        if (it && it.productId != null && it.companyId != null) boutiques[String(it.companyId)] = it.category;
+      });
+      const ids = Object.keys(boutiques);
+      if (!ids.length) return;
+      const lus = await Promise.all(ids.map(async (id) => [id, await lireCatalogue(boutiques[id], id)]));
+      if (!vivant) return;
+      const catalogues = {};
+      lus.forEach(([id, cat]) => { if (Array.isArray(cat)) catalogues[id] = cat; });
+      let changes = [];
+      await modifierPanier((base) => {
+        const r = prixCatalogueAppliques(base, catalogues);
+        changes = r.changes;
+        return r.panier;
+      });
+      if (vivant && changes.length) setPrixMisAJour(changes);
+    })().catch(() => {});
+    return () => { vivant = false; };
+  }, [confirmVisible, modifierPanier]);
 
   const clearCart = async () => {
     Alert.alert(
@@ -1957,6 +2007,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                         <View style={{flex:1, marginLeft:12}}>
                           <Text style={cartStyles.miniName}>{t('productNames.' + (it.name || it.title), { defaultValue: it.name || it.title })}</Text>
                           <Text style={cartStyles.miniPrice}>{fmtPrice(Number(it.price||0) * Number(it.qty||1))}</Text>
+                          {prixMisAJour.some((c) => memeArticle(c, it)) ? (
+                            <Text style={cartStyles.prixMisAJour}>{t('achats.prixMisAJour')}</Text>
+                          ) : null}
                         </View>
                         <View style={cartStyles.miniStepper}>
                           <RepeatButton
@@ -2103,11 +2156,11 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
               <BoutonBasFixe
                 libelle={!StripeAvailable ? t('commande.paiementDansApp')
                   : estimationEnCours ? t('commande.calculEnCours')
-                  : fraisInconnus ? t('cart.payNow', 'Payer maintenant')
+                  : fraisInconnus ? t('achats.recalculerFrais')
                   : (paiementParCarte ? t('commande.payerTotal', { total: fmtPrice(totalGeneral) }) : t('commande.confirmerTotal', { total: fmtPrice(totalGeneral) }))}
                 chargement={placing}
-                inactif={sousMinimum.length > 0 || !cgvAcceptees || !StripeAvailable || estimationEnCours}
-                onPress={validerCommande}
+                inactif={!proposerRecalcul && (sousMinimum.length > 0 || !cgvAcceptees || !StripeAvailable || estimationEnCours)}
+                onPress={proposerRecalcul ? recalculerFrais : validerCommande}
               />
             )}
           </Animated.View>

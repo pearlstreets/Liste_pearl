@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Pressable } from "react-native";
 import { MARCHE, TAILLES } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import PucesSuggestions from './PucesSuggestions';
 
 // En-tête de Ma Liste.
 // Ligne 1 : sélecteur de liste (nom, puis « N articles » et l'état de synchro)
@@ -14,12 +15,17 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 // Mode sélection (ouvert seulement par « Sélectionner » du menu ⋯) : l'en-tête
 // devient « N articles sélectionnés » avec Annuler, puis Tout sélectionner et
 // Supprimer (nombre). Le champ d'ajout et les icônes sont cachés : c'est un mode.
+// Sous le champ : puces de suggestions (habituels, historique, catalogue), calculées
+// ici à partir du texte local par `suggestionsPour(texte)`. Liste partagée modifiable
+// (`peutAjouter`) : le champ et les puces restent, sans les icônes de ma liste.
 export default function EnteteListe({
   t, readOnly, nomListe, nbArticles, etatSynchro, nbAcces, nbDemandes,
   onOuvrirListes, onScanner, scanBusy, onPartage, onMenu, onAjouter, inputRef,
   modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
+  peutAjouter = !readOnly, libellePartage, suggestionsPour, onChoisirPuce, titreHabituels, libelleAjouterNom,
 }) {
   const [text, setText] = useState("");
+  const puces = useMemo(() => (peutAjouter && suggestionsPour ? suggestionsPour(text) : []), [peutAjouter, suggestionsPour, text]);
   if (!readOnly && modeSelection) {
     return (
       <View style={lstyles.header}>
@@ -50,7 +56,7 @@ export default function EnteteListe({
   }
   const ajouter = (garderClavier) => { if (onAjouter(text, garderClavier)) setText(""); };
   const morceaux = [t('counts.items', { count: nbArticles })];
-  if (readOnly) morceaux.push(t('listScreen.readOnlyShared', 'Liste partagée · lecture seule'));
+  if (readOnly) morceaux.push(libellePartage || t('listScreen.readOnlyShared', 'Liste partagée · lecture seule'));
   else if (etatSynchro) morceaux.push(etatSynchro);
 
   return (
@@ -109,7 +115,7 @@ export default function EnteteListe({
         </View>
       )}
 
-      {!readOnly && (
+      {peutAjouter && (
         <View style={lstyles.inputWrap}>
           <TextInput
             ref={inputRef}
@@ -134,6 +140,14 @@ export default function EnteteListe({
             <Ionicons name="add" size={26} color={MARCHE.ink} />
           </TouchableOpacity>
         </View>
+      )}
+      {peutAjouter && (
+        <PucesSuggestions
+          puces={puces}
+          titre={text.trim() ? null : titreHabituels}
+          onChoisir={(p) => { if (onChoisirPuce) setText(onChoisirPuce(p, text)); }}
+          libelleAjouter={libelleAjouterNom || ((nom) => nom)}
+        />
       )}
 
     </View>

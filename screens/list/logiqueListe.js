@@ -1,6 +1,319 @@
-// Règles pures de Ma Liste (sans React Native) : testées à part.
+// Ma Liste : fonctions pures (suggestions de saisie, rangement par rayon, prix estimé,
+// fusion d'un conflit de synchro, opérations d'édition d'une liste partagée, mode sélection,
+// suppression avec « Annuler », quantité de la ligne).
+// Aucune dépendance React : testées dans __tests__/liste-avancee.test.js et list-logique.test.js.
+import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
+import { matchProduct } from '../../lib/matchProduct';
 
-const estArticle = (it) => !!it && typeof it === 'object';
+const estArticle = (it) => !!it && typeof it === 'object' && !Array.isArray(it);
+
+// Nom normalisé du contrat serveur (édition partagée, fusion) : minuscules, espaces rognés.
+export const nomNormalise = (s) =>
+  String(s || '')
+    .trim()
+    .toLowerCase();
+
+// Noms à rapprocher du catalogue : noms français venus de Menus s'ils valent encore pour ce nom.
+export function nomsDeCorrespondance(it) {
+  if (!estArticle(it)) return [];
+  const noms =
+    Array.isArray(it.matchNames) && it.matchNames.length && it.matchFor === it.name
+      ? it.matchNames
+      : [];
+  return [String(it.name || ''), ...noms].filter(Boolean);
+}
+
+// ── Suggestions pendant la frappe ───────────────────────────────────────────
+
+/**
+ * Dernier article en cours de frappe : « 2 pommes, 3 poi » -> { avant: '2 pommes', qty: 3, nom: 'poi' }.
+ * `avant` = articles déjà tapés (séparés par une virgule ou un point-virgule), gardés dans le champ.
+ */
+export function decouperSaisie(texte) {
+  const brut = String(texte || '');
+  const i = Math.max(brut.lastIndexOf(','), brut.lastIndexOf(';'));
+  const avant = i >= 0 ? brut.slice(0, i).trim() : '';
+  const dernier = (i >= 0 ? brut.slice(i + 1) : brut).trim();
+  const m = dernier.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s+)?(.*)$/i);
+  if (m && m[2]) {
+    const q = Number(m[1].replace(',', '.'));
+    return { avant, qty: q > 0 ? Math.max(1, Math.round(q)) : 1, nom: m[2].trim() };
+  }
+  return { avant, qty: 1, nom: m ? '' : dernier };
+}
+
+const nomDe = (x) => String((x && typeof x === 'object' ? x.name : x) || '').trim();
+
+/**
+ * Suggestions pour le texte saisi : articles habituels, puis historique des articles déjà saisis,
+ * puis catalogue. Dans chaque source, les noms qui COMMENCENT par la saisie d'abord.
+ * Les noms déjà dans la liste (non barrés) et les doublons sont écartés.
+ * -> [{ name, source: 'habituel' | 'historique' | 'catalogue' }]
+ */
+export function suggestionsSaisie({
+  texte,
+  habituels,
+  historique,
+  catalogue,
+  dejaDansListe,
+  max = 8,
+} = {}) {
+  const q = normaliserTexte(decouperSaisie(texte).nom);
+  if (!q) return [];
+  const exclus = new Set(
+    (Array.isArray(dejaDansListe) ? dejaDansListe : []).map((n) => normaliserTexte(nomDe(n)))
+  );
+  const vus = new Set();
+  const out = [];
+  const sources = [
+    ['habituel', habituels],
+    ['historique', historique],
+    ['catalogue', catalogue],
+  ];
+  for (const [source, liste] of sources) {
+    if (out.length >= max) break;
+    const debut = [];
+    const dedans = [];
+    for (const x of Array.isArray(liste) ? liste : []) {
+      const name = nomDe(x);
+      const n = normaliserTexte(name);
+      if (!n || vus.has(n) || exclus.has(n)) continue;
+      if (n.startsWith(q)) debut.push({ n, name });
+      else if (n.includes(q)) dedans.push({ n, name });
+    }
+    for (const c of [...debut, ...dedans]) {
+      if (out.length >= max) break;
+      if (vus.has(c.n)) continue;
+      vus.add(c.n);
+      out.push({ name: c.name, source });
+    }
+  }
+  return out;
+}
+
+/**
+ * Puces affichées quand le champ est vide : les habituels absents de la liste, complétés par
+ * l'historique s'il en manque pour atteindre `min`. -> [{ name, source }] (au plus `max`).
+ */
+export function pucesHabituels({ habituels, historique, dejaDansListe, min = 6, max = 8 } = {}) {
+  const exclus = new Set(
+    (Array.isArray(dejaDansListe) ? dejaDansListe : []).map((n) => normaliserTexte(nomDe(n)))
+  );
+  const vus = new Set();
+  const out = [];
+  const prendre = (liste, source, plafond) => {
+    for (const x of Array.isArray(liste) ? liste : []) {
+      if (out.length >= plafond) return;
+      const name = nomDe(x);
+      const n = normaliserTexte(name);
+      if (!n || vus.has(n) || exclus.has(n)) continue;
+      vus.add(n);
+      out.push({ name, source });
+    }
+  };
+  prendre(habituels, 'habituel', max);
+  if (out.length < min) prendre(historique, 'historique', Math.min(max, Math.max(min, out.length)));
+  return out;
+}
+
+/** Historique des noms saisis : les nouveaux en tête, sans doublon (casse et accents ignorés). */
+export function ajouterAHistorique(historique, noms, max = 200) {
+  const out = [];
+  const vus = new Set();
+  const pousser = (x) => {
+    const name = nomDe(x);
+    const n = normaliserTexte(name);
+    if (!n || vus.has(n)) return;
+    vus.add(n);
+    out.push(name);
+  };
+  (Array.isArray(noms) ? noms : [noms]).forEach(pousser);
+  (Array.isArray(historique) ? historique : []).forEach(pousser);
+  return out.slice(0, max);
+}
+
+// ── Rangement par rayon ─────────────────────────────────────────────────────
+
+/**
+ * Articles rangés par rayon (sous-catégorie du produit du catalogue qui leur correspond), via
+ * grouperParRayon. Articles sans produit reconnu : groupe { cle: '_', nom: '' } placé en dernier.
+ * -> [{ cle, nom, items }]
+ */
+export function rangerParRayon(items, produits, cache) {
+  const liste = (Array.isArray(items) ? items : []).filter(estArticle);
+  const catalogue = Array.isArray(produits) ? produits : [];
+  // `cache` (facultatif, Map) : rayon déjà trouvé par nom, gardé d'un appel à l'autre tant que
+  // le catalogue ne change pas (l'appelant le vide quand il change).
+  const memo = cache instanceof Map ? cache : new Map();
+  const rayonDe = (it) => {
+    const noms = nomsDeCorrespondance(it);
+    const cle = noms.map(normaliserTexte).join('|');
+    if (memo.has(cle)) return memo.get(cle);
+    const p = catalogue.length && noms.length ? matchProduct(noms, catalogue) : undefined;
+    const r = p
+      ? { subcategory: p.subcategory || '', subcategorySlug: p.subcategorySlug || '' }
+      : { subcategory: '', subcategorySlug: '' };
+    memo.set(cle, r);
+    return r;
+  };
+  const enveloppes = liste.map((it) => ({ ...rayonDe(it), article: it }));
+  const groupes = grouperParRayon(enveloppes).map((g) => ({
+    cle: g.cle,
+    nom: g.cle === '_' ? '' : g.nom,
+    items: g.produits.map((e) => e.article),
+  }));
+  const autres = groupes.filter((g) => g.cle === '_');
+  return [...groupes.filter((g) => g.cle !== '_'), ...autres];
+}
+
+// ── Prix estimé ─────────────────────────────────────────────────────────────
+
+// Quantité comptée au prix d'un produit : le nombre de pièces, sinon un produit.
+const facteurQte = (it) => (!it.unit || it.unit === 'u' ? Math.max(1, Number(it.qty) || 1) : 1);
+
+/**
+ * Prix estimé des articles non barrés : boutique qui couvre le plus d'articles, à égalité la moins
+ * chère. `produits` = produits à plat (lib/rayons aplatirProduits : shopId, price).
+ * -> { total, couverts, nbArticles, shopId } ou null si aucun article n'est reconnu.
+ */
+export function estimerPrixListe(items, produits) {
+  const articles = (Array.isArray(items) ? items : []).filter(
+    (it) => estArticle(it) && !it.crossed && nomsDeCorrespondance(it).length
+  );
+  if (!articles.length) return null;
+  const parBoutique = new Map();
+  (Array.isArray(produits) ? produits : []).forEach((p) => {
+    if (!p || p.shopId == null || !(Number(p.price) > 0)) return;
+    const k = String(p.shopId);
+    if (!parBoutique.has(k)) parBoutique.set(k, []);
+    parBoutique.get(k).push(p);
+  });
+  let best = null;
+  parBoutique.forEach((liste, shopId) => {
+    let couverts = 0;
+    let total = 0;
+    for (const it of articles) {
+      const p = matchProduct(nomsDeCorrespondance(it), liste);
+      if (!p) continue;
+      couverts += 1;
+      total += Number(p.price) * facteurQte(it);
+    }
+    if (!couverts) return;
+    if (!best || couverts > best.couverts || (couverts === best.couverts && total < best.total)) {
+      best = { total, couverts, shopId };
+    }
+  });
+  if (!best) return null;
+  return { ...best, total: Math.round(best.total * 100) / 100, nbArticles: articles.length };
+}
+
+// ── Synchro : conflit (409) ─────────────────────────────────────────────────
+
+const quandBarre = (it) => Number(it.crossedAt) || 0;
+
+/**
+ * Fusion après un refus 409 : union par nom normalisé. Pour un article présent des deux côtés,
+ * la version locale est gardée, sauf l'état barré : le plus récent (crossedAt) gagne.
+ */
+export function fusionConflit(local, serveur) {
+  const L = (Array.isArray(local) ? local : []).filter(estArticle);
+  const S = (Array.isArray(serveur) ? serveur : []).filter(estArticle);
+  const parNom = new Map();
+  S.forEach((s) => {
+    const k = nomNormalise(s.name);
+    if (k && !parNom.has(k)) parNom.set(k, s);
+  });
+  const pris = new Set();
+  const out = L.map((l) => {
+    const k = nomNormalise(l.name);
+    const s = parNom.get(k);
+    if (!s || pris.has(k)) return l;
+    pris.add(k);
+    if (quandBarre(s) > quandBarre(l)) {
+      const r = { ...l, crossed: !!s.crossed, crossedAt: s.crossedAt };
+      if (r.crossed) r.selected = false;
+      return r;
+    }
+    return l;
+  });
+  const dansLocal = new Set(L.map((l) => nomNormalise(l.name)));
+  S.forEach((s) => {
+    const k = nomNormalise(s.name);
+    if (!k || dansLocal.has(k)) return;
+    dansLocal.add(k);
+    out.push(s);
+  });
+  return out;
+}
+
+/** Version d'une réponse /users/my-list/ (entier) ; undefined sur un ancien serveur. */
+export function lireVersion(rep) {
+  const v = rep && rep.data ? rep.data.version : undefined;
+  return typeof v === 'number' && Number.isFinite(v) ? v : undefined;
+}
+
+/** Vrai si l'envoi de ma liste a été refusé pour cause de version périmée (409 du contrat). */
+export function estConflitVersion(rep) {
+  return (
+    !!rep &&
+    rep.status === false &&
+    !!rep.data &&
+    Array.isArray(rep.data.items) &&
+    lireVersion(rep) !== undefined
+  );
+}
+
+// ── Liste partagée co-éditable ──────────────────────────────────────────────
+
+export const MAX_OPS = 50;
+
+/**
+ * Applique des opérations d'édition (contrat /users/list-share/edit/) à des articles, pour
+ * l'affichage immédiat avant la réponse du serveur. Renvoie une NOUVELLE liste.
+ */
+export function appliquerOps(items, ops, maintenant = Date.now()) {
+  let out = (Array.isArray(items) ? items : []).filter(estArticle).slice();
+  const trouver = (name) => out.findIndex((it) => nomNormalise(it.name) === nomNormalise(name));
+  for (const o of Array.isArray(ops) ? ops : []) {
+    if (!o || typeof o !== 'object') continue;
+    if (o.op === 'add' && o.item && nomNormalise(o.item.name)) {
+      const qty = Math.max(1, Number(o.item.qty) || 1);
+      const i = trouver(o.item.name);
+      if (i >= 0) out[i] = { ...out[i], qty: (Number(out[i].qty) || 1) + qty };
+      else
+        out.push({
+          id: 'p_' + maintenant.toString(36) + Math.random().toString(36).slice(2, 6),
+          name: String(o.item.name).trim(),
+          qty,
+          unit: o.item.unit || 'u',
+          crossed: false,
+          selected: true,
+        });
+    } else if (o.op === 'toggle') {
+      const i = trouver(o.name);
+      if (i >= 0)
+        out[i] = {
+          ...out[i],
+          crossed: !!o.crossed,
+          crossedAt: maintenant,
+          ...(o.crossed ? { selected: false } : {}),
+        };
+    } else if (o.op === 'remove') {
+      const i = trouver(o.name);
+      if (i >= 0) out = out.filter((_, k) => k !== i);
+    } else if (o.op === 'qty') {
+      const i = trouver(o.name);
+      if (i >= 0) out[i] = { ...out[i], qty: Math.max(1, Number(o.qty) || 1) };
+    }
+  }
+  return out;
+}
+
+/** Vrai si la liste partagée peut être modifiée par moi (champ can_edit du serveur ; absent = non). */
+export const partageModifiable = (l) => !!l && l.can_edit === true;
+
+// ── Mode sélection, suppression avec « Annuler », quantité affichée ─────────
+
 
 const enSelection = (selection, it) => !!selection && it.id != null && (
   typeof selection.has === 'function' ? selection.has(it.id) : Array.isArray(selection) && selection.includes(it.id)
@@ -84,3 +397,40 @@ export function quantiteVisible(item) {
   if (item.unit && item.unit !== 'u') return `${qte} ${item.unit}`;
   return qte > 1 ? `×${qte}` : '';
 }
+
+// ── Quantité modifiable sur la ligne (mini −/+) ─────────────────────────────
+
+// Unités au poids ou au volume « fines » : pas de 1, 10 ou 100 selon la valeur.
+const UNITES_FINES = new Set(['g', 'mg', 'ml', 'cl']);
+// Unités « grosses » : demi-unité (1 kg -> 1,5 kg).
+const UNITES_DEMI = new Set(['kg', 'l']);
+export const QTE_MIN = 1;
+
+const qteDe = (item) => {
+  const q = Number(item && item.qty);
+  return Number.isFinite(q) && q > 0 ? q : 1;
+};
+const arrondi = (n) => Math.round(n * 100) / 100;
+
+/**
+ * Quantité après un appui sur « + » (sens = 1) ou « − » (sens = -1) de la ligne.
+ * Pièces : ±1. g / mg / mL / cL : ±1 sous 10, ±10 sous 100, ±100 au-delà (500 g -> 600 g).
+ * kg / L : ±0,5. Jamais sous QTE_MIN : « − » au minimum rend la même quantité.
+ */
+export function quantiteApres(item, sens) {
+  const q = qteDe(item);
+  const u = String((item && item.unit) || 'u').toLowerCase();
+  let pas = 1;
+  if (UNITES_DEMI.has(u)) pas = 0.5;
+  else if (UNITES_FINES.has(u)) {
+    // En descendant, le pas est celui de la valeur juste en dessous (100 g -> 90 g).
+    const ref = sens < 0 ? q - 1e-9 : q;
+    pas = ref >= 100 ? 100 : ref >= 10 ? 10 : 1;
+  }
+  const next = arrondi(q + (sens < 0 ? -pas : pas));
+  if (sens < 0) return q <= QTE_MIN ? q : Math.max(QTE_MIN, next);
+  return next;
+}
+
+/** Vrai si « − » ne peut plus rien retirer (quantité au minimum). */
+export const auMinimum = (item) => qteDe(item) <= QTE_MIN;

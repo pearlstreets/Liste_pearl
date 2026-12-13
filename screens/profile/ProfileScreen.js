@@ -584,6 +584,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         <View style={profStyles.section}>
           <Text style={profStyles.guestPrefTitle}>{t('profile.preferences', 'Préférences')}</Text>
           <View style={profStyles.settingsCard}>
+            {/* Réglages des repas et du sport : ouverts depuis l'onglet Menus (roue en haut à droite) */}
+            <RowReglage icone="restaurant-outline" libelle={t('profile.mealSportSettings')} valeur={t('profile.mealSportSettingsHint')} valeurEquilibree onPress={() => { try { navigation.navigate('menus'); } catch (e) {} }} separateur />
             <RowReglage icone="language-outline" libelle={t('profile.language')} valeur={valeurLangue} onPress={ouvrirLangue} separateur />
             <RowReglage icone="cash-outline" libelle={t('profile.currency')} valeur={valeurDevise} onPress={ouvrirDevise} separateur />
             <RowReglage icone={ICONE_APPARENCE[PREFERENCE_APPARENCE] || ICONE_APPARENCE.clair} libelle={t('profile.apparence')} valeur={libelleApparence} onPress={ouvrirApparence} />

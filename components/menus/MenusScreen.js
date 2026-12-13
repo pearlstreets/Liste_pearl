@@ -31,6 +31,8 @@ import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menu
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
 import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
+import { prendreFiche, surFicheDemandee } from '../../lib/rechercheGlobale';
+import { prendreRecetteAOuvrir, EVENEMENT_RECETTE } from '../../services/pushToucher';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import SqueletteAccueilMenus from '../ui/squelettes/SqueletteAccueilMenus';
 import { creerStyles } from '../ui/apparence';
@@ -51,6 +53,8 @@ const TABS = SEGMENTS_MENUS;
 const SEGMENT_COURSES = 'shop';
 // Ancien segment « Aujourd'hui » (suivi du jour) : il vit dans l'onglet Muscu, volet Aujourd'hui.
 const SEGMENT_SUIVI = 'today';
+// Ancien segment Muscu de Menus : c'est l'onglet Muscu du bas.
+const SEGMENT_MUSCU = 'muscu';
 // Marge latérale de la barre d'onglets (le contenu garde TAILLES.marge).
 const MARGE_BARRE = 10;
 
@@ -128,6 +132,48 @@ function Inner({ navigation, route }) {
     return onMenuReminderOpen(ouvrir);
   }, [ready, onboarded, recipeById, goShop]);
 
+  // Fiche demandée par la recherche globale (recette ou exercice) ou par un lien pearl-list://recette/<id>.
+  // Recette : Recettes, fiche ouverte par-dessus. Exercice : onglet Muscu du bas (Muscu a son propre onglet),
+  // fiche de l'exercice demandée par les paramètres de sa route ({ exo, n }).
+  const ficheGardee = useRef(0);
+  useEffect(() => {
+    if (!ready || !onboarded) return undefined;
+    const idRecette = (id) => {
+      if (id === undefined || id === null) return null;
+      if (recipeById.has(id)) return id;
+      const n = Number(id);
+      if (Number.isFinite(n) && recipeById.has(n)) return n;
+      const str = String(id);
+      return recipeById.has(str) ? str : null;
+    };
+    const ouvrir = () => {
+      const f = prendreFiche();
+      if (f && f.type === 'exercice') {
+        ficheGardee.current = Date.now() + 1500;
+        // Après le navigate('menus') de la recherche, qui suit sa demande de fiche.
+        setTimeout(() => {
+          try {
+            navigation.navigate(ROUTE_MUSCU, { exo: f.id, n: Date.now() });
+          } catch {}
+        }, 0);
+        return;
+      }
+      const id = idRecette(f ? f.id : prendreRecetteAOuvrir());
+      if (id === null) return;
+      ficheGardee.current = Date.now() + 1500;
+      setDiscoverGroup(null);
+      setTab('discover');
+      setStack([{ type: 'recipe', id }]);
+    };
+    ouvrir();
+    const fin = surFicheDemandee(ouvrir);
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, ouvrir);
+    return () => {
+      fin();
+      sub.remove();
+    };
+  }, [ready, onboarded, recipeById, navigation]);
+
   // Séance de muscu en cours au lancement : l'onglet Muscu du bas s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
@@ -146,6 +192,14 @@ function Inner({ navigation, route }) {
 
   // Écran enfant (Nutrition de Muscu) : ouvre un segment, par exemple Ma semaine après « Composer ».
   const ouvrirSegment = useCallback((x) => {
+    // Ancien segment 'muscu' (recherche globale, lien pearl-list://seance) : l'onglet Muscu du bas, sans
+    // paramètres (une fiche d'exercice demandée juste avant reste dans les siens).
+    if (x === SEGMENT_MUSCU) {
+      try {
+        navigation.navigate(ROUTE_MUSCU);
+      } catch {}
+      return;
+    }
     const d = destinationSegmentMenus(x);
     if (!d) return;
     if (x === SEGMENT_COURSES) {
@@ -166,6 +220,8 @@ function Inner({ navigation, route }) {
       const x = e && e.tab;
       // 'today' émis ailleurs (Muscu affiché) : Muscu le traite lui-même, Menus ne l'y renvoie pas.
       if (x === SEGMENT_SUIVI && !focusedRef.current) return;
+      // Une recette vient d'être ouverte par la recherche ou un lien : ne pas la refermer.
+      if (x !== SEGMENT_MUSCU && Date.now() < ficheGardee.current) return;
       ouvrirSegment(x);
     });
     return () => sub.remove();

@@ -17,10 +17,11 @@ function Ligne({ icone, libelle, onPress, danger, droite }) {
 }
 
 // Menu ⋯ de Ma liste : les actions rares. « Masquer les articles barrés » est
-// devenu le titre repliable « Achetés (n) » en bas de la liste.
+// devenu le titre repliable « Achetés (n) » en bas de la liste. « Par rayon » range
+// la liste sous des en-têtes de rayon (préférence mémorisée).
 export default function MenuListe({
   t, onFermer, nbArticles, toutBarre, modeSelection,
-  onSelectionner, onToutBarrer, onEssentiels,
+  onSelectionner, onToutBarrer, onEssentiels, parRayon, onParRayon,
 }) {
   return (
     <View style={lstyles.modalBox}>
@@ -37,6 +38,10 @@ export default function MenuListe({
       {nbArticles > 0 && (
         <Ligne icone="checkmark-circle-outline" libelle={t('listScreen.strikeAll')} onPress={onToutBarrer}
           droite={toutBarre ? <Ionicons name="checkmark" size={18} color={THEME.terra} /> : null} />
+      )}
+      {nbArticles > 0 && onParRayon && (
+        <Ligne icone="albums-outline" libelle={t('listeAvancee.parRayon', 'Par rayon')} onPress={onParRayon}
+          droite={parRayon ? <Ionicons name="checkmark" size={18} color={THEME.terra} /> : null} />
       )}
       <Ligne icone="basket-outline" libelle={t('listScreen.videEssentiels')} onPress={onEssentiels} />
     </View>

@@ -8,7 +8,8 @@
     "shops": "المتاجر",
     "menus": "القوائم",
     "acheter": "شراء",
-    "muscu": "اللياقة"
+    "muscu": "اللياقة",
+    "accueil": "الرئيسية"
   },
   "acheter": {
     "comparer": "مقارنة"
@@ -30,7 +31,12 @@
     "partager": "مشاركة",
     "partageEconomie": "أوفّر حتى {{montant}} على مشترياتي بمقارنة المتاجر القريبة مع Pearl List.",
     "partageTexte": "أقارن أسعار مشترياتي في المتاجر القريبة مني مع Pearl List.",
-    "cagnotte": "الرصيد: {{montant}}"
+    "cagnotte": "الرصيد: {{montant}}",
+    "connexionTitre": "تعذّر الاتصال",
+    "connexionSous": "تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
+    "fraisIndisponibles": "رسوم التوصيل غير متاحة",
+    "recalculerFrais": "إعادة حساب الرسوم",
+    "prixMisAJour": "تم تحديث السعر"
   },
   "listScreen": {
     "scan": "مسح ضوئي",
@@ -245,7 +251,17 @@
     "noProductMatch": "لم يتم العثور على منتج",
     "instructions": "تعليمات خاصة",
     "addComment": "إضافة تعليق",
-    "parcourirRayons": "تصفح الأقسام"
+    "parcourirRayons": "تصفح الأقسام",
+    "openUntil": "مفتوح · يغلق الساعة {{time}}",
+    "openNow": "مفتوح",
+    "closedUntil": "مغلق · يفتح الساعة {{time}}",
+    "closed": "مغلق",
+    "distanceKm": "{{value}} كم",
+    "distanceM": "{{value}} م",
+    "outOfZone": "خارج منطقة التوصيل",
+    "nearMe": "بالقرب مني",
+    "openNowFilter": "مفتوح الآن",
+    "searching": "جارٍ البحث"
   },
   "common": {
     "euroSymbol": " €",
@@ -442,7 +458,9 @@
     "lienErreur": "تعذّر فتح هذه الصفحة. حاول مرة أخرى.",
     "photoEnvoiErreur": "تم الاحتفاظ بالصورة على هذا الهاتف لكن تعذّر إرسالها إلى حسابك. حاول لاحقًا.",
     "groupeAchats": "مشترياتي",
-    "groupePlus": "المزيد"
+    "groupePlus": "المزيد",
+    "mealSportSettings": "إعدادات الوجبات والرياضة",
+    "mealSportSettingsHint": "الأسرة والوجبات والأنظمة الغذائية والتذكيرات والتدريب"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -1290,7 +1308,14 @@
       "shopBody": "تجدون قائمة مشترياتكم في القوائم.",
       "prepTitle": "لوجبة الغد",
       "prepBody": "غدًا: {{recipes}}. عند الحاجة، تذكروا إذابة التجميد أو تحضير التتبيلة هذا المساء.",
-      "prepBodyPlain": "عند الحاجة، تذكروا إذابة التجميد أو تحضير التتبيلة هذا المساء لوجبة الغد."
+      "prepBodyPlain": "عند الحاجة، تذكروا إذابة التجميد أو تحضير التتبيلة هذا المساء لوجبة الغد.",
+      "seance": "تمرين اليوم",
+      "seanceHint": "في أيام التمرين عند {{heure}}، قبل تمرينك المعتاد بساعة.",
+      "seanceTitle": "تمرينك اليوم",
+      "seanceBody": "التمرين مقرر عند {{heure}}. برنامجك بانتظارك في قسم اللياقة.",
+      "pesee": "وزن الصباح",
+      "peseeTitle": "وزن الصباح",
+      "peseeBody": "سجّل وزنك اليوم في ثوانٍ."
     },
     "nav": {
       "week": "أسبوعي",
@@ -1504,7 +1529,10 @@
       "privacyLink": "سياسة الخصوصية",
       "rubriqueProches": "المقربون والمشاركة",
       "rubriqueCompte": "الحساب والمزامنة",
-      "rubriqueDanger": "منطقة الخطر"
+      "rubriqueDanger": "منطقة الخطر",
+      "blocMeals": "وجباتي",
+      "blocReminders": "التذكيرات",
+      "blocData": "البيانات والخصوصية"
     },
     "swap": {
       "title": "تغيير هذا الطبق",
@@ -1975,7 +2003,10 @@
       "missing": "ينقصكم: {{list}}",
       "usesUp": "يُنهي {{count}} من البقايا.",
       "noneTitle": "لم يتم العثور على وصفة",
-      "noneText": "أضيفوا مكونات أخرى."
+      "noneText": "أضيفوا مكونات أخرى.",
+      "usesUp_one": "يُنهي {{count}} من البقايا.",
+      "usesUp_many": "يُنهي {{count}} من البقايا.",
+      "usesUp_other": "يُنهي {{count}} من البقايا."
     },
     "history": {
       "intro": "الأسابيع التي تم تأكيدها.",
@@ -3702,7 +3733,26 @@
       "hero_nutritionTitle": "تغذية اليوم",
       "hero_nutritionSub": "السعرات والبروتين والوجبات",
       "set_grpPersons": "الأشخاص المتابَعون",
-      "set_addPersonSub": "تابع تمارين شخص قريب منك"
+      "set_addPersonSub": "تابع تمارين شخص قريب منك",
+      "reposFiniTitre": "انتهت الراحة",
+      "reposFiniTexte": "لنكمل: حان وقت المجموعة التالية.",
+      "seancePour": "تمرين {{prenom}}",
+      "export_grp": "بياناتي",
+      "export_titre": "تصدير تماريني ومتابعتي",
+      "export_aide": "جدول CSV للمشاركة أو الحفظ: التمارين، الوزن، الماء، النوم، المزاج، السعرات.",
+      "export_seances": "التمارين",
+      "export_suivi": "المتابعة",
+      "export_date": "التاريخ",
+      "export_seance": "التمرين",
+      "export_duree": "المدة (دقيقة)",
+      "export_series": "المجموعات",
+      "export_volume": "الحجم (كغ)",
+      "export_poids": "الوزن (كغ)",
+      "export_eau": "الماء (أكواب)",
+      "export_sommeil": "النوم (ساعة)",
+      "export_humeur": "المزاج (من 1 إلى 5)",
+      "export_kcal": "السعرات",
+      "export_faite": "تمرين منجز (دقيقة)"
     },
     "courses": {
       "byAisle": "حسب القسم",
@@ -4062,7 +4112,10 @@
       "seancesN_two": "{{n}} تمرينان",
       "cm": "سم",
       "monSuiviDuJour": "متابعتي اليومية",
-      "revenirAuJour": "العودة إلى {{jour}}"
+      "revenirAuJour": "العودة إلى {{jour}}",
+      "taperPoids": "اكتب الوزن",
+      "toutLePlanMange": "أكلت خطة اليوم كلها",
+      "commeHier": "مثل الأمس"
     },
     "demander": {
       "titre": "اسأل",
@@ -4193,7 +4246,12 @@
       "reinitConfirmTexte": "سيتم مسح التتبّع وملف Muscu والبرنامج والتمارين الخاصة بـ {{prenom}}. لا يتغيّر الأشخاص الآخرون ولا أسرتكم. هذا الإجراء نهائي.",
       "reinitOk": "إعادة الضبط",
       "reinitErreur": "تعذّرت إعادة الضبط. يرجى المحاولة مرة أخرى.",
-      "reinitNote": "الشخص الآخر بعد إعادة ضبطه لا يعود متابَعًا؛ يمكنكم إضافته من جديد."
+      "reinitNote": "الشخص الآخر بعد إعادة ضبطه لا يعود متابَعًا؛ يمكنكم إضافته من جديد.",
+      "finAboTitre": "انتهى اشتراكك في Pearl One",
+      "finAboTexte": "متابعة {{prenoms}} أصبحت الآن للقراءة فقط. تبقى الأوزان والوجبات والتمارين والقياسات والصور ظاهرة ومحفوظة، ولا يُحذف شيء.",
+      "finAboReactiver": "لتعديل المتابعة من جديد، أعد تفعيل Pearl One: يستمر كل شيء من حيث توقفت.",
+      "finAboBouton": "إعادة تفعيل Pearl One",
+      "finAboCompris": "فهمت"
     },
     "viral": {
       "shareWeek": "مشاركة أسبوعي",
@@ -4300,6 +4358,58 @@
       "info2": "تكلفة وجباتك هي التكلفة المقدّرة للأسبوع. لا تُحتسب وجبات الفطور والوجبات الحرة، وتُحتسب البقايا.",
       "info3": "الإجمالي محدود بـ {{plafond}} في الأسبوع.",
       "infoNote": "هذا تقدير إرشادي، وليس إنفاقًا مُقاسًا."
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "تمت إعادة تكوين الأسبوع",
+        "replaced": "تم استبدال الوجبات",
+        "swapped": "تم استبدال الوجبة",
+        "action": "تراجع"
+      },
+      "shared": {
+        "unsuitable": "غير مناسب لأسرتك: {{list}}",
+        "confirmTitle": "قبل الإضافة",
+        "confirmText": "هذه الوجبة لا تناسب حساسيات أو أنظمة أسرتك الغذائية ({{list}}). هل تريد إضافتها رغم ذلك؟"
+      },
+      "discover": {
+        "easy": "سهل"
+      },
+      "sub": {
+        "button": "استبدال",
+        "replaced": "تم الاستبدال",
+        "a11y": "استبدال {{name}}",
+        "title": "استبدال: {{name}}",
+        "text": "بدائل شائعة، مع إعادة حساب الكمية لهذه الوصفة.",
+        "ratio": "{{pct}}٪ من الكمية",
+        "reset": "العودة إلى: {{name}}"
+      },
+      "carnets": {
+        "button": "المجموعات",
+        "title": "المجموعات",
+        "all": "الكل",
+        "sheetTitle": "إضافة إلى مجموعة",
+        "sheetText": "رتّب مفضلاتك حسب المناسبة.",
+        "placeholder": "مجموعة جديدة، مثل عشاء الضيوف",
+        "create": "إنشاء المجموعة",
+        "exists": "هذه المجموعة موجودة بالفعل.",
+        "full": "تم بلوغ الحد الأقصى للمجموعات.",
+        "deleteTitle": "حذف المجموعة؟",
+        "deleteText": "سيتم حذف المجموعة «{{name}}». تبقى الوصفات في مفضلاتك.",
+        "delete": "حذف",
+        "deleteNamed": "حذف المجموعة {{name}}"
+      },
+      "timer": {
+        "add": "+ مؤقت",
+        "label": "مؤقت {{min}} د",
+        "done": "انتهى المؤقت",
+        "plusOne": "+1 د",
+        "plusOneA11y": "إضافة دقيقة",
+        "remove": "إزالة المؤقت",
+        "pickTitle": "مدة المؤقت",
+        "min": "{{n}} د",
+        "less": "دقيقة أقل",
+        "more": "دقيقة أكثر"
+      }
     }
   },
   "counts": {
@@ -4598,5 +4708,72 @@
     "totalMacros": "{{prot}} غ بروتين، {{gluc}} غ كربوهيدرات، {{lip}} غ دهون",
     "tropLourde": "هذه الصورة كبيرة جدًا (4 ميغابايت كحد أقصى). اختاروا صورة أصغر.",
     "trouverRecettes": "البحث عن وصفات"
+  },
+  "rechercheGlobale": {
+    "placeholder": "منتج، متجر، وصفة، تمرين",
+    "annuler": "إلغاء",
+    "effacerSaisie": "مسح البحث",
+    "sections": {
+      "produits": "المنتجات",
+      "boutiques": "المتاجر",
+      "recettes": "الوصفات",
+      "exercices": "التمارين"
+    },
+    "voirTout": "عرض الكل ({{n}})",
+    "retour": "العودة إلى النتائج",
+    "recents": "عمليات البحث الأخيرة",
+    "effacerRecents": "مسح الكل",
+    "retirerRecent": "إزالة {{q}} من عمليات البحث الأخيرة",
+    "videTitre": "ابحث في التطبيق بأكمله",
+    "videTexte": "المنتجات والمتاجر والوصفات والتمارين في بحث واحد.",
+    "aucunTitre": "لا توجد نتائج",
+    "aucunTexte": "لا شيء يطابق «{{q}}». جرّب كلمة أخرى.",
+    "ajouter": "إضافة {{nom}} إلى قائمتي",
+    "ajoute": "تمت الإضافة إلى قائمتي",
+    "prixDes": "ابتداءً من {{prix}}",
+    "plusieursBoutiques": "المتاجر: {{n}}",
+    "minutes": "{{n}} دقيقة",
+    "erreurTitre": "تعذّرت الإضافة",
+    "erreurPartagee": "هذه القائمة مشتركة معك: افتح إحدى قوائمك لإضافة المنتجات.",
+    "erreurAutre": "تعذّرت إضافة المنتج. حاول مرة أخرى."
+  },
+  "listeAvancee": {
+    "habituels": "المعتاد",
+    "ajouterNom": "إضافة {{nom}}",
+    "parRayon": "حسب القسم",
+    "rayonAutres": "أخرى",
+    "cocher": "تم الشراء",
+    "decocher": "للشراء",
+    "supprimer": "حذف",
+    "articleSupprime": "تم حذف {{nom}}",
+    "annuler": "تراجع",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "السعر التقديري للقائمة: {{prix}}",
+    "partageModifiable": "قائمة مشتركة · قابلة للتعديل",
+    "partageRefuse": "لم يعد بإمكانك تعديل هذه القائمة.",
+    "diminuer": "تقليل الكمية",
+    "augmenter": "زيادة الكمية"
+  },
+  "accueil": {
+    "bonjour": "مرحبًا",
+    "bonsoir": "مساء الخير",
+    "rechercher": "ابحث عن وصفة أو منتج أو متجر",
+    "commandeEnCours": "طلب قيد التنفيذ",
+    "suivre": "تتبع",
+    "ceMidi": "غداء اليوم",
+    "ceSoir": "عشاء الليلة",
+    "voirMenu": "عرض القائمة",
+    "seanceDuJour": "تمرين اليوم",
+    "seanceEnCours": "تمرين جارٍ",
+    "commencer": "ابدأ",
+    "reprendre": "استئناف",
+    "reprendreListe": "العودة إلى قائمتي",
+    "objectifs": "أهداف اليوم",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} سعرة · ماء {{eau}} / {{eauCible}}",
+    "videTitre": "أهلًا بك",
+    "videTexte": "من أين تريد أن تبدأ؟",
+    "faireListe": "إعداد قائمتي",
+    "composerSemaine": "تخطيط أسبوعي",
+    "commencerSeance": "بدء تمرين"
   }
 }

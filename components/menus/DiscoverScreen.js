@@ -46,6 +46,7 @@ import {
 } from '../../lib/menus/filtresRecettes';
 import { T, TAILLES } from './theme';
 import { Chip, Field, Empty, PrimaryButton, GhostButton } from './ui';
+import { listeCarnets, favorisDuCarnet } from '../../lib/menus/carnets';
 import { warningList } from './Sheets';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { distinctPhotoRecipes } from '../../lib/menus/photoUrls';
@@ -290,10 +291,16 @@ export default function DiscoverScreen({
   const { group, tags, balanced, maxTime, plentyVeg, cuisine } = filtres;
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const puces = useMemo(() => pucesActives(filtres), [filtres]);
-  const effacerFiltres = useCallback(() => setFiltres(filtresInitiaux(null)), []);
+  // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty), à côté du bouton Filtres.
+  const [easy, setEasy] = useState(false);
+  const effacerFiltres = useCallback(() => {
+    setFiltres(filtresInitiaux(null));
+    setEasy(false);
+  }, []);
   const ouvrirGroupe = useCallback(
     (g) => {
       setFiltres({ ...filtresInitiaux(null), group: g });
+      setEasy(false);
       setMode('ideas');
     },
     []
@@ -307,6 +314,17 @@ export default function DiscoverScreen({
     },
     [onOpenBatch]
   );
+  // Carnet choisi en mode favoris (null = tous les favoris).
+  const [carnet, setCarnet] = useState(null);
+  const carnetsListe = useMemo(() => listeCarnets(m.carnets, lang), [m.carnets, lang]);
+  const carnetOk = carnet && carnetsListe.some((c) => c.id === carnet) ? carnet : null;
+  const favFiltre = useMemo(
+    () =>
+      mode === 'favorites' && carnetOk
+        ? favorisDuCarnet(m.carnets, carnetOk, favorites)
+        : favorites,
+    [mode, carnetOk, m.carnets, favorites]
+  );
   // Repères santé du catalogue prêts : la rangée « Équilibré » attend ce calcul (jamais fait d'un bloc au rendu).
   const [healthReady, setHealthReady] = useState(false);
   // Recherche ou filtre changé : la liste repart tout en haut, sur les premiers résultats.
@@ -319,7 +337,7 @@ export default function DiscoverScreen({
       listRef.current.scrollToOffset({ offset: 0, animated: false });
       offsetRef.current = 0;
     }
-  }, [mode, dq, group, tags, balanced, maxTime, plentyVeg, cuisine]);
+  }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine]);
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
@@ -382,9 +400,10 @@ export default function DiscoverScreen({
         group: group || undefined,
         tags,
         favoritesOnly: mode === 'favorites',
-        favorites,
+        favorites: favFiltre,
         month: mode === 'season' ? month : undefined,
         maxTimeMin: maxTime || undefined,
+        maxDifficulty: easy ? 1 : undefined,
         balanced: balanced || undefined,
         minVeg: plentyVeg ? PLENTY_VEG : undefined,
         cuisine: cuisine || undefined,
@@ -418,9 +437,10 @@ export default function DiscoverScreen({
     tags,
     balanced,
     maxTime,
+    easy,
     plentyVeg,
     cuisine,
-    favorites,
+    favFiltre,
     month,
     texts,
     useCat,
@@ -432,7 +452,7 @@ export default function DiscoverScreen({
 
   // Pagination : 30 recettes d'abord, 30 de plus à chaque fin de liste ; repart à 30 quand les résultats changent.
   // La clé de pagination ignore les favoris hors du mode favoris : cocher un cœur ne ramène pas la liste à 30.
-  const favDep = mode === 'favorites' ? favorites : null;
+  const favDep = mode === 'favorites' ? favFiltre : null;
   const pageKey = useMemo(
     () => ({}),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -444,6 +464,7 @@ export default function DiscoverScreen({
       tags,
       balanced,
       maxTime,
+      easy,
       plentyVeg,
       cuisine,
       month,
@@ -568,6 +589,7 @@ export default function DiscoverScreen({
     tags.length === 0 &&
     !balanced &&
     !maxTime &&
+    !easy &&
     !plentyVeg &&
     !cuisine;
   const healthOk = !useCat || healthReady;
@@ -862,7 +884,7 @@ export default function DiscoverScreen({
     if (p.kind === 'tag') return t(`tags.${p.value}`);
     return t(`discover.cuisines.${p.value}`);
   };
-  const nFiltres = puces.length;
+  const nFiltres = puces.length + (easy ? 1 : 0);
   // Bouton « Filtres (N) » puis les filtres actifs en puces, une croix pour retirer chacun.
   const filters = (
     <ScrollView
@@ -893,6 +915,12 @@ export default function DiscoverScreen({
           onPress={() => setFiltres((f) => retirerPuce(f, p))}
         />
       ))}
+      <Chip
+        small
+        label={t('recettesPlus.discover.easy', 'Facile')}
+        on={easy}
+        onPress={() => setEasy(!easy)}
+      />
     </ScrollView>
   );
 
@@ -978,6 +1006,33 @@ export default function DiscoverScreen({
       <View>
         {enteteSousIdees}
         {mode === 'season' ? <TexteEquilibre style={s.modeNote}>{t('discover.seasonNote')}</TexteEquilibre> : null}
+        {mode === 'favorites' && carnetsListe.length > 0 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={s.filtersBar}
+            contentContainerStyle={s.filters}
+          >
+            <Text style={[s.tip, { alignSelf: 'center', marginRight: 8, marginBottom: 8 }]}>
+              {t('recettesPlus.carnets.title')}
+            </Text>
+            <Chip
+              small
+              label={t('recettesPlus.carnets.all')}
+              on={!carnetOk}
+              onPress={() => setCarnet(null)}
+            />
+            {carnetsListe.map((c) => (
+              <Chip
+                small
+                key={c.id}
+                label={c.name}
+                on={carnetOk === c.id}
+                onPress={() => setCarnet(carnetOk === c.id ? null : c.id)}
+              />
+            ))}
+          </ScrollView>
+        ) : null}
         {filters}
         {noFilter ? cartesIdees : null}
         {noFilter ? bannieres : null}

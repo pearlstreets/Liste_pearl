@@ -8,7 +8,8 @@
     "shops": "Lojas",
     "menus": "Ementas",
     "acheter": "Comprar",
-    "muscu": "Fitness"
+    "muscu": "Fitness",
+    "accueil": "Início"
   },
   "acheter": {
     "comparer": "Comparar"
@@ -30,7 +31,12 @@
     "partager": "Partilhar",
     "partageEconomie": "Poupo até {{montant}} nas minhas compras ao comparar as lojas perto de mim com a Pearl List.",
     "partageTexte": "Comparo os preços das minhas compras nas lojas perto de mim com a Pearl List.",
-    "cagnotte": "Saldo: {{montant}}"
+    "cagnotte": "Saldo: {{montant}}",
+    "connexionTitre": "Não foi possível ligar",
+    "connexionSous": "Verifique a sua ligação à internet e tente novamente.",
+    "fraisIndisponibles": "Taxa de entrega indisponível",
+    "recalculerFrais": "Recalcular taxas",
+    "prixMisAJour": "Preço atualizado"
   },
   "listScreen": {
     "scan": "Digitalizar",
@@ -242,7 +248,17 @@
     "noProductMatch": "Nenhum produto encontrado",
     "instructions": "Instruções especiais",
     "addComment": "Adicionar um comentário",
-    "parcourirRayons": "Explorar as secções"
+    "parcourirRayons": "Explorar as secções",
+    "openUntil": "Aberto · fecha às {{time}}",
+    "openNow": "Aberto",
+    "closedUntil": "Fechado · abre às {{time}}",
+    "closed": "Fechado",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Fora da área de entrega",
+    "nearMe": "Perto de mim",
+    "openNowFilter": "Aberto agora",
+    "searching": "A pesquisar"
   },
   "common": {
     "euroSymbol": " €",
@@ -439,7 +455,9 @@
     "lienErreur": "Não foi possível abrir esta página. Tente novamente.",
     "photoEnvoiErreur": "A foto fica guardada neste telemóvel, mas não foi possível enviá-la para a sua conta. Tente mais tarde.",
     "groupeAchats": "As minhas compras",
-    "groupePlus": "Mais"
+    "groupePlus": "Mais",
+    "mealSportSettings": "Definições de refeições e desporto",
+    "mealSportSettingsHint": "Agregado, refeições, dietas, lembretes e treino"
   },
   "auth": {
     "login": "Entrar",
@@ -1284,7 +1302,14 @@
       "shopBody": "Encontre a sua lista de compras em Menus.",
       "prepTitle": "Para a refeição de amanhã",
       "prepBody": "Amanhã: {{recipes}}. Se necessário, lembre-se de descongelar ou preparar uma marinada esta noite.",
-      "prepBodyPlain": "Se necessário, lembre-se de descongelar ou preparar uma marinada esta noite para a refeição de amanhã."
+      "prepBodyPlain": "Se necessário, lembre-se de descongelar ou preparar uma marinada esta noite para a refeição de amanhã.",
+      "seance": "Treino do dia",
+      "seanceHint": "Nos dias de treino, às {{heure}}, uma hora antes do seu treino habitual.",
+      "seanceTitle": "O seu treino de hoje",
+      "seanceBody": "Treino previsto às {{heure}}. O seu programa espera por si em Fitness.",
+      "pesee": "Pesagem da manhã",
+      "peseeTitle": "Pesagem da manhã",
+      "peseeBody": "Registe o seu peso de hoje em poucos segundos."
     },
     "nav": {
       "week": "A minha semana",
@@ -1498,7 +1523,10 @@
       "privacyLink": "Política de privacidade",
       "rubriqueProches": "Próximos e partilha",
       "rubriqueCompte": "Conta e sincronização",
-      "rubriqueDanger": "Zona de perigo"
+      "rubriqueDanger": "Zona de perigo",
+      "blocMeals": "As minhas refeições",
+      "blocReminders": "Lembretes",
+      "blocData": "Dados e privacidade"
     },
     "swap": {
       "title": "Mudar este prato",
@@ -3512,7 +3540,26 @@
       "hero_nutritionTitle": "Nutrição de hoje",
       "hero_nutritionSub": "Calorias, proteínas e refeições",
       "set_grpPersons": "Pessoas acompanhadas",
-      "set_addPersonSub": "Acompanhe o treino de alguém próximo"
+      "set_addPersonSub": "Acompanhe o treino de alguém próximo",
+      "reposFiniTitre": "Descanso terminado",
+      "reposFiniTexte": "Vamos lá: hora da série seguinte.",
+      "seancePour": "Treino de {{prenom}}",
+      "export_grp": "Os meus dados",
+      "export_titre": "Exportar os meus treinos e o meu acompanhamento",
+      "export_aide": "Tabela CSV para partilhar ou guardar: treinos, peso, água, sono, humor, calorias.",
+      "export_seances": "Treinos",
+      "export_suivi": "Acompanhamento",
+      "export_date": "Data",
+      "export_seance": "Treino",
+      "export_duree": "Duração (min)",
+      "export_series": "Séries",
+      "export_volume": "Volume (kg)",
+      "export_poids": "Peso (kg)",
+      "export_eau": "Água (copos)",
+      "export_sommeil": "Sono (h)",
+      "export_humeur": "Humor (1 a 5)",
+      "export_kcal": "Calorias",
+      "export_faite": "Treino feito (min)"
     },
     "courses": {
       "byAisle": "Por corredor",
@@ -3841,7 +3888,10 @@
       "seancesN_other": "{{n}} treinos",
       "cm": "cm",
       "monSuiviDuJour": "O meu registo do dia",
-      "revenirAuJour": "Voltar para {{jour}}"
+      "revenirAuJour": "Voltar para {{jour}}",
+      "taperPoids": "Digitar o peso",
+      "toutLePlanMange": "Comi todo o plano do dia",
+      "commeHier": "Como ontem"
     },
     "demander": {
       "titre": "Perguntar",
@@ -3972,7 +4022,12 @@
       "reinitConfirmTexte": "O acompanhamento, a ficha de Muscu, o programa e os treinos de {{prenom}} serão apagados. As outras pessoas e o seu agregado não mudam. Esta ação é definitiva.",
       "reinitOk": "Repor",
       "reinitErreur": "Não foi possível repor. Tente novamente.",
-      "reinitNote": "Outra pessoa reposta deixa de ser acompanhada; pode adicioná-la novamente."
+      "reinitNote": "Outra pessoa reposta deixa de ser acompanhada; pode adicioná-la novamente.",
+      "finAboTitre": "A sua assinatura Pearl One terminou",
+      "finAboTexte": "O acompanhamento de {{prenoms}} está agora só de leitura. Pesagens, refeições, treinos, medidas e fotos continuam visíveis e guardados, nada é apagado.",
+      "finAboReactiver": "Para voltar a editar este acompanhamento, reative o Pearl One: tudo continua onde parou.",
+      "finAboBouton": "Reativar Pearl One",
+      "finAboCompris": "Entendi"
     },
     "viral": {
       "shareWeek": "Partilhar a minha semana",
@@ -4071,6 +4126,58 @@
       "info2": "O custo das suas refeições é o estimado para a semana. Pequenos-almoços e refeições livres não contam, as sobras sim.",
       "info3": "O total tem um limite de {{plafond}} por semana.",
       "infoNote": "É uma estimativa indicativa, não uma despesa medida."
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Semana recomposta",
+        "replaced": "Refeições substituídas",
+        "swapped": "Refeição substituída",
+        "action": "Desfazer"
+      },
+      "shared": {
+        "unsuitable": "Não adequado ao seu agregado: {{list}}",
+        "confirmTitle": "Antes de adicionar",
+        "confirmText": "Esta refeição não se adequa às alergias ou dietas do seu agregado ({{list}}). Adicionar mesmo assim?"
+      },
+      "discover": {
+        "easy": "Fácil"
+      },
+      "sub": {
+        "button": "Substituir",
+        "replaced": "Substituído",
+        "a11y": "Substituir {{name}}",
+        "title": "Substituir: {{name}}",
+        "text": "Equivalências comuns, quantidade recalculada para esta receita.",
+        "ratio": "{{pct}}% da quantidade",
+        "reset": "Voltar a: {{name}}"
+      },
+      "carnets": {
+        "button": "Coleções",
+        "title": "Coleções",
+        "all": "Todas",
+        "sheetTitle": "Adicionar a uma coleção",
+        "sheetText": "Organize os seus favoritos por ocasião.",
+        "placeholder": "Nova coleção, ex. Jantares com convidados",
+        "create": "Criar coleção",
+        "exists": "Esta coleção já existe.",
+        "full": "Número máximo de coleções atingido.",
+        "deleteTitle": "Eliminar a coleção?",
+        "deleteText": "A coleção «{{name}}» será eliminada. As receitas ficam nos seus favoritos.",
+        "delete": "Eliminar",
+        "deleteNamed": "Eliminar a coleção {{name}}"
+      },
+      "timer": {
+        "add": "+ Temporizador",
+        "label": "Temporizador {{min}} min",
+        "done": "Temporizador terminado",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Adicionar um minuto",
+        "remove": "Remover o temporizador",
+        "pickTitle": "Duração do temporizador",
+        "min": "{{n}} min",
+        "less": "Menos um minuto",
+        "more": "Mais um minuto"
+      }
     }
   },
   "counts": {
@@ -4336,5 +4443,72 @@
     "totalMacros": "{{prot}} g de proteínas, {{gluc}} g de hidratos de carbono, {{lip}} g de gordura",
     "tropLourde": "Esta foto é demasiado pesada (máximo 4 MB). Escolha uma mais leve.",
     "trouverRecettes": "Procurar receitas"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Artigo, loja, receita, exercício",
+    "annuler": "Cancelar",
+    "effacerSaisie": "Limpar pesquisa",
+    "sections": {
+      "produits": "Artigos",
+      "boutiques": "Lojas",
+      "recettes": "Receitas",
+      "exercices": "Exercícios"
+    },
+    "voirTout": "Ver tudo ({{n}})",
+    "retour": "Voltar aos resultados",
+    "recents": "Pesquisas recentes",
+    "effacerRecents": "Limpar tudo",
+    "retirerRecent": "Remover {{q}} das pesquisas recentes",
+    "videTitre": "Pesquise em toda a app",
+    "videTexte": "Artigos, lojas, receitas e exercícios numa só pesquisa.",
+    "aucunTitre": "Sem resultados",
+    "aucunTexte": "Nada corresponde a «{{q}}». Experimente outra palavra.",
+    "ajouter": "Adicionar {{nom}} à Minha lista",
+    "ajoute": "Adicionado à Minha lista",
+    "prixDes": "Desde {{prix}}",
+    "plusieursBoutiques": "Lojas: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Não foi possível adicionar",
+    "erreurPartagee": "Esta lista foi partilhada consigo: abra uma das suas listas para adicionar artigos.",
+    "erreurAutre": "Não foi possível adicionar o artigo. Tente novamente."
+  },
+  "listeAvancee": {
+    "habituels": "Habituais",
+    "ajouterNom": "Adicionar {{nom}}",
+    "parRayon": "Por corredor",
+    "rayonAutres": "Outros",
+    "cocher": "Comprado",
+    "decocher": "Por comprar",
+    "supprimer": "Eliminar",
+    "articleSupprime": "{{nom}} eliminado",
+    "annuler": "Anular",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Preço estimado da lista: {{prix}}",
+    "partageModifiable": "Lista partilhada · editável",
+    "partageRefuse": "Já não pode modificar esta lista.",
+    "diminuer": "Diminuir a quantidade",
+    "augmenter": "Aumentar a quantidade"
+  },
+  "accueil": {
+    "bonjour": "Bom dia",
+    "bonsoir": "Boa noite",
+    "rechercher": "Pesquisar uma receita, um produto, uma loja",
+    "commandeEnCours": "Encomenda em curso",
+    "suivre": "Acompanhar",
+    "ceMidi": "Almoço de hoje",
+    "ceSoir": "Jantar de hoje",
+    "voirMenu": "Ver a ementa",
+    "seanceDuJour": "Treino do dia",
+    "seanceEnCours": "Treino em curso",
+    "commencer": "Começar",
+    "reprendre": "Retomar",
+    "reprendreListe": "Voltar à minha lista",
+    "objectifs": "Objetivos do dia",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · água {{eau}} / {{eauCible}}",
+    "videTitre": "Bem-vindo",
+    "videTexte": "Por onde quer começar?",
+    "faireListe": "Fazer a minha lista",
+    "composerSemaine": "Planear a minha semana",
+    "commencerSeance": "Começar um treino"
   }
 }

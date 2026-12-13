@@ -8,7 +8,8 @@
     "shops": "Shops",
     "menus": "Menus",
     "acheter": "Shop",
-    "muscu": "Fitness"
+    "muscu": "Fitness",
+    "accueil": "Home"
   },
   "acheter": {
     "comparer": "Compare"
@@ -30,7 +31,12 @@
     "partager": "Share",
     "partageEconomie": "I'm saving up to {{montant}} on my groceries by comparing nearby shops with Pearl List.",
     "partageTexte": "I compare grocery prices in shops near me with Pearl List.",
-    "cagnotte": "Wallet: {{montant}}"
+    "cagnotte": "Wallet: {{montant}}",
+    "connexionTitre": "Unable to connect",
+    "connexionSous": "Check your internet connection and try again.",
+    "fraisIndisponibles": "Delivery fee unavailable",
+    "recalculerFrais": "Recalculate fees",
+    "prixMisAJour": "Price updated"
   },
   "listScreen": {
     "scan": "Scan",
@@ -134,7 +140,8 @@
     "supprimes_other": "{{count}} items deleted",
     "sectionAchetes": "Bought",
     "comparerSelection": "Compare selection",
-    "selectionAide": "Tap items to select"
+    "selectionAide": "Tap items to select",
+    "deleteItem_many": "selected items"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -241,7 +248,17 @@
     "noProductMatch": "No product found",
     "instructions": "Special instructions",
     "addComment": "Add a comment",
-    "parcourirRayons": "Browse aisles"
+    "parcourirRayons": "Browse aisles",
+    "openUntil": "Open · closes at {{time}}",
+    "openNow": "Open",
+    "closedUntil": "Closed · opens at {{time}}",
+    "closed": "Closed",
+    "distanceKm": "{{value}} km",
+    "distanceM": "{{value}} m",
+    "outOfZone": "Outside delivery area",
+    "nearMe": "Near me",
+    "openNowFilter": "Open now",
+    "searching": "Searching"
   },
   "common": {
     "euroSymbol": " €",
@@ -438,7 +455,9 @@
     "lienErreur": "Could not open this page. Please try again.",
     "photoEnvoiErreur": "The photo is kept on this phone but could not be sent to your account. Please try again later.",
     "groupeAchats": "My purchases",
-    "groupePlus": "More"
+    "groupePlus": "More",
+    "mealSportSettings": "Meal and workout settings",
+    "mealSportSettingsHint": "Household, meals, diets, reminders and training"
   },
   "auth": {
     "login": "Login",
@@ -736,7 +755,8 @@
     "walletToPay": "To pay",
     "walletToPayFrom": "To pay, from",
     "walletCoversAll": "Your wallet covers everything: your card won't be charged.",
-    "walletMinOrder": "Wallet usable on orders from {{amount}}"
+    "walletMinOrder": "Wallet usable on orders from {{amount}}",
+    "productsSelected_many": "products selected"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -1282,7 +1302,14 @@
       "shopBody": "Your shopping list is waiting in Menus.",
       "prepTitle": "For tomorrow's meal",
       "prepBody": "Tomorrow: {{recipes}}. If needed, remember to defrost or start a marinade this evening.",
-      "prepBodyPlain": "If needed, remember to defrost or start a marinade this evening for tomorrow's meal."
+      "prepBodyPlain": "If needed, remember to defrost or start a marinade this evening for tomorrow's meal.",
+      "seance": "Today's workout",
+      "seanceHint": "On training days, at {{heure}}, one hour before your usual workout.",
+      "seanceTitle": "Your workout today",
+      "seanceBody": "Workout planned at {{heure}}. Your program is waiting in Fitness.",
+      "pesee": "Morning weigh-in",
+      "peseeTitle": "Morning weigh-in",
+      "peseeBody": "Log today's weight in a few seconds."
     },
     "nav": {
       "week": "My week",
@@ -1496,7 +1523,10 @@
       "privacyLink": "Privacy policy",
       "rubriqueProches": "Family and sharing",
       "rubriqueCompte": "Account and sync",
-      "rubriqueDanger": "Danger zone"
+      "rubriqueDanger": "Danger zone",
+      "blocMeals": "My meals",
+      "blocReminders": "Reminders",
+      "blocData": "Data and privacy"
     },
     "swap": {
       "title": "Change this dish",
@@ -1531,7 +1561,8 @@
         "unknown_list": "This list no longer exists.",
         "corrupt": "Your list is unreadable. Nothing has been changed.",
         "empty": "There is nothing to add."
-      }
+      },
+      "ok_many": "{{count}} products added"
     },
     "week": {
       "title": "My week",
@@ -1605,7 +1636,11 @@
       "removeMealConfirm": "This meal becomes free. You can pick a recipe again at any time.",
       "mealMore": "More meal actions",
       "noSideIdea": "No side dish idea for this dish.",
-      "choisirPlat": "Pick a dish"
+      "choisirPlat": "Pick a dish",
+      "unsuitable_many": "{{count}} meals no longer suit your allergies or diets.",
+      "unsuitableAction_many": "Replace these meals",
+      "unsuitableConfirm_many": "{{count}} meals no longer suit your allergies or diets. Their ingredients would be added to your list.",
+      "persons_many": "{{count}} people"
     },
     "recipe": {
       "stepsOffline": "The steps of this recipe are not on your phone yet. Please connect to the internet, then try again.",
@@ -1667,7 +1702,8 @@
         "baguette": "Baguettes"
       },
       "more": "More actions",
-      "noSteps": "The steps for this recipe aren't available yet."
+      "noSteps": "The steps for this recipe aren't available yet.",
+      "servingsKids_many": "including {{count}} children"
     },
     "course": {
       "plat": "Main course",
@@ -1697,7 +1733,8 @@
       "for": "For {{count}} people",
       "for_one": "For {{count}} person",
       "for_other": "For {{count}} people",
-      "signature": "Composed with Pearl List"
+      "signature": "Composed with Pearl List",
+      "for_many": "For {{count}} people"
     },
     "units": {
       "g": "g",
@@ -1816,7 +1853,17 @@
       "pack_cubes_one": "{{count}} box of cubes",
       "pack_cubes_other": "{{count}} boxes of cubes",
       "unpriced": "Items without an estimated price, not counted in the total: {{count}}",
-      "missingRecipes": "Some recipes in the plan are no longer available."
+      "missingRecipes": "Some recipes in the plan are no longer available.",
+      "summary_many": "{{count}} items, about {{total}}",
+      "usedIn_many": "In {{count}} recipes",
+      "noun_clove_many": "{{amount}} cloves",
+      "noun_cube_many": "{{amount}} cubes",
+      "pack_head_many": "{{count}} heads",
+      "pack_box_many": "{{count}} boxes of {{size}}",
+      "pack_lot_many": "{{count}} packs of {{size}}",
+      "pack_roll_many": "{{count}} rolls",
+      "pack_slices_many": "{{count}} packs of slices",
+      "pack_cubes_many": "{{count}} boxes of cubes"
     },
     "aisles": {
       "fruits-legumes": "Fruit and vegetables",
@@ -1897,7 +1944,8 @@
       "usesUp_one": "Uses up {{count}} leftover.",
       "usesUp_other": "Uses up {{count}} leftovers.",
       "noneTitle": "No recipes found",
-      "noneText": "Add more ingredients."
+      "noneText": "Add more ingredients.",
+      "usesUp_many": "Uses up {{count}} leftovers."
     },
     "history": {
       "intro": "Weeks you have confirmed.",
@@ -2031,7 +2079,8 @@
         "chop": "Chop",
         "cut": "Cut",
         "prepare": "Prepare"
-      }
+      },
+      "total_many": "for {{count}} recipes, oven and hob included"
     },
     "shared": {
       "title": "My loved ones' week",
@@ -2135,7 +2184,8 @@
         "salt": "Salt",
         "source": "Source: Ciqual table, Anses",
         "energyValue": "{{kj}} kJ / {{kcal}} kcal"
-      }
+      },
+      "keepDays_many": "Leftovers keep for {{count}} days in the fridge, in a sealed container."
     },
     "likes": {
       "title": "What you like",
@@ -3488,7 +3538,26 @@
       "hero_nutritionTitle": "Today's nutrition",
       "hero_nutritionSub": "Calories, protein and meals",
       "set_grpPersons": "People you follow",
-      "set_addPersonSub": "Follow a loved one's training"
+      "set_addPersonSub": "Follow a loved one's training",
+      "reposFiniTitre": "Rest is over",
+      "reposFiniTexte": "Let's go: time for your next set.",
+      "seancePour": "{{prenom}}'s workout",
+      "export_grp": "My data",
+      "export_titre": "Export my workouts and tracking",
+      "export_aide": "CSV table to share or save: workouts, weight, water, sleep, mood, calories.",
+      "export_seances": "Workouts",
+      "export_suivi": "Tracking",
+      "export_date": "Date",
+      "export_seance": "Workout",
+      "export_duree": "Duration (min)",
+      "export_series": "Sets",
+      "export_volume": "Volume (kg)",
+      "export_poids": "Weight (kg)",
+      "export_eau": "Water (glasses)",
+      "export_sommeil": "Sleep (h)",
+      "export_humeur": "Mood (1 to 5)",
+      "export_kcal": "Calories",
+      "export_faite": "Workout done (min)"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3527,7 +3596,8 @@
       "auPanier": "{{count}} added to your cart",
       "rienAAcheter": "There are no ingredients to buy for now.",
       "reglages": "Settings",
-      "noteCourte": "Estimated prices (~), for guidance only"
+      "noteCourte": "Estimated prices (~), for guidance only",
+      "ingredients_many": "{{count}} ingredients"
     },
     "parcours": {
       "diet": {
@@ -3621,7 +3691,8 @@
         "moins-viande": "Eat less meat",
         "sans-superflu": "Avoid unnecessary purchases",
         "decouvrir": "Cook and discover recipes"
-      }
+      },
+      "recipes_many": "{{count}} recipes"
     },
     "accueil": {
       "hello": "Hello!",
@@ -3648,7 +3719,8 @@
       "modeDelivery": "Delivery",
       "promos": "{{count}} products on promotion found for your menu",
       "promos_one": "{{count}} product on promotion found for your menu",
-      "promos_other": "{{count}} products on promotion found for your menu"
+      "promos_other": "{{count}} products on promotion found for your menu",
+      "promos_many": "{{count}} products on promotion found for your menu"
     },
     "avis": {
       "titre": "Reviews",
@@ -3678,7 +3750,9 @@
       "nombreNotes_other": "{{count}} ratings",
       "etoiles": "{{count}} stars",
       "etoiles_one": "{{count}} star",
-      "etoiles_other": "{{count}} stars"
+      "etoiles_other": "{{count}} stars",
+      "nombreNotes_many": "{{count}} ratings",
+      "etoiles_many": "{{count}} stars"
     },
     "suivi": {
       "aujourdhui": "Today",
@@ -3812,7 +3886,10 @@
       "seancesN_other": "{{n}} workouts",
       "cm": "cm",
       "monSuiviDuJour": "My daily tracking",
-      "revenirAuJour": "Back to {{jour}}"
+      "revenirAuJour": "Back to {{jour}}",
+      "taperPoids": "Type your weight",
+      "toutLePlanMange": "Ate the whole day's plan",
+      "commeHier": "Same as yesterday"
     },
     "demander": {
       "titre": "Ask",
@@ -3943,7 +4020,12 @@
       "reinitConfirmTexte": "The tracking, Muscu profile, program and sessions of {{prenom}} will be erased. The other people and your household are not affected. This cannot be undone.",
       "reinitOk": "Reset",
       "reinitErreur": "The reset could not be completed. Please try again.",
-      "reinitNote": "Once reset, another person is no longer tracked; you can add them again."
+      "reinitNote": "Once reset, another person is no longer tracked; you can add them again.",
+      "finAboTitre": "Your Pearl One subscription has ended",
+      "finAboTexte": "{{prenoms}}'s tracking is now read only. Weigh-ins, meals, workouts, measurements and photos stay visible and saved, nothing is deleted.",
+      "finAboReactiver": "To edit this tracking again, reactivate Pearl One: everything picks up where you left off.",
+      "finAboBouton": "Reactivate Pearl One",
+      "finAboCompris": "Got it"
     },
     "viral": {
       "shareWeek": "Share my week",
@@ -4016,7 +4098,9 @@
       },
       "parJour": "{{n}}/day",
       "comparerN_one": "Compare the {{count}} plans",
-      "comparerN_other": "Compare the {{count}} plans"
+      "comparerN_other": "Compare the {{count}} plans",
+      "dureeAns_many": "{{count}} years",
+      "dureeMois_many": "{{count}} months"
     },
     "ceSoir": {
       "title": "Tonight",
@@ -4039,6 +4123,58 @@
       "info2": "Your meal cost is the one estimated for the week. Breakfasts and free meals don't count, leftovers do.",
       "info3": "The total is capped at {{plafond}} per week.",
       "infoNote": "This is an indicative estimate, not a measured expense."
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "Week rebuilt",
+        "replaced": "Meals replaced",
+        "swapped": "Meal replaced",
+        "action": "Undo"
+      },
+      "shared": {
+        "unsuitable": "Not suitable for your household: {{list}}",
+        "confirmTitle": "Before adding",
+        "confirmText": "This meal doesn't suit your household's allergies or diets ({{list}}). Add it anyway?"
+      },
+      "discover": {
+        "easy": "Easy"
+      },
+      "sub": {
+        "button": "Replace",
+        "replaced": "Replaced",
+        "a11y": "Replace {{name}}",
+        "title": "Replace: {{name}}",
+        "text": "Common swaps, quantity recalculated for this recipe.",
+        "ratio": "{{pct}}% of the quantity",
+        "reset": "Back to: {{name}}"
+      },
+      "carnets": {
+        "button": "Collections",
+        "title": "Collections",
+        "all": "All",
+        "sheetTitle": "Add to a collection",
+        "sheetText": "Sort your favourites by occasion.",
+        "placeholder": "New collection, e.g. Dinner guests",
+        "create": "Create collection",
+        "exists": "This collection already exists.",
+        "full": "Maximum number of collections reached.",
+        "deleteTitle": "Delete collection?",
+        "deleteText": "The collection \"{{name}}\" will be deleted. The recipes stay in your favourites.",
+        "delete": "Delete",
+        "deleteNamed": "Delete collection {{name}}"
+      },
+      "timer": {
+        "add": "+ Timer",
+        "label": "Timer {{min}} min",
+        "done": "Timer finished",
+        "plusOne": "+1 min",
+        "plusOneA11y": "Add one minute",
+        "remove": "Remove timer",
+        "pickTitle": "Timer length",
+        "min": "{{n}} min",
+        "less": "One minute less",
+        "more": "One minute more"
+      }
     }
   },
   "counts": {
@@ -4074,7 +4210,18 @@
     "addedToCart_other": "{{count}} products added to cart",
     "pendingRequests": "{{count}} pending requests",
     "pendingRequests_one": "{{count}} pending request",
-    "pendingRequests_other": "{{count}} pending requests"
+    "pendingRequests_other": "{{count}} pending requests",
+    "products_many": "{{count}} products",
+    "items_many": "{{count}} items",
+    "shops_many": "{{count}} shops",
+    "shopUnit_many": "shops",
+    "productsSelected_many": "{{count}} products selected",
+    "itemsSelected_many": "{{count}} items selected",
+    "listSelected_many": "{{count}} selected items",
+    "notFound_many": "{{count}} products not found in shops",
+    "duplicates_many": "{{count}} duplicate products",
+    "addedToCart_many": "{{count}} products added to cart",
+    "pendingRequests_many": "{{count}} pending requests"
   },
   "notifications": {
     "channelOrders": "Orders and deliveries"
@@ -4293,5 +4440,72 @@
     "totalMacros": "{{prot}} g protein, {{gluc}} g carbohydrates, {{lip}} g fat",
     "tropLourde": "This photo is too large (4 MB maximum). Choose a smaller one.",
     "trouverRecettes": "Find recipes"
+  },
+  "rechercheGlobale": {
+    "placeholder": "Item, shop, recipe, exercise",
+    "annuler": "Cancel",
+    "effacerSaisie": "Clear search",
+    "sections": {
+      "produits": "Items",
+      "boutiques": "Shops",
+      "recettes": "Recipes",
+      "exercices": "Exercises"
+    },
+    "voirTout": "See all ({{n}})",
+    "retour": "Back to results",
+    "recents": "Recent searches",
+    "effacerRecents": "Clear all",
+    "retirerRecent": "Remove {{q}} from recent searches",
+    "videTitre": "Search the whole app",
+    "videTexte": "Items, shops, recipes and exercises in a single search.",
+    "aucunTitre": "No results",
+    "aucunTexte": "Nothing matches \"{{q}}\". Try another word.",
+    "ajouter": "Add {{nom}} to My list",
+    "ajoute": "Added to My list",
+    "prixDes": "From {{prix}}",
+    "plusieursBoutiques": "Shops: {{n}}",
+    "minutes": "{{n}} min",
+    "erreurTitre": "Could not add",
+    "erreurPartagee": "This list is shared with you: open one of your own lists to add items.",
+    "erreurAutre": "The item could not be added. Please try again."
+  },
+  "listeAvancee": {
+    "habituels": "Usuals",
+    "ajouterNom": "Add {{nom}}",
+    "parRayon": "By aisle",
+    "rayonAutres": "Other",
+    "cocher": "Bought",
+    "decocher": "To buy",
+    "supprimer": "Delete",
+    "articleSupprime": "{{nom}} deleted",
+    "annuler": "Undo",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "Estimated list price: {{prix}}",
+    "partageModifiable": "Shared list · editable",
+    "partageRefuse": "You can no longer edit this list.",
+    "diminuer": "Decrease quantity",
+    "augmenter": "Increase quantity"
+  },
+  "accueil": {
+    "bonjour": "Good morning",
+    "bonsoir": "Good evening",
+    "rechercher": "Search for a recipe, a product, a shop",
+    "commandeEnCours": "Order in progress",
+    "suivre": "Track",
+    "ceMidi": "Lunch today",
+    "ceSoir": "Dinner tonight",
+    "voirMenu": "See the menu",
+    "seanceDuJour": "Today's workout",
+    "seanceEnCours": "Workout in progress",
+    "commencer": "Start",
+    "reprendre": "Resume",
+    "reprendreListe": "Back to my list",
+    "objectifs": "Today's goals",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · water {{eau}} / {{eauCible}}",
+    "videTitre": "Welcome",
+    "videTexte": "Where would you like to start?",
+    "faireListe": "Make my list",
+    "composerSemaine": "Plan my week",
+    "commencerSeance": "Start a workout"
   }
 }

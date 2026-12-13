@@ -178,6 +178,7 @@ const prodStyles = creerStyles(() => ({
   dupChoixOn: { borderColor: MARCHE.noir, backgroundColor: MARCHE.noir },
   dupChoixTxt: { ...TYPO.boutonPetit, color: THEME.muted },
   dupChoixTxtOn: { color: MARCHE.blanc },
+  ctaReessayer: { alignSelf: 'stretch', marginHorizontal: 0, marginTop: 24, paddingHorizontal: 24 },
 }));
 
 // integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
@@ -276,11 +277,15 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   // Dernière liste connue affichée tout de suite (mémoire, sinon téléphone) ;
   // le réseau la met à jour ensuite, sans rond d'attente.
   const [realShops,setRealShops]=React.useState(()=>{ const d=peekShops('product_purchase'); return Array.isArray(d)&&d.length?d:null; });
+  // Échec réseau (boutiques introuvables sans copie locale, ou calcul en erreur) : « Connexion
+  // impossible » + « Réessayer », distinct de « rien trouvé ».
+  const [echecBoutiques,setEchecBoutiques]=React.useState(false);
+  const [echecCalcul,setEchecCalcul]=React.useState(false);
   React.useEffect(()=>{ let a=true; (async()=>{
     const local=await hydrateShops('product_purchase');
     if(a&&local) setRealShops(prev=>prev||local);
     try{ const d=await loadShops('product_purchase'); if(a&&(d.length||!local)) setRealShops(d); }
-    catch(e){ if(a&&!local) setRealShops([]); }
+    catch(e){ if(a&&!local){ setEchecBoutiques(true); setRealShops([]); } }
   })(); return ()=>{a=false}; },[]);
 
 
@@ -344,7 +349,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   }, []);
 
   const [showingDefaults, setShowingDefaults] = React.useState(false);
-  const [cartPushed, setCartPushed] = React.useState(false); // true after adding to cart = block refresh
+  const [cartPushed, setCartPushed] = React.useState(false);
 
   // Chaîne brute de KEY_SELECTED lue au dernier chargement (undefined = jamais lue)
   // et boutiques utilisées : au retour sur l'écran, on ne recharge que si elles ont
@@ -718,6 +723,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     if (cartPushed) { setLoading(false); return; }
     realShopsVusRef.current = realShops;
     setLoading(true);
+    setEchecCalcul(false);
     let relance=false; // boutiques enrichies : un nouveau calcul suit tout de suite, l'attente continue
     try{
       const tous=await loadSelected();
@@ -783,9 +789,21 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       });
       setPopupSelectedItems(picked);
       setCheckedShops(csAuto);
-    }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); setComparaison(ANALYSE_VIDE); }
+    }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); setComparaison(ANALYSE_VIDE); setEchecCalcul(true); }
     finally{ if(!relance) setLoading(false); }
   },[mode,strat,realShops,enSection]);
+
+  // « Réessayer » : recharge les boutiques si elles avaient échoué (le nouveau tableau relance
+  // le calcul), sinon relance directement le calcul.
+  const reessayer=React.useCallback(async()=>{
+    if (!echecBoutiques) { refresh(); return; }
+    setLoading(true);
+    try{
+      const d=await loadShops('product_purchase',{force:true});
+      setEchecBoutiques(false);
+      setRealShops(Array.isArray(d)?d:[]);
+    }catch(_e){ setLoading(false); }
+  },[echecBoutiques,refresh]);
 
   React.useEffect(()=>{ refresh(); },[refresh]);
   // Panier modifié (ajout, retrait, quantité) : nouveau calcul seulement si la
@@ -1395,7 +1413,16 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             <SqueletteComparer />
           ) : (
           <View style={prodStyles.empty}>
-            {unmatchedNames.length > 0 ? (
+            {(echecBoutiques || echecCalcul) ? (
+              <>
+                <TexteEquilibre style={prodStyles.emptyTitle}>{t('achats.connexionTitre')}</TexteEquilibre>
+                <TexteEquilibre style={prodStyles.emptyHint}>{t('achats.connexionSous')}</TexteEquilibre>
+                <TouchableOpacity activeOpacity={0.9} onPress={reessayer} style={[prodStyles.cta, prodStyles.ctaReessayer]}
+                  accessibilityRole="button" accessibilityLabel={t('common.reessayer')}>
+                  <Text style={[prodStyles.ctaTxt, { marginLeft: 0 }]} numberOfLines={1}>{t('common.reessayer')}</Text>
+                </TouchableOpacity>
+              </>
+            ) : unmatchedNames.length > 0 ? (
               <>
                 <TexteEquilibre style={prodStyles.emptyTitle}>{t('productsScreen.noMatchTitle', 'Aucun produit trouvé\npour votre liste')}</TexteEquilibre>
                 <TexteEquilibre style={prodStyles.emptyHint}>{t('productsScreen.noMatchSub', 'Ces boutiques ne vendent pas ces articles. Vérifiez les noms ou parcourez les Boutiques.')}</TexteEquilibre>

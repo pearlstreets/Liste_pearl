@@ -8,7 +8,8 @@
     "shops": "ร้านค้า",
     "menus": "เมนู",
     "acheter": "ซื้อ",
-    "muscu": "ฟิตเนส"
+    "muscu": "ฟิตเนส",
+    "accueil": "หน้าแรก"
   },
   "acheter": {
     "comparer": "เปรียบเทียบ"
@@ -30,7 +31,12 @@
     "partager": "แชร์",
     "partageEconomie": "ฉันประหยัดค่าซื้อของได้ถึง {{montant}} ด้วยการเทียบร้านใกล้บ้านกับ Pearl List",
     "partageTexte": "ฉันเทียบราคาของที่ต้องซื้อในร้านใกล้บ้านด้วย Pearl List",
-    "cagnotte": "ยอดเงินสะสม: {{montant}}"
+    "cagnotte": "ยอดเงินสะสม: {{montant}}",
+    "connexionTitre": "ไม่สามารถเชื่อมต่อได้",
+    "connexionSous": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
+    "fraisIndisponibles": "ไม่สามารถคำนวณค่าจัดส่งได้",
+    "recalculerFrais": "คำนวณค่าธรรมเนียมใหม่",
+    "prixMisAJour": "อัปเดตราคาแล้ว"
   },
   "listScreen": {
     "scan": "สแกน",
@@ -133,7 +139,9 @@
     "supprimes_other": "ลบ {{count}} รายการแล้ว",
     "sectionAchetes": "ซื้อแล้ว",
     "comparerSelection": "เปรียบเทียบที่เลือก",
-    "selectionAide": "แตะรายการเพื่อเลือก"
+    "selectionAide": "แตะรายการเพื่อเลือก",
+    "deleteItem_one": "รายการที่เลือก",
+    "deleteItem_many": "รายการที่เลือก"
   },
   "productsScreen": {
     "clickAndCollect": "คลิกและรับสินค้า",
@@ -240,7 +248,17 @@
     "noProductMatch": "ไม่พบสินค้า",
     "instructions": "คำแนะนำพิเศษ",
     "addComment": "เพิ่มความคิดเห็น",
-    "parcourirRayons": "เลือกดูตามแผนก"
+    "parcourirRayons": "เลือกดูตามแผนก",
+    "openUntil": "เปิดอยู่ · ปิด {{time}} น.",
+    "openNow": "เปิดอยู่",
+    "closedUntil": "ปิดแล้ว · เปิด {{time}} น.",
+    "closed": "ปิดแล้ว",
+    "distanceKm": "{{value}} กม.",
+    "distanceM": "{{value}} ม.",
+    "outOfZone": "นอกพื้นที่จัดส่ง",
+    "nearMe": "ใกล้ฉัน",
+    "openNowFilter": "เปิดอยู่ตอนนี้",
+    "searching": "กำลังค้นหา"
   },
   "common": {
     "euroSymbol": " €",
@@ -437,7 +455,9 @@
     "lienErreur": "ไม่สามารถเปิดหน้านี้ได้ โปรดลองอีกครั้ง",
     "photoEnvoiErreur": "รูปภาพถูกเก็บไว้ในโทรศัพท์นี้ แต่ไม่สามารถส่งไปยังบัญชีของคุณได้ โปรดลองอีกครั้งภายหลัง",
     "groupeAchats": "การซื้อของฉัน",
-    "groupePlus": "เพิ่มเติม"
+    "groupePlus": "เพิ่มเติม",
+    "mealSportSettings": "การตั้งค่ามื้ออาหารและการออกกำลังกาย",
+    "mealSportSettingsHint": "ครัวเรือน มื้ออาหาร รูปแบบการกิน การแจ้งเตือน และการฝึก"
   },
   "auth": {
     "login": "เข้าสู่ระบบ",
@@ -734,7 +754,9 @@
     "walletToPay": "ยอดที่ต้องชำระ",
     "walletToPayFrom": "ยอดที่ต้องชำระ เริ่มต้นที่",
     "walletCoversAll": "ยอดเงินของคุณครอบคลุมทั้งหมด จะไม่มีการตัดเงินจากบัตร",
-    "walletMinOrder": "ใช้ยอดเงินได้เมื่อสั่งซื้อตั้งแต่ {{amount}}"
+    "walletMinOrder": "ใช้ยอดเงินได้เมื่อสั่งซื้อตั้งแต่ {{amount}}",
+    "productsSelected_one": "สินค้าที่เลือก",
+    "productsSelected_many": "สินค้าที่เลือก"
   },
   "orderStatus": {
     "confirmed": "ยืนยันคำสั่งซื้อแล้ว",
@@ -1280,7 +1302,14 @@
       "shopBody": "ดูรายการซื้อของได้ในเมนู",
       "prepTitle": "สำหรับมื้ออาหารพรุ่งนี้",
       "prepBody": "พรุ่งนี้: {{recipes}} หากจำเป็น อย่าลืมละลายน้ำแข็งหรือเตรียมหมักอาหารในเย็นนี้",
-      "prepBodyPlain": "หากจำเป็น อย่าลืมละลายน้ำแข็งหรือเตรียมหมักอาหารในเย็นนี้สำหรับมื้ออาหารพรุ่งนี้"
+      "prepBodyPlain": "หากจำเป็น อย่าลืมละลายน้ำแข็งหรือเตรียมหมักอาหารในเย็นนี้สำหรับมื้ออาหารพรุ่งนี้",
+      "seance": "การฝึกวันนี้",
+      "seanceHint": "ในวันฝึก เวลา {{heure}} ก่อนการฝึกตามปกติหนึ่งชั่วโมง",
+      "seanceTitle": "การฝึกของคุณวันนี้",
+      "seanceBody": "มีการฝึกเวลา {{heure}} โปรแกรมของคุณรออยู่ในหมวดฟิตเนส",
+      "pesee": "ชั่งน้ำหนักตอนเช้า",
+      "peseeTitle": "ชั่งน้ำหนักตอนเช้า",
+      "peseeBody": "บันทึกน้ำหนักวันนี้ได้ในไม่กี่วินาที"
     },
     "nav": {
       "week": "สัปดาห์ของคุณ",
@@ -1494,7 +1523,10 @@
       "privacyLink": "นโยบายความเป็นส่วนตัว",
       "rubriqueProches": "คนใกล้ชิดและการแชร์",
       "rubriqueCompte": "บัญชีและการซิงค์",
-      "rubriqueDanger": "โซนอันตราย"
+      "rubriqueDanger": "โซนอันตราย",
+      "blocMeals": "มื้ออาหารของฉัน",
+      "blocReminders": "การแจ้งเตือน",
+      "blocData": "ข้อมูลและความเป็นส่วนตัว"
     },
     "swap": {
       "title": "เปลี่ยนเมนูนี้",
@@ -1527,7 +1559,10 @@
         "unknown_list": "รายการนี้ไม่มีอยู่แล้ว",
         "corrupt": "ไม่สามารถอ่านรายการของคุณได้ รายการไม่ถูกเปลี่ยนแปลง",
         "empty": "ไม่มีอะไรให้เพิ่ม"
-      }
+      },
+      "ok_one": "เพิ่มผลิตภัณฑ์ {{count}} รายการแล้ว",
+      "ok_many": "เพิ่มผลิตภัณฑ์ {{count}} รายการแล้ว",
+      "ok_other": "เพิ่มผลิตภัณฑ์ {{count}} รายการแล้ว"
     },
     "week": {
       "title": "สัปดาห์ของคุณ",
@@ -1593,7 +1628,19 @@
       "removeMealConfirm": "มื้อนี้จะเป็นมื้ออิสระ คุณเลือกสูตรอาหารได้อีกครั้งทุกเมื่อ",
       "mealMore": "การทำงานอื่นของมื้อนี้",
       "noSideIdea": "ไม่มีไอเดียเครื่องเคียงสำหรับเมนูนี้",
-      "choisirPlat": "เลือกเมนู"
+      "choisirPlat": "เลือกเมนู",
+      "unsuitable_one": "{{count}} มื้อไม่เหมาะกับอาการแพ้หรือข้อจำกัดด้านอาหารของคุณแล้ว",
+      "unsuitable_many": "{{count}} มื้อไม่เหมาะกับอาการแพ้หรือข้อจำกัดด้านอาหารของคุณแล้ว",
+      "unsuitable_other": "{{count}} มื้อไม่เหมาะกับอาการแพ้หรือข้อจำกัดด้านอาหารของคุณแล้ว",
+      "unsuitableAction_one": "เปลี่ยนมื้อเหล่านี้",
+      "unsuitableAction_many": "เปลี่ยนมื้อเหล่านี้",
+      "unsuitableAction_other": "เปลี่ยนมื้อเหล่านี้",
+      "unsuitableConfirm_one": "{{count}} มื้อไม่เหมาะกับอาการแพ้หรือข้อจำกัดด้านอาหารของคุณแล้ว ส่วนผสมของมื้อเหล่านี้จะถูกเพิ่มลงในรายการของคุณ",
+      "unsuitableConfirm_many": "{{count}} มื้อไม่เหมาะกับอาการแพ้หรือข้อจำกัดด้านอาหารของคุณแล้ว ส่วนผสมของมื้อเหล่านี้จะถูกเพิ่มลงในรายการของคุณ",
+      "unsuitableConfirm_other": "{{count}} มื้อไม่เหมาะกับอาการแพ้หรือข้อจำกัดด้านอาหารของคุณแล้ว ส่วนผสมของมื้อเหล่านี้จะถูกเพิ่มลงในรายการของคุณ",
+      "persons_one": "{{count}} ท่าน",
+      "persons_many": "{{count}} ท่าน",
+      "persons_other": "{{count}} ท่าน"
     },
     "recipe": {
       "stepsOffline": "ขั้นตอนของสูตรนี้ยังไม่มีในโทรศัพท์ของคุณ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
@@ -1651,7 +1698,10 @@
         "baguette": "บาแก็ตต์"
       },
       "more": "การดำเนินการเพิ่มเติม",
-      "noSteps": "ยังไม่มีขั้นตอนสำหรับสูตรนี้"
+      "noSteps": "ยังไม่มีขั้นตอนสำหรับสูตรนี้",
+      "servingsKids_one": "รวมเด็ก {{count}} คน",
+      "servingsKids_many": "รวมเด็ก {{count}} คน",
+      "servingsKids_other": "รวมเด็ก {{count}} คน"
     },
     "course": {
       "plat": "จานหลัก",
@@ -1679,7 +1729,10 @@
     },
     "share": {
       "for": "สำหรับ {{count}} ท่าน",
-      "signature": "จัดโดย Pearl List"
+      "signature": "จัดโดย Pearl List",
+      "for_one": "สำหรับ {{count}} ท่าน",
+      "for_many": "สำหรับ {{count}} ท่าน",
+      "for_other": "สำหรับ {{count}} ท่าน"
     },
     "units": {
       "g": "ก.",
@@ -1786,7 +1839,29 @@
       "pack_slices_other": "{{count}} แพ็กแผ่นบาง",
       "pack_cubes_other": "{{count}} กล่องก้อน",
       "unpriced": "สินค้าที่ไม่มีราคาประมาณ ไม่รวมในยอดรวม: {{count}}",
-      "missingRecipes": "สูตรอาหารบางรายการในแผนไม่พร้อมใช้งานแล้ว"
+      "missingRecipes": "สูตรอาหารบางรายการในแผนไม่พร้อมใช้งานแล้ว",
+      "summary_one": "{{count}} รายการ, ประมาณ {{total}}",
+      "summary_many": "{{count}} รายการ, ประมาณ {{total}}",
+      "summary_other": "{{count}} รายการ, ประมาณ {{total}}",
+      "usedIn_one": "ใช้ใน {{count}} สูตร",
+      "usedIn_many": "ใช้ใน {{count}} สูตร",
+      "usedIn_other": "ใช้ใน {{count}} สูตร",
+      "noun_clove_one": "{{amount}} กลีบ",
+      "noun_clove_many": "{{amount}} กลีบ",
+      "noun_cube_one": "{{amount}} ก้อน",
+      "noun_cube_many": "{{amount}} ก้อน",
+      "pack_head_one": "{{count}} หัว",
+      "pack_head_many": "{{count}} หัว",
+      "pack_box_one": "{{count}} กล่อง (กล่องละ {{size}})",
+      "pack_box_many": "{{count}} กล่อง (กล่องละ {{size}})",
+      "pack_lot_one": "{{count}} แพ็ก (แพ็กละ {{size}})",
+      "pack_lot_many": "{{count}} แพ็ก (แพ็กละ {{size}})",
+      "pack_roll_one": "{{count}} ม้วน",
+      "pack_roll_many": "{{count}} ม้วน",
+      "pack_slices_one": "{{count}} แพ็กแผ่นบาง",
+      "pack_slices_many": "{{count}} แพ็กแผ่นบาง",
+      "pack_cubes_one": "{{count}} กล่องก้อน",
+      "pack_cubes_many": "{{count}} กล่องก้อน"
     },
     "aisles": {
       "fruits-legumes": "ผักและผลไม้",
@@ -1865,7 +1940,10 @@
       "missing": "ขาด : {{list}}",
       "usesUp": "ใช้ของเหลือ {{count}} อย่าง",
       "noneTitle": "ไม่พบสูตรอาหาร",
-      "noneText": "กรุณาเพิ่มวัตถุดิบอื่น"
+      "noneText": "กรุณาเพิ่มวัตถุดิบอื่น",
+      "usesUp_one": "ใช้ของเหลือ {{count}} อย่าง",
+      "usesUp_many": "ใช้ของเหลือ {{count}} อย่าง",
+      "usesUp_other": "ใช้ของเหลือ {{count}} อย่าง"
     },
     "history": {
       "intro": "สัปดาห์ที่คุณได้บันทึกไว้",
@@ -1883,7 +1961,9 @@
       "coverItem": "สินค้า {{count}}/{{total}}: {{price}}",
       "recipeTitle": "วัตถุดิบที่มีที่ Pearl Streets",
       "freeCta": "สั่งหรือจองที่ Pearl Streets",
-      "trouves_other": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}"
+      "trouves_other": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}",
+      "line_one": "{{count}} ร้านค้า เริ่มต้น {{price}}",
+      "summary_one": "ราคาจริงที่ถูกที่สุดที่ Pearl Streets: {{total}} (พบสินค้า: {{count}})"
     },
     "myRecipes": {
       "add": "เพิ่มสูตรอาหาร",
@@ -1992,7 +2072,10 @@
         "chop": "สับ",
         "cut": "หั่น",
         "prepare": "เตรียม"
-      }
+      },
+      "total_one": "สำหรับ {{count}} สูตร รวมเตาอบและเตาแล้ว",
+      "total_many": "สำหรับ {{count}} สูตร รวมเตาอบและเตาแล้ว",
+      "total_other": "สำหรับ {{count}} สูตร รวมเตาอบและเตาแล้ว"
     },
     "shared": {
       "title": "สัปดาห์ของคนใกล้ชิด",
@@ -2095,7 +2178,9 @@
         "salt": "เกลือ",
         "source": "ที่มา: ตาราง Ciqual, Anses",
         "energyValue": "{{kj}} กิโลจูล / {{kcal}} แคลอรี"
-      }
+      },
+      "keepDays_one": "ของเหลือเก็บในตู้เย็นได้ {{count}} วัน ในกล่องปิดสนิท",
+      "keepDays_many": "ของเหลือเก็บในตู้เย็นได้ {{count}} วัน ในกล่องปิดสนิท"
     },
     "likes": {
       "title": "สิ่งที่คุณชอบ",
@@ -3425,7 +3510,49 @@
       "hero_nutritionTitle": "โภชนาการวันนี้",
       "hero_nutritionSub": "แคลอรี โปรตีน และมื้ออาหาร",
       "set_grpPersons": "คนที่ติดตาม",
-      "set_addPersonSub": "ติดตามการฝึกของคนใกล้ชิด"
+      "set_addPersonSub": "ติดตามการฝึกของคนใกล้ชิด",
+      "weeks_one": "{{count}} สัปดาห์",
+      "recipeMeta_one": "{{n}} ที่ {{kcal}} kcal โปรตีน {{p}} ก.",
+      "hub_perWeek_one": "{{count}} เซสชันต่อสัปดาห์",
+      "td_exercises_one": "{{count}} ท่า",
+      "td_more_one": "และอีก {{count}} ท่า",
+      "td_streak_one": "สัปดาห์ติดต่อกัน",
+      "wk_finish_confirm_text_one": "ยังมี {{count}} เซตที่ไม่ได้ยืนยัน และจะไม่ถูกบันทึก",
+      "pg_perWeek_one": "{{count}} เซสชันต่อสัปดาห์",
+      "pg_exercises_one": "{{count}} ท่า",
+      "pr_sessionsWord_one": "เซสชัน",
+      "pr_weekLeft_one": "อีก {{count}} เซสชันก็ถึงเป้าหมายของคุณ",
+      "pr_streak_one": "สัปดาห์ติดต่อกัน",
+      "pr_sets_one": "{{count}} เซต",
+      "ed_sessions_one": "เซสชัน",
+      "pf2_itemsN_one": "อุปกรณ์ {{count}} ชิ้น",
+      "pf2_preview_db_one": "ด้วยดัมเบลของคุณ: {{min}} ถึง {{max}} กก. (เลือกน้ำหนักได้ {{count}} แบบ)",
+      "pf2_preview_bar_one": "ด้วยบาร์เบลของคุณ: {{min}} ถึง {{max}} กก. (เลือกน้ำหนักได้ {{count}} แบบ)",
+      "pf2_preview_kb_one": "ด้วยเคตเทิลเบลของคุณ: {{min}} ถึง {{max}} กก. (เลือกน้ำหนักได้ {{count}} แบบ)",
+      "pf2_daysCount_one": "สัปดาห์ละ {{count}} ครั้ง",
+      "av_hub_weekSum_one": "{{count}} เซสชัน เวลา {{h}}",
+      "av_today_exercisesWord_one": "ท่า",
+      "av_wk_record_one": "ทำลายสถิติ {{count}} รายการ",
+      "av_st_weeksUnit_one": "สัปดาห์",
+      "reposFiniTitre": "หมดเวลาพัก",
+      "reposFiniTexte": "ไปต่อกัน: ถึงเวลาเซ็ตถัดไป",
+      "seancePour": "การฝึกของ {{prenom}}",
+      "export_grp": "ข้อมูลของฉัน",
+      "export_titre": "ส่งออกการฝึกและการติดตามของฉัน",
+      "export_aide": "ตาราง CSV สำหรับแชร์หรือบันทึก: การฝึก น้ำหนัก น้ำดื่ม การนอน อารมณ์ แคลอรี",
+      "export_seances": "การฝึก",
+      "export_suivi": "การติดตาม",
+      "export_date": "วันที่",
+      "export_seance": "การฝึก",
+      "export_duree": "ระยะเวลา (นาที)",
+      "export_series": "เซ็ต",
+      "export_volume": "ปริมาณรวม (กก.)",
+      "export_poids": "น้ำหนัก (กก.)",
+      "export_eau": "น้ำ (แก้ว)",
+      "export_sommeil": "การนอน (ชม.)",
+      "export_humeur": "อารมณ์ (1 ถึง 5)",
+      "export_kcal": "แคลอรี",
+      "export_faite": "ฝึกแล้ว (นาที)"
     },
     "courses": {
       "byAisle": "ตามแผนก",
@@ -3462,7 +3589,10 @@
       "auPanier": "เพิ่มลงตะกร้าแล้ว {{count}} รายการ",
       "rienAAcheter": "ขณะนี้ยังไม่มีวัตถุดิบที่ต้องซื้อ",
       "reglages": "การตั้งค่า",
-      "noteCourte": "ราคาประมาณ (~) เพื่อเป็นแนวทางเท่านั้น"
+      "noteCourte": "ราคาประมาณ (~) เพื่อเป็นแนวทางเท่านั้น",
+      "ingredients_one": "วัตถุดิบ {{count}} รายการ",
+      "ingredients_many": "วัตถุดิบ {{count}} รายการ",
+      "ingredients_other": "วัตถุดิบ {{count}} รายการ"
     },
     "parcours": {
       "diet": {
@@ -3554,7 +3684,10 @@
         "moins-viande": "กินเนื้อสัตว์ให้น้อยลง",
         "sans-superflu": "หลีกเลี่ยงการซื้อของที่ไม่จำเป็น",
         "decouvrir": "ทำอาหารและค้นพบสูตรใหม่"
-      }
+      },
+      "recipes_one": "{{count}} สูตร",
+      "recipes_many": "{{count}} สูตร",
+      "recipes_other": "{{count}} สูตร"
     },
     "accueil": {
       "hello": "สวัสดีค่ะ!",
@@ -3580,7 +3713,9 @@
       "modePickup": "รับที่ร้าน",
       "modeDelivery": "จัดส่ง",
       "promos": "พบสินค้าลดราคา {{count}} รายการสำหรับเมนูของคุณ",
-      "promos_other": "พบสินค้าลดราคา {{count}} รายการสำหรับเมนูของคุณ"
+      "promos_other": "พบสินค้าลดราคา {{count}} รายการสำหรับเมนูของคุณ",
+      "promos_one": "พบสินค้าลดราคา {{count}} รายการสำหรับเมนูของคุณ",
+      "promos_many": "พบสินค้าลดราคา {{count}} รายการสำหรับเมนูของคุณ"
     },
     "avis": {
       "titre": "รีวิว",
@@ -3608,7 +3743,11 @@
       "nombreNotes": "{{count}} คะแนน",
       "nombreNotes_other": "{{count}} คะแนน",
       "etoiles": "{{count}} ดาว",
-      "etoiles_other": "{{count}} ดาว"
+      "etoiles_other": "{{count}} ดาว",
+      "nombreNotes_one": "{{count}} คะแนน",
+      "nombreNotes_many": "{{count}} คะแนน",
+      "etoiles_one": "{{count}} ดาว",
+      "etoiles_many": "{{count}} ดาว"
     },
     "suivi": {
       "aujourdhui": "วันนี้",
@@ -3742,7 +3881,10 @@
       "seancesN_other": "{{n}} ครั้ง",
       "cm": "ซม.",
       "monSuiviDuJour": "บันทึกประจำวันของฉัน",
-      "revenirAuJour": "กลับไปที่ {{jour}}"
+      "revenirAuJour": "กลับไปที่ {{jour}}",
+      "taperPoids": "พิมพ์น้ำหนัก",
+      "toutLePlanMange": "กินตามแผนวันนี้ครบแล้ว",
+      "commeHier": "เหมือนเมื่อวาน"
     },
     "demander": {
       "titre": "ถาม",
@@ -3873,7 +4015,12 @@
       "reinitConfirmTexte": "การติดตาม โปรไฟล์ Muscu โปรแกรม และการออกกำลังกายของ {{prenom}} จะถูกลบ บุคคลอื่นและครัวเรือนของคุณจะไม่เปลี่ยนแปลง การดำเนินการนี้ย้อนกลับไม่ได้",
       "reinitOk": "รีเซ็ต",
       "reinitErreur": "ไม่สามารถรีเซ็ตได้ กรุณาลองอีกครั้ง",
-      "reinitNote": "บุคคลอื่นที่รีเซ็ตแล้วจะไม่ถูกติดตามอีก คุณสามารถเพิ่มได้อีกครั้ง"
+      "reinitNote": "บุคคลอื่นที่รีเซ็ตแล้วจะไม่ถูกติดตามอีก คุณสามารถเพิ่มได้อีกครั้ง",
+      "finAboTitre": "การสมัคร Pearl One ของคุณสิ้นสุดแล้ว",
+      "finAboTexte": "การติดตามของ {{prenoms}} เป็นแบบอ่านอย่างเดียวแล้ว น้ำหนัก มื้ออาหาร การฝึก สัดส่วน และรูปภาพยังคงแสดงและถูกเก็บไว้ ไม่มีอะไรถูกลบ",
+      "finAboReactiver": "หากต้องการแก้ไขการติดตามอีกครั้ง ให้เปิดใช้ Pearl One อีกครั้ง ทุกอย่างจะต่อจากจุดที่คุณหยุดไว้",
+      "finAboBouton": "เปิดใช้ Pearl One อีกครั้ง",
+      "finAboCompris": "เข้าใจแล้ว"
     },
     "viral": {
       "shareWeek": "แชร์สัปดาห์ของฉัน",
@@ -3944,7 +4091,11 @@
       },
       "parJour": "{{n}}/วัน",
       "comparerN_one": "เปรียบเทียบ {{count}} แพ็กเกจ",
-      "comparerN_other": "เปรียบเทียบ {{count}} แพ็กเกจ"
+      "comparerN_other": "เปรียบเทียบ {{count}} แพ็กเกจ",
+      "dureeAns_one": "{{count}} ปี",
+      "dureeAns_many": "{{count}} ปี",
+      "dureeMois_one": "{{count}} เดือน",
+      "dureeMois_many": "{{count}} เดือน"
     },
     "ceSoir": {
       "title": "คืนนี้",
@@ -3967,6 +4118,58 @@
       "info2": "ค่าอาหารคือค่าที่ประมาณไว้สำหรับสัปดาห์นี้ ไม่นับอาหารเช้าและมื้ออิสระ แต่นับอาหารเหลือ",
       "info3": "ยอดรวมสูงสุด {{plafond}} ต่อสัปดาห์",
       "infoNote": "นี่เป็นการประมาณการคร่าว ๆ ไม่ใช่ค่าใช้จ่ายที่วัดจริง"
+    },
+    "recettesPlus": {
+      "undo": {
+        "recomposed": "จัดสัปดาห์ใหม่แล้ว",
+        "replaced": "เปลี่ยนมื้ออาหารแล้ว",
+        "swapped": "เปลี่ยนมื้ออาหารแล้ว",
+        "action": "เลิกทำ"
+      },
+      "shared": {
+        "unsuitable": "ไม่เหมาะกับครอบครัวของคุณ: {{list}}",
+        "confirmTitle": "ก่อนเพิ่ม",
+        "confirmText": "มื้อนี้ไม่เหมาะกับอาการแพ้หรือการกินเฉพาะของครอบครัวคุณ ({{list}}) ต้องการเพิ่มต่อไหม"
+      },
+      "discover": {
+        "easy": "ง่าย"
+      },
+      "sub": {
+        "button": "เปลี่ยน",
+        "replaced": "เปลี่ยนแล้ว",
+        "a11y": "เปลี่ยน {{name}}",
+        "title": "เปลี่ยน: {{name}}",
+        "text": "วัตถุดิบทดแทนที่ใช้บ่อย คำนวณปริมาณใหม่สำหรับสูตรนี้",
+        "ratio": "{{pct}}% ของปริมาณ",
+        "reset": "กลับไปใช้: {{name}}"
+      },
+      "carnets": {
+        "button": "คอลเลกชัน",
+        "title": "คอลเลกชัน",
+        "all": "ทั้งหมด",
+        "sheetTitle": "เพิ่มลงคอลเลกชัน",
+        "sheetText": "จัดเมนูโปรดตามโอกาส",
+        "placeholder": "คอลเลกชันใหม่ เช่น มื้อค่ำรับแขก",
+        "create": "สร้างคอลเลกชัน",
+        "exists": "มีคอลเลกชันนี้อยู่แล้ว",
+        "full": "คอลเลกชันครบจำนวนสูงสุดแล้ว",
+        "deleteTitle": "ลบคอลเลกชันไหม",
+        "deleteText": "คอลเลกชัน \"{{name}}\" จะถูกลบ สูตรอาหารยังอยู่ในรายการโปรด",
+        "delete": "ลบ",
+        "deleteNamed": "ลบคอลเลกชัน {{name}}"
+      },
+      "timer": {
+        "add": "+ ตัวจับเวลา",
+        "label": "ตัวจับเวลา {{min}} นาที",
+        "done": "หมดเวลาแล้ว",
+        "plusOne": "+1 นาที",
+        "plusOneA11y": "เพิ่มหนึ่งนาที",
+        "remove": "ลบตัวจับเวลา",
+        "pickTitle": "ระยะเวลาจับเวลา",
+        "min": "{{n}} นาที",
+        "less": "ลดหนึ่งนาที",
+        "more": "เพิ่มหนึ่งนาที"
+      }
     }
   },
   "counts": {
@@ -3991,7 +4194,29 @@
     "addedToCart": "เพิ่มสินค้า {{count}} รายการลงตะกร้าแล้ว",
     "addedToCart_other": "เพิ่มสินค้า {{count}} รายการลงตะกร้าแล้ว",
     "pendingRequests": "คำขอที่รอดำเนินการ {{count}} รายการ",
-    "pendingRequests_other": "คำขอที่รอดำเนินการ {{count}} รายการ"
+    "pendingRequests_other": "คำขอที่รอดำเนินการ {{count}} รายการ",
+    "products_one": "{{count}} สินค้า",
+    "products_many": "{{count}} สินค้า",
+    "items_one": "{{count}} ชิ้น",
+    "items_many": "{{count}} ชิ้น",
+    "shops_one": "{{count}} ร้าน",
+    "shops_many": "{{count}} ร้าน",
+    "shopUnit_one": "ร้าน",
+    "shopUnit_many": "ร้าน",
+    "productsSelected_one": "เลือกสินค้าแล้ว {{count}} รายการ",
+    "productsSelected_many": "เลือกสินค้าแล้ว {{count}} รายการ",
+    "itemsSelected_one": "เลือกแล้ว {{count}} รายการ",
+    "itemsSelected_many": "เลือกแล้ว {{count}} รายการ",
+    "listSelected_one": "รายการที่เลือก {{count}} รายการ",
+    "listSelected_many": "รายการที่เลือก {{count}} รายการ",
+    "notFound_one": "ไม่พบสินค้า {{count}} รายการในร้านค้า",
+    "notFound_many": "ไม่พบสินค้า {{count}} รายการในร้านค้า",
+    "duplicates_one": "สินค้าซ้ำกัน {{count}} รายการ",
+    "duplicates_many": "สินค้าซ้ำกัน {{count}} รายการ",
+    "addedToCart_one": "เพิ่มสินค้า {{count}} รายการลงตะกร้าแล้ว",
+    "addedToCart_many": "เพิ่มสินค้า {{count}} รายการลงตะกร้าแล้ว",
+    "pendingRequests_one": "คำขอที่รอดำเนินการ {{count}} รายการ",
+    "pendingRequests_many": "คำขอที่รอดำเนินการ {{count}} รายการ"
   },
   "notifications": {
     "channelOrders": "คำสั่งซื้อและการจัดส่ง"
@@ -4210,5 +4435,72 @@
     "totalMacros": "โปรตีน {{prot}} ก. คาร์โบไฮเดรต {{gluc}} ก. ไขมัน {{lip}} ก.",
     "tropLourde": "รูปนี้ใหญ่เกินไป (สูงสุด 4 MB) โปรดเลือกรูปที่เล็กกว่า",
     "trouverRecettes": "ค้นหาสูตรอาหาร"
+  },
+  "rechercheGlobale": {
+    "placeholder": "สินค้า ร้านค้า สูตรอาหาร ท่าออกกำลังกาย",
+    "annuler": "ยกเลิก",
+    "effacerSaisie": "ล้างการค้นหา",
+    "sections": {
+      "produits": "สินค้า",
+      "boutiques": "ร้านค้า",
+      "recettes": "สูตรอาหาร",
+      "exercices": "ท่าออกกำลังกาย"
+    },
+    "voirTout": "ดูทั้งหมด ({{n}})",
+    "retour": "กลับไปที่ผลลัพธ์",
+    "recents": "การค้นหาล่าสุด",
+    "effacerRecents": "ล้างทั้งหมด",
+    "retirerRecent": "ลบ {{q}} ออกจากการค้นหาล่าสุด",
+    "videTitre": "ค้นหาทั่วทั้งแอป",
+    "videTexte": "สินค้า ร้านค้า สูตรอาหาร และท่าออกกำลังกาย ในการค้นหาเดียว",
+    "aucunTitre": "ไม่พบผลลัพธ์",
+    "aucunTexte": "ไม่มีรายการที่ตรงกับ \"{{q}}\" ลองใช้คำอื่น",
+    "ajouter": "เพิ่ม {{nom}} ในรายการของฉัน",
+    "ajoute": "เพิ่มในรายการของฉันแล้ว",
+    "prixDes": "เริ่มต้น {{prix}}",
+    "plusieursBoutiques": "ร้านค้า: {{n}}",
+    "minutes": "{{n}} นาที",
+    "erreurTitre": "เพิ่มไม่ได้",
+    "erreurPartagee": "รายการนี้มีผู้แชร์ให้คุณ: เปิดรายการของคุณเองเพื่อเพิ่มสินค้า",
+    "erreurAutre": "ไม่สามารถเพิ่มสินค้าได้ โปรดลองอีกครั้ง"
+  },
+  "listeAvancee": {
+    "habituels": "รายการประจำ",
+    "ajouterNom": "เพิ่ม {{nom}}",
+    "parRayon": "ตามแผนก",
+    "rayonAutres": "อื่น ๆ",
+    "cocher": "ซื้อแล้ว",
+    "decocher": "ต้องซื้อ",
+    "supprimer": "ลบ",
+    "articleSupprime": "ลบ {{nom}} แล้ว",
+    "annuler": "เลิกทำ",
+    "prixEstime": "≈ {{prix}}",
+    "prixEstimeA11y": "ราคาโดยประมาณของรายการ: {{prix}}",
+    "partageModifiable": "รายการที่แชร์ · แก้ไขได้",
+    "partageRefuse": "คุณไม่สามารถแก้ไขรายการนี้ได้อีกต่อไป",
+    "diminuer": "ลดจำนวน",
+    "augmenter": "เพิ่มจำนวน"
+  },
+  "accueil": {
+    "bonjour": "สวัสดี",
+    "bonsoir": "สวัสดีตอนเย็น",
+    "rechercher": "ค้นหาสูตรอาหาร สินค้า ร้านค้า",
+    "commandeEnCours": "คำสั่งซื้อที่กำลังดำเนินการ",
+    "suivre": "ติดตาม",
+    "ceMidi": "มื้อกลางวันวันนี้",
+    "ceSoir": "มื้อเย็นคืนนี้",
+    "voirMenu": "ดูเมนู",
+    "seanceDuJour": "การฝึกวันนี้",
+    "seanceEnCours": "กำลังฝึก",
+    "commencer": "เริ่ม",
+    "reprendre": "ทำต่อ",
+    "reprendreListe": "กลับไปที่รายการของฉัน",
+    "objectifs": "เป้าหมายวันนี้",
+    "objectifsLigne": "{{kcal}} / {{kcalCible}} kcal · น้ำ {{eau}} / {{eauCible}}",
+    "videTitre": "ยินดีต้อนรับ",
+    "videTexte": "คุณอยากเริ่มจากอะไร",
+    "faireListe": "สร้างรายการของฉัน",
+    "composerSemaine": "วางแผนสัปดาห์ของฉัน",
+    "commencerSeance": "เริ่มการฝึก"
   }
 }

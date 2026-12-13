@@ -15,7 +15,8 @@ import { MARCHE } from "../components/ui/marche";
 import { SOMBRE } from "../components/ui/apparence";
 import { KEY_CART } from "../lib/constants";
 import AcheterScreen from "../screens/shop/AcheterScreen";
-import { ROUTE_ACHETER, ANCIENNES_ROUTES, routeurOnglets, compterPanier } from "./onglets";
+import { ROUTE_ACHETER, ROUTE_ACCUEIL, ANCIENNES_ROUTES, routeurOnglets, compterPanier } from "./onglets";
+import AccueilScreen from "../screens/accueil/AccueilScreen";
 import ListScreen from "../screens/list/ListScreen";
 import FakeProfileScreen from "../screens/profile/ProfileScreen";
 import FiletErreur from "../components/ui/FiletErreur";
@@ -26,6 +27,7 @@ const Tab = createBottomTabNavigator();
 const avecFilet = (Ecran) => function EcranProtege(props) {
   return <FiletErreur><Ecran {...props} /></FiletErreur>;
 };
+const AccueilProtege = avecFilet(AccueilScreen);
 const ListeProtegee = avecFilet(ListScreen);
 const MenusProtege = avecFilet(MenusScreen);
 const MuscuProtege = avecFilet(MuscuOnglet);
@@ -80,6 +82,7 @@ export default function MainNavigator({ onLogout, isAuth }) {
   }, []);
 
   const ICONS = {
+    [ROUTE_ACCUEIL]: { focused: "home", unfocused: "home-outline" },
     "profile": { focused: "person", unfocused: "person-outline" },
     "myList": { focused: "reorder-three", unfocused: "reorder-three-outline" },
     // Optimiseur = comparaison de prix (icône distincte du Panier)
@@ -90,11 +93,11 @@ export default function MainNavigator({ onLogout, isAuth }) {
 
   const getTabName = (key) => {
     const tabNames = {
+      [ROUTE_ACCUEIL]: t('tabs.accueil'),
       myList: t('tabs.myList'),
       menus: t('tabs.menus'),
       acheter: t('tabs.acheter'),
       muscu: t('tabs.muscu'),
-      cart: t('tabs.cart'),
       profile: t('tabs.profile')
     };
     return tabNames[key] || key;
@@ -139,6 +142,7 @@ export default function MainNavigator({ onLogout, isAuth }) {
         },
       })}
     >
+      <Tab.Screen name={ROUTE_ACCUEIL} component={AccueilProtege} options={{ headerShown: false }} />
       <Tab.Screen name="myList" component={ListeProtegee} options={{ headerShown: false }} />
       <Tab.Screen name="acheter" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <AcheterProtege isAuth={isAuth} cartCount={cartCount} />}</Tab.Screen>
       <Tab.Screen name="menus" component={MenusProtege} options={{ headerShown: false }} />

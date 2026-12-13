@@ -42,6 +42,17 @@ function Contenu({ navigation, route }) {
     setVoletDemande({ volet: voletParam, n: voletNonce });
   }, [voletParam, voletNonce]);
 
+  // Fiche d'exercice demandée (recherche globale via Menus : navigate('muscu', { exo, n })) : s'ouvre
+  // par-dessus Muscu (ExerciseDetail de MuscuScreen).
+  const [exoAOuvrir, setExoAOuvrir] = useState(null);
+  const exoParam = route && route.params ? route.params.exo : undefined;
+  useEffect(() => {
+    if (exoParam === undefined || exoParam === null || exoParam === '') return;
+    setStack([]);
+    setExoAOuvrir(exoParam);
+  }, [exoParam, voletNonce]);
+  const fermerExo = useCallback(() => setExoAOuvrir(null), []);
+
   // Segment de Menus demandé depuis Muscu (« Composer » de Nutrition : Ma semaine) : l'onglet Menus s'ouvre
   // sur ce segment (Menus pas encore monté compris, la demande passe par les paramètres de sa route).
   useEffect(() => {
@@ -55,6 +66,8 @@ function Contenu({ navigation, route }) {
         setVoletDemande({ volet: 'aujourdhui', n: Date.now() });
         return;
       }
+      // « muscu » : Muscu est déjà affiché, Menus le gère aussi ; ne pas renvoyer vers Menus (va-et-vient).
+      if (x === 'muscu') return;
       try {
         navigation.navigate('menus', { segment: x, n: Date.now() });
       } catch {}
@@ -92,7 +105,12 @@ function Contenu({ navigation, route }) {
   return (
     <View style={s.fill}>
       <View style={s.fill}>
-        <MuscuScreen onOpenRecipe={openRecipe} voletDemande={voletDemande} />
+        <MuscuScreen
+          onOpenRecipe={openRecipe}
+          voletDemande={voletDemande}
+          exoAOuvrir={exoAOuvrir}
+          onFermerExo={fermerExo}
+        />
       </View>
       {top ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: T.bg }]}>

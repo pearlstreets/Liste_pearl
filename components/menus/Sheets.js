@@ -9,6 +9,7 @@ import {
   ScrollView,
   Alert,
   Animated,
+  TextInput,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { formatEur, cleanMembers, guestsOf, headsFor } from '../../lib/menus';
@@ -26,6 +27,7 @@ import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
+import { listeCarnets, CARNETS_MAX, NOM_CARNET_MAX } from '../../lib/menus/carnets';
 
 export function Sheet({ onClose, children, label }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
@@ -168,7 +170,7 @@ export function warningList(w, t) {
 }
 
 /** Recette personnelle posée à la main : profil restreint = accord explicite d'abord. */
-function confirmManual(warning, t, onOk) {
+export function confirmManual(warning, t, onOk) {
   if (!warning) {
     onOk();
     return;
@@ -319,8 +321,173 @@ export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDo
   );
 });
 
+/**
+ * Remplacer un ingrédient de la fiche recette : équivalences courantes (lib/menus/substitutions.js), quantité
+ * recalculée. `options` : [{ par, ratio }] ; `current` : remplaçant choisi (ou null).
+ */
+export const SubstituteSheet = memo(function SubstituteSheet({
+  ingKey,
+  options,
+  current,
+  onPick,
+  onReset,
+  onClose,
+}) {
+  const t = useT();
+  const { texts } = useMenus();
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>
+        {t('recettesPlus.sub.title', { name: texts.ingredientName(ingKey) })}
+      </TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('recettesPlus.sub.text')}</TexteEquilibre>
+      <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
+        {options.map((o) => {
+          const on = current === o.par;
+          return (
+            <TouchableOpacity
+              key={o.par}
+              activeOpacity={0.85}
+              onPress={() => onPick(o.par)}
+              style={s.idea}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+            >
+              <IngredientThumb ingKey={o.par} size={40} />
+              <View style={{ flex: 1, marginLeft: 12 }}>
+                <Text style={s.ideaTitle} numberOfLines={2}>
+                  {texts.ingredientName(o.par)}
+                </Text>
+                {o.ratio !== 1 ? (
+                  <Text style={s.ideaMeta}>
+                    {t('recettesPlus.sub.ratio', { pct: Math.round(o.ratio * 100) })}
+                  </Text>
+                ) : null}
+              </View>
+              <Ionicons
+                name={on ? 'checkmark-circle' : 'ellipse-outline'}
+                size={22}
+                color={on ? T.ink : T.faint}
+              />
+            </TouchableOpacity>
+          );
+        })}
+      </ScrollView>
+      <View style={{ marginTop: 12 }}>
+        {current ? (
+          <GhostButton
+            icon="arrow-undo-outline"
+            label={t('recettesPlus.sub.reset', { name: texts.ingredientName(ingKey) })}
+            onPress={onReset}
+          />
+        ) : null}
+        <GhostButton label={t('common.cancel')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
+/** Carnets d'une recette favorite : cocher les carnets, en créer un, en supprimer un. */
+export const CarnetsSheet = memo(function CarnetsSheet({ recipeId, onClose }) {
+  const t = useT();
+  const { carnets, addCarnet, toggleInCarnet, removeCarnet, lang } = useMenus();
+  const [name, setName] = useState('');
+  const liste = useMemo(() => listeCarnets(carnets, lang), [carnets, lang]);
+  const plein = liste.length >= CARNETS_MAX;
+  const creer = async () => {
+    const n = name.trim();
+    if (!n) return;
+    const id = await addCarnet(n);
+    if (id) {
+      await toggleInCarnet(id, recipeId, true);
+      setName('');
+    } else Alert.alert(t('recettesPlus.carnets.title'), t('recettesPlus.carnets.exists'));
+  };
+  const supprimer = (c) =>
+    Alert.alert(
+      t('recettesPlus.carnets.deleteTitle'),
+      t('recettesPlus.carnets.deleteText', { name: c.name }),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        {
+          text: t('recettesPlus.carnets.delete'),
+          style: 'destructive',
+          onPress: () => removeCarnet(c.id),
+        },
+      ]
+    );
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>{t('recettesPlus.carnets.sheetTitle')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('recettesPlus.carnets.sheetText')}</TexteEquilibre>
+      <ScrollView style={{ maxHeight: 300 }} showsVerticalScrollIndicator={false}>
+        {liste.map((c) => {
+          const on = c.ids.includes(recipeId);
+          return (
+            <View key={c.id} style={s.pickRow}>
+              <TouchableOpacity
+                activeOpacity={0.85}
+                onPress={() => toggleInCarnet(c.id, recipeId, !on)}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', minHeight: 44 }}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: on }}
+                accessibilityLabel={c.name}
+              >
+                <View style={[s.pickBox, on && s.pickBoxOn]}>
+                  {on ? <Ionicons name="checkmark" size={16} color={MARCHE.surAccent} /> : null}
+                </View>
+                <Text style={[s.pickName, { marginLeft: 12 }]} numberOfLines={1}>
+                  {c.name}
+                </Text>
+                <Text style={s.ideaMeta}>{c.ids.length}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => supprimer(c)}
+                style={s.iconBtn}
+                accessibilityRole="button"
+                accessibilityLabel={t('recettesPlus.carnets.deleteNamed', { name: c.name })}
+              >
+                <Ionicons name="trash-outline" size={20} color={T.muted} />
+              </TouchableOpacity>
+            </View>
+          );
+        })}
+      </ScrollView>
+      {plein ? (
+        <TexteEquilibre style={s.hint}>{t('recettesPlus.carnets.full')}</TexteEquilibre>
+      ) : (
+        <View style={s.newRow}>
+          <TextInput
+            value={name}
+            onChangeText={setName}
+            placeholder={t('recettesPlus.carnets.placeholder')}
+            placeholderTextColor={T.faint}
+            style={s.newInput}
+            maxLength={NOM_CARNET_MAX}
+            returnKeyType="done"
+            onSubmitEditing={creer}
+            accessibilityLabel={t('recettesPlus.carnets.placeholder')}
+          />
+          <TouchableOpacity
+            onPress={creer}
+            disabled={!name.trim()}
+            style={[s.newBtn, !name.trim() && { opacity: 0.4 }]}
+            accessibilityRole="button"
+            accessibilityLabel={t('recettesPlus.carnets.create')}
+          >
+            <Ionicons name="add" size={22} color={MARCHE.surAccent} />
+          </TouchableOpacity>
+        </View>
+      )}
+      <View style={{ marginTop: 8 }}>
+        <GhostButton label={t('common.close')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
 /** Changer un plat : 3 idées au choix, ou une surprise. */
-export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
+export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }) {
   const t = useT();
   const { suggest, swap, texts, ingredients, lang, costOf, plan, myRecipes, warningOf, profile } =
     useMenus();
@@ -334,11 +501,13 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose }) {
   const pick = async (id) => {
     onClose();
     await swap(mealKey, id);
+    if (onSwapped) onSwapped();
   };
   const pickMine = (r) =>
     confirmManual(warningOf(r), t, async () => {
       onClose();
       await swap(mealKey, r.id, { manual: true });
+      if (onSwapped) onSwapped();
     });
   const mine = myRecipes.filter((r) => !ideas.some((x) => x.id === r.id));
   return (
@@ -701,4 +870,25 @@ const s = creerStyles(() => ({
   },
   pickBoxOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   pickName: { flex: 1, fontSize: 16, fontWeight: '600', color: T.ink },
+  iconBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  newRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, columnGap: 8 },
+  newInput: {
+    flex: 1,
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: MARCHE.borderInput,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    fontSize: 16,
+    color: T.ink,
+    backgroundColor: MARCHE.card,
+  },
+  newBtn: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: MARCHE.noir,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 }));

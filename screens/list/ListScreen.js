@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile } from "../../services/sharedLists";
+import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile, editSharedList } from "../../services/sharedLists";
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter } from 'react-native';
+import { DeviceEventEmitter, AppState } from 'react-native';
 import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
@@ -11,9 +11,9 @@ import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems, persistActiveItems, loadSyncBase, saveSyncBase } from "../../lib/listStore";
+import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, loadHistorique, saveHistorique } from "../../lib/listStore";
 import { openCamera } from "../../utils/openCamera";
-import { MARCHE, TAILLES } from "../../components/ui/marche";
+import { MARCHE, TAILLES, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
@@ -36,7 +36,22 @@ import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
 import FeuilleScan from "./FeuilleScan";
 import MenuListe from "./MenuListe";
-import { articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles } from "./logiqueListe";
+import { creerStyles } from '../../components/ui/apparence';
+import { useCurrency } from '../../components/commun/devise';
+import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '../shop/rayons/useRayons';
+import LigneGlissable from './LigneGlissable';
+import {
+  articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
+  nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
+  estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
+} from "./logiqueListe";
+
+// Préférence « Ranger par rayon » de Ma Liste.
+const KEY_PAR_RAYON = 'SG_LIST_PAR_RAYON';
+// Rafraîchissement en direct des listes partagées et de « Ma liste » (écran affiché).
+const RAFRAICHISSEMENT_MS = 15000;
+// Clé stable d'une ligne (article sans id venu du serveur : son nom).
+const cleArticle = (it) => String(it && it.id != null ? it.id : 'n:' + nomNormalise(it && it.name));
 
 // Zone « toucher / glisser pour fermer » posée sur la marge haute (24 px) des boîtes centrées,
 // en retrait des bords pour laisser la croix libre (aucune couleur : rien à lire au thème).
@@ -229,6 +244,8 @@ export default function ListScreen() {
     ? sharedLists.find(l => String(l.share_id) === String(viewingShareId))
     : null;
   const readOnly = !!activeShared;
+  // Liste reçue modifiable (serveur récent, partage accepté) : cocher, ajouter, supprimer, quantité.
+  const partageEditable = readOnly && partageModifiable(activeShared);
   const sourceItems = readOnly ? (Array.isArray(activeShared.items) ? activeShared.items : []) : items;
 
   // Charge les listes partagées avec moi (si connecté), au focus de l'écran.
@@ -252,6 +269,37 @@ export default function ListScreen() {
     })();
     return () => { alive = false; };
   }, []));
+
+  // Rafraîchissement en direct : toutes les 15 s, écran affiché ET app au premier plan, la liste
+  // reçue (modifications de son propriétaire et des autres invités) et « Ma liste » (celles de
+  // mes invités). Pas pendant l'envoi d'une modification d'une liste reçue (affichage immédiat gardé).
+  const [ecranVisible, setEcranVisible] = useState(false);
+  useFocusEffect(React.useCallback(() => {
+    setEcranVisible(true);
+    return () => setEcranVisible(false);
+  }, []));
+  const opsPartageEnCoursRef = React.useRef(0);
+  const rafraichirPartages = React.useCallback(async () => {
+    try {
+      const res = await getSharedWithMe();
+      if (opsPartageEnCoursRef.current > 0) return;
+      if (res && res.status) {
+        const lists = res.data?.lists || [];
+        setSharedLists(prev => (JSON.stringify(prev) === JSON.stringify(lists) ? prev : lists));
+      }
+    } catch {}
+  }, []);
+  useEffect(() => {
+    if (!ecranVisible || !isLoggedIn) return undefined;
+    let etat = AppState.currentState;
+    const iv = setInterval(() => {
+      if (etat !== 'active') return;
+      rafraichirPartages();
+      synchroRef.current();
+    }, RAFRAICHISSEMENT_MS);
+    const sub = AppState.addEventListener('change', (e) => { etat = e; });
+    return () => { clearInterval(iv); sub.remove(); };
+  }, [ecranVisible, isLoggedIn, rafraichirPartages]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -289,30 +337,7 @@ export default function ListScreen() {
     // Jamais d'envoi avant d'avoir lu la liste du serveur : un téléphone neuf
     // (liste locale vide) écraserait celle du compte.
     if (!serveurLuRef.current) return;
-    const tm = setTimeout(async () => {
-      try {
-        const tok = await getTokens();
-        if (!tok) return;
-        // Deux appareils sur le même compte : la liste du serveur est relue et fusionnée
-        // article par article avant l'envoi (plus de « dernier qui écrit gagne »).
-        const instantane = items;
-        setEtatSynchro('envoi');
-        const r = await getMyList();
-        const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
-        if (!srv) { setEtatSynchro('erreur'); return; } // serveur illisible ou injoignable : rien n'est envoyé
-        // Liste modifiée ou changée pendant la lecture : la prochaine synchro s'en charge.
-        if (activeListIdRef.current !== DEFAULT_LIST_ID || itemsRef.current !== instantane) return;
-        const base = await loadSyncBase();
-        const fusion = fusionnerSynchro(instantane, srv, base);
-        if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
-          const env = await syncMyList(fusion, '');
-          if (env && env.status === false) { setEtatSynchro('erreur'); return; }
-        }
-        await saveSyncBase(fusion);
-        setEtatSynchro('ok');
-        appliquerFusion(instantane, fusion);
-      } catch { setEtatSynchro('erreur'); }
-    }, 1500);
+    const tm = setTimeout(() => { synchroRef.current(); }, 1500);
     return () => clearTimeout(tm);
   }, [items, activeListId]);
 
@@ -332,6 +357,54 @@ export default function ListScreen() {
       return JSON.stringify(next) === JSON.stringify(prev) ? prev : next;
     });
   }, []);
+  // Synchro de « Ma liste » avec le serveur (après une modification, et toutes les 15 s écran
+  // ouvert pour voir les modifications des invités). Deux appareils ou un invité : la liste du
+  // serveur est relue et fusionnée article par article avant l'envoi. Serveur récent : l'envoi
+  // porte la version lue (base_version) ; refus 409 = quelqu'un a écrit entre-temps, on
+  // fusionne (union par nom, l'état barré le plus récent gagne) et on renvoie.
+  // État affiché sous le nom de la liste : « Synchronisation… » seulement pendant un envoi
+  // (pas à chaque relecture des 15 s), « Hors ligne » si le serveur ne répond pas.
+  const synchroEnCoursRef = React.useRef(false);
+  const synchroARefaireRef = React.useRef(false);
+  const synchroniserMaListe = React.useCallback(async () => {
+    if (!hydrated.current || activeListIdRef.current !== DEFAULT_LIST_ID || !serveurLuRef.current) return;
+    if (synchroEnCoursRef.current) { synchroARefaireRef.current = true; return; }
+    synchroEnCoursRef.current = true;
+    synchroARefaireRef.current = false;
+    try {
+      const tok = await getTokens();
+      if (!tok) return;
+      const instantane = itemsRef.current;
+      const r = await getMyList();
+      const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
+      if (!srv) { setEtatSynchro('erreur'); return; } // serveur illisible ou injoignable : rien n'est envoyé
+      // Liste modifiée ou changée pendant la lecture : refaite juste après.
+      if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
+      if (itemsRef.current !== instantane) { synchroARefaireRef.current = true; return; }
+      const base = await loadSyncBase();
+      let fusion = fusionnerSynchro(instantane, srv, base);
+      if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+        setEtatSynchro('envoi');
+        let env = await syncMyList(fusion, '', lireVersion(r));
+        for (let essai = 0; essai < 2 && estConflitVersion(env); essai += 1) {
+          fusion = fusionConflit(fusion, env.data.items);
+          env = await syncMyList(fusion, '', lireVersion(env));
+        }
+        if (!env || env.status === false) { setEtatSynchro('erreur'); return; }
+      }
+      await saveSyncBase(fusion);
+      setEtatSynchro('ok');
+      appliquerFusion(instantane, fusion);
+    } catch { setEtatSynchro('erreur'); } finally {
+      synchroEnCoursRef.current = false;
+      if (synchroARefaireRef.current) {
+        synchroARefaireRef.current = false;
+        setTimeout(() => { synchroRef.current(); }, 300);
+      }
+    }
+  }, [appliquerFusion]);
+  const synchroRef = React.useRef(synchroniserMaListe);
+  synchroRef.current = synchroniserMaListe;
   // Connecté : première lecture de « Ma liste » du serveur. La liste de l'appareil et celle
   // du compte sont FUSIONNÉES (union par nom et unité, quantité max ; article par article
   // si une synchro a déjà eu lieu), puis le résultat est envoyé. Une liste locale non vide
@@ -472,6 +545,8 @@ export default function ListScreen() {
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
       serveurLuRef.current = false;
+      persistanceRef.current.annuler();
+      setHistorique([]);
       setEtatSynchro(null);
       setMyLists([{ id: DEFAULT_LIST_ID, name: '' }]);
       setActiveListId(DEFAULT_LIST_ID);
@@ -489,6 +564,8 @@ export default function ListScreen() {
   const dernierEcritRef = React.useRef(null);
   const rechargerSiChange = async () => {
     if (!hydrated.current || viewingShareIdRef.current != null) return;
+    // Écriture différée en attente : le stockage n'est pas encore à jour, rien à relire.
+    if (persistanceRef.current && persistanceRef.current.enAttente() !== null) return;
     try {
       const s = await AsyncStorage.getItem(KEY_ITEMS);
       if (!s || s === dernierEcritRef.current || s === JSON.stringify(itemsRef.current)) return;
@@ -502,11 +579,21 @@ export default function ListScreen() {
   rechargerSiChangeRef.current = rechargerSiChange;
   // Persist only after the initial load — otherwise the empty initial state
   // overwrites the saved list on every cold start.
+  // Écriture différée de 300 ms (une rafale de modifications = une écriture), écrite tout de
+  // suite quand l'app passe en arrière-plan, quand l'écran est quitté et avant une bascule.
+  const persistanceRef = React.useRef(null);
+  if (!persistanceRef.current) persistanceRef.current = creerPersistanceDifferee(300);
   useEffect(() => {
     if (!hydrated.current) return;
     dernierEcritRef.current = JSON.stringify(Array.isArray(items) ? items : []);
-    persistActiveItems(activeListId, items).catch(() => {}); // canonique de l'active + miroir (compat panier)
+    persistanceRef.current.planifier(activeListId, items); // canonique de l'active + miroir (compat panier)
   }, [items, activeListId]);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (etat) => {
+      if (etat !== 'active') persistanceRef.current.vider();
+    });
+    return () => { sub.remove(); persistanceRef.current.vider(); };
+  }, []);
 
   // Reload items when returning to this tab (e.g. after adding to cart crosses them off)
   useFocusEffect(React.useCallback(() => {
@@ -524,6 +611,8 @@ export default function ListScreen() {
     // Plus de relecture systématique : la liste en mémoire n'est remplacée que si la
     // valeur stockée a changé ailleurs (ajout au panier qui raye, onglet Menus).
     rechargerSiChangeRef.current();
+    // Écran quitté : l'écriture en attente part tout de suite (panier, Menus la relisent).
+    return () => { persistanceRef.current.vider(); };
   }, []));
   // Ajout au panier (articles rayés) ou écriture venue d'ailleurs : recharge explicite.
   useEffect(() => {
@@ -535,9 +624,26 @@ export default function ListScreen() {
   const addFromInput = (texte, garderClavier) => {
     const parsed = parseMulti(texte);
     if (parsed.length === 0) return false;
-    setItems(prev => fusionnerArticles(prev, parsed));
+    ajouterArticles(parsed);
     if (!garderClavier) Keyboard.dismiss();
     return true;
+  };
+  // Ajout d'articles { name, qty, unit } : dans ma liste, ou dans la liste reçue modifiable.
+  const ajouterArticles = (ajouts) => {
+    if (!ajouts || ajouts.length === 0) return;
+    if (partageEditable) {
+      envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: a.name, qty: a.qty || 1, unit: a.unit || 'u' } })));
+    } else if (!readOnly) {
+      setItems(prev => fusionnerArticles(prev, ajouts));
+    } else return;
+    noterHistorique(ajouts.map(a => a.name));
+  };
+  // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
+  // les articles déjà tapés avant la virgule restent dans le champ (texte rendu à l'en-tête).
+  const choisirPuce = (p, texte) => {
+    const { avant, qty } = decouperSaisie(texte);
+    ajouterArticles([{ name: p.name, qty: String(texte || '').trim() ? qty : 1, unit: 'u' }]);
+    return avant ? avant + ', ' : '';
   };
 
   // --- Scan : photo lue par le serveur, articles proposés dans une feuille ---
@@ -587,17 +693,28 @@ export default function ListScreen() {
   const onPlus  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: (it.qty || 1) + 1 } : it)), []);
   const setQty  = React.useCallback((id, q) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, qty: q } : it)), []);
   const setUnit = React.useCallback((id, u) => setItems(prev => prev.map(it => it && it.id === id ? { ...it, unit: u } : it)), []);
+  // Mini « − / + » de la ligne : un pas selon l'unité (1 pièce, 10 ou 100 g, 0,5 kg), jamais sous 1.
+  const changerQteLigne = React.useCallback((item, sens) => {
+    const id = item && item.id;
+    setItems(prev => prev.map(it => {
+      if (!it || it.id !== id) return it;
+      const q = quantiteApres(it, sens);
+      return q === it.qty ? it : { ...it, qty: q };
+    }));
+  }, []);
   const toggleSelected = React.useCallback(id => setSelection(prev => (prev ? basculerDansSelection(prev, id) : prev)), []);
   // Décoché : l'article redevient « à acheter » (selected: true, lu par Menus
   // pour préparer l'onglet Produits).
-  const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, ...(it.crossed ? { selected: true } : {}) } : it)), []);
+  // `crossedAt` : l'état barré le plus récent gagne lors d'une fusion de conflit (409).
+  const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)), []);
 
   const toggleSelectAll = () => {
     setSelection(toutCoche ? new Set() : new Set(activeItems.map(it => it.id)));
   };
   const toggleStrikeAll = () => {
     const v = !toutBarre;
-    setItems(items.map(it => it ? ({ ...it, crossed: v, ...(v ? {} : { selected: true }) }) : it));
+    const quand = Date.now();
+    setItems(items.map(it => it ? ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, ...(v ? {} : { selected: true }) }) : it));
   };
 
   // Suppression immédiate d'articles avec « Annuler » (5 s, ordre d'origine rendu).
@@ -616,7 +733,10 @@ export default function ListScreen() {
   const annulerSuppression = () => {
     const a = annulation;
     setAnnulation(null);
-    if (!a || a.listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
+    if (!a) return;
+    // Liste partagée modifiable : l'annulation renvoie l'article au serveur.
+    if (a.restaurer) { a.restaurer(); return; }
+    if (a.listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
     setItems(prev => restaurerArticles(prev, a.retires));
   };
   // Autre liste affichée : plus d'annulation possible ni de mode sélection.
@@ -627,6 +747,65 @@ export default function ListScreen() {
     setSelection(null);
   };
   const finSelection = () => setSelection(null);
+
+  // --- Liste reçue modifiable : opérations envoyées au serveur, affichées tout de suite ---
+  const envoyerOpsPartage = async (ops, liste = activeShared) => {
+    if (!partageModifiable(liste) || !liste.owner || liste.owner.id == null || !ops || ops.length === 0) return;
+    const shareId = String(liste.share_id);
+    const lot = ops.slice(0, MAX_OPS);
+    const majListe = (fn) => setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? fn(x) : x)));
+    majListe(x => ({ ...x, items: appliquerOps(x.items, lot) }));
+    opsPartageEnCoursRef.current += 1;
+    let ok = false;
+    let refus = false;
+    try {
+      const r = await editSharedList(liste.owner.id, lot);
+      const d = r && r.data && r.data.data;
+      if (r && r.ok && d && Array.isArray(d.items)) {
+        ok = true;
+        majListe(x => ({ ...x, items: d.items, version: typeof d.version === 'number' ? d.version : x.version }));
+      } else if (r && r.status === 403) refus = true;
+    } catch {}
+    opsPartageEnCoursRef.current -= 1;
+    if (refus) Alert.alert(t('listeAvancee.partageRefuse'));
+    if (!ok) rafraichirPartages();
+  };
+  // Quantité d'une liste reçue : affichée tout de suite, envoyée 400 ms après le dernier appui.
+  const qtePartageRef = React.useRef(new Map());
+  const changerQtePartage = (item, qty) => {
+    const liste = activeShared;
+    if (!partageModifiable(liste)) return;
+    const q = Math.max(1, Number(qty) || 1);
+    const shareId = String(liste.share_id);
+    const op = { op: 'qty', name: item.name, qty: q };
+    setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? { ...x, items: appliquerOps(x.items, [op]) } : x)));
+    const cle = shareId + '|' + nomNormalise(item.name);
+    const enCours = qtePartageRef.current.get(cle);
+    if (enCours) clearTimeout(enCours);
+    else opsPartageEnCoursRef.current += 1;
+    qtePartageRef.current.set(cle, setTimeout(() => {
+      qtePartageRef.current.delete(cle);
+      opsPartageEnCoursRef.current -= 1;
+      envoyerOpsPartage([op], liste);
+    }, 400));
+  };
+  const basculerPartage = (item) => envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]);
+  const supprimerPartage = (item) => {
+    const liste = activeShared;
+    const shareId = String(liste.share_id);
+    envoyerOpsPartage([{ op: 'remove', name: item.name }], liste);
+    setAnnulation({
+      message: t('listeAvancee.articleSupprime', { nom: item.name }),
+      n: Date.now(),
+      restaurer: () => {
+        if (String(viewingShareIdRef.current) !== shareId) return;
+        envoyerOpsPartage([
+          { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u' } },
+          ...(item.crossed ? [{ op: 'toggle', name: item.name, crossed: true }] : []),
+        ], liste);
+      },
+    });
+  };
 
   // Les articles barrés descendent TOUJOURS en bas de liste, sans perdre leur
   // ordre relatif (tri stable) ni celui des articles restants. L'ordre manuel
@@ -643,6 +822,92 @@ export default function ListScreen() {
   // États des pastilles calculés sur les articles (et non un état local).
   const toutCoche = !!selection && activeItems.length > 0 && activeItems.every(i => selection.has(i.id));
   const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
+
+  // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
+  const { produits } = useProduitsBoutiques(true);
+  const { favoris } = useFavorisProduits(true);
+  const { habituels } = useProduitsHabituels(produits, favoris, true);
+  const { fmtPrice } = useCurrency();
+  const [historique, setHistorique] = useState([]);
+  const historiqueRef = React.useRef(historique);
+  historiqueRef.current = historique;
+  useEffect(() => {
+    let vivant = true;
+    (async () => {
+      const deja = await loadHistorique();
+      // Noms des articles de toutes MES listes (lecture brute, sans migration ni écriture).
+      const noms = [];
+      try {
+        const reg = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null');
+        const ids = Array.isArray(reg) && reg.length ? reg.map(l => l && l.id).filter(Boolean) : [DEFAULT_LIST_ID];
+        for (const id of ids) {
+          try {
+            const v = JSON.parse((await AsyncStorage.getItem(listItemsKey(id))) || '[]');
+            if (Array.isArray(v)) v.forEach(it => { if (it && typeof it === 'object' && it.name) noms.push(it.name); });
+          } catch {}
+        }
+      } catch {}
+      if (vivant) setHistorique(prev => ajouterAHistorique(ajouterAHistorique(noms, deja), prev));
+    })();
+    return () => { vivant = false; };
+  }, []);
+  const noterHistorique = (noms) => {
+    const next = ajouterAHistorique(historiqueRef.current, noms);
+    historiqueRef.current = next;
+    setHistorique(next);
+    saveHistorique(next);
+  };
+  const peutAjouter = !readOnly || partageEditable;
+  const nomsHabituels = useMemo(() => habituels.map(p => p.name), [habituels]);
+  // Puces calculées par l'en-tête à partir de son texte local (la saisie ne re-rend pas la liste).
+  const listeVide = sourceItems.length === 0;
+  const suggestionsPour = React.useCallback((texte) => {
+    if (!peutAjouter) return [];
+    if (String(texte || '').trim()) return suggestionsSaisie({ texte, habituels: nomsHabituels, historique, catalogue: produits, dejaDansListe: activeItems });
+    if (listeVide) return [];
+    return pucesHabituels({ habituels: nomsHabituels, historique, dejaDansListe: activeItems });
+  }, [peutAjouter, nomsHabituels, historique, produits, activeItems, listeVide]);
+
+  // --- Ranger par rayon (préférence mémorisée, menu ⋯) : en-têtes de rayon, glisser-déposer coupé ---
+  const [parRayon, setParRayon] = useState(false);
+  useEffect(() => {
+    AsyncStorage.getItem(KEY_PAR_RAYON).then(v => setParRayon(v === '1')).catch(() => {});
+  }, []);
+  const basculerParRayon = () => {
+    const v = !parRayon;
+    setParRayon(v);
+    AsyncStorage.setItem(KEY_PAR_RAYON, v ? '1' : '0').catch(() => {});
+  };
+  const cacheRayonRef = React.useRef({ produits: null, cache: new Map() });
+  const donneesListe = useMemo(() => {
+    if (!parRayon) return activeItems;
+    if (cacheRayonRef.current.produits !== produits) cacheRayonRef.current = { produits, cache: new Map() };
+    const groupes = rangerParRayon(activeItems, produits, cacheRayonRef.current.cache);
+    // Un seul groupe sans rayon reconnu (catalogue absent) : pas d'en-tête.
+    if (groupes.length === 1 && groupes[0].cle === '_') return activeItems;
+    const out = [];
+    groupes.forEach(g => {
+      out.push({ __rayon: true, id: 'rayon:' + g.cle, nom: g.nom });
+      g.items.forEach(it => out.push(it));
+    });
+    return out;
+  }, [parRayon, activeItems, produits]);
+
+  // --- Prix estimé de ma liste (boutique la moins chère couvrant le plus d'articles) ---
+  const [prixEstime, setPrixEstime] = useState(null);
+  const cleEstimation = useMemo(() => JSON.stringify(items.filter(it => it && !it.crossed)
+    .map(it => [it.name, it.qty, it.unit, it.matchFor === it.name ? it.matchNames : null])), [items]);
+  useEffect(() => {
+    if (readOnly) return undefined;
+    let vivant = true;
+    const tm = setTimeout(() => {
+      try {
+        const r = estimerPrixListe(itemsRef.current, produits);
+        if (vivant) setPrixEstime(r && r.couverts >= 1 ? r : null);
+      } catch {}
+    }, 600);
+    return () => { vivant = false; clearTimeout(tm); };
+  }, [cleEstimation, produits, readOnly]);
 
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
@@ -677,10 +942,10 @@ export default function ListScreen() {
   const switchOwnList = async (id) => {
     if (id === activeListId && viewingShareId == null) { fermerFeuille(); return; }
     try {
-      // La liste SORTANTE est déjà persistée par l'effet de persistance (il flush
-      // avant ce handler d'événement). On ne ré-écrit donc PAS la liste courante
-      // ici : cela éviterait de ressusciter une clé qu'on vient de supprimer
-      // (deleteList) et supprime des écritures AsyncStorage redondantes.
+      // La liste SORTANTE : son écriture différée en attente part d'abord. On ne
+      // ré-écrit PAS la liste courante ici : cela ressusciterait une clé qu'on vient
+      // de supprimer (deleteList, qui annule son écriture en attente).
+      await persistanceRef.current.vider();
       const lu = await loadListItems(id, activeListId);
       if (!lu.ok) {
         // Liste illisible : pas de bascule (rien ne serait écrit par-dessus) ; la donnée
@@ -744,6 +1009,7 @@ export default function ListScreen() {
           try {
             const next = myLists.filter(l => l.id !== id);
             setMyLists(next);
+            persistanceRef.current.annuler(id);
             await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(next));
             await AsyncStorage.removeItem(listItemsKey(id));
             if (activeListId === id) await switchOwnList(DEFAULT_LIST_ID);
@@ -858,25 +1124,58 @@ export default function ListScreen() {
   // liste déplaçable ; les barrés sont rendus sans lui (pied de liste fixe).
   const modeSelection = !readOnly && selection !== null;
   const nbCoches = modeSelection ? articlesSelectionnes(items, selection).length : 0;
-  const renderRow = (item, drag) => (
-    <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
-      t={t} tMenus={tMenus} optsPaquet={optsPaquet}
-      onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={toggleCrossed} />
-  );
+  // Glisser la ligne : vers la droite = acheté / à acheter, vers la gauche = supprimer (avec
+  // « Annuler »). Coupé en mode sélection et en lecture seule.
+  const libellesGlisser = {
+    libelleCocher: t('listeAvancee.cocher'),
+    libelleDecocher: t('listeAvancee.decocher'),
+    libelleSupprimer: t('listeAvancee.supprimer'),
+  };
+  const supprimerLigne = (id) => supprimerAvecAnnulation(it => it.id === id);
+  const renderRow = (item, drag) => {
+    if (partageEditable) {
+      // Liste reçue modifiable : cocher, quantité −/+, glisser pour cocher ou supprimer.
+      return (
+        <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
+          <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
+            t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+            onToggleCrossed={(id, it) => basculerPartage(it)} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
+        </LigneGlissable>
+      );
+    }
+    return (
+      <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
+        onCocher={() => toggleCrossed(item.id)} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
+        <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
+          t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+          onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={toggleCrossed} onQte={changerQteLigne} />
+      </LigneGlissable>
+    );
+  };
 
   // Ligne de la liste DÉPLAÇABLE : uniquement des articles actifs, donc tout
   // couple (from, to) y est valide — plus aucun cas où l'on refuserait le
   // déplacement, ce qui désynchronisait l'affichage des données.
-  const renderItem = ({ item }) => (
-    <DragWrap enabled={activeItems.length > 1}>
-      {(drag) => renderRow(item, drag)}
-    </DragWrap>
-  );
+  // « Ranger par rayon » : lignes d'en-tête de rayon, glisser-déposer coupé.
+  const renderItem = ({ item }) => {
+    if (item && item.__rayon) {
+      return (
+        <Text style={rayonStyles.titre} numberOfLines={1} accessibilityRole="header">
+          {item.nom || t('listeAvancee.rayonAutres')}
+        </Text>
+      );
+    }
+    return (
+      <DragWrap enabled={!parRayon && !readOnly && activeItems.length > 1}>
+        {(drag) => renderRow(item, drag)}
+      </DragWrap>
+    );
+  };
 
   // Réordonnancement parmi les actifs : on réécrit uniquement les positions
   // actives du tableau source, les barrés ne bougent jamais de leurs cases.
   const onReorder = ({ from, to }) => {
-    if (from === to) return;
+    if (from === to || parRayon || readOnly) return;
     setItems(prev => {
       const slots = prev.map((it, i) => (it && !it.crossed ? i : -1)).filter(i => i >= 0);
       if (from < 0 || to < 0 || from >= slots.length || to >= slots.length) return prev;
@@ -896,7 +1195,7 @@ export default function ListScreen() {
   // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bordures + bouton)
   // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
   const barreBasVisible = !readOnly && itemsToSend.length > 0;
-  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton : 0;
+  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton + (prixEstime ? 26 : 0) : 0;
   const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
   const margeBasListe = hauteurBarreBas + hauteurToast + 24;
   const etatSynchroTexte = (!readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID && etatSynchro)
@@ -911,6 +1210,9 @@ export default function ListScreen() {
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={lancerScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
+      peutAjouter={peutAjouter} libellePartage={partageEditable ? t('listeAvancee.partageModifiable') : null}
+      suggestionsPour={suggestionsPour} onChoisirPuce={choisirPuce} titreHabituels={t('listeAvancee.habituels')}
+      libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
       modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}
       onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
   );
@@ -935,7 +1237,8 @@ export default function ListScreen() {
           modeSelection={modeSelection}
           onSelectionner={() => { setSelection(new Set()); fermerFeuille(); }}
           onToutBarrer={() => { toggleStrikeAll(); fermerFeuille(); }}
-          onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }} />
+          onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }}
+          parRayon={parRayon} onParRayon={() => { basculerParRayon(); fermerFeuille(); }} />
       );
     }
     if (f === 'listes' || f === 'creerListe' || f === 'renommerListe') {
@@ -978,9 +1281,9 @@ export default function ListScreen() {
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <SafeAreaView style={lstyles.screen} edges={['top']}>
       <ReorderableList
-        data={activeItems}
+        data={donneesListe}
         onReorder={onReorder}
-        keyExtractor={(it) => it.id}
+        keyExtractor={cleArticle}
         renderItem={renderItem}
         // La sélection vit hors des articles : les lignes sont redessinées quand elle change.
         extraData={selection}
@@ -1032,7 +1335,7 @@ export default function ListScreen() {
                 <Ionicons name={hideCrossed ? 'chevron-down' : 'chevron-up'} size={18} color={THEME.muted} />
               </TouchableOpacity>
               {crossedItems.map(it => (
-                <View key={it.id}>{renderRow(it, undefined)}</View>
+                <View key={cleArticle(it)}>{renderRow(it, undefined)}</View>
               ))}
             </View>
           ) : null
@@ -1067,6 +1370,12 @@ export default function ListScreen() {
           <Ionicons name="bag-check-outline" size={18} color={MARCHE.surAccent} />
           <Text style={lstyles.ctaTxt} numberOfLines={1}>{modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
         </TouchableOpacity>
+        {prixEstime && (
+          <Text style={rayonStyles.prix} numberOfLines={1}
+            accessibilityLabel={t('listeAvancee.prixEstimeA11y', { prix: fmtPrice(prixEstime.total) })}>
+            {t('listeAvancee.prixEstime', { prix: fmtPrice(prixEstime.total) })}
+          </Text>
+        )}
       </View>
       )}
 
@@ -1074,7 +1383,7 @@ export default function ListScreen() {
         <View style={[lstyles.toastAnnuler, { bottom: barreBasVisible ? hauteurBarreBas + 8 : 12 }]}
           accessibilityLiveRegion="polite">
           <Text style={lstyles.toastAnnulerTxt} numberOfLines={1}>
-            {t('listScreen.supprimes', { count: annulation.retires.length, defaultValue_one: '{{count}} article supprimé', defaultValue_other: '{{count}} articles supprimés' })}
+            {annulation.message || t('listScreen.supprimes', { count: annulation.retires.length, defaultValue_one: '{{count}} article supprimé', defaultValue_other: '{{count}} articles supprimés' })}
           </Text>
           <TouchableOpacity onPress={annulerSuppression} activeOpacity={0.7} style={lstyles.toastAnnulerBtn} accessibilityRole="button">
             <Text style={lstyles.toastAnnulerBtnTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
@@ -1098,3 +1407,9 @@ export default function ListScreen() {
     </View>
   );
 }
+
+// En-têtes de rayon (« Par rayon ») et prix estimé sous le bouton du bas.
+const rayonStyles = creerStyles(() => ({
+  titre: { ...TYPO.boutonPetit, fontSize: 13, color: THEME.muted, letterSpacing: 0.4, textTransform: 'uppercase', marginTop: 20, marginBottom: 0, marginHorizontal: TAILLES.marge },
+  prix: { marginTop: 8, textAlign: 'center', fontSize: 13, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },
+}));

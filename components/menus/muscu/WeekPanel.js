@@ -9,6 +9,8 @@ import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
+import AvisLecture from '../suivi/AvisLecture';
+import usePersonnes from '../personnes/usePersonnes';
 import NutritionPanel from './NutritionPanel';
 import MonteeCard, { stepLabel } from './MonteeCard';
 import ExerciseDetail from './ExerciseDetail';
@@ -90,6 +92,8 @@ export default function WeekPanel({
   onOpenProgres,
 }) {
   const rangee = useRangeeSens();
+  // Fin de Pearl One : personne passée en lecture seule signalée une fois (même message qu'Aujourd'hui).
+  const personnes = usePersonnes();
   const compact = vue === 'aujourdhui';
   const avecSeance = vue !== 'nutrition';
   const avecNutrition = vue !== 'aujourdhui';
@@ -677,6 +681,7 @@ export default function WeekPanel({
   if (compact) {
     return (
       <View>
+        <AvisLecture p={personnes} />
         {sessionBlock}
         {bande}
         <Text style={s.sectionLbl}>{t('muscu.v2_yourWeek')}</Text>
@@ -693,6 +698,7 @@ export default function WeekPanel({
 
   return (
     <View>
+      <AvisLecture p={personnes} />
       <View style={[s.pills, rangee]}>{pills}</View>
       <Text style={s.dayTitle}>{dayLabel}</Text>
       <Text style={s.daySub}>
