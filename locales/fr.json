@@ -559,6 +559,8 @@
     "errorLoginFailed": "Identifiant ou mot de passe incorrect",
     "errorAccountNotFound": "Aucun compte trouvé avec cet email ou pseudo",
     "errorWrongPassword": "Mot de passe incorrect",
+    "errorAccountSuspended": "Ce compte est suspendu.",
+    "errorAccountBanned": "Ce compte est banni.",
     "errorBothEmpty": "Veuillez saisir votre email et mot de passe",
     "errorNoEmail": "Veuillez saisir votre email ou pseudo",
     "errorNoPassword": "Veuillez saisir votre mot de passe",

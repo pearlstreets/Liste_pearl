@@ -172,4 +172,14 @@ describe('fetchSharedWeeks', () => {
     getTokens.mockRejectedValueOnce(new Error('coffre'));
     expect(await fetchSharedWeeks()).toEqual([]);
   });
+
+  test('nullSiEchec : coupure ou erreur serveur -> null, sans compte -> []', async () => {
+    getTokens.mockResolvedValue({ access: 'a' });
+    apiJsonWithStatus.mockRejectedValueOnce(new Error('réseau'));
+    expect(await fetchSharedWeeks({ nullSiEchec: true })).toBeNull();
+    apiJsonWithStatus.mockResolvedValueOnce({ ok: false, status: 500, data: null });
+    expect(await fetchSharedWeeks({ nullSiEchec: true })).toBeNull();
+    getTokens.mockResolvedValue(null);
+    expect(await fetchSharedWeeks({ nullSiEchec: true })).toEqual([]);
+  });
 });

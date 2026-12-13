@@ -524,6 +524,8 @@
     "errorNoPassword": "Inserisca la Sua password",
     "errorRateLimit": "Troppi tentativi. Riprovi tra",
     "errorWrongPassword": "Password errata",
+    "errorAccountSuspended": "Questo account è sospeso.",
+    "errorAccountBanned": "Questo account è stato bannato.",
     "errorNetwork": "Impossibile connettersi al server. Controlli la connessione e riprovi.",
     "errorInvalidEmail": "Indirizzo email non valido",
     "errorPwdMismatch": "Le password non corrispondono",

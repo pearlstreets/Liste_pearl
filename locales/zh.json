@@ -524,6 +524,8 @@
     "errorNoPassword": "请输入您的密码",
     "errorRateLimit": "尝试次数过多，请等待",
     "errorWrongPassword": "密码不正确",
+    "errorAccountSuspended": "此账户已被暂停。",
+    "errorAccountBanned": "此账户已被封禁。",
     "errorNetwork": "无法连接到服务器。请检查您的网络连接后重试。",
     "errorInvalidEmail": "邮箱地址无效",
     "errorPwdMismatch": "两次输入的密码不一致",

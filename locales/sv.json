@@ -524,6 +524,8 @@
     "errorNoPassword": "Ange ditt lösenord",
     "errorRateLimit": "För många försök. Försök igen om",
     "errorWrongPassword": "Fel lösenord",
+    "errorAccountSuspended": "Det här kontot är avstängt.",
+    "errorAccountBanned": "Det här kontot är spärrat.",
     "errorNetwork": "Kan inte ansluta till servern. Kontrollera din anslutning och försök igen.",
     "errorInvalidEmail": "Ogiltig e-postadress",
     "errorPwdMismatch": "Lösenorden matchar inte",

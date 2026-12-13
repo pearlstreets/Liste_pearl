@@ -525,6 +525,8 @@
     "errorNoPassword": "Введите пароль",
     "errorRateLimit": "Слишком много попыток. Повторите через",
     "errorWrongPassword": "Неверный пароль",
+    "errorAccountSuspended": "Эта учётная запись приостановлена.",
+    "errorAccountBanned": "Эта учётная запись заблокирована.",
     "errorNetwork": "Не удалось подключиться к серверу. Проверьте подключение и повторите попытку.",
     "errorInvalidEmail": "Неверный адрес эл. почты",
     "errorPwdMismatch": "Пароли не совпадают",

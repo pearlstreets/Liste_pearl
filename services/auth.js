@@ -150,7 +150,12 @@ export async function finaliserConnexion(data) {
     return { success: true, user: authData };
   }
 
-  return { success: false, message: (data && data.message) || 'Login failed' };
+  // Message brut du serveur (en anglais) et statut du compte : traduits par l'écran de connexion.
+  return {
+    success: false,
+    message: (data && data.message) || '',
+    accountStatus: (data && data.account_status) || '',
+  };
 }
 
 // Logout

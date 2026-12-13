@@ -527,6 +527,8 @@
     "errorNoPassword": "يرجى إدخال كلمة المرور",
     "errorRateLimit": "محاولات كثيرة جدًا. أعيدوا المحاولة خلال",
     "errorWrongPassword": "كلمة المرور غير صحيحة",
+    "errorAccountSuspended": "هذا الحساب معلّق.",
+    "errorAccountBanned": "هذا الحساب محظور.",
     "errorNetwork": "تعذر الاتصال بالخادم. تحققوا من اتصالكم وحاولوا مرة أخرى.",
     "errorInvalidEmail": "عنوان بريد إلكتروني غير صالح",
     "errorPwdMismatch": "كلمتا المرور غير متطابقتين",

@@ -524,6 +524,8 @@
     "errorNoPassword": "パスワードを入力してください",
     "errorRateLimit": "試行回数が多すぎます。あと",
     "errorWrongPassword": "パスワードが正しくありません",
+    "errorAccountSuspended": "このアカウントは一時停止されています。",
+    "errorAccountBanned": "このアカウントは利用禁止になっています。",
     "errorNetwork": "サーバーに接続できません。接続を確認して、もう一度お試しください。",
     "errorInvalidEmail": "無効なメールアドレスです",
     "errorPwdMismatch": "パスワードが一致しません",

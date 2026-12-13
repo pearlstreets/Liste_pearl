@@ -524,6 +524,8 @@
     "errorNoPassword": "กรุณากรอกรหัสผ่านของคุณ",
     "errorRateLimit": "พยายามมากเกินไป ลองใหม่ในอีก",
     "errorWrongPassword": "รหัสผ่านไม่ถูกต้อง",
+    "errorAccountSuspended": "บัญชีนี้ถูกระงับ",
+    "errorAccountBanned": "บัญชีนี้ถูกแบน",
     "errorNetwork": "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่",
     "errorInvalidEmail": "ที่อยู่อีเมลไม่ถูกต้อง",
     "errorPwdMismatch": "รหัสผ่านไม่ตรงกัน",

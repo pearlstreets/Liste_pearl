@@ -524,6 +524,8 @@
     "errorNoPassword": "Bitte geben Sie Ihr Passwort ein",
     "errorRateLimit": "Zu viele Versuche. Versuchen Sie es erneut in",
     "errorWrongPassword": "Falsches Passwort",
+    "errorAccountSuspended": "Dieses Konto ist gesperrt.",
+    "errorAccountBanned": "Dieses Konto wurde dauerhaft gesperrt.",
     "errorNetwork": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "errorInvalidEmail": "Ungültige E-Mail-Adresse",
     "errorPwdMismatch": "Die Passwörter stimmen nicht überein",
