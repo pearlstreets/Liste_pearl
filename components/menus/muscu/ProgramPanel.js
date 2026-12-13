@@ -1,11 +1,13 @@
 // Panneau Programme de la section Muscu (design Atelier Vert) : « Votre semaine », une ligne par jour,
 // la séance du jour ou la prochaine dépliée en carte blanche, modification exercice par exercice
-// (séries, répétitions, repos, remplacement, ordre, ajout) et bibliothèque d'exercices.
+// (séries en un appui, répétitions, repos, remplacement, ordre, ajout), séance renommée, dupliquée, retirée ou
+// déplacée à un autre jour, modèles de programme et bibliothèque d'exercices.
+// Séries, repos et durée affichés : toujours ceux de la semaine (plan du contexte), les mêmes que la séance.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Stepper, GhostButton } from '../ui';
+import { Stepper, GhostButton, Field } from '../ui';
 import { useMuscu } from './MuscuContext';
 import {
   Card,
@@ -13,14 +15,17 @@ import {
   Sheet,
   BlackButton,
   TextLink,
+  ChipToggle,
   A,
   TYPE,
   clock,
   muscleColor,
-  ask,
+  MUSCLE_TINT,
+  keyboardDone,
 } from './kit';
 import ExercisePicker from './ExercisePicker';
 import MaterielManquant, { useSportPrefs } from './MaterielManquant';
+import ModelesSheet from './ModelesSheet';
 import { materielManquant } from '../../../lib/menus/sport';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
@@ -31,7 +36,19 @@ import {
   moveInProgram,
   estimateMinutes,
   dateKey,
+  cleanProgram,
 } from '../../../lib/menus/muscuTraining';
+import {
+  renameDay,
+  duplicateDay,
+  removeDay,
+  moveWeekday,
+  setSetsInProgram,
+  setRestInProgram,
+  autoInProgram,
+  activeOverride,
+  cleanOverride,
+} from '../../../lib/menus/muscuProgramme';
 import { movedWeekPlan } from '../../../lib/menus/muscuMoves';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
@@ -39,14 +56,30 @@ import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
+const JOURS = [0, 1, 2, 3, 4, 5, 6];
+
 /** Plage de répétitions lisible : « 8-12 » ou « 30-60 s » pour un exercice tenu. */
 const repsRange = (x, ex, t) => {
   const r = x.repsMin === x.repsMax ? `${x.repsMin}` : `${x.repsMin}-${x.repsMax}`;
   return ex && ex.unit === 'sec' ? t('muscu.pg_seconds', { n: r }) : r;
 };
 
+/** Image de l'exercice, ou une icône sobre (exercice personnel, sans animation). */
+const Vignette = memo(function Vignette({ exId }) {
+  const anim = animFor(exId);
+  if (anim && anim.poster) return <AnimPoster anim={anim} style={s.poster} />;
+  const ex = exerciseById(exId);
+  return (
+    <View
+      style={[s.poster, s.vignette, { backgroundColor: (ex && MUSCLE_TINT[ex.muscle]) ? MUSCLE_TINT[ex.muscle][0] : A.rest }]}
+    >
+      <Ionicons name="barbell-outline" size={18} color={ex ? muscleColor(ex.muscle) : A.muted} />
+    </View>
+  );
+});
+
 /** Ligne d'un exercice dans la carte du jour : nom à gauche, « 3 x 8-12 » en gras à droite. */
-const ExerciseLine = memo(function ExerciseLine({ x, editing, onPress, first }) {
+const ExerciseLine = memo(function ExerciseLine({ x, onPress, first }) {
   const { exName, t } = useMuscu();
   const ex = exerciseById(x.exId);
   return (
@@ -56,13 +89,46 @@ const ExerciseLine = memo(function ExerciseLine({ x, editing, onPress, first }) 
       accessibilityRole="button"
       style={[s.exLine, !first && s.exLineSep]}
     >
-      <AnimPoster anim={animFor(x.exId)} style={s.poster} />
+      <Vignette exId={x.exId} />
       <Text style={s.exName} numberOfLines={2}>
         {exName(x.exId)}
       </Text>
       <Text style={s.exSets}>{`${x.sets} x ${repsRange(x, ex, t)}`}</Text>
-      {editing ? <Ionicons name="chevron-forward" size={16} color={A.faint} /> : null}
     </TouchableOpacity>
+  );
+});
+
+/** Ligne en modification : nom (un appui ouvre les réglages) et séries réglables en un appui. */
+const EditLine = memo(function EditLine({ x, sets, first, onOpen, onSets }) {
+  const { exName, t } = useMuscu();
+  const ex = exerciseById(x.exId);
+  return (
+    <View style={[s.exLine, !first && s.exLineSep]}>
+      <TouchableOpacity
+        onPress={onOpen}
+        activeOpacity={0.7}
+        accessibilityRole="button"
+        style={s.editName}
+      >
+        <Vignette exId={x.exId} />
+        <View style={{ flex: 1 }}>
+          <Text style={s.exName} numberOfLines={2}>
+            {exName(x.exId)}
+          </Text>
+          <Text style={s.exMeta} numberOfLines={1}>
+            {`${repsRange(x, ex, t)}${ex && ex.unit === 'sec' ? '' : ` ${t('muscu.mp_reps', 'rép.')}`} · ${clock(x.rest)}`}
+          </Text>
+        </View>
+      </TouchableOpacity>
+      <Stepper
+        compact
+        value={sets}
+        min={1}
+        max={10}
+        onChange={onSets}
+        label={`${t('muscu.pg_sets')} ${exName(x.exId)}`}
+      />
+    </View>
   );
 });
 
@@ -73,6 +139,7 @@ export default function ProgramPanel() {
     setProgram,
     regenerate,
     profile,
+    patchProfile,
     exName,
     muscleName,
     ownedFor,
@@ -82,15 +149,22 @@ export default function ProgramPanel() {
     log,
     today,
     adaptDay,
+    plan,
+    editProgram,
+    offerUndo,
   } = useMuscu();
-  // Dernier programme, lu par la confirmation de retrait (répondue plus tard).
+  // Dernier programme, lu par les actions répondues plus tard.
   const progRef = useRef(program);
   progRef.current = program;
-  // Exercice en cours de modification : { dayId, index }.
+  // Exercice en cours de modification : { dayId, index } (place dans le programme enregistré).
   const [edit, setEdit] = useState(null);
+  // Réglages d'une séance (nom, dupliquer, jour, retirer) : { dayId, w }.
+  const [dayEdit, setDayEdit] = useState(null);
+  const [nom, setNom] = useState('');
   // Ajout dans une séance (dayId) ou bibliothèque (picker 'browse').
   const [picker, setPicker] = useState(null);
   const [detail, setDetail] = useState(null);
+  const [modeles, setModeles] = useState(false);
   const fromLibrary = useRef(false);
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
@@ -110,12 +184,12 @@ export default function ProgramPanel() {
     }
   }, [profile, sport]);
 
-  const confirmRegenerate = useCallback(() => {
-    ask(t('muscu.pg_regenTitle'), t('muscu.pg_regenText'), [
-      { text: t('muscu.pg_cancel'), style: 'cancel' },
-      { text: t('muscu.pg_regenConfirm'), style: 'destructive', onPress: () => regenerate() },
-    ]);
-  }, [t, regenerate]);
+  // Recréer : tout de suite, l'ancien programme est gardé (« Annuler » et « Programmes précédents »).
+  const recreer = useCallback(() => {
+    setEdit(null);
+    setDayEdit(null);
+    regenerate();
+  }, [regenerate]);
 
   // Semaine type : même répartition que « Ma semaine » (weekPlan) ; un jour déjà fait montre la séance faite.
   // Aujourd'hui suit minuit et le retour dans l'app (today vient du contexte).
@@ -137,7 +211,7 @@ export default function ProgramPanel() {
       if (x) doneIdx[w] = x;
     }
     // Séances manquées déplacées ou passées (« Ma semaine ») comprises : les deux écrans disent pareil.
-    const plan = movedWeekPlan(
+    const wp = movedWeekPlan(
       program,
       log,
       weekdays,
@@ -146,7 +220,7 @@ export default function ProgramPanel() {
       profile.moves,
       whenOf(0).getTime()
     );
-    const sorted = Object.keys(plan)
+    const sorted = Object.keys(wp)
       .map(Number)
       .sort((a, b) => a - b);
     // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui. Un jour passé sans séance
@@ -161,13 +235,23 @@ export default function ProgramPanel() {
       return {
         w,
         label: label.charAt(0).toUpperCase() + label.slice(1),
-        day: faitDay || plan[w] || null,
+        day: faitDay || wp[w] || null,
         done: !!fait,
-        missed: !fait && w < todayIdx && !!plan[w],
+        missed: !fait && w < todayIdx && !!wp[w],
         order: n >= 0 ? n : 99,
       };
     });
   }, [program, weekdays, log, lang, todayIdx, today, profile.moves]);
+
+  // Consignes passagères de la barre « Demander » (sans jambes cette semaine, haltères seulement aujourd'hui).
+  const ov = useMemo(() => activeOverride(profile.override, today), [profile.override, today]);
+  const retablir = (part) => {
+    const cur = cleanOverride(profile.override);
+    patchProfile({
+      override:
+        part === 'muscles' ? { ...cur, muscles: [], until: null } : { ...cur, equip: [], equipDate: null },
+    });
+  };
 
   if (!program) {
     return (
@@ -181,13 +265,29 @@ export default function ProgramPanel() {
             onPress={() => regenerate()}
             style={s.emptyBtn}
           />
+          <TextLink
+            label={t('muscu.mp_modeles', 'Modèles')}
+            onPress={() => setModeles(true)}
+            style={s.emptyLink}
+          />
         </Card>
+        <ModelesSheet visible={modeles} onClose={() => setModeles(false)} />
       </View>
     );
   }
 
+  // Séance de la semaine telle qu'elle sera faite (plan) : séries, repos et durée de chaque exercice, par sa
+  // place dans le programme enregistré (src).
+  const planDay = (d) => (d && plan && plan.program.days.find((x) => x.id === d.id)) || null;
+  const planned = (d, index) => {
+    const pd = planDay(d);
+    return (pd && pd.exercises.find((x) => x.src === index)) || null;
+  };
+  const shownDay = (d) => (!d ? d : adaptDay(d) || d);
+
   const editDay = edit ? program.days.find((d) => d.id === edit.dayId) : null;
   const editItem = editDay ? editDay.exercises[edit.index] : null;
+  const editPlan = editItem ? planned(editDay, edit.index) : null;
   const editEx = editItem ? exerciseById(editItem.exId) : null;
   const isSec = editEx && editEx.unit === 'sec';
   const repMin = isSec ? 10 : 1;
@@ -199,6 +299,8 @@ export default function ProgramPanel() {
     if (!edit) return;
     setProgram(editInProgram(program, edit.dayId, edit.index, p));
   };
+  const setSets = (dayId, index, v) => setProgram(setSetsInProgram(progRef.current, dayId, index, v));
+  const setRest = (v) => edit && setProgram(setRestInProgram(program, edit.dayId, edit.index, v));
   const setRepsMin = (v) => patch({ repsMin: v, repsMax: Math.max(v, editItem.repsMax) });
   const setRepsMax = (v) => patch({ repsMax: v, repsMin: Math.min(v, editItem.repsMin) });
   const move = (dir) => {
@@ -208,26 +310,12 @@ export default function ProgramPanel() {
     setProgram(moveInProgram(program, edit.dayId, edit.index, dir));
     setEdit({ ...edit, index: j });
   };
-  // Retirer : confirmé d'abord (les réglages de l'exercice, séries, répétitions et repos, sont perdus).
+  // Retirer : tout de suite, « Annuler » rend l'exercice avec ses réglages.
   const remove = () => {
     if (!edit || !editItem) return;
     const { dayId, index } = edit;
-    const exId = editItem.exId;
-    ask(t('muscu.pg_removeTitle', { name: exName(exId) }), t('muscu.pg_removeText'), [
-      { text: t('muscu.pg_cancel'), style: 'cancel' },
-      {
-        text: t('muscu.pg_remove'),
-        style: 'destructive',
-        onPress: () => {
-          setEdit(null);
-          const cur = progRef.current;
-          const d = cur && cur.days.find((x) => x.id === dayId);
-          // Toujours le même exercice (rien n'a bougé entre-temps).
-          if (d && d.exercises[index] && d.exercises[index].exId === exId)
-            setProgram(editInProgram(cur, dayId, index, null));
-        },
-      },
-    ]);
+    setEdit(null);
+    editProgram(editInProgram(progRef.current, dayId, index, null), 'mp_undoRetire');
   };
   const swap = (exId) => {
     if (!edit) return;
@@ -240,7 +328,57 @@ export default function ProgramPanel() {
     if (target === 'browse') {
       fromLibrary.current = true;
       setDetail(exId);
-    } else if (target) setProgram(addToProgram(program, target, exId, profile && profile.goal));
+    } else if (target) setProgram(addToProgram(progRef.current, target, exId, profile && profile.goal));
+  };
+
+  /* ---- séance : nom, dupliquer, jour de la semaine, retirer ---- */
+  const dayOfEdit = dayEdit ? program.days.find((d) => d.id === dayEdit.dayId) : null;
+  const openDayEdit = (d, w) => {
+    setNom(d.name || '');
+    setDayEdit({ dayId: d.id, w });
+  };
+  const saveName = () => {
+    if (!dayOfEdit || nom.trim() === (dayOfEdit.name || '')) return;
+    setProgram(renameDay(progRef.current, dayOfEdit.id, nom));
+  };
+  const closeDayEdit = () => {
+    saveName();
+    setDayEdit(null);
+  };
+  const dupliquer = () => {
+    if (!dayOfEdit) return;
+    saveName();
+    const r = duplicateDay(progRef.current, dayOfEdit.id);
+    if (r) editProgram(r.program, 'mp_undoDuplique');
+    setDayEdit(null);
+  };
+  const retirerSeance = () => {
+    if (!dayOfEdit) return;
+    const next = removeDay(progRef.current, dayOfEdit.id);
+    setDayEdit(null);
+    if (next) editProgram(next, 'mp_undoSeanceRetiree');
+  };
+  const changerJour = (to) => {
+    if (!dayEdit) return;
+    const r = moveWeekday(weekdays, dayEdit.w, to);
+    if (!r) return;
+    if (r.swap) {
+      // Deux jours d'entraînement : leurs séances s'échangent (ordre de la semaine).
+      const target = week[to] && week[to].day;
+      const p = cleanProgram(progRef.current);
+      const a = p ? p.days.findIndex((d) => d.id === dayEdit.dayId) : -1;
+      const b = p && target ? p.days.findIndex((d) => d.id === target.id) : -1;
+      if (a < 0 || b < 0 || a === b) return;
+      const days = [...p.days];
+      [days[a], days[b]] = [days[b], days[a]];
+      editProgram({ ...p, days }, 'mp_undoJour');
+    } else {
+      const avant = profile.trainWeekdays;
+      patchProfile({ trainWeekdays: r.weekdays });
+      offerUndo('mp_undoJour', () => patchProfile({ trainWeekdays: avant }));
+    }
+    setOpenW(to);
+    setDayEdit({ ...dayEdit, w: to });
   };
 
   const alternatives = editItem
@@ -263,72 +401,148 @@ export default function ProgramPanel() {
         : missedRow
           ? missedRow.w
           : null;
-  // Séance de la semaine telle qu'elle sera faite (semaine de montée ou allégée : séries ajustées), comme sur
-  // Aujourd'hui ; en modification, la séance du programme elle-même (c'est elle que l'on change).
-  const shownDay = (d) => (editing || !d ? d : adaptDay(d) || d);
   const openIdx = openW === null ? autoOpen : openW;
+
+  // Montée progressive : séances encore plus courtes que la durée choisie (expliqué, jamais une surprise).
+  const choisi = Number(profile.trainMin) || 0;
+  const court =
+    !editing &&
+    plan &&
+    plan.state &&
+    !plan.state.deload &&
+    choisi > 0 &&
+    plan.minutes.length > 0 &&
+    Math.max(...plan.minutes) <= choisi - 10;
+  const groupe = (list) => list.map((m) => muscleName(m)).join(', ');
 
   return (
     <View>
       <Text style={s.title}>{t('muscu.v2_yourWeek')}</Text>
       {editing ? <TexteEquilibre style={s.hint}>{t('muscu.pg_editHint')}</TexteEquilibre> : null}
+      {court ? (
+        <TexteEquilibre style={s.hint}>
+          {t('muscu.mp_monteeCourt', {
+            n: choisi,
+            defaultValue:
+              'Montée progressive : séances un peu plus courtes que {{n}} min les premières semaines, le volume augmente ensuite.',
+          })}
+        </TexteEquilibre>
+      ) : null}
+      {ov.muscles.length ? (
+        <View style={s.consigne}>
+          <Text style={s.consigneTxt} numberOfLines={2}>
+            {t('muscu.mp_sansSemaine', {
+              list: groupe(ov.muscles),
+              defaultValue: 'Cette semaine sans : {{list}}',
+            })}
+          </Text>
+          <TextLink label={t('muscu.mp_retablir', 'Rétablir')} onPress={() => retablir('muscles')} />
+        </View>
+      ) : null}
+      {ov.equip.length ? (
+        <View style={s.consigne}>
+          <Text style={s.consigneTxt} numberOfLines={2}>
+            {t('muscu.mp_materielJour', {
+              list: ov.equip.map((e) => t(`muscu.equip_${e}`)).join(', '),
+              defaultValue: "Aujourd'hui seulement : {{list}}",
+            })}
+          </Text>
+          <TextLink label={t('muscu.mp_retablir', 'Rétablir')} onPress={() => retablir('equip')} />
+        </View>
+      ) : null}
 
       <View style={s.week}>
         {week.map((r) => {
           const open = r.day && r.w === openIdx;
           if (open) {
             const day = shownDay(r.day);
+            const raw = program.days.find((d) => d.id === r.day.id) || r.day;
             const isToday = r.w === todayIdx;
             return (
               <View key={r.w} style={s.openCard}>
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={() => setOpenW(-1)}
-                  accessibilityRole="button"
-                  accessibilityState={{ expanded: true }}
-                  style={s.openHead}
-                >
-                  <Text style={s.openDay}>{r.label}</Text>
-                  <Text style={s.openName} numberOfLines={2}>
-                    {dayName(day)}
-                  </Text>
-                  <View style={s.tag}>
-                    <Text style={s.tagTxt} numberOfLines={1}>
-                      {isToday
-                        ? t('muscu.v2_today')
-                        : r === nextRow
-                          ? t('muscu.av_pg_next')
-                          : r.missed
-                            ? t('muscu.wk_missed')
-                            : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                <View style={s.openHead}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => setOpenW(-1)}
+                    accessibilityRole="button"
+                    accessibilityState={{ expanded: true }}
+                    style={s.openHeadMain}
+                  >
+                    <Text style={s.openDay}>{r.label}</Text>
+                    <Text style={s.openName} numberOfLines={2}>
+                      {dayName(day)}
                     </Text>
-                  </View>
-                </TouchableOpacity>
-                {day.exercises.length ? (
+                  </TouchableOpacity>
+                  {editing ? (
+                    <TouchableOpacity
+                      onPress={() => openDayEdit(raw, r.w)}
+                      activeOpacity={0.7}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('muscu.mp_seanceReglages', 'Régler la séance')}
+                      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+                      style={s.dayGear}
+                    >
+                      <Ionicons name="ellipsis-horizontal" size={18} color={A.ink} />
+                    </TouchableOpacity>
+                  ) : (
+                    <View style={s.tag}>
+                      <Text style={s.tagTxt} numberOfLines={1}>
+                        {isToday
+                          ? t('muscu.v2_today')
+                          : r === nextRow
+                            ? t('muscu.av_pg_next')
+                            : r.missed
+                              ? t('muscu.wk_missed')
+                              : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+                {editing ? (
+                  raw.exercises.length ? (
+                    raw.exercises.map((x, i) => {
+                      const pl = planned(raw, i);
+                      return (
+                        <EditLine
+                          key={`${x.exId}-${i}`}
+                          x={pl ? { ...x, rest: pl.rest } : x}
+                          sets={pl ? pl.sets : x.sets}
+                          first={i === 0}
+                          onOpen={() => setEdit({ dayId: raw.id, index: i })}
+                          onSets={(v) => setSets(raw.id, i, v)}
+                        />
+                      );
+                    })
+                  ) : (
+                    <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
+                  )
+                ) : day.exercises.length ? (
                   day.exercises.map((x, i) => (
                     <ExerciseLine
                       key={`${x.exId}-${i}`}
                       x={x}
                       first={i === 0}
-                      editing={editing}
-                      onPress={() =>
-                        editing ? setEdit({ dayId: day.id, index: i }) : setDetail(x.exId)
-                      }
+                      onPress={() => setDetail(x.exId)}
                     />
                   ))
                 ) : (
                   <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
                 )}
                 {editing ? (
-                  <TouchableOpacity
-                    onPress={() => setPicker(day.id)}
-                    activeOpacity={0.75}
-                    accessibilityRole="button"
-                    style={s.addBtn}
-                  >
-                    <Ionicons name="add" size={16} color={A.greenText} />
-                    <Text style={s.addTxt} numberOfLines={1}>{t('muscu.pg_addExercise')}</Text>
-                  </TouchableOpacity>
+                  <View style={s.editFoot}>
+                    <Text style={s.editMin}>
+                      {t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => setPicker(raw.id)}
+                      activeOpacity={0.75}
+                      accessibilityRole="button"
+                      style={s.addBtn}
+                    >
+                      <Ionicons name="add" size={16} color={A.greenText} />
+                      <Text style={s.addTxt} numberOfLines={1}>{t('muscu.pg_addExercise')}</Text>
+                    </TouchableOpacity>
+                  </View>
                 ) : null}
                 <TouchableOpacity
                   onPress={() => setEditing((v) => !v)}
@@ -381,6 +595,11 @@ export default function ProgramPanel() {
           />
         ) : null}
         <GhostButton
+          label={t('muscu.mp_modeles', 'Modèles')}
+          icon="albums-outline"
+          onPress={() => setModeles(true)}
+        />
+        <GhostButton
           label={t('muscu.pg_library')}
           icon="search"
           onPress={() => setPicker('browse')}
@@ -395,13 +614,10 @@ export default function ProgramPanel() {
             onPress={() => setMaterielOpen(true)}
           />
         ) : null}
-        <GhostButton
-          label={t('muscu.pg_regenerate')}
-          icon="refresh"
-          danger
-          onPress={confirmRegenerate}
-        />
+        <GhostButton label={t('muscu.pg_regenerate')} icon="refresh" onPress={recreer} />
       </View>
+
+      <ModelesSheet visible={modeles} onClose={() => setModeles(false)} />
 
       <Sheet
         visible={materielOpen}
@@ -412,6 +628,62 @@ export default function ProgramPanel() {
         {materielOpen ? (
           <View style={{ paddingBottom: 24 }}>
             <MaterielManquant profile={profile} t={t} />
+          </View>
+        ) : null}
+      </Sheet>
+
+      <Sheet
+        visible={!!dayOfEdit}
+        onClose={closeDayEdit}
+        title={dayOfEdit ? dayName(dayOfEdit) : ''}
+      >
+        {dayOfEdit ? (
+          <View style={{ paddingBottom: 12 }}>
+            <Text style={s.fieldLabel}>{t('muscu.mp_nomSeance', 'Nom de la séance')}</Text>
+            <Field
+              {...keyboardDone}
+              value={nom}
+              onChangeText={setNom}
+              onEndEditing={saveName}
+              onSubmitEditing={saveName}
+              placeholder={dayName({ ...dayOfEdit, name: '' })}
+              maxLength={40}
+              returnKeyType="done"
+              style={s.nameField}
+            />
+            <Text style={s.fieldLabel}>{t('muscu.mp_jourSemaine', 'Jour de la semaine')}</Text>
+            <View style={s.jours}>
+              {JOURS.map((j) => (
+                <ChipToggle
+                  key={j}
+                  label={t(`days.short.${j}`)}
+                  on={dayEdit.w === j}
+                  onPress={() => changerJour(j)}
+                />
+              ))}
+            </View>
+            <View style={s.moveRow}>
+              <TouchableOpacity
+                onPress={dupliquer}
+                disabled={program.days.length >= 7}
+                activeOpacity={0.75}
+                accessibilityRole="button"
+                style={[s.moveBtn, program.days.length >= 7 && s.off]}
+              >
+                <Ionicons name="copy-outline" size={16} color={A.ink} />
+                <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.mp_dupliquer', 'Dupliquer')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={retirerSeance}
+                disabled={program.days.length <= 1}
+                activeOpacity={0.75}
+                accessibilityRole="button"
+                style={[s.moveBtn, program.days.length <= 1 && s.off]}
+              >
+                <Ionicons name="trash-outline" size={16} color={A.ink} />
+                <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.mp_retirerSeance', 'Retirer')}</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         ) : null}
       </Sheet>
@@ -431,10 +703,10 @@ export default function ProgramPanel() {
             <View style={[s.setting, s.settingFirst]}>
               <Text style={s.settingLabel}>{t('muscu.pg_sets')}</Text>
               <Stepper
-                value={editItem.sets}
+                value={editPlan ? editPlan.sets : editItem.sets}
                 min={1}
                 max={10}
-                onChange={(v) => patch({ sets: v })}
+                onChange={(v) => setSets(edit.dayId, edit.index, v)}
                 label={t('muscu.pg_sets')}
               />
             </View>
@@ -469,15 +741,22 @@ export default function ProgramPanel() {
             <View style={s.setting}>
               <Text style={s.settingLabel}>{t('muscu.pg_rest')}</Text>
               <Stepper
-                value={editItem.rest}
-                min={30}
+                value={editPlan ? editPlan.rest : editItem.rest}
+                min={15}
                 max={300}
                 step={15}
                 format={clock}
-                onChange={(v) => patch({ rest: v })}
+                onChange={setRest}
                 label={t('muscu.pg_rest')}
               />
             </View>
+            {editItem.fixed || editItem.restFixed ? (
+              <TextLink
+                label={t('muscu.mp_auto', "Laisser l'app ajuster chaque semaine")}
+                onPress={() => setProgram(autoInProgram(program, edit.dayId, edit.index))}
+                style={s.autoLink}
+              />
+            ) : null}
 
             <View style={s.moveRow}>
               <TouchableOpacity
@@ -519,7 +798,7 @@ export default function ProgramPanel() {
                         {exName(a.id)}
                       </Text>
                       <Text style={s.altMeta} numberOfLines={1}>
-                        {`${t(`muscu.equip_${a.equip}`)}, ${
+                        {`${muscleName(a.muscle)} · ${t(`muscu.equip_${a.equip}`)} · ${
                           a.kind === 'poly' ? t('muscu.pg_kindPoly') : t('muscu.pg_kindIso')
                         }`}
                       </Text>
@@ -621,6 +900,7 @@ const s = creerStyles(() => ({
   exSets: { fontSize: 14, fontWeight: '700', color: A.ink },
   emptyDay: { ...TYPE.small, paddingVertical: 12 },
   addBtn: {
+    flex: 1,
     height: TAILLES.boutonPetit,
     flexDirection: 'row',
     alignItems: 'center',
@@ -682,4 +962,34 @@ const s = creerStyles(() => ({
   altName: { fontSize: 15, fontWeight: '600', color: A.ink },
   altMeta: { fontSize: 12, color: A.muted, marginTop: 2 },
   removeWrap: { alignItems: 'center', marginTop: 20 },
+  editName: { flex: 1, flexDirection: 'row', alignItems: 'center', marginRight: ESPACE.s },
+  exMeta: { fontSize: 12, color: A.muted, marginTop: 2 },
+  vignette: { width: 64, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  openHeadMain: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center' },
+  dayGear: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: A.rest,
+  },
+  editFoot: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s, gap: ESPACE.m },
+  editMin: { fontSize: 13, fontWeight: '600', color: A.muted },
+  consigne: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: A.rest,
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginTop: ESPACE.s,
+    gap: ESPACE.m,
+  },
+  consigneTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
+  emptyLink: { marginTop: ESPACE.l },
+  fieldLabel: { ...TYPE.small, fontWeight: '600', marginTop: ESPACE.m, marginBottom: ESPACE.s },
+  nameField: { borderRadius: RAYON.champ, height: TAILLES.champ },
+  jours: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACE.s },
+  autoLink: { alignSelf: 'flex-start', marginTop: ESPACE.m },
 }));

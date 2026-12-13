@@ -67,8 +67,18 @@ import {
   startSession,
   nextDay,
 } from '../../../lib/menus/muscuTraining';
-import { exerciseById } from '../../../lib/menus/muscuExercises';
+import {
+  exerciseById,
+  setCustomExercises,
+  cleanCustomExercise,
+  CUSTOM_MAX,
+  CUSTOM_PREFIX,
+} from '../../../lib/menus/muscuExercises';
 import { progressiveProgram } from '../../../lib/menus/muscuMontee';
+import { withSnapshot, restoreSnapshot } from '../../../lib/menus/muscuProgramme';
+import { buildModele, modeleById } from '../../../lib/menus/muscuModeles';
+import { appliquerCommande } from '../../../lib/menus/muscuCommandes';
+import { DEFAULT_WEEKDAYS } from '../../../lib/menus/muscuSetup';
 
 const Ctx = createContext(null);
 
@@ -120,6 +130,17 @@ export function MuscuProvider({
       off();
     };
   }, [pid]);
+  // Exercices personnels de la personne affichée : enregistrés avant tout rendu qui les lit (un effet
+  // passerait après le premier rendu des enfants, qui afficheraient la fiche provisoire). Écriture
+  // idempotente d'un registre de module (même liste = même résultat), sans état React : sûre pendant le rendu,
+  // même rendue deux fois (mode strict) ou abandonnée.
+  useMemo(() => {
+    try {
+      setCustomExercises(ficheBrute.customEx);
+    } catch {
+      // liste illisible : les exercices « perso-… » restent lus par leur fiche provisoire
+    }
+  }, [ficheBrute.customEx]);
   const profile = useMemo(() => ficheMuscuAvecSuivi(ficheBrute, suivi), [ficheBrute, suivi]);
   const [program, setProgramState] = useState(null);
   const [log, setLog] = useState([]);
@@ -246,6 +267,11 @@ export function MuscuProvider({
           });
         }
         profileRef.current = next;
+        try {
+          setCustomExercises(next.customEx);
+        } catch {
+          // fiche provisoire des exercices « perso-… »
+        }
         setProfile(next);
         setProgramState(cleanProgram(pr));
         logRef.current = Array.isArray(l) ? l : [];
@@ -431,15 +457,74 @@ export function MuscuProvider({
     [patchProfile]
   );
 
+  // Dernier programme connu (actions enchaînées dans le même instant, « Annuler »).
+  const programRef = useRef(program);
+  programRef.current = program;
   const setProgram = useCallback(
     (p) => {
       if (lecRef.current) return null;
       const next = cleanProgram(p);
+      programRef.current = next;
       setProgramState(next);
       persist('program', sv.program, next);
       return next;
     },
     [persist, sv]
+  );
+
+  // « Annuler » du dernier changement réversible (bandeau en bas de Muscu) : { cle, params, at, run }.
+  const [undo, setUndo] = useState(null);
+  const undoRef = useRef(null);
+  const offerUndo = useCallback((cle, run, params = {}) => {
+    const u = typeof run === 'function' ? { cle, params, run, at: Date.now() } : null;
+    undoRef.current = u;
+    setUndo(u);
+  }, []);
+  const clearUndo = useCallback(() => {
+    undoRef.current = null;
+    setUndo(null);
+  }, []);
+  const runUndo = useCallback(() => {
+    const u = undoRef.current;
+    undoRef.current = null;
+    setUndo(null);
+    if (u && typeof u.run === 'function') {
+      try {
+        u.run();
+      } catch {
+        // rien n'a changé : le programme et la fiche restent tels quels
+      }
+    }
+  }, []);
+
+  /** Jours d'avant (rendus par « Annuler » et « Programmes précédents ») ; lit la fiche à jour (référence). */
+  const profilJours = useCallback(
+    () => ({
+      trainDays: profileRef.current.trainDays,
+      trainWeekdays: profileRef.current.trainWeekdays,
+    }),
+    []
+  );
+
+  /**
+   * Remplace le programme : l'ancien rejoint les programmes précédents (3 gardés) et « Annuler » le rend tel
+   * quel (programme et jours). info : { why, label, profil } ; joursPatch : jours de la fiche à écrire.
+   */
+  const replaceProgram = useCallback(
+    (next, info = {}, joursPatch = null, cle = 'mp_undoRecree') => {
+      if (lecRef.current || !next) return null;
+      const before = programRef.current;
+      const avant = profilJours();
+      const out = setProgram(before ? withSnapshot(next, before, { ...info, profil: avant }) : next);
+      if (joursPatch) patchProfile(joursPatch);
+      if (before)
+        offerUndo(cle, () => {
+          setProgram(before);
+          if (joursPatch) patchProfile(avant);
+        });
+      return out;
+    },
+    [setProgram, offerUndo, patchProfile, profilJours]
   );
 
   // Matériel de chaque lieu : la salle a tout, la maison son inventaire.
@@ -494,7 +579,7 @@ export function MuscuProvider({
         p.home === profile.home
           ? owned
           : { salle: ownedAt('salle'), maison: ownedAt('maison', p.home) };
-      return setProgram(
+      return replaceProgram(
         buildProgram({
           days: p.trainDays || 3,
           place: p.place,
@@ -504,10 +589,137 @@ export function MuscuProvider({
           gymDays: p.gymDays,
           trainMin: p.trainMin,
           owned: ow,
-        })
+        }),
+        { why: 'regen' }
       );
     },
-    [profile, setProgram, owned]
+    [profile, replaceProgram, owned]
+  );
+
+  /** Programme d'un modèle, adapté à la personne (aperçu : rien n'est écrit). */
+  const modeleProgram = useCallback(
+    (id) => {
+      try {
+        return buildModele(id, {
+          owned,
+          place: profile.place,
+          level: profile.level,
+          goal: profile.goal,
+          focus: profile.focus,
+          trainMin: profile.trainMin,
+          gymDays: profile.gymDays,
+        });
+      } catch {
+        return null;
+      }
+    },
+    [owned, profile]
+  );
+  /** « Utiliser ce modèle » : le programme actuel est gardé (Annuler, Programmes précédents). */
+  const applyModele = useCallback(
+    (id) => {
+      const m = modeleById(id);
+      const next = modeleProgram(id);
+      if (!m || !next) return null;
+      const cur = profileRef.current;
+      const n = m.days;
+      const jours =
+        cur.trainDays === n
+          ? null
+          : {
+              trainDays: n,
+              trainWeekdays:
+                cur.trainWeekdays && cur.trainWeekdays.length !== n
+                  ? DEFAULT_WEEKDAYS[n] || null
+                  : cur.trainWeekdays,
+            };
+      return replaceProgram(next, { why: 'modele', label: id }, jours, 'mp_undoModele');
+    },
+    [modeleProgram, replaceProgram]
+  );
+  /** Restaure un programme précédent (n° dans la liste) ; le programme actuel est gardé à sa place. */
+  const restoreProgram = useCallback(
+    (index) => {
+      if (lecRef.current) return null;
+      const before = programRef.current;
+      const avant = profilJours();
+      const r = restoreSnapshot(before, index, { profil: avant });
+      if (!r) return null;
+      const out = setProgram(r.program);
+      const jours =
+        r.profil && r.profil.trainDays ? { trainDays: r.profil.trainDays, trainWeekdays: r.profil.trainWeekdays } : null;
+      if (jours) patchProfile(jours);
+      offerUndo('mp_undoRestaure', () => {
+        setProgram(before);
+        if (jours) patchProfile(avant);
+      });
+      return out;
+    },
+    [setProgram, patchProfile, offerUndo, profilJours]
+  );
+  /** Modification du programme avec « Annuler » (retrait d'un exercice, d'une séance…). */
+  const editProgram = useCallback(
+    (next, cle) => {
+      const before = programRef.current;
+      const out = setProgram(next);
+      if (out && before && cle) offerUndo(cle, () => setProgram(before));
+      return out;
+    },
+    [setProgram, offerUndo]
+  );
+
+  /** Crée un exercice personnel ({ name, muscle, equip, unit }) ; rend son id, ou null. */
+  const createExercise = useCallback(
+    (fields) => {
+      if (lecRef.current) return null;
+      const list = profileRef.current.customEx || [];
+      if (list.length >= CUSTOM_MAX) return null;
+      const c = cleanCustomExercise({
+        ...fields,
+        id: `${CUSTOM_PREFIX}${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`,
+      });
+      if (!c) return null;
+      const next = [...list, c];
+      setCustomExercises(next);
+      patchProfile({ customEx: next });
+      return c.id;
+    },
+    [patchProfile]
+  );
+
+  /**
+   * Commande rapide de la barre « Demander » (lib/menus/muscuCommandes.js) appliquée tout de suite :
+   * rend { cle, params, undo } ou null (rien à changer). undo() remet la fiche et le programme d'avant.
+   */
+  const runCommand = useCallback(
+    (cmd) => {
+      if (lecRef.current) return null;
+      const cur = profileRef.current;
+      const before = programRef.current;
+      let r = null;
+      try {
+        r = appliquerCommande(cmd, {
+          profile: cur,
+          program: before,
+          today: dateKey(Date.now()),
+          owned: owned[cur.place === 'salle' ? 'salle' : 'maison'],
+        });
+      } catch {
+        r = null;
+      }
+      if (!r) return null;
+      const keys = Object.keys(r.profil || {});
+      const avant = {};
+      for (const k of keys) avant[k] = cur[k];
+      if (keys.length) patchProfile(r.profil);
+      if (r.program) setProgram(withSnapshot(r.program, before, { why: 'commande', profil: profilJours() }));
+      const undoFn = () => {
+        if (keys.length) patchProfile(avant);
+        if (r.program) setProgram(before);
+      };
+      return { cle: r.cle, params: r.params || {}, undo: undoFn, equip: r.equip, muscles: r.muscles };
+    },
+    [owned, patchProfile, setProgram, profilJours]
   );
 
   // Récupération des muscles (recalculée à chaque séance terminée et toutes les 10 minutes).
@@ -539,11 +751,46 @@ export function MuscuProvider({
           focus: profile.focus,
           trainMin: profile.trainMin,
           trainDays: profile.trainDays,
+          repos: profile.repos,
+          override: profile.override,
         },
         today,
         ownedFor,
       }),
-    [program, log, today, ownedFor, profile.level, profile.focus, profile.trainMin, profile.trainDays]
+    [
+      program,
+      log,
+      today,
+      ownedFor,
+      profile.level,
+      profile.focus,
+      profile.trainMin,
+      profile.trainDays,
+      profile.repos,
+      profile.override,
+    ]
+  );
+  /** Version de la semaine d'un programme quelconque (aperçu d'un modèle : mêmes séries et durée). */
+  const planOf = useCallback(
+    (p) => {
+      try {
+        return progressiveProgram(p, {
+          log,
+          profile: {
+            level: profile.level,
+            focus: profile.focus,
+            trainMin: profile.trainMin,
+            trainDays: p && p.days ? p.days.length : profile.trainDays,
+            repos: profile.repos,
+          },
+          today,
+          ownedFor,
+        });
+      } catch {
+        return null;
+      }
+    },
+    [log, today, ownedFor, profile.level, profile.focus, profile.trainMin, profile.trainDays, profile.repos]
   );
   /** La séance du programme dans sa version de la semaine (même identifiant), ou telle quelle. */
   const adaptDay = useCallback(
@@ -624,8 +871,19 @@ export function MuscuProvider({
     [pid]
   );
 
-  const exName = useCallback((id) => t(`muscu.ex.${id}.name`), [t]);
-  const exTip = useCallback((id) => t(`muscu.ex.${id}.tip`), [t]);
+  // Exercice personnel : son nom tel que saisi, sans conseil traduit.
+  const exName = useCallback(
+    (id) => {
+      const ex = exerciseById(id);
+      if (ex && ex.custom) return ex.name || t('muscu.mp_exPerso', 'Exercice personnel');
+      return t(`muscu.ex.${id}.name`);
+    },
+    [t]
+  );
+  const exTip = useCallback((id) => {
+    const ex = exerciseById(id);
+    return ex && ex.custom ? '' : t(`muscu.ex.${id}.tip`);
+  }, [t]);
   const muscleName = useCallback((mu) => t(`muscu.muscle_${mu}`), [t]);
   const dayName = useCallback(
     (day) =>
@@ -697,6 +955,18 @@ export function MuscuProvider({
       unmoveSession,
       applyKcal,
       undoKcal,
+      replaceProgram,
+      modeleProgram,
+      applyModele,
+      restoreProgram,
+      editProgram,
+      createExercise,
+      runCommand,
+      planOf,
+      undo,
+      offerUndo,
+      runUndo,
+      clearUndo,
     }),
     [
       ready,
@@ -746,6 +1016,18 @@ export function MuscuProvider({
       unmoveSession,
       applyKcal,
       undoKcal,
+      replaceProgram,
+      modeleProgram,
+      applyModele,
+      restoreProgram,
+      editProgram,
+      createExercise,
+      runCommand,
+      planOf,
+      undo,
+      offerUndo,
+      runUndo,
+      clearUndo,
     ]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

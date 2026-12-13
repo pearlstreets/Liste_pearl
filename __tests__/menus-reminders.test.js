@@ -99,8 +99,9 @@ describe('réglages', () => {
       plan: { on: false, weekday: 6, hour: 10, minute: 0 },
       shop: { on: false, weekday: 5, hour: 10, minute: 0 },
       prep: { on: false },
-      seance: { on: false },
-      pesee: { on: false, hour: 7, minute: 30 },
+      seance: { on: false, avance: 60 },
+      pesee: { on: false, hour: 7, minute: 30, weekday: null },
+      manquee: { on: false, hour: 8, minute: 0 },
     });
   });
 
