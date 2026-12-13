@@ -31,6 +31,7 @@ import {
   profilCompact,
 } from '../../../lib/menus/demanderIA';
 import { dayIndexIn } from '../../../lib/menus/weeks';
+import { lireCommande } from '../../../lib/menus/muscuCommandes';
 
 const NON_COMPRIS = {
   cle: 'rep.nonCompris',
@@ -231,6 +232,26 @@ function BarreMuscu({ style }) {
   const local = useCallback(
     (phrase) => {
       const cur = muRef.current;
+      // Commande rapide (« séance de 45 min », « plus de bras »…) : réglée sur place, sans réseau
+      // (intention vide = pas d'appel au serveur), appliquée seulement après « Appliquer ».
+      let cmd = null;
+      try {
+        cmd = lireCommande(phrase);
+      } catch {
+        cmd = null;
+      }
+      if (cmd)
+        return {
+          intention: { vide: true, commande: true },
+          rep: {
+            cle: 'rep.commande',
+            params: { defaultValue: 'Voici ce que je peux régler pour vous.' },
+            actions: [{ type: 'commande', cmd }],
+            meta: {},
+            vide: false,
+            avertir: false,
+          },
+        };
       const intention = comprendre(phrase, { domaine: 'muscu', lexique });
       if (intention.vide) return { intention, rep: NON_COMPRIS };
       const { lieux, usuel } = materiels();
