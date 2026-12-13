@@ -24,10 +24,10 @@ beforeAll(() => {
   parId = new Map(prompts.map((p) => [p.id, p]));
 });
 
-test('liste de travail : 150 recettes écrites à la main sans photo, tout le catalogue généré, 443 ingrédients', () => {
+test('liste de travail : 150 recettes écrites à la main sans photo, tout le catalogue généré, 447 ingrédients', () => {
   expect(recettes.filter((r) => r.source === 'main')).toHaveLength(150);
   expect(recettes.filter((r) => r.source === 'gen').length).toBe(donnees.charger().core.alive);
-  expect(ingredients).toHaveLength(443);
+  expect(ingredients).toHaveLength(447);
   expect(prompts).toHaveLength(recettes.length + ingredients.length);
 });
 
@@ -54,6 +54,8 @@ test('style commun et consignes partout, aucun texte interdit hors de la consign
   }
 });
 
+const DANS_LA_PATE = ['beurre', 'beurre-demi-sel', 'oeuf', 'lait', 'amande-poudre'];
+
 test('20 recettes réelles : titre anglais et ingrédients principaux présents', () => {
   const choix = [];
   const main = recettes.filter((r) => r.source === 'main');
@@ -68,6 +70,8 @@ test('20 recettes réelles : titre anglais et ingrédients principaux présents'
     const bas = p.toLowerCase();
     if (r.source === 'gen') {
       for (const k of r.recette.dp.mains) {
+        // beurre, oeuf, lait, poudre d'amande d'un dessert : dans la pâte, volontairement absents du prompt
+        if (r.recette.course === 'dessert' && DANS_LA_PATE.includes(k)) continue;
         const nom = P.nomDansPlat(ctx.nomEn(k)).toLowerCase();
         expect({ id: r.id, k, present: bas.includes(nom) }).toEqual({ id: r.id, k, present: true });
       }

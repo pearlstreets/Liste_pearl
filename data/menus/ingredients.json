@@ -5519,5 +5519,53 @@
    "label": "paquet"
   },
   "pantry": true
+ },
+ "pain-hot-dog": {
+  "emoji": "🌭",
+  "aisle": "boulangerie",
+  "pricePerUnit": 0.4,
+  "pack": {
+   "qty": 6,
+   "unit": "u",
+   "label": "lot de 6"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten",
+   "lait"
+  ]
+ },
+ "graines-basilic": {
+  "emoji": "🌱",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "yerba-mate": {
+  "emoji": "🧉",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false
+ },
+ "rooibos": {
+  "emoji": "🍵",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "boîte"
+  },
+  "pantry": false
  }
 }

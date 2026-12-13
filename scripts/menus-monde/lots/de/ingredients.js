@@ -8,4 +8,11 @@ module.exports = {
       ar: 'بيكربونات الصوديوم', th: 'เบกกิ้งโซดา',
     },
   },
+  'pain-hot-dog': {
+    fiche: { emoji: '🌭', aisle: 'boulangerie', pricePerUnit: 0.4, pack: { qty: 6, unit: 'u', label: 'lot de 6' }, pantry: false, allergens: ['gluten', 'lait'] },
+    noms: {
+      fr: 'Pains à hot-dog', en: 'Hot dog buns', de: 'Hot-Dog-Brötchen', es: 'Panes de perrito caliente', it: 'Panini per hot dog', pt: 'Pães de cachorro-quente', nl: 'Hotdogbroodjes',
+      sv: 'Korvbröd', ru: 'Булочки для хот-дога', zh: '热狗面包', ja: 'ホットドッグ用パン', ar: 'خبز الهوت دوغ', th: 'ขนมปังฮอทดอก',
+    },
+  },
 };
