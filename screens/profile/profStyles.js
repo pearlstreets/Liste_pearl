@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { MARCHE, SERIF, TAILLES, ETATS, RAYON, TYPO } from "../../components/ui/marche";
-import { INSET_BAS, THEME } from "../../components/commun/theme";
+import { INSET_BAS, INSET_HAUT, THEME } from "../../components/commun/theme";
 import { creerStyles } from '../../components/ui/apparence';
 
 export const profStyles = creerStyles(() => ({
@@ -112,7 +112,8 @@ export const profStyles = creerStyles(() => ({
 
   // Full-page modal header
   modalScreen: { flex: 1, backgroundColor: THEME.bg },
-  modalHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 56, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
+  // paddingTop de repli sous l'encoche ; les écrans le remplacent par useSafeAreaInsets().
+  modalHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: Math.max(56, INSET_HAUT + 12), paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: THEME.border },
   modalBack: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   // Avec poignée (glisser vers le bas pour fermer) : poignée au-dessus de la ligne flèche + titre.
   modalHeaderPoignee: { flexDirection: 'column', alignItems: 'stretch' },

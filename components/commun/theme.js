@@ -7,6 +7,8 @@ export let BRAND = MARCHE.ink; // encre (noire en clair, blanche en sombre)
 // Design system tokens — "modern delivery marketplace" look.
 // Barre de gestes / navigation Android : marge sous la derniere carte des pages.
 export const INSET_BAS = (initialWindowMetrics && initialWindowMetrics.insets && initialWindowMetrics.insets.bottom) || 0;
+// Barre d'état / encoche / Dynamic Island : repli quand la page ne lit pas useSafeAreaInsets().
+export const INSET_HAUT = (initialWindowMetrics && initialWindowMetrics.insets && initialWindowMetrics.insets.top) || 0;
 
 const construireTheme = () => ({
   brand: MARCHE.ink, brandDark: MARCHE.ink, brandSoft: MARCHE.subtle,

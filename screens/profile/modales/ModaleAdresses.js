@@ -5,7 +5,8 @@
 // le Panier (`direct`) : le retour ferme la fenêtre.
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur } from '../../../components/ui/zonesSures';
 import { useTranslation } from 'react-i18next';
 import * as Location from 'expo-location';
 import Modal from '../../../components/DeuxEcrans';
@@ -286,7 +287,7 @@ export default function ModaleAdresses({
 
   const rendreFormulaire = () => (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <ScrollView contentContainerStyle={profStyles.modalContenuForm} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[profStyles.modalContenuForm, { paddingBottom: 20 + basSur(zones, 0) }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <TouchableOpacity activeOpacity={0.85} onPress={geolocaliser} disabled={geoEnCours} style={[profStyles.geoBtn, geoEnCours && { backgroundColor: THEME.subtle }]}>
           {geoEnCours ? <ActivityIndicator color={THEME.brand} /> : <Ionicons name="navigate" size={18} color={THEME.brandDark} />}
           <Text numberOfLines={1} style={profStyles.geoBtnTxt}>{geoEnCours ? t('profile.locating') : t('profile.useMyLocation')}</Text>
@@ -378,6 +379,9 @@ export default function ModaleAdresses({
 
   // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
   const glisser = useGlisserPourFermer(retour);
+  // Pied « Ajouter une adresse » et boutons du formulaire au-dessus de la barre d'accueil /
+  // barre Android (zones lues dans la Modal, appliquées une seule fois).
+  const zones = useSafeAreaInsets();
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={retour} onDismiss={onDismiss}>
@@ -387,7 +391,7 @@ export default function ModaleAdresses({
           {vue === 'formulaire' ? rendreFormulaire() : (
             <>
               {rendreListe()}
-              <View style={profStyles.addrFooter}>
+              <View style={[profStyles.addrFooter, { paddingBottom: basSur(zones, 16) }]}>
                 <TouchableOpacity activeOpacity={0.9} onPress={ouvrirAjout} style={[profStyles.primaryBtn, profStyles.boutonPlein]} accessibilityRole="button">
                   <Ionicons name="add" size={18} color={MARCHE.blanc} />
                   <Text numberOfLines={1} style={[profStyles.primaryBtnTxt, profStyles.boutonPleinTxt]}>{t('profile.addrAdd', 'Ajouter une adresse')}</Text>
