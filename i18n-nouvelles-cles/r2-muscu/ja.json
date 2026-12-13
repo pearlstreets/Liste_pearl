@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "トレーニングを終了しますか？",
+      "wk_quit_text": "記録したセットは、後で再開すれば保存されたままです。",
+      "wk_quit_later": "後で再開",
+      "pf2_bestNeutral": "おすすめのトレーニング時間",
+      "pf2_why_actuel": "{{h}}（現在の時間）",
+      "pf_agePlaceholder": "例：30",
+      "pf_heightPlaceholder": "例：175 cm",
+      "pf_weightPlaceholder": "例：70 kg",
+      "av_st_weightNone": "体重を入力して変化を記録しましょう。"
+    }
+  }
+}

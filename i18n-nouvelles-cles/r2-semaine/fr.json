@@ -1,0 +1,31 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "Ce que j'ai déjà",
+      "vide": "Ajoutez ce que vous avez déjà : on l'utilise en premier",
+      "ajouter": "Ajouter",
+      "modifier": "Modifier",
+      "sous": "Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.",
+      "aucun": "Aucun aliment trouvé.",
+      "chezVous_one": "Chez vous ({{count}})",
+      "chezVous_other": "Chez vous ({{count}})",
+      "chezVous": "Chez vous ({{count}})",
+      "duMenu": "Dans vos menus de la semaine",
+      "frequents": "Souvent à la maison",
+      "termine": "Terminé",
+      "recomposer": "Recomposer la semaine avec ces aliments",
+      "aAcheter_one": "À acheter ({{count}})",
+      "aAcheter_other": "À acheter ({{count}})",
+      "aAcheter": "À acheter ({{count}})",
+      "rienAAcheter": "Vous avez déjà tout ce qu’il faut pour ces menus.",
+      "dejaChezVous_one": "Déjà chez vous ({{count}})",
+      "dejaChezVous_other": "Déjà chez vous ({{count}})",
+      "dejaChezVous": "Déjà chez vous ({{count}})",
+      "dejaLa": "Déjà chez vous",
+      "ajouterN_one": "Ajouter {{count}} article à ma liste",
+      "ajouterN_other": "Ajouter {{count}} articles à ma liste",
+      "ajouterN": "Ajouter {{count}} articles à ma liste",
+      "utilise": "Utilise : {{noms}} (déjà chez vous)"
+    }
+  }
+}

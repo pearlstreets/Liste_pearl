@@ -1,5 +1,5 @@
-// Feuilles du bas des courses par recette : changer de produit, basiques que l'on a peut-être déjà,
-// économie réalisée.
+// Feuilles du bas des courses : changer de produit, basiques que l'on a peut-être déjà, économie réalisée,
+// réglages des courses (liste cible, basiques du placard, tri) et détail des notes d'estimation.
 import React, { memo } from 'react';
 import {
   View,
@@ -12,7 +12,7 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from '../theme';
 import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { Sheet } from '../Sheets';
-import { GhostButton } from '../ui';
+import { GhostButton, Chip } from '../ui';
 import { IngredientThumb } from '../RecipeVisual';
 import { PhotoProduit, PetitBouton } from './ProduitLigne';
 import { offerId, productFormat } from '../../../lib/menus/pearl';
@@ -152,6 +152,83 @@ export const BasiquesSheet = memo(function BasiquesSheet({
   );
 });
 
+/**
+ * Réglages des courses : liste Pearl qui reçoit les courses, basiques du placard affichés ou non, tri des
+ * produits (vue Par recette). Chaque choix s'applique tout de suite, la feuille reste ouverte.
+ */
+export const ReglagesCoursesSheet = memo(function ReglagesCoursesSheet({
+  t,
+  lists,
+  listId,
+  onPickList,
+  pantryOn,
+  onTogglePantry,
+  tri,
+  triOptions,
+  onTri,
+  onClose,
+}) {
+  const { height } = useWindowDimensions();
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.titre}>{t('courses.reglages', 'Réglages')}</TexteEquilibre>
+      <ScrollView style={{ maxHeight: height * 0.6 }} showsVerticalScrollIndicator={false}>
+        <Text style={s.rubrique}>{t('shop.targetList')}</Text>
+        <View style={s.puces}>
+          {(Array.isArray(lists) ? lists : []).map((l) => (
+            <Chip
+              key={l.id}
+              icon="list"
+              label={l.name || t('shop.defaultList')}
+              on={l.id === listId}
+              onPress={() => onPickList(l.id)}
+            />
+          ))}
+        </View>
+        <View style={[s.puces, { marginTop: 4 }]}>
+          <Chip
+            small
+            icon={pantryOn ? 'checkmark' : 'add'}
+            label={t('shop.showBasics')}
+            on={pantryOn}
+            onPress={onTogglePantry}
+          />
+        </View>
+        {Array.isArray(triOptions) && triOptions.length ? (
+          <>
+            <Text style={s.rubrique}>{t('courses.sortTitle')}</Text>
+            <View style={s.puces}>
+              {triOptions.map((o) => (
+                <Chip key={o.value} label={o.label} on={o.value === tri} onPress={() => onTri(o.value)} />
+              ))}
+            </View>
+          </>
+        ) : null}
+      </ScrollView>
+      <View style={{ marginTop: 12 }}>
+        <BoutonNoir icon="checkmark" label={t('common.close')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
+/** Détail des notes des courses (estimation, articles sans prix, recettes retirées, mode d'emploi). */
+export const NotesCoursesSheet = memo(function NotesCoursesSheet({ notes, t, onClose }) {
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      {(Array.isArray(notes) ? notes : []).filter(Boolean).map((n, i) => (
+        <View key={String(i)} style={s.noteLigne}>
+          <Ionicons name="information-circle-outline" size={18} color={T.muted} style={{ marginRight: 8, marginTop: 1 }} />
+          <TexteEquilibre style={s.noteTxt}>{n}</TexteEquilibre>
+        </View>
+      ))}
+      <View style={{ marginTop: 12 }}>
+        <BoutonNoir label={t('common.close')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
 /** « Vous économisez X € » après la préparation, seulement quand un prix barré existe. */
 export const EconomieSheet = memo(function EconomieSheet({ amount, lang, t, onClose }) {
   return (
@@ -172,6 +249,10 @@ export const EconomieSheet = memo(function EconomieSheet({ amount, lang, t, onCl
 
 const s = creerStyles(() => ({
   titre: { fontSize: 20, fontWeight: '700', color: T.ink },
+  rubrique: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 12 },
+  puces: { flexDirection: 'row', flexWrap: 'wrap' },
+  noteLigne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 8 },
+  noteTxt: { flex: 1, fontSize: 14, color: T.ink, lineHeight: 20 },
   sous: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   offre: {
     flexDirection: 'row',

@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "Quitter la séance ?",
+      "wk_quit_text": "Vos séries notées sont gardées si vous reprenez plus tard.",
+      "wk_quit_later": "Reprendre plus tard",
+      "pf2_bestNeutral": "Horaires proposés pour vos séances",
+      "pf2_why_actuel": "{{h}}, votre horaire actuel",
+      "pf_agePlaceholder": "ex. 30",
+      "pf_heightPlaceholder": "ex. 175 cm",
+      "pf_weightPlaceholder": "ex. 70 kg",
+      "av_st_weightNone": "Ajoutez votre poids pour suivre son évolution."
+    }
+  }
+}

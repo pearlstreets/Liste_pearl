@@ -95,7 +95,9 @@ import {
 } from '../../lib/menus/sides';
 import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../lib/menus/planner';
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
+import { echangerRepas } from '../../lib/menus/ceSoir';
 import { arr } from '../../lib/menus/util';
+import { prefererFrigo } from '../../lib/menus/dejaChezVous';
 import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
 import { recipeListLines } from '../../lib/menus/recipeList';
@@ -128,6 +130,8 @@ import {
 
 const Ctx = createContext(null);
 export const useMenus = () => useContext(Ctx);
+// Contexte lui-même : relayé par MenusPartage aux onglets Menus et Muscu (un seul fournisseur pour les deux).
+export const MenusContexte = Ctx;
 // Durée maximale d'attente du préchargement des recettes avant d'afficher les Menus (les textes se chargent à la demande).
 const DATA_READY_MAX_MS = 1500;
 
@@ -290,7 +294,9 @@ export function MenusProvider({ children }) {
   // Données des recettes (catalogue généré, titres de la langue) : préparées en tranches courtes une fois les
   // interactions finies. Jamais bloquant : sans elles, les textes se chargent à la demande, et un échec
   // laisse seules les recettes écrites à la main (catalogStatus 'degraded').
+  // Ordre : plan et profil d'abord (lecture locale, `ready`), catalogue ensuite ; le squelette couvre l'attente.
   useEffect(() => {
+    if (!ready) return undefined;
     let off = false;
     const task = InteractionManager.runAfterInteractions(() => {
       preloadMenusData(lang)
@@ -319,7 +325,7 @@ export function MenusProvider({ children }) {
       clearTimeout(guard);
       if (task && typeof task.cancel === 'function') task.cancel();
     };
-  }, [lang]);
+  }, [lang, ready]);
 
   // Mesure d'usage anonyme : jamais bloquante, désactivable dans les réglages.
   useEffect(() => {
@@ -774,6 +780,19 @@ export function MenusProvider({ children }) {
     [planProfile, persist, recipeIndex, ingredients]
   );
 
+  /** « Ce soir » : échange les plats de deux repas de la semaine (lib/menus/ceSoir.js). Persisté et synchronisé. */
+  const exchangeMeals = useCallback(
+    async (keyA, keyB) => {
+      const cur = planRef.current;
+      if (!cur) return false;
+      const next = echangerRepas(cur, keyA, keyB);
+      if (next === cur) return false;
+      await persist(next);
+      return true;
+    },
+    [persist]
+  );
+
   /** Accompagnement d'un repas de la semaine : pose (identifiant) ou retire (null). Persisté et synchronisé. */
   const setMealSide = useCallback(
     async (mealKey, sideId) => {
@@ -833,11 +852,16 @@ export function MenusProvider({ children }) {
       const used = new Set(((cur && cur.meals) || []).map((m) => m.recipeId).filter(Boolean));
       // Catalogue généré : tirage par réservoir sur les colonnes, aucune copie du catalogue.
       if (catalogActive(recipeIndex))
-        return sampleMains(eligibleCatalog(recipeIndex, ingredients, prof), {
-          n,
-          exclude: used,
-          month: prof.month,
-        });
+        return prefererFrigo(
+          sampleMains(eligibleCatalog(recipeIndex, ingredients, prof), {
+            // tirage plus large avec un frigo : ceux qui l'utilisent passent devant
+            n: arr(fridgeRef.current).length ? n * 4 : n,
+            exclude: used,
+            month: prof.month,
+          }),
+          fridgeRef.current,
+          n
+        );
       const { mains } = eligibleRecipes({ recipes: recipeIndex, ingredients, profile: prof });
       let pool = mains.filter((r) => !used.has(r.id));
       const seasonal = pool.filter((r) => inSeason(r, prof.month));
@@ -847,7 +871,7 @@ export function MenusProvider({ children }) {
         const j = Math.floor(Math.random() * (i + 1));
         [a[i], a[j]] = [a[j], a[i]];
       }
-      return a.slice(0, n);
+      return prefererFrigo(a, fridgeRef.current, n);
     },
     [recipeIndex, ingredients, planProfile]
   );
@@ -1482,6 +1506,7 @@ export function MenusProvider({ children }) {
       swap,
       toggleLock,
       setFree,
+      exchangeMeals,
       setMealSide,
       setGuests,
       sidesFor,
@@ -1562,6 +1587,7 @@ export function MenusProvider({ children }) {
       swap,
       toggleLock,
       setFree,
+      exchangeMeals,
       setMealSide,
       setGuests,
       sidesFor,

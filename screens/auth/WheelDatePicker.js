@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, TouchableOpacity, Pressable, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, Pressable, ScrollView, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android (voir le fichier).
 import Modal from "../../components/DeuxEcrans";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
@@ -68,6 +69,8 @@ function Roues({ value, onCancel, onConfirm, t }) {
     mo: Math.max(0, Math.min(11, init.mo - 1)),
     d: Math.max(0, Math.min(30, init.d - 1)),
   });
+  // Haut de la boîte : toucher la poignée ou glisser vers le bas = Annuler (comme le fond).
+  const glisser = useGlisserPourFermer(onCancel);
   const confirm = () => {
     const y = years[sel.current.y];
     const mo = months[sel.current.mo];
@@ -78,7 +81,9 @@ function Roues({ value, onCancel, onConfirm, t }) {
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onCancel}>
       <Pressable style={lstyles.modalBackdrop} onPress={onCancel}>
+        <Animated.View style={glisser.style}>
         <Pressable style={[lstyles.modalBox, { paddingHorizontal: 10 }]} onPress={() => {}}>
+          <ZoneFermer glisser={glisser} label={t('common.close', 'Fermer')} style={{ marginTop: -20, marginBottom: -4 }} />
           <TexteEquilibre style={[lstyles.modalTitle, { textAlign: 'center' }]}>{t('auth.dob', 'Date de naissance')}</TexteEquilibre>
           <View style={{ height: WHEEL_ITEM_H * WHEEL_VISIBLE, justifyContent: 'center' }}>
             {/* bande de sélection centrale */}
@@ -98,6 +103,7 @@ function Roues({ value, onCancel, onConfirm, t }) {
             </TouchableOpacity>
           </View>
         </Pressable>
+        </Animated.View>
       </Pressable>
     </Modal>
   );

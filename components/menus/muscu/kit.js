@@ -2,6 +2,7 @@
 // en dégradé pour l'action du jour, boutons pleins noirs ou blancs, pastilles et feuille du bas.
 import React, { memo, useEffect, useState } from 'react';
 import {
+  Animated,
   View,
   Text,
   TouchableOpacity,
@@ -24,6 +25,7 @@ import { SOMBRE, surChangementTheme, creerStyles } from '../../ui/apparence';
 import useT from '../useT';
 import { langueEstRTL } from '../../../lib/sensEcriture';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 export { T, TAILLES, SERIF, MARCHE };
 
@@ -81,7 +83,7 @@ const A_SOMBRE = {
 
 /** Palette Atelier Vert (maquette app-atelier.html), boutons pleins en vert fluo. */
 const A_CLAIRE = {
-  bg: '#F5F6F3',
+  bg: '#FFFFFF',
   card: '#FFFFFF',
   ink: '#14211A', // encre
   black: '#D7F25C', // fond des boutons pleins : vert fluo
@@ -340,6 +342,8 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
   return (
     <Modal
       visible={!!visible}
@@ -362,14 +366,15 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
           accessibilityRole="button"
           accessibilityLabel={closeLabel}
         />
-        <View
+        <Animated.View
           style={[
             k.sheet,
             full && { height: '88%' },
             { paddingBottom: Math.max(16, insets.bottom + 8) },
+            glisser.style,
           ]}
         >
-          <View style={k.handle} />
+          <ZoneFermer glisser={glisser} label={closeLabel} poigneeStyle={k.handle} style={k.zoneFermer} />
           <View style={k.sheetHead}>
             <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
               {title}
@@ -385,7 +390,7 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
             {children}
           </ScrollView>
           {footer || null}
-        </View>
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -877,6 +882,7 @@ export function ask(title, text, buttons = []) {
 
 /** Fenêtre de confirmation du web pour ask() (même aspect que celle de la séance). Rien sur iOS et Android. */
 export function AskHost() {
+  const t = useT();
   const [q, setQ] = useState(null);
   useEffect(() => {
     if (Platform.OS !== 'web') return undefined;
@@ -886,6 +892,12 @@ export function AskHost() {
       if (askHost === fn) askHost = null;
     };
   }, []);
+  // Poignée du haut de la fenêtre : la toucher ou la glisser vers le bas vaut « Annuler » (comme le retour).
+  const glisser = useGlisserPourFermer(() => {
+    const c = q && q.buttons.find((b) => b && b.style === 'cancel');
+    setQ(null);
+    if (c && c.onPress) c.onPress();
+  });
   // Montée seulement à la question : la fenêtre s'ajoute alors en dernier à la page, au-dessus d'un volet
   // déjà ouvert (sinon elle resterait cachée derrière lui).
   if (Platform.OS !== 'web' || !q) return null;
@@ -895,9 +907,10 @@ export function AskHost() {
   };
   const cancel = q.buttons.find((b) => b && b.style === 'cancel');
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
+    <Modal visible transparent statusBarTranslucent animationType="fade" onRequestClose={() => press(cancel)}>
       <View style={k.cfBack}>
-        <View style={k.cfBox}>
+        <Animated.View style={[k.cfBox, glisser.style]}>
+          <ZoneFermer glisser={glisser} label={t('common.close')} style={k.cfZone} />
           <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.cfTitle}>
             {q.title}
           </TexteEquilibre>
@@ -924,7 +937,7 @@ export function AskHost() {
               </Pressable>
             ))}
           </View>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -970,6 +983,8 @@ export const k = creerStyles(() => ({
     padding: ESPACE.xl,
   },
   cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
+  // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
+  cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
   cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: 20 },
@@ -1081,6 +1096,7 @@ export const k = creerStyles(() => ({
     backgroundColor: A.line,
     marginBottom: 8,
   },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   sheetHead: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.m },
   sheetTitle: { flex: 1, ...TYPE.h2, marginRight: ESPACE.s },
   h2Row: {

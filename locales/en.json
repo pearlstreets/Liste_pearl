@@ -8,10 +8,35 @@
     "shops": "Shops",
     "menus": "Menus",
     "acheter": "Shop",
+    "muscu": "Fitness",
     "accueil": "Home"
   },
   "acheter": {
     "comparer": "Compare"
+  },
+  "achats": {
+    "panier": "Cart",
+    "dansLePanier": "In your cart",
+    "aAcheter": "To buy",
+    "panierVide": "Cart empty",
+    "videTitre": "Your groceries at the best price",
+    "videTexte": "Add what you need to My list: we compare the shops near you.",
+    "remplirListe": "Fill my list",
+    "coursesMenus": "Compare my meal plan groceries",
+    "suggestions": "Suggestions for you",
+    "parcourirRayons": "Browse aisles",
+    "economie": "Save up to {{montant}} by comparing",
+    "meilleursPrix": "The best prices near you",
+    "meilleurPrix": "Best price",
+    "partager": "Share",
+    "partageEconomie": "I'm saving up to {{montant}} on my groceries by comparing nearby shops with Pearl List.",
+    "partageTexte": "I compare grocery prices in shops near me with Pearl List.",
+    "cagnotte": "Wallet: {{montant}}",
+    "connexionTitre": "Unable to connect",
+    "connexionSous": "Check your internet connection and try again.",
+    "fraisIndisponibles": "Delivery fee unavailable",
+    "recalculerFrais": "Recalculate fees",
+    "prixMisAJour": "Price updated"
   },
   "listScreen": {
     "scan": "Scan",
@@ -34,7 +59,6 @@
     "deleteItem": "selected item",
     "deleteItem_one": "selected item",
     "deleteItem_other": "selected items",
-    "deleteItem_many": "selected items",
     "added": "added",
     "itemsAdded": "items added",
     "newListTitle": "New list",
@@ -99,7 +123,25 @@
       "riz": "Rice",
       "fruits": "Fruit",
       "legumes": "Vegetables"
-    }
+    },
+    "quantite": "Quantity",
+    "plusDOptions": "More options",
+    "finSelection": "Done",
+    "selectionner": "Select",
+    "synchro_envoi": "Syncing…",
+    "synchro_ok": "Saved to your account",
+    "synchro_erreur": "Offline, kept on this device",
+    "supprimes": "{{count}} items deleted",
+    "supprimes_zero": "{{count}} items deleted",
+    "supprimes_one": "{{count}} item deleted",
+    "supprimes_two": "{{count}} items deleted",
+    "supprimes_few": "{{count}} items deleted",
+    "supprimes_many": "{{count}} items deleted",
+    "supprimes_other": "{{count}} items deleted",
+    "sectionAchetes": "Bought",
+    "comparerSelection": "Compare selection",
+    "selectionAide": "Tap items to select",
+    "deleteItem_many": "selected items"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -129,10 +171,10 @@
     "search": "Search",
     "noItems": "No items",
     "addFromList": "Add products to My List",
-    "addFromListSub": "Then tap \"Compare my list\"",
+    "addFromListSub": "Their best prices show up here.",
     "clear": "Clear",
     "addProduct": "Add a product",
-    "defaultProducts": "Add items to My List then tap \"Compare my list\" to see results here.",
+    "defaultProducts": "Add items to My list to see their best prices here.",
     "quantity": "quantity",
     "continueShopping": "Continue shopping",
     "notFound": "not found in shops",
@@ -143,7 +185,10 @@
     "shopUnit": "shop",
     "shopUnitPlural": "shops",
     "clearConfirmMsg": "Clear the current comparison? The chosen products will be removed.",
-    "feesAtCart": "Fees calculated at checkout"
+    "feesAtCart": "Fees calculated at checkout",
+    "options": "Options",
+    "voirTout": "See all",
+    "viderSelection": "Clear selection"
   },
   "searchPopup": {
     "header": "What do you need?",
@@ -203,7 +248,9 @@
     "noProductMatch": "No product found",
     "instructions": "Special instructions",
     "addComment": "Add a comment",
+    "parcourirRayons": "Browse aisles",
     "openUntil": "Open · closes at {{time}}",
+    "openUntilMidnight": "Open until midnight",
     "openNow": "Open",
     "closedUntil": "Closed · opens at {{time}}",
     "closed": "Closed",
@@ -212,7 +259,15 @@
     "outOfZone": "Outside delivery area",
     "nearMe": "Near me",
     "openNowFilter": "Open now",
-    "searching": "Searching"
+    "searching": "Searching",
+    "prixSurDemande": "Price on request",
+    "localisationRefuseeTitre": "Location denied",
+    "localisationRefuseeTexte": "Turn it on in Settings to see the nearest shops.",
+    "plusTard": "Later",
+    "ouvrirReglages": "Open Settings",
+    "positionIntrouvableTitre": "Location unavailable",
+    "positionIntrouvableTexte": "Your location couldn't be read. Please try again in a moment.",
+    "produitTrouve": "Sells: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -236,7 +291,15 @@
     "shops": "Shops",
     "products": "Products",
     "manageHint": "Your favorite shops and products",
-    "addFromBuy": "Add them from the Shop tab"
+    "addFromBuy": "Add them from the Shop tab",
+    "introuvablesTitre": "Favourites no longer sold near you",
+    "introuvablesAide": "Nearby shops no longer offer them: remove them here if you like.",
+    "aucuneBoutiqueAide": "Tap a shop's heart to find it here.",
+    "voirBoutiques": "See shops",
+    "retirerBoutique": "Remove {{boutique}} from favourites",
+    "horsLigneTitre": "Offline for now",
+    "horsLigneAide": "They'll be back here as soon as they're online again.",
+    "aucunProduitAide": "Tap a product's heart to find it here."
   },
   "profile": {
     "guestTitle": "You're not logged in",
@@ -396,6 +459,18 @@
     "apparenceAutoSub": "Follows your phone setting",
     "apparenceClair": "Light",
     "apparenceSombre": "Dark",
+    "groupeCompte": "My account",
+    "groupeListes": "My lists",
+    "pearlOneMembre": "Member",
+    "cagnotte": "My wallet",
+    "chargementErreur": "Could not load your profile. Check your connection.",
+    "addrChargementErreur": "Could not load your addresses. Check your connection.",
+    "addrDeleteError": "Could not delete the address. Check your connection and try again.",
+    "addrDefaultError": "Could not change the default address. Check your connection and try again.",
+    "lienErreur": "Could not open this page. Please try again.",
+    "photoEnvoiErreur": "The photo is kept on this phone but could not be sent to your account. Please try again later.",
+    "groupeAchats": "My purchases",
+    "groupePlus": "More",
     "mealSportSettings": "Meal and workout settings",
     "mealSportSettingsHint": "Household, meals, diets, reminders and training"
   },
@@ -604,7 +679,6 @@
     "productsSelected": "product selected",
     "productsSelected_one": "product selected",
     "productsSelected_other": "products selected",
-    "productsSelected_many": "products selected",
     "addedToCart": "Added to cart",
     "productsAddedToCart": "product(s) added to cart",
     "viewCart": "View cart",
@@ -688,7 +762,16 @@
     "orderConfirmedDeliveryCart": "A driver will take charge of your order. Follow its status in My orders, at the top of the cart.",
     "noShopProductFound": "No product found for this shop.",
     "searchAllProducts": "Search all products",
-    "youWillPay": "You will pay {{amount}}"
+    "youWillPay": "You will pay {{amount}}",
+    "parcourirBoutiques": "Browse shops",
+    "remove": "Remove",
+    "walletUse": "Use my wallet balance",
+    "walletDeducted": "Paid from wallet",
+    "walletToPay": "To pay",
+    "walletToPayFrom": "To pay, from",
+    "walletCoversAll": "Your wallet covers everything: your card won't be charged.",
+    "walletMinOrder": "Wallet usable on orders from {{amount}}",
+    "productsSelected_many": "products selected"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -1453,6 +1536,9 @@
       "usageHint": "We only count, per day and per language, the menus generated, the shopping lists sent and the returns from one week to the next. These counts contain no account, device identifier or IP address.",
       "privacyNote": "Details of the data used and of your rights are given in our privacy policy.",
       "privacyLink": "Privacy policy",
+      "rubriqueProches": "Family and sharing",
+      "rubriqueCompte": "Account and sync",
+      "rubriqueDanger": "Danger zone",
       "blocMeals": "My meals",
       "blocReminders": "Reminders",
       "blocData": "Data and privacy"
@@ -1476,7 +1562,6 @@
       "ok": "{{count}} products added",
       "ok_one": "{{count}} product added",
       "ok_other": "{{count}} products added",
-      "ok_many": "{{count}} products added",
       "already": "Already added to your list",
       "okText": "Your \"{{name}}\" list is up to date.",
       "deltaText": "Only the difference has been added to \"{{name}}\".",
@@ -1491,7 +1576,8 @@
         "unknown_list": "This list no longer exists.",
         "corrupt": "Your list is unreadable. Nothing has been changed.",
         "empty": "There is nothing to add."
-      }
+      },
+      "ok_many": "{{count}} products added"
     },
     "week": {
       "title": "My week",
@@ -1519,16 +1605,13 @@
       "unsuitable": "{{count}} meals no longer suit your allergies or diets.",
       "unsuitable_one": "{{count}} meal no longer suits your allergies or diets.",
       "unsuitable_other": "{{count}} meals no longer suit your allergies or diets.",
-      "unsuitable_many": "{{count}} meals no longer suit your allergies or diets.",
       "unsuitableAction": "Replace these meals",
       "unsuitableAction_one": "Replace this meal",
       "unsuitableAction_other": "Replace these meals",
-      "unsuitableAction_many": "Replace these meals",
       "unsuitableBadge": "No longer suits your allergies or diets",
       "unsuitableConfirm": "{{count}} meals no longer suit your allergies or diets. Their ingredients would be added to your list.",
       "unsuitableConfirm_one": "{{count}} meal no longer suits your allergies or diets. Its ingredients would be added to your list.",
       "unsuitableConfirm_other": "{{count}} meals no longer suit your allergies or diets. Their ingredients would be added to your list.",
-      "unsuitableConfirm_many": "{{count}} meals no longer suit your allergies or diets. Their ingredients would be added to your list.",
       "warn": {
         "no_eligible": "No recipes match your requirements. Please relax them in settings.",
         "few_recipes": "Few recipes match your requirements. Some dishes are repeated.",
@@ -1556,14 +1639,24 @@
       "persons": "{{count}} people",
       "persons_one": "{{count}} person",
       "persons_other": "{{count}} people",
-      "persons_many": "{{count}} people",
       "alreadyCooked": "Already cooked",
       "perPerson": "{{price}} per person",
       "composeNext": "Plan next week",
       "nextBanner": "The weekend is coming. Get ahead: {{date}}.",
       "unavailable": "This recipe is no longer available",
       "prepared": "Batch prepared",
-      "sharedLink": "See my loved ones' week"
+      "sharedLink": "See my loved ones' week",
+      "moreActions": "More actions",
+      "regenerateConfirm": "Meals you haven't kept will be replaced with new ideas.",
+      "removeMealConfirm": "This meal becomes free. You can pick a recipe again at any time.",
+      "mealMore": "More meal actions",
+      "noSideIdea": "No side dish idea for this dish.",
+      "choisirPlat": "Pick a dish",
+      "unsuitable_many": "{{count}} meals no longer suit your allergies or diets.",
+      "unsuitableAction_many": "Replace these meals",
+      "unsuitableConfirm_many": "{{count}} meals no longer suit your allergies or diets. Their ingredients would be added to your list.",
+      "persons_many": "{{count}} people",
+      "mesRepas": "My meals"
     },
     "recipe": {
       "stepsOffline": "The steps of this recipe are not on your phone yet. Please connect to the internet, then try again.",
@@ -1578,7 +1671,6 @@
       "servingsKids": "including {{count}} children",
       "servingsKids_one": "including {{count}} child",
       "servingsKids_other": "including {{count}} children",
-      "servingsKids_many": "including {{count}} children",
       "costNote": "Around {{total}} total, or {{per}} per person",
       "ingredients": "Ingredients",
       "optional": "optional",
@@ -1624,7 +1716,10 @@
         "pate-sablee": "Sweet shortcrust pastry sheets",
         "pate-pizza": "Pizza doughs",
         "baguette": "Baguettes"
-      }
+      },
+      "more": "More actions",
+      "noSteps": "The steps for this recipe aren't available yet.",
+      "servingsKids_many": "including {{count}} children"
     },
     "course": {
       "plat": "Main course",
@@ -1654,8 +1749,8 @@
       "for": "For {{count}} people",
       "for_one": "For {{count}} person",
       "for_other": "For {{count}} people",
-      "for_many": "For {{count}} people",
-      "signature": "Composed with Pearl List"
+      "signature": "Composed with Pearl List",
+      "for_many": "For {{count}} people"
     },
     "units": {
       "g": "g",
@@ -1738,7 +1833,6 @@
       "summary": "{{count}} items, about {{total}}",
       "summary_one": "{{count}} item, about {{total}}",
       "summary_other": "{{count}} items, about {{total}}",
-      "summary_many": "{{count}} items, about {{total}}",
       "estimateNote": "Indicative estimate (~). The real price is the shop's, compare it next.",
       "targetList": "Which list?",
       "defaultList": "My List",
@@ -1750,7 +1844,6 @@
       "usedIn": "In {{count}} recipes",
       "usedIn_one": "In {{count}} recipe",
       "usedIn_other": "In {{count}} recipes",
-      "usedIn_many": "In {{count}} recipes",
       "emptyTitle": "No shopping yet",
       "emptyText": "Set up your week first.",
       "goPlan": "View my week",
@@ -1761,30 +1854,32 @@
       "add": "Add to my list",
       "noun_clove_one": "{{amount}} clove",
       "noun_clove_other": "{{amount}} cloves",
-      "noun_clove_many": "{{amount}} cloves",
       "noun_cube_one": "{{amount}} cube",
       "noun_cube_other": "{{amount}} cubes",
-      "noun_cube_many": "{{amount}} cubes",
       "pack_head_one": "{{count}} head",
       "pack_head_other": "{{count}} heads",
-      "pack_head_many": "{{count}} heads",
       "pack_box_one": "{{count}} box of {{size}}",
       "pack_box_other": "{{count}} boxes of {{size}}",
-      "pack_box_many": "{{count}} boxes of {{size}}",
       "pack_lot_one": "{{count}} pack of {{size}}",
       "pack_lot_other": "{{count}} packs of {{size}}",
-      "pack_lot_many": "{{count}} packs of {{size}}",
       "pack_roll_one": "{{count}} roll",
       "pack_roll_other": "{{count}} rolls",
-      "pack_roll_many": "{{count}} rolls",
       "pack_slices_one": "{{count}} pack of slices",
       "pack_slices_other": "{{count}} packs of slices",
-      "pack_slices_many": "{{count}} packs of slices",
       "pack_cubes_one": "{{count}} box of cubes",
       "pack_cubes_other": "{{count}} boxes of cubes",
-      "pack_cubes_many": "{{count}} boxes of cubes",
       "unpriced": "Items without an estimated price, not counted in the total: {{count}}",
-      "missingRecipes": "Some recipes in the plan are no longer available."
+      "missingRecipes": "Some recipes in the plan are no longer available.",
+      "summary_many": "{{count}} items, about {{total}}",
+      "usedIn_many": "In {{count}} recipes",
+      "noun_clove_many": "{{amount}} cloves",
+      "noun_cube_many": "{{amount}} cubes",
+      "pack_head_many": "{{count}} heads",
+      "pack_box_many": "{{count}} boxes of {{size}}",
+      "pack_lot_many": "{{count}} packs of {{size}}",
+      "pack_roll_many": "{{count}} rolls",
+      "pack_slices_many": "{{count}} packs of slices",
+      "pack_cubes_many": "{{count}} boxes of cubes"
     },
     "aisles": {
       "fruits-legumes": "Fruit and vegetables",
@@ -1835,7 +1930,17 @@
         "quick30": "Ready in 30 min",
         "budget": "Budget friendly",
         "balanced": "Balanced"
-      }
+      },
+      "barPlaceholder": "Search 12,000+ recipes",
+      "filters": {
+        "title": "Filters",
+        "button": "Filters ({{n}})",
+        "count": "Results: {{n}}",
+        "show": "Show results",
+        "groups": "Categories",
+        "health": "Cravings"
+      },
+      "clearFilters": "Clear filters"
     },
     "fridge": {
       "intro": "Indicate what you have left, we will find recipes that use it.",
@@ -1854,9 +1959,9 @@
       "usesUp": "Uses up {{count}} leftovers.",
       "usesUp_one": "Uses up {{count}} leftover.",
       "usesUp_other": "Uses up {{count}} leftovers.",
-      "usesUp_many": "Uses up {{count}} leftovers.",
       "noneTitle": "No recipes found",
-      "noneText": "Add more ingredients."
+      "noneText": "Add more ingredients.",
+      "usesUp_many": "Uses up {{count}} leftovers."
     },
     "history": {
       "intro": "Weeks you have confirmed.",
@@ -1877,7 +1982,9 @@
       "coverTitle": "Shops covering most of your list",
       "coverItem": "Items {{count}}/{{total}}: {{price}}",
       "recipeTitle": "Ingredients available at Pearl Streets",
-      "freeCta": "Order or book at Pearl Streets"
+      "freeCta": "Order or book at Pearl Streets",
+      "trouves_one": "{{count}} item found at Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} items found at Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "Add a recipe",
@@ -1955,7 +2062,6 @@
       "total": "for {{count}} recipes, oven and hob included",
       "total_one": "for {{count}} recipe, oven and hob included",
       "total_other": "for {{count}} recipes, oven and hob included",
-      "total_many": "for {{count}} recipes, oven and hob included",
       "saved": "{{time}} saved compared with one recipe after another",
       "rest": "Then {{time}} resting in the fridge",
       "missing": "Deleted recipes removed from the session: {{count}}",
@@ -1989,7 +2095,8 @@
         "chop": "Chop",
         "cut": "Cut",
         "prepare": "Prepare"
-      }
+      },
+      "total_many": "for {{count}} recipes, oven and hob included"
     },
     "shared": {
       "title": "My loved ones' week",
@@ -2042,7 +2149,6 @@
       "keepDays": "Leftovers keep for {{count}} days in the fridge, in a sealed container.",
       "keepDays_one": "Leftovers keep for {{count}} day in the fridge, in a sealed container.",
       "keepDays_other": "Leftovers keep for {{count}} days in the fridge, in a sealed container.",
-      "keepDays_many": "Leftovers keep for {{count}} days in the fridge, in a sealed container.",
       "allergen": {
         "gluten": "Gluten",
         "crustaces": "Crustaceans",
@@ -2094,7 +2200,8 @@
         "salt": "Salt",
         "source": "Source: Ciqual table, Anses",
         "energyValue": "{{kj}} kJ / {{kcal}} kcal"
-      }
+      },
+      "keepDays_many": "Leftovers keep for {{count}} days in the fridge, in a sealed container."
     },
     "likes": {
       "title": "What you like",
@@ -2179,6 +2286,17 @@
       "fillCart": "Fill the {{name}} cart",
       "done": "Done",
       "error": "Something went wrong, please try again."
+    },
+    "enseigneFav": {
+      "chez": "My shopping at: {{name}}",
+      "change": "Change",
+      "changeA11y": "Change favourite store",
+      "openSite": "Open website",
+      "search": "Search",
+      "sheetTitle": "Favourite store",
+      "sheetSub": "Your shopping follows this store. Prices stay the Pearl estimate, marked “~”.",
+      "settingsSection": "Shopping",
+      "settingsLabel": "Favourite store"
     },
     "muscu": {
       "title": "Bodybuilding and nutrition",
@@ -3421,6 +3539,22 @@
       "prog_rest_arms": "Rest recommended, your arms are still recovering, {{h}} h",
       "prog_rest_core": "Rest recommended, your abs are still recovering, {{h}} h",
       "prog_rest_many": "Rest recommended, several muscles are still recovering, {{h}} h",
+      "wk_plus": "More actions",
+      "pr_deleted": "Workout deleted",
+      "pr_photos": "Photos and measurements",
+      "pg_materielManquant": "Missing equipment ({{n}})",
+      "pg_materielTitre": "Missing equipment",
+      "hero_showExercises": "See exercises ({{n}})",
+      "hero_hideExercises": "Hide exercises",
+      "hero_backToday": "Back to today",
+      "hero_noProgramSub": "Three questions and your program is ready.",
+      "hero_walk": "Walk",
+      "hero_customTitle": "Create a custom workout",
+      "hero_customSub": "Say what you want, we build the workout",
+      "hero_nutritionTitle": "Today's nutrition",
+      "hero_nutritionSub": "Calories, protein and meals",
+      "set_grpPersons": "People you follow",
+      "set_addPersonSub": "Follow a loved one's training",
       "reposFiniTitre": "Rest is over",
       "reposFiniTexte": "Let's go: time for your next set.",
       "seancePour": "{{prenom}}'s workout",
@@ -3439,7 +3573,16 @@
       "export_sommeil": "Sleep (h)",
       "export_humeur": "Mood (1 to 5)",
       "export_kcal": "Calories",
-      "export_faite": "Workout done (min)"
+      "export_faite": "Workout done (min)",
+      "wk_quit_title": "Leave the workout?",
+      "wk_quit_text": "The sets you've logged are kept if you resume later.",
+      "wk_quit_later": "Resume later",
+      "pf2_bestNeutral": "Suggested times for your workouts",
+      "pf2_why_actuel": "{{h}}, your current time",
+      "pf_agePlaceholder": "e.g. 30",
+      "pf_heightPlaceholder": "e.g. 175 cm",
+      "pf_weightPlaceholder": "e.g. 70 kg",
+      "av_st_weightNone": "Add your weight to track how it changes."
     },
     "courses": {
       "byAisle": "By aisle",
@@ -3471,13 +3614,15 @@
       "ingredients": "{{count}} ingredients",
       "ingredients_one": "{{count}} ingredient",
       "ingredients_other": "{{count}} ingredients",
-      "ingredients_many": "{{count}} ingredients",
       "orderSplit": "{{n}} in your cart, {{m}} added to your list",
       "orderSplit_one": "{{n}} in your cart, {{m}} added to your list",
       "acheterIngredients": "Buy the ingredients",
       "acheterEnCours": "Preparing your cart",
       "auPanier": "{{count}} added to your cart",
-      "rienAAcheter": "There are no ingredients to buy for now."
+      "rienAAcheter": "There are no ingredients to buy for now.",
+      "reglages": "Settings",
+      "noteCourte": "Estimated prices (~), for guidance only",
+      "ingredients_many": "{{count}} ingredients"
     },
     "parcours": {
       "diet": {
@@ -3519,7 +3664,6 @@
       "recipes": "{{count}} recipes",
       "recipes_one": "{{count}} recipe",
       "recipes_other": "{{count}} recipes",
-      "recipes_many": "{{count}} recipes",
       "add": "Add",
       "recipe": {
         "close": "Close",
@@ -3572,7 +3716,8 @@
         "moins-viande": "Eat less meat",
         "sans-superflu": "Avoid unnecessary purchases",
         "decouvrir": "Cook and discover recipes"
-      }
+      },
+      "recipes_many": "{{count}} recipes"
     },
     "accueil": {
       "hello": "Hello!",
@@ -3628,10 +3773,10 @@
       "nombreNotes": "{{count}} ratings",
       "nombreNotes_one": "{{count}} rating",
       "nombreNotes_other": "{{count}} ratings",
-      "nombreNotes_many": "{{count}} ratings",
       "etoiles": "{{count}} stars",
       "etoiles_one": "{{count}} star",
       "etoiles_other": "{{count}} stars",
+      "nombreNotes_many": "{{count}} ratings",
       "etoiles_many": "{{count}} stars"
     },
     "suivi": {
@@ -3707,6 +3852,7 @@
       "acc_pesee": "Weighed in",
       "serieAide": "A day counts as a success with at least 3 of 4 ticks.",
       "voirTableau": "See the progress dashboard",
+      "voirToutSuivi": "See all my tracking",
       "tableau": "Progress",
       "retour": "Back",
       "vueJour": "Day",
@@ -3764,9 +3910,13 @@
       "seancesN_one": "{{n}} workout",
       "seancesN_other": "{{n}} workouts",
       "cm": "cm",
+      "monSuiviDuJour": "My daily tracking",
+      "revenirAuJour": "Back to {{jour}}",
       "taperPoids": "Type your weight",
       "toutLePlanMange": "Ate the whole day's plan",
-      "commeHier": "Same as yesterday"
+      "commeHier": "Same as yesterday",
+      "kcalSeul": "{{mange}} kcal",
+      "sansObjectif": "Log your meals and weight"
     },
     "demander": {
       "titre": "Ask",
@@ -3935,14 +4085,12 @@
       "recommandee": "Recommended",
       "votreFormule": "Your plan",
       "moisCourt": "/month",
-      "puis": "Launch price before {{date}}, then {{base}}.",
-      "garantie": "Price guaranteed for {{duree}}.",
+      "puis": "Launch price until {{date}}, then {{base}}.",
+      "garantie": "Your price is locked for {{duree}}.",
       "dureeAns_one": "{{count}} year",
       "dureeAns_other": "{{count}} years",
-      "dureeAns_many": "{{count}} years",
       "dureeMois_one": "{{count}} month",
       "dureeMois_other": "{{count}} months",
-      "dureeMois_many": "{{count}} months",
       "choisir": "Choose {{nom}}",
       "voir": "See the plans",
       "comparer": "Compare all",
@@ -3951,18 +4099,58 @@
       "erreur": "The plans could not be loaded. You can view them on the website.",
       "paiement": "Payment is made on the Pearl Streets website, with the same account.",
       "av": {
-        "personnes": "People followed: {{n}}",
+        "personnes": "Up to {{n}} people tracked",
         "ia": "Smart assistant included",
-        "livraison": "Free deliveries per month: {{n}}",
-        "xp": "XP cashback x{{n}}",
-        "avantPremiere": "Early access to promotions",
-        "avantPremiereH": "Early access to promotions, {{n}} h ahead",
+        "livraison": "Free delivery: {{n}} per month",
+        "xp": "XP bonus multiplied by {{n}}",
+        "avantPremiere": "Deals before everyone else",
+        "avantPremiereH": "Deals {{n}} h before everyone else",
         "sejourMois": "Pearl Séjour: {{n}} per month",
         "sejourJour": "Pearl Séjour: {{n}} per day",
         "sante": "Connected watch and scale",
-        "reduction": "Member discount in shops",
+        "reduction": "Member prices in shops",
         "rencontres": "Pearl Meet, introductions"
-      }
+      },
+      "enPlus": "Everything in {{nom}}, plus:",
+      "ligne": {
+        "personnes": "People tracked",
+        "ia": "Smart assistant",
+        "xp": "XP bonus",
+        "livraison": "Free deliveries per month",
+        "avantPremiere": "Early access to deals",
+        "sejour": "Pearl Séjour",
+        "reduction": "Member prices in shops",
+        "sante": "Smartwatch and smart scale",
+        "rencontres": "Pearl Meet, meetups"
+      },
+      "parJour": "{{n}}/day",
+      "comparerN_one": "Compare the {{count}} plans",
+      "comparerN_other": "Compare the {{count}} plans",
+      "dureeAns_many": "{{count}} years",
+      "dureeMois_many": "{{count}} months",
+      "comparerN_many": "Compare the {{count}} plans"
+    },
+    "ceSoir": {
+      "title": "Tonight",
+      "seeRecipe": "See recipe",
+      "other": "Fancy something else?",
+      "sheetTitle": "Fancy something else?",
+      "sheetSub": "Swap tonight with another dish from this week. Shopping and budget stay the same.",
+      "noRush": "No rush",
+      "minutes": "{{n}} min",
+      "none": "No other dish this week under {{n}} min",
+      "noneAny": "No other dish this week to swap",
+      "planned": "Planned {{day}} {{slot}}",
+      "hint": "Tonight's dish will take its place."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} saved this week",
+      "detail": "Home meals: ~{{maison}}/person, vs ~{{dehors}} eating out",
+      "infoTitre": "How it's estimated",
+      "info1": "Each meal cooked at home is compared with a meal eaten out, at ~{{dehors}} per person.",
+      "info2": "Your meal cost is the one estimated for the week. Breakfasts and free meals don't count, leftovers do.",
+      "info3": "The total is capped at {{plafond}} per week.",
+      "infoNote": "This is an indicative estimate, not a measured expense."
     },
     "recettesPlus": {
       "undo": {
@@ -4015,52 +4203,80 @@
         "less": "One minute less",
         "more": "One minute more"
       }
+    },
+    "chezVous": {
+      "titre": "What I already have",
+      "vide": "Add what you already have: we'll use it first",
+      "court": "Add what you already have",
+      "ajouter": "Add",
+      "modifier": "Edit",
+      "sous": "Dishes that use them come first, and they won't be added to your shopping.",
+      "aucun": "No food found.",
+      "chezVous_one": "At home ({{count}})",
+      "chezVous_other": "At home ({{count}})",
+      "chezVous": "At home ({{count}})",
+      "duMenu": "In this week's menus",
+      "frequents": "Often at home",
+      "termine": "Done",
+      "recomposer": "Rebuild the week with these foods",
+      "aAcheter_one": "To buy ({{count}})",
+      "aAcheter_other": "To buy ({{count}})",
+      "aAcheter": "To buy ({{count}})",
+      "rienAAcheter": "You already have everything you need for these menus.",
+      "dejaChezVous_one": "Already at home ({{count}})",
+      "dejaChezVous_other": "Already at home ({{count}})",
+      "dejaChezVous": "Already at home ({{count}})",
+      "dejaLa": "Already at home",
+      "ajouterN_one": "Add {{count}} item to my list",
+      "ajouterN_other": "Add {{count}} items to my list",
+      "ajouterN": "Add {{count}} items to my list",
+      "utilise": "Uses: {{noms}} (already at home)"
     }
   },
   "counts": {
     "products": "{{count}} products",
     "products_one": "{{count}} product",
     "products_other": "{{count}} products",
-    "products_many": "{{count}} products",
     "items": "{{count}} items",
     "items_one": "{{count}} item",
     "items_other": "{{count}} items",
-    "items_many": "{{count}} items",
     "shops": "{{count}} shops",
     "shops_one": "{{count}} shop",
     "shops_other": "{{count}} shops",
-    "shops_many": "{{count}} shops",
     "shopUnit": "shops",
     "shopUnit_one": "shop",
     "shopUnit_other": "shops",
-    "shopUnit_many": "shops",
     "productsSelected": "{{count}} products selected",
     "productsSelected_one": "{{count}} product selected",
     "productsSelected_other": "{{count}} products selected",
-    "productsSelected_many": "{{count}} products selected",
     "itemsSelected": "{{count}} items selected",
     "itemsSelected_one": "{{count}} item selected",
     "itemsSelected_other": "{{count}} items selected",
-    "itemsSelected_many": "{{count}} items selected",
     "listSelected": "{{count}} selected items",
     "listSelected_one": "{{count}} selected item",
     "listSelected_other": "{{count}} selected items",
-    "listSelected_many": "{{count}} selected items",
     "notFound": "{{count}} products not found in shops",
     "notFound_one": "{{count}} product not found in shops",
     "notFound_other": "{{count}} products not found in shops",
-    "notFound_many": "{{count}} products not found in shops",
     "duplicates": "{{count}} duplicate products",
     "duplicates_one": "{{count}} duplicate product",
     "duplicates_other": "{{count}} duplicate products",
-    "duplicates_many": "{{count}} duplicate products",
     "addedToCart": "{{count}} products added to cart",
     "addedToCart_one": "{{count}} product added to cart",
     "addedToCart_other": "{{count}} products added to cart",
-    "addedToCart_many": "{{count}} products added to cart",
     "pendingRequests": "{{count}} pending requests",
     "pendingRequests_one": "{{count}} pending request",
     "pendingRequests_other": "{{count}} pending requests",
+    "products_many": "{{count}} products",
+    "items_many": "{{count}} items",
+    "shops_many": "{{count}} shops",
+    "shopUnit_many": "shops",
+    "productsSelected_many": "{{count}} products selected",
+    "itemsSelected_many": "{{count}} items selected",
+    "listSelected_many": "{{count}} selected items",
+    "notFound_many": "{{count}} products not found in shops",
+    "duplicates_many": "{{count}} duplicate products",
+    "addedToCart_many": "{{count}} products added to cart",
     "pendingRequests_many": "{{count}} pending requests"
   },
   "notifications": {
@@ -4309,13 +4525,6 @@
     "erreurPartagee": "This list is shared with you: open one of your own lists to add items.",
     "erreurAutre": "The item could not be added. Please try again."
   },
-  "achats": {
-    "connexionTitre": "Unable to connect",
-    "connexionSous": "Check your internet connection and try again.",
-    "fraisIndisponibles": "Delivery fee unavailable",
-    "recalculerFrais": "Recalculate fees",
-    "prixMisAJour": "Price updated"
-  },
   "listeAvancee": {
     "habituels": "Usuals",
     "ajouterNom": "Add {{nom}}",
@@ -4331,7 +4540,8 @@
     "partageModifiable": "Shared list · editable",
     "partageRefuse": "You can no longer edit this list.",
     "diminuer": "Decrease quantity",
-    "augmenter": "Increase quantity"
+    "augmenter": "Increase quantity",
+    "sansRegroupement": "No grouping"
   },
   "accueil": {
     "bonjour": "Good morning",
@@ -4353,6 +4563,10 @@
     "videTexte": "Where would you like to start?",
     "faireListe": "Make my list",
     "composerSemaine": "Plan my week",
-    "commencerSeance": "Start a workout"
+    "commencerSeance": "Start a workout",
+    "articlesAAcheter": "{{count}} items to buy",
+    "articlesAAcheter_one": "{{count}} item to buy",
+    "articlesAAcheter_other": "{{count}} items to buy",
+    "articlesAAcheter_many": "{{count}} items to buy"
   }
 }

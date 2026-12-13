@@ -1,0 +1,11 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "Geschätzte Preise (~), nur zur Orientierung"
+    },
+    "pearl": {
+      "trouves_one": "{{count}} Artikel bei Pearl Streets gefunden · {{total}}",
+      "trouves_other": "{{count}} Artikel bei Pearl Streets gefunden · {{total}}"
+    }
+  }
+}

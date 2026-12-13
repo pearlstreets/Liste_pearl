@@ -5,6 +5,7 @@ import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus, champsVar
 import { clearCart, placeOrder, getMarketplaceOrderStatuses } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
+import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
 import { fetchPhotonSuggestions } from "../../lib/photon";
 import { COUNTRIES } from "../../lib/countries";
 
@@ -39,8 +40,9 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
@@ -48,8 +50,9 @@ import RepeatButton from "../../components/ui/RepeatButton";
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
-import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
-import { KEY_CART, KEY_PENDING_PAYMENT, KEY_PROFILE } from "../../lib/constants";
+import { ProductThumb } from "../../components/commun/ProductImage";
+import { VignetteProduit } from "../shop/ImageProduit";
+import { KEY_CART, KEY_PENDING_PAYMENT, KEY_PROFILE, KEY_ORDER_HISTORY } from "../../lib/constants";
 import { cartStyles } from "./cartStyles";
 import OrderTracker from "./OrderTracker";
 import { formatSavedAddress, formatAddressContact } from "./adresses";
@@ -77,6 +80,10 @@ import { ps } from "./parcours/styles";
 import ListeMagique from "./parcours/ListeMagique";
 import RayonsScreen from "../shop/rayons/RayonsScreen";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
+import { allerA } from "../../app/onglets";
+
+// Panier vide : boutons « Parcourir les boutiques » et « Comparer ma liste » (mise en page seule).
+const VIDE_ACTIONS = { alignSelf: 'stretch', marginTop: 16, gap: 10 };
 
 // Digicode, interphone, étage et commentaire par adresse (l'adresse
 // enregistrée n'a pas ces champs) : gardés sur l'appareil.
@@ -88,11 +95,31 @@ const CGV_VERSION = '1';
 
 const SEARCH_MAP = require('../../data/search-map.json');
 
-const CartScreen = ({ isAuth }) => {
+// integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
+// pied : partie « À acheter » montée par Acheter sous le panier, dans la même
+// liste qui défile (panier vide : une ligne courte au-dessus, pas de grand
+// écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
+const LISTE_VIDE = [];
+const CACHE_VUE = { display: 'none' };
+const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice } = useCurrency();
   const navigation = useNavigation();
   const [cartItems, setCartItems] = React.useState([]);
+  // Solde de la cagnotte (connecté) : lu une fois, puis relu par CAGNOTTE_CHANGE.
+  // Affichage seul (pastille) ; hors ligne ou nul : rien n'est montré.
+  const [soldeCagnotte, setSoldeCagnotte] = React.useState(0);
+  React.useEffect(() => {
+    if (!isAuth) { setSoldeCagnotte(0); return undefined; }
+    let vivant = true;
+    lireCagnotte()
+      .then((c) => { if (vivant) setSoldeCagnotte(c && Number(c.solde) > 0 ? Number(c.solde) : 0); })
+      .catch(() => {});
+    const sub = DeviceEventEmitter.addListener(CAGNOTTE_CHANGE, (c) => {
+      if (vivant && c) setSoldeCagnotte(Number(c.solde) > 0 ? Number(c.solde) : 0);
+    });
+    return () => { vivant = false; sub.remove(); };
+  }, [isAuth]);
   const [orderVisible, setOrderVisible] = React.useState(false);
   const [confirmVisible, setConfirmVisible] = React.useState(false);
   // Popup intégrée (design app) affichée AU-DESSUS de la feuille Confirmer.
@@ -159,11 +186,24 @@ const CartScreen = ({ isAuth }) => {
   const [addrSaving, setAddrSaving] = React.useState(false);
   const [addrSugg, setAddrSugg] = React.useState([]);
   const addrSuggTimer = React.useRef(null);
+  // Minuteries entre deux fenêtres (iOS n'en empile pas deux) : toutes
+  // annulées au démontage, jamais un setState sur un écran disparu.
+  const minuteries = React.useRef(new Set());
+  const planifier = React.useCallback((fn, ms) => {
+    const id = setTimeout(() => { minuteries.current.delete(id); fn(); }, ms);
+    minuteries.current.add(id);
+    return id;
+  }, []);
+  React.useEffect(() => () => {
+    minuteries.current.forEach((id) => clearTimeout(id));
+    minuteries.current.clear();
+    if (addrSuggTimer.current) clearTimeout(addrSuggTimer.current);
+  }, []);
   const [selectedDateIndex, setSelectedDateIndex] = React.useState(0);
   const [selectedSlot, setSelectedSlot] = React.useState(null);
   const [addProductShop, setAddProductShop] = React.useState(null); // shop name for add product popup
   const [addProductSearch, setAddProductSearch] = React.useState('');
-  // Segment en haut de l'onglet : 'panier' ou 'commandes' (Mes commandes).
+  // Vue affichée : 'panier' ou 'commandes' (Mes commandes, ouverte par le lien en haut du panier).
   const [vue, setVue] = React.useState('panier');
   // Historique, détail et suivi live des commandes (une seule instance : le
   // relevé livraison 30 s et le suivi 5 s du détail vivent ici).
@@ -298,20 +338,20 @@ const CartScreen = ({ isAuth }) => {
     // le formulaire suit, puis la feuille revient à la fermeture du formulaire.
     retourConfirmRef.current = true;
     setConfirmVisible(false);
-    setTimeout(() => setAddrFormVisible(true), 450);
+    planifier(() => setAddrFormVisible(true), 450);
   }, []);
   const retourConfirmRef = React.useRef(false);
   React.useEffect(() => {
     if (addrFormVisible || addressPickerVisible || !retourConfirmRef.current) return;
     retourConfirmRef.current = false;
-    setTimeout(() => setConfirmVisible(true), 450);
+    planifier(() => setConfirmVisible(true), 450);
   }, [addrFormVisible, addressPickerVisible]);
   // Choix d'adresse depuis la feuille « Confirmer » : même règle, la feuille se
   // ferme, le choix s'ouvre, puis la feuille revient à sa fermeture.
   const ouvrirChoixAdresse = React.useCallback(() => {
     retourConfirmRef.current = true;
     setConfirmVisible(false);
-    setTimeout(() => setAddressPickerVisible(true), 450);
+    planifier(() => setAddressPickerVisible(true), 450);
   }, []);
   const setAF = (k, v) => setAddrForm(f => ({ ...f, [k]: v }));
   const onAddrRueChange = (v) => {
@@ -599,7 +639,7 @@ const CartScreen = ({ isAuth }) => {
     loadOrders();
     if (veutConfirmerRef.current) {
       veutConfirmerRef.current = false;
-      setTimeout(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
+      planifier(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
     }
   }, [isAuth, loadOrders]);
 
@@ -620,6 +660,28 @@ const CartScreen = ({ isAuth }) => {
     const sub = DeviceEventEmitter.addListener('CART_UPDATED', loadCart);
     return () => sub.remove();
   }, [loadCart]);
+
+  // « À acheter » demandé (ancien Comparer, Courses de Menus, Comparer ma liste) :
+  // vue panier puis défilement jusqu'au début du pied, une fois le panier lu et dessiné.
+  const listeRef = React.useRef(null);
+  const blocPiedRef = React.useRef(null);
+  React.useEffect(() => {
+    if (!defilerVersPied) return undefined;
+    setVue('panier');
+    if (!panierLu) return undefined;
+    const id = setTimeout(() => {
+      try {
+        const liste = listeRef.current;
+        const bloc = blocPiedRef.current;
+        const vueDefilante = liste && liste.getNativeScrollRef ? liste.getNativeScrollRef() : null;
+        if (!bloc || !vueDefilante) return;
+        bloc.measureLayout(vueDefilante, (_x, y) => {
+          try { liste.scrollToOffset({ offset: Math.max(0, y - 8), animated: true }); } catch {}
+        }, () => {});
+      } catch {}
+    }, 450);
+    return () => clearTimeout(id);
+  }, [defilerVersPied, panierLu]);
 
   // Modification du panier : KEY_CART relu juste avant l'écriture (le panier a pu
   // être rechargé, CART_UPDATED), modifications passées une à la fois (appuis
@@ -1054,7 +1116,10 @@ const CartScreen = ({ isAuth }) => {
         // Montant exact rendu par le serveur (si présent) : affiché avant le paiement.
         const montantBrut = [oc.total, oc.data && oc.data.total, oc.data && oc.data.total_price, oc.data && oc.data.grand_total]
           .find((v) => v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)));
-        orders.push({ orderId, shopName: group[0].shop || '', companyId, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
+        // Sous-total indicatif de la boutique (coupon déduit) : sert à répartir
+        // la cagnotte quand le serveur ne rend pas le montant exact.
+        const sousTotal = Math.max(0, group.reduce((s2, it) => s2 + Number(it.price || 0) * Number(it.qty || 1), 0) - (coupon && String(coupon.companyId) === k ? remiseCoupon : 0));
+        orders.push({ orderId, shopName: group[0].shop || '', companyId, sousTotal, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
       }
     } catch (e) {
       if (e && e.driveIndispo) {
@@ -1070,6 +1135,13 @@ const CartScreen = ({ isAuth }) => {
       setPopup({ tone: 'error', title: t('cart.confirmOrder'), message: t('cart.orderCreateFailed', 'Impossible de créer la commande. Réessayez.') });
       return 'error';
     }
+    // Frais connus de l'écran (livraison + pourboire) : ajoutés à la base
+    // indicative de la dernière commande pour estimer la cagnotte et le reste
+    // à payer, seulement quand le serveur n'a rendu aucun montant exact.
+    const fraisEcran = orderMode === 'delivery' ? (Number(fraisLivraison) || 0) + (Number(deliveryTip) || 0) : 0;
+    if (fraisEcran > 0 && orders.every((o) => !Number.isFinite(o.montant))) {
+      orders[orders.length - 1] = { ...orders[orders.length - 1], fraisIndicatifs: fraisEcran };
+    }
     // Total INDICATIF : sous-total des prix catalogue réels (pas de frais inventés).
     // Le montant final (frais boutique/taxes) est calculé et débité côté serveur.
     const grand = Math.max(0, eligible.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0) - remiseCoupon);
@@ -1078,7 +1150,7 @@ const CartScreen = ({ isAuth }) => {
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule]);
+  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule, fraisLivraison, deliveryTip]);
 
   // Commandes en attente lues sans attendre un rendu (paiements enchaînés).
   const pendingPaymentRef = React.useRef(pendingPayment);
@@ -1234,7 +1306,7 @@ const CartScreen = ({ isAuth }) => {
       setConfirmVisible(false); setShopProductsVisible(false); setEtAvecCeciVisible(false);
       setAddressPickerVisible(false); setAddrFormVisible(false); setCartSearchVisible(false);
       mesCommandes.setReorderVisible(false); mesCommandes.setAllOrdersVisible(false);
-      setTimeout(() => setDetailOrder(order), 300);
+      planifier(() => setDetailOrder(order), 300);
     } else {
       setDetailOrder(order);
     }
@@ -1263,6 +1335,30 @@ const CartScreen = ({ isAuth }) => {
     const sub = DeviceEventEmitter.addListener('OUVRIR_MES_COMMANDES', () => { setVue('commandes'); loadOrders(); });
     return () => sub.remove();
   }, [loadOrders]);
+  // Commandes gardées sur l'appareil (KEY_ORDER_HISTORY) : décide si la ligne
+  // « Mes commandes » du bas est montrée. Relu au retour sur le panier et après une commande.
+  const [aDesCommandesLocales, setADesCommandesLocales] = React.useState(false);
+  React.useEffect(() => {
+    if (!integre || vue !== 'panier') return undefined;
+    let vivant = true;
+    AsyncStorage.getItem(KEY_ORDER_HISTORY)
+      .then((raw) => {
+        let arr = [];
+        try { arr = raw ? JSON.parse(raw) : []; } catch { arr = []; }
+        if (vivant) setADesCommandesLocales(Array.isArray(arr) && arr.length > 0);
+      })
+      .catch(() => {});
+    return () => { vivant = false; };
+  }, [integre, vue, orderVisible]);
+  const aDesCommandes = aDesCommandesLocales || (Array.isArray(mesCommandes.orders) && mesCommandes.orders.length > 0);
+  // Même demande par les paramètres : allerA(navigation, 'cart', { vue: 'commandes', n }).
+  const vueDemandee = route && route.params ? route.params.vue : undefined;
+  const vueDemandeeN = route && route.params ? route.params.n : undefined;
+  React.useEffect(() => {
+    if (vueDemandee !== 'commandes' && vueDemandee !== 'panier') return;
+    setVue(vueDemandee);
+    if (vueDemandee === 'commandes') loadOrders();
+  }, [vueDemandee, vueDemandeeN, loadOrders]);
 
   // « Suivre ma commande » du suivi après paiement : détail dans Mes commandes.
   const suivreCommande = React.useCallback(() => {
@@ -1271,14 +1367,15 @@ const CartScreen = ({ isAuth }) => {
     if (!order) return;
     setVue('commandes');
     loadOrders();
-    setTimeout(() => setDetailOrder(order), 300);
+    planifier(() => setDetailOrder(order), 300);
   }, [placedOrder, loadOrders]);
 
   // « Et avec ceci ? » : produit de la boutique ajouté au panier, coché
   // (même fiche que l'ajout depuis l'onglet Boutiques).
   const ajouterSuggestion = React.useCallback(async (p) => {
     const g = suggestions && suggestions.groupe;
-    if (!p || !g) return;
+    // Produit sans prix (« Prix sur demande ») : jamais au panier.
+    if (!p || !g || !(Number(p.price) > 0)) return;
     const ligne = {
       name: p.name, detail: sousCategorie(p) || p.description || '', unitPrice: '', qty: 1,
       price: p.price || 0, shop: g.shop, shopId: g.companyId, productId: p.id, companyId: g.companyId,
@@ -1367,20 +1464,33 @@ const CartScreen = ({ isAuth }) => {
   // la commande (build natif, toutes les lignes cochées sont de vraies fiches).
   const lignesCochees = cartItems.filter((_, i) => selectedCart[i]);
   const paiementParCarte = !!StripeAvailable && lignesCochees.length > 0 && !lignesCochees.some(articleSansFiche);
-  const segmentVue = (
-    <View style={[cartStyles.segment, { marginTop: 8, marginBottom: 8 }]}>
-      <TouchableOpacity activeOpacity={0.8} onPress={() => setVue('panier')} accessibilityRole="button" accessibilityState={{ selected: vue === 'panier' }}
-        style={[cartStyles.segBtn, vue === 'panier' && cartStyles.segBtnOn]}>
-        <Ionicons name="cart-outline" size={16} color={vue === 'panier' ? MARCHE.surAccent : THEME.muted} />
-        <Text style={[cartStyles.segTxt, vue === 'panier' && cartStyles.segTxtOn]} numberOfLines={1}>{t('tabs.cart')}</Text>
-      </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.8} onPress={() => { setVue('commandes'); loadOrders(); }} accessibilityRole="button" accessibilityState={{ selected: vue === 'commandes' }}
-        style={[cartStyles.segBtn, vue === 'commandes' && cartStyles.segBtnOn]}>
-        <Ionicons name="receipt-outline" size={16} color={vue === 'commandes' ? MARCHE.surAccent : THEME.muted} />
-        <Text style={[cartStyles.segTxt, vue === 'commandes' && cartStyles.segTxtOn]} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
-      </TouchableOpacity>
-    </View>
+  // Hors Acheter : lien « Mes commandes » en haut du panier ; dans Mes commandes : retour au panier.
+  // Dans Acheter : « Mes commandes » en petite ligne tout en bas du Panier (lienCommandesBas).
+  const ouvrirMesCommandes = () => { setVue('commandes'); loadOrders(); };
+  const lienCommandes = vue === 'commandes' ? (
+    <TouchableOpacity activeOpacity={0.8} onPress={() => setVue('panier')} style={cartStyles.lienCommandes}
+      accessibilityRole="button" accessibilityLabel={`${t('profile.back', 'Retour')} · ${t('tabs.cart')}`} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name="chevron-back" size={16} color={THEME.ink} />
+      <Text style={cartStyles.lienCommandesTxt} numberOfLines={1}>{t('tabs.cart')}</Text>
+    </TouchableOpacity>
+  ) : integre ? null : (
+    <TouchableOpacity activeOpacity={0.8} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandes}
+      accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name="receipt-outline" size={16} color={THEME.ink} />
+      <Text style={cartStyles.lienCommandesTxt} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
+      <Ionicons name="chevron-forward" size={16} color={THEME.muted} />
+    </TouchableOpacity>
   );
+  // Pastille « Cagnotte : X » (affichage seul, rien ne se passe au toucher).
+  const puceCagnotte = soldeCagnotte > 0 ? (
+    <View style={cartStyles.puceCagnotte} accessible accessibilityLabel={t('achats.cagnotte', { montant: fmtPrice(soldeCagnotte), defaultValue: 'Cagnotte : {{montant}}' })}>
+      <Ionicons name="wallet" size={14} color={MARCHE.surAccent} />
+      <Text style={cartStyles.puceCagnotteTxt} numberOfLines={1}>{t('achats.cagnotte', { montant: fmtPrice(soldeCagnotte), defaultValue: 'Cagnotte : {{montant}}' })}</Text>
+    </View>
+  ) : null;
+  // Titre du panier garni (Acheter) : « Dans le panier (n) · total ».
+  const nbArticlesPanier = cartItems.reduce((s, it) => s + (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
+  const totalTousArticles = cartItems.reduce((s, it) => s + (Number(it && it.price) || 0) * (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
   const listeCommandes = <ListeCommandes commandes={mesCommandes} t={t} fmtPrice={fmtPrice} />;
   // Suivi après commande et détail d'une commande : montés dans les deux
   // rendus (panier vide ou non), au même endroit, pour ne pas les démonter
@@ -1403,35 +1513,101 @@ const CartScreen = ({ isAuth }) => {
     </>
   );
 
+  // Partie « À acheter » (Acheter) juste sous le panier, puis la liste magique, dans la
+  // liste du panier : même place dans les deux rendus (panier vide ou non), jamais
+  // démontée quand le panier se remplit ou se vide.
+  // Dans Acheter, « Mes commandes » en petite ligne tout en bas, après le contenu
+  // (montrée si l'appareil garde des commandes, ou si le compte est connecté).
+  const lienCommandesBas = integre && (aDesCommandes || isAuth) ? (
+    <TouchableOpacity activeOpacity={0.7} onPress={ouvrirMesCommandes} style={cartStyles.lienCommandesBas}
+      accessibilityRole="button" accessibilityLabel={t('cart.myOrders', 'Mes commandes')}>
+      <Ionicons name="receipt-outline" size={18} color={THEME.muted} />
+      <Text style={cartStyles.lienCommandesBasTxt} numberOfLines={1}>{t('cart.myOrders', 'Mes commandes')}</Text>
+      <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
+    </TouchableOpacity>
+  ) : null;
+  const piedListe = (
+    <View>
+      {pied ? <View ref={blocPiedRef} collapsable={false} style={cartItems.length ? { marginTop: 8 } : null}>{pied}</View> : null}
+      <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length || pied ? { marginTop: 8 } : null} />
+      {lienCommandesBas}
+    </View>
+  );
+
+  // Feuilles du bas : toucher le haut ou glisser vers le bas ferme (même geste partout).
+  const glisserConfirm = useGlisserPourFermer(() => setConfirmVisible(false));
+  const glisserAjoutProduits = useGlisserPourFermer(() => setAddProductShop(null));
+  const glisserProduitsBoutique = useGlisserPourFermer(() => setShopProductsVisible(false));
+  const glisserFormAdresse = useGlisserPourFermer(() => setAddrFormVisible(false));
+  const glisserChoixAdresse = useGlisserPourFermer(() => setAddressPickerVisible(false));
+  // Bas des feuilles : au-dessus de la barre d'accueil iPhone et de la barre à 3 boutons Android
+  // (marge fixe d'avant gardée comme minimum).
+  const insets = useSafeAreaInsets();
+  const basFeuille = (minimum) => Math.max(minimum, insets.bottom + 12);
+  // Retour Android dans Rayons : ferme d'abord la fiche ou le choix d'option ouvert.
+  const retourRayons = React.useRef(null);
+
   const fenetreRayons = rayons ? (
-    <Modal visible animationType="slide" onRequestClose={() => setRayons(null)}>
-      <RayonsScreen puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
+    <Modal visible animationType="slide"
+      onRequestClose={() => { if (!(retourRayons.current && retourRayons.current())) setRayons(null); }}>
+      <RayonsScreen retourRef={retourRayons} puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
         onFermer={() => setRayons(null)} onVoirPanier={() => setRayons(null)} />
     </Modal>
   ) : null;
 
   if (cartItems.length === 0) {
+    // Avec « À acheter » dessous : la ligne du haut (« Panier vide », cagnotte, Mes commandes) suffit.
+    const enTeteVide = !panierLu ? <SquelettePanier /> : pied ? null : (
+      <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
+        <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
+        {integre ? null : <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>}
+        {/* Deux chemins pour remplir le panier, dans l'onglet Acheter. */}
+        <View style={VIDE_ACTIONS}>
+          <TouchableOpacity onPress={() => allerA(navigation, 'shops')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
+            <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+            <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => allerA(navigation, 'products')} activeOpacity={0.9} style={ps.btnBlanc} accessibilityRole="button">
+            <Ionicons name="pricetags-outline" size={18} color={THEME.ink} style={{ marginRight: 8 }} />
+            <Text style={ps.btnBlancTxt} numberOfLines={1}>{t('listScreen.compareMyList')}</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
     return (
       <View style={cartStyles.screen}>
         {/* Premier enfant dans les deux rendus : l'écran Rayons reste ouvert quand le panier se remplit. */}
         {fenetreRayons}
-        <SafeAreaView style={cartStyles.screen} edges={['top']}>
+        <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
+          {/* Dans Acheter, le segment « Panier » sert déjà de titre. */}
+          {integre ? null : (
           <View style={cartStyles.header}>
             {/* Squelette : hauteur de la ligne titre + poubelle du panier rempli. */}
             <View style={!panierLu && vue === 'panier' ? { minHeight: TAILLES.icone, justifyContent: 'center' } : null}>
               <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
             </View>
           </View>
-          {segmentVue}
-          {vue === 'commandes' ? listeCommandes : !panierLu ? <SquelettePanier /> : (
-          <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-            <View style={[cartStyles.empty, { paddingVertical: 28 }]}>
-              <TexteEquilibre style={cartStyles.emptyTitle}>{t('cart.emptyCart')}</TexteEquilibre>
-              <TexteEquilibre style={cartStyles.emptyHint}>{t('favorites.addFromBuy')}</TexteEquilibre>
-            </View>
-            <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} />
-          </ScrollView>
           )}
+          {integre && vue === 'panier' ? (
+            // Dans Acheter, panier vide : rien sur le panier (« À acheter » ou l'état vide le disent déjà) ;
+            // seule la cagnotte reste, si elle n'est pas vide. Mes commandes : tout en bas.
+            puceCagnotte ? <View style={cartStyles.ligneEtat}>{puceCagnotte}</View> : null
+          ) : (
+            <View style={cartStyles.ligneLien}>{lienCommandes}</View>
+          )}
+          {vue === 'commandes' ? listeCommandes : null}
+          {/* Liste gardée montée sous Mes commandes : « À acheter » garde son état. */}
+          <View style={[cartStyles.screen, vue === 'commandes' && CACHE_VUE]}>
+            <FlatList
+              ref={listeRef}
+              data={LISTE_VIDE}
+              renderItem={null}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 40 }}
+              ListHeaderComponent={enTeteVide}
+              ListFooterComponent={panierLu ? piedListe : null}
+            />
+          </View>
         </SafeAreaView>
         {modalesCommandes}
       </View>
@@ -1515,7 +1691,7 @@ const CartScreen = ({ isAuth }) => {
                       if (enAttente && enAttente._delivery) {
                         cardRes = 'started';
                         setConfirmVisible(false);
-                        setTimeout(() => setCardModalVisible(true), 450);
+                        planifier(() => setCardModalVisible(true), 450);
                         setPlacing(false);
                         return;
                       }
@@ -1548,7 +1724,7 @@ const CartScreen = ({ isAuth }) => {
                         });
                         cardRes = 'started';
                         setConfirmVisible(false);
-                        setTimeout(() => setCardModalVisible(true), 450);
+                        planifier(() => setCardModalVisible(true), 450);
                         setPlacing(false);
                         return; // le modal de paiement prend le relais
                       }
@@ -1567,7 +1743,7 @@ const CartScreen = ({ isAuth }) => {
                       // Ferme la feuille "Confirmer" AVANT d'ouvrir le modal de paiement
                       // (iOS ne présente pas 2 Modals en même temps → sinon écran bloqué).
                       setConfirmVisible(false);
-                      setTimeout(() => setCardModalVisible(true), 450);
+                      planifier(() => setCardModalVisible(true), 450);
                       setPlacing(false);
                       return; // le modal de paiement prend le relais
                     }
@@ -1581,12 +1757,21 @@ const CartScreen = ({ isAuth }) => {
   return (
     <View style={cartStyles.screen}>
     {fenetreRayons}
-    <SafeAreaView style={cartStyles.screen} edges={['top']}>
+    <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
       {/* Header avec titre + poubelle */}
       <View style={cartStyles.header}>
         <View style={cartStyles.headerRow}>
-          <View style={{ flex: 1 }}>
-            <Text style={cartStyles.title}>{t('tabs.cart')}</Text>
+          <View style={{ flex: 1, alignItems: 'flex-start' }}>
+            {/* Dans Acheter : « Dans le panier (n) · total » et la cagnotte ; la poubelle à droite (Mes commandes : en bas). */}
+            {integre && vue === 'panier' ? (
+              <View style={cartStyles.titrePanierBloc}>
+                <Text style={cartStyles.titrePanier} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                  {`${t('achats.dansLePanier', 'Dans le panier')} (${nbArticlesPanier})`}
+                  <Text style={cartStyles.titrePanierTotal}>{` · ${fmtPrice(totalTousArticles)}`}</Text>
+                </Text>
+                {puceCagnotte}
+              </View>
+            ) : integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
@@ -1595,14 +1780,17 @@ const CartScreen = ({ isAuth }) => {
           ) : null}
         </View>
       </View>
-      {segmentVue}
-      {vue === 'commandes' ? listeCommandes : (<>
+      {integre ? null : <View style={cartStyles.ligneLien}>{lienCommandes}</View>}
+      {vue === 'commandes' ? listeCommandes : null}
+      {/* Liste gardée montée sous Mes commandes : « À acheter » garde son état. */}
+      <View style={[cartStyles.screen, vue === 'commandes' && CACHE_VUE]}>
       <FlatList
+        ref={listeRef}
         data={groupedCart}
         keyExtractor={(item, i) => item.shop + i}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
-        ListFooterComponent={<ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={{ marginTop: 8 }} />}
+        ListFooterComponent={piedListe}
         renderItem={({ item: group }) => {
           const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
           const someSelected = group.items.some(it => selectedCart[it._originalIndex]);
@@ -1672,23 +1860,23 @@ const CartScreen = ({ isAuth }) => {
           );
         }}
       />
-      {Object.values(selectedCart).some(v => v) && (
+      {Object.values(selectedCart).some(v => v) ? (
       <View style={cartStyles.bottomWrap}>
+        {/* Une seule ligne : sous-total et nombre d'articles cochés à gauche, montant à droite. */}
         <View style={cartStyles.bottomRow}>
-          <Text style={cartStyles.bottomCount}>{t('productsScreen.productsTotal')}</Text>
-          <Text style={cartStyles.bottomCountVal}>{cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0)}</Text>
-        </View>
-        <View style={[cartStyles.bottomRow, { marginTop: 6 }]}>
-          <Text style={cartStyles.bottomTotalLabel}>{t('cart.subtotal')}</Text>
-          <Text style={cartStyles.bottomTotalVal}>{fmtPrice(totalPrice)}</Text>
+          <Text style={cartStyles.bottomTotalLabel} numberOfLines={1}>
+            {t('cart.subtotal')}
+            <Text style={cartStyles.bottomCount}>{` · ${t('counts.items', { count: cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0) })}`}</Text>
+          </Text>
+          <Text style={cartStyles.bottomTotalVal} numberOfLines={1}>{fmtPrice(totalPrice)}</Text>
         </View>
         <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={cartStyles.cta} accessibilityRole="button">
           <Ionicons name="bicycle" size={18} color={MARCHE.blanc} />
           <Text style={cartStyles.ctaTxt} numberOfLines={1}>{t('commande.finaliser')}</Text>
         </TouchableOpacity>
       </View>
-      )}
-      </>)}
+      ) : null}
+      </View>
 
       {/* « Et avec ceci ? » avant la feuille de commande */}
       <FeuilleEtAvecCeci
@@ -1696,7 +1884,7 @@ const CartScreen = ({ isAuth }) => {
         suggestions={suggestions}
         onAjouter={ajouterSuggestion}
         onFermer={() => setEtAvecCeciVisible(false)}
-        onFinaliser={() => { setEtAvecCeciVisible(false); setTimeout(ouvrirConfirm, 450); }}
+        onFinaliser={() => { setEtAvecCeciVisible(false); planifier(ouvrirConfirm, 450); }}
         totalLabel={fmtPrice(totalPrice)}
         fmtPrice={fmtPrice}
         t={t}
@@ -1706,9 +1894,9 @@ const CartScreen = ({ isAuth }) => {
       <Modal onRequestClose={() => setConfirmVisible(false)} visible={confirmVisible} animationType="slide" transparent={true}>
         <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '92%', paddingBottom: 0 }]}>
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '92%', paddingBottom: 0 }, glisserConfirm.style]}>
             {/* Header */}
-            <View style={cartStyles.sheetGrabber} />
+            <ZoneFermer glisser={glisserConfirm} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               {etape === 'recap' ? (
                 <TouchableOpacity onPress={() => setEtape('livraison')} activeOpacity={0.8} style={[cartStyles.closeBtn, { marginRight: 12 }]}
@@ -1723,7 +1911,7 @@ const CartScreen = ({ isAuth }) => {
               </TouchableOpacity>
             </View>
 
-            <ScrollView style={{paddingHorizontal:20}} contentContainerStyle={{paddingBottom:16}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            <ScrollView style={{paddingHorizontal:TAILLES.marge}} contentContainerStyle={{paddingBottom:16}} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               {etape === 'livraison' ? (<>
               {/* Mode de livraison : deux grands choix ronds */}
               <ModeLivraison mode={orderMode} onMode={changerMode} boutiques={boutiquesCommande} driveDispo={driveDispo} drive={driveActif}
@@ -1738,7 +1926,7 @@ const CartScreen = ({ isAuth }) => {
                     <Ionicons name="location" size={18} color={THEME.brand} />
                     <Text style={cartStyles.addrTitle}>{t('cart.deliveryAddress')}</Text>
                   </View>
-                  <TouchableOpacity onPress={ouvrirChoixAdresse}>
+                  <TouchableOpacity onPress={ouvrirChoixAdresse} accessibilityRole="button" hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Text style={cartStyles.addrEditTxt}>{selectedAddress ? t('cart.edit') : t('profile.addrAdd', 'Add New Address')}</Text>
                   </TouchableOpacity>
                 </View>
@@ -1824,7 +2012,7 @@ const CartScreen = ({ isAuth }) => {
                     </View>
                     {items.map((it, i) => (
                       <View key={i} style={[cartStyles.miniRow, i < items.length - 1 && cartStyles.productDivider]}>
-                        <ProductImage uri={it.image} name={it.name || it.title} size={40} />
+                        <VignetteProduit uri={it.image} name={it.name || it.title} size={40} />
                         <View style={{flex:1, marginLeft:12}}>
                           <Text style={cartStyles.miniName}>{t('productNames.' + (it.name || it.title), { defaultValue: it.name || it.title })}</Text>
                           <Text style={cartStyles.miniPrice}>{fmtPrice(Number(it.price||0) * Number(it.qty||1))}</Text>
@@ -1905,7 +2093,7 @@ const CartScreen = ({ isAuth }) => {
                 {orderMode === 'delivery' ? (
                   <View style={{ marginBottom: 2 }}>
                     <Text style={cartStyles.totalLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
-                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
                       {[0, 1, 2, 3].map(v => (
                         <TouchableOpacity key={v} activeOpacity={0.85} onPress={() => setDeliveryTip(v)}
                           style={{ paddingHorizontal: 16, height: 36, borderRadius: RAYON.puce, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
@@ -1984,12 +2172,12 @@ const CartScreen = ({ isAuth }) => {
                 onPress={proposerRecalcul ? recalculerFrais : validerCommande}
               />
             )}
-          </View>
+          </Animated.View>
           {/* Popup ajouter produits - overlay dans la modal */}
           {!!addProductShop && (
             <View style={cartStyles.sheetBackdrop}>
-              <View style={[cartStyles.sheet, { maxHeight: '74%', paddingBottom: 36 }]}>
-                <View style={cartStyles.sheetGrabber} />
+              <Animated.View style={[cartStyles.sheet, { maxHeight: '74%', paddingBottom: basFeuille(36) }, glisserAjoutProduits.style]}>
+                <ZoneFermer glisser={glisserAjoutProduits} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
                 <View style={cartStyles.sheetHeader}>
                   <View style={cartStyles.sheetTitleRow}>
                     <Ionicons name="storefront" size={18} color={THEME.brand} />
@@ -2124,7 +2312,7 @@ const CartScreen = ({ isAuth }) => {
                     <Text style={cartStyles.primaryBtnTxt} numberOfLines={1}>{t('cart.addToOrder')}</Text>
                   </TouchableOpacity>
                 </View>
-              </View>
+              </Animated.View>
             </View>
           )}
           {/* Popup intégrée (design app) — overlay DANS le Modal confirm.
@@ -2177,8 +2365,8 @@ const CartScreen = ({ isAuth }) => {
       {/* Modal liste produits du shop */}
       <Modal onRequestClose={() => setShopProductsVisible(false)} visible={shopProductsVisible} animationType="none" transparent={true} page>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 36 }]}>
-            <View style={cartStyles.sheetGrabber} />
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: basFeuille(36) }, glisserProduitsBoutique.style]}>
+            <ZoneFermer glisser={glisserProduitsBoutique} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{flex:1}}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]} numberOfLines={1}>{shopProductsName}</Text>
@@ -2227,7 +2415,7 @@ const CartScreen = ({ isAuth }) => {
                     onPress={() => {
                       setShopProductsVisible(false);
                       setCartSearchShop(shopProductsName);
-                      setTimeout(() => setCartSearchVisible(true), 350);
+                      planifier(() => setCartSearchVisible(true), 350);
                     }}
                     activeOpacity={0.9}
                     accessibilityRole="button"
@@ -2281,16 +2469,16 @@ const CartScreen = ({ isAuth }) => {
                 </View>
               )}
             />
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 
       {/* Formulaire « Continuer » : compléter l'adresse de livraison manquante */}
       <Modal visible={addrFormVisible} animationType="none" transparent={true} onRequestClose={() => setAddrFormVisible(false)}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 32 }]}>
-            <View style={cartStyles.sheetGrabber} />
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: basFeuille(32) }, glisserFormAdresse.style]}>
+            <ZoneFermer glisser={glisserFormAdresse} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
@@ -2346,7 +2534,7 @@ const CartScreen = ({ isAuth }) => {
                 {addrSaving ? <ActivityIndicator color={MARCHE.blanc} /> : <Text style={cartStyles.addrSaveTxt} numberOfLines={1}>{t('auth.continue', 'Continuer')}</Text>}
               </TouchableOpacity>
             </ScrollView>
-          </View>
+          </Animated.View>
         </View>
         </KeyboardAvoidingView>
       </Modal>
@@ -2354,8 +2542,8 @@ const CartScreen = ({ isAuth }) => {
       {/* Modal sélection adresse de livraison */}
       <Modal visible={addressPickerVisible} animationType="none" transparent={true} onRequestClose={() => setAddressPickerVisible(false)}>
         <View style={cartStyles.sheetBackdrop}>
-          <View style={[cartStyles.sheet, { maxHeight: '82%', paddingBottom: 32 }]}>
-            <View style={cartStyles.sheetGrabber} />
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '82%', paddingBottom: basFeuille(32) }, glisserChoixAdresse.style]}>
+            <ZoneFermer glisser={glisserChoixAdresse} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
@@ -2381,7 +2569,7 @@ const CartScreen = ({ isAuth }) => {
                     navigation.navigate('profile');
                     // Le Profil ouvre son formulaire d'adresse (laissé le temps
                     // de monter l'onglet et de fermer la feuille).
-                    setTimeout(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
+                    planifier(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
                   }}
                   activeOpacity={0.9}
                   style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 24, marginTop: 16 }]}
@@ -2432,7 +2620,7 @@ const CartScreen = ({ isAuth }) => {
                     navigation.navigate('profile');
                     // Le Profil ouvre son formulaire d'adresse (laissé le temps
                     // de monter l'onglet et de fermer la feuille).
-                    setTimeout(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
+                    planifier(() => DeviceEventEmitter.emit('OUVRIR_ADRESSES'), 450);
                   }}
                   activeOpacity={0.9}
                   style={[cartStyles.addrSaveBtn, { flex: 0, paddingHorizontal: 24, marginTop: 16 }]}
@@ -2441,7 +2629,7 @@ const CartScreen = ({ isAuth }) => {
                 </TouchableOpacity>
               </ScrollView>
             )}
-          </View>
+          </Animated.View>
         </View>
       </Modal>
 

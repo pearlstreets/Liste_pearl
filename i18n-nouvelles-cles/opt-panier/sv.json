@@ -1,0 +1,11 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "Uppskattade priser (~), endast vägledande"
+    },
+    "pearl": {
+      "trouves_one": "{{count}} vara hittad hos Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} varor hittade hos Pearl Streets · {{total}}"
+    }
+  }
+}

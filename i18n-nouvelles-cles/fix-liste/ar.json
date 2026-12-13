@@ -1,0 +1,14 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "بدون تجميع"
+  },
+  "accueil": {
+    "articlesAAcheter": "{{count}} منتج للشراء",
+    "articlesAAcheter_few": "{{count}} منتجات للشراء",
+    "articlesAAcheter_many": "{{count}} منتجًا للشراء",
+    "articlesAAcheter_one": "منتج واحد للشراء",
+    "articlesAAcheter_other": "{{count}} منتج للشراء",
+    "articlesAAcheter_two": "منتجان للشراء",
+    "articlesAAcheter_zero": "لا منتجات للشراء"
+  }
+}

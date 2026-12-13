@@ -8,10 +8,35 @@
     "shops": "المتاجر",
     "menus": "القوائم",
     "acheter": "شراء",
+    "muscu": "اللياقة",
     "accueil": "الرئيسية"
   },
   "acheter": {
     "comparer": "مقارنة"
+  },
+  "achats": {
+    "panier": "السلة",
+    "dansLePanier": "في السلة",
+    "aAcheter": "للشراء",
+    "panierVide": "السلة فارغة",
+    "videTitre": "مشترياتك بأفضل سعر",
+    "videTexte": "دوّن ما تحتاجه في قائمتي: نقارن المتاجر القريبة منك.",
+    "remplirListe": "املأ قائمتي",
+    "coursesMenus": "قارن مشتريات قوائم طعامي",
+    "suggestions": "اقتراحات لك",
+    "parcourirRayons": "تصفّح الأقسام",
+    "economie": "وفّر حتى {{montant}} بالمقارنة",
+    "meilleursPrix": "أفضل الأسعار بالقرب منك",
+    "meilleurPrix": "أفضل سعر",
+    "partager": "مشاركة",
+    "partageEconomie": "أوفّر حتى {{montant}} على مشترياتي بمقارنة المتاجر القريبة مع Pearl List.",
+    "partageTexte": "أقارن أسعار مشترياتي في المتاجر القريبة مني مع Pearl List.",
+    "cagnotte": "الرصيد: {{montant}}",
+    "connexionTitre": "تعذّر الاتصال",
+    "connexionSous": "تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
+    "fraisIndisponibles": "رسوم التوصيل غير متاحة",
+    "recalculerFrais": "إعادة حساب الرسوم",
+    "prixMisAJour": "تم تحديث السعر"
   },
   "listScreen": {
     "scan": "مسح ضوئي",
@@ -102,7 +127,24 @@
       "riz": "أرز",
       "fruits": "فواكه",
       "legumes": "خضروات"
-    }
+    },
+    "quantite": "الكمية",
+    "plusDOptions": "خيارات أخرى",
+    "finSelection": "تم",
+    "selectionner": "تحديد",
+    "synchro_envoi": "جارٍ المزامنة…",
+    "synchro_ok": "محفوظة في حسابك",
+    "synchro_erreur": "غير متصل، محفوظة على الجهاز",
+    "supprimes": "تم حذف {{count}} منتج",
+    "supprimes_zero": "تم حذف {{count}} منتج",
+    "supprimes_one": "تم حذف منتج واحد",
+    "supprimes_two": "تم حذف منتجين",
+    "supprimes_few": "تم حذف {{count}} منتجات",
+    "supprimes_many": "تم حذف {{count}} منتجًا",
+    "supprimes_other": "تم حذف {{count}} منتج",
+    "sectionAchetes": "تم الشراء",
+    "comparerSelection": "قارن المحدد",
+    "selectionAide": "اضغط على العناصر"
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",
@@ -141,12 +183,15 @@
     "searchToPriceShop": "ابحثوا عن منتج لرؤية السعر.",
     "shopUnit": "متجر",
     "shopUnitPlural": "متاجر",
-    "defaultProducts": "أضيفوا عناصر إلى قائمتي ثم اضغطوا على \"مقارنة قائمتي\" لرؤية النتائج هنا.",
+    "defaultProducts": "أضف منتجات إلى قائمتي لترى أفضل أسعارها هنا.",
     "addProduct": "إضافة منتج",
     "addFromList": "أضيفوا منتجات إلى قائمتي",
-    "addFromListSub": "ثم اضغطوا على \"مقارنة قائمتي\"",
+    "addFromListSub": "تظهر أفضل أسعارها هنا.",
     "clearConfirmMsg": "مسح المقارنة الحالية؟ ستتم إزالة المنتجات التي اخترتموها.",
-    "feesAtCart": "تُحسب الرسوم في السلة"
+    "feesAtCart": "تُحسب الرسوم في السلة",
+    "options": "خيارات",
+    "voirTout": "عرض الكل",
+    "viderSelection": "مسح التحديد"
   },
   "searchPopup": {
     "header": "ماذا تحتاجون؟",
@@ -206,7 +251,9 @@
     "noProductMatch": "لم يتم العثور على منتج",
     "instructions": "تعليمات خاصة",
     "addComment": "إضافة تعليق",
+    "parcourirRayons": "تصفح الأقسام",
     "openUntil": "مفتوح · يغلق الساعة {{time}}",
+    "openUntilMidnight": "مفتوح حتى منتصف الليل",
     "openNow": "مفتوح",
     "closedUntil": "مغلق · يفتح الساعة {{time}}",
     "closed": "مغلق",
@@ -215,7 +262,15 @@
     "outOfZone": "خارج منطقة التوصيل",
     "nearMe": "بالقرب مني",
     "openNowFilter": "مفتوح الآن",
-    "searching": "جارٍ البحث"
+    "searching": "جارٍ البحث",
+    "prixSurDemande": "السعر عند الطلب",
+    "localisationRefuseeTitre": "تم رفض الوصول إلى الموقع",
+    "localisationRefuseeTexte": "فعّلوه من الإعدادات لرؤية أقرب المتاجر.",
+    "plusTard": "لاحقًا",
+    "ouvrirReglages": "فتح الإعدادات",
+    "positionIntrouvableTitre": "تعذّر تحديد الموقع",
+    "positionIntrouvableTexte": "تعذّرت قراءة موقعكم. أعيدوا المحاولة بعد قليل.",
+    "produitTrouve": "يعرض: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -239,7 +294,15 @@
     "searchProductPlaceholder": "البحث عن منتج...",
     "noFavProducts": "لا توجد منتجات مفضلة",
     "addProductHint": "اضغطوا على أيقونة القلب في المنتج لإضافته",
-    "addFromBuy": "أضيفوها من تبويب شراء"
+    "addFromBuy": "أضيفوها من تبويب شراء",
+    "introuvablesTitre": "مفضلات لم تعد تُباع بالقرب منك",
+    "introuvablesAide": "لم تعد المتاجر القريبة تعرضها: يمكنك إزالتها من هنا.",
+    "aucuneBoutiqueAide": "المسوا قلب المتجر لتجدوه هنا.",
+    "voirBoutiques": "عرض المتاجر",
+    "retirerBoutique": "إزالة {{boutique}} من المفضلة",
+    "horsLigneTitre": "غير متصل حاليًا",
+    "horsLigneAide": "ستظهر هنا من جديد فور عودتها إلى الاتصال.",
+    "aucunProduitAide": "المسوا قلب المنتج لتجدوه هنا."
   },
   "profile": {
     "guestTitle": "لم تسجّلوا الدخول",
@@ -399,6 +462,18 @@
     "apparenceAutoSub": "يتبع إعداد الهاتف",
     "apparenceClair": "فاتح",
     "apparenceSombre": "داكن",
+    "groupeCompte": "حسابي",
+    "groupeListes": "قوائمي",
+    "pearlOneMembre": "عضو",
+    "cagnotte": "رصيدي",
+    "chargementErreur": "تعذّر تحميل ملفك الشخصي. تحقّق من اتصالك.",
+    "addrChargementErreur": "تعذّر تحميل عناوينك. تحقّق من اتصالك.",
+    "addrDeleteError": "تعذّر حذف العنوان. تحقّق من اتصالك وحاول مرة أخرى.",
+    "addrDefaultError": "تعذّر تغيير العنوان الافتراضي. تحقّق من اتصالك وحاول مرة أخرى.",
+    "lienErreur": "تعذّر فتح هذه الصفحة. حاول مرة أخرى.",
+    "photoEnvoiErreur": "تم الاحتفاظ بالصورة على هذا الهاتف لكن تعذّر إرسالها إلى حسابك. حاول لاحقًا.",
+    "groupeAchats": "مشترياتي",
+    "groupePlus": "المزيد",
     "mealSportSettings": "إعدادات الوجبات والرياضة",
     "mealSportSettingsHint": "الأسرة والوجبات والأنظمة الغذائية والتذكيرات والتدريب"
   },
@@ -694,7 +769,15 @@
     "orderConfirmedDeliveryCart": "سيتولى أحد السائقين توصيل طلبكم. تابعوا حالته في «طلباتي» أعلى السلة.",
     "noShopProductFound": "لم يتم العثور على أي منتج لهذا المتجر.",
     "searchAllProducts": "البحث في جميع المنتجات",
-    "youWillPay": "ستدفع {{amount}}"
+    "youWillPay": "ستدفع {{amount}}",
+    "parcourirBoutiques": "تصفح المتاجر",
+    "remove": "إزالة",
+    "walletUse": "استخدام رصيدي",
+    "walletDeducted": "مخصوم من الرصيد",
+    "walletToPay": "المبلغ المستحق",
+    "walletToPayFrom": "المبلغ المستحق، ابتداءً من",
+    "walletCoversAll": "رصيدك يغطي المبلغ كله: لن تُخصم أي مبالغ من بطاقتك.",
+    "walletMinOrder": "يمكن استخدام الرصيد للطلبات ابتداءً من {{amount}}"
   },
   "orderStatus": {
     "confirmed": "تم تأكيد الطلب",
@@ -1459,6 +1542,9 @@
       "usageHint": "نحسب فقط، حسب اليوم واللغة، القوائم المُنشأة والمشتريات المُرسلة والعودة من أسبوع إلى آخر. لا تتضمن هذه العدّادات أي حساب أو معرّف للجهاز أو عنوان IP.",
       "privacyNote": "تجدون تفاصيل البيانات المستخدمة وحقوقكم في سياسة الخصوصية الخاصة بنا.",
       "privacyLink": "سياسة الخصوصية",
+      "rubriqueProches": "المقربون والمشاركة",
+      "rubriqueCompte": "الحساب والمزامنة",
+      "rubriqueDanger": "منطقة الخطر",
       "blocMeals": "وجباتي",
       "blocReminders": "التذكيرات",
       "blocData": "البيانات والخصوصية"
@@ -1584,7 +1670,14 @@
       "nextBanner": "نهاية الأسبوع تقترب. جهّزوا الأسبوع التالي: {{date}}.",
       "unavailable": "هذه الوصفة لم تعد متاحة",
       "prepared": "مُحضَّر مسبقًا",
-      "sharedLink": "عرض أسبوع أحبائي"
+      "sharedLink": "عرض أسبوع أحبائي",
+      "moreActions": "مزيد من الإجراءات",
+      "regenerateConfirm": "سيتم استبدال الوجبات غير المحفوظة بأفكار جديدة.",
+      "removeMealConfirm": "تصبح هذه الوجبة حرة. يمكنك اختيار وصفة مجددًا في أي وقت.",
+      "mealMore": "إجراءات أخرى للوجبة",
+      "noSideIdea": "لا توجد فكرة طبق جانبي لهذا الطبق.",
+      "choisirPlat": "اختاروا طبقًا",
+      "mesRepas": "وجباتي"
     },
     "recipe": {
       "stepsOffline": "خطوات هذه الوصفة غير موجودة على هاتفكم بعد. يرجى الاتصال بالإنترنت ثم المحاولة مرة أخرى.",
@@ -1652,7 +1745,9 @@
         "pate-sablee": "عجينة سابليه",
         "pate-pizza": "عجينة بيتزا",
         "baguette": "خبز باغيت"
-      }
+      },
+      "more": "إجراءات أخرى",
+      "noSteps": "خطوات هذه الوصفة غير متاحة بعد."
     },
     "course": {
       "plat": "طبق رئيسي",
@@ -1896,7 +1991,17 @@
         "quick30": "جاهز في 30 دقيقة",
         "budget": "ميزانية صغيرة",
         "balanced": "متوازن"
-      }
+      },
+      "barPlaceholder": "ابحث بين أكثر من 12000 وصفة",
+      "filters": {
+        "title": "عوامل التصفية",
+        "button": "عوامل التصفية ({{n}})",
+        "count": "النتائج: {{n}}",
+        "show": "عرض النتائج",
+        "groups": "الفئات",
+        "health": "الرغبات"
+      },
+      "clearFilters": "مسح عوامل التصفية"
     },
     "fridge": {
       "intro": "اختاروا ما تبقى لديكم وسنقترح وصفات تستعمله.",
@@ -1913,11 +2018,11 @@
       "allThere": "كل شيء لديكم.",
       "missing": "ينقصكم: {{list}}",
       "usesUp": "يُنهي {{count}} من البقايا.",
+      "noneTitle": "لم يتم العثور على وصفة",
+      "noneText": "أضيفوا مكونات أخرى.",
       "usesUp_one": "يُنهي {{count}} من البقايا.",
       "usesUp_many": "يُنهي {{count}} من البقايا.",
-      "usesUp_other": "يُنهي {{count}} من البقايا.",
-      "noneTitle": "لم يتم العثور على وصفة",
-      "noneText": "أضيفوا مكونات أخرى."
+      "usesUp_other": "يُنهي {{count}} من البقايا."
     },
     "history": {
       "intro": "الأسابيع التي تم تأكيدها.",
@@ -1950,7 +2055,13 @@
       "coverTitle": "المتاجر التي تغطي أكبر جزء من قائمتكم",
       "coverItem": "المنتجات {{count}}/{{total}}: {{price}}",
       "recipeTitle": "المكونات المتوفرة لدى Pearl Streets",
-      "freeCta": "اطلبوا أو احجزوا لدى Pearl Streets"
+      "freeCta": "اطلبوا أو احجزوا لدى Pearl Streets",
+      "trouves_zero": "لم يُعثر على أي منتج في Pearl Streets · {{total}}",
+      "trouves_one": "منتج واحد متوفر في Pearl Streets · {{total}}",
+      "trouves_two": "منتجان متوفران في Pearl Streets · {{total}}",
+      "trouves_few": "{{count}} منتجات متوفرة في Pearl Streets · {{total}}",
+      "trouves_many": "{{count}} منتجًا متوفرًا في Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} منتج متوفر في Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "إضافة وصفة",
@@ -2274,6 +2385,17 @@
       "fillCart": "تعبئة سلة {{name}}",
       "done": "تم",
       "error": "حدث خطأ، يرجى المحاولة مرة أخرى."
+    },
+    "enseigneFav": {
+      "chez": "مشترياتي من: {{name}}",
+      "change": "تغيير",
+      "changeA11y": "تغيير المتجر المفضّل",
+      "openSite": "فتح الموقع",
+      "search": "بحث",
+      "sheetTitle": "المتجر المفضّل",
+      "sheetSub": "تتبع مشترياتك هذا المتجر. تبقى الأسعار تقدير Pearl، مع العلامة «~».",
+      "settingsSection": "المشتريات",
+      "settingsLabel": "المتجر المفضّل"
     },
     "muscu": {
       "title": "بناء العضلات والتغذية",
@@ -3612,6 +3734,22 @@
       "prog_rest_arms": "يُنصح بالراحة، ما زالت أذرعكم تتعافى، {{h}} ساعة",
       "prog_rest_core": "يُنصح بالراحة، ما زالت عضلات بطنكم تتعافى، {{h}} ساعة",
       "prog_rest_many": "يُنصح بالراحة، ما زالت عدة عضلات تتعافى، {{h}} ساعة",
+      "wk_plus": "مزيد من الإجراءات",
+      "pr_deleted": "تم حذف الحصة",
+      "pr_photos": "الصور والقياسات",
+      "pg_materielManquant": "المعدات الناقصة ({{n}})",
+      "pg_materielTitre": "المعدات الناقصة",
+      "hero_showExercises": "عرض التمارين ({{n}})",
+      "hero_hideExercises": "إخفاء التمارين",
+      "hero_backToday": "العودة إلى اليوم",
+      "hero_noProgramSub": "ثلاثة أسئلة وبرنامجك جاهز.",
+      "hero_walk": "المشي",
+      "hero_customTitle": "إنشاء حصة مخصصة",
+      "hero_customSub": "قل ما تريد ونحن نحضّر الحصة",
+      "hero_nutritionTitle": "تغذية اليوم",
+      "hero_nutritionSub": "السعرات والبروتين والوجبات",
+      "set_grpPersons": "الأشخاص المتابَعون",
+      "set_addPersonSub": "تابع تمارين شخص قريب منك",
       "reposFiniTitre": "انتهت الراحة",
       "reposFiniTexte": "لنكمل: حان وقت المجموعة التالية.",
       "seancePour": "تمرين {{prenom}}",
@@ -3630,7 +3768,16 @@
       "export_sommeil": "النوم (ساعة)",
       "export_humeur": "المزاج (من 1 إلى 5)",
       "export_kcal": "السعرات",
-      "export_faite": "تمرين منجز (دقيقة)"
+      "export_faite": "تمرين منجز (دقيقة)",
+      "wk_quit_title": "هل تريدون مغادرة الحصة؟",
+      "wk_quit_text": "تُحفظ المجموعات التي سجلتموها إذا استأنفتم لاحقًا.",
+      "wk_quit_later": "استأنفوا لاحقًا",
+      "pf2_bestNeutral": "أوقات مقترحة لحصصكم",
+      "pf2_why_actuel": "{{h}}، موعدكم الحالي",
+      "pf_agePlaceholder": "مثال: 30",
+      "pf_heightPlaceholder": "مثال: 175 سم",
+      "pf_weightPlaceholder": "مثال: 70 كغ",
+      "av_st_weightNone": "أضيفوا وزنكم لمتابعة تطوره."
     },
     "courses": {
       "byAisle": "حسب القسم",
@@ -3671,7 +3818,9 @@
       "acheterIngredients": "شراء المكونات",
       "acheterEnCours": "جارٍ تجهيز سلتكم",
       "auPanier": "{{count}} في سلة التسوق",
-      "rienAAcheter": "لا توجد مكونات للشراء حاليًا."
+      "rienAAcheter": "لا توجد مكونات للشراء حاليًا.",
+      "reglages": "الإعدادات",
+      "noteCourte": "أسعار تقديرية (~) للاسترشاد فقط"
     },
     "parcours": {
       "diet": {
@@ -3913,6 +4062,7 @@
       "acc_pesee": "تم الوزن",
       "serieAide": "يُعد اليوم ناجحًا بثلاث علامات على الأقل من أربع.",
       "voirTableau": "عرض لوحة المتابعة",
+      "voirToutSuivi": "عرض كل متابعتي",
       "tableau": "المتابعة",
       "retour": "رجوع",
       "vueJour": "يوم",
@@ -3986,9 +4136,13 @@
       "seancesN_zero": "{{n}} تمرين",
       "seancesN_two": "{{n}} تمرينان",
       "cm": "سم",
+      "monSuiviDuJour": "متابعتي اليومية",
+      "revenirAuJour": "العودة إلى {{jour}}",
       "taperPoids": "اكتب الوزن",
       "toutLePlanMange": "أكلت خطة اليوم كلها",
-      "commeHier": "مثل الأمس"
+      "commeHier": "مثل الأمس",
+      "kcalSeul": "{{mange}} سعرة",
+      "sansObjectif": "سجّلوا وجباتكم ووزنكم"
     },
     "demander": {
       "titre": "اسأل",
@@ -4157,8 +4311,8 @@
       "recommandee": "موصى بها",
       "votreFormule": "باقتكم",
       "moisCourt": "/شهر",
-      "puis": "سعر الإطلاق قبل {{date}}، ثم {{base}}.",
-      "garantie": "السعر مضمون لمدة {{duree}}.",
+      "puis": "سعر الإطلاق حتى {{date}}، ثم {{base}}.",
+      "garantie": "سعرك مضمون لمدة {{duree}}.",
       "dureeAns_zero": "{{count}} سنة",
       "dureeAns_one": "سنة واحدة",
       "dureeAns_two": "سنتان",
@@ -4179,18 +4333,59 @@
       "erreur": "تعذر تحميل الباقات. يمكنكم الاطلاع عليها في الموقع.",
       "paiement": "يتم الدفع على موقع Pearl Streets، بالحساب نفسه.",
       "av": {
-        "personnes": "الأشخاص المتابعون: {{n}}",
+        "personnes": "متابعة حتى {{n}} أشخاص",
         "ia": "المساعد الذكي مشمول",
-        "livraison": "توصيلات مجانية شهريًا: {{n}}",
-        "xp": "استرداد نقدي XP x{{n}}",
+        "livraison": "توصيل مجاني: {{n}} شهريًا",
+        "xp": "مكافأة XP مضاعفة ×{{n}}",
         "avantPremiere": "العروض قبل الجميع",
-        "avantPremiereH": "العروض قبل الجميع، بسبق {{n}} ساعة",
+        "avantPremiereH": "العروض قبل الجميع بـ {{n}} ساعة",
         "sejourMois": "Pearl Séjour: {{n}} شهريًا",
         "sejourJour": "Pearl Séjour: {{n}} يوميًا",
         "sante": "ساعة وميزان متصلان",
-        "reduction": "خصم للأعضاء في المتاجر",
+        "reduction": "أسعار الأعضاء في المتاجر",
         "rencontres": "Pearl Meet، لقاءات"
-      }
+      },
+      "enPlus": "كل ما في {{nom}}، بالإضافة إلى:",
+      "ligne": {
+        "personnes": "الأشخاص المتابَعون",
+        "ia": "المساعد الذكي",
+        "xp": "مكافأة XP",
+        "livraison": "توصيلات مجانية شهريًا",
+        "avantPremiere": "العروض مسبقًا",
+        "sejour": "Pearl Séjour",
+        "reduction": "أسعار الأعضاء في المتاجر",
+        "sante": "الساعة والميزان الذكيان",
+        "rencontres": "Pearl Meet، اللقاءات"
+      },
+      "parJour": "{{n}}/يوم",
+      "comparerN_one": "قارن بين {{count}} باقات",
+      "comparerN_other": "قارن بين {{count}} باقات",
+      "comparerN_few": "قارن بين {{count}} باقات",
+      "comparerN_zero": "قارن بين {{count}} باقات",
+      "comparerN_two": "قارن بين {{count}} باقات",
+      "comparerN_many": "قارن بين {{count}} باقات"
+    },
+    "ceSoir": {
+      "title": "الليلة",
+      "seeRecipe": "عرض الوصفة",
+      "other": "هل تشتهي شيئًا آخر؟",
+      "sheetTitle": "هل تشتهي شيئًا آخر؟",
+      "sheetSub": "بدّل طبق الليلة بطبق آخر من هذا الأسبوع. المشتريات والميزانية لا تتغير.",
+      "noRush": "لست مستعجلًا",
+      "minutes": "{{n}} د",
+      "none": "لا يوجد طبق آخر هذا الأسبوع في أقل من {{n}} د",
+      "noneAny": "لا يوجد طبق آخر هذا الأسبوع للتبديل",
+      "planned": "مقرر {{day}} {{slot}}",
+      "hint": "سيأخذ طبق الليلة مكانه."
+    },
+    "economie": {
+      "titre": "≈ {{montant}} وفّرتها هذا الأسبوع",
+      "detail": "وجبة منزلية: ~{{maison}} للشخص، مقابل ~{{dehors}} خارج المنزل",
+      "infoTitre": "كيف يُحسب ذلك",
+      "info1": "تُقارن كل وجبة مطبوخة في المنزل بوجبة خارج المنزل، بنحو {{dehors}} للشخص.",
+      "info2": "تكلفة وجباتك هي التكلفة المقدّرة للأسبوع. لا تُحتسب وجبات الفطور والوجبات الحرة، وتُحتسب البقايا.",
+      "info3": "الإجمالي محدود بـ {{plafond}} في الأسبوع.",
+      "infoNote": "هذا تقدير إرشادي، وليس إنفاقًا مُقاسًا."
     },
     "recettesPlus": {
       "undo": {
@@ -4243,6 +4438,50 @@
         "less": "دقيقة أقل",
         "more": "دقيقة أكثر"
       }
+    },
+    "chezVous": {
+      "titre": "ما لديّ بالفعل",
+      "vide": "أضيفوا ما لديكم بالفعل: سنستخدمه أولًا",
+      "court": "أضيفوا ما لديكم بالفعل",
+      "ajouter": "أضيفوا",
+      "modifier": "عدّلوا",
+      "sous": "تظهر الأطباق التي تستخدمها أولًا، ولا تُضاف إلى مشترياتكم.",
+      "aucun": "لم يُعثر على أي مادة غذائية.",
+      "chezVous_zero": "في المنزل ({{count}})",
+      "chezVous_one": "في المنزل ({{count}})",
+      "chezVous_two": "في المنزل ({{count}})",
+      "chezVous_few": "في المنزل ({{count}})",
+      "chezVous_many": "في المنزل ({{count}})",
+      "chezVous_other": "في المنزل ({{count}})",
+      "chezVous": "في المنزل ({{count}})",
+      "duMenu": "في قوائم طعامكم لهذا الأسبوع",
+      "frequents": "متوفر غالبًا في المنزل",
+      "termine": "تم",
+      "recomposer": "أعيدوا تكوين الأسبوع بهذه المواد",
+      "aAcheter_zero": "للشراء ({{count}})",
+      "aAcheter_one": "للشراء ({{count}})",
+      "aAcheter_two": "للشراء ({{count}})",
+      "aAcheter_few": "للشراء ({{count}})",
+      "aAcheter_many": "للشراء ({{count}})",
+      "aAcheter_other": "للشراء ({{count}})",
+      "aAcheter": "للشراء ({{count}})",
+      "rienAAcheter": "لديكم بالفعل كل ما تحتاجونه لهذه القوائم.",
+      "dejaChezVous_zero": "موجود في المنزل ({{count}})",
+      "dejaChezVous_one": "موجود في المنزل ({{count}})",
+      "dejaChezVous_two": "موجود في المنزل ({{count}})",
+      "dejaChezVous_few": "موجود في المنزل ({{count}})",
+      "dejaChezVous_many": "موجود في المنزل ({{count}})",
+      "dejaChezVous_other": "موجود في المنزل ({{count}})",
+      "dejaChezVous": "موجود في المنزل ({{count}})",
+      "dejaLa": "موجود في المنزل",
+      "ajouterN_zero": "أضيفوا {{count}} منتج إلى قائمتي",
+      "ajouterN_one": "أضيفوا منتجًا واحدًا إلى قائمتي",
+      "ajouterN_two": "أضيفوا منتجين إلى قائمتي",
+      "ajouterN_few": "أضيفوا {{count}} منتجات إلى قائمتي",
+      "ajouterN_many": "أضيفوا {{count}} منتجًا إلى قائمتي",
+      "ajouterN_other": "أضيفوا {{count}} منتج إلى قائمتي",
+      "ajouterN": "أضيفوا {{count}} منتج إلى قائمتي",
+      "utilise": "يستخدم: {{noms}} (موجود في المنزل)"
     }
   },
   "counts": {
@@ -4570,13 +4809,6 @@
     "erreurPartagee": "هذه القائمة مشتركة معك: افتح إحدى قوائمك لإضافة المنتجات.",
     "erreurAutre": "تعذّرت إضافة المنتج. حاول مرة أخرى."
   },
-  "achats": {
-    "connexionTitre": "تعذّر الاتصال",
-    "connexionSous": "تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
-    "fraisIndisponibles": "رسوم التوصيل غير متاحة",
-    "recalculerFrais": "إعادة حساب الرسوم",
-    "prixMisAJour": "تم تحديث السعر"
-  },
   "listeAvancee": {
     "habituels": "المعتاد",
     "ajouterNom": "إضافة {{nom}}",
@@ -4592,7 +4824,8 @@
     "partageModifiable": "قائمة مشتركة · قابلة للتعديل",
     "partageRefuse": "لم يعد بإمكانك تعديل هذه القائمة.",
     "diminuer": "تقليل الكمية",
-    "augmenter": "زيادة الكمية"
+    "augmenter": "زيادة الكمية",
+    "sansRegroupement": "بدون تجميع"
   },
   "accueil": {
     "bonjour": "مرحبًا",
@@ -4614,6 +4847,13 @@
     "videTexte": "من أين تريد أن تبدأ؟",
     "faireListe": "إعداد قائمتي",
     "composerSemaine": "تخطيط أسبوعي",
-    "commencerSeance": "بدء تمرين"
+    "commencerSeance": "بدء تمرين",
+    "articlesAAcheter": "{{count}} منتج للشراء",
+    "articlesAAcheter_few": "{{count}} منتجات للشراء",
+    "articlesAAcheter_many": "{{count}} منتجًا للشراء",
+    "articlesAAcheter_one": "منتج واحد للشراء",
+    "articlesAAcheter_other": "{{count}} منتج للشراء",
+    "articlesAAcheter_two": "منتجان للشراء",
+    "articlesAAcheter_zero": "لا منتجات للشراء"
   }
 }

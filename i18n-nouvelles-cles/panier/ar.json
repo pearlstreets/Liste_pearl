@@ -1,0 +1,24 @@
+{
+  "achats": {
+    "dansLePanier": "في السلة",
+    "aAcheter": "للشراء",
+    "panierVide": "السلة فارغة",
+    "videTitre": "مشترياتك بأفضل سعر",
+    "videTexte": "دوّن ما تحتاجه في قائمتي: نقارن المتاجر القريبة منك.",
+    "remplirListe": "املأ قائمتي",
+    "coursesMenus": "قارن مشتريات قوائم طعامي",
+    "suggestions": "اقتراحات لك",
+    "parcourirRayons": "تصفّح الأقسام",
+    "economie": "وفّر حتى {{montant}} بالمقارنة",
+    "meilleursPrix": "أفضل الأسعار بالقرب منك",
+    "meilleurPrix": "أفضل سعر",
+    "partager": "مشاركة",
+    "partageEconomie": "أوفّر حتى {{montant}} على مشترياتي بمقارنة المتاجر القريبة مع Pearl List.",
+    "partageTexte": "أقارن أسعار مشترياتي في المتاجر القريبة مني مع Pearl List.",
+    "cagnotte": "الرصيد: {{montant}}"
+  },
+  "favorites": {
+    "introuvablesTitre": "مفضلات لم تعد تُباع بالقرب منك",
+    "introuvablesAide": "لم تعد المتاجر القريبة تعرضها: يمكنك إزالتها من هنا."
+  }
+}

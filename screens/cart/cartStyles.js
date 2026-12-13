@@ -12,6 +12,25 @@ export const cartStyles = creerStyles(() => ({
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
   clearBtn: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
+  // Lien « Mes commandes » en haut du panier (et retour au panier depuis Mes commandes).
+  lienCommandes: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: TAILLES.boutonPetit - 8, paddingHorizontal: 12, borderRadius: RAYON.segment, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, gap: 6 },
+  lienCommandesTxt: { ...TYPO.boutonPetit, color: THEME.ink, flexShrink: 1 },
+  ligneLien: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
+  // Acheter : « Mes commandes » en petite ligne tout en bas du Panier, après le contenu.
+  lienCommandesBas: { flexDirection: 'row', alignItems: 'center', minHeight: 48, marginHorizontal: TAILLES.marge, marginTop: 16, paddingVertical: 8, borderTopWidth: 1, borderTopColor: THEME.border, gap: 10 },
+  lienCommandesBasTxt: { ...TYPO.corps, color: THEME.muted, flex: 1 },
+  // Panier vide (Acheter) : la cagnotte seule, si elle n'est pas vide.
+  ligneEtat: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
+  // Panier garni (Acheter) : « Dans le panier (n) · total ».
+  titrePanierBloc: { alignSelf: 'stretch', alignItems: 'flex-start', paddingRight: 8 },
+  titrePanier: { ...TYPO.titreSection, color: THEME.ink },
+  titrePanierTotal: { fontSize: 16, fontWeight: '700', fontStyle: 'normal', color: MARCHE.terra },
+  // Pastille de la cagnotte (affichage seul).
+  puceCagnotte: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: RAYON.petit, backgroundColor: MARCHE.accent, gap: 5, marginTop: 2 },
+  puceCagnotteTxt: { fontSize: 12, fontWeight: '800', color: MARCHE.surAccent },
+  // Titre « Dans le panier » au-dessus des boutiques du panier, et ligne courte du panier vide.
+  titreSection: { ...TYPO.titreSection, color: THEME.ink, marginHorizontal: TAILLES.marge, marginTop: 8 },
+  videCourt: { ...TYPO.corps, color: THEME.muted, marginHorizontal: TAILLES.marge, marginTop: 4, marginBottom: 12 },
 
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 50 },
   emptyCircle: { width: 96, height: 96, borderRadius: 48, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
@@ -55,7 +74,7 @@ export const cartStyles = creerStyles(() => ({
   bottomRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   bottomCount: { fontSize: 13, fontWeight: '700', color: THEME.muted },
   bottomCountVal: { fontSize: 13, fontWeight: '700', color: THEME.ink },
-  bottomTotalLabel: { fontSize: 16, fontWeight: '600', color: THEME.ink },
+  bottomTotalLabel: { fontSize: 16, fontWeight: '600', color: THEME.ink, flexShrink: 1, marginRight: 12 },
   bottomTotalVal: { fontSize: 20, fontWeight: '600', color: THEME.brand },
   cta: { marginTop: 12, height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
   ctaTxt: { color: MARCHE.blanc, ...TYPO.bouton, marginLeft: 8 },
@@ -65,6 +84,8 @@ export const cartStyles = creerStyles(() => ({
   sheetBackdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
   sheet: { backgroundColor: THEME.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, ...THEME.shadow, borderWidth: 1, borderColor: THEME.border },
   sheetGrabber: { width: 40, height: 4, borderRadius: 2, backgroundColor: THEME.border, alignSelf: 'center', marginTop: 8, marginBottom: 4 },
+  // Zone « toucher / glisser pour fermer » autour de la poignée : marges négatives = même espacement qu'avant.
+  sheetZoneFermer: { marginTop: -8, marginBottom: -8 },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 12 },
   sheetTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, letterSpacing: -0.2 },
   sheetTitleRow: { flexDirection: 'row', alignItems: 'center', flex: 1 },

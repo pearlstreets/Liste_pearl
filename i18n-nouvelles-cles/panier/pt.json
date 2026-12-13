@@ -1,0 +1,24 @@
+{
+  "achats": {
+    "dansLePanier": "No carrinho",
+    "aAcheter": "Para comprar",
+    "panierVide": "Carrinho vazio",
+    "videTitre": "As suas compras ao melhor preço",
+    "videTexte": "Anote o que precisa em A minha lista: comparamos as lojas perto de si.",
+    "remplirListe": "Preencher a minha lista",
+    "coursesMenus": "Comparar as compras dos meus menus",
+    "suggestions": "Sugestões para si",
+    "parcourirRayons": "Explorar secções",
+    "economie": "Poupe até {{montant}} ao comparar",
+    "meilleursPrix": "Os melhores preços perto de si",
+    "meilleurPrix": "Melhor preço",
+    "partager": "Partilhar",
+    "partageEconomie": "Poupo até {{montant}} nas minhas compras ao comparar as lojas perto de mim com a Pearl List.",
+    "partageTexte": "Comparo os preços das minhas compras nas lojas perto de mim com a Pearl List.",
+    "cagnotte": "Saldo: {{montant}}"
+  },
+  "favorites": {
+    "introuvablesTitre": "Favoritos que já não são vendidos perto de si",
+    "introuvablesAide": "As lojas próximas já não os oferecem: remova-os aqui se quiser."
+  }
+}

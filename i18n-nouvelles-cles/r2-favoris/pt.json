@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Localização recusada",
+    "localisationRefuseeTexte": "Ative-a nas Definições para ver as lojas mais próximas.",
+    "plusTard": "Mais tarde",
+    "ouvrirReglages": "Abrir Definições",
+    "positionIntrouvableTitre": "Localização indisponível",
+    "positionIntrouvableTexte": "Não foi possível obter a sua localização. Tente novamente dentro de instantes.",
+    "produitTrouve": "Disponibiliza: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Toque no coração de uma loja para a encontrar aqui.",
+    "voirBoutiques": "Ver as lojas",
+    "retirerBoutique": "Remover {{boutique}} dos favoritos",
+    "horsLigneTitre": "Offline de momento",
+    "horsLigneAide": "Voltarão a aparecer aqui assim que estiverem novamente online.",
+    "aucunProduitAide": "Toque no coração de um produto para o encontrar aqui."
+  }
+}

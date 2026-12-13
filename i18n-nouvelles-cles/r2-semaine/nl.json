@@ -1,0 +1,31 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "Wat ik al heb",
+      "vide": "Voeg toe wat u al heeft: we gebruiken het eerst",
+      "ajouter": "Toevoegen",
+      "modifier": "Wijzigen",
+      "sous": "Gerechten die ze gebruiken komen eerst, en ze worden niet aan uw boodschappen toegevoegd.",
+      "aucun": "Geen product gevonden.",
+      "chezVous_one": "In huis ({{count}})",
+      "chezVous_other": "In huis ({{count}})",
+      "chezVous": "In huis ({{count}})",
+      "duMenu": "In uw menu's van deze week",
+      "frequents": "Vaak in huis",
+      "termine": "Klaar",
+      "recomposer": "Week opnieuw samenstellen met deze producten",
+      "aAcheter_one": "Te kopen ({{count}})",
+      "aAcheter_other": "Te kopen ({{count}})",
+      "aAcheter": "Te kopen ({{count}})",
+      "rienAAcheter": "U heeft al alles wat u nodig heeft voor deze menu's.",
+      "dejaChezVous_one": "Al in huis ({{count}})",
+      "dejaChezVous_other": "Al in huis ({{count}})",
+      "dejaChezVous": "Al in huis ({{count}})",
+      "dejaLa": "Al in huis",
+      "ajouterN_one": "{{count}} artikel aan mijn lijst toevoegen",
+      "ajouterN_other": "{{count}} artikelen aan mijn lijst toevoegen",
+      "ajouterN": "{{count}} artikelen aan mijn lijst toevoegen",
+      "utilise": "Gebruikt: {{noms}} (al in huis)"
+    }
+  }
+}

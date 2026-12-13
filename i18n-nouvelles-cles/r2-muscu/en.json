@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "Leave the workout?",
+      "wk_quit_text": "The sets you've logged are kept if you resume later.",
+      "wk_quit_later": "Resume later",
+      "pf2_bestNeutral": "Suggested times for your workouts",
+      "pf2_why_actuel": "{{h}}, your current time",
+      "pf_agePlaceholder": "e.g. 30",
+      "pf_heightPlaceholder": "e.g. 175 cm",
+      "pf_weightPlaceholder": "e.g. 70 kg",
+      "av_st_weightNone": "Add your weight to track how it changes."
+    }
+  }
+}

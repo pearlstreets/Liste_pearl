@@ -1,12 +1,12 @@
-// Carte d'un repas de la semaine : photo ronde, titre, temps, niveau de prix, calories, ingrédients
-// principaux, badges, et les gestes (remplacer, couverts, verrouiller, retirer = repas libre).
+// Carte d'un repas de la semaine : photo ronde, titre, temps, calories, prix par personne, ingrédients
+// principaux, badges. Toucher = fiche ; « Remplacer » visible ; « ⋯ » (onMore) ouvre la feuille des autres gestes
+// (convives, garder, accompagnement, retirer). Sans onMore : anciens boutons ronds (garder, retirer).
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import RecipeVisual from './RecipeVisual';
-import { Stepper } from './ui';
 import useT from './useT';
 import CaseMange from './suivi/CaseMange';
 import { langueEstRTL } from '../../lib/sensEcriture';
@@ -104,7 +104,8 @@ function MealCard({
   guestsText,
   priceLevel,
   mainText,
-  onPeople,
+  chezVousText,
+  onMore,
   style,
 }) {
   const t = useT();
@@ -190,7 +191,8 @@ function MealCard({
               <Ionicons name="time-outline" size={14} color={T.muted} />
               <Text style={s.metaTxt} numberOfLines={1}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
             </View>
-            {priceLevel && !left && !recipe.custom ? (
+            {/* Niveau €€€ : seulement sans feuille « ⋯ » (la carte simplifiée garde le prix par personne seul). */}
+            {!onMore && priceLevel && !left && !recipe.custom ? (
               <View style={s.meta} accessibilityLabel={t('parcours.priceLevel', { count: priceLevel })}>
                 <Text style={s.euros}>
                   <Text style={{ color: T.ink }}>{'€'.repeat(priceLevel)}</Text>
@@ -212,7 +214,16 @@ function MealCard({
               {left ? t('week.alreadyCooked') : isolerPrix(priceText, i18n && i18n.language)}
             </Text>
           ) : null}
-          {mainText ? (
+          {/* Aliments déjà chez vous utilisés par le plat : remplace la ligne des ingrédients principaux
+              (même hauteur, la carte ne grandit pas). */}
+          {chezVousText ? (
+            <View style={s.chezVous}>
+              <Ionicons name="checkmark-circle" size={13} color={T.brandDark} />
+              <Text style={s.chezVousTxt} numberOfLines={1}>
+                {chezVousText}
+              </Text>
+            </View>
+          ) : mainText ? (
             <Text style={s.mainIng} numberOfLines={1}>
               {mainText}
             </Text>
@@ -266,7 +277,8 @@ function MealCard({
           </TouchableOpacity>
         </View>
       ) : null}
-      {onGuests ? (
+      {/* Convives choisis pour ce repas : toujours affichés ; l'invitation vide passe dans la feuille « ⋯ ». */}
+      {onGuests && (guestsText || !onMore) ? (
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={onGuests}
@@ -282,7 +294,7 @@ function MealCard({
           </Text>
         </TouchableOpacity>
       ) : null}
-      {/* Remplacer, couverts, verrouiller, retirer (repas libre) : toutes les actions de la carte. */}
+      {/* Remplacer visible ; les autres gestes dans la feuille « ⋯ » (onMore). Sans onMore : boutons ronds. */}
       <View style={[s.actions, s.actionsCarte]}>
         <Action
           icon="shuffle"
@@ -290,43 +302,46 @@ function MealCard({
           onPress={onChange}
           style={s.actionReplace}
         />
-        {onPeople ? (
-          <View style={s.people}>
-            <Stepper
-              value={nPeople}
-              min={1}
-              max={24}
-              onChange={onPeople}
-              label={t('guests.title')}
-              compact
-            />
-          </View>
-        ) : null}
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={onLock}
-          style={[s.roundAct, meal.locked && { backgroundColor: T.brandSoft }]}
-          accessibilityRole="button"
-          accessibilityLabel={meal.locked ? t('week.unlock') : t('week.lock')}
-          accessibilityState={{ selected: !!meal.locked }}
-          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-        >
-          <Ionicons
-            name={meal.locked ? 'lock-closed' : 'lock-open-outline'}
-            size={17}
-            color={meal.locked ? T.brandDark : T.ink}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => onFree(true)}
-          style={s.roundAct}
-          accessibilityRole="button"
-          accessibilityLabel={t('parcours.removeMeal')}
-          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-        >
-          <Ionicons name="trash-outline" size={17} color={T.ink} />
-        </TouchableOpacity>
+        {onMore ? (
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={onMore}
+            style={s.roundAct}
+            accessibilityRole="button"
+            accessibilityLabel={t('week.mealMore', 'Autres actions du repas')}
+            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+          >
+            <Ionicons name="ellipsis-horizontal" size={17} color={T.ink} />
+          </TouchableOpacity>
+        ) : (
+          <>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={onLock}
+              style={[s.roundAct, meal.locked && { backgroundColor: T.brandSoft }]}
+              accessibilityRole="button"
+              accessibilityLabel={meal.locked ? t('week.unlock') : t('week.lock')}
+              accessibilityState={{ selected: !!meal.locked }}
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+            >
+              <Ionicons
+                name={meal.locked ? 'lock-closed' : 'lock-open-outline'}
+                size={17}
+                color={meal.locked ? T.brandDark : T.ink}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => onFree(true)}
+              style={s.roundAct}
+              accessibilityRole="button"
+              accessibilityLabel={t('parcours.removeMeal')}
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+            >
+              <Ionicons name="trash-outline" size={17} color={T.ink} />
+            </TouchableOpacity>
+          </>
+        )}
       </View>
     </View>
   );
@@ -368,7 +383,8 @@ const s = creerStyles(() => ({
   euros: { flexShrink: 0, fontVariant: ['tabular-nums'], fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
   priceLine: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
   mainIng: { fontSize: 13, color: T.faint, marginTop: 3 },
-  people: { marginHorizontal: 4 },
+  chezVous: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
+  chezVousTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: T.brandDark, marginLeft: 4 },
   roundAct: {
     width: TAILLES.boutonPetit,
     height: TAILLES.boutonPetit,

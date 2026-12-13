@@ -80,6 +80,53 @@ export function lignesAvantages(av, langue, max = Infinity) {
   return lignes.slice(0, max);
 }
 
+// Famille d'un avantage : deux lignes de la même famille se comparent (Pearl Séjour par jour ou par mois).
+const famille = (cle) => (cle === 'sejourJour' || cle === 'sejourMois' ? 'sejour' : cle === 'avantPremiereH' ? 'avantPremiere' : cle);
+
+/**
+ * Ce qu'une formule apporte de plus que la précédente (formules triées du moins cher au plus cher) :
+ * { base: nom de la formule précédente ou null, lignes: [{ cle, params }] }. Une ligne est gardée si sa
+ * famille est absente de la formule précédente ou si sa valeur change. Sans différence trouvée, toutes
+ * les lignes sont rendues (rien n'est caché).
+ */
+export function lignesEnPlus(formules, code, langue) {
+  const l = (Array.isArray(formules) ? formules : [])
+    .filter((f) => f && f.code)
+    .slice()
+    .sort((a, b) => (Number(a.prix) || 0) - (Number(b.prix) || 0));
+  const i = l.findIndex((f) => f.code === code);
+  if (i < 0) return { base: null, lignes: [] };
+  const toutes = lignesAvantages(l[i].avantages, langue);
+  if (i === 0) return { base: null, lignes: toutes };
+  const avant = lignesAvantages(l[i - 1].avantages, langue);
+  const cleAvant = new Map(avant.map((x) => [famille(x.cle), JSON.stringify([x.cle, x.params || null])]));
+  const plus = toutes.filter((x) => cleAvant.get(famille(x.cle)) !== JSON.stringify([x.cle, x.params || null]));
+  return plus.length ? { base: l[i - 1].nom || null, lignes: plus } : { base: null, lignes: toutes };
+}
+
+const ORDRE_FAMILLES = ['personnes', 'ia', 'xp', 'livraison', 'avantPremiere', 'sejour', 'reduction', 'sante', 'rencontres'];
+
+/**
+ * Tableau « Comparer » : une colonne par formule (du moins cher au plus cher), une ligne par avantage.
+ * Cellule : { oui: true } (coche), { val: { cle, params } } (valeur à afficher) ou null (tiret).
+ */
+export function tableauComparaison(formules, langue) {
+  const cols = (Array.isArray(formules) ? formules : [])
+    .filter((f) => f && f.code)
+    .slice()
+    .sort((a, b) => (Number(a.prix) || 0) - (Number(b.prix) || 0));
+  const parCol = cols.map((f) => new Map(lignesAvantages(f.avantages, langue).map((l) => [famille(l.cle), l])));
+  const lignes = ORDRE_FAMILLES.filter((fam) => parCol.some((m) => m.has(fam))).map((fam) => ({
+    famille: fam,
+    cellules: parCol.map((m) => {
+      const l = m.get(fam);
+      if (!l) return null;
+      return l.params && l.params.n != null ? { val: { cle: l.cle, params: l.params } } : { oui: true };
+    }),
+  }));
+  return { colonnes: cols, lignes };
+}
+
 /** Code de la formule mise en avant : « plus », sinon celle du milieu. */
 export function formuleRecommandee(formules) {
   const l = Array.isArray(formules) ? formules : [];

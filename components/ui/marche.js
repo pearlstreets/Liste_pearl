@@ -46,7 +46,7 @@ const PALETTE_SOMBRE = {
 
 const PALETTE_CLAIRE = {
   ...COMMUN,
-  bg: '#F5F6F3',
+  bg: '#FFFFFF', // fond blanc par défaut
   card: '#FFFFFF',
   second: '#FFFFFF',
   subtle: '#EEF0EC',
@@ -67,7 +67,7 @@ const PALETTE_CLAIRE = {
   ongletsFond: 'rgba(255,255,255,0.96)',
   ongletsContour: '#E3E6E1',
   danger: '#D92D20',
-  voile: 'rgba(20,22,10,0.45)',
+  voile: 'rgba(0,0,0,0.2)', // fond derrière une fenêtre : gris neutre léger (l'ancien vert sombre ternissait l'écran)
 };
 
 // Objet unique mis à jour sur place au changement de mode (ne jamais copier une valeur au chargement d'un module).

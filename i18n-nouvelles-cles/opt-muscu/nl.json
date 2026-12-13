@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "Oefeningen bekijken ({{n}})",
+      "hero_hideExercises": "Oefeningen verbergen",
+      "hero_backToday": "Terug naar vandaag",
+      "hero_noProgramSub": "Drie vragen en je programma staat klaar.",
+      "hero_walk": "Wandelen",
+      "hero_customTitle": "Training op maat maken",
+      "hero_customSub": "Zeg wat je wilt, wij maken de training",
+      "hero_nutritionTitle": "Voeding van vandaag",
+      "hero_nutritionSub": "Calorieën, eiwitten en maaltijden",
+      "set_grpPersons": "Gevolgde personen",
+      "set_addPersonSub": "Volg de training van een naaste"
+    }
+  }
+}

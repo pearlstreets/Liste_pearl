@@ -28,6 +28,8 @@ import {
   formaterDate,
   dureeGarantie,
   lignesAvantages,
+  lignesEnPlus,
+  tableauComparaison,
   formuleRecommandee,
 } from './formulesLogique';
 import { MARCHE, RAYON, TYPO } from '../../ui/marche';
@@ -54,12 +56,14 @@ function Coche({ l, t }) {
 }
 
 /** Formule choisie : prix en grand, prix ensuite et garantie en petit, 5 avantages clés. */
-const Detail = memo(function Detail({ f, langue, t, recommandee, actuelle }) {
+const Detail = memo(function Detail({ f, formules, langue, t, recommandee, actuelle }) {
   const duree = dureeGarantie(f.garantieMois);
   const lancement = f.lancementActif && f.prixBase > f.prix;
   const date = lancement ? formaterDate(f.lancementJusquAu, langue) : '';
   const mois = t('formules.moisCourt');
-  const lignes = lignesAvantages(f.avantages, langue).slice(0, MAX_CLES);
+  // Formule plus chère : seulement ce qu'elle ajoute à la précédente, la différence se voit tout de suite.
+  const enPlus = lignesEnPlus(formules, f.code, langue);
+  const lignes = enPlus.lignes.slice(0, MAX_CLES);
   const garantie = duree
     ? t('formules.garantie', { duree: t(`formules.${duree.cle}`, { count: duree.count }) })
     : '';
@@ -85,13 +89,15 @@ const Detail = memo(function Detail({ f, langue, t, recommandee, actuelle }) {
         </Text>
         <Text style={s.mois}>{mois}</Text>
       </View>
-      {lancement ? (
+      {lancement || garantie ? (
         <TexteEquilibre style={s.note}>
-          {t('formules.puis', { base: `${formaterPrix(f.prixBase, langue)}${mois}`, date })}
+          {[lancement ? t('formules.puis', { base: `${formaterPrix(f.prixBase, langue)}${mois}`, date }) : '', garantie]
+            .filter(Boolean)
+            .join(' ')}
         </TexteEquilibre>
       ) : null}
-      {garantie ? <TexteEquilibre style={s.note}>{garantie}</TexteEquilibre> : null}
       <View style={s.liste}>
+        {enPlus.base ? <Text style={s.enPlus}>{t('formules.enPlus', { nom: enPlus.base })}</Text> : null}
         {lignes.map((l) => (
           <Coche key={l.cle} l={l} t={t} />
         ))}
@@ -100,19 +106,46 @@ const Detail = memo(function Detail({ f, langue, t, recommandee, actuelle }) {
   );
 });
 
-/** « Tout comparer » : tous les avantages de chaque formule. */
-const Comparaison = memo(function Comparaison({ formules, langue, t }) {
+/** « Comparer » : tableau, une colonne par formule, une ligne par avantage (coche, valeur ou tiret). */
+const VALEUR = {
+  personnes: (p) => String(p.n),
+  livraison: (p) => String(p.n),
+  xp: (p) => `x${p.n}`,
+  avantPremiereH: (p) => `${p.n} h`,
+};
+const Comparaison = memo(function Comparaison({ formules, langue, t, code }) {
+  const { colonnes, lignes } = tableauComparaison(formules, langue);
   const mois = t('formules.moisCourt');
+  const valeur = (v) => {
+    if (VALEUR[v.cle]) return VALEUR[v.cle](v.params);
+    if (v.cle === 'sejourJour') return t('formules.parJour', { n: v.params.n });
+    if (v.cle === 'sejourMois') return `${v.params.n}${mois}`;
+    return String(v.params.n);
+  };
   return (
     <View style={s.compare}>
-      {formules.map((f) => (
-        <View key={f.code} style={s.compareBloc}>
-          <Text style={s.compareNom}>
-            {f.nom}
-            <Text style={s.compareMois}>{`  ${formaterPrix(f.prix, langue)}${mois}`}</Text>
-          </Text>
-          {lignesAvantages(f.avantages, langue).map((l) => (
-            <Coche key={l.cle} l={l} t={t} />
+      <View style={s.tLigne}>
+        <View style={s.tLib} />
+        {colonnes.map((f) => (
+          <View key={f.code} style={[s.tCol, f.code === code && s.tColOn]}>
+            <Text style={s.tNom} numberOfLines={1} maxFontSizeMultiplier={1.2}>{f.nom}</Text>
+            <Text style={s.tPrix} numberOfLines={1} maxFontSizeMultiplier={1.2}>{formaterPrix(f.prix, langue)}</Text>
+          </View>
+        ))}
+      </View>
+      {lignes.map((l) => (
+        <View key={l.famille} style={[s.tLigne, s.tLigneBord]}>
+          <Text style={[s.tLib, s.tLibTxt]} maxFontSizeMultiplier={1.3}>{t(`formules.ligne.${l.famille}`)}</Text>
+          {l.cellules.map((c, i) => (
+            <View key={colonnes[i].code} style={[s.tCol, colonnes[i].code === code && s.tColOn]}>
+              {c && c.oui ? (
+                <Ionicons name="checkmark" size={17} color={T.ink} accessibilityLabel={t(`formules.ligne.${l.famille}`)} />
+              ) : c && c.val ? (
+                <Text style={s.tVal} numberOfLines={1} maxFontSizeMultiplier={1.2}>{valeur(c.val)}</Text>
+              ) : (
+                <Text style={s.tVide}>–</Text>
+              )}
+            </View>
           ))}
         </View>
       ))}
@@ -192,7 +225,7 @@ export function PopupFormules({ visible, raison, onClose }) {
   );
 
   return (
-    <Feuille visible={visible} onClose={onClose} titre={t('formules.titre')} pied={pied}>
+    <Feuille visible={visible} onClose={onClose} titre={t('formules.titre')} pied={pied} titreCentre>
       <TexteEquilibre style={s.intro}>{intro}</TexteEquilibre>
       {formules === null ? (
         <View style={s.centre}>
@@ -237,6 +270,7 @@ export function PopupFormules({ visible, raison, onClose }) {
       {choisie ? (
         <Detail
           f={choisie}
+          formules={liste}
           langue={langue}
           t={t}
           recommandee={choisie.code === reco && liste.length > 1}
@@ -251,11 +285,11 @@ export function PopupFormules({ visible, raison, onClose }) {
           accessibilityState={{ expanded: tout }}
           style={s.toutBtn}
         >
-          <Text style={s.toutTxt} numberOfLines={1}>{t(tout ? 'formules.reduire' : 'formules.comparer')}</Text>
+          <Text style={s.toutTxt} numberOfLines={1}>{tout ? t('formules.reduire') : t('formules.comparerN', { count: liste.length })}</Text>
           <Ionicons name={tout ? 'chevron-up' : 'chevron-down'} size={16} color={T.ink} />
         </TouchableOpacity>
       ) : null}
-      {tout && liste.length > 1 ? <Comparaison formules={liste} langue={langue} t={t} /> : null}
+      {tout && liste.length > 1 ? <Comparaison formules={liste} langue={langue} t={t} code={code} /> : null}
     </Feuille>
   );
 }
@@ -326,9 +360,16 @@ const s = creerStyles(() => ({
   },
   toutTxt: { ...TYPO.boutonPetit, color: T.ink, marginRight: 8 },
   compare: { borderTopWidth: 1, borderTopColor: T.border, paddingTop: 4, marginBottom: 8 },
-  compareBloc: { paddingTop: 12 },
-  compareNom: { fontSize: 15, fontWeight: '700', color: T.ink },
-  compareMois: { fontSize: 13, fontWeight: '400', color: T.muted },
+  tLigne: { flexDirection: 'row', alignItems: 'center' },
+  tLigneBord: { borderTopWidth: 1, borderTopColor: T.border },
+  tLib: { flex: 1.6, paddingVertical: 10, paddingRight: 6 },
+  tLibTxt: { fontSize: 13, lineHeight: 17, color: T.ink },
+  tCol: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 10, alignSelf: 'stretch' },
+  tColOn: { backgroundColor: T.subtle },
+  tNom: { fontSize: 13, fontWeight: '700', color: T.ink },
+  tPrix: { fontSize: 12, color: T.muted, marginTop: 1 },
+  tVal: { fontSize: 13.5, fontWeight: '700', color: T.ink },
+  tVide: { fontSize: 14, color: T.muted },
   entete: { flexDirection: 'row', alignItems: 'center' },
   nom: { flexShrink: 1, fontSize: 19, fontWeight: '700', color: T.ink },
   badge: {
@@ -350,6 +391,7 @@ const s = creerStyles(() => ({
   ligne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 },
   coche: { marginTop: 2, marginRight: 8 },
   ligneTxt: { flex: 1, fontSize: 13.5, lineHeight: 19, color: T.ink },
+  enPlus: { fontSize: 13.5, lineHeight: 19, fontWeight: '700', color: T.ink, marginBottom: 2 },
   pied: { paddingTop: 12 },
   bouton: {
     minHeight: TAILLES.bouton,

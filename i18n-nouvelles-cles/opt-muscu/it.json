@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "Vedi esercizi ({{n}})",
+      "hero_hideExercises": "Nascondi esercizi",
+      "hero_backToday": "Torna a oggi",
+      "hero_noProgramSub": "Tre domande e il tuo programma è pronto.",
+      "hero_walk": "Camminata",
+      "hero_customTitle": "Crea un allenamento su misura",
+      "hero_customSub": "Di' cosa vuoi, prepariamo l'allenamento",
+      "hero_nutritionTitle": "Nutrizione di oggi",
+      "hero_nutritionSub": "Calorie, proteine e pasti",
+      "set_grpPersons": "Persone seguite",
+      "set_addPersonSub": "Segui l'allenamento di una persona cara"
+    }
+  }
+}

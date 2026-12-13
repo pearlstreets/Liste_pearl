@@ -1,0 +1,10 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "ราคาประมาณ (~) เพื่อเป็นแนวทางเท่านั้น"
+    },
+    "pearl": {
+      "trouves_other": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}"
+    }
+  }
+}

@@ -1,11 +1,13 @@
 // Feuille du bas des barres « Demander » : fond blanc, coins arrondis, jamais sous la barre système (Android).
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Animated,
   View,
   Text,
   Modal,
   Platform,
   KeyboardAvoidingView,
+  Keyboard,
   Pressable,
   ScrollView,
   TouchableOpacity,
@@ -18,24 +20,57 @@ import useT from '../useT';
 import { MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
+import useKeyboardLift from '../useKeyboardLift';
 
 // clavier : la feuille remonte au-dessus du clavier (feuilles avec champs de saisie).
-export default function Feuille({ visible, onClose, titre, children, pied, clavier }) {
+// titreCentre : titre centré sur la largeur de la feuille (un vide à gauche fait le pendant de la croix).
+export default function Feuille({ visible, onClose, titre, children, pied, clavier, titreCentre = false }) {
   const insets = useSafeAreaInsets();
   const t = useT();
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
+  // Android : recouvrement mesuré (0 si la fenêtre se redimensionne déjà), jamais de décalage doublé.
+  const racine = useRef(null);
+  const leveeClavier = useKeyboardLift(racine, !!clavier && Platform.OS === 'android');
+  // Clavier ouvert : il couvre déjà la barre du bas, la feuille ne garde que sa marge intérieure.
+  const [clavierOuvert, setClavierOuvert] = useState(false);
+  useEffect(() => {
+    if (!clavier) {
+      setClavierOuvert(false);
+      return undefined;
+    }
+    const ios = Platform.OS === 'ios';
+    const ouvre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () =>
+      setClavierOuvert(true)
+    );
+    const ferme = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () =>
+      setClavierOuvert(false)
+    );
+    return () => {
+      ouvre.remove();
+      ferme.remove();
+    };
+  }, [clavier]);
   const feuille = (
-    <View
+    <Animated.View
       style={[
         s.sheet,
-        { paddingBottom: Math.max(16, insets.bottom + 8) },
+        { paddingBottom: clavierOuvert ? 16 : Math.max(16, insets.bottom + 8) },
         clavier && { maxHeight: undefined, flexShrink: 1 },
+        glisser.style,
       ]}
     >
-      <View style={s.grab} />
+      <ZoneFermer glisser={glisser} label={t('common.close')} poigneeStyle={s.grab} style={s.zoneFermer} />
       <View style={s.head}>
-        <TexteEquilibre style={s.titre} numberOfLines={2} maxFontSizeMultiplier={1.3}>
-          {titre}
-        </TexteEquilibre>
+        {/* Le titre prend toute la place restante : la croix reste collée au bord droit, même quand le titre
+            équilibré est plus étroit que la ligne. */}
+        {titreCentre ? <View style={s.pendant} /> : null}
+        <View style={[s.titreZone, titreCentre && s.titreZoneCentre]}>
+          <TexteEquilibre style={[s.titre, titreCentre && s.titreCentre]} numberOfLines={titreCentre ? 3 : 2} maxFontSizeMultiplier={1.3}>
+            {titre}
+          </TexteEquilibre>
+        </View>
         <TouchableOpacity
           onPress={onClose}
           accessibilityRole="button"
@@ -54,7 +89,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
         {children}
       </ScrollView>
       {pied || null}
-    </View>
+    </Animated.View>
   );
   return (
     <Modal
@@ -64,7 +99,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={[s.wrap, { paddingTop: insets.top + 8 }]}>
+      <View ref={racine} style={[s.wrap, { paddingTop: insets.top + 8, paddingBottom: leveeClavier }]}>
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={onClose}
@@ -73,7 +108,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
         />
         {clavier ? (
           <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             style={s.clavier}
           >
             {feuille}
@@ -104,18 +139,22 @@ const s = creerStyles(() => ({
     backgroundColor: T.border,
     marginBottom: 8,
   },
+  zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -20 },
   head: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  titreZone: { flex: 1, marginRight: 12 },
+  titreZoneCentre: { marginLeft: 4, marginRight: 4 },
+  titreCentre: { textAlign: 'center' },
+  pendant: { width: 44, height: 44, flexShrink: 0 },
   titre: {
-    flex: 1,
     fontSize: 20,
     fontWeight: '800',
     fontStyle: 'italic',
     letterSpacing: -0.2,
     lineHeight: 28,
     color: T.ink,
-    marginRight: 12,
   },
   fermer: {
+    alignSelf: 'flex-start',
     width: 44,
     height: 44,
     flexShrink: 0,

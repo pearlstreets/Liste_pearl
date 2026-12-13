@@ -5,34 +5,47 @@ import { DELIVERY_STATUS } from "../../../services/delivery";
 import LiveDeliveryMap from "../../../components/LiveDeliveryMap";
 import { DeviceEventEmitter, Linking } from 'react-native';
 import Modal from '../../../components/DeuxEcrans';
-import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, Animated } from "react-native";
+import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
+import { usePoigneePage } from "./PoigneePage";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { SERIF, TAILLES, MARCHE, RAYON, TYPO } from "../../../components/ui/marche";
 import { lireDriveCommande, arriveePossible } from "../../../lib/drive";
 import { sansMotRepete } from "../../../lib/adresse";
-import { INSET_BAS, THEME } from "../../../components/commun/theme";
+import { THEME } from "../../../components/commun/theme";
 import { ProductThumb } from "../../../components/commun/ProductImage";
 import { Square } from "../../../components/commun/Coches";
 import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
+import { allerA } from "../../../app/onglets";
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
 // annulation) et fenêtre « Recommander », au même niveau.
 // Numéro du livreur gardé pour l'appel (chiffres et « + » seulement).
 const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
+// Zone « toucher / glisser pour fermer » autour de la poignée : même espacement qu'avant.
+const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
   const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  // Feuille « Recommander » : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
+  const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
+  // Page du détail : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la flèche).
+  const haut = usePoigneePage(() => setDetailOrder(null), 56);
+  // Pied « Recommander » et feuille : au-dessus de la barre d'accueil / barre système Android.
+  const insets = useSafeAreaInsets();
   return (
     <>
       {/* Order Detail Full Page Modal */}
       <Modal onRequestClose={() => setDetailOrder(null)} visible={!!detailOrder} animationType="none">
+        <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
-          <View style={profStyles.modalHeader}>
+          <ZoneFermer glisser={haut.glisser} label={t('common.close')} style={haut.zoneStyle} />
+          <View style={[profStyles.modalHeader, { paddingTop: haut.paddingTopEntete }]}>
             <TouchableOpacity onPress={() => setDetailOrder(null)} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
@@ -48,7 +61,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
             )}
           </View>
           {detailOrder && (
-            <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 + INSET_BAS }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 }} showsVerticalScrollIndicator={false}>
               {/* Infos commande */}
               <View style={[profStyles.modalCard, { marginBottom: 12 }]}>
                 <View style={profStyles.detailInfoRow}>
@@ -331,7 +344,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
 
           {/* Bouton recommander fixe en bas */}
           {detailOrder && (
-            <View style={profStyles.detailFooter}>
+            <View style={[profStyles.detailFooter, { paddingBottom: Math.max(insets.bottom, 16) }]}>
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={() => {
@@ -359,13 +372,14 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
           )}
 
         </SafeAreaView>
+        </Animated.View>
       </Modal>
 
       {/* Modal sélection recommander — AU MÊME NIVEAU */}
       <Modal onRequestClose={() => setReorderVisible(false)} visible={reorderVisible} animationType="slide" transparent={true}>
         <View style={profStyles.sheetBackdrop}>
-          <View style={profStyles.sheet}>
-            <View style={profStyles.sheetGrabber} />
+          <Animated.View style={[profStyles.sheet, { paddingBottom: Math.max(insets.bottom, 20) }, glisserRecommander.style]}>
+            <ZoneFermer glisser={glisserRecommander} label={t('profile.close', 'Fermer')} poigneeStyle={profStyles.sheetGrabber} style={ZONE_FERMER} />
             <View style={profStyles.sheetHeader}>
               <Text style={profStyles.sheetTitle}>{t('profile.reorder', 'Recommander')}</Text>
               <View style={{flexDirection:'row', alignItems:'center'}}>
@@ -430,7 +444,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   setReorderVisible(false);
                   setDetailOrder(null);
                   setAllOrdersVisible(false);
-                  navigation.navigate('cart');
+                  allerA(navigation, 'cart');
                   if (typeof apresRecommande === 'function') apresRecommande();
                 }}
                 disabled={!reorderItems.some(it => it.selected)}
@@ -443,7 +457,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 <Text style={profStyles.cancelBtnTxt} numberOfLines={1}>{t('profile.cancel')}</Text>
               </TouchableOpacity>
             </View>
-          </View>
+          </Animated.View>
         </View>
       </Modal>
     </>

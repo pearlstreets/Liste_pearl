@@ -1,0 +1,231 @@
+// « Ce soir » (Ma semaine) : carte du plat du soir prévu aujourd'hui, et feuille « Envie d'autre chose ? » qui
+// l'échange avec un autre plat de la même semaine selon le temps qu'on a (lib/menus/ceSoir.js). Un échange
+// reste dans la semaine : liste de courses et budget identiques ; refaire l'échange remet tout comme avant.
+import React, { memo, useEffect, useMemo, useState } from 'react';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { Ionicons } from '../ui/IoniconsSens';
+import { T } from './theme';
+import { MARCHE, RAYON, TYPO } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
+import TexteEquilibre from '../ui/TexteEquilibre';
+import { Chip, GhostButton } from './ui';
+import { Sheet } from './Sheets';
+import RecipeVisual from './RecipeVisual';
+import { useMenus } from './MenusContext';
+import useT from './useT';
+import { formatEur } from '../../lib/menus';
+import { isolerPrix } from './MealCard';
+import { TEMPS_CE_SOIR, peutEchanger, propositionsCeSoir } from '../../lib/menus/ceSoir';
+import {
+  dateDuRepas,
+  ecouterSuivi,
+  lireSuivi,
+  repasMange,
+  suiviEnMemoire,
+} from '../../lib/menus/suivi';
+
+// Plat de ce soir déjà coché « Mangé » : on ne propose plus de l'échanger (la coche resterait sur l'ancien plat).
+function useDejaMange(plan, meal) {
+  const [suivi, setSuivi] = useState(() => suiviEnMemoire());
+  useEffect(() => {
+    const off = ecouterSuivi(setSuivi);
+    if (!suiviEnMemoire()) lireSuivi().catch(() => null);
+    else setSuivi(suiviEnMemoire());
+    return off;
+  }, []);
+  if (!suivi || !plan || !meal) return false;
+  try {
+    const date = dateDuRepas(plan.weekStart, meal.day);
+    return !!date && repasMange(suivi, date, `menu:${meal.key}`, meal.recipeId);
+  } catch {
+    return false;
+  }
+}
+
+/** Carte compacte « Ce soir ». meal : repas du soir du jour (avec une recette). */
+export const CeSoirCard = memo(function CeSoirCard({
+  plan,
+  meal,
+  recipe,
+  ingredients,
+  title,
+  priceText,
+  onOpen,
+  onOther,
+}) {
+  const t = useT();
+  const mange = useDejaMange(plan, meal);
+  if (!meal || !recipe) return null;
+  const autre = !mange && peutEchanger(plan, meal);
+  return (
+    <View style={s.card}>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={onOpen}
+        style={s.row}
+        accessibilityRole="button"
+        accessibilityLabel={`${t('ceSoir.title')} : ${title}`}
+      >
+        <RecipeVisual recipe={recipe} ingredients={ingredients} height={56} round />
+        <View style={s.body}>
+          <Text style={s.kicker} numberOfLines={1}>{t('ceSoir.title')}</Text>
+          <Text style={s.name} numberOfLines={2}>{title}</Text>
+          <Text style={s.meta} numberOfLines={1}>
+            {t('recipe.minutes', { n: recipe.timeMin })}
+            {priceText && !recipe.custom && !meal.leftoverOf ? ` · ${priceText}` : ''}
+          </Text>
+        </View>
+      </TouchableOpacity>
+      <View style={s.actions}>
+        <TouchableOpacity
+          onPress={onOpen}
+          style={s.action}
+          accessibilityRole="button"
+          hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+        >
+          <Ionicons name="book-outline" size={16} color={T.ink} />
+          <Text style={s.actionTxt} numberOfLines={1}>{t('ceSoir.seeRecipe')}</Text>
+        </TouchableOpacity>
+        {autre ? (
+          <TouchableOpacity
+            onPress={onOther}
+            style={[s.action, s.actionOn]}
+            accessibilityRole="button"
+            hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+          >
+            <Ionicons name="swap-horizontal" size={16} color={MARCHE.surAccent} />
+            <Text style={[s.actionTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>
+              {t('ceSoir.other')}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
+    </View>
+  );
+});
+
+/** Feuille « Envie d'autre chose ? » : temps, puis 2 ou 3 plats de la semaine à échanger avec ce soir. */
+export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, exclude, onClose }) {
+  const t = useT();
+  const { plan, recipeById, texts, ingredients, lang, exchangeMeals } = useMenus() || {};
+  const [maxMin, setMaxMin] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const list = useMemo(
+    () => propositionsCeSoir(plan, today, maxMin, recipeById, { exclure: exclude }),
+    [plan, today, maxMin, recipeById, exclude]
+  );
+  const pick = async (key) => {
+    if (busy || !exchangeMeals) return;
+    setBusy(true);
+    try {
+      await exchangeMeals(mealKey, key);
+    } catch {}
+    setBusy(false);
+    onClose();
+  };
+  const chipLabel = (n) => (n === null ? t('ceSoir.noRush') : t('ceSoir.minutes', { n }));
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>{t('ceSoir.sheetTitle')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('ceSoir.sheetSub')}</TexteEquilibre>
+      <View style={s.chips}>
+        {TEMPS_CE_SOIR.map((n) => (
+          <Chip key={String(n)} label={chipLabel(n)} on={maxMin === n} onPress={() => setMaxMin(n)} small />
+        ))}
+      </View>
+      <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
+        {list.length === 0 ? (
+          <View style={s.empty}>
+            <TexteEquilibre style={s.emptyTxt}>
+              {maxMin === null ? t('ceSoir.noneAny') : t('ceSoir.none', { n: maxMin })}
+            </TexteEquilibre>
+          </View>
+        ) : (
+          list.map(({ meal, recipe, timeMin }) => {
+            const price = costs && costs[meal.key];
+            return (
+              <TouchableOpacity
+                key={meal.key}
+                activeOpacity={0.85}
+                disabled={busy}
+                onPress={() => pick(meal.key)}
+                style={s.idea}
+                accessibilityRole="button"
+              >
+                <RecipeVisual recipe={recipe} ingredients={ingredients} height={56} round />
+                <View style={{ flex: 1, marginLeft: 12 }}>
+                  <Text style={s.ideaTitle} numberOfLines={2}>
+                    {texts ? texts.recipeTitle(recipe.id) : ''}
+                  </Text>
+                  <Text style={s.ideaMeta} numberOfLines={1}>
+                    {timeMin ? t('recipe.minutes', { n: timeMin }) : ''}
+                    {price > 0 && !recipe.custom
+                      ? `${timeMin ? ' · ' : ''}${isolerPrix(
+                          t('week.perPerson', { price: formatEur(price, lang) }),
+                          lang
+                        )}`
+                      : ''}
+                  </Text>
+                  <Text style={s.ideaWhen} numberOfLines={1}>
+                    {t('ceSoir.planned', {
+                      day: t(`days.long.${meal.day}`),
+                      slot: t(`slot.${meal.slot}`).toLowerCase(),
+                    })}
+                  </Text>
+                </View>
+                <Ionicons name="swap-horizontal" size={20} color={T.faint} />
+              </TouchableOpacity>
+            );
+          })
+        )}
+      </ScrollView>
+      {list.length > 0 ? (
+        <TexteEquilibre style={s.hint}>{t('ceSoir.hint')}</TexteEquilibre>
+      ) : null}
+      <View style={{ marginTop: 8 }}>
+        <GhostButton label={t('common.cancel')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
+const s = creerStyles(() => ({
+  card: {
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: RAYON.carte,
+    padding: 12,
+    marginTop: 12,
+  },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  body: { flex: 1, marginLeft: 12 },
+  kicker: { ...TYPO.detail, color: T.brandDark, fontWeight: '700' },
+  name: { ...TYPO.corpsGras, color: T.ink, marginTop: 2 },
+  meta: { ...TYPO.detail, color: T.muted, marginTop: 2 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  action: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 36,
+    paddingHorizontal: 12,
+    borderRadius: RAYON.bouton,
+    borderWidth: 1,
+    borderColor: T.border,
+    backgroundColor: MARCHE.card,
+    gap: 6,
+    flexShrink: 1,
+  },
+  actionOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  actionTxt: { ...TYPO.boutonPetit, color: T.ink, flexShrink: 1 },
+  title: { fontSize: 20, fontWeight: '700', color: T.ink },
+  sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
+  idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
+  ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
+  ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
+  ideaWhen: { fontSize: 12, color: T.faint, marginTop: 2 },
+  empty: { minHeight: 120, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12 },
+  emptyTxt: { ...TYPO.corps, color: T.muted, textAlign: 'center' },
+  hint: { fontSize: 12, color: T.faint, textAlign: 'center', marginTop: 8 },
+}));

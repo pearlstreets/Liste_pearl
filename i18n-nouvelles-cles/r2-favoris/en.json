@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Location denied",
+    "localisationRefuseeTexte": "Turn it on in Settings to see the nearest shops.",
+    "plusTard": "Later",
+    "ouvrirReglages": "Open Settings",
+    "positionIntrouvableTitre": "Location unavailable",
+    "positionIntrouvableTexte": "Your location couldn't be read. Please try again in a moment.",
+    "produitTrouve": "Sells: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Tap a shop's heart to find it here.",
+    "voirBoutiques": "See shops",
+    "retirerBoutique": "Remove {{boutique}} from favourites",
+    "horsLigneTitre": "Offline for now",
+    "horsLigneAide": "They'll be back here as soon as they're online again.",
+    "aucunProduitAide": "Tap a product's heart to find it here."
+  }
+}

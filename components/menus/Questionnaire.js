@@ -8,7 +8,7 @@
 // quotidien, objectifs, commerçants), barre de progression. Tout est facultatif et chaque réglage est
 // enregistré aussitôt (rien ne se perd si l'app est fermée au milieu). Mêmes blocs que l'écran Réglages.
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert, Platform } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
 import { PrimaryButton, GhostButton, Chip } from './ui';
@@ -45,6 +45,7 @@ import { defaultProfile, defaultPrefs } from '../../lib/menus/profile';
 import { useMenus } from './MenusContext';
 import Commercants from './Commercants';
 import useT from './useT';
+import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
@@ -353,6 +354,9 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
   const [step, setStep] = useState(0);
   const [busy, setBusy] = useState(false);
   const scroll = useRef(null);
+  // Android (bord à bord, la fenêtre ne rétrécit pas) : la page et son bouton du bas remontent au-dessus du clavier.
+  const racine = useRef(null);
+  const leveeClavier = useKeyboardLift(racine, Platform.OS === 'android');
   useEffect(() => {
     if (scroll.current && scroll.current.scrollTo)
       scroll.current.scrollTo({ y: 0, animated: false });
@@ -440,7 +444,7 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
     const simple =
       profile.mode === 'simple' || (!profile.mode && keptMembers(profile).length === 0);
     return (
-      <View style={{ flex: 1, backgroundColor: T.bg }}>
+      <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
         <View style={s.top}>
           {onClose ? (
             <TouchableOpacity
@@ -459,6 +463,9 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
         <ScrollView
           contentContainerStyle={s.body}
           keyboardShouldPersistTaps="handled"
+          // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
+          automaticallyAdjustKeyboardInsets
+          keyboardDismissMode="interactive"
           showsVerticalScrollIndicator={false}
         >
           <View style={s.titleRow}>
@@ -497,7 +504,7 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: T.bg }}>
+    <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
       <View style={s.top}>
         {idx > 0 || onClose ? (
           <TouchableOpacity

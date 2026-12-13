@@ -1,0 +1,17 @@
+{
+  "menus": {
+    "muscu": {
+      "hero_showExercises": "Упражнения ({{n}})",
+      "hero_hideExercises": "Скрыть упражнения",
+      "hero_backToday": "Вернуться к сегодня",
+      "hero_noProgramSub": "Три вопроса, и ваша программа готова.",
+      "hero_walk": "Прогулка",
+      "hero_customTitle": "Создать тренировку под себя",
+      "hero_customSub": "Скажите, что хотите, мы подготовим тренировку",
+      "hero_nutritionTitle": "Питание на сегодня",
+      "hero_nutritionSub": "Калории, белок и приёмы пищи",
+      "set_grpPersons": "Отслеживаемые люди",
+      "set_addPersonSub": "Следите за тренировками близкого человека"
+    }
+  }
+}

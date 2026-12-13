@@ -1,0 +1,11 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "Geschatte prijzen (~), ter indicatie"
+    },
+    "pearl": {
+      "trouves_one": "{{count}} artikel gevonden bij Pearl Streets · {{total}}",
+      "trouves_other": "{{count}} artikelen gevonden bij Pearl Streets · {{total}}"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "menus": {
+    "courses": {
+      "noteCourte": "推定価格(~)、目安です"
+    },
+    "pearl": {
+      "trouves_other": "Pearl Streetsで{{count}}点見つかりました · {{total}}"
+    }
+  }
+}

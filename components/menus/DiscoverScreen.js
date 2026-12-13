@@ -1,4 +1,6 @@
-// Découvrir : recherche, filtres, favoris, de saison, "Dans mon frigo" (anti-gaspi), historique.
+// Recettes : une barre (recherche par mots-clés ou demande en phrase), 4 vues (Idées, Favoris, Mes recettes,
+// Historique), bouton « Filtres (N) » et sa feuille ; « De saison », « Dans mon frigo » (anti-gaspi) et
+// « Cuisine en lot » en cartes en tête d'Idées, avec les sélections par groupe.
 import React, {
   memo,
   useMemo,
@@ -29,31 +31,42 @@ import {
   idFromRow,
   norm,
   formatEur,
-  CUISINES,
   PLENTY_VEG,
   genHealthAsync,
   personsFor,
   visibleGroups,
 } from '../../lib/menus';
-import { T, SERIF, TAILLES } from './theme';
+import { groupOfRecipe } from '../../lib/menus/groups';
+import { selectionsAccueil } from '../../lib/menus/accueil';
+import {
+  filtresInitiaux,
+  pucesActives,
+  retirerPuce,
+  filtrerHistorique,
+} from '../../lib/menus/filtresRecettes';
+import { T, TAILLES } from './theme';
 import { Chip, Field, Empty, PrimaryButton, GhostButton } from './ui';
 import { listeCarnets, favorisDuCarnet } from '../../lib/menus/carnets';
 import { warningList } from './Sheets';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { distinctPhotoRecipes } from '../../lib/menus/photoUrls';
 import { remoteRecipePhotoUri } from '../../lib/menus/photoManifest';
-import { AddToWeekSheet } from './MonthScreen';
+import FeuilleFiltres, { TEMPS } from './FeuilleFiltres';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import BarreDemander from './demander/BarreDemander';
-import { MARCHE, RAYON } from '../ui/marche';
+import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
-const MODES = ['ideas', 'myRecipes', 'favorites', 'season', 'fridge', 'batch', 'history'];
+// Vues visibles : 4 au plus. « De saison » et « Dans mon frigo » restent des vues, ouvertes par leur carte
+// en tête d'Idées (retour par la flèche ou « Idées ») ; « Cuisine en lot » ouvre son écran.
+const MODES = ['ideas', 'favorites', 'myRecipes', 'history'];
+const SOUS_IDEES = ['season', 'fridge'];
+const CARTES_IDEES = ['season', 'fridge', 'batch'];
 const MODE_ICON = {
   ideas: 'search',
   myRecipes: 'book',
@@ -63,14 +76,11 @@ const MODE_ICON = {
   batch: 'layers',
   history: 'time',
 };
-// Groupes (petit-déjeuner, soupes, desserts, boissons...) : calculés au build, sans groupe vide.
-const GROUP_CHIPS = visibleGroups();
-const QUICK_TAGS = ['leger', 'economique', 'enfants', 'batch', 'sans-cuisson'];
-// Temps maximal (minutes) des puces « Rapide » et « Moins de 30 min » : une seule active à la fois.
-const TIME_CHIPS = [
-  { max: 20, label: 'discover.quick20' },
-  { max: 30, label: 'discover.under30' },
-];
+// Ajout à la semaine : écran du calendrier chargé au premier ajout seulement.
+const AddToWeekSheet = (props) => {
+  const Feuille = require('./MonthScreen').AddToWeekSheet;
+  return <Feuille {...props} />;
+};
 const PAGE = 30; // recettes ajoutées à chaque fin de liste
 const FRIDGE_LIMIT = 60;
 const FRIDGE_MAX_MISSING = 5;
@@ -202,6 +212,54 @@ const RecipeRow = memo(function RecipeRow({
   );
 });
 
+// Carte d'accès en tête d'Idées (De saison, Dans mon frigo, Cuisine en lot).
+const CarteIdee = memo(function CarteIdee({ mode, label, onPress }) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={() => onPress(mode)}
+      style={s.carte}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
+      <View style={s.carteIcone}>
+        <Ionicons name={MODE_ICON[mode]} size={20} color={T.brandDark} />
+      </View>
+      <Text style={s.carteTxt} numberOfLines={2}>
+        {label}
+      </Text>
+    </TouchableOpacity>
+  );
+});
+
+// Bannière « Sélection » d'un groupe (reprise de l'accueil de Menus) : ouvre Idées filtré sur ce groupe.
+const BanniereSelection = memo(function BanniereSelection({ recipe, group, kicker, title, cta, onPress }) {
+  return (
+    <View style={s.selection}>
+      <RecipeVisual recipe={recipe} height={120} radius={0} />
+      <View style={s.selectionBody}>
+        <Text style={s.kicker} numberOfLines={1}>
+          {kicker}
+        </Text>
+        <Text style={s.selectionTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => onPress(group)}
+          style={s.smallBtn}
+          accessibilityRole="button"
+          accessibilityLabel={`${cta} ${title}`}
+        >
+          <Text style={s.smallBtnTxt} numberOfLines={1}>
+            {cta}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+});
+
 export default function DiscoverScreen({
   onOpenRecipe,
   onOpenWeek,
@@ -230,14 +288,36 @@ export default function DiscoverScreen({
   }, [q]);
   const qDiff = useDeferredValue(qStable);
   const dq = q ? qDiff : '';
-  // Sélection ouverte depuis l'accueil : liste déjà filtrée sur ce groupe.
-  const [group, setGroup] = useState(initialGroup || null);
-  const [tags, setTags] = useState([]);
-  // Repères santé, tous éteints par défaut : équilibré, temps maximal, plein de légumes, une cuisine du monde.
-  const [balanced, setBalanced] = useState(false);
-  const [maxTime, setMaxTime] = useState(null);
-  // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty).
+  // Filtres réunis (feuille « Filtres ») : groupe, envies, repères santé (tous éteints par défaut : équilibré,
+  // temps maximal, plein de légumes), une cuisine du monde. Sélection ouverte depuis l'accueil : liste déjà
+  // filtrée sur ce groupe.
+  const [filtres, setFiltres] = useState(() => filtresInitiaux(initialGroup));
+  const { group, tags, balanced, maxTime, plentyVeg, cuisine } = filtres;
+  const [filtresOuverts, setFiltresOuverts] = useState(false);
+  const puces = useMemo(() => pucesActives(filtres), [filtres]);
+  // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty), à côté du bouton Filtres.
   const [easy, setEasy] = useState(false);
+  const effacerFiltres = useCallback(() => {
+    setFiltres(filtresInitiaux(null));
+    setEasy(false);
+  }, []);
+  const ouvrirGroupe = useCallback(
+    (g) => {
+      setFiltres({ ...filtresInitiaux(null), group: g });
+      setEasy(false);
+      setMode('ideas');
+    },
+    []
+  );
+  // Vue d'Idées (De saison, Dans mon frigo) ou Cuisine en lot (son écran).
+  const ouvrirCarte = useCallback(
+    (x) => {
+      if (x === 'batch') {
+        if (onOpenBatch) onOpenBatch();
+      } else setMode(x);
+    },
+    [onOpenBatch]
+  );
   // Carnet choisi en mode favoris (null = tous les favoris).
   const [carnet, setCarnet] = useState(null);
   const carnetsListe = useMemo(() => listeCarnets(m.carnets, lang), [m.carnets, lang]);
@@ -249,8 +329,6 @@ export default function DiscoverScreen({
         : favorites,
     [mode, carnetOk, m.carnets, favorites]
   );
-  const [plentyVeg, setPlentyVeg] = useState(false);
-  const [cuisine, setCuisine] = useState(null);
   // Repères santé du catalogue prêts : la rangée « Équilibré » attend ce calcul (jamais fait d'un bloc au rendu).
   const [healthReady, setHealthReady] = useState(false);
   // Recherche ou filtre changé : la liste repart tout en haut, sur les premiers résultats.
@@ -478,10 +556,6 @@ export default function DiscoverScreen({
     return out;
   }, [mode, fq, ingredients, texts, fridge]);
 
-  const toggleTag = useCallback(
-    (x) => setTags((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x])),
-    []
-  );
   const toggleFridge = useCallback(
     (key) => m.setFridge(fridge.includes(key) ? fridge.filter((k) => k !== key) : [...fridge, key]),
     [m, fridge]
@@ -605,7 +679,7 @@ export default function DiscoverScreen({
     <View>
       {suggestions.map((row) => (
         <View key={row.key}>
-          <Text style={s.label}>{t(`discover.suggest.${row.key}`)}</Text>
+          <Text style={s.sectionTitre} numberOfLines={1} accessibilityRole="header">{t(`discover.suggest.${row.key}`)}</Text>
           <FlatList
             horizontal
             data={row.recipes}
@@ -694,109 +768,222 @@ export default function DiscoverScreen({
     [results]
   );
 
+  // Historique : semaines les plus récentes d'abord, filtrées par la recherche (titres des plats).
+  const historyAll = Array.isArray(history) ? history : [];
+  const historyList = useMemo(
+    () =>
+      mode === 'history'
+        ? filtrerHistorique([...historyAll].reverse(), dq, (rid) => texts.recipeTitle(rid))
+        : [],
+    [mode, historyAll, dq, texts]
+  );
+  const { refaire } = m;
+  const renderHistory = useCallback(
+    ({ item }) => {
+      const rs = (Array.isArray(item && item.meals) ? item.meals : []).filter((x) => x && x.recipeId);
+      let label = t('history.week');
+      try {
+        if (item.weekStart) {
+          const [y, mo, d] = item.weekStart.split('-').map(Number);
+          label = t('week.weekOf', {
+            date: new Date(y, mo - 1, d).toLocaleDateString(lang || undefined, {
+              day: 'numeric',
+              month: 'long',
+            }),
+          });
+        }
+      } catch {}
+      // Vignettes des plats de la semaine : ceux qui ont une photo, jamais deux fois la même.
+      const thumbs = distinctPhotoRecipes(
+        rs.map((x) => catalog.get(x.recipeId)),
+        RECIPE_IMAGES,
+        5,
+        remoteRecipePhotoUri
+      );
+      return (
+        <View style={s.hist}>
+          <View style={{ flex: 1 }}>
+            <Text style={s.rowTitle}>{label}</Text>
+            <Text style={s.rowMeta}>
+              {t('history.meals', { count: rs.length })}
+              {item.budget && item.budget.estimated
+                ? ` · ${isolerPrix(formatEur(item.budget.estimated, lang), lang)}`
+                : ''}
+            </Text>
+            {thumbs.length ? (
+              <View style={{ flexDirection: 'row', marginTop: 8 }}>
+                {thumbs.map((r) => (
+                  <View key={r.id} style={{ marginRight: 8 }}>
+                    <RecipeVisual recipe={r} height={30} round />
+                  </View>
+                ))}
+              </View>
+            ) : null}
+          </View>
+          <PrimaryButton
+            soft
+            icon="repeat"
+            label={t('history.redo')}
+            style={s.redoBtn}
+            onPress={async () => {
+              try {
+                await refaire(item);
+                onOpenWeek();
+              } catch {
+                /* semaine illisible : l'historique reste affiché */
+              }
+            }}
+          />
+        </View>
+      );
+    },
+    [t, lang, catalog, refaire, onOpenWeek]
+  );
+
+  // Sélections par groupe en tête d'Idées : groupes du catalogue qui ont une recette avec photo (photo du jour).
+  const selections = useMemo(() => {
+    if (!catalog || typeof catalog.has !== 'function') return [];
+    try {
+      return selectionsAccueil({
+        visibles: visibleGroups(),
+        photoIds: Object.keys(RECIPE_IMAGES || {}).filter((id) => catalog.has(id)),
+        groupeDe: (id) => groupOfRecipe(catalog.get(id)),
+        jour: Math.floor(Date.now() / 86400000),
+      });
+    } catch {
+      return [];
+    }
+  }, [catalog]);
+
+  const sousIdees = SOUS_IDEES.includes(mode);
   const modeBar = (
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
       style={s.modesBar}
       contentContainerStyle={s.modes}
+      keyboardShouldPersistTaps="handled"
     >
       {MODES.map((x) => (
         <Chip
           key={x}
           icon={MODE_ICON[x]}
           label={t(`discover.modes.${x}`)}
-          on={mode === x}
-          onPress={() => (x === 'batch' ? onOpenBatch() : setMode(x))}
+          on={mode === x || (x === 'ideas' && sousIdees)}
+          onPress={() => setMode(x)}
         />
       ))}
     </ScrollView>
   );
 
+  // Libellé d'une puce de filtre actif.
+  const labelPuce = (p) => {
+    if (p.kind === 'group') return t(`group.${p.value}`);
+    if (p.kind === 'balanced') return t('discover.balanced');
+    if (p.kind === 'maxTime') {
+      const x = TEMPS.find((y) => y.max === p.value);
+      return x ? t(x.label) : t('recipe.minutes', { n: p.value });
+    }
+    if (p.kind === 'plentyVeg') return t('discover.plentyVeg');
+    if (p.kind === 'tag') return t(`tags.${p.value}`);
+    return t(`discover.cuisines.${p.value}`);
+  };
+  const nFiltres = puces.length + (easy ? 1 : 0);
+  // Bouton « Filtres (N) » puis les filtres actifs en puces, une croix pour retirer chacun.
   const filters = (
-    <View>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={s.filtersBar}
-        contentContainerStyle={s.filters}
-      >
-        {GROUP_CHIPS.map((g) => (
-          <Chip
-            small
-            key={g}
-            label={t(`group.${g}`)}
-            on={group === g}
-            onPress={() => setGroup(group === g ? null : g)}
-          />
-        ))}
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={s.filtersBar}
+      contentContainerStyle={s.filters}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Chip
+        small
+        icon="options-outline"
+        label={
+          nFiltres
+            ? t('discover.filters.button', { n: nFiltres, defaultValue: 'Filtres ({{n}})' })
+            : t('discover.filters.title', 'Filtres')
+        }
+        on={nFiltres > 0}
+        onPress={() => setFiltresOuverts(true)}
+      />
+      {puces.map((p) => (
         <Chip
           small
-          label={t('discover.balanced')}
-          on={balanced}
-          onPress={() => setBalanced(!balanced)}
+          key={p.id}
+          icon="close"
+          label={labelPuce(p)}
+          on={false}
+          onPress={() => setFiltres((f) => retirerPuce(f, p))}
         />
-        {TIME_CHIPS.map((x) => (
-          <Chip
-            small
-            key={x.max}
-            label={t(x.label)}
-            on={maxTime === x.max}
-            onPress={() => setMaxTime(maxTime === x.max ? null : x.max)}
-          />
-        ))}
-        <Chip
-          small
-          label={t('recettesPlus.discover.easy')}
-          on={easy}
-          onPress={() => setEasy(!easy)}
-        />
-        <Chip
-          small
-          label={t('discover.plentyVeg')}
-          on={plentyVeg}
-          onPress={() => setPlentyVeg(!plentyVeg)}
-        />
-        {QUICK_TAGS.map((x) => (
-          <Chip
-            small
-            key={x}
-            label={t(`tags.${x}`)}
-            on={tags.includes(x)}
-            onPress={() => toggleTag(x)}
-          />
-        ))}
-      </ScrollView>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={s.filtersBar}
-        contentContainerStyle={s.filters}
-      >
-        <Text style={[s.tip, { alignSelf: 'center', marginRight: 8, marginBottom: 8 }]}>
-          {t('discover.cuisinesTitle')}
-        </Text>
-        {CUISINES.map((x) => (
-          <Chip
-            small
-            key={x}
-            label={t(`discover.cuisines.${x}`)}
-            on={cuisine === x}
-            onPress={() => setCuisine(cuisine === x ? null : x)}
-          />
-        ))}
-      </ScrollView>
-      <View style={s.mineRow}>
-        <Chip
-          small
-          icon={mine ? 'checkmark' : 'options-outline'}
-          label={t('discover.mine')}
-          on={mine}
-          onPress={() => setMine(!mine)}
-        />
-      </View>
+      ))}
+      <Chip
+        small
+        label={t('recettesPlus.discover.easy', 'Facile')}
+        on={easy}
+        onPress={() => setEasy(!easy)}
+      />
+    </ScrollView>
+  );
+
+  // En-tête d'une vue d'Idées : flèche de retour et nom de la vue.
+  const enteteSousIdees = sousIdees ? (
+    <TouchableOpacity
+      onPress={() => setMode('ideas')}
+      style={s.retour}
+      accessibilityRole="button"
+      accessibilityLabel={t('common.back')}
+      hitSlop={HIT}
+    >
+      <Ionicons name="chevron-back" size={20} color={T.ink} />
+      <Text style={s.retourTxt} numberOfLines={1}>
+        {t(`discover.modes.${mode}`)}
+      </Text>
+    </TouchableOpacity>
+  ) : null;
+
+  const cartesIdees = (
+    <View style={s.cartes}>
+      {CARTES_IDEES.map((x) => (
+        <CarteIdee key={x} mode={x} label={t(`discover.modes.${x}`)} onPress={ouvrirCarte} />
+      ))}
     </View>
   );
+
+  const bannieres = selections.length ? (
+    <FlatList
+      horizontal
+      data={selections}
+      keyExtractor={(x) => x.group}
+      showsHorizontalScrollIndicator={false}
+      style={s.filtersBar}
+      contentContainerStyle={s.sugList}
+      renderItem={({ item: x }) => (
+        <BanniereSelection
+          recipe={catalog.get(x.recipeId)}
+          group={x.group}
+          kicker={t('accueil.selection')}
+          title={t(`group.${x.group}`)}
+          cta={t('accueil.seeSelection')}
+          onPress={ouvrirGroupe}
+        />
+      )}
+    />
+  ) : null;
+
+  // État vide avec filtres actifs : un geste pour tout effacer.
+  const actionEffacer = nFiltres ? (
+    <View style={{ marginTop: 16 }}>
+      <PrimaryButton
+        soft
+        icon="close-circle-outline"
+        label={t('discover.clearFilters', 'Effacer les filtres')}
+        onPress={effacerFiltres}
+      />
+    </View>
+  ) : null;
 
   let header;
   let data = pageData;
@@ -821,6 +1008,7 @@ export default function DiscoverScreen({
   } else if (mode === 'ideas' || mode === 'favorites' || mode === 'season') {
     header = (
       <View>
+        {enteteSousIdees}
         {mode === 'season' ? <TexteEquilibre style={s.modeNote}>{t('discover.seasonNote')}</TexteEquilibre> : null}
         {mode === 'favorites' && carnetsListe.length > 0 ? (
           <ScrollView
@@ -850,6 +1038,8 @@ export default function DiscoverScreen({
           </ScrollView>
         ) : null}
         {filters}
+        {noFilter ? cartesIdees : null}
+        {noFilter ? bannieres : null}
         {mode === 'ideas' ? suggestRows : null}
       </View>
     );
@@ -865,12 +1055,14 @@ export default function DiscoverScreen({
           icon="search-outline"
           title={t('discover.noResultsTitle')}
           text={t('discover.noResultsText')}
+          action={actionEffacer}
         />
       );
   } else if (mode === 'fridge') {
     data = fridgeResults;
     header = (
       <View>
+        {enteteSousIdees}
         <TexteEquilibre style={s.modeNote}>{t('fridge.intro')}</TexteEquilibre>
         {fridge.length ? (
           <View style={{ marginTop: 8 }}>
@@ -926,80 +1118,49 @@ export default function DiscoverScreen({
     ) : null;
   }
 
+  // Barre unique : la saisie filtre la liste (130 ms après la dernière frappe), la flèche pose la question.
+  const barre = (
+    <View style={s.head}>
+      <BarreDemander
+        domaine="recettes"
+        onOpenRecipe={onOpenRecipe}
+        valeur={q}
+        onChangeValeur={setQ}
+        icone="search"
+        placeholder={t('discover.barPlaceholder', 'Rechercher parmi +12 000 recettes')}
+        sansSuggestions={mode !== 'ideas' || !!q}
+        style={{ marginTop: 4 }}
+      />
+    </View>
+  );
+
   if (mode === 'history') {
-    const list = [...history].reverse();
     return (
       <View style={{ flex: 1 }}>
-        <View style={s.head}>
-          <TexteEquilibre style={s.big}>{t('discover.title')}</TexteEquilibre>
-        </View>
+        {barre}
         {modeBar}
         <FlatList
-          data={list}
+          data={historyList}
           keyExtractor={(p, i) => `${p.weekStart || ''}-${p.fingerprint || ''}-${i}`}
           contentContainerStyle={s.listContent}
+          keyboardShouldPersistTaps="handled"
           ListHeaderComponent={<TexteEquilibre style={s.modeNote}>{t('history.intro')}</TexteEquilibre>}
           ListEmptyComponent={
-            <Empty
-              icon="calendar-outline"
-              title={t('history.emptyTitle')}
-              text={t('history.emptyText')}
-            />
+            historyAll.length && dq ? (
+              <Empty
+                icon="search-outline"
+                title={t('discover.noResultsTitle')}
+                text={t('discover.noResultsText')}
+              />
+            ) : (
+              <Empty
+                icon="calendar-outline"
+                title={t('history.emptyTitle')}
+                text={t('history.emptyText')}
+              />
+            )
           }
-          renderItem={({ item }) => {
-            const rs = (item.meals || []).filter((x) => x.recipeId);
-            let label = t('history.week');
-            try {
-              if (item.weekStart) {
-                const [y, mo, d] = item.weekStart.split('-').map(Number);
-                label = t('week.weekOf', {
-                  date: new Date(y, mo - 1, d).toLocaleDateString(lang || undefined, {
-                    day: 'numeric',
-                    month: 'long',
-                  }),
-                });
-              }
-            } catch {}
-            // Vignettes des plats de la semaine : ceux qui ont une photo, jamais deux fois la même.
-            const thumbs = distinctPhotoRecipes(
-              rs.map((x) => m.recipeById.get(x.recipeId)),
-              RECIPE_IMAGES,
-              5,
-              remoteRecipePhotoUri
-            );
-            return (
-              <View style={s.hist}>
-                <View style={{ flex: 1 }}>
-                  <Text style={s.rowTitle}>{label}</Text>
-                  <Text style={s.rowMeta}>
-                    {t('history.meals', { count: rs.length })}
-                    {item.budget && item.budget.estimated
-                      ? ` · ${isolerPrix(formatEur(item.budget.estimated, lang), lang)}`
-                      : ''}
-                  </Text>
-                  {thumbs.length ? (
-                    <View style={{ flexDirection: 'row', marginTop: 8 }}>
-                      {thumbs.map((r) => (
-                        <View key={r.id} style={{ marginRight: 8 }}>
-                          <RecipeVisual recipe={r} height={30} round />
-                        </View>
-                      ))}
-                    </View>
-                  ) : null}
-                </View>
-                <PrimaryButton
-                  soft
-                  icon="repeat"
-                  label={t('history.redo')}
-                  style={s.redoBtn}
-                  onPress={async () => {
-                    await m.refaire(item);
-                    onOpenWeek();
-                  }}
-                />
-              </View>
-            );
-          }}
+          renderItem={renderHistory}
         />
       </View>
     );
@@ -1007,38 +1168,7 @@ export default function DiscoverScreen({
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={s.head}>
-        <View style={s.titleRow}>
-          <Text style={s.big}>{t('discover.title')}</Text>
-          <View style={s.countBadge}>
-            <Ionicons name="sparkles" size={13} color={T.brand} style={{ marginRight: 5 }} />
-            <Text style={s.countBadgeText}>{t('discover.countBadge')}</Text>
-          </View>
-        </View>
-        <BarreDemander domaine="recettes" onOpenRecipe={onOpenRecipe} style={{ marginTop: 12, marginBottom: 12 }} />
-        {mode !== 'fridge' ? (
-          <View style={s.search}>
-            <Ionicons name="search" size={18} color={T.faint} style={{ marginRight: 8 }} />
-            <Field
-              value={q}
-              onChangeText={setQ}
-              placeholder={t('discover.searchPlaceholder')}
-              autoCorrect={false}
-              returnKeyType="search"
-              style={s.searchInput}
-            />
-            {q ? (
-              <TouchableOpacity
-                onPress={() => setQ('')}
-                accessibilityLabel={t('common.clear')}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-              >
-                <Ionicons name="close-circle" size={18} color={T.faint} />
-              </TouchableOpacity>
-            ) : null}
-          </View>
-        ) : null}
-      </View>
+      {barre}
       {modeBar}
       <FlatList
         ref={listRef}
@@ -1063,45 +1193,23 @@ export default function DiscoverScreen({
       {addRecipe ? (
         <AddToWeekSheet recipe={addRecipe} onClose={() => setAddRecipe(null)} />
       ) : null}
+      {filtresOuverts ? (
+        <FeuilleFiltres
+          filtres={filtres}
+          onChange={setFiltres}
+          mine={mine}
+          onMine={setMine}
+          total={results ? results.total : null}
+          onClear={effacerFiltres}
+          onClose={() => setFiltresOuverts(false)}
+        />
+      ) : null}
     </View>
   );
 }
 
 const s = creerStyles(() => ({
   head: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
-  big: { fontSize: 34, fontWeight: '800', color: T.ink, letterSpacing: -0.68, lineHeight: 40 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  countBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: T.brandSoft,
-    borderRadius: RAYON.puce,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    marginLeft: 12,
-  },
-  countBadgeText: { fontSize: 13, fontWeight: '700', color: T.brandDark, letterSpacing: 0.1 },
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: TAILLES.champ,
-    backgroundColor: MARCHE.card,
-    borderWidth: 1,
-    borderColor: T.borderInput,
-    borderRadius: RAYON.champ,
-    paddingHorizontal: 16,
-    marginTop: 12,
-  },
-  // Le champ remplit la barre : hauteur fixe, texte centré verticalement.
-  searchInput: {
-    flex: 1,
-    height: TAILLES.champ - 2,
-    borderWidth: 0,
-    borderRadius: 0,
-    backgroundColor: 'transparent',
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-  },
   modesBar: { flexGrow: 0, flexShrink: 0 },
   modes: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 4 },
   listContent: { paddingHorizontal: TAILLES.marge, paddingBottom: 32, flexGrow: 1 },
@@ -1121,9 +1229,66 @@ const s = creerStyles(() => ({
   // Rangées de filtres pleine largeur (comme la rangée des modes) : défilent jusqu'au bord de l'écran.
   filtersBar: { marginHorizontal: -TAILLES.marge },
   filters: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 0, alignItems: 'center' },
-  mineRow: { flexDirection: 'row', marginBottom: 4 },
+  // Cartes d'accès en tête d'Idées : trois cases égales.
+  cartes: { flexDirection: 'row', marginTop: 12, marginBottom: 4, marginHorizontal: -4 },
+  carte: {
+    flex: 1,
+    minHeight: 92,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: T.border,
+    padding: 12,
+    marginHorizontal: 4,
+    // Icône et libellé centrés ensemble dans la tuile.
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  carteIcone: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: T.brandSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // Place de 2 lignes réservée : les icônes restent alignées d'une tuile à l'autre.
+  carteTxt: { fontSize: 14, fontWeight: '700', color: T.ink, lineHeight: 18, minHeight: 36, marginTop: 8, textAlign: 'center' },
+  // Bannières « Sélection » (mêmes styles que l'accueil de Menus), en rangée défilante.
+  selection: {
+    width: 240,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: RAYON.carte,
+    overflow: 'hidden',
+    marginRight: 12,
+  },
+  selectionBody: { padding: 12 },
+  kicker: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: T.brandDark,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+  },
+  selectionTitle: { fontSize: 18, fontWeight: '700', color: T.ink, marginTop: 4, marginBottom: 12 },
+  smallBtn: {
+    alignSelf: 'flex-start',
+    backgroundColor: MARCHE.accent,
+    height: TAILLES.boutonPetit,
+    borderRadius: RAYON.bouton,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  smallBtnTxt: { color: MARCHE.surAccent, ...TYPO.boutonPetit },
+  retour: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: 44 },
+  retourTxt: { fontSize: 17, fontWeight: '700', color: T.ink, marginLeft: 4 },
   modeNote: { fontSize: 14, color: T.muted, lineHeight: 20, marginVertical: 8 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 12, marginBottom: 12 },
+  // Titre d'une rangée de suggestions : plus marqué que les libellés, pour lire la page par sections.
+  sectionTitre: { fontSize: 17, fontWeight: '700', color: T.ink, marginTop: 16, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   tip: { fontSize: 12, color: T.faint },
   row: {

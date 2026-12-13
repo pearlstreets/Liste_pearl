@@ -8,6 +8,7 @@ import {
   StyleSheet,
   ScrollView,
   Alert,
+  Animated,
   TextInput,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -18,18 +19,22 @@ import { PrimaryButton, GhostButton, Empty, Stepper } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { BudgetCard } from './ProfileForms';
+import { PRIX_REPAS_DEHORS_PAR_PERS, PLAFOND_SEMAINE } from '../../lib/menus/economie';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { listeCarnets, CARNETS_MAX, NOM_CARNET_MAX } from '../../lib/menus/carnets';
 
 export function Sheet({ onClose, children, label }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
   const box = useRef(null);
   const lift = useKeyboardLift(box);
+  // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
+  const glisser = useGlisserPourFermer(onClose);
   return (
     <View
       ref={box}
@@ -37,13 +42,123 @@ export function Sheet({ onClose, children, label }) {
       pointerEvents="box-none"
     >
       <Pressable style={s.backdrop} onPress={onClose} accessibilityLabel={label} />
-      <View style={s.sheet}>
-        <View style={s.grab} />
+      <Animated.View style={[s.sheet, glisser.style]}>
+        <ZoneFermer glisser={glisser} label={label} poigneeStyle={s.grab} style={s.zoneFermer} />
         {children}
-      </View>
+      </Animated.View>
     </View>
   );
 }
+
+/**
+ * Feuille d'actions à libellés texte (menu « ⋯ ») : actions = [{ key, icon, label, onPress, danger, hint }].
+ * Toucher une action ferme la feuille puis lance l'action (une seule feuille ouverte à la fois).
+ */
+export const FeuilleActions = memo(function FeuilleActions({ titre, actions, onClose }) {
+  const t = useT();
+  const liste = (Array.isArray(actions) ? actions : []).filter((a) => a && a.onPress);
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      {titre ? (
+        <Text style={[s.title, { marginBottom: 4 }]} numberOfLines={2}>
+          {titre}
+        </Text>
+      ) : null}
+      <ScrollView style={{ maxHeight: 480 }} showsVerticalScrollIndicator={false}>
+        {liste.map((a, i) => (
+          <TouchableOpacity
+            key={a.key || String(i)}
+            activeOpacity={0.7}
+            onPress={() => {
+              onClose && onClose();
+              try {
+                a.onPress();
+              } catch {
+                Alert.alert(t('added.err.error'));
+              }
+            }}
+            style={[s.action, i > 0 && s.actionSep]}
+            accessibilityRole="button"
+            accessibilityLabel={a.label}
+          >
+            {a.icon ? (
+              <Ionicons
+                name={a.icon}
+                size={20}
+                color={a.danger ? T.danger : T.ink}
+                style={{ marginRight: 16 }}
+              />
+            ) : null}
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[s.actionTxt, a.danger && { color: T.danger }]} numberOfLines={2}>
+                {a.label}
+              </Text>
+              {a.hint ? (
+                <Text style={s.ideaMeta} numberOfLines={1}>
+                  {a.hint}
+                </Text>
+              ) : null}
+            </View>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+      <GhostButton label={t('common.cancel')} onPress={onClose} />
+    </Sheet>
+  );
+});
+
+/** Accompagnement de légumes d'un repas : 2 ou 3 idées (mêmes que la fiche recette), une touche l'ajoute. */
+export const SidePickSheet = memo(function SidePickSheet({ mealKey, onClose }) {
+  const t = useT();
+  const { plan, recipeById, sidesFor, setMealSide, texts } = useMenus();
+  const meal = plan && Array.isArray(plan.meals) ? plan.meals.find((x) => x && x.key === mealKey) : null;
+  const recipe = meal && meal.recipeId && recipeById ? recipeById.get(meal.recipeId) : null;
+  const options = useMemo(() => {
+    if (!recipe || typeof sidesFor !== 'function') return [];
+    try {
+      return (sidesFor(recipe) || []).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }, [recipe, sidesFor]);
+  const pick = async (id) => {
+    onClose();
+    try {
+      await setMealSide(mealKey, id);
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
+  };
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>{t('sides.title')}</TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('sides.hintWeek')}</TexteEquilibre>
+      {options.length === 0 ? (
+        <TexteEquilibre style={s.hint}>{t('week.noSideIdea', 'Aucune idée d\'accompagnement pour ce plat.')}</TexteEquilibre>
+      ) : (
+        <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
+          {options.map((r) => (
+            <TouchableOpacity
+              key={r.id}
+              activeOpacity={0.85}
+              onPress={() => pick(r.id)}
+              style={s.idea}
+              accessibilityRole="button"
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={s.ideaTitle} numberOfLines={2}>
+                  {texts && texts.recipeTitle ? texts.recipeTitle(r.id) : r.id}
+                </Text>
+              </View>
+              <Ionicons name="add-circle-outline" size={22} color={T.brandDark} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      )}
+      <GhostButton label={t('common.cancel')} onPress={onClose} />
+    </Sheet>
+  );
+});
 
 /** "gluten, lait" : ce que l'avertissement a repéré, en clair. */
 export function warningList(w, t) {
@@ -73,7 +188,7 @@ export function confirmManual(warning, t, onOk) {
 }
 
 /**
- * « Tout réinitialiser » : même confirmation depuis les réglages et depuis Ma semaine. Sur un compte, le texte dit que
+ * « Tout réinitialiser » (Réglages > Zone dangereuse). Sur un compte, le texte dit que
  * l'effacement part aussi sur le compte (`connected` absent : état de synchronisation lu ici).
  */
 export async function askResetAll({ t, resetAll, connected, onDone }) {
@@ -108,6 +223,31 @@ export const BudgetSheet = memo(function BudgetSheet({ onClose }) {
       <TexteEquilibre style={s.title}>{t('week.budget')}</TexteEquilibre>
       <BudgetCard profile={profile} onChange={updateProfile} style={{ marginTop: 12 }} />
       <View style={{ marginTop: 16 }}>
+        <PrimaryButton label={t('common.close')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
+/** Économie estimée de Ma semaine : le détail de la semaine (titre + coût maison / dehors, si donnés), la méthode
+ * en 3 lignes, et le rappel que c'est une estimation indicative. */
+export const EconomieSheet = memo(function EconomieSheet({ onClose, resume, detail }) {
+  const t = useT();
+  const { lang } = useMenus();
+  const dehors = formatEur(PRIX_REPAS_DEHORS_PAR_PERS, lang);
+  const plafond = formatEur(PLAFOND_SEMAINE, lang);
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>{t('economie.infoTitre')}</TexteEquilibre>
+      {resume ? <TexteEquilibre style={[s.ecoLigne, s.ecoResume]}>{resume}</TexteEquilibre> : null}
+      {detail ? <TexteEquilibre style={s.ecoLigne}>{detail}</TexteEquilibre> : null}
+      <View style={{ marginTop: 12, gap: 8 }}>
+        <TexteEquilibre style={s.ecoLigne}>{t('economie.info1', { dehors })}</TexteEquilibre>
+        <TexteEquilibre style={s.ecoLigne}>{t('economie.info2')}</TexteEquilibre>
+        <TexteEquilibre style={s.ecoLigne}>{t('economie.info3', { plafond })}</TexteEquilibre>
+      </View>
+      <TexteEquilibre style={[s.sub, { marginTop: 12 }]}>{t('economie.infoNote')}</TexteEquilibre>
+      <View style={{ marginTop: 4 }}>
         <PrimaryButton label={t('common.close')} onPress={onClose} />
       </View>
     </Sheet>
@@ -542,7 +682,7 @@ export const AddedSheet = memo(function AddedSheet({
   listName,
   onClose,
   onSeeList,
-  onCompare,
+  onBuy,
 }) {
   const t = useT();
   const st = result && result.status;
@@ -582,9 +722,18 @@ export const AddedSheet = memo(function AddedSheet({
         {!bad ? (
           <>
             <PrimaryButton icon="list" label={t('added.seeList')} onPress={onSeeList} />
-            <View style={{ height: 12 }} />
-            <PrimaryButton soft icon="pricetags" label={t('added.compareList')} onPress={onCompare} />
-            <TexteEquilibre style={s.hint}>{t('added.compareHint')}</TexteEquilibre>
+            {/* Un seul bouton d'achat : Acheter > Panier > À acheter, avec la source de ce qui vient d'être ajouté. */}
+            {onBuy ? (
+              <>
+                <View style={{ height: 12 }} />
+                <PrimaryButton
+                  soft
+                  icon="storefront-outline"
+                  label={t('courses.acheterIngredients')}
+                  onPress={onBuy}
+                />
+              </>
+            ) : null}
           </>
         ) : null}
         <GhostButton label={t('common.close')} onPress={onClose} />
@@ -686,12 +835,18 @@ const s = creerStyles(() => ({
     height: 5,
     borderRadius: 2.5,
     backgroundColor: T.border,
-    marginBottom: 16,
   },
+  // Haut de la feuille : la poignée garde sa place (16 px dessous comme avant), zone plus haute pour le doigt.
+  zoneFermer: { marginTop: -8, marginBottom: 8, marginHorizontal: -TAILLES.marge },
   title: { fontSize: 20, fontWeight: '700', color: T.ink },
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
+  ecoLigne: { fontSize: 15, color: T.ink, lineHeight: 21 },
+  ecoResume: { fontWeight: '700', color: T.brandDark, marginTop: 12 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
+  action: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
+  actionSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: T.border },
+  actionTxt: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
   badge: {
     width: 72,

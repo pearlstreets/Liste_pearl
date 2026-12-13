@@ -7,7 +7,7 @@ import { Ionicons } from '../../../components/ui/IoniconsSens';
 import RepeatButton from '../../../components/ui/RepeatButton';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
-import { ProductImage } from '../../../components/commun/ProductImage';
+import { VignetteProduit } from '../../shop/ImageProduit';
 import { libelleDetail } from '../../../lib/libelleDetail';
 import { cartStyles } from '../cartStyles';
 import { prixAuKgL } from './logique';
@@ -38,7 +38,7 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
         </View>
       </TouchableOpacity>
       <View style={{ marginLeft: 12 }}>
-        <ProductImage uri={item.image} name={item.name || item.title} size={60} />
+        <VignetteProduit uri={item.image} name={item.name || item.title} size={60} />
       </View>
       <View style={ps.ligneCorps}>
         <Text style={ps.ligneNom} numberOfLines={2}>{nom}</Text>

@@ -238,3 +238,33 @@ describe('barre de salle : départ à vide', () => {
     expect(nearestLoad('barre', 13, null, 'down').kg).toBe(20);
   });
 });
+
+describe('horaires proposés dans les réglages', () => {
+  const { trainingHourChoices, rhythmKnown } = require('../lib/menus/muscuSetup');
+  test('sans rythme renseigné : raisons neutres, horaire actuel ajouté en tête', () => {
+    const r = trainingHourChoices({ wakeHour: 7, sleepHour: 23, trainMin: 60, trainHour: 18 });
+    expect(r.known).toBe(false);
+    expect(r.choices[0]).toEqual({ hour: 18, score: null, why: 'actuel' });
+    expect(r.choices.slice(1).every((b) => b.why === 'neutre')).toBe(true);
+    expect(r.choices.some((b) => b.why === 'pic')).toBe(false);
+  });
+  test('horaire actuel déjà parmi les meilleurs : pas de doublon', () => {
+    const r = trainingHourChoices({ wakeHour: 7, sleepHour: 23, trainMin: 60, trainHour: 16 });
+    expect(r.choices.filter((b) => b.hour === 16)).toHaveLength(1);
+    expect(r.choices).toHaveLength(r.best.length);
+  });
+  test('rythme renseigné : raisons gardées', () => {
+    expect(rhythmKnown({ wakeHour: 6, sleepHour: 23 })).toBe(true);
+    expect(rhythmKnown({ wakeHour: 7, sleepHour: 23, workStart: 9, workEnd: 17 })).toBe(true);
+    expect(rhythmKnown({})).toBe(false);
+    // indicateur explicite : un vrai profil à 7 h / 23 h sans travail reste « renseigné »
+    expect(rhythmKnown({ wakeHour: 7, sleepHour: 23, rhythmSet: true })).toBe(true);
+    expect(rhythmKnown({ wakeHour: 7, sleepHour: 23, rhythmSet: false })).toBe(false);
+    const r = trainingHourChoices({ wakeHour: 6, sleepHour: 22, trainMin: 60, trainHour: 15 });
+    expect(r.choices.some((b) => b.why === 'neutre')).toBe(false);
+  });
+  test('heure illisible : rien ajouté', () => {
+    const r = trainingHourChoices({ trainHour: 'x' });
+    expect(r.choices.some((b) => b.why === 'actuel')).toBe(false);
+  });
+});

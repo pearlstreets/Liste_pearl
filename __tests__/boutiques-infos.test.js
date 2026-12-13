@@ -128,9 +128,11 @@ describe('ouverture', () => {
     expect(heureCourte('midi')).toBeNull();
   });
   test('etatOuverture : heure de fermeture si ouvert, d’ouverture si fermé, null si inconnu', () => {
-    expect(etatOuverture({ isOpenNow: true, closesAt: '19:00', opensAt: '09:00' })).toEqual({ ouvert: true, heure: '19:00' });
-    expect(etatOuverture({ isOpenNow: false, opensAt: '09:00' })).toEqual({ ouvert: false, heure: '9:00' });
-    expect(etatOuverture({ isOpenNow: false })).toEqual({ ouvert: false, heure: null });
+    expect(etatOuverture({ isOpenNow: true, closesAt: '19:00', opensAt: '09:00' })).toEqual({ ouvert: true, minuit: false, heure: '19:00' });
+    expect(etatOuverture({ isOpenNow: true, closesAt: '23:59' })).toEqual({ ouvert: true, minuit: true, heure: '23:59' });
+    expect(etatOuverture({ isOpenNow: true, closesAt: '00:00' }).minuit).toBe(true);
+    expect(etatOuverture({ isOpenNow: false, opensAt: '09:00' })).toEqual({ ouvert: false, minuit: false, heure: '9:00' });
+    expect(etatOuverture({ isOpenNow: false })).toEqual({ ouvert: false, minuit: false, heure: null });
     expect(etatOuverture({ isOpenNow: null })).toBeNull();
     expect(etatOuverture({})).toBeNull();
   });

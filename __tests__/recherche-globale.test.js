@@ -4,6 +4,9 @@ import {
   CLE_RECENTS,
   scoreTexte,
   chercherArticles,
+  scoreArticle,
+  motsArticle,
+  singulier,
   chercherBoutiques,
   chercherExercices,
   grouperResultats,
@@ -70,6 +73,63 @@ describe('recherche', () => {
     expect(r[0].prixMin).toBe(0.95);
     expect(chercherArticles(boutiques, 'plat du jour')).toHaveLength(0);
     expect(chercherArticles(boutiques, '')).toEqual([]);
+  });
+
+  test('articles « lait » : jamais de bruit (description, boutique, « plaît »)', () => {
+    const shops = [
+      {
+        id: 7,
+        name: 'Bazar Laitier',
+        products: [
+          { id: 1, name: 'Poignée porte-vélo', description: "Si l'article vous plaît", price: 9 },
+          { id: 2, name: 'Ave Christ', description: 'Livre, s il vous plait', price: 15 },
+          { id: 3, name: 'Il y a 2000 ans', subcategory: 'Livres', price: 12 },
+          { id: 4, name: 'Laitue batavia', price: 1.1 },
+          { id: 5, name: 'Yaourt nature', subcategory: 'Produits laitiers', price: 2 },
+          { id: 6, name: 'Café au lait', price: 3 },
+          { id: 7, name: 'Lait entier 1 L', price: 1.3 },
+          { id: 8, name: 'Briques de laits', price: 4 },
+        ],
+      },
+    ];
+    const noms = chercherArticles(shops, 'lait').map((p) => p.name);
+    expect(noms).not.toContain('Poignée porte-vélo');
+    expect(noms).not.toContain('Ave Christ');
+    expect(noms).not.toContain('Il y a 2000 ans');
+    // Exact en tête, puis mot entier ailleurs dans le nom, puis début de mot, puis rayon.
+    expect(noms).toEqual([
+      'Lait entier 1 L',
+      'Café au lait',
+      'Briques de laits',
+      'Laitue batavia',
+      'Yaourt nature',
+    ]);
+    expect(chercherArticles(shops, 'LAITS').map((p) => p.name)[0]).toBe('Lait entier 1 L');
+    expect(chercherArticles(shops, 'ans 2000').map((p) => p.id)).toEqual([3]);
+    expect(chercherArticles(shops, 'plait')).toEqual([]);
+    expect(chercherArticles(shops, 'zzz')).toEqual([]);
+    expect(chercherArticles(shops, 'zzz, lait entier').map((p) => p.id)).toEqual([7]);
+  });
+
+  test('articles : oeufs / œuf, accents, casse, ponctuation', () => {
+    const shops = [
+      {
+        id: 1,
+        products: [
+          { id: 1, name: "Boîte d'œufs x6", price: 3 },
+          { id: 2, name: 'Coquetier', description: 'pour oeufs', price: 5 },
+        ],
+      },
+    ];
+    expect(chercherArticles(shops, 'oeuf').map((p) => p.id)).toEqual([1]);
+    expect(chercherArticles(shops, 'ŒUFS').map((p) => p.id)).toEqual([1]);
+    expect(chercherArticles(shops, 'boite').map((p) => p.id)).toEqual([1]);
+    expect(motsArticle("Boîte d'Œufs (x6)")).toEqual(['boite', 'd', 'oeufs', 'x6']);
+    expect(singulier('laits')).toBe('lait');
+    expect(singulier('choux')).toBe('chou');
+    expect(singulier('riz')).toBe('riz');
+    expect(scoreArticle({ name: 'Lait' }, [])).toBe(-1);
+    expect(scoreArticle(null, ['lait'])).toBe(-1);
   });
 
   test('boutiques : par nom puis adresse, ordre de pertinence', () => {

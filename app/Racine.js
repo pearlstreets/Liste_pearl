@@ -54,7 +54,7 @@ import { purgerSessionSiNonConservee } from "../screens/auth/session";
 import MainNavigator from "./MainNavigator";
 import FiletErreur, { installerJournalErreurs } from "../components/ui/FiletErreur";
 import MargesCotes from "./MargesCotes";
-import { routeDOnglet } from "./onglets";
+import { routeDOnglet, ROUTE_MUSCU } from "./onglets";
 import { MARCHE } from '../components/ui/marche';
 import SqueletteDemarrage from '../components/ui/squelettes/SqueletteDemarrage';
 
@@ -75,12 +75,12 @@ brancherNavigation(navRef);
 const ouvrirMenusDepuisRappel = () => {
   if (navRef.isReady() && hasPendingMenuReminder()) navRef.navigate('menus');
 };
-// Séance de muscu en cours au lancement (app fermée, mise à jour, page rechargée) : Menus s'ouvre, puis la
-// séance (lib/menus/muscuResume.js), sauf rappel de menu touché.
+// Séance de muscu en cours au lancement (app fermée, mise à jour, page rechargée) : l'onglet Muscu s'ouvre,
+// puis la séance (lib/menus/muscuResume.js), sauf rappel de menu touché.
 const ouvrirMuscuEnCours = () => {
   muscuResumeAtLaunch().then((ok) => {
     if (ok && navRef.isReady() && !hasPendingMenuReminder()) {
-      try { navRef.navigate('menus'); } catch {}
+      try { navRef.navigate(ROUTE_MUSCU); } catch {}
     }
   });
 };

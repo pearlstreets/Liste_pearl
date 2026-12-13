@@ -1,6 +1,7 @@
 // Ma Liste : fonctions pures (suggestions de saisie, rangement par rayon, prix estimé,
-// fusion d'un conflit de synchro, opérations d'édition d'une liste partagée).
-// Aucune dépendance React : testées dans __tests__/liste-avancee.test.js.
+// fusion d'un conflit de synchro, opérations d'édition d'une liste partagée, mode sélection,
+// suppression avec « Annuler », quantité de la ligne).
+// Aucune dépendance React : testées dans __tests__/liste-avancee.test.js et list-logique.test.js.
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
 
@@ -133,12 +134,50 @@ export function ajouterAHistorique(historique, noms, max = 200) {
 
 // ── Rangement par rayon ─────────────────────────────────────────────────────
 
+// Rayon des essentiels (clés listScreen.essentiels.<clé>, rayons menus.aisles.<rayon>) : les
+// articles courants trouvent leur rayon même quand aucun produit du catalogue ne leur correspond.
+export const RAYON_ESSENTIELS = {
+  lait: 'cremerie', oeufs: 'cremerie', beurre: 'cremerie', pain: 'boulangerie',
+  pates: 'epicerie', riz: 'epicerie', fruits: 'fruits-legumes', legumes: 'fruits-legumes',
+};
+
+// « Œufs » = « Oeufs » = « oeufs » (œ et æ ne se décomposent pas en NFD).
+const cleSecours = (s) => normaliserTexte(String(s || '').replace(/œ/gi, 'oe').replace(/æ/gi, 'ae'));
+
+/**
+ * Rayon de secours d'un article d'après des noms connus dans la langue de l'app.
+ * `entrees` = [{ noms: ['Lait'], cle: 'cremerie', nom: 'Crèmerie' }]. Le nom de l'article vaut
+ * l'un des noms, ou commence par lui suivi d'un espace (« Lait demi-écrémé »).
+ * -> fonction (article) => { subcategory, subcategorySlug } | null
+ */
+export function creerRayonSecours(entrees) {
+  const table = [];
+  (Array.isArray(entrees) ? entrees : []).forEach((e) => {
+    if (!e || !e.cle) return;
+    (Array.isArray(e.noms) ? e.noms : []).forEach((n) => {
+      const k = cleSecours(n);
+      if (k) table.push({ k, r: { subcategory: String(e.nom || ''), subcategorySlug: String(e.cle) } });
+    });
+  });
+  // Noms les plus longs d'abord : « pain de mie » avant « pain ».
+  table.sort((a, b) => b.k.length - a.k.length);
+  return (it) => {
+    const noms = nomsDeCorrespondance(it).map(cleSecours).filter(Boolean);
+    for (const n of noms) {
+      const t = table.find((x) => n === x.k || n.startsWith(x.k + ' '));
+      if (t) return t.r;
+    }
+    return null;
+  };
+}
+
 /**
  * Articles rangés par rayon (sous-catégorie du produit du catalogue qui leur correspond), via
- * grouperParRayon. Articles sans produit reconnu : groupe { cle: '_', nom: '' } placé en dernier.
+ * grouperParRayon. Sans produit reconnu : `secours(article)` (facultatif, creerRayonSecours),
+ * sinon groupe { cle: '_', nom: '' } placé en dernier.
  * -> [{ cle, nom, items }]
  */
-export function rangerParRayon(items, produits, cache) {
+export function rangerParRayon(items, produits, cache, secours) {
   const liste = (Array.isArray(items) ? items : []).filter(estArticle);
   const catalogue = Array.isArray(produits) ? produits : [];
   // `cache` (facultatif, Map) : rayon déjà trouvé par nom, gardé d'un appel à l'autre tant que
@@ -149,9 +188,12 @@ export function rangerParRayon(items, produits, cache) {
     const cle = noms.map(normaliserTexte).join('|');
     if (memo.has(cle)) return memo.get(cle);
     const p = catalogue.length && noms.length ? matchProduct(noms, catalogue) : undefined;
-    const r = p
+    // Produit reconnu mais sans sous-catégorie : le secours peut encore donner un rayon.
+    const rp = p && (p.subcategorySlug || p.subcategory)
       ? { subcategory: p.subcategory || '', subcategorySlug: p.subcategorySlug || '' }
-      : { subcategory: '', subcategorySlug: '' };
+      : null;
+    const s = !rp && typeof secours === 'function' ? secours(it) : null;
+    const r = rp || s || { subcategory: '', subcategorySlug: '' };
     memo.set(cle, r);
     return r;
   };
@@ -310,3 +352,139 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
 
 /** Vrai si la liste partagée peut être modifiée par moi (champ can_edit du serveur ; absent = non). */
 export const partageModifiable = (l) => !!l && l.can_edit === true;
+
+// ── Mode sélection, suppression avec « Annuler », quantité affichée ─────────
+
+
+const enSelection = (selection, it) => !!selection && it.id != null && (
+  typeof selection.has === 'function' ? selection.has(it.id) : Array.isArray(selection) && selection.includes(it.id)
+);
+
+/**
+ * Articles choisis en mode sélection (non barrés). `selection` : Set ou tableau
+ * d'ids, gardé en mémoire seulement (le drapeau `selected` stocké n'y entre pas).
+ */
+export function articlesSelectionnes(items, selection) {
+  return (Array.isArray(items) ? items : []).filter((it) => estArticle(it) && !it.crossed && enSelection(selection, it));
+}
+
+/**
+ * Articles envoyés vers « Comparer ma liste » : jamais les barrés. En mode
+ * sélection, seuls les articles choisis partent ; sinon tous les non barrés.
+ */
+export function articlesAEnvoyer(items, selection) {
+  const actifs = (Array.isArray(items) ? items : []).filter((it) => estArticle(it) && !it.crossed);
+  if (selection == null) return actifs;
+  return actifs.filter((it) => enSelection(selection, it));
+}
+
+/** Sélection après un appui sur un article : ajouté ou retiré (nouveau Set). */
+export function basculerDansSelection(selection, id) {
+  const next = new Set(selection || []);
+  if (next.has(id)) next.delete(id); else next.add(id);
+  return next;
+}
+
+/**
+ * Retire les articles pour lesquels `doitRetirer` est vrai. Rend la liste gardée
+ * et les articles retirés avec leur position d'origine (pour « Annuler »).
+ */
+export function retirerArticles(items, doitRetirer) {
+  const liste = Array.isArray(items) ? items : [];
+  const gardes = [];
+  const retires = [];
+  liste.forEach((it, index) => {
+    if (estArticle(it) && doitRetirer(it)) retires.push({ item: it, index });
+    else gardes.push(it);
+  });
+  return { items: gardes, retires };
+}
+
+/**
+ * Remet des articles retirés à leur place d'origine dans la liste actuelle
+ * (bornée à sa longueur). Un article déjà présent (même id) n'est pas doublé.
+ * Même tableau rendu si rien n'est à remettre.
+ */
+export function restaurerArticles(courant, retires) {
+  const liste = Array.isArray(courant) ? courant.slice() : [];
+  const ids = new Set(liste.filter(estArticle).map((it) => it.id));
+  const aRemettre = (Array.isArray(retires) ? retires : [])
+    .filter((r) => r && estArticle(r.item) && !(r.item.id != null && ids.has(r.item.id)))
+    .sort((a, b) => a.index - b.index);
+  if (aRemettre.length === 0) return Array.isArray(courant) ? courant : liste;
+  aRemettre.forEach((r) => {
+    const pos = Math.max(0, Math.min(Number.isFinite(r.index) ? r.index : liste.length, liste.length));
+    liste.splice(pos, 0, r.item);
+  });
+  return liste;
+}
+
+/** Quantité affichée en texte sur la ligne : « 2 », « 500 g ». */
+export function libelleQuantite(item) {
+  if (!estArticle(item)) return '1';
+  const q = Number(item.qty);
+  const qte = Number.isFinite(q) && q > 0 ? q : 1;
+  return item.unit && item.unit !== 'u' ? `${qte} ${item.unit}` : String(qte);
+}
+
+/**
+ * Quantité montrée sur la ligne, seulement quand elle apporte une info :
+ * « ×2 », « 500 g ». Vide pour une seule pièce (rien à afficher).
+ */
+export function quantiteVisible(item) {
+  if (!estArticle(item)) return '';
+  const q = Number(item.qty);
+  const qte = Number.isFinite(q) && q > 0 ? q : 1;
+  if (item.unit && item.unit !== 'u') return `${qte} ${item.unit}`;
+  return qte > 1 ? `×${qte}` : '';
+}
+
+// ── Quantité modifiable sur la ligne (mini −/+) ─────────────────────────────
+
+// Unités au poids ou au volume « fines » : pas de 1, 10 ou 100 selon la valeur.
+const UNITES_FINES = new Set(['g', 'mg', 'ml', 'cl']);
+// Unités « grosses » : demi-unité (1 kg -> 1,5 kg).
+const UNITES_DEMI = new Set(['kg', 'l']);
+export const QTE_MIN = 1;
+
+const qteDe = (item) => {
+  const q = Number(item && item.qty);
+  return Number.isFinite(q) && q > 0 ? q : 1;
+};
+const arrondi = (n) => Math.round(n * 100) / 100;
+
+/**
+ * Quantité après un appui sur « + » (sens = 1) ou « − » (sens = -1) de la ligne.
+ * Pièces : ±1. g / mg / mL / cL : ±1 sous 10, ±10 sous 100, ±100 au-delà (500 g -> 600 g).
+ * kg / L : ±0,5. Jamais sous QTE_MIN : « − » au minimum rend la même quantité.
+ */
+export function quantiteApres(item, sens) {
+  const q = qteDe(item);
+  const u = String((item && item.unit) || 'u').toLowerCase();
+  let pas = 1;
+  if (UNITES_DEMI.has(u)) pas = 0.5;
+  else if (UNITES_FINES.has(u)) {
+    // En descendant, le pas est celui de la valeur juste en dessous (100 g -> 90 g).
+    const ref = sens < 0 ? q - 1e-9 : q;
+    pas = ref >= 100 ? 100 : ref >= 10 ? 10 : 1;
+  }
+  const next = arrondi(q + (sens < 0 ? -pas : pas));
+  if (sens < 0) return q <= QTE_MIN ? q : Math.max(QTE_MIN, next);
+  return next;
+}
+
+/** Vrai si « − » ne peut plus rien retirer (quantité au minimum). */
+export const auMinimum = (item) => qteDe(item) <= QTE_MIN;
+
+// ── Article à montrer après un ajout ────────────────────────────────────────
+
+/** Index (dans les données de la liste) du dernier article de ce nom normalisé, -1 sinon. */
+export function indexArticle(donnees, nom) {
+  const liste = Array.isArray(donnees) ? donnees : [];
+  if (!nom) return -1;
+  for (let i = liste.length - 1; i >= 0; i--) {
+    const it = liste[i];
+    if (estArticle(it) && !it.__rayon && nomNormalise(it.name) === nom) return i;
+  }
+  return -1;
+}

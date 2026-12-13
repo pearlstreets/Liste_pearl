@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "退出本次训练？",
+      "wk_quit_text": "如果稍后继续，您已记录的组数会保留。",
+      "wk_quit_later": "稍后继续",
+      "pf2_bestNeutral": "为您推荐的训练时间",
+      "pf2_why_actuel": "{{h}}，您当前的时间",
+      "pf_agePlaceholder": "例如 30",
+      "pf_heightPlaceholder": "例如 175 厘米",
+      "pf_weightPlaceholder": "例如 70 公斤",
+      "av_st_weightNone": "添加您的体重以跟踪变化。"
+    }
+  }
+}

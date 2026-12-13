@@ -1,7 +1,9 @@
 // Panneau Progrès de la section Muscu (design Atelier Vert, écran 11) : semaine et régularité, poids de
 // corps avec courbe et saisie, records, récupération par muscle et historique des séances.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
-import React, { memo, useCallback, useMemo, useState } from 'react';
+// Avec `suivi` (onglet Muscu) : pesées du suivi du jour et de Muscu réunies (une seule courbe, chaque pesée
+// écrite dans les deux), graphiques semaine / mois / année du suivi et carte repliable « Photos et mesures ».
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { GhostButton, Field } from '../ui';
@@ -30,6 +32,9 @@ import ExerciseDetail, { shortDate } from './ExerciseDetail';
 import { trainingStats, records, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { weightTrend, currentWeight } from '../../../lib/menus/muscu';
+import { pointsPoids } from '../../../lib/menus/suivi';
+import { GraphiquesSuivi } from '../suivi/TableauSuivi';
+import AvantApres from '../suivi/AvantApres';
 import { ETATS, RAYON, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -38,6 +43,8 @@ const HISTORY_SHORT = 5;
 const RECORDS_MAX = 4;
 const RECOVERY_MAX = 6;
 const CHART_H = 96;
+/** Délai pour annuler la suppression d'une séance (elle n'est retirée du journal qu'ensuite). */
+const UNDO_MS = 10000;
 
 /** Date 'AAAA-MM-JJ' en libellé long localisé (« samedi 28 novembre », « Monday, November 30 »). */
 const longDate = (key, lang) => {
@@ -91,20 +98,57 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
   );
 });
 
-export default function ProgressPanel() {
+export default function ProgressPanel({ suivi: sp } = {}) {
   const { t, log, profile, exName, dayName, muscleName, removeSession, recovery, fmt, today } =
     useMuscu();
   const [detail, setDetail] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [weightOpen, setWeightOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [photosOpen, setPhotosOpen] = useState(false);
+
+  // Suppression d'une séance : cachée tout de suite, retirée du journal après UNDO_MS sauf « Annuler ».
+  // Départ de l'écran avant la fin : la suppression part aussitôt (jamais perdue ni oubliée).
+  const [aRetirer, setARetirer] = useState(null);
+  const retrait = useRef({ id: null, timer: null });
+  const removeRef = useRef(removeSession);
+  removeRef.current = removeSession;
+  const errRef = useRef(null);
+  const confirmerRetrait = useCallback(async (id) => {
+    const ok = await removeRef.current(id);
+    if (!ok && errRef.current) errRef.current();
+  }, []);
+  useEffect(
+    () => () => {
+      const r = retrait.current;
+      if (r.timer) {
+        clearTimeout(r.timer);
+        r.timer = null;
+        removeRef.current(r.id);
+      }
+    },
+    []
+  );
+
+  const logVu = useMemo(
+    () => (aRetirer && Array.isArray(log) ? log.filter((x) => x && x.id !== aRetirer) : log),
+    [log, aRetirer]
+  );
+
+  // Pesées : suivi du jour et Muscu réunis (le suivi l'emporte le même jour), sinon la fiche seule.
+  const pesees = useMemo(() => {
+    if (sp && sp.suivi) return pointsPoids(sp.suivi, { muscu: profile });
+    return (profile && profile.weights) || [];
+  }, [sp, profile]);
+
+  const extMuscu = useMemo(() => ({ muscu: profile, log }), [profile, log]);
 
   const stats = useMemo(
-    () => trainingStats(log, (profile && profile.trainDays) || 3, today),
-    [log, profile, today]
+    () => trainingStats(logVu, (profile && profile.trainDays) || 3, today),
+    [logVu, profile, today]
   );
   const recs = useMemo(() => {
-    const all = [...records(log).entries()]
+    const all = [...records(logVu).entries()]
       // Poids du corps (tractions, pompes) : record en répétitions, après les charges.
       .filter(([id, r]) => {
         const ex = exerciseById(id);
@@ -116,8 +160,11 @@ export default function ProgressPanel() {
     const bw = all.filter(([, r]) => !(r.oneRm > 0));
     const nb = bw.length ? Math.min(bw.length, Math.max(1, RECORDS_MAX - loaded.length)) : 0;
     return [...loaded.slice(0, RECORDS_MAX - nb), ...bw.slice(0, nb)];
-  }, [log]);
-  const history = useMemo(() => [...(log || [])].sort((a, b) => b.startedAt - a.startedAt), [log]);
+  }, [logVu]);
+  const history = useMemo(
+    () => [...(logVu || [])].sort((a, b) => b.startedAt - a.startedAt),
+    [logVu]
+  );
   const recList = useMemo(
     () =>
       Object.entries(recovery || {})
@@ -131,26 +178,40 @@ export default function ProgressPanel() {
   const opened = openId ? history.find((x) => x.id === openId) : null;
   const shown = showAll ? history : history.slice(0, HISTORY_SHORT);
 
-  const confirmDelete = () => {
-    if (!opened) return;
-    const id = opened.id;
-    ask(t('muscu.pr_deleteTitle'), t('muscu.pr_deleteText'), [
-      { text: t('muscu.pr_cancel'), style: 'cancel' },
-      {
-        text: t('muscu.pr_deleteConfirm'),
-        style: 'destructive',
-        onPress: async () => {
-          setOpenId(null);
-          if (!(await removeSession(id)))
-            ask(t('muscu.pr_deleteErrorTitle'), t('muscu.pr_deleteErrorText'), [
-              { text: 'OK', style: 'cancel' },
-            ]);
-        },
-      },
+  errRef.current = () => {
+    setARetirer(null);
+    ask(t('muscu.pr_deleteErrorTitle'), t('muscu.pr_deleteErrorText'), [
+      { text: 'OK', style: 'cancel' },
     ]);
   };
 
-  const hasLog = !!log && log.length > 0;
+  const confirmDelete = () => {
+    if (!opened) return;
+    const id = opened.id;
+    setOpenId(null);
+    const r = retrait.current;
+    // Une autre séance en attente : la sienne part maintenant (une seule annulation possible à la fois).
+    if (r.timer) {
+      clearTimeout(r.timer);
+      confirmerRetrait(r.id);
+    }
+    r.id = id;
+    r.timer = setTimeout(() => {
+      r.timer = null;
+      confirmerRetrait(id).finally(() => setARetirer((cur) => (cur === id ? null : cur)));
+    }, UNDO_MS);
+    setARetirer(id);
+  };
+
+  const annulerRetrait = () => {
+    const r = retrait.current;
+    if (r.timer) clearTimeout(r.timer);
+    r.timer = null;
+    r.id = null;
+    setARetirer(null);
+  };
+
+  const hasLog = !!logVu && logVu.length > 0;
 
   return (
     <View>
@@ -191,7 +252,14 @@ export default function ProgressPanel() {
 
       {hasLog ? <SemaineTenue stats={stats} /> : null}
 
-      <WeightCard profile={profile} onAdd={() => setWeightOpen(true)} />
+      <WeightCard profile={profile} all={pesees} onAdd={() => setWeightOpen(true)} />
+
+      {sp && sp.suivi ? (
+        <>
+          <Text style={s.sectionLabel}>{t('suivi.tableau')}</Text>
+          <GraphiquesSuivi m={sp.m} suivi={sp.suivi} ext={extMuscu} />
+        </>
+      ) : null}
 
       {recs.length ? (
         <>
@@ -237,6 +305,15 @@ export default function ProgressPanel() {
         </>
       ) : null}
 
+      {aRetirer ? (
+        <View style={s.undo} accessibilityRole="alert" accessibilityLiveRegion="polite">
+          <Text style={s.undoTxt} numberOfLines={2}>
+            {t('muscu.pr_deleted', 'Séance supprimée')}
+          </Text>
+          <TextLink label={t('muscu.pr_cancel')} onPress={annulerRetrait} style={s.undoBtn} />
+        </View>
+      ) : null}
+
       {hasLog ? (
         <>
           <Text style={s.sectionLabel}>{t('muscu.pr_history')}</Text>
@@ -260,6 +337,32 @@ export default function ProgressPanel() {
         </>
       ) : null}
 
+      {sp && sp.suivi ? (
+        <Card style={s.photos}>
+          <TouchableOpacity
+            onPress={() => setPhotosOpen((v) => !v)}
+            activeOpacity={0.75}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: photosOpen }}
+            style={s.photosHead}
+          >
+            <Text style={[s.histTitle, { flex: 1 }]}>
+              {t('muscu.pr_photos', 'Photos et mesures')}
+            </Text>
+            <Ionicons name={photosOpen ? 'chevron-up' : 'chevron-down'} size={20} color={A.muted} />
+          </TouchableOpacity>
+          {photosOpen ? (
+            <AvantApres
+              suivi={sp.suivi}
+              ext={extMuscu}
+              modifier={sp.modifier}
+              lang={sp.m ? sp.m.lang : undefined}
+              lecture={!!sp.lecture}
+            />
+          ) : null}
+        </Card>
+      ) : null}
+
       <Sheet
         visible={!!opened}
         onClose={() => setOpenId(null)}
@@ -268,7 +371,12 @@ export default function ProgressPanel() {
       >
         {opened ? <SessionDetail session={opened} onDelete={confirmDelete} /> : null}
       </Sheet>
-      <WeightSheet visible={weightOpen} onClose={() => setWeightOpen(false)} profile={profile} />
+      <WeightSheet
+        visible={weightOpen}
+        onClose={() => setWeightOpen(false)}
+        profile={profile}
+        all={pesees}
+      />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -328,9 +436,12 @@ function SessionDetail({ session, onDelete }) {
 }
 
 /** Carte du poids : poids actuel, variation depuis la plus ancienne pesée des 30 derniers jours, courbe. */
-function WeightCard({ profile, onAdd }) {
+function WeightCard({ profile, all: allIn, onAdd }) {
   const { t, fmt, lang } = useMuscu();
-  const all = useMemo(() => (profile && profile.weights) || [], [profile]);
+  const all = useMemo(
+    () => (Array.isArray(allIn) ? allIn : (profile && profile.weights) || []),
+    [allIn, profile]
+  );
   const pts = all.slice(-8);
   const last = all[all.length - 1];
   const now = last ? last.kg : profile ? currentWeight(profile) : null;
@@ -363,6 +474,20 @@ function WeightCard({ profile, onAdd }) {
             n: fmt(Math.abs(change)),
             date: since,
           });
+  // Aucun poids connu : invitation centrée et bouton sur toute la largeur (pas de « - kg » à moitié vide).
+  if (!now)
+    return (
+      <Card style={s.weightCard}>
+        <Text style={TYPE.label}>{t('muscu.av_st_weight')}</Text>
+        <View style={s.weightVide}>
+          <Ionicons name="scale-outline" size={26} color={A.greenText} />
+          <TexteEquilibre style={s.weightVideTxt}>
+            {t('muscu.av_st_weightNone', 'Ajoutez votre poids pour suivre son évolution.')}
+          </TexteEquilibre>
+        </View>
+        <BlackButton label={t('muscu.av_st_addWeight')} icon="add" onPress={onAdd} />
+      </Card>
+    );
   return (
     <Card style={s.weightCard}>
       <View style={s.weightTop}>
@@ -370,7 +495,7 @@ function WeightCard({ profile, onAdd }) {
         {changeTxt ? <Text style={s.weightChange}>{changeTxt}</Text> : null}
       </View>
       <Text style={s.weightNow}>
-        {now ? fmt(now) : '-'}
+        {fmt(now)}
         <Text style={s.weightUnit}>{` ${t('muscu.kg', { n: '' }).trim()}`}</Text>
       </Text>
       {pts.length >= 2 ? (
@@ -426,10 +551,17 @@ function LineChart({ pts }) {
 }
 
 /** Feuille de saisie du poids : champ, tendance, dernières pesées supprimables. */
-function WeightSheet({ visible, onClose, profile }) {
+function WeightSheet({ visible, onClose, profile, all }) {
   const { t, fmt, lang, addWeighIn, removeWeighIn } = useMuscu();
   const [txt, setTxt] = useState('');
-  const trend = useMemo(() => (profile ? weightTrend(profile) : null), [profile]);
+  const liste = useMemo(
+    () => (Array.isArray(all) ? all : (profile && profile.weights) || []),
+    [all, profile]
+  );
+  const trend = useMemo(
+    () => (profile ? weightTrend({ ...profile, weights: liste }) : null),
+    [profile, liste]
+  );
   const valid = parseNum(txt, 30, 300) != null;
 
   const add = useCallback(() => {
@@ -455,7 +587,9 @@ function WeightSheet({ visible, onClose, profile }) {
           onSubmitEditing={add}
         />
         {txt.trim() && !valid ? (
-          <TexteEquilibre style={s.rangeBad}>{t('muscu.av_range', { min: 30, max: 300, unit: 'kg' })}</TexteEquilibre>
+          <TexteEquilibre style={s.rangeBad}>
+            {t('muscu.av_range', { min: 30, max: 300, unit: 'kg' })}
+          </TexteEquilibre>
         ) : null}
         <BlackButton
           label={t('muscu.add')}
@@ -477,7 +611,7 @@ function WeightSheet({ visible, onClose, profile }) {
         ) : (
           <TexteEquilibre style={s.trendEmpty}>{t('muscu.trendEmpty')}</TexteEquilibre>
         )}
-        {((profile && profile.weights) || [])
+        {liste
           .slice(-8)
           .reverse()
           .map((x) => (
@@ -513,12 +647,27 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.xl,
     marginBottom: ESPACE.s,
   },
+  undo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: A.rest,
+    borderRadius: RAYON.carte,
+    paddingVertical: ESPACE.m,
+    paddingHorizontal: ESPACE.l,
+    marginTop: ESPACE.l,
+  },
+  undoTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: A.ink },
+  undoBtn: { marginStart: ESPACE.m },
+  photos: { marginTop: ESPACE.xl, paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
+  photosHead: { flexDirection: 'row', alignItems: 'center' },
   weightCard: { marginTop: ESPACE.m, paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
   weightTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   weightChange: { fontSize: 13, fontWeight: '700', color: A.greenText },
   weightNow: { ...TYPE.number, marginTop: 6 },
   weightUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
   weightEmpty: { ...TYPE.small, marginTop: 12 },
+  weightVide: { alignItems: 'center', paddingTop: ESPACE.m, paddingBottom: ESPACE.l },
+  weightVideTxt: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s },
   chart: { height: CHART_H, marginTop: 12 },
   seg: { position: 'absolute', height: 3, borderRadius: 2, backgroundColor: A.green },
   endDot: {
@@ -549,10 +698,21 @@ const s = creerStyles(() => ({
   histTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
   histMeta: { fontSize: 13, color: A.muted, marginTop: 2 },
   seeAll: { alignSelf: 'center', marginTop: ESPACE.m },
-  trend: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.m },
+  trend: {
+    backgroundColor: A.greenPale,
+    borderRadius: RAYON.petit,
+    padding: ESPACE.m,
+    marginTop: ESPACE.m,
+  },
   trendTxt: { fontSize: 14, fontWeight: '600', color: A.ink },
   trendEmpty: { ...TYPE.small, marginTop: ESPACE.m },
-  rangeBad: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: ETATS.alerte.texte, marginTop: 8 },
+  rangeBad: {
+    fontSize: 13,
+    lineHeight: 17,
+    fontWeight: '600',
+    color: ETATS.alerte.texte,
+    marginTop: 8,
+  },
   wRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.m },
   wDate: { flex: 1, fontSize: 14, color: A.muted },
   wKg: { fontSize: 14, fontWeight: '700', color: A.ink, marginRight: ESPACE.m },

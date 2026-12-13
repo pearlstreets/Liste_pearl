@@ -10,8 +10,11 @@ import {
   Platform,
   ScrollView,
   Image,
+  Animated,
+  useWindowDimensions,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur, hautSur } from './ui/zonesSures';
 // Ecran deplie d'un pliable : rendue sur la moitie qui l'ouvre.
 import Modal from './DeuxEcrans';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +25,7 @@ import { libelleDetail } from '../lib/libelleDetail';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, ETATS, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import TexteEquilibre from './ui/TexteEquilibre';
+import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
 
 
 const RptBtn = ({ onPress, onLongAction, style, children }) => {
@@ -592,6 +596,14 @@ export default function SearchPopup({
     setSelectedItems({});
     onClose();
   }, [onClose]);
+  // Toucher le haut de la feuille ou la glisser vers le bas annule, comme la croix et le fond.
+  const glisser = useGlisserPourFermer(handleCancel);
+  // Modal transparente en edge-to-edge : la feuille commence sous la barre d'état / l'encoche
+  // (10 % de l'écran au moins, comme avant) et son pied passe au-dessus de la barre d'accueil
+  // ou de la barre Android à 3 boutons (zones lues au fournisseur, fiables dans une Modal).
+  const zones = useSafeAreaInsets();
+  const { height: hauteurEcran } = useWindowDimensions();
+  const hautFeuille = Math.max(Math.round(hauteurEcran * 0.1), hautSur(zones) + 8);
 
   const selList = Object.values(selectedItems).reverse();
   const totalCount = selList.reduce((s, a) => s + a.qty, 0);
@@ -620,18 +632,22 @@ export default function SearchPopup({
       >
         <View style={{ flex: 1, backgroundColor: MARCHE.voile }}>
           <TouchableWithoutFeedback onPress={handleCancel}>
-            <View style={{ height: '10%' }} />
+            <View style={{ height: hautFeuille }} />
           </TouchableWithoutFeedback>
 
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: MARCHE.card,
-              borderTopLeftRadius: 24,
-              borderTopRightRadius: 24,
-              overflow: 'hidden',
-            }}
+          <Animated.View
+            style={[
+              {
+                flex: 1,
+                backgroundColor: MARCHE.card,
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                overflow: 'hidden',
+              },
+              glisser.style,
+            ]}
           >
+            <ZoneFermer glisser={glisser} label={t('common.close')} style={{ marginBottom: -8 }} />
             {/* Header */}
             <View style={{ paddingHorizontal: TAILLES.marge, paddingTop: 8 }}>
               <View
@@ -717,7 +733,7 @@ export default function SearchPopup({
             />
 
             {/* Bottom: selected items list + Terminer */}
-            <SafeAreaView edges={['bottom']} style={{ backgroundColor: MARCHE.card }}>
+            <View style={{ backgroundColor: MARCHE.card, paddingBottom: basSur(zones, 0) }}>
               {selList.length > 0 && (
                 <View style={{ borderTopWidth: 1, borderTopColor: MARCHE.border }}>
                   <ScrollView
@@ -869,8 +885,8 @@ export default function SearchPopup({
                   </Text>
                 </TouchableOpacity>
               </View>
-            </SafeAreaView>
-          </View>
+            </View>
+          </Animated.View>
         </View>
       </KeyboardAvoidingView>
     </Modal>
