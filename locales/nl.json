@@ -259,7 +259,8 @@
     "outOfZone": "Buiten bezorggebied",
     "nearMe": "In de buurt",
     "openNowFilter": "Nu open",
-    "searching": "Bezig met zoeken"
+    "searching": "Bezig met zoeken",
+    "prixSurDemande": "Prijs op aanvraag"
   },
   "common": {
     "euroSymbol": " €",
@@ -4484,7 +4485,8 @@
     "partageModifiable": "Gedeelde lijst · bewerkbaar",
     "partageRefuse": "Je kunt deze lijst niet meer bewerken.",
     "diminuer": "Aantal verlagen",
-    "augmenter": "Aantal verhogen"
+    "augmenter": "Aantal verhogen",
+    "sansRegroupement": "Niet groeperen"
   },
   "accueil": {
     "bonjour": "Goedendag",
@@ -4506,6 +4508,9 @@
     "videTexte": "Waarmee wilt u beginnen?",
     "faireListe": "Mijn lijst maken",
     "composerSemaine": "Mijn week plannen",
-    "commencerSeance": "Training starten"
+    "commencerSeance": "Training starten",
+    "articlesAAcheter": "{{count}} artikelen te kopen",
+    "articlesAAcheter_one": "{{count}} artikel te kopen",
+    "articlesAAcheter_other": "{{count}} artikelen te kopen"
   }
 }

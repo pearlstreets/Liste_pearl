@@ -260,7 +260,8 @@
     "outOfZone": "Вне зоны доставки",
     "nearMe": "Рядом со мной",
     "openNowFilter": "Открыто сейчас",
-    "searching": "Идёт поиск"
+    "searching": "Идёт поиск",
+    "prixSurDemande": "Цена по запросу"
   },
   "common": {
     "euroSymbol": " €",
@@ -4603,7 +4604,8 @@
     "partageModifiable": "Общий список · можно изменять",
     "partageRefuse": "Вы больше не можете изменять этот список.",
     "diminuer": "Уменьшить количество",
-    "augmenter": "Увеличить количество"
+    "augmenter": "Увеличить количество",
+    "sansRegroupement": "Без группировки"
   },
   "accueil": {
     "bonjour": "Добрый день",
@@ -4625,6 +4627,11 @@
     "videTexte": "С чего хотите начать?",
     "faireListe": "Составить список",
     "composerSemaine": "Спланировать неделю",
-    "commencerSeance": "Начать тренировку"
+    "commencerSeance": "Начать тренировку",
+    "articlesAAcheter": "Купить: {{count}} товара",
+    "articlesAAcheter_few": "Купить: {{count}} товара",
+    "articlesAAcheter_many": "Купить: {{count}} товаров",
+    "articlesAAcheter_one": "Купить: {{count}} товар",
+    "articlesAAcheter_other": "Купить: {{count}} товара"
   }
 }

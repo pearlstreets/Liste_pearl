@@ -262,7 +262,8 @@
     "outOfZone": "خارج منطقة التوصيل",
     "nearMe": "بالقرب مني",
     "openNowFilter": "مفتوح الآن",
-    "searching": "جارٍ البحث"
+    "searching": "جارٍ البحث",
+    "prixSurDemande": "السعر عند الطلب"
   },
   "common": {
     "euroSymbol": " €",
@@ -4754,7 +4755,8 @@
     "partageModifiable": "قائمة مشتركة · قابلة للتعديل",
     "partageRefuse": "لم يعد بإمكانك تعديل هذه القائمة.",
     "diminuer": "تقليل الكمية",
-    "augmenter": "زيادة الكمية"
+    "augmenter": "زيادة الكمية",
+    "sansRegroupement": "بدون تجميع"
   },
   "accueil": {
     "bonjour": "مرحبًا",
@@ -4776,6 +4778,13 @@
     "videTexte": "من أين تريد أن تبدأ؟",
     "faireListe": "إعداد قائمتي",
     "composerSemaine": "تخطيط أسبوعي",
-    "commencerSeance": "بدء تمرين"
+    "commencerSeance": "بدء تمرين",
+    "articlesAAcheter": "{{count}} منتج للشراء",
+    "articlesAAcheter_few": "{{count}} منتجات للشراء",
+    "articlesAAcheter_many": "{{count}} منتجًا للشراء",
+    "articlesAAcheter_one": "منتج واحد للشراء",
+    "articlesAAcheter_other": "{{count}} منتج للشراء",
+    "articlesAAcheter_two": "منتجان للشراء",
+    "articlesAAcheter_zero": "لا منتجات للشراء"
   }
 }

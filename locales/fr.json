@@ -259,7 +259,8 @@
     "outOfZone": "Hors zone de livraison",
     "nearMe": "Près de moi",
     "openNowFilter": "Ouvert maintenant",
-    "searching": "Recherche en cours"
+    "searching": "Recherche en cours",
+    "prixSurDemande": "Prix sur demande"
   },
   "common": {
     "euroSymbol": " €",
@@ -4482,7 +4483,8 @@
     "partageModifiable": "Liste partagée · modifiable",
     "partageRefuse": "Vous ne pouvez plus modifier cette liste.",
     "diminuer": "Diminuer la quantité",
-    "augmenter": "Augmenter la quantité"
+    "augmenter": "Augmenter la quantité",
+    "sansRegroupement": "Sans regroupement"
   },
   "accueil": {
     "bonjour": "Bonjour",
@@ -4504,6 +4506,10 @@
     "videTexte": "Par quoi voulez-vous commencer ?",
     "faireListe": "Faire ma liste",
     "composerSemaine": "Composer ma semaine",
-    "commencerSeance": "Commencer une séance"
+    "commencerSeance": "Commencer une séance",
+    "articlesAAcheter": "{{count}} articles à acheter",
+    "articlesAAcheter_many": "{{count}} articles à acheter",
+    "articlesAAcheter_one": "{{count}} article à acheter",
+    "articlesAAcheter_other": "{{count}} articles à acheter"
   }
 }

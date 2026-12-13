@@ -259,7 +259,8 @@
     "outOfZone": "นอกพื้นที่จัดส่ง",
     "nearMe": "ใกล้ฉัน",
     "openNowFilter": "เปิดอยู่ตอนนี้",
-    "searching": "กำลังค้นหา"
+    "searching": "กำลังค้นหา",
+    "prixSurDemande": "สอบถามราคา"
   },
   "common": {
     "euroSymbol": " €",
@@ -4482,7 +4483,8 @@
     "partageModifiable": "รายการที่แชร์ · แก้ไขได้",
     "partageRefuse": "คุณไม่สามารถแก้ไขรายการนี้ได้อีกต่อไป",
     "diminuer": "ลดจำนวน",
-    "augmenter": "เพิ่มจำนวน"
+    "augmenter": "เพิ่มจำนวน",
+    "sansRegroupement": "ไม่จัดกลุ่ม"
   },
   "accueil": {
     "bonjour": "สวัสดี",
@@ -4504,6 +4506,9 @@
     "videTexte": "คุณอยากเริ่มจากอะไร",
     "faireListe": "สร้างรายการของฉัน",
     "composerSemaine": "วางแผนสัปดาห์ของฉัน",
-    "commencerSeance": "เริ่มการฝึก"
+    "commencerSeance": "เริ่มการฝึก",
+    "articlesAAcheter": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_one": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_other": "ต้องซื้อ {{count}} ชิ้น"
   }
 }

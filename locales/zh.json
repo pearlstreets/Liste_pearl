@@ -259,7 +259,8 @@
     "outOfZone": "超出配送范围",
     "nearMe": "附近",
     "openNowFilter": "正在营业",
-    "searching": "正在搜索"
+    "searching": "正在搜索",
+    "prixSurDemande": "价格请咨询"
   },
   "common": {
     "euroSymbol": " €",
@@ -4482,7 +4483,8 @@
     "partageModifiable": "共享清单 · 可编辑",
     "partageRefuse": "您已无法编辑此清单。",
     "diminuer": "减少数量",
-    "augmenter": "增加数量"
+    "augmenter": "增加数量",
+    "sansRegroupement": "不分组"
   },
   "accueil": {
     "bonjour": "你好",
@@ -4504,6 +4506,9 @@
     "videTexte": "您想从哪里开始？",
     "faireListe": "创建我的清单",
     "composerSemaine": "规划我的一周",
-    "commencerSeance": "开始训练"
+    "commencerSeance": "开始训练",
+    "articlesAAcheter": "待购 {{count}} 件",
+    "articlesAAcheter_one": "待购 {{count}} 件",
+    "articlesAAcheter_other": "待购 {{count}} 件"
   }
 }

@@ -259,7 +259,8 @@
     "outOfZone": "Utanför leveransområdet",
     "nearMe": "Nära mig",
     "openNowFilter": "Öppet nu",
-    "searching": "Söker"
+    "searching": "Söker",
+    "prixSurDemande": "Pris på förfrågan"
   },
   "common": {
     "euroSymbol": " €",
@@ -4486,7 +4487,8 @@
     "partageModifiable": "Delad lista · kan redigeras",
     "partageRefuse": "Du kan inte längre redigera den här listan.",
     "diminuer": "Minska antalet",
-    "augmenter": "Öka antalet"
+    "augmenter": "Öka antalet",
+    "sansRegroupement": "Ingen gruppering"
   },
   "accueil": {
     "bonjour": "God dag",
@@ -4508,6 +4510,9 @@
     "videTexte": "Var vill du börja?",
     "faireListe": "Skapa min lista",
     "composerSemaine": "Planera min vecka",
-    "commencerSeance": "Starta ett pass"
+    "commencerSeance": "Starta ett pass",
+    "articlesAAcheter": "{{count}} varor att köpa",
+    "articlesAAcheter_one": "{{count}} vara att köpa",
+    "articlesAAcheter_other": "{{count}} varor att köpa"
   }
 }

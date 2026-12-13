@@ -259,7 +259,8 @@
     "outOfZone": "配達エリア外",
     "nearMe": "近くの店",
     "openNowFilter": "営業中のみ",
-    "searching": "検索中"
+    "searching": "検索中",
+    "prixSurDemande": "価格はお問い合わせください"
   },
   "common": {
     "euroSymbol": " €",
@@ -4482,7 +4483,8 @@
     "partageModifiable": "共有リスト · 編集可",
     "partageRefuse": "このリストはもう編集できません。",
     "diminuer": "数量を減らす",
-    "augmenter": "数量を増やす"
+    "augmenter": "数量を増やす",
+    "sansRegroupement": "グループ化しない"
   },
   "accueil": {
     "bonjour": "こんにちは",
@@ -4504,6 +4506,9 @@
     "videTexte": "何から始めますか？",
     "faireListe": "リストを作る",
     "composerSemaine": "1週間の献立を作る",
-    "commencerSeance": "トレーニングを始める"
+    "commencerSeance": "トレーニングを始める",
+    "articlesAAcheter": "購入する商品 {{count}} 点",
+    "articlesAAcheter_one": "購入する商品 {{count}} 点",
+    "articlesAAcheter_other": "購入する商品 {{count}} 点"
   }
 }
