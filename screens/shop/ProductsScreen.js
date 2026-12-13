@@ -14,7 +14,7 @@ import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
 import { View, Text, TouchableOpacity, FlatList, ScrollView, Alert, Animated, Share } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SqueletteComparer } from "../../components/ui/Squelette";
@@ -22,7 +22,7 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import { loadListItems } from "../../lib/listStore";
 import RepeatButton from "../../components/ui/RepeatButton";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
-import { INSET_BAS, THEME } from "../../components/commun/theme";
+import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
 import { Square } from "../../components/commun/Coches";
@@ -1023,6 +1023,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   const fermerFeuille = () => setFeuille(null);
   // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
   const glisserFeuille = useGlisserPourFermer(fermerFeuille);
+  // Bas de la feuille lu en direct (Android edge-to-edge : la valeur de démarrage peut valoir 0).
+  const insets = useSafeAreaInsets();
   // État remonté au Panier (enSection) : seulement quand une valeur change.
   const onEtatRef = React.useRef(onEtat);
   onEtatRef.current = onEtat;
@@ -1044,7 +1046,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     try { await Share.share({ message: textePartageComparaison(phrase, LIEN_APP) }); } catch {}
   };
   const nbPastille = new Set((Array.isArray(popupSelectedItems) ? popupSelectedItems : []).map(si => si.shop).filter(Boolean)).size;
-  const basFeuille = Math.max(24, INSET_BAS + 12);
+  const basFeuille = Math.max(24, insets.bottom + 12);
 
   const enTeteFeuille = (titre, sousTitre) => (
     <View style={prodStyles.feuilleTete}>
