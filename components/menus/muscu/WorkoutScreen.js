@@ -491,9 +491,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [picker, setPicker] = useState(false);
   const [summary, setSummary] = useState(null);
   const [confirm, setConfirm] = useState(null);
-  // Poignée du haut : la toucher ou glisser l'écran vers le bas réduit la séance, comme la croix (la séance
-  // reste enregistrée). Même geste sur la fenêtre de confirmation du web (vaut « fermer », comme le retour).
-  const glisser = useGlisserPourFermer(onClose);
+  // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
+  // fermée sans trace, séries notées = « Quitter la séance ? »). Bilan affiché : fermer. Même geste sur la
+  // fenêtre de confirmation du web (vaut « fermer », comme le retour).
+  const quitRef = useRef(onClose);
+  const glisser = useGlisserPourFermer(() => quitRef.current());
   const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
   /** Confirmation : fenêtre maison sur le web (Alert y est muet, window.confirm peut être bloqué). */
   const ask = (title, text, buttons = []) => {
@@ -944,19 +946,41 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     ]);
   };
 
-  // Retour Android : séance commencée, on demande (réduire ou terminer) ; sinon la séance se réduit
-  // directement. Dans les deux cas la séance reste enregistrée sur l'appareil.
-  const onBack = () => {
-    if (!done || !cursor) {
+  // Croix, poignée du haut et retour Android. Aucune série notée : la séance est fermée et oubliée, sans
+  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : « Reprendre plus tard »
+  // (la séance reste enregistrée sur l'appareil), « Abandonner » (seul choix qui efface) ou « Annuler ».
+  const onQuit = () => {
+    Keyboard.dismiss();
+    if (summary || !active) {
       onClose();
       return;
     }
-    ask(t('muscu.seance_back_title'), t('muscu.seance_back_text'), [
-      { text: t('muscu.wk_cancel'), style: 'cancel' },
-      { text: t('muscu.wk_minimize'), onPress: onClose },
-      { text: t('muscu.wk_finish'), onPress: onFinish },
-    ]);
+    if (!done) {
+      setRest(null);
+      discard();
+      onClose();
+      return;
+    }
+    setMenu(null);
+    ask(
+      t('muscu.wk_quit_title', 'Quitter la séance ?'),
+      t('muscu.wk_quit_text', 'Vos séries notées sont gardées si vous reprenez plus tard.'),
+      [
+        { text: t('muscu.wk_cancel'), style: 'cancel' },
+        { text: t('muscu.wk_quit_later', 'Reprendre plus tard'), onPress: onClose },
+        {
+          text: t('muscu.wk_discard_ok'),
+          style: 'destructive',
+          onPress: () => {
+            setRest(null);
+            discard();
+            onClose();
+          },
+        },
+      ]
+    );
   };
+  quitRef.current = onQuit;
 
   const openPlayer = () => {
     setRest(null);
@@ -1026,11 +1050,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       : '';
 
   return (
-    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
+    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onQuit}>
       <Animated.View style={[s.screen, glisser.style]}>
         <ZoneFermer
           glisser={glisser}
-          label={t('muscu.wk_minimize')}
+          label={t('common.close')}
           style={[s.zoneHaut, { paddingTop: insets.top + 4 }]}
         />
         {/* En-tête : fermer, progression par exercice, musique, menu */}
@@ -1038,7 +1062,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           style={s.header}
           onLayout={(e) => setBasEntete(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
         >
-          <IconBtn name="close" onPress={onClose} label={t('muscu.wk_minimize')} size={34} />
+          <IconBtn name="close" onPress={onQuit} label={t('common.close')} size={34} />
           <View style={s.headBars}>
             <ProgressSegments total={Math.max(1, exCount)} current={vcur ? vcur.i + 1 : exCount} />
           </View>
@@ -1654,7 +1678,14 @@ const s = creerStyles(() => ({
   zoneResume: { position: 'absolute', left: 72, right: 72 },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
-  cfBtns: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 20 },
+  // Trois choix (« Quitter la séance ? ») : les boutons passent à la ligne plutôt que de déborder.
+  cfBtns: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+    rowGap: ESPACE.s,
+  },
   cfBtn: {
     height: TAILLES.boutonPetit,
     justifyContent: 'center',

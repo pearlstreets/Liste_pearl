@@ -474,6 +474,20 @@ function WeightCard({ profile, all: allIn, onAdd }) {
             n: fmt(Math.abs(change)),
             date: since,
           });
+  // Aucun poids connu : invitation centrée et bouton sur toute la largeur (pas de « - kg » à moitié vide).
+  if (!now)
+    return (
+      <Card style={s.weightCard}>
+        <Text style={TYPE.label}>{t('muscu.av_st_weight')}</Text>
+        <View style={s.weightVide}>
+          <Ionicons name="scale-outline" size={26} color={A.greenText} />
+          <TexteEquilibre style={s.weightVideTxt}>
+            {t('muscu.av_st_weightNone', 'Ajoutez votre poids pour suivre son évolution.')}
+          </TexteEquilibre>
+        </View>
+        <BlackButton label={t('muscu.av_st_addWeight')} icon="add" onPress={onAdd} />
+      </Card>
+    );
   return (
     <Card style={s.weightCard}>
       <View style={s.weightTop}>
@@ -481,7 +495,7 @@ function WeightCard({ profile, all: allIn, onAdd }) {
         {changeTxt ? <Text style={s.weightChange}>{changeTxt}</Text> : null}
       </View>
       <Text style={s.weightNow}>
-        {now ? fmt(now) : '-'}
+        {fmt(now)}
         <Text style={s.weightUnit}>{` ${t('muscu.kg', { n: '' }).trim()}`}</Text>
       </Text>
       {pts.length >= 2 ? (
@@ -652,6 +666,8 @@ const s = creerStyles(() => ({
   weightNow: { ...TYPE.number, marginTop: 6 },
   weightUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
   weightEmpty: { ...TYPE.small, marginTop: 12 },
+  weightVide: { alignItems: 'center', paddingTop: ESPACE.m, paddingBottom: ESPACE.l },
+  weightVideTxt: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s },
   chart: { height: CHART_H, marginTop: 12 },
   seg: { position: 'absolute', height: 3, borderRadius: 2, backgroundColor: A.green },
   endDot: {

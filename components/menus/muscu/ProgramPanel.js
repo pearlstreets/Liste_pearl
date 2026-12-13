@@ -81,6 +81,7 @@ export default function ProgramPanel() {
     lang,
     log,
     today,
+    adaptDay,
   } = useMuscu();
   // Dernier programme, lu par la confirmation de retrait (répondue plus tard).
   const progRef = useRef(program);
@@ -148,11 +149,9 @@ export default function ProgramPanel() {
     const sorted = Object.keys(plan)
       .map(Number)
       .sort((a, b) => a - b);
-    // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui.
-    const upcoming = [
-      ...sorted.filter((w) => w >= todayIdx),
-      ...sorted.filter((w) => w < todayIdx),
-    ].filter((w) => !doneIdx[w]);
+    // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui. Un jour passé sans séance
+    // faite est « Séance non faite », comme sur Aujourd'hui, jamais « Prochaine ».
+    const upcoming = sorted.filter((w) => w >= todayIdx && !doneIdx[w]);
     return Array.from({ length: 7 }, (_, w) => {
       const when = whenOf(w);
       const label = when.toLocaleDateString(lang, { weekday: 'short' }).replace('.', '');
@@ -164,6 +163,7 @@ export default function ProgramPanel() {
         label: label.charAt(0).toUpperCase() + label.slice(1),
         day: faitDay || plan[w] || null,
         done: !!fait,
+        missed: !fait && w < todayIdx && !!plan[w],
         order: n >= 0 ? n : 99,
       };
     });
@@ -252,9 +252,20 @@ export default function ProgramPanel() {
     picker && picker !== 'browse' ? program.days.find((d) => d.id === picker) : null;
 
   // Ligne dépliée : celle choisie, sinon la séance d'aujourd'hui, sinon la prochaine à venir.
-  const nextRow = week.filter((r) => r.day).sort((a, b) => a.order - b.order)[0];
+  const nextRow = week.filter((r) => r.day && r.order < 99).sort((a, b) => a.order - b.order)[0];
   const todayRow = week[todayIdx];
-  const autoOpen = todayRow && todayRow.day ? todayIdx : nextRow ? nextRow.w : null;
+  const missedRow = week.find((r) => r.missed);
+  const autoOpen =
+    todayRow && todayRow.day
+      ? todayIdx
+      : nextRow
+        ? nextRow.w
+        : missedRow
+          ? missedRow.w
+          : null;
+  // Séance de la semaine telle qu'elle sera faite (semaine de montée ou allégée : séries ajustées), comme sur
+  // Aujourd'hui ; en modification, la séance du programme elle-même (c'est elle que l'on change).
+  const shownDay = (d) => (editing || !d ? d : adaptDay(d) || d);
   const openIdx = openW === null ? autoOpen : openW;
 
   return (
@@ -266,7 +277,7 @@ export default function ProgramPanel() {
         {week.map((r) => {
           const open = r.day && r.w === openIdx;
           if (open) {
-            const day = r.day;
+            const day = shownDay(r.day);
             const isToday = r.w === todayIdx;
             return (
               <View key={r.w} style={s.openCard}>
@@ -287,7 +298,9 @@ export default function ProgramPanel() {
                         ? t('muscu.v2_today')
                         : r === nextRow
                           ? t('muscu.av_pg_next')
-                          : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                          : r.missed
+                            ? t('muscu.wk_missed')
+                            : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -351,7 +364,9 @@ export default function ProgramPanel() {
                 </View>
               ) : null}
               {r.day ? (
-                <Text style={s.dyMin}>{t('muscu.pg_minutes', { n: estimateMinutes(r.day) })}</Text>
+                <Text style={s.dyMin}>
+                  {t('muscu.pg_minutes', { n: estimateMinutes(shownDay(r.day)) })}
+                </Text>
               ) : null}
             </Row>
           );

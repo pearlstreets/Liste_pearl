@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "wk_quit_title": "Lämna passet?",
+      "wk_quit_text": "Dina loggade set sparas om du fortsätter senare.",
+      "wk_quit_later": "Fortsätt senare",
+      "pf2_bestNeutral": "Föreslagna tider för dina pass",
+      "pf2_why_actuel": "{{h}}, din nuvarande tid",
+      "pf_agePlaceholder": "t.ex. 30",
+      "pf_heightPlaceholder": "t.ex. 175 cm",
+      "pf_weightPlaceholder": "t.ex. 70 kg",
+      "av_st_weightNone": "Lägg till din vikt för att följa hur den förändras."
+    }
+  }
+}
