@@ -77,7 +77,7 @@ function DuelCarte({ ctx, recipeById, texts, ingredients, style }) {
       accessibilityLabel={titreDe(r)}
     >
       <RecipeVisual recipe={r} ingredients={ingredients} height={64} round />
-      <Text style={s.coteTitre} numberOfLines={2}>
+      <Text style={s.coteTitre} numberOfLines={3}>
         {titreDe(r)}
       </Text>
     </TouchableOpacity>
@@ -99,7 +99,7 @@ function DuelCarte({ ctx, recipeById, texts, ingredients, style }) {
         </TouchableOpacity>
       </View>
       {merci ? null : (
-        <Text style={s.sous} numberOfLines={1}>
+        <Text style={s.sous} numberOfLines={2}>
           {t('gouts.duel.sous', 'Une touche : vos prochains menus vous ressembleront plus.')}
         </Text>
       )}
@@ -127,7 +127,8 @@ const s = creerStyles(() => ({
   titre: { flex: 1, ...TYPO.corpsGras, color: T.ink },
   fermer: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   sous: { ...TYPO.detail, color: T.muted, marginTop: 2 },
-  rangee: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  // deux choix de même hauteur, titres jamais coupés (3 lignes au plus)
+  rangee: { flexDirection: 'row', alignItems: 'stretch', marginTop: 10 },
   cote: {
     flex: 1,
     minWidth: 0,
@@ -140,5 +141,5 @@ const s = creerStyles(() => ({
     paddingHorizontal: 8,
   },
   coteTitre: { ...TYPO.detail, fontWeight: '600', color: T.ink, textAlign: 'center', marginTop: 6 },
-  ou: { ...TYPO.detail, color: T.muted, marginHorizontal: 8 },
+  ou: { ...TYPO.detail, color: T.muted, marginHorizontal: 8, alignSelf: 'center' },
 }));

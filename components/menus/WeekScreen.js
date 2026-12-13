@@ -20,7 +20,7 @@ import {
   budgetStatus,
   refineCheapest,
   normalizeProfile,
-  headsFor,
+  personnesAuRepas,
 } from '../../lib/menus';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import { PrimaryButton, Empty, ErrorBox, Stepper, EnTete } from './ui';
@@ -56,7 +56,7 @@ import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { DejaChezVousCarte, DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
-import { testeurFrigo, resumeCourses, alimentsUtilises } from '../../lib/menus/dejaChezVous';
+import { testeurFrigo, resumeCourses, alimentsUtilises, clesChezVous } from '../../lib/menus/dejaChezVous';
 import DuelCarte from './gouts/DuelCarte';
 import { useAntiGaspi, AntiGaspiBandeau, AntiGaspiFeuille } from './gouts/AntiGaspi';
 import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
@@ -447,8 +447,10 @@ export default function WeekScreen({
         });
         // « déjà chez vous » est déjà écrit sur la carte : pas deux fois
         const dejaLa = alimentsUtilises(recipe, fridgeTest).length > 0;
+        // la raison principale seule : lisible en entier sur la carte
         const ligne = ligneRaisons(rs, {
           traduire,
+          max: 1,
           exclure: dejaLa ? ['frigo'] : [],
           prefixe: t('gouts.raison.prefixe', 'Pourquoi :'),
         });
@@ -730,6 +732,23 @@ export default function WeekScreen({
     });
     return () => sub && sub.remove && sub.remove();
   }, [focused, feuilleOuverte]);
+  // Autre onglet du bas touché : les feuilles se ferment (on revient sur Ma semaine, pas sur une feuille
+  // oubliée). Réglages : ils se ferment eux-mêmes (ouvert={focused}) pour garder le brouillon.
+  useEffect(() => {
+    if (focused) return;
+    setMenuOpen(false);
+    setMealMenuKey(null);
+    setSideKey(null);
+    setSwapKey(null);
+    setGuestsKey(null);
+    setBudgetOpen(false);
+    setEconomieInfo(false);
+    setAdded(null);
+    setCeSoirOpen(false);
+    setChezVousOpen(false);
+    setAAcheterOpen(false);
+    setAntiGaspiOpen(false);
+  }, [focused]);
 
   const askRegenerate = () =>
     Alert.alert(
@@ -856,7 +875,7 @@ export default function WeekScreen({
           </ScrollView>
           {menuSheet}
           {settingsKind ? (
-            <SettingsSheet kind={settingsKind} onClose={() => setSettingsKind(null)} />
+            <SettingsSheet kind={settingsKind} ouvert={focused} onClose={() => setSettingsKind(null)} />
           ) : null}
           {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
           {waiting ? <ComposingScreen profile={m.profile} /> : null}
@@ -1072,11 +1091,7 @@ export default function WeekScreen({
         title={recipe ? texts.recipeTitle(recipe.id) : ''}
         ingredients={ingredients}
         priceText={t('week.perPerson', { price: formatEur(price || 0, lang) })}
-        people={
-          meal.eaters || meal.heads
-            ? headsFor(m.profile, meal.day, meal.slot, meal).heads
-            : headcountFor(m.profile, meal.day, meal.slot)
-        }
+        people={personnesAuRepas(m.profile, meal)}
         onGuests={() => setGuestsKey(meal.key)}
         onMore={() => setMealMenuKey(meal.key)}
         guestsText={guestsText(m.profile, meal, t)}
@@ -1141,7 +1156,8 @@ export default function WeekScreen({
         ) : null}
 
         <DejaChezVousCarte
-          fridge={m.fridge}
+          // tout ce qui est chez vous : « Cette semaine » et « Toujours » (même source que la feuille)
+          fridge={clesChezVous(m.fridge, m.profile && m.profile.pantry)}
           texts={texts}
           onOpen={() => setChezVousOpen(true)}
           style={compact ? { marginTop: 8 } : null}
@@ -1483,6 +1499,7 @@ export default function WeekScreen({
       {settingsKind ? (
         <SettingsSheet
           kind={settingsKind}
+          ouvert={focused}
           onClose={() => setSettingsKind(null)}
           onRegenerate={regenerate}
         />

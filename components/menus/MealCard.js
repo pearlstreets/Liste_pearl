@@ -229,9 +229,9 @@ function MealCard({
               {mainText}
             </Text>
           ) : null}
-          {/* Pourquoi ce plat (moteur de goûts) : une ligne discrète, jamais plus. */}
+          {/* Pourquoi ce plat (moteur de goûts) : la raison principale, discrète, jamais coupée (2 lignes au plus). */}
           {reasonText ? (
-            <Text style={s.raison} numberOfLines={1}>
+            <Text style={s.raison} numberOfLines={2}>
               {reasonText}
             </Text>
           ) : null}
