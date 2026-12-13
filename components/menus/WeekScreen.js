@@ -1037,12 +1037,13 @@ export default function WeekScreen({
             onPress={onAdd}
             style={s.addBtn}
             accessibilityRole="button"
+            accessibilityLabel={openMeals.length ? undefined : t('parcours.sheet.repas', 'Repas de la semaine')}
           >
             <Ionicons name={openMeals.length ? 'add' : 'calendar-outline'} size={16} color={T.ink} />
             <Text style={s.addBtnTxt} numberOfLines={1}>
               {openMeals.length
                 ? t('week.choisirPlat', 'Choisir un plat')
-                : t('parcours.sheet.repas', 'Repas de la semaine')}
+                : t('week.mesRepas', 'Mes repas')}
             </Text>
           </TouchableOpacity>
         </View>

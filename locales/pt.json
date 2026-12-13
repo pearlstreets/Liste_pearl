@@ -1655,7 +1655,8 @@
       "removeMealConfirm": "Esta refeição fica livre. Pode voltar a escolher uma receita a qualquer momento.",
       "mealMore": "Mais ações da refeição",
       "noSideIdea": "Nenhuma ideia de acompanhamento para este prato.",
-      "choisirPlat": "Escolher um prato"
+      "choisirPlat": "Escolher um prato",
+      "mesRepas": "As minhas refeições"
     },
     "recipe": {
       "stepsOffline": "Os passos desta receita ainda não estão no seu telefone. Ligue-se à Internet e tente novamente.",

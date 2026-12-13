@@ -1655,7 +1655,8 @@
       "unsuitableConfirm_other": "{{count}} 顿餐食已不再符合您的过敏或饮食要求。其食材将被添加到您的清单。",
       "persons_one": "{{count}} 人",
       "persons_many": "{{count}} 人",
-      "persons_other": "{{count}} 人"
+      "persons_other": "{{count}} 人",
+      "mesRepas": "我的餐食"
     },
     "recipe": {
       "stepsOffline": "此食谱的步骤尚未下载到您的手机。请连接网络后重试。",

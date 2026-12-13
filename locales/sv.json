@@ -1655,7 +1655,8 @@
       "unsuitable_many": "{{count}} måltider passar inte längre dina allergier eller koster.",
       "unsuitableAction_many": "Byt ut de här måltiderna",
       "unsuitableConfirm_many": "{{count}} måltider passar inte längre dina allergier eller koster. Ingredienserna skulle läggas till i din lista.",
-      "persons_many": "{{count}} personer"
+      "persons_many": "{{count}} personer",
+      "mesRepas": "Mina måltider"
     },
     "recipe": {
       "stepsOffline": "Stegen i det här receptet finns inte på er telefon ännu. Anslut till internet och försök sedan igen.",

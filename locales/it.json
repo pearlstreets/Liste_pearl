@@ -1655,7 +1655,8 @@
       "removeMealConfirm": "Questo pasto diventa libero. Potrai scegliere di nuovo una ricetta in qualsiasi momento.",
       "mealMore": "Altre azioni del pasto",
       "noSideIdea": "Nessuna idea di contorno per questo piatto.",
-      "choisirPlat": "Scegli un piatto"
+      "choisirPlat": "Scegli un piatto",
+      "mesRepas": "I miei pasti"
     },
     "recipe": {
       "stepsOffline": "I passaggi di questa ricetta non sono ancora sul suo telefono. Si connetta a Internet e riprovi.",

@@ -1655,7 +1655,8 @@
       "unsuitable_many": "{{count}} meals no longer suit your allergies or diets.",
       "unsuitableAction_many": "Replace these meals",
       "unsuitableConfirm_many": "{{count}} meals no longer suit your allergies or diets. Their ingredients would be added to your list.",
-      "persons_many": "{{count}} people"
+      "persons_many": "{{count}} people",
+      "mesRepas": "My meals"
     },
     "recipe": {
       "stepsOffline": "The steps of this recipe are not on your phone yet. Please connect to the internet, then try again.",

@@ -1655,7 +1655,8 @@
       "unsuitable_many": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen.",
       "unsuitableAction_many": "Diese Mahlzeiten ersetzen",
       "unsuitableConfirm_many": "{{count}} Mahlzeiten passen nicht mehr zu Ihren Allergien oder Ernährungsweisen. Die Zutaten würden Ihrer Liste hinzugefügt.",
-      "persons_many": "{{count}} Personen"
+      "persons_many": "{{count}} Personen",
+      "mesRepas": "Meine Mahlzeiten"
     },
     "recipe": {
       "stepsOffline": "Die Schritte dieses Rezepts sind noch nicht auf Ihrem Telefon. Bitte verbinden Sie sich mit dem Internet und versuchen Sie es erneut.",

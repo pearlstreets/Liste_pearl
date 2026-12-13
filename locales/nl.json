@@ -1655,7 +1655,8 @@
       "unsuitable_many": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten.",
       "unsuitableAction_many": "Deze maaltijden vervangen",
       "unsuitableConfirm_many": "{{count}} maaltijden passen niet meer bij uw allergieën of diëten. De ingrediënten zouden aan uw lijst worden toegevoegd.",
-      "persons_many": "{{count}} personen"
+      "persons_many": "{{count}} personen",
+      "mesRepas": "Mijn maaltijden"
     },
     "recipe": {
       "stepsOffline": "De stappen van dit recept staan nog niet op uw telefoon. Maak verbinding met internet en probeer het opnieuw.",

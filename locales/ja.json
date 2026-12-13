@@ -1655,7 +1655,8 @@
       "unsuitableConfirm_other": "{{count}}食がアレルギーや食事制限に合わなくなりました。その材料がリストに追加されます。",
       "persons_one": "{{count}}人分",
       "persons_many": "{{count}}人分",
-      "persons_other": "{{count}}人分"
+      "persons_other": "{{count}}人分",
+      "mesRepas": "私の食事"
     },
     "recipe": {
       "stepsOffline": "このレシピの手順はまだお使いの端末にありません。インターネットに接続してから、もう一度お試しください。",
