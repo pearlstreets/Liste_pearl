@@ -23,6 +23,7 @@ import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import WeekPanel from './muscu/WeekPanel';
+import AnnulerToast from './muscu/AnnulerToast';
 import ExerciseDetail from './muscu/ExerciseDetail';
 import BarreDemander from './demander/BarreDemander';
 import SelecteurPersonne from './personnes/SelecteurPersonne';
@@ -314,6 +315,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
           p={p}
           personnes={personnes}
         />
+        <AnnulerToast bottom={tabH || 0} />
       </View>
     );
   }
@@ -418,6 +420,8 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
       </Sheet>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
+      {/* « Programme recréé · Annuler » (et autres changements réversibles du programme). */}
+      {!workout && !surMesure ? <AnnulerToast bottom={tabH || 0} /> : null}
       {workout ? (
         <View style={StyleSheet.absoluteFill}>
           <WorkoutDiffere onClose={() => setWorkout(false)} />
