@@ -104,7 +104,7 @@ export default function FeuillePartage({ t, mode, onFermer, onRetour, partageabl
   const accepted = (granted && Array.isArray(granted.accepted)) ? granted.accepted : [];
   const pending = (granted && Array.isArray(granted.pending)) ? granted.pending : [];
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TeteFeuille t={t} titre={t('profile.listShares', 'Partage de listes')} onFermer={onFermer} />
       <ScrollView style={{ maxHeight: Math.max(320, height * 0.68) }} keyboardShouldPersistTaps="handled">
         {partageable && (

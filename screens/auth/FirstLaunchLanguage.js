@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, TouchableOpacity, FlatList } from "react-native";
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, SERIF, TAILLES } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -13,6 +14,8 @@ import { LANGUAGES } from "../../lib/constants";
 export default function FirstLaunchLanguage({ onDone }) {
   const { t: tFL, i18n: i18nFL } = useTranslation();
   const [selected, setSelected] = React.useState(i18nFL.language || 'fr');
+  // Bord à bord : la dernière langue reste au-dessus de la barre de navigation (3 boutons ou geste).
+  const insetsFL = useSafeAreaInsets();
   const choose = async (code) => {
     setSelected(code);
     try { await i18nFL.changeLanguage(code); await AsyncStorage.setItem('APP_LANGUAGE', code); } catch (_) {}
@@ -20,7 +23,7 @@ export default function FirstLaunchLanguage({ onDone }) {
   };
   return (
     <View style={{ flex: 1, backgroundColor: THEME.bg }}>
-      <View style={{ alignItems: 'center', paddingTop: 90, paddingBottom: 24, paddingHorizontal: TAILLES.marge }}>
+      <View style={{ alignItems: 'center', paddingTop: Math.max(90, insetsFL.top + 24), paddingBottom: 24, paddingHorizontal: TAILLES.marge }}>
         <View style={{ width: 72, height: 72, flexShrink: 0, borderRadius: 24, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
           <Ionicons name="language" size={34} color={THEME.ink} />
         </View>
@@ -33,7 +36,7 @@ export default function FirstLaunchLanguage({ onDone }) {
       <FlatList
         data={LANGUAGES}
         keyExtractor={(i) => i.code}
-        contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: 32 + insetsFL.bottom }}
         renderItem={({ item }) => (
           <TouchableOpacity
             onPress={() => choose(item.code)}
