@@ -375,3 +375,33 @@ export function dureesEtapes(recette, etapes, etapesFr) {
     }
   });
 }
+
+/* ------------------------- ingrédients aimés ou évités ------------------------- */
+
+/** Ingrédients écartés du profil (profile.excludedIngredients) hors `allergies` : anciens « à éviter ». */
+export function exclusHorsAllergies(profile, allergies) {
+  const ex = estObjet(profile) ? arr(profile.excludedIngredients) : [];
+  const sauf = new Set(arr(allergies));
+  return ex.filter((k, i) => typeof k === 'string' && k && !sauf.has(k) && ex.indexOf(k) === i);
+}
+
+/**
+ * Lignes de la section unique : préférences du moteur ([{ key, niveau }]), puis (tout le foyer seulement) les
+ * écartés du profil en « Jamais » (exclu: true, ils l'emportent sur un niveau plus doux), puis l'ingrédient en
+ * cours de choix (niveau null). Jamais de doublon.
+ */
+export function lignesFusionnees(prefs, exclus, enCours, foyer) {
+  const out = arr(prefs)
+    .filter((p) => estObjet(p) && typeof p.key === 'string')
+    .map((p) => ({ ...p }));
+  if (foyer)
+    for (const key of arr(exclus)) {
+      const p = out.find((x) => x.key === key);
+      if (p) {
+        p.niveau = 'jamais';
+        p.exclu = true;
+      } else out.push({ key, niveau: 'jamais', exclu: true });
+    }
+  if (enCours && !out.some((x) => x.key === enCours)) out.push({ key: enCours, niveau: null });
+  return out;
+}

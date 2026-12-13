@@ -695,6 +695,10 @@ export const DietSection = memo(function DietSection({
       {part('time') ? (
         <>
           <Text style={s.label}>{t('diet.maxTime')}</Text>
+          {/* à ne pas confondre avec « Repas rapides en semaine » (préférence du lundi au vendredi) */}
+          <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>
+            {t('fix3.tempsMaxAide', 'Tous les jours : aucune recette plus longue n’est proposée.')}
+          </TexteEquilibre>
           <View style={s.wrap}>
             {TIMES.map((m) => (
               <Chip
@@ -712,14 +716,15 @@ export const DietSection = memo(function DietSection({
 });
 
 // Icônes des appareils (Ionicons), même ordre que EQUIPMENT.
+// Pas de pictogramme d'appareil dans Ionicons : le geste ou l'effet le plus parlant de chacun.
 export const EQUIPMENT_ICONS = {
-  'micro-ondes': 'tv-outline',
-  four: 'flame-outline',
-  plaques: 'grid-outline',
-  friteuse: 'basket-outline',
+  'micro-ondes': 'timer-outline', // minuterie du micro-ondes
+  four: 'thermometer-outline', // température du four
+  plaques: 'flame-outline', // feu de cuisson
+  friteuse: 'fast-food-outline', // frites
   mixeur: 'beaker-outline',
   'robot-cuiseur': 'cog-outline',
-  'air-fryer': 'cube-outline',
+  'air-fryer': 'aperture-outline', // air chaud brassé (hélice)
 };
 
 // Équipement de la cuisine : grille d'appareils cochables (profile.equipment). Tant que rien n'est réglé
@@ -833,6 +838,9 @@ export const QuickPicker = memo(function QuickPicker({ profile, onChange }) {
   return (
     <View>
       <Text style={s.label}>{t('prefs.quick')}</Text>
+      <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>
+        {t('fix3.rapideAide', 'Du lundi au vendredi, de préférence. Le week-end reste libre.')}
+      </TexteEquilibre>
       <View style={s.wrap}>
         {QUICK_CHOICES.map((m) => (
           <Chip

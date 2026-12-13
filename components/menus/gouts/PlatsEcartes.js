@@ -90,7 +90,7 @@ export default memo(PlatsEcartes);
 
 const s = creerStyles(() => ({
   // message vide centré verticalement dans la page des réglages
-  vide: { minHeight: 360, justifyContent: 'center' },
+  vide: { flex: 1, minHeight: 360, justifyContent: 'center' },
   intro: { fontSize: 15, color: T.muted, lineHeight: 21, marginBottom: 8 },
   ligne: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   sep: { borderBottomWidth: 1, borderBottomColor: T.border },
