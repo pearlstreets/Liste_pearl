@@ -10,6 +10,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../ui/IoniconsSens';
 import {
   emptyDraft,
@@ -40,6 +41,8 @@ const IMPORT_MSG = {
 export default function RecipeEditScreen({ id, onClose }) {
   const t = useT();
   const m = useMenus();
+  // La page commence sous la barre d'état (insets.top) : décalage à donner au calcul du clavier.
+  const insets = useSafeAreaInsets();
   const existing = id ? m.recipeById.get(id) : null;
   const tr = (k, o) => t(`myRecipes.${k}`, o);
   const [draft, setDraft] = useState(() =>
@@ -122,7 +125,8 @@ export default function RecipeEditScreen({ id, onClose }) {
   return (
     <KeyboardAvoidingView
       style={{ flex: 1, backgroundColor: T.bg }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={insets.top}
     >
       <View style={s.head}>
         <RoundIcon name="chevron-back" onPress={close} label={t('common.back')} />

@@ -127,7 +127,11 @@ export default function AjoutPersonne({ p, onClose }) {
 
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <KeyboardAvoidingView style={s.fond} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* Fenêtre sous la barre d'état (statusBarTranslucent) : la feuille ne monte jamais sous l'heure ou l'encoche. */}
+      <KeyboardAvoidingView
+        style={[s.fond, { paddingTop: insets.top + 8 }]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
         <TouchableOpacity
           style={s.voile}
           activeOpacity={1}

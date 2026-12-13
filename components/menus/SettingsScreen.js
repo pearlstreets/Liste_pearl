@@ -1,7 +1,7 @@
 // Réglages des menus en 5 rubriques (Mon foyer, Rappels, Proches et partage, Compte et synchro, Zone dangereuse) :
 // la page d'accueil liste les rubriques, chacune s'ouvre en une touche. Tout est enregistré à chaque changement.
-import React, { useCallback, useEffect, useState } from 'react';
-import { View, ScrollView, BackHandler } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { View, ScrollView, BackHandler, Platform } from 'react-native';
 import { T, SERIF, TAILLES, TYPO, ESPACE } from './theme';
 import { SectionTitle, GhostButton, PrimaryButton, LigneInfo, Carte, EnTete } from './ui';
 import Questionnaire from './Questionnaire';
@@ -14,6 +14,7 @@ import ReinitPersonnes from './personnes/ReinitPersonne';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
+import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useEnseigneFavorite, EnseigneFavoriteSheet } from './courses/EnseigneFavorite';
@@ -67,6 +68,9 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
   const [sync, setSync] = useState(null);
   const [enseigneFav, chooseEnseigne] = useEnseigneFavorite();
   const [choixEnseigne, setChoixEnseigne] = useState(false);
+  // Android (bord à bord, la fenêtre ne rétrécit pas) : la page remonte au-dessus du clavier (budget, prénoms).
+  const racine = useRef(null);
+  const leveeClavier = useKeyboardLift(racine, Platform.OS === 'android' && !quest);
   useEffect(() => {
     let vivant = true;
     const lire = () =>
@@ -194,7 +198,7 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: T.bg }}>
+    <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
       <View style={s.head}>
         <EnTete
           titre={rubrique ? libelleRubrique(t, rubrique) : t('settings.title')}
