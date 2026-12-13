@@ -44,6 +44,7 @@ import {
   SEGMENTS_MENUS,
   destinationSegmentMenus,
   allerA,
+  ongletDOrigine,
 } from '../../app/onglets';
 
 // Menus = les recettes seulement : Ma semaine (ouverte directement, sans l'ancien Accueil) et Recettes. Muscu a
@@ -71,9 +72,22 @@ function Inner({ navigation, route }) {
   // Focus lu par l'écouteur d'événement (un ancien segment 'today' ne bascule vers Muscu que si Menus est affiché).
   const focusedRef = useRef(focused);
   focusedRef.current = focused;
+  // Segment affiché, lu au moment où une recette est demandée d'un autre onglet (rendu à sa fermeture).
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
 
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
+  // Fiche ouverte depuis un autre onglet (recherche, lien, notification) : la fermer ramène à cet onglet,
+  // Menus retrouvant le segment qu'il affichait avant.
+  const fermerVersOrigine = useCallback(
+    (fiche) => {
+      setStack((s) => s.slice(0, -1));
+      if (fiche.segment) setTab(fiche.segment);
+      allerA(navigation, fiche.origine);
+    },
+    [navigation]
+  );
 
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
   const openCook = useCallback((id, persons) => push({ type: 'cook', id, persons }), [push]);
@@ -136,6 +150,7 @@ function Inner({ navigation, route }) {
   // Recette : Recettes, fiche ouverte par-dessus. Exercice : onglet Muscu du bas (Muscu a son propre onglet),
   // fiche de l'exercice demandée par les paramètres de sa route ({ exo, n }).
   const ficheGardee = useRef(0);
+  const ici = (route && route.name) || 'menus';
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
     const idRecette = (id) => {
@@ -146,7 +161,9 @@ function Inner({ navigation, route }) {
       const str = String(id);
       return recipeById.has(str) ? str : null;
     };
-    const ouvrir = () => {
+    // depuisEvenement : demande reçue Menus déjà monté ; s'il était affiché, la fiche s'ouvre sur place
+    // (focusedRef n'a pas encore vu le navigate de la demande, toujours synchrone avant l'événement).
+    const ouvrir = (depuisEvenement) => {
       const f = prendreFiche();
       if (f && f.type === 'exercice') {
         ficheGardee.current = Date.now() + 1500;
@@ -161,18 +178,27 @@ function Inner({ navigation, route }) {
       const id = idRecette(f ? f.id : prendreRecetteAOuvrir());
       if (id === null) return;
       ficheGardee.current = Date.now() + 1500;
+      let origine = null;
+      if (!(depuisEvenement && focusedRef.current)) {
+        try {
+          origine = ongletDOrigine(navigation.getState(), ici);
+        } catch {
+          origine = null;
+        }
+      }
+      const segment = tabRef.current;
       setDiscoverGroup(null);
       setTab('discover');
-      setStack([{ type: 'recipe', id }]);
+      setStack([origine ? { type: 'recipe', id, origine, segment } : { type: 'recipe', id }]);
     };
-    ouvrir();
-    const fin = surFicheDemandee(ouvrir);
-    const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, ouvrir);
+    ouvrir(false);
+    const fin = surFicheDemandee(() => ouvrir(true));
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, () => ouvrir(true));
     return () => {
       fin();
       sub.remove();
     };
-  }, [ready, onboarded, recipeById, navigation]);
+  }, [ready, onboarded, recipeById, navigation, ici]);
 
   // Séance de muscu en cours au lancement : l'onglet Muscu du bas s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
@@ -237,7 +263,9 @@ function Inner({ navigation, route }) {
     if (!focused) return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (stack.length) {
-        pop();
+        const dessus = stack[stack.length - 1];
+        if (dessus && dessus.origine) fermerVersOrigine(dessus);
+        else pop();
         return true;
       }
       if (tab !== home) {
@@ -247,7 +275,7 @@ function Inner({ navigation, route }) {
       return false;
     });
     return () => sub.remove();
-  }, [focused, stack.length, tab, pop, home]);
+  }, [focused, stack, tab, pop, home, fermerVersOrigine]);
 
   // En-tête : les deux onglets (Ma semaine, Recettes) sur toute la largeur. Les réglages sont dans le menu « ⋯ » de Ma semaine.
   // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
@@ -356,7 +384,7 @@ function Inner({ navigation, route }) {
               key={`${top.id}|${top.mealKey || ''}`}
               id={top.id}
               mealKey={top.mealKey}
-              onClose={pop}
+              onClose={top.origine ? () => fermerVersOrigine(top) : pop}
               onCook={openCook}
               onEdit={openEdit}
               onOpenRecipe={(rid) => openRecipe(rid)}

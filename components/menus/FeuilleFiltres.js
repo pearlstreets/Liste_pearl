@@ -1,12 +1,13 @@
 // Feuille « Filtres » de l'écran Recettes : toutes les anciennes rangées de puces (catégories, repères santé,
 // envies, cuisines du monde, « Adapté à mon profil ») réunies, appliquées tout de suite, avec le nombre de
-// résultats, « Effacer » et « Voir les recettes ». Aucun filtre retiré, aucun tri ajouté.
+// résultats, « Effacer » et « Voir les recettes ». Aucun filtre retiré, aucun tri ajouté. Fermeture : croix de
+// l'en-tête, « Voir les résultats », toucher le voile ou la poignée, glisser la poignée vers le bas.
 import React, { memo } from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { CUISINES, visibleGroups } from '../../lib/menus';
 import { basculer, compterFiltres } from '../../lib/menus/filtresRecettes';
 import { T } from './theme';
-import { Chip, PrimaryButton, GhostButton } from './ui';
+import { Chip, PrimaryButton, GhostButton, RoundIcon } from './ui';
 import { Sheet } from './Sheets';
 import useT from './useT';
 import { creerStyles } from '../ui/apparence';
@@ -47,20 +48,26 @@ export default memo(function FeuilleFiltres({
   const tags = Array.isArray(f.tags) ? f.tags : [];
   const set = (kind, value) => onChange(basculer(f, kind, value));
   const n = compterFiltres(f);
+  // Liste des puces bornée : la feuille ne couvre jamais tout l'écran, le voile reste visible au-dessus
+  // (touché, il ferme) et la poignée ne se colle pas sous l'en-tête de Menus.
+  const hauteurMax = Math.max(220, Math.round(useWindowDimensions().height * 0.45));
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
       <View style={s.tete}>
-        <Text style={s.grand} accessibilityRole="header">
-          {t('discover.filters.title', 'Filtres')}
-        </Text>
-        {typeof total === 'number' ? (
-          <Text style={s.compte}>
-            {t('discover.filters.count', { n: total, defaultValue: 'Résultats : {{n}}' })}
+        <View style={s.teteTxt}>
+          <Text style={s.grand} accessibilityRole="header" numberOfLines={1}>
+            {t('discover.filters.title', 'Filtres')}
           </Text>
-        ) : null}
+          {typeof total === 'number' ? (
+            <Text style={s.compte} numberOfLines={1}>
+              {t('discover.filters.count', { n: total, defaultValue: 'Résultats : {{n}}' })}
+            </Text>
+          ) : null}
+        </View>
+        <RoundIcon name="close" onPress={onClose} label={t('common.close')} size={36} bg={T.subtle} />
       </View>
       <ScrollView
-        style={s.defile}
+        style={[s.defile, { maxHeight: hauteurMax }]}
         contentContainerStyle={{ paddingBottom: 8 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -144,12 +151,13 @@ export default memo(function FeuilleFiltres({
 const s = creerStyles(() => ({
   tete: {
     flexDirection: 'row',
-    alignItems: 'baseline',
+    alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 4,
   },
-  grand: { fontSize: 20, fontWeight: '700', color: T.ink },
-  compte: { fontSize: 14, fontWeight: '600', color: T.muted, marginLeft: 12 },
+  teteTxt: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'baseline', marginRight: 12 },
+  grand: { flexShrink: 0, fontSize: 20, fontWeight: '700', color: T.ink },
+  compte: { flexShrink: 1, fontSize: 14, fontWeight: '600', color: T.muted, marginLeft: 12 },
   defile: { flexGrow: 0, flexShrink: 1 },
   section: { marginTop: 12 },
   titre: { fontSize: 15, fontWeight: '600', color: T.ink, marginBottom: 8 },

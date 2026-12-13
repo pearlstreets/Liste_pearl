@@ -110,6 +110,25 @@ export function destinationSegmentMenus(x) {
   return null;
 }
 
+/**
+ * Onglet d'où vient une demande (recherche globale, lien, notification) qui ouvre l'onglet `ici` : l'onglet
+ * affiché s'il est autre que `ici`, sinon le dernier autre onglet de l'historique (backBehavior="history").
+ * `state` = navigation.getState() du navigateur d'onglets. null si rien de sûr. Ne lève jamais.
+ */
+export function ongletDOrigine(state, ici) {
+  if (!state || !Array.isArray(state.routes)) return null;
+  const courant = state.routes[state.index];
+  if (courant && typeof courant.name === 'string' && courant.name !== ici) return courant.name;
+  const historique = Array.isArray(state.history) ? state.history : [];
+  for (let i = historique.length - 1; i >= 0; i -= 1) {
+    const e = historique[i];
+    if (!e || e.type !== 'route') continue;
+    const r = state.routes.find((x) => x && x.key === e.key);
+    if (r && typeof r.name === 'string' && r.name !== ici) return r.name;
+  }
+  return null;
+}
+
 /** navigation.navigate tolérant aux anciens noms d'onglet. Ne lève jamais. */
 export function allerA(navigation, nom, params) {
   try {
