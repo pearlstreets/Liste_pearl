@@ -244,6 +244,27 @@ export function nettoyerPeremptions(v, now = Date.now()) {
   return out;
 }
 
+/** Date 'AAAA-MM-JJ' d'une péremption du frigo (texte 'AAAA-MM-JJ…' ou millisecondes), null sinon. */
+export function jourPeremption(x) {
+  if (typeof x === 'string' && dateDe(x.slice(0, 10))) return x.slice(0, 10);
+  if (typeof x === 'number' && Number.isFinite(x) && x > 0) return jourISO(x);
+  return null;
+}
+
+/**
+ * Dates « à consommer avant » réunies : celles du frigo (détails { <clé>: { expires } }, la source commune
+ * avec le générateur) gagnent ; les anciennes dates de l'anti-gaspi complètent (aucune perdue).
+ */
+export function peremptionsReunies(details, anciennes, now = Date.now()) {
+  const out = { ...nettoyerPeremptions(anciennes, now) };
+  if (estObjet(details))
+    for (const [k, d] of Object.entries(details)) {
+      const j = estObjet(d) ? jourPeremption(d.expires) : null;
+      if (k && j) out[k] = j;
+    }
+  return nettoyerPeremptions(out, now);
+}
+
 /**
  * Produits du frigo à utiliser vite : date dans [aujourd'hui, aujourd'hui + jours].
  * -> [{ key, date, dans }] trié par date (puis clé).

@@ -376,21 +376,29 @@ export default function WeekScreen({
   // « Ce que j'ai déjà » (frigo du foyer) : reconnu même écrit autrement (pluriel, accents, ingrédient libre).
   const [chezVousOpen, setChezVousOpen] = useState(false);
   const [aAcheterOpen, setAAcheterOpen] = useState(false);
-  // Même source que Courses : frigo « Cette semaine » et « Toujours » du foyer (m.chezVous).
-  const chezVousCles = Array.isArray(m.chezVous) ? m.chezVous : m.fridge;
+  // Cartes repas : aliments du frigo seulement (les basiques « Toujours », sel ou huile, ne sont pas signalés).
   const fridgeTest = useMemo(
+    () => testeurFrigo(m.fridge, (k) => texts.ingredientName(k)),
+    [m.fridge, texts]
+  );
+  // Courses : même source que l'écran Courses, frigo « Cette semaine » et « Toujours » du foyer (m.chezVous).
+  const chezVousCles = Array.isArray(m.chezVous) ? m.chezVous : m.fridge;
+  const coursesTest = useMemo(
     () => testeurFrigo(chezVousCles, (k) => texts.ingredientName(k)),
     [chezVousCles, texts]
   );
   // Courses de la semaine : ce qui est déjà chez vous n'est pas ajouté à la liste (proposé à part, décoché).
   // total = prix de « À acheter » seulement, le même que l'écran Courses (budget affiché plus bas).
   const partage = useMemo(
-    () => resumeCourses(m.activeLines, fridgeTest),
-    [m.activeLines, fridgeTest]
+    () => resumeCourses(m.activeLines, coursesTest),
+    [m.activeLines, coursesTest]
   );
   const activeLines = partage.aAcheter;
   // Anti-gaspi : produits à utiliser vite (bandeau d'une ligne), feuille des recettes et des dates.
-  const antiGaspi = useAntiGaspi(m.fridge, texts);
+  const antiGaspi = useAntiGaspi(m.fridge, texts, {
+    details: m.fridgeDetails,
+    poserDetail: m.setFridgeDetail,
+  });
   const [antiGaspiOpen, setAntiGaspiOpen] = useState(false);
   // « Pourquoi : … » sous les plats du jour affiché (moteur de goûts), calculé hors du rendu.
   const [raisons, setRaisons] = useState({});
