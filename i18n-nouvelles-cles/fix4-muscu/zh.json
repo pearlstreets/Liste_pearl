@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "查看该肌肉的恢复情况",
+      "mp_undoCmd_duree": "训练已设为 {{n}} 分钟",
+      "mp_undoCmd_materiel": "今日训练已按此器械调整",
+      "mp_undoCmd_sans": "本周暂不训练的肌肉",
+      "mp_undoCmd_plus": "已添加重点肌肉"
+    },
+    "suivi": {
+      "kcalVide": "此期间未记录任何餐食。",
+      "noterRepas": "记录一餐"
+    }
+  }
+}

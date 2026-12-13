@@ -10,6 +10,7 @@ import React, {
   useEffect,
   useRef,
 } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -17,6 +18,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  InteractionManager,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -29,7 +31,6 @@ import {
   eligibleCatalog,
   catalogActive,
   idFromRow,
-  norm,
   formatEur,
   PLENTY_VEG,
   genHealthAsync,
@@ -43,15 +44,19 @@ import {
   pucesActives,
   retirerPuce,
   filtrerHistorique,
+  affinerResultats,
 } from '../../lib/menus/filtresRecettes';
 import { T, TAILLES } from './theme';
-import { Chip, Field, Empty, PrimaryButton, GhostButton } from './ui';
+import { Chip, Empty, PrimaryButton, GhostButton } from './ui';
 import { listeCarnets, favorisDuCarnet } from '../../lib/menus/carnets';
 import { warningList } from './Sheets';
 import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { distinctPhotoRecipes } from '../../lib/menus/photoUrls';
 import { remoteRecipePhotoUri } from '../../lib/menus/photoManifest';
 import FeuilleFiltres, { TEMPS } from './FeuilleFiltres';
+import { DejaChezVousCarte, DejaChezVousFeuille } from './DejaChezVous';
+import { clesChezVous } from '../../lib/menus/dejaChezVous';
+import { calculerPrixCatalogue, prixCatalogueEnMemoire } from '../../lib/menus/prixCatalogue';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
@@ -292,7 +297,7 @@ export default function DiscoverScreen({
   // temps maximal, plein de légumes), une cuisine du monde. Sélection ouverte depuis l'accueil : liste déjà
   // filtrée sur ce groupe.
   const [filtres, setFiltres] = useState(() => filtresInitiaux(initialGroup));
-  const { group, tags, balanced, maxTime, plentyVeg, cuisine } = filtres;
+  const { group, tags, balanced, maxTime, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri } = filtres;
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const puces = useMemo(() => pucesActives(filtres), [filtres]);
   // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty), à côté du bouton Filtres.
@@ -301,20 +306,54 @@ export default function DiscoverScreen({
     setFiltres(filtresInitiaux(null));
     setEasy(false);
   }, []);
+  // Le tri choisi reste tant que l'on est sur Recettes (sélection, onglet) : seul « Effacer les filtres »
+  // ou la croix de sa puce le remet à « Pertinence ».
   const ouvrirGroupe = useCallback(
     (g) => {
-      setFiltres({ ...filtresInitiaux(null), group: g });
+      setFiltres((f) => ({ ...filtresInitiaux(null), group: g, tri: f.tri }));
       setEasy(false);
       setMode('ideas');
     },
     []
   );
-  // Vue d'Idées (De saison, Dans mon frigo) ou Cuisine en lot (son écran).
+  // Changement d'onglet (Idées, Favoris, Mes recettes, Historique) : filtres et recherche repartent de zéro,
+  // pour que chaque onglet montre tout (Favoris : tous les favoris).
+  const changerMode = useCallback(
+    (x) => {
+      if (x !== mode) {
+        setFiltres((f) => ({ ...filtresInitiaux(null), tri: f.tri }));
+        setEasy(false);
+        setQ('');
+      }
+      setMode(x);
+    },
+    [mode]
+  );
+  // « Dans mon frigo » : même feuille que « Ce que j'ai déjà » (garde-manger réuni), puis ses recettes.
+  const [frigoOuvert, setFrigoOuvert] = useState(false);
+  // Autre onglet du bas touché : les feuilles se ferment (pas de feuille oubliée au retour).
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (focused) return;
+    setAddRecipe(null);
+    setFiltresOuverts(false);
+    setFrigoOuvert(false);
+  }, [focused]);
+  const activeLinesMenus = m.activeLines;
+  // Carte du garde-manger : tout ce qui est chez vous (« Cette semaine » et « Toujours »), comme Ma semaine.
+  const pantryProfil = profile && Array.isArray(profile.pantry) ? profile.pantry : null;
+  const toutChezVous = useMemo(() => clesChezVous(fridge, pantryProfil), [fridge, pantryProfil]);
+  const menuKeysFrigo = useMemo(
+    () => (Array.isArray(activeLinesMenus) ? activeLinesMenus.map((l) => l.key) : []),
+    [activeLinesMenus]
+  );
+  // Vue d'Idées (De saison) ou Cuisine en lot (son écran).
   const ouvrirCarte = useCallback(
     (x) => {
       if (x === 'batch') {
         if (onOpenBatch) onOpenBatch();
-      } else setMode(x);
+      } else if (x === 'fridge') setFrigoOuvert(true);
+      else setMode(x);
     },
     [onOpenBatch]
   );
@@ -341,27 +380,28 @@ export default function DiscoverScreen({
       listRef.current.scrollToOffset({ offset: 0, animated: false });
       offsetRef.current = 0;
     }
-  }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine]);
+  }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri]);
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
   const [mine, setMine] = useState(true);
-  const [fq, setFq] = useState('');
   const [useUp, setUseUp] = useState([]);
 
   // Ses propres recettes restent toujours visibles : leurs tags sont inconnus, l'écran avertit.
   // Catalogue complet : la partie écrite à la main (objets) et les cases admises (masque), jamais 12 000 objets.
   const base = useMemo(() => {
     if (mode === 'myRecipes') return { legacy: myRecipes, allowed: null };
+    // Favoris : tous, même ceux hors du profil actuel (un favori n'est jamais caché).
+    const tout = !mine || mode === 'favorites';
     if (useCat) {
-      if (!mine) return { legacy: undefined, allowed: null };
+      if (tout) return { legacy: undefined, allowed: null };
       const el = eligibleCatalog(catalog, ingredients, profile);
       return {
         legacy: [...el.legacyAll, ...myRecipes.filter((r) => !el.legacyAllIds.has(r.id))],
         allowed: el.gen.all,
       };
     }
-    if (!mine) return { legacy: recipes, allowed: null };
+    if (tout) return { legacy: recipes, allowed: null };
     const all = eligibleRecipes({ recipes, ingredients, profile }).all;
     const vus = new Set(all.map((r) => r.id));
     return { legacy: [...all, ...myRecipes.filter((r) => !vus.has(r.id))], allowed: null };
@@ -396,6 +436,89 @@ export default function DiscoverScreen({
     };
   }, [useCat, tl]);
 
+  // Prix par portion, temps et protéines de chaque case du catalogue (colonnes déjà en mémoire) : filtre
+  // « Budget par portion » et tris. Recettes écrites à la main : coût estimé pour une personne.
+  // Tri par prix et budget par portion : le prix exact affiché sur les cartes (convives du foyer, placard
+  // exclu), calculé par tranches en arrière-plan puis gardé ; en attendant, l'arrondi au dixième de la colonne.
+  const persFoyer = useMemo(() => personsFor(profile, null, null), [profile]);
+  const prixVoulu = useCat && (tri === 'prix' || maxCost > 0);
+  const [prixCalc, setPrixCalc] = useState(null);
+  const prixExacts = prixVoulu
+    ? prixCatalogueEnMemoire(ingredients, persFoyer, pantryProfil) ||
+      (prixCalc && prixCalc.ingredients === ingredients && prixCalc.pers === persFoyer && prixCalc.pantry === pantryProfil
+        ? prixCalc.prix
+        : null)
+    : null;
+  const prixManquent = prixVoulu && !prixExacts;
+  // Pendant un recalcul (foyer ou placard changé), les derniers prix exacts restent utilisés : l'ordre ne
+  // repasse pas par l'arrondi au dixième puis ne saute pas une seconde fois.
+  const prixAffiches =
+    prixExacts || (prixVoulu && prixCalc && prixCalc.ingredients === ingredients ? prixCalc.prix : null);
+  // Tri « Prix » choisi avant le premier calcul : l'ordre précédent reste affiché jusqu'aux prix exacts,
+  // puis la liste passe une seule fois à l'ordre par prix (jamais d'ordre provisoire sur l'arrondi).
+  const [triAvant, setTriAvant] = useState(tri);
+  const triEffectif = tri === 'prix' && prixVoulu && !prixAffiches ? triAvant : tri;
+  useEffect(() => {
+    if (triEffectif !== triAvant) setTriAvant(triEffectif);
+  }, [triEffectif, triAvant]);
+  useEffect(() => {
+    if (!prixManquent) return undefined;
+    let off = false;
+    let tache = null;
+    calculerPrixCatalogue({
+      ingredients,
+      persons: persFoyer,
+      pantry: pantryProfil,
+      // chaque tranche attend la fin des gestes et animations en cours, puis laisse passer une image
+      yieldFn: () =>
+        new Promise((r) => {
+          tache = InteractionManager.runAfterInteractions(() => setTimeout(r, 0));
+        }),
+      cancelled: () => off,
+    })
+      .then((prix) => {
+        if (!off && prix) setPrixCalc({ prix, ingredients, pers: persFoyer, pantry: pantryProfil });
+      })
+      .catch(() => {});
+    return () => {
+      off = true;
+      if (tache && typeof tache.cancel === 'function') tache.cancel();
+    };
+  }, [prixManquent, ingredients, persFoyer, pantryProfil]);
+  const cols = useMemo(() => {
+    if (!useCat || !catalog || typeof catalog.column !== 'function') return null;
+    try {
+      return {
+        cost: catalog.column('cost'),
+        time: catalog.column('time'),
+        prot: catalog.column('prot'),
+        prix: prixAffiches,
+      };
+    } catch {
+      return null;
+    }
+  }, [useCat, catalog, prixAffiches]);
+  const coutRecette = m.costOf;
+  const infoLegacy = useCallback(
+    (r) => {
+      let cout = 0;
+      try {
+        // même prix que la carte : par personne, pour les convives du foyer
+        const c = coutRecette ? coutRecette(r, persFoyer) : null;
+        cout = c && c.perPerson > 0 ? c.perPerson : 0;
+      } catch {
+        cout = 0;
+      }
+      return {
+        cout,
+        temps: Number(r.timeMin) || 0,
+        prot: Number(r.protein) || 0,
+        kcal: Number(r.kcal) || 0,
+      };
+    },
+    [coutRecette, persFoyer]
+  );
+
   const results = useMemo(() => {
     if (mode === 'fridge' || mode === 'history') return null;
     const opts = {
@@ -411,6 +534,8 @@ export default function DiscoverScreen({
         balanced: balanced || undefined,
         minVeg: plentyVeg ? PLENTY_VEG : undefined,
         cuisine: cuisine || undefined,
+        maxKcal: maxKcal || undefined,
+        minProtein: minProtein || undefined,
       },
       titleOf: (r) => texts.recipeTitle(r.id),
       ingredientNameOf: (k) => texts.ingredientName(k),
@@ -426,13 +551,27 @@ export default function DiscoverScreen({
           shuffleSeed: seed,
           diversify: true,
         });
-        return { total: r.total, refs: Array.from(r.refs), legacy: r.legacy };
+        const refs = affinerResultats(
+          r.refs,
+          r.legacy,
+          { maxCost, maxKcal, minProtein, tri: triEffectif },
+          cols,
+          infoLegacy
+        );
+        return { total: refs.length, refs: Array.from(refs), legacy: r.legacy };
       } catch {
         /* repli : recettes écrites à la main seules */
       }
     }
     const list = searchRecipes(base.legacy || recipes, opts);
-    return { total: list.length, refs: list.map((_, i) => -(i + 1)), legacy: list };
+    const refs = affinerResultats(
+      list.map((_, i) => -(i + 1)),
+      list,
+      { maxCost, maxKcal, minProtein, tri: triEffectif },
+      null,
+      infoLegacy
+    );
+    return { total: refs.length, refs: Array.from(refs), legacy: list };
   }, [
     mode,
     base,
@@ -444,6 +583,12 @@ export default function DiscoverScreen({
     easy,
     plentyVeg,
     cuisine,
+    maxCost,
+    maxKcal,
+    minProtein,
+    triEffectif,
+    cols,
+    infoLegacy,
     favFiltre,
     month,
     texts,
@@ -471,6 +616,10 @@ export default function DiscoverScreen({
       easy,
       plentyVeg,
       cuisine,
+      maxCost,
+      maxKcal,
+      minProtein,
+      tri,
       month,
       texts,
       useCat,
@@ -541,26 +690,6 @@ export default function DiscoverScreen({
     [m, profile]
   );
 
-  const pickable = useMemo(() => {
-    if (mode !== 'fridge') return [];
-    const n = norm(fq);
-    const out = [];
-    for (const key of Object.keys(ingredients)) {
-      const ing = ingredients[key];
-      if (ing.pantry || fridge.includes(key)) continue;
-      const name = texts.ingredientName(key);
-      if (n && !norm(name).includes(n)) continue;
-      out.push({ key, name, emoji: ing.emoji });
-      if (out.length >= 40) break;
-    }
-    return out;
-  }, [mode, fq, ingredients, texts, fridge]);
-
-  const toggleFridge = useCallback(
-    (key) => m.setFridge(fridge.includes(key) ? fridge.filter((k) => k !== key) : [...fridge, key]),
-    [m, fridge]
-  );
-
   // Ligne d'infos d'une recette, calculee une fois par recette tant que foyer, langue et prix ne changent pas
   // (le defilement et un coeur coche ne refont pas le calcul du cout de chaque ligne visible).
   const { costOf, warningOf, conflictOf, toggleFav } = m;
@@ -585,10 +714,12 @@ export default function DiscoverScreen({
 
   // Rangées de suggestions d'Idées : seulement sans recherche ni filtre. Chaque thème tire quelques positions
   // dans ses résultats (mélange stable de la journée), une recette n'apparaît que dans une rangée,
-  // et seules ces quelques dizaines de recettes deviennent des objets.
+  // et seules ces quelques dizaines de recettes deviennent des objets. Un filtre de la feuille (prix, protéines,
+  // kcal, tri…) compte aussi : les résultats filtrés passent alors en premier, sans les sélections.
   const noFilter =
     mode === 'ideas' &&
     !dq &&
+    puces.length === 0 &&
     !group &&
     tags.length === 0 &&
     !balanced &&
@@ -870,7 +1001,7 @@ export default function DiscoverScreen({
           icon={MODE_ICON[x]}
           label={t(`discover.modes.${x}`)}
           on={mode === x || (x === 'ideas' && sousIdees)}
-          onPress={() => setMode(x)}
+          onPress={() => changerMode(x)}
         />
       ))}
     </ScrollView>
@@ -886,6 +1017,13 @@ export default function DiscoverScreen({
     }
     if (p.kind === 'plentyVeg') return t('discover.plentyVeg');
     if (p.kind === 'tag') return t(`tags.${p.value}`);
+    if (p.kind === 'maxCost')
+      return t('nReglages.filtres.coutMax', { montant: formatEur(p.value, lang), defaultValue: '≤ {{montant}} / portion' });
+    if (p.kind === 'maxKcal')
+      return t('nReglages.filtres.kcalMax', { n: p.value, defaultValue: '≤ {{n}} kcal' });
+    if (p.kind === 'minProtein')
+      return t('nReglages.filtres.protMin', { n: p.value, defaultValue: '≥ {{n}} g protéines' });
+    if (p.kind === 'tri') return t(`nReglages.filtres.tri.${p.value}`, p.value);
     return t(`discover.cuisines.${p.value}`);
   };
   const nFiltres = puces.length + (easy ? 1 : 0);
@@ -1064,6 +1202,7 @@ export default function DiscoverScreen({
       <View>
         {enteteSousIdees}
         <TexteEquilibre style={s.modeNote}>{t('fridge.intro')}</TexteEquilibre>
+        <DejaChezVousCarte fridge={toutChezVous} texts={texts} onOpen={() => setFrigoOuvert(true)} />
         {fridge.length ? (
           <View style={{ marginTop: 8 }}>
             <Text style={s.label}>{t('fridge.mine')}</Text>
@@ -1081,33 +1220,8 @@ export default function DiscoverScreen({
               ))}
             </View>
             <TexteEquilibre style={s.tip}>{t('fridge.starTip')}</TexteEquilibre>
-            <GhostButton
-              icon="close-circle-outline"
-              label={t('fridge.clear')}
-              onPress={() => {
-                m.setFridge([]);
-                setUseUp([]);
-              }}
-            />
           </View>
         ) : null}
-        <Text style={s.label}>{t('fridge.add')}</Text>
-        <Field
-          value={fq}
-          onChangeText={setFq}
-          placeholder={t('fridge.search')}
-          autoCorrect={false}
-        />
-        <View style={[s.wrap, { marginTop: 12 }]}>
-          {pickable.map((x) => (
-            <Chip
-              key={x.key}
-              label={x.name}
-              on={false}
-              onPress={() => toggleFridge(x.key)}
-            />
-          ))}
-        </View>
         {fridge.length ? (
           <Text style={[s.label, { marginTop: 8 }]}>{t('fridge.results')}</Text>
         ) : null}
@@ -1127,8 +1241,10 @@ export default function DiscoverScreen({
         valeur={q}
         onChangeValeur={setQ}
         icone="search"
-        placeholder={t('discover.barPlaceholder', 'Rechercher parmi +12 000 recettes')}
-        sansSuggestions={mode !== 'ideas' || !!q}
+        // court : jamais coupé par l'icône photo, sans chiffre qui contredirait le total des filtres
+        placeholder={t('fix3.rechercherRecette', 'Rechercher une recette')}
+        // filtres actifs : les résultats filtrés juste sous la barre, sans rangée de questions au-dessus
+        sansSuggestions={mode !== 'ideas' || !!q || nFiltres > 0}
         style={{ marginTop: 4 }}
       />
     </View>
@@ -1193,6 +1309,13 @@ export default function DiscoverScreen({
       {addRecipe ? (
         <AddToWeekSheet recipe={addRecipe} onClose={() => setAddRecipe(null)} />
       ) : null}
+      {frigoOuvert ? (
+        <DejaChezVousFeuille
+          menuKeys={menuKeysFrigo}
+          onClose={() => setFrigoOuvert(false)}
+          onVoirRecettes={mode === 'fridge' ? undefined : () => setMode('fridge')}
+        />
+      ) : null}
       {filtresOuverts ? (
         <FeuilleFiltres
           filtres={filtres}
@@ -1200,6 +1323,7 @@ export default function DiscoverScreen({
           mine={mine}
           onMine={setMine}
           total={results ? results.total : null}
+          lang={lang}
           onClear={effacerFiltres}
           onClose={() => setFiltresOuverts(false)}
         />

@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "保存しました。次の献立作成から反映されます"
+      },
+      "tempsMaxAide": "毎日：これより時間のかかるレシピは提案されません。",
+      "rapideAide": "できれば月曜日から金曜日。週末は自由です。",
+      "recomposerCourt": "1週間を組み直す",
+      "rechercherRecette": "レシピを検索"
+    }
+  }
+}

@@ -169,7 +169,15 @@ async function readJson(res) {
     data = await res.json();
   } catch {
     if (!res.ok) {
-      const err = new Error(`Le serveur ne répond pas correctement (HTTP ${res.status}). Veuillez réessayer.`);
+      let message = `Le serveur ne répond pas correctement (HTTP ${res.status}). Veuillez réessayer.`;
+      try {
+        // Chargé ici : `api` reste utilisable sans react-native (tests).
+        message = require('../i18n').default.t('common.serveurIllisible', {
+          status: res.status,
+          defaultValue: message,
+        });
+      } catch {}
+      const err = new Error(message);
       err.status = res.status;
       throw err;
     }

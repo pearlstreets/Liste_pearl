@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Gerecht opzijgezet",
+      "ecartes": {
+        "titre": "Gerechten die ik niet meer wil",
+        "videTitre": "Geen gerechten uitgesloten",
+        "videTexte": "Gerechten waarbij u op „Niet meer voorstellen” tikt, verschijnen hier.",
+        "intro": "Deze gerechten worden u niet meer voorgesteld. „Terugzetten” maakt ze weer mogelijk.",
+        "inconnu": "Recept niet beschikbaar",
+        "remettre": "Terugzetten",
+        "remis": "Gerecht terug in uw menu’s"
+      },
+      "ingredients": {
+        "titre": "Geliefde of vermeden ingrediënten",
+        "intro": "Geldt vanaf het volgende menu: „Nooit” sluit gerechten met dit ingrediënt uit.",
+        "foyer": "Heel het huishouden",
+        "chercher": "Ingrediënt toevoegen",
+        "rien": "Nog geen ingrediënt ingesteld.",
+        "retirer": "Verwijderen",
+        "adore": "Vind ik heerlijk",
+        "evite": "Vermijd ik",
+        "jamais": "Nooit"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Elke week",
+      "chaqueSemaineAide": "Dezelfde gasten voor deze maaltijd in de volgende weken"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Meer eiwitten eten"
+      }
+    }
+  }
+}

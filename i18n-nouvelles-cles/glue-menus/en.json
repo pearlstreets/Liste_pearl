@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Dish set aside",
+      "ecartes": {
+        "titre": "Dishes I no longer want",
+        "videTitre": "No dishes set aside",
+        "videTexte": "Dishes for which you tap “Don’t suggest again” appear here.",
+        "intro": "These dishes are no longer suggested to you. “Restore” makes them possible again.",
+        "inconnu": "Recipe unavailable",
+        "remettre": "Restore",
+        "remis": "Dish back in your menus"
+      },
+      "ingredients": {
+        "titre": "Liked or avoided ingredients",
+        "intro": "Used at the next menu: “Never” rules out dishes that contain it.",
+        "foyer": "Whole household",
+        "chercher": "Add an ingredient",
+        "rien": "No ingredients set yet.",
+        "retirer": "Remove",
+        "adore": "Love it",
+        "evite": "Avoid",
+        "jamais": "Never"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Every week",
+      "chaqueSemaineAide": "The same guests for this meal in the following weeks"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Eat more protein"
+      }
+    }
+  }
+}

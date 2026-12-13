@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "Your goals",
+      "goutsPlus": "Treat meals, cuisines and favourite flavours",
+      "rapideTitre": "Weekdays: preferably quick",
+      "rapideAide": "Monday to Friday, recipes within this time come first. Weekends stay open.",
+      "tempsMaxTitre": "All recipes: maximum time",
+      "tempsMaxAide": "Strict limit, weekends included: no longer recipe is suggested.",
+      "cuisineEnPrevu": "Cooked in {{reel}} min (planned time: {{prevu}} min)",
+      "cuisineEn": "Cooked in {{reel}} min",
+      "remplacerAide": "Replaceable ingredient: tap this badge to choose an alternative."
+    }
+  }
+}

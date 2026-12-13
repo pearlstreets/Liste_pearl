@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "Erholung dieses Muskels ansehen",
+      "mp_undoCmd_duree": "Training auf {{n}} Min. eingestellt",
+      "mp_undoCmd_materiel": "Heutiges Training auf diese Ausrüstung eingestellt",
+      "mp_undoCmd_sans": "Muskeln diese Woche ausgelassen",
+      "mp_undoCmd_plus": "Prioritäre Muskeln hinzugefügt"
+    },
+    "suivi": {
+      "kcalVide": "Keine Mahlzeit in diesem Zeitraum eingetragen.",
+      "noterRepas": "Eine Mahlzeit eintragen"
+    }
+  }
+}

@@ -57,6 +57,25 @@ const t = (cle, defaut) => {
   }
 };
 
+/** Écran sobre « Un problème est survenu » + « Réessayer » (aussi utilisé par le filet racine, index.js). */
+export function EcranErreur({ onReessayer }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: THEME.bg, alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+      <TexteEquilibre style={{ fontSize: 17, fontWeight: '600', color: THEME.ink, textAlign: 'center', marginBottom: 24 }}>
+        {t('common.erreurTitre', 'Un problème est survenu')}
+      </TexteEquilibre>
+      <TouchableOpacity
+        onPress={onReessayer}
+        activeOpacity={0.85}
+        accessibilityRole="button"
+        style={{ backgroundColor: MARCHE.accent, paddingHorizontal: 24, height: TAILLES.bouton, justifyContent: 'center', borderRadius: RAYON.bouton }}
+      >
+        <Text numberOfLines={1} style={{ ...TYPO.bouton, color: MARCHE.surAccent }}>{t('common.reessayer', 'Réessayer')}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 export default class FiletErreur extends React.Component {
   constructor(props) {
     super(props);
@@ -78,21 +97,7 @@ export default class FiletErreur extends React.Component {
 
   render() {
     if (this.state.erreur) {
-      return (
-        <View style={{ flex: 1, backgroundColor: THEME.bg, alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-          <TexteEquilibre style={{ fontSize: 17, fontWeight: '600', color: THEME.ink, textAlign: 'center', marginBottom: 24 }}>
-            {t('common.erreurTitre', 'Un problème est survenu')}
-          </TexteEquilibre>
-          <TouchableOpacity
-            onPress={this.reessayer}
-            activeOpacity={0.85}
-            accessibilityRole="button"
-            style={{ backgroundColor: MARCHE.accent, paddingHorizontal: 24, height: TAILLES.bouton, justifyContent: 'center', borderRadius: RAYON.bouton }}
-          >
-            <Text numberOfLines={1} style={{ ...TYPO.bouton, color: MARCHE.surAccent }}>{t('common.reessayer', 'Réessayer')}</Text>
-          </TouchableOpacity>
-        </View>
-      );
+      return <EcranErreur onReessayer={this.reessayer} />;
     }
     return <React.Fragment key={this.state.essai}>{this.props.children}</React.Fragment>;
   }

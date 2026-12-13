@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Gericht beiseitegelegt",
+      "ecartes": {
+        "titre": "Gerichte, die ich nicht mehr möchte",
+        "videTitre": "Keine Gerichte ausgeschlossen",
+        "videTexte": "Gerichte, bei denen Sie „Nicht mehr vorschlagen“ tippen, erscheinen hier.",
+        "intro": "Diese Gerichte werden Ihnen nicht mehr vorgeschlagen. „Zurückholen“ macht sie wieder möglich.",
+        "inconnu": "Rezept nicht verfügbar",
+        "remettre": "Zurückholen",
+        "remis": "Gericht wieder in Ihren Menüs"
+      },
+      "ingredients": {
+        "titre": "Beliebte oder gemiedene Zutaten",
+        "intro": "Gilt ab dem nächsten Menü: „Nie“ schließt Gerichte mit dieser Zutat aus.",
+        "foyer": "Ganzer Haushalt",
+        "chercher": "Zutat hinzufügen",
+        "rien": "Noch keine Zutat eingestellt.",
+        "retirer": "Entfernen",
+        "adore": "Liebe ich",
+        "evite": "Meide ich",
+        "jamais": "Nie"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Jede Woche",
+      "chaqueSemaineAide": "Dieselben Gäste für diese Mahlzeit in den folgenden Wochen"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Mehr Eiweiß essen"
+      }
+    }
+  }
+}

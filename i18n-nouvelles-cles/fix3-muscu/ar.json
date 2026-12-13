@@ -1,0 +1,30 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "لا يوجد برنامج سابق حتى الآن",
+      "wk_last_start_ajuster": "تم حساب الوزن الابتدائي لكم. ثقيل جدًا؟ عدّلوه بـ − و +.",
+      "sx": {
+        "passeFin": "تم التخطي: {{name}}. نُقل إلى نهاية الجلسة",
+        "passeFin_sub": "نُقل إلى نهاية الجلسة، يُنفَّذ بعد التمارين الأخرى",
+        "seriesTotal": "{{count}} مجموعة إجمالًا",
+        "seriesTotal_few": "{{count}} مجموعات إجمالًا",
+        "seriesTotal_many": "{{count}} مجموعة إجمالًا",
+        "seriesTotal_one": "مجموعة واحدة إجمالًا",
+        "seriesTotal_other": "{{count}} مجموعة إجمالًا",
+        "seriesTotal_two": "مجموعتان إجمالًا",
+        "seriesTotal_zero": "لا مجموعات"
+      }
+    },
+    "suivi": {
+      "eauVide": "لم تُسجَّل أي أكواب ماء في هذه الفترة.",
+      "noterEau": "سجّلوا كوبًا",
+      "sommeilVide": "لم تُسجَّل أي ليلة في هذه الفترة.",
+      "noterNuit": "سجّلوا ليلتكم"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "جلسة 45 دقيقة"
+      }
+    }
+  }
+}

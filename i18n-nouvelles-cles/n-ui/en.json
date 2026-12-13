@@ -1,0 +1,82 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "Why:",
+        "frigo": "uses your {{noms}}",
+        "aime": "you liked it",
+        "favori": "in your favourites",
+        "saison": "in season",
+        "rapide": "quick to make",
+        "budget": "budget-friendly",
+        "variete": "for variety",
+        "proteines": "high in protein",
+        "duel": "picked in “A or B?”",
+        "nouveau": "something new"
+      },
+      "moins": "Less often",
+      "moinsFait": "This dish will be suggested less often",
+      "jamais": "Never suggest again",
+      "jamaisFait": "This dish will no longer be suggested",
+      "remplacer": {
+        "chercher": "Search for a recipe",
+        "idees": "Ideas for this meal",
+        "favoris": "My favourites",
+        "apprecies": "Cooked before and enjoyed"
+      },
+      "duel": {
+        "titre": "Tonight, A or B?",
+        "sous": "One tap: your next menus will suit you better.",
+        "ou": "or",
+        "merci": "Thanks, we’ll remember your tastes"
+      },
+      "antigaspi": {
+        "aide": "Enter when your fresh products need to be used: we’ll suggest recipes before they go to waste.",
+        "aucuneRecette": "No recipe found with these products yet.",
+        "auj": "Today",
+        "demain": "Tomorrow",
+        "dates": "Your product dates",
+        "depasse": "Date passed",
+        "frigoVide": "First add your products in “Already at home”: you can then set their dates here.",
+        "notifTitre": "Use tomorrow",
+        "rappel": "Remind me the day before at 6 pm",
+        "recettes": "Recipes that use them",
+        "semaine": "1 week",
+        "titre": "Products to use soon",
+        "troisJours": "3 days",
+        "utilise": "uses {{noms}}",
+        "voir": "See recipes",
+        "bandeau_one": "{{count}} product to use soon: {{noms}}",
+        "bandeau_other": "{{count}} products to use soon: {{noms}}",
+        "dansJours_one": "In {{count}} day",
+        "dansJours_other": "In {{count}} days",
+        "notifTexte_one": "{{noms}}: remember to use it tomorrow.",
+        "notifTexte_other": "{{noms}}: remember to use them tomorrow."
+      },
+      "chezVous": {
+        "marque": "already at home",
+        "legende_one": "{{count}} ingredient already at home",
+        "legende_other": "{{count}} ingredients already at home"
+      },
+      "note": {
+        "question": "Did you like it?",
+        "merci": "Thanks, noted",
+        "aime": "Yes",
+        "bof": "So-so",
+        "pasAime": "No",
+        "pour": "For {{nom}}",
+        "pourQui": "For whom?",
+        "foyer": "Whole household"
+      },
+      "minuteur": {
+        "lancer": "{{min}} min",
+        "lancerA11y": "Start a {{min}} min timer"
+      },
+      "portion": {
+        "energie": "Energy",
+        "grammes": "{{n}} g",
+        "prix": "Price"
+      }
+    }
+  }
+}

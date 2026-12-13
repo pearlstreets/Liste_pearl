@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "Herstel van deze spier bekijken",
+      "mp_undoCmd_duree": "Training ingesteld op {{n}} min",
+      "mp_undoCmd_materiel": "Training van vandaag ingesteld op dit materiaal",
+      "mp_undoCmd_sans": "Spieren deze week overgeslagen",
+      "mp_undoCmd_plus": "Prioritaire spieren toegevoegd"
+    },
+    "suivi": {
+      "kcalVide": "Geen maaltijd genoteerd in deze periode.",
+      "noterRepas": "Een maaltijd noteren"
+    }
+  }
+}

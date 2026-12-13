@@ -1,0 +1,18 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "使用您已有的食材",
+      "frigoUrgent": "防浪费：请尽快用完",
+      "aime": "您喜欢这道菜",
+      "aimeTraits": "符合您的口味",
+      "favori": "在您的收藏中",
+      "budget": "价格实惠",
+      "saison": "应季",
+      "proteines": "富含蛋白质",
+      "nouveau": "新鲜尝试",
+      "restes": "也够下一餐",
+      "rapide_one": "{{count}} 分钟完成",
+      "rapide_other": "{{count}} 分钟完成"
+    }
+  }
+}

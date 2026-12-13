@@ -1,0 +1,26 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "Noch kein früheres Programm",
+      "wk_last_start_ajuster": "Startgewicht für Sie berechnet. Zu schwer? Passen Sie es mit − und + an.",
+      "sx": {
+        "passeFin": "Übersprungen: {{name}}. Ans Ende des Trainings verschoben",
+        "passeFin_sub": "Ans Ende des Trainings verschoben, nach den anderen",
+        "seriesTotal": "{{count}} Sätze insgesamt",
+        "seriesTotal_one": "{{count}} Satz insgesamt",
+        "seriesTotal_other": "{{count}} Sätze insgesamt"
+      }
+    },
+    "suivi": {
+      "eauVide": "Kein Glas Wasser in diesem Zeitraum eingetragen.",
+      "noterEau": "Ein Glas eintragen",
+      "sommeilVide": "Keine Nacht in diesem Zeitraum eingetragen.",
+      "noterNuit": "Meine Nacht eintragen"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "Training von 45 Minuten"
+      }
+    }
+  }
+}

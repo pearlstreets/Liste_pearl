@@ -21,6 +21,10 @@ jest.mock('../components/ui/apparence', () => ({ creerStyles: (f) => f }));
 jest.mock('../components/ui/TexteEquilibre', () => 'TexteEquilibre');
 jest.mock('../components/menus/courses/EnseigneFavorite', () => ({}));
 jest.mock('../lib/menus/enseigneFavorite', () => ({}));
+jest.mock('../components/menus/gouts/PlatsEcartes', () => 'PlatsEcartes');
+jest.mock('../components/menus/gouts/PreferencesIngredients', () => 'PreferencesIngredients');
+jest.mock('../components/menus/gouts/api', () => ({ annulerRefus: () => Promise.resolve(false) }));
+jest.mock('../components/menus/courses/ToastAnnuler', () => 'ToastAnnuler');
 
 describe('réglages en rubriques', () => {
   const { RUBRIQUES, rubriqueValide } = require('../components/menus/SettingsScreen');

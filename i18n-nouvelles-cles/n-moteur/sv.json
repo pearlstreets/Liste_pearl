@@ -1,0 +1,18 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "Använder det ni har",
+      "frigoUrgent": "Mot matsvinn: ät upp snart",
+      "aime": "Ni gillar den här rätten",
+      "aimeTraits": "Efter er smak",
+      "favori": "Bland era favoriter",
+      "budget": "Prisvärt",
+      "saison": "Säsongens",
+      "proteines": "Proteinrikt",
+      "nouveau": "Att upptäcka",
+      "restes": "Räcker även till nästa måltid",
+      "rapide_one": "Klar på {{count}} min",
+      "rapide_other": "Klar på {{count}} min"
+    }
+  }
+}

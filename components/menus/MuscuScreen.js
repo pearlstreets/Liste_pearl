@@ -23,6 +23,7 @@ import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import WeekPanel from './muscu/WeekPanel';
+import AnnulerToast from './muscu/AnnulerToast';
 import ExerciseDetail from './muscu/ExerciseDetail';
 import BarreDemander from './demander/BarreDemander';
 import SelecteurPersonne from './personnes/SelecteurPersonne';
@@ -106,6 +107,17 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   const [workout, setWorkout] = useState(false);
   // Séance sur mesure (barre « Demander ») : feuille ouverte seulement quand on la demande.
   const [surMesure, setSurMesure] = useState(false);
+  // Résultats de la séance sur mesure ouverts (la feuille du champ s'efface dessous) ; remis à zéro à la fermeture.
+  const [resultatsSurMesure, setResultatsSurMesure] = useState(false);
+  useEffect(() => {
+    if (!surMesure) setResultatsSurMesure(false);
+  }, [surMesure]);
+  // Résultats refermés après « Appliquer » : la séance est réglée, la feuille du champ se ferme aussi
+  // (elle ne revient que si l'on referme les résultats sans rien appliquer).
+  const surResultats = useCallback((ouvert, applique) => {
+    setResultatsSurMesure(ouvert);
+    if (!ouvert && applique) setSurMesure(false);
+  }, []);
   const scroll = useRef(null);
   const focused = useIsFocused();
   // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
@@ -317,6 +329,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
           p={p}
           personnes={personnes}
         />
+        <AnnulerToast bottom={tabH || 0} />
       </View>
     );
   }
@@ -408,19 +421,26 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               suiviJour={suiviJour}
             />
           ) : null}
-          {tab === 'progres' ? <ProgresDiffere suivi={suiviPartage} /> : null}
+          {tab === 'progres' ? (
+            <ProgresDiffere suivi={suiviPartage} onOuvrirAujourdhui={() => openTab('aujourdhui')} />
+          ) : null}
         </View>
       </ScrollView>
       {/* Séance sur mesure : le champ et ses suggestions dans une feuille (glisser vers le bas la ferme). */}
       <Sheet
         visible={surMesure && !workout}
         onClose={() => setSurMesure(false)}
+        cache={resultatsSurMesure}
         title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
       >
-        <BarreDemander domaine="muscu" style={s.demander} />
+        {/* Résultats ouverts : cette feuille s'efface (un seul voile) ; elle revient quand on les ferme sans
+            rien appliquer, sinon elle se ferme avec eux. */}
+        <BarreDemander domaine="muscu" style={s.demander} onOuvert={surResultats} />
       </Sheet>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
+      {/* « Programme recréé · Annuler » (et autres changements réversibles du programme). */}
+      {!workout && !surMesure ? <AnnulerToast bottom={tabH || 0} /> : null}
       {workout ? (
         <View style={StyleSheet.absoluteFill}>
           <WorkoutDiffere onClose={() => setWorkout(false)} />

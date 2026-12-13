@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Prato posto de lado",
+      "ecartes": {
+        "titre": "Pratos que já não quero",
+        "videTitre": "Nenhum prato excluído",
+        "videTexte": "Os pratos em que toca em «Não propor mais» aparecem aqui.",
+        "intro": "Estes pratos já não lhe são propostos. «Repor» torna-os novamente possíveis.",
+        "inconnu": "Receita indisponível",
+        "remettre": "Repor",
+        "remis": "Prato de volta aos seus menus"
+      },
+      "ingredients": {
+        "titre": "Ingredientes de que gosta ou que evita",
+        "intro": "Contam a partir do próximo menu: «Nunca» exclui os pratos que o contêm.",
+        "foyer": "Toda a casa",
+        "chercher": "Adicionar um ingrediente",
+        "rien": "Ainda nenhum ingrediente definido.",
+        "retirer": "Retirar",
+        "adore": "Adoro",
+        "evite": "Evito",
+        "jamais": "Nunca"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Todas as semanas",
+      "chaqueSemaineAide": "Os mesmos convidados para esta refeição nas semanas seguintes"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Comer mais proteína"
+      }
+    }
+  }
+}

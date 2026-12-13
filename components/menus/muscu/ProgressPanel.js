@@ -3,6 +3,8 @@
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
 // Avec `suivi` (onglet Muscu) : pesées du suivi du jour et de Muscu réunies (une seule courbe, chaque pesée
 // écrite dans les deux), graphiques semaine / mois / année du suivi et carte repliable « Photos et mesures ».
+// Analyses (components/menus/muscu/progres) : séries de la semaine par muscle, plateaux, score de force et
+// records, carte de récupération du corps, calendrier, historique complet, partage et import Strong / Hevy.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -19,7 +21,6 @@ import {
   Card,
   StatBox,
   ProgressSegments,
-  Bar,
   Sheet,
   BlackButton,
   TextLink,
@@ -38,10 +39,21 @@ import AvantApres from '../suivi/AvantApres';
 import { ETATS, RAYON, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { effortSeance, volumeExercice, texteSeance } from '../../../lib/menus/muscuStats';
+import VolumeSemaine from './progres/VolumeSemaine';
+import CarteRecup from './progres/CarteRecup';
+import Plateaux from './progres/Plateaux';
+import ScoreForce from './progres/ScoreForce';
+import CalendrierSeances from './progres/CalendrierSeances';
+import ImportCsv from './progres/ImportCsv';
+import Outils from './progres/Outils';
+import useArchives from './progres/useArchives';
+import { partagerTexte } from './progres/commun';
 
 const HISTORY_SHORT = 5;
+/** Séances ajoutées à l'historique à chaque « Voir plus » (liste complète sans tout dessiner d'un coup). */
+const HISTORY_STEP = 20;
 const RECORDS_MAX = 4;
-const RECOVERY_MAX = 6;
 const CHART_H = 96;
 /** Délai pour annuler la suppression d'une séance (elle n'est retirée du journal qu'ensuite). */
 const UNDO_MS = 10000;
@@ -98,14 +110,30 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
   );
 });
 
-export default function ProgressPanel({ suivi: sp } = {}) {
-  const { t, log, profile, exName, dayName, muscleName, removeSession, recovery, fmt, today } =
-    useMuscu();
+export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
+  const {
+    t,
+    log: logCtx,
+    profile,
+    dayName,
+    removeSession,
+    fmt,
+    today,
+    exName,
+    lecture,
+    personneId,
+    program,
+  } = useMuscu();
   const [detail, setDetail] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [weightOpen, setWeightOpen] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const [nbVus, setNbVus] = useState(HISTORY_SHORT);
   const [photosOpen, setPhotosOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  // Muscle touché dans « Cette semaine par muscle » : sa récupération sur la carte du corps, en feuille.
+  const [muscleVu, setMuscleVu] = useState(null);
+  // Journal du contexte : l'import CSV le met à jour lui-même (reloadLog), aucun journal gardé en double.
+  const log = logCtx;
 
   // Suppression d'une séance : cachée tout de suite, retirée du journal après UNDO_MS sauf « Annuler ».
   // Départ de l'écran avant la fin : la suppression part aussitôt (jamais perdue ni oubliée).
@@ -164,21 +192,19 @@ export default function ProgressPanel({ suivi: sp } = {}) {
     return [...loaded.slice(0, RECORDS_MAX - nb), ...bw.slice(0, nb)];
   }, [logVu]);
   const history = useMemo(
-    () => [...(logVu || [])].sort((a, b) => b.startedAt - a.startedAt),
+    () => [...(logVu || [])].filter(Boolean).sort((a, b) => b.startedAt - a.startedAt),
     [logVu]
   );
-  const recList = useMemo(
-    () =>
-      Object.entries(recovery || {})
-        .map(([muscle, v]) => ({ muscle, pct: v.pct }))
-        // Les muscles les moins récupérés d'abord : ce sont ceux à ménager.
-        .sort((a, b) => a.pct - b.pct)
-        .slice(0, RECOVERY_MAX),
-    [recovery]
-  );
 
-  const opened = openId ? history.find((x) => x.id === openId) : null;
-  const shown = showAll ? history : history.slice(0, HISTORY_SHORT);
+  // Archives annuelles (séances au-delà du journal) : relues à la demande, en lecture seule, après le journal.
+  const arch = useArchives(personneId, log);
+  const histoire = useMemo(
+    () => (arch.seances && arch.seances.length ? [...history, ...arch.seances] : history),
+    [history, arch.seances]
+  );
+  const opened = openId ? histoire.find((x) => x.id === openId) : null;
+  const openedArchive = !!opened && !history.some((x) => x.id === opened.id);
+  const shown = histoire.slice(0, nbVus);
 
   errRef.current = () => {
     setARetirer(null);
@@ -249,19 +275,39 @@ export default function ProgressPanel({ suivi: sp } = {}) {
           <Ionicons name="trending-up" size={28} color={A.greenText} />
           <TexteEquilibre style={s.emptyTitle}>{t('muscu.pr_emptyTitle')}</TexteEquilibre>
           <TexteEquilibre style={s.emptyText}>{t('muscu.pr_emptyText')}</TexteEquilibre>
+          {lecture ? null : (
+            <BlackButton
+              white
+              label={t('muscu.pg_impVideBouton', 'Importer depuis Strong ou Hevy')}
+              icon="download-outline"
+              onPress={() => setImportOpen(true)}
+              style={s.emptyBtn}
+            />
+          )}
         </Card>
       )}
 
       {hasLog ? <SemaineTenue stats={stats} /> : null}
+
+      {hasLog ? <Plateaux journal={logVu} onOuvrir={setDetail} /> : null}
+
+      {hasLog ? <VolumeSemaine journal={logVu} onMuscle={setMuscleVu} /> : null}
 
       <WeightCard profile={profile} all={pesees} onAdd={() => setWeightOpen(true)} />
 
       {sp && sp.suivi ? (
         <>
           <Text style={s.sectionLabel}>{t('suivi.tableau')}</Text>
-          <GraphiquesSuivi m={sp.m} suivi={sp.suivi} ext={extMuscu} />
+          <GraphiquesSuivi
+            m={sp.m}
+            suivi={sp.suivi}
+            ext={extMuscu}
+            onAjouter={lecture ? undefined : onOuvrirAujourdhui}
+          />
         </>
       ) : null}
+
+      {hasLog ? <ScoreForce journal={logVu} onOuvrir={setDetail} /> : null}
 
       {recs.length ? (
         <>
@@ -290,22 +336,9 @@ export default function ProgressPanel({ suivi: sp } = {}) {
         </>
       ) : null}
 
-      {recList.length ? (
-        <>
-          <Text style={s.sectionLabel}>{t('muscu.av_st_recovery')}</Text>
-          {recList.map((r) => (
-            <View key={r.muscle} style={s.recvRow}>
-              <Text style={s.recvName} numberOfLines={1}>
-                {muscleName(r.muscle)}
-              </Text>
-              <View style={s.recvBar}>
-                <Bar value={r.pct} max={1} color={A.green} height={6} />
-              </View>
-              <Text style={s.recvPct}>{t('muscu.av_st_pct', { n: Math.round(r.pct * 100) })}</Text>
-            </View>
-          ))}
-        </>
-      ) : null}
+      {hasLog ? <CarteRecup journal={logVu} /> : null}
+
+      {hasLog ? <CalendrierSeances journal={logVu} onOuvrir={setOpenId} /> : null}
 
       {aRetirer ? (
         <View style={s.undo} accessibilityRole="alert" accessibilityLiveRegion="polite">
@@ -329,10 +362,36 @@ export default function ProgressPanel({ suivi: sp } = {}) {
               />
             ))}
           </Card>
-          {history.length > HISTORY_SHORT ? (
+          {histoire.length > nbVus ? (
             <TextLink
-              label={showAll ? t('muscu.av_st_seeLess') : t('muscu.av_st_seeAll')}
-              onPress={() => setShowAll((v) => !v)}
+              label={t('muscu.pg_voirPlus', {
+                count: Math.min(HISTORY_STEP, histoire.length - nbVus),
+                total: histoire.length,
+                defaultValue: 'Voir {{count}} de plus ({{total}} au total)',
+              })}
+              onPress={() => setNbVus((v) => v + HISTORY_STEP)}
+              style={s.seeAll}
+            />
+          ) : null}
+          {histoire.length <= nbVus && arch.disponible ? (
+            <TextLink
+              label={
+                arch.chargement
+                  ? t('muscu.pg_archChargement', 'Chargement…')
+                  : t('muscu.pg_archVoir', 'Voir les séances plus anciennes (archive)')
+              }
+              onPress={() => {
+                if (arch.chargement) return;
+                arch.charger();
+                setNbVus((v) => v + HISTORY_STEP);
+              }}
+              style={s.seeAll}
+            />
+          ) : null}
+          {histoire.length <= nbVus && histoire.length > HISTORY_SHORT ? (
+            <TextLink
+              label={t('muscu.av_st_seeLess')}
+              onPress={() => setNbVus(HISTORY_SHORT)}
               style={s.seeAll}
             />
           ) : null}
@@ -365,13 +424,21 @@ export default function ProgressPanel({ suivi: sp } = {}) {
         </Card>
       ) : null}
 
+      {/* Import Strong / Hevy toujours ici (aussi proposé plus haut quand le journal est vide), avec le partage. */}
+      {hasLog || program ? <Outils onImporter={() => setImportOpen(true)} /> : null}
+
       <Sheet
         visible={!!opened}
         onClose={() => setOpenId(null)}
         title={opened ? dayName(opened) : ''}
         full
       >
-        {opened ? <SessionDetail session={opened} onDelete={confirmDelete} /> : null}
+        {opened ? (
+          <SessionDetail
+            session={opened}
+            onDelete={lecture || openedArchive ? null : confirmDelete}
+          />
+        ) : null}
       </Sheet>
       <WeightSheet
         visible={weightOpen}
@@ -380,17 +447,60 @@ export default function ProgressPanel({ suivi: sp } = {}) {
         all={pesees}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+      <Sheet
+        visible={!!muscleVu}
+        onClose={() => setMuscleVu(null)}
+        title={t('muscu.av_st_recovery')}
+      >
+        {muscleVu ? <CarteRecup key={muscleVu} journal={logVu} sansTitre muscle={muscleVu} /> : null}
+      </Sheet>
+      <ImportCsv
+        visible={importOpen}
+        onClose={() => setImportOpen(false)}
+        journal={log}
+      />
     </View>
   );
 }
 
 /** Détail d'une séance passée : résumé puis chaque exercice et ses séries. */
 function SessionDetail({ session, onDelete }) {
-  const { t, exName, fmt, lang } = useMuscu();
+  const { t, exName, fmt, lang, dayName } = useMuscu();
   const st = sessionStats(session);
+  const effort = effortSeance(session);
+  const partager = () =>
+    partagerTexte(
+      texteSeance(session, {
+        titre: dayName(session),
+        date: longDate(session.date, lang),
+        exName,
+        fmt,
+        minutes: (n) => t('muscu.pr_minutes', { n }),
+        series: (n) => t('muscu.pg_series', { count: n, n, defaultValue: '{{n}} séries' }),
+        volume: (v) => t('muscu.kg', { n: v }),
+        serieKg: (kg, reps) => t('muscu.pr_setKg', { kg, reps }),
+        serieBw: (reps) => t('muscu.pr_setBw', { reps }),
+        serieSec: (sec) => t('muscu.pr_setSec', { s: sec }),
+        signature: t('share.signature'),
+      }),
+      dayName(session)
+    );
   return (
     <View style={{ paddingBottom: 16 }}>
-      <Text style={s.detailDate}>{longDate(session.date, lang)}</Text>
+      <View style={s.detailTop}>
+        <Text style={[s.detailDate, { flex: 1, marginBottom: 0 }]}>
+          {longDate(session.date, lang)}
+        </Text>
+        {effort ? (
+          <Text style={s.effort}>
+            {effort === 'easy'
+              ? t('muscu.pg_effortEasy', 'Facile')
+              : effort === 'hard'
+                ? t('muscu.pg_effortHard', 'Difficile')
+                : t('muscu.pg_effortOk', 'Correct')}
+          </Text>
+        ) : null}
+      </View>
       <View style={s.detailStats}>
         <Stat icon="time-outline" value={String(st.minutes)} label={t('muscu.pr_minLabel')} />
         <Stat icon="layers-outline" value={String(st.sets)} label={t('muscu.pr_setsLabel')} />
@@ -414,6 +524,9 @@ function SessionDetail({ session, onDelete }) {
               <Text style={s.detailExName} numberOfLines={2}>
                 {exName(x.exId)}
               </Text>
+              {volumeExercice(x) > 0 ? (
+                <Text style={s.detailExVol}>{t('muscu.kg', { n: fmt(volumeExercice(x), 0) })}</Text>
+              ) : null}
             </View>
             {sets.map((z, j) => (
               <View key={j} style={s.detailSet}>
@@ -431,7 +544,21 @@ function SessionDetail({ session, onDelete }) {
         );
       })}
       <View style={s.deleteWrap}>
-        <GhostButton label={t('muscu.pr_delete')} icon="trash-outline" danger onPress={onDelete} />
+        <BlackButton
+          white
+          label={t('muscu.pg_partSeance', 'Partager cette séance')}
+          icon="share-outline"
+          onPress={partager}
+          style={s.shareBtn}
+        />
+        {onDelete ? (
+          <GhostButton
+            label={t('muscu.pr_delete')}
+            icon="trash-outline"
+            danger
+            onPress={onDelete}
+          />
+        ) : null}
       </View>
     </View>
   );
@@ -641,6 +768,7 @@ const s = creerStyles(() => ({
   empty: { alignItems: 'center', paddingVertical: ESPACE.xl, paddingHorizontal: ESPACE.xl },
   emptyTitle: { ...TYPE.title, marginTop: ESPACE.m, textAlign: 'center' },
   emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s },
+  emptyBtn: { alignSelf: 'stretch', marginTop: ESPACE.l },
   sectionLabel: {
     fontSize: 12,
     lineHeight: 16,
@@ -692,10 +820,6 @@ const s = creerStyles(() => ({
   recName: { flex: 1, fontSize: 14, fontWeight: '600', color: A.ink, marginRight: 12 },
   recVal: { fontSize: 14, fontWeight: '600', color: A.ink },
   recReps: { fontSize: 12, fontWeight: '500', color: A.muted },
-  recvRow: { flexDirection: 'row', alignItems: 'center', height: 26 },
-  recvName: { width: 96, fontSize: 12, fontWeight: '600', color: A.ink },
-  recvBar: { flex: 1, marginHorizontal: ESPACE.s },
-  recvPct: { width: 40, textAlign: 'right', fontSize: 12, fontWeight: '600', color: A.muted },
   histRow: { flexDirection: 'row', alignItems: 'center', height: 62 },
   histTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
   histMeta: { fontSize: 13, color: A.muted, marginTop: 2 },
@@ -731,6 +855,19 @@ const s = creerStyles(() => ({
   detailEx: { paddingVertical: ESPACE.m, borderBottomWidth: 1, borderBottomColor: A.line },
   detailExHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   detailExName: { flex: 1, fontSize: 15, fontWeight: '700', color: A.ink },
+  detailExVol: { fontSize: 13, fontWeight: '600', color: A.muted, marginStart: ESPACE.s },
+  detailTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  effort: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: A.ink,
+    backgroundColor: A.greenPale,
+    borderRadius: RAYON.puce,
+    paddingHorizontal: ESPACE.s,
+    paddingVertical: 3,
+    overflow: 'hidden',
+  },
+  shareBtn: { alignSelf: 'stretch', marginBottom: ESPACE.s },
   detailSet: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, paddingLeft: 16 },
   detailSetNum: { width: 24, fontSize: 13, fontWeight: '800', color: A.muted },
   detailSetTxt: { fontSize: 14, color: A.ink, fontWeight: '600' },

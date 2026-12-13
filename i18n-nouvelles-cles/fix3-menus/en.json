@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Saved, used for the next menu plan"
+      },
+      "tempsMaxAide": "Every day: no longer recipe is suggested.",
+      "rapideAide": "Monday to Friday, preferably. Weekends stay free.",
+      "recomposerCourt": "Recompose the week",
+      "rechercherRecette": "Search for a recipe"
+    }
+  }
+}

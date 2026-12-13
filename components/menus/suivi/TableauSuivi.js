@@ -6,7 +6,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import useT from '../useT';
 import { Barres, Courbe } from './Graphiques';
-import { C, Carte, Etiquette, Segments } from './kit';
+import { C, Carte, Etiquette, Segments, Bouton } from './kit';
 import { ESPACE } from '../../ui/marche';
 import {
   dateDe,
@@ -42,12 +42,24 @@ function Bloc({ titre, valeur, children }) {
   );
 }
 
+/** État vide centré d'un graphique (rien de noté sur la période) : une phrase et, si possible, où le noter. */
+function VideGraphique({ texte, action, onPress }) {
+  return (
+    <View style={s.videBloc}>
+      <TexteEquilibre style={s.videTxt}>{texte}</TexteEquilibre>
+      {onPress ? <Bouton petit blanc label={action} onPress={onPress} style={s.videBtn} /> : null}
+    </View>
+  );
+}
+
+const aDesValeurs = (serie, k) => serie.some((x) => Number(x[k]) > 0);
+
 /**
  * Vues Jour / Semaine / Mois / Année et leurs petits graphiques (poids, kcal, séances, eau, sommeil), sans
  * défilement ni en-tête : rendu dans le volet Progrès de Muscu.
  * suivi, ext ({ muscu, log }) : données déjà lues par le parent (useSuivi).
  */
-export function GraphiquesSuivi({ m, suivi, ext, style }) {
+export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
   const t = useT();
   const menus = m || {};
   const sv = suivi || SUIVI_VIDE;
@@ -214,11 +226,21 @@ export function GraphiquesSuivi({ m, suivi, ext, style }) {
                 : null
             }
           >
-            <Barres
-              valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
-              etiquettes={etiquettes}
-            />
-            <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
+            {aDesValeurs(serie, 'kcal') ? (
+              <>
+                <Barres
+                  valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
+                  etiquettes={etiquettes}
+                />
+                <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
+              </>
+            ) : (
+              <VideGraphique
+                texte={t('suivi.kcalVide', 'Aucun repas noté sur cette période.')}
+                action={t('suivi.noterRepas', 'Noter un repas')}
+                onPress={onAjouter}
+              />
+            )}
           </Bloc>
           <Bloc
             titre={t('suivi.g_seances')}
@@ -238,12 +260,20 @@ export function GraphiquesSuivi({ m, suivi, ext, style }) {
                 : null
             }
           >
-            <Barres
-              valeurs={serie.map((x) => ({ cle: x.cle, v: x.eau }))}
-              etiquettes={etiquettes}
-              hauteur={70}
-              couleur={C.muted}
-            />
+            {aDesValeurs(serie, 'eau') ? (
+              <Barres
+                valeurs={serie.map((x) => ({ cle: x.cle, v: x.eau }))}
+                etiquettes={etiquettes}
+                hauteur={70}
+                couleur={C.muted}
+              />
+            ) : (
+              <VideGraphique
+                texte={t('suivi.eauVide', "Aucun verre d'eau noté sur cette période.")}
+                action={t('suivi.noterEau', 'Noter un verre')}
+                onPress={onAjouter}
+              />
+            )}
           </Bloc>
           <Bloc
             titre={t('suivi.g_sommeil')}
@@ -253,12 +283,20 @@ export function GraphiquesSuivi({ m, suivi, ext, style }) {
                 : null
             }
           >
-            <Barres
-              valeurs={serie.map((x) => ({ cle: x.cle, v: x.sommeil }))}
-              etiquettes={etiquettes}
-              hauteur={70}
-              couleur={C.muted}
-            />
+            {aDesValeurs(serie, 'sommeil') ? (
+              <Barres
+                valeurs={serie.map((x) => ({ cle: x.cle, v: x.sommeil }))}
+                etiquettes={etiquettes}
+                hauteur={70}
+                couleur={C.muted}
+              />
+            ) : (
+              <VideGraphique
+                texte={t('suivi.sommeilVide', 'Aucune nuit notée sur cette période.')}
+                action={t('suivi.noterNuit', 'Noter ma nuit')}
+                onPress={onAjouter}
+              />
+            )}
           </Bloc>
           {aDes('fcRepos') ? (
             <Bloc
@@ -327,6 +365,9 @@ const s = creerStyles(() => ({
   },
   note: { fontSize: 12, color: C.faint, marginTop: 8 },
   vide: { fontSize: 13, color: C.faint, paddingVertical: 20, textAlign: 'center' },
+  videBloc: { alignItems: 'center', justifyContent: 'center', paddingVertical: ESPACE.l, gap: ESPACE.m },
+  videTxt: { fontSize: 13, color: C.faint, textAlign: 'center' },
+  videBtn: { alignSelf: 'center' },
   ligneJour: {
     flexDirection: 'row',
     justifyContent: 'space-between',

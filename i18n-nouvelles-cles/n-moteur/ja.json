@@ -1,0 +1,18 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "手持ちの食材を使います",
+      "frigoUrgent": "食品ロス防止：早めに使い切りましょう",
+      "aime": "お気に入りの料理です",
+      "aimeTraits": "お好みに合っています",
+      "favori": "お気に入りに登録済み",
+      "budget": "お手頃価格",
+      "saison": "旬の料理",
+      "proteines": "たんぱく質たっぷり",
+      "nouveau": "新しい発見",
+      "restes": "次の食事の分にもなります",
+      "rapide_one": "{{count}}分で完成",
+      "rapide_other": "{{count}}分で完成"
+    }
+  }
+}
