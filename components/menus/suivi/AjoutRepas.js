@@ -10,7 +10,6 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
-  Alert,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -25,6 +24,7 @@ import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useTranslation } from 'react-i18next';
 import ScannerCodeBarres from '../../natif/ScannerCodeBarres';
 import { cameraDisponible } from '../../../lib/natif/camera';
+import { alerteApresFenetre } from '../../../lib/natif/alerteApresFenetre';
 import { produitDepuisCode } from '../../../lib/codeBarres';
 import { peekShops } from '../../../lib/shopsCache';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
@@ -108,7 +108,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
     });
     setScanOuvert(false);
     if (!r || !r.nom) {
-      Alert.alert(tn('natif.scannerInconnuTitre'), tn('natif.scannerInconnuMsg'), [
+      alerteApresFenetre(tn('natif.scannerInconnuTitre'), tn('natif.scannerInconnuMsg'), [
         { text: tn('natif.annuler'), style: 'cancel' },
         { text: tn('natif.scannerSaisir'), onPress: () => champTitre.current && champTitre.current.focus() },
       ]);

@@ -8,7 +8,6 @@ import {
   Text,
   TouchableOpacity,
   ActivityIndicator,
-  Alert,
   Linking,
   StyleSheet,
 } from 'react-native';
@@ -16,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../ui/IoniconsSens';
 import { vueCamera, autoriserCamera } from '../../lib/natif/camera';
+import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
 import { TYPES_CODES, estCodeProduit, normaliserCode } from '../../lib/codeBarres';
 import { TAILLES, RAYON, TYPO } from '../ui/marche';
 
@@ -48,7 +48,7 @@ export default function ScannerCodeBarres({ visible, onClose, onCode }) {
       }
       onClose();
       if (r === 'refus') {
-        Alert.alert(t('natif.scannerTitre'), t('natif.scannerRefus'), [
+        alerteApresFenetre(t('natif.scannerTitre'), t('natif.scannerRefus'), [
           { text: t('natif.annuler'), style: 'cancel' },
           { text: t('natif.reglages'), onPress: () => Linking.openSettings().catch(() => {}) },
         ]);
