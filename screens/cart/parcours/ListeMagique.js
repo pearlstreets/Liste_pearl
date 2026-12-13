@@ -22,6 +22,7 @@ import {
   ajouterProduit,
 } from '../../shop/rayons/useRayons';
 import { rayonsDuPanier, panierNonVide } from './rayonsPanier';
+import { prixSurDemande } from '../../shop/logiqueAcheter';
 import { ps } from './styles';
 
 const MAX_RAYONS = 3;
@@ -33,7 +34,10 @@ const nomRayon = (g) => sousCategorie({ subcategory: g.nom, subcategorySlug: g.s
 export default function ListeMagique({ onOuvrirRayons, style }) {
   const { t } = useTranslation();
   const { fmtPrice } = useCurrency();
-  const { produits, chargement } = useProduitsBoutiques(true);
+  const { produits: catalogue, chargement } = useProduitsBoutiques(true);
+  // Suggestions = produits à ajouter d'un appui : jamais un produit sans prix (« Prix sur demande »,
+  // affiché 0,00 € avec un « + » sans effet).
+  const produits = React.useMemo(() => (catalogue || []).filter((p) => !prixSurDemande(p)), [catalogue]);
   const { favoris } = useFavorisProduits(true);
   const { habituels, pret } = useProduitsHabituels(produits, favoris, true);
   const qtes = useQuantitesPanier();

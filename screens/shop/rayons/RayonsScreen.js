@@ -23,6 +23,7 @@ import { THEME } from '../../../components/commun/theme';
 import { useCurrency } from '../../../components/commun/devise';
 import { VignetteProduit } from '../ImageProduit';
 import FicheProduit from '../FicheProduit';
+import { prixSurDemande } from '../logiqueAcheter';
 import { sousCategorie } from '../../../lib/sousCategorie';
 import { optionEpuisee } from '../../../lib/variantes';
 import BoutonPanierFlottant from '../../cart/parcours/BoutonPanierFlottant';
@@ -63,6 +64,7 @@ export default function RayonsScreen({
   masquerBarreLocale = false,
   puceInitiale = PUCE_TOUT,
   rechercheInitiale = '',
+  retourRef = null,
 }) {
   const { t } = useTranslation();
   const { fmtPrice } = useCurrency();
@@ -79,6 +81,17 @@ export default function RayonsScreen({
   const [fiche, setFiche] = React.useState(null);
   // Feuille du choix d'option : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserChoix = useGlisserPourFermer(() => setChoix(null));
+  // Retour Android : la fenêtre (Modal) qui porte cette page le reçoit. Fiche ou choix d'option
+  // ouvert : seul celui-ci se ferme (rend true), la page Rayons reste ouverte.
+  React.useEffect(() => {
+    if (!retourRef) return undefined;
+    retourRef.current = () => {
+      if (fiche) { setFiche(null); return true; }
+      if (choix) { setChoix(null); return true; }
+      return false;
+    };
+    return () => { retourRef.current = null; };
+  }, [retourRef, fiche, choix]);
   // Page Rayons : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la croix).
   const haut = usePoigneePage(onFermer, 8, true);
 
@@ -175,6 +188,7 @@ export default function RayonsScreen({
     const fav = estFavori(p);
     const qte = qtes[`${p.shopId}:${p.id}`] || 0;
     const nom = p.name;
+    const surDemande = prixSurDemande(p);
     return (
       <View style={st.ligne}>
         {/* Photo et texte ouvrent la fiche ; cœur et « + » sont des FRÈRES (jamais un
@@ -201,13 +215,18 @@ export default function RayonsScreen({
               {format}
             </Text>
           ) : null}
+          {/* Sans prix : « Prix sur demande » (jamais 0,00 €), la fiche s'ouvre au toucher. */}
+          {surDemande ? (
+            <Text style={st.surDemande} numberOfLines={1}>{t('shops.prixSurDemande', 'Prix sur demande')}</Text>
+          ) : (
           <View style={st.prixLigne}>
             <Text style={st.prix} numberOfLines={1}>{fmtPrice(Number(p.price) || 0)}</Text>
             {p.promo && Number(p.basePrice) > Number(p.price) ? (
               <Text style={st.prixBarre} numberOfLines={1}>{fmtPrice(Number(p.basePrice))}</Text>
             ) : null}
           </View>
-          {auKg ? (
+          )}
+          {auKg && !surDemande ? (
             <Text style={st.unite}>
               {t('commande.prixParUnite', { prix: fmtPrice(auKg.valeur), unite: auKg.unite })}
             </Text>
@@ -234,6 +253,8 @@ export default function RayonsScreen({
               color={fav ? THEME.terra : THEME.muted}
             />
           </TouchableOpacity>
+          {/* Produit sans prix : aucun « + », jamais ajouté au panier. */}
+          {surDemande ? null : (
           <TouchableOpacity
             onPress={() => ajouter(p)}
             activeOpacity={0.85}
@@ -251,6 +272,7 @@ export default function RayonsScreen({
               <Ionicons name="add" size={22} color={MARCHE.surAccent} />
             )}
           </TouchableOpacity>
+          )}
         </View>
       </View>
     );
@@ -513,6 +535,7 @@ const st = creerStyles(() => ({
   marque: { fontSize: 12.5, color: THEME.muted, marginTop: 2 },
   format: { fontSize: 12.5, color: THEME.faint, marginTop: 1 },
   prixLigne: { flexDirection: 'row', alignItems: 'baseline', marginTop: 6 },
+  surDemande: { fontSize: 14, fontWeight: '600', color: THEME.muted, marginTop: 4 },
   prix: { fontSize: 15.5, fontWeight: '800', color: THEME.ink, flexShrink: 0, fontVariant: ['tabular-nums'] },
   prixBarre: {
     fontSize: 12.5,

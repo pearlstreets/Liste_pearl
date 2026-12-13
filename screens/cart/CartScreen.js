@@ -50,7 +50,8 @@ import RepeatButton from "../../components/ui/RepeatButton";
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
-import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
+import { ProductThumb } from "../../components/commun/ProductImage";
+import { VignetteProduit } from "../shop/ImageProduit";
 import { KEY_CART, KEY_PENDING_PAYMENT, KEY_PROFILE, KEY_ORDER_HISTORY } from "../../lib/constants";
 import { cartStyles } from "./cartStyles";
 import OrderTracker from "./OrderTracker";
@@ -1543,10 +1544,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   // (marge fixe d'avant gardée comme minimum).
   const insets = useSafeAreaInsets();
   const basFeuille = (minimum) => Math.max(minimum, insets.bottom + 12);
+  // Retour Android dans Rayons : ferme d'abord la fiche ou le choix d'option ouvert.
+  const retourRayons = React.useRef(null);
 
   const fenetreRayons = rayons ? (
-    <Modal visible animationType="slide" onRequestClose={() => setRayons(null)}>
-      <RayonsScreen puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
+    <Modal visible animationType="slide"
+      onRequestClose={() => { if (!(retourRayons.current && retourRayons.current())) setRayons(null); }}>
+      <RayonsScreen retourRef={retourRayons} puceInitiale={rayons.puce || 'tout'} rechercheInitiale={rayons.recherche || ''}
         onFermer={() => setRayons(null)} onVoirPanier={() => setRayons(null)} />
     </Modal>
   ) : null;
@@ -2008,7 +2012,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                     </View>
                     {items.map((it, i) => (
                       <View key={i} style={[cartStyles.miniRow, i < items.length - 1 && cartStyles.productDivider]}>
-                        <ProductImage uri={it.image} name={it.name || it.title} size={40} />
+                        <VignetteProduit uri={it.image} name={it.name || it.title} size={40} />
                         <View style={{flex:1, marginLeft:12}}>
                           <Text style={cartStyles.miniName}>{t('productNames.' + (it.name || it.title), { defaultValue: it.name || it.title })}</Text>
                           <Text style={cartStyles.miniPrice}>{fmtPrice(Number(it.price||0) * Number(it.qty||1))}</Text>

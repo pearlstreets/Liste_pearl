@@ -24,7 +24,8 @@ import RepeatButton from "../../components/ui/RepeatButton";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
-import { ProductThumb, ProductImage } from "../../components/commun/ProductImage";
+import { ProductThumb } from "../../components/commun/ProductImage";
+import { VignetteProduit } from "./ImageProduit";
 import { Square } from "../../components/commun/Coches";
 import { KEY_ITEMS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { sousCategorie } from "../../lib/sousCategorie";
@@ -1105,7 +1106,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             </View>
             {group.items.map(si => (
               <View key={si.id} style={prodStyles.toutLigne}>
-                <ProductImage uri={si.image} name={si.name} size={36} />
+                <VignetteProduit uri={si.image} name={si.name} size={36} />
                 <View style={{flex:1, marginLeft:12, marginRight:8}}>
                   <Text numberOfLines={2} style={prodStyles.toutNom}>{si.name}</Text>
                   {si.detail ? <Text numberOfLines={1} style={prodStyles.toutDetail}>{libelleDetail(si.detail)}</Text> : null}
@@ -1337,7 +1338,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
                         <View style={prodStyles.pickedRow}>
                           <Square value={selectedItem.checked !== false} onPress={() => basculerProduit(selectedItem)} />
                           <View style={{width:12}} />
-                          <ProductImage uri={selectedItem.image} name={selectedItem.name} size={44} />
+                          <VignetteProduit uri={selectedItem.image} name={selectedItem.name} size={44} />
                           <View style={prodStyles.pickedBody}>
                             <Text style={prodStyles.pickedName}>{selectedItem.name}</Text>
                             {selectedItem.detail ? <Text style={prodStyles.pickedDetail}>{libelleDetail(selectedItem.detail)}</Text> : null}
@@ -1451,7 +1452,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         <View style={[prodStyles.bottomWrap, enSection && prodStyles.bottomWrapSection]}>
           {choisis.slice(0, 2).map(si => (
             <View key={si.id} style={prodStyles.bottomItem}>
-              <ProductImage uri={si.image} name={si.name} size={36} />
+              <VignetteProduit uri={si.image} name={si.name} size={36} />
               <View style={prodStyles.bottomItemBody}>
                 <Text style={prodStyles.bottomItemName} numberOfLines={1}>{si.name}</Text>
                 <Text style={prodStyles.bottomItemShop} numberOfLines={1}>{si.shop}</Text>

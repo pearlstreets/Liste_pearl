@@ -167,6 +167,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
 
   const fermerFavoris = () => { setFavVisible(false); setFavTick((n) => n + 1); };
   const fermerRayons = () => { setRayonsVisible(false); setFavTick((n) => n + 1); };
+  // Retour Android dans Rayons : ferme d'abord la fiche ou le choix d'option ouvert.
+  const retourRayons = React.useRef(null);
+  const retourDansRayons = () => { if (!(retourRayons.current && retourRayons.current())) fermerRayons(); };
   const ouvrirRayons = React.useCallback(() => { setRayonsPuce(PUCE_TOUT); setRayonsVisible(true); }, []);
   const ouvrirPanier = React.useCallback(() => setSegment(SEGMENT_PANIER), []);
 
@@ -342,8 +345,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         </Modal>
       ) : null}
       {rayonsVisible ? (
-        <Modal visible animationType="slide" onRequestClose={fermerRayons}>
+        <Modal visible animationType="slide" onRequestClose={retourDansRayons}>
           <RayonsScreen
+            retourRef={retourRayons}
             puceInitiale={rayonsPuce}
             onFermer={fermerRayons}
             onVoirPanier={() => { fermerRayons(); setSegment(SEGMENT_PANIER); }}

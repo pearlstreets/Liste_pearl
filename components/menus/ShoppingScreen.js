@@ -2,7 +2,7 @@
 // Monté dans Acheter > Comparer > Menus. En-tête : résumé et Réglages (liste cible, basiques, tri), enseigne
 // favorite, vue Par rayon / Par recette, notes d'estimation en une ligne (détail en feuille), couverture Pearl
 // repliée.
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -10,9 +10,9 @@ import {
   TouchableOpacity,
   DeviceEventEmitter,
   Alert,
-  Modal,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Modal from '../DeuxEcrans';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
 import { useIsFocused } from '@react-navigation/native';
@@ -160,8 +160,15 @@ const Row = React.memo(function Row({
 // transparente pour toutes (jamais deux présentées à la fois, ex. attente puis économie) : voile sous la
 // barre d'état (couleur de celui de la feuille), feuille prolongée sous l'indicateur d'accueil / la barre
 // de navigation Android, son contenu au-dessus. Le retour Android ferme ce qui est ouvert.
+// Modal de DeuxEcrans (comme les autres fenêtres) : sur un pliable déplié, posée sur la moitié qui
+// l'a ouverte, l'autre moitié reste utilisable. Pendant le fondu de fermeture, le dernier contenu reste
+// affiché (sinon la Modal se vide d'un coup et clignote), sans réagir aux touchers. L'attente n'est
+// jamais gardée : ses minuteurs relanceraient sa fin.
 function PleinEcran({ visible, aFeuille, onClose, attente, children }) {
   const insets = useSafeAreaInsets();
+  const dernier = useRef({ aFeuille: false, children: null });
+  if (visible) dernier.current = { aFeuille, children };
+  const vu = visible ? { aFeuille, children } : dernier.current;
   return (
     <Modal
       visible={visible}
@@ -171,15 +178,15 @@ function PleinEcran({ visible, aFeuille, onClose, attente, children }) {
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={s.pleinEcran}>
-        {aFeuille ? (
+      <View style={s.pleinEcran} pointerEvents={visible ? 'auto' : 'none'}>
+        {vu.aFeuille ? (
           <>
             <View style={[s.pleinVoile, { height: insets.top }]} />
-            <View style={s.pleinEcran}>{children}</View>
+            <View style={s.pleinEcran}>{vu.children}</View>
             {insets.bottom > 0 ? <View style={[s.pleinBas, { height: insets.bottom }]} /> : null}
           </>
         ) : null}
-        {attente}
+        {visible ? attente : null}
       </View>
     </Modal>
   );

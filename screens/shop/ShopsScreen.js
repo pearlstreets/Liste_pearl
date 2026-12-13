@@ -368,7 +368,16 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     ? (Array.isArray(shops) ? shops : []).map((s) => s && s.id).filter((id) => id != null).map(String).join(',')
     : idsVus;
   const infosShops = useInfosCartesBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
-  const modes = modesConnus(infosShops);
+  // Puces de mode gardées une fois apparues : les infos se relisent à chaque filtre (toutes les
+  // boutiques au choix d'un mode) et arrivaient vides un instant, la rangée perdait une puce puis la
+  // retrouvait, et sa position de défilement restait celle d'avant (première puce coupée à gauche).
+  const modesVus = React.useRef({ collect: false, delivery: false });
+  const modesLus = modesConnus(infosShops);
+  modesVus.current = {
+    collect: modesVus.current.collect || modesLus.collect,
+    delivery: modesVus.current.delivery || modesLus.delivery,
+  };
+  const modes = modesVus.current;
   // Recherche : boutiques enrichies par la recherche serveur du mot quand elle est arrivée.
   const qRecherche = shopSearch.trim();
   const baseRecherche = enrichi && enrichi.q === qRecherche ? ajouterInfos(enrichi.data, infos) : shopsInfos;
@@ -459,7 +468,17 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         <ScrollView ref={pucesRef} horizontal showsHorizontalScrollIndicator={false} style={shopStyles.pucesWrap}
           contentContainerStyle={shopStyles.puces} keyboardShouldPersistTaps="handled"
           onLayout={(e) => { pucesVue.current.largeur = e.nativeEvent.layout.width; }}
-          onScroll={(e) => { pucesVue.current.x = e.nativeEvent.contentOffset.x; }} scrollEventThrottle={32}>
+          onScroll={(e) => { pucesVue.current.x = e.nativeEvent.contentOffset.x; }} scrollEventThrottle={32}
+          onContentSizeChange={(w) => {
+            // Rangée raccourcie (puce retirée, libellé plus court) : jamais défilée au-delà de sa fin,
+            // sinon la première puce reste coupée au bord gauche.
+            const v = pucesVue.current;
+            const max = Math.max(0, w - v.largeur);
+            if (v.largeur && v.x > max && pucesRef.current) {
+              v.x = max;
+              pucesRef.current.scrollTo({ x: max, animated: false });
+            }
+          }}>
           {puces.map((p) => (
             <TouchableOpacity key={p.cle} activeOpacity={0.8} onPress={() => { montrerPuce(p.cle); p.onPress(); }}
               onLayout={(e) => { pucesVue.current.puces[p.cle] = e.nativeEvent.layout; }}
