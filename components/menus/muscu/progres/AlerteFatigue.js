@@ -43,12 +43,9 @@ function AlerteFatigue({ plan, compact, onPress, style, journal, recovery: recIn
       'Récupéré à {{pct}} %, encore environ {{h}} h. Allégez les charges ou gardez ces muscles pour plus tard.',
   });
   // Une ligne : le muscle le moins récupéré avec son pourcentage (« Quadriceps encore fatigués (60 %) »).
+  // (Pourcentage au format de la langue, libellé existant de la carte de récupération.)
   const ligne = compact
-    ? t('muscu.gm_fatigueLigne', {
-        titre,
-        pct: Math.round(pire.pct * 100),
-        defaultValue: '{{titre}} ({{pct}} %)',
-      })
+    ? `${titre} (${t('muscu.av_st_pct', { n: Math.round(pire.pct * 100), defaultValue: '{{n}} %' })})`
     : titre;
   const couleur = fort ? ETATS.erreur : ETATS.alerte;
   const corps = (
