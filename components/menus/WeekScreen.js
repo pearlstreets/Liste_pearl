@@ -1090,7 +1090,7 @@ export default function WeekScreen({
                     s.fill,
                     {
                       width: `${Math.max(4, Math.round(ratio * 100))}%`,
-                      backgroundColor: over ? T.accent : T.brand,
+                      backgroundColor: over ? T.accent : MARCHE.accent,
                     },
                   ]}
                 />
