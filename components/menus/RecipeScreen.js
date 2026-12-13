@@ -80,6 +80,8 @@ import { NoteEnTete, AvisSection } from './avis/AvisSection';
 import { AvisSheet } from './avis/AvisSheet';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { FaireOuAcheter, AcheterToutFaitSheet } from './FaireOuAcheter';
+import { estAchetable, termeAchat } from '../../lib/menus/toutFait';
 
 // Ajout à la semaine : écran du calendrier chargé au premier ajout seulement.
 const AddToWeekSheet = (props) => {
@@ -248,6 +250,15 @@ export default function RecipeScreen({
   const m = useMenus();
   const { recipeById, texts, ingredients, lang, profile, plan, favorites, notes, cooked } = m;
   const recipe = recipeById.get(id);
+  // titre français : nom à chercher chez les enseignes (sites français) et détection des viennoiseries
+  const titreFr = useMemo(() => {
+    try {
+      return getTexts('fr').recipeTitle(id) || '';
+    } catch {
+      return '';
+    }
+  }, [id]);
+  const achetable = useMemo(() => estAchetable(recipe, titreFr), [recipe, titreFr]);
   const meal = mealKey && plan ? plan.meals.find((x) => x.key === mealKey) : null;
   // Personnes affichées en têtes (comme la carte du repas) ; les quantités comptent les enfants 0,6.
   const mDay = meal ? meal.day : null;
@@ -288,6 +299,8 @@ export default function RecipeScreen({
   const [addWeek, setAddWeek] = useState(false);
   const [pickLines, setPickLines] = useState(null);
   const [menu, setMenu] = useState(false);
+  // pain, gâteau, viennoiserie : « Le faire moi-même » ou « L'acheter tout fait »
+  const [acheterToutFait, setAcheterToutFait] = useState(false);
   const [note, setNoteTxt] = useState(notes[id] || '');
   const noteFocused = useRef(false);
   // Android (bord à bord, la fenêtre ne rétrécit pas) : la page remonte au-dessus du clavier (champ de note).
@@ -700,9 +713,9 @@ export default function RecipeScreen({
     'recipe.noSteps',
     'Les étapes de cette recette ne sont pas encore disponibles.'
   );
-  const cuisiner = () => {
+  const cuisiner = (opts) => {
     if (steps.length) {
-      onCook(id, fitPersons);
+      onCook(id, fitPersons, opts);
       return;
     }
     if (stepsSt.status === 'offline') {
@@ -718,7 +731,7 @@ export default function RecipeScreen({
   const actionsMenu = [
     weekMeal
       ? null
-      : { key: 'cook', icon: 'play-outline', label: t('recipe.cook'), run: cuisiner },
+      : { key: 'cook', icon: 'play-outline', label: t('recipe.cook'), run: () => cuisiner() },
     {
       key: 'buy',
       icon: 'bag-handle-outline',
@@ -867,6 +880,14 @@ export default function RecipeScreen({
               </View>
             )}
           </View>
+
+          {achetable ? (
+            <FaireOuAcheter
+              faireLoading={stepsSt.status === 'loading'}
+              onFaire={() => cuisiner({ pasAPas: true })}
+              onAcheter={() => setAcheterToutFait(true)}
+            />
+          ) : null}
 
           {portion.length ? (
             <View style={s.portionCarte} accessibilityRole="summary">
@@ -1280,7 +1301,7 @@ export default function RecipeScreen({
             icon="play"
             label={t('recipe.cook')}
             loading={stepsSt.status === 'loading'}
-            onPress={cuisiner}
+            onPress={() => cuisiner()}
             style={[s.barBtn, s.barBtnMenu]}
           />
         ) : (
@@ -1301,6 +1322,14 @@ export default function RecipeScreen({
           style={s.barBtn}
         />
       </View>
+      {acheterToutFait ? (
+        <AcheterToutFaitSheet
+          recetteId={id}
+          nom={termeAchat(texts.recipeTitle(id))}
+          terme={termeAchat(titreFr) || termeAchat(texts.recipeTitle(id))}
+          onClose={() => setAcheterToutFait(false)}
+        />
+      ) : null}
       {menu ? (
         // même feuille d'actions que les autres menus ⋯ : titre (la recette) et « Annuler »
         <FeuilleActions

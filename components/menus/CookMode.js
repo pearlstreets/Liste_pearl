@@ -1,7 +1,9 @@
-// Mode cuisine. Une recette : mode optimisé (KitchenMode, maquette v15). Cuisine en lot (guided) :
-// une étape à la fois, en grand, avec minuteurs, dans l'ordre calculé par la session.
+// Mode cuisine. Une recette : mode optimisé (KitchenMode, maquette v15). Cuisine en lot (guided) et
+// « Le faire moi-même » d'un pain, d'un gâteau ou d'une viennoiserie (pasAPas) : une étape à la fois, en
+// grand et centrée, minuteurs, grands boutons Précédent / Suivant toujours au même endroit en bas
+// (au pouce), écran gardé allumé, étape et minuteurs repris si l'on quitte.
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Animated, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
@@ -31,6 +33,9 @@ const LOT_KEY = 'menus.cuisineLotMinuteurs';
 const LOT_MAX_MS = 12 * 3600 * 1000;
 // minuteurs libres (« + Minuteur ») de la cuisine en lot
 const LOT_LIBRES_KEY = 'menus.cuisineLotMinuteursLibres';
+// pas à pas d'une recette : étape en cours gardée par recette (reprise après fermeture, 12 h au plus)
+const PAS_KEY = 'menus.pasAPas';
+const pasKeyOf = (id) => `${PAS_KEY}.${id}`;
 const lotSig = (steps) => {
   const str = steps.join('|');
   let h = 0;
@@ -46,7 +51,7 @@ const CONTOUR = '#42464C';
 const CARTE = '#1E2024';
 
 // Bouton du mode cuisine : plein (fond blanc, texte noir) ou contour fin (texte crème), même hauteur.
-function CookButton({ label, icon, onPress, disabled, outline, style }) {
+function CookButton({ label, icon, onPress, disabled, outline, style, big }) {
   const color = outline ? CREME : MARCHE.surAccent;
   return (
     <TouchableOpacity
@@ -54,11 +59,17 @@ function CookButton({ label, icon, onPress, disabled, outline, style }) {
       onPress={disabled ? undefined : onPress}
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
-      style={[s.btn, outline ? s.btnOutline : s.btnFull, disabled && { opacity: 0.45 }, style]}
+      style={[
+        s.btn,
+        big && s.btnBig,
+        outline ? s.btnOutline : s.btnFull,
+        disabled && { opacity: 0.45 },
+        style,
+      ]}
     >
-      {icon ? <Ionicons name={icon} size={18} color={color} style={{ marginRight: 8 }} /> : null}
+      {icon ? <Ionicons name={icon} size={big ? 22 : 18} color={color} style={{ marginRight: 8 }} /> : null}
       <Text
-        style={[s.btnTxt, { color }]}
+        style={[s.btnTxt, big && s.btnTxtBig, { color }]}
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.75}
@@ -77,8 +88,9 @@ const fmt = (sec) => {
 };
 
 // guided (cuisine en lot) : { steps:[{ text, title, timerSec }], startIdx, onAdvance(i), onFinish() }.
-export default function CookMode({ id, persons, onClose, guided }) {
-  if (!guided) return <KitchenMode id={id} persons={persons} onClose={onClose} />;
+// pasAPas : une recette, étape par étape (« Le faire moi-même »).
+export default function CookMode({ id, persons, onClose, guided, pasAPas }) {
+  if (!guided && !pasAPas) return <KitchenMode id={id} persons={persons} onClose={onClose} />;
   return <StepCook id={id} persons={persons} onClose={onClose} guided={guided} />;
 }
 
@@ -95,6 +107,9 @@ function StepCook({ id, persons, onClose, guided }) {
   const [timers, setTimers] = useState({});
   const [now, setNow] = useState(Date.now());
   const [loaded, setLoaded] = useState(false);
+  // pas à pas d'une recette : étape reprise (null = rien à reprendre)
+  const [repris, setRepris] = useState(null);
+  const [pasPret, setPasPret] = useState(!!guided);
   const asked = useRef(false);
   const sig = useMemo(() => lotSig(steps), [steps]);
 
@@ -102,6 +117,52 @@ function StepCook({ id, persons, onClose, guided }) {
     keepScreenOn(true);
     return () => keepScreenOn(false);
   }, []);
+
+  // pas à pas : reprise de l'étape en cours après fermeture de l'écran ou de l'application
+  useEffect(() => {
+    if (guided || !id) return undefined;
+    let vivant = true;
+    (async () => {
+      try {
+        const v = JSON.parse((await AsyncStorage.getItem(pasKeyOf(id))) || 'null');
+        if (vivant && v && Number(v.idx) > 0 && Date.now() - Number(v.at) < LOT_MAX_MS) {
+          setIdx(Number(v.idx));
+          setRepris(Number(v.idx));
+        }
+      } catch {}
+      if (vivant) setPasPret(true);
+    })();
+    return () => {
+      vivant = false;
+    };
+  }, [guided, id]);
+  useEffect(() => {
+    if (guided || !id || !pasPret) return;
+    try {
+      if (idx > 0)
+        AsyncStorage.setItem(pasKeyOf(id), JSON.stringify({ idx, at: Date.now() })).catch(() => {});
+      else AsyncStorage.removeItem(pasKeyOf(id)).catch(() => {});
+    } catch {}
+  }, [guided, id, idx, pasPret]);
+
+  // transition d'une étape à l'autre : glisse dans le sens du geste et apparaît
+  const glisse = useRef(new Animated.Value(0)).current;
+  const sens = useRef(1);
+  const aller = useCallback(
+    (to) => {
+      sens.current = to >= idx ? 1 : -1;
+      setIdx(to);
+    },
+    [idx]
+  );
+  useEffect(() => {
+    glisse.setValue(1);
+    Animated.timing(glisse, {
+      toValue: 0,
+      duration: 220,
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }, [idx, glisse]);
 
   // reprise des minuteurs après fermeture de l'écran ou de l'application
   useEffect(() => {
@@ -238,6 +299,7 @@ function StepCook({ id, persons, onClose, guided }) {
     [t]
   );
 
+  if (!pasPret) return <View style={s.root} />;
   if ((!recipe && !seq) || steps.length === 0) {
     const pending = !seq && recipe && stepsSt.status !== 'ready';
     return (
@@ -268,6 +330,7 @@ function StepCook({ id, persons, onClose, guided }) {
   const finish = async () => {
     cancelCookAlarms(LOT_GROUP);
     AsyncStorage.removeItem(LOT_KEY).catch(() => {});
+    if (!guided && id) AsyncStorage.removeItem(pasKeyOf(id)).catch(() => {});
     oublierMinuteursLibres(LOT_LIBRES_KEY, LOT_GROUP);
     // Un échec d'enregistrement ne doit pas laisser l'écran bloqué ouvert.
     try {
@@ -283,7 +346,12 @@ function StepCook({ id, persons, onClose, guided }) {
   };
   const next = () => {
     if (guided) guided.onAdvance(cur);
-    setIdx(cur + 1);
+    setRepris(null);
+    aller(cur + 1);
+  };
+  const prev = () => {
+    setRepris(null);
+    aller(cur - 1);
   };
 
   return (
@@ -298,7 +366,9 @@ function StepCook({ id, persons, onClose, guided }) {
           <Ionicons name="close" size={26} color={CREME} />
         </TouchableOpacity>
         <View style={{ flex: 1, alignItems: 'center' }}>
-          <Text style={s.counter}>{t('cook.stepOf', { n: cur + 1, total: steps.length })}</Text>
+          <Text style={s.counter} accessibilityLiveRegion="polite">
+            {t('cook.stepOf', { n: cur + 1, total: steps.length })}
+          </Text>
           <Text style={s.name} numberOfLines={1}>
             {seq ? seq[cur].title : texts.recipeTitle(id)}
           </Text>
@@ -336,7 +406,7 @@ function StepCook({ id, persons, onClose, guided }) {
         <View style={s.running}>
           {others.map((k) => (
             <React.Fragment key={k}>
-              <TouchableOpacity onPress={() => setIdx(k)} style={s.runPill}>
+              <TouchableOpacity onPress={() => aller(k)} style={s.runPill}>
                 <Ionicons name="timer-outline" size={16} color={MARCHE.accent} />
                 <Text style={s.runTxt} numberOfLines={1}>
                   {t('cook.stepShort', { n: k + 1 })} {fmt(timerOf(k).left)}
@@ -357,7 +427,30 @@ function StepCook({ id, persons, onClose, guided }) {
         </View>
       ) : null}
 
-      <ScrollView contentContainerStyle={s.body} showsVerticalScrollIndicator={false}>
+      {repris !== null && repris === cur ? (
+        <View style={s.repris}>
+          <Text style={s.reprisTxt} numberOfLines={1}>
+            {t('cook.pasAPas.repris', { n: cur + 1 })}
+          </Text>
+          <TouchableOpacity
+            onPress={() => {
+              setRepris(null);
+              aller(0);
+            }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityRole="button"
+          >
+            <Text style={s.reprisLien} numberOfLines={1}>
+              {t('cook.k.restart')}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+
+      <ScrollView
+        contentContainerStyle={[s.body, !showIng && s.bodyCentre]}
+        showsVerticalScrollIndicator={false}
+      >
         <MinuteursLibres storageKey={LOT_LIBRES_KEY} group={LOT_GROUP} />
         {showIng ? (
           <View style={s.ingBox}>
@@ -382,6 +475,20 @@ function StepCook({ id, persons, onClose, guided }) {
             })}
           </View>
         ) : null}
+        <Animated.View
+          style={{
+            opacity: glisse.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
+            transform: [
+              {
+                translateX: glisse.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, 28 * sens.current],
+                }),
+              },
+            ],
+          }}
+        >
+        <Text style={s.stepNum}>{cur + 1}</Text>
         <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(steps[cur], lang)}</TexteEquilibre>
         {tm ? (
           <View style={s.timer}>
@@ -425,27 +532,31 @@ function StepCook({ id, persons, onClose, guided }) {
             ) : null}
           </View>
         ) : null}
+        </Animated.View>
       </ScrollView>
 
       <View style={s.nav}>
         <CookButton
+          big
           outline
           style={{ flex: 1, marginRight: 12 }}
           icon="chevron-back"
           label={t('cook.prev')}
           disabled={cur === 0}
-          onPress={() => setIdx(cur - 1)}
+          onPress={prev}
         />
         {last ? (
           <CookButton
-            style={{ flex: 1 }}
+            big
+            style={{ flex: 1.4 }}
             icon="checkmark-circle"
             label={t('cook.done')}
             onPress={finish}
           />
         ) : (
           <CookButton
-            style={{ flex: 1 }}
+            big
+            style={{ flex: 1.4 }}
             icon="chevron-forward"
             label={t('cook.next')}
             onPress={next}
@@ -472,16 +583,25 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   counter: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: SECOND,
+    fontSize: 14,
+    fontWeight: '700',
+    color: CREME,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     textAlign: 'center',
   },
   name: { fontSize: 14, fontWeight: '600', color: CREME, marginTop: 3, textAlign: 'center' },
-  progress: { flexDirection: 'row', height: 4, marginHorizontal: TAILLES.marge },
-  seg: { flex: 1, height: 4, borderRadius: 2 },
+  progress: { flexDirection: 'row', height: 6, marginHorizontal: TAILLES.marge },
+  seg: { flex: 1, height: 6, borderRadius: 3 },
+  repris: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: TAILLES.marge,
+    paddingTop: 12,
+  },
+  reprisTxt: { fontSize: 14, color: SECOND, marginRight: 12, flexShrink: 1 },
+  reprisLien: { fontSize: 14, fontWeight: '700', color: CREME, textDecorationLine: 'underline' },
   running: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -503,7 +623,17 @@ const s = creerStyles(() => ({
   },
   runTxt: { ...TYPO.boutonPetit, color: CREME, marginLeft: 8 },
   body: { paddingHorizontal: TAILLES.marge, paddingTop: 24, paddingBottom: 32 },
-  stepTxt: { fontSize: 24, lineHeight: 36, fontWeight: '700', color: CREME },
+  // étape seule : centrée dans la hauteur, bien visible
+  bodyCentre: { flexGrow: 1, justifyContent: 'center' },
+  stepNum: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: SECOND,
+    textAlign: 'center',
+    marginBottom: 12,
+    fontVariant: ['tabular-nums'],
+  },
+  stepTxt: { fontSize: 26, lineHeight: 38, fontWeight: '700', color: CREME, textAlign: 'center' },
   ingBox: {
     backgroundColor: CARTE,
     borderRadius: TAILLES.rayonCarte,
@@ -551,6 +681,9 @@ const s = creerStyles(() => ({
   btnFull: { backgroundColor: MARCHE.accent },
   btnOutline: { borderWidth: 1, borderColor: CONTOUR, backgroundColor: 'transparent' },
   btnTxt: { ...TYPO.bouton, textAlign: 'center' },
+  // Précédent / Suivant : grands, au pouce
+  btnBig: { height: 64 },
+  btnTxtBig: { fontSize: 18 },
   nav: {
     flexDirection: 'row',
     paddingHorizontal: TAILLES.marge,

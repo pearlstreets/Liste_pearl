@@ -1832,6 +1832,9 @@
         "channel": "Modo cozinha",
         "resumed": "Retomado onde parou.",
         "restart": "Recomeçar"
+      },
+      "pasAPas": {
+        "repris": "Retomado no passo {{n}}"
       }
     },
     "shop": {
@@ -4761,6 +4764,25 @@
       "cuisineEnPrevu": "Cozinhado em {{reel}} min (tempo previsto: {{prevu}} min)",
       "cuisineEn": "Cozinhado em {{reel}} min",
       "remplacerAide": "Ingrediente substituível: toque neste símbolo para escolher um equivalente."
+    },
+    "toutFait": {
+      "titre": "Fazer ou comprar?",
+      "faire": "Fazer eu mesmo",
+      "acheter": "Comprar já feito",
+      "ajouter": "Adicionar à Minha Lista",
+      "ajoute": "Adicionado à Minha Lista",
+      "partagee": "Esta lista é partilhada apenas para leitura: escolha outra lista em Minha Lista.",
+      "erreur": "Não foi possível adicionar o artigo. Tente novamente.",
+      "commander": "Encomendar online",
+      "favoris": "As suas lojas favoritas aparecem primeiro: toque na estrela para adicionar.",
+      "chercher": "Pesquisar",
+      "drive": "Drive e levantamento",
+      "livraison": "Entrega",
+      "magasin": "Loja",
+      "ajouterFavori": "Adicionar {{nom}} aos favoritos",
+      "retirerFavori": "Remover {{nom}} dos favoritos",
+      "note": "As ligações abrem o site da loja: preços, stock e horários são os dela. O artigo fica na Minha Lista.",
+      "lienImpossible": "Não foi possível abrir a ligação."
     }
   },
   "counts": {

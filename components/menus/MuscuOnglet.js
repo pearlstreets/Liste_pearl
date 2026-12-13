@@ -27,7 +27,11 @@ function Contenu({ navigation, route }) {
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
-  const openCook = useCallback((id, persons) => push({ type: 'cook', id, persons }), [push]);
+  const openCook = useCallback(
+    (id, persons, opts) =>
+      push({ type: 'cook', id, persons, pasAPas: !!(opts && opts.pasAPas) }),
+    [push]
+  );
   const openEdit = useCallback((id) => push({ type: 'recipeEdit', id: id || null }), [push]);
   // Plus de page plein écran « Voir tout mon suivi » ni « Tableau de suivi » : le suivi vit dans le volet
   // Aujourd'hui (jours passés aux flèches ‹ ›) et les graphiques dans le volet Progrès.
@@ -126,7 +130,7 @@ function Contenu({ navigation, route }) {
               navigation={navigation}
             />
           ) : null}
-          {top.type === 'cook' ? <CookMode id={top.id} persons={top.persons} onClose={pop} /> : null}
+          {top.type === 'cook' ? <CookMode id={top.id} persons={top.persons} pasAPas={top.pasAPas} onClose={pop} /> : null}
           {top.type === 'recipeEdit' ? <RecipeEditScreen id={top.id} onClose={pop} /> : null}
         </View>
       ) : null}
