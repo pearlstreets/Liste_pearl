@@ -14,8 +14,11 @@ export default function useSharedWeeks(active) {
     if (Date.now() - last.current < SHARED_REFRESH_MS) return;
     last.current = Date.now();
     const n = ++seq.current;
-    const list = await fetchSharedWeeks();
-    if (n === seq.current) setWeeks(list);
+    const list = await fetchSharedWeeks({ nullSiEchec: true });
+    if (n !== seq.current) return;
+    // Coupure réseau : les semaines déjà affichées restent, nouvel essai au prochain retour.
+    if (list === null) last.current = 0;
+    else setWeeks(list);
   }, []);
 
   useEffect(() => {

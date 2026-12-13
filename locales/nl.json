@@ -524,6 +524,8 @@
     "errorNoPassword": "Voer uw wachtwoord in",
     "errorRateLimit": "Te veel pogingen. Probeer opnieuw over",
     "errorWrongPassword": "Onjuist wachtwoord",
+    "errorAccountSuspended": "Dit account is geschorst.",
+    "errorAccountBanned": "Dit account is verbannen.",
     "errorNetwork": "Kan geen verbinding met de server maken. Controleer uw verbinding en probeer het opnieuw.",
     "errorInvalidEmail": "Ongeldig e-mailadres",
     "errorPwdMismatch": "De wachtwoorden komen niet overeen",

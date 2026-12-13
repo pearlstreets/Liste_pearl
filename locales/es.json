@@ -524,6 +524,8 @@
     "errorNoPassword": "Por favor, introduzca su contraseña",
     "errorRateLimit": "Demasiados intentos. Inténtelo de nuevo en",
     "errorWrongPassword": "Contraseña incorrecta",
+    "errorAccountSuspended": "Esta cuenta está suspendida.",
+    "errorAccountBanned": "Esta cuenta está bloqueada.",
     "errorNetwork": "No se pudo conectar al servidor. Verifique su conexión e inténtelo de nuevo.",
     "errorInvalidEmail": "Correo electrónico no válido",
     "errorPwdMismatch": "Las contraseñas no coinciden",
