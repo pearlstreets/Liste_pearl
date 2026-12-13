@@ -4206,6 +4206,7 @@
     "chezVous": {
       "titre": "What I already have",
       "vide": "Add what you already have: we'll use it first",
+      "court": "Add what you already have",
       "ajouter": "Add",
       "modifier": "Edit",
       "sous": "Dishes that use them come first, and they won't be added to your shopping.",

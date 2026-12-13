@@ -16,7 +16,7 @@ import { useMenus } from './MenusContext';
 import useT from './useT';
 import { norm } from '../../lib/menus/util';
 import { lineTexts } from '../../lib/menus/lineText';
-import { ALIMENTS_FREQUENTS, basculerAliment, cleBase, lignesCochees } from '../../lib/menus/dejaChezVous';
+import { basculerAliment, cleBase, lignesCochees, sectionsChezVous } from '../../lib/menus/dejaChezVous';
 
 const PUCES_CARTE = 3; // aliments montrés sur la carte repliée (le reste en « +n »)
 const MAX_RESULTATS = 12;
@@ -30,7 +30,10 @@ const nomSur = (texts, k) => {
   }
 };
 
-/** Carte repliée, une ligne : aliments déjà là en petites puces, ou invitation à les ajouter. */
+/**
+ * Rangée fine (40 pt) : icône, aliments déjà là en petites puces ou invitation courte, chevron. La phrase
+ * complète reste dans le libellé d'accessibilité et l'explication dans la feuille ouverte au toucher.
+ */
 export const DejaChezVousCarte = memo(function DejaChezVousCarte({ fridge, texts, onOpen, style }) {
   const t = useT();
   const liste = Array.isArray(fridge) ? fridge.filter((k) => typeof k === 'string' && k) : [];
@@ -52,8 +55,8 @@ export const DejaChezVousCarte = memo(function DejaChezVousCarte({ fridge, texts
     >
       <Ionicons name="basket-outline" size={18} color={T.brandDark} />
       {vide ? (
-        <Text style={s.carteTxt} numberOfLines={2}>
-          {t('chezVous.vide', "Ajoutez ce que vous avez déjà : on l'utilise en premier")}
+        <Text style={s.carteTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+          {t('chezVous.court', 'Ajoutez ce que vous avez déjà')}
         </Text>
       ) : (
         <View style={s.puces}>
@@ -69,19 +72,15 @@ export const DejaChezVousCarte = memo(function DejaChezVousCarte({ fridge, texts
           ) : null}
         </View>
       )}
-      <View style={s.carteBtn}>
-        <Ionicons name={vide ? 'add' : 'pencil'} size={14} color={T.ink} />
-        <Text style={s.carteBtnTxt} numberOfLines={1}>
-          {vide ? t('chezVous.ajouter', 'Ajouter') : t('chezVous.modifier', 'Modifier')}
-        </Text>
-      </View>
+      <Ionicons name="chevron-forward" size={18} color={T.muted} />
     </TouchableOpacity>
   );
 });
 
 /**
  * Feuille de choix : chaque puce bascule l'aliment (enregistré tout de suite, même stockage que Découvrir >
- * Frigo). Un aliment retiré reste affiché (éteint) jusqu'à la fermeture : un geste de trop se rattrape.
+ * Frigo). « Chez vous » ne montre que les aliments présents : un aliment retiré en sort et retrouve sa section
+ * (menus de la semaine ou fréquents), d'où un geste de trop se rattrape.
  * `menuKeys` : ingrédients des menus de la semaine (proposés en premier). `onRecompose` : facultatif.
  */
 export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys, onClose, onRecompose }) {
@@ -91,8 +90,6 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys,
     basculerAliment(Array.isArray(fridge) ? fridge : [], null)
   );
   const listeRef = useRef(liste);
-  // aliments vus pendant l'ouverture (présents au départ ou touchés) : gardés à l'écran, allumés ou non
-  const [vus, setVus] = useState(liste);
   const [change, setChange] = useState(false);
   const [q, setQ] = useState('');
   const ings = ingredients && typeof ingredients === 'object' ? ingredients : {};
@@ -102,7 +99,6 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys,
       const next = basculerAliment(listeRef.current, k);
       listeRef.current = next;
       setListe(next);
-      setVus((v) => (v.includes(k) ? v : [...v, k]));
       setChange(true);
       try {
         const p = setFridge(next);
@@ -138,20 +134,10 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys,
     return debut.concat(dedans).slice(0, MAX_RESULTATS);
   }, [q, index]);
 
-  const duMenu = useMemo(() => {
-    const out = [];
-    for (const raw of Array.isArray(menuKeys) ? menuKeys : []) {
-      const k = cleBase(raw);
-      if (!k || !ings[k] || ings[k].pantry || vus.includes(k) || out.includes(k)) continue;
-      out.push(k);
-      if (out.length >= MAX_MENUS) break;
-    }
-    return out;
-  }, [menuKeys, ings, vus]);
-
-  const frequents = useMemo(
-    () => ALIMENTS_FREQUENTS.filter((k) => ings[k] && !vus.includes(k) && !duMenu.includes(k)),
-    [ings, vus, duMenu]
+  // « Chez vous » = `liste` (aliments présents) : nombre et puces viennent du même tableau.
+  const { duMenu, frequents } = useMemo(
+    () => sectionsChezVous(liste, menuKeys, ings, { max: MAX_MENUS }),
+    [liste, menuKeys, ings]
   );
 
   const puce = (k) => (
@@ -194,12 +180,12 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys,
             <Text style={s.aucun}>{t('chezVous.aucun', 'Aucun aliment trouvé.')}</Text>
           )
         ) : null}
-        {vus.length ? (
+        {liste.length ? (
           <>
             <Text style={s.section}>
               {t('chezVous.chezVous', { count: liste.length, defaultValue: 'Chez vous ({{count}})' })}
             </Text>
-            <View style={s.wrap}>{vus.map(puce)}</View>
+            <View style={s.wrap}>{liste.map(puce)}</View>
           </>
         ) : null}
         {duMenu.length ? (
@@ -351,17 +337,17 @@ const s = creerStyles(() => ({
   carte: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 44,
+    minHeight: 40,
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
     borderWidth: 1,
     borderColor: T.border,
     paddingHorizontal: 14,
-    paddingVertical: 6,
+    paddingVertical: 4,
     marginTop: 8,
   },
-  // vide : l'invitation tient sur deux lignes (jamais coupée, même en allemand ou en russe)
-  carteTxt: { flex: 1, fontSize: 13, lineHeight: 17, fontWeight: '600', color: T.ink, marginHorizontal: 10 },
+  // vide : invitation courte sur une ligne (se resserre un peu plutôt que de se couper en allemand ou en russe)
+  carteTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink, marginHorizontal: 10 },
   puces: { flex: 1, flexDirection: 'row', alignItems: 'center', overflow: 'hidden', marginHorizontal: 8 },
   puce: {
     flexShrink: 1,
@@ -373,17 +359,6 @@ const s = creerStyles(() => ({
     marginRight: 6,
   },
   puceTxt: { fontSize: 13, fontWeight: '600', color: T.brandDark },
-  carteBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    minHeight: 32,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: T.border,
-    backgroundColor: MARCHE.card,
-    paddingHorizontal: 10,
-  },
-  carteBtnTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginLeft: 4 },
   titre: { fontSize: 20, fontWeight: '700', color: T.ink },
   sous: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   defile: { maxHeight: 340, marginTop: 4 },

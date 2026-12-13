@@ -24,12 +24,12 @@ export const SETTINGS_KINDS = [
   { key: 'equipement', icon: 'flame-outline' },
 ];
 
-/** Barre des 4 réglages. Sans onOpen : affichage seul (écran d'attente). */
-export const SettingsBar = memo(function SettingsBar({ profile, onOpen, style }) {
+/** Barre des 4 réglages. Sans onOpen : affichage seul (écran d'attente). `compact` : cases de 44 pt (Ma semaine). */
+export const SettingsBar = memo(function SettingsBar({ profile, onOpen, style, compact }) {
   const t = useT();
   const counts = settingsCounts(profile);
   return (
-    <View style={[s.bar, style]}>
+    <View style={[s.bar, compact && s.barCompact, style]}>
       {SETTINGS_KINDS.map((k, i) => {
         const n = counts[k.key] || 0;
         return (
@@ -38,19 +38,19 @@ export const SettingsBar = memo(function SettingsBar({ profile, onOpen, style })
             activeOpacity={0.8}
             disabled={!onOpen}
             onPress={onOpen ? () => onOpen(k.key) : undefined}
-            style={[s.cell, i > 0 && s.cellSep]}
+            style={[s.cell, compact && s.cellCompact, i > 0 && s.cellSep]}
             accessibilityRole="button"
             accessibilityLabel={`${t(`parcours.bar.${k.key}`)} ${n}`}
           >
             <View>
-              <Ionicons name={k.icon} size={22} color={T.ink} />
+              <Ionicons name={k.icon} size={compact ? 20 : 22} color={T.ink} />
               {n > 0 ? (
                 <View style={s.badge}>
                   <Text style={s.badgeTxt}>{n > 99 ? '99' : n}</Text>
                 </View>
               ) : null}
             </View>
-            <Text style={s.cellTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+            <Text style={[s.cellTxt, compact && s.cellTxtCompact]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
               {t(`parcours.bar.${k.key}`)}
             </Text>
           </TouchableOpacity>
@@ -187,9 +187,12 @@ const s = creerStyles(() => ({
     borderRadius: TAILLES.rayonCarte,
     paddingVertical: 8,
   },
+  barCompact: { paddingVertical: 4 },
   cell: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 52 },
+  cellCompact: { minHeight: 44 },
   cellSep: { borderLeftWidth: 1, borderLeftColor: T.border },
   cellTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginTop: 5, paddingHorizontal: 4 },
+  cellTxtCompact: { marginTop: 3 },
   badge: {
     position: 'absolute',
     top: -6,

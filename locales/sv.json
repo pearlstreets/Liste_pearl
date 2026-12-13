@@ -4206,6 +4206,7 @@
     "chezVous": {
       "titre": "Det jag redan har",
       "vide": "Lägg till det du redan har: vi använder det först",
+      "court": "Lägg till det du redan har",
       "ajouter": "Lägg till",
       "modifier": "Ändra",
       "sous": "Rätter som använder dem kommer först, och de läggs inte till i dina inköp.",

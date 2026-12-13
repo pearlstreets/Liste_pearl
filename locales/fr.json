@@ -4202,6 +4202,7 @@
     "chezVous": {
       "titre": "Ce que j'ai déjà",
       "vide": "Ajoutez ce que vous avez déjà : on l'utilise en premier",
+      "court": "Ajoutez ce que vous avez déjà",
       "ajouter": "Ajouter",
       "modifier": "Modifier",
       "sous": "Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.",

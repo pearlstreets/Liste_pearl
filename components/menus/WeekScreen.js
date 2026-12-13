@@ -1018,7 +1018,7 @@ export default function WeekScreen({
           </TouchableOpacity>
         ) : null}
 
-        <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 12 }} />
+        <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact style={{ marginTop: 8 }} />
 
         {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
             bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
@@ -1184,7 +1184,7 @@ export default function WeekScreen({
         {warn && warn.code !== 'over_budget' ? (
           <ErrorBox text={t(`week.warn.${warn.code}`)} />
         ) : null}
-        <View style={[s.pills, compact && { marginTop: 12 }]}>
+        <View style={s.pills}>
           {days.map((dd) => {
             const count = [dd.matin, dd.midi, dd.soir].filter(
               (x) => x && (x.recipeId || x.free)
@@ -1431,13 +1431,13 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginTop: 12,
+    paddingVertical: 10,
+    marginTop: 8,
     borderWidth: 1,
     borderColor: T.border,
     ...T.shadow,
   },
-  gaugeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
+  gaugeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 22 },
   gaugeLabelLigne: { flexShrink: 1, marginRight: 12 },
   gaugeMontant: { flexShrink: 0, fontSize: 17, fontWeight: '800', color: T.ink, fontVariant: ['tabular-nums'] },
   gaugeSur: { fontSize: 15, fontWeight: '600', color: T.muted },
@@ -1460,26 +1460,24 @@ const s = creerStyles(() => ({
   gaugeEdit: { flexDirection: 'row', alignItems: 'center' },
   gaugeNoBudgetTxt: { ...TYPO.boutonPetit, color: T.muted },
   track: {
-    height: 6,
-    borderRadius: 3,
+    height: 4,
+    borderRadius: 2,
     backgroundColor: T.subtle,
-    marginTop: 8,
+    marginTop: 6,
     overflow: 'hidden',
   },
-  fill: { height: 6, borderRadius: 3 },
+  fill: { height: 4, borderRadius: 2 },
   gaugeNote: { fontSize: 13, fontWeight: '700', color: T.brandDark, marginTop: 6 },
   gaugeFoot: { fontSize: 12, color: T.faint, marginTop: 8, lineHeight: 17 },
+  // Économie : une ligne fine sous la jauge (sans filet), toute la ligne reste touchable.
   eco: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 32,
-    marginTop: 8,
-    paddingTop: 8,
-    borderTopWidth: 1,
-    borderTopColor: T.border,
+    minHeight: 24,
+    marginTop: 6,
   },
   ecoIcon: { marginRight: 8 },
-  ecoTitre: { flex: 1, fontSize: 14, fontWeight: '700', color: T.brandDark },
+  ecoTitre: { flex: 1, fontSize: 13, fontWeight: '700', color: T.brandDark },
   ecoInfo: { marginLeft: 8 },
   banner: {
     flexDirection: 'row',
@@ -1491,11 +1489,11 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
   bannerAct: { fontSize: 13, fontWeight: '600', color: ETATS.alerte.texte, textDecorationLine: 'underline' },
-  pills: { flexDirection: 'row', marginTop: 16, gap: 8 },
+  pills: { flexDirection: 'row', marginTop: 12, gap: 8 },
   pill: {
     flex: 1,
     minWidth: 0,
-    height: TAILLES.bouton,
+    height: TAILLES.boutonPetit,
     borderRadius: RAYON.bouton,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1574,17 +1572,17 @@ const s = creerStyles(() => ({
     letterSpacing: -0.2,
     lineHeight: 28,
     color: T.ink,
-    marginTop: 16,
-    marginBottom: 8,
+    marginTop: 10,
+    marginBottom: 2,
   },
-  dayTitleCompact: { fontSize: 18, marginTop: 12, marginBottom: 8 },
+  dayTitleCompact: { fontSize: 18, marginTop: 8, marginBottom: 2 },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },
   countRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 12,
+    marginTop: 8,
     rowGap: 8,
     columnGap: 12,
   },
@@ -1604,7 +1602,7 @@ const s = creerStyles(() => ({
     paddingHorizontal: 16,
   },
   addBtnTxt: { color: T.ink, ...TYPO.boutonPetit, marginLeft: 8, flexShrink: 1 },
-  dayNutri: { fontSize: 13, color: T.muted, marginTop: -6, marginBottom: 12, lineHeight: 18 },
+  dayNutri: { fontSize: 13, color: T.muted, marginBottom: 8, lineHeight: 17 },
   none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 24 },
   bar: {
     paddingHorizontal: TAILLES.marge,

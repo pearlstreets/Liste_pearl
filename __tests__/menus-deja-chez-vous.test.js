@@ -10,6 +10,7 @@ import {
   partagerCourses,
   lignesCochees,
   basculerAliment,
+  sectionsChezVous,
   BONUS_FRIGO,
   MAX_FRIGO,
   ALIMENTS_FREQUENTS,
@@ -117,6 +118,32 @@ describe('basculerAliment', () => {
     expect(basculerAliment(['riz', 'oeuf'], 'riz')).toEqual(['oeuf']);
     expect(basculerAliment(['riz', 'riz', 3], null)).toEqual(['riz']);
     expect(basculerAliment(undefined, 'riz')).toEqual(['riz']);
+  });
+});
+
+describe('sectionsChezVous', () => {
+  const ings = { brocoli: {}, riz: {}, oeuf: {}, poulet: {}, sel: { pantry: true } };
+  test('un aliment retiré quitte « Chez vous » (nombre et liste) et retrouve sa section', () => {
+    const avec = basculerAliment([], 'brocoli');
+    const a = sectionsChezVous(avec, ['poulet|viande', 'sel'], ings);
+    expect(a.chezVous).toEqual(['brocoli']);
+    expect(a.frequents).not.toContain('brocoli');
+    const sans = basculerAliment(avec, 'brocoli');
+    const b = sectionsChezVous(sans, ['poulet|viande', 'sel'], ings);
+    expect(b.chezVous).toEqual([]);
+    expect(b.chezVous.length).toBe(0);
+    expect(b.duMenu).toEqual(['poulet']);
+    expect(b.frequents).toContain('brocoli');
+  });
+  test('aucun recouvrement entre les sections, placard et inconnus écartés', () => {
+    const r = sectionsChezVous(['riz', 'libre:Pesto'], ['brocoli', 'brocoli', 'riz', 'inconnu', 'sel'], ings, {
+      max: 5,
+    });
+    expect(r.chezVous).toEqual(['riz', 'libre:Pesto']);
+    expect(r.duMenu).toEqual(['brocoli']);
+    expect(r.frequents).toEqual(ALIMENTS_FREQUENTS.filter((k) => k === 'oeuf'));
+    const tout = [...r.chezVous, ...r.duMenu, ...r.frequents];
+    expect(new Set(tout).size).toBe(tout.length);
   });
 });
 
