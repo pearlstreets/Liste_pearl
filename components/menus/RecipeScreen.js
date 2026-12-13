@@ -1,6 +1,7 @@
 // Fiche recette : photo (croix, cœur, menu ⋯), titre et note, infos, portions, ingrédients cochables, étapes ;
 // boutiques, accompagnement, nutrition et note perso en sections repliables ; barre basse à action unique.
 import React, { memo, useMemo, useState, useEffect, useCallback, useRef } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -34,7 +35,7 @@ import useNotePrivee from './gouts/useNotePrivee';
 import { dureesEtapes, resumePortion } from './gouts/logique';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
-import { PrimaryButton, Stepper, Field, Empty, RoundIcon, LigneInfo } from './ui';
+import { PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import {
   AddedSheet,
@@ -43,6 +44,7 @@ import {
   Sheet,
   SubstituteSheet,
   CarnetsSheet,
+  FeuilleActions,
   warningList,
 } from './Sheets';
 import {
@@ -321,6 +323,16 @@ export default function RecipeScreen({
   const [subs, setSubs] = useState({});
   const [subFor, setSubFor] = useState(null);
   const [carnetsOpen, setCarnetsOpen] = useState(false);
+  // Autre onglet du bas touché : les feuilles se ferment (pas de feuille oubliée au retour).
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (focused) return;
+    setMenu(false);
+    setSubFor(null);
+    setCarnetsOpen(false);
+    setPlanPick(false);
+    setAddWeek(false);
+  }, [focused]);
   // Remplacements tenus par MenusContext (mêmes données que les courses) ; relus du disque à l'ouverture
   // si le contexte ne les fournit pas.
   const subsCtx = m.substitutions;
@@ -875,7 +887,7 @@ export default function RecipeScreen({
                         {c.cle === 'kcal'
                           ? t('gouts.portion.energie', 'Énergie')
                           : c.cle === 'proteines'
-                            ? t('recipe.protein')
+                            ? t('fiche.nutri.protein') // « Protéines » : l'unité est déjà dans « 5 g »
                             : t('gouts.portion.prix', 'Prix')}
                       </Text>
                     </View>
@@ -1024,7 +1036,8 @@ export default function RecipeScreen({
                         name: texts.ingredientName(orig),
                       })}
                     >
-                      <Text style={s.subBtnTxt} numberOfLines={1}>
+                      <Ionicons name="swap-horizontal" size={12} color={T.ink} style={{ marginRight: 3 }} />
+                      <Text style={s.subBtnTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
                         {l.remplace ? t('recettesPlus.sub.replaced') : t('recettesPlus.sub.button')}
                       </Text>
                     </TouchableOpacity>
@@ -1045,7 +1058,8 @@ export default function RecipeScreen({
                 <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
                 {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
               </View>
-              <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</TexteEquilibre>
+              {/* paragraphe sur toute la largeur (le resserrement équilibré le tassait en colonne étroite) */}
+              <Text style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</Text>
               <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
             </View>
           ))}
@@ -1275,21 +1289,18 @@ export default function RecipeScreen({
         />
       </View>
       {menu ? (
-        <Sheet onClose={() => setMenu(false)} label={t('common.close')}>
-          {actionsMenu.map((x, i) => (
-            <LigneInfo
-              key={x.key}
-              icon={x.icon}
-              label={x.label}
-              danger={x.danger}
-              last={i === actionsMenu.length - 1}
-              onPress={() => {
-                setMenu(false);
-                x.run();
-              }}
-            />
-          ))}
-        </Sheet>
+        // même feuille d'actions que les autres menus ⋯ : titre (la recette) et « Annuler »
+        <FeuilleActions
+          titre={texts.recipeTitle(id)}
+          actions={actionsMenu.map((x) => ({
+            key: x.key,
+            icon: x.icon,
+            label: x.label,
+            danger: x.danger,
+            onPress: x.run,
+          }))}
+          onClose={() => setMenu(false)}
+        />
       ) : null}
       {subFor ? (
         <SubstituteSheet
@@ -1674,8 +1685,19 @@ const s = creerStyles(() => ({
   },
   bubbleQty: { fontSize: 13, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
   bubbleName: { fontSize: 12, color: T.muted, marginTop: 1, textAlign: 'center', lineHeight: 16 },
-  subBtn: { marginTop: 4, minHeight: 28, justifyContent: 'center', paddingHorizontal: 4 },
-  subBtnTxt: { fontSize: 12, fontWeight: '700', color: T.ink, textDecorationLine: 'underline' },
+  // « Remplacer » : petite pastille collée sous le nom de son ingrédient (même cellule, même fond)
+  subBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    maxWidth: '100%',
+    marginTop: 2,
+    minHeight: 26,
+    paddingHorizontal: 8,
+    borderRadius: 13,
+    backgroundColor: T.subtle,
+  },
+  subBtnTxt: { flexShrink: 1, fontSize: 12, fontWeight: '700', color: T.ink },
   stepHead: {
     flexDirection: 'row',
     alignItems: 'center',

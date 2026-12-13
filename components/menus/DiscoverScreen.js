@@ -10,6 +10,7 @@ import React, {
   useEffect,
   useRef,
 } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -326,6 +327,14 @@ export default function DiscoverScreen({
   );
   // « Dans mon frigo » : même feuille que « Ce que j'ai déjà » (garde-manger réuni), puis ses recettes.
   const [frigoOuvert, setFrigoOuvert] = useState(false);
+  // Autre onglet du bas touché : les feuilles se ferment (pas de feuille oubliée au retour).
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (focused) return;
+    setAddRecipe(null);
+    setFiltresOuverts(false);
+    setFrigoOuvert(false);
+  }, [focused]);
   const activeLinesMenus = m.activeLines;
   // Carte du garde-manger : tout ce qui est chez vous (« Cette semaine » et « Toujours »), comme Ma semaine.
   const pantryProfil = profile && Array.isArray(profile.pantry) ? profile.pantry : null;
@@ -648,10 +657,12 @@ export default function DiscoverScreen({
 
   // Rangées de suggestions d'Idées : seulement sans recherche ni filtre. Chaque thème tire quelques positions
   // dans ses résultats (mélange stable de la journée), une recette n'apparaît que dans une rangée,
-  // et seules ces quelques dizaines de recettes deviennent des objets.
+  // et seules ces quelques dizaines de recettes deviennent des objets. Un filtre de la feuille (prix, protéines,
+  // kcal, tri…) compte aussi : les résultats filtrés passent alors en premier, sans les sélections.
   const noFilter =
     mode === 'ideas' &&
     !dq &&
+    puces.length === 0 &&
     !group &&
     tags.length === 0 &&
     !balanced &&
@@ -1173,7 +1184,8 @@ export default function DiscoverScreen({
         valeur={q}
         onChangeValeur={setQ}
         icone="search"
-        placeholder={t('discover.barPlaceholder', 'Rechercher parmi +12 000 recettes')}
+        // court : jamais coupé par l'icône photo, sans chiffre qui contredirait le total des filtres
+        placeholder={t('fix3.rechercherRecette', 'Rechercher une recette')}
         sansSuggestions={mode !== 'ideas' || !!q}
         style={{ marginTop: 4 }}
       />
