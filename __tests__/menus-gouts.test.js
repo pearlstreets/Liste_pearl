@@ -42,6 +42,7 @@ import {
   noterRecette,
   refuserRecette,
   effacerRefus,
+  annulerRefus,
   listeRefusDefinitifs,
   preferenceIngredient,
   lireGouts,
@@ -185,6 +186,8 @@ describe('forme stockée', () => {
     expect(s.cles).toEqual(['riz', 'saumon', 'oeuf']);
     expect(s.sansQuantite).toEqual(['riz', 'saumon']);
     expect(s.jours.get('saumon')).toBe(1);
+    expect(s.quantites.get('oeuf')).toEqual({ qty: 2, unit: 'u' });
+    expect(s.quantites.has('riz')).toBe(false);
   });
 });
 
@@ -224,6 +227,15 @@ describe('signaux de classement', () => {
     expect(avec(REFUS_JOURS + 1).score(r('z'))).toBe(0);
     expect(avec(0, ['soir']).score(r('z'), null, 'midi')).toBeCloseTo(POIDS.refus / 2, 5);
     expect(avec(0, ['soir']).score(r('z'), null, 'soir')).toBeCloseTo(POIDS.refus, 5);
+  });
+
+  test('refus répétés : pénalité plafonnée (plusieurs « Changer » du même plat)', () => {
+    const avec = (c) =>
+      creerScoreurPerso({ now: NOW, gouts: { refus: { z: { u: NOW, c } } } }).score(r('z'));
+    expect(avec(2)).toBeLessThan(avec(1));
+    expect(avec(3)).toBe(POIDS.refusMax);
+    expect(avec(9)).toBe(POIDS.refusMax);
+    expect(POIDS.refusMax).toBeGreaterThanOrEqual(-60);
   });
 
   test('« jamais » exclut (foyer, ou personne qui mange) ; « évite » pénalise', () => {
@@ -351,22 +363,37 @@ describe('générateur : goûts appliqués', () => {
     expect(perime).toEqual(classement({}));
   });
 
-  test('budget du plan : ce qui est déjà chez vous (sans quantité) n est pas racheté', () => {
-    const gen = (fridge) =>
+  test('budget du plan : le frigo couvre un repas (sans quantité) ou la quantité saisie, jamais tout', () => {
+    const gen = (fridge, locked = { '0-soir': 'poulet-riz' }) =>
       generatePlan({
         recipes: RECIPES,
         ingredients: INGREDIENTS,
         profile: { adults: 2, slots: SOIR, fridge },
-        locked: { '0-soir': 'poulet-riz' },
+        locked,
         seed: 1,
       });
     const sans = gen([]);
     const avec = gen(['poulet']);
     expect(avec.budget.estimated).toBeLessThan(sans.budget.estimated);
-    // quantité connue : prudence, le budget ne baisse pas
-    expect(gen([{ key: 'poulet', qty: 100, unit: 'g' }]).budget.estimated).toBe(
-      sans.budget.estimated
-    );
+    // quantité saisie suffisante : même remise ; quantité minuscule : remise moindre (jamais négative)
+    const beaucoup = gen([{ key: 'poulet', qty: 5, unit: 'kg' }]);
+    expect(beaucoup.budget.estimated).toBeLessThanOrEqual(avec.budget.estimated);
+    const peu = gen([{ key: 'poulet', qty: 1, unit: 'g' }]);
+    expect(peu.budget.estimated).toBeGreaterThanOrEqual(avec.budget.estimated);
+    expect(peu.budget.estimated).toBeLessThanOrEqual(sans.budget.estimated);
+    // un poulet sans quantité, deux repas au poulet pour 4 (un paquet chacun) : le second reste à acheter
+    const deux = (fridge) =>
+      generatePlan({
+        recipes: RECIPES,
+        ingredients: INGREDIENTS,
+        profile: { adults: 4, slots: { '0-soir': true, '1-soir': true }, fridge },
+        locked: { '0-soir': 'poulet-riz', '1-soir': 'poulet-riz' },
+        seed: 1,
+      });
+    const deuxSans = deux([]);
+    const deuxAvec = deux(['poulet']);
+    const deuxTout = deux([{ key: 'poulet', qty: 5, unit: 'kg' }]);
+    expect(deuxAvec.budget.estimated).toBeGreaterThan(deuxTout.budget.estimated);
   });
 });
 
@@ -447,6 +474,18 @@ describe('API et stockage', () => {
     expect(listeRefusDefinitifs().map((x) => x.id)).toEqual(['boeuf-pates']);
     await effacerRefus('boeuf-pates');
     expect((await loadGouts()).refus).toEqual({});
+  });
+
+  test('annuler un « Changer » : le refus d avant revient tel quel (ou disparaît)', async () => {
+    await refuserRecette('poulet-riz', { slot: 'soir' });
+    const avant = lireGouts().refus['poulet-riz'];
+    await refuserRecette('poulet-riz', { slot: 'midi' });
+    expect(lireGouts().refus['poulet-riz'].c).toBe(2);
+    await annulerRefus('poulet-riz', avant);
+    expect((await loadGouts()).refus['poulet-riz']).toEqual(avant);
+    await refuserRecette('boeuf-pates');
+    await annulerRefus('boeuf-pates', null);
+    expect((await loadGouts()).refus['boeuf-pates']).toBeUndefined();
   });
 
   test('donnée illisible sur le disque : valeurs par défaut, puis réécrite proprement', async () => {
