@@ -202,6 +202,7 @@ const USER_KEYS_TO_REMOVE = [
   'PEARL_DRIVER_COUNTRY',
   'menus.cuisineEnCours', // ancienne sauvegarde unique du mode cuisine (KitchenMode)
   'menus.cuisineLotMinuteurs', // minuteurs de la cuisine en lot (CookMode)
+  'menus.cuisineLotMinuteursLibres', // minuteurs libres de la cuisine en lot (CookMode)
 ];
 // Remises à vide (et non supprimées) : les écrans relisent ces clés au focus.
 const USER_KEYS_TO_EMPTY = [
@@ -218,6 +219,7 @@ const isUserScopedKey = (k) =>
     (k.startsWith('USER_') && k.endsWith('_DATA')) || // anciennes copies par compte
     k.startsWith('__SECURE__') ||
     k.startsWith('menus.cuisineEnCours.') || // cuisine en cours, une sauvegarde par recette (KitchenMode)
+    k.startsWith('menus.minuteursLibres.') || // minuteurs libres, un par recette (KitchenMode)
     // Archives du journal Muscu : sinon lisibles par le compte suivant.
     (typeof MUSCU_LOG_ARCHIVE_PREFIX === 'string' && k.startsWith(MUSCU_LOG_ARCHIVE_PREFIX)));
 

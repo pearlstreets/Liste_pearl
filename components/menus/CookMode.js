@@ -269,11 +269,17 @@ function StepCook({ id, persons, onClose, guided }) {
     cancelCookAlarms(LOT_GROUP);
     AsyncStorage.removeItem(LOT_KEY).catch(() => {});
     oublierMinuteursLibres(LOT_LIBRES_KEY, LOT_GROUP);
-    if (guided) {
-      await guided.onAdvance(cur);
-      await guided.onFinish();
-    } else await markCooked(id);
-    onClose();
+    // Un échec d'enregistrement ne doit pas laisser l'écran bloqué ouvert.
+    try {
+      if (guided) {
+        await guided.onAdvance(cur);
+        await guided.onFinish();
+      } else await markCooked(id);
+    } catch {
+      // ignorée : l'écran se ferme quand même
+    } finally {
+      onClose();
+    }
   };
   const next = () => {
     if (guided) guided.onAdvance(cur);
