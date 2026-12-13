@@ -7,6 +7,7 @@ import {
   BackHandler,
   StyleSheet,
   DeviceEventEmitter,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
@@ -454,7 +455,17 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     borderRadius: RAYON.segmentInterieur,
     paddingHorizontal: 8,
+    // Web : adjustsFontSizeToFit n'existe pas, le libellé serait coupé ; 4 pt de chaque côté à la place de 8.
+    ...Platform.select({ web: { paddingHorizontal: 4 }, default: {} }),
   },
   segOn: { backgroundColor: MARCHE.accent },
-  segTxt: { ...TYPO.boutonPetit, color: T.muted },
+  segTxt: {
+    ...TYPO.boutonPetit,
+    color: T.muted,
+    // Web : taille minimale que le natif atteint avec minimumFontScale (12 pt), libellé jamais tronqué.
+    ...Platform.select({
+      web: { fontSize: Math.round(TYPO.boutonPetit.fontSize * 0.86) },
+      default: {},
+    }),
+  },
 }));
