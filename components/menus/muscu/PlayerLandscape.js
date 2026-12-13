@@ -27,7 +27,7 @@ import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import SoundPills from './SoundPills';
 import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
-import { findCursor, targetOf } from '../../../lib/menus/muscuSeance';
+import { findCursor, restAfter, targetOf } from '../../../lib/menus/muscuSeance';
 import { beatsRecord, buzzRecord, keepScreenAwake, tapSet } from '../../../lib/menus/muscuFeedback';
 import {
   muscuAudioAvailable,
@@ -204,11 +204,13 @@ export default function PlayerLandscape({
     });
     activeRef.current = next;
     setCount(0);
-    if (!pick(next)) {
+    const nc = pick(next);
+    if (!nc) {
       finishAll();
       return;
     }
-    const total = Math.max(5, xx.rest || 90);
+    // Superset : repos court d'un membre au suivant dans le même tour, repos complet en fin de tour.
+    const total = restAfter(next, c.i, c.j, nc);
     setRest({ end: Date.now() + total * 1000, total });
     setNow(Date.now());
     setPhase('rest');

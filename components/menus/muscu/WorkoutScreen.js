@@ -82,6 +82,7 @@ import {
   effortOfSet,
   explainLoad,
   findCursor,
+  restAfter,
   firstUndone,
   moveExercise,
   progressOf,
@@ -707,11 +708,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setOpenRow(null);
     setWhy(false);
     Keyboard.dismiss();
-    if (!findCursor(ref.current, focusRef.current)) {
+    const nxt = findCursor(ref.current, focusRef.current);
+    if (!nxt) {
       doFinish();
       return;
     }
-    startRest(Math.max(5, x.rest || 90), i, false);
+    // Superset : repos court d'un membre au suivant dans le même tour, repos complet en fin de tour.
+    startRest(restAfter(ref.current, i, j, nxt), i, false);
     setTimeout(() => scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: true }), 80);
   };
 

@@ -5,6 +5,8 @@ import {
   findCursor,
   skipTarget,
   groupOf,
+  restAfter,
+  SUPERSET_REST,
   progressOf,
   setKgAt,
   setRepsAt,
@@ -431,5 +433,61 @@ describe('réglages de la séance', () => {
   test('une clé par personne', () => {
     expect(reglagesKey(null)).toBe('MENUS_MUSCU_SEANCE');
     expect(reglagesKey('p2')).toBe('MENUS_MUSCU_SEANCE:p2');
+  });
+});
+
+describe('repos après une série', () => {
+  test('superset : repos court de A à B, repos complet en fin de tour', () => {
+    let s = sess([
+      ex('developpe-couche', [set(60, 10), set(60, 10)], { superset: 'A', rest: 120 }),
+      ex('rowing-barre', [set(50, 10), set(50, 10)], { superset: 'A', rest: 90 }),
+      ex('pompes', [set(0, 10)]),
+    ]);
+    s = validateSet(s, 0, 0);
+    expect(restAfter(s, 0, 0, findCursor(s))).toBe(SUPERSET_REST); // A1 -> B1
+    s = validateSet(s, 1, 0);
+    expect(restAfter(s, 1, 0, findCursor(s))).toBe(90); // B1 -> A2 : fin du tour
+    s = validateSet(s, 0, 1);
+    s = validateSet(s, 1, 1);
+    expect(restAfter(s, 1, 1, findCursor(s))).toBe(90); // vers pompes : autre exercice
+  });
+
+  test('hors superset, même exercice ou données abîmées : repos prévu, jamais d’exception', () => {
+    const s = sess([ex('pompes', [set(0, 10, true), set(0, 10)], { rest: 60 }), ex('squat', [set(80, 5)], { rest: 0 })]);
+    expect(restAfter(s, 0, 0, { i: 0, j: 1 })).toBe(60);
+    expect(restAfter(s, 0, 0, { i: 1, j: 0 })).toBe(60);
+    expect(restAfter(s, 1, 0, null)).toBe(90);
+    expect(restAfter(null, 3, 0, null)).toBe(90);
+    expect(restAfter(s, 0, 0, { i: 9, j: 0 })).toBe(60);
+  });
+
+  test('repos prévu plus court que le repos de superset : le plus court', () => {
+    const s = sess([
+      ex('developpe-couche', [set(60, 10, true), set(60, 10)], { superset: 'B', rest: 8 }),
+      ex('rowing-barre', [set(50, 10)], { superset: 'B' }),
+    ]);
+    expect(restAfter(s, 0, 1, { i: 1, j: 0 })).toBe(8);
+  });
+
+  test('superset inégal : fin du plus court puis reste du plus long = repos complet', () => {
+    // A 3 séries, B 2 : après B2, A3 vient au tour suivant.
+    const s = sess([
+      ex('developpe-couche', [set(60, 10, true), set(60, 10, true), set(60, 10)], { superset: 'A' }),
+      ex('rowing-barre', [set(50, 10, true), set(50, 10, true)], { superset: 'A' }),
+    ]);
+    expect(restAfter(s, 1, 1, findCursor(s))).toBe(90);
+  });
+
+  test('exercice choisi en premier dans le superset (B1 A1 B2 A2) : court dans le tour', () => {
+    let s = sess([
+      ex('developpe-couche', [set(60, 10), set(60, 10)], { superset: 'A' }),
+      ex('rowing-barre', [set(50, 10), set(50, 10)], { superset: 'A' }),
+    ]);
+    s = validateSet(s, 1, 0);
+    const c = findCursor(s, 1);
+    expect(c).toEqual({ i: 0, j: 0 });
+    expect(restAfter(s, 1, 0, c)).toBe(SUPERSET_REST);
+    s = validateSet(s, 0, 0);
+    expect(restAfter(s, 0, 0, findCursor(s, 1))).toBe(90);
   });
 });
