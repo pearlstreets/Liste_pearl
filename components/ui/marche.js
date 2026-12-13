@@ -67,7 +67,7 @@ const PALETTE_CLAIRE = {
   ongletsFond: 'rgba(255,255,255,0.96)',
   ongletsContour: '#E3E6E1',
   danger: '#D92D20',
-  voile: 'rgba(0,0,0,0.32)', // fond derrière une fenêtre : gris neutre léger (l'ancien vert sombre ternissait l'écran)
+  voile: 'rgba(0,0,0,0.2)', // fond derrière une fenêtre : gris neutre léger (l'ancien vert sombre ternissait l'écran)
 };
 
 // Objet unique mis à jour sur place au changement de mode (ne jamais copier une valeur au chargement d'un module).
