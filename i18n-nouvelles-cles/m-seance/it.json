@@ -55,6 +55,7 @@
       "why_first": "Prima volta: carico iniziale prudente, stimato dal suo profilo e dalla sua attrezzatura. Lo regoli con − e +.",
       "why_hold": "Settimana di scarico: carico dell’ultima volta ({{last}}) mantenuto per recuperare.",
       "why_reps": "L’ultima volta: {{last}}. Stesso carico, punti a una ripetizione in più.",
+      "why_reset": "Torni a {{kg}} kg",
       "why_top": "Parte alta dell’intervallo raggiunta e niente di più pesante con la sua attrezzatura: punti a più ripetizioni.",
       "why_up": "L’ultima volta: {{last}}, in cima all’intervallo, quindi +{{diff}} kg."
     }

@@ -55,6 +55,7 @@
       "why_first": "Första gången: försiktig startvikt, uppskattad utifrån din profil och utrustning. Justera med − och +.",
       "why_hold": "Avlastningsvecka: förra gångens vikt ({{last}}) behålls så att du återhämtar dig.",
       "why_reps": "Förra gången: {{last}}. Samma vikt, sikta på en repetition till.",
+      "why_reset": "Återgå till {{kg}} kg",
       "why_top": "Toppen av intervallet nådd och inget tyngre med din utrustning: sikta på fler repetitioner.",
       "why_up": "Förra gången: {{last}}, i toppen av intervallet, därför +{{diff}} kg."
     }

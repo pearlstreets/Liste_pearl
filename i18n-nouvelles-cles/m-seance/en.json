@@ -55,6 +55,7 @@
       "why_first": "First time: a cautious starting weight, estimated from your profile and equipment. Adjust with − and +.",
       "why_hold": "Deload week: last time’s weight ({{last}}) kept so you can recover.",
       "why_reps": "Last time: {{last}}. Same weight, aim for one more rep.",
+      "why_reset": "Go back to {{kg}} kg",
       "why_top": "Top of the range reached and nothing heavier with your equipment: aim for more reps.",
       "why_up": "Last time: {{last}}, at the top of the range, so +{{diff}} kg."
     }

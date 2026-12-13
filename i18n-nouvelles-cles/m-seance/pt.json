@@ -55,6 +55,7 @@
       "why_first": "Primeira vez: carga inicial prudente, estimada pelo seu perfil e equipamento. Ajuste com − e +.",
       "why_hold": "Semana leve: carga da última vez ({{last}}) mantida para recuperar.",
       "why_reps": "Da última vez: {{last}}. Mesma carga, tente uma repetição a mais.",
+      "why_reset": "Voltar a {{kg}} kg",
       "why_top": "Topo da faixa atingido e nada mais pesado com o seu equipamento: busque mais repetições.",
       "why_up": "Da última vez: {{last}}, no topo da faixa, por isso +{{diff}} kg."
     }

@@ -55,6 +55,7 @@
       "why_first": "Erstes Mal: vorsichtiges Startgewicht, geschätzt nach Ihrem Profil und Ihrer Ausrüstung. Mit − und + anpassen.",
       "why_hold": "Entlastungswoche: Gewicht vom letzten Mal ({{last}}) beibehalten, damit Sie sich erholen.",
       "why_reps": "Letztes Mal: {{last}}. Gleiches Gewicht, versuchen Sie eine Wiederholung mehr.",
+      "why_reset": "Zurück zu {{kg}} kg",
       "why_top": "Oberes Ende erreicht und nichts Schwereres mit Ihrer Ausrüstung: mehr Wiederholungen anstreben.",
       "why_up": "Letztes Mal: {{last}}, am oberen Ende des Bereichs, daher +{{diff}} kg."
     }

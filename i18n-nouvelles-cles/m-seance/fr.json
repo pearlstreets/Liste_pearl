@@ -55,6 +55,7 @@
       "why_first": "Première fois : charge de départ prudente, estimée d’après votre profil et votre matériel. Ajustez avec − et +.",
       "why_hold": "Semaine allégée : charge de la dernière fois ({{last}}) gardée pour récupérer.",
       "why_reps": "La dernière fois : {{last}}. Même charge, visez une répétition de plus.",
+      "why_reset": "Revenir à {{kg}} kg",
       "why_top": "Haut de la fourchette atteint et rien de plus lourd avec votre matériel : visez plus de répétitions.",
       "why_up": "La dernière fois : {{last}}, en haut de la fourchette, d’où +{{diff}} kg."
     }

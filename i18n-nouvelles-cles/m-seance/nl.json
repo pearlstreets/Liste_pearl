@@ -55,6 +55,7 @@
       "why_first": "Eerste keer: voorzichtig startgewicht, geschat op basis van uw profiel en materiaal. Pas aan met − en +.",
       "why_hold": "Herstelweek: gewicht van vorige keer ({{last}}) behouden om te herstellen.",
       "why_reps": "Vorige keer: {{last}}. Zelfde gewicht, probeer één herhaling meer.",
+      "why_reset": "Terug naar {{kg}} kg",
       "why_top": "Bovenkant van het bereik gehaald en niets zwaarders met uw materiaal: ga voor meer herhalingen.",
       "why_up": "Vorige keer: {{last}}, bovenaan het bereik, dus +{{diff}} kg."
     }

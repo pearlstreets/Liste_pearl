@@ -55,6 +55,7 @@
       "why_first": "Primera vez: peso inicial prudente, estimado según su perfil y su material. Ajuste con − y +.",
       "why_hold": "Semana de descarga: se mantiene el peso de la última vez ({{last}}) para recuperarse.",
       "why_reps": "La última vez: {{last}}. Mismo peso, intente una repetición más.",
+      "why_reset": "Volver a {{kg}} kg",
       "why_top": "Parte alta del rango alcanzada y nada más pesado con su material: busque más repeticiones.",
       "why_up": "La última vez: {{last}}, en lo alto del rango, de ahí +{{diff}} kg."
     }
