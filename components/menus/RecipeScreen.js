@@ -405,7 +405,7 @@ export default function RecipeScreen({
     [m.fridge, texts]
   );
   // Note privée : invitation « Vous avez aimé ? » en haut d'un plat cuisiné récemment, sinon après les étapes.
-  const notePrivee = useNotePrivee(recipe ? id : null, cooked ? cooked[id] : null);
+  const notePrivee = useNotePrivee(recipe && !recipe.custom ? id : null, cooked ? cooked[id] : null);
   const personnesFoyer = useMemo(() => activeMembers(profile), [profile]);
   const [noteEnHaut, setNoteEnHaut] = useState(false);
   useEffect(() => setNoteEnHaut(false), [id]);
