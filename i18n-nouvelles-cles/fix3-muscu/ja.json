@@ -1,0 +1,25 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "以前のプログラムはまだありません",
+      "wk_last_start_ajuster": "開始重量はあなたに合わせて計算されています。重すぎる場合は − と + で調整してください。",
+      "sx": {
+        "passeFin": "スキップ：{{name}}。セッションの最後に移動しました",
+        "passeFin_sub": "セッションの最後に移動し、他の種目の後に行います",
+        "seriesTotal": "合計 {{count}} セット",
+        "seriesTotal_other": "合計 {{count}} セット"
+      }
+    },
+    "suivi": {
+      "eauVide": "この期間に記録された水はありません。",
+      "noterEau": "1杯を記録",
+      "sommeilVide": "この期間に記録された睡眠はありません。",
+      "noterNuit": "睡眠を記録"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "45分のセッション"
+      }
+    }
+  }
+}
