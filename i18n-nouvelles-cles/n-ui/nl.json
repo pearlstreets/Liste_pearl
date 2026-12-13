@@ -1,0 +1,82 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "Waarom:",
+        "frigo": "gebruikt uw {{noms}}",
+        "aime": "u vond het lekker",
+        "favori": "in uw favorieten",
+        "saison": "van het seizoen",
+        "rapide": "snel klaar",
+        "budget": "voordelig",
+        "variete": "voor afwisseling",
+        "proteines": "rijk aan eiwitten",
+        "duel": "gekozen bij ‘A of B?’",
+        "nouveau": "iets nieuws"
+      },
+      "moins": "Minder vaak",
+      "moinsFait": "Dit gerecht wordt minder vaak voorgesteld",
+      "jamais": "Niet meer voorstellen",
+      "jamaisFait": "Dit gerecht wordt u niet meer voorgesteld",
+      "remplacer": {
+        "chercher": "Zoek een recept",
+        "idees": "Ideeën voor deze maaltijd",
+        "favoris": "Mijn favorieten",
+        "apprecies": "Al gekookt en lekker gevonden"
+      },
+      "duel": {
+        "titre": "Vanavond: A of B?",
+        "sous": "Eén tik: uw volgende menu’s passen nog beter bij u.",
+        "ou": "of",
+        "merci": "Bedankt, we onthouden uw smaak"
+      },
+      "antigaspi": {
+        "aide": "Geef aan wanneer uw verse producten op moeten: we stellen recepten voor voordat ze bederven.",
+        "aucuneRecette": "Nog geen recept gevonden met deze producten.",
+        "auj": "Vandaag",
+        "demain": "Morgen",
+        "dates": "Data van uw producten",
+        "depasse": "Datum verstreken",
+        "frigoVide": "Voeg eerst uw producten toe bij ‘Al in huis’: daarna kunt u hier hun datum invullen.",
+        "notifTitre": "Morgen opmaken",
+        "rappel": "Herinner me de dag ervoor om 18.00 uur",
+        "recettes": "Recepten die ze gebruiken",
+        "semaine": "1 week",
+        "titre": "Snel op te maken",
+        "troisJours": "3 dagen",
+        "utilise": "gebruikt {{noms}}",
+        "voir": "Recepten bekijken",
+        "bandeau_one": "{{count}} product snel opmaken: {{noms}}",
+        "bandeau_other": "{{count}} producten snel opmaken: {{noms}}",
+        "dansJours_one": "Over {{count}} dag",
+        "dansJours_other": "Over {{count}} dagen",
+        "notifTexte_one": "{{noms}}: denk er morgen aan.",
+        "notifTexte_other": "{{noms}}: denk er morgen aan."
+      },
+      "chezVous": {
+        "marque": "al in huis",
+        "legende_one": "{{count}} ingrediënt al in huis",
+        "legende_other": "{{count}} ingrediënten al in huis"
+      },
+      "note": {
+        "question": "Vond u het lekker?",
+        "merci": "Bedankt, genoteerd",
+        "aime": "Ja",
+        "bof": "Gaat wel",
+        "pasAime": "Nee",
+        "pour": "Voor {{nom}}",
+        "pourQui": "Voor wie?",
+        "foyer": "Hele huishouden"
+      },
+      "minuteur": {
+        "lancer": "{{min}} min",
+        "lancerA11y": "Start een timer van {{min}} min"
+      },
+      "portion": {
+        "energie": "Energie",
+        "grammes": "{{n}} g",
+        "prix": "Prijs"
+      }
+    }
+  }
+}

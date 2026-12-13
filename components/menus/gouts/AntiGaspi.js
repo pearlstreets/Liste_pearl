@@ -129,7 +129,8 @@ export const AntiGaspiBandeau = memo(function AntiGaspiBandeau({ antiGaspi, text
   const texte = t('gouts.antigaspi.bandeau', {
     count: items.length,
     noms,
-    defaultValue: '{{count}} produits à utiliser vite : {{noms}}',
+    defaultValue:
+      items.length === 1 ? '{{count}} produit à utiliser vite : {{noms}}' : '{{count}} produits à utiliser vite : {{noms}}',
   });
   return (
     <View style={[s.bandeau, style]}>
@@ -214,7 +215,10 @@ export const AntiGaspiFeuille = memo(function AntiGaspiFeuille({ antiGaspi, onCl
     const d = joursEntre(auj, date);
     if (d === 0) return t('gouts.antigaspi.auj', 'Aujourd’hui');
     if (d === 1) return t('gouts.antigaspi.demain', 'Demain');
-    return t('gouts.antigaspi.dansJours', { count: d, defaultValue: 'Dans {{count}} jours' });
+    return t('gouts.antigaspi.dansJours', {
+      count: d,
+      defaultValue: d === 1 ? 'Dans {{count}} jour' : 'Dans {{count}} jours',
+    });
   };
   // Sans produit à finir, les dates s'ouvrent d'emblée (c'est la seule chose à faire ici).
   const montrerDates = datesOuvertes || !items.length;
