@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "Show {{count}} more ({{total}} in total)",
       "pg_voirPlus_other": "Show {{count}} more ({{total}} in total)",
       "pg_zonesOk_one": "{{count}} muscle out of {{total}} in the zone",
-      "pg_zonesOk_other": "{{count}} muscles out of {{total}} in the zone"
+      "pg_zonesOk_other": "{{count}} muscles out of {{total}} in the zone",
+      "pg_archChargement": "Loading…",
+      "pg_archVoir": "See older sessions (archive)",
+      "pg_impNoteContexte": "They already count in Progress. The next suggested session, recommended weights and records will include them when you reopen the app."
     }
   }
 }

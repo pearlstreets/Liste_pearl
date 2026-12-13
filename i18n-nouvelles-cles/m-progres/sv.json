@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "Visa {{count}} till ({{total}} totalt)",
       "pg_voirPlus_other": "Visa {{count}} till ({{total}} totalt)",
       "pg_zonesOk_one": "{{count}} av {{total}} muskler i zonen",
-      "pg_zonesOk_other": "{{count}} av {{total}} muskler i zonen"
+      "pg_zonesOk_other": "{{count}} av {{total}} muskler i zonen",
+      "pg_archChargement": "Laddar…",
+      "pg_archVoir": "Visa äldre pass (arkiv)",
+      "pg_impNoteContexte": "De räknas redan i Framsteg. Nästa föreslagna pass, rekommenderade vikter och rekord tar hänsyn till dem när du öppnar appen igen."
     }
   }
 }

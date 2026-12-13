@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "Nog {{count}} tonen ({{total}} in totaal)",
       "pg_voirPlus_other": "Nog {{count}} tonen ({{total}} in totaal)",
       "pg_zonesOk_one": "{{count}} van {{total}} spieren in de zone",
-      "pg_zonesOk_other": "{{count}} van {{total}} spieren in de zone"
+      "pg_zonesOk_other": "{{count}} van {{total}} spieren in de zone",
+      "pg_archChargement": "Laden…",
+      "pg_archVoir": "Oudere trainingen bekijken (archief)",
+      "pg_impNoteContexte": "Ze tellen al mee in Voortgang. De volgende voorgestelde training, de aanbevolen gewichten en de records houden er rekening mee zodra u de app opnieuw opent."
     }
   }
 }

@@ -47,6 +47,7 @@ import ScoreForce from './progres/ScoreForce';
 import CalendrierSeances from './progres/CalendrierSeances';
 import ImportCsv from './progres/ImportCsv';
 import Outils from './progres/Outils';
+import useArchives from './progres/useArchives';
 import { partagerTexte } from './progres/commun';
 
 const HISTORY_SHORT = 5;
@@ -120,6 +121,8 @@ export default function ProgressPanel({ suivi: sp } = {}) {
     today,
     exName,
     lecture,
+    personneId,
+    program,
   } = useMuscu();
   const [detail, setDetail] = useState(null);
   const [openId, setOpenId] = useState(null);
@@ -192,8 +195,15 @@ export default function ProgressPanel({ suivi: sp } = {}) {
     [logVu]
   );
 
-  const opened = openId ? history.find((x) => x.id === openId) : null;
-  const shown = history.slice(0, nbVus);
+  // Archives annuelles (séances au-delà du journal) : relues à la demande, en lecture seule, après le journal.
+  const arch = useArchives(personneId, log);
+  const histoire = useMemo(
+    () => (arch.seances && arch.seances.length ? [...history, ...arch.seances] : history),
+    [history, arch.seances]
+  );
+  const opened = openId ? histoire.find((x) => x.id === openId) : null;
+  const openedArchive = !!opened && !history.some((x) => x.id === opened.id);
+  const shown = histoire.slice(0, nbVus);
 
   errRef.current = () => {
     setARetirer(null);
@@ -346,17 +356,29 @@ export default function ProgressPanel({ suivi: sp } = {}) {
               />
             ))}
           </Card>
-          {history.length > nbVus ? (
+          {histoire.length > nbVus ? (
             <TextLink
               label={t('muscu.pg_voirPlus', {
-                count: Math.min(HISTORY_STEP, history.length - nbVus),
-                total: history.length,
+                count: Math.min(HISTORY_STEP, histoire.length - nbVus),
+                total: histoire.length,
                 defaultValue: 'Voir {{count}} de plus ({{total}} au total)',
               })}
               onPress={() => setNbVus((v) => v + HISTORY_STEP)}
               style={s.seeAll}
             />
-          ) : history.length > HISTORY_SHORT ? (
+          ) : null}
+          {histoire.length <= nbVus && arch.disponible && !arch.seances ? (
+            <TextLink
+              label={
+                arch.chargement
+                  ? t('muscu.pg_archChargement', 'Chargement…')
+                  : t('muscu.pg_archVoir', 'Voir les séances plus anciennes (archive)')
+              }
+              onPress={arch.charger}
+              style={s.seeAll}
+            />
+          ) : null}
+          {histoire.length <= nbVus && histoire.length > HISTORY_SHORT ? (
             <TextLink
               label={t('muscu.av_st_seeLess')}
               onPress={() => setNbVus(HISTORY_SHORT)}
@@ -392,7 +414,10 @@ export default function ProgressPanel({ suivi: sp } = {}) {
         </Card>
       ) : null}
 
-      {hasLog ? <Outils onImporter={() => setImportOpen(true)} /> : null}
+      {/* Journal vide : l'import est proposé plus haut, le partage du programme reste ici. */}
+      {hasLog || program ? (
+        <Outils onImporter={hasLog ? () => setImportOpen(true) : null} />
+      ) : null}
 
       <Sheet
         visible={!!opened}
@@ -401,7 +426,10 @@ export default function ProgressPanel({ suivi: sp } = {}) {
         full
       >
         {opened ? (
-          <SessionDetail session={opened} onDelete={lecture ? null : confirmDelete} />
+          <SessionDetail
+            session={opened}
+            onDelete={lecture || openedArchive ? null : confirmDelete}
+          />
         ) : null}
       </Sheet>
       <WeightSheet

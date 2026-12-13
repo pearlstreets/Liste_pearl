@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "{{count}} weitere anzeigen ({{total}} insgesamt)",
       "pg_voirPlus_other": "{{count}} weitere anzeigen ({{total}} insgesamt)",
       "pg_zonesOk_one": "{{count}} von {{total}} Muskeln im Zielbereich",
-      "pg_zonesOk_other": "{{count}} von {{total}} Muskeln im Zielbereich"
+      "pg_zonesOk_other": "{{count}} von {{total}} Muskeln im Zielbereich",
+      "pg_archChargement": "Wird geladen…",
+      "pg_archVoir": "Ältere Einheiten ansehen (Archiv)",
+      "pg_impNoteContexte": "Sie zählen bereits im Fortschritt. Die nächste vorgeschlagene Einheit, die empfohlenen Gewichte und die Rekorde berücksichtigen sie, sobald Sie die App erneut öffnen."
     }
   }
 }

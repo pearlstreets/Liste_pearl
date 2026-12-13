@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "再显示 {{count}} 条（共 {{total}} 条）",
       "pg_voirPlus_other": "再显示 {{count}} 条（共 {{total}} 条）",
       "pg_zonesOk_one": "{{total}} 个肌群中有 {{count}} 个在目标内",
-      "pg_zonesOk_other": "{{total}} 个肌群中有 {{count}} 个在目标内"
+      "pg_zonesOk_other": "{{total}} 个肌群中有 {{count}} 个在目标内",
+      "pg_archChargement": "正在加载…",
+      "pg_archVoir": "查看更早的训练（存档）",
+      "pg_impNoteContexte": "它们已计入“进度”。下次建议的训练、推荐重量和纪录将在您重新打开应用后计入。"
     }
   }
 }

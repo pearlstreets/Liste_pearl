@@ -112,7 +112,10 @@
       "pg_voirPlus_many": "Voir {{count}} de plus ({{total}} au total)",
       "pg_zonesOk_one": "{{count}} muscle sur {{total}} dans la zone",
       "pg_zonesOk_other": "{{count}} muscles sur {{total}} dans la zone",
-      "pg_zonesOk_many": "{{count}} muscles sur {{total}} dans la zone"
+      "pg_zonesOk_many": "{{count}} muscles sur {{total}} dans la zone",
+      "pg_archChargement": "Chargement…",
+      "pg_archVoir": "Voir les séances plus anciennes (archive)",
+      "pg_impNoteContexte": "Elles comptent déjà dans Progrès. La prochaine séance proposée, les charges conseillées et les records en tiendront compte à la réouverture de l’app."
     }
   }
 }

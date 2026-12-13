@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "แสดงเพิ่มอีก {{count}} ({{total}} ทั้งหมด)",
       "pg_voirPlus_other": "แสดงเพิ่มอีก {{count}} ({{total}} ทั้งหมด)",
       "pg_zonesOk_one": "{{count}} จาก {{total}} กล้ามเนื้ออยู่ในช่วง",
-      "pg_zonesOk_other": "{{count}} จาก {{total}} กล้ามเนื้ออยู่ในช่วง"
+      "pg_zonesOk_other": "{{count}} จาก {{total}} กล้ามเนื้ออยู่ในช่วง",
+      "pg_archChargement": "กำลังโหลด…",
+      "pg_archVoir": "ดูเซสชันที่เก่ากว่า (คลังเก็บ)",
+      "pg_impNoteContexte": "นับรวมในความคืบหน้าแล้ว เซสชันถัดไปที่แนะนำ น้ำหนักที่แนะนำ และสถิติจะนับรวมเมื่อคุณเปิดแอปอีกครั้ง"
     }
   }
 }

@@ -129,7 +129,10 @@
       "pg_zonesOk_one": "{{count}} мышца из {{total}} в зоне",
       "pg_zonesOk_few": "{{count}} мышцы из {{total}} в зоне",
       "pg_zonesOk_many": "{{count}} мышц из {{total}} в зоне",
-      "pg_zonesOk_other": "{{count}} мышцы из {{total}} в зоне"
+      "pg_zonesOk_other": "{{count}} мышцы из {{total}} в зоне",
+      "pg_archChargement": "Загрузка…",
+      "pg_archVoir": "Показать более старые тренировки (архив)",
+      "pg_impNoteContexte": "Они уже учтены в разделе «Прогресс». Следующая предложенная тренировка, рекомендуемые веса и рекорды учтут их после повторного открытия приложения."
     }
   }
 }

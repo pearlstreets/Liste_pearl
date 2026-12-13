@@ -112,7 +112,10 @@
       "pg_voirPlus_many": "Ver {{count}} más ({{total}} en total)",
       "pg_zonesOk_one": "{{count}} músculo de {{total}} en la zona",
       "pg_zonesOk_other": "{{count}} músculos de {{total}} en la zona",
-      "pg_zonesOk_many": "{{count}} músculos de {{total}} en la zona"
+      "pg_zonesOk_many": "{{count}} músculos de {{total}} en la zona",
+      "pg_archChargement": "Cargando…",
+      "pg_archVoir": "Ver sesiones más antiguas (archivo)",
+      "pg_impNoteContexte": "Ya cuentan en Progreso. La próxima sesión propuesta, las cargas recomendadas y los récords las tendrán en cuenta cuando vuelva a abrir la app."
     }
   }
 }

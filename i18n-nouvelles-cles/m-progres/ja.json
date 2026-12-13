@@ -95,7 +95,10 @@
       "pg_voirPlus_one": "さらに {{count}} 件表示（全 {{total}} 件）",
       "pg_voirPlus_other": "さらに {{count}} 件表示（全 {{total}} 件）",
       "pg_zonesOk_one": "{{total}} 部位中 {{count}} 部位が目標内",
-      "pg_zonesOk_other": "{{total}} 部位中 {{count}} 部位が目標内"
+      "pg_zonesOk_other": "{{total}} 部位中 {{count}} 部位が目標内",
+      "pg_archChargement": "読み込み中…",
+      "pg_archVoir": "以前のセッションを見る（アーカイブ）",
+      "pg_impNoteContexte": "「進捗」にはすでに反映されています。次のおすすめセッション、推奨重量、自己ベストには、アプリを開き直すと反映されます。"
     }
   }
 }

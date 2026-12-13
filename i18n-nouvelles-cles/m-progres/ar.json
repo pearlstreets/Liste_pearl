@@ -163,7 +163,10 @@
       "pg_zonesOk_zero": "{{count}} عضلة من {{total}} ضمن النطاق",
       "pg_zonesOk_two": "{{count}} عضلة من {{total}} ضمن النطاق",
       "pg_zonesOk_few": "{{count}} عضلة من {{total}} ضمن النطاق",
-      "pg_zonesOk_many": "{{count}} عضلة من {{total}} ضمن النطاق"
+      "pg_zonesOk_many": "{{count}} عضلة من {{total}} ضمن النطاق",
+      "pg_archChargement": "جارٍ التحميل…",
+      "pg_archVoir": "اعرضوا الحصص الأقدم (الأرشيف)",
+      "pg_impNoteContexte": "إنها محتسبة بالفعل في التقدّم. ستأخذها الحصة المقترحة التالية والأوزان الموصى بها والأرقام القياسية في الحسبان عند إعادة فتح التطبيق."
     }
   }
 }
