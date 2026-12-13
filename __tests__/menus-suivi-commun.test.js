@@ -221,11 +221,12 @@ describe('rappels Séance du jour et Pesée du matin', () => {
   test('désactivés par défaut, valeurs corrompues remises au défaut', () => {
     const d = R.defaultReminders();
     expect(d.seance).toEqual({ on: false, avance: 60 });
-    expect(d.pesee).toEqual({ on: false, hour: 7, minute: 30 });
+    expect(d.pesee).toEqual({ on: false, hour: 7, minute: 30, weekday: null });
     expect(R.cleanReminders({ pesee: { on: true, hour: 30, minute: 'x' } }).pesee).toEqual({
       on: true,
       hour: 7,
       minute: 30,
+      weekday: null,
     });
     expect(R.anyReminderOn({ pesee: { on: true } })).toBe(true);
   });
