@@ -2,7 +2,7 @@
 module.exports = {
  "VERSION": 1,
  "N": 3996,
- "HASH": "c96327f5e01d",
+ "HASH": "9376d9625310",
  "SHARD": 2048,
  "TRANCHE": 256,
  "LINE_W": 3,
