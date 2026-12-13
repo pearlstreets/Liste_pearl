@@ -95,10 +95,20 @@ function PreferencesIngredients({ profil, onChange, onChampFocus }) {
     const ex = (profil || profile || {}).excludedIngredients;
     if (onChange && Array.isArray(ex)) onChange({ excludedIngredients: ex.filter((k) => k !== key) });
   };
+  // Ligne écartée du profil : retirer = l'écarté du profil ET le niveau du moteur s'il en avait un, sinon la
+  // ligne réapparaîtrait avec ce niveau.
+  const retirerLigne = (l) => {
+    if (l.exclu) {
+      retirerExclu(l.key);
+      if (l.moteur) preferenceIngredient(quiOk, l.key, 'neutre').catch(() => {});
+    } else if (l.niveau) poser(l.key, 'neutre');
+    else setEnCours(null);
+  };
   const poser = (key, niveau, exclu) => {
     if (enCours === key) setEnCours(null);
     if (exclu) {
-      if (niveau === 'jamais') return;
+      // déjà en « Jamais » : rien à changer, on confirme quand même
+      if (niveau === 'jamais') return setEnregistre(Date.now());
       retirerExclu(key);
     }
     preferenceIngredient(quiOk, key, niveau).catch(() => {});
@@ -170,9 +180,7 @@ function PreferencesIngredients({ profil, onChange, onChampFocus }) {
               {nomDe(l.key)}
             </Text>
             <TouchableOpacity
-              onPress={() =>
-                l.exclu ? retirerExclu(l.key) : l.niveau ? poser(l.key, 'neutre') : setEnCours(null)
-              }
+              onPress={() => retirerLigne(l)}
               accessibilityRole="button"
               accessibilityLabel={`${t('gouts.ingredients.retirer', 'Retirer')} ${nomDe(l.key)}`}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}

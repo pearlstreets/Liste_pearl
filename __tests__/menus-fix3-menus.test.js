@@ -61,7 +61,7 @@ describe('ingrédients aimés ou évités : une seule section', () => {
     const l = L.lignesFusionnees(prefs, ['poivron', 'coriandre'], 'ail', true);
     expect(l).toEqual([
       { key: 'tomate', niveau: 'adore' },
-      { key: 'poivron', niveau: 'jamais', exclu: true },
+      { key: 'poivron', niveau: 'jamais', exclu: true, moteur: 'evite' },
       { key: 'coriandre', niveau: 'jamais', exclu: true },
       { key: 'ail', niveau: null },
     ]);

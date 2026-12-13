@@ -387,7 +387,8 @@ export function exclusHorsAllergies(profile, allergies) {
 
 /**
  * Lignes de la section unique : préférences du moteur ([{ key, niveau }]), puis (tout le foyer seulement) les
- * écartés du profil en « Jamais » (exclu: true, ils l'emportent sur un niveau plus doux), puis l'ingrédient en
+ * écartés du profil en « Jamais » (exclu: true, ils l'emportent sur un niveau plus doux ; moteur: niveau du moteur
+ * s'il en avait un, pour retirer les deux sources d'un coup), puis l'ingrédient en
  * cours de choix (niveau null). Jamais de doublon.
  */
 export function lignesFusionnees(prefs, exclus, enCours, foyer) {
@@ -398,6 +399,7 @@ export function lignesFusionnees(prefs, exclus, enCours, foyer) {
     for (const key of arr(exclus)) {
       const p = out.find((x) => x.key === key);
       if (p) {
+        p.moteur = p.niveau; // niveau propre au moteur, à remettre à neutre si on retire la ligne
         p.niveau = 'jamais';
         p.exclu = true;
       } else out.push({ key, niveau: 'jamais', exclu: true });
