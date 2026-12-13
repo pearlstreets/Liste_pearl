@@ -51,7 +51,8 @@ import { dicteeDisponible } from '../../lib/natif/dictee';
 import { produitDepuisCode } from '../../lib/codeBarres';
 import { articlesDictes } from '../../lib/dicteeTexte';
 import { peekShops, hydrateShops } from '../../lib/shopsCache';
-import { prendrePartage, onPartage } from '../../lib/partageEntrant';
+import { prendrePartage, onPartage, partageEnAttente } from '../../lib/partageEntrant';
+import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
@@ -397,8 +398,8 @@ export default function ListScreen() {
   const synchroARefaireRef = React.useRef(false);
   // Envoi de « Ma liste » impossible (hors connexion) : noté, puis relancé au retour du réseau.
   const synchroEnAttenteRef = React.useRef(false);
+  // Toujours réécrit : le rejeu de la file efface le drapeau avant sa synchro, un échec doit le reposer.
   const noterSynchroEnAttente = () => {
-    if (synchroEnAttenteRef.current) return;
     synchroEnAttenteRef.current = true;
     marquerSynchroMaListe(true).catch(() => {});
   };
@@ -703,7 +704,7 @@ export default function ListScreen() {
       ajouterArticlesRef.current([{ name: r.nom, qty: 1, unit: 'u' }]);
       return;
     }
-    Alert.alert(t('natif.scannerInconnuTitre'), t('natif.scannerInconnuMsg'), [
+    alerteApresFenetre(t('natif.scannerInconnuTitre'), t('natif.scannerInconnuMsg'), [
       { text: t('natif.annuler'), style: 'cancel' },
       { text: t('natif.scannerSaisir'), onPress: () => { try { enteteInputRef.current?.focus(); } catch {} } },
     ]);
@@ -716,9 +717,15 @@ export default function ListScreen() {
     else Alert.alert(t('natif.dicter'), t('natif.dicteeRien'));
   }, [langueListe, t]);
   // Texte partagé vers Pearl List depuis une autre app : ajouté à la liste, une fois la liste lue.
+  // Liste reçue en lecture seule à l'écran : le texte reste en attente et Ma liste s'affiche, qui le reçoit.
+  const peutAjouterPartage = !readOnly || partageEditable;
   useEffect(() => {
     if (!listeLue) return undefined;
     const prendre = () => {
+      if (!peutAjouterPartage) {
+        if (partageEnAttente('liste')) setViewingShareId(null);
+        return;
+      }
       const d = prendrePartage('liste');
       if (!d || !d.texte) return;
       const ajouts = parseMulti(d.texte);
@@ -726,7 +733,7 @@ export default function ListScreen() {
     };
     prendre();
     return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
-  }, [listeLue]);
+  }, [listeLue, peutAjouterPartage]);
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
   // les articles déjà tapés avant la virgule restent dans le champ (texte rendu à l'en-tête).
   const choisirPuce = (p, texte) => {
