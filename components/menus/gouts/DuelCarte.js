@@ -9,7 +9,7 @@ import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import RecipeVisual from '../RecipeVisual';
 import useT from '../useT';
-import { duelSuivant, enregistrerDuel } from './api';
+import { duelSuivant, enregistrerDuel, passerDuel } from './api';
 import { lireEtatDuel, ecrireEtatDuel } from './stockage';
 import { duelAujourdhui, apresDuel, idDuel } from './logique';
 
@@ -61,6 +61,8 @@ function DuelCarte({ ctx, recipeById, texts, ingredients, style }) {
     if (!fait.current) {
       fait.current = true;
       ecrireEtatDuel(apresDuel(etat.current, 'ignore', Date.now())).catch(() => {});
+      // paire fermée sans choix : elle ne revient pas tout de suite
+      if (duel && duel.a && duel.b) passerDuel(duel.a.id, duel.b.id).catch(() => {});
     }
     setDuel(null);
   };

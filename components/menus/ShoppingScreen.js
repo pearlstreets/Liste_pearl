@@ -39,7 +39,6 @@ import {
   groupByRecipe,
   isBasicLine,
   isSmallQty,
-  buildShoppingList,
 } from '../../lib/menus/shopping';
 import {
   testeurFrigo,
@@ -49,8 +48,6 @@ import {
   clesChezVous,
   ETAT_SEMAINE,
 } from '../../lib/menus/dejaChezVous';
-import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
-import { loadSubstitutions } from '../../lib/menus/storage';
 import { DejaChezVousFeuille } from './DejaChezVous';
 import ToastAnnuler from './courses/ToastAnnuler';
 import AttenteEtapes from '../ui/AttenteEtapes';
@@ -249,37 +246,9 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     };
   }, [favActions, t, texts]);
   const focused = useIsFocused();
-  // Remplacements choisis dans les recettes (« Remplacer ») : relus à chaque retour sur l'écran.
-  const [subs, setSubs] = useState(null);
-  useEffect(() => {
-    if (!focused) return undefined;
-    let alive = true;
-    loadSubstitutions()
-      .then((v) => {
-        if (alive) setSubs(v && typeof v === 'object' ? v : {});
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, [focused]);
-  // Courses du menu, avec les ingrédients remplacés quand une recette du plan en a (sinon celles du menu).
-  const planMenus = m.plan;
-  const shopping = useMemo(() => {
-    if (!shoppingMenus || !planASubstitutions(planMenus, subs)) return shoppingMenus;
-    try {
-      return buildShoppingList({
-        plan: planMenus,
-        recipes: indexAvecSubstitutions(m.recipeById, subs),
-        ingredients: m.ingredients,
-        profile: m.profile,
-        includePantry: pantryOn,
-        fitNeeds: true,
-      });
-    } catch {
-      return shoppingMenus;
-    }
-  }, [shoppingMenus, planMenus, subs, m.recipeById, m.ingredients, m.profile, pantryOn]);
+  // Courses du menu : MenusContext y applique déjà les ingrédients remplacés (« Remplacer » des recettes),
+  // la même liste que « À acheter » de Ma semaine.
+  const shopping = shoppingMenus;
   // Déjà chez vous (garde-manger « Cette semaine » et « Toujours ») : même reconnaissance que Ma semaine
   // (pluriels, noms libres) ; un aliment « Toujours » n'est jamais acheté, option « Basiques » ou non.
   const frigo = m.fridge;

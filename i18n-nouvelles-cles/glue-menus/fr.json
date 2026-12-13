@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Plat mis de côté",
+      "ecartes": {
+        "titre": "Plats que je ne veux plus",
+        "videTitre": "Aucun plat écarté",
+        "videTexte": "Les plats pour lesquels vous touchez « Ne plus proposer » apparaissent ici.",
+        "intro": "Ces plats ne vous sont plus proposés. « Remettre » les rend possibles à nouveau.",
+        "inconnu": "Recette indisponible",
+        "remettre": "Remettre",
+        "remis": "Plat remis dans vos menus"
+      },
+      "ingredients": {
+        "titre": "Ingrédients aimés ou évités",
+        "intro": "Comptés à la prochaine composition : « Jamais » écarte les plats qui en contiennent.",
+        "foyer": "Tout le foyer",
+        "chercher": "Ajouter un ingrédient",
+        "rien": "Aucun ingrédient réglé pour l’instant.",
+        "retirer": "Retirer",
+        "adore": "J'adore",
+        "evite": "J'évite",
+        "jamais": "Jamais"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Chaque semaine",
+      "chaqueSemaineAide": "Les mêmes convives pour ce repas les semaines suivantes"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Manger plus de protéines"
+      }
+    }
+  }
+}

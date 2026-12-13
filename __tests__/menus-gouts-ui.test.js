@@ -210,10 +210,19 @@ describe('adaptateur du moteur de goûts', () => {
   const api = require('../components/menus/gouts/api');
   afterEach(() => api._moteurPourTests(null));
 
-  test('sans moteur : remplaçant neutre, jamais d erreur', async () => {
-    await expect(api.lireGouts()).resolves.toEqual({});
-    await expect(api.raisonsRepas({ id: 'a' }, {})).resolves.toEqual([]);
-    await expect(api.duelSuivant({})).resolves.toBe(null);
+  test('vrai moteur branché : valeurs sûres, jamais d erreur', async () => {
+    const g = await api.lireGouts();
+    expect(g && typeof g === 'object' && g.refus && typeof g.refus === 'object').toBe(true);
+    await expect(api.raisonsRepas(null, {})).resolves.toEqual([]);
+    await expect(api.duelSuivant({ recettes: [] })).resolves.toBe(null);
+    await expect(api.listeRefusDefinitifs()).resolves.toEqual([]);
+    await expect(api.passerDuel('a', 'a')).resolves.toBe(false);
+  });
+
+  test('fonction absente du moteur : valeur de repli', async () => {
+    api._moteurPourTests({});
+    await expect(api.noterRecette('a', 'aime')).resolves.toBe(false);
+    await expect(api.passerDuel('a', 'b')).resolves.toBe(false);
     await expect(api.listeRefusDefinitifs()).resolves.toEqual([]);
   });
 

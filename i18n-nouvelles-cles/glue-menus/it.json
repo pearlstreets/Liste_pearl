@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Piatto messo da parte",
+      "ecartes": {
+        "titre": "Piatti che non voglio più",
+        "videTitre": "Nessun piatto escluso",
+        "videTexte": "Qui compaiono i piatti per cui Lei tocca «Non proporre più».",
+        "intro": "Questi piatti non Le vengono più proposti. «Ripristina» li rende di nuovo possibili.",
+        "inconnu": "Ricetta non disponibile",
+        "remettre": "Ripristina",
+        "remis": "Piatto di nuovo nei Suoi menù"
+      },
+      "ingredients": {
+        "titre": "Ingredienti amati o evitati",
+        "intro": "Valgono dal prossimo menù: «Mai» esclude i piatti che lo contengono.",
+        "foyer": "Tutta la famiglia",
+        "chercher": "Aggiunga un ingrediente",
+        "rien": "Ancora nessun ingrediente impostato.",
+        "retirer": "Rimuovi",
+        "adore": "Lo adoro",
+        "evite": "Lo evito",
+        "jamais": "Mai"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Ogni settimana",
+      "chaqueSemaineAide": "Gli stessi commensali per questo pasto nelle settimane successive"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Mangiare più proteine"
+      }
+    }
+  }
+}

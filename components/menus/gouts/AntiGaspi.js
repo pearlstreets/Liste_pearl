@@ -1,7 +1,7 @@
 // Anti-gaspi de Ma semaine : dates « à consommer avant » des produits déjà chez vous, bandeau d'une ligne
 // « 2 produits à utiliser vite : yaourt, courgette » (fermé pour la journée par ×), feuille avec les
 // recettes qui les utilisent et le choix des dates, rappel la veille à 18 h (notification locale).
-import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Switch } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
@@ -15,7 +15,7 @@ import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { isFreeKey, freeLabel } from '../../../lib/menus/util';
 import { pantryCatalog, recipesByPantry, catalogActive } from '../../../lib/menus';
-import { aUtiliserVite, jourISO, ajouterJours, joursEntre } from './logique';
+import { aUtiliserVite, jourISO, ajouterJours, joursEntre, peremptionsReunies } from './logique';
 import { lirePeremptions, definirPeremption, lireAntiGaspi, changerAntiGaspi } from './stockage';
 import { programmerRappelsAntiGaspi } from './rappelAntiGaspi';
 
@@ -41,10 +41,19 @@ export function nomProduit(texts, k) {
 /**
  * État anti-gaspi partagé par le bandeau et la feuille : dates, produits à utiliser vite, réglages.
  * Reprogramme le rappel de la veille à chaque changement (permission déjà accordée seulement).
+ * opts.details / opts.poserDetail (MenusContext : fridgeDetails, setFridgeDetail) : dates lues et écrites dans
+ * les détails du frigo, la même source que le générateur et « Mon frigo » ; les anciennes dates de
+ * l'anti-gaspi restent lues et y sont recopiées une fois.
  */
-export function useAntiGaspi(fridge, texts) {
+export function useAntiGaspi(fridge, texts, opts = {}) {
   const t = useT();
-  const [peremptions, setPeremptions] = useState({});
+  const details = opts && opts.details;
+  const poserDetail = opts && typeof opts.poserDetail === 'function' ? opts.poserDetail : null;
+  const [anciennes, setPeremptions] = useState({});
+  const peremptions = useMemo(() => peremptionsReunies(details, anciennes), [details, anciennes]);
+  const detailsRef = useRef(details);
+  detailsRef.current = details;
+  const migre = useRef(false);
   const [reglages, setReglages] = useState({ rappel: true, fermeJour: null });
   const [charge, setCharge] = useState(false);
   const [auj, setAuj] = useState(jourISO());
@@ -88,15 +97,36 @@ export function useAntiGaspi(fridge, texts) {
       canal: t('reminders.channelName'),
     });
   }, [charge, peremptions, fridge, reglages.rappel, texts, t]);
-  const definir = useCallback((key, date) => {
-    setPeremptions((cur) => {
-      const next = { ...cur };
-      if (date) next[key] = date;
-      else delete next[key];
-      return next;
-    });
-    definirPeremption(key, date).catch(() => {});
-  }, []);
+  // Anciennes dates absentes des détails du frigo : recopiées une fois (produits encore au frigo seulement).
+  useEffect(() => {
+    if (!charge || migre.current || !poserDetail) return;
+    migre.current = true;
+    const d = detailsRef.current && typeof detailsRef.current === 'object' ? detailsRef.current : {};
+    const chez = new Set(Array.isArray(fridge) ? fridge : []);
+    for (const [k, date] of Object.entries(anciennes)) {
+      if (!chez.has(k) || (d[k] && d[k].expires)) continue;
+      Promise.resolve(poserDetail(k, { ...(d[k] || {}), expires: date })).catch(() => {});
+    }
+  }, [charge, anciennes, fridge, poserDetail]);
+  const definir = useCallback(
+    (key, date) => {
+      setPeremptions((cur) => {
+        const next = { ...cur };
+        if (date) next[key] = date;
+        else delete next[key];
+        return next;
+      });
+      // ancienne clé gardée à jour (version précédente de l'app), détails du frigo = source commune
+      definirPeremption(key, date).catch(() => {});
+      if (poserDetail) {
+        const d = detailsRef.current && detailsRef.current[key] ? { ...detailsRef.current[key] } : {};
+        if (date) d.expires = date;
+        else delete d.expires;
+        Promise.resolve(poserDetail(key, Object.keys(d).length ? d : null)).catch(() => {});
+      }
+    },
+    [poserDetail]
+  );
   const changerRappel = useCallback((on) => {
     setReglages((r) => ({ ...r, rappel: !!on }));
     changerAntiGaspi({ rappel: !!on }).catch(() => {});

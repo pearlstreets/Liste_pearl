@@ -275,7 +275,8 @@ export default function RecipeScreen({
   // « J'ai déjà » prérempli avec le frigo (Ce que j'ai déjà) : ces ingrédients ne partent pas dans la liste.
   const [have, setHave] = useState(() => {
     const h = {};
-    for (const k of Array.isArray(m.fridge) ? m.fridge : []) if (typeof k === 'string' && k) h[k] = true;
+    const deja = Array.isArray(m.chezVous) ? m.chezVous : Array.isArray(m.fridge) ? m.fridge : [];
+    for (const k of deja) if (typeof k === 'string' && k) h[k] = true;
     return h;
   });
   const [added, setAdded] = useState(null);
@@ -320,7 +321,14 @@ export default function RecipeScreen({
   const [subs, setSubs] = useState({});
   const [subFor, setSubFor] = useState(null);
   const [carnetsOpen, setCarnetsOpen] = useState(false);
+  // Remplacements tenus par MenusContext (mêmes données que les courses) ; relus du disque à l'ouverture
+  // si le contexte ne les fournit pas.
+  const subsCtx = m.substitutions;
   useEffect(() => {
+    if (subsCtx && typeof subsCtx === 'object') {
+      setSubs(cleanSubstitutions(subsCtx)[id] || {});
+      return undefined;
+    }
     let vivant = true;
     setSubs({});
     loadSubstitutions()
@@ -331,7 +339,8 @@ export default function RecipeScreen({
     return () => {
       vivant = false;
     };
-  }, [id]);
+  }, [id, subsCtx]);
+  const updateSub = m.updateSubstitution;
   const choisirSub = useCallback(
     (de, par) => {
       setSubs((cur) => {
@@ -341,9 +350,11 @@ export default function RecipeScreen({
         return next;
       });
       setSubFor(null);
-      updateSubstitutions((cur) => choisirSubstitution(cur, id, de, par)).catch(() => {});
+      // par MenusContext : les courses de la semaine achètent tout de suite l'ingrédient remplacé
+      if (typeof updateSub === 'function') updateSub(id, de, par);
+      else updateSubstitutions((cur) => choisirSubstitution(cur, id, de, par)).catch(() => {});
     },
-    [id]
+    [id, updateSub]
   );
   const shownLines = useMemo(
     () => appliquerSubstitutions(lines, subs, { lang: normalizeLang(lang) }),
@@ -400,9 +411,11 @@ export default function RecipeScreen({
   }, [recipe, steps, id, lang]);
   const minuteurs = useMinuteursEtapes(recipe ? id : null);
   // « Déjà chez vous » : ingrédients reconnus dans le frigo du foyer (même écrits autrement).
+  // Déjà chez vous : frigo « Cette semaine » et « Toujours » (même source que Ma semaine et Courses).
+  const chezVousCles = Array.isArray(m.chezVous) ? m.chezVous : m.fridge;
   const fridgeTest = useMemo(
-    () => testeurFrigo(m.fridge, (k) => texts.ingredientName(k)),
-    [m.fridge, texts]
+    () => testeurFrigo(chezVousCles, (k) => texts.ingredientName(k)),
+    [chezVousCles, texts]
   );
   // Note privée : invitation « Vous avez aimé ? » en haut d'un plat cuisiné récemment, sinon après les étapes.
   const notePrivee = useNotePrivee(recipe && !recipe.custom ? id : null, cooked ? cooked[id] : null);
