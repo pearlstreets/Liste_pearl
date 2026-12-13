@@ -127,6 +127,16 @@
       "expo-location",
       "expo-font",
       [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#D7F25C",
+          "imageWidth": 200,
+          "enableFullScreenImage_legacy": true
+        }
+      ],
+      [
         "expo-notifications",
         {
           "color": "#09d7aa",
@@ -204,7 +214,7 @@
         "expo-calendar",
         {
           "calendarPermission": "Pearl List ajoute les repas de votre semaine dans un calendrier « Pearl List », par exemple le déjeuner du lundi à 12 h 30, et les met à jour si vous changez vos menus.",
-          "remindersPermission": false
+          "remindersPermission": "Pearl List n'utilise pas vos rappels. Cette autorisation n'est jamais demandée."
         }
       ]
     ],
