@@ -279,7 +279,8 @@
     "erreurTitre": "เกิดปัญหาขึ้น",
     "reessayer": "ลองอีกครั้ง",
     "back": "กลับ",
-    "close": "ปิด"
+    "close": "ปิด",
+    "serveurIllisible": "เซิร์ฟเวอร์ตอบสนองไม่ถูกต้อง (HTTP {{status}}) โปรดลองอีกครั้ง"
   },
   "favorites": {
     "noFavorites": "ยังไม่มีร้านค้าที่เป็นรายการโปรด",

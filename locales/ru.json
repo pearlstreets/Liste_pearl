@@ -280,7 +280,8 @@
     "erreurTitre": "Произошла ошибка",
     "reessayer": "Повторить",
     "back": "Назад",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "serveurIllisible": "Сервер отвечает некорректно (HTTP {{status}}). Попробуйте ещё раз."
   },
   "favorites": {
     "noFavorites": "Нет избранных магазинов",

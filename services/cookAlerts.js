@@ -303,6 +303,8 @@ export function scheduleCookAlarms(list, channelName, group) {
 
 /** Annule les alarmes du mode cuisine d'un groupe (recette, lot), ou toutes sans `group`. */
 export function cancelCookAlarms(group) {
+  // Sans groupe (déconnexion) : toujours tout annuler, même si une annulation globale a déjà eu lieu.
+  if (!group) derniere = {};
   return scheduleCookAlarms([], undefined, group);
 }
 

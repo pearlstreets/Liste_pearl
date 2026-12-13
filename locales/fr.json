@@ -279,7 +279,8 @@
     "erreurTitre": "Un problème est survenu",
     "reessayer": "Réessayer",
     "back": "Retour",
-    "close": "Fermer"
+    "close": "Fermer",
+    "serveurIllisible": "Le serveur ne répond pas correctement (HTTP {{status}}). Veuillez réessayer."
   },
   "favorites": {
     "noFavorites": "Aucune boutique favorite",
