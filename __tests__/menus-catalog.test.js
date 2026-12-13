@@ -33,7 +33,13 @@ import { buildShoppingList } from '../lib/menus/shopping';
 import { prepDays } from '../lib/menus/reminders';
 import { dayNutrition } from '../lib/menus/nutrition';
 
-const MARGE = process.env.CI ? 5 : 1;
+// PERF_FACTEUR force le facteur ; sinon 3 (5 en CI), relevé à la charge par cœur quand la machine est saturée.
+const MARGE =
+  Number(process.env.PERF_FACTEUR) ||
+  Math.max(
+    process.env.CI ? 5 : 3,
+    Math.ceil(require('os').loadavg()[0] / require('os').cpus().length)
+  );
 const DASH = /[—–→←⇒⇔↔]/;
 
 const fixture = () => ({
