@@ -130,7 +130,10 @@ export function MuscuProvider({
       off();
     };
   }, [pid]);
-  // Exercices personnels de la personne affichée : enregistrés avant tout rendu qui les lit.
+  // Exercices personnels de la personne affichée : enregistrés avant tout rendu qui les lit (un effet
+  // passerait après le premier rendu des enfants, qui afficheraient la fiche provisoire). Écriture
+  // idempotente d'un registre de module (même liste = même résultat), sans état React : sûre pendant le rendu,
+  // même rendue deux fois (mode strict) ou abandonnée.
   useMemo(() => {
     try {
       setCustomExercises(ficheBrute.customEx);
@@ -494,11 +497,14 @@ export function MuscuProvider({
     }
   }, []);
 
-  /** Jours d'avant (rendus par « Annuler » et « Programmes précédents »). */
-  const profilJours = () => ({
-    trainDays: profileRef.current.trainDays,
-    trainWeekdays: profileRef.current.trainWeekdays,
-  });
+  /** Jours d'avant (rendus par « Annuler » et « Programmes précédents ») ; lit la fiche à jour (référence). */
+  const profilJours = useCallback(
+    () => ({
+      trainDays: profileRef.current.trainDays,
+      trainWeekdays: profileRef.current.trainWeekdays,
+    }),
+    []
+  );
 
   /**
    * Remplace le programme : l'ancien rejoint les programmes précédents (3 gardés) et « Annuler » le rend tel
@@ -518,8 +524,7 @@ export function MuscuProvider({
         });
       return out;
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setProgram, offerUndo]
+    [setProgram, offerUndo, patchProfile, profilJours]
   );
 
   // Matériel de chaque lieu : la salle a tout, la maison son inventaire.
@@ -650,8 +655,7 @@ export function MuscuProvider({
       });
       return out;
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setProgram, patchProfile, offerUndo]
+    [setProgram, patchProfile, offerUndo, profilJours]
   );
   /** Modification du programme avec « Annuler » (retrait d'un exercice, d'une séance…). */
   const editProgram = useCallback(
@@ -715,8 +719,7 @@ export function MuscuProvider({
       };
       return { cle: r.cle, params: r.params || {}, undo: undoFn, equip: r.equip, muscles: r.muscles };
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [owned, patchProfile, setProgram]
+    [owned, patchProfile, setProgram, profilJours]
   );
 
   // Récupération des muscles (recalculée à chaque séance terminée et toutes les 10 minutes).

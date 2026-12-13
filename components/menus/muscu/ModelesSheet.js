@@ -13,7 +13,7 @@ import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
 // Libellés par défaut (français) des modèles.
-const NOMS = {
+export const NOMS = {
   full3: ['Full body 3 jours', 'Tout le corps à chaque séance, idéal pour progresser vite'],
   hautbas4: ['Haut / Bas 4 jours', 'Haut du corps puis jambes, deux fois par semaine'],
   ppl3: ['Push / Pull / Legs 3 jours', 'Poussée, tirage, jambes'],
