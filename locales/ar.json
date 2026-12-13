@@ -263,7 +263,14 @@
     "nearMe": "بالقرب مني",
     "openNowFilter": "مفتوح الآن",
     "searching": "جارٍ البحث",
-    "prixSurDemande": "السعر عند الطلب"
+    "prixSurDemande": "السعر عند الطلب",
+    "localisationRefuseeTitre": "تم رفض الوصول إلى الموقع",
+    "localisationRefuseeTexte": "فعّلوه من الإعدادات لرؤية أقرب المتاجر.",
+    "plusTard": "لاحقًا",
+    "ouvrirReglages": "فتح الإعدادات",
+    "positionIntrouvableTitre": "تعذّر تحديد الموقع",
+    "positionIntrouvableTexte": "تعذّرت قراءة موقعكم. أعيدوا المحاولة بعد قليل.",
+    "produitTrouve": "يعرض: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -289,7 +296,13 @@
     "addProductHint": "اضغطوا على أيقونة القلب في المنتج لإضافته",
     "addFromBuy": "أضيفوها من تبويب شراء",
     "introuvablesTitre": "مفضلات لم تعد تُباع بالقرب منك",
-    "introuvablesAide": "لم تعد المتاجر القريبة تعرضها: يمكنك إزالتها من هنا."
+    "introuvablesAide": "لم تعد المتاجر القريبة تعرضها: يمكنك إزالتها من هنا.",
+    "aucuneBoutiqueAide": "المسوا قلب المتجر لتجدوه هنا.",
+    "voirBoutiques": "عرض المتاجر",
+    "retirerBoutique": "إزالة {{boutique}} من المفضلة",
+    "horsLigneTitre": "غير متصل حاليًا",
+    "horsLigneAide": "ستظهر هنا من جديد فور عودتها إلى الاتصال.",
+    "aucunProduitAide": "المسوا قلب المنتج لتجدوه هنا."
   },
   "profile": {
     "guestTitle": "لم تسجّلوا الدخول",
@@ -3754,7 +3767,16 @@
       "export_sommeil": "النوم (ساعة)",
       "export_humeur": "المزاج (من 1 إلى 5)",
       "export_kcal": "السعرات",
-      "export_faite": "تمرين منجز (دقيقة)"
+      "export_faite": "تمرين منجز (دقيقة)",
+      "wk_quit_title": "هل تريدون مغادرة الحصة؟",
+      "wk_quit_text": "تُحفظ المجموعات التي سجلتموها إذا استأنفتم لاحقًا.",
+      "wk_quit_later": "استأنفوا لاحقًا",
+      "pf2_bestNeutral": "أوقات مقترحة لحصصكم",
+      "pf2_why_actuel": "{{h}}، موعدكم الحالي",
+      "pf_agePlaceholder": "مثال: 30",
+      "pf_heightPlaceholder": "مثال: 175 سم",
+      "pf_weightPlaceholder": "مثال: 70 كغ",
+      "av_st_weightNone": "أضيفوا وزنكم لمتابعة تطوره."
     },
     "courses": {
       "byAisle": "حسب القسم",
@@ -4413,6 +4435,49 @@
         "less": "دقيقة أقل",
         "more": "دقيقة أكثر"
       }
+    },
+    "chezVous": {
+      "titre": "ما لديّ بالفعل",
+      "vide": "أضيفوا ما لديكم بالفعل: سنستخدمه أولًا",
+      "ajouter": "أضيفوا",
+      "modifier": "عدّلوا",
+      "sous": "تظهر الأطباق التي تستخدمها أولًا، ولا تُضاف إلى مشترياتكم.",
+      "aucun": "لم يُعثر على أي مادة غذائية.",
+      "chezVous_zero": "في المنزل ({{count}})",
+      "chezVous_one": "في المنزل ({{count}})",
+      "chezVous_two": "في المنزل ({{count}})",
+      "chezVous_few": "في المنزل ({{count}})",
+      "chezVous_many": "في المنزل ({{count}})",
+      "chezVous_other": "في المنزل ({{count}})",
+      "chezVous": "في المنزل ({{count}})",
+      "duMenu": "في قوائم طعامكم لهذا الأسبوع",
+      "frequents": "متوفر غالبًا في المنزل",
+      "termine": "تم",
+      "recomposer": "أعيدوا تكوين الأسبوع بهذه المواد",
+      "aAcheter_zero": "للشراء ({{count}})",
+      "aAcheter_one": "للشراء ({{count}})",
+      "aAcheter_two": "للشراء ({{count}})",
+      "aAcheter_few": "للشراء ({{count}})",
+      "aAcheter_many": "للشراء ({{count}})",
+      "aAcheter_other": "للشراء ({{count}})",
+      "aAcheter": "للشراء ({{count}})",
+      "rienAAcheter": "لديكم بالفعل كل ما تحتاجونه لهذه القوائم.",
+      "dejaChezVous_zero": "موجود في المنزل ({{count}})",
+      "dejaChezVous_one": "موجود في المنزل ({{count}})",
+      "dejaChezVous_two": "موجود في المنزل ({{count}})",
+      "dejaChezVous_few": "موجود في المنزل ({{count}})",
+      "dejaChezVous_many": "موجود في المنزل ({{count}})",
+      "dejaChezVous_other": "موجود في المنزل ({{count}})",
+      "dejaChezVous": "موجود في المنزل ({{count}})",
+      "dejaLa": "موجود في المنزل",
+      "ajouterN_zero": "أضيفوا {{count}} منتج إلى قائمتي",
+      "ajouterN_one": "أضيفوا منتجًا واحدًا إلى قائمتي",
+      "ajouterN_two": "أضيفوا منتجين إلى قائمتي",
+      "ajouterN_few": "أضيفوا {{count}} منتجات إلى قائمتي",
+      "ajouterN_many": "أضيفوا {{count}} منتجًا إلى قائمتي",
+      "ajouterN_other": "أضيفوا {{count}} منتج إلى قائمتي",
+      "ajouterN": "أضيفوا {{count}} منتج إلى قائمتي",
+      "utilise": "يستخدم: {{noms}} (موجود في المنزل)"
     }
   },
   "counts": {

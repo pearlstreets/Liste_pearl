@@ -260,7 +260,14 @@
     "nearMe": "In de buurt",
     "openNowFilter": "Nu open",
     "searching": "Bezig met zoeken",
-    "prixSurDemande": "Prijs op aanvraag"
+    "prixSurDemande": "Prijs op aanvraag",
+    "localisationRefuseeTitre": "Locatie geweigerd",
+    "localisationRefuseeTexte": "Schakel deze in via Instellingen om de dichtstbijzijnde winkels te zien.",
+    "plusTard": "Later",
+    "ouvrirReglages": "Instellingen openen",
+    "positionIntrouvableTitre": "Locatie niet beschikbaar",
+    "positionIntrouvableTexte": "Uw locatie kon niet worden bepaald. Probeer het zo meteen opnieuw.",
+    "produitTrouve": "Biedt aan: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "addProductHint": "Tik op het hartje van een product om het toe te voegen",
     "addFromBuy": "Voeg ze toe via het tabblad Kopen",
     "introuvablesTitre": "Favorieten die niet meer in de buurt verkocht worden",
-    "introuvablesAide": "Winkels in de buurt bieden ze niet meer aan: verwijder ze hier als je wilt."
+    "introuvablesAide": "Winkels in de buurt bieden ze niet meer aan: verwijder ze hier als je wilt.",
+    "aucuneBoutiqueAide": "Tik op het hartje van een winkel om hem hier terug te vinden.",
+    "voirBoutiques": "Winkels bekijken",
+    "retirerBoutique": "{{boutique}} uit favorieten verwijderen",
+    "horsLigneTitre": "Momenteel offline",
+    "horsLigneAide": "Ze verschijnen hier weer zodra ze weer online zijn.",
+    "aucunProduitAide": "Tik op het hartje van een product om het hier terug te vinden."
   },
   "profile": {
     "guestTitle": "U bent niet ingelogd",
@@ -3557,7 +3570,16 @@
       "export_sommeil": "Slaap (u)",
       "export_humeur": "Stemming (1 tot 5)",
       "export_kcal": "Calorieën",
-      "export_faite": "Training gedaan (min)"
+      "export_faite": "Training gedaan (min)",
+      "wk_quit_title": "Training verlaten?",
+      "wk_quit_text": "Uw genoteerde sets blijven bewaard als u later verdergaat.",
+      "wk_quit_later": "Later verdergaan",
+      "pf2_bestNeutral": "Voorgestelde tijden voor uw trainingen",
+      "pf2_why_actuel": "{{h}}, uw huidige tijd",
+      "pf_agePlaceholder": "bijv. 30",
+      "pf_heightPlaceholder": "bijv. 175 cm",
+      "pf_weightPlaceholder": "bijv. 70 kg",
+      "av_st_weightNone": "Voeg uw gewicht toe om het verloop te volgen."
     },
     "courses": {
       "byAisle": "Per schap",
@@ -4176,6 +4198,33 @@
         "less": "Eén minuut minder",
         "more": "Eén minuut meer"
       }
+    },
+    "chezVous": {
+      "titre": "Wat ik al heb",
+      "vide": "Voeg toe wat u al heeft: we gebruiken het eerst",
+      "ajouter": "Toevoegen",
+      "modifier": "Wijzigen",
+      "sous": "Gerechten die ze gebruiken komen eerst, en ze worden niet aan uw boodschappen toegevoegd.",
+      "aucun": "Geen product gevonden.",
+      "chezVous_one": "In huis ({{count}})",
+      "chezVous_other": "In huis ({{count}})",
+      "chezVous": "In huis ({{count}})",
+      "duMenu": "In uw menu's van deze week",
+      "frequents": "Vaak in huis",
+      "termine": "Klaar",
+      "recomposer": "Week opnieuw samenstellen met deze producten",
+      "aAcheter_one": "Te kopen ({{count}})",
+      "aAcheter_other": "Te kopen ({{count}})",
+      "aAcheter": "Te kopen ({{count}})",
+      "rienAAcheter": "U heeft al alles wat u nodig heeft voor deze menu's.",
+      "dejaChezVous_one": "Al in huis ({{count}})",
+      "dejaChezVous_other": "Al in huis ({{count}})",
+      "dejaChezVous": "Al in huis ({{count}})",
+      "dejaLa": "Al in huis",
+      "ajouterN_one": "{{count}} artikel aan mijn lijst toevoegen",
+      "ajouterN_other": "{{count}} artikelen aan mijn lijst toevoegen",
+      "ajouterN": "{{count}} artikelen aan mijn lijst toevoegen",
+      "utilise": "Gebruikt: {{noms}} (al in huis)"
     }
   },
   "counts": {

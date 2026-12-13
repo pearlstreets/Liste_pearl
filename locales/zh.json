@@ -260,7 +260,14 @@
     "nearMe": "附近",
     "openNowFilter": "正在营业",
     "searching": "正在搜索",
-    "prixSurDemande": "价格请咨询"
+    "prixSurDemande": "价格请咨询",
+    "localisationRefuseeTitre": "位置权限被拒绝",
+    "localisationRefuseeTexte": "请在“设置”中开启，以查看附近的商店。",
+    "plusTard": "稍后",
+    "ouvrirReglages": "打开设置",
+    "positionIntrouvableTitre": "无法获取位置",
+    "positionIntrouvableTexte": "无法读取您的位置，请稍后再试。",
+    "produitTrouve": "有售：{{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "addProductHint": "点按商品上的爱心即可添加",
     "addFromBuy": "请从“购买”标签页添加",
     "introuvablesTitre": "附近已不再出售的收藏",
-    "introuvablesAide": "附近的店铺已不再提供这些商品，如有需要可在此移除。"
+    "introuvablesAide": "附近的店铺已不再提供这些商品，如有需要可在此移除。",
+    "aucuneBoutiqueAide": "点按商店的爱心，即可在这里找到它。",
+    "voirBoutiques": "查看商店",
+    "retirerBoutique": "将{{boutique}}从收藏中移除",
+    "horsLigneTitre": "暂时离线",
+    "horsLigneAide": "重新上线后会再次显示在这里。",
+    "aucunProduitAide": "点按商品的爱心，即可在这里找到它。"
   },
   "profile": {
     "guestTitle": "您尚未登录",
@@ -3555,7 +3568,16 @@
       "export_sommeil": "睡眠（小时）",
       "export_humeur": "心情（1 到 5）",
       "export_kcal": "热量",
-      "export_faite": "已完成训练（分钟）"
+      "export_faite": "已完成训练（分钟）",
+      "wk_quit_title": "退出本次训练？",
+      "wk_quit_text": "如果稍后继续，您已记录的组数会保留。",
+      "wk_quit_later": "稍后继续",
+      "pf2_bestNeutral": "为您推荐的训练时间",
+      "pf2_why_actuel": "{{h}}，您当前的时间",
+      "pf_agePlaceholder": "例如 30",
+      "pf_heightPlaceholder": "例如 175 厘米",
+      "pf_weightPlaceholder": "例如 70 公斤",
+      "av_st_weightNone": "添加您的体重以跟踪变化。"
     },
     "courses": {
       "byAisle": "按货架",
@@ -4174,6 +4196,33 @@
         "less": "减少一分钟",
         "more": "增加一分钟"
       }
+    },
+    "chezVous": {
+      "titre": "我已有的食材",
+      "vide": "添加您已有的食材：我们会优先使用",
+      "ajouter": "添加",
+      "modifier": "修改",
+      "sous": "使用这些食材的菜品会优先推荐，且不会加入您的购物清单。",
+      "aucun": "未找到食材。",
+      "chezVous_other": "家中已有（{{count}}）",
+      "chezVous": "家中已有（{{count}}）",
+      "duMenu": "本周菜单中的食材",
+      "frequents": "家中常备",
+      "termine": "完成",
+      "recomposer": "用这些食材重新安排本周",
+      "aAcheter_other": "需购买（{{count}}）",
+      "aAcheter": "需购买（{{count}}）",
+      "rienAAcheter": "这些菜单所需的食材您都已备齐。",
+      "dejaChezVous_other": "家中已有（{{count}}）",
+      "dejaChezVous": "家中已有（{{count}}）",
+      "dejaLa": "家中已有",
+      "ajouterN_other": "将 {{count}} 件商品加入我的清单",
+      "ajouterN": "将 {{count}} 件商品加入我的清单",
+      "utilise": "使用：{{noms}}（家中已有）",
+      "dejaChezVous_one": "家中已有（{{count}}）",
+      "aAcheter_one": "需购买（{{count}}）",
+      "ajouterN_one": "将 {{count}} 件商品加入我的清单",
+      "chezVous_one": "家中已有（{{count}}）"
     }
   },
   "counts": {

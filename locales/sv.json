@@ -260,7 +260,14 @@
     "nearMe": "Nära mig",
     "openNowFilter": "Öppet nu",
     "searching": "Söker",
-    "prixSurDemande": "Pris på förfrågan"
+    "prixSurDemande": "Pris på förfrågan",
+    "localisationRefuseeTitre": "Plats nekad",
+    "localisationRefuseeTexte": "Aktivera den i Inställningar för att se de närmaste butikerna.",
+    "plusTard": "Senare",
+    "ouvrirReglages": "Öppna Inställningar",
+    "positionIntrouvableTitre": "Platsen är inte tillgänglig",
+    "positionIntrouvableTexte": "Din plats kunde inte hämtas. Försök igen om en liten stund.",
+    "produitTrouve": "Säljer: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "addProductHint": "Tryck på hjärtat på en produkt för att lägga till den",
     "addFromBuy": "Lägg till från fliken Handla",
     "introuvablesTitre": "Favoriter som inte längre säljs nära dig",
-    "introuvablesAide": "Butiker i närheten erbjuder dem inte längre: ta bort dem här om du vill."
+    "introuvablesAide": "Butiker i närheten erbjuder dem inte längre: ta bort dem här om du vill.",
+    "aucuneBoutiqueAide": "Tryck på hjärtat för en butik för att hitta den här.",
+    "voirBoutiques": "Visa butiker",
+    "retirerBoutique": "Ta bort {{boutique}} från favoriter",
+    "horsLigneTitre": "Offline just nu",
+    "horsLigneAide": "De dyker upp här igen så snart de är online.",
+    "aucunProduitAide": "Tryck på hjärtat för en produkt för att hitta den här."
   },
   "profile": {
     "guestTitle": "Du är inte inloggad",
@@ -3559,7 +3572,16 @@
       "export_sommeil": "Sömn (h)",
       "export_humeur": "Humör (1 till 5)",
       "export_kcal": "Kalorier",
-      "export_faite": "Pass gjort (min)"
+      "export_faite": "Pass gjort (min)",
+      "wk_quit_title": "Lämna passet?",
+      "wk_quit_text": "Dina loggade set sparas om du fortsätter senare.",
+      "wk_quit_later": "Fortsätt senare",
+      "pf2_bestNeutral": "Föreslagna tider för dina pass",
+      "pf2_why_actuel": "{{h}}, din nuvarande tid",
+      "pf_agePlaceholder": "t.ex. 30",
+      "pf_heightPlaceholder": "t.ex. 175 cm",
+      "pf_weightPlaceholder": "t.ex. 70 kg",
+      "av_st_weightNone": "Lägg till din vikt för att följa hur den förändras."
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -4178,6 +4200,33 @@
         "less": "En minut mindre",
         "more": "En minut till"
       }
+    },
+    "chezVous": {
+      "titre": "Det jag redan har",
+      "vide": "Lägg till det du redan har: vi använder det först",
+      "ajouter": "Lägg till",
+      "modifier": "Ändra",
+      "sous": "Rätter som använder dem kommer först, och de läggs inte till i dina inköp.",
+      "aucun": "Inget livsmedel hittades.",
+      "chezVous_one": "Hemma ({{count}})",
+      "chezVous_other": "Hemma ({{count}})",
+      "chezVous": "Hemma ({{count}})",
+      "duMenu": "I veckans menyer",
+      "frequents": "Ofta hemma",
+      "termine": "Klar",
+      "recomposer": "Gör om veckan med de här livsmedlen",
+      "aAcheter_one": "Att köpa ({{count}})",
+      "aAcheter_other": "Att köpa ({{count}})",
+      "aAcheter": "Att köpa ({{count}})",
+      "rienAAcheter": "Du har redan allt du behöver för de här menyerna.",
+      "dejaChezVous_one": "Redan hemma ({{count}})",
+      "dejaChezVous_other": "Redan hemma ({{count}})",
+      "dejaChezVous": "Redan hemma ({{count}})",
+      "dejaLa": "Redan hemma",
+      "ajouterN_one": "Lägg till {{count}} vara i min lista",
+      "ajouterN_other": "Lägg till {{count}} varor i min lista",
+      "ajouterN": "Lägg till {{count}} varor i min lista",
+      "utilise": "Använder: {{noms}} (redan hemma)"
     }
   },
   "counts": {

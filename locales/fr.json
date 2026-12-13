@@ -260,7 +260,14 @@
     "nearMe": "Près de moi",
     "openNowFilter": "Ouvert maintenant",
     "searching": "Recherche en cours",
-    "prixSurDemande": "Prix sur demande"
+    "prixSurDemande": "Prix sur demande",
+    "localisationRefuseeTitre": "Localisation refusée",
+    "localisationRefuseeTexte": "Activez-la dans Réglages pour voir les boutiques les plus proches.",
+    "plusTard": "Plus tard",
+    "ouvrirReglages": "Ouvrir Réglages",
+    "positionIntrouvableTitre": "Position introuvable",
+    "positionIntrouvableTexte": "Votre position n'a pas pu être lue. Réessayez dans un instant.",
+    "produitTrouve": "Propose : {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "manageHint": "Vos boutiques et produits favoris",
     "addFromBuy": "Ajoutez depuis l'onglet Acheter",
     "introuvablesTitre": "Favoris plus vendus près de vous",
-    "introuvablesAide": "Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin."
+    "introuvablesAide": "Ils ne sont plus proposés par les boutiques proches : retirez-les ici si besoin.",
+    "aucuneBoutiqueAide": "Touchez le cœur d'une boutique pour la retrouver ici.",
+    "voirBoutiques": "Voir les boutiques",
+    "retirerBoutique": "Retirer {{boutique}} des favoris",
+    "horsLigneTitre": "Hors ligne pour le moment",
+    "horsLigneAide": "Elles reviendront ici dès qu'elles seront de nouveau en ligne.",
+    "aucunProduitAide": "Touchez le cœur d'un produit pour le retrouver ici."
   },
   "profile": {
     "guestTitle": "Vous n'êtes pas connecté",
@@ -3555,7 +3568,16 @@
       "export_sommeil": "Nuit (h)",
       "export_humeur": "Humeur (1 à 5)",
       "export_kcal": "Calories",
-      "export_faite": "Séance faite (min)"
+      "export_faite": "Séance faite (min)",
+      "wk_quit_title": "Quitter la séance ?",
+      "wk_quit_text": "Vos séries notées sont gardées si vous reprenez plus tard.",
+      "wk_quit_later": "Reprendre plus tard",
+      "pf2_bestNeutral": "Horaires proposés pour vos séances",
+      "pf2_why_actuel": "{{h}}, votre horaire actuel",
+      "pf_agePlaceholder": "ex. 30",
+      "pf_heightPlaceholder": "ex. 175 cm",
+      "pf_weightPlaceholder": "ex. 70 kg",
+      "av_st_weightNone": "Ajoutez votre poids pour suivre son évolution."
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -4174,6 +4196,33 @@
         "less": "Une minute de moins",
         "more": "Une minute de plus"
       }
+    },
+    "chezVous": {
+      "titre": "Ce que j'ai déjà",
+      "vide": "Ajoutez ce que vous avez déjà : on l'utilise en premier",
+      "ajouter": "Ajouter",
+      "modifier": "Modifier",
+      "sous": "Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.",
+      "aucun": "Aucun aliment trouvé.",
+      "chezVous_one": "Chez vous ({{count}})",
+      "chezVous_other": "Chez vous ({{count}})",
+      "chezVous": "Chez vous ({{count}})",
+      "duMenu": "Dans vos menus de la semaine",
+      "frequents": "Souvent à la maison",
+      "termine": "Terminé",
+      "recomposer": "Recomposer la semaine avec ces aliments",
+      "aAcheter_one": "À acheter ({{count}})",
+      "aAcheter_other": "À acheter ({{count}})",
+      "aAcheter": "À acheter ({{count}})",
+      "rienAAcheter": "Vous avez déjà tout ce qu’il faut pour ces menus.",
+      "dejaChezVous_one": "Déjà chez vous ({{count}})",
+      "dejaChezVous_other": "Déjà chez vous ({{count}})",
+      "dejaChezVous": "Déjà chez vous ({{count}})",
+      "dejaLa": "Déjà chez vous",
+      "ajouterN_one": "Ajouter {{count}} article à ma liste",
+      "ajouterN_other": "Ajouter {{count}} articles à ma liste",
+      "ajouterN": "Ajouter {{count}} articles à ma liste",
+      "utilise": "Utilise : {{noms}} (déjà chez vous)"
     }
   },
   "counts": {

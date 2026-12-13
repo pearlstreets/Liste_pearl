@@ -260,7 +260,14 @@
     "nearMe": "Vicino a me",
     "openNowFilter": "Aperto ora",
     "searching": "Ricerca in corso",
-    "prixSurDemande": "Prezzo su richiesta"
+    "prixSurDemande": "Prezzo su richiesta",
+    "localisationRefuseeTitre": "Posizione negata",
+    "localisationRefuseeTexte": "La attivi nelle Impostazioni per vedere i negozi più vicini.",
+    "plusTard": "Più tardi",
+    "ouvrirReglages": "Apri Impostazioni",
+    "positionIntrouvableTitre": "Posizione non disponibile",
+    "positionIntrouvableTexte": "Non è stato possibile leggere la Sua posizione. Riprovi tra un istante.",
+    "produitTrouve": "Propone: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "addProductHint": "Tocchi il cuore di un prodotto per aggiungerlo",
     "addFromBuy": "Le aggiunga dalla scheda Acquista",
     "introuvablesTitre": "Preferiti non più venduti vicino a te",
-    "introuvablesAide": "I negozi vicini non li propongono più: rimuovili qui se vuoi."
+    "introuvablesAide": "I negozi vicini non li propongono più: rimuovili qui se vuoi.",
+    "aucuneBoutiqueAide": "Tocchi il cuore di un negozio per ritrovarlo qui.",
+    "voirBoutiques": "Vedi i negozi",
+    "retirerBoutique": "Rimuovi {{boutique}} dai preferiti",
+    "horsLigneTitre": "Offline per il momento",
+    "horsLigneAide": "Torneranno qui non appena saranno di nuovo online.",
+    "aucunProduitAide": "Tocchi il cuore di un prodotto per ritrovarlo qui."
   },
   "profile": {
     "guestTitle": "Non ha effettuato l'accesso",
@@ -3561,7 +3574,16 @@
       "export_sommeil": "Sonno (h)",
       "export_humeur": "Umore (da 1 a 5)",
       "export_kcal": "Calorie",
-      "export_faite": "Allenamento fatto (min)"
+      "export_faite": "Allenamento fatto (min)",
+      "wk_quit_title": "Uscire dall'allenamento?",
+      "wk_quit_text": "Le serie registrate restano salvate se riprende più tardi.",
+      "wk_quit_later": "Riprendi più tardi",
+      "pf2_bestNeutral": "Orari suggeriti per i Suoi allenamenti",
+      "pf2_why_actuel": "{{h}}, il Suo orario attuale",
+      "pf_agePlaceholder": "es. 30",
+      "pf_heightPlaceholder": "es. 175 cm",
+      "pf_weightPlaceholder": "es. 70 kg",
+      "av_st_weightNone": "Aggiunga il Suo peso per seguirne l'andamento."
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -4180,6 +4202,37 @@
         "less": "Un minuto in meno",
         "more": "Un minuto in più"
       }
+    },
+    "chezVous": {
+      "titre": "Quello che ho già",
+      "vide": "Aggiunga quello che ha già: lo usiamo per primo",
+      "ajouter": "Aggiungi",
+      "modifier": "Modifica",
+      "sous": "I piatti che li usano vengono prima e non vengono aggiunti alla Sua spesa.",
+      "aucun": "Nessun alimento trovato.",
+      "chezVous_one": "A casa ({{count}})",
+      "chezVous_many": "A casa ({{count}})",
+      "chezVous_other": "A casa ({{count}})",
+      "chezVous": "A casa ({{count}})",
+      "duMenu": "Nei Suoi menù della settimana",
+      "frequents": "Spesso in casa",
+      "termine": "Fatto",
+      "recomposer": "Ricomponi la settimana con questi alimenti",
+      "aAcheter_one": "Da comprare ({{count}})",
+      "aAcheter_many": "Da comprare ({{count}})",
+      "aAcheter_other": "Da comprare ({{count}})",
+      "aAcheter": "Da comprare ({{count}})",
+      "rienAAcheter": "Ha già tutto il necessario per questi menù.",
+      "dejaChezVous_one": "Già a casa ({{count}})",
+      "dejaChezVous_many": "Già a casa ({{count}})",
+      "dejaChezVous_other": "Già a casa ({{count}})",
+      "dejaChezVous": "Già a casa ({{count}})",
+      "dejaLa": "Già a casa",
+      "ajouterN_one": "Aggiungi {{count}} articolo alla mia lista",
+      "ajouterN_many": "Aggiungi {{count}} articoli alla mia lista",
+      "ajouterN_other": "Aggiungi {{count}} articoli alla mia lista",
+      "ajouterN": "Aggiungi {{count}} articoli alla mia lista",
+      "utilise": "Usa: {{noms}} (già a casa)"
     }
   },
   "counts": {

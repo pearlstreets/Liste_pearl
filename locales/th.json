@@ -260,7 +260,14 @@
     "nearMe": "ใกล้ฉัน",
     "openNowFilter": "เปิดอยู่ตอนนี้",
     "searching": "กำลังค้นหา",
-    "prixSurDemande": "สอบถามราคา"
+    "prixSurDemande": "สอบถามราคา",
+    "localisationRefuseeTitre": "ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่ง",
+    "localisationRefuseeTexte": "โปรดเปิดในการตั้งค่าเพื่อดูร้านค้าที่ใกล้ที่สุด",
+    "plusTard": "ภายหลัง",
+    "ouvrirReglages": "เปิดการตั้งค่า",
+    "positionIntrouvableTitre": "ไม่พบตำแหน่ง",
+    "positionIntrouvableTexte": "ไม่สามารถอ่านตำแหน่งของคุณได้ โปรดลองอีกครั้งในอีกสักครู่",
+    "produitTrouve": "มีจำหน่าย: {{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "addProductHint": "แตะรูปหัวใจบนสินค้าเพื่อเพิ่ม",
     "addFromBuy": "เพิ่มได้จากแท็บ ซื้อ",
     "introuvablesTitre": "รายการโปรดที่ไม่มีขายใกล้คุณแล้ว",
-    "introuvablesAide": "ร้านใกล้เคียงไม่มีจำหน่ายแล้ว ลบออกได้ที่นี่หากต้องการ"
+    "introuvablesAide": "ร้านใกล้เคียงไม่มีจำหน่ายแล้ว ลบออกได้ที่นี่หากต้องการ",
+    "aucuneBoutiqueAide": "แตะหัวใจของร้านค้าเพื่อให้แสดงที่นี่",
+    "voirBoutiques": "ดูร้านค้า",
+    "retirerBoutique": "นำ {{boutique}} ออกจากรายการโปรด",
+    "horsLigneTitre": "ออฟไลน์ชั่วคราว",
+    "horsLigneAide": "จะกลับมาแสดงที่นี่ทันทีที่ออนไลน์อีกครั้ง",
+    "aucunProduitAide": "แตะหัวใจของสินค้าเพื่อให้แสดงที่นี่"
   },
   "profile": {
     "guestTitle": "คุณยังไม่ได้เข้าสู่ระบบ",
@@ -3555,7 +3568,16 @@
       "export_sommeil": "การนอน (ชม.)",
       "export_humeur": "อารมณ์ (1 ถึง 5)",
       "export_kcal": "แคลอรี",
-      "export_faite": "ฝึกแล้ว (นาที)"
+      "export_faite": "ฝึกแล้ว (นาที)",
+      "wk_quit_title": "ออกจากการฝึกหรือไม่?",
+      "wk_quit_text": "เซ็ตที่คุณบันทึกไว้จะยังอยู่หากกลับมาฝึกต่อภายหลัง",
+      "wk_quit_later": "ฝึกต่อภายหลัง",
+      "pf2_bestNeutral": "เวลาที่แนะนำสำหรับการฝึกของคุณ",
+      "pf2_why_actuel": "{{h}} เวลาปัจจุบันของคุณ",
+      "pf_agePlaceholder": "เช่น 30",
+      "pf_heightPlaceholder": "เช่น 175 ซม.",
+      "pf_weightPlaceholder": "เช่น 70 กก.",
+      "av_st_weightNone": "เพิ่มน้ำหนักของคุณเพื่อติดตามความเปลี่ยนแปลง"
     },
     "courses": {
       "byAisle": "ตามแผนก",
@@ -4174,6 +4196,33 @@
         "less": "ลดหนึ่งนาที",
         "more": "เพิ่มหนึ่งนาที"
       }
+    },
+    "chezVous": {
+      "titre": "สิ่งที่ฉันมีอยู่แล้ว",
+      "vide": "เพิ่มสิ่งที่คุณมีอยู่แล้ว: เราจะใช้ก่อน",
+      "ajouter": "เพิ่ม",
+      "modifier": "แก้ไข",
+      "sous": "เมนูที่ใช้วัตถุดิบเหล่านี้จะขึ้นก่อน และจะไม่ถูกเพิ่มในรายการซื้อของคุณ",
+      "aucun": "ไม่พบวัตถุดิบ",
+      "chezVous_other": "มีที่บ้าน ({{count}})",
+      "chezVous": "มีที่บ้าน ({{count}})",
+      "duMenu": "ในเมนูของสัปดาห์นี้",
+      "frequents": "มักมีที่บ้าน",
+      "termine": "เสร็จสิ้น",
+      "recomposer": "จัดเมนูสัปดาห์ใหม่ด้วยวัตถุดิบเหล่านี้",
+      "aAcheter_other": "ต้องซื้อ ({{count}})",
+      "aAcheter": "ต้องซื้อ ({{count}})",
+      "rienAAcheter": "คุณมีทุกอย่างที่ต้องใช้สำหรับเมนูเหล่านี้แล้ว",
+      "dejaChezVous_other": "มีที่บ้านแล้ว ({{count}})",
+      "dejaChezVous": "มีที่บ้านแล้ว ({{count}})",
+      "dejaLa": "มีที่บ้านแล้ว",
+      "ajouterN_other": "เพิ่ม {{count}} รายการในรายการของฉัน",
+      "ajouterN": "เพิ่ม {{count}} รายการในรายการของฉัน",
+      "utilise": "ใช้: {{noms}} (มีที่บ้านแล้ว)",
+      "dejaChezVous_one": "มีที่บ้านแล้ว ({{count}})",
+      "aAcheter_one": "ต้องซื้อ ({{count}})",
+      "ajouterN_one": "เพิ่ม {{count}} รายการในรายการของฉัน",
+      "chezVous_one": "มีที่บ้าน ({{count}})"
     }
   },
   "counts": {

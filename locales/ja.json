@@ -260,7 +260,14 @@
     "nearMe": "近くの店",
     "openNowFilter": "営業中のみ",
     "searching": "検索中",
-    "prixSurDemande": "価格はお問い合わせください"
+    "prixSurDemande": "価格はお問い合わせください",
+    "localisationRefuseeTitre": "位置情報が許可されていません",
+    "localisationRefuseeTexte": "最寄りのお店を表示するには、設定で位置情報をオンにしてください。",
+    "plusTard": "後で",
+    "ouvrirReglages": "設定を開く",
+    "positionIntrouvableTitre": "現在地を取得できません",
+    "positionIntrouvableTexte": "現在地を読み取れませんでした。しばらくしてからもう一度お試しください。",
+    "produitTrouve": "取扱い：{{produit}}"
   },
   "common": {
     "euroSymbol": " €",
@@ -286,7 +293,13 @@
     "addProductHint": "商品のハートをタップして追加します",
     "addFromBuy": "「購入」タブから追加してください",
     "introuvablesTitre": "近くで販売されなくなったお気に入り",
-    "introuvablesAide": "近くのお店では取り扱いがなくなりました。必要ならここで削除できます。"
+    "introuvablesAide": "近くのお店では取り扱いがなくなりました。必要ならここで削除できます。",
+    "aucuneBoutiqueAide": "お店のハートをタップすると、ここに表示されます。",
+    "voirBoutiques": "お店を見る",
+    "retirerBoutique": "{{boutique}}をお気に入りから削除",
+    "horsLigneTitre": "現在オフライン",
+    "horsLigneAide": "オンラインに戻り次第、ここに再び表示されます。",
+    "aucunProduitAide": "商品のハートをタップすると、ここに表示されます。"
   },
   "profile": {
     "guestTitle": "ログインしていません",
@@ -3555,7 +3568,16 @@
       "export_sommeil": "睡眠（時間）",
       "export_humeur": "気分（1から5）",
       "export_kcal": "カロリー",
-      "export_faite": "トレーニング実施（分）"
+      "export_faite": "トレーニング実施（分）",
+      "wk_quit_title": "トレーニングを終了しますか？",
+      "wk_quit_text": "記録したセットは、後で再開すれば保存されたままです。",
+      "wk_quit_later": "後で再開",
+      "pf2_bestNeutral": "おすすめのトレーニング時間",
+      "pf2_why_actuel": "{{h}}（現在の時間）",
+      "pf_agePlaceholder": "例：30",
+      "pf_heightPlaceholder": "例：175 cm",
+      "pf_weightPlaceholder": "例：70 kg",
+      "av_st_weightNone": "体重を入力して変化を記録しましょう。"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -4174,6 +4196,33 @@
         "less": "1分減らす",
         "more": "1分増やす"
       }
+    },
+    "chezVous": {
+      "titre": "すでにあるもの",
+      "vide": "すでにある食材を追加してください：優先して使います",
+      "ajouter": "追加",
+      "modifier": "編集",
+      "sous": "それらを使う料理が優先され、買い物には追加されません。",
+      "aucun": "食材が見つかりません。",
+      "chezVous_other": "家にある（{{count}}）",
+      "chezVous": "家にある（{{count}}）",
+      "duMenu": "今週の献立に使う食材",
+      "frequents": "よく家にあるもの",
+      "termine": "完了",
+      "recomposer": "この食材で今週の献立を組み直す",
+      "aAcheter_other": "買うもの（{{count}}）",
+      "aAcheter": "買うもの（{{count}}）",
+      "rienAAcheter": "この献立に必要なものはすべて揃っています。",
+      "dejaChezVous_other": "家にあるもの（{{count}}）",
+      "dejaChezVous": "家にあるもの（{{count}}）",
+      "dejaLa": "家にあります",
+      "ajouterN_other": "{{count}}件をリストに追加",
+      "ajouterN": "{{count}}件をリストに追加",
+      "utilise": "使用：{{noms}}（家にあります）",
+      "dejaChezVous_one": "家にあるもの（{{count}}）",
+      "aAcheter_one": "買うもの（{{count}}）",
+      "ajouterN_one": "{{count}}件をリストに追加",
+      "chezVous_one": "家にある（{{count}}）"
     }
   },
   "counts": {
