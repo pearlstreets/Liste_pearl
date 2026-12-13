@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { TextInput } from "react-native";
+import { Platform, TextInput } from "react-native";
 import { styles } from "./styles";
 
 export const QtyInput = ({ value, onCommit }) => {
@@ -20,7 +20,9 @@ export const QtyInput = ({ value, onCommit }) => {
         setTemp(String(next));
       }}
       keyboardType="decimal-pad"
-      style={styles.qtyInput}
+      // Web : sans largeur, le champ prend sa taille intrinsèque (~155 px) et écrase le nom de l'article.
+      // Largeur selon le contenu, comme sur mobile (minWidth 26 conservé) ; natif inchangé.
+      style={Platform.OS === "web" ? [styles.qtyInput, { width: Math.max(26, temp.length * 8 + 6) }] : styles.qtyInput}
     />
   );
 };
