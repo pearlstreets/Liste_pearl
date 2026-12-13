@@ -6,6 +6,7 @@ import {
   testeurFrigo,
   alimentsUtilises,
   bonusFrigo,
+  prefererFrigo,
   partagerCourses,
   lignesCochees,
   basculerAliment,
@@ -167,5 +168,22 @@ describe('planificateur : ce qui est déjà là passe devant', () => {
       }
     }
     expect(avec).toBeGreaterThan(sans);
+  });
+});
+
+describe('prefererFrigo (tirage de secours de « Remplacer »)', () => {
+  const plat = (id, keys) => ({ id, ingredients: keys.map((key) => ({ key })) });
+  const a = plat('a', ['tomate']);
+  const b = plat('b', ['poulet-filet', 'riz']);
+  const c = plat('c', ['riz']);
+  it('fait passer devant les plats qui utilisent le frigo, ordre stable sinon', () => {
+    expect(prefererFrigo([a, b, c], ['riz', 'poulet-filet'], 2).map((r) => r.id)).toEqual(['b', 'c']);
+  });
+  it('sans frigo : ordre d origine, n plats', () => {
+    expect(prefererFrigo([a, b, c], [], 2).map((r) => r.id)).toEqual(['a', 'b']);
+  });
+  it('entrées invalides : aucune erreur', () => {
+    expect(prefererFrigo(null, ['riz'], 3)).toEqual([]);
+    expect(prefererFrigo([null, a], undefined).map((r) => r.id)).toEqual(['a']);
   });
 });

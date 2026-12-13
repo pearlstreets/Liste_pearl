@@ -52,7 +52,7 @@ export const DejaChezVousCarte = memo(function DejaChezVousCarte({ fridge, texts
     >
       <Ionicons name="basket-outline" size={18} color={T.brandDark} />
       {vide ? (
-        <Text style={s.carteTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+        <Text style={s.carteTxt} numberOfLines={2}>
           {t('chezVous.vide', "Ajoutez ce que vous avez déjà : on l'utilise en premier")}
         </Text>
       ) : (
@@ -351,16 +351,17 @@ const s = creerStyles(() => ({
   carte: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 48,
+    minHeight: 44,
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
     borderWidth: 1,
     borderColor: T.border,
     paddingHorizontal: 14,
-    paddingVertical: 8,
-    marginTop: 12,
+    paddingVertical: 6,
+    marginTop: 8,
   },
-  carteTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.ink, marginHorizontal: 10 },
+  // vide : l'invitation tient sur deux lignes (jamais coupée, même en allemand ou en russe)
+  carteTxt: { flex: 1, fontSize: 13, lineHeight: 17, fontWeight: '600', color: T.ink, marginHorizontal: 10 },
   puces: { flex: 1, flexDirection: 'row', alignItems: 'center', overflow: 'hidden', marginHorizontal: 8 },
   puce: {
     flexShrink: 1,
