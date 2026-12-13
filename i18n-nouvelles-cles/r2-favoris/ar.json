@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "تم رفض الوصول إلى الموقع",
+    "localisationRefuseeTexte": "فعّلوه من الإعدادات لرؤية أقرب المتاجر.",
+    "plusTard": "لاحقًا",
+    "ouvrirReglages": "فتح الإعدادات",
+    "positionIntrouvableTitre": "تعذّر تحديد الموقع",
+    "positionIntrouvableTexte": "تعذّرت قراءة موقعكم. أعيدوا المحاولة بعد قليل.",
+    "produitTrouve": "يعرض: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "المسوا قلب المتجر لتجدوه هنا.",
+    "voirBoutiques": "عرض المتاجر",
+    "retirerBoutique": "إزالة {{boutique}} من المفضلة",
+    "horsLigneTitre": "غير متصل حاليًا",
+    "horsLigneAide": "ستظهر هنا من جديد فور عودتها إلى الاتصال.",
+    "aucunProduitAide": "المسوا قلب المنتج لتجدوه هنا."
+  }
+}

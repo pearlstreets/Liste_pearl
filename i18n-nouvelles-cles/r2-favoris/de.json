@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Standortzugriff verweigert",
+    "localisationRefuseeTexte": "Aktivieren Sie ihn in den Einstellungen, um die nächstgelegenen Geschäfte zu sehen.",
+    "plusTard": "Später",
+    "ouvrirReglages": "Einstellungen öffnen",
+    "positionIntrouvableTitre": "Standort nicht verfügbar",
+    "positionIntrouvableTexte": "Ihr Standort konnte nicht ermittelt werden. Versuchen Sie es gleich noch einmal.",
+    "produitTrouve": "Bietet an: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Tippen Sie auf das Herz eines Geschäfts, um es hier wiederzufinden.",
+    "voirBoutiques": "Geschäfte ansehen",
+    "retirerBoutique": "{{boutique}} aus den Favoriten entfernen",
+    "horsLigneTitre": "Derzeit offline",
+    "horsLigneAide": "Sie erscheinen hier wieder, sobald sie wieder online sind.",
+    "aucunProduitAide": "Tippen Sie auf das Herz eines Produkts, um es hier wiederzufinden."
+  }
+}

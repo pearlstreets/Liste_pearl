@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "位置情報が許可されていません",
+    "localisationRefuseeTexte": "最寄りのお店を表示するには、設定で位置情報をオンにしてください。",
+    "plusTard": "後で",
+    "ouvrirReglages": "設定を開く",
+    "positionIntrouvableTitre": "現在地を取得できません",
+    "positionIntrouvableTexte": "現在地を読み取れませんでした。しばらくしてからもう一度お試しください。",
+    "produitTrouve": "取扱い：{{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "お店のハートをタップすると、ここに表示されます。",
+    "voirBoutiques": "お店を見る",
+    "retirerBoutique": "{{boutique}}をお気に入りから削除",
+    "horsLigneTitre": "現在オフライン",
+    "horsLigneAide": "オンラインに戻り次第、ここに再び表示されます。",
+    "aucunProduitAide": "商品のハートをタップすると、ここに表示されます。"
+  }
+}

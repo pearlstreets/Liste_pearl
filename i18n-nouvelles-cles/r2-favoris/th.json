@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่ง",
+    "localisationRefuseeTexte": "โปรดเปิดในการตั้งค่าเพื่อดูร้านค้าที่ใกล้ที่สุด",
+    "plusTard": "ภายหลัง",
+    "ouvrirReglages": "เปิดการตั้งค่า",
+    "positionIntrouvableTitre": "ไม่พบตำแหน่ง",
+    "positionIntrouvableTexte": "ไม่สามารถอ่านตำแหน่งของคุณได้ โปรดลองอีกครั้งในอีกสักครู่",
+    "produitTrouve": "มีจำหน่าย: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "แตะหัวใจของร้านค้าเพื่อให้แสดงที่นี่",
+    "voirBoutiques": "ดูร้านค้า",
+    "retirerBoutique": "นำ {{boutique}} ออกจากรายการโปรด",
+    "horsLigneTitre": "ออฟไลน์ชั่วคราว",
+    "horsLigneAide": "จะกลับมาแสดงที่นี่ทันทีที่ออนไลน์อีกครั้ง",
+    "aucunProduitAide": "แตะหัวใจของสินค้าเพื่อให้แสดงที่นี่"
+  }
+}

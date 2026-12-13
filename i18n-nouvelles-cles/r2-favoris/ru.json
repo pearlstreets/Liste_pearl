@@ -1,0 +1,19 @@
+{
+  "shops": {
+    "localisationRefuseeTitre": "Доступ к геолокации запрещён",
+    "localisationRefuseeTexte": "Включите его в Настройках, чтобы видеть ближайшие магазины.",
+    "plusTard": "Позже",
+    "ouvrirReglages": "Открыть Настройки",
+    "positionIntrouvableTitre": "Местоположение недоступно",
+    "positionIntrouvableTexte": "Не удалось определить ваше местоположение. Попробуйте ещё раз чуть позже.",
+    "produitTrouve": "Есть в продаже: {{produit}}"
+  },
+  "favorites": {
+    "aucuneBoutiqueAide": "Нажмите на сердечко магазина, чтобы он появился здесь.",
+    "voirBoutiques": "Посмотреть магазины",
+    "retirerBoutique": "Удалить {{boutique}} из избранного",
+    "horsLigneTitre": "Сейчас не в сети",
+    "horsLigneAide": "Они снова появятся здесь, как только вернутся в сеть.",
+    "aucunProduitAide": "Нажмите на сердечко товара, чтобы он появился здесь."
+  }
+}
