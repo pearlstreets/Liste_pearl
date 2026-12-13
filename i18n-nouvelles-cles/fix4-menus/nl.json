@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "Uw doelen",
+      "goutsPlus": "Genietmaaltijden, keukens en favoriete smaken",
+      "rapideTitre": "Doordeweeks: liefst snel",
+      "rapideAide": "Van maandag tot vrijdag komen recepten binnen deze tijd eerst. Het weekend blijft vrij.",
+      "tempsMaxTitre": "Alle recepten: maximale tijd",
+      "tempsMaxAide": "Strikte grens, ook in het weekend: er wordt geen langer recept voorgesteld.",
+      "cuisineEnPrevu": "Gekookt in {{reel}} min (geplande tijd: {{prevu}} min)",
+      "cuisineEn": "Gekookt in {{reel}} min",
+      "remplacerAide": "Vervangbaar ingrediënt: tik op dit symbool om een alternatief te kiezen."
+    }
+  }
+}

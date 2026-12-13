@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "Era mål",
+      "goutsPlus": "Njutningsmåltider, kök och favoritsmaker",
+      "rapideTitre": "Vardagar: helst snabbt",
+      "rapideAide": "Måndag till fredag visas recept inom denna tid först. Helgen är fri.",
+      "tempsMaxTitre": "Alla recept: maxtid",
+      "tempsMaxAide": "Strikt gräns, även helger: inget längre recept föreslås.",
+      "cuisineEnPrevu": "Lagat på {{reel}} min (planerad tid: {{prevu}} min)",
+      "cuisineEn": "Lagat på {{reel}} min",
+      "remplacerAide": "Utbytbar ingrediens: tryck på symbolen för att välja ett alternativ."
+    }
+  }
+}
