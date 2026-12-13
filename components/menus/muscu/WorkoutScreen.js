@@ -1021,10 +1021,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const lastTop = last
     ? last.sets.reduce((b, st) => (!b || (st.kg || 0) > (b.kg || 0) ? st : b), null)
     : null;
-  // Première fois : la charge affichée est la charge de départ calculée par l'app.
+  // Première fois : la charge affichée est la charge de départ calculée par l'app. Conseil montré seulement
+  // avant la première série validée de l'exercice (ensuite il n'apprend plus rien et resterait affiché).
   const noLoad = !!cex && (cex.bw || cex.equip === 'elastique');
-  let lastTxt =
-    cst && cst.kg > 0
+  const premiereSerie = !!cx && !cx.sets.some((st) => st && st.done);
+  let lastTxt = !premiereSerie
+    ? ''
+    : cst && cst.kg > 0
       ? t('muscu.wk_last_start')
       : sec
         ? t('muscu.wk_last_first_sec')
@@ -1067,7 +1070,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       hold: t('muscu.sx.why_hold', { defaultValue: 'Semaine allégée : charge de la dernière fois ({{last}}) gardée pour récupérer.', last: lastLine }),
       custom: t('muscu.sx.why_custom', { defaultValue: 'Charge choisie par vous. Charge proposée : {{kg}} kg.', kg: fmt(whyInfo.proposed, 2) }),
     };
-    whyTxt = W[whyInfo.kind] || '';
+    // Déjà fait (« Dernière fois … » affiché) sans décision possible : pas de « Première fois » contradictoire.
+    whyTxt = whyInfo.kind === 'first' && (whyInfo.last || lastTop) ? '' : W[whyInfo.kind] || '';
   }
   const hint = inWarm && wCur && cx ? plateHint(cx.exId, wCur.kg) : cst && cx ? plateHint(cx.exId, cst.kg) : null;
   const showKg = !!cex && !sec && (!(cex.bw || cex.equip === 'elastique') || (cst && cst.kg > 0));
@@ -1368,28 +1372,30 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         t={t}
                       />
                     </View>
-                    <TouchableOpacity
-                      onPress={whyTxt ? () => setWhy((w) => !w) : undefined}
-                      disabled={!whyTxt}
-                      activeOpacity={0.75}
-                      accessibilityRole={whyTxt ? 'button' : undefined}
-                      accessibilityState={whyTxt ? { expanded: why } : undefined}
-                      style={s.lastBox}
-                    >
-                      <Text style={s.lastTxt}>{lastTxt}</Text>
-                      {whyTxt ? (
-                        <View style={s.whyRow}>
-                          <Ionicons
-                            name={why ? 'information-circle' : 'information-circle-outline'}
-                            size={15}
-                            color={A.greenText}
-                          />
-                          <Text style={why ? s.whyTxt : s.whyLink}>
-                            {why ? whyTxt : t('muscu.sx.why', 'Pourquoi cette charge ?')}
-                          </Text>
-                        </View>
-                      ) : null}
-                    </TouchableOpacity>
+                    {lastTxt || whyTxt ? (
+                      <TouchableOpacity
+                        onPress={whyTxt ? () => setWhy((w) => !w) : undefined}
+                        disabled={!whyTxt}
+                        activeOpacity={0.75}
+                        accessibilityRole={whyTxt ? 'button' : undefined}
+                        accessibilityState={whyTxt ? { expanded: why } : undefined}
+                        style={s.lastBox}
+                      >
+                        {lastTxt ? <Text style={s.lastTxt}>{lastTxt}</Text> : null}
+                        {whyTxt ? (
+                          <View style={s.whyRow}>
+                            <Ionicons
+                              name={why ? 'information-circle' : 'information-circle-outline'}
+                              size={15}
+                              color={A.greenText}
+                            />
+                            <Text style={why ? s.whyTxt : s.whyLink}>
+                              {why ? whyTxt : t('muscu.sx.why', 'Pourquoi cette charge ?')}
+                            </Text>
+                          </View>
+                        ) : null}
+                      </TouchableOpacity>
+                    ) : null}
                     {why && whyInfo && whyInfo.kind === 'custom' && whyInfo.proposed > 0 ? (
                       <TextLink
                         label={t('muscu.sx.why_reset', { defaultValue: 'Revenir à {{kg}} kg', kg: fmt(whyInfo.proposed, 2) })}
