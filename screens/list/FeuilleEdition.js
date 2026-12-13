@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, TextInput, Pressable, ScrollView } from "react-native";
+import { View, Text, TextInput, Pressable, ScrollView, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import RepeatButton from "../../components/ui/RepeatButton";
 import { QtyInput } from "../../components/commun/QtyInput";
 import { RAYON, TAILLES, TYPO } from "../../components/ui/marche";
@@ -15,13 +16,19 @@ const UNITES = ['u','g','kg','mL','cL','L','mg'];
 // unité (appliquées tout de suite ; Annuler les remet comme à l'ouverture),
 // « Supprimer cet article ». Ouverte depuis la quantité : pas de clavier.
 // Peu de hauteur (clavier ouvert, petit écran) : le milieu (nom, quantité, unité) défile,
-// les boutons restent dans la carte, en bas, toujours visibles.
+// les boutons restent dans la carte, en bas, toujours visibles. Hauteur bornée aussi
+// explicitement (fenêtre moins zones sûres et marges du Modal de ListScreen), sans compter
+// sur le seul rétrécissement des parents.
 export default function FeuilleEdition({ t, item, focusQuantite, editText, setEditText, editInputRef, closeEdit, saveEdit, deleteEditedItem, onMinus, onPlus, setQty, setUnit }) {
   useFocusDiffere(editInputRef, !focusQuantite);
+  const { height: hauteurFenetre } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   if (!item) return null;
+  // Marges du Modal : paddingTop insets.top + 8, marginBottom insets.bottom + 8.
+  const hauteurMax = Math.max(200, hauteurFenetre - insets.top - insets.bottom - 16);
   const unite = item.unit || 'u';
   return (
-    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
+    <View style={[lstyles.modalBox, { flexShrink: 1, maxHeight: hauteurMax }]}>
       <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.editItem')}</TexteEquilibre>
       <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <TextInput
