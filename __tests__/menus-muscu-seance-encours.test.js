@@ -36,7 +36,14 @@ import { cleanSession } from '../lib/menus/muscuTraining';
 import { classify } from '../lib/menus/muscuProgression';
 
 const set = (kg, reps, done = false) => ({ kg, reps, done });
-const ex = (exId, sets, extra = {}) => ({ exId, rest: 90, repsMin: 8, repsMax: 12, sets, ...extra });
+const ex = (exId, sets, extra = {}) => ({
+  exId,
+  rest: 90,
+  repsMin: 8,
+  repsMax: 12,
+  sets,
+  ...extra,
+});
 const sess = (exercises) => ({ id: 's1', startedAt: 1.7e12, endedAt: null, exercises });
 
 describe('curseur', () => {
@@ -47,7 +54,10 @@ describe('curseur', () => {
   });
 
   test('sans superset : première série non faite dans l’ordre', () => {
-    const s = sess([ex('developpe-couche', [set(60, 10, true), set(60, 10)]), ex('pompes', [set(0, 10)])]);
+    const s = sess([
+      ex('developpe-couche', [set(60, 10, true), set(60, 10)]),
+      ex('pompes', [set(0, 10)]),
+    ]);
     expect(findCursor(s)).toEqual({ i: 0, j: 1 });
   });
 
@@ -107,7 +117,9 @@ describe('curseur', () => {
 
 describe('séries', () => {
   test('charge réglée sur une série à faire : les suivantes à la même charge suivent', () => {
-    const s = sess([ex('developpe-couche', [set(60, 10, true), set(60, 10), set(60, 10), set(70, 5)])]);
+    const s = sess([
+      ex('developpe-couche', [set(60, 10, true), set(60, 10), set(60, 10), set(70, 5)]),
+    ]);
     const n = setKgAt(s, 0, 1, 57.5);
     expect(n.exercises[0].sets.map((x) => x.kg)).toEqual([60, 57.5, 57.5, 70]);
   });
@@ -158,7 +170,10 @@ describe('séries', () => {
 describe('exercices', () => {
   test('déplacer d’un cran, bornes respectées', () => {
     const s = sess([ex('developpe-couche', [set(60, 10)]), ex('pompes', [set(0, 10)])]);
-    expect(moveExercise(s, 0, 1).exercises.map((x) => x.exId)).toEqual(['pompes', 'developpe-couche']);
+    expect(moveExercise(s, 0, 1).exercises.map((x) => x.exId)).toEqual([
+      'pompes',
+      'developpe-couche',
+    ]);
     expect(moveExercise(s, 0, -1)).toBe(s);
   });
 
@@ -185,7 +200,11 @@ describe('exercices', () => {
   });
 
   test('remplacer sans rien de fait : même nombre de séries, superset gardé', () => {
-    const s = sess([ex('developpe-couche', [set(60, 10), set(60, 10), set(60, 10), set(60, 10)], { superset: 'A' })]);
+    const s = sess([
+      ex('developpe-couche', [set(60, 10), set(60, 10), set(60, 10), set(60, 10)], {
+        superset: 'A',
+      }),
+    ]);
     const nx = ex('developpe-couche-halteres', [set(20, 8), set(20, 8), set(20, 8)]);
     const n = replaceExercise(s, 0, nx);
     expect(n.exercises).toHaveLength(1);
@@ -195,10 +214,15 @@ describe('exercices', () => {
   });
 
   test('remplacer avec des séries faites : elles restent visibles sous l’ancien, total gardé', () => {
-    const s = sess([ex('developpe-couche', [set(60, 10, true), set(60, 10, true), set(60, 10), set(60, 10)])]);
+    const s = sess([
+      ex('developpe-couche', [set(60, 10, true), set(60, 10, true), set(60, 10), set(60, 10)]),
+    ]);
     const nx = ex('developpe-couche-halteres', [set(20, 8), set(20, 8), set(20, 8)]);
     const n = replaceExercise(s, 0, nx);
-    expect(n.exercises.map((x) => x.exId)).toEqual(['developpe-couche', 'developpe-couche-halteres']);
+    expect(n.exercises.map((x) => x.exId)).toEqual([
+      'developpe-couche',
+      'developpe-couche-halteres',
+    ]);
     expect(n.exercises[0].sets).toHaveLength(2);
     expect(n.exercises[0].sets.every((x) => x.done)).toBe(true);
     expect(n.exercises[1].sets).toHaveLength(2);
@@ -295,7 +319,9 @@ describe('effort ressenti', () => {
   });
 
   test('lu par la progression : facile au haut de la fourchette = grand palier', () => {
-    let s = sess([ex('developpe-couche', [set(60, 12, true), set(60, 12, true), set(60, 12, true)])]);
+    let s = sess([
+      ex('developpe-couche', [set(60, 12, true), set(60, 12, true), set(60, 12, true)]),
+    ]);
     const planned = { repsMin: 8, repsMax: 12, sets: 3 };
     const perf = (x) => ({ sets: x.sets, repsMin: 8, repsMax: 12, effort: x.effort });
     expect(classify(perf(s.exercises[0]), planned)).toBe('top');
@@ -306,11 +332,19 @@ describe('effort ressenti', () => {
 
   test('conseil pour la suite', () => {
     const barre = exerciseById('developpe-couche');
-    expect(effortAdvice({ effort: 'easy', reps: 10, target: 10, kg: 60, ex: barre })).toEqual({ kind: 'up', kg: 62.5 });
-    expect(effortAdvice({ effort: 'hard', reps: 7, target: 10, kg: 60, ex: barre })).toEqual({ kind: 'down', kg: 57.5 });
+    expect(effortAdvice({ effort: 'easy', reps: 10, target: 10, kg: 60, ex: barre })).toEqual({
+      kind: 'up',
+      kg: 62.5,
+    });
+    expect(effortAdvice({ effort: 'hard', reps: 7, target: 10, kg: 60, ex: barre })).toEqual({
+      kind: 'down',
+      kg: 57.5,
+    });
     expect(effortAdvice({ effort: 'ok', reps: 10, target: 10, kg: 60, ex: barre })).toBeNull();
     expect(effortAdvice({ effort: 'easy', reps: 10, target: 10, kg: 0, ex: barre })).toBeNull();
-    expect(effortAdvice({ effort: 'easy', reps: 10, target: 10, kg: 10, ex: exerciseById('pompes') })).toBeNull();
+    expect(
+      effortAdvice({ effort: 'easy', reps: 10, target: 10, kg: 10, ex: exerciseById('pompes') })
+    ).toBeNull();
   });
 });
 
@@ -325,7 +359,11 @@ describe('Pourquoi cette charge ?', () => {
     ...extra,
   });
   test('première fois : charge de départ estimée', () => {
-    expect(explainLoad({ perfs: [], planned, ex: barre, kg: 40 })).toEqual({ kind: 'first', last: null, proposed: 40 });
+    expect(explainLoad({ perfs: [], planned, ex: barre, kg: 40 })).toEqual({
+      kind: 'first',
+      last: null,
+      proposed: 40,
+    });
     expect(explainLoad({ perfs: [], planned, ex: barre, kg: 0 })).toBeNull();
   });
   test('haut de fourchette : palier de plus', () => {
@@ -334,15 +372,26 @@ describe('Pourquoi cette charge ?', () => {
     expect(r.last).toEqual({ kg: 60, reps: 12 });
   });
   test('dans la fourchette : même charge, une répétition de plus', () => {
-    expect(explainLoad({ perfs: [perf(60, [10, 9, 9])], planned, ex: barre, kg: 60 }).kind).toBe('reps');
+    expect(explainLoad({ perfs: [perf(60, [10, 9, 9])], planned, ex: barre, kg: 60 }).kind).toBe(
+      'reps'
+    );
   });
   test('échec, puis deux échecs de suite', () => {
-    expect(explainLoad({ perfs: [perf(60, [8, 7, 6])], planned, ex: barre, kg: 60 }).kind).toBe('fail');
-    const two = explainLoad({ perfs: [perf(60, [8, 7, 6]), perf(60, [8, 6, 6])], planned, ex: barre, kg: 54 });
+    expect(explainLoad({ perfs: [perf(60, [8, 7, 6])], planned, ex: barre, kg: 60 }).kind).toBe(
+      'fail'
+    );
+    const two = explainLoad({
+      perfs: [perf(60, [8, 7, 6]), perf(60, [8, 6, 6])],
+      planned,
+      ex: barre,
+      kg: 54,
+    });
     expect(two.kind).toBe('fail2');
   });
   test('charge gardée (semaine allégée) ou changée à la main', () => {
-    expect(explainLoad({ perfs: [perf(60, [12, 12, 12])], planned, ex: barre, kg: 60 }).kind).toBe('hold');
+    expect(explainLoad({ perfs: [perf(60, [12, 12, 12])], planned, ex: barre, kg: 60 }).kind).toBe(
+      'hold'
+    );
     const c = explainLoad({ perfs: [perf(60, [10, 9, 9])], planned, ex: barre, kg: 70 });
     expect(c.kind).toBe('custom');
     expect(c.proposed).toBe(60);
@@ -350,5 +399,37 @@ describe('Pourquoi cette charge ?', () => {
   test('sans charge : rien', () => {
     expect(explainLoad({ perfs: [], planned, ex: exerciseById('pompes'), kg: 0 })).toBeNull();
     expect(explainLoad({ perfs: [], planned, ex: null, kg: 10 })).toBeNull();
+  });
+});
+
+describe('réglages de la séance', () => {
+  const {
+    cleanReglages,
+    withNote,
+    reglagesKey,
+    NOTE_MAX,
+  } = require('../lib/menus/muscuSeanceReglages');
+  test('valeur abîmée ou absente : défauts (échauffement oui, compteur non)', () => {
+    expect(cleanReglages(null)).toEqual({ warmup: true, autoReps: false, notes: {} });
+    expect(cleanReglages('x')).toEqual({ warmup: true, autoReps: false, notes: {} });
+    expect(
+      cleanReglages({ warmup: false, autoReps: true, notes: { a: 'b', c: 3, d: '  ' } })
+    ).toEqual({
+      warmup: false,
+      autoReps: true,
+      notes: { a: 'b' },
+    });
+  });
+  test('note posée, raccourcie, retirée si vide', () => {
+    let r = withNote(null, 'developpe-couche', 'Siège cran 4');
+    expect(r.notes['developpe-couche']).toBe('Siège cran 4');
+    r = withNote(r, 'developpe-couche', 'x'.repeat(NOTE_MAX + 50));
+    expect(r.notes['developpe-couche']).toHaveLength(NOTE_MAX);
+    r = withNote(r, 'developpe-couche', '');
+    expect(r.notes['developpe-couche']).toBeUndefined();
+  });
+  test('une clé par personne', () => {
+    expect(reglagesKey(null)).toBe('MENUS_MUSCU_SEANCE');
+    expect(reglagesKey('p2')).toBe('MENUS_MUSCU_SEANCE:p2');
   });
 });
