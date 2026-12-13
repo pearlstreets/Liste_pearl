@@ -48,6 +48,8 @@ describe('lecture du CSV', () => {
     expect(lireDate('20 Jan 2024, 07:00')).toBe(new Date(2024, 0, 20, 7, 0).getTime());
     expect(lireDate('15/01/2024 08:30')).toBe(new Date(2024, 0, 15, 8, 30).getTime());
     expect(lireDate('2024-01-15T08:30:00Z')).toBe(Date.UTC(2024, 0, 15, 8, 30));
+    expect(lireDate('Jan 20, 2024, 7:05 PM')).toBe(new Date(2024, 0, 20, 19, 5).getTime());
+    expect(lireDate('Jan 20, 2024, 12:00 AM')).toBe(new Date(2024, 0, 20, 0, 0).getTime());
     expect(Number.isNaN(lireDate('n’importe quoi'))).toBe(true);
     expect(lireDuree('1h 5m')).toBe(65);
     expect(lireDuree('45m')).toBe(45);
@@ -138,6 +140,10 @@ describe('analyse et fusion', () => {
     expect(analyserCsv('').erreur).toBe('vide');
     expect(analyserCsv('a,b\n1,2').erreur).toBe('format');
     expect(analyserCsv(undefined).seances).toEqual([]);
+    // En-tête Strong mais dates illisibles : format non reconnu plutôt que « rien de nouveau ».
+    expect(analyserCsv(STRONG.replace(/2024-01-1\d \d\d:\d\d:\d\d/g, 'hier')).erreur).toBe(
+      'format'
+    );
   });
 
   test('fusion sans doublon (même id, même heure, doublons de l’import)', () => {
