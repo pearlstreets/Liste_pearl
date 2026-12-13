@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "Rätten lagd åt sidan",
+      "ecartes": {
+        "titre": "Rätter jag inte vill ha längre",
+        "videTitre": "Inga rätter bortvalda",
+        "videTexte": "Rätter där du trycker på ”Föreslå inte igen” visas här.",
+        "intro": "De här rätterna föreslås inte längre för dig. ”Ta tillbaka” gör dem möjliga igen.",
+        "inconnu": "Receptet är inte tillgängligt",
+        "remettre": "Ta tillbaka",
+        "remis": "Rätten är tillbaka i dina menyer"
+      },
+      "ingredients": {
+        "titre": "Omtyckta eller undvikna ingredienser",
+        "intro": "Gäller från nästa meny: ”Aldrig” utesluter rätter som innehåller den.",
+        "foyer": "Hela hushållet",
+        "chercher": "Lägg till en ingrediens",
+        "rien": "Ingen ingrediens inställd än.",
+        "retirer": "Ta bort",
+        "adore": "Älskar",
+        "evite": "Undviker",
+        "jamais": "Aldrig"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "Varje vecka",
+      "chaqueSemaineAide": "Samma gäster för den här måltiden de följande veckorna"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "Äta mer protein"
+      }
+    }
+  }
+}

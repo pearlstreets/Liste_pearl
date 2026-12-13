@@ -23,6 +23,7 @@ jest.mock('../components/menus/usePearl', () => ({}));
 jest.mock('../components/menus/useT', () => () => (k) => k);
 jest.mock('../lib/menus/listBridge', () => ({}));
 jest.mock('../lib/menus/pearl', () => ({ nearbyShops: () => [] }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 describe('ecran Ma semaine : convives et bandeau', () => {
   const { headcountFor, changedSinceLastSend } = require('../components/menus/WeekScreen');
 

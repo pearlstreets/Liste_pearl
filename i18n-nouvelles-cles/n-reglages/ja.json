@@ -1,0 +1,76 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€／週",
+        "propose": "ご家庭へのおすすめ：{{montant}}（大人1人約35€、子ども1人約20€）。"
+      },
+      "fait": {
+        "repas_one": "設定を適用しました：{{count}}食を変更",
+        "repas_other": "設定を適用しました：{{count}}食を変更",
+        "repas": "設定を適用しました：{{count}}食を変更",
+        "aucun": "設定を適用しました",
+        "echec": "設定を元に戻しました。献立の作成中のため、食事は元に戻せませんでした。"
+      },
+      "effet": {
+        "repas_one": "{{count}}食が変わります",
+        "repas_other": "{{count}}食が変わります",
+        "repas": "{{count}}食が変わります",
+        "aucun": "変わる食事はありません",
+        "portions": "分量と買い物を再計算"
+      },
+      "appliquer": "適用",
+      "toutRecomposer": "1週間を作り直す",
+      "frigo": {
+        "retire": "{{nom}}を削除しました",
+        "vide_one": "{{count}}品を削除しました",
+        "vide_other": "{{count}}品を削除しました",
+        "vide": "{{count}}品を削除しました",
+        "semaine": "今週",
+        "toujours": "常備",
+        "retirer": "{{nom}}を削除",
+        "titre": "冷蔵庫と食品棚",
+        "toutVoir_one": "すべて表示（{{count}}）",
+        "toutVoir_other": "すべて表示（{{count}}）",
+        "toutVoir": "すべて表示（{{count}}）",
+        "ajouterEn": "追加先",
+        "rien": "まだありません。すでにある食材を追加してください。優先して使います。",
+        "toujoursN_one": "常備品（{{count}}）",
+        "toujoursN_other": "常備品（{{count}}）",
+        "toujoursN": "常備品（{{count}}）",
+        "toujoursAide": "買い物には追加しません（塩、油など）。",
+        "semaineN_one": "今週（{{count}}）",
+        "semaineN_other": "今週（{{count}}）",
+        "semaineN": "今週（{{count}}）",
+        "vider": "すべて削除",
+        "semaineAide": "献立で優先して使い、買い物から外します。",
+        "voirRecettes": "この食材を使うレシピを見る"
+      },
+      "courses": {
+        "toutCocher": "すべて選択",
+        "toutDecocher": "すべて解除",
+        "total": "合計の目安：{{montant}}",
+        "dejaLa_one": "{{count}}品は家にあるので買いません",
+        "dejaLa_other": "{{count}}品は家にあるので買いません",
+        "dejaLa": "{{count}}品は家にあるので買いません",
+        "monFrigo_one": "冷蔵庫と食品棚（{{count}}）",
+        "monFrigo_other": "冷蔵庫と食品棚（{{count}}）",
+        "monFrigo": "冷蔵庫と食品棚（{{count}}）",
+        "noteFrigo": "{{nom}}を冷蔵庫に記録しました（今週）"
+      },
+      "filtres": {
+        "coutMax": "1人前 {{montant}} 以下",
+        "kcalMax": "{{n}} kcal 以下",
+        "protMin": "たんぱく質 {{n}} g 以上",
+        "trierPar": "並べ替え",
+        "budgetNutrition": "予算と栄養",
+        "tri": {
+          "pertinence": "関連度",
+          "prix": "価格",
+          "temps": "時間",
+          "proteines": "たんぱく質"
+        }
+      }
+    }
+  }
+}

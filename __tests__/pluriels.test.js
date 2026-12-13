@@ -2,7 +2,7 @@
 // du moteur et avec les regles de secours de i18n.js (moteur sans Intl.PluralRules).
 jest.mock('react-native', () => ({ I18nManager: {}, DevSettings: { reload: () => {} } }), { virtual: true });
 jest.mock('react-i18next', () => ({ initReactI18next: { type: '3rdParty', init: () => {} } }), { virtual: true });
-jest.mock('expo-localization', () => ({ locale: 'fr-FR' }), { virtual: true });
+jest.mock('expo-localization', () => ({ locale: 'fr-FR', getLocales: () => [{ languageTag: 'fr-FR', languageCode: 'fr' }] }));
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: () => Promise.resolve(null),
   setItem: () => Promise.resolve(),

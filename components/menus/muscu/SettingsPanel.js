@@ -1,6 +1,7 @@
 // Réglages de la section Muscu : rangées groupées avec un résumé d'une ligne, chacune ouvre une feuille
 // qui reprend les champs détaillés de la fiche (ProfileForm). Tout est facultatif. « Ajouter une personne »
-// (suivre l'entraînement d'un proche) vit ici, plus en haut de l'écran Muscu.
+// (suivre l'entraînement d'un proche) vit ici, plus en haut de l'écran Muscu. Repos par défaut, programmes
+// précédents et rappels : components/menus/muscu/ReglagesMuscu.js.
 import React, { useCallback, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Share } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -16,6 +17,7 @@ import { ouvrirAbonnement } from '../personnes/usePersonnes';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { exporterCsv, lireSuivi } from '../../../lib/menus/suivi';
+import { ReposDefaut, ProgrammesPrecedents, RappelsMuscu } from './ReglagesMuscu';
 
 // Rangées : clé, rubrique de ProfileForm, partie des champs.
 const GROUPS = [
@@ -218,6 +220,11 @@ export default function SettingsPanel({ onBack, bottomPad = 60, p, personnes }) 
         </View>
       ))}
       <TexteEquilibre style={s.note}>{t('muscu.av_hub_optional')}</TexteEquilibre>
+
+      <ReposDefaut />
+      <ProgrammesPrecedents />
+      {/* Rappels : ceux de la personne principale (fiche et journal lus par les notifications). */}
+      {!personneId ? <RappelsMuscu /> : null}
 
       {ajoutPossible ? (
         <>

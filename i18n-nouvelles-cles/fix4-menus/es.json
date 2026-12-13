@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "Sus objetivos",
+      "goutsPlus": "Comidas caprichosas, cocinas y sabores preferidos",
+      "rapideTitre": "Entre semana: mejor rápido",
+      "rapideAide": "De lunes a viernes, las recetas dentro de este tiempo aparecen primero. El fin de semana queda libre.",
+      "tempsMaxTitre": "Todas las recetas: tiempo máximo",
+      "tempsMaxAide": "Límite estricto, fin de semana incluido: no se propone ninguna receta más larga.",
+      "cuisineEnPrevu": "Cocinado en {{reel}} min (tiempo previsto: {{prevu}} min)",
+      "cuisineEn": "Cocinado en {{reel}} min",
+      "remplacerAide": "Ingrediente sustituible: toque esta insignia para elegir un equivalente."
+    }
+  }
+}

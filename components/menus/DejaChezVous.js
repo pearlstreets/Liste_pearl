@@ -1,6 +1,7 @@
-// « Ce que j'ai déjà » dans Ma semaine : carte d'une ligne (aliments du foyer, frigo MENUS_FRIDGE), feuille de
-// choix rapide (recherche, aliments des menus de la semaine, aliments fréquents, bascule oui / non) et feuille
-// « À acheter (n) » avant l'ajout à la liste : ce qui est déjà chez vous n'est pas ajouté (mais reste cochable).
+// « Ce que j'ai déjà » (Ma semaine, Découvrir) : carte d'une ligne (aliments du foyer, frigo MENUS_FRIDGE), feuille
+// du garde-manger réuni (recherche, aliments des menus, fréquents, « Cette semaine » ou « Toujours », vue « Mon
+// frigo et placards ») et feuille « À acheter (n) » rangée par rayon avec son total avant l'ajout à la liste :
+// ce qui est déjà chez vous n'est pas ajouté (mais reste cochable).
 // Le frigo n'est jamais vidé ici sans un geste du foyer ; ajouter à la liste n'y touche pas.
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
@@ -14,9 +15,23 @@ import { Sheet } from './Sheets';
 import { IngredientThumb } from './RecipeVisual';
 import { useMenus } from './MenusContext';
 import useT from './useT';
+import useClavierOuvert from './useClavierOuvert';
 import { norm } from '../../lib/menus/util';
 import { lineTexts } from '../../lib/menus/lineText';
-import { basculerAliment, cleBase, lignesCochees, sectionsChezVous } from '../../lib/menus/dejaChezVous';
+import {
+  cleBase,
+  lignesCochees,
+  sectionsChezVous,
+  gardeManger,
+  etatAliment,
+  poserEtat,
+  ETAT_SEMAINE,
+  ETAT_TOUJOURS,
+} from '../../lib/menus/dejaChezVous';
+import { grouperParRayon, totalCoche } from '../../lib/menus/coursesFoyer';
+import { formatEur } from '../../lib/menus/pricing';
+import { Segments } from './courses/Entetes';
+import ToastAnnuler from './courses/ToastAnnuler';
 
 const PUCES_CARTE = 3; // aliments montrés sur la carte repliée (le reste en « +n »)
 const MAX_RESULTATS = 12;
@@ -78,44 +93,106 @@ export const DejaChezVousCarte = memo(function DejaChezVousCarte({ fridge, texts
 });
 
 /**
- * Feuille de choix : chaque puce bascule l'aliment (enregistré tout de suite, même stockage que Découvrir >
- * Frigo). « Chez vous » ne montre que les aliments présents : un aliment retiré en sort et retrouve sa section
- * (menus de la semaine ou fréquents), d'où un geste de trop se rattrape.
- * `menuKeys` : ingrédients des menus de la semaine (proposés en premier). `onRecompose` : facultatif.
+ * Garde-manger réuni (même feuille depuis Ma semaine et Découvrir) : un seul ensemble d'aliments, deux états
+ * (« Cette semaine » = frigo, « Toujours » = basiques du profil, jamais achetés). Vue « Choisir » : recherche,
+ * puces qui ne bougent pas (sections figées à l'ouverture : un ajout ne fait pas sauter la mise en page), choix
+ * de l'état donné aux ajouts. Vue « Mon frigo et placards » : tout voir, changer d'état, retirer (Annuler 8 s).
+ * Chaque geste est enregistré tout de suite. `menuKeys` : ingrédients des menus de la semaine (proposés en
+ * premier). `onRecompose`, `onVoirRecettes` : facultatifs. `vueDepart` : 'choisir' (défaut) ou 'gerer'.
  */
-export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys, onClose, onRecompose }) {
+export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
+  menuKeys,
+  onClose,
+  onRecompose,
+  onVoirRecettes,
+  vueDepart,
+}) {
   const t = useT();
-  const { fridge, setFridge, ingredients, texts } = useMenus();
-  const [liste, setListe] = useState(() =>
-    basculerAliment(Array.isArray(fridge) ? fridge : [], null)
-  );
-  const listeRef = useRef(liste);
+  const { fridge, setFridge, profile, updateProfile, ingredients, texts } = useMenus();
+  const basiquesProfil = profile && Array.isArray(profile.pantry) ? profile.pantry : [];
+  // Miroir local (réponse immédiate) des deux stockages ; écrit à chaque geste.
+  const [etat, setEtat] = useState(() => poserEtat(fridge, basiquesProfil, null, null));
+  const etatRef = useRef(etat);
   const [change, setChange] = useState(false);
   const [q, setQ] = useState('');
-  const ings = ingredients && typeof ingredients === 'object' ? ingredients : {};
+  const [mode, setMode] = useState(ETAT_SEMAINE);
+  const [vue, setVue] = useState(vueDepart === 'gerer' ? 'gerer' : 'choisir');
+  const [annul, setAnnul] = useState(null); // { avant, msg, at }
+  // Clavier ouvert (recherche) : phrase d'aide et boutons du bas s'effacent, les résultats prennent la place.
+  const clavier = useClavierOuvert();
+  const ings = useMemo(() => (ingredients && typeof ingredients === 'object' ? ingredients : {}), [ingredients]);
 
-  const basculer = useCallback(
-    (k) => {
-      const next = basculerAliment(listeRef.current, k);
-      listeRef.current = next;
-      setListe(next);
+  const ecrire = useCallback(
+    (next, avant) => {
+      etatRef.current = next;
+      setEtat(next);
       setChange(true);
+      const memes = (x, y) => x.length === y.length && x.every((k, i) => k === y[i]);
       try {
-        const p = setFridge(next);
-        if (p && p.catch) p.catch(() => {});
+        if (!memes(next.frigo, avant.frigo)) {
+          const p = setFridge(next.frigo);
+          if (p && p.catch) p.catch(() => {});
+        }
+        if (!memes(next.basiques, avant.basiques)) {
+          const p = updateProfile({ pantry: next.basiques });
+          if (p && p.catch) p.catch(() => {});
+        }
       } catch {
         /* écriture refusée : l'état à l'écran reste, nouvel essai au prochain geste */
       }
     },
-    [setFridge]
+    [setFridge, updateProfile]
   );
+
+  const poser = useCallback(
+    (k, e) => {
+      const avant = etatRef.current;
+      ecrire(poserEtat(avant.frigo, avant.basiques, k, e), avant);
+      return avant;
+    },
+    [ecrire]
+  );
+
+  // Puce : présent (quel que soit l'état) -> retiré ; absent -> ajouté avec l'état choisi.
+  const basculer = useCallback(
+    (k) => {
+      const cur = etatRef.current;
+      poser(k, etatAliment(cur.frigo, cur.basiques, k) ? null : mode);
+    },
+    [poser, mode]
+  );
+
+  const retirerAvecAnnuler = useCallback(
+    (k) => {
+      const avant = poser(k, null);
+      setAnnul({ avant, msg: t('nReglages.frigo.retire', { nom: nomSur(texts, k), defaultValue: '{{nom}} retiré' }), at: Date.now() });
+    },
+    [poser, t, texts]
+  );
+
+  const viderSemaine = useCallback(() => {
+    const avant = etatRef.current;
+    if (!avant.frigo.length) return;
+    ecrire({ frigo: [], basiques: avant.basiques }, avant);
+    setAnnul({
+      avant,
+      msg: t('nReglages.frigo.vide', { count: avant.frigo.length, defaultValue: '{{count}} aliments retirés' }),
+      at: Date.now(),
+    });
+  }, [ecrire, t]);
+
+  const annuler = useCallback(() => {
+    const a = annul;
+    setAnnul(null);
+    if (a && a.avant) ecrire(a.avant, etatRef.current);
+  }, [annul, ecrire]);
 
   // Noms normalisés calculés une fois à l'ouverture : la recherche ne relit que ce tableau.
   const index = useMemo(() => {
     const out = [];
     for (const k of Object.keys(ings)) {
       const ing = ings[k];
-      if (!ing || ing.pantry) continue; // basiques du placard : déjà supposés là
+      if (!ing || ing.pantry) continue; // basiques du catalogue (sel, poivre) : déjà supposés là
       out.push({ k, n: norm(nomSur(texts, k)) });
     }
     return out;
@@ -134,76 +211,262 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys,
     return debut.concat(dedans).slice(0, MAX_RESULTATS);
   }, [q, index]);
 
-  // « Chez vous » = `liste` (aliments présents) : nombre et puces viennent du même tableau.
-  const { duMenu, frequents } = useMemo(
-    () => sectionsChezVous(liste, menuKeys, ings, { max: MAX_MENUS }),
-    [liste, menuKeys, ings]
+  // Sections figées à l'ouverture (aucun saut de mise en page) : seuls les ajouts par la recherche s'y ajoutent.
+  const [depart] = useState(() => {
+    const presents = gardeManger(fridge, basiquesProfil).map((x) => x.cle);
+    const sec = sectionsChezVous(presents, menuKeys, ings, { max: MAX_MENUS });
+    return { presents, duMenu: sec.duMenu, frequents: sec.frequents };
+  });
+  const [ajouts, setAjouts] = useState([]);
+  const dejaMontre = useMemo(
+    () => new Set([...depart.presents, ...depart.duMenu, ...depart.frequents, ...ajouts]),
+    [depart, ajouts]
+  );
+  const basculerRecherche = useCallback(
+    (k) => {
+      if (!dejaMontre.has(k)) setAjouts((a) => [...a, k]);
+      basculer(k);
+    },
+    [dejaMontre, basculer]
   );
 
-  const puce = (k) => (
-    <Chip
-      key={k}
-      small
-      icon={liste.includes(k) ? 'checkmark' : 'add'}
-      label={nomSur(texts, k)}
-      on={liste.includes(k)}
-      onPress={() => basculer(k)}
-    />
+  const tous = useMemo(() => gardeManger(etat.frigo, etat.basiques), [etat]);
+  const nTous = tous.length;
+
+  const puce = (k, onPress) => {
+    const e = etatAliment(etat.frigo, etat.basiques, k);
+    return (
+      <Chip
+        key={k}
+        small
+        icon={e === ETAT_TOUJOURS ? 'infinite' : e ? 'checkmark' : 'add'}
+        label={nomSur(texts, k)}
+        on={!!e}
+        onPress={() => (onPress || basculer)(k)}
+      />
+    );
+  };
+
+  const modes = [
+    { value: ETAT_SEMAINE, label: t('nReglages.frigo.semaine', 'Cette semaine') },
+    { value: ETAT_TOUJOURS, label: t('nReglages.frigo.toujours', 'Toujours') },
+  ];
+
+  const ligneGerer = (x) => (
+    <View key={x.cle} style={s.gLigne}>
+      <IngredientThumb ingKey={x.cle} />
+      <Text style={s.gNom} numberOfLines={2}>
+        {nomSur(texts, x.cle)}
+      </Text>
+      <View style={s.gEtats}>
+        {modes.map((o) => {
+          const on = x.etat === o.value;
+          return (
+            <TouchableOpacity
+              key={o.value}
+              onPress={() => !on && poser(x.cle, o.value)}
+              style={[s.gEtat, on && s.gEtatOn]}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={`${nomSur(texts, x.cle)} : ${o.label}`}
+              hitSlop={{ top: 6, bottom: 6 }}
+            >
+              <Text style={[s.gEtatTxt, on && s.gEtatTxtOn]} numberOfLines={1}>
+                {o.label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <TouchableOpacity
+        onPress={() => retirerAvecAnnuler(x.cle)}
+        style={s.gRetirer}
+        accessibilityRole="button"
+        accessibilityLabel={t('nReglages.frigo.retirer', { nom: nomSur(texts, x.cle), defaultValue: 'Retirer {{nom}}' })}
+        hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+      >
+        <Ionicons name="close" size={20} color={T.muted} />
+      </TouchableOpacity>
+    </View>
   );
+
+  const semaine = tous.filter((x) => x.etat === ETAT_SEMAINE);
+  const toujours = tous.filter((x) => x.etat === ETAT_TOUJOURS);
 
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <TexteEquilibre style={s.titre}>{t('chezVous.titre', "Ce que j'ai déjà")}</TexteEquilibre>
-      <TexteEquilibre style={s.sous}>
-        {t(
-          'chezVous.sous',
-          "Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses."
-        )}
-      </TexteEquilibre>
-      <Field
-        value={q}
-        onChangeText={setQ}
-        placeholder={t('fridge.search')}
-        autoCorrect={false}
-        returnKeyType="search"
-        accessibilityLabel={t('fridge.search')}
-      />
-      <ScrollView
-        style={s.defile}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        {q.trim().length >= 2 ? (
-          resultats.length ? (
-            <View style={s.wrap}>{resultats.map(puce)}</View>
-          ) : (
-            <Text style={s.aucun}>{t('chezVous.aucun', 'Aucun aliment trouvé.')}</Text>
-          )
+      <View style={s.tete}>
+        {vue === 'gerer' ? (
+          <TouchableOpacity
+            onPress={() => setVue('choisir')}
+            style={s.retour}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.back')}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
+            <Ionicons name="chevron-back" size={22} color={T.ink} />
+          </TouchableOpacity>
         ) : null}
-        {liste.length ? (
-          <>
-            <Text style={s.section}>
-              {t('chezVous.chezVous', { count: liste.length, defaultValue: 'Chez vous ({{count}})' })}
+        <TexteEquilibre style={[s.titre, { flex: 1 }]}>
+          {vue === 'gerer'
+            ? t('nReglages.frigo.titre', 'Mon frigo et placards')
+            : t('chezVous.titre', "Ce que j'ai déjà")}
+        </TexteEquilibre>
+        {vue === 'choisir' ? (
+          <TouchableOpacity
+            onPress={() => setVue('gerer')}
+            style={s.lienTout}
+            accessibilityRole="button"
+            hitSlop={{ top: 8, bottom: 8 }}
+          >
+            <Text style={s.lienToutTxt} numberOfLines={1}>
+              {t('nReglages.frigo.toutVoir', { count: nTous, defaultValue: 'Tout voir ({{count}})' })}
             </Text>
-            <View style={s.wrap}>{liste.map(puce)}</View>
-          </>
+          </TouchableOpacity>
         ) : null}
-        {duMenu.length ? (
-          <>
-            <Text style={s.section}>{t('chezVous.duMenu', 'Dans vos menus de la semaine')}</Text>
-            <View style={s.wrap}>{duMenu.map(puce)}</View>
-          </>
-        ) : null}
-        {frequents.length ? (
-          <>
-            <Text style={s.section}>{t('chezVous.frequents', 'Souvent à la maison')}</Text>
-            <View style={s.wrap}>{frequents.map(puce)}</View>
-          </>
-        ) : null}
-      </ScrollView>
+      </View>
+      {/* corps de la feuille : le bandeau « Annuler » se pose dessus, jamais sur les boutons du bas */}
+      <View style={s.corps}>
+      {vue === 'choisir' ? (
+        <>
+          {clavier ? null : (
+            <TexteEquilibre style={s.sous}>
+              {t(
+                'chezVous.sous',
+                'Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.'
+              )}
+            </TexteEquilibre>
+          )}
+          <View style={s.modeLigne}>
+            <Text style={s.modeTxt} numberOfLines={1}>
+              {t('nReglages.frigo.ajouterEn', 'Ajouter pour')}
+            </Text>
+            <View style={{ flex: 1 }}>
+              <Segments options={modes} value={mode} onChange={setMode} />
+            </View>
+          </View>
+          <Field
+            value={q}
+            onChangeText={setQ}
+            placeholder={t('fridge.search')}
+            autoCorrect={false}
+            returnKeyType="search"
+            accessibilityLabel={t('fridge.search')}
+          />
+          <ScrollView style={s.defile} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+            {q.trim().length >= 2 ? (
+              resultats.length ? (
+                <View style={s.wrap}>{resultats.map((k) => puce(k, basculerRecherche))}</View>
+              ) : (
+                <Text style={s.aucun}>{t('chezVous.aucun', 'Aucun aliment trouvé.')}</Text>
+              )
+            ) : null}
+            {depart.presents.length || ajouts.length ? (
+              <>
+                <Text style={s.section}>
+                  {t('chezVous.chezVous', { count: nTous, defaultValue: 'Chez vous ({{count}})' })}
+                </Text>
+                <View style={s.wrap}>
+                  {depart.presents.map((k) => puce(k))}
+                  {ajouts.filter((k) => !depart.presents.includes(k)).map((k) => puce(k))}
+                </View>
+              </>
+            ) : null}
+            {depart.duMenu.length ? (
+              <>
+                <Text style={s.section}>{t('chezVous.duMenu', 'Dans vos menus de la semaine')}</Text>
+                <View style={s.wrap}>{depart.duMenu.map((k) => puce(k))}</View>
+              </>
+            ) : null}
+            {depart.frequents.length ? (
+              <>
+                <Text style={s.section}>{t('chezVous.frequents', 'Souvent à la maison')}</Text>
+                <View style={s.wrap}>{depart.frequents.map((k) => puce(k))}</View>
+              </>
+            ) : null}
+          </ScrollView>
+        </>
+      ) : nTous === 0 ? (
+        // vide : message centré verticalement dans la zone, hors défilement
+        <View style={s.videGerer}>
+          <Ionicons name="basket-outline" size={32} color={T.muted} />
+          <TexteEquilibre style={s.aucun}>
+            {t('nReglages.frigo.rien', 'Rien pour l’instant. Ajoutez ce que vous avez déjà : on l’utilise en premier.')}
+          </TexteEquilibre>
+        </View>
+      ) : (
+        <ScrollView
+          style={s.defileGerer}
+          contentContainerStyle={annul ? s.placeToast : null}
+          showsVerticalScrollIndicator={false}
+        >
+          {toujours.length ? (
+            <>
+              <Text style={s.section}>
+                {t('nReglages.frigo.toujoursN', { count: toujours.length, defaultValue: 'Toujours chez moi ({{count}})' })}
+              </Text>
+              <Text style={s.aide}>{t('nReglages.frigo.toujoursAide', 'Jamais ajoutés aux courses (sel, huile…).')}</Text>
+              {toujours.map(ligneGerer)}
+            </>
+          ) : null}
+          {semaine.length ? (
+            <>
+              <View style={s.sectionLigne}>
+                <Text style={[s.section, { flex: 1 }]}>
+                  {t('nReglages.frigo.semaineN', { count: semaine.length, defaultValue: 'Cette semaine ({{count}})' })}
+                </Text>
+                <TouchableOpacity onPress={viderSemaine} accessibilityRole="button" hitSlop={{ top: 8, bottom: 8 }} style={s.vider}>
+                  <Text style={s.viderTxt} numberOfLines={1}>{t('nReglages.frigo.vider', 'Tout retirer')}</Text>
+                </TouchableOpacity>
+              </View>
+              <Text style={s.aide}>{t('nReglages.frigo.semaineAide', 'Utilisés en premier dans vos menus, retirés des courses.')}</Text>
+              {semaine.map(ligneGerer)}
+            </>
+          ) : null}
+        </ScrollView>
+      )}
+      {annul ? (
+        <ToastAnnuler
+          key={annul.at}
+          message={annul.msg}
+          actionLabel={t('recettesPlus.undo.action', 'Annuler')}
+          onAnnuler={annuler}
+          onFin={() => setAnnul(null)}
+          style={s.toast}
+        />
+      ) : null}
+      </View>
+      {/* frigo et placards vides : rien pour recomposer, seul « Terminé » reste */}
+      {clavier ? null : change && onRecompose && nTous > 0 && !onVoirRecettes ? (
+        // Terminé et Recomposer côte à côte : la feuille garde sa hauteur, les puces gardent leur place
+        <View style={[s.boutonsLigne, { marginTop: 12 }]}>
+          <PrimaryButton variant="secondaire" label={t('chezVous.termine', 'Terminé')} onPress={onClose} style={s.boutonCourt} />
+          <PrimaryButton
+            icon="refresh"
+            label={t('fix3.recomposerCourt', 'Recomposer la semaine')}
+            accessibilityLabel={t('chezVous.recomposer', 'Recomposer la semaine avec ces aliments')}
+            onPress={() => {
+              onClose();
+              onRecompose();
+            }}
+            style={{ flex: 1 }}
+          />
+        </View>
+      ) : (
       <View style={{ marginTop: 12 }}>
-        <PrimaryButton icon="checkmark" label={t('chezVous.termine', 'Terminé')} onPress={onClose} />
-        {change && onRecompose ? (
+        {onVoirRecettes && nTous > 0 ? (
+          <PrimaryButton
+            icon="restaurant-outline"
+            label={t('nReglages.frigo.voirRecettes', 'Voir les recettes avec ces aliments')}
+            onPress={() => {
+              onClose();
+              onVoirRecettes();
+            }}
+          />
+        ) : (
+          <PrimaryButton icon="checkmark" label={t('chezVous.termine', 'Terminé')} onPress={onClose} />
+        )}
+        {change && onRecompose && nTous > 0 ? (
           <>
             <View style={{ height: 10 }} />
             <PrimaryButton
@@ -218,12 +481,14 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({ menuKeys,
           </>
         ) : null}
       </View>
+      )}
     </Sheet>
   );
 });
 
 /**
- * Confirmation avant l'ajout : « À acheter (n) » tout coché, « Déjà chez vous (m) » replié et décoché (barré).
+ * Confirmation avant l'ajout : lignes rangées par rayon (ordre du magasin), total estimé de ce qui est coché,
+ * « Tout cocher / Tout décocher » ; « Déjà chez vous (m) » replié et décoché (barré).
  * onConfirm(lignes) reçoit les lignes cochées, intactes (quantités et fusion faites par sendToList).
  */
 export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa, onClose, onConfirm }) {
@@ -237,6 +502,7 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
     () => ({ g: t('units.g'), kg: t('units.kg'), ml: t('units.ml'), l: t('units.l'), u: t('units.u') }),
     [t]
   );
+  const rayons = useMemo(() => grouperParRayon(achat, (k) => nomSur(texts, k)), [achat, texts]);
   const basculer = (k) =>
     setCoches((c) => {
       const n = new Set(c);
@@ -244,7 +510,18 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
       else n.add(k);
       return n;
     });
+  const tout = achat.length > 0 && achat.every((l) => coches.has(l.key));
+  const toutBasculer = () =>
+    setCoches((c) => {
+      const n = new Set(c);
+      for (const l of achat) {
+        if (tout) n.delete(l.key);
+        else n.add(l.key);
+      }
+      return n;
+    });
   const choisies = useMemo(() => lignesCochees(achat.concat(deja), coches), [achat, deja, coches]);
+  const somme = useMemo(() => totalCoche(choisies), [choisies]);
   const ligne = (l, barre) => {
     const on = coches.has(l.key);
     let qte = '';
@@ -254,6 +531,7 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
     } catch {
       qte = '';
     }
+    const prix = !l.free && Number(l.estimatedEur) > 0 ? `${l.priceKnown ? '' : '~'}${formatEur(l.estimatedEur, lang)}` : '';
     return (
       <TouchableOpacity
         key={l.key}
@@ -268,10 +546,7 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
         </View>
         <IngredientThumb ingKey={cleBase(l.key)} style={{ marginLeft: 12 }} />
         <View style={{ flex: 1, marginLeft: 12 }}>
-          <Text
-            style={[s.ligneNom, barre && !on && s.barre]}
-            numberOfLines={2}
-          >
+          <Text style={[s.ligneNom, barre && !on && s.barre]} numberOfLines={2}>
             {nomSur(texts, l.key)}
           </Text>
           {barre && !on ? (
@@ -280,17 +555,35 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
             <Text style={s.ligneQte} numberOfLines={1}>{qte}</Text>
           ) : null}
         </View>
+        {prix ? <Text style={[s.prix, !on && { color: T.faint }]} numberOfLines={1}>{prix}</Text> : null}
       </TouchableOpacity>
     );
   };
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <TexteEquilibre style={s.titre}>
-        {t('chezVous.aAcheter', { count: achat.length, defaultValue: 'À acheter ({{count}})' })}
-      </TexteEquilibre>
+      <View style={s.tete}>
+        <TexteEquilibre style={[s.titre, { flex: 1 }]}>
+          {t('chezVous.aAcheter', { count: achat.length, defaultValue: 'À acheter ({{count}})' })}
+        </TexteEquilibre>
+        {achat.length ? (
+          <TouchableOpacity onPress={toutBasculer} style={s.lienTout} accessibilityRole="button" hitSlop={{ top: 8, bottom: 8 }}>
+            <Text style={s.lienToutTxt} numberOfLines={1}>
+              {tout ? t('nReglages.courses.toutDecocher', 'Tout décocher') : t('nReglages.courses.toutCocher', 'Tout cocher')}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
       <ScrollView style={s.defileLong} showsVerticalScrollIndicator={false}>
         {achat.length ? (
-          achat.map((l) => ligne(l, false))
+          rayons.map((g) => (
+            <View key={g.aisle}>
+              <View style={s.rayon}>
+                <Text style={s.rayonTxt} numberOfLines={1}>{t(`aisles.${g.aisle}`, g.aisle)}</Text>
+                {g.total > 0 ? <Text style={s.rayonPrix}>{formatEur(g.total, lang)}</Text> : null}
+              </View>
+              {g.lignes.map((l) => ligne(l, false))}
+            </View>
+          ))
         ) : (
           <TexteEquilibre style={s.aucun}>
             {t('chezVous.rienAAcheter', 'Vous avez déjà tout ce qu’il faut pour ces menus.')}
@@ -317,7 +610,16 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
           </>
         ) : null}
       </ScrollView>
-      <View style={{ marginTop: 12 }}>
+      {/* ligne du total toujours là (0 € quand rien n'est coché) : la feuille ne change pas de hauteur */}
+      {achat.length || deja.length ? (
+        <Text style={s.total} numberOfLines={1}>
+          {t('nReglages.courses.total', {
+            montant: `${somme.n > 0 && somme.estime ? '~' : ''}${formatEur(somme.n > 0 ? somme.total : 0, lang)}`,
+            defaultValue: 'Total estimé : {{montant}}',
+          })}
+        </Text>
+      ) : null}
+      <View style={{ marginTop: 8 }}>
         <PrimaryButton
           icon="cart"
           label={t('chezVous.ajouterN', {
@@ -392,4 +694,42 @@ const s = creerStyles(() => ({
     borderTopColor: T.border,
   },
   replierTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink },
+  tete: { flexDirection: 'row', alignItems: 'center' },
+  retour: { width: 36, height: 44, justifyContent: 'center' },
+  lienTout: { minHeight: 44, justifyContent: 'center', paddingLeft: 12 },
+  lienToutTxt: { fontSize: 14, fontWeight: '700', color: T.ink, textDecorationLine: 'underline' },
+  modeLigne: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  modeTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 10, flexShrink: 0 },
+  defileGerer: { maxHeight: 420, marginTop: 4 },
+  corps: { flexShrink: 1 },
+  // bandeau « Annuler » : marges des autres bandeaux, posé en bas du corps ; la liste garde de quoi défiler dessous
+  toast: { left: 8, right: 8, bottom: 8 },
+  placeToast: { paddingBottom: 72 },
+  boutonsLigne: { flexDirection: 'row', gap: 10 },
+  boutonCourt: { flexGrow: 0, flexShrink: 0, paddingHorizontal: 20 },
+  videGerer: { alignItems: 'center', justifyContent: 'center', minHeight: 280, paddingHorizontal: 16 },
+  aide: { fontSize: 13, color: T.muted, marginTop: 2, marginBottom: 4, lineHeight: 18 },
+  sectionLigne: { flexDirection: 'row', alignItems: 'center' },
+  vider: { minHeight: 44, justifyContent: 'center', paddingLeft: 12, marginTop: 10 },
+  viderTxt: { fontSize: 13, fontWeight: '700', color: T.ink, textDecorationLine: 'underline' },
+  gLigne: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 6 },
+  gNom: { flex: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 10, marginRight: 8 },
+  gEtats: { flexDirection: 'row', backgroundColor: T.subtle, borderRadius: RAYON.segment, padding: 3 },
+  gEtat: { minHeight: 34, paddingHorizontal: 10, borderRadius: RAYON.segmentInterieur, justifyContent: 'center' },
+  gEtatOn: { backgroundColor: MARCHE.ink },
+  gEtatTxt: { fontSize: 12, fontWeight: '700', color: T.muted },
+  gEtatTxtOn: { color: MARCHE.bg },
+  gRetirer: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: 4 },
+  rayon: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12,
+    paddingBottom: 4,
+    borderBottomWidth: 1,
+    borderBottomColor: T.border,
+  },
+  rayonTxt: { flex: 1, fontSize: 14, fontWeight: '700', color: T.ink },
+  rayonPrix: { fontSize: 13, fontWeight: '600', color: T.muted, fontVariant: ['tabular-nums'] },
+  prix: { fontSize: 14, fontWeight: '600', color: T.ink, marginLeft: 8, fontVariant: ['tabular-nums'] },
+  total: { fontSize: 15, fontWeight: '700', color: T.ink, marginTop: 10, textAlign: 'right' },
 }));

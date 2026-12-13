@@ -1,0 +1,26 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "No previous program yet",
+      "wk_last_start_ajuster": "Starting weight calculated for you. Too heavy? Adjust it with − and +.",
+      "sx": {
+        "passeFin": "Skipped: {{name}}. Moved to the end of the session",
+        "passeFin_sub": "Moved to the end of the session, to do after the others",
+        "seriesTotal": "{{count}} sets in total",
+        "seriesTotal_one": "{{count}} set in total",
+        "seriesTotal_other": "{{count}} sets in total"
+      }
+    },
+    "suivi": {
+      "eauVide": "No glass of water logged for this period.",
+      "noterEau": "Log a glass",
+      "sommeilVide": "No night logged for this period.",
+      "noterNuit": "Log my night"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "45 minute session"
+      }
+    }
+  }
+}

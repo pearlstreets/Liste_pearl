@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Opgeslagen, meegenomen bij de volgende planning"
+      },
+      "tempsMaxAide": "Elke dag: er wordt geen langer recept voorgesteld.",
+      "rapideAide": "Maandag tot vrijdag, bij voorkeur. Het weekend blijft vrij.",
+      "recomposerCourt": "Week opnieuw samenstellen",
+      "rechercherRecette": "Recept zoeken"
+    }
+  }
+}

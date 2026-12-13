@@ -1,0 +1,108 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ في الأسبوع",
+        "propose": "المقترح لأسرتكم: {{montant}} (نحو 35 € لكل بالغ و20 € لكل طفل)."
+      },
+      "fait": {
+        "repas_one": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبة",
+        "repas_other": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبات",
+        "repas_zero": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبات",
+        "repas_two": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبات",
+        "repas_few": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبات",
+        "repas_many": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبات",
+        "repas": "تم تطبيق الإعدادات: تغيّرت {{count}} وجبات",
+        "aucun": "تم تطبيق الإعدادات",
+        "echec": "تمت استعادة الإعدادات. تعذّرت استعادة الوجبات: يجري الآن إعداد قائمة."
+      },
+      "effet": {
+        "repas_one": "ستتغيّر {{count}} وجبة",
+        "repas_other": "ستتغيّر {{count}} وجبات",
+        "repas_zero": "ستتغيّر {{count}} وجبات",
+        "repas_two": "ستتغيّر {{count}} وجبات",
+        "repas_few": "ستتغيّر {{count}} وجبات",
+        "repas_many": "ستتغيّر {{count}} وجبات",
+        "repas": "ستتغيّر {{count}} وجبات",
+        "aucun": "لن تتغيّر أي وجبة",
+        "portions": "إعادة حساب الحصص والمشتريات"
+      },
+      "appliquer": "تطبيق",
+      "toutRecomposer": "أعيدوا تكوين الأسبوع كله",
+      "frigo": {
+        "retire": "تمت إزالة {{nom}}",
+        "vide_one": "تمت إزالة {{count}} صنف",
+        "vide_other": "تمت إزالة {{count}} أصناف",
+        "vide_zero": "تمت إزالة {{count}} أصناف",
+        "vide_two": "تمت إزالة {{count}} أصناف",
+        "vide_few": "تمت إزالة {{count}} أصناف",
+        "vide_many": "تمت إزالة {{count}} أصناف",
+        "vide": "تمت إزالة {{count}} أصناف",
+        "semaine": "هذا الأسبوع",
+        "toujours": "دائمًا",
+        "retirer": "أزيلوا {{nom}}",
+        "titre": "ثلاجتي وخزائني",
+        "toutVoir_one": "عرض الكل ({{count}})",
+        "toutVoir_other": "عرض الكل ({{count}})",
+        "toutVoir_zero": "عرض الكل ({{count}})",
+        "toutVoir_two": "عرض الكل ({{count}})",
+        "toutVoir_few": "عرض الكل ({{count}})",
+        "toutVoir_many": "عرض الكل ({{count}})",
+        "toutVoir": "عرض الكل ({{count}})",
+        "ajouterEn": "أضيفوا لـ",
+        "rien": "لا شيء بعد. أضيفوا ما لديكم: نستخدمه أولًا.",
+        "toujoursN_one": "دائمًا في المنزل ({{count}})",
+        "toujoursN_other": "دائمًا في المنزل ({{count}})",
+        "toujoursN_zero": "دائمًا في المنزل ({{count}})",
+        "toujoursN_two": "دائمًا في المنزل ({{count}})",
+        "toujoursN_few": "دائمًا في المنزل ({{count}})",
+        "toujoursN_many": "دائمًا في المنزل ({{count}})",
+        "toujoursN": "دائمًا في المنزل ({{count}})",
+        "toujoursAide": "لا تُضاف أبدًا إلى المشتريات (ملح، زيت…).",
+        "semaineN_one": "هذا الأسبوع ({{count}})",
+        "semaineN_other": "هذا الأسبوع ({{count}})",
+        "semaineN_zero": "هذا الأسبوع ({{count}})",
+        "semaineN_two": "هذا الأسبوع ({{count}})",
+        "semaineN_few": "هذا الأسبوع ({{count}})",
+        "semaineN_many": "هذا الأسبوع ({{count}})",
+        "semaineN": "هذا الأسبوع ({{count}})",
+        "vider": "أزيلوا الكل",
+        "semaineAide": "تُستخدم أولًا في قوائمكم ولا تُشترى.",
+        "voirRecettes": "اعرضوا الوصفات بهذه المكوّنات"
+      },
+      "courses": {
+        "toutCocher": "حدّدوا الكل",
+        "toutDecocher": "ألغوا تحديد الكل",
+        "total": "الإجمالي التقديري: {{montant}}",
+        "dejaLa_one": "{{count}} موجود لديكم، لن يُشترى",
+        "dejaLa_other": "{{count}} موجودة لديكم، لن تُشترى",
+        "dejaLa_zero": "{{count}} موجودة لديكم، لن تُشترى",
+        "dejaLa_two": "{{count}} موجودة لديكم، لن تُشترى",
+        "dejaLa_few": "{{count}} موجودة لديكم، لن تُشترى",
+        "dejaLa_many": "{{count}} موجودة لديكم، لن تُشترى",
+        "dejaLa": "{{count}} موجودة لديكم، لن تُشترى",
+        "monFrigo_one": "ثلاجتي وخزائني ({{count}})",
+        "monFrigo_other": "ثلاجتي وخزائني ({{count}})",
+        "monFrigo_zero": "ثلاجتي وخزائني ({{count}})",
+        "monFrigo_two": "ثلاجتي وخزائني ({{count}})",
+        "monFrigo_few": "ثلاجتي وخزائني ({{count}})",
+        "monFrigo_many": "ثلاجتي وخزائني ({{count}})",
+        "monFrigo": "ثلاجتي وخزائني ({{count}})",
+        "noteFrigo": "تمت إضافة {{nom}} إلى ثلاجتي (هذا الأسبوع)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / حصة",
+        "kcalMax": "≤ {{n}} سعرة",
+        "protMin": "≥ {{n}} غ بروتين",
+        "trierPar": "رتّبوا حسب",
+        "budgetNutrition": "الميزانية والتغذية",
+        "tri": {
+          "pertinence": "الأكثر صلة",
+          "prix": "السعر",
+          "temps": "الوقت",
+          "proteines": "البروتين"
+        }
+      }
+    }
+  }
+}

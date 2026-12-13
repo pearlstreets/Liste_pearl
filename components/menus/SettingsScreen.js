@@ -1,10 +1,10 @@
 // Réglages des menus en 5 rubriques (Mon foyer, Rappels, Proches et partage, Compte et synchro, Zone dangereuse) :
 // la page d'accueil liste les rubriques, chacune s'ouvre en une touche. Tout est enregistré à chaque changement.
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, ScrollView, BackHandler, Platform } from 'react-native';
 import { T, SERIF, TAILLES, TYPO, ESPACE } from './theme';
 import { SectionTitle, GhostButton, PrimaryButton, LigneInfo, Carte, EnTete } from './ui';
-import Questionnaire from './Questionnaire';
+import Questionnaire, { ObjectivesChecks } from './Questionnaire';
 import { HouseholdSection, MealsSection, DietSection, PrefsSection } from './ProfileForms';
 import RemindersSection from './RemindersSection';
 import { askResetAll } from './Sheets';
@@ -20,6 +20,17 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useEnseigneFavorite, EnseigneFavoriteSheet } from './courses/EnseigneFavorite';
 import { favoriteActions } from '../../lib/menus/enseigneFavorite';
+import { refusDefinitifs } from '../../lib/menus/goutsModele';
+import PlatsEcartes from './gouts/PlatsEcartes';
+import { annulerRefus } from './gouts/api';
+import ToastAnnuler from './courses/ToastAnnuler';
+
+// Page ouverte depuis « Mon foyer » : plats écartés. Les ingrédients aimés ou évités se règlent à un seul
+// endroit, la fenêtre Goûts de Ma semaine.
+const PAGES = ['ecartes'];
+function libellePage(t) {
+  return t('gouts.ecartes.titre', 'Plats que je ne veux plus');
+}
 
 /** Rubriques des réglages, dans l'ordre d'affichage (clé, icône, libellé : clé existante ou nouvelle avec défaut). */
 export const RUBRIQUES = [
@@ -63,7 +74,20 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
   const t = useT();
   // Rubrique ouverte (null = liste des rubriques). Ouvrable directement (raccourci « Mon foyer »).
   const [rubrique, setRubrique] = useState(() => rubriqueValide(rubriqueInitiale));
-  const { profile, updateProfile, texts, ingredients, resetAll, lang, generate } = useMenus();
+  const { profile, updateProfile, texts, ingredients, resetAll, lang, generate, gouts } = useMenus();
+  // Page ouverte dans « Mon foyer » (null = la rubrique) et bandeau « Annuler » après « Remettre ».
+  const [page, setPage] = useState(null);
+  const pageOk = rubrique === 'foyer' && PAGES.includes(page) ? page : null;
+  const [toast, setToast] = useState(null);
+  // autre rubrique (ou retour à la liste) : la page ouverte se referme
+  useEffect(() => setPage(null), [rubrique]);
+  const nEcartes = useMemo(() => {
+    try {
+      return refusDefinitifs(gouts).length;
+    } catch {
+      return 0;
+    }
+  }, [gouts]);
   const [quest, setQuest] = useState(false);
   const change = useCallback((patch) => updateProfile(patch), [updateProfile]);
   const [sync, setSync] = useState(null);
@@ -90,11 +114,12 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
   useEffect(() => {
     if (!rubrique || quest || !BackHandler || !BackHandler.addEventListener) return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      setRubrique(null);
+      if (pageOk) setPage(null);
+      else setRubrique(null);
       return true;
     });
     return () => sub && sub.remove && sub.remove();
-  }, [rubrique, quest]);
+  }, [rubrique, quest, pageOk]);
 
   const confirmReset = () =>
     askResetAll({ t, resetAll, connected: !!(sync && sync.connected), onDone: onClose });
@@ -121,6 +146,18 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
   })();
 
   const contenu = () => {
+    if (pageOk === 'ecartes')
+      return (
+        <PlatsEcartes
+          onRemis={(id, avant) =>
+            setToast({
+              msg: t('gouts.ecartes.remis', 'Plat remis dans vos menus'),
+              annuler: () => annulerRefus(id, avant),
+              at: Date.now(),
+            })
+          }
+        />
+      );
     if (rubrique === 'foyer')
       return (
         <>
@@ -129,9 +166,27 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
           <SectionTitle title={t('settings.meals')} hint={t('settings.mealsHint')} />
           <MealsSection profile={profile} onChange={change} />
           <SectionTitle title={t('settings.diet')} />
-          <DietSection profile={profile} onChange={change} texts={texts} ingredients={ingredients} />
+          {/* ingrédients à éviter : dans « Ingrédients aimés ou évités » de la fenêtre Goûts (un seul endroit) */}
+          <DietSection
+            profile={profile}
+            onChange={change}
+            texts={texts}
+            ingredients={ingredients}
+            only={['diets', 'allergies', 'time']}
+          />
+          <SectionTitle title={t('fix4menus.objectifs', 'Vos objectifs')} />
+          <ObjectivesChecks profile={profile} onChange={change} />
           <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
           <PrefsSection profile={profile} onChange={change} texts={texts} />
+          <Carte style={{ marginTop: ESPACE.m }}>
+            <LigneInfo
+              icon="eye-off-outline"
+              label={t('gouts.ecartes.titre', 'Plats que je ne veux plus')}
+              value={nEcartes > 0 ? String(nEcartes) : undefined}
+              onPress={() => setPage('ecartes')}
+              last
+            />
+          </Carte>
           <SectionTitle title={t('enseigneFav.settingsSection')} />
           <LigneInfo
             icon="storefront-outline"
@@ -208,14 +263,17 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
     <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
       <View style={s.head}>
         <EnTete
-          titre={rubrique ? libelleRubrique(t, rubrique) : t('settings.title')}
-          onRetour={rubrique ? () => setRubrique(null) : onClose}
+          titre={
+            pageOk ? libellePage(t) : rubrique ? libelleRubrique(t, rubrique) : t('settings.title')
+          }
+          onRetour={pageOk ? () => setPage(null) : rubrique ? () => setRubrique(null) : onClose}
           retourLabel={t('common.back')}
         />
       </View>
       <ScrollView
-        key={rubrique || 'liste'}
-        contentContainerStyle={s.body}
+        key={pageOk || rubrique || 'liste'}
+        // page des plats écartés : la zone prend toute la hauteur, message vide centré verticalement
+        contentContainerStyle={[s.body, pageOk === 'ecartes' && s.bodyPlein]}
         keyboardShouldPersistTaps="handled"
         // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
         automaticallyAdjustKeyboardInsets
@@ -224,6 +282,15 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
       >
         {contenu()}
       </ScrollView>
+      {toast ? (
+        <ToastAnnuler
+          key={toast.at}
+          message={toast.msg}
+          actionLabel={t('recettesPlus.undo.action', 'Annuler')}
+          onAnnuler={toast.annuler}
+          onFin={() => setToast(null)}
+        />
+      ) : null}
       {choixEnseigne ? (
         <EnseigneFavoriteSheet
           value={enseigneFav}
@@ -242,6 +309,7 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
 const s = creerStyles(() => ({
   head: { paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xs },
   body: { paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xxl + ESPACE.xl },
+  bodyPlein: { flexGrow: 1 },
   intro: { fontSize: 15, color: T.muted, lineHeight: 21, marginBottom: ESPACE.xs },
   sync: { fontSize: 15, color: T.muted, lineHeight: 21 },
   detail: { fontSize: 13, color: T.muted, lineHeight: 18 },

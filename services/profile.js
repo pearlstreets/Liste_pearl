@@ -126,7 +126,13 @@ export async function updateAddress(addressData) {
 export async function saveUserDataLocally(key, data) {
   const authRaw = await getSecureItem('KEY_AUTH');
   if (!authRaw) return;
-  const auth = JSON.parse(authRaw);
+  let auth;
+  try {
+    auth = JSON.parse(authRaw);
+  } catch {
+    return;
+  }
+  if (!auth || typeof auth !== 'object') return;
   const userKey = 'USER_' + (auth.email || '').toLowerCase().replace(/[^a-z0-9]/g, '_');
   const savedRaw = await AsyncStorage.getItem(userKey + '_DATA');
   const saved = savedRaw ? JSON.parse(savedRaw) : {};

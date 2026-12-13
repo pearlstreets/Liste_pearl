@@ -11,6 +11,7 @@ import { getIngredients, getRecipeIndex, getTexts, normalizeLang } from '../lib/
 import { withMyTexts } from '../lib/menus/myRecipes';
 import {
   loadMuscu,
+  loadMuscuLog,
   loadMyRecipes,
   loadPlan,
   loadReminders,
@@ -26,7 +27,8 @@ import { onMenusRemoteChange } from './menusSync';
 
 export const REMINDER_CHANNEL_ID = 'menus-rappels';
 export const REFRESH_DELAY_MS = 800;
-const CLES_UTILES = ['plan', 'reminders', 'myRecipes', 'muscu'];
+// muscuLog : une séance notée retire son rappel « Séance manquée ».
+const CLES_UTILES = ['plan', 'reminders', 'myRecipes', 'muscu', 'muscuLog'];
 // Fin du repos d'une séance Muscu : une seule notification à la fois (même identifiant = remplacement).
 export const REPOS_NOTIF_ID = 'muscu-fin-repos';
 
@@ -153,10 +155,11 @@ async function annuler(nat, ids) {
 async function calendrierVoulu(permission) {
   const reminders = await loadReminders();
   if (!permission.granted || !anyReminderOn(reminders)) return [];
-  const [plan, myRecipes, muscu] = await Promise.all([
+  const [plan, myRecipes, muscu, log] = await Promise.all([
     loadPlan(),
     loadMyRecipes(),
     loadMuscu().catch(() => null),
+    loadMuscuLog().catch(() => []),
   ]);
   const recipeById = getRecipeIndex({ extra: myRecipes });
   const lang = normalizeLang(i18nRef && i18nRef.language);
@@ -168,6 +171,7 @@ async function calendrierVoulu(permission) {
     texts: withMyTexts(getTexts(lang), myRecipes),
     t: traduire,
     muscu,
+    log,
   });
 }
 

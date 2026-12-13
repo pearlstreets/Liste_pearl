@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Enregistré, compté à la prochaine composition"
+      },
+      "tempsMaxAide": "Tous les jours : aucune recette plus longue n’est proposée.",
+      "rapideAide": "Du lundi au vendredi, de préférence. Le week-end reste libre.",
+      "recomposerCourt": "Recomposer la semaine",
+      "rechercherRecette": "Rechercher une recette"
+    }
+  }
+}

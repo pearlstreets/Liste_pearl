@@ -1,4 +1,6 @@
-// Courses du menu : par rayon, "je l'ai déjà", choix de la liste Pearl, ajout (différence seulement).
+// Courses du menu : par rayon, "je l'ai déjà" (noté dans le garde-manger, « Cette semaine »), choix de la liste
+// Pearl, ajout (différence seulement). Même partage que Ma semaine : ce qui est déjà chez vous n'est pas acheté,
+// et l'ingrédient remplacé dans une recette (« Remplacer ») est celui qu'on achète.
 // Monté dans Acheter > Comparer > Menus. En-tête : résumé et Réglages (liste cible, basiques, tri), enseigne
 // favorite, vue Par rayon / Par recette, notes d'estimation en une ligne (détail en feuille), couverture Pearl
 // repliée.
@@ -32,7 +34,22 @@ import {
   termesPourLignes,
 } from '../../lib/menus/pearl';
 import { enrichirBoutiques } from '../../lib/shopsCache';
-import { planRecipes, groupByRecipe, isBasicLine, isSmallQty } from '../../lib/menus/shopping';
+import {
+  planRecipes,
+  groupByRecipe,
+  isBasicLine,
+  isSmallQty,
+} from '../../lib/menus/shopping';
+import {
+  testeurFrigo,
+  cleBase,
+  poserEtat,
+  gardeManger,
+  clesChezVous,
+  ETAT_SEMAINE,
+} from '../../lib/menus/dejaChezVous';
+import { DejaChezVousFeuille } from './DejaChezVous';
+import ToastAnnuler from './courses/ToastAnnuler';
 import AttenteEtapes from '../ui/AttenteEtapes';
 import ProduitLigne, { PetitBouton } from './courses/ProduitLigne';
 import {
@@ -195,7 +212,7 @@ function PleinEcran({ visible, aFeuille, onClose, attente, children }) {
 export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) {
   const t = useT();
   const m = useMenus();
-  const { shopping, activeLines, removedSet, toggleHave, texts, lang, pantryOn, setPantryOn } = m;
+  const { shopping: shoppingMenus, removedSet, toggleHave, texts, lang, pantryOn, setPantryOn } = m;
   // Vue « Par rayon » (l'existant) ou « Par recette » (produits des boutiques proches).
   const [vue, setVue] = useState('rayon');
   const [tri, setTri] = useState('value');
@@ -229,6 +246,83 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     };
   }, [favActions, t, texts]);
   const focused = useIsFocused();
+  // Courses du menu : MenusContext y applique déjà les ingrédients remplacés (« Remplacer » des recettes),
+  // la même liste que « À acheter » de Ma semaine.
+  const shopping = shoppingMenus;
+  // Déjà chez vous (garde-manger « Cette semaine » et « Toujours ») : même reconnaissance que Ma semaine
+  // (pluriels, noms libres) ; un aliment « Toujours » n'est jamais acheté, option « Basiques » ou non.
+  const frigo = m.fridge;
+  const toujours = m.profile && Array.isArray(m.profile.pantry) ? m.profile.pantry : null;
+  const nomIng = useCallback((k) => texts.ingredientName(k), [texts]);
+  const fridgeTest = useMemo(
+    () => testeurFrigo(clesChezVous(frigo, toujours), nomIng),
+    [frigo, toujours, nomIng]
+  );
+  const activeLines = useMemo(
+    () =>
+      shopping
+        ? shopping.lines.filter((l) => !removedSet.has(l.key) && !fridgeTest.has(l.key))
+        : [],
+    [shopping, removedSet, fridgeTest]
+  );
+  const nDejaLa = useMemo(
+    () => (shopping ? shopping.lines.filter((l) => fridgeTest.has(l.key)).length : 0),
+    [shopping, fridgeTest]
+  );
+  const nGardeManger = useMemo(() => gardeManger(frigo, toujours).length, [frigo, toujours]);
+  const [frigoOuvert, setFrigoOuvert] = useState(false);
+  // « J'ai déjà » : noté dans le garde-manger (« Cette semaine »), « Annuler » 8 s ; retiré là-bas, la ligne revient.
+  const [annulFrigo, setAnnulFrigo] = useState(null);
+  const frigoRef = useRef(frigo);
+  frigoRef.current = frigo;
+  const toujoursRef = useRef(toujours);
+  toujoursRef.current = toujours;
+  const ecrireFrigo = useCallback(
+    (next) => {
+      try {
+        const p = m.setFridge(next);
+        if (p && p.catch) p.catch(() => {});
+      } catch {
+        /* écriture refusée : la ligne reste telle quelle */
+      }
+    },
+    [m]
+  );
+  const mettreAuFrigo = useCallback(
+    (key) => {
+      const avant = Array.isArray(frigoRef.current) ? frigoRef.current : [];
+      ecrireFrigo(poserEtat(avant, [], cleBase(key), ETAT_SEMAINE).frigo);
+      setAnnulFrigo({ avant, nom: nomIng(cleBase(key)), at: Date.now() });
+    },
+    [ecrireFrigo, nomIng]
+  );
+  const retirerDuFrigo = useCallback(
+    (key) => {
+      const avant = Array.isArray(frigoRef.current) ? frigoRef.current : [];
+      const reste = avant.filter((k) => !testeurFrigo([k], nomIng).has(key));
+      if (reste.length !== avant.length) ecrireFrigo(reste);
+      // aliment « Toujours » : retiré des basiques (la ligne revient dans « À acheter »)
+      const b = Array.isArray(toujoursRef.current) ? toujoursRef.current : [];
+      const resteB = b.filter((k) => !testeurFrigo([k], nomIng).has(key));
+      if (resteB.length !== b.length && m.updateProfile) {
+        try {
+          const p = m.updateProfile({ pantry: resteB });
+          if (p && p.catch) p.catch(() => {});
+        } catch {
+          /* écriture refusée : la ligne reste « déjà chez vous » */
+        }
+      }
+    },
+    [ecrireFrigo, nomIng, m]
+  );
+  const onToggleLigne = useCallback(
+    (key) => {
+      if (removedSet.has(key)) toggleHave(key);
+      else if (fridgeTest.has(key)) retirerDuFrigo(key);
+      else mettreAuFrigo(key);
+    },
+    [removedSet, toggleHave, fridgeTest, retirerDuFrigo, mettreAuFrigo]
+  );
   const pearlShopsBase = usePearlShops('product_purchase');
   // Catalogue complet : la liste partagée ne porte que 12 annonces par boutique, chaque ingrédient est
   // donc aussi cherché auprès du serveur (4 requêtes à la fois, résultats affichés au fur et à mesure).
@@ -347,16 +441,12 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     [sending, state.kind, nBad, doSend, m, t]
   );
 
-  // « J'ai déjà » : la ligne est retirée et l'ingrédient part au garde-manger (profil).
+  // « J'ai déjà » : l'ingrédient part au garde-manger (« Cette semaine »), d'où il se retire.
   const onHave = useCallback(
     (key) => {
-      if (!removedSet.has(key)) toggleHave(key);
-      const base = String(key).split('|')[0];
-      const pantry = (m.profile && Array.isArray(m.profile.pantry) && m.profile.pantry) || [];
-      if (!pantry.includes(base) && typeof m.updateProfile === 'function')
-        m.updateProfile({ pantry: [...pantry, base] }).catch(() => {});
+      if (!removedSet.has(key) && !fridgeTest.has(key)) mettreAuFrigo(key);
     },
-    [removedSet, toggleHave, m]
+    [removedSet, fridgeTest, mettreAuFrigo]
   );
   const onQty = useCallback(
     (key, qty) =>
@@ -516,17 +606,19 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           haveAction={petit ? { label: t('courses.have'), onPress: onHave } : null}
           searchAction={searchAction}
           name={texts.ingredientName(item.key)}
-          have={removedSet.has(item.key)}
-          onToggle={toggleHave}
+          have={removedSet.has(item.key) || fridgeTest.has(item.key)}
+          onToggle={onToggleLigne}
           qtyText={lt.qtyText}
           packText={lt.packText}
           priceText={
             item.free ? '' : `${item.priceKnown ? '' : '~'}${formatEur(item.estimatedEur, lang)}`
           }
           usedText={
-            Array.isArray(item.usedIn) && item.usedIn.length > 1
-              ? t('shop.usedIn', { count: item.usedIn.length })
-              : ''
+            fridgeTest.has(item.key)
+              ? t('chezVous.dejaLa', 'Déjà chez vous')
+              : Array.isArray(item.usedIn) && item.usedIn.length > 1
+                ? t('shop.usedIn', { count: item.usedIn.length })
+                : ''
           }
           haveLabel={t('shop.have')}
           pearlText={
@@ -543,7 +635,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     [
       texts,
       removedSet,
-      toggleHave,
+      fridgeTest,
+      onToggleLigne,
       lang,
       qtyLabels,
       t,
@@ -685,6 +778,26 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           </Text>
           <Ionicons name="information-circle-outline" size={18} color={T.muted} style={{ marginLeft: 8 }} />
         </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={() => setFrigoOuvert(true)}
+          style={s.noteLigne}
+          accessibilityRole="button"
+        >
+          <Ionicons name="basket-outline" size={18} color={T.ink} style={{ marginRight: 8 }} />
+          <Text style={[s.chezTxt, { marginLeft: 0 }]} numberOfLines={1}>
+            {nDejaLa > 0
+              ? t('nReglages.courses.dejaLa', {
+                  count: nDejaLa,
+                  defaultValue: '{{count}} déjà chez vous, pas achetés',
+                })
+              : t('nReglages.courses.monFrigo', {
+                  count: nGardeManger,
+                  defaultValue: 'Mon frigo et placards ({{count}})',
+                })}
+          </Text>
+          <Ionicons name="chevron-forward" size={18} color={T.muted} style={{ marginLeft: 8 }} />
+        </TouchableOpacity>
       </View>
       <Segments
         value={vue}
@@ -764,10 +877,12 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     notesOuvertes ||
     economie > 0 ||
     choixEnseigne ||
-    added
+    added ||
+    frigoOuvert
   );
   const fermerFeuille = () => {
     if (attente) finAttente();
+    else if (frigoOuvert) setFrigoOuvert(false);
     else if (added) setAdded(null);
     else if (choixEnseigne) setChoixEnseigne(false);
     else if (economie > 0) setEconomie(0);
@@ -830,6 +945,19 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         showsVerticalScrollIndicator={false}
       />
       <View style={s.bar}>
+        {annulFrigo ? (
+          <ToastAnnuler
+            key={annulFrigo.at}
+            message={t('nReglages.courses.noteFrigo', {
+              nom: annulFrigo.nom,
+              defaultValue: '{{nom}} noté dans Mon frigo (cette semaine)',
+            })}
+            actionLabel={t('recettesPlus.undo.action', 'Annuler')}
+            onAnnuler={() => ecrireFrigo(annulFrigo.avant)}
+            onFin={() => setAnnulFrigo(null)}
+            style={s.toastBarre}
+          />
+        ) : null}
         {vue === 'recette' && basket.count > 0 ? (
           <>
             <BoutonNoir
@@ -937,6 +1065,13 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
               chooseEnseigne(id, mode);
             }}
             onClose={() => setChoixEnseigne(false)}
+          />
+        ) : null}
+        {frigoOuvert ? (
+          <DejaChezVousFeuille
+            vueDepart="gerer"
+            menuKeys={shopping ? shopping.lines.map((l) => l.key) : []}
+            onClose={() => setFrigoOuvert(false)}
           />
         ) : null}
         {added ? (
@@ -1097,6 +1232,7 @@ const s = creerStyles(() => ({
   pleinVoile: { backgroundColor: MARCHE.voile },
   // Prolonge la feuille sous l'indicateur d'accueil (recouvre son trait du bas).
   pleinBas: { backgroundColor: MARCHE.card, marginTop: -1 },
+  toastBarre: { position: 'relative', left: 0, right: 0, bottom: 0, marginBottom: 10 },
   bar: {
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,

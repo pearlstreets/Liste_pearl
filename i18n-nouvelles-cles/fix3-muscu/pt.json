@@ -1,0 +1,27 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "Ainda não há nenhum programa anterior",
+      "wk_last_start_ajuster": "Carga inicial calculada para você. Pesado demais? Ajuste com − e +.",
+      "sx": {
+        "passeFin": "Pulado: {{name}}. Movido para o fim do treino",
+        "passeFin_sub": "Movido para o fim do treino, para fazer depois dos outros",
+        "seriesTotal": "{{count}} séries no total",
+        "seriesTotal_many": "{{count}} séries no total",
+        "seriesTotal_one": "{{count}} série no total",
+        "seriesTotal_other": "{{count}} séries no total"
+      }
+    },
+    "suivi": {
+      "eauVide": "Nenhum copo de água anotado neste período.",
+      "noterEau": "Anotar um copo",
+      "sommeilVide": "Nenhuma noite anotada neste período.",
+      "noterNuit": "Anotar minha noite"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "Treino de 45 minutos"
+      }
+    }
+  }
+}

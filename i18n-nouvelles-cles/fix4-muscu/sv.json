@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "Se återhämtningen för den här muskeln",
+      "mp_undoCmd_duree": "Passet inställt på {{n}} min",
+      "mp_undoCmd_materiel": "Dagens pass anpassat till den här utrustningen",
+      "mp_undoCmd_sans": "Muskler åsidosatta den här veckan",
+      "mp_undoCmd_plus": "Prioriterade muskler tillagda"
+    },
+    "suivi": {
+      "kcalVide": "Inga måltider noterade under perioden.",
+      "noterRepas": "Notera en måltid"
+    }
+  }
+}

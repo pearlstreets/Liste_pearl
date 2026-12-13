@@ -1,12 +1,14 @@
-// Montée en charge de la semaine (Muscu) : semaine de montée ou semaine allégée, séries par muscle (faites sur
-// prévues), proposition d'une séance de plus, et petits textes réutilisés par les séances (étape suivante,
-// consignes d'intensité). Design épuré : jetons du kit, une barre sobre par muscle.
+// Montée en charge de la semaine (Muscu) : semaine de montée ou semaine allégée, séries par muscle (faites
+// contre la zone cible, même calcul et même ligne que Progrès > Cette semaine par muscle), proposition d'une
+// séance de plus, et petits textes réutilisés par les séances (étape suivante, consignes d'intensité).
 import React, { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import { useMuscu } from './MuscuContext';
-import { A, TYPE, Card, Bar, TextLink, ask } from './kit';
+import { A, TYPE, Card, TextLink, ask } from './kit';
 import { ESPACE } from '../../ui/marche';
-import { doneThisWeek, extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
+import { extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
+import { musclesDeLaSemaine } from '../../../lib/menus/muscuStats';
+import { Ligne } from './progres/VolumeSemaine';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -69,16 +71,27 @@ export function IntensityNotes({ ex, partner, lastSet }) {
 }
 
 export default function MonteeCard() {
-  const { t, plan, log, today, profile, patchProfile, regenerate, muscleName, lecture } = useMuscu();
-  const done = useMemo(() => doneThisWeek(log, today), [log, today]);
+  const { t, fmt, plan, program, log, today, profile, patchProfile, regenerate, muscleName, lecture } =
+    useMuscu();
+  // Muscles prévus ou déjà travaillés cette semaine : même liste, même ordre que Progrès (musclesDeLaSemaine).
+  const rows = useMemo(
+    () =>
+      plan
+        ? musclesDeLaSemaine(log, {
+            today,
+            goal: profile && profile.goal,
+            level: profile && profile.level,
+            program,
+            planned: plan.planned,
+          })
+        : [],
+    [log, today, profile, program, plan]
+  );
   const extra = useMemo(
     () => extraSessionAdvice(log, { trainDays: profile.trainDays, today }),
     [log, profile.trainDays, today]
   );
   if (!plan) return null;
-  const rows = Object.entries(plan.planned)
-    .filter(([, n]) => n > 0)
-    .sort((a, b) => b[1] - a[1]);
   const addSession = () =>
     ask(t('muscu.prog_extraTitle'), t('muscu.prog_extraConfirm', { n: extra.days }), [
       { text: t('muscu.wk_cancel'), style: 'cancel' },
@@ -97,16 +110,8 @@ export default function MonteeCard() {
         <TexteEquilibre style={TYPE.small}>{t(`muscu.prog_why_${plan.state.why}`)}</TexteEquilibre>
       ) : null}
       <Text style={[TYPE.label, s.head]}>{t('muscu.prog_setsTitle')}</Text>
-      {rows.map(([m, n]) => (
-        <View key={m} style={s.row}>
-          <Text style={s.name} numberOfLines={2}>
-            {muscleName(m)}
-          </Text>
-          <View style={s.bar}>
-            <Bar value={done[m] || 0} max={n} height={6} />
-          </View>
-          <Text style={s.val}>{t('muscu.prog_setsOf', { done: done[m] || 0, total: n })}</Text>
-        </View>
+      {rows.map((v) => (
+        <Ligne key={v.muscle} v={v} nom={muscleName(v.muscle)} t={t} fmt={fmt} />
       ))}
       {extra.suggest && !lecture ? (
         <View style={s.extra}>
@@ -124,18 +129,6 @@ const s = creerStyles(() => ({
   step: { fontSize: 14, fontWeight: '600', color: A.greenText, marginBottom: 2 },
   week: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: A.ink, letterSpacing: -0.3 },
   head: { marginTop: ESPACE.m, marginBottom: ESPACE.s },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
-  // Nom sur deux lignes au besoin (« Ischio-jambiers », langues longues), jamais coupé par « … ».
-  name: { width: 112, fontSize: 14, lineHeight: 18, fontWeight: '500', color: A.ink, textTransform: 'capitalize' },
-  bar: { flex: 1, marginHorizontal: ESPACE.s },
-  val: {
-    width: 64,
-    textAlign: 'right',
-    fontSize: 13,
-    fontWeight: '600',
-    color: A.muted,
-    fontVariant: ['tabular-nums'],
-  },
   extra: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: A.line },
   link: { alignSelf: 'flex-start' },
 }));

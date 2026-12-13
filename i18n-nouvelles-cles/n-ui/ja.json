@@ -1,0 +1,78 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "おすすめの理由：",
+        "frigo": "{{noms}}を使います",
+        "aime": "お気に入りの味",
+        "favori": "お気に入り登録済み",
+        "saison": "旬の食材",
+        "rapide": "手早く作れる",
+        "budget": "お手頃",
+        "variete": "変化をつけて",
+        "proteines": "たんぱく質たっぷり",
+        "duel": "「AかBか」で選択",
+        "nouveau": "新しい味"
+      },
+      "moins": "提案を減らす",
+      "moinsFait": "この料理の提案を減らします",
+      "jamais": "今後提案しない",
+      "jamaisFait": "この料理は今後提案されません",
+      "remplacer": {
+        "chercher": "レシピを検索",
+        "idees": "この食事のアイデア",
+        "favoris": "お気に入り",
+        "apprecies": "作って好評だった料理"
+      },
+      "duel": {
+        "titre": "今夜はAとBどちら？",
+        "sous": "ワンタップで、次の献立がもっとあなた好みに。",
+        "ou": "または",
+        "merci": "ありがとうございます。好みを覚えました"
+      },
+      "antigaspi": {
+        "aide": "生鮮食品の消費期限を入力してください。無駄になる前にレシピをご提案します。",
+        "aucuneRecette": "これらの食材を使うレシピはまだ見つかりません。",
+        "auj": "今日",
+        "demain": "明日",
+        "dates": "食材の期限",
+        "depasse": "期限切れ",
+        "frigoVide": "まず「家にあるもの」に食材を追加してください。その後ここで期限を入力できます。",
+        "notifTitre": "明日までに使いましょう",
+        "rappel": "前日の18時に通知する",
+        "recettes": "これらを使うレシピ",
+        "semaine": "1週間",
+        "titre": "早めに使いたい食材",
+        "troisJours": "3日",
+        "utilise": "{{noms}}を使用",
+        "voir": "レシピを見る",
+        "bandeau_other": "早めに使いたい食材 {{count}}点：{{noms}}",
+        "dansJours_other": "{{count}}日後",
+        "notifTexte_other": "{{noms}}：明日忘れずに使いましょう。"
+      },
+      "chezVous": {
+        "marque": "家にあります",
+        "legende_other": "家にある材料 {{count}}点"
+      },
+      "note": {
+        "question": "お口に合いましたか？",
+        "merci": "ありがとうございます。記録しました",
+        "aime": "はい",
+        "bof": "まあまあ",
+        "pasAime": "いいえ",
+        "pour": "{{nom}}さん",
+        "pourQui": "誰の評価？",
+        "foyer": "家族全員"
+      },
+      "minuteur": {
+        "lancer": "{{min}}分",
+        "lancerA11y": "{{min}}分のタイマーを開始"
+      },
+      "portion": {
+        "energie": "エネルギー",
+        "grammes": "{{n}} g",
+        "prix": "価格"
+      }
+    }
+  }
+}

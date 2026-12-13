@@ -1,0 +1,76 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ pro Woche",
+        "propose": "Vorschlag für Ihren Haushalt: {{montant}} (etwa 35 € pro Erwachsenem und 20 € pro Kind)."
+      },
+      "fait": {
+        "repas_one": "Einstellungen übernommen: {{count}} Mahlzeit geändert",
+        "repas_other": "Einstellungen übernommen: {{count}} Mahlzeiten geändert",
+        "repas": "Einstellungen übernommen: {{count}} Mahlzeiten geändert",
+        "aucun": "Einstellungen übernommen",
+        "echec": "Einstellungen zurückgesetzt. Die Mahlzeiten konnten nicht zurückgesetzt werden: Ein Menü wird gerade erstellt."
+      },
+      "effet": {
+        "repas_one": "{{count}} Mahlzeit wird geändert",
+        "repas_other": "{{count}} Mahlzeiten werden geändert",
+        "repas": "{{count}} Mahlzeiten werden geändert",
+        "aucun": "Keine Mahlzeit ändert sich",
+        "portions": "Portionen und Einkauf neu berechnet"
+      },
+      "appliquer": "Übernehmen",
+      "toutRecomposer": "Ganze Woche neu zusammenstellen",
+      "frigo": {
+        "retire": "{{nom}} entfernt",
+        "vide_one": "{{count}} Lebensmittel entfernt",
+        "vide_other": "{{count}} Lebensmittel entfernt",
+        "vide": "{{count}} Lebensmittel entfernt",
+        "semaine": "Diese Woche",
+        "toujours": "Immer",
+        "retirer": "{{nom}} entfernen",
+        "titre": "Mein Kühlschrank und Vorrat",
+        "toutVoir_one": "Alle ansehen ({{count}})",
+        "toutVoir_other": "Alle ansehen ({{count}})",
+        "toutVoir": "Alle ansehen ({{count}})",
+        "ajouterEn": "Hinzufügen für",
+        "rien": "Noch nichts. Fügen Sie hinzu, was Sie schon haben: Wir verwenden es zuerst.",
+        "toujoursN_one": "Immer im Haus ({{count}})",
+        "toujoursN_other": "Immer im Haus ({{count}})",
+        "toujoursN": "Immer im Haus ({{count}})",
+        "toujoursAide": "Nie auf die Einkaufsliste gesetzt (Salz, Öl…).",
+        "semaineN_one": "Diese Woche ({{count}})",
+        "semaineN_other": "Diese Woche ({{count}})",
+        "semaineN": "Diese Woche ({{count}})",
+        "vider": "Alle entfernen",
+        "semaineAide": "Zuerst in Ihren Menüs verwendet, nicht eingekauft.",
+        "voirRecettes": "Rezepte mit diesen Lebensmitteln ansehen"
+      },
+      "courses": {
+        "toutCocher": "Alle auswählen",
+        "toutDecocher": "Alle abwählen",
+        "total": "Geschätzte Summe: {{montant}}",
+        "dejaLa_one": "{{count}} schon zu Hause, nicht gekauft",
+        "dejaLa_other": "{{count}} schon zu Hause, nicht gekauft",
+        "dejaLa": "{{count}} schon zu Hause, nicht gekauft",
+        "monFrigo_one": "Mein Kühlschrank und Vorrat ({{count}})",
+        "monFrigo_other": "Mein Kühlschrank und Vorrat ({{count}})",
+        "monFrigo": "Mein Kühlschrank und Vorrat ({{count}})",
+        "noteFrigo": "{{nom}} in Mein Kühlschrank vermerkt (diese Woche)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / Portion",
+        "kcalMax": "≤ {{n}} kcal",
+        "protMin": "≥ {{n}} g Eiweiß",
+        "trierPar": "Sortieren nach",
+        "budgetNutrition": "Budget und Ernährung",
+        "tri": {
+          "pertinence": "Relevanz",
+          "prix": "Preis",
+          "temps": "Zeit",
+          "proteines": "Eiweiß"
+        }
+      }
+    }
+  }
+}

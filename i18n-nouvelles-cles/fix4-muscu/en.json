@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "See this muscle's recovery",
+      "mp_undoCmd_duree": "Session set to {{n}} min",
+      "mp_undoCmd_materiel": "Today's session set to this equipment",
+      "mp_undoCmd_sans": "Muscles set aside this week",
+      "mp_undoCmd_plus": "Priority muscles added"
+    },
+    "suivi": {
+      "kcalVide": "No meals logged for this period.",
+      "noterRepas": "Log a meal"
+    }
+  }
+}

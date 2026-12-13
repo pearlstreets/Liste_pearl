@@ -1,0 +1,18 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "Verwendet, was Sie haben",
+      "frigoUrgent": "Gegen Verschwendung: bald aufbrauchen",
+      "aime": "Sie mögen dieses Gericht",
+      "aimeTraits": "Nach Ihrem Geschmack",
+      "favori": "In Ihren Favoriten",
+      "budget": "Günstig",
+      "saison": "Saisonal",
+      "proteines": "Reich an Eiweiß",
+      "nouveau": "Zum Entdecken",
+      "restes": "Reicht auch für die nächste Mahlzeit",
+      "rapide_one": "In {{count}} Min. fertig",
+      "rapide_other": "In {{count}} Min. fertig"
+    }
+  }
+}

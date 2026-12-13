@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
-import { Sheet, MuscleTag, Stat, muscleColor, A, TYPE } from './kit';
+import { Sheet, MuscleTag, MUSCLE_TINT, Stat, muscleColor, A, TYPE } from './kit';
 import { RAYON, ESPACE } from '../../ui/marche';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
@@ -42,12 +42,21 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
   const color = ex ? muscleColor(ex.muscle) : A.green;
   const recent = history.slice(-5).reverse();
   const anim = ex ? animFor(ex.id) : null;
+  // Conseil : absent pour un exercice personnel (aucune carte vide).
+  const tip = ex ? exTip(ex.id) : '';
 
   return (
     <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full>
       {ex ? (
         <View style={{ paddingBottom: 16 }}>
-          {anim ? <AnimLoop anim={anim} playing={visible} radius={22} style={s.anim} /> : null}
+          {anim ? (
+            <AnimLoop anim={anim} playing={visible} radius={22} style={s.anim} />
+          ) : ex.custom ? (
+            // Exercice personnel : pas d'animation, une icône sobre à la place.
+            <View style={[s.persoIcone, { backgroundColor: (MUSCLE_TINT[ex.muscle] || [A.greenPale])[0] }]}>
+              <Ionicons name="barbell-outline" size={40} color={color} />
+            </View>
+          ) : null}
           <View style={s.tags}>
             <MuscleTag muscle={ex.muscle} label={muscleName(ex.muscle)} />
             {(ex.also || []).map((m) => (
@@ -72,13 +81,15 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
             </View>
           </View>
 
-          <View style={s.tip}>
-            <View style={s.tipHead}>
-              <Ionicons name="bulb-outline" size={17} color={A.greenText} />
-              <Text style={s.tipTitle}>{t('muscu.ed_tip')}</Text>
+          {tip ? (
+            <View style={s.tip}>
+              <View style={s.tipHead}>
+                <Ionicons name="bulb-outline" size={17} color={A.greenText} />
+                <Text style={s.tipTitle}>{t('muscu.ed_tip')}</Text>
+              </View>
+              <TexteEquilibre style={s.tipTxt}>{tip}</TexteEquilibre>
             </View>
-            <TexteEquilibre style={s.tipTxt}>{exTip(ex.id)}</TexteEquilibre>
-          </View>
+          ) : null}
 
           {!history.length ? (
             <View style={s.empty}>
@@ -185,6 +196,13 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
 
 const s = creerStyles(() => ({
   anim: { width: '100%', marginBottom: ESPACE.m },
+  persoIcone: {
+    height: 120,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: ESPACE.m,
+  },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
   facts: { flexDirection: 'row', marginHorizontal: -6, marginTop: ESPACE.xs },
   fact: {

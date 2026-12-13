@@ -1,0 +1,25 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "暂无以前的计划",
+      "wk_last_start_ajuster": "起始重量已为您计算。太重？请用 − 和 + 调整。",
+      "sx": {
+        "passeFin": "已跳过：{{name}}。已移到训练最后",
+        "passeFin_sub": "已移到训练最后，在其他动作之后完成",
+        "seriesTotal": "共 {{count}} 组",
+        "seriesTotal_other": "共 {{count}} 组"
+      }
+    },
+    "suivi": {
+      "eauVide": "此期间未记录饮水。",
+      "noterEau": "记录一杯",
+      "sommeilVide": "此期间未记录睡眠。",
+      "noterNuit": "记录我的睡眠"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "45分钟训练"
+      }
+    }
+  }
+}

@@ -27,6 +27,7 @@ import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import SoundPills from './SoundPills';
 import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
+import { findCursor, restAfter, targetOf } from '../../../lib/menus/muscuSeance';
 import { beatsRecord, buzzRecord, keepScreenAwake, tapSet } from '../../../lib/menus/muscuFeedback';
 import {
   muscuAudioAvailable,
@@ -49,18 +50,8 @@ const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
 // Cibles tactiles d'au moins 44 px pour les boutons de 34 à 38 px de haut.
 const SLOP = { top: 6, bottom: 6, left: 4, right: 4 };
 
-/** Première série non validée de la séance : { i, j } ou null quand tout est fait. */
-export function findCursor(active) {
-  const list = (active && active.exercises) || [];
-  for (let i = 0; i < list.length; i++) {
-    const j = list[i].sets.findIndex((st) => !st.done);
-    if (j >= 0) return { i, j };
-  }
-  return null;
-}
-
-/** Répétitions (ou secondes) prescrites pour une série. */
-export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMin) || 1);
+// Curseur (supersets alternés A1 B1 A2 B2) et cible : logique pure partagée avec l'écran portrait.
+export { findCursor, targetOf };
 
 /**
  * Props :
@@ -69,6 +60,7 @@ export const targetOf = (x, st) => (st && st.reps > 0 ? st.reps : (x && x.repsMi
  *  - setInfo(exId, kg, reps) : textes de la série venant de l'écran portrait, { sideTxt (disques par côté),
  *    prevTxt (« Précédent »), deltaTxt (écart) } ; facultatif ;
  *  - prevRecords : records des séances d'avant (records()), sinon calculés ici ;
+ *  - cursorOf(active) : série à faire (exercice choisi sur l'écran portrait), sinon findCursor ;
  *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
@@ -82,6 +74,7 @@ export default function PlayerLandscape({
   animationSource,
   setInfo,
   prevRecords,
+  cursorOf,
 }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -114,7 +107,17 @@ export default function PlayerLandscape({
   const [rest, setRest] = useState({ end: 0, total: 1 });
   const [now, setNow] = useState(Date.now());
 
-  const cur = findCursor(active);
+  // Série à faire : celle choisie sur l'écran portrait (exercice sauté, choisi dans la liste) quand il la donne.
+  const pickRef = useRef(cursorOf);
+  pickRef.current = cursorOf;
+  const pick = useCallback((a) => {
+    try {
+      return pickRef.current ? pickRef.current(a) : findCursor(a);
+    } catch {
+      return findCursor(a);
+    }
+  }, []);
+  const cur = pick(active);
   const exs = (active && active.exercises) || [];
   const x = cur ? exs[cur.i] : null;
   const st = x ? x.sets[cur.j] : null;
@@ -168,7 +171,7 @@ export default function PlayerLandscape({
    */
   const complete = useCallback(() => {
     const a = activeRef.current;
-    const c = findCursor(a);
+    const c = pick(a);
     if (!a || !c) return;
     const xx = a.exercises[c.i];
     const prevu = targetOf(xx, xx.sets[c.j]);
@@ -201,16 +204,18 @@ export default function PlayerLandscape({
     });
     activeRef.current = next;
     setCount(0);
-    if (!findCursor(next)) {
+    const nc = pick(next);
+    if (!nc) {
       finishAll();
       return;
     }
-    const total = Math.max(5, xx.rest || 90);
+    // Superset : repos court d'un membre au suivant dans le même tour, repos complet en fin de tour.
+    const total = restAfter(next, c.i, c.j, nc);
     setRest({ end: Date.now() + total * 1000, total });
     setNow(Date.now());
     setPhase('rest');
     say('repos', 700);
-  }, [setActive, finishAll, say]);
+  }, [setActive, finishAll, say, pick]);
 
   // Horloge des répétitions : départ de la répétition en cours, position gardée pendant la pause et au
   // changement de rythme, remise à zéro à chaque nouvelle série. Elle fait avancer le compteur et l'image.
@@ -590,7 +595,9 @@ export default function PlayerLandscape({
                           style={[s.btnWhite, (paused || count >= target) && s.btnOff]}
                         >
                           <Ionicons name="checkmark" size={16} color={A.ink} />
-                          <Text style={s.btnWhiteTxt} numberOfLines={1}>{t('muscu.rep_done')}</Text>
+                          <Text style={s.btnWhiteTxt} numberOfLines={1}>
+                            {t('muscu.rep_done')}
+                          </Text>
                         </TouchableOpacity>
                       ) : null}
                       <TouchableOpacity
@@ -615,7 +622,12 @@ export default function PlayerLandscape({
                         <Text style={s.btnBlackTxt} numberOfLines={1}>
                           {t('muscu.av_wk_p_next')}
                         </Text>
-                        <Ionicons name="play" size={16} color={MARCHE.surAccent} style={{ marginLeft: ESPACE.s }} />
+                        <Ionicons
+                          name="play"
+                          size={16}
+                          color={MARCHE.surAccent}
+                          style={{ marginLeft: ESPACE.s }}
+                        />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -889,7 +901,12 @@ const s = creerStyles(() => ({
   restNextLab: { ...TYPE.small },
   restNextName: { fontSize: 20, fontWeight: '700', letterSpacing: -0.5, color: A.ink },
   restBtns: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.l },
-  restBtn: { height: TAILLES.bouton, paddingHorizontal: ESPACE.xl, borderRadius: RAYON.bouton, justifyContent: 'center' },
+  restBtn: {
+    height: TAILLES.bouton,
+    paddingHorizontal: ESPACE.xl,
+    borderRadius: RAYON.bouton,
+    justifyContent: 'center',
+  },
   restBtnWhite: { backgroundColor: A.card },
   restBtnBlack: { backgroundColor: A.black },
   restBtnTxt: { ...TYPO.bouton, color: A.ink },

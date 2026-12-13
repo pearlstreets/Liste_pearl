@@ -388,7 +388,7 @@ const GoalFields = ({ v, onPatch, t, part }) => {
             {GOALS.map((g) => (
               <Chip
                 key={g}
-                label={t(`muscu.goal_${g}`)}
+                label={t(`muscu.av_hub_goal_${g}`)}
                 on={v.goal === g}
                 onPress={() => onPatch({ goal: g, goalChosen: true })}
               />
@@ -949,7 +949,7 @@ export function summary(key, v, t, fmt, sport = null) {
   if (key === 'goal') {
     const focus = v.focus || [];
     return join([
-      t(`muscu.goal_${v.goal}`),
+      t(`muscu.av_hub_goal_${v.goal}`),
       v.goal !== 'maintien' ? t(`muscu.pace_${v.pace}`) : null,
       focus.length ? focus.map((m) => t(`muscu.muscle_${m}`)).join(', ') : t('muscu.pf2_focusAll'),
       t(`muscu.level_${v.level}`),

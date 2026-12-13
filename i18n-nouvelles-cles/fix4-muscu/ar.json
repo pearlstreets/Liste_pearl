@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "عرض تعافي هذه العضلة",
+      "mp_undoCmd_duree": "تم ضبط الحصة على {{n}} دقيقة",
+      "mp_undoCmd_materiel": "تم ضبط حصة اليوم على هذه المعدات",
+      "mp_undoCmd_sans": "عضلات مستبعدة هذا الأسبوع",
+      "mp_undoCmd_plus": "تمت إضافة العضلات ذات الأولوية"
+    },
+    "suivi": {
+      "kcalVide": "لم تُسجَّل أي وجبة في هذه الفترة.",
+      "noterRepas": "تسجيل وجبة"
+    }
+  }
+}

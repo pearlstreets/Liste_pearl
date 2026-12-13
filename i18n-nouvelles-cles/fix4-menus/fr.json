@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "Vos objectifs",
+      "goutsPlus": "Repas plaisir, cuisines et goûts préférés",
+      "rapideTitre": "En semaine : plutôt rapide",
+      "rapideAide": "Du lundi au vendredi, les recettes de ce temps passent en premier. Le week-end reste libre.",
+      "tempsMaxTitre": "Toutes les recettes : temps maximal",
+      "tempsMaxAide": "Limite stricte, week-end compris : aucune recette plus longue n’est proposée.",
+      "cuisineEnPrevu": "Cuisiné en {{reel}} min (temps prévu : {{prevu}} min)",
+      "cuisineEn": "Cuisiné en {{reel}} min",
+      "remplacerAide": "Ingrédient remplaçable : touchez cette pastille pour choisir un équivalent."
+    }
+  }
+}
