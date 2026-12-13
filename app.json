@@ -127,6 +127,16 @@
       "expo-location",
       "expo-font",
       [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#D7F25C",
+          "imageWidth": 200,
+          "enableFullScreenImage_legacy": true
+        }
+      ],
+      [
         "expo-notifications",
         {
           "color": "#09d7aa",
