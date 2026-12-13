@@ -266,7 +266,12 @@ export default function RecipeScreen({
   );
   const fitPersons = fitScale === 1 ? persons : Math.round(persons * fitScale * 100) / 100;
   const kidsShown = Math.min(foyer.children, Math.max(0, heads - foyer.adults));
-  const [have, setHave] = useState({});
+  // « J'ai déjà » prérempli avec le frigo (Ce que j'ai déjà) : ces ingrédients ne partent pas dans la liste.
+  const [have, setHave] = useState(() => {
+    const h = {};
+    for (const k of Array.isArray(m.fridge) ? m.fridge : []) if (typeof k === 'string' && k) h[k] = true;
+    return h;
+  });
   const [added, setAdded] = useState(null);
   const [addedName, setAddedName] = useState('');
   const [adding, setAdding] = useState(false);

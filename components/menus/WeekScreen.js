@@ -55,6 +55,8 @@ import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { DejaChezVousCarte, DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
+import { testeurFrigo, partagerCourses, alimentsUtilises } from '../../lib/menus/dejaChezVous';
 
 // Écran d'attente de la composition : affiché au moins ce temps (plancher court), pour ne pas clignoter.
 const WAIT_MIN_MS = 300;
@@ -330,7 +332,19 @@ export default function WeekScreen({
     return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetOpen, curBudget]);
-  const activeLines = m.activeLines;
+  // « Ce que j'ai déjà » (frigo du foyer) : reconnu même écrit autrement (pluriel, accents, ingrédient libre).
+  const [chezVousOpen, setChezVousOpen] = useState(false);
+  const [aAcheterOpen, setAAcheterOpen] = useState(false);
+  const fridgeTest = useMemo(
+    () => testeurFrigo(m.fridge, (k) => texts.ingredientName(k)),
+    [m.fridge, texts]
+  );
+  // Courses de la semaine : ce qui est déjà chez vous n'est pas ajouté à la liste (proposé à part, décoché).
+  const partage = useMemo(
+    () => partagerCourses(m.activeLines, fridgeTest),
+    [m.activeLines, fridgeTest]
+  );
+  const activeLines = partage.aAcheter;
   const planWeekStart = (plan && plan.weekStart) || null;
   useEffect(() => {
     let alive = true;
@@ -481,12 +495,12 @@ export default function WeekScreen({
     }
   }, [m, replacing, offerUndo]);
 
-  const send = useCallback(async () => {
+  const send = useCallback(async (lines) => {
     if (sending) return;
     setSending(true);
     let r;
     try {
-      r = await m.sendToList(null, m.activeLines);
+      r = await m.sendToList(null, lines);
     } catch {
       r = { status: 'error' };
     }
@@ -501,20 +515,29 @@ export default function WeekScreen({
     setAdded(r || { status: 'error' });
   }, [m, sending, t]);
 
+  // Avant l'ajout : feuille « À acheter (n) » (tout coché) et « Déjà chez vous (m) » repliée.
+  const openAAcheter = useCallback(() => setAAcheterOpen(true), []);
+  const onConfirmAAcheter = useCallback(
+    (lines) => {
+      setAAcheterOpen(false);
+      send(lines);
+    },
+    [send]
+  );
   // Repas qui ne conviennent plus : jamais envoyés à la liste sans accord explicite.
   const onValidate = useCallback(() => {
     if (sending) return;
     const n = unsuitable.length;
     if (n === 0) {
-      send();
+      openAAcheter();
       return;
     }
     Alert.alert(t('myRecipes.confirmTitle'), t('week.unsuitableConfirm', { count: n }), [
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('week.unsuitableAction', { count: n }), onPress: onReplace },
-      { text: t('myRecipes.confirmAdd'), style: 'destructive', onPress: send },
+      { text: t('myRecipes.confirmAdd'), style: 'destructive', onPress: openAAcheter },
     ]);
-  }, [sending, unsuitable.length, send, onReplace, t]);
+  }, [sending, unsuitable.length, openAAcheter, onReplace, t]);
 
   // « Acheter les ingrédients » : même logique que « Commander » (Courses), sans étape de plus.
   const [buying, setBuying] = useState(false);
@@ -523,7 +546,7 @@ export default function WeekScreen({
     setBuying(true);
     try {
       const r = await acheterIngredients({
-        lines: m.activeLines || [],
+        lines: partage.aAcheter, // ce qui est déjà chez vous n'est pas acheté
         shops: pearlShops,
         envoyerALaListe: (lignes) => m.sendToList(null, lignes),
       });
@@ -536,7 +559,7 @@ export default function WeekScreen({
     } finally {
       setBuying(false);
     }
-  }, [buying, sending, m, pearlShops, navigation, t]);
+  }, [buying, sending, m, partage, pearlShops, navigation, t]);
 
   const goList = (screen) => {
     setAdded(null);
@@ -567,7 +590,9 @@ export default function WeekScreen({
     economieInfo ||
     settingsKind ||
     added ||
-    ceSoirOpen
+    ceSoirOpen ||
+    chezVousOpen ||
+    aAcheterOpen
   );
   useEffect(() => {
     if (!focused || !feuilleOuverte || !BackHandler || !BackHandler.addEventListener) return undefined;
@@ -582,6 +607,8 @@ export default function WeekScreen({
       setSettingsKind(null);
       setAdded(null);
       setCeSoirOpen(false);
+      setChezVousOpen(false);
+      setAAcheterOpen(false);
       return true;
     });
     return () => sub && sub.remove && sub.remove();
@@ -878,6 +905,7 @@ export default function WeekScreen({
     const price = costs[meal.key];
     const side = recipe ? mealSide(meal, recipeById) : null;
     const idea = recipe && !side ? sideIdeas[meal.key] : null;
+    const dejaLa = recipe && !meal.leftoverOf ? alimentsUtilises(recipe, fridgeTest) : [];
     const card = (
       <MealCard
         key={meal.key}
@@ -900,6 +928,14 @@ export default function WeekScreen({
             ? mainIngredientKeys(recipe, ingredients, 3)
                 .map((k) => texts.ingredientName(k))
                 .join(', ')
+            : ''
+        }
+        chezVousText={
+          dejaLa.length
+            ? t('chezVous.utilise', {
+                noms: dejaLa.map((k) => texts.ingredientName(k)).join(', '),
+                defaultValue: 'Utilise : {{noms}} (déjà chez vous)',
+              })
             : ''
         }
         onOpen={() => onOpenRecipe(meal.recipeId, meal.key)}
@@ -944,6 +980,13 @@ export default function WeekScreen({
         {genError ? (
           <ErrorBox text={t('week.error')} onRetry={() => m.generate()} retryLabel={t('common.retry')} />
         ) : null}
+
+        <DejaChezVousCarte
+          fridge={m.fridge}
+          texts={texts}
+          onOpen={() => setChezVousOpen(true)}
+          style={compact ? { marginTop: 8 } : null}
+        />
 
         {soir && soirRecipe ? (
           <CeSoirCard
@@ -1218,6 +1261,21 @@ export default function WeekScreen({
         />
       </View>
 
+      {chezVousOpen ? (
+        <DejaChezVousFeuille
+          menuKeys={(m.activeLines || []).map((l) => l.key)}
+          onClose={() => setChezVousOpen(false)}
+          onRecompose={hasMealsMenu ? regenerate : undefined}
+        />
+      ) : null}
+      {aAcheterOpen ? (
+        <AAcheterFeuille
+          aAcheter={partage.aAcheter}
+          dejaLa={partage.dejaLa}
+          onClose={() => setAAcheterOpen(false)}
+          onConfirm={onConfirmAAcheter}
+        />
+      ) : null}
       {swapKey ? (
         <SwapSheet
           mealKey={swapKey}

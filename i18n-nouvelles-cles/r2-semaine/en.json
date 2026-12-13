@@ -1,0 +1,31 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "What I already have",
+      "vide": "Add what you already have: we'll use it first",
+      "ajouter": "Add",
+      "modifier": "Edit",
+      "sous": "Dishes that use them come first, and they won't be added to your shopping.",
+      "aucun": "No food found.",
+      "chezVous_one": "At home ({{count}})",
+      "chezVous_other": "At home ({{count}})",
+      "chezVous": "At home ({{count}})",
+      "duMenu": "In this week's menus",
+      "frequents": "Often at home",
+      "termine": "Done",
+      "recomposer": "Rebuild the week with these foods",
+      "aAcheter_one": "To buy ({{count}})",
+      "aAcheter_other": "To buy ({{count}})",
+      "aAcheter": "To buy ({{count}})",
+      "rienAAcheter": "You already have everything you need for these menus.",
+      "dejaChezVous_one": "Already at home ({{count}})",
+      "dejaChezVous_other": "Already at home ({{count}})",
+      "dejaChezVous": "Already at home ({{count}})",
+      "dejaLa": "Already at home",
+      "ajouterN_one": "Add {{count}} item to my list",
+      "ajouterN_other": "Add {{count}} items to my list",
+      "ajouterN": "Add {{count}} items to my list",
+      "utilise": "Uses: {{noms}} (already at home)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "Lo que ya tengo",
+      "vide": "Añada lo que ya tiene: lo usamos primero",
+      "ajouter": "Añadir",
+      "modifier": "Modificar",
+      "sous": "Los platos que los usan aparecen primero y no se añaden a su compra.",
+      "aucun": "No se ha encontrado ningún alimento.",
+      "chezVous_one": "En casa ({{count}})",
+      "chezVous_many": "En casa ({{count}})",
+      "chezVous_other": "En casa ({{count}})",
+      "chezVous": "En casa ({{count}})",
+      "duMenu": "En sus menús de la semana",
+      "frequents": "Habituales en casa",
+      "termine": "Listo",
+      "recomposer": "Rehacer la semana con estos alimentos",
+      "aAcheter_one": "Por comprar ({{count}})",
+      "aAcheter_many": "Por comprar ({{count}})",
+      "aAcheter_other": "Por comprar ({{count}})",
+      "aAcheter": "Por comprar ({{count}})",
+      "rienAAcheter": "Ya tiene todo lo necesario para estos menús.",
+      "dejaChezVous_one": "Ya en casa ({{count}})",
+      "dejaChezVous_many": "Ya en casa ({{count}})",
+      "dejaChezVous_other": "Ya en casa ({{count}})",
+      "dejaChezVous": "Ya en casa ({{count}})",
+      "dejaLa": "Ya en casa",
+      "ajouterN_one": "Añadir {{count}} artículo a mi lista",
+      "ajouterN_many": "Añadir {{count}} artículos a mi lista",
+      "ajouterN_other": "Añadir {{count}} artículos a mi lista",
+      "ajouterN": "Añadir {{count}} artículos a mi lista",
+      "utilise": "Usa: {{noms}} (ya en casa)"
+    }
+  }
+}

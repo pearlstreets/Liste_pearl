@@ -1,0 +1,27 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "すでにあるもの",
+      "vide": "すでにある食材を追加してください：優先して使います",
+      "ajouter": "追加",
+      "modifier": "編集",
+      "sous": "それらを使う料理が優先され、買い物には追加されません。",
+      "aucun": "食材が見つかりません。",
+      "chezVous_other": "家にある（{{count}}）",
+      "chezVous": "家にある（{{count}}）",
+      "duMenu": "今週の献立に使う食材",
+      "frequents": "よく家にあるもの",
+      "termine": "完了",
+      "recomposer": "この食材で今週の献立を組み直す",
+      "aAcheter_other": "買うもの（{{count}}）",
+      "aAcheter": "買うもの（{{count}}）",
+      "rienAAcheter": "この献立に必要なものはすべて揃っています。",
+      "dejaChezVous_other": "家にあるもの（{{count}}）",
+      "dejaChezVous": "家にあるもの（{{count}}）",
+      "dejaLa": "家にあります",
+      "ajouterN_other": "{{count}}件をリストに追加",
+      "ajouterN": "{{count}}件をリストに追加",
+      "utilise": "使用：{{noms}}（家にあります）"
+    }
+  }
+}
