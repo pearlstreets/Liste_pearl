@@ -667,8 +667,9 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
     choisi.current = true;
     onClose();
     try {
-      await swap(mealKey, id, opts);
-      if (onSwapped) onSwapped();
+      // swap rend { misDeCote } : plat remplacé mis de côté (refus doux), annulable par l'écran
+      const r = await swap(mealKey, id, opts);
+      if (onSwapped) onSwapped(r || null);
     } catch {
       Alert.alert(t('added.err.error'));
     }

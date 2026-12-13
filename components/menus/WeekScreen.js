@@ -56,7 +56,7 @@ import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { DejaChezVousCarte, DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
-import { testeurFrigo, partagerCourses, alimentsUtilises } from '../../lib/menus/dejaChezVous';
+import { testeurFrigo, resumeCourses, alimentsUtilises } from '../../lib/menus/dejaChezVous';
 import DuelCarte from './gouts/DuelCarte';
 import { useAntiGaspi, AntiGaspiBandeau, AntiGaspiFeuille } from './gouts/AntiGaspi';
 import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
@@ -288,6 +288,20 @@ export default function WeekScreen({
     }
     if (prev) await m.restorePlan(prev);
   }, [undo, m]);
+  // Repas remplacé (« Changer ») : « Plat mis de côté · Annuler » ; Annuler remet le plat et efface le refus
+  // doux posé par le moteur. Sans plat mis de côté (choix à la main) : « Annuler » du remplacement seul.
+  const annulerMiseDeCote = m.annulerMiseDeCote;
+  const onSwapped = useCallback(
+    (r) => {
+      const id = r && r.misDeCote;
+      if (id && typeof annulerMiseDeCote === 'function') {
+        offrirAnnuler(t('gouts.misDeCote', 'Plat mis de côté'), swapBase.current, () =>
+          annulerMiseDeCote(id)
+        );
+      } else offerUndo(swapBase.current, 'recettesPlus.undo.swapped');
+    },
+    [annulerMiseDeCote, offrirAnnuler, offerUndo, t]
+  );
   // Recomposer la même semaine, avec « Annuler ».
   const regenerate = useCallback(async () => {
     const prev = m.plan;
@@ -362,13 +376,16 @@ export default function WeekScreen({
   // « Ce que j'ai déjà » (frigo du foyer) : reconnu même écrit autrement (pluriel, accents, ingrédient libre).
   const [chezVousOpen, setChezVousOpen] = useState(false);
   const [aAcheterOpen, setAAcheterOpen] = useState(false);
+  // Même source que Courses : frigo « Cette semaine » et « Toujours » du foyer (m.chezVous).
+  const chezVousCles = Array.isArray(m.chezVous) ? m.chezVous : m.fridge;
   const fridgeTest = useMemo(
-    () => testeurFrigo(m.fridge, (k) => texts.ingredientName(k)),
-    [m.fridge, texts]
+    () => testeurFrigo(chezVousCles, (k) => texts.ingredientName(k)),
+    [chezVousCles, texts]
   );
   // Courses de la semaine : ce qui est déjà chez vous n'est pas ajouté à la liste (proposé à part, décoché).
+  // total = prix de « À acheter » seulement, le même que l'écran Courses (budget affiché plus bas).
   const partage = useMemo(
-    () => partagerCourses(m.activeLines, fridgeTest),
+    () => resumeCourses(m.activeLines, fridgeTest),
     [m.activeLines, fridgeTest]
   );
   const activeLines = partage.aAcheter;
@@ -877,7 +894,18 @@ export default function WeekScreen({
     );
   }
 
-  const b = status || {};
+  // Budget estimé = total des Courses (ce qui est déjà chez vous déduit) dès que la liste est prête ; sinon
+  // l'estimation du plan. Le minimum atteignable reste celui du générateur.
+  const b0 = status || {};
+  const parCourses = !!m.shopping;
+  const b = parCourses
+    ? {
+        ...b0,
+        estimated: partage.total,
+        over: !!(b0.target && partage.total > b0.target),
+        unreachable: !!(b0.unreachable && partage.total > b0.target),
+      }
+    : b0;
   const target = b.target;
   const ratio = target ? Math.min(1, (b.estimated || 0) / target) : 0;
   const over = !!(target && b.over);
@@ -1432,7 +1460,7 @@ export default function WeekScreen({
         <SwapSheet
           mealKey={swapKey}
           onClose={() => setSwapKey(null)}
-          onSwapped={() => offerUndo(swapBase.current, 'recettesPlus.undo.swapped')}
+          onSwapped={onSwapped}
         />
       ) : null}
       {ceSoirOpen && soir ? (

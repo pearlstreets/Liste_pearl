@@ -192,7 +192,8 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
       }
       // un repas à la fois (API du moteur) ; poursuivi même si la fenêtre se ferme entre-temps
       for (const key of effet.autres) {
-        await m.swap(key);
+        // réglage changé : pas un refus du plat d'avant (le moteur de goûts n'apprend rien ici)
+        await m.swap(key, undefined, { refus: false });
         cles.push(key);
         n++;
       }
