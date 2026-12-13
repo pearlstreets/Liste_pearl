@@ -1095,6 +1095,8 @@ export default function RecipeScreen({
           />
         </View>
       </View>
+      {/* Une seule rangée (52 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
+          sont dans le menu ⋯ (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
       <View style={s.bar}>
         {weekMeal ? (
           <PrimaryButton
@@ -1102,16 +1104,17 @@ export default function RecipeScreen({
             label={t('recipe.cook')}
             loading={stepsSt.status === 'loading'}
             onPress={cuisiner}
-            style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 8 : 12 }]}
+            style={[s.barBtn, s.barBtnMenu]}
           />
         ) : (
           <PrimaryButton
             icon="calendar-outline"
             label={t('parcours.recipe.addToMenu')}
             onPress={addToMenu}
-            style={[s.barBtn, s.barBtnMenu, { marginBottom: compact ? 8 : 12 }]}
+            style={[s.barBtn, s.barBtnMenu]}
           />
         )}
+        <View style={s.barGap} />
         <PrimaryButton
           soft
           icon="cart"
@@ -1379,20 +1382,24 @@ const s = creerStyles(() => ({
   stepNumTxt: { color: MARCHE.surAccent, fontWeight: '600', fontSize: 14 },
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
+    flexDirection: 'row',
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 12,
-    paddingBottom: 12,
+    paddingTop: 10,
+    paddingBottom: 10,
     borderTopWidth: 1,
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
   // Boutons du bas : même hauteur, texte centré ; un blanc à contour fin et un noir.
   barBtn: {
+    flex: 1,
+    minWidth: 0,
     height: TAILLES.bouton,
     minHeight: TAILLES.bouton,
     borderRadius: RAYON.bouton,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
   },
+  barGap: { width: 10 },
   barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   center: { textAlign: 'center' },
   trait: {

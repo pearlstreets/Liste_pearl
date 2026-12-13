@@ -977,8 +977,9 @@ export default function WeekScreen({
 
         <SettingsBar profile={m.profile} onOpen={setSettingsKind} style={{ marginTop: 12 }} />
 
-        {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur) ; « Choisir un plat » =
-            choisir soi-même le plat du premier repas libre. Bouton secondaire : un seul bouton plein par écran. */}
+        {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
+            bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
+            semaine » (même titre que la fenêtre ouverte). Bouton secondaire : un seul bouton plein par écran. */}
         <View style={s.countRow}>
           <Stepper
             value={recipeMeals.length}
@@ -994,8 +995,12 @@ export default function WeekScreen({
             style={s.addBtn}
             accessibilityRole="button"
           >
-            <Ionicons name="add" size={16} color={T.ink} />
-            <Text style={s.addBtnTxt} numberOfLines={1}>{t('week.choisirPlat', 'Choisir un plat')}</Text>
+            <Ionicons name={openMeals.length ? 'add' : 'calendar-outline'} size={16} color={T.ink} />
+            <Text style={s.addBtnTxt} numberOfLines={1}>
+              {openMeals.length
+                ? t('week.choisirPlat', 'Choisir un plat')
+                : t('parcours.sheet.repas', 'Repas de la semaine')}
+            </Text>
           </TouchableOpacity>
         </View>
 
@@ -1030,42 +1035,51 @@ export default function WeekScreen({
           </View>
         ) : null}
 
+        {/* Carte « argent » compacte : une ligne « Budget estimé  65,16 € / 80,00 € » (touchée = changer le budget),
+            une jauge fine, l'alerte de dépassement si besoin, puis l'économie en une ligne (détail dans sa fenêtre). */}
         <View style={s.gauge}>
           <View style={s.gaugeTop}>
-            <View>
-              <Text style={s.gaugeLabel} numberOfLines={1}>{t('week.estimated')}</Text>
-              <Text style={[s.gaugeVal, s.gaugeValCompact]} numberOfLines={1}>
-                {formatEur(b.estimated || 0, lang)}
-              </Text>
-            </View>
-            {/* Budget changé ici en un geste (même réglage que dans les réglages), ou ajouté s'il n'y en a pas. */}
+            <Text style={[s.gaugeLabel, s.gaugeLabelLigne]} numberOfLines={1}>{t('week.estimated')}</Text>
             {target ? (
               <TouchableOpacity
                 activeOpacity={0.7}
                 onPress={openBudget}
-                style={{ alignItems: 'flex-end' }}
+                style={s.gaugeEdit}
                 accessibilityRole="button"
-                accessibilityLabel={t('week.budgetChange')}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                accessibilityLabel={`${t('week.estimated')} ${formatEur(b.estimated || 0, lang)}, ${t('week.budget')} ${formatEur(target, lang)}. ${
+                  over
+                    ? t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })
+                    : t('week.underBudget', {
+                        amount: formatEur(Math.max(0, target - (b.estimated || 0)), lang),
+                      })
+                }. ${t('week.budgetChange')}`}
+                hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
               >
-                <View style={s.gaugeEdit}>
-                  <Text style={s.gaugeLabel} numberOfLines={1}>{t('week.budget')}</Text>
-                  <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
-                </View>
-                <Text style={s.gaugeTarget} numberOfLines={1}>{formatEur(target, lang)}</Text>
+                <Text style={s.gaugeMontant} numberOfLines={1}>
+                  <Text style={over ? { color: ETATS.alerte.texte } : null}>
+                    {isolerPrix(formatEur(b.estimated || 0, lang), lang)}
+                  </Text>
+                  <Text style={s.gaugeSur}>{` / ${isolerPrix(formatEur(target, lang), lang)}`}</Text>
+                </Text>
+                <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 6 }} />
               </TouchableOpacity>
             ) : (
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={openBudget}
-                style={[s.gaugeNoBudget, s.gaugeEdit]}
-                accessibilityRole="button"
-                accessibilityLabel={t('week.budgetChange')}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              >
-                <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('week.noBudget')}</Text>
-                <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
-              </TouchableOpacity>
+              <View style={s.gaugeEdit}>
+                <Text style={s.gaugeMontant} numberOfLines={1}>
+                  {isolerPrix(formatEur(b.estimated || 0, lang), lang)}
+                </Text>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={openBudget}
+                  style={[s.gaugeNoBudget, s.gaugeEdit, { marginLeft: 8 }]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('week.budgetChange')}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('week.noBudget')}</Text>
+                  <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
+                </TouchableOpacity>
+              </View>
             )}
           </View>
           {target ? (
@@ -1081,13 +1095,11 @@ export default function WeekScreen({
                   ]}
                 />
               </View>
-              <TexteEquilibre style={[s.gaugeNote, over && { color: ETATS.alerte.texte }]}>
-                {over
-                  ? t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })
-                  : t('week.underBudget', {
-                      amount: formatEur(Math.max(0, target - (b.estimated || 0)), lang),
-                    })}
-              </TexteEquilibre>
+              {over ? (
+                <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
+                  {t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })}
+                </TexteEquilibre>
+              ) : null}
               {over && b.unreachable && b.minimum > 0 ? (
                 <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
                   {isolerPrix(
@@ -1108,32 +1120,21 @@ export default function WeekScreen({
               {t('shop.unpriced', { count: m.shopping.unpricedCount })}
             </TexteEquilibre>
           ) : null}
-          {/* Économie estimée : dans la même carte que le budget (une seule carte « argent »). */}
+          {/* Économie estimée : une ligne dans la même carte ; touchée, sa fenêtre donne le détail et la méthode. */}
           {economie ? (
-            <View style={s.eco}>
-              <Ionicons name="leaf-outline" size={20} color={T.brandDark} style={s.ecoIcon} />
-              <View style={s.ecoTxt}>
-                <TexteEquilibre style={s.ecoTitre}>
-                  {t('economie.titre', { montant: formatEur(economie.economie, lang) })}
-                </TexteEquilibre>
-                <TexteEquilibre style={s.ecoSous}>
-                  {t('economie.detail', {
-                    maison: formatEur(economie.coutParPers, lang),
-                    dehors: formatEur(economie.prixDehors, lang),
-                  })}
-                </TexteEquilibre>
-              </View>
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={() => setEconomieInfo(true)}
-                accessibilityRole="button"
-                accessibilityLabel={t('economie.infoTitre')}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                style={s.ecoInfo}
-              >
-                <Ionicons name="information-circle-outline" size={22} color={T.muted} />
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => setEconomieInfo(true)}
+              style={s.eco}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('economie.titre', { montant: formatEur(economie.economie, lang) })}. ${t('economie.infoTitre')}`}
+            >
+              <Ionicons name="leaf-outline" size={16} color={T.brandDark} style={s.ecoIcon} />
+              <Text style={s.ecoTitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+                {isolerPrix(t('economie.titre', { montant: formatEur(economie.economie, lang) }), lang)}
+              </Text>
+              <Ionicons name="information-circle-outline" size={18} color={T.muted} style={s.ecoInfo} />
+            </TouchableOpacity>
           ) : null}
         </View>
 
@@ -1243,7 +1244,27 @@ export default function WeekScreen({
       {waiting ? <ComposingScreen profile={m.profile} /> : null}
       {guestsKey ? <GuestsSheet mealKey={guestsKey} onClose={() => setGuestsKey(null)} /> : null}
       {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
-      {economieInfo ? <EconomieSheet onClose={() => setEconomieInfo(false)} /> : null}
+      {economieInfo ? (
+        <EconomieSheet
+          onClose={() => setEconomieInfo(false)}
+          resume={
+            economie
+              ? isolerPrix(t('economie.titre', { montant: formatEur(economie.economie, lang) }), lang)
+              : null
+          }
+          detail={
+            economie
+              ? isolerPrix(
+                  t('economie.detail', {
+                    maison: formatEur(economie.coutParPers, lang),
+                    dehors: formatEur(economie.prixDehors, lang),
+                  }),
+                  lang
+                )
+              : null
+          }
+        />
+      ) : null}
       {budgetAsk ? (
         <BudgetUpdateSheet
           onClose={() => setBudgetAsk(false)}
@@ -1351,13 +1372,17 @@ const s = creerStyles(() => ({
   gauge: {
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     marginTop: 12,
     borderWidth: 1,
     borderColor: T.border,
     ...T.shadow,
   },
-  gaugeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
+  gaugeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
+  gaugeLabelLigne: { flexShrink: 1, marginRight: 12 },
+  gaugeMontant: { flexShrink: 0, fontSize: 17, fontWeight: '800', color: T.ink, fontVariant: ['tabular-nums'] },
+  gaugeSur: { fontSize: 15, fontWeight: '600', color: T.muted },
   gaugeLabel: {
     fontSize: 12,
     fontWeight: '600',
@@ -1365,9 +1390,6 @@ const s = creerStyles(() => ({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  gaugeVal: { flexShrink: 0, fontSize: 32, fontWeight: '800', color: T.ink, marginTop: 2, fontVariant: ['tabular-nums'] },
-  gaugeValCompact: { fontSize: 24 },
-  gaugeTarget: { flexShrink: 0, fontSize: 18, fontWeight: '700', color: T.ink, marginTop: 2, fontVariant: ['tabular-nums'] },
   gaugeNoBudget: {
     backgroundColor: MARCHE.card,
     borderWidth: 1,
@@ -1383,7 +1405,7 @@ const s = creerStyles(() => ({
     height: 6,
     borderRadius: 3,
     backgroundColor: T.subtle,
-    marginTop: 12,
+    marginTop: 8,
     overflow: 'hidden',
   },
   fill: { height: 6, borderRadius: 3 },
@@ -1392,15 +1414,14 @@ const s = creerStyles(() => ({
   eco: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 12,
-    paddingTop: 12,
+    minHeight: 32,
+    marginTop: 8,
+    paddingTop: 8,
     borderTopWidth: 1,
     borderTopColor: T.border,
   },
-  ecoIcon: { marginRight: 12 },
-  ecoTxt: { flex: 1 },
-  ecoTitre: { fontSize: 15, fontWeight: '700', color: T.brandDark },
-  ecoSous: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
+  ecoIcon: { marginRight: 8 },
+  ecoTitre: { flex: 1, fontSize: 14, fontWeight: '700', color: T.brandDark },
   ecoInfo: { marginLeft: 8 },
   banner: {
     flexDirection: 'row',
@@ -1412,7 +1433,7 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
   bannerAct: { fontSize: 13, fontWeight: '600', color: ETATS.alerte.texte, textDecorationLine: 'underline' },
-  pills: { flexDirection: 'row', marginTop: 24, gap: 8 },
+  pills: { flexDirection: 'row', marginTop: 16, gap: 8 },
   pill: {
     flex: 1,
     minWidth: 0,
@@ -1495,8 +1516,8 @@ const s = creerStyles(() => ({
     letterSpacing: -0.2,
     lineHeight: 28,
     color: T.ink,
-    marginTop: 24,
-    marginBottom: 12,
+    marginTop: 16,
+    marginBottom: 8,
   },
   dayTitleCompact: { fontSize: 18, marginTop: 12, marginBottom: 8 },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },

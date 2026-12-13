@@ -229,8 +229,9 @@ export const BudgetSheet = memo(function BudgetSheet({ onClose }) {
   );
 });
 
-/** Économie estimée de Ma semaine : la méthode en 3 lignes, et le rappel que c'est une estimation indicative. */
-export const EconomieSheet = memo(function EconomieSheet({ onClose }) {
+/** Économie estimée de Ma semaine : le détail de la semaine (titre + coût maison / dehors, si donnés), la méthode
+ * en 3 lignes, et le rappel que c'est une estimation indicative. */
+export const EconomieSheet = memo(function EconomieSheet({ onClose, resume, detail }) {
   const t = useT();
   const { lang } = useMenus();
   const dehors = formatEur(PRIX_REPAS_DEHORS_PAR_PERS, lang);
@@ -238,6 +239,8 @@ export const EconomieSheet = memo(function EconomieSheet({ onClose }) {
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
       <TexteEquilibre style={s.title}>{t('economie.infoTitre')}</TexteEquilibre>
+      {resume ? <TexteEquilibre style={[s.ecoLigne, s.ecoResume]}>{resume}</TexteEquilibre> : null}
+      {detail ? <TexteEquilibre style={s.ecoLigne}>{detail}</TexteEquilibre> : null}
       <View style={{ marginTop: 12, gap: 8 }}>
         <TexteEquilibre style={s.ecoLigne}>{t('economie.info1', { dehors })}</TexteEquilibre>
         <TexteEquilibre style={s.ecoLigne}>{t('economie.info2')}</TexteEquilibre>
@@ -838,6 +841,7 @@ const s = creerStyles(() => ({
   title: { fontSize: 20, fontWeight: '700', color: T.ink },
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   ecoLigne: { fontSize: 15, color: T.ink, lineHeight: 21 },
+  ecoResume: { fontWeight: '700', color: T.brandDark, marginTop: 12 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   action: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
