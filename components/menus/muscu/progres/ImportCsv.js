@@ -269,6 +269,12 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
                 defaultValue: '{{count}} séances importées',
               })}
             </Text>
+            <Text style={[s.note, { color: ETATS.succes.texte }]}>
+              {t(
+                'muscu.pg_impNoteContexte',
+                'Elles comptent déjà dans Progrès. La prochaine séance proposée, les charges conseillées et les records en tiendront compte à la réouverture de l’app.'
+              )}
+            </Text>
           </View>
         ) : null}
         {analyse && !enCours && !(avance && avance.fini) ? (
@@ -307,6 +313,7 @@ const s = creerStyles(() => ({
   bouton: { marginTop: 0 },
   boite: { borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.m },
   boiteTxt: { fontSize: 14, lineHeight: 19, fontWeight: '600' },
+  note: { fontSize: 13, lineHeight: 18, marginTop: ESPACE.xs },
   apercu: {
     marginTop: ESPACE.m,
     borderWidth: 1,
