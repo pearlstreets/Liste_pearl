@@ -28,7 +28,7 @@ function EnTeteModale({ titre, onRetour, glisser, onGlisserFermer }) {
       <Text numberOfLines={1} style={profStyles.modalTitle}>{titre}</Text>
     </>
   );
-  if (!g) return <View style={profStyles.modalHeader}>{ligne}</View>;
+  if (!g) return <View style={[profStyles.modalHeader, { paddingTop: Math.max(56, haut + 12) }]}>{ligne}</View>;
   return (
     <Animated.View style={[profStyles.modalHeader, profStyles.modalHeaderPoignee, { paddingTop: haut }, glisser ? null : interne.style]}>
       <ZoneFermer glisser={g} label={t('common.close', 'Fermer')} style={profStyles.modalPoigneeZone} />

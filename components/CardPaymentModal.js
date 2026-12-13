@@ -6,7 +6,7 @@
 // Puis reprise 3DS via handleNextAction, réconciliation is_paid côté serveur/webhook.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash Expo Go.
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Switch, DeviceEventEmitter, Animated } from 'react-native';
+import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Switch, DeviceEventEmitter, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
@@ -19,6 +19,8 @@ import { createStripeCustomerApi, payOrderApi, getSavedCardsApi } from '../servi
 import { creerStyles } from './ui/apparence';
 import TexteEquilibre from './ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur, hautSur } from './ui/zonesSures';
 import { useCurrency } from './commun/devise';
 import { repartirCagnotte, corpsCagnotte } from '../lib/cagnotte';
 import { lireCagnotte, rafraichirCagnotte, CAGNOTTE_CHANGE } from '../services/cagnotte';
@@ -58,6 +60,9 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   const busyRef = React.useRef(false);
   // Toucher le haut de la feuille ou la glisser vers le bas la ferme, sauf paiement en cours (comme Annuler).
   const glisser = useGlisserPourFermer(() => { if (!busyRef.current) onCancel && onCancel(); });
+  // Modal transparente en edge-to-edge : feuille sous la barre d'état et pied au-dessus de la
+  // barre d'accueil / barre Android à 3 boutons (zones lues au fournisseur, fiables dans une Modal).
+  const zones = useSafeAreaInsets();
   const { fmtPrice } = useCurrency();
   // Cagnotte : solde lu à l'ouverture. Hors ligne ou erreur : ligne masquée,
   // le paiement par carte marche comme avant. `utiliser` null = choix par
@@ -195,8 +200,10 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   };
 
   return (
-    <View style={styles.backdrop}>
-      <Animated.View style={[styles.sheet, glisser.style]}>
+    // Clavier (saisie de carte) : la feuille remonte au lieu d'être cachée (iOS).
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <View style={[styles.backdrop, { paddingTop: hautSur(zones) + 8 }]}>
+      <Animated.View style={[styles.sheet, { paddingBottom: basSur(zones) }, glisser.style]}>
         <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
         <TexteEquilibre style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</TexteEquilibre>
         {/* Montant exact rendu par le serveur à la création des commandes. */}
@@ -259,7 +266,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
           </View>
         ) : null}
 
-        <ScrollView style={{ maxHeight: 260 }} contentContainerStyle={{ paddingVertical: 2 }} showsVerticalScrollIndicator={false}>
+        <ScrollView style={{ maxHeight: 260, flexShrink: 1 }} contentContainerStyle={{ paddingVertical: 2 }} showsVerticalScrollIndicator={false}>
           {cardsLoading ? (
             <ActivityIndicator style={{ marginVertical: 16 }} color={MARCHE.terra} />
           ) : (
@@ -311,6 +318,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         </TexteEquilibre>
       </Animated.View>
     </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -348,7 +356,7 @@ export default function CardPaymentModal({
 
 const styles = creerStyles(() => ({
   backdrop: { flex: 1, backgroundColor: MARCHE.voile, justifyContent: 'flex-end' },
-  sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 34 : 24 },
+  sheet: { flexShrink: 1, backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
   zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink, textAlign: 'center' },

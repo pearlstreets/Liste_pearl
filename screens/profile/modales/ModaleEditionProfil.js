@@ -3,7 +3,8 @@
 // (serveur puis appareil) reste dans ProfileScreen via `onEnregistrer`.
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Platform, KeyboardAvoidingView, ActivityIndicator, Animated } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur } from '../../../components/ui/zonesSures';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../../components/DeuxEcrans';
 import { MARCHE } from '../../../components/ui/marche';
@@ -42,6 +43,8 @@ export default function ModaleEditionProfil({ visible, profile, onClose, onDismi
 
   // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
   const glisser = useGlisserPourFermer(onClose);
+  // Boutons du bas au-dessus de la barre d'accueil / barre Android (zones lues dans la Modal).
+  const zones = useSafeAreaInsets();
 
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
@@ -49,7 +52,7 @@ export default function ModaleEditionProfil({ visible, profile, onClose, onDismi
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
           <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <EnTeteModale titre={t('profile.editProfile')} onRetour={onClose} glisser={glisser} />
-            <ScrollView contentContainerStyle={profStyles.modalContenuForm} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            <ScrollView contentContainerStyle={[profStyles.modalContenuForm, { paddingBottom: 20 + basSur(zones, 0) }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <View style={profStyles.fieldGroup}>
                 <Text style={profStyles.fieldLabel}>{t('profile.pseudo')}</Text>
                 <TextInput value={pseudo} onChangeText={setPseudo} placeholder={t('profile.pseudoPlaceholder')}

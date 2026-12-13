@@ -2,7 +2,8 @@
 // plafonds par pays) et ouverture de l'app ou de sa fiche dans le store.
 import React from 'react';
 import { View, Text, TouchableOpacity, Alert, ScrollView, Linking, Platform, Animated } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur } from '../../../components/ui/zonesSures';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../../components/DeuxEcrans';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
@@ -57,13 +58,15 @@ export default function ModaleLivreur({ visible, onClose, onDismiss }) {
 
   // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
   const glisser = useGlisserPourFermer(onClose);
+  // Bouton du bas au-dessus de la barre d'accueil / barre Android (zones lues dans la Modal).
+  const zones = useSafeAreaInsets();
 
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
       <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
           <EnTeteModale titre={t('profile.becomeDriver', 'Devenir livreur')} onRetour={onClose} glisser={glisser} />
-          <ScrollView contentContainerStyle={profStyles.modalContenuLong} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={[profStyles.modalContenuLong, { paddingBottom: 40 + basSur(zones, 0) }]} showsVerticalScrollIndicator={false}>
             <View style={profStyles.driverHero}>
               <View style={profStyles.driverHeroIcon}>
                 <Ionicons name="bicycle" size={36} color={MARCHE.ink} />

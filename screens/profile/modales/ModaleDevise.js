@@ -1,7 +1,8 @@
 // Profil > Devise : un toucher choisit la devise et ferme la fenêtre.
 import React from 'react';
 import { View, Text, TouchableOpacity, FlatList, Animated } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { basSur } from '../../../components/ui/zonesSures';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../../components/DeuxEcrans';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
@@ -25,16 +26,18 @@ export default function ModaleDevise({ visible, onClose, onDismiss }) {
 
   // Haut de la page : toucher la poignée ou glisser vers le bas ferme (comme la flèche).
   const glisser = useGlisserPourFermer(onClose);
+  // Bas de liste au-dessus de la barre d'accueil / barre Android (zones lues dans la Modal).
+  const zones = useSafeAreaInsets();
 
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
       <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
-        <SafeAreaView style={profStyles.modalScreen} edges={['bottom']}>
+        <SafeAreaView style={profStyles.modalScreen} edges={[]}>
           <EnTeteModale titre={t('profile.currency')} onRetour={onClose} glisser={glisser} />
           <FlatList
             data={CURRENCIES}
             keyExtractor={(c) => c.code}
-            contentContainerStyle={profStyles.modalContenu}
+            contentContainerStyle={[profStyles.modalContenu, { paddingBottom: 24 + basSur(zones, 0) }]}
             showsVerticalScrollIndicator={false}
             renderItem={({ item: curr }) => {
               const isSelected = codeCourant === curr.code;
