@@ -194,6 +194,7 @@ const OBJECTIVE_ICONS = {
   'moins-cher': 'pricetag-outline',
   'charge-mentale': 'happy-outline',
   'moins-viande': 'nutrition-outline',
+  'plus-proteines': 'barbell-outline',
   'sans-superflu': 'cart-outline',
   decouvrir: 'restaurant-outline',
 };
