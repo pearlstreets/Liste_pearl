@@ -4100,7 +4100,8 @@
       "comparerN_one": "Jämför de {{count}} planerna",
       "comparerN_other": "Jämför de {{count}} planerna",
       "dureeAns_many": "{{count}} år",
-      "dureeMois_many": "{{count}} månader"
+      "dureeMois_many": "{{count}} månader",
+      "comparerN_many": "Jämför de {{count}} planerna"
     },
     "ceSoir": {
       "title": "I kväll",

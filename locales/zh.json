@@ -1963,7 +1963,8 @@
       "freeCta": "在 Pearl Streets 订购或预订",
       "trouves_other": "在 Pearl Streets 找到 {{count}} 件商品 · {{total}}",
       "line_one": "{{count}}家店铺，{{price}}起",
-      "summary_one": "Pearl Streets 上的最低实际价格：{{total}}（找到的商品：{{count}}）"
+      "summary_one": "Pearl Streets 上的最低实际价格：{{total}}（找到的商品：{{count}}）",
+      "trouves_one": "在 Pearl Streets 找到 {{count}} 件商品 · {{total}}"
     },
     "myRecipes": {
       "add": "添加食谱",
@@ -4095,7 +4096,8 @@
       "dureeAns_one": "{{count}} 年",
       "dureeAns_many": "{{count}} 年",
       "dureeMois_one": "{{count}} 个月",
-      "dureeMois_many": "{{count}} 个月"
+      "dureeMois_many": "{{count}} 个月",
+      "comparerN_many": "比较 {{count}} 种方案"
     },
     "ceSoir": {
       "title": "今晚",

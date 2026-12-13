@@ -4098,7 +4098,8 @@
       "comparerN_one": "Die {{count}} Tarife vergleichen",
       "comparerN_other": "Die {{count}} Tarife vergleichen",
       "dureeAns_many": "{{count}} Jahre",
-      "dureeMois_many": "{{count}} Monate"
+      "dureeMois_many": "{{count}} Monate",
+      "comparerN_many": "Die {{count}} Tarife vergleichen"
     },
     "ceSoir": {
       "title": "Heute Abend",

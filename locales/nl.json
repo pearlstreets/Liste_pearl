@@ -4098,7 +4098,8 @@
       "comparerN_one": "De {{count}} abonnementen vergelijken",
       "comparerN_other": "De {{count}} abonnementen vergelijken",
       "dureeAns_many": "{{count}} jaar",
-      "dureeMois_many": "{{count}} maanden"
+      "dureeMois_many": "{{count}} maanden",
+      "comparerN_many": "De {{count}} abonnementen vergelijken"
     },
     "ceSoir": {
       "title": "Vanavond",

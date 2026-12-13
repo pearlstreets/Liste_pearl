@@ -4335,7 +4335,8 @@
       "comparerN_other": "قارن بين {{count}} باقات",
       "comparerN_few": "قارن بين {{count}} باقات",
       "comparerN_zero": "قارن بين {{count}} باقات",
-      "comparerN_two": "قارن بين {{count}} باقات"
+      "comparerN_two": "قارن بين {{count}} باقات",
+      "comparerN_many": "قارن بين {{count}} باقات"
     },
     "ceSoir": {
       "title": "الليلة",

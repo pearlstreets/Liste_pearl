@@ -4100,7 +4100,8 @@
       "comparerN_one": "Compare the {{count}} plans",
       "comparerN_other": "Compare the {{count}} plans",
       "dureeAns_many": "{{count}} years",
-      "dureeMois_many": "{{count}} months"
+      "dureeMois_many": "{{count}} months",
+      "comparerN_many": "Compare the {{count}} plans"
     },
     "ceSoir": {
       "title": "Tonight",

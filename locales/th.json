@@ -1963,7 +1963,8 @@
       "freeCta": "สั่งหรือจองที่ Pearl Streets",
       "trouves_other": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}",
       "line_one": "{{count}} ร้านค้า เริ่มต้น {{price}}",
-      "summary_one": "ราคาจริงที่ถูกที่สุดที่ Pearl Streets: {{total}} (พบสินค้า: {{count}})"
+      "summary_one": "ราคาจริงที่ถูกที่สุดที่ Pearl Streets: {{total}} (พบสินค้า: {{count}})",
+      "trouves_one": "พบสินค้า {{count}} รายการที่ Pearl Streets · {{total}}"
     },
     "myRecipes": {
       "add": "เพิ่มสูตรอาหาร",
@@ -4095,7 +4096,8 @@
       "dureeAns_one": "{{count}} ปี",
       "dureeAns_many": "{{count}} ปี",
       "dureeMois_one": "{{count}} เดือน",
-      "dureeMois_many": "{{count}} เดือน"
+      "dureeMois_many": "{{count}} เดือน",
+      "comparerN_many": "เปรียบเทียบ {{count}} แพ็กเกจ"
     },
     "ceSoir": {
       "title": "คืนนี้",

@@ -1963,7 +1963,8 @@
       "freeCta": "Pearl Streetsで注文または予約",
       "trouves_other": "Pearl Streetsで{{count}}点見つかりました · {{total}}",
       "line_one": "{{count}}店舗、{{price}}から",
-      "summary_one": "Pearl Streetsでの最安の実際の価格：{{total}}（見つかった商品：{{count}}点）"
+      "summary_one": "Pearl Streetsでの最安の実際の価格：{{total}}（見つかった商品：{{count}}点）",
+      "trouves_one": "Pearl Streetsで{{count}}点見つかりました · {{total}}"
     },
     "myRecipes": {
       "add": "レシピを追加",
@@ -4095,7 +4096,8 @@
       "dureeAns_one": "{{count}}年間",
       "dureeAns_many": "{{count}}年間",
       "dureeMois_one": "{{count}}か月間",
-      "dureeMois_many": "{{count}}か月間"
+      "dureeMois_many": "{{count}}か月間",
+      "comparerN_many": "{{count}}つのプランを比較"
     },
     "ceSoir": {
       "title": "今夜",
