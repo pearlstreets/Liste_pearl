@@ -1,0 +1,11 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "Sans regroupement"
+  },
+  "accueil": {
+    "articlesAAcheter": "{{count}} articles à acheter",
+    "articlesAAcheter_many": "{{count}} articles à acheter",
+    "articlesAAcheter_one": "{{count}} article à acheter",
+    "articlesAAcheter_other": "{{count}} articles à acheter"
+  }
+}

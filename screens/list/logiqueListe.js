@@ -134,12 +134,50 @@ export function ajouterAHistorique(historique, noms, max = 200) {
 
 // ── Rangement par rayon ─────────────────────────────────────────────────────
 
+// Rayon des essentiels (clés listScreen.essentiels.<clé>, rayons menus.aisles.<rayon>) : les
+// articles courants trouvent leur rayon même quand aucun produit du catalogue ne leur correspond.
+export const RAYON_ESSENTIELS = {
+  lait: 'cremerie', oeufs: 'cremerie', beurre: 'cremerie', pain: 'boulangerie',
+  pates: 'epicerie', riz: 'epicerie', fruits: 'fruits-legumes', legumes: 'fruits-legumes',
+};
+
+// « Œufs » = « Oeufs » = « oeufs » (œ et æ ne se décomposent pas en NFD).
+const cleSecours = (s) => normaliserTexte(String(s || '').replace(/œ/gi, 'oe').replace(/æ/gi, 'ae'));
+
+/**
+ * Rayon de secours d'un article d'après des noms connus dans la langue de l'app.
+ * `entrees` = [{ noms: ['Lait'], cle: 'cremerie', nom: 'Crèmerie' }]. Le nom de l'article vaut
+ * l'un des noms, ou commence par lui suivi d'un espace (« Lait demi-écrémé »).
+ * -> fonction (article) => { subcategory, subcategorySlug } | null
+ */
+export function creerRayonSecours(entrees) {
+  const table = [];
+  (Array.isArray(entrees) ? entrees : []).forEach((e) => {
+    if (!e || !e.cle) return;
+    (Array.isArray(e.noms) ? e.noms : []).forEach((n) => {
+      const k = cleSecours(n);
+      if (k) table.push({ k, r: { subcategory: String(e.nom || ''), subcategorySlug: String(e.cle) } });
+    });
+  });
+  // Noms les plus longs d'abord : « pain de mie » avant « pain ».
+  table.sort((a, b) => b.k.length - a.k.length);
+  return (it) => {
+    const noms = nomsDeCorrespondance(it).map(cleSecours).filter(Boolean);
+    for (const n of noms) {
+      const t = table.find((x) => n === x.k || n.startsWith(x.k + ' '));
+      if (t) return t.r;
+    }
+    return null;
+  };
+}
+
 /**
  * Articles rangés par rayon (sous-catégorie du produit du catalogue qui leur correspond), via
- * grouperParRayon. Articles sans produit reconnu : groupe { cle: '_', nom: '' } placé en dernier.
+ * grouperParRayon. Sans produit reconnu : `secours(article)` (facultatif, creerRayonSecours),
+ * sinon groupe { cle: '_', nom: '' } placé en dernier.
  * -> [{ cle, nom, items }]
  */
-export function rangerParRayon(items, produits, cache) {
+export function rangerParRayon(items, produits, cache, secours) {
   const liste = (Array.isArray(items) ? items : []).filter(estArticle);
   const catalogue = Array.isArray(produits) ? produits : [];
   // `cache` (facultatif, Map) : rayon déjà trouvé par nom, gardé d'un appel à l'autre tant que
@@ -150,9 +188,12 @@ export function rangerParRayon(items, produits, cache) {
     const cle = noms.map(normaliserTexte).join('|');
     if (memo.has(cle)) return memo.get(cle);
     const p = catalogue.length && noms.length ? matchProduct(noms, catalogue) : undefined;
-    const r = p
+    // Produit reconnu mais sans sous-catégorie : le secours peut encore donner un rayon.
+    const rp = p && (p.subcategorySlug || p.subcategory)
       ? { subcategory: p.subcategory || '', subcategorySlug: p.subcategorySlug || '' }
-      : { subcategory: '', subcategorySlug: '' };
+      : null;
+    const s = !rp && typeof secours === 'function' ? secours(it) : null;
+    const r = rp || s || { subcategory: '', subcategorySlug: '' };
     memo.set(cle, r);
     return r;
   };
@@ -434,3 +475,16 @@ export function quantiteApres(item, sens) {
 
 /** Vrai si « − » ne peut plus rien retirer (quantité au minimum). */
 export const auMinimum = (item) => qteDe(item) <= QTE_MIN;
+
+// ── Article à montrer après un ajout ────────────────────────────────────────
+
+/** Index (dans les données de la liste) du dernier article de ce nom normalisé, -1 sinon. */
+export function indexArticle(donnees, nom) {
+  const liste = Array.isArray(donnees) ? donnees : [];
+  if (!nom) return -1;
+  for (let i = liste.length - 1; i >= 0; i--) {
+    const it = liste[i];
+    if (estArticle(it) && !it.__rayon && nomNormalise(it.name) === nom) return i;
+  }
+  return -1;
+}
