@@ -279,7 +279,8 @@
     "erreurTitre": "Something went wrong",
     "reessayer": "Try again",
     "back": "Back",
-    "close": "Close"
+    "close": "Close",
+    "serveurIllisible": "The server is not responding correctly (HTTP {{status}}). Please try again."
   },
   "favorites": {
     "noFavorites": "No favorite shops",

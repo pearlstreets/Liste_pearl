@@ -279,7 +279,8 @@
     "erreurTitre": "問題が発生しました",
     "reessayer": "再試行",
     "back": "戻る",
-    "close": "閉じる"
+    "close": "閉じる",
+    "serveurIllisible": "サーバーが正しく応答していません（HTTP {{status}}）。もう一度お試しください。"
   },
   "favorites": {
     "noFavorites": "まだお気に入りの店舗はありません",

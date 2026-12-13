@@ -279,7 +279,8 @@
     "erreurTitre": "出现了问题",
     "reessayer": "重试",
     "back": "返回",
-    "close": "关闭"
+    "close": "关闭",
+    "serveurIllisible": "服务器响应异常（HTTP {{status}}），请重试。"
   },
   "favorites": {
     "noFavorites": "还没有喜欢的店铺",

@@ -279,7 +279,8 @@
     "erreurTitre": "Es ist ein Problem aufgetreten",
     "reessayer": "Erneut versuchen",
     "back": "Zurück",
-    "close": "Schließen"
+    "close": "Schließen",
+    "serveurIllisible": "Der Server antwortet nicht korrekt (HTTP {{status}}). Bitte versuche es erneut."
   },
   "favorites": {
     "noFavorites": "Noch keine Lieblingsgeschäfte",

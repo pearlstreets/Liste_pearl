@@ -200,6 +200,8 @@ const USER_KEYS_TO_REMOVE = [
   'PEARL_DRIVER_MODE',
   'PEARL_DRIVER_EARNINGS',
   'PEARL_DRIVER_COUNTRY',
+  'menus.cuisineEnCours', // ancienne sauvegarde unique du mode cuisine (KitchenMode)
+  'menus.cuisineLotMinuteurs', // minuteurs de la cuisine en lot (CookMode)
 ];
 // Remises à vide (et non supprimées) : les écrans relisent ces clés au focus.
 const USER_KEYS_TO_EMPTY = [
@@ -215,6 +217,7 @@ const isUserScopedKey = (k) =>
   (k.startsWith('SG_ITEMS__') || // listes nommées
     (k.startsWith('USER_') && k.endsWith('_DATA')) || // anciennes copies par compte
     k.startsWith('__SECURE__') ||
+    k.startsWith('menus.cuisineEnCours.') || // cuisine en cours, une sauvegarde par recette (KitchenMode)
     // Archives du journal Muscu : sinon lisibles par le compte suivant.
     (typeof MUSCU_LOG_ARCHIVE_PREFIX === 'string' && k.startsWith(MUSCU_LOG_ARCHIVE_PREFIX)));
 
@@ -315,6 +318,10 @@ export async function clearLocalUserData(opts = {}) {
   try {
     // Chargé ici : `auth` reste utilisable sans react-native, le module des rappels ne l'est pas.
     await require('./menuReminders').cancelMenuReminders();
+  } catch {}
+  try {
+    // Sans groupe : toutes les alarmes de cuisson (recettes et cuisine en lot).
+    await require('./cookAlerts').cancelCookAlarms();
   } catch {}
 }
 

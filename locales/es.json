@@ -279,7 +279,8 @@
     "erreurTitre": "Se ha producido un problema",
     "reessayer": "Reintentar",
     "back": "Atrás",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "serveurIllisible": "El servidor no responde correctamente (HTTP {{status}}). Inténtalo de nuevo."
   },
   "favorites": {
     "noFavorites": "Sin tiendas favoritas aún",

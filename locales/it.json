@@ -279,7 +279,8 @@
     "erreurTitre": "Si è verificato un problema",
     "reessayer": "Riprova",
     "back": "Indietro",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "serveurIllisible": "Il server non risponde correttamente (HTTP {{status}}). Riprova."
   },
   "favorites": {
     "noFavorites": "Nessun negozio preferito ancora",

@@ -279,7 +279,8 @@
     "erreurTitre": "Ett problem har uppstått",
     "reessayer": "Försök igen",
     "back": "Tillbaka",
-    "close": "Stäng"
+    "close": "Stäng",
+    "serveurIllisible": "Servern svarar inte korrekt (HTTP {{status}}). Försök igen."
   },
   "favorites": {
     "noFavorites": "Inga favoritbutiker ännu",

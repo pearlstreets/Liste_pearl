@@ -282,7 +282,8 @@
     "erreurTitre": "حدثت مشكلة",
     "reessayer": "إعادة المحاولة",
     "back": "رجوع",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "serveurIllisible": "الخادم لا يستجيب بشكل صحيح (HTTP {{status}}). يرجى المحاولة مرة أخرى."
   },
   "favorites": {
     "noFavorites": "لا توجد متاجر مفضلة حتى الآن",

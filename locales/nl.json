@@ -279,7 +279,8 @@
     "erreurTitre": "Er is een probleem opgetreden",
     "reessayer": "Opnieuw proberen",
     "back": "Terug",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "serveurIllisible": "De server reageert niet correct (HTTP {{status}}). Probeer het opnieuw."
   },
   "favorites": {
     "noFavorites": "Nog geen favoriete winkels",
