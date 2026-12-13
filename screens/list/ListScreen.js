@@ -1449,7 +1449,8 @@ export default function ListScreen() {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
           closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
-          onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit} />
+          onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit}
+          dicteePossible={dicteePossible} langue={langueListe} />
       );
     }
     if (f === 'scan') {
