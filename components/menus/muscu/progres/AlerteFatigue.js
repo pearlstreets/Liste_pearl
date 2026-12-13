@@ -1,7 +1,7 @@
 // Alerte de fatigue avant une séance : muscles de la séance encore mal récupérés (principaux sous 80 %,
 // aidants sous 50 %). Rien n'est affiché quand tout est prêt. Réutilisable (séance, programme) :
 //   <AlerteFatigue plan={journéeOuSéance} />            plan = { exercises: [{ exId }] }
-//   props facultatives : compact (une ligne), onPress (rend l'alerte touchable), style, journal et recovery
+//   props facultatives : compact (une ligne, avec le pourcentage du muscle le moins récupéré), onPress (rend l'alerte touchable), style, journal et recovery
 //   (journal et état de récupération déjà calculés ; par défaut ceux du contexte Muscu).
 // La logique pure est fatigueAvantSeance(plan, log, { nowMs, recovery }) dans lib/menus/muscuStats.js.
 import React, { memo, useMemo } from 'react';
@@ -42,18 +42,26 @@ function AlerteFatigue({ plan, compact, onPress, style, journal, recovery: recIn
     defaultValue:
       'Récupéré à {{pct}} %, encore environ {{h}} h. Allégez les charges ou gardez ces muscles pour plus tard.',
   });
+  // Une ligne : le muscle le moins récupéré avec son pourcentage (« Quadriceps encore fatigués (60 %) »).
+  const ligne = compact
+    ? t('muscu.gm_fatigueLigne', {
+        titre,
+        pct: Math.round(pire.pct * 100),
+        defaultValue: '{{titre}} ({{pct}} %)',
+      })
+    : titre;
   const couleur = fort ? ETATS.erreur : ETATS.alerte;
   const corps = (
     <View
       style={[s.boite, { backgroundColor: couleur.fond }, style]}
       accessible
       accessibilityRole={onPress ? 'button' : 'alert'}
-      accessibilityLabel={compact ? titre : `${titre}. ${detail}`}
+      accessibilityLabel={compact ? ligne : `${titre}. ${detail}`}
     >
       <Ionicons name="battery-half-outline" size={18} color={couleur.texte} style={s.icone} />
       <View style={{ flex: 1 }}>
         <Text style={[s.titre, { color: couleur.texte }]} numberOfLines={compact ? 1 : 2}>
-          {titre}
+          {ligne}
         </Text>
         {compact ? null : <Text style={s.detail}>{detail}</Text>}
       </View>

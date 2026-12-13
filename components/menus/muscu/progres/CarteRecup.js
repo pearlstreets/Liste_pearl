@@ -65,7 +65,8 @@ const Silhouette = memo(function Silhouette({ face, recovery, choisi, onChoisir,
   );
 });
 
-function CarteRecup({ journal }) {
+/** journal : séances ; sansTitre : titre de section caché (carte montrée dans une feuille déjà titrée). */
+function CarteRecup({ journal, sansTitre }) {
   const ctx = useMuscu();
   const { t, program, muscleName, dayName } = ctx;
   const log = Array.isArray(journal) ? journal : ctx.log;
@@ -144,7 +145,7 @@ function CarteRecup({ journal }) {
 
   return (
     <>
-      <Titre>{t('muscu.av_st_recovery')}</Titre>
+      {sansTitre ? null : <Titre>{t('muscu.av_st_recovery')}</Titre>}
       {prochaine ? (
         <AlerteFatigue plan={prochaine} journal={log} recovery={recovery} style={s.alerte} />
       ) : null}
