@@ -46,6 +46,7 @@ import {
   cleBase,
   poserEtat,
   gardeManger,
+  clesChezVous,
   ETAT_SEMAINE,
 } from '../../lib/menus/dejaChezVous';
 import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
@@ -279,10 +280,15 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       return shoppingMenus;
     }
   }, [shoppingMenus, planMenus, subs, m.recipeById, m.ingredients, m.profile, pantryOn]);
-  // Déjà chez vous (garde-manger « Cette semaine ») : même reconnaissance que Ma semaine (pluriels, noms libres).
+  // Déjà chez vous (garde-manger « Cette semaine » et « Toujours ») : même reconnaissance que Ma semaine
+  // (pluriels, noms libres) ; un aliment « Toujours » n'est jamais acheté, option « Basiques » ou non.
   const frigo = m.fridge;
+  const toujours = m.profile && Array.isArray(m.profile.pantry) ? m.profile.pantry : null;
   const nomIng = useCallback((k) => texts.ingredientName(k), [texts]);
-  const fridgeTest = useMemo(() => testeurFrigo(frigo, nomIng), [frigo, nomIng]);
+  const fridgeTest = useMemo(
+    () => testeurFrigo(clesChezVous(frigo, toujours), nomIng),
+    [frigo, toujours, nomIng]
+  );
   const activeLines = useMemo(
     () =>
       shopping
@@ -294,15 +300,14 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     () => (shopping ? shopping.lines.filter((l) => fridgeTest.has(l.key)).length : 0),
     [shopping, fridgeTest]
   );
-  const nGardeManger = useMemo(
-    () => gardeManger(frigo, m.profile && m.profile.pantry).length,
-    [frigo, m.profile]
-  );
+  const nGardeManger = useMemo(() => gardeManger(frigo, toujours).length, [frigo, toujours]);
   const [frigoOuvert, setFrigoOuvert] = useState(false);
   // « J'ai déjà » : noté dans le garde-manger (« Cette semaine »), « Annuler » 8 s ; retiré là-bas, la ligne revient.
   const [annulFrigo, setAnnulFrigo] = useState(null);
   const frigoRef = useRef(frigo);
   frigoRef.current = frigo;
+  const toujoursRef = useRef(toujours);
+  toujoursRef.current = toujours;
   const ecrireFrigo = useCallback(
     (next) => {
       try {
@@ -325,9 +330,21 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const retirerDuFrigo = useCallback(
     (key) => {
       const avant = Array.isArray(frigoRef.current) ? frigoRef.current : [];
-      ecrireFrigo(avant.filter((k) => !testeurFrigo([k], nomIng).has(key)));
+      const reste = avant.filter((k) => !testeurFrigo([k], nomIng).has(key));
+      if (reste.length !== avant.length) ecrireFrigo(reste);
+      // aliment « Toujours » : retiré des basiques (la ligne revient dans « À acheter »)
+      const b = Array.isArray(toujoursRef.current) ? toujoursRef.current : [];
+      const resteB = b.filter((k) => !testeurFrigo([k], nomIng).has(key));
+      if (resteB.length !== b.length && m.updateProfile) {
+        try {
+          const p = m.updateProfile({ pantry: resteB });
+          if (p && p.catch) p.catch(() => {});
+        } catch {
+          /* écriture refusée : la ligne reste « déjà chez vous » */
+        }
+      }
     },
-    [ecrireFrigo, nomIng]
+    [ecrireFrigo, nomIng, m]
   );
   const onToggleLigne = useCallback(
     (key) => {
