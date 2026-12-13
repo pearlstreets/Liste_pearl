@@ -26,6 +26,7 @@ export function useTexteProgramme() {
   );
 }
 
+/** onImporter : ouvre l'import Strong / Hevy (null = ligne cachée, ex. journal vide où l'import est déjà proposé). */
 function Outils({ onImporter }) {
   const { t, program, lecture } = useMuscu();
   const [ouvert, setOuvert] = useState(false);
@@ -47,7 +48,7 @@ function Outils({ onImporter }) {
       </TouchableOpacity>
       {ouvert ? (
         <View style={{ marginTop: ESPACE.s }}>
-          {lecture ? null : (
+          {lecture || !onImporter ? null : (
             <Row
               icon="download-outline"
               title={t('muscu.pg_impTitre', 'Importer depuis Strong ou Hevy')}
