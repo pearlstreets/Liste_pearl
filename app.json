@@ -18,7 +18,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.pearlstreets.list",
-      "buildNumber": "1033",
+      "buildNumber": "1034",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Pearl List utilise l'appareil photo pour photographier votre liste de courses manuscrite ou scanner le code-barres d'un produit, par exemple pour l'ajouter à votre liste ou retrouver ses calories.",
@@ -50,7 +50,7 @@
     },
     "android": {
       "package": "com.pearlstreets.list",
-      "versionCode": 24,
+      "versionCode": 25,
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "config": {
