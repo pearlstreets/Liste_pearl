@@ -42,7 +42,7 @@ import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
@@ -1538,6 +1538,10 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   const glisserProduitsBoutique = useGlisserPourFermer(() => setShopProductsVisible(false));
   const glisserFormAdresse = useGlisserPourFermer(() => setAddrFormVisible(false));
   const glisserChoixAdresse = useGlisserPourFermer(() => setAddressPickerVisible(false));
+  // Bas des feuilles : au-dessus de la barre d'accueil iPhone et de la barre à 3 boutons Android
+  // (marge fixe d'avant gardée comme minimum).
+  const insets = useSafeAreaInsets();
+  const basFeuille = (minimum) => Math.max(minimum, insets.bottom + 12);
 
   const fenetreRayons = rayons ? (
     <Modal visible animationType="slide" onRequestClose={() => setRayons(null)}>
@@ -2167,7 +2171,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
           {/* Popup ajouter produits - overlay dans la modal */}
           {!!addProductShop && (
             <View style={cartStyles.sheetBackdrop}>
-              <Animated.View style={[cartStyles.sheet, { maxHeight: '74%', paddingBottom: 36 }, glisserAjoutProduits.style]}>
+              <Animated.View style={[cartStyles.sheet, { maxHeight: '74%', paddingBottom: basFeuille(36) }, glisserAjoutProduits.style]}>
                 <ZoneFermer glisser={glisserAjoutProduits} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
                 <View style={cartStyles.sheetHeader}>
                   <View style={cartStyles.sheetTitleRow}>
@@ -2356,7 +2360,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       {/* Modal liste produits du shop */}
       <Modal onRequestClose={() => setShopProductsVisible(false)} visible={shopProductsVisible} animationType="none" transparent={true} page>
         <View style={cartStyles.sheetBackdrop}>
-          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 36 }, glisserProduitsBoutique.style]}>
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: basFeuille(36) }, glisserProduitsBoutique.style]}>
             <ZoneFermer glisser={glisserProduitsBoutique} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{flex:1}}>
@@ -2466,9 +2470,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
 
       {/* Formulaire « Continuer » : compléter l'adresse de livraison manquante */}
       <Modal visible={addrFormVisible} animationType="none" transparent={true} onRequestClose={() => setAddrFormVisible(false)}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <View style={cartStyles.sheetBackdrop}>
-          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: 32 }, glisserFormAdresse.style]}>
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: basFeuille(32) }, glisserFormAdresse.style]}>
             <ZoneFermer glisser={glisserFormAdresse} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>
@@ -2533,7 +2537,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       {/* Modal sélection adresse de livraison */}
       <Modal visible={addressPickerVisible} animationType="none" transparent={true} onRequestClose={() => setAddressPickerVisible(false)}>
         <View style={cartStyles.sheetBackdrop}>
-          <Animated.View style={[cartStyles.sheet, { maxHeight: '82%', paddingBottom: 32 }, glisserChoixAdresse.style]}>
+          <Animated.View style={[cartStyles.sheet, { maxHeight: '82%', paddingBottom: basFeuille(32) }, glisserChoixAdresse.style]}>
             <ZoneFermer glisser={glisserChoixAdresse} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
             <View style={cartStyles.sheetHeader}>
               <View style={{ flex: 1 }}>

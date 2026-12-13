@@ -3,11 +3,11 @@ import { useTranslation } from "react-i18next";
 import { View, Text, TouchableOpacity, ScrollView, Animated } from "react-native";
 import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "../cart/orders/PoigneePage";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
-import { INSET_BAS, THEME } from "../../components/commun/theme";
+import { THEME } from "../../components/commun/theme";
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { creerStyles } from '../../components/ui/apparence';
 import { useProduitsBoutiques, useFavorisProduits } from './rayons/useRayons';
@@ -56,6 +56,9 @@ const favStyles = creerStyles(() => ({
 const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
   // Ouverte en page (avec retour) : poignée en haut, la toucher ou glisser la page vers le bas la ferme.
   const haut = usePoigneePage(onClose, 54, true);
+  // Page ouverte en fenêtre (Modal) : zone sûre lue au fournisseur de l'app (SafeAreaView
+  // dans une Modal peut lire 0 : flèche sous l'encoche, intouchable).
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   // Noms des boutiques favorites enregistrées ; seules celles en ligne sont comptées.
   const [favShops, setFavShops] = React.useState(null);
@@ -103,9 +106,9 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
 
   return (
     <Animated.View style={[favStyles.screen, onClose ? haut.glisser.style : null]}>
-    <SafeAreaView style={favStyles.screen} edges={['top']}>
+    <View style={[favStyles.screen, { paddingTop: insets.top }]}>
       {onClose ? <ZoneFermer glisser={haut.glisser} label={t('profile.close', 'Fermer')} style={haut.zoneStyle} /> : null}
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 + INSET_BAS }} showsVerticalScrollIndicator={false}>
+      {/* En-tête hors du défilement : la flèche retour reste toujours visible. */}
         <View style={[favStyles.header, onClose && { paddingTop: haut.paddingTopEntete }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             {onClose ? (
@@ -120,6 +123,7 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
             </View>
           </View>
         </View>
+      <ScrollView contentContainerStyle={{ paddingBottom: 24 + insets.bottom }} showsVerticalScrollIndicator={false}>
         {raccourcis.map((r) => (
           <TouchableOpacity key={r.cle} activeOpacity={0.8} disabled={typeof r.onPress !== 'function'} onPress={() => r.onPress()}
             style={favStyles.card} accessibilityRole="button" accessibilityLabel={r.sous ? `${r.titre}, ${r.sous}` : r.titre}>
@@ -158,7 +162,7 @@ const FavoritesScreen = ({ onClose, onBoutiques, onProduits }) => {
           </View>
         ) : null}
       </ScrollView>
-    </SafeAreaView>
+    </View>
     </Animated.View>
   );
 };

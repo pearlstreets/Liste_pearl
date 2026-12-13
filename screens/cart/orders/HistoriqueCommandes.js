@@ -5,7 +5,8 @@ import { ZoneFermer } from "../../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "./PoigneePage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
-import { INSET_BAS, THEME } from "../../../components/commun/theme";
+import { THEME } from "../../../components/commun/theme";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate } from "./useCommandes";
 import { MARCHE } from '../../../components/ui/marche';
@@ -60,7 +61,7 @@ export function ListeCommandes({ commandes, t, fmtPrice }) {
   // « Aucune commande ».
   if (!commandesChargees && orders.length === 0) return <SqueletteCommandes />;
   return (
-    <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:32 + INSET_BAS, flexGrow:1, justifyContent: orders.length === 0 ? 'center' : 'flex-start' }} showsVerticalScrollIndicator={false}
+    <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:32, flexGrow:1, justifyContent: orders.length === 0 ? 'center' : 'flex-start' }} showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       {orders.length === 0 ? (
         <View style={{ alignItems: 'center', paddingHorizontal: 24 }}>
@@ -138,6 +139,7 @@ export function ToutesLesCommandes({ commandes, t, fmtPrice }) {
   const { orders, allOrdersVisible, setAllOrdersVisible, setDetailOrder, getOrderStatus } = commandes;
   // Poignée en haut : la toucher ou glisser la page vers le bas la ferme (comme la flèche).
   const haut = usePoigneePage(() => setAllOrdersVisible(false), 56);
+  const insets = useSafeAreaInsets();
   return (
       <Modal onRequestClose={() => setAllOrdersVisible(false)} visible={allOrdersVisible} animationType="none">
         <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
@@ -149,7 +151,7 @@ export function ToutesLesCommandes({ commandes, t, fmtPrice }) {
             </TouchableOpacity>
             <Text style={profStyles.modalTitle}>{t('profile.allOrders')}</Text>
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:32 + INSET_BAS }} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:32 + insets.bottom }} showsVerticalScrollIndicator={false}>
             {orders.map((order) => {
               const status = getOrderStatus(order);
               return (

@@ -13,7 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
-import { INSET_BAS } from '../../../components/commun/theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCurrency } from '../../../components/commun/devise';
 import { KEY_CART } from '../../../lib/constants';
 import { resumePanier } from '../../shop/logiqueAcheter';
@@ -24,6 +24,8 @@ const DUREE_ANNONCE_MS = 1800;
 export default function BoutonPanierFlottant({ onPress, bas = 16, avecInset = true, masque = false }) {
   const { t } = useTranslation();
   const { fmtPrice } = useCurrency();
+  // Zone sûre du bas lue en direct (barre d'accueil iPhone, barre à 3 boutons ou gestes Android).
+  const insets = useSafeAreaInsets();
   const [panier, setPanier] = React.useState({ nb: 0, total: 0 });
   const [ajoute, setAjoute] = React.useState(false);
   const precedent = React.useRef(null); // nombre d'articles à la lecture d'avant (null = jamais lu)
@@ -65,7 +67,7 @@ export default function BoutonPanierFlottant({ onPress, bas = 16, avecInset = tr
   if (!panier.nb || masque) return null;
   const libelle = ajoute ? `${t('cart.added')} · ${t('cart.viewCart')}` : t('cart.viewCart');
   return (
-    <TouchableOpacity activeOpacity={0.9} onPress={onPress} style={[ps.flottant, { bottom: bas + (avecInset ? INSET_BAS : 0) }]}
+    <TouchableOpacity activeOpacity={0.9} onPress={onPress} style={[ps.flottant, { bottom: bas + (avecInset ? insets.bottom : 0) }]}
       accessibilityRole="button" accessibilityLabel={`${ajoute ? t('cart.added') + ', ' : ''}${t('commande.voirPanierTotal', { total: fmtPrice(panier.total) })}`}>
       <View style={ps.flottantNb}><Text style={ps.flottantNbTxt}>{panier.nb}</Text></View>
       {ajoute ? <Ionicons name="checkmark-circle" size={18} color={MARCHE.blanc} style={{ marginLeft: 10 }} /> : null}

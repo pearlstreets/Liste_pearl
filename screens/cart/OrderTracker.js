@@ -3,7 +3,7 @@ import Modal from "../../components/DeuxEcrans";
 import { View, Text, TouchableOpacity, ScrollView, Animated } from "react-native";
 import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "./orders/PoigneePage";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
@@ -33,6 +33,8 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
   const currentStep = 0; // « confirmée » uniquement — les étapes suivantes sont informatives
   // Poignée en haut : la toucher ou glisser la page vers le bas la ferme (comme la croix).
   const haut = usePoigneePage(onCancel || onClose, 56);
+  // Pied « Terminé » au-dessus de la barre d'accueil et de la barre à 3 boutons Android.
+  const insets = useSafeAreaInsets();
 
   if (!visible) return null;
 
@@ -127,7 +129,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
         </ScrollView>
 
         {/* Terminé — toujours disponible (la commande est déjà enregistrée) */}
-        <View style={cartStyles.trackerFooter}>
+        <View style={[cartStyles.trackerFooter, { paddingBottom: Math.max(insets.bottom, 16) }]}>
           {typeof onTrack === 'function' ? (
             <TouchableOpacity onPress={onTrack} activeOpacity={0.9} style={[cartStyles.ghostBtn, { flexDirection: 'row', marginBottom: 12 }]} accessibilityRole="button" accessibilityLabel={t('cart.trackMyOrder', 'Suivre ma commande')}>
               <Ionicons name="navigate-outline" size={18} color={MARCHE.ink} />

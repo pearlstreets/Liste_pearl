@@ -7,7 +7,7 @@ import { useRoute, useNavigation } from "@react-navigation/native";
 import Modal from "../../components/DeuxEcrans";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
-import { THEME, INSET_BAS } from "../../components/commun/theme";
+import { THEME } from "../../components/commun/theme";
 import {
   SEGMENT_BOUTIQUES, SEGMENT_PANIER, SOURCE_LISTE, SOURCE_MENUS,
   segmentValable, sourceDemandee, vueDemandee, aAcheterDemande, segmentDOuverture, allerA, compterPanier,
@@ -333,7 +333,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
       {!segment ? <View style={styles.pane} /> : null}
       {segment === SEGMENT_BOUTIQUES && Number(nbStocke) > 0 ? (
         <View style={styles.barrePanier}>
-          <BoutonPanierFlottant bas={8 - INSET_BAS} onPress={ouvrirPanier} />
+          <BoutonPanierFlottant bas={8} avecInset={false} onPress={ouvrirPanier} />
         </View>
       ) : null}
       {favVisible ? (

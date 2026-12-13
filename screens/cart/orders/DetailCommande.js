@@ -8,13 +8,13 @@ import Modal from '../../../components/DeuxEcrans';
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "./PoigneePage";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { SERIF, TAILLES, MARCHE, RAYON, TYPO } from "../../../components/ui/marche";
 import { lireDriveCommande, arriveePossible } from "../../../lib/drive";
 import { sansMotRepete } from "../../../lib/adresse";
-import { INSET_BAS, THEME } from "../../../components/commun/theme";
+import { THEME } from "../../../components/commun/theme";
 import { ProductThumb } from "../../../components/commun/ProductImage";
 import { Square } from "../../../components/commun/Coches";
 import { KEY_CART } from "../../../lib/constants";
@@ -36,6 +36,8 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
   const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
   // Page du détail : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la flèche).
   const haut = usePoigneePage(() => setDetailOrder(null), 56);
+  // Pied « Recommander » et feuille : au-dessus de la barre d'accueil / barre système Android.
+  const insets = useSafeAreaInsets();
   return (
     <>
       {/* Order Detail Full Page Modal */}
@@ -59,7 +61,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
             )}
           </View>
           {detailOrder && (
-            <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 + INSET_BAS }} showsVerticalScrollIndicator={false}>
+            <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 }} showsVerticalScrollIndicator={false}>
               {/* Infos commande */}
               <View style={[profStyles.modalCard, { marginBottom: 12 }]}>
                 <View style={profStyles.detailInfoRow}>
@@ -342,7 +344,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
 
           {/* Bouton recommander fixe en bas */}
           {detailOrder && (
-            <View style={profStyles.detailFooter}>
+            <View style={[profStyles.detailFooter, { paddingBottom: Math.max(insets.bottom, 16) }]}>
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={() => {
@@ -376,7 +378,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
       {/* Modal sélection recommander — AU MÊME NIVEAU */}
       <Modal onRequestClose={() => setReorderVisible(false)} visible={reorderVisible} animationType="slide" transparent={true}>
         <View style={profStyles.sheetBackdrop}>
-          <Animated.View style={[profStyles.sheet, glisserRecommander.style]}>
+          <Animated.View style={[profStyles.sheet, { paddingBottom: Math.max(insets.bottom, 20) }, glisserRecommander.style]}>
             <ZoneFermer glisser={glisserRecommander} label={t('profile.close', 'Fermer')} poigneeStyle={profStyles.sheetGrabber} style={ZONE_FERMER} />
             <View style={profStyles.sheetHeader}>
               <Text style={profStyles.sheetTitle}>{t('profile.reorder', 'Recommander')}</Text>

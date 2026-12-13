@@ -17,7 +17,7 @@ import {
   StyleSheet,
   Animated,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ZoneFermer } from '../../../components/ui/GlisserPourFermer';
 import { usePoigneePage } from '../orders/PoigneePage';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
@@ -210,7 +210,8 @@ export default function ChatAide({ onFermer, t }) {
 
   return (
     <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
-    <SafeAreaView style={st.ecran} edges={['top']}>
+    {/* Fenêtre (Modal) : zone sûre lue au fournisseur de l'app, jamais 0 sous l'encoche. */}
+    <View style={[st.ecran, { paddingTop: insets.top }]}>
       <ZoneFermer glisser={haut.glisser} label={t('profile.close', 'Fermer')} style={haut.zoneStyle} />
       <View style={[st.entete, { paddingTop: haut.paddingTopEntete }]}>
         <TouchableOpacity
@@ -228,7 +229,7 @@ export default function ChatAide({ onFermer, t }) {
       </View>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         {statut === 'init' ? (
           <ActivityIndicator style={{ marginTop: 40 }} color={THEME.ink} />
@@ -313,7 +314,7 @@ export default function ChatAide({ onFermer, t }) {
           </>
         ) : null}
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
     </Animated.View>
   );
 }

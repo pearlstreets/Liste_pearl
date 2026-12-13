@@ -15,11 +15,11 @@ import {
   StyleSheet,
   Animated,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from '../../../components/ui/marche';
-import { THEME, INSET_BAS } from '../../../components/commun/theme';
+import { THEME } from '../../../components/commun/theme';
 import { useCurrency } from '../../../components/commun/devise';
 import { ProductImage } from '../../../components/commun/ProductImage';
 import { sousCategorie } from '../../../lib/sousCategorie';
@@ -279,7 +279,9 @@ export default function RayonsScreen({
 
   return (
     <Animated.View style={[{ flex: 1 }, haut.glisser.style]}>
-    <SafeAreaView style={st.ecran} edges={['top']}>
+    {/* Page ouverte en fenêtre (Modal) : la zone sûre vient du fournisseur de l'app
+        (SafeAreaView dans une Modal peut lire 0, croix alors sous l'encoche). */}
+    <View style={[st.ecran, { paddingTop: insets.top }]}>
       <ZoneFermer glisser={haut.glisser} label={t('profile.close', 'Fermer')} style={haut.zoneStyle} />
       <View style={[st.entete, { paddingTop: haut.paddingTopEntete }]}>
         <TouchableOpacity
@@ -356,7 +358,7 @@ export default function RayonsScreen({
           keyboardDismissMode="on-drag"
           contentContainerStyle={{
             paddingHorizontal: TAILLES.marge,
-            paddingBottom: 100 + INSET_BAS,
+            paddingBottom: 100 + insets.bottom,
           }}
           ListEmptyComponent={
             pret || puce !== PUCE_PREFERES ? (
@@ -415,7 +417,7 @@ export default function RayonsScreen({
           </Animated.View>
         </View>
       ) : null}
-    </SafeAreaView>
+    </View>
     </Animated.View>
   );
 }

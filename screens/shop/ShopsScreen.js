@@ -10,14 +10,14 @@ import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
 import Modal from "../../components/DeuxEcrans";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl, Animated } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, RefreshControl, Animated, KeyboardAvoidingView, Platform } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SqueletteBoutiques } from "../../components/ui/Squelette";
 import { SqueletteRechercheBoutiques } from "../../components/ui/squelettes/Acheter";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from "../../components/ui/marche";
-import { BRAND, INSET_BAS, THEME } from "../../components/commun/theme";
+import { BRAND, THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { KEY_CART, KEY_FAV_SHOPS } from "../../lib/constants";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -256,6 +256,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   // Fiche boutique : poignée en haut, la toucher ou glisser vers le bas la ferme (même geste partout).
   const fermerBoutique = React.useCallback(() => setSelectedShop(null), []);
   const hautFiche = usePoigneePage(fermerBoutique, 56);
+  // Zone sûre lue en direct (fiche boutique et fiche produit sont des pages plein écran
+  // par-dessus la barre d'onglets : encoche en haut, barre système / d'accueil en bas).
+  const insets = useSafeAreaInsets();
 
   // `option` = option choisie (fiche à plusieurs options) ou prise d'office :
   // gardée dans l'article (`variant`) et envoyée à la création de la course.
@@ -578,7 +581,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
             data={filteredProducts}
             keyExtractor={(p) => String(p.id)}
             renderItem={renderProduct}
-            contentContainerStyle={{ padding: TAILLES.marge, paddingBottom: 96 + INSET_BAS }}
+            contentContainerStyle={{ padding: TAILLES.marge, paddingBottom: 96 + insets.bottom }}
             keyboardShouldPersistTaps="handled"
             ListEmptyComponent={<TexteEquilibre style={[shopStyles.emptyTxt, { marginTop: 24 }]}>{productSearch.trim() ? t('shops.noProductMatch', 'Aucun produit trouvé') : t('shops.noProducts', 'Aucun produit')}</TexteEquilibre>}
           />
@@ -587,7 +590,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
             <BoutonPanierFlottant onPress={() => { setSelectedShop(null); allerA(navigation, 'cart'); }} />
           ) : null}
           {toast ? (
-            <TouchableOpacity activeOpacity={0.8} style={shopStyles.toast}
+            <TouchableOpacity activeOpacity={0.8} style={[shopStyles.toast, { bottom: 24 + insets.bottom }]}
               onPress={() => { setSelectedShop(null); allerA(navigation, 'cart'); }}
               accessibilityRole="button" accessibilityLabel={`${toast} · ${t('cart.viewCart')}`}>
               <Ionicons name="checkmark-circle" size={18} color={MARCHE.ink} /><TexteEquilibre style={shopStyles.toastTxt}>{toast} · {t('cart.viewCart')}</TexteEquilibre>
@@ -597,7 +600,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           {/* Détail produit — page plein écran façon AppUser (overlay absolu
               DANS le modal boutique : évite le conflit de modals iOS). */}
           {selectedProduct ? (
-            <View style={shopStyles.pdFull}>
+            <KeyboardAvoidingView style={shopStyles.pdFull} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
               <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }} keyboardShouldPersistTaps="handled">
                 <View style={shopStyles.pdHeroWrap}>
                   {selectedProduct?.image ? (
@@ -605,10 +608,6 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
                   ) : (
                     <View style={[shopStyles.pdHero, shopStyles.coverPlaceholder]}><Ionicons name="cube-outline" size={54} color={THEME.faint} /></View>
                   )}
-                  <TouchableOpacity onPress={() => setSelectedProduct(null)} style={shopStyles.pdCloseFloat}
-                    accessibilityRole="button" accessibilityLabel={t('profile.close', 'Fermer')}>
-                    <Ionicons name="close" size={22} color={THEME.ink} />
-                  </TouchableOpacity>
                 </View>
                 <View style={shopStyles.pdBody}>
                   <Text style={shopStyles.pdName} numberOfLines={2}>{selectedProduct?.name}</Text>
@@ -659,6 +658,13 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
                   />
                 </View>
               </ScrollView>
+              {/* Croix hors du défilement (seule sortie de la fiche, la poignée est dessous),
+                  toujours sous l'encoche / la barre d'état. */}
+              <TouchableOpacity onPress={() => setSelectedProduct(null)} style={[shopStyles.pdCloseFloat, { top: insets.top + 8 }]}
+                hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+                accessibilityRole="button" accessibilityLabel={t('profile.close', 'Fermer')}>
+                <Ionicons name="close" size={22} color={THEME.ink} />
+              </TouchableOpacity>
               {selectedProduct && selectedProduct.surPlaceSeul ? null : (() => {
                 // Plafond = stock de l'option choisie (null = non suivi).
                 const opts = pdOptions && Array.isArray(pdOptions.options) ? pdOptions.options : [];
@@ -669,7 +675,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
                 const bloque = enLecture || epuise || aChoisir;
                 const auPlafond = cap !== null && pdQty >= cap;
                 return (
-              <View style={[shopStyles.pdFooter, { paddingBottom: Math.max(16, INSET_BAS + 8) }]}>
+              <View style={[shopStyles.pdFooter, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
                 <TouchableOpacity style={[shopStyles.pdQtyBtn, pdQty <= 1 && { opacity: 0.4 }]} onPress={() => setPdQty((q) => Math.max(1, q - 1))}
                   accessibilityRole="button" accessibilityLabel={t('cart.qtyMinus', 'moins')}>
                   <Ionicons name="remove" size={20} color={THEME.ink} />
@@ -690,7 +696,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
               </View>
                 );
               })()}
-            </View>
+            </KeyboardAvoidingView>
           ) : null}
         </Animated.View>
       </Modal>
@@ -766,7 +772,7 @@ const shopStyles = creerStyles(() => ({
   pdHeroWrap: { width: '100%', height: 300, backgroundColor: THEME.subtle },
   pdHero: { width: '100%', height: '100%' },
   // top: 56 → sous la barre d'état (encoche/Dynamic Island), jamais dessous.
-  pdCloseFloat: { position: 'absolute', top: 56, left: 16, width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', ...THEME.shadowSm, borderWidth: 1, borderColor: THEME.border },
+  pdCloseFloat: { position: 'absolute', top: 56, left: 16, zIndex: 2, elevation: 4, width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center', ...THEME.shadowSm, borderWidth: 1, borderColor: THEME.border },
   pdBody: { paddingHorizontal: 20, paddingTop: 16 },
   pdStore: { fontSize: 16, fontWeight: '600', color: THEME.ink, marginTop: 12 },
   pdLocRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
