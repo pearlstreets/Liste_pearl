@@ -79,21 +79,31 @@ test('plan personnalisé sur tout le catalogue : rapide, surcoût limité', () =
       },
     },
   };
+  // Le frigo fait entrer exprès plus de plats dans la liste courte (« frigo d'abord ») : son coût est
+  // voulu. Le surcoût relatif se mesure donc sur les goûts, objectifs et équipement SANS frigo ;
+  // le profil complet (frigo compris) garde les bornes de temps absolues.
+  const { fridge: _frigo, ...persoSansFrigo } = perso;
   generatePlan({ recipes: catalog, ingredients, profile: base, seed: 99 });
   generatePlan({ recipes: catalog, ingredients, profile: perso, seed: 99 });
-  const { sans, avec } = mesurer(
+  const { sans, avec: gouts } = mesurer(
     (i) => generatePlan({ recipes: catalog, ingredients, profile: base, seed: i + 1 }),
+    (i) => generatePlan({ recipes: catalog, ingredients, profile: persoSansFrigo, seed: i + 1 }),
+    21
+  );
+  const { avec } = mesurer(
+    () => {},
     (i) => generatePlan({ recipes: catalog, ingredients, profile: perso, seed: i + 1 }),
     21
   );
   console.log(
     `plan sans goûts : médiane ${sans.med.toFixed(1)} ms, p95 ${sans.p95.toFixed(1)} ms ; ` +
-      `avec goûts : médiane ${avec.med.toFixed(1)} ms, p95 ${avec.p95.toFixed(1)} ms ; marge ${MARGE}`
+      `goûts sans frigo : médiane ${gouts.med.toFixed(1)} ms ; ` +
+      `profil complet : médiane ${avec.med.toFixed(1)} ms, p95 ${avec.p95.toFixed(1)} ms ; marge ${MARGE}`
   );
   expect(avec.med).toBeLessThan(150 * MARGE);
   expect(avec.p95).toBeLessThan(300 * MARGE);
-  // surcoût de la personnalisation : 30 % au plus (+ 15 ms de bruit), sans marge de charge
-  expect(avec.med).toBeLessThan(sans.med * 1.3 + 15);
+  // surcoût des goûts : 30 % au plus (+ 15 ms de bruit), sans marge de charge
+  expect(gouts.med).toBeLessThan(sans.med * 1.3 + 15);
   // le plan respecte les exclusions (refus définitifs, « jamais » de l'enfant, four présent)
   const plan = generatePlan({ recipes: catalog, ingredients, profile: perso, seed: 5 });
   const def = new Set(Object.keys(refus).filter((id) => refus[id].def));
