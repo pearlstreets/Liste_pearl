@@ -204,10 +204,14 @@ function Inner({ navigation, route }) {
     };
   }, [ready, onboarded, recipeById, navigation, ici]);
 
+  // Saisie d'une recette ouverte (« Ma recette ») : un lien ou un partage reçu attend sa fermeture, la pile
+  // n'est jamais remplacée sous elle (le brouillon serait perdu sans confirmation).
+  const saisieOuverte = stack.length > 0 && stack[stack.length - 1].type === 'recipeEdit';
+
   // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine ou une invitation
   // ouvre la semaine partagée en famille.
   useEffect(() => {
-    if (!ready || !onboarded) return undefined;
+    if (!ready || !onboarded || saisieOuverte) return undefined;
     const ouvrir = () => {
       const d = prendreLien();
       if (!d) return;
@@ -220,12 +224,12 @@ function Inner({ navigation, route }) {
     };
     ouvrir();
     return onLienOuvert(ouvrir);
-  }, [ready, onboarded, recipeById]);
+  }, [ready, onboarded, recipeById, saisieOuverte]);
 
   // Page web partagée vers Pearl List (feuille de partage du téléphone) : « Ma recette » s'ouvre avec le
   // lien pré-rempli et l'import lancé (lib/partageEntrant.js, posé par app/Racine.js).
   useEffect(() => {
-    if (!ready || !onboarded) return undefined;
+    if (!ready || !onboarded || saisieOuverte) return undefined;
     const ouvrir = () => {
       const d = prendrePartage('recette');
       if (!d || !d.url) return;
@@ -235,7 +239,7 @@ function Inner({ navigation, route }) {
     return onPartage((d) => {
       if (d && d.type === 'recette') ouvrir();
     });
-  }, [ready, onboarded]);
+  }, [ready, onboarded, saisieOuverte]);
 
   // Avis sur le store : la règle (3 semaines composées ou 5 séances, 120 jours entre deux demandes, jamais au
   // premier lancement) est dans lib/menus/avisStoreRegle.js ; la demande attend que l'écran soit posé.
