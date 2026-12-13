@@ -11,7 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { searchRecipes } from '../../../lib/menus/search';
 import { searchCatalog, catalogActive } from '../../../lib/menus';
@@ -81,6 +81,11 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
   };
   // Toucher la poignée du haut ou glisser la fenêtre vers le bas la ferme (même geste partout).
   const glisser = useGlisserPourFermer(fermer);
+  // Android : la fenêtre est bord à bord (sous la barre d'état et la barre de navigation à 3 boutons) ;
+  // marges lues aux insets de l'application, pas à la vue native qui peut valoir 0 au premier affichage
+  // dans une Modal. iOS : la feuille (pageSheet) garde la zone sûre native, juste sous son bord.
+  const insets = useSafeAreaInsets();
+  const android = Platform.OS === 'android';
 
   const choisir = (r) => {
     onAjouter(
@@ -114,12 +119,19 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
       onRequestClose={fermer}
       presentationStyle="pageSheet"
     >
-      <SafeAreaView style={s.root} edges={['top', 'bottom']}>
+      <SafeAreaView
+        style={[
+          s.root,
+          android && { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 12) },
+        ]}
+        edges={android ? [] : ['top', 'bottom']}
+      >
         <Animated.View style={[{ flex: 1 }, glisser.style]}>
           <ZoneFermer glisser={glisser} label={t('suivi.fermer')} style={s.zoneFermer} />
           <KeyboardAvoidingView
             style={{ flex: 1 }}
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            // Android aussi : la Modal bord à bord ne se redimensionne pas au clavier (sinon le décalage vaut 0).
+            behavior="padding"
           >
             <View style={s.tete}>
               <Text style={s.titre} numberOfLines={1}>
