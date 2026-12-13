@@ -56,6 +56,11 @@ export default function ModelesSheet({ visible, onClose }) {
             height={54}
             style={{ marginTop: 12 }}
           />
+        ) : !choix ? (
+          // Pied fixe, hors de la liste qui défile : la phrase reste lisible en entier au-dessus du bas d'écran.
+          <TexteEquilibre style={s.note}>
+            {t('muscu.mp_modelesNote', 'Votre programme actuel est gardé : vous pourrez y revenir.')}
+          </TexteEquilibre>
         ) : null
       }
     >
@@ -114,9 +119,6 @@ export default function ModelesSheet({ visible, onClose }) {
               </TouchableOpacity>
             );
           })}
-          <TexteEquilibre style={s.note}>
-            {t('muscu.mp_modelesNote', 'Votre programme actuel est gardé : vous pourrez y revenir.')}
-          </TexteEquilibre>
         </View>
       )}
     </Sheet>
@@ -145,7 +147,7 @@ const s = creerStyles(() => ({
   },
   titre: { ...TYPE.title },
   sous: { ...TYPE.small, marginTop: 2 },
-  note: { ...TYPE.small, marginTop: ESPACE.l, textAlign: 'center' },
+  note: { ...TYPE.small, marginTop: ESPACE.m, paddingBottom: ESPACE.xs, textAlign: 'center' },
   jour: {
     backgroundColor: A.card,
     borderRadius: RAYON.carte,

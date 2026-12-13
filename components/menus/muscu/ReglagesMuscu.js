@@ -12,6 +12,7 @@ import { RAYON, ESPACE, MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { snapshotsOf } from '../../../lib/menus/muscuProgramme';
+import { reposApres } from '../../../lib/menus/muscuSeanceReglages';
 import { cleanReminders, SEANCE_AVANCES } from '../../../lib/menus/reminders';
 import {
   getMenuReminderPermission,
@@ -42,7 +43,8 @@ export function ReposDefaut() {
   const repos = (profile && profile.repos) || {};
   const auto = t('muscu.mp_auto_court', 'Auto');
   const fmt = (v) => (v > 0 ? clock(v) : auto);
-  const regler = (cle, v) => {
+  const regler = (cle, propose) => {
+    const v = reposApres(cle, repos[cle], propose);
     try {
       patchProfile({ repos: { poly: repos.poly ?? null, iso: repos.iso ?? null, [cle]: v > 0 ? v : null } });
     } catch {
@@ -121,10 +123,8 @@ export function ProgrammesPrecedents() {
       <Groupe titre={t('muscu.mp_prevGrp', 'Programme')}>
         <TouchableOpacity
           onPress={() => setOpen(true)}
-          disabled={!list.length}
           activeOpacity={0.7}
           accessibilityRole="button"
-          accessibilityState={{ disabled: !list.length }}
           style={s.row}
         >
           <Ionicons name="time-outline" size={20} color={A.ink} style={s.icone} />
@@ -139,7 +139,7 @@ export function ProgrammesPrecedents() {
                 : t('muscu.mp_prevVide', 'Gardés ici quand vous recréez le programme ou utilisez un modèle')}
             </Text>
           </View>
-          {list.length ? <Ionicons name="chevron-forward" size={18} color={A.faint} /> : null}
+          <Ionicons name="chevron-forward" size={18} color={A.faint} />
         </TouchableOpacity>
       </Groupe>
       <Sheet
@@ -147,6 +147,12 @@ export function ProgrammesPrecedents() {
         onClose={() => setOpen(false)}
         title={t('muscu.mp_prevTitre', 'Programmes précédents')}
       >
+        {!list.length ? (
+          <View style={s.vide}>
+            <Ionicons name="time-outline" size={28} color={A.faint} />
+            <Text style={s.videT}>{t('muscu.mp_prevAucun', "Aucun programme précédent pour l'instant")}</Text>
+          </View>
+        ) : null}
         {list.map((sn, i) => {
           const days = (sn.program && sn.program.days) || [];
           const noms = days.map((d) => dayName(d)).join(', ');
@@ -173,8 +179,10 @@ export function ProgrammesPrecedents() {
             </TouchableOpacity>
           );
         })}
-        <TexteEquilibre style={[s.aide, s.aideFeuille]}>
-          {t('muscu.mp_prevAide', 'Le programme actuel est gardé à sa place : vous pouvez y revenir.')}
+        <TexteEquilibre style={[s.aide, s.aideFeuille, !list.length && s.aideCentre]}>
+          {list.length
+            ? t('muscu.mp_prevAide', 'Le programme actuel est gardé à sa place : vous pouvez y revenir.')
+            : t('muscu.mp_prevVide', 'Gardés ici quand vous recréez le programme ou utilisez un modèle')}
         </TexteEquilibre>
       </Sheet>
     </>
@@ -386,6 +394,9 @@ const s = creerStyles(() => ({
   icone: { marginRight: ESPACE.m },
   aide: { ...TYPE.small, paddingHorizontal: ESPACE.l, paddingBottom: ESPACE.m },
   aideFeuille: { paddingHorizontal: 0, marginTop: ESPACE.m },
+  aideCentre: { textAlign: 'center' },
+  vide: { alignItems: 'center', justifyContent: 'center', paddingVertical: ESPACE.xl, gap: ESPACE.s },
+  videT: { ...TYPE.body, textAlign: 'center' },
   restaurer: { ...TYPE.small, fontWeight: '700', color: A.ink, marginLeft: ESPACE.m },
   rappel: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l },
   rappelHaut: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },

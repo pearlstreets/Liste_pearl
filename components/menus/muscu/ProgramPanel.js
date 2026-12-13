@@ -505,7 +505,9 @@ export default function ProgramPanel() {
                       return (
                         <EditLine
                           key={`${x.exId}-${i}`}
-                          x={pl ? { ...x, rest: pl.rest } : x}
+                          // Exercice de la semaine (variante comprise, « Tractions négatives ») : même
+                          // libellé qu'en lecture ; les réglages s'appliquent à sa place enregistrée.
+                          x={pl ? { ...x, exId: pl.exId, rest: pl.rest } : x}
                           sets={pl ? pl.sets : x.sets}
                           first={i === 0}
                           onOpen={() => setEdit({ dayId: raw.id, index: i })}
@@ -691,7 +693,7 @@ export default function ProgramPanel() {
       <Sheet
         visible={!!editItem}
         onClose={() => setEdit(null)}
-        title={editItem ? exName(editItem.exId) : ''}
+        title={editItem ? exName((editPlan || editItem).exId) : ''}
       >
         {editItem ? (
           <View style={{ paddingBottom: 12 }}>
