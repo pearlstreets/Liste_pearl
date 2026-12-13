@@ -1,0 +1,91 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ в неделю",
+        "propose": "Предложено для вашей семьи: {{montant}} (около 35 € на взрослого и 20 € на ребёнка)."
+      },
+      "fait": {
+        "repas_one": "Настройки применены: изменено блюд — {{count}}",
+        "repas_other": "Настройки применены: изменено блюд — {{count}}",
+        "repas_few": "Настройки применены: изменено блюд — {{count}}",
+        "repas_many": "Настройки применены: изменено блюд — {{count}}",
+        "repas": "Настройки применены: изменено блюд — {{count}}",
+        "aucun": "Настройки применены"
+      },
+      "effet": {
+        "repas_one": "Изменится блюд: {{count}}",
+        "repas_other": "Изменится блюд: {{count}}",
+        "repas_few": "Изменится блюд: {{count}}",
+        "repas_many": "Изменится блюд: {{count}}",
+        "repas": "Изменится блюд: {{count}}",
+        "aucun": "Блюда не изменятся",
+        "portions": "порции и покупки пересчитаны"
+      },
+      "appliquer": "Применить",
+      "toutRecomposer": "Пересобрать всю неделю",
+      "frigo": {
+        "retire": "{{nom}}: удалено",
+        "vide_one": "Удалено продуктов: {{count}}",
+        "vide_other": "Удалено продуктов: {{count}}",
+        "vide_few": "Удалено продуктов: {{count}}",
+        "vide_many": "Удалено продуктов: {{count}}",
+        "vide": "Удалено продуктов: {{count}}",
+        "semaine": "На этой неделе",
+        "toujours": "Всегда",
+        "retirer": "Удалить: {{nom}}",
+        "titre": "Мой холодильник и шкафы",
+        "toutVoir_one": "Показать все ({{count}})",
+        "toutVoir_other": "Показать все ({{count}})",
+        "toutVoir_few": "Показать все ({{count}})",
+        "toutVoir_many": "Показать все ({{count}})",
+        "toutVoir": "Показать все ({{count}})",
+        "ajouterEn": "Добавить на",
+        "rien": "Пока пусто. Добавьте то, что у вас уже есть: мы используем это в первую очередь.",
+        "toujoursN_one": "Всегда дома ({{count}})",
+        "toujoursN_other": "Всегда дома ({{count}})",
+        "toujoursN_few": "Всегда дома ({{count}})",
+        "toujoursN_many": "Всегда дома ({{count}})",
+        "toujoursN": "Всегда дома ({{count}})",
+        "toujoursAide": "Никогда не добавляются в покупки (соль, масло…).",
+        "semaineN_one": "На этой неделе ({{count}})",
+        "semaineN_other": "На этой неделе ({{count}})",
+        "semaineN_few": "На этой неделе ({{count}})",
+        "semaineN_many": "На этой неделе ({{count}})",
+        "semaineN": "На этой неделе ({{count}})",
+        "vider": "Удалить всё",
+        "semaineAide": "Используются в меню в первую очередь и не покупаются.",
+        "voirRecettes": "Рецепты с этими продуктами"
+      },
+      "courses": {
+        "toutCocher": "Отметить все",
+        "toutDecocher": "Снять все",
+        "total": "Примерно: {{montant}}",
+        "dejaLa_one": "Уже дома, не покупаем: {{count}}",
+        "dejaLa_other": "Уже дома, не покупаем: {{count}}",
+        "dejaLa_few": "Уже дома, не покупаем: {{count}}",
+        "dejaLa_many": "Уже дома, не покупаем: {{count}}",
+        "dejaLa": "Уже дома, не покупаем: {{count}}",
+        "monFrigo_one": "Мой холодильник и шкафы ({{count}})",
+        "monFrigo_other": "Мой холодильник и шкафы ({{count}})",
+        "monFrigo_few": "Мой холодильник и шкафы ({{count}})",
+        "monFrigo_many": "Мой холодильник и шкафы ({{count}})",
+        "monFrigo": "Мой холодильник и шкафы ({{count}})",
+        "noteFrigo": "{{nom}}: отмечено в «Моём холодильнике» (на этой неделе)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / порция",
+        "kcalMax": "≤ {{n}} ккал",
+        "protMin": "≥ {{n}} г белка",
+        "trierPar": "Сортировка",
+        "budgetNutrition": "Бюджет и питание",
+        "tri": {
+          "pertinence": "По релевантности",
+          "prix": "По цене",
+          "temps": "По времени",
+          "proteines": "По белку"
+        }
+      }
+    }
+  }
+}

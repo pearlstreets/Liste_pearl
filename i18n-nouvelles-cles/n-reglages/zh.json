@@ -1,0 +1,75 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€／周",
+        "propose": "为您家庭建议：{{montant}}（每位成人约35€，每个孩子约20€）。"
+      },
+      "fait": {
+        "repas_one": "设置已应用：{{count}}顿餐已更换",
+        "repas_other": "设置已应用：{{count}}顿餐已更换",
+        "repas": "设置已应用：{{count}}顿餐已更换",
+        "aucun": "设置已应用"
+      },
+      "effet": {
+        "repas_one": "将更换{{count}}顿餐",
+        "repas_other": "将更换{{count}}顿餐",
+        "repas": "将更换{{count}}顿餐",
+        "aucun": "没有餐会更换",
+        "portions": "份量和购物清单已重新计算"
+      },
+      "appliquer": "应用",
+      "toutRecomposer": "重新安排整周",
+      "frigo": {
+        "retire": "已移除{{nom}}",
+        "vide_one": "已移除{{count}}样食材",
+        "vide_other": "已移除{{count}}样食材",
+        "vide": "已移除{{count}}样食材",
+        "semaine": "本周",
+        "toujours": "常备",
+        "retirer": "移除{{nom}}",
+        "titre": "我的冰箱和橱柜",
+        "toutVoir_one": "查看全部（{{count}}）",
+        "toutVoir_other": "查看全部（{{count}}）",
+        "toutVoir": "查看全部（{{count}}）",
+        "ajouterEn": "添加为",
+        "rien": "暂时没有。添加您已有的食材：我们会优先使用。",
+        "toujoursN_one": "家中常备（{{count}}）",
+        "toujoursN_other": "家中常备（{{count}}）",
+        "toujoursN": "家中常备（{{count}}）",
+        "toujoursAide": "不会加入购物清单（盐、油等）。",
+        "semaineN_one": "本周（{{count}}）",
+        "semaineN_other": "本周（{{count}}）",
+        "semaineN": "本周（{{count}}）",
+        "vider": "全部移除",
+        "semaineAide": "菜单优先使用，不计入购物清单。",
+        "voirRecettes": "查看用这些食材的食谱"
+      },
+      "courses": {
+        "toutCocher": "全选",
+        "toutDecocher": "全不选",
+        "total": "预计总计：{{montant}}",
+        "dejaLa_one": "{{count}}样家里已有，不买",
+        "dejaLa_other": "{{count}}样家里已有，不买",
+        "dejaLa": "{{count}}样家里已有，不买",
+        "monFrigo_one": "我的冰箱和橱柜（{{count}}）",
+        "monFrigo_other": "我的冰箱和橱柜（{{count}}）",
+        "monFrigo": "我的冰箱和橱柜（{{count}}）",
+        "noteFrigo": "已将{{nom}}记入我的冰箱（本周）"
+      },
+      "filtres": {
+        "coutMax": "每份 ≤ {{montant}}",
+        "kcalMax": "≤ {{n}} 千卡",
+        "protMin": "蛋白质 ≥ {{n}} 克",
+        "trierPar": "排序",
+        "budgetNutrition": "预算与营养",
+        "tri": {
+          "pertinence": "相关度",
+          "prix": "价格",
+          "temps": "时间",
+          "proteines": "蛋白质"
+        }
+      }
+    }
+  }
+}

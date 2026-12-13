@@ -1,0 +1,75 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ per week",
+        "propose": "Suggested for your household: {{montant}} (about €35 per adult and €20 per child)."
+      },
+      "fait": {
+        "repas_one": "Settings applied: {{count}} meal changed",
+        "repas_other": "Settings applied: {{count}} meals changed",
+        "repas": "Settings applied: {{count}} meals changed",
+        "aucun": "Settings applied"
+      },
+      "effet": {
+        "repas_one": "{{count}} meal will change",
+        "repas_other": "{{count}} meals will change",
+        "repas": "{{count}} meals will change",
+        "aucun": "No meal changes",
+        "portions": "portions and shopping recalculated"
+      },
+      "appliquer": "Apply",
+      "toutRecomposer": "Rebuild the whole week",
+      "frigo": {
+        "retire": "{{nom}} removed",
+        "vide_one": "{{count}} item removed",
+        "vide_other": "{{count}} items removed",
+        "vide": "{{count}} items removed",
+        "semaine": "This week",
+        "toujours": "Always",
+        "retirer": "Remove {{nom}}",
+        "titre": "My fridge and cupboards",
+        "toutVoir_one": "See all ({{count}})",
+        "toutVoir_other": "See all ({{count}})",
+        "toutVoir": "See all ({{count}})",
+        "ajouterEn": "Add for",
+        "rien": "Nothing yet. Add what you already have: we use it first.",
+        "toujoursN_one": "Always at home ({{count}})",
+        "toujoursN_other": "Always at home ({{count}})",
+        "toujoursN": "Always at home ({{count}})",
+        "toujoursAide": "Never added to shopping (salt, oil…).",
+        "semaineN_one": "This week ({{count}})",
+        "semaineN_other": "This week ({{count}})",
+        "semaineN": "This week ({{count}})",
+        "vider": "Remove all",
+        "semaineAide": "Used first in your menus, left off your shopping.",
+        "voirRecettes": "See recipes with these items"
+      },
+      "courses": {
+        "toutCocher": "Select all",
+        "toutDecocher": "Deselect all",
+        "total": "Estimated total: {{montant}}",
+        "dejaLa_one": "{{count}} already at home, not bought",
+        "dejaLa_other": "{{count}} already at home, not bought",
+        "dejaLa": "{{count}} already at home, not bought",
+        "monFrigo_one": "My fridge and cupboards ({{count}})",
+        "monFrigo_other": "My fridge and cupboards ({{count}})",
+        "monFrigo": "My fridge and cupboards ({{count}})",
+        "noteFrigo": "{{nom}} added to My fridge (this week)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / serving",
+        "kcalMax": "≤ {{n}} kcal",
+        "protMin": "≥ {{n}} g protein",
+        "trierPar": "Sort by",
+        "budgetNutrition": "Budget and nutrition",
+        "tri": {
+          "pertinence": "Relevance",
+          "prix": "Price",
+          "temps": "Time",
+          "proteines": "Protein"
+        }
+      }
+    }
+  }
+}

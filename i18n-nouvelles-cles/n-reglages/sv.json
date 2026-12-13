@@ -1,0 +1,75 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ per vecka",
+        "propose": "Förslag för ert hushåll: {{montant}} (cirka 35 € per vuxen och 20 € per barn)."
+      },
+      "fait": {
+        "repas_one": "Inställningar tillämpade: {{count}} måltid ändrad",
+        "repas_other": "Inställningar tillämpade: {{count}} måltider ändrade",
+        "repas": "Inställningar tillämpade: {{count}} måltider ändrade",
+        "aucun": "Inställningar tillämpade"
+      },
+      "effet": {
+        "repas_one": "{{count}} måltid kommer att ändras",
+        "repas_other": "{{count}} måltider kommer att ändras",
+        "repas": "{{count}} måltider kommer att ändras",
+        "aucun": "Ingen måltid ändras",
+        "portions": "portioner och inköp räknas om"
+      },
+      "appliquer": "Tillämpa",
+      "toutRecomposer": "Gör om hela veckan",
+      "frigo": {
+        "retire": "{{nom}} borttagen",
+        "vide_one": "{{count}} livsmedel borttaget",
+        "vide_other": "{{count}} livsmedel borttagna",
+        "vide": "{{count}} livsmedel borttagna",
+        "semaine": "Den här veckan",
+        "toujours": "Alltid",
+        "retirer": "Ta bort {{nom}}",
+        "titre": "Mitt kylskåp och skafferi",
+        "toutVoir_one": "Visa alla ({{count}})",
+        "toutVoir_other": "Visa alla ({{count}})",
+        "toutVoir": "Visa alla ({{count}})",
+        "ajouterEn": "Lägg till för",
+        "rien": "Inget ännu. Lägg till det ni redan har: vi använder det först.",
+        "toujoursN_one": "Alltid hemma ({{count}})",
+        "toujoursN_other": "Alltid hemma ({{count}})",
+        "toujoursN": "Alltid hemma ({{count}})",
+        "toujoursAide": "Läggs aldrig till i inköpen (salt, olja…).",
+        "semaineN_one": "Den här veckan ({{count}})",
+        "semaineN_other": "Den här veckan ({{count}})",
+        "semaineN": "Den här veckan ({{count}})",
+        "vider": "Ta bort alla",
+        "semaineAide": "Används först i era menyer, köps inte.",
+        "voirRecettes": "Visa recept med dessa livsmedel"
+      },
+      "courses": {
+        "toutCocher": "Markera alla",
+        "toutDecocher": "Avmarkera alla",
+        "total": "Uppskattad summa: {{montant}}",
+        "dejaLa_one": "{{count}} redan hemma, köps inte",
+        "dejaLa_other": "{{count}} redan hemma, köps inte",
+        "dejaLa": "{{count}} redan hemma, köps inte",
+        "monFrigo_one": "Mitt kylskåp och skafferi ({{count}})",
+        "monFrigo_other": "Mitt kylskåp och skafferi ({{count}})",
+        "monFrigo": "Mitt kylskåp och skafferi ({{count}})",
+        "noteFrigo": "{{nom}} noterad i Mitt kylskåp (den här veckan)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / portion",
+        "kcalMax": "≤ {{n}} kcal",
+        "protMin": "≥ {{n}} g protein",
+        "trierPar": "Sortera efter",
+        "budgetNutrition": "Budget och näring",
+        "tri": {
+          "pertinence": "Relevans",
+          "prix": "Pris",
+          "temps": "Tid",
+          "proteines": "Protein"
+        }
+      }
+    }
+  }
+}

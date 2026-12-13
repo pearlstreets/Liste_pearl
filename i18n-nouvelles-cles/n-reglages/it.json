@@ -1,0 +1,83 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ a settimana",
+        "propose": "Proposto per la Sua famiglia: {{montant}} (circa 35 € per adulto e 20 € per bambino)."
+      },
+      "fait": {
+        "repas_one": "Impostazioni applicate: {{count}} pasto cambiato",
+        "repas_other": "Impostazioni applicate: {{count}} pasti cambiati",
+        "repas_many": "Impostazioni applicate: {{count}} pasti cambiati",
+        "repas": "Impostazioni applicate: {{count}} pasti cambiati",
+        "aucun": "Impostazioni applicate"
+      },
+      "effet": {
+        "repas_one": "Cambierà {{count}} pasto",
+        "repas_other": "Cambieranno {{count}} pasti",
+        "repas_many": "Cambieranno {{count}} pasti",
+        "repas": "Cambieranno {{count}} pasti",
+        "aucun": "Nessun pasto cambia",
+        "portions": "porzioni e spesa ricalcolate"
+      },
+      "appliquer": "Applica",
+      "toutRecomposer": "Ricomponga tutta la settimana",
+      "frigo": {
+        "retire": "{{nom}} rimosso",
+        "vide_one": "{{count}} alimento rimosso",
+        "vide_other": "{{count}} alimenti rimossi",
+        "vide_many": "{{count}} alimenti rimossi",
+        "vide": "{{count}} alimenti rimossi",
+        "semaine": "Questa settimana",
+        "toujours": "Sempre",
+        "retirer": "Rimuova {{nom}}",
+        "titre": "Il mio frigo e la dispensa",
+        "toutVoir_one": "Veda tutto ({{count}})",
+        "toutVoir_other": "Veda tutto ({{count}})",
+        "toutVoir_many": "Veda tutto ({{count}})",
+        "toutVoir": "Veda tutto ({{count}})",
+        "ajouterEn": "Aggiunga per",
+        "rien": "Ancora niente. Aggiunga ciò che ha già: lo usiamo per primo.",
+        "toujoursN_one": "Sempre in casa ({{count}})",
+        "toujoursN_other": "Sempre in casa ({{count}})",
+        "toujoursN_many": "Sempre in casa ({{count}})",
+        "toujoursN": "Sempre in casa ({{count}})",
+        "toujoursAide": "Mai aggiunti alla spesa (sale, olio…).",
+        "semaineN_one": "Questa settimana ({{count}})",
+        "semaineN_other": "Questa settimana ({{count}})",
+        "semaineN_many": "Questa settimana ({{count}})",
+        "semaineN": "Questa settimana ({{count}})",
+        "vider": "Rimuova tutto",
+        "semaineAide": "Usati per primi nei Suoi menu, esclusi dalla spesa.",
+        "voirRecettes": "Veda le ricette con questi alimenti"
+      },
+      "courses": {
+        "toutCocher": "Selezioni tutto",
+        "toutDecocher": "Deselezioni tutto",
+        "total": "Totale stimato: {{montant}}",
+        "dejaLa_one": "{{count}} già in casa, non acquistato",
+        "dejaLa_other": "{{count}} già in casa, non acquistati",
+        "dejaLa_many": "{{count}} già in casa, non acquistati",
+        "dejaLa": "{{count}} già in casa, non acquistati",
+        "monFrigo_one": "Il mio frigo e la dispensa ({{count}})",
+        "monFrigo_other": "Il mio frigo e la dispensa ({{count}})",
+        "monFrigo_many": "Il mio frigo e la dispensa ({{count}})",
+        "monFrigo": "Il mio frigo e la dispensa ({{count}})",
+        "noteFrigo": "{{nom}} segnato nel Mio frigo (questa settimana)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / porzione",
+        "kcalMax": "≤ {{n}} kcal",
+        "protMin": "≥ {{n}} g proteine",
+        "trierPar": "Ordini per",
+        "budgetNutrition": "Budget e nutrizione",
+        "tri": {
+          "pertinence": "Pertinenza",
+          "prix": "Prezzo",
+          "temps": "Tempo",
+          "proteines": "Proteine"
+        }
+      }
+    }
+  }
+}
