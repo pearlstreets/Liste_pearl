@@ -1,0 +1,39 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "Что у меня уже есть",
+      "vide": "Добавьте то, что у вас уже есть: мы используем это в первую очередь",
+      "ajouter": "Добавить",
+      "modifier": "Изменить",
+      "sous": "Блюда с этими продуктами идут первыми, и продукты не добавляются в покупки.",
+      "aucun": "Продукты не найдены.",
+      "chezVous_one": "Дома ({{count}})",
+      "chezVous_few": "Дома ({{count}})",
+      "chezVous_many": "Дома ({{count}})",
+      "chezVous_other": "Дома ({{count}})",
+      "chezVous": "Дома ({{count}})",
+      "duMenu": "В ваших меню на неделю",
+      "frequents": "Часто есть дома",
+      "termine": "Готово",
+      "recomposer": "Пересобрать неделю с этими продуктами",
+      "aAcheter_one": "Купить ({{count}})",
+      "aAcheter_few": "Купить ({{count}})",
+      "aAcheter_many": "Купить ({{count}})",
+      "aAcheter_other": "Купить ({{count}})",
+      "aAcheter": "Купить ({{count}})",
+      "rienAAcheter": "У вас уже есть всё необходимое для этих меню.",
+      "dejaChezVous_one": "Уже дома ({{count}})",
+      "dejaChezVous_few": "Уже дома ({{count}})",
+      "dejaChezVous_many": "Уже дома ({{count}})",
+      "dejaChezVous_other": "Уже дома ({{count}})",
+      "dejaChezVous": "Уже дома ({{count}})",
+      "dejaLa": "Уже дома",
+      "ajouterN_one": "Добавить {{count}} товар в мой список",
+      "ajouterN_few": "Добавить {{count}} товара в мой список",
+      "ajouterN_many": "Добавить {{count}} товаров в мой список",
+      "ajouterN_other": "Добавить {{count}} товара в мой список",
+      "ajouterN": "Добавить {{count}} товара в мой список",
+      "utilise": "Используется: {{noms}} (уже дома)"
+    }
+  }
+}

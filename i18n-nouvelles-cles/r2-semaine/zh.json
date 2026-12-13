@@ -1,0 +1,27 @@
+{
+  "menus": {
+    "chezVous": {
+      "titre": "我已有的食材",
+      "vide": "添加您已有的食材：我们会优先使用",
+      "ajouter": "添加",
+      "modifier": "修改",
+      "sous": "使用这些食材的菜品会优先推荐，且不会加入您的购物清单。",
+      "aucun": "未找到食材。",
+      "chezVous_other": "家中已有（{{count}}）",
+      "chezVous": "家中已有（{{count}}）",
+      "duMenu": "本周菜单中的食材",
+      "frequents": "家中常备",
+      "termine": "完成",
+      "recomposer": "用这些食材重新安排本周",
+      "aAcheter_other": "需购买（{{count}}）",
+      "aAcheter": "需购买（{{count}}）",
+      "rienAAcheter": "这些菜单所需的食材您都已备齐。",
+      "dejaChezVous_other": "家中已有（{{count}}）",
+      "dejaChezVous": "家中已有（{{count}}）",
+      "dejaLa": "家中已有",
+      "ajouterN_other": "将 {{count}} 件商品加入我的清单",
+      "ajouterN": "将 {{count}} 件商品加入我的清单",
+      "utilise": "使用：{{noms}}（家中已有）"
+    }
+  }
+}

@@ -104,6 +104,7 @@ function MealCard({
   guestsText,
   priceLevel,
   mainText,
+  chezVousText,
   onMore,
   style,
 }) {
@@ -213,7 +214,16 @@ function MealCard({
               {left ? t('week.alreadyCooked') : isolerPrix(priceText, i18n && i18n.language)}
             </Text>
           ) : null}
-          {mainText ? (
+          {/* Aliments déjà chez vous utilisés par le plat : remplace la ligne des ingrédients principaux
+              (même hauteur, la carte ne grandit pas). */}
+          {chezVousText ? (
+            <View style={s.chezVous}>
+              <Ionicons name="checkmark-circle" size={13} color={T.brandDark} />
+              <Text style={s.chezVousTxt} numberOfLines={1}>
+                {chezVousText}
+              </Text>
+            </View>
+          ) : mainText ? (
             <Text style={s.mainIng} numberOfLines={1}>
               {mainText}
             </Text>
@@ -373,6 +383,8 @@ const s = creerStyles(() => ({
   euros: { flexShrink: 0, fontVariant: ['tabular-nums'], fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
   priceLine: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
   mainIng: { fontSize: 13, color: T.faint, marginTop: 3 },
+  chezVous: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
+  chezVousTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: T.brandDark, marginLeft: 4 },
   roundAct: {
     width: TAILLES.boutonPetit,
     height: TAILLES.boutonPetit,
