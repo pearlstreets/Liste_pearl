@@ -1,5 +1,5 @@
 // Feuille du bas des barres « Demander » : fond blanc, coins arrondis, jamais sous la barre système (Android).
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   View,
@@ -7,6 +7,7 @@ import {
   Modal,
   Platform,
   KeyboardAvoidingView,
+  Keyboard,
   Pressable,
   ScrollView,
   TouchableOpacity,
@@ -20,6 +21,7 @@ import { MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
+import useKeyboardLift from '../useKeyboardLift';
 
 // clavier : la feuille remonte au-dessus du clavier (feuilles avec champs de saisie).
 // titreCentre : titre centré sur la largeur de la feuille (un vide à gauche fait le pendant de la croix).
@@ -28,11 +30,33 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
   const t = useT();
   // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
   const glisser = useGlisserPourFermer(onClose);
+  // Android : recouvrement mesuré (0 si la fenêtre se redimensionne déjà), jamais de décalage doublé.
+  const racine = useRef(null);
+  const leveeClavier = useKeyboardLift(racine, !!clavier && Platform.OS === 'android');
+  // Clavier ouvert : il couvre déjà la barre du bas, la feuille ne garde que sa marge intérieure.
+  const [clavierOuvert, setClavierOuvert] = useState(false);
+  useEffect(() => {
+    if (!clavier) {
+      setClavierOuvert(false);
+      return undefined;
+    }
+    const ios = Platform.OS === 'ios';
+    const ouvre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () =>
+      setClavierOuvert(true)
+    );
+    const ferme = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () =>
+      setClavierOuvert(false)
+    );
+    return () => {
+      ouvre.remove();
+      ferme.remove();
+    };
+  }, [clavier]);
   const feuille = (
     <Animated.View
       style={[
         s.sheet,
-        { paddingBottom: Math.max(16, insets.bottom + 8) },
+        { paddingBottom: clavierOuvert ? 16 : Math.max(16, insets.bottom + 8) },
         clavier && { maxHeight: undefined, flexShrink: 1 },
         glisser.style,
       ]}
@@ -75,7 +99,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={[s.wrap, { paddingTop: insets.top + 8 }]}>
+      <View ref={racine} style={[s.wrap, { paddingTop: insets.top + 8, paddingBottom: leveeClavier }]}>
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={onClose}
@@ -84,7 +108,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
         />
         {clavier ? (
           <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             style={s.clavier}
           >
             {feuille}
