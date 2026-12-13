@@ -1,6 +1,6 @@
 // Lignes de résultats côté Muscu : Voir, Ajouter au programme, Remplacer dans le programme, séance proposée.
 // Le programme n'est jamais modifié sans confirmation. Commandes rapides : « Appliquer » puis « Annuler ».
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
@@ -9,6 +9,7 @@ import Bouton from './Bouton';
 import { useMuscu } from '../muscu/MuscuContext';
 import useT from '../useT';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { creerAnnulationFermeture } from '../../../lib/menus/muscuAnnulerFermeture';
 import {
   addToProgram,
   editInProgram,
@@ -40,14 +41,14 @@ export const UNDO_CMD = {
 /**
  * Commande rapide (« séance de 45 min »…) : « Appliquer », puis « Fait » et « Annuler » (tout est rendu tel
  * quel : fiche et programme d'avant). Rien n'est changé sans l'appui. Après « Appliquer », l'annulation
- * reste offerte par le bandeau de l'écran Muscu quand la feuille est fermée (une seule annulation possible,
- * qu'elle vienne de la carte ou du bandeau).
+ * est gardée (annulation) et offerte par le bandeau de l'écran Muscu à la fermeture de la feuille, pour 8 s
+ * (une seule annulation possible, qu'elle vienne de la carte ou du bandeau).
  */
-function CarteCommande({ cmd, cle, marquerFait }) {
+function CarteCommande({ cmd, cle, marquerFait, annulation }) {
   const t = useT();
   const mu = useMuscu();
   const [etat, setEtat] = useState(null); // null | { undo } | 'rien' | 'annule'
-  const bandeau = useRef(null); // annulation offerte au bandeau de l'écran Muscu
+  const bandeau = useRef(null); // annulation gardée pour le bandeau de l'écran Muscu
   if (!cmd || !CMD_FR[cmd.type]) return null;
   const liste = (cmd.type === 'materiel' ? cmd.equip || [] : cmd.muscles || [])
     .map((x) => {
@@ -92,12 +93,7 @@ function CarteCommande({ cmd, cle, marquerFait }) {
     setEtat({ undo: undoUneFois });
     if (marquerFait) marquerFait(cle);
     bandeau.current = depuisBandeau;
-    try {
-      if (typeof mu.offerUndo === 'function')
-        mu.offerUndo(UNDO_CMD[cmd.type], depuisBandeau, { n: cmd.min, liste });
-    } catch {
-      // pas de bandeau : la carte garde son « Annuler »
-    }
+    if (annulation) annulation.garder(UNDO_CMD[cmd.type], depuisBandeau, { n: cmd.min, liste });
   };
   const annuler = () => {
     try {
@@ -105,13 +101,8 @@ function CarteCommande({ cmd, cle, marquerFait }) {
     } catch {
       // rien n'a changé
     }
-    try {
-      // Retire le bandeau seulement s'il porte encore cette commande (pas un changement plus récent).
-      if (mu.undo && mu.undo.run === bandeau.current && typeof mu.clearUndo === 'function')
-        mu.clearUndo();
-    } catch {
-      // bandeau déjà parti
-    }
+    // Annulée ici : rien à offrir au bandeau à la fermeture.
+    if (annulation) annulation.oublier(bandeau.current);
     setEtat('annule');
     if (marquerFait) marquerFait(cle, false);
   };
@@ -146,6 +137,15 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
   const t = useT();
   const mu = useMuscu();
   const occupe = useRef(false);
+  // Annulation de la dernière commande appliquée, offerte au bandeau quand la feuille se ferme (démontage).
+  const annulation = useRef(null);
+  if (!annulation.current) annulation.current = creerAnnulationFermeture();
+  const offrirRef = useRef(null);
+  offrirRef.current = mu && mu.offerUndo;
+  useEffect(() => {
+    const a = annulation.current;
+    return () => a.offrir(offrirRef.current);
+  }, []);
   const [choix, setChoix] = useState(null); // { cle, exercices:[{exerciceId, series, reps}] }
   const program = mu && mu.program;
   const jours = (program && program.days) || [];
@@ -265,7 +265,13 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
       {actions.map((a, k) => {
         if (a.type === 'commande')
           return (
-            <CarteCommande key={`commande-${k}`} cmd={a.cmd} cle={`commande-${k}`} marquerFait={marquerFait} />
+            <CarteCommande
+              key={`commande-${k}`}
+              cmd={a.cmd}
+              cle={`commande-${k}`}
+              marquerFait={marquerFait}
+              annulation={annulation.current}
+            />
           );
         if (a.type === 'seance') {
           const liste = a.exercices.filter((x) => exerciseById(x.exerciceId));
