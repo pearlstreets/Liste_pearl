@@ -26,6 +26,7 @@ import { MARCHE, RAYON } from '../ui/marche';
 import { Chip, Field, PrimaryButton, GhostButton, RoundIcon, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import useT from './useT';
+import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
@@ -41,8 +42,11 @@ const IMPORT_MSG = {
 export default function RecipeEditScreen({ id, onClose }) {
   const t = useT();
   const m = useMenus();
-  // La page commence sous la barre d'état (insets.top) : décalage à donner au calcul du clavier.
+  // iOS : la page commence sous la barre d'état (insets.top), décalage à donner au calcul du clavier.
   const insets = useSafeAreaInsets();
+  // Android : recouvrement mesuré (0 si la fenêtre se redimensionne déjà), jamais de décalage doublé.
+  const racine = useRef(null);
+  const leveeClavier = useKeyboardLift(racine, Platform.OS === 'android');
   const existing = id ? m.recipeById.get(id) : null;
   const tr = (k, o) => t(`myRecipes.${k}`, o);
   const [draft, setDraft] = useState(() =>
@@ -123,98 +127,164 @@ export default function RecipeEditScreen({ id, onClose }) {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: T.bg }}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={insets.top}
-    >
-      <View style={s.head}>
-        <RoundIcon name="chevron-back" onPress={close} label={t('common.back')} />
-        <Text style={s.title} numberOfLines={1}>
-          {tr(id ? 'editTitle' : 'newTitle')}
-        </Text>
-      </View>
-      <ScrollView
-        contentContainerStyle={s.body}
-        keyboardShouldPersistTaps="handled"
-        // Étapes sur plusieurs lignes (pas de touche OK) : glisser vers le bas ferme le clavier.
-        keyboardDismissMode="interactive"
-        showsVerticalScrollIndicator={false}
+    <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
+      <KeyboardAvoidingView
+        style={{ flex: 1, backgroundColor: T.bg }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? insets.top : 0}
       >
-        {id ? null : (
-          <View style={s.box}>
-            <Text style={[s.label, { marginTop: 0 }]}>{tr('importLabel')}</Text>
-            <Field
-              value={url}
-              onChangeText={setUrl}
-              placeholder={tr('importPlaceholder')}
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="url"
-              returnKeyType="go"
-              onSubmitEditing={doImport}
-              style={s.field}
-            />
-            <PrimaryButton
-              soft
-              icon="download-outline"
-              label={tr('importBtn')}
-              loading={importing}
-              disabled={!url.trim()}
-              onPress={doImport}
-              style={[s.btn, { marginTop: 12 }]}
-            />
-            {importMsg ? (
-              <TexteEquilibre style={[s.msg, !importMsg.ok && { color: T.danger }]}>{importMsg.text}</TexteEquilibre>
-            ) : null}
-          </View>
-        )}
-
-        <Text style={s.label}>{tr('title')}</Text>
-        <Field
-          value={draft.title}
-          onChangeText={(v) => patch({ title: v })}
-          placeholder={tr('titlePlaceholder')}
-          maxLength={120}
-          style={s.field}
-        />
-        {errors.includes('title') ? <TexteEquilibre style={s.err}>{tr('errTitle')}</TexteEquilibre> : null}
-
-        <View style={s.line}>
-          <Text style={s.inlineLabel}>{tr('servings')}</Text>
-          <Stepper
-            value={draft.servings}
-            min={1}
-            max={24}
-            onChange={(v) => patch({ servings: v })}
-            label={tr('servings')}
-          />
+        <View style={s.head}>
+          <RoundIcon name="chevron-back" onPress={close} label={t('common.back')} />
+          <Text style={s.title} numberOfLines={1}>
+            {tr(id ? 'editTitle' : 'newTitle')}
+          </Text>
         </View>
-        <View style={s.line}>
-          <Text style={s.inlineLabel}>{tr('time')}</Text>
-          <Stepper
-            value={draft.timeMin}
-            min={5}
-            max={480}
-            step={5}
-            onChange={(v) => patch({ timeMin: v })}
-            label={tr('time')}
-          />
-        </View>
-
-        <Text style={s.label}>{tr('ingredients')}</Text>
-        {draft.ingredients.map((ing, i) => (
-          <View key={i} style={s.ingBox}>
-            <View style={s.rowCenter}>
+        <ScrollView
+          contentContainerStyle={s.body}
+          keyboardShouldPersistTaps="handled"
+          // Étapes sur plusieurs lignes (pas de touche OK) : glisser vers le bas ferme le clavier.
+          keyboardDismissMode="interactive"
+          showsVerticalScrollIndicator={false}
+        >
+          {id ? null : (
+            <View style={s.box}>
+              <Text style={[s.label, { marginTop: 0 }]}>{tr('importLabel')}</Text>
               <Field
-                value={ing.name}
-                onChangeText={(v) => setIngredient(i, { name: v })}
-                placeholder={tr('ingName')}
-                maxLength={80}
-                style={[s.field, { flex: 1 }]}
+                value={url}
+                onChangeText={setUrl}
+                placeholder={tr('importPlaceholder')}
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType="url"
+                returnKeyType="go"
+                onSubmitEditing={doImport}
+                style={s.field}
+              />
+              <PrimaryButton
+                soft
+                icon="download-outline"
+                label={tr('importBtn')}
+                loading={importing}
+                disabled={!url.trim()}
+                onPress={doImport}
+                style={[s.btn, { marginTop: 12 }]}
+              />
+              {importMsg ? (
+                <TexteEquilibre style={[s.msg, !importMsg.ok && { color: T.danger }]}>
+                  {importMsg.text}
+                </TexteEquilibre>
+              ) : null}
+            </View>
+          )}
+
+          <Text style={s.label}>{tr('title')}</Text>
+          <Field
+            value={draft.title}
+            onChangeText={(v) => patch({ title: v })}
+            placeholder={tr('titlePlaceholder')}
+            maxLength={120}
+            style={s.field}
+          />
+          {errors.includes('title') ? (
+            <TexteEquilibre style={s.err}>{tr('errTitle')}</TexteEquilibre>
+          ) : null}
+
+          <View style={s.line}>
+            <Text style={s.inlineLabel}>{tr('servings')}</Text>
+            <Stepper
+              value={draft.servings}
+              min={1}
+              max={24}
+              onChange={(v) => patch({ servings: v })}
+              label={tr('servings')}
+            />
+          </View>
+          <View style={s.line}>
+            <Text style={s.inlineLabel}>{tr('time')}</Text>
+            <Stepper
+              value={draft.timeMin}
+              min={5}
+              max={480}
+              step={5}
+              onChange={(v) => patch({ timeMin: v })}
+              label={tr('time')}
+            />
+          </View>
+
+          <Text style={s.label}>{tr('ingredients')}</Text>
+          {draft.ingredients.map((ing, i) => (
+            <View key={i} style={s.ingBox}>
+              <View style={s.rowCenter}>
+                <Field
+                  value={ing.name}
+                  onChangeText={(v) => setIngredient(i, { name: v })}
+                  placeholder={tr('ingName')}
+                  maxLength={80}
+                  style={[s.field, { flex: 1 }]}
+                />
+                <TouchableOpacity
+                  onPress={() =>
+                    patch({ ingredients: draft.ingredients.filter((_, j) => j !== i) })
+                  }
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  style={s.remove}
+                  accessibilityRole="button"
+                  accessibilityLabel={tr('remove')}
+                >
+                  <Ionicons name="close-circle-outline" size={24} color={T.faint} />
+                </TouchableOpacity>
+              </View>
+              <View style={[s.rowCenter, { marginTop: 8 }]}>
+                <Field
+                  value={ing.qty}
+                  onChangeText={(v) => setIngredient(i, { qty: v })}
+                  placeholder={tr('ingQty')}
+                  keyboardType="decimal-pad"
+                  style={[s.field, s.qty]}
+                />
+                <ScrollView
+                  horizontal
+                  keyboardShouldPersistTaps="handled"
+                  showsHorizontalScrollIndicator={false}
+                  style={{ flex: 1, marginLeft: 8 }}
+                >
+                  {UNITS.map((u) => (
+                    <View key={u} style={{ marginRight: 8 }}>
+                      <Chip
+                        small
+                        label={unitLabel(u)}
+                        on={ing.unit === u}
+                        onPress={() => setIngredient(i, { unit: u })}
+                      />
+                    </View>
+                  ))}
+                </ScrollView>
+              </View>
+            </View>
+          ))}
+          {errors.includes('ingredients') ? (
+            <TexteEquilibre style={s.err}>{tr('errIngredients')}</TexteEquilibre>
+          ) : null}
+          <GhostButton
+            icon="add"
+            label={tr('addIngredient')}
+            onPress={() =>
+              patch({ ingredients: [...draft.ingredients, { name: '', qty: '', unit: 'g' }] })
+            }
+          />
+
+          <Text style={s.label}>{tr('steps')}</Text>
+          {draft.steps.map((st, i) => (
+            <View key={i} style={[s.rowCenter, { marginBottom: 8 }]}>
+              <Field
+                value={st}
+                onChangeText={(v) => setStep(i, v)}
+                placeholder={tr('stepPlaceholder')}
+                multiline
+                style={{ flex: 1, minHeight: 64, textAlignVertical: 'top' }}
               />
               <TouchableOpacity
-                onPress={() => patch({ ingredients: draft.ingredients.filter((_, j) => j !== i) })}
+                onPress={() => patch({ steps: draft.steps.filter((_, j) => j !== i) })}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 style={s.remove}
                 accessibilityRole="button"
@@ -223,99 +293,43 @@ export default function RecipeEditScreen({ id, onClose }) {
                 <Ionicons name="close-circle-outline" size={24} color={T.faint} />
               </TouchableOpacity>
             </View>
-            <View style={[s.rowCenter, { marginTop: 8 }]}>
-              <Field
-                value={ing.qty}
-                onChangeText={(v) => setIngredient(i, { qty: v })}
-                placeholder={tr('ingQty')}
-                keyboardType="decimal-pad"
-                style={[s.field, s.qty]}
-              />
-              <ScrollView
-                horizontal
-                keyboardShouldPersistTaps="handled"
-                showsHorizontalScrollIndicator={false}
-                style={{ flex: 1, marginLeft: 8 }}
-              >
-                {UNITS.map((u) => (
-                  <View key={u} style={{ marginRight: 8 }}>
-                    <Chip
-                      small
-                      label={unitLabel(u)}
-                      on={ing.unit === u}
-                      onPress={() => setIngredient(i, { unit: u })}
-                    />
-                  </View>
-                ))}
-              </ScrollView>
-            </View>
-          </View>
-        ))}
-        {errors.includes('ingredients') ? <TexteEquilibre style={s.err}>{tr('errIngredients')}</TexteEquilibre> : null}
-        <GhostButton
-          icon="add"
-          label={tr('addIngredient')}
-          onPress={() =>
-            patch({ ingredients: [...draft.ingredients, { name: '', qty: '', unit: 'g' }] })
-          }
-        />
-
-        <Text style={s.label}>{tr('steps')}</Text>
-        {draft.steps.map((st, i) => (
-          <View key={i} style={[s.rowCenter, { marginBottom: 8 }]}>
-            <Field
-              value={st}
-              onChangeText={(v) => setStep(i, v)}
-              placeholder={tr('stepPlaceholder')}
-              multiline
-              style={{ flex: 1, minHeight: 64, textAlignVertical: 'top' }}
-            />
-            <TouchableOpacity
-              onPress={() => patch({ steps: draft.steps.filter((_, j) => j !== i) })}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              style={s.remove}
-              accessibilityRole="button"
-              accessibilityLabel={tr('remove')}
-            >
-              <Ionicons name="close-circle-outline" size={24} color={T.faint} />
-            </TouchableOpacity>
-          </View>
-        ))}
-        <GhostButton
-          icon="add"
-          label={tr('addStep')}
-          onPress={() => patch({ steps: [...draft.steps, ''] })}
-        />
-
-        <Text style={s.label}>{tr('photo')}</Text>
-        {photoUri ? (
-          <Image source={{ uri: photoUri }} style={s.photo} resizeMode="cover" />
-        ) : null}
-        <GhostButton
-          icon="image-outline"
-          label={tr(photoUri ? 'changePhoto' : 'addPhoto')}
-          onPress={choosePhoto}
-        />
-        {photoUri ? (
+          ))}
           <GhostButton
-            danger
-            icon="trash-outline"
-            label={tr('removePhoto')}
-            onPress={() => patch({ photoTemp: null, photoFile: null, photoUrl: null })}
+            icon="add"
+            label={tr('addStep')}
+            onPress={() => patch({ steps: [...draft.steps, ''] })}
           />
-        ) : null}
-      </ScrollView>
-      <View style={s.bar}>
-        {saveError ? <TexteEquilibre style={s.err}>{saveError}</TexteEquilibre> : null}
-        <PrimaryButton
-          icon="checkmark"
-          label={tr('save')}
-          loading={saving}
-          onPress={save}
-          style={[s.btn, s.btnNoir]}
-        />
-      </View>
-    </KeyboardAvoidingView>
+
+          <Text style={s.label}>{tr('photo')}</Text>
+          {photoUri ? (
+            <Image source={{ uri: photoUri }} style={s.photo} resizeMode="cover" />
+          ) : null}
+          <GhostButton
+            icon="image-outline"
+            label={tr(photoUri ? 'changePhoto' : 'addPhoto')}
+            onPress={choosePhoto}
+          />
+          {photoUri ? (
+            <GhostButton
+              danger
+              icon="trash-outline"
+              label={tr('removePhoto')}
+              onPress={() => patch({ photoTemp: null, photoFile: null, photoUrl: null })}
+            />
+          ) : null}
+        </ScrollView>
+        <View style={s.bar}>
+          {saveError ? <TexteEquilibre style={s.err}>{saveError}</TexteEquilibre> : null}
+          <PrimaryButton
+            icon="checkmark"
+            label={tr('save')}
+            loading={saving}
+            onPress={save}
+            style={[s.btn, s.btnNoir]}
+          />
+        </View>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -329,7 +343,7 @@ const s = creerStyles(() => ({
   title: {
     flex: 1,
     marginLeft: 12,
-    
+
     fontSize: 21,
     fontWeight: '700',
     color: T.ink,
@@ -349,7 +363,13 @@ const s = creerStyles(() => ({
   rowCenter: { flexDirection: 'row', alignItems: 'center' },
   remove: { marginLeft: 8 },
   qty: { width: 96 },
-  photo: { width: '100%', height: 180, borderRadius: 16, backgroundColor: T.subtle, marginBottom: 8 },
+  photo: {
+    width: '100%',
+    height: 180,
+    borderRadius: 16,
+    backgroundColor: T.subtle,
+    marginBottom: 8,
+  },
   bar: {
     paddingHorizontal: TAILLES.marge,
     paddingVertical: 12,
