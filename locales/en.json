@@ -250,6 +250,7 @@
     "addComment": "Add a comment",
     "parcourirRayons": "Browse aisles",
     "openUntil": "Open · closes at {{time}}",
+    "openUntilMidnight": "Open until midnight",
     "openNow": "Open",
     "closedUntil": "Closed · opens at {{time}}",
     "closed": "Closed",

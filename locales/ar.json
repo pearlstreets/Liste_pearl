@@ -253,6 +253,7 @@
     "addComment": "إضافة تعليق",
     "parcourirRayons": "تصفح الأقسام",
     "openUntil": "مفتوح · يغلق الساعة {{time}}",
+    "openUntilMidnight": "مفتوح حتى منتصف الليل",
     "openNow": "مفتوح",
     "closedUntil": "مغلق · يفتح الساعة {{time}}",
     "closed": "مغلق",

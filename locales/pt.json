@@ -250,6 +250,7 @@
     "addComment": "Adicionar um comentário",
     "parcourirRayons": "Explorar as secções",
     "openUntil": "Aberto · fecha às {{time}}",
+    "openUntilMidnight": "Aberto até à meia-noite",
     "openNow": "Aberto",
     "closedUntil": "Fechado · abre às {{time}}",
     "closed": "Fechado",

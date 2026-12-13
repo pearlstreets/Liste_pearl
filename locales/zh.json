@@ -250,6 +250,7 @@
     "addComment": "添加备注",
     "parcourirRayons": "浏览货架",
     "openUntil": "营业中 · {{time}}打烊",
+    "openUntilMidnight": "营业至午夜",
     "openNow": "营业中",
     "closedUntil": "已打烊 · {{time}}开门",
     "closed": "已打烊",

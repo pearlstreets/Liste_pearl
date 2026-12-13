@@ -250,6 +250,7 @@
     "addComment": "Voeg een opmerking toe",
     "parcourirRayons": "Afdelingen bekijken",
     "openUntil": "Open · sluit om {{time}}",
+    "openUntilMidnight": "Open tot middernacht",
     "openNow": "Open",
     "closedUntil": "Gesloten · opent om {{time}}",
     "closed": "Gesloten",

@@ -16,7 +16,8 @@ export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr' 
 
   let libOuverture = null;
   if (etat) {
-    if (etat.ouvert) libOuverture = etat.heure ? t('shops.openUntil', { time: etat.heure, defaultValue: 'Ouvert · ferme à {{time}}' }) : t('shops.openNow', 'Ouvert');
+    if (etat.ouvert && etat.minuit) libOuverture = t('shops.openUntilMidnight', "Ouvert jusqu'à minuit");
+    else if (etat.ouvert) libOuverture = etat.heure ? t('shops.openUntil', { time: etat.heure, defaultValue: 'Ouvert · ferme à {{time}}' }) : t('shops.openNow', 'Ouvert');
     else libOuverture = etat.heure ? t('shops.closedUntil', { time: etat.heure, defaultValue: 'Fermé · ouvre à {{time}}' }) : t('shops.closed', 'Fermé');
   }
   const libDistance = dist ? (dist.unite === 'm' ? t('shops.distanceM', { value: dist.valeur, defaultValue: '{{value}} m' }) : t('shops.distanceKm', { value: dist.valeur, defaultValue: '{{value}} km' })) : null;

@@ -250,6 +250,7 @@
     "addComment": "コメントを追加",
     "parcourirRayons": "売り場を見る",
     "openUntil": "営業中 · {{time}}に閉店",
+    "openUntilMidnight": "深夜0時まで営業",
     "openNow": "営業中",
     "closedUntil": "閉店 · {{time}}に開店",
     "closed": "閉店",

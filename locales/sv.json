@@ -250,6 +250,7 @@
     "addComment": "Lägg till en kommentar",
     "parcourirRayons": "Bläddra bland avdelningar",
     "openUntil": "Öppet · stänger {{time}}",
+    "openUntilMidnight": "Öppet till midnatt",
     "openNow": "Öppet",
     "closedUntil": "Stängt · öppnar {{time}}",
     "closed": "Stängt",

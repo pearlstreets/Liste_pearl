@@ -251,6 +251,7 @@
     "addComment": "Добавить комментарий",
     "parcourirRayons": "Смотреть отделы",
     "openUntil": "Открыто · закроется в {{time}}",
+    "openUntilMidnight": "Открыто до полуночи",
     "openNow": "Открыто",
     "closedUntil": "Закрыто · откроется в {{time}}",
     "closed": "Закрыто",

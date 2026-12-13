@@ -250,6 +250,7 @@
     "addComment": "Kommentar hinzufügen",
     "parcourirRayons": "Regale durchstöbern",
     "openUntil": "Geöffnet · schließt um {{time}}",
+    "openUntilMidnight": "Geöffnet bis Mitternacht",
     "openNow": "Geöffnet",
     "closedUntil": "Geschlossen · öffnet um {{time}}",
     "closed": "Geschlossen",
