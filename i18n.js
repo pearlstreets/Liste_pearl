@@ -4,34 +4,41 @@ import * as Localization from 'expo-localization';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { I18nManager, DevSettings } from 'react-native';
 import { appliquerSensEcriture } from './lib/sensEcriture';
-import en from './locales/en.json';
-import fr from './locales/fr.json';
-import es from './locales/es.json';
-import zh from './locales/zh.json';
-import ar from './locales/ar.json';
-import de from './locales/de.json';
-import nl from './locales/nl.json';
-import it from './locales/it.json';
-import pt from './locales/pt.json';
-import ja from './locales/ja.json';
-import th from './locales/th.json';
-import sv from './locales/sv.json';
-import ru from './locales/ru.json';
 
-const resources = {
-  fr: { translation: fr },
-  en: { translation: en },
-  es: { translation: es },
-  zh: { translation: zh },
-  ar: { translation: ar },
-  de: { translation: de },
-  nl: { translation: nl },
-  it: { translation: it },
-  pt: { translation: pt },
-  ja: { translation: ja },
-  th: { translation: th },
-  sv: { translation: sv },
-  ru: { translation: ru },
+// Textes chargés à la demande (13 fichiers d'environ 200 Ko) : au démarrage,
+// seulement la langue courante et l'anglais (langue de secours), les autres
+// au changement de langue (Profil > Langue), sans attente (lecture synchrone).
+const CHARGEURS = {
+  fr: () => require('./locales/fr.json'),
+  en: () => require('./locales/en.json'),
+  es: () => require('./locales/es.json'),
+  zh: () => require('./locales/zh.json'),
+  ar: () => require('./locales/ar.json'),
+  de: () => require('./locales/de.json'),
+  nl: () => require('./locales/nl.json'),
+  it: () => require('./locales/it.json'),
+  pt: () => require('./locales/pt.json'),
+  ja: () => require('./locales/ja.json'),
+  th: () => require('./locales/th.json'),
+  sv: () => require('./locales/sv.json'),
+  ru: () => require('./locales/ru.json'),
+};
+
+const chargeurTextes = {
+  type: 'backend',
+  init() {},
+  read(langue, _espace, rendre) {
+    const charger = CHARGEURS[langue];
+    if (!charger) {
+      rendre(null, {});
+      return;
+    }
+    try {
+      rendre(null, charger());
+    } catch (e) {
+      rendre(e, false);
+    }
+  },
 };
 
 // Pluriels (« 1 produit », « 3 منتجات », « 5 товаров ») : i18next choisit la forme avec
@@ -139,15 +146,17 @@ export function installerPluralRulesDeSecours(global = globalThis) {
 installerPluralRulesDeSecours();
 
 // Get the device locale safely and map to a supported language
-const SUPPORTED_LANGUAGES = Object.keys(resources); // ['fr','en','es','zh','ar','de','nl','it','pt','ja','th','sv','ru']
+const SUPPORTED_LANGUAGES = Object.keys(CHARGEURS); // ['fr','en','es','zh','ar','de','nl','it','pt','ja','th','sv','ru']
 const deviceLocale = Localization.locale || 'en';
 const deviceLang = deviceLocale.toLowerCase().split(/[-_]/)[0]; // e.g. 'zh-Hans-CN' → 'zh'
 const initialLanguage = SUPPORTED_LANGUAGES.includes(deviceLang) ? deviceLang : 'en';
 
 i18n
+  .use(chargeurTextes)
   .use(initReactI18next)
   .init({
-    resources,
+    // Chargement synchrone : textes prêts dès la fin de init(), comme avant.
+    initAsync: false,
     lng: initialLanguage,
     fallbackLng: 'en',
     interpolation: {
@@ -190,7 +199,7 @@ function appliquerSens(lang, sauverLangue) {
 
 // Restore saved language preference
 AsyncStorage.getItem('APP_LANGUAGE').then(async lang => {
-  if (lang && resources[lang]) {
+  if (lang && CHARGEURS[lang]) {
     await i18n.changeLanguage(lang);
   }
 }).catch(() => {}).then(() => {
