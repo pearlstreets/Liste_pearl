@@ -3766,7 +3766,18 @@
       "cm": "cm",
       "taperPoids": "Gewicht intypen",
       "toutLePlanMange": "Hele dagplan gegeten",
-      "commeHier": "Zoals gisteren"
+      "commeHier": "Zoals gisteren",
+      "g_fcRepos": "Rusthartslag",
+      "g_seancesMontre": "Horloge-trainingen",
+      "g_masseGrasse": "Vetpercentage",
+      "g_distance": "Afstand",
+      "bpm": "{{n}} bpm",
+      "minN": "{{n}} min",
+      "pourcent": "{{n}}%",
+      "km": "{{n}} km",
+      "moyenneBpm": "Gemiddeld {{n}} bpm",
+      "moyenneKm": "Gemiddeld {{n}} km",
+      "montre": "Horloge en weegschaal"
     },
     "demander": {
       "titre": "Vragen",
@@ -4357,15 +4368,19 @@
   },
   "sante": {
     "titre": "Verbonden gezondheid",
-    "hintApple": "Koppel Apple Gezondheid om uw stappen, slaap, gewicht (weegschaal) en de calorieën van uw horloge automatisch over te nemen. Deze gegevens blijven op uw telefoon.",
-    "hintAndroid": "Koppel Health Connect om uw stappen, slaap, gewicht (weegschaal) en de calorieën van uw horloge automatisch over te nemen. Deze gegevens blijven op uw telefoon.",
+    "hintApple": "Koppel Apple Gezondheid om automatisch je stappen, slaap, gewicht en vetpercentage (weegschaal) over te nemen, plus calorieën, rusthartslag, trainingen en afstand van je horloge en het water dat je drinkt. Deze gegevens blijven op je telefoon.",
+    "hintAndroid": "Koppel Health Connect om automatisch je stappen, slaap, gewicht en vetpercentage (weegschaal) over te nemen, plus calorieën, rusthartslag, trainingen en afstand van je horloge en het water dat je drinkt. Deze gegevens blijven op je telefoon.",
     "connecterApple": "Apple Gezondheid koppelen",
     "connecterAndroid": "Health Connect koppelen",
-    "connecte": "Gekoppeld. Uw stappen, slaap, gewicht en de calorieën van uw horloge worden overgenomen in Vandaag.",
+    "connecte": "Gekoppeld. Je stappen, slaap, gewicht, vetpercentage, calorieën, rusthartslag, trainingen, afstand en water worden overgenomen in Vandaag.",
     "retirerAcces": "Om de toegang in te trekken, opent u de gezondheidsinstellingen van uw telefoon.",
     "deconnecter": "Lezen stoppen",
     "refus": "De toegang is niet verleend. U kunt die op elk moment geven in de gezondheidsinstellingen van uw telefoon.",
-    "indisponible": "Deze functie is niet beschikbaar op dit toestel."
+    "indisponible": "Deze functie is niet beschikbaar op dit toestel.",
+    "partageApple": "Zet in de app van je horloge of weegschaal het delen met Apple Gezondheid aan.",
+    "partageAndroid": "Zet in de app van je horloge of weegschaal het delen met Health Connect aan.",
+    "compatibleApple": "Werkt met: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
+    "compatibleAndroid": "Werkt met: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
   },
   "suivi": {
     "peseeSante": "Weging overgenomen uit uw gekoppelde gezondheidsgegevens"

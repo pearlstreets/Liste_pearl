@@ -3764,7 +3764,18 @@
       "cm": "cm",
       "taperPoids": "体重を入力",
       "toutLePlanMange": "今日のプランをすべて食べた",
-      "commeHier": "昨日と同じ"
+      "commeHier": "昨日と同じ",
+      "g_fcRepos": "安静時心拍数",
+      "g_seancesMontre": "ウォッチのワークアウト",
+      "g_masseGrasse": "体脂肪率",
+      "g_distance": "距離",
+      "bpm": "{{n}} bpm",
+      "minN": "{{n}} 分",
+      "pourcent": "{{n}}%",
+      "km": "{{n}} km",
+      "moyenneBpm": "平均 {{n}} bpm",
+      "moyenneKm": "平均 {{n}} km",
+      "montre": "ウォッチと体重計"
     },
     "demander": {
       "titre": "質問する",
@@ -4355,15 +4366,19 @@
   },
   "sante": {
     "titre": "ヘルスデータ連携",
-    "hintApple": "Apple ヘルスケアと連携すると、歩数、睡眠、体重(体重計)、ウォッチの消費カロリーが自動で取り込まれます。これらのデータはお使いのスマートフォンの中にだけ保存されます。",
-    "hintAndroid": "Health Connect と連携すると、歩数、睡眠、体重(体重計)、ウォッチの消費カロリーが自動で取り込まれます。これらのデータはお使いのスマートフォンの中にだけ保存されます。",
+    "hintApple": "Appleヘルスケアと連携すると、歩数、睡眠、体重と体脂肪率（体重計）、ウォッチのカロリー、安静時心拍数、ワークアウト、距離、飲んだ水の量を自動で取り込みます。データはお使いのスマートフォンに保存されます。",
+    "hintAndroid": "Health Connectと連携すると、歩数、睡眠、体重と体脂肪率（体重計）、ウォッチのカロリー、安静時心拍数、ワークアウト、距離、飲んだ水の量を自動で取り込みます。データはお使いのスマートフォンに保存されます。",
     "connecterApple": "Apple ヘルスケアと連携",
     "connecterAndroid": "Health Connect と連携",
-    "connecte": "連携済みです。歩数、睡眠、体重、ウォッチの消費カロリーが「今日」に自動で反映されます。",
+    "connecte": "連携済み。歩数、睡眠、体重、体脂肪率、カロリー、安静時心拍数、ワークアウト、距離、水分が「今日」に取り込まれます。",
     "retirerAcces": "アクセスを解除するには、スマートフォンのヘルスケア設定を開いてください。",
     "deconnecter": "読み取りを停止",
     "refus": "アクセスが許可されませんでした。スマートフォンのヘルスケア設定からいつでも許可できます。",
-    "indisponible": "この機能はこのデバイスでは利用できません。"
+    "indisponible": "この機能はこのデバイスでは利用できません。",
+    "partageApple": "ウォッチや体重計のアプリで、Appleヘルスケアへの共有をオンにしてください。",
+    "partageAndroid": "ウォッチや体重計のアプリで、Health Connectへの共有をオンにしてください。",
+    "compatibleApple": "対応：Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava。",
+    "compatibleAndroid": "対応：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。"
   },
   "suivi": {
     "peseeSante": "連携したヘルスデータから体重を取り込みました"

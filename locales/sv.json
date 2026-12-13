@@ -3768,7 +3768,18 @@
       "cm": "cm",
       "taperPoids": "Skriv in vikten",
       "toutLePlanMange": "Åt hela dagens plan",
-      "commeHier": "Som igår"
+      "commeHier": "Som igår",
+      "g_fcRepos": "Vilopuls",
+      "g_seancesMontre": "Klockans pass",
+      "g_masseGrasse": "Kroppsfett",
+      "g_distance": "Sträcka",
+      "bpm": "{{n}} slag/min",
+      "minN": "{{n}} min",
+      "pourcent": "{{n}} %",
+      "km": "{{n}} km",
+      "moyenneBpm": "Snitt {{n}} slag/min",
+      "moyenneKm": "Snitt {{n}} km",
+      "montre": "Klocka och våg"
     },
     "demander": {
       "titre": "Fråga",
@@ -4359,15 +4370,19 @@
   },
   "sante": {
     "titre": "Ansluten hälsa",
-    "hintApple": "Anslut Apple Hälsa för att automatiskt hämta dina steg, din sömn, din vikt (våg) och kalorierna från din klocka. Uppgifterna stannar på din telefon.",
-    "hintAndroid": "Anslut Health Connect för att automatiskt hämta dina steg, din sömn, din vikt (våg) och kalorierna från din klocka. Uppgifterna stannar på din telefon.",
+    "hintApple": "Koppla Apple Hälsa för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. Uppgifterna stannar på din telefon.",
+    "hintAndroid": "Koppla Health Connect för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. Uppgifterna stannar på din telefon.",
     "connecterApple": "Anslut Apple Hälsa",
     "connecterAndroid": "Anslut Health Connect",
-    "connecte": "Ansluten. Dina steg, din sömn, din vikt och kalorierna från din klocka hämtas till Idag.",
+    "connecte": "Ansluten. Dina steg, sömn, vikt, kroppsfett, kalorier, vilopuls, träningspass, sträcka och vatten hämtas till Idag.",
     "retirerAcces": "Öppna hälsoinställningarna på din telefon om du vill ta bort åtkomsten.",
     "deconnecter": "Sluta läsa",
     "refus": "Åtkomst beviljades inte. Du kan ge den när som helst i hälsoinställningarna på din telefon.",
-    "indisponible": "Den här funktionen är inte tillgänglig på den här enheten."
+    "indisponible": "Den här funktionen är inte tillgänglig på den här enheten.",
+    "partageApple": "Slå på delning till Apple Hälsa i appen för din klocka eller våg.",
+    "partageAndroid": "Slå på delning till Health Connect i appen för din klocka eller våg.",
+    "compatibleApple": "Fungerar med: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
+    "compatibleAndroid": "Fungerar med: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
   },
   "suivi": {
     "peseeSante": "Vägning hämtad från din anslutna hälsodata"

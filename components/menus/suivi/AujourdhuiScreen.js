@@ -171,6 +171,17 @@ export default function AujourdhuiScreen({
     brouillonPoids !== null ? brouillonPoids : jour.poids !== undefined ? jour.poids : poidsRef;
   const peseeFaite = jour.poids !== undefined && brouillonPoids === null;
   const sommeil = jour.sommeilH !== undefined ? jour.sommeilH : SOMMEIL_DEFAUT;
+  const lignesMontre = [
+    jour.fcRepos !== undefined ? ['fcRepos', t('suivi.bpm', { n: jour.fcRepos })] : null,
+    jour.seancesMontre
+      ? [
+          'seancesMontre',
+          `${t('suivi.seancesN', { count: jour.seancesMontre.nombre, n: jour.seancesMontre.nombre })}, ${t('suivi.minN', { n: jour.seancesMontre.minutes })}`,
+        ]
+      : null,
+    jour.masseGrasse !== undefined ? ['masseGrasse', t('suivi.pourcent', { n: fmt1(jour.masseGrasse, lang) })] : null,
+    jour.distanceKm !== undefined ? ['distance', t('suivi.km', { n: fmt1(jour.distanceKm, lang) })] : null,
+  ].filter(Boolean);
 
   // Forme fonctionnelle : l'appui long répète le changement sans valeur périmée entre deux pas.
   const changerPoids = (d) => {
@@ -353,6 +364,19 @@ export default function AujourdhuiScreen({
           </View>
         </Carte>
       </View>
+
+      {/* Montre et balance (santé connectée, lecture seule) : seulement les valeurs reçues ce jour-là */}
+      {lignesMontre.length ? (
+        <Carte>
+          <Etiquette>{t('suivi.montre')}</Etiquette>
+          {lignesMontre.map(([k, v]) => (
+            <View key={k} style={s.ligneJour}>
+              <Text style={s.ligneNom} numberOfLines={1}>{t(`suivi.g_${k}`)}</Text>
+              <Text style={s.ligneVal} numberOfLines={1}>{v}</Text>
+            </View>
+          ))}
+        </Carte>
+      ) : null}
 
       {/* Humeur */}
       <Carte>
@@ -636,6 +660,21 @@ const s = creerStyles(() => ({
   demi: { flex: 1, marginHorizontal: 6 },
   visages: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   macro: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  ligneJour: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: ESPACE.m,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: C.border,
+  },
+  ligneNom: { fontSize: 15, color: C.muted },
+  ligneVal: {
+    fontSize: 15,
+    color: C.ink,
+    fontWeight: '500',
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
   macroNom: { width: 84, fontSize: 13, color: C.muted },
   macroVal: {
     width: 92,

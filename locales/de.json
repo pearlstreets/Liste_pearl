@@ -3766,7 +3766,18 @@
       "cm": "cm",
       "taperPoids": "Gewicht eintippen",
       "toutLePlanMange": "Ganzen Tagesplan gegessen",
-      "commeHier": "Wie gestern"
+      "commeHier": "Wie gestern",
+      "g_fcRepos": "Ruhepuls",
+      "g_seancesMontre": "Uhr-Trainings",
+      "g_masseGrasse": "Körperfett",
+      "g_distance": "Strecke",
+      "bpm": "{{n}} bpm",
+      "minN": "{{n}} Min.",
+      "pourcent": "{{n}} %",
+      "km": "{{n}} km",
+      "moyenneBpm": "Durchschnitt {{n}} bpm",
+      "moyenneKm": "Durchschnitt {{n}} km",
+      "montre": "Uhr und Waage"
     },
     "demander": {
       "titre": "Fragen",
@@ -4357,15 +4368,19 @@
   },
   "sante": {
     "titre": "Verbundene Gesundheit",
-    "hintApple": "Verbinden Sie Apple Health, um Ihre Schritte, Ihren Schlaf, Ihr Gewicht (Waage) und die Kalorien Ihrer Uhr automatisch zu übernehmen. Diese Daten bleiben auf Ihrem Telefon.",
-    "hintAndroid": "Verbinden Sie Health Connect, um Ihre Schritte, Ihren Schlaf, Ihr Gewicht (Waage) und die Kalorien Ihrer Uhr automatisch zu übernehmen. Diese Daten bleiben auf Ihrem Telefon.",
+    "hintApple": "Verbinden Sie Apple Health, um Schritte, Schlaf, Gewicht und Körperfett (Waage) sowie Kalorien, Ruhepuls, Trainings und Strecke Ihrer Uhr und das getrunkene Wasser automatisch zu übernehmen. Diese Daten bleiben auf Ihrem Telefon.",
+    "hintAndroid": "Verbinden Sie Health Connect, um Schritte, Schlaf, Gewicht und Körperfett (Waage) sowie Kalorien, Ruhepuls, Trainings und Strecke Ihrer Uhr und das getrunkene Wasser automatisch zu übernehmen. Diese Daten bleiben auf Ihrem Telefon.",
     "connecterApple": "Apple Health verbinden",
     "connecterAndroid": "Health Connect verbinden",
-    "connecte": "Verbunden. Ihre Schritte, Ihr Schlaf, Ihr Gewicht und die Kalorien Ihrer Uhr erscheinen automatisch unter Heute.",
+    "connecte": "Verbunden. Schritte, Schlaf, Gewicht, Körperfett, Kalorien, Ruhepuls, Trainings, Strecke und Wasser werden in Heute übernommen.",
     "retirerAcces": "Um den Zugriff zu entziehen, öffnen Sie die Gesundheitseinstellungen Ihres Telefons.",
     "deconnecter": "Auslesen beenden",
     "refus": "Der Zugriff wurde nicht erteilt. Sie können ihn jederzeit in den Gesundheitseinstellungen Ihres Telefons erteilen.",
-    "indisponible": "Diese Funktion ist auf diesem Gerät nicht verfügbar."
+    "indisponible": "Diese Funktion ist auf diesem Gerät nicht verfügbar.",
+    "partageApple": "Aktivieren Sie in der App Ihrer Uhr oder Waage die Freigabe für Apple Health.",
+    "partageAndroid": "Aktivieren Sie in der App Ihrer Uhr oder Waage die Freigabe für Health Connect.",
+    "compatibleApple": "Kompatibel mit: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
+    "compatibleAndroid": "Kompatibel mit: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
   },
   "suivi": {
     "peseeSante": "Wiegung aus Ihren verbundenen Gesundheitsdaten übernommen"

@@ -70,6 +70,11 @@
         "android.permission.health.READ_SLEEP",
         "android.permission.health.READ_WEIGHT",
         "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "android.permission.health.READ_RESTING_HEART_RATE",
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_BODY_FAT",
+        "android.permission.health.READ_DISTANCE",
+        "android.permission.health.READ_HYDRATION",
         "android.permission.RECORD_AUDIO",
         "android.permission.READ_CALENDAR",
         "android.permission.WRITE_CALENDAR"
@@ -157,7 +162,7 @@
       [
         "@kingstinct/react-native-healthkit",
         {
-          "NSHealthShareUsageDescription": "Pearl List lit vos pas, votre sommeil, votre poids et les calories dépensées par votre montre dans Apple Santé, pour remplir automatiquement votre suivi du jour et ajuster vos besoins. Ces données restent sur votre téléphone et ne sont jamais partagées.",
+          "NSHealthShareUsageDescription": "Pearl List lit dans Apple Santé vos pas, votre sommeil, votre poids, votre masse grasse, votre fréquence cardiaque au repos, vos séances d'entraînement, la distance parcourue à pied, l'eau bue et les calories dépensées par votre montre, pour remplir automatiquement votre suivi du jour et ajuster vos besoins. Ces données restent sur votre téléphone et ne sont jamais partagées.",
           "NSHealthUpdateUsageDescription": "Pearl List ne modifie jamais vos données Apple Santé. Cette autorisation n'est pas utilisée.",
           "background": false
         }

@@ -66,11 +66,11 @@ export default function SanteSection() {
         {apple
           ? t('sante.hintApple', {
               defaultValue:
-                'Reliez Apple Santé pour reprendre automatiquement vos pas, votre sommeil, votre poids (balance) et les calories de votre montre. Ces données restent sur votre téléphone.',
+                "Reliez Apple Santé pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Ces données restent sur votre téléphone.",
             })
           : t('sante.hintAndroid', {
               defaultValue:
-                'Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids (balance) et les calories de votre montre. Ces données restent sur votre téléphone.',
+                "Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Ces données restent sur votre téléphone.",
             })}
       </Text>
       {connecte ? (
@@ -78,7 +78,7 @@ export default function SanteSection() {
           <Text style={s.ok}>
             {t('sante.connecte', {
               defaultValue:
-                "Connecté. Vos pas, votre sommeil, votre poids et les calories de votre montre se reprennent dans Aujourd'hui.",
+                "Connecté. Vos pas, votre sommeil, votre poids, votre masse grasse, les calories, la fréquence cardiaque au repos, les séances, la distance et l'eau se reprennent dans Aujourd'hui.",
             })}
           </Text>
           <Text style={s.hint}>
@@ -108,6 +108,27 @@ export default function SanteSection() {
           {message ? <Text style={[s.hint, { marginTop: 8 }]}>{message}</Text> : null}
         </View>
       )}
+      {/* Marques qui écrivent gratuitement dans Apple Santé / Health Connect (texte simple, rien à toucher). */}
+      <Text style={[s.hint, { marginTop: 10 }]}>
+        {apple
+          ? t('sante.compatibleApple', {
+              defaultValue:
+                'Compatible avec : Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.',
+            })
+          : t('sante.compatibleAndroid', {
+              defaultValue:
+                'Compatible avec : Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.',
+            })}
+      </Text>
+      <Text style={s.hint}>
+        {apple
+          ? t('sante.partageApple', {
+              defaultValue: "Activez le partage vers Apple Santé dans l'app de votre montre ou balance.",
+            })
+          : t('sante.partageAndroid', {
+              defaultValue: "Activez le partage vers Health Connect dans l'app de votre montre ou balance.",
+            })}
+      </Text>
     </>
   );
 }

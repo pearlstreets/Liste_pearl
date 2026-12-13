@@ -1,5 +1,6 @@
 // Santé connectée : Apple Santé (iOS, @kingstinct/react-native-healthkit) et Health Connect (Android,
-// react-native-health-connect). Lecture seule : pas, sommeil, poids, calories actives.
+// react-native-health-connect). Lecture seule : pas, sommeil, poids, calories actives, fréquence cardiaque au
+// repos, séances de la montre, masse grasse, distance marche et course, eau bue.
 // Les modules natifs sont chargés par require dans un try/catch : sur un ancien binaire (mise à jour OTA)
 // ou en cas de refus, chaque fonction répond « non disponible » (valeurs nulles) sans jamais lever d'exception.
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -15,6 +16,14 @@ const KCAL_MAX = 5000;
 const SOMMEIL_MAX_H = 16;
 const POIDS_MIN = 20;
 const POIDS_MAX = 400;
+const FC_MIN = 25;
+const FC_MAX = 220;
+const GRAS_MIN = 2;
+const GRAS_MAX = 75;
+const DISTANCE_MAX_KM = 200;
+const EAU_MAX_ML = 10000;
+const SEANCE_MAX_MIN = 24 * 60;
+const SEANCES_MAX = 20;
 
 // Types lus (aucune écriture n'est demandée).
 const HK = {
@@ -22,6 +31,11 @@ const HK = {
   kcal: 'HKQuantityTypeIdentifierActiveEnergyBurned',
   poids: 'HKQuantityTypeIdentifierBodyMass',
   sommeil: 'HKCategoryTypeIdentifierSleepAnalysis',
+  fcRepos: 'HKQuantityTypeIdentifierRestingHeartRate',
+  gras: 'HKQuantityTypeIdentifierBodyFatPercentage',
+  distance: 'HKQuantityTypeIdentifierDistanceWalkingRunning',
+  eau: 'HKQuantityTypeIdentifierDietaryWater',
+  seances: 'HKWorkoutTypeIdentifier',
 };
 // HKCategoryValueSleepAnalysis : 0 au lit, 1 endormi, 2 éveillé, 3 cœur, 4 profond, 5 paradoxal.
 const HK_ENDORMI = new Set([1, 3, 4, 5]);
@@ -32,9 +46,24 @@ const HC_PERMISSIONS = [
   { accessType: 'read', recordType: 'SleepSession' },
   { accessType: 'read', recordType: 'Weight' },
   { accessType: 'read', recordType: 'ActiveCaloriesBurned' },
+  { accessType: 'read', recordType: 'RestingHeartRate' },
+  { accessType: 'read', recordType: 'ExerciseSession' },
+  { accessType: 'read', recordType: 'BodyFat' },
+  { accessType: 'read', recordType: 'Distance' },
+  { accessType: 'read', recordType: 'Hydration' },
 ];
 
-const VIDE = () => ({ pas: null, sommeilH: null, poidsKg: null, kcalActives: null });
+const VIDE = () => ({
+  pas: null,
+  sommeilH: null,
+  poidsKg: null,
+  kcalActives: null,
+  fcRepos: null,
+  seances: null,
+  masseGrasse: null,
+  distanceKm: null,
+  eauMl: null,
+});
 
 /* ------------------------------------------ chargement tolérant ------------------------------------------ */
 
@@ -127,6 +156,25 @@ const poidsOk = (v) =>
 const sommeilOk = (h) =>
   num(h) !== null && h > 0 ? Math.min(SOMMEIL_MAX_H, Math.round(h * 10) / 10) : null;
 
+const fcOk = (v) => (num(v) !== null && v >= FC_MIN && v <= FC_MAX ? Math.round(v) : null);
+// Apple Santé rend la masse grasse en fraction (0,22) ; Health Connect en pourcentage (22).
+const grasOk = (v) => {
+  if (num(v) === null || v <= 0) return null;
+  const p = v <= 1 ? v * 100 : v;
+  return p >= GRAS_MIN && p <= GRAS_MAX ? Math.round(p * 10) / 10 : null;
+};
+const distanceOk = (km) =>
+  num(km) !== null && km >= 0.01 ? Math.min(DISTANCE_MAX_KM, Math.round(km * 100) / 100) : null;
+const eauOk = (ml) => (num(ml) !== null && ml >= 1 ? Math.min(EAU_MAX_ML, Math.round(ml)) : null);
+/** Résumé des séances d'un jour : { nombre, minutes, kcal } valide, sinon null. */
+export const seancesOk = (x) => {
+  if (!x || typeof x !== 'object') return null;
+  const nombre = num(x.nombre) !== null && x.nombre >= 1 ? Math.min(SEANCES_MAX, Math.round(x.nombre)) : 0;
+  const minutes = num(x.minutes) !== null && x.minutes > 0 ? Math.min(SEANCE_MAX_MIN, Math.round(x.minutes)) : 0;
+  if (!nombre || !minutes) return null;
+  return { nombre, minutes, kcal: kcalOk(x.kcal) || 0 };
+};
+
 /** Durée (heures) de l'union d'intervalles [début ms, fin ms] : deux sources qui se recouvrent comptent une fois. */
 export function dureeUnionHeures(intervalles) {
   const l = (Array.isArray(intervalles) ? intervalles : [])
@@ -148,6 +196,51 @@ export function dureeUnionHeures(intervalles) {
 
 const ms = (v) => (v instanceof Date ? v.getTime() : Date.parse(v));
 
+/**
+ * Séances d'un même jour [{ debut ms, fin ms, kcal? }] -> { nombre, minutes, kcal } ou null.
+ * Deux séances qui se recouvrent (la même course enregistrée par la montre et par Strava, par exemple) ne
+ * comptent qu'une fois : minutes = union des intervalles, kcal = la plus grande valeur du groupe.
+ */
+export function regrouperSeances(seances) {
+  const l = (Array.isArray(seances) ? seances : [])
+    .filter((x) => x && Number.isFinite(x.debut) && Number.isFinite(x.fin) && x.fin > x.debut)
+    .sort((p, q) => p.debut - q.debut);
+  const groupes = [];
+  for (const x of l) {
+    const k = num(x.kcal) !== null && x.kcal > 0 ? x.kcal : 0;
+    const g = groupes[groupes.length - 1];
+    if (g && x.debut < g.fin) {
+      g.fin = Math.max(g.fin, x.fin);
+      g.kcal = Math.max(g.kcal, k);
+    } else groupes.push({ debut: x.debut, fin: x.fin, kcal: k });
+  }
+  if (!groupes.length) return null;
+  return seancesOk({
+    nombre: groupes.length,
+    minutes: groupes.reduce((n, g) => n + (g.fin - g.debut), 0) / 60000,
+    kcal: groupes.reduce((n, g) => n + g.kcal, 0),
+  });
+}
+
+/**
+ * Séances rangées par jour de début : { 'YYYY-MM-DD': { nombre, minutes, kcal } }. Une séance commencée la
+ * veille au soir reste sur la veille, même si la lecture du jour la renvoie aussi.
+ */
+export function seancesParJour(seances) {
+  const parJour = {};
+  for (const x of Array.isArray(seances) ? seances : []) {
+    if (!x || !Number.isFinite(x.debut)) continue;
+    const d = cleDe(new Date(x.debut));
+    (parJour[d] = parJour[d] || []).push(x);
+  }
+  const out = {};
+  for (const d of Object.keys(parJour)) {
+    const r = regrouperSeances(parJour[d]);
+    if (r) out[d] = r;
+  }
+  return out;
+}
+
 /* ------------------------------------------ iOS : Apple Santé ------------------------------------------ */
 
 const hkFn = (hk, nom) =>
@@ -160,7 +253,7 @@ async function hkDisponible(hk) {
   return fn ? !!(await fn()) : false;
 }
 
-async function hkLireJour(hk, b) {
+async function hkLireJour(hk, b, dateKey) {
   const r = VIDE();
   const filtre = { date: { startDate: b.debut, endDate: b.fin } };
   const stats = hkFn(hk, 'queryStatisticsForQuantity');
@@ -200,6 +293,43 @@ async function hkLireJour(hk, b) {
         .map((x) => [ms(x.startDate), ms(x.endDate)]);
       r.sommeilH = sommeilOk(dureeUnionHeures(iv));
     }),
+    essayer(async () => {
+      if (!stats) return;
+      const x = await stats(HK.fcRepos, ['discreteAverage'], { filter: filtre, unit: 'count/min' });
+      r.fcRepos = fcOk(x && x.averageQuantity && x.averageQuantity.quantity);
+    }),
+    essayer(async () => {
+      if (!echantillons) return;
+      const l = await echantillons(HK.gras, { filter: filtre, limit: 1, ascending: false, unit: '%' });
+      r.masseGrasse = grasOk(l && l[0] && l[0].quantity);
+    }),
+    essayer(async () => {
+      if (!stats) return;
+      const x = await stats(HK.distance, ['cumulativeSum'], { filter: filtre, unit: 'km' });
+      r.distanceKm = distanceOk(x && x.sumQuantity && x.sumQuantity.quantity);
+    }),
+    essayer(async () => {
+      if (!stats) return;
+      const x = await stats(HK.eau, ['cumulativeSum'], { filter: filtre, unit: 'mL' });
+      r.eauMl = eauOk(x && x.sumQuantity && x.sumQuantity.quantity);
+    }),
+    essayer(async () => {
+      const seances = hkFn(hk, 'queryWorkoutSamples');
+      if (!seances) return;
+      const l = await seances({ filter: filtre, limit: 0 });
+      const lues = (Array.isArray(l) ? l : []).map((w) => {
+        const debut = ms(w && w.startDate);
+        const duree = w && w.duration ? num(w.duration.quantity) : null; // secondes
+        const fin = duree !== null && duree > 0 ? debut + duree * 1000 : ms(w && w.endDate);
+        return {
+          debut,
+          fin,
+          kcal: w && w.totalEnergyBurned ? num(w.totalEnergyBurned.quantity) : null,
+          type: w ? w.workoutActivityType : null,
+        };
+      });
+      r.seances = seancesParJour(lues)[dateKey] || null;
+    }),
   ]);
   return r;
 }
@@ -219,7 +349,7 @@ const entre = (a, b) => ({
   endTime: b.toISOString(),
 });
 
-async function hcLireJour(hc, b) {
+async function hcLireJour(hc, b, dateKey) {
   const r = VIDE();
   const essayer = async (f) => {
     try {
@@ -258,6 +388,47 @@ async function hcLireJour(hc, b) {
       }
       r.sommeilH = sommeilOk(dureeUnionHeures(iv));
     }),
+    essayer(async () => {
+      const x = await hc.aggregateRecord({ recordType: 'RestingHeartRate', timeRangeFilter: entre(b.debut, b.fin) });
+      r.fcRepos = fcOk(x && x.BPM_AVG);
+    }),
+    essayer(async () => {
+      const x = await hc.readRecords('BodyFat', { timeRangeFilter: entre(b.debut, b.fin) });
+      const l = (x && Array.isArray(x.records) ? x.records : []).filter((w) => w && num(w.percentage) !== null);
+      l.sort((p, q) => ms(q.time) - ms(p.time));
+      r.masseGrasse = grasOk(l[0] && l[0].percentage);
+    }),
+    essayer(async () => {
+      const x = await hc.aggregateRecord({ recordType: 'Distance', timeRangeFilter: entre(b.debut, b.fin) });
+      r.distanceKm = distanceOk(x && x.DISTANCE && x.DISTANCE.inKilometers);
+    }),
+    essayer(async () => {
+      const x = await hc.aggregateRecord({ recordType: 'Hydration', timeRangeFilter: entre(b.debut, b.fin) });
+      r.eauMl = eauOk(x && x.VOLUME_TOTAL && x.VOLUME_TOTAL.inMilliliters);
+    }),
+    essayer(async () => {
+      const x = await hc.readRecords('ExerciseSession', { timeRangeFilter: entre(b.debut, b.fin) });
+      const l = (x && Array.isArray(x.records) ? x.records : []).slice(0, SEANCES_MAX);
+      // Health Connect ne rattache pas de calories à la séance : celles dépensées pendant la séance.
+      const lues = await Promise.all(
+        l.map(async (sess) => {
+          const debut = ms(sess.startTime);
+          const fin = ms(sess.endTime);
+          let kcal = null;
+          try {
+            const k = await hc.aggregateRecord({
+              recordType: 'ActiveCaloriesBurned',
+              timeRangeFilter: entre(new Date(debut), new Date(fin)),
+            });
+            kcal = k && k.ACTIVE_CALORIES_TOTAL ? num(k.ACTIVE_CALORIES_TOTAL.inKilocalories) : null;
+          } catch {
+            /* séance sans calories */
+          }
+          return { debut, fin, kcal, type: sess.exerciseType };
+        })
+      );
+      r.seances = seancesParJour(lues)[dateKey] || null;
+    }),
   ]);
   return r;
 }
@@ -286,7 +457,9 @@ export async function demanderAcces() {
     if (!(await estDisponible())) return { ok: false, raison: 'indisponible' };
     if (c.hk) {
       const fn = hkFn(c.hk, 'requestAuthorization');
-      const ok = await fn({ toRead: [HK.pas, HK.kcal, HK.poids, HK.sommeil] });
+      const ok = await fn({
+        toRead: [HK.pas, HK.kcal, HK.poids, HK.sommeil, HK.fcRepos, HK.seances, HK.gras, HK.distance, HK.eau],
+      });
       if (!ok) return { ok: false, raison: 'refus' };
     } else {
       const accordes = await c.hc.requestPermission(HC_PERMISSIONS);
@@ -320,14 +493,17 @@ export async function deconnecter() {
   prevenir({});
 }
 
-/** { pas, sommeilH, poidsKg, kcalActives } d'un jour (YYYY-MM-DD) ; null pour tout ce qui manque. */
+/**
+ * { pas, sommeilH, poidsKg, kcalActives, fcRepos, seances: { nombre, minutes, kcal }, masseGrasse (%),
+ * distanceKm, eauMl } d'un jour (YYYY-MM-DD) ; null pour tout ce qui manque.
+ */
 export async function lireJour(dateKey) {
   const b = bornes(dateKey);
   if (!b) return VIDE();
   try {
     const c = charger();
-    if (c.hk) return (await hkDisponible(c.hk)) ? await hkLireJour(c.hk, b) : VIDE();
-    if (c.hc) return (await hcPret(c.hc)) ? await hcLireJour(c.hc, b) : VIDE();
+    if (c.hk) return (await hkDisponible(c.hk)) ? await hkLireJour(c.hk, b, dateKey) : VIDE();
+    if (c.hc) return (await hcPret(c.hc)) ? await hcLireJour(c.hc, b, dateKey) : VIDE();
   } catch {
     /* rien */
   }
@@ -396,7 +572,7 @@ export function ecouterSante(fn) {
   return () => ecouteurs.delete(fn);
 }
 
-/** Nettoie ce qui a été lu : { 'YYYY-MM-DD': { pas, sommeilH, poidsKg, kcalActives } } sans jour vide. */
+/** Nettoie ce qui a été lu : { 'YYYY-MM-DD': lireJour } sans jour vide (anciennes valeurs gardées comprises). */
 export function nettoyerJours(raw) {
   const out = {};
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
@@ -407,6 +583,11 @@ export function nettoyerJours(raw) {
       sommeilH: sommeilOk(j.sommeilH),
       poidsKg: poidsOk(j.poidsKg),
       kcalActives: kcalOk(j.kcalActives),
+      fcRepos: fcOk(j.fcRepos),
+      seances: seancesOk(j.seances),
+      masseGrasse: grasOk(j.masseGrasse),
+      distanceKm: distanceOk(j.distanceKm),
+      eauMl: eauOk(j.eauMl),
     };
     if (Object.values(v).some((x) => x !== null)) out[d] = v;
   }

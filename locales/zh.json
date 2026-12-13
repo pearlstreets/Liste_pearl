@@ -3764,7 +3764,18 @@
       "cm": "厘米",
       "taperPoids": "输入体重",
       "toutLePlanMange": "今日计划已全部吃完",
-      "commeHier": "和昨天一样"
+      "commeHier": "和昨天一样",
+      "g_fcRepos": "静息心率",
+      "g_seancesMontre": "手表锻炼",
+      "g_masseGrasse": "体脂率",
+      "g_distance": "距离",
+      "bpm": "{{n}} 次/分",
+      "minN": "{{n}} 分钟",
+      "pourcent": "{{n}}%",
+      "km": "{{n}} 公里",
+      "moyenneBpm": "平均 {{n}} 次/分",
+      "moyenneKm": "平均 {{n}} 公里",
+      "montre": "手表和体重秤"
     },
     "demander": {
       "titre": "提问",
@@ -4355,15 +4366,19 @@
   },
   "sante": {
     "titre": "连接健康数据",
-    "hintApple": "连接 Apple 健康后,将自动读取您的步数、睡眠、体重(体重秤)和手表消耗的卡路里。这些数据只保存在您的手机上。",
-    "hintAndroid": "连接 Health Connect 后,将自动读取您的步数、睡眠、体重(体重秤)和手表消耗的卡路里。这些数据只保存在您的手机上。",
+    "hintApple": "连接 Apple 健康，自动导入您的步数、睡眠、体重和体脂率（体重秤），以及手表记录的卡路里、静息心率、锻炼和距离，还有您的饮水量。这些数据保留在您的手机上。",
+    "hintAndroid": "连接 Health Connect，自动导入您的步数、睡眠、体重和体脂率（体重秤），以及手表记录的卡路里、静息心率、锻炼和距离，还有您的饮水量。这些数据保留在您的手机上。",
     "connecterApple": "连接 Apple 健康",
     "connecterAndroid": "连接 Health Connect",
-    "connecte": "已连接。您的步数、睡眠、体重和手表消耗的卡路里会自动出现在“今天”中。",
+    "connecte": "已连接。您的步数、睡眠、体重、体脂率、卡路里、静息心率、锻炼、距离和饮水量会导入到“今天”。",
     "retirerAcces": "如需撤销访问权限,请打开手机的健康设置。",
     "deconnecter": "停止读取",
     "refus": "未授予访问权限。您可以随时在手机的健康设置中授权。",
-    "indisponible": "此设备不支持该功能。"
+    "indisponible": "此设备不支持该功能。",
+    "partageApple": "请在手表或体重秤的应用中开启共享到 Apple 健康。",
+    "partageAndroid": "请在手表或体重秤的应用中开启共享到 Health Connect。",
+    "compatibleApple": "兼容：Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava。",
+    "compatibleAndroid": "兼容：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。"
   },
   "suivi": {
     "peseeSante": "体重已从连接的健康数据中读取"

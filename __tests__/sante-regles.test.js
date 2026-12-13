@@ -10,7 +10,17 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 }));
 
 const { bonusKcalActives, kcalAvecActives, BONUS_KCAL_MAX } = require('../lib/menus/santeRegles');
-const { objectifsJour, jourEffectif, pointsPoids, setPoids, setPas, setSommeil, defaultSuivi } = require('../lib/menus/suivi');
+const {
+  objectifsJour,
+  jourEffectif,
+  pointsPoids,
+  setPoids,
+  setPas,
+  setSommeil,
+  addEau,
+  agregerTranche,
+  defaultSuivi,
+} = require('../lib/menus/suivi');
 const { doitDemanderAvis } = require('../lib/menus/avisStoreRegle');
 
 describe('calories actives', () => {
@@ -62,6 +72,52 @@ describe('santé connectée dans le jour', () => {
     expect(j.poids).toBeUndefined();
     expect(j.kcalActives).toBe(0);
     expect(jourEffectif(defaultSuivi(), '2026-12-10').kcalActives).toBe(0);
+  });
+  test('eau de la santé : reprise seulement si rien n’a été noté ce jour-là, jamais additionnée', () => {
+    const avecEau = { '2026-12-10': { eauMl: 1500 } };
+    const j = jourEffectif(defaultSuivi(), '2026-12-10', { sante: avecEau });
+    expect(j.eau).toBe(6);
+    expect(j.eauSource).toBe('sante');
+    // un verre ajouté part de la valeur affichée : 7, pas 6 + 7
+    const s = addEau(defaultSuivi(), '2026-12-10', 1, j.eau);
+    expect(jourEffectif(s, '2026-12-10', { sante: avecEau })).toMatchObject({ eau: 7, eauSource: 'suivi' });
+    // saisie plus basse que la santé : la saisie gagne
+    const bas = addEau(defaultSuivi(), '2026-12-10', 2);
+    expect(jourEffectif(bas, '2026-12-10', { sante: avecEau }).eau).toBe(2);
+    // verres notés dans Muscu : prioritaires
+    const muscu = { water: { '2026-12-10': 3 } };
+    expect(jourEffectif(defaultSuivi(), '2026-12-10', { sante: avecEau, muscu })).toMatchObject({ eau: 3, eauSource: 'muscu' });
+    expect(jourEffectif(defaultSuivi(), '2026-12-11', { sante: avecEau })).toMatchObject({ eau: 0, eauSource: null });
+  });
+  test('séances montre à part des séances Muscu, FC, masse grasse, distance', () => {
+    const san = {
+      '2026-12-10': { fcRepos: 58, masseGrasse: 22.4, distanceKm: 6.24, seances: { nombre: 2, minutes: 50, kcal: 250 } },
+      '2026-12-11': { fcRepos: 62, seances: { nombre: 1, minutes: 30, kcal: 0 } },
+    };
+    const j = jourEffectif(defaultSuivi(), '2026-12-10', { sante: san });
+    expect(j).toMatchObject({
+      fcRepos: 58,
+      masseGrasse: 22.4,
+      distanceKm: 6.24,
+      seancesMontre: { nombre: 2, minutes: 50, kcal: 250 },
+      seance: { faite: false, minutes: 0, source: null },
+    });
+    const vide = jourEffectif(defaultSuivi(), '2026-12-12', { sante: san });
+    expect(vide.fcRepos).toBeUndefined();
+    expect(vide.seancesMontre).toBeUndefined();
+    const a = agregerTranche({ debut: '2026-12-10', fin: '2026-12-12' }, (d) =>
+      jourEffectif(defaultSuivi(), d, { sante: san })
+    );
+    expect(a).toMatchObject({
+      fcRepos: 60,
+      masseGrasse: 22.4,
+      distance: 6.2,
+      seancesMontre: 3,
+      minutesMontre: 80,
+      seances: 0,
+      minutes: 0,
+      jours: 0,
+    });
   });
   test('points de poids : la balance complète, la saisie gagne', () => {
     const s = setPoids(defaultSuivi(), '2026-12-10', 73);

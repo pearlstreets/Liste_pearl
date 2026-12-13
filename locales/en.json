@@ -3768,7 +3768,18 @@
       "cm": "cm",
       "taperPoids": "Type your weight",
       "toutLePlanMange": "Ate the whole day's plan",
-      "commeHier": "Same as yesterday"
+      "commeHier": "Same as yesterday",
+      "g_fcRepos": "Resting heart rate",
+      "g_seancesMontre": "Watch workouts",
+      "g_masseGrasse": "Body fat",
+      "g_distance": "Distance",
+      "bpm": "{{n}} bpm",
+      "minN": "{{n}} min",
+      "pourcent": "{{n}}%",
+      "km": "{{n}} km",
+      "moyenneBpm": "Average {{n}} bpm",
+      "moyenneKm": "Average {{n}} km",
+      "montre": "Watch and scale"
     },
     "demander": {
       "titre": "Ask",
@@ -4359,15 +4370,19 @@
   },
   "sante": {
     "titre": "Connected health",
-    "hintApple": "Link Apple Health to automatically import your steps, sleep, weight (scale) and the calories from your watch. This data stays on your phone.",
-    "hintAndroid": "Link Health Connect to automatically import your steps, sleep, weight (scale) and the calories from your watch. This data stays on your phone.",
+    "hintApple": "Link Apple Health to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. This data stays on your phone.",
+    "hintAndroid": "Link Health Connect to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. This data stays on your phone.",
     "connecterApple": "Connect Apple Health",
     "connecterAndroid": "Connect Health Connect",
-    "connecte": "Connected. Your steps, sleep, weight and watch calories are imported into Today.",
+    "connecte": "Connected. Your steps, sleep, weight, body fat, calories, resting heart rate, workouts, distance and water are imported into Today.",
     "retirerAcces": "To remove access, open your phone's Health settings.",
     "deconnecter": "Stop reading",
     "refus": "Access was not granted. You can grant it at any time in your phone's Health settings.",
-    "indisponible": "This feature is not available on this device."
+    "indisponible": "This feature is not available on this device.",
+    "partageApple": "Turn on sharing to Apple Health in your watch or scale app.",
+    "partageAndroid": "Turn on sharing to Health Connect in your watch or scale app.",
+    "compatibleApple": "Works with: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
+    "compatibleAndroid": "Works with: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
   },
   "suivi": {
     "peseeSante": "Weigh-in imported from your connected health data"

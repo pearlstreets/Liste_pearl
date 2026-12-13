@@ -3764,7 +3764,18 @@
       "cm": "cm",
       "taperPoids": "Saisir le poids au clavier",
       "toutLePlanMange": "Tout le plan du jour mangé",
-      "commeHier": "Comme hier"
+      "commeHier": "Comme hier",
+      "g_fcRepos": "FC au repos",
+      "g_seancesMontre": "Séances montre",
+      "g_masseGrasse": "Masse grasse",
+      "g_distance": "Distance",
+      "bpm": "{{n}} bpm",
+      "minN": "{{n}} min",
+      "pourcent": "{{n}} %",
+      "km": "{{n}} km",
+      "moyenneBpm": "Moyenne {{n}} bpm",
+      "moyenneKm": "Moyenne {{n}} km",
+      "montre": "Montre et balance"
     },
     "demander": {
       "titre": "Demander",
@@ -4355,15 +4366,19 @@
   },
   "sante": {
     "titre": "Santé connectée",
-    "hintApple": "Reliez Apple Santé pour reprendre automatiquement vos pas, votre sommeil, votre poids (balance) et les calories de votre montre. Ces données restent sur votre téléphone.",
-    "hintAndroid": "Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids (balance) et les calories de votre montre. Ces données restent sur votre téléphone.",
+    "hintApple": "Reliez Apple Santé pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Ces données restent sur votre téléphone.",
+    "hintAndroid": "Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Ces données restent sur votre téléphone.",
     "connecterApple": "Connecter Apple Santé",
     "connecterAndroid": "Connecter Health Connect",
-    "connecte": "Connecté. Vos pas, votre sommeil, votre poids et les calories de votre montre se reprennent dans Aujourd'hui.",
+    "connecte": "Connecté. Vos pas, votre sommeil, votre poids, votre masse grasse, les calories, la fréquence cardiaque au repos, les séances, la distance et l'eau se reprennent dans Aujourd'hui.",
     "retirerAcces": "Pour retirer l'accès, ouvrez les réglages Santé de votre téléphone.",
     "deconnecter": "Arrêter la lecture",
     "refus": "L'accès n'a pas été accordé. Vous pourrez le donner à tout moment dans les réglages Santé de votre téléphone.",
-    "indisponible": "Cette fonction n'est pas disponible sur cet appareil."
+    "indisponible": "Cette fonction n'est pas disponible sur cet appareil.",
+    "partageApple": "Activez le partage vers Apple Santé dans l'app de votre montre ou balance.",
+    "partageAndroid": "Activez le partage vers Health Connect dans l'app de votre montre ou balance.",
+    "compatibleApple": "Compatible avec : Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
+    "compatibleAndroid": "Compatible avec : Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
   },
   "suivi": {
     "peseeSante": "Pesée reprise de votre santé connectée"

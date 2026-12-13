@@ -3770,7 +3770,18 @@
       "cm": "cm",
       "taperPoids": "Digitar o peso",
       "toutLePlanMange": "Comi todo o plano do dia",
-      "commeHier": "Como ontem"
+      "commeHier": "Como ontem",
+      "g_fcRepos": "FC em repouso",
+      "g_seancesMontre": "Treinos do relógio",
+      "g_masseGrasse": "Gordura corporal",
+      "g_distance": "Distância",
+      "bpm": "{{n}} bpm",
+      "minN": "{{n}} min",
+      "pourcent": "{{n}}%",
+      "km": "{{n}} km",
+      "moyenneBpm": "Média {{n}} bpm",
+      "moyenneKm": "Média {{n}} km",
+      "montre": "Relógio e balança"
     },
     "demander": {
       "titre": "Perguntar",
@@ -4361,15 +4372,19 @@
   },
   "sante": {
     "titre": "Saúde conectada",
-    "hintApple": "Ligue o Apple Saúde para importar automaticamente os seus passos, o seu sono, o seu peso (balança) e as calorias do seu relógio. Estes dados ficam no seu telemóvel.",
-    "hintAndroid": "Ligue o Health Connect para importar automaticamente os seus passos, o seu sono, o seu peso (balança) e as calorias do seu relógio. Estes dados ficam no seu telemóvel.",
+    "hintApple": "Ligue o Apple Saúde para importar automaticamente os seus passos, sono, peso e gordura corporal (balança), além das calorias, frequência cardíaca em repouso, treinos e distância do seu relógio, e a água que bebe. Estes dados ficam no seu telefone.",
+    "hintAndroid": "Ligue o Health Connect para importar automaticamente os seus passos, sono, peso e gordura corporal (balança), além das calorias, frequência cardíaca em repouso, treinos e distância do seu relógio, e a água que bebe. Estes dados ficam no seu telefone.",
     "connecterApple": "Ligar o Apple Saúde",
     "connecterAndroid": "Ligar o Health Connect",
-    "connecte": "Ligado. Os seus passos, o seu sono, o seu peso e as calorias do seu relógio são importados para Hoje.",
+    "connecte": "Ligado. Os seus passos, sono, peso, gordura corporal, calorias, frequência cardíaca em repouso, treinos, distância e água são importados em Hoje.",
     "retirerAcces": "Para retirar o acesso, abra as definições de Saúde do seu telemóvel.",
     "deconnecter": "Parar a leitura",
     "refus": "O acesso não foi concedido. Pode concedê-lo a qualquer momento nas definições de Saúde do seu telemóvel.",
-    "indisponible": "Esta função não está disponível neste dispositivo."
+    "indisponible": "Esta função não está disponível neste dispositivo.",
+    "partageApple": "Ative a partilha com o Apple Saúde na app do seu relógio ou balança.",
+    "partageAndroid": "Ative a partilha com o Health Connect na app do seu relógio ou balança.",
+    "compatibleApple": "Compatível com: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
+    "compatibleAndroid": "Compatível com: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
   },
   "suivi": {
     "peseeSante": "Pesagem importada da sua saúde conectada"
