@@ -23,6 +23,7 @@ import {
 } from '../../lib/menus/profile';
 import { CUISINES } from '../../lib/menus/healthy';
 import { EQUIPMENT, PETS_MAX } from '../../lib/menus/parcours';
+import { budgetParDefaut, budgetsRapides, BUDGET_MIN, BUDGET_MAX } from '../../lib/menus/pricing';
 import { T, TAILLES } from './theme';
 import { MARCHE } from '../ui/marche';
 import { Chip, Stepper, Field, GhostButton } from './ui';
@@ -292,12 +293,15 @@ export const HouseholdModeChips = memo(function HouseholdModeChips({ profile, on
   );
 });
 
-// Budget : un encadré, un interrupteur, le montant dessous.
-export const BudgetCard = memo(function BudgetCard({ profile, onChange, style }) {
+// Budget : un encadré, un interrupteur, le montant tapé directement (clavier chiffré) et des montants rapides
+// calculés pour le foyer (environ 35 € par adulte et 20 € par enfant). Allumé : le montant déjà choisi, sinon
+// celui proposé pour le foyer.
+// `immediat` : chaque montant passe tout de suite à onChange (brouillon d'une fenêtre de réglage, sans écriture).
+export const BudgetCard = memo(function BudgetCard({ profile, onChange, style, immediat }) {
   const t = useT();
   const hasBudget = profile.budget != null;
-  // Chiffre affiché tout de suite à chaque appui ; enregistrement (profil, plan, synchro) une seule fois
-  // quand les appuis s'arrêtent, et à la fermeture.
+  // Chiffre affiché tout de suite à chaque frappe ; enregistrement (profil, plan, synchro) une seule fois
+  // quand la frappe s'arrête, et à la fermeture.
   const [local, setLocal] = useState(profile.budget);
   const attente = useRef(null);
   const aEnvoyer = useRef(null);
@@ -317,12 +321,19 @@ export const BudgetCard = memo(function BudgetCard({ profile, onChange, style })
   const changer = useCallback(
     (v) => {
       setLocal(v);
+      if (immediat) {
+        onChangeRef.current({ budget: v });
+        return;
+      }
       aEnvoyer.current = v;
       clearTimeout(attente.current);
       attente.current = setTimeout(envoyer, 400);
     },
-    [envoyer]
+    [envoyer, immediat]
   );
+  const propose = budgetParDefaut(profile);
+  const rapides = budgetsRapides(profile);
+  const valeur = local != null ? local : profile.budget;
   return (
     <Card style={style}>
       <View style={s.row}>
@@ -335,24 +346,43 @@ export const BudgetCard = memo(function BudgetCard({ profile, onChange, style })
           onValueChange={(on) => {
             clearTimeout(attente.current);
             aEnvoyer.current = null;
-            setLocal(on ? 80 : null);
-            onChange({ budget: on ? 80 : null });
+            const v = on ? propose : null;
+            setLocal(v);
+            onChange({ budget: v });
           }}
           trackColor={{ true: MARCHE.terra, false: T.borderInput }}
           thumbColor="#fff"
+          accessibilityLabel={t('profile.budget')}
         />
       </View>
       {hasBudget ? (
-        <View style={[s.row, { marginTop: 14, justifyContent: 'center' }]}>
-          <Stepper
-            value={local != null ? local : profile.budget}
-            min={20}
-            max={500}
-            step={5}
-            format={(v) => `${v} €`}
-            onChange={changer}
-            label={t('profile.budget')}
-          />
+        <View style={{ marginTop: 12 }}>
+          <View style={s.budgetLigne}>
+            <View style={s.budgetChamp}>
+              <NumField value={valeur} min={BUDGET_MIN} max={BUDGET_MAX} onCommit={(v) => v != null && changer(v)} />
+            </View>
+            <Text style={s.budgetUnite} numberOfLines={1}>
+              {t('nReglages.budget.parSemaine', '€ par semaine')}
+            </Text>
+          </View>
+          <View style={[s.wrap, { marginTop: 10 }]}>
+            {rapides.map((v) => (
+              <Chip
+                key={v}
+                small
+                label={`${v} €`}
+                icon={v === propose ? 'people-outline' : undefined}
+                on={valeur === v}
+                onPress={() => changer(v)}
+              />
+            ))}
+          </View>
+          <TexteEquilibre style={s.rowHint}>
+            {t('nReglages.budget.propose', {
+              montant: `${propose} €`,
+              defaultValue: 'Proposé pour votre foyer : {{montant}} (environ 35 € par adulte et 20 € par enfant).',
+            })}
+          </TexteEquilibre>
         </View>
       ) : null}
     </Card>
@@ -389,7 +419,7 @@ export const HouseholdCounts = memo(function HouseholdCounts({ profile, onChange
   );
 });
 
-export const HouseholdSection = memo(function HouseholdSection({ profile, onChange }) {
+export const HouseholdSection = memo(function HouseholdSection({ profile, onChange, immediat }) {
   const t = useT();
   const members = useMemo(() => keptMembers(profile), [profile.members, profile.dormant]);
   const simple = profile.mode === 'simple';
@@ -405,7 +435,7 @@ export const HouseholdSection = memo(function HouseholdSection({ profile, onChan
         <TexteEquilibre style={[s.rowHint, { marginTop: 10 }]}>{t('questionnaire.keptHint')}</TexteEquilibre>
       ) : null}
       {simple ? null : <MembersSection profile={profile} members={members} onChange={onChange} />}
-      <BudgetCard profile={profile} onChange={onChange} style={{ marginTop: 12 }} />
+      <BudgetCard profile={profile} onChange={onChange} immediat={immediat} style={{ marginTop: 12 }} />
     </View>
   );
 });
@@ -993,6 +1023,9 @@ const s = creerStyles(() => ({
   numRow: { flexDirection: 'row', marginHorizontal: -4 },
   numCol: { flex: 1, paddingHorizontal: 4 },
   numField: { textAlign: 'center' },
+  budgetLigne: { flexDirection: 'row', alignItems: 'center' },
+  budgetChamp: { width: 110 },
+  budgetUnite: { flexShrink: 1, fontSize: 15, fontWeight: '600', color: T.ink, marginLeft: 10 },
   needs: { fontSize: 15, fontWeight: '600', color: T.ink },
   gridRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 4 },
   gridHead: { width: 54, paddingRight: 4 },

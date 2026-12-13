@@ -3,7 +3,7 @@
 // composer une bonne semaine : le foyer (adultes, enfants ; 2 adultes par défaut) et le régime (puces, aucun
 // par défaut), puis « Composer ma semaine », qui lance la génération. Pas de barre de progression : un seul
 // appui suffit. Tout le reste (exclusions, équipement, goûts, quotidien, objectifs) garde ses valeurs par
-// défaut (budget 80 €, semaine équilibrée, légumes) et se règle dans Réglages (ProfileForms.js).
+// défaut (budget selon le foyer, semaine équilibrée, légumes) et se règle dans Réglages (ProfileForms.js).
 // Refait depuis les réglages : une étape par sujet (foyer, régime, ingrédients à exclure, équipement, goûts,
 // quotidien, objectifs, commerçants), barre de progression. Tout est facultatif et chaque réglage est
 // enregistré aussitôt (rien ne se perd si l'app est fermée au milieu). Mêmes blocs que l'écran Réglages.
@@ -48,6 +48,7 @@ import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { budgetParDefaut } from '../../lib/menus/pricing';
 
 // Titre, texte et icône de chaque étape (lib/menus/parcours.js, questionnaireSteps).
 const PAGES = {
@@ -376,7 +377,7 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
     defautsPoses.current = true;
     if (profile && profile.prefs === undefined) {
       change({
-        ...(profile.budget == null ? { budget: ON_PAR_DEFAUT.budget } : null),
+        ...(profile.budget == null ? { budget: budgetParDefaut(profile) } : null),
         prefs: { ...defaultPrefs(), ...ON_PAR_DEFAUT.prefs },
       });
     }
@@ -395,6 +396,7 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
           await change({
             ...defaultProfile(),
             ...ON_PAR_DEFAUT,
+            budget: budgetParDefaut(defaultProfile()),
             mode: 'simple',
             members: [],
             dormant: [],
@@ -650,7 +652,8 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
 }
 
 // Réglages allumés par défaut dans le questionnaire.
-const ON_PAR_DEFAUT = { budget: 80, prefs: { balanced: true, sides: true } };
+// Budget allumé par défaut : montant proposé pour le foyer (budgetParDefaut, environ 35 € par adulte, 20 € par enfant).
+const ON_PAR_DEFAUT = { prefs: { balanced: true, sides: true } };
 
 const s = creerStyles(() => ({
   top: {
