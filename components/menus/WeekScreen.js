@@ -388,6 +388,14 @@ export default function WeekScreen({
     let vivant = true;
     const fr = String(lang || 'fr').slice(0, 2) === 'fr';
     const traduire = (r) => {
+      // moteur : clé de traduction (menus.raisons.<type>) + texte français de secours, `count` interpolé
+      if (typeof r.key === 'string' && r.key) {
+        const repli =
+          !fr && RAISONS_TRADUITES.includes(r.type)
+            ? t(`gouts.raison.${r.type}`, { defaultValue: r.label || '' })
+            : r.label || '';
+        return t(r.key.replace(/^menus\./, ''), { count: r.count, n: r.n, defaultValue: repli });
+      }
       if (fr && r.label) return r.label;
       const cles = Array.isArray(r.keys) ? r.keys : Array.isArray(r.ingredients) ? r.ingredients : null;
       if (r.type === 'frigo' && cles && cles.length)
@@ -1370,7 +1378,8 @@ export default function WeekScreen({
               favorites: m.favorites,
               cooked: m.cooked,
               ingredients,
-              recipes: recipeById,
+              // liste fermée (le moteur ne parcourt pas l'index des recettes générées)
+              recettes: Array.isArray(m.recipes) ? m.recipes : [],
             }}
             recipeById={recipeById}
             texts={texts}

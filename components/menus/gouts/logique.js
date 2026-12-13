@@ -217,7 +217,8 @@ export function noteDepuisGouts(gouts, id) {
     if (!estObjet(src)) return null;
     const x = src[id];
     if (typeof x === 'string') return ok(x);
-    if (estObjet(x)) return ok(x.note) || ok(x.foyer) || null;
+    // moteur : { n, u, p: { <personne>: { n, u } } } ; seule la note du foyer est lue ici
+    if (estObjet(x)) return ok(x.n) || ok(x.note) || ok(x.foyer) || null;
     return null;
   };
   return lire(gouts.notes) || lire(gouts.recettes) || null;

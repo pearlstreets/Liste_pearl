@@ -130,6 +130,9 @@ describe('note privée', () => {
   });
   test('note lue dans l état du moteur, plusieurs formes', () => {
     expect(L.noteDepuisGouts({ notes: { a: 'aime' } }, 'a')).toBe('aime');
+    // forme du moteur (lib/menus/goutsModele.js) : n = note du foyer, p = notes par personne
+    expect(L.noteDepuisGouts({ notes: { a: { n: 'bof', u: 1, p: { x: { n: 'aime', u: 1 } } } } }, 'a')).toBe('bof');
+    expect(L.noteDepuisGouts({ notes: { a: { u: 1, p: { x: { n: 'aime', u: 1 } } } } }, 'a')).toBe(null);
     expect(L.noteDepuisGouts({ notes: { a: { note: 'bof' } } }, 'a')).toBe('bof');
     expect(L.noteDepuisGouts({ recettes: { a: { note: 'pasAime' } } }, 'a')).toBe('pasAime');
     expect(L.noteDepuisGouts({ notes: { a: 'super' } }, 'a')).toBe(null);
@@ -247,6 +250,26 @@ describe('adaptateur du moteur de goûts', () => {
       ['refuser', 'r', { definitif: true }],
       ['duel', 'a', 'b'],
     ]);
+  });
+
+  test('formes du vrai moteur (réponses synchrones, recettes entières, raisons avec clé)', async () => {
+    api._moteurPourTests({
+      lireGouts: () => ({ notes: { r: { n: 'aime', u: 1 } }, refus: {} }),
+      listeRefusDefinitifs: () => [{ id: 'x', u: 2 }],
+      duelSuivant: () => ({ a: { id: 'a', course: 'plat' }, b: { id: 'b', course: 'plat' } }),
+      raisonsRepas: () => [{ type: 'rapide', key: 'menus.raisons.rapide', label: 'Prêt en {{count}} min', count: 15 }],
+    });
+    const g = await api.lireGouts();
+    expect(L.noteDepuisGouts(g, 'r')).toBe('aime');
+    await expect(api.listeRefusDefinitifs()).resolves.toEqual([{ id: 'x', u: 2 }]);
+    const d = await api.duelSuivant({});
+    expect([L.idDuel(d.a), L.idDuel(d.b)]).toEqual(['a', 'b']);
+    const rs = await api.raisonsRepas({ id: 'r' }, {});
+    const ligne = L.ligneRaisons(rs, {
+      traduire: (r) => r.label.replace('{{count}}', String(r.count)),
+      prefixe: 'Pourquoi :',
+    });
+    expect(ligne).toBe('Pourquoi : Prêt en 15 min');
   });
 });
 
