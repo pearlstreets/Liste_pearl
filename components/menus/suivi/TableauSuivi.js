@@ -203,11 +203,21 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                 : null
             }
           >
-            <Barres
-              valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
-              etiquettes={etiquettes}
-            />
-            <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
+            {aDesValeurs(serie, 'kcal') ? (
+              <>
+                <Barres
+                  valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
+                  etiquettes={etiquettes}
+                />
+                <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
+              </>
+            ) : (
+              <VideGraphique
+                texte={t('suivi.kcalVide', 'Aucun repas noté sur cette période.')}
+                action={t('suivi.noterRepas', 'Noter un repas')}
+                onPress={onAjouter}
+              />
+            )}
           </Bloc>
           <Bloc
             titre={t('suivi.g_seances')}

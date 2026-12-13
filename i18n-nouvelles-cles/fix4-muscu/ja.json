@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "この筋肉の回復を見る",
+      "mp_undoCmd_duree": "セッションを{{n}}分に設定しました",
+      "mp_undoCmd_materiel": "今日のセッションをこの器具に合わせました",
+      "mp_undoCmd_sans": "今週は休ませる筋肉",
+      "mp_undoCmd_plus": "優先する筋肉を追加しました"
+    },
+    "suivi": {
+      "kcalVide": "この期間に記録された食事はありません。",
+      "noterRepas": "食事を記録する"
+    }
+  }
+}

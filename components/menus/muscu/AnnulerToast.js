@@ -18,6 +18,10 @@ const DEFAUTS = {
   mp_undoSeanceRetiree: 'Séance retirée',
   mp_undoDuplique: 'Séance dupliquée',
   mp_undoJour: 'Jour changé',
+  mp_undoCmd_duree: 'Séance réglée à {{n}} min',
+  mp_undoCmd_materiel: 'Séance du jour réglée sur ce matériel',
+  mp_undoCmd_sans: 'Muscles laissés de côté cette semaine',
+  mp_undoCmd_plus: 'Muscles prioritaires ajoutés',
 };
 
 /** bottom : hauteur à laisser libre sous le bandeau (barre d'onglets), sinon la barre système. */

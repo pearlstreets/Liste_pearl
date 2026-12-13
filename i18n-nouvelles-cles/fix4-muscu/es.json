@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "muscu": {
+      "pg_voirRecupMuscle": "Ver la recuperación de este músculo",
+      "mp_undoCmd_duree": "Sesión ajustada a {{n}} min",
+      "mp_undoCmd_materiel": "Sesión de hoy ajustada a este material",
+      "mp_undoCmd_sans": "Músculos apartados esta semana",
+      "mp_undoCmd_plus": "Músculos prioritarios añadidos"
+    },
+    "suivi": {
+      "kcalVide": "Ninguna comida anotada en este periodo.",
+      "noterRepas": "Anotar una comida"
+    }
+  }
+}

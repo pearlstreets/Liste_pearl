@@ -65,8 +65,11 @@ const Silhouette = memo(function Silhouette({ face, recovery, choisi, onChoisir,
   );
 });
 
-/** journal : séances ; sansTitre : titre de section caché (carte montrée dans une feuille déjà titrée). */
-function CarteRecup({ journal, sansTitre }) {
+/**
+ * journal : séances ; sansTitre : titre de section caché (carte montrée dans une feuille déjà titrée) ;
+ * muscle : muscle choisi à l'ouverture (ligne touchée dans « Cette semaine par muscle »).
+ */
+function CarteRecup({ journal, sansTitre, muscle }) {
   const ctx = useMuscu();
   const { t, program, muscleName, dayName } = ctx;
   const log = Array.isArray(journal) ? journal : ctx.log;
@@ -80,7 +83,7 @@ function CarteRecup({ journal, sansTitre }) {
       return ctx.recovery;
     }
   }, [journal, ctx.recovery]);
-  const [choisi, setChoisi] = useState(null);
+  const [choisi, setChoisi] = useState(typeof muscle === 'string' ? muscle : null);
   const prochaine = useMemo(() => {
     try {
       return program ? nextDay(program, log) : null;
@@ -93,7 +96,7 @@ function CarteRecup({ journal, sansTitre }) {
     [choisi, recovery, program, log]
   );
   const aRecup = !!recovery && Object.keys(recovery).length > 0;
-  if (!aRecup && !prochaine) return null;
+  if (!aRecup && !prochaine && !choisi) return null;
   const nom = (m) => muscleName(m);
 
   let detail = null;

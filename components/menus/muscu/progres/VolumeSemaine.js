@@ -1,5 +1,7 @@
 // « Cette semaine par muscle » : séries de la semaine en cours par groupe musculaire contre la zone cible
 // (selon niveau et objectif), barre colorée (en dessous, dans la zone, au-dessus) et repères de la zone.
+// Toucher une ligne ouvre la récupération du muscle (carte du corps). La ligne sert aussi à la carte de
+// montée d'Aujourd'hui : mêmes chiffres, même arrondi, même zone (volumeParMuscle).
 import React, { memo, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../../ui/IoniconsSens';
@@ -13,7 +15,7 @@ import { couleurZone, Titre } from './commun';
 
 const COURT = 6;
 
-const Ligne = memo(function Ligne({ v, nom, t, fmt }) {
+export const Ligne = memo(function Ligne({ v, nom, t, fmt, onPress }) {
   const echelle = Math.max(v.max * 1.25, v.sets, 1);
   const pct = Math.min(1, v.sets / echelle);
   const c = couleurZone(v.zone);
@@ -23,17 +25,26 @@ const Ligne = memo(function Ligne({ v, nom, t, fmt }) {
       : v.zone === 'audessus'
         ? t('muscu.pg_zoneAu', 'Au-dessus')
         : t('muscu.pg_zoneOk', 'Dans la zone');
+  const Cadre = onPress ? TouchableOpacity : View;
   return (
-    <View
+    <Cadre
       style={s.ligne}
       accessible
+      {...(onPress
+        ? {
+            onPress: () => onPress(v.muscle),
+            activeOpacity: 0.7,
+            accessibilityRole: 'button',
+            accessibilityHint: t('muscu.pg_voirRecupMuscle', 'Voir la récupération de ce muscle'),
+          }
+        : null)}
       accessibilityLabel={`${nom}, ${t('muscu.pg_series', {
         count: v.sets,
         n: fmt(v.sets),
         defaultValue: '{{n}} séries',
       })}, ${t('muscu.pg_cible', { min: v.min, max: v.max, defaultValue: 'cible {{min}} à {{max}}' })}, ${zoneTxt}`}
     >
-      <Text style={s.nom} numberOfLines={1}>
+      <Text style={s.nom} numberOfLines={2}>
         {nom}
       </Text>
       <View style={s.piste}>
@@ -51,11 +62,15 @@ const Ligne = memo(function Ligne({ v, nom, t, fmt }) {
         </Text>
         <Text style={s.valZ}>{` / ${v.min}-${v.max}`}</Text>
       </Text>
-    </View>
+      {onPress ? (
+        <Ionicons name="chevron-forward" size={14} color={A.muted} style={s.chevron} />
+      ) : null}
+    </Cadre>
   );
 });
 
-function VolumeSemaine({ journal }) {
+/** journal : séances affichées ; onMuscle(muscle) : toucher une ligne (récupération du muscle). */
+function VolumeSemaine({ journal, onMuscle }) {
   const ctx = useMuscu();
   const { t, profile, program, today, muscleName, fmt } = ctx;
   const log = Array.isArray(journal) ? journal : ctx.log;
@@ -108,7 +123,14 @@ function VolumeSemaine({ journal }) {
           </TexteEquilibre>
         ) : null}
         {vus.map((v) => (
-          <Ligne key={v.muscle} v={v} nom={muscleName(v.muscle)} t={t} fmt={fmt} />
+          <Ligne
+            key={v.muscle}
+            v={v}
+            nom={muscleName(v.muscle)}
+            t={t}
+            fmt={fmt}
+            onPress={onMuscle}
+          />
         ))}
         <View style={s.legende}>
           {['sous', 'optimal', 'audessus'].map((z) => (
@@ -143,8 +165,9 @@ const s = creerStyles(() => ({
   tete: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.s, minHeight: 28 },
   resume: { flex: 1, fontSize: 14, fontWeight: '700', color: A.ink, marginEnd: ESPACE.s },
   aide: { fontSize: 13, lineHeight: 18, color: A.muted, marginBottom: ESPACE.s },
-  ligne: { flexDirection: 'row', alignItems: 'center', height: 30 },
-  nom: { width: 92, fontSize: 13, fontWeight: '600', color: A.ink },
+  ligne: { flexDirection: 'row', alignItems: 'center', minHeight: 30, paddingVertical: 2 },
+  // Nom sur deux lignes au besoin (« Ischio-jambiers », langues longues), jamais coupé par « … ».
+  nom: { width: 92, fontSize: 13, lineHeight: 16, fontWeight: '600', color: A.ink },
   piste: {
     flex: 1,
     height: 8,
@@ -158,6 +181,7 @@ const s = creerStyles(() => ({
   val: { minWidth: 62, textAlign: 'right' },
   valN: { fontSize: 13, fontWeight: '800' },
   valZ: { fontSize: 12, fontWeight: '500', color: A.muted },
+  chevron: { marginStart: 4 },
   legende: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.s, gap: ESPACE.m },
   leg: { flexDirection: 'row', alignItems: 'center' },
   pastille: { width: 8, height: 8, borderRadius: 4, marginEnd: 6 },

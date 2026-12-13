@@ -130,6 +130,8 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
   const [nbVus, setNbVus] = useState(HISTORY_SHORT);
   const [photosOpen, setPhotosOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  // Muscle touché dans « Cette semaine par muscle » : sa récupération sur la carte du corps, en feuille.
+  const [muscleVu, setMuscleVu] = useState(null);
   // Journal du contexte : l'import CSV le met à jour lui-même (reloadLog), aucun journal gardé en double.
   const log = logCtx;
 
@@ -287,7 +289,7 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
 
       {hasLog ? <Plateaux journal={logVu} onOuvrir={setDetail} /> : null}
 
-      {hasLog ? <VolumeSemaine journal={logVu} /> : null}
+      {hasLog ? <VolumeSemaine journal={logVu} onMuscle={setMuscleVu} /> : null}
 
       <WeightCard profile={profile} all={pesees} onAdd={() => setWeightOpen(true)} />
 
@@ -443,6 +445,13 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
         all={pesees}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+      <Sheet
+        visible={!!muscleVu}
+        onClose={() => setMuscleVu(null)}
+        title={t('muscu.av_st_recovery')}
+      >
+        {muscleVu ? <CarteRecup key={muscleVu} journal={logVu} sansTitre muscle={muscleVu} /> : null}
+      </Sheet>
       <ImportCsv
         visible={importOpen}
         onClose={() => setImportOpen(false)}

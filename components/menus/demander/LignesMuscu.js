@@ -29,14 +29,25 @@ const CMD_FR = {
   plus: ['Plus de {{liste}}', 'Ajoutés à vos muscles prioritaires, avec un exercice s’il en manquait.'],
 };
 
+// Bandeau « … · Annuler » montré sur l'écran Muscu une fois la feuille fermée (clés de AnnulerToast).
+export const UNDO_CMD = {
+  duree: 'mp_undoCmd_duree',
+  materiel: 'mp_undoCmd_materiel',
+  sans: 'mp_undoCmd_sans',
+  plus: 'mp_undoCmd_plus',
+};
+
 /**
  * Commande rapide (« séance de 45 min »…) : « Appliquer », puis « Fait » et « Annuler » (tout est rendu tel
- * quel : fiche et programme d'avant). Rien n'est changé sans l'appui.
+ * quel : fiche et programme d'avant). Rien n'est changé sans l'appui. Après « Appliquer », l'annulation
+ * reste offerte par le bandeau de l'écran Muscu quand la feuille est fermée (une seule annulation possible,
+ * qu'elle vienne de la carte ou du bandeau).
  */
 function CarteCommande({ cmd, cle, marquerFait }) {
   const t = useT();
   const mu = useMuscu();
   const [etat, setEtat] = useState(null); // null | { undo } | 'rien' | 'annule'
+  const bandeau = useRef(null); // annulation offerte au bandeau de l'écran Muscu
   if (!cmd || !CMD_FR[cmd.type]) return null;
   const liste = (cmd.type === 'materiel' ? cmd.equip || [] : cmd.muscles || [])
     .map((x) => {
@@ -62,14 +73,44 @@ function CarteCommande({ cmd, cle, marquerFait }) {
       r = null;
     }
     const ok = r && typeof r.undo === 'function';
-    setEtat(ok ? { undo: r.undo } : 'rien');
-    if (ok && marquerFait) marquerFait(cle);
+    if (!ok) {
+      setEtat('rien');
+      return;
+    }
+    let defait = false;
+    const undoUneFois = () => {
+      if (defait) return;
+      defait = true;
+      r.undo();
+    };
+    // Annulé depuis le bandeau : la carte (si elle est encore là) le montre aussi.
+    const depuisBandeau = () => {
+      undoUneFois();
+      setEtat('annule');
+      if (marquerFait) marquerFait(cle, false);
+    };
+    setEtat({ undo: undoUneFois });
+    if (marquerFait) marquerFait(cle);
+    bandeau.current = depuisBandeau;
+    try {
+      if (typeof mu.offerUndo === 'function')
+        mu.offerUndo(UNDO_CMD[cmd.type], depuisBandeau, { n: cmd.min, liste });
+    } catch {
+      // pas de bandeau : la carte garde son « Annuler »
+    }
   };
   const annuler = () => {
     try {
       if (etat && etat.undo) etat.undo();
     } catch {
       // rien n'a changé
+    }
+    try {
+      // Retire le bandeau seulement s'il porte encore cette commande (pas un changement plus récent).
+      if (mu.undo && mu.undo.run === bandeau.current && typeof mu.clearUndo === 'function')
+        mu.clearUndo();
+    } catch {
+      // bandeau déjà parti
     }
     setEtat('annule');
     if (marquerFait) marquerFait(cle, false);
