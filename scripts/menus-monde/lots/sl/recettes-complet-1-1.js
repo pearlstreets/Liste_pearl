@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'plasas-sierra-leone-epinards-huile-palme-poisson',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 520, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 670, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'epinard-surgele 800 g, maquereau 400 g, oignon 200 g, piment-frais 1 u, huile-palme 4 cs, sel 1 cc, riz 300 g',
     timers: { 1: [900, 'feu'], 2: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'groundnut-stew-sierra-leone-poulet-arachide-riz',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 790, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 1120, protein: 59, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'cuisse-poulet 1000 g, beurre-cacahuete 150 g, oignon 200 g, tomate-concassee 400 g, concentre-tomate 70 g, piment-frais 1 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'okra-soup-sierra-leone-gombo-poisson-riz',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 630, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'gombo 500 g, maquereau 400 g, oignon 200 g, tomate 300 g, piment-frais 1 u, huile-palme 3 cs, sel 1 cc, riz 300 g',
     timers: { 1: [900, 'feu'], 2: [600, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'akara-sierra-leone-beignets-niebe',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 380, protein: 16, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 540, protein: 16, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'niebe 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 8 cs',
     timers: { 0: [10800, 'repos'], 3: [480, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'kanya-sierra-leone-riz-arachide-sucre',
-    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 430, protein: 9, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 2, kcal: 540, protein: 13, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'riz 200 g, cacahuete 150 g, sucre 100 g, huile-tournesol 1 cs, sel 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [420, 'feu'] },

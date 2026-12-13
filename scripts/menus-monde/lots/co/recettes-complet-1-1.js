@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'perro-caliente-colombien',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 760, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 1320, protein: 33, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'saucisse 400 g, baguette 2 u, pomme-de-terre 300 g, huile-tournesol 6 cs, sel 1 cc, ananas 1 u, mayonnaise 6 cs, ketchup 4 cs, fromage-rape 80 g',
     timers: { 0: [300, 'feu'], 1: [480, 'feu'] },

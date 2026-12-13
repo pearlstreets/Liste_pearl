@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'malva-pudding-abricot-lesotho',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 520, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 760, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver', 'automne'],
     ing: 'oeuf 2 u, sucre 250 g, confiture 100 g, farine 200 g, bicarbonate 1 cc, vinaigre 1 cs, beurre 100 g, lait 350 ml',
     timers: { 2: [2400, 'four'] },

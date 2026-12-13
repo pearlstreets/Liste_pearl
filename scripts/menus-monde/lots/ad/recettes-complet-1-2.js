@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'menjar-blanc-andorran-amande-cannelle',
-    course: 'dessert', timeMin: 140, difficulty: 1, kcal: 290, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 140, difficulty: 1, kcal: 390, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'amande-poudre 120 g, lait 600 ml, maizena 4 cs, sucre 80 g, cannelle 1 cc',
     timers: { 1: [300, 'feu'], 2: [300, 'feu'], 3: [7200, 'repos'] },

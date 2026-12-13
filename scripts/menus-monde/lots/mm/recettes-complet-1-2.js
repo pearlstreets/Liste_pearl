@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'thayet-thee-thoke-salade-mangue-birmanie',
-    course: 'plat', timeMin: 20, difficulty: 1, kcal: 330, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 330, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'sans-cuisson'],
     ing: 'mangue 3 u, oignon-rouge 100 g, cacahuete 60 g, sesame 2 cs, citron-vert 2 u, piment-frais 1 u, coriandre 20 g, huile-tournesol 3 cs, sucre 10 g, sel 1 cc',
     t: {

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sweet-potato-pone-patate-douce-coco-liberia',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 530, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch'],
     ing: 'patate-douce 700 g, noix-coco-rapee 50 g, lait-coco 200 ml, gingembre 20 g, sucre-roux 80 g, farine 100 g, oeuf 1 u, muscade 0.5 cc, cannelle 1 cc',
     timers: { 2: [3000, 'four'], 3: [900, 'repos'] },

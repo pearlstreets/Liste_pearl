@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'benny-cake-bahamien-sesame-sucre-roux',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 280, protein: 5, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 730, protein: 13, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'sesame 100 g, farine 250 g, sucre-roux 150 g, beurre 100 g, oeuf 1 u, levure 1 cc',
     timers: { 0: [180, 'feu'], 3: [900, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'boiled-fish-bahamien-poisson-pommes-de-terre-citron',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 380, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 240, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'cabillaud 500 g, pomme-de-terre 500 g, oignon 150 g, poivron 100 g, citron 1 u, piment-frais 1 u, thym 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [600, 'feu'], 2: [480, 'feu'] },

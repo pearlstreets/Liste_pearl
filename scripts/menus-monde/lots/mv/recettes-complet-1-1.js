@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'fihunu-mas-thon-grille-piment-maldives',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 480, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 640, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'steak-thon 800 g, ail 3 u, piment-frais 2 u, piment 1 cc, citron-vert 2 u, sel 1 cc, huile-tournesol 2 cs, riz 300 g',
     timers: { 1: [1800, 'repos'], 2: [360, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kukulhu-riha-curry-poulet-coco-maldives',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 740, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 1060, protein: 53, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, oignon 200 g, ail 3 u, gingembre 20 g, curry 2 cs, piment 1 cc, curcuma 1 cc, cannelle 1 cc, lait-coco 400 ml, huile-tournesol 2 cs, sel 1.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [1800, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'tuna-kavaabu-croquettes-thon-maldives',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 470, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 630, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'thon-conserve 420 g, pomme-de-terre 400 g, oignon 150 g, piment-frais 1 u, citron-vert 1 u, oeuf 2 u, chapelure 100 g, sel 1 cc, poivre 0.5 cc, huile-tournesol 8 cs',
     timers: { 0: [1200, 'feu'], 3: [480, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'bajiya-chaussons-thon-oignon-maldives',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 560, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 780, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['batch'],
     ing: 'farine 300 g, thon-conserve 280 g, oignon 200 g, piment-frais 1 u, noix-coco-rapee 40 g, citron-vert 1 u, curry 1 cc, sel 1.5 cc, huile-tournesol 10 cs',
     timers: { 0: [1200, 'repos'], 1: [300, 'feu'], 4: [480, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'theluli-mas-thon-frit-epices-maldives',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 560, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 830, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'steak-thon 800 g, ail 3 u, piment 1 cc, curcuma 1 cc, cumin 1 cc, citron-vert 1 u, sel 1 cc, farine 60 g, huile-tournesol 6 cs, riz 300 g',
     timers: { 1: [1200, 'repos'], 2: [360, 'feu'] },

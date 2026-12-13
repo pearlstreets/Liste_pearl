@@ -63,9 +63,9 @@ module.exports = [
   },
   {
     id: 'frites-belges-double-cuisson',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 720, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 540, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'pomme-de-terre 1200 g, huile-tournesol 1500 ml, sel 1.5 cc, oeuf 1 u, moutarde 1 cc, vinaigre 1 cs',
+    ing: 'pomme-de-terre 1200 g, huile-tournesol 8 cs, sel 1.5 cc, oeuf 1 u, moutarde 1 cc, vinaigre 1 cs',
     timers: { 2: [420, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Frites belges en deux cuissons, mayonnaise maison',

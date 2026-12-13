@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'tushpara-kazakh-soupe-raviolis-agneau',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 450, protein: 24, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 450, protein: 24, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['hiver'],
     ing: 'farine 300 g, oeuf 1 u, agneau 300 g, oignon 200 g, persil 20 g, aneth 10 g, laurier 1 u, sel 2 cc, poivre 1 cc',
     timers: { 0: [1200, 'repos'], 3: [300, 'feu'] },

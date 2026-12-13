@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'banane-coco-comorienne-dessert',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 350, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'banane 800 g, lait-coco 400 ml, gousse-vanille 1 u, sucre 60 g, noix-coco-rapee 30 g',
     timers: { 1: [300, 'feu'], 2: [600, 'feu'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'bocadillo-calamares-madrid',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 620, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 840, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'calamar 600 g, farine 100 g, sel 1 cc, huile-tournesol 300 ml, citron 1 u, mayonnaise 4 cs, baguette 2 u',
+    ing: 'calamar 600 g, farine 100 g, sel 1 cc, huile-tournesol 5 cs, citron 1 u, mayonnaise 4 cs, baguette 2 u',
     timers: { 2: [240, 'feu'] },
     t: {
       fr: ['Bocadillo de calamares de Madrid',

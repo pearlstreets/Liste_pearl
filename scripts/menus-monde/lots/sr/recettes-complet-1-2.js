@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'heri-heri-surinamais-racines-plantain-morue-salee',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 850, protein: 54, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 400 g, manioc 400 g, taro 400 g, patate-douce 300 g, plantain 400 g, oignon 300 g, piment-frais 1 u, tomate 200 g, huile-tournesol 4 cs, sel 1 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [600, 'feu'] },

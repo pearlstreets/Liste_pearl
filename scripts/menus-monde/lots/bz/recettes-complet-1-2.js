@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'dukunu-garifuna-mais-banane-vapeur',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 430, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 550, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'masa-harina 300 g, plantain 400 g, lait-coco 200 ml, sucre-roux 3 cs, sel 1 cc, cannelle 0.5 cc',
     timers: { 2: [2700, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'relleno-negro-belizien-soupe-noire-poulet-piments',
-    course: 'plat', timeMin: 100, difficulty: 3, kcal: 690, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 3, kcal: 1080, protein: 78, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1200 g, porc-hache 300 g, oeuf 4 u, piments-sees 30 g, tortilla-mais 4 u, oignon 200 g, ail 4 u, tomate 200 g, vinaigre 2 cs, cumin 1 cc, origan 1 cc, cannelle 0.5 cc, piment-jamaique 0.5 cc, huile-tournesol 3 cs, sel 1.5 cc, poivre 1 cc',
     timers: { 1: [2400, 'feu'], 2: [600, 'feu'], 3: [900, 'feu'], 4: [300, 'feu'] },

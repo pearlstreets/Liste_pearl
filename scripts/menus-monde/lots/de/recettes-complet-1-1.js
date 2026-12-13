@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'bratwurst-broetchen-moutarde',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 690, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 970, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'saucisse 600 g, oignon 300 g, moutarde 4 cs, baguette 2 u, huile-tournesol 2 cs, sel 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [720, 'feu'] },

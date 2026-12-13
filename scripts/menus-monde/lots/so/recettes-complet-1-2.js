@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'kac-kac-beignets-somaliens-cardamome-sucre',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 380, protein: 6, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 510, protein: 10, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, sucre 100 g, oeuf 1 u, lait 100 ml, cardamome 1 cc, levure 2 cc, huile-tournesol 500 ml, sel 0.5 cc',
+    ing: 'farine 300 g, sucre 100 g, oeuf 1 u, lait 100 ml, cardamome 1 cc, levure 2 cc, huile-tournesol 3 cs, sel 0.5 cc',
     timers: { 1: [1200, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Kac kac, petits beignets somaliens à la cardamome',

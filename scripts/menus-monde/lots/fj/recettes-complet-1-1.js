@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'kari-poulet-fidjien-indo',
-    course: 'plat', timeMin: 65, difficulty: 1, kcal: 690, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 1, kcal: 920, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'cuisse-poulet 800 g, pomme-de-terre 500 g, oignon 200 g, ail 3 u, gingembre 20 g, curry 3 cs, curcuma 1 cc, tomate 200 g, huile-tournesol 3 cs, sel 1 cc, coriandre 10 g, riz 300 g',
     timers: { 0: [480, 'feu'], 2: [1800, 'feu'] },

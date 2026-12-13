@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bouillie-mais-lait-equato-guineenne',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 380, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 250, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide', 'economique'],
     ing: 'farine-mais-precuite 120 g, lait 800 ml, sucre 40 g, cannelle 1 cc, vanille 1 cc',
     timers: { 2: [600, 'feu'] },

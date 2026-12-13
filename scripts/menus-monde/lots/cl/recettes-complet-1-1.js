@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pan-con-palta-marraqueta-avocat-chilien',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 480, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 710, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson'],
     ing: 'baguette 2 u, avocat 3 u, citron 1 u, huile-olive 1 cs, sel 0.5 cc',
     t: {

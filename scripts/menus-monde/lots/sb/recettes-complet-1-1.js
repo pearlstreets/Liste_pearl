@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'poulet-coco-patate-douce-salomonais',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 650, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 890, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 1000 g, patate-douce 600 g, lait-coco 400 ml, oignon 150 g, ail 2 u, gingembre 20 g, huile-tournesol 2 cs, sel 1 cc',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [2100, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'pudding-taro-patate-douce-coco-salomonais',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'economique'],
     ing: 'taro 600 g, patate-douce 400 g, lait-coco 400 ml, noix-coco-rapee 40 g, sel 1 cc',
     timers: { 2: [3000, 'four'] },
@@ -239,7 +239,7 @@ module.exports = [
   },
   {
     id: 'bananes-coco-salomonaises',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 280, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 390, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'banane 800 g, lait-coco 300 ml, sucre 30 g, noix-coco-rapee 20 g',
     timers: { 1: [900, 'feu'] },

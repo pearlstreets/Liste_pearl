@@ -4,7 +4,7 @@ module.exports = [
     id: 'beignets-coco-i-kiribati-petit-dejeuner',
     course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 560, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 300 g, noix-coco-rapee 50 g, sucre 50 g, levure 2 cc, sel 1 cc, lait-coco 200 ml, huile-tournesol 400 ml',
+    ing: 'farine 300 g, noix-coco-rapee 50 g, sucre 50 g, levure 2 cc, sel 1 cc, lait-coco 200 ml, huile-tournesol 3 cs',
     timers: { 1: [600, 'repos'], 2: [480, 'feu'] },
     t: {
       fr: ['Beignets de farine à la noix de coco de Kiribati',

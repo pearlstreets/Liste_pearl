@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kremsnita-creme-feuilletee-montenegro',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 430, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 900, protein: 19, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'pate-feuilletee 2 u, lait 600 ml, sucre 120 g, maizena 40 g, oeuf 3 u, sucre-vanille 8 g, creme 200 ml, sucre-glace 20 g',
     timers: { 0: [1200, 'four'], 1: [480, 'feu'], 3: [10800, 'repos'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'popara-pain-trempe-fromage-lait-montenegro',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 480, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 320, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver', 'economique'],
     ing: 'pain-campagne 1 u, lait 600 ml, feta 200 g, beurre 40 g, sel 0.5 cc',
     timers: { 1: [300, 'feu'] },

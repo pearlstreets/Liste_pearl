@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'salade-avocat-crevettes-equato-guineenne',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 380, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 480, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'leger', 'rapide'],
     ing: 'avocat 3 u, crevette 300 g, citron-vert 2 u, tomate 200 g, oignon 60 g, coriandre 20 g, huile-tournesol 2 cs, sel 1 cc, poivre 1 cc',
     timers: { 0: [180, 'feu'] },
@@ -300,7 +300,7 @@ module.exports = [
     id: 'puff-puff-equato-guineens-beignets-sucres',
     course: 'dessert', timeMin: 90, difficulty: 2, kcal: 640, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, sucre 80 g, levure-boulangere 7 g, sel 1 cc, huile-tournesol 600 ml',
+    ing: 'farine 400 g, sucre 80 g, levure-boulangere 7 g, sel 1 cc, huile-tournesol 3 cs',
     timers: { 1: [3600, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: [`Puff-puff équato-guinéens, beignets moelleux sucrés`,

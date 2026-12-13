@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'beignets-bananes-sierra-leone',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 450, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 640, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants', 'economique'],
     ing: 'banane 600 g, farine 200 g, sucre 50 g, levure 1 cc, sel 0.5 cc, huile-tournesol 8 cs',
     timers: { 2: [360, 'feu'] },

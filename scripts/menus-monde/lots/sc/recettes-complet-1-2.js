@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'crepes-banane-coco-seychelloises',
-    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 410, protein: 11, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 520, protein: 14, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['enfants', 'rapide'],
     ing: 'farine 200 g, oeuf 2 u, lait 400 ml, banane 400 g, noix-coco-rapee 40 g, sucre 30 g, huile-tournesol 2 cs, sel 0.5 cc',
     timers: { 0: [600, 'repos'] },

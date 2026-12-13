@@ -265,7 +265,7 @@ module.exports = [
     id: 'sambusa-djiboutiens-viande-hachee',
     course: 'entree', timeMin: 55, difficulty: 2, kcal: 460, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
-    ing: 'boeuf-hache 400 g, oignon 150 g, ail 2 u, coriandre 20 g, cumin 1 cc, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, feuille-brick 8 u, huile-tournesol 300 ml, farine 20 g',
+    ing: 'boeuf-hache 400 g, oignon 150 g, ail 2 u, coriandre 20 g, cumin 1 cc, piment 0.5 cc, sel 1 cc, poivre 0.5 cc, feuille-brick 8 u, huile-tournesol 4 cs, farine 20 g',
     timers: { 0: [900, 'feu'], 4: [360, 'feu'] },
     t: {
       fr: ['Sambusa djiboutiens, chaussons frits à la viande hachée',

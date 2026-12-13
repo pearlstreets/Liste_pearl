@@ -78,7 +78,7 @@ module.exports = [
     id: 'empanadas-panamennes-farine-mais-boeuf-frites',
     course: 'plat', timeMin: 70, difficulty: 2, kcal: 650, protein: 28, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'boeuf-hache 400 g, farine-mais-precuite 300 g, oignon 150 g, poivron 100 g, ail 2 u, concentre-tomate 35 g, cumin 1 cc, huile-tournesol 500 ml, sel 2 cc',
+    ing: 'boeuf-hache 400 g, farine-mais-precuite 300 g, oignon 150 g, poivron 100 g, ail 2 u, concentre-tomate 35 g, cumin 1 cc, huile-tournesol 7 cs, sel 2 cc',
     timers: { 1: [600, 'repos'], 3: [420, 'feu'] },
     t: {
       fr: ['Empanadas panaméennes, chaussons frits de farine de maïs au boeuf',

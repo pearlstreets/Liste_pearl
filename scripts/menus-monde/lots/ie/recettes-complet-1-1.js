@@ -62,9 +62,9 @@ module.exports = [
   },
   {
     id: 'curry-chips-irlandais',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 560, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 560, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'pomme-de-terre 1000 g, huile-tournesol 600 ml, oignon 100 g, curry 2 cs, farine 20 g, bouillon 1 u, sucre 10 g, sel 1 cc',
+    ing: 'pomme-de-terre 1000 g, huile-tournesol 8 cs, oignon 100 g, curry 2 cs, farine 20 g, bouillon 1 u, sucre 10 g, sel 1 cc',
     timers: { 1: [600, 'feu'], 2: [900, 'feu'] },
     t: {
       fr: ['Curry chips irlandais, frites à la sauce curry douce',

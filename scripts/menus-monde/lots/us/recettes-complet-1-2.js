@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'frites-patate-douce-croustillantes',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 380, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 1, kcal: 380, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'patate-douce 800 g, huile-tournesol 3 cs, maizena 1 cs, paprika 1 cc, sel 1.5 cc, yaourt 2 u, ail 1 u, citron 1 u, ciboulette 10 g',
     timers: { 0: [1200, 'repos'], 2: [1620, 'four'] },
@@ -300,7 +300,7 @@ module.exports = [
   },
   {
     id: 'garlic-parmesan-fries',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 420, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 420, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'pomme-de-terre 1000 g, huile-tournesol 3 cs, ail 4 u, beurre 30 g, parmesan 60 g, persil 15 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [2100, 'four'], 1: [120, 'feu'] },

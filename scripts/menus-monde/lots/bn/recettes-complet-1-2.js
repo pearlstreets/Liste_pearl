@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'cucur-pisang-brunei-beignets-banane-mure',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 380, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 730, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'banane 500 g, farine 150 g, sucre-roux 30 g, sel 1 cc, noix-coco-rapee 30 g, huile-tournesol 12 cs',
     t: {

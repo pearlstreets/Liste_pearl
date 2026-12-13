@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'gozo-sauce-gombo-poisson-fume-centrafricain',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 470, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 670, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'farine-manioc 500 g, gombo 500 g, haddock 300 g, oignon 200 g, tomate 300 g, piment-frais 1 u, huile-palme 3 cs, sel 1 cc',
     timers: { 1: [1200, 'feu'], 2: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'sauce-mbika-graines-courge-epinards-centrafricaine',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 430, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 780, protein: 41, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'economique'],
     ing: 'graines-courge 200 g, epinard 500 g, haddock 300 g, oignon 200 g, tomate 200 g, piment-frais 1 u, huile-palme 2 cs, sel 1 cc, riz 300 g',
     timers: { 2: [1500, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'beignets-banane-plantain-centrafricains',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 380, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 830, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'plantain 600 g, farine 150 g, sucre 40 g, cannelle 1 cc, huile-tournesol 200 ml, sel 0.5 cc',
     timers: { 2: [480, 'feu'] },

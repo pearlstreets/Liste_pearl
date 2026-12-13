@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'qatayef-palestiniens-crepes-fourrees-noix',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 800, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 1180, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'sucre 240 g, citron 0.5 u, eau-fleur-oranger 1 cs, farine 250 g, semoule 50 g, levure-boulangere 1 cc, noix 150 g, cannelle 1 cc, huile-tournesol 12 cs',
     timers: { 0: [600, 'feu'], 1: [1800, 'repos'], 2: [600, 'feu'], 4: [300, 'feu'] },

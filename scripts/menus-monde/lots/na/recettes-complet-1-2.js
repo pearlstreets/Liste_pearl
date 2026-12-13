@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kokoskuchen-namibien-gateau-noix-coco',
-    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 400, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 700, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 200 g, sucre 120 g, beurre 100 g, oeuf 3 u, noix-coco-rapee 80 g, lait 100 ml, levure 2 cc',
     timers: { 3: [2400, 'four'] },

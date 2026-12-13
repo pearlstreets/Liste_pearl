@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: "mallorcas-portoricaines-brioches-enroulees-sucre-glace",
-    course: "petit-dejeuner", timeMin: 180, difficulty: 2, kcal: 420, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: "petit-dejeuner", timeMin: 180, difficulty: 2, kcal: 740, protein: 16, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ["four", "enfants"],
     ing: "farine 400 g, lait 150 ml, oeuf 2 u, beurre 100 g, sucre 80 g, levure-boulangere 1 cs, sel 0.5 cc, sucre-glace 3 cs",
     timers: { 1: [5400, "repos"], 3: [1200, "four"] },

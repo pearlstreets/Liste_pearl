@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'ndagala-burundais-poissons-frits-sauce-tomate',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 480, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 630, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'ete'],
     ing: 'sardine-fraiche 800 g, farine 60 g, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc, oignon 200 g, ail 2 u, tomate-concassee 400 g, piment-frais 1 u',
     timers: { 1: [360, 'feu'], 2: [900, 'feu'], 3: [180, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'brochettes-burundaises-boeuf-oignons-piment',
-    course: 'entree', timeMin: 55, difficulty: 1, kcal: 340, protein: 32, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 340, protein: 32, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'boeuf-rumsteck 600 g, oignon 300 g, piment-frais 1 u, ail 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [660, 'feu'] },
@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'beignets-banane-burundais-sucres',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 340, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 500, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'banane 500 g, farine 200 g, sucre 40 g, levure 1 cc, sel 0.5 cc, huile-tournesol 300 ml',
+    ing: 'banane 500 g, farine 200 g, sucre 40 g, levure 1 cc, sel 0.5 cc, huile-tournesol 5 cs',
     timers: { 1: [900, 'repos'], 2: [480, 'feu'] },
     t: {
       fr: ["Beignets de banane burundais sucrés",

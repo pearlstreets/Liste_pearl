@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bolo-de-cacau-sao-tomeen-chocolat',
-    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 430, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 65, difficulty: 1, kcal: 760, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 200 g, cacao 40 g, sucre 180 g, beurre 150 g, oeuf 3 u, lait 150 ml, levure 2 cc',
     timers: { 2: [2400, 'four'], 3: [600, 'repos'] },

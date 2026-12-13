@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'placinte-cu-dovleac-chaussons-potiron-moldavie',
-    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 340, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 2, kcal: 510, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne', 'enfants'],
     ing: 'potiron 600 g, sucre 60 g, cannelle 1 cc, farine 300 g, yaourt 1 u, huile-tournesol 4 cs, sel 0.5 cc, bicarbonate 0.5 cc',
     oven: 200,

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pollo-encebollado-salvadorien-poulet-oignons',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 480, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 850, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'cuisse-poulet 800 g, oignon 600 g, ail 3 u, tomate 300 g, poivron 150 g, citron 1 u, huile-tournesol 3 cs, laurier 2 u, origan 1 cc, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 2: [1500, 'feu'], 3: [1080, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'tamales-de-gallina-salvadoriens-papillotes-mais',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 520, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 920, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['batch'],
     ing: 'masa-harina 400 g, cuisse-poulet 600 g, tomate 400 g, poivron 150 g, oignon 150 g, ail 2 u, epi-mais 2 u, huile-tournesol 5 cs, paprika 1 cc, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 3: [3000, 'feu'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'accras-morue-dominiquais',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 430, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 540, protein: 42, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'morue-salee 300 g, farine 250 g, levure 2 cc, oignon-nouveau 60 g, ail 2 u, thym-frais 5 g, piment-frais 3 u, citron-vert 2 u, huile-tournesol 500 ml, poivre 1 cc',
+    ing: 'morue-salee 300 g, farine 250 g, levure 2 cc, oignon-nouveau 60 g, ail 2 u, thym-frais 5 g, piment-frais 3 u, citron-vert 2 u, huile-tournesol 4 cs, poivre 1 cc',
     timers: { 0: [1200, 'repos'], 2: [1800, 'repos'], 3: [600, 'feu'] },
     t: {
       fr: ['Accras de morue de la Dominique, sauce pimentée',

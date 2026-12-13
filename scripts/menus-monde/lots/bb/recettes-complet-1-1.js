@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'cutter-barbadien-sandwich-poisson-frit-pain',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 560, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 740, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'merlu 600 g, citron-vert 2 u, ail 2 u, thym 1 cc, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, farine 100 g, huile-tournesol 6 cs, pain-burger 4 u, tomate 200 g, salade 1 u, mayonnaise 60 g',
     timers: { 0: [900, 'repos'], 2: [360, 'feu'] },

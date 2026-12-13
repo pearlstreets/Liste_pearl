@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kashata-tanzaniennes-cacahuete-coco-caramel',
-    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 520, protein: 14, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 870, protein: 19, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'cacahuete 300 g, noix-coco-rapee 100 g, sucre 200 g, cardamome 0.5 cc, huile-tournesol 1 cs',
     timers: { 0: [300, 'feu'], 1: [480, 'feu'], 4: [1800, 'repos'] },

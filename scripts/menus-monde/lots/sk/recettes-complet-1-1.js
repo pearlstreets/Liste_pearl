@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'segedinsky-gulas-slovaque-porc-choucroute-creme',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 880, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'porc-echine 800 g, choucroute 600 g, oignon 300 g, ail 2 u, paprika 2 cc, carvi 1 cc, laurier 2 u, farine 30 g, creme 200 ml, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, pomme-de-terre 800 g',
     timers: { 0: [600, 'feu'], 2: [4200, 'feu'], 3: [600, 'feu'] },
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'vyprazany-syr-slovaque-fromage-pane-frites-tartare',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 880, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1390, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'emmental 600 g, farine 80 g, oeuf 3 u, chapelure 150 g, huile-tournesol 600 ml, pomme-de-terre 800 g, mayonnaise 6 cs, cornichon 60 g, capres 1 cs, persil 10 g, citron 1 u, sel 1 cc',
+    ing: 'emmental 600 g, farine 80 g, oeuf 3 u, chapelure 150 g, huile-tournesol 11 cs, pomme-de-terre 800 g, mayonnaise 6 cs, cornichon 60 g, capres 1 cs, persil 10 g, citron 1 u, sel 1 cc',
     timers: { 1: [900, 'four'] },
     oven: 220,
     t: {
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'kuraci-paprikas-slovaque-poulet-paprika-creme-halusky',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1130, protein: 58, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['automne', 'hiver'],
     ing: 'cuisse-poulet 1000 g, oignon 250 g, paprika 2 cs, huile-tournesol 3 cs, creme 200 ml, farine 350 g, oeuf 2 u, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [2400, 'feu'], 3: [300, 'feu'] },
@@ -313,7 +313,7 @@ module.exports = [
   },
   {
     id: 'bryndzove-pirohy-slovaques-raviolis-pommes-de-terre-brebis',
-    course: 'plat', timeMin: 90, difficulty: 3, kcal: 690, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 3, kcal: 870, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'hiver'],
     ing: 'farine 400 g, oeuf 1 u, pomme-de-terre 500 g, feta 200 g, creme-fraiche 100 ml, lardons 150 g, oignon 150 g, beurre 30 g, sel 1.5 cc, poivre 0.25 cc',
     timers: { 4: [480, 'feu'] },

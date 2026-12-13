@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tarteletter-poulet-asperges-danoises',
-    course: 'entree', timeMin: 55, difficulty: 2, kcal: 520, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 740, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['printemps', 'four'],
     ing: 'pate-feuilletee 2 u, poulet-filet 400 g, asperge-verte 300 g, beurre 40 g, farine 40 g, lait 400 ml, bouillon 1 u, muscade 1 cc, sel 1 cc, poivre 1 cc',
     timers: { 0: [900, 'four'], 1: [900, 'feu'], 2: [600, 'feu'] },

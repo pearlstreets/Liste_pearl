@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'poulet-sauce-arachide-gabonais',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 840, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1100, protein: 59, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, beurre-cacahuete 150 g, oignon 200 g, tomate 300 g, concentre-tomate 35 g, ail 3 u, piment-frais 1 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 3: [2400, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'beignets-poisson-sale-gabonais',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 460, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 770, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 300 g, farine 200 g, levure 1 cc, oignon 150 g, piment-frais 2 u, tomate 200 g, poivre 0.5 cc, huile-tournesol 12 cs',
     timers: { 0: [300, 'feu'], 2: [240, 'feu'], 3: [600, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'beignets-banane-coco-gabonais',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 380, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 890, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
     ing: 'banane 500 g, farine 250 g, noix-coco-rapee 50 g, sucre 60 g, levure 1 cc, cannelle 0.5 cc, sel 0.5 cc, huile-tournesol 12 cs',
     timers: { 2: [360, 'feu'] },

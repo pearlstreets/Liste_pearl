@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tamarind-balls-antiguaises-tamarin-sucre',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 290, protein: 1, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 380, protein: 2, leftoverOk: true, keepDays: 10, freezable: false,
     tags: ['rapide', 'enfants', 'economique'],
     ing: 'tamarin 200 g, sucre 250 g',
     timers: { 1: [300, 'feu'], 2: [600, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sarma-croate-chou-choucroute-boeuf-porc',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 560, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 810, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'chou-vert 1000 g, boeuf-hache 300 g, porc-hache 300 g, riz 100 g, oignon 150 g, ail 2 u, paprika 1 cc, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 2 cs, choucroute 500 g, saucisse-fumee 300 g, laurier 2 u',
     timers: { 0: [300, 'feu'], 3: [5400, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'scampi-buzara-croates-gambas-tomate-vin-blanc',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 380, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 560, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'gambas 600 g, tomate-concassee 400 g, ail 4 u, vin-blanc 150 ml, persil 20 g, chapelure 40 g, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc, baguette 1 u',
     timers: { 1: [900, 'feu'], 2: [300, 'feu'] },

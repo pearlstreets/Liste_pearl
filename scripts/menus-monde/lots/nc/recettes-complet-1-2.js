@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'taro-puree-coco-caledonie',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 380, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 380, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'taro 1000 g, lait-coco 250 ml, ail 1 u, huile-tournesol 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'gateau-banane-caledonien-petit-dej',
-    course: 'petit-dejeuner', timeMin: 65, difficulty: 1, kcal: 340, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'petit-dejeuner', timeMin: 65, difficulty: 1, kcal: 720, protein: 12, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants', 'batch'],
     ing: 'banane 600 g, farine 250 g, sucre 100 g, oeuf 2 u, beurre 80 g, levure 2 cc, noix-coco-rapee 40 g, cannelle 1 cc, sel 0.5 cc',
     timers: { 2: [2700, 'four'] },

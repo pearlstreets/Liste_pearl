@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'coconut-drops-lucien-noix-coco-gingembre',
-    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 280, protein: 2, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 55, difficulty: 1, kcal: 630, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'noix-coco-rapee 250 g, sucre-roux 200 g, gingembre 30 g',
     timers: { 1: [480, 'feu'], 2: [300, 'feu'], 3: [1800, 'repos'] },

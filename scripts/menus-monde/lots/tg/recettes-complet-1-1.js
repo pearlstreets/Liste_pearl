@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'djenkoume-togolais-pate-mais-sauce-poulet-tomate',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 760, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1060, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'farine-mais-precuite 400 g, cuisse-poulet 1000 g, tomate-concassee 400 g, concentre-tomate 70 g, oignon 200 g, ail 3 u, gingembre 20 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [2100, 'feu'], 2: [600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'ablo-togolais-galettes-riz-vapeur-poisson-frit',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 640, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1020, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'farine-riz 400 g, levure-boulangere 1 cc, sucre 60 g, sel 1.5 cc, maquereau 600 g, tomate 300 g, oignon 150 g, piment-frais 1 u, huile-tournesol 8 cs, poivre 0.5 cc',
     timers: { 0: [5400, 'repos'], 1: [1500, 'feu'], 2: [720, 'feu'], 3: [600, 'feu'] },

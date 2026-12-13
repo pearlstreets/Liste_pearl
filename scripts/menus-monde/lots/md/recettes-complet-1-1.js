@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sarmale-chou-farcis-porc-riz-moldavie',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 480, protein: 26, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 35, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'chou-vert 1000 g, porc-hache 500 g, riz 100 g, oignon 200 g, aneth 15 g, paprika 1 cc, huile-tournesol 3 cs, tomate-concassee 400 g, concentre-tomate 40 g, laurier 2 u, creme-fraiche 100 ml, sel 2 cc, poivre 1 cc',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'], 3: [4500, 'feu'] },
@@ -310,9 +310,9 @@ module.exports = [
   },
   {
     id: 'gogosi-beignets-moelleux-sucre-glace-moldavie',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 480, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 640, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, lait 200 ml, levure-boulangere 10 g, sucre 40 g, oeuf 1 u, beurre 30 g, sel 0.5 cc, huile-tournesol 500 ml, sucre-glace 30 g, vanille 1 cc',
+    ing: 'farine 400 g, lait 200 ml, levure-boulangere 10 g, sucre 40 g, oeuf 1 u, beurre 30 g, sel 0.5 cc, huile-tournesol 3 cs, sucre-glace 30 g, vanille 1 cc',
     timers: { 1: [3600, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ['Gogoși, beignets moelleux moldaves au sucre glace',

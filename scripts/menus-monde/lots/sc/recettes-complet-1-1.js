@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cari-poule-coco-seychellois-poulet-lait-coco',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 620, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 970, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, oignon 200 g, ail 3 u, gingembre 20 g, tomate 200 g, curry 2 cs, curcuma 1 cc, piment-frais 1 u, thym 1 cc, lait-coco 400 ml, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 2: [2400, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'bred-epinards-coco-seychellois-morue',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 430, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 650, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 300 g, epinard 500 g, oignon 150 g, ail 2 u, gingembre 15 g, tomate 200 g, piment-frais 1 u, lait-coco 200 ml, huile-tournesol 2 cs, poivre 0.5 cc, riz 300 g',
     timers: { 0: [900, 'feu'], 3: [900, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'cari-bringel-seychellois-aubergines-coco',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 440, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 640, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'aubergine 600 g, oignon 150 g, ail 3 u, gingembre 15 g, tomate 200 g, curry 1.5 cs, curcuma 0.5 cc, piment-frais 1 u, thym 1 cc, lait-coco 400 ml, huile-tournesol 3 cs, sel 1 cc, riz 300 g',
     timers: { 2: [1500, 'feu'] },

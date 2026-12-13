@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'muamba-de-galinha-poulet-huile-palme-gombos',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1020, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'cuisse-poulet 1000 g, huile-palme 6 cs, gombo 300 g, oignon 250 g, ail 3 u, tomate-concassee 200 g, piment-frais 1 u, citron 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [1200, 'repos'], 1: [2400, 'feu'], 2: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'mufete-angolais-poisson-grille-banane-manioc',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 690, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 930, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'dorade 4 u, citron 2 u, ail 2 u, sel 1 cc, plantain 800 g, manioc 800 g, oignon 300 g, tomate 300 g, piment-frais 1 u, huile-palme 4 cs',
     timers: { 0: [1200, 'repos'], 1: [1500, 'feu'], 2: [1500, 'four'], 3: [600, 'feu'] },
@@ -212,7 +212,7 @@ module.exports = [
   },
   {
     id: 'kizaka-adapte-epinards-poisson-fume-arachide',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 520, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 670, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'epinard 800 g, haddock 300 g, cacahuete 100 g, huile-palme 3 cs, oignon 200 g, ail 2 u, piment-frais 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [1500, 'feu'] },
@@ -286,7 +286,7 @@ module.exports = [
   },
   {
     id: 'mingau-de-fuba-angolais-bouillie-mais-lait',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 380, protein: 12, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 270, protein: 12, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants', 'rapide', 'economique'],
     ing: 'farine-mais-precuite 120 g, lait 800 ml, sucre 60 g, cannelle 1 cc, sel 0.5 cc',
     timers: { 1: [600, 'feu'] },

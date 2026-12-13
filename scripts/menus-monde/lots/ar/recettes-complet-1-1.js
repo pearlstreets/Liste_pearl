@@ -137,9 +137,9 @@ module.exports = [
   },
   {
     id: 'papas-fritas-provenzal',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 540, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 540, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'pomme-de-terre 1000 g, huile-tournesol 500 ml, ail 4 u, persil 30 g, sel 1.5 cc',
+    ing: 'pomme-de-terre 1000 g, huile-tournesol 7 cs, ail 4 u, persil 30 g, sel 1.5 cc',
     timers: { 1: [480, 'feu'], 2: [240, 'feu'] },
     t: {
       fr: [`Papas fritas provenzal, frites à l'ail et au persil`,

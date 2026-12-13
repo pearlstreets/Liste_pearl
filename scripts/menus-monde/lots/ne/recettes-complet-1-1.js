@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'kilishi-boeuf-seche-arachide-niger',
-    course: 'plat', timeMin: 190, difficulty: 3, kcal: 330, protein: 28, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'entree', timeMin: 190, difficulty: 3, kcal: 330, protein: 28, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['four', 'batch'],
     ing: 'boeuf-rumsteck 400 g, beurre-cacahuete 100 g, ail 2 u, paprika 1 cs, gingembre-poudre 1 cs, piment 1 cc, huile-tournesol 1 cs, sel 1 cc',
     timers: { 1: [1800, 'repos'], 2: [5400, 'four'], 3: [240, 'feu'] },
@@ -314,7 +314,7 @@ module.exports = [
     id: 'alkaki-beignets-tordus-sucres-niger',
     course: 'dessert', timeMin: 70, difficulty: 2, kcal: 700, protein: 12, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['enfants', 'batch'],
-    ing: 'farine 400 g, sucre 150 g, levure 2 cc, muscade 1 cc, sel 1 cc, oeuf 1 u, beurre 40 g, lait 100 ml, huile-tournesol 600 ml',
+    ing: 'farine 400 g, sucre 150 g, levure 2 cc, muscade 1 cc, sel 1 cc, oeuf 1 u, beurre 40 g, lait 100 ml, huile-tournesol 4 cs',
     timers: { 0: [1200, 'repos'], 2: [240, 'feu'], 3: [300, 'feu'] },
     t: {
       fr: ['Alkaki, beignets tordus au sucre',

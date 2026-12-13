@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'beignets-banane-congolais',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 430, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 600, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'banane 500 g, farine 200 g, oeuf 1 u, sucre 100 g, lait 100 ml, cannelle 1 cc, bicarbonate 1 cc, huile-tournesol 300 ml',
+    ing: 'banane 500 g, farine 200 g, oeuf 1 u, sucre 100 g, lait 100 ml, cannelle 1 cc, bicarbonate 1 cc, huile-tournesol 5 cs',
     timers: { 2: [360, 'feu'] },
     t: {
       fr: [`Beignets de banane congolais`,
@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'mikate-beignets-congolais-petit-dejeuner',
-    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 360, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 560, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 50 g, lait 200 ml, oeuf 1 u, sel 0.5 cc, huile-tournesol 400 ml',
+    ing: 'farine 400 g, levure-boulangere 2 cc, sucre 50 g, lait 200 ml, oeuf 1 u, sel 0.5 cc, huile-tournesol 3 cs',
     timers: { 0: [600, 'repos'], 1: [3600, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: [`Mikate, beignets congolais du petit-déjeuner`,

@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'bamia-sud-soudanaise-gombos-agneau-tomate',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 780, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'hiver', 'batch'],
     ing: 'agneau 700 g, gombo 500 g, tomate-concassee 400 g, oignon 200 g, ail 3 u, concentre-tomate 70 g, cumin 1 cc, huile-tournesol 3 cs, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [3000, 'feu'], 3: [900, 'feu'] },
@@ -287,7 +287,7 @@ module.exports = [
   },
   {
     id: 'plantain-frit-sucre-cannelle-soudan-du-sud',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 330, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 440, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'plantain 800 g, huile-tournesol 4 cs, sucre 40 g, cannelle 1 cc',
     timers: { 1: [600, 'feu'] },

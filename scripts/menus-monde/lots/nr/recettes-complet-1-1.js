@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'banane-coco-cuite-nauruane',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 330, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 450, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'enfants', 'economique'],
     ing: 'banane 800 g, lait-coco 400 ml, sucre-roux 2 cs, noix-coco-rapee 30 g, sel 0.25 cc',
     timers: { 2: [600, 'feu'] },

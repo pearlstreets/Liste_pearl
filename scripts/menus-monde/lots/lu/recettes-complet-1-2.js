@@ -4,7 +4,7 @@ module.exports = [
     id: 'verwurelter-beignets-noues-luxembourg',
     course: 'dessert', timeMin: 70, difficulty: 2, kcal: 480, protein: 7, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, oeuf 3 u, sucre 30 g, lait 50 ml, beurre 30 g, sel 1 cc, huile-tournesol 500 ml, sucre-glace 40 g',
+    ing: 'farine 300 g, oeuf 3 u, sucre 30 g, lait 50 ml, beurre 30 g, sel 1 cc, huile-tournesol 3 cs, sucre-glace 40 g',
     timers: { 1: [1800, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ["Verwurelter, beignets noués au sucre glace",

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gers-ogaily-bahreini-gateau-safran-cardamome',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 360, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 690, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 300 g, sucre 150 g, oeuf 3 u, beurre 100 g, lait 150 ml, levure 2 cc, cardamome 1 cc, safran 0.5 cc, sel 0.5 cc',
     timers: { 3: [2100, 'four'] },

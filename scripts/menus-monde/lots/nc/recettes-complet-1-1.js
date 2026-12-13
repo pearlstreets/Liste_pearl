@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cerf-adapte-boeuf-sauce-champignons-caledonien',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 640, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 900, protein: 63, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'boeuf-paleron 1000 g, champignon 400 g, oignon 200 g, ail 2 u, creme 200 ml, thym 1 cc, laurier 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [4500, 'feu'], 2: [900, 'feu'], 3: [300, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'chevrettes-ail-beurre-caledonie',
-    course: 'plat', timeMin: 25, difficulty: 1, kcal: 430, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 25, difficulty: 1, kcal: 540, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'crevette 600 g, beurre 60 g, ail 4 u, persil 20 g, citron-vert 2 u, piment-frais 1 u, sel 0.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [240, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'poulet-gingembre-coco-caledonie',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 740, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 1040, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 1000 g, gingembre 30 g, lait-coco 400 ml, oignon 200 g, ail 3 u, citron-vert 1 u, coriandre 15 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [2100, 'feu'] },

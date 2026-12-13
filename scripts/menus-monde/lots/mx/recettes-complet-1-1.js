@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'sopa-azteca-tortillas-avocat',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 430, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 600, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'tomate-concassee 400 g, oignon 100 g, ail 2 u, piments-sees 5 g, tortilla 4 u, huile-tournesol 5 cs, bouillon 2 u, avocat 1 u, feta 100 g, coriandre 10 g, sel 0.5 cc',
     timers: { 0: [300, 'feu'], 2: [300, 'feu'], 3: [900, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'tacos-dorados-de-papa-pommes-de-terre',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 560, protein: 13, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 820, protein: 21, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'pomme-de-terre 600 g, oignon 100 g, tortilla 8 u, huile-tournesol 6 cs, fromage-rape 80 g, salade 0.5 u, tomate 200 g, cumin 0.5 cc, piment 0.5 cc, sel 1 cc',
     timers: { 0: [1200, 'feu'], 3: [480, 'feu'] },

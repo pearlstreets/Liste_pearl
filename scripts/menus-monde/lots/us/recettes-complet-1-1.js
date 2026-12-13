@@ -150,9 +150,9 @@ module.exports = [
   },
   {
     id: 'burger-bacon-bbq-onion-rings',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 980, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1310, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'ete'],
-    ing: 'boeuf-hache 600 g, pain-burger 4 u, bacon 150 g, cheddar 120 g, sauce-barbecue 4 cs, oignon 400 g, farine 100 g, lait 150 ml, oeuf 1 u, chapelure 80 g, huile-tournesol 400 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'boeuf-hache 600 g, pain-burger 4 u, bacon 150 g, cheddar 120 g, sauce-barbecue 4 cs, oignon 400 g, farine 100 g, lait 150 ml, oeuf 1 u, chapelure 80 g, huile-tournesol 10 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [240, 'feu'], 2: [300, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: [`Burger bacon BBQ et rondelles d'oignon croustillantes`,
@@ -239,7 +239,7 @@ module.exports = [
     id: 'chicken-burger-croustillant-us',
     course: 'plat', timeMin: 55, difficulty: 2, kcal: 780, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'poulet-filet 600 g, pain-burger 4 u, yaourt 1 u, farine 120 g, oeuf 1 u, paprika 2 cc, piment 1 cc, mayonnaise 4 cs, cornichon 60 g, salade 1 u, huile-tournesol 400 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'poulet-filet 600 g, pain-burger 4 u, yaourt 1 u, farine 120 g, oeuf 1 u, paprika 2 cc, piment 1 cc, mayonnaise 4 cs, cornichon 60 g, salade 1 u, huile-tournesol 5 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: [`Burger au poulet frit croustillant et sauce piquante`,
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'veggie-burger-haricots-noirs',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 870, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'economique'],
     ing: 'haricots-noirs 400 g, mais 150 g, oignon 100 g, ail 2 u, chapelure 80 g, oeuf 1 u, cumin 1 cc, paprika 1 cc, huile-tournesol 3 cs, pain-burger 4 u, avocat 1 u, tomate 200 g, salade 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [900, 'repos'], 2: [600, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'aush-afghan-soupe-nouilles-yaourt-legumineuses',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 820, protein: 45, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'nouilles 250 g, boeuf-hache 300 g, pois-chiches 265 g, haricots-rouges 250 g, lentilles 100 g, oignon 200 g, ail 3 u, tomate-concassee 400 g, epinard 200 g, coriandre 20 g, menthe 10 g, yaourt 2 u, curcuma 0.5 cc, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [720, 'feu'] },

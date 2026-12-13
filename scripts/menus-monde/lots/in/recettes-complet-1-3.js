@@ -4,7 +4,7 @@ module.exports = [
     id: 'chole-bhature-penjab',
     course: 'plat', timeMin: 200, difficulty: 2, kcal: 780, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
-    ing: 'pois-chiches 530 g, oignon 250 g, tomate 300 g, ail 4 u, gingembre 20 g, piment-frais 1 u, cumin 2 cc, garam-masala 2 cc, paprika 1 cc, curcuma 1 cc, graines-coriandre 1 cc, coriandre 15 g, sel 3 cc, huile-tournesol 450 ml, farine 400 g, yaourt 1 u, bicarbonate 0.5 cc, sucre 10 g',
+    ing: 'pois-chiches 530 g, oignon 250 g, tomate 300 g, ail 4 u, gingembre 20 g, piment-frais 1 u, cumin 2 cc, garam-masala 2 cc, paprika 1 cc, curcuma 1 cc, graines-coriandre 1 cc, coriandre 15 g, sel 3 cc, huile-tournesol 10 cs, farine 400 g, yaourt 1 u, bicarbonate 0.5 cc, sucre 10 g',
     timers: { 0: [7200, 'repos'], 1: [600, 'feu'], 2: [600, 'feu'], 3: [1200, 'feu'], 5: [60, 'feu'] },
     t: {
       fr: ['Chole bhature, pois chiches épicés et pains frits du Penjab',

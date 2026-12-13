@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pulaka-lait-coco-tuvalu-taro-oignon',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 1, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'taro 800 g, lait-coco 400 ml, oignon 150 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1800, 'feu'] },
@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: 'ika-tunu-tuvalu-poisson-grille-papillote-coco',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 380, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 230, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four', 'leger'],
     ing: 'cabillaud 600 g, lait-coco 200 ml, oignon 100 g, citron-vert 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [1500, 'four'] },

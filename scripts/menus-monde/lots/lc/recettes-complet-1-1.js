@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'poulet-brunise-lucien-mijote-creole',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 930, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'cuisse-poulet 1000 g, sucre-roux 3 cs, oignon 200 g, poivron 150 g, carotte 200 g, ail 3 u, thym 1 cc, piment-frais 1 u, ketchup 2 cs, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [180, 'feu'], 2: [600, 'feu'], 3: [2100, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'poisson-creole-lucien-tomate-poivron',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 430, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 540, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'cabillaud 700 g, tomate 500 g, poivron 200 g, oignon 200 g, ail 3 u, citron-vert 1 u, thym 1 cc, piment-frais 1 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1200, 'repos'], 1: [480, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'callaloo-soup-lucienne-lait-coco-gombos',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 260, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 370, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'epinard 400 g, gombo 200 g, taro 300 g, lait-coco 400 ml, oignon 150 g, ail 2 u, thym 1 cc, piment-frais 1 u, huile-tournesol 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [1200, 'feu'], 2: [480, 'feu'] },

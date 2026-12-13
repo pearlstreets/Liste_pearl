@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'aloo-tikki-burger-indien',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 480, protein: 12, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 640, protein: 12, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'pomme-de-terre 800 g, petits-pois 100 g, oignon 100 g, coriandre 10 g, gingembre 15 g, piment-frais 1 u, garam-masala 2 cc, cumin 1 cc, sel 1 cc, chapelure 60 g, huile-tournesol 5 cs, pain-burger 4 u, tomate 200 g, oignon-rouge 100 g, menthe 10 g, citron 1 u',
     timers: { 0: [1200, 'feu'], 2: [480, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'chicken-tikka-brochettes-tandoori',
-    course: 'plat', timeMin: 160, difficulty: 1, kcal: 340, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 160, difficulty: 1, kcal: 440, protein: 42, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'ete', 'leger'],
     ing: 'poulet-filet 800 g, yaourt 2 u, citron 2 u, ail 3 u, gingembre 20 g, garam-masala 2 cc, paprika 2 cc, curcuma 1 cc, cumin 1 cc, sel 1 cc, huile-tournesol 3 cs, oignon 300 g, poivron 200 g',
     timers: { 1: [7200, 'repos'], 3: [1200, 'four'] },
@@ -177,9 +177,9 @@ module.exports = [
   },
   {
     id: 'vada-pav-mumbai',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 520, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 940, protein: 25, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'pomme-de-terre 700 g, ail 4 u, gingembre 15 g, piment-frais 2 u, graines-moutarde 1 cc, curcuma 1 cc, coriandre 20 g, sel 2 cc, farine-pois-chiches 150 g, bicarbonate 0.5 cc, huile-tournesol 450 ml, pain-burger 8 u, noix-coco-rapee 50 g, piment 1 cc',
+    ing: 'pomme-de-terre 700 g, ail 4 u, gingembre 15 g, piment-frais 2 u, graines-moutarde 1 cc, curcuma 1 cc, coriandre 20 g, sel 2 cc, farine-pois-chiches 150 g, bicarbonate 0.5 cc, huile-tournesol 6 cs, pain-burger 8 u, noix-coco-rapee 50 g, piment 1 cc',
     timers: { 0: [1200, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Vada pav de Mumbai, beignet de pomme de terre en petit pain',

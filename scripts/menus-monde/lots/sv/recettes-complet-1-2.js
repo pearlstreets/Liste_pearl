@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'enchiladas-salvadoriennes-tostadas-boeuf-chou',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 560, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 800, protein: 30, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'tortilla-mais 8 u, boeuf-hache 400 g, oignon 100 g, ail 2 u, tomate 300 g, chou 200 g, oeuf 4 u, citron 1 u, fromage-rape 60 g, huile-tournesol 6 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1200, 'feu'] },

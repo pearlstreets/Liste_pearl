@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mullah-bamya-soudanais-gombo-boeuf-tomate',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 520, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 730, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'automne'],
     ing: 'boeuf-paleron 600 g, gombo 500 g, oignon 300 g, tomate 400 g, concentre-tomate 40 g, ail 3 u, huile-tournesol 4 cs, cumin 1 cc, piment 1 cc, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 1: [3600, 'feu'], 2: [1500, 'feu'], 3: [720, 'feu'] },

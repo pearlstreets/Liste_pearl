@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "tigadegue-guineen-poulet-sauce-arachide",
-    course: "plat", timeMin: 80, difficulty: 2, kcal: 800, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "plat", timeMin: 80, difficulty: 2, kcal: 1060, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["hiver", "automne", "batch"],
     ing: "cuisse-poulet 800 g, beurre-cacahuete 120 g, concentre-tomate 70 g, oignon 200 g, ail 3 u, carotte 300 g, chou 300 g, aubergine 300 g, piment-frais 1 u, huile-tournesol 3 cs, sel 1 cc, riz 300 g",
     timers: { 0: [600, "feu"], 2: [2400, "feu"] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: "poulet-braise-guineen-oignons-moutarde",
-    course: "plat", timeMin: 90, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "plat", timeMin: 90, difficulty: 2, kcal: 930, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["four", "batch"],
     ing: "cuisse-poulet 1000 g, oignon 600 g, moutarde 3 cs, citron 1 u, ail 3 u, piment-frais 1 u, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, riz 300 g",
     timers: { 0: [1800, "repos"], 1: [2400, "four"], 2: [1200, "feu"] },

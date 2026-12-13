@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'bakes-morue-dominiquais-petit-dejeuner',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 620, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 890, protein: 46, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'farine 400 g, levure 2 cc, sucre 20 g, sel 1 cc, beurre 30 g, huile-tournesol 300 ml, morue-salee 300 g, oignon 150 g, poivron 100 g, tomate 150 g, thym-frais 5 g',
+    ing: 'farine 400 g, levure 2 cc, sucre 20 g, sel 1 cc, beurre 30 g, huile-tournesol 8 cs, morue-salee 300 g, oignon 150 g, poivron 100 g, tomate 150 g, thym-frais 5 g',
     timers: { 0: [1200, 'repos'], 1: [900, 'repos'], 2: [600, 'feu'] },
     t: {
       fr: ['Bakes et morue, pains frits du petit-déjeuner de la Dominique',

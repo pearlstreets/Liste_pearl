@@ -63,7 +63,7 @@ module.exports = [
   },
   {
     id: 'kisra-galettes-fines-lait-miel-soudan-du-sud',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 380, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 480, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants', 'economique'],
     ing: 'farine 250 g, farine-mais-precuite 100 g, levure-boulangere 5 g, sel 0.5 cc, huile-tournesol 2 cs, lait 400 ml, miel 60 g',
     timers: { 1: [1800, 'repos'] },

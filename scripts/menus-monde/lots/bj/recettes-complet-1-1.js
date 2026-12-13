@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'igname-pilee-sauce-arachide-beninoise-poulet',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 790, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 1010, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'igname 1000 g, cuisse-poulet 800 g, beurre-cacahuete 120 g, tomate-concassee 400 g, oignon 200 g, ail 3 u, piment-frais 1 u, huile-palme 3 cs, sel 1 cc',
     timers: { 1: [1500, 'feu'], 2: [900, 'feu'], 3: [1500, 'feu'] },
@@ -240,7 +240,7 @@ module.exports = [
     id: 'frites-igname-beninoises-sauce-pili-pili',
     course: 'entree', timeMin: 40, difficulty: 1, kcal: 380, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'igname 700 g, huile-tournesol 550 ml, sel 1 cc, piment-frais 3 u, tomate 200 g, oignon 100 g, ail 1 u, citron 1 u',
+    ing: 'igname 700 g, huile-tournesol 7 cs, sel 1 cc, piment-frais 3 u, tomate 200 g, oignon 100 g, ail 1 u, citron 1 u',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ["Frites d'igname béninoises, sauce pili-pili",
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'bouillie-mais-beninoise-lait-sucre',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 300, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 210, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'rapide', 'economique'],
     ing: 'farine-mais-precuite 120 g, lait 400 ml, sucre 50 g',
     timers: { 1: [600, 'feu'], 2: [300, 'feu'] },

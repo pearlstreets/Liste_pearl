@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'chyghyrtma-azeri-poulet-oeufs-safran',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 560, protein: 42, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 700, protein: 42, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'cuisse-poulet 1000 g, oignon 400 g, beurre 50 g, safran 0.5 cc, oeuf 4 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 2: [2100, 'feu'], 3: [180, 'feu'] },

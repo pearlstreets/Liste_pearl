@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'dovi-sadza-zimbabween-poulet-sauce-arachide',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1010, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, beurre-cacahuete 100 g, tomate 300 g, oignon 200 g, ail 2 u, huile-tournesol 2 cs, sel 1 cc, farine-mais-precuite 400 g',
     timers: { 0: [480, 'feu'], 2: [1800, 'feu'], 3: [600, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'muriwo-une-dovi-zimbabween-chou-kale-arachide',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 260, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 190, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'rapide'],
     ing: 'chou-kale 500 g, beurre-cacahuete 60 g, tomate 200 g, oignon 100 g, huile-tournesol 1 cs, sel 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [480, 'feu'], 2: [600, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'bota-zimbabween-bouillie-mais-beurre-cacahuete',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 400, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 300, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'enfants'],
     ing: 'farine-mais-precuite 150 g, beurre-cacahuete 80 g, sucre 30 g, sel 0.25 cc',
     timers: { 1: [720, 'feu'] },

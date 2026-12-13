@@ -4,7 +4,7 @@ module.exports = [
     id: 'bunuelos-bolivianos-sirop-sucre-roux-cannelle',
     course: 'dessert', timeMin: 120, difficulty: 2, kcal: 640, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, levure-boulangere 7 g, sel 0.5 cc, oeuf 1 u, lait 200 ml, huile-tournesol 500 ml, sucre-roux 250 g, cannelle 2 cc',
+    ing: 'farine 400 g, levure-boulangere 7 g, sel 0.5 cc, oeuf 1 u, lait 200 ml, huile-tournesol 4 cs, sucre-roux 250 g, cannelle 2 cc',
     timers: { 0: [3600, 'repos'], 1: [600, 'feu'], 2: [600, 'feu'] },
     t: {
       fr: ['Buñuelos boliviens, beignets au sirop de sucre roux et à la cannelle',
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'cunape-bolivien-petits-pains-fromage-manioc',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 380, protein: 14, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 770, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'fecule-tapioca 400 g, fromage-grains 250 g, oeuf 2 u, lait 80 ml, beurre 60 g, sel 1 cc',
     timers: { 3: [1500, 'four'] },

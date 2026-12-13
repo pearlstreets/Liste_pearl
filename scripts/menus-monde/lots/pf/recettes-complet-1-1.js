@@ -75,7 +75,7 @@ module.exports = [
   },
   {
     id: 'dorade-vanille-coco-tahitienne',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 520, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 710, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'dorade 4 u, gousse-vanille 1 u, lait-coco 400 ml, citron-vert 2 u, gingembre 15 g, oignon 150 g, huile-tournesol 2 cs, riz 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [300, 'feu'], 2: [900, 'feu'] },

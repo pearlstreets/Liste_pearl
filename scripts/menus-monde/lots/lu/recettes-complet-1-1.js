@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'judd-mat-gaardebounen-porc-fume-feves-luxembourg',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 780, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 1000, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'porc-echine 800 g, lardons 100 g, oignon 150 g, carotte 150 g, laurier 2 u, poivre 1 cc, beurre 30 g, farine 30 g, vin-blanc 150 ml, creme-fraiche 100 ml, feves 530 g, pomme-de-terre 1000 g, persil 20 g, sel 1 cc',
     timers: { 0: [4500, 'feu'], 1: [300, 'feu'], 2: [600, 'feu'], 3: [1500, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'salade-avocat-congolaise-tomate-citron',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 280, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 450, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete', 'sans-cuisson'],
     ing: 'avocat 3 u, tomate 400 g, oignon-rouge 80 g, citron 2 u, huile-tournesol 3 cs, persil 10 g, sel 0.5 cc, poivre 0.5 cc',
     t: {

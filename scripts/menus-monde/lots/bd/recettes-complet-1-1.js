@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gorur-bhuna-bengali-boeuf-oignons-epices',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 650, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 840, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 800 g, yaourt 2 u, oignon 600 g, ail 4 u, gingembre 30 g, curcuma 1 cc, piment 1 cc, cumin 1 cc, garam-masala 1 cc, cannelle 0.5 cc, cardamome 0.5 cc, laurier 2 u, huile-tournesol 5 cs, sel 1.5 cc, riz-basmati 300 g',
     timers: { 0: [1800, 'repos'], 1: [900, 'feu'], 3: [5400, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'morog-polao-bengali-poulet-riz-parfume',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1180, protein: 56, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, yaourt 2 u, ail 3 u, gingembre 20 g, oignon 400 g, beurre 60 g, huile-tournesol 3 cs, cardamome 1 cc, cannelle 0.5 cc, laurier 2 u, sucre 10 g, sel 2 cc, riz-basmati 400 g, piment-frais 2 u, raisins-secs 50 g',
     timers: { 0: [1800, 'repos'], 2: [1200, 'feu'], 3: [900, 'feu'], 4: [600, 'repos'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'macher-jhol-bengali-poisson-pommes-de-terre-curcuma',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 480, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 660, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'cabillaud 600 g, curcuma 1.5 cc, sel 1.5 cc, huile-tournesol 4 cs, pomme-de-terre 500 g, oignon 150 g, ail 3 u, gingembre 15 g, cumin 1 cc, tomate 200 g, piment-frais 2 u, coriandre 15 g, riz 300 g',
     timers: { 0: [600, 'repos'], 3: [900, 'feu'], 4: [480, 'feu'] },
@@ -265,7 +265,7 @@ module.exports = [
     id: 'piyaju-bengali-beignets-lentilles-oignon',
     course: 'entree', timeMin: 40, difficulty: 2, kcal: 320, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'lentilles-corail 200 g, ail 2 u, oignon 300 g, piment-frais 2 u, coriandre 15 g, cumin 1 cc, curcuma 0.5 cc, sel 1 cc, huile-tournesol 400 ml',
+    ing: 'lentilles-corail 200 g, ail 2 u, oignon 300 g, piment-frais 2 u, coriandre 15 g, cumin 1 cc, curcuma 0.5 cc, sel 1 cc, huile-tournesol 3 cs',
     timers: { 0: [7200, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ["Piyaju, beignets bengalis de lentilles et d'oignon",

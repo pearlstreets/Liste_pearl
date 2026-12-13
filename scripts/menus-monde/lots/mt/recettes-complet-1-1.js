@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'fenkata-lapin-ail-vin-blanc-malte',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 520, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 830, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'lapin 1200 g, ail 6 u, oignon 200 g, vin-blanc 250 ml, concentre-tomate 40 g, petits-pois 200 g, persil 20 g, laurier 2 u, huile-olive 4 cs, sel 2 cc, poivre 1 cc',
     timers: { 0: [600, 'feu'], 2: [4200, 'feu'] },
@@ -327,7 +327,7 @@ module.exports = [
     id: 'imqaret-beignets-dattes-malte',
     course: 'dessert', timeMin: 70, difficulty: 2, kcal: 750, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, beurre 80 g, datte 300 g, citron 1 u, cannelle 1 cc, sucre 20 g, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'farine 300 g, beurre 80 g, datte 300 g, citron 1 u, cannelle 1 cc, sucre 20 g, sel 1 cc, huile-tournesol 5 cs',
     timers: { 1: [1800, 'repos'] },
     t: {
       fr: ["Imqaret, beignets frits aux dattes",

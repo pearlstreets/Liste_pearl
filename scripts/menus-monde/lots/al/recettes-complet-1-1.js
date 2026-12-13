@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'qofte-te-ferguara-boulettes-albanaises-fromage-menthe',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 520, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 730, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'economique', 'enfants'],
     ing: 'feta 300 g, oeuf 2 u, chapelure 100 g, farine 40 g, menthe 10 g, persil 10 g, poivre 0.5 cc, huile-tournesol 150 ml',
     timers: { 3: [480, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'japrak-albanais-feuilles-vigne-riz-herbes',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 340, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 2, kcal: 470, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'ete', 'batch'],
     ing: 'feuilles-vigne 250 g, riz 200 g, oignon 300 g, persil 20 g, menthe 10 g, aneth 10 g, citron 2 u, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [720, 'feu'], 3: [2400, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'koran-te-pjekur-truite-ohrid-citron-herbes',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 470, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 680, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four', 'printemps'],
     ing: 'truite 1200 g, pomme-de-terre 600 g, citron 2 u, persil 20 g, ail 3 u, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'four'], 2: [1500, 'four'] },
@@ -300,7 +300,7 @@ module.exports = [
   },
   {
     id: 'lakror-me-presh-tourte-albanaise-poireaux',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 450, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 740, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'hiver', 'economique'],
     ing: 'farine 400 g, huile-olive 5 cs, poireau 800 g, feta 150 g, oeuf 2 u, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [720, 'feu'], 3: [2100, 'four'] },

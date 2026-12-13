@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gateau-coco-vanille-comorien',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 420, protein: 7, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 890, protein: 15, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 250 g, sucre 150 g, oeuf 3 u, noix-coco-rapee 100 g, lait-coco 200 ml, beurre 100 g, levure 2 cc, vanille 1 cc',
     timers: { 3: [2100, 'four'], 4: [600, 'repos'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'mkatra-foutra-comorien-pain-poele-sucre',
-    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 430, protein: 9, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'petit-dejeuner', timeMin: 100, difficulty: 2, kcal: 580, protein: 12, leftoverOk: false, keepDays: 1, freezable: true,
     tags: [],
     ing: 'farine 400 g, lait-coco 200 ml, sucre 60 g, levure-boulangere 2 cc, sel 0.5 cc, huile-tournesol 2 cs',
     timers: { 1: [3600, 'repos'], 3: [480, 'feu'] },

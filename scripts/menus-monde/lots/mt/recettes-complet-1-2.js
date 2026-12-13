@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ftira-gbejna-pain-fromage-chevre-malte',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 420, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 290, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete', 'sans-cuisson'],
     ing: 'pain-campagne 1 u, chevre-frais 200 g, tomate 300 g, olives 60 g, huile-olive 3 cs, origan 1 cc, sel 1 cc, poivre 0.5 cc',
     t: {

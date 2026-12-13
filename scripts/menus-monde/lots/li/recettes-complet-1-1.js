@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'funkenkuechle-beignets-frits-sucre-liechtenstein',
-    course: 'dessert', timeMin: 110, difficulty: 2, kcal: 420, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 110, difficulty: 2, kcal: 660, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'hiver'],
-    ing: 'farine 350 g, lait 200 ml, oeuf 2 u, beurre 50 g, sucre 40 g, levure-boulangere 7 g, sel 0.5 cc, huile-tournesol 500 ml, sucre-glace 40 g',
+    ing: 'farine 350 g, lait 200 ml, oeuf 2 u, beurre 50 g, sucre 40 g, levure-boulangere 7 g, sel 0.5 cc, huile-tournesol 3 cs, sucre-glace 40 g',
     timers: { 1: [3600, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Funkenküchle, beignets frisés au sucre',

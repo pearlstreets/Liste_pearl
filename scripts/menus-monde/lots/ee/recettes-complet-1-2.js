@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'praetud-raimed-estoniens-sardines-frites-pommes-de-terre',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 620, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 780, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'sardine-fraiche 800 g, farine 60 g, pomme-de-terre 800 g, beurre 30 g, aneth 15 g, citron 1 u, huile-tournesol 5 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [1200, 'feu'], 2: [480, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kama-kefir-estonien-petit-dejeuner',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 320, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 240, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'farine-seigle 60 g, flocons-avoine 60 g, sucre 20 g, kefir 600 ml, fraise 200 g',
     timers: { 0: [300, 'feu'], 2: [300, 'repos'] },

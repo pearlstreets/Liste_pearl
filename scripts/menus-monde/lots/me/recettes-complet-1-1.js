@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'priganice-beignets-miel-montenegro',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 680, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, lait 200 ml, oeuf 1 u, levure-boulangere 7 g, sucre 20 g, sel 1 cc, huile-tournesol 500 ml, miel 150 g',
+    ing: 'farine 400 g, lait 200 ml, oeuf 1 u, levure-boulangere 7 g, sucre 20 g, sel 1 cc, huile-tournesol 4 cs, miel 150 g',
     timers: { 1: [3600, 'repos'] },
     t: {
       fr: [`Priganice, beignets frits au miel`,

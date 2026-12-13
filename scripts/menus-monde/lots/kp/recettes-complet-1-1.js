@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'nokdu-bindaetteok-galettes-haricots-mungo-pyongyang',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 650, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'haricots-mungo 250 g, porc-hache 150 g, kimchi 150 g, germes-soja 100 g, oignon-nouveau 50 g, ail 2 u, huile-tournesol 150 ml, sauce-soja 2 cs, vinaigre 1 cs, sel 1 cc',
     timers: { 0: [21600, 'repos'], 3: [480, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'songpyeon-gateaux-riz-sesame-miel',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 260, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 420, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants'],
     ing: 'farine-riz-gluant 300 g, sesame 60 g, miel 60 g, huile-sesame 1 cc, sel 0.5 cc',
     timers: { 3: [1200, 'feu'] },
@@ -298,9 +298,9 @@ module.exports = [
   },
   {
     id: 'gangjeong-riz-gluant-souffle-sesame-miel',
-    course: 'dessert', timeMin: 220, difficulty: 3, kcal: 340, protein: 4, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 220, difficulty: 3, kcal: 540, protein: 8, leftoverOk: true, keepDays: 10, freezable: false,
     tags: ['batch', 'hiver'],
-    ing: 'farine-riz-gluant 250 g, miel 100 g, sucre 40 g, sesame 60 g, huile-tournesol 400 ml, sel 0.5 cc',
+    ing: 'farine-riz-gluant 250 g, miel 100 g, sucre 40 g, sesame 60 g, huile-tournesol 3 cs, sel 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [7200, 'repos'], 2: [180, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Gangjeong, bouchées de riz gluant au sésame et au miel',

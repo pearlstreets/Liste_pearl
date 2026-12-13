@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'chabab-omanais-crepes-cardamome-safran',
-    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 360, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 70, difficulty: 2, kcal: 460, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 250 g, oeuf 2 u, lait 300 ml, levure-boulangere 1 cc, sucre 20 g, cardamome 1 cc, safran 0.25 cc, sel 0.5 cc, huile-tournesol 2 cs, miel 80 g',
     timers: { 1: [2700, 'repos'], 2: [900, 'feu'] },

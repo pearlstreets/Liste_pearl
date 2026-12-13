@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'beignets-mauritaniens-dejeuner-the',
-    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 450, protein: 9, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 120, difficulty: 2, kcal: 610, protein: 14, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, oeuf 1 u, lait 200 ml, sucre 100 g, levure-boulangere 2 cc, sel 1 cc, huile-tournesol 500 ml',
+    ing: 'farine 400 g, oeuf 1 u, lait 200 ml, sucre 100 g, levure-boulangere 2 cc, sel 1 cc, huile-tournesol 3 cs',
     timers: { 1: [3600, 'repos'] },
     t: {
       fr: ["Beignets mauritaniens du matin au sucre",

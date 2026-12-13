@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: "fish-and-chips-cabillaud-pate-frites-petits-pois",
-    course: "plat", timeMin: 65, difficulty: 2, kcal: 740, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: "plat", timeMin: 65, difficulty: 2, kcal: 1010, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: "cabillaud 600 g, pomme-de-terre 1000 g, farine 200 g, levure 1 cc, eau-gazeuse 250 ml, huile-tournesol 800 ml, petits-pois 300 g, beurre 20 g, citron 1 u, vinaigre 2 cs, sel 1.5 cc, poivre 0.5 cc",
+    ing: "cabillaud 600 g, pomme-de-terre 1000 g, farine 200 g, levure 1 cc, eau-gazeuse 250 ml, huile-tournesol 12 cs, petits-pois 300 g, beurre 20 g, citron 1 u, vinaigre 2 cs, sel 1.5 cc, poivre 0.5 cc",
     timers: { 1: [360, 'feu'], 2: [300, 'feu'], 4: [420, 'feu'], 5: [180, 'feu'] },
     t: {
       fr: ["Fish and chips, cabillaud en pâte croustillante, frites et petits pois écrasés",

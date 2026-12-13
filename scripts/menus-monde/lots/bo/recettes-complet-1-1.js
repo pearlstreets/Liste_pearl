@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sajta-de-pollo-bolivienne-poulet-aji-pommes-de-terre',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 780, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1080, protein: 56, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, huile-tournesol 3 cs, oignon 250 g, ail 3 u, pate-aji-amarillo 4 cs, cumin 1 cc, origan 1 cc, sel 1 cc, poivre 0.5 cc, pomme-de-terre 800 g, petits-pois 150 g, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [1800, 'feu'], 3: [1500, 'feu'], 4: [900, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'falso-conejo-bolivien-steak-pane-riz-oeuf',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 810, protein: 52, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1120, protein: 52, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'boeuf-bavette 600 g, ail 2 u, sel 1.5 cc, poivre 0.5 cc, farine 60 g, oeuf 6 u, chapelure 120 g, riz 300 g, huile-tournesol 10 cs, tomate 200 g, oignon 100 g',
     timers: { 2: [900, 'feu'], 3: [360, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'choclo-con-queso-bolivien-mais-fromage',
-    course: 'entree', timeMin: 35, difficulty: 1, kcal: 420, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 300, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide', 'economique', 'ete'],
     ing: 'epi-mais 4 u, sel 1 cc, fromage-grains 200 g',
     timers: { 0: [1500, 'feu'] },

@@ -1,5 +1,5 @@
 // Tableau de valeurs nutritionnelles de la fiche (nutritionOf, lib/menus/ficheInfos.js) : table Ciqual de
-// l'Anses (data/menus/nutrients.json). Couverture sur les 14 566 recettes, recettes réelles comparées à un
+// l'Anses (data/menus/nutrients.json). Couverture sur les 15 572 recettes, recettes réelles comparées à un
 // calcul fait à la main, recette personnelle, ingrédient inconnu, garde-fou des 25 %.
 import { setGenSource, resetGenSource } from '../lib/menus/genSource';
 import {
@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(14566);
+    expect(all.length).toBe(15572);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {
@@ -81,7 +81,9 @@ describe('couverture sur toutes les recettes', () => {
     expect(par.proteines).toBe(n.tab);
     expect(par.lipides / n.tab).toBeGreaterThan(0.75);
     expect(par.satures / n.tab).toBeGreaterThan(0.74);
-    expect(par.sucres / n.tab).toBeGreaterThan(0.9);
+    // 13/12/2026 : 1 006 recettes du monde en plus, beaucoup d'agneau, crevettes, plantain et mil dont Ciqual ne donne
+    // pas les sucres : 89,98 % des tableaux avec la ligne sucres.
+    expect(par.sucres / n.tab).toBeGreaterThan(0.89);
     expect(par.fibres / n.tab).toBeGreaterThan(0.68);
     expect(par.sel / n.tab).toBeGreaterThan(0.78);
   });

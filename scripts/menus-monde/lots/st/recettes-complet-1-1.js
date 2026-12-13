@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'calulu-sao-tomeen-poisson-huile-palme-gombos',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 470, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 610, protein: 32, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'cabillaud 600 g, gombo 400 g, epinard-surgele 300 g, tomate 300 g, oignon 200 g, ail 3 u, huile-palme 4 cs, piment-frais 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [300, 'feu'], 1: [600, 'feu'], 2: [1200, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'peixe-frito-banane-plantain-piment-sao-tome',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 640, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 860, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'maquereau 800 g, plantain 600 g, tomate 200 g, oignon 100 g, ail 2 u, piment-frais 2 u, citron-vert 1 u, farine 50 g, huile-tournesol 6 cs, sel 1 cc',
     timers: { 0: [900, 'repos'], 1: [600, 'feu'], 2: [360, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'pasteis-de-peixe-sao-tomeens-maquereau',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 430, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 710, protein: 28, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'maquereau 400 g, pomme-de-terre 200 g, oignon 100 g, persil 10 g, oeuf 2 u, farine 150 g, lait 150 ml, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 3: [360, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'cocada-sao-tomeenne-noix-coco-sucre',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 340, protein: 2, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 630, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['economique'],
     ing: 'noix-coco-rapee 250 g, sucre 200 g, cannelle 0.5 cc',
     timers: { 0: [480, 'feu'], 1: [720, 'feu'], 3: [3600, 'repos'] },

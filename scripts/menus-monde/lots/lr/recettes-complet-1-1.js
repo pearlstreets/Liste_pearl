@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'fried-plantain-pimente-oignon-liberia',
-    course: 'entree', timeMin: 35, difficulty: 1, kcal: 380, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 640, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'plantain 800 g, oignon 150 g, tomate 200 g, piment-frais 1 u, citron 1 u, huile-tournesol 150 ml, sel 1 cc',
     timers: { 1: [480, 'feu'], 2: [600, 'feu'] },
@@ -311,9 +311,9 @@ module.exports = [
   },
   {
     id: 'kala-beignets-banane-mure-liberia',
-    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 500, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 40, difficulty: 1, kcal: 650, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'banane 600 g, farine 250 g, sucre 80 g, levure 1 cs, muscade 0.5 cc, huile-tournesol 300 ml',
+    ing: 'banane 600 g, farine 250 g, sucre 80 g, levure 1 cs, muscade 0.5 cc, huile-tournesol 6 cs',
     timers: { 1: [900, 'repos'], 2: [480, 'feu'] },
     t: {
       fr: ['Kala, beignets de banane mûre libériens',

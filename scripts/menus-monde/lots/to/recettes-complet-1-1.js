@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'ufi-lolo-tongien-igname-lait-coco',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'igname 800 g, lait-coco 400 ml, oignon 150 g, sel 1 cc',
     timers: { 1: [1200, 'feu'], 2: [900, 'feu'] },

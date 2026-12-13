@@ -324,9 +324,9 @@ module.exports = [
   },
   {
     id: 'magwenya-beignets-moelleux-lesotho',
-    course: 'dessert', timeMin: 110, difficulty: 2, kcal: 430, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 110, difficulty: 2, kcal: 660, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 50 g, sel 1 cc, lait 250 ml, huile-tournesol 500 ml',
+    ing: 'farine 500 g, levure-boulangere 2 cc, sucre 50 g, sel 1 cc, lait 250 ml, huile-tournesol 4 cs',
     timers: { 1: [3600, 'repos'], 2: [1200, 'repos'] },
     t: {
       fr: [`Magwenya, gros beignets moelleux`,

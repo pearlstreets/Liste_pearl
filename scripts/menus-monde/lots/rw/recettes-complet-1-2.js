@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'salade-fruits-passion-ananas-rwandaise',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 150, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 260, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'leger', 'sans-cuisson'],
     ing: 'ananas 1 u, fruit-passion 4 u, banane 300 g, citron-vert 1 u, sucre 20 g, menthe 10 g',
     timers: { 2: [1800, 'repos'] },

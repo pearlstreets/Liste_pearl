@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bantan-soupe-farine-viande-mongolie',
-    course: 'plat', timeMin: 85, difficulty: 1, kcal: 380, protein: 30, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 1, kcal: 270, protein: 30, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'boeuf-paleron 500 g, farine 80 g, oignon 150 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [2700, 'feu'], 1: [300, 'feu'], 2: [600, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ul-boov-biscuits-sucres-mongolie',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 380, protein: 5, leftoverOk: true, keepDays: 10, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 890, protein: 12, leftoverOk: true, keepDays: 10, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'farine 400 g, beurre 200 g, sucre 100 g, oeuf 1 u, raisins-secs 50 g',
     timers: { 3: [1200, 'four'] },

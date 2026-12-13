@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'asado-paraguayen-cotes-boeuf-manioc-salade',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 52, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1280, protein: 52, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'plat-cotes-boeuf 1200 g, manioc 800 g, tomate 300 g, oignon 150 g, citron 1 u, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [1500, 'feu'], 2: [960, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bake-and-saltfish-guyanien-pain-frit-morue',
-    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 640, protein: 26, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 1130, protein: 26, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
     ing: 'morue-salee 300 g, farine 400 g, levure 2 cc, sucre 20 g, sel 1 cc, oignon 150 g, tomate 300 g, ail 2 u, piment-frais 1 u, thym-frais 5 g, huile-tournesol 250 ml',
     timers: { 0: [43200, 'repos'], 2: [1200, 'repos'] },

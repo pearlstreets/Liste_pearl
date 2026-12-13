@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'caldo-de-mancarra-bissau-guineen-poulet-arachide',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1000, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, oignon 300 g, ail 3 u, tomate 300 g, concentre-tomate 40 g, beurre-cacahuete 120 g, piment-frais 1 u, huile-tournesol 3 cs, laurier 2 u, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 3: [2400, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'chabeu-bissau-guineen-poulet-huile-palme',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 620, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 850, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, huile-palme 4 cs, oignon 300 g, ail 3 u, tomate 400 g, concentre-tomate 40 g, piment-frais 1 u, sel 1 cc, riz 300 g',
     timers: { 2: [2700, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'huitres-grillees-bissau-guineennes-citron-piment',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 120, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 80, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'four'],
     ing: 'huitre 16 u, citron 2 u, piment-frais 1 u, ail 1 u, huile-tournesol 1 cs',
     timers: { 2: [300, 'four'] },
@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'tapioca-coco-bissau-guineen-sucre',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 340, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 440, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'perles-tapioca 150 g, lait-coco 400 ml, lait 250 ml, sucre 80 g, muscade 0.5 cc',
     timers: { 1: [720, 'feu'], 2: [480, 'feu'] },

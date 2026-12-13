@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bake-and-fish-trinidadien-beignet-poisson-frit-chadon-beni',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 940, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'farine 400 g, levure 2 cc, sucre 20 g, sel 2 cc, colin 600 g, ail 3 u, coriandre 30 g, piment-frais 1 u, citron-vert 2 u, poivre 0.5 cc, tomate 300 g, salade 1 u, huile-tournesol 12 cs',
     timers: { 0: [1800, 'repos'], 1: [900, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'stewed-chicken-trinidadien-poulet-caramelise-oignon',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 960, protein: 51, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, sucre-roux 3 cs, oignon 300 g, ail 4 u, thym-frais 10 g, poivron 150 g, carotte 150 g, piment-frais 1 u, coriandre 20 g, huile-tournesol 3 cs, sel 1.5 cc, poivre 1 cc, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [2400, 'feu'] },

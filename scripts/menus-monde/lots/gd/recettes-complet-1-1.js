@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "oil-down-grenadien-plantain-poulet-coco",
-    course: "plat", timeMin: 80, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 80, difficulty: 2, kcal: 950, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["hiver", "automne"],
     ing: "cuisse-poulet 1000 g, plantain 400 g, igname 400 g, epinard 200 g, oignon 150 g, ail 3 u, thym-frais 10 g, curcuma 1 cc, piment-frais 1 u, lait-coco 400 ml, sel 1 cc, poivre 0.5 cc",
     timers: { 2: [3000, "feu"], 3: [300, "repos"] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: "brown-stew-chicken-grenadien",
-    course: "plat", timeMin: 85, difficulty: 2, kcal: 700, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "plat", timeMin: 85, difficulty: 2, kcal: 950, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["hiver", "automne", "batch"],
     ing: "cuisse-poulet 1000 g, sucre-roux 2 cs, huile-tournesol 3 cs, ketchup 2 cs, ail 3 u, thym-frais 10 g, piment-jamaique 0.5 cc, oignon 200 g, carotte 200 g, poivron 150 g, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, riz 300 g",
     timers: { 0: [1800, "repos"], 1: [180, "feu"], 2: [480, "feu"], 3: [2400, "feu"] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: "callaloo-soup-grenadien-coco",
-    course: "entree", timeMin: 40, difficulty: 1, kcal: 230, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "entree", timeMin: 40, difficulty: 1, kcal: 290, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["economique", "batch", "hiver"],
     ing: "epinard 400 g, gombo 200 g, lait-coco 400 ml, oignon 100 g, ail 2 u, thym-frais 8 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 1 cs, sel 0.5 cc, poivre 0.5 cc",
     timers: { 0: [300, "feu"], 1: [900, "feu"], 2: [600, "feu"] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: "glace-muscade-grenadienne",
-    course: "dessert", timeMin: 40, difficulty: 2, kcal: 380, protein: 7, leftoverOk: true, keepDays: 7, freezable: true,
+    course: "dessert", timeMin: 40, difficulty: 2, kcal: 490, protein: 13, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ["ete"],
     ing: "lait 400 ml, creme 300 ml, oeuf 4 u, sucre 120 g, muscade 1 cc, vanille 1 cc",
     timers: { 0: [300, "feu"], 2: [480, "feu"], 3: [7200, "repos"], 4: [14400, "repos"] },

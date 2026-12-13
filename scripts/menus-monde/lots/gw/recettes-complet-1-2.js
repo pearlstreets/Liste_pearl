@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pap-mil-lait-bissau-guineen',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 330, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 240, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'mil 150 g, lait 500 ml, sucre 40 g, muscade 0.5 cc',
     timers: { 1: [1500, 'feu'], 2: [600, 'feu'] },

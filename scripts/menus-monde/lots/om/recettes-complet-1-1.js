@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'salade-omanaise-concombre-tomate-citron',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 110, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 140, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'sans-cuisson'],
     ing: 'concombre 2 u, tomate 400 g, oignon-rouge 100 g, citron 2 u, persil 15 g, menthe 10 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [600, 'repos'] },

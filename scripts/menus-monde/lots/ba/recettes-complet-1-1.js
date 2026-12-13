@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'sarma-bosniaque-feuilles-chou-boeuf-riz',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 520, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 680, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'chou 1000 g, boeuf-hache 500 g, riz 120 g, oignon 200 g, concentre-tomate 40 g, saucisse-fumee 150 g, paprika 1 cc, laurier 2 u, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 4: [5400, 'feu'] },

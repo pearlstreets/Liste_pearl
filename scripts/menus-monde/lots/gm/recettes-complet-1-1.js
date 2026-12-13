@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'benachin-gambien-riz-poulet-tomate',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 720, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 980, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'cuisse-poulet 800 g, riz 400 g, oignon 200 g, ail 2 u, concentre-tomate 70 g, tomate-concassee 200 g, carotte 200 g, chou 200 g, aubergine 200 g, piment-frais 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 2: [1500, 'feu'], 3: [1200, 'feu'] },

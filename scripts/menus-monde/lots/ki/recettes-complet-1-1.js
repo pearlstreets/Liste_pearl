@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'poisson-grille-i-kiribati-lait-coco',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 430, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 310, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'dorade 4 u, lait-coco 200 ml, oignon 200 g, citron-vert 1 u, huile-tournesol 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [1200, 'four'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'bwabwai-i-kiribati-taro-lait-coco',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 480, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'taro 800 g, lait-coco 400 ml, oignon 100 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 3: [600, 'feu'] },

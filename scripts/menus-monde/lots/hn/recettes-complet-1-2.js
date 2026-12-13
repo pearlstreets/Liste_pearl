@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'catrachitas-honduriennes-tostadas-haricots-fromage',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 380, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 660, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'tortilla-mais 8 u, haricots-rouges 400 g, oignon 100 g, ail 1 u, huile-tournesol 6 cs, sel 1 cc, feta 120 g, creme 80 ml, coriandre 10 g',
     timers: { 1: [480, 'feu'] },

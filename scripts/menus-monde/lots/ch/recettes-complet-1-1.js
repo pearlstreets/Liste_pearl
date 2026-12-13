@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'wurstsalat-salade-cervelas-suisse',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 420, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 580, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'ete', 'sans-cuisson'],
     ing: 'saucisse 400 g, cornichon 100 g, oignon 150 g, emmental 100 g, huile-tournesol 4 cs, vinaigre 3 cs, moutarde 1 cc, sel 0.5 cc, poivre 0.5 cc',
     t: {

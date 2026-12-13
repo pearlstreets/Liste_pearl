@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'petulla-albanaises-beignets-frits-feta-confiture',
-    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 380, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 550, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 300 g, levure-boulangere 7 g, lait 250 ml, sucre 10 g, sel 1 cc, huile-tournesol 400 ml, feta 100 g, confiture 100 g',
+    ing: 'farine 300 g, levure-boulangere 7 g, lait 250 ml, sucre 10 g, sel 1 cc, huile-tournesol 3 cs, feta 100 g, confiture 100 g',
     timers: { 0: [2700, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ["Petulla, beignets albanais à la feta ou à la confiture",

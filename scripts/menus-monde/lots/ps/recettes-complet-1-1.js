@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'maqluba-palestinien-poulet-aubergines-riz',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 860, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 1260, protein: 58, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['batch', 'automne', 'hiver'],
     ing: 'cuisse-poulet 1000 g, oignon 200 g, aubergine 600 g, chou-fleur 400 g, tomate 300 g, riz-basmati 400 g, huile-tournesol 8 cs, cannelle 1 cc, curcuma 1 cc, piment-jamaique 1 cc, sel 2 cc, poivre 0.5 cc, amande-effilee 30 g',
     timers: { 0: [2400, 'feu'], 3: [2100, 'feu'], 4: [600, 'repos'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'salade-palestinienne-tomate-concombre-menthe-citron',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 150, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 210, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'sans-cuisson'],
     ing: 'tomate 500 g, concombre 2 u, oignon 100 g, persil 20 g, menthe 15 g, citron 2 u, ail 1 u, huile-olive 4 cs, sel 1 cc',
     timers: { 2: [600, 'repos'] },

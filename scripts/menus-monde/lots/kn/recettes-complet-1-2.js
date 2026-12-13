@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pouding-patate-douce-saint-christophe-coco',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 410, protein: 7, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 640, protein: 11, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four', 'enfants', 'economique'],
     ing: 'patate-douce 800 g, lait-coco 400 ml, sucre-roux 80 g, farine 60 g, oeuf 2 u, cannelle 1 cc, muscade 0.5 cc, raisins-secs 50 g, beurre 30 g',
     timers: { 2: [3600, 'four'], 3: [900, 'repos'] },
@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'johnny-cakes-saint-christophe-frits-morue',
-    course: 'petit-dejeuner', timeMin: 60, difficulty: 2, kcal: 580, protein: 24, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 60, difficulty: 2, kcal: 900, protein: 47, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
-    ing: 'farine 400 g, levure 2 cc, sucre 30 g, beurre 40 g, lait 150 ml, huile-tournesol 400 ml, morue-salee 300 g, oignon 100 g, poivron 100 g, tomate 100 g, thym 1 cc, sel 1 cc, poivre 0.5 cc',
+    ing: 'farine 400 g, levure 2 cc, sucre 30 g, beurre 40 g, lait 150 ml, huile-tournesol 7 cs, morue-salee 300 g, oignon 100 g, poivron 100 g, tomate 100 g, thym 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [1200, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ['Johnny cakes de Saint-Christophe, beignets frits et morue',

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'machboos-dajaj-qatari-poulet-riz-epices',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 990, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'automne', 'hiver'],
     ing: 'cuisse-poulet 1000 g, riz-basmati 320 g, oignon 400 g, tomate 400 g, concentre-tomate 35 g, ail 4 u, citron-seche 20 g, cardamome 1 cc, cannelle 1 cc, curcuma 1 cc, cumin 1 cc, piment 0.5 cc, laurier 2 u, huile-tournesol 4 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 2: [1800, 'feu'], 3: [900, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'salade-roquette-citron-qatarie',
-    course: 'entree', timeMin: 10, difficulty: 1, kcal: 110, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 10, difficulty: 1, kcal: 150, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete', 'leger'],
     ing: 'roquette 200 g, oignon-rouge 100 g, tomate 200 g, citron 2 u, huile-olive 3 cs, sumac 1 cc, sel 0.5 cc',
     t: {

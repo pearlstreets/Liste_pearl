@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'jagabata-pommes-de-terre-beurre',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 320, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 1, kcal: 320, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'economique', 'hiver', 'automne'],
     ing: 'pomme-de-terre 800 g, beurre-demi-sel 60 g, ciboulette 10 g, sel 0.5 cc',
     timers: { 1: [1500, 'feu'] },

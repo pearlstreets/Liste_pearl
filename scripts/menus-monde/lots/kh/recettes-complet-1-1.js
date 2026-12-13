@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kuy-teav-khmer-soupe-nouilles-riz-porc',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 480, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 670, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'poitrine-porc 500 g, oignon 200 g, ail 3 u, nouilles-riz 300 g, germes-soja 150 g, oignon-nouveau 100 g, coriandre 20 g, nuoc-mam 3 cs, sucre 20 g, citron-vert 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [240, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'samlar-kari-khmer-poulet-patate-douce-lait-coco',
-    course: 'plat', timeMin: 65, difficulty: 2, kcal: 650, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 65, difficulty: 2, kcal: 1040, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 800 g, patate-douce 400 g, lait-coco 400 ml, citronnelle 2 u, ail 3 u, echalote 100 g, gingembre 20 g, curcuma 1 cc, nuoc-mam 2 cs, sucre 10 g, huile-tournesol 2 cs, riz 300 g',
     timers: { 2: [900, 'feu'], 3: [1200, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'ngam-nguv-khmer-soupe-poulet-citron-vert',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 340, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 160, protein: 25, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['leger', 'hiver'],
     ing: 'poulet-filet 400 g, citron-vert 3 u, gingembre 30 g, ail 3 u, oignon 100 g, coriandre 20 g, piment-frais 1 u, nuoc-mam 2 cs, sucre 5 g, sel 1 cc',
     timers: { 1: [1500, 'feu'] },

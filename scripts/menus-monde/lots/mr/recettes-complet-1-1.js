@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'riz-poisson-mauritanien-tomate-legumes',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 560, protein: 35, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 760, protein: 46, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'merlu 800 g, riz 320 g, oignon 300 g, tomate 400 g, concentre-tomate 60 g, carotte 300 g, aubergine 300 g, chou 300 g, ail 3 u, piment-frais 1 u, huile-tournesol 5 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 2: [1500, 'feu'], 3: [1200, 'feu'] },
@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'couscous-mauritanien-boeuf-legumes',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 920, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 700 g, semoule 400 g, oignon 300 g, carotte 300 g, courge 300 g, navet 200 g, pois-chiches 200 g, concentre-tomate 40 g, huile-olive 4 cs, cumin 1 cc, sel 2 cc, poivre 1 cc',
     timers: { 1: [3600, 'feu'], 2: [1800, 'feu'], 3: [600, 'repos'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'chorba-mauritanienne-soupe-boeuf-legumes',
-    course: 'entree', timeMin: 75, difficulty: 1, kcal: 250, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 1, kcal: 350, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 300 g, oignon 200 g, tomate 300 g, carotte 150 g, pomme-de-terre 250 g, courgette 200 g, pois-chiches 150 g, concentre-tomate 30 g, persil 20 g, coriandre 20 g, huile-olive 2 cs, sel 1.5 cc, poivre 0.5 cc, cumin 1 cc',
     timers: { 1: [2400, 'feu'], 2: [1200, 'feu'] },

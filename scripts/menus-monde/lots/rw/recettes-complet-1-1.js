@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'isombe-adapte-rwandais-epinards-arachide-poisson',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 480, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'epinard 500 g, beurre-cacahuete 80 g, cabillaud 400 g, oignon 150 g, ail 2 u, aubergine 200 g, huile-tournesol 3 cs, sel 1 cc, riz 300 g',
     timers: { 1: [900, 'feu'], 3: [1200, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'brochettes-rwandaises-boeuf-banane-grillee',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 560, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 400, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'boeuf-rumsteck 600 g, plantain 400 g, oignon 200 g, ail 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [900, 'four'] },

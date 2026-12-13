@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ghraiba-libyenne-sables-amandes',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 380, protein: 6, leftoverOk: true, keepDays: 10, freezable: true,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 710, protein: 11, leftoverOk: true, keepDays: 10, freezable: true,
     tags: ['four', 'enfants', 'batch'],
     ing: 'farine 250 g, beurre 125 g, sucre 100 g, amande-poudre 60 g, amande 40 g, vanille 1 cc',
     timers: { 3: [1080, 'four'] },

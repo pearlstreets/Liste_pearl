@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gateau-patate-douce-burundais-cannelle',
-    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 380, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 1, kcal: 610, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne', 'enfants'],
     ing: 'patate-douce 600 g, oeuf 3 u, farine 150 g, sucre 100 g, huile-tournesol 80 ml, levure 1 cc, cannelle 2 cc, sel 0.5 cc',
     timers: { 0: [1200, 'feu'], 2: [2400, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'igikoma-burundais-bouillie-mil-lait',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 280, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 200, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique', 'hiver'],
     ing: 'mil 120 g, lait 400 ml, sucre 40 g',
     timers: { 1: [900, 'feu'], 2: [300, 'feu'] },

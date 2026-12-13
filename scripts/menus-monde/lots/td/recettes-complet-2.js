@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bouillie-mil-lait-sucre-tchadienne',
-    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 380, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 30, difficulty: 1, kcal: 250, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'mil 150 g, lait 600 ml, sucre 40 g',
     timers: { 2: [900, 'feu'], 3: [300, 'feu'] },

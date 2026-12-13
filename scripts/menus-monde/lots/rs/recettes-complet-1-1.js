@@ -4,7 +4,7 @@ module.exports = [
     id: 'ustipci-serbes-beignets-moelleux-confiture',
     course: 'petit-dejeuner', timeMin: 90, difficulty: 2, kcal: 520, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, lait 200 ml, levure-boulangere 10 g, sucre 20 g, oeuf 1 u, sel 1 cc, huile-tournesol 400 ml, confiture 150 g, fromage-blanc 200 g',
+    ing: 'farine 300 g, lait 200 ml, levure-boulangere 10 g, sucre 20 g, oeuf 1 u, sel 1 cc, huile-tournesol 5 cs, confiture 150 g, fromage-blanc 200 g',
     timers: { 1: [2700, 'repos'], 2: [480, 'feu'] },
     t: {
       fr: [`Uštipci serbes, beignets moelleux confiture et fromage blanc`,

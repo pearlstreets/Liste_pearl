@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'taro-plantain-coco-papou',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 560, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 560, protein: 6, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'taro 500 g, plantain 500 g, lait-coco 400 ml, oignon 100 g, gingembre 10 g, sel 1 cc',
     timers: { 1: [900, 'feu'], 2: [900, 'feu'] },

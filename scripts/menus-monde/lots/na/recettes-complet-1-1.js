@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'schnitzel-namibien-veau-pane-oeuf-pommes-de-terre',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 640, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 900, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'escalope-veau 600 g, farine 60 g, oeuf 6 u, chapelure 120 g, pomme-de-terre 800 g, citron 1 u, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 2: [360, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'kapana-brochettes-boeuf-grillees-namibie',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 280, protein: 30, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 210, protein: 30, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['rapide', 'ete'],
     ing: 'boeuf-rumsteck 500 g, oignon-rouge 150 g, tomate 200 g, piment 1 cc, paprika 1 cc, sel 1 cc, huile-tournesol 1 cs',
     timers: { 1: [900, 'repos'], 2: [480, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'apfelkuchen-namibien-pommes-cannelle-raisins-secs',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 380, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 740, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'automne'],
     ing: 'farine 250 g, beurre 125 g, sucre 100 g, oeuf 1 u, pomme 800 g, raisins-secs 50 g, cannelle 1 cc, citron 1 u',
     timers: { 3: [2400, 'four'] },

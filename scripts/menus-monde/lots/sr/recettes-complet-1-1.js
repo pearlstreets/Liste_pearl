@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'roti-kip-surinamien-poulet-pommes-de-terre-haricots-verts',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 760, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1060, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'farine 400 g, levure 1 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, cuisse-poulet 800 g, oignon 200 g, ail 3 u, piment-frais 1 u, curry 3 cs, thym 1 cc, pomme-de-terre 500 g, haricot-vert 300 g',
     timers: { 0: [1800, 'repos'], 1: [300, 'feu'], 2: [1800, 'feu'], 3: [600, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: "bouillie-fonio-lait-guineenne",
-    course: "petit-dejeuner", timeMin: 20, difficulty: 1, kcal: 380, protein: 11, leftoverOk: false, keepDays: 2, freezable: false,
+    course: "petit-dejeuner", timeMin: 20, difficulty: 1, kcal: 270, protein: 11, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ["rapide", "enfants", "economique"],
     ing: "fonio 120 g, lait 800 ml, sucre 60 g",
     timers: { 0: [300, "feu"], 1: [600, "feu"] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pollo-chuco-hondureno-poulet-frit-tajadas',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 780, protein: 42, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1250, protein: 42, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'cuisse-poulet 1000 g, farine 100 g, ail 3 u, citron 1 u, paprika 1 cc, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 10 cs, plantain 600 g, chou 300 g, carotte 100 g, vinaigre 2 cs, tomate 200 g, oignon 100 g, creme 100 ml',
     timers: { 0: [1800, 'repos'], 1: [1500, 'feu'], 2: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'sopa-de-res-hondurena-boeuf-manioc-mais',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 710, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'boeuf-paleron 600 g, manioc 300 g, epi-mais 2 u, plantain 200 g, pomme-de-terre 300 g, carotte 200 g, chou 200 g, oignon 150 g, ail 2 u, tomate 150 g, coriandre 20 g, riz 150 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [4500, 'feu'], 2: [1500, 'feu'], 3: [600, 'feu'] },

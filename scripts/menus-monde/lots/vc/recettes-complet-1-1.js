@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'callaloo-soup-vincentais-feuilles-taro-coco-gombos',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 280, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 380, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'epinard 500 g, taro 400 g, gombo 250 g, lait-coco 400 ml, oignon 150 g, ail 2 u, thym 1 cc, piment-frais 1 u, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 2: [600, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'jackfish-frit-plantain-vincentais-poisson-frit-sauce-ail',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 620, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 900, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'dorade 4 u, plantain 800 g, citron-vert 3 u, ail 3 u, piment-frais 1 u, farine 60 g, huile-tournesol 12 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [900, 'repos'], 1: [360, 'feu'], 2: [480, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'saltfish-dasheen-vincentais-morue-salee-taro-oignon',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 480, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 610, protein: 52, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 400 g, taro 800 g, oignon 300 g, tomate 200 g, poivron 150 g, piment-frais 1 u, thym 1 cc, huile-tournesol 4 cs, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'saltfish-cakes-vincentais-beignets-morue-piment',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 360, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 750, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 300 g, farine 250 g, oignon-nouveau 50 g, piment-frais 1 u, thym 1 cc, levure 2 cc, lait 150 ml, persil 10 g, huile-tournesol 10 cs, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 3: [480, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'sweet-potato-pudding-vincentais-patate-douce-coco-epices',
-    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 390, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 75, difficulty: 1, kcal: 600, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'economique'],
     ing: 'patate-douce 800 g, lait-coco 400 ml, sucre-roux 100 g, oeuf 2 u, farine 50 g, raisins-secs 50 g, muscade 1 cc, cannelle 1 cc, vanille 1 cc',
     timers: { 0: [1200, 'feu'], 3: [3000, 'four'] },

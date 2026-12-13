@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'frango-a-cafreal-poulet-grille-piri-piri-mozambique',
-    course: 'plat', timeMin: 115, difficulty: 1, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 115, difficulty: 1, kcal: 910, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1000 g, citron 2 u, ail 4 u, piment-frais 2 u, paprika 1 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [3600, 'repos'], 1: [2400, 'four'] },
@@ -260,7 +260,7 @@ module.exports = [
   },
   {
     id: 'feijoada-mozambicaine-haricots-rouges-porc-coco',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 780, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 990, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'haricots-rouges 500 g, poitrine-porc 600 g, oignon 200 g, ail 3 u, tomate-concassee 400 g, lait-coco 200 ml, piment-frais 1 u, laurier 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [2400, 'feu'], 2: [1200, 'feu'] },

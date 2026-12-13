@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'timman-bagilla-irakien-riz-feves-aneth-poulet',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 830, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 800 g, riz-basmati 300 g, feves 265 g, aneth 30 g, oignon 150 g, huile-tournesol 3 cs, curcuma 1 cc, cannelle 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [900, 'feu'], 3: [600, 'repos'] },
@@ -226,7 +226,7 @@ module.exports = [
     id: 'kubba-irakienne-boulgour-boeuf-frite',
     course: 'plat', timeMin: 90, difficulty: 3, kcal: 680, protein: 26, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
-    ing: 'boulgour 300 g, boeuf-hache 400 g, oignon 200 g, farine 50 g, persil 20 g, amande-effilee 40 g, cannelle 1 cc, cumin 1 cc, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 500 ml',
+    ing: 'boulgour 300 g, boeuf-hache 400 g, oignon 200 g, farine 50 g, persil 20 g, amande-effilee 40 g, cannelle 1 cc, cumin 1 cc, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 7 cs',
     timers: { 0: [600, 'feu'], 1: [1200, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: [`Kubba irakienne, croquettes de boulgour farcies au bœuf et aux oignons`,
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'shorbat-adas-irakienne-lentilles-citron',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 260, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 340, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'lentilles-corail 250 g, oignon 150 g, carotte 150 g, ail 2 u, huile-olive 2 cs, cumin 2 cc, curcuma 1 cc, citron 2 u, bouillon 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [1500, 'feu'] },

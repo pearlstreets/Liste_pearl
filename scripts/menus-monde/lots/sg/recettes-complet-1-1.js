@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'popiah-singapourien-crepes-fraiches-legumes-crevettes',
-    course: 'entree', timeMin: 70, difficulty: 2, kcal: 380, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 500, protein: 23, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'printemps'],
     ing: 'farine 200 g, oeuf 3 u, navet 400 g, carotte 200 g, germes-soja 150 g, crevette 200 g, ail 3 u, sauce-hoisin 4 cs, sauce-soja 1 cs, huile-tournesol 3 cs, salade 1 u, sucre-roux 1 cc, sel 0.5 cc, poivre 0.25 cc',
     timers: { 0: [1800, 'repos'], 2: [900, 'feu'] },

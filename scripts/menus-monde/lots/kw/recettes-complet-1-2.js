@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'chebab-koweitiens-crepes-epaisses-safran-cardamome',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 380, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 1, kcal: 490, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 250 g, sucre 40 g, oeuf 1 u, yaourt 1 u, lait 250 ml, levure-boulangere 1 cc, safran 1 cc, cardamome 1 cc, huile-tournesol 3 cs, miel 60 g, sel 1 cc',
     timers: { 1: [1800, 'repos'] },

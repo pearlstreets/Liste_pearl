@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'muchomo-ougandais-brochettes-boeuf-kachumbari',
-    course: 'entree', timeMin: 90, difficulty: 1, kcal: 380, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 380, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'boeuf-rumsteck 600 g, ail 3 u, gingembre 20 g, paprika 1 cc, huile-tournesol 2 cs, sel 2 cc, poivre 1 cc, tomate 300 g, oignon-rouge 150 g, piment-frais 1 u, coriandre 20 g, citron-vert 1 u',
     timers: { 0: [3600, 'repos'], 3: [600, 'feu'] },
@@ -351,7 +351,7 @@ module.exports = [
   },
   {
     id: 'kabalagala-ougandais-beignets-banane-farine',
-    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 45, difficulty: 1, kcal: 770, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'banane 600 g, farine 150 g, farine-manioc 150 g, sucre 40 g, sel 1 cc, huile-tournesol 10 cs',
     t: {

@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'luchi-pains-gonfles-bengali',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 420, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 420, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'farine 400 g, sel 1 cc, huile-tournesol 600 ml',
+    ing: 'farine 400 g, sel 1 cc, huile-tournesol 3 cs',
     timers: { 1: [1200, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ['Luchi, petits pains gonflés du Bengale',

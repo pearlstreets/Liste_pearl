@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'mantuu-pains-vapeur-mongolie',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 330, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 120, difficulty: 2, kcal: 490, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'enfants', 'batch'],
     ing: 'farine 500 g, levure-boulangere 7 g, sucre 15 g, huile-tournesol 1 cs, sel 1 cc',
     timers: { 1: [3600, 'repos'], 2: [1200, 'repos'], 3: [1200, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'shorlog-brochettes-agneau-mongolie',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 420, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 320, protein: 40, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'gigot-agneau 800 g, oignon 150 g, ail 2 u, huile-tournesol 1 cs, cumin 1 cc, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [1800, 'repos'], 3: [720, 'feu'] },

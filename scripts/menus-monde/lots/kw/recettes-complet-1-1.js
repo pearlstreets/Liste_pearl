@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'jireesh-koweitien-ble-concasse-viande-yaourt',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 690, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 870, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boulgour 300 g, cuisse-poulet 800 g, oignon 400 g, yaourt 2 u, ail 3 u, cumin 1 cc, cannelle 1 cc, cardamome 1 cc, huile-tournesol 4 cs, sel 2 cc, poivre 1 cc',
     timers: { 1: [2400, 'feu'], 2: [2400, 'feu'] },
@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'sambousek-koweitiens-viande-oignons-frits',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 520, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 660, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'batch'],
-    ing: 'farine 300 g, boeuf-hache 300 g, oignon 250 g, persil 20 g, cumin 1 cc, paprika 1 cc, huile-tournesol 500 ml, sel 2 cc, poivre 1 cc',
+    ing: 'farine 300 g, boeuf-hache 300 g, oignon 250 g, persil 20 g, cumin 1 cc, paprika 1 cc, huile-tournesol 6 cs, sel 2 cc, poivre 1 cc',
     timers: { 0: [1200, 'repos'] },
     t: {
       fr: ['Sambousek koweïtiens frits à la viande et aux oignons',

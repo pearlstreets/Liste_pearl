@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mantije-bosniaques-chaussons-boeuf-four-yaourt',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 610, protein: 32, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 800, protein: 32, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'hiver', 'automne'],
     ing: 'farine 400 g, oeuf 1 u, boeuf-hache 400 g, oignon 200 g, yaourt 4 u, ail 2 u, paprika 1 cc, huile-tournesol 4 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [1200, 'four'], 4: [600, 'four'] },

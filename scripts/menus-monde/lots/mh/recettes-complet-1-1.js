@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'manioc-bouilli-coco-iles-marshall',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 480, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'manioc 800 g, lait-coco 400 ml, sucre 30 g, sel 1 cc',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'pudding-banane-coco-iles-marshall',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 340, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 470, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'banane 600 g, lait-coco 400 ml, maizena 40 g, sucre 60 g, noix-coco-rapee 30 g',
     timers: { 1: [600, 'feu'], 3: [7200, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kyet-thar-hin-curry-poulet-birman',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 740, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 1000, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, oignon 500 g, ail 5 u, gingembre 30 g, tomate 300 g, paprika 1 cs, curcuma 1 cc, piment 0.5 cc, huile-tournesol 5 cs, sel 1 cc, coriandre 20 g, riz 300 g',
     timers: { 1: [900, 'feu'], 3: [2400, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'shan-tofu-nway-tofu-pois-chiches-birmanie',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 380, protein: 17, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 480, protein: 17, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'leger'],
     ing: 'farine-pois-chiches 250 g, curcuma 1 cc, sel 1 cc, tamarin 2 cs, sauce-soja 2 cs, ail 3 u, piment 0.5 cc, huile-tournesol 4 cs, oignon-nouveau 60 g, coriandre 20 g, cacahuete 40 g, sesame 1 cs',
     timers: { 1: [600, 'feu'], 2: [3600, 'repos'] },

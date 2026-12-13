@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: "coconut-bake-grenadien-petit-dejeuner",
-    course: "petit-dejeuner", timeMin: 50, difficulty: 2, kcal: 520, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: "petit-dejeuner", timeMin: 50, difficulty: 2, kcal: 740, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ["enfants"],
     ing: "farine 400 g, levure 2 cc, sucre 30 g, sel 1 cc, beurre 30 g, lait-coco 200 ml, huile-tournesol 6 cs",
     timers: { 1: [1200, "repos"], 3: [480, "feu"] },

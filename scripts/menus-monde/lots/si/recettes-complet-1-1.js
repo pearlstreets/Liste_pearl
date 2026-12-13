@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'struklji-slovenes-fromage-blanc-ciboulette',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 420, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 90, difficulty: 2, kcal: 630, protein: 23, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['printemps'],
     ing: 'farine 250 g, oeuf 3 u, huile-tournesol 2 cs, fromage-blanc 500 g, creme-fraiche 100 ml, ciboulette 20 g, beurre 40 g, chapelure 30 g, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [2100, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'prekmurska-gibanica-adaptee-slovene-pavot-noix-pommes',
-    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 470, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 2, kcal: 1390, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'automne', 'hiver'],
     ing: 'pate-feuilletee 3 u, graines-pavot 80 g, lait 150 ml, noix 100 g, pomme 500 g, raisins-secs 50 g, fromage-blanc 400 g, oeuf 3 u, creme-fraiche 150 ml, sucre 120 g, cannelle 1 cc, beurre 20 g',
     timers: { 0: [300, 'feu'], 3: [2400, 'four'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'muhammar-bahreini-riz-sucre-dattes-poisson-frit',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 880, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'riz-basmati 300 g, datte 150 g, sucre 40 g, cardamome 1 cc, safran 0.5 cc, merlu 600 g, citron 1 u, curcuma 1 cc, farine 60 g, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [720, 'feu'], 1: [300, 'feu'], 3: [480, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'safi-bahreini-poisson-grille-sauce-tomate-epices',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 450, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 600, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'dorade 4 u, citron 1 u, curcuma 1 cc, piment 0.5 cc, ail 3 u, huile-olive 3 cs, oignon 250 g, tomate 500 g, cumin 1 cc, coriandre 20 g, riz-basmati 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1200, 'four'], 2: [900, 'feu'] },
@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'khanfaroosh-bahreini-beignets-cardamome-safran',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 340, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 800, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'ete'],
     ing: 'farine 300 g, oeuf 1 u, sucre 80 g, lait 150 ml, levure-boulangere 2 cc, cardamome 1 cc, safran 0.5 cc, huile-tournesol 12 cs, sel 0.5 cc',
     timers: { 1: [2700, 'repos'], 3: [480, 'feu'] },

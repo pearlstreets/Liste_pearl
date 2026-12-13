@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'stocafi-morue-seche-tomate-olives-monaco',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 430, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 660, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'hiver'],
     ing: 'morue-salee 600 g, oignon 200 g, ail 3 u, poivron 200 g, tomate-concassee 400 g, pomme-de-terre 500 g, olives 100 g, huile-olive 4 cs, laurier 2 u, persil 15 g, poivre 0.5 cc',
     timers: { 2: [1500, 'feu'], 3: [1200, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'tourte-blettes-epinards-monaco',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 520, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 750, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'printemps'],
     ing: 'pate-brisee 2 u, epinard 500 g, riz 80 g, oeuf 3 u, parmesan 60 g, oignon 100 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc, muscade 0.5 cc',
     timers: { 0: [720, 'feu'], 4: [2400, 'four'] },
@@ -177,9 +177,9 @@ module.exports = [
   },
   {
     id: 'barbagiuan-chaussons-frits-blettes-ricotta-monaco',
-    course: 'entree', timeMin: 70, difficulty: 2, kcal: 380, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 710, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['ete'],
-    ing: 'farine 250 g, oeuf 2 u, huile-olive 2 cs, ricotta 250 g, epinard 300 g, parmesan 40 g, oignon 100 g, huile-tournesol 500 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'farine 250 g, oeuf 2 u, huile-olive 2 cs, ricotta 250 g, epinard 300 g, parmesan 40 g, oignon 100 g, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 4: [180, 'feu'] },
     t: {
       fr: ['Barbagiuan, beignets monégasques à la ricotta et aux blettes',
@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'fougasse-monegasque-brioche-fleur-oranger-anis',
-    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 420, protein: 9, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 180, difficulty: 2, kcal: 800, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'farine 500 g, levure-boulangere 2 cc, lait 150 ml, beurre 100 g, oeuf 3 u, sucre 80 g, eau-fleur-oranger 2 cs, badiane 0.5 cc, sel 0.5 cc',
     timers: { 2: [5400, 'repos'], 3: [1800, 'repos'], 4: [1500, 'four'] },

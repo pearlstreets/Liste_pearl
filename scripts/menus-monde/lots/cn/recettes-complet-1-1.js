@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'char-siu-bao-brioches-vapeur',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 520, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 730, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'enfants'],
     ing: 'farine 400 g, levure-boulangere 2 cc, sucre 30 g, lait 200 ml, huile-tournesol 2 cs, porc-filet 500 g, sauce-hoisin 3 cs, sauce-soja 2 cs, miel 30 g, vin-shaoxing 1 cs, cinq-epices 0.5 cc, ail 2 u, oignon 100 g, maizena 1 cs, huile-sesame 1 cc',
     timers: { 0: [3600, 'repos'], 1: [1800, 'repos'], 2: [480, 'feu'], 4: [900, 'feu'] },

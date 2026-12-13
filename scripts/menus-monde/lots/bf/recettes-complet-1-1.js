@@ -252,7 +252,7 @@ module.exports = [
     id: `koose-burkinabe-beignets-niebe-oignon`,
     course: `entree`, timeMin: 60, difficulty: 2, kcal: 390, protein: 15, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [`economique`, `batch`],
-    ing: `niebe 300 g, oignon 100 g, piment-frais 1 u, gingembre 10 g, sel 1 cc, huile-tournesol 400 ml`,
+    ing: `niebe 300 g, oignon 100 g, piment-frais 1 u, gingembre 10 g, sel 1 cc, huile-tournesol 3 cs`,
     timers: { 0: [21600, `repos`], 3: [480, `feu`] },
     t: {
       fr: [`Koosé, beignets burkinabè de niébé et d'oignon`,
@@ -339,7 +339,7 @@ module.exports = [
     id: `beignets-banane-burkinabe-sucres`,
     course: `dessert`, timeMin: 35, difficulty: 1, kcal: 410, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [`enfants`, `economique`],
-    ing: `banane 600 g, farine 250 g, sucre 80 g, levure 1 cc, sel 0.5 cc, huile-tournesol 400 ml`,
+    ing: `banane 600 g, farine 250 g, sucre 80 g, levure 1 cc, sel 0.5 cc, huile-tournesol 6 cs`,
     timers: { 1: [900, `repos`], 2: [480, `feu`] },
     t: {
       fr: [`Beignets de banane burkinabè sucrés`,

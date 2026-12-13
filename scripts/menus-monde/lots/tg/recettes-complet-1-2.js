@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'atsou-beignets-haricots-togolais',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 670, protein: 16, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'niebe 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 12 cs',
     timers: { 0: [14400, 'repos'], 3: [600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'akassa-togolais-bouillie-mais-sucre-lait',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 380, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 290, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants', 'rapide'],
     ing: 'farine-mais-precuite 150 g, lait 750 ml, sucre 60 g, sel 0.5 cc',
     timers: { 1: [600, 'feu'], 3: [300, 'feu'] },

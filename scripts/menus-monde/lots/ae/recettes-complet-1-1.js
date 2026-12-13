@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'machboos-djaj-emirati-poulet-riz-citron-seche',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 690, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 1050, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 1000 g, riz-basmati 400 g, oignon 400 g, tomate 300 g, ail 4 u, gingembre 20 g, citron-seche 15 g, piment-frais 1 u, cardamome 1 cc, cannelle 1 cc, curcuma 1 cc, cumin 1 cc, laurier 2 u, huile-tournesol 4 cs, sel 1.5 cc, poivre 0.5 cc, coriandre 20 g',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 2: [1800, 'feu'], 3: [900, 'feu'], 4: [300, 'repos'] },
@@ -276,7 +276,7 @@ module.exports = [
   },
   {
     id: 'ghuzi-emirati-agneau-riz-pois-chiches-amandes',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 780, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1080, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 800 g, riz-basmati 400 g, pois-chiches 265 g, amande-effilee 60 g, raisins-secs 50 g, oignon 300 g, ail 3 u, cannelle 1 cc, cardamome 1 cc, cumin 1 cc, curcuma 1 cc, laurier 2 u, beurre 30 g, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [5400, 'feu'], 2: [900, 'feu'], 3: [180, 'feu'] },
@@ -363,7 +363,7 @@ module.exports = [
   },
   {
     id: 'mashuai-emirati-poisson-riz-oignons-citron-seche',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 860, protein: 34, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['ete', 'printemps'],
     ing: 'maquereau 600 g, riz-basmati 400 g, oignon 500 g, ail 3 u, citron 1 u, citron-seche 10 g, piment-frais 1 u, curcuma 1 cc, cumin 1 cc, graines-coriandre 1 cc, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 4 cs, coriandre 20 g',
     timers: { 0: [1200, 'repos'], 1: [900, 'feu'], 2: [900, 'feu'], 3: [480, 'feu'] },

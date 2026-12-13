@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'poulet-braise-oignons-moutarde-bamako',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 560, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 830, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, oignon 800 g, moutarde 3 cs, citron 2 u, ail 4 u, piment-frais 1 u, huile-tournesol 4 cs, sel 1 cc, poivre 1 cc',
     timers: { 0: [3600, 'repos'], 1: [2400, 'four'], 2: [1200, 'feu'] },

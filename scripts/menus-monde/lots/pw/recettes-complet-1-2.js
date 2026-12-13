@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'crepes-coco-banane-palaosiennes',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 410, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 610, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'banane 600 g, farine 200 g, oeuf 2 u, lait-coco 250 ml, noix-coco-rapee 40 g, sucre 30 g, sel 0.5 cc, huile-tournesol 1 cs',
     timers: { 0: [900, 'repos'] },

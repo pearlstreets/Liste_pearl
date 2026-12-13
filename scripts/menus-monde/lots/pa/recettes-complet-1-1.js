@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sancocho-de-gallina-panameno-poulet-igname-mais',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 540, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 790, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, igname 600 g, epi-mais 2 u, oignon 200 g, ail 3 u, coriandre 30 g, origan 1 cc, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1500, 'feu'], 2: [1800, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'lentejas-guisadas-panamenas-chorizo-plantain-frit',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 720, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 980, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'lentilles 300 g, chorizo 150 g, oignon 150 g, poivron 150 g, ail 2 u, coriandre 20 g, plantain 400 g, huile-tournesol 4 cs, riz 300 g, cumin 1 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [480, 'feu'], 1: [1800, 'feu'] },
@@ -226,7 +226,7 @@ module.exports = [
     id: 'pescado-frito-panameno-plantain-frit-salade',
     course: 'plat', timeMin: 70, difficulty: 2, kcal: 780, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'dorade 4 u, farine 60 g, plantain 700 g, chou 300 g, carotte 100 g, citron-vert 3 u, ail 2 u, huile-tournesol 500 ml, sel 2 cc, poivre 0.5 cc',
+    ing: 'dorade 4 u, farine 60 g, plantain 700 g, chou 300 g, carotte 100 g, citron-vert 3 u, ail 2 u, huile-tournesol 8 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [900, 'repos'], 2: [780, 'feu'], 3: [420, 'feu'] },
     t: {
       fr: ['Pescado frito panaméen, poisson frit, patacones et salade de chou',

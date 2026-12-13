@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'laplap-vanuatu-igname-lait-coco-poulet-papillote',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 520, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 790, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'igname 1000 g, lait-coco 400 ml, cuisse-poulet 600 g, oignon 150 g, ail 2 u, epinard 200 g, sel 1.5 cc, poivre 0.5 cc',
     timers: { 3: [4200, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'simboro-vanuatu-igname-banane-coco-papillote',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 360, protein: 4, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 500, protein: 4, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'economique'],
     ing: 'igname 500 g, banane 600 g, lait-coco 200 ml, noix-coco-rapee 50 g, sucre-roux 40 g',
     timers: { 3: [2700, 'four'] },

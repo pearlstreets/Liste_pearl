@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'asado-de-tira-uruguayen-travers-boeuf-grille-chimichurri',
-    course: 'plat', timeMin: 190, difficulty: 2, kcal: 780, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 190, difficulty: 2, kcal: 1080, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'ete'],
     ing: 'plat-cotes-boeuf 1200 g, ail 3 u, persil 30 g, origan 1 cs, vinaigre 3 cs, huile-olive 5 cs, piment 1 cc, tomate 400 g, sel 2 cc, poivre 1 cc',
     timers: { 0: [1800, 'repos'], 2: [7200, 'four'], 3: [600, 'four'] },

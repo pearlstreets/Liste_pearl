@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'batinjan-raheb-aubergines-grillees-grenade-alep',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 190, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 290, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'four'],
     ing: 'aubergine 800 g, tomate 250 g, poivron 100 g, oignon 80 g, ail 2 u, persil 20 g, noix 40 g, melasse-grenade 3 cs, huile-olive 3 cs, sel 1 cc',
     timers: { 0: [2100, 'four'] },

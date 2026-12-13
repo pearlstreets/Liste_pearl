@@ -351,7 +351,7 @@ module.exports = [
   },
   {
     id: 'quimbolitos-gateaux-vapeur-equatoriens-raisins',
-    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 360, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 80, difficulty: 2, kcal: 660, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'batch'],
     ing: 'farine 250 g, beurre 100 g, sucre 100 g, oeuf 3 u, lait 150 ml, raisins-secs 80 g, levure 2 cc, cannelle 1 cc, sel 0.5 cc',
     timers: { 3: [2400, 'feu'] },

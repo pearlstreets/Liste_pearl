@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'kolokasi-chypriote-taro-poulet-tomate',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 840, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'taro 1000 g, cuisse-poulet 800 g, oignon 200 g, celeri-branche 100 g, tomate-concassee 400 g, citron 1 u, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [1200, 'feu'], 2: [1800, 'feu'] },

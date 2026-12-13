@@ -284,9 +284,9 @@ module.exports = [
   },
   {
     id: 'mandasi-beignets-malawi',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 360, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 590, protein: 14, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, sucre 80 g, cardamome 1 cc, levure-boulangere 7 g, lait 250 ml, oeuf 1 u, huile-tournesol 600 ml, sel 0.5 cc',
+    ing: 'farine 400 g, sucre 80 g, cardamome 1 cc, levure-boulangere 7 g, lait 250 ml, oeuf 1 u, huile-tournesol 3 cs, sel 0.5 cc',
     timers: { 1: [3600, 'repos'], 3: [600, 'feu'] },
     t: {
       fr: [`Mandasi, beignets sucrés à la cardamome`,

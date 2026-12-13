@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tater-tots-maison',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 350, protein: 7, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 350, protein: 7, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['four', 'enfants', 'economique'],
     ing: 'pomme-de-terre 800 g, farine 30 g, huile-tournesol 3 cs, ketchup 4 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 3: [1500, 'four'] },
@@ -138,9 +138,9 @@ module.exports = [
   },
   {
     id: 'corn-dogs-maison',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 560, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 730, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'saucisse 400 g, farine 100 g, polenta 100 g, sucre 20 g, levure 2 cc, oeuf 1 u, lait 200 ml, huile-tournesol 600 ml, moutarde 2 cs, ketchup 2 cs, sel 0.5 cc',
+    ing: 'saucisse 400 g, farine 100 g, polenta 100 g, sucre 20 g, levure 2 cc, oeuf 1 u, lait 200 ml, huile-tournesol 4 cs, moutarde 2 cs, ketchup 2 cs, sel 0.5 cc',
     timers: { 2: [180, 'feu'] },
     t: {
       fr: [`Corn dogs maison, saucisses en pâte de maïs`,

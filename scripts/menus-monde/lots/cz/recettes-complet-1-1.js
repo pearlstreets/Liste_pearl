@@ -190,7 +190,7 @@ module.exports = [
   },
   {
     id: 'rizek-vepro-salade-pommes-de-terre-tcheque',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 880, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 1140, protein: 51, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'porc-filet 600 g, farine 80 g, oeuf 4 u, chapelure 150 g, huile-tournesol 8 cs, sel 1.5 cc, poivre 0.5 cc, pomme-de-terre 800 g, cornichon 80 g, oignon 80 g, mayonnaise 120 g, moutarde 1 cc, vinaigre 1 cs, citron 1 u',
     timers: { 0: [1500, 'feu'], 4: [360, 'feu'] },

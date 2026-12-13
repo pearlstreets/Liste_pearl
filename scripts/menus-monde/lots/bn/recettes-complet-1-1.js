@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ambuyat-brunei-sagou-sauce-citron-vert-piment',
-    course: 'plat', timeMin: 25, difficulty: 2, kcal: 330, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 2, kcal: 330, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'fecule-tapioca 250 g, ail 3 u, echalote 60 g, piment-frais 3 u, citron-vert 3 u, sel 1 cc, sucre 10 g, concombre 1 u',
     timers: { 0: [600, 'repos'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'ayam-masak-lemak-brunei-poulet-lait-coco-curcuma-citronnelle',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 740, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 990, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 900 g, lait-coco 400 ml, curcuma 1 cc, citronnelle 2 u, gingembre 20 g, echalote 80 g, ail 3 u, piment-frais 2 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 1: [300, 'feu'], 2: [1800, 'feu'] },

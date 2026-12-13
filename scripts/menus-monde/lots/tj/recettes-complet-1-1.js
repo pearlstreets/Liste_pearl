@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "ugro-oshi-tadjik-soupe-nouilles-maison-agneau",
-    course: "plat", timeMin: 120, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "plat", timeMin: 120, difficulty: 2, kcal: 830, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["hiver", "automne"],
     ing: "agneau 500 g, farine 400 g, oeuf 1 u, pomme-de-terre 400 g, carotte 200 g, oignon 200 g, tomate 300 g, huile-tournesol 3 cs, sel 2 cc, poivre 0.5 cc, cumin 1 cc, coriandre 20 g",
     timers: { 0: [1800, "repos"], 1: [2700, "feu"], 2: [900, "feu"], 3: [300, "feu"] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: "oshi-palov-tadjik-riz-agneau-carottes-jaunes",
-    course: "plat", timeMin: 130, difficulty: 2, kcal: 790, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "plat", timeMin: 130, difficulty: 2, kcal: 1020, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["hiver", "automne", "batch"],
     ing: "riz 400 g, agneau 600 g, carotte 600 g, oignon 300 g, huile-tournesol 8 cs, ail 2 u, cumin 2 cc, sel 2 cc, raisins-secs 50 g",
     timers: { 0: [600, "feu"], 1: [1200, "feu"], 2: [1800, "feu"], 3: [2100, "feu"] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: "sambusa-tadjik-chaussons-potiron-oignon",
-    course: "plat", timeMin: 100, difficulty: 2, kcal: 470, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "entree", timeMin: 100, difficulty: 2, kcal: 600, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["automne", "four", "enfants"],
     ing: "farine 400 g, huile-tournesol 5 cs, potiron 600 g, oignon 250 g, cumin 1 cc, sel 2 cc, poivre 0.5 cc, oeuf 1 u",
     timers: { 0: [1800, "repos"], 4: [1500, "four"] },

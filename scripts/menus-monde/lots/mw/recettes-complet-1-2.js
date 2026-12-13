@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'zitumbuwa-beignets-banane-malawi',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 330, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 600, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'rapide'],
-    ing: 'banane 600 g, farine 250 g, sucre 40 g, sel 0.5 cc, huile-tournesol 400 ml',
+    ing: 'banane 600 g, farine 250 g, sucre 40 g, sel 0.5 cc, huile-tournesol 6 cs',
     timers: { 2: [600, 'feu'] },
     t: {
       fr: [`Zitumbuwa, beignets de banane`,

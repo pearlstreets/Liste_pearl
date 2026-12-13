@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'curry-poulet-guyanien-pommes-de-terre-geera',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 600, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 940, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, pomme-de-terre 600 g, oignon 250 g, ail 3 u, gingembre 20 g, curry 2 cs, cumin 1 cs, piment-frais 1 u, huile-tournesol 3 cs, coriandre 10 g, sel 1 cc, riz 300 g',
     timers: { 3: [1500, 'feu'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'curry-crevettes-guyanien-lait-coco',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 560, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 710, protein: 34, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'crevette 600 g, lait-coco 400 ml, oignon 200 g, ail 3 u, gingembre 20 g, curry 2 cs, piment-frais 1 u, huile-tournesol 2 cs, thym-frais 5 g, sel 1 cc, riz 300 g',
     timers: { 2: [480, 'feu'] },

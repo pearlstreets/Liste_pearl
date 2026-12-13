@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'pastrmajlija-pain-porc-macedoine',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 640, protein: 32, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 830, protein: 52, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'porc-filet 600 g, farine 500 g, levure-boulangere 7 g, huile-tournesol 3 cs, ail 3 u, oeuf 4 u, paprika 1 cc, sel 2 cc, poivre 0.5 cc',
     timers: { 1: [3600, 'repos'], 3: [900, 'four'] },
@@ -286,9 +286,9 @@ module.exports = [
   },
   {
     id: 'tulumba-beignets-sirop-macedoine',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 460, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 840, protein: 7, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
-    ing: 'farine 250 g, oeuf 3 u, beurre 60 g, sucre 300 g, citron 1 u, huile-tournesol 500 ml, sel 1 cc',
+    ing: 'farine 250 g, oeuf 3 u, beurre 60 g, sucre 300 g, citron 1 u, huile-tournesol 4 cs, sel 1 cc',
     timers: { 2: [600, 'feu'], 3: [480, 'feu'] },
     t: {
       fr: [`Tulumba, beignets frits au sirop`,

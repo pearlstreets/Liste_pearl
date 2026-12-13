@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'ragout-poulet-botswanais-phaleche-tomate',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 590, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 770, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 800 g, oignon 200 g, tomate 400 g, ail 2 u, huile-tournesol 2 cs, paprika 1 cc, sel 2 cc, poivre 0.5 cc, farine-mais-precuite 300 g',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [2100, 'feu'], 3: [900, 'feu'] },
@@ -287,7 +287,7 @@ module.exports = [
     id: 'magwinya-botswanais-beignets-miel',
     course: 'dessert', timeMin: 120, difficulty: 2, kcal: 460, protein: 7, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, sucre 40 g, levure-boulangere 2 cc, sel 0.5 cc, huile-tournesol 500 ml, miel 80 g',
+    ing: 'farine 400 g, sucre 40 g, levure-boulangere 2 cc, sel 0.5 cc, huile-tournesol 3 cs, miel 80 g',
     timers: { 0: [480, 'repos'], 1: [3600, 'repos'], 3: [480, 'feu'] },
     t: {
       fr: ['Magwinya, beignets botswanais au miel',

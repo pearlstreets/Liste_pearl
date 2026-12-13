@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'maqluba-jordanienne-poulet-aubergines-chou-fleur-riz',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 780, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 1000, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'hiver'],
     ing: 'cuisse-poulet 800 g, riz-basmati 300 g, aubergine 500 g, chou-fleur 400 g, tomate 300 g, oignon 150 g, ail 3 u, cannelle 1 cc, cumin 1 cc, curcuma 1 cc, huile-tournesol 6 cs, sel 2 cc, poivre 0.5 cc, pignons-de-pin 30 g',
     timers: { 0: [1800, 'feu'], 3: [2100, 'feu'] },

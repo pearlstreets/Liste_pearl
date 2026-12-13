@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bazin-libyen-pate-farine-orge-sauce-agneau',
-    course: 'plat', timeMin: 120, difficulty: 3, kcal: 640, protein: 34, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 3, kcal: 1150, protein: 56, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'farine-complete 400 g, farine 200 g, agneau 600 g, oignon 300 g, tomate-concassee 400 g, concentre-tomate 70 g, pomme-de-terre 400 g, oeuf 4 u, huile-tournesol 4 cs, sel 2 cc, poivre 0.5 cc, piment 1 cc, curcuma 0.5 cc',
     timers: { 1: [3600, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'shorba-libiya-soupe-agneau-pates-menthe',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 420, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 600, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 500 g, oignon 200 g, tomate-concassee 400 g, concentre-tomate 70 g, pois-chiches 265 g, pates 150 g, menthe 15 g, persil 15 g, huile-olive 3 cs, sel 1.5 cc, poivre 0.5 cc, paprika 1 cc, curcuma 0.5 cc, piment 0.5 cc',
     timers: { 1: [2700, 'feu'], 2: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'couscous-libyen-agneau-legumes-pois-chiches',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 690, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 870, protein: 46, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'batch'],
     ing: 'semoule 300 g, agneau 600 g, oignon 200 g, carotte 300 g, courgette 300 g, pomme-de-terre 300 g, pois-chiches 265 g, tomate-concassee 400 g, concentre-tomate 35 g, huile-olive 3 cs, sel 2 cc, poivre 0.5 cc, piment 1 cc, curcuma 0.5 cc, cannelle 0.5 cc',
     timers: { 1: [3000, 'feu'], 2: [900, 'feu'] },
@@ -252,7 +252,7 @@ module.exports = [
     id: 'bureek-libyen-brick-thon-oeuf',
     course: 'entree', timeMin: 35, difficulty: 2, kcal: 360, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide'],
-    ing: 'feuille-brick 4 u, thon-conserve 140 g, oeuf 4 u, persil 20 g, oignon 100 g, huile-tournesol 300 ml, sel 1 cc, poivre 0.5 cc, harissa 1 cc',
+    ing: 'feuille-brick 4 u, thon-conserve 140 g, oeuf 4 u, persil 20 g, oignon 100 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, harissa 1 cc',
     timers: { 3: [480, 'feu'] },
     t: {
       fr: ["Bureek libyen, brick au thon et à l'œuf",
@@ -324,9 +324,9 @@ module.exports = [
   },
   {
     id: 'maqroud-semoule-dattes-losanges-libye',
-    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 480, protein: 6, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 90, difficulty: 2, kcal: 1090, protein: 13, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['batch'],
-    ing: 'semoule 300 g, farine 100 g, beurre 100 g, datte 300 g, cannelle 1 cc, huile-tournesol 300 ml, miel 150 g, eau-fleur-oranger 1 cs, sel 0.5 cc',
+    ing: 'semoule 300 g, farine 100 g, beurre 100 g, datte 300 g, cannelle 1 cc, huile-tournesol 6 cs, miel 150 g, eau-fleur-oranger 1 cs, sel 0.5 cc',
     timers: { 1: [1800, 'repos'], 4: [600, 'feu'] },
     t: {
       fr: ['Maqroud, losanges de semoule fourrés aux dattes',

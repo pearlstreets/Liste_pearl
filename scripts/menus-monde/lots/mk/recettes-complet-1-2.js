@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ravanija-gateau-semoule-sirop-macedoine',
-    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 420, protein: 8, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 920, protein: 8, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four', 'economique'],
     ing: 'semoule 250 g, oeuf 4 u, sucre 350 g, yaourt 2 u, huile-tournesol 100 ml, levure 2 cc, citron 1 u',
     timers: { 2: [2100, 'four'], 3: [480, 'feu'] },
@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'mekici-beignets-pate-levee-macedoine',
-    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 520, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 80, difficulty: 2, kcal: 690, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 400 g, levure-boulangere 7 g, lait 200 ml, oeuf 1 u, sucre 15 g, sel 1 cc, huile-tournesol 500 ml, fromage-blanc 200 g, confiture 100 g',
+    ing: 'farine 400 g, levure-boulangere 7 g, lait 200 ml, oeuf 1 u, sucre 15 g, sel 1 cc, huile-tournesol 5 cs, fromage-blanc 200 g, confiture 100 g',
     timers: { 1: [3600, 'repos'] },
     t: {
       fr: [`Mekici, beignets de pâte levée au fromage blanc`,

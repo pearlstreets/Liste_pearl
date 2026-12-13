@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'liptovska-natierka-slovaque-fromage-blanc-paprika-tartines',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 340, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 440, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['rapide', 'sans-cuisson'],
     ing: 'fromage-blanc 250 g, feta 100 g, beurre 50 g, oignon 60 g, paprika 2 cc, carvi 0.5 cc, sel 0.5 cc, pain-seigle 8 u, ciboulette 10 g',
     t: {

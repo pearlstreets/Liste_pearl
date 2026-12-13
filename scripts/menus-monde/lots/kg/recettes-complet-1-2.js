@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'boorsok-kirghiz-beignets-miel',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 520, protein: 8, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 730, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 500 g, levure-boulangere 2 cc, lait 200 ml, sucre 20 g, sel 0.5 cc, huile-tournesol 400 ml, miel 120 g',
+    ing: 'farine 500 g, levure-boulangere 2 cc, lait 200 ml, sucre 20 g, sel 0.5 cc, huile-tournesol 4 cs, miel 120 g',
     timers: { 0: [3600, 'repos'], 2: [480, 'feu'] },
     t: {
       fr: ['Boorsok kirghiz, beignets de pâte levée frits au miel',

@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'conill-andorrane-lapin-champignons-vin-blanc',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 450, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 760, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'hiver'],
     ing: 'lapin 1200 g, champignon 300 g, oignon 150 g, ail 3 u, tomate 300 g, vin-blanc 150 ml, huile-olive 3 cs, thym 1 cc, laurier 2 u, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'], 3: [900, 'feu'] },

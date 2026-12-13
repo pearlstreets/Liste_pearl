@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ifisashi-zambien-feuilles-chou-kale-arachide-nshima',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 520, protein: 17, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 680, protein: 17, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'chou-kale 600 g, beurre-cacahuete 100 g, tomate 300 g, oignon 200 g, huile-tournesol 2 cs, sel 1 cc, farine-mais-precuite 400 g',
     timers: { 0: [360, 'feu'], 2: [900, 'feu'], 3: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'delele-zambien-gombos-boeuf-nshima',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 560, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'gombo 500 g, boeuf-paleron 600 g, tomate 300 g, oignon 200 g, huile-tournesol 2 cs, sel 1 cc, bicarbonate 1 cc, farine-mais-precuite 400 g',
     timers: { 0: [2700, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -224,9 +224,9 @@ module.exports = [
   },
   {
     id: 'vitumbuwa-zambiens-beignets-banane-sucre',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 430, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 620, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'banane 500 g, farine 250 g, sucre 80 g, levure 1 cc, sel 0.25 cc, huile-tournesol 400 ml',
+    ing: 'banane 500 g, farine 250 g, sucre 80 g, levure 1 cc, sel 0.25 cc, huile-tournesol 6 cs',
     timers: { 2: [480, 'feu'] },
     t: {
       fr: ['Vitumbuwa, beignets de banane de Zambie',
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'bouillie-mais-arachide-zambienne',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 380, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 270, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'enfants'],
     ing: 'farine-mais-precuite 150 g, beurre-cacahuete 60 g, sucre 40 g, sel 0.25 cc',
     timers: { 1: [600, 'feu'] },

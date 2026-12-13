@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kisel-bielorusse-fruits-rouges-fecule',
-    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 190, protein: 2, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'leger'],
     ing: 'framboise-surgelee 400 g, sucre 100 g, maizena 3 cs',
     timers: { 0: [300, 'feu'], 2: [120, 'feu'], 3: [7200, 'repos'] },

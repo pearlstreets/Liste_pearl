@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'sauce-arachide-poulet-boule-mil-tchadienne',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1030, protein: 53, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, beurre-cacahuete 150 g, oignon 200 g, tomate 200 g, concentre-tomate 30 g, piment-frais 1 u, huile-tournesol 3 cs, sel 1.5 cc, mil 300 g',
     timers: { 0: [600, 'feu'], 1: [1800, 'feu'], 2: [900, 'feu'], 4: [600, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'poisson-frit-sauce-tomate-piment-tchadien',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 560, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 750, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'merlu 800 g, tomate 400 g, oignon 200 g, ail 3 u, piment-frais 1 u, huile-tournesol 8 cs, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [900, 'repos'], 1: [480, 'feu'], 2: [900, 'feu'], 3: [720, 'feu'] },
@@ -265,7 +265,7 @@ module.exports = [
     id: 'kosai-beignets-niebe-tchadiens',
     course: 'entree', timeMin: 300, difficulty: 2, kcal: 380, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
-    ing: 'niebe 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 400 ml',
+    ing: 'niebe 300 g, oignon 100 g, piment-frais 1 u, sel 1 cc, huile-tournesol 3 cs',
     timers: { 0: [14400, 'repos'], 3: [240, 'feu'] },
     t: {
       fr: ['Kosai, beignets de niébé tchadiens',
@@ -337,9 +337,9 @@ module.exports = [
   },
   {
     id: 'beignets-banane-plantain-sucres-tchadiens',
-    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 420, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 35, difficulty: 1, kcal: 570, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'plantain 600 g, farine 150 g, sucre 60 g, levure 1 cc, cannelle 1 cc, huile-tournesol 400 ml',
+    ing: 'plantain 600 g, farine 150 g, sucre 60 g, levure 1 cc, cannelle 1 cc, huile-tournesol 5 cs',
     timers: { 2: [360, 'feu'] },
     t: {
       fr: ['Beignets de banane plantain sucrés du Tchad',

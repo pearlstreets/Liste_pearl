@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'coconut-turnovers-vincentais-chaussons-noix-coco-sucre',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 380, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 870, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'farine 400 g, beurre 80 g, sucre 20 g, sel 0.5 cc, noix-coco-rapee 150 g, sucre-roux 80 g, cannelle 1 cc, muscade 1 cc, vanille 1 cc',
     timers: { 3: [1500, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'fried-bakes-vincentais-beignets-farine-confiture',
-    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 430, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 40, difficulty: 1, kcal: 970, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'farine 400 g, levure 2 cc, sucre 20 g, sel 1 cc, lait 200 ml, huile-tournesol 15 cs, confiture 100 g',
     timers: { 2: [900, 'repos'], 3: [480, 'feu'] },

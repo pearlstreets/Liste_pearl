@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'ducana-antiguais-patate-douce-coco-morue',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 520, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 790, protein: 56, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 400 g, patate-douce 800 g, noix-coco-rapee 100 g, farine 100 g, sucre-roux 3 cs, cannelle 1 cc, muscade 0.5 cc, oignon 150 g, poivron 150 g, thym 1 cc, piment-frais 1 u, huile-tournesol 2 cs',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'], 3: [780, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'seasoned-rice-antiguais-poulet-tomate-thym',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 640, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 810, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'cuisse-poulet 800 g, riz 300 g, tomate-concassee 200 g, concentre-tomate 35 g, oignon 150 g, poivron 150 g, carotte 150 g, ail 3 u, thym 1 cc, sucre-roux 1 cs, piment-frais 1 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [720, 'feu'], 2: [600, 'feu'], 3: [1500, 'feu'], 4: [300, 'repos'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'soupe-potiron-antiguaise-thym-piment',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 150, protein: 3, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 110, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['automne', 'hiver', 'economique', 'leger'],
     ing: 'potiron 800 g, oignon 150 g, carotte 150 g, ail 2 u, thym 1 cc, piment-frais 1 u, huile-tournesol 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [1500, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'sugar-cake-antiguais-coco-gingembre',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 330, protein: 1, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 680, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['rapide', 'enfants', 'economique'],
     ing: 'noix-coco-rapee 250 g, sucre 250 g, gingembre 40 g',
     timers: { 1: [480, 'feu'], 2: [300, 'feu'], 3: [1800, 'repos'] },

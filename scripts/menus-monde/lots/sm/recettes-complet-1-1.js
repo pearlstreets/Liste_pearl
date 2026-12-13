@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'coniglio-in-porchetta-saint-marin-lapin-fenouil',
-    course: 'plat', timeMin: 105, difficulty: 2, kcal: 580, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 105, difficulty: 2, kcal: 830, protein: 52, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'automne', 'hiver'],
     ing: 'lapin 1200 g, fenouil 400 g, lardons 100 g, ail 4 u, romarin 10 g, vin-blanc 150 ml, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [4500, 'four'] },
@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'piadina-saint-marin-jambon-cru-roquette-fromage',
-    course: 'entree', timeMin: 35, difficulty: 2, kcal: 460, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 460, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'farine 300 g, huile-olive 3 cs, levure 1 cc, sel 1 cc, jambon-cru 150 g, roquette 60 g, chevre-frais 150 g',
     timers: { 1: [1200, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'omelette-farata-mauricienne-oeuf-oignon',
-    course: 'petit-dejeuner', timeMin: 55, difficulty: 2, kcal: 560, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 55, difficulty: 2, kcal: 750, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
     ing: 'farine 400 g, huile-tournesol 6 cs, sel 1.5 cc, oeuf 8 u, oignon 200 g, piment-frais 1 u, coriandre 20 g, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [900, 'feu'], 2: [420, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ping-gai-lao-poulet-grille-herbes-sauce-jeow',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 960, protein: 53, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'cuisse-poulet 1000 g, citronnelle 2 u, ail 4 u, coriandre 30 g, nuoc-mam 3 cs, sauce-soja 1 cs, sucre 15 g, poivre 1 cc, huile-tournesol 2 cs, riz-gluant 400 g, piment-frais 2 u, echalote 60 g, citron-vert 1 u',
     timers: { 0: [7200, 'repos'], 1: [1500, 'feu'], 2: [2100, 'four'] },

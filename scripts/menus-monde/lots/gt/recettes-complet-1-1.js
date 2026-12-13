@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'jocon-guatemalteque-poulet-sauce-verte-coriandre',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 780, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1030, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 1000 g, oignon 200 g, ail 3 u, coriandre 50 g, poivron 150 g, piment-frais 1 u, sesame 4 cs, graines-courge 60 g, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [1800, 'feu'], 1: [180, 'feu'], 3: [1200, 'feu'] },

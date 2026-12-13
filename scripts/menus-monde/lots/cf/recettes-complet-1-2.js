@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cacahuetes-caramelisees-centrafricaines',
-    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 340, protein: 9, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 20, difficulty: 1, kcal: 640, protein: 18, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['rapide', 'economique', 'enfants'],
     ing: 'cacahuete 300 g, sucre 150 g, huile-tournesol 1 cs, sel 0.5 cc',
     timers: { 1: [600, 'feu'] },

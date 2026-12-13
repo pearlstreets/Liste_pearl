@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'halva-turkmene-farine-beurre-noix-sucre',
-    course: 'dessert', timeMin: 30, difficulty: 2, kcal: 560, protein: 7, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 2, kcal: 780, protein: 9, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'farine 200 g, beurre 150 g, sucre 150 g, noix 100 g',
     timers: { 1: [720, 'feu'] },

@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'ovos-mexidos-piri-piri-pao-mozambique',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 430, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 320, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'oeuf 6 u, pain-campagne 4 u, oignon 100 g, tomate 150 g, piment-frais 1 u, huile-tournesol 2 cs, sel 0.5 cc, poivre 0.25 cc, coriandre 10 g',
     timers: { 1: [300, 'feu'], 2: [180, 'feu'] },

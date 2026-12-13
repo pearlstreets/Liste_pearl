@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sishwala-ragout-boeuf-tomate-eswatini',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 560, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 750, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'farine-mais-precuite 400 g, boeuf-paleron 600 g, oignon 200 g, ail 2 u, tomate 400 g, concentre-tomate 40 g, carotte 150 g, huile-tournesol 3 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [4500, 'feu'], 2: [1200, 'feu'], 3: [600, 'feu'] },

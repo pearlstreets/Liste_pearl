@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gulyasleves-hongrois-boeuf-paprika-pommes-de-terre',
-    course: 'entree', timeMin: 120, difficulty: 2, kcal: 380, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 530, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'boeuf-paleron 600 g, oignon 300 g, ail 2 u, paprika 3 cs, carvi 1 cc, pomme-de-terre 500 g, carotte 200 g, poivron 150 g, tomate 150 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [600, 'feu'], 2: [4200, 'feu'], 3: [1200, 'feu'] },

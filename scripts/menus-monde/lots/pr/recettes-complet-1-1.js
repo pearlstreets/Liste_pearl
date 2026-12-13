@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "bacalao-guisado-portoricain-morue-pommes-de-terre-olives",
-    course: "plat", timeMin: 55, difficulty: 1, kcal: 410, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: "plat", timeMin: 55, difficulty: 1, kcal: 540, protein: 64, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: "morue-salee 500 g, pomme-de-terre 500 g, oignon 150 g, poivron 150 g, ail 3 u, tomate-concassee 200 g, olives 60 g, huile-olive 3 cs, laurier 1 u, coriandre 15 g, poivre 0.5 cc",
     timers: { 0: [43200, 'repos'], 2: [1200, 'feu'], 3: [600, 'feu'] },

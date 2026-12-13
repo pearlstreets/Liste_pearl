@@ -76,9 +76,9 @@ module.exports = [
   },
   {
     id: 'patatoorlog-hollandais',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 650, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 830, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'pomme-de-terre 1000 g, huile-tournesol 600 ml, beurre-cacahuete 100 g, kecap-manis 3 cs, ail 1 u, citron 1 u, oignon 100 g, mayonnaise 6 cs, sel 1 cc',
+    ing: 'pomme-de-terre 1000 g, huile-tournesol 8 cs, beurre-cacahuete 100 g, kecap-manis 3 cs, ail 1 u, citron 1 u, oignon 100 g, mayonnaise 6 cs, sel 1 cc',
     timers: { 1: [540, 'feu'], 2: [180, 'feu'] },
     t: {
       fr: ['Patatoorlog néerlandais, frites, sauce cacahuète, mayonnaise et oignons',

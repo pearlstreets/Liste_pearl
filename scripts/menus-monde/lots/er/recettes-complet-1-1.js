@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tsebhi-derho-erythreen-poulet-berbere',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 640, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 870, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, oignon 800 g, berbere 3 cs, beurre 60 g, ail 3 u, gingembre 20 g, oeuf 4 u, citron 1 u, sel 1 cc, huile-tournesol 2 cs',
     timers: { 0: [1200, 'feu'], 2: [2400, 'feu'], 3: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'hamli-erythreen-epinards-oignons',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 190, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 190, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger'],
     ing: 'epinard 600 g, oignon 300 g, ail 2 u, huile-tournesol 3 cs, citron 1 u, piment 0.5 cc, sel 1 cc',
     timers: { 0: [480, 'feu'], 1: [480, 'feu'] },
@@ -274,7 +274,7 @@ module.exports = [
     id: 'zalabia-erythreen-beignets-sirop',
     course: 'dessert', timeMin: 90, difficulty: 2, kcal: 520, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
-    ing: 'farine 300 g, sucre 150 g, levure-boulangere 7 g, cardamome 1 cc, oeuf 1 u, citron 1 u, huile-tournesol 500 ml',
+    ing: 'farine 300 g, sucre 150 g, levure-boulangere 7 g, cardamome 1 cc, oeuf 1 u, citron 1 u, huile-tournesol 3 cs',
     timers: { 0: [2700, 'repos'], 1: [600, 'feu'] },
     t: {
       fr: [`Zalabia érythréens, beignets frits au sirop de sucre`,

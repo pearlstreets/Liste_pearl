@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'goat-water-saint-christophe-agneau-legumes',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 520, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 700, protein: 44, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 800 g, oignon 300 g, ail 3 u, tomate 300 g, carotte 200 g, pomme-de-terre 400 g, farine 150 g, thym 1 cc, muscade 0.5 cc, piment-frais 1 u, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 1: [4500, 'feu'], 2: [1500, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'saltfish-plantain-epice-saint-christophe',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 560, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 750, protein: 64, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique'],
     ing: 'morue-salee 500 g, plantain 800 g, oignon 200 g, poivron 150 g, tomate 200 g, ail 2 u, piment-frais 1 u, thym 1 cc, huile-tournesol 5 cs, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 1: [600, 'feu'], 2: [300, 'feu'] },
@@ -226,7 +226,7 @@ module.exports = [
     id: 'fritters-poulpe-saint-christophe-sauce-piment',
     course: 'entree', timeMin: 85, difficulty: 2, kcal: 430, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'poulpe 500 g, farine 150 g, oeuf 1 u, lait 100 ml, levure 1 cc, oignon 100 g, piment-frais 3 u, thym 1 cc, citron-vert 1 u, ail 1 u, vinaigre 1 cs, huile-tournesol 300 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'poulpe 500 g, farine 150 g, oeuf 1 u, lait 100 ml, levure 1 cc, oignon 100 g, piment-frais 3 u, thym 1 cc, citron-vert 1 u, ail 1 u, vinaigre 1 cs, huile-tournesol 5 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2700, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Fritters de poulpe de Saint-Christophe, sauce piquante',
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'tarte-coco-saint-christophe-pate-sablee',
-    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 420, protein: 6, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 70, difficulty: 1, kcal: 760, protein: 14, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'pate-sablee 1 u, noix-coco-rapee 150 g, oeuf 3 u, sucre 100 g, lait 200 ml, beurre 40 g, cannelle 1 cc, muscade 0.5 cc',
     timers: { 0: [600, 'four'], 2: [1800, 'four'], 3: [1800, 'repos'] },

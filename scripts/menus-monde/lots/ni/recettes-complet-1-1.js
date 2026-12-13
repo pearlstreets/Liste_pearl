@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'carne-asada-nicaraguayenne-chimichurri',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 640, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 800, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'boeuf-bavette 800 g, persil 40 g, ail 4 u, oignon 100 g, origan 1 cc, vinaigre 3 cs, huile-olive 6 cs, citron 1 u, plantain 600 g, huile-tournesol 3 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 2: [480, 'feu'], 3: [360, 'feu'] },

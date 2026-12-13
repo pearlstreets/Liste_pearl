@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'boakibaa-gateau-riz-coco-poisson-maldives',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 520, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 660, protein: 28, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'farine-riz 250 g, lait-coco 400 ml, oeuf 4 u, thon-conserve 280 g, oignon 150 g, piment-frais 1 u, sel 1.5 cc, poivre 0.5 cc, huile-tournesol 2 cs',
     timers: { 0: [300, 'feu'], 3: [2400, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'roshi-pain-plat-maldivien',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 400, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 400, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['economique', 'rapide'],
     ing: 'farine 400 g, huile-tournesol 3 cs, sel 1 cc',
     timers: { 1: [1200, 'repos'], 3: [900, 'feu'] },

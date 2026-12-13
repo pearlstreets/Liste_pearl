@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bariis-iskukaris-somalien-riz-agneau-raisins',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1000, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'agneau 800 g, riz-basmati 400 g, oignon 300 g, ail 3 u, carotte 200 g, raisins-secs 80 g, cumin 1 cc, cannelle 0.5 cc, cardamome 1 cc, curcuma 0.5 cc, huile-tournesol 5 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [2700, 'feu'], 3: [1200, 'feu'], 4: [300, 'feu'] },
@@ -265,7 +265,7 @@ module.exports = [
     id: 'sambuusa-somalien-chaussons-boeuf-poireau',
     course: 'entree', timeMin: 60, difficulty: 2, kcal: 430, protein: 18, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
-    ing: 'boeuf-hache 400 g, poireau 150 g, oignon 100 g, ail 2 u, piment-frais 1 u, feuille-brick 8 u, farine 20 g, citron 1 u, cumin 1 cc, huile-tournesol 400 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'boeuf-hache 400 g, poireau 150 g, oignon 100 g, ail 2 u, piment-frais 1 u, feuille-brick 8 u, farine 20 g, citron 1 u, cumin 1 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: ['Sambuusa, chaussons somaliens frits au bœuf et au poireau',

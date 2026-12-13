@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'pastelles-trinidadiennes-pate-mais-boeuf-olives-raisins',
-    course: 'plat', timeMin: 110, difficulty: 3, kcal: 560, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 3, kcal: 760, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'farine-mais-precuite 400 g, boeuf-hache 400 g, oignon 100 g, ail 3 u, olives 60 g, raisins-secs 50 g, capres 1 cs, coriandre 20 g, piment-frais 1 u, huile-tournesol 3 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 1: [900, 'feu'], 3: [2700, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'dhalpuri-roti-curry-pois-casses-trinidadien',
-    course: 'plat', timeMin: 90, difficulty: 3, kcal: 690, protein: 20, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 3, kcal: 890, protein: 26, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['economique'],
     ing: 'farine 400 g, pois-casses 200 g, cumin 2 cc, curcuma 1 cc, ail 4 u, sel 2 cc, pomme-de-terre 500 g, oignon 150 g, curry 2 cs, piment-frais 1 u, coriandre 20 g, huile-tournesol 6 cs',
     timers: { 0: [1800, 'feu'], 2: [900, 'feu'] },

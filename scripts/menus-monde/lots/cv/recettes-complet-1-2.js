@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'pasteis-de-atum-capverdiens-chaussons-thon',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 480, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 700, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
-    ing: 'pate-brisee 2 u, thon-conserve 280 g, oignon 150 g, tomate 150 g, ail 2 u, piment-frais 1 u, persil 10 g, oeuf 1 u, huile-tournesol 400 ml, sel 0.5 cc',
+    ing: 'pate-brisee 2 u, thon-conserve 280 g, oignon 150 g, tomate 150 g, ail 2 u, piment-frais 1 u, persil 10 g, oeuf 1 u, huile-tournesol 4 cs, sel 0.5 cc',
     timers: { 0: [600, 'feu'], 2: [300, 'feu'] },
     t: {
       fr: ['Pastel com diabo dentro, chaussons capverdiens au thon épicé',

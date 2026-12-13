@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sancocho-dominicain-viandes-tubercules',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 780, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 1280, protein: 62, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'boeuf-paleron 500 g, cuisse-poulet 500 g, plantain 500 g, manioc 400 g, igname 300 g, potiron 300 g, epi-mais 2 u, oignon 200 g, poivron 150 g, ail 4 u, coriandre 20 g, origan 1 cc, citron-vert 2 u, huile-tournesol 2 cs, sel 2 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [900, 'feu'], 2: [2700, 'feu'], 3: [1800, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'pollo-guisado-dominicain-poulet-mijote',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 690, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 930, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'enfants', 'batch'],
     ing: 'cuisse-poulet 1000 g, poivron 300 g, oignon 200 g, ail 4 u, tomate-concassee 200 g, olives 60 g, origan 1 cc, citron-vert 1 u, sucre 20 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1200, 'repos'], 1: [600, 'feu'], 3: [2100, 'feu'] },
@@ -263,9 +263,9 @@ module.exports = [
   },
   {
     id: 'quipes-dominicains-boulgour-viande-frits',
-    course: 'entree', timeMin: 90, difficulty: 2, kcal: 430, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 90, difficulty: 2, kcal: 580, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'batch'],
-    ing: 'boulgour 250 g, boeuf-hache 300 g, oignon 150 g, ail 2 u, origan 1 cc, cumin 1 cc, citron-vert 1 u, huile-tournesol 500 ml, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'boulgour 250 g, boeuf-hache 300 g, oignon 150 g, ail 2 u, origan 1 cc, cumin 1 cc, citron-vert 1 u, huile-tournesol 5 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ['Quipes dominicains, croquettes de boulgour et de viande',

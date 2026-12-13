@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'galinha-de-molho-capverdienne-poulet-tomate-oignon',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 650, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 920, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'cuisse-poulet 1000 g, oignon 300 g, tomate-concassee 400 g, ail 3 u, poivron 150 g, laurier 2 u, piment-frais 1 u, huile-tournesol 3 cs, vinaigre 1 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1800, 'repos'], 1: [600, 'feu'], 2: [600, 'feu'], 3: [2100, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'atum-acebolado-capverdien-thon-oignons',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 620, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 780, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'steak-thon 800 g, oignon 600 g, tomate 300 g, poivron 150 g, ail 3 u, laurier 2 u, vinaigre 2 cs, huile-olive 4 cs, persil 10 g, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1200, 'repos'], 1: [900, 'feu'], 2: [600, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'feijoada-capverdienne-haricots-porc-chorizo',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 780, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 990, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'haricots-rouges 750 g, porc-echine 400 g, chorizo 150 g, oignon 200 g, ail 3 u, carotte 200 g, chou 300 g, tomate-concassee 200 g, laurier 2 u, huile-olive 2 cs, paprika 1 cc, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'], 2: [3000, 'feu'] },

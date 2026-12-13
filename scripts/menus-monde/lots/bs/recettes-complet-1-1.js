@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'coconut-tart-bahamien-tartelettes-noix-coco',
-    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 320, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 55, difficulty: 2, kcal: 880, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'pate-brisee 2 u, noix-coco-rapee 150 g, sucre 100 g, beurre 30 g, oeuf 1 u, cannelle 0.5 cc, muscade 0.25 cc, vanille 1 cc',
     timers: { 1: [300, 'feu'], 3: [1200, 'four'] },

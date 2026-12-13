@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'shorbat-shaeer-soupe-orge-saoudienne-boeuf',
-    course: 'entree', timeMin: 80, difficulty: 1, kcal: 320, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 1, kcal: 410, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'orge-perle 200 g, boeuf-paleron 300 g, carotte 200 g, oignon 150 g, tomate 200 g, concentre-tomate 20 g, ail 2 u, cumin 1 cc, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc, persil 20 g',
     timers: { 1: [3000, 'feu'], 2: [1200, 'feu'] },

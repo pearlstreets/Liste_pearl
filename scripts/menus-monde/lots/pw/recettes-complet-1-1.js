@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'soupe-poulet-taro-coco-palaosienne',
-    course: 'plat', timeMin: 65, difficulty: 1, kcal: 520, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 65, difficulty: 1, kcal: 760, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 800 g, taro 600 g, lait-coco 400 ml, oignon 150 g, ail 3 u, gingembre 20 g, citron-vert 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 2: [1200, 'feu'], 3: [300, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'taro-lait-coco-palaosien',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 430, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'taro 1000 g, lait-coco 400 ml, oignon 100 g, citron-vert 1 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [900, 'feu'], 2: [900, 'feu'] },
@@ -212,7 +212,7 @@ module.exports = [
   },
   {
     id: 'gateau-manioc-coco-palaosien',
-    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 380, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'dessert', timeMin: 85, difficulty: 1, kcal: 700, protein: 4, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch'],
     ing: 'manioc 800 g, noix-coco-rapee 100 g, lait-coco 200 ml, sucre 120 g, vanille 1 cc, sel 0.5 cc',
     timers: { 2: [3000, 'four'], 3: [1200, 'repos'] },
@@ -287,7 +287,7 @@ module.exports = [
   },
   {
     id: 'banane-coco-palaosienne',
-    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 340, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 25, difficulty: 1, kcal: 430, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'banane 800 g, lait-coco 400 ml, sucre 60 g, sel 0.5 cc',
     timers: { 1: [300, 'feu'], 2: [900, 'feu'] },

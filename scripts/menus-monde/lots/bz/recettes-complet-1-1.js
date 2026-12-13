@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'garnaches-beliziennes-tortillas-frites-haricots-fromage',
-    course: 'plat', timeMin: 25, difficulty: 1, kcal: 520, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 25, difficulty: 1, kcal: 670, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'tortilla-mais 8 u, haricots-rouges 400 g, fromage-rape 150 g, chou 200 g, tomate 150 g, oignon-rouge 50 g, vinaigre 2 cs, huile-tournesol 6 cs, sel 1 cc',
     timers: { 0: [300, 'feu'], 2: [480, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'salbutes-beliziens-tortillas-gonflees-poulet-oignons',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 960, protein: 36, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'masa-harina 300 g, poulet-filet 500 g, oignon-rouge 300 g, orange 200 g, vinaigre 3 cs, origan 1 cc, piment-frais 1 u, avocat 2 u, tomate 200 g, salade 1 u, huile-tournesol 8 cs, sel 2 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'repos'], 1: [1200, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'escabeche-belizien-poulet-oignons-vinaigre-epices',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 590, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 870, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1000 g, oignon 800 g, vinaigre 5 cs, piment-jamaique 1 cc, origan 1 cc, cumin 1 cc, poivre 1 cc, ail 4 u, laurier 2 u, piment-frais 1 u, huile-tournesol 3 cs, sel 1.5 cc, tortilla-mais 8 u',
     timers: { 0: [480, 'feu'], 1: [2100, 'feu'], 2: [1200, 'feu'] },

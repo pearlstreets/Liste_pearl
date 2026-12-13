@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kremsnita-bled-slovene-creme-feuilletee',
-    course: 'dessert', timeMin: 200, difficulty: 2, kcal: 430, protein: 7, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 200, difficulty: 2, kcal: 880, protein: 16, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'printemps', 'ete'],
     ing: 'pate-feuilletee 2 u, lait 500 ml, sucre 90 g, maizena 40 g, oeuf 2 u, gousse-vanille 1 u, creme 250 ml, sucre-glace 30 g',
     timers: { 0: [1200, 'four'], 1: [240, 'feu'], 3: [7200, 'repos'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'ajdovi-zganci-slovenes-sarrasin-lait',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 480, protein: 19, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 1, kcal: 360, protein: 19, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne', 'economique'],
     ing: 'sarrasin 250 g, lardons 100 g, lait 600 ml, sel 1 cc',
     timers: { 1: [1200, 'feu'], 2: [300, 'feu'] },

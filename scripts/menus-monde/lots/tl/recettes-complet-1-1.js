@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: "ensopado-timorais-porc-haricots-chou",
-    course: "plat", timeMin: 90, difficulty: 1, kcal: 620, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: "plat", timeMin: 90, difficulty: 1, kcal: 860, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ["hiver", "automne", "batch", "economique"],
     ing: "porc-echine 700 g, haricots-rouges 400 g, chou 400 g, oignon 200 g, ail 3 u, tomate 300 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g",
     timers: { 0: [600, "feu"], 1: [2400, "feu"], 2: [1200, "feu"] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: "bubur-kacang-hijau-timorais-haricots-mungo-coco",
-    course: "dessert", timeMin: 70, difficulty: 1, kcal: 380, protein: 12, leftoverOk: true, keepDays: 3, freezable: false,
+    course: "dessert", timeMin: 70, difficulty: 1, kcal: 500, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ["economique", "batch"],
     ing: "haricots-mungo 250 g, lait-coco 400 ml, sucre-roux 100 g, gingembre 20 g, sel 0.5 cc",
     timers: { 0: [2400, "feu"], 1: [600, "feu"], 2: [600, "feu"] },

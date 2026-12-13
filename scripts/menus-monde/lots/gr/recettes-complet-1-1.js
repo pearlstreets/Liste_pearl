@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'patates-tiganites-feta-origan',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 560, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 560, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'pomme-de-terre 1000 g, huile-olive 10 cs, sel 1 cc, origan 2 cc, citron 1 u, feta 150 g, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'] },

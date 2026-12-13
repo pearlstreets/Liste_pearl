@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'peshwari-naan-coco-raisins',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 520, protein: 13, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 110, difficulty: 2, kcal: 750, protein: 13, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 400 g, yaourt 1 u, lait 100 ml, levure-boulangere 2 cc, sucre 30 g, sel 1 cc, huile-tournesol 2 cs, noix-coco-rapee 60 g, raisins-secs 50 g, amande-effilee 40 g, beurre 30 g',
     timers: { 0: [3600, 'repos'], 4: [360, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'laccha-paratha-feuillete',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 480, protein: 10, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 480, protein: 10, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 400 g, sel 1 cc, huile-tournesol 2 cs, beurre 80 g',
     timers: { 0: [1800, 'repos'], 2: [600, 'repos'], 3: [360, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'roti-indien-tawa-nature',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 220, protein: 7, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 330, protein: 9, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['economique', 'enfants'],
     ing: 'farine-complete 300 g, sel 1 cc, huile-tournesol 1 cs, beurre 20 g',
     timers: { 0: [1200, 'repos'], 2: [120, 'feu'] },
@@ -339,7 +339,7 @@ module.exports = [
     id: 'poori-gonflees-aloo',
     course: 'plat', timeMin: 70, difficulty: 2, kcal: 700, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique'],
-    ing: 'farine-complete 300 g, sel 2 cc, huile-tournesol 570 ml, pomme-de-terre 600 g, oignon 100 g, tomate 150 g, graines-moutarde 1 cc, cumin 1 cc, curcuma 1 cc, piment-frais 1 u, gingembre 10 g, coriandre 15 g',
+    ing: 'farine-complete 300 g, sel 2 cc, huile-tournesol 8 cs, pomme-de-terre 600 g, oignon 100 g, tomate 150 g, graines-moutarde 1 cc, cumin 1 cc, curcuma 1 cc, piment-frais 1 u, gingembre 10 g, coriandre 15 g',
     timers: { 0: [1200, 'repos'], 1: [720, 'feu'], 2: [600, 'feu'], 4: [120, 'feu'] },
     t: {
       fr: ['Poori gonflées et pommes de terre épicées',
