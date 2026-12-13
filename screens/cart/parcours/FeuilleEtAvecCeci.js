@@ -8,7 +8,7 @@ import Modal from '../../../components/DeuxEcrans';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
-import { ProductImage } from '../../../components/commun/ProductImage';
+import { VignetteProduit } from '../../shop/ImageProduit';
 import { useGlisserPourFermer, ZoneFermer } from '../../../components/ui/GlisserPourFermer';
 import { ps } from './styles';
 
@@ -40,7 +40,7 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
               const fait = !!ajoutes[String(p.id)];
               return (
                 <View key={String(p.id)} style={ps.carteProduit}>
-                  <ProductImage uri={p.image} name={p.name} size={114} />
+                  <VignetteProduit uri={p.image} name={p.name} size={114} />
                   <TouchableOpacity
                     onPress={() => { if (fait) return; setAjoutes((a) => ({ ...a, [String(p.id)]: true })); onAjouter(p); }}
                     activeOpacity={0.85}

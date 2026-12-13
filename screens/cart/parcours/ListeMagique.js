@@ -11,7 +11,7 @@ import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE, TAILLES } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { useCurrency } from '../../../components/commun/devise';
-import { ProductImage } from '../../../components/commun/ProductImage';
+import { VignetteProduit } from '../../shop/ImageProduit';
 import { sousCategorie } from '../../../lib/sousCategorie';
 import { grouperParRayon, listerRayons, filtrerParRayon } from '../../../lib/rayons';
 import {
@@ -100,7 +100,7 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
                   const qte = qtes[`${p.shopId}:${p.id}`] || 0;
                   return (
                     <View key={p.cle} style={ps.carteProduit}>
-                      <ProductImage uri={p.image} name={p.name} size={114} />
+                      <VignetteProduit uri={p.image} name={p.name} size={114} />
                       <TouchableOpacity
                         onPress={() => ajouter(p)}
                         activeOpacity={0.85}

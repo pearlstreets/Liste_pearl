@@ -10,7 +10,9 @@ import {
   TouchableOpacity,
   DeviceEventEmitter,
   Alert,
+  Modal,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
 import { useIsFocused } from '@react-navigation/native';
@@ -151,6 +153,37 @@ const Row = React.memo(function Row({
     </TouchableOpacity>
   );
 });
+
+// Feuilles et attente des courses posées sur TOUT l'écran. Cet écran est rendu DANS la liste du Panier
+// (Acheter) : sa hauteur est celle de son contenu, une feuille en position absolue s'y posait tout en bas,
+// hors de l'écran (seul le voile gris visible : Réglages et Changer ne s'ouvraient pas). Une seule Modal
+// transparente pour toutes (jamais deux présentées à la fois, ex. attente puis économie) : voile sous la
+// barre d'état (couleur de celui de la feuille), feuille prolongée sous l'indicateur d'accueil / la barre
+// de navigation Android, son contenu au-dessus. Le retour Android ferme ce qui est ouvert.
+function PleinEcran({ visible, aFeuille, onClose, attente, children }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      statusBarTranslucent
+      navigationBarTranslucent
+      onRequestClose={onClose}
+    >
+      <View style={s.pleinEcran}>
+        {aFeuille ? (
+          <>
+            <View style={[s.pleinVoile, { height: insets.top }]} />
+            <View style={s.pleinEcran}>{children}</View>
+            {insets.bottom > 0 ? <View style={[s.pleinBas, { height: insets.bottom }]} /> : null}
+          </>
+        ) : null}
+        {attente}
+      </View>
+    </Modal>
+  );
+}
 
 export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) {
   const t = useT();
@@ -566,6 +599,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       : notes[0];
   const chezNom = favActions.enseigne ? favActions.enseigne.name : t('express.pearlName');
 
+  // Montant et « € » jamais séparés en fin de ligne (espace insécable).
+  const totalPearl = formatEur(pearl.totalReal, lang).replace(/ /g, '\u00A0');
   // En-tête compact, une seule carte à la marge des pages : résumé et Réglages,
   // enseigne des courses (Changer), note d'estimation en une ligne avec (i).
   const header = (
@@ -664,7 +699,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
             <TexteEquilibre style={[s.pearlTitle, { flex: 1 }]}>
               {t('pearl.trouves', {
                 count: pearl.covered.length,
-                total: formatEur(pearl.totalReal, lang),
+                total: totalPearl,
                 defaultValue_one: '{{count}} article trouvé chez Pearl Streets · {{total}}',
                 defaultValue_other: '{{count}} articles trouvés chez Pearl Streets · {{total}}',
               })}
@@ -712,6 +747,28 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       ) : null}
     </View>
   );
+
+  // Une feuille ouverte (au plus une à la fois) : la Modal plein écran la porte ; le retour Android la ferme.
+  const offresOuvertes = !!(offresDe && chosen[offresDe]);
+  const aFeuille = !!(
+    offresOuvertes ||
+    basiques ||
+    reglages ||
+    notesOuvertes ||
+    economie > 0 ||
+    choixEnseigne ||
+    added
+  );
+  const fermerFeuille = () => {
+    if (attente) finAttente();
+    else if (added) setAdded(null);
+    else if (choixEnseigne) setChoixEnseigne(false);
+    else if (economie > 0) setEconomie(0);
+    else if (notesOuvertes) setNotesOuvertes(false);
+    else if (reglages) setReglages(false);
+    else if (basiques) setBasiques(null);
+    else setOffresDe(null);
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: T.bg }}>
@@ -798,85 +855,93 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           />
         )}
       </View>
-      {offresDe && chosen[offresDe] ? (
-        <OffresSheet
-          name={texts.ingredientName(offresDe)}
-          sorted={chosen[offresDe].sorted}
-          currentId={offerId(chosen[offresDe].offer)}
-          lang={lang}
-          t={t}
-          onPick={onPick}
-          onClose={() => setOffresDe(null)}
-        />
-      ) : null}
-      {basiques ? (
-        <BasiquesSheet
-          lines={basiques.lines}
-          nameOf={(k) => texts.ingredientName(k)}
-          retires={retires}
-          onToggle={(k) =>
-            setRetires((r) => {
-              const n = new Set(r);
-              if (n.has(k)) n.delete(k);
-              else n.add(k);
-              return n;
-            })
-          }
-          onAll={() => setRetires(new Set(basiques.lines.map((l) => l.key)))}
-          onConfirm={confirmBasics}
-          onClose={() => setBasiques(null)}
-          t={t}
-        />
-      ) : null}
-      {reglages ? (
-        <ReglagesCoursesSheet
-          t={t}
-          lists={lists.lists}
-          listId={listId}
-          onPickList={setTarget}
-          pantryOn={pantryOn}
-          onTogglePantry={() => setPantryOn(!pantryOn)}
-          tri={tri}
-          triOptions={triOptions}
-          onTri={setTri}
-          onClose={() => setReglages(false)}
-        />
-      ) : null}
-      {notesOuvertes ? (
-        <NotesCoursesSheet notes={notes} t={t} onClose={() => setNotesOuvertes(false)} />
-      ) : null}
-      {economie > 0 ? (
-        <EconomieSheet amount={economie} lang={lang} t={t} onClose={() => setEconomie(0)} />
-      ) : null}
-      {attente ? (
-        <AttenteEtapes
-          titre={t('courses.waitTitle')}
-          etapes={[t('courses.wait1'), t('courses.wait2'), t('courses.wait3')]}
-          pret={pearlShops != null}
-          onFini={finAttente}
-          labelPasser={t('courses.skip')}
-        />
-      ) : null}
-      {choixEnseigne ? (
-        <EnseigneFavoriteSheet
-          value={enseigneFav}
-          t={t}
-          onPick={(id, mode) => {
-            setChoixEnseigne(false);
-            chooseEnseigne(id, mode);
-          }}
-          onClose={() => setChoixEnseigne(false)}
-        />
-      ) : null}
-      {added ? (
-        <AddedSheet
-          result={added}
-          listName={listName}
-          onClose={() => setAdded(null)}
-          onSeeList={() => goList('myList')}
-          onBuy={() => goList('products')}
-        />
-      ) : null}
+      <PleinEcran
+        visible={aFeuille || attente}
+        aFeuille={aFeuille}
+        onClose={fermerFeuille}
+        attente={
+          attente ? (
+            <AttenteEtapes
+              titre={t('courses.waitTitle')}
+              etapes={[t('courses.wait1'), t('courses.wait2'), t('courses.wait3')]}
+              pret={pearlShops != null}
+              onFini={finAttente}
+              labelPasser={t('courses.skip')}
+            />
+          ) : null
+        }
+      >
+        {offresDe && chosen[offresDe] ? (
+          <OffresSheet
+            name={texts.ingredientName(offresDe)}
+            sorted={chosen[offresDe].sorted}
+            currentId={offerId(chosen[offresDe].offer)}
+            lang={lang}
+            t={t}
+            onPick={onPick}
+            onClose={() => setOffresDe(null)}
+          />
+        ) : null}
+        {basiques ? (
+          <BasiquesSheet
+            lines={basiques.lines}
+            nameOf={(k) => texts.ingredientName(k)}
+            retires={retires}
+            onToggle={(k) =>
+              setRetires((r) => {
+                const n = new Set(r);
+                if (n.has(k)) n.delete(k);
+                else n.add(k);
+                return n;
+              })
+            }
+            onAll={() => setRetires(new Set(basiques.lines.map((l) => l.key)))}
+            onConfirm={confirmBasics}
+            onClose={() => setBasiques(null)}
+            t={t}
+          />
+        ) : null}
+        {reglages ? (
+          <ReglagesCoursesSheet
+            t={t}
+            lists={lists.lists}
+            listId={listId}
+            onPickList={setTarget}
+            pantryOn={pantryOn}
+            onTogglePantry={() => setPantryOn(!pantryOn)}
+            tri={tri}
+            triOptions={triOptions}
+            onTri={setTri}
+            onClose={() => setReglages(false)}
+          />
+        ) : null}
+        {notesOuvertes ? (
+          <NotesCoursesSheet notes={notes} t={t} onClose={() => setNotesOuvertes(false)} />
+        ) : null}
+        {economie > 0 ? (
+          <EconomieSheet amount={economie} lang={lang} t={t} onClose={() => setEconomie(0)} />
+        ) : null}
+        {choixEnseigne ? (
+          <EnseigneFavoriteSheet
+            value={enseigneFav}
+            t={t}
+            onPick={(id, mode) => {
+              setChoixEnseigne(false);
+              chooseEnseigne(id, mode);
+            }}
+            onClose={() => setChoixEnseigne(false)}
+          />
+        ) : null}
+        {added ? (
+          <AddedSheet
+            result={added}
+            listName={listName}
+            onClose={() => setAdded(null)}
+            onSeeList={() => goList('myList')}
+            onBuy={() => goList('products')}
+          />
+        ) : null}
+      </PleinEcran>
     </View>
   );
 }
@@ -1021,6 +1086,10 @@ const s = creerStyles(() => ({
   rowAlone: { marginBottom: 12 },
   listLink: { height: 44, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   listLinkTxt: { ...TYPO.boutonPetit, color: T.ink, textDecorationLine: 'underline' },
+  pleinEcran: { flex: 1 },
+  pleinVoile: { backgroundColor: MARCHE.voile },
+  // Prolonge la feuille sous l'indicateur d'accueil (recouvre son trait du bas).
+  pleinBas: { backgroundColor: MARCHE.card, marginTop: -1 },
   bar: {
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,

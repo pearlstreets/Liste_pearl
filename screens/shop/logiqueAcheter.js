@@ -1,5 +1,6 @@
 // Onglet Acheter (Comparer, Boutiques, barre du panier) : fonctions pures.
 // Aucune dépendance à React Native : testées dans __tests__/acheter-c2.test.js.
+import { varianteDeLOption, cleVariante, plafonner } from '../../lib/variantes';
 
 const txt = (s) => String(s || '').toLowerCase().trim();
 
@@ -211,4 +212,65 @@ export function textePartageComparaison(phrase, lien) {
   const p = String(phrase || '').trim();
   const l = String(lien || '').trim();
   return l ? (p ? `${p}\n\n${l}` : l) : p;
+}
+
+/**
+ * Produit sans prix (0, absent, illisible : « Grossiste, dès 50 flacons », devis) :
+ * affiché « Prix sur demande », jamais à 0,00 € ni ajoutable au panier.
+ */
+export function prixSurDemande(p) {
+  return !p || !(Number(p.price) > 0);
+}
+
+/**
+ * Panier après l'ajout d'un produit d'une boutique (fiche produit ou « + »),
+ * même règle partout (Boutiques, Rayons). `option` = option choisie (gardée en
+ * `variant`, quantité plafonnée à son stock) ; `note` = instructions spéciales,
+ * ajoutée à celle de la ligne existante. Ligne existante = même produit et même
+ * option (sinon même nom dans la même boutique). Rend null quand rien ne doit
+ * être écrit : produit sans prix, panier stocké illisible (jamais écrasé).
+ */
+export function panierAvecProduit(existing, shop, product, { qty = 1, option = null, note = '', detail = '' } = {}) {
+  if (!shop || !product || prixSurDemande(product)) return null;
+  if (existing != null && !Array.isArray(existing)) return null;
+  const liste = (existing || []).filter(Boolean).map((e) => ({ ...e }));
+  const variant = varianteDeLOption(option);
+  const cap = option && option.stock !== null && option.stock !== undefined ? option.stock : null;
+  const cle = cleVariante(variant);
+  const n = String(note || '').trim();
+  const idx = liste.findIndex((e) =>
+    product.id != null && e.productId != null
+      ? String(e.productId) === String(product.id) && cleVariante(e.variant) === cle
+      : txt(e.name) === txt(product.name) && txt(e.shop) === txt(shop.name)
+  );
+  if (idx >= 0) {
+    const l = liste[idx];
+    l.qty = plafonner((l.qty || 1) + qty, cap);
+    l.price = product.price || l.price;
+    if (cap !== null) l.maxQty = cap;
+    if (n) {
+      const avant = String(l.note || '').trim();
+      l.note = !avant ? n : avant.split('\n').includes(n) ? avant : `${avant}\n${n}`;
+    }
+    return liste;
+  }
+  liste.push({
+    name: product.name,
+    detail: detail || product.description || '',
+    unitPrice: '',
+    qty: plafonner(qty, cap),
+    price: product.price || 0,
+    shop: shop.name,
+    shopId: shop.id,
+    // productId réel : le serveur valide le vrai prix catalogue et résout les
+    // coordonnées de la boutique pour l'itinéraire du livreur.
+    productId: product.id,
+    companyId: shop.id,
+    image: product.image || '',
+    category: shop.category || product.category || 'product_purchase',
+    ...(variant ? { variant } : {}),
+    ...(cap !== null ? { maxQty: cap } : {}),
+    ...(n ? { note: n } : {}),
+  });
+  return liste;
 }

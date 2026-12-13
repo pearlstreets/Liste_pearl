@@ -1373,7 +1373,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   // (même fiche que l'ajout depuis l'onglet Boutiques).
   const ajouterSuggestion = React.useCallback(async (p) => {
     const g = suggestions && suggestions.groupe;
-    if (!p || !g) return;
+    // Produit sans prix (« Prix sur demande ») : jamais au panier.
+    if (!p || !g || !(Number(p.price) > 0)) return;
     const ligne = {
       name: p.name, detail: sousCategorie(p) || p.description || '', unitPrice: '', qty: 1,
       price: p.price || 0, shop: g.shop, shopId: g.companyId, productId: p.id, companyId: g.companyId,

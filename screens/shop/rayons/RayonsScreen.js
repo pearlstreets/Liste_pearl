@@ -21,7 +21,8 @@ import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { useCurrency } from '../../../components/commun/devise';
-import { ProductImage } from '../../../components/commun/ProductImage';
+import { VignetteProduit } from '../ImageProduit';
+import FicheProduit from '../FicheProduit';
 import { sousCategorie } from '../../../lib/sousCategorie';
 import { optionEpuisee } from '../../../lib/variantes';
 import BoutonPanierFlottant from '../../cart/parcours/BoutonPanierFlottant';
@@ -42,6 +43,7 @@ import {
   useQuantitesPanier,
   useProduitsHabituels,
   ajouterProduit,
+  enregistrerDansPanier,
 } from './useRayons';
 import { creerStyles } from '../../../components/ui/apparence';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
@@ -73,6 +75,8 @@ export default function RayonsScreen({
   const [puce, setPuce] = React.useState(puceInitiale);
   const [enCours, setEnCours] = React.useState(null); // cle du produit dont on lit les options
   const [choix, setChoix] = React.useState(null); // { produit, options }
+  // Fiche du produit touché (photo, options, ajout), la même que dans une boutique.
+  const [fiche, setFiche] = React.useState(null);
   // Feuille du choix d'option : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserChoix = useGlisserPourFermer(() => setChoix(null));
   // Page Rayons : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la croix).
@@ -173,7 +177,16 @@ export default function RayonsScreen({
     const nom = p.name;
     return (
       <View style={st.ligne}>
-        <ProductImage uri={p.image} name={nom} size={72} />
+        {/* Photo et texte ouvrent la fiche ; cœur et « + » sont des FRÈRES (jamais un
+            touchable dans un autre : onPress externe avalé sur iOS). */}
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={st.ouvrir}
+          onPress={() => setFiche(p)}
+          accessibilityRole="button"
+          accessibilityLabel={nom}
+        >
+        <VignetteProduit uri={p.image} name={nom} size={72} />
         <View style={st.corps}>
           <Text style={st.nom} numberOfLines={2}>
             {nom}
@@ -200,6 +213,7 @@ export default function RayonsScreen({
             </Text>
           ) : null}
         </View>
+        </TouchableOpacity>
         <View style={st.actions}>
           <TouchableOpacity
             onPress={() => basculer(p)}
@@ -373,7 +387,7 @@ export default function RayonsScreen({
           windowSize={7}
         />
       )}
-      {!choix && !masquerBarreLocale ? <BoutonPanierFlottant onPress={onVoirPanier} /> : null}
+      {!choix && !fiche && !masquerBarreLocale ? <BoutonPanierFlottant onPress={onVoirPanier} /> : null}
 
       {choix ? (
         <View style={st.fond}>
@@ -416,6 +430,21 @@ export default function RayonsScreen({
             </ScrollView>
           </Animated.View>
         </View>
+      ) : null}
+      {fiche ? (
+        <FicheProduit
+          key={fiche.cle}
+          produit={fiche}
+          boutique={{ id: fiche.shopId, name: fiche.shopName, category: fiche.category }}
+          onFermer={() => setFiche(null)}
+          onAjouter={(qty, option, note) => {
+            enregistrerDansPanier(
+              { id: fiche.shopId, name: fiche.shopName, category: fiche.category },
+              fiche,
+              { qty, option, note }
+            ).catch(() => {});
+          }}
+        />
       ) : null}
     </View>
     </Animated.View>
@@ -478,6 +507,7 @@ const st = creerStyles(() => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: THEME.border,
   },
+  ouvrir: { flex: 1, flexDirection: 'row', alignItems: 'flex-start' },
   corps: { flex: 1, marginLeft: 12 },
   nom: { fontSize: 16, fontWeight: '600', color: THEME.ink, lineHeight: 20 },
   marque: { fontSize: 12.5, color: THEME.muted, marginTop: 2 },

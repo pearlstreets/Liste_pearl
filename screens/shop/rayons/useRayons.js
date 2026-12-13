@@ -19,6 +19,7 @@ import {
   quantitesAuPanier,
   articleDepuisProduit,
 } from '../../../lib/rayons';
+import { prixSurDemande, panierAvecProduit } from '../logiqueAcheter';
 
 const SLUG = 'product_purchase';
 const DUREE_ACHATS_MS = 5 * 60 * 1000;
@@ -145,6 +146,8 @@ export function useProduitsHabituels(produits, favoris, actif = true) {
 // disponible : ajouté tout de suite (rend { ajoute: true }). Plusieurs
 // options : rend { options } pour que l'écran fasse choisir.
 export async function ajouterProduit(p, option) {
+  // Produit sans prix (« Prix sur demande ») : jamais au panier.
+  if (prixSurDemande(p)) return { ajoute: false };
   let opt = option || null;
   if (!opt) {
     let o = p.options;
@@ -174,4 +177,23 @@ export async function ajouterProduit(p, option) {
   await AsyncStorage.setItem(KEY_CART, JSON.stringify(ajouterAuPanier(panier, [article])));
   DeviceEventEmitter.emit('CART_UPDATED');
   return { ajoute: true };
+}
+
+// Ajout depuis la fiche produit (Boutiques, Rayons) : quantité, option et
+// instructions spéciales, règle de panierAvecProduit. Rend true si le panier a
+// été écrit ; false sans rien écrire (produit sans prix, panier illisible).
+export async function enregistrerDansPanier(shop, product, { qty = 1, option = null, note = '' } = {}) {
+  if (prixSurDemande(product)) return false;
+  const raw = await AsyncStorage.getItem(KEY_CART);
+  const lu = raw ? JSON.parse(raw) : [];
+  const suite = panierAvecProduit(lu, shop, product, {
+    qty,
+    option,
+    note,
+    detail: sousCategorie(product) || product.description || '',
+  });
+  if (!suite) return false;
+  await AsyncStorage.setItem(KEY_CART, JSON.stringify(suite));
+  DeviceEventEmitter.emit('CART_UPDATED');
+  return true;
 }
