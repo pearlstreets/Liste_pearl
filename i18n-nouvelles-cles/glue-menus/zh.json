@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "已将菜品搁置",
+      "ecartes": {
+        "titre": "我不想再吃的菜",
+        "videTitre": "没有被排除的菜",
+        "videTexte": "您点了“不再推荐”的菜会显示在这里。",
+        "intro": "这些菜不会再推荐给您。点“恢复”即可重新推荐。",
+        "inconnu": "菜谱不可用",
+        "remettre": "恢复",
+        "remis": "菜品已回到您的菜单"
+      },
+      "ingredients": {
+        "titre": "喜欢或避免的食材",
+        "intro": "下次生成菜单时生效：“绝不”会排除含有该食材的菜。",
+        "foyer": "全家",
+        "chercher": "添加食材",
+        "rien": "尚未设置任何食材。",
+        "retirer": "移除",
+        "adore": "很喜欢",
+        "evite": "尽量避免",
+        "jamais": "绝不"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "每周",
+      "chaqueSemaineAide": "之后几周这一餐保持相同的用餐人员"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "多吃蛋白质"
+      }
+    }
+  }
+}
