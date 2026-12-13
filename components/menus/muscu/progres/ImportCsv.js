@@ -16,13 +16,13 @@ import { creerStyles } from '../../../ui/apparence';
 import TexteEquilibre from '../../../ui/TexteEquilibre';
 
 /**
- * Feuille d'import. Props : visible, onClose, onImporte(journal) appelé avec le journal écrit après l'import
- * (le volet l'affiche tout de suite), journal = journal affiché (doublons cherchés dedans ; défaut : celui du
+ * Feuille d'import. Props : visible, onClose, onImporte(journal) facultatif, appelé avec le journal écrit après
+ * l'import (le contexte Muscu l'a déjà repris : tous les volets le voient), journal = journal affiché (doublons cherchés dedans ; défaut : celui du
  * contexte).
  */
 export default function ImportCsv({ visible, onClose, onImporte, journal }) {
   const ctx = useMuscu();
-  const { t, exName, personneId, lecture } = ctx;
+  const { t, exName, personneId, lecture, reloadLog } = ctx;
   const log = Array.isArray(journal) ? journal : ctx.log;
   const texte = useRef('');
   const champ = useRef(null);
@@ -69,6 +69,19 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
     }, 30);
   }, [calcul, exName, log]);
 
+  // Journal écrit : remis au contexte (tous les volets le voient aussitôt), puis signalé au parent.
+  const publier = useCallback(
+    (value) => {
+      try {
+        if (typeof reloadLog === 'function') reloadLog(value);
+      } catch {
+        // le journal est écrit : relu dès la prochaine lecture du contexte
+      }
+      if (onImporte) onImporte(value);
+    },
+    [reloadLog, onImporte]
+  );
+
   const importer = useCallback(async () => {
     if (
       !analyse ||
@@ -90,7 +103,7 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
       }
       if (!r || !r.ok || !Array.isArray(r.value)) {
         if (vivant.current) setAvance({ fait, total: liste.length, erreur: true });
-        if (dernier && onImporte) onImporte(dernier);
+        if (dernier) publier(dernier);
         return;
       }
       dernier = r.value;
@@ -98,9 +111,9 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
       if (vivant.current && (fait % 5 === 0 || fait === liste.length))
         setAvance({ fait, total: liste.length });
     }
-    if (dernier && onImporte) onImporte(dernier);
+    if (dernier) publier(dernier);
     if (vivant.current) setAvance({ fait, total: liste.length, fini: true });
-  }, [analyse, lecture, avance, personneId, onImporte]);
+  }, [analyse, lecture, avance, personneId, publier]);
 
   const enCours = !!avance && !avance.fini && !avance.erreur;
   const deja = analyse && analyse.seances ? analyse.seances.length - analyse.nouvelles.length : 0;
@@ -269,12 +282,6 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
                 defaultValue: '{{count}} séances importées',
               })}
             </Text>
-            <Text style={[s.note, { color: ETATS.succes.texte }]}>
-              {t(
-                'muscu.pg_impNoteContexte',
-                'Elles comptent déjà dans Progrès. La prochaine séance proposée, les charges conseillées et les records en tiendront compte à la réouverture de l’app.'
-              )}
-            </Text>
           </View>
         ) : null}
         {analyse && !enCours && !(avance && avance.fini) ? (
@@ -313,7 +320,6 @@ const s = creerStyles(() => ({
   bouton: { marginTop: 0 },
   boite: { borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.m },
   boiteTxt: { fontSize: 14, lineHeight: 19, fontWeight: '600' },
-  note: { fontSize: 13, lineHeight: 18, marginTop: ESPACE.xs },
   apercu: {
     marginTop: ESPACE.m,
     borderWidth: 1,

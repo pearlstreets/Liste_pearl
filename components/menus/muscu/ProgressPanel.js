@@ -130,11 +130,8 @@ export default function ProgressPanel({ suivi: sp } = {}) {
   const [nbVus, setNbVus] = useState(HISTORY_SHORT);
   const [photosOpen, setPhotosOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
-  // Journal écrit par l'import : affiché tout de suite, tant que le journal du contexte n'a pas changé
-  // (le contexte le relit à la prochaine écriture ou ouverture ; rien n'est gardé en double).
-  const [importe, setImporte] = useState(null);
-  const log = importe && importe.base === logCtx ? importe.value : logCtx;
-  const surImporte = useCallback((value) => setImporte({ base: logCtx, value }), [logCtx]);
+  // Journal du contexte : l'import CSV le met à jour lui-même (reloadLog), aucun journal gardé en double.
+  const log = logCtx;
 
   // Suppression d'une séance : cachée tout de suite, retirée du journal après UNDO_MS sauf « Annuler ».
   // Départ de l'écran avant la fin : la suppression part aussitôt (jamais perdue ni oubliée).
@@ -367,14 +364,18 @@ export default function ProgressPanel({ suivi: sp } = {}) {
               style={s.seeAll}
             />
           ) : null}
-          {histoire.length <= nbVus && arch.disponible && !arch.seances ? (
+          {histoire.length <= nbVus && arch.disponible ? (
             <TextLink
               label={
                 arch.chargement
                   ? t('muscu.pg_archChargement', 'Chargement…')
                   : t('muscu.pg_archVoir', 'Voir les séances plus anciennes (archive)')
               }
-              onPress={arch.charger}
+              onPress={() => {
+                if (arch.chargement) return;
+                arch.charger();
+                setNbVus((v) => v + HISTORY_STEP);
+              }}
               style={s.seeAll}
             />
           ) : null}
@@ -442,7 +443,6 @@ export default function ProgressPanel({ suivi: sp } = {}) {
       <ImportCsv
         visible={importOpen}
         onClose={() => setImportOpen(false)}
-        onImporte={surImporte}
         journal={log}
       />
     </View>

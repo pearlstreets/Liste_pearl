@@ -858,6 +858,26 @@ export function MuscuProvider({
 
   const discard = useCallback(() => setActive(null), [setActive]);
 
+  /**
+   * Journal relu (ou reçu tout écrit : `value`) après une écriture faite hors du contexte, l'import CSV par
+   * exemple : chaque volet (Aujourd'hui, Programme, Progrès, charges proposées) le voit aussitôt. Rend true
+   * si le journal est à jour, false sinon (l'ancien reste affiché, rien n'est perdu).
+   */
+  const reloadLog = useCallback(
+    async (value) => {
+      try {
+        const l = Array.isArray(value) ? value : await loadMuscuLog(pid);
+        if (!Array.isArray(l)) return false;
+        logRef.current = l;
+        setLog(l);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [pid]
+  );
+
   /** Retire une séance du journal. Rend false si rien n'a pu être écrit (la liste reste telle quelle). */
   const removeSession = useCallback(
     async (id) => {
@@ -921,6 +941,7 @@ export function MuscuProvider({
       start,
       finish,
       discard,
+      reloadLog,
       removeSession,
       exName,
       exTip,
@@ -983,6 +1004,7 @@ export function MuscuProvider({
       start,
       finish,
       discard,
+      reloadLog,
       removeSession,
       exName,
       exTip,
