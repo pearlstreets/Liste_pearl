@@ -4509,6 +4509,7 @@
     "commencerSeance": "เริ่มการฝึก",
     "articlesAAcheter": "ต้องซื้อ {{count}} ชิ้น",
     "articlesAAcheter_one": "ต้องซื้อ {{count}} ชิ้น",
-    "articlesAAcheter_other": "ต้องซื้อ {{count}} ชิ้น"
+    "articlesAAcheter_other": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_many": "ต้องซื้อ {{count}} ชิ้น"
   }
 }

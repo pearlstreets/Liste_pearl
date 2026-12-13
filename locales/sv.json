@@ -4513,6 +4513,7 @@
     "commencerSeance": "Starta ett pass",
     "articlesAAcheter": "{{count}} varor att köpa",
     "articlesAAcheter_one": "{{count}} vara att köpa",
-    "articlesAAcheter_other": "{{count}} varor att köpa"
+    "articlesAAcheter_other": "{{count}} varor att köpa",
+    "articlesAAcheter_many": "{{count}} varor att köpa"
   }
 }

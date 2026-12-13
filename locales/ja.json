@@ -4509,6 +4509,7 @@
     "commencerSeance": "トレーニングを始める",
     "articlesAAcheter": "購入する商品 {{count}} 点",
     "articlesAAcheter_one": "購入する商品 {{count}} 点",
-    "articlesAAcheter_other": "購入する商品 {{count}} 点"
+    "articlesAAcheter_other": "購入する商品 {{count}} 点",
+    "articlesAAcheter_many": "購入する商品 {{count}} 点"
   }
 }

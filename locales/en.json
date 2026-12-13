@@ -4513,6 +4513,7 @@
     "commencerSeance": "Start a workout",
     "articlesAAcheter": "{{count}} items to buy",
     "articlesAAcheter_one": "{{count}} item to buy",
-    "articlesAAcheter_other": "{{count}} items to buy"
+    "articlesAAcheter_other": "{{count}} items to buy",
+    "articlesAAcheter_many": "{{count}} items to buy"
   }
 }

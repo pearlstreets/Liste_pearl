@@ -4511,6 +4511,7 @@
     "commencerSeance": "Training starten",
     "articlesAAcheter": "{{count}} Artikel zu kaufen",
     "articlesAAcheter_one": "{{count}} Artikel zu kaufen",
-    "articlesAAcheter_other": "{{count}} Artikel zu kaufen"
+    "articlesAAcheter_other": "{{count}} Artikel zu kaufen",
+    "articlesAAcheter_many": "{{count}} Artikel zu kaufen"
   }
 }

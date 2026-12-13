@@ -4509,6 +4509,7 @@
     "commencerSeance": "开始训练",
     "articlesAAcheter": "待购 {{count}} 件",
     "articlesAAcheter_one": "待购 {{count}} 件",
-    "articlesAAcheter_other": "待购 {{count}} 件"
+    "articlesAAcheter_other": "待购 {{count}} 件",
+    "articlesAAcheter_many": "待购 {{count}} 件"
   }
 }
