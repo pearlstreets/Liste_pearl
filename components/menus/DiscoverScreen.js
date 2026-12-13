@@ -154,28 +154,32 @@ const RecipeRow = memo(function RecipeRow({
   onAddWeek,
   addLabel,
 }) {
+  // Zone de la ligne et boutons calendrier / favori côte à côte (jamais un bouton dans un bouton :
+  // sur le web cela donnerait <button> dans <button>).
   return (
-    <TouchableOpacity
-      activeOpacity={0.88}
-      onPress={() => onPress(recipe.id)}
-      style={s.row}
-      accessibilityRole="button"
-      accessibilityLabel={title}
-    >
-      <RecipeVisual recipe={recipe} ingredients={ingredients} height={76} round />
-      <View style={s.rowBody}>
-        <Text style={s.rowTitle} numberOfLines={2}>
-          {title}
-        </Text>
-        <Text style={s.rowMeta} numberOfLines={2}>
-          {meta}
-        </Text>
-        {extra ? (
-          <Text style={s.rowExtra} numberOfLines={2}>
-            {extra}
+    <View style={s.row}>
+      <TouchableOpacity
+        activeOpacity={0.88}
+        onPress={() => onPress(recipe.id)}
+        style={s.rowMain}
+        accessibilityRole="button"
+        accessibilityLabel={title}
+      >
+        <RecipeVisual recipe={recipe} ingredients={ingredients} height={76} round />
+        <View style={s.rowBody}>
+          <Text style={s.rowTitle} numberOfLines={2}>
+            {title}
           </Text>
-        ) : null}
-      </View>
+          <Text style={s.rowMeta} numberOfLines={2}>
+            {meta}
+          </Text>
+          {extra ? (
+            <Text style={s.rowExtra} numberOfLines={2}>
+              {extra}
+            </Text>
+          ) : null}
+        </View>
+      </TouchableOpacity>
       {onAddWeek ? (
         <TouchableOpacity
           onPress={() => onAddWeek(recipe)}
@@ -194,7 +198,7 @@ const RecipeRow = memo(function RecipeRow({
           color={fav ? T.brand : T.faint}
         />
       </TouchableOpacity>
-    </TouchableOpacity>
+    </View>
   );
 });
 
@@ -1133,6 +1137,7 @@ const s = creerStyles(() => ({
     borderColor: T.border,
     ...T.shadowSm,
   },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center' },
   rowBody: { flex: 1, marginHorizontal: 12 },
   rowTitle: { fontSize: 16, fontWeight: '700', color: T.ink, lineHeight: 21 },
   rowMeta: { fontSize: 13, color: T.muted, marginTop: 3, fontWeight: '600' },
