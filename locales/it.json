@@ -1812,6 +1812,9 @@
         "channel": "Modalità cucina",
         "resumed": "Ripreso da dove si era fermato.",
         "restart": "Ricominci"
+      },
+      "pasAPas": {
+        "repris": "Ripreso dal passaggio {{n}}"
       }
     },
     "shop": {
@@ -4752,6 +4755,25 @@
       "cuisineEnPrevu": "Cucinato in {{reel}} min (tempo previsto: {{prevu}} min)",
       "cuisineEn": "Cucinato in {{reel}} min",
       "remplacerAide": "Ingrediente sostituibile: tocchi questo simbolo per scegliere un equivalente."
+    },
+    "toutFait": {
+      "titre": "Farlo o comprarlo?",
+      "faire": "Lo faccio io",
+      "acheter": "Comprarlo pronto",
+      "ajouter": "Aggiungi a La mia lista",
+      "ajoute": "Aggiunto a La mia lista",
+      "partagee": "Questa lista è condivisa in sola lettura: scelga un'altra lista in La mia lista.",
+      "erreur": "Non è stato possibile aggiungere l'articolo. Riprovi.",
+      "commander": "Ordinare online",
+      "favoris": "I suoi negozi preferiti compaiono per primi: tocchi la stella per aggiungerne uno.",
+      "chercher": "Cerca",
+      "drive": "Drive e ritiro",
+      "livraison": "Consegna",
+      "magasin": "Negozio",
+      "ajouterFavori": "Aggiungi {{nom}} ai preferiti",
+      "retirerFavori": "Rimuovi {{nom}} dai preferiti",
+      "note": "I link aprono il sito del negozio: prezzi, disponibilità e fasce orarie sono i suoi. L'articolo resta in La mia lista.",
+      "lienImpossible": "Non è stato possibile aprire il link."
     }
   },
   "counts": {
