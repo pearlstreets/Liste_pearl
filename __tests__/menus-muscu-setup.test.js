@@ -257,6 +257,9 @@ describe('horaires proposés dans les réglages', () => {
     expect(rhythmKnown({ wakeHour: 6, sleepHour: 23 })).toBe(true);
     expect(rhythmKnown({ wakeHour: 7, sleepHour: 23, workStart: 9, workEnd: 17 })).toBe(true);
     expect(rhythmKnown({})).toBe(false);
+    // indicateur explicite : un vrai profil à 7 h / 23 h sans travail reste « renseigné »
+    expect(rhythmKnown({ wakeHour: 7, sleepHour: 23, rhythmSet: true })).toBe(true);
+    expect(rhythmKnown({ wakeHour: 7, sleepHour: 23, rhythmSet: false })).toBe(false);
     const r = trainingHourChoices({ wakeHour: 6, sleepHour: 22, trainMin: 60, trainHour: 15 });
     expect(r.choices.some((b) => b.why === 'neutre')).toBe(false);
   });

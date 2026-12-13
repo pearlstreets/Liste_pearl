@@ -787,7 +787,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
               min={4}
               max={12}
               format={h2}
-              onChange={(n) => onPatch({ wakeHour: n })}
+              onChange={(n) => onPatch({ wakeHour: n, rhythmSet: true })}
               label={t('muscu.wakeHour')}
             />
           </LineRow>
@@ -797,7 +797,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
               min={0}
               max={23}
               format={h2}
-              onChange={(n) => onPatch({ sleepHour: n })}
+              onChange={(n) => onPatch({ sleepHour: n, rhythmSet: true })}
               label={t('muscu.pf2_sleepHour')}
             />
           </LineRow>
@@ -818,7 +818,9 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                 on={hasWork}
                 onPress={() =>
                   onPatch(
-                    hasWork ? { workStart: null, workEnd: null } : { workStart: 9, workEnd: 18 }
+                    hasWork
+                      ? { workStart: null, workEnd: null, rhythmSet: true }
+                      : { workStart: 9, workEnd: 18, rhythmSet: true }
                   )
                 }
               />
@@ -832,7 +834,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                   min={0}
                   max={23}
                   format={h2}
-                  onChange={(n) => onPatch({ workStart: n })}
+                  onChange={(n) => onPatch({ workStart: n, rhythmSet: true })}
                   label={t('muscu.pf2_workStart')}
                 />
               </LineRow>
@@ -842,7 +844,7 @@ const WeekFields = ({ v, onPatch, t, days, part }) => {
                   min={0}
                   max={23}
                   format={h2}
-                  onChange={(n) => onPatch({ workEnd: n })}
+                  onChange={(n) => onPatch({ workEnd: n, rhythmSet: true })}
                   label={t('muscu.pf2_workEnd')}
                 />
               </LineRow>

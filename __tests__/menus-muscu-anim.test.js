@@ -103,4 +103,13 @@ describe('animation du mouvement le plus proche', () => {
     expect(frameUri('tractions-elastique', 0)).toBe(frameUri('tractions', 0));
     expect(ANIM_IDS).not.toContain('tractions-elastique');
   });
+
+  test('variantes du même geste : image de la version de base, jamais un autre mouvement', () => {
+    expect(animFor('pompes-genoux')).toBe(animFor('pompes'));
+    expect(animFor('pompes-pike-surelevees')).toBe(animFor('pompes-pike'));
+    expect(animFor('squat-bulgare-poids-corps')).toBe(animFor('squat-bulgare'));
+    expect(animFor('mollets-une-jambe')).toBe(animFor('mollets-poids-corps'));
+    expect(animFor('shrug-barre')).toBeNull();
+    expect(animFor('adduction-machine')).toBeNull();
+  });
 });

@@ -35,7 +35,21 @@ const MAX_POSTER = 25 * 1024;
 const ALIAS = { 'squat-goblet': 'goblet-squat' };
 const SKIP = new Set(['audio', 'hero']);
 // Exercice sans animation -> animation du mouvement le plus proche (posée seulement si elle existe).
-const PROCHE = { 'tractions-elastique': 'tractions', 'tractions-negatives': 'tractions' };
+// Seulement quand le geste est le même (variante d'appui, d'aide ou de charge) : jamais un autre mouvement.
+const PROCHE = {
+  'tractions-elastique': 'tractions',
+  'tractions-negatives': 'tractions',
+  'pompes-genoux': 'pompes',
+  'pompes-declinees': 'pompes',
+  'pompes-archer': 'pompes',
+  'pompes-pike-surelevees': 'pompes-pike',
+  'dips-banc-tendu': 'dips-banc',
+  'squat-bulgare-poids-corps': 'squat-bulgare',
+  'squat-sumo-haltere': 'goblet-squat',
+  'mollets-une-jambe': 'mollets-poids-corps',
+  'gainage-dynamique': 'gainage',
+  'good-morning': 'souleve-roumain',
+};
 
 // Identifiants connus, lus dans la bibliothèque (E('id', ...)).
 const lib = fs.readFileSync(path.join(ROOT, 'lib/menus/muscuExercises.js'), 'utf8');
