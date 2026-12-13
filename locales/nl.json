@@ -1809,6 +1809,9 @@
         "channel": "Kookmodus",
         "resumed": "Verdergegaan waar u was gebleven.",
         "restart": "Opnieuw beginnen"
+      },
+      "pasAPas": {
+        "repris": "Hervat bij stap {{n}}"
       }
     },
     "shop": {
@@ -4744,6 +4747,25 @@
       "cuisineEnPrevu": "Gekookt in {{reel}} min (geplande tijd: {{prevu}} min)",
       "cuisineEn": "Gekookt in {{reel}} min",
       "remplacerAide": "Vervangbaar ingrediënt: tik op dit symbool om een alternatief te kiezen."
+    },
+    "toutFait": {
+      "titre": "Zelf maken of kopen?",
+      "faire": "Zelf maken",
+      "acheter": "Kant-en-klaar kopen",
+      "ajouter": "Toevoegen aan Mijn Lijst",
+      "ajoute": "Toegevoegd aan Mijn Lijst",
+      "partagee": "Deze lijst is gedeeld en alleen-lezen: kies een andere lijst in Mijn Lijst.",
+      "erreur": "Het artikel kon niet worden toegevoegd. Probeer het opnieuw.",
+      "commander": "Online bestellen",
+      "favoris": "Uw favoriete winkels staan bovenaan: tik op de ster om er een toe te voegen.",
+      "chercher": "Zoeken",
+      "drive": "Drive en afhalen",
+      "livraison": "Bezorging",
+      "magasin": "Winkel",
+      "ajouterFavori": "{{nom}} toevoegen aan favorieten",
+      "retirerFavori": "{{nom}} verwijderen uit favorieten",
+      "note": "De links openen de website van de winkel: prijzen, voorraad en tijdvakken zijn die van de winkel. Het artikel blijft in Mijn Lijst.",
+      "lienImpossible": "De link kon niet worden geopend."
     }
   },
   "counts": {

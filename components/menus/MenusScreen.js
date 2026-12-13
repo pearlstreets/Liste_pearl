@@ -94,7 +94,11 @@ function Inner({ navigation, route }) {
   );
 
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
-  const openCook = useCallback((id, persons) => push({ type: 'cook', id, persons }), [push]);
+  const openCook = useCallback(
+    (id, persons, opts) =>
+      push({ type: 'cook', id, persons, pasAPas: !!(opts && opts.pasAPas) }),
+    [push]
+  );
   const openEdit = useCallback((id) => push({ type: 'recipeEdit', id: id || null }), [push]);
   const openBatch = useCallback(() => push({ type: 'batch' }), [push]);
   const openExpress = useCallback(() => push({ type: 'express' }), [push]);
@@ -441,7 +445,7 @@ function Inner({ navigation, route }) {
             />
           ) : null}
           {top.type === 'cook' ? (
-            <CookMode id={top.id} persons={top.persons} onClose={pop} />
+            <CookMode id={top.id} persons={top.persons} pasAPas={top.pasAPas} onClose={pop} />
           ) : null}
           {top.type === 'batch' ? <BatchScreen onClose={pop} onOpenRecipe={openRecipe} /> : null}
           {top.type === 'express' ? (
