@@ -152,7 +152,7 @@ export default function EnteteListe({
 
       {peutAjouter && (
         <View style={lstyles.inputWrap}>
-          <View style={{ flex: 1, justifyContent: 'center' }}>
+          <View style={{ flex: 1, height: TAILLES.champ, justifyContent: 'center' }}>
           <TextInput
             ref={inputRef}
             autoCorrect={true}
