@@ -60,6 +60,29 @@ describe('sauvegarde des goûts et des détails du frigo', () => {
     const r = mergeSync(local, remote, { dirty: { gouts: true }, base: { gouts: 3 } });
     expect(Object.keys(r.data.gouts.v.refus).sort()).toEqual(['x', 'y']);
   });
+  test('refus définitif ancien contre refus doux récent : le plat reste écarté pour toujours', () => {
+    const local = {
+      gouts: { u: 5, v: { refus: { x: { u: 5, c: 3, def: true, slots: ['midi'] } } } },
+    };
+    const remote = { gouts: { u: 9, v: { refus: { x: { u: 9, c: 1, slots: ['soir'] } } } } };
+    const r = mergeSync(local, remote, { dirty: { gouts: true }, base: { gouts: 1 } });
+    const e = r.data.gouts.v.refus.x;
+    expect(e.def).toBe(true);
+    expect(e.u).toBe(9);
+    expect(e.c).toBe(3);
+    expect(e.slots.sort()).toEqual(['midi', 'soir']);
+  });
+  test('notes : note par personne d un côté, note globale plus récente de l autre, les deux gardées', () => {
+    const local = { gouts: { u: 5, v: { notes: { x: { u: 5, p: { p1: { n: 'aime', u: 5 } } } } } } };
+    const remote = { gouts: { u: 9, v: { notes: { x: { u: 9, n: 'bof' } } } } };
+    const r = mergeSync(local, remote, { dirty: { gouts: true }, base: { gouts: 1 } });
+    expect(r.data.gouts.v.notes.x).toEqual({ u: 9, n: 'bof', p: { p1: { n: 'aime', u: 5 } } });
+    // Sens inverse : la note globale ancienne est reprise si la gagnante n'a que des notes par personne.
+    const vieux = { gouts: { u: 3, v: { notes: { y: { u: 3, n: 'aime' } } } } };
+    const neuf = { gouts: { u: 8, v: { notes: { y: { u: 8, p: { p2: { n: 'pasAime', u: 8 } } } } } } };
+    const r2 = mergeSync(vieux, neuf, { dirty: { gouts: true }, base: { gouts: 1 } });
+    expect(r2.data.gouts.v.notes.y).toEqual({ u: 8, n: 'aime', p: { p2: { n: 'pasAime', u: 8 } } });
+  });
   test('valeur abîmée : assainie, jamais d exception', () => {
     const r = mergeFirstLogin(
       { gouts: { u: 2, v: { notes: 'x', refus: { __proto__: 1 } } } },
@@ -99,6 +122,25 @@ describe('courses : Ma semaine et Courses donnent la même liste', () => {
     expect(semaine).not.toContain('lait');
     expect(semaine).not.toContain('riz');
     expect(semaine).not.toContain('sel');
+  });
+  test('budget : total de Ma semaine égal au total de Courses (retirés et déjà chez vous exclus)', () => {
+    const lignes = [
+      { key: 'lait', estimatedEur: 1.2, priceKnown: true },
+      { key: 'riz', estimatedEur: 2.35, priceKnown: true },
+      { key: 'sel', estimatedEur: 0.6, priceKnown: true },
+      { key: 'poulet', estimatedEur: 7.9, priceKnown: false },
+      { key: 'thym' },
+    ];
+    const retires = new Set(['poulet']);
+    const t = testeurFrigo(clesChezVous(['riz'], ['sel']));
+    // m.activeLines (contexte) = lignes hors retirées ; Ma semaine : resumeCourses avec le frigo commun.
+    const semaine = resumeCourses(lignes.filter((l) => !retires.has(l.key)), t).total;
+    // Courses (ShoppingScreen) : lignes hors retirées et hors frigo, somme des estimatedEur.
+    const courses = lignes
+      .filter((l) => !retires.has(l.key) && !t.has(l.key))
+      .reduce((a, l) => a + (l.estimatedEur || 0), 0);
+    expect(semaine).toBeCloseTo(courses, 2);
+    expect(semaine).toBeCloseTo(1.2, 2);
   });
 });
 
