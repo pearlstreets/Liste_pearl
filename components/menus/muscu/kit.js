@@ -907,7 +907,7 @@ export function AskHost() {
   };
   const cancel = q.buttons.find((b) => b && b.style === 'cancel');
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={() => press(cancel)}>
+    <Modal visible transparent statusBarTranslucent animationType="fade" onRequestClose={() => press(cancel)}>
       <View style={k.cfBack}>
         <Animated.View style={[k.cfBox, glisser.style]}>
           <ZoneFermer glisser={glisser} label={t('common.close')} style={k.cfZone} />
