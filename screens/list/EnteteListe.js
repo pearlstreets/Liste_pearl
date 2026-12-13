@@ -116,7 +116,7 @@ export default function EnteteListe({
         </Pressable>
 
         {!readOnly && (
-          <TouchableOpacity onPress={onScanner} disabled={scanBusy} activeOpacity={0.8} style={lstyles.iconeBtn}
+          <TouchableOpacity onPress={onScanner} disabled={scanBusy} activeOpacity={0.8} style={[lstyles.iconeBtn, natifStyles.iconeVert]}
             accessibilityRole="button" accessibilityLabel={t('listScreen.videScanner')} accessibilityState={{ busy: !!scanBusy }}>
             {scanBusy
               ? <ActivityIndicator size="small" color={THEME.brandDark} />
@@ -124,7 +124,7 @@ export default function EnteteListe({
           </TouchableOpacity>
         )}
         {!readOnly && onPartage && (
-          <TouchableOpacity onPress={onPartage} activeOpacity={0.8} style={lstyles.iconeBtn}
+          <TouchableOpacity onPress={onPartage} activeOpacity={0.8} style={[lstyles.iconeBtn, natifStyles.iconeVert]}
             accessibilityRole="button"
             accessibilityLabel={nbDemandes > 0 ? `${t('profile.listShares')}, ${t('counts.pendingRequests', { count: nbDemandes })}` : t('profile.listShares')}>
             <Ionicons name="share-social-outline" size={20} color={THEME.brandDark} />
@@ -136,7 +136,7 @@ export default function EnteteListe({
           </TouchableOpacity>
         )}
         {!readOnly && (
-          <TouchableOpacity onPress={onMenu} activeOpacity={0.8} style={lstyles.iconeBtn}
+          <TouchableOpacity onPress={onMenu} activeOpacity={0.8} style={[lstyles.iconeBtn, natifStyles.iconeVert]}
             accessibilityRole="button" accessibilityLabel={t('listScreen.plusDOptions', "Plus d'options")}>
             <Ionicons name="ellipsis-horizontal" size={20} color={THEME.brandDark} />
           </TouchableOpacity>
@@ -189,9 +189,9 @@ export default function EnteteListe({
               <Ionicons name="barcode-outline" size={22} color={MARCHE.ink} />
             </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={lstyles.addBtn}
+          <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={[lstyles.addBtn, natifStyles.ajoutVert]}
             accessibilityRole="button" accessibilityLabel={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}>
-            <Ionicons name="add" size={26} color={MARCHE.ink} />
+            <Ionicons name="add" size={26} color={MARCHE.surAccent} />
           </TouchableOpacity>
         </View>
       )}
@@ -209,7 +209,10 @@ export default function EnteteListe({
 }
 
 // Bouton micro posé dans le champ d'ajout (dictée), à droite en lecture gauche-droite.
+// Boutons du haut en vert pâle et « + » d'ajout en vert de l'app : écran moins vide.
 const natifStyles = creerStyles(() => ({
+  iconeVert: { backgroundColor: MARCHE.terraSoft, borderColor: MARCHE.terraSoft },
+  ajoutVert: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   micBtn: { position: 'absolute', end: 6, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   micBtnOn: { backgroundColor: MARCHE.accent },
 }));

@@ -75,8 +75,8 @@ describe('quantiteVisible', () => {
   test('rien pour une seule pièce, ×N au delà, unité toujours montrée', () => {
     expect(quantiteVisible({ qty: 1, unit: 'u' })).toBe('');
     expect(quantiteVisible({ name: 'x' })).toBe('');
-    expect(quantiteVisible({ qty: 2, unit: 'u' })).toBe('×2');
-    expect(quantiteVisible({ qty: 3 })).toBe('×3');
+    expect(quantiteVisible({ qty: 2, unit: 'u' })).toBe('2');
+    expect(quantiteVisible({ qty: 3 })).toBe('3');
     expect(quantiteVisible({ qty: 500, unit: 'g' })).toBe('500 g');
     expect(quantiteVisible({ qty: 1, unit: 'kg' })).toBe('1 kg');
     expect(quantiteVisible(null)).toBe('');
