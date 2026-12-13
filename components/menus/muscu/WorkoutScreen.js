@@ -6,7 +6,7 @@ import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';// Séanc
 // remplacer, retirer (avec « Annuler »). Supersets alternés, échauffement automatique, options repliées.
 // Le lecteur paysage (PlayerLandscape) suit le même déroulé. Chaque changement passe par setActive, écrit
 // tout de suite sur l'appareil (format de séance inchangé : les séances reprises d'avant restent lisibles).
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -102,6 +102,7 @@ import {
   validateSet,
   warmupIndex,
   warmupSets,
+  defilementBande,
 } from '../../../lib/menus/muscuSeance';
 import { NOTE_MAX } from '../../../lib/menus/muscuSeanceReglages';
 import { useSeanceReglages } from './seanceReglages';
@@ -173,7 +174,6 @@ const setLine = (t, fmt, st, ex) => {
 
 /** Bilan de séance (écran 10) : trophée, chiffres, repas conseillé, prochaine séance. */
 const IMG_HERO = require('../../../assets/muscu/hero-green.png');
-const rien = () => {};
 
 function Summary({ result, onClose, insets }) {
   const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
@@ -425,6 +425,26 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [wDone, setWDone] = useState({}); // échauffements faits : { `${séance}:${exId}`: nombre }
   const [footH, setFootH] = useState(0);
   const scrollRef = useRef(null);
+  // Bande de repos posée PAR-DESSUS la liste : la liste reçoit la même hauteur en haut et défile d'autant,
+  // en même temps. Le contenu ne bouge donc pas à l'écran quand la bande apparaît, grandit (puces
+  // d'effort, conseil de charge) ou disparaît ; ce qu'elle recouvre se lit en remontant la liste.
+  const scrollY = useRef(0);
+  const [bandH, setBandH] = useState(0);
+  const [listH, setListH] = useState(0);
+  const padTop = rest ? bandH : 0;
+  const padPrev = useRef(0);
+  useLayoutEffect(() => {
+    const avant = padPrev.current;
+    padPrev.current = padTop;
+    if (avant === padTop || !scrollRef.current) return;
+    const y = defilementBande(scrollY.current, avant, padTop);
+    scrollY.current = y;
+    try {
+      scrollRef.current.scrollTo({ y, animated: false });
+    } catch {
+      // défilement impossible : la liste garde sa place, rien n'est perdu
+    }
+  }, [padTop]);
   // Série faite rouverte : l'éditeur qui s'ouvre sous elle est amené à l'écran (sinon caché sous « Valider »).
   const setListY = useRef(0);
   const editeurVu = useRef(null);
@@ -1241,47 +1261,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             {t('muscu.seancePour', { prenom })}
           </Text>
         ) : null}
-        {/* Repos : bandeau fixe, toujours visible ; effort de la série qu'on vient de faire. */}
-        {rest ? (
-          <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t}>
-            {/* Puces d'effort : leur place est toujours gardée (invisible pendant l'échauffement), le
-                contenu ne saute pas quand elles apparaissent. */}
-            {!rest.warm && ldst ? (
-              <EffortChips
-                value={ldEffort}
-                onPick={(e) => pickEffort(ld.i, ld.j, e)}
-                t={t}
-                label={t('muscu.sx.how', 'Ressenti ?')}
-              />
-            ) : (
-              <View
-                pointerEvents="none"
-                style={s.effReserve}
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-              >
-                <EffortChips value={null} onPick={rien} t={t} label={t('muscu.sx.how', 'Ressenti ?')} />
-              </View>
-            )}
-            {!rest.warm && advice ? (
-              <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={6} style={s.advice}>
-                <Ionicons
-                  name={advice.kind === 'up' ? 'trending-up' : 'trending-down'}
-                  size={15}
-                  color={A.greenText}
-                />
-                <Text style={s.adviceTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                  {t('muscu.sx.advice', { defaultValue: 'Passer à {{kg}} kg pour la suite', kg: fmt(advice.kg, 2) })}
-                </Text>
-              </TouchableOpacity>
-            ) : null}
-          </RestBand>
-        ) : null}
-
+        <View style={{ flex: 1 }}>
         <ScrollView
           ref={scrollRef}
           style={{ flex: 1 }}
-          contentContainerStyle={[s.content, !cursor && s.contentEmpty]}
+          contentContainerStyle={[
+            s.content,
+            !cursor && s.contentEmpty,
+            padTop > 0 && { paddingTop: ESPACE.m + padTop, minHeight: listH + padTop },
+          ]}
+          onLayout={(e) => setListH(Math.round(e.nativeEvent.layout.height))}
+          onScroll={(e) => (scrollY.current = e.nativeEvent.contentOffset.y)}
+          scrollEventThrottle={32}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -1583,6 +1574,35 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             </View>
           )}
         </ScrollView>
+        {/* Repos : bandeau fixe par-dessus le haut de la liste, toujours visible ; effort de la série
+            qu'on vient de faire. Sa hauteur est rendue à la liste (padTop), sans faire bouger le contenu. */}
+        {rest ? (
+          <View style={s.bandWrap} onLayout={(e) => setBandH(Math.round(e.nativeEvent.layout.height))}>
+            <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t}>
+              {!rest.warm && ldst ? (
+                <EffortChips
+                  value={ldEffort}
+                  onPick={(e) => pickEffort(ld.i, ld.j, e)}
+                  t={t}
+                  label={t('muscu.sx.how', 'Ressenti ?')}
+                />
+              ) : null}
+              {!rest.warm && advice ? (
+                <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={6} style={s.advice}>
+                  <Ionicons
+                    name={advice.kind === 'up' ? 'trending-up' : 'trending-down'}
+                    size={15}
+                    color={A.greenText}
+                  />
+                  <Text style={s.adviceTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                    {t('muscu.sx.advice', { defaultValue: 'Passer à {{kg}} kg pour la suite', kg: fmt(advice.kg, 2) })}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+            </RestBand>
+          </View>
+        ) : null}
+        </View>
 
         {recordAt ? (
           <View pointerEvents="none" style={[s.recWrap, { top: Math.max(insets.top + 60, basEntete + 8) }]}>
@@ -2050,7 +2070,7 @@ const s = creerStyles(() => ({
   },
   rowEditBtns: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: ESPACE.m },
   advice: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s, minHeight: 28 },
-  effReserve: { opacity: 0 },
+  bandWrap: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: A.bg },
   adviceTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline', flexShrink: 1 },
   exRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingRight: 2, borderRadius: RAYON.petit },
   exRowCur: { backgroundColor: A.greenPale },
