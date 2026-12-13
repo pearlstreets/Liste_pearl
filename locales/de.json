@@ -3871,7 +3871,12 @@
       "pg_voirPlus_many": "{{count}} weitere anzeigen ({{total}} insgesamt)",
       "pg_zonesOk_many": "{{count}} von {{total}} Muskeln im Zielbereich",
       "mp_prevAucun": "Noch kein früheres Programm",
-      "wk_last_start_ajuster": "Startgewicht für Sie berechnet. Zu schwer? Passen Sie es mit − und + an."
+      "wk_last_start_ajuster": "Startgewicht für Sie berechnet. Zu schwer? Passen Sie es mit − und + an.",
+      "pg_voirRecupMuscle": "Erholung dieses Muskels ansehen",
+      "mp_undoCmd_duree": "Training auf {{n}} Min. eingestellt",
+      "mp_undoCmd_materiel": "Heutiges Training auf diese Ausrüstung eingestellt",
+      "mp_undoCmd_sans": "Muskeln diese Woche ausgelassen",
+      "mp_undoCmd_plus": "Prioritäre Muskeln hinzugefügt"
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -4210,7 +4215,9 @@
       "eauVide": "Kein Glas Wasser in diesem Zeitraum eingetragen.",
       "noterEau": "Ein Glas eintragen",
       "sommeilVide": "Keine Nacht in diesem Zeitraum eingetragen.",
-      "noterNuit": "Meine Nacht eintragen"
+      "noterNuit": "Meine Nacht eintragen",
+      "kcalVide": "Keine Mahlzeit in diesem Zeitraum eingetragen.",
+      "noterRepas": "Eine Mahlzeit eintragen"
     },
     "demander": {
       "titre": "Fragen",
@@ -4734,6 +4741,17 @@
       "rapideAide": "Montag bis Freitag, wenn möglich. Das Wochenende bleibt frei.",
       "recomposerCourt": "Woche neu planen",
       "rechercherRecette": "Rezept suchen"
+    },
+    "fix4menus": {
+      "objectifs": "Ihre Ziele",
+      "goutsPlus": "Genussmahlzeiten, Küchen und Lieblingsgeschmäcker",
+      "rapideTitre": "Unter der Woche: eher schnell",
+      "rapideAide": "Montag bis Freitag kommen Rezepte innerhalb dieser Zeit zuerst. Das Wochenende bleibt frei.",
+      "tempsMaxTitre": "Alle Rezepte: maximale Zeit",
+      "tempsMaxAide": "Feste Grenze, auch am Wochenende: Es wird kein längeres Rezept vorgeschlagen.",
+      "cuisineEnPrevu": "Gekocht in {{reel}} Min. (geplante Zeit: {{prevu}} Min.)",
+      "cuisineEn": "Gekocht in {{reel}} Min.",
+      "remplacerAide": "Ersetzbare Zutat: Tippen Sie auf dieses Symbol, um eine Alternative zu wählen."
     }
   },
   "counts": {

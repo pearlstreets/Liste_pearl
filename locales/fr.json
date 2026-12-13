@@ -3869,7 +3869,12 @@
       "pg_archVoir": "Voir les séances plus anciennes (archive)",
       "pg_impNoteContexte": "Elles comptent déjà dans Progrès. La prochaine séance proposée, les charges conseillées et les records en tiendront compte à la réouverture de l’app.",
       "mp_prevAucun": "Aucun programme précédent pour l'instant",
-      "wk_last_start_ajuster": "Charge de départ calculée pour vous. Trop lourd ? Ajustez-la avec − et +."
+      "wk_last_start_ajuster": "Charge de départ calculée pour vous. Trop lourd ? Ajustez-la avec − et +.",
+      "pg_voirRecupMuscle": "Voir la récupération de ce muscle",
+      "mp_undoCmd_duree": "Séance réglée à {{n}} min",
+      "mp_undoCmd_materiel": "Séance du jour réglée sur ce matériel",
+      "mp_undoCmd_sans": "Muscles laissés de côté cette semaine",
+      "mp_undoCmd_plus": "Muscles prioritaires ajoutés"
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -4208,7 +4213,9 @@
       "eauVide": "Aucun verre d'eau noté sur cette période.",
       "noterEau": "Noter un verre",
       "sommeilVide": "Aucune nuit notée sur cette période.",
-      "noterNuit": "Noter ma nuit"
+      "noterNuit": "Noter ma nuit",
+      "kcalVide": "Aucun repas noté sur cette période.",
+      "noterRepas": "Noter un repas"
     },
     "demander": {
       "titre": "Demander",
@@ -4732,6 +4739,17 @@
       "rapideAide": "Du lundi au vendredi, de préférence. Le week-end reste libre.",
       "recomposerCourt": "Recomposer la semaine",
       "rechercherRecette": "Rechercher une recette"
+    },
+    "fix4menus": {
+      "objectifs": "Vos objectifs",
+      "goutsPlus": "Repas plaisir, cuisines et goûts préférés",
+      "rapideTitre": "En semaine : plutôt rapide",
+      "rapideAide": "Du lundi au vendredi, les recettes de ce temps passent en premier. Le week-end reste libre.",
+      "tempsMaxTitre": "Toutes les recettes : temps maximal",
+      "tempsMaxAide": "Limite stricte, week-end compris : aucune recette plus longue n’est proposée.",
+      "cuisineEnPrevu": "Cuisiné en {{reel}} min (temps prévu : {{prevu}} min)",
+      "cuisineEn": "Cuisiné en {{reel}} min",
+      "remplacerAide": "Ingrédient remplaçable : touchez cette pastille pour choisir un équivalent."
     }
   },
   "counts": {

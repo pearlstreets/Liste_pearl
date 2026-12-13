@@ -3869,7 +3869,12 @@
       "pg_voirPlus_many": "再显示 {{count}} 条（共 {{total}} 条）",
       "pg_zonesOk_many": "{{total}} 个肌群中有 {{count}} 个在目标内",
       "mp_prevAucun": "暂无以前的计划",
-      "wk_last_start_ajuster": "起始重量已为您计算。太重？请用 − 和 + 调整。"
+      "wk_last_start_ajuster": "起始重量已为您计算。太重？请用 − 和 + 调整。",
+      "pg_voirRecupMuscle": "查看该肌肉的恢复情况",
+      "mp_undoCmd_duree": "训练已设为 {{n}} 分钟",
+      "mp_undoCmd_materiel": "今日训练已按此器械调整",
+      "mp_undoCmd_sans": "本周暂不训练的肌肉",
+      "mp_undoCmd_plus": "已添加重点肌肉"
     },
     "courses": {
       "byAisle": "按货架",
@@ -4208,7 +4213,9 @@
       "eauVide": "此期间未记录饮水。",
       "noterEau": "记录一杯",
       "sommeilVide": "此期间未记录睡眠。",
-      "noterNuit": "记录我的睡眠"
+      "noterNuit": "记录我的睡眠",
+      "kcalVide": "此期间未记录任何餐食。",
+      "noterRepas": "记录一餐"
     },
     "demander": {
       "titre": "提问",
@@ -4732,6 +4739,17 @@
       "rapideAide": "尽量在周一至周五。周末不受限制。",
       "recomposerCourt": "重新安排本周",
       "rechercherRecette": "搜索食谱"
+    },
+    "fix4menus": {
+      "objectifs": "您的目标",
+      "goutsPlus": "犒劳餐、菜系和喜爱的口味",
+      "rapideTitre": "工作日：尽量快手",
+      "rapideAide": "周一至周五，在此时间内的食谱优先显示。周末不限。",
+      "tempsMaxTitre": "所有食谱：最长时间",
+      "tempsMaxAide": "严格上限，包括周末：不会推荐更耗时的食谱。",
+      "cuisineEnPrevu": "用时 {{reel}} 分钟完成（预计：{{prevu}} 分钟）",
+      "cuisineEn": "用时 {{reel}} 分钟完成",
+      "remplacerAide": "可替换的食材：点击此标记选择替代食材。"
     }
   },
   "counts": {

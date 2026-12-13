@@ -3873,7 +3873,12 @@
       "pg_voirPlus_many": "Show {{count}} more ({{total}} in total)",
       "pg_zonesOk_many": "{{count}} muscles out of {{total}} in the zone",
       "mp_prevAucun": "No previous program yet",
-      "wk_last_start_ajuster": "Starting weight calculated for you. Too heavy? Adjust it with − and +."
+      "wk_last_start_ajuster": "Starting weight calculated for you. Too heavy? Adjust it with − and +.",
+      "pg_voirRecupMuscle": "See this muscle's recovery",
+      "mp_undoCmd_duree": "Session set to {{n}} min",
+      "mp_undoCmd_materiel": "Today's session set to this equipment",
+      "mp_undoCmd_sans": "Muscles set aside this week",
+      "mp_undoCmd_plus": "Priority muscles added"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -4212,7 +4217,9 @@
       "eauVide": "No glass of water logged for this period.",
       "noterEau": "Log a glass",
       "sommeilVide": "No night logged for this period.",
-      "noterNuit": "Log my night"
+      "noterNuit": "Log my night",
+      "kcalVide": "No meals logged for this period.",
+      "noterRepas": "Log a meal"
     },
     "demander": {
       "titre": "Ask",
@@ -4736,6 +4743,17 @@
       "rapideAide": "Monday to Friday, preferably. Weekends stay free.",
       "recomposerCourt": "Recompose the week",
       "rechercherRecette": "Search for a recipe"
+    },
+    "fix4menus": {
+      "objectifs": "Your goals",
+      "goutsPlus": "Treat meals, cuisines and favourite flavours",
+      "rapideTitre": "Weekdays: preferably quick",
+      "rapideAide": "Monday to Friday, recipes within this time come first. Weekends stay open.",
+      "tempsMaxTitre": "All recipes: maximum time",
+      "tempsMaxAide": "Strict limit, weekends included: no longer recipe is suggested.",
+      "cuisineEnPrevu": "Cooked in {{reel}} min (planned time: {{prevu}} min)",
+      "cuisineEn": "Cooked in {{reel}} min",
+      "remplacerAide": "Replaceable ingredient: tap this badge to choose an alternative."
     }
   },
   "counts": {

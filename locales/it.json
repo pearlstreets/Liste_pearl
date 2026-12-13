@@ -3875,7 +3875,12 @@
       "pg_archVoir": "Veda le sessioni più vecchie (archivio)",
       "pg_impNoteContexte": "Contano già in Progressi. La prossima sessione proposta, i carichi consigliati e i record le considereranno quando riaprirà l’app.",
       "mp_prevAucun": "Ancora nessun programma precedente",
-      "wk_last_start_ajuster": "Carico iniziale calcolato per Lei. Troppo pesante? Lo regoli con − e +."
+      "wk_last_start_ajuster": "Carico iniziale calcolato per Lei. Troppo pesante? Lo regoli con − e +.",
+      "pg_voirRecupMuscle": "Vedi il recupero di questo muscolo",
+      "mp_undoCmd_duree": "Seduta impostata a {{n}} min",
+      "mp_undoCmd_materiel": "Seduta di oggi impostata su questa attrezzatura",
+      "mp_undoCmd_sans": "Muscoli messi da parte questa settimana",
+      "mp_undoCmd_plus": "Muscoli prioritari aggiunti"
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -4214,7 +4219,9 @@
       "eauVide": "Nessun bicchiere d'acqua annotato in questo periodo.",
       "noterEau": "Annotare un bicchiere",
       "sommeilVide": "Nessuna notte annotata in questo periodo.",
-      "noterNuit": "Annotare la mia notte"
+      "noterNuit": "Annotare la mia notte",
+      "kcalVide": "Nessun pasto annotato in questo periodo.",
+      "noterRepas": "Annota un pasto"
     },
     "demander": {
       "titre": "Chiedere",
@@ -4742,6 +4749,17 @@
       "rapideAide": "Dal lunedì al venerdì, di preferenza. Il fine settimana resta libero.",
       "recomposerCourt": "Ricomponga la settimana",
       "rechercherRecette": "Cerchi una ricetta"
+    },
+    "fix4menus": {
+      "objectifs": "I suoi obiettivi",
+      "goutsPlus": "Pasti sfiziosi, cucine e gusti preferiti",
+      "rapideTitre": "In settimana: meglio veloce",
+      "rapideAide": "Dal lunedì al venerdì, le ricette entro questo tempo vengono prima. Il fine settimana resta libero.",
+      "tempsMaxTitre": "Tutte le ricette: tempo massimo",
+      "tempsMaxAide": "Limite rigido, fine settimana compreso: nessuna ricetta più lunga viene proposta.",
+      "cuisineEnPrevu": "Cucinato in {{reel}} min (tempo previsto: {{prevu}} min)",
+      "cuisineEn": "Cucinato in {{reel}} min",
+      "remplacerAide": "Ingrediente sostituibile: tocchi questo simbolo per scegliere un equivalente."
     }
   },
   "counts": {

@@ -3869,7 +3869,12 @@
       "pg_voirPlus_many": "さらに {{count}} 件表示（全 {{total}} 件）",
       "pg_zonesOk_many": "{{total}} 部位中 {{count}} 部位が目標内",
       "mp_prevAucun": "以前のプログラムはまだありません",
-      "wk_last_start_ajuster": "開始重量はあなたに合わせて計算されています。重すぎる場合は − と + で調整してください。"
+      "wk_last_start_ajuster": "開始重量はあなたに合わせて計算されています。重すぎる場合は − と + で調整してください。",
+      "pg_voirRecupMuscle": "この筋肉の回復を見る",
+      "mp_undoCmd_duree": "セッションを{{n}}分に設定しました",
+      "mp_undoCmd_materiel": "今日のセッションをこの器具に合わせました",
+      "mp_undoCmd_sans": "今週は休ませる筋肉",
+      "mp_undoCmd_plus": "優先する筋肉を追加しました"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -4208,7 +4213,9 @@
       "eauVide": "この期間に記録された水はありません。",
       "noterEau": "1杯を記録",
       "sommeilVide": "この期間に記録された睡眠はありません。",
-      "noterNuit": "睡眠を記録"
+      "noterNuit": "睡眠を記録",
+      "kcalVide": "この期間に記録された食事はありません。",
+      "noterRepas": "食事を記録する"
     },
     "demander": {
       "titre": "質問する",
@@ -4732,6 +4739,17 @@
       "rapideAide": "できれば月曜日から金曜日。週末は自由です。",
       "recomposerCourt": "1週間を組み直す",
       "rechercherRecette": "レシピを検索"
+    },
+    "fix4menus": {
+      "objectifs": "目標",
+      "goutsPlus": "ごほうびごはん・料理ジャンル・好きな味",
+      "rapideTitre": "平日：できれば手早く",
+      "rapideAide": "月曜から金曜は、この時間内のレシピが先に表示されます。週末は自由です。",
+      "tempsMaxTitre": "すべてのレシピ：最大調理時間",
+      "tempsMaxAide": "週末も含む厳密な上限：これより長いレシピは提案されません。",
+      "cuisineEnPrevu": "{{reel}}分で完成（予定時間：{{prevu}}分）",
+      "cuisineEn": "{{reel}}分で完成",
+      "remplacerAide": "置き換えできる材料：このマークをタップすると代わりの材料を選べます。"
     }
   },
   "counts": {

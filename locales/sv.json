@@ -3873,7 +3873,12 @@
       "pg_voirPlus_many": "Visa {{count}} till ({{total}} totalt)",
       "pg_zonesOk_many": "{{count}} av {{total}} muskler i zonen",
       "mp_prevAucun": "Inget tidigare program ännu",
-      "wk_last_start_ajuster": "Startvikt beräknad åt dig. För tungt? Justera med − och +."
+      "wk_last_start_ajuster": "Startvikt beräknad åt dig. För tungt? Justera med − och +.",
+      "pg_voirRecupMuscle": "Se återhämtningen för den här muskeln",
+      "mp_undoCmd_duree": "Passet inställt på {{n}} min",
+      "mp_undoCmd_materiel": "Dagens pass anpassat till den här utrustningen",
+      "mp_undoCmd_sans": "Muskler åsidosatta den här veckan",
+      "mp_undoCmd_plus": "Prioriterade muskler tillagda"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -4212,7 +4217,9 @@
       "eauVide": "Inget glas vatten noterat under perioden.",
       "noterEau": "Notera ett glas",
       "sommeilVide": "Ingen natt noterad under perioden.",
-      "noterNuit": "Notera min natt"
+      "noterNuit": "Notera min natt",
+      "kcalVide": "Inga måltider noterade under perioden.",
+      "noterRepas": "Notera en måltid"
     },
     "demander": {
       "titre": "Fråga",
@@ -4736,6 +4743,17 @@
       "rapideAide": "Måndag till fredag, helst. Helgen förblir fri.",
       "recomposerCourt": "Planera om veckan",
       "rechercherRecette": "Sök ett recept"
+    },
+    "fix4menus": {
+      "objectifs": "Era mål",
+      "goutsPlus": "Njutningsmåltider, kök och favoritsmaker",
+      "rapideTitre": "Vardagar: helst snabbt",
+      "rapideAide": "Måndag till fredag visas recept inom denna tid först. Helgen är fri.",
+      "tempsMaxTitre": "Alla recept: maxtid",
+      "tempsMaxAide": "Strikt gräns, även helger: inget längre recept föreslås.",
+      "cuisineEnPrevu": "Lagat på {{reel}} min (planerad tid: {{prevu}} min)",
+      "cuisineEn": "Lagat på {{reel}} min",
+      "remplacerAide": "Utbytbar ingrediens: tryck på symbolen för att välja ett alternativ."
     }
   },
   "counts": {
