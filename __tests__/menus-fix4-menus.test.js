@@ -7,6 +7,8 @@ import {
   prixParPersonneCase,
   clePrix,
   resetPrixCatalogue,
+  TRANCHE_MAX,
+  BUDGET_MS,
 } from '../lib/menus/prixCatalogue';
 import { setGenSource, resetGenSource } from '../lib/menus/genSource';
 import { getCatalog, getIngredients, resetMenusCache } from '../lib/menus/recipes';
@@ -87,6 +89,7 @@ describe('prix exacts du catalogue', () => {
       ingredients: ings,
       persons: 2,
       pantry: ['sel'],
+      now: () => 0,
       yieldFn: () => {
         pauses++;
         return Promise.resolve();
@@ -94,7 +97,8 @@ describe('prix exacts du catalogue', () => {
     });
     expect(prix).toBeInstanceOf(Float32Array);
     expect(prix.length).toBe(getCore().N);
-    expect(pauses).toBe(Math.floor(getCore().N / 1200));
+    // horloge figée : une pause toutes les TRANCHE_MAX cases, aucune après la dernière
+    expect(pauses).toBe(Math.ceil(getCore().N / TRANCHE_MAX) - 1);
     expect(prixCatalogueEnMemoire(ings, 2, ['sel'])).toBe(prix);
     expect(prixCatalogueEnMemoire(ings, 3, ['sel'])).toBe(null);
     expect(clePrix(2, ['b', 'a'])).toBe(clePrix(2, ['a', 'b']));
@@ -103,15 +107,44 @@ describe('prix exacts du catalogue', () => {
   test('annulé en cours : rien de mémorisé', async () => {
     getCatalog();
     const ings = getIngredients();
-    if (getCore().N <= 1200) return; // fixture trop petite pour une pause
+    if (getCore().N <= 1) return; // fixture trop petite pour une pause
     const prix = await calculerPrixCatalogue({
       ingredients: ings,
       persons: 2,
       pantry: [],
       yieldFn: () => Promise.resolve(),
       cancelled: () => true,
+      now: (() => {
+        let t = 0;
+        return () => (t += BUDGET_MS);
+      })(),
     });
     expect(prix).toBe(null);
     expect(prixCatalogueEnMemoire(ings, 2, [])).toBe(null);
+  });
+
+  test('tranche coupée par le temps : téléphone lent = pause après chaque case trop longue', async () => {
+    getCatalog();
+    const ings = getIngredients();
+    resetPrixCatalogue();
+    const N = getCore().N;
+    let t = 0;
+    let pauses = 0;
+    const prix = await calculerPrixCatalogue({
+      ingredients: ings,
+      persons: 4,
+      pantry: [],
+      now: () => (t += BUDGET_MS),
+      yieldFn: () => {
+        pauses++;
+        return Promise.resolve();
+      },
+    });
+    expect(prix.length).toBe(N);
+    expect(pauses).toBe(N - 1);
+    // mêmes prix qu'un calcul sans pause
+    resetPrixCatalogue();
+    const sansPause = await calculerPrixCatalogue({ ingredients: ings, persons: 4, pantry: [] });
+    expect(Array.from(prix)).toEqual(Array.from(sansPause));
   });
 });

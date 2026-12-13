@@ -18,6 +18,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  InteractionManager,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -449,14 +450,30 @@ export default function DiscoverScreen({
         : null)
     : null;
   const prixManquent = prixVoulu && !prixExacts;
+  // Pendant un recalcul (foyer ou placard changé), les derniers prix exacts restent utilisés : l'ordre ne
+  // repasse pas par l'arrondi au dixième puis ne saute pas une seconde fois.
+  const prixAffiches =
+    prixExacts || (prixVoulu && prixCalc && prixCalc.ingredients === ingredients ? prixCalc.prix : null);
+  // Tri « Prix » choisi avant le premier calcul : l'ordre précédent reste affiché jusqu'aux prix exacts,
+  // puis la liste passe une seule fois à l'ordre par prix (jamais d'ordre provisoire sur l'arrondi).
+  const [triAvant, setTriAvant] = useState(tri);
+  const triEffectif = tri === 'prix' && prixVoulu && !prixAffiches ? triAvant : tri;
+  useEffect(() => {
+    if (triEffectif !== triAvant) setTriAvant(triEffectif);
+  }, [triEffectif, triAvant]);
   useEffect(() => {
     if (!prixManquent) return undefined;
     let off = false;
+    let tache = null;
     calculerPrixCatalogue({
       ingredients,
       persons: persFoyer,
       pantry: pantryProfil,
-      yieldFn: () => new Promise((r) => setTimeout(r, 0)),
+      // chaque tranche attend la fin des gestes et animations en cours, puis laisse passer une image
+      yieldFn: () =>
+        new Promise((r) => {
+          tache = InteractionManager.runAfterInteractions(() => setTimeout(r, 0));
+        }),
       cancelled: () => off,
     })
       .then((prix) => {
@@ -465,6 +482,7 @@ export default function DiscoverScreen({
       .catch(() => {});
     return () => {
       off = true;
+      if (tache && typeof tache.cancel === 'function') tache.cancel();
     };
   }, [prixManquent, ingredients, persFoyer, pantryProfil]);
   const cols = useMemo(() => {
@@ -474,12 +492,12 @@ export default function DiscoverScreen({
         cost: catalog.column('cost'),
         time: catalog.column('time'),
         prot: catalog.column('prot'),
-        prix: prixExacts,
+        prix: prixAffiches,
       };
     } catch {
       return null;
     }
-  }, [useCat, catalog, prixExacts]);
+  }, [useCat, catalog, prixAffiches]);
   const coutRecette = m.costOf;
   const infoLegacy = useCallback(
     (r) => {
@@ -536,7 +554,7 @@ export default function DiscoverScreen({
         const refs = affinerResultats(
           r.refs,
           r.legacy,
-          { maxCost, maxKcal, minProtein, tri },
+          { maxCost, maxKcal, minProtein, tri: triEffectif },
           cols,
           infoLegacy
         );
@@ -549,7 +567,7 @@ export default function DiscoverScreen({
     const refs = affinerResultats(
       list.map((_, i) => -(i + 1)),
       list,
-      { maxCost, maxKcal, minProtein, tri },
+      { maxCost, maxKcal, minProtein, tri: triEffectif },
       null,
       infoLegacy
     );
@@ -568,7 +586,7 @@ export default function DiscoverScreen({
     maxCost,
     maxKcal,
     minProtein,
-    tri,
+    triEffectif,
     cols,
     infoLegacy,
     favFiltre,
