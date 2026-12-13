@@ -90,6 +90,17 @@ describe('réglages et notes de séance effacés', () => {
     expect(mockStore.has('MENUS_MUSCU_SEANCE')).toBe(false);
     expect(mockStore.has('MENUS_MUSCU_SEANCE:p2')).toBe(true);
   });
+
+  test('personne retirée du foyer (saveProfile) : ses réglages de séance seulement', async () => {
+    await saveProfile({ members: [MOI, LUI] });
+    mockStore.set('MENUS_MUSCU_SEANCE', REGLAGES);
+    mockStore.set('MENUS_MUSCU_SEANCE:p2', REGLAGES);
+    await saveProfile({ members: [MOI, LUI] });
+    expect(mockStore.has('MENUS_MUSCU_SEANCE:p2')).toBe(true);
+    await saveProfile({ members: [MOI] });
+    expect(mockStore.has('MENUS_MUSCU_SEANCE:p2')).toBe(false);
+    expect(mockStore.has('MENUS_MUSCU_SEANCE')).toBe(true);
+  });
 });
 
 describe('archives annuelles du journal', () => {
