@@ -110,7 +110,7 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
   );
 });
 
-export default function ProgressPanel({ suivi: sp } = {}) {
+export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
   const {
     t,
     log: logCtx,
@@ -294,7 +294,12 @@ export default function ProgressPanel({ suivi: sp } = {}) {
       {sp && sp.suivi ? (
         <>
           <Text style={s.sectionLabel}>{t('suivi.tableau')}</Text>
-          <GraphiquesSuivi m={sp.m} suivi={sp.suivi} ext={extMuscu} />
+          <GraphiquesSuivi
+            m={sp.m}
+            suivi={sp.suivi}
+            ext={extMuscu}
+            onAjouter={lecture ? undefined : onOuvrirAujourdhui}
+          />
         </>
       ) : null}
 
@@ -415,10 +420,8 @@ export default function ProgressPanel({ suivi: sp } = {}) {
         </Card>
       ) : null}
 
-      {/* Journal vide : l'import est proposé plus haut, le partage du programme reste ici. */}
-      {hasLog || program ? (
-        <Outils onImporter={hasLog ? () => setImportOpen(true) : null} />
-      ) : null}
+      {/* Import Strong / Hevy toujours ici (aussi proposé plus haut quand le journal est vide), avec le partage. */}
+      {hasLog || program ? <Outils onImporter={() => setImportOpen(true)} /> : null}
 
       <Sheet
         visible={!!opened}

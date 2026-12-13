@@ -407,7 +407,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               suiviJour={suiviJour}
             />
           ) : null}
-          {tab === 'progres' ? <ProgresDiffere suivi={suiviPartage} /> : null}
+          {tab === 'progres' ? (
+            <ProgresDiffere suivi={suiviPartage} onOuvrirAujourdhui={() => openTab('aujourdhui')} />
+          ) : null}
         </View>
       </ScrollView>
       {/* Séance sur mesure : le champ et ses suggestions dans une feuille (glisser vers le bas la ferme). */}
