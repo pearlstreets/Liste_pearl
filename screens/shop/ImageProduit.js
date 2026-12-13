@@ -4,7 +4,8 @@
 //  - VignetteProduit : même rendu que ProductImage, repli pastille emoji
 //    (ProductThumb), pour les cartes de suggestion et les Rayons.
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View } from 'react-native';
+import ImageCache from '../../components/ui/ImageCache';
 import { Ionicons } from '../../components/ui/IoniconsSens';
 import { THEME } from '../../components/commun/theme';
 import { ProductThumb } from '../../components/commun/ProductImage';
@@ -32,7 +33,7 @@ export const ImageProduit = React.memo(function ImageProduit({
   const [enEchec, surErreur] = useEchecImage(uri);
   if (imageAffichable(uri) && !enEchec) {
     // image-taille-ok: style imposé par l'appelant, toujours avec width et height (vignette 56, photo 100 %)
-    return <Image source={{ uri }} style={style} resizeMode={resizeMode} onError={surErreur} />;
+    return <ImageCache source={{ uri }} style={style} resizeMode={resizeMode} onError={surErreur} />;
   }
   return (
     <View style={[style, st.repli]}>
@@ -45,7 +46,7 @@ export const VignetteProduit = React.memo(function VignetteProduit({ uri, name, 
   const [enEchec, surErreur] = useEchecImage(uri);
   if (imageAffichable(uri) && !enEchec) {
     return (
-      <Image
+      <ImageCache
         source={{ uri }}
         style={{
           width: size,

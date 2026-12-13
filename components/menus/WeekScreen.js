@@ -9,6 +9,7 @@ import {
   useWindowDimensions,
   Alert,
   Share,
+  Linking,
   BackHandler,
 } from 'react-native';
 import { readMyLists, pendingLines } from '../../lib/menus/listBridge';
@@ -55,6 +56,11 @@ import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useTranslation } from 'react-i18next';
+import { loadMuscu } from '../../lib/menus/storage';
+import { heuresDesCreneaux, evenementsSemaine } from '../../lib/menus/calendrierSemaine';
+import { calendrierDisponible, ajouterSemaineAuCalendrier } from '../../lib/natif/calendrier';
 import { DejaChezVousCarte, DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
 import { testeurFrigo, resumeCourses, alimentsUtilises, clesChezVous } from '../../lib/menus/dejaChezVous';
 import DuelCarte from './gouts/DuelCarte';
@@ -78,6 +84,7 @@ export function menuSemaineCles(dispo = {}) {
   if (d.plan && d.shop) out.push('shop');
   if (d.plan && d.buy) out.push('buy');
   if (d.plan && d.share) out.push('share');
+  if (d.plan && d.calendar) out.push('calendar');
   if (d.shared) out.push('shared');
   if (d.antigaspi) out.push('antigaspi');
   out.push('settings');
@@ -251,6 +258,9 @@ export default function WeekScreen({
     if (!plan || !Array.isArray(pearlShops) || !pearlShops.length) return 0;
     return promosReperees(choisirPourAchat(m.activeLines || [], pearlShops));
   }, [plan, pearlShops, m.activeLines]);
+  const { t: tn } = useTranslation();
+  const calendrierPossible = calendrierDisponible();
+  const [calBusy, setCalBusy] = useState(false);
   const [swapKey, setSwapKey] = useState(null);
   // « Ce soir » : feuille « Envie d'autre chose ? » ouverte.
   const [ceSoirOpen, setCeSoirOpen] = useState(false);
@@ -764,6 +774,8 @@ export default function WeekScreen({
   const hasMealsMenu = !!plan && plan.meals.some((x) => x && (x.recipeId || x.free));
   const canBuy = hasMealsMenu && Array.isArray(m.activeLines) && m.activeLines.length > 0;
   const shareRef = useRef(null);
+  // « Ajouter à mon calendrier » (1.0.18) : défini plus bas, appelé par la même voie que le partage.
+  const calendrierRef = useRef(null);
   const menuDefs = {
     month: { icon: 'calendar-outline', label: t('month.view'), onPress: onOpenMonth },
     batch: { icon: 'layers-outline', label: t(m.batch ? 'batch.resumeOpen' : 'batch.open'), onPress: onOpenBatch },
@@ -775,6 +787,11 @@ export default function WeekScreen({
       onPress: acheter,
     },
     share: { icon: 'share-outline', label: t('viral.shareWeek'), onPress: () => shareRef.current && shareRef.current() },
+    calendar: {
+      icon: 'calendar-number-outline',
+      label: calBusy ? tn('natif.calendrierEnCours') : tn('natif.calendrierAjouter'),
+      onPress: () => calendrierRef.current && calendrierRef.current(),
+    },
     shared: { icon: 'people-outline', label: t('week.sharedLink'), onPress: onOpenShared },
     antigaspi: {
       icon: 'hourglass-outline',
@@ -794,6 +811,7 @@ export default function WeekScreen({
     shop: !!onOpenShop,
     buy: canBuy,
     share: hasMealsMenu,
+    calendar: hasMealsMenu && calendrierPossible,
     shared: !!onOpenShared,
     antigaspi: Array.isArray(m.fridge) && m.fridge.length > 0,
   }).map((k) => ({ key: k, ...menuDefs[k] }));
@@ -1075,6 +1093,41 @@ export default function WeekScreen({
       actions: menuRepasCles({ side: sideOk, gouts: !recipe.custom }).map((k) => ({ key: k, ...defs[k] })),
     };
   })();
+
+  // « Ajouter à mon calendrier » : un événement par repas aux heures des créneaux (journée type de la
+  // fiche Muscu, sinon 8 h, 12 h 30, 19 h 30), dans le calendrier « Pearl List » ; refait = mis à jour.
+  const ajouterAuCalendrier = async () => {
+    if (calBusy) return;
+    const titreAlerte = tn('natif.calendrierTitre');
+    let fiche = null;
+    try {
+      fiche = await loadMuscu();
+    } catch {}
+    const moments = { matin: tn('natif.repasMatin'), midi: tn('natif.repasMidi'), soir: tn('natif.repasSoir') };
+    const evenements = evenementsSemaine({
+      plan,
+      heures: heuresDesCreneaux(fiche),
+      titreDe: (meal) => {
+        const plat = meal.free ? tn('natif.repasLibre') : meal.recipeId ? texts.recipeTitle(meal.recipeId) : '';
+        return plat ? { titre: tn('natif.titreEvenement', { moment: moments[meal.slot], plat }), notes: 'Pearl List' } : null;
+      },
+    });
+    if (!evenements.length) {
+      Alert.alert(titreAlerte, tn('natif.calendrierRien'));
+      return;
+    }
+    setCalBusy(true);
+    const r = await ajouterSemaineAuCalendrier({ evenements, weekStart: plan.weekStart, stockage: AsyncStorage });
+    setCalBusy(false);
+    if (r.statut === 'ok') Alert.alert(titreAlerte, tn('natif.calendrierOk'));
+    else if (r.statut === 'refus')
+      Alert.alert(titreAlerte, tn('natif.calendrierRefus'), [
+        { text: tn('natif.annuler'), style: 'cancel' },
+        { text: tn('natif.reglages'), onPress: () => Linking.openSettings().catch(() => {}) },
+      ]);
+    else Alert.alert(titreAlerte, tn('natif.calendrierErreur'));
+  };
+  calendrierRef.current = ajouterAuCalendrier;
 
   const renderMeal = (meal) => {
     if (!meal) return null;

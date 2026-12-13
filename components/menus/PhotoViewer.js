@@ -12,6 +12,7 @@ import {
   StyleSheet,
   useWindowDimensions,
 } from 'react-native';
+import ImageCache from '../ui/ImageCache';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../ui/IoniconsSens';
 import { containRect, shouldDismissSwipe } from '../../lib/menus/photoUrls';
@@ -115,7 +116,7 @@ const PhotoViewer = memo(function PhotoViewer({ source, visible, onClose }) {
                 height: rect.height,
               }}
             >
-              <Image
+              <ImageCache
                 source={source}
                 resizeMode="contain"
                 style={{ width: rect.width, height: rect.height }}

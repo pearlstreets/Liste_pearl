@@ -3,6 +3,9 @@ import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, 
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState } from 'react-native';
+import { leger, selection } from "../../lib/natif/haptique";
+// Coche d'un article : tapotement léger ; décoche : retour de sélection.
+const vibrerCoche = (dejaBarre) => (dejaBarre ? selection() : leger());
 import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
@@ -40,6 +43,16 @@ import { creerStyles } from '../../components/ui/apparence';
 import { useCurrency } from '../../components/commun/devise';
 import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '../shop/rayons/useRayons';
 import LigneGlissable from './LigneGlissable';
+import { ecouterReseau } from '../../lib/natif/reseau';
+import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
+import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
+import { cameraDisponible } from '../../lib/natif/camera';
+import { dicteeDisponible } from '../../lib/natif/dictee';
+import { produitDepuisCode } from '../../lib/codeBarres';
+import { articlesDictes } from '../../lib/dicteeTexte';
+import { peekShops, hydrateShops } from '../../lib/shopsCache';
+import { prendrePartage, onPartage, partageEnAttente } from '../../lib/partageEntrant';
+import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
@@ -293,10 +306,13 @@ export default function ListScreen() {
     return () => setEcranVisible(false);
   }, []));
   const opsPartageEnCoursRef = React.useRef(0);
+  // Opérations de listes reçues gardées hors connexion (lib/fileEnvois.js) : tant qu'il en reste, les
+  // nouvelles passent derrière elles (ordre gardé) et l'affichage immédiat n'est pas écrasé.
+  const opsEnAttenteRef = React.useRef(false);
   const rafraichirPartages = React.useCallback(async () => {
     try {
       const res = await getSharedWithMe();
-      if (opsPartageEnCoursRef.current > 0) return;
+      if (opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current) return;
       if (res && res.status) {
         const lists = res.data?.lists || [];
         setSharedLists(prev => (JSON.stringify(prev) === JSON.stringify(lists) ? prev : lists));
@@ -380,6 +396,18 @@ export default function ListScreen() {
   // (pas à chaque relecture des 15 s), « Hors ligne » si le serveur ne répond pas.
   const synchroEnCoursRef = React.useRef(false);
   const synchroARefaireRef = React.useRef(false);
+  // Envoi de « Ma liste » impossible (hors connexion) : noté, puis relancé au retour du réseau.
+  const synchroEnAttenteRef = React.useRef(false);
+  // Toujours réécrit : le rejeu de la file efface le drapeau avant sa synchro, un échec doit le reposer.
+  const noterSynchroEnAttente = () => {
+    synchroEnAttenteRef.current = true;
+    marquerSynchroMaListe(true).catch(() => {});
+  };
+  const effacerSynchroEnAttente = () => {
+    if (!synchroEnAttenteRef.current) return;
+    synchroEnAttenteRef.current = false;
+    marquerSynchroMaListe(false).catch(() => {});
+  };
   const synchroniserMaListe = React.useCallback(async () => {
     if (!hydrated.current || activeListIdRef.current !== DEFAULT_LIST_ID || !serveurLuRef.current) return;
     if (synchroEnCoursRef.current) { synchroARefaireRef.current = true; return; }
@@ -391,7 +419,7 @@ export default function ListScreen() {
       const instantane = itemsRef.current;
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items)) ? r.data.items : null;
-      if (!srv) { setEtatSynchro('erreur'); return; } // serveur illisible ou injoignable : rien n'est envoyé
+      if (!srv) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; } // serveur illisible ou injoignable : rien n'est envoyé, refait au retour du réseau
       // Liste modifiée ou changée pendant la lecture : refaite juste après.
       if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
       if (itemsRef.current !== instantane) { synchroARefaireRef.current = true; return; }
@@ -408,15 +436,16 @@ export default function ListScreen() {
       }
       await saveSyncBase(fusion);
       setEtatSynchro('ok');
+      effacerSynchroEnAttente();
       appliquerFusion(instantane, fusion);
-    } catch { setEtatSynchro('erreur'); } finally {
+    } catch { setEtatSynchro('erreur'); noterSynchroEnAttente(); } finally {
       synchroEnCoursRef.current = false;
       if (synchroARefaireRef.current) {
         synchroARefaireRef.current = false;
         setTimeout(() => { synchroRef.current(); }, 300);
       }
     }
-  }, [appliquerFusion]);
+  }, [appliquerFusion]); // eslint-disable-line react-hooks/exhaustive-deps
   const synchroRef = React.useRef(synchroniserMaListe);
   synchroRef.current = synchroniserMaListe;
   // Connecté : première lecture de « Ma liste » du serveur. La liste de l'appareil et celle
@@ -433,7 +462,7 @@ export default function ListScreen() {
       const r = await getMyList();
       const srv = (r && r.status !== false && r.data && Array.isArray(r.data.items))
         ? r.data.items.filter(it => it && typeof it === 'object' && !Array.isArray(it)) : null;
-      if (!srv) { setEtatSynchro('erreur'); return; } // serveur injoignable : pas d'envoi (la liste du compte est gardée)
+      if (!srv) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; } // serveur injoignable : pas d'envoi (la liste du compte est gardée), refait au retour du réseau
       // Relue après la réponse : un ajout fait pendant la lecture est pris en compte.
       const encore = await loadListItems(DEFAULT_LIST_ID, act);
       if (!encore.ok) return;
@@ -461,8 +490,9 @@ export default function ListScreen() {
       await saveSyncBase(fusion);
       serveurLuRef.current = true;
       setEtatSynchro('ok');
-    } catch {}
-  }, []);
+      effacerSynchroEnAttente();
+    } catch { noterSynchroEnAttente(); }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Une écriture venue d'ailleurs (onglet Menus) recharge la liste active depuis le stockage.
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener('LISTS_UPDATED', async () => {
@@ -655,6 +685,55 @@ export default function ListScreen() {
     if (dernier && dernier.name) aMontrerRef.current = { nom: nomNormalise(dernier.name), n: 0 };
     noterHistorique(ajouts.map(a => a.name));
   };
+
+  // --- Code-barres (expo-camera), dictée (expo-speech-recognition), texte partagé vers l'app ---
+  // Modules natifs par lib/natif : sur un binaire qui ne les a pas, boutons cachés et rien ne se passe.
+  // La dictée elle-même (micro, texte entendu dans le champ) vit dans EnteteListe.
+  const scanCodePossible = cameraDisponible();
+  const dicteePossible = dicteeDisponible();
+  const [scanCodeOuvert, setScanCodeOuvert] = useState(false);
+  const ajouterArticlesRef = React.useRef(ajouterArticles);
+  ajouterArticlesRef.current = ajouterArticles;
+  // Produit reconnu : catalogue des boutiques en cache, sinon Open Food Facts, sinon saisie du nom.
+  const surCodeBarres = async (code) => {
+    let boutiques = peekShops('product_purchase');
+    if (!boutiques) boutiques = await hydrateShops('product_purchase');
+    const r = await produitDepuisCode(code, { boutiques, lang: langueListe });
+    setScanCodeOuvert(false);
+    if (r && r.nom) {
+      ajouterArticlesRef.current([{ name: r.nom, qty: 1, unit: 'u' }]);
+      return;
+    }
+    alerteApresFenetre(t('natif.scannerInconnuTitre'), t('natif.scannerInconnuMsg'), [
+      { text: t('natif.annuler'), style: 'cancel' },
+      { text: t('natif.scannerSaisir'), onPress: () => { try { enteteInputRef.current?.focus(); } catch {} } },
+    ]);
+  };
+  // Fin de dictée : le texte entendu devient des articles (parseMulti).
+  const surDicteeFinie = React.useCallback((dit) => {
+    if (!dit || !dit.trim()) return;
+    const ajouts = articlesDictes(dit, langueListe);
+    if (ajouts.length > 0) ajouterArticlesRef.current(ajouts);
+    else Alert.alert(t('natif.dicter'), t('natif.dicteeRien'));
+  }, [langueListe, t]);
+  // Texte partagé vers Pearl List depuis une autre app : ajouté à la liste, une fois la liste lue.
+  // Liste reçue en lecture seule à l'écran : le texte reste en attente et Ma liste s'affiche, qui le reçoit.
+  const peutAjouterPartage = !readOnly || partageEditable;
+  useEffect(() => {
+    if (!listeLue) return undefined;
+    const prendre = () => {
+      if (!peutAjouterPartage) {
+        if (partageEnAttente('liste')) setViewingShareId(null);
+        return;
+      }
+      const d = prendrePartage('liste');
+      if (!d || !d.texte) return;
+      const ajouts = parseMulti(d.texte);
+      if (ajouts.length > 0) ajouterArticlesRef.current(ajouts);
+    };
+    prendre();
+    return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
+  }, [listeLue, peutAjouterPartage]);
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
   // les articles déjà tapés avant la virgule restent dans le champ (texte rendu à l'en-tête).
   const choisirPuce = (p, texte) => {
@@ -724,6 +803,8 @@ export default function ListScreen() {
   // pour préparer l'onglet Produits).
   // `crossedAt` : l'état barré le plus récent gagne lors d'une fusion de conflit (409).
   const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)), []);
+  // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
+  const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed)); toggleCrossed(id); }, [toggleCrossed]);
 
   const toggleSelectAll = () => {
     setSelection(toutCoche ? new Set() : new Set(activeItems.map(it => it.id)));
@@ -772,9 +853,16 @@ export default function ListScreen() {
     const lot = ops.slice(0, MAX_OPS);
     const majListe = (fn) => setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? fn(x) : x)));
     majListe(x => ({ ...x, items: appliquerOps(x.items, lot) }));
+    // Des opérations attendent déjà le réseau : celle-ci passe derrière elles, dans l'ordre.
+    if (opsEnAttenteRef.current) {
+      await mettreOpsEnAttente(liste.owner.id, lot);
+      rejouerEnvois(false);
+      return;
+    }
     opsPartageEnCoursRef.current += 1;
     let ok = false;
     let refus = false;
+    let horsLigne = false;
     try {
       const r = await editSharedList(liste.owner.id, lot);
       const d = r && r.data && r.data.data;
@@ -782,11 +870,38 @@ export default function ListScreen() {
         ok = true;
         majListe(x => ({ ...x, items: d.items, version: typeof d.version === 'number' ? d.version : x.version }));
       } else if (r && r.status === 403) refus = true;
-    } catch {}
+    } catch {
+      // Pas de réponse (hors connexion) : l'opération est gardée et renvoyée au retour du réseau.
+      horsLigne = true;
+      opsEnAttenteRef.current = true;
+      await mettreOpsEnAttente(liste.owner.id, lot);
+    }
     opsPartageEnCoursRef.current -= 1;
     if (refus) Alert.alert(t('listeAvancee.partageRefuse'));
-    if (!ok) rafraichirPartages();
+    if (!ok && !horsLigne) rafraichirPartages();
   };
+  // Rejoue la file d'envois (opérations de listes reçues, puis synchro de « Ma liste » si elle attend).
+  const rejouerEnvois = React.useCallback((avecSynchro = true) => {
+    rejouerFile({
+      envoyerOps: editSharedList,
+      synchroniser: avecSynchro ? () => (serveurLuRef.current ? synchroRef.current() : reprendreMaListe()) : undefined,
+    }).then((r) => {
+      opsEnAttenteRef.current = r.restants > 0;
+      if (r.envoyes > 0 || r.abandonnes > 0) rafraichirPartages();
+    }).catch(() => {});
+  }, [rafraichirPartages, reprendreMaListe]);
+  const rejouerEnvoisRef = React.useRef(rejouerEnvois);
+  rejouerEnvoisRef.current = rejouerEnvois;
+  // Retour du réseau : la file est rejouée. Au montage aussi (envois restés d'une session hors ligne).
+  useEffect(() => {
+    lireFile().then((f) => {
+      opsEnAttenteRef.current = f.lots.length > 0;
+      synchroEnAttenteRef.current = f.maListe;
+      // « Ma liste » est relue et envoyée par le chargement de l'écran (reprendreMaListe) : ici, les opérations seulement.
+      if (f.lots.length > 0) rejouerEnvoisRef.current(false);
+    }).catch(() => {});
+    return ecouterReseau((connecte) => { if (connecte) rejouerEnvoisRef.current(); });
+  }, []);
   // Quantité d'une liste reçue : affichée tout de suite, envoyée 400 ms après le dernier appui.
   const qtePartageRef = React.useRef(new Map());
   const changerQtePartage = (item, qty) => {
@@ -1206,7 +1321,7 @@ export default function ListScreen() {
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
           <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
             t={t} tMenus={tMenus} optsPaquet={optsPaquet}
-            onToggleCrossed={(id, it) => basculerPartage(it)} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
+            onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed); basculerPartage(it); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
       );
     }
@@ -1215,7 +1330,7 @@ export default function ListScreen() {
         onCocher={() => toggleCrossed(item.id)} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
         <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
           t={t} tMenus={tMenus} optsPaquet={optsPaquet}
-          onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={toggleCrossed} onQte={changerQteLigne} />
+          onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />
       </LigneGlissable>
     );
   };
@@ -1278,6 +1393,8 @@ export default function ListScreen() {
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={lancerScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
+      dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
+      onScanCode={scanCodePossible ? () => setScanCodeOuvert(true) : undefined}
       peutAjouter={peutAjouter} libellePartage={partageEditable ? t('listeAvancee.partageModifiable') : null}
       suggestionsPour={suggestionsPour} onChoisirPuce={choisirPuce} titreHabituels={t('listeAvancee.habituels')}
       libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
@@ -1459,6 +1576,10 @@ export default function ListScreen() {
             <Text style={lstyles.toastAnnulerBtnTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
           </TouchableOpacity>
         </View>
+      )}
+
+      {scanCodePossible && (
+        <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} />
       )}
 
       {/* Fenêtre unique de Ma Liste : une feuille à la fois. */}

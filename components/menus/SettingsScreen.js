@@ -10,6 +10,7 @@ import RemindersSection from './RemindersSection';
 import { askResetAll } from './Sheets';
 import PrivacySection from './PrivacySection';
 import InviteSection from './InviteSection';
+import SanteSection from './SanteSection';
 import ReinitPersonnes from './personnes/ReinitPersonne';
 import { useMenus } from './MenusContext';
 import { loadMenusSyncStatus, onMenusSyncStatus } from '../../services/menusSync';
@@ -207,7 +208,13 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
           </View>
         </>
       );
-    if (rubrique === 'rappels') return <RemindersSection />;
+    if (rubrique === 'rappels')
+      return (
+        <>
+          <RemindersSection />
+          <SanteSection />
+        </>
+      );
     if (rubrique === 'proches')
       return (
         <>

@@ -1,5 +1,5 @@
 // Fenêtre « Ajouter un repas » : choix dans les recettes existantes (recherche) ou saisie rapide des kcal.
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   Modal,
   Animated,
@@ -21,6 +21,12 @@ import { C, Bouton, Segments, SERIF, TAILLES } from './kit';
 import { RAYON, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { useTranslation } from 'react-i18next';
+import ScannerCodeBarres from '../../natif/ScannerCodeBarres';
+import { cameraDisponible } from '../../../lib/natif/camera';
+import { alerteApresFenetre } from '../../../lib/natif/alerteApresFenetre';
+import { produitDepuisCode } from '../../../lib/codeBarres';
+import { peekShops } from '../../../lib/shopsCache';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 const LIMITE = 30;
@@ -69,6 +75,12 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
   const [titre, setTitre] = useState('');
   const [kcal, setKcal] = useState('');
   const [prot, setProt] = useState('');
+  // Scan d'un produit : nom et valeurs pour 100 g lus sur Open Food Facts (sinon nom du catalogue).
+  const { t: tn, i18n } = useTranslation();
+  const [scanOuvert, setScanOuvert] = useState(false);
+  const [noteScan, setNoteScan] = useState(null);
+  const champTitre = useRef(null);
+  const scanPossible = cameraDisponible();
 
   const resultats = useMemo(() => (mode === 'recette' ? chercher(m, q) : []), [m, q, mode]);
 
@@ -77,6 +89,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
     setTitre('');
     setKcal('');
     setProt('');
+    setNoteScan(null);
     onClose();
   };
   // Toucher la poignée du haut ou glisser la fenêtre vers le bas la ferme (même geste partout).
@@ -86,6 +99,26 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
   // dans une Modal. iOS : la feuille (pageSheet) garde la zone sûre native, juste sous son bord.
   const insets = useSafeAreaInsets();
   const android = Platform.OS === 'android';
+
+  const surCode = async (code) => {
+    const r = await produitDepuisCode(code, {
+      boutiques: peekShops('product_purchase'),
+      lang: (i18n && i18n.language) || m.lang,
+      avecNutrition: true,
+    });
+    setScanOuvert(false);
+    if (!r || !r.nom) {
+      alerteApresFenetre(tn('natif.scannerInconnuTitre'), tn('natif.scannerInconnuMsg'), [
+        { text: tn('natif.annuler'), style: 'cancel' },
+        { text: tn('natif.scannerSaisir'), onPress: () => champTitre.current && champTitre.current.focus() },
+      ]);
+      return;
+    }
+    setTitre(r.nom);
+    setKcal(r.kcal100 ? String(r.kcal100) : '');
+    setProt(r.prot100 !== null && r.prot100 !== undefined ? String(r.prot100).replace('.', ',') : '');
+    setNoteScan(r.kcal100 ? tn('natif.scanRepasPour100') : tn('natif.scanRepasSansKcal'));
+  };
 
   const choisir = (r) => {
     onAjouter(
@@ -206,8 +239,20 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
               </View>
             ) : (
               <View style={{ paddingHorizontal: TAILLES.marge }}>
+                {scanPossible ? (
+                  <Bouton
+                    blanc
+                    petit
+                    icone="barcode-outline"
+                    label={tn('natif.scanRepas')}
+                    onPress={() => setScanOuvert(true)}
+                    style={{ marginBottom: ESPACE.s }}
+                  />
+                ) : null}
+                {noteScan ? <TexteEquilibre style={s.note}>{noteScan}</TexteEquilibre> : null}
                 <Text style={s.label}>{t('suivi.nomRepas')}</Text>
                 <TextInput
+                  ref={champTitre}
                   value={titre}
                   onChangeText={setTitre}
                   placeholder={t('suivi.repasLibre')}
@@ -249,6 +294,9 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
           </KeyboardAvoidingView>
         </Animated.View>
       </SafeAreaView>
+      {scanPossible ? (
+        <ScannerCodeBarres visible={scanOuvert} onClose={() => setScanOuvert(false)} onCode={surCode} />
+      ) : null}
     </Modal>
   );
 }
@@ -297,6 +345,7 @@ const s = creerStyles(() => ({
   ligneTitre: { fontSize: 16, color: C.ink, fontWeight: '600' },
   ligneSous: { fontSize: 13, color: C.muted, marginTop: 3 },
   label: { fontSize: 13, color: C.muted, marginBottom: ESPACE.s, marginTop: ESPACE.s },
+  note: { fontSize: 13, color: C.muted, marginTop: ESPACE.xs },
   champ: {
     height: TAILLES.champ,
     backgroundColor: C.card,

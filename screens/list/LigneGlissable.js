@@ -9,6 +9,7 @@ import { Ionicons } from '../../components/ui/IoniconsSens';
 import { MARCHE, TAILLES, RAYON, TYPO } from '../../components/ui/marche';
 import { THEME } from '../../components/commun/theme';
 import { creerStyles } from '../../components/ui/apparence';
+import { leger, selection } from '../../lib/natif/haptique';
 
 export default function LigneGlissable({
   enabled = true,
@@ -60,7 +61,14 @@ export default function LigneGlissable({
       onSwipeableOpen={(direction) => {
         if (ref.current) ref.current.close();
         // 'right' : la ligne est partie vers la droite (actions de gauche montrées).
-        if (direction === 'right') onCocher && onCocher();
+        if (direction === 'right') {
+          if (onCocher) {
+            // Coche : tapotement léger ; décoche : retour de sélection.
+            if (barre) selection();
+            else leger();
+            onCocher();
+          }
+        }
         else onSupprimer && onSupprimer();
       }}
     >

@@ -1,7 +1,8 @@
 import React from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text } from "react-native";
 import { getProductImage } from "../../lib/productImages";
 import { THEME } from "./theme";
+import ImageCache from "../ui/ImageCache";
 
 export const ProductThumb = ({ name, size = 44 }) => {
   const img = getProductImage(name);
@@ -21,7 +22,7 @@ export const ProductImage = ({ uri, name, size = 44 }) => {
   const ok = uri && typeof uri === 'string' && (/^https?:\/\//i.test(uri) || uri.startsWith('data:'));
   if (ok) {
     return (
-      <Image
+      <ImageCache
         source={{ uri }}
         style={{ width: size, height: size, flexShrink: 0, borderRadius: 12, backgroundColor: THEME.subtle }}
         resizeMode="cover"

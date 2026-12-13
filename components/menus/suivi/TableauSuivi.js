@@ -1,5 +1,6 @@
 // Graphiques du suivi (volet Progrès de Muscu) : vues Jour / Semaine / Mois / Année, petits graphiques (poids,
-// kcal mangées et objectif, séances, eau, sommeil). L'ancien écran plein écran « Tableau de suivi » est retiré
+// kcal mangées et objectif, séances, eau, sommeil ; FC au repos, séances montre, masse grasse, distance si la
+// santé connectée en donne). L'ancien écran plein écran « Tableau de suivi » est retiré
 // (doublon du volet Progrès, qui monte aussi « Avant / après »). Calculs purs : lib/menus/suivi.js.
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
@@ -75,7 +76,7 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
     [menus.recipeById]
   );
   const opts = useMemo(
-    () => ({ muscu: ex.muscu, log: ex.log, plan: menus.plan, recetteDe }),
+    () => ({ muscu: ex.muscu, log: ex.log, sante: ex.sante, plan: menus.plan, recetteDe }),
     [ex, menus.plan, recetteDe]
   );
 
@@ -127,6 +128,11 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
   const ctxJour = useMemo(() => contexteJour(sv, today, opts), [sv, today, opts]);
   const totJour = totauxJour(ctxJour.jour);
   const dernierPoidsVu = [...poids.courbe].reverse().find((v) => Number.isFinite(v));
+  // Santé connectée : blocs montrés seulement quand la période a des valeurs.
+  const aDes = (k) => serie.some((x) => Number(x[k]) > 0);
+  const minutesMontre = serie.reduce((n, x) => n + (x.minutesMontre || 0), 0);
+  const derniereGraisse = [...serie].reverse().map((x) => x.masseGrasse).find((v) => Number.isFinite(v));
+  const jourMontre = ctxJour.jour.seancesMontre;
 
   return (
     <View style={style}>
@@ -165,6 +171,23 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                 ? t('suivi.heuresN', { n: fmt(ctxJour.jour.sommeilH, lang) })
                 : '-',
             ],
+            ...[
+              ctxJour.jour.fcRepos !== undefined
+                ? ['fcRepos', t('suivi.bpm', { n: ctxJour.jour.fcRepos })]
+                : null,
+              jourMontre
+                ? [
+                    'seancesMontre',
+                    `${t('suivi.seancesN', { count: jourMontre.nombre, n: jourMontre.nombre })}, ${t('suivi.minN', { n: jourMontre.minutes })}`,
+                  ]
+                : null,
+              ctxJour.jour.masseGrasse !== undefined
+                ? ['masseGrasse', t('suivi.pourcent', { n: fmt(ctxJour.jour.masseGrasse, lang) })]
+                : null,
+              ctxJour.jour.distanceKm !== undefined
+                ? ['distance', t('suivi.km', { n: fmt(ctxJour.jour.distanceKm, lang) })]
+                : null,
+            ].filter(Boolean),
           ].map(([k, v]) => (
             <View key={k} style={s.ligneJour}>
               <Text style={s.ligneNom} numberOfLines={1}>
@@ -275,6 +298,53 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
               />
             )}
           </Bloc>
+          {aDes('fcRepos') ? (
+            <Bloc
+              titre={t('suivi.g_fcRepos')}
+              valeur={t('suivi.moyenneBpm', { n: fmt(moyenne('fcRepos'), lang, 0) })}
+            >
+              <Barres
+                valeurs={serie.map((x) => ({ cle: x.cle, v: x.fcRepos }))}
+                etiquettes={etiquettes}
+                hauteur={70}
+                couleur={C.muted}
+              />
+            </Bloc>
+          ) : null}
+          {minutesMontre > 0 ? (
+            <Bloc titre={t('suivi.g_seancesMontre')} valeur={t('suivi.minN', { n: minutesMontre })}>
+              <Barres
+                valeurs={serie.map((x) => ({ cle: x.cle, v: x.minutesMontre }))}
+                etiquettes={etiquettes}
+                hauteur={60}
+              />
+            </Bloc>
+          ) : null}
+          {aDes('masseGrasse') ? (
+            <Bloc
+              titre={t('suivi.g_masseGrasse')}
+              valeur={
+                Number.isFinite(derniereGraisse)
+                  ? t('suivi.pourcent', { n: fmt(derniereGraisse, lang) })
+                  : null
+              }
+            >
+              <Courbe points={serie.map((x) => x.masseGrasse)} />
+            </Bloc>
+          ) : null}
+          {aDes('distance') ? (
+            <Bloc
+              titre={t('suivi.g_distance')}
+              valeur={t('suivi.moyenneKm', { n: fmt(moyenne('distance'), lang) })}
+            >
+              <Barres
+                valeurs={serie.map((x) => ({ cle: x.cle, v: x.distance }))}
+                etiquettes={etiquettes}
+                hauteur={70}
+                couleur={C.muted}
+              />
+            </Bloc>
+          ) : null}
         </>
       )}
     </View>
@@ -282,7 +352,7 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
 }
 
 const SUIVI_VIDE = defaultSuivi();
-const EXT_VIDE = { muscu: null, log: [] };
+const EXT_VIDE = { muscu: null, log: [], sante: {} };
 
 const s = creerStyles(() => ({
   blocTete: { flexDirection: 'row', alignItems: 'baseline' },

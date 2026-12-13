@@ -5,7 +5,8 @@
 // Infos réelles (minimum, modes) : /users/company/<id>/details, lues au plus
 // 4 à la fois et gardées 5 minutes (lireInfosBoutiqueMemo, useInfosCartesBoutiques).
 import React from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import ImageCache from '../../components/ui/ImageCache';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../components/ui/IoniconsSens';
 import { RAYON, TAILLES } from '../../components/ui/marche';
@@ -97,7 +98,7 @@ export default function CarteBoutique({
       {gauche ? <View style={st.gauche}>{gauche}</View> : null}
       <View style={[st.vignette, vignette]}>
         {image ? (
-          <Image source={{ uri: image }} style={st.image} resizeMode="cover" />
+          <ImageCache source={{ uri: image }} style={st.image} resizeMode="cover" />
         ) : (
           <Ionicons name="storefront" size={Math.round(taille * 0.46)} color={THEME.brand} />
         )}

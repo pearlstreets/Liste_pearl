@@ -2,7 +2,8 @@
 // boutiques alimentaires Pearl Streets proches avec leur logo et leurs modes réels (retrait, livraison).
 // Lecture seule : un appui ouvre la fiche existante de la boutique. Aucune connexion à un compte tiers.
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import ImageCache from '../ui/ImageCache';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, TAILLES as TAILLES_THEME, RAYON, TYPO } from './theme';
@@ -118,7 +119,7 @@ export default function Commercants() {
                 activeOpacity={0.8}
               >
                 {logo ? (
-                  <Image source={{ uri: logo }} style={s.logo} resizeMode="cover" />
+                  <ImageCache source={{ uri: logo }} style={s.logo} resizeMode="cover" />
                 ) : (
                   <View style={[s.logo, s.logoVide]}>
                     <Ionicons name="storefront-outline" size={20} color={T.brandDark} />

@@ -169,7 +169,9 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
     return (profile && profile.weights) || [];
   }, [sp, profile]);
 
-  const extMuscu = useMemo(() => ({ muscu: profile, log }), [profile, log]);
+  // Santé connectée (montre, balance) : passée par MuscuScreen depuis useSuivi, personne principale seulement.
+  const santeSp = sp ? sp.sante : undefined;
+  const extMuscu = useMemo(() => ({ muscu: profile, log, sante: santeSp }), [profile, log, santeSp]);
 
   const stats = useMemo(
     () => trainingStats(logVu, (profile && profile.trainDays) || 3, today),

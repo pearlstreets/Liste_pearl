@@ -28,6 +28,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
+import { succes } from '../../../lib/natif/haptique';
 import { progressShareText } from '../../../lib/menus/partage';
 import {
   A,
@@ -741,6 +742,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setLastDone({ i, j, exId: x.exId });
     setOpenRow(null);
     setWhy(false);
+    succes(); // fin de série : retour haptique de réussite
     Keyboard.dismiss();
     const nxt = findCursor(ref.current, focusRef.current);
     if (!nxt) {

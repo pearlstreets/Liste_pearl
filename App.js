@@ -8,10 +8,29 @@
 // première image à l'écran ; Racine montre le même squelette pendant ses
 // lectures (session, langue, devise), sans saut.
 import React from "react";
+import { View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import MargesCotes from "./app/MargesCotes";
 import SqueletteDemarrage from "./components/ui/squelettes/SqueletteDemarrage";
 import { SOMBRE } from "./components/ui/apparence";
+
+// Écran de lancement natif (expo-splash-screen) gardé jusqu'au dessin du squelette :
+// aucune image blanche entre le logo et l'Accueil. Module chargé dans un try/catch :
+// sur un binaire sans expo-splash-screen, le lancement se fait comme avant.
+let Lancement = null;
+try {
+  Lancement = require("expo-splash-screen");
+  Lancement.preventAutoHideAsync().catch(() => {});
+  if (typeof Lancement.setOptions === "function") Lancement.setOptions({ fade: true, duration: 200 });
+} catch {
+  Lancement = null;
+}
+let lancementCache = false;
+const cacherLancement = () => {
+  if (lancementCache || !Lancement) return;
+  lancementCache = true;
+  Lancement.hideAsync().catch(() => {});
+};
 
 let Racine = null;
 // Une erreur au chargement remonte au rendu, comme avant (aucune n'est avalée).
@@ -36,13 +55,17 @@ export default function App() {
   }, [charger]);
 
   if (charger) {
+    // Filet : si le squelette n'a pas été mis en page, l'écran de lancement part ici.
+    cacherLancement();
     const RacineApp = racine();
     return <RacineApp />;
   }
   return (
     <MargesCotes>
       <StatusBar style={SOMBRE ? "light" : "dark"} />
-      <SqueletteDemarrage />
+      <View style={{ flex: 1 }} onLayout={cacherLancement}>
+        <SqueletteDemarrage />
+      </View>
     </MargesCotes>
   );
 }

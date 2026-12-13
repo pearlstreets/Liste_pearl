@@ -1,11 +1,13 @@
-import React, { useState, useMemo } from "react";
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Pressable } from "react-native";
+import React, { useState, useMemo, useRef, useEffect } from "react";
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Pressable, Alert, Linking } from "react-native";
 import { MARCHE, TAILLES } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import PucesSuggestions from './PucesSuggestions';
+import { creerStyles } from '../../components/ui/apparence';
+import { demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
 
 // En-tête de Ma Liste.
 // Ligne 1 : sélecteur de liste (nom, puis « N articles » et l'état de synchro)
@@ -18,13 +20,46 @@ import PucesSuggestions from './PucesSuggestions';
 // Sous le champ : puces de suggestions (habituels, historique, catalogue), calculées
 // ici à partir du texte local par `suggestionsPour(texte)`. Liste partagée modifiable
 // (`peutAjouter`) : le champ et les puces restent, sans les icônes de ma liste.
+// Natif 1.0.18 : micro dans le champ (dictée, `dicteePossible`) et bouton code-barres (`onScanCode`). Le texte
+// dicté s'écrit dans le champ pendant l'écoute (état local : la liste ne se re-rend pas), puis est remis au
+// parent (`onDicteeFinie(texte)`) qui en fait des articles ; le champ retrouve son texte d'avant.
 export default function EnteteListe({
   t, readOnly, nomListe, nbArticles, etatSynchro, nbAcces, nbDemandes,
   onOuvrirListes, onScanner, scanBusy, onPartage, onMenu, onAjouter, inputRef,
   modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
   peutAjouter = !readOnly, libellePartage, suggestionsPour, onChoisirPuce, titreHabituels, libelleAjouterNom,
+  dicteePossible = false, langue, onDicteeFinie, onScanCode,
 }) {
   const [text, setText] = useState("");
+  // Dictée : texte entendu (null = pas d'écoute en cours).
+  const [dicte, setDicte] = useState(null);
+  const ecoute = dicte !== null;
+  const texteDicte = useRef('');
+  const finieRef = useRef(onDicteeFinie);
+  finieRef.current = onDicteeFinie;
+  useEffect(() => () => annulerDictee(), []);
+  const basculerDictee = async () => {
+    if (ecoute) { arreterDictee(); return; }
+    texteDicte.current = '';
+    const r = await demarrerDictee({
+      lang: langue,
+      onPartiel: (p) => { texteDicte.current = p; setDicte(p); },
+      onFinal: (f) => { texteDicte.current = f; },
+      onFin: () => {
+        const dit = texteDicte.current;
+        texteDicte.current = '';
+        setDicte(null);
+        if (finieRef.current) finieRef.current(dit);
+      },
+    });
+    if (r === 'ok') { setDicte(''); return; }
+    if (r === 'refus') {
+      Alert.alert(t('natif.dicter'), t('natif.dicteeRefus'), [
+        { text: t('natif.annuler'), style: 'cancel' },
+        { text: t('natif.reglages'), onPress: () => { Linking.openSettings().catch(() => {}); } },
+      ]);
+    } else Alert.alert(t('natif.dicter'), t('natif.dicteeIndispo'));
+  };
   const puces = useMemo(() => (peutAjouter && suggestionsPour ? suggestionsPour(text) : []), [peutAjouter, suggestionsPour, text]);
   if (!readOnly && modeSelection) {
     return (
@@ -117,6 +152,7 @@ export default function EnteteListe({
 
       {peutAjouter && (
         <View style={lstyles.inputWrap}>
+          <View style={{ flex: 1, justifyContent: 'center' }}>
           <TextInput
             ref={inputRef}
             autoCorrect={true}
@@ -125,16 +161,34 @@ export default function EnteteListe({
             keyboardType="default"
             textContentType="none"
             secureTextEntry={false}
-            value={text}
+            value={ecoute ? dicte : text}
             onChangeText={setText}
-            placeholder={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
+            placeholder={ecoute ? t('natif.dicteeEcoute') : t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
             placeholderTextColor={THEME.faint}
             numberOfLines={1}
-            style={lstyles.input}
+            style={[lstyles.input, dicteePossible && { paddingEnd: 48 }]}
+            editable={!ecoute}
             returnKeyType="done"
             blurOnSubmit={false}
             onSubmitEditing={() => ajouter(true)}
           />
+          {dicteePossible && (
+            <TouchableOpacity onPress={basculerDictee} activeOpacity={0.85}
+              style={[natifStyles.micBtn, ecoute && natifStyles.micBtnOn]}
+              accessibilityRole="button"
+              accessibilityLabel={ecoute ? t('natif.dicteeArreter') : t('natif.dicter')}
+              accessibilityState={{ selected: ecoute }}
+              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+              <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={20} color={ecoute ? MARCHE.surAccent : THEME.ink} />
+            </TouchableOpacity>
+          )}
+          </View>
+          {onScanCode && (
+            <TouchableOpacity onPress={onScanCode} activeOpacity={0.85} style={lstyles.addBtn}
+              accessibilityRole="button" accessibilityLabel={t('natif.scannerA11y')}>
+              <Ionicons name="barcode-outline" size={22} color={MARCHE.ink} />
+            </TouchableOpacity>
+          )}
           <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={lstyles.addBtn}
             accessibilityRole="button" accessibilityLabel={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}>
             <Ionicons name="add" size={26} color={MARCHE.ink} />
@@ -153,3 +207,9 @@ export default function EnteteListe({
     </View>
   );
 }
+
+// Bouton micro posé dans le champ d'ajout (dictée), à droite en lecture gauche-droite.
+const natifStyles = creerStyles(() => ({
+  micBtn: { position: 'absolute', end: 6, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  micBtnOn: { backgroundColor: MARCHE.accent },
+}));

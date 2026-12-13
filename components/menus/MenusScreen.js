@@ -31,6 +31,9 @@ import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
 import { muscuResumeAtLaunch, hasMuscuResume } from '../../lib/menus/muscuResume';
+import { prendreLien, onLienOuvert } from '../../lib/liensUniversels';
+import { prendrePartage, onPartage } from '../../lib/partageEntrant';
+import { demanderAvisSiOpportun } from '../../services/avisStore';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { prendreFiche, surFicheDemandee } from '../../lib/rechercheGlobale';
 import { prendreRecetteAOuvrir, EVENEMENT_RECETTE } from '../../services/pushToucher';
@@ -200,6 +203,51 @@ function Inner({ navigation, route }) {
       sub.remove();
     };
   }, [ready, onboarded, recipeById, navigation, ici]);
+
+  // Saisie d'une recette ouverte (« Ma recette ») : un lien ou un partage reçu attend sa fermeture, la pile
+  // n'est jamais remplacée sous elle (le brouillon serait perdu sans confirmation).
+  const saisieOuverte = stack.length > 0 && stack[stack.length - 1].type === 'recipeEdit';
+
+  // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine ou une invitation
+  // ouvre la semaine partagée en famille.
+  useEffect(() => {
+    if (!ready || !onboarded || saisieOuverte) return undefined;
+    const ouvrir = () => {
+      const d = prendreLien();
+      if (!d) return;
+      if (d.type === 'recette') {
+        setTab('week');
+        setStack(recipeById.has(d.id) ? [{ type: 'recipe', id: d.id }] : []);
+      } else {
+        setStack([{ type: 'sharedWeek' }]);
+      }
+    };
+    ouvrir();
+    return onLienOuvert(ouvrir);
+  }, [ready, onboarded, recipeById, saisieOuverte]);
+
+  // Page web partagée vers Pearl List (feuille de partage du téléphone) : « Ma recette » s'ouvre avec le
+  // lien pré-rempli et l'import lancé (lib/partageEntrant.js, posé par app/Racine.js).
+  useEffect(() => {
+    if (!ready || !onboarded || saisieOuverte) return undefined;
+    const ouvrir = () => {
+      const d = prendrePartage('recette');
+      if (!d || !d.url) return;
+      setStack([{ type: 'recipeEdit', id: null, url: d.url, at: d.at }]);
+    };
+    ouvrir();
+    return onPartage((d) => {
+      if (d && d.type === 'recette') ouvrir();
+    });
+  }, [ready, onboarded, saisieOuverte]);
+
+  // Avis sur le store : la règle (3 semaines composées ou 5 séances, 120 jours entre deux demandes, jamais au
+  // premier lancement) est dans lib/menus/avisStoreRegle.js ; la demande attend que l'écran soit posé.
+  useEffect(() => {
+    if (!focused || !ready || !onboarded) return undefined;
+    const id = setTimeout(() => demanderAvisSiOpportun().catch(() => {}), 4000);
+    return () => clearTimeout(id);
+  }, [focused, ready, onboarded]);
 
   // Séance de muscu en cours au lancement : l'onglet Muscu du bas s'ouvre (Muscu rouvre la séance).
   useEffect(() => {
@@ -399,7 +447,7 @@ function Inner({ navigation, route }) {
           {top.type === 'express' ? (
             <ExpressScreen onClose={pop} onDone={goWeek} navigation={navigation} />
           ) : null}
-          {top.type === 'recipeEdit' ? <RecipeEditScreen id={top.id} onClose={pop} /> : null}
+          {top.type === 'recipeEdit' ? <RecipeEditScreen key={top.url ? `${top.url}-${top.at}` : 'edit'} id={top.id} urlInitiale={top.url} onClose={pop} /> : null}
           {top.type === 'settings' ? <SettingsScreen onClose={pop} /> : null}
           {top.type === 'sharedWeek' ? (
             <SharedWeekScreen weeks={sharedWeeks} onClose={pop} />

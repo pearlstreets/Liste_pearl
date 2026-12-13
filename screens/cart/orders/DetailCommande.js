@@ -21,6 +21,7 @@ import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
+import { demanderAvisApresMoment, signalerPaiement } from "../../../services/avisStore";
 import { allerA } from "../../../app/onglets";
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
@@ -32,6 +33,20 @@ const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
   const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  // Commande livrée ouverte : avis sur le store proposé après un court instant, au plus une fois tous les
+  // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire.
+  const stDetail = detailOrder ? (deliveryStatuses[detailOrder.id]?.status || detailOrder.deliveryStatus) : null;
+  const livree = !!detailOrder && detailOrder.mode === 'delivery'
+    && (stDetail === 'delivered' || stDetail === DELIVERY_STATUS.DELIVERED);
+  React.useEffect(() => {
+    signalerPaiement('pourboire', !!tipLoading);
+    return () => signalerPaiement('pourboire', false);
+  }, [tipLoading]);
+  React.useEffect(() => {
+    if (!livree || tipLoading) return undefined;
+    const id = setTimeout(() => { demanderAvisApresMoment({ moment: 'commandeLivree' }).catch(() => {}); }, 3000);
+    return () => clearTimeout(id);
+  }, [livree, tipLoading]);
   // Feuille « Recommander » : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
   // Page du détail : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la flèche).

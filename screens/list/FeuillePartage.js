@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Image, ActivityIndicator, Linking, useWindowDimensions } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions } from "react-native";
+import ImageCache from "../../components/ui/ImageCache";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -11,7 +12,7 @@ import { TeteFeuille, useFocusDiffere } from "./FeuilleListes";
 function Avatar({ uri, style, taille = 16 }) {
   return uri
     // image-taille-ok: style toujours lstyles.suggestAvatar (32 x 32) ou lstyles.avatar (84 x 84)
-    ? <Image source={{ uri }} style={style} />
+    ? <ImageCache source={{ uri }} style={style} />
     : (
       <View style={[style, { alignItems:'center', justifyContent:'center', backgroundColor:THEME.brandSoft }]}>
         <Ionicons name="person" size={taille} color={THEME.brandDark} />

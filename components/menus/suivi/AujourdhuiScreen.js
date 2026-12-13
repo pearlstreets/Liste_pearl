@@ -43,6 +43,8 @@ import {
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { jourVoisin } from './navigationJour';
+import { leger, selection } from '../../../lib/natif/haptique';
+import { demanderAvisApresMoment } from '../../../services/avisStore';
 
 const fmt1 = (n, lang) =>
   Number(n).toLocaleString(lang || 'fr', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -62,8 +64,19 @@ const heures = (h, t) => {
  * saisissent ici. L'état (suivi, ext, modifier) vient du parent (useSuivi), rien n'est relu ici.
  * date : 'AAAA-MM-JJ' (jour choisi dans la semaine, jamais à venir). appui : compteur des pilules touchées
  * (même pilule retouchée = retour à son jour). onOpenTableau : graphiques (volet Progrès).
+ * avisSerie : écran affiché, personne principale, suivi modifiable (demande d'avis après 7 jours de série).
  */
-export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe, onOpenTableau }) {
+export function SuiviDuJour({
+  m,
+  date,
+  appui,
+  suivi,
+  ext,
+  modifier,
+  onOpenRecipe,
+  onOpenTableau,
+  avisSerie = false,
+}) {
   const t = useT();
   // Libellé de la photo du repas : clé hors du namespace « menus » (photo.repasBouton).
   const { t: tRacine } = useTranslation();
@@ -141,7 +154,7 @@ export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe
     [menus.recipeById]
   );
   const opts = useMemo(
-    () => ({ muscu: extSur.muscu, log: extSur.log, plan: menus.plan, recetteDe }),
+    () => ({ muscu: extSur.muscu, log: extSur.log, sante: extSur.sante, plan: menus.plan, recetteDe }),
     [extSur, menus.plan, recetteDe]
   );
   const ctx = useMemo(() => contexteJour(suiviSur, jourVu, opts), [suiviSur, jourVu, opts]);
@@ -154,11 +167,33 @@ export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe
   );
   const offerGoal = useProposal(`suivi-jour:${jourVu}`, !!acc.reussi && jourVu === dateDe());
 
+  // 7 jours de série réussie (serieJours) : avis sur le store proposé, au plus une fois tous les 120 jours
+  // (services/avisStore.js), pour la personne principale et sur la journée en cours seulement.
+  useEffect(() => {
+    if (!avisSerie || !estAujourdhui || serie < 7) return undefined;
+    const id = setTimeout(() => demanderAvisApresMoment({ moment: 'serie', serie }).catch(() => {}), 2500);
+    return () => clearTimeout(id);
+  }, [avisSerie, estAujourdhui, serie]);
+
   const sommeil = jour.sommeilH !== undefined ? jour.sommeilH : SOMMEIL_DEFAUT;
+  const lignesMontre = [
+    jour.fcRepos !== undefined ? ['fcRepos', t('suivi.bpm', { n: jour.fcRepos })] : null,
+    jour.seancesMontre
+      ? [
+          'seancesMontre',
+          `${t('suivi.seancesN', { count: jour.seancesMontre.nombre, n: jour.seancesMontre.nombre })}, ${t('suivi.minN', { n: jour.seancesMontre.minutes })}`,
+        ]
+      : null,
+    jour.masseGrasse !== undefined ? ['masseGrasse', t('suivi.pourcent', { n: fmt1(jour.masseGrasse, lang) })] : null,
+    jour.distanceKm !== undefined ? ['distance', t('suivi.km', { n: fmt1(jour.distanceKm, lang) })] : null,
+  ].filter(Boolean);
   const accompagnement = (meal) => (menus.recipeById ? mealSide(meal, menus.recipeById) : null);
   const basculer = (meal) => {
     const r = recetteDe(meal.recipeId);
     const titre = menus.texts ? menus.texts.recipeTitle(meal.recipeId) : '';
+    // Repas coché mangé : tapotement léger ; décoché : retour de sélection.
+    if (repasMange(suiviSur, jourVu, `menu:${meal.key}`, meal.recipeId)) selection();
+    else leger();
     ecrire((x) => basculerRepas(x, jourVu, repasDuPlan(meal, r, titre, accompagnement(meal))));
   };
   const libres = jour.repas.filter((r) => r.source === 'libre');
@@ -311,7 +346,11 @@ export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe
                 <View style={s.fait}>
                   <Ionicons name="checkmark-circle" size={16} color={C.terraDark} />
                   <TexteEquilibre style={s.faitTxt}>
-                    {jour.poidsSource === 'muscu' ? t('suivi.peseeMuscu') : t('suivi.peseeFaite')}
+                    {jour.poidsSource === 'muscu'
+                      ? t('suivi.peseeMuscu')
+                      : jour.poidsSource === 'sante'
+                        ? t('suivi.peseeSante', { defaultValue: 'Pesée reprise de votre santé connectée' })
+                        : t('suivi.peseeFaite')}
                   </TexteEquilibre>
                 </View>
               ) : (
@@ -350,6 +389,19 @@ export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe
                 label={t('suivi.plusVerre')}
                 onPress={() => ecrire((x) => addEau(x, jourVu, 1, jour.eau))}
               />
+            </View>
+          ) : null}
+
+          {/* Montre et balance (santé connectée, lecture seule) : seulement les valeurs reçues ce jour-là */}
+          {lignesMontre.length ? (
+            <View style={s.sdjBloc}>
+              <Etiquette>{t('suivi.montre')}</Etiquette>
+              {lignesMontre.map(([k, v]) => (
+                <View key={k} style={s.ligneJour}>
+                  <Text style={s.ligneNom} numberOfLines={1}>{t(`suivi.g_${k}`)}</Text>
+                  <Text style={s.ligneVal} numberOfLines={1}>{v}</Text>
+                </View>
+              ))}
             </View>
           ) : null}
 
@@ -621,7 +673,7 @@ export function SuiviDuJour({ m, date, appui, suivi, ext, modifier, onOpenRecipe
   );
 }
 
-const EXT_VIDE = { muscu: null, log: [] };
+const EXT_VIDE = { muscu: null, log: [], sante: {} };
 const defaultSuiviVide = defaultSuivi();
 
 const s = creerStyles(() => ({
@@ -643,6 +695,21 @@ const s = creerStyles(() => ({
   faitTxt: { fontSize: 14, color: C.muted, marginLeft: ESPACE.s },
   visages: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   macro: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  ligneJour: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: ESPACE.m,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: C.border,
+  },
+  ligneNom: { fontSize: 15, color: C.muted },
+  ligneVal: {
+    fontSize: 15,
+    color: C.ink,
+    fontWeight: '500',
+    flexShrink: 0,
+    fontVariant: ['tabular-nums'],
+  },
   macroNom: { width: 84, fontSize: 13, color: C.muted },
   macroVal: {
     width: 92,

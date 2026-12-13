@@ -134,7 +134,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   // Suivi du jour de la personne affichée (MENUS_SUIVI) : eau, poids, humeur, repas. La fiche et le journal
   // Muscu viennent du contexte (à jour en mémoire), pas d'une seconde lecture.
   const sv = useSuivi(true, p.personneId, p.lecture);
-  const extMuscu = useMemo(() => ({ muscu: profile, log }), [profile, log]);
+  // Santé connectée (montre, balance) lue par useSuivi : personne principale seulement.
+  const santeSuivi = sv.ext ? sv.ext.sante : undefined;
+  const extMuscu = useMemo(() => ({ muscu: profile, log, sante: santeSuivi }), [profile, log, santeSuivi]);
   const modifierSuivi = sv.modifier;
   const jourSuivi = sv.suivi && sv.suivi.jours ? sv.suivi.jours[today] : null;
   const eauSuivi = jourSuivi && Number.isFinite(jourSuivi.eau) ? jourSuivi.eau : undefined;
@@ -147,8 +149,8 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
     [eauSuivi, modifierSuivi, today]
   );
   const suiviPartage = useMemo(
-    () => ({ m, suivi: sv.suivi, modifier: modifierSuivi, lecture: !!p.lecture }),
-    [m, sv.suivi, modifierSuivi, p.lecture]
+    () => ({ m, suivi: sv.suivi, modifier: modifierSuivi, lecture: !!p.lecture, sante: santeSuivi }),
+    [m, sv.suivi, modifierSuivi, p.lecture, santeSuivi]
   );
 
   useEffect(() => {
@@ -238,9 +240,10 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
           modifier={modifierSuivi}
           onOpenRecipe={onOpenRecipe}
           onOpenTableau={() => openTab('progres')}
+          avisSerie={focused && !p.personneId && !p.lecture}
         />
       ) : null,
-    [m, sv.suivi, extMuscu, modifierSuivi, onOpenRecipe, openTab]
+    [m, sv.suivi, extMuscu, modifierSuivi, onOpenRecipe, openTab, focused, p.personneId, p.lecture]
   );
 
   const avecRoue = ready && started && !onboarding;

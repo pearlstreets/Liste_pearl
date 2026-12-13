@@ -1,7 +1,7 @@
 // Profil > Apparence : Automatique, Clair ou Sombre, appliqué en un toucher
-// (la fenêtre se ferme et l'app se redessine au même endroit, sans recharger).
+// (la fenêtre se ferme et l'app se redessine au même endroit, sans recharger). Sous les choix : Vibrations.
 import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Animated, Switch } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { basSur } from '../../../components/ui/zonesSures';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,8 @@ import { PREFERENCE_APPARENCE, PREFERENCES_APPARENCE, changerApparence } from '.
 import { profStyles } from '../profStyles';
 import EnTeteModale from './EnTeteModale';
 import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
+import TexteEquilibre from '../../../components/ui/TexteEquilibre';
+import { vibrationsActives, definirVibrations, surVibrations, selection as vibrerSelection } from '../../../lib/natif/haptique';
 
 // Libellé et icône de chaque choix.
 export const LIBELLE_APPARENCE = { auto: 'profile.apparenceAuto', clair: 'profile.apparenceClair', sombre: 'profile.apparenceSombre' };
@@ -24,6 +26,13 @@ export default function ModaleApparence({ visible, onClose, onDismiss }) {
   const glisser = useGlisserPourFermer(onClose);
   // Bas de liste au-dessus de la barre d'accueil / barre Android (zones lues dans la Modal).
   const zones = useSafeAreaInsets();
+  // Vibrations : activé par défaut, mémorisé (lib/natif/haptique.js).
+  const [vibrations, setVibrations] = React.useState(vibrationsActives());
+  React.useEffect(() => surVibrations(setVibrations), []);
+  const changerVibrations = (v) => {
+    definirVibrations(v);
+    if (v) vibrerSelection();
+  };
 
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
@@ -51,6 +60,26 @@ export default function ModaleApparence({ visible, onClose, onDismiss }) {
                 </TouchableOpacity>
               );
             })}
+            {/* Vibrations : retour haptique sur les gestes (coche, panier, commande, série, repas). */}
+            <TouchableOpacity activeOpacity={0.8} onPress={() => changerVibrations(!vibrations)}
+              accessibilityRole="switch" accessibilityState={{ checked: vibrations }} accessibilityLabel={t('profile.vibrations')}
+              style={[profStyles.pickerRow, { marginTop: 16 }]}>
+              <View style={[profStyles.settingIcon, profStyles.pickerIcone]}>
+                <Ionicons name="pulse-outline" size={19} color={MARCHE.ink} />
+              </View>
+              <View style={profStyles.pickerCorps}>
+                <Text style={profStyles.pickerName} numberOfLines={1}>{t('profile.vibrations')}</Text>
+                <TexteEquilibre style={profStyles.pickerSub}>{t('profile.vibrationsSub')}</TexteEquilibre>
+              </View>
+              <Switch
+                value={vibrations}
+                onValueChange={changerVibrations}
+                trackColor={{ true: THEME.terra, false: THEME.borderInput }}
+                thumbColor="#fff"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+            </TouchableOpacity>
           </ScrollView>
         </SafeAreaView>
       </Animated.View>

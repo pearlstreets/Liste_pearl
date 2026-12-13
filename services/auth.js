@@ -323,6 +323,10 @@ export async function clearLocalUserData(opts = {}) {
     await clearAllMenus();
   } catch {}
   try {
+    // Santé du téléphone (choix « connectée » et valeurs gardées) : propre au compte, jamais laissée au suivant.
+    await require('./sante').deconnecter();
+  } catch {}
+  try {
     // Chargé ici : `auth` reste utilisable sans react-native, le module des rappels ne l'est pas.
     await require('./menuReminders').cancelMenuReminders();
   } catch {}

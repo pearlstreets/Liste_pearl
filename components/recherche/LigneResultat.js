@@ -1,6 +1,7 @@
 // Ligne d'un résultat de la recherche globale : vignette (photo ou icône), titre, détail, action à droite.
 import React, { memo } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import ImageCache from '../ui/ImageCache';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, TYPO, RAYON, ESPACE, TAILLES } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
@@ -27,7 +28,7 @@ function LigneResultat({
         accessibilityLabel={accessibilityLabel || titre}
       >
         {photoValide(image) ? (
-          <Image source={{ uri: image }} style={s.vignette} resizeMode="cover" />
+          <ImageCache source={{ uri: image }} style={s.vignette} resizeMode="cover" />
         ) : (
           <View style={s.vignette}>
             <Ionicons name={icone || 'search-outline'} size={20} color={MARCHE.ink} />

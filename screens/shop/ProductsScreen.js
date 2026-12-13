@@ -10,6 +10,7 @@ import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiqu
 import { libelleDetail } from "../../lib/libelleDetail";
 import { useTranslation } from "react-i18next";
 import { DeviceEventEmitter } from "react-native";
+import { leger } from "../../lib/natif/haptique";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
 import { View, Text, TouchableOpacity, FlatList, ScrollView, Alert, Animated, Share } from "react-native";
@@ -971,6 +972,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       const newCart = ajouterAuPanier(existing, actifs.map(versArticlePanier));
       await AsyncStorage.setItem(KEY_CART, JSON.stringify(newCart));
       DeviceEventEmitter.emit('CART_UPDATED');
+      leger();
       await viderApresAjout(actifs);
     } catch {
       // Rien n'est ajouté, la sélection reste.
@@ -997,6 +999,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       const pousses = [...(dupNewOnly > 0 ? dupMerged.slice(-dupNewOnly) : []), ...dupItems.filter(d => d.add).map(d => d.newItem)];
       await AsyncStorage.setItem(KEY_CART, JSON.stringify(finalMerged.map(({ listName: _ln, ...it }) => it)));
       DeviceEventEmitter.emit('CART_UPDATED');
+      leger();
       await viderApresAjout(pousses);
     } catch {
       // Rien n'est ajouté, la feuille reste ouverte.

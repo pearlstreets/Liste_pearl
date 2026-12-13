@@ -7,6 +7,8 @@ import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
 import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
 import { fetchPhotonSuggestions } from "../../lib/photon";
+import { succes } from "../../lib/natif/haptique";
+import { signalerPaiement } from "../../services/avisStore";
 import { COUNTRIES } from "../../lib/countries";
 
 // Téléphone du compte souvent enregistré avec l'indicatif (« 33647055417 » ou
@@ -922,12 +924,18 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     await AsyncStorage.setItem(KEY_CART, JSON.stringify(remaining));
     DeviceEventEmitter.emit('CART_COUNT_CHANGED');
     setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
+    succes();
     loadOrders();
     return order;
   }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon]);
 
   // ===== Option A — paiement carte réel (le PRO reçoit la commande payée) =====
   const [cardModalVisible, setCardModalVisible] = React.useState(false);
+  // Paiement en cours (fenêtre carte ouverte ou commande en création) : pas de demande d'avis par-dessus.
+  React.useEffect(() => {
+    signalerPaiement('panier', cardModalVisible || placing);
+    return () => signalerPaiement('panier', false);
+  }, [cardModalVisible, placing]);
   const [pendingPayment, setPendingPayment] = React.useState(null); // { orders:[{orderId,shopName}], totalLabel }
 
   // Mode choisi dans Comparer (navigate('cart', { mode, n })) : repris à l'arrivée,

@@ -6,7 +6,8 @@ import { getSecureItem, setSecureItem } from "../../services/secureStorage";
 import { isDriverMode, getDriverEarnings, getDriverCountry } from "../../services/delivery";
 import PaymentMethodsModal from "../../components/PaymentMethodsModal";
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter, RefreshControl, View, Text, TouchableOpacity, Alert, ActivityIndicator, Image, ScrollView, Platform } from 'react-native';
+import { DeviceEventEmitter, RefreshControl, View, Text, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform } from 'react-native';
+import ImageCache from "../../components/ui/ImageCache";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
@@ -495,7 +496,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
                   accessibilityRole="button" accessibilityLabel={t('profile.photoPermissionTitle', 'Photo')}>
                   <View style={[profStyles.avatar, { borderColor: statusRingColor }]}>
                     {typeof p.photo === 'string' && p.photo && (/^(https?:|data:|file:|content:)/i.test(p.photo) || p.photo.startsWith('/')) ? (
-                      <Image source={{ uri: p.photo }} style={profStyles.avatarImg} />
+                      <ImageCache source={{ uri: p.photo }} style={profStyles.avatarImg} />
                     ) : (
                       <Text style={profStyles.avatarInitials}>{initials || '👤'}</Text>
                     )}

@@ -3,7 +3,7 @@
     "name": "Pearl List",
     "slug": "pearl-list",
     "scheme": "pearl-list",
-    "version": "1.0.17",
+    "version": "1.0.18",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -18,10 +18,10 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.pearlstreets.list",
-      "buildNumber": "1031",
+      "buildNumber": "1036",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "Pearl List utilise l'appareil photo pour photographier votre liste de courses manuscrite ou un produit, par exemple prendre en photo un ticket de caisse pour ajouter les articles à votre liste.",
+        "NSCameraUsageDescription": "Pearl List utilise l'appareil photo pour photographier votre liste de courses manuscrite ou scanner le code-barres d'un produit, par exemple pour l'ajouter à votre liste ou retrouver ses calories.",
         "NSPhotoLibraryUsageDescription": "Pearl List accède à vos photos pour importer une image depuis votre galerie, par exemple une photo de votre liste de courses ou d'un produit à ajouter à votre liste, ou une photo de profil.",
         "NSLocationWhenInUseUsageDescription": "Pearl List utilise votre position pour afficher les magasins proches et estimer les frais de livraison, par exemple trouver les enseignes qui livrent à votre adresse.",
         "NSAppTransportSecurity": {
@@ -43,11 +43,14 @@
           "sv",
           "th"
         ]
-      }
+      },
+      "associatedDomains": [
+        "applinks:pearlstreets.com"
+      ]
     },
     "android": {
       "package": "com.pearlstreets.list",
-      "versionCode": 21,
+      "versionCode": 27,
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "config": {
@@ -62,13 +65,51 @@
       "permissions": [
         "CAMERA",
         "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION"
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_WEIGHT",
+        "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "android.permission.health.READ_RESTING_HEART_RATE",
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_BODY_FAT",
+        "android.permission.health.READ_DISTANCE",
+        "android.permission.health.READ_HYDRATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
       ],
       "blockedPermissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "pearlstreets.com",
+              "pathPrefix": "/list/recette/"
+            },
+            {
+              "scheme": "https",
+              "host": "pearlstreets.com",
+              "pathPrefix": "/list/semaine/"
+            },
+            {
+              "scheme": "https",
+              "host": "pearlstreets.com",
+              "pathPrefix": "/list/invitation/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
       ]
     },
     "web": {
@@ -85,6 +126,16 @@
       "expo-localization",
       "expo-location",
       "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#D7F25C",
+          "imageWidth": 200,
+          "enableFullScreenImage_legacy": true
+        }
+      ],
       [
         "expo-notifications",
         {
@@ -106,8 +157,64 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false,
+          "microphonePermission": "Pearl List utilise le micro uniquement quand vous touchez le bouton de dictée, pour ajouter des articles à votre liste à la voix, par exemple « 2 pommes et du lait ».",
           "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24
+          }
+        }
+      ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Pearl List lit dans Apple Santé vos pas, votre sommeil, votre poids, votre masse grasse, votre fréquence cardiaque au repos, vos séances d'entraînement, la distance parcourue à pied, l'eau bue et les calories dépensées par votre montre, pour remplir automatiquement votre suivi du jour et ajuster vos besoins. Ces données restent sur votre téléphone et ne sont jamais partagées.",
+          "NSHealthUpdateUsageDescription": "Pearl List ne modifie jamais vos données Apple Santé. Cette autorisation n'est pas utilisée.",
+          "background": false
+        }
+      ],
+      "react-native-health-connect",
+      "./plugins/withHealthConnectAndroid7",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Pearl List utilise le micro uniquement quand vous touchez le bouton de dictée, pour ajouter des articles à votre liste à la voix, par exemple « 2 pommes et du lait ».",
+          "speechRecognitionPermission": "Pearl List transforme votre voix en texte pour ajouter des articles à votre liste de courses, par exemple dire « 2 pommes et du lait » ajoute deux articles.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-share-intent",
+        {
+          "iosActivationRules": {
+            "NSExtensionActivationSupportsText": true,
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 1,
+            "NSExtensionActivationSupportsWebPageWithMaxCount": 1
+          },
+          "androidIntentFilters": [
+            "text/*"
+          ]
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Pearl List utilise l'appareil photo pour photographier votre liste de courses manuscrite ou scanner le code-barres d'un produit, par exemple pour l'ajouter à votre liste ou retrouver ses calories.",
+          "microphonePermission": "Pearl List utilise le micro uniquement quand vous touchez le bouton de dictée, pour ajouter des articles à votre liste à la voix, par exemple « 2 pommes et du lait ».",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Pearl List ajoute les repas de votre semaine dans un calendrier « Pearl List », par exemple le déjeuner du lundi à 12 h 30, et les met à jour si vous changez vos menus.",
+          "remindersPermission": "Pearl List n'utilise pas vos rappels. Cette autorisation n'est jamais demandée."
         }
       ]
     ],
