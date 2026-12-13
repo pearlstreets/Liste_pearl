@@ -2,6 +2,7 @@
 // Utilisé par la séance en cours, l'éditeur de programme et la bibliothèque d'exercices.
 // exclude : exercices déjà là (séance ou journée), retirés de la liste pour ne pas les ajouter deux fois.
 // browse : bibliothèque, un appui ouvre la fiche (flèche au lieu du « + »).
+// « Créer un exercice » : formulaire dans la même feuille ; l'exercice créé est choisi tout de suite.
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -9,7 +10,8 @@ import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, A, keyboardDone, a11yLabel }
 import { Field } from '../ui';
 import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
-import { EXERCISES, MUSCLES, exercisesFor } from '../../../lib/menus/muscuExercises';
+import { MUSCLES, exercisesFor, allExercises, customExercises } from '../../../lib/menus/muscuExercises';
+import CreerExercice from './CreerExercice';
 import { norm } from '../../../lib/menus/util';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -60,6 +62,9 @@ export default function ExercisePicker({
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState(null);
   const [mine, setMine] = useState(true);
+  const [creer, setCreer] = useState(false);
+  // Change après une création : la liste relit la bibliothèque (exercices personnels compris).
+  const [version, setVersion] = useState(0);
 
   // Chaque ouverture repart d'une recherche vide.
   useEffect(() => {
@@ -67,19 +72,21 @@ export default function ExercisePicker({
       setQuery('');
       setMuscle(null);
       setMine(true);
+      setCreer(false);
     }
   }, [visible]);
 
   const named = useMemo(
     () =>
-      (mine ? exercisesFor(place) : EXERCISES)
+      (mine ? exercisesFor(place) : allExercises())
         .map((ex) => ({
           ex,
           name: exName(ex.id),
           key: norm(`${exName(ex.id)} ${muscleName(ex.muscle)}`),
         }))
         .sort((a, b) => a.name.localeCompare(b.name)),
-    [mine, place, exName, muscleName]
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- version : relecture après une création
+    [mine, place, exName, muscleName, version]
   );
 
   const list = useMemo(() => {
@@ -98,6 +105,56 @@ export default function ExercisePicker({
     onPick(id);
     onClose();
   };
+
+  // Exercice créé : choisi tout de suite (bibliothèque : de retour à la liste, où il apparaît).
+  const created = (id) => {
+    setCreer(false);
+    setVersion((v) => v + 1);
+    if (browse) {
+      setMine(false);
+      setQuery('');
+    } else pick(id);
+  };
+
+  if (creer) {
+    return (
+      <Sheet
+        visible={visible}
+        onClose={onClose}
+        title={t('muscu.mp_crTitre', 'Créer un exercice')}
+        full
+      >
+        <CreerExercice
+          nom={query.trim()}
+          muscle={muscle}
+          onCreated={created}
+          onCancel={() => setCreer(false)}
+        />
+      </Sheet>
+    );
+  }
+
+  const nbPerso = customExercises().length;
+  const creerRow = (
+    <TouchableOpacity
+      onPress={() => setCreer(true)}
+      activeOpacity={0.7}
+      accessibilityRole="button"
+      style={s.row}
+    >
+      <View style={[s.rowIcon, s.creerIcon]}>
+        <Ionicons name="add" size={22} color={A.ink} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={s.rowTitle}>{t('muscu.mp_crTitre', 'Créer un exercice')}</Text>
+        <Text style={s.equip} numberOfLines={1}>
+          {nbPerso
+            ? t('muscu.mp_crPersoN', { count: nbPerso, defaultValue: '{{count}} exercices personnels' })
+            : t('muscu.mp_crSub', 'Nom, muscle, matériel : il rejoint la bibliothèque')}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
 
   return (
     <Sheet visible={visible} onClose={onClose} title={title || t('muscu.wk_pick_title')} full>
@@ -139,6 +196,7 @@ export default function ExercisePicker({
           />
         ))}
       </ScrollView>
+      {creerRow}
       {list.length ? (
         list.map((x) => (
           <ExRow
@@ -190,6 +248,7 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     marginRight: 12,
   },
+  creerIcon: { backgroundColor: A.card, borderWidth: 1, borderColor: A.line },
   rowTitle: { fontSize: 16, fontWeight: '700', color: A.ink },
   rowMeta: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
   equip: { fontSize: 12, color: A.muted, marginBottom: 6, flexShrink: 1 },
