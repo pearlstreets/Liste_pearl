@@ -9,7 +9,9 @@ import { getCatalog, getIngredients, resetMenusCache } from '../lib/menus/recipe
 import { generatePlan } from '../lib/menus/planner';
 import { parseManifest, hasRecipePhoto, serializeManifest } from '../lib/menus/photoManifest';
 
-const MARGE = process.env.CI ? 5 : 1;
+// Seuils de temps multipliés par MARGE : machine chargée (autres suites en parallèle) = mesures 1,5 à 2 fois plus longues.
+// PERF_FACTEUR force le facteur (ex. PERF_FACTEUR=1 pour retrouver les seuils stricts) ; défaut 3, 5 en CI.
+const MARGE = Number(process.env.PERF_FACTEUR) || (process.env.CI ? 5 : 3);
 const DIR = path.join(__dirname, '..', 'data', 'menus', 'monde');
 
 const gen = () => ({
