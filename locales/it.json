@@ -3577,7 +3577,7 @@
       "export_faite": "Allenamento fatto (min)",
       "wk_quit_title": "Uscire dall'allenamento?",
       "wk_quit_text": "Le serie registrate restano salvate se riprende più tardi.",
-      "wk_quit_later": "Riprendi più tardi",
+      "wk_quit_later": "Riprenda più tardi",
       "pf2_bestNeutral": "Orari suggeriti per i Suoi allenamenti",
       "pf2_why_actuel": "{{h}}, il Suo orario attuale",
       "pf_agePlaceholder": "es. 30",
@@ -4206,7 +4206,7 @@
     "chezVous": {
       "titre": "Quello che ho già",
       "vide": "Aggiunga quello che ha già: lo usiamo per primo",
-      "ajouter": "Aggiungi",
+      "ajouter": "Aggiunga",
       "modifier": "Modifica",
       "sous": "I piatti che li usano vengono prima e non vengono aggiunti alla Sua spesa.",
       "aucun": "Nessun alimento trovato.",
@@ -4228,10 +4228,10 @@
       "dejaChezVous_other": "Già a casa ({{count}})",
       "dejaChezVous": "Già a casa ({{count}})",
       "dejaLa": "Già a casa",
-      "ajouterN_one": "Aggiungi {{count}} articolo alla mia lista",
-      "ajouterN_many": "Aggiungi {{count}} articoli alla mia lista",
-      "ajouterN_other": "Aggiungi {{count}} articoli alla mia lista",
-      "ajouterN": "Aggiungi {{count}} articoli alla mia lista",
+      "ajouterN_one": "Aggiunga {{count}} articolo alla mia lista",
+      "ajouterN_many": "Aggiunga {{count}} articoli alla mia lista",
+      "ajouterN_other": "Aggiunga {{count}} articoli alla mia lista",
+      "ajouterN": "Aggiunga {{count}} articoli alla mia lista",
       "utilise": "Usa: {{noms}} (già a casa)"
     }
   },
