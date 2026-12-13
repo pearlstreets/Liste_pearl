@@ -24,7 +24,7 @@ function ProfilInvite({ t, profilPartage, onRetour, onFermer }) {
   const pu = (profilPartage && profilPartage.user) || {};
   const nom = pu.display_name || pu.name || pu.username;
   return (
-    <View style={[lstyles.modalBox, { alignItems:'center' }]}>
+    <View style={[lstyles.modalBox, { alignItems:'center', flexShrink: 1 }]}>
       <View style={{ alignSelf:'stretch' }}>
         <TeteFeuille t={t} titre="" onRetour={onRetour} onFermer={onFermer} />
       </View>

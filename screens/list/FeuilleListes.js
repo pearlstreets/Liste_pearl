@@ -39,7 +39,7 @@ function SaisieNom({ t, titre, valeurInitiale, onChange, valeur, onValider, onAn
   useFocusDiffere(inputRef);
   const ok = !!(valeur || '').trim();
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TexteEquilibre style={lstyles.modalTitle}>{titre}</TexteEquilibre>
       <TextInput
         ref={inputRef}

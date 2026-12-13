@@ -19,7 +19,7 @@ export default function FeuilleEdition({ t, item, focusQuantite, editText, setEd
   if (!item) return null;
   const unite = item.unit || 'u';
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.editItem')}</TexteEquilibre>
       <TextInput
         ref={editInputRef}

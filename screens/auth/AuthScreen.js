@@ -386,7 +386,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
           </TouchableOpacity>
         ) : null}
       </View>
-      <ScrollView contentContainerStyle={[authStyles.scrollBody, !isLogin && authStyles.scrollBodySignup]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[authStyles.scrollBody, !isLogin && authStyles.scrollBodySignup, isLogin && { paddingBottom: 40 + insetsAuth.bottom }]} keyboardShouldPersistTaps="handled">
         <View style={[authStyles.brandHeader, !isLogin && authStyles.brandHeaderSignup]}>
           <Image source={require('../../assets/icon.png')} style={[authStyles.brandLogo, !isLogin && authStyles.brandLogoSignup]} resizeMode="cover" />
           <Text numberOfLines={1} style={authStyles.brandTitle}>Pearl List</Text>
