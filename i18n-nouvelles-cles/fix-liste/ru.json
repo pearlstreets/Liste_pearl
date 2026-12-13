@@ -1,0 +1,12 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "Без группировки"
+  },
+  "accueil": {
+    "articlesAAcheter": "Купить: {{count}} товара",
+    "articlesAAcheter_few": "Купить: {{count}} товара",
+    "articlesAAcheter_many": "Купить: {{count}} товаров",
+    "articlesAAcheter_one": "Купить: {{count}} товар",
+    "articlesAAcheter_other": "Купить: {{count}} товара"
+  }
+}

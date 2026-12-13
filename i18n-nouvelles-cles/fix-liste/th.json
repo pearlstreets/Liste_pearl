@@ -1,0 +1,10 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "ไม่จัดกลุ่ม"
+  },
+  "accueil": {
+    "articlesAAcheter": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_one": "ต้องซื้อ {{count}} ชิ้น",
+    "articlesAAcheter_other": "ต้องซื้อ {{count}} ชิ้น"
+  }
+}

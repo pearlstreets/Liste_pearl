@@ -16,7 +16,7 @@ import { openCamera } from "../../utils/openCamera";
 import { MARCHE, TAILLES, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles, fusionnerSynchro } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../lib/fusionListe";
 import { reconcilierListes } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusSync";
 import { scanListPhoto } from "../../services/listScan";
@@ -44,6 +44,7 @@ import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
+  creerRayonSecours, RAYON_ESSENTIELS, indexArticle,
 } from "./logiqueListe";
 
 // Préférence « Ranger par rayon » de Ma Liste.
@@ -119,6 +120,17 @@ export default function ListScreen() {
   // État de la synchro de « Ma liste » avec le compte : null | 'envoi' | 'ok' | 'erreur'.
   const [etatSynchro, setEtatSynchro] = useState(null);
   const enteteInputRef = React.useRef(null);
+  // Liste (FlatList) et dernier article ajouté à montrer : { nom normalisé, n essais }.
+  const listeRef = React.useRef(null);
+  const aMontrerRef = React.useRef(null);
+  // Clavier ouvert : le bouton flottant « Comparer ma liste » est masqué pendant la saisie.
+  const [clavierOuvert, setClavierOuvert] = useState(false);
+  useEffect(() => {
+    const ios = Platform.OS === 'ios';
+    const montre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () => setClavierOuvert(true));
+    const cache = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setClavierOuvert(false));
+    return () => { montre.remove(); cache.remove(); };
+  }, []);
 
   const [editId, setEditId] = useState(null);
   const [editFocusQte, setEditFocusQte] = useState(false);
@@ -634,10 +646,13 @@ export default function ListScreen() {
   const ajouterArticles = (ajouts) => {
     if (!ajouts || ajouts.length === 0) return;
     if (partageEditable) {
-      envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: a.name, qty: a.qty || 1, unit: a.unit || 'u' } })));
+      envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: majusculeInitiale(a.name), qty: a.qty || 1, unit: a.unit || 'u' } })));
     } else if (!readOnly) {
       setItems(prev => fusionnerArticles(prev, ajouts));
     } else return;
+    // Dernier article ajouté : montré à l'écran (jamais caché sous le bouton du bas).
+    const dernier = ajouts[ajouts.length - 1];
+    if (dernier && dernier.name) aMontrerRef.current = { nom: nomNormalise(dernier.name), n: 0 };
     noterHistorique(ajouts.map(a => a.name));
   };
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
@@ -875,16 +890,27 @@ export default function ListScreen() {
   useEffect(() => {
     AsyncStorage.getItem(KEY_PAR_RAYON).then(v => setParRayon(v === '1')).catch(() => {});
   }, []);
-  const basculerParRayon = () => {
-    const v = !parRayon;
-    setParRayon(v);
+  const choisirParRayon = (v) => {
+    setParRayon(!!v);
     AsyncStorage.setItem(KEY_PAR_RAYON, v ? '1' : '0').catch(() => {});
   };
-  const cacheRayonRef = React.useRef({ produits: null, cache: new Map() });
+  // Articles courants (lait, pain, riz…) non trouvés au catalogue : rayon d'après leur nom
+  // dans la langue de l'app, pour que « Par rayon » range aussi une liste sans boutique.
+  const rayonSecours = useMemo(() => {
+    const parRayonCle = new Map();
+    Object.keys(RAYON_ESSENTIELS).forEach((k) => {
+      const cle = RAYON_ESSENTIELS[k];
+      if (!parRayonCle.has(cle)) parRayonCle.set(cle, { cle, nom: t('menus.aisles.' + cle), noms: [] });
+      parRayonCle.get(cle).noms.push(t('listScreen.essentiels.' + k), k);
+    });
+    return creerRayonSecours([...parRayonCle.values()]);
+  }, [t]);
+  const cacheRayonRef = React.useRef({ produits: null, secours: null, cache: new Map() });
   const donneesListe = useMemo(() => {
     if (!parRayon) return activeItems;
-    if (cacheRayonRef.current.produits !== produits) cacheRayonRef.current = { produits, cache: new Map() };
-    const groupes = rangerParRayon(activeItems, produits, cacheRayonRef.current.cache);
+    const c = cacheRayonRef.current;
+    if (c.produits !== produits || c.secours !== rayonSecours) cacheRayonRef.current = { produits, secours: rayonSecours, cache: new Map() };
+    const groupes = rangerParRayon(activeItems, produits, cacheRayonRef.current.cache, rayonSecours);
     // Un seul groupe sans rayon reconnu (catalogue absent) : pas d'en-tête.
     if (groupes.length === 1 && groupes[0].cle === '_') return activeItems;
     const out = [];
@@ -893,7 +919,46 @@ export default function ListScreen() {
       g.items.forEach(it => out.push(it));
     });
     return out;
-  }, [parRayon, activeItems, produits]);
+  }, [parRayon, activeItems, produits, rayonSecours]);
+
+  // Après un ajout : l'article est centré à l'écran (jamais sous le bouton du bas ni le clavier),
+  // une fois le clavier refermé. Liste partagée modifiable : il arrive au retour du serveur.
+  const donneesListeRef = React.useRef(donneesListe);
+  donneesListeRef.current = donneesListe;
+  const minuterieDefilementRef = React.useRef(null);
+  const reessaiDefilementRef = React.useRef(false);
+  const defilerVers = React.useCallback((nom) => {
+    const i = indexArticle(donneesListeRef.current, nom);
+    if (i < 0 || !listeRef.current) return;
+    reessaiDefilementRef.current = true;
+    try { listeRef.current.scrollToIndex({ index: i, viewPosition: 0.5, animated: true }); } catch {}
+  }, []);
+  useEffect(() => {
+    const m = aMontrerRef.current;
+    if (!m) return;
+    if (indexArticle(donneesListe, m.nom) < 0) {
+      m.n += 1;
+      if (m.n > 5) aMontrerRef.current = null;
+      return;
+    }
+    aMontrerRef.current = null;
+    clearTimeout(minuterieDefilementRef.current);
+    minuterieDefilementRef.current = setTimeout(() => defilerVers(m.nom), 300);
+  }, [donneesListe, defilerVers]);
+  useEffect(() => () => clearTimeout(minuterieDefilementRef.current), []);
+  // Ligne pas encore mesurée : défilement approximatif, puis un second essai précis.
+  const surEchecDefilement = React.useCallback((info) => {
+    const l = listeRef.current;
+    if (!l || !info) return;
+    try { l.scrollToOffset({ offset: Math.max(0, (info.averageItemLength || 0) * info.index), animated: true }); } catch {}
+    // Un seul second essai : jamais de boucle d'échecs.
+    if (!reessaiDefilementRef.current) return;
+    reessaiDefilementRef.current = false;
+    clearTimeout(minuterieDefilementRef.current);
+    minuterieDefilementRef.current = setTimeout(() => {
+      try { listeRef.current && listeRef.current.scrollToIndex({ index: info.index, viewPosition: 0.5, animated: true }); } catch {}
+    }, 150);
+  }, []);
 
   // --- Prix estimé de ma liste (boutique la moins chère couvrant le plus d'articles) ---
   const [prixEstime, setPrixEstime] = useState(null);
@@ -1196,7 +1261,8 @@ export default function ListScreen() {
   const itemsToSend = articlesAEnvoyer(items, modeSelection ? selection : null);
   // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bordures + bouton)
   // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
-  const barreBasVisible = !readOnly && itemsToSend.length > 0;
+  // Clavier ouvert (saisie d'un article) : le bouton flottant est masqué, il cacherait les lignes.
+  const barreBasVisible = !readOnly && itemsToSend.length > 0 && !clavierOuvert;
   const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton + (prixEstime ? 26 : 0) : 0;
   const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
   const margeBasListe = hauteurBarreBas + hauteurToast + 24;
@@ -1240,7 +1306,7 @@ export default function ListScreen() {
           onSelectionner={() => { setSelection(new Set()); fermerFeuille(); }}
           onToutBarrer={() => { toggleStrikeAll(); fermerFeuille(); }}
           onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }}
-          parRayon={parRayon} onParRayon={() => { basculerParRayon(); fermerFeuille(); }} />
+          parRayon={parRayon} onParRayon={(v) => { choisirParRayon(v); fermerFeuille(); }} />
       );
     }
     if (f === 'listes' || f === 'creerListe' || f === 'renommerListe') {
@@ -1283,6 +1349,8 @@ export default function ListScreen() {
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <SafeAreaView style={lstyles.screen} edges={['top']}>
       <ReorderableList
+        ref={listeRef}
+        onScrollToIndexFailed={surEchecDefilement}
         data={donneesListe}
         onReorder={onReorder}
         keyExtractor={cleArticle}

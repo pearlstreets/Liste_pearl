@@ -317,7 +317,8 @@ export default function AccueilScreen() {
                   {t('accueil.reprendreListe')}
                 </Text>
                 <Text style={s.detail} numberOfLines={1}>
-                  {t('counts.items', { count: donnees.restants })}
+                  {/* Articles pas encore barrés : « 5 articles à acheter » (la liste peut en compter plus). */}
+                  {t('accueil.articlesAAcheter', { count: donnees.restants, defaultValue_one: '{{count}} article à acheter', defaultValue_other: '{{count}} articles à acheter' })}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={T.ink} />

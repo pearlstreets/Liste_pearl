@@ -1,0 +1,10 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "不分组"
+  },
+  "accueil": {
+    "articlesAAcheter": "待购 {{count}} 件",
+    "articlesAAcheter_one": "待购 {{count}} 件",
+    "articlesAAcheter_other": "待购 {{count}} 件"
+  }
+}

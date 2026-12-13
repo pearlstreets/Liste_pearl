@@ -1,0 +1,10 @@
+{
+  "listeAvancee": {
+    "sansRegroupement": "Ingen gruppering"
+  },
+  "accueil": {
+    "articlesAAcheter": "{{count}} varor att köpa",
+    "articlesAAcheter_one": "{{count}} vara att köpa",
+    "articlesAAcheter_other": "{{count}} varor att köpa"
+  }
+}
