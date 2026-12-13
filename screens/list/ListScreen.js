@@ -6,7 +6,7 @@ import { DeviceEventEmitter, AppState } from 'react-native';
 import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
@@ -67,6 +67,8 @@ export default function ListScreen() {
   }), [t, langueListe]);
   const tMenus = React.useCallback((k, o) => t('menus.' + k, o), [t]);
   const navigation = useNavigation();
+  // Feuilles de Ma Liste (Modal bord à bord) : jamais sous la barre d'état ni sous les boutons du bas.
+  const insetsListe = useSafeAreaInsets();
   // Liste demandée par l'onglet Menus (navigate('myList', { listId, n })) : ouverte
   // une seule fois par demande (n), au chargement ou au retour sur l'onglet.
   const route = useRoute();
@@ -1393,9 +1395,11 @@ export default function ListScreen() {
 
       {/* Fenêtre unique de Ma Liste : une feuille à la fois. */}
       <Modal visible={feuilleActive !== null} transparent animationType="fade" onRequestClose={retourFeuille} onDismiss={lancerApresFermeture}>
-        <KeyboardAvoidingView behavior="padding" style={lstyles.modalBackdrop}>
+        <KeyboardAvoidingView behavior="padding" style={[lstyles.modalBackdrop, { paddingTop: insetsListe.top + 8 }]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={fermerFeuilleCourante} accessibilityLabel={t('common.close', 'Fermer')} />
-          <Animated.View style={glisserFeuille.style}>
+          {/* flexShrink : boîte haute + clavier sur petit écran, elle rétrécit (sa liste défile) au lieu
+              de déborder en haut, et sa croix reste touchable. */}
+          <Animated.View style={[{ flexShrink: 1, marginBottom: insetsListe.bottom + 8 }, glisserFeuille.style]}>
             {contenuFeuille(feuilleActive || derniereFeuilleRef.current)}
             {/* Poignée dans la marge haute de la boîte (24 px), hors de la croix : rien ne bouge dans la boîte. */}
             <ZoneFermer glisser={glisserFeuille} label={t('common.close', 'Fermer')} style={ZONE_FERMER_BOITE} />

@@ -24,7 +24,7 @@ export default function MenuListe({
   onSelectionner, onToutBarrer, onEssentiels, parRayon, onParRayon,
 }) {
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <View style={lstyles.feuilleTete}>
         <TexteEquilibre style={[lstyles.modalTitle, { flex: 1, marginBottom: 0 }]}>{t('listScreen.plusDOptions', "Plus d'options")}</TexteEquilibre>
         <TouchableOpacity onPress={onFermer} activeOpacity={0.7} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} style={lstyles.fermerBtn}

@@ -24,7 +24,7 @@ function ProfilInvite({ t, profilPartage, onRetour, onFermer }) {
   const pu = (profilPartage && profilPartage.user) || {};
   const nom = pu.display_name || pu.name || pu.username;
   return (
-    <View style={[lstyles.modalBox, { alignItems:'center' }]}>
+    <View style={[lstyles.modalBox, { alignItems:'center', flexShrink: 1 }]}>
       <View style={{ alignSelf:'stretch' }}>
         <TeteFeuille t={t} titre="" onRetour={onRetour} onFermer={onFermer} />
       </View>
@@ -104,7 +104,7 @@ export default function FeuillePartage({ t, mode, onFermer, onRetour, partageabl
   const accepted = (granted && Array.isArray(granted.accepted)) ? granted.accepted : [];
   const pending = (granted && Array.isArray(granted.pending)) ? granted.pending : [];
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TeteFeuille t={t} titre={t('profile.listShares', 'Partage de listes')} onFermer={onFermer} />
       <ScrollView style={{ maxHeight: Math.max(320, height * 0.68) }} keyboardShouldPersistTaps="handled">
         {partageable && (

@@ -39,7 +39,7 @@ function SaisieNom({ t, titre, valeurInitiale, onChange, valeur, onValider, onAn
   useFocusDiffere(inputRef);
   const ok = !!(valeur || '').trim();
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TexteEquilibre style={lstyles.modalTitle}>{titre}</TexteEquilibre>
       <TextInput
         ref={inputRef}
@@ -81,7 +81,7 @@ export default function FeuilleListes({ t, mode, onFermer, myLists, readOnly, ac
     );
   }
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TeteFeuille t={t} titre={t('listScreen.chooseList', 'Choisir une liste')} onFermer={onFermer} />
       <ScrollView style={{ maxHeight: 380 }} keyboardShouldPersistTaps="handled">
         <Text style={[lstyles.sectionTitre, { marginTop: 4 }]}>{t('listScreen.myLists', 'Mes listes')}</Text>

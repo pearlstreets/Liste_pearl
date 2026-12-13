@@ -10,7 +10,7 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 export default function FeuilleScan({ t, scanArticles, setScanArticles, scanCoches, ajouterScan, onFermer }) {
   const articles = Array.isArray(scanArticles) ? scanArticles : [];
   return (
-    <View style={lstyles.modalBox}>
+    <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TexteEquilibre style={lstyles.modalTitle}>{t('listScreen.scanFoundTitle')}</TexteEquilibre>
       <ScrollView style={{ maxHeight: 360 }} keyboardShouldPersistTaps="handled">
         {articles.map((a, i) => (

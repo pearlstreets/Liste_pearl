@@ -4,7 +4,7 @@ import { getTokens } from "../../services/api";
 import Modal from '../../components/DeuxEcrans';
 import { View, Text, TouchableOpacity, Alert, ScrollView, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -97,10 +97,12 @@ export function DemandesPartageModale({ t, partage }) {
   const { shareRequestsVisible, setShareRequestsVisible } = partage;
   // Poignée en haut de la page : la toucher ou la glisser vers le bas ferme (comme la flèche).
   const glisser = useGlisserPourFermer(() => setShareRequestsVisible(false));
+  // Zone sûre du fournisseur racine (une SafeAreaView dans la Modal peut lire 0 sur Android bord à bord).
+  const insets = useSafeAreaInsets();
   return (
     <Modal visible={shareRequestsVisible} animationType="slide" onRequestClose={() => setShareRequestsVisible(false)}>
       <Animated.View style={[{ flex:1, backgroundColor:THEME.bg }, glisser.style]}>
-      <SafeAreaView style={{ flex:1, backgroundColor:THEME.bg }}>
+      <View style={{ flex:1, backgroundColor:THEME.bg, paddingTop:insets.top, paddingBottom:insets.bottom }}>
         <ZoneFermer glisser={glisser} label={t('common.close', 'Fermer')} style={{ minHeight:20, paddingTop:6, paddingBottom:0 }} />
         <View style={{ flexDirection:'row', alignItems:'center', paddingHorizontal:TAILLES.marge, paddingTop:8, paddingBottom:16, borderBottomWidth:1, borderBottomColor:THEME.border }}>
           <TouchableOpacity onPress={() => setShareRequestsVisible(false)} hitSlop={{top:10,bottom:10,left:10,right:10}}
@@ -112,7 +114,7 @@ export function DemandesPartageModale({ t, partage }) {
         <ScrollView contentContainerStyle={{ padding:TAILLES.marge }}>
           <DemandesPartageContenu t={t} partage={partage} />
         </ScrollView>
-      </SafeAreaView>
+      </View>
       </Animated.View>
     </Modal>
   );
