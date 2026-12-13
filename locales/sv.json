@@ -3645,7 +3645,13 @@
         "why_reps": "Förra gången: {{last}}. Samma vikt, sikta på en repetition till.",
         "why_reset": "Återgå till {{kg}} kg",
         "why_top": "Toppen av intervallet nådd och inget tyngre med din utrustning: sikta på fler repetitioner.",
-        "why_up": "Förra gången: {{last}}, i toppen av intervallet, därför +{{diff}} kg."
+        "why_up": "Förra gången: {{last}}, i toppen av intervallet, därför +{{diff}} kg.",
+        "passeFin": "Hoppade över: {{name}}. Flyttad till slutet av passet",
+        "passeFin_sub": "Flyttad till slutet av passet, görs efter de andra",
+        "seriesTotal": "{{count}} set totalt",
+        "seriesTotal_one": "{{count}} set totalt",
+        "seriesTotal_other": "{{count}} set totalt",
+        "seriesTotal_many": "{{count}} set totalt"
       },
       "mp_annuler": "Ångra",
       "mp_auto": "Låt appen justera varje vecka",
@@ -3865,7 +3871,9 @@
       "pg_seancesMois_many": "{{count}} pass",
       "pg_series_many": "{{n}} set",
       "pg_voirPlus_many": "Visa {{count}} till ({{total}} totalt)",
-      "pg_zonesOk_many": "{{count}} av {{total}} muskler i zonen"
+      "pg_zonesOk_many": "{{count}} av {{total}} muskler i zonen",
+      "mp_prevAucun": "Inget tidigare program ännu",
+      "wk_last_start_ajuster": "Startvikt beräknad åt dig. För tungt? Justera med − och +."
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -4200,7 +4208,11 @@
       "toutLePlanMange": "Åt hela dagens plan",
       "commeHier": "Som igår",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Anteckna dina måltider och din vikt"
+      "sansObjectif": "Anteckna dina måltider och din vikt",
+      "eauVide": "Inget glas vatten noterat under perioden.",
+      "noterEau": "Notera ett glas",
+      "sommeilVide": "Ingen natt noterad under perioden.",
+      "noterNuit": "Notera min natt"
     },
     "demander": {
       "titre": "Fråga",
@@ -4247,7 +4259,8 @@
         "muscu1": "Axlar utan utrustning",
         "muscu2": "Pass på 20 minuter",
         "muscu3": "Ont i knät, ersätt knäböjningarna",
-        "muscu4": "Rumpa hemma"
+        "muscu4": "Rumpa hemma",
+        "muscu45": "Pass på 45 minuter"
       },
       "rep": {
         "recettes": "Här är några idéer till er.",
@@ -4714,6 +4727,15 @@
         "evite": "Undviker",
         "jamais": "Aldrig"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Sparat, används vid nästa planering"
+      },
+      "tempsMaxAide": "Varje dag: inget längre recept föreslås.",
+      "rapideAide": "Måndag till fredag, helst. Helgen förblir fri.",
+      "recomposerCourt": "Planera om veckan",
+      "rechercherRecette": "Sök ett recept"
     }
   },
   "counts": {

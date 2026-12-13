@@ -3643,7 +3643,13 @@
         "why_reps": "Vorige keer: {{last}}. Zelfde gewicht, probeer één herhaling meer.",
         "why_reset": "Terug naar {{kg}} kg",
         "why_top": "Bovenkant van het bereik gehaald en niets zwaarders met uw materiaal: ga voor meer herhalingen.",
-        "why_up": "Vorige keer: {{last}}, bovenaan het bereik, dus +{{diff}} kg."
+        "why_up": "Vorige keer: {{last}}, bovenaan het bereik, dus +{{diff}} kg.",
+        "passeFin": "Overgeslagen: {{name}}. Naar het einde van de sessie verplaatst",
+        "passeFin_sub": "Naar het einde van de sessie verplaatst, na de andere",
+        "seriesTotal": "{{count}} sets in totaal",
+        "seriesTotal_one": "{{count}} set in totaal",
+        "seriesTotal_other": "{{count}} sets in totaal",
+        "seriesTotal_many": "{{count}} sets in totaal"
       },
       "mp_annuler": "Ongedaan maken",
       "mp_auto": "De app elke week laten aanpassen",
@@ -3863,7 +3869,9 @@
       "pg_seancesMois_many": "{{count}} trainingen",
       "pg_series_many": "{{n}} sets",
       "pg_voirPlus_many": "Nog {{count}} tonen ({{total}} in totaal)",
-      "pg_zonesOk_many": "{{count}} van {{total}} spieren in de zone"
+      "pg_zonesOk_many": "{{count}} van {{total}} spieren in de zone",
+      "mp_prevAucun": "Nog geen vorig programma",
+      "wk_last_start_ajuster": "Startgewicht voor u berekend. Te zwaar? Pas het aan met − en +."
     },
     "courses": {
       "byAisle": "Per schap",
@@ -4198,7 +4206,11 @@
       "toutLePlanMange": "Hele dagplan gegeten",
       "commeHier": "Zoals gisteren",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Noteer uw maaltijden en uw gewicht"
+      "sansObjectif": "Noteer uw maaltijden en uw gewicht",
+      "eauVide": "Geen glas water genoteerd in deze periode.",
+      "noterEau": "Een glas noteren",
+      "sommeilVide": "Geen nacht genoteerd in deze periode.",
+      "noterNuit": "Mijn nacht noteren"
     },
     "demander": {
       "titre": "Vragen",
@@ -4245,7 +4257,8 @@
         "muscu1": "Schouders zonder materiaal",
         "muscu2": "Sessie van 20 minuten",
         "muscu3": "Pijn aan de knie, squats vervangen",
-        "muscu4": "Billen thuis"
+        "muscu4": "Billen thuis",
+        "muscu45": "Sessie van 45 minuten"
       },
       "rep": {
         "recettes": "Hier zijn enkele ideeën voor u.",
@@ -4712,6 +4725,15 @@
         "evite": "Vermijd ik",
         "jamais": "Nooit"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Opgeslagen, meegenomen bij de volgende planning"
+      },
+      "tempsMaxAide": "Elke dag: er wordt geen langer recept voorgesteld.",
+      "rapideAide": "Maandag tot vrijdag, bij voorkeur. Het weekend blijft vrij.",
+      "recomposerCourt": "Week opnieuw samenstellen",
+      "rechercherRecette": "Recept zoeken"
     }
   },
   "counts": {

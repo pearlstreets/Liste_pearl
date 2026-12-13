@@ -3641,7 +3641,13 @@
         "why_reps": "前回：{{last}}。同じ重量で、1レップ多く目指しましょう。",
         "why_reset": "{{kg}} kgに戻す",
         "why_top": "範囲の上限に達し、お手持ちの器具ではこれ以上重くできません。レップ数を増やしましょう。",
-        "why_up": "前回：{{last}}、範囲の上限に到達したので +{{diff}} kg。"
+        "why_up": "前回：{{last}}、範囲の上限に到達したので +{{diff}} kg。",
+        "passeFin": "スキップ：{{name}}。セッションの最後に移動しました",
+        "passeFin_sub": "セッションの最後に移動し、他の種目の後に行います",
+        "seriesTotal": "合計 {{count}} セット",
+        "seriesTotal_other": "合計 {{count}} セット",
+        "seriesTotal_many": "合計 {{count}} セット",
+        "seriesTotal_one": "合計 {{count}} セット"
       },
       "mp_annuler": "元に戻す",
       "mp_auto": "毎週アプリに調整を任せる",
@@ -3861,7 +3867,9 @@
       "pg_seancesMois_many": "{{count}} 回",
       "pg_series_many": "{{n}} セット",
       "pg_voirPlus_many": "さらに {{count}} 件表示（全 {{total}} 件）",
-      "pg_zonesOk_many": "{{total}} 部位中 {{count}} 部位が目標内"
+      "pg_zonesOk_many": "{{total}} 部位中 {{count}} 部位が目標内",
+      "mp_prevAucun": "以前のプログラムはまだありません",
+      "wk_last_start_ajuster": "開始重量はあなたに合わせて計算されています。重すぎる場合は − と + で調整してください。"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -4196,7 +4204,11 @@
       "toutLePlanMange": "今日のプランをすべて食べた",
       "commeHier": "昨日と同じ",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "食事と体重を記録しましょう"
+      "sansObjectif": "食事と体重を記録しましょう",
+      "eauVide": "この期間に記録された水はありません。",
+      "noterEau": "1杯を記録",
+      "sommeilVide": "この期間に記録された睡眠はありません。",
+      "noterNuit": "睡眠を記録"
     },
     "demander": {
       "titre": "質問する",
@@ -4243,7 +4255,8 @@
         "muscu1": "器具なしで肩",
         "muscu2": "20分のセッション",
         "muscu3": "膝が痛い、スクワットを置き換え",
-        "muscu4": "自宅でお尻"
+        "muscu4": "自宅でお尻",
+        "muscu45": "45分のセッション"
       },
       "rep": {
         "recettes": "おすすめのアイデアです。",
@@ -4710,6 +4723,15 @@
         "evite": "避けたい",
         "jamais": "絶対に食べない"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "保存しました。次の献立作成から反映されます"
+      },
+      "tempsMaxAide": "毎日：これより時間のかかるレシピは提案されません。",
+      "rapideAide": "できれば月曜日から金曜日。週末は自由です。",
+      "recomposerCourt": "1週間を組み直す",
+      "rechercherRecette": "レシピを検索"
     }
   },
   "counts": {

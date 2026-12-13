@@ -3647,7 +3647,13 @@
         "why_reps": "Da última vez: {{last}}. Mesma carga, tente uma repetição a mais.",
         "why_reset": "Voltar a {{kg}} kg",
         "why_top": "Topo da faixa atingido e nada mais pesado com o seu equipamento: busque mais repetições.",
-        "why_up": "Da última vez: {{last}}, no topo da faixa, por isso +{{diff}} kg."
+        "why_up": "Da última vez: {{last}}, no topo da faixa, por isso +{{diff}} kg.",
+        "passeFin": "Pulado: {{name}}. Movido para o fim do treino",
+        "passeFin_sub": "Movido para o fim do treino, para fazer depois dos outros",
+        "seriesTotal": "{{count}} séries no total",
+        "seriesTotal_many": "{{count}} séries no total",
+        "seriesTotal_one": "{{count}} série no total",
+        "seriesTotal_other": "{{count}} séries no total"
       },
       "mp_annuler": "Desfazer",
       "mp_auto": "Deixar a app ajustar todas as semanas",
@@ -3867,7 +3873,9 @@
       "pg_zonesOk_many": "{{count}} músculos de {{total}} na zona",
       "pg_archChargement": "Carregando…",
       "pg_archVoir": "Ver sessões mais antigas (arquivo)",
-      "pg_impNoteContexte": "Elas já contam em Progresso. A próxima sessão sugerida, as cargas recomendadas e os recordes vão considerá-las quando reabrir o app."
+      "pg_impNoteContexte": "Elas já contam em Progresso. A próxima sessão sugerida, as cargas recomendadas e os recordes vão considerá-las quando reabrir o app.",
+      "mp_prevAucun": "Ainda não há nenhum programa anterior",
+      "wk_last_start_ajuster": "Carga inicial calculada para você. Pesado demais? Ajuste com − e +."
     },
     "courses": {
       "byAisle": "Por corredor",
@@ -4202,7 +4210,11 @@
       "toutLePlanMange": "Comi todo o plano do dia",
       "commeHier": "Como ontem",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Registe as suas refeições e o seu peso"
+      "sansObjectif": "Registe as suas refeições e o seu peso",
+      "eauVide": "Nenhum copo de água anotado neste período.",
+      "noterEau": "Anotar um copo",
+      "sommeilVide": "Nenhuma noite anotada neste período.",
+      "noterNuit": "Anotar minha noite"
     },
     "demander": {
       "titre": "Perguntar",
@@ -4249,7 +4261,8 @@
         "muscu1": "Ombros sem equipamento",
         "muscu2": "Treino de 20 minutos",
         "muscu3": "Dor no joelho, substituir os agachamentos",
-        "muscu4": "Glúteos em casa"
+        "muscu4": "Glúteos em casa",
+        "muscu45": "Treino de 45 minutos"
       },
       "rep": {
         "recettes": "Aqui ficam algumas ideias para si.",
@@ -4720,6 +4733,15 @@
         "evite": "Evito",
         "jamais": "Nunca"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Guardado, considerado na próxima composição"
+      },
+      "tempsMaxAide": "Todos os dias: nenhuma receita mais longa é sugerida.",
+      "rapideAide": "De segunda a sexta, de preferência. O fim de semana fica livre.",
+      "recomposerCourt": "Recompor a semana",
+      "rechercherRecette": "Pesquisar uma receita"
     }
   },
   "counts": {

@@ -3643,7 +3643,13 @@
         "why_reps": "Letztes Mal: {{last}}. Gleiches Gewicht, versuchen Sie eine Wiederholung mehr.",
         "why_reset": "Zurück zu {{kg}} kg",
         "why_top": "Oberes Ende erreicht und nichts Schwereres mit Ihrer Ausrüstung: mehr Wiederholungen anstreben.",
-        "why_up": "Letztes Mal: {{last}}, am oberen Ende des Bereichs, daher +{{diff}} kg."
+        "why_up": "Letztes Mal: {{last}}, am oberen Ende des Bereichs, daher +{{diff}} kg.",
+        "passeFin": "Übersprungen: {{name}}. Ans Ende des Trainings verschoben",
+        "passeFin_sub": "Ans Ende des Trainings verschoben, nach den anderen",
+        "seriesTotal": "{{count}} Sätze insgesamt",
+        "seriesTotal_one": "{{count}} Satz insgesamt",
+        "seriesTotal_other": "{{count}} Sätze insgesamt",
+        "seriesTotal_many": "{{count}} Sätze insgesamt"
       },
       "mp_annuler": "Rückgängig",
       "mp_auto": "Die App jede Woche anpassen lassen",
@@ -3863,7 +3869,9 @@
       "pg_seancesMois_many": "{{count}} Trainings",
       "pg_series_many": "{{n}} Sätze",
       "pg_voirPlus_many": "{{count}} weitere anzeigen ({{total}} insgesamt)",
-      "pg_zonesOk_many": "{{count}} von {{total}} Muskeln im Zielbereich"
+      "pg_zonesOk_many": "{{count}} von {{total}} Muskeln im Zielbereich",
+      "mp_prevAucun": "Noch kein früheres Programm",
+      "wk_last_start_ajuster": "Startgewicht für Sie berechnet. Zu schwer? Passen Sie es mit − und + an."
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -4198,7 +4206,11 @@
       "toutLePlanMange": "Ganzen Tagesplan gegessen",
       "commeHier": "Wie gestern",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Notieren Sie Ihre Mahlzeiten und Ihr Gewicht"
+      "sansObjectif": "Notieren Sie Ihre Mahlzeiten und Ihr Gewicht",
+      "eauVide": "Kein Glas Wasser in diesem Zeitraum eingetragen.",
+      "noterEau": "Ein Glas eintragen",
+      "sommeilVide": "Keine Nacht in diesem Zeitraum eingetragen.",
+      "noterNuit": "Meine Nacht eintragen"
     },
     "demander": {
       "titre": "Fragen",
@@ -4245,7 +4257,8 @@
         "muscu1": "Schultern ohne Geräte",
         "muscu2": "Training von 20 Minuten",
         "muscu3": "Knieschmerzen, Kniebeugen ersetzen",
-        "muscu4": "Gesäß zu Hause"
+        "muscu4": "Gesäß zu Hause",
+        "muscu45": "Training von 45 Minuten"
       },
       "rep": {
         "recettes": "Hier sind einige Ideen für Sie.",
@@ -4712,6 +4725,15 @@
         "evite": "Meide ich",
         "jamais": "Nie"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Gespeichert, gilt ab der nächsten Planung"
+      },
+      "tempsMaxAide": "Jeden Tag: Es wird kein längeres Rezept vorgeschlagen.",
+      "rapideAide": "Montag bis Freitag, wenn möglich. Das Wochenende bleibt frei.",
+      "recomposerCourt": "Woche neu planen",
+      "rechercherRecette": "Rezept suchen"
     }
   },
   "counts": {

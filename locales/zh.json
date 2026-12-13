@@ -3641,7 +3641,13 @@
         "why_reps": "上次：{{last}}。保持重量，争取多做一次。",
         "why_reset": "恢复为 {{kg}} 公斤",
         "why_top": "已达到范围上限，您的器材无法再加重：争取多做几次。",
-        "why_up": "上次：{{last}}，达到范围上限，因此 +{{diff}} 公斤。"
+        "why_up": "上次：{{last}}，达到范围上限，因此 +{{diff}} 公斤。",
+        "passeFin": "已跳过：{{name}}。已移到训练最后",
+        "passeFin_sub": "已移到训练最后，在其他动作之后完成",
+        "seriesTotal": "共 {{count}} 组",
+        "seriesTotal_other": "共 {{count}} 组",
+        "seriesTotal_many": "共 {{count}} 组",
+        "seriesTotal_one": "共 {{count}} 组"
       },
       "mp_annuler": "撤销",
       "mp_auto": "让应用每周自动调整",
@@ -3861,7 +3867,9 @@
       "pg_seancesMois_many": "{{count}} 次训练",
       "pg_series_many": "{{n}} 组",
       "pg_voirPlus_many": "再显示 {{count}} 条（共 {{total}} 条）",
-      "pg_zonesOk_many": "{{total}} 个肌群中有 {{count}} 个在目标内"
+      "pg_zonesOk_many": "{{total}} 个肌群中有 {{count}} 个在目标内",
+      "mp_prevAucun": "暂无以前的计划",
+      "wk_last_start_ajuster": "起始重量已为您计算。太重？请用 − 和 + 调整。"
     },
     "courses": {
       "byAisle": "按货架",
@@ -4196,7 +4204,11 @@
       "toutLePlanMange": "今日计划已全部吃完",
       "commeHier": "和昨天一样",
       "kcalSeul": "{{mange}} 千卡",
-      "sansObjectif": "记录您的饮食和体重"
+      "sansObjectif": "记录您的饮食和体重",
+      "eauVide": "此期间未记录饮水。",
+      "noterEau": "记录一杯",
+      "sommeilVide": "此期间未记录睡眠。",
+      "noterNuit": "记录我的睡眠"
     },
     "demander": {
       "titre": "提问",
@@ -4243,7 +4255,8 @@
         "muscu1": "无器械练肩",
         "muscu2": "20分钟训练",
         "muscu3": "膝盖疼，替换深蹲",
-        "muscu4": "在家练臀"
+        "muscu4": "在家练臀",
+        "muscu45": "45分钟训练"
       },
       "rep": {
         "recettes": "为您推荐以下想法。",
@@ -4710,6 +4723,15 @@
         "evite": "尽量避免",
         "jamais": "绝不"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "已保存，下次生成菜单时生效"
+      },
+      "tempsMaxAide": "每天：不会推荐用时更长的食谱。",
+      "rapideAide": "尽量在周一至周五。周末不受限制。",
+      "recomposerCourt": "重新安排本周",
+      "rechercherRecette": "搜索食谱"
     }
   },
   "counts": {

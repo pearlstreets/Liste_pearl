@@ -3647,7 +3647,13 @@
         "why_reps": "L’ultima volta: {{last}}. Stesso carico, punti a una ripetizione in più.",
         "why_reset": "Torni a {{kg}} kg",
         "why_top": "Parte alta dell’intervallo raggiunta e niente di più pesante con la sua attrezzatura: punti a più ripetizioni.",
-        "why_up": "L’ultima volta: {{last}}, in cima all’intervallo, quindi +{{diff}} kg."
+        "why_up": "L’ultima volta: {{last}}, in cima all’intervallo, quindi +{{diff}} kg.",
+        "passeFin": "Saltato: {{name}}. Spostato alla fine della sessione",
+        "passeFin_sub": "Spostato alla fine della sessione, da fare dopo gli altri",
+        "seriesTotal": "{{count}} serie in totale",
+        "seriesTotal_many": "{{count}} serie in totale",
+        "seriesTotal_one": "{{count}} serie in totale",
+        "seriesTotal_other": "{{count}} serie in totale"
       },
       "mp_annuler": "Annulla",
       "mp_auto": "Lasci che l'app regoli ogni settimana",
@@ -3867,7 +3873,9 @@
       "pg_zonesOk_many": "{{count}} muscoli su {{total}} nella zona",
       "pg_archChargement": "Caricamento…",
       "pg_archVoir": "Veda le sessioni più vecchie (archivio)",
-      "pg_impNoteContexte": "Contano già in Progressi. La prossima sessione proposta, i carichi consigliati e i record le considereranno quando riaprirà l’app."
+      "pg_impNoteContexte": "Contano già in Progressi. La prossima sessione proposta, i carichi consigliati e i record le considereranno quando riaprirà l’app.",
+      "mp_prevAucun": "Ancora nessun programma precedente",
+      "wk_last_start_ajuster": "Carico iniziale calcolato per Lei. Troppo pesante? Lo regoli con − e +."
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -4202,7 +4210,11 @@
       "toutLePlanMange": "Mangiato tutto il piano del giorno",
       "commeHier": "Come ieri",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Annoti i suoi pasti e il suo peso"
+      "sansObjectif": "Annoti i suoi pasti e il suo peso",
+      "eauVide": "Nessun bicchiere d'acqua annotato in questo periodo.",
+      "noterEau": "Annotare un bicchiere",
+      "sommeilVide": "Nessuna notte annotata in questo periodo.",
+      "noterNuit": "Annotare la mia notte"
     },
     "demander": {
       "titre": "Chiedere",
@@ -4249,7 +4261,8 @@
         "muscu1": "Spalle senza attrezzi",
         "muscu2": "Sessione da 20 minuti",
         "muscu3": "Dolore al ginocchio, sostituire gli squat",
-        "muscu4": "Glutei a casa"
+        "muscu4": "Glutei a casa",
+        "muscu45": "Sessione da 45 minuti"
       },
       "rep": {
         "recettes": "Ecco qualche idea per voi.",
@@ -4720,6 +4733,15 @@
         "evite": "Lo evito",
         "jamais": "Mai"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Salvato, considerato nella prossima composizione"
+      },
+      "tempsMaxAide": "Tutti i giorni: non viene proposta nessuna ricetta più lunga.",
+      "rapideAide": "Dal lunedì al venerdì, di preferenza. Il fine settimana resta libero.",
+      "recomposerCourt": "Ricomponga la settimana",
+      "rechercherRecette": "Cerchi una ricetta"
     }
   },
   "counts": {

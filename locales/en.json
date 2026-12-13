@@ -3645,7 +3645,13 @@
         "why_reps": "Last time: {{last}}. Same weight, aim for one more rep.",
         "why_reset": "Go back to {{kg}} kg",
         "why_top": "Top of the range reached and nothing heavier with your equipment: aim for more reps.",
-        "why_up": "Last time: {{last}}, at the top of the range, so +{{diff}} kg."
+        "why_up": "Last time: {{last}}, at the top of the range, so +{{diff}} kg.",
+        "passeFin": "Skipped: {{name}}. Moved to the end of the session",
+        "passeFin_sub": "Moved to the end of the session, to do after the others",
+        "seriesTotal": "{{count}} sets in total",
+        "seriesTotal_one": "{{count}} set in total",
+        "seriesTotal_other": "{{count}} sets in total",
+        "seriesTotal_many": "{{count}} sets in total"
       },
       "mp_annuler": "Undo",
       "mp_auto": "Let the app adjust every week",
@@ -3865,7 +3871,9 @@
       "pg_seancesMois_many": "{{count}} sessions",
       "pg_series_many": "{{n}} sets",
       "pg_voirPlus_many": "Show {{count}} more ({{total}} in total)",
-      "pg_zonesOk_many": "{{count}} muscles out of {{total}} in the zone"
+      "pg_zonesOk_many": "{{count}} muscles out of {{total}} in the zone",
+      "mp_prevAucun": "No previous program yet",
+      "wk_last_start_ajuster": "Starting weight calculated for you. Too heavy? Adjust it with − and +."
     },
     "courses": {
       "byAisle": "By aisle",
@@ -4200,7 +4208,11 @@
       "toutLePlanMange": "Ate the whole day's plan",
       "commeHier": "Same as yesterday",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Log your meals and weight"
+      "sansObjectif": "Log your meals and weight",
+      "eauVide": "No glass of water logged for this period.",
+      "noterEau": "Log a glass",
+      "sommeilVide": "No night logged for this period.",
+      "noterNuit": "Log my night"
     },
     "demander": {
       "titre": "Ask",
@@ -4247,7 +4259,8 @@
         "muscu1": "Shoulders, no equipment",
         "muscu2": "20 minute session",
         "muscu3": "Sore knee, replace the squats",
-        "muscu4": "Glutes at home"
+        "muscu4": "Glutes at home",
+        "muscu45": "45 minute session"
       },
       "rep": {
         "recettes": "Here are some ideas for you.",
@@ -4714,6 +4727,15 @@
         "evite": "Avoid",
         "jamais": "Never"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Saved, used for the next menu plan"
+      },
+      "tempsMaxAide": "Every day: no longer recipe is suggested.",
+      "rapideAide": "Monday to Friday, preferably. Weekends stay free.",
+      "recomposerCourt": "Recompose the week",
+      "rechercherRecette": "Search for a recipe"
     }
   },
   "counts": {

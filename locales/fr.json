@@ -3641,7 +3641,13 @@
         "why_reps": "La dernière fois : {{last}}. Même charge, visez une répétition de plus.",
         "why_reset": "Revenir à {{kg}} kg",
         "why_top": "Haut de la fourchette atteint et rien de plus lourd avec votre matériel : visez plus de répétitions.",
-        "why_up": "La dernière fois : {{last}}, en haut de la fourchette, d’où +{{diff}} kg."
+        "why_up": "La dernière fois : {{last}}, en haut de la fourchette, d’où +{{diff}} kg.",
+        "passeFin": "Passé : {{name}}. Placé en fin de séance",
+        "passeFin_sub": "Placé en fin de séance, à faire après les autres",
+        "seriesTotal": "{{count}} séries au total",
+        "seriesTotal_many": "{{count}} séries au total",
+        "seriesTotal_one": "{{count}} série au total",
+        "seriesTotal_other": "{{count}} séries au total"
       },
       "mp_annuler": "Annuler",
       "mp_auto": "Laisser l'app ajuster chaque semaine",
@@ -3861,7 +3867,9 @@
       "pg_zonesOk_many": "{{count}} muscles sur {{total}} dans la zone",
       "pg_archChargement": "Chargement…",
       "pg_archVoir": "Voir les séances plus anciennes (archive)",
-      "pg_impNoteContexte": "Elles comptent déjà dans Progrès. La prochaine séance proposée, les charges conseillées et les records en tiendront compte à la réouverture de l’app."
+      "pg_impNoteContexte": "Elles comptent déjà dans Progrès. La prochaine séance proposée, les charges conseillées et les records en tiendront compte à la réouverture de l’app.",
+      "mp_prevAucun": "Aucun programme précédent pour l'instant",
+      "wk_last_start_ajuster": "Charge de départ calculée pour vous. Trop lourd ? Ajustez-la avec − et +."
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -4196,7 +4204,11 @@
       "toutLePlanMange": "Tout le plan du jour mangé",
       "commeHier": "Comme hier",
       "kcalSeul": "{{mange}} kcal",
-      "sansObjectif": "Notez vos repas et votre poids"
+      "sansObjectif": "Notez vos repas et votre poids",
+      "eauVide": "Aucun verre d'eau noté sur cette période.",
+      "noterEau": "Noter un verre",
+      "sommeilVide": "Aucune nuit notée sur cette période.",
+      "noterNuit": "Noter ma nuit"
     },
     "demander": {
       "titre": "Demander",
@@ -4243,7 +4255,8 @@
         "muscu1": "Épaules sans matériel",
         "muscu2": "Séance de 20 minutes",
         "muscu3": "Mal au genou, remplacer les squats",
-        "muscu4": "Fessiers à la maison"
+        "muscu4": "Fessiers à la maison",
+        "muscu45": "Séance de 45 min"
       },
       "rep": {
         "recettes": "Voici des idées pour vous.",
@@ -4710,6 +4723,15 @@
         "evite": "J'évite",
         "jamais": "Jamais"
       }
+    },
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Enregistré, compté à la prochaine composition"
+      },
+      "tempsMaxAide": "Tous les jours : aucune recette plus longue n’est proposée.",
+      "rapideAide": "Du lundi au vendredi, de préférence. Le week-end reste libre.",
+      "recomposerCourt": "Recomposer la semaine",
+      "rechercherRecette": "Rechercher une recette"
     }
   },
   "counts": {
