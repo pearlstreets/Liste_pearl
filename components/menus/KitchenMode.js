@@ -373,9 +373,13 @@ export default function KitchenMode({ id, persons, onClose }) {
       asked.current = true;
       askCookPermission().then(() => syncAlarms(SRef.current));
     }
+    recaler.current = true;
     act((St) => launch(plan, St, i), 'go');
   };
-  const onDone = (i) => act((St) => finish(plan, St, i), 'ok');
+  const onDone = (i) => {
+    recaler.current = true;
+    act((St) => finish(plan, St, i), 'ok');
+  };
   const onStepPause = (i) => act((St) => toggleStep(St, i), 'pause', { history: false });
   const onCookPause = (k) => act((St) => toggleCook(St, k), 'pause', { history: false });
   const onCancel = (k) => act((St) => cancelCook(plan, St, k), 'cancel');
@@ -392,6 +396,7 @@ export default function KitchenMode({ id, persons, onClose }) {
     const h = hist.slice(0, -1);
     histRef.current = h;
     setHist(h);
+    recaler.current = true;
     act((St) => undoState(plan, St, prev), 'undo', { history: false });
   };
   const onRestart = () => {
@@ -417,6 +422,18 @@ export default function KitchenMode({ id, persons, onClose }) {
 
   const scroll = useRef(null);
   const nowY = useRef(0);
+  // Après Lancer / C'est fait / Défaire : la carte « À faire maintenant » est recalée en haut de la
+  // liste dès sa nouvelle mise en page (titre entier, boutons visibles au-dessus de la barre du bas).
+  const recaler = useRef(false);
+  const surPlaceCarte = (y) => {
+    nowY.current = y;
+    if (!recaler.current) return;
+    recaler.current = false;
+    const St = SRef.current;
+    // un bandeau d'alerte est en haut de la liste : il reste visible en entier
+    const alerte = St.cooks.some((c) => c.ok && consumerOf(St, c.k) >= 0);
+    if (scroll.current) scroll.current.scrollTo({ y: alerte ? 0 : Math.max(0, y - 8), animated: true });
+  };
   const anim = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!up) return;
@@ -427,14 +444,10 @@ export default function KitchenMode({ id, persons, onClose }) {
       duration: 350,
       useNativeDriver: Platform.OS !== 'web',
     }).start();
-    if (scroll.current)
-      scroll.current.scrollTo({
-        // un bandeau d'alerte est en haut de la liste : il reste visible en entier
-        y: SRef.current.cooks.some((c) => c.ok && consumerOf(SRef.current, c.k) >= 0)
-          ? 0
-          : Math.max(0, nowY.current - 80),
-        animated: true,
-      });
+    // recalage tout de suite, puis à la nouvelle mise en page de la carte
+    recaler.current = true;
+    surPlaceCarte(nowY.current);
+    recaler.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [up, anim]);
 
@@ -623,9 +636,7 @@ export default function KitchenMode({ id, persons, onClose }) {
               ],
             },
           ]}
-          onLayout={(e) => {
-            nowY.current = e.nativeEvent.layout.y;
-          }}
+          onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y)}
         >
           <Text style={s.nl}>{t('cook.k.now')}</Text>
           <TexteEquilibre style={s.nowTitle}>{textOf(x)}</TexteEquilibre>
@@ -720,7 +731,7 @@ export default function KitchenMode({ id, persons, onClose }) {
       if (w >= 0) {
         const m = missing(plan, S, w);
         body.push(
-          <View key="wait" style={s.wait} onLayout={(e) => (nowY.current = e.nativeEvent.layout.y)}>
+          <View key="wait" style={s.wait} onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y)}>
             <Text style={[s.nl, { color: ORANGE }]}>{t('cook.k.idle')}</Text>
             <TexteEquilibre style={[s.nt, { textAlign: 'center' }]}>
               {m
@@ -1109,21 +1120,22 @@ const s = creerStyles(() => ({
   },
   qtTxt: { fontSize: 14, fontWeight: '700', color: CREME },
   nd: { fontSize: 14, color: SECOND, lineHeight: 20 },
+  // minuteur compact : C'est fait, Pause et +1 min restent visibles sans défiler
   ring: {
     alignSelf: 'center',
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    borderWidth: 6,
+    width: 124,
+    height: 124,
+    borderRadius: 62,
+    borderWidth: 5,
     borderColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 16,
-    marginTop: 8,
-    marginBottom: 16,
+    paddingHorizontal: 12,
+    marginTop: 4,
+    marginBottom: 12,
   },
   big: {
-    fontSize: 50,
+    fontSize: 38,
     fontWeight: '600',
     textAlign: 'center',
     color: CREME,
