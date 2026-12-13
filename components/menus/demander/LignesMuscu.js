@@ -33,7 +33,7 @@ const CMD_FR = {
  * Commande rapide (« séance de 45 min »…) : « Appliquer », puis « Fait » et « Annuler » (tout est rendu tel
  * quel : fiche et programme d'avant). Rien n'est changé sans l'appui.
  */
-function CarteCommande({ cmd }) {
+function CarteCommande({ cmd, cle, marquerFait }) {
   const t = useT();
   const mu = useMuscu();
   const [etat, setEtat] = useState(null); // null | { undo } | 'rien' | 'annule'
@@ -61,7 +61,9 @@ function CarteCommande({ cmd }) {
     } catch {
       r = null;
     }
-    setEtat(r && typeof r.undo === 'function' ? { undo: r.undo } : 'rien');
+    const ok = r && typeof r.undo === 'function';
+    setEtat(ok ? { undo: r.undo } : 'rien');
+    if (ok && marquerFait) marquerFait(cle);
   };
   const annuler = () => {
     try {
@@ -70,6 +72,7 @@ function CarteCommande({ cmd }) {
       // rien n'a changé
     }
     setEtat('annule');
+    if (marquerFait) marquerFait(cle, false);
   };
   const fait = etat && typeof etat === 'object';
   return (
@@ -219,7 +222,10 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
     <View>
       {sansProgramme ? <TexteEquilibre style={s.info}>{t('demander.pasDeProgramme')}</TexteEquilibre> : null}
       {actions.map((a, k) => {
-        if (a.type === 'commande') return <CarteCommande key={`commande-${k}`} cmd={a.cmd} />;
+        if (a.type === 'commande')
+          return (
+            <CarteCommande key={`commande-${k}`} cmd={a.cmd} cle={`commande-${k}`} marquerFait={marquerFait} />
+          );
         if (a.type === 'seance') {
           const liste = a.exercices.filter((x) => exerciseById(x.exerciceId));
           if (!liste.length) return null;
