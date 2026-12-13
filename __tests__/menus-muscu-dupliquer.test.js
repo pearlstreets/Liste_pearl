@@ -5,6 +5,7 @@ import { buildProgram, cleanProgram } from '../lib/menus/muscuTraining';
 import { progressiveProgram } from '../lib/menus/muscuMontee';
 import { duplicateDay, copiesConformes, setSetsInProgram } from '../lib/menus/muscuProgramme';
 import { reposApres, REPOS_DEPART } from '../lib/menus/muscuSeanceReglages';
+import { moveExerciseToEnd } from '../lib/menus/muscuSeance';
 
 const MON = '2026-11-02';
 const ctx = (p) => ({
@@ -58,5 +59,14 @@ describe('repos par défaut', () => {
     expect(reposApres('poly', 120, 135)).toBe(135);
     expect(reposApres('poly', 120, 105)).toBe(105);
     expect(reposApres('poly', 15, 0)).toBe(0);
+  });
+});
+
+describe('passer un exercice depuis la liste', () => {
+  const s = { exercises: [{ exId: 'a' }, { exId: 'b' }, { exId: 'c' }] };
+  test('placé en fin de séance, ordre des autres gardé', () => {
+    expect(moveExerciseToEnd(s, 0).exercises.map((x) => x.exId)).toEqual(['b', 'c', 'a']);
+    expect(moveExerciseToEnd(s, 2)).toBe(s);
+    expect(moveExerciseToEnd(s, 9)).toBe(s);
   });
 });

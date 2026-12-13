@@ -85,6 +85,7 @@ import {
   restAfter,
   firstUndone,
   moveExercise,
+  moveExerciseToEnd,
   progressOf,
   removeExercise,
   removeSet,
@@ -172,6 +173,7 @@ const setLine = (t, fmt, st, ex) => {
 
 /** Bilan de séance (écran 10) : trophée, chiffres, repas conseillé, prochaine séance. */
 const IMG_HERO = require('../../../assets/muscu/hero-green.png');
+const rien = () => {};
 
 function Summary({ result, onClose, insets }) {
   const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
@@ -423,6 +425,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [wDone, setWDone] = useState({}); // échauffements faits : { `${séance}:${exId}`: nombre }
   const [footH, setFootH] = useState(0);
   const scrollRef = useRef(null);
+  // Série faite rouverte : l'éditeur qui s'ouvre sous elle est amené à l'écran (sinon caché sous « Valider »).
+  const setListY = useRef(0);
+  const editeurVu = useRef(null);
+  const montrerEditeur = useCallback((k, y) => {
+    if (editeurVu.current === k) return;
+    editeurVu.current = k;
+    try {
+      if (scrollRef.current) scrollRef.current.scrollTo({ y: Math.max(0, setListY.current + y - ESPACE.xl), animated: true });
+    } catch {
+      // défilement impossible : l'éditeur reste ouvert à sa place
+    }
+  }, []);
 
   // Dernière version de la séance, pour des rappels stables.
   const ref = useRef(active);
@@ -798,6 +812,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       t('muscu.sx.skipped', { defaultValue: 'Passé : {{name}}. À reprendre dans « Exercices »', name: exName(ref.current.exercises[i].exId) })
     );
   };
+  /** « Passer » un exercice qui n'est pas en cours : placé en fin de séance, à faire après les autres. */
+  const passerEnFin = (i) => {
+    const x = ref.current && ref.current.exercises[i];
+    if (!x) return;
+    update((c) => moveExerciseToEnd(c, i));
+    const f = focusRef.current;
+    if (f !== null && f !== undefined && f > i) setFocus(f - 1);
+    setOpenRow(null);
+    setSheet(null);
+    showToast(t('muscu.sx.passeFin', { defaultValue: 'Passé : {{name}}. Placé en fin de séance', name: exName(x.exId) }));
+  };
   const moveEx = (i, dir) => {
     const k = i + (dir < 0 ? -1 : 1);
     update((c) => moveExercise(c, i, dir));
@@ -1028,7 +1053,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   let lastTxt = !premiereSerie
     ? ''
     : cst && cst.kg > 0
-      ? t('muscu.wk_last_start')
+      ? t('muscu.wk_last_start_ajuster', 'Charge de départ calculée pour vous. Trop lourd ? Ajustez-la avec − et +.')
       : sec
         ? t('muscu.wk_last_first_sec')
         : noLoad
@@ -1219,6 +1244,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         {/* Repos : bandeau fixe, toujours visible ; effort de la série qu'on vient de faire. */}
         {rest ? (
           <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t}>
+            {/* Puces d'effort : leur place est toujours gardée (invisible pendant l'échauffement), le
+                contenu ne saute pas quand elles apparaissent. */}
             {!rest.warm && ldst ? (
               <EffortChips
                 value={ldEffort}
@@ -1226,7 +1253,16 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 t={t}
                 label={t('muscu.sx.how', 'Ressenti ?')}
               />
-            ) : null}
+            ) : (
+              <View
+                pointerEvents="none"
+                style={s.effReserve}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
+                <EffortChips value={null} onPick={rien} t={t} label={t('muscu.sx.how', 'Ressenti ?')} />
+              </View>
+            )}
             {!rest.warm && advice ? (
               <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={6} style={s.advice}>
                 <Ionicons
@@ -1432,7 +1468,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               </Card>
 
               {/* Séries de l'exercice : échauffement, faites (touchées : corrigées sur place), à venir */}
-              <View style={s.setList}>
+              <View style={s.setList} onLayout={(e) => (setListY.current = e.nativeEvent.layout.y)}>
                 {cursor.i === wIdx
                   ? wSets.map((w, n) => (
                       <SetRow
@@ -1449,14 +1485,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   const isCur = j === cursor.j && !inWarm;
                   const open = openRow === k;
                   return (
-                    <View key={k}>
+                    <View key={k} onLayout={open ? (e) => montrerEditeur(k, e.nativeEvent.layout.y) : undefined}>
                       <SetRow
                         n={j + 1}
                         text={rowText(cx, j)}
                         state={st.done ? 'done' : isCur ? 'current' : 'todo'}
                         effort={st.done ? effortLabel(t, effortOfSet(st)) : ''}
                         open={open}
-                        onPress={isCur ? undefined : () => setOpenRow(open ? null : k)}
+                        onPress={
+                          isCur
+                            ? undefined
+                            : () => {
+                                editeurVu.current = null;
+                                setOpenRow(open ? null : k);
+                              }
+                        }
                         t={t}
                       />
                       {open ? rowEditor(cx, cursor.i, j) : null}
@@ -1677,6 +1720,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     {left > 0 && !isCur ? (
                       <Row icon="play-outline" title={t('muscu.sx.go', 'Faire maintenant')} onPress={() => jumpTo(sheet.i)} />
                     ) : null}
+                    {left > 0 && !isCur && sheet.i < exCount - 1 ? (
+                      <Row
+                        icon="play-skip-forward-outline"
+                        title={t('muscu.sx.skip', 'Passer')}
+                        subtitle={t('muscu.sx.passeFin_sub', 'Placé en fin de séance, à faire après les autres')}
+                        onPress={() => passerEnFin(sheet.i)}
+                      />
+                    ) : null}
                     {isCur && skipTarget(active, sheet.i) !== null ? (
                       <Row
                         icon="play-skip-forward-outline"
@@ -1687,7 +1738,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     ) : null}
                     <Row icon="bulb-outline" title={t('muscu.wk_menu_tip')} onPress={() => setSheet({ ...sheet, mode: 'tip' })} />
                     {p.total < MAX_SETS ? (
-                      <Row icon="add" title={t('muscu.sx.add_set', 'Ajouter une série')} onPress={() => addSetTo(sheet.i)} />
+                      <Row
+                        icon="add"
+                        title={t('muscu.sx.add_set', 'Ajouter une série')}
+                        // Compteur à jour dans la feuille : chaque appui se voit tout de suite.
+                        subtitle={t('muscu.sx.seriesTotal', { count: p.total, defaultValue: '{{count}} séries au total' })}
+                        onPress={() => addSetTo(sheet.i)}
+                      />
                     ) : null}
                     {p.total > 1 ? (
                       <Row icon="remove" title={t('muscu.sx.remove_one', 'Retirer une série')} onPress={() => removeLastSet(sheet.i)} />
@@ -1993,6 +2050,7 @@ const s = creerStyles(() => ({
   },
   rowEditBtns: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: ESPACE.m },
   advice: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s, minHeight: 28 },
+  effReserve: { opacity: 0 },
   adviceTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline', flexShrink: 1 },
   exRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingRight: 2, borderRadius: RAYON.petit },
   exRowCur: { backgroundColor: A.greenPale },

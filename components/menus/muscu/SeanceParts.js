@@ -65,9 +65,6 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
           <Text style={s.bandTime} maxFontSizeMultiplier={1.1}>
             {mmss(left)}
           </Text>
-          <Text style={s.bandNext} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-            {next ? t('muscu.av_wk_rest_then', { next }) : t('muscu.sx.rest', 'Repos')}
-          </Text>
         </View>
         <TouchableOpacity
           onPress={() => onAdd(-15)}
@@ -107,6 +104,10 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
           </Text>
         </TouchableOpacity>
       </View>
+      {/* Ce qui suit, sur toute la largeur (deux lignes au plus) : jamais coupé par les boutons. */}
+      <Text style={s.bandNext} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+        {next ? t('muscu.av_wk_rest_then', { next }) : t('muscu.sx.rest', 'Repos')}
+      </Text>
       {children}
     </View>
   );
@@ -324,7 +325,7 @@ const s = creerStyles(() => ({
     color: A.ink,
     fontVariant: ['tabular-nums'],
   },
-  bandNext: { ...TYPE.small, marginTop: 1 },
+  bandNext: { ...TYPE.small, marginTop: ESPACE.xs },
   bandBtn: {
     height: 36,
     minWidth: 44,
