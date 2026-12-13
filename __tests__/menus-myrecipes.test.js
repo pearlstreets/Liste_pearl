@@ -383,11 +383,11 @@ describe('courses : stock et prix de repli', () => {
     expect(sh.lines.map((l) => l.key)).toEqual(['libre:x|u']);
     expect(sh.lines[0].qty).toBe(2);
   });
-  test('prix de repli compté dans unpricedCount', () => {
+  test('prix de repli compté dans le total, pas dans unpricedCount', () => {
     const r = mine();
     const ingredients = { ...INGREDIENTS, riz: { ...INGREDIENTS.riz, pricePerKgOrL: undefined } };
     const sh = buildShoppingList({ plan: plan1([r]), recipes: [r], ingredients, profile: {} });
     expect(sh.lines.find((l) => l.key === 'riz')).toMatchObject({ priceKnown: false });
-    expect(sh.unpricedCount).toBe(3);
+    expect(sh.unpricedCount).toBe(2);
   });
 });
