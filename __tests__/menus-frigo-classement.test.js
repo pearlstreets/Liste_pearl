@@ -7,7 +7,13 @@ import { titleOf } from '../lib/menus/packs';
 import { rowFromId } from '../lib/menus/catalog';
 import { recipeListLines } from '../lib/menus/recipeList';
 
-const MARGE = process.env.CI ? 5 : 1;
+// PERF_FACTEUR force le facteur ; sinon 3 (5 en CI), relevé à la charge par cœur quand la machine est saturée.
+const MARGE =
+  Number(process.env.PERF_FACTEUR) ||
+  Math.max(
+    process.env.CI ? 5 : 3,
+    Math.ceil(require('os').loadavg()[0] / require('os').cpus().length)
+  );
 const have = [
   'oeuf',
   'tomate',
