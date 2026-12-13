@@ -544,6 +544,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Records des séances d'avant, lus une fois par séance : record battu en direct (pastille et vibration).
   const prevRecs = useMemo(() => records(log, startedAt || Infinity), [log, startedAt]);
   const [recordAt, setRecordAt] = useState(0);
+  // Bas de l'en-tête de séance (mesuré) : la pastille « Nouveau record » se pose dessous, jamais sur la croix.
+  const [basEntete, setBasEntete] = useState(0);
   useEffect(() => {
     if (!recordAt) return undefined;
     const id = setTimeout(() => setRecordAt(0), 1500);
@@ -1032,7 +1034,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           style={[s.zoneHaut, { paddingTop: insets.top + 4 }]}
         />
         {/* En-tête : fermer, progression par exercice, musique, menu */}
-        <View style={s.header}>
+        <View
+          style={s.header}
+          onLayout={(e) => setBasEntete(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
+        >
           <IconBtn name="close" onPress={onClose} label={t('muscu.wk_minimize')} size={34} />
           <View style={s.headBars}>
             <ProgressSegments total={Math.max(1, exCount)} current={vcur ? vcur.i + 1 : exCount} />
@@ -1265,7 +1270,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         </ScrollView>
 
         {recordAt ? (
-          <View pointerEvents="none" style={[s.recWrap, { top: insets.top + 60 }]}>
+          <View pointerEvents="none" style={[s.recWrap, { top: Math.max(insets.top + 60, basEntete + 8) }]}>
             <View style={s.recBadge} accessibilityLiveRegion="polite">
               <Ionicons name="trophy" size={16} color={A.ink} />
               <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
@@ -1405,6 +1410,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         <Modal
           visible={!!confirm}
           transparent
+          statusBarTranslucent
           animationType="fade"
           onRequestClose={() => setConfirm(null)}
         >
