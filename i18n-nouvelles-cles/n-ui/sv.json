@@ -1,0 +1,82 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "Varför:",
+        "frigo": "använder din {{noms}}",
+        "aime": "du gillade den",
+        "favori": "bland dina favoriter",
+        "saison": "säsongens",
+        "rapide": "snabb att laga",
+        "budget": "budgetvänlig",
+        "variete": "för omväxling",
+        "proteines": "proteinrik",
+        "duel": "vald i ”A eller B?”",
+        "nouveau": "något nytt"
+      },
+      "moins": "Mer sällan",
+      "moinsFait": "Den här rätten föreslås mer sällan",
+      "jamais": "Föreslå inte igen",
+      "jamaisFait": "Den här rätten föreslås inte längre",
+      "remplacer": {
+        "chercher": "Sök ett recept",
+        "idees": "Idéer till den här måltiden",
+        "favoris": "Mina favoriter",
+        "apprecies": "Lagade och omtyckta"
+      },
+      "duel": {
+        "titre": "I kväll, A eller B?",
+        "sous": "Ett tryck: dina nästa menyer passar dig ännu bättre.",
+        "ou": "eller",
+        "merci": "Tack, vi kommer ihåg din smak"
+      },
+      "antigaspi": {
+        "aide": "Ange när dina färskvaror ska användas: vi föreslår recept innan de går till spillo.",
+        "aucuneRecette": "Inga recept hittades med de här varorna än.",
+        "auj": "I dag",
+        "demain": "I morgon",
+        "dates": "Dina varors datum",
+        "depasse": "Datum passerat",
+        "frigoVide": "Lägg först till dina varor under ”Redan hemma”: sedan kan du ange deras datum här.",
+        "notifTitre": "Använd i morgon",
+        "rappel": "Påminn mig dagen före kl. 18",
+        "recettes": "Recept som använder dem",
+        "semaine": "1 vecka",
+        "titre": "Varor att använda snart",
+        "troisJours": "3 dagar",
+        "utilise": "använder {{noms}}",
+        "voir": "Visa recepten",
+        "bandeau_one": "{{count}} vara att använda snart: {{noms}}",
+        "bandeau_other": "{{count}} varor att använda snart: {{noms}}",
+        "dansJours_one": "Om {{count}} dag",
+        "dansJours_other": "Om {{count}} dagar",
+        "notifTexte_one": "{{noms}}: tänk på det i morgon.",
+        "notifTexte_other": "{{noms}}: tänk på dem i morgon."
+      },
+      "chezVous": {
+        "marque": "redan hemma",
+        "legende_one": "{{count}} ingrediens redan hemma",
+        "legende_other": "{{count}} ingredienser redan hemma"
+      },
+      "note": {
+        "question": "Gillade du den?",
+        "merci": "Tack, noterat",
+        "aime": "Ja",
+        "bof": "Sådär",
+        "pasAime": "Nej",
+        "pour": "För {{nom}}",
+        "pourQui": "För vem?",
+        "foyer": "Hela hushållet"
+      },
+      "minuteur": {
+        "lancer": "{{min}} min",
+        "lancerA11y": "Starta en timer på {{min}} min"
+      },
+      "portion": {
+        "energie": "Energi",
+        "grammes": "{{n}} g",
+        "prix": "Pris"
+      }
+    }
+  }
+}

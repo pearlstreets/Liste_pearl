@@ -1,0 +1,78 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "推荐理由：",
+        "frigo": "用上您的{{noms}}",
+        "aime": "您喜欢过",
+        "favori": "在您的收藏中",
+        "saison": "应季",
+        "rapide": "做法快捷",
+        "budget": "实惠",
+        "variete": "换换口味",
+        "proteines": "高蛋白",
+        "duel": "在“A还是B？”中选中",
+        "nouveau": "新尝试"
+      },
+      "moins": "少推荐",
+      "moinsFait": "这道菜会少推荐一些",
+      "jamais": "不再推荐",
+      "jamaisFait": "这道菜将不再向您推荐",
+      "remplacer": {
+        "chercher": "搜索食谱",
+        "idees": "这顿饭的灵感",
+        "favoris": "我的收藏",
+        "apprecies": "做过且喜欢的"
+      },
+      "duel": {
+        "titre": "今晚吃A还是B？",
+        "sous": "轻点一下，下次的菜单会更合您口味。",
+        "ou": "或",
+        "merci": "谢谢，我们记住您的口味了"
+      },
+      "antigaspi": {
+        "aide": "请填写新鲜食材的食用期限：在它们变质前为您推荐食谱。",
+        "aucuneRecette": "暂时没有找到用这些食材的食谱。",
+        "auj": "今天",
+        "demain": "明天",
+        "dates": "食材日期",
+        "depasse": "已过期",
+        "frigoVide": "请先在“家里已有”中添加食材，然后可以在这里填写日期。",
+        "notifTitre": "明天要用完",
+        "rappel": "前一天18点提醒我",
+        "recettes": "用到它们的食谱",
+        "semaine": "1周",
+        "titre": "尽快用完的食材",
+        "troisJours": "3天",
+        "utilise": "用到{{noms}}",
+        "voir": "查看食谱",
+        "bandeau_other": "{{count}}样食材需尽快用完：{{noms}}",
+        "dansJours_other": "{{count}}天后",
+        "notifTexte_other": "{{noms}}：记得明天用掉。"
+      },
+      "chezVous": {
+        "marque": "家里已有",
+        "legende_other": "{{count}}种食材家里已有"
+      },
+      "note": {
+        "question": "您喜欢吗？",
+        "merci": "谢谢，已记录",
+        "aime": "喜欢",
+        "bof": "一般",
+        "pasAime": "不喜欢",
+        "pour": "给{{nom}}",
+        "pourQui": "为谁评价？",
+        "foyer": "全家"
+      },
+      "minuteur": {
+        "lancer": "{{min}}分钟",
+        "lancerA11y": "开始{{min}}分钟计时"
+      },
+      "portion": {
+        "energie": "能量",
+        "grammes": "{{n}}克",
+        "prix": "价格"
+      }
+    }
+  }
+}

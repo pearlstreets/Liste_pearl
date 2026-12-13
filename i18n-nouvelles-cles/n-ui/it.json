@@ -1,0 +1,86 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "Perché:",
+        "frigo": "usa i Suoi {{noms}}",
+        "aime": "Le è piaciuto",
+        "favori": "tra i Suoi preferiti",
+        "saison": "di stagione",
+        "rapide": "veloce da preparare",
+        "budget": "economico",
+        "variete": "per variare",
+        "proteines": "ricco di proteine",
+        "duel": "scelto in «A o B?»",
+        "nouveau": "da scoprire"
+      },
+      "moins": "Meno spesso",
+      "moinsFait": "Questo piatto verrà proposto meno spesso",
+      "jamais": "Non proporre più",
+      "jamaisFait": "Questo piatto non Le verrà più proposto",
+      "remplacer": {
+        "chercher": "Cerchi una ricetta",
+        "idees": "Idee per questo pasto",
+        "favoris": "I miei preferiti",
+        "apprecies": "Già cucinati e apprezzati"
+      },
+      "duel": {
+        "titre": "Stasera, A o B?",
+        "sous": "Un tocco: i Suoi prossimi menù Le somiglieranno di più.",
+        "ou": "o",
+        "merci": "Grazie, ricorderemo i Suoi gusti"
+      },
+      "antigaspi": {
+        "aide": "Indichi quando vanno consumati i Suoi prodotti freschi: Le proporremo ricette prima che vadano sprecati.",
+        "aucuneRecette": "Per ora nessuna ricetta trovata con questi prodotti.",
+        "auj": "Oggi",
+        "demain": "Domani",
+        "dates": "Date dei Suoi prodotti",
+        "depasse": "Data superata",
+        "frigoVide": "Aggiunga prima i Suoi prodotti in «Già in casa»: poi potrà indicarne qui la data.",
+        "notifTitre": "Da usare domani",
+        "rappel": "Ricordarmelo il giorno prima alle 18",
+        "recettes": "Ricette che li usano",
+        "semaine": "1 settimana",
+        "titre": "Prodotti da usare presto",
+        "troisJours": "3 giorni",
+        "utilise": "usa {{noms}}",
+        "voir": "Veda le ricette",
+        "bandeau_one": "{{count}} prodotto da usare presto: {{noms}}",
+        "bandeau_many": "{{count}} prodotti da usare presto: {{noms}}",
+        "bandeau_other": "{{count}} prodotti da usare presto: {{noms}}",
+        "dansJours_one": "Tra {{count}} giorno",
+        "dansJours_many": "Tra {{count}} giorni",
+        "dansJours_other": "Tra {{count}} giorni",
+        "notifTexte_one": "{{noms}}: si ricordi di usarlo domani.",
+        "notifTexte_many": "{{noms}}: si ricordi di usarli domani.",
+        "notifTexte_other": "{{noms}}: si ricordi di usarli domani."
+      },
+      "chezVous": {
+        "marque": "già in casa",
+        "legende_one": "{{count}} ingrediente già in casa",
+        "legende_many": "{{count}} ingredienti già in casa",
+        "legende_other": "{{count}} ingredienti già in casa"
+      },
+      "note": {
+        "question": "Le è piaciuto?",
+        "merci": "Grazie, annotato",
+        "aime": "Sì",
+        "bof": "Così così",
+        "pasAime": "No",
+        "pour": "Per {{nom}}",
+        "pourQui": "Per chi?",
+        "foyer": "Tutta la famiglia"
+      },
+      "minuteur": {
+        "lancer": "{{min}} min",
+        "lancerA11y": "Avvii un timer di {{min}} min"
+      },
+      "portion": {
+        "energie": "Energia",
+        "grammes": "{{n}} g",
+        "prix": "Prezzo"
+      }
+    }
+  }
+}
