@@ -19,6 +19,9 @@ import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
 import { isMondeId } from '../../lib/menus/catalog';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
+import NoteRapide from './gouts/NoteRapide';
+import useNotePrivee from './gouts/useNotePrivee';
+import { activeMembers } from '../../lib/menus/needs';
 import {
   initState,
   validState,
@@ -81,8 +84,12 @@ const planSig = (plan) =>
 
 export default function KitchenMode({ id, persons, onClose }) {
   const t = useT();
-  const { recipeById, texts, ingredients, lang, markCooked } = useMenus();
+  const { recipeById, texts, ingredients, lang, markCooked, profile } = useMenus();
   const recipe = recipeById.get(id);
+  // Fin du plat : « Vous avez aimé ? » en une touche, jamais bloquant (× l'écarte, Terminer reste là).
+  const notePrivee = useNotePrivee(recipe && !recipe.custom ? id : null, null);
+  const personnesFoyer = useMemo(() => activeMembers(profile), [profile]);
+  const [noteFinOuverte, setNoteFinOuverte] = useState(true);
   const stepsSt = useRecipeSteps(recipe ? id : null, texts);
   const steps = stepsSt.steps;
   const plan = useMemo(() => {
@@ -480,6 +487,19 @@ export default function KitchenMode({ id, persons, onClose }) {
       <View key="fin" style={s.fin}>
         <TexteEquilibre style={s.finTitle}>{t('cook.k.bonAppetit')}</TexteEquilibre>
         <TexteEquilibre style={s.nd}>{t('cook.k.readyAfter', { min: minutes(S.t) })}</TexteEquilibre>
+        {noteFinOuverte && recipe && !recipe.custom ? (
+          <NoteRapide
+            sombre
+            note={notePrivee.note}
+            personnes={personnesFoyer}
+            onNote={notePrivee.noter}
+            onFermer={() => {
+              setNoteFinOuverte(false);
+              notePrivee.ecarter();
+            }}
+            style={{ alignSelf: 'stretch', marginTop: 20 }}
+          />
+        ) : null}
         <TouchableOpacity
           style={[s.btn, { marginTop: 24, alignSelf: 'stretch' }]}
           onPress={onFinish}
