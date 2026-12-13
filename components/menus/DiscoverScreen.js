@@ -53,6 +53,7 @@ import { distinctPhotoRecipes } from '../../lib/menus/photoUrls';
 import { remoteRecipePhotoUri } from '../../lib/menus/photoManifest';
 import FeuilleFiltres, { TEMPS } from './FeuilleFiltres';
 import { DejaChezVousCarte, DejaChezVousFeuille } from './DejaChezVous';
+import { clesChezVous } from '../../lib/menus/dejaChezVous';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
@@ -326,6 +327,9 @@ export default function DiscoverScreen({
   // « Dans mon frigo » : même feuille que « Ce que j'ai déjà » (garde-manger réuni), puis ses recettes.
   const [frigoOuvert, setFrigoOuvert] = useState(false);
   const activeLinesMenus = m.activeLines;
+  // Carte du garde-manger : tout ce qui est chez vous (« Cette semaine » et « Toujours »), comme Ma semaine.
+  const pantryProfil = profile && Array.isArray(profile.pantry) ? profile.pantry : null;
+  const toutChezVous = useMemo(() => clesChezVous(fridge, pantryProfil), [fridge, pantryProfil]);
   const menuKeysFrigo = useMemo(
     () => (Array.isArray(activeLinesMenus) ? activeLinesMenus.map((l) => l.key) : []),
     [activeLinesMenus]
@@ -439,7 +443,12 @@ export default function DiscoverScreen({
       } catch {
         cout = 0;
       }
-      return { cout, temps: Number(r.timeMin) || 0, prot: Number(r.protein) || 0 };
+      return {
+        cout,
+        temps: Number(r.timeMin) || 0,
+        prot: Number(r.protein) || 0,
+        kcal: Number(r.kcal) || 0,
+      };
     },
     [coutRecette]
   );
@@ -476,7 +485,13 @@ export default function DiscoverScreen({
           shuffleSeed: seed,
           diversify: true,
         });
-        const refs = affinerResultats(r.refs, r.legacy, { maxCost, tri }, cols, infoLegacy);
+        const refs = affinerResultats(
+          r.refs,
+          r.legacy,
+          { maxCost, maxKcal, minProtein, tri },
+          cols,
+          infoLegacy
+        );
         return { total: refs.length, refs: Array.from(refs), legacy: r.legacy };
       } catch {
         /* repli : recettes écrites à la main seules */
@@ -486,7 +501,7 @@ export default function DiscoverScreen({
     const refs = affinerResultats(
       list.map((_, i) => -(i + 1)),
       list,
-      { maxCost, tri },
+      { maxCost, maxKcal, minProtein, tri },
       null,
       infoLegacy
     );
@@ -1119,7 +1134,7 @@ export default function DiscoverScreen({
       <View>
         {enteteSousIdees}
         <TexteEquilibre style={s.modeNote}>{t('fridge.intro')}</TexteEquilibre>
-        <DejaChezVousCarte fridge={fridge} texts={texts} onOpen={() => setFrigoOuvert(true)} />
+        <DejaChezVousCarte fridge={toutChezVous} texts={texts} onOpen={() => setFrigoOuvert(true)} />
         {fridge.length ? (
           <View style={{ marginTop: 8 }}>
             <Text style={s.label}>{t('fridge.mine')}</Text>

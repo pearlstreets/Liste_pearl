@@ -224,6 +224,22 @@ describe('filtres Recettes : prix, kcal, protéines, tri', () => {
     ]);
     expect(affinerResultats(null, null, { tri: 'prix' }, null, null)).toEqual([]);
   });
+  test('affiner : kcal et protéines appliqués aux recettes écrites à la main, inconnus gardés', () => {
+    const legacy = [
+      { id: 'leger', kcal: 450, protein: 30 },
+      { id: 'lourd', kcal: 900, protein: 35 },
+      { id: 'maigre', kcal: 400, protein: 8 },
+      { id: 'inconnu' },
+    ];
+    const info = (r) => ({ cout: 0, temps: 0, prot: r.protein || 0, kcal: r.kcal || 0 });
+    const refs = [7, -1, -2, -3, -4];
+    // la case 7 du catalogue est déjà filtrée par searchCatalog : gardée
+    expect(affinerResultats(refs, legacy, { maxKcal: 600 }, {}, info)).toEqual([7, -1, -3, -4]);
+    expect(affinerResultats(refs, legacy, { minProtein: 20 }, {}, info)).toEqual([7, -1, -2, -4]);
+    expect(affinerResultats(refs, legacy, { maxKcal: 600, minProtein: 20 }, {}, info)).toEqual([
+      7, -1, -4,
+    ]);
+  });
 });
 
 describe('effet d’un réglage avant de l’appliquer', () => {
