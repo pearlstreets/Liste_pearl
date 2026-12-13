@@ -121,6 +121,7 @@ import {
   lireGouts,
   definirContexteGouts,
   refuserRecette,
+  annulerRefus,
   definirRecurrent as goutsDefinirRecurrent,
   effacerRecurrent as goutsEffacerRecurrent,
   recentsDepuisHistorique,
@@ -243,6 +244,8 @@ export function MenusProvider({ children }) {
   profileRef.current = profile;
   fridgeRef.current = fridge;
   fridgeDetailsRef.current = fridgeDetails;
+  // dernier refus posé par « Changer » (id du plat, refus d'avant) : annulable une fois
+  const dernierRefusRef = useRef(null);
   goutsRef.current = gouts;
   favoritesRef.current = favorites;
   cookedRef.current = cooked;
@@ -730,11 +733,19 @@ export function MenusProvider({ children }) {
       // Plat remplacé par « Changer » : refus doux dans ce créneau (il ne revient pas à la prochaine
       // composition ; la pénalité s'efface en quelques semaines). Une recette posée à la main depuis sa fiche
       // (manual) n'est pas un refus du plat d'avant. Jamais bloquant.
+      // Échange de pure organisation : opts.refus === false. Le refus posé est gardé pour « Annuler »
+      // (annulerMiseDeCote) ; swap rend { misDeCote: id du plat remplacé | null }.
+      let misDeCote = null;
       try {
         const old = cur.meals.find((x) => x && x.key === mealKey);
         const refus = opts.refus !== undefined ? opts.refus !== false : !opts.manual;
-        if (old && old.recipeId && !old.free && old.recipeId !== recipeId && refus)
+        if (old && old.recipeId && !old.free && old.recipeId !== recipeId && refus) {
+          const g0 = lireGouts();
+          const avant = g0 && g0.refus && g0.refus[old.recipeId] ? g0.refus[old.recipeId] : null;
+          dernierRefusRef.current = { id: old.recipeId, avant };
+          misDeCote = old.recipeId;
           refuserRecette(old.recipeId, { slot: old.slot }).catch(() => null);
+        }
       } catch {
         /* rien à retenir */
       }
@@ -751,9 +762,20 @@ export function MenusProvider({ children }) {
         ...(opts.manual ? { okFor: okForSig(profileRef.current, recipeIndex.get(recipeId)) } : {}),
       });
       await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
+      return { misDeCote };
     },
     [recipeIndex, ingredients, planProfile, persist]
   );
+
+  /** « Annuler » après un « Changer » : le plat remplacé retrouve son état d'avant (aucun refus de plus). */
+  const annulerMiseDeCote = useCallback((id = null) => {
+    const d = dernierRefusRef.current;
+    if (!d || (id && id !== d.id)) return Promise.resolve(false);
+    dernierRefusRef.current = null;
+    return annulerRefus(d.id, d.avant)
+      .then(() => true)
+      .catch(() => false);
+  }, []);
 
   /**
    * Repas de la semaine qui ne conviennent plus aux allergies, régimes ou exclusions du profil
@@ -1747,6 +1769,7 @@ export function MenusProvider({ children }) {
       recurrents: (gouts && gouts.semaine) || { convives: {}, verrous: {} },
       definirRecurrent,
       effacerRecurrent,
+      annulerMiseDeCote,
       raisonsDe,
       shopping,
       activeLines,
@@ -1834,6 +1857,7 @@ export function MenusProvider({ children }) {
       gouts,
       definirRecurrent,
       effacerRecurrent,
+      annulerMiseDeCote,
       raisonsDe,
       shopping,
       activeLines,
