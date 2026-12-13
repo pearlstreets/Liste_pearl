@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View, ScrollView, BackHandler, Platform } from 'react-native';
 import { T, SERIF, TAILLES, TYPO, ESPACE } from './theme';
 import { SectionTitle, GhostButton, PrimaryButton, LigneInfo, Carte, EnTete } from './ui';
-import Questionnaire from './Questionnaire';
+import Questionnaire, { ObjectivesChecks } from './Questionnaire';
 import { HouseholdSection, MealsSection, DietSection, PrefsSection } from './ProfileForms';
 import RemindersSection from './RemindersSection';
 import { askResetAll } from './Sheets';
@@ -21,16 +21,14 @@ import { useEnseigneFavorite, EnseigneFavoriteSheet } from './courses/EnseigneFa
 import { favoriteActions } from '../../lib/menus/enseigneFavorite';
 import { refusDefinitifs } from '../../lib/menus/goutsModele';
 import PlatsEcartes from './gouts/PlatsEcartes';
-import PreferencesIngredients from './gouts/PreferencesIngredients';
 import { annulerRefus } from './gouts/api';
 import ToastAnnuler from './courses/ToastAnnuler';
 
-// Pages ouvertes depuis « Mon foyer » : plats écartés, ingrédients aimés ou évités.
-const PAGES = ['ecartes', 'ingredients'];
-function libellePage(t, page) {
-  return page === 'ecartes'
-    ? t('gouts.ecartes.titre', 'Plats que je ne veux plus')
-    : t('gouts.ingredients.titre', 'Ingrédients aimés ou évités');
+// Page ouverte depuis « Mon foyer » : plats écartés. Les ingrédients aimés ou évités se règlent à un seul
+// endroit, la fenêtre Goûts de Ma semaine.
+const PAGES = ['ecartes'];
+function libellePage(t) {
+  return t('gouts.ecartes.titre', 'Plats que je ne veux plus');
 }
 
 /** Rubriques des réglages, dans l'ordre d'affichage (clé, icône, libellé : clé existante ou nouvelle avec défaut). */
@@ -159,7 +157,6 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
           }
         />
       );
-    if (pageOk === 'ingredients') return <PreferencesIngredients profil={profile} onChange={change} />;
     if (rubrique === 'foyer')
       return (
         <>
@@ -168,7 +165,7 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
           <SectionTitle title={t('settings.meals')} hint={t('settings.mealsHint')} />
           <MealsSection profile={profile} onChange={change} />
           <SectionTitle title={t('settings.diet')} />
-          {/* ingrédients à éviter : dans « Ingrédients aimés ou évités » (une seule section) */}
+          {/* ingrédients à éviter : dans « Ingrédients aimés ou évités » de la fenêtre Goûts (un seul endroit) */}
           <DietSection
             profile={profile}
             onChange={change}
@@ -176,14 +173,11 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
             ingredients={ingredients}
             only={['diets', 'allergies', 'time']}
           />
+          <SectionTitle title={t('fix4menus.objectifs', 'Vos objectifs')} />
+          <ObjectivesChecks profile={profile} onChange={change} />
           <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
           <PrefsSection profile={profile} onChange={change} texts={texts} />
           <Carte style={{ marginTop: ESPACE.m }}>
-            <LigneInfo
-              icon="restaurant-outline"
-              label={t('gouts.ingredients.titre', 'Ingrédients aimés ou évités')}
-              onPress={() => setPage('ingredients')}
-            />
             <LigneInfo
               icon="eye-off-outline"
               label={t('gouts.ecartes.titre', 'Plats que je ne veux plus')}
@@ -263,7 +257,7 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
       <View style={s.head}>
         <EnTete
           titre={
-            pageOk ? libellePage(t, pageOk) : rubrique ? libelleRubrique(t, rubrique) : t('settings.title')
+            pageOk ? libellePage(t) : rubrique ? libelleRubrique(t, rubrique) : t('settings.title')
           }
           onRetour={pageOk ? () => setPage(null) : rubrique ? () => setRubrique(null) : onClose}
           retourLabel={t('common.back')}

@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "Ihre Ziele",
+      "goutsPlus": "Genussmahlzeiten, Küchen und Lieblingsgeschmäcker",
+      "rapideTitre": "Unter der Woche: eher schnell",
+      "rapideAide": "Montag bis Freitag kommen Rezepte innerhalb dieser Zeit zuerst. Das Wochenende bleibt frei.",
+      "tempsMaxTitre": "Alle Rezepte: maximale Zeit",
+      "tempsMaxAide": "Feste Grenze, auch am Wochenende: Es wird kein längeres Rezept vorgeschlagen.",
+      "cuisineEnPrevu": "Gekocht in {{reel}} Min. (geplante Zeit: {{prevu}} Min.)",
+      "cuisineEn": "Gekocht in {{reel}} Min.",
+      "remplacerAide": "Ersetzbare Zutat: Tippen Sie auf dieses Symbol, um eine Alternative zu wählen."
+    }
+  }
+}

@@ -15,6 +15,7 @@ import { Sheet } from './Sheets';
 import { IngredientThumb } from './RecipeVisual';
 import { useMenus } from './MenusContext';
 import useT from './useT';
+import useClavierOuvert from './useClavierOuvert';
 import { norm } from '../../lib/menus/util';
 import { lineTexts } from '../../lib/menus/lineText';
 import {
@@ -117,6 +118,8 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
   const [mode, setMode] = useState(ETAT_SEMAINE);
   const [vue, setVue] = useState(vueDepart === 'gerer' ? 'gerer' : 'choisir');
   const [annul, setAnnul] = useState(null); // { avant, msg, at }
+  // Clavier ouvert (recherche) : phrase d'aide et boutons du bas s'effacent, les résultats prennent la place.
+  const clavier = useClavierOuvert();
   const ings = useMemo(() => (ingredients && typeof ingredients === 'object' ? ingredients : {}), [ingredients]);
 
   const ecrire = useCallback(
@@ -326,12 +329,14 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
       <View style={s.corps}>
       {vue === 'choisir' ? (
         <>
-          <TexteEquilibre style={s.sous}>
-            {t(
-              'chezVous.sous',
-              'Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.'
-            )}
-          </TexteEquilibre>
+          {clavier ? null : (
+            <TexteEquilibre style={s.sous}>
+              {t(
+                'chezVous.sous',
+                'Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.'
+              )}
+            </TexteEquilibre>
+          )}
           <View style={s.modeLigne}>
             <Text style={s.modeTxt} numberOfLines={1}>
               {t('nReglages.frigo.ajouterEn', 'Ajouter pour')}
@@ -431,7 +436,8 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
         />
       ) : null}
       </View>
-      {change && onRecompose && !(onVoirRecettes && nTous > 0) ? (
+      {/* frigo et placards vides : rien pour recomposer, seul « Terminé » reste */}
+      {clavier ? null : change && onRecompose && nTous > 0 && !onVoirRecettes ? (
         // Terminé et Recomposer côte à côte : la feuille garde sa hauteur, les puces gardent leur place
         <View style={[s.boutonsLigne, { marginTop: 12 }]}>
           <PrimaryButton variant="secondaire" label={t('chezVous.termine', 'Terminé')} onPress={onClose} style={s.boutonCourt} />
@@ -460,7 +466,7 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
         ) : (
           <PrimaryButton icon="checkmark" label={t('chezVous.termine', 'Terminé')} onPress={onClose} />
         )}
-        {change && onRecompose ? (
+        {change && onRecompose && nTous > 0 ? (
           <>
             <View style={{ height: 10 }} />
             <PrimaryButton

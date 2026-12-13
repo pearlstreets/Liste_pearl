@@ -1,7 +1,7 @@
 // Blocs de réglages partagés entre la présentation (3 écrans) et l'écran Réglages.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, Switch } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { norm, ALLERGEN_CHOICES } from '../../lib/menus';
 import {
   cleanMembers,
@@ -694,10 +694,10 @@ export const DietSection = memo(function DietSection({
       ) : null}
       {part('time') ? (
         <>
-          <Text style={s.label}>{t('diet.maxTime')}</Text>
-          {/* à ne pas confondre avec « Repas rapides en semaine » (préférence du lundi au vendredi) */}
+          {/* limite stricte, tous les jours ; à ne pas confondre avec la préférence du lundi au vendredi (QuickPicker) */}
+          <Text style={s.label}>{t('fix4menus.tempsMaxTitre', 'Toutes les recettes : temps maximal')}</Text>
           <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>
-            {t('fix3.tempsMaxAide', 'Tous les jours : aucune recette plus longue n’est proposée.')}
+            {t('fix4menus.tempsMaxAide', 'Limite stricte, week-end compris : aucune recette plus longue n’est proposée.')}
           </TexteEquilibre>
           <View style={s.wrap}>
             {TIMES.map((m) => (
@@ -715,16 +715,16 @@ export const DietSection = memo(function DietSection({
   );
 });
 
-// Icônes des appareils (Ionicons), même ordre que EQUIPMENT.
-// Pas de pictogramme d'appareil dans Ionicons : le geste ou l'effet le plus parlant de chacun.
+// Icônes des appareils (MaterialCommunityIcons de @expo/vector-icons, qui dessine chaque appareil), même ordre
+// que EQUIPMENT.
 export const EQUIPMENT_ICONS = {
-  'micro-ondes': 'timer-outline', // minuterie du micro-ondes
-  four: 'thermometer-outline', // température du four
-  plaques: 'flame-outline', // feu de cuisson
-  friteuse: 'fast-food-outline', // frites
-  mixeur: 'beaker-outline',
-  'robot-cuiseur': 'cog-outline',
-  'air-fryer': 'aperture-outline', // air chaud brassé (hélice)
+  'micro-ondes': 'microwave',
+  four: 'toaster-oven',
+  plaques: 'stove',
+  friteuse: 'french-fries',
+  mixeur: 'blender',
+  'robot-cuiseur': 'pot-mix',
+  'air-fryer': 'fan', // air chaud brassé
 };
 
 // Équipement de la cuisine : grille d'appareils cochables (profile.equipment). Tant que rien n'est réglé
@@ -749,7 +749,7 @@ export const EquipmentSection = memo(function EquipmentSection({ profile, onChan
               accessibilityState={{ checked: on }}
             >
               <View style={[s.equipIcon, on && s.equipIconOn]}>
-                <Ionicons name={EQUIPMENT_ICONS[k]} size={22} color={on ? T.ink : T.muted} />
+                <MaterialCommunityIcons name={EQUIPMENT_ICONS[k]} size={22} color={on ? T.ink : T.muted} />
               </View>
               <Text style={[s.equipLabel, on && s.equipLabelOn]} numberOfLines={2}>
                 {t(`parcours.equipment.${k}`)}
@@ -831,15 +831,16 @@ export const PrefsSwitches = memo(function PrefsSwitches({ profile, onChange }) 
   );
 });
 
-// Repas rapides en semaine : Non, 20 ou 30 minutes.
+// Repas rapides en semaine : Non, 20 ou 30 minutes. Préférence (les plus rapides passent en premier), à ne pas
+// confondre avec le temps maximal de DietSection (limite stricte, tous les jours).
 export const QuickPicker = memo(function QuickPicker({ profile, onChange }) {
   const t = useT();
   const [pf, set] = usePrefs(profile, onChange);
   return (
     <View>
-      <Text style={s.label}>{t('prefs.quick')}</Text>
+      <Text style={s.label}>{t('fix4menus.rapideTitre', 'En semaine : plutôt rapide')}</Text>
       <TexteEquilibre style={[s.rowHint, { marginTop: -6, marginBottom: 10 }]}>
-        {t('fix3.rapideAide', 'Du lundi au vendredi, de préférence. Le week-end reste libre.')}
+        {t('fix4menus.rapideAide', 'Du lundi au vendredi, les recettes de ce temps passent en premier. Le week-end reste libre.')}
       </TexteEquilibre>
       <View style={s.wrap}>
         {QUICK_CHOICES.map((m) => (
