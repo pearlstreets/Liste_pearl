@@ -10,6 +10,7 @@ import {
   Alert,
   Animated,
   TextInput,
+  Switch,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import {
@@ -809,8 +810,11 @@ export function guestsText(profile, meal, t) {
 /** Pour qui ? Les personnes qui mangent ce repas (cases), ou leur nombre sans personnes renseignées. */
 export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
   const t = useT();
-  const { plan, profile, setGuests } = useMenus();
+  const { plan, profile, setGuests, recurrents } = useMenus();
   const meal = plan && plan.meals.find((m) => m.key === mealKey);
+  // Semaine type : ces convives gardés pour ce moment (« mardi soir ») les semaines suivantes.
+  const dejaChaque = !!(recurrents && recurrents.convives && recurrents.convives[mealKey]);
+  const [chaque, setChaque] = useState(dejaChaque);
   const members = useMemo(() => cleanMembers(profile && profile.members), [profile]);
   const have = meal ? guestsOf(profile, meal) : null;
   const [sel, setSel] = useState(() =>
@@ -826,11 +830,13 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
   const save = async () => {
     if (!ok) return;
     onClose();
-    await setGuests(mealKey, detailed ? { eaters: sel } : { heads });
+    // recurrent : true = gardé chaque semaine, false = plus chaque semaine (effacé)
+    await setGuests(mealKey, detailed ? { eaters: sel } : { heads }, { recurrent: chaque });
   };
   const reset = async () => {
     onClose();
-    await setGuests(mealKey, {});
+    // tout le foyer : rien à garder chaque semaine non plus
+    await setGuests(mealKey, {}, dejaChaque ? { recurrent: false } : {});
   };
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
@@ -868,6 +874,21 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
         </View>
       )}
       {!ok ? <TexteEquilibre style={s.hint}>{t('guests.atLeast')}</TexteEquilibre> : null}
+      <View style={s.chaqueRow}>
+        <View style={{ flex: 1, marginRight: 12 }}>
+          <Text style={s.ideaTitle}>{t('guests.chaqueSemaine', 'Chaque semaine')}</Text>
+          <Text style={s.chaqueAide}>
+            {t('guests.chaqueSemaineAide', 'Les mêmes convives pour ce repas les semaines suivantes')}
+          </Text>
+        </View>
+        <Switch
+          value={chaque}
+          onValueChange={setChaque}
+          trackColor={{ true: MARCHE.accent, false: T.borderInput }}
+          thumbColor="#fff"
+          accessibilityLabel={t('guests.chaqueSemaine', 'Chaque semaine')}
+        />
+      </View>
       <View style={{ marginTop: 12 }}>
         <PrimaryButton label={t('guests.done')} onPress={save} disabled={!ok} />
         {have ? <GhostButton label={t('guests.all')} onPress={reset} /> : null}
@@ -1072,6 +1093,8 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   hint: { fontSize: 12, color: T.faint, textAlign: 'center', marginTop: 8 },
+  chaqueRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, minHeight: 48 },
+  chaqueAide: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
   pickHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   pickAll: { fontSize: 14, fontWeight: '600', color: T.brandDark, marginLeft: 12 },
   pickRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },

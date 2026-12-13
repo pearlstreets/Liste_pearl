@@ -36,6 +36,9 @@ export const preferenceIngredient = (personId, ingredient, niveau) =>
 export const lireGouts = () =>
   appeler('lireGouts', [], {}).then((v) => (v && typeof v === 'object' ? v : {}));
 export const effacerRefus = (id) => (id ? appeler('effacerRefus', [id], false) : Promise.resolve(false));
+/** Remet le refus d'une recette tel qu'il était (`avant` = entrée d'avant, null = aucun refus) : « Annuler ». */
+export const annulerRefus = (id, avant) =>
+  id ? appeler('annulerRefus', [id, avant || null], false) : Promise.resolve(false);
 // Goûts relus du disque d'abord (une fois) : la liste n'est jamais vide par simple retard de chargement.
 export const listeRefusDefinitifs = () =>
   appeler('chargerGouts', [], null)

@@ -18,6 +18,7 @@ import ToastAnnuler from './courses/ToastAnnuler';
 import { normalizeProfile } from '../../lib/menus/profile';
 import { repasAChanger, clesModifiees, planAnnule } from '../../lib/menus/reglagesEffet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import PreferencesIngredients from './gouts/PreferencesIngredients';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -96,6 +97,8 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
   // bandeau. Autre réglage ouvert pendant le bandeau : sa fenêtre s'affiche, le bandeau reste (en haut).
   const [fait, setFait] = useState(null);
   const [masque, setMasque] = useState(false);
+  // Goûts : ingrédients aimés ou évités (moteur de goûts, enregistrés à chaque touche), dépliés à la demande.
+  const [ingOuvert, setIngOuvert] = useState(false);
   const insets = useSafeAreaInsets();
   const vivant = useRef(true);
   useEffect(
@@ -318,6 +321,19 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
                 ingredients={ingredients}
                 only={['dislikes', 'time']}
               />
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => setIngOuvert((v) => !v)}
+                style={s.deplier}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: ingOuvert }}
+              >
+                <Text style={s.deplierTxt} numberOfLines={2}>
+                  {t('gouts.ingredients.titre', 'Ingrédients aimés ou évités')}
+                </Text>
+                <Ionicons name={ingOuvert ? 'chevron-up' : 'chevron-down'} size={18} color={T.muted} />
+              </TouchableOpacity>
+              {ingOuvert ? <PreferencesIngredients /> : null}
             </>
           ) : null}
           {kind === 'equipement' ? (
@@ -413,6 +429,15 @@ export const ComposingScreen = memo(function ComposingScreen({ profile }) {
 });
 
 const s = creerStyles(() => ({
+  deplier: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 48,
+    marginTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: T.border,
+  },
+  deplierTxt: { flex: 1, fontSize: 16, fontWeight: '600', color: T.ink },
   bar: {
     flexDirection: 'row',
     backgroundColor: MARCHE.card,
