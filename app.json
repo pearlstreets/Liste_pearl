@@ -155,7 +155,7 @@
         "expo-build-properties",
         {
           "android": {
-            "minSdkVersion": 26
+            "minSdkVersion": 24
           }
         }
       ],
@@ -168,6 +168,7 @@
         }
       ],
       "react-native-health-connect",
+      "./plugins/withHealthConnectAndroid7",
       [
         "expo-speech-recognition",
         {
