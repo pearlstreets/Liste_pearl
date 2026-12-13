@@ -541,8 +541,12 @@ export function MenusProvider({ children }) {
               // Changement de semaine : l'ancien plan est gardé dans l'historique.
               if (cur && cur.weekStart && cur.weekStart !== weekStart) {
                 // Plan en cours jamais remplacé s'il n'a pas pu être gardé dans l'historique.
-                if (await pushHistory(cur)) setHistory(await loadHistory());
-                else if (hasRecipes(cur)) throw new Error('historique');
+                if (await pushHistory(cur)) {
+                  // relu tout de suite : la semaine finie compte dans les plats récents de la suivante
+                  const h = await loadHistory();
+                  historyRef.current = Array.isArray(h) ? h : historyRef.current;
+                  setHistory(h);
+                } else if (hasRecipes(cur)) throw new Error('historique');
               }
               // Semaine type (gouts.semaine) : convives et repas gardés de chaque semaine, posés sur une
               // nouvelle semaine (la même semaine garde les siens).
@@ -723,11 +727,13 @@ export function MenusProvider({ children }) {
     async (mealKey, recipeId, opts = {}) => {
       const cur = planRef.current;
       if (!cur) return;
-      // Plat remplacé : refus doux dans ce créneau (il ne revient pas à la prochaine composition ;
-      // la pénalité s'efface en quelques semaines). Jamais bloquant.
+      // Plat remplacé par « Changer » : refus doux dans ce créneau (il ne revient pas à la prochaine
+      // composition ; la pénalité s'efface en quelques semaines). Une recette posée à la main depuis sa fiche
+      // (manual) n'est pas un refus du plat d'avant. Jamais bloquant.
       try {
         const old = cur.meals.find((x) => x && x.key === mealKey);
-        if (old && old.recipeId && !old.free && old.recipeId !== recipeId && opts.refus !== false)
+        const refus = opts.refus !== undefined ? opts.refus !== false : !opts.manual;
+        if (old && old.recipeId && !old.free && old.recipeId !== recipeId && refus)
           refuserRecette(old.recipeId, { slot: old.slot }).catch(() => null);
       } catch {
         /* rien à retenir */
