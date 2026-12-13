@@ -4,22 +4,35 @@ import { generatePlan } from '../lib/menus/planner';
 import { getCatalog, getIngredients, getRecipes, resetMenusCache } from '../lib/menus/recipes';
 import { initCatalog } from '../lib/menus/catalog';
 
+// Marge de charge machine PLAFONNÉE (4 au plus) : le test reste un vrai garde même sur un poste chargé.
+// PERF_FACTEUR=1 sur machine au calme ou sur le pool AWS.
 const MARGE =
   Number(process.env.PERF_FACTEUR) ||
-  Math.max(
-    process.env.CI ? 5 : 3,
-    Math.ceil(require('os').loadavg()[0] / require('os').cpus().length)
+  Math.min(
+    4,
+    Math.max(process.env.CI ? 2 : 1.5, require('os').loadavg()[0] / require('os').cpus().length)
   );
 
-const mesure = (fn, n) => {
-  const t = [];
+const mediane = (t) => {
+  const s = [...t].sort((x, y) => x - y);
+  return s[Math.floor(s.length / 2)];
+};
+
+// Mesures ALTERNÉES (sans, avec, sans, avec…) : une variation de charge pèse pareil sur les deux séries,
+// donc le rapport avec/sans ne dépend pas de la charge et se vérifie sans marge.
+const mesurer = (fa, fb, n) => {
+  const a = [];
+  const b = [];
   for (let i = 0; i < n; i++) {
-    const a = performance.now();
-    fn(i);
-    t.push(performance.now() - a);
+    let t = performance.now();
+    fa(i);
+    a.push(performance.now() - t);
+    t = performance.now();
+    fb(i);
+    b.push(performance.now() - t);
   }
-  t.sort((x, y) => x - y);
-  return { moy: t.reduce((s, v) => s + v, 0) / n, p95: t[Math.floor(n * 0.95)] };
+  const p95 = (x) => [...x].sort((u, v) => u - v)[Math.floor(x.length * 0.95)];
+  return { sans: { med: mediane(a), p95: p95(a) }, avec: { med: mediane(b), p95: p95(b) } };
 };
 
 afterAll(() => resetMenusCache());
@@ -68,21 +81,19 @@ test('plan personnalisé sur tout le catalogue : rapide, surcoût limité', () =
   };
   generatePlan({ recipes: catalog, ingredients, profile: base, seed: 99 });
   generatePlan({ recipes: catalog, ingredients, profile: perso, seed: 99 });
-  const sans = mesure(
+  const { sans, avec } = mesurer(
     (i) => generatePlan({ recipes: catalog, ingredients, profile: base, seed: i + 1 }),
-    15
-  );
-  const avec = mesure(
     (i) => generatePlan({ recipes: catalog, ingredients, profile: perso, seed: i + 1 }),
-    15
+    21
   );
   console.log(
-    `plan sans goûts : moy ${sans.moy.toFixed(1)} ms, p95 ${sans.p95.toFixed(1)} ms ; ` +
-      `avec goûts : moy ${avec.moy.toFixed(1)} ms, p95 ${avec.p95.toFixed(1)} ms`
+    `plan sans goûts : médiane ${sans.med.toFixed(1)} ms, p95 ${sans.p95.toFixed(1)} ms ; ` +
+      `avec goûts : médiane ${avec.med.toFixed(1)} ms, p95 ${avec.p95.toFixed(1)} ms ; marge ${MARGE}`
   );
-  expect(avec.moy).toBeLessThan(150 * MARGE);
+  expect(avec.med).toBeLessThan(150 * MARGE);
   expect(avec.p95).toBeLessThan(300 * MARGE);
-  expect(avec.moy).toBeLessThan(Math.max(sans.moy * 1.6, sans.moy + 60) * (MARGE / 3));
+  // surcoût de la personnalisation : 30 % au plus (+ 15 ms de bruit), sans marge de charge
+  expect(avec.med).toBeLessThan(sans.med * 1.3 + 15);
   // le plan respecte les exclusions (refus définitifs, « jamais » de l'enfant, four présent)
   const plan = generatePlan({ recipes: catalog, ingredients, profile: perso, seed: 5 });
   const def = new Set(Object.keys(refus).filter((id) => refus[id].def));
