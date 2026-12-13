@@ -84,8 +84,14 @@ describe('garde-manger réuni (frigo + basiques)', () => {
     expect(poserEtat(a.frigo, a.basiques, 'riz', ETAT_TOUJOURS)).toEqual(a);
     const b = poserEtat(a.frigo, a.basiques, 'riz', ETAT_SEMAINE);
     expect(b).toEqual({ frigo: ['oeuf', 'riz'], basiques: ['sel'] });
-    expect(poserEtat(b.frigo, b.basiques, 'riz', null)).toEqual({ frigo: ['oeuf'], basiques: ['sel'] });
-    expect(poserEtat(['oeuf'], ['sel'], '', ETAT_SEMAINE)).toEqual({ frigo: ['oeuf'], basiques: ['sel'] });
+    expect(poserEtat(b.frigo, b.basiques, 'riz', null)).toEqual({
+      frigo: ['oeuf'],
+      basiques: ['sel'],
+    });
+    expect(poserEtat(['oeuf'], ['sel'], '', ETAT_SEMAINE)).toEqual({
+      frigo: ['oeuf'],
+      basiques: ['sel'],
+    });
   });
 });
 
@@ -174,7 +180,11 @@ describe('rangement par rayon et total', () => {
   });
   test('total des lignes cochées', () => {
     expect(totalCoche(lignes)).toEqual({ total: 4.7, n: 4, estime: true });
-    expect(totalCoche(lignes, new Set(['riz', 'tomate']))).toEqual({ total: 3.2, n: 2, estime: false });
+    expect(totalCoche(lignes, new Set(['riz', 'tomate']))).toEqual({
+      total: 3.2,
+      n: 2,
+      estime: false,
+    });
     expect(totalCoche(lignes, [])).toEqual({ total: 0, n: 0, estime: false });
   });
 });
@@ -207,16 +217,42 @@ describe('filtres Recettes : prix, kcal, protéines, tri', () => {
     expect(affinerResultats(refs, legacy, { maxCost: 3 }, cols, info)).toEqual([0, 2, 3, -1]);
     expect(affinerResultats(refs, legacy, { tri: 'prix' }, cols, info)).toEqual([-1, 3, 0, 1, 2]);
     expect(affinerResultats(refs, legacy, { tri: 'temps' }, cols, info)).toEqual([1, -1, 2, 0, 3]);
-    expect(affinerResultats(refs, legacy, { tri: 'proteines' }, cols, info)).toEqual([-1, 1, 2, 0, 3]);
+    expect(affinerResultats(refs, legacy, { tri: 'proteines' }, cols, info)).toEqual([
+      -1, 1, 2, 0, 3,
+    ]);
     expect(affinerResultats(null, null, { tri: 'prix' }, null, null)).toEqual([]);
   });
 });
 
 describe('effet d’un réglage avant de l’appliquer', () => {
   const recettes = new Map([
-    ['long', { id: 'long', timeMin: 60, tags: ['vegetarien'], ingredients: [{ key: 'riz', qty: 100, unit: 'g' }] }],
-    ['court', { id: 'court', timeMin: 15, tags: ['vegetarien'], ingredients: [{ key: 'oeuf', qty: 2, unit: 'u' }] }],
-    ['viande', { id: 'viande', timeMin: 20, tags: [], ingredients: [{ key: 'boeuf-hache', qty: 200, unit: 'g' }] }],
+    [
+      'long',
+      {
+        id: 'long',
+        timeMin: 60,
+        tags: ['vegetarien'],
+        ingredients: [{ key: 'riz', qty: 100, unit: 'g' }],
+      },
+    ],
+    [
+      'court',
+      {
+        id: 'court',
+        timeMin: 15,
+        tags: ['vegetarien'],
+        ingredients: [{ key: 'oeuf', qty: 2, unit: 'u' }],
+      },
+    ],
+    [
+      'viande',
+      {
+        id: 'viande',
+        timeMin: 20,
+        tags: [],
+        ingredients: [{ key: 'boeuf-hache', qty: 200, unit: 'g' }],
+      },
+    ],
   ]);
   const plan = {
     weekStart: '2026-12-14',
@@ -229,7 +265,12 @@ describe('effet d’un réglage avant de l’appliquer', () => {
     ],
   };
   test('temps maximal : seuls les repas devenus trop longs, jamais un repas verrouillé', () => {
-    const r = repasAChanger(plan, { recipes: recettes, ingredients: {}, profile: { maxTimeMin: 30 }, avant: {} });
+    const r = repasAChanger(plan, {
+      recipes: recettes,
+      ingredients: {},
+      profile: { maxTimeMin: 30 },
+      avant: {},
+    });
     expect(r.autres).toEqual(['0-soir']);
     expect(r.total).toBe(1);
   });

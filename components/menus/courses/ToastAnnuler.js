@@ -8,13 +8,23 @@ import { creerStyles } from '../../ui/apparence';
 
 export const DUREE_ANNULER = 8000;
 
-export default memo(function ToastAnnuler({ message, actionLabel, onAnnuler, onFin, duree, style }) {
+export default memo(function ToastAnnuler({
+  message,
+  actionLabel,
+  onAnnuler,
+  onFin,
+  duree,
+  style,
+}) {
   const fin = useRef(onFin);
   fin.current = onFin;
   useEffect(() => {
-    const id = setTimeout(() => {
-      if (fin.current) fin.current();
-    }, duree > 0 ? duree : DUREE_ANNULER);
+    const id = setTimeout(
+      () => {
+        if (fin.current) fin.current();
+      },
+      duree > 0 ? duree : DUREE_ANNULER
+    );
     return () => clearTimeout(id);
   }, [message, duree]);
   return (
