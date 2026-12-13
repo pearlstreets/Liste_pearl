@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Gespeichert, gilt ab der nächsten Planung"
+      },
+      "tempsMaxAide": "Jeden Tag: Es wird kein längeres Rezept vorgeschlagen.",
+      "rapideAide": "Montag bis Freitag, wenn möglich. Das Wochenende bleibt frei.",
+      "recomposerCourt": "Woche neu planen",
+      "rechercherRecette": "Rezept suchen"
+    }
+  }
+}

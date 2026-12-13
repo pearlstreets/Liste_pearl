@@ -322,6 +322,8 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
           </TouchableOpacity>
         ) : null}
       </View>
+      {/* corps de la feuille : le bandeau « Annuler » se pose dessus, jamais sur les boutons du bas */}
+      <View style={s.corps}>
       {vue === 'choisir' ? (
         <>
           <TexteEquilibre style={s.sous}>
@@ -379,16 +381,20 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
             ) : null}
           </ScrollView>
         </>
+      ) : nTous === 0 ? (
+        // vide : message centré verticalement dans la zone, hors défilement
+        <View style={s.videGerer}>
+          <Ionicons name="basket-outline" size={32} color={T.muted} />
+          <TexteEquilibre style={s.aucun}>
+            {t('nReglages.frigo.rien', 'Rien pour l’instant. Ajoutez ce que vous avez déjà : on l’utilise en premier.')}
+          </TexteEquilibre>
+        </View>
       ) : (
-        <ScrollView style={s.defileGerer} showsVerticalScrollIndicator={false}>
-          {nTous === 0 ? (
-            <View style={s.videGerer}>
-              <Ionicons name="basket-outline" size={32} color={T.muted} />
-              <TexteEquilibre style={s.aucun}>
-                {t('nReglages.frigo.rien', 'Rien pour l’instant. Ajoutez ce que vous avez déjà : on l’utilise en premier.')}
-              </TexteEquilibre>
-            </View>
-          ) : null}
+        <ScrollView
+          style={s.defileGerer}
+          contentContainerStyle={annul ? s.placeToast : null}
+          showsVerticalScrollIndicator={false}
+        >
           {toujours.length ? (
             <>
               <Text style={s.section}>
@@ -414,6 +420,33 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
           ) : null}
         </ScrollView>
       )}
+      {annul ? (
+        <ToastAnnuler
+          key={annul.at}
+          message={annul.msg}
+          actionLabel={t('recettesPlus.undo.action', 'Annuler')}
+          onAnnuler={annuler}
+          onFin={() => setAnnul(null)}
+          style={s.toast}
+        />
+      ) : null}
+      </View>
+      {change && onRecompose && !(onVoirRecettes && nTous > 0) ? (
+        // Terminé et Recomposer côte à côte : la feuille garde sa hauteur, les puces gardent leur place
+        <View style={[s.boutonsLigne, { marginTop: 12 }]}>
+          <PrimaryButton variant="secondaire" label={t('chezVous.termine', 'Terminé')} onPress={onClose} style={s.boutonCourt} />
+          <PrimaryButton
+            icon="refresh"
+            label={t('fix3.recomposerCourt', 'Recomposer la semaine')}
+            accessibilityLabel={t('chezVous.recomposer', 'Recomposer la semaine avec ces aliments')}
+            onPress={() => {
+              onClose();
+              onRecompose();
+            }}
+            style={{ flex: 1 }}
+          />
+        </View>
+      ) : (
       <View style={{ marginTop: 12 }}>
         {onVoirRecettes && nTous > 0 ? (
           <PrimaryButton
@@ -442,16 +475,7 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
           </>
         ) : null}
       </View>
-      {annul ? (
-        <ToastAnnuler
-          key={annul.at}
-          message={annul.msg}
-          actionLabel={t('recettesPlus.undo.action', 'Annuler')}
-          onAnnuler={annuler}
-          onFin={() => setAnnul(null)}
-          style={{ left: 0, right: 0, bottom: 4 }}
-        />
-      ) : null}
+      )}
     </Sheet>
   );
 });
@@ -580,10 +604,11 @@ export const AAcheterFeuille = memo(function AAcheterFeuille({ aAcheter, dejaLa,
           </>
         ) : null}
       </ScrollView>
-      {somme.n > 0 ? (
+      {/* ligne du total toujours là (0 € quand rien n'est coché) : la feuille ne change pas de hauteur */}
+      {achat.length || deja.length ? (
         <Text style={s.total} numberOfLines={1}>
           {t('nReglages.courses.total', {
-            montant: `${somme.estime ? '~' : ''}${formatEur(somme.total, lang)}`,
+            montant: `${somme.n > 0 && somme.estime ? '~' : ''}${formatEur(somme.n > 0 ? somme.total : 0, lang)}`,
             defaultValue: 'Total estimé : {{montant}}',
           })}
         </Text>
@@ -670,7 +695,13 @@ const s = creerStyles(() => ({
   modeLigne: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
   modeTxt: { fontSize: 14, fontWeight: '600', color: T.ink, marginRight: 10, flexShrink: 0 },
   defileGerer: { maxHeight: 420, marginTop: 4 },
-  videGerer: { alignItems: 'center', justifyContent: 'center', minHeight: 200, paddingHorizontal: 16 },
+  corps: { flexShrink: 1 },
+  // bandeau « Annuler » : marges des autres bandeaux, posé en bas du corps ; la liste garde de quoi défiler dessous
+  toast: { left: 8, right: 8, bottom: 8 },
+  placeToast: { paddingBottom: 72 },
+  boutonsLigne: { flexDirection: 'row', gap: 10 },
+  boutonCourt: { flexGrow: 0, flexShrink: 0, paddingHorizontal: 20 },
+  videGerer: { alignItems: 'center', justifyContent: 'center', minHeight: 280, paddingHorizontal: 16 },
   aide: { fontSize: 13, color: T.muted, marginTop: 2, marginBottom: 4, lineHeight: 18 },
   sectionLigne: { flexDirection: 'row', alignItems: 'center' },
   vider: { minHeight: 44, justifyContent: 'center', paddingLeft: 12, marginTop: 10 },

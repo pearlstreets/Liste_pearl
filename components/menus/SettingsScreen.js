@@ -159,7 +159,7 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
           }
         />
       );
-    if (pageOk === 'ingredients') return <PreferencesIngredients />;
+    if (pageOk === 'ingredients') return <PreferencesIngredients profil={profile} onChange={change} />;
     if (rubrique === 'foyer')
       return (
         <>
@@ -168,7 +168,14 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
           <SectionTitle title={t('settings.meals')} hint={t('settings.mealsHint')} />
           <MealsSection profile={profile} onChange={change} />
           <SectionTitle title={t('settings.diet')} />
-          <DietSection profile={profile} onChange={change} texts={texts} ingredients={ingredients} />
+          {/* ingrédients à éviter : dans « Ingrédients aimés ou évités » (une seule section) */}
+          <DietSection
+            profile={profile}
+            onChange={change}
+            texts={texts}
+            ingredients={ingredients}
+            only={['diets', 'allergies', 'time']}
+          />
           <SectionTitle title={t('prefs.title')} hint={t('prefs.intro')} />
           <PrefsSection profile={profile} onChange={change} texts={texts} />
           <Carte style={{ marginTop: ESPACE.m }}>
@@ -264,7 +271,8 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
       </View>
       <ScrollView
         key={pageOk || rubrique || 'liste'}
-        contentContainerStyle={s.body}
+        // page des plats écartés : la zone prend toute la hauteur, message vide centré verticalement
+        contentContainerStyle={[s.body, pageOk === 'ecartes' && s.bodyPlein]}
         keyboardShouldPersistTaps="handled"
         // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
         automaticallyAdjustKeyboardInsets
@@ -300,6 +308,7 @@ export default function SettingsScreen({ onClose, rubrique: rubriqueInitiale = n
 const s = creerStyles(() => ({
   head: { paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xs },
   body: { paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.xxl + ESPACE.xl },
+  bodyPlein: { flexGrow: 1 },
   intro: { fontSize: 15, color: T.muted, lineHeight: 21, marginBottom: ESPACE.xs },
   sync: { fontSize: 15, color: T.muted, lineHeight: 21 },
   detail: { fontSize: 13, color: T.muted, lineHeight: 18 },

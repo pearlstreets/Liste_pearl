@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Sparat, används vid nästa planering"
+      },
+      "tempsMaxAide": "Varje dag: inget längre recept föreslås.",
+      "rapideAide": "Måndag till fredag, helst. Helgen förblir fri.",
+      "recomposerCourt": "Planera om veckan",
+      "rechercherRecette": "Sök ett recept"
+    }
+  }
+}

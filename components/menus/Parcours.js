@@ -18,7 +18,8 @@ import ToastAnnuler from './courses/ToastAnnuler';
 import { normalizeProfile } from '../../lib/menus/profile';
 import { repasAChanger, clesModifiees, planAnnule } from '../../lib/menus/reglagesEffet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import PreferencesIngredients from './gouts/PreferencesIngredients';
+import PreferencesIngredients, { exclusDuProfil } from './gouts/PreferencesIngredients';
+import useClavierOuvert from './useClavierOuvert';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -77,7 +78,7 @@ const CLES_FOYER = ['adults', 'children', 'members', 'mode', 'dormant', 'budget'
  * « Fermer » avec des changements : réglages enregistrés, repas laissés tels quels (rien n'est perdu).
  * `onRegenerate` (facultatif) : lien « Recomposer toute la semaine ».
  */
-export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRegenerate }) {
+export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRegenerate, ouvert = true }) {
   const t = useT();
   const m = useMenus();
   const { profile, updateProfile, texts, ingredients, plan } = m;
@@ -98,8 +99,26 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
   const [fait, setFait] = useState(null);
   const [masque, setMasque] = useState(false);
   // Goûts : ingrédients aimés ou évités (moteur de goûts, enregistrés à chaque touche), dépliés à la demande.
-  const [ingOuvert, setIngOuvert] = useState(false);
+  // section dépliée d'office quand d'anciens « Ingrédients à éviter » y sont rangés
+  const [ingOuvert, setIngOuvert] = useState(() => exclusDuProfil(profile).length > 0);
   const insets = useSafeAreaInsets();
+  // Clavier ouvert : les boutons du bas s'effacent, la zone qui défile garde la place (suggestions visibles)
+  const clavier = useClavierOuvert();
+  const defile = useRef(null);
+  const contenuDefile = useRef(null);
+  const champVisible = useCallback((vue) => {
+    // après l'ouverture du clavier et la remontée de la feuille : champ en haut, suggestions dessous
+    setTimeout(() => {
+      try {
+        if (vue && contenuDefile.current && defile.current)
+          vue.measureLayout(contenuDefile.current, (x, y) =>
+            defile.current.scrollTo({ y: Math.max(0, y - 8), animated: true })
+          );
+      } catch {
+        /* mesure impossible : la feuille reste où elle est */
+      }
+    }, 300);
+  }, []);
   const vivant = useRef(true);
   useEffect(
     () => () => {
@@ -175,6 +194,13 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
       setMasque(true);
     } else onClose();
   }, [applying, sale, updateProfile, patchApplique, onClose, fait]);
+
+  // Écran quitté (autre onglet du bas) : fermée comme par « Fermer », le brouillon est enregistré.
+  const fermerRef = useRef(fermer);
+  fermerRef.current = fermer;
+  useEffect(() => {
+    if (ouvert === false) fermerRef.current();
+  }, [ouvert]);
 
   const appliquer = useCallback(async () => {
     if (applying || !sale) return;
@@ -292,10 +318,12 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
       <Sheet onClose={fermer} label={t('common.close')}>
         <TexteEquilibre style={s.sheetTitle}>{t(`parcours.sheet.${kind}`)}</TexteEquilibre>
         <ScrollView
+          ref={defile}
           style={{ maxHeight: 440 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          <View ref={contenuDefile} collapsable={false}>
           {kind === 'foyer' ? (
             <>
               <HouseholdSection profile={brouillon} onChange={change} immediat />
@@ -319,7 +347,7 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
                 onChange={change}
                 texts={texts}
                 ingredients={ingredients}
-                only={['dislikes', 'time']}
+                only={['time']}
               />
               <TouchableOpacity
                 activeOpacity={0.8}
@@ -333,7 +361,9 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
                 </Text>
                 <Ionicons name={ingOuvert ? 'chevron-up' : 'chevron-down'} size={18} color={T.muted} />
               </TouchableOpacity>
-              {ingOuvert ? <PreferencesIngredients /> : null}
+              {ingOuvert ? (
+                <PreferencesIngredients profil={brouillon} onChange={change} onChampFocus={champVisible} />
+              ) : null}
             </>
           ) : null}
           {kind === 'equipement' ? (
@@ -346,8 +376,9 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
             </>
           ) : null}
           <View style={{ height: 8 }} />
+          </View>
         </ScrollView>
-        <View style={{ marginTop: 10 }}>
+        <View style={[{ marginTop: 10 }, clavier && s.cache]}>
           {effetTxt ? (
             <View style={s.effet} accessibilityLiveRegion="polite">
               <Ionicons
@@ -429,6 +460,7 @@ export const ComposingScreen = memo(function ComposingScreen({ profile }) {
 });
 
 const s = creerStyles(() => ({
+  cache: { display: 'none' },
   deplier: {
     flexDirection: 'row',
     alignItems: 'center',
