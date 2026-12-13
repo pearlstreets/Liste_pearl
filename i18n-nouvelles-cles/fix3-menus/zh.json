@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "已保存，下次生成菜单时生效"
+      },
+      "tempsMaxAide": "每天：不会推荐用时更长的食谱。",
+      "rapideAide": "尽量在周一至周五。周末不受限制。",
+      "recomposerCourt": "重新安排本周",
+      "rechercherRecette": "搜索食谱"
+    }
+  }
+}

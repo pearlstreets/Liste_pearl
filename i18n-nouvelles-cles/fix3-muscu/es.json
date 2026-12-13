@@ -1,0 +1,27 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "Aún no hay ningún programa anterior",
+      "wk_last_start_ajuster": "Carga inicial calculada para usted. ¿Demasiado pesada? Ajústela con − y +.",
+      "sx": {
+        "passeFin": "Saltado: {{name}}. Movido al final de la sesión",
+        "passeFin_sub": "Movido al final de la sesión, para hacerlo después de los demás",
+        "seriesTotal": "{{count}} series en total",
+        "seriesTotal_many": "{{count}} series en total",
+        "seriesTotal_one": "{{count}} serie en total",
+        "seriesTotal_other": "{{count}} series en total"
+      }
+    },
+    "suivi": {
+      "eauVide": "Ningún vaso de agua anotado en este periodo.",
+      "noterEau": "Anotar un vaso",
+      "sommeilVide": "Ninguna noche anotada en este periodo.",
+      "noterNuit": "Anotar mi noche"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "Sesión de 45 minutos"
+      }
+    }
+  }
+}

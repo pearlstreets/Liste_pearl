@@ -1,0 +1,86 @@
+{
+  "menus": {
+    "gouts": {
+      "raison": {
+        "prefixe": "Pourquoi :",
+        "frigo": "utilise vos {{noms}}",
+        "aime": "vous avez aimé",
+        "favori": "dans vos favoris",
+        "saison": "de saison",
+        "rapide": "rapide à faire",
+        "budget": "petit budget",
+        "variete": "pour varier",
+        "proteines": "riche en protéines",
+        "duel": "choisi dans « A ou B ? »",
+        "nouveau": "à découvrir"
+      },
+      "moins": "Moins souvent",
+      "moinsFait": "Ce plat sera proposé moins souvent",
+      "jamais": "Ne plus proposer",
+      "jamaisFait": "Ce plat ne vous sera plus proposé",
+      "remplacer": {
+        "chercher": "Chercher une recette",
+        "idees": "Idées pour ce repas",
+        "favoris": "Mes favoris",
+        "apprecies": "Déjà cuisinés appréciés"
+      },
+      "duel": {
+        "titre": "Ce soir, A ou B ?",
+        "sous": "Une touche : vos prochains menus vous ressembleront plus.",
+        "ou": "ou",
+        "merci": "Merci, on retient vos goûts"
+      },
+      "antigaspi": {
+        "aide": "Indiquez quand vos produits frais doivent être consommés : on vous propose des recettes avant qu’ils se perdent.",
+        "aucuneRecette": "Aucune recette trouvée avec ces produits pour l’instant.",
+        "auj": "Aujourd’hui",
+        "demain": "Demain",
+        "dates": "Dates de vos produits",
+        "depasse": "Date passée",
+        "frigoVide": "Ajoutez d’abord vos produits dans « Déjà chez vous » : vous pourrez ensuite noter leur date ici.",
+        "notifTitre": "À utiliser demain",
+        "rappel": "Me le rappeler la veille à 18 h",
+        "recettes": "Recettes qui les utilisent",
+        "semaine": "1 semaine",
+        "titre": "Produits à utiliser vite",
+        "troisJours": "3 jours",
+        "utilise": "utilise {{noms}}",
+        "voir": "Voir les recettes",
+        "bandeau_one": "{{count}} produit à utiliser vite : {{noms}}",
+        "bandeau_many": "{{count}} produits à utiliser vite : {{noms}}",
+        "bandeau_other": "{{count}} produits à utiliser vite : {{noms}}",
+        "dansJours_one": "Dans {{count}} jour",
+        "dansJours_many": "Dans {{count}} jours",
+        "dansJours_other": "Dans {{count}} jours",
+        "notifTexte_one": "{{noms}} : pensez-y demain.",
+        "notifTexte_many": "{{noms}} : pensez-y demain.",
+        "notifTexte_other": "{{noms}} : pensez-y demain."
+      },
+      "chezVous": {
+        "marque": "déjà chez vous",
+        "legende_one": "{{count}} ingrédient déjà chez vous",
+        "legende_many": "{{count}} ingrédients déjà chez vous",
+        "legende_other": "{{count}} ingrédients déjà chez vous"
+      },
+      "note": {
+        "question": "Vous avez aimé ?",
+        "merci": "Merci, c’est noté",
+        "aime": "Oui",
+        "bof": "Bof",
+        "pasAime": "Non",
+        "pour": "Pour {{nom}}",
+        "pourQui": "Pour qui ?",
+        "foyer": "Tout le foyer"
+      },
+      "minuteur": {
+        "lancer": "{{min}} min",
+        "lancerA11y": "Lancer un minuteur de {{min}} min"
+      },
+      "portion": {
+        "energie": "Énergie",
+        "grammes": "{{n}} g",
+        "prix": "Prix"
+      }
+    }
+  }
+}

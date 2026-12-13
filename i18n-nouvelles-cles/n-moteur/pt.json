@@ -1,0 +1,19 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "Usa o que já tem",
+      "frigoUrgent": "Antidesperdício: a acabar em breve",
+      "aime": "Gosta deste prato",
+      "aimeTraits": "Ao seu gosto",
+      "favori": "Nos seus favoritos",
+      "budget": "Económico",
+      "saison": "Da época",
+      "proteines": "Rico em proteínas",
+      "nouveau": "Para descobrir",
+      "restes": "Também dá para a refeição seguinte",
+      "rapide_one": "Pronto em {{count}} min",
+      "rapide_other": "Pronto em {{count}} min",
+      "rapide_many": "Pronto em {{count}} min"
+    }
+  }
+}

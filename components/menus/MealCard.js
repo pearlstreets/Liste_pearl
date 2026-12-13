@@ -105,6 +105,7 @@ function MealCard({
   priceLevel,
   mainText,
   chezVousText,
+  reasonText,
   onMore,
   style,
 }) {
@@ -226,6 +227,12 @@ function MealCard({
           ) : mainText ? (
             <Text style={s.mainIng} numberOfLines={1}>
               {mainText}
+            </Text>
+          ) : null}
+          {/* Pourquoi ce plat (moteur de goûts) : la raison principale, discrète, jamais coupée (2 lignes au plus). */}
+          {reasonText ? (
+            <Text style={s.raison} numberOfLines={2}>
+              {reasonText}
             </Text>
           ) : null}
         </View>
@@ -383,6 +390,7 @@ const s = creerStyles(() => ({
   euros: { flexShrink: 0, fontVariant: ['tabular-nums'], fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
   priceLine: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
   mainIng: { fontSize: 13, color: T.faint, marginTop: 3 },
+  raison: { fontSize: 12, color: T.faint, marginTop: 2 },
   chezVous: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
   chezVousTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: T.brandDark, marginLeft: 4 },
   roundAct: {

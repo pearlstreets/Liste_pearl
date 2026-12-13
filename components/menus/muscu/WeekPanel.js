@@ -27,7 +27,10 @@ import {
   IconBtn,
   ask,
   useRangeeSens,
+  Sheet,
 } from './kit';
+import AlerteFatigue from './progres/AlerteFatigue';
+import CarteRecup from './progres/CarteRecup';
 import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
@@ -130,6 +133,8 @@ export default function WeekPanel({
   // Pilules touchées (même la pilule déjà choisie) : le suivi du jour revient au jour de la pilule.
   const [appuiJour, setAppuiJour] = useState(0);
   const [detail, setDetail] = useState(null);
+  // Carte du corps (récupération), ouverte depuis l'alerte de fatigue de la carte du jour.
+  const [corpsOuvert, setCorpsOuvert] = useState(false);
 
   // Séances déjà faites cette semaine, par jour.
   const doneByDay = useMemo(() => {
@@ -468,6 +473,15 @@ export default function WeekPanel({
             ))}
           </View>
         ) : null}
+        {/* Muscles de la séance encore fatigués : une ligne, touchée = carte du corps. Rien si tout est récupéré. */}
+        {isToday ? (
+          <AlerteFatigue
+            plan={session}
+            compact
+            onPress={() => setCorpsOuvert(true)}
+            style={s.alerteFatigue}
+          />
+        ) : null}
         {/* Commencer : sous le nom de la séance, visible sans défiler (au-dessus de la barre d'onglets) */}
         {isToday ? (
           <BlackButton label={t('muscu.wk_start')} icon="play" onPress={go} style={s.btnHero} />
@@ -709,6 +723,13 @@ export default function WeekPanel({
         {/* Suivi du jour (humeur, repas, énergie) : jours passés et aujourd'hui, jamais un jour à venir. */}
         {suiviDuJour}
         <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+        <Sheet
+          visible={corpsOuvert}
+          onClose={() => setCorpsOuvert(false)}
+          title={t('muscu.av_st_recovery')}
+        >
+          {corpsOuvert ? <CarteRecup sansTitre /> : null}
+        </Sheet>
       </View>
     );
   }
@@ -739,6 +760,13 @@ export default function WeekPanel({
         </>
       ) : null}
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
+      <Sheet
+        visible={corpsOuvert}
+        onClose={() => setCorpsOuvert(false)}
+        title={t('muscu.av_st_recovery')}
+      >
+        {corpsOuvert ? <CarteRecup sansTitre /> : null}
+      </Sheet>
     </View>
   );
 }
@@ -787,6 +815,7 @@ const s = creerStyles(() => ({
   exStep: { fontSize: 13, color: A.greenText, marginTop: 2, fontWeight: '600' },
   btn: { marginTop: ESPACE.m },
   btnHero: { marginTop: ESPACE.l },
+  alerteFatigue: { marginTop: ESPACE.m, paddingVertical: ESPACE.s },
   btnSecond: { borderWidth: 1, borderColor: A.line },
   anyway: { alignSelf: 'center', marginTop: 12 },
   toggle: {

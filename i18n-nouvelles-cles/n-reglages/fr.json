@@ -1,0 +1,84 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ par semaine",
+        "propose": "Proposé pour votre foyer : {{montant}} (environ 35 € par adulte et 20 € par enfant)."
+      },
+      "fait": {
+        "repas_one": "Réglages appliqués : {{count}} repas changé",
+        "repas_other": "Réglages appliqués : {{count}} repas changés",
+        "repas_many": "Réglages appliqués : {{count}} repas changés",
+        "repas": "Réglages appliqués : {{count}} repas changés",
+        "aucun": "Réglages appliqués",
+        "echec": "Réglages remis. Les repas n’ont pas pu être remis : une composition est en cours."
+      },
+      "effet": {
+        "repas_one": "{{count}} repas va changer",
+        "repas_other": "{{count}} repas vont changer",
+        "repas_many": "{{count}} repas vont changer",
+        "repas": "{{count}} repas vont changer",
+        "aucun": "Aucun repas ne change",
+        "portions": "portions et courses recalculées"
+      },
+      "appliquer": "Appliquer",
+      "toutRecomposer": "Recomposer toute la semaine",
+      "frigo": {
+        "retire": "{{nom}} retiré",
+        "vide_one": "{{count}} aliment retiré",
+        "vide_other": "{{count}} aliments retirés",
+        "vide_many": "{{count}} aliments retirés",
+        "vide": "{{count}} aliments retirés",
+        "semaine": "Cette semaine",
+        "toujours": "Toujours",
+        "retirer": "Retirer {{nom}}",
+        "titre": "Mon frigo et placards",
+        "toutVoir_one": "Tout voir ({{count}})",
+        "toutVoir_other": "Tout voir ({{count}})",
+        "toutVoir_many": "Tout voir ({{count}})",
+        "toutVoir": "Tout voir ({{count}})",
+        "ajouterEn": "Ajouter pour",
+        "rien": "Rien pour l’instant. Ajoutez ce que vous avez déjà : on l’utilise en premier.",
+        "toujoursN_one": "Toujours chez moi ({{count}})",
+        "toujoursN_other": "Toujours chez moi ({{count}})",
+        "toujoursN_many": "Toujours chez moi ({{count}})",
+        "toujoursN": "Toujours chez moi ({{count}})",
+        "toujoursAide": "Jamais ajoutés aux courses (sel, huile…).",
+        "semaineN_one": "Cette semaine ({{count}})",
+        "semaineN_other": "Cette semaine ({{count}})",
+        "semaineN_many": "Cette semaine ({{count}})",
+        "semaineN": "Cette semaine ({{count}})",
+        "vider": "Tout retirer",
+        "semaineAide": "Utilisés en premier dans vos menus, retirés des courses.",
+        "voirRecettes": "Voir les recettes avec ces aliments"
+      },
+      "courses": {
+        "toutCocher": "Tout cocher",
+        "toutDecocher": "Tout décocher",
+        "total": "Total estimé : {{montant}}",
+        "dejaLa_one": "{{count}} déjà chez vous, pas acheté",
+        "dejaLa_other": "{{count}} déjà chez vous, pas achetés",
+        "dejaLa_many": "{{count}} déjà chez vous, pas achetés",
+        "dejaLa": "{{count}} déjà chez vous, pas achetés",
+        "monFrigo_one": "Mon frigo et placards ({{count}})",
+        "monFrigo_other": "Mon frigo et placards ({{count}})",
+        "monFrigo_many": "Mon frigo et placards ({{count}})",
+        "monFrigo": "Mon frigo et placards ({{count}})",
+        "noteFrigo": "{{nom}} noté dans Mon frigo (cette semaine)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / portion",
+        "kcalMax": "≤ {{n}} kcal",
+        "protMin": "≥ {{n}} g protéines",
+        "trierPar": "Trier par",
+        "budgetNutrition": "Budget et nutrition",
+        "tri": {
+          "pertinence": "Pertinence",
+          "prix": "Prix",
+          "temps": "Temps",
+          "proteines": "Protéines"
+        }
+      }
+    }
+  }
+}

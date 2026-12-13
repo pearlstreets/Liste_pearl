@@ -1,4 +1,4 @@
-// Feuilles du bas : changer un plat (3 idées) et confirmation d'ajout à la liste.
+// Feuilles du bas : changer un plat (idées, recherche, favoris) et confirmation d'ajout à la liste.
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
@@ -10,17 +10,30 @@ import {
   Alert,
   Animated,
   TextInput,
+  Switch,
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
-import { formatEur, cleanMembers, guestsOf, headsFor } from '../../lib/menus';
+import {
+  formatEur,
+  cleanMembers,
+  guestsOf,
+  headsFor,
+  searchRecipes,
+  searchCatalog,
+  buildSearchIndex,
+  catalogActive,
+  resultRecipes,
+} from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, RAYON } from '../ui/marche';
 import { PrimaryButton, GhostButton, Empty, Stepper } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { BudgetCard } from './ProfileForms';
 import { PRIX_REPAS_DEHORS_PAR_PERS, PLAFOND_SEMAINE } from '../../lib/menus/economie';
-import { useMenus } from './MenusContext';
+import { useMenus, conflictList } from './MenusContext';
+import { listeRefusDefinitifs, lireGouts } from './gouts/api';
+import { listesRemplacement, noteDepuisGouts } from './gouts/logique';
 import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
@@ -489,96 +502,285 @@ export const CarnetsSheet = memo(function CarnetsSheet({ recipeId, onClose }) {
   );
 });
 
-/** Changer un plat : 3 idées au choix, ou une surprise. */
+/** Ligne d'une recette dans « Remplacer » : photo, titre, temps et prix par personne. */
+const LigneRemplacer = memo(function LigneRemplacer({ r, titre, meta, ingredients, onPress }) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={() => onPress(r)}
+      style={s.idea}
+      accessibilityRole="button"
+      accessibilityLabel={titre}
+    >
+      <RecipeVisual recipe={r} ingredients={ingredients} height={56} round />
+      <View style={{ flex: 1, minWidth: 0, marginLeft: 12 }}>
+        <Text style={s.ideaTitle} numberOfLines={2}>
+          {titre}
+        </Text>
+        {meta ? (
+          <Text style={s.ideaMeta} numberOfLines={1}>
+            {meta}
+          </Text>
+        ) : null}
+      </View>
+      <Ionicons name="chevron-forward" size={20} color={T.faint} />
+    </TouchableOpacity>
+  );
+});
+
+// « Remplacer » : nombre d'idées proposées pour le repas (faites défiler) et de résultats de recherche.
+const SWAP_IDEES = 10;
+const SWAP_RECHERCHE = 25;
+
+/**
+ * « Remplacer » un repas : 10 idées pour ce créneau, recherche dans tout le catalogue, « Mes favoris »,
+ * « Déjà cuisinés appréciés » et mes recettes ; toucher une recette la met à la place (Annuler 8 s dans
+ * Ma semaine). Un choix hors des idées est un choix à la main : alerte d'abord s'il ne convient pas au profil.
+ */
 export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }) {
   const t = useT();
-  const { suggest, swap, texts, ingredients, lang, costOf, plan, myRecipes, warningOf, profile } =
-    useMenus();
+  const m = useMenus();
+  const {
+    suggest,
+    swap,
+    texts,
+    ingredients,
+    lang,
+    costOf,
+    plan,
+    myRecipes,
+    warningOf,
+    conflictOf,
+    profile,
+    recipeById,
+    recipes,
+    favorites,
+    cooked,
+  } = m;
   const [ideas, setIdeas] = useState([]);
-  const meal = plan && plan.meals.find((m) => m.key === mealKey);
+  const [q, setQ] = useState('');
+  const [dq, setDq] = useState('');
+  const [refus, setRefus] = useState([]);
+  const [gouts, setGouts] = useState({});
+  const choisi = useRef(false);
+  const meal = plan && plan.meals.find((x) => x.key === mealKey);
+  const actuel = meal && meal.recipeId ? meal.recipeId : null;
   useEffect(() => {
-    setIdeas(suggest(3, mealKey));
+    try {
+      setIdeas(suggest(SWAP_IDEES, mealKey) || []);
+    } catch {
+      setIdeas([]);
+    }
   }, [mealKey, suggest]);
+  // Refus définitifs et notes privées : écartés ou classés (moteur de goûts, jamais bloquant).
+  useEffect(() => {
+    let vivant = true;
+    listeRefusDefinitifs().then((v) => vivant && setRefus(v));
+    lireGouts().then((v) => vivant && setGouts(v));
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  useEffect(() => {
+    const id = setTimeout(() => setDq(q.trim()), 200);
+    return () => clearTimeout(id);
+  }, [q]);
+  const useCat = catalogActive(recipeById);
+  const tl = (texts && texts.lang) || lang;
+  // Index de recherche préparé dès la première lettre, par petits blocs (l'écran reste fluide).
+  const chercher = q.trim().length > 0;
+  useEffect(() => {
+    if (!useCat || !chercher) return undefined;
+    let off = false;
+    buildSearchIndex(tl, {
+      yieldFn: () => new Promise((r) => setTimeout(r, 0)),
+      cancelled: () => off,
+    }).catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, [useCat, tl, chercher]);
+  const exclus = useMemo(() => {
+    const e = new Set(refus.map((x) => (typeof x === 'string' ? x : x && x.id)).filter(Boolean));
+    if (actuel) e.add(actuel);
+    return e;
+  }, [refus, actuel]);
+  const resultats = useMemo(() => {
+    if (!dq) return [];
+    const opts = {
+      query: dq,
+      filters: {},
+      titleOf: (r) => texts.recipeTitle(r.id),
+      ingredientNameOf: (k) => texts.ingredientName(k),
+    };
+    let out = null;
+    if (useCat) {
+      try {
+        out = resultRecipes(
+          searchCatalog({ ...opts, catalog: recipeById, lang: tl, limit: SWAP_RECHERCHE + 5 }),
+          recipeById
+        );
+      } catch {
+        out = null;
+      }
+    }
+    if (!out) {
+      try {
+        out = searchRecipes(recipes, { ...opts, limit: SWAP_RECHERCHE + 5 });
+      } catch {
+        out = [];
+      }
+    }
+    return out.filter((r) => r && !exclus.has(r.id)).slice(0, SWAP_RECHERCHE);
+  }, [dq, texts, useCat, recipeById, tl, recipes, exclus]);
+  const sections = useMemo(() => {
+    const dejaIdees = new Set(ideas.map((r) => r.id));
+    const l = listesRemplacement({
+      favoris: favorites,
+      cuits: cooked,
+      noteDe: (id) => noteDepuisGouts(gouts, id),
+      exclus: [...exclus, ...dejaIdees],
+      existe: (id) => !!recipeById.get(id),
+    });
+    const vers = (ids) => ids.map((id) => recipeById.get(id)).filter(Boolean);
+    return { favoris: vers(l.favoris), apprecies: vers(l.apprecies) };
+  }, [ideas, favorites, cooked, gouts, exclus, recipeById]);
   const persons = (meal && meal.persons) || 2;
   const pt = portionTarget(profile);
-  const pick = async (id) => {
-    onClose();
-    await swap(mealKey, id);
-    if (onSwapped) onSwapped();
+  const metaDe = (r) => {
+    let prix = '';
+    if (!r.custom) {
+      try {
+        // Portions réellement cuisinées, comme le prix de la carte une fois le plat choisi.
+        const sc = pt ? recipePortionScale(profile, r, pt) : 1;
+        const c = costOf(r, persons * sc);
+        const perPerson = sc === 1 ? c.perPerson : Math.round((c.total / persons) * 100) / 100;
+        prix = ` · ${t('week.perPerson', { price: formatEur(perPerson, lang) })}`;
+      } catch {
+        prix = '';
+      }
+    }
+    return `${t('recipe.minutes', { n: r.timeMin })}${prix}`;
   };
-  const pickMine = (r) =>
-    confirmManual(warningOf(r), t, async () => {
-      onClose();
-      await swap(mealKey, r.id, { manual: true });
-      if (onSwapped) onSwapped();
-    });
-  const mine = myRecipes.filter((r) => !ideas.some((x) => x.id === r.id));
+  const titreDe = (r) => (r.custom ? r.title : texts.recipeTitle(r.id));
+  const fini = async (id, opts) => {
+    if (choisi.current) return;
+    choisi.current = true;
+    onClose();
+    try {
+      // swap rend { misDeCote } : plat remplacé mis de côté (refus doux), annulable par l'écran
+      const r = await swap(mealKey, id, opts);
+      if (onSwapped) onSwapped(r || null);
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
+  };
+  // Idée du créneau : déjà admise par le profil.
+  const pick = (r) => fini(r ? r.id : undefined);
+  // Favori, déjà cuisiné, recherche ou recette perso : choix à la main, alerte si elle ne convient pas.
+  const pickManuel = (r) => {
+    let w = null;
+    try {
+      w = r.custom ? warningOf(r) : conflictOf(r);
+    } catch {
+      w = null;
+    }
+    if (!w) {
+      fini(r.id, { manual: true });
+      return;
+    }
+    Alert.alert(
+      t('myRecipes.confirmTitle'),
+      w.found
+        ? t('myRecipes.warnFound', { list: r.custom ? warningList(w, t) : conflictList(w, t) })
+        : t('myRecipes.warnUnknown'),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('myRecipes.confirmAdd'), onPress: () => fini(r.id, { manual: true }) },
+      ]
+    );
+  };
+  const mine = myRecipes.filter((r) => !ideas.some((x) => x.id === r.id) && !exclus.has(r.id));
+  const liste = (rs, onPress) =>
+    rs.map((r) => (
+      <LigneRemplacer
+        key={r.id}
+        r={r}
+        titre={titreDe(r)}
+        meta={metaDe(r)}
+        ingredients={ingredients}
+        onPress={onPress}
+      />
+    ));
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
       <TexteEquilibre style={s.title}>{t('swap.title')}</TexteEquilibre>
-      <TexteEquilibre style={s.sub}>{t('swap.sub')}</TexteEquilibre>
-      <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
-        {ideas.length === 0 ? (
-          <Empty icon="help-circle-outline" title={t('swap.noneTitle')} text={t('swap.noneText')} />
-        ) : (
-          ideas.map((r) => {
-            // Portions réellement cuisinées, comme le prix de la carte une fois le plat choisi.
-            const sc = pt ? recipePortionScale(profile, r, pt) : 1;
-            const c = costOf(r, persons * sc);
-            const perPerson =
-              sc === 1 ? c.perPerson : Math.round((c.total / persons) * 100) / 100;
-            return (
-              <TouchableOpacity
-                key={r.id}
-                activeOpacity={0.85}
-                onPress={() => pick(r.id)}
-                style={s.idea}
-                accessibilityRole="button"
-              >
-                <RecipeVisual recipe={r} ingredients={ingredients} height={64} round />
-                <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={s.ideaTitle} numberOfLines={2}>
-                    {texts.recipeTitle(r.id)}
-                  </Text>
-                  <Text style={s.ideaMeta}>
-                    {t('recipe.minutes', { n: r.timeMin })}
-                    {r.custom
-                      ? ''
-                      : ` · ${t('week.perPerson', { price: formatEur(perPerson, lang) })}`}
-                  </Text>
-                </View>
-                <Ionicons name="chevron-forward" size={20} color={T.faint} />
-              </TouchableOpacity>
-            );
-          })
-        )}
-        {mine.length ? <Text style={s.mineLabel}>{t('discover.modes.myRecipes')}</Text> : null}
-        {mine.map((r) => (
-          <TouchableOpacity
-            key={r.id}
-            activeOpacity={0.85}
-            onPress={() => pickMine(r)}
-            style={s.idea}
-            accessibilityRole="button"
-          >
-            <RecipeVisual recipe={r} ingredients={ingredients} height={64} round />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={s.ideaTitle} numberOfLines={2}>
-                {r.title}
-              </Text>
-              <Text style={s.ideaMeta}>{t('recipe.minutes', { n: r.timeMin })}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={T.faint} />
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
-      <View style={{ marginTop: 16 }}>
-        <PrimaryButton
-          soft
-          icon="shuffle"
-          label={t('swap.surprise')}
-          onPress={() => pick(undefined)}
+      <View style={s.swapRecherche}>
+        <Ionicons name="search" size={18} color={T.muted} />
+        <TextInput
+          value={q}
+          onChangeText={setQ}
+          placeholder={t('gouts.remplacer.chercher', 'Chercher une recette')}
+          placeholderTextColor={T.faint}
+          autoCorrect={false}
+          returnKeyType="search"
+          style={s.swapChamp}
+          accessibilityLabel={t('gouts.remplacer.chercher', 'Chercher une recette')}
         />
+        {q ? (
+          <TouchableOpacity
+            onPress={() => setQ('')}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.close')}
+          >
+            <Ionicons name="close-circle" size={18} color={T.muted} />
+          </TouchableOpacity>
+        ) : null}
+      </View>
+      <ScrollView
+        style={{ maxHeight: 420 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        {chercher ? (
+          resultats.length ? (
+            liste(resultats, pickManuel)
+          ) : dq ? (
+            <Empty
+              icon="search-outline"
+              title={t('discover.noResultsTitle')}
+              text={t('discover.noResultsText')}
+            />
+          ) : null
+        ) : (
+          <>
+            {ideas.length === 0 && !sections.favoris.length && !sections.apprecies.length ? (
+              <Empty icon="help-circle-outline" title={t('swap.noneTitle')} text={t('swap.noneText')} />
+            ) : null}
+            {ideas.length ? (
+              <Text style={[s.mineLabel, { marginTop: 4 }]}>
+                {t('gouts.remplacer.idees', 'Idées pour ce repas')}
+              </Text>
+            ) : null}
+            {liste(ideas, pick)}
+            {sections.favoris.length ? (
+              <Text style={s.mineLabel}>{t('gouts.remplacer.favoris', 'Mes favoris')}</Text>
+            ) : null}
+            {liste(sections.favoris, pickManuel)}
+            {sections.apprecies.length ? (
+              <Text style={s.mineLabel}>
+                {t('gouts.remplacer.apprecies', 'Déjà cuisinés appréciés')}
+              </Text>
+            ) : null}
+            {liste(sections.apprecies, pickManuel)}
+            {mine.length ? <Text style={s.mineLabel}>{t('discover.modes.myRecipes')}</Text> : null}
+            {liste(mine, pickManuel)}
+          </>
+        )}
+      </ScrollView>
+      <View style={{ marginTop: 12 }}>
+        <PrimaryButton soft icon="shuffle" label={t('swap.surprise')} onPress={() => pick(null)} />
         <GhostButton label={t('common.cancel')} onPress={onClose} />
       </View>
     </Sheet>
@@ -608,8 +810,11 @@ export function guestsText(profile, meal, t) {
 /** Pour qui ? Les personnes qui mangent ce repas (cases), ou leur nombre sans personnes renseignées. */
 export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
   const t = useT();
-  const { plan, profile, setGuests } = useMenus();
+  const { plan, profile, setGuests, recurrents } = useMenus();
   const meal = plan && plan.meals.find((m) => m.key === mealKey);
+  // Semaine type : ces convives gardés pour ce moment (« mardi soir ») les semaines suivantes.
+  const dejaChaque = !!(recurrents && recurrents.convives && recurrents.convives[mealKey]);
+  const [chaque, setChaque] = useState(dejaChaque);
   const members = useMemo(() => cleanMembers(profile && profile.members), [profile]);
   const have = meal ? guestsOf(profile, meal) : null;
   const [sel, setSel] = useState(() =>
@@ -625,11 +830,13 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
   const save = async () => {
     if (!ok) return;
     onClose();
-    await setGuests(mealKey, detailed ? { eaters: sel } : { heads });
+    // recurrent : true = gardé chaque semaine, false = plus chaque semaine (effacé)
+    await setGuests(mealKey, detailed ? { eaters: sel } : { heads }, { recurrent: chaque });
   };
   const reset = async () => {
     onClose();
-    await setGuests(mealKey, {});
+    // tout le foyer : rien à garder chaque semaine non plus
+    await setGuests(mealKey, {}, dejaChaque ? { recurrent: false } : {});
   };
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
@@ -667,6 +874,21 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
         </View>
       )}
       {!ok ? <TexteEquilibre style={s.hint}>{t('guests.atLeast')}</TexteEquilibre> : null}
+      <View style={s.chaqueRow}>
+        <View style={{ flex: 1, marginRight: 12 }}>
+          <Text style={s.ideaTitle}>{t('guests.chaqueSemaine', 'Chaque semaine')}</Text>
+          <Text style={s.chaqueAide}>
+            {t('guests.chaqueSemaineAide', 'Les mêmes convives pour ce repas les semaines suivantes')}
+          </Text>
+        </View>
+        <Switch
+          value={chaque}
+          onValueChange={setChaque}
+          trackColor={{ true: MARCHE.accent, false: T.borderInput }}
+          thumbColor="#fff"
+          accessibilityLabel={t('guests.chaqueSemaine', 'Chaque semaine')}
+        />
+      </View>
       <View style={{ marginTop: 12 }}>
         <PrimaryButton label={t('guests.done')} onPress={save} disabled={!ok} />
         {have ? <GhostButton label={t('guests.all')} onPress={reset} /> : null}
@@ -812,6 +1034,19 @@ export const PickProductsSheet = memo(function PickProductsSheet({
 });
 
 const s = creerStyles(() => ({
+  swapRecherche: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 48,
+    borderRadius: RAYON.champ,
+    borderWidth: 1,
+    borderColor: MARCHE.borderInput,
+    backgroundColor: MARCHE.card,
+    paddingHorizontal: 12,
+    marginTop: 12,
+    marginBottom: 8,
+  },
+  swapChamp: { flex: 1, minHeight: 44, fontSize: 16, color: T.ink, marginHorizontal: 8, paddingVertical: 0 },
   mineLabel: { fontSize: 14, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 8 },
   overlay: {
     ...StyleSheet.absoluteFillObject,
@@ -858,6 +1093,8 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   hint: { fontSize: 12, color: T.faint, textAlign: 'center', marginTop: 8 },
+  chaqueRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, minHeight: 48 },
+  chaqueAide: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
   pickHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   pickAll: { fontSize: 14, fontWeight: '600', color: T.brandDark, marginLeft: 12 },
   pickRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },

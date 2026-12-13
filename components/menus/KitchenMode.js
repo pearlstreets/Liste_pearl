@@ -19,6 +19,9 @@ import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
 import { isMondeId } from '../../lib/menus/catalog';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
+import NoteRapide from './gouts/NoteRapide';
+import useNotePrivee from './gouts/useNotePrivee';
+import { activeMembers } from '../../lib/menus/needs';
 import {
   initState,
   validState,
@@ -81,8 +84,12 @@ const planSig = (plan) =>
 
 export default function KitchenMode({ id, persons, onClose }) {
   const t = useT();
-  const { recipeById, texts, ingredients, lang, markCooked } = useMenus();
+  const { recipeById, texts, ingredients, lang, markCooked, profile } = useMenus();
   const recipe = recipeById.get(id);
+  // Fin du plat : « Vous avez aimé ? » en une touche, jamais bloquant (× l'écarte, Terminer reste là).
+  const notePrivee = useNotePrivee(recipe && !recipe.custom ? id : null, null);
+  const personnesFoyer = useMemo(() => activeMembers(profile), [profile]);
+  const [noteFinOuverte, setNoteFinOuverte] = useState(true);
   const stepsSt = useRecipeSteps(recipe ? id : null, texts);
   const steps = stepsSt.steps;
   const plan = useMemo(() => {
@@ -366,9 +373,13 @@ export default function KitchenMode({ id, persons, onClose }) {
       asked.current = true;
       askCookPermission().then(() => syncAlarms(SRef.current));
     }
+    recaler.current = true;
     act((St) => launch(plan, St, i), 'go');
   };
-  const onDone = (i) => act((St) => finish(plan, St, i), 'ok');
+  const onDone = (i) => {
+    recaler.current = true;
+    act((St) => finish(plan, St, i), 'ok');
+  };
   const onStepPause = (i) => act((St) => toggleStep(St, i), 'pause', { history: false });
   const onCookPause = (k) => act((St) => toggleCook(St, k), 'pause', { history: false });
   const onCancel = (k) => act((St) => cancelCook(plan, St, k), 'cancel');
@@ -385,6 +396,7 @@ export default function KitchenMode({ id, persons, onClose }) {
     const h = hist.slice(0, -1);
     histRef.current = h;
     setHist(h);
+    recaler.current = true;
     act((St) => undoState(plan, St, prev), 'undo', { history: false });
   };
   const onRestart = () => {
@@ -410,6 +422,34 @@ export default function KitchenMode({ id, persons, onClose }) {
 
   const scroll = useRef(null);
   const nowY = useRef(0);
+  // Après Lancer / C'est fait / Défaire : la carte « À faire maintenant » est recalée en haut de la
+  // liste dès sa nouvelle mise en page (titre entier, boutons visibles au-dessus de la barre du bas).
+  const recaler = useRef(false);
+  // Hauteur visible de la liste (entre l'en-tête, parfois sur 2 lignes, et la barre du bas) : petite hauteur =
+  // minuteur compact, et une carte plus haute que la zone est recalée sur ses boutons (jamais rognés).
+  const [hListe, setHListe] = useState(0);
+  const hListeRef = useRef(0);
+  const nowH = useRef(0);
+  const surListe = (e) => {
+    const h = Math.round(e.nativeEvent.layout.height);
+    hListeRef.current = h;
+    if (h !== hListe) setHListe(h);
+  };
+  const serre = hListe > 0 && hListe < 470;
+  const surPlaceCarte = (y, h) => {
+    nowY.current = y;
+    nowH.current = h > 0 ? h : 0;
+    if (!recaler.current) return;
+    recaler.current = false;
+    const St = SRef.current;
+    // un bandeau d'alerte est en haut de la liste : il reste visible en entier
+    const alerte = St.cooks.some((c) => c.ok && consumerOf(St, c.k) >= 0);
+    let cible = alerte ? 0 : Math.max(0, y - 8);
+    const vue = hListeRef.current;
+    // carte plus haute que la zone visible : son bas (C'est fait, Pause) reste au-dessus de la barre du bas
+    if (!alerte && vue > 0 && nowH.current + 16 > vue) cible = Math.max(0, y + nowH.current - vue + 16);
+    if (scroll.current) scroll.current.scrollTo({ y: cible, animated: true });
+  };
   const anim = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!up) return;
@@ -420,14 +460,10 @@ export default function KitchenMode({ id, persons, onClose }) {
       duration: 350,
       useNativeDriver: Platform.OS !== 'web',
     }).start();
-    if (scroll.current)
-      scroll.current.scrollTo({
-        // un bandeau d'alerte est en haut de la liste : il reste visible en entier
-        y: SRef.current.cooks.some((c) => c.ok && consumerOf(SRef.current, c.k) >= 0)
-          ? 0
-          : Math.max(0, nowY.current - 80),
-        animated: true,
-      });
+    // recalage tout de suite, puis à la nouvelle mise en page de la carte
+    recaler.current = true;
+    surPlaceCarte(nowY.current);
+    recaler.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [up, anim]);
 
@@ -479,7 +515,29 @@ export default function KitchenMode({ id, persons, onClose }) {
     body.push(
       <View key="fin" style={s.fin}>
         <TexteEquilibre style={s.finTitle}>{t('cook.k.bonAppetit')}</TexteEquilibre>
-        <TexteEquilibre style={s.nd}>{t('cook.k.readyAfter', { min: minutes(S.t) })}</TexteEquilibre>
+        {/* durée réelle, nommée comme telle, à côté du temps prévu de la recette (jamais « Prêt en 1 min » seul) */}
+        <TexteEquilibre style={s.nd}>
+          {recipe && Number(recipe.timeMin) > 0
+            ? t('fix4menus.cuisineEnPrevu', {
+                reel: minutes(S.t),
+                prevu: Math.round(Number(recipe.timeMin)),
+                defaultValue: 'Cuisiné en {{reel}} min (temps prévu : {{prevu}} min)',
+              })
+            : t('fix4menus.cuisineEn', { reel: minutes(S.t), defaultValue: 'Cuisiné en {{reel}} min' })}
+        </TexteEquilibre>
+        {noteFinOuverte && recipe && !recipe.custom ? (
+          <NoteRapide
+            sombre
+            note={notePrivee.note}
+            personnes={personnesFoyer}
+            onNote={notePrivee.noter}
+            onFermer={() => {
+              setNoteFinOuverte(false);
+              notePrivee.ecarter();
+            }}
+            style={{ alignSelf: 'stretch', marginTop: 20 }}
+          />
+        ) : null}
         <TouchableOpacity
           style={[s.btn, { marginTop: 24, alignSelf: 'stretch' }]}
           onPress={onFinish}
@@ -603,9 +661,7 @@ export default function KitchenMode({ id, persons, onClose }) {
               ],
             },
           ]}
-          onLayout={(e) => {
-            nowY.current = e.nativeEvent.layout.y;
-          }}
+          onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y, e.nativeEvent.layout.height)}
         >
           <Text style={s.nl}>{t('cook.k.now')}</Text>
           <TexteEquilibre style={s.nowTitle}>{textOf(x)}</TexteEquilibre>
@@ -633,9 +689,9 @@ export default function KitchenMode({ id, persons, onClose }) {
             </>
           ) : (
             <>
-              <View style={s.ring}>
+              <View style={[s.ring, serre && s.ringSerre]}>
                 <Text
-                  style={[s.big, st.pz && { color: SECOND }]}
+                  style={[s.big, serre && s.bigSerre, st.pz && { color: SECOND }]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                 >
@@ -700,7 +756,7 @@ export default function KitchenMode({ id, persons, onClose }) {
       if (w >= 0) {
         const m = missing(plan, S, w);
         body.push(
-          <View key="wait" style={s.wait} onLayout={(e) => (nowY.current = e.nativeEvent.layout.y)}>
+          <View key="wait" style={s.wait} onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y)}>
             <Text style={[s.nl, { color: ORANGE }]}>{t('cook.k.idle')}</Text>
             <TexteEquilibre style={[s.nt, { textAlign: 'center' }]}>
               {m
@@ -855,6 +911,7 @@ export default function KitchenMode({ id, persons, onClose }) {
       <ScrollView
         ref={scroll}
         style={s.ls}
+        onLayout={surListe}
         contentContainerStyle={{
           paddingHorizontal: TAILLES.marge,
           paddingTop: 16,
@@ -1089,27 +1146,31 @@ const s = creerStyles(() => ({
   },
   qtTxt: { fontSize: 14, fontWeight: '700', color: CREME },
   nd: { fontSize: 14, color: SECOND, lineHeight: 20 },
+  // minuteur compact : C'est fait, Pause et +1 min restent visibles sans défiler
   ring: {
     alignSelf: 'center',
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    borderWidth: 6,
+    width: 124,
+    height: 124,
+    borderRadius: 62,
+    borderWidth: 5,
     borderColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 16,
-    marginTop: 8,
-    marginBottom: 16,
+    paddingHorizontal: 12,
+    marginTop: 4,
+    marginBottom: 12,
   },
   big: {
-    fontSize: 50,
+    fontSize: 38,
     fontWeight: '600',
     textAlign: 'center',
     color: CREME,
     marginTop: 6,
     fontVariant: ['tabular-nums'],
   },
+  // petite zone visible (titre sur 2 lignes, petit écran) : minuteur plus bas, boutons toujours visibles
+  ringSerre: { width: 92, height: 92, borderRadius: 46, borderWidth: 4, marginBottom: 8 },
+  bigSerre: { fontSize: 28, marginTop: 2 },
   bar: { height: 6, backgroundColor: AVENIR, borderRadius: 3, overflow: 'hidden' },
   barIn: { height: 6, backgroundColor: MARCHE.accent },
   over: { textAlign: 'center', color: ORANGE, fontWeight: '700', fontSize: 15, marginTop: 8 },

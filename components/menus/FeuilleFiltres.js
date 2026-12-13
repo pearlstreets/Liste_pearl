@@ -1,11 +1,20 @@
 // Feuille « Filtres » de l'écran Recettes : toutes les anciennes rangées de puces (catégories, repères santé,
 // envies, cuisines du monde, « Adapté à mon profil ») réunies, appliquées tout de suite, avec le nombre de
-// résultats, « Effacer » et « Voir les recettes ». Aucun filtre retiré, aucun tri ajouté. Fermeture : croix de
+// résultats, « Effacer » et « Voir les recettes », plus le tri (pertinence, prix, temps, protéines) et le budget
+// par portion, les calories et les protéines. Fermeture : croix de
 // l'en-tête, « Voir les résultats », toucher le voile ou la poignée, glisser la poignée vers le bas.
 import React, { memo } from 'react';
 import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { CUISINES, visibleGroups } from '../../lib/menus';
-import { basculer, compterFiltres } from '../../lib/menus/filtresRecettes';
+import {
+  basculer,
+  compterFiltres,
+  COUTS_PORTION,
+  KCALS_PORTION,
+  PROTEINES_PORTION,
+  TRIS,
+} from '../../lib/menus/filtresRecettes';
+import { formatEur } from '../../lib/menus/pricing';
 import { T } from './theme';
 import { Chip, PrimaryButton, GhostButton, RoundIcon } from './ui';
 import { Sheet } from './Sheets';
@@ -40,6 +49,7 @@ export default memo(function FeuilleFiltres({
   mine,
   onMine,
   total,
+  lang,
   onClear,
   onClose,
 }) {
@@ -72,6 +82,17 @@ export default memo(function FeuilleFiltres({
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
+        <Section titre={t('nReglages.filtres.trierPar', 'Trier par')}>
+          {TRIS.map((x) => (
+            <Chip
+              small
+              key={x}
+              label={t(`nReglages.filtres.tri.${x}`, x)}
+              on={(TRIS.includes(f.tri) ? f.tri : 'pertinence') === x}
+              onPress={() => set('tri', x)}
+            />
+          ))}
+        </Section>
         <Section>
           <Chip
             small
@@ -123,6 +144,38 @@ export default memo(function FeuilleFiltres({
               label={t(`tags.${x}`)}
               on={tags.includes(x)}
               onPress={() => set('tag', x)}
+            />
+          ))}
+        </Section>
+        <Section titre={t('nReglages.filtres.budgetNutrition', 'Budget et nutrition')}>
+          {COUTS_PORTION.map((x) => (
+            <Chip
+              small
+              key={`c${x}`}
+              label={t('nReglages.filtres.coutMax', {
+                montant: formatEur(x, lang),
+                defaultValue: '≤ {{montant}} / portion',
+              })}
+              on={f.maxCost === x}
+              onPress={() => set('maxCost', x)}
+            />
+          ))}
+          {KCALS_PORTION.map((x) => (
+            <Chip
+              small
+              key={`k${x}`}
+              label={t('nReglages.filtres.kcalMax', { n: x, defaultValue: '≤ {{n}} kcal' })}
+              on={f.maxKcal === x}
+              onPress={() => set('maxKcal', x)}
+            />
+          ))}
+          {PROTEINES_PORTION.map((x) => (
+            <Chip
+              small
+              key={`p${x}`}
+              label={t('nReglages.filtres.protMin', { n: x, defaultValue: '≥ {{n}} g protéines' })}
+              on={f.minProtein === x}
+              onPress={() => set('minProtein', x)}
             />
           ))}
         </Section>

@@ -1,0 +1,36 @@
+{
+  "menus": {
+    "gouts": {
+      "misDeCote": "料理を外しました",
+      "ecartes": {
+        "titre": "もう食べたくない料理",
+        "videTitre": "外した料理はありません",
+        "videTexte": "「もう提案しない」を押した料理がここに表示されます。",
+        "intro": "これらの料理はもう提案されません。「戻す」で再び提案されるようになります。",
+        "inconnu": "レシピを利用できません",
+        "remettre": "戻す",
+        "remis": "料理をメニューに戻しました"
+      },
+      "ingredients": {
+        "titre": "好きな食材・避けたい食材",
+        "intro": "次の献立から反映されます：「絶対に食べない」はその食材を含む料理を除外します。",
+        "foyer": "世帯全員",
+        "chercher": "食材を追加",
+        "rien": "まだ設定された食材はありません。",
+        "retirer": "削除",
+        "adore": "大好き",
+        "evite": "避けたい",
+        "jamais": "絶対に食べない"
+      }
+    },
+    "guests": {
+      "chaqueSemaine": "毎週",
+      "chaqueSemaineAide": "以降の週もこの食事に同じ人数"
+    },
+    "parcours": {
+      "objective": {
+        "plus-proteines": "たんぱく質を多く摂る"
+      }
+    }
+  }
+}

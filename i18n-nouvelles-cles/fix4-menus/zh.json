@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "您的目标",
+      "goutsPlus": "犒劳餐、菜系和喜爱的口味",
+      "rapideTitre": "工作日：尽量快手",
+      "rapideAide": "周一至周五，在此时间内的食谱优先显示。周末不限。",
+      "tempsMaxTitre": "所有食谱：最长时间",
+      "tempsMaxAide": "严格上限，包括周末：不会推荐更耗时的食谱。",
+      "cuisineEnPrevu": "用时 {{reel}} 分钟完成（预计：{{prevu}} 分钟）",
+      "cuisineEn": "用时 {{reel}} 分钟完成",
+      "remplacerAide": "可替换的食材：点击此标记选择替代食材。"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "Inget tidigare program ännu",
+      "wk_last_start_ajuster": "Startvikt beräknad åt dig. För tungt? Justera med − och +.",
+      "sx": {
+        "passeFin": "Hoppade över: {{name}}. Flyttad till slutet av passet",
+        "passeFin_sub": "Flyttad till slutet av passet, görs efter de andra",
+        "seriesTotal": "{{count}} set totalt",
+        "seriesTotal_one": "{{count}} set totalt",
+        "seriesTotal_other": "{{count}} set totalt"
+      }
+    },
+    "suivi": {
+      "eauVide": "Inget glas vatten noterat under perioden.",
+      "noterEau": "Notera ett glas",
+      "sommeilVide": "Ingen natt noterad under perioden.",
+      "noterNuit": "Notera min natt"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "Pass på 45 minuter"
+      }
+    }
+  }
+}

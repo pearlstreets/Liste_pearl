@@ -97,7 +97,9 @@ import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../li
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
 import { echangerRepas } from '../../lib/menus/ceSoir';
 import { arr } from '../../lib/menus/util';
-import { prefererFrigo } from '../../lib/menus/dejaChezVous';
+import { prefererFrigo, clesChezVous } from '../../lib/menus/dejaChezVous';
+import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
+import { choisirSubstitution } from '../../lib/menus/substitutions';
 import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
 import { recipeListLines } from '../../lib/menus/recipeList';
@@ -111,7 +113,24 @@ import {
   empreinteSuivi,
   loadCarnets,
   updateCarnets,
+  loadFridgeDetails,
+  setFridgeDetail as storeFridgeDetail,
+  loadSubstitutions,
+  updateSubstitutions as storeUpdateSubstitutions,
 } from '../../lib/menus/storage';
+import {
+  chargerGouts,
+  ecouterGouts,
+  oublierGouts,
+  lireGouts,
+  definirContexteGouts,
+  refuserRecette,
+  annulerRefus,
+  definirRecurrent as goutsDefinirRecurrent,
+  effacerRecurrent as goutsEffacerRecurrent,
+  recentsDepuisHistorique,
+  raisonsRepas,
+} from '../../lib/menus/gouts';
 import {
   carnetsVides,
   cleanCarnets,
@@ -192,6 +211,12 @@ export function MenusProvider({ children }) {
   const [notes, setNotes] = useState({});
   const [cooked, setCooked] = useState({});
   const [fridge, setFridgeState] = useState([]);
+  // Quantités et dates des aliments du frigo { <clé>: { qty?, unit?, expires? } } (MENUS_FRIDGE_DETAILS).
+  const [fridgeDetails, setFridgeDetailsState] = useState({});
+  // Ingrédients remplacés par recette (« Remplacer » de la fiche) : appliqués aux courses de la semaine.
+  const [substitutions, setSubstitutions] = useState({});
+  // Goûts du foyer (lib/menus/gouts.js) : notes, refus, préférences, semaine type. Lus par le générateur.
+  const [gouts, setGouts] = useState(() => lireGouts());
   const [busy, setBusy] = useState(false);
   const [genError, setGenError] = useState(false);
   const [dirty, setDirty] = useState(false);
@@ -216,9 +241,31 @@ export function MenusProvider({ children }) {
   );
   const profileRef = useRef(profile);
   const fridgeRef = useRef(fridge);
+  const fridgeDetailsRef = useRef(fridgeDetails);
+  const goutsRef = useRef(gouts);
+  const favoritesRef = useRef(favorites);
+  const cookedRef = useRef(cooked);
+  const historyRef = useRef(history);
   planRef.current = plan;
   profileRef.current = profile;
   fridgeRef.current = fridge;
+  fridgeDetailsRef.current = fridgeDetails;
+  // dernier refus posé par « Changer » (id du plat, refus d'avant) : annulable une fois
+  const dernierRefusRef = useRef(null);
+  goutsRef.current = gouts;
+  favoritesRef.current = favorites;
+  cookedRef.current = cooked;
+  historyRef.current = history;
+
+  // Goûts : chargés une fois, puis suivis (les écrans les modifient par lib/menus/gouts.js).
+  useEffect(() => {
+    const off = ecouterGouts((g) => {
+      goutsRef.current = g;
+      if (mounted.current) setGouts(g);
+    });
+    chargerGouts().catch(() => null);
+    return off;
+  }, []);
 
   // Fusion distante : une modification faite pendant la relecture la rend périmée, on recommence.
   const editSeq = useRef(0);
@@ -230,6 +277,8 @@ export function MenusProvider({ children }) {
   const load = useCallback(async (opts = {}) => {
     const seq = editSeq.current;
     setLoadError(false);
+    // goûts relus aussi (compte changé, retour d'arrière-plan) : jamais bloquant
+    chargerGouts({ force: true }).catch(() => null);
     try {
       const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs] = await Promise.all([
         // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
@@ -274,6 +323,18 @@ export function MenusProvider({ children }) {
       setNotes(no || {});
       setCooked(co || {});
       setFridgeState(Array.isArray(fr) ? fr : []);
+      // détails du frigo : lus à part (une lecture qui échoue ne bloque pas le reste)
+      loadFridgeDetails()
+        .then((d) => {
+          if (mounted.current && !(opts.remote && seq !== editSeq.current) && d)
+            setFridgeDetailsState(d);
+        })
+        .catch(() => {});
+      loadSubstitutions()
+        .then((v) => {
+          if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
+        })
+        .catch(() => {});
       setMyRecipes(Array.isArray(my) ? my : []);
       remindersRef.current = cleanReminders(rm);
       setReminders(remindersRef.current);
@@ -421,13 +482,31 @@ export function MenusProvider({ children }) {
     // Menu express confirmé : ses créneaux et sa demande restent ceux de la semaine (échanges, recomposition),
     // sauf nouvelle semaine ou composition à neuf.
     (opts) => {
+      const cur = planRef.current;
+      const o = opts || {};
+      // Goûts du foyer pour le générateur : notes, refus, favoris, plats cuisinés, semaines passées.
+      let recents = {};
+      try {
+        recents = recentsDepuisHistorique(
+          historyRef.current,
+          o.weekStart || (cur && cur.weekStart) || null
+        );
+      } catch {
+        recents = {};
+      }
       const base = {
         ...profileRef.current,
         month: new Date().getMonth(),
         fridge: fridgeRef.current,
+        fridgeDetails: fridgeDetailsRef.current,
+        perso: {
+          gouts: goutsRef.current,
+          favorites: favoritesRef.current,
+          cooked: cookedRef.current,
+          recents,
+          now: Date.now(),
+        },
       };
-      const cur = planRef.current;
-      const o = opts || {};
       if (o.base || o.fresh || !cur || !cur.express) return base;
       if (o.weekStart && o.weekStart !== cur.weekStart) return base;
       return expressProfile(base, cur.express.req);
@@ -476,14 +555,30 @@ export function MenusProvider({ children }) {
               // Changement de semaine : l'ancien plan est gardé dans l'historique.
               if (cur && cur.weekStart && cur.weekStart !== weekStart) {
                 // Plan en cours jamais remplacé s'il n'a pas pu être gardé dans l'historique.
-                if (await pushHistory(cur)) setHistory(await loadHistory());
-                else if (hasRecipes(cur)) throw new Error('historique');
+                if (await pushHistory(cur)) {
+                  // relu tout de suite : la semaine finie compte dans les plats récents de la suivante
+                  const h = await loadHistory();
+                  historyRef.current = Array.isArray(h) ? h : historyRef.current;
+                  setHistory(h);
+                } else if (hasRecipes(cur)) throw new Error('historique');
               }
+              // Semaine type (gouts.semaine) : convives et repas gardés de chaque semaine, posés sur une
+              // nouvelle semaine (la même semaine garde les siens).
+              const sem = (goutsRef.current && goutsRef.current.semaine) || {};
+              const nouvelle = !cur || cur.weekStart !== weekStart;
+              const recLocks =
+                nouvelle && !opts.locked && sem.verrous && Object.keys(sem.verrous).length
+                  ? sem.verrous
+                  : undefined;
+              const recGuests =
+                nouvelle && sem.convives && Object.keys(sem.convives).length
+                  ? sem.convives
+                  : undefined;
               const locked =
                 opts.locked ||
                 (!opts.fresh && cur && cur.weekStart === weekStart
                   ? lockedFromPlan(cur)
-                  : undefined);
+                  : recLocks);
               const gen = generatePlan({
                 recipes: recipeIndex,
                 ingredients,
@@ -491,7 +586,7 @@ export function MenusProvider({ children }) {
                 seed: opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9),
                 locked,
                 weekStart,
-                eaters: cur && cur.weekStart === weekStart ? cur : undefined,
+                eaters: cur && cur.weekStart === weekStart ? cur : recGuests,
               });
               // accompagnements gardés sur les repas qui restent les mêmes (même semaine)
               const same = cur && cur.weekStart === weekStart;
@@ -646,6 +741,25 @@ export function MenusProvider({ children }) {
     async (mealKey, recipeId, opts = {}) => {
       const cur = planRef.current;
       if (!cur) return;
+      // Plat remplacé par « Changer » : refus doux dans ce créneau (il ne revient pas à la prochaine
+      // composition ; la pénalité s'efface en quelques semaines). Une recette posée à la main depuis sa fiche
+      // (manual) n'est pas un refus du plat d'avant. Jamais bloquant.
+      // Échange de pure organisation : opts.refus === false. Le refus posé est gardé pour « Annuler »
+      // (annulerMiseDeCote) ; swap rend { misDeCote: id du plat remplacé | null }.
+      let misDeCote = null;
+      try {
+        const old = cur.meals.find((x) => x && x.key === mealKey);
+        const refus = opts.refus !== undefined ? opts.refus !== false : !opts.manual;
+        if (old && old.recipeId && !old.free && old.recipeId !== recipeId && refus) {
+          const g0 = lireGouts();
+          const avant = g0 && g0.refus && g0.refus[old.recipeId] ? g0.refus[old.recipeId] : null;
+          dernierRefusRef.current = { id: old.recipeId, avant };
+          misDeCote = old.recipeId;
+          refuserRecette(old.recipeId, { slot: old.slot }).catch(() => null);
+        }
+      } catch {
+        /* rien à retenir */
+      }
       const next = swapMeal({
         plan: cur,
         mealKey,
@@ -659,9 +773,20 @@ export function MenusProvider({ children }) {
         ...(opts.manual ? { okFor: okForSig(profileRef.current, recipeIndex.get(recipeId)) } : {}),
       });
       await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
+      return { misDeCote };
     },
     [recipeIndex, ingredients, planProfile, persist]
   );
+
+  /** « Annuler » après un « Changer » : le plat remplacé retrouve son état d'avant (aucun refus de plus). */
+  const annulerMiseDeCote = useCallback((id = null) => {
+    const d = dernierRefusRef.current;
+    if (!d || (id && id !== d.id)) return Promise.resolve(false);
+    dernierRefusRef.current = null;
+    return annulerRefus(d.id, d.avant)
+      .then(() => true)
+      .catch(() => false);
+  }, []);
 
   /**
    * Repas de la semaine qui ne conviennent plus aux allergies, régimes ou exclusions du profil
@@ -732,12 +857,35 @@ export function MenusProvider({ children }) {
     return bad.length;
   }, [recipeIndex, ingredients, texts, planProfile, persist]);
 
+  /**
+   * Garde (ou libère) un repas. opts.recurrent : true = aussi chaque semaine (semaine type), false = plus
+   * chaque semaine ; sans option, une semaine type déjà posée pour ce moment suit le changement.
+   */
   const toggleLock = useCallback(
-    async (mealKey) => {
+    async (mealKey, opts = {}) => {
       const cur = planRef.current;
       if (!cur) return;
       const m = cur.meals.find((x) => x.key === mealKey);
-      await persist(lockMeal(cur, mealKey, !(m && m.locked)));
+      const want = !(m && m.locked);
+      await persist(lockMeal(cur, mealKey, want));
+      try {
+        const sem = (goutsRef.current && goutsRef.current.semaine) || {};
+        const deja = !!(sem.verrous && sem.verrous[mealKey]);
+        const o = opts || {};
+        if (o.recurrent === false || (!want && deja && o.recurrent !== true))
+          await goutsDefinirRecurrent(mealKey, { verrou: null });
+        else if (want && m && (o.recurrent === true || deja))
+          await goutsDefinirRecurrent(mealKey, {
+            verrou: m.free
+              ? { free: true }
+              : {
+                  recipeId: m.recipeId,
+                  ...(m.manual ? { manual: true, okFor: m.okFor } : {}),
+                },
+          });
+      } catch {
+        /* semaine type inchangée */
+      }
     },
     [persist]
   );
@@ -760,24 +908,57 @@ export function MenusProvider({ children }) {
   );
 
   /** Qui mange ce repas : ids de personnes (profile.members) ou, sans personnes, un nombre. Persisté et synchronisé. */
+  // opts.recurrent : true = aussi chaque semaine (« mardi soir : 4 personnes »), false = plus chaque semaine ;
+  // sans option, une semaine type déjà posée pour ce moment suit le changement.
   const setGuests = useCallback(
-    async (mealKey, guests) => {
+    async (mealKey, guests, opts = {}) => {
       const cur = planRef.current;
       if (!cur) return;
       const g = guests || {};
-      await persist(
-        planSetGuests({
-          plan: cur,
-          profile: planProfile(),
-          mealKey,
-          eaters: g.eaters,
-          heads: g.heads,
-          recipes: recipeIndex,
-          ingredients,
-        })
-      );
+      const next = planSetGuests({
+        plan: cur,
+        profile: planProfile(),
+        mealKey,
+        eaters: g.eaters,
+        heads: g.heads,
+        recipes: recipeIndex,
+        ingredients,
+      });
+      await persist(next);
+      try {
+        const o = opts || {};
+        const sem = (goutsRef.current && goutsRef.current.semaine) || {};
+        const deja = !!(sem.convives && sem.convives[mealKey]);
+        if (o.recurrent === false) await goutsDefinirRecurrent(mealKey, { convives: null });
+        else if (o.recurrent === true || deja) {
+          const m =
+            next && Array.isArray(next.meals)
+              ? next.meals.find((x) => x && x.key === mealKey)
+              : null;
+          const spec =
+            m && Array.isArray(m.eaters)
+              ? { eaters: m.eaters }
+              : m && m.heads
+                ? { heads: m.heads }
+                : null; // tout le foyer : rien à garder
+          await goutsDefinirRecurrent(mealKey, { convives: spec });
+        }
+      } catch {
+        /* semaine type inchangée */
+      }
     },
     [planProfile, persist, recipeIndex, ingredients]
+  );
+
+  /** Semaine type : pose ou efface (null) les convives et/ou le repas gardé d'un moment (« 1-soir »). */
+  const definirRecurrent = useCallback(
+    (key, patch) => goutsDefinirRecurrent(key, patch || {}).catch(() => null),
+    []
+  );
+  /** Efface la semaine type d'un moment, ou toute (key absente). type : 'convives' | 'verrous' | null. */
+  const effacerRecurrent = useCallback(
+    (key = null, type = null) => goutsEffacerRecurrent(key, type).catch(() => null),
+    []
   );
 
   /** « Ce soir » : échange les plats de deux repas de la semaine (lib/menus/ceSoir.js). Persisté et synchronisé. */
@@ -967,10 +1148,33 @@ export function MenusProvider({ children }) {
     await storeCooked(id);
     setCooked(await loadCooked());
   }, []);
+  // Frigo : liste de clés, ou d'objets { key, qty?, unit?, expires? } (quantité et date gardées à part).
   const setFridge = useCallback(async (keys) => {
     noteEdit();
-    setFridgeState(keys);
-    await saveFridge(keys);
+    const liste = arr(keys);
+    const cle = (x) => (typeof x === 'string' ? x : x && typeof x.key === 'string' ? x.key : null);
+    const cles = liste.map(cle).filter((k, i, a) => k && a.indexOf(k) === i);
+    setFridgeState(cles);
+    await saveFridge(liste);
+    try {
+      const d = await loadFridgeDetails();
+      if (mounted.current && d) setFridgeDetailsState(d);
+    } catch {
+      /* détails gardés */
+    }
+  }, []);
+  /** Quantité et date d'un aliment du frigo : detail { qty?, unit?, expires? } ou null pour les retirer. */
+  const setFridgeDetail = useCallback(async (key, detail) => {
+    noteEdit();
+    setFridgeDetailsState((cur) => {
+      const n = { ...cur };
+      if (detail) n[key] = detail;
+      else delete n[key];
+      return n;
+    });
+    const v = await storeFridgeDetail(key, detail);
+    if (v && mounted.current) setFridgeDetailsState(v);
+    return !!v;
   }, []);
 
   // Oublie tout ce qui est en mémoire, sans rien écrire.
@@ -1079,6 +1283,48 @@ export function MenusProvider({ children }) {
     [profile, prepared, ingredients, texts]
   );
 
+  // Contexte courant des goûts (raisons d'un repas, duels) : les écrans appellent lib/menus/gouts.js sans
+  // tout repasser. Simple affectation, rien n'est calculé ici.
+  useEffect(() => {
+    definirContexteGouts({
+      profile,
+      fridge,
+      fridgeDetails,
+      favorites,
+      cooked,
+      history,
+      ingredients,
+      recipes: catalog,
+      recipeIndex,
+      plan,
+    });
+  }, [
+    profile,
+    fridge,
+    fridgeDetails,
+    favorites,
+    cooked,
+    history,
+    ingredients,
+    catalog,
+    recipeIndex,
+    plan,
+  ]);
+
+  /** Pourquoi ce repas a été choisi : 1 ou 2 raisons [{ type, key, label, count? }] (lib/menus/gouts.js). */
+  const raisonsDe = useCallback(
+    (meal) => {
+      try {
+        if (!meal || !meal.recipeId) return [];
+        const r = recipeIndex.get(meal.recipeId);
+        return r ? raisonsRepas(r, { meal, plan: planRef.current, gouts: goutsRef.current }) : [];
+      } catch {
+        return [];
+      }
+    },
+    [recipeIndex]
+  );
+
   const forget = useCallback(() => {
     noteEdit();
     holdOnboarding.current = false;
@@ -1090,6 +1336,9 @@ export function MenusProvider({ children }) {
     setNotes({});
     setCooked({});
     setFridgeState([]);
+    setFridgeDetailsState({});
+    setSubstitutions({});
+    oublierGouts();
     setMyRecipes([]);
     setProfile(defaultProfile());
     profileRef.current = defaultProfile();
@@ -1253,12 +1502,16 @@ export function MenusProvider({ children }) {
   /* ------------------------------- courses ------------------------------- */
 
   // Comme unsuitable : rien avant le préchargement (null = pas encore de liste), puis recalculé.
+  // Ingrédients remplacés dans les recettes du plan : achetés à la place de l'ingrédient d'origine (Ma semaine
+  // « À acheter », budget et Courses lisent tous cette même liste).
   const shopping = useMemo(() => {
     if (!dataReady || !hasRecipes(plan)) return null;
     try {
       return buildShoppingList({
         plan,
-        recipes: recipeIndex,
+        recipes: planASubstitutions(plan, substitutions)
+          ? indexAvecSubstitutions(recipeIndex, substitutions)
+          : recipeIndex,
         ingredients,
         profile,
         includePantry: pantryOn,
@@ -1267,7 +1520,27 @@ export function MenusProvider({ children }) {
     } catch {
       return null;
     }
-  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn]);
+  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn, substitutions]);
+
+  /**
+   * Remplace (par) ou remet (par = null) un ingrédient d'une recette : enregistré, puis relu pour que les courses
+   * suivent tout de suite. Rend les remplacements enregistrés (ceux d'avant si l'écriture échoue).
+   */
+  const updateSubstitution = useCallback(async (recipeId, de, par) => {
+    try {
+      const r = await storeUpdateSubstitutions((cur) => choisirSubstitution(cur, recipeId, de, par));
+      const v = r && r.ok && r.value ? r.value : await loadSubstitutions();
+      if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
+      return v;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  // Tout ce qui est déjà chez vous (« Cette semaine » du frigo et « Toujours » du foyer) : une seule source
+  // pour Ma semaine, Courses, la fiche recette et le budget.
+  const pantryList = profile && profile.pantry;
+  const chezVous = useMemo(() => clesChezVous(fridge, pantryList), [fridge, pantryList]);
 
   const removedSet = useMemo(() => new Set(removed), [removed]);
   const toggleHave = useCallback(
@@ -1526,6 +1799,17 @@ export function MenusProvider({ children }) {
       markCooked,
       fridge,
       setFridge,
+      fridgeDetails,
+      setFridgeDetail,
+      gouts,
+      recurrents: (gouts && gouts.semaine) || { convives: {}, verrous: {} },
+      definirRecurrent,
+      effacerRecurrent,
+      annulerMiseDeCote,
+      raisonsDe,
+      substitutions,
+      updateSubstitution,
+      chezVous,
       shopping,
       activeLines,
       removedSet,
@@ -1607,6 +1891,16 @@ export function MenusProvider({ children }) {
       markCooked,
       fridge,
       setFridge,
+      fridgeDetails,
+      setFridgeDetail,
+      gouts,
+      definirRecurrent,
+      effacerRecurrent,
+      annulerMiseDeCote,
+      raisonsDe,
+      substitutions,
+      updateSubstitution,
+      chezVous,
       shopping,
       activeLines,
       removedSet,

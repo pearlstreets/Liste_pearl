@@ -31,6 +31,7 @@ import {
   profilCompact,
 } from '../../../lib/menus/demanderIA';
 import { dayIndexIn } from '../../../lib/menus/weeks';
+import { lireCommande } from '../../../lib/menus/muscuCommandes';
 
 const NON_COMPRIS = {
   cle: 'rep.nonCompris',
@@ -46,16 +47,22 @@ function useLangue() {
   return String((i18n && i18n.language) || 'fr').slice(0, 2);
 }
 
+// Suggestions de plus, par domaine : { id, après, défaut } (« Séance de 45 min » après celle de 20 minutes).
+const SUGGESTIONS_PLUS = { muscu: [{ id: 'muscu45', apres: 'muscu2', def: 'Séance de 45 min' }] };
+
 function useSuggestions(domaine, t) {
-  return useMemo(
-    () =>
-      SUGGESTIONS[domaine].map((id) => ({
-        id,
-        label: t(`demander.sug.${id}`),
-        phrase: t(`demander.sug.${id}`),
-      })),
-    [domaine, t]
-  );
+  return useMemo(() => {
+    const ids = [...SUGGESTIONS[domaine]];
+    for (const x of SUGGESTIONS_PLUS[domaine] || []) {
+      const i = ids.indexOf(x.apres);
+      ids.splice(i >= 0 ? i + 1 : ids.length, 0, x);
+    }
+    return ids.map((x) => {
+      const id = typeof x === 'string' ? x : x.id;
+      const label = typeof x === 'string' ? t(`demander.sug.${id}`) : t(`demander.sug.${id}`, x.def);
+      return { id, label, phrase: label };
+    });
+  }, [domaine, t]);
 }
 
 /* ------------------------------------------------- recettes ------------------------------------------------- */
@@ -210,7 +217,7 @@ function BarreRecettes({
 
 /* --------------------------------------------------- muscu --------------------------------------------------- */
 
-function BarreMuscu({ style }) {
+function BarreMuscu({ style, onOuvert }) {
   const t = useT();
   const mu = useMuscu();
   const langue = useLangue();
@@ -231,6 +238,26 @@ function BarreMuscu({ style }) {
   const local = useCallback(
     (phrase) => {
       const cur = muRef.current;
+      // Commande rapide (« séance de 45 min », « plus de bras »…) : réglée sur place, sans réseau
+      // (intention vide = pas d'appel au serveur), appliquée seulement après « Appliquer ».
+      let cmd = null;
+      try {
+        cmd = lireCommande(phrase);
+      } catch {
+        cmd = null;
+      }
+      if (cmd)
+        return {
+          intention: { vide: true, commande: true },
+          rep: {
+            cle: 'rep.commande',
+            params: { defaultValue: 'Voici ce que je peux régler pour vous.' },
+            actions: [{ type: 'commande', cmd }],
+            meta: {},
+            vide: false,
+            avertir: false,
+          },
+        };
       const intention = comprendre(phrase, { domaine: 'muscu', lexique });
       if (intention.vide) return { intention, rep: NON_COMPRIS };
       const { lieux, usuel } = materiels();
@@ -282,6 +309,7 @@ function BarreMuscu({ style }) {
         masque={!!detail}
         rendreLignes={rendre}
         style={style}
+        onOuvert={onOuvert}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </>
@@ -302,8 +330,9 @@ export default function BarreDemander({
   placeholder,
   icone,
   sansSuggestions,
+  onOuvert,
 }) {
-  if (domaine === 'muscu') return <BarreMuscu style={style} />;
+  if (domaine === 'muscu') return <BarreMuscu style={style} onOuvert={onOuvert} />;
   return (
     <BarreRecettes
       onOpenRecipe={onOpenRecipe}

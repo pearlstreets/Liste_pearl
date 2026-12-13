@@ -1,0 +1,27 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "Aucun programme précédent pour l'instant",
+      "wk_last_start_ajuster": "Charge de départ calculée pour vous. Trop lourd ? Ajustez-la avec − et +.",
+      "sx": {
+        "passeFin": "Passé : {{name}}. Placé en fin de séance",
+        "passeFin_sub": "Placé en fin de séance, à faire après les autres",
+        "seriesTotal": "{{count}} séries au total",
+        "seriesTotal_many": "{{count}} séries au total",
+        "seriesTotal_one": "{{count}} série au total",
+        "seriesTotal_other": "{{count}} séries au total"
+      }
+    },
+    "suivi": {
+      "eauVide": "Aucun verre d'eau noté sur cette période.",
+      "noterEau": "Noter un verre",
+      "sommeilVide": "Aucune nuit notée sur cette période.",
+      "noterNuit": "Noter ma nuit"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "Séance de 45 min"
+      }
+    }
+  }
+}

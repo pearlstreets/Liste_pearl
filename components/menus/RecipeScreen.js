@@ -1,6 +1,7 @@
 // Fiche recette : photo (croix, cœur, menu ⋯), titre et note, infos, portions, ingrédients cochables, étapes ;
 // boutiques, accompagnement, nutrition et note perso en sections repliables ; barre basse à action unique.
 import React, { memo, useMemo, useState, useEffect, useCallback, useRef } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -25,10 +26,16 @@ import {
   portionsForHeads,
 } from '../../lib/menus';
 import { needsSide, mealSide, withSideNutrition, mealTargetOf } from '../../lib/menus/sides';
-import { recipePortionScale } from '../../lib/menus/needs';
+import { recipePortionScale, activeMembers } from '../../lib/menus/needs';
+import { testeurFrigo } from '../../lib/menus/dejaChezVous';
+import { isMondeId } from '../../lib/menus/catalog';
+import { useMinuteursEtapes, PuceMinuteur } from './gouts/MinuteurEtape';
+import NoteRapide from './gouts/NoteRapide';
+import useNotePrivee from './gouts/useNotePrivee';
+import { dureesEtapes, resumePortion } from './gouts/logique';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
-import { PrimaryButton, Stepper, Field, Empty, RoundIcon, LigneInfo } from './ui';
+import { PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import {
   AddedSheet,
@@ -37,6 +44,7 @@ import {
   Sheet,
   SubstituteSheet,
   CarnetsSheet,
+  FeuilleActions,
   warningList,
 } from './Sheets';
 import {
@@ -269,7 +277,8 @@ export default function RecipeScreen({
   // « J'ai déjà » prérempli avec le frigo (Ce que j'ai déjà) : ces ingrédients ne partent pas dans la liste.
   const [have, setHave] = useState(() => {
     const h = {};
-    for (const k of Array.isArray(m.fridge) ? m.fridge : []) if (typeof k === 'string' && k) h[k] = true;
+    const deja = Array.isArray(m.chezVous) ? m.chezVous : Array.isArray(m.fridge) ? m.fridge : [];
+    for (const k of deja) if (typeof k === 'string' && k) h[k] = true;
     return h;
   });
   const [added, setAdded] = useState(null);
@@ -314,7 +323,24 @@ export default function RecipeScreen({
   const [subs, setSubs] = useState({});
   const [subFor, setSubFor] = useState(null);
   const [carnetsOpen, setCarnetsOpen] = useState(false);
+  // Autre onglet du bas touché : les feuilles se ferment (pas de feuille oubliée au retour).
+  const focused = useIsFocused();
   useEffect(() => {
+    if (focused) return;
+    setMenu(false);
+    setSubFor(null);
+    setCarnetsOpen(false);
+    setPlanPick(false);
+    setAddWeek(false);
+  }, [focused]);
+  // Remplacements tenus par MenusContext (mêmes données que les courses) ; relus du disque à l'ouverture
+  // si le contexte ne les fournit pas.
+  const subsCtx = m.substitutions;
+  useEffect(() => {
+    if (subsCtx && typeof subsCtx === 'object') {
+      setSubs(cleanSubstitutions(subsCtx)[id] || {});
+      return undefined;
+    }
     let vivant = true;
     setSubs({});
     loadSubstitutions()
@@ -325,7 +351,8 @@ export default function RecipeScreen({
     return () => {
       vivant = false;
     };
-  }, [id]);
+  }, [id, subsCtx]);
+  const updateSub = m.updateSubstitution;
   const choisirSub = useCallback(
     (de, par) => {
       setSubs((cur) => {
@@ -335,9 +362,11 @@ export default function RecipeScreen({
         return next;
       });
       setSubFor(null);
-      updateSubstitutions((cur) => choisirSubstitution(cur, id, de, par)).catch(() => {});
+      // par MenusContext : les courses de la semaine achètent tout de suite l'ingrédient remplacé
+      if (typeof updateSub === 'function') updateSub(id, de, par);
+      else updateSubstitutions((cur) => choisirSubstitution(cur, id, de, par)).catch(() => {});
     },
-    [id]
+    [id, updateSub]
   );
   const shownLines = useMemo(
     () => appliquerSubstitutions(lines, subs, { lang: normalizeLang(lang) }),
@@ -381,6 +410,53 @@ export default function RecipeScreen({
       return null;
     }
   }, [recipe, ingredients, id]);
+  // Minuteurs touchables des étapes : durée lue dans l'étape (même logique que le mode cuisine).
+  const dureesMinuteurs = useMemo(() => {
+    if (!recipe || !steps.length) return [];
+    let fr = [];
+    try {
+      fr = isMondeId(id) ? (normalizeLang(lang) === 'fr' ? steps : []) : getTexts('fr').recipeSteps(id);
+    } catch {
+      fr = [];
+    }
+    return dureesEtapes(recipe, steps, fr);
+  }, [recipe, steps, id, lang]);
+  const minuteurs = useMinuteursEtapes(recipe ? id : null);
+  // « Déjà chez vous » : ingrédients reconnus dans le frigo du foyer (même écrits autrement).
+  // Déjà chez vous : frigo « Cette semaine » et « Toujours » (même source que Ma semaine et Courses).
+  const chezVousCles = Array.isArray(m.chezVous) ? m.chezVous : m.fridge;
+  const fridgeTest = useMemo(
+    () => testeurFrigo(chezVousCles, (k) => texts.ingredientName(k)),
+    [chezVousCles, texts]
+  );
+  // Note privée : invitation « Vous avez aimé ? » en haut d'un plat cuisiné récemment, sinon après les étapes.
+  const notePrivee = useNotePrivee(recipe && !recipe.custom ? id : null, cooked ? cooked[id] : null);
+  const personnesFoyer = useMemo(() => activeMembers(profile), [profile]);
+  const [noteEnHaut, setNoteEnHaut] = useState(false);
+  useEffect(() => setNoteEnHaut(false), [id]);
+  useEffect(() => {
+    if (notePrivee.demander) setNoteEnHaut(true);
+  }, [notePrivee.demander]);
+  const ecarterNote = notePrivee.ecarter;
+  const fermerNoteEnHaut = useCallback(() => {
+    setNoteEnHaut(false);
+    ecarterNote();
+  }, [ecarterNote]);
+  // En-tête : croix, ⋯ et cœur sur la photo ; passé la photo, barre pleine avec le titre (jamais sur le texte).
+  const hautPhoto = compact ? 220 : 320;
+  const [entetePlein, setEntetePlein] = useState(false);
+  const entetePleinRef = useRef(false);
+  const surDefilement = useCallback(
+    (e) => {
+      const y = e && e.nativeEvent && e.nativeEvent.contentOffset ? e.nativeEvent.contentOffset.y : 0;
+      const plein = y > hautPhoto - 22 - (TAILLES.icone + 24);
+      if (plein !== entetePleinRef.current) {
+        entetePleinRef.current = plein;
+        setEntetePlein(plein);
+      }
+    },
+    [hautPhoto]
+  );
 
   // Accompagnement de légumes : celui du repas s'il y en a un, sinon 2 ou 3 idées pour un plat pauvre en légumes.
   const { sidesFor, setMealSide } = m;
@@ -591,6 +667,19 @@ export default function RecipeScreen({
   const grade = fiche ? recipeNutriGrade(fiche) : null;
   const seasonal = !mine && inSeason(recipe, new Date().getMonth());
   const tm = fiche && fiche.times;
+  const portion = resumePortion({
+    kcal: nut ? nut.kcal : 0,
+    proteines: nut ? nut.protein : 0,
+    prix: cost && !(mine && cost.unpriced > 0) ? cost.perPerson : 0,
+  });
+  const chezVousDe = (k) => {
+    try {
+      return fridgeTest.size > 0 && fridgeTest.has(k);
+    } catch {
+      return false;
+    }
+  };
+  const nbChezVous = fridgeTest.size > 0 ? shownLines.filter((l) => chezVousDe(l.key)).length : 0;
   const desc = typeof recipe.description === 'string' ? recipe.description.trim() : '';
   const tip = (notes[id] || '').trim();
   const stepKeys = steps.map((st) =>
@@ -691,12 +780,14 @@ export default function RecipeScreen({
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}
+        onScroll={surDefilement}
+        scrollEventThrottle={32}
       >
         <View>
           <RecipeVisual
             recipe={recipe}
             ingredients={ingredients}
-            height={compact ? 220 : 320}
+            height={hautPhoto}
             zoomable
           />
         </View>
@@ -775,16 +866,46 @@ export default function RecipeScreen({
                 <Text style={s.timeVal}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
               </View>
             )}
-            {nut && nut.kcal > 0 ? (
-              <>
-                <View style={s.timeSep} />
-                <View style={s.timeCell}>
-                  <Text style={s.timeLab}>{t('parcours.recipe.perPortion')}</Text>
-                  <Text style={s.timeVal}>{`${nut.kcal} ${t('kcal')}`}</Text>
-                </View>
-              </>
-            ) : null}
           </View>
+
+          {portion.length ? (
+            <View style={s.portionCarte} accessibilityRole="summary">
+              <Text style={s.timeLab}>{t('parcours.recipe.perPortion')}</Text>
+              <View style={s.portionRangee}>
+                {portion.map((c, i) => (
+                  <React.Fragment key={c.cle}>
+                    {i ? <View style={s.timeSep} /> : null}
+                    <View style={s.timeCell}>
+                      <Text style={s.timeVal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                        {c.cle === 'kcal'
+                          ? `${c.valeur} ${t('kcal')}`
+                          : c.cle === 'proteines'
+                            ? t('gouts.portion.grammes', { n: c.valeur, defaultValue: '{{n}} g' })
+                            : isolerPrix(formatEur(c.valeur, lang), lang)}
+                      </Text>
+                      <Text style={s.portionLab} numberOfLines={1}>
+                        {c.cle === 'kcal'
+                          ? t('gouts.portion.energie', 'Énergie')
+                          : c.cle === 'proteines'
+                            ? t('fiche.nutri.protein') // « Protéines » : l'unité est déjà dans « 5 g »
+                            : t('gouts.portion.prix', 'Prix')}
+                      </Text>
+                    </View>
+                  </React.Fragment>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {noteEnHaut ? (
+            <NoteRapide
+              enAvant
+              note={notePrivee.note}
+              personnes={personnesFoyer}
+              onNote={notePrivee.noter}
+              onFermer={fermerNoteEnHaut}
+            />
+          ) : null}
 
           {warning ? (
             <View style={[s.warn, warning.found && s.warnFound]}>
@@ -828,6 +949,17 @@ export default function RecipeScreen({
             <TexteEquilibre style={s.portionHint}>{t('recipe.servingsKids', { count: kidsShown })}</TexteEquilibre>
           ) : null}
           {costText ? <TexteEquilibre style={s.portionHint}>{costText}</TexteEquilibre> : null}
+          {nbChezVous > 0 ? (
+            <View style={s.chezVousLegende}>
+              <Ionicons name="home" size={12} color={T.brandDark} />
+              <Text style={s.chezVousTxt} numberOfLines={1}>
+                {t('gouts.chezVous.legende', {
+                  count: nbChezVous,
+                  defaultValue: nbChezVous === 1 ? '{{count}} ingrédient déjà chez vous' : '{{count}} ingrédients déjà chez vous',
+                })}
+              </Text>
+            </View>
+          ) : null}
           {lines.length > 0 ? (
             <TouchableOpacity
               activeOpacity={0.7}
@@ -847,12 +979,23 @@ export default function RecipeScreen({
               </Text>
             </TouchableOpacity>
           ) : null}
+          {!mine && shownLines.some((l) => substitutsDe(l.remplace || l.key, ingredients).length > 0) ? (
+            <View style={s.subAide}>
+              <View style={s.subAideIcone}>
+                <Ionicons name="swap-horizontal" size={12} color={T.ink} />
+              </View>
+              <Text style={s.subAideTxt} numberOfLines={2}>
+                {t('fix4menus.remplacerAide', 'Ingrédient remplaçable : touchez cette pastille pour choisir un équivalent.')}
+              </Text>
+            </View>
+          ) : null}
           <View style={s.bubbles}>
             {shownLines.map((l, i) => {
               const on = !!have[l.key];
               const ing = ingredients ? ingredients[l.key] : null;
               const orig = l.remplace || l.key;
               const peutRemplacer = mine ? false : substitutsDe(orig, ingredients).length > 0;
+              const chezVous = chezVousDe(l.key);
               return (
                 <View key={`${orig}-${i}`} style={s.bubbleCell}>
                   <TouchableOpacity
@@ -861,12 +1004,19 @@ export default function RecipeScreen({
                     style={{ alignItems: 'center', alignSelf: 'stretch' }}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: on }}
-                    accessibilityLabel={`${nameOf(l)} ${qtyText(l)}`}
+                    accessibilityLabel={`${nameOf(l)} ${qtyText(l)}${
+                      chezVous ? `, ${t('gouts.chezVous.marque', 'déjà chez vous')}` : ''
+                    }`}
                   >
                     <View style={[s.bubble, on && { opacity: 0.45 }]}>
                       <Text style={s.bubbleEmoji}>{ing && ing.emoji ? ing.emoji : ''}</Text>
                       <IngredientThumb ingKey={l.key} size={64} style={s.bubbleImg} />
                     </View>
+                    {chezVous ? (
+                      <View style={s.bubbleChez}>
+                        <Ionicons name="home" size={11} color={T.brandDark} />
+                      </View>
+                    ) : null}
                     {on ? (
                       <View style={s.bubbleCheck}>
                         <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
@@ -887,18 +1037,22 @@ export default function RecipeScreen({
                     </Text>
                   </TouchableOpacity>
                   {peutRemplacer ? (
+                    // « Remplacer » : même pastille ⇄ posée sur la bulle de chaque ingrédient remplaçable
+                    // (pleine une fois remplacé), les cellules gardent toutes la même hauteur
                     <TouchableOpacity
                       onPress={() => setSubFor(orig)}
-                      style={s.subBtn}
-                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      style={[s.subBadge, l.remplace && s.subBadgeOn]}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       accessibilityRole="button"
-                      accessibilityLabel={t('recettesPlus.sub.a11y', {
+                      accessibilityLabel={`${t('recettesPlus.sub.a11y', {
                         name: texts.ingredientName(orig),
-                      })}
+                      })}${l.remplace ? `, ${t('recettesPlus.sub.replaced')}` : ''}`}
                     >
-                      <Text style={s.subBtnTxt} numberOfLines={1}>
-                        {l.remplace ? t('recettesPlus.sub.replaced') : t('recettesPlus.sub.button')}
-                      </Text>
+                      <Ionicons
+                        name="swap-horizontal"
+                        size={14}
+                        color={l.remplace ? MARCHE.surAccent : T.ink}
+                      />
                     </TouchableOpacity>
                   ) : null}
                 </View>
@@ -917,9 +1071,19 @@ export default function RecipeScreen({
                 <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
                 {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
               </View>
-              <TexteEquilibre style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</TexteEquilibre>
+              {/* paragraphe sur toute la largeur (le resserrement équilibré le tassait en colonne étroite) */}
+              <Text style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</Text>
+              <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
             </View>
           ))}
+
+          {!noteEnHaut && !mine ? (
+            <NoteRapide
+              note={notePrivee.note}
+              personnes={personnesFoyer}
+              onNote={notePrivee.noter}
+            />
+          ) : null}
 
           {fiche ? <FicheInfos fiche={fiche} t={t} name={texts.ingredientName} /> : null}
 
@@ -1075,14 +1239,22 @@ export default function RecipeScreen({
           <AvisSection avis={avis} lang={normalizeLang(lang)} />
         </View>
       </ScrollView>
-      {/* Croix, menu et favori hors du défilement : toujours à portée, même en bas de la fiche. */}
-      <View style={s.topBtns} pointerEvents="box-none">
+      {/* Croix, menu et favori hors du défilement : sur la photo, puis dans une barre pleine avec le titre
+          dès que le texte arrive dessous (jamais de bouton posé sur le texte). */}
+      <View style={[s.topBtns, entetePlein && s.topBtnsPlein]} pointerEvents="box-none">
         <RoundIcon
           name="close"
           onPress={onClose}
           label={t('parcours.recipe.close')}
           bg={MARCHE.card}
         />
+        {entetePlein ? (
+          <Text style={s.enteteTitre} numberOfLines={1}>
+            {texts.recipeTitle(id)}
+          </Text>
+        ) : (
+          <View style={{ flex: 1 }} />
+        )}
         <View style={{ flexDirection: 'row' }}>
           <RoundIcon
             name="ellipsis-horizontal"
@@ -1130,21 +1302,18 @@ export default function RecipeScreen({
         />
       </View>
       {menu ? (
-        <Sheet onClose={() => setMenu(false)} label={t('common.close')}>
-          {actionsMenu.map((x, i) => (
-            <LigneInfo
-              key={x.key}
-              icon={x.icon}
-              label={x.label}
-              danger={x.danger}
-              last={i === actionsMenu.length - 1}
-              onPress={() => {
-                setMenu(false);
-                x.run();
-              }}
-            />
-          ))}
-        </Sheet>
+        // même feuille d'actions que les autres menus ⋯ : titre (la recette) et « Annuler »
+        <FeuilleActions
+          titre={texts.recipeTitle(id)}
+          actions={actionsMenu.map((x) => ({
+            key: x.key,
+            icon: x.icon,
+            label: x.label,
+            danger: x.danger,
+            onPress: x.run,
+          }))}
+          onClose={() => setMenu(false)}
+        />
       ) : null}
       {subFor ? (
         <SubstituteSheet
@@ -1208,11 +1377,47 @@ const s = creerStyles(() => ({
   topBtns: {
     position: 'absolute',
     zIndex: 2,
-    left: TAILLES.marge,
-    right: TAILLES.marge,
-    top: 14,
+    left: 0,
+    right: 0,
+    top: 0,
+    paddingHorizontal: TAILLES.marge,
+    paddingTop: 14,
+    paddingBottom: 10,
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  topBtnsPlein: {
+    backgroundColor: T.bg,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: T.border,
+  },
+  enteteTitre: { flex: 1, ...TYPO.corpsGras, color: T.ink, marginHorizontal: 12 },
+  portionCarte: {
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: RAYON.carte,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    marginTop: 12,
+  },
+  portionRangee: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  portionLab: { fontSize: 12, color: T.muted, marginTop: 2, textAlign: 'center' },
+  chezVousLegende: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  chezVousTxt: { fontSize: 12, color: T.muted, marginLeft: 6, flexShrink: 1 },
+  bubbleChez: {
+    position: 'absolute',
+    top: 0,
+    left: 10,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   sheet: {
     marginTop: -22,
@@ -1493,8 +1698,34 @@ const s = creerStyles(() => ({
   },
   bubbleQty: { fontSize: 13, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
   bubbleName: { fontSize: 12, color: T.muted, marginTop: 1, textAlign: 'center', lineHeight: 16 },
-  subBtn: { marginTop: 4, minHeight: 28, justifyContent: 'center', paddingHorizontal: 4 },
-  subBtnTxt: { fontSize: 12, fontWeight: '700', color: T.ink, textDecorationLine: 'underline' },
+  // « Remplacer » : pastille ⇄ en bas à droite de la bulle (comme la coche en haut à droite)
+  subBadge: {
+    position: 'absolute',
+    top: 42,
+    right: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  subBadgeOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  subAide: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  subAideIcone: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: T.border,
+    backgroundColor: MARCHE.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+  subAideTxt: { flex: 1, fontSize: 13, color: T.muted, lineHeight: 18 },
   stepHead: {
     flexDirection: 'row',
     alignItems: 'center',

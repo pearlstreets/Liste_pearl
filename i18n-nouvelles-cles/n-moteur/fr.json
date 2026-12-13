@@ -1,0 +1,19 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "Utilise ce que vous avez",
+      "frigoUrgent": "Anti-gaspi : à finir bientôt",
+      "aime": "Vous aimez ce plat",
+      "aimeTraits": "Dans vos goûts",
+      "favori": "Dans vos favoris",
+      "budget": "Petit prix",
+      "saison": "De saison",
+      "proteines": "Riche en protéines",
+      "nouveau": "À découvrir",
+      "restes": "Fait aussi le repas suivant",
+      "rapide_one": "Prêt en {{count}} min",
+      "rapide_other": "Prêt en {{count}} min",
+      "rapide_many": "Prêt en {{count}} min"
+    }
+  }
+}

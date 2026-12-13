@@ -1,0 +1,26 @@
+{
+  "menus": {
+    "muscu": {
+      "mp_prevAucun": "Nog geen vorig programma",
+      "wk_last_start_ajuster": "Startgewicht voor u berekend. Te zwaar? Pas het aan met − en +.",
+      "sx": {
+        "passeFin": "Overgeslagen: {{name}}. Naar het einde van de sessie verplaatst",
+        "passeFin_sub": "Naar het einde van de sessie verplaatst, na de andere",
+        "seriesTotal": "{{count}} sets in totaal",
+        "seriesTotal_one": "{{count}} set in totaal",
+        "seriesTotal_other": "{{count}} sets in totaal"
+      }
+    },
+    "suivi": {
+      "eauVide": "Geen glas water genoteerd in deze periode.",
+      "noterEau": "Een glas noteren",
+      "sommeilVide": "Geen nacht genoteerd in deze periode.",
+      "noterNuit": "Mijn nacht noteren"
+    },
+    "demander": {
+      "sug": {
+        "muscu45": "Sessie van 45 minuten"
+      }
+    }
+  }
+}

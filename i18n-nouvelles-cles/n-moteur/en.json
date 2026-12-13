@@ -1,0 +1,18 @@
+{
+  "menus": {
+    "raisons": {
+      "frigo": "Uses what you have",
+      "frigoUrgent": "Zero waste: use it up soon",
+      "aime": "You like this dish",
+      "aimeTraits": "Suits your tastes",
+      "favori": "In your favourites",
+      "budget": "Budget-friendly",
+      "saison": "In season",
+      "proteines": "High in protein",
+      "nouveau": "Something new",
+      "restes": "Also covers the next meal",
+      "rapide_one": "Ready in {{count}} min",
+      "rapide_other": "Ready in {{count}} min"
+    }
+  }
+}

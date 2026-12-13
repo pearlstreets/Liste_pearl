@@ -1,0 +1,15 @@
+{
+  "menus": {
+    "fix4menus": {
+      "objectifs": "目標",
+      "goutsPlus": "ごほうびごはん・料理ジャンル・好きな味",
+      "rapideTitre": "平日：できれば手早く",
+      "rapideAide": "月曜から金曜は、この時間内のレシピが先に表示されます。週末は自由です。",
+      "tempsMaxTitre": "すべてのレシピ：最大調理時間",
+      "tempsMaxAide": "週末も含む厳密な上限：これより長いレシピは提案されません。",
+      "cuisineEnPrevu": "{{reel}}分で完成（予定時間：{{prevu}}分）",
+      "cuisineEn": "{{reel}}分で完成",
+      "remplacerAide": "置き換えできる材料：このマークをタップすると代わりの材料を選べます。"
+    }
+  }
+}

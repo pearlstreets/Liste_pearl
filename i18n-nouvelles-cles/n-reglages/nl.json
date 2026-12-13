@@ -1,0 +1,76 @@
+{
+  "menus": {
+    "nReglages": {
+      "budget": {
+        "parSemaine": "€ per week",
+        "propose": "Voorgesteld voor uw huishouden: {{montant}} (ongeveer € 35 per volwassene en € 20 per kind)."
+      },
+      "fait": {
+        "repas_one": "Instellingen toegepast: {{count}} maaltijd gewijzigd",
+        "repas_other": "Instellingen toegepast: {{count}} maaltijden gewijzigd",
+        "repas": "Instellingen toegepast: {{count}} maaltijden gewijzigd",
+        "aucun": "Instellingen toegepast",
+        "echec": "Instellingen hersteld. De maaltijden konden niet worden hersteld: er wordt een menu samengesteld."
+      },
+      "effet": {
+        "repas_one": "{{count}} maaltijd wordt gewijzigd",
+        "repas_other": "{{count}} maaltijden worden gewijzigd",
+        "repas": "{{count}} maaltijden worden gewijzigd",
+        "aucun": "Geen enkele maaltijd verandert",
+        "portions": "porties en boodschappen herberekend"
+      },
+      "appliquer": "Toepassen",
+      "toutRecomposer": "Hele week opnieuw samenstellen",
+      "frigo": {
+        "retire": "{{nom}} verwijderd",
+        "vide_one": "{{count}} product verwijderd",
+        "vide_other": "{{count}} producten verwijderd",
+        "vide": "{{count}} producten verwijderd",
+        "semaine": "Deze week",
+        "toujours": "Altijd",
+        "retirer": "{{nom}} verwijderen",
+        "titre": "Mijn koelkast en voorraad",
+        "toutVoir_one": "Alles bekijken ({{count}})",
+        "toutVoir_other": "Alles bekijken ({{count}})",
+        "toutVoir": "Alles bekijken ({{count}})",
+        "ajouterEn": "Toevoegen voor",
+        "rien": "Nog niets. Voeg toe wat u al hebt: dat gebruiken we eerst.",
+        "toujoursN_one": "Altijd in huis ({{count}})",
+        "toujoursN_other": "Altijd in huis ({{count}})",
+        "toujoursN": "Altijd in huis ({{count}})",
+        "toujoursAide": "Nooit aan de boodschappen toegevoegd (zout, olie…).",
+        "semaineN_one": "Deze week ({{count}})",
+        "semaineN_other": "Deze week ({{count}})",
+        "semaineN": "Deze week ({{count}})",
+        "vider": "Alles verwijderen",
+        "semaineAide": "Eerst gebruikt in uw menu’s, niet op de boodschappenlijst.",
+        "voirRecettes": "Recepten met deze producten bekijken"
+      },
+      "courses": {
+        "toutCocher": "Alles aanvinken",
+        "toutDecocher": "Alles uitvinken",
+        "total": "Geschat totaal: {{montant}}",
+        "dejaLa_one": "{{count}} al in huis, niet gekocht",
+        "dejaLa_other": "{{count}} al in huis, niet gekocht",
+        "dejaLa": "{{count}} al in huis, niet gekocht",
+        "monFrigo_one": "Mijn koelkast en voorraad ({{count}})",
+        "monFrigo_other": "Mijn koelkast en voorraad ({{count}})",
+        "monFrigo": "Mijn koelkast en voorraad ({{count}})",
+        "noteFrigo": "{{nom}} genoteerd in Mijn koelkast (deze week)"
+      },
+      "filtres": {
+        "coutMax": "≤ {{montant}} / portie",
+        "kcalMax": "≤ {{n}} kcal",
+        "protMin": "≥ {{n}} g eiwit",
+        "trierPar": "Sorteren op",
+        "budgetNutrition": "Budget en voeding",
+        "tri": {
+          "pertinence": "Relevantie",
+          "prix": "Prijs",
+          "temps": "Tijd",
+          "proteines": "Eiwit"
+        }
+      }
+    }
+  }
+}

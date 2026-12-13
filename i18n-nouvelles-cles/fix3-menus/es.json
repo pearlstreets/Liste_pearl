@@ -1,0 +1,13 @@
+{
+  "menus": {
+    "fix3": {
+      "ingredients": {
+        "enregistre": "Guardado, se tendrá en cuenta en la próxima planificación"
+      },
+      "tempsMaxAide": "Todos los días: no se propone ninguna receta más larga.",
+      "rapideAide": "De lunes a viernes, preferentemente. El fin de semana queda libre.",
+      "recomposerCourt": "Recomponer la semana",
+      "rechercherRecette": "Buscar una receta"
+    }
+  }
+}
