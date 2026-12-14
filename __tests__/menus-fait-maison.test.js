@@ -1,5 +1,7 @@
 // « Je le fais / je l'achète » : recettes maison à la place d'ingrédients achetés dans la liste de courses.
 import { buildShoppingList } from '../lib/menus/shopping';
+import { recipeListLines } from '../lib/menus/recipeList';
+import { sessionLines } from '../lib/menus/batch';
 import {
   recettesMaisonDe,
   cleanFaitMaison,
@@ -179,5 +181,106 @@ describe('liste de courses', () => {
       choisirFaitMaison({ mozzarella: 'mozzarella-maison-30-minutes' }, 'mozzarella', null)
     );
     expect(apres.lines).toEqual(avant.lines);
+  });
+});
+
+describe('recettes maison partagées entre niveaux', () => {
+  const planDe = (ingredients, meals) =>
+    buildShoppingList({
+      plan: { meals },
+      recipes: [{ id: 't', title: 'T', servings: 4, ingredients }, ...VRAIES],
+      ingredients: INGREDIENTS,
+      profile: {},
+      faitMaison: CHOIX,
+    });
+  let CHOIX = {};
+  const repas = [{ key: '0-soir', day: 0, slot: 'soir', recipeId: 't', persons: 4 }];
+  test('levain du plan et levain du pain maison : additionnés avant la fournée', () => {
+    CHOIX = { 'pain-campagne': 'pain-au-levain-maison', levain: 'levain-naturel-maison' };
+    const l = planDe(
+      [
+        { key: 'pain-campagne', qty: 1, unit: 'u' },
+        { key: 'levain', qty: 50, unit: 'g' },
+      ],
+      repas
+    );
+    const lev = l.made.find((m) => m.key === 'levain');
+    expect(lev.amt).toBe(150);
+    expect(lev.batches).toBe(1);
+    expect(ligne(l, 'farine-complete').qty).toBe(300);
+  });
+  test('yaourt du plan et yaourt du yaourt grec : une seule plus petite fournée', () => {
+    CHOIX = { yaourt: 'yaourt-nature-maison', 'yaourt-grec': 'yaourt-grec-maison' };
+    const l = planDe(
+      [
+        { key: 'yaourt', qty: 1, unit: 'u' },
+        { key: 'yaourt-grec', qty: 1, unit: 'u' },
+      ],
+      repas
+    );
+    expect(l.made.find((m) => m.key === 'yaourt').batches).toBe(FACTEUR_MIN);
+    expect(ligne(l, 'lait').qty).toBe(625);
+  });
+  test('recette maison planifiée elle-même : son amorce reste achetée, rien de refait', () => {
+    CHOIX = { yaourt: 'yaourt-nature-maison' };
+    const l = buildShoppingList({
+      plan: {
+        meals: [
+          { key: '0-soir', day: 0, slot: 'soir', recipeId: 'yaourt-nature-maison', persons: 4 },
+        ],
+      },
+      recipes: VRAIES,
+      ingredients: INGREDIENTS,
+      profile: {},
+      faitMaison: CHOIX,
+    });
+    expect(l.made).toEqual([]);
+    expect(ligne(l, 'lait').qty).toBe(1000);
+    expect(ligne(l, 'yaourt').qty).toBe(1);
+  });
+});
+
+describe('« je le fais » hors de l’écran Courses', () => {
+  const choix = { 'pate-brisee': 'pate-brisee-maison', beurre: 'beurre-maison' };
+  test('liste d’une recette : mêmes lignes que les Courses, sélection suivie', () => {
+    const courses = liste(choix);
+    const r = recipeListLines({
+      recipe: plat,
+      persons: 4,
+      recipes: RECIPES,
+      ingredients: INGREDIENTS,
+      profile: {},
+      faitMaison: choix,
+    });
+    expect(r.lines).toEqual(courses.lines);
+    const pick = recipeListLines({
+      recipe: plat,
+      persons: 4,
+      recipes: RECIPES,
+      ingredients: INGREDIENTS,
+      profile: {},
+      faitMaison: choix,
+      keys: ['pate-brisee'],
+    });
+    expect(pick.lines.find((l) => l.key === 'pate-brisee')).toBeUndefined();
+    expect(pick.lines.find((l) => l.key === 'farine').qty).toBe(250);
+    expect(pick.lines.find((l) => l.key === 'mozzarella')).toBeUndefined();
+  });
+  test('session de cuisine en lot : choix appliqué', () => {
+    const lines = sessionLines({
+      session: {
+        id: 's',
+        items: [
+          { recipeId: 'test-plat', persons: 4 },
+          { recipeId: VRAIES[0].id, persons: 2 },
+        ],
+      },
+      recipes: RECIPES,
+      ingredients: INGREDIENTS,
+      profile: {},
+      faitMaison: choix,
+    });
+    expect(lines.find((l) => l.key === 'pate-brisee')).toBeUndefined();
+    expect(lines.find((l) => l.key === 'farine')).toBeTruthy();
   });
 });

@@ -1642,8 +1642,9 @@ export function MenusProvider({ children }) {
         recipes: recipeIndex,
         ingredients,
         profile: profileRef.current,
+        faitMaison,
       }).lines,
-    [recipeById, recipeIndex, ingredients]
+    [recipeById, recipeIndex, ingredients, faitMaison]
   );
 
   /** Ajoute UNE recette, aux portions choisies, à la liste active (fusion sans doublon). `keys` : seulement ces produits. */
@@ -1658,6 +1659,7 @@ export function MenusProvider({ children }) {
           ingredients,
           profile: profileRef.current,
           keys,
+          faitMaison,
         });
         if (lines.length === 0) return { status: 'empty', count: 0 };
         const r = await addToList(null, lines, {
@@ -1675,7 +1677,7 @@ export function MenusProvider({ children }) {
         return { status: 'error', count: 0 };
       }
     },
-    [recipeById, recipeIndex, ingredients, texts]
+    [recipeById, recipeIndex, ingredients, texts, faitMaison]
   );
 
   const writeBatch = useCallback(async (next) => {
@@ -1735,6 +1737,7 @@ export function MenusProvider({ children }) {
         recipes: recipeIndex,
         ingredients,
         profile: profileRef.current,
+        faitMaison,
       });
       if (all.length === 0) return { status: 'empty', count: 0 };
       const id = (await readMyLists()).activeId;
@@ -1763,7 +1766,7 @@ export function MenusProvider({ children }) {
     } catch {
       return { status: 'error', count: 0 };
     }
-  }, [recipeIndex, ingredients, texts, setBatchPrepared]);
+  }, [recipeIndex, ingredients, texts, setBatchPrepared, faitMaison]);
 
   const costOf = useCallback(
     (recipe, persons) => {
