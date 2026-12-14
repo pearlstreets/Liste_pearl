@@ -623,6 +623,7 @@ export default function WeekScreen({
       principal={t('accueilSemaine.reprise_action')}
       onPrincipal={() => reprendre()}
       occupe={repriseOccupe || busy}
+      style={s.repriseCarte}
     />
   ) : null;
   const reduit = useMouvementReduit();
@@ -918,12 +919,13 @@ export default function WeekScreen({
               sousTitre={weekLabel(target0.start, lang, t)}
               compact={compact}
               actions={[plusAction]}
+              style={s.enTete}
             />
             {carteReprise}
             <View style={s.videCentre}>
               {/* Semaine vide : le héros sombre porte la seule action pleine, « Composer ma semaine », avec le
                   nombre de recettes juste au-dessus. */}
-              <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier>
+              <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier={!carteReprise}>
                 <HerosCeSoir
                   titre={t('accueilSemaine.heros_vide')}
                   sous={t('accueil.howMany')}
@@ -963,6 +965,7 @@ export default function WeekScreen({
                   onPress={() => setBudgetOpen(true)}
                   style={s.gaugeNoBudget}
                   accessibilityRole="button"
+                  hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 >
                   <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('accueil.budgetStart')}</Text>
                 </TouchableOpacity>
@@ -1308,7 +1311,6 @@ export default function WeekScreen({
       <HerosCeSoir
         recipe={soirRecipe}
         ingredients={ingredients}
-        kicker={t('ceSoir.title')}
         titre={texts.recipeTitle(soirRecipe.id)}
         sous={[
           soirRecipe.timeMin > 0 ? t('recipe.minutes', { n: soirRecipe.timeMin }) : '',
@@ -1323,7 +1325,6 @@ export default function WeekScreen({
       />
     ) : (
       <HerosCeSoir
-        kicker={t('ceSoir.title')}
         titre={t('accueilSemaine.heros_rien')}
         action={onOpenExpress ? { icon: 'flash-outline', label: t('express.open'), onPress: onOpenExpress } : null}
         anime={anime}
@@ -1430,6 +1431,7 @@ export default function WeekScreen({
           retourLabel={t('common.back')}
           compact={compact}
           actions={[plusAction]}
+          style={s.enTete}
         />
         {genError ? (
           <ErrorBox text={t('week.error')} onRetry={() => m.generate()} retryLabel={t('common.retry')} />
@@ -1438,7 +1440,7 @@ export default function WeekScreen({
 
         {/* CE SOIR : héros sombre, une seule action pleine (Cuisiner ou Reprendre). */}
         <Entree index={0} jouer={entree}>
-          <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier>
+          <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier={!carteReprise}>
             {heros}
           </SectionAccueil>
         </Entree>
@@ -1516,7 +1518,7 @@ export default function WeekScreen({
                   label={t('week.unsuitableAction', { count: unsuitable.length })}
                   loading={replacing || busy}
                   onPress={onReplace}
-                  style={[s.btn, s.btnNoir]}
+                  style={[s.btn, s.btnCarte, s.btnNoir]}
                 />
               </View>
             ) : null}
@@ -1531,7 +1533,7 @@ export default function WeekScreen({
                   label={t('week.composeNext')}
                   loading={busy}
                   onPress={() => m.generate({ fresh: true, weekStart: target0.next })}
-                  style={[s.btn, s.btnNoir]}
+                  style={[s.btn, s.btnCarte, s.btnNoir]}
                 />
               </View>
             ) : null}
@@ -1909,15 +1911,19 @@ const s = creerStyles(() => ({
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: RAYON.carte,
-    padding: 16,
+    padding: 12,
     marginTop: 12,
-    gap: 12,
+    gap: 8,
   },
   nextTxt: { color: T.brandDark, fontSize: 14, fontWeight: '600', lineHeight: 20 },
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
+  // En-tête « Ma semaine » : 12 avant le premier bloc (carte de reprise ou CE SOIR).
+  enTete: { marginBottom: 12 },
+  // Carte de reprise de Ma semaine : la section CE SOIR qui suit porte l'écart de 24 (comme entre sections).
+  repriseCarte: { marginBottom: 0 },
   // État vide (ouverture directe) : en-tête en haut, contenu centré verticalement dans la hauteur libre.
   vide: { flexGrow: 1 },
-  videCentre: { flexGrow: 1, justifyContent: 'center', paddingVertical: 24 },
+  videCentre: { flexGrow: 1, justifyContent: 'center', paddingVertical: 16 },
   // Cartes de l'accueil : rayon 20, sans bordure, ombre douce (mêmes cartes que l'accueil Muscu).
   videCarte: {
     backgroundColor: MARCHE.card,
@@ -1931,7 +1937,7 @@ const s = creerStyles(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 16,
+    marginTop: 12,
     paddingVertical: 8,
     borderRadius: 14,
     backgroundColor: MARCHE.card,
@@ -1975,7 +1981,7 @@ const s = creerStyles(() => ({
     borderRadius: RAYON.puce,
     minHeight: 36,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 8,
   },
   gaugeEdit: { flexDirection: 'row', alignItems: 'center' },
   gaugeNoBudgetTxt: { ...TYPO.boutonPetit, color: T.muted },
@@ -1983,18 +1989,18 @@ const s = creerStyles(() => ({
     height: 4,
     borderRadius: 2,
     backgroundColor: T.subtle,
-    marginTop: 6,
+    marginTop: 8,
     overflow: 'hidden',
   },
   fill: { height: 4, borderRadius: 2 },
-  gaugeNote: { fontSize: 13, fontWeight: '700', color: T.brandDark, marginTop: 6 },
+  gaugeNote: { fontSize: 13, fontWeight: '700', color: T.brandDark, marginTop: 8 },
   gaugeFoot: { fontSize: 12, color: T.muted, marginTop: 8, lineHeight: 17 },
   // Économie : une ligne fine sous la jauge (sans filet), toute la ligne reste touchable.
   eco: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 24,
-    marginTop: 6,
+    marginTop: 8,
   },
   ecoIcon: { marginRight: 8 },
   ecoTitre: { flex: 1, fontSize: 13, fontWeight: '700', color: T.brandDark },
@@ -2004,7 +2010,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     backgroundColor: T.accentSoft,
     borderRadius: RAYON.carte,
-    padding: 16,
+    padding: 12,
     marginTop: 12,
   },
   bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
@@ -2045,9 +2051,9 @@ const s = creerStyles(() => ({
   alert: {
     backgroundColor: T.dangerSoft,
     borderRadius: RAYON.carte,
-    padding: 16,
+    padding: 12,
     marginTop: 12,
-    gap: 12,
+    gap: 8,
     borderWidth: 1,
     borderColor: T.danger,
   },
@@ -2072,9 +2078,9 @@ const s = creerStyles(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 8,
   },
-  badHeadTxt: { flex: 1, marginLeft: 6, fontSize: 13, fontWeight: '600', color: T.danger },
+  badHeadTxt: { flex: 1, marginLeft: 8, fontSize: 13, fontWeight: '600', color: T.danger },
   pillAlert: {
     position: 'absolute',
     top: 7,
@@ -2092,17 +2098,17 @@ const s = creerStyles(() => ({
     letterSpacing: -0.2,
     lineHeight: 28,
     color: T.ink,
-    marginTop: 10,
-    marginBottom: 2,
+    marginTop: 12,
+    marginBottom: 8,
   },
-  dayTitleCompact: { fontSize: 18, marginTop: 8, marginBottom: 2 },
+  dayTitleCompact: { fontSize: 18, marginTop: 8, marginBottom: 4 },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },
   countRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 8,
+    marginTop: 12,
     rowGap: 8,
     columnGap: 12,
   },
@@ -2123,7 +2129,7 @@ const s = creerStyles(() => ({
   },
   addBtnTxt: { color: T.ink, ...TYPO.boutonPetit, marginLeft: 8, flexShrink: 1 },
   dayNutri: { fontSize: 13, color: T.muted, marginBottom: 8, lineHeight: 17 },
-  none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 24 },
+  none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 16 },
   bar: {
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
@@ -2138,8 +2144,10 @@ const s = creerStyles(() => ({
     minHeight: TAILLES.bouton,
     borderRadius: RAYON.bouton,
   },
+  // Bouton principal dans une carte (alerte, semaine suivante) : 48 ; la barre basse garde 52.
+  btnCarte: { height: 48, minHeight: 48 },
   btnNoir: { backgroundColor: MARCHE.accent },
-  barLink: { alignItems: 'center', paddingTop: 12, paddingBottom: 2 },
+  barLink: { alignItems: 'center', justifyContent: 'center', minHeight: 44, paddingVertical: 8 },
   barLinks: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: 24 },
   barLinkTxt: { ...TYPO.boutonPetit, color: T.muted },
 }));

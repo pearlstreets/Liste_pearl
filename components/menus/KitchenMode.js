@@ -897,7 +897,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             {fini ? t('cook.k.finished') : t('cook.k.readyInMin', { min: minutes(rest) })}
           </Text>
         </View>
-        {fini ? null : <BoutonLectureVoix voix={voix} style={{ alignSelf: 'center', marginTop: 10 }} />}
+        {fini ? null : <BoutonLectureVoix voix={voix} style={{ alignSelf: 'center', marginTop: 8 }} />}
         {best > 0 && plan.seqSec - best >= 60 ? (
           <TexteEquilibre style={[s.h2Txt, { marginTop: 2, paddingHorizontal: 4 }]}>
             {t('cook.k.optimized', { opt: minutes(best), seq: minutes(plan.seqSec) })}
@@ -909,7 +909,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
               key={i}
               style={[
                 s.seg,
-                i > 0 && { marginLeft: 3 },
+                i > 0 && { marginLeft: 4 },
                 { backgroundColor: i < nDone ? MARCHE.accent : AVENIR },
               ]}
             />
@@ -1094,7 +1094,7 @@ const s = creerStyles(() => ({
     backgroundColor: CARTE,
     borderRadius: TAILLES.rayonCarte,
     padding: 16,
-    marginVertical: 6,
+    marginBottom: 12,
   },
   ckOk: { borderWidth: 1, borderColor: MARCHE.accent },
   ckName: { fontSize: 15, fontWeight: '700', color: CREME, lineHeight: 20 },
@@ -1113,7 +1113,7 @@ const s = creerStyles(() => ({
     borderColor: MARCHE.accent,
     borderRadius: TAILLES.rayonCarte,
     padding: 16,
-    marginVertical: 6,
+    marginBottom: 12,
   },
   mini: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, marginTop: 8 },
   miniBtn: {
@@ -1185,7 +1185,7 @@ const s = creerStyles(() => ({
     fontWeight: '600',
     textAlign: 'center',
     color: CREME,
-    marginTop: 6,
+    marginTop: 8,
     fontVariant: ['tabular-nums'],
   },
   // petite zone visible (titre sur 2 lignes, petit écran) : minuteur plus bas, boutons toujours visibles
@@ -1194,7 +1194,7 @@ const s = creerStyles(() => ({
   bar: { height: 6, backgroundColor: AVENIR, borderRadius: 3, overflow: 'hidden' },
   barIn: { height: 6, backgroundColor: MARCHE.accent },
   over: { textAlign: 'center', color: ORANGE, fontWeight: '700', fontSize: 15, marginTop: 8 },
-  btns: { flexDirection: 'row', marginTop: 16 },
+  btns: { flexDirection: 'row', marginTop: 12 },
   btn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1205,7 +1205,7 @@ const s = creerStyles(() => ({
     paddingHorizontal: 16,
   },
   btnTxt: { color: MARCHE.surAccent, ...TYPO.bouton, textAlign: 'center' },
-  btnBig: { height: TAILLES.bouton, marginTop: 16 },
+  btnBig: { height: TAILLES.bouton, marginTop: 12 },
   btnBigTxt: { color: MARCHE.surAccent, ...TYPO.bouton, textAlign: 'center' },
   btnSec: {
     minWidth: 100,
@@ -1230,7 +1230,7 @@ const s = creerStyles(() => ({
     borderColor: ORANGE,
     alignItems: 'stretch',
   },
-  fin: { alignItems: 'center', paddingVertical: 32, paddingHorizontal: 8 },
+  fin: { alignItems: 'center', paddingVertical: 24, paddingHorizontal: 8 },
   finTitle: {
     
     fontSize: 28,

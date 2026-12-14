@@ -5,7 +5,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { MARCHE, ESPACE } from '../../ui/marche';
+import { MARCHE, ESPACE, TAILLES } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import RecipeVisual from '../RecipeVisual';
 import { MAX_FONT, useRangeeSens } from '../muscu/kit';
@@ -111,7 +111,7 @@ export default memo(function HerosCeSoir({
             {kicker}
           </Text>
         ) : null}
-        <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+        <Text style={[s.nom, kicker && s.nomSousKicker]} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
           {titre}
         </Text>
         {sous ? (
@@ -150,7 +150,7 @@ export default memo(function HerosCeSoir({
 
 const s = creerStyles(() => ({
   heros: {
-    padding: 20,
+    padding: ESPACE.l,
     borderRadius: 24,
     backgroundColor: MARCHE.surAccent,
     overflow: 'hidden',
@@ -181,8 +181,9 @@ const s = creerStyles(() => ({
     fontWeight: '800',
     letterSpacing: -0.5,
     color: BLANC,
-    marginTop: ESPACE.xs,
   },
+  // Sans étiquette (CE SOIR est déjà le titre de section), le nom ne garde pas d'écart au-dessus.
+  nomSousKicker: { marginTop: ESPACE.xs },
   sous: {
     fontSize: 15,
     lineHeight: 21,
@@ -190,9 +191,9 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.xs,
     fontVariant: ['tabular-nums'],
   },
-  boutonBloc: { marginTop: 20 },
+  boutonBloc: { marginTop: ESPACE.l },
   bouton: {
-    height: 56,
+    height: TAILLES.bouton,
     borderRadius: 14,
     backgroundColor: MARCHE.accent,
     flexDirection: 'row',

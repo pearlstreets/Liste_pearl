@@ -224,7 +224,7 @@ const s = creerStyles(() => ({
   head: { marginTop: ESPACE.m, marginBottom: ESPACE.s },
   extra: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: A.line },
   link: { alignSelf: 'flex-start' },
-  cCarte: { padding: 16, borderRadius: 20, borderWidth: 0 },
+  cCarte: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
   cTitre: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: A.ink },
   cExplique: {
     fontSize: 15,
@@ -255,7 +255,7 @@ const s = creerStyles(() => ({
     justifyContent: 'flex-end',
     paddingLeft: ESPACE.s,
   },
-  cCoche: { marginRight: 3 },
+  cCoche: { marginRight: ESPACE.xs },
   cCocheVide: { opacity: 0 },
   cValTxt: { fontSize: 13, fontWeight: '700', color: A.ink, fontVariant: ['tabular-nums'] },
   cBascule: {

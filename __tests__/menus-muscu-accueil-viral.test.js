@@ -66,6 +66,7 @@ jest.mock('../components/ui/marche', () => ({
   RAYON: { petit: 12, carte: 20, bouton: 14 },
   TYPO: { boutonPetit: {} },
   ESPACE: { xs: 4, s: 8, m: 12, l: 16, xl: 24 },
+  TAILLES: { bouton: 52 },
 }));
 jest.mock('../components/ui/apparence', () => ({ SOMBRE: false, creerStyles: (f) => f() }));
 jest.mock('../components/ui/TexteEquilibre', () => {

@@ -12,7 +12,7 @@ const MAX_FONT = 1.3;
 
 function CarteReprise({ titre, texte, garde, principal, onPrincipal, secondaire, onSecondaire, occupe, style }) {
   return (
-    <Carte style={[s.carte, style]}>
+    <Carte compact style={[s.carte, style]}>
       <View style={s.tete}>
         <Ionicons name="sunny-outline" size={20} color={MARCHE.accent} style={s.icone} />
         <Text style={s.titre} maxFontSizeMultiplier={MAX_FONT} accessibilityRole="header">
@@ -44,12 +44,14 @@ function CarteReprise({ titre, texte, garde, principal, onPrincipal, secondaire,
 export default memo(CarteReprise);
 
 const s = creerStyles(() => ({
+  // Carte compacte (remplissage 12) ; écart de 12 sous la carte (le héros Muscu suit directement).
   carte: { marginBottom: ESPACE.m },
   tete: { flexDirection: 'row', alignItems: 'center' },
   icone: { marginEnd: ESPACE.s },
   titre: { flex: 1, minWidth: 0, fontSize: 17, lineHeight: 22, fontWeight: '800', color: T.ink, textAlign: 'auto' },
   texte: { marginTop: ESPACE.xs, fontSize: 15, lineHeight: 21, color: T.ink, textAlign: 'auto' },
   garde: { marginTop: ESPACE.xs, fontSize: 13, lineHeight: 18, color: T.muted, textAlign: 'auto' },
-  bouton: { marginTop: ESPACE.m, alignSelf: 'stretch' },
-  second: { marginTop: ESPACE.xs, alignItems: 'center' },
+  // Bouton dans une carte : 48 de haut (zone tactile >= 44), la barre basse garde 52.
+  bouton: { marginTop: ESPACE.s, height: 48, minHeight: 48, alignSelf: 'stretch' },
+  second: { alignItems: 'center' },
 }));

@@ -1,5 +1,5 @@
 // Accueil Muscu : titre de section (12/700 en capitales, interlettrage 1) avec compteur facultatif à l'autre bout,
-// 28 au-dessus, 12 en dessous. Rend ses enfants sous le titre.
+// 24 au-dessus, 8 en dessous. Rend ses enfants sous le titre.
 import React, { memo } from 'react';
 import { Text, View } from 'react-native';
 import { A, MAX_FONT, useRangeeSens } from './kit';
@@ -34,8 +34,8 @@ const s = creerStyles(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 28,
-    marginBottom: 12,
+    marginTop: 24,
+    marginBottom: 8,
   },
   titre: {
     flexShrink: 1,
