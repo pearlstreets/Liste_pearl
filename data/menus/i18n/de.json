@@ -5159,6 +5159,683 @@
         "Die Gläser sofort verschließen, 10 Minuten in kochendem Wasser sterilisieren und abkühlen lassen.",
         "3 Wochen durchziehen lassen, nach dem Öffnen im Kühlschrank aufbewahren."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Müslischale mit Cornflakes, Milch und Banane",
+      "steps": [
+        "In jede Schale 40 g Frühstücksflocken geben.",
+        "Die Banane in Scheiben schneiden und auf den Flocken verteilen.",
+        "Die kalte Milch erst kurz vor dem Essen darübergießen, damit die Flocken knusprig bleiben."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Selbstgemachtes Müsli mit Joghurt und Honig",
+      "steps": [
+        "Haselnüsse und Mandeln grob hacken, getrocknete Aprikosen klein würfeln.",
+        "Haferflocken mit den gehackten Nüssen, Rosinen und Aprikosen mischen.",
+        "Den Apfel mit Schale reiben, unter das Müsli heben und auf 4 Schalen verteilen.",
+        "In jede Schale einen Joghurt geben, mit Honig beträufeln und 5 Minuten quellen lassen."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Filterkaffee",
+      "steps": [
+        "750 ml Wasser erhitzen, bis es leicht siedet, aber nicht kocht.",
+        "Einen Papierfilter in den Filterhalter setzen, mit heißem Wasser ausspülen und das Kaffeepulver hineingeben.",
+        "Etwas Wasser aufgießen, um das Pulver zu befeuchten, 30 Sekunden warten und den Rest langsam kreisend aufgießen.",
+        "Sofort servieren und nach Geschmack süßen."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème (Kaffee mit Milchschaum)",
+      "steps": [
+        "4 starke Kaffees zu je 40 ml mit der Espressomaschine oder dem Espressokocher zubereiten.",
+        "Die Milch erhitzen, ohne sie kochen zu lassen, und kräftig aufschäumen.",
+        "Den Kaffee in große Tassen gießen, mit heißer Milch auffüllen und mit etwas Schaum abschließen.",
+        "Nach Geschmack süßen."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Caffè Latte",
+      "steps": [
+        "4 Espressi zu je 30 ml zubereiten.",
+        "Die Milch heiß werden lassen, ohne dass sie kocht, und leicht zu feinem, glänzendem Schaum aufschäumen.",
+        "Jeden Espresso in ein hohes Glas gießen, die heiße Milch dazugießen und den Schaum mit einem Löffel zurückhalten, dann eine dünne Schaumschicht daraufgeben.",
+        "Nach Geschmack süßen."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island Iced Tea",
+      "steps": [
+        "Die Zitronen auspressen und den Zucker im Saft auflösen.",
+        "Wodka, Gin, Rum, Tequila, Orangenlikör und gesüßten Zitronensaft in einen Shaker mit Eis geben und 10 Sekunden schütteln.",
+        "In 4 hohe Gläser voller Eis abseihen.",
+        "Jedes Glas mit 50 ml Cola für die Teefarbe auffüllen und mit einer Zitronenscheibe garnieren."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Die Zitrone auspressen und den Sellerie mit Blättern in 4 Stangen schneiden.",
+        "In einem großen Krug Tomatensaft, Wodka, Zitronensaft, Worcestershiresauce, Salz und Pfeffer verrühren.",
+        "In 4 hohen Gläsern über Eis gießen und je eine Selleriestange hineinstellen."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old Fashioned",
+      "steps": [
+        "In jeden Tumbler 1 Löffel braunen Zucker, einige Spritzer aromatischen Bitter und einen Löffel Wasser geben und rühren, bis sich alles löst.",
+        "2 große Eiswürfel und 60 ml Whisky zugeben und 20 Sekunden rühren.",
+        "Eine breite Orangenzeste über dem Glas ausdrücken und hineinlegen."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso Martini",
+      "steps": [
+        "Mit dem gemahlenen Kaffee 160 ml starken Espresso zubereiten, den Zucker darin auflösen und etwas abkühlen lassen.",
+        "Kaffee, Wodka und Kaffeelikör in einen Shaker mit Eis geben.",
+        "20 Sekunden sehr kräftig schütteln, bis ein schöner Schaum entsteht.",
+        "In 4 gekühlte Cocktailgläser abseihen und sofort servieren."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue Lagoon",
+      "steps": [
+        "Die Zitronen auspressen und den Zucker im Saft zu einer konzentrierten Limonade auflösen.",
+        "4 hohe Gläser mit Eis füllen und je 40 ml Wodka und 20 ml Blue Curaçao eingießen.",
+        "Die Limonade zugeben, mit Sprudelwasser auffüllen, umrühren und mit einer Zitronenscheibe garnieren."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai Tai",
+      "steps": [
+        "Die Limetten auspressen.",
+        "Rum, Orangenlikör, Mandelsirup und Limettensaft in einen Shaker mit Eis geben und 15 Sekunden schütteln.",
+        "In 4 Tumbler mit zerstoßenem Eis abseihen und mit einem Minzzweig und einer Limettenschale garnieren."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Die Limetten und die Grapefruit auspressen.",
+        "Rum, Zitrussäfte, Orangensaft, Grenadinesirup und Zimt in einen Shaker mit Eis geben und 15 Sekunden schütteln.",
+        "In 4 hohe Gläser mit zerstoßenem Eis abseihen und mit einem Minzblatt oder einer Orangenspalte garnieren."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco Sour",
+      "steps": [
+        "Die Limetten auspressen, den Zucker im Saft auflösen und die Eier trennen, das Eiweiß aufheben.",
+        "Pisco, gesüßten Saft und Eiweiß ohne Eis in einen Shaker geben und 15 Sekunden schaumig schütteln.",
+        "Eis zugeben und weitere 15 Sekunden schütteln.",
+        "In 4 Gläser abseihen und einige Tropfen aromatischen Bitter auf den Schaum geben."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Die Grapefruits und die Limette auspressen und den Zucker in den Säften auflösen.",
+        "Den Rand von 4 hohen Gläsern mit einer Limettenspalte einreiben und in etwas Salz tauchen.",
+        "Die Gläser mit Eis füllen, 50 ml Tequila und den gesüßten Saft eingießen, mit Sprudelwasser auffüllen und umrühren."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Die Limette in Scheiben schneiden und die Minzblätter zwischen den Fingern leicht andrücken.",
+        "In 4 große Weingläser Minze, eine Limettenscheibe, 20 ml Holunderblütensirup und Eis geben.",
+        "Pro Glas 125 ml Schaumwein eingießen, mit Sprudelwasser auffüllen und sanft umrühren."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish Coffee",
+      "steps": [
+        "Mit dem gemahlenen Kaffee 500 ml heißen, kräftigen Kaffee kochen.",
+        "Die gut gekühlte Sahne einige Sekunden schlagen, nur bis sie dicklich, aber nicht fest ist.",
+        "4 Stielgläser heiß ausspülen, je 1 Löffel braunen Zucker und 40 ml Whisky darin lösen und bis 2 cm unter den Rand mit heißem Kaffee auffüllen.",
+        "Die Sahne über einen Löffelrücken gießen, damit sie als dicke Schicht schwimmt, und ohne Umrühren servieren."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "Weiße Sangria",
+      "steps": [
+        "Pfirsiche und Apfel würfeln, die Zitrone in Scheiben schneiden und die Trauben halbieren.",
+        "Das Obst mit Zucker und Weißwein in eine große Karaffe geben, umrühren und 2 Stunden kalt ziehen lassen.",
+        "Kurz vor dem Servieren Sprudelwasser und Eis zugeben und mit Obst in jedem Glas servieren."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Rum arrangé mit Ananas und Vanille",
+      "steps": [
+        "Die Ananas schälen, den Strunk entfernen und das Fruchtfleisch in Stifte schneiden.",
+        "Ananas mit der aufgeschlitzten Vanilleschote, braunem Zucker und Zimt in ein großes sauberes Glas geben und mit weißem Rum bedecken.",
+        "Verschließen und mindestens 1 Monat dunkel ziehen lassen, das Glas ab und zu wenden.",
+        "Gekühlt in kleinen Gläsern und in Maßen servieren."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Hausgemachter Limoncello",
+      "steps": [
+        "Die Zitronen waschen und die Schale mit dem Sparschäler dünn abschälen, ohne die bittere weiße Haut.",
+        "Die Schalen mit dem Wodka in ein Glas geben, verschließen und 7 Tage dunkel ziehen lassen.",
+        "500 ml Wasser mit dem Zucker 5 Minuten erhitzen, bis er ganz gelöst ist, und den Sirup abkühlen lassen.",
+        "Den aromatisierten Wodka abseihen, mit dem kalten Sirup mischen und in Flaschen füllen.",
+        "Im Gefrierfach aufbewahren und sehr kalt in kleinen Gläsern und in Maßen servieren."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Hausgemachter Orangenwein",
+      "steps": [
+        "Die Orangen waschen und mit Schale vierteln.",
+        "Mit Weißwein, Wodka, Zucker und aufgeschlitzter Vanilleschote in ein großes Glas geben, umrühren, verschließen und 1 Monat kühl und dunkel ziehen lassen.",
+        "Abseihen, in Flaschen füllen und gekühlt als Aperitif in Maßen servieren."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Virgin Mojito",
+      "steps": [
+        "In jedes Glas eine halbe Limette in Spalten, 1 Löffel braunen Zucker und einige Minzblätter geben und sanft zerstoßen.",
+        "Mit zerstoßenem Eis füllen.",
+        "Mit 200 ml Sprudelwasser auffüllen, von unten nach oben umrühren und mit einem Minzzweig garnieren."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Virgin Piña Colada",
+      "steps": [
+        "Die Ananas schälen, den Strunk entfernen und das Fruchtfleisch in Stücke schneiden, 4 kleine Spalten zum Garnieren aufheben.",
+        "Die Ananas mit Kokosmilch, Orangensaft, Zucker und Eis glatt und schaumig mixen.",
+        "In hohe Gläser gießen und mit einer Ananasspalte garnieren."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Die Zitrone auspressen und den Sellerie mit Blättern in 4 Stangen schneiden.",
+        "In einem großen Krug Tomatensaft, Zitronensaft, Worcestershiresauce, Salz und Pfeffer verrühren.",
+        "In 4 hohen Gläsern über Eis gießen und je eine Selleriestange hineinstellen."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "4 hohe Gläser mit Eis füllen und die Limette auspressen.",
+        "Pro Glas 150 ml Ingwerlimonade und einen Spritzer Limettensaft eingießen.",
+        "Vorsichtig 15 ml Grenadinesirup zugeben, der auf den Boden sinkt, und mit einer Kirsche garnieren."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Virgin Spritz mit Zitrusfrüchten",
+      "steps": [
+        "Die Grapefruit auspressen und die Orange in Scheiben schneiden.",
+        "4 große Weingläser mit Eis füllen und Orangensaft, Grapefruitsaft und Grenadinesirup darauf verteilen.",
+        "Mit Tonic und Sprudelwasser auffüllen, sanft umrühren und mit einer Orangenscheibe garnieren."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Mocktail mit roten Beeren",
+      "steps": [
+        "Die Erdbeeren entstielen und in Stücke schneiden, dann die Limetten auspressen.",
+        "In einem Krug Erdbeeren, Himbeeren und die Hälfte der Heidelbeeren mit Zucker und Limettensaft grob zerdrücken.",
+        "Auf 4 hohe Gläser mit einigen Minzblättern und Eis verteilen, mit Sprudelwasser auffüllen und die übrigen Heidelbeeren zugeben."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Limonade mit Minze und Gurke",
+      "steps": [
+        "Die Zitronen auspressen und den Zucker im Saft auflösen.",
+        "Die Hälfte der Gurke in Stücke schneiden, mit Minze und gesüßtem Saft mixen und abseihen.",
+        "Den Rest der Gurke in dünne Scheiben schneiden.",
+        "Die Mischung mit Gurkenscheiben und Eis in eine Karaffe geben, mit eiskaltem Sprudelwasser auffüllen und servieren."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "Eistee mit Pfirsich",
+      "steps": [
+        "Den Schwarztee 5 Minuten in 1 Liter knapp siedendem Wasser ziehen lassen, dann herausnehmen und den Zucker auflösen.",
+        "2 Pfirsiche schälen, fein pürieren und mit dem Zitronensaft zum Tee geben.",
+        "Abkühlen lassen und 2 Stunden in den Kühlschrank stellen.",
+        "Auf Eis mit dem letzten, in dünne Spalten geschnittenen Pfirsich servieren."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Aromawasser mit Gurke, Zitrone und Minze",
+      "steps": [
+        "Gurke und Zitrone in dünne Scheiben schneiden und die Erdbeeren vierteln.",
+        "Mit der Minze in eine große Karaffe geben, mit 1,5 Liter kaltem Wasser auffüllen und 1 Stunde im Kühlschrank ziehen lassen.",
+        "Mit Eis servieren und die Karaffe im Laufe des Tages mit Wasser nachfüllen."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Hausgemachtes Tonic mit Chinarinde",
+      "steps": [
+        "Die Schale von Zitrone und Limette abreiben, den Saft auspressen und das Zitronengras in Ringe schneiden.",
+        "500 ml Wasser mit Chinarinde, Zitronensäure, Schalen, Saft und Zitronengras aufkochen und zugedeckt 20 Minuten leise köcheln lassen.",
+        "Über Nacht ziehen lassen, mehrmals durch einen Kaffeefilter gießen, bis die Flüssigkeit klar ist, und den Zucker auflösen.",
+        "Den Sirup im Kühlschrank aufbewahren und 1 Teil Sirup mit 4 Teilen Sprudelwasser auf Eis servieren."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Hausgemachte Cola mit Zitrus und Gewürzen",
+      "steps": [
+        "Die Schale von Orange, Zitrone und Limette abreiben und den Ingwer reiben.",
+        "500 ml Wasser mit Schalen, Ingwer, Zimt, Muskat, Sternanis und Vanillezucker aufkochen und 20 Minuten leise köcheln lassen.",
+        "Braunen Zucker und Zitronensäure zugeben, weitere 5 Minuten zu einem braunen Sirup kochen, abseihen und abkühlen lassen.",
+        "Im Kühlschrank aufbewahren und 1 Teil Sirup mit 4 Teilen Sprudelwasser auf Eis servieren."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Hausgemachte prickelnde Orangeade",
+      "steps": [
+        "Alle Orangen bis auf eine und die Zitrone auspressen und den Zucker mit dem Orangenblütenwasser im Saft auflösen.",
+        "Die letzte Orange in Scheiben schneiden.",
+        "Den Saft mit den Scheiben und dem Eis in eine Karaffe geben, mit eiskaltem Sprudelwasser auffüllen und sofort servieren."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Grüner Smoothie mit Spinat, Kiwi und Banane",
+      "steps": [
+        "Kiwis und Bananen schälen, den Apfel ungeschält entkernen und die Zitrone auspressen.",
+        "Den jungen Spinat mit der Mandelmilch mixen, bis keine Blattstücke mehr übrig sind.",
+        "Obst, Zitronensaft und Eis zugeben, erneut mixen und sofort servieren."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "Iced Latte",
+      "steps": [
+        "200 ml starken Kaffee zubereiten und den Zucker darin auflösen.",
+        "4 hohe Gläser mit Eis füllen und je 150 ml kalte Milch eingießen.",
+        "Den Kaffee langsam über die Milch gießen, damit zwei Schichten entstehen, und erst beim Trinken umrühren."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Dalgona Kaffee",
+      "steps": [
+        "Löslichen Kaffee, Zucker und 4 Esslöffel kochendes Wasser in eine Schüssel geben.",
+        "Mit dem Handrührgerät 3 bis 4 Minuten zu einem dicken, hellen und festen Schaum schlagen.",
+        "4 Gläser mit Eis und kalter Milch füllen.",
+        "Den Kaffeeschaum mit einem Löffel auf die Milch geben und erst beim Trinken umrühren."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Hausgemachter Mandelsirup Orgeat",
+      "steps": [
+        "Die Mandeln 2 Stunden in kaltem Wasser einweichen und abtropfen lassen.",
+        "Die Mandeln mit 500 ml frischem Wasser mixen, 30 Minuten ruhen lassen und durch ein feines Tuch gut auspressen.",
+        "Die weiße Flüssigkeit mit dem Zucker 5 Minuten bei schwacher Hitze ohne Kochen erwärmen, bis er gelöst ist.",
+        "Vom Herd nehmen, das Orangenblütenwasser zugeben, in Flaschen füllen und im Kühlschrank aufbewahren."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Hausgemachter Wasserkefir",
+      "steps": [
+        "In einem großen Glas den Zucker in 1,5 Liter nicht gechlortem Wasser auflösen, dann Kefirkristalle, Zitronenscheiben und getrocknete Aprikosen zugeben.",
+        "Mit einem Tuch abdecken und 48 Stunden bei Raumtemperatur gären lassen, bis die Trockenfrüchte nach oben steigen.",
+        "Abseihen, um die Kristalle aufzufangen, die Zitrone in das Getränk pressen, in verschlossene Flaschen füllen und 24 Stunden weiter stehen lassen, damit es prickelt.",
+        "Kalt stellen und die Flaschen vorsichtig öffnen."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Brot mit Nuss-Nougat-Creme",
+      "steps": [
+        "Das Baguette in 4 Stücke schneiden und jedes der Länge nach halbieren.",
+        "Die Brote leicht toasten, wenn man sie knusprig mag.",
+        "Jedes Brot dünn mit Nuss-Nougat-Creme bestreichen und servieren."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Zwieback mit Butter und Konfitüre",
+      "steps": [
+        "Die Butter 10 Minuten vorher herausnehmen, damit sie sich leicht streichen lässt.",
+        "Den Zwieback flach auf ein Brett legen und vorsichtig mit Butter bestreichen, damit er nicht bricht.",
+        "Auf jeden Zwieback einen Löffel Konfitüre geben und 3 Stück pro Person servieren."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Hausgemachte Erdbeermilch",
+      "steps": [
+        "Die Erdbeeren waschen und entstielen.",
+        "Die Erdbeeren mit Zucker und Vanillezucker fein pürieren.",
+        "Die kalte Milch zugeben und noch 30 Sekunden mixen, bis sie schäumt.",
+        "Gut gekühlt sofort servieren."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Baguette mit Schinken und Butter",
+      "steps": [
+        "Die Butter 15 Minuten vorher herausnehmen, damit sie weich ist.",
+        "Jedes Baguette in zwei Stücke schneiden und der Länge nach aufschneiden, ohne die Hälften zu trennen.",
+        "Beide Innenseiten großzügig mit Butter bestreichen.",
+        "Mit 2 gefalteten Scheiben Schinken belegen, zuklappen und leicht andrücken."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Butternudeln mit Parmesan",
+      "steps": [
+        "Einen großen Topf Wasser zum Kochen bringen und salzen.",
+        "Die Nudeln nach Packungsangabe garen und dabei ab und zu umrühren.",
+        "Abgießen und eine kleine Kelle Kochwasser aufheben.",
+        "Die Nudeln vom Herd genommen mit der Butter in Stücken und dem Kochwasser zurück in den Topf geben und rühren, bis die Butter sie überzieht.",
+        "Mit geriebenem Parmesan und etwas Pfeffer servieren."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Selbstgemachtes süßes Popcorn",
+      "steps": [
+        "Das Öl mit 3 Maiskörnern in einem großen Topf mit dickem Boden bei mittlerer Hitze erhitzen, bis sie aufplatzen.",
+        "Den restlichen Mais in einer Schicht hineingeben, zudecken und den Topf ab und zu schütteln, bis es nur noch alle 2 Sekunden ploppt.",
+        "Vom Herd nehmen, sofort mit Zucker bestreuen, zudecken und schütteln, damit alles überzogen ist.",
+        "In eine Schüssel füllen und nicht aufgeplatzte Körner aussortieren."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Brot mit Schokoladenriegel zur Vesper",
+      "steps": [
+        "Das Baguette in 4 Stücke schneiden und der Länge nach aufschneiden, ohne die Hälften zu trennen.",
+        "Die Schokolade in 4 Riegel zu je 25 g brechen.",
+        "In jedes Brotstück einen Schokoladenriegel stecken, leicht andrücken und servieren."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Komplettes schottisches Frühstück",
+      "steps": [
+        "Die geschälten Kartoffeln 20 Minuten in Salzwasser kochen, mit der Butter zerstampfen und das Mehl zu einem weichen Teig einarbeiten.",
+        "Den Teig 5 mm dick ausrollen, in Dreiecke schneiden und diese Kartoffelfladen in einer trockenen Pfanne 3 Minuten pro Seite bräunen.",
+        "Die Würstchen bei mittlerer Hitze in etwas Öl 12 Minuten bräunen, dann Bacon und Blutwurstscheiben 2 Minuten pro Seite mitbraten.",
+        "Die abgetropften Bohnen 5 Minuten in der Tomatensoße erwärmen und Pilze und halbierte Tomaten 5 Minuten braten.",
+        "Spiegeleier braten, salzen, pfeffern und alles heiß mit den Kartoffelfladen servieren."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Komplettes irisches Frühstück",
+      "steps": [
+        "Die Würstchen bei mittlerer Hitze in etwas Öl 12 Minuten braten und dabei oft wenden.",
+        "Bacon und Blutwurstscheiben 2 bis 3 Minuten pro Seite mitbraten und warm halten.",
+        "In derselben Pfanne Pilze und halbierte Tomaten mit der Hälfte der Butter 5 Minuten braten.",
+        "Die abgetropften Bohnen 5 Minuten in der Tomatensoße erwärmen, das Brot toasten und mit Butter bestreichen.",
+        "Spiegeleier braten, salzen, pfeffern und mit allem anderen heiß servieren."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Gebratene Blutwurst auf Toast mit Spiegelei",
+      "steps": [
+        "Die Blutwurst häuten und in 1,5 cm dicke Scheiben schneiden.",
+        "Die Scheiben in der Hälfte der Butter bei mittlerer Hitze 3 Minuten pro Seite knusprig braten.",
+        "Die halbierten Tomaten 3 Minuten braten und das Brot toasten.",
+        "Spiegeleier in der restlichen Butter braten, salzen, pfeffern und Blutwurst und Ei mit den Tomaten auf dem Toast anrichten."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Bückling mit Zitronenbutter und Toast",
+      "steps": [
+        "Den Ofen auf 200 °C vorheizen und die aufgeklappten Räucherheringe mit der Haut nach unten auf ein Blech legen.",
+        "Mit der Hälfte der Butter in Flöckchen belegen, pfeffern und 5 Minuten backen.",
+        "Inzwischen das Brot toasten und mit der restlichen Butter bestreichen.",
+        "Die Heringe mit ihrem Bratensaft, einer Zitronenspalte, gehackter Petersilie und dem Toast servieren."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Pochierte Eier auf Toast",
+      "steps": [
+        "Einen großen Topf Wasser zum Sieden bringen und den Essig hinzufügen, ohne zu salzen.",
+        "Jedes Ei in eine kleine Tasse aufschlagen und das Wasser mit einem Löffel leicht verwirbeln.",
+        "Die Eier einzeln in die Mitte gleiten lassen und 3 Minuten pochieren, bis das Eiweiß fest und das Eigelb flüssig ist.",
+        "Auf Küchenpapier abtropfen lassen, auf den gebutterten Toast setzen, salzen, pfeffern und mit Schnittlauch bestreuen."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Frisch gepresster Orangensaft",
+      "steps": [
+        "Die Orangen unter Druck auf der Arbeitsfläche rollen, damit sie weicher werden, dann halbieren.",
+        "Auf der Zitruspresse auspressen und gut drehen, damit das ganze Fruchtfleisch herauskommt.",
+        "Kerne entfernen, in Gläser gießen und sofort trinken, damit die Vitamine erhalten bleiben."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Selbstgemachter Apfelsaft",
+      "steps": [
+        "Die Äpfel waschen, Stiele entfernen und ungeschält vierteln.",
+        "Durch den Entsafter oder die Saftpresse geben.",
+        "Den Saft einer halben Zitrone zugeben, damit er nicht braun wird, umrühren und gut gekühlt servieren."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Karotten-Orangen-Ingwer-Saft",
+      "steps": [
+        "Karotten und Ingwer schälen und in Stücke schneiden.",
+        "Die Orangen bis aufs Fruchtfleisch schälen und vierteln.",
+        "Alles durch den Entsafter geben, umrühren und sofort servieren, nach Wunsch auf Eis."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Frisch gepresster Grapefruitsaft",
+      "steps": [
+        "Die Grapefruits halbieren.",
+        "Auf der Zitruspresse auspressen und die Kerne absieben.",
+        "Nach Geschmack etwas Honig zugeben, umrühren und sofort servieren."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Selbstgemachter Traubensaft",
+      "steps": [
+        "Die Trauben waschen und von den Stielen zupfen.",
+        "Die Beeren entsaften oder pürieren und durch ein feines Sieb streichen, dabei mit einer Kelle ausdrücken.",
+        "Ein paar Tropfen Zitrone zugeben, umrühren und gut gekühlt servieren."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Selbstgemachter Tomatensaft",
+      "steps": [
+        "Die Tomaten vierteln und den Stangensellerie in Stücke schneiden.",
+        "Zugedeckt bei schwacher Hitze 15 Minuten garen und ab und zu umrühren.",
+        "Durch die Flotte Lotte oder ein feines Sieb streichen, um Haut und Kerne zu entfernen.",
+        "Mit Zitronensaft, Salz und Pfeffer abschmecken, abkühlen lassen und eiskalt servieren."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Frischer Ananassaft",
+      "steps": [
+        "Die Ananas schälen, den harten Strunk entfernen und das Fruchtfleisch in Stücke schneiden.",
+        "Die Stücke entsaften oder pürieren und abseihen.",
+        "Den Limettensaft zugeben, umrühren und kalt mit einem Minzblatt servieren."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Selbstgemachter Multivitaminsaft",
+      "steps": [
+        "Orangen und Zitrone auspressen.",
+        "Mango, Ananas, Kiwis und Bananen schälen und in Stücke schneiden.",
+        "Das Obst mit dem Zitrussaft glatt pürieren.",
+        "Für einen dünneren Saft abseihen und sofort gut gekühlt servieren."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Grüner Saft mit Apfel, Gurke und Spinat",
+      "steps": [
+        "Äpfel, Gurke, Spinat und Sellerie waschen.",
+        "Die Äpfel vierteln, Gurke und Sellerie in Stücke schneiden und den Ingwer schälen.",
+        "Alles abwechselnd Blätter und Obst durch die Saftpresse geben.",
+        "Den Zitronensaft zugeben, umrühren und sofort trinken."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Selbstgemachter Cappuccino",
+      "steps": [
+        "Mit dem gemahlenen Kaffee 4 starke Kaffees in der Espressokanne oder Maschine zubereiten.",
+        "Die Milch erhitzen, ohne sie kochen zu lassen, und mit Schneebesen, Milchaufschäumer oder durch Schütteln im verschlossenen Glas aufschäumen, bis sie das doppelte Volumen hat.",
+        "Den Kaffee in Tassen gießen, ein Drittel heiße Milch und dann ein Drittel Schaum zugeben.",
+        "Mit Kakao bestäuben und sofort servieren."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Selbstgemachter Kombucha mit Schwarztee",
+      "steps": [
+        "Den Tee 10 Minuten in 1 Liter kochendem Wasser ziehen lassen, herausnehmen und den Zucker auflösen.",
+        "Vollständig abkühlen lassen und mit dem Kombucha-Pilz und seiner Flüssigkeit in ein großes, sauberes Glas füllen.",
+        "Mit einem Tuch und Gummiband abdecken und 7 Tage bei Raumtemperatur dunkel gären lassen.",
+        "Probieren: Er soll leicht säuerlich sein. Den Pilz herausnehmen, abseihen, in Flaschen füllen und kühlen."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Goldene Milch mit Kurkuma",
+      "steps": [
+        "Den Ingwer schälen und fein reiben.",
+        "Die Milch mit Kurkuma, Ingwer, Zimt und einer Prise Pfeffer 5 Minuten bei schwacher Hitze unter Rühren erhitzen, ohne sie kochen zu lassen.",
+        "Abseihen, mit Honig süßen und heiß servieren."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Eggnog mit Rum",
+      "steps": [
+        "Die Eigelbe mit dem Zucker schaumig schlagen, bis die Masse hell ist.",
+        "Milch, Sahne, Zimt und die Hälfte der Muskatnuss erhitzen, ohne zu kochen, und nach und nach unter Rühren zu den Eigelben gießen.",
+        "Alles 8 Minuten bei schwacher Hitze rühren, bis die Creme den Löffel überzieht, ohne dass sie kocht.",
+        "Vom Herd nehmen, den Rum einrühren, abkühlen lassen und mindestens 2 Stunden kalt stellen.",
+        "In Gläsern servieren und mit der restlichen Muskatnuss bestäuben."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "In jedes Glas eine halbe Limette in Spalten, 1 Löffel braunen Zucker und einige Minzblätter geben und sanft zerstoßen.",
+        "Mit zerstoßenem Eis füllen und 50 ml Rum dazugießen.",
+        "Mit Sprudelwasser auffüllen, von unten nach oben umrühren und mit einem Minzzweig garnieren."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña Colada",
+      "steps": [
+        "Die Ananas schälen, den Strunk entfernen und das Fruchtfleisch in Stücke schneiden, 4 kleine Spalten zum Garnieren aufheben.",
+        "Die Ananas mit Kokosmilch, Rum, Zucker und Eis glatt und schaumig mixen.",
+        "In hohe Gläser gießen und mit einer Ananasspalte garnieren."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caipirinha",
+      "steps": [
+        "Jede Limette in 8 Stücke schneiden und pro Tumbler eine Limette mit 2 Löffeln braunem Zucker hineingeben.",
+        "Kräftig zerstoßen, damit Saft austritt und sich der Zucker löst.",
+        "Mit zerstoßenem Eis füllen, 60 ml Cachaça pro Glas dazugießen und umrühren."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daiquiri",
+      "steps": [
+        "Die Limetten auspressen und den Zucker im Saft auflösen.",
+        "Den gesüßten Saft und den Rum in einen Shaker mit Eis geben und 15 Sekunden kräftig schütteln.",
+        "In gut gekühlte Cocktailgläser abseihen und sofort servieren."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Die Limetten auspressen und 4 dünne Zestenstreifen abschneiden.",
+        "Wodka, Orangenlikör, Cranberrysaft und Limettensaft in einen Shaker mit Eis geben und 15 Sekunden schütteln.",
+        "In gekühlte Cocktailgläser abseihen und mit einem Limettenzestenstreifen garnieren."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "4 große Weingläser mit Eis füllen und die Orange in Scheiben schneiden.",
+        "In jedes Glas 90 ml Schaumwein, dann 60 ml roten Bitter gießen und mit einem Schuss Sprudelwasser auffüllen.",
+        "Vorsichtig umrühren und mit einer Orangenscheibe garnieren."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "4 Tumbler mit großen Eiswürfeln füllen und 4 breite Orangenzesten abschneiden.",
+        "In jedes Glas 30 ml Gin, 30 ml roten Wermut und 30 ml roten Bitter gießen.",
+        "20 Sekunden umrühren, eine Orangenzeste über dem Glas ausdrücken und hineinlegen."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "4 Gläser mit Eis füllen und die Orange in halbe Scheiben schneiden.",
+        "In jedes Glas 30 ml roten Bitter und 30 ml roten Wermut gießen.",
+        "Mit 60 ml Sprudelwasser auffüllen, sanft umrühren und eine halbe Orangenscheibe zugeben."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Die Pfirsiche schälen, entsteinen und das Fruchtfleisch mit dem Zucker sehr fein pürieren.",
+        "Das Püree auf 4 gut gekühlte Sektflöten verteilen, etwa 60 ml pro Glas.",
+        "Langsam den eiskalten Schaumwein unter Rühren dazugießen und sofort servieren."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Die Orangen auspressen und den Saft abseihen, um das Fruchtfleisch zu entfernen.",
+        "In jede der 4 Sektflöten 75 ml gut gekühlten Orangensaft gießen.",
+        "Vorsichtig mit dem eiskalten Schaumwein auffüllen und sofort servieren."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "Kir mit Weißwein",
+      "steps": [
+        "Den trockenen Weißwein und 4 Weingläser gut kühlen.",
+        "In jedes Glas 20 ml Cassislikör geben.",
+        "Mit 150 ml kaltem Weißwein auffüllen und ohne Umrühren als Aperitif servieren."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Sangria mit Rotwein",
+      "steps": [
+        "Orange und Zitrone in Scheiben und den Apfel in kleine Würfel schneiden.",
+        "Mit Zucker, Zimt, Orangenlikör und Rotwein in eine große Karaffe geben, umrühren und 2 Stunden kalt ziehen lassen.",
+        "Kurz vor dem Servieren Sprudelwasser und Eis zugeben und mit etwas Obst in jedem Glas servieren."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti Punch",
+      "steps": [
+        "Die Limetten in dicke Scheiben schneiden, je eine in ein kleines Glas geben und leicht ausdrücken.",
+        "Pro Glas 1 Löffel braunen Zucker zugeben und gut verrühren, bis er sich im Saft löst.",
+        "50 ml weißen Rhum agricole dazugießen, umrühren und ohne Eis zum Genießen servieren."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow Mule",
+      "steps": [
+        "4 Metallbecher oder Gläser mit Eis füllen und die Limetten auspressen, 4 Spalten aufheben.",
+        "In jeden Becher 50 ml Wodka und den Limettensaft gießen.",
+        "Mit 120 ml Ingwerlimonade auffüllen, umrühren und mit einer Limettenspalte und Minze garnieren."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin Tonic",
+      "steps": [
+        "4 große Ballongläser mit Eis füllen und die Limette in Scheiben schneiden.",
+        "Pro Glas 50 ml Gin eingießen und eine Limettenscheibe zugeben.",
+        "Mit 150 ml gut gekühltem Tonic über einen Löffel auffüllen und nur einmal umrühren."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba Libre",
+      "steps": [
+        "Die Limetten in Spalten schneiden, je 2 über einem hohen Glas ausdrücken und hineingeben.",
+        "Die Gläser mit Eis füllen und je 50 ml Rum eingießen.",
+        "Mit 150 ml kalter Cola auffüllen, sanft umrühren und servieren."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila Sunrise",
+      "steps": [
+        "4 hohe Gläser mit Eis füllen und je 50 ml Tequila eingießen.",
+        "Pro Glas 125 ml Orangensaft zugeben und umrühren.",
+        "15 ml Grenadinesirup langsam am Glasrand hinunterlaufen lassen, damit ein Farbverlauf entsteht, und mit einer Orangenscheibe garnieren."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the Beach",
+      "steps": [
+        "Einen Shaker und 4 hohe Gläser mit Eis füllen.",
+        "Wodka, Pfirsichlikör, Orangensaft und Cranberrysaft in den Shaker geben und 10 Sekunden schütteln.",
+        "Auf die Gläser verteilen und mit einem Orangenstück garnieren."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Schafsdarm (für Merguez)",
     "cornichon-frais": "Einlegegurken",
     "levain": "Sauerteig-Anstellgut",
-    "psyllium": "Flohsamenschalenpulver"
+    "psyllium": "Flohsamenschalenpulver",
+    "vodka": "Wodka",
+    "gin": "Gin",
+    "tequila": "Tequila",
+    "whisky": "Whisky",
+    "cachaca": "Cachaça",
+    "pisco": "Pisco",
+    "bitter-rouge": "Italienischer roter Bitter",
+    "vermouth-rouge": "Roter Wermut",
+    "vin-petillant": "Trockener Schaumwein",
+    "liqueur-orange": "Orangenlikör (Triple Sec)",
+    "curacao-bleu": "Blue-Curaçao-Likör",
+    "creme-cassis": "Johannisbeerlikör (Crème de Cassis)",
+    "liqueur-cafe": "Kaffeelikör",
+    "liqueur-peche": "Pfirsichlikör",
+    "bitters-aromatiques": "Aromatische Bitters",
+    "sirop-grenadine": "Grenadinesirup",
+    "sirop-orgeat": "Mandelsirup (Orgeat)",
+    "sirop-sureau": "Holunderblütensirup",
+    "ginger-beer": "Scharfe Ingwerlimonade",
+    "tonic": "Tonic Water",
+    "cola": "Cola",
+    "jus-canneberge": "Cranberrysaft",
+    "jus-tomate": "Tomatensaft",
+    "sauce-worcestershire": "Worcestershiresauce",
+    "cereales": "Frühstücksflocken (Cornflakes)",
+    "biscotte": "Zwieback",
+    "mais-popcorn": "Popcornmais",
+    "hareng-fume": "Räucherhering (Kipper)",
+    "mere-kombucha": "Kombucha-Pilz mit Ansatzflüssigkeit",
+    "grains-kefir-fruits": "Wasserkefirkristalle",
+    "ecorce-quinquina": "Chinarindenpulver"
   }
 }

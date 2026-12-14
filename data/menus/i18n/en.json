@@ -5159,6 +5159,683 @@
         "Seal the jars immediately, sterilise them for 10 minutes in boiling water, then let them cool.",
         "Wait 3 weeks before eating, then keep in the fridge once opened."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Bowl of cereal with milk and banana",
+      "steps": [
+        "Pour 40 g of cereal into each bowl.",
+        "Slice the banana and spread the slices over the cereal.",
+        "Pour in the cold milk just before eating, to keep the crunch."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Homemade muesli bowl with yogurt and honey",
+      "steps": [
+        "Roughly chop the hazelnuts and almonds and dice the dried apricots.",
+        "Mix the rolled oats with the chopped nuts, the raisins and the apricots.",
+        "Grate the apple with its skin, stir it into the muesli and divide among 4 bowls.",
+        "Add a yogurt to each bowl, drizzle with honey and wait 5 minutes for the oats to soften."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Filter coffee",
+      "steps": [
+        "Heat 750 ml of water until it just starts to simmer, without letting it boil.",
+        "Put a paper filter in the holder, rinse it with hot water, then add the ground coffee.",
+        "Pour a little water to wet the grounds, wait 30 seconds, then slowly pour the rest in circles.",
+        "Serve at once, sweetened to taste."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème (coffee with frothy milk)",
+      "steps": [
+        "Make 4 strong 40 ml coffees with an espresso machine or a stovetop moka pot.",
+        "Heat the milk without boiling it, then whisk it vigorously until frothy.",
+        "Pour the coffee into large cups, top up with the hot milk and finish with a little foam.",
+        "Sweeten to taste."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Caffè latte",
+      "steps": [
+        "Make 4 espressos of 30 ml.",
+        "Heat the milk until hot but not boiling, then froth it lightly into a fine, glossy foam.",
+        "Pour each espresso into a tall glass, add the hot milk while holding back the foam with a spoon, then top with a thin layer of foam.",
+        "Sweeten to taste."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island iced tea",
+      "steps": [
+        "Squeeze the lemons and dissolve the sugar in the juice.",
+        "Pour the vodka, gin, rum, tequila, orange liqueur and sweetened lemon juice into a shaker full of ice and shake for 10 seconds.",
+        "Strain into 4 tall glasses full of ice.",
+        "Top each glass with 50 ml of cola to give it its tea colour and garnish with a lemon slice."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Squeeze the lemon and cut the celery into 4 sticks with their leaves.",
+        "In a large jug, mix the tomato juice, vodka, lemon juice, Worcestershire sauce, salt and pepper.",
+        "Pour over ice into 4 tall glasses and stand a celery stick in each."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old fashioned",
+      "steps": [
+        "In each short glass, put 1 teaspoon of brown sugar, a few dashes of aromatic bitters and a spoonful of water, then stir until dissolved.",
+        "Add 2 large ice cubes and 60 ml of whisky and stir for 20 seconds.",
+        "Squeeze a wide strip of orange zest over the glass and drop it in."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso martini",
+      "steps": [
+        "Make 160 ml of strong espresso with the ground coffee, dissolve the sugar in it and let it cool slightly.",
+        "Pour the coffee, vodka and coffee liqueur into a shaker full of ice.",
+        "Shake very hard for 20 seconds to get a nice foam.",
+        "Strain into 4 chilled cocktail glasses and serve at once."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue lagoon",
+      "steps": [
+        "Squeeze the lemons and dissolve the sugar in the juice to make a concentrated lemonade.",
+        "Fill 4 tall glasses with ice and pour 40 ml of vodka and 20 ml of blue curaçao into each.",
+        "Add the lemonade, top with sparkling water, stir and garnish with a lemon slice."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai tai",
+      "steps": [
+        "Squeeze the limes.",
+        "Pour the rum, orange liqueur, orgeat syrup and lime juice into a shaker full of ice and shake for 15 seconds.",
+        "Strain into 4 short glasses filled with crushed ice and garnish with a sprig of mint and a lime shell."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Squeeze the limes and the grapefruit.",
+        "Pour the rum, citrus juices, orange juice, grenadine syrup and cinnamon into a shaker full of ice and shake for 15 seconds.",
+        "Strain into 4 tall glasses filled with crushed ice and garnish with a mint leaf or an orange wedge."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco sour",
+      "steps": [
+        "Squeeze the limes, dissolve the sugar in the juice and separate the eggs, keeping the whites.",
+        "Pour the pisco, sweetened juice and egg whites into a shaker without ice and shake for 15 seconds to foam.",
+        "Add the ice and shake for another 15 seconds.",
+        "Strain into 4 glasses and put a few drops of aromatic bitters on the foam."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Squeeze the grapefruits and the lime, then dissolve the sugar in the juices.",
+        "Rub the rim of 4 tall glasses with a lime wedge and dip it in a little salt.",
+        "Fill the glasses with ice, pour in 50 ml of tequila and the sweetened juice, then top with sparkling water and stir."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Slice the lime and lightly bruise the mint leaves between your fingers.",
+        "In 4 large wine glasses, put the mint, a slice of lime, 20 ml of elderflower syrup and ice.",
+        "Pour in 125 ml of sparkling wine per glass, top with sparkling water and stir gently."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish coffee",
+      "steps": [
+        "Make 500 ml of hot, strong coffee with the ground coffee.",
+        "Whisk the well chilled cream for a few seconds, just until it thickens without becoming firm.",
+        "Warm 4 stemmed glasses with hot water, dissolve 1 teaspoon of brown sugar and 40 ml of whisky in each, then add hot coffee to 2 cm from the rim.",
+        "Pour the cream over the back of a spoon so it floats in a thick layer, and serve without stirring."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "White sangria",
+      "steps": [
+        "Dice the peaches and apple, slice the lemon and halve the grapes.",
+        "Put the fruit in a large jug with the sugar and white wine, stir and leave to steep in the fridge for 2 hours.",
+        "Just before serving, add the sparkling water and ice, then serve with fruit in each glass."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Pineapple and vanilla infused rum",
+      "steps": [
+        "Peel the pineapple, remove the core and cut the flesh into sticks.",
+        "Put the pineapple in a large clean jar with the split vanilla pod, brown sugar and cinnamon, then cover with white rum.",
+        "Seal and leave to infuse for at least 1 month away from light, turning the jar from time to time.",
+        "Serve chilled in small glasses, in moderation."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Homemade limoncello",
+      "steps": [
+        "Wash the lemons and thinly peel off the zest with a peeler, leaving the bitter white pith.",
+        "Put the zest in a jar with the vodka, seal and leave to infuse for 7 days away from light.",
+        "Heat 500 ml of water with the sugar for 5 minutes until fully dissolved, then let this syrup cool.",
+        "Strain the flavoured vodka, mix it with the cold syrup and bottle it.",
+        "Keep in the freezer and serve very cold in small glasses, in moderation."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Homemade orange wine",
+      "steps": [
+        "Wash the oranges and cut them into quarters, skin on.",
+        "Put them in a large jar with the white wine, vodka, sugar and split vanilla pod, stir, seal and leave to steep for 1 month somewhere cool and dark.",
+        "Strain, bottle and serve chilled as an aperitif, in moderation."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Virgin mojito",
+      "steps": [
+        "In each glass, put half a lime cut into wedges, 1 teaspoon of brown sugar and a few mint leaves, then muddle gently.",
+        "Fill with crushed ice.",
+        "Top with 200 ml of sparkling water, stir from the bottom up and garnish with a sprig of mint."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Virgin piña colada",
+      "steps": [
+        "Peel the pineapple, remove the core and cut the flesh into pieces, keeping 4 small wedges for garnish.",
+        "Blend the pineapple with the coconut milk, orange juice, sugar and ice until smooth and frothy.",
+        "Pour into tall glasses and garnish with a pineapple wedge."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Squeeze the lemon and cut the celery into 4 sticks with their leaves.",
+        "In a large jug, mix the tomato juice, lemon juice, Worcestershire sauce, salt and pepper.",
+        "Pour over ice into 4 tall glasses and stand a celery stick in each."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "Fill 4 tall glasses with ice and squeeze the lime.",
+        "Pour 150 ml of ginger soda into each glass with a dash of lime juice.",
+        "Gently add 15 ml of grenadine syrup, which sinks to the bottom, and garnish with a cherry."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Citrus virgin spritz",
+      "steps": [
+        "Squeeze the grapefruit and slice the orange.",
+        "Fill 4 large wine glasses with ice and divide the orange juice, grapefruit juice and grenadine syrup between them.",
+        "Top with the tonic water and sparkling water, stir gently and garnish with an orange slice."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Red berry mocktail",
+      "steps": [
+        "Hull the strawberries and cut them into pieces, then squeeze the limes.",
+        "In a jug, roughly crush the strawberries, raspberries and half the blueberries with the sugar and lime juice.",
+        "Divide between 4 tall glasses with a few mint leaves and ice, top with sparkling water and add the remaining blueberries."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Mint and cucumber lemonade",
+      "steps": [
+        "Squeeze the lemons and dissolve the sugar in the juice.",
+        "Cut half the cucumber into pieces and blend it with the mint and sweetened juice, then strain.",
+        "Thinly slice the rest of the cucumber.",
+        "Pour the mixture into a jug with the cucumber slices and ice, top with very cold sparkling water and serve."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "Peach iced tea",
+      "steps": [
+        "Steep the black tea for 5 minutes in 1 litre of barely simmering water, then remove the tea and dissolve the sugar.",
+        "Peel 2 peaches, blend them to a smooth purée and add it to the tea with the lemon juice.",
+        "Leave to cool, then chill in the fridge for 2 hours.",
+        "Serve over ice with the last peach thinly sliced."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Cucumber, lemon and mint infused water",
+      "steps": [
+        "Thinly slice the cucumber and lemon and quarter the strawberries.",
+        "Put them in a large jug with the mint, cover with 1.5 litres of cold water and leave to infuse in the fridge for 1 hour.",
+        "Serve with ice and top the jug up with water during the day."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Homemade cinchona tonic",
+      "steps": [
+        "Remove the zest from the lemon and lime, squeeze their juice and slice the lemongrass.",
+        "Bring 500 ml of water to a simmer with the cinchona, citric acid, zest, juice and lemongrass, then cook gently for 20 minutes, covered.",
+        "Leave to infuse overnight, strain several times through a coffee filter until clear, then dissolve the sugar.",
+        "Keep this syrup in the fridge and serve 1 part syrup to 4 parts sparkling water over ice."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Homemade citrus and spice cola",
+      "steps": [
+        "Remove the zest from the orange, lemon and lime, and grate the ginger.",
+        "Bring 500 ml of water to a simmer with the zest, ginger, cinnamon, nutmeg, star anise and vanilla sugar, then cook gently for 20 minutes.",
+        "Add the brown sugar and citric acid, cook for 5 more minutes to a brown syrup, then strain and leave to cool.",
+        "Keep in the fridge and serve 1 part syrup to 4 parts sparkling water over ice."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Homemade sparkling orangeade",
+      "steps": [
+        "Squeeze all the oranges but one and the lemon, then dissolve the sugar in the juice with the orange blossom water.",
+        "Slice the last orange.",
+        "Pour the juice into a jug with the slices and ice, top with very cold sparkling water and serve at once."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Green smoothie with spinach, kiwi and banana",
+      "steps": [
+        "Peel the kiwis and bananas, core the apple without peeling it and squeeze the lemon.",
+        "Blend the baby spinach with the almond milk until no pieces of leaf remain.",
+        "Add the fruit, lemon juice and ice, blend again and serve at once."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "Iced latte",
+      "steps": [
+        "Brew 200 ml of strong coffee and dissolve the sugar in it.",
+        "Fill 4 tall glasses with ice and pour 150 ml of cold milk into each.",
+        "Slowly pour the coffee over the milk to form two layers, then stir just before drinking."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Dalgona coffee",
+      "steps": [
+        "In a bowl, put the instant coffee, sugar and 4 tablespoons of boiling water.",
+        "Whisk with an electric mixer for 3 to 4 minutes until thick, pale and firm.",
+        "Fill 4 glasses with ice and cold milk.",
+        "Spoon the coffee foam onto the milk and stir just before drinking."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Homemade orgeat syrup",
+      "steps": [
+        "Soak the almonds in cold water for 2 hours, then drain.",
+        "Blend the almonds with 500 ml of fresh water, leave to rest for 30 minutes and strain through a fine cloth, squeezing well.",
+        "Heat this white liquid with the sugar for 5 minutes over low heat without boiling, until dissolved.",
+        "Off the heat, add the orange blossom water, bottle and keep in the fridge."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Homemade water kefir",
+      "steps": [
+        "In a large glass jar, dissolve the sugar in 1.5 litres of unchlorinated water, then add the kefir grains, sliced lemon and dried apricots.",
+        "Cover with a cloth and leave to ferment for 48 hours at room temperature, until the dried fruit floats to the top.",
+        "Strain to collect the grains, squeeze the lemon into the drink, pour into sealed bottles and leave for 24 more hours to make it fizzy.",
+        "Chill in the fridge and open the bottles gently."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Bread with chocolate hazelnut spread",
+      "steps": [
+        "Cut the baguette into 4 pieces, then split each one in half lengthwise.",
+        "Toast the slices lightly if you like them crisp.",
+        "Spread a thin layer of chocolate hazelnut spread on each slice and serve."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Buttered rusks with jam",
+      "steps": [
+        "Take the butter out 10 minutes ahead so it spreads easily.",
+        "Butter the rusks laid flat on a board, without pressing too hard so they do not break.",
+        "Add a spoonful of jam to each one and serve 3 rusks per person."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Homemade strawberry milk",
+      "steps": [
+        "Wash and hull the strawberries.",
+        "Blend the strawberries with the sugar and vanilla sugar until very smooth.",
+        "Add the cold milk and blend for another 30 seconds to make it frothy.",
+        "Serve well chilled, right away."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Ham and butter baguette sandwich",
+      "steps": [
+        "Take the butter out 15 minutes ahead so it is soft.",
+        "Cut each baguette into two pieces, then split them lengthwise without separating the halves.",
+        "Spread the butter generously on both inner sides.",
+        "Fill with 2 folded slices of ham, close and press lightly."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Buttered pasta with parmesan",
+      "steps": [
+        "Bring a large pot of water to the boil and salt it.",
+        "Cook the pasta for the time on the packet, stirring now and then.",
+        "Drain, keeping a small ladle of the cooking water.",
+        "Return the pasta to the pot off the heat with the butter in pieces and the cooking water, and stir until the butter coats it.",
+        "Serve with grated parmesan and a grind of pepper."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Homemade sweet popcorn",
+      "steps": [
+        "Heat the oil over medium heat in a large heavy pan with 3 corn kernels, until they pop.",
+        "Add the rest of the corn in a single layer, cover and shake the pan now and then until the popping slows to 2 seconds apart.",
+        "Remove from the heat, sprinkle at once with sugar, cover and shake to coat well.",
+        "Tip into a bowl, leaving out any unpopped kernels."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Bread and chocolate bar snack",
+      "steps": [
+        "Cut the baguette into 4 pieces and split them lengthwise without separating the halves.",
+        "Break the chocolate into 4 bars of 25 g.",
+        "Slip a bar of chocolate into each piece of bread, press lightly and serve."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Full Scottish breakfast",
+      "steps": [
+        "Boil the peeled potatoes in salted water for 20 minutes, mash them with the butter, then work in the flour to make a soft dough.",
+        "Roll the dough out to 5 mm, cut into triangles and brown these tattie scones for 3 minutes per side in a dry pan.",
+        "Brown the sausages for 12 minutes over medium heat in a little oil, then add the bacon and the black pudding slices, 2 minutes per side.",
+        "Warm the drained beans in the tomato sauce for 5 minutes, and fry the mushrooms and halved tomatoes for 5 minutes.",
+        "Fry the eggs, season with salt and pepper and serve everything hot with the tattie scones."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Full Irish breakfast",
+      "steps": [
+        "Brown the sausages for 12 minutes over medium heat in a little oil, turning them often.",
+        "Add the bacon rashers and the black pudding slices, 2 to 3 minutes per side, then keep warm.",
+        "In the same pan, fry the mushrooms and halved tomatoes for 5 minutes with half the butter.",
+        "Warm the drained beans in the tomato sauce for 5 minutes and toast the bread slices, then butter them.",
+        "Fry the eggs, season with salt and pepper and serve with everything else piping hot."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Fried black pudding on toast with a fried egg",
+      "steps": [
+        "Peel the black pudding and cut it into 1.5 cm slices.",
+        "Fry the slices for 3 minutes per side in half the butter over medium heat, until crisp.",
+        "Fry the halved tomatoes for 3 minutes and toast the bread.",
+        "Fry the eggs in the rest of the butter, season, and set the black pudding and egg on the toast, with the tomatoes."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Kippers with lemon butter and toast",
+      "steps": [
+        "Preheat the oven to 200 °C and lay the opened kippers skin side down on a tray.",
+        "Dot with half the butter, add pepper and bake for 5 minutes.",
+        "Meanwhile, toast the bread and spread it with the rest of the butter.",
+        "Serve the kippers with their cooking juices, a lemon wedge, chopped parsley and the toast."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Poached eggs on toast",
+      "steps": [
+        "Bring a large pan of water to a gentle simmer and add the vinegar, without salt.",
+        "Crack each egg into a small cup and stir the water gently with a spoon to make a light swirl.",
+        "Slide the eggs one at a time into the centre and poach for 3 minutes, until the white is set and the yolk runny.",
+        "Drain on kitchen paper, set on the buttered toast, season and scatter with chives."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Freshly squeezed orange juice",
+      "steps": [
+        "Roll the oranges firmly on the worktop to soften them, then cut them in half.",
+        "Squeeze them on a citrus press, twisting well to get all the pulp.",
+        "Remove the pips, pour into glasses and drink straight away to keep the vitamins."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Homemade apple juice",
+      "steps": [
+        "Wash the apples, remove the stalks and cut them into quarters without peeling.",
+        "Put them through a juicer or a slow juicer.",
+        "Add the juice of half a lemon to stop it browning, stir and serve well chilled."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Carrot, orange and ginger juice",
+      "steps": [
+        "Peel the carrots and ginger and cut them into pieces.",
+        "Peel the oranges down to the flesh and cut them into segments.",
+        "Put everything through a juicer, stir and serve at once, over ice if you like."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Freshly squeezed grapefruit juice",
+      "steps": [
+        "Cut the grapefruits in half.",
+        "Squeeze them on a citrus press and strain out the pips.",
+        "Add a little honey to taste, stir and serve straight away."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Homemade grape juice",
+      "steps": [
+        "Rinse the grapes and pull them off the stems.",
+        "Put the grapes through a juicer, or blend them and strain through a fine sieve, pressing with a ladle.",
+        "Add a few drops of lemon, stir and serve well chilled."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Homemade tomato juice",
+      "steps": [
+        "Cut the tomatoes into quarters and the celery into pieces.",
+        "Cook them covered over low heat for 15 minutes, stirring now and then.",
+        "Pass through a food mill or fine sieve to remove skins and seeds.",
+        "Season with the lemon juice, salt and pepper, leave to cool and serve well chilled."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Fresh pineapple juice",
+      "steps": [
+        "Peel the pineapples, remove the hard core and cut the flesh into pieces.",
+        "Put the pieces through a juicer, or blend and strain.",
+        "Add the lime juice, stir and serve chilled with a mint leaf."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Homemade multivitamin juice",
+      "steps": [
+        "Squeeze the oranges and the lemon.",
+        "Peel the mango, pineapple, kiwis and bananas and cut them into pieces.",
+        "Blend the fruit with the citrus juice until smooth.",
+        "Strain if you prefer it thinner and serve at once, well chilled."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Green juice with apple, cucumber and spinach",
+      "steps": [
+        "Wash the apples, cucumber, spinach and celery.",
+        "Cut the apples into quarters, the cucumber and celery into pieces, and peel the ginger.",
+        "Put everything through a slow juicer, alternating leaves and fruit.",
+        "Add the lemon juice, stir and drink straight away."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Homemade cappuccino",
+      "steps": [
+        "Make 4 strong coffees with the ground coffee, in a stovetop pot or a machine.",
+        "Heat the milk without boiling, then froth it with a whisk, a frother or by shaking it in a closed jar until doubled in volume.",
+        "Pour the coffee into cups, add one third hot milk then one third foam.",
+        "Dust with cocoa and serve at once."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Homemade black tea kombucha",
+      "steps": [
+        "Steep the tea for 10 minutes in 1 litre of boiling water, remove the tea and dissolve the sugar.",
+        "Leave to cool completely, then pour into a large clean glass jar with the kombucha culture and its liquid.",
+        "Cover with a cloth held by an elastic band and leave to ferment for 7 days at room temperature, away from light.",
+        "Taste: it should be slightly tangy. Lift out the culture, strain and bottle, then chill."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Turmeric golden milk",
+      "steps": [
+        "Peel and finely grate the ginger.",
+        "Heat the milk with the turmeric, ginger, cinnamon and a pinch of pepper for 5 minutes over low heat without boiling, whisking.",
+        "Strain, sweeten with the honey and serve piping hot."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Rum eggnog",
+      "steps": [
+        "Whisk the egg yolks with the sugar until pale.",
+        "Heat the milk, cream, cinnamon and half the nutmeg without boiling, then pour gradually over the yolks, whisking.",
+        "Return everything to low heat for 8 minutes, stirring, until it coats the spoon, never letting it boil.",
+        "Off the heat, add the rum, leave to cool, then chill for at least 2 hours.",
+        "Serve in glasses, dusted with the rest of the nutmeg."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "In each glass, put half a lime cut into wedges, 1 teaspoon of brown sugar and a few mint leaves, then muddle gently.",
+        "Fill with crushed ice and pour in 50 ml of rum.",
+        "Top up with sparkling water, stir from the bottom up and garnish with a sprig of mint."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña colada",
+      "steps": [
+        "Peel the pineapple, remove the core and cut the flesh into pieces, keeping 4 small wedges for garnish.",
+        "Blend the pineapple with the coconut milk, rum, sugar and ice until smooth and frothy.",
+        "Pour into tall glasses and garnish with a pineapple wedge."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caipirinha",
+      "steps": [
+        "Cut each lime into 8 pieces and put one lime per short glass with 2 teaspoons of brown sugar.",
+        "Muddle firmly to release the juice and dissolve the sugar.",
+        "Fill with crushed ice, pour in 60 ml of cachaça per glass and stir."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daiquiri",
+      "steps": [
+        "Squeeze the limes and dissolve the sugar in the juice.",
+        "Pour the sweetened juice and the rum into a shaker full of ice and shake hard for 15 seconds.",
+        "Strain into well chilled cocktail glasses and serve at once."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Squeeze the limes and cut 4 thin strips of zest.",
+        "Pour the vodka, orange liqueur, cranberry juice and lime juice into a shaker full of ice and shake for 15 seconds.",
+        "Strain into chilled cocktail glasses and garnish with a strip of lime zest."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "Fill 4 large wine glasses with ice and slice the orange.",
+        "Pour 90 ml of sparkling wine into each glass, then 60 ml of red bitter, and top with a splash of sparkling water.",
+        "Stir gently and garnish with an orange slice."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "Fill 4 short glasses with large ice cubes and cut 4 wide strips of orange zest.",
+        "Pour 30 ml of gin, 30 ml of red vermouth and 30 ml of red bitter into each glass.",
+        "Stir for 20 seconds, squeeze a strip of orange zest over the glass and drop it in."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "Fill 4 glasses with ice and cut the orange into half slices.",
+        "Pour 30 ml of red bitter and 30 ml of red vermouth into each glass.",
+        "Top with 60 ml of sparkling water, stir gently and add a half slice of orange."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Peel and stone the peaches and blend the flesh with the sugar to a very smooth purée.",
+        "Divide the purée between 4 well chilled flutes, about 60 ml per glass.",
+        "Slowly pour in the ice-cold sparkling wine, stirring with a spoon, and serve at once."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Squeeze the oranges and strain the juice to remove the pulp.",
+        "Pour 75 ml of well chilled orange juice into each of the 4 flutes.",
+        "Top up gently with the ice-cold sparkling wine and serve at once."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "White wine kir",
+      "steps": [
+        "Chill the dry white wine and 4 wine glasses well.",
+        "Pour 20 ml of crème de cassis into the bottom of each glass.",
+        "Top with 150 ml of cold white wine and serve without stirring, as an aperitif."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Red wine sangria",
+      "steps": [
+        "Slice the orange and lemon and dice the apple.",
+        "Put them in a large jug with the sugar, cinnamon, orange liqueur and red wine, stir and leave to steep in the fridge for 2 hours.",
+        "Just before serving, add the sparkling water and ice, then serve with some fruit in each glass."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti punch",
+      "steps": [
+        "Cut the limes into thick rounds, put one in each small glass and squeeze it lightly.",
+        "Add 1 teaspoon of brown sugar per glass and stir well so it dissolves in the juice.",
+        "Pour in 50 ml of white agricultural rum, stir and serve without ice, to sip."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow mule",
+      "steps": [
+        "Fill 4 metal mugs or glasses with ice and squeeze the limes, keeping 4 wedges.",
+        "Pour 50 ml of vodka and the lime juice into each mug.",
+        "Top with 120 ml of ginger soda, stir and garnish with a lime wedge and mint."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin and tonic",
+      "steps": [
+        "Fill 4 large balloon glasses with ice and slice the lime.",
+        "Pour 50 ml of gin into each glass and add a slice of lime.",
+        "Top with 150 ml of well chilled tonic water poured down a spoon, and stir just once."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba libre",
+      "steps": [
+        "Cut the limes into wedges, squeeze 2 into each tall glass and drop them in.",
+        "Fill the glasses with ice and pour 50 ml of rum into each.",
+        "Top with 150 ml of cold cola, stir gently and serve."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila sunrise",
+      "steps": [
+        "Fill 4 tall glasses with ice and pour 50 ml of tequila into each.",
+        "Add 125 ml of orange juice per glass and stir.",
+        "Slowly pour 15 ml of grenadine syrup down the side so it sinks and makes a gradient, then garnish with an orange slice."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the beach",
+      "steps": [
+        "Fill a shaker with ice and fill 4 tall glasses with ice.",
+        "Pour the vodka, peach liqueur, orange juice and cranberry juice into the shaker and shake for 10 seconds.",
+        "Divide between the glasses and garnish with a piece of orange."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Sheep casing (for merguez)",
     "cornichon-frais": "Pickling cucumbers",
     "levain": "Sourdough starter",
-    "psyllium": "Psyllium husk powder"
+    "psyllium": "Psyllium husk powder",
+    "vodka": "Vodka",
+    "gin": "Gin",
+    "tequila": "Tequila",
+    "whisky": "Whisky",
+    "cachaca": "Cachaça",
+    "pisco": "Pisco",
+    "bitter-rouge": "Italian red bitter",
+    "vermouth-rouge": "Sweet red vermouth",
+    "vin-petillant": "Dry sparkling wine",
+    "liqueur-orange": "Orange liqueur (triple sec)",
+    "curacao-bleu": "Blue curaçao liqueur",
+    "creme-cassis": "Blackcurrant liqueur (crème de cassis)",
+    "liqueur-cafe": "Coffee liqueur",
+    "liqueur-peche": "Peach liqueur",
+    "bitters-aromatiques": "Aromatic bitters",
+    "sirop-grenadine": "Grenadine syrup",
+    "sirop-orgeat": "Orgeat syrup (almond)",
+    "sirop-sureau": "Elderflower syrup",
+    "ginger-beer": "Spicy ginger soda",
+    "tonic": "Tonic water",
+    "cola": "Cola",
+    "jus-canneberge": "Cranberry juice",
+    "jus-tomate": "Tomato juice",
+    "sauce-worcestershire": "Worcestershire sauce",
+    "cereales": "Breakfast cereal (corn flakes)",
+    "biscotte": "Rusk (French toast crisp)",
+    "mais-popcorn": "Popcorn kernels",
+    "hareng-fume": "Kipper (smoked herring)",
+    "mere-kombucha": "Kombucha SCOBY with starter liquid",
+    "grains-kefir-fruits": "Water kefir grains",
+    "ecorce-quinquina": "Cinchona bark powder"
   }
 }

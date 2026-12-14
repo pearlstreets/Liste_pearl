@@ -51,5 +51,10 @@
   "feuille-brick": ["feuilles-brick-maison"],
   "levain": ["levain-naturel-maison"],
   "pain-hot-dog": ["pains-hot-dog-maison"],
-  "chapelure": ["chapelure-maison"]
+  "chapelure": ["chapelure-maison"],
+  "sirop-orgeat": ["sirop-orgeat-maison-amande"],
+  "tonic": ["tonic-maison-quinquina-agrumes"],
+  "cola": ["cola-maison-agrumes-epices"],
+  "jus-tomate": ["jus-tomate-maison-celeri"],
+  "jus-orange": ["jus-orange-presse-maison"]
 }

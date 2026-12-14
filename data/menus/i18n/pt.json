@@ -5159,6 +5159,683 @@
         "Fechar logo os frascos, esterilizá-los 10 minutos em água a ferver e deixá-los arrefecer.",
         "Esperar 3 semanas antes de provar e, depois de abertos, guardar no frigorífico."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Taça de cereais com leite e banana",
+      "steps": [
+        "Deitar 40 g de cereais em cada taça.",
+        "Cortar a banana às rodelas e espalhá-las por cima dos cereais.",
+        "Juntar o leite frio mesmo antes de comer, para manter a crocância."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Taça de muesli caseiro com iogurte e mel",
+      "steps": [
+        "Picar grosseiramente as avelãs e as amêndoas e cortar os damascos secos em cubinhos.",
+        "Misturar os flocos de aveia com os frutos secos picados, as passas e os damascos.",
+        "Ralar a maçã com casca, envolvê-la no muesli e dividir por 4 taças.",
+        "Juntar um iogurte a cada taça, regar com mel e esperar 5 minutos para a aveia amolecer."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Café de filtro",
+      "steps": [
+        "Aquecer 750 ml de água até começar a fremir, sem deixar ferver.",
+        "Colocar um filtro de papel no suporte, passá-lo por água quente e deitar o café moído.",
+        "Verter um pouco de água para molhar o café, esperar 30 segundos e verter o resto devagar, em círculos.",
+        "Servir de imediato, com açúcar a gosto."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème (café com leite espumoso)",
+      "steps": [
+        "Preparar 4 cafés curtos de 40 ml na máquina de expresso ou na cafeteira italiana.",
+        "Aquecer o leite sem ferver e batê-lo com vigor até ficar espumoso.",
+        "Deitar o café em chávenas grandes, completar com o leite quente e terminar com um pouco de espuma.",
+        "Adoçar a gosto."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Café latte",
+      "steps": [
+        "Preparar 4 expressos de 30 ml.",
+        "Aquecer o leite sem ferver e espumá-lo ligeiramente até obter uma espuma fina e brilhante.",
+        "Deitar cada expresso num copo alto, juntar o leite quente segurando a espuma com uma colher e cobrir com uma camada fina de espuma.",
+        "Adoçar a gosto."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island iced tea",
+      "steps": [
+        "Espremer os limões e dissolver o açúcar no sumo.",
+        "Deitar num shaker com gelo a vodka, o gin, o rum, a tequila, o licor de laranja e o sumo de limão adoçado e agitar 10 segundos.",
+        "Coar para 4 copos altos cheios de gelo.",
+        "Completar cada copo com 50 ml de refrigerante de cola para lhe dar a cor de chá e decorar com uma rodela de limão."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Espremer o limão e cortar o aipo em 4 palitos com as folhas.",
+        "Num jarro grande, misturar o sumo de tomate, a vodka, o sumo de limão, o molho inglês, o sal e a pimenta.",
+        "Deitar sobre gelo em 4 copos altos e pôr um palito de aipo em cada um."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old fashioned",
+      "steps": [
+        "Em cada copo baixo, pôr 1 colher de chá de açúcar mascavado, umas gotas de amargo aromático e uma colher de água e mexer até dissolver.",
+        "Juntar 2 cubos de gelo grandes e 60 ml de whisky e mexer 20 segundos.",
+        "Espremer uma tira larga de casca de laranja sobre o copo e deixá-la cair dentro."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso martini",
+      "steps": [
+        "Preparar 160 ml de café expresso forte com o café moído, dissolver nele o açúcar e deixar amornar.",
+        "Deitar o café, a vodka e o licor de café num shaker cheio de gelo.",
+        "Agitar com muita força 20 segundos para obter uma boa espuma.",
+        "Coar para 4 copos de cocktail gelados e servir logo."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue lagoon",
+      "steps": [
+        "Espremer os limões e dissolver o açúcar no sumo para fazer uma limonada concentrada.",
+        "Encher de gelo 4 copos altos e deitar em cada um 40 ml de vodka e 20 ml de curaçau azul.",
+        "Juntar a limonada, completar com água com gás, mexer e decorar com uma rodela de limão."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai tai",
+      "steps": [
+        "Espremer as limas.",
+        "Deitar o rum, o licor de laranja, o xarope de orgeat e o sumo de lima num shaker com gelo e agitar 15 segundos.",
+        "Coar para 4 copos baixos cheios de gelo picado e decorar com um raminho de hortelã e uma casca de lima."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Espremer as limas e a toranja.",
+        "Deitar o rum, os sumos de citrinos, o sumo de laranja, o xarope de groselha e a canela num shaker com gelo e agitar 15 segundos.",
+        "Coar para 4 copos altos cheios de gelo picado e decorar com uma folha de hortelã ou um gomo de laranja."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco sour",
+      "steps": [
+        "Espremer as limas, dissolver o açúcar no sumo e separar as claras das gemas, guardando as claras.",
+        "Deitar o pisco, o sumo adoçado e as claras num shaker sem gelo e agitar 15 segundos para fazer espuma.",
+        "Juntar o gelo e agitar mais 15 segundos.",
+        "Coar para 4 copos e pôr umas gotas de amargo aromático sobre a espuma."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Espremer as toranjas e a lima e dissolver o açúcar nos sumos.",
+        "Esfregar a borda de 4 copos altos com um gomo de lima e passá-la num pouco de sal.",
+        "Encher os copos de gelo, deitar 50 ml de tequila e o sumo adoçado, completar com água com gás e mexer."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Cortar a lima em rodelas e amassar levemente as folhas de hortelã entre os dedos.",
+        "Em 4 copos de pé grandes, pôr a hortelã, uma rodela de lima, 20 ml de xarope de flor de sabugueiro e gelo.",
+        "Deitar 125 ml de espumante por copo, completar com água com gás e mexer suavemente."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish coffee",
+      "steps": [
+        "Preparar 500 ml de café quente e bem forte com o café moído.",
+        "Bater as natas bem frias alguns segundos, só até engrossarem sem ficarem firmes.",
+        "Aquecer 4 copos de pé com água a ferver, dissolver em cada um 1 colher de chá de açúcar mascavado e 40 ml de whisky e juntar café quente até 2 cm da borda.",
+        "Deitar as natas sobre as costas de uma colher para flutuarem numa camada espessa e servir sem mexer."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "Sangria branca",
+      "steps": [
+        "Cortar os pêssegos e a maçã em cubos, o limão em rodelas e as uvas ao meio.",
+        "Pôr a fruta num jarro grande com o açúcar e o vinho branco, mexer e deixar macerar 2 horas no frio.",
+        "Na hora de servir, juntar a água com gás e o gelo e servir com fruta em cada copo."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Rum macerado com ananás e baunilha",
+      "steps": [
+        "Descascar o ananás, retirar o centro e cortar a polpa em palitos.",
+        "Pôr o ananás num frasco grande limpo com a vagem de baunilha aberta, o açúcar mascavado e a canela e cobrir com rum branco.",
+        "Fechar e deixar macerar pelo menos 1 mês ao abrigo da luz, virando o frasco de vez em quando.",
+        "Servir fresco em copinhos, com moderação."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Limoncello caseiro",
+      "steps": [
+        "Lavar os limões e tirar a casca fina com um descascador, sem a parte branca amarga.",
+        "Pôr as cascas num frasco com a vodka, fechar e deixar macerar 7 dias ao abrigo da luz.",
+        "Aquecer 500 ml de água com o açúcar 5 minutos até dissolver por completo e deixar arrefecer esta calda.",
+        "Coar a vodka aromatizada, misturá-la com a calda fria e engarrafar.",
+        "Guardar no congelador e servir muito frio em copinhos, com moderação."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Vinho de laranja caseiro",
+      "steps": [
+        "Lavar as laranjas e cortá-las em quartos com a casca.",
+        "Pô-las num frasco grande com o vinho branco, a vodka, o açúcar e a vagem de baunilha aberta, mexer, fechar e deixar macerar 1 mês em local fresco e escuro.",
+        "Coar, engarrafar e servir fresco como aperitivo, com moderação."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Mojito virgem",
+      "steps": [
+        "Em cada copo, pôr meia lima em gomos, 1 colher de chá de açúcar mascavado e algumas folhas de hortelã e esmagar suavemente.",
+        "Encher com gelo picado.",
+        "Completar com 200 ml de água com gás, mexer de baixo para cima e decorar com um raminho de hortelã."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Piña colada virgem",
+      "steps": [
+        "Descascar o ananás, retirar o centro e cortar a polpa em pedaços, guardando 4 gomos pequenos para decorar.",
+        "Triturar o ananás com o leite de coco, o sumo de laranja, o açúcar e o gelo até ficar liso e espumoso.",
+        "Deitar em copos altos e decorar com um gomo de ananás."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Espremer o limão e cortar o aipo em 4 palitos com as folhas.",
+        "Num jarro grande, misturar o sumo de tomate, o sumo de limão, o molho inglês, o sal e a pimenta.",
+        "Deitar sobre gelo em 4 copos altos e pôr um palito de aipo em cada um."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "Encher de gelo 4 copos altos e espremer a lima.",
+        "Deitar 150 ml de refrigerante de gengibre por copo e um pouco de sumo de lima.",
+        "Juntar devagar 15 ml de xarope de groselha, que desce ao fundo, e decorar com uma cereja."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Spritz virgem de citrinos",
+      "steps": [
+        "Espremer a toranja e cortar a laranja em rodelas.",
+        "Encher de gelo 4 copos de pé grandes e distribuir o sumo de laranja, o de toranja e o xarope de groselha.",
+        "Completar com a água tónica e a água com gás, mexer suavemente e decorar com uma rodela de laranja."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Mocktail de frutos vermelhos",
+      "steps": [
+        "Tirar o pé aos morangos e cortá-los em pedaços, depois espremer as limas.",
+        "Num jarro, esmagar grosseiramente os morangos, as framboesas e metade dos mirtilos com o açúcar e o sumo de lima.",
+        "Distribuir por 4 copos altos com algumas folhas de hortelã e gelo, completar com água com gás e juntar o resto dos mirtilos."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Limonada de hortelã e pepino",
+      "steps": [
+        "Espremer os limões e dissolver o açúcar no sumo.",
+        "Cortar metade do pepino em pedaços, triturá-lo com a hortelã e o sumo adoçado e coar.",
+        "Cortar o resto do pepino em rodelas finas.",
+        "Deitar a mistura num jarro com as rodelas de pepino e o gelo, completar com água com gás bem fria e servir."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "Chá gelado de pêssego",
+      "steps": [
+        "Pôr o chá preto em infusão 5 minutos em 1 litro de água quase a ferver, retirar o chá e dissolver o açúcar.",
+        "Descascar 2 pêssegos, triturá-los num puré liso e juntá-lo ao chá com o sumo do limão.",
+        "Deixar arrefecer e pôr 2 horas no frigorífico.",
+        "Servir com gelo e o último pêssego em fatias finas."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Água aromatizada de pepino, limão e hortelã",
+      "steps": [
+        "Cortar o pepino e o limão em rodelas finas e os morangos em quartos.",
+        "Pô-los num jarro grande com a hortelã, cobrir com 1,5 litros de água fresca e deixar em infusão 1 hora no frigorífico.",
+        "Servir com gelo e voltar a encher o jarro com água ao longo do dia."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Água tónica caseira de quina",
+      "steps": [
+        "Tirar a raspa do limão e da lima, espremer o sumo e cortar o capim-limão.",
+        "Levar a fervura branda 500 ml de água com a quina, o ácido cítrico, as raspas, os sumos e o capim-limão e cozer tapado 20 minutos em lume brando.",
+        "Deixar em infusão durante a noite, coar várias vezes por um filtro de café até ficar límpido e dissolver o açúcar.",
+        "Guardar este xarope no frigorífico e servir 1 parte de xarope para 4 de água com gás com gelo."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Cola caseira de citrinos e especiarias",
+      "steps": [
+        "Tirar a raspa da laranja, do limão e da lima e ralar o gengibre.",
+        "Levar a fervura branda 500 ml de água com as raspas, o gengibre, a canela, a noz moscada, o anis estrelado e o açúcar baunilhado e cozer 20 minutos em lume brando.",
+        "Juntar o açúcar mascavado e o ácido cítrico, cozer mais 5 minutos até obter um xarope escuro, coar e deixar arrefecer.",
+        "Guardar no frigorífico e servir 1 parte de xarope para 4 de água com gás com gelo."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Laranjada caseira com gás",
+      "steps": [
+        "Espremer todas as laranjas menos uma e o limão e dissolver o açúcar no sumo com a água de flor de laranjeira.",
+        "Cortar a última laranja em rodelas.",
+        "Deitar o sumo num jarro com as rodelas e o gelo, completar com água com gás bem fria e servir logo."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Batido verde de espinafre, kiwi e banana",
+      "steps": [
+        "Descascar os kiwis e as bananas, tirar o centro à maçã sem a descascar e espremer o limão.",
+        "Triturar os espinafres baby com a bebida de amêndoa até não restar nenhum pedaço de folha.",
+        "Juntar a fruta, o sumo de limão e o gelo, triturar de novo e servir logo."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "Galão gelado",
+      "steps": [
+        "Preparar 200 ml de café forte e dissolver nele o açúcar.",
+        "Encher de gelo 4 copos altos e deitar 150 ml de leite frio em cada um.",
+        "Deitar devagar o café sobre o leite para formar duas camadas e mexer na hora de beber."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Café dalgona",
+      "steps": [
+        "Numa taça, pôr o café solúvel, o açúcar e 4 colheres de sopa de água a ferver.",
+        "Bater com a batedeira elétrica 3 a 4 minutos até obter uma espuma espessa, clara e firme.",
+        "Encher 4 copos com gelo e leite frio.",
+        "Pôr a espuma de café sobre o leite com uma colher e mexer na hora de beber."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Xarope de orchata caseiro",
+      "steps": [
+        "Demolhar as amêndoas 2 horas em água fria e escorrê-las.",
+        "Triturar as amêndoas com 500 ml de água fresca, deixar repousar 30 minutos e coar num pano fino espremendo bem.",
+        "Aquecer este líquido branco com o açúcar 5 minutos em lume brando sem ferver, até dissolver.",
+        "Fora do lume, juntar a água de flor de laranjeira, engarrafar e guardar no frigorífico."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Kefir de água caseiro",
+      "steps": [
+        "Num frasco grande de vidro, dissolver o açúcar em 1,5 litros de água sem cloro e juntar os grãos de kefir, o limão às rodelas e os alperces secos.",
+        "Cobrir com um pano e deixar fermentar 48 horas à temperatura ambiente, até a fruta seca subir à superfície.",
+        "Coar para recuperar os grãos, espremer o limão na bebida, engarrafar em garrafas fechadas e deixar mais 24 horas para ganhar gás.",
+        "Pôr no frigorífico e abrir as garrafas com cuidado."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Pão com creme de cacau e avelã",
+      "steps": [
+        "Cortar a baguete em 4 pedaços e abrir cada um ao meio no sentido do comprimento.",
+        "Torrar ligeiramente o pão se o preferir estaladiço.",
+        "Barrar cada fatia com uma camada fina de creme de cacau e avelã e servir."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Tostas com manteiga e compota",
+      "steps": [
+        "Tirar a manteiga 10 minutos antes para se barrar com facilidade.",
+        "Barrar as tostas bem assentes numa tábua, sem carregar demasiado para não partirem.",
+        "Juntar uma colher de compota a cada uma e servir 3 tostas por pessoa."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Leite de morango caseiro",
+      "steps": [
+        "Lavar os morangos e retirar o pé.",
+        "Triturar os morangos com o açúcar e o açúcar baunilhado até obter um puré bem liso.",
+        "Juntar o leite frio e bater mais 30 segundos para fazer espuma.",
+        "Servir bem fresco, de imediato."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Sandes de fiambre e manteiga",
+      "steps": [
+        "Tirar a manteiga 15 minutos antes para ficar mole.",
+        "Cortar cada baguete em dois pedaços e abri-los ao comprido sem separar as metades.",
+        "Barrar generosamente a manteiga nas duas faces interiores.",
+        "Rechear com 2 fatias de fiambre dobradas, fechar e apertar ligeiramente."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Massa com manteiga e parmesão",
+      "steps": [
+        "Levar ao lume um tacho grande de água e salgar quando ferver.",
+        "Cozer a massa o tempo indicado na embalagem, mexendo de vez em quando.",
+        "Escorrer guardando uma pequena concha da água da cozedura.",
+        "Voltar a pôr a massa no tacho fora do lume com a manteiga aos pedaços e a água da cozedura e mexer até a manteiga a envolver.",
+        "Servir com o parmesão ralado e um pouco de pimenta."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Pipocas caseiras doces",
+      "steps": [
+        "Aquecer o óleo em lume médio num tacho grande de fundo espesso com 3 grãos de milho, até rebentarem.",
+        "Deitar o resto do milho numa só camada, tapar e abanar o tacho de vez em quando até os estalos ficarem 2 segundos espaçados.",
+        "Retirar do lume, polvilhar logo com açúcar, tapar e abanar para envolver bem.",
+        "Passar para uma taça, pondo de lado os grãos que não abriram."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Lanche de pão com chocolate",
+      "steps": [
+        "Cortar a baguete em 4 pedaços e abri-los ao comprido sem separar as metades.",
+        "Partir o chocolate em 4 barras de 25 g.",
+        "Meter uma barra de chocolate em cada pedaço de pão, apertar ligeiramente e servir."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Pequeno-almoço escocês completo",
+      "steps": [
+        "Cozer as batatas descascadas 20 minutos em água com sal, esmagá-las com a manteiga e incorporar a farinha até obter uma massa macia.",
+        "Estender a massa com 5 mm, cortá-la em triângulos e alourar estas panquecas de batata 3 minutos de cada lado numa frigideira sem gordura.",
+        "Alourar as salsichas 12 minutos em lume médio com um fio de óleo e juntar o bacon e as rodelas de morcela, 2 minutos de cada lado.",
+        "Aquecer 5 minutos o feijão escorrido no molho de tomate e saltear 5 minutos os cogumelos e os tomates cortados ao meio.",
+        "Estrelar os ovos, temperar com sal e pimenta e servir tudo bem quente com as panquecas de batata."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Pequeno-almoço irlandês completo",
+      "steps": [
+        "Alourar as salsichas 12 minutos em lume médio com um fio de óleo, virando-as muitas vezes.",
+        "Juntar as fatias de bacon e as rodelas de morcela, 2 a 3 minutos de cada lado, e manter quente.",
+        "Na mesma frigideira, saltear 5 minutos os cogumelos e os tomates cortados ao meio com metade da manteiga.",
+        "Aquecer 5 minutos o feijão escorrido no molho de tomate, torrar o pão e barrá-lo com manteiga.",
+        "Estrelar os ovos, temperar com sal e pimenta e servir com tudo o resto bem quente."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Morcela frita sobre pão torrado com ovo estrelado",
+      "steps": [
+        "Retirar a pele da morcela e cortá-la em rodelas de 1,5 cm.",
+        "Alourar as rodelas 3 minutos de cada lado em metade da manteiga, em lume médio, até ficarem estaladiças.",
+        "Saltear 3 minutos os tomates cortados ao meio e torrar o pão.",
+        "Estrelar os ovos no resto da manteiga, temperar e dispor a morcela e o ovo sobre o pão torrado, com os tomates."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Arenques fumados com manteiga de limão e pão torrado",
+      "steps": [
+        "Pré-aquecer o forno a 200 °C e dispor os arenques abertos, com a pele para baixo, num tabuleiro.",
+        "Espalhar metade da manteiga em pedacinhos, temperar com pimenta e levar ao forno 5 minutos.",
+        "Entretanto, torrar o pão e barrá-lo com o resto da manteiga.",
+        "Servir os arenques com o molho da cozedura, um gomo de limão, salsa picada e o pão torrado."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Ovos escalfados sobre pão torrado",
+      "steps": [
+        "Levar um tacho grande de água a fervura suave e juntar o vinagre, sem sal.",
+        "Partir cada ovo para uma chávena pequena e mexer a água com uma colher para criar um ligeiro remoinho.",
+        "Deslizar os ovos um a um para o centro e escalfá-los 3 minutos, até a clara firmar e a gema ficar mole.",
+        "Escorrer em papel absorvente, pousar sobre o pão torrado com manteiga, temperar e polvilhar com cebolinho."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Sumo de laranja espremido na hora",
+      "steps": [
+        "Rolar as laranjas na bancada pressionando para as amaciar e cortá-las ao meio.",
+        "Espremê-las no espremedor rodando bem para tirar toda a polpa.",
+        "Retirar as grainhas, deitar nos copos e beber logo para manter as vitaminas."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Sumo de maçã caseiro",
+      "steps": [
+        "Lavar as maçãs, tirar o pé e cortá-las em quartos sem descascar.",
+        "Passá-las na centrifugadora ou no extrator de sumo.",
+        "Juntar o sumo de meio limão para não escurecer, mexer e servir bem fresco."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Sumo de cenoura, laranja e gengibre",
+      "steps": [
+        "Descascar as cenouras e o gengibre e cortá-los em pedaços.",
+        "Descascar as laranjas a vivo e cortá-las em gomos.",
+        "Passar tudo na centrifugadora, mexer e servir logo, com gelo se quiser."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Sumo de toranja espremido",
+      "steps": [
+        "Cortar as toranjas ao meio.",
+        "Espremê-las no espremedor e coar as grainhas.",
+        "Juntar um pouco de mel a gosto, mexer e servir logo."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Sumo de uva caseiro",
+      "steps": [
+        "Lavar as uvas e tirá-las do cacho.",
+        "Passar os bagos no extrator, ou triturá-los e coar num passador fino pressionando com uma concha.",
+        "Juntar umas gotas de limão, mexer e servir bem fresco."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Sumo de tomate caseiro",
+      "steps": [
+        "Cortar os tomates em quartos e o aipo em pedaços.",
+        "Cozê-los tapados em lume brando 15 minutos, mexendo de vez em quando.",
+        "Passar pelo passe-vite ou por um passador fino para retirar peles e sementes.",
+        "Temperar com o sumo do limão, sal e pimenta, deixar arrefecer e servir bem fresco."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Sumo de ananás fresco",
+      "steps": [
+        "Descascar os ananases, retirar o centro duro e cortar a polpa em pedaços.",
+        "Passar os pedaços na centrifugadora ou triturar e coar.",
+        "Juntar o sumo da lima, mexer e servir fresco com uma folha de hortelã."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Sumo multivitamínico caseiro",
+      "steps": [
+        "Espremer as laranjas e o limão.",
+        "Descascar a manga, o ananás, os kiwis e as bananas e cortá-los em pedaços.",
+        "Triturar a fruta com o sumo de citrinos até ficar liso.",
+        "Coar se o preferir mais fluido e servir logo bem fresco."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Sumo verde de maçã, pepino e espinafre",
+      "steps": [
+        "Lavar as maçãs, o pepino, os espinafres e o aipo.",
+        "Cortar as maçãs em quartos, o pepino e o aipo em pedaços e descascar o gengibre.",
+        "Passar tudo no extrator alternando folhas e fruta.",
+        "Juntar o sumo de limão, mexer e beber logo."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Cappuccino caseiro",
+      "steps": [
+        "Preparar 4 cafés curtos com o café moído, na cafeteira italiana ou na máquina.",
+        "Aquecer o leite sem ferver e espumá-lo com uma vara, um espumador ou agitando num frasco fechado até duplicar de volume.",
+        "Deitar o café nas chávenas, juntar um terço de leite quente e depois um terço de espuma.",
+        "Polvilhar com cacau e servir logo."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Kombucha caseira de chá preto",
+      "steps": [
+        "Deixar o chá em infusão 10 minutos em 1 litro de água a ferver, retirá-lo e dissolver o açúcar.",
+        "Deixar arrefecer completamente e deitar num frasco grande de vidro limpo com a mãe de kombucha e o seu líquido.",
+        "Tapar com um pano preso com um elástico e deixar fermentar 7 dias à temperatura ambiente, ao abrigo da luz.",
+        "Provar: deve ficar ligeiramente ácida. Retirar a mãe, coar e engarrafar no frio."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Leite dourado de curcuma",
+      "steps": [
+        "Descascar e ralar finamente o gengibre.",
+        "Aquecer o leite com a curcuma, o gengibre, a canela e uma pitada de pimenta 5 minutos em lume brando sem ferver, mexendo com a vara.",
+        "Coar, adoçar com o mel e servir bem quente."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Eggnog com rum",
+      "steps": [
+        "Bater as gemas com o açúcar até esbranquiçarem.",
+        "Aquecer o leite, as natas, a canela e metade da noz-moscada sem ferver e deitar aos poucos sobre as gemas, batendo.",
+        "Levar tudo de novo a lume brando 8 minutos, mexendo, até o creme cobrir a colher, sem nunca ferver.",
+        "Fora do lume, juntar o rum, deixar arrefecer e guardar no frio pelo menos 2 horas.",
+        "Servir em copos polvilhado com o resto da noz-moscada."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "Em cada copo, pôr meia lima em gomos, 1 colher de chá de açúcar mascavado e algumas folhas de hortelã e esmagar suavemente.",
+        "Encher com gelo picado e deitar 50 ml de rum.",
+        "Completar com água com gás, mexer de baixo para cima e decorar com um raminho de hortelã."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña colada",
+      "steps": [
+        "Descascar o ananás, retirar o centro e cortar a polpa em pedaços, guardando 4 gomos pequenos para decorar.",
+        "Triturar o ananás com o leite de coco, o rum, o açúcar e o gelo até ficar liso e espumoso.",
+        "Deitar em copos altos e decorar com um gomo de ananás."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caipirinha",
+      "steps": [
+        "Cortar cada lima em 8 pedaços e pôr uma lima por copo baixo com 2 colheres de chá de açúcar mascavado.",
+        "Esmagar com força para libertar o sumo e dissolver o açúcar.",
+        "Encher com gelo picado, deitar 60 ml de cachaça por copo e mexer."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daiquiri",
+      "steps": [
+        "Espremer as limas e dissolver o açúcar no sumo.",
+        "Deitar o sumo adoçado e o rum num shaker cheio de gelo e agitar com força 15 segundos.",
+        "Coar para copos de cocktail bem frios e servir logo."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Espremer as limas e tirar 4 tiras finas de casca.",
+        "Deitar a vodka, o licor de laranja, o sumo de arando e o sumo de lima num shaker com gelo e agitar 15 segundos.",
+        "Coar para copos de cocktail gelados e decorar com uma tira de casca de lima."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "Encher 4 copos de pé grandes com gelo e cortar a laranja em rodelas.",
+        "Deitar em cada copo 90 ml de espumante, depois 60 ml de bitter vermelho e completar com um pouco de água com gás.",
+        "Mexer delicadamente e decorar com uma rodela de laranja."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "Encher 4 copos baixos com cubos de gelo grandes e tirar 4 tiras largas de casca de laranja.",
+        "Deitar em cada copo 30 ml de gin, 30 ml de vermute tinto e 30 ml de bitter vermelho.",
+        "Mexer 20 segundos, espremer uma tira de casca de laranja sobre o copo e deixá-la cair dentro."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "Encher 4 copos com gelo e cortar a laranja em meias rodelas.",
+        "Deitar em cada copo 30 ml de bitter vermelho e 30 ml de vermute tinto.",
+        "Completar com 60 ml de água com gás, mexer suavemente e juntar meia rodela de laranja."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Descascar e descaroçar os pêssegos e triturar a polpa com o açúcar até um puré muito liso.",
+        "Distribuir o puré por 4 flûtes bem frias, cerca de 60 ml por copo.",
+        "Deitar devagar o espumante gelado mexendo com uma colher e servir logo."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Espremer as laranjas e coar o sumo para retirar a polpa.",
+        "Deitar 75 ml de sumo de laranja bem frio em cada uma das 4 flûtes.",
+        "Completar devagar com o espumante gelado e servir logo."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "Kir de vinho branco",
+      "steps": [
+        "Refrescar bem o vinho branco seco e 4 copos de vinho.",
+        "Deitar 20 ml de licor de cassis no fundo de cada copo.",
+        "Completar com 150 ml de vinho branco fresco e servir sem mexer, como aperitivo."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Sangria de vinho tinto",
+      "steps": [
+        "Cortar a laranja e o limão em rodelas e a maçã em cubinhos.",
+        "Pô-los num jarro grande com o açúcar, a canela, o licor de laranja e o vinho tinto, mexer e deixar macerar 2 horas no frio.",
+        "Na hora de servir, juntar a água com gás e o gelo e servir com alguma fruta em cada copo."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti punch",
+      "steps": [
+        "Cortar as limas em rodelas grossas, pôr uma em cada copo pequeno e espremê-la levemente.",
+        "Juntar 1 colher de chá de açúcar mascavado por copo e mexer bem para dissolver no sumo.",
+        "Deitar 50 ml de rum agrícola branco, mexer e servir sem gelo, para beber devagar."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow mule",
+      "steps": [
+        "Encher de gelo 4 canecas de metal ou copos e espremer as limas, guardando 4 gomos.",
+        "Deitar em cada caneca 50 ml de vodka e o sumo de lima.",
+        "Completar com 120 ml de refrigerante de gengibre, mexer e decorar com um gomo de lima e hortelã."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin tónico",
+      "steps": [
+        "Encher de gelo 4 copos balão grandes e cortar a lima em rodelas.",
+        "Deitar 50 ml de gin por copo e juntar uma rodela de lima.",
+        "Completar com 150 ml de água tónica bem fria deitada por uma colher e mexer só uma vez."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba libre",
+      "steps": [
+        "Cortar as limas em gomos, espremer 2 em cada copo alto e deixá-los dentro.",
+        "Encher os copos de gelo e deitar 50 ml de rum em cada um.",
+        "Completar com 150 ml de refrigerante de cola frio, mexer suavemente e servir."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila sunrise",
+      "steps": [
+        "Encher de gelo 4 copos altos e deitar 50 ml de tequila em cada um.",
+        "Juntar 125 ml de sumo de laranja por copo e mexer.",
+        "Deitar devagar 15 ml de xarope de groselha pela parede do copo para descer ao fundo e criar um degradê, e decorar com uma rodela de laranja."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the beach",
+      "steps": [
+        "Encher de gelo um shaker e 4 copos altos.",
+        "Deitar no shaker a vodka, o licor de pêssego, o sumo de laranja e o de arando e agitar 10 segundos.",
+        "Distribuir pelos copos e decorar com um pedaço de laranja."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Tripa de carneiro (para merguez)",
     "cornichon-frais": "Pepininhos frescos para conserva",
     "levain": "Fermento natural",
-    "psyllium": "Psyllium em pó"
+    "psyllium": "Psyllium em pó",
+    "vodka": "Vodka",
+    "gin": "Gin",
+    "tequila": "Tequila",
+    "whisky": "Uísque",
+    "cachaca": "Cachaça",
+    "pisco": "Pisco",
+    "bitter-rouge": "Bitter vermelho italiano",
+    "vermouth-rouge": "Vermute tinto",
+    "vin-petillant": "Vinho espumante bruto",
+    "liqueur-orange": "Licor de laranja (triple sec)",
+    "curacao-bleu": "Licor de curaçau azul",
+    "creme-cassis": "Licor de groselha-preta",
+    "liqueur-cafe": "Licor de café",
+    "liqueur-peche": "Licor de pêssego",
+    "bitters-aromatiques": "Bitter aromático",
+    "sirop-grenadine": "Xarope de groselha (grenadine)",
+    "sirop-orgeat": "Xarope de amêndoa (orgeat)",
+    "sirop-sureau": "Xarope de flor de sabugueiro",
+    "ginger-beer": "Refrigerante forte de gengibre",
+    "tonic": "Água tónica",
+    "cola": "Refrigerante de cola",
+    "jus-canneberge": "Sumo de arando vermelho",
+    "jus-tomate": "Sumo de tomate",
+    "sauce-worcestershire": "Molho inglês (Worcestershire)",
+    "cereales": "Cereais de pequeno-almoço (flocos de milho)",
+    "biscotte": "Tosta",
+    "mais-popcorn": "Milho de pipoca",
+    "hareng-fume": "Arenque fumado (kipper)",
+    "mere-kombucha": "Mãe de kombucha com o líquido",
+    "grains-kefir-fruits": "Grãos de kefir de água",
+    "ecorce-quinquina": "Casca de quina em pó"
   }
 }

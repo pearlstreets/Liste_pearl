@@ -5159,6 +5159,683 @@
         "Fermer aussitôt les bocaux, les stériliser 10 minutes dans l'eau bouillante, puis les laisser refroidir.",
         "Attendre 3 semaines avant de déguster, puis conserver au frais après ouverture."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Bol de céréales au lait et à la banane",
+      "steps": [
+        "Verser 40 g de céréales dans chaque bol.",
+        "Couper la banane en rondelles et les répartir sur les céréales.",
+        "Verser le lait froid juste avant de manger, pour garder le croquant."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Bol de muesli maison au yaourt et au miel",
+      "steps": [
+        "Concasser grossièrement les noisettes et les amandes, couper les abricots secs en petits dés.",
+        "Mélanger les flocons d'avoine avec les fruits secs concassés, les raisins secs et les abricots.",
+        "Râper la pomme avec sa peau, la mêler au muesli et répartir dans 4 bols.",
+        "Ajouter un yaourt dans chaque bol, arroser de miel et attendre 5 minutes que les flocons s'attendrissent."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Café filtre",
+      "steps": [
+        "Faire chauffer 750 ml d'eau jusqu'aux premiers frémissements, sans la laisser bouillir.",
+        "Poser un filtre en papier dans le porte-filtre, le rincer à l'eau chaude puis y verser le café moulu.",
+        "Verser un peu d'eau pour mouiller la mouture, attendre 30 secondes, puis verser le reste lentement en cercles.",
+        "Servir aussitôt, sucré selon le goût."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème",
+      "steps": [
+        "Préparer 4 cafés serrés de 40 ml à la machine à expresso ou à la cafetière italienne.",
+        "Faire chauffer le lait sans le laisser bouillir, puis le fouetter vivement pour le rendre mousseux.",
+        "Verser le café dans de grandes tasses, compléter avec le lait chaud et finir par un peu de mousse.",
+        "Sucrer selon le goût."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Café latte",
+      "steps": [
+        "Préparer 4 expressos de 30 ml.",
+        "Chauffer le lait jusqu'à ce qu'il soit bien chaud sans bouillir, puis le faire mousser légèrement pour obtenir une mousse fine et brillante.",
+        "Verser chaque expresso dans un grand verre, ajouter le lait chaud en retenant la mousse avec une cuillère, puis déposer une fine couche de mousse.",
+        "Sucrer selon le goût."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island iced tea",
+      "steps": [
+        "Presser les citrons et dissoudre le sucre dans le jus.",
+        "Verser dans un shaker rempli de glaçons la vodka, le gin, le rhum, la tequila, la liqueur d'orange et le jus de citron sucré, puis secouer 10 secondes.",
+        "Filtrer dans 4 grands verres pleins de glaçons.",
+        "Compléter chaque verre avec 50 ml de cola pour lui donner sa couleur de thé et décorer d'une rondelle de citron."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Presser le citron et couper le céleri en 4 bâtonnets avec leurs feuilles.",
+        "Dans un grand pichet, mélanger le jus de tomate, la vodka, le jus de citron, la sauce Worcestershire, le sel et le poivre.",
+        "Verser sur des glaçons dans 4 grands verres et planter un bâtonnet de céleri dans chacun."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old fashioned",
+      "steps": [
+        "Dans chaque verre bas, mettre 1 cuillère de sucre roux, quelques gouttes d'amers aromatiques et une cuillère d'eau, puis remuer jusqu'à dissolution.",
+        "Ajouter 2 gros glaçons et 60 ml de whisky, et remuer 20 secondes.",
+        "Presser un large zeste d'orange au-dessus du verre et le déposer dedans."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso martini",
+      "steps": [
+        "Préparer 160 ml de café expresso bien serré avec le café moulu, y dissoudre le sucre et laisser tiédir.",
+        "Verser le café, la vodka et la liqueur de café dans un shaker rempli de glaçons.",
+        "Secouer très énergiquement 20 secondes pour obtenir une belle mousse.",
+        "Filtrer dans 4 verres à cocktail glacés et servir aussitôt."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue lagoon",
+      "steps": [
+        "Presser les citrons et dissoudre le sucre dans le jus pour faire une citronnade concentrée.",
+        "Remplir 4 grands verres de glaçons et verser dans chacun 40 ml de vodka et 20 ml de curaçao bleu.",
+        "Ajouter la citronnade, compléter d'eau gazeuse, mélanger et décorer d'une rondelle de citron."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai tai",
+      "steps": [
+        "Presser les citrons verts.",
+        "Verser le rhum, la liqueur d'orange, le sirop d'orgeat et le jus de citron vert dans un shaker rempli de glaçons, puis secouer 15 secondes.",
+        "Filtrer dans 4 verres bas remplis de glace pilée et décorer d'une branche de menthe et d'une écorce de citron vert."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Presser les citrons verts et le pamplemousse.",
+        "Verser le rhum, les jus d'agrumes, le jus d'orange, le sirop de grenadine et la cannelle dans un shaker rempli de glaçons, puis secouer 15 secondes.",
+        "Filtrer dans 4 grands verres remplis de glace pilée et décorer d'une feuille de menthe ou d'un quartier d'orange."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco sour",
+      "steps": [
+        "Presser les citrons verts, y dissoudre le sucre et séparer les blancs des jaunes, en gardant les blancs.",
+        "Verser le pisco, le jus sucré et les blancs dans un shaker sans glace et secouer 15 secondes pour faire mousser.",
+        "Ajouter les glaçons et secouer encore 15 secondes.",
+        "Filtrer dans 4 verres et déposer quelques gouttes d'amers aromatiques sur la mousse."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Presser les pamplemousses et le citron vert, puis dissoudre le sucre dans les jus.",
+        "Frotter le bord de 4 grands verres avec un quartier de citron vert et le tremper dans un peu de sel.",
+        "Remplir les verres de glaçons, verser 50 ml de tequila et le jus sucré, puis compléter d'eau gazeuse et mélanger."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Couper le citron vert en rondelles et froisser légèrement les feuilles de menthe entre les doigts.",
+        "Dans 4 grands verres à pied, mettre la menthe, une rondelle de citron vert, 20 ml de sirop de sureau et des glaçons.",
+        "Verser 125 ml de vin effervescent par verre, compléter d'eau gazeuse et mélanger doucement."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish coffee",
+      "steps": [
+        "Préparer 500 ml de café chaud et bien corsé avec le café moulu.",
+        "Fouetter la crème liquide bien froide quelques secondes, juste pour qu'elle épaississe sans devenir ferme.",
+        "Ébouillanter 4 verres à pied, y dissoudre 1 cuillère de sucre roux et 40 ml de whisky, puis ajouter le café chaud jusqu'à 2 cm du bord.",
+        "Faire couler la crème sur le dos d'une cuillère pour qu'elle flotte en couche épaisse, et servir sans mélanger."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "Sangria blanche",
+      "steps": [
+        "Couper les pêches et la pomme en dés, le citron en rondelles et les grains de raisin en deux.",
+        "Mettre les fruits dans une grande carafe avec le sucre et le vin blanc, mélanger et laisser macérer 2 heures au frais.",
+        "Au moment de servir, ajouter l'eau gazeuse et les glaçons, puis servir avec des fruits dans chaque verre."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Rhum arrangé ananas vanille",
+      "steps": [
+        "Éplucher l'ananas, retirer le cœur et couper la chair en bâtonnets.",
+        "Mettre l'ananas dans un grand bocal propre avec la gousse de vanille fendue, le sucre roux et la cannelle, puis couvrir de rhum blanc.",
+        "Fermer et laisser macérer au moins 1 mois à l'abri de la lumière, en retournant le bocal de temps en temps.",
+        "Servir frais en petits verres, avec modération."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Limoncello maison",
+      "steps": [
+        "Laver les citrons et prélever finement leur zeste au couteau économe, sans la peau blanche amère.",
+        "Mettre les zestes dans un bocal avec la vodka, fermer et laisser macérer 7 jours à l'abri de la lumière.",
+        "Chauffer 500 ml d'eau avec le sucre 5 minutes jusqu'à dissolution complète, puis laisser refroidir ce sirop.",
+        "Filtrer la vodka parfumée, la mélanger au sirop froid et mettre en bouteille.",
+        "Garder au congélateur et servir très froid en petits verres, avec modération."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Vin d'orange maison",
+      "steps": [
+        "Laver les oranges et les couper en quartiers avec la peau.",
+        "Les mettre dans un grand bocal avec le vin blanc, la vodka, le sucre et la gousse de vanille fendue, mélanger, fermer et laisser macérer 1 mois au frais et à l'abri de la lumière.",
+        "Filtrer, mettre en bouteilles et servir frais à l'apéritif, avec modération."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Virgin mojito",
+      "steps": [
+        "Dans chaque verre, mettre un demi citron vert en quartiers, 1 cuillère de sucre roux et quelques feuilles de menthe, puis écraser doucement au pilon.",
+        "Remplir de glaçons pilés.",
+        "Compléter avec 200 ml d'eau gazeuse, mélanger de bas en haut et décorer d'une branche de menthe."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Virgin piña colada",
+      "steps": [
+        "Éplucher l'ananas, retirer le cœur et couper la chair en morceaux, en gardant 4 petits quartiers pour le décor.",
+        "Mixer l'ananas avec le lait de coco, le jus d'orange, le sucre et les glaçons jusqu'à obtenir une boisson lisse et mousseuse.",
+        "Verser dans de grands verres et décorer d'un quartier d'ananas."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Presser le citron et couper le céleri en 4 bâtonnets avec leurs feuilles.",
+        "Dans un grand pichet, mélanger le jus de tomate, le jus de citron, la sauce Worcestershire, le sel et le poivre.",
+        "Verser sur des glaçons dans 4 grands verres et planter un bâtonnet de céleri dans chacun."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "Remplir 4 grands verres de glaçons et presser le citron vert.",
+        "Verser 150 ml de soda au gingembre par verre et un trait de jus de citron vert.",
+        "Ajouter doucement 15 ml de sirop de grenadine, qui descend au fond, et décorer d'une cerise."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Spritz virgin aux agrumes",
+      "steps": [
+        "Presser le pamplemousse et couper l'orange en rondelles.",
+        "Remplir 4 grands verres à pied de glaçons et y répartir le jus d'orange, le jus de pamplemousse et le sirop de grenadine.",
+        "Compléter avec l'eau tonique et l'eau gazeuse, mélanger doucement et décorer d'une rondelle d'orange."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Mocktail aux fruits rouges",
+      "steps": [
+        "Équeuter les fraises et les couper en morceaux, puis presser les citrons verts.",
+        "Dans un pichet, écraser grossièrement les fraises, les framboises et la moitié des myrtilles avec le sucre et le jus de citron vert.",
+        "Répartir dans 4 grands verres avec quelques feuilles de menthe et des glaçons, compléter d'eau gazeuse et ajouter le reste des myrtilles."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Limonade menthe concombre",
+      "steps": [
+        "Presser les citrons et dissoudre le sucre dans le jus.",
+        "Couper la moitié du concombre en morceaux et le mixer avec la menthe et le jus sucré, puis filtrer.",
+        "Couper le reste du concombre en fines rondelles.",
+        "Verser le mélange dans une carafe avec les rondelles de concombre et les glaçons, compléter d'eau gazeuse bien froide et servir."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "Thé glacé à la pêche",
+      "steps": [
+        "Faire infuser le thé noir 5 minutes dans 1 litre d'eau frémissante, puis retirer le thé et dissoudre le sucre.",
+        "Peler 2 pêches, les mixer en purée lisse et l'ajouter au thé avec le jus du citron.",
+        "Laisser refroidir puis placer 2 heures au réfrigérateur.",
+        "Servir sur des glaçons avec la dernière pêche coupée en fines tranches."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Eau infusée concombre, citron et menthe",
+      "steps": [
+        "Couper le concombre et le citron en fines rondelles et les fraises en quatre.",
+        "Les mettre dans une grande carafe avec la menthe, couvrir d'1,5 litre d'eau fraîche et laisser infuser 1 heure au réfrigérateur.",
+        "Servir avec des glaçons et resservir la carafe en rajoutant de l'eau dans la journée."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Tonic maison au quinquina",
+      "steps": [
+        "Prélever le zeste du citron et du citron vert, presser leur jus et émincer la citronnelle.",
+        "Porter à frémissement 500 ml d'eau avec le quinquina, l'acide citrique, les zestes, les jus et la citronnelle, puis cuire doucement 20 minutes à couvert.",
+        "Laisser infuser une nuit, filtrer plusieurs fois à travers un filtre à café jusqu'à ce que le liquide soit clair, puis dissoudre le sucre.",
+        "Garder ce sirop au réfrigérateur et servir 1 volume de sirop pour 4 volumes d'eau gazeuse sur glaçons."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Cola maison aux agrumes et épices",
+      "steps": [
+        "Prélever les zestes de l'orange, du citron et du citron vert, et râper le gingembre.",
+        "Porter à frémissement 500 ml d'eau avec les zestes, le gingembre, la cannelle, la muscade, la badiane et le sucre vanillé, puis cuire doucement 20 minutes.",
+        "Ajouter le sucre roux et l'acide citrique, cuire encore 5 minutes jusqu'à un sirop brun, puis filtrer et laisser refroidir.",
+        "Garder au réfrigérateur et servir 1 volume de sirop pour 4 volumes d'eau gazeuse sur glaçons."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Orangeade maison pétillante",
+      "steps": [
+        "Presser toutes les oranges sauf une et le citron, puis dissoudre le sucre dans le jus avec l'eau de fleur d'oranger.",
+        "Couper la dernière orange en rondelles.",
+        "Verser le jus dans une carafe avec les rondelles et les glaçons, compléter d'eau gazeuse bien froide et servir aussitôt."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Smoothie vert épinard, kiwi et banane",
+      "steps": [
+        "Éplucher les kiwis et les bananes, épépiner la pomme sans la peler et presser le citron.",
+        "Mixer les jeunes pousses d'épinard avec la boisson d'amande jusqu'à ce qu'il ne reste aucun morceau de feuille.",
+        "Ajouter les fruits, le jus de citron et les glaçons, mixer de nouveau et servir aussitôt."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "Iced latte",
+      "steps": [
+        "Préparer 200 ml de café serré et y dissoudre le sucre.",
+        "Remplir 4 grands verres de glaçons et verser 150 ml de lait froid dans chacun.",
+        "Verser doucement le café sur le lait pour former deux couches, puis mélanger au moment de boire."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Café dalgona",
+      "steps": [
+        "Dans un saladier, mettre le café soluble, le sucre et 4 cuillères à soupe d'eau bouillante.",
+        "Fouetter au batteur électrique 3 à 4 minutes jusqu'à obtenir une mousse épaisse, claire et ferme.",
+        "Remplir 4 verres de glaçons et de lait froid.",
+        "Déposer la mousse de café sur le lait à la cuillère et mélanger au moment de boire."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Sirop d'orgeat maison",
+      "steps": [
+        "Faire tremper les amandes 2 heures dans de l'eau froide, puis les égoutter.",
+        "Mixer les amandes avec 500 ml d'eau fraîche, laisser reposer 30 minutes et filtrer dans un linge fin en pressant bien.",
+        "Chauffer ce liquide blanc avec le sucre 5 minutes à feu doux sans bouillir, jusqu'à dissolution.",
+        "Hors du feu, ajouter l'eau de fleur d'oranger, mettre en bouteille et garder au réfrigérateur."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Kéfir de fruits maison",
+      "steps": [
+        "Dans un grand bocal en verre, dissoudre le sucre dans 1,5 litre d'eau non chlorée, puis ajouter les grains de kéfir, le citron coupé en rondelles et les abricots secs.",
+        "Couvrir d'un linge et laisser fermenter 48 heures à température ambiante, jusqu'à ce que les fruits secs remontent à la surface.",
+        "Filtrer pour récupérer les grains, presser le citron dans la boisson, mettre en bouteilles fermées et laisser 24 heures de plus pour la rendre pétillante.",
+        "Placer au réfrigérateur et ouvrir les bouteilles doucement."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Tartines de pâte à tartiner",
+      "steps": [
+        "Couper la baguette en 4 tronçons, puis ouvrir chacun en deux dans la longueur.",
+        "Faire griller légèrement les tartines si on les aime croustillantes.",
+        "Étaler une fine couche de pâte à tartiner sur chaque tartine et servir."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Biscottes beurrées à la confiture",
+      "steps": [
+        "Sortir le beurre 10 minutes à l'avance pour qu'il soit facile à étaler.",
+        "Beurrer les biscottes posées bien à plat sur une planche, sans appuyer trop fort pour ne pas les casser.",
+        "Ajouter une cuillerée de confiture sur chacune et servir 3 biscottes par personne."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Lait à la fraise maison",
+      "steps": [
+        "Laver et équeuter les fraises.",
+        "Mixer les fraises avec le sucre et le sucre vanillé jusqu'à obtenir une purée bien lisse.",
+        "Ajouter le lait froid et mixer encore 30 secondes pour le faire mousser.",
+        "Servir bien frais, aussitôt."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Sandwich jambon-beurre",
+      "steps": [
+        "Sortir le beurre 15 minutes à l'avance pour qu'il soit mou.",
+        "Couper chaque baguette en deux tronçons, puis les ouvrir dans la longueur sans séparer les deux moitiés.",
+        "Étaler généreusement le beurre sur les deux faces intérieures.",
+        "Garnir de 2 tranches de jambon pliées, refermer et serrer légèrement."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Pâtes au beurre et au parmesan",
+      "steps": [
+        "Porter à ébullition une grande casserole d'eau et la saler.",
+        "Cuire les pâtes le temps indiqué sur le paquet, en remuant de temps en temps.",
+        "Égoutter en gardant une petite louche d'eau de cuisson.",
+        "Remettre les pâtes dans la casserole hors du feu avec le beurre en morceaux et l'eau de cuisson, puis mélanger jusqu'à ce que le beurre les enrobe.",
+        "Servir avec le parmesan râpé et un tour de poivre."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Popcorn maison au sucre",
+      "steps": [
+        "Chauffer l'huile à feu moyen dans une grande casserole à fond épais avec 3 grains de maïs, jusqu'à ce qu'ils éclatent.",
+        "Verser le reste du maïs en une seule couche, couvrir et secouer la casserole de temps en temps jusqu'à ce que les éclatements s'espacent de 2 secondes.",
+        "Retirer du feu, saupoudrer aussitôt de sucre, couvrir et secouer pour bien enrober.",
+        "Verser dans un saladier en écartant les grains non éclatés."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Pain et barre de chocolat du goûter",
+      "steps": [
+        "Couper la baguette en 4 tronçons et les ouvrir dans la longueur sans séparer les deux moitiés.",
+        "Casser le chocolat en 4 barres de 25 g.",
+        "Glisser une barre de chocolat dans chaque morceau de pain, serrer légèrement et servir."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Petit-déjeuner écossais complet",
+      "steps": [
+        "Cuire les pommes de terre épluchées 20 minutes à l'eau salée, les écraser avec le beurre, puis incorporer la farine pour obtenir une pâte souple.",
+        "Étaler la pâte sur 5 mm, la couper en triangles et dorer ces galettes de pommes de terre 3 minutes par face dans une poêle à sec.",
+        "Dorer les saucisses 12 minutes à feu moyen dans un peu d'huile, puis ajouter le bacon et les tranches de boudin noir, 2 minutes par face.",
+        "Réchauffer 5 minutes les haricots égouttés dans le coulis de tomate, et poêler 5 minutes les champignons et les tomates coupées en deux.",
+        "Cuire les œufs au plat, saler, poivrer et servir le tout bien chaud avec les galettes de pommes de terre."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Petit-déjeuner irlandais complet",
+      "steps": [
+        "Dorer les saucisses 12 minutes à feu moyen dans un peu d'huile en les retournant souvent.",
+        "Ajouter les tranches de bacon et les rondelles de boudin noir, 2 à 3 minutes par face, puis garder au chaud.",
+        "Dans la même poêle, faire revenir 5 minutes les champignons et les tomates coupées en deux avec la moitié du beurre.",
+        "Réchauffer 5 minutes les haricots égouttés dans le coulis de tomate et faire griller les tranches de pain, puis les beurrer.",
+        "Cuire les œufs au plat, saler, poivrer et servir avec tout le reste bien chaud."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Black pudding poêlé sur pain grillé et œuf au plat",
+      "steps": [
+        "Retirer la peau du boudin noir et le couper en tranches de 1,5 cm.",
+        "Dorer les tranches 3 minutes par face dans la moitié du beurre, à feu moyen, jusqu'à ce qu'elles soient croustillantes.",
+        "Poêler 3 minutes les tomates coupées en deux et faire griller le pain.",
+        "Cuire les œufs au plat dans le reste du beurre, saler, poivrer et dresser le boudin et l'œuf sur le pain grillé, avec les tomates."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Kippers au beurre citronné et pain grillé",
+      "steps": [
+        "Préchauffer le four à 200 °C et poser les harengs fumés ouverts, peau dessous, sur une plaque.",
+        "Parsemer de la moitié du beurre en noisettes, poivrer et enfourner 5 minutes.",
+        "Pendant ce temps, faire griller le pain et le beurrer avec le reste du beurre.",
+        "Servir les harengs arrosés de leur jus de cuisson, avec un quartier de citron, le persil ciselé et le pain grillé."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Œufs pochés sur pain grillé",
+      "steps": [
+        "Porter une grande casserole d'eau à frémissement et ajouter le vinaigre, sans saler.",
+        "Casser chaque œuf dans une petite tasse et créer un léger tourbillon dans l'eau avec une cuillère.",
+        "Glisser les œufs un à un au centre et les pocher 3 minutes, jusqu'à ce que le blanc soit pris et le jaune coulant.",
+        "Les égoutter sur du papier absorbant, les poser sur le pain grillé et beurré, saler, poivrer et parsemer de ciboulette."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Jus d'orange pressé",
+      "steps": [
+        "Rouler les oranges sur le plan de travail en appuyant pour les attendrir, puis les couper en deux.",
+        "Les presser au presse-agrumes en tournant bien pour extraire toute la pulpe.",
+        "Retirer les pépins, verser dans des verres et boire aussitôt pour garder les vitamines."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Jus de pomme maison",
+      "steps": [
+        "Laver les pommes, retirer la queue et les couper en quartiers sans les éplucher.",
+        "Les passer à la centrifugeuse ou à l'extracteur de jus.",
+        "Ajouter le jus d'un demi-citron pour éviter qu'il noircisse, mélanger et servir bien frais."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Jus de carotte, orange et gingembre",
+      "steps": [
+        "Éplucher les carottes et le gingembre, puis les couper en morceaux.",
+        "Peler les oranges à vif et les couper en quartiers.",
+        "Passer le tout à la centrifugeuse, mélanger et servir aussitôt sur quelques glaçons si on le souhaite."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Jus de pamplemousse pressé",
+      "steps": [
+        "Couper les pamplemousses en deux.",
+        "Les presser au presse-agrumes et filtrer les pépins.",
+        "Ajouter un peu de miel selon le goût, mélanger et servir aussitôt."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Jus de raisin maison",
+      "steps": [
+        "Rincer le raisin et l'égrapper.",
+        "Passer les grains à l'extracteur de jus, ou les mixer puis filtrer dans un chinois en pressant avec une louche.",
+        "Ajouter quelques gouttes de citron, mélanger et servir bien frais."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Jus de tomate maison",
+      "steps": [
+        "Couper les tomates en quartiers et le céleri en tronçons.",
+        "Les faire cuire 15 minutes à couvert et à feu doux, en remuant de temps en temps.",
+        "Passer au moulin à légumes ou au chinois pour retirer peaux et pépins.",
+        "Assaisonner avec le jus du citron, le sel et le poivre, laisser refroidir et servir très frais."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Jus d'ananas frais",
+      "steps": [
+        "Éplucher les ananas, retirer le cœur dur et couper la chair en morceaux.",
+        "Passer les morceaux à la centrifugeuse ou les mixer puis filtrer.",
+        "Ajouter le jus du citron vert, mélanger et servir frais avec une feuille de menthe."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Jus multivitaminé maison",
+      "steps": [
+        "Presser les oranges et le citron.",
+        "Éplucher la mangue, l'ananas, les kiwis et les bananes, puis les couper en morceaux.",
+        "Mixer les fruits avec le jus d'agrumes jusqu'à obtenir un jus lisse.",
+        "Filtrer si on le préfère plus fluide et servir aussitôt bien frais."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Jus vert pomme, concombre et épinard",
+      "steps": [
+        "Laver les pommes, le concombre, les épinards et le céleri.",
+        "Couper les pommes en quartiers, le concombre et le céleri en tronçons, et éplucher le gingembre.",
+        "Passer le tout à l'extracteur de jus en alternant feuilles et fruits.",
+        "Ajouter le jus du citron, mélanger et boire aussitôt."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Cappuccino maison",
+      "steps": [
+        "Préparer 4 cafés serrés avec le café moulu, à la cafetière italienne ou à la machine.",
+        "Chauffer le lait sans le faire bouillir, puis le faire mousser au fouet, au mousseur ou en secouant dans un bocal fermé, jusqu'à doubler de volume.",
+        "Verser le café dans des tasses, ajouter un tiers de lait chaud puis un tiers de mousse.",
+        "Saupoudrer de cacao et servir aussitôt."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Kombucha au thé noir maison",
+      "steps": [
+        "Faire infuser le thé 10 minutes dans 1 litre d'eau bouillante, retirer le thé et dissoudre le sucre.",
+        "Laisser refroidir complètement, puis verser dans un grand bocal en verre propre avec la mère de kombucha et son liquide.",
+        "Couvrir d'un linge fixé par un élastique et laisser fermenter 7 jours à température ambiante, à l'abri de la lumière.",
+        "Goûter : la boisson doit être légèrement acidulée. Retirer la mère, filtrer et mettre en bouteilles au frais."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Golden milk au curcuma",
+      "steps": [
+        "Éplucher et râper finement le gingembre.",
+        "Chauffer le lait avec le curcuma, le gingembre, la cannelle et une pincée de poivre, 5 minutes à feu doux sans bouillir, en fouettant.",
+        "Filtrer, sucrer avec le miel et servir bien chaud."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Eggnog au rhum",
+      "steps": [
+        "Fouetter les jaunes d'œufs avec le sucre jusqu'à ce que le mélange blanchisse.",
+        "Chauffer le lait, la crème, la cannelle et la moitié de la muscade sans faire bouillir, puis verser peu à peu sur les jaunes en fouettant.",
+        "Remettre le tout à feu doux 8 minutes en remuant, jusqu'à ce que la crème nappe la cuillère, sans jamais bouillir.",
+        "Hors du feu, ajouter le rhum, laisser refroidir puis réserver au frais au moins 2 heures.",
+        "Servir dans des verres, saupoudré du reste de muscade."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "Dans chaque verre, mettre un demi citron vert en quartiers, 1 cuillère de sucre roux et quelques feuilles de menthe, puis écraser doucement au pilon.",
+        "Remplir de glaçons pilés et verser 50 ml de rhum.",
+        "Compléter d'eau gazeuse, mélanger de bas en haut et décorer d'une branche de menthe."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña colada",
+      "steps": [
+        "Éplucher l'ananas, retirer le cœur et couper la chair en morceaux, en gardant 4 petits quartiers pour le décor.",
+        "Mixer l'ananas avec le lait de coco, le rhum, le sucre et les glaçons jusqu'à obtenir une boisson lisse et mousseuse.",
+        "Verser dans de grands verres et décorer d'un quartier d'ananas."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caïpirinha",
+      "steps": [
+        "Couper chaque citron vert en 8 morceaux et en mettre un par verre bas avec 2 cuillères de sucre roux.",
+        "Écraser fermement au pilon pour extraire le jus et dissoudre le sucre.",
+        "Remplir de glaçons pilés, verser 60 ml de cachaça par verre et mélanger."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daïquiri",
+      "steps": [
+        "Presser les citrons verts et dissoudre le sucre dans le jus.",
+        "Verser le jus sucré et le rhum dans un shaker rempli de glaçons et secouer vivement 15 secondes.",
+        "Filtrer dans des verres à cocktail bien froids et servir aussitôt."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Presser les citrons verts et prélever 4 fines lanières de zeste.",
+        "Verser la vodka, la liqueur d'orange, le jus de canneberge et le jus de citron vert dans un shaker rempli de glaçons, puis secouer 15 secondes.",
+        "Filtrer dans des verres à cocktail glacés et décorer d'un zeste de citron vert."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "Remplir 4 grands verres à pied de glaçons et couper l'orange en rondelles.",
+        "Verser dans chaque verre 90 ml de vin effervescent, puis 60 ml de bitter rouge et compléter d'un trait d'eau gazeuse.",
+        "Mélanger délicatement et décorer d'une rondelle d'orange."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "Remplir 4 verres bas de gros glaçons et prélever 4 larges zestes d'orange.",
+        "Verser dans chaque verre 30 ml de gin, 30 ml de vermouth rouge et 30 ml de bitter rouge.",
+        "Remuer 20 secondes à la cuillère, presser un zeste d'orange au-dessus du verre et le déposer dedans."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "Remplir 4 verres de glaçons et couper l'orange en demi-rondelles.",
+        "Verser dans chaque verre 30 ml de bitter rouge et 30 ml de vermouth rouge.",
+        "Compléter de 60 ml d'eau gazeuse, mélanger doucement et ajouter une demi-rondelle d'orange."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Peler les pêches, retirer les noyaux et mixer la chair avec le sucre en une purée très lisse.",
+        "Répartir la purée dans 4 flûtes bien froides, environ 60 ml par verre.",
+        "Verser doucement le vin effervescent glacé en mélangeant à la cuillère, et servir aussitôt."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Presser les oranges et filtrer le jus pour retirer la pulpe.",
+        "Verser 75 ml de jus d'orange bien froid dans chacune des 4 flûtes.",
+        "Compléter doucement avec le vin effervescent glacé et servir aussitôt."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "Kir au vin blanc",
+      "steps": [
+        "Bien rafraîchir le vin blanc sec et 4 verres à vin.",
+        "Verser 20 ml de liqueur de cassis au fond de chaque verre.",
+        "Compléter avec 150 ml de vin blanc frais et servir sans mélanger, en apéritif."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Sangria au vin rouge",
+      "steps": [
+        "Couper l'orange et le citron en rondelles et la pomme en petits dés.",
+        "Les mettre dans une grande carafe avec le sucre, la cannelle, la liqueur d'orange et le vin rouge, mélanger et laisser macérer 2 heures au frais.",
+        "Au moment de servir, ajouter l'eau gazeuse et les glaçons, puis servir avec quelques fruits dans chaque verre."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti-punch",
+      "steps": [
+        "Couper les citrons verts en rondelles épaisses, en prendre une par petit verre et la presser légèrement au-dessus.",
+        "Ajouter 1 cuillère de sucre roux par verre et bien mélanger pour le faire fondre dans le jus.",
+        "Verser 50 ml de rhum agricole blanc, remuer et servir sans glaçon, à siroter."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow mule",
+      "steps": [
+        "Remplir 4 tasses en métal ou verres de glaçons et presser les citrons verts, en gardant 4 quartiers.",
+        "Verser dans chaque tasse 50 ml de vodka et le jus de citron vert.",
+        "Compléter avec 120 ml de soda au gingembre, mélanger et décorer d'un quartier de citron vert et de menthe."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin tonic",
+      "steps": [
+        "Remplir 4 grands verres ballon de glaçons et couper le citron vert en rondelles.",
+        "Verser 50 ml de gin par verre et ajouter une rondelle de citron vert.",
+        "Compléter avec 150 ml d'eau tonique bien froide en la faisant couler le long d'une cuillère, et remuer une seule fois."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba libre",
+      "steps": [
+        "Couper les citrons verts en quartiers et en presser 2 dans chaque grand verre avant de les y laisser.",
+        "Remplir les verres de glaçons et verser 50 ml de rhum dans chacun.",
+        "Compléter avec 150 ml de cola bien frais, mélanger doucement et servir."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila sunrise",
+      "steps": [
+        "Remplir 4 grands verres de glaçons et y verser 50 ml de tequila chacun.",
+        "Ajouter 125 ml de jus d'orange par verre et mélanger.",
+        "Verser lentement 15 ml de sirop de grenadine le long du verre pour qu'il tombe au fond et crée un dégradé, puis décorer d'une rondelle d'orange."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the beach",
+      "steps": [
+        "Remplir un shaker de glaçons et 4 grands verres de glaçons.",
+        "Verser dans le shaker la vodka, la liqueur de pêche, le jus d'orange et le jus de canneberge, puis secouer 10 secondes.",
+        "Répartir dans les verres et décorer d'un morceau d'orange."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Boyau de mouton (à merguez)",
     "cornichon-frais": "Petits concombres à cornichons",
     "levain": "Levain naturel",
-    "psyllium": "Psyllium blond en poudre"
+    "psyllium": "Psyllium blond en poudre",
+    "vodka": "Vodka",
+    "gin": "Gin (alcool)",
+    "tequila": "Tequila (alcool)",
+    "whisky": "Whisky",
+    "cachaca": "Cachaça (alcool de canne)",
+    "pisco": "Pisco (alcool de raisin)",
+    "bitter-rouge": "Bitter rouge italien (alcool)",
+    "vermouth-rouge": "Vermouth rouge (vin aromatisé)",
+    "vin-petillant": "Vin effervescent brut",
+    "liqueur-orange": "Liqueur d'orange (triple sec)",
+    "curacao-bleu": "Liqueur de curaçao bleu",
+    "creme-cassis": "Liqueur de cassis (crème de cassis)",
+    "liqueur-cafe": "Liqueur de café",
+    "liqueur-peche": "Liqueur de pêche",
+    "bitters-aromatiques": "Bitters aromatiques (amer à cocktail, alcool)",
+    "sirop-grenadine": "Sirop de grenadine",
+    "sirop-orgeat": "Sirop d'orgeat (amande)",
+    "sirop-sureau": "Sirop de fleur de sureau",
+    "ginger-beer": "Soda fort au gingembre",
+    "tonic": "Tonic (eau tonique)",
+    "cola": "Soda au cola",
+    "jus-canneberge": "Jus de canneberge (cranberry)",
+    "jus-tomate": "Jus de tomate",
+    "sauce-worcestershire": "Sauce Worcestershire",
+    "cereales": "Céréales du petit-déjeuner (pétales de maïs)",
+    "biscotte": "Biscotte",
+    "mais-popcorn": "Maïs à popcorn (grains)",
+    "hareng-fume": "Hareng fumé entier (kipper)",
+    "mere-kombucha": "Mère de kombucha (avec son liquide)",
+    "grains-kefir-fruits": "Grains de kéfir de fruits",
+    "ecorce-quinquina": "Écorce de quinquina en poudre"
   }
 }

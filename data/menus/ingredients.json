@@ -5783,5 +5783,368 @@
    "label": "sachet"
   },
   "pantry": false
+ },
+ "vodka": {
+  "emoji": "🍸",
+  "aisle": "boissons",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "gin": {
+  "emoji": "🍸",
+  "aisle": "boissons",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "tequila": {
+  "emoji": "🍸",
+  "aisle": "boissons",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "whisky": {
+  "emoji": "🥃",
+  "aisle": "boissons",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "cachaca": {
+  "emoji": "🥃",
+  "aisle": "boissons",
+  "pricePerKgOrL": 25,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "pisco": {
+  "emoji": "🥃",
+  "aisle": "boissons",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "bitter-rouge": {
+  "emoji": "🍹",
+  "aisle": "boissons",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "vermouth-rouge": {
+  "emoji": "🍷",
+  "aisle": "boissons",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 750,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false,
+  "allergens": [
+   "sulfites"
+  ]
+ },
+ "vin-petillant": {
+  "emoji": "🥂",
+  "aisle": "boissons",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 750,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false,
+  "allergens": [
+   "sulfites"
+  ]
+ },
+ "liqueur-orange": {
+  "emoji": "🍊",
+  "aisle": "boissons",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "curacao-bleu": {
+  "emoji": "🔵",
+  "aisle": "boissons",
+  "pricePerKgOrL": 22,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "creme-cassis": {
+  "emoji": "🍇",
+  "aisle": "boissons",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 500,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "liqueur-cafe": {
+  "emoji": "☕",
+  "aisle": "boissons",
+  "pricePerKgOrL": 22,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "liqueur-peche": {
+  "emoji": "🍑",
+  "aisle": "boissons",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "bitters-aromatiques": {
+  "emoji": "🧴",
+  "aisle": "boissons",
+  "pricePerKgOrL": 80,
+  "pack": {
+   "qty": 200,
+   "unit": "ml",
+   "label": "flacon"
+  },
+  "pantry": true
+ },
+ "sirop-grenadine": {
+  "emoji": "🍒",
+  "aisle": "boissons",
+  "pricePerKgOrL": 3,
+  "pack": {
+   "qty": 750,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "sirop-orgeat": {
+  "emoji": "🥛",
+  "aisle": "boissons",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false,
+  "allergens": [
+   "fruits-a-coque"
+  ]
+ },
+ "sirop-sureau": {
+  "emoji": "🌼",
+  "aisle": "boissons",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 500,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "ginger-beer": {
+  "emoji": "🫚",
+  "aisle": "boissons",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "tonic": {
+  "emoji": "🫧",
+  "aisle": "boissons",
+  "pricePerKgOrL": 2.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "cola": {
+  "emoji": "🥤",
+  "aisle": "boissons",
+  "pricePerKgOrL": 1.5,
+  "pack": {
+   "qty": 1500,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "jus-canneberge": {
+  "emoji": "🧃",
+  "aisle": "boissons",
+  "pricePerKgOrL": 3,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false
+ },
+ "jus-tomate": {
+  "emoji": "🍅",
+  "aisle": "boissons",
+  "pricePerKgOrL": 2.2,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "sauce-worcestershire": {
+  "emoji": "🫙",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 150,
+   "unit": "ml",
+   "label": "flacon"
+  },
+  "pantry": true,
+  "allergens": [
+   "poisson",
+   "sulfites"
+  ]
+ },
+ "cereales": {
+  "emoji": "🥣",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 375,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "biscotte": {
+  "emoji": "🍞",
+  "aisle": "boulangerie",
+  "pricePerUnit": 0.07,
+  "pack": {
+   "qty": 36,
+   "unit": "u",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "mais-popcorn": {
+  "emoji": "🍿",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "hareng-fume": {
+  "emoji": "🐟",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "mere-kombucha": {
+  "emoji": "🫙",
+  "aisle": "epicerie",
+  "pricePerUnit": 15,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "grains-kefir-fruits": {
+  "emoji": "🫧",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 300,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "ecorce-quinquina": {
+  "emoji": "🪵",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 120,
+  "pack": {
+   "qty": 50,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
  }
 }

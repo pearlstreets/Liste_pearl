@@ -5159,6 +5159,683 @@
         "Sluit de potten meteen, steriliseer ze 10 minuten in kokend water en laat ze afkoelen.",
         "Wacht 3 weken voor je ze eet en bewaar ze na opening in de koelkast."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Kom ontbijtgranen met melk en banaan",
+      "steps": [
+        "Doe 40 g ontbijtgranen in elke kom.",
+        "Snijd de banaan in plakjes en verdeel ze over de granen.",
+        "Giet de koude melk er pas vlak voor het eten op, zodat alles knapperig blijft."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Kom zelfgemaakte muesli met yoghurt en honing",
+      "steps": [
+        "Hak de hazelnoten en amandelen grof en snijd de gedroogde abrikozen in blokjes.",
+        "Meng de havervlokken met de gehakte noten, de rozijnen en de abrikozen.",
+        "Rasp de appel met schil, schep hem door de muesli en verdeel over 4 kommen.",
+        "Doe in elke kom een yoghurt, besprenkel met honing en wacht 5 minuten tot de vlokken zacht zijn."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Filterkoffie",
+      "steps": [
+        "Verwarm 750 ml water tot het net begint te sudderen, zonder het te laten koken.",
+        "Zet een papieren filter in de filterhouder, spoel het met heet water en doe de gemalen koffie erin.",
+        "Giet een beetje water om de koffie te bevochtigen, wacht 30 seconden en giet de rest langzaam in cirkels.",
+        "Meteen serveren, gezoet naar smaak."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème (koffie met melkschuim)",
+      "steps": [
+        "Zet 4 sterke koffies van 40 ml met een espressomachine of een percolator.",
+        "Verwarm de melk zonder te koken en klop hem krachtig tot hij schuimt.",
+        "Giet de koffie in grote kopjes, vul aan met de warme melk en eindig met wat schuim.",
+        "Zoet naar smaak."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Caffè latte",
+      "steps": [
+        "Zet 4 espresso’s van 30 ml.",
+        "Verwarm de melk tot hij heet is maar niet kookt en schuim hem licht op tot een fijn, glanzend schuim.",
+        "Giet elke espresso in een hoog glas, voeg de hete melk toe terwijl je het schuim met een lepel tegenhoudt en eindig met een dun laagje schuim.",
+        "Zoet naar smaak."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island iced tea",
+      "steps": [
+        "Pers de citroenen uit en los de suiker op in het sap.",
+        "Doe de wodka, gin, rum, tequila, sinaasappellikeur en het gezoete citroensap in een shaker vol ijs en schud 10 seconden.",
+        "Zeef in 4 hoge glazen vol ijs.",
+        "Vul elk glas aan met 50 ml cola voor de theekleur en garneer met een plakje citroen."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Pers de citroen uit en snijd de selderij met blad in 4 staafjes.",
+        "Meng in een grote kan het tomatensap, de wodka, het citroensap, de worcestershiresaus, zout en peper.",
+        "Schenk over ijs in 4 hoge glazen en zet in elk een selderijstaafje."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old fashioned",
+      "steps": [
+        "Doe in elk laag glas 1 theelepel bruine suiker, een paar scheutjes aromatische bitter en een lepel water en roer tot het is opgelost.",
+        "Voeg 2 grote ijsblokjes en 60 ml whisky toe en roer 20 seconden.",
+        "Knijp een brede reep sinaasappelschil uit boven het glas en leg hem erin."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso martini",
+      "steps": [
+        "Zet met de gemalen koffie 160 ml sterke espresso, los de suiker erin op en laat lauw worden.",
+        "Doe de koffie, wodka en koffielikeur in een shaker vol ijs.",
+        "Schud 20 seconden heel krachtig voor een mooie schuimlaag.",
+        "Zeef in 4 gekoelde cocktailglazen en serveer meteen."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue lagoon",
+      "steps": [
+        "Pers de citroenen uit en los de suiker op in het sap tot een geconcentreerde limonade.",
+        "Vul 4 hoge glazen met ijs en schenk in elk 40 ml wodka en 20 ml blauwe curaçao.",
+        "Voeg de limonade toe, vul aan met bruisend water, roer en garneer met een plakje citroen."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai tai",
+      "steps": [
+        "Pers de limoenen uit.",
+        "Doe de rum, sinaasappellikeur, orgeatsiroop en het limoensap in een shaker vol ijs en schud 15 seconden.",
+        "Zeef in 4 lage glazen vol crushed ijs en garneer met een takje munt en een limoenschil."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Pers de limoenen en de grapefruit uit.",
+        "Doe de rum, de citrussappen, het sinaasappelsap, de grenadinesiroop en de kaneel in een shaker vol ijs en schud 15 seconden.",
+        "Zeef in 4 hoge glazen vol crushed ijs en garneer met een muntblaadje of een partje sinaasappel."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco sour",
+      "steps": [
+        "Pers de limoenen uit, los de suiker op in het sap en splits de eieren, bewaar het eiwit.",
+        "Doe de pisco, het gezoete sap en het eiwit zonder ijs in een shaker en schud 15 seconden tot het schuimt.",
+        "Voeg het ijs toe en schud nog 15 seconden.",
+        "Zeef in 4 glazen en druppel wat aromatische bitter op het schuim."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Pers de grapefruits en de limoen uit en los de suiker op in de sappen.",
+        "Wrijf de rand van 4 hoge glazen in met een partje limoen en doop hem in wat zout.",
+        "Vul de glazen met ijs, schenk 50 ml tequila en het gezoete sap erin, vul aan met bruisend water en roer."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Snijd de limoen in plakjes en kneus de muntblaadjes licht tussen je vingers.",
+        "Doe in 4 grote wijnglazen de munt, een plakje limoen, 20 ml vlierbloesemsiroop en ijs.",
+        "Schenk 125 ml mousserende wijn per glas, vul aan met bruisend water en roer zacht."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish coffee",
+      "steps": [
+        "Zet met de gemalen koffie 500 ml hete, sterke koffie.",
+        "Klop de goed gekoelde room een paar seconden, net tot hij dikker wordt maar niet stijf.",
+        "Spoel 4 glazen op voet om met heet water, los in elk 1 theelepel bruine suiker en 40 ml whisky op en vul met hete koffie tot 2 cm onder de rand.",
+        "Giet de room over de bolle kant van een lepel zodat hij als dikke laag drijft, en serveer zonder te roeren."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "Witte sangria",
+      "steps": [
+        "Snijd de perziken en appel in blokjes, de citroen in plakjes en halveer de druiven.",
+        "Doe het fruit met de suiker en witte wijn in een grote karaf, roer en laat 2 uur koud trekken.",
+        "Voeg vlak voor het serveren het bruisende water en ijs toe en serveer met fruit in elk glas."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Rum arrangé met ananas en vanille",
+      "steps": [
+        "Schil de ananas, verwijder de kern en snijd het vruchtvlees in staafjes.",
+        "Doe de ananas in een grote schone pot met het opengesneden vanillestokje, de bruine suiker en de kaneel en giet er witte rum over.",
+        "Sluit af en laat minstens 1 maand donker trekken, keer de pot af en toe om.",
+        "Serveer gekoeld in kleine glaasjes, met mate."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Zelfgemaakte limoncello",
+      "steps": [
+        "Was de citroenen en schil de schil dun af met een dunschiller, zonder het bittere wit.",
+        "Doe de schillen met de wodka in een pot, sluit af en laat 7 dagen donker trekken.",
+        "Verwarm 500 ml water met de suiker 5 minuten tot alles is opgelost en laat deze siroop afkoelen.",
+        "Zeef de gearomatiseerde wodka, meng met de koude siroop en doe in flessen.",
+        "Bewaar in de vriezer en serveer ijskoud in kleine glaasjes, met mate."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Zelfgemaakte sinaasappelwijn",
+      "steps": [
+        "Was de sinaasappels en snijd ze met schil in kwarten.",
+        "Doe ze in een grote pot met de witte wijn, wodka, suiker en het opengesneden vanillestokje, roer, sluit af en laat 1 maand koel en donker trekken.",
+        "Zeef, doe in flessen en serveer gekoeld als aperitief, met mate."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Virgin mojito",
+      "steps": [
+        "Doe in elk glas een halve limoen in partjes, 1 theelepel bruine suiker en wat muntblaadjes en kneus voorzichtig.",
+        "Vul met crushed ijs.",
+        "Vul aan met 200 ml bruisend water, roer van onder naar boven en garneer met een takje munt."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Virgin piña colada",
+      "steps": [
+        "Schil de ananas, verwijder de kern en snijd het vruchtvlees in stukken, houd 4 kleine partjes apart voor de garnering.",
+        "Mix de ananas met de kokosmelk, het sinaasappelsap, de suiker en het ijs tot een gladde, schuimige drank.",
+        "Schenk in hoge glazen en garneer met een partje ananas."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Pers de citroen uit en snijd de selderij met blad in 4 staafjes.",
+        "Meng in een grote kan het tomatensap, het citroensap, de worcestershiresaus, zout en peper.",
+        "Schenk over ijs in 4 hoge glazen en zet in elk een selderijstaafje."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "Vul 4 hoge glazen met ijs en pers de limoen uit.",
+        "Schenk per glas 150 ml gemberfrisdrank en een scheutje limoensap.",
+        "Voeg voorzichtig 15 ml grenadinesiroop toe, die naar de bodem zakt, en garneer met een kers."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Virgin spritz met citrus",
+      "steps": [
+        "Pers de grapefruit uit en snijd de sinaasappel in plakjes.",
+        "Vul 4 grote wijnglazen met ijs en verdeel het sinaasappelsap, het grapefruitsap en de grenadinesiroop erover.",
+        "Vul aan met de tonic en het bruisende water, roer zacht en garneer met een plakje sinaasappel."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Mocktail met rood fruit",
+      "steps": [
+        "Verwijder het kroontje van de aardbeien en snijd ze in stukken, pers dan de limoenen uit.",
+        "Prak in een kan de aardbeien, frambozen en de helft van de bosbessen grof met de suiker en het limoensap.",
+        "Verdeel over 4 hoge glazen met wat muntblaadjes en ijs, vul aan met bruisend water en voeg de rest van de bosbessen toe."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Limonade met munt en komkommer",
+      "steps": [
+        "Pers de citroenen uit en los de suiker op in het sap.",
+        "Snijd de helft van de komkommer in stukken, mix met de munt en het gezoete sap en zeef.",
+        "Snijd de rest van de komkommer in dunne plakjes.",
+        "Giet het mengsel in een karaf met de komkommerplakjes en het ijs, vul aan met ijskoud bruisend water en serveer."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "IJsthee met perzik",
+      "steps": [
+        "Laat de zwarte thee 5 minuten trekken in 1 liter net niet kokend water, haal de thee eruit en los de suiker op.",
+        "Schil 2 perziken, pureer ze glad en voeg ze met het citroensap aan de thee toe.",
+        "Laat afkoelen en zet 2 uur in de koelkast.",
+        "Serveer op ijs met de laatste perzik in dunne partjes."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Infused water met komkommer, citroen en munt",
+      "steps": [
+        "Snijd de komkommer en citroen in dunne plakjes en de aardbeien in vieren.",
+        "Doe ze met de munt in een grote karaf, giet er 1,5 liter koud water op en laat 1 uur in de koelkast trekken.",
+        "Serveer met ijs en vul de karaf in de loop van de dag bij met water."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Zelfgemaakte tonic met kinabast",
+      "steps": [
+        "Rasp de schil van de citroen en limoen, pers het sap uit en snijd het citroengras fijn.",
+        "Breng 500 ml water met de kinabast, het citroenzuur, de schillen, het sap en het citroengras tegen de kook en laat 20 minuten zacht garen met deksel.",
+        "Laat een nacht trekken, zeef meerdere keren door een koffiefilter tot het helder is en los de suiker op.",
+        "Bewaar deze siroop in de koelkast en serveer 1 deel siroop op 4 delen bruisend water met ijs."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Zelfgemaakte cola met citrus en specerijen",
+      "steps": [
+        "Rasp de schil van de sinaasappel, citroen en limoen en rasp de gember.",
+        "Breng 500 ml water met de schillen, gember, kaneel, nootmuskaat, steranijs en vanillesuiker tegen de kook en laat 20 minuten zacht garen.",
+        "Voeg de bruine suiker en het citroenzuur toe, kook nog 5 minuten tot een bruine siroop, zeef en laat afkoelen.",
+        "Bewaar in de koelkast en serveer 1 deel siroop op 4 delen bruisend water met ijs."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Zelfgemaakte bruisende orangeade",
+      "steps": [
+        "Pers alle sinaasappels op één na en de citroen uit en los de suiker met het oranjebloesemwater op in het sap.",
+        "Snijd de laatste sinaasappel in plakjes.",
+        "Giet het sap in een karaf met de plakjes en het ijs, vul aan met ijskoud bruisend water en serveer meteen."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Groene smoothie met spinazie, kiwi en banaan",
+      "steps": [
+        "Schil de kiwi’s en bananen, verwijder het klokhuis van de appel zonder te schillen en pers de citroen uit.",
+        "Mix de jonge spinazie met de amandeldrank tot er geen stukjes blad meer over zijn.",
+        "Voeg het fruit, het citroensap en het ijs toe, mix opnieuw en serveer meteen."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "IJskoffie latte",
+      "steps": [
+        "Zet 200 ml sterke koffie en los de suiker erin op.",
+        "Vul 4 hoge glazen met ijs en schenk in elk 150 ml koude melk.",
+        "Giet de koffie langzaam over de melk zodat er twee lagen ontstaan en roer pas bij het drinken."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Dalgona koffie",
+      "steps": [
+        "Doe de oploskoffie, de suiker en 4 eetlepels kokend water in een kom.",
+        "Klop met de mixer 3 tot 4 minuten tot een dik, licht en stevig schuim.",
+        "Vul 4 glazen met ijs en koude melk.",
+        "Schep het koffieschuim op de melk en roer pas bij het drinken."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Zelfgemaakte orgeatsiroop",
+      "steps": [
+        "Week de amandelen 2 uur in koud water en laat uitlekken.",
+        "Mix de amandelen met 500 ml vers water, laat 30 minuten rusten en zeef door een fijne doek, goed uitknijpen.",
+        "Verwarm deze witte vloeistof met de suiker 5 minuten op laag vuur zonder te koken tot alles is opgelost.",
+        "Haal van het vuur, voeg het oranjebloesemwater toe, doe in flessen en bewaar in de koelkast."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Zelfgemaakte waterkefir",
+      "steps": [
+        "Los in een grote glazen pot de suiker op in 1,5 liter ongechloord water en voeg de kefirkorrels, de citroen in plakjes en de gedroogde abrikozen toe.",
+        "Dek af met een doek en laat 48 uur op kamertemperatuur gisten, tot het gedroogde fruit bovenkomt.",
+        "Zeef om de korrels op te vangen, knijp de citroen uit in de drank, doe in afgesloten flessen en laat nog 24 uur staan om bruisend te worden.",
+        "Zet in de koelkast en open de flessen voorzichtig."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Boterhammen met chocopasta",
+      "steps": [
+        "Snijd het stokbrood in 4 stukken en snijd elk stuk in de lengte open.",
+        "Rooster het brood licht als je het knapperig wilt.",
+        "Besmeer elk stuk met een dun laagje hazelnootchocoladepasta en serveer."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Beschuit met boter en jam",
+      "steps": [
+        "Haal de boter 10 minuten van tevoren uit de koelkast zodat hij makkelijk smeert.",
+        "Besmeer de beschuiten plat op een plank, zonder hard te drukken zodat ze niet breken.",
+        "Schep op elke beschuit een lepel jam en serveer 3 per persoon."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Zelfgemaakte aardbeienmelk",
+      "steps": [
+        "Was de aardbeien en verwijder het kroontje.",
+        "Mix de aardbeien met de suiker en de vanillesuiker tot een gladde puree.",
+        "Voeg de koude melk toe en mix nog 30 seconden tot het schuimt.",
+        "Meteen goed koud serveren."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Stokbrood met ham en boter",
+      "steps": [
+        "Haal de boter 15 minuten van tevoren uit de koelkast zodat hij zacht is.",
+        "Snijd elk stokbrood in twee stukken en snijd ze in de lengte open zonder de helften los te snijden.",
+        "Besmeer beide binnenkanten royaal met boter.",
+        "Beleg met 2 gevouwen plakken ham, klap dicht en druk licht aan."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Pasta met boter en parmezaan",
+      "steps": [
+        "Breng een grote pan water aan de kook en voeg zout toe.",
+        "Kook de pasta volgens de tijd op de verpakking en roer af en toe.",
+        "Giet af en bewaar een klein soeplepeltje kookwater.",
+        "Doe de pasta van het vuur terug in de pan met de boter in stukjes en het kookwater en roer tot de boter de pasta omhult.",
+        "Serveer met geraspte parmezaan en wat peper."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Zelfgemaakte zoete popcorn",
+      "steps": [
+        "Verhit de olie op middelhoog vuur in een grote pan met dikke bodem met 3 maiskorrels, tot ze openspringen.",
+        "Doe de rest van de mais erbij in één laag, dek af en schud de pan af en toe tot het nog maar om de 2 seconden knalt.",
+        "Haal van het vuur, bestrooi meteen met suiker, dek af en schud goed om alles te bedekken.",
+        "Doe in een schaal en laat de niet-gepofte korrels achter."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Brood met een reep chocolade als tussendoortje",
+      "steps": [
+        "Snijd het stokbrood in 4 stukken en snijd ze in de lengte open zonder de helften los te snijden.",
+        "Breek de chocolade in 4 repen van 25 g.",
+        "Steek in elk stuk brood een reep chocolade, druk licht aan en serveer."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Volledig Schots ontbijt",
+      "steps": [
+        "Kook de geschilde aardappelen 20 minuten in gezouten water, stamp ze met de boter en werk de bloem erdoor tot een soepel deeg.",
+        "Rol het deeg uit tot 5 mm, snijd het in driehoeken en bak deze aardappelkoekjes 3 minuten per kant in een droge pan.",
+        "Bak de worstjes 12 minuten op middelhoog vuur in een beetje olie en voeg dan het spek en de plakken bloedworst toe, 2 minuten per kant.",
+        "Verwarm de uitgelekte bonen 5 minuten in de tomatensaus en bak de champignons en gehalveerde tomaten 5 minuten.",
+        "Bak de eieren, breng op smaak met zout en peper en serveer alles warm met de aardappelkoekjes."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Volledig Iers ontbijt",
+      "steps": [
+        "Bak de worstjes 12 minuten op middelhoog vuur in een beetje olie en keer ze vaak.",
+        "Voeg de plakken spek en de bloedworst toe, 2 tot 3 minuten per kant, en houd warm.",
+        "Bak in dezelfde pan de champignons en gehalveerde tomaten 5 minuten met de helft van de boter.",
+        "Verwarm de uitgelekte bonen 5 minuten in de tomatensaus, rooster het brood en besmeer het met boter.",
+        "Bak de eieren, breng op smaak met zout en peper en serveer met de rest gloeiend heet."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Gebakken bloedworst op toast met spiegelei",
+      "steps": [
+        "Verwijder het vel van de bloedworst en snijd hem in plakken van 1,5 cm.",
+        "Bak de plakken 3 minuten per kant in de helft van de boter op middelhoog vuur tot ze krokant zijn.",
+        "Bak de gehalveerde tomaten 3 minuten en rooster het brood.",
+        "Bak de eieren in de rest van de boter, breng op smaak en leg bloedworst en ei met de tomaten op de toast."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Gerookte haring met citroenboter en toast",
+      "steps": [
+        "Verwarm de oven voor op 200 °C en leg de opengeklapte gerookte haring met de huid naar beneden op een bakplaat.",
+        "Verdeel de helft van de boter in klontjes erover, peper en bak 5 minuten.",
+        "Rooster intussen het brood en besmeer het met de rest van de boter.",
+        "Serveer de haring met het braadvocht, een partje citroen, gehakte peterselie en de toast."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Gepocheerde eieren op toast",
+      "steps": [
+        "Breng een grote pan water tegen de kook en voeg de azijn toe, zonder zout.",
+        "Breek elk ei in een kopje en roer met een lepel een lichte draaikolk in het water.",
+        "Laat de eieren één voor één in het midden glijden en pocheer ze 3 minuten, tot het wit gestold en de dooier vloeibaar is.",
+        "Laat uitlekken op keukenpapier, leg ze op de beboterde toast, breng op smaak en bestrooi met bieslook."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Versgeperst sinaasappelsap",
+      "steps": [
+        "Rol de sinaasappels met druk over het aanrecht om ze zachter te maken en halveer ze.",
+        "Pers ze uit op de citruspers en draai goed om al het vruchtvlees eruit te halen.",
+        "Verwijder de pitten, schenk in glazen en drink meteen om de vitamines te behouden."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Zelfgemaakt appelsap",
+      "steps": [
+        "Was de appels, verwijder de steeltjes en snijd ze ongeschild in parten.",
+        "Doe ze door de sapcentrifuge of slowjuicer.",
+        "Voeg het sap van een halve citroen toe zodat het niet bruin wordt, roer en serveer goed gekoeld."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Wortel-sinaasappel-gembersap",
+      "steps": [
+        "Schil de wortels en de gember en snijd ze in stukken.",
+        "Schil de sinaasappels tot op het vruchtvlees en snijd ze in parten.",
+        "Doe alles door de sapcentrifuge, roer en serveer meteen, eventueel met ijs."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Versgeperst grapefruitsap",
+      "steps": [
+        "Halveer de grapefruits.",
+        "Pers ze uit op de citruspers en zeef de pitten eruit.",
+        "Voeg naar smaak wat honing toe, roer en serveer meteen."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Zelfgemaakt druivensap",
+      "steps": [
+        "Spoel de druiven en haal ze van de trosjes.",
+        "Doe de druiven door de slowjuicer, of pureer ze en zeef ze door een fijne zeef terwijl je aandrukt met een pollepel.",
+        "Voeg een paar druppels citroen toe, roer en serveer goed gekoeld."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Zelfgemaakt tomatensap",
+      "steps": [
+        "Snijd de tomaten in parten en de bleekselderij in stukken.",
+        "Laat ze 15 minuten afgedekt op laag vuur garen en roer af en toe.",
+        "Haal door een passe-vite of fijne zeef om vellen en pitten te verwijderen.",
+        "Breng op smaak met citroensap, zout en peper, laat afkoelen en serveer ijskoud."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Vers ananassap",
+      "steps": [
+        "Schil de ananassen, verwijder de harde kern en snijd het vruchtvlees in stukken.",
+        "Doe de stukken door de sapcentrifuge, of pureer en zeef ze.",
+        "Voeg het limoensap toe, roer en serveer koud met een muntblaadje."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Zelfgemaakt multivitaminesap",
+      "steps": [
+        "Pers de sinaasappels en de citroen uit.",
+        "Schil de mango, ananas, kiwi's en bananen en snijd ze in stukken.",
+        "Pureer het fruit met het citrussap tot een glad sap.",
+        "Zeef als je het dunner wilt en serveer meteen goed gekoeld."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Groen sap met appel, komkommer en spinazie",
+      "steps": [
+        "Was de appels, komkommer, spinazie en bleekselderij.",
+        "Snijd de appels in parten, de komkommer en selderij in stukken en schil de gember.",
+        "Doe alles door de slowjuicer en wissel blad en fruit af.",
+        "Voeg het citroensap toe, roer en drink meteen."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Zelfgemaakte cappuccino",
+      "steps": [
+        "Zet met de gemalen koffie 4 sterke koffies in een percolator of machine.",
+        "Verwarm de melk zonder te koken en klop ze op met een garde, melkopschuimer of door te schudden in een afgesloten pot tot het volume verdubbelt.",
+        "Schenk de koffie in kopjes, voeg een derde warme melk en dan een derde schuim toe.",
+        "Bestuif met cacao en serveer meteen."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Zelfgemaakte kombucha van zwarte thee",
+      "steps": [
+        "Laat de thee 10 minuten trekken in 1 liter kokend water, verwijder de thee en los de suiker op.",
+        "Laat volledig afkoelen en giet in een grote schone glazen pot met de kombuchamoeder en haar vocht.",
+        "Dek af met een doek vastgezet met een elastiek en laat 7 dagen op kamertemperatuur gisten, uit het licht.",
+        "Proef: het moet licht zuur zijn. Haal de moeder eruit, zeef, bottel en zet koel."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Gouden melk met kurkuma",
+      "steps": [
+        "Schil de gember en rasp hem fijn.",
+        "Verwarm de melk met kurkuma, gember, kaneel en een snufje peper 5 minuten op laag vuur zonder te koken, al kloppend.",
+        "Zeef, zoet met de honing en serveer gloeiend heet."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Eggnog met rum",
+      "steps": [
+        "Klop de eidooiers met de suiker tot het mengsel bleek is.",
+        "Verwarm de melk, room, kaneel en de helft van de nootmuskaat zonder te koken en giet al kloppend beetje bij beetje bij de dooiers.",
+        "Zet alles 8 minuten terug op laag vuur en roer tot het de lepel bedekt, zonder te laten koken.",
+        "Haal van het vuur, voeg de rum toe, laat afkoelen en zet minstens 2 uur koel.",
+        "Serveer in glazen, bestrooid met de rest van de nootmuskaat."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "Doe in elk glas een halve limoen in partjes, 1 theelepel bruine suiker en wat muntblaadjes en kneus voorzichtig.",
+        "Vul met crushed ijs en schenk er 50 ml rum bij.",
+        "Vul aan met bruisend water, roer van onder naar boven en garneer met een takje munt."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña colada",
+      "steps": [
+        "Schil de ananas, verwijder de kern en snijd het vruchtvlees in stukken, houd 4 kleine partjes apart voor de garnering.",
+        "Mix de ananas met de kokosmelk, rum, suiker en ijs tot een gladde, schuimige drank.",
+        "Schenk in hoge glazen en garneer met een partje ananas."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caipirinha",
+      "steps": [
+        "Snijd elke limoen in 8 stukken en doe per laag glas één limoen met 2 theelepels bruine suiker.",
+        "Kneus stevig om het sap vrij te maken en de suiker op te lossen.",
+        "Vul met crushed ijs, schenk 60 ml cachaça per glas erbij en roer."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daiquiri",
+      "steps": [
+        "Pers de limoenen uit en los de suiker op in het sap.",
+        "Doe het gezoete sap en de rum in een shaker vol ijs en schud 15 seconden krachtig.",
+        "Zeef in goed gekoelde cocktailglazen en serveer meteen."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Pers de limoenen uit en snijd 4 dunne reepjes schil.",
+        "Doe de wodka, sinaasappellikeur, cranberrysap en limoensap in een shaker vol ijs en schud 15 seconden.",
+        "Zeef in gekoelde cocktailglazen en garneer met een reepje limoenschil."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "Vul 4 grote wijnglazen met ijs en snijd de sinaasappel in plakjes.",
+        "Schenk in elk glas 90 ml mousserende wijn, dan 60 ml rode bitter en vul aan met een scheutje bruisend water.",
+        "Roer voorzichtig en garneer met een plakje sinaasappel."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "Vul 4 lage glazen met grote ijsblokjes en snijd 4 brede reepjes sinaasappelschil.",
+        "Schenk in elk glas 30 ml gin, 30 ml rode vermout en 30 ml rode bitter.",
+        "Roer 20 seconden, knijp een reepje sinaasappelschil uit boven het glas en leg het erin."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "Vul 4 glazen met ijs en snijd de sinaasappel in halve plakjes.",
+        "Schenk in elk glas 30 ml rode bitter en 30 ml rode vermout.",
+        "Vul aan met 60 ml bruisend water, roer zacht en voeg een half plakje sinaasappel toe."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Schil en ontpit de perziken en pureer het vruchtvlees met de suiker heel glad.",
+        "Verdeel de puree over 4 goed gekoelde flutes, ongeveer 60 ml per glas.",
+        "Schenk langzaam de ijskoude mousserende wijn erbij, roer met een lepel en serveer meteen."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Pers de sinaasappels uit en zeef het sap om het vruchtvlees te verwijderen.",
+        "Schenk 75 ml goed gekoeld sinaasappelsap in elk van de 4 flutes.",
+        "Vul voorzichtig aan met de ijskoude mousserende wijn en serveer meteen."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "Kir met witte wijn",
+      "steps": [
+        "Koel de droge witte wijn en 4 wijnglazen goed.",
+        "Schenk 20 ml crème de cassis op de bodem van elk glas.",
+        "Vul aan met 150 ml koude witte wijn en serveer zonder te roeren als aperitief."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Sangria met rode wijn",
+      "steps": [
+        "Snijd de sinaasappel en citroen in plakjes en de appel in blokjes.",
+        "Doe ze in een grote karaf met de suiker, kaneel, sinaasappellikeur en rode wijn, roer en laat 2 uur koud trekken.",
+        "Voeg vlak voor het serveren het bruisende water en ijs toe en serveer met wat fruit in elk glas."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti punch",
+      "steps": [
+        "Snijd de limoenen in dikke plakken, doe er één in elk klein glas en knijp hem licht uit.",
+        "Voeg per glas 1 theelepel bruine suiker toe en roer goed tot hij oplost in het sap.",
+        "Schenk er 50 ml witte agricole rum bij, roer en serveer zonder ijs om van te nippen."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow mule",
+      "steps": [
+        "Vul 4 metalen bekers of glazen met ijs en pers de limoenen uit, houd 4 partjes apart.",
+        "Schenk in elke beker 50 ml wodka en het limoensap.",
+        "Vul aan met 120 ml gemberfrisdrank, roer en garneer met een partje limoen en munt."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin-tonic",
+      "steps": [
+        "Vul 4 grote ballonglazen met ijs en snijd de limoen in plakjes.",
+        "Schenk 50 ml gin per glas en voeg een plakje limoen toe.",
+        "Vul aan met 150 ml goed gekoelde tonic langs een lepel en roer maar één keer."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba libre",
+      "steps": [
+        "Snijd de limoenen in partjes, knijp er 2 uit in elk hoog glas en laat ze erin.",
+        "Vul de glazen met ijs en schenk in elk 50 ml rum.",
+        "Vul aan met 150 ml koude cola, roer zacht en serveer."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila sunrise",
+      "steps": [
+        "Vul 4 hoge glazen met ijs en schenk in elk 50 ml tequila.",
+        "Voeg per glas 125 ml sinaasappelsap toe en roer.",
+        "Laat 15 ml grenadinesiroop langzaam langs de rand lopen zodat hij zakt en een kleurverloop vormt, en garneer met een plakje sinaasappel."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the beach",
+      "steps": [
+        "Vul een shaker en 4 hoge glazen met ijs.",
+        "Doe de wodka, perziklikeur, sinaasappelsap en cranberrysap in de shaker en schud 10 seconden.",
+        "Verdeel over de glazen en garneer met een stukje sinaasappel."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Schapendarm (voor merguez)",
     "cornichon-frais": "Augurken (vers)",
     "levain": "Zuurdesemstarter",
-    "psyllium": "Psylliumvezels (poeder)"
+    "psyllium": "Psylliumvezels (poeder)",
+    "vodka": "Wodka",
+    "gin": "Gin",
+    "tequila": "Tequila",
+    "whisky": "Whisky",
+    "cachaca": "Cachaça",
+    "pisco": "Pisco",
+    "bitter-rouge": "Italiaanse rode bitter",
+    "vermouth-rouge": "Rode vermout",
+    "vin-petillant": "Droge mousserende wijn",
+    "liqueur-orange": "Sinaasappellikeur (triple sec)",
+    "curacao-bleu": "Blauwe curaçaolikeur",
+    "creme-cassis": "Zwarte-bessenlikeur",
+    "liqueur-cafe": "Koffielikeur",
+    "liqueur-peche": "Perziklikeur",
+    "bitters-aromatiques": "Aromatische bitters",
+    "sirop-grenadine": "Grenadinesiroop",
+    "sirop-orgeat": "Amandelsiroop (orgeat)",
+    "sirop-sureau": "Vlierbloesemsiroop",
+    "ginger-beer": "Pittige gemberlimonade",
+    "tonic": "Tonic",
+    "cola": "Cola",
+    "jus-canneberge": "Cranberrysap",
+    "jus-tomate": "Tomatensap",
+    "sauce-worcestershire": "Worcestershiresaus",
+    "cereales": "Ontbijtgranen (cornflakes)",
+    "biscotte": "Beschuit",
+    "mais-popcorn": "Popcornmais",
+    "hareng-fume": "Gerookte haring (kipper)",
+    "mere-kombucha": "Kombuchamoeder met startvloeistof",
+    "grains-kefir-fruits": "Waterkefirkorrels",
+    "ecorce-quinquina": "Kinabastpoeder"
   }
 }

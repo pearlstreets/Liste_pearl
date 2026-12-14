@@ -40972,5 +40972,4203 @@
    "0": "repos",
    "4": "feu"
   }
+ },
+ {
+  "id": "bol-cereales-lait-banane",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 260,
+  "protein": 9,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cereales",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "banane",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "bol-muesli-maison-yaourt-miel",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 390,
+  "protein": 12,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "flocons-avoine",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "noisette",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "amande",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "raisins-secs",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "abricot-sec",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "yaourt",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "cafe-filtre-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique",
+   "hiver"
+  ],
+  "kcal": 20,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe-moulu",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 240,
+   "2": 240
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "cafe-creme-lait-mousseux",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "hiver"
+  ],
+  "kcal": 75,
+  "protein": 4,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe-moulu",
+    "qty": 32,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "cafe-latte-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "hiver"
+  ],
+  "kcal": 140,
+  "protein": 7,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe-moulu",
+    "qty": 32,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "long-island-iced-tea-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 280,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "gin",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "rhum",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "tequila",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "liqueur-orange",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "cola",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "bloody-mary-vodka-tomate",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 140,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 180,
+    "unit": "ml"
+   },
+   {
+    "key": "jus-tomate",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sauce-worcestershire",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "celeri-branche",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "old-fashioned-whisky-orange",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "whisky",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cc"
+   },
+   {
+    "key": "bitters-aromatiques",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "orange",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 8,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "espresso-martini-vodka-cafe",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "liqueur-cafe",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "cafe-moulu",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "blue-lagoon-vodka-curacao",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 160,
+    "unit": "ml"
+   },
+   {
+    "key": "curacao-bleu",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "mai-tai-rhum-orgeat",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 230,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "liqueur-orange",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "sirop-orgeat",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "zombie-rhum-agrumes-grenadine",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 260,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 320,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "pamplemousse",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sirop-grenadine",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "pisco-sour-citron-vert-blanc-oeuf",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pisco",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "bitters-aromatiques",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "paloma-tequila-pamplemousse",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tequila",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "pamplemousse",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "hugo-sureau-menthe-vin-petillant",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "printemps",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 140,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vin-petillant",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "sirop-sureau",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "irish-coffee-whisky-creme",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "hiver"
+  ],
+  "kcal": 250,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "whisky",
+    "qty": 160,
+    "unit": "ml"
+   },
+   {
+    "key": "cafe-moulu",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cc"
+   },
+   {
+    "key": "creme",
+    "qty": 150,
+    "unit": "ml"
+   }
+  ]
+ },
+ {
+  "id": "sangria-blanche-peche-raisin",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vin-blanc",
+    "qty": 750,
+    "unit": "ml"
+   },
+   {
+    "key": "peche",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "pomme",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "raisin",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 7200
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "rhum-arrange-ananas-vanille",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "sans-cuisson"
+  ],
+  "kcal": 160,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 700,
+    "unit": "ml"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 2592000
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "limoncello-maison-citron",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 30,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 180,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 700,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 400,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 604800,
+   "2": 300
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "vin-d-orange-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver"
+  ],
+  "kcal": 170,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vin-blanc",
+    "qty": 1500,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "vodka",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 2592000
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "virgin-mojito-menthe-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 60,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cc"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "virgin-pina-colada-ananas-coco",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "enfants",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "lait-coco",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "virgin-mary-tomate-celeri",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "sans-cuisson"
+  ],
+  "kcal": 50,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "jus-tomate",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sauce-worcestershire",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "celeri-branche",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "shirley-temple-grenadine-gingembre",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 110,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ginger-beer",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "sirop-grenadine",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "cerise",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "spritz-virgin-agrumes-tonic",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 80,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "jus-orange",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "pamplemousse",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "tonic",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sirop-grenadine",
+    "qty": 20,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "mocktail-fruits-rouges-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 70,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "framboise",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "myrtille",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "limonade-menthe-concombre-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 90,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "concombre",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "the-glace-peche-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "ete"
+  ],
+  "kcal": 80,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "the-noir",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "peche",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 7200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "eau-infusee-concombre-citron-menthe",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 15,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "concombre",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 12,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "tonic-maison-quinquina-agrumes",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 40,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 70,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ecorce-quinquina",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "acide-citrique",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citronnelle",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 1200,
+   "2": 86400
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "cola-maison-agrumes-epices",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 30,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 90,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "badiane",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "gingembre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-vanille",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "acide-citrique",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 1200,
+   "2": 300
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "orangeade-maison-petillante",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 110,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "eau-fleur-oranger",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "smoothie-vert-epinard-kiwi-banane",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "leger",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 3,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "epinard",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "lait-amande",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "glacons",
+    "qty": 8,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "iced-latte-cafe-glace-lait",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete"
+  ],
+  "kcal": 110,
+  "protein": 5,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe-moulu",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "cafe-dalgona-fouette-lait-froid",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete"
+  ],
+  "kcal": 150,
+  "protein": 7,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "sirop-orgeat-maison-amande",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 40,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "batch"
+  ],
+  "kcal": 120,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "amande",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "eau-fleur-oranger",
+    "qty": 1,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 7200,
+   "2": 300
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "kefir-de-fruits-citron-abricot",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "leger"
+  ],
+  "kcal": 50,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "grains-kefir-fruits",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "abricot-sec",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 172800,
+   "2": 86400
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "tartines-pate-a-tartiner",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "enfants",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 290,
+  "protein": 7,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "baguette",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pate-a-tartiner",
+    "qty": 4,
+    "unit": "cs"
+   }
+  ]
+ },
+ {
+  "id": "biscottes-beurre-confiture",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 230,
+  "protein": 4,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "biscotte",
+    "qty": 12,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "confiture",
+    "qty": 120,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "lait-fraise-maison-mixe",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "printemps",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 165,
+  "protein": 7,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "fraise",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-vanille",
+    "qty": 8,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "sandwich-jambon-beurre",
+  "image": false,
+  "course": "plat",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 520,
+  "protein": 26,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "baguette",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "jambon-blanc",
+    "qty": 320,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "pates-au-beurre-parmesan",
+  "image": false,
+  "course": "plat",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique"
+  ],
+  "kcal": 520,
+  "protein": 18,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pates",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "parmesan",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 600
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "popcorn-maison-sucre",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique"
+  ],
+  "kcal": 210,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mais-popcorn",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 180
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "pain-barre-chocolat-gouter",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 310,
+  "protein": 7,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "baguette",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 100,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "petit-dejeuner-ecossais-complet",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "hiver"
+  ],
+  "kcal": 820,
+  "protein": 40,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "saucisse",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "bacon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "boudin-noir",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "champignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "haricots-blancs",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "coulis-tomate",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 4,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1200,
+   "2": 720
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "petit-dejeuner-irlandais-complet",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 35,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "hiver"
+  ],
+  "kcal": 780,
+  "protein": 38,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "saucisse",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "bacon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "boudin-noir",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "champignon",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "haricots-blancs",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "coulis-tomate",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "pain-campagne",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 720
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "black-pudding-poele-toast-oeuf",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "rapide",
+   "hiver"
+  ],
+  "kcal": 560,
+  "protein": 26,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "boudin-noir",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "pain-campagne",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "tomate",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "kippers-beurre-citron-pain-grille",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "rapide"
+  ],
+  "kcal": 430,
+  "protein": 28,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "hareng-fume",
+    "qty": 480,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pain-campagne",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 300
+  },
+  "stepKinds": {
+   "1": "four"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "oeufs-poches-pain-grille-ciboulette",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 15,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique"
+  ],
+  "kcal": 290,
+  "protein": 16,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 8,
+    "unit": "u"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "pain-campagne",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 180
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "jus-orange-presse-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 110,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 1600,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 8,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "jus-pomme-maison-centrifugeuse",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 120,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "jus-carotte-orange-gingembre",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 110,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "carotte",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "gingembre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "jus-pamplemousse-presse",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 90,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pamplemousse",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "jus-raisin-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 140,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "raisin",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "jus-tomate-maison-celeri",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "leger",
+   "ete"
+  ],
+  "kcal": 60,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "tomate",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "celeri-branche",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 900
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "jus-ananas-frais-menthe",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 100,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "ananas",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 5,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "jus-multivitamine-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 150,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "banane",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "jus-vert-pomme-concombre-epinard",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "printemps",
+   "sans-cuisson"
+  ],
+  "kcal": 90,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "concombre",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "epinard",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "celeri-branche",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 15,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "cappuccino-maison-cacao",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "hiver"
+  ],
+  "kcal": 110,
+  "protein": 6,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe-moulu",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "cacao",
+    "qty": 5,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "kombucha-the-noir-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 20,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "leger"
+  ],
+  "kcal": 35,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "the-noir",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "mere-kombucha",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "2": 604800
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "golden-milk-curcuma-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 130,
+  "protein": 6,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "curcuma",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "gingembre",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 300
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "eggnog-lait-de-poule-rhum",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 20,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "hiver"
+  ],
+  "kcal": 330,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "muscade",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "rhum",
+    "qty": 80,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 480
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "mojito-rhum-menthe-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cc"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "pina-colada-ananas-coco",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 290,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "lait-coco",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "caipirinha-cachaca-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cachaca",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 8,
+    "unit": "cc"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "daiquiri-rhum-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 180,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "cosmopolitan-vodka-canneberge",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 160,
+    "unit": "ml"
+   },
+   {
+    "key": "liqueur-orange",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "jus-canneberge",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "spritz-bitter-vin-petillant",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 160,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "bitter-rouge",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "vin-petillant",
+    "qty": 360,
+    "unit": "ml"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "negroni-gin-vermouth-bitter",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "gin",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "vermouth-rouge",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "bitter-rouge",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "americano-bitter-vermouth-eau-gazeuse",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 130,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "bitter-rouge",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "vermouth-rouge",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "bellini-peche-vin-petillant",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 140,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "peche",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "vin-petillant",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 10,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "mimosa-orange-vin-petillant",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 120,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "vin-petillant",
+    "qty": 400,
+    "unit": "ml"
+   }
+  ]
+ },
+ {
+  "id": "kir-vin-blanc-creme-cassis",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 150,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vin-blanc",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "creme-cassis",
+    "qty": 80,
+    "unit": "ml"
+   }
+  ]
+ },
+ {
+  "id": "sangria-vin-rouge-fruits",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 210,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vin-rouge",
+    "qty": 750,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pomme",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "liqueur-orange",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 16,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 7200
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "ti-punch-rhum-agricole-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 160,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "moscow-mule-vodka-ginger-beer",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "ginger-beer",
+    "qty": 480,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "gin-tonic-citron-vert",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 150,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "gin",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "tonic",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "cuba-libre-rhum-cola",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 180,
+  "protein": 0,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhum",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "cola",
+    "qty": 600,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "tequila-sunrise-orange-grenadine",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tequila",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "sirop-grenadine",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "orange",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "glacons",
+    "qty": 20,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "sex-on-the-beach-vodka-peche",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 210,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vodka",
+    "qty": 160,
+    "unit": "ml"
+   },
+   {
+    "key": "liqueur-peche",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "jus-canneberge",
+    "qty": 240,
+    "unit": "ml"
+   },
+   {
+    "key": "glacons",
+    "qty": 24,
+    "unit": "u"
+   }
+  ]
  }
 ]
