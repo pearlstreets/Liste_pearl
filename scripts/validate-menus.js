@@ -180,9 +180,11 @@ function validerCatalogue() {
   PAIRS.forEach((p, i) => ok(p.qty > 0 && UNITS.includes(p.unit), 'meta : couple quantite:unite invalide', `#${i} ${JSON.stringify(p)}`));
   const LINE_W = meta.LINE_W;
   const PAIR_BITS = meta.PAIR_BITS;
-  if (!(LINE_W === 3 || LINE_W === 4) || PAIR_BITS !== (LINE_W === 3 ? 8 : 14)) { err(`catalogue : LINE_W ${LINE_W} et PAIR_BITS ${PAIR_BITS} incoherents`); return; }
+  const ING_BITS = meta.ING_BITS === undefined ? 9 : meta.ING_BITS;
+  if (!(Number.isInteger(ING_BITS) && ING_BITS >= 9 && ING_BITS <= 12)) { err(`catalogue : ING_BITS ${ING_BITS} hors de 9 a 12`); return; }
+  if (!(LINE_W === 3 || LINE_W === 4) || PAIR_BITS !== 6 * LINE_W - 1 - ING_BITS) { err(`catalogue : LINE_W ${LINE_W}, ING_BITS ${ING_BITS} et PAIR_BITS ${PAIR_BITS} incoherents`); return; }
   ok(PAIRS.length <= Math.pow(2, PAIR_BITS), 'meta : trop de couples quantite:unite', `${PAIRS.length}`);
-  ok(ING_KEYS.length <= 512, 'meta : plus de 512 ingredients (9 bits)', `${ING_KEYS.length}`);
+  ok(ING_KEYS.length <= Math.pow(2, ING_BITS), `meta : plus de ${Math.pow(2, ING_BITS)} ingredients (${ING_BITS} bits)`, `${ING_KEYS.length}`);
   const CONT = meta.PHRASE_CONT;
   if (CONT !== 2048) { err(`catalogue : PHRASE_CONT ${CONT} (2048 attendu)`); return; }
   const PM = typeof meta.PHRASE_META === 'string' && meta.PHRASE_META ? meta.PHRASE_META.split('|').map((p) => p.split(',').map(Number)) : [];
@@ -317,9 +319,9 @@ function validerCatalogue() {
       const x = lireB64(blocLignes[b], decalLignes[b], LINE_W);
       decalLignes[b] += LINE_W;
       if (x < 0) { agg('lignes : bloc tronque ou caractere invalide', ctx); break; }
-      const ingI = x % 512;
-      const pairI = Math.floor(x / 512) % Math.pow(2, PAIR_BITS);
-      const opt = Math.floor(x / Math.pow(2, 9 + PAIR_BITS)) === 1;
+      const ingI = x % Math.pow(2, ING_BITS);
+      const pairI = Math.floor(x / Math.pow(2, ING_BITS)) % Math.pow(2, PAIR_BITS);
+      const opt = Math.floor(x / Math.pow(2, ING_BITS + PAIR_BITS)) === 1;
       const key = ING_KEYS[ingI];
       const pair = PAIRS[pairI];
       if (!key || !pair) { agg('lignes : indice d\'ingredient ou de couple inconnu', ctx); continue; }

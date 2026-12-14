@@ -101,6 +101,7 @@ describe.each(['gen', 'gen-fixture'])('donnees %s', (dir) => {
       titres.push(...t);
     }
     const pairBits = meta.PAIR_BITS;
+    const ingBits = meta.ING_BITS || 9;
     for (let i = 0; i < meta.N; i++) {
       const b = Math.floor(i / meta.SHARD);
       if (i % meta.SHARD === 0) { li = 0; si = 0; }
@@ -113,8 +114,8 @@ describe.each(['gen', 'gen-fixture'])('donnees %s', (dir) => {
         const v = readInt(lignesBloc[b], li * meta.LINE_W, meta.LINE_W);
         li++;
         expect(v).toBeGreaterThanOrEqual(0);
-        const ing = ING[v % 512];
-        const pr = Math.floor(v / 512) % (1 << pairBits);
+        const ing = ING[v % (1 << ingBits)];
+        const pr = Math.floor(v / (1 << ingBits)) % (1 << pairBits);
         expect(PAIRS[pr]).toBeDefined();
         const [qty, unit] = PAIRS[pr].split(':');
         const f = ingredients[ing];
