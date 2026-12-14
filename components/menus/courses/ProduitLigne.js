@@ -137,7 +137,7 @@ const s = creerStyles(() => ({
   },
   haut: { flexDirection: 'row', alignItems: 'baseline', marginBottom: 8 },
   ingredient: { flex: 1, fontSize: 13, fontWeight: '600', color: T.muted, marginRight: 8 },
-  besoin: { fontSize: 12, color: T.faint, maxWidth: '45%', textAlign: 'right' },
+  besoin: { fontSize: 12, color: T.muted, maxWidth: '45%', textAlign: 'right' },
   produit: { flexDirection: 'row', alignItems: 'center' },
   photoVide: { backgroundColor: T.subtle, alignItems: 'center', justifyContent: 'center' },
   nom: { fontSize: 15, fontWeight: '600', color: T.ink },

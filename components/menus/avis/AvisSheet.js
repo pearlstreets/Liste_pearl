@@ -124,6 +124,6 @@ const s = creerStyles(() => ({
   titre: { fontSize: 20, fontWeight: '700', color: T.ink, textAlign: 'center' },
   sous: { fontSize: 14, color: T.muted, textAlign: 'center', marginTop: 8, marginBottom: 12 },
   champ: { minHeight: 110, maxHeight: 200, textAlignVertical: 'top', marginTop: 16 },
-  compteur: { fontSize: 12, color: T.faint, textAlign: 'right', marginTop: 4 },
+  compteur: { fontSize: 12, color: T.muted, textAlign: 'right', marginTop: 4 },
   erreur: { fontSize: 14, color: T.danger, marginTop: 8, textAlign: 'center' },
 }));

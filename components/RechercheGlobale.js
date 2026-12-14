@@ -19,7 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Modal from './DeuxEcrans';
-import { MARCHE, TYPO, RAYON, ESPACE, TAILLES } from './ui/marche';
+import { MARCHE, TYPO, RAYON, ESPACE, TAILLES, rondNav, ICONE_NAV } from './ui/marche';
 import { creerStyles } from './ui/apparence';
 import { Empty } from './menus/ui';
 import { useCurrency } from './commun/devise';
@@ -363,7 +363,9 @@ export default function RechercheGlobale({ visible, onClose }) {
           accessibilityRole="button"
           accessibilityLabel={t('rechercheGlobale.retour')}
         >
-          <Ionicons name="chevron-back" size={20} color={MARCHE.ink} />
+          <View style={rondNav()}>
+            <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
+          </View>
           <Text style={s.retourTxt} numberOfLines={1}>
             {t(`rechercheGlobale.sections.${section}`)}
           </Text>

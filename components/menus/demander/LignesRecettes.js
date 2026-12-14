@@ -114,7 +114,7 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
                 {titreRepas(r)}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={T.faint} />
+            <Ionicons name="chevron-forward" size={18} color={T.muted} />
           </TouchableOpacity>
         ))}
       </View>

@@ -327,7 +327,7 @@ export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDo
                   {x.recipeId ? texts.recipeTitle(x.recipeId) : t('week.free')}
                 </Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={T.faint} />
+              <Ionicons name="chevron-forward" size={18} color={T.muted} />
             </TouchableOpacity>
           ))}
         </ScrollView>
@@ -596,7 +596,7 @@ const LigneRemplacer = memo(function LigneRemplacer({ r, titre, meta, ingredient
           </Text>
         ) : null}
       </View>
-      <Ionicons name="chevron-forward" size={20} color={T.faint} />
+      <Ionicons name="chevron-forward" size={18} color={T.muted} />
     </TouchableOpacity>
   );
 });
@@ -1175,7 +1175,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  hint: { fontSize: 12, color: T.faint, textAlign: 'center', marginTop: 8 },
+  hint: { fontSize: 12, color: T.muted, textAlign: 'center', marginTop: 8 },
   chaqueRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, minHeight: 48 },
   chaqueAide: { fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 18 },
   pickHead: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },

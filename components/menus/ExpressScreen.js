@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES, RAYON, TYPO } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import { Chip, PrimaryButton, GhostButton, Field } from './ui';
 import { useMenus } from './MenusContext';
 import useT from './useT';
@@ -49,11 +49,11 @@ function Header({ title, onBack, t, icon = 'close', glisser }) {
       <View style={s.top}>
         <TouchableOpacity
           onPress={onBack}
-          style={s.x}
+          style={[s.x, rondNav()]}
           accessibilityRole="button"
           accessibilityLabel={t(icon === 'close' ? 'common.close' : 'common.back')}
         >
-          <Ionicons name={icon === 'close' ? 'close' : 'chevron-back'} size={26} color={T.ink} />
+          <Ionicons name={icon === 'close' ? 'close' : 'chevron-back'} size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
         <Text style={s.topTitle} numberOfLines={1}>
           {title}
@@ -221,7 +221,7 @@ const MealCard = memo(function MealCard({
                 hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 accessibilityLabel="-"
               >
-                <Ionicons name="remove" size={16} color={T.ink} />
+                <Ionicons name="remove" size={18} color={T.ink} />
               </TouchableOpacity>
               <Text
                 style={s.miniVal}
@@ -236,7 +236,7 @@ const MealCard = memo(function MealCard({
                 hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 accessibilityLabel="+"
               >
-                <Ionicons name="add" size={16} color={T.ink} />
+                <Ionicons name="add" size={18} color={T.ink} />
               </TouchableOpacity>
             </View>
           ) : (
@@ -259,7 +259,7 @@ const MealCard = memo(function MealCard({
           style={[s.action, { marginLeft: 12 }]}
           accessibilityRole="button"
         >
-          <Ionicons name="trash-outline" size={16} color={T.danger} />
+          <Ionicons name="trash-outline" size={18} color={T.danger} />
           <Text style={[s.actionTxt, { color: T.danger }]} numberOfLines={1}>{t('express.remove')}</Text>
         </TouchableOpacity>
       </View>
@@ -758,7 +758,7 @@ const StoreRow = memo(function StoreRow({ color, initial, name, text, onPress, f
       {fav ? (
         <Ionicons name="star" size={18} color={T.ink} />
       ) : (
-        <Ionicons name="chevron-forward" size={20} color={T.faint} />
+        <Ionicons name="chevron-forward" size={18} color={T.muted} />
       )}
     </TouchableOpacity>
   );

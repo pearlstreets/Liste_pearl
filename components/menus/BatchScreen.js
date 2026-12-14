@@ -16,7 +16,7 @@ import {
 } from '../../lib/menus';
 import { parseISO, toISO } from '../../lib/menus/weeks';
 import { T, SERIF, TAILLES, RAYON } from './theme';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import { Empty, PrimaryButton, GhostButton, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import CookMode from './CookMode';
@@ -69,11 +69,11 @@ function Header({ title, onClose, t, glisser }) {
       <View style={s.top}>
         <TouchableOpacity
           onPress={onClose}
-          style={s.x}
+          style={[s.x, rondNav()]}
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
         >
-          <Ionicons name="close" size={26} color={T.ink} />
+          <Ionicons name="close" size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
         <Text style={s.topTitle} numberOfLines={1}>
           {title}

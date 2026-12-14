@@ -323,7 +323,7 @@ function Summary({ result, onClose, insets }) {
                     <Text style={s.cmpTo} maxFontSizeMultiplier={1.3}>
                       {unitTxt(p, p.to)}
                     </Text>
-                    <Ionicons name="chevron-forward" size={15} color={A.muted} />
+                    <Ionicons name="chevron-forward" size={18} color={A.muted} />
                   </TouchableOpacity>
                 ))}
               </>
@@ -1191,7 +1191,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               hitSlop={6}
               style={s.smallBtn}
             >
-              <Ionicons name="trash-outline" size={15} color={A.ink} />
+              <Ionicons name="trash-outline" size={18} color={A.ink} />
               <Text style={s.smallBtnTxt} numberOfLines={1}>
                 {t('muscu.sx.remove_set', 'Retirer la série')}
               </Text>
@@ -1237,7 +1237,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           style={s.header}
           onLayout={(e) => setBasEntete(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
         >
-          <IconBtn name="close" onPress={onQuit} label={t('common.close')} size={34} />
+          <IconBtn nav name="close" onPress={onQuit} label={t('common.close')} />
           <View style={s.headBars}>
             <ProgressSegments total={Math.max(1, exCount)} current={cursor ? cursor.i + 1 : exCount} />
           </View>
@@ -2009,11 +2009,11 @@ const s = creerStyles(() => ({
     paddingHorizontal: ESPACE.m,
     borderRadius: RAYON.puce,
     backgroundColor: A.card,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
     shadowRadius: 6,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 1,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   chipTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   exName: { marginTop: 6, marginBottom: ESPACE.m, fontSize: 28, lineHeight: 32 },
@@ -2118,11 +2118,11 @@ const s = creerStyles(() => ({
     paddingHorizontal: ESPACE.l,
     borderRadius: RAYON.puce,
     backgroundColor: '#F2B630',
-    shadowColor: A.shadow,
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   recTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   cmpBox: {
@@ -2130,11 +2130,11 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
     padding: 16,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   cmpPct: { fontSize: 15, fontWeight: '700', color: A.greenText },
   cmpLab: { ...TYPE.label, marginBottom: 2 },
@@ -2203,11 +2203,11 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
     paddingVertical: ESPACE.l,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   sumStatCol: { flex: 1, paddingHorizontal: ESPACE.m },
   sumStatDiv: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: MARCHE.border },

@@ -139,7 +139,7 @@ export function ProgrammesPrecedents() {
                 : t('muscu.mp_prevVide', 'Gardés ici quand vous recréez le programme ou utilisez un modèle')}
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={A.faint} />
+          <Ionicons name="chevron-forward" size={18} color={A.muted} />
         </TouchableOpacity>
       </Groupe>
       <Sheet
@@ -374,11 +374,11 @@ const s = creerStyles(() => ({
     backgroundColor: A.card,
     borderRadius: RAYON.carte,
     overflow: 'hidden',
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   row: {
     minHeight: 64,

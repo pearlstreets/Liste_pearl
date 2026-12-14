@@ -233,7 +233,7 @@ function ProfilInvite() {
             <Text style={TYPE.title}>{t('muscu.av_hub_youTitle')}</Text>
             <TexteEquilibre style={s.inviteSub}>{t('muscu.av_hub_youSub')}</TexteEquilibre>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={A.faint} />
+          <Ionicons name="chevron-forward" size={18} color={A.muted} />
         </Card>
       </TouchableOpacity>
       <Sheet
@@ -568,7 +568,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
               {m.texts.recipeTitle(suggestion.item.recipe.id)}
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={A.faint} />
+          <Ionicons name="chevron-forward" size={18} color={A.muted} />
         </TouchableOpacity>
       ) : null}
 
@@ -887,5 +887,5 @@ const s = creerStyles(() => ({
   trendAdvice: { fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 18 },
   tip: { flexDirection: 'row', marginVertical: ESPACE.xs },
   tipTxt: { flex: 1, fontSize: 14, color: T.ink, marginLeft: 8, lineHeight: 20 },
-  disclaimer: { fontSize: 12, color: T.faint, marginTop: 16, lineHeight: 16, textAlign: 'center' },
+  disclaimer: { fontSize: 12, color: T.muted, marginTop: 16, lineHeight: 16, textAlign: 'center' },
 }));

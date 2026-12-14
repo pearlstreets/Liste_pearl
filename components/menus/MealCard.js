@@ -141,7 +141,7 @@ function MealCard({
                 <Text style={s.nearbyName} numberOfLines={1}>
                   {sh.name}
                 </Text>
-                <Ionicons name="chevron-forward" size={16} color={T.muted} />
+                <Ionicons name="chevron-forward" size={18} color={T.muted} />
               </TouchableOpacity>
             ))}
           </View>
@@ -345,7 +345,7 @@ function MealCard({
               accessibilityLabel={t('parcours.removeMeal')}
               hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
             >
-              <Ionicons name="trash-outline" size={17} color={T.ink} />
+              <Ionicons name="trash-outline" size={20} color={T.ink} />
             </TouchableOpacity>
           </>
         )}
@@ -389,8 +389,8 @@ const s = creerStyles(() => ({
   rowBody: { flex: 1, minWidth: 0, marginLeft: 16 },
   euros: { flexShrink: 0, fontVariant: ['tabular-nums'], fontSize: 13, fontWeight: '700', color: T.faint, letterSpacing: 0.5 },
   priceLine: { fontSize: 13, color: T.muted, fontWeight: '600', marginTop: 2 },
-  mainIng: { fontSize: 13, color: T.faint, marginTop: 3 },
-  raison: { fontSize: 12, color: T.faint, marginTop: 2 },
+  mainIng: { fontSize: 13, color: T.muted, marginTop: 3 },
+  raison: { fontSize: 12, color: T.muted, marginTop: 2 },
   chezVous: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
   chezVousTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: T.brandDark, marginLeft: 4 },
   roundAct: {

@@ -63,7 +63,7 @@ import useT from './useT';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import BarreDemander from './demander/BarreDemander';
-import { MARCHE, RAYON, TYPO } from '../ui/marche';
+import { MARCHE, RAYON, TYPO, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
@@ -1075,7 +1075,9 @@ export default function DiscoverScreen({
       accessibilityLabel={t('common.back')}
       hitSlop={HIT}
     >
-      <Ionicons name="chevron-back" size={20} color={T.ink} />
+      <View style={rondNav()}>
+        <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
+      </View>
       <Text style={s.retourTxt} numberOfLines={1}>
         {t(`discover.modes.${mode}`)}
       </Text>
@@ -1414,7 +1416,7 @@ const s = creerStyles(() => ({
   // Titre d'une rangée de suggestions : plus marqué que les libellés, pour lire la page par sections.
   sectionTitre: { fontSize: 17, fontWeight: '700', color: T.ink, marginTop: 16, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  tip: { fontSize: 12, color: T.faint },
+  tip: { fontSize: 12, color: T.muted },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -7,7 +7,7 @@ import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T } from './theme';
-import { MARCHE, RAYON } from '../ui/marche';
+import { MARCHE, RAYON, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { Chip, Field, PrimaryButton, GhostButton } from './ui';
@@ -299,12 +299,12 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
         {vue === 'gerer' ? (
           <TouchableOpacity
             onPress={() => setVue('choisir')}
-            style={s.retour}
+            style={[s.retour, rondNav()]}
             accessibilityRole="button"
             accessibilityLabel={t('common.back')}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
-            <Ionicons name="chevron-back" size={22} color={T.ink} />
+            <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
           </TouchableOpacity>
         ) : null}
         <TexteEquilibre style={[s.titre, { flex: 1 }]}>

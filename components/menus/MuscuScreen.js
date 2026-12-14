@@ -36,7 +36,7 @@ import { muscuResumeAtLaunch, takeMuscuResume } from '../../lib/menus/muscuResum
 import { addEau } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
 import { T, TAILLES } from './theme';
-import { RAYON, ESPACE } from '../ui/marche';
+import { RAYON, ESPACE, MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
@@ -309,7 +309,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
             accessibilityRole="button"
             accessibilityLabel={t('muscu.av_hub_back')}
           >
-            <Ionicons name="chevron-back" size={20} color={A.ink} />
+            <View style={rondNav()}>
+              <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
+            </View>
             <Text style={s.retourTxt}>{t('muscu.av_hub_back')}</Text>
           </TouchableOpacity>
         ) : null}
@@ -379,7 +381,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               accessibilityRole="button"
               accessibilityLabel={t('muscu.v2_today')}
             >
-              <Ionicons name="chevron-back" size={20} color={A.ink} />
+              <View style={rondNav()}>
+                <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
+              </View>
               <Text style={s.retourTxt}>{t('muscu.v2_today')}</Text>
               <Text style={s.pageTitre} numberOfLines={1} accessibilityRole="header">
                 {t(LIBELLES.nutrition)}
@@ -549,7 +553,7 @@ const s = creerStyles(() => ({
     height: 44,
     paddingHorizontal: TAILLES.marge,
   },
-  retourNutri: { flexDirection: 'row', alignItems: 'center', height: TAILLES.boutonPetit },
+  retourNutri: { flexDirection: 'row', alignItems: 'center', minHeight: TAILLES.boutonPetit },
   retourTxt: { fontSize: 15, fontWeight: '500', color: A.muted, marginLeft: 4 },
   pageTitre: {
     flex: 1,

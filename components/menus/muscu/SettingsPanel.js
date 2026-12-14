@@ -7,7 +7,7 @@ import { View, Text, ScrollView, TouchableOpacity, Share } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, TYPE, Sheet, BlackButton, ScreenTitle, ask } from './kit';
-import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
+import { RAYON, TAILLES, ESPACE, MARCHE, rondNav, ICONE_NAV } from '../../ui/marche';
 import { Fields, summary, useFmt } from './ProfileForm';
 import { hourLabel, clockLabel } from '../../../lib/menus/muscu';
 import { lieuAffiche } from '../../../lib/menus/sport';
@@ -189,7 +189,9 @@ export default function SettingsPanel({ onBack, bottomPad = 60, p, personnes }) 
         accessibilityRole="button"
         accessibilityLabel={t('muscu.hub_title')}
       >
-        <Ionicons name="chevron-back" size={20} color={A.ink} />
+        <View style={rondNav()}>
+          <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
+        </View>
         <Text style={s.backTxt}>{t('muscu.hub_title')}</Text>
       </TouchableOpacity>
       <ScreenTitle title={t('muscu.av_hub_settings')} small style={{ marginTop: 6 }} />
@@ -213,7 +215,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60, p, personnes }) 
                     {sum(row)}
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={18} color={A.faint} />
+                <Ionicons name="chevron-forward" size={18} color={A.muted} />
               </TouchableOpacity>
             ))}
           </View>
@@ -243,7 +245,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60, p, personnes }) 
                   {t('muscu.set_addPersonSub', "Suivez l'entraînement d'un proche")}
                 </Text>
               </View>
-              <Ionicons name="chevron-forward" size={18} color={A.faint} />
+              <Ionicons name="chevron-forward" size={18} color={A.muted} />
             </TouchableOpacity>
           </View>
         </>
@@ -328,11 +330,11 @@ const s = creerStyles(() => ({
     backgroundColor: A.card,
     borderRadius: RAYON.carte,
     overflow: 'hidden',
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   row: {
     minHeight: 70,

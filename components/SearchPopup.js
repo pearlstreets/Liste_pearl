@@ -319,7 +319,7 @@ const SearchItem = React.memo(
                 {formatPrice(item.price)}
               </Text>
               {!!item.unitPrice && (
-                <Text style={{ marginLeft: 8, color: MARCHE.faint, flexShrink: 1 }} numberOfLines={1}>{item.unitPrice}</Text>
+                <Text style={{ marginLeft: 8, color: MARCHE.muted, flexShrink: 1 }} numberOfLines={1}>{item.unitPrice}</Text>
               )}
             </View>
           </View>
@@ -328,16 +328,16 @@ const SearchItem = React.memo(
               onPress={() => setQty(1)}
               onLongAction={inc}
               style={{
-                width: 32,
-                height: 32,
+                width: 40,
+                height: 40,
                 flexShrink: 0,
-                borderRadius: 16,
+                borderRadius: 20,
                 borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Ionicons name="add" size={18} color={MARCHE.ink} />
+              <Ionicons name="add" size={20} color={MARCHE.ink} />
             </RptBtn>
           ) : (
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -346,34 +346,34 @@ const SearchItem = React.memo(
                   onPress={() => setQty(0)}
                   onLongAction={() => setQty(0)}
                   style={{
-                    width: 32,
-                    height: 32,
+                    width: 40,
+                    height: 40,
                     flexShrink: 0,
-                    borderRadius: 16,
+                    borderRadius: 20,
                     borderWidth: 1.5,
                     borderColor: ETATS.erreur.texte,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name="trash-outline" size={16} color={ETATS.erreur.texte} />
+                  <Ionicons name="trash-outline" size={20} color={ETATS.erreur.texte} />
                 </RptBtn>
               ) : (
                 <RptBtn
                   onPress={dec}
                   onLongAction={dec}
                   style={{
-                    width: 32,
-                    height: 32,
+                    width: 40,
+                    height: 40,
                     flexShrink: 0,
-                    borderRadius: 16,
+                    borderRadius: 20,
                     borderWidth: 1.5,
                     borderColor: MARCHE.borderInput,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name="remove" size={16} color={MARCHE.muted} />
+                  <Ionicons name="remove" size={20} color={MARCHE.muted} />
                 </RptBtn>
               )}
               <Text
@@ -395,16 +395,16 @@ const SearchItem = React.memo(
                 onPress={inc}
                 onLongAction={inc}
                 style={{
-                  width: 32,
-                  height: 32,
+                  width: 40,
+                  height: 40,
                   flexShrink: 0,
-                  borderRadius: 16,
+                  borderRadius: 20,
                   borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Ionicons name="add" size={16} color={MARCHE.ink} />
+                <Ionicons name="add" size={20} color={MARCHE.ink} />
               </RptBtn>
             </View>
           )}
@@ -719,7 +719,7 @@ export default function SearchPopup({
               renderItem={renderItem}
               extraData={selectedItems}
               ListEmptyComponent={
-                <TexteEquilibre style={{ textAlign: 'center', color: MARCHE.faint, marginTop: 24 }}>
+                <TexteEquilibre style={{ textAlign: 'center', color: MARCHE.muted, marginTop: 24 }}>
                   {t('searchPopup.noResults') || 'No results'}
                 </TexteEquilibre>
               }
@@ -782,34 +782,34 @@ export default function SearchPopup({
                                 onPress={() => handleRemove(a.item.id)}
                                 onLongAction={() => handleRemove(a.item.id)}
                                 style={{
-                                  width: 28,
-                                  height: 28,
+                                  width: 36,
+                                  height: 36,
                                   flexShrink: 0,
-                                  borderRadius: 14,
+                                  borderRadius: 18,
                                   borderWidth: 1.5,
                                   borderColor: ETATS.erreur.texte,
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                 }}
                               >
-                                <Ionicons name="trash-outline" size={14} color={ETATS.erreur.texte} />
+                                <Ionicons name="trash-outline" size={18} color={ETATS.erreur.texte} />
                               </RptBtn>
                             ) : (
                               <RptBtn
                                 onPress={() => onQtyDelta(a.item, -1)}
                                 onLongAction={() => onQtyDelta(a.item, -1)}
                                 style={{
-                                  width: 28,
-                                  height: 28,
+                                  width: 36,
+                                  height: 36,
                                   flexShrink: 0,
-                                  borderRadius: 14,
+                                  borderRadius: 18,
                                   borderWidth: 1.5,
                                   borderColor: MARCHE.borderInput,
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                 }}
                               >
-                                <Ionicons name="remove" size={14} color={MARCHE.muted} />
+                                <Ionicons name="remove" size={18} color={MARCHE.muted} />
                               </RptBtn>
                             )}
                             <Text
@@ -831,16 +831,16 @@ export default function SearchPopup({
                               onPress={() => onQtyDelta(a.item, 1)}
                               onLongAction={() => onQtyDelta(a.item, 1)}
                               style={{
-                                width: 28,
-                                height: 28,
+                                width: 36,
+                                height: 36,
                                 flexShrink: 0,
-                                borderRadius: 14,
+                                borderRadius: 18,
                                 borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card,
                                 alignItems: 'center',
                                 justifyContent: 'center',
                               }}
                             >
-                              <Ionicons name="add" size={14} color={MARCHE.ink} />
+                              <Ionicons name="add" size={18} color={MARCHE.ink} />
                             </RptBtn>
                           </View>
                         </View>

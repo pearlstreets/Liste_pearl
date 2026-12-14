@@ -1195,7 +1195,7 @@ const s = creerStyles(() => ({
   segOn: {
     backgroundColor: MARCHE.card,
     shadowColor: '#000',
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.06,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,

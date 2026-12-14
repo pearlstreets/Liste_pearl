@@ -168,7 +168,7 @@ function CalendrierSeances({ onOuvrir, journal }) {
                           .join(' · ')}
                       </Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color={A.faint} />
+                    <Ionicons name="chevron-forward" size={18} color={A.muted} />
                   </TouchableOpacity>
                 );
               })
@@ -197,7 +197,7 @@ const s = creerStyles(() => ({
     textAlign: 'center',
     fontSize: 12,
     fontWeight: '600',
-    color: A.faint,
+    color: A.muted,
     paddingVertical: 4,
   },
   case: { flex: 1, alignItems: 'center', height: 44, justifyContent: 'center' },

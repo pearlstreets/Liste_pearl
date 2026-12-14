@@ -82,5 +82,5 @@ const s = creerStyles(() => ({
     marginTop: 8,
   },
   caseOn: {},
-  txt: { fontSize: 13, color: C.faint, marginLeft: 5 },
+  txt: { fontSize: 13, color: C.muted, marginLeft: 5 },
 }));

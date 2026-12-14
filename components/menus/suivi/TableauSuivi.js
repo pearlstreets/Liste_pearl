@@ -363,10 +363,10 @@ const s = creerStyles(() => ({
     flexShrink: 0,
     fontVariant: ['tabular-nums'],
   },
-  note: { fontSize: 12, color: C.faint, marginTop: 8 },
-  vide: { fontSize: 13, color: C.faint, paddingVertical: 20, textAlign: 'center' },
+  note: { fontSize: 12, color: C.muted, marginTop: 8 },
+  vide: { fontSize: 13, color: C.muted, paddingVertical: 20, textAlign: 'center' },
   videBloc: { alignItems: 'center', justifyContent: 'center', paddingVertical: ESPACE.l, gap: ESPACE.m },
-  videTxt: { fontSize: 13, color: C.faint, textAlign: 'center' },
+  videTxt: { fontSize: 13, color: C.muted, textAlign: 'center' },
   videBtn: { alignSelf: 'center' },
   ligneJour: {
     flexDirection: 'row',

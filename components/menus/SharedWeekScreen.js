@@ -10,6 +10,7 @@ import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekLabel } from './WeekScreen';
 import { creerStyles } from '../ui/apparence';
+import { MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
 function titleOf(meal, known, texts, t) {
@@ -123,11 +124,11 @@ export default function SharedWeekScreen({ weeks, onClose }) {
       <View style={s.head}>
         <TouchableOpacity
           onPress={onClose}
-          style={s.close}
+          style={[s.close, rondNav()]}
           accessibilityLabel={t('common.back')}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
-          <Ionicons name="chevron-back" size={26} color={T.ink} />
+          <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
         <Text style={s.title} numberOfLines={1}>
           {t('shared.title')}

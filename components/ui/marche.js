@@ -106,10 +106,25 @@ export const TYPO = {
   boutonPetit: { fontSize: 14, fontWeight: '600' },
 };
 
+// Boutons retour et fermer des écrans et feuilles (14/12) : le même rond partout, comme RoundIcon.
+// Fonction : lue au rendu, elle suit le mode clair ou sombre.
+export const rondNav = () => ({
+  width: TAILLES.icone,
+  height: TAILLES.icone,
+  borderRadius: TAILLES.icone / 2,
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexShrink: 0,
+  backgroundColor: MARCHE.second,
+  borderWidth: 1,
+  borderColor: MARCHE.border,
+});
+export const ICONE_NAV = 22;
+
 // Ombres : une seule, très légère, réservée aux éléments flottants (barre d'action, toast). Les cartes restent à contour fin.
 export const OMBRE = {
   aucune: { shadowOpacity: 0, elevation: 0 },
-  flottante: { shadowColor: '#000', shadowOpacity: SOMBRE ? 0.35 : 0.1, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  flottante: { shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
 };
 
 // États (texte AA sur leur fond doux) : succès, alerte, erreur, information.
@@ -137,5 +152,5 @@ surChangementTheme((sombre) => {
   Object.assign(MARCHE, sombre ? PALETTE_SOMBRE : PALETTE_CLAIRE);
   const e = sombre ? ETATS_SOMBRE : ETATS_CLAIRS;
   for (const k of Object.keys(e)) Object.assign(ETATS[k], e[k]);
-  OMBRE.flottante.shadowOpacity = sombre ? 0.35 : 0.1;
+  OMBRE.flottante.shadowOpacity = 0.06;
 });

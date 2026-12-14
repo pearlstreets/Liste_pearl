@@ -682,7 +682,7 @@ export default function ProgramPanel() {
                 accessibilityRole="button"
                 style={[s.moveBtn, program.days.length <= 1 && s.off]}
               >
-                <Ionicons name="trash-outline" size={16} color={A.ink} />
+                <Ionicons name="trash-outline" size={18} color={A.ink} />
                 <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.mp_retirerSeance', 'Retirer')}</Text>
               </TouchableOpacity>
             </View>
@@ -879,11 +879,11 @@ const s = creerStyles(() => ({
     paddingTop: ESPACE.s,
     paddingBottom: ESPACE.l,
     marginVertical: 6,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   openHead: { minHeight: 44, flexDirection: 'row', alignItems: 'center' },
   openDay: { width: 48, fontSize: 14, fontWeight: '700', color: A.greenText },

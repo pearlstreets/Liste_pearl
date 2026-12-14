@@ -690,7 +690,7 @@ const s = creerStyles(() => ({
   saisie: { flex: 1, minHeight: 44, paddingVertical: 0 },
   valeurPetite: { fontWeight: '700', fontSize: 22, color: C.ink },
   aide: { fontSize: 13, color: C.muted, marginTop: 2 },
-  note: { fontSize: 12, color: C.faint, marginTop: ESPACE.s },
+  note: { fontSize: 12, color: C.muted, marginTop: ESPACE.s },
   fait: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
   faitTxt: { fontSize: 14, color: C.muted, marginLeft: ESPACE.s },
   visages: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
@@ -726,7 +726,7 @@ const s = creerStyles(() => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: C.border,
   },
-  repasCreneau: { fontSize: 12, color: C.faint, marginBottom: 2 },
+  repasCreneau: { fontSize: 12, color: C.muted, marginBottom: 2 },
   repasTitre: { fontSize: 15, color: C.ink },
   repasFait: { color: C.muted },
   repasKcal: {

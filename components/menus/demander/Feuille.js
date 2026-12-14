@@ -17,7 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, SERIF } from '../theme';
 import useT from '../useT';
-import { MARCHE } from '../../ui/marche';
+import { MARCHE, rondNav, ICONE_NAV } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
@@ -76,9 +76,9 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          style={s.fermer}
+          style={[s.fermer, rondNav()]}
         >
-          <Ionicons name="close" size={18} color={T.ink} />
+          <Ionicons name="close" size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
       </View>
       <ScrollView

@@ -150,5 +150,5 @@ const s = creerStyles(() => ({
   chipOn: { borderColor: MARCHE.terra },
   chipTxt: { ...TYPO.boutonPetit, color: MARCHE.muted },
   chipTxtOn: { color: MARCHE.ink, fontWeight: '600' },
-  hint: { fontSize: 13, lineHeight: 18, color: MARCHE.faint, textAlign: 'center', marginTop: 8 },
+  hint: { fontSize: 13, lineHeight: 18, color: MARCHE.muted, textAlign: 'center', marginTop: 8 },
 }));
