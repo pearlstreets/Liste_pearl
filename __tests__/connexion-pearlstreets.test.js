@@ -2,7 +2,7 @@
 const nodeCrypto = require('crypto');
 const {
   sha256, enHex, base64url, challengeDe, chaineAleatoire, nouveauVerifier, nouveauState, AleaIndisponible,
-  lienPearlStreets, lireRetour, stateValide, attenteValable,
+  lienPearlStreets, lireRetour, stateValide, attenteValable, versionAuMoins, RETOUR_HTTPS,
 } = require('../lib/pkce');
 
 describe('SHA-256', () => {
@@ -55,6 +55,29 @@ describe('PKCE', () => {
 describe('liens', () => {
   test('lien vers l app Pearl Streets', () => {
     expect(lienPearlStreets('abc-_', 'S1')).toBe('pearlstreets://connexion-list?challenge=abc-_&state=S1');
+    expect(lienPearlStreets('abc-_', 'S1', true)).toBe('pearlstreets://connexion-list?challenge=abc-_&state=S1&retour=https');
+    expect(lienPearlStreets('abc-_', 'S1', 'oui')).toBe('pearlstreets://connexion-list?challenge=abc-_&state=S1');
+  });
+
+  test('retour par lien universel https', () => {
+    expect(RETOUR_HTTPS).toBe('https://pearlstreets.com/list-connexion/retour');
+    expect(lireRetour('https://pearlstreets.com/list-connexion/retour?code=C0de_x&state=AbC')).toEqual({ code: 'C0de_x', erreur: null, state: 'AbC' });
+    expect(lireRetour('https://www.pearlstreets.com/list-connexion/retour/?state=AbC&code=Z')).toEqual({ code: 'Z', erreur: null, state: 'AbC' });
+    expect(lireRetour('http://pearlstreets.com/list-connexion/retour?code=a&state=b')).toBeNull();
+    expect(lireRetour('https://pearlstreets.com.evil.test/list-connexion/retour?code=a&state=b')).toBeNull();
+    expect(lireRetour('https://evil.test/list-connexion/retour?code=a&state=b')).toBeNull();
+    expect(lireRetour('https://pearlstreets.com/list-connexion/retourx?code=a&state=b')).toBeNull();
+    expect(lireRetour('https://pearlstreets.com/list/recette/12')).toBeNull();
+  });
+
+  test('versionAuMoins', () => {
+    expect(versionAuMoins('1.0.21', '1.0.21')).toBe(true);
+    expect(versionAuMoins('1.0.22', '1.0.21')).toBe(true);
+    expect(versionAuMoins('1.1', '1.0.21')).toBe(true);
+    expect(versionAuMoins('1.0.20', '1.0.21')).toBe(false);
+    expect(versionAuMoins('1.0.3', '1.0.21')).toBe(false);
+    expect(versionAuMoins(null, '1.0.21')).toBe(false);
+    expect(versionAuMoins('abc', '1.0.21')).toBe(false);
   });
 
   test('retour avec code', () => {
