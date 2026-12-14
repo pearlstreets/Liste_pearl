@@ -5836,6 +5836,409 @@
         "Wodka, Pfirsichlikör, Orangensaft und Cranberrysaft in den Shaker geben und 10 Sekunden schütteln.",
         "Auf die Gläser verteilen und mit einem Orangenstück garnieren."
       ]
+    },
+    "sauce-fromagere-tacos-maison": {
+      "title": "Hausgemachte Käsesauce für French Tacos",
+      "steps": [
+        "Sahne und Milch in einem Topf bei schwacher Hitze erwärmen, ohne sie kochen zu lassen.",
+        "Geriebenen Cheddar und Emmentaler zugeben und rühren, bis sie geschmolzen sind und die Sauce glatt ist.",
+        "Pfeffern, eine Prise Muskat zugeben und unter Rühren 2 Minuten eindicken lassen.",
+        "Heiß in Tacos, über Pommes oder Hähnchen verwenden oder vor dem Servieren sanft erwärmen."
+      ]
+    },
+    "sauce-algerienne-maison": {
+      "title": "Hausgemachte Algerische Sauce",
+      "steps": [
+        "Die Zwiebel reiben oder sehr fein hacken.",
+        "Die Mayonnaise mit Tomatenmark, Harissa und Paprika verrühren.",
+        "Zwiebel und Pfeffer zugeben und gut vermischen.",
+        "30 Minuten im Kühlschrank ziehen lassen und zu Pommes, Kebab oder Burger servieren."
+      ]
+    },
+    "sauce-samourai-maison": {
+      "title": "Hausgemachte Samurai-Sauce",
+      "steps": [
+        "Die Mayonnaise mit dem Saft der halben Zitrone in eine Schüssel geben.",
+        "Harissa und Ketchup zugeben und verrühren, bis die Sauce gleichmäßig orange ist.",
+        "Abschmecken, Harissa nach gewünschter Schärfe anpassen und 15 Minuten im Kühlschrank ziehen lassen."
+      ]
+    },
+    "sauce-burger-maison": {
+      "title": "Hausgemachte Burgersauce mit Gewürzgurken",
+      "steps": [
+        "Gewürzgurken und Zwiebel sehr fein hacken.",
+        "Mayonnaise, Ketchup, Senf, Essig und Paprika verrühren.",
+        "Gehackte Gurken und Zwiebel unterrühren.",
+        "30 Minuten im Kühlschrank durchziehen lassen und dann auf die Burgerbrötchen streichen."
+      ]
+    },
+    "sauce-andalouse-maison": {
+      "title": "Hausgemachte Andalusische Sauce",
+      "steps": [
+        "Rote Paprika und Zwiebel sehr fein hacken.",
+        "Die Mayonnaise mit Tomatenmark, Paprikapulver und dem Saft der halben Zitrone verrühren.",
+        "Gehackte Paprika und Zwiebel unterrühren.",
+        "30 Minuten im Kühlschrank ziehen lassen und zu Pommes, belgischem Pommes-Sandwich oder Gegrilltem servieren."
+      ]
+    },
+    "harissa-maison": {
+      "title": "Hausgemachte Harissa",
+      "steps": [
+        "Stiele und Kerne der getrockneten roten Chilis entfernen und die Schoten 30 Minuten in sehr heißem Wasser einweichen.",
+        "Koriander, Kümmel und Kreuzkümmel 1 Minute ohne Fett in einer Pfanne rösten und fein mahlen.",
+        "Chilis abtropfen lassen und mit geschältem Knoblauch, Gewürzen, Salz, dem Saft der halben Zitrone und der Hälfte des Olivenöls glatt pürieren.",
+        "In ein sauberes Glas füllen, mit einer dünnen Schicht des restlichen Öls bedecken und kühl aufbewahren."
+      ]
+    },
+    "sauce-cocktail-maison": {
+      "title": "Hausgemachte Cocktailsauce",
+      "steps": [
+        "Mayonnaise und Ketchup in einer Schüssel verrühren.",
+        "Worcestershiresauce, den Saft der halben Zitrone und eine Prise Chilipulver zugeben und gut verrühren.",
+        "15 Minuten im Kühlschrank ziehen lassen und zu Garnelen, Avocado oder hart gekochten Eiern servieren."
+      ]
+    },
+    "sriracha-maison-fermentee": {
+      "title": "Hausgemachte fermentierte Sriracha",
+      "steps": [
+        "Die frischen roten Chilis entstielen und mit geschältem Knoblauch, Zucker und Salz grob pürieren.",
+        "In ein sauberes Glas füllen, locker abdecken und 3 Tage bei Raumtemperatur fermentieren lassen, dabei täglich umrühren.",
+        "Mit dem Essig fein pürieren, in einem Topf aufkochen und 5 Minuten köcheln lassen.",
+        "Durch ein Sieb streichen, abkühlen lassen, in eine saubere Flasche füllen und kühl aufbewahren."
+      ]
+    },
+    "sauce-ranch-maison": {
+      "title": "Hausgemachtes Ranch-Dressing mit Kräutern",
+      "steps": [
+        "Schnittlauch, Petersilie, Dill und Knoblauch fein hacken.",
+        "Mayonnaise mit Crème fraîche, Milch und dem Saft der halben Zitrone verquirlen.",
+        "Kräuter, Knoblauch, Salz und Pfeffer zugeben und verrühren.",
+        "Eine Stunde im Kühlschrank ziehen lassen und zu Rohkost, Hähnchen-Tenders oder Pommes servieren."
+      ]
+    },
+    "sauce-roquefort-maison": {
+      "title": "Roquefortsauce",
+      "steps": [
+        "Den Roquefort zerbröckeln.",
+        "Sahne mit Butter in einem Topf bei schwacher Hitze erwärmen.",
+        "Roquefort zugeben, rühren bis er geschmolzen ist, dann 3 Minuten einkochen lassen.",
+        "Pfeffern und heiß zu gegrilltem Fleisch, Kartoffeln oder Nudeln servieren."
+      ]
+    },
+    "aioli-maison": {
+      "title": "Hausgemachte Aioli",
+      "steps": [
+        "Knoblauch schälen, den Keim entfernen und im Mörser mit dem Salz zu einer Paste zerstoßen.",
+        "Das Eigelb zugeben und verrühren.",
+        "Das Olivenöl in dünnem Strahl unter ständigem Rühren einlaufen lassen, bis die Sauce fest ist.",
+        "Den Saft der halben Zitrone zugeben, abschmecken und bis zum Servieren kühl stellen."
+      ]
+    },
+    "sauce-bearnaise-maison": {
+      "title": "Hausgemachte Sauce Béarnaise",
+      "steps": [
+        "Schalotte und die Hälfte des Estragons fein hacken. Die Butter sanft schmelzen und warm halten.",
+        "Schalotte, gehackten Estragon, Essig, Weißwein und zerstoßenen Pfeffer in einen Topf geben und 8 Minuten bei schwacher Hitze einkochen, bis nur noch ein Löffel Flüssigkeit übrig ist.",
+        "Etwas abkühlen lassen, dann die Eigelbe und einen Löffel kaltes Wasser zugeben.",
+        "Im Wasserbad bei sehr schwacher Hitze etwa 5 Minuten schlagen, bis eine dicke, schaumige Creme entsteht.",
+        "Vom Herd nehmen, die geschmolzene Butter unter Schlagen in dünnem Strahl einlaufen lassen, salzen, bei Bedarf passieren und den restlichen Estragon zugeben. Sofort zu gegrilltem Fleisch servieren."
+      ]
+    },
+    "sauce-mornay-maison": {
+      "title": "Hausgemachte Sauce Mornay",
+      "steps": [
+        "Butter in einem Topf schmelzen, Mehl zugeben und unter Rühren 2 Minuten anschwitzen, ohne dass es Farbe nimmt.",
+        "Milch nach und nach unter Schlagen zugießen und 8 Minuten bei schwacher Hitze kochen, bis die Sauce den Löffel überzieht.",
+        "Vom Herd nehmen, geriebenen Greyerzer und das Eigelb einschlagen.",
+        "Salzen, pfeffern, Muskat zugeben und zum Überbacken von Gemüse, Nudeln oder Croque Madame verwenden."
+      ]
+    },
+    "sauce-bordelaise-maison": {
+      "title": "Hausgemachte Bordelaiser Sauce",
+      "steps": [
+        "Die Schalotten fein hacken und 3 Minuten in 10 g Butter glasig dünsten, ohne Farbe.",
+        "Rotwein, Thymian, Lorbeer und Pfeffer zugeben und bei mittlerer Hitze 15 Minuten auf die Hälfte einkochen.",
+        "Den in 250 ml heißem Wasser aufgelösten Brühwürfel zugeben und weitere 10 Minuten einkochen.",
+        "Durch ein Sieb gießen und vom Herd genommen die restliche kalte Butter in kleinen Würfeln einschlagen. Salzen und zu Entrecote oder Steak servieren."
+      ]
+    },
+    "coulis-tomate-maison": {
+      "title": "Hausgemachtes Tomatencoulis",
+      "steps": [
+        "Tomaten einritzen, 30 Sekunden in kochendes Wasser tauchen, häuten, entkernen und in Stücke schneiden.",
+        "Gehackte Zwiebel und Knoblauch 5 Minuten im Olivenöl anbraten.",
+        "Tomaten, Zucker und Salz zugeben und offen bei schwacher Hitze 35 Minuten köcheln lassen.",
+        "Basilikum zugeben, fein pürieren und gleich verwenden oder im Kühlschrank oder Gefrierfach aufbewahren."
+      ]
+    },
+    "sauce-gribiche-maison": {
+      "title": "Hausgemachte Sauce Gribiche",
+      "steps": [
+        "Die Eier 10 Minuten in kochendem Wasser garen, abschrecken und schälen.",
+        "Die Eigelbe mit der Gabel mit Senf, Essig, Salz und Pfeffer zerdrücken.",
+        "Das Öl in dünnem Strahl wie bei einer Mayonnaise einschlagen.",
+        "Gehacktes Eiweiß, gehackte Gewürzgurken und Kapern sowie die Kräuter zugeben. Zu Kalbskopf, kaltem Fisch oder Spargel servieren."
+      ]
+    },
+    "sauce-ravigote-maison": {
+      "title": "Kalte Ravigote-Sauce",
+      "steps": [
+        "Schalotte, Kapern, Gewürzgurken, Petersilie, Schnittlauch und Estragon fein hacken.",
+        "Senf mit Essig, Salz und Pfeffer verquirlen und dann das Öl einschlagen.",
+        "Die gehackte Mischung unterrühren und zu kaltem Fleisch, Siedfleisch, Lauch oder hart gekochten Eiern servieren."
+      ]
+    },
+    "nuoc-cham-maison": {
+      "title": "Hausgemachte Nuoc-Cham-Sauce",
+      "steps": [
+        "Den Zucker in 120 ml lauwarmem Wasser auflösen.",
+        "Fischsauce und Limettensaft zugeben und verrühren.",
+        "Fein gehackten Knoblauch und Chili sowie sehr fein geriebene Karotte zugeben.",
+        "Zu Frühlingsrollen, Sommerrollen, Bun-Nudelsalat oder gegrilltem Hähnchen servieren."
+      ]
+    },
+    "fumet-poisson-maison": {
+      "title": "Hausgemachter Fischfond",
+      "steps": [
+        "Gräten und Köpfe von weißem Fisch kalt abspülen und die Kiemen entfernen. Zwiebel, Schalotte, Lauch und Champignons in Scheiben schneiden.",
+        "Das Gemüse 3 Minuten in der Butter anschwitzen, die Gräten zugeben und weitere 2 Minuten ohne Farbe garen.",
+        "Weißwein und 1,5 Liter kaltes Wasser zugießen, Lorbeer, Thymian und Pfeffer zugeben, zum Simmern bringen und 20 Minuten unter Abschäumen garen, nicht länger, damit er nicht bitter wird.",
+        "Durch ein feines Sieb gießen, ohne zu drücken, und abkühlen lassen. Für Saucen, Fischsuppe oder Risotto verwenden."
+      ]
+    },
+    "sauce-bercy-maison": {
+      "title": "Bercy-Sauce zu Fisch",
+      "steps": [
+        "Die Schalotten fein hacken und 3 Minuten in 10 g Butter glasig dünsten, ohne Farbe.",
+        "Weißwein und Fischfond zugießen und 10 Minuten auf die Hälfte einkochen.",
+        "Die Sahne zugeben und 3 Minuten bei schwacher Hitze eindicken lassen.",
+        "Vom Herd nehmen, die restliche Butter in Stückchen einschlagen, dann gehackte Petersilie und einen Spritzer Zitronensaft zugeben. Würzen und sofort zu pochiertem oder gegrilltem Fisch servieren."
+      ]
+    },
+    "tacos-francais-poulet-sauce-fromagere": {
+      "title": "French Tacos mit Hähnchen und Käsesauce",
+      "steps": [
+        "Kartoffeln in dünne Pommes schneiden, mit 2 Löffeln Öl und etwas Salz mischen und 25 Minuten bei 220 °C im Ofen backen.",
+        "Hähnchen in Streifen schneiden, mit Paprika, Kreuzkümmel, Salz und Pfeffer würzen und mit dem restlichen Öl 8 Minuten in der Pfanne braten.",
+        "Sahne und Milch erhitzen, geriebenen Cheddar und Emmentaler zugeben und 4 Minuten rühren, bis die Sauce glatt ist.",
+        "Etwas Sauce in die Mitte jeder großen Tortilla streichen, Hähnchen, Pommes und noch Sauce darauf geben und die Ränder zu einem geschlossenen Quadrat falten.",
+        "Die Tacos mit der Naht nach unten in einer trockenen Pfanne je Seite 3 Minuten goldbraun braten und dabei mit dem Pfannenwender andrücken. Sofort servieren."
+      ]
+    },
+    "tenders-poulet-maison": {
+      "title": "Hausgemachte Hähnchen-Tenders",
+      "steps": [
+        "Das Hähnchen in lange Streifen schneiden und 20 Minuten in der Milch mit dem Saft der halben Zitrone und einer Prise Salz marinieren.",
+        "Drei Teller vorbereiten: Mehl mit Paprika, Salz und Pfeffer, verquirlte Eier, dann Paniermehl gemischt mit zerdrückten Cornflakes.",
+        "Die Streifen abtropfen lassen und erst in Mehl, dann in Ei, dann in der Bröselmischung wenden und gut andrücken.",
+        "Das Öl auf 170 °C erhitzen und die Tenders portionsweise 4 bis 5 Minuten goldbraun und durchgegart frittieren.",
+        "Auf Küchenpapier abtropfen lassen und mit Pommes und einer Sauce nach Wahl servieren."
+      ]
+    },
+    "poulet-croustillant-riz-sauce-fromagere": {
+      "title": "Knuspriges Hähnchen nach Imbissart mit Reis und Käsesauce",
+      "steps": [
+        "Den Reis 12 Minuten in einem großen Topf Salzwasser kochen und abgießen.",
+        "Das Hähnchen in mundgerechte Stücke schneiden, in Mehl mit Speisestärke, Paprika, Salz und Pfeffer wälzen, dann in verquirltem Ei und Paniermehl.",
+        "Die Stücke portionsweise 5 Minuten in Öl bei 175 °C frittieren, bis sie sehr knusprig sind, dann abtropfen lassen.",
+        "Den Cheddar in der Sahne 4 Minuten bei schwacher Hitze unter Rühren schmelzen. Mayonnaise und Harissa für die scharfe Sauce verrühren.",
+        "In Schalen anrichten: Reis, Hähnchenstücke, heiße Käsesauce und etwas scharfe Sauce darüber."
+      ]
+    },
+    "burger-double-cheese-bacon": {
+      "title": "Doppel-Cheeseburger mit Bacon",
+      "steps": [
+        "8 dünne Patties zu je 75 g formen, etwas breiter als die Brötchen, salzen und pfeffern.",
+        "Bacon 4 Minuten in einer heißen Pfanne knusprig braten und abtropfen lassen.",
+        "Die aufgeschnittenen Brötchen mit der Schnittfläche 1 Minute in der Pfanne rösten. Zwiebel in dünne Ringe und Gewürzgurken in Scheiben schneiden.",
+        "Die Patties bei starker Hitze je Seite 2 Minuten braten, nach dem Wenden mit je einer Scheibe Cheddar belegen und 30 Sekunden abgedeckt schmelzen lassen.",
+        "Burger zusammensetzen: Brötchen, Ketchup, Senf, ein Patty, Zwiebel, Gurken, das zweite Patty, Bacon und Deckel. Sofort servieren."
+      ]
+    },
+    "fish-burger-maison": {
+      "title": "Hausgemachter Fischburger mit Remoulade",
+      "steps": [
+        "Remoulade zubereiten: Mayonnaise mit gehackten Gewürzgurken und Kapern und dem Saft der halben Zitrone verrühren.",
+        "Den Kabeljau in 4 quadratische Stücke schneiden, salzen, pfeffern und in Mehl, verquirltem Ei und Paniermehl wenden.",
+        "In heißem Öl je Seite 3 Minuten knusprig braten und abtropfen lassen.",
+        "Brötchen rösten und auf jedes noch heiße Fischstück eine halbe Scheibe Cheddar legen.",
+        "Burger zusammensetzen: Brötchen, Remoulade, Salatblätter, panierter Fisch und Deckel. Sofort servieren."
+      ]
+    },
+    "potatoes-epicees-maison": {
+      "title": "Hausgemachte würzige Kartoffelspalten",
+      "steps": [
+        "Kartoffeln ungeschält waschen und der Länge nach in je 8 Spalten schneiden.",
+        "5 Minuten in kochendem Salzwasser vorgaren, abgießen und auf einem Tuch trocknen.",
+        "Mehl, Paprika, Chili, Kräuter, Salz und Pfeffer mischen und die Spalten darin wenden.",
+        "In Öl bei 170 °C 6 bis 7 Minuten goldbraun und knusprig frittieren.",
+        "Auf Küchenpapier abtropfen lassen und heiß mit einem Dip servieren."
+      ]
+    },
+    "mozzarella-sticks-maison": {
+      "title": "Hausgemachte panierte Mozzarellasticks",
+      "steps": [
+        "Den Mozzarella gut trocken tupfen und in 1,5 cm dicke Stäbchen schneiden.",
+        "Jedes Stäbchen in gesalzenem Mehl, verquirltem Ei und mit Oregano gemischtem Paniermehl wenden, dann noch einmal in Ei und Paniermehl.",
+        "Die Sticks 20 Minuten ins Gefrierfach legen, damit der Käse beim Frittieren nicht ausläuft.",
+        "In Öl bei 180 °C 1 bis 2 Minuten frittieren, nur bis die Panade goldbraun ist.",
+        "Auf Küchenpapier abtropfen lassen und sofort mit dem warmen Tomatencoulis servieren."
+      ]
+    },
+    "croque-madame-maison": {
+      "title": "Hausgemachter Croque Madame",
+      "steps": [
+        "Eine Béchamel zubereiten: 20 g Butter schmelzen, Mehl und dann unter Rühren die Milch zugeben und 5 Minuten kochen. Mit Muskat, Salz und Pfeffer würzen.",
+        "Die Brotscheiben außen dünn buttern. Auf 4 Scheiben etwas Béchamel streichen, Schinken und die Hälfte des geriebenen Emmentalers darauflegen und zuklappen.",
+        "Die Oberseite mit der restlichen Béchamel bestreichen, mit dem übrigen Käse bestreuen und 10 Minuten bei 200 °C backen.",
+        "Inzwischen die Spiegeleier 3 Minuten in der Pfanne braten.",
+        "Auf jeden Croque ein Ei legen und sofort servieren."
+      ]
+    },
+    "panini-jambon-cru-mozzarella-tomate": {
+      "title": "Panini mit Rohschinken, Mozzarella und Tomate",
+      "steps": [
+        "Jedes Baguette in zwei Stücke schneiden und der Länge nach aufschneiden.",
+        "Innen mit Pesto bestreichen und mit Tomatenscheiben, Mozzarellascheiben und Rohschinken belegen.",
+        "Außen mit Olivenöl bestreichen und 5 Minuten im Paninigrill backen oder in einer Grillpfanne je Seite 3 Minuten braten und mit einem Topf beschweren.",
+        "Halbieren und sehr heiß servieren."
+      ]
+    },
+    "club-sandwich-poulet-bacon": {
+      "title": "Club Sandwich mit Hähnchen und Bacon",
+      "steps": [
+        "Das Hähnchen salzen und pfeffern, 10 Minuten mit dem Öl in der Pfanne braten und in dünne Scheiben schneiden.",
+        "Den Bacon 4 Minuten in der Pfanne braten. Die Eier 10 Minuten kochen, schälen und in Scheiben schneiden.",
+        "Die Toastscheiben rösten und die Tomaten in Scheiben schneiden.",
+        "Für jedes Sandwich: eine mit Mayonnaise bestrichene Scheibe, Salat, Hähnchen und Tomate, eine zweite beidseitig bestrichene Scheibe, Bacon, Ei und Salat, dann eine dritte bestrichene Scheibe.",
+        "Mit Spießchen fixieren, in 4 Dreiecke schneiden und servieren."
+      ]
+    },
+    "pizza-quatre-fromages": {
+      "title": "Pizza mit vier Käsesorten",
+      "steps": [
+        "Die Pizzateige auf zwei mit Backpapier belegte Bleche ausrollen und die Sahne darauf verstreichen, dabei 2 cm Rand lassen.",
+        "Zerzupften Mozzarella, zerbröselten Gorgonzola und Ziegenkäse in Scheiben verteilen, dann mit geriebenem Parmesan, Oregano und Pfeffer bestreuen.",
+        "10 bis 12 Minuten bei 250 °C backen, bis der Boden goldbraun und der Käse geschmolzen ist.",
+        "In Stücke schneiden und sofort servieren."
+      ]
+    },
+    "pizza-kebab-sauce-blanche": {
+      "title": "Kebab-Pizza mit weißer Sauce",
+      "steps": [
+        "Das Hähnchen in feine Streifen schneiden und mit einem halben Joghurt, Paprika, Kreuzkümmel, einer zerdrückten Knoblauchzehe, Salz und Pfeffer mischen. 20 Minuten marinieren.",
+        "Das Hähnchen 6 Minuten bei starker Hitze im Öl kräftig anbraten.",
+        "Den Tomatencoulis auf den Teigen verstreichen, Mozzarella, Hähnchen und die in dünne Streifen geschnittene rote Zwiebel darauf verteilen.",
+        "10 bis 12 Minuten bei 250 °C backen.",
+        "Den restlichen Joghurt mit Mayonnaise, dem übrigen zerdrückten Knoblauch, dem Saft der halben Zitrone, gehackter Petersilie, Salz und Pfeffer verrühren. Die Pizza direkt nach dem Backen mit der weißen Sauce beträufeln."
+      ]
+    },
+    "mitraillette-belge": {
+      "title": "Belgische Mitraillette",
+      "steps": [
+        "Die Kartoffeln in 1 cm dicke Pommes schneiden, abspülen und gut trocknen.",
+        "Ein erstes Mal 6 Minuten in Öl bei 160 °C frittieren, ohne dass sie Farbe nehmen, dann abtropfen lassen.",
+        "Ein zweites Mal 3 Minuten bei 180 °C goldbraun und knusprig frittieren. Salzen.",
+        "Inzwischen aus dem Rindfleisch 4 längliche Patties formen, würzen und je Seite 3 Minuten in der Pfanne braten.",
+        "Für die Samurai-Sauce Mayonnaise, Harissa und Ketchup verrühren.",
+        "Die Baguettes halbieren und aufschneiden, mit Salat, Tomate, Zwiebelringen, einem Patty und einer großen Handvoll Pommes füllen und mit Sauce übergießen."
+      ]
+    },
+    "fricadelles-maison": {
+      "title": "Hausgemachte Frikandeln",
+      "steps": [
+        "Paniermehl und Milch mischen, dann Hackfleisch, Ei, sehr fein gehackte Zwiebel, Muskat, Paprika, Salz und Pfeffer zugeben. Zu einer glatten Masse kneten.",
+        "Mit nassen Händen 8 Rollen von 2 cm Durchmesser und etwa 18 cm Länge formen.",
+        "10 Minuten in einem großen Topf mit siedendem Wasser garziehen lassen, nicht kochen.",
+        "Abtropfen und 10 Minuten auf einem Gitter abkühlen lassen, damit sie fest werden.",
+        "In Öl bei 180 °C 4 Minuten goldbraun frittieren. Mit Pommes und einer Sauce servieren."
+      ]
+    },
+    "loaded-fries-cheddar-bacon": {
+      "title": "Beladene Pommes mit Cheddar und Bacon",
+      "steps": [
+        "Kartoffeln in Pommes schneiden, mit Öl, Paprika und Salz mischen und 30 Minuten bei 220 °C backen, nach der Hälfte wenden.",
+        "Inzwischen den Bacon 4 Minuten in der Pfanne braten und in Stücke schneiden.",
+        "Die Pommes in einer Form sammeln, mit geriebenem Cheddar und Bacon bestreuen und 3 Minuten zurück in den Ofen schieben, bis der Käse schmilzt.",
+        "Mit kleinen Klecksen Crème fraîche und Frühlingszwiebelringen garnieren. Sofort servieren."
+      ]
+    },
+    "ailes-poulet-epicees-maison": {
+      "title": "Würzige Chicken Wings aus dem Ofen",
+      "steps": [
+        "Die Flügel mit Paprika, zerdrücktem Knoblauch, Salz, Pfeffer und Öl mischen und 20 Minuten ziehen lassen.",
+        "Auf einem mit Backpapier belegten Blech verteilen und 30 Minuten bei 220 °C backen, nach der Hälfte wenden.",
+        "Inzwischen Ketchup, Honig, Sojasauce und Harissa in einer großen Schüssel verrühren.",
+        "Die Flügel in der Sauce wenden, zurück aufs Blech legen und weitere 10 Minuten glasieren.",
+        "Heiß mit Gemüsesticks servieren."
+      ]
+    },
+    "hot-dog-maison": {
+      "title": "Hausgemachte Hot Dogs mit geschmorten Zwiebeln",
+      "steps": [
+        "Die Zwiebeln in Scheiben schneiden und mit einer Prise Salz 15 Minuten bei schwacher Hitze in der Butter goldbraun schmoren.",
+        "Die Würstchen einstechen und in einer zweiten Pfanne im Öl bei mittlerer Hitze 12 Minuten unter häufigem Wenden bräunen.",
+        "Die Gewürzgurken in dünne Scheiben schneiden.",
+        "Die Brötchen aufschneiden, ohne sie zu trennen, und 3 Minuten bei 180 °C im Ofen erwärmen.",
+        "Jedes Brötchen mit Zwiebeln, einem Würstchen und Gurken füllen und mit Ketchup und Senf garnieren."
+      ]
+    },
+    "pains-saucisses-feuilletes": {
+      "title": "Würstchen im Blätterteig",
+      "steps": [
+        "Die Haut der Bratwürste entfernen und das Brät mit den Kräutern mischen. Zu 2 langen Rollen in Teiglänge formen.",
+        "Die Blätterteige ausrollen, der Länge nach halbieren und jeden Streifen mit etwas Senf bestreichen.",
+        "Je eine Brätrolle auf einen Streifen legen, den Teig darum wickeln und mit verquirltem Ei verschließen. In 5 cm lange Stücke schneiden.",
+        "Mit der Naht nach unten auf ein Blech legen, mit Ei bestreichen, oben einritzen und 25 Minuten bei 200 °C backen.",
+        "Lauwarm oder kalt mit einem Salat servieren."
+      ]
+    },
+    "onion-rings-maison": {
+      "title": "Zwiebelringe",
+      "steps": [
+        "Die Zwiebeln in 1 cm dicke Scheiben schneiden und die Ringe trennen. In 2 Löffeln Mehl wenden.",
+        "Das restliche Mehl mit Speisestärke, Backpulver, Paprika, Salz und eiskaltem Sprudelwasser zu einem dickflüssigen Teig verquirlen.",
+        "Die Ringe durch den Teig ziehen, abtropfen lassen und in Paniermehl wenden.",
+        "In Öl bei 180 °C portionsweise 2 bis 3 Minuten goldbraun frittieren.",
+        "Auf Küchenpapier abtropfen lassen, leicht salzen und sofort mit einer Sauce servieren."
+      ]
+    },
+    "bagel-saumon-cream-cheese": {
+      "title": "Bagel mit Räucherlachs und Frischkäse",
+      "steps": [
+        "Den Frischkäse mit der Hälfte des gehackten Dills und ein paar Tropfen Zitronensaft verrühren.",
+        "Die Bagels halbieren und leicht toasten. Die rote Zwiebel sehr fein schneiden.",
+        "Beide Hälften mit Frischkäse bestreichen, Räucherlachs, rote Zwiebel, restlichen Dill und etwas Pfeffer darauf geben.",
+        "Zuklappen und sofort servieren."
+      ]
+    },
+    "mayonnaise-maison": {
+      "title": "Hausgemachte Mayonnaise",
+      "steps": [
+        "Ei und Öl rechtzeitig herausnehmen, damit beide die gleiche Temperatur haben.",
+        "In einer Schüssel Eigelb, Senf, Salz und Pfeffer verrühren.",
+        "Das Öl in dünnem Strahl unter ständigem Schlagen zugießen, bis die Mayonnaise fest ist.",
+        "Essig zugeben, abschmecken und höchstens 2 Tage gekühlt aufbewahren."
+      ]
+    },
+    "ketchup-maison": {
+      "title": "Hausgemachter Ketchup",
+      "steps": [
+        "Die Tomaten in Stücke schneiden, Zwiebel und Knoblauch fein schneiden.",
+        "Mit Tomatenmark, Paprika, Zimt, Nelken und Salz in einen Topf geben und 40 Minuten bei schwacher Hitze köcheln lassen, gelegentlich umrühren.",
+        "Die Nelken entfernen, fein pürieren und durch ein Sieb streichen, um Haut und Kerne zu entfernen.",
+        "Zurück in den Topf geben, braunen Zucker, Essig und Pfeffer zufügen und unter häufigem Rühren 25 Minuten bei schwacher Hitze dick einkochen.",
+        "Heiß in saubere Gläser füllen, abkühlen lassen und 2 Wochen im Kühlschrank aufbewahren."
+      ]
+    },
+    "sauce-barbecue-maison": {
+      "title": "Hausgemachte Barbecuesauce",
+      "steps": [
+        "Zwiebel und Knoblauch fein hacken und 5 Minuten im Öl glasig dünsten, ohne Farbe.",
+        "Ketchup, Essig, braunen Zucker, Honig, Sojasauce, Senf, Paprika und Pfeffer zugeben.",
+        "20 Minuten bei schwacher Hitze unter häufigem Rühren köcheln lassen, bis die Sauce dick und glänzend ist.",
+        "Für eine glatte Sauce pürieren, abkühlen lassen und im Glas 2 Wochen im Kühlschrank aufbewahren."
+      ]
     }
   },
   "ingredients": {
@@ -6334,6 +6737,9 @@
     "hareng-fume": "Räucherhering (Kipper)",
     "mere-kombucha": "Kombucha-Pilz mit Ansatzflüssigkeit",
     "grains-kefir-fruits": "Wasserkefirkristalle",
-    "ecorce-quinquina": "Chinarindenpulver"
+    "ecorce-quinquina": "Chinarindenpulver",
+    "bagel": "Bagel",
+    "aretes-poisson": "Gräten und Abschnitte von Weißfisch",
+    "fumet-poisson": "Fischfond"
   }
 }

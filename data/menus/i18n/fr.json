@@ -5836,6 +5836,409 @@
         "Verser dans le shaker la vodka, la liqueur de pêche, le jus d'orange et le jus de canneberge, puis secouer 10 secondes.",
         "Répartir dans les verres et décorer d'un morceau d'orange."
       ]
+    },
+    "sauce-fromagere-tacos-maison": {
+      "title": "Sauce fromagère maison pour tacos",
+      "steps": [
+        "Chauffer la crème et le lait dans une casserole à feu doux, sans faire bouillir.",
+        "Ajouter le cheddar et l'emmental râpés et remuer jusqu'à ce qu'ils soient fondus et la sauce bien lisse.",
+        "Poivrer, ajouter une pincée de muscade et laisser épaissir 2 minutes en remuant.",
+        "Utiliser chaude dans les tacos, sur des frites ou du poulet, ou réchauffer doucement avant de servir."
+      ]
+    },
+    "sauce-algerienne-maison": {
+      "title": "Sauce algérienne maison",
+      "steps": [
+        "Râper ou hacher très finement l'oignon.",
+        "Mélanger la mayonnaise avec le concentré de tomate, la harissa et le paprika.",
+        "Ajouter l'oignon et le poivre et bien mélanger.",
+        "Laisser reposer 30 minutes au frais avant de servir avec des frites, un kebab ou un burger."
+      ]
+    },
+    "sauce-samourai-maison": {
+      "title": "Sauce samouraï maison",
+      "steps": [
+        "Mettre la mayonnaise dans un bol avec le jus du demi-citron.",
+        "Ajouter la harissa et le ketchup et mélanger jusqu'à obtenir une couleur orangée uniforme.",
+        "Goûter, ajuster la harissa selon le piquant voulu et laisser reposer 15 minutes au frais avant de servir."
+      ]
+    },
+    "sauce-burger-maison": {
+      "title": "Sauce burger maison aux cornichons",
+      "steps": [
+        "Hacher très finement les cornichons et l'oignon.",
+        "Mélanger la mayonnaise, le ketchup, la moutarde, le vinaigre et le paprika.",
+        "Incorporer les cornichons et l'oignon hachés.",
+        "Laisser reposer 30 minutes au frais pour que les saveurs se mêlent, puis tartiner les pains à burger."
+      ]
+    },
+    "sauce-andalouse-maison": {
+      "title": "Sauce andalouse maison",
+      "steps": [
+        "Hacher très finement le poivron rouge et l'oignon.",
+        "Mélanger la mayonnaise avec le concentré de tomate, le paprika et le jus du demi-citron.",
+        "Incorporer le poivron et l'oignon hachés.",
+        "Laisser reposer 30 minutes au frais et servir avec des frites, une mitraillette ou des grillades."
+      ]
+    },
+    "harissa-maison": {
+      "title": "Harissa maison",
+      "steps": [
+        "Retirer les queues et les graines des piments rouges séchés et les faire tremper 30 minutes dans de l'eau très chaude.",
+        "Torréfier à sec la coriandre, le carvi et le cumin 1 minute dans une poêle, puis les moudre finement.",
+        "Égoutter les piments et les mixer avec l'ail pelé, les épices, le sel, le jus du demi-citron et la moitié de l'huile d'olive jusqu'à obtenir une pâte lisse.",
+        "Mettre en bocal propre, couvrir d'une fine couche du reste d'huile et conserver au frais."
+      ]
+    },
+    "sauce-cocktail-maison": {
+      "title": "Sauce cocktail maison",
+      "steps": [
+        "Mélanger la mayonnaise et le ketchup dans un bol.",
+        "Ajouter la sauce Worcestershire, le jus du demi-citron et une pincée de piment, puis bien mélanger.",
+        "Laisser reposer 15 minutes au frais et servir avec des crevettes, de l'avocat ou des œufs durs."
+      ]
+    },
+    "sriracha-maison-fermentee": {
+      "title": "Sauce sriracha maison fermentée",
+      "steps": [
+        "Équeuter les piments rouges frais et les mixer grossièrement avec l'ail pelé, le sucre et le sel.",
+        "Mettre dans un bocal propre, couvrir sans serrer et laisser fermenter 3 jours à température ambiante en remuant chaque jour.",
+        "Mixer finement avec le vinaigre, porter à ébullition dans une casserole et laisser frémir 5 minutes.",
+        "Passer au tamis, laisser refroidir, mettre en bouteille propre et conserver au frais."
+      ]
+    },
+    "sauce-ranch-maison": {
+      "title": "Sauce ranch maison aux herbes",
+      "steps": [
+        "Hacher finement la ciboulette, le persil, l'aneth et l'ail.",
+        "Fouetter la mayonnaise avec la crème fraîche, le lait et le jus du demi-citron.",
+        "Ajouter les herbes, l'ail, le sel et le poivre et mélanger.",
+        "Laisser reposer 1 heure au frais et servir avec des crudités, des tenders ou des frites."
+      ]
+    },
+    "sauce-roquefort-maison": {
+      "title": "Sauce au roquefort",
+      "steps": [
+        "Émietter le roquefort.",
+        "Chauffer la crème avec le beurre dans une casserole à feu doux.",
+        "Ajouter le roquefort et remuer jusqu'à ce qu'il soit fondu, puis laisser réduire 3 minutes.",
+        "Poivrer et servir chaud avec une viande grillée, des pommes de terre ou des pâtes."
+      ]
+    },
+    "aioli-maison": {
+      "title": "Aïoli maison",
+      "steps": [
+        "Peler l'ail, retirer le germe et l'écraser au mortier avec le sel jusqu'à obtenir une pâte.",
+        "Ajouter le jaune d'œuf et mélanger.",
+        "Verser l'huile d'olive en mince filet en tournant sans arrêt jusqu'à ce que la sauce soit ferme.",
+        "Ajouter le jus du demi-citron, goûter et garder au frais jusqu’au service."
+      ]
+    },
+    "sauce-bearnaise-maison": {
+      "title": "Sauce béarnaise maison",
+      "steps": [
+        "Hacher finement l'échalote et la moitié de l'estragon. Faire fondre le beurre doucement et le garder tiède.",
+        "Mettre l'échalote, l'estragon haché, le vinaigre, le vin blanc et le poivre concassé dans une casserole et réduire 8 minutes à feu doux jusqu'à ce qu'il ne reste qu'une cuillère de liquide.",
+        "Laisser tiédir, puis ajouter les jaunes d'œufs et une cuillère d'eau froide.",
+        "Fouetter au bain-marie à feu très doux environ 5 minutes jusqu'à obtenir une crème mousseuse qui fait ruban.",
+        "Hors du feu, verser le beurre fondu en filet en fouettant, saler, filtrer si besoin et ajouter le reste d'estragon ciselé. Servir aussitôt avec une viande grillée."
+      ]
+    },
+    "sauce-mornay-maison": {
+      "title": "Sauce Mornay maison",
+      "steps": [
+        "Faire fondre le beurre dans une casserole, ajouter la farine et cuire 2 minutes en remuant sans laisser colorer.",
+        "Verser le lait petit à petit en fouettant et cuire 8 minutes à feu doux jusqu'à ce que la sauce nappe la cuillère.",
+        "Hors du feu, ajouter le gruyère râpé et le jaune d'œuf en fouettant.",
+        "Saler, poivrer, ajouter la muscade et utiliser pour gratiner des légumes, des pâtes ou un croque-madame."
+      ]
+    },
+    "sauce-bordelaise-maison": {
+      "title": "Sauce bordelaise maison",
+      "steps": [
+        "Hacher finement les échalotes et les faire fondre 3 minutes dans 10 g de beurre sans coloration.",
+        "Ajouter le vin rouge, le thym, le laurier et le poivre et réduire de moitié à feu moyen pendant 15 minutes.",
+        "Ajouter le bouillon délayé dans 250 ml d’eau chaude et laisser réduire encore 10 minutes.",
+        "Filtrer, puis incorporer hors du feu le reste du beurre froid en petits dés en fouettant. Saler et servir avec une entrecôte ou un steak."
+      ]
+    },
+    "coulis-tomate-maison": {
+      "title": "Coulis de tomates maison",
+      "steps": [
+        "Inciser les tomates, les plonger 30 secondes dans l'eau bouillante, les peler, retirer les graines et les couper en morceaux.",
+        "Faire revenir l'oignon et l'ail hachés 5 minutes dans l'huile d'olive.",
+        "Ajouter les tomates, le sucre et le sel et laisser mijoter 35 minutes à feu doux à découvert.",
+        "Ajouter le basilic, mixer finement et utiliser tel quel ou conserver au frais ou au congélateur."
+      ]
+    },
+    "sauce-gribiche-maison": {
+      "title": "Sauce gribiche maison",
+      "steps": [
+        "Cuire les œufs 10 minutes dans l'eau bouillante, les refroidir et les écaler.",
+        "Écraser les jaunes à la fourchette avec la moutarde, le vinaigre, le sel et le poivre.",
+        "Monter avec l'huile versée en filet, comme une mayonnaise.",
+        "Ajouter les blancs hachés, les cornichons et les câpres hachés et les herbes ciselées. Servir avec une tête de veau, un poisson froid ou des asperges."
+      ]
+    },
+    "sauce-ravigote-maison": {
+      "title": "Sauce ravigote froide",
+      "steps": [
+        "Hacher finement l'échalote, les câpres, les cornichons, le persil, la ciboulette et l'estragon.",
+        "Fouetter la moutarde avec le vinaigre, le sel et le poivre, puis ajouter l'huile en fouettant.",
+        "Incorporer le hachis et servir avec une viande froide, un pot-au-feu, des poireaux ou des œufs durs."
+      ]
+    },
+    "nuoc-cham-maison": {
+      "title": "Sauce nuoc-cham maison",
+      "steps": [
+        "Dissoudre le sucre dans 120 ml d’eau tiède.",
+        "Ajouter la sauce poisson et le jus des citrons verts et mélanger.",
+        "Ajouter l'ail et le piment hachés finement et la carotte râpée très fin.",
+        "Servir avec des nems, des rouleaux de printemps, un bo bun ou du poulet grillé."
+      ]
+    },
+    "fumet-poisson-maison": {
+      "title": "Fumet de poisson maison",
+      "steps": [
+        "Rincer les arêtes et les têtes de poisson blanc à l'eau froide et retirer les ouïes. Émincer l'oignon, l'échalote, le poireau et les champignons.",
+        "Faire suer les légumes 3 minutes dans le beurre, ajouter les arêtes et cuire encore 2 minutes sans coloration.",
+        "Verser le vin blanc et 1,5 litre d'eau froide, ajouter le laurier, le thym et le poivre, porter à frémissement et cuire 20 minutes en écumant, pas plus pour éviter l'amertume.",
+        "Filtrer à travers une passoire fine sans presser et laisser refroidir. Utiliser pour une sauce, une soupe de poisson ou un risotto."
+      ]
+    },
+    "sauce-bercy-maison": {
+      "title": "Sauce Bercy pour poisson",
+      "steps": [
+        "Hacher finement les échalotes et les faire fondre 3 minutes dans 10 g de beurre sans coloration.",
+        "Verser le vin blanc et le fumet de poisson et réduire de moitié pendant 10 minutes.",
+        "Ajouter la crème et laisser épaissir 3 minutes à feu doux.",
+        "Hors du feu, incorporer le reste du beurre en petits morceaux en fouettant, puis le persil haché et un trait de jus de citron. Saler, poivrer et servir aussitôt avec un poisson poché ou grillé."
+      ]
+    },
+    "tacos-francais-poulet-sauce-fromagere": {
+      "title": "Tacos français au poulet et sauce fromagère",
+      "steps": [
+        "Couper les pommes de terre en frites fines, les mélanger avec 2 cuillères d'huile et un peu de sel et les cuire 25 minutes au four à 220 °C.",
+        "Couper le poulet en lanières, assaisonner de paprika, cumin, sel et poivre et le faire dorer 8 minutes à la poêle avec le reste de l’huile.",
+        "Chauffer la crème et le lait, ajouter le cheddar et l'emmental râpés et remuer 4 minutes jusqu'à obtenir une sauce lisse.",
+        "Étaler un peu de sauce au centre de chaque grande tortilla, ajouter le poulet, les frites et encore de la sauce, puis replier les bords pour former un carré fermé.",
+        "Dorer les tacos dans une poêle sèche, pliure en dessous, 3 minutes de chaque côté en appuyant avec une spatule. Servir aussitôt."
+      ]
+    },
+    "tenders-poulet-maison": {
+      "title": "Tenders de poulet maison",
+      "steps": [
+        "Couper le poulet en longues lanières et les laisser mariner 20 minutes dans le lait avec le jus du demi-citron et une pincée de sel.",
+        "Préparer trois assiettes : la farine avec le paprika, le sel et le poivre, les œufs battus, puis la chapelure mélangée aux pétales de maïs écrasés.",
+        "Égoutter les lanières et les passer dans la farine, puis dans l'œuf, puis dans la chapelure en appuyant bien.",
+        "Chauffer l'huile à 170 °C et frire les tenders par petites quantités 4 à 5 minutes, jusqu'à ce qu'ils soient dorés et cuits à cœur.",
+        "Égoutter sur du papier absorbant et servir avec des frites et une sauce au choix."
+      ]
+    },
+    "poulet-croustillant-riz-sauce-fromagere": {
+      "title": "Poulet croustillant façon snack, riz et sauce fromagère",
+      "steps": [
+        "Cuire le riz 12 minutes dans une grande casserole d'eau salée, puis l'égoutter.",
+        "Couper le poulet en bouchées, les rouler dans la farine mélangée à la fécule, au paprika, au sel et au poivre, puis dans l'œuf battu et dans la chapelure.",
+        "Frire les bouchées dans l'huile à 175 °C pendant 5 minutes par petites quantités, jusqu'à ce qu'elles soient bien croustillantes, puis les égoutter.",
+        "Faire fondre le cheddar dans la crème 4 minutes à feu doux en remuant. Mélanger la mayonnaise et la harissa pour la sauce piquante.",
+        "Servir dans des bols : le riz, les bouchées de poulet, la sauce fromagère chaude et un filet de sauce piquante."
+      ]
+    },
+    "burger-double-cheese-bacon": {
+      "title": "Burger double cheese au bacon",
+      "steps": [
+        "Former 8 steaks fins de 75 g un peu plus larges que les pains, saler et poivrer.",
+        "Faire griller les tranches de bacon 4 minutes dans une poêle chaude jusqu'à ce qu'elles soient croustillantes, puis les égoutter.",
+        "Toaster les pains coupés côté mie 1 minute dans la poêle. Émincer l'oignon en fines rondelles et les cornichons en lamelles.",
+        "Cuire les steaks 2 minutes de chaque côté à feu vif, poser une tranche de cheddar sur chacun après les avoir retournés et couvrir 30 secondes pour la faire fondre.",
+        "Monter les burgers : pain, ketchup, moutarde, un steak, l'oignon, les cornichons, le second steak, le bacon et le chapeau. Servir aussitôt."
+      ]
+    },
+    "fish-burger-maison": {
+      "title": "Fish burger maison, sauce tartare",
+      "steps": [
+        "Préparer la sauce tartare : mélanger la mayonnaise avec les cornichons et les câpres hachés et le jus du demi-citron.",
+        "Couper le cabillaud en 4 morceaux carrés, saler, poivrer et les passer dans la farine, l'œuf battu puis la chapelure.",
+        "Les dorer dans l'huile chaude 3 minutes de chaque côté jusqu'à ce qu'ils soient croustillants, puis les égoutter.",
+        "Toaster les pains et poser une demi tranche de cheddar sur chaque poisson encore chaud.",
+        "Monter les burgers : pain, sauce tartare, feuilles de salade, poisson pané et chapeau. Servir aussitôt."
+      ]
+    },
+    "potatoes-epicees-maison": {
+      "title": "Potatoes épicées maison",
+      "steps": [
+        "Laver les pommes de terre sans les éplucher et les couper en 8 quartiers dans la longueur.",
+        "Les précuire 5 minutes dans l'eau bouillante salée, les égoutter et les sécher sur un torchon.",
+        "Mélanger la farine, le paprika, le piment, les herbes, le sel et le poivre et y rouler les quartiers.",
+        "Frire dans l'huile à 170 °C pendant 6 à 7 minutes jusqu'à ce qu'ils soient dorés et croustillants.",
+        "Égoutter sur du papier absorbant et servir chaud avec une sauce de snack."
+      ]
+    },
+    "mozzarella-sticks-maison": {
+      "title": "Bâtonnets de mozzarella panés maison",
+      "steps": [
+        "Bien éponger la mozzarella et la couper en bâtonnets de 1,5 cm d’épaisseur.",
+        "Passer chaque bâtonnet dans la farine salée, l'œuf battu et la chapelure mélangée à l'origan, puis encore une fois dans l'œuf et la chapelure.",
+        "Mettre les bâtonnets 20 minutes au congélateur pour que le fromage ne coule pas à la cuisson.",
+        "Frire dans l'huile à 180 °C pendant 1 à 2 minutes, juste le temps de dorer la panure.",
+        "Égoutter sur du papier absorbant et servir aussitôt avec le coulis de tomate chaud."
+      ]
+    },
+    "croque-madame-maison": {
+      "title": "Croque-madame maison",
+      "steps": [
+        "Faire une béchamel : fondre 20 g de beurre, ajouter la farine puis le lait en fouettant et cuire 5 minutes. Assaisonner de muscade, sel et poivre.",
+        "Beurrer légèrement l'extérieur des tranches de pain. Sur 4 tranches, étaler un peu de béchamel, poser le jambon et la moitié de l'emmental râpé, puis refermer.",
+        "Napper le dessus du reste de béchamel, parsemer du reste de fromage et cuire 10 minutes au four à 200 °C.",
+        "Pendant ce temps, cuire les œufs au plat 3 minutes à la poêle.",
+        "Poser un œuf sur chaque croque et servir aussitôt."
+      ]
+    },
+    "panini-jambon-cru-mozzarella-tomate": {
+      "title": "Panini jambon cru, mozzarella et tomate",
+      "steps": [
+        "Couper chaque baguette en deux tronçons et les ouvrir dans la longueur.",
+        "Tartiner l'intérieur de pesto, puis garnir de rondelles de tomate, de tranches de mozzarella et de jambon cru.",
+        "Badigeonner l'extérieur d'huile d'olive et cuire dans un appareil à panini 5 minutes, ou dans une poêle striée 3 minutes de chaque côté en pressant avec une casserole.",
+        "Couper en deux et servir bien chaud."
+      ]
+    },
+    "club-sandwich-poulet-bacon": {
+      "title": "Club sandwich au poulet et au bacon",
+      "steps": [
+        "Saler et poivrer le poulet et le cuire 10 minutes à la poêle avec l'huile, puis le trancher finement.",
+        "Faire griller le bacon 4 minutes à la poêle. Cuire les œufs 10 minutes dans l’eau bouillante, les écaler et les couper en rondelles.",
+        "Toaster les tranches de pain de mie et couper les tomates en rondelles.",
+        "Pour chaque sandwich : une tranche tartinée de mayonnaise, salade, poulet et tomate, une deuxième tranche tartinée des deux côtés, bacon, œuf et salade, puis une troisième tranche tartinée.",
+        "Maintenir avec des piques, couper en 4 triangles et servir."
+      ]
+    },
+    "pizza-quatre-fromages": {
+      "title": "Pizza quatre fromages",
+      "steps": [
+        "Dérouler les pâtes à pizza sur deux plaques recouvertes de papier cuisson et étaler la crème en laissant un bord de 2 cm.",
+        "Répartir la mozzarella en morceaux, le gorgonzola émietté et le chèvre en rondelles, puis parsemer de parmesan râpé, d’origan et de poivre.",
+        "Cuire 10 à 12 minutes au four à 250 °C, jusqu'à ce que la pâte soit dorée et les fromages bien fondus.",
+        "Couper en parts et servir aussitôt."
+      ]
+    },
+    "pizza-kebab-sauce-blanche": {
+      "title": "Pizza kebab, sauce blanche",
+      "steps": [
+        "Émincer finement le poulet et le mélanger avec la moitié d'un yaourt, le paprika, le cumin, une gousse d'ail écrasée, du sel et du poivre. Laisser mariner 20 minutes.",
+        "Saisir le poulet 6 minutes à feu vif dans l'huile, jusqu'à ce qu'il soit bien doré.",
+        "Étaler le coulis de tomate sur les pâtes, ajouter la mozzarella, le poulet et l'oignon rouge en fines lamelles.",
+        "Cuire 10 à 12 minutes au four à 250 °C.",
+        "Mélanger le reste du yaourt avec la mayonnaise, le reste d’ail écrasé, le jus du demi-citron, le persil haché, du sel et du poivre. Arroser la pizza de sauce blanche à la sortie du four."
+      ]
+    },
+    "mitraillette-belge": {
+      "title": "Mitraillette belge",
+      "steps": [
+        "Couper les pommes de terre en frites d'1 cm, les rincer et bien les sécher.",
+        "Les cuire une première fois 6 minutes dans l'huile à 160 °C sans coloration, puis les égoutter.",
+        "Faire une seconde cuisson de 3 minutes à 180 °C pour qu'elles soient dorées et croustillantes. Saler.",
+        "Pendant ce temps, former 4 steaks allongés avec le bœuf, saler, poivrer et les cuire 3 minutes de chaque côté à la poêle.",
+        "Préparer la sauce samouraï en mélangeant la mayonnaise, la harissa et le ketchup.",
+        "Couper les baguettes en deux et les ouvrir, garnir de salade, tomate, oignon émincé, d’un steak et d’une bonne poignée de frites, puis napper de sauce."
+      ]
+    },
+    "fricadelles-maison": {
+      "title": "Fricadelles maison",
+      "steps": [
+        "Mélanger la chapelure et le lait, puis ajouter les viandes hachées, l'œuf, l'oignon très finement haché, la muscade, le paprika, le sel et le poivre. Pétrir jusqu'à obtenir une pâte homogène.",
+        "Avec les mains mouillées, former 8 boudins de 2 cm de diamètre et d’environ 18 cm de long.",
+        "Les pocher 10 minutes dans une grande casserole d’eau frémissante, sans bouillir.",
+        "Les égoutter et les laisser refroidir 10 minutes sur une grille pour qu’ils se raffermissent.",
+        "Frire dans l'huile à 180 °C pendant 4 minutes jusqu'à ce qu'ils soient bien dorés. Servir avec des frites et une sauce."
+      ]
+    },
+    "loaded-fries-cheddar-bacon": {
+      "title": "Frites garnies au cheddar et au bacon",
+      "steps": [
+        "Couper les pommes de terre en frites, les mélanger avec l'huile, le paprika et le sel, et les cuire 30 minutes au four à 220 °C en les retournant à mi-cuisson.",
+        "Pendant ce temps, faire griller le bacon 4 minutes à la poêle puis le couper en morceaux.",
+        "Rassembler les frites dans un plat, parsemer de cheddar râpé et de bacon et remettre 3 minutes au four pour faire fondre le fromage.",
+        "Garnir de petites cuillerées de crème fraîche et d'oignon nouveau émincé. Servir aussitôt."
+      ]
+    },
+    "ailes-poulet-epicees-maison": {
+      "title": "Ailes de poulet épicées au four",
+      "steps": [
+        "Mélanger les ailes avec le paprika, l'ail écrasé, le sel, le poivre et l'huile et laisser reposer 20 minutes.",
+        "Les étaler sur une plaque recouverte de papier cuisson et les cuire 30 minutes au four à 220 °C en les retournant à mi-cuisson.",
+        "Pendant ce temps, mélanger le ketchup, le miel, la sauce soja et la harissa dans un grand saladier.",
+        "Rouler les ailes dans la sauce, les remettre sur la plaque et les cuire encore 10 minutes pour les laquer.",
+        "Servir chaud avec des bâtonnets de crudités."
+      ]
+    },
+    "hot-dog-maison": {
+      "title": "Hot dog maison aux oignons fondants",
+      "steps": [
+        "Émincer les oignons et les faire fondre 15 minutes à feu doux dans le beurre avec une pincée de sel, jusqu'à ce qu'ils soient dorés.",
+        "Piquer les saucisses et les dorer 12 minutes à feu moyen dans une autre poêle avec l'huile, en les retournant souvent.",
+        "Couper les cornichons en fines rondelles.",
+        "Ouvrir les pains sans les séparer et les réchauffer 3 minutes au four à 180 °C.",
+        "Garnir chaque pain d’oignons, d’une saucisse et de cornichons, puis ajouter un trait de ketchup et de moutarde."
+      ]
+    },
+    "pains-saucisses-feuilletes": {
+      "title": "Feuilletés à la saucisse",
+      "steps": [
+        "Retirer la peau des saucisses et mélanger la chair avec les herbes. La façonner en 2 longs boudins de la longueur des pâtes.",
+        "Dérouler les pâtes feuilletées, les couper en deux dans la longueur et badigeonner chaque bande d’un peu de moutarde.",
+        "Poser un boudin de chair sur chaque bande, enrouler la pâte et souder avec un peu d'œuf battu. Couper en tronçons de 5 cm.",
+        "Les poser sur une plaque, soudure en dessous, les dorer à l'œuf, entailler le dessus et cuire 25 minutes au four à 200 °C.",
+        "Servir tiède ou froid, avec une salade."
+      ]
+    },
+    "onion-rings-maison": {
+      "title": "Beignets d'oignon en rondelles",
+      "steps": [
+        "Couper les oignons en rondelles d'1 cm et séparer les anneaux. Les rouler dans 2 cuillères de farine.",
+        "Fouetter le reste de la farine avec la fécule, la levure, le paprika, le sel et l'eau gazeuse bien froide pour obtenir une pâte nappante.",
+        "Tremper les anneaux dans la pâte, laisser égoutter puis les rouler dans la chapelure.",
+        "Frire dans l'huile à 180 °C par petites quantités 2 à 3 minutes jusqu'à ce qu'ils soient dorés.",
+        "Égoutter sur du papier absorbant, saler légèrement et servir aussitôt avec une sauce."
+      ]
+    },
+    "bagel-saumon-cream-cheese": {
+      "title": "Bagel au saumon fumé et fromage frais",
+      "steps": [
+        "Mélanger le fromage frais avec la moitié de l'aneth ciselé et quelques gouttes de jus de citron.",
+        "Couper les bagels en deux et les toaster légèrement. Émincer très finement l'oignon rouge.",
+        "Tartiner les deux moitiés de fromage frais, ajouter le saumon fumé, l'oignon rouge, le reste d'aneth et un tour de poivre.",
+        "Refermer et servir aussitôt."
+      ]
+    },
+    "mayonnaise-maison": {
+      "title": "Mayonnaise maison",
+      "steps": [
+        "Sortir l'œuf et l'huile à l'avance pour qu'ils soient à la même température.",
+        "Dans un bol, mélanger le jaune d’œuf, la moutarde, le sel et le poivre.",
+        "Verser l'huile en mince filet en fouettant sans arrêt, jusqu'à ce que la mayonnaise soit ferme.",
+        "Ajouter le vinaigre, goûter, rectifier l’assaisonnement et garder au frais 2 jours au plus."
+      ]
+    },
+    "ketchup-maison": {
+      "title": "Ketchup maison",
+      "steps": [
+        "Couper les tomates en morceaux et émincer l'oignon et l'ail.",
+        "Les mettre dans une casserole avec le concentré de tomate, le paprika, la cannelle, les clous de girofle et le sel, et cuire 40 minutes à feu doux en remuant de temps en temps.",
+        "Retirer les clous de girofle, mixer finement puis passer au tamis pour ôter peaux et pépins.",
+        "Remettre dans la casserole avec le sucre roux, le vinaigre et le poivre, et réduire 25 minutes à feu doux en remuant souvent, jusqu'à obtenir une sauce épaisse.",
+        "Verser chaud dans des bocaux propres, laisser refroidir et garder au frais 2 semaines."
+      ]
+    },
+    "sauce-barbecue-maison": {
+      "title": "Sauce barbecue maison",
+      "steps": [
+        "Hacher finement l'oignon et l'ail et les faire revenir 5 minutes dans l'huile sans coloration.",
+        "Ajouter le ketchup, le vinaigre, le sucre roux, le miel, la sauce soja, la moutarde, le paprika et le poivre.",
+        "Laisser mijoter 20 minutes à feu doux en remuant souvent, jusqu'à ce que la sauce soit épaisse et brillante.",
+        "Mixer pour une sauce lisse, laisser refroidir et garder en bocal au frais 2 semaines."
+      ]
     }
   },
   "ingredients": {
@@ -6334,6 +6737,9 @@
     "hareng-fume": "Hareng fumé entier (kipper)",
     "mere-kombucha": "Mère de kombucha (avec son liquide)",
     "grains-kefir-fruits": "Grains de kéfir de fruits",
-    "ecorce-quinquina": "Écorce de quinquina en poudre"
+    "ecorce-quinquina": "Écorce de quinquina en poudre",
+    "bagel": "Bagel",
+    "aretes-poisson": "Arêtes et parures de poisson blanc",
+    "fumet-poisson": "Fumet de poisson"
   }
 }

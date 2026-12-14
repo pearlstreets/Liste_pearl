@@ -5836,6 +5836,409 @@
         "Versare nello shaker la vodka, il liquore alla pesca, il succo d'arancia e il succo di mirtillo rosso e agitare per 10 secondi.",
         "Distribuire nei bicchieri e decorare con un pezzo d'arancia."
       ]
+    },
+    "sauce-fromagere-tacos-maison": {
+      "title": "Salsa al formaggio fatta in casa per tacos francesi",
+      "steps": [
+        "Scaldare la panna e il latte in un pentolino a fuoco dolce, senza far bollire.",
+        "Aggiungere il cheddar e l'emmental grattugiati e mescolare finché sono fusi e la salsa è liscia.",
+        "Pepare, aggiungere un pizzico di noce moscata e lasciare addensare 2 minuti mescolando.",
+        "Usare calda nei tacos, sulle patatine o sul pollo, oppure riscaldare dolcemente prima di servire."
+      ]
+    },
+    "sauce-algerienne-maison": {
+      "title": "Salsa algerina fatta in casa",
+      "steps": [
+        "Grattugiare o tritare finissima la cipolla.",
+        "Mescolare la maionese con il concentrato di pomodoro, l'harissa e la paprika.",
+        "Aggiungere la cipolla e il pepe e mescolare bene.",
+        "Lasciare riposare 30 minuti in frigorifero prima di servire con patatine, kebab o hamburger."
+      ]
+    },
+    "sauce-samourai-maison": {
+      "title": "Salsa samurai fatta in casa",
+      "steps": [
+        "Mettere la maionese in una ciotola con il succo di mezzo limone.",
+        "Aggiungere l'harissa e il ketchup e mescolare fino a ottenere un colore arancione uniforme.",
+        "Assaggiare, regolare l'harissa secondo il piccante desiderato e lasciare riposare 15 minuti in frigorifero."
+      ]
+    },
+    "sauce-burger-maison": {
+      "title": "Salsa per hamburger fatta in casa con cetriolini",
+      "steps": [
+        "Tritare finissimi i cetriolini e la cipolla.",
+        "Mescolare la maionese, il ketchup, la senape, l'aceto e la paprika.",
+        "Incorporare i cetriolini e la cipolla tritati.",
+        "Lasciare riposare 30 minuti in frigorifero perché i sapori si fondano, poi spalmare sui panini."
+      ]
+    },
+    "sauce-andalouse-maison": {
+      "title": "Salsa andalusa fatta in casa",
+      "steps": [
+        "Tritare finissimi il peperone rosso e la cipolla.",
+        "Mescolare la maionese con il concentrato di pomodoro, la paprika e il succo di mezzo limone.",
+        "Incorporare il peperone e la cipolla tritati.",
+        "Lasciare riposare 30 minuti in frigorifero e servire con patatine, panino belga con patatine o grigliate."
+      ]
+    },
+    "harissa-maison": {
+      "title": "Harissa fatta in casa",
+      "steps": [
+        "Eliminare i piccioli e i semi dei peperoncini rossi secchi e metterli a bagno 30 minuti in acqua molto calda.",
+        "Tostare a secco il coriandolo, il carvi e il cumino 1 minuto in padella, poi macinarli finemente.",
+        "Scolare i peperoncini e frullarli con l'aglio sbucciato, le spezie, il sale, il succo di mezzo limone e metà dell'olio d'oliva fino a ottenere una pasta liscia.",
+        "Mettere in un vasetto pulito, coprire con un velo dell'olio restante e conservare in frigorifero."
+      ]
+    },
+    "sauce-cocktail-maison": {
+      "title": "Salsa cocktail fatta in casa",
+      "steps": [
+        "Mescolare la maionese e il ketchup in una ciotola.",
+        "Aggiungere la salsa Worcestershire, il succo di mezzo limone e un pizzico di peperoncino e mescolare bene.",
+        "Lasciare riposare 15 minuti in frigorifero e servire con gamberi, avocado o uova sode."
+      ]
+    },
+    "sriracha-maison-fermentee": {
+      "title": "Salsa sriracha fermentata fatta in casa",
+      "steps": [
+        "Privare del picciolo i peperoncini rossi freschi e frullarli grossolanamente con l'aglio sbucciato, lo zucchero e il sale.",
+        "Mettere in un vasetto pulito, coprire senza chiudere e lasciare fermentare 3 giorni a temperatura ambiente, mescolando ogni giorno.",
+        "Frullare finemente con l'aceto, portare a ebollizione in un pentolino e far sobbollire 5 minuti.",
+        "Passare al setaccio, lasciare raffreddare, imbottigliare in una bottiglia pulita e conservare in frigorifero."
+      ]
+    },
+    "sauce-ranch-maison": {
+      "title": "Salsa ranch fatta in casa alle erbe",
+      "steps": [
+        "Tritare finemente l'erba cipollina, il prezzemolo, l'aneto e l'aglio.",
+        "Sbattere la maionese con la crème fraîche, il latte e il succo di mezzo limone.",
+        "Aggiungere le erbe, l'aglio, il sale e il pepe e mescolare.",
+        "Lasciare riposare 1 ora in frigorifero e servire con verdure crude, straccetti di pollo o patatine."
+      ]
+    },
+    "sauce-roquefort-maison": {
+      "title": "Salsa al roquefort",
+      "steps": [
+        "Sbriciolare il roquefort.",
+        "Scaldare la panna con il burro in un pentolino a fuoco dolce.",
+        "Aggiungere il roquefort e mescolare finché è fuso, poi lasciare ridurre 3 minuti.",
+        "Pepare e servire calda con carne alla griglia, patate o pasta."
+      ]
+    },
+    "aioli-maison": {
+      "title": "Aioli fatto in casa",
+      "steps": [
+        "Sbucciare l'aglio, togliere il germoglio e pestarlo nel mortaio con il sale fino a ottenere una crema.",
+        "Aggiungere il tuorlo d'uovo e mescolare.",
+        "Versare l'olio d'oliva a filo sottile mescolando senza sosta finché la salsa è soda.",
+        "Aggiungere il succo di mezzo limone, assaggiare e tenere in frigorifero fino al servizio."
+      ]
+    },
+    "sauce-bearnaise-maison": {
+      "title": "Salsa bernese fatta in casa",
+      "steps": [
+        "Tritare finemente lo scalogno e metà del dragoncello. Fondere dolcemente il burro e tenerlo tiepido.",
+        "Mettere in un pentolino lo scalogno, il dragoncello tritato, l'aceto, il vino bianco e il pepe pestato e ridurre 8 minuti a fuoco dolce finché resta solo un cucchiaio di liquido.",
+        "Lasciare intiepidire, poi aggiungere i tuorli d'uovo e un cucchiaio d'acqua fredda.",
+        "Sbattere a bagnomaria a fuoco bassissimo per circa 5 minuti fino a ottenere una crema spumosa e densa.",
+        "Fuori dal fuoco versare il burro fuso a filo sbattendo, salare, filtrare se serve e aggiungere il resto del dragoncello. Servire subito con carne alla griglia."
+      ]
+    },
+    "sauce-mornay-maison": {
+      "title": "Salsa Mornay fatta in casa",
+      "steps": [
+        "Fondere il burro in un pentolino, aggiungere la farina e cuocere 2 minuti mescolando senza far colorire.",
+        "Versare il latte a poco a poco sbattendo e cuocere 8 minuti a fuoco dolce finché la salsa vela il cucchiaio.",
+        "Fuori dal fuoco aggiungere il groviera grattugiato e il tuorlo d'uovo sbattendo.",
+        "Salare, pepare, aggiungere la noce moscata e usare per gratinare verdure, pasta o un croque madame."
+      ]
+    },
+    "sauce-bordelaise-maison": {
+      "title": "Salsa bordolese fatta in casa",
+      "steps": [
+        "Tritare finemente gli scalogni e farli appassire 3 minuti in 10 g di burro senza colorire.",
+        "Aggiungere il vino rosso, il timo, l’alloro e il pepe e ridurre della metà a fuoco medio per 15 minuti.",
+        "Aggiungere il dado sciolto in 250 ml d'acqua calda e ridurre ancora 10 minuti.",
+        "Filtrare e, fuori dal fuoco, incorporare sbattendo il resto del burro freddo a dadini. Salare e servire con una costata o una bistecca."
+      ]
+    },
+    "coulis-tomate-maison": {
+      "title": "Passata di pomodoro fatta in casa",
+      "steps": [
+        "Incidere i pomodori, immergerli 30 secondi in acqua bollente, pelarli, togliere i semi e tagliarli a pezzi.",
+        "Rosolare la cipolla e l'aglio tritati 5 minuti nell'olio d'oliva.",
+        "Aggiungere i pomodori, lo zucchero e il sale e far sobbollire scoperto a fuoco dolce per 35 minuti.",
+        "Aggiungere il basilico, frullare finemente e usare subito o conservare in frigorifero o in congelatore."
+      ]
+    },
+    "sauce-gribiche-maison": {
+      "title": "Salsa gribiche fatta in casa",
+      "steps": [
+        "Cuocere le uova 10 minuti in acqua bollente, raffreddarle e sgusciarle.",
+        "Schiacciare i tuorli con una forchetta insieme alla senape, all'aceto, al sale e al pepe.",
+        "Montare con l'olio versato a filo, come una maionese.",
+        "Aggiungere gli albumi tritati, i cetriolini e i capperi tritati e le erbe. Servire con testina di vitello, pesce freddo o asparagi."
+      ]
+    },
+    "sauce-ravigote-maison": {
+      "title": "Salsa ravigote fredda",
+      "steps": [
+        "Tritare finemente lo scalogno, i capperi, i cetriolini, il prezzemolo, l'erba cipollina e il dragoncello.",
+        "Sbattere la senape con l'aceto, il sale e il pepe, poi aggiungere l'olio sbattendo.",
+        "Incorporare il trito e servire con carne fredda, bollito, porri o uova sode."
+      ]
+    },
+    "nuoc-cham-maison": {
+      "title": "Salsa nuoc cham fatta in casa",
+      "steps": [
+        "Sciogliere lo zucchero in 120 ml d'acqua tiepida.",
+        "Aggiungere la salsa di pesce e il succo dei lime e mescolare.",
+        "Aggiungere l'aglio e il peperoncino tritati finemente e la carota grattugiata finissima.",
+        "Servire con involtini fritti, involtini primavera freschi, insalata di noodles bun o pollo alla griglia."
+      ]
+    },
+    "fumet-poisson-maison": {
+      "title": "Fumetto di pesce fatto in casa",
+      "steps": [
+        "Sciacquare le lische e le teste di pesce bianco in acqua fredda e togliere le branchie. Affettare la cipolla, lo scalogno, il porro e i funghi.",
+        "Far sudare le verdure 3 minuti nel burro, aggiungere le lische e cuocere altri 2 minuti senza colorire.",
+        "Versare il vino bianco e 1,5 litri d'acqua fredda, aggiungere l'alloro, il timo e il pepe, portare a fremito e cuocere 20 minuti schiumando, non di più per evitare l'amaro.",
+        "Filtrare con un colino fine senza premere e lasciare raffreddare. Usare per una salsa, una zuppa di pesce o un risotto."
+      ]
+    },
+    "sauce-bercy-maison": {
+      "title": "Salsa Bercy per pesce",
+      "steps": [
+        "Tritare finemente gli scalogni e farli appassire 3 minuti in 10 g di burro senza colorire.",
+        "Versare il vino bianco e il fumetto di pesce e ridurre della metà per 10 minuti.",
+        "Aggiungere la panna e lasciare addensare 3 minuti a fuoco dolce.",
+        "Fuori dal fuoco incorporare sbattendo il resto del burro a pezzetti, poi il prezzemolo tritato e qualche goccia di limone. Salare, pepare e servire subito con pesce in bianco o alla griglia."
+      ]
+    },
+    "tacos-francais-poulet-sauce-fromagere": {
+      "title": "Tacos francesi con pollo e salsa al formaggio",
+      "steps": [
+        "Tagliare le patate a bastoncini sottili, condirle con 2 cucchiai d'olio e un po' di sale e cuocerle 25 minuti in forno a 220 °C.",
+        "Tagliare il pollo a straccetti, condire con paprika, cumino, sale e pepe e rosolarlo 8 minuti in padella con il resto dell'olio.",
+        "Scaldare la panna e il latte, aggiungere il cheddar e l'emmental grattugiati e mescolare 4 minuti fino a ottenere una salsa liscia.",
+        "Spalmare un po’ di salsa al centro di ogni tortilla grande, aggiungere il pollo, le patatine e altra salsa, poi ripiegare i bordi formando un quadrato chiuso.",
+        "Dorare i tacos in una padella asciutta, con la piega sotto, 3 minuti per lato premendo con una spatola. Servire subito."
+      ]
+    },
+    "tenders-poulet-maison": {
+      "title": "Straccetti di pollo croccanti fatti in casa",
+      "steps": [
+        "Tagliare il pollo a lunghe strisce e marinarle 20 minuti nel latte con il succo di mezzo limone e un pizzico di sale.",
+        "Preparare tre piatti: la farina con paprika, sale e pepe, le uova sbattute, poi il pangrattato mescolato con i fiocchi di mais sbriciolati.",
+        "Scolare le strisce e passarle nella farina, poi nell'uovo, poi nella panatura premendo bene.",
+        "Scaldare l'olio a 170 °C e friggere gli straccetti poco alla volta per 4 o 5 minuti, finché sono dorati e cotti all'interno.",
+        "Scolare su carta assorbente e servire con patatine e una salsa a scelta."
+      ]
+    },
+    "poulet-croustillant-riz-sauce-fromagere": {
+      "title": "Pollo croccante stile snack con riso e salsa al formaggio",
+      "steps": [
+        "Cuocere il riso 12 minuti in una pentola grande di acqua salata, poi scolarlo.",
+        "Tagliare il pollo a bocconcini, passarli nella farina mescolata con l'amido di mais, la paprika, il sale e il pepe, poi nell'uovo sbattuto e nel pangrattato.",
+        "Friggere i bocconcini nell'olio a 175 °C per 5 minuti poco alla volta, finché sono ben croccanti, poi scolarli.",
+        "Fondere il cheddar nella panna 4 minuti a fuoco dolce mescolando. Mescolare la maionese e l'harissa per la salsa piccante.",
+        "Servire in ciotole: riso, bocconcini di pollo, salsa al formaggio calda e un filo di salsa piccante."
+      ]
+    },
+    "burger-double-cheese-bacon": {
+      "title": "Hamburger doppio formaggio e bacon",
+      "steps": [
+        "Formare 8 hamburger sottili da 75 g un po’ più larghi dei panini, salare e pepare.",
+        "Rosolare le fette di bacon 4 minuti in una padella calda finché sono croccanti, poi scolarle.",
+        "Tostare i panini tagliati dal lato della mollica per 1 minuto in padella. Affettare la cipolla ad anelli sottili e i cetriolini a lamelle.",
+        "Cuocere gli hamburger 2 minuti per lato a fuoco vivo, mettere una fetta di cheddar su ciascuno dopo averli girati e coprire 30 secondi per farla fondere.",
+        "Comporre: panino, ketchup, senape, un hamburger, cipolla, cetriolini, il secondo hamburger, il bacon e la calotta. Servire subito."
+      ]
+    },
+    "fish-burger-maison": {
+      "title": "Fish burger fatto in casa con salsa tartara",
+      "steps": [
+        "Preparare la salsa tartara: mescolare la maionese con i cetriolini e i capperi tritati e il succo di mezzo limone.",
+        "Tagliare il merluzzo in 4 pezzi quadrati, salare, pepare e passarli nella farina, nell'uovo sbattuto e nel pangrattato.",
+        "Dorarli nell'olio caldo 3 minuti per lato finché sono croccanti, poi scolarli.",
+        "Tostare i panini e mettere mezza fetta di cheddar su ogni pezzo di pesce ancora caldo.",
+        "Comporre: panino, salsa tartara, foglie di insalata, pesce impanato e calotta. Servire subito."
+      ]
+    },
+    "potatoes-epicees-maison": {
+      "title": "Spicchi di patate speziati fatti in casa",
+      "steps": [
+        "Lavare le patate senza sbucciarle e tagliarle in 8 spicchi nel senso della lunghezza.",
+        "Precuocerle 5 minuti in acqua bollente salata, scolarle e asciugarle su un canovaccio.",
+        "Mescolare farina, paprika, peperoncino, erbe, sale e pepe e passarvi gli spicchi.",
+        "Friggere nell'olio a 170 °C per 6 o 7 minuti finché sono dorati e croccanti.",
+        "Scolare su carta assorbente e servire caldi con una salsa."
+      ]
+    },
+    "mozzarella-sticks-maison": {
+      "title": "Bastoncini di mozzarella impanati fatti in casa",
+      "steps": [
+        "Asciugare bene la mozzarella e tagliarla a bastoncini spessi 1,5 cm.",
+        "Passare ogni bastoncino nella farina salata, nell'uovo sbattuto e nel pangrattato mescolato all'origano, poi ancora nell'uovo e nel pangrattato.",
+        "Mettere i bastoncini 20 minuti in congelatore perché il formaggio non fuoriesca in cottura.",
+        "Friggere nell'olio a 180 °C per 1 o 2 minuti, giusto il tempo di dorare la panatura.",
+        "Scolare su carta assorbente e servire subito con la passata di pomodoro calda."
+      ]
+    },
+    "croque-madame-maison": {
+      "title": "Croque madame fatto in casa",
+      "steps": [
+        "Preparare una besciamella: fondere 20 g di burro, aggiungere la farina e poi il latte sbattendo e cuocere 5 minuti. Condire con noce moscata, sale e pepe.",
+        "Imburrare leggermente l'esterno delle fette di pane. Su 4 fette spalmare un po' di besciamella, mettere il prosciutto cotto e metà dell'emmental grattugiato e chiudere.",
+        "Coprire la superficie con il resto della besciamella, cospargere con il formaggio rimasto e cuocere 10 minuti in forno a 200 °C.",
+        "Nel frattempo cuocere le uova all'occhio di bue 3 minuti in padella.",
+        "Mettere un uovo su ogni croque e servire subito."
+      ]
+    },
+    "panini-jambon-cru-mozzarella-tomate": {
+      "title": "Panino con prosciutto crudo, mozzarella e pomodoro",
+      "steps": [
+        "Tagliare ogni baguette in due pezzi e aprirli nel senso della lunghezza.",
+        "Spalmare l'interno con il pesto, poi farcire con fette di pomodoro, fette di mozzarella e prosciutto crudo.",
+        "Spennellare l'esterno con olio d'oliva e cuocere nella piastra per panini 5 minuti, oppure in una bistecchiera 3 minuti per lato premendo con un pentolino.",
+        "Tagliare a metà e servire ben caldo."
+      ]
+    },
+    "club-sandwich-poulet-bacon": {
+      "title": "Club sandwich con pollo e bacon",
+      "steps": [
+        "Salare e pepare il pollo, cuocerlo 10 minuti in padella con l'olio e tagliarlo a fette sottili.",
+        "Rosolare il bacon 4 minuti in padella. Cuocere le uova 10 minuti in acqua bollente, sgusciarle e tagliarle a rondelle.",
+        "Tostare le fette di pancarrè e tagliare i pomodori a rondelle.",
+        "Per ogni sandwich: una fetta spalmata di maionese, insalata, pollo e pomodoro, una seconda fetta spalmata su entrambi i lati, bacon, uovo e insalata, poi una terza fetta spalmata.",
+        "Fermare con stecchini, tagliare in 4 triangoli e servire."
+      ]
+    },
+    "pizza-quatre-fromages": {
+      "title": "Pizza ai quattro formaggi",
+      "steps": [
+        "Stendere le basi per pizza su due teglie foderate di carta da forno e spalmare la panna lasciando un bordo di 2 cm.",
+        "Distribuire la mozzarella a pezzi, il gorgonzola sbriciolato e il caprino a rondelle, poi cospargere di parmigiano grattugiato, origano e pepe.",
+        "Cuocere da 10 a 12 minuti in forno a 250 °C finché la pasta è dorata e i formaggi sono fusi.",
+        "Tagliare a spicchi e servire subito."
+      ]
+    },
+    "pizza-kebab-sauce-blanche": {
+      "title": "Pizza kebab con salsa bianca",
+      "steps": [
+        "Tagliare il pollo a striscioline sottili e mescolarlo con mezzo yogurt, la paprika, il cumino, uno spicchio d'aglio schiacciato, sale e pepe. Marinare 20 minuti.",
+        "Rosolare il pollo 6 minuti a fuoco vivo nell'olio finché è ben dorato.",
+        "Stendere la passata di pomodoro sulle basi, aggiungere la mozzarella, il pollo e la cipolla rossa a fettine sottili.",
+        "Cuocere da 10 a 12 minuti in forno a 250 °C.",
+        "Mescolare il resto dello yogurt con la maionese, l'aglio schiacciato rimasto, il succo di mezzo limone, il prezzemolo tritato, sale e pepe. Condire la pizza con la salsa bianca appena sfornata."
+      ]
+    },
+    "mitraillette-belge": {
+      "title": "Mitraillette belga",
+      "steps": [
+        "Tagliare le patate a bastoncini di 1 cm, sciacquarle e asciugarle bene.",
+        "Friggerle una prima volta 6 minuti nell'olio a 160 °C senza farle colorire, poi scolarle.",
+        "Friggerle una seconda volta 3 minuti a 180 °C finché sono dorate e croccanti. Salare.",
+        "Nel frattempo formare 4 hamburger allungati con la carne, salare, pepare e cuocerli 3 minuti per lato in padella.",
+        "Preparare la salsa samurai mescolando maionese, harissa e ketchup.",
+        "Tagliare le baguette a metà e aprirle, farcire con insalata, pomodoro, cipolla affettata, un hamburger e una bella manciata di patatine, poi condire con la salsa."
+      ]
+    },
+    "fricadelles-maison": {
+      "title": "Fricadelle fatte in casa",
+      "steps": [
+        "Mescolare il pangrattato e il latte, poi aggiungere le carni macinate, l'uovo, la cipolla tritata finissima, la noce moscata, la paprika, il sale e il pepe. Impastare fino a ottenere un composto omogeneo.",
+        "Con le mani bagnate formare 8 cilindri di 2 cm di diametro e circa 18 cm di lunghezza.",
+        "Cuocerli 10 minuti in una pentola grande d'acqua appena sobbollente, senza far bollire.",
+        "Scolarli e lasciarli raffreddare 10 minuti su una griglia perché si rassodino.",
+        "Friggere nell'olio a 180 °C per 4 minuti finché sono ben dorati. Servire con patatine e una salsa."
+      ]
+    },
+    "loaded-fries-cheddar-bacon": {
+      "title": "Patatine cariche con cheddar e bacon",
+      "steps": [
+        "Tagliare le patate a bastoncini, condirle con l'olio, la paprika e il sale e cuocerle 30 minuti in forno a 220 °C girandole a metà cottura.",
+        "Nel frattempo rosolare il bacon 4 minuti in padella e tagliarlo a pezzetti.",
+        "Riunire le patatine in una pirofila, cospargere di cheddar grattugiato e bacon e rimettere 3 minuti in forno per fondere il formaggio.",
+        "Guarnire con cucchiaini di panna acida e cipollotto affettato. Servire subito."
+      ]
+    },
+    "ailes-poulet-epicees-maison": {
+      "title": "Ali di pollo piccanti al forno",
+      "steps": [
+        "Mescolare le ali con la paprika, l'aglio schiacciato, il sale, il pepe e l'olio e lasciare riposare 20 minuti.",
+        "Disporle su una teglia foderata di carta da forno e cuocerle 30 minuti a 220 °C girandole a metà cottura.",
+        "Nel frattempo mescolare il ketchup, il miele, la salsa di soia e l’harissa in una ciotola grande.",
+        "Passare le ali nella salsa, rimetterle sulla teglia e cuocerle altri 10 minuti per laccarle.",
+        "Servire calde con bastoncini di verdure crude."
+      ]
+    },
+    "hot-dog-maison": {
+      "title": "Hot dog fatti in casa con cipolle stufate",
+      "steps": [
+        "Affettare le cipolle e stufarle 15 minuti a fuoco dolce nel burro con un pizzico di sale finché sono dorate.",
+        "Bucherellare le salsicce e rosolarle 12 minuti a fuoco medio in un'altra padella con l'olio, girandole spesso.",
+        "Tagliare i cetriolini a rondelle sottili.",
+        "Aprire i panini senza separarli e scaldarli 3 minuti in forno a 180 °C.",
+        "Farcire ogni panino con cipolle, una salsiccia e cetriolini, poi aggiungere un filo di ketchup e senape."
+      ]
+    },
+    "pains-saucisses-feuilletes": {
+      "title": "Salsicce in pasta sfoglia",
+      "steps": [
+        "Togliere la pelle alle salsicce e mescolare la carne con le erbe. Formare 2 lunghi cilindri della lunghezza della pasta.",
+        "Stendere i rotoli di pasta sfoglia, tagliarli a metà nel senso della lunghezza e spennellare ogni striscia con un po’ di senape.",
+        "Adagiare un cilindro di carne su ogni striscia, arrotolare la pasta e sigillare con un po' d'uovo sbattuto. Tagliare a tocchetti di 5 cm.",
+        "Disporli su una teglia con la chiusura sotto, spennellarli con l'uovo, incidere la superficie e cuocere 25 minuti in forno a 200 °C.",
+        "Servire tiepidi o freddi, con un’insalata."
+      ]
+    },
+    "onion-rings-maison": {
+      "title": "Anelli di cipolla fritti",
+      "steps": [
+        "Tagliare le cipolle a fette di 1 cm e separare gli anelli. Passarli in 2 cucchiai di farina.",
+        "Sbattere il resto della farina con l'amido di mais, il lievito, la paprika, il sale e l'acqua frizzante ben fredda fino a ottenere una pastella velante.",
+        "Immergere gli anelli nella pastella, farli sgocciolare e passarli nel pangrattato.",
+        "Friggere nell'olio a 180 °C poco alla volta per 2 o 3 minuti finché sono dorati.",
+        "Scolare su carta assorbente, salare leggermente e servire subito con una salsa."
+      ]
+    },
+    "bagel-saumon-cream-cheese": {
+      "title": "Bagel con salmone affumicato e formaggio fresco",
+      "steps": [
+        "Mescolare il formaggio fresco con metà dell'aneto tritato e qualche goccia di succo di limone.",
+        "Tagliare i bagel a metà e tostarli leggermente. Affettare finissima la cipolla rossa.",
+        "Spalmare entrambe le metà con il formaggio, aggiungere il salmone affumicato, la cipolla rossa, il resto dell'aneto e una macinata di pepe.",
+        "Richiudere e servire subito."
+      ]
+    },
+    "mayonnaise-maison": {
+      "title": "Maionese fatta in casa",
+      "steps": [
+        "Tirare fuori in anticipo l'uovo e l'olio perché siano alla stessa temperatura.",
+        "In una ciotola mescolare il tuorlo, la senape, il sale e il pepe.",
+        "Versare l'olio a filo sottile sbattendo senza sosta finché la maionese è soda.",
+        "Aggiungere l’aceto, assaggiare, regolare di sale e conservare in frigorifero al massimo 2 giorni."
+      ]
+    },
+    "ketchup-maison": {
+      "title": "Ketchup fatto in casa",
+      "steps": [
+        "Tagliare i pomodori a pezzi e affettare la cipolla e l'aglio.",
+        "Metterli in una casseruola con il concentrato di pomodoro, la paprika, la cannella, i chiodi di garofano e il sale e cuocere 40 minuti a fuoco dolce mescolando ogni tanto.",
+        "Togliere i chiodi di garofano, frullare finemente e passare al setaccio per eliminare bucce e semi.",
+        "Rimettere nella casseruola con lo zucchero di canna, l'aceto e il pepe e far ridurre 25 minuti a fuoco dolce mescolando spesso, finché è densa.",
+        "Versare calda in barattoli puliti, lasciar raffreddare e conservare in frigorifero 2 settimane."
+      ]
+    },
+    "sauce-barbecue-maison": {
+      "title": "Salsa barbecue fatta in casa",
+      "steps": [
+        "Tritare finemente la cipolla e l'aglio e farli appassire 5 minuti nell'olio senza colorire.",
+        "Aggiungere il ketchup, l'aceto, lo zucchero di canna, il miele, la salsa di soia, la senape, la paprika e il pepe.",
+        "Far sobbollire 20 minuti a fuoco dolce mescolando spesso, finché la salsa è densa e lucida.",
+        "Frullare per una salsa liscia, lasciar raffreddare e conservare in un barattolo in frigorifero 2 settimane."
+      ]
     }
   },
   "ingredients": {
@@ -6334,6 +6737,9 @@
     "hareng-fume": "Aringa affumicata (kipper)",
     "mere-kombucha": "Madre di kombucha con il suo liquido",
     "grains-kefir-fruits": "Grani di kefir d'acqua",
-    "ecorce-quinquina": "Corteccia di china in polvere"
+    "ecorce-quinquina": "Corteccia di china in polvere",
+    "bagel": "Bagel",
+    "aretes-poisson": "Lische e ritagli di pesce bianco",
+    "fumet-poisson": "Fumetto di pesce"
   }
 }

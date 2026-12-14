@@ -5836,6 +5836,409 @@
         "Echar en la coctelera el vodka, el licor de melocotón, el zumo de naranja y el de arándano rojo y agitar 10 segundos.",
         "Repartir en los vasos y decorar con un trozo de naranja."
       ]
+    },
+    "sauce-fromagere-tacos-maison": {
+      "title": "Salsa de queso casera para tacos franceses",
+      "steps": [
+        "Calentar la nata y la leche en un cazo a fuego suave, sin que hierva.",
+        "Añadir el cheddar y el emmental rallados y remover hasta que se fundan y la salsa quede lisa.",
+        "Salpimentar con pimienta y una pizca de nuez moscada y dejar espesar 2 minutos removiendo.",
+        "Usar caliente en los tacos, sobre patatas fritas o pollo, o recalentar suavemente antes de servir."
+      ]
+    },
+    "sauce-algerienne-maison": {
+      "title": "Salsa argelina casera",
+      "steps": [
+        "Rallar o picar muy fina la cebolla.",
+        "Mezclar la mayonesa con el concentrado de tomate, la harissa y el pimentón.",
+        "Añadir la cebolla y la pimienta y mezclar bien.",
+        "Dejar reposar 30 minutos en la nevera antes de servir con patatas fritas, kebab o hamburguesa."
+      ]
+    },
+    "sauce-samourai-maison": {
+      "title": "Salsa samurái casera",
+      "steps": [
+        "Poner la mayonesa en un bol con el zumo de medio limón.",
+        "Añadir la harissa y el kétchup y mezclar hasta obtener un color naranja uniforme.",
+        "Probar, ajustar la harissa según el picante deseado y dejar reposar 15 minutos en la nevera antes de servir."
+      ]
+    },
+    "sauce-burger-maison": {
+      "title": "Salsa para hamburguesa casera con pepinillos",
+      "steps": [
+        "Picar muy finos los pepinillos y la cebolla.",
+        "Mezclar la mayonesa, el kétchup, la mostaza, el vinagre y el pimentón.",
+        "Incorporar los pepinillos y la cebolla picados.",
+        "Dejar reposar 30 minutos en la nevera para que se mezclen los sabores y untar los panes de hamburguesa."
+      ]
+    },
+    "sauce-andalouse-maison": {
+      "title": "Salsa andaluza casera",
+      "steps": [
+        "Picar muy finos el pimiento rojo y la cebolla.",
+        "Mezclar la mayonesa con el concentrado de tomate, el pimentón y el zumo de medio limón.",
+        "Incorporar el pimiento y la cebolla picados.",
+        "Dejar reposar 30 minutos en la nevera y servir con patatas fritas, bocadillo belga de patatas o carne a la parrilla."
+      ]
+    },
+    "harissa-maison": {
+      "title": "Harissa casera",
+      "steps": [
+        "Quitar los rabos y las semillas de las guindillas rojas secas y remojarlas 30 minutos en agua muy caliente.",
+        "Tostar en seco el cilantro, la alcaravea y el comino 1 minuto en una sartén y molerlos finamente.",
+        "Escurrir las guindillas y triturarlas con el ajo pelado, las especias, la sal, el zumo de medio limón y la mitad del aceite de oliva hasta obtener una pasta lisa.",
+        "Poner en un tarro limpio, cubrir con una capa fina del resto del aceite y conservar en la nevera."
+      ]
+    },
+    "sauce-cocktail-maison": {
+      "title": "Salsa rosa casera",
+      "steps": [
+        "Mezclar la mayonesa y el kétchup en un bol.",
+        "Añadir la salsa Worcestershire, el zumo de medio limón y una pizca de guindilla en polvo y mezclar bien.",
+        "Dejar reposar 15 minutos en la nevera y servir con gambas, aguacate o huevos duros."
+      ]
+    },
+    "sriracha-maison-fermentee": {
+      "title": "Salsa sriracha casera fermentada",
+      "steps": [
+        "Quitar los rabos a las guindillas rojas frescas y triturarlas grueso con el ajo pelado, el azúcar y la sal.",
+        "Poner en un tarro limpio, tapar sin apretar y dejar fermentar 3 días a temperatura ambiente, removiendo cada día.",
+        "Triturar fino con el vinagre, llevar a ebullición en un cazo y dejar hervir suave 5 minutos.",
+        "Colar, dejar enfriar, embotellar en un frasco limpio y conservar en la nevera."
+      ]
+    },
+    "sauce-ranch-maison": {
+      "title": "Salsa ranch casera con hierbas",
+      "steps": [
+        "Picar fino el cebollino, el perejil, el eneldo y el ajo.",
+        "Batir la mayonesa con la crema fresca, la leche y el zumo de medio limón.",
+        "Añadir las hierbas, el ajo, la sal y la pimienta y mezclar.",
+        "Dejar reposar 1 hora en la nevera y servir con crudités, tiras de pollo o patatas fritas."
+      ]
+    },
+    "sauce-roquefort-maison": {
+      "title": "Salsa de roquefort",
+      "steps": [
+        "Desmenuzar el roquefort.",
+        "Calentar la nata con la mantequilla en un cazo a fuego suave.",
+        "Añadir el roquefort y remover hasta que se funda, luego dejar reducir 3 minutos.",
+        "Añadir pimienta y servir caliente con carne a la parrilla, patatas o pasta."
+      ]
+    },
+    "aioli-maison": {
+      "title": "Alioli casero",
+      "steps": [
+        "Pelar el ajo, quitar el germen y machacarlo en un mortero con la sal hasta obtener una pasta.",
+        "Añadir la yema de huevo y mezclar.",
+        "Verter el aceite de oliva en un hilo fino sin dejar de remover hasta que la salsa quede firme.",
+        "Añadir el zumo de medio limón, probar y guardar en la nevera hasta servir."
+      ]
+    },
+    "sauce-bearnaise-maison": {
+      "title": "Salsa bearnesa casera",
+      "steps": [
+        "Picar fino la chalota y la mitad del estragón. Derretir la mantequilla suavemente y mantenerla tibia.",
+        "Poner la chalota, el estragón picado, el vinagre, el vino blanco y la pimienta machacada en un cazo y reducir 8 minutos a fuego suave hasta que quede solo una cucharada de líquido.",
+        "Dejar templar y añadir las yemas de huevo y una cucharada de agua fría.",
+        "Batir al baño maría a fuego muy suave unos 5 minutos hasta obtener una crema espumosa y espesa.",
+        "Fuera del fuego, verter la mantequilla derretida en hilo batiendo, salar, colar si hace falta y añadir el resto del estragón picado. Servir enseguida con carne a la parrilla."
+      ]
+    },
+    "sauce-mornay-maison": {
+      "title": "Salsa Mornay casera",
+      "steps": [
+        "Derretir la mantequilla en un cazo, añadir la harina y cocinar 2 minutos removiendo sin que tome color.",
+        "Verter la leche poco a poco batiendo y cocinar 8 minutos a fuego suave hasta que la salsa napé la cuchara.",
+        "Fuera del fuego, añadir el gruyer rallado y la yema de huevo batiendo.",
+        "Salpimentar, añadir la nuez moscada y usar para gratinar verduras, pasta o un croque madame."
+      ]
+    },
+    "sauce-bordelaise-maison": {
+      "title": "Salsa bordelesa casera",
+      "steps": [
+        "Picar fino las chalotas y pocharlas 3 minutos en 10 g de mantequilla sin que tomen color.",
+        "Añadir el vino tinto, el tomillo, el laurel y la pimienta y reducir a la mitad a fuego medio durante 15 minutos.",
+        "Añadir la pastilla de caldo disuelta en 250 ml de agua caliente y reducir 10 minutos más.",
+        "Colar y, fuera del fuego, incorporar batiendo el resto de la mantequilla fría en dados. Salar y servir con un entrecot o un filete."
+      ]
+    },
+    "coulis-tomate-maison": {
+      "title": "Coulis de tomate casero",
+      "steps": [
+        "Hacer un corte a los tomates, sumergirlos 30 segundos en agua hirviendo, pelarlos, quitar las semillas y trocearlos.",
+        "Sofreír la cebolla y el ajo picados 5 minutos en el aceite de oliva.",
+        "Añadir los tomates, el azúcar y la sal y cocer a fuego suave sin tapar 35 minutos.",
+        "Añadir la albahaca, triturar fino y usar enseguida o guardar en la nevera o el congelador."
+      ]
+    },
+    "sauce-gribiche-maison": {
+      "title": "Salsa gribiche casera",
+      "steps": [
+        "Cocer los huevos 10 minutos en agua hirviendo, enfriarlos y pelarlos.",
+        "Aplastar las yemas con un tenedor con la mostaza, el vinagre, la sal y la pimienta.",
+        "Montar con el aceite vertido en hilo, como una mayonesa.",
+        "Añadir las claras picadas, los pepinillos y las alcaparras picados y las hierbas. Servir con cabeza de ternera, pescado frío o espárragos."
+      ]
+    },
+    "sauce-ravigote-maison": {
+      "title": "Salsa ravigote fría",
+      "steps": [
+        "Picar fino la chalota, las alcaparras, los pepinillos, el perejil, el cebollino y el estragón.",
+        "Batir la mostaza con el vinagre, la sal y la pimienta y añadir el aceite batiendo.",
+        "Incorporar el picadillo y servir con carne fría, cocido, puerros u huevos duros."
+      ]
+    },
+    "nuoc-cham-maison": {
+      "title": "Salsa nuoc cham casera",
+      "steps": [
+        "Disolver el azúcar en 120 ml de agua tibia.",
+        "Añadir la salsa de pescado y el zumo de las limas y mezclar.",
+        "Añadir el ajo y la guindilla picados finos y la zanahoria rallada muy fina.",
+        "Servir con rollitos fritos, rollitos de primavera frescos, ensalada de fideos bun o pollo a la parrilla."
+      ]
+    },
+    "fumet-poisson-maison": {
+      "title": "Fumet de pescado casero",
+      "steps": [
+        "Enjuagar las espinas y cabezas de pescado blanco con agua fría y quitar las agallas. Cortar en láminas la cebolla, la chalota, el puerro y los champiñones.",
+        "Rehogar las verduras 3 minutos en la mantequilla, añadir las espinas y cocinar 2 minutos más sin que tomen color.",
+        "Verter el vino blanco y 1,5 litros de agua fría, añadir el laurel, el tomillo y la pimienta, llevar a hervor suave y cocer 20 minutos espumando, no más para evitar el amargor.",
+        "Colar por un colador fino sin presionar y dejar enfriar. Usar para una salsa, una sopa de pescado o un risotto."
+      ]
+    },
+    "sauce-bercy-maison": {
+      "title": "Salsa Bercy para pescado",
+      "steps": [
+        "Picar fino las chalotas y pocharlas 3 minutos en 10 g de mantequilla sin que tomen color.",
+        "Verter el vino blanco y el fumet de pescado y reducir a la mitad durante 10 minutos.",
+        "Añadir la nata y dejar espesar 3 minutos a fuego suave.",
+        "Fuera del fuego, incorporar batiendo el resto de la mantequilla en trocitos, luego el perejil picado y unas gotas de limón. Salpimentar y servir enseguida con pescado escalfado o a la plancha."
+      ]
+    },
+    "tacos-francais-poulet-sauce-fromagere": {
+      "title": "Tacos franceses de pollo con salsa de queso",
+      "steps": [
+        "Cortar las patatas en bastones finos, mezclarlas con 2 cucharadas de aceite y un poco de sal y hornearlas 25 minutos a 220 °C.",
+        "Cortar el pollo en tiras, sazonar con pimentón, comino, sal y pimienta y dorarlo 8 minutos en la sartén con el resto del aceite.",
+        "Calentar la nata y la leche, añadir el cheddar y el emmental rallados y remover 4 minutos hasta obtener una salsa lisa.",
+        "Untar un poco de salsa en el centro de cada tortilla grande, añadir el pollo, las patatas y más salsa y doblar los bordes formando un cuadrado cerrado.",
+        "Dorar los tacos en una sartén sin aceite, con el pliegue hacia abajo, 3 minutos por cada lado presionando con una espátula. Servir enseguida."
+      ]
+    },
+    "tenders-poulet-maison": {
+      "title": "Tiras de pollo crujientes caseras",
+      "steps": [
+        "Cortar el pollo en tiras largas y marinarlas 20 minutos en la leche con el zumo de medio limón y una pizca de sal.",
+        "Preparar tres platos: la harina con el pimentón, la sal y la pimienta, los huevos batidos y el pan rallado mezclado con copos de maíz triturados.",
+        "Escurrir las tiras y pasarlas por la harina, luego por el huevo y luego por el rebozado, presionando bien.",
+        "Calentar el aceite a 170 °C y freír las tiras por tandas 4 a 5 minutos hasta que estén doradas y hechas por dentro.",
+        "Escurrir sobre papel absorbente y servir con patatas fritas y una salsa al gusto."
+      ]
+    },
+    "poulet-croustillant-riz-sauce-fromagere": {
+      "title": "Pollo crujiente al estilo snack con arroz y salsa de queso",
+      "steps": [
+        "Cocer el arroz 12 minutos en una olla grande de agua con sal y escurrirlo.",
+        "Cortar el pollo en bocados, rebozarlos en la harina mezclada con la maicena, el pimentón, la sal y la pimienta, luego en huevo batido y en pan rallado.",
+        "Freír los bocados en aceite a 175 °C durante 5 minutos por tandas hasta que estén muy crujientes y escurrirlos.",
+        "Fundir el cheddar en la nata 4 minutos a fuego suave removiendo. Mezclar la mayonesa y la harissa para la salsa picante.",
+        "Servir en cuencos: el arroz, los bocados de pollo, la salsa de queso caliente y un hilo de salsa picante."
+      ]
+    },
+    "burger-double-cheese-bacon": {
+      "title": "Hamburguesa doble con queso y beicon",
+      "steps": [
+        "Formar 8 hamburguesas finas de 75 g un poco más anchas que los panes y salpimentarlas.",
+        "Dorar las lonchas de beicon 4 minutos en una sartén caliente hasta que estén crujientes y escurrirlas.",
+        "Tostar los panes abiertos por el lado de la miga 1 minuto en la sartén. Cortar la cebolla en aros finos y los pepinillos en láminas.",
+        "Cocinar la carne 2 minutos por cada lado a fuego vivo, poner una loncha de cheddar encima tras darle la vuelta y tapar 30 segundos para fundirla.",
+        "Montar: pan, kétchup, mostaza, una hamburguesa, cebolla, pepinillos, la segunda hamburguesa, el beicon y la tapa. Servir enseguida."
+      ]
+    },
+    "fish-burger-maison": {
+      "title": "Hamburguesa de pescado casera con salsa tártara",
+      "steps": [
+        "Preparar la salsa tártara: mezclar la mayonesa con los pepinillos y las alcaparras picados y el zumo de medio limón.",
+        "Cortar el bacalao en 4 trozos cuadrados, salpimentar y pasarlos por harina, huevo batido y pan rallado.",
+        "Dorarlos en aceite caliente 3 minutos por cada lado hasta que estén crujientes y escurrirlos.",
+        "Tostar los panes y poner media loncha de cheddar sobre cada trozo de pescado aún caliente.",
+        "Montar: pan, salsa tártara, hojas de lechuga, pescado rebozado y tapa. Servir enseguida."
+      ]
+    },
+    "potatoes-epicees-maison": {
+      "title": "Gajos de patata especiados caseros",
+      "steps": [
+        "Lavar las patatas sin pelarlas y cortar cada una en 8 gajos a lo largo.",
+        "Precocerlas 5 minutos en agua hirviendo con sal, escurrirlas y secarlas sobre un paño.",
+        "Mezclar la harina, el pimentón, la guindilla, las hierbas, la sal y la pimienta y rebozar los gajos.",
+        "Freír en aceite a 170 °C de 6 a 7 minutos hasta que estén dorados y crujientes.",
+        "Escurrir sobre papel absorbente y servir caliente con una salsa."
+      ]
+    },
+    "mozzarella-sticks-maison": {
+      "title": "Palitos de mozzarella empanados caseros",
+      "steps": [
+        "Secar bien la mozzarella y cortarla en palitos de 1,5 cm de grosor.",
+        "Pasar cada palito por harina con sal, huevo batido y pan rallado mezclado con orégano, y otra vez por huevo y pan rallado.",
+        "Meter los palitos 20 minutos en el congelador para que el queso no se salga al freír.",
+        "Freír en aceite a 180 °C de 1 a 2 minutos, solo hasta que el rebozado esté dorado.",
+        "Escurrir sobre papel absorbente y servir enseguida con el coulis de tomate caliente."
+      ]
+    },
+    "croque-madame-maison": {
+      "title": "Croque madame casero",
+      "steps": [
+        "Hacer una bechamel: derretir 20 g de mantequilla, añadir la harina y luego la leche batiendo y cocinar 5 minutos. Sazonar con nuez moscada, sal y pimienta.",
+        "Untar ligeramente con mantequilla el exterior del pan. Sobre 4 rebanadas extender algo de bechamel, poner el jamón y la mitad del emmental rallado y cerrar.",
+        "Cubrir la parte de arriba con el resto de la bechamel, espolvorear el resto del queso y hornear 10 minutos a 200 °C.",
+        "Mientras tanto, freír los huevos 3 minutos en la sartén.",
+        "Poner un huevo sobre cada sándwich y servir enseguida."
+      ]
+    },
+    "panini-jambon-cru-mozzarella-tomate": {
+      "title": "Panini de jamón curado, mozzarella y tomate",
+      "steps": [
+        "Cortar cada baguette en dos trozos y abrirlos a lo largo.",
+        "Untar el interior con pesto y rellenar con rodajas de tomate, lonchas de mozzarella y jamón curado.",
+        "Pincelar el exterior con aceite de oliva y cocinar 5 minutos en una sandwichera de panini, o 3 minutos por cada lado en una plancha estriada presionando con un cazo.",
+        "Cortar por la mitad y servir bien caliente."
+      ]
+    },
+    "club-sandwich-poulet-bacon": {
+      "title": "Sándwich club de pollo y beicon",
+      "steps": [
+        "Salpimentar el pollo, cocinarlo 10 minutos en la sartén con el aceite y cortarlo en lonchas finas.",
+        "Dorar el beicon 4 minutos en la sartén. Cocer los huevos 10 minutos, pelarlos y cortarlos en rodajas.",
+        "Tostar las rebanadas de pan de molde y cortar los tomates en rodajas.",
+        "Para cada sándwich: una rebanada untada de mayonesa, lechuga, pollo y tomate, una segunda rebanada untada por ambos lados, beicon, huevo y lechuga, y una tercera rebanada untada.",
+        "Sujetar con palillos, cortar en 4 triángulos y servir."
+      ]
+    },
+    "pizza-quatre-fromages": {
+      "title": "Pizza cuatro quesos",
+      "steps": [
+        "Extender las masas de pizza sobre dos bandejas con papel de horno y untar la nata dejando un borde de 2 cm.",
+        "Repartir la mozzarella en trozos, el gorgonzola desmenuzado y el queso de cabra en rodajas, y espolvorear parmesano rallado, orégano y pimienta.",
+        "Hornear de 10 a 12 minutos a 250 °C hasta que la masa esté dorada y los quesos fundidos.",
+        "Cortar en porciones y servir enseguida."
+      ]
+    },
+    "pizza-kebab-sauce-blanche": {
+      "title": "Pizza kebab con salsa blanca",
+      "steps": [
+        "Cortar el pollo en tiras finas y mezclarlo con medio yogur, el pimentón, el comino, un diente de ajo machacado, sal y pimienta. Marinar 20 minutos.",
+        "Saltear el pollo 6 minutos a fuego vivo en el aceite hasta que esté bien dorado.",
+        "Extender el coulis de tomate sobre las masas y añadir la mozzarella, el pollo y la cebolla morada en tiras finas.",
+        "Hornear de 10 a 12 minutos a 250 °C.",
+        "Mezclar el resto del yogur con la mayonesa, el resto del ajo machacado, el zumo de medio limón, el perejil picado, sal y pimienta. Regar la pizza con la salsa blanca al sacarla del horno."
+      ]
+    },
+    "mitraillette-belge": {
+      "title": "Mitraillette belga",
+      "steps": [
+        "Cortar las patatas en bastones de 1 cm, enjuagarlas y secarlas bien.",
+        "Freírlas una primera vez 6 minutos en aceite a 160 °C sin que se doren y escurrirlas.",
+        "Freírlas una segunda vez 3 minutos a 180 °C hasta que estén doradas y crujientes. Salar.",
+        "Mientras tanto, formar 4 filetes alargados con la carne, salpimentar y cocinarlos 3 minutos por cada lado en la sartén.",
+        "Preparar la salsa samurái mezclando la mayonesa, la harissa y el kétchup.",
+        "Cortar las baguettes por la mitad y abrirlas, rellenar con lechuga, tomate, cebolla en tiras, un filete y un buen puñado de patatas, y cubrir con salsa."
+      ]
+    },
+    "fricadelles-maison": {
+      "title": "Fricadelas caseras",
+      "steps": [
+        "Mezclar el pan rallado y la leche y añadir las carnes picadas, el huevo, la cebolla picada muy fina, la nuez moscada, el pimentón, la sal y la pimienta. Amasar hasta obtener una masa homogénea.",
+        "Con las manos mojadas, formar 8 rollos de 2 cm de diámetro y unos 18 cm de largo.",
+        "Escalfarlos 10 minutos en una olla grande de agua a punto de hervir, sin que llegue a hervir.",
+        "Escurrirlos y dejarlos enfriar 10 minutos sobre una rejilla para que se afirmen.",
+        "Freír en aceite a 180 °C durante 4 minutos hasta que estén bien dorados. Servir con patatas fritas y una salsa."
+      ]
+    },
+    "loaded-fries-cheddar-bacon": {
+      "title": "Patatas fritas cargadas con cheddar y beicon",
+      "steps": [
+        "Cortar las patatas en bastones, mezclarlas con el aceite, el pimentón y la sal y hornearlas 30 minutos a 220 °C dándoles la vuelta a media cocción.",
+        "Mientras tanto, dorar el beicon 4 minutos en la sartén y cortarlo en trozos.",
+        "Juntar las patatas en una fuente, espolvorear el cheddar rallado y el beicon y volver a meter 3 minutos en el horno para fundir el queso.",
+        "Decorar con cucharaditas de nata agria y cebolleta picada. Servir enseguida."
+      ]
+    },
+    "ailes-poulet-epicees-maison": {
+      "title": "Alitas de pollo picantes al horno",
+      "steps": [
+        "Mezclar las alitas con el pimentón, el ajo machacado, la sal, la pimienta y el aceite y dejar reposar 20 minutos.",
+        "Extenderlas en una bandeja con papel de horno y hornearlas 30 minutos a 220 °C dándoles la vuelta a media cocción.",
+        "Mientras tanto, mezclar el kétchup, la miel, la salsa de soja y la harissa en un bol grande.",
+        "Rebozar las alitas en la salsa, volver a ponerlas en la bandeja y hornearlas 10 minutos más para glasearlas.",
+        "Servir calientes con bastones de verduras crudas."
+      ]
+    },
+    "hot-dog-maison": {
+      "title": "Perritos calientes caseros con cebolla pochada",
+      "steps": [
+        "Cortar las cebollas en tiras y pocharlas 15 minutos a fuego suave en la mantequilla con una pizca de sal hasta que estén doradas.",
+        "Pinchar las salchichas y dorarlas 12 minutos a fuego medio en otra sartén con el aceite, dándoles la vuelta a menudo.",
+        "Cortar los pepinillos en rodajas finas.",
+        "Abrir los panes sin separarlos y calentarlos 3 minutos en el horno a 180 °C.",
+        "Rellenar cada pan con cebolla, una salchicha y pepinillos y añadir un hilo de kétchup y mostaza."
+      ]
+    },
+    "pains-saucisses-feuilletes": {
+      "title": "Hojaldres de salchicha",
+      "steps": [
+        "Quitar la piel de las salchichas y mezclar la carne con las hierbas. Formar 2 rollos largos del largo de las masas.",
+        "Extender las masas de hojaldre, cortarlas por la mitad a lo largo y pincelar cada tira con un poco de mostaza.",
+        "Poner un rollo de carne sobre cada tira, enrollar la masa y sellar con un poco de huevo batido. Cortar en trozos de 5 cm.",
+        "Colocarlos en una bandeja con la unión hacia abajo, pintarlos con huevo, hacer cortes encima y hornear 25 minutos a 200 °C.",
+        "Servir templados o fríos, con una ensalada."
+      ]
+    },
+    "onion-rings-maison": {
+      "title": "Aros de cebolla",
+      "steps": [
+        "Cortar las cebollas en rodajas de 1 cm y separar los aros. Pasarlos por 2 cucharadas de harina.",
+        "Batir el resto de la harina con la maicena, la levadura, el pimentón, la sal y el agua con gas muy fría hasta obtener una masa que cubra.",
+        "Mojar los aros en la masa, dejar escurrir y pasarlos por pan rallado.",
+        "Freír en aceite a 180 °C por tandas de 2 a 3 minutos hasta que estén dorados.",
+        "Escurrir sobre papel absorbente, salar ligeramente y servir enseguida con una salsa."
+      ]
+    },
+    "bagel-saumon-cream-cheese": {
+      "title": "Bagel de salmón ahumado y queso crema",
+      "steps": [
+        "Mezclar el queso crema con la mitad del eneldo picado y unas gotas de zumo de limón.",
+        "Cortar los bagels por la mitad y tostarlos ligeramente. Cortar la cebolla morada muy fina.",
+        "Untar las dos mitades con queso crema y añadir el salmón ahumado, la cebolla morada, el resto del eneldo y un poco de pimienta.",
+        "Cerrar y servir enseguida."
+      ]
+    },
+    "mayonnaise-maison": {
+      "title": "Mayonesa casera",
+      "steps": [
+        "Sacar el huevo y el aceite con antelación para que estén a la misma temperatura.",
+        "En un bol, mezclar la yema, la mostaza, la sal y la pimienta.",
+        "Verter el aceite en un hilo fino batiendo sin parar hasta que la mayonesa esté firme.",
+        "Añadir el vinagre, probar, rectificar de sal y conservar en frío 2 días como máximo."
+      ]
+    },
+    "ketchup-maison": {
+      "title": "Kétchup casero",
+      "steps": [
+        "Cortar los tomates en trozos y picar la cebolla y el ajo.",
+        "Ponerlos en una cacerola con el concentrado de tomate, el pimentón, la canela, los clavos y la sal y cocer 40 minutos a fuego suave removiendo de vez en cuando.",
+        "Retirar los clavos, triturar finamente y pasar por un colador para quitar pieles y pepitas.",
+        "Volver a la cacerola con el azúcar moreno, el vinagre y la pimienta y reducir 25 minutos a fuego suave removiendo a menudo hasta que espese.",
+        "Verter caliente en tarros limpios, dejar enfriar y conservar en la nevera 2 semanas."
+      ]
+    },
+    "sauce-barbecue-maison": {
+      "title": "Salsa barbacoa casera",
+      "steps": [
+        "Picar fino la cebolla y el ajo y sofreírlos 5 minutos en el aceite sin que se doren.",
+        "Añadir el kétchup, el vinagre, el azúcar moreno, la miel, la salsa de soja, la mostaza, el pimentón y la pimienta.",
+        "Cocer a fuego suave 20 minutos removiendo a menudo hasta que la salsa esté espesa y brillante.",
+        "Triturar para obtener una salsa lisa, dejar enfriar y guardar en un tarro en la nevera 2 semanas."
+      ]
     }
   },
   "ingredients": {
@@ -6334,6 +6737,9 @@
     "hareng-fume": "Arenque ahumado (kipper)",
     "mere-kombucha": "Madre de kombucha con su líquido",
     "grains-kefir-fruits": "Nódulos de kéfir de agua",
-    "ecorce-quinquina": "Corteza de quina en polvo"
+    "ecorce-quinquina": "Corteza de quina en polvo",
+    "bagel": "Bagel",
+    "aretes-poisson": "Espinas y recortes de pescado blanco",
+    "fumet-poisson": "Fumet de pescado"
   }
 }

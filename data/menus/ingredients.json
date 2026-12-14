@@ -6146,5 +6146,48 @@
    "label": "sachet"
   },
   "pantry": true
+ },
+ "bagel": {
+  "emoji": "🥯",
+  "aisle": "boulangerie",
+  "pricePerUnit": 0.6,
+  "pack": {
+   "qty": 4,
+   "unit": "u",
+   "label": "lot de 4"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten",
+   "sesame"
+  ]
+ },
+ "aretes-poisson": {
+  "emoji": "🐟",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 3,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "fumet-poisson": {
+  "emoji": "🍲",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
  }
 }

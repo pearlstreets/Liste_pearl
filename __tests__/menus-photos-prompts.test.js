@@ -24,10 +24,10 @@ beforeAll(() => {
   parId = new Map(prompts.map((p) => [p.id, p]));
 });
 
-test('liste de travail : 299 recettes écrites à la main sans photo, tout le catalogue généré, 496 ingrédients', () => {
-  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(299);
+test('liste de travail : 342 recettes écrites à la main sans photo, tout le catalogue généré, 499 ingrédients', () => {
+  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(342);
   expect(recettes.filter((r) => r.source === 'gen').length).toBe(donnees.charger().core.alive);
-  expect(ingredients).toHaveLength(496);
+  expect(ingredients).toHaveLength(499);
   expect(prompts).toHaveLength(recettes.length + ingredients.length);
 });
 
@@ -58,7 +58,10 @@ const DANS_LA_PATE = ['beurre', 'beurre-demi-sel', 'oeuf', 'lait', 'amande-poudr
 
 test('20 recettes réelles : titre anglais et ingrédients principaux présents', () => {
   const choix = [];
-  const main = recettes.filter((r) => r.source === 'main');
+  // recettes maison sans ingrédient visible (mélanges d'épices, pâtes, beurre...) écartées de l'échantillon
+  const main = recettes.filter(
+    (r) => r.source === 'main' && P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, false).visibles.length
+  );
   const gen = recettes.filter((r) => r.source === 'gen');
   for (let i = 0; i < 5; i++) choix.push(main[Math.floor((i * main.length) / 5)]);
   for (let i = 0; i < 15; i++) choix.push(gen[Math.floor((i * gen.length) / 15)]);
