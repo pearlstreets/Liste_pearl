@@ -4768,6 +4768,19 @@
       "retirerFavori": "Ta bort {{nom}} från favoriter",
       "note": "Länkarna öppnar butikens webbplats: priser, lager och tider är butikens egna. Varan finns kvar i Min lista.",
       "lienImpossible": "Länken kunde inte öppnas."
+    },
+    "faitMaison": {
+      "aide": "Går att göra själv: tryck på kockmössan för att göra eller köpa.",
+      "titre": "{{name}}: göra själv eller köpa?",
+      "texte": "Hemlagat läggs receptet till i din vecka och ingredienserna hamnar på inköpslistan i stället.",
+      "acheter": "Jag köper",
+      "acheterSous": "Som vanligt, på inköpslistan",
+      "faire": "Jag gör det själv",
+      "voir": "Visa hemlagat recept",
+      "bouton": "Gör själv",
+      "a11y": "{{name}}: göra själv eller köpa",
+      "fait": "hemlagat",
+      "ligne": "Hemlagat: {{name}}"
     }
   },
   "counts": {

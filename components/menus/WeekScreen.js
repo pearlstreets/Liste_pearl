@@ -1395,6 +1395,29 @@ export default function WeekScreen({
               {t('shop.unpriced', { count: m.shopping.unpricedCount })}
             </TexteEquilibre>
           ) : null}
+          {/* Fait maison (« Je le fais ») : la recette maison est de la semaine ; touchée, elle s'ouvre. */}
+          {m.shopping && Array.isArray(m.shopping.made)
+            ? m.shopping.made.map((x) => (
+                <TouchableOpacity
+                  key={`fait-${x.key}`}
+                  activeOpacity={0.7}
+                  onPress={() => onOpenRecipe(x.recipeId)}
+                  style={s.eco}
+                  accessibilityRole="button"
+                >
+                  <Ionicons
+                    name="restaurant-outline"
+                    size={16}
+                    color={T.brandDark}
+                    style={s.ecoIcon}
+                  />
+                  <Text style={s.ecoTitre} numberOfLines={1}>
+                    {t('faitMaison.ligne', { name: texts.recipeTitle(x.recipeId) })}
+                  </Text>
+                  <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.ecoInfo} />
+                </TouchableOpacity>
+              ))
+            : null}
           {/* Économie estimée : une ligne dans la même carte ; touchée, sa fenêtre donne le détail et la méthode. */}
           {economie ? (
             <TouchableOpacity

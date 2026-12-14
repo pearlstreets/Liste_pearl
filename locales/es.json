@@ -4774,6 +4774,19 @@
       "retirerFavori": "Quitar {{nom}} de favoritos",
       "note": "Los enlaces abren la web de la tienda: precios, existencias y franjas son los suyos. El artículo se queda en Mi Lista.",
       "lienImpossible": "No se pudo abrir el enlace."
+    },
+    "faitMaison": {
+      "aide": "Se puede hacer en casa: toca el icono del gorro para hacerlo o comprarlo.",
+      "titre": "{{name}}: ¿lo hago o lo compro?",
+      "texte": "Si lo haces en casa, su receta se añade a tu semana y sus ingredientes van a tu lista de la compra en su lugar.",
+      "acheter": "Lo compro",
+      "acheterSous": "Como siempre, en la lista de la compra",
+      "faire": "Lo hago",
+      "voir": "Ver la receta casera",
+      "bouton": "Lo hago",
+      "a11y": "{{name}}: hacerlo o comprarlo",
+      "fait": "casero",
+      "ligne": "Casero: {{name}}"
     }
   },
   "counts": {

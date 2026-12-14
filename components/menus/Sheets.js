@@ -403,6 +403,79 @@ export const SubstituteSheet = memo(function SubstituteSheet({
   );
 });
 
+/**
+ * Je le fais ou je l'achète (lib/menus/faitMaison.js) : l'acheter (par défaut) ou le faire avec une de ses recettes
+ * maison, dont les ingrédients vont alors dans les courses à sa place. `options` : ids des recettes maison ;
+ * `current` : recette maison choisie (ou null = acheté). `onOpen(id)` (facultatif) ouvre la recette maison.
+ */
+export const FaitMaisonSheet = memo(function FaitMaisonSheet({
+  ingKey,
+  options,
+  current,
+  onPick,
+  onOpen,
+  onClose,
+}) {
+  const t = useT();
+  const { texts } = useMenus();
+  const titre = (id) => (texts && texts.recipeTitle ? texts.recipeTitle(id) : id);
+  const choix = [{ id: null }, ...options.map((id) => ({ id }))];
+  return (
+    <Sheet onClose={onClose} label={t('common.close')}>
+      <TexteEquilibre style={s.title}>
+        {t('faitMaison.titre', { name: texts.ingredientName(ingKey) })}
+      </TexteEquilibre>
+      <TexteEquilibre style={s.sub}>{t('faitMaison.texte')}</TexteEquilibre>
+      <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
+        {choix.map((o) => {
+          const on = (current || null) === o.id;
+          return (
+            <TouchableOpacity
+              key={o.id || 'acheter'}
+              activeOpacity={0.85}
+              onPress={() => onPick(o.id)}
+              style={s.idea}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+            >
+              {o.id ? (
+                <View style={s.faitIcone}>
+                  <Ionicons name="restaurant-outline" size={20} color={T.ink} />
+                </View>
+              ) : (
+                <IngredientThumb ingKey={ingKey} size={40} />
+              )}
+              <View style={{ flex: 1, marginLeft: 12 }}>
+                <Text style={s.ideaTitle} numberOfLines={2}>
+                  {o.id ? t('faitMaison.faire') : t('faitMaison.acheter')}
+                </Text>
+                <Text style={s.ideaMeta} numberOfLines={2}>
+                  {o.id ? titre(o.id) : t('faitMaison.acheterSous')}
+                </Text>
+              </View>
+              <Ionicons
+                name={on ? 'checkmark-circle' : 'ellipse-outline'}
+                size={22}
+                color={on ? T.ink : T.faint}
+              />
+            </TouchableOpacity>
+          );
+        })}
+      </ScrollView>
+      <View style={{ marginTop: 12 }}>
+        {onOpen ? (
+          <GhostButton
+            icon="book-outline"
+            label={t('faitMaison.voir')}
+            onPress={() => onOpen(current || options[0])}
+          />
+        ) : null}
+        <GhostButton label={t('common.cancel')} onPress={onClose} />
+      </View>
+    </Sheet>
+  );
+});
+
 /** Carnets d'une recette favorite : cocher les carnets, en créer un, en supprimer un. */
 export const CarnetsSheet = memo(function CarnetsSheet({ recipeId, onClose }) {
   const t = useT();
@@ -1083,6 +1156,16 @@ const s = creerStyles(() => ({
   actionSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: T.border },
   actionTxt: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
+  faitIcone: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: T.border,
+    backgroundColor: MARCHE.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   badge: {
     width: 72,
     height: 72,

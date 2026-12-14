@@ -43,6 +43,7 @@ import {
   PickProductsSheet,
   Sheet,
   SubstituteSheet,
+  FaitMaisonSheet,
   CarnetsSheet,
   FeuilleActions,
   warningList,
@@ -54,6 +55,7 @@ import {
   choisirSubstitution,
 } from '../../lib/menus/substitutions';
 import { loadSubstitutions, updateSubstitutions } from '../../lib/menus/storage';
+import { recettesMaisonDe, recetteChoisie } from '../../lib/menus/faitMaison';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
@@ -335,6 +337,8 @@ export default function RecipeScreen({
   // Ingrédients remplacés pour cette recette (« Remplacer ») : mémorisés sur l'appareil, quantités recalculées.
   const [subs, setSubs] = useState({});
   const [subFor, setSubFor] = useState(null);
+  // « Je le fais / je l'achète » : ingrédient dont la feuille est ouverte (choix tenu par MenusContext).
+  const [faitFor, setFaitFor] = useState(null);
   const [carnetsOpen, setCarnetsOpen] = useState(false);
   // Autre onglet du bas touché : les feuilles se ferment (pas de feuille oubliée au retour).
   const focused = useIsFocused();
@@ -342,6 +346,7 @@ export default function RecipeScreen({
     if (focused) return;
     setMenu(false);
     setSubFor(null);
+    setFaitFor(null);
     setCarnetsOpen(false);
     setPlanPick(false);
     setAddWeek(false);
@@ -385,6 +390,11 @@ export default function RecipeScreen({
     () => appliquerSubstitutions(lines, subs, { lang: normalizeLang(lang) }),
     [lines, subs, lang]
   );
+  // Recettes maison possibles par ingrédient (jamais la recette ouverte elle-même) et choix « je le fais ».
+  const peutFaitMaison = typeof m.updateFaitMaison === 'function';
+  const maisonDe = (key) => (peutFaitMaison ? recettesMaisonDe(key, recipeById, id) : []);
+  const faitDe = (key) =>
+    peutFaitMaison && maisonDe(key).length ? recetteChoisie(m.faitMaison, key, recipeById) : null;
   const pearlRows = useMemo(() => {
     const fr = getTexts('fr');
     const r = matchLines(
@@ -1010,6 +1020,16 @@ export default function RecipeScreen({
               </Text>
             </View>
           ) : null}
+          {shownLines.some((l) => maisonDe(l.key).length > 0) ? (
+            <View style={s.subAide}>
+              <View style={s.subAideIcone}>
+                <Ionicons name="restaurant-outline" size={12} color={T.ink} />
+              </View>
+              <Text style={s.subAideTxt} numberOfLines={2}>
+                {t('faitMaison.aide')}
+              </Text>
+            </View>
+          ) : null}
           <View style={s.bubbles}>
             {shownLines.map((l, i) => {
               const on = !!have[l.key];
@@ -1017,6 +1037,8 @@ export default function RecipeScreen({
               const orig = l.remplace || l.key;
               const peutRemplacer = mine ? false : substitutsDe(orig, ingredients).length > 0;
               const chezVous = chezVousDe(l.key);
+              const peutFaire = maisonDe(l.key).length > 0;
+              const fait = peutFaire ? faitDe(l.key) : null;
               return (
                 <View key={`${orig}-${i}`} style={s.bubbleCell}>
                   <TouchableOpacity
@@ -1027,7 +1049,7 @@ export default function RecipeScreen({
                     accessibilityState={{ checked: on }}
                     accessibilityLabel={`${nameOf(l)} ${qtyText(l)}${
                       chezVous ? `, ${t('gouts.chezVous.marque', 'déjà chez vous')}` : ''
-                    }`}
+                    }${fait ? `, ${t('faitMaison.fait')}` : ''}`}
                   >
                     <View style={[s.bubble, on && { opacity: 0.45 }]}>
                       <Text style={s.bubbleEmoji}>{ing && ing.emoji ? ing.emoji : ''}</Text>
@@ -1073,6 +1095,24 @@ export default function RecipeScreen({
                         name="swap-horizontal"
                         size={14}
                         color={l.remplace ? MARCHE.surAccent : T.ink}
+                      />
+                    </TouchableOpacity>
+                  ) : null}
+                  {peutFaire ? (
+                    // « Je le fais / je l'achète » : pastille en bas à gauche de la bulle (pleine si fait maison)
+                    <TouchableOpacity
+                      onPress={() => setFaitFor(l.key)}
+                      style={[s.subBadge, s.faitBadge, fait && s.subBadgeOn]}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${t('faitMaison.a11y', { name: texts.ingredientName(l.key) })}${
+                        fait ? `, ${t('faitMaison.fait')}` : ''
+                      }`}
+                    >
+                      <Ionicons
+                        name={fait ? 'restaurant' : 'restaurant-outline'}
+                        size={14}
+                        color={fait ? MARCHE.surAccent : T.ink}
                       />
                     </TouchableOpacity>
                   ) : null}
@@ -1352,6 +1392,26 @@ export default function RecipeScreen({
           onPick={(par) => choisirSub(subFor, par)}
           onReset={() => choisirSub(subFor, null)}
           onClose={() => setSubFor(null)}
+        />
+      ) : null}
+      {faitFor ? (
+        <FaitMaisonSheet
+          ingKey={faitFor}
+          options={maisonDe(faitFor)}
+          current={faitDe(faitFor)}
+          onPick={(rid) => {
+            setFaitFor(null);
+            m.updateFaitMaison(faitFor, rid);
+          }}
+          onOpen={
+            onOpenRecipe
+              ? (rid) => {
+                  setFaitFor(null);
+                  onOpenRecipe(rid);
+                }
+              : undefined
+          }
+          onClose={() => setFaitFor(null)}
         />
       ) : null}
       {carnetsOpen && fav ? (
@@ -1742,6 +1802,7 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   subBadgeOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  faitBadge: { right: undefined, left: 8 },
   subAide: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   subAideIcone: {
     width: 22,
