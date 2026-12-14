@@ -20,7 +20,16 @@ const ouvrirReglages = () => {
 
 export function Mention() {
   const t = useT();
-  return <TexteEquilibre style={s.mention}>{t('photo.confidentialite')}</TexteEquilibre>;
+  // Photo d'analyse : envoyée au serveur puis à OpenAI, jamais stockée (services/photoIA.js) ;
+  // photos avant/après du suivi : copiées dans le stockage de l'appli, non synchronisées (suivi/photosSuivi.js).
+  return (
+    <TexteEquilibre style={s.mention}>
+      {t(
+        'photo.confidentialiteAnalyse',
+        "Cette photo est envoyée à notre service d'analyse par intelligence artificielle (OpenAI), puis n'est pas conservée. Seules vos photos avant/après du suivi restent enregistrées, uniquement sur ce téléphone."
+      )}
+    </TexteEquilibre>
+  );
 }
 
 /** Sans Pearl One : carte sobre qui mène à la page d'abonnement. */

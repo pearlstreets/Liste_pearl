@@ -174,7 +174,7 @@ export default function FrigoPhoto({
   onOpenRecipe,
 }) {
   const t = useT();
-  const { etat, lancer, reinitialiser } = usePhotoIA('frigo', langue);
+  const { etat, lancer, reinitialiser, reessayer } = usePhotoIA('frigo', langue);
   useEffect(() => {
     if (!visible) reinitialiser();
   }, [visible, reinitialiser]);
@@ -208,7 +208,7 @@ export default function FrigoPhoto({
             onRecommencer={reinitialiser}
           />
         ) : etat.phase === 'erreur' ? (
-          <MessageErreur raison={etat.raison} onReessayer={reinitialiser} />
+          <MessageErreur raison={etat.raison} onReessayer={reessayer} />
         ) : (
           <View>
             <TexteEquilibre style={s.texte}>{t('photo.aideFrigo')}</TexteEquilibre>

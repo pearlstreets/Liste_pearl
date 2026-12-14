@@ -102,6 +102,10 @@ export default function Demander({
                 </View>
               ) : null}
               <TexteEquilibre style={s.reponse}>{texteReponse(r, t)}</TexteEquilibre>
+              {/* Transparence IA : mention discrète sous les seules réponses générées par l'IA. */}
+              {r.source === 'ia' ? (
+                <Text style={s.mentionIa}>{t('demander.mentionIa', 'Réponse générée par une IA, à vérifier')}</Text>
+              ) : null}
             </View>
             {r.avertir ? <TexteEquilibre style={s.avert}>{t('demander.rep.avertDouleur')}</TexteEquilibre> : null}
             {r.vide ? null : rendreLignes({ resultat: r, fait, marquerFait, fermer })}
@@ -140,6 +144,7 @@ const s = creerStyles(() => ({
   },
   badgeTxt: { fontSize: 11, fontWeight: '700', color: T.ink, letterSpacing: 0.3 },
   reponse: { fontSize: 15, lineHeight: 21, color: T.ink },
+  mentionIa: { marginTop: 6, fontSize: 11.5, lineHeight: 16, color: T.muted },
   avert: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginBottom: 12 },
   note: { fontSize: 12.5, lineHeight: 18, color: T.muted, marginTop: 16 },
   upsell: { fontSize: 13, fontWeight: '600', color: T.brand, textDecorationLine: 'underline' },

@@ -451,7 +451,9 @@
     "lienErreur": "Diese Seite konnte nicht geöffnet werden. Bitte erneut versuchen.",
     "photoEnvoiErreur": "Das Foto bleibt auf diesem Telefon, konnte aber nicht an Ihr Konto gesendet werden. Bitte später erneut versuchen.",
     "groupeAchats": "Meine Einkäufe",
-    "groupePlus": "Mehr"
+    "groupePlus": "Mehr",
+    "enregistrementErreurReseau": "Profil nicht gespeichert: keine Verbindung. Ihre Eingaben bleiben erhalten. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+    "enregistrementErreurServeur": "Der Server konnte Ihr Profil nicht speichern. Ihre Eingaben bleiben erhalten. Versuchen Sie es gleich noch einmal."
   },
   "auth": {
     "login": "Anmelden",
@@ -609,7 +611,13 @@
     "psEchec": "Die Anmeldung mit Pearl Streets ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "psConnecte": "Sie sind mit dem Pearl Streets Konto {{compte}} angemeldet.",
     "sessionExpiree": "Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.",
-    "showPassword": "Passwort anzeigen"
+    "showPassword": "Passwort anzeigen",
+    "cguAccepteDebut": "Ich akzeptiere die ",
+    "cguLienConditions": "Nutzungsbedingungen",
+    "cguEt": " und die ",
+    "cguLienConfidentialite": "Datenschutzerklärung",
+    "cguErreur": "Um Ihr Konto zu erstellen, akzeptieren Sie bitte die Nutzungsbedingungen und die Datenschutzerklärung.",
+    "signupTimeoutRetry": "Der Server antwortet nur langsam. Ihr Konto wurde möglicherweise erstellt: Versuchen Sie, sich anzumelden, oder versuchen Sie es gleich noch einmal."
   },
   "cart": {
     "today": "Heute",
@@ -4903,7 +4911,11 @@
     "fraisEtapeSuivante": "Gebühren werden im nächsten Schritt berechnet",
     "horairesIndicatifs": "Unverbindliche Zeiten, das Geschäft bestätigt sie Ihnen.",
     "aucunCreneauCommun": "An diesem Tag gibt es kein gemeinsames Zeitfenster. Bitte wählen Sie einen anderen Tag oder teilen Sie die Bestellung auf.",
-    "paiementDansApp": "Zahlung in der App verfügbar"
+    "paiementDansApp": "Zahlung in der App verfügbar",
+    "venduParVia": "Verkauft von {{boutique}} über Pearl Streets",
+    "retractationInfo": "14-tägiges Widerrufsrecht bei Lieferungen, außer in gesetzlichen Ausnahmefällen (frische oder verderbliche Waren, personalisierte Artikel…).",
+    "retractationDetailsCgv": "Details in den AGB.",
+    "debiteEnEuros": "Umgerechnete Beträge nur zur Orientierung. Die Zahlung wird in Euro abgebucht: {{montant}}"
   },
   "rayons": {
     "titre": "Regale",
@@ -5043,7 +5055,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "{{prot}} g Eiweiß, {{gluc}} g Kohlenhydrate, {{lip}} g Fett",
     "tropLourde": "Dieses Foto ist zu groß (maximal 4 MB). Wählen Sie ein kleineres.",
-    "trouverRecettes": "Rezepte finden"
+    "trouverRecettes": "Rezepte finden",
+    "accordTitre": "Analyse Ihres Fotos",
+    "accordTexte": "Um die Lebensmittel zu erkennen, wird Ihr Foto an unseren KI-Analysedienst (OpenAI) gesendet. Es wird nach der Analyse nicht gespeichert.",
+    "accordAnnuler": "Abbrechen",
+    "accordAccepter": "Akzeptieren",
+    "confidentialiteAnalyse": "Dieses Foto wird an unseren KI-Analysedienst (OpenAI) gesendet und danach nicht gespeichert. Nur Ihre Vorher-Nachher-Fotos des Verlaufs bleiben gespeichert, ausschließlich auf diesem Telefon."
   },
   "rechercheGlobale": {
     "placeholder": "Artikel, Geschäft, Rezept, Übung",
@@ -5199,5 +5216,8 @@
     "scanRepasPour100": "Werte pro 100 g, passe sie an deine Portion an.",
     "scanRepasSansKcal": "Kalorien für dieses Produkt unbekannt, bitte eingeben.",
     "reglages": "Einstellungen"
+  },
+  "demander": {
+    "mentionIa": "KI-generierte Antwort, bitte prüfen"
   }
 }

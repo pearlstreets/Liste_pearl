@@ -451,7 +451,9 @@
     "lienErreur": "このページを開けませんでした。もう一度お試しください。",
     "photoEnvoiErreur": "写真はこの端末に保存されていますが、アカウントに送信できませんでした。後でもう一度お試しください。",
     "groupeAchats": "購入履歴",
-    "groupePlus": "その他"
+    "groupePlus": "その他",
+    "enregistrementErreurReseau": "プロフィールを保存できませんでした：接続できません。入力内容は保持されています。ネットワークを確認して、もう一度お試しください。",
+    "enregistrementErreurServeur": "サーバーでプロフィールを保存できませんでした。入力内容は保持されています。しばらくしてからもう一度お試しください。"
   },
   "auth": {
     "login": "ログイン",
@@ -609,7 +611,13 @@
     "psEchec": "Pearl Streets でのログインに失敗しました。もう一度お試しください。",
     "psConnecte": "Pearl Streets アカウント {{compte}} でログインしました。",
     "sessionExpiree": "セッションの有効期限が切れました。再度ログインしてください。",
-    "showPassword": "パスワードを表示"
+    "showPassword": "パスワードを表示",
+    "cguAccepteDebut": "次に同意します：",
+    "cguLienConditions": "利用規約",
+    "cguEt": "と",
+    "cguLienConfidentialite": "プライバシーポリシー",
+    "cguErreur": "アカウントを作成するには、利用規約とプライバシーポリシーに同意してください。",
+    "signupTimeoutRetry": "サーバーの応答に時間がかかっています。アカウントは作成済みの可能性があります。ログインをお試しいただくか、しばらくしてから再度お試しください。"
   },
   "cart": {
     "today": "今日",
@@ -4901,7 +4909,11 @@
     "fraisEtapeSuivante": "料金は次のステップで計算されます",
     "horairesIndicatifs": "時間は目安です。ショップが確認いたします。",
     "aucunCreneauCommun": "この日は共通の時間枠がありません。別の日をお選びいただくか、ご注文を分けてください。",
-    "paiementDansApp": "お支払いはアプリでご利用いただけます"
+    "paiementDansApp": "お支払いはアプリでご利用いただけます",
+    "venduParVia": "販売元：{{boutique}}（Pearl Streets経由）",
+    "retractationInfo": "配送商品は14日間の撤回権があります。ただし法定の例外（生鮮品・傷みやすい商品、オーダーメイド品など）を除きます。",
+    "retractationDetailsCgv": "詳細は販売条件をご覧ください。",
+    "debiteEnEuros": "換算額は目安です。お支払いはユーロで請求されます：{{montant}}"
   },
   "rayons": {
     "titre": "売り場",
@@ -5041,7 +5053,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "タンパク質{{prot}}g、炭水化物{{gluc}}g、脂質{{lip}}g",
     "tropLourde": "この写真はサイズが大きすぎます（最大4MB）。より小さい写真を選んでください。",
-    "trouverRecettes": "レシピを探す"
+    "trouverRecettes": "レシピを探す",
+    "accordTitre": "写真の分析",
+    "accordTexte": "食品を認識するため、写真はAI分析サービス（OpenAI）に送信されます。分析後は保存されません。",
+    "accordAnnuler": "キャンセル",
+    "accordAccepter": "同意する",
+    "confidentialiteAnalyse": "この写真はAI分析サービス（OpenAI）に送信され、その後は保存されません。保存されるのは記録用のビフォー・アフター写真のみで、このスマートフォン内だけです。"
   },
   "rechercheGlobale": {
     "placeholder": "商品、ショップ、レシピ、エクササイズ",
@@ -5197,5 +5214,8 @@
     "scanRepasPour100": "100 gあたりの値です。量に合わせて調整してください。",
     "scanRepasSansKcal": "この商品のカロリーは不明です。入力してください。",
     "reglages": "設定"
+  },
+  "demander": {
+    "mentionIa": "AIが生成した回答です。ご確認ください"
   }
 }

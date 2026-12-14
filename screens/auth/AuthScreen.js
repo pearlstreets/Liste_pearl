@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Animated, Linking } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -10,6 +10,7 @@ import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche"
 import { THEME } from "../../components/commun/theme";
 import { loginUser, registerUser, checkEmailAvailable, checkUsernameAvailable } from "../../services/auth";
 import { createAddress } from "../../services/addresses";
+import { LEGAL_URLS } from "../../services/config";
 import { COUNTRIES, findCountry } from "../../lib/countries";
 import { LANGUAGES } from "../../lib/constants";
 import { fetchPhotonSuggestions } from "../../lib/photon";
@@ -69,6 +70,10 @@ const authStyles = creerStyles(() => ({
   stayBox: { width: 26, height: 26, flexShrink: 0, borderRadius: 8, borderWidth: 2, borderColor: MARCHE.caseVide, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
   stayBoxOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   stayTxt: { marginLeft: 10, fontSize: 14, color: THEME.ink },
+  // Case CGU / confidentialité (inscription) : même case que « Rester connecté », texte sur plusieurs lignes.
+  cguRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginTop: 4 },
+  cguTxt: { flex: 1, marginLeft: 0, fontSize: 14, color: THEME.ink, lineHeight: 20 },
+  cguLien: { color: THEME.terraDark, fontWeight: '600', textDecorationLine: 'underline' },
 
   // Primary button
   primaryBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center', marginTop: 12, marginBottom: 4 },
@@ -170,6 +175,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     AsyncStorage.setItem(KEY_RESTER_CONNECTE, v ? 'true' : 'false').catch(() => {});
   };
   const [showConfirmPwd, setShowConfirmPwd] = React.useState(false);
+  // Acceptation des CGU et de la politique de confidentialité : NON cochée par défaut.
+  const [cguAcceptees, setCguAcceptees] = React.useState(false);
+  const ouvrirLienLegal = (url) => { try { Linking.openURL(url).catch(() => {}); } catch (_) {} };
   // Erreurs PAR CHAMP, affichées sous le champ concerné (comme l'inscription
   // AppUser) plutôt qu'en un seul bandeau en haut, loin du champ fautif.
   const [fieldErr, setFieldErr] = React.useState({});
@@ -320,6 +328,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     else if (!dobIso) fe.dob = t('auth.errorDobFormat', 'Date de naissance invalide (ex : 1990-05-12)');
     if (!PHONE_RE.test((phone || '').trim())) fe.phone = t('auth.errorPhone', 'Numéro de téléphone invalide (5 à 16 chiffres)');
     if (!addrLine.trim() || !addrCity.trim()) fe.address = t('auth.errorAddress', 'Renseignez votre adresse (rue et ville)');
+    if (!cguAcceptees) fe.cgu = t('auth.cguErreur', "Pour créer votre compte, acceptez les Conditions d'utilisation et la Politique de confidentialité.");
     setFieldErr(fe);
     if (Object.keys(fe).length) return;
 
@@ -329,34 +338,68 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     if (!nameFree) { setLoading(false); setFieldErr({ pseudo: t('auth.errorUsernameTaken', 'Ce pseudo est déjà pris.') }); return; }
     // Inscription marketplace UNIQUEMENT — compte partagé avec l'app AppUser.
     const address = { address1: addrLine.trim(), address2: '', postalCode: addrPostal.trim(), city: addrCity.trim(), country: addrCountry, lat: addrLat ?? '', lang: addrLng ?? '' };
+    // Suite d'une inscription réussie (directe, rattrapée par connexion, ou arrivée en retard).
+    // `fini` : jamais deux fois (adresse créée une seule fois).
+    // `delaiDepasse` : dès le délai dépassé, toute réponse réussie arrivant ensuite
+    // (inscription ou connexion de rattrapage, dans n'importe quel ordre) termine l'inscription.
+    let fini = false;
+    let delaiDepasse = false;
+    const finirInscription = async () => {
+      if (fini) return;
+      fini = true;
+      // Enregistre l'adresse saisie dans le carnet -> devient l'adresse de
+      // livraison affichée directement dans le profil (best-effort, non bloquant).
+      try {
+        await createAddress({
+          first_name: prenom.trim(), last_name: nom.trim(),
+          phone_code: dialCode, phone_number: phone.trim(),
+          house_building: addrLine.trim(), road_area_colony: '',
+          pincode: addrPostal.trim(), city: addrCity.trim(), state: '',
+          address_type: 'home',
+          countryFlag: (COUNTRIES.find(c => c.name === addrCountry)?.code || 'FR'),
+          lat: addrLat ?? null, lang: addrLng ?? null,
+        });
+      } catch (_) {}
+      setLoading(false); setError(''); onLogin();
+    };
+    let apiPromise;
     try {
-      const apiPromise = registerUser({
+      apiPromise = registerUser({
         username: pseudo.trim(), email: email.trim(), password,
         firstName: prenom.trim(), lastName: nom.trim(),
         phone: phone.trim(), countryCode: dialCode, dob: dobIso, gender, address,
+        termCondition: cguAcceptees === true,
       });
-      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 20000));
+      // Compte créé après le délai (pendant la connexion de rattrapage ou après le message
+      // d'erreur) : la session est enregistrée, on termine donc l'inscription au lieu de la laisser cachée.
+      apiPromise.then((r) => { if (delaiDepasse && r && r.success) finirInscription(); }, () => {});
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => { delaiDepasse = true; reject(new Error('timeout')); }, 20000));
       const result = await Promise.race([apiPromise, timeoutPromise]);
-      if (result && result.success) {
-        // Enregistre l'adresse saisie dans le carnet -> devient l'adresse de
-        // livraison affichée directement dans le profil (best-effort, non bloquant).
-        try {
-          await createAddress({
-            first_name: prenom.trim(), last_name: nom.trim(),
-            phone_code: dialCode, phone_number: phone.trim(),
-            house_building: addrLine.trim(), road_area_colony: '',
-            pincode: addrPostal.trim(), city: addrCity.trim(), state: '',
-            address_type: 'home',
-            countryFlag: (COUNTRIES.find(c => c.name === addrCountry)?.code || 'FR'),
-            lat: addrLat ?? null, lang: addrLng ?? null,
-          });
-        } catch (_) {}
-        setLoading(false); onLogin(); return;
-      }
+      if (result && result.success) { await finirInscription(); return; }
       setError((result && result.message) || t('auth.errorEmailExists', "Impossible de créer le compte (email déjà utilisé ?)."));
     } catch (e) {
-      setError(t('auth.errorNetwork', 'Connexion au serveur impossible. Vérifiez votre connexion et réessayez.'));
+      if (e && e.message === 'timeout') {
+        // Délai dépassé : le serveur a peut-être créé le compte quand même. On tente
+        // une connexion avec les mêmes identifiants (jamais une deuxième inscription).
+        let connecte = false;
+        try {
+          const loginPromise = loginUser(email.trim(), password);
+          // Connexion de rattrapage aboutie après son propre délai : on termine quand même.
+          loginPromise.then((r) => { if (r && r.success) finirInscription(); }, () => {});
+          const essai = await Promise.race([
+            loginPromise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000)),
+          ]);
+          connecte = !!(essai && essai.success);
+        } catch (_) {}
+        if (connecte) { await finirInscription(); return; }
+        if (fini) return;
+        setError(t('auth.signupTimeoutRetry', 'Le serveur met du temps à répondre. Votre compte a peut-être été créé : essayez de vous connecter, ou réessayez dans un instant.'));
+      } else {
+        setError(t('auth.errorNetwork', 'Connexion au serveur impossible. Vérifiez votre connexion et réessayez.'));
+      }
     }
+    if (fini) return;
     setLoading(false);
   };
 
@@ -610,6 +653,30 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   </View>
                   {fieldErr.address ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.address}</TexteEquilibre> : null}
                 </View>
+                {/* Acceptation des CGU et de la politique de confidentialité (case non cochée par défaut). */}
+                <View style={authStyles.fieldGroup}>
+                  <View style={authStyles.cguRow}>
+                    <TouchableOpacity
+                      onPress={() => { setCguAcceptees(!cguAcceptees); clearFE('cgu'); }}
+                      activeOpacity={0.7}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: cguAcceptees }}
+                      accessibilityLabel={t('auth.cguAccepteDebut', "J'accepte les ") + t('auth.cguLienConditions', "Conditions d'utilisation") + t('auth.cguEt', ' et la ') + t('auth.cguLienConfidentialite', 'Politique de confidentialité')}
+                      style={{ minWidth: 44, minHeight: 44, justifyContent: 'center' }}
+                    >
+                      <View style={[authStyles.stayBox, cguAcceptees && authStyles.stayBoxOn, fieldErr.cgu && { borderColor: THEME.danger }]}>
+                        {cguAcceptees ? <Ionicons name="checkmark" size={16} color={MARCHE.surAccent} /> : null}
+                      </View>
+                    </TouchableOpacity>
+                    <Text style={authStyles.cguTxt}>
+                      <Text onPress={() => { setCguAcceptees(!cguAcceptees); clearFE('cgu'); }}>{t('auth.cguAccepteDebut', "J'accepte les ")}</Text>
+                      <Text accessibilityRole="link" style={authStyles.cguLien} onPress={() => ouvrirLienLegal(LEGAL_URLS.terms)}>{t('auth.cguLienConditions', "Conditions d'utilisation")}</Text>
+                      <Text onPress={() => { setCguAcceptees(!cguAcceptees); clearFE('cgu'); }}>{t('auth.cguEt', ' et la ')}</Text>
+                      <Text accessibilityRole="link" style={authStyles.cguLien} onPress={() => ouvrirLienLegal(LEGAL_URLS.privacy)}>{t('auth.cguLienConfidentialite', 'Politique de confidentialité')}</Text>
+                    </Text>
+                  </View>
+                  {fieldErr.cgu ? <TexteEquilibre numberOfLines={3} style={authStyles.fieldError}>{fieldErr.cgu}</TexteEquilibre> : null}
+                </View>
                 <TouchableOpacity onPress={handleSignup} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
                   {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
                 </TouchableOpacity>
@@ -621,7 +688,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
         {!(isLogin && oubli) ? <TouchableOpacity onPress={() => {
             setIsLogin(!isLogin); setError(''); setSucces(''); setStep(1); setFieldErr({});
             // Repart d'un formulaire propre (pas d'état d'inscription périmé).
-            setConfirmPwd(''); setGender(''); setDob(''); setPhone('');
+            setConfirmPwd(''); setGender(''); setDob(''); setPhone(''); setCguAcceptees(false);
             setDialCode('+33'); setDialCountryCode('FR');
             setAddrCountry('France'); setAddrLine(''); setAddrCity(''); setAddrPostal('');
           }} style={authStyles.toggleLink} activeOpacity={0.7}>

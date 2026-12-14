@@ -451,7 +451,9 @@
     "lienErreur": "Det gick inte att öppna sidan. Försök igen.",
     "photoEnvoiErreur": "Fotot sparas på den här telefonen men kunde inte skickas till ditt konto. Försök igen senare.",
     "groupeAchats": "Mina köp",
-    "groupePlus": "Mer"
+    "groupePlus": "Mer",
+    "enregistrementErreurReseau": "Profilen sparades inte: ingen anslutning. Dina ändringar finns kvar, kontrollera nätverket och försök igen.",
+    "enregistrementErreurServeur": "Servern kunde inte spara din profil. Dina ändringar finns kvar, försök igen om en stund."
   },
   "auth": {
     "login": "Logga in",
@@ -609,7 +611,13 @@
     "psEchec": "Inloggningen med Pearl Streets misslyckades. Försök igen.",
     "psConnecte": "Du är inloggad med Pearl Streets kontot {{compte}}.",
     "sessionExpiree": "Er session har gått ut, logga in igen.",
-    "showPassword": "Visa lösenord"
+    "showPassword": "Visa lösenord",
+    "cguAccepteDebut": "Jag godkänner ",
+    "cguLienConditions": "användarvillkoren",
+    "cguEt": " och ",
+    "cguLienConfidentialite": "integritetspolicyn",
+    "cguErreur": "Godkänn användarvillkoren och integritetspolicyn för att skapa ditt konto.",
+    "signupTimeoutRetry": "Servern svarar långsamt. Ditt konto kan redan ha skapats: försök logga in, eller försök igen om en stund."
   },
   "cart": {
     "today": "Idag",
@@ -4905,7 +4913,11 @@
     "fraisEtapeSuivante": "Avgifter beräknas i nästa steg",
     "horairesIndicatifs": "Tiderna är ungefärliga, butiken bekräftar.",
     "aucunCreneauCommun": "Ingen gemensam tid denna dag, välj en annan dag eller dela upp beställningen.",
-    "paiementDansApp": "Betalning tillgänglig i appen"
+    "paiementDansApp": "Betalning tillgänglig i appen",
+    "venduParVia": "Säljs av {{boutique}} via Pearl Streets",
+    "retractationInfo": "14 dagars ångerrätt för leveranser, med undantag enligt lag (färska eller lättfördärvliga varor, personanpassade varor…).",
+    "retractationDetailsCgv": "Detaljer i försäljningsvillkoren.",
+    "debiteEnEuros": "Omräknade belopp är endast vägledande. Betalningen dras i euro: {{montant}}"
   },
   "rayons": {
     "titre": "Avdelningar",
@@ -5045,7 +5057,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "{{prot}} g protein, {{gluc}} g kolhydrater, {{lip}} g fett",
     "tropLourde": "Fotot är för stort (högst 4 MB). Välj ett mindre.",
-    "trouverRecettes": "Hitta recept"
+    "trouverRecettes": "Hitta recept",
+    "accordTitre": "Analys av ditt foto",
+    "accordTexte": "För att känna igen livsmedlen skickas ditt foto till vår AI-analystjänst (OpenAI). Det sparas inte efter analysen.",
+    "accordAnnuler": "Avbryt",
+    "accordAccepter": "Godkänn",
+    "confidentialiteAnalyse": "Det här fotot skickas till vår AI-analystjänst (OpenAI) och sparas inte efteråt. Endast dina före/efter-foton från uppföljningen sparas, och bara på den här telefonen."
   },
   "rechercheGlobale": {
     "placeholder": "Vara, butik, recept, övning",
@@ -5201,5 +5218,8 @@
     "scanRepasPour100": "Värden per 100 g, anpassa efter din portion.",
     "scanRepasSansKcal": "Kalorier okända för produkten, fyll i dem.",
     "reglages": "Inställningar"
+  },
+  "demander": {
+    "mentionIa": "AI-genererat svar, dubbelkolla gärna"
   }
 }

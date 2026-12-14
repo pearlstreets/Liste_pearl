@@ -319,7 +319,22 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         Alert.alert(t('profile.editProfile'), res.message);
         return;
       }
-    } catch (e) {}
+    } catch (e) {
+      // Compte connecté : l'envoi a échoué (réseau coupé, délai dépassé ou
+      // réponse illisible du serveur). On le dit et on garde la fenêtre ouverte
+      // avec les saisies, pour réessayer avec le bouton Enregistrer.
+      if (isAuth) {
+        if (!vivant.current) return;
+        const erreurServeur = !!(e && e.status);
+        Alert.alert(
+          t('common.erreurTitre', 'Un problème est survenu'),
+          erreurServeur
+            ? t('profile.enregistrementErreurServeur', "Le serveur n'a pas pu enregistrer votre profil. Vos saisies sont conservées, réessayez dans un instant.")
+            : t('profile.enregistrementErreurReseau', "Profil non enregistré : connexion impossible. Vos saisies sont conservées, vérifiez votre réseau puis réessayez."),
+        );
+        return;
+      }
+    }
     dernierChargement.current = 0;
     if (!vivant.current) return;
     setProfile(updated);

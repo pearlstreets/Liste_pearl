@@ -451,7 +451,9 @@
     "lienErreur": "No se pudo abrir esta página. Inténtalo de nuevo.",
     "photoEnvoiErreur": "La foto se guarda en este teléfono, pero no se pudo enviar a tu cuenta. Inténtalo más tarde.",
     "groupeAchats": "Mis compras",
-    "groupePlus": "Más"
+    "groupePlus": "Más",
+    "enregistrementErreurReseau": "Perfil no guardado: sin conexión. Sus cambios se conservan; compruebe su red e inténtelo de nuevo.",
+    "enregistrementErreurServeur": "El servidor no pudo guardar su perfil. Sus cambios se conservan; inténtelo de nuevo en un momento."
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -609,7 +611,13 @@
     "psEchec": "No se pudo iniciar sesión con Pearl Streets. Inténtelo de nuevo.",
     "psConnecte": "Ha iniciado sesión con la cuenta de Pearl Streets {{compte}}.",
     "sessionExpiree": "Su sesión ha caducado, vuelva a iniciar sesión.",
-    "showPassword": "Mostrar la contraseña"
+    "showPassword": "Mostrar la contraseña",
+    "cguAccepteDebut": "Acepto las ",
+    "cguLienConditions": "Condiciones de uso",
+    "cguEt": " y la ",
+    "cguLienConfidentialite": "Política de privacidad",
+    "cguErreur": "Para crear su cuenta, acepte las Condiciones de uso y la Política de privacidad.",
+    "signupTimeoutRetry": "El servidor tarda en responder. Es posible que su cuenta se haya creado: intente iniciar sesión o vuelva a intentarlo en un momento."
   },
   "cart": {
     "today": "Hoy",
@@ -4911,7 +4919,11 @@
     "fraisEtapeSuivante": "Gastos calculados en el siguiente paso",
     "horairesIndicatifs": "Horarios orientativos, la tienda los confirmará.",
     "aucunCreneauCommun": "No hay franjas horarias comunes este día, elija otro día o separe el pedido.",
-    "paiementDansApp": "Pago disponible en la aplicación"
+    "paiementDansApp": "Pago disponible en la aplicación",
+    "venduParVia": "Vendido por {{boutique}} a través de Pearl Streets",
+    "retractationInfo": "Derecho de desistimiento de 14 días para las entregas, salvo excepciones legales (productos frescos o perecederos, artículos personalizados…).",
+    "retractationDetailsCgv": "Detalles en las condiciones de venta.",
+    "debiteEnEuros": "Importes convertidos a título orientativo. El pago se cobra en euros: {{montant}}"
   },
   "rayons": {
     "titre": "Secciones",
@@ -5051,7 +5063,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "{{prot}} g de proteínas, {{gluc}} g de carbohidratos, {{lip}} g de grasas",
     "tropLourde": "Esta foto pesa demasiado (4 MB como máximo). Elija una más ligera.",
-    "trouverRecettes": "Buscar recetas"
+    "trouverRecettes": "Buscar recetas",
+    "accordTitre": "Análisis de tu foto",
+    "accordTexte": "Para reconocer los alimentos, tu foto se envía a nuestro servicio de análisis por inteligencia artificial (OpenAI). No se conserva después del análisis.",
+    "accordAnnuler": "Cancelar",
+    "accordAccepter": "Aceptar",
+    "confidentialiteAnalyse": "Esta foto se envía a nuestro servicio de análisis por inteligencia artificial (OpenAI) y después no se conserva. Solo tus fotos de antes/después del seguimiento quedan guardadas, únicamente en este teléfono."
   },
   "rechercheGlobale": {
     "placeholder": "Artículo, tienda, receta, ejercicio",
@@ -5207,5 +5224,8 @@
     "scanRepasPour100": "Valores por 100 g, ajústalos a tu ración.",
     "scanRepasSansKcal": "Calorías desconocidas para este producto, introdúcelas.",
     "reglages": "Ajustes"
+  },
+  "demander": {
+    "mentionIa": "Respuesta generada por IA, compruébela"
   }
 }

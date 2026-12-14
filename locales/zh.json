@@ -451,7 +451,9 @@
     "lienErreur": "无法打开此页面，请重试。",
     "photoEnvoiErreur": "照片已保存在此手机上，但无法上传到您的账户，请稍后重试。",
     "groupeAchats": "我的购买",
-    "groupePlus": "更多"
+    "groupePlus": "更多",
+    "enregistrementErreurReseau": "个人资料未保存：无法连接。您的输入已保留，请检查网络后重试。",
+    "enregistrementErreurServeur": "服务器无法保存您的个人资料。您的输入已保留，请稍后重试。"
   },
   "auth": {
     "login": "登录",
@@ -609,7 +611,13 @@
     "psEchec": "使用 Pearl Streets 登录失败，请重试。",
     "psConnecte": "您已使用 Pearl Streets 账户 {{compte}} 登录。",
     "sessionExpiree": "您的会话已过期，请重新登录。",
-    "showPassword": "显示密码"
+    "showPassword": "显示密码",
+    "cguAccepteDebut": "我同意",
+    "cguLienConditions": "使用条款",
+    "cguEt": "和",
+    "cguLienConfidentialite": "隐私政策",
+    "cguErreur": "如需创建账户，请接受使用条款和隐私政策。",
+    "signupTimeoutRetry": "服务器响应较慢。您的账户可能已创建：请尝试登录，或稍后再试。"
   },
   "cart": {
     "today": "今天",
@@ -4901,7 +4909,11 @@
     "fraisEtapeSuivante": "费用将在下一步计算",
     "horairesIndicatifs": "时间仅供参考，店铺将为您确认。",
     "aucunCreneauCommun": "当天没有共同的时段，请选择其他日期或拆分订单。",
-    "paiementDansApp": "请在应用中付款"
+    "paiementDansApp": "请在应用中付款",
+    "venduParVia": "由 {{boutique}} 通过 Pearl Streets 销售",
+    "retractationInfo": "配送商品享有14天撤销权，法定例外除外（新鲜或易腐商品、定制商品等）。",
+    "retractationDetailsCgv": "详情见销售条款。",
+    "debiteEnEuros": "换算金额仅供参考。实际以欧元扣款：{{montant}}"
   },
   "rayons": {
     "titre": "货架",
@@ -5041,7 +5053,12 @@
     "totalKcal": "{{n}} 千卡",
     "totalMacros": "蛋白质 {{prot}} 克，碳水化合物 {{gluc}} 克，脂肪 {{lip}} 克",
     "tropLourde": "这张照片太大（最大 4 MB）。请选择较小的照片。",
-    "trouverRecettes": "查找食谱"
+    "trouverRecettes": "查找食谱",
+    "accordTitre": "照片分析",
+    "accordTexte": "为识别食物，您的照片会发送到我们的人工智能分析服务（OpenAI）。分析后不会保存。",
+    "accordAnnuler": "取消",
+    "accordAccepter": "接受",
+    "confidentialiteAnalyse": "此照片会发送到我们的人工智能分析服务（OpenAI），之后不会保存。只有您的前后对比跟踪照片会被保存，且仅保存在这部手机上。"
   },
   "rechercheGlobale": {
     "placeholder": "商品、商店、食谱、训练动作",
@@ -5197,5 +5214,8 @@
     "scanRepasPour100": "每 100 克的数值，请按份量调整。",
     "scanRepasSansKcal": "此商品热量未知，请手动输入。",
     "reglages": "设置"
+  },
+  "demander": {
+    "mentionIa": "AI 生成的回答，请自行核实"
   }
 }

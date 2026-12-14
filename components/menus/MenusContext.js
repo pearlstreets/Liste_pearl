@@ -624,6 +624,15 @@ export function MenusProvider({ children }) {
               // menu express : gardé quand la même semaine est recomposée sans repartir de zéro
               const next =
                 same && !opts.fresh && cur.express ? { ...compte, express: cur.express } : compte;
+              // Calcul en échec (plan invalide, erreur interne) ou plan vide alors que le menu actuel a des
+              // recettes : rien n'est enregistré, le menu existant est gardé et le message d'erreur s'affiche.
+              const echec =
+                !gen ||
+                !Array.isArray(gen.meals) ||
+                !next ||
+                !Array.isArray(next.meals) ||
+                (Array.isArray(gen.warnings) && gen.warnings.some((w) => w && w.code === 'error'));
+              if (echec || (hasRecipes(cur) && !hasRecipes(next))) throw new Error('plan');
               noteEdit();
               await savePlan(next);
               planRef.current = next;
