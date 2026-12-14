@@ -150,8 +150,8 @@ describe('diversité pour tous (catalogue complet)', () => {
       expect(Math.max(0, ...Object.values(n))).toBeLessThanOrEqual(4);
       if (!pr.diets && !n.poisson) sansPoisson++;
     }
-    // 14/12/2026, lot 6 de recettes maison : 2 plans sur 8 sans poisson (graines fixes), 1 auparavant.
-    expect(sansPoisson).toBeLessThanOrEqual(2);
+    // 14/12/2026 : 2 plans sur 8 sans poisson au lot 6, de nouveau 1 au plus apres les lots 7 a 9.
+    expect(sansPoisson).toBeLessThanOrEqual(1);
   });
 
   test('un reste de pâtes compte : jamais de pâtes le lendemain ni de 3e repas de pâtes (40 graines, 2 adultes)', () => {

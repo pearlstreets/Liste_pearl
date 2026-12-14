@@ -1638,14 +1638,13 @@
    }
   ],
   "stepTimers": {
-   "3": 1800
+   "2": 1800
   },
   "stepKinds": {
-   "3": "feu"
+   "2": "feu"
   },
   "stepDurations": {
-   "0": 480,
-   "2": 1800
+   "0": 480
   }
  },
  {
@@ -51877,74 +51876,6 @@
   },
   "stepKinds": {
    "1": "feu"
-  }
- },
- {
-  "id": "champignons-persilles",
-  "image": false,
-  "course": "entree",
-  "timeMin": 20,
-  "difficulty": 1,
-  "servings": 4,
-  "tags": [
-   "vegetarien",
-   "sans-gluten",
-   "sans-porc",
-   "halal-possible",
-   "sans-fruits-a-coque",
-   "rapide",
-   "leger",
-   "automne"
-  ],
-  "kcal": 120,
-  "protein": 4,
-  "leftoverOk": true,
-  "keepDays": 2,
-  "freezable": false,
-  "ingredients": [
-   {
-    "key": "champignon",
-    "qty": 600,
-    "unit": "g"
-   },
-   {
-    "key": "beurre",
-    "qty": 30,
-    "unit": "g"
-   },
-   {
-    "key": "huile-olive",
-    "qty": 1,
-    "unit": "cs"
-   },
-   {
-    "key": "ail",
-    "qty": 3,
-    "unit": "u"
-   },
-   {
-    "key": "persil",
-    "qty": 15,
-    "unit": "g"
-   },
-   {
-    "key": "sel",
-    "qty": 1,
-    "unit": "cc"
-   },
-   {
-    "key": "poivre",
-    "qty": 0.5,
-    "unit": "cc"
-   }
-  ],
-  "stepTimers": {
-   "1": 600,
-   "2": 60
-  },
-  "stepKinds": {
-   "1": "feu",
-   "2": "feu"
   }
  },
  {
