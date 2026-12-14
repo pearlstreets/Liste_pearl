@@ -4516,6 +4516,649 @@
         "Heat the oil, drop in small balls of batter using two spoons and fry for 4 minutes, turning them.",
         "Drain the doughnuts on kitchen paper and serve warm."
       ]
+    },
+    "fromage-frais-ail-fines-herbes-maison": {
+      "title": "Homemade garlic and herb fresh cheese",
+      "steps": [
+        "Pour the fromage blanc into a clean cloth set over a strainer and drain it for 12 hours in the fridge, until thick and spreadable.",
+        "Finely chop the garlic, chives and parsley.",
+        "Mix the drained cheese with the garlic, herbs, salt and pepper.",
+        "Let it rest for 2 hours in the fridge so the flavors develop, then keep in a closed container."
+      ]
+    },
+    "mozzarella-maison-30-minutes": {
+      "title": "Homemade mozzarella in 30 minutes",
+      "steps": [
+        "Dissolve the citric acid in 100 ml of cold water, pour it into 2 liters of cold whole milk (not UHT milk), then heat gently to 32 °C, stirring.",
+        "Remove from the heat, add the rennet diluted in 50 ml of cold water, stir for 30 seconds, cover and let rest for 20 minutes, until the curd is firm.",
+        "Cut the curd into 2 cm cubes, warm it to 40 °C for 5 minutes while stirring gently, then drain it in a colander, pressing lightly.",
+        "Heat water with the salt to 80 °C, dip the curd in small portions and stretch it with a spoon or clean gloves until smooth and shiny.",
+        "Shape into balls, chill them for 10 minutes in ice water, then keep in the fridge in a little salted water."
+      ]
+    },
+    "ricotta-maison": {
+      "title": "Homemade ricotta",
+      "steps": [
+        "Heat the milk, cream and salt in a heavy-bottomed pan to 85 °C, stirring from time to time so the milk does not stick.",
+        "Remove from the heat, pour in the vinegar, stir once gently and leave for 10 minutes without touching: curds form on the surface.",
+        "Scoop out the curds with a skimmer and place them in a strainer lined with a clean cloth, then drain for 20 minutes depending on the firmness you want.",
+        "Let cool, then keep in the fridge in a closed container."
+      ]
+    },
+    "paneer-maison": {
+      "title": "Homemade paneer",
+      "steps": [
+        "Bring the whole milk to a simmer in a large pan, stirring often so it does not stick.",
+        "Remove from the heat, add the lemon juice little by little and stir gently until the curds separate from the whey, which should turn clear.",
+        "Pour into a strainer lined with a clean cloth, rinse quickly with cold water to remove the sourness, then close the cloth and squeeze out the liquid.",
+        "Press the bundle under a 1 to 2 kg weight for 1 hour, then cut the paneer into cubes."
+      ]
+    },
+    "fromage-blanc-maison": {
+      "title": "Homemade fromage blanc",
+      "steps": [
+        "Heat the whole milk to 30 °C while stirring, remove from the heat, add the plain yogurt and mix well to spread the cultures.",
+        "Add the rennet diluted in a spoonful of cold water, stir gently for 20 seconds and cover.",
+        "Let it set for about 15 hours at room temperature, around 22 °C, without moving or stirring, until the curd is firm and pulls away from the edges.",
+        "Ladle the curd into a strainer lined with a clean cloth and drain for 2 hours in the fridge, depending on the texture you want, then keep in a closed jar."
+      ]
+    },
+    "poitrine-salee-maison-bacon-lardons": {
+      "title": "Homemade salt-cured pork belly for bacon and lardons, nitrite-free",
+      "steps": [
+        "Mix the salt, sugar, pepper, thyme and crumbled bay leaves.",
+        "Rub the pork belly with this mixture on all sides, place it in a bag or covered dish and leave it for 7 days in the fridge, turning it and draining the liquid each day.",
+        "Rinse it under cold water, dry it well, then leave it uncovered on a rack in the fridge for 24 hours to dry.",
+        "Slice it thinly to make bacon, or cut it into lardons.",
+        "Cook before eating: without nitrite, the colour stays pale. Keep for 10 days in the fridge, or freeze in portions."
+      ]
+    },
+    "saucisses-porc-maison": {
+      "title": "Homemade pork sausages stuffed in casings",
+      "steps": [
+        "Dice the pork shoulder and the pork belly, chill them for 30 minutes in the freezer so they are very cold, then grind them with a medium plate.",
+        "Mix the ground meat with the salt, pepper, nutmeg and the peeled, crushed garlic, kneading by hand until the filling is even and sticky.",
+        "Rest for 1 hour in the fridge and taste a small ball of filling fried in a pan to adjust the seasoning.",
+        "Rinse the pork casing under cold water, slide it onto the stuffer nozzle, then fill without packing too tightly and twist every 12 cm to form the sausages.",
+        "Prick any air bubbles with a needle, keep for 3 days in the fridge or freeze, and cook through to 70 °C before serving."
+      ]
+    },
+    "merguez-maison": {
+      "title": "Homemade lamb and harissa merguez",
+      "steps": [
+        "Dice the lamb shoulder and the beef chuck, chill them for 30 minutes in the freezer, then grind them with a medium plate.",
+        "Crush the coriander seeds, then mix them into the meat with the harissa, cumin, paprika, peeled and crushed garlic and salt, kneading until the filling is even, then rest for 1 hour in the fridge.",
+        "Rinse the sheep casing under cold water, slide it onto the stuffer nozzle, fill without packing too tightly and twist every 12 cm to form the merguez.",
+        "Prick any air bubbles, then keep for 3 days in the fridge or freeze.",
+        "Cook in a pan or on the barbecue for 10 to 12 minutes, turning them, until cooked through to 70 °C."
+      ]
+    },
+    "steak-hache-maison": {
+      "title": "Homemade beef burger patties",
+      "steps": [
+        "Dice the beef chuck into very cold cubes, then grind with a medium plate, without blending it so it keeps some texture.",
+        "Add the salt and mix lightly with your fingertips, without overworking the meat.",
+        "Shape 4 patties about 2 cm thick and chill them for 15 minutes in the fridge so they hold together.",
+        "Season with pepper just before cooking, then cook in a very hot pan for 3 to 4 minutes on each side, until cooked through to 70 °C."
+      ]
+    },
+    "foie-gras-mi-cuit-maison": {
+      "title": "Homemade semi-cooked foie gras terrine",
+      "steps": [
+        "Take the foie gras out 1 hour ahead to temper it, then gently separate the two lobes.",
+        "Remove the veins by drawing them out with the tip of a knife, then season with the salt, pepper and sugar.",
+        "Press the lobes into a terrine, packing well to avoid air pockets.",
+        "Cook in a water bath in the oven at 100 °C for 30 to 40 minutes, until it reaches 55 °C at the core, measured with a probe.",
+        "Let it cool, then press lightly, cover and rest for 2 days in the fridge before serving."
+      ]
+    },
+    "terrine-campagne-maison": {
+      "title": "Homemade country terrine",
+      "steps": [
+        "Coarsely chop the pork shoulder, belly and chicken livers with the onion and garlic, then mix with the egg, salt, pepper, nutmeg and thyme.",
+        "Pack the mixture into a terrine mold, lay the bay leaves on top and cover.",
+        "Bake in a water bath in the oven at 160 °C for 1 hour 30 minutes, until the center reaches 72 °C.",
+        "Let cool, press under a light weight, then keep 24 hours in the fridge before serving."
+      ]
+    },
+    "pate-a-pizza-maison": {
+      "title": "Homemade pizza dough",
+      "steps": [
+        "Mix the flour, yeast, salt and sugar, then add 300 ml lukewarm water and the olive oil.",
+        "Knead for 10 minutes until the dough is smooth, soft and elastic.",
+        "Cover and let rise for 1 hour at room temperature, until the dough doubles in size.",
+        "Punch the dough down, divide it into 3 balls and roll them out thinly as needed."
+      ]
+    },
+    "pate-brisee-maison": {
+      "title": "Homemade shortcrust pastry",
+      "steps": [
+        "Rub the flour, salt and cold diced butter together with your fingertips until the mixture looks like sand.",
+        "Add the egg and 2 tablespoons cold water, then smear the dough once or twice with the heel of your hand without overworking it.",
+        "Shape into a ball, wrap in film and rest for 30 minutes in the fridge.",
+        "Roll out the dough on a floured surface to the thickness you need."
+      ]
+    },
+    "pate-sablee-maison": {
+      "title": "Homemade sweet shortbread pastry",
+      "steps": [
+        "Rub the flour, salt and cold diced butter together with your fingertips, then add the icing sugar.",
+        "Add the egg and mix just enough to bring the dough together, without overworking it.",
+        "Flatten the dough into a disc, wrap in film and rest for 1 hour in the fridge.",
+        "Roll out to 3 mm, line a tart pan and blind bake for 20 minutes in the oven at 180 °C."
+      ]
+    },
+    "pate-sucree-maison": {
+      "title": "Homemade sweet tart pastry",
+      "steps": [
+        "Whisk the softened butter with the icing sugar, salt and ground almonds until the mixture is smooth and pale.",
+        "Add the egg, then the flour all at once, and mix just enough to bring the dough together.",
+        "Flatten the dough into a disc, wrap in film and rest for 1 hour in the fridge.",
+        "Roll out to 3 mm, line a tart pan and blind bake for 20 minutes in the oven at 180 °C."
+      ]
+    },
+    "pate-a-beignets-maison": {
+      "title": "Homemade fritter batter",
+      "steps": [
+        "Mix the flour, baking powder, sugar and salt, make a well, break in the eggs, then whisk in the milk until the batter is smooth and lump-free.",
+        "Let the batter rest for 30 minutes at room temperature.",
+        "Heat the sunflower oil to 170 °C in a deep pot.",
+        "Drop in spoonfuls of batter, or fruit pieces coated in batter, and fry for 3 minutes, turning them, then drain on paper towels."
+      ]
+    },
+    "pate-a-raviolis-maison": {
+      "title": "Homemade ravioli dough",
+      "steps": [
+        "Mix the flour and salt, add the eggs and olive oil, then knead for 10 minutes until the dough is firm and smooth.",
+        "Wrap the dough in film and rest for 30 minutes at room temperature.",
+        "Roll the dough out very thin, to 1 mm, with a rolling pin or a pasta machine, dusting lightly with flour.",
+        "Cut squares or rounds to suit the filling, and keep the dough under a damp towel until you fill it."
+      ]
+    },
+    "pates-lasagne-maison": {
+      "title": "Homemade lasagna sheets",
+      "steps": [
+        "Make a well with the flour and salt, break in the eggs, mix, then knead for 10 minutes until the dough is smooth.",
+        "Wrap the dough in film and rest for 30 minutes at room temperature.",
+        "Roll the dough into large thin sheets, 1 to 2 mm thick, dusting lightly with flour, then cut into rectangles of about 10 by 20 cm.",
+        "Let the sheets dry for 15 minutes on a floured towel, then dip them for 2 minutes in boiling water before assembling the lasagna."
+      ]
+    },
+    "pates-fraiches-oeufs-maison": {
+      "title": "Homemade fresh egg pasta, tagliatelle",
+      "steps": [
+        "Knead the flour, eggs and salt for 10 minutes until the dough is firm and smooth.",
+        "Wrap the dough in film and rest for 30 minutes at room temperature.",
+        "Laminate the dough by passing it several times through a pasta machine, reducing the thickness each time down to 1 mm, dusting lightly with flour.",
+        "Roll each floured sheet loosely and cut it into 6 mm ribbons to make tagliatelle.",
+        "Place the tagliatelle in nests on a floured towel and let dry for 30 minutes, then cook for 2 to 3 minutes in a large pot of boiling salted water."
+      ]
+    },
+    "gnocchi-pommes-de-terre-maison": {
+      "title": "Homemade potato gnocchi",
+      "steps": [
+        "Boil the potatoes whole in their skins for about 35 minutes in boiling water, until tender.",
+        "Peel them while still hot, mash them with a potato ricer, let cool for 10 minutes, then add the flour, egg and half the salt and mix quickly until the dough is soft.",
+        "Roll the dough into ropes 2 cm in diameter, cut into 2 cm pieces and lightly mark them with a fork.",
+        "Poach the gnocchi in small batches in a large pot of boiling water with the remaining salt, and lift them out as soon as they float to the surface, after about 2 to 3 minutes."
+      ]
+    },
+    "pate-a-gyoza-maison": {
+      "title": "Homemade gyoza wrappers",
+      "steps": [
+        "Mix the flour and the salt, pour in 150 ml of hot water and knead for 8 minutes until the dough is smooth and supple.",
+        "Cover the dough and let it rest for 30 minutes.",
+        "Divide the dough into 24 small balls, then roll them into very thin 8 cm discs on a floured surface.",
+        "Fill and fold the discs right away, or stack them floured under cling film and keep them in the fridge."
+      ]
+    },
+    "feuilles-brick-maison": {
+      "title": "Homemade brick pastry sheets",
+      "steps": [
+        "Blend the flour, the cornflour, the salt, the olive oil and 300 ml of water into a smooth, runny batter.",
+        "Let the batter rest for 30 minutes at room temperature.",
+        "Bring a pan of water to a simmer and set a non-stick frying pan upside down on top. Brush a very thin layer of batter over the base, cook for 30 seconds until the edges lift, and peel off the sheet without flipping it.",
+        "Stack the sheets with baking paper in between, then wrap them in cling film and keep them in the fridge."
+      ]
+    },
+    "pate-filo-maison": {
+      "title": "Homemade filo pastry",
+      "steps": [
+        "Mix the flour and the salt, add the olive oil, the vinegar and 150 ml of lukewarm water, then knead for 10 minutes until the dough is smooth and elastic.",
+        "Shape it into a ball, rub it lightly with oil, wrap it in cling film and let it rest for 1 hour.",
+        "Divide the dough into 12 pieces, roll them out on a floured surface, then gently stretch them by hand over a floured tea towel until they are almost see-through.",
+        "Use the sheets right away, or stack them floured under a damp cloth so they do not dry out."
+      ]
+    },
+    "levain-naturel-maison": {
+      "title": "Homemade natural sourdough starter",
+      "steps": [
+        "Day 1: mix 50 g of wholemeal flour with 50 ml of unchlorinated water in a large clean jar, cover without sealing and leave for 24 hours at 24-26 °C. For a livelier start, replace half of the wholemeal flour with rye flour on this first day.",
+        "Days 2 to 7: every day, discard half of the mixture, then add 50 g of wholemeal flour and 50 ml of water, stir and cover again.",
+        "The starter is ready when it doubles in volume 4 to 8 hours after feeding, with plenty of bubbles and a pleasant tangy smell. If mould appears on the surface or the smell is rancid, throw it away and start again.",
+        "Keep the starter in the fridge in a loosely closed jar and feed it once a week."
+      ]
+    },
+    "pain-au-levain-maison": {
+      "title": "Homemade sourdough bread in a Dutch oven",
+      "steps": [
+        "Do the autolyse: mix the flour with 350 ml of water until no dry flour is left, then let it rest for 30 minutes.",
+        "Add the active starter and the salt, then knead for about 5 minutes to work them in.",
+        "Let the dough rise for 4 to 5 hours at room temperature (the bulk fermentation), doing 4 sets of folds 30 minutes apart: stretch the dough and fold it over itself.",
+        "Shape the dough into a ball, place it in a floured banneton, cover with cling film and let it proof for 12 hours in the fridge.",
+        "Put a Dutch oven with its lid in the oven and preheat it for 30 minutes at 250 °C.",
+        "Tip the dough into the scorching hot pot, score the top, cover and bake for 20 minutes, then remove the lid and continue for 25 minutes at 230 °C until the crust is deep golden."
+      ]
+    },
+    "pains-hot-dog-maison": {
+      "title": "Homemade hot dog buns",
+      "steps": [
+        "Warm the milk until lukewarm, stir in the yeast and the sugar, then leave for 10 minutes until the mixture is foamy.",
+        "Add the flour, the salt, the beaten egg and the softened butter, then knead for 10 minutes until the dough is supple and no longer sticky.",
+        "Cover and let rise for 1 hour, until the dough has doubled in volume.",
+        "Knock back the dough, divide it into 8 pieces, shape each one into a 15 cm long roll and set them on a baking tray, then let them rise for 30 minutes.",
+        "Brush with milk and bake for 15 minutes at 190 °C until golden, then let the buns cool on a rack."
+      ]
+    },
+    "pain-sans-gluten-maison": {
+      "title": "Homemade gluten-free bread",
+      "steps": [
+        "In a mixing bowl, combine the rice flour, the tapioca starch, the psyllium, the yeast, the sugar and the salt.",
+        "Add the olive oil and 400 ml of lukewarm water, then mix for 3 minutes into a thick, sticky batter and leave for 10 minutes so the psyllium swells.",
+        "Pour the batter into an oiled loaf tin and smooth the top with a wet spatula, then let it rise for 1 hour, covered, until it has grown by a third.",
+        "Bake for 45 minutes at 200 °C, then let it cool completely on a rack before slicing."
+      ]
+    },
+    "english-muffins-maison": {
+      "title": "Homemade English muffins",
+      "steps": [
+        "Warm the milk with the butter until the butter melts, stir in the yeast and the sugar, then leave for 10 minutes until the mixture is foamy.",
+        "Add the flour and the salt, knead for 8 minutes, then cover and let rise for 1 hour until the dough has doubled in volume.",
+        "Roll out the dough to a thickness of 2 cm, cut out 8 rounds of 8 cm, roll them in the polenta and leave them to rise for 30 minutes.",
+        "Cook the muffins in a dry frying pan over low heat, about 5 minutes on each side, until golden.",
+        "Finish them for 8 minutes in the oven at 180 °C so the inside is fully cooked, then split with a fork and toast before serving."
+      ]
+    },
+    "chapelure-maison": {
+      "title": "Homemade breadcrumbs from stale baguette",
+      "steps": [
+        "Cut the stale baguettes into thin slices and spread them on a baking tray.",
+        "Dry the slices for 40 minutes in the oven at 120 °C, turning them halfway through, until they are hard and brittle without having browned.",
+        "Let them cool completely, then blitz finely in short bursts and season lightly with salt.",
+        "Store the breadcrumbs in an airtight jar, completely dry and away from moisture."
+      ]
+    },
+    "feta-maison-en-saumure": {
+      "title": "Homemade feta in brine",
+      "steps": [
+        "Heat the milk to 32 °C while stirring, remove from the heat, add the plain yogurt, mix and let rest for 30 minutes so the cultures develop.",
+        "Add the rennet diluted in 50 ml of cold water, stir for 30 seconds, cover and let set for 1 hour, until the curd breaks cleanly.",
+        "Cut the curd into 2 cm cubes, let rest for 10 minutes, then pour gently into a strainer lined with a clean cloth and drain for 6 hours, turning once.",
+        "Cut the cheese into large cubes, rub all sides with 20 g of salt and let rest for 12 hours in the fridge.",
+        "Dissolve 60 g of salt in 600 ml of water, put the cubes in a clean jar with the brine and let mature for 3 days in the fridge before eating."
+      ]
+    },
+    "halloumi-maison": {
+      "title": "Homemade halloumi",
+      "steps": [
+        "Heat the milk to 32 °C, remove from the heat, add the rennet diluted in 50 ml of cold water, stir for 30 seconds, cover and let set for 45 minutes, until the curd is firm.",
+        "Cut the curd into 1 cm cubes, warm it to 40 °C for 15 minutes while stirring gently, then drain it over a pan to keep the whey.",
+        "Pack the curd into a strainer lined with a clean cloth, press it under a weight for 45 minutes, then cut it into blocks.",
+        "Heat the reserved whey to 90 °C and poach the blocks for about 20 minutes, until they rise to the surface and are firm.",
+        "Drain the blocks, rub them with the salt and, if you like, sprinkle with chopped mint before folding or leaving as they are, then keep in the fridge."
+      ]
+    },
+    "cream-cheese-maison": {
+      "title": "Homemade cream cheese",
+      "steps": [
+        "Heat the milk, cream and salt in a pan to 85 °C, stirring from time to time.",
+        "Remove from the heat, pour in the lemon juice, stir gently and let rest for 10 minutes: the curds separate from the whey.",
+        "Pour into a strainer lined with a clean cloth and drain for 3 hours in the fridge, until thick.",
+        "Blend the drained curds for 1 minute, adding a little whey if needed, until smooth and creamy, then keep in a closed jar."
+      ]
+    },
+    "mascarpone-maison": {
+      "title": "Homemade mascarpone",
+      "steps": [
+        "Pour the cream into a pan set over simmering water and heat for 10 minutes to 85 °C, stirring, until it coats the spoon.",
+        "Add the juice of half a lemon, stir and continue for 5 minutes at 85 °C: the cream thickens clearly.",
+        "Remove from the heat, let cool until warm, then pour into a strainer lined with a clean cloth set over a bowl.",
+        "Cover and drain for 12 hours in the fridge, then gently stir the mascarpone and keep it in a closed jar."
+      ]
+    },
+    "chevre-frais-maison": {
+      "title": "Homemade fresh goat cheese",
+      "steps": [
+        "Heat the goat milk to 25 °C while stirring, remove from the heat, add the plain yogurt, then the rennet diluted in a spoonful of cold water, and stir gently for 20 seconds.",
+        "Cover and let set for about 18 hours at 22 °C without moving, until the curd is firm and topped with a little whey.",
+        "Ladle the curd into cheese molds set on a rack and let drain for 12 hours in the fridge.",
+        "Unmold the cheeses, salt the surface with the fine salt and keep in the fridge."
+      ]
+    },
+    "burrata-maison": {
+      "title": "Homemade burrata with stracciatella",
+      "steps": [
+        "Pour the cold milk into a large pot, add the citric acid diluted in 100 ml cold water, then heat to 32 °C, stirring gently.",
+        "Off the heat, add the rennet diluted in 50 ml cold water, stir for 10 seconds, cover and leave to rest for 10 minutes until the curd is firm.",
+        "Cut the curd into cubes, heat to 40 °C stirring gently for 5 minutes, then lift it out with a slotted spoon and drain for a few minutes.",
+        "Dip the curd in very hot water (80 °C) salted with 1 teaspoon of salt, then work it with two spoons until smooth, shiny and stretchy.",
+        "Take a third of the mozzarella, shred it finely and mix it with the cream and a pinch of salt to make the stracciatella.",
+        "Stretch the rest into 4 discs, fill them with stracciatella, pinch the edges closed to form 4 burrata, then keep chilled and eat within 2 days."
+      ]
+    },
+    "yaourt-nature-maison": {
+      "title": "Homemade plain yogurt",
+      "steps": [
+        "Heat the milk to 85 °C for 5 minutes, stirring, then let it cool to 42-45 °C.",
+        "Whisk the plain yogurt with a little of the warm milk, then pour it into the rest of the milk and stir gently.",
+        "Divide into clean jars, cover and leave for 8 hours at 42-45 °C, in a yogurt maker or in the switched-off oven with the light on, without moving the jars.",
+        "Close the jars and chill for at least 4 hours before eating, keeping one jar as the starter for the next batch."
+      ]
+    },
+    "yaourt-grec-maison": {
+      "title": "Thick homemade Greek yogurt",
+      "steps": [
+        "Heat the milk to 85 °C for 5 minutes, stirring, then let it cool to 42-45 °C.",
+        "Whisk the yogurt with a little warm milk, pour it into the rest of the milk and stir gently.",
+        "Pour into a large clean container, cover and leave for 8 hours at 42-45 °C, in a yogurt maker or in the switched-off oven with the light on.",
+        "Pour the yogurt into a sieve lined with a clean cloth set over a bowl and leave to drain for 3 hours in the fridge, until thick.",
+        "Whisk the drained yogurt briefly until smooth, then divide into jars and keep chilled."
+      ]
+    },
+    "skyr-maison": {
+      "title": "Homemade skyr",
+      "steps": [
+        "Heat the skimmed milk to 90 °C for 10 minutes, stirring often, then let it cool to 40 °C.",
+        "Whisk the skyr with a little warm milk, add it to the rest of the milk with a few drops of rennet diluted in a tablespoon of cold water, and stir gently.",
+        "Cover and leave for 10 hours at 40 °C, in the switched-off oven with the light on or in a yogurt maker, until the milk has set firmly.",
+        "Chill for 2 hours in the fridge, then pour into a sieve lined with a clean cloth set over a bowl and leave to drain for 6 hours in the cool.",
+        "Whisk the drained skyr until smooth, divide into jars and keep chilled, setting aside 100 g as the starter for the next batch."
+      ]
+    },
+    "kefir-de-lait-maison": {
+      "title": "Homemade milk kefir",
+      "steps": [
+        "Put the kefir grains in a large clean glass jar, then pour in the milk at room temperature.",
+        "Cover with a clean cloth or a lid placed on loosely, and leave to ferment for 24 hours at room temperature (20-25 °C), away from direct light.",
+        "Stir with a wooden spoon, then strain through a plastic sieve over a bowl to collect the grains.",
+        "Chill the kefir and return the grains to fresh milk for the next batch."
+      ]
+    },
+    "beurre-maison": {
+      "title": "Homemade butter from whipped cream",
+      "steps": [
+        "Pour the very cold whole cream into the bowl of a stand mixer, filling it no more than halfway.",
+        "Whip at medium speed: the cream turns to whipped cream, then grainy, then separates into yellow butter grains and liquid buttermilk (about 10 minutes).",
+        "Strain and collect the buttermilk, which can be kept for cooking.",
+        "Rinse the butter in ice-cold water, kneading it with a spatula until the water runs clear, to remove all the buttermilk so it keeps longer.",
+        "Add a pinch of salt if you like, knead it in, shape into a block, wrap in baking paper and keep chilled."
+      ]
+    },
+    "creme-fraiche-maison": {
+      "title": "Thick homemade crème fraîche",
+      "steps": [
+        "Gently warm the whole cream to 30-35 °C (just lukewarm) in a saucepan, without letting it boil.",
+        "Off the heat, add the yogurt, stir gently and pour into a clean jar.",
+        "Cover with a clean cloth and leave to thicken for 24 hours at room temperature (20-25 °C), until the cream is thick and slightly tangy.",
+        "Stir, close the jar and chill for at least 6 hours, as the cream thickens further when cold."
+      ]
+    },
+    "ghee-maison": {
+      "title": "Homemade ghee",
+      "steps": [
+        "Cut the butter into pieces and melt it over very low heat in a heavy-bottomed saucepan. Add a few fenugreek seeds for aroma if you like.",
+        "Simmer gently for 20 to 25 minutes without stirring: foam rises to the surface, then white solids settle at the bottom and the liquid turns golden and smells nutty.",
+        "Remove from the heat as soon as the solids turn lightly golden, leave to rest for 5 minutes, then skim the surface.",
+        "Strain the warm ghee through a fine cloth or a coffee filter into a clean, dry jar, then let it cool before closing."
+      ]
+    },
+    "lait-amande-maison": {
+      "title": "Homemade almond milk",
+      "steps": [
+        "Soak the almonds in cold water for 8 to 12 hours (overnight), then drain and rinse them.",
+        "Blend the almonds with 1 litre of cold water for 2 minutes (adding the pitted date for a lightly sweet milk, optional), until white and smooth.",
+        "Strain through a fine cloth or nut milk bag, squeezing well to extract all the milk.",
+        "Pour into a clean bottle and keep in the fridge for up to 3 days, shaking before serving."
+      ]
+    },
+    "lait-avoine-maison": {
+      "title": "Homemade oat milk",
+      "steps": [
+        "Put 100 g of rolled oats and a pinch of salt in a blender with 1 litre of very cold water.",
+        "Blend for only 20 to 30 seconds, no longer, so the milk does not turn slimy.",
+        "Strain through a fine cloth or nut milk bag without squeezing, simply letting it drip.",
+        "Pour into a clean bottle, chill and shake before serving; it keeps for 3 days."
+      ]
+    },
+    "lait-coco-maison": {
+      "title": "Homemade coconut milk in 10 minutes",
+      "steps": [
+        "Pour 500 ml of hot, not boiling, water over the grated coconut with a pinch of salt and let it steep for 10 minutes.",
+        "Blend for 2 minutes on full power until you get a thick white liquid.",
+        "Strain through a clean cloth or a fine sieve, pressing well to extract all the milk.",
+        "Pour into a clean bottle, keep in the fridge and shake before each use."
+      ]
+    },
+    "tofu-maison": {
+      "title": "Homemade tofu from dried soybeans",
+      "steps": [
+        "Soak 250 g of dried soybeans for 12 hours in plenty of cold water, then drain and rinse.",
+        "Blend the soybeans with 1.2 litres of fresh water, pour into a pot, bring to a boil while stirring, then cook for 15 minutes over low heat, skimming.",
+        "Strain through a cloth, pressing hard, to get the soy milk, then let it cool to about 80 °C.",
+        "Dissolve 5 g of nigari in 100 ml of hot water, pour it into the milk in three additions while stirring gently, cover and let curdle for 15 minutes.",
+        "Pour the curds into a mould lined with a cloth, press under a weight for 20 minutes, then unmould and keep in cold water in the fridge."
+      ]
+    },
+    "seitan-maison": {
+      "title": "Homemade seitan from wheat gluten",
+      "steps": [
+        "Mix 300 g of wheat gluten with 250 ml of cold water and 2 tablespoons of soy sauce, knead for 5 minutes until you get an elastic dough, then rest for 15 minutes.",
+        "Shape into a log, then cut into even pieces.",
+        "Bring 1.5 litres of water to a simmer with the stock cube, the crushed garlic and 2 tablespoons of soy sauce.",
+        "Add the seitan to the broth, simmer gently for 45 minutes without letting it boil, then let it cool in the broth before storing."
+      ]
+    },
+    "tempeh-maison": {
+      "title": "Homemade tempeh fermented for 36 hours",
+      "steps": [
+        "Soak 300 g of dried soybeans for 12 hours in cold water, then rub the beans between your hands to remove the skins, which float to the surface, and rinse.",
+        "Cook the soybeans for 30 minutes in simmering water with the vinegar, then drain well and let them air-dry until the beans are no longer wet at all.",
+        "Mix the lukewarm beans, around 35 °C, with the tempeh starter, fill two freezer bags punched with holes every 2 cm and flatten to 2 cm thick.",
+        "Incubate for 24 to 36 hours at 30 °C, for example in a switched-off oven with the light on or in a yogurt maker, until a dense white mycelium binds all the beans.",
+        "Cook the tempeh in a pan or steamer for at least 10 minutes before eating, never raw, and keep it in the fridge."
+      ]
+    },
+    "miso-maison": {
+      "title": "Homemade miso fermented for several months",
+      "steps": [
+        "Soak 300 g of dried soybeans for 12 hours in cold water, then drain.",
+        "Cook the soybeans for 3 hours covered in simmering water (or 1 hour in a pressure cooker) until they mash easily between two fingers, then drain, keeping 150 ml of the cooking water.",
+        "Mash the still warm soybeans and mix them with the koji and 100 g of salt, adding a little cooking water to make a firm paste that holds in a ball.",
+        "Pack the paste into a clean jar, pressing out the air, sprinkle the rest of the salt on top, cover with a layer of film touching the surface, then close.",
+        "Let it ferment for 6 to 12 months in a cool, dark place, removing any surface mould with a clean spoon, then keep in the fridge once opened."
+      ]
+    },
+    "bouillon-volaille-maison": {
+      "title": "Homemade chicken stock",
+      "steps": [
+        "Put the chicken thighs in a large pot with 3 litres of cold water and bring slowly to a boil.",
+        "Skim carefully the impurities that rise to the surface during the first 10 minutes.",
+        "Add the carrot, onion, leek and celery cut into large pieces, the bay leaves, thyme, pepper and salt, then simmer for 2 hours over very low heat, half covered.",
+        "Strain the stock through a fine sieve, skim off the fat, cool it quickly and keep it in the fridge or freezer."
+      ]
+    },
+    "bouillon-legumes-maison": {
+      "title": "Homemade vegetable stock",
+      "steps": [
+        "Wash all the vegetables without peeling them thoroughly, then cut the carrot, onion, leek, celery and tomato into large pieces.",
+        "Put the vegetables in a large pot with the parsley, bay leaves, pepper, salt and 2 litres of cold water.",
+        "Bring slowly to a boil, skim, then simmer for 1 hour over low heat, half covered.",
+        "Strain the stock, let it cool and keep it in the fridge or freezer."
+      ]
+    },
+    "fond-brun-veau-maison": {
+      "title": "Homemade brown veal stock",
+      "steps": [
+        "Spread the veal bones in a large roasting dish and roast for 45 minutes in the oven at 230 °C, turning them, until well browned.",
+        "Add the carrot and onion cut into large pieces and the tomato paste, then keep roasting for 15 minutes.",
+        "Transfer everything to a large pot, deglaze the dish with a little hot water, cover with 4 litres of cold water, add the thyme and bay leaves, bring slowly to a simmer and skim, then cook for 6 hours over very low heat.",
+        "Strain the stock through a fine sieve, let it rest to skim off the fat, then reduce for about 1 hour until you have about 1.5 litres of glossy stock, and keep it in the fridge or freezer."
+      ]
+    },
+    "pate-curry-rouge-maison": {
+      "title": "Homemade red curry paste",
+      "steps": [
+        "Dry-roast the coriander seeds and cumin in a pan for 2 minutes, then grind them finely in a mortar.",
+        "Remove the tough outer layer of the lemongrass and slice it very finely, then peel the garlic, shallot and ginger, and deseed the chilies for a milder paste.",
+        "Blend all the ingredients with the lime zest and juice, the fresh coriander, the salt and the oil, adding a little water to get a smooth paste, or pound them in a mortar.",
+        "Keep the paste in a clean jar under a layer of oil in the fridge for up to 2 weeks, or freeze it in small portions."
+      ]
+    },
+    "pate-curry-verte-maison": {
+      "title": "Homemade green curry paste",
+      "steps": [
+        "Dry-roast the coriander seeds and cumin in a pan for 2 minutes, then grind them finely in a mortar.",
+        "Remove the tough outer layer of the lemongrass and slice it very finely, then peel the garlic, shallot and ginger, and deseed the green chilies for a milder paste.",
+        "Blend all the ingredients with the lime zest and juice, the fresh coriander, the basil, the salt and the oil, adding a little water to get a smooth, bright green paste, or pound them in a mortar.",
+        "Keep the paste in a clean jar under a layer of oil in the fridge for up to 2 weeks, or freeze it in small portions."
+      ]
+    },
+    "garam-masala-maison": {
+      "title": "Homemade garam masala",
+      "steps": [
+        "Dry-roast the coriander seeds, cumin, cardamom, cloves and pepper in a dry pan for 3 minutes over medium heat, stirring, until fragrant.",
+        "Let the spices cool completely.",
+        "Grind them finely in a spice grinder or mortar with the cinnamon and nutmeg.",
+        "Store in an airtight jar away from light for up to 3 months."
+      ]
+    },
+    "ras-el-hanout-maison": {
+      "title": "Homemade ras el hanout, North African spice blend",
+      "steps": [
+        "Dry-roast the coriander seeds, cumin, cardamom, cloves and pepper in a dry pan for 3 minutes over medium heat, stirring.",
+        "Let them cool, then grind finely in a spice grinder or mortar.",
+        "Mix the ground spices with the ginger, turmeric, cinnamon, nutmeg and paprika.",
+        "Store in an airtight jar away from light for up to 3 months."
+      ]
+    },
+    "beurre-cacahuete-maison": {
+      "title": "Creamy homemade peanut butter",
+      "steps": [
+        "Spread the shelled peanuts on a tray and roast for 10 minutes in the oven at 160 °C, then let them cool slightly.",
+        "Blend for 8 to 10 minutes in a powerful food processor, scraping down the sides from time to time, until smooth and glossy.",
+        "Add the salt and, if the paste is too thick, the oil, then blend for 1 more minute.",
+        "Pour into a clean jar and keep in the fridge for up to 1 month."
+      ]
+    },
+    "pate-a-tartiner-noisette-maison": {
+      "title": "Homemade hazelnut and chocolate spread",
+      "steps": [
+        "Roast the hazelnuts for 12 minutes in the oven at 150 °C, then rub them in a clean towel to remove the skins.",
+        "Blend the hazelnuts for 8 to 10 minutes, scraping down from time to time, until smooth and glossy.",
+        "Melt the dark chocolate in a bain-marie, then let it cool for 5 minutes.",
+        "Add the melted chocolate, icing sugar, cocoa, milk powder and oil to the hazelnut paste, then blend for 2 minutes until evenly smooth.",
+        "Pour into a clean jar and keep in the fridge for up to 2 weeks."
+      ]
+    },
+    "praline-noisettes-amandes-maison": {
+      "title": "Homemade hazelnut and almond praline paste",
+      "steps": [
+        "Roast the hazelnuts and almonds for 10 minutes in the oven at 160 °C.",
+        "Make a dry caramel: melt the sugar in a heavy-bottomed pan over medium heat, without water and without stirring, for 8 to 10 minutes, until a nice amber color.",
+        "Immediately pour the caramel over the nuts spread on a tray lined with baking paper and let it harden for 30 minutes.",
+        "Break into pieces and blend for 10 to 15 minutes, scraping down regularly, first into a powder, then into a smooth, glossy paste.",
+        "Pour into a clean jar and keep at room temperature for up to 1 month."
+      ]
+    },
+    "sucre-vanille-maison": {
+      "title": "Homemade vanilla sugar in a jar",
+      "steps": [
+        "Split the vanilla pods lengthwise and scrape out the seeds with the tip of a knife.",
+        "Cut the scraped pods into small pieces and blend them for 1 minute with the sugar and seeds, until the sugar is fine and fragrant.",
+        "Pour into an airtight jar and let it infuse for 1 week before using, shaking from time to time."
+      ]
+    },
+    "extrait-vanille-maison": {
+      "title": "Homemade vanilla extract with rum",
+      "steps": [
+        "Split the vanilla pods lengthwise without cutting them completely in two, leaving the seeds inside.",
+        "Place the pods in a clean bottle or jar, scalded with boiling water and well dried, then cover completely with rum.",
+        "Seal and shake, then leave to macerate for at least 8 weeks away from light at room temperature, shaking once a week.",
+        "Use like store-bought vanilla extract, 1 teaspoon per preparation; the pods can stay in the bottle."
+      ]
+    },
+    "sirop-de-sucre-maison": {
+      "title": "Homemade simple syrup for drinks and cocktails",
+      "steps": [
+        "Pour the sugar and 300 ml water into a saucepan.",
+        "Bring to a boil, stirring until the sugar is completely dissolved, then boil for 2 minutes without letting it color and add a few drops of lemon juice to prevent crystallization.",
+        "Let cool completely, then pour into a clean bottle and keep in the fridge for up to 1 month."
+      ]
+    },
+    "sirop-fraise-maison": {
+      "title": "Homemade strawberry syrup",
+      "steps": [
+        "Wash and hull the strawberries, cut them into pieces, mix with the sugar and the lemon juice, then leave to macerate for 1 hour.",
+        "Add 250 ml water, bring to a boil, then simmer gently for 15 minutes over low heat, skimming the surface.",
+        "Strain through a fine sieve without crushing the fruit and let it drip for 30 minutes.",
+        "Bring the syrup back to a boil for 2 minutes, pour it boiling hot into clean bottles scalded with boiling water, seal and let cool, then keep in the fridge for up to 2 weeks."
+      ]
+    },
+    "sauce-caramel-maison": {
+      "title": "Homemade salted butter caramel sauce",
+      "steps": [
+        "Heat the cream in a small saucepan until it just starts to simmer, then keep it warm.",
+        "Spread the sugar in a thin layer in a heavy-bottomed saucepan and melt it over medium heat, without water and without stirring, for 8 to 10 minutes, until an amber caramel forms.",
+        "Off the heat, stop the cooking by pouring in the hot cream in a thin stream while whisking, carefully as it splatters, then add the salted butter in pieces and whisk until melted.",
+        "Simmer for 1 minute over low heat if the sauce is too thin, then pour into a clean jar, let cool and keep in the fridge for up to 2 weeks."
+      ]
+    },
+    "lait-concentre-sucre-maison": {
+      "title": "Homemade sweetened condensed milk, gently reduced",
+      "steps": [
+        "Pour the milk and sugar into a large heavy-bottomed saucepan, then heat, stirring, until the sugar has dissolved.",
+        "Let it simmer very gently, uncovered, for 1 hour 30 to 1 hour 45, stirring often, until the milk has reduced by two thirds and turned slightly amber.",
+        "Let it cool a little, then pour into a clean jar, straining out any skin: the milk thickens further as it cools.",
+        "Close the jar and keep it for 1 week in the fridge."
+      ]
+    },
+    "tomates-sechees-maison": {
+      "title": "Homemade sun-dried style tomatoes in olive oil",
+      "steps": [
+        "Wash the tomatoes, cut them in half lengthwise and remove the stem.",
+        "Place them cut side up on a baking tray, sprinkle with salt and oregano, then dry them in the oven at 100 °C for 5 to 6 hours, until wrinkled and supple but not crisp.",
+        "Let them cool completely.",
+        "Pack them into a clean jar and cover with olive oil, close and keep up to 2 weeks in a cool place, making sure the tomatoes stay submerged."
+      ]
+    },
+    "pesto-basilic-maison": {
+      "title": "Homemade basil pesto",
+      "steps": [
+        "Pick the basil leaves, peel the garlic and grate the Parmesan.",
+        "Blend or pound the basil, garlic, pine nuts and salt, adding the olive oil little by little and without overheating the mixture.",
+        "Stir in the Parmesan, taste and adjust the seasoning.",
+        "Spoon into a clean jar, cover with a thin layer of olive oil and keep for 5 days in the fridge."
+      ]
+    },
+    "choucroute-crue-maison": {
+      "title": "Homemade raw sauerkraut, naturally fermented",
+      "steps": [
+        "Remove the damaged leaves and the core of the cabbage, then slice it very finely and weigh it.",
+        "Mix it with the salt (2% of the cabbage weight) and the caraway, then knead by hand for 10 minutes until it releases plenty of juice.",
+        "Pack the cabbage firmly into a large clean jar, pressing to push out the air so the juice fully covers it, then weigh it down with a clean weight.",
+        "Close without tightening and let ferment for 3 to 4 weeks at room temperature, away from light, opening now and then to release the gas and keeping the cabbage under the juice.",
+        "Taste, then close and keep in the fridge, where the sauerkraut lasts several months."
+      ]
+    },
+    "cornichons-maison-au-vinaigre": {
+      "title": "Homemade gherkins in vinegar with dill",
+      "steps": [
+        "Rub the gherkins to remove the fuzz, trim the ends, then toss them with the salt and leave to draw out water for 12 hours in a cool place.",
+        "Rinse, drain and dry them thoroughly.",
+        "Divide them among sterilised jars with the dill, peeled garlic, sliced shallot, mustard seeds and pepper, then bring the vinegar to the boil with 25 cl water and pour it boiling over the gherkins.",
+        "Seal the jars immediately, sterilise them for 10 minutes in boiling water, then let them cool.",
+        "Wait 3 weeks before eating, then keep in the fridge once opened."
+      ]
     }
   },
   "ingredients": {
@@ -4965,6 +5608,24 @@
     "pain-hot-dog": "Hot dog buns",
     "graines-basilic": "Basil seeds",
     "yerba-mate": "Yerba mate",
-    "rooibos": "Rooibos tea"
+    "rooibos": "Rooibos tea",
+    "presure": "Rennet",
+    "acide-citrique": "Citric acid",
+    "lait-chevre": "Goat milk",
+    "grains-kefir": "Milk kefir grains",
+    "soja-sec": "Dried yellow soybeans",
+    "nigari": "Nigari (magnesium chloride)",
+    "gluten-ble": "Vital wheat gluten",
+    "ferment-tempeh": "Tempeh starter",
+    "koji": "Rice koji",
+    "os-veau": "Veal bones",
+    "clou-girofle": "Cloves",
+    "foie-gras-cru": "Raw duck foie gras",
+    "foie-volaille": "Chicken livers",
+    "boyau-porc": "Hog casing (for sausages)",
+    "boyau-mouton": "Sheep casing (for merguez)",
+    "cornichon-frais": "Pickling cucumbers",
+    "levain": "Sourdough starter",
+    "psyllium": "Psyllium husk powder"
   }
 }

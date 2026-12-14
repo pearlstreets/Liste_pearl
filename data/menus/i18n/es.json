@@ -4516,6 +4516,649 @@
         "Calentar el aceite, echar bolitas de masa con ayuda de dos cucharas y freírlas 4 minutos dándoles la vuelta.",
         "Escurrir los buñuelos sobre papel absorbente y servirlos templados."
       ]
+    },
+    "fromage-frais-ail-fines-herbes-maison": {
+      "title": "Queso fresco casero con ajo y finas hierbas",
+      "steps": [
+        "Verter el queso fresco batido en un paño limpio colocado sobre un colador y escurrirlo 12 horas en la nevera, hasta obtener una textura espesa y untable.",
+        "Picar muy fino el ajo, el cebollino y el perejil.",
+        "Mezclar el queso escurrido con el ajo, las hierbas, la sal y la pimienta.",
+        "Dejar reposar 2 horas en la nevera para que se desarrollen los aromas y conservar después en un recipiente cerrado."
+      ]
+    },
+    "mozzarella-maison-30-minutes": {
+      "title": "Mozzarella casera en 30 minutos",
+      "steps": [
+        "Disolver el ácido cítrico en 100 ml de agua fría, verterlo en 2 litros de leche entera fría (no UHT) y calentar suavemente hasta 32 °C, removiendo.",
+        "Retirar del fuego, añadir el cuajo diluido en 50 ml de agua fría, remover 30 segundos, tapar y dejar reposar 20 minutos, hasta que la cuajada esté firme.",
+        "Cortar la cuajada en cubos de 2 cm, calentarla a 40 °C durante 5 minutos removiendo con suavidad y escurrirla en un colador, presionando ligeramente.",
+        "Calentar agua con la sal a 80 °C, sumergir la cuajada en pequeñas porciones y estirarla con una cuchara o con guantes limpios hasta obtener una masa lisa y brillante.",
+        "Formar bolas, sumergirlas 10 minutos en agua con hielo y conservarlas en la nevera en un poco de agua salada."
+      ]
+    },
+    "ricotta-maison": {
+      "title": "Ricotta casera",
+      "steps": [
+        "Calentar la leche, la nata y la sal en una cacerola de fondo grueso hasta 85 °C, removiendo de vez en cuando para que la leche no se pegue.",
+        "Retirar del fuego, añadir el vinagre, remover una sola vez con suavidad y dejar reposar 10 minutos sin tocar: se forman copos en la superficie.",
+        "Recoger los copos con una espumadera y colocarlos en un colador forrado con un paño limpio; escurrir 20 minutos según la firmeza deseada.",
+        "Dejar enfriar y conservar en la nevera en un recipiente cerrado."
+      ]
+    },
+    "paneer-maison": {
+      "title": "Paneer casero",
+      "steps": [
+        "Llevar la leche entera a ebullición suave en una cacerola grande, removiendo a menudo para que no se pegue.",
+        "Retirar del fuego, añadir poco a poco el zumo de los limones y remover con suavidad hasta que la cuajada se separe del suero, que debe quedar claro.",
+        "Verter en un colador forrado con un paño limpio, aclarar rápidamente con agua fría para quitar la acidez, cerrar el paño y escurrir el líquido apretando.",
+        "Prensar el paquete bajo un peso de 1 a 2 kg durante 1 hora y cortar el paneer en cubos."
+      ]
+    },
+    "fromage-blanc-maison": {
+      "title": "Queso fresco batido casero",
+      "steps": [
+        "Calentar la leche entera a 30 °C removiendo, retirar del fuego, añadir el yogur natural y mezclar bien para repartir los fermentos.",
+        "Añadir el cuajo diluido en una cucharada de agua fría, remover con suavidad 20 segundos y tapar.",
+        "Dejar cuajar unas 15 horas a temperatura ambiente, hacia 22 °C, sin mover ni remover, hasta que la cuajada esté firme y se despegue de los bordes.",
+        "Pasar la cuajada con un cucharón a un colador forrado con un paño limpio y escurrir 2 horas en la nevera, según la textura deseada; conservar después en un tarro cerrado."
+      ]
+    },
+    "poitrine-salee-maison-bacon-lardons": {
+      "title": "Panceta salada casera para bacon y lardones, sin nitritos",
+      "steps": [
+        "Mezclar la sal, el azúcar, la pimienta, el tomillo y el laurel desmenuzado.",
+        "Frotar la panceta de cerdo por todas las caras con esta mezcla, ponerla en una bolsa o en un recipiente tapado y dejarla 7 días en la nevera, dándole la vuelta y vaciando el líquido cada día.",
+        "Enjuagarla con agua fría, secarla bien y dejarla secar 24 horas en la nevera, sin tapar, sobre una rejilla.",
+        "Cortarla en lonchas finas para obtener bacon, o en tacos para hacer lardones.",
+        "Cocinar antes de comer: sin nitritos, el color queda pálido. Conservar 10 días en la nevera o congelar en porciones."
+      ]
+    },
+    "saucisses-porc-maison": {
+      "title": "Salchichas de cerdo caseras embutidas en tripa",
+      "steps": [
+        "Cortar en dados la aguja y la panceta de cerdo, dejarlas 30 minutos en el congelador para que estén muy frías y picarlas con una placa mediana.",
+        "Mezclar la carne picada con la sal, la pimienta, la nuez moscada y el ajo pelado y machacado, amasando a mano hasta que la farsa quede homogénea y pegajosa.",
+        "Dejar reposar 1 hora en la nevera y probar una bolita de farsa frita en la sartén para rectificar la sazón.",
+        "Enjuagar la tripa de cerdo con agua fría, ponerla en la boquilla de la embutidora, rellenar sin apretar demasiado y torcer cada 12 cm para formar las salchichas.",
+        "Pinchar las burbujas de aire con una aguja, conservar 3 días en la nevera o congelar, y cocinar hasta que alcancen 70 °C en el centro antes de servir."
+      ]
+    },
+    "merguez-maison": {
+      "title": "Merguez caseras de cordero y harissa",
+      "steps": [
+        "Cortar en dados la paletilla de cordero y la carne de ternera para guisar, dejarlas 30 minutos en el congelador y picarlas con una placa mediana.",
+        "Machacar las semillas de cilantro y mezclarlas con la carne junto con la harissa, el comino, el pimentón, el ajo pelado y machacado y la sal, amasando hasta obtener una farsa homogénea; dejar reposar 1 hora en la nevera.",
+        "Enjuagar la tripa de cordero con agua fría, ponerla en la boquilla de la embutidora, rellenar sin apretar demasiado y torcer cada 12 cm para formar las merguez.",
+        "Pinchar las burbujas de aire y conservar 3 días en la nevera o congelar.",
+        "Cocinar en sartén o a la barbacoa de 10 a 12 minutos, dándoles la vuelta, hasta que estén hechas por dentro (70 °C)."
+      ]
+    },
+    "steak-hache-maison": {
+      "title": "Hamburguesas de ternera caseras",
+      "steps": [
+        "Cortar la carne de ternera para guisar en dados bien fríos y picarla con una placa mediana, sin triturarla para que conserve textura.",
+        "Añadir la sal y mezclar con la punta de los dedos, sin trabajar demasiado la carne.",
+        "Formar 4 hamburguesas de unos 2 cm de grosor y dejarlas 15 minutos en la nevera para que se mantengan compactas.",
+        "Echar la pimienta justo antes de cocinar y cocinar en una sartén muy caliente de 3 a 4 minutos por cada lado, hasta que estén hechas por dentro (70 °C)."
+      ]
+    },
+    "foie-gras-mi-cuit-maison": {
+      "title": "Foie gras mi-cuit casero en terrina",
+      "steps": [
+        "Sacar el foie gras 1 hora antes para atemperarlo y separar con cuidado los dos lóbulos.",
+        "Retirar las venas separándolas con la punta de un cuchillo y sazonar con la sal, la pimienta y el azúcar.",
+        "Apretar los lóbulos en una terrina, presionando bien para evitar bolsas de aire.",
+        "Cocer al baño maría en el horno a 100 °C de 30 a 40 minutos, hasta alcanzar 55 °C en el centro, medidos con una sonda.",
+        "Dejar enfriar, prensar ligeramente, tapar y dejar reposar 2 días en la nevera antes de servir."
+      ]
+    },
+    "terrine-campagne-maison": {
+      "title": "Terrina de campo casera",
+      "steps": [
+        "Picar grueso la paleta, la panceta y los higadillos de ave con la cebolla y el ajo, y mezclar con el huevo, la sal, la pimienta, la nuez moscada y el tomillo.",
+        "Apretar la mezcla en un molde de terrina, colocar el laurel encima y tapar.",
+        "Cocer al baño maría en el horno a 160 °C durante 1 hora y 30 minutos, hasta que el centro alcance 72 °C.",
+        "Dejar enfriar, prensar con un peso ligero y reservar 24 horas en la nevera antes de servir."
+      ]
+    },
+    "pate-a-pizza-maison": {
+      "title": "Masa de pizza casera",
+      "steps": [
+        "Mezclar la harina, la levadura, la sal y el azúcar, y añadir 300 ml de agua tibia y el aceite de oliva.",
+        "Amasar 10 minutos hasta obtener una masa lisa, suave y elástica.",
+        "Dejar reposar tapada 1 hora a temperatura ambiente, hasta que la masa doble su volumen.",
+        "Desgasificar la masa, dividirla en 3 bolas y extenderla fina según la receta."
+      ]
+    },
+    "pate-brisee-maison": {
+      "title": "Masa quebrada casera",
+      "steps": [
+        "Arenar con la punta de los dedos la harina, la sal y la mantequilla fría en dados, hasta obtener una textura de arena.",
+        "Añadir el huevo y 2 cucharadas de agua fría, y frasear la masa una o dos veces sin trabajarla demasiado.",
+        "Formar una bola, envolverla en film y dejarla reposar 30 minutos en la nevera.",
+        "Extender la masa sobre una superficie enharinada con el grosor deseado según la receta."
+      ]
+    },
+    "pate-sablee-maison": {
+      "title": "Masa sablé casera",
+      "steps": [
+        "Arenar con la punta de los dedos la harina, la sal y la mantequilla fría en dados, y añadir el azúcar glas.",
+        "Incorporar el huevo y mezclar solo lo justo para formar una masa, sin trabajarla.",
+        "Aplanar la masa en forma de disco, envolverla en film y dejarla reposar 1 hora en la nevera.",
+        "Extender la masa a 3 mm, forrar un molde y hornear en blanco 20 minutos a 180 °C."
+      ]
+    },
+    "pate-sucree-maison": {
+      "title": "Masa dulce casera para tartas",
+      "steps": [
+        "Batir la mantequilla en pomada con el azúcar glas, la sal y la almendra molida hasta obtener una mezcla lisa y clara.",
+        "Añadir el huevo y luego la harina de una sola vez, y mezclar solo lo justo para formar una masa.",
+        "Aplanar la masa en forma de disco, envolverla en film y dejarla reposar 1 hora en la nevera.",
+        "Extender la masa a 3 mm, forrar un molde y hornear en blanco 20 minutos a 180 °C."
+      ]
+    },
+    "pate-a-beignets-maison": {
+      "title": "Masa de buñuelos casera",
+      "steps": [
+        "Mezclar la harina, la levadura química, el azúcar y la sal, hacer un hueco, cascar los huevos y diluir con la leche hasta obtener una masa lisa y sin grumos.",
+        "Dejar reposar la masa 30 minutos a temperatura ambiente.",
+        "Calentar el aceite de girasol a 170 °C en una cazuela honda.",
+        "Echar cucharadas de masa, o trozos de fruta rebozados, y freírlos 3 minutos dándoles la vuelta; escurrir sobre papel absorbente."
+      ]
+    },
+    "pate-a-raviolis-maison": {
+      "title": "Masa de raviolis casera",
+      "steps": [
+        "Mezclar la harina y la sal, añadir los huevos y el aceite de oliva y amasar 10 minutos hasta obtener una masa firme y lisa.",
+        "Envolver la masa en film y dejarla reposar 30 minutos a temperatura ambiente.",
+        "Extender la masa muy fina, a 1 mm, con el rodillo o la máquina, enharinando ligeramente.",
+        "Cortar cuadrados o círculos según el relleno y mantener la masa bajo un paño húmedo hasta rellenar."
+      ]
+    },
+    "pates-lasagne-maison": {
+      "title": "Láminas de lasaña caseras",
+      "steps": [
+        "Hacer un volcán con la harina y la sal, cascar en el centro los huevos, mezclar y amasar 10 minutos hasta obtener una masa lisa.",
+        "Envolver la masa en film y dejarla reposar 30 minutos a temperatura ambiente.",
+        "Extender la masa en láminas grandes y finas, de 1 a 2 mm, enharinando ligeramente, y cortarlas en rectángulos de unos 10 por 20 cm.",
+        "Dejar secar las láminas 15 minutos sobre un paño enharinado y sumergirlas 2 minutos en agua hirviendo antes de montar la lasaña."
+      ]
+    },
+    "pates-fraiches-oeufs-maison": {
+      "title": "Pasta fresca al huevo casera, tagliatelle",
+      "steps": [
+        "Amasar la harina, los huevos y la sal durante 10 minutos hasta obtener una masa firme y lisa.",
+        "Envolver la masa en film y dejarla reposar 30 minutos a temperatura ambiente.",
+        "Laminar la masa pasándola varias veces por la máquina, reduciendo el grosor en cada pasada hasta 1 mm y enharinando ligeramente.",
+        "Enrollar cada lámina enharinada sobre sí misma y cortarla en tiras de 6 mm para obtener tagliatelle.",
+        "Colocar los tagliatelle en nidos sobre un paño enharinado, dejarlos secar 30 minutos y cocerlos 2 o 3 minutos en una olla grande con agua hirviendo con sal."
+      ]
+    },
+    "gnocchi-pommes-de-terre-maison": {
+      "title": "Ñoquis de patata caseros",
+      "steps": [
+        "Cocer las patatas enteras con su piel durante unos 35 minutos en agua hirviendo, hasta que estén tiernas.",
+        "Pelarlas aún calientes, pasarlas por el pasapurés, dejar templar 10 minutos y añadir la harina, el huevo y la mitad de la sal; mezclar rápidamente hasta obtener una masa suave.",
+        "Formar churros de masa de 2 cm de diámetro, cortarlos en trozos de 2 cm y marcarlos ligeramente con un tenedor.",
+        "Escalfar los ñoquis por tandas en una olla grande con agua hirviendo y el resto de la sal, y retirarlos en cuanto suban a la superficie, tras unos 2 o 3 minutos."
+      ]
+    },
+    "pate-a-gyoza-maison": {
+      "title": "Masa de gyoza casera",
+      "steps": [
+        "Mezclar la harina y la sal, verter 150 ml de agua caliente y amasar 8 minutos hasta obtener una masa lisa y flexible.",
+        "Tapar la masa y dejarla reposar 30 minutos.",
+        "Dividir la masa en 24 bolitas y estirarlas en discos muy finos de 8 cm de diámetro sobre una superficie enharinada.",
+        "Rellenar y doblar los discos enseguida, o apilarlos enharinados bajo film y guardarlos en la nevera."
+      ]
+    },
+    "feuilles-brick-maison": {
+      "title": "Hojas de brick caseras",
+      "steps": [
+        "Batir la harina, la maicena, la sal, el aceite de oliva y 300 ml de agua hasta obtener una masa líquida y sin grumos.",
+        "Dejar reposar la masa 30 minutos a temperatura ambiente.",
+        "Llevar a ebullición suave una cazuela de agua y colocar encima una sartén antiadherente boca abajo. Extender la masa con un pincel en una capa muy fina sobre el fondo, cocer 30 segundos hasta que los bordes se despeguen y retirar la hoja sin darle la vuelta.",
+        "Apilar las hojas separándolas con papel de horno, envolverlas en film y guardarlas en la nevera."
+      ]
+    },
+    "pate-filo-maison": {
+      "title": "Masa filo casera",
+      "steps": [
+        "Mezclar la harina y la sal, añadir el aceite de oliva, el vinagre y 150 ml de agua templada, y amasar 10 minutos hasta obtener una masa lisa y elástica.",
+        "Formar una bola, untarla ligeramente con aceite, envolverla en film y dejarla reposar 1 hora.",
+        "Dividir la masa en 12 porciones, extenderlas con el rodillo sobre una superficie enharinada y estirarlas con cuidado a mano sobre un paño enharinado hasta que sean casi transparentes.",
+        "Usar las hojas enseguida, o apilarlas enharinadas bajo un paño húmedo para que no se sequen."
+      ]
+    },
+    "levain-naturel-maison": {
+      "title": "Masa madre natural casera",
+      "steps": [
+        "Día 1: mezclar 50 g de harina integral con 50 ml de agua sin cloro en un tarro grande y limpio, tapar sin cerrar y dejar reposar 24 horas a 24-26 °C. Para un arranque más activo, sustituir el primer día la mitad de la harina integral por harina de centeno.",
+        "Días 2 a 7: cada día, desechar la mitad de la mezcla, añadir 50 g de harina integral y 50 ml de agua, mezclar y tapar de nuevo.",
+        "La masa madre está lista cuando duplica su volumen entre 4 y 8 horas después de alimentarla, con muchas burbujas y un olor ácido agradable. Si aparece moho en la superficie o huele a rancio, tirarla y empezar de nuevo.",
+        "Guardar la masa madre en la nevera en un tarro cerrado sin apretar y alimentarla una vez por semana."
+      ]
+    },
+    "pain-au-levain-maison": {
+      "title": "Pan de masa madre casero en cocotte",
+      "steps": [
+        "Hacer la autólisis: mezclar la harina con 350 ml de agua hasta que no quede harina seca y dejar reposar 30 minutos.",
+        "Añadir la masa madre activa y la sal y amasar unos 5 minutos para integrarlas.",
+        "Dejar fermentar 4 a 5 horas a temperatura ambiente (primera fermentación), haciendo 4 pliegues espaciados 30 minutos: estirar la masa y doblarla sobre sí misma.",
+        "Formar una bola, colocarla en un cesto enharinado, cubrir con film y dejar reposar 12 horas en la nevera (segunda fermentación).",
+        "Poner una cocotte con su tapa en el horno y precalentar 30 minutos a 250 °C.",
+        "Volcar la masa en la cocotte muy caliente, hacer cortes en la superficie, tapar y hornear 20 minutos; después quitar la tapa y seguir 25 minutos a 230 °C hasta que la corteza esté bien dorada."
+      ]
+    },
+    "pains-hot-dog-maison": {
+      "title": "Panes de hot dog caseros",
+      "steps": [
+        "Templar la leche, disolver en ella la levadura y el azúcar y dejar reposar 10 minutos hasta que haga espuma.",
+        "Añadir la harina, la sal, el huevo batido y la mantequilla blanda, y amasar 10 minutos hasta obtener una masa flexible que ya no se pegue.",
+        "Tapar y dejar leudar 1 hora, hasta que la masa doble su volumen.",
+        "Desgasificar la masa, dividirla en 8 porciones, dar a cada una forma alargada de 15 cm, colocarlas en una bandeja y dejar leudar 30 minutos.",
+        "Pincelar con leche y hornear 15 minutos a 190 °C hasta que estén dorados; dejar enfriar sobre una rejilla."
+      ]
+    },
+    "pain-sans-gluten-maison": {
+      "title": "Pan sin gluten casero",
+      "steps": [
+        "En un bol, mezclar la harina de arroz, la fécula de tapioca, el psyllium, la levadura, el azúcar y la sal.",
+        "Añadir el aceite de oliva y 400 ml de agua templada, mezclar 3 minutos hasta obtener una masa espesa y pegajosa y dejar reposar 10 minutos para que el psyllium se hinche.",
+        "Verter la masa en un molde de cake engrasado, alisar con una espátula mojada y dejar leudar 1 hora tapada, hasta que crezca un tercio.",
+        "Hornear 45 minutos a 200 °C y dejar enfriar por completo sobre una rejilla antes de cortar."
+      ]
+    },
+    "english-muffins-maison": {
+      "title": "English muffins caseros",
+      "steps": [
+        "Templar la leche con la mantequilla hasta que esta se derrita, disolver en ella la levadura y el azúcar y dejar reposar 10 minutos hasta que haga espuma.",
+        "Añadir la harina y la sal, amasar 8 minutos, tapar y dejar leudar 1 hora hasta que la masa doble su volumen.",
+        "Estirar la masa hasta 2 cm de grosor, cortar 8 círculos de 8 cm, pasarlos por la polenta y dejar leudar 30 minutos.",
+        "Cocer los muffins en una sartén seca a fuego suave, unos 5 minutos por cada lado, hasta que estén dorados.",
+        "Terminar la cocción 8 minutos en el horno a 180 °C para que el interior quede bien hecho, y abrir con un tenedor y tostar antes de servir."
+      ]
+    },
+    "chapelure-maison": {
+      "title": "Pan rallado casero de baguette del día anterior",
+      "steps": [
+        "Cortar las baguettes duras en rebanadas finas y extenderlas en una bandeja.",
+        "Secar las rebanadas 40 minutos en el horno a 120 °C, dándoles la vuelta a mitad de tiempo, hasta que estén duras y quebradizas sin haberse dorado.",
+        "Dejar enfriar por completo, triturar finamente a pulsos y salar ligeramente.",
+        "Guardar el pan rallado en un tarro hermético, bien seco y protegido de la humedad."
+      ]
+    },
+    "feta-maison-en-saumure": {
+      "title": "Feta casero en salmuera",
+      "steps": [
+        "Calentar la leche a 32 °C removiendo, retirar del fuego, añadir el yogur natural, mezclar y dejar reposar 30 minutos para que se desarrollen los fermentos.",
+        "Añadir el cuajo diluido en 50 ml de agua fría, remover 30 segundos, tapar y dejar cuajar 1 hora, hasta que la cuajada se rompa limpiamente.",
+        "Cortar la cuajada en cubos de 2 cm, dejar reposar 10 minutos y verterla con cuidado en un colador forrado con un paño limpio; escurrir 6 horas, dándole la vuelta una vez.",
+        "Cortar el queso en cubos grandes, salar todas las caras con 20 g de sal y dejar reposar 12 horas en la nevera.",
+        "Disolver 60 g de sal en 600 ml de agua, sumergir los cubos en un tarro limpio con la salmuera y dejar madurar 3 días en la nevera antes de comer."
+      ]
+    },
+    "halloumi-maison": {
+      "title": "Halloumi casero",
+      "steps": [
+        "Calentar la leche a 32 °C, retirar del fuego, añadir el cuajo diluido en 50 ml de agua fría, remover 30 segundos, tapar y dejar cuajar 45 minutos, hasta que la cuajada esté firme.",
+        "Cortar la cuajada en cubos de 1 cm, calentarla a 40 °C durante 15 minutos removiendo con suavidad y escurrirla sobre una cacerola para guardar el suero.",
+        "Prensar la cuajada en un colador forrado con un paño limpio bajo un peso durante 45 minutos y cortarla en bloques.",
+        "Calentar el suero reservado a 90 °C y escalfar los bloques unos 20 minutos, hasta que suban a la superficie y estén firmes.",
+        "Escurrir los bloques, frotarlos con la sal y, si se desea, espolvorear con menta picada antes de doblarlos o dejarlos tal cual; conservar en la nevera."
+      ]
+    },
+    "cream-cheese-maison": {
+      "title": "Queso crema casero",
+      "steps": [
+        "Calentar la leche, la nata y la sal en una cacerola hasta 85 °C, removiendo de vez en cuando.",
+        "Retirar del fuego, añadir el zumo de los limones, remover con suavidad y dejar reposar 10 minutos: la cuajada se separa del suero.",
+        "Verter en un colador forrado con un paño limpio y escurrir 3 horas en la nevera, hasta obtener una masa espesa.",
+        "Triturar la cuajada escurrida 1 minuto, añadiendo un poco de suero si hace falta, hasta lograr una textura lisa y cremosa; conservar en un tarro cerrado."
+      ]
+    },
+    "mascarpone-maison": {
+      "title": "Mascarpone casero",
+      "steps": [
+        "Verter la nata en una cacerola colocada sobre un baño maría a fuego suave y calentarla 10 minutos hasta 85 °C, removiendo, hasta que cubra la cuchara.",
+        "Añadir el zumo de medio limón, remover y continuar 5 minutos a 85 °C: la nata espesa claramente.",
+        "Retirar del fuego, dejar templar y verter en un colador forrado con un paño limpio colocado sobre un bol.",
+        "Tapar y escurrir 12 horas en la nevera; después mezclar suavemente el mascarpone y conservarlo en un tarro cerrado."
+      ]
+    },
+    "chevre-frais-maison": {
+      "title": "Queso fresco de cabra casero",
+      "steps": [
+        "Calentar la leche de cabra a 25 °C removiendo, retirar del fuego, añadir el yogur natural y después el cuajo diluido en una cucharada de agua fría; remover con suavidad 20 segundos.",
+        "Tapar y dejar cuajar unas 18 horas a 22 °C, sin mover, hasta que la cuajada esté firme y cubierta por un poco de suero.",
+        "Pasar la cuajada con un cucharón a moldes para queso colocados sobre una rejilla y escurrir 12 horas en la nevera.",
+        "Desmoldar los quesos, salar la superficie con la sal fina y conservarlos en la nevera."
+      ]
+    },
+    "burrata-maison": {
+      "title": "Burrata casera con stracciatella",
+      "steps": [
+        "Verter la leche fría en una olla grande, añadir el ácido cítrico diluido en 100 ml de agua fría y calentar a 32 °C removiendo con suavidad.",
+        "Retirar del fuego, añadir el cuajo diluido en 50 ml de agua fría, remover 10 segundos, tapar y dejar reposar 10 minutos hasta que la cuajada esté firme.",
+        "Cortar la cuajada en cubos, calentarla a 40 °C removiendo con suavidad durante 5 minutos, sacarla con una espumadera y escurrirla unos minutos.",
+        "Sumergir la cuajada en agua muy caliente (80 °C) con 1 cucharadita de sal y trabajarla con dos cucharas hasta que quede lisa, brillante y elástica.",
+        "Reservar un tercio de la mozzarella, deshilacharlo finamente y mezclarlo con la nata y una pizca de sal para obtener la stracciatella.",
+        "Estirar el resto en 4 discos, rellenarlos con la stracciatella, cerrar pellizcando los bordes para formar 4 burratas y conservarlas en frío, consumiéndolas en 2 días."
+      ]
+    },
+    "yaourt-nature-maison": {
+      "title": "Yogur natural casero",
+      "steps": [
+        "Calentar la leche a 85 °C durante 5 minutos removiendo y dejarla enfriar hasta 42-45 °C.",
+        "Diluir el yogur natural en un poco de leche tibia, verterlo en el resto de la leche y mezclar con suavidad.",
+        "Repartir en tarros limpios, tapar y dejar reposar 8 horas a 42-45 °C, en una yogurtera o en el horno apagado con la luz encendida, sin mover los tarros.",
+        "Cerrar los tarros y refrigerar al menos 4 horas antes de comer, guardando un tarro como fermento para la próxima vez."
+      ]
+    },
+    "yaourt-grec-maison": {
+      "title": "Yogur griego casero bien espeso",
+      "steps": [
+        "Calentar la leche a 85 °C durante 5 minutos removiendo y dejarla enfriar hasta 42-45 °C.",
+        "Diluir el yogur en un poco de leche tibia, verterlo en el resto de la leche y mezclar con suavidad.",
+        "Verter en un recipiente grande y limpio, tapar y dejar reposar 8 horas a 42-45 °C, en una yogurtera o en el horno apagado con la luz encendida.",
+        "Verter el yogur en un colador forrado con un paño limpio sobre un cuenco y dejar escurrir 3 horas en la nevera, hasta que quede espeso.",
+        "Batir brevemente el yogur escurrido para alisarlo, repartirlo en tarros y conservarlo en frío."
+      ]
+    },
+    "skyr-maison": {
+      "title": "Skyr casero",
+      "steps": [
+        "Calentar la leche desnatada a 90 °C durante 10 minutos removiendo a menudo y dejarla enfriar hasta 40 °C.",
+        "Diluir el skyr en un poco de leche tibia, añadirlo al resto de la leche con unas gotas de cuajo diluidas en una cucharada de agua fría y mezclar con suavidad.",
+        "Tapar y dejar reposar 10 horas a 40 °C, en el horno apagado con la luz encendida o en una yogurtera, hasta que la leche cuaje firmemente.",
+        "Enfriar 2 horas en la nevera, verter en un colador forrado con un paño limpio sobre un cuenco y dejar escurrir 6 horas en frío.",
+        "Batir el skyr escurrido hasta alisarlo, repartirlo en tarros y conservarlo en frío, reservando 100 g como fermento para la próxima vez."
+      ]
+    },
+    "kefir-de-lait-maison": {
+      "title": "Kéfir de leche casero",
+      "steps": [
+        "Poner los gránulos de kéfir en un tarro grande de cristal limpio y verter la leche a temperatura ambiente.",
+        "Cubrir con un paño limpio o con una tapa sin apretar y dejar fermentar 24 horas a temperatura ambiente (20-25 °C), lejos de la luz directa.",
+        "Remover con una cuchara de madera y filtrar con un colador de plástico sobre un cuenco para recuperar los gránulos.",
+        "Guardar el kéfir en la nevera y volver a poner los gránulos en leche fresca para la siguiente tanda."
+      ]
+    },
+    "beurre-maison": {
+      "title": "Mantequilla casera con nata montada",
+      "steps": [
+        "Verter la nata entera muy fría en el bol de la batidora, sin llenarlo más de la mitad.",
+        "Batir a velocidad media: la nata pasa a nata montada, luego se granula y por fin se separa en granos de mantequilla amarilla y suero de mantequilla líquido (unos 10 minutos).",
+        "Colar y recoger el suero de mantequilla, que se puede guardar para cocinar.",
+        "Lavar la mantequilla con agua helada amasándola con una espátula hasta que el agua salga clara, para eliminar todo el suero y que se conserve mejor.",
+        "Añadir si se desea una pizca de sal, amasar, dar forma de bloque, envolver en papel de horno y conservar en frío."
+      ]
+    },
+    "creme-fraiche-maison": {
+      "title": "Crème fraîche casera espesa",
+      "steps": [
+        "Calentar suavemente la nata entera a 30-35 °C (apenas tibia) en un cazo, sin dejar que hierva.",
+        "Retirar del fuego, añadir el yogur, mezclar con suavidad y verter en un tarro limpio.",
+        "Cubrir con un paño limpio y dejar espesar 24 horas a temperatura ambiente (20-25 °C), hasta que la nata esté espesa y ligeramente ácida.",
+        "Remover, cerrar el tarro y refrigerar al menos 6 horas, ya que la nata sigue espesando en frío."
+      ]
+    },
+    "ghee-maison": {
+      "title": "Ghee casero",
+      "steps": [
+        "Cortar la mantequilla en trozos y derretirla a fuego muy suave en un cazo de fondo grueso. Añadir, si se desea, unas semillas de fenogreco para aromatizar.",
+        "Cocer a fuego lento 20 a 25 minutos sin remover: la espuma sube a la superficie, luego se forma un sedimento blanco en el fondo y el líquido se vuelve dorado y huele a avellana.",
+        "Retirar del fuego en cuanto el sedimento se dore ligeramente, dejar reposar 5 minutos y quitar la espuma de la superficie.",
+        "Filtrar el ghee tibio con un paño fino o un filtro de café en un tarro limpio y seco, y dejar enfriar antes de cerrar."
+      ]
+    },
+    "lait-amande-maison": {
+      "title": "Leche de almendras casera",
+      "steps": [
+        "Remojar las almendras en agua fría de 8 a 12 horas (toda la noche), y luego escurrirlas y enjuagarlas.",
+        "Triturar las almendras con 1 litro de agua fría durante 2 minutos (con el dátil sin hueso si se quiere una leche ligeramente dulce, opcional), hasta obtener un líquido blanco y liso.",
+        "Filtrar con un paño fino o una bolsa para leche vegetal, presionando bien para extraer toda la leche.",
+        "Verter en una botella limpia y guardar en la nevera hasta 3 días, agitando antes de servir."
+      ]
+    },
+    "lait-avoine-maison": {
+      "title": "Leche de avena casera",
+      "steps": [
+        "Poner 100 g de copos de avena y una pizca de sal en una batidora con 1 litro de agua muy fría.",
+        "Triturar solo de 20 a 30 segundos, sin más, para que la leche no quede viscosa.",
+        "Filtrar con un paño fino o una bolsa para leche vegetal, sin presionar, dejando que escurra.",
+        "Verter en una botella limpia, refrigerar y agitar antes de servir; se conserva 3 días."
+      ]
+    },
+    "lait-coco-maison": {
+      "title": "Leche de coco casera en 10 minutos",
+      "steps": [
+        "Verter 500 ml de agua caliente, sin que hierva, sobre el coco rallado con una pizca de sal y dejar reposar 10 minutos.",
+        "Triturar 2 minutos a máxima potencia hasta obtener un líquido blanco y espeso.",
+        "Colar con un paño limpio o un colador fino, presionando bien para extraer toda la leche.",
+        "Verter en una botella limpia, conservar en la nevera y agitar antes de cada uso."
+      ]
+    },
+    "tofu-maison": {
+      "title": "Tofu casero a partir de soja seca",
+      "steps": [
+        "Remojar 250 g de soja seca durante 12 horas en abundante agua fría, luego escurrir y enjuagar.",
+        "Triturar la soja con 1,2 litros de agua fresca, verter en una cacerola, llevar a ebullición removiendo y cocer 15 minutos a fuego lento, espumando.",
+        "Colar con un paño apretando fuerte para obtener la leche de soja y dejar que baje hasta unos 80 °C.",
+        "Disolver 5 g de nigari en 100 ml de agua caliente, verter en tres veces sobre la leche removiendo con suavidad, tapar y dejar cuajar 15 minutos.",
+        "Verter la cuajada en un molde forrado con un paño, prensar 20 minutos bajo un peso, desmoldar y conservar en agua fría en la nevera."
+      ]
+    },
+    "seitan-maison": {
+      "title": "Seitán casero con gluten de trigo",
+      "steps": [
+        "Mezclar 300 g de gluten de trigo con 250 ml de agua fría y 2 cucharadas de salsa de soja, amasar 5 minutos hasta obtener una masa elástica y dejar reposar 15 minutos.",
+        "Formar un rulo y cortarlo en trozos regulares.",
+        "Llevar a punto de hervor 1,5 litros de agua con la pastilla de caldo, el ajo machacado y 2 cucharadas de salsa de soja.",
+        "Sumergir el seitán en el caldo, cocer a fuego muy suave 45 minutos sin que hierva y dejar enfriar en el caldo antes de guardarlo."
+      ]
+    },
+    "tempeh-maison": {
+      "title": "Tempeh casero fermentado 36 horas",
+      "steps": [
+        "Remojar 300 g de soja seca durante 12 horas en agua fría, luego frotar los granos entre las manos para quitar las pieles, que suben a la superficie, y enjuagar.",
+        "Cocer la soja 30 minutos en agua a fuego suave con el vinagre, escurrir bien y dejar secar al aire hasta que los granos no estén nada húmedos.",
+        "Mezclar los granos tibios, hacia 35 °C, con el fermento de tempeh, llenar dos bolsas de congelación perforadas cada 2 cm y aplanar hasta 2 cm de grosor.",
+        "Dejar incubar de 24 a 36 horas a 30 °C, por ejemplo en un horno apagado con la luz encendida o en una yogurtera, hasta que un velo blanco denso una todos los granos.",
+        "Cocinar el tempeh en sartén o al vapor al menos 10 minutos antes de comerlo, nunca crudo, y conservarlo en la nevera."
+      ]
+    },
+    "miso-maison": {
+      "title": "Miso casero fermentado durante varios meses",
+      "steps": [
+        "Remojar 300 g de soja seca durante 12 horas en agua fría y escurrir.",
+        "Cocer la soja 3 horas tapada en agua a fuego suave (o 1 hora en olla a presión) hasta que se aplaste fácilmente entre dos dedos, escurrir y reservar 150 ml del agua de cocción.",
+        "Machacar la soja todavía tibia y mezclarla con el koji y 100 g de sal, añadiendo un poco de agua de cocción hasta obtener una pasta firme que se pueda formar en bola.",
+        "Apretar la pasta en un tarro limpio sacando el aire, espolvorear el resto de la sal por encima, cubrir con film en contacto con la superficie y cerrar.",
+        "Dejar fermentar de 6 a 12 meses en un lugar fresco y oscuro, retirando con una cuchara limpia el posible moho de la superficie, y conservar en la nevera una vez abierto."
+      ]
+    },
+    "bouillon-volaille-maison": {
+      "title": "Caldo de ave casero",
+      "steps": [
+        "Poner los muslos de pollo en una olla grande con 3 litros de agua fría y llevar lentamente a ebullición.",
+        "Espumar con cuidado las impurezas que suben a la superficie durante los primeros 10 minutos.",
+        "Añadir la zanahoria, la cebolla, el puerro y el apio cortados en trozos grandes, el laurel, el tomillo, la pimienta y la sal, y cocer 2 horas a fuego muy suave, medio tapado.",
+        "Colar el caldo con un colador fino, desgrasarlo, enfriarlo rápidamente y conservarlo en la nevera o el congelador."
+      ]
+    },
+    "bouillon-legumes-maison": {
+      "title": "Caldo de verduras casero",
+      "steps": [
+        "Lavar todas las verduras sin pelarlas a fondo y cortar la zanahoria, la cebolla, el puerro, el apio y el tomate en trozos grandes.",
+        "Poner las verduras en una olla grande con el perejil, el laurel, la pimienta, la sal y 2 litros de agua fría.",
+        "Llevar lentamente a ebullición, espumar y cocer 1 hora a fuego suave, medio tapado.",
+        "Colar el caldo, dejar enfriar y conservarlo en la nevera o el congelador."
+      ]
+    },
+    "fond-brun-veau-maison": {
+      "title": "Fondo oscuro de ternera casero",
+      "steps": [
+        "Extender los huesos de ternera en una fuente grande y asarlos 45 minutos en el horno a 230 °C, dándoles la vuelta, hasta que estén bien dorados.",
+        "Añadir la zanahoria y la cebolla cortadas en trozos grandes y el concentrado de tomate, y seguir asando 15 minutos.",
+        "Pasar todo a una olla grande, desglasar la fuente con un poco de agua caliente, cubrir con 4 litros de agua fría, añadir el tomillo y el laurel, llevar lentamente a un hervor suave y espumar, y cocer 6 horas a fuego muy suave.",
+        "Colar el fondo con un colador fino, dejarlo reposar para desgrasarlo y reducirlo aproximadamente 1 hora hasta obtener unos 1,5 litros de fondo brillante, y conservarlo en la nevera o el congelador."
+      ]
+    },
+    "pate-curry-rouge-maison": {
+      "title": "Pasta de curry rojo casera",
+      "steps": [
+        "Tostar en seco las semillas de cilantro y el comino en una sartén durante 2 minutos y molerlos finamente en el mortero.",
+        "Quitar la capa exterior dura de la hierba limón y picarla muy fina, pelar el ajo, la chalota y el jengibre, y quitar las semillas de las guindillas para una pasta menos picante.",
+        "Triturar todos los ingredientes con la ralladura y el zumo de la lima, el cilantro fresco, la sal y el aceite, añadiendo un poco de agua para obtener una pasta lisa, o machacarlos en el mortero.",
+        "Conservar la pasta en un tarro limpio bajo una capa de aceite en la nevera hasta 2 semanas, o congelarla en porciones pequeñas."
+      ]
+    },
+    "pate-curry-verte-maison": {
+      "title": "Pasta de curry verde casera",
+      "steps": [
+        "Tostar en seco las semillas de cilantro y el comino en una sartén durante 2 minutos y molerlos finamente en el mortero.",
+        "Quitar la capa exterior dura de la hierba limón y picarla muy fina, pelar el ajo, la chalota y el jengibre, y quitar las semillas de las guindillas verdes para una pasta menos picante.",
+        "Triturar todos los ingredientes con la ralladura y el zumo de la lima, el cilantro fresco, la albahaca, la sal y el aceite, añadiendo un poco de agua para obtener una pasta lisa y de un verde intenso, o machacarlos en el mortero.",
+        "Conservar la pasta en un tarro limpio bajo una capa de aceite en la nevera hasta 2 semanas, o congelarla en porciones pequeñas."
+      ]
+    },
+    "garam-masala-maison": {
+      "title": "Garam masala casero",
+      "steps": [
+        "Tostar en seco las semillas de cilantro, el comino, el cardamomo, los clavos y la pimienta en una sartén sin grasa, 3 minutos a fuego medio, removiendo, hasta que desprendan aroma.",
+        "Dejar enfriar las especias por completo.",
+        "Molerlas finamente en un molinillo de especias o en un mortero junto con la canela y la nuez moscada.",
+        "Guardar en un bote hermético, protegido de la luz, hasta 3 meses."
+      ]
+    },
+    "ras-el-hanout-maison": {
+      "title": "Ras el hanout casero, mezcla de especias del Magreb",
+      "steps": [
+        "Tostar en seco las semillas de cilantro, el comino, el cardamomo, los clavos y la pimienta en una sartén sin grasa, 3 minutos a fuego medio, removiendo.",
+        "Dejar enfriar y moler finamente en un molinillo de especias o en un mortero.",
+        "Mezclar el polvo obtenido con el jengibre, la cúrcuma, la canela, la nuez moscada y el pimentón.",
+        "Guardar en un bote hermético, protegido de la luz, hasta 3 meses."
+      ]
+    },
+    "beurre-cacahuete-maison": {
+      "title": "Crema de cacahuete casera, suave y cremosa",
+      "steps": [
+        "Extender los cacahuetes pelados en una bandeja y tostarlos 10 minutos en el horno a 160 °C; dejar templar.",
+        "Triturar entre 8 y 10 minutos en un robot potente, rascando las paredes de vez en cuando, hasta obtener una pasta lisa y brillante.",
+        "Añadir la sal y, si la pasta queda muy espesa, el aceite, y triturar 1 minuto más.",
+        "Verter en un bote limpio y conservar en la nevera hasta 1 mes."
+      ]
+    },
+    "pate-a-tartiner-noisette-maison": {
+      "title": "Crema de avellanas y chocolate casera",
+      "steps": [
+        "Tostar las avellanas 12 minutos en el horno a 150 °C y frotarlas en un paño limpio para quitarles la piel.",
+        "Triturar las avellanas entre 8 y 10 minutos, rascando de vez en cuando, hasta obtener una pasta lisa y brillante.",
+        "Fundir el chocolate negro al baño maría y dejarlo templar 5 minutos.",
+        "Añadir a la pasta de avellanas el chocolate fundido, el azúcar glas, el cacao, la leche en polvo y el aceite, y triturar 2 minutos hasta lograr una textura homogénea.",
+        "Verter en un bote limpio y conservar en la nevera hasta 2 semanas."
+      ]
+    },
+    "praline-noisettes-amandes-maison": {
+      "title": "Praliné casero de avellanas y almendras",
+      "steps": [
+        "Tostar las avellanas y las almendras 10 minutos en el horno a 160 °C.",
+        "Preparar un caramelo en seco: fundir el azúcar en un cazo de fondo grueso a fuego medio, sin agua y sin remover, de 8 a 10 minutos, hasta lograr un bonito color ámbar.",
+        "Verter enseguida el caramelo sobre los frutos secos extendidos en una bandeja forrada con papel de horno y dejar endurecer 30 minutos.",
+        "Romper en trozos y triturar de 10 a 15 minutos, rascando con regularidad, primero hasta obtener polvo y después una pasta lisa y brillante.",
+        "Verter en un bote limpio y conservar a temperatura ambiente hasta 1 mes."
+      ]
+    },
+    "sucre-vanille-maison": {
+      "title": "Azúcar avainillado casero en bote",
+      "steps": [
+        "Abrir las vainas de vainilla a lo largo y raspar las semillas con la punta de un cuchillo.",
+        "Cortar las vainas raspadas en trozos pequeños y triturarlas 1 minuto con el azúcar y las semillas, hasta obtener un azúcar fino y aromático.",
+        "Verter en un bote hermético y dejar infusionar 1 semana antes de usar, agitando de vez en cuando."
+      ]
+    },
+    "extrait-vanille-maison": {
+      "title": "Extracto de vainilla casero con ron",
+      "steps": [
+        "Abrir las vainas de vainilla a lo largo sin separarlas del todo, dejando las semillas dentro.",
+        "Colocar las vainas en una botella o un bote limpio, escaldado con agua hirviendo y bien seco, y cubrirlas por completo con ron.",
+        "Cerrar y agitar, luego dejar macerar al menos 8 semanas, protegido de la luz y a temperatura ambiente, agitando una vez por semana.",
+        "Usar como el extracto de vainilla comprado, 1 cucharadita por preparación; las vainas pueden quedarse en la botella."
+      ]
+    },
+    "sirop-de-sucre-maison": {
+      "title": "Almíbar casero para bebidas y cócteles",
+      "steps": [
+        "Poner el azúcar y 300 ml de agua en un cazo.",
+        "Llevar a ebullición removiendo hasta que el azúcar se disuelva por completo, hervir 2 minutos sin que tome color y añadir unas gotas de zumo de limón para evitar que cristalice.",
+        "Dejar enfriar por completo, verter en una botella limpia y conservar en la nevera hasta 1 mes."
+      ]
+    },
+    "sirop-fraise-maison": {
+      "title": "Sirope de fresa casero",
+      "steps": [
+        "Lavar y quitar el rabito a las fresas, cortarlas en trozos, mezclarlas con el azúcar y el zumo del limón y dejar macerar 1 hora.",
+        "Añadir 250 ml de agua, llevar a ebullición y cocer a fuego lento 15 minutos, espumando.",
+        "Colar con un colador fino sin aplastar la fruta y dejar escurrir 30 minutos.",
+        "Hervir de nuevo el sirope 2 minutos, verterlo hirviendo en botellas limpias escaldadas con agua hirviendo, cerrar y dejar enfriar, y conservar en la nevera hasta 2 semanas."
+      ]
+    },
+    "sauce-caramel-maison": {
+      "title": "Salsa de caramelo casera con mantequilla salada",
+      "steps": [
+        "Calentar la nata en un cazo pequeño hasta que empiece a hervir suavemente y mantenerla caliente.",
+        "Extender el azúcar en una capa fina en un cazo de fondo grueso y fundirlo a fuego medio, sin agua y sin remover, de 8 a 10 minutos, hasta obtener un caramelo ámbar.",
+        "Fuera del fuego, detener la cocción vertiendo la nata caliente en un hilo fino mientras se bate, con cuidado porque salpica, y añadir después la mantequilla salada en trozos y batir hasta que se funda.",
+        "Cocer 1 minuto a fuego suave si la salsa queda demasiado líquida, verter en un bote limpio, dejar enfriar y conservar en la nevera hasta 2 semanas."
+      ]
+    },
+    "lait-concentre-sucre-maison": {
+      "title": "Leche condensada azucarada casera, reducida despacio",
+      "steps": [
+        "Verter la leche y el azúcar en una cacerola grande de fondo grueso y calentar removiendo hasta que el azúcar se disuelva.",
+        "Dejar que hierva muy suavemente, sin tapar, de 1 hora 30 a 1 hora 45, removiendo a menudo, hasta que la leche se reduzca a un tercio y adquiera un tono ámbar claro.",
+        "Dejar templar y verter en un frasco limpio colando la posible nata formada: la leche espesa aún más al enfriarse.",
+        "Cerrar el frasco y conservar 1 semana en la nevera."
+      ]
+    },
+    "tomates-sechees-maison": {
+      "title": "Tomates secos caseros en aceite de oliva",
+      "steps": [
+        "Lavar los tomates, cortarlos por la mitad a lo largo y quitar el pedúnculo.",
+        "Colocarlos con el corte hacia arriba en una bandeja, espolvorear con sal y orégano y secarlos en el horno a 100 °C durante 5 a 6 horas, hasta que estén arrugados y flexibles, sin llegar a quedar crujientes.",
+        "Dejar enfriar por completo.",
+        "Meterlos en un frasco limpio cubriéndolos con aceite de oliva, cerrar y conservar hasta 2 semanas en un lugar fresco, manteniendo los tomates sumergidos."
+      ]
+    },
+    "pesto-basilic-maison": {
+      "title": "Pesto de albahaca casero",
+      "steps": [
+        "Deshojar la albahaca, pelar el ajo y rallar el parmesano.",
+        "Triturar o machacar la albahaca, el ajo, los piñones y la sal, añadiendo el aceite de oliva poco a poco y sin calentar demasiado la mezcla.",
+        "Incorporar el parmesano, probar y rectificar la sazón.",
+        "Pasar a un frasco limpio, cubrir con un hilo de aceite de oliva y conservar 5 días en la nevera."
+      ]
+    },
+    "choucroute-crue-maison": {
+      "title": "Chucrut crudo casero, lactofermentado",
+      "steps": [
+        "Retirar las hojas dañadas y el cogollo de la col, cortarla en tiras muy finas y pesarla.",
+        "Mezclarla con la sal (2 % del peso de la col) y el comino de prado, y amasarla con las manos 10 minutos hasta que suelte mucho jugo.",
+        "Apretar bien la col en un frasco grande y limpio, presionando para sacar el aire, de modo que el jugo la cubra por completo, y colocar encima un peso limpio.",
+        "Cerrar sin apretar y dejar fermentar de 3 a 4 semanas a temperatura ambiente y protegido de la luz, abriendo de vez en cuando para liberar el gas y manteniendo la col bajo el jugo.",
+        "Probar, cerrar y guardar en la nevera, donde el chucrut se conserva varios meses."
+      ]
+    },
+    "cornichons-maison-au-vinaigre": {
+      "title": "Pepinillos caseros en vinagre con eneldo",
+      "steps": [
+        "Frotar los pepinillos para quitar la pelusilla, cortar los extremos, mezclarlos con la sal y dejarlos soltar agua 12 horas en un lugar fresco.",
+        "Enjuagarlos, escurrirlos y secarlos bien.",
+        "Repartirlos en frascos esterilizados con el eneldo, el ajo pelado, la chalota en láminas, las semillas de mostaza y la pimienta, y llevar a ebullición el vinagre con 25 cl de agua y verterlo hirviendo sobre los pepinillos.",
+        "Cerrar los frascos enseguida, esterilizarlos 10 minutos en agua hirviendo y dejarlos enfriar.",
+        "Esperar 3 semanas antes de comerlos y, una vez abiertos, guardarlos en la nevera."
+      ]
     }
   },
   "ingredients": {
@@ -4965,6 +5608,24 @@
     "pain-hot-dog": "Panes de perrito caliente",
     "graines-basilic": "Semillas de albahaca",
     "yerba-mate": "Yerba mate",
-    "rooibos": "Té rooibos"
+    "rooibos": "Té rooibos",
+    "presure": "Cuajo",
+    "acide-citrique": "Ácido cítrico",
+    "lait-chevre": "Leche de cabra",
+    "grains-kefir": "Nódulos de kéfir de leche",
+    "soja-sec": "Soja amarilla seca",
+    "nigari": "Nigari (cloruro de magnesio)",
+    "gluten-ble": "Gluten de trigo",
+    "ferment-tempeh": "Fermento para tempeh",
+    "koji": "Arroz koji",
+    "os-veau": "Huesos de ternera",
+    "clou-girofle": "Clavos de olor",
+    "foie-gras-cru": "Foie gras de pato crudo",
+    "foie-volaille": "Higaditos de pollo",
+    "boyau-porc": "Tripa de cerdo (para salchichas)",
+    "boyau-mouton": "Tripa de cordero (para merguez)",
+    "cornichon-frais": "Pepinillos frescos para encurtir",
+    "levain": "Masa madre",
+    "psyllium": "Psyllium en polvo"
   }
 }

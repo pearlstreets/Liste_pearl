@@ -37197,5 +37197,3780 @@
    "1": "repos",
    "2": "feu"
   }
+ },
+ {
+  "id": "fromage-frais-ail-fines-herbes-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 860,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 110,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fromage-blanc",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "3": 7200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "mozzarella-maison-30-minutes",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide"
+  ],
+  "kcal": 230,
+  "protein": 15,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "acide-citrique",
+    "qty": 6,
+    "unit": "g"
+   },
+   {
+    "key": "presure",
+    "qty": 1,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 1200,
+   "2": 300,
+   "4": 600
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "ricotta-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 280,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1500,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 6,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "1": 600,
+   "2": 1200
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "paneer-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 80,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 230,
+  "protein": 15,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 3,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "3": 3600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "fromage-blanc-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 1030,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 150,
+  "protein": 9,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "yaourt",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "presure",
+    "qty": 0.5,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 54000,
+   "3": 7200
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "poitrine-salee-maison-bacon-lardons",
+  "image": false,
+  "course": "entree",
+  "timeMin": 11520,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 800,
+  "protein": 22,
+  "leftoverOk": true,
+  "keepDays": 10,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "poitrine-porc",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 604800,
+   "2": 86400
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "saucisses-porc-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 120,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 700,
+  "protein": 30,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "porc-echine",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "poitrine-porc",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 18,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "boyau-porc",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "2": 3600
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "merguez-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 90,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 650,
+  "protein": 32,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "agneau",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "boeuf-paleron",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "harissa",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "paprika",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 18,
+    "unit": "g"
+   },
+   {
+    "key": "boyau-mouton",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "4": 660
+  },
+  "stepKinds": {
+   "1": "repos",
+   "4": "feu"
+  }
+ },
+ {
+  "id": "steak-hache-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide"
+  ],
+  "kcal": 300,
+  "protein": 30,
+  "leftoverOk": false,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "boeuf-paleron",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 6,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 900,
+   "3": 480
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "foie-gras-mi-cuit-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 3000,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "four"
+  ],
+  "kcal": 690,
+  "protein": 14,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "foie-gras-cru",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sucre",
+    "qty": 3,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 2400,
+   "4": 172800
+  },
+  "stepKinds": {
+   "3": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 100
+ },
+ {
+  "id": "terrine-campagne-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 1680,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver",
+   "automne",
+   "four"
+  ],
+  "kcal": 600,
+  "protein": 34,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "porc-echine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "poitrine-porc",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "foie-volaille",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 12,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "muscade",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 5400,
+   "3": 86400
+  },
+  "stepKinds": {
+   "2": "four",
+   "3": "repos"
+  },
+  "ovenTempC": 160
+ },
+ {
+  "id": "pate-a-pizza-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 85,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "economique"
+  ],
+  "kcal": 530,
+  "protein": 14,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 5,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 3600
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "pate-brisee-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch",
+   "economique"
+  ],
+  "kcal": 470,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 4,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "2": 1800
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "pate-sablee-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 105,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "four"
+  ],
+  "kcal": 560,
+  "protein": 9,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 90,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 3600,
+   "3": 1200
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "pate-sucree-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 105,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "enfants",
+   "batch",
+   "four"
+  ],
+  "kcal": 600,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "amande-poudre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 3600,
+   "3": 1200
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "pate-a-beignets-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "economique"
+  ],
+  "kcal": 390,
+  "protein": 11,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "levure",
+    "qty": 8,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 300,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 1800,
+   "3": 180
+  },
+  "stepKinds": {
+   "1": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "pate-a-raviolis-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 350,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 15,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 1800
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "pates-lasagne-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 65,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 315,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 1800,
+   "3": 900
+  },
+  "stepKinds": {
+   "1": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "pates-fraiches-oeufs-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 100,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 420,
+  "protein": 16,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 4,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 1800,
+   "4": 1800
+  },
+  "stepKinds": {
+   "1": "repos",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "gnocchi-pommes-de-terre-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 80,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "economique"
+  ],
+  "kcal": 350,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 8,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 2100,
+   "1": 600,
+   "3": 180
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "pate-a-gyoza-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 55,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 275,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 1800
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "feuilles-brick-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 60,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 180,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 2,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "1": 1800,
+   "2": 900
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "pate-filo-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 110,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 290,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "levain-naturel-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 10200,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 100,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "farine-complete",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "farine-seigle",
+    "qty": 25,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 86400
+  },
+  "stepKinds": {
+   "0": "repos"
+  }
+ },
+ {
+  "id": "pain-au-levain-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 1260,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "four"
+  ],
+  "kcal": 465,
+  "protein": 14,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "levain",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "2": 16200,
+   "3": 43200,
+   "4": 1800,
+   "5": 2700
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "repos",
+   "3": "repos",
+   "4": "four",
+   "5": "four"
+  },
+  "ovenTempC": 250
+ },
+ {
+  "id": "pains-hot-dog-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 180,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "four"
+  ],
+  "kcal": 620,
+  "protein": 17,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "2": 3600,
+   "3": 1800,
+   "4": 900
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "repos",
+   "3": "repos",
+   "4": "four"
+  },
+  "ovenTempC": 190
+ },
+ {
+  "id": "pain-sans-gluten-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 160,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "four"
+  ],
+  "kcal": 410,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine-riz",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "fecule-tapioca",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "psyllium",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 600,
+   "2": 3600,
+   "3": 2700
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "repos",
+   "3": "four"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "english-muffins-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 170,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "four"
+  ],
+  "kcal": 395,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 280,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "polenta",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "1": 3600,
+   "2": 1800,
+   "3": 1200,
+   "4": 480
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "repos",
+   "2": "repos",
+   "3": "feu",
+   "4": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "chapelure-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 55,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "four"
+  ],
+  "kcal": 350,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "baguette",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 2400
+  },
+  "stepKinds": {
+   "1": "four"
+  },
+  "ovenTempC": 120
+ },
+ {
+  "id": "feta-maison-en-saumure",
+  "image": false,
+  "course": "entree",
+  "timeMin": 5600,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 200,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "yaourt",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "presure",
+    "qty": 1,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 80,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 3600,
+   "2": 21600,
+   "3": 43200,
+   "4": 259200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "repos",
+   "2": "repos",
+   "3": "repos",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "halloumi-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 170,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 290,
+  "protein": 20,
+  "leftoverOk": true,
+  "keepDays": 10,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "presure",
+    "qty": 1,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 5,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 2700,
+   "1": 900,
+   "2": 2700,
+   "3": 1200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "cream-cheese-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 220,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 300,
+  "protein": 7,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "1": 600,
+   "2": 10800
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "mascarpone-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 780,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 400,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "creme",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "1": 300,
+   "3": 43200
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "chevre-frais-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 1850,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 170,
+  "protein": 9,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "lait-chevre",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "yaourt",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "presure",
+    "qty": 0.5,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 5,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 64800,
+   "2": 43200
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "burrata-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 90,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "printemps",
+   "ete"
+  ],
+  "kcal": 330,
+  "protein": 14,
+  "leftoverOk": false,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "acide-citrique",
+    "qty": 1.5,
+    "unit": "cc"
+   },
+   {
+    "key": "presure",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 600,
+   "2": 300
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "yaourt-nature-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 780,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 165,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "yaourt",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 28800,
+   "3": 14400
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "yaourt-grec-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 720,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 220,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1500,
+    "unit": "ml"
+   },
+   {
+    "key": "yaourt",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 28800,
+   "3": 10800
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "skyr-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 1140,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "leger"
+  ],
+  "kcal": 100,
+  "protein": 16,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "key": "skyr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "presure",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "2": 36000,
+   "3": 28800
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "kefir-de-lait-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 1470,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 160,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "grains-kefir",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 86400
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "beurre-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 740,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "creme",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "creme-fraiche-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 1500,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 380,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "creme",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "yaourt",
+    "qty": 0.5,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 86400
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "ghee-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "batch"
+  ],
+  "kcal": 880,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "beurre",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "fenugrec",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 1500,
+   "2": 300
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "lait-amande-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 500,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "batch",
+   "sans-cuisson"
+  ],
+  "kcal": 140,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "amande",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "datte",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 28800
+  },
+  "stepKinds": {
+   "0": "repos"
+  }
+ },
+ {
+  "id": "lait-avoine-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 80,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "flocons-avoine",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "lait-coco-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 330,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "noix-coco-rapee",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600
+  },
+  "stepKinds": {
+   "0": "repos"
+  }
+ },
+ {
+  "id": "tofu-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 840,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 250,
+  "protein": 24,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "soja-sec",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "nigari",
+    "qty": 5,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "1": 900,
+   "3": 900,
+   "4": 1200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "3": "repos",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "seitan-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 80,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 230,
+  "protein": 40,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "gluten-ble",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "sauce-soja",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "bouillon",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "3": 2700
+  },
+  "stepKinds": {
+   "0": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "tempeh-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 2300,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 280,
+  "protein": 26,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "soja-sec",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "ferment-tempeh",
+    "qty": 2,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "1": 1800,
+   "3": 108000
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "miso-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 263000,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 160,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "soja-sec",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "koji",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 120,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "1": 10800
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "bouillon-volaille-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 170,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "hiver"
+  ],
+  "kcal": 90,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "cuisse-poulet",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "carotte",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "poireau",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "celeri-branche",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 600,
+   "2": 7200
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "bouillon-legumes-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 70,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "leger"
+  ],
+  "kcal": 40,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "carotte",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "poireau",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "celeri-branche",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 3600
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "fond-brun-veau-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 540,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver",
+   "four"
+  ],
+  "kcal": 60,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "os-veau",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "carotte",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 2700,
+   "1": 900,
+   "2": 21600,
+   "3": 3600
+  },
+  "stepKinds": {
+   "0": "four",
+   "1": "four",
+   "2": "feu",
+   "3": "feu"
+  },
+  "ovenTempC": 230
+ },
+ {
+  "id": "pate-curry-rouge-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch",
+   "economique"
+  ],
+  "kcal": 90,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "piment-frais",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "citronnelle",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "echalote",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "coriandre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 120
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "pate-curry-verte-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch",
+   "economique"
+  ],
+  "kcal": 90,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "piment-frais",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "citronnelle",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "echalote",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "coriandre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "basilic",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 120
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "garam-masala-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 25,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "graines-coriandre",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "cardamome",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 180,
+   "1": 900
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos"
+  }
+ },
+ {
+  "id": "ras-el-hanout-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 30,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "gingembre-poudre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "curcuma",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cardamome",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 180,
+   "1": 900
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos"
+  }
+ },
+ {
+  "id": "beurre-cacahuete-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "enfants",
+   "batch",
+   "economique",
+   "four"
+  ],
+  "kcal": 480,
+  "protein": 20,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "cacahuete",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 600
+  },
+  "stepKinds": {
+   "0": "four"
+  },
+  "ovenTempC": 160
+ },
+ {
+  "id": "pate-a-tartiner-noisette-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "enfants",
+   "batch",
+   "four"
+  ],
+  "kcal": 600,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "noisette",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "cacao",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "lait-en-poudre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 2,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 720,
+   "2": 300
+  },
+  "stepKinds": {
+   "0": "four",
+   "2": "repos"
+  },
+  "ovenTempC": 150
+ },
+ {
+  "id": "praline-noisettes-amandes-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 70,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "batch",
+   "four"
+  ],
+  "kcal": 660,
+  "protein": 14,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "noisette",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "amande",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "1": 600,
+   "2": 1800
+  },
+  "stepKinds": {
+   "0": "four",
+   "1": "feu",
+   "2": "repos"
+  },
+  "ovenTempC": 160
+ },
+ {
+  "id": "sucre-vanille-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 10090,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 195,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 2,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "2": 604800
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "extrait-vanille-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 80650,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "sans-cuisson"
+  ],
+  "kcal": 110,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "gousse-vanille",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "rhum",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 4838400
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "sirop-de-sucre-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch",
+   "economique"
+  ],
+  "kcal": 290,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "sucre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 180,
+   "2": 1800
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "sirop-fraise-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 130,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "printemps",
+   "ete"
+  ],
+  "kcal": 425,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 3600,
+   "1": 900,
+   "2": 1800,
+   "3": 120
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "sauce-caramel-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 30,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch"
+  ],
+  "kcal": 450,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre-demi-sel",
+    "qty": 60,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 180,
+   "1": 600,
+   "3": 60
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "lait-concentre-sucre-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 360,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 5700
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "tomates-sechees-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 400,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "four"
+  ],
+  "kcal": 500,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tomate",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "origan",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 21600
+  },
+  "stepKinds": {
+   "2": "four"
+  },
+  "ovenTempC": 100
+ },
+ {
+  "id": "pesto-basilic-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 475,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "basilic",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "pignons-de-pin",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "parmesan",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "choucroute-crue-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40320,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 62,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "chou",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "carvi",
+    "qty": 2,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 600
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "cornichons-maison-au-vinaigre",
+  "image": false,
+  "course": "entree",
+  "timeMin": 840,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "ete"
+  ],
+  "kcal": 45,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cornichon-frais",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "aneth",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "graines-moutarde",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "echalote",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "4": 600
+  },
+  "stepKinds": {
+   "0": "repos",
+   "4": "feu"
+  }
  }
 ]

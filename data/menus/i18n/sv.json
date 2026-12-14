@@ -4516,6 +4516,649 @@
         "Hetta upp oljan, klicka ner små bollar av smet med två skedar och fritera dem i 4 minuter, vänd dem.",
         "Låt munkarna rinna av på hushållspapper och servera dem ljumma."
       ]
+    },
+    "fromage-frais-ail-fines-herbes-maison": {
+      "title": "Hemgjord färskost med vitlök och örter",
+      "steps": [
+        "Häll färskosten i en ren duk över ett durkslag och låt den rinna av i 12 timmar i kylen, tills den är tjock och bredbar.",
+        "Hacka vitlök, gräslök och persilja mycket fint.",
+        "Blanda den avrunna osten med vitlök, örter, salt och peppar.",
+        "Låt vila i 2 timmar i kylen så att smakerna utvecklas och förvara sedan i en sluten burk."
+      ]
+    },
+    "mozzarella-maison-30-minutes": {
+      "title": "Hemgjord mozzarella på 30 minuter",
+      "steps": [
+        "Lös upp citronsyran i 1 dl kallt vatten, häll i 2 liter kall standardmjölk (inte UHT) och värm försiktigt till 32 °C under omrörning.",
+        "Ta av från värmen, tillsätt löpet utspätt i 0,5 dl kallt vatten, rör i 30 sekunder, lägg på lock och låt vila i 20 minuter tills ostmassan är fast.",
+        "Skär ostmassan i 2 cm stora kuber, värm den till 40 °C i 5 minuter under försiktig omrörning och låt den sedan rinna av i ett durkslag medan du pressar lätt.",
+        "Värm vatten med saltet till 80 °C, doppa ostmassan i små portioner och dra ut den med en sked eller rena handskar tills den är slät och blank.",
+        "Forma bollar, kyl dem i 10 minuter i isvatten och förvara dem sedan i kylen i lite saltvatten."
+      ]
+    },
+    "ricotta-maison": {
+      "title": "Hemgjord ricotta",
+      "steps": [
+        "Värm mjölk, grädde och salt i en tjockbottnad kastrull till 85 °C och rör om då och då så att mjölken inte bränns fast.",
+        "Ta av från värmen, häll i vinägern, rör om en enda gång försiktigt och låt stå i 10 minuter utan att röra: flingor bildas på ytan.",
+        "Ta upp flingorna med en hålslev och lägg dem i ett durkslag med en ren duk, låt rinna av i 20 minuter beroende på hur fast du vill ha osten.",
+        "Låt svalna och förvara sedan i kylen i en sluten burk."
+      ]
+    },
+    "paneer-maison": {
+      "title": "Hemgjord paneer",
+      "steps": [
+        "Låt standardmjölken sjuda upp i en stor kastrull och rör ofta så att den inte bränns fast.",
+        "Ta av från värmen, tillsätt citronjuicen lite i taget och rör försiktigt tills ostmassan skiljer sig från vasslan, som ska bli klar.",
+        "Häll i ett durkslag med en ren duk, skölj snabbt med kallt vatten för att ta bort syran, slå ihop duken och pressa ut vätskan.",
+        "Pressa paketet under en vikt på 1 till 2 kg i 1 timme och skär sedan paneern i kuber."
+      ]
+    },
+    "fromage-blanc-maison": {
+      "title": "Hemgjord kvarg",
+      "steps": [
+        "Värm standardmjölken till 30 °C under omrörning, ta av från värmen, tillsätt naturell yoghurt och blanda väl så att kulturerna fördelas.",
+        "Tillsätt löpet utspätt i en sked kallt vatten, rör försiktigt i 20 sekunder och lägg på lock.",
+        "Låt stelna i cirka 15 timmar i rumstemperatur, runt 22 °C, utan att flytta eller röra tills massan är fast och släpper från kanterna.",
+        "Skopa massan med en slev i ett durkslag med en ren duk och låt rinna av i 2 timmar i kylen beroende på önskad konsistens, förvara sedan i en sluten burk."
+      ]
+    },
+    "poitrine-salee-maison-bacon-lardons": {
+      "title": "Hemgjord saltad sidfläsk till bacon och stekfläsk, utan nitrit",
+      "steps": [
+        "Blanda salt, socker, peppar, timjan och söndersmulade lagerblad.",
+        "Gnid in grisbuken på alla sidor med blandningen, lägg den i en påse eller en tillsluten form och låt den ligga 7 dagar i kylen. Vänd den och häll av vätskan varje dag.",
+        "Skölj den under kallt vatten, torka noga och låt den torka 24 timmar utan lock på ett galler i kylen.",
+        "Skiva den tunt till bacon eller skär den i tärningar till stekfläsk.",
+        "Stek igenom före servering: utan nitrit förblir färgen blek. Förvara 10 dagar i kylen eller frys i portioner."
+      ]
+    },
+    "saucisses-porc-maison": {
+      "title": "Hemgjorda fläskkorvar i tarm",
+      "steps": [
+        "Skär fläskkarrén och sidfläsket i tärningar, låt dem ligga 30 minuter i frysen så att de blir mycket kalla och mal dem med en mellangrov skiva.",
+        "Blanda köttfärsen med salt, peppar, muskot och den skalade, krossade vitlöken och knåda för hand tills smeten är jämn och klibbig.",
+        "Låt vila 1 timme i kylen och smaka av en liten stekt kula för att justera kryddningen.",
+        "Skölj grisbenet under kallt vatten, trä det på korvstoppningens pip, fyll utan att packa för hårt och snurra av var 12:e cm för att forma korvarna.",
+        "Sticka hål på luftbubblor med en nål, förvara 3 dagar i kylen eller frys in och stek igenom till 70 °C innan servering."
+      ]
+    },
+    "merguez-maison": {
+      "title": "Hemgjord merguez med lamm och harissa",
+      "steps": [
+        "Skär lammbogen och nötkötten i tärningar, låt dem ligga 30 minuter i frysen och mal dem med en mellangrov skiva.",
+        "Krossa korianderfröna och blanda dem med köttet tillsammans med harissa, spiskummin, paprika, skalad och krossad vitlök och salt. Knåda tills smeten är jämn och låt vila 1 timme i kylen.",
+        "Skölj fårtarmen under kallt vatten, trä den på korvstoppningens pip, fyll utan att packa för hårt och snurra av var 12:e cm för att forma merguezen.",
+        "Sticka hål på luftbubblor och förvara 3 dagar i kylen eller frys in.",
+        "Stek i panna eller på grillen i 10 till 12 minuter och vänd dem tills de är genomstekta (70 °C)."
+      ]
+    },
+    "steak-hache-maison": {
+      "title": "Hemgjorda hamburgare av nötkött",
+      "steps": [
+        "Skär nötkötten i mycket kalla tärningar och mal dem med en mellangrov skiva, mixa inte så att strukturen bevaras.",
+        "Tillsätt saltet och blanda lätt med fingertopparna utan att arbeta köttet för mycket.",
+        "Forma 4 biffar på cirka 2 cm tjocklek och låt dem vila 15 minuter i kylen så att de håller ihop.",
+        "Peppra precis före tillagning och stek i en mycket het panna 3 till 4 minuter på varje sida tills de är genomstekta (70 °C)."
+      ]
+    },
+    "foie-gras-mi-cuit-maison": {
+      "title": "Hemgjord halvkokt foie gras i terrin",
+      "steps": [
+        "Ta fram foie grasen 1 timme i förväg så att den får rumstemperatur och dela försiktigt de två loberna.",
+        "Ta bort ådrorna genom att dra ut dem med knivspetsen och krydda sedan med salt, peppar och socker.",
+        "Tryck ner loberna i en terrinform och packa väl för att undvika luftfickor.",
+        "Tillaga i vattenbad i ugnen på 100 °C i 30 till 40 minuter tills den når 55 °C i mitten, mätt med termometer.",
+        "Låt svalna, pressa lätt, täck över och låt vila 2 dagar i kylen före servering."
+      ]
+    },
+    "terrine-campagne-maison": {
+      "title": "Hemlagad landsbygdsterrin",
+      "steps": [
+        "Grovhacka fläskkarrén, sidfläsket och kycklinglevern med löken och vitlöken och blanda med ägget, salt, peppar, muskot och timjan.",
+        "Packa massan i en terrinform, lägg lagerbladen ovanpå och täck över.",
+        "Tillaga i vattenbad i ugnen på 160 °C i 1 timme 30 minuter, tills innertemperaturen når 72 °C.",
+        "Låt svalna, pressa under en lätt tyngd och låt stå 24 timmar i kylen innan servering."
+      ]
+    },
+    "pate-a-pizza-maison": {
+      "title": "Hemgjord pizzadeg",
+      "steps": [
+        "Blanda mjöl, jäst, salt och socker och tillsätt sedan 3 dl ljummet vatten och olivoljan.",
+        "Knåda i 10 minuter tills degen är len, smidig och elastisk.",
+        "Låt jäsa övertäckt i 1 timme i rumstemperatur tills degen har dubblerats i volym.",
+        "Stöt ihop degen, dela den i 3 bitar och kavla ut dem tunt enligt receptet."
+      ]
+    },
+    "pate-brisee-maison": {
+      "title": "Hemgjord mördeg",
+      "steps": [
+        "Smula ihop mjöl, salt och kallt smör i tärningar med fingertopparna tills blandningen liknar sand.",
+        "Tillsätt ägget och 2 msk kallt vatten och arbeta degen en eller två gånger med handflatan utan att knåda för mycket.",
+        "Forma en boll, vira in den i plastfolie och låt vila 30 minuter i kylen.",
+        "Kavla ut degen på en mjölad yta till önskad tjocklek enligt receptet."
+      ]
+    },
+    "pate-sablee-maison": {
+      "title": "Hemgjord mördeg för söta bakverk",
+      "steps": [
+        "Smula ihop mjöl, salt och kallt smör i tärningar med fingertopparna och tillsätt sedan florsockret.",
+        "Tillsätt ägget och blanda bara tills degen håller ihop, utan att arbeta den för mycket.",
+        "Platta ut degen till en skiva, vira in den i plastfolie och låt vila 1 timme i kylen.",
+        "Kavla ut till 3 mm, klä en form och förgrädda i 20 minuter i ugnen på 180 °C."
+      ]
+    },
+    "pate-sucree-maison": {
+      "title": "Hemgjord söt pajdeg",
+      "steps": [
+        "Vispa det mjuka smöret med florsocker, salt och mald mandel tills blandningen är slät och ljus.",
+        "Tillsätt ägget och sedan mjölet på en gång och blanda bara tills degen håller ihop.",
+        "Platta ut degen till en skiva, vira in den i plastfolie och låt vila 1 timme i kylen.",
+        "Kavla ut till 3 mm, klä en form och förgrädda i 20 minuter i ugnen på 180 °C."
+      ]
+    },
+    "pate-a-beignets-maison": {
+      "title": "Hemgjord smet till frityrstekta munkar",
+      "steps": [
+        "Blanda mjöl, bakpulver, socker och salt, gör en grop, knäck ner äggen och vispa ut med mjölken till en slät smet utan klumpar.",
+        "Låt smeten vila 30 minuter i rumstemperatur.",
+        "Hetta upp solrosoljan till 170 °C i en hög kastrull.",
+        "Droppa ner skedar av smet, eller fruktbitar doppade i smet, och fritera dem i 3 minuter under vändning och låt dem rinna av på hushållspapper."
+      ]
+    },
+    "pate-a-raviolis-maison": {
+      "title": "Hemgjord ravioldeg",
+      "steps": [
+        "Blanda mjöl och salt, tillsätt äggen och olivoljan och knåda i 10 minuter tills degen är fast och slät.",
+        "Vira in degen i plastfolie och låt vila 30 minuter i rumstemperatur.",
+        "Kavla ut degen mycket tunt, till 1 mm, med kavel eller pastamaskin och mjöla lätt.",
+        "Skär ut rutor eller cirklar efter fyllningen och förvara degen under en fuktig handduk tills den ska fyllas."
+      ]
+    },
+    "pates-lasagne-maison": {
+      "title": "Hemgjorda lasagneplattor",
+      "steps": [
+        "Gör en grop i mjölet med saltet, knäck ner äggen, blanda och knåda i 10 minuter tills degen är slät.",
+        "Vira in degen i plastfolie och låt vila 30 minuter i rumstemperatur.",
+        "Kavla ut degen till stora tunna plattor, 1 till 2 mm tjocka, mjöla lätt och skär dem i rektanglar på cirka 10 gånger 20 cm.",
+        "Låt plattorna torka 15 minuter på en mjölad handduk och doppa dem i 2 minuter i kokande vatten innan lasagnen byggs."
+      ]
+    },
+    "pates-fraiches-oeufs-maison": {
+      "title": "Hemgjord färsk äggpasta, tagliatelle",
+      "steps": [
+        "Knåda mjöl, ägg och salt i 10 minuter tills degen är fast och slät.",
+        "Vira in degen i plastfolie och låt vila 30 minuter i rumstemperatur.",
+        "Kör degen flera gånger genom pastamaskinen och gör den tunnare för varje gång ned till 1 mm, mjöla lätt.",
+        "Rulla ihop varje mjölad degplatta löst och skär den i 6 mm breda band så blir det tagliatelle.",
+        "Lägg tagliatellen som bon på en mjölad handduk, låt torka 30 minuter och koka dem 2 till 3 minuter i en stor kastrull med kokande saltat vatten."
+      ]
+    },
+    "gnocchi-pommes-de-terre-maison": {
+      "title": "Hemgjorda potatisgnocchi",
+      "steps": [
+        "Koka potatisen hel med skalet på i ungefär 35 minuter i kokande vatten tills den är mör.",
+        "Skala den medan den är varm, pressa den genom en potatispress, låt svalna 10 minuter och tillsätt sedan mjöl, ägg och hälften av saltet och blanda snabbt till en len deg.",
+        "Rulla degen till strängar på 2 cm i diameter, skär dem i 2 cm långa bitar och märk dem lätt med en gaffel.",
+        "Koka gnocchin i omgångar i en stor kastrull med kokande vatten och resten av saltet och ta upp dem så fort de flyter upp, efter cirka 2 till 3 minuter."
+      ]
+    },
+    "pate-a-gyoza-maison": {
+      "title": "Hemgjort gyozadeg",
+      "steps": [
+        "Blanda mjöl och salt, häll i 1,5 dl hett vatten och knåda i 8 minuter till en len och smidig deg.",
+        "Täck degen och låt den vila i 30 minuter.",
+        "Dela degen i 24 små bollar och kavla ut dem till mycket tunna cirklar på 8 cm på en mjölad arbetsyta.",
+        "Fyll och vik cirklarna direkt, eller stapla dem mjölade under plastfolie och förvara dem i kylen."
+      ]
+    },
+    "feuilles-brick-maison": {
+      "title": "Hemgjorda brickdegsark",
+      "steps": [
+        "Mixa mjöl, majsstärkelse, salt, olivolja och 3 dl vatten till en slät, tunn smet utan klumpar.",
+        "Låt smeten vila i 30 minuter i rumstemperatur.",
+        "Låt en kastrull med vatten sjuda och ställ en omvänd non-stick-stekpanna ovanpå. Pensla ett mycket tunt lager smet över botten, stek i 30 sekunder tills kanterna lossnar och lyft av arket utan att vända det.",
+        "Stapla arken med bakplåtspapper emellan, linda in dem i plastfolie och förvara dem i kylen."
+      ]
+    },
+    "pate-filo-maison": {
+      "title": "Hemgjord filodeg",
+      "steps": [
+        "Blanda mjöl och salt, tillsätt olivolja, vinäger och 1,5 dl ljummet vatten och knåda i 10 minuter till en len och elastisk deg.",
+        "Forma en boll, smörj den lätt med olja, linda in den i plastfolie och låt den vila i 1 timme.",
+        "Dela degen i 12 bitar, kavla ut dem på en mjölad arbetsyta och dra sedan försiktigt ut dem för hand över en mjölad kökshandduk tills de är nästan genomskinliga.",
+        "Använd arken direkt, eller stapla dem mjölade under en fuktig duk så att de inte torkar."
+      ]
+    },
+    "levain-naturel-maison": {
+      "title": "Hemgjord naturlig surdegsstartare",
+      "steps": [
+        "Dag 1: blanda 50 g fullkornsmjöl med 5 cl klorfritt vatten i en stor ren burk, täck utan att stänga helt och låt stå i 24 timmar på 24-26 °C. För en livligare start, byt ut hälften av fullkornsmjölet mot rågmjöl den första dagen.",
+        "Dag 2 till 7: slänga varje dag hälften av blandningen, tillsätt sedan 50 g fullkornsmjöl och 5 cl vatten, rör om och täck igen.",
+        "Startaren är klar när den fördubblas i volym 4 till 8 timmar efter matningen, med många bubblor och en behaglig syrlig doft. Om mögel syns på ytan eller doften är härsken ska du slänga den och börja om.",
+        "Förvara startaren i kylskåp i en löst stängd burk och mata den en gång i veckan."
+      ]
+    },
+    "pain-au-levain-maison": {
+      "title": "Hemgjort surdegsbröd i gjutjärnsgryta",
+      "steps": [
+        "Gör autolys: blanda mjölet med 3,5 dl vatten tills inget torrt mjöl syns och låt vila i 30 minuter.",
+        "Tillsätt den aktiva surdegsstartaren och saltet och knåda i cirka 5 minuter så att de blandas in.",
+        "Låt degen jäsa i 4 till 5 timmar i rumstemperatur (första jäsningen) och gör 4 vikningar med 30 minuters mellanrum: dra ut degen och vik den över sig själv.",
+        "Forma degen till en boll, lägg den i en mjölad jäskorg, täck med plastfolie och låt jäsa i 12 timmar i kylen.",
+        "Ställ en gjutjärnsgryta med lock i ugnen och förvärm i 30 minuter på 250 °C.",
+        "Vänd ner degen i den brännheta grytan, skär in ytan, lägg på locket och grädda i 20 minuter, ta sedan bort locket och grädda 25 minuter till på 230 °C tills skorpan är djupt gyllene."
+      ]
+    },
+    "pains-hot-dog-maison": {
+      "title": "Hemgjorda korvbröd",
+      "steps": [
+        "Värm mjölken till ljummen, rör ut jästen och sockret i den och låt stå i 10 minuter tills det skummar.",
+        "Tillsätt mjöl, salt, det vispade ägget och det mjuka smöret och knåda i 10 minuter till en smidig deg som inte klibbar längre.",
+        "Täck över och låt jäsa i 1 timme, tills degen har dubblats i volym.",
+        "Knåda ur luften, dela degen i 8 bitar, forma varje bit till ett avlångt bröd på 15 cm, lägg dem på en plåt och låt jäsa i 30 minuter.",
+        "Pensla med mjölk och grädda i 15 minuter i ugnen på 190 °C tills brödet är gyllene, låt sedan svalna på ett galler."
+      ]
+    },
+    "pain-sans-gluten-maison": {
+      "title": "Hemgjort glutenfritt bröd",
+      "steps": [
+        "Blanda risjmjöl, tapiokastärkelse, psyllium, jäst, socker och salt i en bunke.",
+        "Tillsätt olivolja och 4 dl ljummet vatten, blanda i 3 minuter till en tjock, kladdig smet och låt stå i 10 minuter så att psylliumet sväller.",
+        "Häll smeten i en smord brödform, jämna till ytan med en blöt slickepott och låt jäsa i 1 timme under duk tills den har vuxit en tredjedel.",
+        "Grädda i 45 minuter i ugnen på 200 °C och låt sedan svalna helt på ett galler innan du skär upp brödet."
+      ]
+    },
+    "english-muffins-maison": {
+      "title": "Hemgjorda English muffins",
+      "steps": [
+        "Värm mjölken med smöret tills smöret smälter, rör ut jästen och sockret i den och låt stå i 10 minuter tills det skummar.",
+        "Tillsätt mjöl och salt, knåda i 8 minuter, täck över och låt jäsa i 1 timme tills degen har dubblats i volym.",
+        "Kavla ut degen till 2 cm tjocklek, stansa ut 8 rundlar på 8 cm, rulla dem i polentan och låt jäsa i 30 minuter.",
+        "Stek muffinsen i en torr stekpanna på låg värme, cirka 5 minuter på varje sida, tills de är gyllene.",
+        "Grädda klart i 8 minuter i ugnen på 180 °C så att insidan blir genomstekt, öppna sedan med en gaffel och rosta före servering."
+      ]
+    },
+    "chapelure-maison": {
+      "title": "Hemgjort ströbröd av gammal baguette",
+      "steps": [
+        "Skär den gamla baguetten i tunna skivor och bred ut dem på en plåt.",
+        "Torka skivorna i 40 minuter i ugnen på 120 °C, vänd dem halvvägs, tills de är hårda och sköra utan att ha blivit bruna.",
+        "Låt svalna helt, mixa sedan fint i korta omgångar och salta lätt.",
+        "Förvara ströbrödet i en lufttät burk, helt torrt och skyddat mot fukt."
+      ]
+    },
+    "feta-maison-en-saumure": {
+      "title": "Hemgjord feta i saltlake",
+      "steps": [
+        "Värm mjölken till 32 °C under omrörning, ta av från värmen, tillsätt naturell yoghurt, blanda och låt vila i 30 minuter så att kulturerna utvecklas.",
+        "Tillsätt löpet utspätt i 0,5 dl kallt vatten, rör i 30 sekunder, lägg på lock och låt stelna i 1 timme tills ostmassan går av rent.",
+        "Skär ostmassan i 2 cm stora kuber, låt vila i 10 minuter och häll den försiktigt i ett durkslag med en ren duk, låt rinna av i 6 timmar och vänd en gång.",
+        "Skär osten i stora kuber, gnid in alla sidor med 20 g salt och låt vila i 12 timmar i kylen.",
+        "Lös 60 g salt i 6 dl vatten, lägg kuberna i en ren burk med laken och låt mogna i 3 dagar i kylen innan du äter dem."
+      ]
+    },
+    "halloumi-maison": {
+      "title": "Hemgjord halloumi",
+      "steps": [
+        "Värm mjölken till 32 °C, ta av från värmen, tillsätt löpet utspätt i 0,5 dl kallt vatten, rör i 30 sekunder, lägg på lock och låt stelna i 45 minuter tills ostmassan är fast.",
+        "Skär ostmassan i 1 cm stora kuber, värm den till 40 °C i 15 minuter under försiktig omrörning och låt den sedan rinna av över en kastrull för att spara vasslan.",
+        "Tryck ner ostmassan i ett durkslag med en ren duk, pressa den under en vikt i 45 minuter och skär den sedan i block.",
+        "Värm den sparade vasslan till 90 °C och pochera blocken i cirka 20 minuter tills de flyter upp till ytan och är fasta.",
+        "Låt blocken rinna av, gnid in dem med saltet och strö över hackad mynta om du vill innan du viker dem eller låter dem vara, förvara sedan i kylen."
+      ]
+    },
+    "cream-cheese-maison": {
+      "title": "Hemgjord cream cheese",
+      "steps": [
+        "Värm mjölk, grädde och salt i en kastrull till 85 °C och rör om då och då.",
+        "Ta av från värmen, häll i citronjuicen, rör försiktigt och låt vila i 10 minuter: ostmassan skiljer sig från vasslan.",
+        "Häll i ett durkslag med en ren duk och låt rinna av i 3 timmar i kylen tills massan är tjock.",
+        "Mixa den avrunna ostmassan i 1 minut och tillsätt lite vassle vid behov tills den är len och krämig, förvara sedan i en sluten burk."
+      ]
+    },
+    "mascarpone-maison": {
+      "title": "Hemgjord mascarpone",
+      "steps": [
+        "Häll grädden i en kastrull över ett sakta sjudande vattenbad och värm i 10 minuter till 85 °C under omrörning, tills den täcker skeden.",
+        "Tillsätt saften av en halv citron, rör om och fortsätt i 5 minuter på 85 °C: grädden tjocknar tydligt.",
+        "Ta av från värmen, låt svalna till ljummet och häll i ett durkslag med en ren duk över en skål.",
+        "Täck över och låt rinna av i 12 timmar i kylen, rör sedan försiktigt om mascarponen och förvara den i en sluten burk."
+      ]
+    },
+    "chevre-frais-maison": {
+      "title": "Hemgjord färsk getost",
+      "steps": [
+        "Värm getmjölken till 25 °C under omrörning, ta av från värmen, tillsätt naturell yoghurt och sedan löpet utspätt i en sked kallt vatten, och rör försiktigt i 20 sekunder.",
+        "Lägg på lock och låt stelna i cirka 18 timmar på 22 °C utan att röra, tills massan är fast och täckt av lite vassle.",
+        "Skopa ostmassan med en slev i ostformar som står på ett galler och låt rinna av i 12 timmar i kylen.",
+        "Ta ur ostarna ur formarna, salta ytan med det fina saltet och förvara dem i kylen."
+      ]
+    },
+    "burrata-maison": {
+      "title": "Hemgjord burrata med stracciatella",
+      "steps": [
+        "Häll den kalla mjölken i en stor kastrull, tillsätt citronsyran upplöst i 1 dl kallt vatten och värm till 32 °C under försiktig omrörning.",
+        "Ta kastrullen från värmen, tillsätt löpet utspätt i 0,5 dl kallt vatten, rör i 10 sekunder, lägg på lock och låt vila i 10 minuter tills ostmassan är fast.",
+        "Skär ostmassan i kuber, värm till 40 °C under försiktig omrörning i 5 minuter, lyft upp den med hålslev och låt rinna av några minuter.",
+        "Doppa ostmassan i mycket hett vatten (80 °C) med 1 tsk salt och bearbeta den med två skedar tills den är slät, blank och elastisk.",
+        "Ta en tredjedel av mozzarellan, riv den i fina strimlor och blanda med grädden och en nypa salt till stracciatella.",
+        "Dra ut resten till 4 skivor, fyll dem med stracciatella, nyp ihop kanterna till 4 burrata och förvara kallt, ät inom 2 dagar."
+      ]
+    },
+    "yaourt-nature-maison": {
+      "title": "Hemgjord naturell yoghurt",
+      "steps": [
+        "Värm mjölken till 85 °C i 5 minuter under omrörning och låt den sedan svalna till 42-45 °C.",
+        "Rör ut den naturella yoghurten i lite ljummen mjölk, häll den i resten av mjölken och blanda försiktigt.",
+        "Fördela i rena burkar, täck och låt stå 8 timmar vid 42-45 °C, i en yoghurtmaskin eller i avstängd ugn med lampan tänd, utan att flytta burkarna.",
+        "Sätt på lock och ställ kallt i minst 4 timmar innan yoghurten äts, och spara en burk som startkultur till nästa gång."
+      ]
+    },
+    "yaourt-grec-maison": {
+      "title": "Hemgjord tjock grekisk yoghurt",
+      "steps": [
+        "Värm mjölken till 85 °C i 5 minuter under omrörning och låt den sedan svalna till 42-45 °C.",
+        "Rör ut yoghurten i lite ljummen mjölk, häll i resten av mjölken och blanda försiktigt.",
+        "Häll i en stor ren behållare, täck och låt stå 8 timmar vid 42-45 °C, i en yoghurtmaskin eller i avstängd ugn med lampan tänd.",
+        "Häll yoghurten i en sil klädd med en ren duk över en skål och låt rinna av i 3 timmar i kylen tills den är tjock.",
+        "Vispa den avrunna yoghurten kort så att den blir slät, fördela i burkar och förvara kallt."
+      ]
+    },
+    "skyr-maison": {
+      "title": "Hemgjord skyr",
+      "steps": [
+        "Värm den avfettade mjölken till 90 °C i 10 minuter under ofta omrörning och låt den sedan svalna till 40 °C.",
+        "Rör ut skyren i lite ljummen mjölk, tillsätt den i resten av mjölken tillsammans med några droppar löpe utspätt i en matsked kallt vatten och blanda försiktigt.",
+        "Täck och låt stå 10 timmar vid 40 °C, i avstängd ugn med lampan tänd eller i en yoghurtmaskin, tills mjölken stelnat fast.",
+        "Kyl i 2 timmar i kylskåpet, häll sedan i en sil klädd med en ren duk över en skål och låt rinna av i 6 timmar svalt.",
+        "Vispa den avrunna skyren slät, fördela i burkar och förvara kallt; spara 100 g som startkultur till nästa gång."
+      ]
+    },
+    "kefir-de-lait-maison": {
+      "title": "Hemgjord mjölkkefir",
+      "steps": [
+        "Lägg kefirkornen i en stor ren glasburk och häll i mjölken i rumstemperatur.",
+        "Täck med en ren duk eller ett löst påsatt lock och låt jäsa i 24 timmar i rumstemperatur (20-25 °C), skyddat från direkt ljus.",
+        "Rör om med en träsked och sila genom en plastsil över en skål för att få med kornen.",
+        "Ställ kefiren kallt och lägg kornen i färsk mjölk till nästa sats."
+      ]
+    },
+    "beurre-maison": {
+      "title": "Hemgjort smör av vispad grädde",
+      "steps": [
+        "Häll den iskalla, feta grädden i skålen på en köksmaskin och fyll den högst till hälften.",
+        "Vispa på medelhastighet: grädden blir först vispad, sedan kornig och skiljer sig till slut i gula smörkorn och flytande kärnmjölk (cirka 10 minuter).",
+        "Sila av och samla upp kärnmjölken, som kan sparas till matlagning.",
+        "Skölj smöret i iskallt vatten och knåda med en slickepott tills vattnet är klart, så att all kärnmjölk försvinner och smöret håller längre.",
+        "Tillsätt gärna en nypa salt, knåda in, forma till en klump, slå in i bakplåtspapper och förvara kallt."
+      ]
+    },
+    "creme-fraiche-maison": {
+      "title": "Hemgjord tjock crème fraîche",
+      "steps": [
+        "Värm den feta grädden försiktigt till 30-35 °C (bara ljummen) i en kastrull utan att låta den koka.",
+        "Ta av från värmen, tillsätt yoghurten, blanda försiktigt och häll i en ren burk.",
+        "Täck med en ren duk och låt tjockna i 24 timmar i rumstemperatur (20-25 °C), tills grädden är tjock och lätt syrlig.",
+        "Rör om, sätt på locket och ställ kallt i minst 6 timmar, för grädden tjocknar ännu mer i kylan."
+      ]
+    },
+    "ghee-maison": {
+      "title": "Hemgjort ghee",
+      "steps": [
+        "Skär smöret i bitar och smält det på mycket låg värme i en kastrull med tjock botten. Tillsätt gärna några bockhornsklöverfrön för doften.",
+        "Låt sjuda försiktigt i 20 till 25 minuter utan att röra: skum stiger upp till ytan, sedan bildas en vit avlagring på botten och vätskan blir gyllene och doftar nötigt.",
+        "Ta av från värmen så fort avlagringen får en lätt gyllene färg, låt vila 5 minuter och skumma sedan ytan.",
+        "Sila det ljumma ghee genom en fin duk eller ett kaffefilter i en ren, torr burk och låt svalna innan du sätter på locket."
+      ]
+    },
+    "lait-amande-maison": {
+      "title": "Hemgjord mandelmjölk",
+      "steps": [
+        "Blötlägg mandlarna i kallt vatten i 8 till 12 timmar (över natten), låt dem sedan rinna av och skölj dem.",
+        "Mixa mandlarna med 1 liter kallt vatten i 2 minuter (gärna med den urkärnade dadeln för en lätt sötad mjölk, valfritt) tills det blir en vit, slät vätska.",
+        "Sila genom en fin duk eller en mjölkpåse för växtmjölk och pressa ordentligt så att all mjölk kommer med.",
+        "Häll i en ren flaska och förvara i kylen i upp till 3 dagar, skaka före servering."
+      ]
+    },
+    "lait-avoine-maison": {
+      "title": "Hemgjord havredryck",
+      "steps": [
+        "Lägg 100 g havregryn och en nypa salt i en mixer tillsammans med 1 liter mycket kallt vatten.",
+        "Mixa bara 20 till 30 sekunder, inte längre, så att drycken inte blir slemmig.",
+        "Sila genom en fin duk eller en mjölkpåse för växtmjölk utan att pressa, låt bara rinna av.",
+        "Häll i en ren flaska, ställ kallt och skaka före servering; håller i 3 dagar."
+      ]
+    },
+    "lait-coco-maison": {
+      "title": "Hemgjord kokosmjölk på 10 minuter",
+      "steps": [
+        "Häll 500 ml varmt, inte kokande, vatten över den rivna kokosnöten med en nypa salt och låt dra i 10 minuter.",
+        "Mixa i 2 minuter på full effekt tills du får en tjock vit vätska.",
+        "Sila genom en ren duk eller en fin sil och pressa ordentligt för att få ut all mjölk.",
+        "Häll upp i en ren flaska, förvara i kylen och skaka före varje användning."
+      ]
+    },
+    "tofu-maison": {
+      "title": "Hemgjord tofu av torkad soja",
+      "steps": [
+        "Blötlägg 250 g torkad soja i 12 timmar i gott om kallt vatten, låt sedan rinna av och skölj.",
+        "Mixa sojan med 1,2 liter friskt vatten, häll i en kastrull, koka upp under omrörning och koka sedan 15 minuter på låg värme under skumning.",
+        "Sila genom en duk och pressa hårt för att få sojamjölken, låt den sedan svalna till cirka 80 °C.",
+        "Lös upp 5 g nigari i 1 dl varmt vatten, häll i mjölken i tre omgångar under försiktig omrörning, täck och låt ostna sig i 15 minuter.",
+        "Häll ostmassan i en form klädd med en duk, pressa i 20 minuter under en tyngd, stjälp upp och förvara i kallt vatten i kylen."
+      ]
+    },
+    "seitan-maison": {
+      "title": "Hemgjord seitan av vetegluten",
+      "steps": [
+        "Blanda 300 g vetegluten med 2,5 dl kallt vatten och 2 msk sojasås, knåda i 5 minuter till en elastisk deg och låt vila i 15 minuter.",
+        "Forma till en korv och skär i jämna bitar.",
+        "Låt 1,5 liter vatten med buljongtärningen, den krossade vitlöken och 2 msk sojasås komma upp i en sakta sjudning.",
+        "Lägg seitanen i buljongen, låt sjuda försiktigt i 45 minuter utan att koka och låt svalna i buljongen innan förvaring."
+      ]
+    },
+    "tempeh-maison": {
+      "title": "Hemgjord tempeh, fermenterad i 36 timmar",
+      "steps": [
+        "Blötlägg 300 g torkad soja i 12 timmar i kallt vatten, gnugga sedan bönorna mellan händerna för att få bort skalen, som flyter upp till ytan, och skölj.",
+        "Koka sojan i 30 minuter i sjudande vatten med vinägern, låt sedan rinna av ordentligt och lufttorka tills bönorna inte alls är fuktiga.",
+        "Blanda de ljumna bönorna, runt 35 °C, med tempehstartern, fyll två fryspåsar med hål var 2 cm och platta ut till 2 cm tjocklek.",
+        "Låt inkubera i 24 till 36 timmar vid 30 °C, till exempel i en avstängd ugn med lampan tänd eller i en yoghurtmaskin, tills ett tätt vitt mycel binder ihop alla bönor.",
+        "Stek eller ånga tempehn i minst 10 minuter före servering, aldrig rå, och förvara den i kylen."
+      ]
+    },
+    "miso-maison": {
+      "title": "Hemgjord miso, fermenterad i flera månader",
+      "steps": [
+        "Blötlägg 300 g torkad soja i 12 timmar i kallt vatten och låt sedan rinna av.",
+        "Koka sojan i 3 timmar under lock i sjudande vatten (eller 1 timme i tryckkokare) tills den lätt går att mosa mellan två fingrar, låt rinna av och spara 1,5 dl av kokvattnet.",
+        "Mosa den fortfarande ljumma sojan och blanda med koji och 100 g salt, tillsätt lite kokvatten tills du får en fast massa som går att forma till en boll.",
+        "Packa massan i en ren burk och pressa ut luften, strö resten av saltet ovanpå, täck med film som ligger an mot ytan och stäng.",
+        "Låt fermentera i 6 till 12 månader på en sval och mörk plats, ta bort eventuell mögel på ytan med en ren sked och förvara i kylen efter öppning."
+      ]
+    },
+    "bouillon-volaille-maison": {
+      "title": "Hemgjord kycklingbuljong",
+      "steps": [
+        "Lägg kycklinglåren i en stor gryta med 3 liter kallt vatten och låt sakta komma upp i kokning.",
+        "Skumma noggrant bort orenheterna som stiger upp till ytan under de första 10 minuterna.",
+        "Tillsätt morot, lök, purjolök och selleri i stora bitar, lagerblad, timjan, peppar och salt och låt sjuda i 2 timmar på mycket låg värme med lock på glänt.",
+        "Sila buljongen genom en fin sil, ta bort fettet, kyl ner den snabbt och förvara i kylen eller frysen."
+      ]
+    },
+    "bouillon-legumes-maison": {
+      "title": "Hemgjord grönsaksbuljong",
+      "steps": [
+        "Tvätta alla grönsaker utan att skala dem noggrant och skär moroten, löken, purjolöken, sellerin och tomaten i stora bitar.",
+        "Lägg grönsakerna i en stor kastrull med persilja, lagerblad, peppar, salt och 2 liter kallt vatten.",
+        "Låt sakta komma upp i kokning, skumma och låt sedan sjuda i 1 timme på låg värme med lock på glänt.",
+        "Sila buljongen, låt den svalna och förvara i kylen eller frysen."
+      ]
+    },
+    "fond-brun-veau-maison": {
+      "title": "Hemgjord brun kalvfond",
+      "steps": [
+        "Bred ut kalvbenen i en stor form och rosta dem i 45 minuter i ugnen på 230 °C, vänd dem, tills de är ordentligt bruna.",
+        "Tillsätt moroten och löken i stora bitar samt tomatpurén och rosta vidare i 15 minuter.",
+        "Lägg allt i en stor gryta, blanka formen med lite hett vatten, täck med 4 liter kallt vatten, tillsätt timjan och lagerblad, låt sakta komma upp i sjudning och skumma, och låt sedan sjuda i 6 timmar på mycket låg värme.",
+        "Sila fonden genom en fin sil, låt den vila för att få bort fettet, koka sedan ihop den i cirka 1 timme till ungefär 1,5 liter blank fond och förvara i kylen eller frysen."
+      ]
+    },
+    "pate-curry-rouge-maison": {
+      "title": "Hemgjord röd currypasta",
+      "steps": [
+        "Torrosta korianderfrön och spiskummin i en panna i 2 minuter och mortla dem sedan fint.",
+        "Ta bort det hårda yttre lagret på citrongräset och skiva det mycket tunt, skala sedan vitlök, schalottenlök och ingefära och ta bort fröna från chilin för en mildare pasta.",
+        "Mixa alla ingredienser med limens skal och saft, färsk koriander, salt och olja och tillsätt lite vatten till en len pasta, eller stöt dem i en mortel.",
+        "Förvara pastan i en ren burk under ett lager olja i kylen i upp till 2 veckor, eller frys in den i små portioner."
+      ]
+    },
+    "pate-curry-verte-maison": {
+      "title": "Hemgjord grön currypasta",
+      "steps": [
+        "Torrosta korianderfrön och spiskummin i en panna i 2 minuter och mortla dem sedan fint.",
+        "Ta bort det hårda yttre lagret på citrongräset och skiva det mycket tunt, skala sedan vitlök, schalottenlök och ingefära och ta bort fröna från de gröna chilifrukterna för en mildare pasta.",
+        "Mixa alla ingredienser med limens skal och saft, färsk koriander, basilika, salt och olja och tillsätt lite vatten till en len, klargrön pasta, eller stöt dem i en mortel.",
+        "Förvara pastan i en ren burk under ett lager olja i kylen i upp till 2 veckor, eller frys in den i små portioner."
+      ]
+    },
+    "garam-masala-maison": {
+      "title": "Hemgjord garam masala",
+      "steps": [
+        "Torrosta korianderfrön, spiskummin, kardemumma, kryddnejlika och peppar i en torr stekpanna i 3 minuter på medelvärme under omrörning tills de doftar.",
+        "Låt kryddorna svalna helt.",
+        "Mal dem fint i en kryddkvarn eller mortel tillsammans med kanelen och muskotnöten.",
+        "Förvara i en tät burk skyddad från ljus i upp till 3 månader."
+      ]
+    },
+    "ras-el-hanout-maison": {
+      "title": "Hemgjord ras el hanout, kryddblandning från Maghreb",
+      "steps": [
+        "Torrosta korianderfrön, spiskummin, kardemumma, kryddnejlika och peppar i en torr stekpanna i 3 minuter på medelvärme under omrörning.",
+        "Låt svalna och mal fint i en kryddkvarn eller mortel.",
+        "Blanda pulvret med ingefära, gurkmeja, kanel, muskotnöt och paprikapulver.",
+        "Förvara i en tät burk skyddad från ljus i upp till 3 månader."
+      ]
+    },
+    "beurre-cacahuete-maison": {
+      "title": "Hemgjort krämigt jordnötssmör",
+      "steps": [
+        "Bred ut de skalade jordnötterna på en plåt, rosta dem i 10 minuter i ugnen på 160 °C och låt dem svalna något.",
+        "Mixa i 8 till 10 minuter i en kraftig matberedare, skrapa ner kanterna då och då, tills smeten är slät och blank.",
+        "Tillsätt saltet och, om smeten är för tjock, oljan och mixa ytterligare 1 minut.",
+        "Häll i en ren burk och förvara i kylen i upp till 1 månad."
+      ]
+    },
+    "pate-a-tartiner-noisette-maison": {
+      "title": "Hemgjort hasselnöts- och chokladpålägg",
+      "steps": [
+        "Rosta hasselnötterna i 12 minuter i ugnen på 150 °C och gnugga dem sedan i en ren handduk för att få bort skalen.",
+        "Mixa hasselnötterna i 8 till 10 minuter och skrapa ner kanterna då och då tills de blir en slät och blank pasta.",
+        "Smält den mörka chokladen i vattenbad och låt den svalna i 5 minuter.",
+        "Tillsätt den smälta chokladen, florsockret, kakaon, mjölkpulvret och oljan i hasselnötspastan och mixa i 2 minuter tills den är jämn.",
+        "Häll i en ren burk och förvara i kylen i upp till 2 veckor."
+      ]
+    },
+    "praline-noisettes-amandes-maison": {
+      "title": "Hemgjord pralinpasta av hasselnötter och mandel",
+      "steps": [
+        "Rosta hasselnötterna och mandlarna i 10 minuter i ugnen på 160 °C.",
+        "Gör en torr karamell: smält sockret i en tjockbottnad kastrull på medelvärme, utan vatten och utan att röra, i 8 till 10 minuter tills det får en vacker bärnstensfärg.",
+        "Häll genast karamellen över nötterna, som ligger utbredda på en plåt med bakplåtspapper, och låt hårdna i 30 minuter.",
+        "Bryt i bitar och mixa i 10 till 15 minuter, skrapa ner kanterna regelbundet, först till pulver och sedan till en slät, blank pasta.",
+        "Häll i en ren burk och förvara i rumstemperatur i upp till 1 månad."
+      ]
+    },
+    "sucre-vanille-maison": {
+      "title": "Hemgjort vaniljsocker i burk",
+      "steps": [
+        "Dela vaniljstängerna på längden och skrapa ur fröna med en knivspets.",
+        "Skär de urskrapade stängerna i små bitar och mixa dem i 1 minut med sockret och fröna tills sockret är fint och doftande.",
+        "Häll i en tät burk och låt det dra i 1 vecka före användning, skaka då och då."
+      ]
+    },
+    "extrait-vanille-maison": {
+      "title": "Hemgjort vaniljextrakt med rom",
+      "steps": [
+        "Dela vaniljstängerna på längden utan att skära helt igenom, så att fröna blir kvar inuti.",
+        "Lägg stängerna i en ren flaska eller burk, skållad med kokande vatten och väl torkad, och täck dem helt med rom.",
+        "Förslut och skaka, låt sedan dra i minst 8 veckor skyddat från ljus i rumstemperatur och skaka en gång i veckan.",
+        "Använd som köpt vaniljextrakt, 1 tesked per tillagning; stängerna kan ligga kvar i flaskan."
+      ]
+    },
+    "sirop-de-sucre-maison": {
+      "title": "Hemgjord sockerlag till drycker och cocktails",
+      "steps": [
+        "Häll sockret och 3 dl vatten i en kastrull.",
+        "Låt koka upp under omrörning tills sockret har löst sig helt, koka sedan i 2 minuter utan att det får färg och tillsätt några droppar citronjuice så att det inte kristalliserar.",
+        "Låt svalna helt, häll sedan i en ren flaska och förvara i kylen i upp till 1 månad."
+      ]
+    },
+    "sirop-fraise-maison": {
+      "title": "Hemgjord jordgubbssaft",
+      "steps": [
+        "Skölj och kvista jordgubbarna, skär dem i bitar, blanda med sockret och citronens saft och låt dra i 1 timme.",
+        "Tillsätt 2,5 dl vatten, låt koka upp och sjuda sedan försiktigt i 15 minuter på låg värme under skumning.",
+        "Sila genom en fin sil utan att krama frukten och låt rinna av i 30 minuter.",
+        "Koka upp saften igen i 2 minuter, häll den kokhet i rena flaskor som skållats med kokande vatten, förslut och låt svalna, förvara sedan i kylen i upp till 2 veckor."
+      ]
+    },
+    "sauce-caramel-maison": {
+      "title": "Hemgjord kolasås med saltat smör",
+      "steps": [
+        "Värm grädden i en liten kastrull tills den precis börjar sjuda och håll den varm.",
+        "Strö sockret i ett tunt lager i en tjockbottnad kastrull och smält det på medelvärme, utan vatten och utan att röra, i 8 till 10 minuter tills det blir en bärnstensfärgad karamell.",
+        "Dra av från värmen och avbryt tillagningen genom att hälla i den varma grädden i en tunn stråle under vispning, försiktigt eftersom det stänker, tillsätt sedan det saltade smöret i bitar och vispa tills det smält.",
+        "Sjud 1 minut på låg värme om såsen är för tunn, häll sedan i en ren burk, låt svalna och förvara i kylen i upp till 2 veckor."
+      ]
+    },
+    "lait-concentre-sucre-maison": {
+      "title": "Hemgjord sötad kondenserad mjölk, långsamt inkokt",
+      "steps": [
+        "Häll mjölken och sockret i en stor kastrull med tjock botten och värm under omrörning tills sockret har löst sig.",
+        "Låt sjuda mycket försiktigt utan lock i 1 timme 30 minuter till 1 timme 45 minuter, rör ofta, tills mjölken har kokat ner till en tredjedel och blivit lätt bärnstensfärgad.",
+        "Låt svalna något och häll i en ren burk, sila bort eventuell hinna: mjölken tjocknar ytterligare när den svalnar.",
+        "Stäng burken och förvara i 1 vecka i kylen."
+      ]
+    },
+    "tomates-sechees-maison": {
+      "title": "Hemgjorda torkade tomater i olivolja",
+      "steps": [
+        "Tvätta tomaterna, dela dem på längden och ta bort kvistfästet.",
+        "Lägg dem med snittytan uppåt på en plåt, strö över salt och oregano och torka dem i ugnen på 100 °C i 5 till 6 timmar, tills de är skrynkliga och smidiga men inte krispiga.",
+        "Låt dem svalna helt.",
+        "Lägg dem i en ren burk och täck med olivolja, stäng och förvara upp till 2 veckor svalt, så att tomaterna hela tiden är täckta av olja."
+      ]
+    },
+    "pesto-basilic-maison": {
+      "title": "Hemgjord basilikapesto",
+      "steps": [
+        "Plocka basilikabladen, skala vitlöken och riv parmesanen.",
+        "Mixa eller stöt basilika, vitlök, pinjenötter och salt och tillsätt olivoljan lite i taget utan att blandningen blir för varm.",
+        "Rör ner parmesanen, smaka av och justera kryddningen.",
+        "Fyll på en ren burk, täck med ett tunt lager olivolja och förvara i 5 dagar i kylen."
+      ]
+    },
+    "choucroute-crue-maison": {
+      "title": "Hemgjord rå surkål, mjölksyrajäst",
+      "steps": [
+        "Ta bort skadade blad och kärnan från kålen, strimla den mycket fint och väg den.",
+        "Blanda den med saltet (2 % av kålens vikt) och kummin och knåda för hand i 10 minuter tills den avger mycket saft.",
+        "Packa kålen hårt i en stor ren burk och tryck ut luften så att saften täcker den helt, och tyngd ned med en ren vikt.",
+        "Stäng utan att dra åt och låt jäsa i 3 till 4 veckor i rumstemperatur, skyddat från ljus. Öppna då och då för att släppa ut gas och håll kålen under saften.",
+        "Smaka av, stäng och förvara i kylen, där surkålen håller i flera månader."
+      ]
+    },
+    "cornichons-maison-au-vinaigre": {
+      "title": "Hemgjorda inlagda gurkor med dill",
+      "steps": [
+        "Gnugga gurkorna för att ta bort ludden, skär av topparna, blanda dem med saltet och låt dem dra vatten i 12 timmar svalt.",
+        "Skölj, låt rinna av och torka dem noga.",
+        "Fördela dem i steriliserade burkar med dill, skalad vitlök, skivad schalottenlök, senapsfrön och peppar. Koka upp vinägern med 2,5 dl vatten och häll den kokande över gurkorna.",
+        "Stäng burkarna genast, sterilisera dem 10 minuter i kokande vatten och låt dem svalna.",
+        "Vänta 3 veckor innan de äts och förvara i kylen efter öppning."
+      ]
     }
   },
   "ingredients": {
@@ -4965,6 +5608,24 @@
     "pain-hot-dog": "Korvbröd",
     "graines-basilic": "Basilikafrön",
     "yerba-mate": "Maté (yerba mate)",
-    "rooibos": "Rooibosté"
+    "rooibos": "Rooibosté",
+    "presure": "Löpe",
+    "acide-citrique": "Citronsyra",
+    "lait-chevre": "Getmjölk",
+    "grains-kefir": "Mjölkkefirkorn",
+    "soja-sec": "Torkade gula sojabönor",
+    "nigari": "Nigari (magnesiumklorid)",
+    "gluten-ble": "Vetegluten",
+    "ferment-tempeh": "Tempehstarter",
+    "koji": "Riskoji",
+    "os-veau": "Kalvben",
+    "clou-girofle": "Kryddnejlikor",
+    "foie-gras-cru": "Rå ankfoie gras",
+    "foie-volaille": "Kycklinglever",
+    "boyau-porc": "Fjälster (svintarm för korv)",
+    "boyau-mouton": "Fårtarm (för merguez)",
+    "cornichon-frais": "Färska inläggningsgurkor",
+    "levain": "Surdegsgrund",
+    "psyllium": "Psylliumfrön, pulver"
   }
 }
