@@ -28,6 +28,7 @@ import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
 import useLectureVoix from './useLectureVoix';
 import BoutonLectureVoix from './BoutonLectureVoix';
 import { plusUneMinute } from '../../lib/menus/minuteurs';
+import useCuisineFinie from './useCuisineFinie';
 
 // minuteurs de la cuisine en lot : alarmes à part de celles des recettes, fins gardées si l'app est tuée
 const LOT_GROUP = 'lot';
@@ -91,14 +92,16 @@ const fmt = (sec) => {
 
 // guided (cuisine en lot) : { steps:[{ text, title, timerSec }], startIdx, onAdvance(i), onFinish() }.
 // pasAPas : une recette, étape par étape (« Le faire moi-même »).
-export default function CookMode({ id, persons, onClose, guided, pasAPas }) {
-  if (!guided && !pasAPas) return <KitchenMode id={id} persons={persons} onClose={onClose} />;
-  return <StepCook id={id} persons={persons} onClose={onClose} guided={guided} />;
+export default function CookMode({ id, persons, onClose, guided, pasAPas, mealKey }) {
+  if (!guided && !pasAPas)
+    return <KitchenMode id={id} persons={persons} onClose={onClose} mealKey={mealKey} />;
+  return <StepCook id={id} persons={persons} onClose={onClose} guided={guided} mealKey={mealKey} />;
 }
 
-function StepCook({ id, persons, onClose, guided }) {
+function StepCook({ id, persons, onClose, guided, mealKey }) {
   const t = useT();
   const { recipeById, texts, ingredients, lang, markCooked } = useMenus();
+  const noterMange = useCuisineFinie(id, mealKey);
   const recipe = recipeById.get(id);
   const seq = guided ? guided.steps : null;
   const stepsSt = useRecipeSteps(!seq && recipe ? id : null, texts);
@@ -347,7 +350,10 @@ function StepCook({ id, persons, onClose, guided }) {
       if (guided) {
         await guided.onAdvance(cur);
         await guided.onFinish();
-      } else await markCooked(id);
+      } else {
+        await markCooked(id);
+        await noterMange();
+      }
     } catch {
       // ignorée : l'écran se ferme quand même
     } finally {

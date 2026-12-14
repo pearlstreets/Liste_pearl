@@ -64,6 +64,7 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
 import { plusUneMinuteCuisson, plusUneMinuteEtape } from '../../lib/menus/minuteurs';
+import useCuisineFinie from './useCuisineFinie';
 
 // ancienne clé unique (un seul repas en cours pour toutes les recettes) : relue une fois pour migrer
 export const SAVE_KEY = 'menus.cuisineEnCours';
@@ -84,9 +85,10 @@ const minutes = (sec) => Math.max(1, Math.round(sec / 60));
 const planSig = (plan) =>
   plan.tasks.map((x) => `${x.src}:${x.d}:${x.cook ? x.cook.k : ''}`).join('|');
 
-export default function KitchenMode({ id, persons, onClose }) {
+export default function KitchenMode({ id, persons, onClose, mealKey }) {
   const t = useT();
   const { recipeById, texts, ingredients, lang, markCooked, profile } = useMenus();
+  const noterMange = useCuisineFinie(id, mealKey);
   const recipe = recipeById.get(id);
   // Fin du plat : « Vous avez aimé ? » en une touche, jamais bloquant (× l'écarte, Terminer reste là).
   const notePrivee = useNotePrivee(recipe && !recipe.custom ? id : null, null);
@@ -414,6 +416,8 @@ export default function KitchenMode({ id, persons, onClose }) {
     try {
       await markCooked(id);
     } catch {}
+    // repas de la semaine cuisiné : coché « Mangé » dans le suivi (élan de l'accueil)
+    await noterMange();
     AsyncStorage.removeItem(saveKey).catch(() => {});
     cancelCookAlarms(alarmGroup);
     oublierMinuteursLibres(libresKeyOf(id), alarmGroup);
