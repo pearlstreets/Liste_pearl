@@ -80,7 +80,8 @@ test('20 recettes réelles : titre anglais et ingrédients principaux présents'
       }
     } else {
       // l'ingrédient le plus lourd qui se voit dans l'assiette
-      const roles = P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, false);
+      // dessert : beurre, oeuf, lait dans la pâte, comme pour les générées (14/12/2026, religieuses au chocolat)
+      const roles = P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, r.recette.course === 'dessert');
       expect(roles.visibles.length).toBeGreaterThan(0);
       expect(bas).toContain(roles.visibles[0].nom.toLowerCase());
     }
