@@ -7312,6 +7312,143 @@
         "Add the sugar, balsamic vinegar, red wine, thyme and pepper, and cook gently for 30 minutes until thick and glossy.",
         "Pour it boiling into sterilised jars, seal and turn upside down until cool; serve with foie gras, pâté or cheese, and keep for 3 weeks in the fridge once opened."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Homemade turkey cordon bleu with ham and Emmental",
+      "steps": [
+        "Flatten the 4 escalopes between two sheets of baking paper to 5 mm thick, then season with salt and pepper.",
+        "Lay a folded slice of ham and 30 g of sliced Emmental on one half of each escalope, fold the other half over and press the edges firmly.",
+        "Dip each cordon bleu in the flour, then the beaten eggs, then the breadcrumbs, pressing to seal the edges.",
+        "Fry for 6 minutes per side over medium heat in the oil and butter, until the coating is golden and the cheese melted, then serve with a salad or green beans."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Camargue-style beef gardiane with black olives and rice",
+      "steps": [
+        "Cut the beef into large cubes and put it in a bowl with the sliced onions, crushed garlic, thyme, bay leaves and red wine, cover and marinate for 12 hours in the fridge.",
+        "Drain the meat, keeping the marinade, pat it dry, then brown it with the lardons in the olive oil in a casserole, sprinkle with flour and stir for 1 minute.",
+        "Pour in the marinade with its aromatics, season with salt and pepper, bring to the boil, then cover and simmer for 2 hours 30 minutes over very low heat.",
+        "Add the black olives 20 minutes before the end, then serve the gardiane with boiled rice."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Sète-style monkfish bourride with aioli",
+      "steps": [
+        "Cut the monkfish into chunks. Fry the sliced leek, carrots, fennel and onion in 2 tablespoons of olive oil for 5 minutes, then add the white wine, fish stock and 500 ml of water with the bay leaf and thyme.",
+        "Bring to a simmer, add the monkfish, season with salt and pepper and poach for 12 minutes over low heat without boiling.",
+        "Meanwhile, pound the garlic with a pinch of salt, add the egg yolks and whisk the aioli, pouring in the remaining oil in a thin stream.",
+        "Lift out the fish and vegetables and keep warm. Off the heat, gradually whisk 500 ml of hot broth into half the aioli, then thicken over very low heat for 3 minutes without boiling.",
+        "Toast the bread, place it in the plates, top with the fish and vegetables, coat with the sauce and serve with the rest of the aioli."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Lime tart",
+      "steps": [
+        "Preheat the oven to 180 °C. Line a tin with the shortcrust pastry, prick the base, cover with baking paper and baking beans and blind bake for 20 minutes, then let cool.",
+        "Finely grate the zest of 2 limes and squeeze all 5 limes to get about 120 ml of juice.",
+        "In a saucepan, whisk the eggs, sugar, juice and zest, then cook over low heat, whisking constantly, for about 7 minutes until the curd thickens. Off the heat, whisk in the butter in pieces.",
+        "Pour the curd into the tart case and leave to set in the fridge for 2 hours before serving."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Sète-style tielle, octopus and tomato pie",
+      "steps": [
+        "Mix the flour, yeast, salt, 4 tablespoons of olive oil and 200 ml of lukewarm water, knead for 5 minutes and leave to rise for 1 hour under a cloth.",
+        "Cut the octopus into small pieces. Fry the chopped onion and garlic in the remaining oil, add the octopus, passata, tomato paste, chilli and bay leaf, and simmer covered for 40 minutes until the sauce is thick. Season with pepper.",
+        "Preheat the oven to 180 °C. Roll out two thirds of the dough into an oiled tin, fill with the cooled filling, cover with the rest of the dough and pinch the edges to seal.",
+        "Brush with beaten egg, prick the top and bake for 45 minutes until well browned. Serve warm or cold."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Marseille panisses, chickpea flour fries",
+      "steps": [
+        "Bring 1 litre of water to the boil with the salt and olive oil, pour in the chickpea flour in a stream while whisking, then cook for 10 minutes over low heat, stirring constantly with a wooden spoon.",
+        "Pour the thick batter into an oiled dish 2 cm deep, smooth it and leave to cool for 2 hours until firm.",
+        "Turn out and cut into sticks, then fry in batches for 5 minutes in the hot oil until golden and crisp.",
+        "Drain on kitchen paper, season with salt and pepper and serve at once."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Homemade pâté en croûte with pork, veal and pistachios",
+      "steps": [
+        "Rub the flour, 1 teaspoon of salt and the diced butter together with your fingertips, add one egg and 60 ml of cold water, form a ball and let it rest for 1 hour in the fridge.",
+        "Coarsely mince the pork shoulder and veal, dice the chicken livers, then mix with the cognac, pistachios, nutmeg, the rest of the salt and the pepper.",
+        "Line a loaf tin with two thirds of the pastry, leaving it overhanging, pack in the filling, cover with the rest of the pastry, seal the edges and cut two chimneys in the centre.",
+        "Brush with beaten egg and bake for 1 hour 30 minutes at 190 °C, covering with foil if the top browns too much.",
+        "Soak the gelatine, dissolve it in 250 ml of hot stock, pour this lukewarm stock in through the chimneys, then leave to cool and set for 12 hours in the fridge before slicing."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Complete buckwheat galette with ham, egg and cheese",
+      "steps": [
+        "Mix the buckwheat flour, salt, one egg and 550 ml of cold water added gradually, whisk until smooth and leave the batter to rest for 1 hour.",
+        "Heat a large buttered pan, pour in a ladle of batter, spread it thinly and cook for 2 minutes until the edges lift.",
+        "Without turning the galette, scatter over 40 g of grated Emmental and a slice of ham, crack an egg into the centre and cook covered for 2 minutes until the white has set.",
+        "Fold the edges towards the centre to make a square, leaving the yolk visible, season with pepper and serve at once. Repeat for the other 3 galettes."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Rum baba",
+      "steps": [
+        "Dissolve the yeast in the lukewarm milk, then mix with the flour, 20 g of sugar, the salt and the eggs, knead for 5 minutes, add the lukewarm melted butter and leave to rise for 1 hour in a buttered ring mould.",
+        "Bake for 25 minutes at 180 °C until well browned, then turn out onto a rack.",
+        "Boil 600 ml of water with the rest of the sugar and the lemon zest for 5 minutes, let it cool slightly and add the rum.",
+        "Slowly spoon the syrup over the still warm baba several times until well soaked, then serve chilled."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Turkish coffee with cardamom",
+      "steps": [
+        "Pour 280 ml of cold water into a cezve or small pan, add the very finely ground coffee, sugar and cardamom, and stir just once.",
+        "Heat over low heat without stirring for about 3 minutes, until a thick foam rises. Remove from the heat just before it boils.",
+        "Spoon a little foam into 4 small cups first, then gently pour in the coffee and let it rest for 1 minute so the grounds settle before drinking."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Homemade ginger and honey lemonade",
+      "steps": [
+        "Peel and grate the ginger, put it in 300 ml of boiling water with the honey and leave to infuse for 10 minutes.",
+        "Strain the infusion and mix it with the juice of the squeezed lemons and 700 ml of cold water.",
+        "Chill and serve ice cold with lemon slices."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Viennese hot chocolate with whipped cream",
+      "steps": [
+        "Whip the well chilled cream with the icing sugar into firm whipped cream and keep it cold.",
+        "Heat the milk without boiling, add the chopped chocolate and whisk for 5 minutes over low heat until smooth and frothy.",
+        "Pour into 4 large cups, top with a dome of whipped cream, dust with cocoa and serve at once."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, triangle cookies with poppy seed filling",
+      "steps": [
+        "Rub the flour, baking powder, 100 g of sugar and cold diced butter together with your fingertips, add the egg and vanilla, form a ball and chill for 30 minutes.",
+        "Coarsely grind the poppy seeds and cook them over low heat for 10 minutes with the milk, honey and remaining sugar, stirring, then add the lemon zest and leave to cool.",
+        "Preheat the oven to 180 °C. Roll the dough out to 4 mm, cut 8 cm rounds, put a teaspoon of filling in the centre and fold up three sides, pinching the corners to form a triangle.",
+        "Bake for 15 minutes on a lined tray until the edges are golden.",
+        "Leave to cool on a rack before serving."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani puri, crisp puffed balls with spiced water",
+      "steps": [
+        "Mix the fine semolina, flour, a pinch of salt and about 90 ml of lukewarm water into a firm dough, knead for 5 minutes and leave to rest for 30 minutes under a damp cloth.",
+        "Boil the chickpeas soaked the day before and the potatoes, then roughly mash them with a little cumin and salt.",
+        "Roll the dough out very thinly, cut 5 cm rounds and fry them a few at a time in very hot oil, pressing gently so they puff up. Drain on kitchen paper.",
+        "Blend the mint, coriander, chilli, remaining cumin, tamarind paste, sugar, lime juice and 1 litre of ice cold water, then add salt.",
+        "When ready to eat, poke a hole in each puri with your thumb, fill with potato and chickpeas, top up with the spiced water and eat in one bite."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona, soft Spanish almond nougat",
+      "steps": [
+        "Toast the blanched almonds for 10 minutes in the oven at 170 °C until golden, then let them cool.",
+        "Blend them for a long time until you get an oily, almost smooth paste.",
+        "Heat the honey and sugar in a pan to 140 °C, stirring. Whisk the egg white to stiff peaks and pour in the syrup in a thin stream while whisking.",
+        "Add the almond paste, cinnamon and lemon zest, then stir constantly for 10 minutes over very low heat until the mixture is even and comes away from the sides.",
+        "Pour into a rectangular tin lined with baking paper, cover, press with a weight and leave to rest for 24 hours before slicing."
+      ]
     }
   },
   "ingredients": {

@@ -7312,6 +7312,143 @@
         "Zucker, Balsamessig, Rotwein, Thymian und Pfeffer zugeben und 30 Minuten bei schwacher Hitze einkochen, bis die Masse dick und glänzend ist.",
         "Kochend heiß in sterilisierte Gläser füllen, verschließen und bis zum Abkühlen umdrehen; zu Foie gras, Pastete oder Käse servieren und nach dem Öffnen 3 Wochen im Kühlschrank aufbewahren."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Hausgemachtes Cordon bleu von der Pute mit Schinken und Emmentaler",
+      "steps": [
+        "Die 4 Schnitzel zwischen zwei Lagen Backpapier auf 5 mm Dicke klopfen, dann salzen und pfeffern.",
+        "Auf eine Hälfte jedes Schnitzels eine gefaltete Scheibe Schinken und 30 g Emmentaler in Scheiben legen, die andere Hälfte darüberklappen und die Ränder fest andrücken.",
+        "Jedes Cordon bleu in Mehl, dann in verquirltem Ei und zuletzt in Paniermehl wenden und die Ränder gut andrücken.",
+        "In Öl und Butter bei mittlerer Hitze 6 Minuten pro Seite braten, bis die Panade goldbraun und der Käse geschmolzen ist, und mit Salat oder grünen Bohnen servieren."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Gardiane vom Rind nach Art der Camargue mit schwarzen Oliven und Reis",
+      "steps": [
+        "Das Rindfleisch in große Würfel schneiden und mit den Zwiebelstreifen, zerdrücktem Knoblauch, Thymian, Lorbeer und Rotwein in eine Schüssel geben, abdecken und 12 Stunden im Kühlschrank marinieren.",
+        "Das Fleisch abtropfen lassen, die Marinade aufbewahren, trocken tupfen und mit den Speckwürfeln im Olivenöl in einem Schmortopf anbraten, mit Mehl bestäuben und 1 Minute rühren.",
+        "Die Marinade mit den Gewürzen angießen, salzen, pfeffern, aufkochen, dann zugedeckt 2 Stunden 30 Minuten bei sehr schwacher Hitze schmoren.",
+        "Die schwarzen Oliven 20 Minuten vor Ende zugeben und die Gardiane mit gekochtem Reis servieren."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Bourride aus Sète mit Seeteufel und Aioli",
+      "steps": [
+        "Den Seeteufel in Stücke schneiden. Lauch, Karotten, Fenchel und Zwiebel in Streifen in 2 Esslöffeln Olivenöl 5 Minuten andünsten, dann Weißwein, Fischfond und 500 ml Wasser mit Lorbeer und Thymian zugeben.",
+        "Zum Sieden bringen, den Seeteufel zugeben, salzen, pfeffern und 12 Minuten bei schwacher Hitze garziehen lassen, ohne zu kochen.",
+        "Inzwischen den Knoblauch mit einer Prise Salz zerstoßen, die Eigelbe zugeben und mit dem restlichen Öl in dünnem Strahl zu einer Aioli aufschlagen.",
+        "Fisch und Gemüse herausnehmen und warm halten. Neben dem Herd 500 ml heiße Brühe nach und nach unter die Hälfte der Aioli schlagen und bei sehr schwacher Hitze 3 Minuten andicken, ohne zu kochen.",
+        "Das Brot rösten, auf die Teller legen, Fisch und Gemüse darauf verteilen, mit Sauce überziehen und mit der restlichen Aioli servieren."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Limettentarte",
+      "steps": [
+        "Den Backofen auf 180 °C vorheizen. Eine Form mit dem Mürbeteig auslegen, den Boden einstechen, mit Backpapier und Hülsenfrüchten belegen und 20 Minuten blind backen, dann abkühlen lassen.",
+        "Die Schale von 2 Limetten fein abreiben und alle 5 Limetten auspressen, um etwa 120 ml Saft zu erhalten.",
+        "In einem Topf Eier, Zucker, Saft und Schale verquirlen und bei schwacher Hitze unter ständigem Rühren etwa 7 Minuten kochen, bis die Creme eindickt. Vom Herd nehmen und die Butter stückweise unterrühren.",
+        "Die Creme auf den Tarteboden gießen und vor dem Servieren 2 Stunden im Kühlschrank fest werden lassen."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Tielle aus Sète, Pastete mit Pulpo und Tomate",
+      "steps": [
+        "Mehl, Hefe, Salz, 4 Esslöffel Olivenöl und 200 ml lauwarmes Wasser mischen, 5 Minuten kneten und zugedeckt 1 Stunde gehen lassen.",
+        "Den Pulpo klein schneiden. Gehackte Zwiebel und Knoblauch im restlichen Öl anbraten, Pulpo, passierte Tomaten, Tomatenmark, Chili und Lorbeer zugeben und zugedeckt 40 Minuten schmoren, bis die Sauce dick ist. Pfeffern.",
+        "Den Backofen auf 180 °C vorheizen. Zwei Drittel des Teigs in einer geölten Form auslegen, die abgekühlte Füllung einfüllen, mit dem restlichen Teig bedecken und die Ränder fest zusammendrücken.",
+        "Mit verquirltem Ei bestreichen, die Oberfläche einstechen und 45 Minuten goldbraun backen. Lauwarm oder kalt servieren."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Panisses aus Marseille aus Kichererbsenmehl",
+      "steps": [
+        "1 Liter Wasser mit Salz und Olivenöl aufkochen, das Kichererbsenmehl unter Rühren einrieseln lassen und 10 Minuten bei schwacher Hitze unter ständigem Rühren mit einem Holzlöffel kochen.",
+        "Die dicke Masse 2 cm hoch in eine geölte Form gießen, glatt streichen und 2 Stunden fest werden lassen.",
+        "Stürzen, in Stäbchen schneiden und portionsweise 5 Minuten im heißen Öl goldbraun und knusprig frittieren.",
+        "Auf Küchenpapier abtropfen lassen, salzen, pfeffern und sofort servieren."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Hausgemachte Pastete im Teigmantel mit Schwein, Kalb und Pistazien",
+      "steps": [
+        "Mehl, 1 Teelöffel Salz und die Butter in Stücken mit den Fingerspitzen verreiben, ein Ei und 60 ml kaltes Wasser zugeben, zu einer Kugel formen und 1 Stunde kalt stellen.",
+        "Schweinenacken und Kalbfleisch grob hacken, die Geflügelleber würfeln und alles mit dem Cognac, den Pistazien, Muskat, dem restlichen Salz und Pfeffer vermischen.",
+        "Eine Kastenform mit zwei Dritteln des Teigs auslegen, den Rand überstehen lassen, die Füllung fest hineindrücken, mit dem restlichen Teig bedecken, die Ränder verschließen und in der Mitte zwei Kamine einschneiden.",
+        "Mit verquirltem Ei bestreichen und 1 Stunde 30 Minuten bei 190 °C backen, bei zu starker Bräunung mit Alufolie abdecken.",
+        "Die Gelatine einweichen, in 250 ml heißer Brühe auflösen, die lauwarme Brühe durch die Kamine gießen und die Pastete vor dem Aufschneiden 12 Stunden im Kühlschrank fest werden lassen."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Galette complète aus Buchweizen mit Schinken, Ei und Käse",
+      "steps": [
+        "Buchweizenmehl, Salz, ein Ei und nach und nach 550 ml kaltes Wasser zu einem glatten Teig verrühren und 1 Stunde ruhen lassen.",
+        "Eine große Pfanne mit Butter erhitzen, eine Kelle Teig hineingeben, dünn verstreichen und 2 Minuten backen, bis sich die Ränder lösen.",
+        "Ohne zu wenden 40 g geriebenen Emmentaler und eine Scheibe Schinken darauf verteilen, ein Ei in die Mitte schlagen und zugedeckt 2 Minuten garen, bis das Eiweiß gestockt ist.",
+        "Die Ränder zur Mitte einschlagen, sodass ein Quadrat entsteht und das Eigelb sichtbar bleibt, pfeffern und sofort servieren. Mit den 3 anderen Galettes ebenso verfahren."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Baba au Rhum",
+      "steps": [
+        "Die Hefe in der lauwarmen Milch auflösen und mit Mehl, 20 g Zucker, Salz und den Eiern 5 Minuten kneten, die lauwarme geschmolzene Butter einarbeiten und in einer gefetteten Savarinform 1 Stunde gehen lassen.",
+        "25 Minuten bei 180 °C goldbraun backen und auf ein Gitter stürzen.",
+        "600 ml Wasser mit dem restlichen Zucker und der Zitronenschale 5 Minuten kochen, etwas abkühlen lassen und den Rum zugeben.",
+        "Den noch lauwarmen Baba mehrmals langsam mit dem Sirup tränken, bis er gut vollgesogen ist, und gekühlt servieren."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Türkischer Kaffee mit Kardamom",
+      "steps": [
+        "280 ml kaltes Wasser in einen Cezve oder kleinen Topf geben, den sehr fein gemahlenen Kaffee, Zucker und Kardamom zugeben und nur einmal umrühren.",
+        "Bei schwacher Hitze ohne Rühren etwa 3 Minuten erhitzen, bis ein dicker Schaum aufsteigt. Kurz vor dem Kochen vom Herd nehmen.",
+        "Zuerst etwas Schaum auf 4 kleine Tassen verteilen, dann den Kaffee langsam eingießen und 1 Minute ruhen lassen, damit sich der Satz absetzt."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Hausgemachte Zitronenlimonade mit Ingwer und Honig",
+      "steps": [
+        "Den Ingwer schälen und reiben, mit dem Honig in 300 ml kochendes Wasser geben und 10 Minuten ziehen lassen.",
+        "Den Aufguss abseihen und mit dem Saft der ausgepressten Zitronen und 700 ml kaltem Wasser mischen.",
+        "Kalt stellen und eisgekühlt mit Zitronenscheiben servieren."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Wiener Heiße Schokolade mit Schlagsahne",
+      "steps": [
+        "Die gut gekühlte Sahne mit dem Puderzucker steif schlagen und kalt stellen.",
+        "Die Milch erhitzen, ohne sie kochen zu lassen, die gehackte Schokolade zugeben und 5 Minuten bei schwacher Hitze glatt und schaumig schlagen.",
+        "In 4 große Tassen gießen, mit einer Haube Schlagsahne krönen, mit Kakao bestäuben und sofort servieren."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, dreieckige Plätzchen mit Mohnfüllung",
+      "steps": [
+        "Mehl, Backpulver, 100 g Zucker und kalte Butterwürfel mit den Fingerspitzen verreiben, Ei und Vanille zugeben, zu einer Kugel formen und 30 Minuten kalt stellen.",
+        "Den Mohn grob mahlen und mit Milch, Honig und dem restlichen Zucker 10 Minuten bei schwacher Hitze unter Rühren kochen, dann die Zitronenschale zugeben und abkühlen lassen.",
+        "Den Backofen auf 180 °C vorheizen. Den Teig 4 mm dick ausrollen, Kreise von 8 cm ausstechen, einen Teelöffel Füllung in die Mitte setzen und drei Ränder hochklappen, die Ecken zu einem Dreieck zusammendrücken.",
+        "15 Minuten auf einem mit Backpapier belegten Blech backen, bis die Ränder hellgolden sind.",
+        "Vor dem Servieren auf einem Gitter abkühlen lassen."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani Puri, knusprige Teigbällchen mit Würzwasser",
+      "steps": [
+        "Feinen Grieß, Mehl, eine Prise Salz und etwa 90 ml lauwarmes Wasser zu einem festen Teig verarbeiten, 5 Minuten kneten und 30 Minuten unter einem feuchten Tuch ruhen lassen.",
+        "Die am Vortag eingeweichten Kichererbsen und die Kartoffeln in Wasser garen und mit etwas Kreuzkümmel und Salz grob zerdrücken.",
+        "Den Teig sehr dünn ausrollen, Kreise von 5 cm ausstechen und portionsweise in sehr heißem Öl frittieren, dabei leicht andrücken, damit sie aufgehen. Auf Küchenpapier abtropfen lassen.",
+        "Minze, Koriander, Chili, restlichen Kreuzkümmel, Tamarindenpaste, Zucker, Limettensaft und 1 Liter eiskaltes Wasser mixen und salzen.",
+        "Zum Essen jedes Puri mit dem Daumen anstechen, mit Kartoffel und Kichererbsen füllen, mit Würzwasser auffüllen und in einem Bissen essen."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona, weicher spanischer Mandelnougat",
+      "steps": [
+        "Die blanchierten Mandeln 10 Minuten bei 170 °C im Ofen goldgelb rösten und abkühlen lassen.",
+        "Lange mixen, bis eine ölige, fast glatte Paste entsteht.",
+        "Honig und Zucker in einem Topf unter Rühren auf 140 °C erhitzen. Das Eiweiß steif schlagen und den Sirup in dünnem Strahl unter Schlagen einlaufen lassen.",
+        "Mandelpaste, Zimt und Zitronenschale zugeben und 10 Minuten bei sehr schwacher Hitze ständig rühren, bis die Masse gleichmäßig ist und sich vom Rand löst.",
+        "In eine mit Backpapier ausgelegte rechteckige Form füllen, abdecken, mit einem Gewicht beschweren und 24 Stunden ruhen lassen, bevor man ihn in Scheiben schneidet."
+      ]
     }
   },
   "ingredients": {
