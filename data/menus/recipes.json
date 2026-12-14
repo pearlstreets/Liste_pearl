@@ -54886,5 +54886,1485 @@
    "0": "feu",
    "2": "feu"
   }
+ },
+ {
+  "id": "tomates-pelees-maison-en-bocaux",
+  "image": false,
+  "course": "entree",
+  "timeMin": 120,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "leger",
+   "ete"
+  ],
+  "kcal": 104,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tomate",
+    "qty": 2000,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "basilic",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 60,
+   "3": 2700
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "ratatouille-en-bocaux-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 180,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "automne"
+  ],
+  "kcal": 350,
+  "protein": 7,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "aubergine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "courgette",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "poivron",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 900,
+   "2": 2400,
+   "3": 5400
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "poivrons-grilles-marines-huile",
+  "image": false,
+  "course": "entree",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "four"
+  ],
+  "kcal": 694,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "poivron",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "vinaigre-balsamique",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "origan",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 900
+  },
+  "stepKinds": {
+   "0": "four",
+   "1": "repos"
+  },
+  "ovenTempC": 240
+ },
+ {
+  "id": "champignons-marines-huile-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 90,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "automne"
+  ],
+  "kcal": 662,
+  "protein": 7,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "champignon",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "2": 3600
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "artichauts-marines-huile-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 120,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "printemps"
+  ],
+  "kcal": 823,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "artichaut",
+    "qty": 8,
+    "unit": "u"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "origan",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 600,
+   "2": 3600
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "sardines-huile-maison-en-bocaux",
+  "image": false,
+  "course": "entree",
+  "timeMin": 240,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 1102,
+  "protein": 49,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "sardine-fraiche",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "laurier",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "3": 9000
+  },
+  "stepKinds": {
+   "1": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "thon-au-naturel-maison-en-bocaux",
+  "image": false,
+  "course": "entree",
+  "timeMin": 240,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "leger",
+   "ete"
+  ],
+  "kcal": 368,
+  "protein": 60,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "steak-thon",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 900,
+   "3": 10800
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "peches-au-sirop-maison-en-bocaux",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 90,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "ete"
+  ],
+  "kcal": 483,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "peche",
+    "qty": 10,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 30,
+   "2": 300,
+   "3": 1800
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "chutney-de-mangue-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 419,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre-cidre",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "raisins-secs",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "graines-moutarde",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 3000
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "chutney-oignons-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 80,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 442,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oignon-rouge",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre-balsamique",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "vinaigre-cidre",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "raisins-secs",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 1200,
+   "2": 2400
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "chutney-tomates-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 105,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "ete"
+  ],
+  "kcal": 464,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tomate",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre-cidre",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "raisins-secs",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "graines-moutarde",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 4500
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-fraises-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 100,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "printemps"
+  ],
+  "kcal": 802,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 900
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-cerises-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 873,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cerise",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1200
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-figues-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "automne"
+  ],
+  "kcal": 779,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "figue",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1500
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-mures-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 100,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "automne"
+  ],
+  "kcal": 874,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mure",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 750,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 900
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-myrtilles-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 100,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 850,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "myrtille",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 900
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-rhubarbe-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 110,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "printemps"
+  ],
+  "kcal": 760,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "rhubarbe",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1200
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-peches-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 847,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "peche",
+    "qty": 8,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1500
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-mirabelles-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 861,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mirabelle",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1200
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-mangue-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 110,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver"
+  ],
+  "kcal": 698,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1500
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-framboises-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 90,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 878,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "framboise",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 750,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 600
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-prunes-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete",
+   "automne"
+  ],
+  "kcal": 861,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "prune",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1500
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "marmelade-oranges-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 180,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver"
+  ],
+  "kcal": 1119,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 1000,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 43200,
+   "3": 1800
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "confiture-oignons-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 365,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oignon",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre-balsamique",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "key": "vin-rouge",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 1500,
+   "2": 1800
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
  }
 ]
