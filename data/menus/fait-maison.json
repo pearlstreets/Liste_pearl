@@ -63,5 +63,13 @@
   "mayonnaise": ["mayonnaise-maison"],
   "ketchup": ["ketchup-maison"],
   "sauce-barbecue": ["sauce-barbecue-maison"],
-  "pate-levee-feuilletee": ["pate-levee-feuilletee-maison"]
+  "pate-levee-feuilletee": ["pate-levee-feuilletee-maison"],
+  "tomate-concassee": ["tomates-pelees-maison-en-bocaux"],
+  "coeur-artichaut": ["artichauts-marines-huile-maison"],
+  "sardine": ["sardines-huile-maison-en-bocaux"],
+  "thon-conserve": ["thon-au-naturel-maison-en-bocaux"],
+  "confiture": ["confiture-de-fraises-maison", "confiture-de-framboises-maison", "confiture-de-cerises-maison", "confiture-de-mures-maison", "confiture-de-myrtilles-maison", "confiture-de-figues-maison", "confiture-de-peches-maison", "confiture-de-mirabelles-maison", "confiture-de-prunes-maison", "confiture-de-rhubarbe-maison", "confiture-de-mangue-maison", "marmelade-oranges-maison"],
+  "pain-campagne": ["pain-au-levain-maison"],
+  "vanille": ["extrait-vanille-maison"],
+  "cereales": ["granola-maison-miel"]
 }

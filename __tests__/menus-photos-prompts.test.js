@@ -24,8 +24,8 @@ beforeAll(() => {
   parId = new Map(prompts.map((p) => [p.id, p]));
 });
 
-test('liste de travail : 428 recettes écrites à la main sans photo, tout le catalogue généré, 512 ingrédients', () => {
-  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(428);
+test('liste de travail : 452 recettes écrites à la main sans photo, tout le catalogue généré, 512 ingrédients', () => {
+  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(452);
   expect(recettes.filter((r) => r.source === 'gen').length).toBe(donnees.charger().core.alive);
   expect(ingredients).toHaveLength(512);
   expect(prompts).toHaveLength(recettes.length + ingredients.length);
@@ -58,9 +58,12 @@ const DANS_LA_PATE = ['beurre', 'beurre-demi-sel', 'oeuf', 'lait', 'amande-poudr
 
 test('20 recettes réelles : titre anglais et ingrédients principaux présents', () => {
   const choix = [];
-  // recettes maison sans ingrédient visible (mélanges d'épices, pâtes, beurre...) écartées de l'échantillon
+  // recettes maison sans ingrédient visible (mélanges d'épices, pâtes, beurre...) écartées de l'échantillon ;
+  // dessert : mêmes rôles que plus bas (14/12/2026, lot 7, parfait glacé au café tiré au sort sans ingrédient visible)
   const main = recettes.filter(
-    (r) => r.source === 'main' && P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, false).visibles.length
+    (r) =>
+      r.source === 'main' &&
+      P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, r.recette.course === 'dessert').visibles.length
   );
   const gen = recettes.filter((r) => r.source === 'gen');
   for (let i = 0; i < 5; i++) choix.push(main[Math.floor((i * main.length) / 5)]);
