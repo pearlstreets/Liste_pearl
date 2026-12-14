@@ -196,7 +196,7 @@ describe('valeurs pour 100 g', () => {
   });
 });
 
-describe('toutes les recettes (713 écrites à la main, 11 581 générées et 3 996 du monde)', () => {
+describe('toutes les recettes (747 écrites à la main, 11 581 générées et 3 996 du monde)', () => {
   test('chaque partie est cohérente ou absente', () => {
     const all = [...getRecipes()];
     const c = getCore();
@@ -204,7 +204,7 @@ describe('toutes les recettes (713 écrites à la main, 11 581 générées et 3 
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(16290);
+    expect(all.length).toBe(16324);
     const UT = USTENSILES.map((u) => u[0]);
     const n = { alg: 0, times: 0, per100: 0, ut: 0 };
     for (const r of all) {
