@@ -1351,7 +1351,9 @@
       "peseeTitle": "朝の体重測定",
       "peseeBody": "今日の体重を数秒で記録しましょう。",
       "manqueeTitle": "昨日のトレーニングがまだです",
-      "manqueeBody": "昨日のトレーニングができていません。今日取り戻しませんか？"
+      "manqueeBody": "昨日のトレーニングができていません。今日取り戻しませんか？",
+      "repriseTitle": "再開しませんか？",
+      "repriseBody": "筋トレでプログラムが待っています。無理なくどうぞ。"
     },
     "nav": {
       "week": "私の週間",
@@ -3671,7 +3673,10 @@
         "seriesTotal": "合計 {{count}} セット",
         "seriesTotal_other": "合計 {{count}} セット",
         "seriesTotal_many": "合計 {{count}} セット",
-        "seriesTotal_one": "合計 {{count}} セット"
+        "seriesTotal_one": "合計 {{count}} セット",
+        "why_reprise_one": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。",
+        "why_reprise_many": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。",
+        "why_reprise_other": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。"
       },
       "mp_annuler": "元に戻す",
       "mp_auto": "毎週アプリに調整を任せる",
@@ -3963,7 +3968,25 @@
       "serie_unite_seances": "セッション",
       "elan_medaille": "あと1週間で{{p}}週メダル",
       "montee_explique": "緑のゾーンを目指しましょう：筋肉ごとの適切なセット数です。",
-      "montee_voir_tous": "{{n}}個の筋肉をすべて見る"
+      "montee_voir_tous": "{{n}}個の筋肉をすべて見る",
+      "reprise_titre": "おかえりなさい！",
+      "reprise_texte_one": "{{count}}日間トレーニングがありませんでした。無理なく再開できるよう-{{pct}}%から始めます。",
+      "reprise_texte_many": "{{count}}日間トレーニングがありませんでした。無理なく再開できるよう-{{pct}}%から始めます。",
+      "reprise_texte_other": "{{count}}日間トレーニングがありませんでした。無理なく再開できるよう-{{pct}}%から始めます。",
+      "reprise_texte_depart_one": "{{count}}日間トレーニングがありませんでした。-{{pct}}%と初期のボリュームで再開し、数回のトレーニングで元に戻します。",
+      "reprise_texte_depart_many": "{{count}}日間トレーニングがありませんでした。-{{pct}}%と初期のボリュームで再開し、数回のトレーニングで元に戻します。",
+      "reprise_texte_depart_other": "{{count}}日間トレーニングがありませんでした。-{{pct}}%と初期のボリュームで再開し、数回のトレーニングで元に戻します。",
+      "reprise_texte_series_one": "{{count}}日間トレーニングがありませんでした。同じ重量で1セット減らして無理なく再開します。",
+      "reprise_texte_series_many": "{{count}}日間トレーニングがありませんでした。同じ重量で1セット減らして無理なく再開します。",
+      "reprise_texte_series_other": "{{count}}日間トレーニングがありませんでした。同じ重量で1セット減らして無理なく再開します。",
+      "reprise_garde_serie_one": "{{count}}週間の連続記録は保たれています。",
+      "reprise_garde_serie_many": "{{count}}週間の連続記録は保たれています。",
+      "reprise_garde_serie_other": "{{count}}週間の連続記録は保たれています。",
+      "reprise_garde_record_one": "{{count}}週連続の最高記録は保たれています。",
+      "reprise_garde_record_many": "{{count}}週連続の最高記録は保たれています。",
+      "reprise_garde_record_other": "{{count}}週連続の最高記録は保たれています。",
+      "reprise_go": "始める",
+      "reprise_garder": "重量をそのままにする"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -4957,7 +4980,18 @@
       "med_reste_semaines_other": "あと{{count}}週",
       "med_reste_economie": "あと{{montant}}",
       "med_obtenue": "獲得",
-      "med_verrou": "未解除"
+      "med_verrou": "未解除",
+      "reprise_titre": "おかえりなさい！",
+      "reprise_texte_one": "{{count}}日間メニューがありませんでした。過ぎた日は未達成として数えません。",
+      "reprise_texte_many": "{{count}}日間メニューがありませんでした。過ぎた日は未達成として数えません。",
+      "reprise_texte_other": "{{count}}日間メニューがありませんでした。過ぎた日は未達成として数えません。",
+      "reprise_garde_serie_one": "{{count}}週間の連続記録は保たれています。",
+      "reprise_garde_serie_many": "{{count}}週間の連続記録は保たれています。",
+      "reprise_garde_serie_other": "{{count}}週間の連続記録は保たれています。",
+      "reprise_garde_record_one": "{{count}}週連続の最高記録は保たれています。",
+      "reprise_garde_record_many": "{{count}}週連続の最高記録は保たれています。",
+      "reprise_garde_record_other": "{{count}}週連続の最高記録は保たれています。",
+      "reprise_action": "今日から再開する"
     }
   },
   "counts": {

@@ -1351,7 +1351,9 @@
       "peseeTitle": "Pesagem da manhã",
       "peseeBody": "Registe o seu peso de hoje em poucos segundos.",
       "manqueeTitle": "Treino falhado ontem",
-      "manqueeBody": "O treino de ontem não foi feito. Recupera-o hoje?"
+      "manqueeBody": "O treino de ontem não foi feito. Recupera-o hoje?",
+      "repriseTitle": "Vamos retomar?",
+      "repriseBody": "O seu programa espera por si em Musculação, com calma."
     },
     "nav": {
       "week": "A minha semana",
@@ -3677,7 +3679,10 @@
         "seriesTotal": "{{count}} séries no total",
         "seriesTotal_many": "{{count}} séries no total",
         "seriesTotal_one": "{{count}} série no total",
-        "seriesTotal_other": "{{count}} séries no total"
+        "seriesTotal_other": "{{count}} séries no total",
+        "why_reprise_one": "{{count}} dia sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos.",
+        "why_reprise_many": "{{count}} dias sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos.",
+        "why_reprise_other": "{{count}} dias sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos."
       },
       "mp_annuler": "Desfazer",
       "mp_auto": "Deixar a app ajustar todas as semanas",
@@ -3969,7 +3974,25 @@
       "serie_unite_seances": "sessões",
       "elan_medaille": "Só mais uma semana para a medalha de {{p}} semanas",
       "montee_explique": "Mire na zona verde: o número certo de séries por músculo.",
-      "montee_voir_tous": "Ver os {{n}} músculos"
+      "montee_voir_tous": "Ver os {{n}} músculos",
+      "reprise_titre": "Bem-vindo de volta!",
+      "reprise_texte_one": "{{count}} dia sem treino. Retomamos a -{{pct}} % para voltar com calma.",
+      "reprise_texte_many": "{{count}} dias sem treino. Retomamos a -{{pct}} % para voltar com calma.",
+      "reprise_texte_other": "{{count}} dias sem treino. Retomamos a -{{pct}} % para voltar com calma.",
+      "reprise_texte_depart_one": "{{count}} dia sem treino. Retomamos a -{{pct}} % com o volume inicial e tudo volta a subir em poucos treinos.",
+      "reprise_texte_depart_many": "{{count}} dias sem treino. Retomamos a -{{pct}} % com o volume inicial e tudo volta a subir em poucos treinos.",
+      "reprise_texte_depart_other": "{{count}} dias sem treino. Retomamos a -{{pct}} % com o volume inicial e tudo volta a subir em poucos treinos.",
+      "reprise_texte_series_one": "{{count}} dia sem treino. Mesmas cargas, uma série a menos para voltar com calma.",
+      "reprise_texte_series_many": "{{count}} dias sem treino. Mesmas cargas, uma série a menos para voltar com calma.",
+      "reprise_texte_series_other": "{{count}} dias sem treino. Mesmas cargas, uma série a menos para voltar com calma.",
+      "reprise_garde_serie_one": "A sua sequência de {{count}} semana foi mantida.",
+      "reprise_garde_serie_many": "A sua sequência de {{count}} semanas foi mantida.",
+      "reprise_garde_serie_other": "A sua sequência de {{count}} semanas foi mantida.",
+      "reprise_garde_record_one": "O seu recorde de {{count}} semana seguida foi mantido.",
+      "reprise_garde_record_many": "O seu recorde de {{count}} semanas seguidas foi mantido.",
+      "reprise_garde_record_other": "O seu recorde de {{count}} semanas seguidas foi mantido.",
+      "reprise_go": "Vamos lá",
+      "reprise_garder": "Manter as minhas cargas"
     },
     "courses": {
       "byAisle": "Por corredor",
@@ -4967,7 +4990,18 @@
       "med_reste_semaines_other": "Faltam {{count}} semanas",
       "med_reste_economie": "Faltam {{montant}}",
       "med_obtenue": "Conquistada",
-      "med_verrou": "Para desbloquear"
+      "med_verrou": "Para desbloquear",
+      "reprise_titre": "Bem-vindo de volta!",
+      "reprise_texte_one": "{{count}} dia sem menu. Os dias passados não contam como falhados.",
+      "reprise_texte_many": "{{count}} dias sem menu. Os dias passados não contam como falhados.",
+      "reprise_texte_other": "{{count}} dias sem menu. Os dias passados não contam como falhados.",
+      "reprise_garde_serie_one": "A sua sequência de {{count}} semana foi mantida.",
+      "reprise_garde_serie_many": "A sua sequência de {{count}} semanas foi mantida.",
+      "reprise_garde_serie_other": "A sua sequência de {{count}} semanas foi mantida.",
+      "reprise_garde_record_one": "O seu recorde de {{count}} semana seguida foi mantido.",
+      "reprise_garde_record_many": "O seu recorde de {{count}} semanas seguidas foi mantido.",
+      "reprise_garde_record_other": "O seu recorde de {{count}} semanas seguidas foi mantido.",
+      "reprise_action": "Retomar a partir de hoje"
     }
   },
   "counts": {

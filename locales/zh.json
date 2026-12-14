@@ -1351,7 +1351,9 @@
       "peseeTitle": "晨间称重",
       "peseeBody": "几秒钟记录今天的体重。",
       "manqueeTitle": "昨天的训练错过了",
-      "manqueeBody": "昨天的训练还没完成。今天补上吗？"
+      "manqueeBody": "昨天的训练还没完成。今天补上吗？",
+      "repriseTitle": "重新开始吗？",
+      "repriseBody": "您的训练计划在健身中等着您，循序渐进。"
     },
     "nav": {
       "week": "我的一周",
@@ -3671,7 +3673,10 @@
         "seriesTotal": "共 {{count}} 组",
         "seriesTotal_other": "共 {{count}} 组",
         "seriesTotal_many": "共 {{count}} 组",
-        "seriesTotal_one": "共 {{count}} 组"
+        "seriesTotal_one": "共 {{count}} 组",
+        "why_reprise_one": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。",
+        "why_reprise_many": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。",
+        "why_reprise_other": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。"
       },
       "mp_annuler": "撤销",
       "mp_auto": "让应用每周自动调整",
@@ -3963,7 +3968,25 @@
       "serie_unite_seances": "次训练",
       "elan_medaille": "再坚持一周就能拿到 {{p}} 周奖牌",
       "montee_explique": "瞄准绿色区间：每块肌肉合适的组数。",
-      "montee_voir_tous": "查看全部 {{n}} 块肌肉"
+      "montee_voir_tous": "查看全部 {{n}} 块肌肉",
+      "reprise_titre": "欢迎回来！",
+      "reprise_texte_one": "已有{{count}}天没有训练。我们以-{{pct}}%重新开始，轻松恢复。",
+      "reprise_texte_many": "已有{{count}}天没有训练。我们以-{{pct}}%重新开始，轻松恢复。",
+      "reprise_texte_other": "已有{{count}}天没有训练。我们以-{{pct}}%重新开始，轻松恢复。",
+      "reprise_texte_depart_one": "已有{{count}}天没有训练。我们以-{{pct}}%和初始训练量重新开始，几次训练后全部恢复。",
+      "reprise_texte_depart_many": "已有{{count}}天没有训练。我们以-{{pct}}%和初始训练量重新开始，几次训练后全部恢复。",
+      "reprise_texte_depart_other": "已有{{count}}天没有训练。我们以-{{pct}}%和初始训练量重新开始，几次训练后全部恢复。",
+      "reprise_texte_series_one": "已有{{count}}天没有训练。重量不变，少做一组，轻松恢复。",
+      "reprise_texte_series_many": "已有{{count}}天没有训练。重量不变，少做一组，轻松恢复。",
+      "reprise_texte_series_other": "已有{{count}}天没有训练。重量不变，少做一组，轻松恢复。",
+      "reprise_garde_serie_one": "您连续{{count}}周的记录已保留。",
+      "reprise_garde_serie_many": "您连续{{count}}周的记录已保留。",
+      "reprise_garde_serie_other": "您连续{{count}}周的记录已保留。",
+      "reprise_garde_record_one": "您连续{{count}}周的最佳记录已保留。",
+      "reprise_garde_record_many": "您连续{{count}}周的最佳记录已保留。",
+      "reprise_garde_record_other": "您连续{{count}}周的最佳记录已保留。",
+      "reprise_go": "开始",
+      "reprise_garder": "保留我的重量"
     },
     "courses": {
       "byAisle": "按货架",
@@ -4957,7 +4980,18 @@
       "med_reste_semaines_other": "还差{{count}}周",
       "med_reste_economie": "还差{{montant}}",
       "med_obtenue": "已获得",
-      "med_verrou": "待解锁"
+      "med_verrou": "待解锁",
+      "reprise_titre": "欢迎回来！",
+      "reprise_texte_one": "已有{{count}}天没有菜单。过去的日子不算作错过。",
+      "reprise_texte_many": "已有{{count}}天没有菜单。过去的日子不算作错过。",
+      "reprise_texte_other": "已有{{count}}天没有菜单。过去的日子不算作错过。",
+      "reprise_garde_serie_one": "您连续{{count}}周的记录已保留。",
+      "reprise_garde_serie_many": "您连续{{count}}周的记录已保留。",
+      "reprise_garde_serie_other": "您连续{{count}}周的记录已保留。",
+      "reprise_garde_record_one": "您连续{{count}}周的最佳记录已保留。",
+      "reprise_garde_record_many": "您连续{{count}}周的最佳记录已保留。",
+      "reprise_garde_record_other": "您连续{{count}}周的最佳记录已保留。",
+      "reprise_action": "从今天重新开始"
     }
   },
   "counts": {

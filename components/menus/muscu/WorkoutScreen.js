@@ -1127,6 +1127,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           ex: cex,
           kg: cst.kg,
           fit: (kg, dir) => snap(cx.exId, kg, dir),
+          reprise: active.reprise,
         })
       : null;
   let whyTxt = '';
@@ -1142,6 +1143,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       top: t('muscu.sx.why_top', 'Haut de la fourchette atteint et rien de plus lourd avec votre matériel : visez plus de répétitions.'),
       hold: t('muscu.sx.why_hold', { defaultValue: 'Semaine allégée : charge de la dernière fois ({{last}}) gardée pour récupérer.', last: lastLine }),
       custom: t('muscu.sx.why_custom', { defaultValue: 'Charge choisie par vous. Charge proposée : {{kg}} kg.', kg: fmt(whyInfo.proposed, 2) }),
+      reprise: t('muscu.sx.why_reprise', { count: whyInfo.jours || 0, pct: whyInfo.pct || 0, last: lastLine }),
     };
     // Déjà fait (« Dernière fois … » affiché) sans décision possible : pas de « Première fois » contradictoire.
     whyTxt = whyInfo.kind === 'first' && (whyInfo.last || lastTop) ? '' : W[whyInfo.kind] || '';

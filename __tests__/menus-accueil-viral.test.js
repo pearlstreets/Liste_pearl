@@ -41,16 +41,17 @@ describe('menusElan : semaines d’affilée', () => {
     expect(semainesDAffilee(suiviAvec({}), '2026-12-16')).toBe(0);
   });
   it('compte les semaines consécutives, la semaine en cours vide ne casse pas la série', () => {
+    // 17/11 puis 01/12 : 14 jours sans repas, absence gelée (lib/menus/reprise.js), la série continue.
     const s = suiviAvec({
       '2026-12-08': { repas: [{ id: 'menu:x', source: 'menu', mange: true }] },
       '2026-12-01': { repas: [{ id: 'libre:a', recetteId: 'r9', mange: true }] },
       '2026-11-17': { repas: [{ id: 'menu:y', source: 'menu', mange: true }] },
     });
-    expect(semainesDAffilee(s, '2026-12-16')).toBe(2);
+    expect(semainesDAffilee(s, '2026-12-16')).toBe(3);
     const avecSemaine = {
       jours: { ...s.jours, '2026-12-15': { repas: [{ id: 'menu:z', source: 'menu', mange: true }] } },
     };
-    expect(semainesDAffilee(avecSemaine, '2026-12-16')).toBe(3);
+    expect(semainesDAffilee(avecSemaine, '2026-12-16')).toBe(4);
   });
   it('un repas saisi à la main (sans recette) ne compte pas comme fait maison', () => {
     const s = suiviAvec({ '2026-12-15': { repas: [{ id: 'libre:k', kcal: 500, mange: true }] } });

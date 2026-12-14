@@ -1351,7 +1351,9 @@
       "peseeTitle": "Pesata del mattino",
       "peseeBody": "Registra il peso di oggi in pochi secondi.",
       "manqueeTitle": "Seduta saltata ieri",
-      "manqueeBody": "La seduta di ieri non è stata fatta. La recupera oggi?"
+      "manqueeBody": "La seduta di ieri non è stata fatta. La recupera oggi?",
+      "repriseTitle": "Si riprende?",
+      "repriseBody": "Il suo programma la aspetta in Palestra, con calma."
     },
     "nav": {
       "week": "La mia settimana",
@@ -3677,7 +3679,10 @@
         "seriesTotal": "{{count}} serie in totale",
         "seriesTotal_many": "{{count}} serie in totale",
         "seriesTotal_one": "{{count}} serie in totale",
-        "seriesTotal_other": "{{count}} serie in totale"
+        "seriesTotal_other": "{{count}} serie in totale",
+        "why_reprise_one": "{{count}} giorno senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti.",
+        "why_reprise_many": "{{count}} giorni senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti.",
+        "why_reprise_other": "{{count}} giorni senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti."
       },
       "mp_annuler": "Annulla",
       "mp_auto": "Lasci che l'app regoli ogni settimana",
@@ -3969,7 +3974,25 @@
       "serie_unite_seances": "sedute",
       "elan_medaille": "Ancora una settimana per la medaglia delle {{p}} settimane",
       "montee_explique": "Punta alla zona verde: il giusto numero di serie per muscolo.",
-      "montee_voir_tous": "Vedi tutti i {{n}} muscoli"
+      "montee_voir_tous": "Vedi tutti i {{n}} muscoli",
+      "reprise_titre": "Bentornato!",
+      "reprise_texte_one": "{{count}} giorno senza allenamento. Si riparte a -{{pct}}% per riprendere con calma.",
+      "reprise_texte_many": "{{count}} giorni senza allenamento. Si riparte a -{{pct}}% per riprendere con calma.",
+      "reprise_texte_other": "{{count}} giorni senza allenamento. Si riparte a -{{pct}}% per riprendere con calma.",
+      "reprise_texte_depart_one": "{{count}} giorno senza allenamento. Si riparte a -{{pct}}% con il volume iniziale, poi tutto risale in pochi allenamenti.",
+      "reprise_texte_depart_many": "{{count}} giorni senza allenamento. Si riparte a -{{pct}}% con il volume iniziale, poi tutto risale in pochi allenamenti.",
+      "reprise_texte_depart_other": "{{count}} giorni senza allenamento. Si riparte a -{{pct}}% con il volume iniziale, poi tutto risale in pochi allenamenti.",
+      "reprise_texte_series_one": "{{count}} giorno senza allenamento. Stessi carichi, una serie in meno per riprendere con calma.",
+      "reprise_texte_series_many": "{{count}} giorni senza allenamento. Stessi carichi, una serie in meno per riprendere con calma.",
+      "reprise_texte_series_other": "{{count}} giorni senza allenamento. Stessi carichi, una serie in meno per riprendere con calma.",
+      "reprise_garde_serie_one": "La sua serie di {{count}} settimana è conservata.",
+      "reprise_garde_serie_many": "La sua serie di {{count}} settimane è conservata.",
+      "reprise_garde_serie_other": "La sua serie di {{count}} settimane è conservata.",
+      "reprise_garde_record_one": "Il suo record di {{count}} settimana di fila è conservato.",
+      "reprise_garde_record_many": "Il suo record di {{count}} settimane di fila è conservato.",
+      "reprise_garde_record_other": "Il suo record di {{count}} settimane di fila è conservato.",
+      "reprise_go": "Si parte",
+      "reprise_garder": "Mantenere i miei carichi"
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -4967,7 +4990,18 @@
       "med_reste_semaines_other": "Ancora {{count}} settimane",
       "med_reste_economie": "Ancora {{montant}}",
       "med_obtenue": "Ottenuta",
-      "med_verrou": "Da sbloccare"
+      "med_verrou": "Da sbloccare",
+      "reprise_titre": "Bentornato!",
+      "reprise_texte_one": "{{count}} giorno senza menù. I giorni passati non contano come mancati.",
+      "reprise_texte_many": "{{count}} giorni senza menù. I giorni passati non contano come mancati.",
+      "reprise_texte_other": "{{count}} giorni senza menù. I giorni passati non contano come mancati.",
+      "reprise_garde_serie_one": "La sua serie di {{count}} settimana è conservata.",
+      "reprise_garde_serie_many": "La sua serie di {{count}} settimane è conservata.",
+      "reprise_garde_serie_other": "La sua serie di {{count}} settimane è conservata.",
+      "reprise_garde_record_one": "Il suo record di {{count}} settimana di fila è conservato.",
+      "reprise_garde_record_many": "Il suo record di {{count}} settimane di fila è conservato.",
+      "reprise_garde_record_other": "Il suo record di {{count}} settimane di fila è conservato.",
+      "reprise_action": "Ripartire da oggi"
     }
   },
   "counts": {
