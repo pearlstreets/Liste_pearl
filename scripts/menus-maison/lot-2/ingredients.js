@@ -192,7 +192,7 @@ module.exports = {
     },
   },
   biscotte: {
-    fiche: { emoji: '🍞', aisle: 'boulangerie', pricePerUnit: 0.07, pack: { qty: 36, unit: 'u', label: 'paquet' }, pantry: false, allergens: ['gluten'] },
+    fiche: { emoji: '🍞', aisle: 'boulangerie', pricePerUnit: 0.07, pack: { qty: 36, unit: 'u', label: 'lot de 36' }, pantry: false, allergens: ['gluten'] },
     noms: {
       fr: 'Biscotte', en: 'Rusk (French toast crisp)', de: 'Zwieback', es: 'Biscote', it: 'Fetta biscottata', pt: 'Tosta', nl: 'Beschuit',
       sv: 'Skorpa', ru: 'Сухарик (бискот)', zh: '面包脆片', ja: 'ラスク（ビスコット）', ar: 'خبز محمص (بقسماط)', th: 'ขนมปังกรอบบิสก็อต',

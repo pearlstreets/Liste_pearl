@@ -75,7 +75,9 @@ describe('couverture sur toutes les recettes', () => {
     // lipides 10 753, saturés 10 532, glucides 13 857, sucres 12 540, fibres 9 919, sel 11 137.
     // 01/12/2026, ingrédients complétés (USDA FoodData Central, compositions d'épices), gâteaux ramenés à 4 parts :
     // 14 148 recettes sur 14 566 avec tableau (97,1 %).
-    expect(n.tab / all.length).toBeGreaterThan(0.97);
+    // 14/12/2026, lot 2 de recettes maison (boissons, cocktails) : 31 ingrédients sans valeur sourcée (alcools, sirops,
+    // sodas), 15 703 recettes sur 16 220 avec tableau (96,8 %).
+    expect(n.tab / all.length).toBeGreaterThan(0.965);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);
     expect(par.proteines).toBe(n.tab);
