@@ -51,7 +51,7 @@
     "sharedWithMe": "Compartidas conmigo",
     "shareTitle": "Compartir mi lista",
     "shareHint": "Correo o nombre de usuario de la persona. Recibirá una solicitud para aceptar.",
-    "sharePlaceholder": "correo o usuario",
+    "sharePlaceholder": "@usuario o correo",
     "sendRequest": "Enviar solicitud",
     "renameListTitle": "Cambiar el nombre de la lista",
     "shareSentTitle": "Solicitud enviada",
@@ -117,7 +117,19 @@
     "supprimes_other": "{{count}} artículos eliminados",
     "sectionAchetes": "Comprados",
     "comparerSelection": "Comparar la selección",
-    "selectionAide": "Toca los artículos"
+    "selectionAide": "Toca los artículos",
+    "revokeConfirmTitle": "¿Quitar el acceso?",
+    "revokeConfirmMsg": "{{name}} ya no verá su lista.",
+    "synchro_attente": "Modificada en otro dispositivo, reintentando",
+    "nonEnregistre": "No se pudo guardar la lista en el dispositivo. Comprueba el espacio libre.",
+    "toutCocheFait": "Artículos marcados: {{count}}",
+    "toutDecocheFait": "Artículos desmarcados: {{count}}",
+    "deleteListConfirmCount": "Artículos en esta lista: {{count}}. La lista y su contenido se eliminarán.",
+    "erreurEnregistrement": "El dispositivo no pudo guardar el cambio. Inténtalo de nuevo.",
+    "listeSupprimee": "Lista eliminada: {{nom}}",
+    "achetesVoirTout": "Ver todo ({{count}})",
+    "achetesVoirMoins": "Ver menos",
+    "viderAchetes": "Quitar los comprados"
   },
   "productsScreen": {
     "clickAndCollect": "Compra y Recoge",
@@ -256,7 +268,12 @@
     "reessayer": "Reintentar",
     "back": "Atrás",
     "close": "Cerrar",
-    "serveurIllisible": "El servidor no responde correctamente (HTTP {{status}}). Inténtalo de nuevo."
+    "serveurIllisible": "El servidor no responde correctamente (HTTP {{status}}). Inténtalo de nuevo.",
+    "erreurDelai": "El servidor tarda demasiado en responder. Comprueba tu conexión e inténtalo de nuevo.",
+    "erreurReseau": "No se puede conectar. Comprueba tu red e inténtalo de nuevo.",
+    "contacterSupport": "Contactar con soporte",
+    "rapportErreurSujet": "Problema en Pearl List",
+    "rapportErreurCorps": "Describe lo que estabas haciendo justo antes del problema:"
   },
   "favorites": {
     "noFavorites": "Sin tiendas favoritas aún",
@@ -453,7 +470,11 @@
     "groupeAchats": "Mis compras",
     "groupePlus": "Más",
     "enregistrementErreurReseau": "Perfil no guardado: sin conexión. Sus cambios se conservan; compruebe su red e inténtelo de nuevo.",
-    "enregistrementErreurServeur": "El servidor no pudo guardar su perfil. Sus cambios se conservan; inténtelo de nuevo en un momento."
+    "enregistrementErreurServeur": "El servidor no pudo guardar su perfil. Sus cambios se conservan; inténtelo de nuevo en un momento.",
+    "deleteAccountFinalTitle": "Última confirmación",
+    "deleteAccountFinal": "Tu cuenta de Pearl Streets se eliminará aquí, en la app Marketplace y en el sitio web. ¿Seguro que quieres continuar?",
+    "deleteAccountFinalAction": "Sí, eliminar mi cuenta",
+    "olderOrdersOnAccount": "Aquí solo se muestran los últimos {{count}} pedidos. Los más antiguos siguen disponibles en tu cuenta."
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -617,7 +638,12 @@
     "cguEt": " y la ",
     "cguLienConfidentialite": "Política de privacidad",
     "cguErreur": "Para crear su cuenta, acepte las Condiciones de uso y la Política de privacidad.",
-    "signupTimeoutRetry": "El servidor tarda en responder. Es posible que su cuenta se haya creado: intente iniciar sesión o vuelva a intentarlo en un momento."
+    "signupTimeoutRetry": "El servidor tarda en responder. Es posible que su cuenta se haya creado: intente iniciar sesión o vuelva a intentarlo en un momento.",
+    "hidePassword": "Ocultar contraseña",
+    "errorPasswordChars": "Caracteres no permitidos: {{chars}}. Caracteres especiales permitidos: @ $ ! % * ? &",
+    "errorDobFuture": "La fecha de nacimiento no puede estar en el futuro.",
+    "errorDobTooYoung": "Debes tener al menos {{age}} años para crear una cuenta.",
+    "errorSignupGeneric": "No se pudo crear la cuenta. Inténtalo de nuevo en un momento."
   },
   "cart": {
     "today": "Hoy",
@@ -760,7 +786,17 @@
     "walletToPay": "A pagar",
     "walletToPayFrom": "A pagar, desde",
     "walletCoversAll": "Tu saldo lo cubre todo: no se cobrará nada en tu tarjeta.",
-    "walletMinOrder": "Saldo utilizable en pedidos desde {{amount}}"
+    "walletMinOrder": "Saldo utilizable en pedidos desde {{amount}}",
+    "echecCarteRefusee": "Tu banco ha rechazado la tarjeta. Prueba con otra tarjeta.",
+    "echecFondsInsuffisants": "Fondos insuficientes en esta tarjeta. Prueba con otra tarjeta.",
+    "echecCarteExpiree": "Esta tarjeta ha caducado. Elige otra tarjeta.",
+    "echecCvc": "El código de seguridad es incorrecto. Revísalo e inténtalo de nuevo.",
+    "echec3ds": "La verificación con tu banco no se ha completado. Inténtalo de nuevo.",
+    "echecReseau": "Sin conexión. Revisa tu red e inténtalo de nuevo.",
+    "paiementAVerifier": "No hemos podido confirmar el pago. Abre Mis pedidos antes de volver a intentarlo.",
+    "paiementDejaPaye": "Ya pagado: {{boutiques}}.",
+    "paiementResteAPayer": "Pendiente de pago: {{boutiques}}. Pulsa Pagar ahora para volver a intentarlo.",
+    "cartesIndisponibles": "No se han podido cargar tus tarjetas guardadas. Revisa tu conexión."
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",
@@ -1410,7 +1446,8 @@
       "addAdult": "Añadir un adulto",
       "addChild": "Añadir un niño",
       "clear": "Borrar todo",
-      "disclaimer": "Estimación indicativa, no es un consejo médico."
+      "disclaimer": "Estimación indicativa, no es un consejo médico.",
+      "goalLowBmi": "Tu IMC está por debajo de 18,5. No se aconseja perder peso, tus necesidades se calculan para mantener tu peso. Consúltalo con un médico."
     },
     "meals": {
       "all": "Todas las comidas",
@@ -1532,7 +1569,11 @@
       "blocData": "Datos y privacidad",
       "rubriqueProches": "Allegados y compartir",
       "rubriqueCompte": "Cuenta y sincronización",
-      "rubriqueDanger": "Zona de peligro"
+      "rubriqueDanger": "Zona de peligro",
+      "exportLabel": "Exportar mis datos",
+      "exportHint": "Tus menús, recetas, listas, entrenamientos y seguimiento en un archivo JSON, sin las fotos. Puedes guardarlo o compartirlo.",
+      "exportTitle": "Mis datos de Pearl List",
+      "exportError": "No se ha podido preparar la exportación. Vuelve a intentarlo en un momento."
     },
     "swap": {
       "title": "Cambiar este plato",
@@ -1713,7 +1754,8 @@
         "baguette": "Baguettes"
       },
       "more": "Más acciones",
-      "noSteps": "Los pasos de esta receta aún no están disponibles."
+      "noSteps": "Los pasos de esta receta aún no están disponibles.",
+      "alcoholNotice": "Esta receta contiene alcohol. El abuso de alcohol es peligroso para la salud. Consúmelo con moderación."
     },
     "course": {
       "plat": "Plato principal",
@@ -1823,7 +1865,9 @@
       },
       "pasAPas": {
         "repris": "Retomado en el paso {{n}}"
-      }
+      },
+      "alarmOff": "La alarma en segundo plano está desactivada. Los temporizadores no sonarán si la app está cerrada.",
+      "alarmSettings": "Ajustes"
     },
     "shop": {
       "title": "Mis compras",
@@ -3861,7 +3905,12 @@
       "mp_undoCmd_duree": "Sesión ajustada a {{n}} min",
       "mp_undoCmd_materiel": "Sesión de hoy ajustada a este material",
       "mp_undoCmd_sans": "Músculos apartados esta semana",
-      "mp_undoCmd_plus": "Músculos prioritarios añadidos"
+      "mp_undoCmd_plus": "Músculos prioritarios añadidos",
+      "avertissementSante": "Estos programas son consejos generales, no un consejo médico. Consulta a un médico antes de empezar si tienes un problema de salud, una lesión o estás embarazada. Para si sientes dolor.",
+      "reposNotifTitre": "¿Quieres un aviso al terminar el descanso?",
+      "reposNotifTexte": "Una notificación te avisa cuando termina el descanso, incluso con la pantalla bloqueada. Tu teléfono te pedirá permiso.",
+      "reposNotifOui": "Permitir",
+      "reposNotifPlusTard": "Más tarde"
     },
     "courses": {
       "byAisle": "Por pasillo",
@@ -4159,7 +4208,7 @@
       "sansPhoto": "Sin foto",
       "prendrePhoto": "Hacer",
       "choisirPhoto": "Elegir",
-      "photoAide": "La foto del día se guarda en este dispositivo. Mantenga pulsado para quitarla.",
+      "photoAide": "La foto del día se guarda en este dispositivo. No se guarda en tu cuenta. Mantenga pulsado para quitarla.",
       "photoRefuseeTitre": "Acceso denegado",
       "photoRefusee": "Autorice el acceso en los ajustes de su teléfono.",
       "photoErreurTitre": "Foto no guardada",
@@ -4213,7 +4262,12 @@
       "sommeilVide": "Ninguna noche anotada en este periodo.",
       "noterNuit": "Anotar mi noche",
       "kcalVide": "Ninguna comida anotada en este periodo.",
-      "noterRepas": "Anotar una comida"
+      "noterRepas": "Anotar una comida",
+      "grapheResume": "{{n}} valores, de {{min}} a {{max}}. Último valor {{dernier}}.",
+      "graphe_hausse": "Al alza.",
+      "graphe_baisse": "A la baja.",
+      "graphe_stable": "Estable.",
+      "grapheVide": "Todavía no hay datos."
     },
     "demander": {
       "titre": "Preguntar",
@@ -4795,6 +4849,12 @@
       "a11y": "{{name}}: hacerlo o comprarlo",
       "fait": "casero",
       "ligne": "Casero: {{name}}"
+    },
+    "stepper": {
+      "less": "Disminuir",
+      "more": "Aumentar",
+      "lessOf": "Disminuir, {{label}}",
+      "moreOf": "Aumentar, {{label}}"
     }
   },
   "counts": {
@@ -5168,8 +5228,8 @@
   },
   "sante": {
     "titre": "Salud conectada",
-    "hintApple": "Conecta Apple Salud para importar automáticamente tus pasos, tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, la frecuencia cardiaca en reposo, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Estos datos se quedan en tu teléfono.",
-    "hintAndroid": "Conecta Health Connect para importar automáticamente tus pasos, tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, la frecuencia cardiaca en reposo, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Estos datos se quedan en tu teléfono.",
+    "hintApple": "Conecta Apple Salud para importar automáticamente tus pasos, tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, la frecuencia cardiaca en reposo, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Sirven para tu seguimiento. Si has iniciado sesión, tu seguimiento se guarda en tu cuenta de Pearl Streets. Estos datos nunca se venden.",
+    "hintAndroid": "Conecta Health Connect para importar automáticamente tus pasos, tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, la frecuencia cardiaca en reposo, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Sirven para tu seguimiento. Si has iniciado sesión, tu seguimiento se guarda en tu cuenta de Pearl Streets. Estos datos nunca se venden.",
     "connecterApple": "Conectar Apple Salud",
     "connecterAndroid": "Conectar Health Connect",
     "connecte": "Conectado. Tus pasos, sueño, peso, grasa corporal, calorías, frecuencia cardiaca en reposo, entrenamientos, distancia y agua se importan en Hoy.",
@@ -5180,7 +5240,10 @@
     "partageApple": "Activa el envío a Apple Salud en la app de tu reloj o báscula.",
     "partageAndroid": "Activa el envío a Health Connect en la app de tu reloj o báscula.",
     "compatibleApple": "Compatible con: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
-    "compatibleAndroid": "Compatible con: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
+    "compatibleAndroid": "Compatible con: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
+    "aucuneDonneeApple": "No se ha leído ningún dato. Revisa Ajustes > Salud > Pearl List.",
+    "aucuneDonneeAndroid": "No se ha leído ningún dato. Revisa los permisos de Pearl List en Health Connect.",
+    "ouvrirReglages": "Abrir ajustes"
   },
   "suivi": {
     "peseeSante": "Pesaje recuperado de su salud conectada"
@@ -5227,5 +5290,10 @@
   },
   "demander": {
     "mentionIa": "Respuesta generada por IA, compruébela"
+  },
+  "partageEntrant": {
+    "choixTitre": "¿Añadir como receta o como lista de la compra?",
+    "choixRecette": "Receta",
+    "choixListe": "Lista de la compra"
   }
 }

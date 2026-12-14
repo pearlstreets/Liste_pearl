@@ -26,11 +26,18 @@ export default function BandeauHorsConnexion() {
     };
   }, []);
 
+  // Monté tant que le fondu de sortie n'est pas fini : le bandeau s'efface au lieu de disparaître d'un coup.
+  const [monte, setMonte] = React.useState(false);
   React.useEffect(() => {
-    Animated.timing(opacite, { toValue: horsLigne ? 1 : 0, duration: 220, useNativeDriver: true }).start();
+    if (horsLigne) setMonte(true);
+    const anim = Animated.timing(opacite, { toValue: horsLigne ? 1 : 0, duration: 220, useNativeDriver: true });
+    anim.start(({ finished }) => {
+      if (finished && !horsLigne) setMonte(false);
+    });
+    return () => anim.stop();
   }, [horsLigne, opacite]);
 
-  if (!horsLigne) return null;
+  if (!horsLigne && !monte) return null;
   return (
     <Animated.View
       pointerEvents="none"

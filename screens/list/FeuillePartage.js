@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions, Alert } from "react-native";
 import ImageCache from "../../components/ui/ImageCache";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -63,6 +63,21 @@ function ProfilInvite({ t, profilPartage, onRetour, onFermer }) {
   );
 }
 
+// Nom affiché d'une personne de « Qui a accès à ma liste ».
+function nomAcces(g) {
+  return (g && g.user && (g.user.name || g.user.username)) || '';
+}
+
+// Retrait d'un accès : toujours confirmé, un appui accidentel ne coupe rien.
+export function confirmerRetrait(t, g, onRetirer) {
+  const username = g && g.user && g.user.username;
+  if (!username || typeof onRetirer !== 'function') return;
+  Alert.alert(t('listScreen.revokeConfirmTitle'), t('listScreen.revokeConfirmMsg', { name: nomAcces(g) }), [
+    { text: t('listScreen.cancel', 'Annuler'), style: 'cancel' },
+    { text: t('listScreen.revoke', 'Retirer'), style: 'destructive', onPress: () => onRetirer(username) },
+  ]);
+}
+
 // Personne qui a accès (ou demande en attente) avec « Retirer ».
 function LigneAcces({ t, g, enAttente, onProfil, onRetirer }) {
   return (
@@ -83,7 +98,10 @@ function LigneAcces({ t, g, enAttente, onProfil, onRetirer }) {
           </>
         )}
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => onRetirer(g.user?.username)} activeOpacity={0.7} style={{ paddingHorizontal:8, paddingVertical:6 }}>
+      <TouchableOpacity onPress={() => confirmerRetrait(t, g, onRetirer)} activeOpacity={0.7}
+        hitSlop={{ top:4, bottom:4, left:4, right:4 }}
+        style={{ paddingHorizontal:8, minHeight:44, minWidth:44, alignItems:'center', justifyContent:'center' }}
+        accessibilityRole="button" accessibilityLabel={`${t('listScreen.revoke', 'Retirer')}, ${nomAcces(g)}`}>
         <Text style={{ color:THEME.danger, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.revoke', 'Retirer')}</Text>
       </TouchableOpacity>
     </View>
@@ -125,11 +143,11 @@ export default function FeuillePartage({ t, mode, onFermer, onRetour, partageabl
               key={`share-${shareInputKey}`}
               defaultValue={shareInput}
               onChangeText={onShareInputChange}
-              placeholder={t('listScreen.sharePlaceholder', 'email ou pseudo')}
+              placeholder={t('listScreen.sharePlaceholder', '@pseudo ou e-mail')}
               placeholderTextColor={THEME.faint}
               autoCapitalize="none"
               autoCorrect={false}
-              keyboardType="email-address"
+              keyboardType="default"
               returnKeyType="send"
               onSubmitEditing={submitShareRequest}
               style={[lstyles.input, { flex: 0 }]}

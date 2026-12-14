@@ -9,8 +9,8 @@ import { creerStyles } from "../../components/ui/apparence";
 import { libelleQuantite, quantiteVisible, auMinimum } from "./logiqueListe";
 
 const ZONE = { top: 9, bottom: 9, left: 9, right: 9 };
-// Boutons −/+ de 26 px : zone de toucher portée à 38 × 34 px.
-const ZONE_PAS = { top: 6, bottom: 6, left: 4, right: 4 };
+// Boutons −/+ de 32 px : zone de toucher portée à 44 × 44 px.
+const ZONE_PAS = { top: 6, bottom: 6, left: 6, right: 6 };
 
 // Ligne d'un article de Ma liste. UNE seule case à gauche :
 // - la quantité est écrite DEVANT le nom, en gras vert (« 1 kg Tomates »,
@@ -120,9 +120,9 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMe
 
 const styles = creerStyles(() => ({
   pas: { flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
-  pasBtn: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
+  pasBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
   pasBtnOff: { opacity: 0.35 },
-  pasEcart: { width: 10 },
+  pasEcart: { width: 12 },
   qteDevant: { fontWeight: '700', color: THEME.terra },
   qteDevantBarre: { color: THEME.faint },
 }));

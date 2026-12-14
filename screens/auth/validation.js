@@ -22,3 +22,45 @@ export function normalizeDob(input) {
   const pad = (n) => (n < 10 ? '0' + n : '' + n);
   return `${y}-${pad(m)}-${pad(d)}`;
 }
+
+// Caractères qui font refuser le mot de passe par la règle partagée avec le
+// backend (ex. # - _ . espace). Sert seulement à expliquer le refus, la règle
+// PASSWORD_RE ne change pas (parité serveur).
+export function caracteresRefuses(pwd) {
+  const s = String(pwd || '');
+  const vus = [];
+  for (const c of s) {
+    if (!/[A-Za-z\d@$!%*?&]/.test(c) && !vus.includes(c)) vus.push(c);
+  }
+  return vus;
+}
+
+// Âge minimum pour créer un compte (politique de confidentialité : pas destinée
+// aux moins de 16 ans).
+export const AGE_MIN = 16;
+
+// Âge en années révolues depuis une date ISO 'YYYY-MM-DD' (normalizeDob).
+// Négatif si la date est dans le futur, null si non parsable.
+export function ageDepuisDob(iso, now = new Date()) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const ny = now.getFullYear(), nm = now.getMonth() + 1, nd = now.getDate();
+  if (y > ny || (y === ny && (mo > nm || (mo === nm && d > nd)))) return -1;
+  let age = ny - y;
+  if (nm < mo || (nm === mo && nd < d)) age -= 1;
+  return age;
+}
+
+// Messages serveur connus (backend en anglais) -> clé i18n. Tout message
+// inconnu renvoie null : l'écran affiche alors un message générique traduit,
+// jamais le texte brut du serveur.
+const MESSAGES_SERVEUR = {
+  'email already registered!': ['auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.'],
+  'username already exists!': ['auth.errorUsernameTaken', 'Ce pseudo est déjà pris.'],
+  'invalid credentials': ['auth.errorWrongPassword', 'Email ou mot de passe incorrect'],
+};
+export function cleMessageServeur(message) {
+  const k = String(message || '').trim().toLowerCase();
+  return MESSAGES_SERVEUR[k] || null;
+}

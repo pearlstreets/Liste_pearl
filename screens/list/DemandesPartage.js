@@ -67,7 +67,7 @@ export function DemandesPartageContenu({ t, partage, styleTitre }) {
           <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'accept'))} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center', marginRight:8 }}>
             <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.accept', 'Accepter')}</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'reject'))} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6, marginRight:2 }}
+          <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'reject'))} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6, marginRight:12 }}
             accessibilityRole="button" accessibilityLabel={t('listScreen.rejectRequest', 'Refuser la demande')}>
             <Ionicons name="close" size={20} color={THEME.faint} />
           </TouchableOpacity>

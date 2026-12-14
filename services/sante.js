@@ -496,6 +496,40 @@ export async function estConnecte() {
   }
 }
 
+/**
+ * Vrai quand des jours ont bien été interrogés (lu, sans échec) et qu'aucun n'a rendu la moindre valeur.
+ * lus : { 'YYYY-MM-DD': { valeurs, lu, echecs } } (lireJourDetail).
+ */
+export function lecturesVides(lus) {
+  const l = Object.values(lus || {}).filter((x) => x && x.lu);
+  return (
+    l.length > 0 &&
+    l.every(
+      (x) =>
+        !(x.echecs && x.echecs.size) &&
+        Object.values(x.valeurs || {}).every((v) => v === null || v === undefined)
+    )
+  );
+}
+
+/**
+ * Santé connectée mais rien de lu sur les `jours` derniers jours : iOS ne dit pas si l'accès a été refusé,
+ * l'écran peut alors inviter à vérifier Réglages > Santé (Linking.openSettings). false quand la santé n'est
+ * pas connectée, qu'une valeur a été lue ou que la lecture n'a pas pu se faire. Ne lève jamais.
+ */
+export async function connecteSansDonnee(now = new Date(), jours = 7) {
+  try {
+    if (!(await estConnecte())) return false;
+    const fin = cleDe(now);
+    const debut = cleDe(new Date(now.getFullYear(), now.getMonth(), now.getDate() - (jours - 1)));
+    const lus = {};
+    for (const d of datesEntre(debut, fin)) lus[d] = await lireJourDetail(d);
+    return lecturesVides(lus);
+  } catch {
+    return false;
+  }
+}
+
 /** Arrête les lectures et efface les valeurs gardées. L'accès se retire dans les réglages du téléphone. */
 export async function deconnecter() {
   try {

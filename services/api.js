@@ -7,6 +7,10 @@ import { getSecureItem, setSecureItem, removeSecureItem } from './secureStorage'
 const BASE_URL = CONFIG.API_URL;
 const TOKEN_KEY = 'MARKETPLACE_TOKENS';
 const API_TIMEOUT = 8000; // 8s timeout
+// Lectures (GET) : délai plus long et une nouvelle tentative après une pause, pour les réseaux
+// faibles. Les écritures (POST, PUT, DELETE, paiement) ne sont jamais renvoyées.
+const API_TIMEOUT_LECTURE = 15000;
+const PAUSE_NOUVELLE_TENTATIVE_MS = 1000;
 
 // ========== TOKEN MANAGEMENT ==========
 // Jetons dans le stockage chiffré de l'appareil (Keychain / Keystore), avec
@@ -130,7 +134,9 @@ async function apiFetch(endpoint, { multipart, timeoutMs, ...options } = {}) {
   }
 
   const url = `${BASE_URL}${endpoint}`;
-  let res = await fetchWithTimeout(url, { ...options, headers }, timeoutMs);
+  const lecture = String(options.method || 'GET').toUpperCase() === 'GET';
+  const delai = timeoutMs || (lecture ? API_TIMEOUT_LECTURE : API_TIMEOUT);
+  let res = await envoyer(url, { ...options, headers }, delai, lecture);
 
   // If 401, try refresh once more
   const refreshToUse = refreshed?.refresh || tokens?.refresh;
@@ -138,11 +144,56 @@ async function apiFetch(endpoint, { multipart, timeoutMs, ...options } = {}) {
     const again = await refreshTokens(refreshToUse);
     if (again?.access) {
       headers['Authorization'] = `Bearer ${again.access}`;
-      res = await fetchWithTimeout(url, { ...options, headers }, timeoutMs);
+      res = await envoyer(url, { ...options, headers }, delai, lecture);
+    }
+  } else if (res.status === 401 && headers['Authorization'] && !refreshToUse) {
+    // Jeton refusé et aucun jeton de rafraîchissement (ancien stockage, données abîmées) : même
+    // parcours que le refus du rafraîchissement, session purgée et reconnexion proposée.
+    const now = await getTokens();
+    if (!now?.refresh) {
+      await clearTokens();
+      await removeSecureItem('KEY_AUTH');
+      annoncerSessionExpiree();
     }
   }
 
   return res;
+}
+
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Erreur réseau typée pour l'écran : `code` vaut 'TIMEOUT' (délai dépassé) ou 'RESEAU' (pas de
+// connexion), message traduit. Le `name` d'origine est gardé (AbortError, TypeError).
+export function erreurReseau(e) {
+  const timeout = !!e && e.name === 'AbortError';
+  const code = timeout ? 'TIMEOUT' : 'RESEAU';
+  let message = timeout
+    ? 'Le serveur met trop de temps à répondre. Vérifiez votre connexion et réessayez.'
+    : 'Connexion impossible. Vérifiez votre réseau et réessayez.';
+  try {
+    // Chargé ici : `api` reste utilisable sans react-native (tests).
+    message = require('../i18n').default.t(timeout ? 'common.erreurDelai' : 'common.erreurReseau', { defaultValue: message });
+  } catch {}
+  const err = new Error(message);
+  err.name = (e && e.name) || 'Error';
+  err.code = code;
+  err.cause = e;
+  return err;
+}
+
+// Envoi avec délai ; une lecture qui échoue (délai, réseau) est retentée une fois après une pause.
+async function envoyer(url, options, delai, lecture) {
+  try {
+    return await fetchWithTimeout(url, options, delai);
+  } catch (e) {
+    if (!lecture) throw erreurReseau(e);
+  }
+  await attendre(PAUSE_NOUVELLE_TENTATIVE_MS);
+  try {
+    return await fetchWithTimeout(url, options, delai);
+  } catch (e) {
+    throw erreurReseau(e);
+  }
 }
 
 // Fetch with AbortController timeout (exporté : délai commun des autres services)
@@ -191,10 +242,12 @@ export async function apiGet(endpoint) {
   return readJson(res);
 }
 
-export async function apiPost(endpoint, body) {
+// `timeoutMs` (facultatif) : délai propre à un appel long (paiement). Sans lui, délai habituel.
+export async function apiPost(endpoint, body, { timeoutMs } = {}) {
   const res = await apiFetch(endpoint, {
     method: 'POST',
     body: JSON.stringify(body),
+    timeoutMs,
   });
   return readJson(res);
 }

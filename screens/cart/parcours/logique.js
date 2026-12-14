@@ -363,3 +363,81 @@ export function fraisEstimes(valeur) {
   const n = Number(valeur);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
+
+// ---- Paiement par carte : cause d'un échec et suivi des commandes ----
+
+// Vrai pour une coupure réseau ou un délai dépassé (fetch avorté) : le serveur
+// a peut-être reçu la demande, le résultat est inconnu.
+export function erreurReseau(e) {
+  if (!e) return false;
+  if (e.status) return false;
+  const nom = String(e.name || '');
+  const code = String(e.code || '');
+  // `code` TIMEOUT / RESEAU : posé par services/api.js (erreurReseau).
+  if (nom === 'AbortError' || code === 'TIMEOUT' || code === 'RESEAU') return true;
+  return nom === 'TypeError' && String(e.message || '').toLowerCase().includes('network request failed');
+}
+
+// Clé i18n du message d'échec de paiement, selon la cause rendue par Stripe
+// (SDK : `code` / `declineCode`, serveur : `code` / `decline_code`), ou null
+// quand l'utilisateur a lui-même annulé la validation bancaire (aucune erreur à afficher).
+export function cleEchecPaiement(err) {
+  if (!err) return 'cart.paymentFailed';
+  if (erreurReseau(err)) return 'cart.echecReseau';
+  const d = err.data && typeof err.data === 'object' ? err.data : {};
+  const codes = [err.declineCode, err.decline_code, d.decline_code, err.code, err.error_code, d.code, d.error_code, err.stripeErrorCode]
+    .filter((c) => c != null && c !== '')
+    .map((c) => String(c).toLowerCase());
+  if (codes.includes('canceled') || codes.includes('cancelled')) return null;
+  if (codes.includes('insufficient_funds')) return 'cart.echecFondsInsuffisants';
+  if (codes.includes('expired_card')) return 'cart.echecCarteExpiree';
+  if (codes.includes('incorrect_cvc') || codes.includes('invalid_cvc')) return 'cart.echecCvc';
+  if (codes.some((c) => c === 'authentication_required' || c === 'payment_intent_authentication_failure' || c === 'failed')) return 'cart.echec3ds';
+  if (codes.some((c) => c === 'card_declined' || c.endsWith('_decline') || c === 'do_not_honor' || c === 'lost_card' || c === 'stolen_card' || c === 'pickup_card')) return 'cart.echecCarteRefusee';
+  return 'cart.paymentFailed';
+}
+
+// Statuts serveur (`raw_status` de /users/orders-new/) atteints seulement après
+// le paiement d'une commande à paiement différé : le serveur passe
+// « awaiting_payment » à « new order » en la marquant payée.
+const STATUTS_APRES_PAIEMENT = ['new order', 'new_order', 'paid', 'accepted', 'processing', 'in progress', 'in_progress', 'ready', 'shipped', 'delivered', 'completed', 'fulfilled', 'confirmed'];
+
+// Après une réponse perdue (délai, réseau) : la commande est-elle payée côté
+// serveur ? Vrai seulement sur une preuve (is_paid, statut de paiement payé,
+// ou `raw_status` sorti de l'attente de paiement, sans remboursement).
+// Sans preuve : faux, l'écran demande de vérifier Mes commandes.
+export function commandePayeeSurServeur(commandes, orderId) {
+  if (orderId == null) return false;
+  const c = (Array.isArray(commandes) ? commandes : []).find((o) => o && o.order_id != null && String(o.order_id) === String(orderId));
+  if (!c) return false;
+  if (c.is_paid === true) return true;
+  if (c.is_paid === false) return false;
+  const ps = String(c.payment_status || '').toLowerCase();
+  if (ps === 'paid' || ps === 'succeeded') return true;
+  if (c.is_refunded || c.is_partially_refunded) return false;
+  return STATUTS_APRES_PAIEMENT.includes(String(c.raw_status || '').trim().toLowerCase());
+}
+
+// « Boutique (montant), Boutique 2 » : boutiques d'un paiement en plusieurs fois.
+export function listeBoutiquesPaiement(commandes, fmt, autre) {
+  return (Array.isArray(commandes) ? commandes : []).filter(Boolean).map((o) => {
+    const nom = o.shopName || autre || '';
+    return Number.isFinite(o.montant) && typeof fmt === 'function' ? `${nom} (${fmt(o.montant)})` : nom;
+  }).join(', ');
+}
+
+const STATUTS_RETRAIT_FINIS = ['completed', 'fulfilled', 'delivered', 'picked_up', 'served', 'finished', 'cancelled', 'canceled', 'refunded'];
+// Retraits encore en cours (commande Marketplace pas terminée, passée il y a
+// moins de `ageMaxMs`) : leur statut serveur est relu pendant que l'écran est visible.
+export function retraitsASuivre(commandes, statuts, maintenant = Date.now(), ageMaxMs = 48 * 3600 * 1000) {
+  const st = statuts && typeof statuts === 'object' ? statuts : {};
+  return (Array.isArray(commandes) ? commandes : []).filter((o) => {
+    if (!o || o.mode !== 'collect' || !Array.isArray(o.marketplaceOrderIds) || !o.marketplaceOrderIds.length) return false;
+    const quand = Number.isFinite(o.id) ? o.id : Date.parse(o.date);
+    if (!Number.isFinite(quand) || maintenant - quand > ageMaxMs) return false;
+    return o.marketplaceOrderIds.some((id) => {
+      const i = st[String(id)];
+      return !i || !(i.is_refunded || STATUTS_RETRAIT_FINIS.includes(String(i.status || '').toLowerCase()));
+    });
+  });
+}

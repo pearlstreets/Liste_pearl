@@ -210,6 +210,7 @@ const USER_KEYS_TO_REMOVE = [
   'menus.cuisineEnCours', // ancienne sauvegarde unique du mode cuisine (KitchenMode)
   'menus.cuisineLotMinuteurs', // minuteurs de la cuisine en lot (CookMode)
   'menus.cuisineLotMinuteursLibres', // minuteurs libres de la cuisine en lot (CookMode)
+  'PEARL_LIST_RECHERCHES_RECENTES', // recherches récentes (CLE_RECENTS de lib/rechercheGlobale)
 ];
 // Remises à vide (et non supprimées) : les écrans relisent ces clés au focus.
 const USER_KEYS_TO_EMPTY = [

@@ -108,11 +108,11 @@ export default function FeuilleEdition({ t, item, focusQuantite, editText, setEd
         </View>
         {/* Quantité centrée, sous les unités. */}
         <View style={[lstyles.stepperGrand, { alignSelf: 'center', marginTop: 20, backgroundColor: THEME.card }]}>
-          <RepeatButton onPress={() => onMinus(item.id)} onLongAction={() => onMinus(item.id)} style={[lstyles.stepBtnGrand, { borderWidth: 1, borderColor: THEME.border }]} accessibilityLabel="-">
+          <RepeatButton onPress={() => onMinus(item.id)} onLongAction={() => onMinus(item.id)} style={[lstyles.stepBtnGrand, { borderWidth: 1, borderColor: THEME.border }]} accessibilityLabel={t('listeAvancee.diminuer', 'Diminuer la quantité')}>
             <Ionicons name="remove" size={16} color={THEME.ink} />
           </RepeatButton>
           <QtyInput value={item.qty || 1} onCommit={(q) => setQty(item.id, q)} />
-          <RepeatButton onPress={() => onPlus(item.id)} onLongAction={() => onPlus(item.id)} style={[lstyles.stepBtnGrand, { borderWidth: 1, borderColor: THEME.border }]} accessibilityLabel="+">
+          <RepeatButton onPress={() => onPlus(item.id)} onLongAction={() => onPlus(item.id)} style={[lstyles.stepBtnGrand, { borderWidth: 1, borderColor: THEME.border }]} accessibilityLabel={t('listeAvancee.augmenter', 'Augmenter la quantité')}>
             <Ionicons name="add" size={16} color={THEME.ink} />
           </RepeatButton>
         </View>

@@ -150,7 +150,7 @@ export function VendeursRetractation({ boutiques, t }) {
 export function CaseCGV({ cochee, onBasculer, t }) {
   return (
     <View style={ps.caseLigne}>
-      <TouchableOpacity onPress={onBasculer} activeOpacity={0.8} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+      <TouchableOpacity onPress={onBasculer} activeOpacity={0.8} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
         accessibilityRole="checkbox" accessibilityState={{ checked: !!cochee }} accessibilityLabel={t('commande.accepteCgv')}>
         <View style={[ps.caseBoite, cochee && ps.caseBoiteOn]}>
           {cochee ? <Ionicons name="checkmark" size={15} color={MARCHE.blanc} /> : null}

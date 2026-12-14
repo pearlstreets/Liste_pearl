@@ -467,6 +467,10 @@ export function SuiviDuJour({
             {tot.n > 0 ? (
               <TexteEquilibre style={s.note}>{t('suivi.estimation')}</TexteEquilibre>
             ) : null}
+            {/* Objectifs indicatifs : même mention que l'écran Nutrition. */}
+            {objectifs.kcal > 0 ? (
+              <TexteEquilibre style={s.note}>{t('nutri.disclaimer')}</TexteEquilibre>
+            ) : null}
           </View>
 
           <View style={s.sdjBloc}>

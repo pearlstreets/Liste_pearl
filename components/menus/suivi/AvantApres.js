@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
+  Linking,
   StyleSheet,
 } from 'react-native';
 import ImageCache from '../../ui/ImageCache';
@@ -107,7 +108,18 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
       if (ancienne && ancienne.uri !== r.uri) effacerPhoto(ancienne.uri);
       setApres(today);
     } else if (r.statut === 'refuse') {
-      Alert.alert(t('suivi.photoRefuseeTitre'), t('suivi.photoRefusee'));
+      // Accès refusé : bouton direct vers les réglages du téléphone pour le rouvrir.
+      Alert.alert(t('suivi.photoRefuseeTitre'), t('suivi.photoRefusee'), [
+        { text: t('suivi.annuler'), style: 'cancel' },
+        {
+          text: t('reminders.openSettings'),
+          onPress: () => {
+            try {
+              Promise.resolve(Linking.openSettings()).catch(() => {});
+            } catch {}
+          },
+        },
+      ]);
     } else if (r.statut === 'erreur') {
       Alert.alert(t('suivi.photoErreurTitre'), t('suivi.photoErreur'));
     }

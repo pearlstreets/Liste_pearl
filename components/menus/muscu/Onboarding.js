@@ -148,6 +148,9 @@ export default function Onboarding({ onFinish }) {
             />
           ))}
         </View>
+
+        {/* Mention santé courte, non bloquante, avant le premier programme. */}
+        <Text style={s.avert}>{t('muscu.avertissementSante')}</Text>
       </ScrollView>
 
       <View style={s.foot}>
@@ -217,5 +220,11 @@ const s = creerStyles(() => ({
   dotOn: { backgroundColor: '#141610', borderColor: '#141610' },
   lbl: { fontSize: 16, fontWeight: '600', letterSpacing: -0.2, color: A.ink },
   nums: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m },
+  avert: {
+    fontSize: 12,
+    lineHeight: 16,
+    color: selonMode('#5C6058', MARCHE.muted),
+    marginTop: ESPACE.m,
+  },
   foot: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: FOOT_PAD },
 }));

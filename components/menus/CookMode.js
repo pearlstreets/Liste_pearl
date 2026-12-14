@@ -3,7 +3,7 @@
 // grand et centrée, minuteurs, grands boutons Précédent / Suivant toujours au même endroit en bas
 // (au pouce), écran gardé allumé, étape et minuteurs repris si l'on quitte.
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Animated, Platform } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Animated, Platform, Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
@@ -113,6 +113,8 @@ function StepCook({ id, persons, onClose, guided }) {
   const [repris, setRepris] = useState(null);
   const [pasPret, setPasPret] = useState(!!guided);
   const asked = useRef(false);
+  // Notifications refusées : les minuteurs ne sonnent pas quand l'app est fermée, on le dit.
+  const [sansAlarme, setSansAlarme] = useState(false);
   const sig = useMemo(() => lotSig(steps), [steps]);
 
   useEffect(() => {
@@ -260,7 +262,10 @@ function StepCook({ id, persons, onClose, guided }) {
       asked.current = true;
       // permission accordée : les alarmes sont reprogrammées
       askCookPermission()
-        .then(() => setTimers((all) => ({ ...all })))
+        .then((ok) => {
+          if (ok === false) setSansAlarme(true);
+          setTimers((all) => ({ ...all }));
+        })
         .catch(() => {});
     }
     setTimers((all) => {
@@ -429,6 +434,23 @@ function StepCook({ id, persons, onClose, guided }) {
               </TouchableOpacity>
             </React.Fragment>
           ))}
+        </View>
+      ) : null}
+
+      {sansAlarme ? (
+        <View style={s.repris} accessibilityLiveRegion="polite">
+          <Text style={s.reprisTxt}>{t('cook.alarmOff')}</Text>
+          {Platform.OS !== 'web' ? (
+            <TouchableOpacity
+              onPress={() => Linking.openSettings().catch(() => {})}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityRole="button"
+            >
+              <Text style={s.reprisLien} numberOfLines={1}>
+                {t('cook.alarmSettings')}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
       ) : null}
 

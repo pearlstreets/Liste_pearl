@@ -1,11 +1,12 @@
 // Réglages : connexion à Apple Santé (iOS) ou Health Connect (Android). Lecture seule, sur l'appareil.
 // Sans le module natif (ancien binaire), la section n'apparaît pas.
 import React, { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 import { SectionTitle, PrimaryButton, GhostButton } from './ui';
 import useT from './useT';
 import { T } from './theme';
 import {
+  connecteSansDonnee,
   deconnecter,
   demanderAcces,
   estConnecte,
@@ -20,11 +21,17 @@ export default function SanteSection() {
   const [connecte, setConnecte] = useState(false);
   const [occupe, setOccupe] = useState(false);
   const [message, setMessage] = useState('');
+  // Connecté mais rien de lu (accès refusé en silence côté iOS) : invite à vérifier les réglages.
+  const [sansDonnee, setSansDonnee] = useState(false);
 
   useEffect(() => {
     let vivant = true;
     estConnecte()
-      .then((v) => vivant && setConnecte(v))
+      .then((v) => {
+        if (!vivant) return;
+        setConnecte(v);
+        if (v) connecteSansDonnee().then((vide) => vivant && setSansDonnee(vide));
+      })
       .catch(() => {});
     return () => {
       vivant = false;
@@ -38,6 +45,7 @@ export default function SanteSection() {
     if (r.ok) {
       setConnecte(true);
       synchroniser({ force: true }).catch(() => {});
+      setSansDonnee(await connecteSansDonnee());
     } else {
       setMessage(
         r.raison === 'indisponible'
@@ -54,6 +62,7 @@ export default function SanteSection() {
   const arreter = useCallback(async () => {
     await deconnecter();
     setConnecte(false);
+    setSansDonnee(false);
     setMessage('');
   }, []);
 
@@ -81,6 +90,25 @@ export default function SanteSection() {
                 "Connecté. Vos pas, votre sommeil, votre poids, votre masse grasse, les calories, la fréquence cardiaque au repos, les séances, la distance et l'eau se reprennent dans Aujourd'hui.",
             })}
           </Text>
+          {sansDonnee ? (
+            <View style={s.vide}>
+              <Text style={s.hint}>
+                {apple
+                  ? t('sante.aucuneDonneeApple', {
+                      defaultValue: 'Aucune donnée lue. Vérifiez Réglages > Santé > Pearl List.',
+                    })
+                  : t('sante.aucuneDonneeAndroid', {
+                      defaultValue:
+                        'Aucune donnée lue. Vérifiez les autorisations de Pearl List dans Health Connect.',
+                    })}
+              </Text>
+              <GhostButton
+                icon="settings-outline"
+                label={t('sante.ouvrirReglages', { defaultValue: 'Ouvrir les réglages' })}
+                onPress={() => Linking.openSettings().catch(() => {})}
+              />
+            </View>
+          ) : null}
           <Text style={s.hint}>
             {t('sante.retirerAcces', {
               defaultValue: "Pour retirer l'accès, ouvrez les réglages Santé de votre téléphone.",
@@ -135,6 +163,7 @@ export default function SanteSection() {
 
 const s = StyleSheet.create({
   bloc: { marginTop: 10 },
+  vide: { marginBottom: 6 },
   hint: { fontSize: 13, color: T.muted, lineHeight: 18 },
   ok: { fontSize: 14, color: T.ink, lineHeight: 20, marginBottom: 6 },
 });

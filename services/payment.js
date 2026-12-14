@@ -61,6 +61,9 @@ export function createStripeCustomerApi() {
 // 4b) Paie une commande existante via Connect (charge_customer_for_vendor) :
 //     body { orderId, paymentMode:'card', payment_method_id }. Passe is_paid=True
 //     → la commande atteint le PRO. Renvoie 402/requires_action pour le 3DS.
+//     Délai long (40 s) : Stripe + 3DS peuvent dépasser le délai habituel, et couper
+//     trop tôt ferait croire à un échec alors que le serveur a peut-être débité.
+export const DELAI_PAIEMENT_MS = 40000;
 export function payOrderApi(body) {
-  return apiPost('/payment/user/order/payment/', body);
+  return apiPost('/payment/user/order/payment/', body, { timeoutMs: DELAI_PAIEMENT_MS });
 }

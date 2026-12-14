@@ -10,7 +10,7 @@ export default function TabLabel({ label, color, position }) {
       numberOfLines={1}
       adjustsFontSizeToFit
       minimumFontScale={0.8}
-      allowFontScaling={false}
+      maxFontSizeMultiplier={1.3}
       style={[{ color, fontSize: 10, fontWeight: '600', maxWidth: '100%', textAlign: 'center', marginTop: 4 }, position === 'beside-icon' && { marginStart: 14 }]}
     >
       {label}

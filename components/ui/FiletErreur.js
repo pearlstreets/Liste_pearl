@@ -2,12 +2,13 @@
 // qui remonte le sous-arbre. Aucune donnée stockée n'est effacée. La dernière erreur (affichage ou
 // erreur JavaScript globale) est gardée sous PL_DERNIERE_ERREUR pour le diagnostic.
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18nApi from '../../i18n';
 import { THEME } from '../commun/theme';
 import { MARCHE, TAILLES, RAYON, TYPO } from './marche';
 import TexteEquilibre from './TexteEquilibre';
+import { SUPPORT_EMAIL } from '../../services/config';
 
 export const CLE_DERNIERE_ERREUR = 'PL_DERNIERE_ERREUR';
 const PILE_MAX = 2000;
@@ -57,6 +58,36 @@ const t = (cle, defaut) => {
   }
 };
 
+/** Lien e-mail vers le support, avec la dernière erreur gardée (message, origine, version OTA). */
+export function lienRapportErreur(derniere) {
+  let d = null;
+  try {
+    d = typeof derniere === 'string' ? JSON.parse(derniere) : derniere;
+  } catch {
+    d = null;
+  }
+  const lignes = [t('common.rapportErreurCorps', 'Décrivez ce que vous faisiez juste avant le problème :'), '', '', '---'];
+  if (d && typeof d === 'object') {
+    lignes.push(`Erreur : ${String(d.message || '').slice(0, 300)}`);
+    if (d.origine) lignes.push(`Origine : ${d.origine}`);
+    if (d.ota) lignes.push(`OTA : ${d.ota}`);
+    if (d.at) lignes.push(`Date : ${new Date(d.at).toISOString()}`);
+  }
+  const sujet = t('common.rapportErreurSujet', 'Problème dans Pearl List');
+  return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(lignes.join('\n'))}`;
+}
+
+/** Ouvre l'e-mail au support avec la dernière erreur. Ne lève jamais. */
+export async function contacterSupport() {
+  let derniere = null;
+  try {
+    derniere = await AsyncStorage.getItem(CLE_DERNIERE_ERREUR);
+  } catch {}
+  try {
+    await Linking.openURL(lienRapportErreur(derniere));
+  } catch {}
+}
+
 /** Écran sobre « Un problème est survenu » + « Réessayer » (aussi utilisé par le filet racine, index.js). */
 export function EcranErreur({ onReessayer }) {
   return (
@@ -71,6 +102,16 @@ export function EcranErreur({ onReessayer }) {
         style={{ backgroundColor: MARCHE.accent, paddingHorizontal: 24, height: TAILLES.bouton, justifyContent: 'center', borderRadius: RAYON.bouton }}
       >
         <Text numberOfLines={1} style={{ ...TYPO.bouton, color: MARCHE.surAccent }}>{t('common.reessayer', 'Réessayer')}</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={contacterSupport}
+        accessibilityRole="button"
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        style={{ marginTop: 16, paddingVertical: 8 }}
+      >
+        <Text style={{ fontSize: 15, color: THEME.ink, textDecorationLine: 'underline', textAlign: 'center' }}>
+          {t('common.contacterSupport', 'Contacter le support')}
+        </Text>
       </TouchableOpacity>
     </View>
   );

@@ -15,6 +15,7 @@ import { MARCHE, ESPACE, RAYON, TYPO, ETATS, rondNav, ICONE_NAV } from '../ui/ma
 import { Squelette, SqueletteLignes } from '../ui/Squelette';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import useT from './useT';
 
 // Toast : import direct depuis components/ui/Toast (dépend des marges système, donc non ré-exporté ici).
 export { Squelette, SqueletteLignes };
@@ -168,6 +169,7 @@ export const Stepper = memo(function Stepper({
   label,
   compact,
 }) {
+  const t = useT();
   const v = Number(value) || 0;
   return (
     <View style={s.stepper} accessibilityRole="adjustable" accessibilityLabel={label}>
@@ -177,7 +179,7 @@ export const Stepper = memo(function Stepper({
         disabled={v <= min}
         hitSlop={compact ? 8 : 6}
         accessibilityRole="button"
-        accessibilityLabel="-"
+        accessibilityLabel={label ? t('stepper.lessOf', { label }) : t('stepper.less')}
       >
         <Ionicons name="remove" size={compact ? 18 : 20} color={T.ink} />
       </TouchableOpacity>
@@ -188,7 +190,7 @@ export const Stepper = memo(function Stepper({
         disabled={v >= max}
         hitSlop={compact ? 8 : 6}
         accessibilityRole="button"
-        accessibilityLabel="+"
+        accessibilityLabel={label ? t('stepper.moreOf', { label }) : t('stepper.more')}
       >
         <Ionicons name="add" size={compact ? 18 : 20} color={T.ink} />
       </TouchableOpacity>

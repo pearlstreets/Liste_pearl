@@ -14,7 +14,7 @@ import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, loadHistorique, saveHistorique } from "../../lib/listStore";
+import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, persistActiveItems, loadHistorique, saveHistorique } from "../../lib/listStore";
 import { openCamera } from "../../utils/openCamera";
 import { MARCHE, TAILLES, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
@@ -57,13 +57,15 @@ import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
-  creerRayonSecours, RAYON_ESSENTIELS, indexArticle,
+  creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles,
 } from "./logiqueListe";
 
 // Préférence « Ranger par rayon » de Ma Liste.
 const KEY_PAR_RAYON = 'SG_LIST_PAR_RAYON';
 // Rafraîchissement en direct des listes partagées et de « Ma liste » (écran affiché).
 const RAFRAICHISSEMENT_MS = 15000;
+// Section « Achetés » : au-delà, seuls les plus récents sont montrés (« Voir tout »).
+const MAX_ACHETES_VISIBLES = 15;
 // Clé stable d'une ligne (article sans id venu du serveur : son nom).
 const cleArticle = (it) => String(it && it.id != null ? it.id : 'n:' + nomNormalise(it && it.name));
 
@@ -96,6 +98,7 @@ export default function ListScreen() {
   // Faux tant que la liste active n'a pas été lue : squelette au lieu de l'état vide.
   const [listeLue, setListeLue] = useState(false);
   const [hideCrossed, setHideCrossed] = useState(false);
+  const [toutVoirAchetes, setToutVoirAchetes] = useState(false);
 
   // Une seule fenêtre à la fois (iOS n'empile pas deux Modal) : 'listes' |
   // 'creerListe' | 'renommerListe' | 'partage' | 'profilInvite' | 'edition' |
@@ -322,14 +325,22 @@ export default function ListScreen() {
   useEffect(() => {
     if (!ecranVisible || !isLoggedIn) return undefined;
     let etat = AppState.currentState;
+    let tic = 0;
     const iv = setInterval(() => {
       if (etat !== 'active') return;
+      // Échecs de synchro à la suite : 15 s, puis 30 s, puis 60 s entre deux essais (le retour du
+      // réseau et le retour sur l'écran relancent tout de suite).
+      tic += 1;
+      const pas = Math.min(4, 2 ** Math.min(2, echecsSynchroRef.current));
+      if (tic % pas !== 0) return;
       rafraichirPartages();
-      synchroRef.current();
+      // « Ma liste » du serveur pas encore lue (reprise refusée) : la reprise est retentée.
+      if (serveurLuRef.current) synchroRef.current();
+      else if (hydrated.current) reprendreMaListe();
     }, RAFRAICHISSEMENT_MS);
     const sub = AppState.addEventListener('change', (e) => { etat = e; });
     return () => { clearInterval(iv); sub.remove(); };
-  }, [ecranVisible, isLoggedIn, rafraichirPartages]);
+  }, [ecranVisible, isLoggedIn, rafraichirPartages]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -398,12 +409,16 @@ export default function ListScreen() {
   const synchroARefaireRef = React.useRef(false);
   // Envoi de « Ma liste » impossible (hors connexion) : noté, puis relancé au retour du réseau.
   const synchroEnAttenteRef = React.useRef(false);
+  // Échecs de synchro à la suite (espacement du rafraîchissement des 15 s).
+  const echecsSynchroRef = React.useRef(0);
   // Toujours réécrit : le rejeu de la file efface le drapeau avant sa synchro, un échec doit le reposer.
   const noterSynchroEnAttente = () => {
     synchroEnAttenteRef.current = true;
+    echecsSynchroRef.current += 1;
     marquerSynchroMaListe(true).catch(() => {});
   };
   const effacerSynchroEnAttente = () => {
+    echecsSynchroRef.current = 0;
     if (!synchroEnAttenteRef.current) return;
     synchroEnAttenteRef.current = false;
     marquerSynchroMaListe(false).catch(() => {});
@@ -432,7 +447,15 @@ export default function ListScreen() {
           fusion = fusionConflit(fusion, env.data.items);
           env = await syncMyList(fusion, '', lireVersion(env));
         }
-        if (!env || env.status === false) { setEtatSynchro('erreur'); return; }
+        // Encore en conflit (liste modifiée en même temps ailleurs) : en attente, nouvel essai dans 5 s.
+        if (estConflitVersion(env)) {
+          setEtatSynchro('attente');
+          noterSynchroEnAttente();
+          setTimeout(() => { synchroRef.current(); }, 5000);
+          return;
+        }
+        // Envoi refusé : noté en attente, refait au retour du réseau ou au prochain rafraîchissement.
+        if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
       }
       await saveSyncBase(fusion);
       setEtatSynchro('ok');
@@ -485,13 +508,14 @@ export default function ListScreen() {
       }
       if (payload !== JSON.stringify(srv)) {
         const env = await syncMyList(fusion, '');
-        if (env && env.status === false) return; // envoi refusé : on réessaiera
+        // Envoi refusé : noté en attente, la reprise est refaite (retour du réseau, rafraîchissement, focus).
+        if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
       }
       await saveSyncBase(fusion);
       serveurLuRef.current = true;
       setEtatSynchro('ok');
       effacerSynchroEnAttente();
-    } catch { noterSynchroEnAttente(); }
+    } catch { setEtatSynchro('erreur'); noterSynchroEnAttente(); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Une écriture venue d'ailleurs (onglet Menus) recharge la liste active depuis le stockage.
   useEffect(() => {
@@ -507,7 +531,17 @@ export default function ListScreen() {
           if (Array.isArray(reg) && reg.length > 0) setMyLists(prev => (JSON.stringify(prev) === JSON.stringify(reg) ? prev : reg));
         } catch {}
         if (activeListIdRef.current !== act) setActiveListId(act);
-        setItems(r.items);
+        // Écriture différée de cette liste encore en attente : le stockage n'a pas les dernières
+        // saisies. Elles sont gardées, fusionnées avec ce qui vient d'être écrit ailleurs (base :
+        // la dernière version écrite par cet écran).
+        const attente = persistanceRef.current ? persistanceRef.current.enAttente() : null;
+        if (hydrated.current && attente !== null && attente === act && activeListIdRef.current === act) {
+          const ecrit = dernierStockeRef.current;
+          const base = ecrit && ecrit.id === act ? ecrit.items : null;
+          setItems(prev => fusionnerSynchro(prev, r.items, base));
+        } else {
+          setItems(r.items);
+        }
         setListeLue(true);
       } catch {}
     });
@@ -626,7 +660,27 @@ export default function ListScreen() {
   // Écriture différée de 300 ms (une rafale de modifications = une écriture), écrite tout de
   // suite quand l'app passe en arrière-plan, quand l'écran est quitté et avant une bascule.
   const persistanceRef = React.useRef(null);
-  if (!persistanceRef.current) persistanceRef.current = creerPersistanceDifferee(300);
+  // Dernière version écrite par cet écran ({ id, items }) : base de fusion d'un rechargement externe.
+  const dernierStockeRef = React.useRef(null);
+  // Échec d'écriture (disque plein) : signalé une fois, jusqu'à la prochaine écriture réussie.
+  const echecEcritureSignaleRef = React.useRef(false);
+  const surEchecEcritureRef = React.useRef(() => {});
+  surEchecEcritureRef.current = () => {
+    if (echecEcritureSignaleRef.current) return;
+    echecEcritureSignaleRef.current = true;
+    Alert.alert(t('listScreen.nonEnregistre'));
+  };
+  if (!persistanceRef.current) {
+    persistanceRef.current = creerPersistanceDifferee(
+      300,
+      async (id, its) => {
+        await persistActiveItems(id, its);
+        dernierStockeRef.current = { id, items: its };
+        echecEcritureSignaleRef.current = false;
+      },
+      () => surEchecEcritureRef.current(),
+    );
+  }
   useEffect(() => {
     if (!hydrated.current) return;
     dernierEcritRef.current = JSON.stringify(Array.isArray(items) ? items : []);
@@ -812,7 +866,22 @@ export default function ListScreen() {
   const toggleStrikeAll = () => {
     const v = !toutBarre;
     const quand = Date.now();
-    setItems(items.map(it => it ? ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, ...(v ? {} : { selected: true }) }) : it));
+    // États d'avant, rendus par « Annuler » (5 s).
+    const avant = new Map();
+    (itemsRef.current || []).forEach(it => {
+      if (it && it.id != null && !!it.crossed !== v) avant.set(it.id, { crossed: !!it.crossed, crossedAt: it.crossedAt, selected: it.selected });
+    });
+    setItems(prev => prev.map(it => it ? ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, ...(v ? {} : { selected: true }) }) : it));
+    if (avant.size === 0) return;
+    const listId = activeListIdRef.current;
+    setAnnulation({
+      message: t(v ? 'listScreen.toutCocheFait' : 'listScreen.toutDecocheFait', { count: avant.size }),
+      n: Date.now(),
+      restaurer: () => {
+        if (listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
+        setItems(prev => prev.map(it => (it && it.id != null && avant.has(it.id) ? { ...it, ...avant.get(it.id) } : it)));
+      },
+    });
   };
 
   // Suppression immédiate d'articles avec « Annuler » (5 s, ordre d'origine rendu).
@@ -838,7 +907,7 @@ export default function ListScreen() {
     setItems(prev => restaurerArticles(prev, a.retires));
   };
   // Autre liste affichée : plus d'annulation possible ni de mode sélection.
-  useEffect(() => { setAnnulation(null); setSelection(null); }, [activeListId, viewingShareId]);
+  useEffect(() => { setAnnulation(null); setSelection(null); setToutVoirAchetes(false); }, [activeListId, viewingShareId]);
   const supprimerSelection = () => {
     const sel = selection;
     if (sel) supprimerAvecAnnulation(it => sel.has(it.id) && !it.crossed);
@@ -951,6 +1020,11 @@ export default function ListScreen() {
   const tousAchetes = useMemo(() => sourceItems.filter(i => i && i.crossed), [sourceItems]);
   const nbAchetes = tousAchetes.length;
   const crossedItems = hideCrossed ? [] : tousAchetes;
+  // Section Achetés : les plus récents d'abord limités, « Voir tout » pour le reste.
+  const { visibles: achetesAffiches, caches: achetesCaches } = useMemo(
+    () => achetesVisibles(crossedItems, MAX_ACHETES_VISIBLES, toutVoirAchetes),
+    [crossedItems, toutVoirAchetes]
+  );
   // États des pastilles calculés sur les articles (et non un état local).
   const toutCoche = !!selection && activeItems.length > 0 && activeItems.every(i => selection.has(i.id));
   const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
@@ -1109,7 +1183,8 @@ export default function ListScreen() {
   };
   const saveEdit = () => {
     if (!editText.trim()) { closeEdit(); return; }
-    setItems(prev => prev.map(it => it && it.id === editId ? { ...it, name: editText.trim() } : it));
+    // Comme la saisie rapide : majuscule initiale, et un doublon (même nom, même unité) est fusionné.
+    setItems(prev => renommerArticle(prev, editId, editText));
     closeEdit();
   };
   // « Supprimer cet article » depuis « Modifier l'article » : immédiat, avec Annuler.
@@ -1180,14 +1255,27 @@ export default function ListScreen() {
     await switchOwnList(id);
   };
 
-  const deleteList = (id) => {
+  // Articles d'une de mes listes (la liste affichée : ceux en mémoire, les plus récents).
+  const lireArticlesListe = async (id) => {
+    if (id === activeListIdRef.current) return Array.isArray(itemsRef.current) ? itemsRef.current.filter(Boolean) : [];
+    const lu = await loadListItems(id, activeListIdRef.current);
+    return lu.ok ? lu.items : null;
+  };
+  const deleteList = async (id) => {
     if (id === DEFAULT_LIST_ID) return;
+    let nb = null;
+    try { const a = await lireArticlesListe(id); nb = a ? a.length : null; } catch {}
     Alert.alert(
       t('listScreen.deleteListTitle', 'Supprimer la liste'),
-      t('listScreen.deleteListConfirm', 'Cette liste et son contenu seront supprimés.'),
+      nb ? t('listScreen.deleteListConfirmCount', { count: nb }) : t('listScreen.deleteListConfirm', 'Cette liste et son contenu seront supprimés.'),
       [
         { text: t('listScreen.cancel'), style: 'cancel' },
         { text: t('listScreen.delete'), style: 'destructive', onPress: async () => {
+          // Copie gardée en mémoire pour « Annuler » (5 s) : registre et articles réécrits.
+          const position = myLists.findIndex(l => l.id === id);
+          const entree = position >= 0 ? myLists[position] : null;
+          let articles = null;
+          try { articles = await lireArticlesListe(id); } catch {}
           try {
             const next = myLists.filter(l => l.id !== id);
             setMyLists(next);
@@ -1195,7 +1283,29 @@ export default function ListScreen() {
             await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(next));
             await AsyncStorage.removeItem(listItemsKey(id));
             if (activeListId === id) await switchOwnList(DEFAULT_LIST_ID);
-          } catch {}
+          } catch {
+            Alert.alert(t('listScreen.erreurEnregistrement'));
+            return;
+          }
+          if (!entree || !articles) return;
+          setAnnulation({
+            message: t('listScreen.listeSupprimee', { nom: entree.name || '' }),
+            n: Date.now(),
+            restaurer: async () => {
+              try {
+                await AsyncStorage.setItem(listItemsKey(id), JSON.stringify(articles));
+                const brut = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null');
+                const reg = Array.isArray(brut) ? brut : myListsRef.current;
+                if (reg.some(l => l && l.id === id)) return;
+                const remis = [...reg];
+                remis.splice(Math.min(position, remis.length), 0, entree);
+                await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(remis));
+                setMyLists(remis);
+              } catch {
+                Alert.alert(t('listScreen.erreurEnregistrement'));
+              }
+            },
+          });
         }},
       ]
     );
@@ -1275,7 +1385,12 @@ export default function ListScreen() {
     } catch {}
   };
   const retirerAcces = async (username) => {
-    try { await revokeShare(username); } catch {}
+    try {
+      const r = await revokeShare(username);
+      if (!r || r.status === false) Alert.alert(t('listScreen.shareFailedTitle'), (r && r.message) || t('listScreen.shareActionFailed'));
+    } catch {
+      Alert.alert(t('listScreen.shareFailedTitle'), t('auth.errorNetwork'));
+    }
     rechargerAcces();
   };
 
@@ -1522,9 +1637,23 @@ export default function ListScreen() {
                 <Text style={lstyles.sectionAchetesTxt} numberOfLines={1}>{t('listScreen.sectionAchetes', 'Achetés')} ({nbAchetes})</Text>
                 <Ionicons name={hideCrossed ? 'chevron-down' : 'chevron-up'} size={18} color={THEME.muted} />
               </TouchableOpacity>
-              {crossedItems.map(it => (
+              {achetesAffiches.map(it => (
                 <View key={cleArticle(it)}>{renderRow(it, undefined)}</View>
               ))}
+              {!hideCrossed && (achetesCaches > 0 || toutVoirAchetes) && crossedItems.length > MAX_ACHETES_VISIBLES ? (
+                <TouchableOpacity onPress={() => setToutVoirAchetes(v => !v)} activeOpacity={0.7} style={lstyles.videLien}
+                  accessibilityRole="button">
+                  <Text style={lstyles.videLienTxt} numberOfLines={1}>
+                    {toutVoirAchetes ? t('listScreen.achetesVoirMoins') : t('listScreen.achetesVoirTout', { count: nbAchetes })}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+              {!hideCrossed && !readOnly ? (
+                <TouchableOpacity onPress={() => supprimerAvecAnnulation(it => !!(it && it.crossed))} activeOpacity={0.7} style={lstyles.videLien}
+                  accessibilityRole="button">
+                  <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('listScreen.viderAchetes')}</Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
           ) : null
         }
