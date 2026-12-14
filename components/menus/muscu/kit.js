@@ -596,7 +596,8 @@ export const RoundChoice = ({ label, selected, onPress, size = 56, style }) => (
     style={[
       k.round,
       { width: size, height: size, borderRadius: size / 2 },
-      selected ? [k.roundOn, GREEN_SHADOW] : k.roundOmbre,
+      k.roundOmbre,
+      selected && k.roundOn,
       style,
     ]}
   >
@@ -1171,19 +1172,19 @@ export const k = creerStyles(() => ({
     marginLeft: 12,
   },
   choiceDotOn: { backgroundColor: MARCHE.surAccent, borderColor: MARCHE.surAccent },
-  // Ronds de choix (Séances par semaine, 14/12) : non choisi blanc, fin contour et ombre nette ; choisi
-  // noir et chiffre vert citron ; en sombre, contraste inversé (choisi vert citron et chiffre noir).
+  // Ronds de choix (Séances par semaine, 14/12) : non choisi blanc avec fin contour, choisi vert citron et
+  // chiffre foncé ; même ombre courte et nette pour tous, sans ombre colorée.
   round: {
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: MARCHE.card,
     borderWidth: 1,
-    borderColor: selonMode('#E9EAE5', MARCHE.border),
+    borderColor: selonMode('#ECECE8', MARCHE.border),
   },
-  roundOmbre: { shadowColor: '#141610', shadowOpacity: 0.1, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
-  roundOn: { overflow: 'hidden', backgroundColor: selonMode('#141610', '#DAF25C'), borderColor: selonMode('#141610', '#DAF25C') },
+  roundOmbre: { shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
+  roundOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   roundTxt: { fontSize: 22, fontWeight: '700', letterSpacing: -0.4, color: selonMode('#141610', MARCHE.ink) },
-  roundTxtOn: { color: selonMode('#DAF25C', '#141610') },
+  roundTxtOn: { color: MARCHE.surAccent },
   chip: {
     height: 36,
     paddingHorizontal: ESPACE.m,

@@ -49,10 +49,10 @@ function OnbChoice({ title, subtitle, tag, selected, onPress }) {
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected: !!selected }}
-      style={({ pressed }) => [s.choice, selected ? s.choiceShadowOn : s.choiceShadow, pressed && s.choiceAppui]}
+      style={({ pressed }) => [s.choice, s.choiceShadow, pressed && s.choiceAppui]}
     >
       <View style={[s.choiceClip, selected ? s.choiceClipOn : s.choiceClipOff]}>
-        <View style={[s.choiceIn, selected ? s.choiceInOn : s.choiceInOff]}>
+        <View style={[s.choiceIn, s.choiceInBord]}>
           <View style={s.choiceTop}>
             <Text
               style={[s.choiceT, selected && { color: MARCHE.surAccent }]}
@@ -176,32 +176,24 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     marginBottom: ESPACE.s,
   },
-  // Ombre nette et régulière autour de la carte non choisie (14/12).
+  // Ombre courte, nette et discrète, la même pour toutes les cartes, cochées ou non (14/12).
   choiceShadow: {
-    shadowColor: '#141610',
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
-  },
-  choiceShadowOn: {
-    shadowColor: A.greenDark,
-    shadowOpacity: 0.28,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 9 },
-    elevation: 4,
+    elevation: 2,
   },
   // flex 1 : la couleur du choix remplit toute la carte quand sa voisine de rangée est plus haute.
   // Cartes de choix (14/12) : la bordure est prise sur la marge intérieure, la carte garde sa taille.
   choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden' },
   // Non choisie : fond blanc (carte), fin contour 1 px.
-  choiceClipOff: { backgroundColor: MARCHE.card, borderWidth: 1, borderColor: selonMode('#E9EAE5', MARCHE.border) },
-  // Choisie : fond vert citron gardé + bordure 2 px noire.
-  choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 2, borderColor: '#141610' },
+  choiceClipOff: { backgroundColor: MARCHE.card, borderWidth: 1, borderColor: selonMode('#ECECE8', MARCHE.border) },
+  // Choisie : fond vert citron (contour de la même couleur, même taille).
+  choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 1, borderColor: MARCHE.accent },
   choiceAppui: { transform: [{ scale: 0.98 }] },
   choiceIn: { minHeight: 78 },
-  choiceInOff: { minHeight: 78 - 2, paddingHorizontal: ESPACE.m - 1, paddingVertical: ESPACE.m - 1 },
-  choiceInOn: { minHeight: 78 - 4, paddingHorizontal: ESPACE.m - 2, paddingVertical: ESPACE.m - 2 },
+  choiceInBord: { minHeight: 78 - 2, paddingHorizontal: ESPACE.m - 1, paddingVertical: ESPACE.m - 1 },
   choiceTop: { flexDirection: 'row', alignItems: 'center' },
   choiceT: {
     flex: 1,

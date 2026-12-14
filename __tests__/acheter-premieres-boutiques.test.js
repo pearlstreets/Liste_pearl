@@ -134,19 +134,20 @@ test('carte Boutiques compacte : pastilles sous l\'image sur une seule ligne, se
   expect(carte).toMatch(/iconeSeule \? null : <Text/);
 });
 
-test('démarrage Muscu : carte cochée bordée de noir, coche vert citron sur rond noir, séances contrastées', () => {
+test('démarrage Muscu : cartes et ronds blancs à fin contour, cochés vert citron, ombre courte sans couleur', () => {
   const onb = lire('components/menus/muscu/Onboarding.js');
-  expect(onb).toMatch(/choiceClipOn: \{ backgroundColor: MARCHE\.accent, borderWidth: 2, borderColor: '#141610' \}/);
+  expect(onb).toMatch(/choiceClipOn: \{ backgroundColor: MARCHE\.accent, borderWidth: 1, borderColor: MARCHE\.accent \}/);
+  expect(onb).toMatch(/choiceClipOff: \{ backgroundColor: MARCHE\.card, borderWidth: 1, borderColor: selonMode\('#ECECE8'/);
   expect(onb).toMatch(/dotOn: \{ backgroundColor: '#141610', borderColor: '#141610' \}/);
   expect(onb).toMatch(/name="checkmark" size=\{14\} color="#DAF25C"/);
-  expect(onb).toMatch(/choiceClipOff: \{ backgroundColor: MARCHE\.card, borderWidth: 1, borderColor: selonMode\('#E9EAE5'/);
-  expect(onb).toMatch(/shadowColor: '#141610',\s*shadowOpacity: 0\.1,\s*shadowRadius: 8,\s*shadowOffset: \{ width: 0, height: 2 \},\s*elevation: 3/);
+  expect(onb).toMatch(/shadowColor: '#000',\s*shadowOpacity: 0\.06,\s*shadowRadius: 6,\s*shadowOffset: \{ width: 0, height: 2 \},\s*elevation: 2/);
+  expect(onb).not.toMatch(/choiceShadowOn/);
   expect(onb).toMatch(/color: selonMode\('#5C6058', MARCHE\.muted\)/);
   expect(onb).toMatch(/borderColor: selonMode\('#B8BBB0', MARCHE\.caseVide\)/);
   expect(onb).toMatch(/choiceAppui: \{ transform: \[\{ scale: 0\.98 \}\] \}/);
   const kit = lire('components/menus/muscu/kit.js');
-  expect(kit).toMatch(/borderColor: selonMode\('#E9EAE5', MARCHE\.border\)/);
-  expect(kit).toMatch(/roundOmbre: \{ shadowColor: '#141610', shadowOpacity: 0\.1, shadowRadius: 8/);
-  expect(kit).toMatch(/roundOn: \{ overflow: 'hidden', backgroundColor: selonMode\('#141610', '#DAF25C'\)/);
-  expect(kit).toMatch(/roundTxtOn: \{ color: selonMode\('#DAF25C', '#141610'\) \}/);
+  expect(kit).toMatch(/roundOmbre: \{ shadowColor: '#000', shadowOpacity: 0\.06, shadowRadius: 6, shadowOffset: \{ width: 0, height: 2 \}, elevation: 2 \}/);
+  expect(kit).toMatch(/roundOn: \{ backgroundColor: MARCHE\.accent, borderColor: MARCHE\.accent \}/);
+  expect(kit).toMatch(/roundTxtOn: \{ color: MARCHE\.surAccent \}/);
+  expect(kit).toMatch(/borderColor: selonMode\('#ECECE8', MARCHE\.border\)/);
 });
