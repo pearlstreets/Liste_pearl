@@ -110,6 +110,7 @@ jest.mock('../services/partageMenus', () => ({
 }));
 jest.mock('../lib/natif/haptique', () => ({ leger: jest.fn(), succes: jest.fn() }));
 jest.mock('../components/menus/suivi/AvisLecture', () => () => null);
+jest.mock('../components/menus/CarteReprise', () => () => null);
 jest.mock('../components/menus/personnes/usePersonnes', () => () => ({}));
 jest.mock('../components/menus/muscu/NutritionPanel', () => () => null);
 jest.mock('../components/menus/muscu/MonteeCard', () => ({

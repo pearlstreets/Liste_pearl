@@ -776,6 +776,7 @@ export function MuscuProvider({
           trainDays: profile.trainDays,
           repos: profile.repos,
           override: profile.override,
+          reprise: profile.reprise,
         },
         today,
         ownedFor,
@@ -791,6 +792,7 @@ export function MuscuProvider({
       profile.trainDays,
       profile.repos,
       profile.override,
+      profile.reprise,
     ]
   );
   /** Version de la semaine d'un programme quelconque (aperçu d'un modèle : mêmes séries et durée). */

@@ -1351,7 +1351,9 @@
       "peseeTitle": "Morning weigh-in",
       "peseeBody": "Log today's weight in a few seconds.",
       "manqueeTitle": "Missed workout yesterday",
-      "manqueeBody": "Yesterday's workout wasn't done. Catch up today?"
+      "manqueeBody": "Yesterday's workout wasn't done. Catch up today?",
+      "repriseTitle": "Ready to get back to it?",
+      "repriseBody": "Your program is waiting for you in Workouts, nice and easy."
     },
     "nav": {
       "week": "My week",
@@ -3675,7 +3677,10 @@
         "seriesTotal": "{{count}} sets in total",
         "seriesTotal_one": "{{count}} set in total",
         "seriesTotal_other": "{{count}} sets in total",
-        "seriesTotal_many": "{{count}} sets in total"
+        "seriesTotal_many": "{{count}} sets in total",
+        "why_reprise_one": "{{count}} day without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts.",
+        "why_reprise_many": "{{count}} days without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts.",
+        "why_reprise_other": "{{count}} days without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts."
       },
       "mp_annuler": "Undo",
       "mp_auto": "Let the app adjust every week",
@@ -3967,7 +3972,25 @@
       "serie_unite_seances": "sessions",
       "elan_medaille": "Just one more week for the {{p}} week medal",
       "montee_explique": "Aim for the green zone: the right number of sets per muscle.",
-      "montee_voir_tous": "See all {{n}} muscles"
+      "montee_voir_tous": "See all {{n}} muscles",
+      "reprise_titre": "Welcome back!",
+      "reprise_texte_one": "{{count}} day without a workout. We restart at -{{pct}}% to ease back in.",
+      "reprise_texte_many": "{{count}} days without a workout. We restart at -{{pct}}% to ease back in.",
+      "reprise_texte_other": "{{count}} days without a workout. We restart at -{{pct}}% to ease back in.",
+      "reprise_texte_depart_one": "{{count}} day without a workout. We restart at -{{pct}}% with the starting volume, then everything climbs back in a few workouts.",
+      "reprise_texte_depart_many": "{{count}} days without a workout. We restart at -{{pct}}% with the starting volume, then everything climbs back in a few workouts.",
+      "reprise_texte_depart_other": "{{count}} days without a workout. We restart at -{{pct}}% with the starting volume, then everything climbs back in a few workouts.",
+      "reprise_texte_series_one": "{{count}} day without a workout. Same loads, one set fewer to ease back in.",
+      "reprise_texte_series_many": "{{count}} days without a workout. Same loads, one set fewer to ease back in.",
+      "reprise_texte_series_other": "{{count}} days without a workout. Same loads, one set fewer to ease back in.",
+      "reprise_garde_serie_one": "Your {{count}}-week streak is kept.",
+      "reprise_garde_serie_many": "Your {{count}}-week streak is kept.",
+      "reprise_garde_serie_other": "Your {{count}}-week streak is kept.",
+      "reprise_garde_record_one": "Your record of {{count}} week in a row is kept.",
+      "reprise_garde_record_many": "Your record of {{count}} weeks in a row is kept.",
+      "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
+      "reprise_go": "Let's go",
+      "reprise_garder": "Keep my loads"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -4961,7 +4984,18 @@
       "med_reste_semaines_other": "{{count}} weeks to go",
       "med_reste_economie": "{{montant}} to go",
       "med_obtenue": "Earned",
-      "med_verrou": "To unlock"
+      "med_verrou": "To unlock",
+      "reprise_titre": "Welcome back!",
+      "reprise_texte_one": "{{count}} day without a menu. Past days don't count as missed.",
+      "reprise_texte_many": "{{count}} days without a menu. Past days don't count as missed.",
+      "reprise_texte_other": "{{count}} days without a menu. Past days don't count as missed.",
+      "reprise_garde_serie_one": "Your {{count}}-week streak is kept.",
+      "reprise_garde_serie_many": "Your {{count}}-week streak is kept.",
+      "reprise_garde_serie_other": "Your {{count}}-week streak is kept.",
+      "reprise_garde_record_one": "Your record of {{count}} week in a row is kept.",
+      "reprise_garde_record_many": "Your record of {{count}} weeks in a row is kept.",
+      "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
+      "reprise_action": "Start again from today"
     }
   },
   "counts": {

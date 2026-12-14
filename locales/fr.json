@@ -1351,7 +1351,9 @@
       "peseeTitle": "Pesée du matin",
       "peseeBody": "Notez votre poids du jour en quelques secondes.",
       "manqueeTitle": "Séance manquée hier",
-      "manqueeBody": "Votre séance d'hier n'a pas été faite. On la rattrape aujourd'hui ?"
+      "manqueeBody": "Votre séance d'hier n'a pas été faite. On la rattrape aujourd'hui ?",
+      "repriseTitle": "On reprend ?",
+      "repriseBody": "Votre programme vous attend dans Muscu, en douceur."
     },
     "nav": {
       "week": "Ma semaine",
@@ -3671,7 +3673,10 @@
         "seriesTotal": "{{count}} séries au total",
         "seriesTotal_many": "{{count}} séries au total",
         "seriesTotal_one": "{{count}} série au total",
-        "seriesTotal_other": "{{count}} séries au total"
+        "seriesTotal_other": "{{count}} séries au total",
+        "why_reprise_one": "{{count}} jour sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances.",
+        "why_reprise_many": "{{count}} jours sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances.",
+        "why_reprise_other": "{{count}} jours sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances."
       },
       "mp_annuler": "Annuler",
       "mp_auto": "Laisser l'app ajuster chaque semaine",
@@ -3963,7 +3968,25 @@
       "serie_unite_seances": "séances",
       "elan_medaille": "Plus qu'une semaine pour la médaille {{p}} semaines",
       "montee_explique": "Visez la zone verte : le bon nombre de séries par muscle.",
-      "montee_voir_tous": "Voir les {{n}} muscles"
+      "montee_voir_tous": "Voir les {{n}} muscles",
+      "reprise_titre": "Bon retour !",
+      "reprise_texte_one": "{{count}} jour sans séance. On reprend à -{{pct}} % pour repartir en douceur.",
+      "reprise_texte_many": "{{count}} jours sans séance. On reprend à -{{pct}} % pour repartir en douceur.",
+      "reprise_texte_other": "{{count}} jours sans séance. On reprend à -{{pct}} % pour repartir en douceur.",
+      "reprise_texte_depart_one": "{{count}} jour sans séance. On reprend à -{{pct}} % avec le volume de départ, puis tout remonte en quelques séances.",
+      "reprise_texte_depart_many": "{{count}} jours sans séance. On reprend à -{{pct}} % avec le volume de départ, puis tout remonte en quelques séances.",
+      "reprise_texte_depart_other": "{{count}} jours sans séance. On reprend à -{{pct}} % avec le volume de départ, puis tout remonte en quelques séances.",
+      "reprise_texte_series_one": "{{count}} jour sans séance. Mêmes charges, une série de moins pour repartir en douceur.",
+      "reprise_texte_series_many": "{{count}} jours sans séance. Mêmes charges, une série de moins pour repartir en douceur.",
+      "reprise_texte_series_other": "{{count}} jours sans séance. Mêmes charges, une série de moins pour repartir en douceur.",
+      "reprise_garde_serie_one": "Votre série de {{count}} semaine est gardée.",
+      "reprise_garde_serie_many": "Votre série de {{count}} semaines est gardée.",
+      "reprise_garde_serie_other": "Votre série de {{count}} semaines est gardée.",
+      "reprise_garde_record_one": "Votre record de {{count}} semaine d'affilée est gardé.",
+      "reprise_garde_record_many": "Votre record de {{count}} semaines d'affilée est gardé.",
+      "reprise_garde_record_other": "Votre record de {{count}} semaines d'affilée est gardé.",
+      "reprise_go": "C'est parti",
+      "reprise_garder": "Garder mes charges"
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -4957,7 +4980,18 @@
       "med_reste_semaines_other": "Encore {{count}} semaines",
       "med_reste_economie": "Encore {{montant}}",
       "med_obtenue": "Obtenue",
-      "med_verrou": "À débloquer"
+      "med_verrou": "À débloquer",
+      "reprise_titre": "Bon retour !",
+      "reprise_texte_one": "{{count}} jour sans menu. Les jours passés ne comptent pas comme ratés.",
+      "reprise_texte_many": "{{count}} jours sans menu. Les jours passés ne comptent pas comme ratés.",
+      "reprise_texte_other": "{{count}} jours sans menu. Les jours passés ne comptent pas comme ratés.",
+      "reprise_garde_serie_one": "Votre série de {{count}} semaine est gardée.",
+      "reprise_garde_serie_many": "Votre série de {{count}} semaines est gardée.",
+      "reprise_garde_serie_other": "Votre série de {{count}} semaines est gardée.",
+      "reprise_garde_record_one": "Votre record de {{count}} semaine d'affilée est gardé.",
+      "reprise_garde_record_many": "Votre record de {{count}} semaines d'affilée est gardé.",
+      "reprise_garde_record_other": "Votre record de {{count}} semaines d'affilée est gardé.",
+      "reprise_action": "Reprendre à partir d'aujourd'hui"
     }
   },
   "counts": {

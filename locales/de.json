@@ -1351,7 +1351,9 @@
       "peseeTitle": "Morgendliches Wiegen",
       "peseeBody": "Trag dein heutiges Gewicht in wenigen Sekunden ein.",
       "manqueeTitle": "Gestern Training verpasst",
-      "manqueeBody": "Ihr gestriges Training wurde nicht gemacht. Holen Sie es heute nach?"
+      "manqueeBody": "Ihr gestriges Training wurde nicht gemacht. Holen Sie es heute nach?",
+      "repriseTitle": "Wieder einsteigen?",
+      "repriseBody": "Ihr Programm wartet in Training auf Sie, ganz sanft."
     },
     "nav": {
       "week": "Meine Woche",
@@ -3673,7 +3675,10 @@
         "seriesTotal": "{{count}} Sätze insgesamt",
         "seriesTotal_one": "{{count}} Satz insgesamt",
         "seriesTotal_other": "{{count}} Sätze insgesamt",
-        "seriesTotal_many": "{{count}} Sätze insgesamt"
+        "seriesTotal_many": "{{count}} Sätze insgesamt",
+        "why_reprise_one": "{{count}} Tag ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an.",
+        "why_reprise_many": "{{count}} Tage ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an.",
+        "why_reprise_other": "{{count}} Tage ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an."
       },
       "mp_annuler": "Rückgängig",
       "mp_auto": "Die App jede Woche anpassen lassen",
@@ -3965,7 +3970,25 @@
       "serie_unite_seances": "Einheiten",
       "elan_medaille": "Nur noch eine Woche bis zur Medaille für {{p}} Wochen",
       "montee_explique": "Ziel ist der grüne Bereich: die richtige Anzahl Sätze pro Muskel.",
-      "montee_voir_tous": "Alle {{n}} Muskeln ansehen"
+      "montee_voir_tous": "Alle {{n}} Muskeln ansehen",
+      "reprise_titre": "Willkommen zurück!",
+      "reprise_texte_one": "{{count}} Tag ohne Training. Wir starten mit -{{pct}} %, um sanft wieder einzusteigen.",
+      "reprise_texte_many": "{{count}} Tage ohne Training. Wir starten mit -{{pct}} %, um sanft wieder einzusteigen.",
+      "reprise_texte_other": "{{count}} Tage ohne Training. Wir starten mit -{{pct}} %, um sanft wieder einzusteigen.",
+      "reprise_texte_depart_one": "{{count}} Tag ohne Training. Wir starten mit -{{pct}} % und dem Anfangsvolumen, dann steigt alles in wenigen Einheiten wieder an.",
+      "reprise_texte_depart_many": "{{count}} Tage ohne Training. Wir starten mit -{{pct}} % und dem Anfangsvolumen, dann steigt alles in wenigen Einheiten wieder an.",
+      "reprise_texte_depart_other": "{{count}} Tage ohne Training. Wir starten mit -{{pct}} % und dem Anfangsvolumen, dann steigt alles in wenigen Einheiten wieder an.",
+      "reprise_texte_series_one": "{{count}} Tag ohne Training. Gleiche Gewichte, ein Satz weniger für einen sanften Wiedereinstieg.",
+      "reprise_texte_series_many": "{{count}} Tage ohne Training. Gleiche Gewichte, ein Satz weniger für einen sanften Wiedereinstieg.",
+      "reprise_texte_series_other": "{{count}} Tage ohne Training. Gleiche Gewichte, ein Satz weniger für einen sanften Wiedereinstieg.",
+      "reprise_garde_serie_one": "Ihre Serie von {{count}} Woche bleibt erhalten.",
+      "reprise_garde_serie_many": "Ihre Serie von {{count}} Wochen bleibt erhalten.",
+      "reprise_garde_serie_other": "Ihre Serie von {{count}} Wochen bleibt erhalten.",
+      "reprise_garde_record_one": "Ihr Rekord von {{count}} Woche am Stück bleibt erhalten.",
+      "reprise_garde_record_many": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
+      "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
+      "reprise_go": "Los geht's",
+      "reprise_garder": "Meine Gewichte behalten"
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -4959,7 +4982,18 @@
       "med_reste_semaines_other": "Noch {{count}} Wochen",
       "med_reste_economie": "Noch {{montant}}",
       "med_obtenue": "Erhalten",
-      "med_verrou": "Freischalten"
+      "med_verrou": "Freischalten",
+      "reprise_titre": "Willkommen zurück!",
+      "reprise_texte_one": "{{count}} Tag ohne Menü. Vergangene Tage zählen nicht als verpasst.",
+      "reprise_texte_many": "{{count}} Tage ohne Menü. Vergangene Tage zählen nicht als verpasst.",
+      "reprise_texte_other": "{{count}} Tage ohne Menü. Vergangene Tage zählen nicht als verpasst.",
+      "reprise_garde_serie_one": "Ihre Serie von {{count}} Woche bleibt erhalten.",
+      "reprise_garde_serie_many": "Ihre Serie von {{count}} Wochen bleibt erhalten.",
+      "reprise_garde_serie_other": "Ihre Serie von {{count}} Wochen bleibt erhalten.",
+      "reprise_garde_record_one": "Ihr Rekord von {{count}} Woche am Stück bleibt erhalten.",
+      "reprise_garde_record_many": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
+      "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
+      "reprise_action": "Ab heute wieder einsteigen"
     }
   },
   "counts": {

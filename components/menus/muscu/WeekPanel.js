@@ -32,7 +32,16 @@ import {
 } from './kit';
 import AlerteFatigue from './progres/AlerteFatigue';
 import CarteRecup from './progres/CarteRecup';
-import { nextDay, suggestSets, dateKey, estimateMinutes } from '../../../lib/menus/muscuTraining';
+import {
+  nextDay,
+  suggestSets,
+  sessionOpts,
+  dateKey,
+  estimateMinutes,
+  trainingStats,
+} from '../../../lib/menus/muscuTraining';
+import { carteRepriseMuscu } from '../../../lib/menus/reprise';
+import CarteReprise from '../CarteReprise';
 import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
 import { stepFor } from '../../../lib/menus/muscuMontee';
@@ -379,6 +388,7 @@ export default function WeekPanel({
     discard,
     lecture,
     plan,
+    patchProfile,
   } = useMuscu();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
@@ -458,7 +468,7 @@ export default function WeekPanel({
     if (!session) return [];
     const snap = snapFor(whereOf(session));
     return session.exercises.map((p) => {
-      const sets = suggestSets(log, p, snap, profile, session.deload ? { hold: true } : undefined);
+      const sets = suggestSets(log, p, snap, profile, sessionOpts(session));
       const first = sets[0] || {};
       return {
         p,
@@ -572,6 +582,55 @@ export default function WeekPanel({
     () => (compact ? resumeAccueil(log, profile.trainDays, today) : null),
     [compact, log, profile.trainDays, today]
   );
+  // Reprise après une absence (lib/menus/reprise.js) : carte « Bon retour » montrée une fois en haut de
+  // l'accueil, avec ce qui est gardé (série d'affilée, sinon record).
+  const repriseCalc = useMemo(
+    () =>
+      compact && !lecture
+        ? carteRepriseMuscu(log, today, profile.reprise, { trainDays: profile.trainDays })
+        : null,
+    [compact, lecture, log, today, profile.reprise, profile.trainDays]
+  );
+  // Montrée une seule fois : notée vue dès l'affichage (elle reste à l'écran tant que l'accueil est ouvert),
+  // fermée par « C'est parti » ou « Garder mes charges ».
+  const [reprise, setReprise] = useState(null);
+  useEffect(() => {
+    if (!repriseCalc) return;
+    setReprise(repriseCalc);
+    patchProfile({ reprise: { cle: repriseCalc.cle, vu: true, garder: false } });
+  }, [repriseCalc, patchProfile]);
+  const carteReprise = useMemo(() => {
+    if (!reprise) return null;
+    const st = trainingStats(log, profile.trainDays, today);
+    const count = reprise.jours;
+    const pct = Math.round(reprise.pct * 100);
+    const texte = reprise.volumeDepart
+      ? t('muscu.reprise_texte_depart', { count, pct })
+      : pct > 0
+        ? t('muscu.reprise_texte', { count, pct })
+        : t('muscu.reprise_texte_series', { count });
+    const garde =
+      st.streakWeeks > 0
+        ? t('muscu.reprise_garde_serie', { count: st.streakWeeks })
+        : st.recordWeeks > 0
+          ? t('muscu.reprise_garde_record', { count: st.recordWeeks })
+          : '';
+    const choisir = (garder) => {
+      setReprise(null);
+      patchProfile({ reprise: { cle: reprise.cle, vu: true, garder } });
+    };
+    return (
+      <CarteReprise
+        titre={t('muscu.reprise_titre')}
+        texte={texte}
+        garde={garde}
+        principal={t('muscu.reprise_go')}
+        onPrincipal={() => choisir(false)}
+        secondaire={pct > 0 || reprise.moinsUneSerie ? t('muscu.reprise_garder') : null}
+        onSecondaire={() => choisir(true)}
+      />
+    );
+  }, [reprise, log, profile.trainDays, today, t, patchProfile]);
   // Liste des exercices de la carte : repliée pour aujourd'hui (la carte reste lisible d'un coup d'œil),
   // dépliée pour un autre jour (c'est ce qu'on vient voir) et hors de l'accueil.
   const [voirExos, setVoirExos] = useState(false);
@@ -1257,6 +1316,7 @@ export default function WeekPanel({
     return (
       <View>
         <AvisLecture p={personnes} />
+        {carteReprise}
         <Entree index={0} jouer={entree}>
           {heros}
         </Entree>

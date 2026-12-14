@@ -1351,7 +1351,9 @@
       "peseeTitle": "Pesaje de la mañana",
       "peseeBody": "Anota tu peso de hoy en unos segundos.",
       "manqueeTitle": "Sesión perdida ayer",
-      "manqueeBody": "La sesión de ayer no se hizo. ¿La recupera hoy?"
+      "manqueeBody": "La sesión de ayer no se hizo. ¿La recupera hoy?",
+      "repriseTitle": "¿Retomamos?",
+      "repriseBody": "Su programa le espera en Musculación, con suavidad."
     },
     "nav": {
       "week": "Mi semana",
@@ -3677,7 +3679,10 @@
         "seriesTotal": "{{count}} series en total",
         "seriesTotal_many": "{{count}} series en total",
         "seriesTotal_one": "{{count}} serie en total",
-        "seriesTotal_other": "{{count}} series en total"
+        "seriesTotal_other": "{{count}} series en total",
+        "why_reprise_one": "{{count}} día sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones.",
+        "why_reprise_many": "{{count}} días sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones.",
+        "why_reprise_other": "{{count}} días sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones."
       },
       "mp_annuler": "Deshacer",
       "mp_auto": "Dejar que la app ajuste cada semana",
@@ -3969,7 +3974,25 @@
       "serie_unite_seances": "sesiones",
       "elan_medaille": "Solo una semana más para la medalla de {{p}} semanas",
       "montee_explique": "Apunta a la zona verde: el número justo de series por músculo.",
-      "montee_voir_tous": "Ver los {{n}} músculos"
+      "montee_voir_tous": "Ver los {{n}} músculos",
+      "reprise_titre": "¡Bienvenido de nuevo!",
+      "reprise_texte_one": "{{count}} día sin sesión. Retomamos a -{{pct}} % para volver con suavidad.",
+      "reprise_texte_many": "{{count}} días sin sesión. Retomamos a -{{pct}} % para volver con suavidad.",
+      "reprise_texte_other": "{{count}} días sin sesión. Retomamos a -{{pct}} % para volver con suavidad.",
+      "reprise_texte_depart_one": "{{count}} día sin sesión. Retomamos a -{{pct}} % con el volumen inicial y todo vuelve a subir en pocas sesiones.",
+      "reprise_texte_depart_many": "{{count}} días sin sesión. Retomamos a -{{pct}} % con el volumen inicial y todo vuelve a subir en pocas sesiones.",
+      "reprise_texte_depart_other": "{{count}} días sin sesión. Retomamos a -{{pct}} % con el volumen inicial y todo vuelve a subir en pocas sesiones.",
+      "reprise_texte_series_one": "{{count}} día sin sesión. Mismas cargas, una serie menos para volver con suavidad.",
+      "reprise_texte_series_many": "{{count}} días sin sesión. Mismas cargas, una serie menos para volver con suavidad.",
+      "reprise_texte_series_other": "{{count}} días sin sesión. Mismas cargas, una serie menos para volver con suavidad.",
+      "reprise_garde_serie_one": "Su racha de {{count}} semana se conserva.",
+      "reprise_garde_serie_many": "Su racha de {{count}} semanas se conserva.",
+      "reprise_garde_serie_other": "Su racha de {{count}} semanas se conserva.",
+      "reprise_garde_record_one": "Su récord de {{count}} semana seguida se conserva.",
+      "reprise_garde_record_many": "Su récord de {{count}} semanas seguidas se conserva.",
+      "reprise_garde_record_other": "Su récord de {{count}} semanas seguidas se conserva.",
+      "reprise_go": "¡Vamos!",
+      "reprise_garder": "Mantener mis cargas"
     },
     "courses": {
       "byAisle": "Por pasillo",
@@ -4967,7 +4990,18 @@
       "med_reste_semaines_other": "Faltan {{count}} semanas",
       "med_reste_economie": "Faltan {{montant}}",
       "med_obtenue": "Conseguida",
-      "med_verrou": "Por desbloquear"
+      "med_verrou": "Por desbloquear",
+      "reprise_titre": "¡Bienvenido de nuevo!",
+      "reprise_texte_one": "{{count}} día sin menú. Los días pasados no cuentan como fallados.",
+      "reprise_texte_many": "{{count}} días sin menú. Los días pasados no cuentan como fallados.",
+      "reprise_texte_other": "{{count}} días sin menú. Los días pasados no cuentan como fallados.",
+      "reprise_garde_serie_one": "Su racha de {{count}} semana se conserva.",
+      "reprise_garde_serie_many": "Su racha de {{count}} semanas se conserva.",
+      "reprise_garde_serie_other": "Su racha de {{count}} semanas se conserva.",
+      "reprise_garde_record_one": "Su récord de {{count}} semana seguida se conserva.",
+      "reprise_garde_record_many": "Su récord de {{count}} semanas seguidas se conserva.",
+      "reprise_garde_record_other": "Su récord de {{count}} semanas seguidas se conserva.",
+      "reprise_action": "Retomar a partir de hoy"
     }
   },
   "counts": {

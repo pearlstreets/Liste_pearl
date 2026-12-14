@@ -39,6 +39,7 @@ import MedaillesMenus from './semaine/MedaillesMenus';
 import PastillesSemaine from './semaine/PastillesSemaine';
 import Entree from './semaine/Entree';
 import useElanMenus from './semaine/useElanMenus';
+import CarteReprise from './CarteReprise';
 import {
   SwapSheet,
   AddedSheet,
@@ -593,6 +594,37 @@ export default function WeekScreen({
   // Accueil vivant : élan lu dans le suivi, entrée en cascade une fois par jour, boucles seulement à l'écran ;
   // « réduire les animations » (ou réglage pas encore lu) : rien ne bouge.
   const elan = useElanMenus({ plan, costs });
+  // Reprise après une absence : « Bon retour ! N jours sans menu », les jours qui restent recomposés.
+  const [repriseOccupe, setRepriseOccupe] = useState(false);
+  const reprendre = useCallback(
+    async (opts) => {
+      if (repriseOccupe) return;
+      setRepriseOccupe(true);
+      try {
+        const n = await m.reprendreAujourdhui(opts);
+        if (n !== null) elan.masquerReprise();
+      } finally {
+        setRepriseOccupe(false);
+      }
+    },
+    [repriseOccupe, m, elan]
+  );
+  const carteReprise = elan.reprise ? (
+    <CarteReprise
+      titre={t('accueilSemaine.reprise_titre')}
+      texte={t('accueilSemaine.reprise_texte', { count: elan.reprise.jours })}
+      garde={
+        elan.semaines > 0
+          ? t('accueilSemaine.reprise_garde_serie', { count: elan.semaines })
+          : elan.record > 0
+            ? t('accueilSemaine.reprise_garde_record', { count: elan.record })
+            : ''
+      }
+      principal={t('accueilSemaine.reprise_action')}
+      onPrincipal={() => reprendre()}
+      occupe={repriseOccupe || busy}
+    />
+  ) : null;
   const reduit = useMouvementReduit();
   const anime = reduit === false && focused !== false && !recouvert;
   const entree = useJouerUneFois(`${elan.today}:menus-entree`, reduit, !!plan);
@@ -887,6 +919,7 @@ export default function WeekScreen({
               compact={compact}
               actions={[plusAction]}
             />
+            {carteReprise}
             <View style={s.videCentre}>
               {/* Semaine vide : le héros sombre porte la seule action pleine, « Composer ma semaine », avec le
                   nombre de recettes juste au-dessus. */}
@@ -1401,6 +1434,7 @@ export default function WeekScreen({
         {genError ? (
           <ErrorBox text={t('week.error')} onRetry={() => m.generate()} retryLabel={t('common.retry')} />
         ) : null}
+        {carteReprise}
 
         {/* CE SOIR : héros sombre, une seule action pleine (Cuisiner ou Reprendre). */}
         <Entree index={0} jouer={entree}>

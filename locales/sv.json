@@ -1351,7 +1351,9 @@
       "peseeTitle": "Morgonvägning",
       "peseeBody": "Logga dagens vikt på några sekunder.",
       "manqueeTitle": "Missat pass i går",
-      "manqueeBody": "Gårdagens pass blev inte av. Vill du ta igen det i dag?"
+      "manqueeBody": "Gårdagens pass blev inte av. Vill du ta igen det i dag?",
+      "repriseTitle": "Ska vi köra igen?",
+      "repriseBody": "Ditt program väntar i Träning, i lugn takt."
     },
     "nav": {
       "week": "Min vecka",
@@ -3675,7 +3677,10 @@
         "seriesTotal": "{{count}} set totalt",
         "seriesTotal_one": "{{count}} set totalt",
         "seriesTotal_other": "{{count}} set totalt",
-        "seriesTotal_many": "{{count}} set totalt"
+        "seriesTotal_many": "{{count}} set totalt",
+        "why_reprise_one": "{{count}} dag utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass.",
+        "why_reprise_many": "{{count}} dagar utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass.",
+        "why_reprise_other": "{{count}} dagar utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass."
       },
       "mp_annuler": "Ångra",
       "mp_auto": "Låt appen justera varje vecka",
@@ -3967,7 +3972,25 @@
       "serie_unite_seances": "pass",
       "elan_medaille": "Bara en vecka kvar till medaljen för {{p}} veckor",
       "montee_explique": "Sikta på den gröna zonen: rätt antal set per muskel.",
-      "montee_voir_tous": "Visa alla {{n}} muskler"
+      "montee_voir_tous": "Visa alla {{n}} muskler",
+      "reprise_titre": "Välkommen tillbaka!",
+      "reprise_texte_one": "{{count}} dag utan pass. Vi börjar på -{{pct}} % för en mjuk återstart.",
+      "reprise_texte_many": "{{count}} dagar utan pass. Vi börjar på -{{pct}} % för en mjuk återstart.",
+      "reprise_texte_other": "{{count}} dagar utan pass. Vi börjar på -{{pct}} % för en mjuk återstart.",
+      "reprise_texte_depart_one": "{{count}} dag utan pass. Vi börjar på -{{pct}} % med startvolymen, sedan ökar allt igen på några pass.",
+      "reprise_texte_depart_many": "{{count}} dagar utan pass. Vi börjar på -{{pct}} % med startvolymen, sedan ökar allt igen på några pass.",
+      "reprise_texte_depart_other": "{{count}} dagar utan pass. Vi börjar på -{{pct}} % med startvolymen, sedan ökar allt igen på några pass.",
+      "reprise_texte_series_one": "{{count}} dag utan pass. Samma vikter, ett set mindre för en mjuk återstart.",
+      "reprise_texte_series_many": "{{count}} dagar utan pass. Samma vikter, ett set mindre för en mjuk återstart.",
+      "reprise_texte_series_other": "{{count}} dagar utan pass. Samma vikter, ett set mindre för en mjuk återstart.",
+      "reprise_garde_serie_one": "Din svit på {{count}} vecka finns kvar.",
+      "reprise_garde_serie_many": "Din svit på {{count}} veckor finns kvar.",
+      "reprise_garde_serie_other": "Din svit på {{count}} veckor finns kvar.",
+      "reprise_garde_record_one": "Ditt rekord på {{count}} vecka i rad finns kvar.",
+      "reprise_garde_record_many": "Ditt rekord på {{count}} veckor i rad finns kvar.",
+      "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
+      "reprise_go": "Kör",
+      "reprise_garder": "Behåll mina vikter"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -4961,7 +4984,18 @@
       "med_reste_semaines_other": "{{count}} veckor kvar",
       "med_reste_economie": "{{montant}} kvar",
       "med_obtenue": "Uppnådd",
-      "med_verrou": "Att låsa upp"
+      "med_verrou": "Att låsa upp",
+      "reprise_titre": "Välkommen tillbaka!",
+      "reprise_texte_one": "{{count}} dag utan meny. Tidigare dagar räknas inte som missade.",
+      "reprise_texte_many": "{{count}} dagar utan meny. Tidigare dagar räknas inte som missade.",
+      "reprise_texte_other": "{{count}} dagar utan meny. Tidigare dagar räknas inte som missade.",
+      "reprise_garde_serie_one": "Din svit på {{count}} vecka finns kvar.",
+      "reprise_garde_serie_many": "Din svit på {{count}} veckor finns kvar.",
+      "reprise_garde_serie_other": "Din svit på {{count}} veckor finns kvar.",
+      "reprise_garde_record_one": "Ditt rekord på {{count}} vecka i rad finns kvar.",
+      "reprise_garde_record_many": "Ditt rekord på {{count}} veckor i rad finns kvar.",
+      "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
+      "reprise_action": "Börja om från i dag"
     }
   },
   "counts": {

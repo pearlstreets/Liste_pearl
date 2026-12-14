@@ -142,7 +142,8 @@ import {
   supprimerCarnet,
 } from '../../lib/menus/carnets';
 import { noterRetraitsExclus } from '../../lib/menus/registreExclus';
-import { ecouterSuivi, lireSuivi } from '../../lib/menus/suivi';
+import { dateDe, dateDuRepas, ecouterSuivi, lireSuivi, repasMange } from '../../lib/menus/suivi';
+import { clesARecomposer, joursEntre, reporterMarqueursPlan } from '../../lib/menus/reprise';
 import {
   persistPhoto,
   deletePhotoFile,
@@ -527,11 +528,9 @@ export function MenusProvider({ children }) {
   const persist = useCallback(async (input) => {
     if (!input || input === planRef.current) return;
     const prev = planRef.current;
-    // le planificateur ne connaît pas `express` : gardé d'un plan à l'autre de la même semaine
-    const next =
-      prev && prev.express && !input.express && input.weekStart === prev.weekStart
-        ? { ...input, express: prev.express }
-        : input;
+    // le planificateur ne connaît ni `express` ni `repriseDu` (reprise après une absence) : gardés d'un plan à
+    // l'autre de la même semaine (lib/menus/reprise.js)
+    const next = reporterMarqueursPlan(prev, input);
     noteEdit();
     planRef.current = next;
     setPlan(next);
@@ -622,8 +621,13 @@ export function MenusProvider({ children }) {
                     )
                   : carried;
               // menu express : gardé quand la même semaine est recomposée sans repartir de zéro
-              const next =
+              const avecExpress =
                 same && !opts.fresh && cur.express ? { ...compte, express: cur.express } : compte;
+              // reprise après une absence : les jours d'avant restent hors de l'anneau si la semaine est recomposée
+              const next =
+                same && cur.repriseDu && !avecExpress.repriseDu
+                  ? { ...avecExpress, repriseDu: cur.repriseDu }
+                  : avecExpress;
               // Calcul en échec (plan invalide, erreur interne) ou plan vide alors que le menu actuel a des
               // recettes : rien n'est enregistré, le menu existant est gardé et le message d'erreur s'affiche.
               const echec =
@@ -875,6 +879,55 @@ export function MenusProvider({ children }) {
     await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
     return bad.length;
   }, [recipeIndex, ingredients, texts, planProfile, persist]);
+
+  /**
+   * Reprise après une absence (« Reprendre à partir d'aujourd'hui ») : seuls les jours qui restent sont
+   * recomposés (repas d'aujourd'hui et après, ni gardés, ni libres, ni déjà cochés), avec les mêmes goûts,
+   * budget et recettes aimées (replaceMeals). Sans plan de la semaine : composition neuve. plan.repriseDu :
+   * les jours d'avant non cochés ne comptent pas comme ratés (lib/menus/menusElan.js). Rend le nombre de
+   * repas recomposés (null en cas d'échec).
+   */
+  const reprendreAujourdhui = useCallback(
+    async (opts = {}) => {
+      const today = dateDe();
+      const cur = planRef.current;
+      const ecart = cur ? joursEntre(cur.weekStart, today) : null;
+      if (!cur || ecart === null || ecart > 6) {
+        const next = await generate({ fresh: true, ...opts });
+        if (!next) return null;
+        await persist({ ...next, repriseDu: today });
+        return next.meals.filter((x) => x && x.recipeId).length;
+      }
+      let suivi = null;
+      try {
+        suivi = await lireSuivi();
+      } catch {
+        suivi = null;
+      }
+      const keys = clesARecomposer(
+        cur,
+        today,
+        (meal) =>
+          !!suivi &&
+          repasMange(suivi, dateDuRepas(cur.weekStart, meal.day), `menu:${meal.key}`, meal.recipeId)
+      );
+      let next = cur;
+      if (keys.length) {
+        const rep = replaceMeals({
+          plan: cur,
+          keys,
+          recipes: recipeIndex,
+          ingredients,
+          profile: planProfile(),
+          seed: Math.floor(Math.random() * 1e9),
+        });
+        next = carryGuests(cur, carrySides(cur, rep), planProfile());
+      }
+      await persist({ ...next, ...(cur.express ? { express: cur.express } : {}), repriseDu: today });
+      return keys.length;
+    },
+    [generate, persist, recipeIndex, ingredients, planProfile]
+  );
 
   /**
    * Garde (ou libère) un repas. opts.recurrent : true = aussi chaque semaine (semaine type), false = plus
@@ -1804,6 +1857,7 @@ export function MenusProvider({ children }) {
       conflictOf,
       unsuitable,
       replaceUnsuitable,
+      reprendreAujourdhui,
       profile,
       updateProfile,
       reminders,
@@ -1898,6 +1952,7 @@ export function MenusProvider({ children }) {
       conflictOf,
       unsuitable,
       replaceUnsuitable,
+      reprendreAujourdhui,
       profile,
       updateProfile,
       reminders,
