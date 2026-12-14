@@ -12,7 +12,6 @@ import { useMenus } from './MenusContext';
 import { AvecMenus } from './MenusPartage';
 import useT from './useT';
 import MuscuScreen from './MuscuScreen';
-import Onboarding from './Onboarding';
 import RecipeScreen from './RecipeScreen';
 import CookMode from './CookMode';
 import RecipeEditScreen from './RecipeEditScreen';
@@ -102,8 +101,8 @@ function Contenu({ navigation, route }) {
       </View>
     );
   }
-  // Présentation de Menus pas encore faite : la même que dans Menus (Muscu lit le profil de Menus).
-  if (!m.onboarded) return <Onboarding />;
+  // Pas de présentation de Menus ici : MuscuScreen ouvre son propre démarrage (muscu/Onboarding) tant que la
+  // section n'est pas commencée ; la fiche reprend le foyer de Menus quand il existe.
 
   const top = stack[stack.length - 1];
   return (

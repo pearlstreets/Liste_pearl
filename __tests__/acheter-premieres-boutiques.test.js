@@ -1,0 +1,95 @@
+// Boutiques : les premières cartes (1re page) s'affichent sans attendre les pages suivantes ;
+// rangée des filtres jamais tassée ; onglet Muscu sans la présentation de Menus.
+const fs = require('fs');
+const path = require('path');
+
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  getItem: jest.fn(() => Promise.resolve(null)),
+  setItem: jest.fn(() => Promise.resolve()),
+}));
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { extra: {} } } }));
+jest.mock('../services/api', () => ({ apiGet: jest.fn() }));
+
+const { apiGet } = require('../services/api');
+const { getShopsByCategory } = require('../services/products');
+const { loadShops, resetShopsCache } = require('../lib/shopsCache');
+
+const ligne = (id, shop) => ({ id, name: `P${id}`, price: 1, company_id: shop, company_name: `B${shop}` });
+const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+
+// Page 1 tout de suite ; pages suivantes retenues jusqu'à libererSuite().
+function serveur() {
+  let liberer;
+  const suite = new Promise((r) => { liberer = r; });
+  apiGet.mockImplementation((url) => {
+    const page = Number(/page=(\d+)/.exec(url)[1]);
+    if (page === 1) return Promise.resolve({ count: 250, results: [ligne(1, 10), ligne(2, 11)] });
+    return suite.then(() => ({ count: 250, results: [ligne(page * 10, 11), ligne(page * 10 + 1, 20 + page)] }));
+  });
+  return () => liberer();
+}
+
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+beforeEach(() => {
+  apiGet.mockReset();
+  resetShopsCache();
+});
+
+test('getShopsByCategory : onPremiere reçoit la 1re page avant la fin, copie non modifiée ensuite', async () => {
+  const libererSuite = serveur();
+  const premiere = jest.fn();
+  const fin = getShopsByCategory('product_purchase', { pages: 100, onPremiere: premiere });
+  await tick();
+  await tick();
+  expect(premiere).toHaveBeenCalledTimes(1);
+  const partiel = premiere.mock.calls[0][0];
+  expect(partiel.map((s) => s.id)).toEqual([10, 11]);
+  libererSuite();
+  const tout = await fin;
+  expect(tout.map((s) => s.id)).toEqual([10, 11, 22, 23]);
+  expect(tout.find((s) => s.id === 11).products).toHaveLength(3);
+  expect(partiel.find((s) => s.id === 11).products).toHaveLength(1);
+});
+
+test('une seule page : pas de onPremiere', async () => {
+  apiGet.mockResolvedValue({ count: 2, results: [ligne(1, 10)] });
+  const premiere = jest.fn();
+  await getShopsByCategory('product_purchase', { pages: 100, onPremiere: premiere });
+  expect(premiere).not.toHaveBeenCalled();
+});
+
+test('loadShops : onPartiel pour chaque écran, même arrivé après la 1re page', async () => {
+  const libererSuite = serveur();
+  const a = jest.fn();
+  const b = jest.fn();
+  const pa = loadShops('product_purchase', { onPartiel: a });
+  await tick();
+  await tick();
+  expect(a).toHaveBeenCalledTimes(1);
+  const pb = loadShops('product_purchase', { onPartiel: b });
+  expect(b).toHaveBeenCalledTimes(1);
+  libererSuite();
+  const [da, db] = await Promise.all([pa, pb]);
+  expect(da).toBe(db);
+  expect(da).toHaveLength(4);
+  // Donnée complète en mémoire : plus de partiel.
+  const c = jest.fn();
+  await loadShops('product_purchase', { onPartiel: c });
+  expect(c).not.toHaveBeenCalled();
+});
+
+test('ShopsScreen : premières cartes affichées, liste virtualisée par petits lots, filtres jamais tassés', () => {
+  const src = lire('screens/shop/ShopsScreen.js');
+  expect(src).toMatch(/onPartiel: partiel/);
+  expect(src).toMatch(/initialNumToRender=\{5\}/);
+  expect(src).toMatch(/pucesWrap: \{ flexGrow: 0, flexShrink: 0/);
+});
+
+test('onglet Muscu : son propre démarrage, jamais la présentation de Menus', () => {
+  const src = lire('components/menus/MuscuOnglet.js');
+  expect(src).not.toMatch(/import Onboarding from '\.\/Onboarding'/);
+  expect(src).not.toMatch(/<Onboarding \/>/);
+  expect(src).toMatch(/<MuscuScreen/);
+  expect(lire('components/menus/MuscuScreen.js')).toMatch(/import Onboarding from '\.\/muscu\/Onboarding'/);
+});

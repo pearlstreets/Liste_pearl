@@ -108,7 +108,9 @@ export async function getAllProducts() {
 // parBoutique : au plus N annonces par boutique (sinon une boutique à gros
 // catalogue remplit seule les pages). company : une seule boutique. Un serveur
 // plus ancien ignore ces deux paramètres.
-export async function getShopsByCategory(slug = 'product_purchase', { pages = 3, pageSize = 100, parBoutique = 0, company = null } = {}) {
+// onPremiere(boutiques) : appelé avec les boutiques de la 1re page dès qu'elle est lue, quand
+// d'autres pages suivent (affichage des premières cartes sans attendre la liste complète).
+export async function getShopsByCategory(slug = 'product_purchase', { pages = 3, pageSize = 100, parBoutique = 0, company = null, onPremiere = null } = {}) {
   const byShop = new Map();
   const extra = (parBoutique > 0 ? `&par_boutique=${parBoutique}` : '')
     + (company !== null && company !== undefined ? `&company=${encodeURIComponent(String(company))}` : '');
@@ -119,10 +121,10 @@ export async function getShopsByCategory(slug = 'product_purchase', { pages = 3,
   const premiere = await lire(1);
   const total = (premiere && Number(premiere.count)) || 0;
   const nbPages = Math.min(pages, Math.max(1, Math.ceil(total / pageSize)));
-  const suite = nbPages > 1 ? await Promise.all(Array.from({ length: nbPages - 1 }, (_, i) => lire(i + 2))) : [];
-  for (const data of [premiere, ...suite]) {
+  const suiteEnCours = nbPages > 1 ? Promise.all(Array.from({ length: nbPages - 1 }, (_, i) => lire(i + 2))) : Promise.resolve([]);
+  const ajouterPage = (data) => {
     const rows = lignes(data);
-    if (!rows.length) continue;
+    if (!rows.length) return;
     // Le backend peut renvoyer les images en tableau OU en chaîne, et parfois
     // en chemin relatif (/media/...) : on normalise vers la 1ʳᵉ URL absolue.
     const firstUrl = (v, fallback) => {
@@ -177,7 +179,15 @@ export async function getShopsByCategory(slug = 'product_purchase', { pages = 3,
         if (n > 0) shop.total = n;
       });
     }
+  };
+  ajouterPage(premiere);
+  // Copie : les pages suivantes complètent encore les boutiques de la 1re.
+  if (nbPages > 1 && typeof onPremiere === 'function' && byShop.size) {
+    try {
+      onPremiere(Array.from(byShop.values(), (sh) => ({ ...sh, products: [...sh.products] })));
+    } catch {}
   }
+  (await suiteEnCours).forEach(ajouterPage);
   return Array.from(byShop.values());
 }
 
