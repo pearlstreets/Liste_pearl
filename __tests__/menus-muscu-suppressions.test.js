@@ -273,6 +273,38 @@ describe('stockage', () => {
   });
 });
 
+describe('séance supprimée puis enregistrée de nouveau (même id)', () => {
+  test('import refait : la séance reste, la marque est rétablie et gagne sur le compte', async () => {
+    mockStore.set(MENUS_KEY.muscuLog, env(seances(1, 3)));
+    expect((await removeMuscuSession('s2')).ok).toBe(true);
+    expect((await addMuscuSession(seance(2))).ok).toBe(true);
+    expect(lire(MENUS_KEY.muscuLog).map((x) => x.id).sort()).toEqual(['s1', 's2', 's3']);
+    expect(lire(MENUS_KEY.muscuLogDeleted).s2).toBeLessThan(0);
+    const snap = await readSyncSnapshot();
+    const r = mergeSync(
+      snap.entries,
+      {
+        muscuLog: { u: 1, v: journalPourCompte(seances(1, 3)) },
+        muscuLogDeleted: { u: 1, v: { s2: Date.now() - 1000 } },
+      },
+      { dirty: snap.state.dirty, base: {} }
+    );
+    expect(ids(r.data.muscuLog).sort()).toEqual(['s1', 's2', 's3']);
+  });
+  test('marque rétablie : la plus récente l emporte, à égalité la suppression', () => {
+    const t = Date.now();
+    expect(unirSuppressionsJournal({ a: t - 10 }, { a: -t }).a).toBe(-t);
+    expect(unirSuppressionsJournal({ a: -t }, { a: t - 10 }).a).toBe(-t);
+    expect(unirSuppressionsJournal({ a: -t }, { a: t }).a).toBe(t);
+    expect(elaguerSuppressionsJournal({ a: -(t - 500 * JOUR), b: -t })).toEqual({ b: -t });
+  });
+  test('suppression : la marque est écrite même si le journal ne contient pas la séance', async () => {
+    mockStore.set(MENUS_KEY.muscuLog, env(seances(1, 2)));
+    expect((await removeMuscuSession('s9')).ok).toBe(true);
+    expect(lire(MENUS_KEY.muscuLogDeleted).s9).toBeGreaterThan(0);
+  });
+});
+
 describe('élagage et données corrompues', () => {
   test('marques de plus de 400 jours élaguées, 1000 au plus, les plus récentes', () => {
     const now = Date.now();
