@@ -6568,5 +6568,16 @@
    "label": "sachet"
   },
   "pantry": true
+ },
+ "kombucha-nature": {
+  "emoji": "🍵",
+  "aisle": "boissons",
+  "pricePerKgOrL": 7,
+  "pack": {
+   "qty": 330,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
  }
 }

@@ -476,8 +476,6 @@ const MREPLI = {
   agar: { usda: 170090 },
   niebe: { usda: 173758 },
   choucroute: { usda: 169279 },
-  grenade: { usda: 169134 },
-  'haricot-azuki': { usda: 173727 },
   kimchi: { usda: 170392 },
   soba: { usda: 168906 },
   'graines-moutarde': { usda: 170929 },
@@ -634,6 +632,118 @@ const MREPLI = {
     ['ciqual2025', 9520, 7]
   ),
 };
+// Ingrédients sans aliment Ciqual 2025 ni fiche USDA relue (lots de recettes maison 2 à 10, 14/12/2026) :
+// valeurs moyennes ESTIMÉES pour 100 g (ou 100 ml) tel que vendu, d'après les ordres de grandeur des tables
+// Ciqual et USDA pour des aliments proches, sans code d'aliment vérifié. Colonne ciqual « estimation » dans
+// nutrients.json. E(kcal, lipides, saturés, glucides, sucres, fibres, protéines, sel), kJ = kcal x 4,184.
+// Alcools : énergie de l'éthanol comptée (7 kcal/g). Pièces avec os ou coquille : part mangée seulement.
+// Os et arêtes pour fond : seulement ce qui passe dans le fond. Grenade et haricots azuki : codes USDA écrits
+// de mémoire (169134, 173727), à confirmer sur FoodData Central avant de les rétablir en { usda: <code> }.
+const E = (kcal, lip, sat, glu, suc, fib, prot, sel) => ({
+  estimation: [Math.round(kcal * 4.184), kcal, lip, sat, glu, suc, fib, prot, sel],
+});
+const MESTIM = {
+  grenade: E(83, 1.17, 0.12, 14.7, 13.67, 4, 1.67, 0.01),
+  'haricot-azuki': E(329, 0.53, 0.19, 50.2, null, 12.7, 19.87, 0.01),
+  'gousse-vanille': E(267, 5, 1, 40, 10, 25, 3, 0.02),
+  attieke: E(357, 0.5, 0.1, 85, 1, 4, 1, 0.05),
+  'pulpe-palme': E(288, 26, 13, 8, 1, 6, 2.5, 0.3),
+  'encre-seiche': E(61, 1, 0.3, 3, 0, 0, 10, 2.5),
+  kashk: E(91, 3, 2, 6, 4, 0, 10, 2.5),
+  'citron-seche': E(263, 1, 0.1, 45, 15, 25, 6, 0.05),
+  'epine-vinette': E(305, 1, 0.1, 65, 40, 10, 4, 0.05),
+  dashi: E(224, 0.5, 0.1, 30, 25, 0, 25, 40),
+  'citron-confit': E(29, 0.5, 0.1, 3, 1.5, 4, 1, 8),
+  khlii: E(500, 40, 18, 0, 0, 0, 35, 4),
+  'papaye-verte': E(39, 0.1, 0, 8, 5, 1.7, 0.6, 0.02),
+  'extrait-pandan': E(19, 0.1, 0, 4, 1, 0.5, 0.3, 0.02),
+  'fleurs-hibiscus': E(247, 0.6, 0.1, 35, 5, 35, 8, 0.02),
+  'graines-basilic': E(420, 25, 2.5, 10, 0.5, 40, 15, 0.05),
+  'yerba-mate': E(216, 2, 0.3, 15, 2, 45, 12, 0.01),
+  rooibos: E(200, 2, 0.3, 15, 2, 45, 8, 0.01),
+  presure: E(0, 0, 0, 0, 0, 0, 0, 10),
+  'acide-citrique': E(300, 0, 0, 0, 0, 0, 0, 0),
+  'lait-chevre': E(65, 3.8, 2.5, 4.3, 4.3, 0, 3.4, 0.12),
+  'grains-kefir': E(57, 3, 2, 4, 4, 0, 3.5, 0.1),
+  'soja-sec': E(405, 20, 2.9, 15, 7, 9.3, 36.5, 0.01),
+  nigari: E(0, 0, 0, 0, 0, 0, 0, 0),
+  'gluten-ble': E(373, 1.9, 0.3, 13.8, 0, 0.6, 75, 0.07),
+  'ferment-tempeh': E(351, 1, 0.3, 78, 0.1, 1, 7, 0.01),
+  koji: E(281, 1.5, 0.4, 60, 5, 1.5, 6, 0.01),
+  'os-veau': E(30, 1.5, 0.6, 0, 0, 0, 4, 0.1),
+  'clou-girofle': E(330, 13, 4, 31.6, 2.4, 33.9, 6, 0.69),
+  'foie-gras-cru': E(470, 48, 18, 2, 0.5, 0, 7.5, 0.1),
+  'foie-volaille': E(119, 4.8, 1.6, 0.7, 0, 0, 16.9, 0.18),
+  'boyau-porc': E(49, 1, 0.3, 0, 0, 0, 10, 5),
+  'boyau-mouton': E(49, 1, 0.3, 0, 0, 0, 10, 5),
+  'cornichon-frais': E(13, 0.1, 0, 2, 1.4, 0.7, 0.6, 0.01),
+  levain: E(172, 0.6, 0.1, 36, 0.5, 1.5, 5, 0.01),
+  psyllium: E(185, 0.6, 0.1, 3, 0, 80, 2, 0.3),
+  vodka: E(222, 0, 0, 0, 0, 0, 0, 0),
+  gin: E(222, 0, 0, 0, 0, 0, 0, 0),
+  tequila: E(222, 0, 0, 0, 0, 0, 0, 0),
+  whisky: E(222, 0, 0, 0, 0, 0, 0, 0),
+  cachaca: E(222, 0, 0, 0, 0, 0, 0, 0),
+  pisco: E(222, 0, 0, 0, 0, 0, 0, 0),
+  'bitter-rouge': E(234, 0, 0, 24, 24, 0, 0, 0.01),
+  'vermouth-rouge': E(148, 0, 0, 15, 15, 0, 0, 0.02),
+  'vin-petillant': E(71, 0, 0, 1.2, 1, 0, 0.1, 0.01),
+  'liqueur-orange': E(321, 0, 0, 25, 25, 0, 0, 0),
+  'curacao-bleu': E(258, 0, 0, 30, 30, 0, 0, 0),
+  'creme-cassis': E(263, 0, 0, 45, 45, 0, 0, 0.01),
+  'liqueur-cafe': E(290, 0.1, 0, 44, 44, 0, 0.1, 0.02),
+  'liqueur-peche': E(231, 0, 0, 30, 30, 0, 0, 0),
+  'bitters-aromatiques': E(269, 0, 0, 5, 5, 0, 0, 0.02),
+  'sirop-grenadine': E(268, 0, 0, 67, 67, 0, 0, 0.01),
+  'sirop-orgeat': E(270, 1, 0.1, 65, 65, 0, 0.3, 0.01),
+  'sirop-sureau': E(220, 0, 0, 55, 55, 0, 0, 0.01),
+  'ginger-beer': E(36, 0, 0, 9, 9, 0, 0, 0.03),
+  tonic: E(35, 0, 0, 8.8, 8.8, 0, 0, 0.03),
+  cola: E(42, 0, 0, 10.6, 10.6, 0, 0, 0.01),
+  'jus-canneberge': E(47, 0.1, 0, 11.5, 11, 0.1, 0.1, 0.01),
+  'jus-tomate': E(18, 0.3, 0, 3, 2.6, 0.4, 0.8, 0.6),
+  'sauce-worcestershire': E(78, 0, 0, 19.5, 10, 0, 0, 2.45),
+  cereales: E(378, 0.9, 0.2, 84, 8, 3, 7, 1.8),
+  biscotte: E(410, 6, 1, 75, 6, 4, 12, 1.1),
+  'mais-popcorn': E(367, 4.5, 0.6, 63, 0.9, 13, 12, 0.01),
+  'hareng-fume': E(210, 12.4, 2.8, 0, 0, 0, 24.6, 2.3),
+  'mere-kombucha': E(16, 0, 0, 3.5, 3, 0.5, 0.2, 0.01),
+  'kombucha-nature': E(18, 0, 0, 4.2, 3.6, 0, 0, 0.01),
+  'grains-kefir-fruits': E(41, 0.1, 0, 9, 4, 1, 0.5, 0.01),
+  'ecorce-quinquina': E(181, 1, 0.2, 10, 0, 60, 3, 0.01),
+  bagel: E(251, 1.6, 0.5, 48, 5, 2.2, 10, 1.1),
+  'aretes-poisson': E(20, 0.4, 0.1, 0, 0, 0, 4, 0.2),
+  'fumet-poisson': E(10, 0.2, 0.1, 0.5, 0.2, 0, 1.5, 0.6),
+  mirabelle: E(65, 0.2, 0, 14, 12, 2, 0.7, 0.01),
+  'sirop-glucose': E(312, 0, 0, 78, 40, 0, 0, 0.05),
+  'pain-azyme': E(383, 1.4, 0.2, 81, 0.3, 3, 10, 0.01),
+  'pate-amande': E(471, 22, 2, 57, 50, 4.5, 9, 0.02),
+  'pate-levee-feuilletee': E(372, 20, 12, 40, 6, 2, 7, 1.1),
+  cognac: E(222, 0, 0, 0, 0, 0, 0, 0),
+  entrecote: E(197, 13, 5.5, 0, 0, 0, 20, 0.15),
+  escargots: E(45, 0.7, 0.2, 1, 0, 0, 8, 0.4),
+  'graisse-canard': E(897, 99.7, 33, 0, 0, 0, 0, 0),
+  homard: E(27, 0.3, 0.05, 0, 0, 0, 5.8, 0.26),
+  lotte: E(71, 0.8, 0.2, 0, 0, 0, 16, 0.2),
+  oseille: E(27, 0.7, 0.1, 1.3, 0.3, 2.9, 2.5, 0.01),
+  'rognons-veau': E(97, 3, 1, 0.5, 0, 0, 17, 0.45),
+  andouillette: E(209, 15, 5.5, 0.5, 0, 0, 18, 1.8),
+  crozets: E(357, 1.5, 0.3, 72, 2, 3.5, 12, 0.02),
+  'filet-boeuf': E(133, 5, 2, 0, 0, 0, 22, 0.13),
+  madere: E(137, 0, 0, 8, 8, 0, 0.1, 0.02),
+  'tete-veau': E(207, 15, 6, 0, 0, 0, 18, 1.5),
+  'langue-boeuf': E(218, 16, 7, 3.7, 0, 0, 14.9, 0.17),
+  'foie-veau': E(136, 4.9, 1.6, 2.9, 0, 0, 20, 0.2),
+  maroilles: E(334, 28, 19, 0.5, 0.5, 0, 20, 2.3),
+  'cote-boeuf': E(179, 12.8, 5.1, 0, 0, 0, 16, 0.13),
+  'noix-pecan': E(710, 72, 6.2, 4.3, 4, 9.6, 9.2, 0),
+  'sang-porc': E(75, 0.3, 0.1, 0.1, 0, 0, 18, 0.25),
+  groseille: E(47, 0.2, 0, 8, 7, 4.3, 1.1, 0.01),
+  'tomate-verte': E(25, 0.2, 0, 4, 4, 1.1, 1.2, 0.03),
+  clementine: E(48, 0.2, 0, 10, 9, 1.7, 0.85, 0.01),
+  chataigne: E(168, 1.4, 0.3, 34, 8, 5, 2.5, 0.02),
+  'fleur-sureau': E(45, 0.5, 0.1, 5, 2, 6, 2, 0.02),
+};
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
@@ -651,12 +761,15 @@ cs.forEach(([k, v], i) =>
 l.push(' },');
 const ks = Object.keys(I);
 const corr = (k) => {
+  if (MESTIM[k] !== undefined) return MESTIM[k];
   if (MREPLI[k] !== undefined) return MREPLI[k];
   if (M2025[k] === undefined || (M2025[k] === null && M[k] === null)) return M[k];
   return M2025[k] === null ? null : { ciqual2025: M2025[k] };
 };
-ks.forEach((k, i) =>
-  l.push(` ${JSON.stringify(k)}: ${JSON.stringify(corr(k))}${i < ks.length - 1 ? ',' : ''}`)
+// clé sans correspondance écrite (pain-hot-dog : valeurs de pain-burger reprises à la main) : pas de ligne
+const ecrits = ks.filter((k) => corr(k) !== undefined);
+ecrits.forEach((k, i) =>
+  l.push(` ${JSON.stringify(k)}: ${JSON.stringify(corr(k))}${i < ecrits.length - 1 ? ',' : ''}`)
 );
 l.push('}', '');
 fs.writeFileSync(root + '/scripts/menus-gen/sources/ciqual-correspondance.json', l.join('\n'));

@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(16416);
+    expect(all.length).toBe(16419);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {
@@ -83,7 +83,10 @@ describe('couverture sur toutes les recettes', () => {
     // (vodka, clou de girofle, foie de volaille, homard, pain azyme, dashi), 15 745 recettes sur 16 349 avec tableau (96,3 %).
     // 14/12/2026, lot 10 de recettes maison (bases faites maison) : fleurs de sureau, châtaignes et acide citrique sans
     // valeur sourcée, 15 792 recettes sur 16 416 avec tableau (96,2 %).
-    expect(n.tab / all.length).toBeGreaterThan(0.961);
+    // 15/12/2026, valeurs moyennes estimées pour les 97 ingrédients qui n'en avaient pas (alcools, sirops, sodas,
+    // abats, fleurs de sureau, châtaignes...) : 15 852 recettes sur 16 416 avec tableau (96,6 %). Les 564 restantes
+    // tiennent toutes au garde-fou des 25 % (kcal de la recette trop loin du calcul), pas à un ingrédient sans valeur.
+    expect(n.tab / all.length).toBeGreaterThan(0.965);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);
     expect(par.proteines).toBe(n.tab);

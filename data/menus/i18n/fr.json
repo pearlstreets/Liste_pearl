@@ -7712,6 +7712,37 @@
         "Égoutter les perles, les rincer à l'eau froide, puis les mélanger au sucre roux avec 2 cuillères à soupe d'eau chaude et laisser reposer 5 minutes.",
         "Répartir les perles et leur sirop dans deux grands verres, ajouter des glaçons, verser le thé froid puis le lait, remuer et boire aussitôt avec de grosses pailles."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Gochujang maison fermenté",
+      "steps": [
+        "Délayer 200 g de riz gluant moulu dans 600 ml d'eau tiède, puis cuire 15 minutes à feu doux en remuant jusqu'à obtenir une bouillie épaisse et translucide.",
+        "Laisser tiédir la bouillie vers 60 °C, incorporer le koji émietté et le sucre, couvrir et laisser reposer 4 heures au chaud : elle devient plus liquide et sucrée.",
+        "Ajouter le gochugaru et 60 g de sel, puis mélanger longuement pour obtenir une pâte rouge, épaisse et lisse.",
+        "Tasser la pâte dans un pot propre en chassant l'air, saupoudrer le reste du sel en surface, couvrir d'une gaze puis poser le couvercle sans serrer.",
+        "Laisser fermenter 2 mois au frais et à l'abri de la lumière en remuant une fois par semaine avec une cuillère propre, puis conserver au réfrigérateur."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Doenjang maison (pâte de soja coréenne)",
+      "steps": [
+        "Faire tremper 1 kg de soja sec 12 heures dans l'eau froide, puis égoutter.",
+        "Cuire le soja 3 heures à couvert dans l'eau frémissante jusqu'à ce qu'il s'écrase facilement entre deux doigts, puis égoutter.",
+        "Écraser le soja encore chaud, façonner deux pavés bien tassés (les meju) et les laisser sécher 3 jours sur une grille en les retournant chaque jour.",
+        "Suspendre les pavés dans un sac en tissu, dans un endroit frais et aéré, pendant 6 semaines : une fine fleur blanche ou jaune se forme, brosser toute moisissure noire ou verte.",
+        "Brosser les pavés, les placer dans un grand bocal, couvrir de 3 litres d'eau où l'on a dissous 250 g de sel et laisser macérer 2 mois, couvert d'une gaze.",
+        "Sortir les pavés et les écraser avec le reste du sel et un peu de saumure en une pâte épaisse (la saumure filtrée puis bouillie donne une sauce soja maison), puis tasser la pâte dans un pot propre. Laisser mûrir encore 3 mois au frais, couvert d'un film au contact, puis conserver au réfrigérateur une fois ouvert."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Mère de kombucha maison (SCOBY)",
+      "steps": [
+        "Faire infuser le thé 10 minutes dans 1 litre d'eau bouillante, retirer le thé et dissoudre le sucre.",
+        "Laisser refroidir complètement à température ambiante, puis verser dans un grand bocal en verre propre.",
+        "Ajouter le kombucha nature non pasteurisé avec son dépôt, puis couvrir d'un tissu fin tenu par un élastique.",
+        "Laisser reposer 3 à 4 semaines à l'abri de la lumière, vers 22 à 26 °C, sans déplacer le bocal : un voile fin se forme puis s'épaissit en un disque d'environ 5 mm.",
+        "Garder la mère dans son liquide, qui sert de départ au prochain kombucha, et tout jeter si une moisissure duveteuse apparaît en surface."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Châtaignes cuites (sous vide)",
     "grenade": "Grenade (fruit)",
     "fleur-sureau": "Fleurs de sureau (ombelles fraîches)",
-    "haricot-azuki": "Haricots azuki secs"
+    "haricot-azuki": "Haricots azuki secs",
+    "kombucha-nature": "Kombucha nature non pasteurisé"
   }
 }

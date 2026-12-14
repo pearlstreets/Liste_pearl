@@ -177,7 +177,7 @@ module.exports = [
   {
     id: 'sashimi-saumon-thon',
     course: 'plat', timeMin: 40, difficulty: 2, kcal: 470, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
-    tags: ['leger', 'sans-cuisson'],
+    tags: ['leger'],
     ing: 'riz 300 g, radis 150 g, concombre 1 u, saumon 300 g, steak-thon 300 g, citron-vert 1 u, sauce-soja 6 cs, gingembre 20 g',
     timers: { 0: [1200, 'feu'] },
     t: {

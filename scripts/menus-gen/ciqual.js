@@ -29,6 +29,9 @@
 //   Ingrédients absents de Ciqual (01/12/2026) : { "usda": <fdc_id USDA FoodData Central> } ou, pour une épice
 //   composée ou une pâte de curry sans fiche, { "composition": [["ciqual2025" | "usda", <code>, <g pour 100 g>], ...] }
 //   (moyenne pondérée, total 100 g) ; sans --usda, leurs lignes sont reprises telles quelles de nutrients.json.
+//   Ingrédients sans aliment Ciqual ni fiche USDA relue (14/12/2026) : { "estimation": [kj, kcal, lipides, saturés,
+//   glucides, sucres, fibres, protéines, sel] }, valeurs moyennes estimées écrites telles quelles, colonne ciqual
+//   « estimation ».
 //   Ce fichier est écrit par node scripts/menus-gen/ciqual-correspondance-source.js (codes retenus, notes et
 //   choix relus dans scripts/menus-gen/sources/ciqual-notes.json).
 // Énergie absente de Ciqual (aliments génériques) : calculée par les coefficients du règlement UE 1169/2011.
@@ -86,6 +89,17 @@ const POIDS_PIECE_AJOUTS = {
   'pain-pita': 60,
   'feuille-brick': 10,
   'pain-hot-dog': 50, // valeurs nutritionnelles de pain-burger (même pain au lait)
+  // ingrédients à valeurs estimées (14/12/2026)
+  biscotte: 10,
+  bagel: 90,
+  'pain-azyme': 30, // feuille
+  escargots: 8, // escargot avec sa coquille
+  homard: 500, // homard entier, valeurs rapportées au poids avec carapace
+  andouillette: 150,
+  'mere-kombucha': 200, // mère avec son liquide
+  'fleur-sureau': 10, // ombelle
+  'boyau-porc': 15, // longueur pour une fournée
+  'boyau-mouton': 10,
 };
 
 function echec(msg) {
@@ -409,6 +423,7 @@ function construire(t2020, t2025, usda) {
   const enPlace = t2020 ? null : enPlaceTout;
   let n2025 = 0;
   let nRepli = 0;
+  let nEstim = 0;
   const valeurs = {};
   const ecarts = [];
   const sans = [];
@@ -417,6 +432,19 @@ function construire(t2020, t2025, usda) {
     const c = corr[k];
     if (c === null) {
       sans.push(k);
+      continue;
+    }
+    // valeurs estimées, écrites telles quelles dans la correspondance
+    if (typeof c === 'object' && !Array.isArray(c) && c.estimation) {
+      const e = c.estimation;
+      if (
+        !Array.isArray(e) ||
+        e.length !== CHAMPS.length ||
+        e.some((x) => x !== null && typeof x !== 'number')
+      )
+        echec(`${k} : estimation invalide`);
+      nEstim++;
+      valeurs[k] = [...e, 'estimation'];
       continue;
     }
     // USDA FDC ou composition pondérée ; sans les tables, ligne reprise du fichier en place
@@ -472,6 +500,9 @@ function construire(t2020, t2025, usda) {
   if (nRepli)
     source +=
       " ; ingrédients ajoutés le 01/12/2026, absents de Ciqual (colonne ciqual « fdc:<id> » ou « composition ») : USDA FoodData Central, U.S. Department of Agriculture, Agricultural Research Service (jeux Foundation 2025-04-24, SR Legacy 2018-04, Survey FNDDS 2024-10-31), https://fdc.nal.usda.gov/ , ou composition pondérée d'aliments Ciqual 2025 et USDA détaillée dans scripts/menus-gen/sources/ciqual-correspondance.json";
+  if (nEstim)
+    source +=
+      " ; ingrédients ajoutés le 14/12/2026 sans aliment Ciqual ni fiche USDA relue (colonne ciqual « estimation ») : valeurs moyennes estimées d'après des aliments proches des tables Ciqual et USDA, détaillées dans scripts/menus-gen/ciqual-correspondance-source.js";
   const out = {
     _source: source,
     _licence: nRepli

@@ -7712,6 +7712,37 @@
         "Drain the pearls, rinse them in cold water, then mix them with the brown sugar and 2 tablespoons of hot water and leave to rest for 5 minutes.",
         "Divide the pearls and their syrup between two tall glasses, add ice cubes, pour in the cold tea then the milk, stir and drink at once with wide straws."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Homemade fermented gochujang",
+      "steps": [
+        "Whisk 200 g of glutinous rice flour into 600 ml of lukewarm water, then cook for 15 minutes over low heat, stirring, until you get a thick, translucent porridge.",
+        "Let the porridge cool to about 60 °C, stir in the crumbled koji and the sugar, cover and leave in a warm place for 4 hours: it becomes runnier and sweeter.",
+        "Add the gochugaru and 60 g of salt, then mix for a long time to get a thick, smooth red paste.",
+        "Pack the paste into a clean jar, pressing out the air, sprinkle the remaining salt on top, cover with gauze and set the lid on loosely.",
+        "Leave to ferment for 2 months in a cool, dark place, stirring once a week with a clean spoon, then keep in the fridge."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Homemade doenjang (Korean soybean paste)",
+      "steps": [
+        "Soak 1 kg of dried soybeans in cold water for 12 hours, then drain.",
+        "Cook the soybeans covered in simmering water for 3 hours, until they crush easily between two fingers, then drain.",
+        "Mash the soybeans while still hot, shape two tightly packed blocks (the meju) and let them dry on a rack for 3 days, turning them every day.",
+        "Hang the blocks in a cloth bag in a cool, airy place for 6 weeks: a thin white or yellow bloom forms; brush off any black or green mould.",
+        "Brush the blocks, put them in a large jar, cover with 3 litres of water in which 250 g of salt has been dissolved and leave to steep for 2 months, covered with gauze.",
+        "Take out the blocks and mash them with the remaining salt and a little brine into a thick paste (the strained, boiled brine makes homemade soy sauce), then pack the paste into a clean jar. Leave to mature for another 3 months in a cool place, covered with cling film touching the surface, then keep in the fridge once opened."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Homemade kombucha mother (SCOBY)",
+      "steps": [
+        "Steep the tea in 1 litre of boiling water for 10 minutes, remove the tea and dissolve the sugar.",
+        "Let it cool completely to room temperature, then pour into a large clean glass jar.",
+        "Add the plain unpasteurized kombucha with its sediment, then cover with a thin cloth held by a rubber band.",
+        "Leave for 3 to 4 weeks away from light, at around 22 to 26 °C, without moving the jar: a thin film forms, then thickens into a disc about 5 mm thick.",
+        "Keep the mother in its liquid, which starts your next kombucha, and throw everything away if fuzzy mould appears on the surface."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Cooked chestnuts (vacuum-packed)",
     "grenade": "Pomegranate",
     "fleur-sureau": "Elderflowers (fresh heads)",
-    "haricot-azuki": "Dried adzuki beans"
+    "haricot-azuki": "Dried adzuki beans",
+    "kombucha-nature": "Plain unpasteurized kombucha"
   }
 }
