@@ -283,15 +283,25 @@ describe('sauvegarde : formes et fusions', () => {
     );
     expect(SYNC_KEYS).not.toContain('muscuActive');
   });
-  test('journal allégé : 120 dernières séances, sans repos ni répétitions visées', () => {
+  test('journal allégé : tout le journal local, sans repos ni répétitions visées', () => {
     const list = Array.from({ length: 130 }, (_, i) => seance(i));
     const j = journalPourCompte(list);
-    expect(j).toHaveLength(120);
-    expect(j[0].id).toBe('s10');
+    expect(j).toHaveLength(130);
+    expect(j[0].id).toBe('s0');
     expect(j[0].exercises[0]).toEqual({
       exId: 'pompes',
       sets: [{ kg: null, reps: 10, done: true }],
     });
+    // plafond explicite toujours respecté
+    expect(journalPourCompte(list, 120)).toHaveLength(120);
+    expect(journalPourCompte(list, 120)[0].id).toBe('s10');
+  });
+  test('journal allégé : au plus 400 séances (LOG_MAX), les plus récentes', () => {
+    const j = journalPourCompte(Array.from({ length: 410 }, (_, i) => seance(i)));
+    expect(j).toHaveLength(400);
+    expect(j[0].id).toBe('s10');
+    expect(j[399].id).toBe('s409');
+    expect(journalPourCompte(null)).toEqual([]);
   });
   test('journal reçu : versions complètes gardées, anciennes séances locales conservées', () => {
     const local = [seance(1), seance(2)];

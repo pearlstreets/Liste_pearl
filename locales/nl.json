@@ -451,7 +451,9 @@
     "lienErreur": "Deze pagina kon niet worden geopend. Probeer het opnieuw.",
     "photoEnvoiErreur": "De foto blijft op deze telefoon, maar kon niet naar je account worden verzonden. Probeer het later opnieuw.",
     "groupeAchats": "Mijn aankopen",
-    "groupePlus": "Meer"
+    "groupePlus": "Meer",
+    "enregistrementErreurReseau": "Profiel niet opgeslagen: geen verbinding. Uw invoer blijft bewaard; controleer uw netwerk en probeer het opnieuw.",
+    "enregistrementErreurServeur": "De server kon uw profiel niet opslaan. Uw invoer blijft bewaard; probeer het zo opnieuw."
   },
   "auth": {
     "login": "Inloggen",
@@ -609,7 +611,13 @@
     "psEchec": "Inloggen met Pearl Streets is mislukt. Probeer het opnieuw.",
     "psConnecte": "U bent ingelogd met het Pearl Streets account {{compte}}.",
     "sessionExpiree": "Uw sessie is verlopen, meld u opnieuw aan.",
-    "showPassword": "Wachtwoord tonen"
+    "showPassword": "Wachtwoord tonen",
+    "cguAccepteDebut": "Ik ga akkoord met de ",
+    "cguLienConditions": "Gebruiksvoorwaarden",
+    "cguEt": " en het ",
+    "cguLienConfidentialite": "Privacybeleid",
+    "cguErreur": "Ga akkoord met de Gebruiksvoorwaarden en het Privacybeleid om uw account aan te maken.",
+    "signupTimeoutRetry": "De server reageert traag. Uw account is mogelijk al aangemaakt: probeer in te loggen of probeer het zo opnieuw."
   },
   "cart": {
     "today": "Vandaag",
@@ -4903,7 +4911,11 @@
     "fraisEtapeSuivante": "Kosten worden in de volgende stap berekend",
     "horairesIndicatifs": "Tijden zijn indicatief, de winkel bevestigt ze.",
     "aucunCreneauCommun": "Geen gemeenschappelijk tijdvak op deze dag, kies een andere dag of splits de bestelling.",
-    "paiementDansApp": "Betalen kan in de app"
+    "paiementDansApp": "Betalen kan in de app",
+    "venduParVia": "Verkocht door {{boutique}} via Pearl Streets",
+    "retractationInfo": "Herroepingsrecht van 14 dagen voor leveringen, behalve wettelijke uitzonderingen (verse of bederfelijke producten, gepersonaliseerde artikelen…).",
+    "retractationDetailsCgv": "Details in de verkoopvoorwaarden.",
+    "debiteEnEuros": "Omgerekende bedragen zijn indicatief. De betaling wordt in euro afgeschreven: {{montant}}"
   },
   "rayons": {
     "titre": "Schappen",
@@ -5043,7 +5055,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "{{prot}} g eiwit, {{gluc}} g koolhydraten, {{lip}} g vet",
     "tropLourde": "Deze foto is te groot (maximaal 4 MB). Kies een kleinere.",
-    "trouverRecettes": "Recepten zoeken"
+    "trouverRecettes": "Recepten zoeken",
+    "accordTitre": "Analyse van je foto",
+    "accordTexte": "Om de voedingsmiddelen te herkennen, wordt je foto naar onze AI-analysedienst (OpenAI) gestuurd. Hij wordt na de analyse niet bewaard.",
+    "accordAnnuler": "Annuleren",
+    "accordAccepter": "Accepteren",
+    "confidentialiteAnalyse": "Deze foto wordt naar onze AI-analysedienst (OpenAI) gestuurd en daarna niet bewaard. Alleen je voor-en-na-foto's van je voortgang blijven bewaard, uitsluitend op deze telefoon."
   },
   "rechercheGlobale": {
     "placeholder": "Artikel, winkel, recept, oefening",
@@ -5199,5 +5216,8 @@
     "scanRepasPour100": "Waarden per 100 g, pas ze aan je portie aan.",
     "scanRepasSansKcal": "Calorieën onbekend voor dit product, vul ze in.",
     "reglages": "Instellingen"
+  },
+  "demander": {
+    "mentionIa": "Antwoord gegenereerd door AI, controleer het"
   }
 }

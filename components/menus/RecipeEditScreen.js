@@ -8,7 +8,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  BackHandler,
 } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
 import ImageCache from '../ui/ImageCache';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -110,6 +112,20 @@ export default function RecipeEditScreen({ id, onClose, urlInitiale }) {
       { text: tr('discard'), style: 'destructive', onPress: onClose },
     ]);
   };
+
+  // Retour Android : exactement le bouton fermer (confirmation seulement si le brouillon a changé).
+  // Réf. vers la dernière close() : le brouillon courant est toujours lu, l'écouteur n'est posé qu'une fois.
+  const closeRef = useRef(close);
+  closeRef.current = close;
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (!focused) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      closeRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, [focused]);
 
   const save = async () => {
     if (saving) return;

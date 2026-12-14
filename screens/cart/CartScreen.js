@@ -77,7 +77,8 @@ import Creneaux from "./parcours/Creneaux";
 import { KEY_DERNIERE_RECEPTION, lireDerniereReception, valeurDerniereReception, adresseEncoreValide, creneauPreselectionne } from "./parcours/memoireCommande";
 import InstructionsLivraison from "./parcours/InstructionsLivraison";
 import CarteRetrait from "./parcours/CarteRetrait";
-import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe } from "./parcours/Recapitulatif";
+import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe, VendeursRetractation } from "./parcours/Recapitulatif";
+import { formatEuros, prixConvertis } from "../../lib/rates";
 import { ps } from "./parcours/styles";
 import ListeMagique from "./parcours/ListeMagique";
 import RayonsScreen from "../shop/rayons/RayonsScreen";
@@ -105,7 +106,7 @@ const LISTE_VIDE = [];
 const CACHE_VUE = { display: 'none' };
 const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 }) => {
   const { t, i18n } = useTranslation();
-  const { fmtPrice } = useCurrency();
+  const { fmtPrice, currency } = useCurrency();
   const navigation = useNavigation();
   const [cartItems, setCartItems] = React.useState([]);
   // Solde de la cagnotte (connecté) : lu une fois, puis relu par CAGNOTTE_CHANGE.
@@ -2144,8 +2145,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                 ]}
                 total={fraisInconnus ? libelleFraisInconnus : fmtPrice(totalGeneral)}
                 mentionPaiement={paiementParCarte ? t('cart.byCard', 'Par carte') : orderMode === 'collect' ? t('cart.payAtPickup', 'À payer au retrait') : t('cart.payAtDelivery', 'À payer à la livraison')}
+                mentionEuros={paiementParCarte && !fraisInconnus && prixConvertis(currency)
+                  ? t('commande.debiteEnEuros', { montant: formatEuros(totalGeneral, i18n.language), defaultValue: 'Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}' })
+                  : null}
                 t={t}
               />
+
+              <VendeursRetractation boutiques={boutiquesCommande.filter((b) => String(b.cle).startsWith('c'))} t={t} />
 
               <CaseCGV cochee={cgvAcceptees} onBasculer={basculerCgv} t={t} />
               <BesoinAide t={t} />

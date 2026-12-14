@@ -451,7 +451,9 @@
     "lienErreur": "Impossible d'ouvrir cette page. Réessayez.",
     "photoEnvoiErreur": "La photo est gardée sur ce téléphone mais n'a pas pu être envoyée sur votre compte. Réessayez plus tard.",
     "groupeAchats": "Mes achats",
-    "groupePlus": "Plus"
+    "groupePlus": "Plus",
+    "enregistrementErreurReseau": "Profil non enregistré : connexion impossible. Vos saisies sont conservées, vérifiez votre réseau puis réessayez.",
+    "enregistrementErreurServeur": "Le serveur n'a pas pu enregistrer votre profil. Vos saisies sont conservées, réessayez dans un instant."
   },
   "auth": {
     "login": "Connexion",
@@ -609,7 +611,13 @@
     "psEchec": "La connexion avec Pearl Streets a échoué. Réessayez.",
     "psConnecte": "Vous êtes connecté avec le compte Pearl Streets {{compte}}.",
     "sessionExpiree": "Votre session a expiré, reconnectez-vous.",
-    "showPassword": "Afficher le mot de passe"
+    "showPassword": "Afficher le mot de passe",
+    "cguAccepteDebut": "J'accepte les ",
+    "cguLienConditions": "Conditions d'utilisation",
+    "cguEt": " et la ",
+    "cguLienConfidentialite": "Politique de confidentialité",
+    "cguErreur": "Pour créer votre compte, acceptez les Conditions d'utilisation et la Politique de confidentialité.",
+    "signupTimeoutRetry": "Le serveur met du temps à répondre. Votre compte a peut-être été créé : essayez de vous connecter, ou réessayez dans un instant."
   },
   "cart": {
     "today": "Aujourd'hui",
@@ -4901,7 +4909,11 @@
     "fraisEtapeSuivante": "Frais calculés à l'étape suivante",
     "horairesIndicatifs": "Horaires indicatifs, la boutique confirmera.",
     "aucunCreneauCommun": "Aucun créneau commun ce jour, choisissez un autre jour ou séparez la commande.",
-    "paiementDansApp": "Paiement disponible dans l'application"
+    "paiementDansApp": "Paiement disponible dans l'application",
+    "venduParVia": "Vendu par {{boutique}} via Pearl Streets",
+    "retractationInfo": "Droit de rétractation de 14 jours pour les livraisons, sauf exceptions légales (produits frais ou périssables, biens personnalisés…).",
+    "retractationDetailsCgv": "Détails dans les CGV.",
+    "debiteEnEuros": "Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}"
   },
   "rayons": {
     "titre": "Rayons",
@@ -5041,7 +5053,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "{{prot}} g de protéines, {{gluc}} g de glucides, {{lip}} g de lipides",
     "tropLourde": "Cette photo est trop lourde (4 Mo au maximum). Choisissez-en une plus légère.",
-    "trouverRecettes": "Trouver des recettes"
+    "trouverRecettes": "Trouver des recettes",
+    "accordTitre": "Analyse de votre photo",
+    "accordTexte": "Pour reconnaître les aliments, votre photo est envoyée à notre service d'analyse par intelligence artificielle (OpenAI). Elle n'est pas conservée après l'analyse.",
+    "accordAnnuler": "Annuler",
+    "accordAccepter": "Accepter",
+    "confidentialiteAnalyse": "Cette photo est envoyée à notre service d'analyse par intelligence artificielle (OpenAI), puis n'est pas conservée. Seules vos photos avant/après du suivi restent enregistrées, uniquement sur ce téléphone."
   },
   "rechercheGlobale": {
     "placeholder": "Article, boutique, recette, exercice",
@@ -5197,5 +5214,8 @@
     "scanRepasPour100": "Valeurs pour 100 g, ajustez selon votre portion.",
     "scanRepasSansKcal": "Calories inconnues pour ce produit, saisissez-les.",
     "reglages": "Réglages"
+  },
+  "demander": {
+    "mentionIa": "Réponse générée par une IA, à vérifier"
   }
 }

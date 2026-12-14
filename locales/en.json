@@ -451,7 +451,9 @@
     "lienErreur": "Could not open this page. Please try again.",
     "photoEnvoiErreur": "The photo is kept on this phone but could not be sent to your account. Please try again later.",
     "groupeAchats": "My purchases",
-    "groupePlus": "More"
+    "groupePlus": "More",
+    "enregistrementErreurReseau": "Profile not saved: no connection. Your changes are kept; check your network and try again.",
+    "enregistrementErreurServeur": "The server couldn't save your profile. Your changes are kept; please try again in a moment."
   },
   "auth": {
     "login": "Login",
@@ -609,7 +611,13 @@
     "psEchec": "Logging in with Pearl Streets failed. Please try again.",
     "psConnecte": "You are signed in with the Pearl Streets account {{compte}}.",
     "sessionExpiree": "Your session has expired, please sign in again.",
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "cguAccepteDebut": "I accept the ",
+    "cguLienConditions": "Terms of Use",
+    "cguEt": " and the ",
+    "cguLienConfidentialite": "Privacy Policy",
+    "cguErreur": "To create your account, please accept the Terms of Use and the Privacy Policy.",
+    "signupTimeoutRetry": "The server is taking a while to respond. Your account may have been created: try logging in, or try again in a moment."
   },
   "cart": {
     "today": "Today",
@@ -4905,7 +4913,11 @@
     "fraisEtapeSuivante": "Fees calculated at the next step",
     "horairesIndicatifs": "Times are indicative, the shop will confirm.",
     "aucunCreneauCommun": "No common time slot on this day, please choose another day or split the order.",
-    "paiementDansApp": "Payment available in the app"
+    "paiementDansApp": "Payment available in the app",
+    "venduParVia": "Sold by {{boutique}} via Pearl Streets",
+    "retractationInfo": "14-day right of withdrawal for deliveries, except for legal exceptions (fresh or perishable products, personalised items…).",
+    "retractationDetailsCgv": "Details in the Terms of Sale.",
+    "debiteEnEuros": "Converted amounts are for reference only. Payment is charged in euros: {{montant}}"
   },
   "rayons": {
     "titre": "Aisles",
@@ -5045,7 +5057,12 @@
     "totalKcal": "{{n}} kcal",
     "totalMacros": "{{prot}} g protein, {{gluc}} g carbohydrates, {{lip}} g fat",
     "tropLourde": "This photo is too large (4 MB maximum). Choose a smaller one.",
-    "trouverRecettes": "Find recipes"
+    "trouverRecettes": "Find recipes",
+    "accordTitre": "Analyzing your photo",
+    "accordTexte": "To recognize the food, your photo is sent to our artificial intelligence analysis service (OpenAI). It is not kept after the analysis.",
+    "accordAnnuler": "Cancel",
+    "accordAccepter": "Accept",
+    "confidentialiteAnalyse": "This photo is sent to our artificial intelligence analysis service (OpenAI) and is not kept afterwards. Only your before/after progress photos are saved, and only on this phone."
   },
   "rechercheGlobale": {
     "placeholder": "Item, shop, recipe, exercise",
@@ -5201,5 +5218,8 @@
     "scanRepasPour100": "Values per 100 g, adjust to your portion.",
     "scanRepasSansKcal": "Calories unknown for this product, please enter them.",
     "reglages": "Settings"
+  },
+  "demander": {
+    "mentionIa": "AI-generated answer, please double-check"
   }
 }

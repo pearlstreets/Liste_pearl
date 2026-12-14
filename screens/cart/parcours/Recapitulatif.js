@@ -92,7 +92,9 @@ export function CodePromo({ applique, verification, erreur, onAppliquer, onRetir
 
 // Détail des frais, replié par défaut : « N articles » et total en gras,
 // le détail (sous-total, livraison, pourboire, remise) s'ouvre d'un appui.
-export function DetailFrais({ nbArticles, lignes, total, mentionPaiement, t }) {
+// `mentionEuros` : montant réellement débité en euros quand les prix sont
+// affichés dans une autre devise (rien en euros).
+export function DetailFrais({ nbArticles, lignes, total, mentionPaiement, mentionEuros, t }) {
   const [ouvert, setOuvert] = React.useState(false);
   return (
     <View style={ps.section}>
@@ -115,6 +117,32 @@ export function DetailFrais({ nbArticles, lignes, total, mentionPaiement, t }) {
         <Text style={ps.grandVal}>{total}</Text>
       </View>
       {mentionPaiement ? <TexteEquilibre style={[ps.sectionSub, { marginTop: 6 }]}>{mentionPaiement}</TexteEquilibre> : null}
+      {mentionEuros ? <TexteEquilibre style={[ps.sectionSub, { marginTop: 6 }]}>{mentionEuros}</TexteEquilibre> : null}
+    </View>
+  );
+}
+
+// Information avant paiement : identité de chaque vendeur (« Vendu par …
+// via Pearl Streets », adresse si connue) et droit de rétractation, avec
+// lien vers les CGV. `boutiques` = [{ cle, nom, adresse }].
+export function VendeursRetractation({ boutiques, t }) {
+  const liste = (boutiques || []).filter((b) => b && b.nom);
+  return (
+    <View style={ps.section}>
+      {liste.map((b) => (
+        <View key={b.cle} style={{ marginBottom: 6 }}>
+          <TexteEquilibre style={[ps.sectionSub, { marginTop: 0 }]}>
+            {t('commande.venduParVia', { boutique: b.nom, defaultValue: 'Vendu par {{boutique}} via Pearl Streets' })}
+          </TexteEquilibre>
+          {b.adresse ? <Text style={[ps.sectionSub, { marginTop: 0 }]} numberOfLines={2}>{b.adresse}</Text> : null}
+        </View>
+      ))}
+      <TexteEquilibre style={ps.sectionSub}>
+        {t('commande.retractationInfo', 'Droit de rétractation de 14 jours pour les livraisons, sauf exceptions légales (produits frais ou périssables, biens personnalisés…).') + ' '}
+        <Text style={[ps.sectionSub, { color: THEME.terraDark, fontWeight: '600' }]} onPress={() => Linking.openURL(LEGAL_URLS.terms).catch(() => {})} accessibilityRole="link">
+          {t('commande.retractationDetailsCgv', 'Détails dans les CGV.')}
+        </Text>
+      </TexteEquilibre>
     </View>
   );
 }

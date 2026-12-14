@@ -36,6 +36,7 @@ export async function registerUser({
   dob,
   gender,
   address,
+  termCondition,
 }) {
   // Le backend marketplace (app-prod) exige un compte complet en form-data :
   // confirmPassword, login_type, termCondition, et les DEUX adresses
@@ -64,7 +65,8 @@ export async function registerUser({
   fd.append('countryCode', countryCode || '');
   fd.append('dob', dob || '');
   fd.append('gender', gender || '');
-  fd.append('termCondition', 'true');
+  // Consentement réel : 'true' seulement si l'utilisateur a coché la case CGU / confidentialité.
+  fd.append('termCondition', termCondition === true ? 'true' : 'false');
   fd.append('marketingReference', 'false');
   fd.append('manualAddress', addrStr);
   fd.append('automatic_address', addrStr);

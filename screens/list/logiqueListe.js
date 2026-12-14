@@ -31,13 +31,23 @@ export function nomsDeCorrespondance(it) {
  */
 export function decouperSaisie(texte) {
   const brut = String(texte || '');
-  const i = Math.max(brut.lastIndexOf(','), brut.lastIndexOf(';'));
+  // Dernier séparateur : virgule ou point-virgule, sauf virgule entre deux chiffres (« 1,5 kg »).
+  let i = -1;
+  for (let k = brut.length - 1; k >= 0; k -= 1) {
+    const c = brut[k];
+    if (c === ';' || (c === ',' && !(/\d/.test(brut[k - 1] || '') && /\d/.test(brut[k + 1] || '')))) {
+      i = k;
+      break;
+    }
+  }
   const avant = i >= 0 ? brut.slice(0, i).trim() : '';
   const dernier = (i >= 0 ? brut.slice(i + 1) : brut).trim();
   const m = dernier.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s+)?(.*)$/i);
   if (m && m[2]) {
+    // Quantité décimale gardée (1,5 reste 1,5), arrondie au centième, jamais sous 1.
     const q = Number(m[1].replace(',', '.'));
-    return { avant, qty: q > 0 ? Math.max(1, Math.round(q)) : 1, nom: m[2].trim() };
+    const qty = Number.isFinite(q) && q > 0 ? Math.max(1, Math.round(q * 100) / 100) : 1;
+    return { avant, qty, nom: m[2].trim() };
   }
   return { avant, qty: 1, nom: m ? '' : dernier };
 }

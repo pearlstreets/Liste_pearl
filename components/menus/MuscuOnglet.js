@@ -81,11 +81,15 @@ function Contenu({ navigation, route }) {
   useEffect(() => {
     if (!focused || !stack.length) return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      // Édition d'une recette : RecipeEditScreen gère lui-même le retour (confirmation seulement si le
+      // brouillon a changé). Laissé passer ici, sinon le brouillon serait fermé sans confirmation.
+      const dessus = stack[stack.length - 1];
+      if (dessus && dessus.type === 'recipeEdit') return false;
       pop();
       return true;
     });
     return () => sub.remove();
-  }, [focused, stack.length, pop]);
+  }, [focused, stack, pop]);
 
   if (m && m.loadError) {
     return (

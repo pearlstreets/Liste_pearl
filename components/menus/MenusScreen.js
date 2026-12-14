@@ -317,6 +317,9 @@ function Inner({ navigation, route }) {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (stack.length) {
         const dessus = stack[stack.length - 1];
+        // Édition d'une recette : l'écran gère lui-même le retour (même fermeture que son bouton,
+        // confirmation seulement si le brouillon a changé). Laissé passer ici, sans double alerte.
+        if (dessus && dessus.type === 'recipeEdit') return false;
         if (dessus && dessus.origine) fermerVersOrigine(dessus);
         else pop();
         return true;

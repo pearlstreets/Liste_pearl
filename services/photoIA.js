@@ -1,7 +1,9 @@
 // Photo Pearl One : une photo de repas ou de frigo est envoyée au serveur (POST /users/list-photo/), qui renvoie
-// les aliments ou les ingrédients reconnus. Rien n'est conservé : ni côté serveur, ni dans l'application.
+// les aliments ou les ingrédients reconnus. Rien n'est conservé : ni côté serveur, ni dans l'application
+// (après une erreur réseau ou serveur, la copie temporaire est gardée le temps de réessayer, puis effacée).
 // Ne lève jamais : chaque appel rend { ok, ... } ou { ok:false, raison }.
 import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { apiUploadWithStatus } from './api';
@@ -10,6 +12,27 @@ import { repasLibre } from '../lib/menus/suivi';
 export const ENDPOINT_PHOTO = '/users/list-photo/';
 export const DELAI_PHOTO_MS = 30000;
 export const TAILLE_MAX_OCTETS = 4 * 1024 * 1024;
+
+// Accord donné une fois avant le premier envoi d'une photo au service d'analyse par IA.
+export const CLE_ACCORD_PHOTO_IA = 'MENUS_PHOTO_IA_ACCORD';
+
+/** true si l'utilisateur a déjà accepté l'envoi de ses photos à l'analyse. Ne lève jamais (false par défaut). */
+export async function accordPhotoIA() {
+  try {
+    return (await AsyncStorage.getItem(CLE_ACCORD_PHOTO_IA)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/** Mémorise l'accord. Ne lève jamais. */
+export async function enregistrerAccordPhotoIA() {
+  try {
+    await AsyncStorage.setItem(CLE_ACCORD_PHOTO_IA, '1');
+  } catch {
+    // non mémorisé : l'accord sera redemandé la prochaine fois
+  }
+}
 
 const estObjet = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const arr = (v) => (Array.isArray(v) ? v : []);

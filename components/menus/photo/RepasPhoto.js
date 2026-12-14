@@ -133,7 +133,7 @@ export default function RepasPhoto({
   onSaisieManuelle,
 }) {
   const t = useT();
-  const { etat, lancer, reinitialiser } = usePhotoIA('repas', langue);
+  const { etat, lancer, reinitialiser, reessayer } = usePhotoIA('repas', langue);
   useEffect(() => {
     if (!visible) reinitialiser();
   }, [visible, reinitialiser]);
@@ -171,7 +171,7 @@ export default function RepasPhoto({
             onRecommencer={reinitialiser}
           />
         ) : etat.phase === 'erreur' ? (
-          <MessageErreur raison={etat.raison} onReessayer={reinitialiser} onSaisie={saisie} />
+          <MessageErreur raison={etat.raison} onReessayer={reessayer} onSaisie={saisie} />
         ) : (
           <View>
             <TexteEquilibre style={s.texte}>{t('photo.aideRepas')}</TexteEquilibre>
