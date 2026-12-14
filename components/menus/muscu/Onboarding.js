@@ -4,14 +4,14 @@
 // la fiche). Sexe, âge, taille et poids ne sont plus demandés ici : ils se renseignent dans les réglages
 // (Profil), la nutrition invite à le faire. « C'est parti » renvoie la fiche à créer à MuscuScreen (onFinish).
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, ScreenTitle, RoundChoice, BlackButton } from './kit';
 import { LIEUX, COUT_LIEU, lieuAffiche, choisirLieu } from '../../../lib/menus/sport';
 import { useSportPrefs } from './MaterielManquant';
 import { MARCHE, RAYON, TAILLES, ESPACE } from '../../ui/marche';
-import { creerStyles } from '../../ui/apparence';
+import { creerStyles, selonMode } from '../../ui/apparence';
 
 const GOALS = ['masse', 'seche', 'recompo', 'maintien'];
 // 1 à 7 séances : 7 ronds de 42 pt tiennent sur une ligne à 375 pt (335 pt utiles, environ 7 pt entre deux).
@@ -45,15 +45,14 @@ export function scrollToShow(top, bottom, offset, viewH, margin = 12) {
  */
 function OnbChoice({ title, subtitle, tag, selected, onPress }) {
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
-      activeOpacity={0.85}
       accessibilityRole="radio"
       accessibilityState={{ selected: !!selected }}
-      style={[s.choice, selected ? s.choiceShadowOn : s.choiceShadow]}
+      style={({ pressed }) => [s.choice, selected ? s.choiceShadowOn : s.choiceShadow, pressed && s.choiceAppui]}
     >
-      <View style={[s.choiceClip, selected && s.choiceClipOn]}>
-        <View style={s.choiceIn}>
+      <View style={[s.choiceClip, selected ? s.choiceClipOn : s.choiceClipOff]}>
+        <View style={[s.choiceIn, selected ? s.choiceInOn : s.choiceInOff]}>
           <View style={s.choiceTop}>
             <Text
               style={[s.choiceT, selected && { color: MARCHE.surAccent }]}
@@ -77,7 +76,7 @@ function OnbChoice({ title, subtitle, tag, selected, onPress }) {
           ) : null}
         </View>
       </View>
-    </TouchableOpacity>
+    </Pressable>
   );
 }
 
@@ -192,30 +191,31 @@ const s = creerStyles(() => ({
     elevation: 4,
   },
   // flex 1 : la couleur du choix remplit toute la carte quand sa voisine de rangée est plus haute.
-  // Bordure 2 px transparente (marge intérieure réduite d'autant) : la carte garde sa taille quand elle est choisie.
-  choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden', borderWidth: 2, borderColor: 'transparent' },
-  // Carte choisie (14/12) : fond vert citron gardé + bordure 2 px noire.
-  choiceClipOn: { backgroundColor: MARCHE.accent, borderColor: '#141610' },
-  choiceIn: {
-    minHeight: 78 - 4,
-    paddingHorizontal: ESPACE.m - 2,
-    paddingVertical: ESPACE.m - 2,
-  },
+  // Cartes de choix (14/12) : la bordure est prise sur la marge intérieure, la carte garde sa taille.
+  choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden' },
+  // Non choisie : fond gris très clair bordé 1 px (sombre : gris foncé bordé).
+  choiceClipOff: { backgroundColor: selonMode('#F6F7F3', '#202226'), borderWidth: 1, borderColor: selonMode('#E2E4DC', '#34373C') },
+  // Choisie : fond vert citron gardé + bordure 2 px noire.
+  choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 2, borderColor: '#141610' },
+  choiceAppui: { transform: [{ scale: 0.98 }] },
+  choiceIn: { minHeight: 78 },
+  choiceInOff: { minHeight: 78 - 2, paddingHorizontal: ESPACE.m - 1, paddingVertical: ESPACE.m - 1 },
+  choiceInOn: { minHeight: 78 - 4, paddingHorizontal: ESPACE.m - 2, paddingVertical: ESPACE.m - 2 },
   choiceTop: { flexDirection: 'row', alignItems: 'center' },
   choiceT: {
     flex: 1,
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: -0.4,
-    color: A.ink,
+    color: selonMode('#141610', MARCHE.ink),
   },
-  choiceSub: { fontSize: 13, lineHeight: 17, fontWeight: '500', color: A.muted, marginTop: 3 },
+  choiceSub: { fontSize: 13, lineHeight: 17, fontWeight: '500', color: selonMode('#5C6058', MARCHE.muted), marginTop: 3 },
   dot: {
     width: 22,
     height: 22,
     borderRadius: 11,
     borderWidth: 2,
-    borderColor: A.ring,
+    borderColor: selonMode('#B8BBB0', MARCHE.caseVide),
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 6,
