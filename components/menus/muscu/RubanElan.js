@@ -3,6 +3,7 @@
 // la semaine qui se REMPLIT de 0 vers sa valeur (le conteneur ne tourne pas). Dessous, un seul message choisi
 // par messageElan (danger, objectif atteint, médaille proche, séances qui restent). Touché, il ouvre Progrès.
 // Objectif atteint : or, rebond et vibration une fois par semaine (claimProposal), bouton de partage.
+// Réutilisé par l'accueil Menus : t et textes (unités, message, a11y) passés en props, hors du contexte Muscu.
 import React, { memo, useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -58,15 +59,26 @@ export default memo(function RubanElan({
   partageLabel,
   partageMessage,
   onObjectifFete,
+  // Autre écran que Muscu : traduction, textes déjà traduits, clé de la fête de la semaine, partage visible.
+  t: tProp,
+  textes,
+  cleFete = 'muscu-objectif',
+  partageVisible,
+  // Rien de prévu (Menus, semaine sans repas avec plat) : anneau vide avec « — » au lieu de « 0/1 ».
+  objectifVide = false,
 }) {
-  const { t } = useMuscu();
+  const ctx = useMuscu();
+  const t = tProp || ctx.t;
+  const tx = textes || {};
   const rangee = useRangeeSens();
   const semaines = (resume && resume.semaines) || 0;
   const seances = (resume && resume.seances) || 0;
   const objectif = Math.max(1, (resume && resume.objectif) || 1);
-  const atteint = seances >= objectif;
-  const progres = Math.min(1, seances / objectif);
-  const msg = messageElan({ semaines, seances, objectif, danger });
+  const atteint = !objectifVide && seances >= objectif;
+  const progres = objectifVide ? 0 : Math.min(1, seances / objectif);
+  const msg =
+    tx.message !== undefined ? tx.message : messageElan({ semaines, seances, objectif, danger });
+  const enDanger = !!msg && (msg.danger || msg.cle === 'muscu.serie_danger');
 
   const chiffre = useCompteur(semaines, { cle: `${today}:serie`, duree: 600, reduit });
   const flamme = usePulsation(anime && semaines > 0, { haut: 1.08, periode: 1600 });
@@ -79,7 +91,7 @@ export default memo(function RubanElan({
   useEffect(() => {
     if (!atteint || !lundi) return undefined;
     let vivant = true;
-    claimProposal(`muscu-objectif:${lundi}`).then((ok) => {
+    claimProposal(`${cleFete}:${lundi}`).then((ok) => {
       if (!vivant || !ok) return;
       if (reduitRef.current === false) rebondir(rebond, 1.06);
       try {
@@ -92,22 +104,25 @@ export default memo(function RubanElan({
     };
     // onObjectifFete : rappel du parent, sa nouvelle identité ne relance rien.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [atteint, lundi, rebond]);
+  }, [atteint, lundi, rebond, cleFete]);
 
   // Message de danger : un seul balancement à l'apparition.
   const balance = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    if (!danger || reduit !== false) return undefined;
+    if (!enDanger || reduit !== false) return undefined;
     const pas = (x) =>
       Animated.timing(balance, { toValue: x, duration: 70, useNativeDriver: true });
     const anim = Animated.sequence([pas(4), pas(-4), pas(0)]);
     anim.start();
     return () => anim.stop();
-  }, [danger, reduit, balance]);
+  }, [enDanger, reduit, balance]);
 
   const couleur = atteint ? OR : MARCHE.accent;
-  const a11y = t('muscu.serie_a11y', { count: semaines, n: seances, goal: objectif });
-  const avecPartage = atteint && semaines >= 1 && !lecture && !!partageMessage;
+  const a11y = tx.a11y || t('muscu.serie_a11y', { count: semaines, n: seances, goal: objectif });
+  const avecPartage =
+    (partageVisible !== undefined ? !!partageVisible : atteint && semaines >= 1) &&
+    !lecture &&
+    !!partageMessage;
 
   return (
     <Animated.View style={{ transform: [{ scale: rebond }] }}>
@@ -146,7 +161,7 @@ export default memo(function RubanElan({
                     </Text>
                   </View>
                   <Text style={s.unite} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-                    {t('muscu.av_st_weeksUnit', { count: semaines })}
+                    {tx.unite || t('muscu.av_st_weeksUnit', { count: semaines })}
                   </Text>
                 </>
               ) : (
@@ -154,11 +169,11 @@ export default memo(function RubanElan({
                   <View style={[s.ligne, rangee]}>
                     <Ionicons name="flame-outline" size={28} color={A.muted} />
                     <Text style={s.lancez} numberOfLines={3} maxFontSizeMultiplier={MAX_FONT}>
-                      {t('muscu.serie_lancez')}
+                      {tx.lancez || t('muscu.serie_lancez')}
                     </Text>
                   </View>
                   <Text style={s.sous} numberOfLines={3} maxFontSizeMultiplier={MAX_FONT}>
-                    {t('muscu.serie_accroche_zero')}
+                    {tx.accrocheZero || t('muscu.serie_accroche_zero')}
                   </Text>
                 </>
               )}
@@ -176,7 +191,7 @@ export default memo(function RubanElan({
                   adjustsFontSizeToFit
                   maxFontSizeMultiplier={MAX_FONT}
                 >
-                  {`${seances}/${objectif}`}
+                  {objectifVide ? '—' : `${seances}/${objectif}`}
                 </Text>
               </AnneauObjectif>
               <Text
@@ -186,19 +201,19 @@ export default memo(function RubanElan({
                 minimumFontScale={0.8}
                 maxFontSizeMultiplier={MAX_FONT}
               >
-                {t('muscu.serie_unite_seances')}
+                {tx.uniteAnneau || t('muscu.serie_unite_seances')}
               </Text>
             </View>
           </View>
           {msg ? (
-            msg.cle === 'muscu.serie_danger' ? (
+            enDanger ? (
               <Animated.View style={[s.danger, rangee, { transform: [{ translateX: balance }] }]}>
                 <Ionicons name="flame-outline" size={18} color={orangeTexte()} />
                 <Text
                   style={[s.message, { color: orangeTexte(), flex: 1 }]}
                   maxFontSizeMultiplier={MAX_FONT}
                 >
-                  {t('muscu.serie_danger', { count: semaines })}
+                  {msg.danger ? t(msg.cle, msg.opts) : t('muscu.serie_danger', { count: semaines })}
                 </Text>
               </Animated.View>
             ) : (

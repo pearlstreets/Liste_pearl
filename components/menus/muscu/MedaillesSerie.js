@@ -2,6 +2,7 @@
 // anneau, palier suivant verrouillé, dernier palier atteint, record, séances au total). Touchées, elles ouvrent
 // Progrès. Palier tout juste franchi (comparé à la valeur mémorisée) : rebond et vibration légère une seule fois.
 // Section entière masquée quand il n'y a rien à montrer ; jamais de zéro affiché comme résultat.
+// CarrouselMedailles (titre, compteur, cartes déjà traduites) sert aussi à l'accueil Menus.
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -97,10 +98,6 @@ const Medaille = memo(function Medaille({
 
 export default memo(function MedaillesSerie({ resume, total, onPress, reduit = true }) {
   const { t, fmt, exName } = useMuscu();
-  const rangee = useRangeeSens();
-  const [place, setPlace] = useState(0);
-  // Arabe sans RTL natif : cartes posées de droite à gauche, le carrousel s'ouvre donc à sa fin (bout droit).
-  const defilement = useRef(null);
   const semaines = (resume && resume.semaines) || 0;
   const rec = resume && resume.record;
   const proche = prochainPalier(semaines);
@@ -176,16 +173,38 @@ export default memo(function MedaillesSerie({ resume, total, onPress, reduit = t
   if (!medailles.length) return null;
 
   const obtenues = medaillesObtenues(semaines);
+  return (
+    <CarrouselMedailles
+      titre={t('muscu.section_medailles')}
+      compteur={obtenues > 0 ? `${obtenues}/${PALIERS.length}` : null}
+      medailles={medailles}
+      onPress={onPress}
+    />
+  );
+});
+
+/**
+ * Section de médailles en carrousel bord à bord : cartes alignées (zone d'icône fixe 64 × 64, titres sur la même
+ * ligne). medailles = [{ cle, icone, valeur, lbl, verrou, anneau: { p, centre }, echelle }], textes traduits.
+ * Arabe sans RTL natif : cartes de droite à gauche, ouverture au bout droit.
+ */
+export const CarrouselMedailles = memo(function CarrouselMedailles({
+  titre,
+  compteur,
+  medailles,
+  onPress,
+}) {
+  const rangee = useRangeeSens();
+  const [place, setPlace] = useState(0);
+  const defilement = useRef(null);
+  if (!medailles || !medailles.length) return null;
   // Largeur des cartes d'après la place réelle : 2 cartes ou moins remplissent la ligne ; au-delà, la 3e dépasse
   // du bord pour montrer qu'on peut faire défiler.
   const n = medailles.length;
   const largeur =
     place > 0 ? (n <= 2 ? (place - ECART * (n - 1)) / n : (place - ECART) / 2.35) : LARGEUR;
   return (
-    <SectionAccueil
-      titre={t('muscu.section_medailles')}
-      compteur={obtenues > 0 ? `${obtenues}/${PALIERS.length}` : null}
-    >
+    <SectionAccueil titre={titre} compteur={compteur}>
       <View onLayout={(e) => setPlace(Math.round(e.nativeEvent.layout.width))}>
         <ScrollView
           ref={defilement}

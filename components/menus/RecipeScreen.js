@@ -726,7 +726,8 @@ export default function RecipeScreen({
   );
   const cuisiner = (opts) => {
     if (steps.length) {
-      onCook(id, fitPersons, opts);
+      // repas de la semaine : sa clé suit, la fin du mode cuisine le coche « Mangé »
+      onCook(id, fitPersons, meal ? { ...(opts || {}), mealKey: meal.key } : opts);
       return;
     }
     if (stepsSt.status === 'offline') {

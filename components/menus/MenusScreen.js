@@ -96,7 +96,13 @@ function Inner({ navigation, route }) {
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);
   const openCook = useCallback(
     (id, persons, opts) =>
-      push({ type: 'cook', id, persons, pasAPas: !!(opts && opts.pasAPas) }),
+      push({
+        type: 'cook',
+        id,
+        persons,
+        pasAPas: !!(opts && opts.pasAPas),
+        mealKey: (opts && opts.mealKey) || null,
+      }),
     [push]
   );
   const openEdit = useCallback((id) => push({ type: 'recipeEdit', id: id || null }), [push]);
@@ -408,6 +414,8 @@ function Inner({ navigation, route }) {
             onOpenShared={sharedWeeks.length ? openShared : null}
             onOpenMonth={openMonth}
             onOpenSettings={() => push({ type: 'settings' })}
+            onCook={openCook}
+            recouvert={!!top || tab !== 'week'}
           />
         </View>
         {tab === 'discover' ? (
@@ -448,7 +456,13 @@ function Inner({ navigation, route }) {
             />
           ) : null}
           {top.type === 'cook' ? (
-            <CookMode id={top.id} persons={top.persons} pasAPas={top.pasAPas} onClose={pop} />
+            <CookMode
+              id={top.id}
+              persons={top.persons}
+              pasAPas={top.pasAPas}
+              mealKey={top.mealKey}
+              onClose={pop}
+            />
           ) : null}
           {top.type === 'batch' ? <BatchScreen onClose={pop} onOpenRecipe={openRecipe} /> : null}
           {top.type === 'express' ? (

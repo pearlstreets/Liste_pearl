@@ -24,6 +24,17 @@ jest.mock('../components/menus/useT', () => () => (k) => k);
 jest.mock('../lib/menus/listBridge', () => ({}));
 jest.mock('../lib/menus/pearl', () => ({ nearbyShops: () => [] }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+// Accueil (héros, élan, ronds, médailles) : composants visuels, sans objet pour ces fonctions pures.
+jest.mock('../components/menus/muscu/SectionAccueil', () => 'SectionAccueil');
+jest.mock('../components/menus/muscu/Raccourcis', () => 'Raccourcis');
+jest.mock('../components/menus/muscu/RubanElan', () => 'RubanElan');
+jest.mock('../components/menus/muscu/useMouvementReduit', () => ({ __esModule: true, default: () => true, useJouerUneFois: () => false }));
+jest.mock('../components/menus/semaine/HerosCeSoir', () => ({ __esModule: true, default: 'HerosCeSoir', useCuisineEnCours: () => null }));
+jest.mock('../components/menus/semaine/RondsSemaine', () => 'RondsSemaine');
+jest.mock('../components/menus/semaine/MedaillesMenus', () => 'MedaillesMenus');
+jest.mock('../components/menus/semaine/PastillesSemaine', () => 'PastillesSemaine');
+jest.mock('../components/menus/semaine/Entree', () => 'Entree');
+jest.mock('../components/menus/semaine/useElanMenus', () => () => ({}));
 describe('ecran Ma semaine : convives et bandeau', () => {
   const { headcountFor, changedSinceLastSend } = require('../components/menus/WeekScreen');
 

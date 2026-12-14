@@ -26,8 +26,19 @@ import {
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import { PrimaryButton, Empty, ErrorBox, Stepper, EnTete } from './ui';
 import MealCard, { isolerPrix } from './MealCard';
-import { CeSoirCard, CeSoirSheet } from './CeSoir';
-import { repasCeSoir } from '../../lib/menus/ceSoir';
+import { CeSoirSheet } from './CeSoir';
+import { repasCeSoir, peutEchanger } from '../../lib/menus/ceSoir';
+import { dateDuRepas, repasMange } from '../../lib/menus/suivi';
+import SectionAccueil from './muscu/SectionAccueil';
+import Raccourcis from './muscu/Raccourcis';
+import RubanElan from './muscu/RubanElan';
+import useMouvementReduit, { useJouerUneFois } from './muscu/useMouvementReduit';
+import HerosCeSoir, { useCuisineEnCours } from './semaine/HerosCeSoir';
+import RondsSemaine from './semaine/RondsSemaine';
+import MedaillesMenus from './semaine/MedaillesMenus';
+import PastillesSemaine from './semaine/PastillesSemaine';
+import Entree from './semaine/Entree';
+import useElanMenus from './semaine/useElanMenus';
 import {
   SwapSheet,
   AddedSheet,
@@ -61,10 +72,10 @@ import { useTranslation } from 'react-i18next';
 import { loadMuscu } from '../../lib/menus/storage';
 import { heuresDesCreneaux, evenementsSemaine } from '../../lib/menus/calendrierSemaine';
 import { calendrierDisponible, ajouterSemaineAuCalendrier } from '../../lib/natif/calendrier';
-import { DejaChezVousCarte, DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
+import { DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
 import { testeurFrigo, resumeCourses, alimentsUtilises, clesChezVous } from '../../lib/menus/dejaChezVous';
 import DuelCarte from './gouts/DuelCarte';
-import { useAntiGaspi, AntiGaspiBandeau, AntiGaspiFeuille } from './gouts/AntiGaspi';
+import { useAntiGaspi, AntiGaspiFeuille } from './gouts/AntiGaspi';
 import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
 import { ligneRaisons } from './gouts/logique';
 
@@ -135,6 +146,14 @@ function UndoToast({ message, actionLabel, onUndo }) {
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
+// Ombre douce des cartes de l'accueil (sans bordure).
+const OMBRE_CARTE = {
+  shadowColor: '#000',
+  shadowOpacity: 0.06,
+  shadowRadius: 6,
+  shadowOffset: { width: 0, height: 2 },
+  elevation: 2,
+};
 
 /** Libellé exact de la semaine ("Semaine du 2 novembre"), jamais une formule vague. */
 export function weekLabel(weekStart, lang, t) {
@@ -230,6 +249,10 @@ export default function WeekScreen({
   directe = false,
   // Réglages complets des menus (facultatif) ; sans lui, « Réglages » ouvre la fenêtre du foyer.
   onOpenSettings,
+  // Mode cuisine (id, personnes, { mealKey, pasAPas }) : bouton « Cuisiner » du héros Ce soir.
+  onCook,
+  // Écran caché sous une autre page (recette, mode cuisine) ou un autre onglet : boucles arrêtées, reprise relue.
+  recouvert = false,
 }) {
   const t = useT();
   // Petit écran : en-tête et pied resserrés, le premier repas reste visible sans défiler.
@@ -567,6 +590,29 @@ export default function WeekScreen({
   const economie = useMemo(() => economieSemaine({ meals: plan && plan.meals, costs }), [plan, costs]);
   const [economieInfo, setEconomieInfo] = useState(false);
 
+  // Accueil vivant : élan lu dans le suivi, entrée en cascade une fois par jour, boucles seulement à l'écran ;
+  // « réduire les animations » (ou réglage pas encore lu) : rien ne bouge.
+  const elan = useElanMenus({ plan, costs });
+  const reduit = useMouvementReduit();
+  const anime = reduit === false && focused !== false && !recouvert;
+  const entree = useJouerUneFois(`${elan.today}:menus-entree`, reduit, !!plan);
+  // Cuisine commencée du plat de ce soir : relue au retour sur l'écran (mode cuisine fermé).
+  const enCours = useCuisineEnCours(
+    soir ? soir.recipeId : null,
+    `${recouvert ? 1 : 0}:${focused ? 1 : 0}:${soir ? soir.key : ''}`
+  );
+  // Rond d'un jour touché : ce jour s'affiche et l'écran descend jusqu'à MES REPAS.
+  const defilement = useRef(null);
+  const repasY = useRef(0);
+  const choisirJour = useCallback(
+    (d) => {
+      setDay(d);
+      if (defilement.current && repasY.current > 0)
+        defilement.current.scrollTo({ y: Math.max(0, repasY.current - 8), animated: reduit === false });
+    },
+    [reduit]
+  );
+
   // Jauge : budget et foyer actuels appliques au plan courant (les repas ne sont pas recomposes).
   const [searchTick, setSearchTick] = useState(0);
   const budgetArgs = useMemo(
@@ -842,27 +888,33 @@ export default function WeekScreen({
               actions={[plusAction]}
             />
             <View style={s.videCentre}>
-              <TexteEquilibre style={s.videQuestion}>{t('accueil.howMany')}</TexteEquilibre>
-              <View style={s.videCarte}>
-                <View style={s.videCompte}>
-                  <Stepper
-                    value={n}
-                    min={1}
-                    max={Math.max(1, max)}
-                    onChange={setNChoisi}
-                    format={(v) => t('parcours.recipes', { count: v })}
-                    label={t('parcours.recipes', { count: n })}
-                  />
-                </View>
-                <PrimaryButton
-                  icon="sparkles"
-                  label={t('week.compose')}
-                  loading={busy}
-                  disabled={max <= 0}
-                  onPress={() => m.generate({ fresh: true, count: n })}
-                  style={[s.btn, s.btnNoir]}
-                />
-              </View>
+              {/* Semaine vide : le héros sombre porte la seule action pleine, « Composer ma semaine », avec le
+                  nombre de recettes juste au-dessus. */}
+              <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier>
+                <HerosCeSoir
+                  titre={t('accueilSemaine.heros_vide')}
+                  sous={t('accueil.howMany')}
+                  anime={anime}
+                  action={{
+                    icon: 'sparkles',
+                    label: t('week.compose'),
+                    disabled: max <= 0 || busy,
+                    onPress: () => m.generate({ fresh: true, count: n }),
+                  }}
+                >
+                  <View style={s.herosCompte}>
+                    <Stepper
+                      value={n}
+                      min={1}
+                      max={Math.max(1, max)}
+                      onChange={setNChoisi}
+                      format={(v) => t('parcours.recipes', { count: v })}
+                      label={t('parcours.recipes', { count: n })}
+                    />
+                  </View>
+                </HerosCeSoir>
+              </SectionAccueil>
+              <SectionAccueil titre={t('accueilSemaine.section_budget')}>
               <View style={[s.videCarte, s.videBudget]}>
                 <Ionicons name="wallet-outline" size={22} color={T.brandDark} />
                 <View style={{ flex: 1, marginHorizontal: 12 }}>
@@ -882,6 +934,7 @@ export default function WeekScreen({
                   <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('accueil.budgetStart')}</Text>
                 </TouchableOpacity>
               </View>
+              </SectionAccueil>
               {genError ? (
                 <ErrorBox
                   text={t('week.error')}
@@ -1193,9 +1246,150 @@ export default function WeekScreen({
     );
   };
 
+  // ── Accueil : héros Ce soir ──
+  // Une seule action pleine : Cuisiner (mode cuisine du repas), Reprendre si la cuisine est commencée,
+  // Voir la recette si le repas est déjà coché « Mangé ». « Envie d'autre chose ? » reste un lien discret.
+  const soirDate = soir ? dateDuRepas(plan.weekStart, soir.day) : null;
+  const soirMange =
+    !!(soir && soirDate && elan.suivi) && repasMange(elan.suivi, soirDate, `menu:${soir.key}`, soir.recipeId);
+  // Reste ou plat préparé en lot : déjà cuisiné, on ne relance pas le mode cuisine (comme reminders.js et batch.js).
+  const soirDejaCuisine = !!(soir && (soir.leftoverOf || soir.batchOf));
+  const cuisinerSoir = () => {
+    if (!soir || !soirRecipe) return;
+    if (!onCook || soirDejaCuisine) {
+      onOpenRecipe(soir.recipeId, soir.key);
+      return;
+    }
+    const base = soir.cookPersons > soir.persons + 0.01 ? soir.cookPersons : soir.persons;
+    const sc = recipePortionScale(m.profile, soirRecipe);
+    const persons = sc === 1 ? base : Math.round(base * sc * 100) / 100;
+    onCook(soir.recipeId, persons, { mealKey: soir.key, ...(enCours === 'pasAPas' ? { pasAPas: true } : null) });
+  };
+  const soirAction = soirMange || soirDejaCuisine
+    ? { icon: 'book-outline', label: t('accueilSemaine.heros_voir'), onPress: () => onOpenRecipe(soir.recipeId, soir.key) }
+    : enCours
+      ? { icon: 'play', label: t('accueilSemaine.heros_reprendre'), onPress: cuisinerSoir }
+      : { icon: 'flame', label: t('accueilSemaine.heros_cuisiner'), onPress: cuisinerSoir };
+  const heros =
+    soir && soirRecipe ? (
+      <HerosCeSoir
+        recipe={soirRecipe}
+        ingredients={ingredients}
+        kicker={t('ceSoir.title')}
+        titre={texts.recipeTitle(soirRecipe.id)}
+        sous={[
+          soirRecipe.timeMin > 0 ? t('recipe.minutes', { n: soirRecipe.timeMin }) : '',
+          costs[soir.key] > 0 ? t('week.perPerson', { price: formatEur(costs[soir.key], lang) }) : '',
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        onOpen={() => onOpenRecipe(soir.recipeId, soir.key)}
+        action={soirAction}
+        lien={!soirMange && peutEchanger(plan, soir) ? { label: t('ceSoir.other'), onPress: () => setCeSoirOpen(true) } : null}
+        anime={anime}
+      />
+    ) : (
+      <HerosCeSoir
+        kicker={t('ceSoir.title')}
+        titre={t('accueilSemaine.heros_rien')}
+        action={onOpenExpress ? { icon: 'flash-outline', label: t('express.open'), onPress: onOpenExpress } : null}
+        anime={anime}
+      />
+    );
+
+  // ── Accueil : ruban d'élan (série de semaines, anneau repas faits / prévus, message, partage) ──
+  const partageElan = t('accueilSemaine.partage_message', { count: elan.total });
+  const ruban = (
+    <RubanElan
+      t={t}
+      cleFete="menus-objectif"
+      resume={{ semaines: elan.semaines, seances: elan.faits, objectif: elan.prevus }}
+      objectifVide={elan.prevus === 0}
+      lundi={elan.lundi}
+      today={elan.today}
+      anime={anime}
+      reduit={reduit !== false}
+      lecture={false}
+      textes={{
+        message: elan.message,
+        unite: t('accueilSemaine.ruban_unite', { count: elan.semaines }),
+        lancez: t('accueilSemaine.ruban_lancez'),
+        accrocheZero: t('accueilSemaine.ruban_accroche'),
+        uniteAnneau: t('accueilSemaine.ruban_anneau'),
+        a11y: t('accueilSemaine.ruban_a11y', { count: elan.semaines, n: elan.faits, goal: elan.prevus }),
+      }}
+      partageVisible={elan.faits > 0 || elan.semaines > 0}
+      partageLabel={t('accueilSemaine.partager')}
+      partageMessage={`${partageElan}\n${t('share.signature')}`}
+    />
+  );
+
+  // ── Accueil : deux grandes tuiles, puis les pastilles (promos, anti-gaspi, Ce que j'ai déjà) ──
+  const nCourses = partage.aAcheter.length;
+  const tuiles = [
+    onOpenShop
+      ? {
+          cle: 'courses',
+          icone: 'cart-outline',
+          titre: t('accueilSemaine.tuile_courses'),
+          sous: nCourses
+            ? t('accueilSemaine.tuile_courses_sous', { count: nCourses })
+            : t('accueilSemaine.tuile_courses_vide'),
+          badge: nCourses ? String(nCourses) : null,
+          onPress: onOpenShop,
+        }
+      : null,
+    onOpenExpress
+      ? {
+          cle: 'express',
+          icone: 'flash-outline',
+          titre: t('accueilSemaine.tuile_express'),
+          sous: t('accueilSemaine.tuile_express_sous'),
+          onPress: onOpenExpress,
+        }
+      : null,
+  ].filter(Boolean);
+  const nChezVous = clesChezVous(m.fridge, m.profile && m.profile.pantry).length;
+  const nGaspi = antiGaspi && antiGaspi.bandeauVisible ? antiGaspi.items.length : 0;
+  const pastilles = [
+    nPromos > 0 && onOpenShopRecipes
+      ? {
+          cle: 'promos',
+          icone: 'pricetag-outline',
+          label: t('accueilSemaine.puce_promos'),
+          a11y: t('accueil.promos', { count: nPromos }),
+          badge: String(nPromos),
+          onPress: onOpenShopRecipes,
+        }
+      : null,
+    nGaspi
+      ? {
+          cle: 'antigaspi',
+          icone: 'hourglass-outline',
+          label: t('accueilSemaine.puce_antigaspi'),
+          a11y: t('gouts.antigaspi.titre', 'Produits à utiliser vite'),
+          badge: String(nGaspi),
+          onPress: () => setAntiGaspiOpen(true),
+          onFermer: antiGaspi.fermerAujourdhui,
+          fermerLabel: t('common.close'),
+        }
+      : null,
+    {
+      cle: 'chezVous',
+      icone: 'basket-outline',
+      label: t('chezVous.titre'),
+      badge: nChezVous ? String(nChezVous) : null,
+      onPress: () => setChezVousOpen(true),
+    },
+  ].filter(Boolean);
+
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        ref={defilement}
+        contentContainerStyle={s.scroll}
+        showsVerticalScrollIndicator={false}
+      >
         <EnTete
           titre={t('week.title')}
           sousTitre={weekLabel(plan.weekStart, lang, t)}
@@ -1208,314 +1402,319 @@ export default function WeekScreen({
           <ErrorBox text={t('week.error')} onRetry={() => m.generate()} retryLabel={t('common.retry')} />
         ) : null}
 
-        <DejaChezVousCarte
-          // tout ce qui est chez vous : « Cette semaine » et « Toujours » (même source que la feuille)
-          fridge={clesChezVous(m.fridge, m.profile && m.profile.pantry)}
-          texts={texts}
-          onOpen={() => setChezVousOpen(true)}
-          style={compact ? { marginTop: 8 } : null}
-        />
+        {/* CE SOIR : héros sombre, une seule action pleine (Cuisiner ou Reprendre). */}
+        <Entree index={0} jouer={entree}>
+          <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier>
+            {heros}
+          </SectionAccueil>
+        </Entree>
 
-        {soir && soirRecipe ? (
-          <CeSoirCard
-            plan={plan}
-            meal={soir}
-            recipe={soirRecipe}
-            ingredients={ingredients}
-            title={texts.recipeTitle(soirRecipe.id)}
-            priceText={
-              costs[soir.key] > 0
-                ? isolerPrix(t('week.perPerson', { price: formatEur(costs[soir.key], lang) }), lang)
-                : ''
-            }
-            onOpen={() => onOpenRecipe(soir.recipeId, soir.key)}
-            onOther={() => setCeSoirOpen(true)}
-          />
-        ) : null}
+        {/* MON ÉLAN : semaines d'affilée avec un repas fait maison, anneau repas faits / prévus, message. */}
+        <Entree index={1} jouer={entree}>
+          <SectionAccueil titre={t('accueilSemaine.section_elan')}>{ruban}</SectionAccueil>
+        </Entree>
 
-        {nPromos > 0 && onOpenShopRecipes ? (
-          <TouchableOpacity
-            activeOpacity={0.85}
-            onPress={onOpenShopRecipes}
-            style={s.promo}
-            accessibilityRole="button"
-          >
-            <Ionicons name="pricetag-outline" size={18} color={T.brandDark} />
-            <Text style={s.promoTxt} numberOfLines={1}>{t('accueil.promos', { count: nPromos })}</Text>
-            <Ionicons name="chevron-forward" size={18} color={T.brandDark} />
-          </TouchableOpacity>
-        ) : null}
+        {/* CETTE SEMAINE : 7 ronds, deux grandes tuiles, puis promos, anti-gaspi et « Ce que j'ai déjà » en pastilles. */}
+        <Entree index={2} jouer={entree}>
+          <SectionAccueil titre={t('accueilSemaine.section_semaine')}>
+            <RondsSemaine
+              etats={elan.etats}
+              jour={day}
+              anime={anime}
+              libelles={(d) => ({ court: t(`days.short.${d}`), long: t(`days.long.${d}`) })}
+              etatTexte={(e) => t(`accueilSemaine.etat_${e}`)}
+              onChoisir={choisirJour}
+            />
+            {tuiles.length ? (
+              <View style={s.tuiles}>
+                <Raccourcis items={tuiles} />
+              </View>
+            ) : null}
+            <PastillesSemaine items={pastilles} />
+          </SectionAccueil>
+        </Entree>
 
-        <AntiGaspiBandeau antiGaspi={antiGaspi} texts={texts} onOpen={() => setAntiGaspiOpen(true)} />
+        {/* MES REPAS : réglages, nombre de recettes, alertes, jours et cartes repas (tout ce qu'il y avait). */}
+        <View
+          onLayout={(e) => {
+            repasY.current = e.nativeEvent.layout.y;
+          }}
+        >
+          <SectionAccueil titre={t('accueilSemaine.section_repas')}>
+            <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact />
 
-        <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact style={{ marginTop: 8 }} />
+            {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
+                bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
+                semaine » (même titre que la fenêtre ouverte). Bouton secondaire : un seul bouton plein par écran. */}
+            <View style={s.countRow}>
+              <Stepper
+                value={recipeMeals.length}
+                min={0}
+                max={plan.meals.length}
+                onChange={onCount}
+                format={(v) => t('parcours.recipes', { count: v })}
+                label={t('parcours.recipes', { count: recipeMeals.length })}
+              />
+              <TouchableOpacity
+                activeOpacity={0.85}
+                onPress={onAdd}
+                style={s.addBtn}
+                accessibilityRole="button"
+                accessibilityLabel={openMeals.length ? undefined : t('parcours.sheet.repas', 'Repas de la semaine')}
+              >
+                <Ionicons name={openMeals.length ? 'add' : 'calendar-outline'} size={16} color={T.ink} />
+                <Text style={s.addBtnTxt} numberOfLines={1}>
+                  {openMeals.length
+                    ? t('week.choisirPlat', 'Choisir un plat')
+                    : t('week.mesRepas', 'Mes repas')}
+                </Text>
+              </TouchableOpacity>
+            </View>
 
-        {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
-            bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
-            semaine » (même titre que la fenêtre ouverte). Bouton secondaire : un seul bouton plein par écran. */}
-        <View style={s.countRow}>
-          <Stepper
-            value={recipeMeals.length}
-            min={0}
-            max={plan.meals.length}
-            onChange={onCount}
-            format={(v) => t('parcours.recipes', { count: v })}
-            label={t('parcours.recipes', { count: recipeMeals.length })}
-          />
-          <TouchableOpacity
-            activeOpacity={0.85}
-            onPress={onAdd}
-            style={s.addBtn}
-            accessibilityRole="button"
-            accessibilityLabel={openMeals.length ? undefined : t('parcours.sheet.repas', 'Repas de la semaine')}
-          >
-            <Ionicons name={openMeals.length ? 'add' : 'calendar-outline'} size={16} color={T.ink} />
-            <Text style={s.addBtnTxt} numberOfLines={1}>
-              {openMeals.length
-                ? t('week.choisirPlat', 'Choisir un plat')
-                : t('week.mesRepas', 'Mes repas')}
-            </Text>
-          </TouchableOpacity>
+            {unsuitable.length > 0 ? (
+              <View style={s.alert} accessibilityRole="alert">
+                <View style={s.alertRow}>
+                  <Ionicons name="warning" size={20} color={T.danger} />
+                  <TexteEquilibre style={[s.alertTxt, { alignSelf: 'center' }]}>{t('week.unsuitable', { count: unsuitable.length })}</TexteEquilibre>
+                </View>
+                <PrimaryButton
+                  icon="swap-horizontal"
+                  label={t('week.unsuitableAction', { count: unsuitable.length })}
+                  loading={replacing || busy}
+                  onPress={onReplace}
+                  style={[s.btn, s.btnNoir]}
+                />
+              </View>
+            ) : null}
+
+            {target0.proposeNext && plan.weekStart !== target0.next ? (
+              <View style={s.nextBox}>
+                <TexteEquilibre style={s.nextTxt}>
+                  {t('week.nextBanner', { date: weekLabel(target0.next, lang, t) })}
+                </TexteEquilibre>
+                <PrimaryButton
+                  icon="sparkles"
+                  label={t('week.composeNext')}
+                  loading={busy}
+                  onPress={() => m.generate({ fresh: true, weekStart: target0.next })}
+                  style={[s.btn, s.btnNoir]}
+                />
+              </View>
+            ) : null}
+            {warn && warn.code !== 'over_budget' ? (
+              <ErrorBox text={t(`week.warn.${warn.code}`)} />
+            ) : null}
+            <View style={s.pills}>
+              {days.map((dd) => {
+                const count = [dd.matin, dd.midi, dd.soir].filter(
+                  (x) => x && (x.recipeId || x.free)
+                ).length;
+                return (
+                  <DayPill
+                    key={dd.day}
+                    d={dd.day}
+                    selected={dd.day === day}
+                    count={count}
+                    today={dd.day === todayIdx}
+                    alert={badDays.has(dd.day)}
+                    onPress={setDay}
+                    label={t(`days.short.${dd.day}`)}
+                    a11y={t(`days.long.${dd.day}`)}
+                  />
+                );
+              })}
+            </View>
+            <Text style={[s.dayTitle, compact && s.dayTitleCompact]} numberOfLines={1}>{t(`days.long.${day}`)}</Text>
+            {totals[day] && totals[day].meals > 0 && totals[day].members.length > 0 ? (
+              <Text style={s.dayNutri}>
+                {totals[day].members.length <= 4
+                  ? [t('kcalInfo.dayHeader')]
+                      .concat(
+                        totals[day].members.map((p) =>
+                          t('kcalInfo.dayPerson', {
+                            name: (p.name || '').trim() || t('nutri.person', { n: p.n }),
+                            kcal: p.kcal,
+                            protein: p.protein,
+                            targetKcal: p.targetKcal,
+                            targetProtein: p.targetProtein,
+                          })
+                        )
+                      )
+                      .join('\n')
+                  : t('kcalInfo.dayHousehold', totals[day].household)}
+              </Text>
+            ) : totals[day] && totals[day].meals > 0 ? (
+              <Text style={s.dayNutri}>
+                {t('kcalInfo.day', { kcal: totals[day].kcal, protein: totals[day].protein })}
+                {totals[day].target
+                  ? `\n${t('kcalInfo.dayTarget', {
+                      kcal: totals[day].target.kcal,
+                      protein: totals[day].target.protein,
+                    })}`
+                  : ''}
+              </Text>
+            ) : null}
+
+            {busy ? <TexteEquilibre style={s.composing}>{t('week.composing')}</TexteEquilibre> : null}
+            {renderMeal(cur.matin)}
+            {renderMeal(cur.midi)}
+            {renderMeal(cur.soir)}
+            {!cur.matin && !cur.midi && !cur.soir ? (
+              <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
+            ) : null}
+            {/* « Ce soir, A ou B ? » : sous les repas du jour (le premier repas reste visible sans défiler). */}
+            {hasMeals ? (
+              <DuelCarte
+                ctx={{
+                  plan,
+                  profile: m.profile,
+                  fridge: m.fridge,
+                  favorites: m.favorites,
+                  cooked: m.cooked,
+                  ingredients,
+                  // liste fermée (le moteur ne parcourt pas l'index des recettes générées)
+                  recettes: Array.isArray(m.recipes) ? m.recipes : [],
+                }}
+                recipeById={recipeById}
+                texts={texts}
+                ingredients={ingredients}
+                style={{ marginTop: 4 }}
+              />
+            ) : null}
+          </SectionAccueil>
         </View>
 
-        {unsuitable.length > 0 ? (
-          <View style={s.alert} accessibilityRole="alert">
-            <View style={s.alertRow}>
-              <Ionicons name="warning" size={20} color={T.danger} />
-              <TexteEquilibre style={[s.alertTxt, { alignSelf: 'center' }]}>{t('week.unsuitable', { count: unsuitable.length })}</TexteEquilibre>
-            </View>
-            <PrimaryButton
-              icon="swap-horizontal"
-              label={t('week.unsuitableAction', { count: unsuitable.length })}
-              loading={replacing || busy}
-              onPress={onReplace}
-              style={[s.btn, s.btnNoir]}
-            />
-          </View>
-        ) : null}
+        <MedaillesMenus medailles={elan.medailles} obtenues={elan.obtenues} t={t} lang={lang} />
 
-        {target0.proposeNext && plan.weekStart !== target0.next ? (
-          <View style={s.nextBox}>
-            <TexteEquilibre style={s.nextTxt}>
-              {t('week.nextBanner', { date: weekLabel(target0.next, lang, t) })}
-            </TexteEquilibre>
-            <PrimaryButton
-              icon="sparkles"
-              label={t('week.composeNext')}
-              loading={busy}
-              onPress={() => m.generate({ fresh: true, weekStart: target0.next })}
-              style={[s.btn, s.btnNoir]}
-            />
-          </View>
-        ) : null}
-
-        {/* Carte « argent » compacte : une ligne « Budget estimé  65,16 € / 80,00 € » (touchée = changer le budget),
-            une jauge fine, l'alerte de dépassement si besoin, puis l'économie en une ligne (détail dans sa fenêtre). */}
-        <View style={s.gauge}>
-          <View style={s.gaugeTop}>
-            <Text style={[s.gaugeLabel, s.gaugeLabelLigne]} numberOfLines={1}>{t('week.estimated')}</Text>
-            {target ? (
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={openBudget}
-                style={s.gaugeEdit}
-                accessibilityRole="button"
-                accessibilityLabel={`${t('week.estimated')} ${formatEur(b.estimated || 0, lang)}, ${t('week.budget')} ${formatEur(target, lang)}. ${
-                  over
-                    ? t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })
-                    : t('week.underBudget', {
-                        amount: formatEur(Math.max(0, target - (b.estimated || 0)), lang),
-                      })
-                }. ${t('week.budgetChange')}`}
-                hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
-              >
-                <Text style={s.gaugeMontant} numberOfLines={1}>
-                  <Text style={over ? { color: ETATS.alerte.texte } : null}>
-                    {isolerPrix(formatEur(b.estimated || 0, lang), lang)}
-                  </Text>
-                  <Text style={s.gaugeSur}>{` / ${isolerPrix(formatEur(target, lang), lang)}`}</Text>
-                </Text>
-                <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 6 }} />
-              </TouchableOpacity>
-            ) : (
-              <View style={s.gaugeEdit}>
-                <Text style={s.gaugeMontant} numberOfLines={1}>
-                  {isolerPrix(formatEur(b.estimated || 0, lang), lang)}
-                </Text>
+        {/* BUDGET ET COURSES : budget estimé, jauge, fait maison et économie (même carte, restylée). */}
+        <SectionAccueil titre={t('accueilSemaine.section_budget')}>
+          {/* Carte « argent » compacte : une ligne « Budget estimé  65,16 € / 80,00 € » (touchée = changer le budget),
+              une jauge fine, l'alerte de dépassement si besoin, puis l'économie en une ligne (détail dans sa fenêtre). */}
+          <View style={s.gauge}>
+            <View style={s.gaugeTop}>
+              <Text style={[s.gaugeLabel, s.gaugeLabelLigne]} numberOfLines={1}>{t('week.estimated')}</Text>
+              {target ? (
                 <TouchableOpacity
                   activeOpacity={0.7}
                   onPress={openBudget}
-                  style={[s.gaugeNoBudget, s.gaugeEdit, { marginLeft: 8 }]}
+                  style={s.gaugeEdit}
                   accessibilityRole="button"
-                  accessibilityLabel={t('week.budgetChange')}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
-                  <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('week.noBudget')}</Text>
-                  <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
-                </TouchableOpacity>
-              </View>
-            )}
-          </View>
-          {target ? (
-            <>
-              <View style={s.track}>
-                <View
-                  style={[
-                    s.fill,
-                    {
-                      width: `${Math.max(4, Math.round(ratio * 100))}%`,
-                      // dépassé : même orange d'alerte que le texte « au-dessus du budget », jamais vert
-                      backgroundColor: over ? ETATS.alerte.texte : MARCHE.accent,
-                    },
-                  ]}
-                />
-              </View>
-              {over ? (
-                <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
-                  {t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })}
-                </TexteEquilibre>
-              ) : null}
-              {over && b.unreachable && b.minimum > 0 ? (
-                <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
-                  {isolerPrix(
-                    b.cheaper
-                      ? t('week.warn.budget_unreachable_recompose', {
-                          minimum: formatEur(b.minimum, lang),
-                          action: t('week.regenerate'),
+                  accessibilityLabel={`${t('week.estimated')} ${formatEur(b.estimated || 0, lang)}, ${t('week.budget')} ${formatEur(target, lang)}. ${
+                    over
+                      ? t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })
+                      : t('week.underBudget', {
+                          amount: formatEur(Math.max(0, target - (b.estimated || 0)), lang),
                         })
-                      : t('week.warn.budget_unreachable', { minimum: formatEur(b.minimum, lang) }),
-                    lang
-                  )}
-                </TexteEquilibre>
-              ) : null}
-            </>
-          ) : null}
-          {m.shopping && m.shopping.unpricedCount > 0 ? (
-            <TexteEquilibre style={s.gaugeFoot}>
-              {t('shop.unpriced', { count: m.shopping.unpricedCount })}
-            </TexteEquilibre>
-          ) : null}
-          {/* Fait maison (« Je le fais ») : la recette maison est de la semaine ; touchée, elle s'ouvre. */}
-          {m.shopping && Array.isArray(m.shopping.made)
-            ? m.shopping.made.map((x) => (
-                <TouchableOpacity
-                  key={`fait-${x.key}`}
-                  activeOpacity={0.7}
-                  onPress={() => onOpenRecipe(x.recipeId)}
-                  style={s.eco}
-                  accessibilityRole="button"
+                  }. ${t('week.budgetChange')}`}
+                  hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
                 >
-                  <Ionicons
-                    name="restaurant-outline"
-                    size={16}
-                    color={T.brandDark}
-                    style={s.ecoIcon}
-                  />
-                  <Text style={s.ecoTitre} numberOfLines={1}>
-                    {t('faitMaison.ligne', { name: texts.recipeTitle(x.recipeId) })}
+                  <Text style={s.gaugeMontant} numberOfLines={1}>
+                    <Text style={over ? { color: ETATS.alerte.texte } : null}>
+                      {isolerPrix(formatEur(b.estimated || 0, lang), lang)}
+                    </Text>
+                    <Text style={s.gaugeSur}>{` / ${isolerPrix(formatEur(target, lang), lang)}`}</Text>
                   </Text>
-                  <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.ecoInfo} />
+                  <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 6 }} />
                 </TouchableOpacity>
-              ))
-            : null}
-          {/* Économie estimée : une ligne dans la même carte ; touchée, sa fenêtre donne le détail et la méthode. */}
-          {economie ? (
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => setEconomieInfo(true)}
-              style={s.eco}
-              accessibilityRole="button"
-              accessibilityLabel={`${t('economie.titre', { montant: formatEur(economie.economie, lang) })}. ${t('economie.infoTitre')}`}
-            >
-              <Ionicons name="leaf-outline" size={16} color={T.brandDark} style={s.ecoIcon} />
-              <Text style={s.ecoTitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
-                {isolerPrix(t('economie.titre', { montant: formatEur(economie.economie, lang) }), lang)}
-              </Text>
-              <Ionicons name="information-circle-outline" size={18} color={T.muted} style={s.ecoInfo} />
-            </TouchableOpacity>
-          ) : null}
-        </View>
-
-        {warn && warn.code !== 'over_budget' ? (
-          <ErrorBox text={t(`week.warn.${warn.code}`)} />
-        ) : null}
-        <View style={s.pills}>
-          {days.map((dd) => {
-            const count = [dd.matin, dd.midi, dd.soir].filter(
-              (x) => x && (x.recipeId || x.free)
-            ).length;
-            return (
-              <DayPill
-                key={dd.day}
-                d={dd.day}
-                selected={dd.day === day}
-                count={count}
-                today={dd.day === todayIdx}
-                alert={badDays.has(dd.day)}
-                onPress={setDay}
-                label={t(`days.short.${dd.day}`)}
-                a11y={t(`days.long.${dd.day}`)}
-              />
-            );
-          })}
-        </View>
-        <Text style={[s.dayTitle, compact && s.dayTitleCompact]} numberOfLines={1}>{t(`days.long.${day}`)}</Text>
-        {totals[day] && totals[day].meals > 0 && totals[day].members.length > 0 ? (
-          <Text style={s.dayNutri}>
-            {totals[day].members.length <= 4
-              ? [t('kcalInfo.dayHeader')]
-                  .concat(
-                    totals[day].members.map((p) =>
-                      t('kcalInfo.dayPerson', {
-                        name: (p.name || '').trim() || t('nutri.person', { n: p.n }),
-                        kcal: p.kcal,
-                        protein: p.protein,
-                        targetKcal: p.targetKcal,
-                        targetProtein: p.targetProtein,
-                      })
-                    )
-                  )
-                  .join('\n')
-              : t('kcalInfo.dayHousehold', totals[day].household)}
-          </Text>
-        ) : totals[day] && totals[day].meals > 0 ? (
-          <Text style={s.dayNutri}>
-            {t('kcalInfo.day', { kcal: totals[day].kcal, protein: totals[day].protein })}
-            {totals[day].target
-              ? `\n${t('kcalInfo.dayTarget', {
-                  kcal: totals[day].target.kcal,
-                  protein: totals[day].target.protein,
-                })}`
-              : ''}
-          </Text>
-        ) : null}
-
-        {busy ? <TexteEquilibre style={s.composing}>{t('week.composing')}</TexteEquilibre> : null}
-        {renderMeal(cur.matin)}
-        {renderMeal(cur.midi)}
-        {renderMeal(cur.soir)}
-        {!cur.matin && !cur.midi && !cur.soir ? (
-          <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
-        ) : null}
-        {/* « Ce soir, A ou B ? » : sous les repas du jour (le premier repas reste visible sans défiler). */}
-        {hasMeals ? (
-          <DuelCarte
-            ctx={{
-              plan,
-              profile: m.profile,
-              fridge: m.fridge,
-              favorites: m.favorites,
-              cooked: m.cooked,
-              ingredients,
-              // liste fermée (le moteur ne parcourt pas l'index des recettes générées)
-              recettes: Array.isArray(m.recipes) ? m.recipes : [],
-            }}
-            recipeById={recipeById}
-            texts={texts}
-            ingredients={ingredients}
-            style={{ marginTop: 4 }}
-          />
-        ) : null}
+              ) : (
+                <View style={s.gaugeEdit}>
+                  <Text style={s.gaugeMontant} numberOfLines={1}>
+                    {isolerPrix(formatEur(b.estimated || 0, lang), lang)}
+                  </Text>
+                  <TouchableOpacity
+                    activeOpacity={0.7}
+                    onPress={openBudget}
+                    style={[s.gaugeNoBudget, s.gaugeEdit, { marginLeft: 8 }]}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('week.budgetChange')}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  >
+                    <Text style={s.gaugeNoBudgetTxt} numberOfLines={1}>{t('week.noBudget')}</Text>
+                    <Ionicons name="pencil" size={12} color={T.muted} style={{ marginLeft: 4 }} />
+                  </TouchableOpacity>
+                </View>
+              )}
+            </View>
+            {target ? (
+              <>
+                <View style={s.track}>
+                  <View
+                    style={[
+                      s.fill,
+                      {
+                        width: `${Math.max(4, Math.round(ratio * 100))}%`,
+                        // dépassé : même orange d'alerte que le texte « au-dessus du budget », jamais vert
+                        backgroundColor: over ? ETATS.alerte.texte : MARCHE.accent,
+                      },
+                    ]}
+                  />
+                </View>
+                {over ? (
+                  <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
+                    {t('week.overBudget', { amount: formatEur(b.estimated - target, lang) })}
+                  </TexteEquilibre>
+                ) : null}
+                {over && b.unreachable && b.minimum > 0 ? (
+                  <TexteEquilibre style={[s.gaugeNote, { color: ETATS.alerte.texte }]}>
+                    {isolerPrix(
+                      b.cheaper
+                        ? t('week.warn.budget_unreachable_recompose', {
+                            minimum: formatEur(b.minimum, lang),
+                            action: t('week.regenerate'),
+                          })
+                        : t('week.warn.budget_unreachable', { minimum: formatEur(b.minimum, lang) }),
+                      lang
+                    )}
+                  </TexteEquilibre>
+                ) : null}
+              </>
+            ) : null}
+            {m.shopping && m.shopping.unpricedCount > 0 ? (
+              <TexteEquilibre style={s.gaugeFoot}>
+                {t('shop.unpriced', { count: m.shopping.unpricedCount })}
+              </TexteEquilibre>
+            ) : null}
+            {/* Fait maison (« Je le fais ») : la recette maison est de la semaine ; touchée, elle s'ouvre. */}
+            {m.shopping && Array.isArray(m.shopping.made)
+              ? m.shopping.made.map((x) => (
+                  <TouchableOpacity
+                    key={`fait-${x.key}`}
+                    activeOpacity={0.7}
+                    onPress={() => onOpenRecipe(x.recipeId)}
+                    style={s.eco}
+                    accessibilityRole="button"
+                  >
+                    <Ionicons
+                      name="restaurant-outline"
+                      size={16}
+                      color={T.brandDark}
+                      style={s.ecoIcon}
+                    />
+                    <Text style={s.ecoTitre} numberOfLines={1}>
+                      {t('faitMaison.ligne', { name: texts.recipeTitle(x.recipeId) })}
+                    </Text>
+                    <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.ecoInfo} />
+                  </TouchableOpacity>
+                ))
+              : null}
+            {/* Économie estimée : une ligne dans la même carte ; touchée, sa fenêtre donne le détail et la méthode. */}
+            {economie ? (
+              <TouchableOpacity
+                activeOpacity={0.7}
+                onPress={() => setEconomieInfo(true)}
+                style={s.eco}
+                accessibilityRole="button"
+                accessibilityLabel={`${t('economie.titre', { montant: formatEur(economie.economie, lang) })}. ${t('economie.infoTitre')}`}
+              >
+                <Ionicons name="leaf-outline" size={16} color={T.brandDark} style={s.ecoIcon} />
+                <Text style={s.ecoTitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+                  {isolerPrix(t('economie.titre', { montant: formatEur(economie.economie, lang) }), lang)}
+                </Text>
+                <Ionicons name="information-circle-outline" size={18} color={T.muted} style={s.ecoInfo} />
+              </TouchableOpacity>
+            ) : null}
+          </View>
+        </SectionAccueil>
       </ScrollView>
 
       <View style={s.bar}>
@@ -1685,17 +1884,24 @@ const s = creerStyles(() => ({
   // État vide (ouverture directe) : en-tête en haut, contenu centré verticalement dans la hauteur libre.
   vide: { flexGrow: 1 },
   videCentre: { flexGrow: 1, justifyContent: 'center', paddingVertical: 24 },
-  videQuestion: { fontSize: 20, fontWeight: '700', color: T.ink, lineHeight: 26, marginBottom: 12 },
+  // Cartes de l'accueil : rayon 20, sans bordure, ombre douce (mêmes cartes que l'accueil Muscu).
   videCarte: {
     backgroundColor: MARCHE.card,
-    borderRadius: RAYON.carte,
-    borderWidth: 1,
-    borderColor: T.border,
+    borderRadius: 20,
     padding: 16,
     marginBottom: 12,
     gap: 12,
+    ...OMBRE_CARTE,
   },
-  videCompte: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  herosCompte: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 16,
+    paddingVertical: 8,
+    borderRadius: 14,
+    backgroundColor: MARCHE.card,
+  },
   videBudget: { flexDirection: 'row', alignItems: 'center', gap: 0 },
   videBudgetTitre: { fontSize: 15, fontWeight: '700', color: T.ink, lineHeight: 20 },
   videBudgetSous: { fontSize: 13, color: T.muted, marginTop: 2 },
@@ -1711,14 +1917,12 @@ const s = creerStyles(() => ({
   promoTxt: { flex: 1, fontSize: 14, fontWeight: '600', color: T.brandDark, marginHorizontal: 12 },
   gauge: {
     backgroundColor: MARCHE.card,
-    borderRadius: RAYON.carte,
+    borderRadius: 20,
     paddingHorizontal: 16,
-    paddingVertical: 10,
-    marginTop: 8,
-    borderWidth: 1,
-    borderColor: T.border,
-    ...T.shadow,
+    paddingVertical: 12,
+    ...OMBRE_CARTE,
   },
+  tuiles: { marginTop: 12 },
   gaugeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 22 },
   gaugeLabelLigne: { flexShrink: 1, marginRight: 12 },
   gaugeMontant: { flexShrink: 0, fontSize: 17, fontWeight: '800', color: T.ink, fontVariant: ['tabular-nums'] },

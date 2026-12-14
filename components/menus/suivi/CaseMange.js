@@ -44,7 +44,15 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
   const on = !!suivi && repasMange(suivi, date, `menu:${meal.key}`, recipe.id);
   return (
     <TouchableOpacity
-      onPress={() => basculerRepasPlan(date, meal, recipe, title, side)}
+      onPress={() => {
+        // repas coché : petite vibration (module chargé à l'appel, la carte reste importable seule)
+        if (!on) {
+          try {
+            require('../../../lib/natif/haptique').leger();
+          } catch {}
+        }
+        basculerRepasPlan(date, meal, recipe, title, side);
+      }}
       style={[s.case, on && s.caseOn]}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: on }}
