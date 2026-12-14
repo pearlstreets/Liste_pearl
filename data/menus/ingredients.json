@@ -6284,7 +6284,7 @@
   "pack": {
    "qty": 24,
    "unit": "u",
-   "label": "boîte de 24 avec coquilles"
+   "label": "boîte de 24"
   },
   "pantry": true,
   "allergens": [
@@ -6309,7 +6309,7 @@
   "pack": {
    "qty": 1,
    "unit": "u",
-   "label": "pièce (environ 600 g)"
+   "label": "pièce"
   },
   "pantry": false,
   "allergens": [

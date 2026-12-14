@@ -15,7 +15,7 @@ module.exports = {
     },
   },
   escargots: {
-    fiche: { emoji: '🐌', aisle: 'epicerie', pricePerUnit: 0.35, pack: { qty: 24, unit: 'u', label: 'boîte de 24 avec coquilles' }, pantry: true, allergens: ['crustaces'] },
+    fiche: { emoji: '🐌', aisle: 'epicerie', pricePerUnit: 0.35, pack: { qty: 24, unit: 'u', label: 'boîte de 24' }, pantry: true, allergens: ['crustaces'] },
     noms: {
       fr: 'Escargots en conserve (avec coquilles)', en: 'Canned snails (with shells)', de: 'Weinbergschnecken aus der Dose (mit Häusern)',
       es: 'Caracoles en conserva (con conchas)', it: 'Lumache in scatola (con gusci)', pt: 'Caracóis em conserva (com conchas)',
@@ -31,7 +31,7 @@ module.exports = {
     },
   },
   homard: {
-    fiche: { emoji: '🦞', aisle: 'viandes-poissons', pricePerUnit: 22, pack: { qty: 1, unit: 'u', label: 'pièce (environ 600 g)' }, pantry: false, allergens: ['crustaces'] },
+    fiche: { emoji: '🦞', aisle: 'viandes-poissons', pricePerUnit: 22, pack: { qty: 1, unit: 'u', label: 'pièce' }, pantry: false, allergens: ['crustaces'] },
     noms: {
       fr: 'Homard', en: 'Lobster', de: 'Hummer', es: 'Bogavante', it: 'Astice', pt: 'Lavagante',
       nl: 'Kreeft', sv: 'Hummer', ru: 'Омар', zh: '龙虾', ja: 'オマール海老', ar: 'جراد البحر (لوبستر)', th: 'กุ้งมังกรล็อบสเตอร์',
