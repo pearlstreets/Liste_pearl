@@ -1,10 +1,11 @@
 // Montée en charge de la semaine (Muscu) : semaine de montée ou semaine allégée, séries par muscle (faites
 // contre la zone cible, même calcul et même ligne que Progrès > Cette semaine par muscle), proposition d'une
 // séance de plus, et petits textes réutilisés par les séances (étape suivante, consignes d'intensité).
-import React, { useMemo } from 'react';
-import { View, Text } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
-import { A, TYPE, Card, TextLink, ask } from './kit';
+import { A, TYPE, Card, TextLink, ask, MARCHE, MAX_FONT, useRangeeSens } from './kit';
 import { ESPACE } from '../../ui/marche';
 import { extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
 import { musclesDeLaSemaine } from '../../../lib/menus/muscuStats';
@@ -70,7 +71,57 @@ export function IntensityNotes({ ex, partner, lastSet }) {
   );
 }
 
-export default function MonteeCard() {
+/** Ratio d'avancement d'un muscle vers le bas de sa zone (tri « les moins avancés d'abord »). */
+const avancement = (v) => (v.min > 0 ? v.sets / v.min : v.sets > 0 ? 1 : 0);
+
+/** Ligne compacte de l'accueil : nom (38 %), barre 10 px avec les deux repères de la zone, « 3 / 8-14 ». */
+function LigneCompacte({ v, nom, t, fmt }) {
+  const rangee = useRangeeSens();
+  const echelle = Math.max(v.max * 1.25, v.sets, 1);
+  const pct = Math.min(1, v.sets / echelle);
+  const ok = v.zone === 'optimal';
+  const debut = rangee ? 'right' : 'start';
+  return (
+    <View
+      style={[s.cLigne, rangee]}
+      accessible
+      accessibilityLabel={`${nom}, ${t('muscu.pg_series', { count: v.sets, n: fmt(v.sets), defaultValue: '{{n}} séries' })}, ${t('muscu.pg_cible', { min: v.min, max: v.max, defaultValue: 'cible {{min}} à {{max}}' })}`}
+    >
+      <Text style={s.cNom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+        {nom}
+      </Text>
+      <View style={s.cPiste}>
+        <View style={s.cFond} />
+        <View
+          style={[
+            s.cBarre,
+            { [debut]: 0, width: `${pct * 100}%`, backgroundColor: ok ? MARCHE.accent : A.muted },
+          ]}
+        />
+        <View style={[s.cRepere, { [debut]: `${(v.min / echelle) * 100}%` }]} />
+        <View style={[s.cRepere, { [debut]: `${(v.max / echelle) * 100}%` }]} />
+      </View>
+      <View style={[s.cVal, rangee]}>
+        <Ionicons
+          name="checkmark-circle"
+          size={14}
+          color={A.greenText}
+          style={[s.cCoche, !ok && s.cCocheVide]}
+        />
+        <Text
+          style={[s.cValTxt, ok && { color: A.greenText }]}
+          numberOfLines={1}
+          maxFontSizeMultiplier={MAX_FONT}
+        >
+          {`${fmt(v.sets)} / ${v.min}-${v.max}`}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+export default function MonteeCard({ compact = false }) {
+  const [tous, setTous] = useState(false);
   const { t, fmt, plan, program, log, today, profile, patchProfile, regenerate, muscleName, lecture } =
     useMuscu();
   // Muscles prévus ou déjà travaillés cette semaine : même liste, même ordre que Progrès (musclesDeLaSemaine).
@@ -103,6 +154,48 @@ export default function MonteeCard() {
         },
       },
     ]);
+  if (compact) {
+    const visibles = tous
+      ? rows
+      : rows
+          .map((v, i) => ({ v, i }))
+          .sort((a, b) => avancement(a.v) - avancement(b.v) || a.i - b.i)
+          .slice(0, 3)
+          .map((x) => x.v);
+    return (
+      <Card style={s.cCarte}>
+        <Text style={s.cTitre} maxFontSizeMultiplier={MAX_FONT}>
+          {weekLabel(t, plan.state)}
+        </Text>
+        <Text style={s.cExplique} maxFontSizeMultiplier={MAX_FONT}>
+          {t('muscu.montee_explique')}
+        </Text>
+        {visibles.map((v) => (
+          <LigneCompacte key={v.muscle} v={v} nom={muscleName(v.muscle)} t={t} fmt={fmt} />
+        ))}
+        {rows.length > 3 ? (
+          <TouchableOpacity
+            onPress={() => setTous((x) => !x)}
+            style={s.cBascule}
+            accessibilityRole="button"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
+            <Text style={s.cBasculeTxt} maxFontSizeMultiplier={MAX_FONT}>
+              {tous ? t('muscu.v2_seeLess') : t('muscu.montee_voir_tous', { n: rows.length })}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+        {extra.suggest && !lecture ? (
+          <View style={s.extra}>
+            <TexteEquilibre style={TYPE.small}>
+              {t('muscu.prog_extraText', { n: extra.days })}
+            </TexteEquilibre>
+            <TextLink label={t('muscu.prog_extraYes')} onPress={addSession} style={s.link} />
+          </View>
+        ) : null}
+      </Card>
+    );
+  }
   return (
     <Card style={s.card}>
       <Text style={s.week}>{weekLabel(t, plan.state)}</Text>
@@ -131,4 +224,45 @@ const s = creerStyles(() => ({
   head: { marginTop: ESPACE.m, marginBottom: ESPACE.s },
   extra: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: A.line },
   link: { alignSelf: 'flex-start' },
+  cCarte: { padding: 16, borderRadius: 20, borderWidth: 0 },
+  cTitre: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: A.ink },
+  cExplique: {
+    fontSize: 15,
+    lineHeight: 21,
+    fontWeight: '400',
+    color: A.muted,
+    marginTop: 4,
+    marginBottom: ESPACE.m,
+  },
+  cLigne: { flexDirection: 'row', alignItems: 'center', minHeight: 40 },
+  cNom: { width: '38%', paddingRight: ESPACE.s, fontSize: 15, lineHeight: 18, color: A.ink },
+  cPiste: { flex: 1, height: 14, justifyContent: 'center' },
+  cFond: { height: 10, borderRadius: 5, backgroundColor: A.line },
+  cBarre: { position: 'absolute', top: 2, height: 10, borderRadius: 5 },
+  cRepere: {
+    position: 'absolute',
+    top: 0,
+    width: 2,
+    height: 14,
+    marginLeft: -1,
+    borderRadius: 1,
+    backgroundColor: A.ink,
+  },
+  cVal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: 96,
+    justifyContent: 'flex-end',
+    paddingLeft: ESPACE.s,
+  },
+  cCoche: { marginRight: 3 },
+  cCocheVide: { opacity: 0 },
+  cValTxt: { fontSize: 13, fontWeight: '700', color: A.ink, fontVariant: ['tabular-nums'] },
+  cBascule: {
+    alignSelf: 'flex-start',
+    minHeight: 44,
+    justifyContent: 'center',
+    marginTop: ESPACE.xs,
+  },
+  cBasculeTxt: { fontSize: 15, fontWeight: '700', color: A.greenText },
 }));
