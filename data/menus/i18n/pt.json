@@ -6514,6 +6514,274 @@
         "Verter o chocolate num tacho de fondue sobre um pequeno réchaud em lume muito brando para o manter derretido.",
         "Cada um espeta a fruta e os biscoitos com um garfo de fondue e mergulha-os no chocolate quente."
       ]
+    },
+    "celeri-remoulade": {
+      "title": "Aipo-rábano em molho rémoulade",
+      "steps": [
+        "Descascar o aipo-rábano, cortá-lo em quartos e ralá-lo no lado fino do ralador ou cortá-lo em juliana fina.",
+        "Regá-lo logo com o sumo de meio limão para não escurecer, salgar ligeiramente e misturar.",
+        "Misturar a maionese com a mostarda e envolvê-la no aipo. Temperar com pimenta.",
+        "Tapar e deixar repousar 30 minutos no frigorífico para o aipo amolecer. Polvilhar com salsa picada na hora de servir."
+      ]
+    },
+    "oeuf-mayonnaise": {
+      "title": "Ovos com maionese",
+      "steps": [
+        "Mergulhar com cuidado os ovos num tacho com água a ferver e cozê-los 10 minutos.",
+        "Arrefecê-los em água gelada, descascá-los e cortá-los ao meio no sentido do comprimento.",
+        "Dispor algumas folhas de alface em cada prato e colocar por cima 4 metades de ovo com o lado cortado para baixo. Salgar ligeiramente.",
+        "Cobrir cada metade com maionese, polvilhar com uma pitada de colorau e espalhar cebolinho picado."
+      ]
+    },
+    "terrine-de-legumes": {
+      "title": "Terrina de legumes",
+      "steps": [
+        "Pré-aquecer o forno a 160 °C. Descascar as cenouras e cortá-las em palitos, cortar a curgete em palitos com a casca e aparar o feijão-verde.",
+        "Cozer cada legume separadamente em água a ferver com sal: cenouras 8 minutos, feijão-verde 6 minutos, curgete e ervilhas 3 minutos. Escorrer e secar num pano.",
+        "Bater os ovos com as natas, o queijo fresco de cabra, o cebolinho picado, o sal, a pimenta e a noz-moscada.",
+        "Untar com manteiga uma forma de bolo inglês e dispor os legumes em camadas de cores alternadas, deitando um pouco da mistura entre cada camada, e depois o resto.",
+        "Cozer 1 hora em banho-maria, até a lâmina de uma faca sair seca.",
+        "Deixar arrefecer e refrigerar pelo menos 4 horas. Desenformar e cortar em fatias com uma faca bem afiada."
+      ]
+    },
+    "tartare-de-saumon": {
+      "title": "Tártaro de salmão com abacate",
+      "steps": [
+        "Retirar a pele e as espinhas ao salmão, muito fresco e próprio para consumo cru, e cortá-lo à faca em cubinhos de 5 mm.",
+        "Picar finamente a chalota, o endro e o cebolinho. Cortar o abacate em cubinhos e regá-lo com o sumo de uma lima.",
+        "Misturar o salmão com a chalota, as ervas, o azeite, o sumo da segunda lima, o sal e a pimenta.",
+        "Com um aro, montar uma camada de abacate e por cima o tártaro de salmão. Reservar 10 minutos no frigorífico e servir bem frio."
+      ]
+    },
+    "crostini-tomate-chevre-basilic": {
+      "title": "Crostini de tomate, queijo fresco de cabra e manjericão",
+      "steps": [
+        "Pré-aquecer o forno a 200 °C. Cortar a baguete na diagonal em fatias de 1 cm, pincelá-las com azeite e tostá-las 6 minutos no forno.",
+        "Esfregar cada fatia ainda quente com o dente de alho cortado ao meio.",
+        "Cortar os tomates em cubinhos, escorrê-los e temperá-los com sal, pimenta, um fio de azeite e manjericão picado.",
+        "Barrar cada crostino com queijo fresco de cabra, cobrir com o tomate e servir de imediato."
+      ]
+    },
+    "assiette-antipasti": {
+      "title": "Prato de antipasti",
+      "steps": [
+        "Pré-aquecer o forno a 220 °C. Cortar a beringela e a curgete no sentido do comprimento em fatias de 5 mm e os pimentos em tiras.",
+        "Espalhar os legumes em dois tabuleiros, pincelá-los com 4 colheres de sopa de azeite, salgar e assar 25 minutos, virando a meio.",
+        "Colocar os legumes quentes num prato com o alho laminado, o resto do azeite, a pimenta e o manjericão picado. Deixar amornar.",
+        "Dispor numa travessa grande os legumes grelhados, o presunto, a mozzarella em pedaços, as azeitonas, os corações de alcachofra e os tomates secos. Servir com pão."
+      ]
+    },
+    "melon-jambon-cru": {
+      "title": "Melão com presunto",
+      "steps": [
+        "Escolher melões bem perfumados e pesados. Cortá-los ao meio, retirar as sementes com uma colher e cortar cada metade em 4 fatias.",
+        "Retirar a casca de cada fatia com uma faca, seguindo a curva do fruto.",
+        "Dispor as fatias de melão nos pratos e colocar por cima as fatias de presunto.",
+        "Regar com um fio fino de azeite, moer um pouco de pimenta, espalhar manjericão e servir bem fresco."
+      ]
+    },
+    "vichyssoise": {
+      "title": "Vichyssoise (creme frio de alho-francês)",
+      "steps": [
+        "Usar só a parte branca e a verde tenra do alho-francês, lavá-lo bem e cortá-lo às rodelas. Descascar e picar a cebola, descascar as batatas e cortá-las em cubos.",
+        "Derreter a manteiga num tacho e alourar o alho-francês e a cebola 10 minutos em lume brando, sem ganharem cor.",
+        "Juntar as batatas, cobrir com 1 litro de água, esfarelar o cubo de caldo e cozer 25 minutos em lume brando.",
+        "Triturar muito bem, juntar as natas, temperar com sal e pimenta e refrigerar pelo menos 3 horas.",
+        "Servir bem frio em tigelas, polvilhado com cebolinho picado."
+      ]
+    },
+    "bisque-de-homard": {
+      "title": "Bisque de lavagante",
+      "steps": [
+        "Mergulhar os lavagantes 3 minutos num tacho grande de água a ferver com sal e escorrê-los. Descascar caudas e pinças, guardar a carne no frigorífico e partir as carapaças e as cabeças.",
+        "Descascar e cortar em cubinhos a cenoura, a cebola, a chalota e o alho. Cortar os tomates em pedaços.",
+        "Aquecer o azeite e a manteiga num tacho, alourar as carapaças 5 minutos em lume forte, juntar os legumes em cubos e cozinhar mais 5 minutos.",
+        "Deitar o conhaque e flamejá-lo fora do lume, e depois juntar o vinho branco, os tomates, o concentrado de tomate, o tomilho, o louro, o piment d'Espelette e o arroz. Cobrir com 1,2 litros de água, salgar e cozer 35 minutos em lume brando.",
+        "Retirar o louro, triturar tudo e coar por um passador fino pressionando bem. Juntar as natas e aquecer sem ferver.",
+        "Cortar a carne de lavagante em pedaços, distribuí-la por pratos fundos e deitar por cima a bisque bem quente."
+      ]
+    },
+    "fondue-savoyarde": {
+      "title": "Fondue saboiana",
+      "steps": [
+        "Cortar a baguete em cubos deixando côdea em cada pedaço e deixá-los secar um pouco ao ar.",
+        "Retirar a casca dos queijos e ralá-los ou cortá-los em lâminas finas.",
+        "Esfregar o interior do tacho de fondue com o dente de alho cortado ao meio, deitar o vinho branco e aquecê-lo até fervilhar.",
+        "Juntar os queijos aos punhados em lume médio, mexendo sempre em forma de oito com uma colher de pau, até a fondue ficar lisa, cerca de 10 minutos.",
+        "Dissolver a maisena numa colher de água fria e incorporá-la para ligar a fondue, e depois juntar a noz-moscada e a pimenta.",
+        "Colocar o tacho no fogareiro à mesa e mergulhar os cubos de pão espetados nos garfos de fondue, mexendo a cada vez."
+      ]
+    },
+    "magret-canard-a-l-orange": {
+      "title": "Pato com laranja",
+      "steps": [
+        "Tirar a casca de uma laranja em tiras finas e escaldá-la 1 minuto em água a ferver. Descascar as 3 laranjas em vivo e tirar os gomos.",
+        "Golpear em losango a pele dos magrets sem cortar a carne. Num tacho, levar o açúcar a seco até um caramelo claro, deglaçar com o vinagre, juntar o sumo de laranja e o cubo de caldo esfarelado em 100 ml de água e reduzir a metade.",
+        "Colocar os magrets com a pele para baixo numa frigideira fria e cozinhá-los 8 minutos em lume médio retirando a gordura aos poucos, depois virá-los e cozinhar 4 minutos do lado da carne. Temperar com sal e pimenta.",
+        "Deixar repousar os magrets 5 minutos tapados com papel de alumínio. Entretanto ligar o molho com a maisena dissolvida em pouca água e juntar a casca, os gomos e a manteiga.",
+        "Fatiar os magrets, regar com o molho de laranja e servir de imediato."
+      ]
+    },
+    "confit-de-canard-maison": {
+      "title": "Confit de pato caseiro",
+      "steps": [
+        "Esfregar as 4 coxas de pato com o sal, a pimenta e o tomilho, colocá-las num prato com o louro, tapar e deixar no frigorífico 12 horas.",
+        "Pré-aquecer o forno a 120 °C. Passar rapidamente as coxas por água fria e secá-las bem. Derreter a gordura de pato num tacho.",
+        "Mergulhar as coxas e os dentes de alho com casca na gordura: devem ficar totalmente cobertos. Tapar e cozinhar 3 horas no forno, até a carne se soltar do osso.",
+        "Retirar as coxas. Cortar as batatas às rodelas e saltear 20 minutos em 3 colheres de gordura do confit com o alho confitado esmagado. Salgar.",
+        "Alourar as coxas do lado da pele 5 minutos numa frigideira quente para a pele ficar estaladiça. Servir com as batatas polvilhadas com salsa.",
+        "Para guardar coxas, colocá-las num frasco cobertas de gordura coada: conservam-se uma semana no frigorífico."
+      ]
+    },
+    "steak-tartare": {
+      "title": "Bife tártaro",
+      "steps": [
+        "Escolher carne muito fresca, comprada no próprio dia. Retirar os nervos à alcatra e picá-la finamente à faca, sem a transformar em puré. Guardar no frio.",
+        "Picar finamente a chalota, as alcaparras, os pepinos de conserva e a salsa.",
+        "Mesmo antes de servir, misturar a carne com a mostarda, o ketchup, o molho inglês, o azeite, o sal, a pimenta e os condimentos picados.",
+        "Formar 4 discos nos pratos, fazer uma pequena cova no centro e colocar uma gema de ovo crua. Servir de imediato, com salada verde ou batatas fritas."
+      ]
+    },
+    "entrecote-bordelaise": {
+      "title": "Entrecôte à bordalesa",
+      "steps": [
+        "Tirar os 2 entrecôtes do frigorífico 30 minutos antes de cozinhar. Picar finamente as chalotas.",
+        "Derreter 10 g de manteiga num tacho, alourar as chalotas 2 minutos, deitar o vinho tinto, juntar o tomilho, o louro e o cubo de caldo esfarelado e reduzir 15 minutos em lume médio até ficarem cerca de 100 ml.",
+        "Aquecer o óleo numa frigideira em lume forte e selar os entrecôtes 3 minutos de cada lado para ficarem mal passados. Temperar com sal e pimenta.",
+        "Deixar a carne repousar 5 minutos numa tábua. Entretanto retirar o louro do molho e incorporar fora do lume o resto da manteiga aos pedacinhos, batendo.",
+        "Fatiar os entrecôtes, regar com o molho bordalês e servir com batatas fritas ou salteadas."
+      ]
+    },
+    "moules-marinieres": {
+      "title": "Mexilhões à marinheira",
+      "steps": [
+        "Raspar e lavar os mexilhões em água fria, retirar as barbas e deitar fora os partidos ou os que ficam abertos quando se lhes bate.",
+        "Picar as chalotas e o alho. Numa panela grande, derreter a manteiga e alourar as chalotas e o alho 2 minutos, deitar o vinho branco e juntar o tomilho, o louro e a pimenta.",
+        "Levar a ferver, juntar os mexilhões, tapar e cozinhar 5 a 6 minutos em lume forte, sacudindo a panela várias vezes, até todos abrirem.",
+        "Deitar fora os mexilhões que ficarem fechados, polvilhar com salsa picada, misturar e servir de imediato com o caldo e pão ou batatas fritas."
+      ]
+    },
+    "grand-aioli": {
+      "title": "Grande aïoli provençal",
+      "steps": [
+        "Preparar o aïoli: pisar os dentes de alho sem o germe com uma pitada de sal, juntar 1 gema e bater vertendo o azeite gota a gota e depois em fio, sem parar de bater. Juntar o sumo de meio limão e guardar no frio.",
+        "Descascar as batatas e as cenouras, cortar as cenouras em pedaços, aparar o feijão-verde e separar a couve-flor em raminhos.",
+        "Cozer as batatas e as cenouras 25 minutos em água com sal, juntando o feijão-verde e a couve-flor nos últimos 10 minutos.",
+        "Cozer os 4 ovos restantes 10 minutos em água a ferver, arrefecê-los e descascá-los.",
+        "Levar 1,5 litros de água com sal a fervilhar com o louro e o tomilho, escalfar o bacalhau fresco 8 minutos sem ferver e escorrê-lo.",
+        "Dispor o peixe, os legumes e os ovos cortados ao meio numa travessa grande e servir morno com o aïoli à parte."
+      ]
+    },
+    "rognons-de-veau-a-la-moutarde": {
+      "title": "Rins de vitela com mostarda",
+      "steps": [
+        "Cozer o arroz 18 minutos em água com sal. Entretanto, retirar a gordura e os nervos brancos dos rins e cortá-los em pedaços pequenos.",
+        "Picar as chalotas e a salsa.",
+        "Aquecer a manteiga numa frigideira em lume forte e saltear os rins 3 a 4 minutos mexendo, temperar com sal e pimenta e escorrê-los num passador para eliminar o suco amargo.",
+        "Na mesma frigideira, alourar as chalotas 1 minuto, deglaçar com o vinho branco, juntar as natas e a mostarda e reduzir 3 minutos. Voltar a pôr os rins 1 minuto para aquecer sem ferver, polvilhar com salsa e servir com o arroz."
+      ]
+    },
+    "lotte-a-l-armoricaine": {
+      "title": "Tamboril à armoricana",
+      "steps": [
+        "Cozer o arroz 18 minutos em água com sal. Cortar o tamboril em medalhões grossos e temperar com sal e pimenta.",
+        "Picar as chalotas e o alho, pelar e cortar os tomates em cubos.",
+        "Aquecer o azeite e a manteiga numa frigideira funda e alourar os medalhões 2 minutos de cada lado. Deitar o conhaque, flamejar fora do lume mantendo distância e retirar o peixe.",
+        "Refogar as chalotas e o alho 2 minutos, juntar os tomates, o concentrado, o vinho branco e o piment d'Espelette e deixar cozinhar 10 minutos em lume brando. Voltar a pôr o tamboril e cozinhar mais 5 minutos tapado.",
+        "Polvilhar com estragão picado e servir com o arroz."
+      ]
+    },
+    "thon-a-la-basquaise": {
+      "title": "Atum à basca",
+      "steps": [
+        "Retirar as sementes aos pimentos e cortá-los em tiras, cortar a cebola em meias-luas, picar o alho, pelar e cortar os tomates em cubos.",
+        "Refogar a cebola e os pimentos 10 minutos em 3 colheres de azeite, juntar o alho, os tomates, o tomilho, o louro e o piment d'Espelette, temperar com sal e cozinhar 15 minutos tapado. Cozer o arroz entretanto.",
+        "Temperar os bifes de atum com sal e selá-los 1 a 2 minutos de cada lado numa frigideira muito quente com o resto do azeite.",
+        "Colocar o atum sobre a piperade, tapar e cozinhar 8 a 10 minutos em lume brando. Servir com o arroz."
+      ]
+    },
+    "pommes-duchesse": {
+      "title": "Batatas duquesa",
+      "steps": [
+        "Descascar as batatas, cortá-las em pedaços e cozê-las 25 minutos em água com sal, escorrer bem e deixá-las secar 2 minutos ao lume no tacho.",
+        "Pré-aquecer o forno a 200 °C. Passar as batatas pelo passe-vite, juntar a manteiga, 2 gemas, a noz-moscada, o sal e a pimenta e misturar até obter um puré liso e firme.",
+        "Colocar o puré num saco de pasteleiro com bico estrelado e formar rosetas num tabuleiro forrado com papel vegetal.",
+        "Bater o último ovo, pincelar delicadamente as rosetas e levar ao forno 15 minutos, até ficarem bem douradas. Servir a acompanhar um assado."
+      ]
+    },
+    "pommes-dauphines": {
+      "title": "Batatas delfinas",
+      "steps": [
+        "Descascar as batatas, cozê-las 25 minutos em água com sal, escorrer bem e passá-las pelo passe-vite para obter um puré seco.",
+        "Preparar uma massa choux: levar a ferver 125 ml de água com a manteiga e uma pitada de sal, deitar a farinha de uma vez fora do lume, mexer e secar 1 minuto ao lume. Incorporar os ovos um a um, batendo bem.",
+        "Misturar o puré com a massa choux e juntar a noz-moscada e a pimenta.",
+        "Aquecer o óleo a 170 °C num tacho grande. Formar pequenas bolas de massa com duas colheres e fritá-las aos poucos 3 minutos, até ficarem fofas e douradas. Escorrer em papel absorvente e servir de imediato."
+      ]
+    },
+    "pommes-anna": {
+      "title": "Batatas Anna",
+      "steps": [
+        "Pré-aquecer o forno a 200 °C. Derreter a manteiga. Descascar as batatas e cortá-las em rodelas muito finas, sem as lavar.",
+        "Pincelar com manteiga uma forma redonda de ir ao forno ou uma frigideira de ferro fundido.",
+        "Dispor as rodelas em círculos sobrepostos, camada a camada, regando cada camada com manteiga derretida e temperando com sal, pimenta e uma pitada de tomilho. Calcar bem com as costas de uma espátula.",
+        "Cobrir com papel vegetal e levar ao forno 50 minutos, retirando o papel nos últimos 20 minutos, até a superfície estar dourada e a ponta de uma faca entrar sem resistência.",
+        "Deixar repousar 5 minutos, desenformar o bolo de batata para um prato e cortar em fatias."
+      ]
+    },
+    "carottes-vichy": {
+      "title": "Cenouras Vichy",
+      "steps": [
+        "Descascar as cenouras e cortá-las em rodelas regulares de cerca de 3 mm.",
+        "Colocá-las numa frigideira funda com a manteiga, o açúcar e o sal, cobrir apenas com água, tapar deixando uma fresta e cozinhar 25 minutos em lume médio, até a água evaporar por completo.",
+        "Envolver as cenouras 1 a 2 minutos na manteiga restante para as glacear bem.",
+        "Polvilhar com salsa picada e servir a acompanhar carne ou peixe."
+      ]
+    },
+    "champignons-persilles": {
+      "title": "Cogumelos com alho e salsa",
+      "steps": [
+        "Limpar os cogumelos com um pano húmido, cortar a ponta terrosa dos pés e laminá-los ou cortá-los em quartos. Picar finamente o alho e a salsa.",
+        "Aquecer o azeite e a manteiga numa frigideira grande em lume forte, juntar os cogumelos sem os amontoar e saltear 8 a 10 minutos, até a água evaporar e ficarem dourados.",
+        "Juntar o alho e a salsa, temperar com sal e pimenta e saltear mais 1 minuto.",
+        "Servir de imediato a acompanhar carne grelhada ou uma omelete."
+      ]
+    },
+    "potatoes-au-four": {
+      "title": "Batatas em gomos caseiras no forno",
+      "steps": [
+        "Pré-aquecer o forno a 210 °C. Lavar bem as batatas sem as descascar e cortá-las em gomos no sentido do comprimento.",
+        "Numa taça grande, misturar o azeite, o colorau, as ervas, o alho esmagado, o sal e a pimenta, juntar os gomos e envolvê-los bem.",
+        "Espalhá-los numa só camada, com a casca para baixo, num tabuleiro forrado com papel vegetal e levar ao forno 35 minutos, virando a meio, até ficarem dourados e estaladiços.",
+        "Servir quente, com um molho de queijo fresco ou ketchup."
+      ]
+    },
+    "escargots-de-bourgogne": {
+      "title": "Caracóis à moda da Borgonha",
+      "steps": [
+        "Tirar a manteiga com antecedência para ficar bem mole. Escorrer e passar os caracóis por água.",
+        "Picar muito finamente o alho, a chalota e a salsa e misturá-los com a manteiga amolecida, o sal e a pimenta para obter a manteiga de caracol.",
+        "Pré-aquecer o forno a 220 °C. Colocar um caracol em cada concha vazia ou cavidade de um prato para caracóis e fechar bem com uma noz de manteiga de caracol.",
+        "Levar ao forno 10 minutos, até a manteiga borbulhar. Servir a escaldar com pão."
+      ]
+    },
+    "salade-piemontaise": {
+      "title": "Salada piemontesa",
+      "steps": [
+        "Cozer as batatas com casca 25 minutos em água com sal, deixá-las amornar, descascá-las e cortá-las em cubos.",
+        "Cozer os ovos 10 minutos em água a ferver, arrefecê-los em água fria, descascá-los e cortá-los em pedaços.",
+        "Cortar os tomates em cubos, o fiambre em quadradinhos e os pepinos de conserva em rodelas. Picar o cebolinho.",
+        "Misturar a maionese e a mostarda, juntar todos os ingredientes, temperar com sal e pimenta e envolver delicadamente. Guardar no frio pelo menos 30 minutos antes de servir."
+      ]
+    },
+    "saumon-a-l-oseille": {
+      "title": "Salmão com molho de azedas",
+      "steps": [
+        "Cozer o arroz 18 minutos em água com sal. Lavar as azedas, retirar os pés e cortá-las em tiras finas. Picar a chalota.",
+        "Cortar o salmão em 4 lombos ou escalopes e temperar com sal e pimenta.",
+        "Alourar a chalota na manteiga 2 minutos, deitar o vinho branco e o caldo de peixe e reduzir para metade, cerca de 6 minutos. Juntar as natas e reduzir até o molho napar a colher.",
+        "Juntar as azedas fora do lume, desfazem-se em poucos segundos. Cozinhar o salmão 2 a 3 minutos de cada lado numa frigideira quente, primeiro do lado da pele, para ficar nacarado no centro.",
+        "Cobrir os pratos com o molho de azedas, pousar o salmão por cima e servir com o arroz."
+      ]
     }
   },
   "ingredients": {
@@ -7020,6 +7288,14 @@
     "sirop-glucose": "Xarope de glucose",
     "pain-azyme": "Folha de obreia",
     "pate-amande": "Maçapão",
-    "pate-levee-feuilletee": "Massa folhada levedada (massa de croissant)"
+    "pate-levee-feuilletee": "Massa folhada levedada (massa de croissant)",
+    "cognac": "Conhaque",
+    "entrecote": "Entrecosto de vaca",
+    "escargots": "Caracóis em conserva (com conchas)",
+    "graisse-canard": "Gordura de pato",
+    "homard": "Lavagante",
+    "lotte": "Tamboril (cauda)",
+    "oseille": "Azeda",
+    "rognons-veau": "Rins de vitela"
   }
 }

@@ -6514,6 +6514,274 @@
         "Die Schokolade in einen Fonduetopf über einem kleinen Rechaud bei sehr schwacher Hitze gießen, damit sie flüssig bleibt.",
         "Jeder spießt Obst und Biskuits auf eine Fonduegabel und taucht sie in die warme Schokolade."
       ]
+    },
+    "celeri-remoulade": {
+      "title": "Selleriesalat Rémoulade",
+      "steps": [
+        "Den Knollensellerie schälen, vierteln und auf der feinen Seite der Reibe raspeln oder in feine Streifen schneiden.",
+        "Sofort mit dem Saft der halben Zitrone beträufeln, damit er nicht braun wird, leicht salzen und mischen.",
+        "Die Mayonnaise mit dem Senf verrühren und unter den Sellerie mischen. Mit Pfeffer würzen.",
+        "Abdecken und 30 Minuten kühl ziehen lassen, damit der Sellerie weicher wird. Vor dem Servieren mit gehackter Petersilie bestreuen."
+      ]
+    },
+    "oeuf-mayonnaise": {
+      "title": "Eier mit Mayonnaise",
+      "steps": [
+        "Die Eier vorsichtig in einen Topf mit kochendem Wasser legen und 10 Minuten kochen.",
+        "In Eiswasser abkühlen, dann schälen und der Länge nach halbieren.",
+        "Einige Salatblätter auf jeden Teller legen und je 4 Eihälften mit der Schnittfläche nach unten daraufsetzen. Leicht salzen.",
+        "Jede Eihälfte mit Mayonnaise überziehen, mit einer Prise Paprika bestäuben und mit geschnittenem Schnittlauch bestreuen."
+      ]
+    },
+    "terrine-de-legumes": {
+      "title": "Gemüseterrine",
+      "steps": [
+        "Den Ofen auf 160 °C vorheizen. Die Karotten schälen und in Stifte schneiden, die Zucchini mit Schale in Stifte schneiden und die grünen Bohnen putzen.",
+        "Jedes Gemüse getrennt in kochendem Salzwasser garen: Karotten 8 Minuten, Bohnen 6 Minuten, Zucchini und Erbsen 3 Minuten. Abgießen und auf einem Tuch trocknen.",
+        "Die Eier mit der Sahne, dem Ziegenfrischkäse, dem geschnittenen Schnittlauch, Salz, Pfeffer und Muskat verquirlen.",
+        "Eine Kastenform buttern und das Gemüse in farblich abwechselnden Schichten einlegen, dabei zwischen jede Schicht etwas Eiermasse gießen, dann den Rest darübergießen.",
+        "1 Stunde im Wasserbad garen, bis eine Messerklinge trocken herauskommt.",
+        "Abkühlen lassen und mindestens 4 Stunden kühlen. Stürzen und mit einem sehr scharfen Messer in Scheiben schneiden."
+      ]
+    },
+    "tartare-de-saumon": {
+      "title": "Lachstatar mit Avocado",
+      "steps": [
+        "Haut und Gräten von dem sehr frischen Lachs in Rohverzehrqualität entfernen und ihn mit dem Messer in kleine Würfel von 5 mm schneiden.",
+        "Die Schalotte, den Dill und den Schnittlauch fein hacken. Die Avocado würfeln und mit dem Saft einer Limette beträufeln.",
+        "Den Lachs mit der Schalotte, den Kräutern, dem Olivenöl, dem Saft der zweiten Limette, Salz und Pfeffer vermischen.",
+        "In einem Ring zuerst eine Schicht Avocado und darauf das Lachstatar anrichten. 10 Minuten kühlen und sehr kalt servieren."
+      ]
+    },
+    "crostini-tomate-chevre-basilic": {
+      "title": "Crostini mit Tomate, Ziegenfrischkäse und Basilikum",
+      "steps": [
+        "Den Ofen auf 200 °C vorheizen. Die Baguette schräg in 1 cm dicke Scheiben schneiden, mit Olivenöl bestreichen und 6 Minuten im Ofen rösten.",
+        "Jede Scheibe noch warm mit der halbierten Knoblauchzehe einreiben.",
+        "Die Tomaten klein würfeln, abtropfen lassen und mit Salz, Pfeffer, etwas Olivenöl und geschnittenem Basilikum würzen.",
+        "Jedes Crostino mit Ziegenfrischkäse bestreichen, mit den Tomaten belegen und sofort servieren."
+      ]
+    },
+    "assiette-antipasti": {
+      "title": "Antipasti-Teller",
+      "steps": [
+        "Den Ofen auf 220 °C vorheizen. Aubergine und Zucchini der Länge nach in 5 mm dicke Scheiben, die Paprika in Streifen schneiden.",
+        "Das Gemüse auf zwei Bleche verteilen, mit 4 Esslöffeln Olivenöl bestreichen, salzen und 25 Minuten rösten, dabei nach der Hälfte der Zeit wenden.",
+        "Das heiße Gemüse mit dem in Scheiben geschnittenen Knoblauch, dem restlichen Öl, Pfeffer und geschnittenem Basilikum in eine Form geben. Etwas abkühlen lassen.",
+        "Gegrilltes Gemüse, Rohschinken, zerzupften Mozzarella, Oliven, Artischockenherzen und getrocknete Tomaten auf einer großen Platte anrichten. Mit Brot servieren."
+      ]
+    },
+    "melon-jambon-cru": {
+      "title": "Melone mit Rohschinken",
+      "steps": [
+        "Gut duftende, schwere Melonen wählen. Halbieren, die Kerne mit einem Löffel entfernen und jede Hälfte in 4 Spalten schneiden.",
+        "Die Schale jeder Spalte mit einem Messer entlang der Rundung der Frucht abschneiden.",
+        "Die Melonenspalten auf die Teller legen und die Rohschinkenscheiben darüber drapieren.",
+        "Mit einem dünnen Faden Olivenöl beträufeln, frisch pfeffern, mit Basilikum bestreuen und gut gekühlt servieren."
+      ]
+    },
+    "vichyssoise": {
+      "title": "Vichyssoise (kalte Lauchsuppe)",
+      "steps": [
+        "Vom Lauch nur das Weiße und das zarte Grüne verwenden, gründlich waschen und in Ringe schneiden. Die Zwiebel schälen und schneiden, die Kartoffeln schälen und würfeln.",
+        "Die Butter in einem Topf schmelzen und Lauch und Zwiebel 10 Minuten bei schwacher Hitze glasig dünsten, ohne Farbe nehmen zu lassen.",
+        "Die Kartoffeln zugeben, mit 1 Liter Wasser bedecken, den Brühwürfel hineinbröseln und 25 Minuten leise köcheln lassen.",
+        "Sehr fein pürieren, die Sahne zugeben, salzen, pfeffern und mindestens 3 Stunden kühlen.",
+        "Sehr kalt in Schalen servieren und mit geschnittenem Schnittlauch bestreuen."
+      ]
+    },
+    "bisque-de-homard": {
+      "title": "Hummerbisque",
+      "steps": [
+        "Die Hummer 3 Minuten in einen großen Topf mit kochendem Salzwasser geben und abtropfen lassen. Schwänze und Scheren auslösen, das Fleisch kühl stellen und Panzer und Köpfe zerkleinern.",
+        "Karotte, Zwiebel, Schalotte und Knoblauch schälen und klein würfeln. Die Tomaten in Stücke schneiden.",
+        "Öl und Butter in einem Bräter erhitzen, die Panzer 5 Minuten bei starker Hitze anrösten, das gewürfelte Gemüse zugeben und weitere 5 Minuten garen.",
+        "Den Cognac zugießen und abseits der Hitze flambieren, dann Weißwein, Tomaten, Tomatenmark, Thymian, Lorbeer, Espelette-Pfeffer und Reis zugeben. Mit 1,2 Liter Wasser bedecken, salzen und 35 Minuten leise köcheln lassen.",
+        "Das Lorbeerblatt entfernen, alles pürieren und durch ein feines Sieb streichen, dabei gut ausdrücken. Die Sahne zugeben und erhitzen, ohne zu kochen.",
+        "Das Hummerfleisch in Stücke schneiden, auf tiefe Teller verteilen und die heiße Bisque darübergießen."
+      ]
+    },
+    "fondue-savoyarde": {
+      "title": "Savoyer Käsefondue",
+      "steps": [
+        "Die Baguette in Würfel schneiden, dabei an jedem Stück etwas Kruste lassen, und an der Luft etwas antrocknen lassen.",
+        "Die Rinde von den Käsen entfernen und sie reiben oder in dünne Scheiben schneiden.",
+        "Das Innere des Caquelons mit der halbierten Knoblauchzehe einreiben, den Weißwein hineingießen und erhitzen, bis er leicht köchelt.",
+        "Die Käse bei mittlerer Hitze handvollweise zugeben und mit einem Holzlöffel ständig in Achterform rühren, bis das Fondue glatt ist, etwa 10 Minuten.",
+        "Die Speisestärke mit einem Löffel kaltem Wasser anrühren, einrühren, um das Fondue zu binden, dann Muskat und Pfeffer zugeben.",
+        "Das Caquelon auf das Rechaud am Tisch stellen und die auf Fonduegabeln gespießten Brotwürfel eintauchen, dabei jedes Mal umrühren."
+      ]
+    },
+    "magret-canard-a-l-orange": {
+      "title": "Ente à l'orange",
+      "steps": [
+        "Die Schale einer Orange in feinen Streifen abziehen und 1 Minute in kochendem Wasser blanchieren. Die 3 Orangen bis aufs Fruchtfleisch schälen und die Filets herausschneiden.",
+        "Die Haut der Entenbrüste rautenförmig einschneiden, ohne das Fleisch zu verletzen. In einem Topf den Zucker trocken hell karamellisieren, mit dem Essig ablöschen, Orangensaft und den in 100 ml Wasser zerbröselten Brühwürfel zugeben und auf die Hälfte einkochen.",
+        "Die Entenbrüste mit der Hautseite in eine kalte Pfanne legen und 8 Minuten bei mittlerer Hitze braten, dabei das Fett nach und nach abschöpfen, dann wenden und 4 Minuten auf der Fleischseite braten. Salzen und pfeffern.",
+        "Die Entenbrüste 5 Minuten unter Alufolie ruhen lassen. Inzwischen die Sauce mit der in wenig Wasser angerührten Speisestärke binden, Schale, Filets und Butter zugeben.",
+        "Die Entenbrüste in Scheiben schneiden, mit der Orangensauce überziehen und sofort servieren."
+      ]
+    },
+    "confit-de-canard-maison": {
+      "title": "Hausgemachtes Entenconfit",
+      "steps": [
+        "Die 4 Entenkeulen mit Salz, Pfeffer und Thymian einreiben, mit den Lorbeerblättern in eine Form legen, abdecken und 12 Stunden im Kühlschrank lassen.",
+        "Den Ofen auf 120 °C vorheizen. Die Keulen kurz kalt abspülen und gut trocknen. Das Entenfett in einem Bräter schmelzen.",
+        "Die Keulen und die ungeschälten Knoblauchzehen in das Fett legen: Sie müssen vollständig bedeckt sein. Zugedeckt 3 Stunden im Ofen garen, bis sich das Fleisch vom Knochen löst.",
+        "Die Keulen herausnehmen. Die Kartoffeln in Scheiben schneiden und 20 Minuten in 3 Löffeln Confitfett mit dem zerdrückten Confit-Knoblauch braten. Salzen.",
+        "Die Keulen mit der Hautseite 5 Minuten in einer heißen Pfanne braten, bis die Haut knusprig ist. Mit den Kartoffeln und Petersilie servieren.",
+        "Zum Aufbewahren die Keulen in ein Glas legen und mit gefiltertem Fett bedecken: So halten sie sich eine Woche im Kühlschrank."
+      ]
+    },
+    "steak-tartare": {
+      "title": "Tatar vom Rind",
+      "steps": [
+        "Sehr frisches, am selben Tag gekauftes Fleisch wählen. Die Sehnen vom Rumpsteak entfernen und es mit dem Messer fein hacken, ohne es zu Brei zu machen. Kühl stellen.",
+        "Schalotte, Kapern, Gewürzgurken und Petersilie fein hacken.",
+        "Kurz vor dem Servieren das Fleisch mit Senf, Ketchup, Worcestershiresauce, Olivenöl, Salz, Pfeffer und den gehackten Zutaten vermischen.",
+        "4 Fladen auf den Tellern formen, in die Mitte eine kleine Mulde drücken und ein rohes Eigelb hineinsetzen. Sofort mit grünem Salat oder Pommes frites servieren."
+      ]
+    },
+    "entrecote-bordelaise": {
+      "title": "Entrecôte Bordelaise",
+      "steps": [
+        "Die 2 Entrecôtes 30 Minuten vor dem Braten aus dem Kühlschrank nehmen. Die Schalotten fein hacken.",
+        "10 g Butter in einem Topf schmelzen, die Schalotten 2 Minuten andünsten, den Rotwein angießen, Thymian, Lorbeer und den zerbröselten Brühwürfel zugeben und 15 Minuten bei mittlerer Hitze auf etwa 100 ml einkochen.",
+        "Das Öl in einer Pfanne stark erhitzen und die Entrecôtes für blutig 3 Minuten pro Seite scharf anbraten. Salzen und pfeffern.",
+        "Das Fleisch 5 Minuten auf einem Brett ruhen lassen. Inzwischen das Lorbeerblatt aus der Sauce nehmen und die restliche Butter in kleinen Stücken abseits der Hitze einrühren.",
+        "Die Entrecôtes in Scheiben schneiden, mit der Bordelaise-Sauce überziehen und mit Pommes frites oder Bratkartoffeln servieren."
+      ]
+    },
+    "moules-marinieres": {
+      "title": "Miesmuscheln marinière (in Weißwein)",
+      "steps": [
+        "Die Muscheln unter kaltem Wasser abkratzen und waschen, die Bärte entfernen und zerbrochene oder beim Antippen offen bleibende Muscheln wegwerfen.",
+        "Schalotten und Knoblauch fein hacken. In einem großen Topf die Butter schmelzen, Schalotten und Knoblauch 2 Minuten andünsten, dann den Weißwein angießen und Thymian, Lorbeer und Pfeffer zugeben.",
+        "Aufkochen, die Muscheln zugeben, zudecken und 5 bis 6 Minuten bei starker Hitze garen, dabei den Topf mehrmals schütteln, bis sich alle Muscheln geöffnet haben.",
+        "Geschlossen gebliebene Muscheln wegwerfen, mit gehackter Petersilie bestreuen, umrühren und sofort mit dem Sud und Brot oder Pommes frites servieren."
+      ]
+    },
+    "grand-aioli": {
+      "title": "Grand Aïoli",
+      "steps": [
+        "Die Aïoli zubereiten: Die entkeimten Knoblauchzehen mit einer Prise Salz zerstoßen, 1 Eigelb zugeben und unter ständigem Schlagen das Olivenöl erst tropfenweise, dann in dünnem Strahl einlaufen lassen. Den Saft der halben Zitrone zugeben und kühl stellen.",
+        "Kartoffeln und Karotten schälen, die Karotten in Stücke schneiden, die grünen Bohnen putzen und den Blumenkohl in Röschen teilen.",
+        "Kartoffeln und Karotten 25 Minuten in Salzwasser garen, dabei Bohnen und Blumenkohl für die letzten 10 Minuten zugeben.",
+        "Die 4 übrigen Eier 10 Minuten kochen, abkühlen und schälen.",
+        "1,5 Liter Salzwasser mit Lorbeer und Thymian zum Sieden bringen, den Kabeljau darin 8 Minuten pochieren, ohne dass es kocht, dann abtropfen lassen.",
+        "Fisch, Gemüse und halbierte Eier auf einer großen Platte anrichten und lauwarm mit der Aïoli dazu servieren."
+      ]
+    },
+    "rognons-de-veau-a-la-moutarde": {
+      "title": "Kalbsnieren in Senfsauce",
+      "steps": [
+        "Den Reis 18 Minuten in Salzwasser garen. Inzwischen Fett und weiße Sehnen der Nieren entfernen und die Nieren in mundgerechte Stücke schneiden.",
+        "Die Schalotten fein hacken und die Petersilie hacken.",
+        "Die Butter in einer Pfanne stark erhitzen und die Nieren 3 bis 4 Minuten unter Rühren anbraten, salzen, pfeffern und in einem Sieb abtropfen lassen, um den bitteren Saft zu entfernen.",
+        "In derselben Pfanne die Schalotten 1 Minute andünsten, mit Weißwein ablöschen, Sahne und Senf zugeben und 3 Minuten einkochen. Die Nieren 1 Minute darin erwärmen, ohne dass es kocht, mit Petersilie bestreuen und mit dem Reis servieren."
+      ]
+    },
+    "lotte-a-l-armoricaine": {
+      "title": "Seeteufel nach armorikanischer Art",
+      "steps": [
+        "Den Reis 18 Minuten in Salzwasser garen. Den Seeteufel in dicke Medaillons schneiden, salzen und pfeffern.",
+        "Schalotten fein hacken, Knoblauch hacken, Tomaten häuten und würfeln.",
+        "Öl und Butter in einer Schmorpfanne erhitzen und die Medaillons 2 Minuten pro Seite anbraten. Den Cognac angießen, vom Herd genommen und mit Abstand flambieren, dann den Fisch herausnehmen.",
+        "Schalotten und Knoblauch 2 Minuten anschwitzen, Tomaten, Tomatenmark, Weißwein und Piment d'Espelette zugeben und 10 Minuten köcheln lassen. Den Seeteufel zurückgeben und zugedeckt weitere 5 Minuten garen.",
+        "Mit gehacktem Estragon bestreuen und mit dem Reis servieren."
+      ]
+    },
+    "thon-a-la-basquaise": {
+      "title": "Thunfisch nach baskischer Art",
+      "steps": [
+        "Die Paprika entkernen und in Streifen schneiden, die Zwiebel in Streifen schneiden, den Knoblauch hacken, die Tomaten häuten und würfeln.",
+        "Zwiebel und Paprika 10 Minuten in 3 Löffeln Olivenöl anbraten, Knoblauch, Tomaten, Thymian, Lorbeer und Piment d'Espelette zugeben, salzen und zugedeckt 15 Minuten schmoren. Inzwischen den Reis garen.",
+        "Die Thunfischsteaks salzen und in einer sehr heißen Pfanne mit dem restlichen Öl 1 bis 2 Minuten pro Seite anbraten.",
+        "Den Thunfisch auf die Piperade legen, zudecken und 8 bis 10 Minuten bei schwacher Hitze garen. Mit dem Reis servieren."
+      ]
+    },
+    "pommes-duchesse": {
+      "title": "Herzoginkartoffeln",
+      "steps": [
+        "Die Kartoffeln schälen, in Stücke schneiden und 25 Minuten in Salzwasser kochen, gut abgießen und 2 Minuten im Topf auf dem Herd ausdampfen lassen.",
+        "Den Ofen auf 200 °C vorheizen. Die Kartoffeln durch die Presse drücken, Butter, 2 Eigelb, Muskat, Salz und Pfeffer zugeben und zu einem glatten, festen Püree verrühren.",
+        "Das Püree in einen Spritzbeutel mit Sterntülle füllen und Rosetten auf ein mit Backpapier belegtes Blech spritzen.",
+        "Das letzte Ei verquirlen, die Rosetten vorsichtig damit bestreichen und 15 Minuten goldbraun backen. Als Beilage zu einem Braten servieren."
+      ]
+    },
+    "pommes-dauphines": {
+      "title": "Kartoffelkroketten Dauphine",
+      "steps": [
+        "Die Kartoffeln schälen, 25 Minuten in Salzwasser kochen, gut abgießen und durch die Presse zu einem trockenen Püree drücken.",
+        "Einen Brandteig zubereiten: 125 ml Wasser mit der Butter und einer Prise Salz aufkochen, vom Herd nehmen, das Mehl auf einmal einrühren und 1 Minute auf dem Herd abbrennen. Die Eier nacheinander kräftig unterschlagen.",
+        "Das Püree mit dem Brandteig mischen und mit Muskat und Pfeffer würzen.",
+        "Das Öl in einem großen Topf auf 170 °C erhitzen. Mit zwei Löffeln kleine Kugeln formen und portionsweise 3 Minuten frittieren, bis sie aufgegangen und goldbraun sind. Auf Küchenpapier abtropfen lassen und sofort servieren."
+      ]
+    },
+    "pommes-anna": {
+      "title": "Pommes Anna (Kartoffeltorte)",
+      "steps": [
+        "Den Ofen auf 200 °C vorheizen. Die Butter schmelzen. Die Kartoffeln schälen und in sehr dünne Scheiben schneiden, ohne sie abzuspülen.",
+        "Eine runde ofenfeste Form oder eine gusseiserne Pfanne mit Butter ausstreichen.",
+        "Die Scheiben schuppenartig im Kreis einschichten, jede Lage mit geschmolzener Butter beträufeln und mit Salz, Pfeffer und einer Prise Thymian würzen. Mit dem Rücken eines Spatels gut andrücken.",
+        "Mit Backpapier abdecken und 50 Minuten backen, das Papier für die letzten 20 Minuten entfernen, bis die Oberfläche goldbraun ist und sich eine Messerspitze leicht einstechen lässt.",
+        "5 Minuten ruhen lassen, die Kartoffeltorte auf eine Platte stürzen und in Stücke schneiden."
+      ]
+    },
+    "carottes-vichy": {
+      "title": "Vichy-Karotten",
+      "steps": [
+        "Die Karotten schälen und in gleichmäßige, etwa 3 mm dicke Scheiben schneiden.",
+        "Mit Butter, Zucker und Salz in eine Schmorpfanne geben, knapp mit Wasser bedecken, den Deckel halb auflegen und 25 Minuten bei mittlerer Hitze garen, bis das Wasser vollständig verdampft ist.",
+        "Die Karotten 1 bis 2 Minuten in der restlichen Butter schwenken, damit sie schön glasiert sind.",
+        "Mit gehackter Petersilie bestreuen und als Beilage zu Fleisch oder Fisch servieren."
+      ]
+    },
+    "champignons-persilles": {
+      "title": "Champignons mit Petersilie und Knoblauch",
+      "steps": [
+        "Die Champignons mit einem feuchten Tuch säubern, die erdigen Stielenden abschneiden und die Pilze in Scheiben oder Viertel schneiden. Knoblauch und Petersilie fein hacken.",
+        "Öl und Butter in einer großen Pfanne stark erhitzen, die Pilze nicht zu dicht hineingeben und 8 bis 10 Minuten braten, bis ihr Wasser verdampft ist und sie goldbraun sind.",
+        "Knoblauch und Petersilie zugeben, salzen, pfeffern und noch 1 Minute braten.",
+        "Sofort als Beilage zu gegrilltem Fleisch oder einem Omelett servieren."
+      ]
+    },
+    "potatoes-au-four": {
+      "title": "Hausgemachte Kartoffelspalten aus dem Ofen",
+      "steps": [
+        "Den Ofen auf 210 °C vorheizen. Die Kartoffeln gründlich waschen, nicht schälen, und der Länge nach in Spalten schneiden.",
+        "In einer großen Schüssel Olivenöl, Paprika, Kräuter, zerdrückten Knoblauch, Salz und Pfeffer mischen, die Spalten zugeben und gut wenden.",
+        "In einer Lage mit der Schale nach unten auf ein mit Backpapier belegtes Blech legen und 35 Minuten backen, nach der Hälfte wenden, bis sie goldbraun und knusprig sind.",
+        "Heiß servieren, mit einem Quarkdip oder Ketchup."
+      ]
+    },
+    "escargots-de-bourgogne": {
+      "title": "Weinbergschnecken nach Burgunder Art",
+      "steps": [
+        "Die Butter rechtzeitig herausnehmen, damit sie sehr weich ist. Die Schnecken abgießen und abspülen.",
+        "Knoblauch, Schalotte und Petersilie sehr fein hacken und mit Salz und Pfeffer unter die weiche Butter mischen, um die Schneckenbutter herzustellen.",
+        "Den Ofen auf 220 °C vorheizen. In jedes leere Schneckenhaus oder jede Mulde einer Schneckenpfanne eine Schnecke geben und mit einem Stück Schneckenbutter gut verschließen.",
+        "10 Minuten backen, bis die Butter brutzelt. Glühend heiß mit Brot servieren."
+      ]
+    },
+    "salade-piemontaise": {
+      "title": "Piemontesischer Kartoffelsalat",
+      "steps": [
+        "Die Kartoffeln mit Schale 25 Minuten in Salzwasser kochen, etwas abkühlen lassen, pellen und würfeln.",
+        "Die Eier 10 Minuten kochen, in kaltem Wasser abschrecken, schälen und in Stücke schneiden.",
+        "Die Tomaten würfeln, den Schinken in kleine Quadrate und die Gewürzgurken in Scheiben schneiden. Den Schnittlauch fein schneiden.",
+        "Mayonnaise und Senf verrühren, alle Zutaten zugeben, salzen, pfeffern und vorsichtig mischen. Vor dem Servieren mindestens 30 Minuten kühl stellen."
+      ]
+    },
+    "saumon-a-l-oseille": {
+      "title": "Lachs mit Sauerampfersauce",
+      "steps": [
+        "Den Reis 18 Minuten in Salzwasser garen. Den Sauerampfer waschen, die Stiele entfernen und in feine Streifen schneiden. Die Schalotte fein hacken.",
+        "Den Lachs in 4 Stücke oder Schnitzel schneiden, salzen und pfeffern.",
+        "Die Schalotte 2 Minuten in der Butter andünsten, Weißwein und Fischfond angießen und etwa 6 Minuten um die Hälfte einkochen. Die Sahne zugeben und weiter einkochen, bis die Sauce den Löffel überzieht.",
+        "Den Sauerampfer vom Herd genommen einrühren, er zerfällt in wenigen Sekunden. Den Lachs in einer heißen Pfanne 2 bis 3 Minuten pro Seite braten, zuerst auf der Hautseite, damit er innen glasig bleibt.",
+        "Die Sauerampfersauce auf die Teller geben, den Lachs darauflegen und mit dem Reis servieren."
+      ]
     }
   },
   "ingredients": {
@@ -7020,6 +7288,14 @@
     "sirop-glucose": "Glukosesirup",
     "pain-azyme": "Oblatenblatt",
     "pate-amande": "Marzipan",
-    "pate-levee-feuilletee": "Plunderteig (Croissantteig)"
+    "pate-levee-feuilletee": "Plunderteig (Croissantteig)",
+    "cognac": "Cognac (Weinbrand)",
+    "entrecote": "Rinder-Entrecôte",
+    "escargots": "Weinbergschnecken aus der Dose (mit Häusern)",
+    "graisse-canard": "Entenfett",
+    "homard": "Hummer",
+    "lotte": "Seeteufel (Schwanzstück)",
+    "oseille": "Sauerampfer",
+    "rognons-veau": "Kalbsnieren"
   }
 }

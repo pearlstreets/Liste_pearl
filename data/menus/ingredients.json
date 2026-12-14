@@ -6254,5 +6254,102 @@
    "gluten",
    "lait"
   ]
+ },
+ "cognac": {
+  "emoji": "🥃",
+  "aisle": "boissons",
+  "pricePerKgOrL": 40,
+  "pack": {
+   "qty": 700,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true
+ },
+ "entrecote": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 32,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "escargots": {
+  "emoji": "🐌",
+  "aisle": "epicerie",
+  "pricePerUnit": 0.35,
+  "pack": {
+   "qty": 24,
+   "unit": "u",
+   "label": "boîte de 24"
+  },
+  "pantry": true,
+  "allergens": [
+   "crustaces"
+  ]
+ },
+ "graisse-canard": {
+  "emoji": "🫙",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 600,
+   "unit": "g",
+   "label": "bocal"
+  },
+  "pantry": true
+ },
+ "homard": {
+  "emoji": "🦞",
+  "aisle": "viandes-poissons",
+  "pricePerUnit": 22,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false,
+  "allergens": [
+   "crustaces"
+  ]
+ },
+ "lotte": {
+  "emoji": "🐟",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "queue"
+  },
+  "pantry": false,
+  "allergens": [
+   "poisson"
+  ]
+ },
+ "oseille": {
+  "emoji": "🌿",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "botte"
+  },
+  "pantry": false
+ },
+ "rognons-veau": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 800,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
  }
 }

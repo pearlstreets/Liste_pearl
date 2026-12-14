@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(16290);
+    expect(all.length).toBe(16318);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {
@@ -77,7 +77,9 @@ describe('couverture sur toutes les recettes', () => {
     // 14 148 recettes sur 14 566 avec tableau (97,1 %).
     // 14/12/2026, lot 2 de recettes maison (boissons, cocktails) : 31 ingrédients sans valeur sourcée (alcools, sirops,
     // sodas), 15 703 recettes sur 16 220 avec tableau (96,8 %).
-    expect(n.tab / all.length).toBeGreaterThan(0.965);
+    // 14/12/2026, lot 5 de recettes maison (plats français) : 8 ingrédients sans valeur sourcée (homard, lotte, escargots,
+    // oseille, entrecôte, rognons, graisse de canard, cognac), 15 738 recettes sur 16 318 avec tableau (96,4 %).
+    expect(n.tab / all.length).toBeGreaterThan(0.964);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);
     expect(par.proteines).toBe(n.tab);

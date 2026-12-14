@@ -6514,6 +6514,274 @@
         "Verser le chocolat dans un caquelon à fondue posé sur un petit réchaud, à feu très doux pour le garder fondant.",
         "Chacun pique les fruits et les biscuits avec une fourchette à fondue et les trempe dans le chocolat chaud."
       ]
+    },
+    "celeri-remoulade": {
+      "title": "Céleri rémoulade",
+      "steps": [
+        "Éplucher le céleri-rave, le couper en quartiers et le râper avec la grille fine ou le tailler en fine julienne.",
+        "L'arroser aussitôt du jus du demi-citron pour qu'il ne noircisse pas, saler légèrement et mélanger.",
+        "Mélanger la mayonnaise avec la moutarde, puis l'incorporer au céleri. Poivrer.",
+        "Couvrir et laisser reposer 30 minutes au frais pour que le céleri s'attendrisse. Parsemer de persil haché au moment de servir."
+      ]
+    },
+    "oeuf-mayonnaise": {
+      "title": "Œufs mayonnaise",
+      "steps": [
+        "Plonger délicatement les œufs dans une casserole d'eau bouillante et les cuire 10 minutes.",
+        "Les refroidir dans de l'eau glacée, puis les écaler et les couper en deux dans la longueur.",
+        "Disposer quelques feuilles de salade dans chaque assiette et y poser 4 demi-œufs, face coupée vers le bas. Saler légèrement.",
+        "Napper chaque demi-œuf de mayonnaise, saupoudrer d'une pincée de paprika et parsemer de ciboulette ciselée."
+      ]
+    },
+    "terrine-de-legumes": {
+      "title": "Terrine de légumes",
+      "steps": [
+        "Préchauffer le four à 160 °C. Éplucher les carottes et les couper en bâtonnets, couper la courgette en bâtonnets avec la peau et équeuter les haricots verts.",
+        "Cuire chaque légume séparément dans l'eau bouillante salée : carottes 8 minutes, haricots 6 minutes, courgette et petits pois 3 minutes. Égoutter et sécher sur un torchon.",
+        "Fouetter les œufs avec la crème, le chèvre frais, la ciboulette ciselée, le sel, le poivre et la muscade.",
+        "Beurrer un moule à cake et y ranger les légumes en couches de couleurs alternées, en versant un peu d'appareil entre chaque couche, puis verser le reste.",
+        "Cuire 1 heure au bain-marie, jusqu'à ce que la lame d'un couteau ressorte sèche.",
+        "Laisser refroidir, puis réfrigérer au moins 4 heures. Démouler et couper en tranches avec un couteau bien aiguisé."
+      ]
+    },
+    "tartare-de-saumon": {
+      "title": "Tartare de saumon à l'avocat",
+      "steps": [
+        "Retirer la peau et les arêtes du saumon, très frais et de qualité à consommer cru, puis le couper au couteau en petits dés de 5 mm.",
+        "Ciseler finement l'échalote, l'aneth et la ciboulette. Couper l'avocat en petits dés et l'arroser du jus d'un citron vert.",
+        "Mélanger le saumon avec l'échalote, les herbes, l'huile d'olive, le jus du second citron vert, le sel et le poivre.",
+        "Dresser dans un cercle une couche d'avocat puis le tartare de saumon. Réserver 10 minutes au frais et servir très froid."
+      ]
+    },
+    "crostini-tomate-chevre-basilic": {
+      "title": "Crostini à la tomate, au chèvre frais et au basilic",
+      "steps": [
+        "Préchauffer le four à 200 °C. Couper la baguette en tranches de 1 cm en biais, les badigeonner d'huile d'olive et les dorer 6 minutes au four.",
+        "Frotter chaque tranche encore chaude avec la gousse d'ail coupée en deux.",
+        "Couper les tomates en petits dés, les égoutter et les assaisonner de sel, de poivre, d'un filet d'huile d'olive et de basilic ciselé.",
+        "Tartiner chaque crostini de chèvre frais, garnir de tomates et servir aussitôt."
+      ]
+    },
+    "assiette-antipasti": {
+      "title": "Assiette d'antipasti",
+      "steps": [
+        "Préchauffer le four à 220 °C. Couper l'aubergine et la courgette en tranches de 5 mm dans la longueur, et les poivrons en lanières.",
+        "Étaler les légumes sur deux plaques, les badigeonner de 4 cuillerées d'huile d'olive, saler et rôtir 25 minutes en les retournant à mi-cuisson.",
+        "Mettre les légumes chauds dans un plat avec l'ail émincé, le reste d'huile, le poivre et le basilic ciselé. Laisser tiédir.",
+        "Dresser sur un grand plat les légumes grillés, le jambon cru, la mozzarella en morceaux, les olives, les cœurs d'artichaut et les tomates séchées. Servir avec du pain."
+      ]
+    },
+    "melon-jambon-cru": {
+      "title": "Melon et jambon cru",
+      "steps": [
+        "Choisir des melons bien parfumés et lourds. Les couper en deux, retirer les graines à la cuillère, puis tailler chaque moitié en 4 tranches.",
+        "Retirer l'écorce de chaque tranche avec un couteau en suivant la courbe du fruit.",
+        "Disposer les tranches de melon dans les assiettes et y draper les tranches de jambon cru.",
+        "Arroser d'un mince filet d'huile d'olive, donner un tour de moulin à poivre, parsemer de basilic et servir bien frais."
+      ]
+    },
+    "vichyssoise": {
+      "title": "Vichyssoise (velouté glacé de poireaux)",
+      "steps": [
+        "Garder uniquement le blanc et le vert tendre des poireaux, les laver soigneusement et les émincer. Éplucher et émincer l'oignon, éplucher les pommes de terre et les couper en dés.",
+        "Faire fondre le beurre dans une cocotte et y faire suer les poireaux et l'oignon 10 minutes à feu doux, sans coloration.",
+        "Ajouter les pommes de terre, couvrir de 1 litre d'eau, émietter le cube de bouillon et cuire 25 minutes à frémissement.",
+        "Mixer très finement, ajouter la crème, saler, poivrer, puis réfrigérer au moins 3 heures.",
+        "Servir très froid dans des bols, parsemé de ciboulette ciselée."
+      ]
+    },
+    "bisque-de-homard": {
+      "title": "Bisque de homard",
+      "steps": [
+        "Plonger les homards 3 minutes dans une grande casserole d'eau bouillante salée, puis les égoutter. Décortiquer queues et pinces, réserver la chair au frais et concasser les carapaces et les têtes.",
+        "Éplucher et couper en petits dés la carotte, l'oignon, l'échalote et l'ail. Couper les tomates en morceaux.",
+        "Chauffer l'huile et le beurre dans une cocotte, y faire revenir les carapaces 5 minutes à feu vif, ajouter les légumes en dés et cuire encore 5 minutes.",
+        "Verser le cognac et le faire flamber hors du feu, puis ajouter le vin blanc, les tomates, le concentre de tomate, le thym, le laurier, le piment d'Espelette et le riz. Couvrir de 1,2 litre d'eau, saler et laisser cuire 35 minutes à frémissement.",
+        "Retirer le laurier, mixer le tout puis filtrer à travers une passoire fine en pressant bien. Ajouter la crème et réchauffer sans bouillir.",
+        "Couper la chair de homard en morceaux, la répartir dans les assiettes creuses et verser la bisque bien chaude par-dessus."
+      ]
+    },
+    "fondue-savoyarde": {
+      "title": "Fondue savoyarde",
+      "steps": [
+        "Couper la baguette en cubes en laissant de la croûte sur chaque morceau, et les laisser sécher un peu à l'air.",
+        "Retirer la croûte des fromages et les râper ou les couper en fines lamelles.",
+        "Frotter l'intérieur du caquelon avec la gousse d'ail coupée en deux, verser le vin blanc et le chauffer jusqu'à frémissement.",
+        "Ajouter les fromages par poignées sur feu moyen en remuant sans cesse en forme de huit avec une cuillère en bois, jusqu'à ce que la fondue soit lisse, environ 10 minutes.",
+        "Délayer la Maïzena dans une cuillerée d'eau froide, l'incorporer pour lier la fondue, puis ajouter la muscade et le poivre.",
+        "Poser le caquelon sur le réchaud à table et tremper les cubes de pain piqués sur les fourchettes à fondue, en remuant à chaque passage."
+      ]
+    },
+    "magret-canard-a-l-orange": {
+      "title": "Canard à l'orange",
+      "steps": [
+        "Prélever le zeste d'une orange en fines lanières et le blanchir 1 minute à l'eau bouillante. Peler les 3 oranges à vif et lever les suprêmes.",
+        "Quadriller la peau des magrets sans entailler la chair. Dans une casserole, cuire le sucre à sec jusqu'au caramel blond, déglacer avec le vinaigre, ajouter le jus d'orange et le bouillon émietté dans 100 ml d'eau, puis réduire de moitié.",
+        "Poser les magrets côté peau dans une poêle froide et cuire 8 minutes à feu moyen en retirant la graisse au fur et à mesure, puis les retourner et cuire 4 minutes côté chair. Saler et poivrer.",
+        "Laisser reposer les magrets 5 minutes sous une feuille d'aluminium. Pendant ce temps, lier la sauce avec la Maïzena délayée dans un peu d'eau, ajouter le zeste, les suprêmes et le beurre.",
+        "Trancher les magrets, les napper de sauce à l'orange et servir aussitôt."
+      ]
+    },
+    "confit-de-canard-maison": {
+      "title": "Confit de canard maison",
+      "steps": [
+        "Frotter les 4 cuisses de canard avec le sel, le poivre et le thym, les mettre dans un plat avec le laurier, couvrir et laisser au réfrigérateur 12 heures.",
+        "Préchauffer le four à 120 °C. Rincer rapidement les cuisses à l'eau froide et bien les sécher. Faire fondre la graisse de canard dans une cocotte.",
+        "Plonger les cuisses et les gousses d'ail en chemise dans la graisse : elles doivent être entièrement recouvertes. Couvrir et cuire 3 heures au four, jusqu'à ce que la chair se détache de l'os.",
+        "Retirer les cuisses. Couper les pommes de terre en rondelles et les faire sauter 20 minutes dans 3 cuillerées de graisse de confit avec l'ail confit écrasé. Saler.",
+        "Dorer les cuisses côté peau 5 minutes dans une poêle chaude pour que la peau devienne croustillante. Servir avec les pommes de terre parsemées de persil.",
+        "Pour conserver des cuisses, les ranger dans un bocal recouvertes de graisse filtrée : elles se gardent une semaine au réfrigérateur."
+      ]
+    },
+    "steak-tartare": {
+      "title": "Steak tartare",
+      "steps": [
+        "Choisir une viande très fraîche, achetée le jour même. Retirer les nerfs du rumsteck et le hacher finement au couteau, sans le réduire en purée. Réserver au froid.",
+        "Ciseler finement l'échalote, les câpres, les cornichons et le persil.",
+        "Juste avant de servir, mélanger la viande avec la moutarde, le ketchup, la sauce Worcestershire, l'huile d'olive, le sel, le poivre et les condiments hachés.",
+        "Former 4 galettes dans les assiettes, creuser un petit puits au centre et y déposer un jaune d'œuf cru. Servir aussitôt, avec une salade verte ou des frites."
+      ]
+    },
+    "entrecote-bordelaise": {
+      "title": "Entrecôte à la bordelaise",
+      "steps": [
+        "Sortir les 2 entrecôtes du réfrigérateur 30 minutes avant la cuisson. Ciseler finement les échalotes.",
+        "Faire fondre 10 g de beurre dans une casserole, y faire suer les échalotes 2 minutes, verser le vin rouge, ajouter le thym, le laurier et le bouillon émietté, et laisser réduire 15 minutes à feu moyen jusqu'à obtenir environ 100 ml.",
+        "Chauffer l'huile dans une poêle à feu vif et saisir les entrecôtes 3 minutes de chaque côté pour une cuisson saignante. Saler et poivrer.",
+        "Laisser reposer la viande 5 minutes sur une planche. Pendant ce temps, retirer le laurier de la sauce et y incorporer hors du feu le reste du beurre en petits morceaux en fouettant.",
+        "Trancher les entrecôtes, napper de sauce bordelaise et servir avec des frites ou des pommes sautées."
+      ]
+    },
+    "moules-marinieres": {
+      "title": "Moules marinières",
+      "steps": [
+        "Gratter et laver les moules sous l'eau froide, retirer les filaments et jeter celles qui sont cassées ou qui restent ouvertes quand on les tapote.",
+        "Ciseler les échalotes et l'ail. Dans un grand faitout, faire fondre le beurre et y faire suer les échalotes et l'ail 2 minutes, puis verser le vin blanc et ajouter le thym, le laurier et le poivre.",
+        "Porter à ébullition, ajouter les moules, couvrir et cuire 5 à 6 minutes à feu vif en secouant le faitout plusieurs fois, jusqu'à ce que toutes les moules soient ouvertes.",
+        "Jeter les moules restées fermées, parsemer de persil haché, mélanger et servir aussitôt avec le jus de cuisson et du pain ou des frites."
+      ]
+    },
+    "grand-aioli": {
+      "title": "Grand aïoli",
+      "steps": [
+        "Préparer l'aïoli : piler les gousses d'ail dégermées avec une pincée de sel, ajouter 1 jaune d'œuf, puis monter en versant l'huile d'olive goutte à goutte puis en filet, sans cesser de fouetter. Ajouter le jus du demi-citron et réserver au frais.",
+        "Éplucher les pommes de terre et les carottes, couper les carottes en tronçons, équeuter les haricots verts et détailler le chou-fleur en bouquets.",
+        "Cuire les pommes de terre et les carottes 25 minutes à l'eau salée, en ajoutant les haricots et le chou-fleur pour les 10 dernières minutes.",
+        "Cuire les 4 œufs restants 10 minutes à l'eau bouillante, les refroidir et les écaler.",
+        "Porter 1,5 litre d'eau salée à frémissement avec le laurier et le thym, y pocher le cabillaud 8 minutes sans faire bouillir, puis l'égoutter.",
+        "Dresser le poisson, les légumes et les œufs coupés en deux sur un grand plat, et servir tiède avec l'aïoli à part."
+      ]
+    },
+    "rognons-de-veau-a-la-moutarde": {
+      "title": "Rognons de veau à la moutarde",
+      "steps": [
+        "Cuire le riz 18 minutes à l'eau salée. Pendant ce temps, retirer la graisse et les nerfs blancs des rognons et les couper en morceaux de la taille d'une bouchée.",
+        "Ciseler les échalotes et hacher le persil.",
+        "Faire chauffer le beurre dans une poêle à feu vif et saisir les rognons 3 à 4 minutes en remuant, saler, poivrer, puis les égoutter dans une passoire pour éliminer le jus amer.",
+        "Dans la même poêle, faire fondre les échalotes 1 minute, déglacer au vin blanc, ajouter la crème et la moutarde et laisser réduire 3 minutes. Remettre les rognons 1 minute pour les réchauffer sans les faire bouillir, parsemer de persil et servir avec le riz."
+      ]
+    },
+    "lotte-a-l-armoricaine": {
+      "title": "Lotte à l'armoricaine",
+      "steps": [
+        "Cuire le riz 18 minutes à l'eau salée. Couper la lotte en médaillons épais, saler et poivrer.",
+        "Ciseler les échalotes, hacher l'ail, peler et concasser les tomates.",
+        "Chauffer l'huile et le beurre dans une sauteuse et dorer les médaillons 2 minutes par face. Verser le cognac, flamber hors du feu en se tenant à distance, puis retirer le poisson.",
+        "Faire revenir les échalotes et l'ail 2 minutes, ajouter les tomates, le concentré, le vin blanc et le piment d'Espelette et laisser mijoter 10 minutes. Remettre la lotte et cuire encore 5 minutes à couvert.",
+        "Parsemer d'estragon ciselé et servir avec le riz."
+      ]
+    },
+    "thon-a-la-basquaise": {
+      "title": "Thon à la basquaise",
+      "steps": [
+        "Épépiner les poivrons et les couper en lanières, émincer l'oignon, hacher l'ail, peler et concasser les tomates.",
+        "Faire revenir l'oignon et les poivrons 10 minutes dans 3 cuillerées d'huile d'olive, ajouter l'ail, les tomates, le thym, le laurier et le piment d'Espelette, saler et laisser mijoter 15 minutes à couvert. Cuire le riz pendant ce temps.",
+        "Saler les steaks de thon et les saisir 1 à 2 minutes par face dans une poêle très chaude avec le reste de l'huile.",
+        "Déposer le thon sur la piperade, couvrir et laisser cuire 8 à 10 minutes à feu doux. Servir avec le riz."
+      ]
+    },
+    "pommes-duchesse": {
+      "title": "Pommes duchesse",
+      "steps": [
+        "Éplucher les pommes de terre, les couper en morceaux et les cuire 25 minutes à l'eau salée, puis bien les égoutter et les laisser sécher 2 minutes sur le feu dans la casserole.",
+        "Préchauffer le four à 200 °C. Passer les pommes de terre au presse purée, ajouter le beurre, 2 jaunes d'œufs, la muscade, le sel et le poivre, et mélanger jusqu'à obtenir une purée lisse et ferme.",
+        "Mettre la purée dans une poche munie d'une douille cannelée et former des rosaces sur une plaque couverte de papier cuisson.",
+        "Battre le dernier œuf, en badigeonner délicatement les rosaces et enfourner 15 minutes, jusqu'à ce qu'elles soient bien dorées. Servir en accompagnement d'un plat principal."
+      ]
+    },
+    "pommes-dauphines": {
+      "title": "Pommes dauphines",
+      "steps": [
+        "Éplucher les pommes de terre, les cuire 25 minutes à l'eau salée, bien les égoutter et les réduire en purée sèche au presse purée.",
+        "Préparer une pâte à choux : porter à ébullition 125 ml d'eau avec le beurre et une pincée de sel, verser la farine d'un coup hors du feu, remuer, puis dessécher 1 minute sur le feu. Incorporer les œufs un à un en battant bien.",
+        "Mélanger la purée avec la pâte à choux, ajouter la muscade et le poivre.",
+        "Chauffer l'huile à 170 °C dans une grande casserole. Former des petites boules de pâte à l'aide de deux cuillères et les plonger par petites quantités 3 minutes, jusqu'à ce qu'elles soient gonflées et dorées. Égoutter sur du papier absorbant et servir aussitôt."
+      ]
+    },
+    "pommes-anna": {
+      "title": "Pommes Anna",
+      "steps": [
+        "Préchauffer le four à 200 °C. Faire fondre le beurre. Éplucher les pommes de terre et les couper en rondelles très fines, sans les rincer.",
+        "Badigeonner de beurre un moule rond allant au four ou une poêle en fonte.",
+        "Disposer les rondelles en rosace qui se chevauchent, couche par couche, en arrosant chaque couche de beurre fondu, de sel, de poivre et d'une pincée de thym. Bien tasser avec le dos d'une spatule.",
+        "Couvrir d'un papier cuisson et enfourner 50 minutes, en retirant le papier pour les 20 dernières minutes, jusqu'à ce que le dessus soit doré et que la pointe d'un couteau entre sans résistance.",
+        "Laisser reposer 5 minutes, retourner le gâteau de pommes de terre sur un plat et le couper en parts."
+      ]
+    },
+    "carottes-vichy": {
+      "title": "Carottes Vichy",
+      "steps": [
+        "Éplucher les carottes et les couper en rondelles régulières d'environ 3 mm.",
+        "Les mettre dans une sauteuse avec le beurre, le sucre et le sel, couvrir tout juste d'eau, poser un couvercle entrouvert et cuire 25 minutes à feu moyen, jusqu'à ce que l'eau soit entièrement évaporée.",
+        "Faire rouler les carottes 1 à 2 minutes dans le beurre restant pour bien les glacer.",
+        "Parsemer de persil haché et servir en accompagnement d'un plat principal."
+      ]
+    },
+    "champignons-persilles": {
+      "title": "Champignons persillés",
+      "steps": [
+        "Nettoyer les champignons avec un linge humide, couper le bout terreux des pieds et les émincer ou les couper en quartiers. Hacher finement l'ail et le persil.",
+        "Chauffer l'huile et le beurre dans une grande poêle à feu vif, ajouter les champignons sans trop les tasser et les faire sauter 8 à 10 minutes, jusqu'à ce que leur eau soit évaporée et qu'ils soient dorés.",
+        "Ajouter l'ail et le persil, saler, poivrer et faire sauter encore 1 minute.",
+        "Servir aussitôt en accompagnement d'un plat principal ou d'une omelette."
+      ]
+    },
+    "potatoes-au-four": {
+      "title": "Potatoes maison au four",
+      "steps": [
+        "Préchauffer le four à 210 °C. Bien laver les pommes de terre sans les éplucher, puis les couper en quartiers dans la longueur.",
+        "Dans un grand saladier, mélanger l'huile d'olive, le paprika, les herbes, l'ail écrasé, le sel et le poivre, ajouter les quartiers et bien les enrober.",
+        "Les étaler en une seule couche, peau vers le bas, sur une plaque couverte de papier cuisson et enfourner 35 minutes, en les retournant à mi cuisson, jusqu'à ce qu'elles soient dorées et croustillantes.",
+        "Servir chaud, avec une sauce au fromage blanc ou du ketchup."
+      ]
+    },
+    "escargots-de-bourgogne": {
+      "title": "Escargots de Bourgogne",
+      "steps": [
+        "Sortir le beurre à l'avance pour qu'il soit bien mou. Égoutter et rincer les escargots.",
+        "Hacher très finement l'ail, l'échalote et le persil, puis les mélanger au beurre pommade avec le sel et le poivre pour obtenir le beurre d'escargot.",
+        "Préchauffer le four à 220 °C. Glisser un escargot dans chaque coquille vide ou alvéole d'un plat à escargots et bien fermer avec une noisette de beurre d'escargot.",
+        "Enfourner 10 minutes, jusqu'à ce que le beurre grésille. Servir brûlant avec du pain."
+      ]
+    },
+    "salade-piemontaise": {
+      "title": "Salade piémontaise",
+      "steps": [
+        "Cuire les pommes de terre avec la peau 25 minutes à l'eau salée, les laisser tiédir, les éplucher et les couper en dés.",
+        "Cuire les œufs 10 minutes à l'eau bouillante, les refroidir à l'eau froide, les écaler et les couper en morceaux.",
+        "Couper les tomates en dés, le jambon en petits carrés et les cornichons en rondelles. Ciseler la ciboulette.",
+        "Mélanger la mayonnaise et la moutarde, ajouter tous les ingrédients, saler, poivrer et mélanger délicatement. Réserver au frais au moins 30 minutes avant de servir."
+      ]
+    },
+    "saumon-a-l-oseille": {
+      "title": "Saumon à l'oseille",
+      "steps": [
+        "Cuire le riz 18 minutes à l'eau salée. Laver l'oseille, retirer les queues et la couper en fines lanières. Ciseler l'échalote.",
+        "Couper le saumon en 4 pavés ou escalopes, saler et poivrer.",
+        "Faire fondre l'échalote dans le beurre 2 minutes, verser le vin blanc et le fumet de poisson et laisser réduire de moitié 6 minutes environ. Ajouter la crème et réduire encore jusqu'à ce que la sauce nappe la cuillère.",
+        "Ajouter l'oseille hors du feu, elle fond en quelques secondes. Cuire le saumon 2 à 3 minutes par face dans une poêle chaude, côté peau d'abord, pour qu'il reste nacré à cœur.",
+        "Napper les assiettes de sauce à l'oseille, poser le saumon dessus et servir avec le riz."
+      ]
     }
   },
   "ingredients": {
@@ -7020,6 +7288,14 @@
     "sirop-glucose": "Sirop de glucose",
     "pain-azyme": "Feuille de pain azyme",
     "pate-amande": "Pâte d'amande",
-    "pate-levee-feuilletee": "Pâte levée feuilletée (pâte à croissants)"
+    "pate-levee-feuilletee": "Pâte levée feuilletée (pâte à croissants)",
+    "cognac": "Cognac",
+    "entrecote": "Entrecôte de bœuf",
+    "escargots": "Escargots en conserve (avec coquilles)",
+    "graisse-canard": "Graisse de canard",
+    "homard": "Homard",
+    "lotte": "Lotte (queue)",
+    "oseille": "Oseille",
+    "rognons-veau": "Rognons de veau"
   }
 }

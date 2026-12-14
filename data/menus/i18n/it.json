@@ -6514,6 +6514,274 @@
         "Versare il cioccolato in un caquelon da fonduta su un piccolo fornelletto a fuoco bassissimo per mantenerlo fuso.",
         "Ognuno infilza frutta e savoiardi con una forchetta da fonduta e li intinge nel cioccolato caldo."
       ]
+    },
+    "celeri-remoulade": {
+      "title": "Sedano rapa in salsa rémoulade",
+      "steps": [
+        "Sbucciare il sedano rapa, tagliarlo in quarti e grattugiarlo con la grattugia fine oppure tagliarlo a julienne sottile.",
+        "Irrorarlo subito con il succo di mezzo limone perché non annerisca, salare leggermente e mescolare.",
+        "Mescolare la maionese con la senape e incorporarla al sedano. Pepare.",
+        "Coprire e lasciar riposare 30 minuti in frigorifero perché il sedano si ammorbidisca. Cospargere di prezzemolo tritato al momento di servire."
+      ]
+    },
+    "oeuf-mayonnaise": {
+      "title": "Uova alla maionese",
+      "steps": [
+        "Immergere delicatamente le uova in una pentola di acqua bollente e cuocerle 10 minuti.",
+        "Raffreddarle in acqua ghiacciata, poi sgusciarle e tagliarle a metà per il lungo.",
+        "Disporre qualche foglia di insalata in ogni piatto e adagiarvi 4 mezze uova con il lato tagliato verso il basso. Salare leggermente.",
+        "Coprire ogni mezzo uovo di maionese, spolverare con un pizzico di paprica e cospargere di erba cipollina tagliuzzata."
+      ]
+    },
+    "terrine-de-legumes": {
+      "title": "Terrina di verdure",
+      "steps": [
+        "Preriscaldare il forno a 160 °C. Pelare le carote e tagliarle a bastoncini, tagliare la zucchina a bastoncini con la buccia e spuntare i fagiolini.",
+        "Cuocere ogni verdura separatamente in acqua bollente salata: carote 8 minuti, fagiolini 6 minuti, zucchina e piselli 3 minuti. Scolare e asciugare su un canovaccio.",
+        "Sbattere le uova con la panna, il formaggio fresco di capra, l'erba cipollina tagliuzzata, il sale, il pepe e la noce moscata.",
+        "Imburrare uno stampo da plumcake e disporre le verdure a strati di colori alternati, versando un po' di composto tra uno strato e l'altro, poi versare il resto.",
+        "Cuocere 1 ora a bagnomaria, finché la lama di un coltello esce asciutta.",
+        "Lasciar raffreddare, poi mettere in frigorifero almeno 4 ore. Sformare e tagliare a fette con un coltello ben affilato."
+      ]
+    },
+    "tartare-de-saumon": {
+      "title": "Tartare di salmone all'avocado",
+      "steps": [
+        "Togliere la pelle e le spine al salmone, freschissimo e adatto al consumo crudo, poi tagliarlo al coltello a dadini di 5 mm.",
+        "Tritare finemente lo scalogno, l'aneto e l'erba cipollina. Tagliare l'avocado a dadini e irrorarlo con il succo di un lime.",
+        "Mescolare il salmone con lo scalogno, le erbe, l'olio d'oliva, il succo del secondo lime, il sale e il pepe.",
+        "Con un coppapasta disporre uno strato di avocado e sopra la tartare di salmone. Tenere in frigorifero 10 minuti e servire freddissimo."
+      ]
+    },
+    "crostini-tomate-chevre-basilic": {
+      "title": "Crostini con pomodoro, caprino fresco e basilico",
+      "steps": [
+        "Preriscaldare il forno a 200 °C. Tagliare la baguette in diagonale a fette di 1 cm, spennellarle d'olio d'oliva e dorarle 6 minuti in forno.",
+        "Strofinare ogni fetta ancora calda con lo spicchio d'aglio tagliato a metà.",
+        "Tagliare i pomodori a dadini, scolarli e condirli con sale, pepe, un filo d'olio d'oliva e basilico spezzettato.",
+        "Spalmare ogni crostino di caprino fresco, guarnire con i pomodori e servire subito."
+      ]
+    },
+    "assiette-antipasti": {
+      "title": "Piatto di antipasti",
+      "steps": [
+        "Preriscaldare il forno a 220 °C. Tagliare la melanzana e la zucchina per il lungo a fette di 5 mm e i peperoni a listarelle.",
+        "Distribuire le verdure su due teglie, spennellarle con 4 cucchiai d'olio d'oliva, salare e arrostire 25 minuti girandole a metà cottura.",
+        "Mettere le verdure calde in un piatto con l'aglio a fettine, il resto dell'olio, il pepe e il basilico spezzettato. Lasciar intiepidire.",
+        "Disporre su un grande vassoio le verdure grigliate, il prosciutto crudo, la mozzarella a pezzi, le olive, i cuori di carciofo e i pomodori secchi. Servire con il pane."
+      ]
+    },
+    "melon-jambon-cru": {
+      "title": "Prosciutto crudo e melone",
+      "steps": [
+        "Scegliere meloni profumati e pesanti. Tagliarli a metà, eliminare i semi con un cucchiaio e tagliare ogni metà in 4 fette.",
+        "Togliere la buccia a ogni fetta con un coltello seguendo la curva del frutto.",
+        "Disporre le fette di melone nei piatti e adagiarvi sopra le fette di prosciutto crudo.",
+        "Irrorare con un filo sottile d'olio d'oliva, macinare un po' di pepe, cospargere di basilico e servire ben fresco."
+      ]
+    },
+    "vichyssoise": {
+      "title": "Vichyssoise (crema fredda di porri)",
+      "steps": [
+        "Tenere solo la parte bianca e quella verde tenera dei porri, lavarli bene e affettarli. Sbucciare e affettare la cipolla, pelare le patate e tagliarle a dadini.",
+        "Sciogliere il burro in una casseruola e far appassire porri e cipolla 10 minuti a fuoco dolce, senza farli colorire.",
+        "Aggiungere le patate, coprire con 1 litro d'acqua, sbriciolare il dado e cuocere 25 minuti a fuoco lento.",
+        "Frullare finemente, aggiungere la panna, salare, pepare e mettere in frigorifero almeno 3 ore.",
+        "Servire freddissima nelle ciotole, cosparsa di erba cipollina tagliuzzata."
+      ]
+    },
+    "bisque-de-homard": {
+      "title": "Bisque di astice",
+      "steps": [
+        "Immergere gli astici 3 minuti in una grande pentola di acqua bollente salata e scolarli. Sgusciare code e chele, tenere la polpa in frigorifero e spezzettare carapaci e teste.",
+        "Pelare e tagliare a dadini la carota, la cipolla, lo scalogno e l'aglio. Tagliare i pomodori a pezzi.",
+        "Scaldare l'olio e il burro in una casseruola, rosolare i carapaci 5 minuti a fuoco vivo, aggiungere le verdure a dadini e cuocere altri 5 minuti.",
+        "Versare il cognac e fiammeggiarlo fuori dal fuoco, poi aggiungere il vino bianco, i pomodori, il concentrato di pomodoro, il timo, l'alloro, il peperoncino di Espelette e il riso. Coprire con 1,2 litri d'acqua, salare e cuocere 35 minuti a fuoco lento.",
+        "Togliere l'alloro, frullare tutto e filtrare attraverso un colino fine premendo bene. Aggiungere la panna e riscaldare senza far bollire.",
+        "Tagliare la polpa d'astice a pezzi, distribuirla nei piatti fondi e versarvi sopra la bisque ben calda."
+      ]
+    },
+    "fondue-savoyarde": {
+      "title": "Fonduta savoiarda",
+      "steps": [
+        "Tagliare la baguette a cubetti lasciando la crosta su ogni pezzo e lasciarli asciugare un po' all'aria.",
+        "Togliere la crosta ai formaggi e grattugiarli o tagliarli a lamelle sottili.",
+        "Strofinare l'interno del caquelon con lo spicchio d'aglio tagliato a metà, versare il vino bianco e scaldarlo fino a leggero bollore.",
+        "Aggiungere i formaggi a manciate a fuoco medio, mescolando senza sosta a forma di otto con un cucchiaio di legno, finché la fonduta è liscia, circa 10 minuti.",
+        "Stemperare la maizena in un cucchiaio d'acqua fredda, incorporarla per legare la fonduta, poi aggiungere noce moscata e pepe.",
+        "Mettere il caquelon sul fornellino in tavola e intingere i cubetti di pane infilzati sulle forchette da fonduta, mescolando a ogni passaggio."
+      ]
+    },
+    "magret-canard-a-l-orange": {
+      "title": "Anatra all'arancia",
+      "steps": [
+        "Prelevare la scorza di un'arancia a listarelle sottili e sbollentarla 1 minuto in acqua bollente. Pelare a vivo le 3 arance e ricavare gli spicchi.",
+        "Incidere a rombi la pelle dei petti d'anatra senza tagliare la carne. In un pentolino cuocere lo zucchero a secco fino a un caramello biondo, sfumare con l'aceto, aggiungere il succo d'arancia e il dado sbriciolato in 100 ml d'acqua e ridurre della metà.",
+        "Mettere i petti con la pelle verso il basso in una padella fredda e cuocerli 8 minuti a fuoco medio togliendo il grasso man mano, poi girarli e cuocerli 4 minuti dal lato della carne. Salare e pepare.",
+        "Lasciar riposare i petti 5 minuti coperti di alluminio. Intanto legare la salsa con la maizena stemperata in poca acqua e aggiungere la scorza, gli spicchi e il burro.",
+        "Affettare i petti, nappare con la salsa all'arancia e servire subito."
+      ]
+    },
+    "confit-de-canard-maison": {
+      "title": "Confit d'anatra fatto in casa",
+      "steps": [
+        "Strofinare le 4 cosce d'anatra con sale, pepe e timo, metterle in un piatto con l'alloro, coprire e lasciare in frigorifero 12 ore.",
+        "Preriscaldare il forno a 120 °C. Sciacquare velocemente le cosce sotto l'acqua fredda e asciugarle bene. Sciogliere il grasso d'anatra in una casseruola.",
+        "Immergere le cosce e gli spicchi d'aglio in camicia nel grasso: devono essere completamente coperti. Coprire e cuocere 3 ore in forno, finché la carne si stacca dall'osso.",
+        "Togliere le cosce. Tagliare le patate a rondelle e saltarle 20 minuti in 3 cucchiai di grasso del confit con l'aglio confit schiacciato. Salare.",
+        "Dorare le cosce dal lato della pelle 5 minuti in una padella calda perché la pelle diventi croccante. Servire con le patate cosparse di prezzemolo.",
+        "Per conservare le cosce, metterle in un barattolo coperte di grasso filtrato: si conservano una settimana in frigorifero."
+      ]
+    },
+    "steak-tartare": {
+      "title": "Tartare di manzo",
+      "steps": [
+        "Scegliere carne freschissima, comprata il giorno stesso. Togliere i nervi alla scamone e tritarla finemente al coltello, senza ridurla in poltiglia. Tenere al fresco.",
+        "Tritare finemente lo scalogno, i capperi, i cetriolini e il prezzemolo.",
+        "Appena prima di servire, mescolare la carne con senape, ketchup, salsa Worcestershire, olio d'oliva, sale, pepe e gli ingredienti tritati.",
+        "Formare 4 medaglioni nei piatti, fare un piccolo incavo al centro e adagiarvi un tuorlo crudo. Servire subito, con insalata verde o patatine fritte."
+      ]
+    },
+    "entrecote-bordelaise": {
+      "title": "Entrecôte alla bordolese",
+      "steps": [
+        "Togliere le 2 entrecôte dal frigorifero 30 minuti prima della cottura. Tritare finemente gli scalogni.",
+        "Sciogliere 10 g di burro in un pentolino, far appassire gli scalogni 2 minuti, versare il vino rosso, aggiungere timo, alloro e dado sbriciolato e far ridurre 15 minuti a fuoco medio fino a circa 100 ml.",
+        "Scaldare l'olio in una padella a fuoco vivo e scottare le entrecôte 3 minuti per lato per una cottura al sangue. Salare e pepare.",
+        "Lasciar riposare la carne 5 minuti su un tagliere. Intanto togliere l'alloro dalla salsa e incorporarvi fuori dal fuoco il resto del burro a pezzetti mescolando con la frusta.",
+        "Affettare le entrecôte, nappare con la salsa bordolese e servire con patatine fritte o patate saltate."
+      ]
+    },
+    "moules-marinieres": {
+      "title": "Cozze alla marinara francese",
+      "steps": [
+        "Raschiare e lavare le cozze sotto l'acqua fredda, togliere il bisso ed eliminare quelle rotte o che restano aperte se picchiettate.",
+        "Tritare gli scalogni e l'aglio. In una pentola capiente sciogliere il burro e far appassire scalogni e aglio 2 minuti, poi versare il vino bianco e aggiungere timo, alloro e pepe.",
+        "Portare a ebollizione, aggiungere le cozze, coprire e cuocere 5 o 6 minuti a fuoco vivo scuotendo più volte la pentola, finché tutte le cozze sono aperte.",
+        "Eliminare le cozze rimaste chiuse, cospargere di prezzemolo tritato, mescolare e servire subito con il sugo di cottura e pane o patatine fritte."
+      ]
+    },
+    "grand-aioli": {
+      "title": "Grand aïoli provenzale",
+      "steps": [
+        "Preparare l'aïoli: pestare gli spicchi d'aglio privati dell'anima con un pizzico di sale, aggiungere 1 tuorlo e montare versando l'olio d'oliva prima goccia a goccia e poi a filo, sempre sbattendo. Aggiungere il succo di mezzo limone e tenere al fresco.",
+        "Pelare le patate e le carote, tagliare le carote a tocchetti, spuntare i fagiolini e dividere il cavolfiore in cimette.",
+        "Cuocere patate e carote 25 minuti in acqua salata, aggiungendo fagiolini e cavolfiore negli ultimi 10 minuti.",
+        "Cuocere le 4 uova rimaste 10 minuti in acqua bollente, raffreddarle e sgusciarle.",
+        "Portare a leggero bollore 1,5 litri d'acqua salata con alloro e timo, pochare il merluzzo 8 minuti senza far bollire e scolarlo.",
+        "Disporre il pesce, le verdure e le uova tagliate a metà su un grande piatto e servire tiepido con l'aïoli a parte."
+      ]
+    },
+    "rognons-de-veau-a-la-moutarde": {
+      "title": "Rognoni di vitello alla senape",
+      "steps": [
+        "Cuocere il riso 18 minuti in acqua salata. Nel frattempo togliere il grasso e i nervetti bianchi dai rognoni e tagliarli a bocconcini.",
+        "Tritare gli scalogni e il prezzemolo.",
+        "Scaldare il burro in una padella a fuoco vivo e saltare i rognoni 3 o 4 minuti mescolando, salare, pepare e scolarli in un colino per eliminare il liquido amaro.",
+        "Nella stessa padella far appassire gli scalogni 1 minuto, sfumare con il vino bianco, aggiungere panna e senape e ridurre 3 minuti. Rimettere i rognoni 1 minuto per scaldarli senza bollire, cospargere di prezzemolo e servire con il riso."
+      ]
+    },
+    "lotte-a-l-armoricaine": {
+      "title": "Rana pescatrice all'armoricana",
+      "steps": [
+        "Cuocere il riso 18 minuti in acqua salata. Tagliare la rana pescatrice a medaglioni spessi, salare e pepare.",
+        "Tritare gli scalogni e l'aglio, pelare e tagliare a dadini i pomodori.",
+        "Scaldare olio e burro in una padella alta e dorare i medaglioni 2 minuti per lato. Versare il cognac, fiammeggiare fuori dal fuoco tenendosi a distanza e togliere il pesce.",
+        "Rosolare scalogni e aglio 2 minuti, aggiungere i pomodori, il concentrato, il vino bianco e il peperoncino d'Espelette e cuocere 10 minuti a fuoco dolce. Rimettere la rana pescatrice e cuocere altri 5 minuti coperto.",
+        "Cospargere di dragoncello tritato e servire con il riso."
+      ]
+    },
+    "thon-a-la-basquaise": {
+      "title": "Tonno alla basca",
+      "steps": [
+        "Privare i peperoni dei semi e tagliarli a listarelle, affettare la cipolla, tritare l'aglio, pelare e tagliare a dadini i pomodori.",
+        "Rosolare cipolla e peperoni 10 minuti in 3 cucchiai d'olio d'oliva, aggiungere aglio, pomodori, timo, alloro e peperoncino d'Espelette, salare e cuocere 15 minuti coperto. Nel frattempo cuocere il riso.",
+        "Salare i tranci di tonno e scottarli 1 o 2 minuti per lato in una padella rovente con il resto dell'olio.",
+        "Adagiare il tonno sulla piperade, coprire e cuocere 8 o 10 minuti a fuoco dolce. Servire con il riso."
+      ]
+    },
+    "pommes-duchesse": {
+      "title": "Patate duchessa",
+      "steps": [
+        "Pelare le patate, tagliarle a pezzi e lessarle 25 minuti in acqua salata, scolarle bene e lasciarle asciugare 2 minuti sul fuoco nella pentola.",
+        "Preriscaldare il forno a 200 °C. Passare le patate allo schiacciapatate, aggiungere il burro, 2 tuorli, la noce moscata, il sale e il pepe e mescolare fino a ottenere un purè liscio e sodo.",
+        "Mettere il purè in una sac à poche con bocchetta a stella e formare delle rosette su una teglia rivestita di carta da forno.",
+        "Sbattere l'ultimo uovo, spennellare delicatamente le rosette e infornare 15 minuti, finché sono ben dorate. Servire come contorno di un arrosto."
+      ]
+    },
+    "pommes-dauphines": {
+      "title": "Patate delfine",
+      "steps": [
+        "Pelare le patate, lessarle 25 minuti in acqua salata, scolarle bene e passarle allo schiacciapatate per ottenere un purè asciutto.",
+        "Preparare una pasta choux: portare a ebollizione 125 ml d'acqua con il burro e un pizzico di sale, versare la farina in una volta fuori dal fuoco, mescolare e asciugare 1 minuto sul fuoco. Incorporare le uova una alla volta sbattendo bene.",
+        "Mescolare il purè con la pasta choux e aggiungere la noce moscata e il pepe.",
+        "Scaldare l'olio a 170 °C in una pentola capiente. Formare delle palline di impasto con due cucchiai e friggerle poche alla volta per 3 minuti, finché sono gonfie e dorate. Scolarle su carta assorbente e servire subito."
+      ]
+    },
+    "pommes-anna": {
+      "title": "Patate Anna",
+      "steps": [
+        "Preriscaldare il forno a 200 °C. Sciogliere il burro. Pelare le patate e tagliarle a fettine sottilissime, senza sciacquarle.",
+        "Spennellare di burro uno stampo rotondo da forno o una padella di ghisa.",
+        "Disporre le fettine a cerchi sovrapposti, strato dopo strato, irrorando ogni strato di burro fuso e condendo con sale, pepe e un pizzico di timo. Pressare bene con il dorso di una spatola.",
+        "Coprire con carta da forno e infornare 50 minuti, togliendo la carta negli ultimi 20 minuti, finché la superficie è dorata e la punta di un coltello entra senza resistenza.",
+        "Lasciar riposare 5 minuti, capovolgere il tortino di patate su un piatto e tagliarlo a spicchi."
+      ]
+    },
+    "carottes-vichy": {
+      "title": "Carote Vichy",
+      "steps": [
+        "Pelare le carote e tagliarle a rondelle regolari di circa 3 mm.",
+        "Metterle in una padella alta con il burro, lo zucchero e il sale, coprirle appena d'acqua, coprire lasciando uno spiraglio e cuocere 25 minuti a fuoco medio, finché l'acqua è completamente evaporata.",
+        "Far saltare le carote 1 o 2 minuti nel burro rimasto per glassarle bene.",
+        "Cospargere di prezzemolo tritato e servire come contorno di carne o pesce."
+      ]
+    },
+    "champignons-persilles": {
+      "title": "Funghi trifolati con prezzemolo",
+      "steps": [
+        "Pulire i funghi con un panno umido, eliminare la parte terrosa dei gambi e affettarli o tagliarli in quarti. Tritare finemente l'aglio e il prezzemolo.",
+        "Scaldare olio e burro in una padella grande a fuoco vivo, aggiungere i funghi senza ammassarli e saltarli 8 o 10 minuti, finché la loro acqua è evaporata e sono dorati.",
+        "Aggiungere aglio e prezzemolo, salare, pepare e saltare ancora 1 minuto.",
+        "Servire subito come contorno di carne alla griglia o di una frittata."
+      ]
+    },
+    "potatoes-au-four": {
+      "title": "Patate a spicchi fatte in casa al forno",
+      "steps": [
+        "Preriscaldare il forno a 210 °C. Lavare bene le patate senza pelarle e tagliarle a spicchi nel senso della lunghezza.",
+        "In una ciotola capiente mescolare olio d'oliva, paprika, erbe, aglio schiacciato, sale e pepe, aggiungere gli spicchi e condirli bene.",
+        "Disporli in un solo strato, con la buccia verso il basso, su una teglia rivestita di carta da forno e infornare 35 minuti, girandoli a metà cottura, finché sono dorati e croccanti.",
+        "Servire caldi, con una salsa al formaggio fresco o ketchup."
+      ]
+    },
+    "escargots-de-bourgogne": {
+      "title": "Lumache alla borgognona",
+      "steps": [
+        "Tirare fuori il burro in anticipo perché sia ben morbido. Scolare e sciacquare le lumache.",
+        "Tritare finissimi aglio, scalogno e prezzemolo e mescolarli al burro morbido con sale e pepe per ottenere il burro per lumache.",
+        "Preriscaldare il forno a 220 °C. Infilare una lumaca in ogni guscio vuoto o incavo di un piatto per lumache e chiudere bene con una noce di burro aromatizzato.",
+        "Infornare 10 minuti, finché il burro sfrigola. Servire bollente con pane."
+      ]
+    },
+    "salade-piemontaise": {
+      "title": "Insalata piemontese alla francese",
+      "steps": [
+        "Lessare le patate con la buccia 25 minuti in acqua salata, lasciarle intiepidire, pelarle e tagliarle a dadini.",
+        "Cuocere le uova 10 minuti in acqua bollente, raffreddarle in acqua fredda, sgusciarle e tagliarle a pezzi.",
+        "Tagliare i pomodori a dadini, il prosciutto cotto a quadratini e i cetriolini a rondelle. Sminuzzare l'erba cipollina.",
+        "Mescolare maionese e senape, aggiungere tutti gli ingredienti, salare, pepare e mescolare delicatamente. Tenere in frigo almeno 30 minuti prima di servire."
+      ]
+    },
+    "saumon-a-l-oseille": {
+      "title": "Salmone all'acetosa",
+      "steps": [
+        "Cuocere il riso 18 minuti in acqua salata. Lavare l'acetosa, togliere i gambi e tagliarla a striscioline. Tritare lo scalogno.",
+        "Tagliare il salmone in 4 tranci o scaloppine, salare e pepare.",
+        "Far appassire lo scalogno nel burro 2 minuti, versare il vino bianco e il fumetto di pesce e ridurre della metà, circa 6 minuti. Aggiungere la panna e ridurre ancora finché la salsa vela il cucchiaio.",
+        "Aggiungere l'acetosa fuori dal fuoco, si scioglie in pochi secondi. Cuocere il salmone 2 o 3 minuti per lato in una padella calda, prima dal lato della pelle, perché resti perlaceo all'interno.",
+        "Nappare i piatti con la salsa all'acetosa, adagiarvi il salmone e servire con il riso."
+      ]
     }
   },
   "ingredients": {
@@ -7020,6 +7288,14 @@
     "sirop-glucose": "Sciroppo di glucosio",
     "pain-azyme": "Foglio di ostia",
     "pate-amande": "Pasta di mandorle",
-    "pate-levee-feuilletee": "Pasta sfoglia lievitata (pasta per cornetti)"
+    "pate-levee-feuilletee": "Pasta sfoglia lievitata (pasta per cornetti)",
+    "cognac": "Cognac (brandy)",
+    "entrecote": "Costata di manzo (entrecôte)",
+    "escargots": "Lumache in scatola (con gusci)",
+    "graisse-canard": "Grasso d'anatra",
+    "homard": "Astice",
+    "lotte": "Coda di rana pescatrice",
+    "oseille": "Acetosa",
+    "rognons-veau": "Rognone di vitello"
   }
 }

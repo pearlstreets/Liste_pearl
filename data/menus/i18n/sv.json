@@ -6514,6 +6514,274 @@
         "Häll chokladen i en fonduegryta över en liten brännare på mycket svag värme så att den förblir smält.",
         "Var och en spetsar frukt och kex på en fonduegaffel och doppar dem i den varma chokladen."
       ]
+    },
+    "celeri-remoulade": {
+      "title": "Rotselleri rémoulade",
+      "steps": [
+        "Skala rotsellerin, skär den i fjärdedelar och riv den på rivjärnets fina sida eller skär den i tunna strimlor.",
+        "Ringla genast över saften av en halv citron så att den inte mörknar, salta lätt och blanda.",
+        "Blanda majonnäsen med senapen och rör ner den i sellerin. Peppra.",
+        "Täck över och låt stå kallt i 30 minuter så att sellerin mjuknar. Strö över hackad persilja vid servering."
+      ]
+    },
+    "oeuf-mayonnaise": {
+      "title": "Ägg med majonnäs",
+      "steps": [
+        "Lägg försiktigt ner äggen i en kastrull med kokande vatten och koka dem i 10 minuter.",
+        "Kyl dem i isvatten, skala dem och dela dem på längden.",
+        "Lägg några salladsblad på varje tallrik och placera 4 äggahalvor ovanpå med snittytan nedåt. Salta lätt.",
+        "Täck varje äggahalva med majonnäs, pudra över en nypa paprika och strö över klippt gräslök."
+      ]
+    },
+    "terrine-de-legumes": {
+      "title": "Grönsaksterrin",
+      "steps": [
+        "Sätt ugnen på 160 °C. Skala morötterna och skär dem i stavar, skär zucchinin i stavar med skalet kvar och snoppa haricots verts.",
+        "Koka varje grönsak för sig i kokande saltat vatten: morötter 8 minuter, bönor 6 minuter, zucchini och ärter 3 minuter. Låt rinna av och torka på en handduk.",
+        "Vispa äggen med grädden, färskosten av get, den klippta gräslöken, salt, peppar och muskot.",
+        "Smörj en brödform och lägg i grönsakerna i lager med växlande färger, med lite äggsmet mellan varje lager, och häll sedan i resten.",
+        "Grädda i vattenbad i 1 timme, tills ett knivblad kommer ut torrt.",
+        "Låt svalna och ställ i kylen minst 4 timmar. Stjälp upp och skiva med en mycket vass kniv."
+      ]
+    },
+    "tartare-de-saumon": {
+      "title": "Laxtartar med avokado",
+      "steps": [
+        "Ta bort skinn och ben från den mycket färska laxen av kvalitet för rå konsumtion och skär den med kniv i små tärningar på 5 mm.",
+        "Finhacka schalottenlöken, dillen och gräslöken. Tärna avokadon och ringla över saften av en lime.",
+        "Blanda laxen med schalottenlöken, örterna, olivoljan, saften av den andra limen, salt och peppar.",
+        "Lägg i en ring först ett lager avokado och sedan laxtartaren. Ställ kallt i 10 minuter och servera väl kyld."
+      ]
+    },
+    "crostini-tomate-chevre-basilic": {
+      "title": "Crostini med tomat, färsk getost och basilika",
+      "steps": [
+        "Sätt ugnen på 200 °C. Skär baguetten snett i 1 cm tjocka skivor, pensla dem med olivolja och rosta dem i ugnen i 6 minuter.",
+        "Gnid varje skiva medan den är varm med den halverade vitlöksklyftan.",
+        "Tärna tomaterna, låt dem rinna av och smaksätt med salt, peppar, en skvätt olivolja och strimlad basilika.",
+        "Bred färsk getost på varje crostino, lägg på tomaterna och servera genast."
+      ]
+    },
+    "assiette-antipasti": {
+      "title": "Antipastitallrik",
+      "steps": [
+        "Sätt ugnen på 220 °C. Skiva auberginen och zucchinin på längden i 5 mm tjocka skivor och skär paprikorna i strimlor.",
+        "Bred ut grönsakerna på två plåtar, pensla med 4 matskedar olivolja, salta och rosta i 25 minuter, vänd halvvägs.",
+        "Lägg de varma grönsakerna i en form med skivad vitlök, resten av oljan, peppar och strimlad basilika. Låt svalna något.",
+        "Lägg upp de grillade grönsakerna, lufttorkad skinka, mozzarella i bitar, oliver, kronärtskockshjärtan och soltorkade tomater på ett stort fat. Servera med bröd."
+      ]
+    },
+    "melon-jambon-cru": {
+      "title": "Melon med lufttorkad skinka",
+      "steps": [
+        "Välj väldoftande och tunga meloner. Dela dem på mitten, skrapa ur kärnorna med en sked och skär varje halva i 4 klyftor.",
+        "Skär bort skalet från varje klyfta med en kniv längs fruktens rundning.",
+        "Lägg melonklyftorna på tallrikarna och drapera skivorna av lufttorkad skinka över dem.",
+        "Ringla över en tunn stråle olivolja, mal över lite peppar, strö över basilika och servera väl kyld."
+      ]
+    },
+    "vichyssoise": {
+      "title": "Vichyssoise (kall purjolökssoppa)",
+      "steps": [
+        "Använd bara den vita och den mjuka gröna delen av purjolöken, skölj noga och skiva. Skala och skiva löken, skala potatisen och tärna den.",
+        "Smält smöret i en gryta och fräs purjolök och lök i 10 minuter på låg värme utan att de tar färg.",
+        "Tillsätt potatisen, täck med 1 liter vatten, smula i buljongtärningen och låt sjuda i 25 minuter.",
+        "Mixa mycket slätt, tillsätt grädden, salta och peppra och ställ i kylen minst 3 timmar.",
+        "Servera iskall i skålar, strödd med klippt gräslök."
+      ]
+    },
+    "bisque-de-homard": {
+      "title": "Hummerbisque",
+      "steps": [
+        "Lägg hummrarna i en stor kastrull med kokande saltat vatten i 3 minuter och låt rinna av. Bryt loss stjärtar och klor, lägg köttet kallt och krossa skalen och huvudena.",
+        "Skala och finhacka morot, lök, schalottenlök och vitlök. Skär tomaterna i bitar.",
+        "Hetta upp olja och smör i en gryta, bryn skalen i 5 minuter på hög värme, tillsätt de tärnade grönsakerna och låt fräsa 5 minuter till.",
+        "Häll i konjaken och flambera den av plattan, tillsätt sedan vitt vin, tomater, tomatpuré, timjan, lagerblad, espelettepeppar och ris. Täck med 1,2 liter vatten, salta och låt sjuda i 35 minuter.",
+        "Ta bort lagerbladet, mixa allt och passera genom en fin sil, tryck ordentligt. Tillsätt grädden och värm utan att koka.",
+        "Skär hummerköttet i bitar, fördela i djupa tallrikar och häll den heta bisquen över."
+      ]
+    },
+    "fondue-savoyarde": {
+      "title": "Savojisk ostfondue",
+      "steps": [
+        "Skär baguetten i tärningar med lite skorpa på varje bit och låt dem torka lite i luften.",
+        "Skär bort kanten från ostarna och riv dem eller skär dem i tunna skivor.",
+        "Gnid insidan av fonduegrytan med den halverade vitlöksklyftan, häll i det vita vinet och värm tills det sjuder.",
+        "Tillsätt ostarna en näve i taget på medelvärme och rör hela tiden i en åtta med en träslev, tills fonduen är slät, cirka 10 minuter.",
+        "Rör ut majsstärkelsen i en sked kallt vatten, rör ner den för att binda fonduen och tillsätt sedan muskot och peppar.",
+        "Ställ grytan på rechaun på bordet och doppa brödtärningarna på fonduegafflar, rör om vid varje doppning."
+      ]
+    },
+    "magret-canard-a-l-orange": {
+      "title": "Anka à l'orange",
+      "steps": [
+        "Skala zesten av en apelsin i tunna strimlor och förväll dem 1 minut i kokande vatten. Skala de 3 apelsinerna ända in till fruktköttet och skär ut klyftorna.",
+        "Skåra skinnet på ankbrösten i rutmönster utan att skära i köttet. Smält sockret torrt i en kastrull till ljus kola, späd med vinägern, tillsätt apelsinjuicen och buljongtärningen smulad i 100 ml vatten och koka ner till hälften.",
+        "Lägg ankbrösten med skinnsidan ner i en kall stekpanna och stek i 8 minuter på medelvärme medan du skeder bort fettet, vänd dem sedan och stek 4 minuter på köttsidan. Salta och peppra.",
+        "Låt ankbrösten vila 5 minuter under folie. Red under tiden av såsen med majsstärkelsen utrörd i lite vatten och tillsätt zesten, klyftorna och smöret.",
+        "Skiva ankbrösten, toppa med apelsinsåsen och servera genast."
+      ]
+    },
+    "confit-de-canard-maison": {
+      "title": "Hemgjord ankconfit",
+      "steps": [
+        "Gnid in de 4 anklåren med salt, peppar och timjan, lägg dem i en form med lagerbladen, täck och låt stå i kylen i 12 timmar.",
+        "Sätt ugnen på 120 °C. Skölj låren snabbt i kallt vatten och torka dem väl. Smält ankfettet i en gryta.",
+        "Lägg ner låren och de oskalade vitlöksklyftorna i fettet: de ska vara helt täckta. Lägg på lock och tillaga i ugnen i 3 timmar, tills köttet släpper från benet.",
+        "Lyft ut låren. Skiva potatisen och stek den i 20 minuter i 3 skedar confitfett med den krossade confitvitlöken. Salta.",
+        "Stek låren med skinnsidan ner i en het panna i 5 minuter så att skinnet blir krispigt. Servera med potatisen strödd med persilja.",
+        "För att spara lår, lägg dem i en burk täckta med silat fett: de håller en vecka i kylen."
+      ]
+    },
+    "steak-tartare": {
+      "title": "Råbiff (steak tartare)",
+      "steps": [
+        "Välj mycket färskt kött som köpts samma dag. Putsa senorna från rumpbiffen och hacka köttet fint med kniv utan att det blir mos. Håll kallt.",
+        "Finhacka schalottenlöken, kaprisen, gurkorna och persiljan.",
+        "Strax före servering, blanda köttet med senap, ketchup, worcestershiresås, olivolja, salt, peppar och de hackade tillbehören.",
+        "Forma 4 biffar på tallrikarna, gör en liten grop i mitten och lägg en rå äggula i den. Servera genast, med grönsallad eller pommes frites."
+      ]
+    },
+    "entrecote-bordelaise": {
+      "title": "Entrecôte bordelaise",
+      "steps": [
+        "Ta ut de 2 entrecôtebitarna ur kylen 30 minuter före stekning. Finhacka schalottenlöken.",
+        "Smält 10 g smör i en kastrull, fräs schalottenlöken i 2 minuter, häll i det röda vinet, tillsätt timjan, lagerblad och smulad buljongtärning och låt koka ihop i 15 minuter på medelvärme tills ungefär 100 ml återstår.",
+        "Hetta upp oljan i en stekpanna på hög värme och bryn köttet 3 minuter per sida för blodigt. Salta och peppra.",
+        "Låt köttet vila 5 minuter på en skärbräda. Ta under tiden bort lagerbladet ur såsen och vispa ner resten av smöret i små bitar vid sidan av plattan.",
+        "Skiva köttet, toppa med bordelaisesåsen och servera med pommes frites eller stekt potatis."
+      ]
+    },
+    "moules-marinieres": {
+      "title": "Moules marinières (musslor i vitt vin)",
+      "steps": [
+        "Skrapa och skölj musslorna i kallt vatten, dra bort skäggen och kasta trasiga musslor och de som förblir öppna när man knackar på dem.",
+        "Hacka schalottenlöken och vitlöken. Smält smöret i en stor kastrull och fräs schalottenlök och vitlök i 2 minuter, häll sedan i det vita vinet och tillsätt timjan, lagerblad och peppar.",
+        "Låt koka upp, lägg i musslorna, lägg på lock och koka i 5 till 6 minuter på hög värme medan du skakar kastrullen några gånger, tills alla musslor har öppnat sig.",
+        "Kasta musslor som förblir stängda, strö över hackad persilja, rör om och servera genast med spadet och bröd eller pommes frites."
+      ]
+    },
+    "grand-aioli": {
+      "title": "Grand aïoli",
+      "steps": [
+        "Gör aïolin: stöt vitlöksklyftorna utan grodd med en nypa salt, tillsätt 1 äggula och vispa ner olivoljan först droppvis och sedan i en tunn stråle under ständig vispning. Tillsätt saften av en halv citron och ställ kallt.",
+        "Skala potatisen och morötterna, skär morötterna i bitar, snoppa haricots verts och dela blomkålen i buketter.",
+        "Koka potatis och morötter i 25 minuter i saltat vatten, tillsätt bönor och blomkål de sista 10 minuterna.",
+        "Koka de 4 resterande äggen i 10 minuter, kyl dem och skala dem.",
+        "Låt 1,5 liter saltat vatten sjuda med lagerblad och timjan, pochera torsken i 8 minuter utan att det kokar och låt rinna av.",
+        "Lägg upp fisk, grönsaker och halverade ägg på ett stort fat och servera ljummet med aïolin vid sidan av."
+      ]
+    },
+    "rognons-de-veau-a-la-moutarde": {
+      "title": "Kalvnjurar i senapssås",
+      "steps": [
+        "Koka riset i 18 minuter i saltat vatten. Ta under tiden bort fettet och de vita senorna från njurarna och skär dem i munsbitar.",
+        "Hacka schalottenlöken och persiljan.",
+        "Hetta upp smöret i en stekpanna på hög värme och bryn njurarna i 3 till 4 minuter under omrörning, salta, peppra och låt dem rinna av i en sil för att bli av med den bittra vätskan.",
+        "Fräs schalottenlöken i samma panna i 1 minut, späd med det vita vinet, tillsätt grädde och senap och låt koka ihop i 3 minuter. Värm njurarna i såsen i 1 minut utan att det kokar, strö över persilja och servera med riset."
+      ]
+    },
+    "lotte-a-l-armoricaine": {
+      "title": "Marulk à l'armoricaine",
+      "steps": [
+        "Koka riset i 18 minuter i saltat vatten. Skär marulken i tjocka medaljonger, salta och peppra.",
+        "Hacka schalottenlöken och vitlöken, skala och tärna tomaterna.",
+        "Hetta upp oljan och smöret i en sauterpanna och bryn medaljongerna i 2 minuter per sida. Häll i konjaken, flambera utanför värmen på avstånd och ta sedan upp fisken.",
+        "Fräs schalottenlök och vitlök i 2 minuter, tillsätt tomaterna, tomatpurén, det vita vinet och espelettepeppar och låt sjuda i 10 minuter. Lägg tillbaka marulken och låt koka 5 minuter till under lock.",
+        "Strö över hackad dragon och servera med riset."
+      ]
+    },
+    "thon-a-la-basquaise": {
+      "title": "Tonfisk på baskiskt vis",
+      "steps": [
+        "Kärna ur paprikorna och skär dem i strimlor, skiva löken, hacka vitlöken, skala och tärna tomaterna.",
+        "Fräs lök och paprika i 10 minuter i 3 skedar olivolja, tillsätt vitlök, tomater, timjan, lagerblad och espelettepeppar, salta och låt sjuda under lock i 15 minuter. Koka riset under tiden.",
+        "Salta tonfiskbitarna och bryn dem i 1 till 2 minuter per sida i en mycket het panna med resten av oljan.",
+        "Lägg tonfisken på piperaden, lägg på lock och låt koka i 8 till 10 minuter på låg värme. Servera med riset."
+      ]
+    },
+    "pommes-duchesse": {
+      "title": "Duchessepotatis",
+      "steps": [
+        "Skala potatisen, skär den i bitar och koka i 25 minuter i saltat vatten, häll av ordentligt och låt den ånga av i 2 minuter på plattan i kastrullen.",
+        "Sätt ugnen på 200 °C. Pressa potatisen, tillsätt smöret, 2 äggulor, muskot, salt och peppar och blanda till ett slätt och fast mos.",
+        "Fyll moset i en spritspåse med stjärntyll och spritsa rosetter på en plåt med bakplåtspapper.",
+        "Vispa upp det sista ägget, pensla rosetterna försiktigt och grädda i 15 minuter tills de fått fin färg. Servera till en stek."
+      ]
+    },
+    "pommes-dauphines": {
+      "title": "Pommes dauphine (potatisbollar)",
+      "steps": [
+        "Skala potatisen, koka den i 25 minuter i saltat vatten, häll av ordentligt och pressa den till ett torrt mos.",
+        "Gör en petit choudeg: koka upp 125 ml vatten med smöret och en nypa salt, ta av från värmen, häll i mjölet på en gång, rör och torka degen i 1 minut på plattan. Vispa ner äggen ett i taget.",
+        "Blanda moset med choudegen och tillsätt muskot och peppar.",
+        "Hetta upp oljan till 170 °C i en stor kastrull. Forma små bollar med två skedar och fritera dem några åt gången i 3 minuter tills de pöst upp och fått färg. Låt rinna av på hushållspapper och servera genast."
+      ]
+    },
+    "pommes-anna": {
+      "title": "Pommes Anna (potatiskaka)",
+      "steps": [
+        "Sätt ugnen på 200 °C. Smält smöret. Skala potatisen och skiva den mycket tunt, utan att skölja den.",
+        "Pensla en rund ugnsfast form eller gjutjärnspanna med smör.",
+        "Lägg skivorna i överlappande cirklar, lager för lager, ringla smält smör över varje lager och krydda med salt, peppar och en nypa timjan. Tryck till ordentligt med baksidan av en stekspade.",
+        "Täck med bakplåtspapper och grädda i 50 minuter, ta bort papperet de sista 20 minuterna, tills ytan är gyllene och en knivspets lätt går igenom.",
+        "Låt vila i 5 minuter, stjälp upp potatiskakan på ett fat och skär den i bitar."
+      ]
+    },
+    "carottes-vichy": {
+      "title": "Vichymorötter",
+      "steps": [
+        "Skala morötterna och skär dem i jämna skivor på cirka 3 mm.",
+        "Lägg dem i en sauterpanna med smöret, sockret och saltet, täck precis med vatten, lägg på locket på glänt och koka i 25 minuter på medelvärme tills vattnet har kokat bort helt.",
+        "Vänd morötterna i det kvarvarande smöret i 1 till 2 minuter så att de blir blanka.",
+        "Strö över hackad persilja och servera till kött eller fisk."
+      ]
+    },
+    "champignons-persilles": {
+      "title": "Champinjoner med vitlök och persilja",
+      "steps": [
+        "Rengör champinjonerna med en fuktig trasa, skär bort den jordiga änden av foten och skiva eller dela dem i fyra. Finhacka vitlöken och persiljan.",
+        "Hetta upp oljan och smöret i en stor stekpanna på hög värme, lägg i svampen utan att packa den och stek i 8 till 10 minuter tills vätskan har kokat bort och svampen fått färg.",
+        "Tillsätt vitlök och persilja, salta, peppra och stek ytterligare 1 minut.",
+        "Servera genast till grillat kött eller en omelett."
+      ]
+    },
+    "potatoes-au-four": {
+      "title": "Hemgjorda klyftpotatisar i ugn",
+      "steps": [
+        "Sätt ugnen på 210 °C. Borsta potatisen väl utan att skala den och skär den på längden i klyftor.",
+        "Blanda olivolja, paprikapulver, örter, krossad vitlök, salt och peppar i en stor skål, lägg i klyftorna och vänd runt ordentligt.",
+        "Bred ut dem i ett lager, med skalet nedåt, på en plåt med bakplåtspapper och grädda i 35 minuter, vänd dem halvvägs, tills de är gyllene och krispiga.",
+        "Servera varma, med en dipp på färskost eller ketchup."
+      ]
+    },
+    "escargots-de-bourgogne": {
+      "title": "Vinbergssnäckor på burgundiskt vis",
+      "steps": [
+        "Ta fram smöret i god tid så att det är mycket mjukt. Låt snäckorna rinna av och skölj dem.",
+        "Finhacka vitlök, schalottenlök och persilja mycket fint och blanda med det mjuka smöret, salt och peppar till snigelsmör.",
+        "Sätt ugnen på 220 °C. Lägg en snäcka i varje tomt skal eller fördjupning i en snigelform och förslut väl med en klick snigelsmör.",
+        "Gratinera i 10 minuter tills smöret fräser. Servera rykande het med bröd."
+      ]
+    },
+    "salade-piemontaise": {
+      "title": "Piemontesisk potatissallad",
+      "steps": [
+        "Koka potatisen med skal i 25 minuter i saltat vatten, låt den svalna lite, skala den och skär den i tärningar.",
+        "Koka äggen i 10 minuter, kyl dem i kallt vatten, skala dem och skär dem i bitar.",
+        "Tärna tomaterna, skär skinkan i små rutor och gurkan i skivor. Klipp gräslöken.",
+        "Blanda majonnäs och senap, tillsätt alla ingredienser, salta, peppra och blanda försiktigt. Ställ kallt minst 30 minuter före servering."
+      ]
+    },
+    "saumon-a-l-oseille": {
+      "title": "Lax med syrsås",
+      "steps": [
+        "Koka riset i 18 minuter i saltat vatten. Skölj syran, ta bort stjälkarna och skär den i tunna strimlor. Hacka schalottenlöken.",
+        "Skär laxen i 4 bitar eller skivor, salta och peppra.",
+        "Fräs schalottenlöken i smöret i 2 minuter, häll i vitt vin och fiskfond och koka ner till hälften, cirka 6 minuter. Tillsätt grädden och koka ihop tills såsen täcker skeden.",
+        "Rör i syran utanför värmen, den smälter på några sekunder. Stek laxen 2 till 3 minuter per sida i en het panna, skinnsidan först, så att den förblir glansig i mitten.",
+        "Häll syrsåsen på tallrikarna, lägg laxen ovanpå och servera med riset."
+      ]
     }
   },
   "ingredients": {
@@ -7020,6 +7288,14 @@
     "sirop-glucose": "Glukossirap",
     "pain-azyme": "Oblatark",
     "pate-amande": "Mandelmassa",
-    "pate-levee-feuilletee": "Smördeg med jäst (croissantdeg)"
+    "pate-levee-feuilletee": "Smördeg med jäst (croissantdeg)",
+    "cognac": "Konjak",
+    "entrecote": "Entrecôte",
+    "escargots": "Konserverade sniglar (med skal)",
+    "graisse-canard": "Ankfett",
+    "homard": "Hummer",
+    "lotte": "Marulk (stjärt)",
+    "oseille": "Syra",
+    "rognons-veau": "Kalvnjure"
   }
 }

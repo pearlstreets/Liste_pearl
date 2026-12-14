@@ -6514,6 +6514,274 @@
         "Verter el chocolate en una cazuela de fondue sobre un pequeño hornillo a fuego muy suave para mantenerlo fundido.",
         "Cada uno pincha la fruta y los bizcochos con un tenedor de fondue y los moja en el chocolate caliente."
       ]
+    },
+    "celeri-remoulade": {
+      "title": "Apio nabo en salsa rémoulade",
+      "steps": [
+        "Pelar el apio nabo, cortarlo en cuartos y rallarlo con el lado fino del rallador o cortarlo en juliana fina.",
+        "Rociarlo enseguida con el zumo del medio limón para que no se oscurezca, salar ligeramente y mezclar.",
+        "Mezclar la mayonesa con la mostaza e incorporarla al apio. Añadir pimienta.",
+        "Tapar y dejar reposar 30 minutos en la nevera para que el apio se ablande. Espolvorear con perejil picado al servir."
+      ]
+    },
+    "oeuf-mayonnaise": {
+      "title": "Huevos con mayonesa",
+      "steps": [
+        "Sumergir con cuidado los huevos en un cazo con agua hirviendo y cocerlos 10 minutos.",
+        "Enfriarlos en agua con hielo, pelarlos y cortarlos por la mitad a lo largo.",
+        "Disponer unas hojas de lechuga en cada plato y colocar encima 4 mitades de huevo con el corte hacia abajo. Salar ligeramente.",
+        "Cubrir cada mitad con mayonesa, espolvorear con una pizca de pimentón y esparcir cebollino picado."
+      ]
+    },
+    "terrine-de-legumes": {
+      "title": "Terrina de verduras",
+      "steps": [
+        "Precalentar el horno a 160 °C. Pelar las zanahorias y cortarlas en bastones, cortar el calabacín en bastones con la piel y despuntar las judías verdes.",
+        "Cocer cada verdura por separado en agua hirviendo con sal: zanahorias 8 minutos, judías 6 minutos, calabacín y guisantes 3 minutos. Escurrir y secar sobre un paño.",
+        "Batir los huevos con la nata, el queso fresco de cabra, el cebollino picado, la sal, la pimienta y la nuez moscada.",
+        "Untar con mantequilla un molde de cake y colocar las verduras en capas de colores alternos, vertiendo un poco de la mezcla entre cada capa, y verter el resto.",
+        "Cocer 1 hora al baño maría, hasta que la hoja de un cuchillo salga seca.",
+        "Dejar enfriar y refrigerar al menos 4 horas. Desmoldar y cortar en lonchas con un cuchillo bien afilado."
+      ]
+    },
+    "tartare-de-saumon": {
+      "title": "Tartar de salmón con aguacate",
+      "steps": [
+        "Quitar la piel y las espinas al salmón, muy fresco y apto para consumir crudo, y cortarlo a cuchillo en dados pequeños de 5 mm.",
+        "Picar finamente la chalota, el eneldo y el cebollino. Cortar el aguacate en dados pequeños y rociarlo con el zumo de una lima.",
+        "Mezclar el salmón con la chalota, las hierbas, el aceite de oliva, el zumo de la segunda lima, la sal y la pimienta.",
+        "Con un aro, montar una capa de aguacate y encima el tartar de salmón. Reservar 10 minutos en la nevera y servir muy frío."
+      ]
+    },
+    "crostini-tomate-chevre-basilic": {
+      "title": "Crostini de tomate, queso fresco de cabra y albahaca",
+      "steps": [
+        "Precalentar el horno a 200 °C. Cortar la baguette al bies en rebanadas de 1 cm, pincelarlas con aceite de oliva y dorarlas 6 minutos en el horno.",
+        "Frotar cada rebanada todavía caliente con el diente de ajo partido por la mitad.",
+        "Cortar los tomates en dados pequeños, escurrirlos y aliñarlos con sal, pimienta, un chorrito de aceite de oliva y albahaca picada.",
+        "Untar cada crostino con queso fresco de cabra, cubrir con el tomate y servir enseguida."
+      ]
+    },
+    "assiette-antipasti": {
+      "title": "Plato de antipasti",
+      "steps": [
+        "Precalentar el horno a 220 °C. Cortar la berenjena y el calabacín a lo largo en láminas de 5 mm y los pimientos en tiras.",
+        "Repartir las verduras en dos bandejas, pincelarlas con 4 cucharadas de aceite de oliva, salar y asar 25 minutos dándoles la vuelta a media cocción.",
+        "Poner las verduras calientes en una fuente con el ajo laminado, el resto del aceite, la pimienta y la albahaca picada. Dejar templar.",
+        "Disponer en una fuente grande las verduras asadas, el jamón curado, la mozzarella en trozos, las aceitunas, los corazones de alcachofa y los tomates secos. Servir con pan."
+      ]
+    },
+    "melon-jambon-cru": {
+      "title": "Melón con jamón curado",
+      "steps": [
+        "Elegir melones bien perfumados y pesados. Cortarlos por la mitad, quitar las semillas con una cuchara y cortar cada mitad en 4 tajadas.",
+        "Quitar la corteza de cada tajada con un cuchillo siguiendo la curva de la fruta.",
+        "Colocar las tajadas de melón en los platos y disponer encima las lonchas de jamón curado.",
+        "Rociar con un hilo fino de aceite de oliva, dar una vuelta de molinillo de pimienta, esparcir albahaca y servir bien fresco."
+      ]
+    },
+    "vichyssoise": {
+      "title": "Vichyssoise (crema fría de puerros)",
+      "steps": [
+        "Usar solo la parte blanca y la verde tierna de los puerros, lavarlos bien y cortarlos en rodajas. Pelar y picar la cebolla, pelar las patatas y cortarlas en dados.",
+        "Derretir la mantequilla en una cazuela y rehogar los puerros y la cebolla 10 minutos a fuego suave, sin que tomen color.",
+        "Añadir las patatas, cubrir con 1 litro de agua, desmenuzar la pastilla de caldo y cocer 25 minutos a fuego suave.",
+        "Triturar muy fino, añadir la nata, salar, añadir pimienta y refrigerar al menos 3 horas.",
+        "Servir muy frío en cuencos, espolvoreado con cebollino picado."
+      ]
+    },
+    "bisque-de-homard": {
+      "title": "Bisque de bogavante",
+      "steps": [
+        "Sumergir los bogavantes 3 minutos en una olla grande de agua hirviendo con sal y escurrirlos. Pelar colas y pinzas, guardar la carne en la nevera y machacar los caparazones y las cabezas.",
+        "Pelar y cortar en dados pequeños la zanahoria, la cebolla, la chalota y el ajo. Trocear los tomates.",
+        "Calentar el aceite y la mantequilla en una cazuela, dorar los caparazones 5 minutos a fuego vivo, añadir las verduras en dados y cocinar 5 minutos más.",
+        "Verter el coñac y flambearlo fuera del fuego, y añadir el vino blanco, los tomates, el concentrado de tomate, el tomillo, el laurel, la pimienta de Espelette y el arroz. Cubrir con 1,2 litros de agua, salar y cocer 35 minutos a fuego suave.",
+        "Retirar el laurel, triturar todo y colar por un colador fino presionando bien. Añadir la nata y calentar sin que hierva.",
+        "Cortar la carne de bogavante en trozos, repartirla en platos hondos y verter encima la bisque bien caliente."
+      ]
+    },
+    "fondue-savoyarde": {
+      "title": "Fondue saboyana",
+      "steps": [
+        "Cortar la baguette en dados dejando corteza en cada trozo y dejarlos secar un poco al aire.",
+        "Quitar la corteza de los quesos y rallarlos o cortarlos en láminas finas.",
+        "Frotar el interior del caquelon con el diente de ajo partido, verter el vino blanco y calentarlo hasta que hierva suavemente.",
+        "Añadir los quesos a puñados a fuego medio removiendo sin parar en forma de ocho con una cuchara de madera, hasta que la fondue esté lisa, unos 10 minutos.",
+        "Desleír la maicena en una cucharada de agua fría e incorporarla para ligar la fondue, y añadir la nuez moscada y la pimienta.",
+        "Colocar el caquelon sobre el hornillo en la mesa y mojar los dados de pan pinchados en los tenedores de fondue, removiendo cada vez."
+      ]
+    },
+    "magret-canard-a-l-orange": {
+      "title": "Pato a la naranja",
+      "steps": [
+        "Sacar la piel de una naranja en tiras finas y blanquearla 1 minuto en agua hirviendo. Pelar las 3 naranjas a lo vivo y sacar los gajos.",
+        "Hacer cortes en rombo en la piel de los magrets sin cortar la carne. En un cazo, cocer el azúcar en seco hasta un caramelo rubio, desglasar con el vinagre, añadir el zumo de naranja y la pastilla de caldo desmenuzada en 100 ml de agua y reducir a la mitad.",
+        "Poner los magrets con la piel hacia abajo en una sartén fría y cocinarlos 8 minutos a fuego medio retirando la grasa poco a poco, luego darles la vuelta y cocinarlos 4 minutos por el lado de la carne. Salar y añadir pimienta.",
+        "Dejar reposar los magrets 5 minutos bajo papel de aluminio. Mientras tanto, ligar la salsa con la maicena desleída en un poco de agua y añadir la piel, los gajos y la mantequilla.",
+        "Cortar los magrets en lonchas, napar con la salsa de naranja y servir enseguida."
+      ]
+    },
+    "confit-de-canard-maison": {
+      "title": "Confit de pato casero",
+      "steps": [
+        "Frotar los 4 muslos de pato con la sal, la pimienta y el tomillo, ponerlos en una fuente con el laurel, tapar y dejar en la nevera 12 horas.",
+        "Precalentar el horno a 120 °C. Enjuagar rápidamente los muslos con agua fría y secarlos bien. Derretir la grasa de pato en una cazuela.",
+        "Sumergir los muslos y los dientes de ajo con piel en la grasa: deben quedar totalmente cubiertos. Tapar y cocinar 3 horas en el horno, hasta que la carne se separe del hueso.",
+        "Sacar los muslos. Cortar las patatas en rodajas y saltearlas 20 minutos en 3 cucharadas de grasa del confit con el ajo confitado aplastado. Salar.",
+        "Dorar los muslos por el lado de la piel 5 minutos en una sartén caliente para que la piel quede crujiente. Servir con las patatas espolvoreadas con perejil.",
+        "Para conservar muslos, guardarlos en un tarro cubiertos de grasa colada: se conservan una semana en la nevera."
+      ]
+    },
+    "steak-tartare": {
+      "title": "Steak tartar",
+      "steps": [
+        "Elegir carne muy fresca, comprada el mismo día. Quitar los nervios a la cadera de ternera y picarla fino a cuchillo, sin hacerla puré. Reservar en frío.",
+        "Picar finamente la chalota, las alcaparras, los pepinillos y el perejil.",
+        "Justo antes de servir, mezclar la carne con la mostaza, el kétchup, la salsa Worcestershire, el aceite de oliva, la sal, la pimienta y los condimentos picados.",
+        "Formar 4 tortas en los platos, hacer un pequeño hueco en el centro y colocar una yema de huevo cruda. Servir enseguida, con ensalada verde o patatas fritas."
+      ]
+    },
+    "entrecote-bordelaise": {
+      "title": "Entrecot a la bordelesa",
+      "steps": [
+        "Sacar los 2 entrecots de la nevera 30 minutos antes de cocinarlos. Picar finamente las chalotas.",
+        "Derretir 10 g de mantequilla en un cazo, rehogar las chalotas 2 minutos, verter el vino tinto, añadir el tomillo, el laurel y la pastilla de caldo desmenuzada y reducir 15 minutos a fuego medio hasta tener unos 100 ml.",
+        "Calentar el aceite en una sartén a fuego vivo y marcar los entrecots 3 minutos por cada lado para que queden poco hechos. Salar y añadir pimienta.",
+        "Dejar reposar la carne 5 minutos sobre una tabla. Mientras tanto, retirar el laurel de la salsa e incorporar fuera del fuego el resto de la mantequilla en trocitos batiendo.",
+        "Cortar los entrecots en lonchas, napar con la salsa bordelesa y servir con patatas fritas o salteadas."
+      ]
+    },
+    "moules-marinieres": {
+      "title": "Mejillones a la marinera francesa",
+      "steps": [
+        "Raspar y lavar los mejillones con agua fría, quitarles las barbas y desechar los que estén rotos o sigan abiertos al golpearlos.",
+        "Picar las chalotas y el ajo. En una olla grande, derretir la mantequilla y rehogar las chalotas y el ajo 2 minutos, verter el vino blanco y añadir el tomillo, el laurel y la pimienta.",
+        "Llevar a ebullición, añadir los mejillones, tapar y cocer de 5 a 6 minutos a fuego vivo sacudiendo la olla varias veces, hasta que todos se hayan abierto.",
+        "Desechar los mejillones que sigan cerrados, espolvorear con perejil picado, mezclar y servir enseguida con el jugo de cocción y pan o patatas fritas."
+      ]
+    },
+    "grand-aioli": {
+      "title": "Gran alioli provenzal",
+      "steps": [
+        "Preparar el alioli: machacar los dientes de ajo sin germen con una pizca de sal, añadir 1 yema de huevo y montar vertiendo el aceite de oliva gota a gota y después en hilo, sin dejar de batir. Añadir el zumo del medio limón y reservar en frío.",
+        "Pelar las patatas y las zanahorias, cortar las zanahorias en trozos, despuntar las judías verdes y separar la coliflor en ramilletes.",
+        "Cocer las patatas y las zanahorias 25 minutos en agua con sal, añadiendo las judías y la coliflor los últimos 10 minutos.",
+        "Cocer los 4 huevos restantes 10 minutos en agua hirviendo, enfriarlos y pelarlos.",
+        "Llevar 1,5 litros de agua con sal a hervor suave con el laurel y el tomillo, escalfar el bacalao 8 minutos sin que hierva y escurrirlo.",
+        "Disponer el pescado, las verduras y los huevos partidos por la mitad en una fuente grande y servir templado con el alioli aparte."
+      ]
+    },
+    "rognons-de-veau-a-la-moutarde": {
+      "title": "Riñones de ternera a la mostaza",
+      "steps": [
+        "Cocer el arroz 18 minutos en agua con sal. Mientras tanto, quitar la grasa y los nervios blancos de los riñones y cortarlos en trozos de un bocado.",
+        "Picar las chalotas y el perejil.",
+        "Calentar la mantequilla en una sartén a fuego vivo y saltear los riñones de 3 a 4 minutos removiendo, salpimentar y escurrirlos en un colador para eliminar el jugo amargo.",
+        "En la misma sartén, pochar las chalotas 1 minuto, desglasar con el vino blanco, añadir la nata y la mostaza y reducir 3 minutos. Volver a poner los riñones 1 minuto para calentarlos sin que hierva, espolvorear con perejil y servir con el arroz."
+      ]
+    },
+    "lotte-a-l-armoricaine": {
+      "title": "Rape a la armoricana",
+      "steps": [
+        "Cocer el arroz 18 minutos en agua con sal. Cortar el rape en medallones gruesos y salpimentarlos.",
+        "Picar las chalotas y el ajo, pelar y trocear los tomates.",
+        "Calentar el aceite y la mantequilla en una sartén honda y dorar los medallones 2 minutos por cada lado. Verter el coñac, flambear fuera del fuego manteniéndose a distancia y retirar el pescado.",
+        "Sofreír las chalotas y el ajo 2 minutos, añadir los tomates, el concentrado, el vino blanco y el pimiento de Espelette y cocer a fuego suave 10 minutos. Volver a poner el rape y cocer 5 minutos más tapado.",
+        "Espolvorear con estragón picado y servir con el arroz."
+      ]
+    },
+    "thon-a-la-basquaise": {
+      "title": "Atún a la vasca",
+      "steps": [
+        "Quitar las semillas a los pimientos y cortarlos en tiras, cortar la cebolla en juliana, picar el ajo, pelar y trocear los tomates.",
+        "Sofreír la cebolla y los pimientos 10 minutos en 3 cucharadas de aceite de oliva, añadir el ajo, los tomates, el tomillo, el laurel y el pimiento de Espelette, salar y cocer 15 minutos tapado. Cocer el arroz mientras tanto.",
+        "Salar los filetes de atún y marcarlos de 1 a 2 minutos por cada lado en una sartén muy caliente con el resto del aceite.",
+        "Colocar el atún sobre la piperrada, tapar y cocer de 8 a 10 minutos a fuego suave. Servir con el arroz."
+      ]
+    },
+    "pommes-duchesse": {
+      "title": "Patatas duquesa",
+      "steps": [
+        "Pelar las patatas, cortarlas en trozos y cocerlas 25 minutos en agua con sal, escurrirlas bien y dejarlas secar 2 minutos al fuego en la cacerola.",
+        "Precalentar el horno a 200 °C. Pasar las patatas por el pasapurés, añadir la mantequilla, 2 yemas, la nuez moscada, la sal y la pimienta y mezclar hasta obtener un puré liso y firme.",
+        "Poner el puré en una manga con boquilla rizada y formar rosetas sobre una bandeja cubierta con papel de horno.",
+        "Batir el último huevo, pintar con cuidado las rosetas y hornear 15 minutos, hasta que estén bien doradas. Servir como guarnición de un asado."
+      ]
+    },
+    "pommes-dauphines": {
+      "title": "Patatas delfinas",
+      "steps": [
+        "Pelar las patatas, cocerlas 25 minutos en agua con sal, escurrirlas bien y pasarlas por el pasapurés para obtener un puré seco.",
+        "Preparar una masa choux: llevar a ebullición 125 ml de agua con la mantequilla y una pizca de sal, echar la harina de golpe fuera del fuego, remover y secar la masa 1 minuto al fuego. Incorporar los huevos uno a uno batiendo bien.",
+        "Mezclar el puré con la masa choux y añadir la nuez moscada y la pimienta.",
+        "Calentar el aceite a 170 °C en una cacerola grande. Formar bolitas de masa con dos cucharas y freírlas en tandas pequeñas 3 minutos, hasta que estén infladas y doradas. Escurrir sobre papel absorbente y servir enseguida."
+      ]
+    },
+    "pommes-anna": {
+      "title": "Patatas Anna",
+      "steps": [
+        "Precalentar el horno a 200 °C. Derretir la mantequilla. Pelar las patatas y cortarlas en rodajas muy finas, sin lavarlas.",
+        "Pintar con mantequilla un molde redondo apto para horno o una sartén de hierro fundido.",
+        "Colocar las rodajas en círculos superpuestos, capa a capa, regando cada capa con mantequilla derretida y sazonando con sal, pimienta y una pizca de tomillo. Apretar bien con el dorso de una espátula.",
+        "Cubrir con papel de horno y hornear 50 minutos, retirando el papel los últimos 20 minutos, hasta que la superficie esté dorada y la punta de un cuchillo entre sin resistencia.",
+        "Dejar reposar 5 minutos, desmoldar el pastel de patatas sobre una fuente y cortarlo en porciones."
+      ]
+    },
+    "carottes-vichy": {
+      "title": "Zanahorias Vichy",
+      "steps": [
+        "Pelar las zanahorias y cortarlas en rodajas regulares de unos 3 mm.",
+        "Ponerlas en una sartén honda con la mantequilla, el azúcar y la sal, cubrirlas justo con agua, tapar dejando una rendija y cocer 25 minutos a fuego medio, hasta que el agua se haya evaporado por completo.",
+        "Saltear las zanahorias 1 o 2 minutos en la mantequilla restante para glasearlas bien.",
+        "Espolvorear con perejil picado y servir como guarnición de carne o pescado."
+      ]
+    },
+    "champignons-persilles": {
+      "title": "Champiñones al ajillo con perejil",
+      "steps": [
+        "Limpiar los champiñones con un paño húmedo, cortar el extremo terroso de los pies y laminarlos o cortarlos en cuartos. Picar finamente el ajo y el perejil.",
+        "Calentar el aceite y la mantequilla en una sartén grande a fuego vivo, añadir los champiñones sin amontonarlos y saltearlos de 8 a 10 minutos, hasta que se evapore su agua y estén dorados.",
+        "Añadir el ajo y el perejil, salpimentar y saltear 1 minuto más.",
+        "Servir enseguida como guarnición de carne a la parrilla o de una tortilla."
+      ]
+    },
+    "potatoes-au-four": {
+      "title": "Patatas gajo caseras al horno",
+      "steps": [
+        "Precalentar el horno a 210 °C. Lavar bien las patatas sin pelarlas y cortarlas a lo largo en gajos.",
+        "En un bol grande, mezclar el aceite de oliva, el pimentón, las hierbas, el ajo machacado, la sal y la pimienta, añadir los gajos y rebozarlos bien.",
+        "Extenderlos en una sola capa, con la piel hacia abajo, sobre una bandeja con papel de horno y hornear 35 minutos, dándoles la vuelta a mitad de cocción, hasta que estén dorados y crujientes.",
+        "Servir calientes, con una salsa de queso fresco o kétchup."
+      ]
+    },
+    "escargots-de-bourgogne": {
+      "title": "Caracoles a la borgoñona",
+      "steps": [
+        "Sacar la mantequilla con antelación para que esté bien blanda. Escurrir y enjuagar los caracoles.",
+        "Picar muy finamente el ajo, la chalota y el perejil y mezclarlos con la mantequilla en pomada, la sal y la pimienta para obtener la mantequilla de caracol.",
+        "Precalentar el horno a 220 °C. Meter un caracol en cada concha vacía o hueco de una bandeja para caracoles y cerrar bien con una nuez de mantequilla de caracol.",
+        "Hornear 10 minutos, hasta que la mantequilla chisporrotee. Servir muy caliente con pan."
+      ]
+    },
+    "salade-piemontaise": {
+      "title": "Ensalada piamontesa",
+      "steps": [
+        "Cocer las patatas con piel 25 minutos en agua con sal, dejarlas templar, pelarlas y cortarlas en dados.",
+        "Cocer los huevos 10 minutos en agua hirviendo, enfriarlos en agua fría, pelarlos y cortarlos en trozos.",
+        "Cortar los tomates en dados, el jamón en cuadraditos y los pepinillos en rodajas. Picar el cebollino.",
+        "Mezclar la mayonesa y la mostaza, añadir todos los ingredientes, salpimentar y mezclar con cuidado. Reservar en frío al menos 30 minutos antes de servir."
+      ]
+    },
+    "saumon-a-l-oseille": {
+      "title": "Salmón con salsa de acedera",
+      "steps": [
+        "Cocer el arroz 18 minutos en agua con sal. Lavar la acedera, quitar los tallos y cortarla en tiras finas. Picar la chalota.",
+        "Cortar el salmón en 4 lomos o escalopes y salpimentar.",
+        "Pochar la chalota en la mantequilla 2 minutos, verter el vino blanco y el fumet de pescado y reducir a la mitad, unos 6 minutos. Añadir la nata y reducir hasta que la salsa nape la cuchara.",
+        "Añadir la acedera fuera del fuego, se funde en pocos segundos. Cocinar el salmón 2 o 3 minutos por cada lado en una sartén caliente, primero por el lado de la piel, para que quede nacarado por dentro.",
+        "Napar los platos con la salsa de acedera, colocar el salmón encima y servir con el arroz."
+      ]
     }
   },
   "ingredients": {
@@ -7020,6 +7288,14 @@
     "sirop-glucose": "Jarabe de glucosa",
     "pain-azyme": "Hoja de pan ácimo (oblea)",
     "pate-amande": "Mazapán",
-    "pate-levee-feuilletee": "Masa de hojaldre fermentada (masa de cruasán)"
+    "pate-levee-feuilletee": "Masa de hojaldre fermentada (masa de cruasán)",
+    "cognac": "Coñac",
+    "entrecote": "Entrecot de ternera",
+    "escargots": "Caracoles en conserva (con conchas)",
+    "graisse-canard": "Grasa de pato",
+    "homard": "Bogavante",
+    "lotte": "Rape (cola)",
+    "oseille": "Acedera",
+    "rognons-veau": "Riñones de ternera"
   }
 }
