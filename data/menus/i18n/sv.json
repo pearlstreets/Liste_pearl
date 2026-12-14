@@ -5159,6 +5159,683 @@
         "Stäng burkarna genast, sterilisera dem 10 minuter i kokande vatten och låt dem svalna.",
         "Vänta 3 veckor innan de äts och förvara i kylen efter öppning."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Skål med flingor, mjölk och banan",
+      "steps": [
+        "Häll 40 g flingor i varje skål.",
+        "Skär bananen i skivor och fördela dem över flingorna.",
+        "Häll på den kalla mjölken precis innan du äter, så att flingorna förblir krispiga."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Hemgjord müsli med yoghurt och honung",
+      "steps": [
+        "Hacka hasselnötter och mandlar grovt och tärna de torkade aprikoserna.",
+        "Blanda havregrynen med de hackade nötterna, russinen och aprikoserna.",
+        "Riv äpplet med skal, blanda ner det i müslin och fördela i 4 skålar.",
+        "Lägg en yoghurt i varje skål, ringla över honung och vänta 5 minuter så att flingorna mjuknar."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Bryggkaffe",
+      "steps": [
+        "Värm 750 ml vatten tills det precis börjar sjuda, utan att det kokar.",
+        "Lägg ett pappersfilter i hållaren, skölj det med hett vatten och häll i det malda kaffet.",
+        "Häll lite vatten för att fukta kaffet, vänta 30 sekunder och häll sedan resten långsamt i cirklar.",
+        "Servera genast, sötat efter smak."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème (kaffe med skummad mjölk)",
+      "steps": [
+        "Gör 4 starka kaffe på 40 ml i espressomaskin eller mokabryggare.",
+        "Värm mjölken utan att den kokar och vispa den kraftigt tills den skummar.",
+        "Häll kaffet i stora koppar, fyll på med den varma mjölken och avsluta med lite skum.",
+        "Söta efter smak."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Caffè latte",
+      "steps": [
+        "Gör 4 espresso på 30 ml.",
+        "Värm mjölken tills den är het men inte kokar och skumma den lätt till ett fint, blankt skum.",
+        "Häll varje espresso i ett högt glas, tillsätt den varma mjölken medan du håller tillbaka skummet med en sked och toppa med ett tunt lager skum.",
+        "Söta efter smak."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island iced tea",
+      "steps": [
+        "Pressa citronerna och lös upp sockret i saften.",
+        "Häll vodka, gin, rom, tequila, apelsinlikör och den sötade citronsaften i en shaker full med is och skaka i 10 sekunder.",
+        "Sila upp i 4 höga glas fulla med is.",
+        "Fyll på varje glas med 50 ml cola för tefärgen och garnera med en citronskiva."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Pressa citronen och skär blekselleriet i 4 stavar med bladen kvar.",
+        "Blanda tomatjuice, vodka, citronsaft, worcestershiresås, salt och peppar i en stor kanna.",
+        "Häll över is i 4 höga glas och ställ en selleristav i varje."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old fashioned",
+      "steps": [
+        "Lägg 1 tesked farinsocker, några stänk aromatisk bitter och en sked vatten i varje lågt glas och rör tills det lösts upp.",
+        "Tillsätt 2 stora isbitar och 60 ml whisky och rör i 20 sekunder.",
+        "Vrid en bred apelsinzest över glaset och lägg i den."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso martini",
+      "steps": [
+        "Brygg 160 ml stark espresso på det malda kaffet, lös upp sockret i den och låt svalna något.",
+        "Häll kaffet, vodkan och kaffelikören i en shaker full med is.",
+        "Skaka mycket kraftigt i 20 sekunder så att det blir ett fint skum.",
+        "Sila upp i 4 kylda cocktailglas och servera direkt."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue lagoon",
+      "steps": [
+        "Pressa citronerna och lös upp sockret i saften till en koncentrerad lemonad.",
+        "Fyll 4 höga glas med is och häll 40 ml vodka och 20 ml blå curaçao i varje.",
+        "Tillsätt lemonaden, fyll på med kolsyrat vatten, rör om och garnera med en citronskiva."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai tai",
+      "steps": [
+        "Pressa limefrukterna.",
+        "Häll rom, apelsinlikör, mandelsirap och limesaft i en shaker full med is och skaka i 15 sekunder.",
+        "Sila upp i 4 låga glas fyllda med krossad is och garnera med en myntakvist och ett limeskal."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Pressa limefrukterna och grapefrukten.",
+        "Häll rom, citrussafterna, apelsinjuice, grenadinsirap och kanel i en shaker full med is och skaka i 15 sekunder.",
+        "Sila upp i 4 höga glas fyllda med krossad is och garnera med ett myntablad eller en apelsinklyfta."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco sour",
+      "steps": [
+        "Pressa limefrukterna, lös upp sockret i saften och dela äggen, spara vitorna.",
+        "Häll pisco, den sötade saften och äggvitorna i en shaker utan is och skaka i 15 sekunder så att det skummar.",
+        "Tillsätt isen och skaka ytterligare 15 sekunder.",
+        "Sila upp i 4 glas och droppa lite aromatisk bitter på skummet."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Pressa grapefrukterna och limen och lös upp sockret i safterna.",
+        "Gnid kanten på 4 höga glas med en limeklyfta och doppa den i lite salt.",
+        "Fyll glasen med is, häll i 50 ml tequila och den sötade saften, fyll på med kolsyrat vatten och rör om."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Skiva limen och krama myntabladen lätt mellan fingrarna.",
+        "Lägg mynta, en limeskiva, 20 ml fläderblomssirap och is i 4 stora vinglas.",
+        "Häll i 125 ml mousserande vin per glas, fyll på med kolsyrat vatten och rör försiktigt."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish coffee",
+      "steps": [
+        "Brygg 500 ml varmt, starkt kaffe på det malda kaffet.",
+        "Vispa den väl kylda grädden några sekunder, bara tills den tjocknar utan att bli fast.",
+        "Värm 4 glas på fot med hett vatten, lös upp 1 tesked farinsocker och 40 ml whisky i varje och fyll med varmt kaffe till 2 cm från kanten.",
+        "Häll grädden över baksidan av en sked så att den flyter i ett tjockt lager, och servera utan att röra."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "Vit sangria",
+      "steps": [
+        "Tärna persikorna och äpplet, skiva citronen och halvera druvorna.",
+        "Lägg frukten i en stor karaff med socker och vitt vin, rör om och låt dra i kylen i 2 timmar.",
+        "Tillsätt kolsyrat vatten och is precis före servering och servera med frukt i varje glas."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Rom arrangé med ananas och vanilj",
+      "steps": [
+        "Skala ananasen, ta bort kärnan och skär fruktköttet i stavar.",
+        "Lägg ananasen i en stor ren burk med den kluvna vaniljstången, farinsockret och kanelen och täck med vit rom.",
+        "Förslut och låt dra minst 1 månad mörkt, vänd burken då och då.",
+        "Servera kyld i små glas, med måtta."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Hemgjord limoncello",
+      "steps": [
+        "Tvätta citronerna och skala av det tunna skalet med potatisskalare, utan det bittra vita.",
+        "Lägg skalen i en burk med vodkan, förslut och låt dra 7 dagar mörkt.",
+        "Värm 500 ml vatten med sockret i 5 minuter tills det lösts upp helt och låt sirapen svalna.",
+        "Sila den smaksatta vodkan, blanda med den kalla sirapen och tappa på flaska.",
+        "Förvara i frysen och servera iskall i små glas, med måtta."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Hemgjort apelsinvin",
+      "steps": [
+        "Tvätta apelsinerna och skär dem i klyftor med skalet kvar.",
+        "Lägg dem i en stor burk med vitt vin, vodka, socker och den kluvna vaniljstången, rör om, förslut och låt dra 1 månad svalt och mörkt.",
+        "Sila, tappa på flaska och servera kylt som aperitif, med måtta."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Virgin mojito",
+      "steps": [
+        "Lägg en halv lime i klyftor, 1 tesked farinsocker och några myntablad i varje glas och mortla försiktigt.",
+        "Fyll med krossad is.",
+        "Fyll på med 200 ml kolsyrat vatten, rör nerifrån och upp och garnera med en myntakvist."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Virgin piña colada",
+      "steps": [
+        "Skala ananasen, ta bort kärnan och skär fruktköttet i bitar, spara 4 små klyftor till garnering.",
+        "Mixa ananasen med kokosmjölken, apelsinjuicen, sockret och isen tills drinken är slät och skummig.",
+        "Häll upp i höga glas och garnera med en ananasklyfta."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Pressa citronen och skär blekselleriet i 4 stavar med bladen kvar.",
+        "Blanda tomatjuice, citronsaft, worcestershiresås, salt och peppar i en stor kanna.",
+        "Häll över is i 4 höga glas och ställ en selleristav i varje."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "Fyll 4 höga glas med is och pressa limen.",
+        "Häll 150 ml ingefärsläsk och en skvätt limesaft i varje glas.",
+        "Tillsätt försiktigt 15 ml grenadinsirap, som sjunker till botten, och garnera med ett körsbär."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Virgin spritz med citrus",
+      "steps": [
+        "Pressa grapefrukten och skiva apelsinen.",
+        "Fyll 4 stora vinglas med is och fördela apelsinjuice, grapefruktjuice och grenadinsirap i dem.",
+        "Fyll på med tonic och kolsyrat vatten, rör försiktigt och garnera med en apelsinskiva."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Mocktail med röda bär",
+      "steps": [
+        "Ta bort blasten från jordgubbarna och skär dem i bitar, pressa sedan limefrukterna.",
+        "Mosa grovt jordgubbar, hallon och hälften av blåbären med socker och limesaft i en kanna.",
+        "Fördela i 4 höga glas med några myntablad och is, fyll på med kolsyrat vatten och tillsätt resten av blåbären."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Lemonad med mynta och gurka",
+      "steps": [
+        "Pressa citronerna och lös upp sockret i saften.",
+        "Skär hälften av gurkan i bitar, mixa med myntan och den sötade saften och sila.",
+        "Skiva resten av gurkan tunt.",
+        "Häll blandningen i en karaff med gurkskivorna och isen, fyll på med iskallt kolsyrat vatten och servera."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "Iste med persika",
+      "steps": [
+        "Låt det svarta teet dra 5 minuter i 1 liter nästan kokande vatten, ta sedan ur teet och lös upp sockret.",
+        "Skala 2 persikor, mixa till ett slätt puré och tillsätt det i teet med citronsaften.",
+        "Låt svalna och ställ i kylen i 2 timmar.",
+        "Servera på is med den sista persikan i tunna skivor."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Smaksatt vatten med gurka, citron och mynta",
+      "steps": [
+        "Skiva gurkan och citronen tunt och dela jordgubbarna i fyra.",
+        "Lägg dem i en stor karaff med myntan, häll på 1,5 liter kallt vatten och låt dra i kylen i 1 timme.",
+        "Servera med is och fyll på karaffen med vatten under dagen."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Hemgjord tonic med kinabark",
+      "steps": [
+        "Riv skalet från citronen och limen, pressa saften och skiva citrongräset.",
+        "Låt 500 ml vatten sjuda med kinabarken, citronsyran, skalen, saften och citrongräset och koka sakta under lock i 20 minuter.",
+        "Låt dra över natten, sila flera gånger genom ett kaffefilter tills det är klart och lös upp sockret.",
+        "Förvara sirapen i kylen och servera 1 del sirap till 4 delar kolsyrat vatten på is."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Hemgjord cola med citrus och kryddor",
+      "steps": [
+        "Riv skalet från apelsinen, citronen och limen och riv ingefäran.",
+        "Låt 500 ml vatten sjuda med skalen, ingefäran, kanelen, muskoten, stjärnanisen och vaniljsockret och koka sakta i 20 minuter.",
+        "Tillsätt farinsockret och citronsyran, koka 5 minuter till en brun sirap, sila och låt svalna.",
+        "Förvara i kylen och servera 1 del sirap till 4 delar kolsyrat vatten på is."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Hemgjord kolsyrad apelsinlemonad",
+      "steps": [
+        "Pressa alla apelsiner utom en och citronen och lös upp sockret i saften med apelsinblomvattnet.",
+        "Skiva den sista apelsinen.",
+        "Häll saften i en karaff med skivorna och isen, fyll på med iskallt kolsyrat vatten och servera direkt."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Grön smoothie med spenat, kiwi och banan",
+      "steps": [
+        "Skala kiwierna och bananerna, kärna ur äpplet utan att skala det och pressa citronen.",
+        "Mixa babyspenaten med mandeldrycken tills inga bladbitar finns kvar.",
+        "Tillsätt frukten, citronsaften och isen, mixa igen och servera direkt."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "Iskaffe latte",
+      "steps": [
+        "Brygg 200 ml starkt kaffe och lös upp sockret i det.",
+        "Fyll 4 höga glas med is och häll 150 ml kall mjölk i varje.",
+        "Häll kaffet långsamt över mjölken så att två lager bildas och rör om först när du dricker."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Dalgonakaffe",
+      "steps": [
+        "Lägg snabbkaffet, sockret och 4 matskedar kokande vatten i en skål.",
+        "Vispa med elvisp i 3 till 4 minuter till ett tjockt, ljust och fast skum.",
+        "Fyll 4 glas med is och kall mjölk.",
+        "Klicka kaffeskummet på mjölken och rör om först när du dricker."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Hemgjord orgeatsirap",
+      "steps": [
+        "Blötlägg mandlarna i kallt vatten i 2 timmar och låt rinna av.",
+        "Mixa mandlarna med 500 ml färskt vatten, låt vila 30 minuter och sila genom en fin duk, pressa väl.",
+        "Värm den vita vätskan med sockret i 5 minuter på låg värme utan att koka, tills det lösts upp.",
+        "Ta av från värmen, tillsätt apelsinblomvattnet, tappa på flaska och förvara i kylen."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Hemgjord vattenkefir",
+      "steps": [
+        "Lös upp sockret i 1,5 liter oklorerat vatten i en stor glasburk och tillsätt kefirkornen, citronskivorna och de torkade aprikoserna.",
+        "Täck med en duk och låt jäsa i 48 timmar i rumstemperatur, tills de torkade frukterna flyter upp.",
+        "Sila för att ta vara på kornen, pressa citronen i drycken, tappa på slutna flaskor och låt stå 24 timmar till så att den blir bubblig.",
+        "Ställ i kylen och öppna flaskorna försiktigt."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Smörgås med nougatkräm",
+      "steps": [
+        "Skär baguetten i 4 bitar och dela varje bit på längden.",
+        "Rosta bröden lätt om du vill ha dem krispiga.",
+        "Bred ett tunt lager choklad- och hasselnötskräm på varje bit och servera."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Skorpor med smör och sylt",
+      "steps": [
+        "Ta fram smöret 10 minuter innan så att det blir lätt att breda.",
+        "Bred smör på skorporna platt på en skärbräda, utan att trycka för hårt så att de inte går sönder.",
+        "Lägg en sked sylt på varje skorpa och servera 3 per person."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Hemgjord jordgubbsmjölk",
+      "steps": [
+        "Skölj och snoppa jordgubbarna.",
+        "Mixa jordgubbarna med sockret och vaniljsockret till en slät puré.",
+        "Tillsätt den kalla mjölken och mixa ytterligare 30 sekunder så att det skummar.",
+        "Servera väl kyld, genast."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Baguette med skinka och smör",
+      "steps": [
+        "Ta fram smöret 15 minuter innan så att det blir mjukt.",
+        "Dela varje baguette i två bitar och skär upp dem på längden utan att dela halvorna.",
+        "Bred rikligt med smör på båda insidorna.",
+        "Lägg i 2 vikta skivor skinka, stäng och tryck lätt."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Pasta med smör och parmesan",
+      "steps": [
+        "Koka upp en stor kastrull vatten och salta.",
+        "Koka pastan enligt tiden på förpackningen och rör om då och då.",
+        "Häll av och spara en liten slev kokvatten.",
+        "Lägg tillbaka pastan i kastrullen från värmen med smöret i bitar och kokvattnet och rör tills smöret täcker pastan.",
+        "Servera med riven parmesan och lite peppar."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Hemgjorda söta popcorn",
+      "steps": [
+        "Värm oljan på medelvärme i en stor tjockbottnad kastrull med 3 majskorn tills de poppar.",
+        "Häll i resten av majsen i ett lager, lägg på locket och skaka kastrullen då och då tills det poppar med 2 sekunders mellanrum.",
+        "Ta från värmen, strö genast över sockret, lägg på locket och skaka så att allt täcks.",
+        "Häll upp i en skål och sortera bort de opoppade kornen."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Mellanmål med bröd och chokladbit",
+      "steps": [
+        "Skär baguetten i 4 bitar och skär upp dem på längden utan att dela halvorna.",
+        "Bryt chokladen i 4 bitar om 25 g.",
+        "Stoppa en chokladbit i varje brödbit, tryck lätt och servera."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Komplett skotsk frukost",
+      "steps": [
+        "Koka de skalade potatisarna 20 minuter i saltat vatten, mosa dem med smöret och arbeta in mjölet till en mjuk deg.",
+        "Kavla ut degen till 5 mm, skär i trianglar och bryn potatiskakorna 3 minuter per sida i en torr panna.",
+        "Bryn korvarna i 12 minuter på medelvärme i lite olja och lägg sedan i bacon och skivor av blodpudding, 2 minuter per sida.",
+        "Värm de avrunna bönorna i tomatsåsen i 5 minuter och stek svamp och halverade tomater i 5 minuter.",
+        "Stek äggen, salta, peppra och servera allt varmt med potatiskakorna."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Komplett irländsk frukost",
+      "steps": [
+        "Bryn korvarna i 12 minuter på medelvärme i lite olja och vänd dem ofta.",
+        "Lägg i bacon och skivor av blodpudding, 2 till 3 minuter per sida, och håll varmt.",
+        "Stek svamp och halverade tomater i samma panna i 5 minuter med hälften av smöret.",
+        "Värm de avrunna bönorna i tomatsåsen i 5 minuter, rosta brödskivorna och bred på smör.",
+        "Stek äggen, salta, peppra och servera med resten rykande varmt."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Stekt blodpudding på rostat bröd med stekt ägg",
+      "steps": [
+        "Skala blodpuddingen och skär den i 1,5 cm tjocka skivor.",
+        "Stek skivorna 3 minuter per sida i hälften av smöret på medelvärme tills de är krispiga.",
+        "Stek de halverade tomaterna i 3 minuter och rosta brödet.",
+        "Stek äggen i resten av smöret, salta, peppra och lägg blodpudding och ägg på brödet med tomaterna."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Rökt sill med citronsmör och rostat bröd",
+      "steps": [
+        "Sätt ugnen på 200 °C och lägg de uppvikta rökta sillarna med skinnsidan nedåt på en plåt.",
+        "Lägg hälften av smöret i klickar ovanpå, peppra och baka i 5 minuter.",
+        "Rosta under tiden brödet och bred på resten av smöret.",
+        "Servera sillen med stekskyn, en citronklyfta, hackad persilja och det rostade brödet."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Förlorade ägg på rostat bröd",
+      "steps": [
+        "Låt en stor kastrull vatten sjuda och tillsätt vinägern, utan salt.",
+        "Knäck varje ägg i en liten kopp och rör om i vattnet med en sked så att det bildas en lätt virvel.",
+        "Låt äggen glida ner ett i taget i mitten och pochera i 3 minuter tills vitan stelnat och gulan är krämig.",
+        "Låt rinna av på hushållspapper, lägg på det smörade brödet, salta, peppra och strö över gräslök."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Färskpressad apelsinjuice",
+      "steps": [
+        "Rulla apelsinerna hårt mot bänken så att de mjuknar och dela dem på mitten.",
+        "Pressa dem på citruspressen och vrid ordentligt för att få ut all fruktkött.",
+        "Ta bort kärnorna, häll upp i glas och drick direkt för att behålla vitaminerna."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Hemgjord äppeljuice",
+      "steps": [
+        "Skölj äpplena, ta bort skaften och skär dem i klyftor utan att skala.",
+        "Kör dem i en råsaftcentrifug eller juicepress.",
+        "Tillsätt saften av en halv citron så att den inte mörknar, rör om och servera väl kyld."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Morot-, apelsin- och ingefärsjuice",
+      "steps": [
+        "Skala morötterna och ingefäran och skär dem i bitar.",
+        "Skala apelsinerna ända in till fruktköttet och dela dem i klyftor.",
+        "Kör allt i råsaftcentrifugen, rör om och servera direkt, gärna med is."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Färskpressad grapefruktjuice",
+      "steps": [
+        "Dela grapefrukterna på mitten.",
+        "Pressa dem på citruspressen och sila bort kärnorna.",
+        "Tillsätt lite honung efter smak, rör om och servera direkt."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Hemgjord druvjuice",
+      "steps": [
+        "Skölj druvorna och repa av dem från stjälkarna.",
+        "Kör druvorna i en juicepress, eller mixa och sila genom en fin sil medan du pressar med en slev.",
+        "Tillsätt några droppar citron, rör om och servera väl kyld."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Hemgjord tomatjuice",
+      "steps": [
+        "Skär tomaterna i klyftor och bladselleri i bitar.",
+        "Låt dem koka under lock på svag värme i 15 minuter och rör om då och då.",
+        "Passera genom en passerkvarn eller fin sil för att få bort skal och kärnor.",
+        "Smaka av med citronsaft, salt och peppar, låt svalna och servera väl kyld."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Färsk ananasjuice",
+      "steps": [
+        "Skala ananasen, ta bort den hårda kärnan och skär fruktköttet i bitar.",
+        "Kör bitarna i råsaftcentrifugen, eller mixa och sila.",
+        "Tillsätt limesaften, rör om och servera kall med ett myntablad."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Hemgjord multivitaminjuice",
+      "steps": [
+        "Pressa apelsinerna och citronen.",
+        "Skala mangon, ananasen, kiwierna och bananerna och skär dem i bitar.",
+        "Mixa frukten med citrussaften tills den är slät.",
+        "Sila om du vill ha den tunnare och servera direkt väl kyld."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Grön juice med äpple, gurka och spenat",
+      "steps": [
+        "Skölj äpplena, gurkan, spenaten och bladsellerin.",
+        "Skär äpplena i klyftor, gurkan och sellerin i bitar och skala ingefäran.",
+        "Kör allt i juicepressen och varva blad och frukt.",
+        "Tillsätt citronsaften, rör om och drick direkt."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Hemgjord cappuccino",
+      "steps": [
+        "Gör 4 starka kaffe med det malda kaffet i en mokabryggare eller maskin.",
+        "Värm mjölken utan att den kokar och skumma den med visp, mjölkskummare eller genom att skaka den i en stängd burk tills volymen fördubblats.",
+        "Häll kaffet i koppar, tillsätt en tredjedel varm mjölk och sedan en tredjedel skum.",
+        "Pudra över kakao och servera direkt."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Hemgjord kombucha på svart te",
+      "steps": [
+        "Låt teet dra i 10 minuter i 1 liter kokande vatten, ta upp teet och lös upp sockret.",
+        "Låt svalna helt och häll i en stor ren glasburk med kombuchakulturen och dess vätska.",
+        "Täck med en duk som hålls fast med ett gummiband och låt jäsa i 7 dagar i rumstemperatur, skyddat från ljus.",
+        "Smaka: den ska vara lätt syrlig. Ta upp kulturen, sila, tappa på flaskor och ställ kallt."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Gyllene mjölk med gurkmeja",
+      "steps": [
+        "Skala och riv ingefäran fint.",
+        "Värm mjölken med gurkmeja, ingefära, kanel och en nypa peppar i 5 minuter på svag värme utan att koka, under omvispning.",
+        "Sila, söta med honungen och servera rykande het."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Äggtoddy med rom",
+      "steps": [
+        "Vispa äggulorna med sockret tills smeten är ljus.",
+        "Värm mjölk, grädde, kanel och hälften av muskoten utan att koka och häll lite i taget över gulorna under vispning.",
+        "Värm allt igen på svag värme i 8 minuter under omrörning tills krämen täcker skeden, utan att det kokar.",
+        "Ta från värmen, tillsätt romen, låt svalna och ställ kallt i minst 2 timmar.",
+        "Servera i glas, pudrat med resten av muskoten."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "Lägg en halv lime i klyftor, 1 tesked farinsocker och några myntablad i varje glas och mortla försiktigt.",
+        "Fyll med krossad is och häll i 50 ml rom.",
+        "Fyll på med kolsyrat vatten, rör nerifrån och upp och garnera med en myntakvist."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña colada",
+      "steps": [
+        "Skala ananasen, ta bort kärnan och skär fruktköttet i bitar, spara 4 små klyftor till garnering.",
+        "Mixa ananasen med kokosmjölken, romen, sockret och isen tills drinken är slät och skummig.",
+        "Häll upp i höga glas och garnera med en ananasklyfta."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caipirinha",
+      "steps": [
+        "Skär varje lime i 8 bitar och lägg en lime per lågt glas med 2 teskedar farinsocker.",
+        "Mortla ordentligt så att saften frigörs och sockret löses upp.",
+        "Fyll med krossad is, häll i 60 ml cachaça per glas och rör om."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daiquiri",
+      "steps": [
+        "Pressa limefrukterna och lös upp sockret i saften.",
+        "Häll den sötade saften och romen i en shaker full med is och skaka kraftigt i 15 sekunder.",
+        "Sila upp i väl kylda cocktailglas och servera direkt."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Pressa limefrukterna och skär 4 tunna zeststrimlor.",
+        "Häll vodka, apelsinlikör, tranbärsjuice och limesaft i en shaker full med is och skaka i 15 sekunder.",
+        "Sila upp i kylda cocktailglas och garnera med en limezest."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "Fyll 4 stora vinglas med is och skiva apelsinen.",
+        "Häll 90 ml mousserande vin i varje glas, sedan 60 ml röd bitter, och toppa med en skvätt kolsyrat vatten.",
+        "Rör försiktigt och garnera med en apelsinskiva."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "Fyll 4 låga glas med stora isbitar och skär 4 breda apelsinzester.",
+        "Häll 30 ml gin, 30 ml röd vermouth och 30 ml röd bitter i varje glas.",
+        "Rör i 20 sekunder, vrid en apelsinzest över glaset och lägg i den."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "Fyll 4 glas med is och skär apelsinen i halva skivor.",
+        "Häll 30 ml röd bitter och 30 ml röd vermouth i varje glas.",
+        "Fyll på med 60 ml kolsyrat vatten, rör försiktigt och lägg i en halv apelsinskiva."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Skala och kärna ur persikorna och mixa fruktköttet med sockret till ett mycket slätt puré.",
+        "Fördela purén i 4 väl kylda champagneglas, cirka 60 ml per glas.",
+        "Häll långsamt i det iskalla mousserande vinet under omrörning och servera direkt."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Pressa apelsinerna och sila saften för att få bort fruktköttet.",
+        "Häll 75 ml väl kyld apelsinjuice i vart och ett av de 4 champagneglasen.",
+        "Fyll försiktigt på med det iskalla mousserande vinet och servera direkt."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "Kir med vitt vin",
+      "steps": [
+        "Kyl det torra vita vinet och 4 vinglas ordentligt.",
+        "Häll 20 ml svartvinbärslikör i botten av varje glas.",
+        "Fyll på med 150 ml kallt vitt vin och servera utan att röra, som aperitif."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Sangria med rött vin",
+      "steps": [
+        "Skiva apelsinen och citronen och tärna äpplet.",
+        "Lägg dem i en stor karaff med socker, kanel, apelsinlikör och rött vin, rör om och låt dra i kylen i 2 timmar.",
+        "Tillsätt kolsyrat vatten och is precis före servering och servera med lite frukt i varje glas."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti punch",
+      "steps": [
+        "Skär limefrukterna i tjocka skivor, lägg en i varje litet glas och krama den lätt.",
+        "Tillsätt 1 tesked farinsocker per glas och rör väl så att det löses i saften.",
+        "Häll i 50 ml vit jordbruksrom, rör om och servera utan is, att smutta på."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow mule",
+      "steps": [
+        "Fyll 4 metallmuggar eller glas med is och pressa limefrukterna, spara 4 klyftor.",
+        "Häll 50 ml vodka och limesaften i varje mugg.",
+        "Fyll på med 120 ml ingefärsläsk, rör om och garnera med en limeklyfta och mynta."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin och tonic",
+      "steps": [
+        "Fyll 4 stora ballongglas med is och skiva limen.",
+        "Häll 50 ml gin i varje glas och lägg i en limeskiva.",
+        "Fyll på med 150 ml väl kyld tonic längs en sked och rör bara en gång."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba libre",
+      "steps": [
+        "Skär limefrukterna i klyftor, krama 2 i varje högt glas och lägg i dem.",
+        "Fyll glasen med is och häll 50 ml rom i varje.",
+        "Fyll på med 150 ml kall cola, rör försiktigt och servera."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila sunrise",
+      "steps": [
+        "Fyll 4 höga glas med is och häll 50 ml tequila i varje.",
+        "Tillsätt 125 ml apelsinjuice per glas och rör om.",
+        "Häll långsamt 15 ml grenadinsirap längs kanten så att den sjunker och bildar en färgövergång, och garnera med en apelsinskiva."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the beach",
+      "steps": [
+        "Fyll en shaker och 4 höga glas med is.",
+        "Häll vodka, persikolikör, apelsinjuice och tranbärsjuice i shakern och skaka i 10 sekunder.",
+        "Fördela i glasen och garnera med en bit apelsin."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Fårtarm (för merguez)",
     "cornichon-frais": "Färska inläggningsgurkor",
     "levain": "Surdegsgrund",
-    "psyllium": "Psylliumfrön, pulver"
+    "psyllium": "Psylliumfrön, pulver",
+    "vodka": "Vodka",
+    "gin": "Gin",
+    "tequila": "Tequila",
+    "whisky": "Whisky",
+    "cachaca": "Cachaça",
+    "pisco": "Pisco",
+    "bitter-rouge": "Italiensk röd bitter",
+    "vermouth-rouge": "Röd vermouth",
+    "vin-petillant": "Torrt mousserande vin",
+    "liqueur-orange": "Apelsinlikör (triple sec)",
+    "curacao-bleu": "Blå curaçaolikör",
+    "creme-cassis": "Svartvinbärslikör",
+    "liqueur-cafe": "Kaffelikör",
+    "liqueur-peche": "Persikolikör",
+    "bitters-aromatiques": "Aromatisk bitter",
+    "sirop-grenadine": "Grenadinsirap",
+    "sirop-orgeat": "Mandelsirap (orgeat)",
+    "sirop-sureau": "Fläderblomssaft",
+    "ginger-beer": "Stark ingefärsläsk",
+    "tonic": "Tonic",
+    "cola": "Cola",
+    "jus-canneberge": "Tranbärsjuice",
+    "jus-tomate": "Tomatjuice",
+    "sauce-worcestershire": "Worcestershiresås",
+    "cereales": "Frukostflingor (majsflingor)",
+    "biscotte": "Skorpa",
+    "mais-popcorn": "Popcornmajs",
+    "hareng-fume": "Rökt sill (kipper)",
+    "mere-kombucha": "Kombuchamoder med startvätska",
+    "grains-kefir-fruits": "Vattenkefirkorn",
+    "ecorce-quinquina": "Kinabarkpulver"
   }
 }

@@ -5159,6 +5159,683 @@
         "Chiudere subito i barattoli, sterilizzarli 10 minuti in acqua bollente e lasciarli raffreddare.",
         "Attendere 3 settimane prima di gustarli, poi conservare in frigorifero dopo l'apertura."
       ]
+    },
+    "bol-cereales-lait-banane": {
+      "title": "Ciotola di cereali con latte e banana",
+      "steps": [
+        "Versare 40 g di cereali in ogni ciotola.",
+        "Tagliare la banana a rondelle e distribuirle sui cereali.",
+        "Versare il latte freddo appena prima di mangiare, così i cereali restano croccanti."
+      ]
+    },
+    "bol-muesli-maison-yaourt-miel": {
+      "title": "Ciotola di muesli fatto in casa con yogurt e miele",
+      "steps": [
+        "Tritare grossolanamente nocciole e mandorle e tagliare le albicocche secche a dadini.",
+        "Mescolare i fiocchi d'avena con la frutta secca tritata, l'uvetta e le albicocche.",
+        "Grattugiare la mela con la buccia, unirla al muesli e distribuire in 4 ciotole.",
+        "Aggiungere uno yogurt in ogni ciotola, irrorare di miele e attendere 5 minuti che i fiocchi si ammorbidiscano."
+      ]
+    },
+    "cafe-filtre-maison": {
+      "title": "Caffè filtro",
+      "steps": [
+        "Scaldare 750 ml d'acqua fino al primo fremito, senza farla bollire.",
+        "Mettere un filtro di carta nel portafiltro, sciacquarlo con acqua calda e versarvi il caffè macinato.",
+        "Versare un po' d'acqua per bagnare il caffè, attendere 30 secondi, poi versare il resto lentamente a cerchi.",
+        "Servire subito, zuccherato a piacere."
+      ]
+    },
+    "cafe-creme-lait-mousseux": {
+      "title": "Café crème (caffè con latte schiumato)",
+      "steps": [
+        "Preparare 4 caffè ristretti da 40 ml con la macchina espresso o la moka.",
+        "Scaldare il latte senza farlo bollire e montarlo energicamente fino a renderlo schiumoso.",
+        "Versare il caffè in tazze grandi, completare con il latte caldo e finire con un po' di schiuma.",
+        "Zuccherare a piacere."
+      ]
+    },
+    "cafe-latte-maison": {
+      "title": "Caffellatte",
+      "steps": [
+        "Preparare 4 espressi da 30 ml.",
+        "Scaldare il latte senza farlo bollire e montarlo leggermente fino a ottenere una schiuma fine e lucida.",
+        "Versare ogni espresso in un bicchiere alto, aggiungere il latte caldo trattenendo la schiuma con un cucchiaio, poi coprire con un sottile strato di schiuma.",
+        "Zuccherare a piacere."
+      ]
+    },
+    "long-island-iced-tea-maison": {
+      "title": "Long Island iced tea",
+      "steps": [
+        "Spremere i limoni e sciogliere lo zucchero nel succo.",
+        "Versare in uno shaker pieno di ghiaccio la vodka, il gin, il rum, la tequila, il liquore all'arancia e il succo di limone zuccherato e agitare per 10 secondi.",
+        "Filtrare in 4 bicchieri alti pieni di ghiaccio.",
+        "Completare ogni bicchiere con 50 ml di cola per dargli il colore del tè e decorare con una fetta di limone."
+      ]
+    },
+    "bloody-mary-vodka-tomate": {
+      "title": "Bloody Mary",
+      "steps": [
+        "Spremere il limone e tagliare il sedano in 4 bastoncini con le foglie.",
+        "In una grande caraffa mescolare il succo di pomodoro, la vodka, il succo di limone, la salsa Worcestershire, il sale e il pepe.",
+        "Versare sul ghiaccio in 4 bicchieri alti e infilare un bastoncino di sedano in ciascuno."
+      ]
+    },
+    "old-fashioned-whisky-orange": {
+      "title": "Old fashioned",
+      "steps": [
+        "In ogni bicchiere basso mettere 1 cucchiaino di zucchero di canna, qualche goccia di amaro aromatico e un cucchiaio d'acqua e mescolare fino a scioglierlo.",
+        "Aggiungere 2 cubetti grandi e 60 ml di whisky e mescolare per 20 secondi.",
+        "Spremere una larga scorza d'arancia sopra il bicchiere e lasciarla dentro."
+      ]
+    },
+    "espresso-martini-vodka-cafe": {
+      "title": "Espresso martini",
+      "steps": [
+        "Preparare 160 ml di espresso ben forte con il caffè macinato, scioglierci lo zucchero e lasciar intiepidire.",
+        "Versare il caffè, la vodka e il liquore al caffè in uno shaker pieno di ghiaccio.",
+        "Agitare con molta energia per 20 secondi per ottenere una bella schiuma.",
+        "Filtrare in 4 coppette ghiacciate e servire subito."
+      ]
+    },
+    "blue-lagoon-vodka-curacao": {
+      "title": "Blue lagoon",
+      "steps": [
+        "Spremere i limoni e sciogliere lo zucchero nel succo per fare una limonata concentrata.",
+        "Riempire di ghiaccio 4 bicchieri alti e versare in ognuno 40 ml di vodka e 20 ml di curaçao blu.",
+        "Aggiungere la limonata, completare con acqua frizzante, mescolare e decorare con una fetta di limone."
+      ]
+    },
+    "mai-tai-rhum-orgeat": {
+      "title": "Mai tai",
+      "steps": [
+        "Spremere i lime.",
+        "Versare il rum, il liquore all'arancia, lo sciroppo d'orzata e il succo di lime in uno shaker pieno di ghiaccio e agitare per 15 secondi.",
+        "Filtrare in 4 bicchieri bassi pieni di ghiaccio tritato e decorare con un rametto di menta e una buccia di lime."
+      ]
+    },
+    "zombie-rhum-agrumes-grenadine": {
+      "title": "Zombie",
+      "steps": [
+        "Spremere i lime e il pompelmo.",
+        "Versare il rum, i succhi di agrumi, il succo d'arancia, lo sciroppo di granatina e la cannella in uno shaker pieno di ghiaccio e agitare per 15 secondi.",
+        "Filtrare in 4 bicchieri alti pieni di ghiaccio tritato e decorare con una foglia di menta o uno spicchio d'arancia."
+      ]
+    },
+    "pisco-sour-citron-vert-blanc-oeuf": {
+      "title": "Pisco sour",
+      "steps": [
+        "Spremere i lime, sciogliere lo zucchero nel succo e separare gli albumi dai tuorli, tenendo gli albumi.",
+        "Versare il pisco, il succo zuccherato e gli albumi in uno shaker senza ghiaccio e agitare 15 secondi per far schiumare.",
+        "Aggiungere il ghiaccio e agitare altri 15 secondi.",
+        "Filtrare in 4 bicchieri e mettere qualche goccia di amaro aromatico sulla schiuma."
+      ]
+    },
+    "paloma-tequila-pamplemousse": {
+      "title": "Paloma",
+      "steps": [
+        "Spremere i pompelmi e il lime e sciogliere lo zucchero nei succhi.",
+        "Strofinare il bordo di 4 bicchieri alti con uno spicchio di lime e passarlo in un po' di sale.",
+        "Riempire i bicchieri di ghiaccio, versare 50 ml di tequila e il succo zuccherato, completare con acqua frizzante e mescolare."
+      ]
+    },
+    "hugo-sureau-menthe-vin-petillant": {
+      "title": "Hugo",
+      "steps": [
+        "Tagliare il lime a rondelle e stropicciare leggermente le foglie di menta tra le dita.",
+        "In 4 grandi calici mettere la menta, una rondella di lime, 20 ml di sciroppo di sambuco e il ghiaccio.",
+        "Versare 125 ml di vino spumante per calice, completare con acqua frizzante e mescolare piano."
+      ]
+    },
+    "irish-coffee-whisky-creme": {
+      "title": "Irish coffee",
+      "steps": [
+        "Preparare 500 ml di caffè caldo e ben forte con il caffè macinato.",
+        "Montare la panna ben fredda per qualche secondo, solo finché si addensa senza diventare soda.",
+        "Scaldare 4 bicchieri a calice con acqua bollente, scioglierci 1 cucchiaino di zucchero di canna e 40 ml di whisky, poi aggiungere il caffè caldo fino a 2 cm dal bordo.",
+        "Versare la panna sul dorso di un cucchiaio perché galleggi in uno strato spesso e servire senza mescolare."
+      ]
+    },
+    "sangria-blanche-peche-raisin": {
+      "title": "Sangria bianca",
+      "steps": [
+        "Tagliare a dadini le pesche e la mela, il limone a rondelle e gli acini d'uva a metà.",
+        "Mettere la frutta in una grande caraffa con lo zucchero e il vino bianco, mescolare e lasciar macerare 2 ore in frigo.",
+        "Al momento di servire aggiungere l'acqua frizzante e il ghiaccio e servire con la frutta in ogni bicchiere."
+      ]
+    },
+    "rhum-arrange-ananas-vanille": {
+      "title": "Rum aromatizzato ananas e vaniglia",
+      "steps": [
+        "Sbucciare l'ananas, togliere il torsolo e tagliare la polpa a bastoncini.",
+        "Mettere l'ananas in un grande barattolo pulito con il baccello di vaniglia aperto, lo zucchero di canna e la cannella e coprire di rum bianco.",
+        "Chiudere e lasciar macerare almeno 1 mese al riparo dalla luce, girando ogni tanto il barattolo.",
+        "Servire fresco in bicchierini, con moderazione."
+      ]
+    },
+    "limoncello-maison-citron": {
+      "title": "Limoncello fatto in casa",
+      "steps": [
+        "Lavare i limoni e prelevare la scorza sottile con un pelapatate, senza la parte bianca amara.",
+        "Mettere le scorze in un barattolo con la vodka, chiudere e lasciar macerare 7 giorni al riparo dalla luce.",
+        "Scaldare 500 ml d'acqua con lo zucchero per 5 minuti finché è sciolto, poi lasciar raffreddare lo sciroppo.",
+        "Filtrare la vodka aromatizzata, unirla allo sciroppo freddo e imbottigliare.",
+        "Conservare in congelatore e servire ghiacciato in bicchierini, con moderazione."
+      ]
+    },
+    "vin-d-orange-maison": {
+      "title": "Vino all'arancia fatto in casa",
+      "steps": [
+        "Lavare le arance e tagliarle in quarti con la buccia.",
+        "Metterle in un grande barattolo con il vino bianco, la vodka, lo zucchero e il baccello di vaniglia aperto, mescolare, chiudere e lasciar macerare 1 mese al fresco e al buio.",
+        "Filtrare, imbottigliare e servire fresco come aperitivo, con moderazione."
+      ]
+    },
+    "virgin-mojito-menthe-citron-vert": {
+      "title": "Virgin mojito",
+      "steps": [
+        "In ogni bicchiere mettere mezzo lime a spicchi, 1 cucchiaino di zucchero di canna e qualche foglia di menta, poi pestare delicatamente.",
+        "Riempire di ghiaccio tritato.",
+        "Completare con 200 ml di acqua frizzante, mescolare dal basso verso l'alto e decorare con un rametto di menta."
+      ]
+    },
+    "virgin-pina-colada-ananas-coco": {
+      "title": "Virgin piña colada",
+      "steps": [
+        "Sbucciare l'ananas, togliere il torsolo e tagliare la polpa a pezzi, tenendo 4 spicchietti per decorare.",
+        "Frullare l'ananas con il latte di cocco, il succo d'arancia, lo zucchero e il ghiaccio fino a ottenere una bevanda liscia e spumosa.",
+        "Versare in bicchieri alti e decorare con uno spicchio di ananas."
+      ]
+    },
+    "virgin-mary-tomate-celeri": {
+      "title": "Virgin Mary",
+      "steps": [
+        "Spremere il limone e tagliare il sedano in 4 bastoncini con le foglie.",
+        "In una grande caraffa mescolare il succo di pomodoro, il succo di limone, la salsa Worcestershire, il sale e il pepe.",
+        "Versare sul ghiaccio in 4 bicchieri alti e infilare un bastoncino di sedano in ciascuno."
+      ]
+    },
+    "shirley-temple-grenadine-gingembre": {
+      "title": "Shirley Temple",
+      "steps": [
+        "Riempire di ghiaccio 4 bicchieri alti e spremere il lime.",
+        "Versare 150 ml di bibita allo zenzero per bicchiere e un goccio di succo di lime.",
+        "Aggiungere piano 15 ml di sciroppo di granatina, che scende sul fondo, e decorare con una ciliegia."
+      ]
+    },
+    "spritz-virgin-agrumes-tonic": {
+      "title": "Spritz analcolico agli agrumi",
+      "steps": [
+        "Spremere il pompelmo e tagliare l'arancia a rondelle.",
+        "Riempire di ghiaccio 4 grandi calici e distribuire il succo d'arancia, il succo di pompelmo e lo sciroppo di granatina.",
+        "Completare con l'acqua tonica e l'acqua frizzante, mescolare piano e decorare con una fetta d'arancia."
+      ]
+    },
+    "mocktail-fruits-rouges-citron-vert": {
+      "title": "Mocktail ai frutti rossi",
+      "steps": [
+        "Togliere il picciolo alle fragole e tagliarle a pezzi, poi spremere i lime.",
+        "In una caraffa schiacciare grossolanamente le fragole, i lamponi e metà dei mirtilli con lo zucchero e il succo di lime.",
+        "Distribuire in 4 bicchieri alti con qualche foglia di menta e il ghiaccio, completare con acqua frizzante e aggiungere i mirtilli rimasti."
+      ]
+    },
+    "limonade-menthe-concombre-maison": {
+      "title": "Limonata menta e cetriolo",
+      "steps": [
+        "Spremere i limoni e sciogliere lo zucchero nel succo.",
+        "Tagliare metà del cetriolo a pezzi, frullarlo con la menta e il succo zuccherato e filtrare.",
+        "Tagliare il resto del cetriolo a rondelle sottili.",
+        "Versare il composto in una caraffa con le rondelle di cetriolo e il ghiaccio, completare con acqua frizzante ben fredda e servire."
+      ]
+    },
+    "the-glace-peche-maison": {
+      "title": "Tè freddo alla pesca",
+      "steps": [
+        "Lasciare in infusione il tè nero 5 minuti in 1 litro d'acqua appena sotto il bollore, poi toglierlo e sciogliere lo zucchero.",
+        "Pelare 2 pesche, frullarle in una purea liscia e unirla al tè con il succo del limone.",
+        "Lasciar raffreddare e mettere in frigo per 2 ore.",
+        "Servire con ghiaccio e l'ultima pesca tagliata a fettine sottili."
+      ]
+    },
+    "eau-infusee-concombre-citron-menthe": {
+      "title": "Acqua aromatizzata cetriolo, limone e menta",
+      "steps": [
+        "Tagliare il cetriolo e il limone a rondelle sottili e le fragole in quattro.",
+        "Metterli in una grande caraffa con la menta, coprire con 1,5 litri d'acqua fresca e lasciare in infusione 1 ora in frigo.",
+        "Servire con ghiaccio e rabboccare la caraffa con acqua durante la giornata."
+      ]
+    },
+    "tonic-maison-quinquina-agrumes": {
+      "title": "Acqua tonica fatta in casa alla china",
+      "steps": [
+        "Prelevare la scorza del limone e del lime, spremerne il succo e affettare la citronella.",
+        "Portare a leggero bollore 500 ml d'acqua con la china, l'acido citrico, le scorze, i succhi e la citronella, poi cuocere coperto a fuoco dolce 20 minuti.",
+        "Lasciare in infusione una notte, filtrare più volte con un filtro da caffè finché è limpido, poi sciogliere lo zucchero.",
+        "Conservare lo sciroppo in frigo e servire 1 parte di sciroppo e 4 di acqua frizzante con ghiaccio."
+      ]
+    },
+    "cola-maison-agrumes-epices": {
+      "title": "Cola fatta in casa agli agrumi e spezie",
+      "steps": [
+        "Prelevare le scorze dell'arancia, del limone e del lime e grattugiare lo zenzero.",
+        "Portare a leggero bollore 500 ml d'acqua con le scorze, lo zenzero, la cannella, la noce moscata, l'anice stellato e lo zucchero vanigliato, poi cuocere piano 20 minuti.",
+        "Aggiungere lo zucchero di canna e l'acido citrico, cuocere altri 5 minuti fino a uno sciroppo scuro, poi filtrare e lasciar raffreddare.",
+        "Conservare in frigo e servire 1 parte di sciroppo e 4 di acqua frizzante con ghiaccio."
+      ]
+    },
+    "orangeade-maison-petillante": {
+      "title": "Aranciata frizzante fatta in casa",
+      "steps": [
+        "Spremere tutte le arance tranne una e il limone, poi sciogliere lo zucchero nel succo con l'acqua di fiori d'arancio.",
+        "Tagliare l'ultima arancia a rondelle.",
+        "Versare il succo in una caraffa con le rondelle e il ghiaccio, completare con acqua frizzante ben fredda e servire subito."
+      ]
+    },
+    "smoothie-vert-epinard-kiwi-banane": {
+      "title": "Smoothie verde spinaci, kiwi e banana",
+      "steps": [
+        "Sbucciare i kiwi e le banane, togliere il torsolo alla mela senza sbucciarla e spremere il limone.",
+        "Frullare gli spinacini con la bevanda di mandorla finché non resta nessun pezzo di foglia.",
+        "Aggiungere la frutta, il succo di limone e il ghiaccio, frullare di nuovo e servire subito."
+      ]
+    },
+    "iced-latte-cafe-glace-lait": {
+      "title": "Latte freddo al caffè",
+      "steps": [
+        "Preparare 200 ml di caffè ristretto e scioglierci lo zucchero.",
+        "Riempire di ghiaccio 4 bicchieri alti e versare 150 ml di latte freddo in ciascuno.",
+        "Versare piano il caffè sul latte per formare due strati, poi mescolare al momento di bere."
+      ]
+    },
+    "cafe-dalgona-fouette-lait-froid": {
+      "title": "Caffè dalgona",
+      "steps": [
+        "In una ciotola mettere il caffè solubile, lo zucchero e 4 cucchiai d'acqua bollente.",
+        "Montare con le fruste elettriche 3 o 4 minuti fino a ottenere una spuma densa, chiara e soda.",
+        "Riempire 4 bicchieri di ghiaccio e latte freddo.",
+        "Adagiare la spuma di caffè sul latte con un cucchiaio e mescolare al momento di bere."
+      ]
+    },
+    "sirop-orgeat-maison-amande": {
+      "title": "Sciroppo d'orzata fatto in casa",
+      "steps": [
+        "Mettere a bagno le mandorle in acqua fredda per 2 ore, poi scolarle.",
+        "Frullare le mandorle con 500 ml d'acqua fresca, lasciar riposare 30 minuti e filtrare in un telo fine strizzando bene.",
+        "Scaldare questo liquido bianco con lo zucchero 5 minuti a fuoco dolce senza bollire, finché si scioglie.",
+        "Fuori dal fuoco aggiungere l'acqua di fiori d'arancio, imbottigliare e conservare in frigo."
+      ]
+    },
+    "kefir-de-fruits-citron-abricot": {
+      "title": "Kefir d'acqua fatto in casa",
+      "steps": [
+        "In un grande barattolo di vetro sciogliere lo zucchero in 1,5 litri d'acqua non clorata, poi aggiungere i grani di kefir, il limone a rondelle e le albicocche secche.",
+        "Coprire con un telo e lasciar fermentare 48 ore a temperatura ambiente, finché la frutta secca sale in superficie.",
+        "Filtrare per recuperare i grani, spremere il limone nella bevanda, imbottigliare in bottiglie chiuse e lasciare altre 24 ore perché diventi frizzante.",
+        "Mettere in frigo e aprire le bottiglie con delicatezza."
+      ]
+    },
+    "tartines-pate-a-tartiner": {
+      "title": "Fette di pane con crema spalmabile al cacao",
+      "steps": [
+        "Tagliare la baguette in 4 pezzi e aprire ciascuno a metà nel senso della lunghezza.",
+        "Tostare leggermente il pane se piace croccante.",
+        "Spalmare uno strato sottile di crema al cacao e nocciole su ogni fetta e servire."
+      ]
+    },
+    "biscottes-beurre-confiture": {
+      "title": "Fette biscottate con burro e marmellata",
+      "steps": [
+        "Tirare fuori il burro 10 minuti prima perché si spalmi facilmente.",
+        "Imburrare le fette biscottate appoggiate su un tagliere, senza premere troppo per non romperle.",
+        "Aggiungere un cucchiaio di marmellata su ciascuna e servirne 3 a persona."
+      ]
+    },
+    "lait-fraise-maison-mixe": {
+      "title": "Latte alla fragola fatto in casa",
+      "steps": [
+        "Lavare le fragole e togliere il picciolo.",
+        "Frullare le fragole con lo zucchero e lo zucchero vanigliato fino a ottenere una purea liscia.",
+        "Aggiungere il latte freddo e frullare altri 30 secondi per renderlo spumoso.",
+        "Servire ben freddo, subito."
+      ]
+    },
+    "sandwich-jambon-beurre": {
+      "title": "Panino prosciutto cotto e burro",
+      "steps": [
+        "Tirare fuori il burro 15 minuti prima perché sia morbido.",
+        "Tagliare ogni baguette in due pezzi e aprirli nel senso della lunghezza senza separare le metà.",
+        "Spalmare abbondante burro su entrambe le facce interne.",
+        "Farcire con 2 fette di prosciutto piegate, richiudere e premere leggermente."
+      ]
+    },
+    "pates-au-beurre-parmesan": {
+      "title": "Pasta al burro e parmigiano",
+      "steps": [
+        "Portare a ebollizione una pentola capiente d'acqua e salarla.",
+        "Cuocere la pasta per il tempo indicato sulla confezione, mescolando ogni tanto.",
+        "Scolare tenendo da parte un mestolino d'acqua di cottura.",
+        "Rimettere la pasta nella pentola a fuoco spento con il burro a pezzi e l'acqua di cottura e mescolare finché il burro la avvolge.",
+        "Servire con il parmigiano grattugiato e una macinata di pepe."
+      ]
+    },
+    "popcorn-maison-sucre": {
+      "title": "Popcorn fatti in casa con lo zucchero",
+      "steps": [
+        "Scaldare l'olio a fuoco medio in una pentola grande dal fondo spesso con 3 chicchi di mais, finché scoppiano.",
+        "Versare il resto del mais in un solo strato, coprire e scuotere la pentola di tanto in tanto finché gli scoppi si distanziano di 2 secondi.",
+        "Togliere dal fuoco, cospargere subito di zucchero, coprire e scuotere per ricoprire bene.",
+        "Versare in una ciotola scartando i chicchi non scoppiati."
+      ]
+    },
+    "pain-barre-chocolat-gouter": {
+      "title": "Merenda pane e cioccolato",
+      "steps": [
+        "Tagliare la baguette in 4 pezzi e aprirli nel senso della lunghezza senza separare le metà.",
+        "Spezzare il cioccolato in 4 barrette da 25 g.",
+        "Infilare una barretta di cioccolato in ogni pezzo di pane, premere leggermente e servire."
+      ]
+    },
+    "petit-dejeuner-ecossais-complet": {
+      "title": "Colazione scozzese completa",
+      "steps": [
+        "Lessare le patate sbucciate 20 minuti in acqua salata, schiacciarle con il burro e incorporare la farina fino a ottenere un impasto morbido.",
+        "Stendere l'impasto a 5 mm, tagliarlo a triangoli e dorare queste focaccine di patate 3 minuti per lato in una padella senza grassi.",
+        "Rosolare le salsicce 12 minuti a fuoco medio con un filo d'olio, poi aggiungere la pancetta e le fette di sanguinaccio, 2 minuti per lato.",
+        "Scaldare 5 minuti i fagioli scolati nel passato di pomodoro e saltare 5 minuti i funghi e i pomodori tagliati a metà.",
+        "Cuocere le uova all'occhio di bue, salare, pepare e servire tutto ben caldo con le focaccine di patate."
+      ]
+    },
+    "petit-dejeuner-irlandais-complet": {
+      "title": "Colazione irlandese completa",
+      "steps": [
+        "Rosolare le salsicce 12 minuti a fuoco medio con un filo d'olio, girandole spesso.",
+        "Aggiungere le fette di pancetta e le rondelle di sanguinaccio, 2 o 3 minuti per lato, poi tenere in caldo.",
+        "Nella stessa padella saltare 5 minuti i funghi e i pomodori tagliati a metà con metà del burro.",
+        "Scaldare 5 minuti i fagioli scolati nel passato di pomodoro, tostare il pane e imburrarlo.",
+        "Cuocere le uova all'occhio di bue, salare, pepare e servire con tutto il resto ben caldo."
+      ]
+    },
+    "black-pudding-poele-toast-oeuf": {
+      "title": "Sanguinaccio in padella su pane tostato con uovo",
+      "steps": [
+        "Spellare il sanguinaccio e tagliarlo a fette di 1,5 cm.",
+        "Rosolare le fette 3 minuti per lato in metà del burro, a fuoco medio, finché diventano croccanti.",
+        "Saltare 3 minuti i pomodori tagliati a metà e tostare il pane.",
+        "Cuocere le uova all'occhio di bue nel burro rimasto, salare, pepare e disporre sanguinaccio e uovo sul pane tostato con i pomodori."
+      ]
+    },
+    "kippers-beurre-citron-pain-grille": {
+      "title": "Aringhe affumicate al burro e limone con pane tostato",
+      "steps": [
+        "Preriscaldare il forno a 200 °C e disporre le aringhe aperte, con la pelle sotto, su una teglia.",
+        "Cospargere con metà del burro a fiocchetti, pepare e infornare per 5 minuti.",
+        "Nel frattempo tostare il pane e imburrarlo con il burro rimasto.",
+        "Servire le aringhe con il loro sugo, uno spicchio di limone, prezzemolo tritato e il pane tostato."
+      ]
+    },
+    "oeufs-poches-pain-grille-ciboulette": {
+      "title": "Uova in camicia su pane tostato",
+      "steps": [
+        "Portare a leggero bollore una pentola grande d'acqua e aggiungere l'aceto, senza salare.",
+        "Rompere ogni uovo in una tazzina e creare un leggero vortice nell'acqua con un cucchiaio.",
+        "Far scivolare le uova una alla volta al centro e cuocerle 3 minuti, finché l'albume è rappreso e il tuorlo morbido.",
+        "Scolarle su carta assorbente, adagiarle sul pane tostato imburrato, salare, pepare e cospargere di erba cipollina."
+      ]
+    },
+    "jus-orange-presse-maison": {
+      "title": "Spremuta d'arancia",
+      "steps": [
+        "Far rotolare le arance sul piano di lavoro premendo per ammorbidirle, poi tagliarle a metà.",
+        "Spremerle con lo spremiagrumi ruotando bene per estrarre tutta la polpa.",
+        "Togliere i semi, versare nei bicchieri e bere subito per conservare le vitamine."
+      ]
+    },
+    "jus-pomme-maison-centrifugeuse": {
+      "title": "Succo di mela fatto in casa",
+      "steps": [
+        "Lavare le mele, togliere il picciolo e tagliarle a spicchi senza sbucciarle.",
+        "Passarle nella centrifuga o nell'estrattore.",
+        "Aggiungere il succo di mezzo limone per evitare che scurisca, mescolare e servire ben fresco."
+      ]
+    },
+    "jus-carotte-orange-gingembre": {
+      "title": "Succo di carota, arancia e zenzero",
+      "steps": [
+        "Pelare le carote e lo zenzero e tagliarli a pezzi.",
+        "Pelare le arance a vivo e tagliarle a spicchi.",
+        "Passare tutto nella centrifuga, mescolare e servire subito, con ghiaccio a piacere."
+      ]
+    },
+    "jus-pamplemousse-presse": {
+      "title": "Spremuta di pompelmo",
+      "steps": [
+        "Tagliare i pompelmi a metà.",
+        "Spremerli con lo spremiagrumi e filtrare i semi.",
+        "Aggiungere un po' di miele a piacere, mescolare e servire subito."
+      ]
+    },
+    "jus-raisin-maison": {
+      "title": "Succo d'uva fatto in casa",
+      "steps": [
+        "Sciacquare l'uva e sgranarla.",
+        "Passare gli acini nell'estrattore, oppure frullarli e filtrarli in un colino fine premendo con un mestolo.",
+        "Aggiungere qualche goccia di limone, mescolare e servire ben fresco."
+      ]
+    },
+    "jus-tomate-maison-celeri": {
+      "title": "Succo di pomodoro fatto in casa",
+      "steps": [
+        "Tagliare i pomodori a spicchi e il sedano a pezzi.",
+        "Cuocerli coperti a fuoco basso per 15 minuti, mescolando di tanto in tanto.",
+        "Passarli al passaverdure o in un colino fine per eliminare bucce e semi.",
+        "Condire con il succo di limone, sale e pepe, lasciar raffreddare e servire ben freddo."
+      ]
+    },
+    "jus-ananas-frais-menthe": {
+      "title": "Succo di ananas fresco",
+      "steps": [
+        "Sbucciare gli ananas, togliere il torsolo duro e tagliare la polpa a pezzi.",
+        "Passare i pezzi nella centrifuga oppure frullarli e filtrarli.",
+        "Aggiungere il succo del lime, mescolare e servire fresco con una foglia di menta."
+      ]
+    },
+    "jus-multivitamine-maison": {
+      "title": "Succo multivitaminico fatto in casa",
+      "steps": [
+        "Spremere le arance e il limone.",
+        "Sbucciare il mango, l'ananas, i kiwi e le banane e tagliarli a pezzi.",
+        "Frullare la frutta con il succo di agrumi fino a ottenere un succo liscio.",
+        "Filtrare se lo si preferisce più fluido e servire subito ben fresco."
+      ]
+    },
+    "jus-vert-pomme-concombre-epinard": {
+      "title": "Succo verde con mela, cetriolo e spinaci",
+      "steps": [
+        "Lavare le mele, il cetriolo, gli spinaci e il sedano.",
+        "Tagliare le mele a spicchi, il cetriolo e il sedano a pezzi e pelare lo zenzero.",
+        "Passare tutto nell'estrattore alternando foglie e frutta.",
+        "Aggiungere il succo di limone, mescolare e bere subito."
+      ]
+    },
+    "cappuccino-maison-cacao": {
+      "title": "Cappuccino fatto in casa",
+      "steps": [
+        "Preparare 4 caffè ristretti con il caffè macinato, con la moka o la macchina.",
+        "Scaldare il latte senza farlo bollire e montarlo con una frusta, un montalatte o agitandolo in un barattolo chiuso finché raddoppia di volume.",
+        "Versare il caffè nelle tazze, aggiungere un terzo di latte caldo e poi un terzo di schiuma.",
+        "Spolverizzare di cacao e servire subito."
+      ]
+    },
+    "kombucha-the-noir-maison": {
+      "title": "Kombucha al tè nero fatta in casa",
+      "steps": [
+        "Lasciare in infusione il tè 10 minuti in 1 litro d'acqua bollente, toglierlo e sciogliere lo zucchero.",
+        "Lasciar raffreddare completamente e versare in un grande barattolo di vetro pulito con la madre di kombucha e il suo liquido.",
+        "Coprire con un telo fissato con un elastico e lasciar fermentare 7 giorni a temperatura ambiente, al riparo dalla luce.",
+        "Assaggiare: deve essere leggermente acidula. Togliere la madre, filtrare e imbottigliare in frigo."
+      ]
+    },
+    "golden-milk-curcuma-maison": {
+      "title": "Latte d'oro alla curcuma",
+      "steps": [
+        "Pelare e grattugiare finemente lo zenzero.",
+        "Scaldare il latte con la curcuma, lo zenzero, la cannella e un pizzico di pepe per 5 minuti a fuoco basso senza bollire, mescolando con la frusta.",
+        "Filtrare, dolcificare con il miele e servire ben caldo."
+      ]
+    },
+    "eggnog-lait-de-poule-rhum": {
+      "title": "Eggnog al rum",
+      "steps": [
+        "Montare i tuorli con lo zucchero finché il composto diventa chiaro.",
+        "Scaldare il latte, la panna, la cannella e metà della noce moscata senza bollire, poi versare a poco a poco sui tuorli mescolando con la frusta.",
+        "Rimettere tutto a fuoco basso per 8 minuti mescolando, finché la crema vela il cucchiaio, senza mai bollire.",
+        "Fuori dal fuoco aggiungere il rum, lasciar raffreddare e mettere in frigo per almeno 2 ore.",
+        "Servire nei bicchieri, spolverizzato con il resto della noce moscata."
+      ]
+    },
+    "mojito-rhum-menthe-citron-vert": {
+      "title": "Mojito",
+      "steps": [
+        "In ogni bicchiere mettere mezzo lime a spicchi, 1 cucchiaino di zucchero di canna e qualche foglia di menta, poi pestare delicatamente.",
+        "Riempire di ghiaccio tritato e versare 50 ml di rum.",
+        "Completare con acqua frizzante, mescolare dal basso verso l'alto e decorare con un rametto di menta."
+      ]
+    },
+    "pina-colada-ananas-coco": {
+      "title": "Piña colada",
+      "steps": [
+        "Sbucciare l'ananas, togliere il torsolo e tagliare la polpa a pezzi, tenendo 4 spicchietti per decorare.",
+        "Frullare l'ananas con il latte di cocco, il rum, lo zucchero e il ghiaccio fino a ottenere una bevanda liscia e spumosa.",
+        "Versare in bicchieri alti e decorare con uno spicchio di ananas."
+      ]
+    },
+    "caipirinha-cachaca-citron-vert": {
+      "title": "Caipirinha",
+      "steps": [
+        "Tagliare ogni lime in 8 pezzi e metterne uno per bicchiere basso con 2 cucchiaini di zucchero di canna.",
+        "Pestare con decisione per far uscire il succo e sciogliere lo zucchero.",
+        "Riempire di ghiaccio tritato, versare 60 ml di cachaça per bicchiere e mescolare."
+      ]
+    },
+    "daiquiri-rhum-citron-vert": {
+      "title": "Daiquiri",
+      "steps": [
+        "Spremere i lime e sciogliere lo zucchero nel succo.",
+        "Versare il succo zuccherato e il rum in uno shaker pieno di ghiaccio e agitare energicamente per 15 secondi.",
+        "Filtrare in coppette da cocktail ben fredde e servire subito."
+      ]
+    },
+    "cosmopolitan-vodka-canneberge": {
+      "title": "Cosmopolitan",
+      "steps": [
+        "Spremere i lime e ricavare 4 sottili strisce di scorza.",
+        "Versare la vodka, il liquore all'arancia, il succo di mirtillo rosso e il succo di lime in uno shaker pieno di ghiaccio e agitare per 15 secondi.",
+        "Filtrare in coppette ghiacciate e decorare con una scorza di lime."
+      ]
+    },
+    "spritz-bitter-vin-petillant": {
+      "title": "Spritz",
+      "steps": [
+        "Riempire di ghiaccio 4 grandi calici e tagliare l'arancia a rondelle.",
+        "Versare in ogni calice 90 ml di vino spumante, poi 60 ml di bitter rosso e completare con uno spruzzo di acqua frizzante.",
+        "Mescolare delicatamente e decorare con una fetta d'arancia."
+      ]
+    },
+    "negroni-gin-vermouth-bitter": {
+      "title": "Negroni",
+      "steps": [
+        "Riempire 4 bicchieri bassi di cubetti grandi e ricavare 4 larghe scorze d'arancia.",
+        "Versare in ogni bicchiere 30 ml di gin, 30 ml di vermut rosso e 30 ml di bitter rosso.",
+        "Mescolare per 20 secondi, spremere una scorza d'arancia sopra il bicchiere e lasciarla dentro."
+      ]
+    },
+    "americano-bitter-vermouth-eau-gazeuse": {
+      "title": "Americano",
+      "steps": [
+        "Riempire di ghiaccio 4 bicchieri e tagliare l'arancia a mezze fette.",
+        "Versare in ogni bicchiere 30 ml di bitter rosso e 30 ml di vermut rosso.",
+        "Completare con 60 ml di acqua frizzante, mescolare piano e aggiungere mezza fetta d'arancia."
+      ]
+    },
+    "bellini-peche-vin-petillant": {
+      "title": "Bellini",
+      "steps": [
+        "Pelare le pesche, togliere il nocciolo e frullare la polpa con lo zucchero fino a una purea liscissima.",
+        "Distribuire la purea in 4 flûte ben fredde, circa 60 ml per bicchiere.",
+        "Versare lentamente il vino spumante ghiacciato mescolando con un cucchiaino e servire subito."
+      ]
+    },
+    "mimosa-orange-vin-petillant": {
+      "title": "Mimosa",
+      "steps": [
+        "Spremere le arance e filtrare il succo per togliere la polpa.",
+        "Versare 75 ml di succo d'arancia ben freddo in ognuna delle 4 flûte.",
+        "Completare delicatamente con il vino spumante ghiacciato e servire subito."
+      ]
+    },
+    "kir-vin-blanc-creme-cassis": {
+      "title": "Kir al vino bianco",
+      "steps": [
+        "Raffreddare bene il vino bianco secco e 4 calici.",
+        "Versare 20 ml di crema di ribes nero sul fondo di ogni calice.",
+        "Completare con 150 ml di vino bianco freddo e servire senza mescolare, come aperitivo."
+      ]
+    },
+    "sangria-vin-rouge-fruits": {
+      "title": "Sangria al vino rosso",
+      "steps": [
+        "Tagliare l'arancia e il limone a rondelle e la mela a dadini.",
+        "Metterli in una grande caraffa con lo zucchero, la cannella, il liquore all'arancia e il vino rosso, mescolare e lasciar macerare 2 ore in frigo.",
+        "Al momento di servire aggiungere l'acqua frizzante e il ghiaccio e servire con un po' di frutta in ogni bicchiere."
+      ]
+    },
+    "ti-punch-rhum-agricole-citron-vert": {
+      "title": "Ti punch",
+      "steps": [
+        "Tagliare i lime a rondelle spesse, metterne una in ogni bicchierino e spremerla leggermente.",
+        "Aggiungere 1 cucchiaino di zucchero di canna per bicchiere e mescolare bene per scioglierlo nel succo.",
+        "Versare 50 ml di rum agricolo bianco, mescolare e servire senza ghiaccio, da sorseggiare."
+      ]
+    },
+    "moscow-mule-vodka-ginger-beer": {
+      "title": "Moscow mule",
+      "steps": [
+        "Riempire di ghiaccio 4 tazze di metallo o bicchieri e spremere i lime, tenendo 4 spicchi.",
+        "Versare in ogni tazza 50 ml di vodka e il succo di lime.",
+        "Completare con 120 ml di bibita allo zenzero, mescolare e decorare con uno spicchio di lime e menta."
+      ]
+    },
+    "gin-tonic-citron-vert": {
+      "title": "Gin tonic",
+      "steps": [
+        "Riempire di ghiaccio 4 grandi bicchieri a balloon e tagliare il lime a rondelle.",
+        "Versare 50 ml di gin per bicchiere e aggiungere una rondella di lime.",
+        "Completare con 150 ml di acqua tonica ben fredda versata lungo un cucchiaio e mescolare una volta sola."
+      ]
+    },
+    "cuba-libre-rhum-cola": {
+      "title": "Cuba libre",
+      "steps": [
+        "Tagliare i lime a spicchi, spremerne 2 in ogni bicchiere alto e lasciarli dentro.",
+        "Riempire i bicchieri di ghiaccio e versare 50 ml di rum in ciascuno.",
+        "Completare con 150 ml di cola fredda, mescolare piano e servire."
+      ]
+    },
+    "tequila-sunrise-orange-grenadine": {
+      "title": "Tequila sunrise",
+      "steps": [
+        "Riempire di ghiaccio 4 bicchieri alti e versare 50 ml di tequila in ciascuno.",
+        "Aggiungere 125 ml di succo d'arancia per bicchiere e mescolare.",
+        "Versare piano 15 ml di sciroppo di granatina lungo il bordo perché scenda sul fondo creando una sfumatura, poi decorare con una fetta d'arancia."
+      ]
+    },
+    "sex-on-the-beach-vodka-peche": {
+      "title": "Sex on the beach",
+      "steps": [
+        "Riempire di ghiaccio uno shaker e 4 bicchieri alti.",
+        "Versare nello shaker la vodka, il liquore alla pesca, il succo d'arancia e il succo di mirtillo rosso e agitare per 10 secondi.",
+        "Distribuire nei bicchieri e decorare con un pezzo d'arancia."
+      ]
     }
   },
   "ingredients": {
@@ -5626,6 +6303,37 @@
     "boyau-mouton": "Budello di montone (per merguez)",
     "cornichon-frais": "Cetriolini freschi da sottaceto",
     "levain": "Lievito madre",
-    "psyllium": "Psillio in polvere"
+    "psyllium": "Psillio in polvere",
+    "vodka": "Vodka",
+    "gin": "Gin",
+    "tequila": "Tequila",
+    "whisky": "Whisky",
+    "cachaca": "Cachaça",
+    "pisco": "Pisco",
+    "bitter-rouge": "Bitter rosso",
+    "vermouth-rouge": "Vermouth rosso",
+    "vin-petillant": "Vino spumante brut",
+    "liqueur-orange": "Liquore all'arancia (triple sec)",
+    "curacao-bleu": "Liquore blue curaçao",
+    "creme-cassis": "Liquore di ribes nero",
+    "liqueur-cafe": "Liquore al caffè",
+    "liqueur-peche": "Liquore alla pesca",
+    "bitters-aromatiques": "Bitter aromatico (bitters)",
+    "sirop-grenadine": "Sciroppo di granatina",
+    "sirop-orgeat": "Sciroppo di orzata",
+    "sirop-sureau": "Sciroppo di fiori di sambuco",
+    "ginger-beer": "Bibita frizzante allo zenzero",
+    "tonic": "Acqua tonica",
+    "cola": "Bibita alla cola",
+    "jus-canneberge": "Succo di mirtillo rosso",
+    "jus-tomate": "Succo di pomodoro",
+    "sauce-worcestershire": "Salsa Worcestershire",
+    "cereales": "Cereali per la colazione (fiocchi di mais)",
+    "biscotte": "Fetta biscottata",
+    "mais-popcorn": "Mais per popcorn",
+    "hareng-fume": "Aringa affumicata (kipper)",
+    "mere-kombucha": "Madre di kombucha con il suo liquido",
+    "grains-kefir-fruits": "Grani di kefir d'acqua",
+    "ecorce-quinquina": "Corteccia di china in polvere"
   }
 }

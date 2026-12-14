@@ -53,5 +53,10 @@
   "feuilles-brick-maison": { "qty": 12, "unit": "u" },
   "levain-naturel-maison": { "qty": 200, "unit": "g", "entier": true },
   "pains-hot-dog-maison": { "qty": 8, "unit": "u" },
-  "chapelure-maison": { "qty": 300, "unit": "g" }
+  "chapelure-maison": { "qty": 300, "unit": "g" },
+  "sirop-orgeat-maison-amande": { "qty": 800, "unit": "ml" },
+  "tonic-maison-quinquina-agrumes": { "qty": 2500, "unit": "ml" },
+  "cola-maison-agrumes-epices": { "qty": 2500, "unit": "ml" },
+  "jus-tomate-maison-celeri": { "qty": 1000, "unit": "ml" },
+  "jus-orange-presse-maison": { "qty": 800, "unit": "ml" }
 }
