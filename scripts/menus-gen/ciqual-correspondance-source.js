@@ -476,6 +476,8 @@ const MREPLI = {
   agar: { usda: 170090 },
   niebe: { usda: 173758 },
   choucroute: { usda: 169279 },
+  grenade: { usda: 169134 },
+  'haricot-azuki': { usda: 173727 },
   kimchi: { usda: 170392 },
   soba: { usda: 168906 },
   'graines-moutarde': { usda: 170929 },

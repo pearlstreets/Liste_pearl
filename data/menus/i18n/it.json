@@ -7572,6 +7572,146 @@
         "Invasare subito in vasetti sterilizzati fino a 5 mm dal bordo, chiudere e capovolgere i vasetti fino al completo raffreddamento.",
         "Si conserva un anno al riparo dalla luce e, una volta aperta, 3 settimane in frigorifero."
       ]
+    },
+    "chantilly-maison-vanille": {
+      "title": "Panna montata fatta in casa alla vaniglia",
+      "steps": [
+        "Mettere la ciotola e le fruste dello sbattitore 15 minuti nel congelatore e tenere la panna fresca da montare in frigorifero fino all’ultimo momento.",
+        "Versare la panna ben fredda nella ciotola gelata e montarla 1 minuto a velocità media, poi a velocità alta finché comincia ad addensarsi.",
+        "Aggiungere a pioggia lo zucchero a velo e la vaniglia e continuare a montare finché la panna forma un becco sodo sulle fruste, senza andare oltre perché non smonti.",
+        "Servire subito o conservare coperta in frigorifero fino a 24 ore."
+      ]
+    },
+    "confiture-de-lait-maison": {
+      "title": "Dulce de leche fatto in casa",
+      "steps": [
+        "Versare il latte intero e lo zucchero in una casseruola grande dal fondo spesso, aggiungere il baccello di vaniglia inciso e raschiato e portare a ebollizione mescolando, circa 5 minuti.",
+        "Togliere dal fuoco e unire il bicarbonato mescolando, perché il latte fa schiuma, poi rimettere su fuoco bassissimo e far ridurre 2 ore e 20 senza coperchio, mescolando spesso e sempre di più verso la fine perché non attacchi.",
+        "Fermarsi quando è dorato o color caramello chiaro e vela il cucchiaio: si addensa ancora raffreddandosi. Togliere il baccello di vaniglia.",
+        "Versare in vasetti puliti, lasciar raffreddare, chiudere e conservare in frigorifero fino a 3 settimane."
+      ]
+    },
+    "sucre-glace-maison": {
+      "title": "Zucchero a velo fatto in casa",
+      "steps": [
+        "Mettere lo zucchero semolato e l’amido di mais in un frullatore potente o in un macinacaffè ben asciutto e pulito e frullare alla massima velocità 1 o 2 minuti a impulsi.",
+        "Lasciar riposare 2 minuti senza aprire, perché la polvere fine di zucchero si depositi.",
+        "Setacciare lo zucchero a velo e frullare di nuovo ciò che resta nel setaccio, poi conservarlo in un barattolo ben chiuso, all’asciutto, per diversi mesi."
+      ]
+    },
+    "creme-de-marrons-maison": {
+      "title": "Crema di marroni fatta in casa alla vaniglia",
+      "steps": [
+        "Mettere le castagne cotte in una casseruola con 200 ml d’acqua e farle sobbollire 10 minuti con il coperchio, finché si schiacciano facilmente.",
+        "Frullarle con l’acqua di cottura fino a ottenere una purea liscissima, raschiando più volte le pareti del boccale.",
+        "In un’altra casseruola sciogliere lo zucchero con 100 ml d’acqua e il baccello di vaniglia inciso e raschiato, poi far bollire lo sciroppo 5 minuti.",
+        "Unire la purea di castagne allo sciroppo e cuocere 10 minuti a fuoco dolce mescolando sempre, finché il composto è denso e lucido. Togliere il baccello.",
+        "Versare bollente in vasetti sterilizzati, chiudere e capovolgere fino al raffreddamento. Conservare in frigorifero e consumare entro 3 settimane dall’apertura."
+      ]
+    },
+    "pate-d-amande-maison": {
+      "title": "Pasta di mandorle fatta in casa",
+      "steps": [
+        "Frullare la farina di mandorle con lo zucchero a velo 30 secondi per renderla più fine, poi setacciare il composto in una ciotola.",
+        "Separare l’uovo e aggiungere solo l’albume al composto, poi mescolare con un cucchiaio finché la pasta forma una palla.",
+        "Impastare qualche minuto sul piano di lavoro spolverizzato di zucchero a velo, finché la pasta è liscia ed elastica. Aggiungere un po’ di zucchero a velo se si attacca, qualche goccia d’acqua se si sbriciola.",
+        "Avvolgerla nella pellicola e lasciarla rassodare 1 ora in frigorifero prima di usarla. Si conserva una settimana al fresco."
+      ]
+    },
+    "sirop-de-grenadine-maison": {
+      "title": "Sciroppo di granatina fatto in casa",
+      "steps": [
+        "Tagliare le melagrane a metà e sgranarle sopra una ciotola battendo la buccia con un cucchiaio di legno, poi eliminare le pellicine bianche.",
+        "Frullare brevemente i chicchi e premerli in un colino fine per raccogliere tutto il succo.",
+        "Versare il succo in una casseruola con lo zucchero e il succo del limone, portare a sobbollire mescolando e cuocere 15 minuti a fuoco dolce, schiumando, finché lo sciroppo è leggermente denso.",
+        "Versare caldo in una bottiglia pulita, lasciar raffreddare e conservare in frigorifero fino a 2 settimane. Servire allungato con acqua fresca."
+      ]
+    },
+    "sirop-de-fleurs-de-sureau-maison": {
+      "title": "Sciroppo di fiori di sambuco fatto in casa",
+      "steps": [
+        "Scuotere le ombrelle di sambuco per far cadere i piccoli insetti, senza lavarle, poi tagliare i gambi verdi più grossi.",
+        "Portare a ebollizione 1 litro d’acqua, versarla sullo zucchero in una ciotola grande e mescolare finché si scioglie, poi aggiungere l’acido citrico e i limoni a fette.",
+        "Immergere i fiori nello sciroppo tiepido, coprire con un canovaccio e lasciare in infusione 24 ore al fresco, mescolando ogni tanto.",
+        "Filtrare attraverso un telo fine, far bollire lo sciroppo 5 minuti e versarlo bollente in bottiglie sterilizzate. Conservare al fresco fino a 2 settimane dopo l’apertura."
+      ]
+    },
+    "pate-d-azuki-maison": {
+      "title": "Pasta dolce di fagioli azuki fatta in casa (anko)",
+      "steps": [
+        "Sciacquare i fagioli azuki ed eliminare quelli rovinati, senza metterli in ammollo.",
+        "Metterli in una casseruola, coprirli abbondantemente di acqua fredda, far bollire 5 minuti e scolare, per togliere l’amaro.",
+        "Rimettere i fagioli nella casseruola con 1 litro di acqua fredda e cuocerli a fuoco bassissimo 1 ora e 20, aggiungendo acqua perché restino coperti, finché si schiacciano tra le dita.",
+        "Scolare tenendo un po’ di liquido, aggiungere lo zucchero e il sale e cuocere 15 minuti a fuoco dolce schiacciando e mescolando sempre, finché la pasta tiene un solco tracciato col cucchiaio.",
+        "Stenderla su un vassoio perché si raffreddi in fretta, poi conservarla in un contenitore chiuso in frigorifero fino a 5 giorni."
+      ]
+    },
+    "sauce-worcestershire-maison": {
+      "title": "Salsa Worcestershire fatta in casa senza pesce",
+      "steps": [
+        "Sbucciare e tritare finemente la cipolla, l’aglio e lo zenzero.",
+        "Metterli in un pentolino con l’aceto di mele, la salsa di soia, il tamarindo, lo zucchero di canna, i chiodi di garofano, il pepe, il peperoncino e 100 ml d’acqua, portare a ebollizione e far ridurre 20 minuti a fuoco dolce.",
+        "Lasciare in infusione 1 ora fuori dal fuoco, poi filtrare premendo bene gli aromi.",
+        "Versare in una bottiglietta pulita e conservare in frigorifero fino a 2 settimane. Agitare prima dell’uso."
+      ]
+    },
+    "pesto-rosso-maison": {
+      "title": "Pesto rosso fatto in casa ai pomodori secchi",
+      "steps": [
+        "Scolare i pomodori secchi se sono sott’olio, sbucciare l’aglio e grattugiare il parmigiano.",
+        "Frullare a impulsi i pomodori secchi, il basilico, i pinoli, l’aglio e il parmigiano, poi aggiungere l’olio d’oliva a filo continuando a frullare fino a ottenere una crema ancora un po’ granulosa.",
+        "Versare in un barattolo pulito, coprire con un velo d’olio d’oliva e conservare in frigorifero fino a una settimana, o congelare in piccole porzioni."
+      ]
+    },
+    "pate-curry-jaune-maison": {
+      "title": "Pasta di curry giallo fatta in casa",
+      "steps": [
+        "Tostare a secco 2 minuti i semi di coriandolo e il cumino in una padella, poi macinarli finemente nel mortaio con la curcuma e il curry.",
+        "Eliminare lo strato duro della citronella e affettarla finissima, sbucciare lo scalogno, l’aglio e lo zenzero e privare i peperoncini dei semi per una pasta più delicata.",
+        "Frullare tutto con il sale, l’olio e poca acqua fino a una pasta liscia, poi conservarla in un barattolo sotto un velo d’olio in frigorifero fino a 2 settimane, o congelarla a porzioni."
+      ]
+    },
+    "pate-curry-massaman-maison": {
+      "title": "Pasta di curry massaman fatta in casa",
+      "steps": [
+        "Privare dei semi i peperoncini secchi e metterli a bagno 15 minuti in acqua calda, poi scolarli.",
+        "Tostare 10 minuti in padella senza grassi lo scalogno e l’aglio sbucciati finché sono dorati qua e là, poi tostare 1 minuto i semi di coriandolo, il cumino, il cardamomo e i chiodi di garofano e macinarli con la cannella e la noce moscata.",
+        "Frullare i peperoncini, lo scalogno, l’aglio, la citronella affettata finissima, lo zenzero, le spezie macinate, il sale e l’olio fino a una pasta liscia. Conservare sotto un velo d’olio in frigorifero fino a 2 settimane, o congelare."
+      ]
+    },
+    "pate-curry-korma-maison": {
+      "title": "Pasta di curry korma fatta in casa alle mandorle",
+      "steps": [
+        "Tostare a secco 2 minuti i semi di coriandolo, il cumino e il cardamomo, poi macinarli con la curcuma, il garam masala e il peperoncino.",
+        "Sbucciare e tritare la cipolla, l’aglio e lo zenzero, poi soffriggerli 8 minuti nell’olio a fuoco medio finché sono morbidi e dorati, aggiungendo le spezie macinate nell’ultimo minuto.",
+        "Frullare tutto con la farina di mandorle, il sale e poca acqua fino a una pasta liscia. Conservare in un barattolo in frigorifero fino a una settimana, o congelare a porzioni."
+      ]
+    },
+    "pate-tikka-masala-maison": {
+      "title": "Pasta tikka masala fatta in casa",
+      "steps": [
+        "Tostare a secco 2 minuti il cumino e i semi di coriandolo, poi macinarli finemente.",
+        "Sbucciare l’aglio e lo zenzero e frullarli con le spezie macinate, la paprica, il garam masala, la curcuma, il peperoncino, il concentrato di pomodoro, il succo del limone, il sale e l’olio.",
+        "Cuocere la pasta 5 minuti a fuoco dolce in un padellino mescolando, per addolcire l’aglio e sprigionare le spezie, poi lasciarla raffreddare e conservarla in un barattolo sotto un velo d’olio in frigorifero fino a 2 settimane."
+      ]
+    },
+    "chachlik-agneau-oignons": {
+      "title": "Shashlik di agnello marinato alle cipolle",
+      "steps": [
+        "Tagliare l’agnello a grossi cubi di 4 cm e affettare tre quarti della cipolla ad anelli sottili, tenendo il resto per servire.",
+        "Mescolare la carne con la cipolla affettata premendola con le mani perché rilasci il suo succo, poi aggiungere l’aceto, l’olio, l’alloro sbriciolato, il pepe e il sale. Coprire e lasciar marinare 4 ore in frigorifero.",
+        "Infilzare i cubi ben stretti sugli spiedini, salare leggermente e grigliarli 12 minuti sul barbecue o sotto il grill del forno molto caldo, girandoli spesso, finché sono dorati fuori e ancora rosati dentro.",
+        "Servire subito con il resto della cipolla ad anelli sottili e il coriandolo tritato."
+      ]
+    },
+    "bubble-tea-the-noir-maison": {
+      "title": "Bubble tea al tè nero con perle di tapioca",
+      "steps": [
+        "Lasciare in infusione il tè nero 5 minuti in 400 ml d’acqua quasi bollente, filtrare, lasciar raffreddare e mettere in frigorifero.",
+        "Portare a ebollizione 1 litro d’acqua, versarvi le perle di tapioca e cuocerle 15 minuti mescolando ogni tanto, finché sono traslucide e morbide.",
+        "Scolare le perle, sciacquarle in acqua fredda, mescolarle con lo zucchero di canna e 2 cucchiai d’acqua calda e lasciar riposare 5 minuti.",
+        "Distribuire le perle e il loro sciroppo in due bicchieri alti, aggiungere ghiaccio, versare il tè freddo e poi il latte, mescolare e bere subito con cannucce larghe."
+      ]
     }
   },
   "ingredients": {
@@ -8100,6 +8240,10 @@
     "sang-porc": "Sangue di maiale",
     "groseille": "Ribes rosso",
     "tomate-verte": "Pomodori verdi (acerbi)",
-    "clementine": "Clementine"
+    "clementine": "Clementine",
+    "chataigne": "Castagne cotte (sottovuoto)",
+    "grenade": "Melagrana",
+    "fleur-sureau": "Fiori di sambuco (ombrelle fresche)",
+    "haricot-azuki": "Fagioli azuki secchi"
   }
 }

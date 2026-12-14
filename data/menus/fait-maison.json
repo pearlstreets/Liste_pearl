@@ -71,5 +71,19 @@
   "confiture": ["confiture-de-fraises-maison", "confiture-de-framboises-maison", "confiture-de-cerises-maison", "confiture-de-mures-maison", "confiture-de-myrtilles-maison", "confiture-de-figues-maison", "confiture-de-peches-maison", "confiture-de-mirabelles-maison", "confiture-de-prunes-maison", "confiture-de-rhubarbe-maison", "confiture-de-mangue-maison", "marmelade-oranges-maison", "gelee-de-groseilles-maison", "confiture-de-tomates-vertes-maison", "confiture-de-clementines-maison"],
   "pain-campagne": ["pain-au-levain-maison"],
   "vanille": ["extrait-vanille-maison"],
-  "cereales": ["granola-maison-miel"]
+  "cereales": ["granola-maison-miel"],
+  "chantilly": ["chantilly-maison-vanille"],
+  "dulce-de-leche": ["confiture-de-lait-maison"],
+  "sucre-glace": ["sucre-glace-maison"],
+  "creme-marrons": ["creme-de-marrons-maison"],
+  "sirop-grenadine": ["sirop-de-grenadine-maison"],
+  "sirop-sureau": ["sirop-de-fleurs-de-sureau-maison"],
+  "pate-amande": ["pate-d-amande-maison"],
+  "pate-azuki": ["pate-d-azuki-maison"],
+  "pate-curry-jaune": ["pate-curry-jaune-maison"],
+  "pate-curry-massaman": ["pate-curry-massaman-maison"],
+  "pate-curry-korma": ["pate-curry-korma-maison"],
+  "pate-tikka-masala": ["pate-tikka-masala-maison"],
+  "pesto-rosso": ["pesto-rosso-maison"],
+  "sauce-worcestershire": ["sauce-worcestershire-maison"]
 }

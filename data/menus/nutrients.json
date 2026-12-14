@@ -4,7 +4,7 @@
  "_script": "scripts/menus-gen/ciqual.js, correspondance scripts/menus-gen/sources/ciqual-correspondance.json",
  "_unite": "pour 100 g (ou 100 ml) de produit tel que vendu, cru en général ; null = non renseigné",
  "_champs": ["kj","kcal","lipides","satures","glucides","sucres","fibres","proteines","sel","ciqual"],
- "_poidsPiece": {"ail":4,"ananas":900,"artichaut":120,"avocat":200,"baguette":250,"bouillon":10,"burrata":125,"chantilly":250,"citronnelle":20,"citron":100,"citron-vert":60,"concombre":300,"dorade":120,"fruit-passion":35,"gelatine":2,"glacons":20,"gousse-vanille":2,"salade":250,"magret-canard":350,"mangue":250,"melon":600,"oeuf":60,"pain-campagne":40,"pain-mie":25,"pain-burger":60,"pamplemousse":250,"pate-pizza":260,"pate-brisee":230,"pate-feuilletee":230,"pate-sablee":230,"peche":150,"piment-frais":8,"tortilla":60,"yaourt-grec":150,"yaourt":125,"nori":3,"pain-seigle":40,"tortilla-mais":30,"epi-mais":100,"chouchou":300,"huitre":10,"papaye-verte":700,"feuilles-wonton":8,"laurier":0.2,"pain-pita":60,"feuille-brick":10,"pain-hot-dog":50},
+ "_poidsPiece": {"ail":4,"grenade":300,"ananas":900,"artichaut":120,"avocat":200,"baguette":250,"bouillon":10,"burrata":125,"chantilly":250,"citronnelle":20,"citron":100,"citron-vert":60,"concombre":300,"dorade":120,"fruit-passion":35,"gelatine":2,"glacons":20,"gousse-vanille":2,"salade":250,"magret-canard":350,"mangue":250,"melon":600,"oeuf":60,"pain-campagne":40,"pain-mie":25,"pain-burger":60,"pamplemousse":250,"pate-pizza":260,"pate-brisee":230,"pate-feuilletee":230,"pate-sablee":230,"peche":150,"piment-frais":8,"tortilla":60,"yaourt-grec":150,"yaourt":125,"nori":3,"pain-seigle":40,"tortilla-mais":30,"epi-mais":100,"chouchou":300,"huitre":10,"papaye-verte":700,"feuilles-wonton":8,"laurier":0.2,"pain-pita":60,"feuille-brick":10,"pain-hot-dog":50},
  "valeurs": {
   "oignon": [159,37.8,0.62,0.2,6.39,0.2,2.6,1.19,0.1,20239],
   "ail": [470,111,null,null,18.6,1.2,5.8,5.31,0.02,11000],
@@ -423,6 +423,8 @@
   "farine-riz": [1510,357,2.5,0.46,73.9,0.9,3.3,7.62,0.07,9520],
   "pate-tamarin": [1000,239,0.6,0.27,62.5,38.8,5.1,2.8,0.07,"fdc:167763"],
   "haricots-mungo": [1440,343,1.64,0.11,47.6,null,18.3,25.2,0.1,20530],
+  "grenade": [346,83,1.17,0.12,14.7,13.67,4,1.67,0.01,"fdc:169134"],
+  "haricot-azuki": [1377,329,0.53,0.19,50.2,null,12.7,19.87,0.01,"fdc:173727"],
   "sucre-glace": [1700,399,0,0,99.7,99.7,0,0,0.01,31016],
   "pralines-roses": [2030,483,19.7,1.5,67.7,66.3,null,8.7,0,31052],
   "biscuits-cuiller": [1550,366,3.4,1.17,74.5,48.8,2.9,7.75,0.3,24430],

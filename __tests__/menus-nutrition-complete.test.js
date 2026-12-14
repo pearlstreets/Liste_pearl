@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(16400);
+    expect(all.length).toBe(16416);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {
@@ -81,7 +81,9 @@ describe('couverture sur toutes les recettes', () => {
     // oseille, entrecôte, rognons, graisse de canard, cognac), 15 738 recettes sur 16 318 avec tableau (96,4 %).
     // 14/12/2026, lot 6 de recettes maison (cuisines du monde) : fritures, os et 6 ingrédients sans valeur sourcée
     // (vodka, clou de girofle, foie de volaille, homard, pain azyme, dashi), 15 745 recettes sur 16 349 avec tableau (96,3 %).
-    expect(n.tab / all.length).toBeGreaterThan(0.962);
+    // 14/12/2026, lot 10 de recettes maison (bases faites maison) : fleurs de sureau, châtaignes et acide citrique sans
+    // valeur sourcée, 15 792 recettes sur 16 416 avec tableau (96,2 %).
+    expect(n.tab / all.length).toBeGreaterThan(0.961);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);
     expect(par.proteines).toBe(n.tab);

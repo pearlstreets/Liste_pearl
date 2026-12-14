@@ -7572,6 +7572,146 @@
         "Pour at once into sterilised jars up to 5 mm from the rim, seal and turn the jars upside down until completely cool.",
         "Keep for a year away from light and, once opened, 3 weeks in the fridge."
       ]
+    },
+    "chantilly-maison-vanille": {
+      "title": "Homemade vanilla whipped cream",
+      "steps": [
+        "Put the bowl and the mixer beaters in the freezer for 15 minutes, and keep the whipping cream in the fridge until the last moment.",
+        "Pour the very cold cream into the chilled bowl and whip on medium speed for 1 minute, then on high speed until it starts to thicken.",
+        "Sprinkle in the icing sugar and the vanilla, then keep whipping until the cream holds a firm peak on the beaters, stopping there so that it does not split.",
+        "Serve at once or keep covered in the fridge for up to 24 hours."
+      ]
+    },
+    "confiture-de-lait-maison": {
+      "title": "Homemade dulce de leche",
+      "steps": [
+        "Pour the whole milk and the sugar into a large heavy-based saucepan, add the vanilla pod split and scraped, and bring to the boil while stirring, about 5 minutes.",
+        "Take off the heat and stir in the baking soda, as the milk foams, then return to a very low heat and reduce uncovered for 2 hours 20, stirring often and more and more towards the end so that it does not catch.",
+        "Stop when it is golden to light caramel and coats the spoon: it thickens further as it cools. Remove the vanilla pod.",
+        "Pour into clean jars, leave to cool, then close and keep in the fridge for up to 3 weeks."
+      ]
+    },
+    "sucre-glace-maison": {
+      "title": "Homemade icing sugar",
+      "steps": [
+        "Put the caster sugar and the cornflour into a powerful blender or a very dry, clean coffee grinder, then blend at full speed in pulses for 1 to 2 minutes.",
+        "Leave to rest for 2 minutes without opening, so that the fine sugar dust settles.",
+        "Sift the icing sugar and blend again what is left in the sieve, then keep it in a tightly closed jar in a dry place for several months."
+      ]
+    },
+    "creme-de-marrons-maison": {
+      "title": "Homemade vanilla chestnut spread",
+      "steps": [
+        "Put the cooked chestnuts in a saucepan with 200 ml of water and simmer for 10 minutes, covered, until they crush easily.",
+        "Blend them with their cooking water into a very smooth purée, scraping down the sides of the bowl several times.",
+        "In another saucepan, dissolve the sugar in 100 ml of water with the vanilla pod split and scraped, then boil this syrup for 5 minutes.",
+        "Add the chestnut purée to the syrup and cook for 10 minutes over a low heat, stirring constantly, until thick and glossy. Remove the pod.",
+        "Pour boiling hot into sterilised jars, close and turn upside down until cool. Keep in the fridge and eat within 3 weeks of opening."
+      ]
+    },
+    "pate-d-amande-maison": {
+      "title": "Homemade marzipan",
+      "steps": [
+        "Blend the ground almonds with the icing sugar for 30 seconds to make them finer, then sift the mixture into a bowl.",
+        "Separate the egg and add only the white to the mixture, then stir with a spoon until the paste forms a ball.",
+        "Knead the paste for a few minutes on a work surface dusted with icing sugar until smooth and supple. Add a little icing sugar if it sticks, a few drops of water if it crumbles.",
+        "Wrap it in cling film and leave it to firm up for 1 hour in the fridge before using. It keeps for a week in the fridge."
+      ]
+    },
+    "sirop-de-grenadine-maison": {
+      "title": "Homemade grenadine syrup",
+      "steps": [
+        "Cut the pomegranates in half and knock out the seeds over a bowl by tapping the back with a wooden spoon, then remove the small white membranes.",
+        "Briefly blend the seeds, then press them through a fine sieve to collect all the juice.",
+        "Pour the juice into a saucepan with the sugar and the lemon juice, bring to a simmer while stirring, then cook for 15 minutes over a low heat, skimming, until the syrup is slightly thick.",
+        "Pour hot into a clean bottle, leave to cool and keep in the fridge for up to 2 weeks. Serve topped up with cold water."
+      ]
+    },
+    "sirop-de-fleurs-de-sureau-maison": {
+      "title": "Homemade elderflower syrup",
+      "steps": [
+        "Shake the elderflower heads to remove any small insects, without washing them, then cut off the thicker green stalks.",
+        "Bring 1 litre of water to the boil, pour it over the sugar in a large bowl and stir until dissolved, then add the citric acid and the lemons cut into slices.",
+        "Drop the flowers into the warm syrup, cover with a tea towel and leave to infuse for 24 hours in a cool place, stirring now and then.",
+        "Strain through a fine cloth, boil the syrup for 5 minutes, then pour it boiling hot into sterilised bottles. Keep in the fridge for up to 2 weeks after opening."
+      ]
+    },
+    "pate-d-azuki-maison": {
+      "title": "Homemade sweet adzuki bean paste (anko)",
+      "steps": [
+        "Rinse the adzuki beans and remove any damaged ones, without soaking them.",
+        "Put them in a saucepan, cover generously with cold water, boil for 5 minutes, then drain, to remove the bitterness.",
+        "Return the beans to the pan with 1 litre of cold water and cook at a gentle simmer for 1 hour 20, topping up with water so they stay covered, until they crush between your fingers.",
+        "Drain, keeping a little liquid, add the sugar and the salt, then cook for 15 minutes over a low heat, mashing and stirring constantly, until the paste holds when you draw a line through it.",
+        "Spread it on a tray to cool quickly, then keep it in a closed container in the fridge for up to 5 days."
+      ]
+    },
+    "sauce-worcestershire-maison": {
+      "title": "Homemade fish-free Worcestershire sauce",
+      "steps": [
+        "Peel and finely chop the onion, the garlic and the ginger.",
+        "Put them in a small saucepan with the cider vinegar, the soy sauce, the tamarind, the brown sugar, the cloves, the pepper, the chilli and 100 ml of water, bring to the boil, then reduce for 20 minutes over a low heat.",
+        "Leave to infuse off the heat for 1 hour, then strain, pressing the aromatics well.",
+        "Pour into a small clean bottle and keep in the fridge for up to 2 weeks. Shake before use."
+      ]
+    },
+    "pesto-rosso-maison": {
+      "title": "Homemade sun-dried tomato pesto rosso",
+      "steps": [
+        "Drain the sun-dried tomatoes if they are in oil, peel the garlic and grate the parmesan.",
+        "Pulse the sun-dried tomatoes, the basil, the pine nuts, the garlic and the parmesan, then drizzle in the olive oil while blending until you have a paste that is still slightly grainy.",
+        "Pour into a clean jar, cover with a thin layer of olive oil and keep in the fridge for up to a week, or freeze in small portions."
+      ]
+    },
+    "pate-curry-jaune-maison": {
+      "title": "Homemade yellow curry paste",
+      "steps": [
+        "Dry-toast the coriander seeds and the cumin in a pan for 2 minutes, then grind them finely in a mortar with the turmeric and the curry powder.",
+        "Remove the tough outer layer of the lemongrass and slice it very finely, peel the shallot, the garlic and the ginger, and deseed the chillies for a milder paste.",
+        "Blend everything with the salt, the oil and a little water until smooth, then keep in a jar under a film of oil in the fridge for up to 2 weeks, or freeze in portions."
+      ]
+    },
+    "pate-curry-massaman-maison": {
+      "title": "Homemade massaman curry paste",
+      "steps": [
+        "Deseed the dried chillies and soak them in hot water for 15 minutes, then drain.",
+        "Toast the peeled shallot and garlic in a dry pan for 10 minutes until browned in places, then toast the coriander seeds, the cumin, the cardamom and the cloves for 1 minute and grind these spices with the cinnamon and the nutmeg.",
+        "Blend the chillies, the shallot, the garlic, the very finely sliced lemongrass, the ginger, the ground spices, the salt and the oil into a smooth paste. Keep under a film of oil in the fridge for up to 2 weeks, or freeze."
+      ]
+    },
+    "pate-curry-korma-maison": {
+      "title": "Homemade almond korma curry paste",
+      "steps": [
+        "Dry-toast the coriander seeds, the cumin and the cardamom for 2 minutes, then grind them with the turmeric, the garam masala and the chilli.",
+        "Peel and chop the onion, the garlic and the ginger, then fry them in the oil for 8 minutes over a medium heat until soft and golden, adding the ground spices for the last minute.",
+        "Blend everything with the ground almonds, the salt and a little water into a smooth paste. Keep in a jar in the fridge for up to a week, or freeze in portions."
+      ]
+    },
+    "pate-tikka-masala-maison": {
+      "title": "Homemade tikka masala paste",
+      "steps": [
+        "Dry-toast the cumin and the coriander seeds for 2 minutes, then grind them finely.",
+        "Peel the garlic and the ginger and blend them with the ground spices, the paprika, the garam masala, the turmeric, the chilli, the tomato purée, the lemon juice, the salt and the oil.",
+        "Cook the paste for 5 minutes over a low heat in a small pan, stirring, to mellow the garlic and bring out the spices, then leave to cool and keep in a jar under a film of oil in the fridge for up to 2 weeks."
+      ]
+    },
+    "chachlik-agneau-oignons": {
+      "title": "Lamb shashlik marinated with onions",
+      "steps": [
+        "Cut the lamb into large 4 cm cubes and slice three quarters of the onion into thin rings, keeping the rest for serving.",
+        "Mix the meat with the sliced onion, squeezing it with your hands so it releases its juice, then add the vinegar, the oil, the crumbled bay leaves, the pepper and the salt. Cover and marinate for 4 hours in the fridge.",
+        "Thread the cubes tightly onto skewers, salt lightly and grill for 12 minutes on a barbecue or under a very hot oven grill, turning often, until browned outside and still pink inside.",
+        "Serve at once with the rest of the onion cut into thin rings and the chopped coriander."
+      ]
+    },
+    "bubble-tea-the-noir-maison": {
+      "title": "Black tea bubble tea with tapioca pearls",
+      "steps": [
+        "Steep the black tea for 5 minutes in 400 ml of simmering water, strain and leave to cool, then refrigerate.",
+        "Bring 1 litre of water to the boil, add the tapioca pearls and cook for 15 minutes, stirring now and then, until translucent and tender.",
+        "Drain the pearls, rinse them in cold water, then mix them with the brown sugar and 2 tablespoons of hot water and leave to rest for 5 minutes.",
+        "Divide the pearls and their syrup between two tall glasses, add ice cubes, pour in the cold tea then the milk, stir and drink at once with wide straws."
+      ]
     }
   },
   "ingredients": {
@@ -8100,6 +8240,10 @@
     "sang-porc": "Pig's blood",
     "groseille": "Redcurrants",
     "tomate-verte": "Green tomatoes (unripe)",
-    "clementine": "Clementines"
+    "clementine": "Clementines",
+    "chataigne": "Cooked chestnuts (vacuum-packed)",
+    "grenade": "Pomegranate",
+    "fleur-sureau": "Elderflowers (fresh heads)",
+    "haricot-azuki": "Dried adzuki beans"
   }
 }
