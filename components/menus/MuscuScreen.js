@@ -18,7 +18,8 @@ import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
-import { A, AskHost, Card, KeyboardDoneBar, Row, SegmentTabs, Sheet, TextLink, ask } from './muscu/kit';
+import { A, AskHost, KeyboardDoneBar, SegmentTabs, Sheet, TextLink, ask } from './muscu/kit';
+import Raccourcis from './muscu/Raccourcis';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
@@ -356,21 +357,24 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
 
   // Accès secondaires de l'accueil, sous la semaine : séance sur mesure (feuille) et nutrition du jour.
   const entrees = (
-    <Card style={s.entrees}>
-      <Row
-        icon="sparkles-outline"
-        title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
-        subtitle={t('muscu.hero_customSub', 'Dites ce que vous voulez, on prépare la séance')}
-        onPress={() => setSurMesure(true)}
-      />
-      <View style={s.entreeSep} />
-      <Row
-        icon="nutrition-outline"
-        title={t('muscu.hero_nutritionTitle', 'Nutrition du jour')}
-        subtitle={t('muscu.hero_nutritionSub', 'Calories, protéines et repas')}
-        onPress={() => openTab('nutrition')}
-      />
-    </Card>
+    <Raccourcis
+      items={[
+        {
+          cle: 'surmesure',
+          icone: 'sparkles-outline',
+          titre: t('muscu.hero_customTitle', 'Créer une séance sur mesure'),
+          sous: t('muscu.hero_customSub', 'Dites ce que vous voulez, on prépare la séance'),
+          onPress: () => setSurMesure(true),
+        },
+        {
+          cle: 'nutrition',
+          icone: 'nutrition-outline',
+          titre: t('muscu.hero_nutritionTitle', 'Nutrition du jour'),
+          sous: t('muscu.hero_nutritionSub', 'Calories, protéines et repas'),
+          onPress: () => openTab('nutrition'),
+        },
+      ]}
+    />
   );
 
   return (
@@ -426,10 +430,17 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               entrees={entrees}
               onCreateProgram={() => setOnboarding(true)}
               onOpenProgres={() => openTab('progres')}
+              focused={focused}
+              lienSuivi={
+                onOpenSuivi ? (
+                  <TextLink
+                    label={t('suivi.voirToutSuivi')}
+                    onPress={onOpenSuivi}
+                    style={s.toutSuivi}
+                  />
+                ) : null
+              }
             />
-          ) : null}
-          {tab === 'aujourdhui' && onOpenSuivi ? (
-            <TextLink label={t('suivi.voirToutSuivi')} onPress={onOpenSuivi} style={s.toutSuivi} />
           ) : null}
           {tab === 'programme' ? <ProgramPanel /> : null}
           {/* Nutrition montée seulement quand son volet est affiché. */}
@@ -560,8 +571,6 @@ const s = creerStyles(() => ({
   bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
   toutSuivi: { alignSelf: 'center', marginTop: ESPACE.m },
-  entrees: { marginTop: ESPACE.m, paddingVertical: ESPACE.xs, paddingHorizontal: ESPACE.l },
-  entreeSep: { height: 1, backgroundColor: A.line },
   demander: { paddingBottom: ESPACE.m },
   retour: {
     flexDirection: 'row',

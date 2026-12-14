@@ -76,6 +76,8 @@ export function SuiviDuJour({
   onOpenRecipe,
   onOpenTableau,
   avisSerie = false,
+  style,
+  titreStyle,
 }) {
   const t = useT();
   // Libellé de la photo du repas : clé hors du namespace « menus » (photo.repasBouton).
@@ -232,7 +234,7 @@ export function SuiviDuJour({
   };
 
   return (
-    <Carte style={s.sdjCarte}>
+    <Carte style={[s.sdjCarte, style]}>
       <TouchableOpacity
         onPress={() => setOuvert((v) => !v)}
         activeOpacity={0.75}
@@ -241,7 +243,7 @@ export function SuiviDuJour({
         style={s.sdjTete}
       >
         <View style={{ flex: 1 }}>
-          <Titre style={{ marginBottom: 0 }}>
+          <Titre style={[{ marginBottom: 0 }, titreStyle]}>
             {t('suivi.monSuiviDuJour', 'Mon suivi du jour')}
           </Titre>
           <Text style={s.aide} numberOfLines={1}>
