@@ -347,7 +347,7 @@ module.exports = [
         "Retirer la croûte des fromages et les râper ou les couper en fines lamelles.",
         "Frotter l'intérieur du caquelon avec la gousse d'ail coupée en deux, verser le vin blanc et le chauffer jusqu'à frémissement.",
         "Ajouter les fromages par poignées sur feu moyen en remuant sans cesse en forme de huit avec une cuillère en bois, jusqu'à ce que la fondue soit lisse, environ 10 minutes.",
-        "Délayer la Maïzena dans une cuillerée d'eau froide, l'incorporer pour lier la fondue, puis ajouter la muscade et le poivre.",
+        "Délayer la fécule de maïs dans une cuillerée d'eau froide, l'incorporer pour lier la fondue, puis ajouter la muscade et le poivre.",
         "Poser le caquelon sur le réchaud à table et tremper les cubes de pain piqués sur les fourchettes à fondue, en remuant à chaque passage."],
       en: ['Savoyard cheese fondue',
         "Cut the baguette into cubes, leaving some crust on each piece, and let them dry a little in the air.",

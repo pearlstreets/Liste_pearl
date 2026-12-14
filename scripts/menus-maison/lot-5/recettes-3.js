@@ -11,7 +11,7 @@ module.exports = [
         "Prélever le zeste d'une orange en fines lanières et le blanchir 1 minute à l'eau bouillante. Peler les 3 oranges à vif et lever les suprêmes.",
         "Quadriller la peau des magrets sans entailler la chair. Dans une casserole, cuire le sucre à sec jusqu'au caramel blond, déglacer avec le vinaigre, ajouter le jus d'orange et le bouillon émietté dans 100 ml d'eau, puis réduire de moitié.",
         "Poser les magrets côté peau dans une poêle froide et cuire 8 minutes à feu moyen en retirant la graisse au fur et à mesure, puis les retourner et cuire 4 minutes côté chair. Saler et poivrer.",
-        "Laisser reposer les magrets 5 minutes sous une feuille d'aluminium. Pendant ce temps, lier la sauce avec la Maïzena délayée dans un peu d'eau, ajouter le zeste, les suprêmes et le beurre.",
+        "Laisser reposer les magrets 5 minutes sous une feuille d'aluminium. Pendant ce temps, lier la sauce avec la fécule de maïs délayée dans un peu d'eau, ajouter le zeste, les suprêmes et le beurre.",
         "Trancher les magrets, les napper de sauce à l'orange et servir aussitôt."],
       en: ['Duck à l\'orange',
         "Pare the zest of one orange into thin strips and blanch for 1 minute in boiling water. Peel the 3 oranges down to the flesh and cut out the segments.",
