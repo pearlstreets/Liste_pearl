@@ -100,6 +100,7 @@ import { arr } from '../../lib/menus/util';
 import { prefererFrigo, clesChezVous } from '../../lib/menus/dejaChezVous';
 import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
 import { choisirSubstitution } from '../../lib/menus/substitutions';
+import { choisirFaitMaison } from '../../lib/menus/faitMaison';
 import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
 import { recipeListLines } from '../../lib/menus/recipeList';
@@ -117,6 +118,8 @@ import {
   setFridgeDetail as storeFridgeDetail,
   loadSubstitutions,
   updateSubstitutions as storeUpdateSubstitutions,
+  loadFaitMaison,
+  updateFaitMaison as storeUpdateFaitMaison,
 } from '../../lib/menus/storage';
 import {
   chargerGouts,
@@ -215,6 +218,8 @@ export function MenusProvider({ children }) {
   const [fridgeDetails, setFridgeDetailsState] = useState({});
   // Ingrédients remplacés par recette (« Remplacer » de la fiche) : appliqués aux courses de la semaine.
   const [substitutions, setSubstitutions] = useState({});
+  // « Je le fais » : { <clé d'ingrédient>: <recette maison> } (lib/menus/faitMaison.js), sur l'appareil.
+  const [faitMaison, setFaitMaison] = useState({});
   // Goûts du foyer (lib/menus/gouts.js) : notes, refus, préférences, semaine type. Lus par le générateur.
   const [gouts, setGouts] = useState(() => lireGouts());
   const [busy, setBusy] = useState(false);
@@ -333,6 +338,11 @@ export function MenusProvider({ children }) {
       loadSubstitutions()
         .then((v) => {
           if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
+        })
+        .catch(() => {});
+      loadFaitMaison()
+        .then((v) => {
+          if (mounted.current && v && typeof v === 'object') setFaitMaison(v);
         })
         .catch(() => {});
       setMyRecipes(Array.isArray(my) ? my : []);
@@ -1338,6 +1348,7 @@ export function MenusProvider({ children }) {
     setFridgeState([]);
     setFridgeDetailsState({});
     setSubstitutions({});
+    setFaitMaison({});
     oublierGouts();
     setMyRecipes([]);
     setProfile(defaultProfile());
@@ -1453,6 +1464,7 @@ export function MenusProvider({ children }) {
           profile: profileRef.current,
           includePantry: true,
           fitNeeds: true,
+          faitMaison,
         });
         const inFridge = new Set(arr(fridgeRef.current).filter((k) => typeof k === 'string'));
         return sh.lines.map((l) => ({
@@ -1465,7 +1477,7 @@ export function MenusProvider({ children }) {
         return [];
       }
     },
-    [recipeIndex, ingredients]
+    [recipeIndex, ingredients, faitMaison]
   );
 
   /**
@@ -1516,11 +1528,27 @@ export function MenusProvider({ children }) {
         profile,
         includePantry: pantryOn,
         fitNeeds: true,
+        faitMaison,
       });
     } catch {
       return null;
     }
-  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn, substitutions]);
+  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn, substitutions, faitMaison]);
+
+  /**
+   * Je le fais (`recetteId` : recette maison) ou je l'achète (`recetteId` vide) pour un ingrédient : enregistré,
+   * puis relu pour que les courses suivent tout de suite. Rend les choix enregistrés.
+   */
+  const updateFaitMaison = useCallback(async (key, recetteId) => {
+    try {
+      const r = await storeUpdateFaitMaison((cur) => choisirFaitMaison(cur, key, recetteId));
+      const v = r && r.ok && r.value ? r.value : await loadFaitMaison();
+      if (mounted.current && v && typeof v === 'object') setFaitMaison(v);
+      return v;
+    } catch {
+      return null;
+    }
+  }, []);
 
   /**
    * Remplace (par) ou remet (par = null) un ingrédient d'une recette : enregistré, puis relu pour que les courses
@@ -1809,6 +1837,8 @@ export function MenusProvider({ children }) {
       raisonsDe,
       substitutions,
       updateSubstitution,
+      faitMaison,
+      updateFaitMaison,
       chezVous,
       shopping,
       activeLines,
@@ -1900,6 +1930,8 @@ export function MenusProvider({ children }) {
       raisonsDe,
       substitutions,
       updateSubstitution,
+      faitMaison,
+      updateFaitMaison,
       chezVous,
       shopping,
       activeLines,

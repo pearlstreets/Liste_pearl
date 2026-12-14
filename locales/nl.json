@@ -4766,6 +4766,19 @@
       "retirerFavori": "{{nom}} verwijderen uit favorieten",
       "note": "De links openen de website van de winkel: prijzen, voorraad en tijdvakken zijn die van de winkel. Het artikel blijft in Mijn Lijst.",
       "lienImpossible": "De link kon niet worden geopend."
+    },
+    "faitMaison": {
+      "aide": "Zelf maken kan: tik op het koksmuts-icoon om het te maken of te kopen.",
+      "titre": "{{name}}: zelf maken of kopen?",
+      "texte": "Zelf gemaakt komt het recept in je week en gaan de ingrediënten in plaats daarvan op je boodschappenlijst.",
+      "acheter": "Ik koop het",
+      "acheterSous": "Zoals altijd, op de boodschappenlijst",
+      "faire": "Ik maak het zelf",
+      "voir": "Huisgemaakt recept bekijken",
+      "bouton": "Zelf maken",
+      "a11y": "{{name}}: zelf maken of kopen",
+      "fait": "huisgemaakt",
+      "ligne": "Huisgemaakt: {{name}}"
     }
   },
   "counts": {

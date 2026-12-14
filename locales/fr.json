@@ -4764,6 +4764,19 @@
       "retirerFavori": "Retirer {{nom}} des favoris",
       "note": "Les liens ouvrent le site de l'enseigne : prix, stock et créneaux sont les siens. L'article reste dans Ma Liste.",
       "lienImpossible": "Le lien n'a pas pu s'ouvrir."
+    },
+    "faitMaison": {
+      "aide": "Fait maison possible : touchez la pastille de la toque pour le faire ou l'acheter.",
+      "titre": "{{name}} : je le fais ou je l'achète ?",
+      "texte": "Fait maison, sa recette s'ajoute à votre semaine et ses ingrédients vont dans vos courses à sa place.",
+      "acheter": "Je l'achète",
+      "acheterSous": "Comme d'habitude, dans la liste de courses",
+      "faire": "Je le fais",
+      "voir": "Voir la recette maison",
+      "bouton": "Je le fais",
+      "a11y": "{{name}} : le faire ou l'acheter",
+      "fait": "fait maison",
+      "ligne": "Fait maison : {{name}}"
     }
   },
   "counts": {

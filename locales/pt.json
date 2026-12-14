@@ -4774,6 +4774,19 @@
       "retirerFavori": "Remover {{nom}} dos favoritos",
       "note": "As ligações abrem o site da loja: preços, stock e horários são os dela. O artigo fica na Minha Lista.",
       "lienImpossible": "Não foi possível abrir a ligação."
+    },
+    "faitMaison": {
+      "aide": "Dá para fazer em casa: toque no ícone do chapéu de chef para fazer ou comprar.",
+      "titre": "{{name}}: faço ou compro?",
+      "texte": "Feito em casa, a receita entra na sua semana e os ingredientes vão para a lista de compras no lugar dele.",
+      "acheter": "Eu compro",
+      "acheterSous": "Como sempre, na lista de compras",
+      "faire": "Eu faço",
+      "voir": "Ver a receita caseira",
+      "bouton": "Eu faço",
+      "a11y": "{{name}}: fazer ou comprar",
+      "fait": "caseiro",
+      "ligne": "Caseiro: {{name}}"
     }
   },
   "counts": {

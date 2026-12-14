@@ -4768,6 +4768,19 @@
       "retirerFavori": "Remove {{nom}} from favourites",
       "note": "Links open the store's website: prices, stock and time slots are its own. The item stays in My List.",
       "lienImpossible": "The link could not be opened."
+    },
+    "faitMaison": {
+      "aide": "Homemade option: tap the chef's hat badge to make it or buy it.",
+      "titre": "{{name}}: make it or buy it?",
+      "texte": "Homemade, its recipe joins your week and its ingredients go on your shopping list instead.",
+      "acheter": "I'll buy it",
+      "acheterSous": "As usual, on the shopping list",
+      "faire": "I'll make it",
+      "voir": "See the homemade recipe",
+      "bouton": "Make it",
+      "a11y": "{{name}}: make it or buy it",
+      "fait": "homemade",
+      "ligne": "Homemade: {{name}}"
     }
   },
   "counts": {

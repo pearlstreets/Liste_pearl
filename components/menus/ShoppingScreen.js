@@ -22,7 +22,8 @@ import { formatEur, readMyLists, pendingLines } from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import { PrimaryButton, Empty } from './ui';
-import { AddedSheet } from './Sheets';
+import { AddedSheet, FaitMaisonSheet } from './Sheets';
+import { recettesMaisonDe, recetteChoisie } from '../../lib/menus/faitMaison';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { lineTexts } from '../../lib/menus/lineText';
@@ -104,6 +105,7 @@ const Row = React.memo(function Row({
   alone,
   haveAction,
   searchAction,
+  makeAction,
 }) {
   return (
     <TouchableOpacity
@@ -166,6 +168,15 @@ const Row = React.memo(function Row({
             />
           </View>
         ) : null}
+        {makeAction && !have ? (
+          <View style={{ marginTop: 8 }}>
+            <PetitBouton
+              icon="restaurant-outline"
+              label={makeAction.label}
+              onPress={() => makeAction.onPress(String(line.key).split('|')[0])}
+            />
+          </View>
+        ) : null}
       </View>
     </TouchableOpacity>
   );
@@ -222,6 +233,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const [economie, setEconomie] = useState(0);
   const [basiques, setBasiques] = useState(null); // { action: 'cart' | 'list', lines }
   const [retires, setRetires] = useState(() => new Set());
+  // « Je le fais / je l'achète » : ingrédient dont la feuille est ouverte.
+  const [faitPour, setFaitPour] = useState(null);
   const [ordering, setOrdering] = useState(false);
   const attenteVue = React.useRef(false);
   const [lists, setLists] = useState({ lists: [], activeId: 'default' });
@@ -245,6 +258,15 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       onPress: (key) => openUrl(url(texts.ingredientName(key))),
     };
   }, [favActions, t, texts]);
+  // Ingrédient qui a une recette maison : bouton « Je le fais » sur sa ligne (feuille du choix).
+  const makeAction = useMemo(
+    () =>
+      typeof m.updateFaitMaison === 'function'
+        ? { label: t('faitMaison.bouton'), onPress: (key) => setFaitPour(key) }
+        : null,
+    [m.updateFaitMaison, t]
+  );
+  const maisonDe = useCallback((key) => recettesMaisonDe(key, m.recipeById), [m.recipeById]);
   const focused = useIsFocused();
   // Courses du menu : MenusContext y applique déjà les ingrédients remplacés (« Remplacer » des recettes),
   // la même liste que « À acheter » de Ma semaine.
@@ -553,9 +575,12 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const sections = useMemo(() => {
     if (!shopping) return [];
     if (vue === 'recette') {
-      return groupByRecipe(shopping.lines, planRecipes(m.plan, m.profile)).map((g) => ({
+      // Recettes maison (« Je le fais ») après celles du plan : leurs ingrédients sous leur nom.
+      const maison = Array.isArray(shopping.made) ? shopping.made.map((x) => x.recipeId) : [];
+      return groupByRecipe(shopping.lines, [...planRecipes(m.plan, m.profile), ...maison]).map((g) => ({
         recipeId: g.recipeId,
         persons: g.persons,
+        fait: maison.includes(g.recipeId),
         data: g.lines,
       }));
     }
@@ -605,6 +630,9 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           alone={parRecette}
           haveAction={petit ? { label: t('courses.have'), onPress: onHave } : null}
           searchAction={searchAction}
+          makeAction={
+            makeAction && maisonDe(String(item.key).split('|')[0]).length ? makeAction : null
+          }
           name={texts.ingredientName(item.key)}
           have={removedSet.has(item.key) || fridgeTest.has(item.key)}
           onToggle={onToggleLigne}
@@ -648,6 +676,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       onHave,
       produitLabels,
       searchAction,
+      makeAction,
+      maisonDe,
     ]
   );
 
@@ -798,6 +828,22 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           </Text>
           <Ionicons name="chevron-forward" size={18} color={T.muted} style={{ marginLeft: 8 }} />
         </TouchableOpacity>
+        {(Array.isArray(shopping.made) ? shopping.made : []).map((x) => (
+          // Fait maison (« Je le fais ») : pas acheté, ses ingrédients sont dans la liste ; touché = changer d'avis.
+          <TouchableOpacity
+            key={`fait-${x.key}`}
+            activeOpacity={0.7}
+            onPress={() => setFaitPour(x.key)}
+            style={s.noteLigne}
+            accessibilityRole="button"
+          >
+            <Ionicons name="restaurant-outline" size={18} color={T.ink} style={{ marginRight: 8 }} />
+            <Text style={[s.chezTxt, { marginLeft: 0 }]} numberOfLines={1}>
+              {`${texts.ingredientName(x.key)} : ${t('faitMaison.fait')}`}
+            </Text>
+            <Ionicons name="chevron-forward" size={18} color={T.muted} style={{ marginLeft: 8 }} />
+          </TouchableOpacity>
+        ))}
       </View>
       <Segments
         value={vue}
@@ -878,10 +924,12 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     economie > 0 ||
     choixEnseigne ||
     added ||
-    frigoOuvert
+    frigoOuvert ||
+    faitPour
   );
   const fermerFeuille = () => {
     if (attente) finAttente();
+    else if (faitPour) setFaitPour(null);
     else if (frigoOuvert) setFrigoOuvert(false);
     else if (added) setAdded(null);
     else if (choixEnseigne) setChoixEnseigne(false);
@@ -907,6 +955,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
                 section.recipeId
                   ? [
                       t('courses.ingredients', { count: section.data.length }),
+                      section.fait ? t('faitMaison.fait') : '',
                       section.persons > 0
                         ? t('share.for', { count: Math.round(section.persons) })
                         : '',
@@ -1072,6 +1121,18 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
             vueDepart="gerer"
             menuKeys={shopping ? shopping.lines.map((l) => l.key) : []}
             onClose={() => setFrigoOuvert(false)}
+          />
+        ) : null}
+        {faitPour ? (
+          <FaitMaisonSheet
+            ingKey={faitPour}
+            options={maisonDe(faitPour)}
+            current={recetteChoisie(m.faitMaison, faitPour, m.recipeById)}
+            onPick={(rid) => {
+              setFaitPour(null);
+              m.updateFaitMaison(faitPour, rid);
+            }}
+            onClose={() => setFaitPour(null)}
           />
         ) : null}
         {added ? (

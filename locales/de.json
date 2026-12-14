@@ -4766,6 +4766,19 @@
       "retirerFavori": "{{nom}} aus den Favoriten entfernen",
       "note": "Die Links öffnen die Website des Markts: Preise, Bestand und Zeitfenster sind dessen eigene. Der Artikel bleibt in Meiner Liste.",
       "lienImpossible": "Der Link konnte nicht geöffnet werden."
+    },
+    "faitMaison": {
+      "aide": "Selbst machen möglich: Tippen Sie auf das Kochmützen-Symbol, um es zu machen oder zu kaufen.",
+      "titre": "{{name}}: selbst machen oder kaufen?",
+      "texte": "Selbst gemacht kommt das Rezept in Ihre Woche und seine Zutaten stattdessen auf Ihre Einkaufsliste.",
+      "acheter": "Ich kaufe es",
+      "acheterSous": "Wie gewohnt, auf der Einkaufsliste",
+      "faire": "Ich mache es selbst",
+      "voir": "Hausgemachtes Rezept ansehen",
+      "bouton": "Selbst machen",
+      "a11y": "{{name}}: selbst machen oder kaufen",
+      "fait": "hausgemacht",
+      "ligne": "Hausgemacht: {{name}}"
     }
   },
   "counts": {

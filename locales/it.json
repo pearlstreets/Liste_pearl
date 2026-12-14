@@ -4774,6 +4774,19 @@
       "retirerFavori": "Rimuova {{nom}} dai preferiti",
       "note": "I link aprono il sito del negozio: prezzi, disponibilità e fasce orarie sono i suoi. L'articolo resta in La mia lista.",
       "lienImpossible": "Non è stato possibile aprire il link."
+    },
+    "faitMaison": {
+      "aide": "Si può fare in casa: tocca l'icona del cappello da chef per farlo o comprarlo.",
+      "titre": "{{name}}: lo faccio o lo compro?",
+      "texte": "Fatto in casa, la sua ricetta si aggiunge alla tua settimana e i suoi ingredienti vanno nella lista della spesa al suo posto.",
+      "acheter": "Lo compro",
+      "acheterSous": "Come sempre, nella lista della spesa",
+      "faire": "Lo faccio",
+      "voir": "Vedi la ricetta fatta in casa",
+      "bouton": "Lo faccio",
+      "a11y": "{{name}}: farlo o comprarlo",
+      "fait": "fatto in casa",
+      "ligne": "Fatto in casa: {{name}}"
     }
   },
   "counts": {
