@@ -211,7 +211,7 @@ const s = creerStyles(() => ({
   leg: { flexDirection: 'row', alignItems: 'center' },
   pastille: { width: 8, height: 8, borderRadius: 4, marginEnd: 6 },
   legTxt: { fontSize: 12, color: A.muted },
-  indice: { fontSize: 13, color: A.faint, textAlign: 'center', marginTop: ESPACE.m },
+  indice: { fontSize: 13, color: A.muted, textAlign: 'center', marginTop: ESPACE.m },
   fiche: {
     marginTop: ESPACE.m,
     paddingTop: ESPACE.m,

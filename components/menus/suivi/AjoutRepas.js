@@ -18,7 +18,7 @@ import { searchCatalog, catalogActive } from '../../../lib/menus';
 import { repasLibre } from '../../../lib/menus/suivi';
 import useT from '../useT';
 import { C, Bouton, Segments, SERIF, TAILLES } from './kit';
-import { RAYON, ESPACE } from '../../ui/marche';
+import { RAYON, ESPACE, MARCHE, rondNav, ICONE_NAV } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useTranslation } from 'react-i18next';
@@ -174,9 +174,9 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                 onPress={fermer}
                 accessibilityRole="button"
                 accessibilityLabel={t('suivi.fermer')}
-                style={s.fermer}
+                style={[s.fermer, rondNav()]}
               >
-                <Ionicons name="close" size={24} color={C.ink} />
+                <Ionicons name="close" size={ICONE_NAV} color={MARCHE.ink} />
               </TouchableOpacity>
             </View>
             <Segments
@@ -331,7 +331,7 @@ const s = creerStyles(() => ({
     borderRadius: RAYON.champ,
   },
   champRecherche: { flex: 1, fontSize: 15, color: C.ink },
-  vide: { color: C.faint, fontSize: 14, textAlign: 'center', marginTop: ESPACE.xxl },
+  vide: { color: C.muted, fontSize: 14, textAlign: 'center', marginTop: ESPACE.xxl },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',

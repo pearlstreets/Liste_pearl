@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES, SERIF, RAYON, TYPO, ESPACE } from '../theme';
-import { MARCHE } from '../../ui/marche';
+import { MARCHE, rondNav, ICONE_NAV } from '../../ui/marche';
 import { SOMBRE, surChangementTheme, creerStyles, selonMode } from '../../ui/apparence';
 import useT from '../useT';
 import { langueEstRTL } from '../../../lib/sensEcriture';
@@ -121,18 +121,18 @@ export const TYPE = construireType();
 
 /** Ombres douces de la maquette (carte et bouton vert). */
 const SOFT = {
-  shadowColor: A.shadow,
-  shadowOpacity: 0.07,
-  shadowRadius: 10,
-  shadowOffset: { width: 0, height: 5 },
-  elevation: 1,
+  shadowColor: '#000',
+  shadowOpacity: 0.06,
+  shadowRadius: 6,
+  shadowOffset: { width: 0, height: 2 },
+  elevation: 2,
 };
 const GREEN_SHADOW = {
-  shadowColor: A.greenDark,
-  shadowOpacity: 0.28,
-  shadowRadius: 14,
-  shadowOffset: { width: 0, height: 9 },
-  elevation: 4,
+  shadowColor: '#000',
+  shadowOpacity: 0.06,
+  shadowRadius: 6,
+  shadowOffset: { width: 0, height: 2 },
+  elevation: 2,
 };
 
 /** Teinte douce et couleur franche de chaque groupe musculaire (étiquettes, barres). */
@@ -171,8 +171,6 @@ surChangementTheme((sombre) => {
   const ty = construireType();
   for (const k of Object.keys(ty)) Object.assign(TYPE[k], ty[k]);
   Object.assign(MUSCLE_TINT, sombre ? MUSCLE_TINT_SOMBRE : MUSCLE_TINT_CLAIR);
-  SOFT.shadowColor = A.shadow;
-  GREEN_SHADOW.shadowColor = A.greenDark;
 });
 
 const IMG_HERO = require('../../../assets/muscu/hero-green.png');
@@ -278,7 +276,22 @@ export const Bar = memo(function Bar({ value, max, color = A.green, height = 8, 
 });
 
 /** Bouton rond à icône (props : name, onPress, label, dark = noir, size, color). */
-export const IconBtn = memo(function IconBtn({ name, onPress, label, dark, size = 40, color }) {
+export const IconBtn = memo(function IconBtn({ name, onPress, label, dark, size = 40, color, nav }) {
+  // nav : bouton retour ou fermer, le même rond que partout ailleurs dans l'app (14/12).
+  if (nav) {
+    return (
+      <TouchableOpacity
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        hitSlop={hitSlopFor(TAILLES.icone)}
+        activeOpacity={0.8}
+        style={rondNav()}
+      >
+        <Ionicons name={name} size={ICONE_NAV} color={MARCHE.ink} />
+      </TouchableOpacity>
+    );
+  }
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -319,7 +332,7 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
       {right !== undefined ? (
         right
       ) : onPress ? (
-        <Ionicons name="chevron-forward" size={18} color={A.faint} />
+        <Ionicons name="chevron-forward" size={18} color={A.muted} />
       ) : null}
     </View>
   );
@@ -382,7 +395,7 @@ export function Sheet({ visible, onClose, title, children, footer, full, cache }
             <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
               {title}
             </TexteEquilibre>
-            <IconBtn name="close" onPress={onClose} size={34} label={closeLabel} />
+            <IconBtn nav name="close" onPress={onClose} label={closeLabel} />
           </View>
           <ScrollView
             style={full ? { flex: 1 } : { maxHeight: 520, flexGrow: 0 }}
@@ -1004,11 +1017,11 @@ export const k = creerStyles(() => ({
     backgroundColor: A.card,
     borderRadius: RAYON.carte,
     padding: ESPACE.l,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   heroShadow: { borderRadius: RAYON.carte, ...GREEN_SHADOW },
   hero: { borderRadius: RAYON.carte, padding: ESPACE.xl, overflow: 'hidden' },
@@ -1064,11 +1077,11 @@ export const k = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: A.card,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
-    elevation: 1,
+    elevation: 2,
   },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
   rowIcon: {
@@ -1119,11 +1132,11 @@ export const k = creerStyles(() => ({
     borderRadius: RAYON.segment,
     padding: ESPACE.xs,
     height: TAILLES.boutonPetit,
-    shadowColor: A.shadow,
+    shadowColor: '#000',
     shadowOpacity: 0.06,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 1 },
-    elevation: 1,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   segItem: {
     flex: 1,
@@ -1257,10 +1270,10 @@ export const k = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: A.shadow,
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
   kbBar: {

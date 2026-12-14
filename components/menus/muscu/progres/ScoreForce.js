@@ -85,7 +85,7 @@ function ScoreForce({ onOuvrir, journal }) {
               <Text style={s.niveau}>{libNiveau(t, score.niveau)}</Text>
               <Tendance v={score.tendance} t={t} />
             </View>
-            <Ionicons name="chevron-forward" size={18} color={A.faint} />
+            <Ionicons name="chevron-forward" size={18} color={A.muted} />
           </View>
           {top.map((m) => (
             <View key={m.muscle} style={s.ligne}>

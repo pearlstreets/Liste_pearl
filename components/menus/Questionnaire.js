@@ -30,7 +30,7 @@ import {
   PetsCounts,
   DIETS,
 } from './ProfileForms';
-import { MARCHE } from '../ui/marche';
+import { MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import {
   DIET_CARDS,
   OBJECTIVES,
@@ -452,12 +452,12 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
           {onClose ? (
             <TouchableOpacity
               onPress={onClose}
-              style={s.back}
+              style={[s.back, rondNav()]}
               accessibilityRole="button"
               accessibilityLabel={t('common.back')}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             >
-              <Ionicons name="chevron-back" size={24} color={T.ink} />
+              <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
             </TouchableOpacity>
           ) : (
             <View style={s.back} />
@@ -512,12 +512,12 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
         {idx > 0 || onClose ? (
           <TouchableOpacity
             onPress={goBack}
-            style={s.back}
+            style={[s.back, rondNav()]}
             accessibilityRole="button"
             accessibilityLabel={t('common.back')}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
-            <Ionicons name="chevron-back" size={24} color={T.ink} />
+            <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
           </TouchableOpacity>
         ) : (
           <View style={s.back} />

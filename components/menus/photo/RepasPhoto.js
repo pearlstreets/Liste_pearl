@@ -217,7 +217,7 @@ const s = creerStyles(() => ({
   totalTitre: {
     fontSize: 12,
     fontWeight: '700',
-    color: T.faint,
+    color: T.muted,
     letterSpacing: 0.6,
     textTransform: 'uppercase',
   },

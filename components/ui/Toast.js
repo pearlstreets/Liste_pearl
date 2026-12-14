@@ -43,9 +43,10 @@ const Toast = ({ visible, message, brand = MARCHE.terra }) => {
         justifyContent: 'center',
         opacity,
         shadowColor: '#000',
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
-        elevation: 5,
+        shadowOpacity: 0.06,
+        shadowOffset: { width: 0, height: 2 },
+        shadowRadius: 6,
+        elevation: 2,
       }}
     >
       <Ionicons name="checkmark-circle" size={20} color={brand} style={{ marginRight: 8, flexShrink: 0 }} />

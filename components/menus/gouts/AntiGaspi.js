@@ -175,7 +175,7 @@ export const AntiGaspiBandeau = memo(function AntiGaspiBandeau({ antiGaspi, text
         <Text style={s.bandeauTxt} numberOfLines={1}>
           {texte}
         </Text>
-        <Ionicons name="chevron-forward" size={17} color={T.brandDark} />
+        <Ionicons name="chevron-forward" size={18} color={T.brandDark} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={antiGaspi.fermerAujourdhui}
@@ -286,7 +286,7 @@ export const AntiGaspiFeuille = memo(function AntiGaspiFeuille({ antiGaspi, onCl
                       })}`}
                     </Text>
                   </View>
-                  <Ionicons name="chevron-forward" size={18} color={T.faint} />
+                  <Ionicons name="chevron-forward" size={18} color={T.muted} />
                 </TouchableOpacity>
               ))
             ) : (

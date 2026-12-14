@@ -47,7 +47,7 @@ function LigneResultat({
       </TouchableOpacity>
       {action || (
         <View style={s.chevron} pointerEvents="none">
-          <Ionicons name="chevron-forward" size={18} color={MARCHE.faint} />
+          <Ionicons name="chevron-forward" size={18} color={MARCHE.muted} />
         </View>
       )}
     </View>

@@ -534,7 +534,7 @@ export default function PlayerLandscape({
                     <Text style={s.titleSide}>
                       {t('muscu.av_wk_p_ex', { n: cur.i + 1, total: exs.length })}
                     </Text>
-                    <IconBtn name="close" onPress={onClose} label={t('muscu.wk_close')} size={34} />
+                    <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
                   </View>
                   <View style={s.stage}>
                     <View pointerEvents="none" style={s.stageRing} />
@@ -691,7 +691,7 @@ export default function PlayerLandscape({
                 </View>
                 <View style={s.restClose}>
                   {soundBtns}
-                  <IconBtn name="close" onPress={onClose} label={t('muscu.wk_close')} size={34} />
+                  <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
                 </View>
               </View>
             )}
@@ -724,10 +724,11 @@ const s = creerStyles(() => ({
     borderRadius: RAYON.carte,
     padding: ESPACE.m,
     marginBottom: ESPACE.s,
-    shadowColor: A.green,
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 6 },
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    elevation: 2,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
   },
   tileHead: { flexDirection: 'row', alignItems: 'center' },
   icoNow: {
@@ -777,11 +778,11 @@ const s = creerStyles(() => ({
     paddingHorizontal: ESPACE.l,
     borderRadius: RAYON.puce,
     backgroundColor: '#F2B630',
-    shadowColor: A.shadow,
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   recTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   tile: {
@@ -791,11 +792,11 @@ const s = creerStyles(() => ({
     borderRadius: RAYON.carte,
     padding: ESPACE.s,
     marginBottom: ESPACE.s,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   icoSoft: {
     width: 38,
@@ -883,11 +884,11 @@ const s = creerStyles(() => ({
     backgroundColor: A.card,
     borderRadius: RAYON.carte,
     padding: ESPACE.m,
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   icoNext: {
     width: 48,

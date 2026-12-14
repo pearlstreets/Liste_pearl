@@ -6,7 +6,7 @@
 import React from 'react';
 import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Platform, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
+import { MARCHE, SERIF, TAILLES, RAYON, TYPO, rondNav, ICONE_NAV } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
 import useSecureScreen from '../lib/useSecureScreen';
 import { marquerPaiement } from '../services/otaRapide';
@@ -112,8 +112,8 @@ function PaymentMethodsInner({ t, onClose }) {
         <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
         <View style={styles.headRow}>
           <TexteEquilibre style={styles.title}>{tr('cart.paymentMethods', 'Moyens de paiement')}</TexteEquilibre>
-          <TouchableOpacity onPress={onClose} style={styles.closeBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-            <Ionicons name="close" size={24} color={MARCHE.muted} />
+          <TouchableOpacity onPress={onClose} style={[styles.closeBtn, rondNav()]} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+            <Ionicons name="close" size={ICONE_NAV} color={MARCHE.ink} />
           </TouchableOpacity>
         </View>
 
@@ -210,21 +210,21 @@ const styles = creerStyles(() => ({
   sheet: { backgroundColor: MARCHE.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: TAILLES.marge, paddingTop: 8, maxHeight: '82%' },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: MARCHE.border, marginBottom: 12 },
   zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
-  closeBtn: { width: TAILLES.icone, height: TAILLES.icone, alignItems: 'center', justifyContent: 'center', marginRight: -8 },
+  closeBtn: { width: TAILLES.icone, height: TAILLES.icone, alignItems: 'center', justifyContent: 'center' },
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink },
-  empty: { color: MARCHE.faint, fontSize: 14, textAlign: 'center', marginVertical: 24 },
+  empty: { color: MARCHE.muted, fontSize: 14, textAlign: 'center', marginVertical: 24 },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 12, borderWidth: 1, borderColor: MARCHE.border },
   cardIcon: { width: 38, height: 38, borderRadius: 10, backgroundColor: MARCHE.subtle, alignItems: 'center', justifyContent: 'center' },
   cardBrand: { fontSize: 15, fontWeight: '600', color: MARCHE.ink },
-  cardExp: { fontSize: 12.5, color: MARCHE.faint, marginTop: 2 },
+  cardExp: { fontSize: 12.5, color: MARCHE.muted, marginTop: 2 },
   addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: TAILLES.bouton, marginTop: 4 },
   addTxt: { color: MARCHE.terra, ...TYPO.bouton },
   addBox: { marginTop: 8, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, padding: 16, borderWidth: 1, borderColor: MARCHE.border },
   cardField: { width: '100%', height: TAILLES.champ, marginBottom: 8 },
-  info: { color: MARCHE.faint, fontSize: 13, textAlign: 'center', marginVertical: 8 },
+  info: { color: MARCHE.muted, fontSize: 13, textAlign: 'center', marginVertical: 8 },
   err: { color: MARCHE.danger, fontSize: 13, textAlign: 'center', marginTop: 6, marginBottom: 2 },
   saveBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card, borderRadius: RAYON.bouton, height: TAILLES.bouton, marginTop: 12 },
   saveTxt: { color: MARCHE.ink, ...TYPO.bouton },
-  secure: { fontSize: 11.5, color: MARCHE.faint, textAlign: 'center', marginTop: 8 },
+  secure: { fontSize: 11.5, color: MARCHE.muted, textAlign: 'center', marginTop: 8 },
 }));

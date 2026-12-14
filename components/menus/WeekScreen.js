@@ -1658,10 +1658,10 @@ const s = creerStyles(() => ({
     paddingLeft: 16,
     paddingRight: 4,
     shadowColor: '#000',
-    shadowOpacity: 0.18,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 6,
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   undoTxt: { flex: 1, color: MARCHE.bg, fontSize: 14, fontWeight: '600', paddingVertical: 12 },
   undoBtn: { minHeight: 44, minWidth: 44, paddingHorizontal: 14, justifyContent: 'center' },
@@ -1750,7 +1750,7 @@ const s = creerStyles(() => ({
   },
   fill: { height: 4, borderRadius: 2 },
   gaugeNote: { fontSize: 13, fontWeight: '700', color: T.brandDark, marginTop: 6 },
-  gaugeFoot: { fontSize: 12, color: T.faint, marginTop: 8, lineHeight: 17 },
+  gaugeFoot: { fontSize: 12, color: T.muted, marginTop: 8, lineHeight: 17 },
   // Économie : une ligne fine sous la jauge (sans filet), toute la ligne reste touchable.
   eco: {
     flexDirection: 'row',

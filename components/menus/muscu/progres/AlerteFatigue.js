@@ -62,7 +62,7 @@ function AlerteFatigue({ plan, compact, onPress, style, journal, recovery: recIn
         </Text>
         {compact ? null : <Text style={s.detail}>{detail}</Text>}
       </View>
-      {onPress ? <Ionicons name="chevron-forward" size={16} color={couleur.texte} /> : null}
+      {onPress ? <Ionicons name="chevron-forward" size={18} color={couleur.texte} /> : null}
     </View>
   );
   if (!onPress) return corps;

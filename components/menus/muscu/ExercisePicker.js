@@ -41,7 +41,7 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) 
         </View>
       </View>
       {browse ? (
-        <Ionicons name="chevron-forward" size={20} color={A.faint} />
+        <Ionicons name="chevron-forward" size={18} color={A.muted} />
       ) : (
         <Ionicons name="add-circle" size={28} color={A.green} />
       )}

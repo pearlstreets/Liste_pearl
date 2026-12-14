@@ -253,7 +253,7 @@ export const k = creerStyles(() => ({
   etiquette: {
     fontSize: 12,
     fontWeight: '600',
-    color: C.faint,
+    color: C.muted,
     letterSpacing: 0.6,
     textTransform: 'uppercase',
     marginBottom: ESPACE.s,

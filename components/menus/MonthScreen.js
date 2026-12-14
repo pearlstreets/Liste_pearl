@@ -36,7 +36,7 @@ import { Sheet, SwapSheet, warningList } from './Sheets';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import { weekLabel } from './WeekScreen';
-import { MARCHE, RAYON } from '../ui/marche';
+import { MARCHE, RAYON, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
@@ -145,7 +145,7 @@ export const AddToWeekSheet = memo(function AddToWeekSheet({ recipe, onClose, on
                     {mealTitle(x, m, t)}
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color={T.faint} />
+                <Ionicons name="chevron-forward" size={18} color={T.muted} />
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -212,12 +212,12 @@ function RecipePicker({ onPick, onClose }) {
       <View style={s.head}>
         <TouchableOpacity
           onPress={onClose}
-          style={s.close}
+          style={[s.close, rondNav()]}
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           hitSlop={HIT}
         >
-          <Ionicons name="chevron-back" size={26} color={T.ink} />
+          <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
         <Text style={s.title} numberOfLines={1}>
           {t('week.takeRecipe')}
@@ -263,7 +263,7 @@ function RecipePicker({ onPick, onClose }) {
               </Text>
               <Text style={s.ideaMeta}>{t('recipe.minutes', { n: r.timeMin })}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={T.faint} />
+            <Ionicons name="chevron-forward" size={18} color={T.muted} />
           </TouchableOpacity>
         )}
       />
@@ -437,7 +437,7 @@ export default function MonthScreen({ onClose, onOpenRecipe, onOpenWeek }) {
               {mealTitle(meal, m, t)}
             </Text>
           </View>
-          {openable ? <Ionicons name="chevron-forward" size={18} color={T.faint} /> : null}
+          {openable ? <Ionicons name="chevron-forward" size={18} color={T.muted} /> : null}
         </TouchableOpacity>
         {editable && meal ? (
           <View style={s.acts}>
@@ -462,12 +462,12 @@ export default function MonthScreen({ onClose, onOpenRecipe, onOpenWeek }) {
       <View style={s.head}>
         <TouchableOpacity
           onPress={onClose}
-          style={s.close}
+          style={[s.close, rondNav()]}
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           hitSlop={HIT}
         >
-          <Ionicons name="chevron-back" size={26} color={T.ink} />
+          <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
         <Text style={s.title} numberOfLines={1}>
           {t('nav.week')}

@@ -224,8 +224,8 @@ const s = creerStyles(() => ({
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
-  ideaWhen: { fontSize: 12, color: T.faint, marginTop: 2 },
+  ideaWhen: { fontSize: 12, color: T.muted, marginTop: 2 },
   empty: { minHeight: 120, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12 },
   emptyTxt: { ...TYPO.corps, color: T.muted, textAlign: 'center' },
-  hint: { fontSize: 12, color: T.faint, textAlign: 'center', marginTop: 8 },
+  hint: { fontSize: 12, color: T.muted, textAlign: 'center', marginTop: 8 },
 }));

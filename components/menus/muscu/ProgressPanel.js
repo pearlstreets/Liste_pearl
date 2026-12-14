@@ -105,7 +105,7 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
           {`${longDate(session.date, lang)} · ${t('muscu.pr_minutes', { n: st.minutes })}`}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={A.faint} />
+      <Ionicons name="chevron-forward" size={18} color={A.muted} />
     </TouchableOpacity>
   );
 });

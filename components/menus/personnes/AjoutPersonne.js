@@ -184,7 +184,7 @@ export default function AjoutPersonne({ p, onClose }) {
                       <Text style={s.ligneNom} numberOfLines={1}>
                         {prenomDe(x) || t('personnes.sansPrenom')}
                       </Text>
-                      <Ionicons name="chevron-forward" size={18} color={C.faint} />
+                      <Ionicons name="chevron-forward" size={18} color={C.muted} />
                     </TouchableOpacity>
                   ))}
                   <TouchableOpacity

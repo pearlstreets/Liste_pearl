@@ -74,7 +74,7 @@ export default memo(function FeuilleFiltres({
             </Text>
           ) : null}
         </View>
-        <RoundIcon name="close" onPress={onClose} label={t('common.close')} size={36} bg={T.subtle} />
+        <RoundIcon name="close" onPress={onClose} label={t('common.close')} />
       </View>
       <ScrollView
         style={[s.defile, { maxHeight: hauteurMax }]}

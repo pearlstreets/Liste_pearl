@@ -63,7 +63,7 @@ export const Ligne = memo(function Ligne({ v, nom, t, fmt, onPress }) {
         <Text style={s.valZ}>{` / ${v.min}-${v.max}`}</Text>
       </Text>
       {onPress ? (
-        <Ionicons name="chevron-forward" size={14} color={A.muted} style={s.chevron} />
+        <Ionicons name="chevron-forward" size={18} color={A.muted} style={s.chevron} />
       ) : null}
     </Cadre>
   );

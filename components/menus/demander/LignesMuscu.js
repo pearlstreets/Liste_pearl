@@ -246,7 +246,7 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
             <Text style={s.jourNom} numberOfLines={1}>
               {nomJour(d)}
             </Text>
-            <Ionicons name="chevron-forward" size={16} color={T.faint} />
+            <Ionicons name="chevron-forward" size={18} color={T.muted} />
           </TouchableOpacity>
         ))}
       </View>

@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES } from './theme';
-import { MARCHE, ESPACE, RAYON, TYPO, ETATS } from '../ui/marche';
+import { MARCHE, ESPACE, RAYON, TYPO, ETATS, rondNav, ICONE_NAV } from '../ui/marche';
 import { Squelette, SqueletteLignes } from '../ui/Squelette';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
@@ -179,7 +179,7 @@ export const Stepper = memo(function Stepper({
         accessibilityRole="button"
         accessibilityLabel="-"
       >
-        <Ionicons name="remove" size={17} color={T.ink} />
+        <Ionicons name="remove" size={compact ? 18 : 20} color={T.ink} />
       </TouchableOpacity>
       <Text style={[s.stepVal, compact && s.stepValC]} numberOfLines={1}>{format ? format(v) : String(v)}</Text>
       <TouchableOpacity
@@ -190,7 +190,7 @@ export const Stepper = memo(function Stepper({
         accessibilityRole="button"
         accessibilityLabel="+"
       >
-        <Ionicons name="add" size={17} color={T.ink} />
+        <Ionicons name="add" size={compact ? 18 : 20} color={T.ink} />
       </TouchableOpacity>
     </View>
   );
@@ -253,12 +253,12 @@ export const EnTete = memo(function EnTete({ titre, sousTitre, onRetour, retourL
       {onRetour ? (
         <TouchableOpacity
           onPress={onRetour}
-          style={s.enTeteRetour}
+          style={[s.enTeteRetour, rondNav()]}
           accessibilityRole="button"
           accessibilityLabel={retourLabel}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
-          <Ionicons name="chevron-back" size={24} color={T.ink} />
+          <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
         </TouchableOpacity>
       ) : null}
       <View style={s.enTeteTextes}>
@@ -370,7 +370,7 @@ export const LigneInfo = memo(function LigneInfo({ icon, label, value, onPress, 
           {value}
         </Text>
       ) : null}
-      {onPress ? <Ionicons name="chevron-forward" size={16} color={T.faint} style={{ marginLeft: ESPACE.s }} /> : null}
+      {onPress ? <Ionicons name="chevron-forward" size={18} color={T.muted} style={{ marginLeft: ESPACE.s }} /> : null}
     </Cmp>
   );
 });
@@ -438,9 +438,9 @@ const s = creerStyles(() => ({
   ghostTxt: { color: T.muted, ...TYPO.boutonPetit },
   stepper: { flexDirection: 'row', alignItems: 'center' },
   stepBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: MARCHE.second,
     borderWidth: 1, borderColor: MARCHE.border,
     flexShrink: 0,
@@ -448,7 +448,7 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   // Variante compacte (cartes de Ma semaine) : laisse la place au libellé « Remplacer ».
-  stepBtnC: { width: 32, height: 32, borderRadius: 16 },
+  stepBtnC: { width: 36, height: 36, borderRadius: 18 },
   stepValC: { minWidth: 24, marginHorizontal: 4, lineHeight: 30, fontSize: 15 },
   stepVal: { minWidth: 44, marginHorizontal: 8, textAlign: 'center', fontSize: 16, lineHeight: 34, fontWeight: '600', fontVariant: ['tabular-nums'], color: T.ink },
   input: {
@@ -463,7 +463,7 @@ const s = creerStyles(() => ({
     color: T.ink,
   },
   enTete: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  enTeteRetour: { marginRight: 6, marginLeft: -4 },
+  enTeteRetour: { marginRight: 10 },
   enTeteTextes: { flex: 1, minWidth: 0 },
   enTeteTitre: { fontSize: 28, fontWeight: '800', color: T.ink, letterSpacing: -0.56, lineHeight: 34 },
   enTeteTitreCompact: { fontSize: 24, lineHeight: 30 },

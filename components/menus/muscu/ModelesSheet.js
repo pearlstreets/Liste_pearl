@@ -115,7 +115,7 @@ export default function ModelesSheet({ visible, onClose }) {
                       : t('muscu.mp_modeleHalteres', 'Cochez des haltères dans votre matériel')}
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={18} color={A.faint} />
+                <Ionicons name="chevron-forward" size={18} color={A.muted} />
               </TouchableOpacity>
             );
           })}

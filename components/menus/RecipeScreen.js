@@ -1189,7 +1189,7 @@ export default function RecipeScreen({
                   <Text style={s.sideMeta}>{t('recipe.minutes', { n: side.timeMin })}</Text>
                 </View>
                 {onOpenRecipe ? (
-                  <Ionicons name="chevron-forward" size={16} color={T.muted} />
+                  <Ionicons name="chevron-forward" size={18} color={T.muted} />
                 ) : null}
               </TouchableOpacity>
               {m.conflictOf(side) ? <TexteEquilibre style={s.sideWarn}>{t('sides.unsuitable')}</TexteEquilibre> : null}
@@ -1614,7 +1614,7 @@ const s = creerStyles(() => ({
   },
   nutriVal: { fontSize: 22, fontWeight: '600', color: T.ink },
   nutriLab: { fontSize: 12, color: T.muted, fontWeight: '700', marginTop: 2 },
-  nutriNote: { fontSize: 12, color: T.faint, marginTop: 12, lineHeight: 17 },
+  nutriNote: { fontSize: 12, color: T.muted, marginTop: 12, lineHeight: 17 },
   nutriExtra: { fontSize: 13, color: T.ink, marginTop: 12, lineHeight: 18, fontWeight: '600' },
   nutriTable: { marginTop: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: T.border },
   nutriTr: {
