@@ -358,7 +358,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         infos={item.id != null ? infosShops[String(item.id)] || null : null}
         fmtPrice={fmtPrice}
         enCarte={false}
-        chevron
+        compacte
         sousNom={<LigneOuverture boutique={item} />}
       />
       <View style={shopStyles.carteBoutiqueInfos}>
@@ -671,7 +671,7 @@ const shopStyles = creerStyles(() => ({
   puceTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 6 },
   puceTxtOn: { color: MARCHE.blanc },
   // Carte boutique : en-tête CarteBoutique (enCarte false) + ligne horaires / distance alignée sur le texte.
-  carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 11, marginBottom: 8, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   carteBoutiqueInfos: { marginLeft: 64 + 12 },
   carteTrouve: { fontSize: 12, fontWeight: '600', color: THEME.muted, marginTop: 4 },
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },

@@ -113,3 +113,13 @@ test('horaire sous le nom : rond et texte vert ou rouge, sans pastille encadrée
   expect(carte).toMatch(/\{sousNom\}\s*\{adresse \?/);
   expect(lire('screens/shop/ShopsScreen.js')).toMatch(/sousNom=\{<LigneOuverture boutique=\{item\} \/>\}/);
 });
+
+test('carte Boutiques compacte : marges réduites, sans flèche, vignette en haut, cœur 36', () => {
+  const ecran = lire('screens/shop/ShopsScreen.js');
+  expect(ecran).toMatch(/carteBoutique: \{ backgroundColor: THEME\.card, borderRadius: RAYON\.carte, padding: 11, marginBottom: 8,/);
+  expect(ecran).toMatch(/enCarte=\{false\}\s*compacte\s*sousNom/);
+  expect(ecran).not.toMatch(/enCarte=\{false\}\s*chevron/);
+  const carte = lire('screens/shop/CarteBoutique.js');
+  expect(carte).toMatch(/zoneHaut: \{ alignItems: 'flex-start' \}/);
+  expect(carte).toMatch(/coeurPetit: \{ width: 36, height: 36/);
+});
