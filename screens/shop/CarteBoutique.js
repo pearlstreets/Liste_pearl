@@ -77,11 +77,12 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * ligneFrais : texte de frais (Comparer, livraison), masqué si vide.
  * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
  * taille : côté de la vignette.
+ * sousNom : ligne posée sous le nom, au-dessus de l'adresse (horaire de Boutiques).
  */
 export default function CarteBoutique({
   nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
   infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
-  taille = 64, chevron = false, fmtPrice, style,
+  taille = 64, chevron = false, fmtPrice, style, sousNom = null,
 }) {
   const { t } = useTranslation();
   const modes = [];
@@ -105,15 +106,16 @@ export default function CarteBoutique({
       </View>
       <View style={st.texte}>
         <Text style={st.nom} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
+        {sousNom}
         {adresse ? <Text style={st.adresse} numberOfLines={1}>{adresse}</Text> : null}
         <View style={st.meta}>
           {nbProduits != null ? (
             <View style={st.badge}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
           ) : null}
           {modes.map((m) => (
-            <View key={m.cle} style={st.puce}>
-              <Ionicons name={m.icone} size={12} color={THEME.muted} />
-              <Text style={st.puceTxt} numberOfLines={1}>{m.libelle}</Text>
+            <View key={m.cle} style={[st.puce, COULEURS_MODES[m.cle].fond]}>
+              <Ionicons name={m.icone} size={12} color={COULEURS_MODES[m.cle].encre} />
+              <Text style={[st.puceTxt, COULEURS_MODES[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>
             </View>
           ))}
           {minimum ? <View style={st.puce}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
@@ -150,6 +152,15 @@ export default function CarteBoutique({
     </View>
   );
 }
+
+// Pastilles des modes de réception (palette des apps Pearl, demande du 14/12) : Livraison en orange
+// Pearl Delivery assombri, Click & Collect en vert Pearl. Même forme que les autres pastilles.
+const LIVRAISON = '#E85D0C';
+const COLLECT = '#00876E';
+const COULEURS_MODES = {
+  delivery: { fond: { backgroundColor: '#FFF0E6' }, encre: LIVRAISON, texte: { color: LIVRAISON } },
+  collect: { fond: { backgroundColor: '#E6F6F2' }, encre: COLLECT, texte: { color: COLLECT } },
+};
 
 const st = creerStyles(() => ({
   carte: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },

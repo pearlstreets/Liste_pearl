@@ -4,7 +4,7 @@ import { optionDOffice } from "../../lib/variantes";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
-import InfosCarteBoutique from "./InfosCarteBoutique";
+import InfosCarteBoutique, { LigneOuverture } from "./InfosCarteBoutique";
 import { chercherBoutiques } from "./rechercheBoutiques";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
@@ -359,6 +359,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         fmtPrice={fmtPrice}
         enCarte={false}
         chevron
+        sousNom={<LigneOuverture boutique={item} />}
       />
       <View style={shopStyles.carteBoutiqueInfos}>
         {item.id != null && recherche.produitParId.has(String(item.id)) ? (
