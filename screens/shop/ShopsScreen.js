@@ -103,7 +103,13 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
       }
     }
     try {
-      const data = await loadShops('product_purchase', { force: force === true });
+      // Premières boutiques (1re page) affichées dès leur arrivée, le reste se charge derrière.
+      const partiel = (arr) => {
+        if (!Array.isArray(arr) || !arr.length) return;
+        setShops((prev) => (prev && prev.length ? prev : arr));
+        setLoading(false);
+      };
+      const data = await loadShops('product_purchase', { force: force === true, onPartiel: partiel });
       setShops(Array.isArray(data) ? data : []);
     } catch (e) {
       // Liste du téléphone déjà affichée : elle reste, pas d'écran d'erreur.
@@ -561,6 +567,10 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           data={filteredShops}
           keyExtractor={(s) => String(s.id)}
           renderItem={renderShopCard}
+          // Premières cartes d'abord, les suivantes par petits lots (ouverture jamais bloquée).
+          initialNumToRender={5}
+          maxToRenderPerBatch={5}
+          windowSize={7}
           extraData={[favShops, infosShops, position, infos, recherche]}
           contentContainerStyle={filteredShops.length ? { padding: TAILLES.marge, paddingTop: 4, paddingBottom: 40 } : { flexGrow: 1, padding: TAILLES.marge }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BRAND} />}
@@ -652,7 +662,8 @@ const shopStyles = creerStyles(() => ({
   header: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 12 },
   headerCompact: { height: 8 },
   // Puces de filtre sous la recherche (défilent si elles débordent).
-  pucesWrap: { flexGrow: 0, marginBottom: 4 },
+  // flexShrink 0 : la liste des boutiques dessous ne la tasse jamais (pastilles rognées en haut).
+  pucesWrap: { flexGrow: 0, flexShrink: 0, marginBottom: 4 },
   puces: { paddingHorizontal: TAILLES.marge, paddingBottom: 4, alignItems: 'center' },
   puce: { flexDirection: 'row', alignItems: 'center', height: 36, paddingHorizontal: 14, borderRadius: RAYON.puce, marginRight: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
   puceOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
