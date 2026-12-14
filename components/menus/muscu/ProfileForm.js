@@ -137,7 +137,8 @@ export const useFmt = () => {
 
 // required : champ obligatoire de la fiche (âge, taille, poids). Un champ vidé pour être retapé ne l'efface
 // pas : la dernière valeur reste enregistrée et revient si le champ est laissé vide ou faux.
-const NumField = ({ value, onCommit, min, max, decimals, placeholder, unit, required }) => {
+// Exporté pour l'étape « Vous » du démarrage (Onboarding).
+export const NumField = ({ value, onCommit, min, max, decimals, placeholder, unit, required }) => {
   const sep = useDecimalSep();
   const [txt, setTxt] = useState(numText(value, sep));
   useEffect(() => {

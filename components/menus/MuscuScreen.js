@@ -32,7 +32,7 @@ import useSuivi from './suivi/useSuivi';
 import { SuiviDuJour } from './suivi/AujourdhuiScreen';
 import { useMenus } from './MenusContext';
 import { muscuComplete } from '../../lib/menus/muscu';
-import { muscuResumeAtLaunch, takeMuscuResume } from '../../lib/menus/muscuResume';
+import { muscuResumeAtLaunch, takeMuscuResume, onDemandeRepriseMuscu } from '../../lib/menus/muscuResume';
 import { addEau } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
 import { T, TAILLES } from './theme';
@@ -180,6 +180,22 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
       vivant = false;
     };
   }, [ready, p.personneId]);
+
+  // Fin du repos touchée, app déjà ouverte (onglet monté, séance fermée ou réduite) : la séance en cours se
+  // rouvre tout de suite, à l'exercice en cours. Personne principale seulement (la séance notifiée est la sienne).
+  useEffect(
+    () =>
+      onDemandeRepriseMuscu(() => {
+        if (p.personneId) return false;
+        // Chargement pas fini : la lecture au chargement (plus haut) rouvrira la séance.
+        if (!repriseFaite.current) return 'attente';
+        const { active: a, started: st } = etat.current;
+        if (!a || !st) return false;
+        setWorkout(true);
+        return 'ouverte';
+      }),
+    [p.personneId]
+  );
 
   const openTab = useCallback((x) => {
     setTab(x);
