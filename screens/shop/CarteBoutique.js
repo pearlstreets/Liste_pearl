@@ -77,11 +77,13 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * ligneFrais : texte de frais (Comparer, livraison), masqué si vide.
  * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
  * taille : côté de la vignette.
+ * sousNom : ligne posée sous le nom, au-dessus de l'adresse (horaire de Boutiques).
+ * compacte : carte resserrée de Boutiques (vignette en haut, pastilles plus basses, cœur 36).
  */
 export default function CarteBoutique({
   nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
   infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
-  taille = 64, chevron = false, fmtPrice, style,
+  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false,
 }) {
   const { t } = useTranslation();
   const modes = [];
@@ -105,18 +107,19 @@ export default function CarteBoutique({
       </View>
       <View style={st.texte}>
         <Text style={st.nom} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
+        {sousNom}
         {adresse ? <Text style={st.adresse} numberOfLines={1}>{adresse}</Text> : null}
         <View style={st.meta}>
           {nbProduits != null ? (
-            <View style={st.badge}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
+            <View style={[st.badge, compacte && st.pastilleBasse]}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
           ) : null}
           {modes.map((m) => (
-            <View key={m.cle} style={st.puce}>
-              <Ionicons name={m.icone} size={12} color={THEME.muted} />
-              <Text style={st.puceTxt} numberOfLines={1}>{m.libelle}</Text>
+            <View key={m.cle} style={[st.puce, compacte && st.pastilleBasse, COULEURS_MODES[m.cle].fond]}>
+              <Ionicons name={m.icone} size={12} color={COULEURS_MODES[m.cle].encre} />
+              <Text style={[st.puceTxt, COULEURS_MODES[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>
             </View>
           ))}
-          {minimum ? <View style={st.puce}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
+          {minimum ? <View style={[st.puce, compacte && st.pastilleBasse]}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
         </View>
         {ligneFrais ? (
           <View style={st.frais}>
@@ -132,16 +135,16 @@ export default function CarteBoutique({
   return (
     <View style={[enCarte ? st.carte : st.entete, style]}>
       {onPress ? (
-        <TouchableOpacity activeOpacity={0.9} style={st.zone} onPress={onPress} accessibilityRole="button" accessibilityLabel={nom}>
+        <TouchableOpacity activeOpacity={0.9} style={[st.zone, compacte && st.zoneHaut]} onPress={onPress} accessibilityRole="button" accessibilityLabel={nom}>
           {corps}
         </TouchableOpacity>
       ) : (
-        <View style={st.zone}>{corps}</View>
+        <View style={[st.zone, compacte && st.zoneHaut]}>{corps}</View>
       )}
       {/* Cœur : frère de la zone touchable (jamais un touchable dans un autre, iOS). */}
       {onFavori ? (
         <TouchableOpacity activeOpacity={0.8} onPress={onFavori}
-          style={[st.coeur, favori && st.coeurOn]}
+          style={[st.coeur, compacte && st.coeurPetit, favori && st.coeurOn]}
           accessibilityRole="button" accessibilityState={{ selected: !!favori }} accessibilityLabel={`${t('tabs.favorites')} ${nom || ''}`}
           hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
           <Ionicons name={favori ? 'heart' : 'heart-outline'} size={17} color={favori ? THEME.terra : THEME.muted} />
@@ -150,6 +153,15 @@ export default function CarteBoutique({
     </View>
   );
 }
+
+// Pastilles des modes de réception (palette des apps Pearl, demande du 14/12) : Livraison en orange
+// Pearl Delivery assombri, Click & Collect en vert Pearl. Même forme que les autres pastilles.
+const LIVRAISON = '#E85D0C';
+const COLLECT = '#00876E';
+const COULEURS_MODES = {
+  delivery: { fond: { backgroundColor: '#FFF0E6' }, encre: LIVRAISON, texte: { color: LIVRAISON } },
+  collect: { fond: { backgroundColor: '#E6F6F2' }, encre: COLLECT, texte: { color: COLLECT } },
+};
 
 const st = creerStyles(() => ({
   carte: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
@@ -171,6 +183,10 @@ const st = creerStyles(() => ({
   fraisTxt: { fontSize: 13, color: THEME.muted, fontWeight: '600', marginLeft: 4, flexShrink: 1 },
   chevron: { marginLeft: 8 },
   coeur: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, marginLeft: 12, alignSelf: 'flex-start' },
+  // Carte compacte (Boutiques) : vignette alignée en haut, pastilles plus basses, cœur de 36.
+  zoneHaut: { alignItems: 'flex-start' },
+  pastilleBasse: { paddingVertical: 2 },
+  coeurPetit: { width: 36, height: 36, borderRadius: 18, marginLeft: 8 },
   coeurOn: { borderColor: THEME.terra, backgroundColor: THEME.terraSoft },
 }));
 

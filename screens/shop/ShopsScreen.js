@@ -4,7 +4,7 @@ import { optionDOffice } from "../../lib/variantes";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
-import InfosCarteBoutique from "./InfosCarteBoutique";
+import InfosCarteBoutique, { LigneOuverture } from "./InfosCarteBoutique";
 import { chercherBoutiques } from "./rechercheBoutiques";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
@@ -358,7 +358,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         infos={item.id != null ? infosShops[String(item.id)] || null : null}
         fmtPrice={fmtPrice}
         enCarte={false}
-        chevron
+        compacte
+        sousNom={<LigneOuverture boutique={item} />}
       />
       <View style={shopStyles.carteBoutiqueInfos}>
         {item.id != null && recherche.produitParId.has(String(item.id)) ? (
@@ -670,7 +671,7 @@ const shopStyles = creerStyles(() => ({
   puceTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 6 },
   puceTxtOn: { color: MARCHE.blanc },
   // Carte boutique : en-tête CarteBoutique (enCarte false) + ligne horaires / distance alignée sur le texte.
-  carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 11, marginBottom: 8, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   carteBoutiqueInfos: { marginLeft: 64 + 12 },
   carteTrouve: { fontSize: 12, fontWeight: '600', color: THEME.muted, marginTop: 4 },
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },

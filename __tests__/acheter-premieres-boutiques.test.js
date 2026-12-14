@@ -93,3 +93,33 @@ test('onglet Muscu : son propre démarrage, jamais la présentation de Menus', (
   expect(src).toMatch(/<MuscuScreen/);
   expect(lire('components/menus/MuscuScreen.js')).toMatch(/import Onboarding from '\.\/muscu\/Onboarding'/);
 });
+
+test('cartes boutique : Livraison orange, Click & Collect vert, pastille produits inchangée', () => {
+  const src = lire('screens/shop/CarteBoutique.js');
+  expect(src).toMatch(/delivery: \{ fond: \{ backgroundColor: '#FFF0E6' \}/);
+  expect(src).toMatch(/const LIVRAISON = '#E85D0C'/);
+  expect(src).toMatch(/collect: \{ fond: \{ backgroundColor: '#E6F6F2' \}/);
+  expect(src).toMatch(/const COLLECT = '#00876E'/);
+  expect(src).toMatch(/badge: \{ flexShrink: 1, backgroundColor: THEME\.terraSoft/);
+});
+
+test('horaire sous le nom : rond et texte vert ou rouge, sans pastille encadrée', () => {
+  const infos = lire('screens/shop/InfosCarteBoutique.js');
+  expect(infos).toMatch(/const VERT_OUVERT = '#1E9E5A'/);
+  expect(infos).toMatch(/const ROUGE_FERME = '#D64545'/);
+  expect(infos).toMatch(/ouvertureTxt: \{ fontSize: 13, fontWeight: '600'/);
+  expect(infos).not.toMatch(/puceOuverte/);
+  const carte = lire('screens/shop/CarteBoutique.js');
+  expect(carte).toMatch(/\{sousNom\}\s*\{adresse \?/);
+  expect(lire('screens/shop/ShopsScreen.js')).toMatch(/sousNom=\{<LigneOuverture boutique=\{item\} \/>\}/);
+});
+
+test('carte Boutiques compacte : marges réduites, sans flèche, vignette en haut, cœur 36', () => {
+  const ecran = lire('screens/shop/ShopsScreen.js');
+  expect(ecran).toMatch(/carteBoutique: \{ backgroundColor: THEME\.card, borderRadius: RAYON\.carte, padding: 11, marginBottom: 8,/);
+  expect(ecran).toMatch(/enCarte=\{false\}\s*compacte\s*sousNom/);
+  expect(ecran).not.toMatch(/enCarte=\{false\}\s*chevron/);
+  const carte = lire('screens/shop/CarteBoutique.js');
+  expect(carte).toMatch(/zoneHaut: \{ alignItems: 'flex-start' \}/);
+  expect(carte).toMatch(/coeurPetit: \{ width: 36, height: 36/);
+});

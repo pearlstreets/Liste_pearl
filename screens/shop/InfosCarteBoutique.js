@@ -5,30 +5,45 @@ import { THEME } from '../../components/commun/theme';
 import { creerStyles } from '../../components/ui/apparence';
 import { etatOuverture, formatDistance, horsZone } from '../../lib/shopsCache';
 
-// Ligne d'infos d'une carte boutique : « Ouvert · ferme à 19:00 », « 1,2 km », « Hors zone de livraison ».
-// Chaque élément n'apparaît que si son champ est connu (ancien serveur : rien du tout).
-export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr' }) {
+// Couleurs de l'horaire (demande du 14/12) : vert si ouvert, rouge si fermé.
+const VERT_OUVERT = '#1E9E5A';
+const ROUGE_FERME = '#D64545';
+
+/** Libellé d'ouverture (« Ouvert · ferme à 19:00 », « Ouvert jusqu'à minuit »…) ou null si inconnu. */
+function libelleOuverture(t, etat) {
+  if (!etat) return null;
+  if (etat.ouvert && etat.minuit) return t('shops.openUntilMidnight', "Ouvert jusqu'à minuit");
+  if (etat.ouvert) return etat.heure ? t('shops.openUntil', { time: etat.heure, defaultValue: 'Ouvert · ferme à {{time}}' }) : t('shops.openNow', 'Ouvert');
+  return etat.heure ? t('shops.closedUntil', { time: etat.heure, defaultValue: 'Fermé · ouvre à {{time}}' }) : t('shops.closed', 'Fermé');
+}
+
+// Horaire d'une carte boutique, sous le nom : petit rond de couleur puis le texte, sans cadre.
+export function LigneOuverture({ boutique }) {
   const { t } = useTranslation();
   const etat = etatOuverture(boutique);
+  const lib = libelleOuverture(t, etat);
+  if (!lib) return null;
+  const couleur = etat.ouvert ? VERT_OUVERT : ROUGE_FERME;
+  return (
+    <View style={styles.ouverture}>
+      <View style={[styles.rond, { backgroundColor: couleur }]} />
+      <Text style={[styles.ouvertureTxt, { color: couleur }]} numberOfLines={1}>{lib}</Text>
+    </View>
+  );
+}
+
+// Ligne d'infos d'une carte boutique : « 1,2 km », « Hors zone de livraison » (l'horaire est sous le nom,
+// LigneOuverture). Chaque élément n'apparaît que si son champ est connu (ancien serveur : rien du tout).
+export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr' }) {
+  const { t } = useTranslation();
   const dist = formatDistance(km, langue);
   const hors = horsZone(boutique, km);
-  if (!etat && !dist && !hors) return null;
+  if (!dist && !hors) return null;
 
-  let libOuverture = null;
-  if (etat) {
-    if (etat.ouvert && etat.minuit) libOuverture = t('shops.openUntilMidnight', "Ouvert jusqu'à minuit");
-    else if (etat.ouvert) libOuverture = etat.heure ? t('shops.openUntil', { time: etat.heure, defaultValue: 'Ouvert · ferme à {{time}}' }) : t('shops.openNow', 'Ouvert');
-    else libOuverture = etat.heure ? t('shops.closedUntil', { time: etat.heure, defaultValue: 'Fermé · ouvre à {{time}}' }) : t('shops.closed', 'Fermé');
-  }
   const libDistance = dist ? (dist.unite === 'm' ? t('shops.distanceM', { value: dist.valeur, defaultValue: '{{value}} m' }) : t('shops.distanceKm', { value: dist.valeur, defaultValue: '{{value}} km' })) : null;
 
   return (
     <View style={styles.ligne}>
-      {libOuverture ? (
-        <View style={[styles.puce, etat.ouvert ? styles.puceOuverte : null]}>
-          <Text style={[styles.puceTxt, !etat.ouvert && styles.puceTxtFerme]} numberOfLines={1}>{libOuverture}</Text>
-        </View>
-      ) : null}
       {libDistance ? <Text style={styles.meta} numberOfLines={1}>{libDistance}</Text> : null}
       {hors ? <Text style={styles.hors} numberOfLines={1}>{t('shops.outOfZone', 'Hors zone de livraison')}</Text> : null}
     </View>
@@ -37,10 +52,10 @@ export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr' 
 
 const styles = creerStyles(() => ({
   ligne: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6, gap: 8 },
-  puce: { flexShrink: 1, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.subtle },
-  puceOuverte: { borderColor: THEME.borderInput, backgroundColor: THEME.card },
-  puceTxt: { fontSize: 12, fontWeight: '600', color: THEME.ink },
-  puceTxtFerme: { color: THEME.muted },
+  // Même taille que l'adresse (13), en semi-gras.
+  ouverture: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
+  rond: { width: 7, height: 7, borderRadius: 3.5, marginRight: 6, flexShrink: 0 },
+  ouvertureTxt: { fontSize: 13, fontWeight: '600', flexShrink: 1 },
   meta: { fontSize: 12, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },
   hors: { fontSize: 12, fontWeight: '500', color: THEME.faint },
 }));
