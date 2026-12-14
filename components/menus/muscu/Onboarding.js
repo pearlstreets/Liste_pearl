@@ -52,7 +52,7 @@ function OnbChoice({ title, subtitle, tag, selected, onPress }) {
       accessibilityState={{ selected: !!selected }}
       style={[s.choice, selected ? s.choiceShadowOn : s.choiceShadow]}
     >
-      <View style={[s.choiceClip, selected && { backgroundColor: MARCHE.accent }]}>
+      <View style={[s.choiceClip, selected && s.choiceClipOn]}>
         <View style={s.choiceIn}>
           <View style={s.choiceTop}>
             <Text
@@ -64,7 +64,7 @@ function OnbChoice({ title, subtitle, tag, selected, onPress }) {
               {title}
             </Text>
             <View style={[s.dot, selected && s.dotOn]}>
-              {selected ? <Ionicons name="checkmark" size={14} color={MARCHE.accent} /> : null}
+              {selected ? <Ionicons name="checkmark" size={14} color="#DAF25C" /> : null}
             </View>
           </View>
           {subtitle ? (
@@ -192,11 +192,14 @@ const s = creerStyles(() => ({
     elevation: 4,
   },
   // flex 1 : la couleur du choix remplit toute la carte quand sa voisine de rangée est plus haute.
-  choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden' },
+  // Bordure 2 px transparente (marge intérieure réduite d'autant) : la carte garde sa taille quand elle est choisie.
+  choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden', borderWidth: 2, borderColor: 'transparent' },
+  // Carte choisie (14/12) : fond vert citron gardé + bordure 2 px noire.
+  choiceClipOn: { backgroundColor: MARCHE.accent, borderColor: '#141610' },
   choiceIn: {
-    minHeight: 78,
-    paddingHorizontal: ESPACE.m,
-    paddingVertical: ESPACE.m,
+    minHeight: 78 - 4,
+    paddingHorizontal: ESPACE.m - 2,
+    paddingVertical: ESPACE.m - 2,
   },
   choiceTop: { flexDirection: 'row', alignItems: 'center' },
   choiceT: {
@@ -217,7 +220,8 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     marginLeft: 6,
   },
-  dotOn: { backgroundColor: MARCHE.card, borderColor: MARCHE.card },
+  // Choisi (14/12) : rond plein noir, coche vert citron (lisible sur le fond vert citron, clair et sombre).
+  dotOn: { backgroundColor: '#141610', borderColor: '#141610' },
   lbl: { fontSize: 16, fontWeight: '600', letterSpacing: -0.2, color: A.ink },
   nums: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m },
   foot: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: FOOT_PAD },

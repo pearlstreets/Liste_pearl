@@ -133,3 +133,15 @@ test('carte Boutiques compacte : pastilles sous l\'image sur une seule ligne, se
   expect(carte).toMatch(/<View style=\{st\.haut\}>\{haut\}<\/View>/);
   expect(carte).toMatch(/iconeSeule \? null : <Text/);
 });
+
+test('démarrage Muscu : carte cochée bordée de noir, coche vert citron sur rond noir, séances contrastées', () => {
+  const onb = lire('components/menus/muscu/Onboarding.js');
+  expect(onb).toMatch(/choiceClipOn: \{ backgroundColor: MARCHE\.accent, borderColor: '#141610' \}/);
+  expect(onb).toMatch(/dotOn: \{ backgroundColor: '#141610', borderColor: '#141610' \}/);
+  expect(onb).toMatch(/name="checkmark" size=\{14\} color="#DAF25C"/);
+  const kit = lire('components/menus/muscu/kit.js');
+  expect(kit).toMatch(/backgroundColor: selonMode\('#F1F2EE', MARCHE\.subtle\)/);
+  expect(kit).toMatch(/borderColor: selonMode\('#E2E4DC', MARCHE\.anneau\)/);
+  expect(kit).toMatch(/roundOn: \{ overflow: 'hidden', backgroundColor: selonMode\('#141610', '#DAF25C'\)/);
+  expect(kit).toMatch(/roundTxtOn: \{ color: selonMode\('#DAF25C', '#141610'\) \}/);
+});
