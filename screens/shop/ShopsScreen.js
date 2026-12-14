@@ -358,6 +358,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         infos={item.id != null ? infosShops[String(item.id)] || null : null}
         fmtPrice={fmtPrice}
         enCarte={false}
+        chevron
         compacte
         sousNom={<LigneOuverture boutique={item} />}
       />

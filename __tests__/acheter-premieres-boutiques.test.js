@@ -114,12 +114,13 @@ test('horaire sous le nom : rond et texte vert ou rouge, sans pastille encadrée
   expect(lire('screens/shop/ShopsScreen.js')).toMatch(/sousNom=\{<LigneOuverture boutique=\{item\} \/>\}/);
 });
 
-test('carte Boutiques compacte : marges réduites, sans flèche, vignette en haut, cœur 36', () => {
+test('carte Boutiques compacte : marges réduites, flèche sous le cœur, vignette en haut, cœur 32', () => {
   const ecran = lire('screens/shop/ShopsScreen.js');
   expect(ecran).toMatch(/carteBoutique: \{ backgroundColor: THEME\.card, borderRadius: RAYON\.carte, padding: 11, marginBottom: 8,/);
-  expect(ecran).toMatch(/enCarte=\{false\}\s*compacte\s*sousNom/);
-  expect(ecran).not.toMatch(/enCarte=\{false\}\s*chevron/);
+  expect(ecran).toMatch(/enCarte=\{false\}\s*chevron\s*compacte\s*sousNom/);
   const carte = lire('screens/shop/CarteBoutique.js');
   expect(carte).toMatch(/zoneHaut: \{ alignItems: 'flex-start' \}/);
-  expect(carte).toMatch(/coeurPetit: \{ width: 36, height: 36/);
+  expect(carte).toMatch(/coeurPetit: \{ width: 32, height: 32/);
+  expect(carte).toMatch(/size=\{compacte \? 16 : 17\}/);
+  expect(carte).toMatch(/<View style=\{st\.colonneDroite\}>\s*\{onFavori \? coeur : null\}\s*\{chevron && onPress/);
 });

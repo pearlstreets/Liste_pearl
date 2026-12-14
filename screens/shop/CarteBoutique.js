@@ -78,7 +78,8 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
  * taille : côté de la vignette.
  * sousNom : ligne posée sous le nom, au-dessus de l'adresse (horaire de Boutiques).
- * compacte : carte resserrée de Boutiques (vignette en haut, pastilles plus basses, cœur 36).
+ * compacte : carte resserrée de Boutiques (vignette en haut, pastilles plus basses, cœur 32 et flèche
+ * dessous dans une colonne de droite).
  */
 export default function CarteBoutique({
   nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
@@ -128,9 +129,18 @@ export default function CarteBoutique({
           </View>
         ) : null}
       </View>
-      {chevron && onPress ? <Ionicons name="chevron-forward" size={18} color={THEME.faint} style={st.chevron} /> : null}
+      {chevron && onPress && !compacte ? <Ionicons name="chevron-forward" size={18} color={THEME.faint} style={st.chevron} /> : null}
     </>
   );
+
+  const coeur = onFavori ? (
+    <TouchableOpacity activeOpacity={0.8} onPress={onFavori}
+      style={[st.coeur, compacte && st.coeurPetit, favori && st.coeurOn]}
+      accessibilityRole="button" accessibilityState={{ selected: !!favori }} accessibilityLabel={`${t('tabs.favorites')} ${nom || ''}`}
+      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <Ionicons name={favori ? 'heart' : 'heart-outline'} size={compacte ? 16 : 17} color={favori ? THEME.terra : THEME.muted} />
+    </TouchableOpacity>
+  ) : null;
 
   return (
     <View style={[enCarte ? st.carte : st.entete, style]}>
@@ -142,13 +152,18 @@ export default function CarteBoutique({
         <View style={[st.zone, compacte && st.zoneHaut]}>{corps}</View>
       )}
       {/* Cœur : frère de la zone touchable (jamais un touchable dans un autre, iOS). */}
-      {onFavori ? (
-        <TouchableOpacity activeOpacity={0.8} onPress={onFavori}
-          style={[st.coeur, compacte && st.coeurPetit, favori && st.coeurOn]}
-          accessibilityRole="button" accessibilityState={{ selected: !!favori }} accessibilityLabel={`${t('tabs.favorites')} ${nom || ''}`}
-          hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-          <Ionicons name={favori ? 'heart' : 'heart-outline'} size={17} color={favori ? THEME.terra : THEME.muted} />
-        </TouchableOpacity>
+      {onFavori && !compacte ? coeur : null}
+      {/* Carte compacte : colonne de droite, cœur en haut et flèche juste dessous, sur le même axe. */}
+      {compacte && (onFavori || (chevron && onPress)) ? (
+        <View style={st.colonneDroite}>
+          {onFavori ? coeur : null}
+          {chevron && onPress ? (
+            <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={st.chevronBas} accessibilityRole="button" accessibilityLabel={nom}
+              hitSlop={{ top: 6, bottom: 6, left: 8, right: 8 }}>
+              <Ionicons name="chevron-forward" size={18} color={THEME.faint} />
+            </TouchableOpacity>
+          ) : null}
+        </View>
       ) : null}
     </View>
   );
@@ -186,7 +201,9 @@ const st = creerStyles(() => ({
   // Carte compacte (Boutiques) : vignette alignée en haut, pastilles plus basses, cœur de 36.
   zoneHaut: { alignItems: 'flex-start' },
   pastilleBasse: { paddingVertical: 2 },
-  coeurPetit: { width: 36, height: 36, borderRadius: 18, marginLeft: 8 },
+  coeurPetit: { width: 32, height: 32, borderRadius: 16, marginLeft: 0, alignSelf: 'center' },
+  colonneDroite: { alignSelf: 'flex-start', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
+  chevronBas: { marginTop: 6 },
   coeurOn: { borderColor: THEME.terra, backgroundColor: THEME.terraSoft },
 }));
 
