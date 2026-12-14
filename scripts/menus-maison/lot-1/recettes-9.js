@@ -79,7 +79,7 @@ module.exports = [
     course: 'entree', timeMin: 400, difficulty: 1, kcal: 500, protein: 4, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['batch', 'four', 'ete'],
     ing: 'tomate 1500 g, sel 1 cc, origan 1 cc, huile-olive 200 ml',
-    timers: { 2: [21600, 'four'] },
+    timers: { 1: [21600, 'four'] },
     oven: 100,
     t: {
       fr: ['Tomates séchées maison à l\'huile d\'olive',
@@ -314,7 +314,7 @@ module.exports = [
     course: 'entree', timeMin: 840, difficulty: 2, kcal: 45, protein: 2, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['batch', 'economique', 'ete'],
     ing: 'cornichon-frais 1000 g, sel 50 g, vinaigre 500 ml, aneth 20 g, graines-moutarde 2 cc, ail 3 u, echalote 60 g, poivre 1 cc',
-    timers: { 0: [43200, 'repos'], 4: [600, 'feu'] },
+    timers: { 0: [43200, 'repos'], 3: [600, 'feu'] },
     t: {
       fr: ['Cornichons maison au vinaigre et à l\'aneth',
         'Frotter les cornichons pour retirer le duvet, couper les extrémités, puis les mélanger avec le sel et les laisser dégorger 12 heures au frais.',

@@ -82,7 +82,7 @@ module.exports = [
     timers: { 1: [1800, 'repos'], 2: [900, 'feu'] },
     t: {
       fr: ['Feuilles de brick maison',
-        "Mixer la farine, la maïzena, le sel, l'huile d'olive et 30 cl d'eau jusqu'à obtenir une pâte liquide et sans grumeaux.",
+        "Mixer la farine, la fécule de maïs, le sel, l'huile d'olive et 30 cl d'eau jusqu'à obtenir une pâte liquide et sans grumeaux.",
         'Laisser reposer la pâte 30 minutes à température ambiante.',
         "Porter à frémissement une casserole d'eau, poser dessus une poêle antiadhésive retournée, puis y étaler la pâte au pinceau en un voile très fin. Laisser cuire 30 secondes, jusqu'à ce que les bords se décollent, et retirer la feuille sans la retourner.",
         'Empiler les feuilles en les séparant par du papier cuisson, puis les filmer pour les garder au frais.'],
