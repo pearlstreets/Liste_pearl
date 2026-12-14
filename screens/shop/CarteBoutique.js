@@ -15,6 +15,7 @@ import { creerStyles } from '../../components/ui/apparence';
 import { getShopDetails } from '../../services/shops';
 import { lireInfosBoutique } from '../cart/parcours/logique';
 import { avecConcurrence } from '../../lib/limiteConcurrence';
+import { villePays } from '../../lib/adresse';
 
 const INFOS_DUREE_MS = 5 * 60 * 1000;
 const _infosBoutiques = new Map(); // id -> { at, info }
@@ -86,7 +87,8 @@ export default function CarteBoutique({
   infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
   taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ligneAdresse = adresse ? villePays(adresse, i18n?.language) : '';
   const modes = [];
   if (montrerModes && infos) {
     if (infos.retraitPossible === true) modes.push({ cle: 'collect', icone: 'bag-handle-outline', libelle: t('productsScreen.clickAndCollect') });
@@ -109,7 +111,7 @@ export default function CarteBoutique({
       <View style={st.texte}>
         <Text style={st.nom} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
         {sousNom}
-        {adresse ? <Text style={st.adresse} numberOfLines={1}>{adresse}</Text> : null}
+        {ligneAdresse ? <Text style={st.adresse} numberOfLines={1}>{ligneAdresse}</Text> : null}
         <View style={st.meta}>
           {nbProduits != null ? (
             <View style={[st.badge, compacte && st.pastilleBasse]}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
