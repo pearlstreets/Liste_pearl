@@ -6239,6 +6239,281 @@
         "Låt sjuda i 20 minuter på låg värme under omrörning tills såsen är tjock och blank.",
         "Mixa till en slät sås, låt svalna och förvara i en burk i kylen i 2 veckor."
       ]
+    },
+    "tarte-aux-mirabelles-amandes": {
+      "title": "Mirabellpaj med mandel",
+      "steps": [
+        "Sätt ugnen på 180 °C. Klä en pajform med mördegen och nagga botten med en gaffel.",
+        "Skölj mirabellerna, halvera dem och ta bort kärnorna.",
+        "Strö mandelmjölet över botten, lägg mirabellerna tätt med snittytan uppåt och strö över socker.",
+        "Grädda i 35 minuter, tills degen är gyllene och frukten mjuk.",
+        "Låt svalna något och pudra över florsocker före servering."
+      ]
+    },
+    "eclairs-au-cafe": {
+      "title": "Kaffeeclairer",
+      "steps": [
+        "Sätt ugnen på 180 °C. Koka upp 125 ml vatten med smöret och saltet, tillsätt allt mjöl på en gång och rör tills degen släpper från kastrullen.",
+        "Ta från värmen, rör ner 2 ägg ett i taget och spritsa 8 längder på 12 cm på en plåt med bakplåtspapper.",
+        "Grädda i 30 minuter utan att öppna ugnen och låt svalna på galler.",
+        "Värm mjölken med 8 g kaffe till krämen. Vispa 3 äggulor med sockret och majsstärkelsen, häll i den varma mjölken och koka i 2 minuter under vispning tills den tjocknar. Täck med plastfolie direkt mot ytan och låt svalna.",
+        "Gör tre små hål under varje eclair och spritsa i kaffekrämen.",
+        "Blanda florsockret med resten av kaffet upplöst i 2 matskedar vatten, bred över eclairerna och låt stelna i 15 minuter."
+      ]
+    },
+    "religieuses-au-chocolat": {
+      "title": "Chokladreligieuser",
+      "steps": [
+        "Sätt ugnen på 180 °C. Koka upp 125 ml vatten med smöret och saltet, tillsätt allt mjöl på en gång och torka degen i 1 minut under omrörning.",
+        "Ta från värmen, rör ner 2 ägg ett i taget och spritsa 4 stora petit-chouer på 5 cm och 4 små på 2,5 cm på en plåt.",
+        "Grädda utan att öppna ugnen, 25 minuter för de små och 35 minuter för de stora, och låt svalna.",
+        "Värm mjölken. Vispa 3 äggulor med sockret och majsstärkelsen, häll i den varma mjölken, koka i 2 minuter under vispning och rör ner den hackade chokladen utanför värmen. Täck med plastfolie mot ytan och låt svalna.",
+        "Fyll alla bakelserna med chokladkräm genom ett litet hål i botten.",
+        "Blanda florsocker och kakao med 2 matskedar vatten, doppa ovansidan av bakelserna i glasyren och ställ varje liten på en stor."
+      ]
+    },
+    "croquembouche-choux-caramel": {
+      "title": "Croquembouche, petit-chou-torn med karamell",
+      "steps": [
+        "Sätt ugnen på 180 °C. Koka upp 160 ml vatten med smöret och saltet, tillsätt allt mjöl på en gång och rör tills degen släpper från kastrullen.",
+        "Ta från värmen, rör ner 3 ägg ett i taget, spritsa 24 små petit-chouer på 3 cm på en plåt och grädda i 25 minuter utan att öppna ugnen.",
+        "Värm mjölken med den delade vaniljstången. Vispa 4 äggulor med 80 g socker och majsstärkelsen, häll i den varma mjölken, koka i 2 minuter under vispning, täck med plastfolie mot ytan och låt svalna.",
+        "Fyll de avsvalnade petit-chouerna med vaniljkräm genom ett litet hål i botten.",
+        "Koka resten av sockret med 70 ml vatten till ljus karamell och stoppa kokningen genom att doppa kastrullens botten i kallt vatten.",
+        "Doppa toppen av varje petit-chou i karamellen och akta dig för brännskador, fäst dem sedan mot varandra i allt mindre ringar till en kon. Servera samma dag."
+      ]
+    },
+    "framboisier-creme-mousseline": {
+      "title": "Hallontårta med mousselinekräm",
+      "steps": [
+        "Sätt ugnen på 180 °C. Vispa 4 ägg med 120 g socker över vattenbad tills det är ljummet och sedan utanför värmen tills volymen tredubblats. Vänd försiktigt ner det siktade mjölet.",
+        "Häll i en rund form på 22 cm smord med 10 g smör och grädda i 25 minuter. Stjälp upp, låt svalna och dela i två bottnar.",
+        "Värm mjölken med vaniljen. Vispa 3 äggulor med resten av sockret och majsstärkelsen, häll i den varma mjölken, koka i 2 minuter under vispning och låt svalna till rumstemperatur.",
+        "Vispa resten av det mjuka smöret krämigt och vispa sedan ner den avsvalnade krämen lite i taget till en slät mousselinekräm.",
+        "Lägg en botten i en tårtring, bred ut ett lager kräm, ställ hallonen tätt och upprätt längs kanten, täck med resten av krämen och den andra botten.",
+        "Kavla ut mandelmassan tunt, lägg den överst och låt stå kallt i 3 timmar innan ringen tas bort."
+      ]
+    },
+    "buche-de-noel-chocolat": {
+      "title": "Julstubbe med choklad (bûche de Noël)",
+      "steps": [
+        "Sätt ugnen på 200 °C. Vispa äggen med sockret tills smeten är ljus och har tredubblats, vänd sedan försiktigt ner det siktade mjölet och kakaon.",
+        "Bred ut smeten 1 cm tjock på en plåt med bakplåtspapper och grädda i 9 minuter.",
+        "Stjälp genast upp kakan på en fuktig kökshandduk, dra av pappret och rulla ihop den med handduken. Låt svalna så.",
+        "Värm grädden, häll den över den hackade chokladen, vänta 1 minut, rör sedan om och tillsätt smöret. Låt tjockna i rumstemperatur.",
+        "Rulla upp kakan, bred på en tredjedel av ganachen och rulla ihop den hårt. Täck stubben med resten av ganachen och dra ränder med en gaffel.",
+        "Ställ kallt i 2 timmar och pudra över florsocker före servering."
+      ]
+    },
+    "gateau-breton": {
+      "title": "Bretonsk smörkaka med saltat smör",
+      "steps": [
+        "Sätt ugnen på 180 °C. Rör det mjuka saltade smöret krämigt med sockret.",
+        "Rör ner 5 äggulor en i taget och sedan mjölet, och blanda utan att arbeta degen för mycket.",
+        "Bred ut degen i en smord rund form på 22 cm, släta till, pensla med den sista uppvispade äggulan och rita ett rutmönster med en gaffel.",
+        "Grädda i 40 minuter, tills ytan är väl gyllenbrun.",
+        "Låt svalna helt i formen innan kakan stjälps upp och skärs i bitar."
+      ]
+    },
+    "vacherin-glace-vanille-framboise": {
+      "title": "Glassvacherin med vanilj och hallon",
+      "steps": [
+        "Sätt ugnen på 100 °C. Vispa äggvitorna till hårt skum och tillsätt sockret i tre omgångar, vänd sedan försiktigt ner 120 g siktat florsocker.",
+        "Spritsa marängen till två bottnar på 20 cm på en plåt med bakplåtspapper och grädda i 2 timmar. Låt svalna i den avstängda ugnen.",
+        "Mosa 200 g hallon med en gaffel. Lägg en marängbotten i en tårtring, bred ut den mjukade vaniljglassen, sedan de mosade hallonen, och täck med den andra botten.",
+        "Ställ i frysen i minst 4 timmar.",
+        "Vispa den väl kylda grädden med resten av florsockret strax före servering och dekorera vacherinen med grädde och resten av hallonen."
+      ]
+    },
+    "dacquoise-noisette-framboise": {
+      "title": "Dacquoise med hasselnöt och hallon",
+      "steps": [
+        "Sätt ugnen på 170 °C. Mal hasselnötterna fint och blanda dem med mandelmjölet, 120 g florsocker och vetemjölet.",
+        "Vispa äggvitorna till hårt skum med sockret och vänd försiktigt ner nötblandningen. Spritsa två bottnar på 20 cm på en plåt med bakplåtspapper.",
+        "Grädda i 25 minuter, tills bottnarna är gyllene och torra på ytan, och låt svalna.",
+        "Vispa mascarponen med den väl kylda grädden och resten av florsockret till en fast kräm.",
+        "Lägg en botten, spritsa på hälften av krämen, fördela hallonen, täck med resten av krämen och den andra botten. Ställ kallt 1 timme före servering."
+      ]
+    },
+    "calissons-maison": {
+      "title": "Hemgjorda calissons (provensalskt mandelkonfekt)",
+      "steps": [
+        "Mixa de kanderade frukterna fint med mandelmjölet, 200 g florsocker och apelsinblomvattnet till en slät massa.",
+        "Bred ut massan 1 cm tjock på ett oblatark och täck med det andra arket.",
+        "Blanda äggvitan med resten av florsockret till en tjock, slät glasyr och bred ut ett tunt lager ovanpå.",
+        "Skär ut romber med en utstickare eller en kniv doppad i varmt vatten.",
+        "Låt torka i luften i 24 timmar och förvara sedan i en lufttät burk."
+      ]
+    },
+    "donuts-glaces-au-sucre": {
+      "title": "Munkar med sockerglasyr",
+      "steps": [
+        "Värm mjölken med smöret till fingervarm. Blanda mjölet, sockret, jästen och saltet i en bunke, tillsätt äggen och den ljumma mjölken och knåda i 10 minuter till en smidig deg.",
+        "Täck över och låt jäsa 1 timme på en varm plats, tills degen har dubblats.",
+        "Kavla ut degen 1,5 cm tjock, stick ut ringar på 8 cm med ett hål på 3 cm, lägg dem på bakplåtspapper och låt jäsa ytterligare 30 minuter.",
+        "Hetta upp oljan till 170 °C och fritera munkarna 1 minut per sida tills de är gyllene. Låt rinna av på hushållspapper.",
+        "Blanda florsockret med vaniljen och 3 matskedar vatten, doppa ovansidan av de ljumma munkarna i glasyren och låt stelna."
+      ]
+    },
+    "ganache-chocolat-noir": {
+      "title": "Ganache på mörk choklad",
+      "steps": [
+        "Hacka chokladen fint och lägg den i en skål.",
+        "Koka upp grädden precis, häll den över chokladen och vänta 1 minut.",
+        "Rör försiktigt med en slickepott från mitten tills smeten är slät och blank, och rör sedan ner smöret i bitar.",
+        "Använd ljummen för att glasera en tårta, eller låt tjockna i kylen för att fylla småpajer eller macarons. Håller en vecka i kylen, täckt."
+      ]
+    },
+    "glacage-miroir-chocolat-blanc": {
+      "title": "Spegelglasyr med vit choklad",
+      "steps": [
+        "Blötlägg gelatinbladen i 10 minuter i en skål kallt vatten.",
+        "Värm sockret, glukossirapen och 75 ml vatten till 103 °C i en kastrull.",
+        "Ta från värmen, tillsätt den sötade kondenserade mjölken och det urkramade gelatinet och häll över den hackade vita chokladen. Mixa med stavmixer utan att få in luftbubblor.",
+        "Låt svalna till 30 till 35 °C och kontrollera med termometer.",
+        "Häll i ett svep över en väl frusen moussetårta på ett galler, låt överskottet rinna av och släta till ytan med ett drag av en palett. Resten kan frysas och värmas upp igen."
+      ]
+    },
+    "pate-levee-feuilletee-maison": {
+      "title": "Hemgjord smördeg med jäst (croissantdeg)",
+      "steps": [
+        "Blanda mjölet, sockret, saltet och jästen. Tillsätt mjölken, 130 ml kallt vatten och 40 g mjukt smör och knåda i 5 minuter till en slät deg.",
+        "Platta till degen till en rektangel, slå in den i plastfolie och låt vila 1 timme i kylen.",
+        "Platta till resten av det kalla smöret mellan två bakplåtspapper till en kvadrat på 15 cm. Kavla ut degen till en dubbelt så lång rektangel, lägg smöret i mitten och vik degen över det.",
+        "Kavla ut till en lång rektangel och vik i tre som ett brev: det är första varvet. Slå in och ställ kallt i 30 minuter.",
+        "Gör ett andra och sedan ett tredje varv på samma sätt, med 30 minuters vila i kylen mellan varje varv.",
+        "Låt degen vila minst 1 timme i kylen innan du formar croissanter, chokladbröd eller russinbullar. Degen går utmärkt att frysa."
+      ]
+    },
+    "pains-au-chocolat-maison": {
+      "title": "Hemgjorda chokladbröd (pains au chocolat)",
+      "steps": [
+        "Kavla ut croissantdegen till en rektangel som är 4 mm tjock och skär den i 12 rektanglar på 8 gånger 15 cm.",
+        "Lägg en bit choklad i ena änden av varje rektangel, rulla ett varv, lägg på en andra bit och rulla klart. Lägg på en plåt med skarven nedåt.",
+        "Pensla med uppvispat ägg och låt jäsa cirka 2 timmar på en varm plats, tills de har svällt ordentligt.",
+        "Sätt ugnen på 190 °C, pensla en gång till och grädda i 18 minuter, tills de är väl gyllene.",
+        "Låt svalna något på galler före servering."
+      ]
+    },
+    "pains-aux-raisins-maison": {
+      "title": "Hemgjorda russinsnäckor (pains aux raisins)",
+      "steps": [
+        "Låt russinen svälla i 15 minuter i en skål varmt vatten och låt dem rinna av.",
+        "Värm mjölken med vaniljen. Vispa 2 ägg med sockret och majsstärkelsen, häll i den varma mjölken, koka i 2 minuter under vispning tills den tjocknar, täck med plastfolie mot ytan och låt svalna.",
+        "Kavla ut croissantdegen till en rektangel på 30 gånger 40 cm, bred ut vaniljkrämen, strö över russinen och rulla ihop hårt från långsidan. Skär 12 skivor på 3 cm.",
+        "Lägg skivorna platt på en plåt, pensla med det sista uppvispade ägget och låt jäsa cirka 2 timmar på en varm plats.",
+        "Sätt ugnen på 180 °C och grädda i 20 minuter, tills snäckorna är väl gyllene. Låt svalna något före servering."
+      ]
+    },
+    "pains-suisses-maison": {
+      "title": "Hemgjorda pains suisses (wienerbröd med vaniljkräm och chokladbitar)",
+      "steps": [
+        "Värm mjölken med vaniljen. Vispa 2 ägg med sockret och majsstärkelsen, häll i den varma mjölken, koka i 2 minuter under vispning tills den tjocknar, täck med plastfolie mot ytan och låt svalna.",
+        "Kavla ut croissantdegen till en rektangel på 30 gånger 48 cm och skär den i 12 remsor på 8 gånger 15 cm.",
+        "Bred en sked vaniljkräm på ena halvan av varje remsa, strö över chokladbitar och vik den andra halvan över, tryck lätt.",
+        "Lägg på en plåt, pensla med det sista uppvispade ägget och låt jäsa cirka 2 timmar på en varm plats.",
+        "Sätt ugnen på 190 °C och grädda i 18 minuter, tills de är väl gyllene. Låt svalna något på galler."
+      ]
+    },
+    "brioche-vendeenne": {
+      "title": "Flätad brioche från Vendée",
+      "steps": [
+        "Värm mjölken till fingervarm och lös upp jästen i den. Blanda mjölet, sockret och saltet i en bunke, tillsätt 2 ägg och 1 äggvita, crème fraîchen, apelsinblomvattnet och mjölken och knåda i 10 minuter. Arbeta in det mjuka smöret och knåda i ytterligare 5 minuter tills degen är elastisk.",
+        "Täck över och låt jäsa 2 timmar på en varm plats, tills degen har dubblats.",
+        "Slå ner degen, dela den i tre längder på 35 cm och fläta dem. Lägg flätan på en plåt med bakplåtspapper.",
+        "Låt jäsa ytterligare 1 timme och 30 minuter, tills flätan har svällt ordentligt.",
+        "Sätt ugnen på 170 °C. Pensla med den uppvispade äggulan som är kvar, strö över pärlsocker och grädda i 25 minuter, tills briochen är väl gyllene. Låt svalna på galler."
+      ]
+    },
+    "panettone-maison": {
+      "title": "Hemgjord panettone",
+      "steps": [
+        "Värm mjölken till fingervarm och lös upp jästen i den. Blanda mjölet, sockret och saltet, tillsätt mjölken, 2 ägg och 1 äggula, honungen, vaniljen och apelsinskalet och knåda i 10 minuter. Arbeta in det mjuka smöret lite i taget och knåda tills degen släpper från bunkens kanter.",
+        "Täck över och låt jäsa över natten i kylen, cirka 10 timmar.",
+        "Arbeta in russinen och de kanderade frukterna i degen, forma en boll och lägg den i en pappersform för panettone på 12 cm i diameter.",
+        "Låt jäsa cirka 2 timmar på en varm plats, tills degen når formens kant.",
+        "Sätt ugnen på 180 °C, skär ett kryss i toppen och grädda i 35 minuter; täck med bakplåtspapper om toppen blir för mörk.",
+        "Stick direkt efter ugnen två grillspett genom botten och häng panettonen upp och ner tills den har svalnat helt, så att den inte sjunker ihop."
+      ]
+    },
+    "stollen-maison": {
+      "title": "Hemgjord julstollen",
+      "steps": [
+        "Lägg russinen och de kanderade frukterna i rommen dagen innan.",
+        "Värm mjölken till fingervarm och lös upp jästen i den. Blanda mjölet, sockret, saltet, kanelen och citronskalet, tillsätt mjölken, ägget och 90 g mjukt smör och knåda i 10 minuter till en smidig deg.",
+        "Arbeta in de marinerade frukterna och den hackade mandeln, täck över och låt jäsa 1 timme och 30 minuter på en varm plats.",
+        "Kavla ut degen till en oval på 25 cm, lägg en rulle mandelmassa på 20 cm i mitten och vik degen över så att den nedre kanten sticker ut. Lägg på en plåt med bakplåtspapper.",
+        "Sätt ugnen på 170 °C och grädda i 45 minuter, tills stollen är väl gyllene.",
+        "Pensla den varma stollen med resten av smöret, smält, och täck den rikligt med florsocker. Låt vila inslagen minst ett dygn innan den skärs."
+      ]
+    },
+    "nougat-blanc-amandes-pistaches": {
+      "title": "Vit nougat med mandel och pistaschnötter",
+      "steps": [
+        "Klä botten på en fyrkantig form på 20 cm med ett ark oblatpapper. Rosta mandeln och pistaschnötterna i 10 minuter i ugnen på 150 °C och håll dem varma.",
+        "Värm honungen i en liten kastrull till 120 °C. Koka samtidigt sockret, glukossirapen och 60 ml vatten i en annan kastrull till 145 °C.",
+        "Vispa äggvitan till ett fast skum. Häll i den varma honungen i en tunn stråle under vispning, sedan sockerlagen, och vispa ytterligare 10 minuter tills massan är tjock och klibbig.",
+        "Vänd snabbt ner de varma nötterna, häll i formen, täck med det andra oblatarket och tryck till jämnt.",
+        "Låt stelna i 12 timmar i rumstemperatur, stjälp sedan upp och skär i stänger med en stor kniv."
+      ]
+    },
+    "charlotte-aux-poires": {
+      "title": "Päroncharlotte",
+      "steps": [
+        "Skala päronen, dela dem i klyftor och poschera dem i 15 minuter i 500 ml vatten med 60 g socker. Låt rinna av och spara sockerlagen.",
+        "Blötlägg gelatinet i kallt vatten. Värm mjölken med vaniljen. Vispa de 3 äggulorna med resten av sockret, häll i den varma mjölken och värm på svag värme under omrörning tills krämen täcker skeden. Ta av från värmen, rör ner det urkramade gelatinet och låt svalna.",
+        "Vispa grädden och vänd ner den i den avsvalnade vaniljkrämen. Tillsätt hälften av päronen i tärningar.",
+        "Doppa savoiardikexen snabbt i päronlagen och klä botten och kanterna på en charlotteform. Häll i hälften av krämen, lägg ett lager kex, häll i resten och avsluta med kex.",
+        "Kyl i minst 6 timmar, stjälp upp och garnera med resten av päronklyftorna."
+      ]
+    },
+    "creme-au-chocolat": {
+      "title": "Chokladkräm",
+      "steps": [
+        "Blanda sockret, majsstärkelsen och kakaon med lite kall mjölk i en kastrull till en slät smet och tillsätt resten av mjölken.",
+        "Låt sjuda under ständig vispning och koka i 2 minuter tills krämen tjocknar.",
+        "Ta av från värmen, tillsätt den hackade chokladen och vispa tills den smält och krämen är slät.",
+        "Fördela i 4 formar, täck med plastfolie mot ytan och kyl i minst 2 timmar före servering."
+      ]
+    },
+    "petits-pots-de-creme-au-cafe": {
+      "title": "Små kaffekrämer i form",
+      "steps": [
+        "Sätt ugnen på 150 °C. Låt mjölken och grädden sjuda, ta av från värmen och rör ner snabbkaffet tills det har löst sig.",
+        "Vispa de 4 äggulorna med sockret utan att det skummar och häll sedan gradvis i kaffegrädden under omrörning.",
+        "Fördela i 6 små formar, ställ dem i en ugnsform och häll i varmt vatten till halva höjden.",
+        "Grädda i vattenbad i 35 minuter: krämerna ska ha stannat men fortfarande darra lätt i mitten.",
+        "Låt svalna och kyl i minst 3 timmar före servering."
+      ]
+    },
+    "mousse-au-citron": {
+      "title": "Citronmousse",
+      "steps": [
+        "Blötlägg gelatinet i kallt vatten. Riv skalet av en citron och pressa alla tre citronerna.",
+        "Vispa de 3 äggulorna med 70 g socker, majsstärkelsen, saften och skalet i en kastrull. Värm i 3 minuter på svag värme under omrörning tills det tjocknar, rör ner det urkramade gelatinet utanför värmen och låt bli ljummet.",
+        "Vispa den väl kylda grädden till fast skum och vänd försiktigt ner den i citronkrämen.",
+        "Vispa de 3 äggvitorna till fast skum med resten av sockret och vänd ner dem varsamt.",
+        "Fördela i 6 glas och kyl i minst 4 timmar före servering."
+      ]
+    },
+    "parfait-glace-au-cafe": {
+      "title": "Glaserad kaffeparfait",
+      "steps": [
+        "Lös upp snabbkaffet i en matsked varmt vatten och låt svalna.",
+        "Koka sockret med 40 ml vatten i en liten kastrull till 118 °C, cirka 5 minuter.",
+        "Vispa de 4 äggulorna, häll i den varma sockerlagen i en tunn stråle under vispning och fortsätt vispa tills smeten är kall, ljus och har tredubblats.",
+        "Vispa den väl kylda grädden med kaffet till fast skum och vänd försiktigt ner den i äggulorna.",
+        "Häll i en brödform klädd med plastfolie, jämna till och frys i minst 6 timmar. Stjälp upp och skiva vid servering."
+      ]
+    },
+    "fondue-au-chocolat": {
+      "title": "Chokladfondue",
+      "steps": [
+        "Skölj och snoppa jordgubbarna, skala bananen och päronet och skär dem i stora bitar. Lägg upp frukten och kexen på ett fat.",
+        "Låt grädden sjuda, häll den över den hackade chokladen, vänta 1 minut och rör tills såsen är slät.",
+        "Häll chokladen i en fonduegryta över en liten brännare på mycket svag värme så att den förblir smält.",
+        "Var och en spetsar frukt och kex på en fonduegaffel och doppar dem i den varma chokladen."
+      ]
     }
   },
   "ingredients": {
@@ -6740,6 +7015,11 @@
     "ecorce-quinquina": "Kinabarkpulver",
     "bagel": "Bagel",
     "aretes-poisson": "Ben och putsrester av vit fisk",
-    "fumet-poisson": "Fiskfond"
+    "fumet-poisson": "Fiskfond",
+    "mirabelle": "Mirabell",
+    "sirop-glucose": "Glukossirap",
+    "pain-azyme": "Oblatark",
+    "pate-amande": "Mandelmassa",
+    "pate-levee-feuilletee": "Smördeg med jäst (croissantdeg)"
   }
 }

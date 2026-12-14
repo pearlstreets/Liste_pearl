@@ -6239,6 +6239,281 @@
         "Far sobbollire 20 minuti a fuoco dolce mescolando spesso, finché la salsa è densa e lucida.",
         "Frullare per una salsa liscia, lasciar raffreddare e conservare in un barattolo in frigorifero 2 settimane."
       ]
+    },
+    "tarte-aux-mirabelles-amandes": {
+      "title": "Crostata di mirabelle e mandorle",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Stendere la pasta frolla in uno stampo da crostata e bucherellare il fondo con una forchetta.",
+        "Lavare le mirabelle, tagliarle a metà e togliere il nocciolo.",
+        "Cospargere il fondo con la farina di mandorle, disporre le mirabelle ben strette con il lato tagliato verso l'alto e cospargere di zucchero.",
+        "Infornare per 35 minuti, finché la pasta è dorata e la frutta morbida.",
+        "Lasciare intiepidire e spolverizzare di zucchero a velo prima di servire."
+      ]
+    },
+    "eclairs-au-cafe": {
+      "title": "Éclair al caffè",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Portare a ebollizione 125 ml di acqua con il burro e il sale, versare la farina in una volta e mescolare finché l'impasto si stacca dalla pentola.",
+        "Fuori dal fuoco, incorporare 2 uova una alla volta, poi formare con la sac à poche 8 bastoncini di 12 cm su una teglia con carta forno.",
+        "Cuocere 30 minuti senza aprire il forno, poi lasciare raffreddare su una gratella.",
+        "Per la crema, scaldare il latte con 8 g di caffè. Sbattere 3 tuorli con lo zucchero e l'amido, versare il latte caldo e cuocere 2 minuti mescolando finché si addensa. Coprire con pellicola a contatto e lasciare raffreddare.",
+        "Fare tre piccoli fori sotto ogni éclair e farcirli di crema al caffè con la sac à poche.",
+        "Mescolare lo zucchero a velo con il caffè rimasto sciolto in 2 cucchiai d'acqua, glassare la parte superiore degli éclair e lasciare rapprendere 15 minuti."
+      ]
+    },
+    "religieuses-au-chocolat": {
+      "title": "Religieuse al cioccolato",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Portare a ebollizione 125 ml di acqua con il burro e il sale, versare la farina in una volta e asciugare l'impasto 1 minuto mescolando.",
+        "Fuori dal fuoco, incorporare 2 uova una alla volta, poi formare su una teglia 4 bignè grandi da 5 cm e 4 piccoli da 2,5 cm.",
+        "Cuocere senza aprire il forno, 25 minuti i bignè piccoli e 35 minuti i grandi, poi lasciare raffreddare.",
+        "Scaldare il latte. Sbattere 3 tuorli con lo zucchero e l'amido, versare il latte caldo, cuocere 2 minuti mescolando e, fuori dal fuoco, aggiungere il cioccolato tritato. Coprire con pellicola a contatto e lasciare raffreddare.",
+        "Farcire tutti i bignè di crema al cioccolato da un piccolo foro praticato sotto.",
+        "Mescolare lo zucchero a velo e il cacao con 2 cucchiai d'acqua, intingere la parte superiore dei bignè nella glassa e posare ogni bignè piccolo su uno grande."
+      ]
+    },
+    "croquembouche-choux-caramel": {
+      "title": "Croquembouche, piramide di bignè al caramello",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Portare a ebollizione 160 ml di acqua con il burro e il sale, versare la farina in una volta e mescolare finché l'impasto si stacca dalla pentola.",
+        "Fuori dal fuoco, incorporare 3 uova una alla volta, formare 24 piccoli bignè da 3 cm su una teglia e cuocere 25 minuti senza aprire il forno.",
+        "Scaldare il latte con il baccello di vaniglia aperto. Sbattere 4 tuorli con 80 g di zucchero e l'amido, versare il latte caldo, cuocere 2 minuti mescolando, coprire con pellicola a contatto e lasciare raffreddare.",
+        "Farcire i bignè freddi con la crema alla vaniglia da un piccolo foro praticato sotto.",
+        "Cuocere lo zucchero rimasto con 70 ml di acqua fino a ottenere un caramello biondo, poi fermare la cottura immergendo il fondo della pentola in acqua fredda.",
+        "Intingere la parte superiore di ogni bignè nel caramello facendo attenzione a non scottarsi, poi incollarli tra loro in cerchi sempre più piccoli fino a formare un cono. Servire in giornata."
+      ]
+    },
+    "framboisier-creme-mousseline": {
+      "title": "Torta di lamponi con crema mousseline",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Montare 4 uova con 120 g di zucchero a bagnomaria finché il composto è tiepido, poi fuori dal fuoco finché triplica di volume. Incorporare delicatamente la farina setacciata.",
+        "Versare in uno stampo rotondo da 22 cm imburrato con 10 g di burro e cuocere 25 minuti. Sformare, lasciare raffreddare e tagliare in due dischi.",
+        "Scaldare il latte con la vaniglia. Sbattere 3 tuorli con lo zucchero rimasto e l'amido, versare il latte caldo, cuocere 2 minuti mescolando e lasciare raffreddare a temperatura ambiente.",
+        "Lavorare il burro morbido rimasto a crema, poi incorporare poco alla volta la crema fredda fino a ottenere una crema mousseline liscia.",
+        "In un anello, posare un disco, stendere uno strato di crema, sistemare i lamponi in piedi e ben stretti lungo il bordo, coprire con il resto della crema e il secondo disco.",
+        "Stendere sottile la pasta di mandorle, posarla sopra e lasciare 3 ore in frigorifero prima di togliere l'anello."
+      ]
+    },
+    "buche-de-noel-chocolat": {
+      "title": "Tronchetto di Natale al cioccolato",
+      "steps": [
+        "Preriscaldare il forno a 200 °C. Montare le uova con lo zucchero finché il composto diventa chiaro e triplica di volume, poi incorporare delicatamente la farina e il cacao setacciati.",
+        "Stendere l'impasto alto 1 cm su una teglia con carta forno e cuocere 9 minuti.",
+        "Capovolgere subito il biscotto su un canovaccio umido, togliere la carta e arrotolarlo con il canovaccio. Lasciarlo raffreddare così.",
+        "Scaldare la panna, versarla sul cioccolato tritato, attendere 1 minuto, poi mescolare e aggiungere il burro. Lasciare addensare a temperatura ambiente.",
+        "Srotolare il biscotto, spalmarlo con un terzo della ganache e arrotolarlo stretto. Ricoprire il tronchetto con il resto della ganache e rigarlo con una forchetta.",
+        "Lasciare 2 ore in frigorifero e spolverizzare di zucchero a velo prima di servire."
+      ]
+    },
+    "gateau-breton": {
+      "title": "Torta bretone al burro salato",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Lavorare il burro salato morbido con lo zucchero fino a ottenere una crema.",
+        "Aggiungere 5 tuorli uno alla volta, poi la farina, e mescolare senza lavorare troppo l'impasto.",
+        "Stendere l'impasto in uno stampo rotondo da 22 cm imburrato, livellare, spennellare con l'ultimo tuorlo sbattuto e disegnare una griglia con una forchetta.",
+        "Cuocere 40 minuti, finché la superficie è ben dorata.",
+        "Lasciare raffreddare completamente nello stampo prima di sformare e tagliare a fette."
+      ]
+    },
+    "vacherin-glace-vanille-framboise": {
+      "title": "Vacherin gelato alla vaniglia e lamponi",
+      "steps": [
+        "Preriscaldare il forno a 100 °C. Montare gli albumi a neve ferma aggiungendo lo zucchero in tre volte, poi incorporare delicatamente 120 g di zucchero a velo setacciato.",
+        "Formare con la sac à poche due dischi di meringa da 20 cm su una teglia con carta forno e cuocere 2 ore. Lasciare raffreddare nel forno spento.",
+        "Schiacciare 200 g di lamponi con una forchetta. Posare un disco di meringa in un anello, stendere il gelato alla vaniglia ammorbidito, poi i lamponi schiacciati, e coprire con il secondo disco.",
+        "Mettere in congelatore almeno 4 ore.",
+        "Al momento di servire, montare la panna ben fredda con il resto dello zucchero a velo e decorare il vacherin con la panna montata e i lamponi rimasti."
+      ]
+    },
+    "dacquoise-noisette-framboise": {
+      "title": "Dacquoise nocciole e lamponi",
+      "steps": [
+        "Preriscaldare il forno a 170 °C. Tritare finemente le nocciole e mescolarle con la farina di mandorle, 120 g di zucchero a velo e la farina.",
+        "Montare gli albumi a neve ferma con lo zucchero, poi incorporare delicatamente il composto di nocciole. Formare con la sac à poche due dischi da 20 cm su una teglia con carta forno.",
+        "Cuocere 25 minuti, finché i dischi sono dorati e asciutti in superficie, poi lasciare raffreddare.",
+        "Montare il mascarpone con la panna ben fredda e il resto dello zucchero a velo fino a ottenere una crema soda.",
+        "Posare un disco, distribuire metà della crema con la sac à poche, disporre i lamponi, coprire con il resto della crema e il secondo disco. Lasciare 1 ora in frigorifero prima di servire."
+      ]
+    },
+    "calissons-maison": {
+      "title": "Calissons fatti in casa (dolcetti provenzali alle mandorle)",
+      "steps": [
+        "Frullare finemente la frutta candita con la farina di mandorle, 200 g di zucchero a velo e l'acqua di fiori d'arancio fino a ottenere una pasta omogenea.",
+        "Stendere la pasta alta 1 cm su un foglio di ostia e coprire con il secondo foglio.",
+        "Mescolare l'albume con il resto dello zucchero a velo fino a ottenere una glassa densa e liscia, poi stenderla in uno strato sottile sopra.",
+        "Ritagliare dei rombi con un tagliabiscotti o un coltello bagnato in acqua calda.",
+        "Lasciare asciugare 24 ore all'aria, poi conservare in una scatola ermetica."
+      ]
+    },
+    "donuts-glaces-au-sucre": {
+      "title": "Donut glassati allo zucchero",
+      "steps": [
+        "Intiepidire il latte con il burro. In una ciotola mescolare la farina, lo zucchero, il lievito e il sale, aggiungere le uova e il latte tiepido, poi impastare 10 minuti fino a ottenere un impasto morbido.",
+        "Coprire e lasciare lievitare 1 ora in un luogo tiepido, finché l'impasto raddoppia di volume.",
+        "Stendere l'impasto alto 1,5 cm, ritagliare anelli da 8 cm con un foro da 3 cm, posarli su carta forno e lasciare lievitare altri 30 minuti.",
+        "Scaldare l'olio a 170 °C e friggere i donut 1 minuto per lato, finché sono dorati. Scolare su carta assorbente.",
+        "Mescolare lo zucchero a velo con la vaniglia e 3 cucchiai d'acqua, intingere la parte superiore dei donut tiepidi nella glassa e lasciare rapprendere."
+      ]
+    },
+    "ganache-chocolat-noir": {
+      "title": "Ganache al cioccolato fondente",
+      "steps": [
+        "Tritare finemente il cioccolato e metterlo in una ciotola.",
+        "Portare la panna appena a ebollizione, versarla sul cioccolato e attendere 1 minuto.",
+        "Mescolare delicatamente con una spatola partendo dal centro fino a ottenere una consistenza liscia e lucida, poi incorporare il burro a pezzetti.",
+        "Usare tiepida per ricoprire una torta, oppure lasciare addensare in frigorifero per farcire crostatine o macaron. Si conserva una settimana in frigorifero, coperta."
+      ]
+    },
+    "glacage-miroir-chocolat-blanc": {
+      "title": "Glassa a specchio al cioccolato bianco",
+      "steps": [
+        "Mettere in ammollo i fogli di gelatina 10 minuti in una ciotola di acqua fredda.",
+        "In una pentola portare a 103 °C lo zucchero, lo sciroppo di glucosio e 75 ml di acqua.",
+        "Fuori dal fuoco aggiungere il latte condensato e la gelatina strizzata, poi versare sul cioccolato bianco tritato. Frullare con il frullatore a immersione senza incorporare bolle.",
+        "Lasciare raffreddare fino a 30-35 °C, controllando con un termometro.",
+        "Versare in un solo gesto su un semifreddo ben congelato posato su una gratella, lasciare colare l'eccesso e lisciare la superficie con un colpo di spatola. L'avanzo si congela e si riscalda."
+      ]
+    },
+    "pate-levee-feuilletee-maison": {
+      "title": "Pasta sfoglia lievitata fatta in casa (pasta per cornetti)",
+      "steps": [
+        "Mescolare la farina, lo zucchero, il sale e il lievito. Aggiungere il latte, 130 ml di acqua fredda e 40 g di burro morbido, poi impastare 5 minuti fino a ottenere un impasto liscio.",
+        "Appiattire l'impasto a rettangolo, avvolgerlo nella pellicola e lasciarlo riposare 1 ora in frigorifero.",
+        "Appiattire il resto del burro freddo tra due fogli di carta forno in un quadrato di 15 cm. Stendere l'impasto in un rettangolo lungo il doppio, posare il burro al centro e richiudere l'impasto sopra.",
+        "Stendere in un lungo rettangolo e piegare in tre come una lettera: è la prima piega. Avvolgere e lasciare 30 minuti al fresco.",
+        "Dare una seconda e poi una terza piega allo stesso modo, con 30 minuti di riposo al fresco tra una piega e l'altra.",
+        "Lasciare riposare l'impasto almeno 1 ora in frigorifero prima di formare cornetti, saccottini al cioccolato o girelle all'uvetta. Si congela benissimo."
+      ]
+    },
+    "pains-au-chocolat-maison": {
+      "title": "Saccottini al cioccolato fatti in casa (pains au chocolat)",
+      "steps": [
+        "Stendere la pasta sfoglia lievitata in un rettangolo spesso 4 mm e tagliarla in 12 rettangoli di 8 per 15 cm.",
+        "Posare un pezzo di cioccolato a un'estremità di ogni rettangolo, arrotolare di un giro, aggiungere un secondo pezzo e finire di arrotolare. Disporre su una teglia con la chiusura sotto.",
+        "Spennellare con l'uovo sbattuto e lasciare lievitare circa 2 ore in un luogo tiepido, finché sono ben gonfi.",
+        "Preriscaldare il forno a 190 °C, spennellare una seconda volta e cuocere 18 minuti, finché sono ben dorati.",
+        "Lasciare intiepidire su una gratella prima di servire."
+      ]
+    },
+    "pains-aux-raisins-maison": {
+      "title": "Girelle all'uvetta fatte in casa (pains aux raisins)",
+      "steps": [
+        "Mettere in ammollo l'uvetta 15 minuti in una ciotola di acqua calda, poi scolarla.",
+        "Scaldare il latte con la vaniglia. Sbattere 2 uova con lo zucchero e l'amido, versare il latte caldo, cuocere 2 minuti mescolando finché si addensa, coprire con pellicola a contatto e lasciare raffreddare.",
+        "Stendere la pasta sfoglia lievitata in un rettangolo di 30 per 40 cm, spalmarla di crema pasticcera, cospargere di uvetta e arrotolare stretto dal lato lungo. Tagliare 12 fette da 3 cm.",
+        "Disporre le fette piatte su una teglia, spennellare con l'ultimo uovo sbattuto e lasciare lievitare circa 2 ore in un luogo tiepido.",
+        "Preriscaldare il forno a 180 °C e cuocere 20 minuti, finché le girelle sono ben dorate. Lasciare intiepidire prima di servire."
+      ]
+    },
+    "pains-suisses-maison": {
+      "title": "Pains suisses fatti in casa (sfogliatine con crema e gocce di cioccolato)",
+      "steps": [
+        "Scaldare il latte con la vaniglia. Sbattere 2 uova con lo zucchero e l'amido, versare il latte caldo, cuocere 2 minuti mescolando finché si addensa, coprire con pellicola a contatto e lasciare raffreddare.",
+        "Stendere la pasta sfoglia lievitata in un rettangolo di 30 per 48 cm e tagliarla in 12 strisce di 8 per 15 cm.",
+        "Spalmare un cucchiaio di crema pasticcera su metà di ogni striscia, cospargere di gocce di cioccolato e ripiegare l'altra metà sopra premendo leggermente.",
+        "Disporre su una teglia, spennellare con l'ultimo uovo sbattuto e lasciare lievitare circa 2 ore in un luogo tiepido.",
+        "Preriscaldare il forno a 190 °C e cuocere 18 minuti, finché sono ben dorati. Lasciare intiepidire su una gratella."
+      ]
+    },
+    "brioche-vendeenne": {
+      "title": "Brioche intrecciata della Vandea",
+      "steps": [
+        "Intiepidire il latte e scioglierci il lievito. In una ciotola mescolare la farina, lo zucchero e il sale, aggiungere 2 uova e 1 albume, la panna acida, l'acqua di fiori d'arancio e il latte, poi impastare 10 minuti. Incorporare il burro morbido e impastare altri 5 minuti finché l'impasto è elastico.",
+        "Coprire e lasciare lievitare 2 ore in un luogo tiepido, finché raddoppia di volume.",
+        "Sgonfiare l'impasto, dividerlo in tre filoni da 35 cm e formare una treccia. Posarla su una teglia con carta forno.",
+        "Lasciare lievitare ancora 1 ora e 30, finché la treccia è ben gonfia.",
+        "Preriscaldare il forno a 170 °C. Spennellare con il tuorlo rimasto sbattuto, cospargere di granella di zucchero e cuocere 25 minuti, finché è ben dorata. Lasciare raffreddare su una gratella."
+      ]
+    },
+    "panettone-maison": {
+      "title": "Panettone fatto in casa",
+      "steps": [
+        "Intiepidire il latte e scioglierci il lievito. Mescolare la farina, lo zucchero e il sale, aggiungere il latte, 2 uova e 1 tuorlo, il miele, la vaniglia e la scorza d'arancia, poi impastare 10 minuti. Incorporare poco alla volta il burro morbido e impastare finché l'impasto si stacca dalle pareti.",
+        "Coprire e lasciare lievitare tutta la notte in frigorifero, circa 10 ore.",
+        "Incorporare l'uvetta e i canditi all'impasto, formare una palla e metterla in uno stampo di carta da panettone di 12 cm di diametro.",
+        "Lasciare lievitare circa 2 ore in un luogo tiepido, finché l'impasto arriva al bordo dello stampo.",
+        "Preriscaldare il forno a 180 °C, incidere una croce sulla superficie e cuocere 35 minuti, coprendo con carta forno se la superficie scurisce troppo.",
+        "Appena sfornato, infilzare due spiedini alla base e appendere il panettone a testa in giù fino a completo raffreddamento, perché non si sgonfi."
+      ]
+    },
+    "stollen-maison": {
+      "title": "Stollen natalizio fatto in casa",
+      "steps": [
+        "Il giorno prima, mettere a macerare l'uvetta e i canditi nel rum.",
+        "Intiepidire il latte e scioglierci il lievito. Mescolare la farina, lo zucchero, il sale, la cannella e la scorza del limone, aggiungere il latte, l'uovo e 90 g di burro morbido, poi impastare 10 minuti fino a ottenere un impasto morbido.",
+        "Incorporare la frutta macerata e le mandorle tritate, coprire e lasciare lievitare 1 ora e 30 in un luogo tiepido.",
+        "Stendere l'impasto in un ovale di 25 cm, posare al centro un cilindro di pasta di mandorle di 20 cm e ripiegare l'impasto sopra lasciando sporgere il bordo inferiore. Posare su una teglia con carta forno.",
+        "Preriscaldare il forno a 170 °C e cuocere 45 minuti, finché lo stollen è ben dorato.",
+        "Spennellare lo stollen caldo con il resto del burro fuso e coprirlo generosamente di zucchero a velo. Lasciarlo riposare avvolto almeno un giorno prima di affettarlo."
+      ]
+    },
+    "nougat-blanc-amandes-pistaches": {
+      "title": "Torrone bianco alle mandorle e pistacchi",
+      "steps": [
+        "Foderare il fondo di uno stampo quadrato di 20 cm con un foglio di ostia. Tostare le mandorle e i pistacchi 10 minuti in forno a 150 °C e tenerli al caldo.",
+        "Scaldare il miele in un pentolino fino a 120 °C. Nello stesso tempo cuocere lo zucchero, lo sciroppo di glucosio e 60 ml di acqua in un altro pentolino fino a 145 °C.",
+        "Montare l'albume a neve ferma. Versare il miele caldo a filo continuando a montare, poi lo sciroppo di zucchero, e montare ancora 10 minuti finché il composto è denso e appiccicoso.",
+        "Incorporare rapidamente la frutta secca calda, versare nello stampo, coprire con il secondo foglio di ostia e premere per livellare.",
+        "Lasciare indurire 12 ore a temperatura ambiente, poi sformare e tagliare a barrette con un grosso coltello."
+      ]
+    },
+    "charlotte-aux-poires": {
+      "title": "Charlotte alle pere",
+      "steps": [
+        "Sbucciare le pere, tagliarle in quarti e cuocerle 15 minuti in 500 ml di acqua con 60 g di zucchero. Scolarle conservando lo sciroppo.",
+        "Ammollare la gelatina in acqua fredda. Scaldare il latte con la vaniglia. Sbattere i 3 tuorli con il resto dello zucchero, versare il latte caldo e cuocere a fuoco dolce mescolando finché la crema vela il cucchiaio. Fuori dal fuoco aggiungere la gelatina strizzata e lasciare raffreddare.",
+        "Montare la panna e incorporarla alla crema alla vaniglia fredda. Aggiungere metà delle pere tagliate a dadini.",
+        "Bagnare velocemente i savoiardi nello sciroppo delle pere e foderare fondo e bordi di uno stampo da charlotte. Versare metà della crema, fare uno strato di savoiardi, versare il resto e finire con i savoiardi.",
+        "Mettere in frigorifero almeno 6 ore, sformare e decorare con i quarti di pera rimasti."
+      ]
+    },
+    "creme-au-chocolat": {
+      "title": "Crema al cioccolato",
+      "steps": [
+        "In una casseruola mescolare lo zucchero, l'amido e il cacao con un po' di latte freddo fino a ottenere una pasta liscia, poi aggiungere il resto del latte.",
+        "Portare a leggero bollore mescolando senza sosta e cuocere 2 minuti, finché la crema si addensa.",
+        "Fuori dal fuoco aggiungere il cioccolato tritato e mescolare finché è sciolto e la crema è liscia.",
+        "Distribuire in 4 cocotte, coprire con pellicola a contatto e mettere in frigorifero almeno 2 ore prima di servire."
+      ]
+    },
+    "petits-pots-de-creme-au-cafe": {
+      "title": "Vasetti di crema al caffè",
+      "steps": [
+        "Preriscaldare il forno a 150 °C. Portare a leggero bollore il latte e la panna, togliere dal fuoco e aggiungere il caffè solubile mescolando finché si scioglie.",
+        "Sbattere i 4 tuorli con lo zucchero senza farli spumare, poi versare poco alla volta la crema al caffè mescolando.",
+        "Distribuire in 6 vasetti, metterli in una teglia e versare acqua calda fino a metà altezza.",
+        "Cuocere a bagnomaria 35 minuti: le creme devono essere rapprese ma ancora leggermente tremolanti al centro.",
+        "Lasciare raffreddare, poi mettere in frigorifero almeno 3 ore prima di servire."
+      ]
+    },
+    "mousse-au-citron": {
+      "title": "Mousse al limone",
+      "steps": [
+        "Ammollare la gelatina in acqua fredda. Grattugiare la scorza di un limone e spremere tutti e tre i limoni.",
+        "In una casseruola sbattere i 3 tuorli con 70 g di zucchero, l'amido, il succo e la scorza. Cuocere 3 minuti a fuoco dolce mescolando finché si addensa, aggiungere fuori dal fuoco la gelatina strizzata e lasciare intiepidire.",
+        "Montare la panna ben fredda a neve ferma e incorporarla delicatamente alla crema al limone.",
+        "Montare i 3 albumi a neve ferma con il resto dello zucchero e incorporarli con movimenti dal basso verso l'alto.",
+        "Distribuire in 6 bicchierini e mettere in frigorifero almeno 4 ore prima di servire."
+      ]
+    },
+    "parfait-glace-au-cafe": {
+      "title": "Semifreddo al caffè",
+      "steps": [
+        "Sciogliere il caffè solubile in un cucchiaio di acqua calda e lasciare raffreddare.",
+        "Cuocere lo zucchero con 40 ml di acqua in un pentolino fino a 118 °C, circa 5 minuti.",
+        "Montare i 4 tuorli, versare lo sciroppo caldo a filo continuando a montare, poi proseguire finché il composto è freddo, chiaro e triplicato di volume.",
+        "Montare la panna ben fredda con il caffè a neve ferma e incorporarla delicatamente ai tuorli.",
+        "Versare in uno stampo da plumcake foderato di pellicola, livellare e mettere in congelatore almeno 6 ore. Sformare e affettare al momento di servire."
+      ]
+    },
+    "fondue-au-chocolat": {
+      "title": "Fonduta di cioccolato",
+      "steps": [
+        "Lavare e mondare le fragole, sbucciare la banana e la pera e tagliarle a pezzi grandi. Disporre la frutta e i savoiardi su un piatto.",
+        "Portare la panna a leggero bollore, versarla sul cioccolato tritato, attendere 1 minuto e mescolare finché la salsa è liscia.",
+        "Versare il cioccolato in un caquelon da fonduta su un piccolo fornelletto a fuoco bassissimo per mantenerlo fuso.",
+        "Ognuno infilza frutta e savoiardi con una forchetta da fonduta e li intinge nel cioccolato caldo."
+      ]
     }
   },
   "ingredients": {
@@ -6740,6 +7015,11 @@
     "ecorce-quinquina": "Corteccia di china in polvere",
     "bagel": "Bagel",
     "aretes-poisson": "Lische e ritagli di pesce bianco",
-    "fumet-poisson": "Fumetto di pesce"
+    "fumet-poisson": "Fumetto di pesce",
+    "mirabelle": "Mirabella",
+    "sirop-glucose": "Sciroppo di glucosio",
+    "pain-azyme": "Foglio di ostia",
+    "pate-amande": "Pasta di mandorle",
+    "pate-levee-feuilletee": "Pasta sfoglia lievitata (pasta per cornetti)"
   }
 }

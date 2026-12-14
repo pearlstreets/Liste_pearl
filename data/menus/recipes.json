@@ -48283,5 +48283,1805 @@
    "0": "feu",
    "2": "feu"
   }
+ },
+ {
+  "id": "tarte-aux-mirabelles-amandes",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 55,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "ete",
+   "four"
+  ],
+  "kcal": 380,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pate-sablee",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "mirabelle",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "amande-poudre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 2100
+  },
+  "stepKinds": {
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "eclairs-au-cafe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 100,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 430,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "beurre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 75,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 5,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "cafe",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 1800,
+   "3": 120,
+   "5": 900
+  },
+  "stepKinds": {
+   "2": "four",
+   "3": "feu",
+   "5": "repos"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "religieuses-au-chocolat",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 110,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 480,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "beurre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 75,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 5,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "cacao",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 2100,
+   "3": 120
+  },
+  "stepKinds": {
+   "2": "four",
+   "3": "feu"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "croquembouche-choux-caramel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 180,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 620,
+  "protein": 13,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "beurre",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 7,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 330,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 1500,
+   "2": 120,
+   "4": 600
+  },
+  "stepKinds": {
+   "1": "four",
+   "2": "feu",
+   "4": "feu"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "framboisier-creme-mousseline",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 300,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "ete",
+   "four"
+  ],
+  "kcal": 620,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 7,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 130,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "maizena",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "key": "framboise",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "pate-amande",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 1500,
+   "2": 120,
+   "5": 10800
+  },
+  "stepKinds": {
+   "1": "four",
+   "2": "feu",
+   "5": "repos"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "buche-de-noel-chocolat",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 150,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "four"
+  ],
+  "kcal": 640,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "cacao",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 540,
+   "5": 7200
+  },
+  "stepKinds": {
+   "1": "four",
+   "5": "repos"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "gateau-breton",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 60,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "four"
+  ],
+  "kcal": 560,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "beurre-demi-sel",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 2400
+  },
+  "stepKinds": {
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "vacherin-glace-vanille-framboise",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 390,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete",
+   "four"
+  ],
+  "kcal": 470,
+  "protein": 7,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 140,
+    "unit": "g"
+   },
+   {
+    "key": "glace-vanille",
+    "qty": 750,
+    "unit": "ml"
+   },
+   {
+    "key": "framboise",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 7200,
+   "3": 14400
+  },
+  "stepKinds": {
+   "1": "four",
+   "3": "repos"
+  },
+  "ovenTempC": 100
+ },
+ {
+  "id": "dacquoise-noisette-framboise",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "ete",
+   "four"
+  ],
+  "kcal": 560,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "amande-poudre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "noisette",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "mascarpone",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "framboise",
+    "qty": 250,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 1500,
+   "4": 3600
+  },
+  "stepKinds": {
+   "2": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 170
+ },
+ {
+  "id": "calissons-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 1500,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-cuisson"
+  ],
+  "kcal": 590,
+  "protein": 9,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "amande-poudre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "fruits-confits",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "key": "eau-fleur-oranger",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pain-azyme",
+    "qty": 2,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "4": 86400
+  },
+  "stepKinds": {
+   "4": "repos"
+  }
+ },
+ {
+  "id": "donuts-glaces-au-sucre",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 150,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "enfants"
+  ],
+  "kcal": 620,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 260,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 1800,
+   "3": 120
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "ganache-chocolat-noir",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch"
+  ],
+  "kcal": 420,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "chocolat-noir",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 60
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "glacage-miroir-chocolat-blanc",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 30,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 380,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "gelatine",
+    "qty": 5,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sirop-glucose",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "lait-concentre-sucre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "chocolat-blanc",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "3": 900
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "pate-levee-feuilletee-maison",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 720,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 980,
+  "protein": 17,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 8,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 290,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "3": 1800,
+   "4": 1800
+  },
+  "stepKinds": {
+   "1": "repos",
+   "3": "repos",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "pains-au-chocolat-maison",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 170,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "four"
+  ],
+  "kcal": 560,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "pate-levee-feuilletee",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "2": 7200,
+   "3": 1080
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "four"
+  },
+  "ovenTempC": 190
+ },
+ {
+  "id": "pains-aux-raisins-maison",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 180,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 600,
+  "protein": 13,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "raisins-secs",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "pate-levee-feuilletee",
+    "qty": 1000,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 120,
+   "3": 7200,
+   "4": 1200
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "repos",
+   "4": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "pains-suisses-maison",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 180,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "enfants",
+   "four"
+  ],
+  "kcal": 610,
+  "protein": 13,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "key": "pate-levee-feuilletee",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "pepites-chocolat",
+    "qty": 120,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 120,
+   "3": 7200,
+   "4": 1080
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "repos",
+   "4": "four"
+  },
+  "ovenTempC": 190
+ },
+ {
+  "id": "brioche-vendeenne",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 300,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 480,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "creme-fraiche",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "key": "lait",
+    "qty": 30,
+    "unit": "ml"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 4,
+    "unit": "g"
+   },
+   {
+    "key": "eau-fleur-oranger",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre-perle",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 7200,
+   "3": 5400,
+   "4": 1500
+  },
+  "stepKinds": {
+   "1": "repos",
+   "3": "repos",
+   "4": "four"
+  },
+  "ovenTempC": 170
+ },
+ {
+  "id": "panettone-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 900,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "hiver",
+   "four"
+  ],
+  "kcal": 600,
+  "protein": 12,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 6,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "orange",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "raisins-secs",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "fruits-confits",
+    "qty": 60,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 36000,
+   "3": 7200,
+   "4": 2100
+  },
+  "stepKinds": {
+   "1": "repos",
+   "3": "repos",
+   "4": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "stollen-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 240,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "hiver",
+   "four"
+  ],
+  "kcal": 880,
+  "protein": 14,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "raisins-secs",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "fruits-confits",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "rhum",
+    "qty": 30,
+    "unit": "ml"
+   },
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 130,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "amande",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "pate-amande",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "2": 5400,
+   "4": 2700
+  },
+  "stepKinds": {
+   "2": "repos",
+   "4": "four"
+  },
+  "ovenTempC": 170
+ },
+ {
+  "id": "nougat-blanc-amandes-pistaches",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 780,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible"
+  ],
+  "kcal": 450,
+  "protein": 9,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pain-azyme",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "amande",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "pistache",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "sirop-glucose",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "4": 43200
+  },
+  "stepKinds": {
+   "0": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 150
+ },
+ {
+  "id": "charlotte-aux-poires",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 420,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "automne"
+  ],
+  "kcal": 420,
+  "protein": 9,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "poire",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "gelatine",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "creme",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "biscuits-cuiller",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "4": 21600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "creme-au-chocolat",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 135,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "economique"
+  ],
+  "kcal": 290,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "cacao",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 120,
+   "3": 7200
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "petits-pots-de-creme-au-cafe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 240,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 260,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "cafe",
+    "qty": 6,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 80,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 2100,
+   "4": 10800
+  },
+  "stepKinds": {
+   "3": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 150
+ },
+ {
+  "id": "mousse-au-citron",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 270,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-fruits-a-coque",
+   "printemps"
+  ],
+  "kcal": 280,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "gelatine",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "citron",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 180,
+   "4": 14400
+  },
+  "stepKinds": {
+   "1": "feu",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "parfait-glace-au-cafe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 400,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete"
+  ],
+  "kcal": 380,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "cafe",
+    "qty": 8,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "creme",
+    "qty": 300,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "4": 21600
+  },
+  "stepKinds": {
+   "1": "feu",
+   "4": "repos"
+  }
+ },
+ {
+  "id": "fondue-au-chocolat",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "hiver"
+  ],
+  "kcal": 520,
+  "protein": 7,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "biscuits-cuiller",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 60
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
  }
 ]

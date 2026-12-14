@@ -6189,5 +6189,70 @@
   "allergens": [
    "poisson"
   ]
+ },
+ "mirabelle": {
+  "emoji": "🟡",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 7,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "sirop-glucose": {
+  "emoji": "🍯",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "pain-azyme": {
+  "emoji": "🫓",
+  "aisle": "epicerie",
+  "pricePerUnit": 0.8,
+  "pack": {
+   "qty": 4,
+   "unit": "u",
+   "label": "lot de 4"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "pate-amande": {
+  "emoji": "🍬",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "pain"
+  },
+  "pantry": false,
+  "allergens": [
+   "fruits-a-coque"
+  ]
+ },
+ "pate-levee-feuilletee": {
+  "emoji": "🥐",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 10,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "pâton"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten",
+   "lait"
+  ]
  }
 }
