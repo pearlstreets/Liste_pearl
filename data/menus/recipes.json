@@ -56366,5 +56366,1126 @@
    "1": "feu",
    "2": "feu"
   }
+ },
+ {
+  "id": "cordon-bleu-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 40,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants"
+  ],
+  "kcal": 670,
+  "protein": 59,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "dinde-escalope",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "jambon-blanc",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "emmental",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "chapelure",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "beurre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 720
+  },
+  "stepKinds": {
+   "3": "feu"
+  }
+ },
+ {
+  "id": "gardiane-de-boeuf-camarguaise",
+  "image": false,
+  "course": "plat",
+  "timeMin": 200,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver"
+  ],
+  "kcal": 850,
+  "protein": 53,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "boeuf-paleron",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "vin-rouge",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "lardons",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "farine",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "olives",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "riz",
+    "qty": 240,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "2": 9000,
+   "3": 1200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "bourride-setoise",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 810,
+  "protein": 58,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lotte",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "poireau",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "carotte",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "fenouil",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "fumet-poisson",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "laurier",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "ail",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 8,
+    "unit": "cs"
+   },
+   {
+    "key": "pain-campagne",
+    "qty": 8,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "1": 720,
+   "3": 180
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "tarte-au-citron-vert",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 60,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete",
+   "four"
+  ],
+  "kcal": 630,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pate-sablee",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 5,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1200,
+   "2": 420,
+   "3": 7200
+  },
+  "stepKinds": {
+   "0": "four",
+   "2": "feu",
+   "3": "repos"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "tielle-setoise",
+  "image": false,
+  "course": "plat",
+  "timeMin": 120,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 830,
+  "protein": 35,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 8,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poulpe",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "coulis-tomate",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "piment",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 3600,
+   "1": 2400,
+   "3": 2700
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "panisses-marseillaises",
+  "image": false,
+  "course": "entree",
+  "timeMin": 150,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 520,
+  "protein": 14,
+  "leftoverOk": false,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "farine-pois-chiches",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "1": 7200,
+   "2": 300
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "pate-en-croute-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 240,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "hiver",
+   "four"
+  ],
+  "kcal": 960,
+  "protein": 50,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "porc-echine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "veau",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "foie-volaille",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "cognac",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "key": "pistache",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "gelatine",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "bouillon",
+    "qty": 0.5,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 3600,
+   "3": 5400,
+   "4": 43200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "3": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 190
+ },
+ {
+  "id": "galette-complete-sarrasin",
+  "image": false,
+  "course": "plat",
+  "timeMin": 80,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants",
+   "economique"
+  ],
+  "kcal": 600,
+  "protein": 36,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "sarrasin",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "beurre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "jambon-blanc",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "key": "emmental",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 3600,
+   "2": 240
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "baba-au-rhum",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 840,
+  "protein": 13,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "levure-boulangere",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "rhum",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 3600,
+   "1": 1500,
+   "2": 300
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "four",
+   "2": "feu"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "cafe-turc",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide"
+  ],
+  "kcal": 50,
+  "protein": 1,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cafe-moulu",
+    "qty": 28,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "cardamome",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 180
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "citronnade-au-gingembre",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "ete"
+  ],
+  "kcal": 100,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "citron",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 80,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 600
+  },
+  "stepKinds": {
+   "0": "repos"
+  }
+ },
+ {
+  "id": "chocolat-viennois",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "hiver"
+  ],
+  "kcal": 470,
+  "protein": 11,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 800,
+    "unit": "ml"
+   },
+   {
+    "key": "chocolat-noir",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "cacao",
+    "qty": 5,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 300
+  },
+  "stepKinds": {
+   "1": "feu"
+  }
+ },
+ {
+  "id": "hamantaschen-au-pavot",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 75,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "enfants",
+   "printemps",
+   "four"
+  ],
+  "kcal": 920,
+  "protein": 18,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 130,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "levure",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "graines-pavot",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "miel",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 600,
+   "3": 900
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "pani-puri",
+  "image": false,
+  "course": "entree",
+  "timeMin": 80,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "ete"
+  ],
+  "kcal": 500,
+  "protein": 11,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "semoule",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "pomme-de-terre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "pois-chiches",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "pate-tamarin",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "coriandre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "cumin",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "piment-frais",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "2": 900
+  },
+  "stepKinds": {
+   "0": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "turron-de-jijona",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 60,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "batch",
+   "hiver"
+  ],
+  "kcal": 890,
+  "protein": 21,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "amande",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "cannelle",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "3": 600,
+   "4": 86400
+  },
+  "stepKinds": {
+   "0": "four",
+   "3": "feu",
+   "4": "repos"
+  }
  }
 ]

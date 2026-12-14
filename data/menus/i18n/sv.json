@@ -7312,6 +7312,143 @@
         "Tillsätt socker, balsamvinäger, rödvin, timjan och peppar och låt koka ihop på svag värme i 30 minuter tills den är tjock och blank.",
         "Häll den kokhet i steriliserade burkar, stäng och vänd upp och ned tills de svalnat; servera till foie gras, paté eller ost och förvara 3 veckor i kylskåp efter öppning."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Hemgjord cordon bleu på kalkon med skinka och emmentaler",
+      "steps": [
+        "Bulta de 4 schnitzlarna mellan två bakplåtspapper till 5 mm tjocklek, salta och peppra.",
+        "Lägg en vikt skiva skinka och 30 g skivad emmentaler på ena halvan av varje schnitzel, vik över den andra halvan och tryck till kanterna ordentligt.",
+        "Vänd varje cordon bleu i mjöl, sedan i uppvispat ägg och sist i ströbröd, och tryck till kanterna så att de sluter tätt.",
+        "Stek i oljan och smöret på medelvärme i 6 minuter per sida tills paneringen är gyllene och osten har smält, servera med sallad eller haricots verts."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Gardiane på nötkött från Camargue med svarta oliver och ris",
+      "steps": [
+        "Skär köttet i stora tärningar och lägg det i en skål med skivad lök, krossad vitlök, timjan, lagerblad och rödvin, täck och marinera i kylen i 12 timmar.",
+        "Låt köttet rinna av och spara marinaden, torka det och bryn det med baconet i olivolja i en gryta, strö över mjöl och rör i 1 minut.",
+        "Häll i marinaden med kryddorna, salta, peppra, låt koka upp och sjud sedan under lock på mycket låg värme i 2 timmar 30 minuter.",
+        "Tillsätt de svarta oliverna 20 minuter före slutet och servera grytan med kokt ris."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Bourride från Sète med marulk och aioli",
+      "steps": [
+        "Skär marulken i bitar. Fräs skivad purjolök, morötter, fänkål och lök i 2 matskedar olivolja i 5 minuter, tillsätt sedan vitvin, fiskfond och 500 ml vatten med lagerblad och timjan.",
+        "Låt sjuda, lägg i marulken, salta, peppra och pochera på låg värme i 12 minuter utan att det kokar.",
+        "Stöt under tiden vitlöken med en nypa salt, tillsätt äggulorna och vispa aiolin medan resten av oljan hälls i en tunn stråle.",
+        "Lyft upp fisken och grönsakerna och håll dem varma. Vispa från värmen in 500 ml varm buljong lite i taget i hälften av aiolin och låt tjockna på mycket låg värme i 3 minuter utan att koka.",
+        "Rosta brödet, lägg det på tallrikarna, lägg fisk och grönsaker ovanpå, ös över såsen och servera med resten av aiolin."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Limepaj",
+      "steps": [
+        "Sätt ugnen på 180 °C. Klä en form med mördegen, nagga botten, täck med bakplåtspapper och torkade bönor och förgrädda i 20 minuter, låt sedan svalna.",
+        "Riv skalet fint från 2 limefrukter och pressa alla 5 för att få cirka 120 ml saft.",
+        "Vispa ägg, socker, saft och skal i en kastrull och värm på låg värme under konstant vispning i cirka 7 minuter tills krämen tjocknar. Vispa ner smöret i bitar från värmen.",
+        "Häll krämen i pajskalet och låt stelna i kylen i 2 timmar innan servering."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Tielle från Sète, paj med bläckfisk och tomat",
+      "steps": [
+        "Blanda mjöl, jäst, salt, 4 matskedar olivolja och 200 ml ljummet vatten, knåda i 5 minuter och låt jäsa under en handduk i 1 timme.",
+        "Skär bläckfisken i små bitar. Fräs hackad lök och vitlök i resten av oljan, tillsätt bläckfisk, passerade tomater, tomatpuré, chili och lagerblad och låt sjuda under lock i 40 minuter tills såsen är tjock. Peppra.",
+        "Sätt ugnen på 180 °C. Kavla ut två tredjedelar av degen i en oljad form, fyll med den avsvalnade fyllningen, täck med resten av degen och nyp ihop kanterna.",
+        "Pensla med uppvispat ägg, nagga ytan och grädda i 45 minuter tills den är väl gyllene. Servera ljummen eller kall."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Panisses från Marseille av kikärtsmjöl",
+      "steps": [
+        "Koka upp 1 liter vatten med salt och olivolja, vispa ner kikärtsmjölet i en stråle och koka på låg värme i 10 minuter under ständig omrörning med en träslev.",
+        "Häll den tjocka smeten i en oljad form, 2 cm tjock, jämna till och låt svalna i 2 timmar tills den är fast.",
+        "Stjälp upp och skär i stavar, fritera dem sedan i omgångar i 5 minuter i den heta oljan tills de är gyllene och krispiga.",
+        "Låt rinna av på hushållspapper, salta, peppra och servera genast."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Hemgjord pâté en croûte med fläsk, kalv och pistage",
+      "steps": [
+        "Nyp ihop mjölet, 1 tesked salt och smöret i bitar med fingertopparna, tillsätt ett ägg och 60 ml kallt vatten, forma en boll och låt vila i kylen i 1 timme.",
+        "Hacka fläskkarré och kalvkött grovt, tärna kycklinglevern och blanda med konjaken, pistagenötterna, muskot, resten av saltet och pepparn.",
+        "Klä en brödform med två tredjedelar av degen så att den hänger över kanten, packa i färsen, täck med resten av degen, nyp ihop kanterna och skär två skorstenar i mitten.",
+        "Pensla med uppvispat ägg och grädda i 1 timme 30 minuter på 190 °C, täck med folie om ytan blir för mörk.",
+        "Blötlägg gelatinet, lös upp det i 250 ml varm buljong, häll den ljumna buljongen genom skorstenarna och låt svalna och stelna i kylen i 12 timmar innan du skivar."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Galette complète av bovete med skinka, ägg och ost",
+      "steps": [
+        "Blanda bovetemjöl, salt, ett ägg och 550 ml kallt vatten lite i taget, vispa till en slät smet och låt vila i 1 timme.",
+        "Hetta upp en stor smord panna, häll i en slev smet, bred ut den tunt och stek i 2 minuter tills kanterna släpper.",
+        "Utan att vända galetten, strö över 40 g riven emmentaler och lägg på en skiva skinka, knäck ett ägg i mitten och stek under lock i 2 minuter tills vitan har stelnat.",
+        "Vik in kanterna mot mitten till en kvadrat så att gulan syns, peppra och servera genast. Gör likadant med de 3 andra galetterna."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Baba au rhum",
+      "steps": [
+        "Lös jästen i den ljumna mjölken och knåda med mjöl, 20 g socker, salt och äggen i 5 minuter, arbeta in det ljumma smälta smöret och låt jäsa i 1 timme i en smord savarinform.",
+        "Grädda i 25 minuter på 180 °C tills den fått fin färg och stjälp upp på galler.",
+        "Koka 600 ml vatten med resten av sockret och citronskalet i 5 minuter, låt svalna något och tillsätt rommen.",
+        "Ös långsamt sirapen flera gånger över den ljumna kakan tills den är väl genomdränkt och servera kall."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Turkiskt kaffe med kardemumma",
+      "steps": [
+        "Häll 280 ml kallt vatten i en cezve eller liten kastrull, tillsätt det mycket finmalda kaffet, sockret och kardemumman och rör om en enda gång.",
+        "Värm på låg värme utan att röra i cirka 3 minuter tills ett tjockt skum stiger. Ta från värmen precis innan det kokar.",
+        "Fördela först lite skum i 4 små koppar, häll sedan försiktigt i kaffet och låt stå 1 minut så att sumpen sjunker till botten."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Hemgjord citronlemonad med ingefära och honung",
+      "steps": [
+        "Skala och riv ingefäran, lägg den i 300 ml kokande vatten med honungen och låt dra i 10 minuter.",
+        "Sila av och blanda med saften från de pressade citronerna och 700 ml kallt vatten.",
+        "Ställ kallt och servera iskall med citronskivor."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Wienerchoklad med vispad grädde",
+      "steps": [
+        "Vispa den väl kylda grädden med florsockret till fast vispgrädde och ställ den kallt.",
+        "Värm mjölken utan att den kokar, tillsätt den hackade chokladen och vispa på låg värme i 5 minuter tills den är slät och skummig.",
+        "Häll upp i 4 stora koppar, toppa med en kupol av vispgrädde, pudra över kakao och servera genast."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, trekantiga kakor med vallmofyllning",
+      "steps": [
+        "Nyp ihop mjöl, bakpulver, 100 g socker och kallt tärnat smör med fingertopparna, tillsätt ägget och vaniljen, forma en boll och ställ kallt i 30 minuter.",
+        "Mal vallmofröna grovt och koka dem på låg värme i 10 minuter med mjölk, honung och resten av sockret under omrörning, tillsätt citronskalet och låt svalna.",
+        "Sätt ugnen på 180 °C. Kavla ut degen till 4 mm, stansa ut rundlar på 8 cm, lägg en tesked fyllning i mitten och vik upp tre kanter, nyp ihop hörnen till en triangel.",
+        "Grädda i 15 minuter på en plåt med bakplåtspapper tills kanterna är gyllene.",
+        "Låt svalna på galler före servering."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani puri, krispiga bollar med kryddat vatten",
+      "steps": [
+        "Blanda det fina mannagrynet, mjölet, en nypa salt och cirka 90 ml ljummet vatten till en fast deg, knåda i 5 minuter och låt vila i 30 minuter under en fuktig handduk.",
+        "Koka kikärtorna som blötlagts dagen innan och potatisen, och mosa dem grovt med lite spiskummin och salt.",
+        "Kavla ut degen mycket tunt, stansa ut rundlar på 5 cm och fritera några i taget i mycket het olja, tryck lätt så att de pöser upp. Låt rinna av på hushållspapper.",
+        "Mixa mynta, koriander, chili, resten av spiskumminet, tamarindpastan, sockret, limesaften och 1 liter iskallt vatten och salta.",
+        "När det är dags att äta, gör ett hål i varje puri med tummen, fyll med potatis och kikärtor, fyll på med det kryddade vattnet och ät i en tugga."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona, mjuk spansk mandelnougat",
+      "steps": [
+        "Rosta de skållade mandlarna i ugnen på 170 °C i 10 minuter tills de är gyllene och låt dem svalna.",
+        "Mixa dem länge tills du får en oljig, nästan slät massa.",
+        "Värm honung och socker i en kastrull till 140 °C under omrörning. Vispa äggvitan till hårt skum och häll i sirapen i en tunn stråle under vispning.",
+        "Tillsätt mandelmassan, kanelen och citronskalet och rör oavbrutet i 10 minuter på mycket låg värme tills massan är jämn och släpper från kanterna.",
+        "Häll i en rektangulär form klädd med bakplåtspapper, täck, pressa med en tyngd och låt vila 24 timmar innan du skär i skivor."
+      ]
     }
   },
   "ingredients": {

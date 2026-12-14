@@ -7312,6 +7312,143 @@
         "Juntar o açúcar, o vinagre balsâmico, o vinho tinto, o tomilho e a pimenta e cozinhar 30 minutos em lume brando até obter uma textura espessa e brilhante.",
         "Deitá-lo a ferver em frascos esterilizados, fechar e virar ao contrário até arrefecer; servir com foie gras, patê ou queijo e guardar 3 semanas no frigorífico depois de aberto."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Cordon bleu caseiro de peru, fiambre e emental",
+      "steps": [
+        "Achatar os 4 bifes entre duas folhas de papel vegetal até 5 mm de espessura, depois temperar com sal e pimenta.",
+        "Colocar numa metade de cada bife uma fatia de fiambre dobrada e 30 g de emental fatiado, dobrar a outra metade por cima e pressionar bem as bordas.",
+        "Passar cada cordon bleu pela farinha, depois pelo ovo batido e por fim pelo pão ralado, pressionando para selar as bordas.",
+        "Fritar 6 minutos de cada lado em lume médio no óleo e na manteiga, até o panado ficar dourado e o queijo derretido, e servir com salada ou feijão-verde."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Gardiane de vaca à moda da Camarga com azeitonas pretas e arroz",
+      "steps": [
+        "Cortar a carne em cubos grandes e pô-la numa taça com a cebola laminada, o alho esmagado, o tomilho, o louro e o vinho tinto, tapar e marinar 12 horas no frigorífico.",
+        "Escorrer a carne guardando a marinada, secá-la e alourá-la com o toucinho no azeite num tacho, polvilhar com farinha e mexer 1 minuto.",
+        "Juntar a marinada com os aromáticos, temperar com sal e pimenta, levar a ferver, depois tapar e estufar 2 h 30 em lume muito brando.",
+        "Juntar as azeitonas pretas 20 minutos antes do fim e servir a gardiane com arroz cozido."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Bourride de tamboril à moda de Sète com aioli",
+      "steps": [
+        "Cortar o tamboril em postas. Alourar 5 minutos em 2 colheres de azeite o alho-francês, as cenouras, o funcho e a cebola laminados, depois juntar o vinho branco, o caldo de peixe e 500 ml de água com o louro e o tomilho.",
+        "Levar a fervilhar, juntar o tamboril, temperar com sal e pimenta e escalfar 12 minutos em lume brando sem ferver.",
+        "Entretanto, pisar o alho com uma pitada de sal, juntar as gemas e montar o aioli vertendo o resto do azeite em fio.",
+        "Retirar o peixe e os legumes e mantê-los quentes. Fora do lume, juntar aos poucos 500 ml de caldo quente a metade do aioli, batendo, e engrossar em lume muito brando 3 minutos sem ferver.",
+        "Torrar o pão, pô-lo nos pratos, colocar por cima o peixe e os legumes, regar com o molho e servir com o resto do aioli."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Tarte de lima",
+      "steps": [
+        "Pré-aquecer o forno a 180 °C. Forrar uma forma com a massa areada, picar o fundo, cobrir com papel vegetal e leguminosas secas e cozer em branco 20 minutos, depois deixar arrefecer.",
+        "Ralar finamente a casca de 2 limas e espremer as 5 limas para obter cerca de 120 ml de sumo.",
+        "Num tacho, bater os ovos, o açúcar, o sumo e a raspa, e cozinhar em lume brando sem parar de bater cerca de 7 minutos, até o creme engrossar. Fora do lume, juntar a manteiga aos pedaços.",
+        "Verter o creme sobre a base e deixar solidificar 2 horas no frigorífico antes de servir."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Tielle de Sète, empada de polvo e tomate",
+      "steps": [
+        "Misturar a farinha, o fermento, o sal, 4 colheres de azeite e 200 ml de água morna, amassar 5 minutos e deixar levedar 1 hora tapada com um pano.",
+        "Cortar o polvo em pedaços pequenos. Refogar a cebola e o alho picados no restante azeite, juntar o polvo, a polpa de tomate, o concentrado, a malagueta e o louro, e estufar tapado 40 minutos até o molho engrossar. Temperar com pimenta.",
+        "Pré-aquecer o forno a 180 °C. Estender dois terços da massa numa forma untada, rechear com o recheio frio, cobrir com o resto da massa e apertar as bordas para fechar.",
+        "Pincelar com ovo batido, picar a superfície e cozer 45 minutos até ficar bem dourada. Servir morna ou fria."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Panisses de Marselha com farinha de grão-de-bico",
+      "steps": [
+        "Levar 1 litro de água a ferver com o sal e o azeite, juntar a farinha de grão-de-bico em chuva batendo e cozer 10 minutos em lume brando mexendo sempre com uma colher de pau.",
+        "Verter a massa espessa num tabuleiro untado com 2 cm de espessura, alisar e deixar arrefecer 2 horas até ficar firme.",
+        "Desenformar e cortar em palitos, depois fritá-los aos poucos 5 minutos no óleo quente até ficarem dourados e estaladiços.",
+        "Escorrer em papel absorvente, temperar com sal e pimenta e servir de imediato."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Pâté en croûte caseiro de porco, vitela e pistácios",
+      "steps": [
+        "Esfarelar a farinha, 1 colher de chá de sal e a manteiga em pedaços com a ponta dos dedos, juntar um ovo e 60 ml de água fria, formar uma bola e deixar repousar 1 hora no frigorífico.",
+        "Picar grosseiramente o cachaço de porco e a vitela, cortar os fígados de galinha em cubos e misturar com o conhaque, os pistácios, a noz-moscada, o resto do sal e a pimenta.",
+        "Forrar uma forma de bolo inglês com dois terços da massa deixando-a sair pelas bordas, calcar o recheio, cobrir com o resto da massa, selar as bordas e abrir duas chaminés no centro.",
+        "Pincelar com ovo batido e cozer 1 h 30 a 190 °C, cobrindo com papel de alumínio se o topo alourar demasiado.",
+        "Demolhar a gelatina, dissolvê-la em 250 ml de caldo quente, verter este caldo morno pelas chaminés e deixar arrefecer e solidificar 12 horas no frigorífico antes de fatiar."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Galette completa de trigo-sarraceno com fiambre, ovo e queijo",
+      "steps": [
+        "Misturar a farinha de trigo-sarraceno, o sal, um ovo e 550 ml de água fria adicionada aos poucos, bater até obter uma massa lisa e deixar repousar 1 hora.",
+        "Aquecer uma frigideira grande untada com manteiga, deitar uma concha de massa, espalhá-la fina e cozer 2 minutos até as bordas se soltarem.",
+        "Sem virar a galette, espalhar 40 g de emental ralado e uma fatia de fiambre, partir um ovo no centro e cozer tapado 2 minutos até a clara coalhar.",
+        "Dobrar as bordas para o centro formando um quadrado e deixando a gema à vista, temperar com pimenta e servir de imediato. Repetir com as outras 3 galettes."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Baba ao rum",
+      "steps": [
+        "Dissolver o fermento no leite morno e misturar com a farinha, 20 g de açúcar, o sal e os ovos, amassar 5 minutos, juntar a manteiga derretida morna e deixar levedar 1 hora numa forma de savarin untada.",
+        "Cozer 25 minutos a 180 °C até ficar bem dourado e desenformar sobre uma grelha.",
+        "Ferver 600 ml de água com o resto do açúcar e a casca do limão durante 5 minutos, deixar amornar e juntar o rum.",
+        "Regar lentamente o baba ainda morno com a calda várias vezes até ficar bem embebido e servir fresco."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Café turco com cardamomo",
+      "steps": [
+        "Deitar 280 ml de água fria num cezve ou num tacho pequeno, juntar o café moído muito fino, o açúcar e o cardamomo, e mexer uma só vez.",
+        "Aquecer em lume brando sem mexer cerca de 3 minutos, até subir uma espuma espessa. Retirar do lume mesmo antes de ferver.",
+        "Distribuir primeiro um pouco de espuma por 4 chávenas pequenas, depois verter o café devagar e deixar repousar 1 minuto para a borra assentar."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Limonada caseira de gengibre e mel",
+      "steps": [
+        "Descascar e ralar o gengibre, pô-lo em 300 ml de água a ferver com o mel e deixar em infusão 10 minutos.",
+        "Coar a infusão e misturá-la com o sumo dos limões espremidos e 700 ml de água fria.",
+        "Guardar no frigorífico e servir bem gelada com rodelas de limão."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Chocolate vienense com chantili",
+      "steps": [
+        "Bater as natas bem frias com o açúcar em pó até obter um chantili firme e guardar no frio.",
+        "Aquecer o leite sem ferver, juntar o chocolate picado e bater 5 minutos em lume brando até ficar liso e espumoso.",
+        "Verter em 4 chávenas grandes, cobrir com uma cúpula de chantili, polvilhar com cacau e servir de imediato."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, biscoitos triangulares de papoila",
+      "steps": [
+        "Misturar com as pontas dos dedos a farinha, o fermento, 100 g de açúcar e a manteiga fria em cubos, juntar o ovo e a baunilha, formar uma bola e levar ao frio 30 minutos.",
+        "Moer grosseiramente as sementes de papoila e cozê-las 10 minutos em lume brando com o leite, o mel e o resto do açúcar mexendo, juntar a raspa do limão e deixar arrefecer.",
+        "Pré-aquecer o forno a 180 °C. Estender a massa com 4 mm, cortar discos de 8 cm, pôr uma colher de chá de recheio no centro e levantar três bordas apertando os cantos para formar um triângulo.",
+        "Cozer 15 minutos num tabuleiro forrado até as bordas ficarem douradas.",
+        "Deixar arrefecer numa grelha antes de servir."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani puri, bolinhas estaladiças com água especiada",
+      "steps": [
+        "Misturar a sêmola fina, a farinha, uma pitada de sal e cerca de 90 ml de água morna até obter uma massa firme, amassar 5 minutos e deixar repousar 30 minutos sob um pano húmido.",
+        "Cozer em água o grão-de-bico demolhado na véspera e as batatas, e esmagá-los grosseiramente com um pouco de cominhos e sal.",
+        "Estender a massa muito fina, cortar discos de 5 cm e fritá-los aos poucos em óleo bem quente, pressionando suavemente para incharem. Escorrer em papel absorvente.",
+        "Triturar a hortelã, os coentros, a malagueta, o resto dos cominhos, a pasta de tamarindo, o açúcar, o sumo das limas e 1 litro de água gelada, e temperar com sal.",
+        "Na hora de comer, furar cada puri com o polegar, rechear com batata e grão, encher com a água especiada e comer de uma só vez."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona, torrão macio espanhol de amêndoa",
+      "steps": [
+        "Torrar as amêndoas peladas 10 minutos no forno a 170 °C até ficarem douradas e deixar arrefecer.",
+        "Triturá-las durante bastante tempo até obter uma pasta oleosa e quase lisa.",
+        "Aquecer o mel e o açúcar num tacho até 140 °C, mexendo. Bater a clara em castelo firme e verter a calda em fio sem parar de bater.",
+        "Juntar a pasta de amêndoa, a canela e a raspa de limão e mexer sem parar 10 minutos em lume muito brando, até a massa ficar homogénea e descolar das paredes.",
+        "Verter numa forma retangular forrada com papel vegetal, tapar, prensar com um peso e deixar repousar 24 horas antes de cortar em fatias."
+      ]
     }
   },
   "ingredients": {

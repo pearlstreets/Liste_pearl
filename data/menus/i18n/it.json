@@ -7312,6 +7312,143 @@
         "Aggiungere lo zucchero, l'aceto balsamico, il vino rosso, il timo e il pepe e lasciar cuocere 30 minuti a fuoco dolce fino a ottenere una consistenza densa e lucida.",
         "Versarla bollente in vasetti sterilizzati, chiudere e capovolgere fino al raffreddamento; servire con foie gras, paté o formaggi e conservare 3 settimane in frigorifero dopo l'apertura."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Cordon bleu fatto in casa di tacchino, prosciutto ed emmental",
+      "steps": [
+        "Battere le 4 fettine tra due fogli di carta forno fino a 5 mm di spessore, poi salare e pepare.",
+        "Disporre su metà di ogni fettina una fetta di prosciutto cotto piegata e 30 g di emmental a fette, ripiegare l'altra metà e premere bene i bordi.",
+        "Passare ogni cordon bleu nella farina, poi nelle uova sbattute e infine nel pangrattato, premendo per sigillare i bordi.",
+        "Cuocere 6 minuti per lato a fuoco medio nell'olio e nel burro, finché la panatura è dorata e il formaggio fuso, poi servire con insalata o fagiolini."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Gardiane di manzo alla camarghese con olive nere e riso",
+      "steps": [
+        "Tagliare il manzo a grossi cubi e metterlo in una ciotola con le cipolle affettate, l'aglio schiacciato, il timo, l'alloro e il vino rosso, coprire e marinare 12 ore in frigorifero.",
+        "Scolare la carne tenendo la marinata, asciugarla e rosolarla con la pancetta nell'olio d'oliva in una casseruola, spolverizzare di farina e mescolare 1 minuto.",
+        "Versare la marinata con gli aromi, salare, pepare, portare a bollore, poi coprire e cuocere 2 ore e 30 a fuoco dolcissimo.",
+        "Aggiungere le olive nere 20 minuti prima della fine e servire la gardiane con riso lessato."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Bourride di rana pescatrice alla maniera di Sète con aïoli",
+      "steps": [
+        "Tagliare la rana pescatrice a tranci. Rosolare 5 minuti in 2 cucchiai d'olio il porro, le carote, il finocchio e la cipolla affettati, poi versare il vino bianco, il fumetto e 500 ml d'acqua con l'alloro e il timo.",
+        "Portare a fremito, aggiungere il pesce, salare, pepare e cuocere in camicia 12 minuti a fuoco basso senza bollire.",
+        "Nel frattempo, pestare l'aglio con un pizzico di sale, aggiungere i tuorli e montare l'aïoli versando l'olio rimasto a filo.",
+        "Togliere pesce e verdure e tenerli al caldo. Fuori dal fuoco, versare a poco a poco 500 ml di brodo caldo su metà dell'aïoli sbattendo, poi addensare a fuoco dolcissimo 3 minuti senza bollire.",
+        "Tostare il pane, disporlo nei piatti, adagiarvi pesce e verdure, nappare con la salsa e servire con l'aïoli rimasto."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Crostata al lime",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Foderare uno stampo con la pasta frolla, bucherellare il fondo, coprire con carta forno e legumi secchi e cuocere in bianco 20 minuti, poi lasciar raffreddare.",
+        "Grattugiare finemente la scorza di 2 lime e spremere tutti e 5 i lime per ottenere circa 120 ml di succo.",
+        "In un pentolino sbattere le uova, lo zucchero, il succo e la scorza, poi cuocere a fuoco dolce mescolando sempre con la frusta per circa 7 minuti, finché la crema si addensa. Fuori dal fuoco incorporare il burro a pezzetti.",
+        "Versare la crema sul guscio di frolla e lasciar rassodare 2 ore in frigorifero prima di servire."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Tielle di Sète, torta salata di polpo al pomodoro",
+      "steps": [
+        "Mescolare la farina, il lievito, il sale, 4 cucchiai d'olio d'oliva e 200 ml di acqua tiepida, impastare 5 minuti e lasciar lievitare 1 ora coperto con un canovaccio.",
+        "Tagliare il polpo a pezzetti. Soffriggere la cipolla e l'aglio tritati nell'olio rimasto, aggiungere il polpo, la passata, il concentrato, il peperoncino e l'alloro, e cuocere coperto 40 minuti finché il sugo è denso. Pepare.",
+        "Preriscaldare il forno a 180 °C. Stendere due terzi della pasta in uno stampo unto, farcire con il ripieno raffreddato, coprire con il resto della pasta e sigillare i bordi pizzicandoli.",
+        "Spennellare con uovo sbattuto, bucherellare la superficie e cuocere 45 minuti finché è ben dorata. Servire tiepida o fredda."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Panisses marsigliesi di farina di ceci",
+      "steps": [
+        "Portare a bollore 1 litro d'acqua con il sale e l'olio d'oliva, versare a pioggia la farina di ceci sbattendo, poi cuocere 10 minuti a fuoco dolce mescolando continuamente con un cucchiaio di legno.",
+        "Versare l'impasto denso in una teglia unta per 2 cm di spessore, livellare e lasciar raffreddare 2 ore finché è sodo.",
+        "Sformare e tagliare a bastoncini, poi friggerli in più riprese 5 minuti nell'olio caldo finché sono dorati e croccanti.",
+        "Scolare su carta assorbente, salare, pepare e servire subito."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Pâté en croûte fatto in casa con maiale, vitello e pistacchi",
+      "steps": [
+        "Sabbiare la farina, 1 cucchiaino di sale e il burro a pezzetti con la punta delle dita, aggiungere un uovo e 60 ml di acqua fredda, formare una palla e lasciarla riposare 1 ora in frigorifero.",
+        "Tritare grossolanamente la coppa di maiale e il vitello, tagliare a dadini i fegatini di pollo e mescolare con il cognac, i pistacchi, la noce moscata, il resto del sale e il pepe.",
+        "Foderare uno stampo da plumcake con due terzi della pasta lasciandola sbordare, pressare il ripieno, coprire con il resto della pasta, sigillare i bordi e praticare due camini al centro.",
+        "Spennellare con uovo sbattuto e cuocere 1 ora e 30 a 190 °C, coprendo con alluminio se la superficie scurisce troppo.",
+        "Ammollare la gelatina, scioglierla in 250 ml di brodo caldo, versare il brodo tiepido dai camini e lasciar raffreddare e rassodare 12 ore in frigorifero prima di affettare."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Galette completa di grano saraceno con prosciutto, uovo e formaggio",
+      "steps": [
+        "Mescolare la farina di grano saraceno, il sale, un uovo e 550 ml d'acqua fredda aggiunta poco alla volta, sbattere fino a ottenere una pastella liscia e lasciarla riposare 1 ora.",
+        "Scaldare una padella grande imburrata, versare un mestolo di pastella, stenderla sottile e cuocere 2 minuti finché i bordi si staccano.",
+        "Senza girare la galette, distribuire 40 g di emmental grattugiato e una fetta di prosciutto cotto, rompere un uovo al centro e cuocere coperto 2 minuti finché l'albume è rappreso.",
+        "Ripiegare i bordi verso il centro formando un quadrato e lasciando visibile il tuorlo, pepare e servire subito. Ripetere per le altre 3 galette."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Babà al rum",
+      "steps": [
+        "Sciogliere il lievito nel latte tiepido, poi impastare con la farina, 20 g di zucchero, il sale e le uova per 5 minuti, incorporare il burro fuso tiepido e lasciar lievitare 1 ora in uno stampo a ciambella imburrato.",
+        "Cuocere 25 minuti a 180 °C finché è ben dorato, poi sformarlo su una gratella.",
+        "Far bollire 600 ml d'acqua con il resto dello zucchero e la scorza del limone per 5 minuti, lasciar intiepidire e aggiungere il rum.",
+        "Bagnare lentamente il babà ancora tiepido con lo sciroppo più volte finché è ben imbevuto, poi servire fresco."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Caffè turco al cardamomo",
+      "steps": [
+        "Versare 280 ml d'acqua fredda in un cezve o in un pentolino, aggiungere il caffè macinato finissimo, lo zucchero e il cardamomo e mescolare una sola volta.",
+        "Scaldare a fuoco dolce senza mescolare per circa 3 minuti, finché sale una schiuma densa. Togliere dal fuoco appena prima del bollore.",
+        "Distribuire prima un po' di schiuma in 4 tazzine, poi versare piano il caffè e lasciar riposare 1 minuto perché il fondo si depositi."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Limonata fatta in casa allo zenzero e miele",
+      "steps": [
+        "Sbucciare e grattugiare lo zenzero, metterlo in 300 ml d'acqua bollente con il miele e lasciare in infusione 10 minuti.",
+        "Filtrare l'infuso e mescolarlo con il succo dei limoni spremuti e 700 ml d'acqua fredda.",
+        "Mettere in frigorifero e servire ben fredda con fettine di limone."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Cioccolata viennese con panna montata",
+      "steps": [
+        "Montare la panna ben fredda con lo zucchero a velo fino a ottenere una chantilly soda e tenerla al fresco.",
+        "Scaldare il latte senza farlo bollire, aggiungere il cioccolato tritato e sbattere 5 minuti a fuoco dolce finché è liscio e spumoso.",
+        "Versare in 4 tazze grandi, coprire con una cupola di panna montata, spolverizzare di cacao e servire subito."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, biscotti triangolari ai semi di papavero",
+      "steps": [
+        "Sfregare con la punta delle dita la farina, il lievito, 100 g di zucchero e il burro freddo a cubetti, aggiungere l'uovo e la vaniglia, formare una palla e metterla in frigorifero 30 minuti.",
+        "Macinare grossolanamente i semi di papavero e cuocerli 10 minuti a fuoco dolce con il latte, il miele e il resto dello zucchero mescolando, poi aggiungere la scorza del limone e lasciar raffreddare.",
+        "Preriscaldare il forno a 180 °C. Stendere la pasta a 4 mm, ritagliare dischi di 8 cm, mettere un cucchiaino di ripieno al centro e sollevare tre bordi pizzicando gli angoli per formare un triangolo.",
+        "Cuocere 15 minuti su una teglia con carta da forno finché i bordi sono dorati.",
+        "Lasciar raffreddare su una gratella prima di servire."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani puri, palline croccanti con acqua speziata",
+      "steps": [
+        "Mescolare la semola fine, la farina, un pizzico di sale e circa 90 ml d'acqua tiepida fino a ottenere un impasto sodo, lavorarlo 5 minuti e lasciarlo riposare 30 minuti sotto un panno umido.",
+        "Lessare i ceci messi in ammollo il giorno prima e le patate, poi schiacciarli grossolanamente con un po' di cumino e sale.",
+        "Stendere la pasta molto sottile, ritagliare dischi di 5 cm e friggerli pochi alla volta nell'olio ben caldo, premendo delicatamente perché si gonfino. Scolarli su carta assorbente.",
+        "Frullare la menta, il coriandolo, il peperoncino, il resto del cumino, la pasta di tamarindo, lo zucchero, il succo dei lime e 1 litro d'acqua gelata, poi salare.",
+        "Al momento di mangiare, bucare ogni puri con il pollice, farcirlo di patate e ceci, riempirlo d'acqua speziata e mangiarlo in un solo boccone."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona, torrone morbido spagnolo alle mandorle",
+      "steps": [
+        "Tostare le mandorle pelate 10 minuti in forno a 170 °C finché sono dorate, poi lasciarle raffreddare.",
+        "Frullarle a lungo fino a ottenere una pasta oleosa e quasi liscia.",
+        "Scaldare il miele e lo zucchero in un pentolino fino a 140 °C mescolando. Montare l'albume a neve ferma e versarvi lo sciroppo a filo continuando a sbattere.",
+        "Aggiungere la pasta di mandorle, la cannella e la scorza di limone, poi mescolare senza sosta 10 minuti a fuoco dolcissimo finché il composto è omogeneo e si stacca dalle pareti.",
+        "Versare in uno stampo rettangolare foderato di carta da forno, coprire, pressare con un peso e lasciar riposare 24 ore prima di tagliare a fette."
+      ]
     }
   },
   "ingredients": {

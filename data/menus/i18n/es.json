@@ -7312,6 +7312,143 @@
         "Añadir el azúcar, el vinagre balsámico, el vino tinto, el tomillo y la pimienta, y confitar 30 minutos a fuego suave hasta obtener una textura espesa y brillante.",
         "Verterla hirviendo en tarros esterilizados, cerrar y dar la vuelta hasta que se enfríen; servir con foie gras, paté o queso, y conservar 3 semanas en la nevera una vez abierta."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Cordon bleu casero de pavo, jamón y emmental",
+      "steps": [
+        "Aplanar los 4 filetes entre dos hojas de papel de horno hasta 5 mm de grosor, luego salpimentar.",
+        "Colocar sobre una mitad de cada filete una loncha de jamón doblada y 30 g de emmental en lonchas, doblar la otra mitad encima y presionar bien los bordes.",
+        "Pasar cada cordon bleu por harina, luego por huevo batido y después por pan rallado, presionando para sellar los bordes.",
+        "Freír 6 minutos por lado a fuego medio en el aceite y la mantequilla, hasta que el rebozado esté dorado y el queso fundido, y servir con ensalada o judías verdes."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Gardiane de ternera a la camarguesa con aceitunas negras y arroz",
+      "steps": [
+        "Cortar la ternera en dados grandes y ponerla en un bol con la cebolla en tiras, el ajo machacado, el tomillo, el laurel y el vino tinto, tapar y marinar 12 horas en la nevera.",
+        "Escurrir la carne reservando la marinada, secarla y dorarla con los lardones en el aceite de oliva en una cazuela, espolvorear con harina y remover 1 minuto.",
+        "Verter la marinada con sus aromáticos, salpimentar, llevar a ebullición, luego tapar y guisar 2 h 30 a fuego muy suave.",
+        "Añadir las aceitunas negras 20 minutos antes del final y servir la gardiane con arroz blanco."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Bourride de rape al estilo de Sète con alioli",
+      "steps": [
+        "Cortar el rape en trozos. Sofreír 5 minutos en 2 cucharadas de aceite de oliva el puerro, las zanahorias, el hinojo y la cebolla en tiras, luego verter el vino blanco, el fumet y 500 ml de agua con el laurel y el tomillo.",
+        "Llevar a un hervor suave, añadir el rape, salpimentar y escalfar 12 minutos a fuego bajo sin que hierva.",
+        "Mientras tanto, majar el ajo con una pizca de sal, añadir las yemas y montar el alioli vertiendo el resto del aceite en hilo.",
+        "Retirar el pescado y las verduras y mantenerlos calientes. Fuera del fuego, añadir poco a poco 500 ml de caldo caliente a la mitad del alioli batiendo, y espesar a fuego muy suave 3 minutos sin hervir.",
+        "Tostar el pan, ponerlo en los platos, colocar encima el pescado y las verduras, napar con la salsa y servir con el resto del alioli."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Tarta de lima",
+      "steps": [
+        "Precalentar el horno a 180 °C. Forrar un molde con la masa sablée, pinchar el fondo, cubrir con papel de horno y legumbres secas y hornear en blanco 20 minutos, luego dejar enfriar.",
+        "Rallar finamente la piel de 2 limas y exprimir las 5 limas para obtener unos 120 ml de zumo.",
+        "En un cazo, batir los huevos, el azúcar, el zumo y la ralladura, y cocer a fuego suave sin dejar de batir unos 7 minutos, hasta que la crema espese. Fuera del fuego, incorporar la mantequilla en trozos.",
+        "Verter la crema sobre la base y dejar cuajar 2 horas en la nevera antes de servir."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Tielle de Sète, empanada de pulpo y tomate",
+      "steps": [
+        "Mezclar la harina, la levadura, la sal, 4 cucharadas de aceite de oliva y 200 ml de agua tibia, amasar 5 minutos y dejar levar 1 hora tapada con un paño.",
+        "Cortar el pulpo en trozos pequeños. Sofreír la cebolla y el ajo picados en el resto del aceite, añadir el pulpo, el tomate triturado, el concentrado, la guindilla y el laurel, y guisar tapado 40 minutos hasta que la salsa espese. Pimentar.",
+        "Precalentar el horno a 180 °C. Estirar dos tercios de la masa en un molde aceitado, rellenar con el sofrito frío, cubrir con el resto de la masa y pellizcar los bordes para sellarlos.",
+        "Pintar con huevo batido, pinchar la superficie y hornear 45 minutos hasta que esté bien dorada. Servir tibia o fría."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Panisses de Marsella con harina de garbanzo",
+      "steps": [
+        "Llevar a ebullición 1 litro de agua con la sal y el aceite de oliva, echar la harina de garbanzo en lluvia batiendo y cocer 10 minutos a fuego suave removiendo sin parar con una cuchara de madera.",
+        "Verter la masa espesa en una fuente aceitada con 2 cm de grosor, alisar y dejar enfriar 2 horas hasta que esté firme.",
+        "Desmoldar y cortar en bastones, luego freírlos por tandas 5 minutos en el aceite caliente hasta que estén dorados y crujientes.",
+        "Escurrir sobre papel absorbente, salpimentar y servir enseguida."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Pâté en croûte casero de cerdo, ternera y pistachos",
+      "steps": [
+        "Arenar la harina, 1 cucharadita de sal y la mantequilla en trozos con la punta de los dedos, añadir un huevo y 60 ml de agua fría, formar una bola y dejarla reposar 1 hora en la nevera.",
+        "Picar en trozos gruesos la aguja de cerdo y la ternera, cortar los higaditos de pollo en dados y mezclar con el coñac, los pistachos, la nuez moscada, el resto de la sal y la pimienta.",
+        "Forrar un molde de cake con dos tercios de la masa dejando que sobresalga, apretar el relleno, cubrir con el resto de la masa, sellar los bordes y abrir dos chimeneas en el centro.",
+        "Pintar con huevo batido y hornear 1 h 30 a 190 °C, cubriendo con papel de aluminio si la superficie se dora demasiado.",
+        "Hidratar la gelatina, disolverla en 250 ml de caldo caliente, verter este caldo tibio por las chimeneas y dejar enfriar y cuajar 12 horas en la nevera antes de cortar."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Galette completa de trigo sarraceno con jamón, huevo y queso",
+      "steps": [
+        "Mezclar la harina de trigo sarraceno, la sal, un huevo y 550 ml de agua fría añadida poco a poco, batir hasta obtener una masa lisa y dejarla reposar 1 hora.",
+        "Calentar una sartén grande untada de mantequilla, verter un cucharón de masa, extenderla fina y cocer 2 minutos hasta que los bordes se despeguen.",
+        "Sin darle la vuelta, repartir 40 g de emmental rallado y una loncha de jamón, cascar un huevo en el centro y cocer tapado 2 minutos hasta que la clara cuaje.",
+        "Doblar los bordes hacia el centro formando un cuadrado y dejando la yema a la vista, pimentar y servir enseguida. Repetir con las otras 3 galettes."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Baba al ron",
+      "steps": [
+        "Disolver la levadura en la leche tibia y mezclar con la harina, 20 g de azúcar, la sal y los huevos, amasar 5 minutos, añadir la mantequilla derretida tibia y dejar levar 1 hora en un molde de savarín engrasado.",
+        "Hornear 25 minutos a 180 °C hasta que esté bien dorado y desmoldar sobre una rejilla.",
+        "Hervir 600 ml de agua con el resto del azúcar y la piel del limón durante 5 minutos, dejar templar y añadir el ron.",
+        "Regar lentamente el baba aún tibio con el almíbar varias veces hasta que esté bien empapado y servir frío."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Café turco con cardamomo",
+      "steps": [
+        "Verter 280 ml de agua fría en un cezve o un cazo pequeño, añadir el café molido muy fino, el azúcar y el cardamomo, y remover una sola vez.",
+        "Calentar a fuego suave sin remover unos 3 minutos, hasta que suba una espuma espesa. Retirar del fuego justo antes de que hierva.",
+        "Repartir primero un poco de espuma en 4 tazas pequeñas, luego verter el café suavemente y dejar reposar 1 minuto para que el poso baje al fondo."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Limonada casera de jengibre y miel",
+      "steps": [
+        "Pelar y rallar el jengibre, ponerlo en 300 ml de agua hirviendo con la miel y dejar infusionar 10 minutos.",
+        "Colar la infusión y mezclarla con el zumo de los limones exprimidos y 700 ml de agua fría.",
+        "Refrigerar y servir muy fría con rodajas de limón."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Chocolate vienés con nata montada",
+      "steps": [
+        "Montar la nata bien fría con el azúcar glas hasta que esté firme y guardarla en frío.",
+        "Calentar la leche sin que hierva, añadir el chocolate picado y batir 5 minutos a fuego suave hasta que esté liso y espumoso.",
+        "Verter en 4 tazas grandes, cubrir con una cúpula de nata montada, espolvorear con cacao y servir enseguida."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, galletas triangulares de amapola",
+      "steps": [
+        "Mezclar con la punta de los dedos la harina, la levadura, 100 g de azúcar y la mantequilla fría en dados, añadir el huevo y la vainilla, formar una bola y refrigerar 30 minutos.",
+        "Moler en grueso las semillas de amapola y cocerlas 10 minutos a fuego suave con la leche, la miel y el resto del azúcar removiendo, añadir la ralladura del limón y dejar enfriar.",
+        "Precalentar el horno a 180 °C. Estirar la masa a 4 mm, cortar discos de 8 cm, poner una cucharadita de relleno en el centro y levantar tres bordes pellizcando las esquinas para formar un triángulo.",
+        "Hornear 15 minutos en una bandeja con papel de horno hasta que los bordes estén dorados.",
+        "Dejar enfriar sobre una rejilla antes de servir."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani puri, bolitas crujientes con agua especiada",
+      "steps": [
+        "Mezclar la sémola fina, la harina, una pizca de sal y unos 90 ml de agua tibia hasta obtener una masa firme, amasar 5 minutos y dejar reposar 30 minutos bajo un paño húmedo.",
+        "Cocer en agua los garbanzos remojados la víspera y las patatas, y aplastarlos en grueso con un poco de comino y sal.",
+        "Estirar la masa muy fina, cortar discos de 5 cm y freírlos por tandas en aceite muy caliente, presionando suavemente para que se inflen. Escurrir sobre papel absorbente.",
+        "Triturar la menta, el cilantro, la guindilla, el resto del comino, la pasta de tamarindo, el azúcar, el zumo de las limas y 1 litro de agua muy fría, y salar.",
+        "Al comer, hacer un agujero en cada puri con el pulgar, rellenarlo de patata y garbanzos, llenarlo de agua especiada y comerlo de un bocado."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona",
+      "steps": [
+        "Tostar las almendras peladas 10 minutos en el horno a 170 °C hasta que estén doradas y dejarlas enfriar.",
+        "Triturarlas largo rato hasta obtener una pasta aceitosa y casi lisa.",
+        "Calentar la miel y el azúcar en un cazo hasta 140 °C removiendo. Montar la clara a punto de nieve firme y verter el almíbar en hilo sin dejar de batir.",
+        "Añadir la pasta de almendra, la canela y la ralladura de limón, y remover sin parar 10 minutos a fuego muy suave hasta que la masa sea homogénea y se despegue de las paredes.",
+        "Verter en un molde rectangular forrado con papel de horno, tapar, prensar con un peso y dejar reposar 24 horas antes de cortar en porciones."
+      ]
     }
   },
   "ingredients": {

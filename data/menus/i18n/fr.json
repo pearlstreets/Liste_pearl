@@ -7312,6 +7312,143 @@
         "Ajouter le sucre, le vinaigre balsamique, le vin rouge, le thym et le poivre, et laisser confire 30 minutes à feu doux jusqu'à obtenir une texture épaisse et brillante.",
         "Verser bouillant dans des pots stérilisés, fermer et retourner jusqu'à refroidissement ; servir avec un foie gras, un pâté ou un fromage, et garder 3 semaines au réfrigérateur après ouverture."
       ]
+    },
+    "cordon-bleu-maison": {
+      "title": "Cordons bleus maison à la dinde, jambon et emmental",
+      "steps": [
+        "Aplatir les 4 escalopes entre deux feuilles de papier cuisson jusqu'à 5 mm d'épaisseur, puis saler et poivrer.",
+        "Poser sur une moitié de chaque escalope une tranche de jambon pliée et 30 g d'emmental en tranches, replier l'autre moitié et bien presser les bords.",
+        "Passer chaque cordon bleu dans la farine, puis dans les œufs battus, puis dans la chapelure, en appuyant pour sceller les bords.",
+        "Cuire 6 minutes par face à feu moyen dans l'huile et le beurre, jusqu'à ce que la panure soit dorée et le fromage fondu, puis servir avec une salade ou des haricots verts."
+      ]
+    },
+    "gardiane-de-boeuf-camarguaise": {
+      "title": "Gardiane de bœuf à la camarguaise, olives noires et riz",
+      "steps": [
+        "Couper le bœuf en gros cubes, le mettre dans un saladier avec les oignons émincés, l'ail écrasé, le thym, le laurier et le vin rouge, couvrir et laisser mariner 12 heures au frais.",
+        "Égoutter la viande en gardant la marinade, la sécher, puis la dorer avec les lardons dans l'huile d'olive en cocotte, saupoudrer de farine et remuer 1 minute.",
+        "Verser la marinade avec ses aromates, saler, poivrer, porter à ébullition, puis couvrir et laisser mijoter 2 h 30 à feu très doux.",
+        "Ajouter les olives noires 20 minutes avant la fin, puis servir la gardiane avec le riz cuit à l'eau."
+      ]
+    },
+    "bourride-setoise": {
+      "title": "Bourride sétoise de lotte à l'aïoli",
+      "steps": [
+        "Couper la lotte en tronçons. Faire revenir 5 minutes dans 2 cuillères d'huile d'olive le poireau, les carottes, le fenouil et l'oignon émincés, puis verser le vin blanc, le fumet et 500 ml d'eau avec le laurier et le thym.",
+        "Porter à frémissement, ajouter la lotte, saler, poivrer et pocher 12 minutes à petit feu sans faire bouillir.",
+        "Pendant ce temps, piler l'ail avec une pincée de sel, ajouter les jaunes d'œufs et monter l'aïoli en versant le reste de l'huile en filet.",
+        "Retirer le poisson et les légumes et les garder au chaud. Hors du feu, verser peu à peu 500 ml de bouillon chaud sur la moitié de l'aïoli en fouettant, puis épaissir à feu très doux 3 minutes sans bouillir.",
+        "Griller le pain, le disposer dans les assiettes, poser dessus le poisson et les légumes, napper de sauce et servir avec le reste de l'aïoli."
+      ]
+    },
+    "tarte-au-citron-vert": {
+      "title": "Tarte au citron vert",
+      "steps": [
+        "Préchauffer le four à 180 °C. Foncer un moule avec la pâte sablée, piquer le fond, couvrir de papier cuisson et de légumes secs et cuire à blanc 20 minutes, puis laisser refroidir.",
+        "Râper finement le zeste de 2 citrons verts et presser les 5 citrons pour obtenir environ 120 ml de jus.",
+        "Dans une casserole, fouetter les œufs, le sucre, le jus et le zeste, puis cuire à feu doux sans cesser de fouetter environ 7 minutes, jusqu'à ce que la crème épaississe. Hors du feu, incorporer le beurre en morceaux.",
+        "Verser la crème sur le fond de tarte et laisser prendre 2 heures au réfrigérateur avant de servir."
+      ]
+    },
+    "tielle-setoise": {
+      "title": "Tielle sétoise au poulpe et à la tomate",
+      "steps": [
+        "Mélanger la farine, la levure, le sel, 4 cuillères d'huile d'olive et 200 ml d'eau tiède, pétrir 5 minutes et laisser lever 1 heure sous un linge.",
+        "Couper le poulpe en petits morceaux. Faire revenir l'oignon et l'ail hachés dans le reste de l'huile, ajouter le poulpe, le coulis, le concentré, le piment et le laurier, puis laisser mijoter 40 minutes à couvert, jusqu'à ce que la sauce soit épaisse. Poivrer.",
+        "Préchauffer le four à 180 °C. Étaler les deux tiers de la pâte dans un moule huilé, garnir de la farce refroidie, couvrir avec le reste de la pâte et souder les bords en les pinçant.",
+        "Badigeonner d'œuf battu, piquer le dessus et cuire 45 minutes, jusqu'à ce que la tielle soit bien dorée. Servir tiède ou froide."
+      ]
+    },
+    "panisses-marseillaises": {
+      "title": "Panisses marseillaises à la farine de pois chiches",
+      "steps": [
+        "Porter 1 litre d'eau à ébullition avec le sel et l'huile d'olive, verser la farine de pois chiches en pluie en fouettant, puis cuire 10 minutes à feu doux en remuant sans cesse avec une cuillère en bois.",
+        "Verser la pâte épaisse dans un plat huilé sur 2 cm d'épaisseur, lisser et laisser refroidir 2 heures jusqu'à ce qu'elle soit ferme.",
+        "Démouler et couper en bâtonnets, puis les faire frire en plusieurs fois 5 minutes dans l'huile chaude, jusqu'à ce qu'ils soient dorés et croustillants.",
+        "Égoutter sur du papier absorbant, saler, poivrer et servir aussitôt."
+      ]
+    },
+    "pate-en-croute-maison": {
+      "title": "Pâté en croûte maison au porc, veau et pistaches",
+      "steps": [
+        "Mélanger la farine, 1 cuillère de sel et le beurre en morceaux du bout des doigts, ajouter un œuf et 60 ml d'eau froide, former une boule et la laisser reposer 1 heure au frais.",
+        "Hacher grossièrement l'échine et le veau, couper les foies de volaille en dés, puis mélanger avec le cognac, les pistaches, la muscade, le reste du sel et le poivre.",
+        "Foncer un moule à cake avec les deux tiers de la pâte en laissant dépasser les bords, tasser la farce, couvrir avec le reste de la pâte, souder les bords et percer deux cheminées au centre.",
+        "Dorer à l'œuf battu et cuire 1 h 30 à 190 °C, en couvrant d'aluminium si le dessus colore trop.",
+        "Faire tremper la gélatine, la dissoudre dans 250 ml de bouillon chaud, verser ce bouillon tiède par les cheminées, puis laisser refroidir et prendre 12 heures au réfrigérateur avant de trancher."
+      ]
+    },
+    "galette-complete-sarrasin": {
+      "title": "Galette complète au sarrasin, jambon, œuf et fromage",
+      "steps": [
+        "Mélanger la farine de sarrasin, le sel, un œuf et 550 ml d'eau froide versée peu à peu, fouetter jusqu'à obtenir une pâte lisse et la laisser reposer 1 heure.",
+        "Chauffer une grande poêle beurrée, verser une louche de pâte, l'étaler finement et cuire 2 minutes jusqu'à ce que les bords se détachent.",
+        "Sans retourner la galette, répartir 40 g d'emmental râpé et une tranche de jambon, casser un œuf au centre et cuire 2 minutes à couvert, jusqu'à ce que le blanc soit pris.",
+        "Replier les bords vers le centre pour former un carré en laissant le jaune visible, poivrer et servir aussitôt. Recommencer pour les 3 autres galettes."
+      ]
+    },
+    "baba-au-rhum": {
+      "title": "Baba au rhum",
+      "steps": [
+        "Délayer la levure dans le lait tiède, puis mélanger avec la farine, 20 g de sucre, le sel et les œufs, pétrir 5 minutes, ajouter le beurre fondu tiède et laisser lever 1 heure dans un moule à savarin beurré.",
+        "Cuire 25 minutes à 180 °C, jusqu'à ce que le baba soit bien doré, puis le démouler sur une grille.",
+        "Porter à ébullition 600 ml d'eau avec le reste du sucre et le zeste du citron pendant 5 minutes, laisser tiédir et ajouter le rhum.",
+        "Arroser lentement le baba encore tiède avec le sirop, plusieurs fois, jusqu'à ce qu'il soit bien imbibé, puis servir frais."
+      ]
+    },
+    "cafe-turc": {
+      "title": "Café turc à la cardamome",
+      "steps": [
+        "Verser 280 ml d'eau froide dans un cezve ou une petite casserole, ajouter le café moulu très fin, le sucre et la cardamome, et mélanger une seule fois.",
+        "Chauffer à feu doux sans remuer environ 3 minutes, jusqu'à ce qu'une mousse épaisse monte. Retirer du feu juste avant l'ébullition.",
+        "Répartir d'abord un peu de mousse dans 4 petites tasses, puis verser doucement le café et laisser reposer 1 minute pour que le marc tombe au fond avant de boire."
+      ]
+    },
+    "citronnade-au-gingembre": {
+      "title": "Citronnade maison au gingembre et au miel",
+      "steps": [
+        "Éplucher et râper le gingembre, le mettre dans 300 ml d'eau bouillante avec le miel et laisser infuser 10 minutes.",
+        "Filtrer l'infusion et la mélanger au jus des citrons pressés et à 700 ml d'eau froide.",
+        "Réserver au frais et servir bien glacé avec des rondelles de citron."
+      ]
+    },
+    "chocolat-viennois": {
+      "title": "Chocolat viennois à la crème fouettée",
+      "steps": [
+        "Fouetter la crème bien froide avec le sucre glace en chantilly ferme et la garder au frais.",
+        "Chauffer le lait sans le faire bouillir, ajouter le chocolat haché et fouetter 5 minutes à feu doux, jusqu'à ce que le chocolat soit lisse et mousseux.",
+        "Verser dans 4 grandes tasses, couvrir d'un dôme de crème fouettée, saupoudrer de cacao et servir aussitôt."
+      ]
+    },
+    "hamantaschen-au-pavot": {
+      "title": "Hamantaschen, biscuits triangulaires au pavot",
+      "steps": [
+        "Mélanger la farine, la levure, 100 g de sucre et le beurre froid en dés du bout des doigts, ajouter l'œuf et la vanille, former une boule et la réserver 30 minutes au frais.",
+        "Moudre grossièrement les graines de pavot, les cuire 10 minutes à feu doux avec le lait, le miel et le reste du sucre en remuant, puis ajouter le zeste du citron et laisser refroidir.",
+        "Préchauffer le four à 180 °C. Étaler la pâte sur 4 mm, découper des disques de 8 cm, déposer une cuillère à café de garniture au centre et relever trois bords en pinçant les coins pour former un triangle.",
+        "Cuire 15 minutes sur une plaque couverte de papier cuisson, jusqu'à ce que les bords soient blonds.",
+        "Laisser refroidir sur une grille avant de servir."
+      ]
+    },
+    "pani-puri": {
+      "title": "Pani puri, petites boules croustillantes à l'eau épicée",
+      "steps": [
+        "Mélanger la semoule fine, la farine, une pincée de sel et environ 90 ml d'eau tiède pour obtenir une pâte ferme, la pétrir 5 minutes et la laisser reposer 30 minutes sous un linge humide.",
+        "Cuire les pois chiches trempés la veille et les pommes de terre à l'eau, puis les écraser grossièrement avec un peu de cumin et de sel.",
+        "Étaler la pâte très finement, découper des disques de 5 cm et les frire par petites quantités dans l'huile bien chaude, en les pressant doucement pour qu'ils gonflent. Égoutter sur du papier absorbant.",
+        "Mixer la menthe, la coriandre, le piment, le reste du cumin, la pâte de tamarin, le sucre, le jus des citrons verts et 1 litre d'eau très froide, puis saler.",
+        "Au moment de manger, percer chaque puri d'un trou avec le pouce, le garnir de pomme de terre et de pois chiches, le remplir d'eau épicée et le croquer d'une seule bouchée."
+      ]
+    },
+    "turron-de-jijona": {
+      "title": "Turrón de Jijona, nougat tendre espagnol aux amandes",
+      "steps": [
+        "Torréfier les amandes mondées 10 minutes au four à 170 °C, jusqu'à ce qu'elles soient blondes, puis les laisser refroidir.",
+        "Les mixer longuement jusqu'à obtenir une pâte grasse et presque lisse.",
+        "Chauffer le miel et le sucre dans une casserole jusqu'à 140 °C, en remuant. Monter le blanc d'œuf en neige ferme et y verser le sirop en filet en fouettant.",
+        "Ajouter la pâte d'amandes, la cannelle et le zeste du citron, puis remuer sans arrêt 10 minutes à feu très doux, jusqu'à ce que la pâte soit homogène et se détache des parois.",
+        "Verser dans un moule rectangulaire chemisé de papier cuisson, couvrir, presser avec un poids et laisser reposer 24 heures avant de découper en tranches."
+      ]
     }
   },
   "ingredients": {
