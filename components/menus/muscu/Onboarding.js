@@ -176,12 +176,13 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     marginBottom: ESPACE.s,
   },
+  // Ombre nette et régulière autour de la carte non choisie (14/12).
   choiceShadow: {
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    shadowColor: '#141610',
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
   choiceShadowOn: {
     shadowColor: A.greenDark,
@@ -193,8 +194,8 @@ const s = creerStyles(() => ({
   // flex 1 : la couleur du choix remplit toute la carte quand sa voisine de rangée est plus haute.
   // Cartes de choix (14/12) : la bordure est prise sur la marge intérieure, la carte garde sa taille.
   choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden' },
-  // Non choisie : fond gris très clair bordé 1 px (sombre : gris foncé bordé).
-  choiceClipOff: { backgroundColor: selonMode('#F6F7F3', '#202226'), borderWidth: 1, borderColor: selonMode('#E2E4DC', '#34373C') },
+  // Non choisie : fond blanc (carte), fin contour 1 px.
+  choiceClipOff: { backgroundColor: MARCHE.card, borderWidth: 1, borderColor: selonMode('#E9EAE5', MARCHE.border) },
   // Choisie : fond vert citron gardé + bordure 2 px noire.
   choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 2, borderColor: '#141610' },
   choiceAppui: { transform: [{ scale: 0.98 }] },

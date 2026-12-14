@@ -139,13 +139,14 @@ test('démarrage Muscu : carte cochée bordée de noir, coche vert citron sur ro
   expect(onb).toMatch(/choiceClipOn: \{ backgroundColor: MARCHE\.accent, borderWidth: 2, borderColor: '#141610' \}/);
   expect(onb).toMatch(/dotOn: \{ backgroundColor: '#141610', borderColor: '#141610' \}/);
   expect(onb).toMatch(/name="checkmark" size=\{14\} color="#DAF25C"/);
-  expect(onb).toMatch(/choiceClipOff: \{ backgroundColor: selonMode\('#F6F7F3', '#202226'\), borderWidth: 1, borderColor: selonMode\('#E2E4DC'/);
+  expect(onb).toMatch(/choiceClipOff: \{ backgroundColor: MARCHE\.card, borderWidth: 1, borderColor: selonMode\('#E9EAE5'/);
+  expect(onb).toMatch(/shadowColor: '#141610',\s*shadowOpacity: 0\.1,\s*shadowRadius: 8,\s*shadowOffset: \{ width: 0, height: 2 \},\s*elevation: 3/);
   expect(onb).toMatch(/color: selonMode\('#5C6058', MARCHE\.muted\)/);
   expect(onb).toMatch(/borderColor: selonMode\('#B8BBB0', MARCHE\.caseVide\)/);
   expect(onb).toMatch(/choiceAppui: \{ transform: \[\{ scale: 0\.98 \}\] \}/);
   const kit = lire('components/menus/muscu/kit.js');
-  expect(kit).toMatch(/backgroundColor: selonMode\('#F1F2EE', MARCHE\.subtle\)/);
-  expect(kit).toMatch(/borderColor: selonMode\('#E2E4DC', MARCHE\.anneau\)/);
+  expect(kit).toMatch(/borderColor: selonMode\('#E9EAE5', MARCHE\.border\)/);
+  expect(kit).toMatch(/roundOmbre: \{ shadowColor: '#141610', shadowOpacity: 0\.1, shadowRadius: 8/);
   expect(kit).toMatch(/roundOn: \{ overflow: 'hidden', backgroundColor: selonMode\('#141610', '#DAF25C'\)/);
   expect(kit).toMatch(/roundTxtOn: \{ color: selonMode\('#DAF25C', '#141610'\) \}/);
 });
