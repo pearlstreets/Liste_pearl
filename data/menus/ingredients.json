@@ -6524,5 +6524,49 @@
    "label": "filet"
   },
   "pantry": false
+ },
+ "chataigne": {
+  "emoji": "🌰",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "grenade": {
+  "emoji": "🍎",
+  "aisle": "fruits-legumes",
+  "pricePerUnit": 1.5,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "fleur-sureau": {
+  "emoji": "🌼",
+  "aisle": "fruits-legumes",
+  "pricePerUnit": 0.3,
+  "pack": {
+   "qty": 20,
+   "unit": "u",
+   "label": "lot de 20"
+  },
+  "pantry": false
+ },
+ "haricot-azuki": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
  }
 }

@@ -87,5 +87,19 @@
   "confiture-de-clementines-maison": { "qty": 1800, "unit": "g" },
   "pain-au-levain-maison": { "qty": 14, "unit": "u", "entier": true },
   "extrait-vanille-maison": { "qty": 200, "unit": "ml", "entier": true },
-  "granola-maison-miel": { "qty": 400, "unit": "g" }
+  "granola-maison-miel": { "qty": 400, "unit": "g" },
+  "chantilly-maison-vanille": { "qty": 2, "unit": "u" },
+  "confiture-de-lait-maison": { "qty": 500, "unit": "g", "entier": true },
+  "sucre-glace-maison": { "qty": 250, "unit": "g" },
+  "creme-de-marrons-maison": { "qty": 800, "unit": "g", "entier": true },
+  "sirop-de-grenadine-maison": { "qty": 400, "unit": "ml" },
+  "sirop-de-fleurs-de-sureau-maison": { "qty": 1500, "unit": "ml", "entier": true },
+  "pate-d-amande-maison": { "qty": 500, "unit": "g" },
+  "pate-d-azuki-maison": { "qty": 600, "unit": "g" },
+  "pate-curry-jaune-maison": { "qty": 250, "unit": "g" },
+  "pate-curry-massaman-maison": { "qty": 250, "unit": "g" },
+  "pate-curry-korma-maison": { "qty": 350, "unit": "g" },
+  "pate-tikka-masala-maison": { "qty": 250, "unit": "g" },
+  "pesto-rosso-maison": { "qty": 250, "unit": "g" },
+  "sauce-worcestershire-maison": { "qty": 300, "unit": "ml", "entier": true }
 }

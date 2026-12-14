@@ -554,5 +554,7 @@
  "graines-pavot": {"ciqual2025":11061},
  "fleurs-hibiscus": null,
  "pate-kadaif": {"ciqual2025":23445},
- "cafe-moulu": {"ciqual2025":18003}
+ "cafe-moulu": {"ciqual2025":18003},
+ "grenade": {"usda":169134},
+ "haricot-azuki": {"usda":173727}
 }

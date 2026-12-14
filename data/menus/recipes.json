@@ -58427,5 +58427,1034 @@
    "2": "repos",
    "3": "feu"
   }
+ },
+ {
+  "id": "chantilly-maison-vanille",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 410,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "creme",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 900
+  },
+  "stepKinds": {
+   "0": "repos"
+  }
+ },
+ {
+  "id": "confiture-de-lait-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 160,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "economique"
+  ],
+  "kcal": 460,
+  "protein": 8,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "bicarbonate",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "1": 8400
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "sucre-glace-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 5,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 250,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "sucre",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 120
+  },
+  "stepKinds": {
+   "1": "repos"
+  }
+ },
+ {
+  "id": "creme-de-marrons-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 560,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "chataigne",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "2": 300,
+   "3": 600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "pate-d-amande-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "batch",
+   "sans-cuisson"
+  ],
+  "kcal": 610,
+  "protein": 13,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "amande-poudre",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "sucre-glace",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "sirop-de-grenadine-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "automne"
+  ],
+  "kcal": 260,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "grenade",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "2": 900
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "sirop-de-fleurs-de-sureau-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "printemps",
+   "ete"
+  ],
+  "kcal": 240,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "fleur-sureau",
+    "qty": 20,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "acide-citrique",
+    "qty": 2,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 86400,
+   "3": 300
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "pate-d-azuki-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 300,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "haricot-azuki",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "2": 4800,
+   "3": 900
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "sauce-worcestershire-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 35,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 85,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "vinaigre-cidre",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "sauce-soja",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "tamarin",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "oignon",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 1200,
+   "2": 3600
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "pesto-rosso-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "batch",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 330,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "tomate-sechee",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "basilic",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "parmesan",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "pignons-de-pin",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 6,
+    "unit": "cs"
+   }
+  ]
+ },
+ {
+  "id": "pate-curry-jaune-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch",
+   "economique"
+  ],
+  "kcal": 170,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "piment-frais",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "citronnelle",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "echalote",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "curcuma",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "curry",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 120
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "pate-curry-massaman-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 170,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "piments-sees",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "echalote",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 5,
+    "unit": "u"
+   },
+   {
+    "key": "citronnelle",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cardamome",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "1": 600
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "pate-curry-korma-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "batch"
+  ],
+  "kcal": 245,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 7,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "amande-poudre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "garam-masala",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "curcuma",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cardamome",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 120,
+   "1": 480
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "pate-tikka-masala-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch",
+   "economique"
+  ],
+  "kcal": 215,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "garam-masala",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cumin",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "curcuma",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 4,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 120,
+   "2": 300
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "chachlik-agneau-oignons",
+  "image": false,
+  "course": "plat",
+  "timeMin": 300,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete"
+  ],
+  "kcal": 520,
+  "protein": 40,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "agneau",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "coriandre",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 14400,
+   "2": 720
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "bubble-tea-the-noir-maison",
+  "image": false,
+  "course": "boisson",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "ete"
+  ],
+  "kcal": 230,
+  "protein": 4,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "perles-tapioca",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "the-noir",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "lait",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 4,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "1": 900,
+   "2": 300
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "2": "repos"
+  }
  }
 ]
