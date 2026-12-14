@@ -4516,6 +4516,649 @@
         "Faire chauffer l'huile, y déposer de petites boules de pâte à l'aide de deux cuillères et les frire 4 minutes en les retournant.",
         "Égoutter les beignets sur du papier absorbant et les servir tièdes."
       ]
+    },
+    "fromage-frais-ail-fines-herbes-maison": {
+      "title": "Fromage frais maison à l'ail et aux fines herbes",
+      "steps": [
+        "Verser le fromage blanc dans un linge propre posé sur une passoire et l'égoutter 12 heures au frais, jusqu'à obtenir une texture épaisse et tartinable.",
+        "Hacher très finement l'ail, la ciboulette et le persil.",
+        "Mélanger le fromage égoutté avec l'ail, les herbes, le sel et le poivre.",
+        "Laisser reposer 2 heures au frais pour que les parfums se développent, puis conserver dans une boîte fermée."
+      ]
+    },
+    "mozzarella-maison-30-minutes": {
+      "title": "Mozzarella maison en 30 minutes",
+      "steps": [
+        "Dissoudre l'acide citrique dans 100 ml d'eau froide, verser dans 2 litres de lait entier froid (pas de lait UHT), puis chauffer doucement jusqu'à 32 °C en remuant.",
+        "Retirer du feu, ajouter la présure diluée dans 50 ml d'eau froide, remuer 30 secondes, couvrir et laisser reposer 20 minutes, jusqu'à ce que le caillé soit ferme.",
+        "Découper le caillé en cubes de 2 cm, le réchauffer à 40 °C en remuant doucement pendant 5 minutes, puis l'égoutter dans une passoire en le pressant légèrement.",
+        "Chauffer de l'eau avec le sel à 80 °C, y plonger le caillé par petites portions et l'étirer à la cuillère ou avec des gants propres jusqu'à obtenir une pâte lisse et brillante.",
+        "Former des boules, les plonger 10 minutes dans de l'eau glacée, puis les conserver au frais dans un peu d'eau salée."
+      ]
+    },
+    "ricotta-maison": {
+      "title": "Ricotta maison",
+      "steps": [
+        "Chauffer le lait, la crème et le sel dans une casserole à fond épais jusqu'à 85 °C, en remuant de temps en temps pour éviter que le lait accroche.",
+        "Retirer du feu, verser le vinaigre, remuer une seule fois doucement et laisser reposer 10 minutes sans toucher : des flocons se forment à la surface.",
+        "Prélever les flocons à l'écumoire et les déposer dans une passoire tapissée d'un linge propre, puis les égoutter 20 minutes selon la fermeté voulue.",
+        "Laisser refroidir, puis conserver au frais dans une boîte fermée."
+      ]
+    },
+    "paneer-maison": {
+      "title": "Paneer maison",
+      "steps": [
+        "Porter le lait entier à frémissement dans une grande casserole, en remuant souvent pour éviter qu'il accroche.",
+        "Retirer du feu, ajouter peu à peu le jus des citrons et remuer doucement jusqu'à ce que le caillé se sépare du petit-lait, qui doit devenir clair.",
+        "Verser dans une passoire garnie d'un linge propre, rincer rapidement à l'eau froide pour enlever l'acidité, puis refermer le linge et presser pour chasser le liquide.",
+        "Presser le paquet sous un poids de 1 à 2 kg pendant 1 heure, puis couper le paneer en cubes."
+      ]
+    },
+    "fromage-blanc-maison": {
+      "title": "Fromage blanc maison",
+      "steps": [
+        "Chauffer le lait entier à 30 °C en remuant, retirer du feu, ajouter le yaourt nature et bien mélanger pour répartir les ferments.",
+        "Ajouter la présure diluée dans une cuillère d'eau froide, remuer doucement 20 secondes et couvrir.",
+        "Laisser prendre 15 heures environ à température ambiante, autour de 22 °C, sans déplacer ni remuer, jusqu'à ce que le caillé soit ferme et se détache des bords.",
+        "Verser le caillé à la louche dans une passoire garnie d'un linge propre et l'égoutter 2 heures au frais, selon la texture souhaitée, puis conserver dans un pot fermé."
+      ]
+    },
+    "poitrine-salee-maison-bacon-lardons": {
+      "title": "Poitrine salée maison pour bacon et lardons, sans nitrite",
+      "steps": [
+        "Mélanger le sel, le sucre, le poivre, le thym et le laurier émietté.",
+        "Frotter la poitrine de porc avec ce mélange sur toutes les faces, la placer dans un sac ou un plat couvert et la laisser 7 jours au réfrigérateur, en la retournant et en vidant le jus chaque jour.",
+        "La rincer à l'eau froide, bien la sécher, puis la laisser sécher 24 heures au réfrigérateur, non couverte, sur une grille.",
+        "La trancher finement pour obtenir du bacon, ou la tailler en lardons.",
+        "Cuire avant de manger : sans nitrite, la couleur reste pâle. Conserver 10 jours au réfrigérateur, ou congeler en portions."
+      ]
+    },
+    "saucisses-porc-maison": {
+      "title": "Saucisses de porc maison embossées au boyau",
+      "steps": [
+        "Détailler l'échine et la poitrine de porc en dés, les laisser 30 minutes au congélateur pour qu'ils soient bien froids, puis les hacher avec une grille moyenne.",
+        "Mélanger la viande hachée avec le sel, le poivre, la muscade et l'ail épluché et écrasé, en malaxant à la main jusqu'à ce que la farce soit homogène et collante.",
+        "Laisser reposer 1 heure au réfrigérateur et goûter une petite boule de farce cuite à la poêle pour rectifier l'assaisonnement.",
+        "Rincer le boyau de porc à l'eau froide, l'enfiler sur l'embout du poussoir, puis remplir sans trop serrer et torsader tous les 12 cm pour former les saucisses.",
+        "Piquer les bulles d'air avec une aiguille, conserver 3 jours au réfrigérateur ou congeler, et cuire à cœur (70 °C) avant de servir."
+      ]
+    },
+    "merguez-maison": {
+      "title": "Merguez maison à l'agneau et à la harissa",
+      "steps": [
+        "Détailler l'épaule d'agneau et le paleron de bœuf en dés, les laisser 30 minutes au congélateur, puis les hacher avec une grille moyenne.",
+        "Écraser les graines de coriandre, puis les mélanger à la viande avec la harissa, le cumin, le paprika, l'ail épluché et écrasé et le sel, en malaxant jusqu'à obtenir une farce homogène, puis laisser reposer 1 heure au réfrigérateur.",
+        "Rincer le boyau de mouton à l'eau froide, l'enfiler sur l'embout du poussoir, remplir sans trop serrer et torsader tous les 12 cm pour former les merguez.",
+        "Piquer les bulles d'air, puis conserver 3 jours au réfrigérateur ou congeler.",
+        "Cuire à la poêle ou au barbecue 10 à 12 minutes en les retournant, jusqu'à ce qu'elles soient cuites à cœur (70 °C)."
+      ]
+    },
+    "steak-hache-maison": {
+      "title": "Steak haché maison de bœuf",
+      "steps": [
+        "Détailler le paleron de bœuf en dés bien froids, puis les hacher avec une grille moyenne, sans le mixer pour garder de la texture.",
+        "Ajouter le sel et mélanger du bout des doigts, sans trop travailler la viande.",
+        "Façonner 4 steaks d'environ 2 cm d'épaisseur et les laisser 15 minutes au réfrigérateur pour qu'ils se tiennent.",
+        "Poivrer au moment de cuire, puis cuire dans une poêle très chaude 3 à 4 minutes de chaque côté, jusqu'à ce que la viande soit cuite à cœur (70 °C)."
+      ]
+    },
+    "foie-gras-mi-cuit-maison": {
+      "title": "Foie gras mi-cuit maison en terrine",
+      "steps": [
+        "Sortir le foie gras 1 heure à l'avance pour le tempérer, puis séparer délicatement les deux lobes.",
+        "Retirer les veines en les écartant du bout d'un couteau, puis assaisonner avec le sel, le poivre et le sucre.",
+        "Tasser les lobes dans une terrine en pressant bien pour éviter les poches d'air.",
+        "Cuire au bain-marie au four à 100 °C pendant 30 à 40 minutes, jusqu'à 55 °C à cœur, mesurés avec une sonde.",
+        "Laisser refroidir, puis presser légèrement, couvrir et laisser reposer 2 jours au réfrigérateur avant de déguster."
+      ]
+    },
+    "terrine-campagne-maison": {
+      "title": "Terrine de campagne maison",
+      "steps": [
+        "Hacher grossièrement l'échine, la poitrine et les foies de volaille avec l'oignon et l'ail, puis mélanger avec l'œuf, le sel, le poivre, la muscade et le thym.",
+        "Tasser la farce dans une terrine, poser le laurier dessus et couvrir.",
+        "Cuire au bain-marie au four à 160 °C pendant 1 h 30, jusqu'à 72 °C à cœur.",
+        "Laisser refroidir, presser sous un poids léger, puis réserver 24 heures au frais avant de servir."
+      ]
+    },
+    "pate-a-pizza-maison": {
+      "title": "Pâte à pizza maison",
+      "steps": [
+        "Mélanger la farine, la levure, le sel et le sucre, puis ajouter 300 ml d'eau tiède et l'huile d'olive.",
+        "Pétrir 10 minutes jusqu'à obtenir une pâte lisse, souple et élastique.",
+        "Laisser pousser 1 heure à couvert, à température ambiante, jusqu'à ce que la pâte double de volume.",
+        "Dégazer la pâte, la diviser en 3 pâtons et les étaler finement selon la recette."
+      ]
+    },
+    "pate-brisee-maison": {
+      "title": "Pâte brisée maison",
+      "steps": [
+        "Sabler du bout des doigts la farine, le sel et le beurre froid coupé en dés, jusqu'à obtenir une texture de sable.",
+        "Ajouter l'œuf et 2 cuillères à soupe d'eau froide, puis fraiser la pâte une ou deux fois sans trop la travailler.",
+        "Former une boule, la filmer et la laisser reposer 30 minutes au frais.",
+        "Étaler la pâte sur un plan fariné, à l'épaisseur voulue, selon la recette."
+      ]
+    },
+    "pate-sablee-maison": {
+      "title": "Pâte sablée maison",
+      "steps": [
+        "Sabler du bout des doigts la farine, le sel et le beurre froid coupé en dés, puis ajouter le sucre glace.",
+        "Incorporer l'œuf et mélanger juste assez pour former une pâte, sans la travailler.",
+        "Aplatir la pâte en disque, la filmer et la laisser reposer 1 heure au frais.",
+        "Étaler la pâte sur 3 mm, foncer un moule et cuire à blanc 20 minutes au four à 180 °C."
+      ]
+    },
+    "pate-sucree-maison": {
+      "title": "Pâte sucrée maison",
+      "steps": [
+        "Fouetter le beurre pommade avec le sucre glace, le sel et la poudre d'amandes, jusqu'à ce que le mélange soit lisse et clair.",
+        "Ajouter l'œuf, puis la farine en une seule fois, et mélanger juste assez pour former une pâte.",
+        "Aplatir la pâte en disque, la filmer et la laisser reposer 1 heure au frais.",
+        "Étaler la pâte sur 3 mm, foncer un moule et cuire à blanc 20 minutes au four à 180 °C."
+      ]
+    },
+    "pate-a-beignets-maison": {
+      "title": "Pâte à beignets maison",
+      "steps": [
+        "Mélanger la farine, la levure, le sucre et le sel, creuser un puits, y casser les œufs puis délayer avec le lait jusqu'à obtenir une pâte lisse, sans grumeaux.",
+        "Laisser reposer la pâte 30 minutes à température ambiante.",
+        "Chauffer l'huile de tournesol à 170 °C dans une casserole profonde.",
+        "Plonger des cuillerées de pâte, ou des morceaux de fruits enrobés de pâte, et les frire 3 minutes en les retournant, puis les égoutter sur du papier absorbant."
+      ]
+    },
+    "pate-a-raviolis-maison": {
+      "title": "Pâte à raviolis maison",
+      "steps": [
+        "Mélanger la farine et le sel, ajouter les œufs et l'huile d'olive, puis pétrir 10 minutes jusqu'à obtenir une pâte ferme et lisse.",
+        "Filmer la pâte et la laisser reposer 30 minutes à température ambiante.",
+        "Étaler la pâte très finement, à 1 mm, au rouleau ou à la machine, en farinant légèrement.",
+        "Découper des carrés ou des disques selon la garniture, et garder la pâte sous un torchon humide en attendant de garnir."
+      ]
+    },
+    "pates-lasagne-maison": {
+      "title": "Pâtes à lasagnes maison",
+      "steps": [
+        "Former un puits avec la farine et le sel, y casser les œufs, mélanger puis pétrir 10 minutes jusqu'à obtenir une pâte lisse.",
+        "Filmer la pâte et la laisser reposer 30 minutes à température ambiante.",
+        "Abaisser la pâte en grandes feuilles fines, de 1 à 2 mm, en farinant légèrement, puis les couper en rectangles d'environ 10 sur 20 cm.",
+        "Laisser sécher les feuilles 15 minutes sur un torchon fariné, puis les plonger 2 minutes dans l'eau bouillante avant de monter les lasagnes."
+      ]
+    },
+    "pates-fraiches-oeufs-maison": {
+      "title": "Pâtes fraîches aux œufs maison, tagliatelles",
+      "steps": [
+        "Pétrir la farine, les œufs et le sel pendant 10 minutes jusqu'à obtenir une pâte ferme et lisse.",
+        "Filmer la pâte et la laisser reposer 30 minutes à température ambiante.",
+        "Laminer la pâte en la passant plusieurs fois à la machine, en réduisant l'épaisseur à chaque passage jusqu'à 1 mm, en farinant légèrement.",
+        "Rouler chaque bande de pâte farinée sur elle-même et la découper en rubans de 6 mm pour obtenir des tagliatelles.",
+        "Déposer les tagliatelles en nids sur un torchon fariné et les laisser sécher 30 minutes avant de les cuire 2 à 3 minutes dans une grande casserole d'eau bouillante salée."
+      ]
+    },
+    "gnocchi-pommes-de-terre-maison": {
+      "title": "Gnocchis de pommes de terre maison",
+      "steps": [
+        "Cuire les pommes de terre entières avec leur peau, en robe des champs, environ 35 minutes dans l'eau bouillante, jusqu'à ce qu'elles soient tendres.",
+        "Les peler encore chaudes, les écraser au presse-purée, laisser tiédir 10 minutes, puis ajouter la farine, l'œuf et la moitié du sel et mélanger rapidement jusqu'à obtenir une pâte souple.",
+        "Rouler la pâte en boudins de 2 cm de diamètre, les couper en tronçons de 2 cm et les marquer légèrement avec une fourchette.",
+        "Pocher les gnocchis par petites quantités dans une grande casserole d'eau bouillante avec le reste du sel et les retirer dès qu'ils remontent à la surface, après environ 2 à 3 minutes."
+      ]
+    },
+    "pate-a-gyoza-maison": {
+      "title": "Pâte à gyoza maison",
+      "steps": [
+        "Mélanger la farine et le sel, verser 15 cl d'eau chaude et pétrir 8 minutes jusqu'à obtenir une pâte lisse et souple.",
+        "Couvrir la pâte et la laisser reposer 30 minutes.",
+        "Diviser la pâte en 24 boulettes, puis les étaler en disques très fins de 8 cm de diamètre sur un plan de travail fariné.",
+        "Farcir et plier les disques aussitôt, ou les empiler farinés sous un film et les garder au frais."
+      ]
+    },
+    "feuilles-brick-maison": {
+      "title": "Feuilles de brick maison",
+      "steps": [
+        "Mixer la farine, la maïzena, le sel, l'huile d'olive et 30 cl d'eau jusqu'à obtenir une pâte liquide et sans grumeaux.",
+        "Laisser reposer la pâte 30 minutes à température ambiante.",
+        "Porter à frémissement une casserole d'eau, poser dessus une poêle antiadhésive retournée, puis y étaler la pâte au pinceau en un voile très fin. Laisser cuire 30 secondes, jusqu'à ce que les bords se décollent, et retirer la feuille sans la retourner.",
+        "Empiler les feuilles en les séparant par du papier cuisson, puis les filmer pour les garder au frais."
+      ]
+    },
+    "pate-filo-maison": {
+      "title": "Pâte filo maison",
+      "steps": [
+        "Mélanger la farine et le sel, ajouter l'huile d'olive, le vinaigre et 15 cl d'eau tiède, puis pétrir 10 minutes jusqu'à obtenir une pâte lisse et élastique.",
+        "Former une boule, l'huiler légèrement, la filmer et la laisser reposer 1 heure.",
+        "Diviser la pâte en 12 pâtons, les étaler au rouleau sur un plan fariné, puis les étirer délicatement à la main sur un torchon fariné jusqu'à ce qu'ils soient presque transparents.",
+        "Utiliser les feuilles aussitôt, ou les empiler farinées sous un linge humide pour éviter qu'elles ne sèchent."
+      ]
+    },
+    "levain-naturel-maison": {
+      "title": "Levain naturel maison",
+      "steps": [
+        "Jour 1 : mélanger 50 g de farine complète et 5 cl d'eau non chlorée dans un grand bocal propre, couvrir sans fermer et laisser reposer 24 heures à 24-26 °C. Pour un démarrage plus vif, remplacer ce premier jour la moitié de la farine complète par de la farine de seigle.",
+        "Jours 2 à 7 : chaque jour, jeter la moitié du mélange, puis ajouter 50 g de farine complète et 5 cl d'eau, mélanger et couvrir à nouveau.",
+        "Le levain est prêt quand il double de volume en 4 à 8 heures après le rafraîchissement, avec de nombreuses bulles et une odeur acidulée et agréable. Si la surface se couvre de moisissure ou si l'odeur est rance, jeter et recommencer.",
+        "Conserver le levain au réfrigérateur dans un bocal fermé sans serrer et le rafraîchir une fois par semaine."
+      ]
+    },
+    "pain-au-levain-maison": {
+      "title": "Pain au levain maison en cocotte",
+      "steps": [
+        "Faire l'autolyse : mélanger la farine et 35 cl d'eau jusqu'à ce qu'il n'y ait plus de farine sèche, puis laisser reposer 30 minutes.",
+        "Ajouter le levain actif et le sel, puis pétrir environ 5 minutes pour les incorporer.",
+        "Laisser pousser 4 à 5 heures à température ambiante (c'est le pointage), en faisant 4 rabats espacés de 30 minutes : étirer la pâte et la replier sur elle-même.",
+        "Façonner une boule, la placer dans un panier fariné, filmer et laisser reposer 12 heures au réfrigérateur (apprêt).",
+        "Placer une cocotte avec son couvercle dans le four et le préchauffer 30 minutes à 250 °C.",
+        "Retourner la pâte dans la cocotte brûlante, inciser le dessus, couvrir et cuire 20 minutes, puis retirer le couvercle et poursuivre 25 minutes à 230 °C jusqu'à ce que la croûte soit bien dorée."
+      ]
+    },
+    "pains-hot-dog-maison": {
+      "title": "Pains à hot-dog maison",
+      "steps": [
+        "Faire tiédir le lait, y délayer la levure et le sucre, puis laisser reposer 10 minutes jusqu'à ce que le mélange mousse.",
+        "Ajouter la farine, le sel, l'œuf battu et le beurre mou, puis pétrir 10 minutes jusqu'à obtenir une pâte souple qui ne colle plus.",
+        "Couvrir et laisser lever 1 heure, jusqu'à ce que la pâte double de volume.",
+        "Dégazer la pâte, la diviser en 8 pâtons, façonner chacun en pain allongé de 15 cm et les poser sur une plaque, puis laisser lever 30 minutes.",
+        "Badigeonner de lait et cuire 15 minutes au four à 190 °C, jusqu'à ce que les pains soient dorés, puis laisser refroidir sur une grille."
+      ]
+    },
+    "pain-sans-gluten-maison": {
+      "title": "Pain sans gluten maison",
+      "steps": [
+        "Mélanger dans un saladier la farine de riz, la fécule de tapioca, le psyllium, la levure, le sucre et le sel.",
+        "Ajouter l'huile d'olive et 40 cl d'eau tiède, puis mélanger 3 minutes jusqu'à obtenir une pâte épaisse et collante, et laisser reposer 10 minutes pour que le psyllium gonfle.",
+        "Verser la pâte dans un moule à cake huilé et lissé à la spatule mouillée, puis laisser lever 1 heure à couvert jusqu'à ce qu'elle gonfle d'un tiers.",
+        "Cuire 45 minutes au four à 200 °C, puis laisser refroidir complètement sur une grille avant de couper."
+      ]
+    },
+    "english-muffins-maison": {
+      "title": "English muffins maison",
+      "steps": [
+        "Faire tiédir le lait avec le beurre jusqu'à ce que le beurre fonde, y délayer la levure et le sucre, puis laisser reposer 10 minutes jusqu'à ce que le mélange mousse.",
+        "Ajouter la farine et le sel, pétrir 8 minutes, puis couvrir et laisser lever 1 heure jusqu'à ce que la pâte double de volume.",
+        "Abaisser la pâte sur 2 cm d'épaisseur, découper 8 ronds de 8 cm, les rouler dans la polenta et les laisser lever 30 minutes.",
+        "Cuire les muffins dans une poêle sèche à feu doux, environ 5 minutes de chaque côté, jusqu'à ce qu'ils soient dorés.",
+        "Terminer la cuisson 8 minutes au four à 180 °C pour que l'intérieur soit bien cuit, puis ouvrir à la fourchette et faire griller avant de servir."
+      ]
+    },
+    "chapelure-maison": {
+      "title": "Chapelure maison de baguette rassise",
+      "steps": [
+        "Couper les baguettes rassises en tranches fines et les étaler sur une plaque.",
+        "Sécher les tranches 40 minutes au four à 120 °C, en les retournant à mi-cuisson, jusqu'à ce qu'elles soient dures et cassantes sans avoir bruni.",
+        "Laisser refroidir complètement, puis mixer finement par à-coups et saler légèrement.",
+        "Conserver la chapelure dans un bocal hermétique, bien sèche et à l'abri de l'humidité."
+      ]
+    },
+    "feta-maison-en-saumure": {
+      "title": "Feta maison en saumure",
+      "steps": [
+        "Chauffer le lait à 32 °C en remuant, retirer du feu, ajouter le yaourt nature, mélanger et laisser reposer 30 minutes pour que les ferments se développent.",
+        "Ajouter la présure diluée dans 50 ml d'eau froide, remuer 30 secondes, couvrir et laisser prendre 1 heure, jusqu'à ce que le caillé se casse net.",
+        "Découper le caillé en cubes de 2 cm, laisser reposer 10 minutes, puis le verser délicatement dans une passoire garnie d'un linge propre et l'égoutter 6 heures en le retournant une fois.",
+        "Couper le fromage en gros cubes, saler toutes les faces avec 20 g de sel et laisser reposer 12 heures au frais.",
+        "Dissoudre 60 g de sel dans 600 ml d'eau, y plonger les cubes dans un bocal propre et laisser maturer 3 jours au frais avant de déguster."
+      ]
+    },
+    "halloumi-maison": {
+      "title": "Halloumi maison",
+      "steps": [
+        "Chauffer le lait à 32 °C, retirer du feu, ajouter la présure diluée dans 50 ml d'eau froide, remuer 30 secondes, couvrir et laisser prendre 45 minutes, jusqu'à ce que le caillé soit ferme.",
+        "Découper le caillé en cubes de 1 cm, le réchauffer à 40 °C pendant 15 minutes en remuant doucement, puis l'égoutter au-dessus d'une casserole pour garder le petit-lait.",
+        "Tasser le caillé dans une passoire garnie d'un linge propre, le presser sous un poids pendant 45 minutes, puis le couper en blocs.",
+        "Porter le petit-lait réservé à 90 °C, y pocher les blocs environ 20 minutes, jusqu'à ce qu'ils remontent à la surface et soient fermes.",
+        "Égoutter les blocs, les frotter avec le sel et, si l'on aime, parsemer de menthe hachée avant de plier ou de laisser tels quels, puis conserver au frais."
+      ]
+    },
+    "cream-cheese-maison": {
+      "title": "Cream cheese maison",
+      "steps": [
+        "Chauffer le lait, la crème et le sel dans une casserole jusqu'à 85 °C en remuant de temps en temps.",
+        "Retirer du feu, verser le jus des citrons, remuer doucement et laisser reposer 10 minutes : le caillé se sépare du petit-lait.",
+        "Verser dans une passoire garnie d'un linge propre et laisser égoutter 3 heures au frais, jusqu'à obtenir une masse épaisse.",
+        "Mixer le caillé égoutté 1 minute, en ajoutant un peu de petit-lait si besoin, jusqu'à une texture lisse et onctueuse, puis conserver dans un pot fermé."
+      ]
+    },
+    "mascarpone-maison": {
+      "title": "Mascarpone maison",
+      "steps": [
+        "Verser la crème entière dans une casserole posée sur un bain-marie frémissant et la chauffer 10 minutes à 85 °C, en remuant, jusqu'à ce qu'elle nappe la cuillère.",
+        "Ajouter le jus d'un demi-citron, remuer et poursuivre 5 minutes à 85 °C : la crème épaissit nettement.",
+        "Retirer du feu, laisser tiédir, puis verser dans une passoire garnie d'un linge propre posée sur un bol.",
+        "Couvrir et laisser égoutter 12 heures au frais, puis mélanger doucement le mascarpone obtenu et le conserver dans un pot fermé."
+      ]
+    },
+    "chevre-frais-maison": {
+      "title": "Chèvre frais maison",
+      "steps": [
+        "Chauffer le lait de chèvre à 25 °C en remuant, retirer du feu, ajouter le yaourt nature, puis la présure diluée dans une cuillère d'eau froide, et remuer doucement 20 secondes.",
+        "Couvrir et laisser cailler 18 heures environ à 22 °C, sans bouger, jusqu'à ce que le caillé soit ferme et recouvert d'un peu de petit-lait.",
+        "Verser le caillé à la louche dans des faisselles posées sur une grille et laisser égoutter 12 heures au frais.",
+        "Démouler les fromages, les saler en surface avec le sel fin et les conserver au frais."
+      ]
+    },
+    "burrata-maison": {
+      "title": "Burrata maison et sa stracciatella",
+      "steps": [
+        "Verser le lait froid dans une grande casserole, y ajouter l'acide citrique dilué dans 10 cl d'eau froide, puis chauffer à 32 °C en remuant doucement.",
+        "Hors du feu, ajouter la présure diluée dans 5 cl d'eau froide, remuer 10 secondes, couvrir et laisser reposer 10 minutes jusqu'à obtenir un caillé ferme.",
+        "Découper le caillé en cubes, le chauffer à 40 °C en remuant doucement pendant 5 minutes, puis le recueillir à l'écumoire et l'égoutter quelques minutes.",
+        "Plonger le caillé dans de l'eau très chaude (80 °C) salée avec 1 cuillère à café de sel, puis le travailler avec deux cuillères jusqu'à ce qu'il soit lisse, brillant et élastique.",
+        "Prélever un tiers de la mozzarella, l'effilocher finement et la mélanger avec la crème et une pincée de sel pour obtenir la stracciatella.",
+        "Étirer le reste en 4 disques, les garnir de stracciatella, pincer les bords pour former 4 burrate, puis les garder au frais et les consommer dans les 2 jours."
+      ]
+    },
+    "yaourt-nature-maison": {
+      "title": "Yaourt nature maison",
+      "steps": [
+        "Chauffer le lait à 85 °C pendant 5 minutes en remuant, puis le laisser tiédir jusqu'à 42-45 °C.",
+        "Délayer le yaourt nature dans un peu de lait tiède, puis le verser dans le reste du lait et mélanger délicatement.",
+        "Répartir dans des pots propres, couvrir et laisser reposer 8 heures à 42-45 °C, dans une yaourtière ou dans le four éteint avec la lumière allumée, sans bouger les pots.",
+        "Refermer les pots, les mettre au frais au moins 4 heures avant de déguster, et garder un pot pour servir de ferment la fois suivante."
+      ]
+    },
+    "yaourt-grec-maison": {
+      "title": "Yaourt grec maison bien épais",
+      "steps": [
+        "Chauffer le lait à 85 °C pendant 5 minutes en remuant, puis le laisser tiédir jusqu'à 42-45 °C.",
+        "Délayer le yaourt dans un peu de lait tiède, le verser dans le reste du lait et mélanger délicatement.",
+        "Verser dans un grand récipient propre, couvrir et laisser reposer 8 heures à 42-45 °C, dans une yaourtière ou dans le four éteint avec la lumière allumée.",
+        "Verser le yaourt dans une passoire doublée d'un linge propre posée sur un saladier, puis laisser égoutter 3 heures au réfrigérateur, jusqu'à obtenir une texture épaisse.",
+        "Fouetter brièvement le yaourt égoutté pour le lisser, puis le répartir en pots et le garder au frais."
+      ]
+    },
+    "skyr-maison": {
+      "title": "Skyr maison",
+      "steps": [
+        "Chauffer le lait écrémé à 90 °C pendant 10 minutes en remuant souvent, puis le laisser refroidir jusqu'à 40 °C.",
+        "Délayer le skyr dans un peu de lait tiède, l'ajouter au reste du lait avec quelques gouttes de présure diluées dans une cuillère à soupe d'eau froide, puis mélanger doucement.",
+        "Couvrir et laisser reposer 10 heures à 40 °C, dans le four éteint avec la lumière allumée ou dans une yaourtière, jusqu'à ce que le lait ait pris en masse ferme.",
+        "Laisser refroidir 2 heures au réfrigérateur, puis verser dans une passoire doublée d'un linge propre posée sur un saladier et laisser égoutter 6 heures au frais.",
+        "Fouetter le skyr égoutté pour le lisser, le répartir en pots et le garder au frais, en réservant 100 g pour le prochain ferment."
+      ]
+    },
+    "kefir-de-lait-maison": {
+      "title": "Kéfir de lait maison",
+      "steps": [
+        "Mettre les grains de kéfir dans un grand bocal en verre propre, puis verser le lait à température ambiante.",
+        "Couvrir d'un linge propre ou d'un couvercle posé sans serrer, et laisser fermenter 24 heures à température ambiante (20-25 °C), à l'abri de la lumière directe.",
+        "Remuer avec une cuillère en bois, puis filtrer dans une passoire en plastique au-dessus d'un bol pour récupérer les grains.",
+        "Mettre le kéfir au réfrigérateur et replacer les grains dans du lait frais pour la fournée suivante."
+      ]
+    },
+    "beurre-maison": {
+      "title": "Beurre maison à la crème fouettée",
+      "steps": [
+        "Verser la crème entière très froide dans le bol du robot, sans le remplir plus qu'à moitié.",
+        "Fouetter à vitesse moyenne : la crème passe par la chantilly, puis devient granuleuse, puis se sépare en grains jaunes et en babeurre liquide (environ 10 minutes).",
+        "Filtrer et recueillir le babeurre, qui peut être gardé pour cuisiner.",
+        "Rincer les grains à l'eau glacée en le pétrissant avec une spatule jusqu'à ce que l'eau reste claire, pour retirer tout le babeurre et mieux le conserver.",
+        "Ajouter si on le souhaite une pincée de sel, malaxer, façonner en pain, envelopper dans du papier sulfurisé et garder au frais."
+      ]
+    },
+    "creme-fraiche-maison": {
+      "title": "Crème fraîche épaisse maison",
+      "steps": [
+        "Chauffer doucement la crème entière à 30-35 °C (juste tiède) dans une casserole, sans la faire bouillir.",
+        "Hors du feu, ajouter le yaourt, mélanger doucement et verser dans un bocal propre.",
+        "Couvrir d'un linge propre et laisser épaissir 24 heures à température ambiante (20-25 °C), jusqu'à ce que la crème soit épaisse et légèrement acidulée.",
+        "Remuer, refermer le bocal et le mettre au réfrigérateur au moins 6 heures, la crème épaissit encore en refroidissant."
+      ]
+    },
+    "ghee-maison": {
+      "title": "Ghee maison",
+      "steps": [
+        "Couper le beurre en morceaux et le faire fondre à feu très doux dans une casserole à fond épais. Ajouter si on le souhaite quelques graines de fenugrec pour le parfum.",
+        "Laisser mijoter doucement 20 à 25 minutes sans remuer : l'écume remonte en surface, puis un dépôt blanc se forme au fond et le liquide devient doré et sent la noisette.",
+        "Retirer du feu dès que le dépôt dore légèrement, laisser reposer 5 minutes, puis écumer la surface.",
+        "Filtrer le ghee tiède à travers un linge fin ou un filtre à café dans un bocal propre et sec, puis laisser refroidir avant de fermer."
+      ]
+    },
+    "lait-amande-maison": {
+      "title": "Lait d'amande maison",
+      "steps": [
+        "Faire tremper les amandes dans de l'eau froide pendant 8 à 12 heures (une nuit), puis les égoutter et les rincer.",
+        "Mixer les amandes avec 1 litre d'eau froide pendant 2 minutes (avec la datte dénoyautée si on veut un lait légèrement sucré, facultatif), jusqu'à obtenir un liquide blanc et lisse.",
+        "Filtrer à travers un linge fin ou un sac à lait végétal en pressant bien pour extraire tout le lait.",
+        "Verser dans une bouteille propre et garder au réfrigérateur jusqu'à 3 jours, en secouant avant de servir."
+      ]
+    },
+    "lait-avoine-maison": {
+      "title": "Lait d'avoine maison",
+      "steps": [
+        "Mettre 100 g de flocons d'avoine et une pincée de sel dans un blender avec 1 litre d'eau très froide.",
+        "Mixer 20 à 30 secondes seulement, pas plus, pour éviter que le lait devienne visqueux.",
+        "Filtrer à travers un linge fin ou un sac à lait végétal, sans presser, en laissant simplement égoutter.",
+        "Verser dans une bouteille propre, réfrigérer et secouer avant de servir ; il se garde 3 jours."
+      ]
+    },
+    "lait-coco-maison": {
+      "title": "Lait de coco maison en 10 minutes",
+      "steps": [
+        "Verser 500 ml d'eau chaude, non bouillante, sur la noix de coco râpée avec une pincée de sel et laisser infuser 10 minutes.",
+        "Mixer 2 minutes à pleine puissance jusqu'à obtenir un liquide blanc et épais.",
+        "Filtrer dans un linge propre ou un tamis fin en pressant bien pour extraire tout le lait.",
+        "Verser dans une bouteille propre, conserver au réfrigérateur et agiter avant chaque usage."
+      ]
+    },
+    "tofu-maison": {
+      "title": "Tofu maison à partir de soja sec",
+      "steps": [
+        "Faire tremper 250 g de soja sec pendant 12 heures dans beaucoup d'eau froide, puis égoutter et rincer.",
+        "Mixer le soja avec 1,2 litre d'eau fraîche, verser dans une casserole, porter à ébullition en remuant, puis cuire 15 minutes à feu doux en écumant.",
+        "Filtrer dans un linge en pressant fort pour obtenir le lait de soja, puis le laisser redescendre vers 80 °C.",
+        "Dissoudre 5 g de nigari dans 100 ml d'eau chaude, verser en trois fois dans le lait en remuant doucement, couvrir et laisser cailler 15 minutes.",
+        "Verser le caillé dans un moule garni d'un linge, presser 20 minutes sous un poids, puis démouler et conserver dans l'eau froide au réfrigérateur."
+      ]
+    },
+    "seitan-maison": {
+      "title": "Seitan maison au gluten de blé",
+      "steps": [
+        "Mélanger 300 g de gluten de blé avec 250 ml d'eau froide et 2 cuillères à soupe de sauce soja, pétrir 5 minutes jusqu'à obtenir une pâte élastique, puis laisser reposer 15 minutes.",
+        "Former un boudin, puis le couper en morceaux réguliers.",
+        "Porter à frémissement 1,5 litre d'eau avec le cube de bouillon, l'ail écrasé et 2 cuillères à soupe de sauce soja.",
+        "Plonger le seitan dans le bouillon, mijoter doucement 45 minutes sans faire bouillir, puis laisser refroidir dans le bouillon avant de le conserver."
+      ]
+    },
+    "tempeh-maison": {
+      "title": "Tempeh maison fermenté 36 heures",
+      "steps": [
+        "Faire tremper 300 g de soja sec 12 heures dans l'eau froide, puis frotter les grains entre les mains pour retirer les pellicules, qui remontent à la surface, et rincer.",
+        "Cuire le soja 30 minutes dans l'eau frémissante avec le vinaigre, puis bien égoutter et laisser sécher à l'air jusqu'à ce que les grains ne soient plus du tout humides.",
+        "Mélanger les grains tièdes, vers 35 °C, avec le ferment à tempeh, remplir deux sachets de congélation percés de trous tous les 2 cm et aplatir sur 2 cm d'épaisseur.",
+        "Laisser incuber 24 à 36 heures à 30 °C, par exemple dans un four éteint avec la lampe allumée ou dans une yaourtière, jusqu'à ce qu'un voile blanc dense lie tous les grains.",
+        "Cuire le tempeh à la poêle ou à la vapeur au moins 10 minutes avant de le manger, jamais cru, et le conserver au réfrigérateur."
+      ]
+    },
+    "miso-maison": {
+      "title": "Miso maison fermenté plusieurs mois",
+      "steps": [
+        "Faire tremper 300 g de soja sec 12 heures dans l'eau froide, puis égoutter.",
+        "Cuire le soja 3 heures à couvert dans l'eau frémissante (ou 1 heure en autocuiseur) jusqu'à ce qu'il s'écrase facilement entre deux doigts, puis égoutter en gardant 150 ml d'eau de cuisson.",
+        "Écraser le soja encore tiède, le mélanger avec le koji et 100 g de sel, en ajoutant un peu d'eau de cuisson pour obtenir une pâte ferme qui tient en boule.",
+        "Tasser la pâte dans un pot propre en chassant l'air, saupoudrer le reste du sel en surface, couvrir d'un film au contact puis fermer.",
+        "Laisser fermenter 6 à 12 mois dans un endroit frais et sombre, en retirant avec une cuillère propre le moisi éventuel de la surface, puis conserver au réfrigérateur une fois ouvert."
+      ]
+    },
+    "bouillon-volaille-maison": {
+      "title": "Bouillon de volaille maison",
+      "steps": [
+        "Mettre les cuisses de poulet dans une grande marmite avec 3 litres d'eau froide et porter doucement à ébullition.",
+        "Écumer soigneusement les impuretés qui montent à la surface pendant les 10 premières minutes.",
+        "Ajouter la carotte, l'oignon, le poireau et le céleri coupés en gros morceaux, le laurier, le thym, le poivre et le sel, puis laisser frémir 2 heures à feu très doux, à moitié couvert.",
+        "Filtrer le bouillon au chinois, le dégraisser, le refroidir rapidement et le conserver au réfrigérateur ou au congélateur."
+      ]
+    },
+    "bouillon-legumes-maison": {
+      "title": "Bouillon de légumes maison",
+      "steps": [
+        "Laver tous les légumes sans les éplucher à fond, puis couper la carotte, l'oignon, le poireau, le céleri et la tomate en gros morceaux.",
+        "Mettre les légumes dans une grande casserole avec le persil, le laurier, le poivre, le sel et 2 litres d'eau froide.",
+        "Porter doucement à ébullition, écumer, puis laisser frémir 1 heure à feu doux, à moitié couvert.",
+        "Filtrer le bouillon, laisser refroidir et le conserver au réfrigérateur ou au congélateur."
+      ]
+    },
+    "fond-brun-veau-maison": {
+      "title": "Fond brun de veau maison",
+      "steps": [
+        "Étaler les os de veau dans un grand plat et les rôtir 45 minutes au four à 230 °C en les retournant, jusqu'à ce qu'ils soient bien dorés.",
+        "Ajouter la carotte et l'oignon coupés en gros morceaux et le concentré de tomate, puis poursuivre la cuisson au four 15 minutes.",
+        "Transférer le tout dans une grande marmite, déglacer le plat avec un peu d'eau chaude, couvrir de 4 litres d'eau froide, ajouter le thym et le laurier, porter doucement à frémissement et écumer, puis mijoter 6 heures à feu très doux.",
+        "Filtrer le fond au chinois, le laisser reposer pour le dégraisser, puis le faire réduire environ 1 heure jusqu'à obtenir environ 1,5 litre de fond brillant, et le conserver au réfrigérateur ou au congélateur."
+      ]
+    },
+    "pate-curry-rouge-maison": {
+      "title": "Pâte de curry rouge maison",
+      "steps": [
+        "Faire griller à sec 2 minutes les graines de coriandre et le cumin dans une poêle, puis les moudre finement au mortier.",
+        "Retirer la couche dure extérieure de la citronnelle et l'émincer très finement, puis éplucher l'ail, l'échalote et le gingembre, et épépiner les piments pour une pâte moins forte.",
+        "Mixer tous les ingrédients avec le zeste et le jus du citron vert, la coriandre fraîche, le sel et l'huile, en ajoutant un peu d'eau pour obtenir une pâte lisse, ou les piler au mortier.",
+        "Conserver la pâte dans un bocal propre sous un film d'huile au réfrigérateur jusqu'à 2 semaines, ou la congeler en petites portions."
+      ]
+    },
+    "pate-curry-verte-maison": {
+      "title": "Pâte de curry vert maison",
+      "steps": [
+        "Faire griller à sec 2 minutes les graines de coriandre et le cumin dans une poêle, puis les moudre finement au mortier.",
+        "Retirer la couche dure extérieure de la citronnelle et l'émincer très finement, puis éplucher l'ail, l'échalote et le gingembre, et épépiner les piments verts pour une pâte moins forte.",
+        "Mixer tous les ingrédients avec le zeste et le jus du citron vert, la coriandre fraîche, le basilic, le sel et l'huile, en ajoutant un peu d'eau pour obtenir une pâte lisse et bien verte, ou les piler au mortier.",
+        "Conserver la pâte dans un bocal propre sous un film d'huile au réfrigérateur jusqu'à 2 semaines, ou la congeler en petites portions."
+      ]
+    },
+    "garam-masala-maison": {
+      "title": "Garam masala maison",
+      "steps": [
+        "Torréfier à sec les graines de coriandre, le cumin, la cardamome, les clous de girofle et le poivre dans une poêle sans matière grasse, 3 minutes à feu moyen, en remuant, jusqu'à ce que les épices embaument.",
+        "Laisser refroidir complètement les épices.",
+        "Les moudre finement au moulin à épices ou au mortier avec la cannelle et la muscade.",
+        "Conserver dans un bocal hermétique à l'abri de la lumière, jusqu'à 3 mois."
+      ]
+    },
+    "ras-el-hanout-maison": {
+      "title": "Ras el hanout maison, mélange d'épices du Maghreb",
+      "steps": [
+        "Torréfier à sec les graines de coriandre, le cumin, la cardamome, les clous de girofle et le poivre dans une poêle sans matière grasse, 3 minutes à feu moyen, en remuant.",
+        "Laisser refroidir, puis moudre finement ces épices au moulin ou au mortier.",
+        "Mélanger la poudre obtenue avec le gingembre, le curcuma, la cannelle, la muscade et le paprika.",
+        "Conserver dans un bocal hermétique à l'abri de la lumière, jusqu'à 3 mois."
+      ]
+    },
+    "beurre-cacahuete-maison": {
+      "title": "Beurre de cacahuète maison onctueux",
+      "steps": [
+        "Étaler les cacahuètes décortiquées sur une plaque et les torréfier 10 minutes au four à 160 °C, puis les laisser tiédir.",
+        "Les mixer 8 à 10 minutes au robot puissant, en raclant les parois de temps en temps, jusqu'à obtenir une pâte lisse et brillante.",
+        "Ajouter le sel et, si la pâte est trop épaisse, l'huile, puis mixer encore 1 minute.",
+        "Verser dans un bocal propre et conserver au frais jusqu'à 1 mois."
+      ]
+    },
+    "pate-a-tartiner-noisette-maison": {
+      "title": "Pâte à tartiner maison aux noisettes et au chocolat",
+      "steps": [
+        "Torréfier les noisettes 12 minutes au four à 150 °C, puis les frotter dans un torchon propre pour retirer les peaux.",
+        "Mixer les noisettes 8 à 10 minutes, en raclant de temps en temps, jusqu'à obtenir une pâte lisse et luisante.",
+        "Faire fondre le chocolat noir au bain-marie, puis le laisser tiédir 5 minutes.",
+        "Ajouter à la pâte de noisettes le chocolat fondu, le sucre glace, le cacao, le lait en poudre et l'huile, puis mixer 2 minutes jusqu'à une texture homogène.",
+        "Verser dans un bocal propre et conserver au frais jusqu'à 2 semaines."
+      ]
+    },
+    "praline-noisettes-amandes-maison": {
+      "title": "Praliné maison aux noisettes et aux amandes",
+      "steps": [
+        "Torréfier les noisettes et les amandes 10 minutes au four à 160 °C.",
+        "Préparer un caramel à sec : faire fondre le sucre dans une casserole à fond épais, sans eau et sans remuer, à feu moyen, 8 à 10 minutes, jusqu'à une belle couleur ambrée.",
+        "Verser aussitôt le caramel sur les fruits secs étalés sur une plaque recouverte de papier cuisson et laisser durcir 30 minutes.",
+        "Casser en morceaux et mixer 10 à 15 minutes, en raclant régulièrement, d'abord en poudre puis en pâte lisse et luisante.",
+        "Verser dans un bocal propre et conserver à température ambiante jusqu'à 1 mois."
+      ]
+    },
+    "sucre-vanille-maison": {
+      "title": "Sucre vanillé maison en bocal",
+      "steps": [
+        "Fendre les gousses de vanille en deux dans la longueur et gratter les graines avec la pointe d'un couteau.",
+        "Couper les gousses grattées en petits morceaux et les mixer 1 minute avec le sucre et les graines, jusqu'à obtenir un sucre fin et parfumé.",
+        "Verser dans un bocal hermétique et laisser infuser 1 semaine avant d'utiliser, en secouant de temps en temps."
+      ]
+    },
+    "extrait-vanille-maison": {
+      "title": "Extrait de vanille maison au rhum",
+      "steps": [
+        "Fendre les gousses de vanille en deux dans la longueur, sans les séparer complètement, et laisser les graines à l'intérieur.",
+        "Placer les gousses dans une bouteille ou un bocal propre, ébouillanté et bien séché, puis les recouvrir entièrement de rhum.",
+        "Fermer et secouer, puis laisser macérer au moins 8 semaines à l'abri de la lumière, à température ambiante, en secouant une fois par semaine.",
+        "Utiliser comme de l'extrait de vanille du commerce, à raison de 1 cuillère à café par préparation ; les gousses peuvent rester dans la bouteille."
+      ]
+    },
+    "sirop-de-sucre-maison": {
+      "title": "Sirop de sucre maison pour boissons et cocktails",
+      "steps": [
+        "Verser le sucre et 300 ml d'eau dans une casserole.",
+        "Porter à ébullition en remuant jusqu'à ce que le sucre soit entièrement dissous, puis laisser bouillir 2 minutes sans laisser colorer et ajouter quelques gouttes de jus de citron pour éviter la cristallisation.",
+        "Laisser refroidir complètement, puis verser dans une bouteille propre et conserver au frais jusqu'à 1 mois."
+      ]
+    },
+    "sirop-fraise-maison": {
+      "title": "Sirop de fraise maison",
+      "steps": [
+        "Laver et équeuter les fraises, les couper en morceaux, les mélanger avec le sucre et le jus du citron, puis laisser macérer 1 heure.",
+        "Ajouter 250 ml d'eau, porter à ébullition puis laisser frémir 15 minutes à feu doux en écumant.",
+        "Filtrer au tamis fin sans écraser les fruits et laisser égoutter 30 minutes.",
+        "Reporter le sirop à ébullition 2 minutes, le verser bouillant dans des bouteilles propres ébouillantées, fermer et laisser refroidir, puis conserver au frais jusqu'à 2 semaines."
+      ]
+    },
+    "sauce-caramel-maison": {
+      "title": "Sauce caramel maison au beurre demi-sel",
+      "steps": [
+        "Chauffer la crème dans une petite casserole jusqu'aux premiers frémissements, puis la garder au chaud.",
+        "Verser le sucre en fine couche dans une casserole à fond épais et le faire fondre à feu moyen, sans eau et sans remuer, 8 à 10 minutes, jusqu'à obtenir un caramel ambré.",
+        "Hors du feu, décuire le caramel en versant la crème chaude en filet tout en fouettant, avec précaution car il éclabousse, puis ajouter le beurre salé en morceaux et fouetter jusqu'à ce qu'il soit fondu.",
+        "Laisser mijoter 1 minute à feu doux si la sauce est trop liquide, puis verser dans un bocal propre, laisser refroidir et conserver au frais jusqu'à 2 semaines."
+      ]
+    },
+    "lait-concentre-sucre-maison": {
+      "title": "Lait concentré sucré maison, réduit doucement",
+      "steps": [
+        "Verser le lait et le sucre dans une grande casserole à fond épais, puis chauffer en remuant jusqu'à ce que le sucre soit dissous.",
+        "Laisser frémir tout doucement, sans couvrir, pendant 1 h 30 à 1 h 45 en remuant souvent, jusqu'à ce que le lait soit réduit des deux tiers et légèrement ambré.",
+        "Laisser tiédir, puis verser dans un bocal propre en filtrant la peau éventuelle : le lait épaissit encore en refroidissant.",
+        "Fermer le bocal et conserver 1 semaine au réfrigérateur."
+      ]
+    },
+    "tomates-sechees-maison": {
+      "title": "Tomates séchées maison à l'huile d'olive",
+      "steps": [
+        "Laver les tomates, les couper en deux dans la longueur et retirer le pédoncule.",
+        "Les disposer côté coupé vers le haut sur une plaque, saupoudrer de sel et d'origan, puis les sécher au four à 100 °C pendant 5 à 6 heures, jusqu'à ce qu'elles soient ridées et souples, sans être croustillantes.",
+        "Laisser refroidir complètement.",
+        "Les ranger dans un bocal propre en les recouvrant d'huile d'olive, fermer et conserver jusqu'à 2 semaines au frais, en gardant les tomates immergées."
+      ]
+    },
+    "pesto-basilic-maison": {
+      "title": "Pesto au basilic fait maison",
+      "steps": [
+        "Effeuiller le basilic, éplucher l'ail et râper le parmesan.",
+        "Mixer ou piler le basilic, l'ail, les pignons de pin et le sel en ajoutant l'huile d'olive petit à petit, sans trop chauffer le mélange.",
+        "Incorporer le parmesan, goûter et rectifier l'assaisonnement.",
+        "Verser dans un bocal propre, recouvrir d'un filet d'huile d'olive et conserver 5 jours au réfrigérateur."
+      ]
+    },
+    "choucroute-crue-maison": {
+      "title": "Choucroute crue maison lactofermentée",
+      "steps": [
+        "Retirer les feuilles abîmées et le cœur du chou, puis l'émincer très finement et le peser.",
+        "Le mélanger avec le sel (2 % du poids du chou) et le carvi, puis le malaxer à la main pendant 10 minutes jusqu'à ce qu'il rende beaucoup de jus.",
+        "Tasser fortement le chou dans un grand bocal propre en pressant pour chasser l'air, de façon que le jus le recouvre entièrement, puis le lester avec un poids propre.",
+        "Fermer sans serrer et laisser fermenter 3 à 4 semaines à température ambiante, à l'abri de la lumière, en ouvrant de temps en temps pour laisser s'échapper le gaz et en gardant le chou sous le jus.",
+        "Goûter, puis fermer et conserver au réfrigérateur, où la choucroute se garde plusieurs mois."
+      ]
+    },
+    "cornichons-maison-au-vinaigre": {
+      "title": "Cornichons maison au vinaigre et à l'aneth",
+      "steps": [
+        "Frotter les cornichons pour retirer le duvet, couper les extrémités, puis les mélanger avec le sel et les laisser dégorger 12 heures au frais.",
+        "Les rincer, les égoutter et les sécher soigneusement.",
+        "Les répartir dans des bocaux stérilisés avec l'aneth, l'ail épluché, l'échalote en lamelles, les graines de sénevé et le poivre, puis porter à ébullition le vinaigre avec 25 cl d'eau et le verser bouillant sur les cornichons.",
+        "Fermer aussitôt les bocaux, les stériliser 10 minutes dans l'eau bouillante, puis les laisser refroidir.",
+        "Attendre 3 semaines avant de déguster, puis conserver au frais après ouverture."
+      ]
     }
   },
   "ingredients": {
@@ -4965,6 +5608,24 @@
     "pain-hot-dog": "Pains à hot-dog",
     "graines-basilic": "Graines de basilic",
     "yerba-mate": "Maté (yerba mate)",
-    "rooibos": "Rooibos (thé rouge sud-africain)"
+    "rooibos": "Rooibos (thé rouge sud-africain)",
+    "presure": "Présure",
+    "acide-citrique": "Acide citrique",
+    "lait-chevre": "Lait de chèvre",
+    "grains-kefir": "Grains de kéfir de lait",
+    "soja-sec": "Graines de soja jaune",
+    "nigari": "Nigari (chlorure de magnésium)",
+    "gluten-ble": "Gluten de blé",
+    "ferment-tempeh": "Ferment à tempeh",
+    "koji": "Riz koji",
+    "os-veau": "Os de veau",
+    "clou-girofle": "Clous de girofle",
+    "foie-gras-cru": "Foie gras de canard cru",
+    "foie-volaille": "Foies de volaille",
+    "boyau-porc": "Boyau de porc (à saucisses)",
+    "boyau-mouton": "Boyau de mouton (à merguez)",
+    "cornichon-frais": "Petits concombres à cornichons",
+    "levain": "Levain naturel",
+    "psyllium": "Psyllium blond en poudre"
   }
 }

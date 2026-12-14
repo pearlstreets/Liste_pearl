@@ -5567,5 +5567,221 @@
    "label": "boîte"
   },
   "pantry": false
+ },
+ "presure": {
+  "emoji": "🧪",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 300,
+  "pack": {
+   "qty": 20,
+   "unit": "ml",
+   "label": "flacon"
+  },
+  "pantry": true
+ },
+ "acide-citrique": {
+  "emoji": "🧂",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "lait-chevre": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "grains-kefir": {
+  "emoji": "🫧",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 500,
+  "pack": {
+   "qty": 20,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "soja-sec": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "soja"
+  ]
+ },
+ "nigari": {
+  "emoji": "🧂",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 50,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "gluten-ble": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "ferment-tempeh": {
+  "emoji": "🧫",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 600,
+  "pack": {
+   "qty": 10,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true
+ },
+ "koji": {
+  "emoji": "🍚",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "os-veau": {
+  "emoji": "🦴",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "clou-girofle": {
+  "emoji": "🌰",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 100,
+  "pack": {
+   "qty": 30,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
+ },
+ "foie-gras-cru": {
+  "emoji": "🍽️",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 60,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "lobe"
+  },
+  "pantry": false
+ },
+ "foie-volaille": {
+  "emoji": "🍗",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 7,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "boyau-porc": {
+  "emoji": "🌭",
+  "aisle": "viandes-poissons",
+  "pricePerUnit": 6,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "boyau-mouton": {
+  "emoji": "🌭",
+  "aisle": "viandes-poissons",
+  "pricePerUnit": 6,
+  "pack": {
+   "qty": 1,
+   "unit": "u",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "cornichon-frais": {
+  "emoji": "🥒",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "levain": {
+  "emoji": "🫙",
+  "aisle": "boulangerie",
+  "pricePerKgOrL": 15,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "psyllium": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
  }
 }

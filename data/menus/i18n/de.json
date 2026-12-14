@@ -4516,6 +4516,649 @@
         "Das Öl erhitzen, mit zwei Löffeln kleine Teigkugeln hineingeben und 4 Minuten frittieren, dabei wenden.",
         "Die Krapfen auf Küchenpapier abtropfen lassen und lauwarm servieren."
       ]
+    },
+    "fromage-frais-ail-fines-herbes-maison": {
+      "title": "Selbstgemachter Frischkäse mit Knoblauch und Kräutern",
+      "steps": [
+        "Den Quark in ein sauberes Tuch geben, das über einem Sieb liegt, und 12 Stunden im Kühlschrank abtropfen lassen, bis er dick und streichfähig ist.",
+        "Knoblauch, Schnittlauch und Petersilie sehr fein hacken.",
+        "Den abgetropften Käse mit Knoblauch, Kräutern, Salz und Pfeffer verrühren.",
+        "Zwei Stunden im Kühlschrank durchziehen lassen, damit sich die Aromen entfalten, dann in einer geschlossenen Dose aufbewahren."
+      ]
+    },
+    "mozzarella-maison-30-minutes": {
+      "title": "Selbstgemachter Mozzarella in 30 Minuten",
+      "steps": [
+        "Die Zitronensäure in 100 ml kaltem Wasser auflösen, in 2 Liter kalte Vollmilch (keine H-Milch) gießen und unter Rühren langsam auf 32 °C erwärmen.",
+        "Vom Herd nehmen, das in 50 ml kaltem Wasser verdünnte Lab zugeben, 30 Sekunden rühren, abdecken und 20 Minuten ruhen lassen, bis der Bruch fest ist.",
+        "Den Bruch in 2 cm große Würfel schneiden, 5 Minuten unter vorsichtigem Rühren auf 40 °C erwärmen und dann in einem Sieb abtropfen lassen, dabei leicht pressen.",
+        "Wasser mit dem Salz auf 80 °C erhitzen, den Bruch portionsweise eintauchen und mit einem Löffel oder sauberen Handschuhen ziehen, bis er glatt und glänzend ist.",
+        "Zu Kugeln formen, 10 Minuten in Eiswasser abschrecken und dann im Kühlschrank in etwas Salzwasser aufbewahren."
+      ]
+    },
+    "ricotta-maison": {
+      "title": "Selbstgemachter Ricotta",
+      "steps": [
+        "Milch, Sahne und Salz in einem Topf mit dickem Boden unter gelegentlichem Rühren auf 85 °C erhitzen, damit die Milch nicht anbrennt.",
+        "Vom Herd nehmen, den Essig zugießen, nur einmal vorsichtig umrühren und 10 Minuten ungestört ruhen lassen: An der Oberfläche bilden sich Flocken.",
+        "Die Flocken mit einer Schaumkelle abschöpfen und in ein mit einem sauberen Tuch ausgelegtes Sieb geben, dann je nach gewünschter Festigkeit 20 Minuten abtropfen lassen.",
+        "Abkühlen lassen und im Kühlschrank in einer geschlossenen Dose aufbewahren."
+      ]
+    },
+    "paneer-maison": {
+      "title": "Selbstgemachter Paneer",
+      "steps": [
+        "Die Vollmilch in einem großen Topf zum Köcheln bringen und dabei oft umrühren, damit sie nicht ansetzt.",
+        "Vom Herd nehmen, den Saft der Zitronen nach und nach zugeben und vorsichtig rühren, bis sich der Bruch von der Molke trennt, die klar werden soll.",
+        "In ein mit einem sauberen Tuch ausgelegtes Sieb gießen, kurz mit kaltem Wasser abspülen, um die Säure zu entfernen, dann das Tuch schließen und die Flüssigkeit ausdrücken.",
+        "Das Bündel 1 Stunde unter einem Gewicht von 1 bis 2 kg pressen, dann den Paneer in Würfel schneiden."
+      ]
+    },
+    "fromage-blanc-maison": {
+      "title": "Selbstgemachter Quark",
+      "steps": [
+        "Die Vollmilch unter Rühren auf 30 °C erwärmen, vom Herd nehmen, den Naturjoghurt zugeben und gut verrühren, damit sich die Kulturen verteilen.",
+        "Das in einem Löffel kaltem Wasser verdünnte Lab zugeben, 20 Sekunden vorsichtig rühren und abdecken.",
+        "Etwa 15 Stunden bei Raumtemperatur um 22 °C ohne Bewegen oder Rühren dick werden lassen, bis die Dickmilch fest ist und sich vom Rand löst.",
+        "Die Masse mit einer Kelle in ein mit einem sauberen Tuch ausgelegtes Sieb geben und je nach gewünschter Konsistenz 2 Stunden im Kühlschrank abtropfen lassen, dann in einem verschlossenen Glas aufbewahren."
+      ]
+    },
+    "poitrine-salee-maison-bacon-lardons": {
+      "title": "Selbstgemachter gepökelter Schweinebauch für Bacon und Speckwürfel, ohne Nitrit",
+      "steps": [
+        "Salz, Zucker, Pfeffer, Thymian und zerbröseltes Lorbeerblatt mischen.",
+        "Den Schweinebauch rundum mit der Mischung einreiben, in einen Beutel oder eine abgedeckte Form legen und 7 Tage im Kühlschrank ruhen lassen, dabei täglich wenden und die Flüssigkeit abgießen.",
+        "Mit kaltem Wasser abspülen, gut trocknen und dann 24 Stunden unbedeckt auf einem Gitter im Kühlschrank trocknen lassen.",
+        "Dünn aufschneiden, um Bacon zu erhalten, oder in Speckwürfel schneiden.",
+        "Vor dem Verzehr durchgaren: Ohne Nitrit bleibt die Farbe blass. 10 Tage im Kühlschrank aufbewahren oder portionsweise einfrieren."
+      ]
+    },
+    "saucisses-porc-maison": {
+      "title": "Selbstgemachte Schweinswürste im Naturdarm",
+      "steps": [
+        "Schweinenacken und Schweinebauch würfeln, 30 Minuten ins Gefrierfach stellen, damit sie sehr kalt sind, und dann durch die mittlere Scheibe des Fleischwolfs drehen.",
+        "Das Hackfleisch mit Salz, Pfeffer, Muskat und dem geschälten, zerdrückten Knoblauch vermengen und von Hand kneten, bis die Masse gleichmäßig und klebrig ist.",
+        "Eine Stunde im Kühlschrank ruhen lassen und ein kleines gebratenes Bällchen probieren, um die Würzung anzupassen.",
+        "Den Schweinedarm unter kaltem Wasser spülen, auf die Füllrohrtülle ziehen, dann nicht zu fest füllen und alle 12 cm eindrehen, um die Würste zu formen.",
+        "Luftblasen mit einer Nadel anstechen, 3 Tage im Kühlschrank aufbewahren oder einfrieren und vor dem Servieren durchgaren (70 °C Kerntemperatur)."
+      ]
+    },
+    "merguez-maison": {
+      "title": "Selbstgemachte Merguez mit Lamm und Harissa",
+      "steps": [
+        "Lammschulter und Rinderschulter würfeln, 30 Minuten ins Gefrierfach stellen und dann durch die mittlere Scheibe des Fleischwolfs drehen.",
+        "Die Korianderkörner zerstoßen und mit Harissa, Kreuzkümmel, Paprika, geschältem, zerdrücktem Knoblauch und Salz unter das Fleisch kneten, bis eine gleichmäßige Masse entsteht, dann 1 Stunde im Kühlschrank ruhen lassen.",
+        "Den Schafsdarm unter kaltem Wasser spülen, auf die Füllrohrtülle ziehen, nicht zu fest füllen und alle 12 cm eindrehen, um die Merguez zu formen.",
+        "Luftblasen anstechen, dann 3 Tage im Kühlschrank aufbewahren oder einfrieren.",
+        "In der Pfanne oder auf dem Grill 10 bis 12 Minuten braten und dabei wenden, bis sie durchgegart sind (70 °C Kerntemperatur)."
+      ]
+    },
+    "steak-hache-maison": {
+      "title": "Selbstgemachte Hacksteaks vom Rind",
+      "steps": [
+        "Die Rinderschulter in sehr kalte Würfel schneiden und durch die mittlere Scheibe des Fleischwolfs drehen, nicht pürieren, damit die Struktur erhalten bleibt.",
+        "Das Salz zugeben und mit den Fingerspitzen locker vermengen, ohne das Fleisch zu stark zu bearbeiten.",
+        "4 Steaks von etwa 2 cm Dicke formen und 15 Minuten im Kühlschrank ruhen lassen, damit sie ihre Form halten.",
+        "Erst kurz vor dem Braten pfeffern, dann in einer sehr heißen Pfanne auf jeder Seite 3 bis 4 Minuten braten, bis sie durchgegart sind (70 °C Kerntemperatur)."
+      ]
+    },
+    "foie-gras-mi-cuit-maison": {
+      "title": "Selbstgemachte halbgegarte Foie-gras-Terrine",
+      "steps": [
+        "Die Foie gras 1 Stunde vorher herausnehmen, um sie zu temperieren, und die beiden Lappen vorsichtig trennen.",
+        "Die Adern mit der Messerspitze herausziehen und die Foie gras mit Salz, Pfeffer und Zucker würzen.",
+        "Die Lappen fest in eine Terrinenform drücken, damit keine Lufteinschlüsse entstehen.",
+        "Im Wasserbad im Ofen bei 100 °C 30 bis 40 Minuten garen, bis mit einem Thermometer 55 °C im Kern erreicht sind.",
+        "Abkühlen lassen, dann leicht beschweren, abdecken und vor dem Servieren 2 Tage im Kühlschrank ruhen lassen."
+      ]
+    },
+    "terrine-campagne-maison": {
+      "title": "Hausgemachte Landterrine",
+      "steps": [
+        "Schweinenacken, Bauchfleisch und Geflügelleber mit Zwiebel und Knoblauch grob hacken und mit Ei, Salz, Pfeffer, Muskat und Thymian vermengen.",
+        "Die Masse in eine Terrinenform drücken, die Lorbeerblätter darauflegen und die Form abdecken.",
+        "Im Wasserbad im Ofen bei 160 °C 1 Stunde 30 Minuten garen, bis die Kerntemperatur 72 °C erreicht.",
+        "Abkühlen lassen, mit einem leichten Gewicht beschweren und vor dem Servieren 24 Stunden kalt stellen."
+      ]
+    },
+    "pate-a-pizza-maison": {
+      "title": "Hausgemachter Pizzateig",
+      "steps": [
+        "Mehl, Hefe, Salz und Zucker mischen, dann 300 ml lauwarmes Wasser und das Olivenöl zugeben.",
+        "10 Minuten kneten, bis der Teig glatt, weich und elastisch ist.",
+        "Abgedeckt 1 Stunde bei Raumtemperatur gehen lassen, bis sich der Teig verdoppelt hat.",
+        "Den Teig zusammenschlagen, in 3 Portionen teilen und nach Rezept dünn ausrollen."
+      ]
+    },
+    "pate-brisee-maison": {
+      "title": "Hausgemachter Mürbeteig",
+      "steps": [
+        "Mehl, Salz und die kalte, gewürfelte Butter mit den Fingerspitzen zu einer sandigen Masse verreiben.",
+        "Das Ei und 2 Esslöffel kaltes Wasser zugeben und den Teig ein- oder zweimal mit dem Handballen ausstreichen, ohne ihn zu stark zu bearbeiten.",
+        "Zu einer Kugel formen, in Folie wickeln und 30 Minuten im Kühlschrank ruhen lassen.",
+        "Den Teig auf einer bemehlten Fläche in der gewünschten Dicke ausrollen."
+      ]
+    },
+    "pate-sablee-maison": {
+      "title": "Hausgemachter Sandteig",
+      "steps": [
+        "Mehl, Salz und die kalte, gewürfelte Butter mit den Fingerspitzen verreiben, dann den Puderzucker zugeben.",
+        "Das Ei zugeben und nur so lange mischen, bis ein Teig entsteht, ohne ihn zu kneten.",
+        "Den Teig zu einer Scheibe flachdrücken, in Folie wickeln und 1 Stunde im Kühlschrank ruhen lassen.",
+        "Auf 3 mm ausrollen, eine Form auslegen und 20 Minuten bei 180 °C im Ofen blind backen."
+      ]
+    },
+    "pate-sucree-maison": {
+      "title": "Hausgemachter Mürbeteig für Süßes",
+      "steps": [
+        "Die weiche Butter mit Puderzucker, Salz und gemahlenen Mandeln verrühren, bis die Masse glatt und hell ist.",
+        "Das Ei und dann das Mehl auf einmal zugeben und nur so lange mischen, bis ein Teig entsteht.",
+        "Den Teig zu einer Scheibe flachdrücken, in Folie wickeln und 1 Stunde im Kühlschrank ruhen lassen.",
+        "Auf 3 mm ausrollen, eine Form auslegen und 20 Minuten bei 180 °C im Ofen blind backen."
+      ]
+    },
+    "pate-a-beignets-maison": {
+      "title": "Hausgemachter Beignetteig",
+      "steps": [
+        "Mehl, Backpulver, Zucker und Salz mischen, eine Mulde formen, die Eier hineinschlagen und mit der Milch zu einem glatten, klumpenfreien Teig verrühren.",
+        "Den Teig 30 Minuten bei Raumtemperatur ruhen lassen.",
+        "Das Sonnenblumenöl in einem hohen Topf auf 170 °C erhitzen.",
+        "Löffelweise Teig oder in Teig getauchte Fruchtstücke hineingeben, 3 Minuten unter Wenden frittieren und auf Küchenpapier abtropfen lassen."
+      ]
+    },
+    "pate-a-raviolis-maison": {
+      "title": "Hausgemachter Ravioliteig",
+      "steps": [
+        "Mehl und Salz mischen, Eier und Olivenöl zugeben und 10 Minuten zu einem festen, glatten Teig kneten.",
+        "Den Teig in Folie wickeln und 30 Minuten bei Raumtemperatur ruhen lassen.",
+        "Den Teig mit dem Nudelholz oder der Nudelmaschine sehr dünn, auf 1 mm, ausrollen und leicht bemehlen.",
+        "Je nach Füllung Quadrate oder Kreise ausschneiden und den Teig bis zum Füllen unter einem feuchten Tuch aufbewahren."
+      ]
+    },
+    "pates-lasagne-maison": {
+      "title": "Hausgemachte Lasagneplatten",
+      "steps": [
+        "Aus Mehl und Salz einen Berg mit Mulde formen, die Eier hineinschlagen, vermengen und 10 Minuten zu einem glatten Teig kneten.",
+        "Den Teig in Folie wickeln und 30 Minuten bei Raumtemperatur ruhen lassen.",
+        "Den Teig zu großen, dünnen Platten von 1 bis 2 mm ausrollen, leicht bemehlen und in Rechtecke von etwa 10 mal 20 cm schneiden.",
+        "Die Platten 15 Minuten auf einem bemehlten Tuch trocknen lassen und vor dem Schichten 2 Minuten in kochendes Wasser tauchen."
+      ]
+    },
+    "pates-fraiches-oeufs-maison": {
+      "title": "Hausgemachte frische Eiernudeln, Tagliatelle",
+      "steps": [
+        "Mehl, Eier und Salz 10 Minuten zu einem festen, glatten Teig kneten.",
+        "Den Teig in Folie wickeln und 30 Minuten bei Raumtemperatur ruhen lassen.",
+        "Den Teig mehrmals durch die Nudelmaschine drehen und dabei die Dicke jedes Mal bis auf 1 mm verringern, leicht bemehlen.",
+        "Jede bemehlte Teigbahn locker aufrollen und in 6 mm breite Streifen schneiden, so entstehen Tagliatelle.",
+        "Die Tagliatelle als Nester auf ein bemehltes Tuch legen, 30 Minuten trocknen lassen und dann 2 bis 3 Minuten in einem großen Topf mit kochendem Salzwasser garen."
+      ]
+    },
+    "gnocchi-pommes-de-terre-maison": {
+      "title": "Hausgemachte Kartoffelgnocchi",
+      "steps": [
+        "Die Kartoffeln ungeschält als Pellkartoffeln etwa 35 Minuten in kochendem Wasser garen, bis sie weich sind.",
+        "Noch heiß pellen, durch die Kartoffelpresse drücken, 10 Minuten abkühlen lassen, dann Mehl, Ei und die Hälfte des Salzes zugeben und rasch zu einem weichen Teig verkneten.",
+        "Den Teig zu 2 cm dicken Rollen formen, in 2 cm lange Stücke schneiden und leicht mit einer Gabel eindrücken.",
+        "Die Gnocchi portionsweise in einem großen Topf mit kochendem Wasser und dem restlichen Salz ziehen lassen und herausnehmen, sobald sie an die Oberfläche steigen, nach etwa 2 bis 3 Minuten."
+      ]
+    },
+    "pate-a-gyoza-maison": {
+      "title": "Gyoza-Teig selbst gemacht",
+      "steps": [
+        "Mehl und Salz mischen, 150 ml heißes Wasser zugießen und 8 Minuten zu einem glatten, geschmeidigen Teig kneten.",
+        "Den Teig abdecken und 30 Minuten ruhen lassen.",
+        "Den Teig in 24 kleine Kugeln teilen und auf einer bemehlten Fläche zu sehr dünnen Scheiben von 8 cm Durchmesser ausrollen.",
+        "Die Scheiben sofort füllen und falten oder bemehlt unter Folie stapeln und im Kühlschrank aufbewahren."
+      ]
+    },
+    "feuilles-brick-maison": {
+      "title": "Brickteig-Blätter selbst gemacht",
+      "steps": [
+        "Mehl, Speisestärke, Salz, Olivenöl und 300 ml Wasser zu einem glatten, flüssigen Teig ohne Klümpchen mixen.",
+        "Den Teig 30 Minuten bei Raumtemperatur ruhen lassen.",
+        "Einen Topf mit Wasser zum Simmern bringen und eine umgedrehte beschichtete Pfanne daraufsetzen. Den Teig mit einem Pinsel hauchdünn auf dem Pfannenboden verstreichen, 30 Sekunden garen, bis sich die Ränder lösen, und das Blatt ohne Wenden abziehen.",
+        "Die Blätter mit Backpapier dazwischen stapeln, in Folie wickeln und im Kühlschrank aufbewahren."
+      ]
+    },
+    "pate-filo-maison": {
+      "title": "Filoteig selbst gemacht",
+      "steps": [
+        "Mehl und Salz mischen, Olivenöl, Essig und 150 ml lauwarmes Wasser zugeben und 10 Minuten zu einem glatten, elastischen Teig kneten.",
+        "Zu einer Kugel formen, leicht einölen, in Folie wickeln und 1 Stunde ruhen lassen.",
+        "Den Teig in 12 Portionen teilen, auf einer bemehlten Fläche ausrollen und dann auf einem bemehlten Küchentuch vorsichtig von Hand ziehen, bis er fast durchsichtig ist.",
+        "Die Blätter sofort verwenden oder bemehlt unter einem feuchten Tuch stapeln, damit sie nicht austrocknen."
+      ]
+    },
+    "levain-naturel-maison": {
+      "title": "Natürlicher Sauerteig-Ansatz selbst gemacht",
+      "steps": [
+        "Tag 1: 50 g Vollkornmehl und 50 ml ungechlortes Wasser in einem großen sauberen Glas verrühren, locker abdecken und 24 Stunden bei 24-26 °C stehen lassen. Für einen lebhafteren Start am ersten Tag die Hälfte des Vollkornmehls durch Roggenmehl ersetzen.",
+        "Tag 2 bis 7: Jeden Tag die Hälfte der Mischung entfernen, dann 50 g Vollkornmehl und 50 ml Wasser zugeben, verrühren und wieder abdecken.",
+        "Der Ansatz ist fertig, wenn er sich 4 bis 8 Stunden nach dem Füttern verdoppelt, viele Blasen hat und angenehm säuerlich riecht. Bei Schimmel auf der Oberfläche oder ranzigem Geruch wegwerfen und neu beginnen.",
+        "Den Ansatz im Kühlschrank in einem nicht fest verschlossenen Glas aufbewahren und einmal pro Woche füttern."
+      ]
+    },
+    "pain-au-levain-maison": {
+      "title": "Sauerteigbrot selbst gemacht im Gusstopf",
+      "steps": [
+        "Autolyse: Das Mehl mit 350 ml Wasser verrühren, bis kein trockenes Mehl mehr zu sehen ist, und 30 Minuten ruhen lassen.",
+        "Den aktiven Sauerteig und das Salz zugeben und etwa 5 Minuten kneten, damit sie sich verbinden.",
+        "Den Teig 4 bis 5 Stunden bei Raumtemperatur gehen lassen (Stockgare) und dabei alle 30 Minuten 4-mal dehnen und falten.",
+        "Den Teig zu einer Kugel formen, in ein bemehltes Gärkörbchen legen, mit Folie abdecken und 12 Stunden im Kühlschrank reifen lassen (Stückgare).",
+        "Einen Gusstopf mit Deckel in den Ofen stellen und 30 Minuten bei 250 °C vorheizen.",
+        "Den Teig in den heißen Topf stürzen, die Oberfläche einschneiden, abdecken und 20 Minuten backen, dann den Deckel abnehmen und 25 Minuten bei 230 °C weiterbacken, bis die Kruste tief goldbraun ist."
+      ]
+    },
+    "pains-hot-dog-maison": {
+      "title": "Hot-Dog-Brötchen selbst gemacht",
+      "steps": [
+        "Die Milch lauwarm erwärmen, Hefe und Zucker darin verrühren und 10 Minuten stehen lassen, bis die Mischung schäumt.",
+        "Mehl, Salz, das verquirlte Ei und die weiche Butter zugeben und 10 Minuten zu einem geschmeidigen, nicht mehr klebenden Teig kneten.",
+        "Abdecken und 1 Stunde gehen lassen, bis sich der Teig verdoppelt hat.",
+        "Den Teig zusammenschlagen, in 8 Portionen teilen, jede zu einem 15 cm langen Brötchen formen, auf ein Blech legen und 30 Minuten gehen lassen.",
+        "Mit Milch bestreichen und 15 Minuten bei 190 °C goldbraun backen, dann auf einem Gitter auskühlen lassen."
+      ]
+    },
+    "pain-sans-gluten-maison": {
+      "title": "Glutenfreies Brot selbst gemacht",
+      "steps": [
+        "In einer Schüssel Reismehl, Tapiokastärke, Flohsamenschalen, Hefe, Zucker und Salz mischen.",
+        "Olivenöl und 400 ml lauwarmes Wasser zugeben, 3 Minuten zu einem dicken, klebrigen Teig verrühren und 10 Minuten quellen lassen.",
+        "Den Teig in eine geölte Kastenform füllen, mit einem nassen Spatel glatt streichen und abgedeckt 1 Stunde gehen lassen, bis er um ein Drittel aufgegangen ist.",
+        "45 Minuten bei 200 °C backen und vor dem Anschneiden vollständig auf einem Gitter auskühlen lassen."
+      ]
+    },
+    "english-muffins-maison": {
+      "title": "English Muffins selbst gemacht",
+      "steps": [
+        "Die Milch mit der Butter erwärmen, bis die Butter schmilzt, Hefe und Zucker darin verrühren und 10 Minuten stehen lassen, bis die Mischung schäumt.",
+        "Mehl und Salz zugeben, 8 Minuten kneten, dann abdecken und 1 Stunde gehen lassen, bis sich der Teig verdoppelt hat.",
+        "Den Teig 2 cm dick ausrollen, 8 Kreise von 8 cm ausstechen, in der Polenta wälzen und 30 Minuten gehen lassen.",
+        "Die Muffins in einer trockenen Pfanne bei schwacher Hitze etwa 5 Minuten pro Seite goldbraun braten.",
+        "Zum Durchgaren 8 Minuten bei 180 °C im Ofen backen, dann mit einer Gabel aufspalten und vor dem Servieren toasten."
+      ]
+    },
+    "chapelure-maison": {
+      "title": "Semmelbrösel selbst gemacht aus altem Baguette",
+      "steps": [
+        "Das trockene Baguette in dünne Scheiben schneiden und auf einem Backblech verteilen.",
+        "Die Scheiben 40 Minuten bei 120 °C im Ofen trocknen, nach der Hälfte der Zeit wenden, bis sie hart und spröde, aber nicht braun sind.",
+        "Vollständig abkühlen lassen, dann in kurzen Intervallen fein mixen und leicht salzen.",
+        "Die Semmelbrösel in einem luftdichten Glas, völlig trocken und vor Feuchtigkeit geschützt aufbewahren."
+      ]
+    },
+    "feta-maison-en-saumure": {
+      "title": "Selbstgemachter Feta in Salzlake",
+      "steps": [
+        "Die Milch unter Rühren auf 32 °C erwärmen, vom Herd nehmen, den Naturjoghurt zugeben, verrühren und 30 Minuten ruhen lassen, damit sich die Kulturen entwickeln.",
+        "Das in 50 ml kaltem Wasser verdünnte Lab zugeben, 30 Sekunden rühren, abdecken und 1 Stunde dick werden lassen, bis der Bruch glatt bricht.",
+        "Den Bruch in 2 cm große Würfel schneiden, 10 Minuten ruhen lassen, dann vorsichtig in ein mit einem sauberen Tuch ausgelegtes Sieb gießen und 6 Stunden abtropfen lassen, dabei einmal wenden.",
+        "Den Käse in große Würfel schneiden, rundum mit 20 g Salz einreiben und 12 Stunden im Kühlschrank ruhen lassen.",
+        "60 g Salz in 600 ml Wasser auflösen, die Würfel in einem sauberen Glas darin einlegen und vor dem Verzehr 3 Tage im Kühlschrank reifen lassen."
+      ]
+    },
+    "halloumi-maison": {
+      "title": "Selbstgemachter Halloumi",
+      "steps": [
+        "Die Milch auf 32 °C erwärmen, vom Herd nehmen, das in 50 ml kaltem Wasser verdünnte Lab zugeben, 30 Sekunden rühren, abdecken und 45 Minuten dick werden lassen, bis der Bruch fest ist.",
+        "Den Bruch in 1 cm große Würfel schneiden, 15 Minuten unter vorsichtigem Rühren auf 40 °C erwärmen und dann über einem Topf abtropfen lassen, um die Molke aufzufangen.",
+        "Den Bruch in ein mit einem sauberen Tuch ausgelegtes Sieb drücken, 45 Minuten unter einem Gewicht pressen und dann in Blöcke schneiden.",
+        "Die aufgefangene Molke auf 90 °C erhitzen und die Blöcke etwa 20 Minuten darin pochieren, bis sie an die Oberfläche steigen und fest sind.",
+        "Die Blöcke abtropfen lassen, mit dem Salz einreiben und nach Belieben mit gehackter Minze bestreuen, dann falten oder so lassen und im Kühlschrank aufbewahren."
+      ]
+    },
+    "cream-cheese-maison": {
+      "title": "Selbstgemachter Frischkäse (Cream Cheese)",
+      "steps": [
+        "Milch, Sahne und Salz in einem Topf unter gelegentlichem Rühren auf 85 °C erhitzen.",
+        "Vom Herd nehmen, den Zitronensaft zugießen, vorsichtig rühren und 10 Minuten ruhen lassen: Der Bruch trennt sich von der Molke.",
+        "In ein mit einem sauberen Tuch ausgelegtes Sieb gießen und 3 Stunden im Kühlschrank abtropfen lassen, bis die Masse dick ist.",
+        "Den abgetropften Bruch 1 Minute pürieren, bei Bedarf etwas Molke zugeben, bis die Masse glatt und cremig ist, dann in einem verschlossenen Glas aufbewahren."
+      ]
+    },
+    "mascarpone-maison": {
+      "title": "Selbstgemachter Mascarpone",
+      "steps": [
+        "Die Sahne in einen Topf über einem leise köchelnden Wasserbad geben und 10 Minuten unter Rühren auf 85 °C erhitzen, bis sie den Löffel überzieht.",
+        "Den Saft einer halben Zitrone zugeben, rühren und weitere 5 Minuten bei 85 °C erhitzen: Die Sahne wird deutlich dicker.",
+        "Vom Herd nehmen, lauwarm abkühlen lassen und dann in ein mit einem sauberen Tuch ausgelegtes Sieb über einer Schüssel gießen.",
+        "Abdecken und 12 Stunden im Kühlschrank abtropfen lassen, dann den Mascarpone vorsichtig verrühren und in einem verschlossenen Glas aufbewahren."
+      ]
+    },
+    "chevre-frais-maison": {
+      "title": "Selbstgemachter Ziegenfrischkäse",
+      "steps": [
+        "Die Ziegenmilch unter Rühren auf 25 °C erwärmen, vom Herd nehmen, den Naturjoghurt und dann das in einem Löffel kaltem Wasser verdünnte Lab zugeben und 20 Sekunden vorsichtig rühren.",
+        "Abdecken und etwa 18 Stunden bei 22 °C ohne Bewegen dick werden lassen, bis die Masse fest ist und oben etwas Molke steht.",
+        "Die Masse mit einer Kelle in Käseformen füllen, die auf einem Gitter stehen, und 12 Stunden im Kühlschrank abtropfen lassen.",
+        "Die Käse aus den Formen lösen, oberflächlich mit dem feinen Salz bestreuen und im Kühlschrank aufbewahren."
+      ]
+    },
+    "burrata-maison": {
+      "title": "Burrata selbst gemacht mit Stracciatella",
+      "steps": [
+        "Die kalte Milch in einen großen Topf gießen, die in 100 ml kaltem Wasser aufgelöste Zitronensäure zugeben und unter vorsichtigem Rühren auf 32 °C erwärmen.",
+        "Vom Herd nehmen, das in 50 ml kaltem Wasser verdünnte Lab zugeben, 10 Sekunden rühren, abdecken und 10 Minuten ruhen lassen, bis der Käsebruch fest ist.",
+        "Den Bruch in Würfel schneiden, 5 Minuten unter vorsichtigem Rühren auf 40 °C erwärmen, dann mit einer Schaumkelle herausnehmen und einige Minuten abtropfen lassen.",
+        "Den Bruch in sehr heißes Wasser (80 °C) mit 1 Teelöffel Salz tauchen und mit zwei Löffeln kneten, bis er glatt, glänzend und elastisch ist.",
+        "Ein Drittel des Mozzarellas abnehmen, fein zerzupfen und mit der Sahne und einer Prise Salz zur Stracciatella vermengen.",
+        "Den Rest zu 4 Scheiben ziehen, mit Stracciatella füllen, die Ränder zusammendrücken, sodass 4 Burrata entstehen, und kühl gelagert innerhalb von 2 Tagen essen."
+      ]
+    },
+    "yaourt-nature-maison": {
+      "title": "Naturjoghurt selbst gemacht",
+      "steps": [
+        "Die Milch unter Rühren 5 Minuten auf 85 °C erhitzen und dann auf 42-45 °C abkühlen lassen.",
+        "Den Naturjoghurt mit etwas lauwarmer Milch glatt rühren, dann in die restliche Milch geben und vorsichtig verrühren.",
+        "In saubere Gläser füllen, abdecken und 8 Stunden bei 42-45 °C ruhen lassen, im Joghurtbereiter oder im ausgeschalteten Backofen bei eingeschaltetem Licht, ohne die Gläser zu bewegen.",
+        "Die Gläser verschließen und mindestens 4 Stunden kühlen, bevor der Joghurt gegessen wird; ein Glas als Ferment für den nächsten Ansatz aufheben."
+      ]
+    },
+    "yaourt-grec-maison": {
+      "title": "Dickes griechisches Joghurt selbst gemacht",
+      "steps": [
+        "Die Milch unter Rühren 5 Minuten auf 85 °C erhitzen und dann auf 42-45 °C abkühlen lassen.",
+        "Den Joghurt mit etwas lauwarmer Milch glatt rühren, in die restliche Milch geben und vorsichtig verrühren.",
+        "In ein großes sauberes Gefäß füllen, abdecken und 8 Stunden bei 42-45 °C ruhen lassen, im Joghurtbereiter oder im ausgeschalteten Backofen bei eingeschaltetem Licht.",
+        "Den Joghurt in ein mit einem sauberen Tuch ausgelegtes Sieb über einer Schüssel geben und 3 Stunden im Kühlschrank abtropfen lassen, bis er dick ist.",
+        "Den abgetropften Joghurt kurz glatt rühren, in Gläser füllen und kühl aufbewahren."
+      ]
+    },
+    "skyr-maison": {
+      "title": "Skyr selbst gemacht",
+      "steps": [
+        "Die Magermilch 10 Minuten unter häufigem Rühren auf 90 °C erhitzen und dann auf 40 °C abkühlen lassen.",
+        "Das Skyr mit etwas lauwarmer Milch glatt rühren, mit einigen Tropfen in einem Esslöffel kaltem Wasser verdünntem Lab zur restlichen Milch geben und vorsichtig verrühren.",
+        "Abdecken und 10 Stunden bei 40 °C ruhen lassen, im ausgeschalteten Backofen bei eingeschaltetem Licht oder im Joghurtbereiter, bis die Milch fest gestockt ist.",
+        "2 Stunden im Kühlschrank kühlen, dann in ein mit einem sauberen Tuch ausgelegtes Sieb über einer Schüssel geben und 6 Stunden kühl abtropfen lassen.",
+        "Das abgetropfte Skyr glatt rühren, in Gläser füllen und kühl aufbewahren; 100 g als Ferment für den nächsten Ansatz zurücklegen."
+      ]
+    },
+    "kefir-de-lait-maison": {
+      "title": "Milchkefir selbst gemacht",
+      "steps": [
+        "Die Kefirknollen in ein großes sauberes Glas geben und die Milch in Raumtemperatur darübergießen.",
+        "Mit einem sauberen Tuch oder einem locker aufgelegten Deckel abdecken und 24 Stunden bei Raumtemperatur (20-25 °C) fermentieren lassen, vor direktem Licht geschützt.",
+        "Mit einem Holzlöffel umrühren und dann durch ein Kunststoffsieb über einer Schüssel gießen, um die Kefirknollen aufzufangen.",
+        "Den Kefir kühl stellen und die Knollen für den nächsten Ansatz in frische Milch geben."
+      ]
+    },
+    "beurre-maison": {
+      "title": "Butter selbst gemacht aus geschlagener Sahne",
+      "steps": [
+        "Die sehr kalte Sahne in die Schüssel der Küchenmaschine gießen und diese höchstens zur Hälfte füllen.",
+        "Bei mittlerer Geschwindigkeit schlagen: Die Sahne wird erst steif, dann körnig und trennt sich schließlich in gelbe Butterkörner und flüssige Buttermilch (etwa 10 Minuten).",
+        "Die Buttermilch abgießen und auffangen, sie lässt sich zum Kochen aufbewahren.",
+        "Die Butter in eiskaltem Wasser mit einem Spatel kneten, bis das Wasser klar bleibt, damit alle Buttermilch entfernt wird und sie länger haltbar ist.",
+        "Nach Belieben eine Prise Salz einkneten, zu einem Block formen, in Backpapier wickeln und kühl lagern."
+      ]
+    },
+    "creme-fraiche-maison": {
+      "title": "Crème fraîche selbst gemacht, dick und mild säuerlich",
+      "steps": [
+        "Die Sahne in einem Topf sanft auf 30-35 °C (nur lauwarm) erwärmen, ohne sie zu kochen.",
+        "Vom Herd nehmen, den Joghurt zugeben, vorsichtig verrühren und in ein sauberes Glas füllen.",
+        "Mit einem sauberen Tuch abdecken und 24 Stunden bei Raumtemperatur (20-25 °C) andicken lassen, bis die Sahne dick und leicht säuerlich ist.",
+        "Umrühren, das Glas verschließen und mindestens 6 Stunden kühlen, denn die Crème fraîche wird in der Kälte noch dicker."
+      ]
+    },
+    "ghee-maison": {
+      "title": "Ghee selbst gemacht",
+      "steps": [
+        "Die Butter in Stücke schneiden und in einem dickwandigen Topf bei sehr schwacher Hitze schmelzen. Nach Belieben einige Bockshornkleesamen für das Aroma zugeben.",
+        "20 bis 25 Minuten ohne Rühren sanft köcheln lassen: Schaum steigt auf, dann setzen sich weiße Rückstände am Boden ab und die Flüssigkeit wird goldgelb und duftet nussig.",
+        "Vom Herd nehmen, sobald die Rückstände leicht gebräunt sind, 5 Minuten ruhen lassen und dann den Schaum abschöpfen.",
+        "Das warme Ghee durch ein feines Tuch oder einen Kaffeefilter in ein sauberes, trockenes Glas filtern und vor dem Verschließen abkühlen lassen."
+      ]
+    },
+    "lait-amande-maison": {
+      "title": "Mandelmilch selbst gemacht",
+      "steps": [
+        "Die Mandeln 8 bis 12 Stunden (über Nacht) in kaltem Wasser einweichen, dann abgießen und abspülen.",
+        "Die Mandeln mit 1 Liter kaltem Wasser 2 Minuten mixen (für eine leicht süße Milch nach Wunsch die entsteinte Dattel mitmixen), bis eine weiße, glatte Flüssigkeit entsteht.",
+        "Durch ein feines Tuch oder einen Nussmilchbeutel filtern und kräftig auspressen, um alle Milch zu gewinnen.",
+        "In eine saubere Flasche füllen und bis zu 3 Tage im Kühlschrank aufbewahren, vor dem Servieren schütteln."
+      ]
+    },
+    "lait-avoine-maison": {
+      "title": "Haferdrink selbst gemacht",
+      "steps": [
+        "100 g Haferflocken und eine Prise Salz mit 1 Liter sehr kaltem Wasser in einen Mixer geben.",
+        "Nur 20 bis 30 Sekunden mixen, nicht länger, damit der Drink nicht schleimig wird.",
+        "Durch ein feines Tuch oder einen Nussmilchbeutel gießen, ohne zu pressen, und einfach abtropfen lassen.",
+        "In eine saubere Flasche füllen, kühlen und vor dem Servieren schütteln; hält sich 3 Tage."
+      ]
+    },
+    "lait-coco-maison": {
+      "title": "Selbstgemachte Kokosmilch in 10 Minuten",
+      "steps": [
+        "500 ml heißes, nicht kochendes Wasser mit einer Prise Salz über die Kokosraspeln gießen und 10 Minuten ziehen lassen.",
+        "2 Minuten auf voller Stufe mixen, bis eine dicke weiße Flüssigkeit entsteht.",
+        "Durch ein sauberes Tuch oder ein feines Sieb abseihen und kräftig ausdrücken, um die ganze Milch zu gewinnen.",
+        "In eine saubere Flasche füllen, im Kühlschrank aufbewahren und vor jedem Gebrauch schütteln."
+      ]
+    },
+    "tofu-maison": {
+      "title": "Selbstgemachter Tofu aus getrockneten Sojabohnen",
+      "steps": [
+        "250 g getrocknete Sojabohnen 12 Stunden in reichlich kaltem Wasser einweichen, dann abgießen und abspülen.",
+        "Die Sojabohnen mit 1,2 Liter frischem Wasser pürieren, in einen Topf geben, unter Rühren aufkochen und dann 15 Minuten bei niedriger Hitze garen, dabei abschäumen.",
+        "Durch ein Tuch seihen und kräftig ausdrücken, um die Sojamilch zu erhalten, dann auf etwa 80 °C abkühlen lassen.",
+        "5 g Nigari in 100 ml heißem Wasser auflösen, in drei Portionen unter vorsichtigem Rühren in die Milch geben, abdecken und 15 Minuten gerinnen lassen.",
+        "Die Masse in eine mit einem Tuch ausgelegte Form geben, 20 Minuten mit einem Gewicht pressen, dann stürzen und in kaltem Wasser im Kühlschrank aufbewahren."
+      ]
+    },
+    "seitan-maison": {
+      "title": "Selbstgemachtes Seitan aus Weizengluten",
+      "steps": [
+        "300 g Weizengluten mit 250 ml kaltem Wasser und 2 EL Sojasauce vermengen, 5 Minuten zu einem elastischen Teig kneten und 15 Minuten ruhen lassen.",
+        "Zu einer Rolle formen und in gleichmäßige Stücke schneiden.",
+        "1,5 Liter Wasser mit dem Brühwürfel, dem zerdrückten Knoblauch und 2 EL Sojasauce zum leichten Köcheln bringen.",
+        "Das Seitan in die Brühe geben, 45 Minuten sanft köcheln lassen, ohne dass es kocht, und vor dem Aufbewahren in der Brühe abkühlen lassen."
+      ]
+    },
+    "tempeh-maison": {
+      "title": "Selbstgemachter Tempeh, 36 Stunden fermentiert",
+      "steps": [
+        "300 g getrocknete Sojabohnen 12 Stunden in kaltem Wasser einweichen, dann die Bohnen zwischen den Händen reiben, um die Häutchen zu lösen, die an die Oberfläche steigen, und abspülen.",
+        "Die Sojabohnen 30 Minuten in leicht kochendem Wasser mit dem Essig garen, dann gut abtropfen und an der Luft trocknen lassen, bis die Bohnen überhaupt nicht mehr feucht sind.",
+        "Die lauwarmen Bohnen, etwa 35 °C, mit dem Tempeh-Starter mischen, zwei Gefrierbeutel mit Löchern im Abstand von 2 cm füllen und 2 cm dick flach drücken.",
+        "24 bis 36 Stunden bei 30 °C inkubieren, zum Beispiel im ausgeschalteten Ofen mit eingeschaltetem Licht oder in einem Joghurtbereiter, bis ein dichtes weißes Myzel alle Bohnen verbindet.",
+        "Den Tempeh vor dem Essen mindestens 10 Minuten in der Pfanne oder im Dampf garen, niemals roh, und im Kühlschrank aufbewahren."
+      ]
+    },
+    "miso-maison": {
+      "title": "Selbstgemachtes Miso, mehrere Monate fermentiert",
+      "steps": [
+        "300 g getrocknete Sojabohnen 12 Stunden in kaltem Wasser einweichen, dann abgießen.",
+        "Die Sojabohnen 3 Stunden zugedeckt in leicht kochendem Wasser garen (oder 1 Stunde im Schnellkochtopf), bis sie sich leicht zwischen zwei Fingern zerdrücken lassen, dann abgießen und 150 ml Kochwasser aufbewahren.",
+        "Die noch warmen Sojabohnen zerdrücken und mit dem Koji und 100 g Salz vermengen, dabei etwas Kochwasser zugeben, bis eine feste Paste entsteht, die sich zur Kugel formen lässt.",
+        "Die Paste in ein sauberes Glas drücken und dabei die Luft herauspressen, das restliche Salz obenauf streuen, mit Folie direkt auf der Oberfläche abdecken und verschließen.",
+        "6 bis 12 Monate an einem kühlen, dunklen Ort fermentieren lassen, eventuellen Schimmel an der Oberfläche mit einem sauberen Löffel entfernen und das Miso nach dem Öffnen im Kühlschrank aufbewahren."
+      ]
+    },
+    "bouillon-volaille-maison": {
+      "title": "Selbstgemachte Hühnerbrühe",
+      "steps": [
+        "Die Hähnchenschenkel mit 3 Litern kaltem Wasser in einen großen Topf geben und langsam zum Kochen bringen.",
+        "Die Unreinheiten, die in den ersten 10 Minuten an die Oberfläche steigen, sorgfältig abschöpfen.",
+        "Karotte, Zwiebel, Lauch und Sellerie in großen Stücken sowie Lorbeer, Thymian, Pfeffer und Salz zugeben und 2 Stunden bei sehr niedriger Hitze halb zugedeckt köcheln lassen.",
+        "Die Brühe durch ein feines Sieb gießen, entfetten, schnell abkühlen und im Kühlschrank oder Gefrierfach aufbewahren."
+      ]
+    },
+    "bouillon-legumes-maison": {
+      "title": "Selbstgemachte Gemüsebrühe",
+      "steps": [
+        "Das gesamte Gemüse waschen, ohne es gründlich zu schälen, dann Karotte, Zwiebel, Lauch, Sellerie und Tomate in große Stücke schneiden.",
+        "Das Gemüse mit Petersilie, Lorbeer, Pfeffer, Salz und 2 Litern kaltem Wasser in einen großen Topf geben.",
+        "Langsam zum Kochen bringen, abschäumen und dann 1 Stunde bei niedriger Hitze halb zugedeckt köcheln lassen.",
+        "Die Brühe abseihen, abkühlen lassen und im Kühlschrank oder Gefrierfach aufbewahren."
+      ]
+    },
+    "fond-brun-veau-maison": {
+      "title": "Selbstgemachter brauner Kalbsfond",
+      "steps": [
+        "Die Kalbsknochen in einer großen Form verteilen und 45 Minuten bei 230 °C im Ofen rösten, dabei wenden, bis sie gut gebräunt sind.",
+        "Karotte und Zwiebel in großen Stücken sowie das Tomatenmark zugeben und weitere 15 Minuten im Ofen rösten.",
+        "Alles in einen großen Topf geben, die Form mit etwas heißem Wasser ablöschen, mit 4 Litern kaltem Wasser bedecken, Thymian und Lorbeer zugeben, langsam zum Köcheln bringen, abschäumen und dann 6 Stunden bei sehr niedriger Hitze köcheln lassen.",
+        "Den Fond durch ein feines Sieb gießen, ruhen lassen und entfetten, dann etwa 1 Stunde auf rund 1,5 Liter glänzenden Fond einkochen und im Kühlschrank oder Gefrierfach aufbewahren."
+      ]
+    },
+    "pate-curry-rouge-maison": {
+      "title": "Selbstgemachte rote Currypaste",
+      "steps": [
+        "Koriandersamen und Kreuzkümmel 2 Minuten ohne Fett in einer Pfanne rösten und dann im Mörser fein mahlen.",
+        "Die harte äußere Schicht der Zitronengrasstängel entfernen und das Gras sehr fein schneiden, dann Knoblauch, Schalotte und Ingwer schälen und die Chilis für eine mildere Paste entkernen.",
+        "Alle Zutaten mit Schale und Saft der Limette, dem frischen Koriander, dem Salz und dem Öl mixen und etwas Wasser zugeben, bis eine glatte Paste entsteht, oder im Mörser zerstoßen.",
+        "Die Paste in einem sauberen Glas unter einer Ölschicht bis zu 2 Wochen im Kühlschrank aufbewahren oder in kleinen Portionen einfrieren."
+      ]
+    },
+    "pate-curry-verte-maison": {
+      "title": "Selbstgemachte grüne Currypaste",
+      "steps": [
+        "Koriandersamen und Kreuzkümmel 2 Minuten ohne Fett in einer Pfanne rösten und dann im Mörser fein mahlen.",
+        "Die harte äußere Schicht der Zitronengrasstängel entfernen und das Gras sehr fein schneiden, dann Knoblauch, Schalotte und Ingwer schälen und die grünen Chilis für eine mildere Paste entkernen.",
+        "Alle Zutaten mit Schale und Saft der Limette, dem frischen Koriander, dem Basilikum, dem Salz und dem Öl mixen und etwas Wasser zugeben, bis eine glatte, leuchtend grüne Paste entsteht, oder im Mörser zerstoßen.",
+        "Die Paste in einem sauberen Glas unter einer Ölschicht bis zu 2 Wochen im Kühlschrank aufbewahren oder in kleinen Portionen einfrieren."
+      ]
+    },
+    "garam-masala-maison": {
+      "title": "Garam Masala selbst gemacht",
+      "steps": [
+        "Koriandersamen, Kreuzkümmel, Kardamom, Nelken und Pfeffer 3 Minuten bei mittlerer Hitze ohne Fett in einer Pfanne rösten, dabei rühren, bis sie duften.",
+        "Die Gewürze vollständig abkühlen lassen.",
+        "Mit dem Zimt und der Muskatnuss in einer Gewürzmühle oder im Mörser fein mahlen.",
+        "In einem luftdichten Glas vor Licht geschützt bis zu 3 Monate aufbewahren."
+      ]
+    },
+    "ras-el-hanout-maison": {
+      "title": "Ras el Hanout selbst gemacht, nordafrikanische Gewürzmischung",
+      "steps": [
+        "Koriandersamen, Kreuzkümmel, Kardamom, Nelken und Pfeffer 3 Minuten bei mittlerer Hitze ohne Fett in einer Pfanne rösten, dabei rühren.",
+        "Abkühlen lassen und in einer Gewürzmühle oder im Mörser fein mahlen.",
+        "Das Pulver mit Ingwer, Kurkuma, Zimt, Muskatnuss und Paprika vermischen.",
+        "In einem luftdichten Glas vor Licht geschützt bis zu 3 Monate aufbewahren."
+      ]
+    },
+    "beurre-cacahuete-maison": {
+      "title": "Cremige Erdnussbutter selbst gemacht",
+      "steps": [
+        "Die geschälten Erdnüsse auf einem Blech verteilen, 10 Minuten bei 160 °C im Ofen rösten und leicht abkühlen lassen.",
+        "In einem leistungsstarken Mixer 8 bis 10 Minuten mixen, zwischendurch den Rand abstreifen, bis eine glatte, glänzende Paste entsteht.",
+        "Das Salz und, falls die Paste zu fest ist, das Öl zugeben und noch 1 Minute mixen.",
+        "In ein sauberes Glas füllen und im Kühlschrank bis zu 1 Monat aufbewahren."
+      ]
+    },
+    "pate-a-tartiner-noisette-maison": {
+      "title": "Haselnuss-Schokoaufstrich selbst gemacht",
+      "steps": [
+        "Die Haselnüsse 12 Minuten bei 150 °C im Ofen rösten und anschließend in einem sauberen Tuch rubbeln, um die Häutchen zu entfernen.",
+        "Die Haselnüsse 8 bis 10 Minuten mixen, zwischendurch den Rand abstreifen, bis eine glatte, glänzende Paste entsteht.",
+        "Die Zartbitterschokolade im Wasserbad schmelzen und 5 Minuten abkühlen lassen.",
+        "Geschmolzene Schokolade, Puderzucker, Kakao, Milchpulver und Öl unter die Haselnusspaste geben und 2 Minuten mixen, bis alles gleichmäßig glatt ist.",
+        "In ein sauberes Glas füllen und im Kühlschrank bis zu 2 Wochen aufbewahren."
+      ]
+    },
+    "praline-noisettes-amandes-maison": {
+      "title": "Haselnuss-Mandel-Praliné selbst gemacht",
+      "steps": [
+        "Haselnüsse und Mandeln 10 Minuten bei 160 °C im Ofen rösten.",
+        "Trockenen Karamell zubereiten: Den Zucker in einem dickwandigen Topf bei mittlerer Hitze ohne Wasser und ohne Rühren 8 bis 10 Minuten schmelzen, bis er schön bernsteinfarben ist.",
+        "Den Karamell sofort über die auf einem mit Backpapier belegten Blech verteilten Nüsse gießen und 30 Minuten hart werden lassen.",
+        "In Stücke brechen und 10 bis 15 Minuten mixen, dabei regelmäßig abstreifen, zuerst zu Pulver, dann zu einer glatten, glänzenden Paste.",
+        "In ein sauberes Glas füllen und bei Raumtemperatur bis zu 1 Monat aufbewahren."
+      ]
+    },
+    "sucre-vanille-maison": {
+      "title": "Vanillezucker selbst gemacht im Glas",
+      "steps": [
+        "Die Vanilleschoten der Länge nach aufschneiden und das Mark mit der Messerspitze auskratzen.",
+        "Die ausgekratzten Schoten in kleine Stücke schneiden und 1 Minute mit dem Zucker und dem Mark mixen, bis ein feiner, duftender Zucker entsteht.",
+        "In ein luftdichtes Glas füllen und vor der Verwendung 1 Woche durchziehen lassen, dabei gelegentlich schütteln."
+      ]
+    },
+    "extrait-vanille-maison": {
+      "title": "Vanilleextrakt selbst gemacht mit Rum",
+      "steps": [
+        "Die Vanilleschoten der Länge nach aufschlitzen, ohne sie ganz zu durchtrennen, das Mark bleibt darin.",
+        "Die Schoten in eine saubere, mit kochendem Wasser ausgespülte und gut getrocknete Flasche oder ein Glas legen und vollständig mit Rum bedecken.",
+        "Verschließen und schütteln, dann mindestens 8 Wochen lichtgeschützt bei Raumtemperatur ziehen lassen und einmal pro Woche schütteln.",
+        "Wie gekauften Vanilleextrakt verwenden, 1 Teelöffel pro Zubereitung; die Schoten können in der Flasche bleiben."
+      ]
+    },
+    "sirop-de-sucre-maison": {
+      "title": "Zuckersirup selbst gemacht für Getränke und Cocktails",
+      "steps": [
+        "Den Zucker und 300 ml Wasser in einen Topf geben.",
+        "Unter Rühren aufkochen, bis sich der Zucker vollständig aufgelöst hat, dann 2 Minuten kochen, ohne dass er Farbe annimmt, und einige Tropfen Zitronensaft zugeben, damit er nicht kristallisiert.",
+        "Vollständig abkühlen lassen, dann in eine saubere Flasche füllen und im Kühlschrank bis zu 1 Monat aufbewahren."
+      ]
+    },
+    "sirop-fraise-maison": {
+      "title": "Erdbeersirup selbst gemacht",
+      "steps": [
+        "Die Erdbeeren waschen, putzen und in Stücke schneiden, mit dem Zucker und dem Saft der Zitrone vermischen und 1 Stunde ziehen lassen.",
+        "250 ml Wasser zugeben, aufkochen und dann 15 Minuten bei schwacher Hitze sanft köcheln lassen, dabei abschäumen.",
+        "Durch ein feines Sieb abseihen, ohne die Früchte zu zerdrücken, und 30 Minuten abtropfen lassen.",
+        "Den Sirup 2 Minuten erneut aufkochen, kochend heiß in saubere, mit kochendem Wasser ausgespülte Flaschen füllen, verschließen und abkühlen lassen, dann bis zu 2 Wochen im Kühlschrank aufbewahren."
+      ]
+    },
+    "sauce-caramel-maison": {
+      "title": "Salzkaramellsauce selbst gemacht",
+      "steps": [
+        "Die Sahne in einem kleinen Topf bis kurz vor dem Köcheln erhitzen und warm halten.",
+        "Den Zucker in dünner Schicht in einen dickwandigen Topf geben und bei mittlerer Hitze ohne Wasser und ohne Rühren 8 bis 10 Minuten schmelzen, bis ein bernsteinfarbener Karamell entsteht.",
+        "Vom Herd nehmen und den Karamell ablöschen, indem die heiße Sahne in dünnem Strahl unter Rühren mit dem Schneebesen eingegossen wird, Vorsicht, es spritzt, dann die gesalzene Butter in Stücken zugeben und rühren, bis sie geschmolzen ist.",
+        "Falls die Sauce zu dünn ist, 1 Minute bei schwacher Hitze köcheln, dann in ein sauberes Glas füllen, abkühlen lassen und bis zu 2 Wochen im Kühlschrank aufbewahren."
+      ]
+    },
+    "lait-concentre-sucre-maison": {
+      "title": "Selbstgemachte gezuckerte Kondensmilch, sanft eingekocht",
+      "steps": [
+        "Milch und Zucker in einen großen Topf mit dickem Boden geben und unter Rühren erhitzen, bis sich der Zucker aufgelöst hat.",
+        "Ohne Deckel 1 Stunde 30 bis 1 Stunde 45 ganz sanft köcheln lassen und dabei oft umrühren, bis die Milch auf ein Drittel eingekocht und leicht bernsteinfarben ist.",
+        "Etwas abkühlen lassen, dann durch ein Sieb in ein sauberes Glas gießen, damit keine Haut hineingelangt: Die Milch dickt beim Abkühlen noch nach.",
+        "Das Glas verschließen und 1 Woche im Kühlschrank aufbewahren."
+      ]
+    },
+    "tomates-sechees-maison": {
+      "title": "Selbstgemachte getrocknete Tomaten in Olivenöl",
+      "steps": [
+        "Die Tomaten waschen, der Länge nach halbieren und den Stielansatz entfernen.",
+        "Mit der Schnittfläche nach oben auf ein Blech legen, mit Salz und Oregano bestreuen und im Ofen bei 100 °C 5 bis 6 Stunden trocknen, bis sie runzlig und biegsam, aber nicht knusprig sind.",
+        "Vollständig abkühlen lassen.",
+        "In ein sauberes Glas schichten, mit Olivenöl bedecken, verschließen und bis zu 2 Wochen kühl aufbewahren, wobei die Tomaten stets vom Öl bedeckt bleiben sollen."
+      ]
+    },
+    "pesto-basilic-maison": {
+      "title": "Selbstgemachtes Basilikum-Pesto",
+      "steps": [
+        "Die Basilikumblätter abzupfen, den Knoblauch schälen und den Parmesan reiben.",
+        "Basilikum, Knoblauch, Pinienkerne und Salz mixen oder im Mörser zerstoßen und dabei das Olivenöl nach und nach zugeben, ohne die Masse zu stark zu erwärmen.",
+        "Den Parmesan unterrühren, abschmecken und nachwürzen.",
+        "In ein sauberes Glas füllen, mit einer dünnen Schicht Olivenöl bedecken und 5 Tage im Kühlschrank aufbewahren."
+      ]
+    },
+    "choucroute-crue-maison": {
+      "title": "Selbstgemachtes rohes Sauerkraut, milchsauer vergoren",
+      "steps": [
+        "Die beschädigten Blätter und den Strunk des Kohls entfernen, den Kohl sehr fein hobeln und abwiegen.",
+        "Mit dem Salz (2 % des Kohlgewichts) und dem Kümmel mischen und 10 Minuten von Hand kneten, bis er reichlich Saft abgibt.",
+        "Den Kohl fest in ein großes sauberes Glas stampfen und dabei die Luft herausdrücken, sodass der Saft ihn vollständig bedeckt, dann mit einem sauberen Gewicht beschweren.",
+        "Locker verschließen und 3 bis 4 Wochen bei Zimmertemperatur und lichtgeschützt gären lassen, zwischendurch öffnen, damit das Gas entweichen kann, und den Kohl stets unter dem Saft halten.",
+        "Abschmecken, dann verschließen und im Kühlschrank aufbewahren, wo sich das Sauerkraut mehrere Monate hält."
+      ]
+    },
+    "cornichons-maison-au-vinaigre": {
+      "title": "Selbstgemachte Gewürzgurken in Essig mit Dill",
+      "steps": [
+        "Die Gurken abbürsten, um den Flaum zu entfernen, die Enden abschneiden, mit dem Salz mischen und 12 Stunden kühl Wasser ziehen lassen.",
+        "Abspülen, abtropfen lassen und gründlich trocknen.",
+        "Mit Dill, geschältem Knoblauch, Schalottenscheiben, Senfkörnern und Pfeffer auf sterilisierte Gläser verteilen, dann den Essig mit 250 ml Wasser aufkochen und kochend über die Gurken gießen.",
+        "Die Gläser sofort verschließen, 10 Minuten in kochendem Wasser sterilisieren und abkühlen lassen.",
+        "3 Wochen durchziehen lassen, nach dem Öffnen im Kühlschrank aufbewahren."
+      ]
     }
   },
   "ingredients": {
@@ -4965,6 +5608,24 @@
     "pain-hot-dog": "Hot-Dog-Brötchen",
     "graines-basilic": "Basilikumsamen",
     "yerba-mate": "Mate (Yerba Mate)",
-    "rooibos": "Rooibos-Tee"
+    "rooibos": "Rooibos-Tee",
+    "presure": "Lab",
+    "acide-citrique": "Zitronensäure",
+    "lait-chevre": "Ziegenmilch",
+    "grains-kefir": "Milchkefirknollen",
+    "soja-sec": "Getrocknete gelbe Sojabohnen",
+    "nigari": "Nigari (Magnesiumchlorid)",
+    "gluten-ble": "Weizengluten",
+    "ferment-tempeh": "Tempeh-Starterkultur",
+    "koji": "Reis-Koji",
+    "os-veau": "Kalbsknochen",
+    "clou-girofle": "Gewürznelken",
+    "foie-gras-cru": "Rohe Entenstopfleber",
+    "foie-volaille": "Geflügelleber",
+    "boyau-porc": "Schweinedarm (für Würste)",
+    "boyau-mouton": "Schafsdarm (für Merguez)",
+    "cornichon-frais": "Einlegegurken",
+    "levain": "Sauerteig-Anstellgut",
+    "psyllium": "Flohsamenschalenpulver"
   }
 }
