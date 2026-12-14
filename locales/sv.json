@@ -502,6 +502,8 @@
     "errorNoPassword": "Ange ditt lösenord",
     "errorRateLimit": "För många försök. Försök igen om",
     "errorWrongPassword": "Fel lösenord",
+    "errorAccountSuspended": "Det här kontot är avstängt.",
+    "errorAccountBanned": "Det här kontot är spärrat.",
     "errorNetwork": "Kan inte ansluta till servern. Kontrollera din anslutning och försök igen.",
     "errorInvalidEmail": "Ogiltig e-postadress",
     "errorPwdMismatch": "Lösenorden matchar inte",
@@ -1809,6 +1811,9 @@
         "channel": "Matlagningsläge",
         "resumed": "Fortsatte där du slutade.",
         "restart": "Börja om"
+      },
+      "pasAPas": {
+        "repris": "Återupptaget vid steg {{n}}"
       }
     },
     "shop": {
@@ -4744,6 +4749,25 @@
       "cuisineEnPrevu": "Lagat på {{reel}} min (planerad tid: {{prevu}} min)",
       "cuisineEn": "Lagat på {{reel}} min",
       "remplacerAide": "Utbytbar ingrediens: tryck på symbolen för att välja ett alternativ."
+    },
+    "toutFait": {
+      "titre": "Göra själv eller köpa?",
+      "faire": "Gör det själv",
+      "acheter": "Köp färdigt",
+      "ajouter": "Lägg till i Min lista",
+      "ajoute": "Tillagt i Min lista",
+      "partagee": "Den här listan är delad och skrivskyddad: välj en annan lista i Min lista.",
+      "erreur": "Varan kunde inte läggas till. Försök igen.",
+      "commander": "Beställ på nätet",
+      "favoris": "Dina favoritbutiker visas först: tryck på stjärnan för att lägga till en.",
+      "chercher": "Sök",
+      "drive": "Drive och hämtning",
+      "livraison": "Leverans",
+      "magasin": "Butik",
+      "ajouterFavori": "Lägg till {{nom}} i favoriter",
+      "retirerFavori": "Ta bort {{nom}} från favoriter",
+      "note": "Länkarna öppnar butikens webbplats: priser, lager och tider är butikens egna. Varan finns kvar i Min lista.",
+      "lienImpossible": "Länken kunde inte öppnas."
     }
   },
   "counts": {

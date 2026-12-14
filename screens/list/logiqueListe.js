@@ -428,15 +428,15 @@ export function libelleQuantite(item) {
 }
 
 /**
- * Quantité montrée sur la ligne, seulement quand elle apporte une info :
- * « ×2 », « 500 g ». Vide pour une seule pièce (rien à afficher).
+ * Quantité écrite DEVANT le nom sur la ligne (« 2 Avocats », « 500 g Poulet »),
+ * seulement quand elle apporte une info : vide pour une seule pièce.
  */
 export function quantiteVisible(item) {
   if (!estArticle(item)) return '';
   const q = Number(item.qty);
   const qte = Number.isFinite(q) && q > 0 ? q : 1;
   if (item.unit && item.unit !== 'u') return `${qte} ${item.unit}`;
-  return qte > 1 ? `×${qte}` : '';
+  return qte > 1 ? String(qte) : '';
 }
 
 // ── Quantité modifiable sur la ligne (mini −/+) ─────────────────────────────

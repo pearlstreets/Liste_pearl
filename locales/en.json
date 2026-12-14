@@ -537,6 +537,8 @@
     "errorLoginFailed": "Invalid username or password",
     "errorAccountNotFound": "No account found with this email or username",
     "errorWrongPassword": "Incorrect password",
+    "errorAccountSuspended": "This account is suspended.",
+    "errorAccountBanned": "This account is banned.",
     "errorBothEmpty": "Please enter your email and password",
     "errorNoEmail": "Please enter your email or username",
     "errorNoPassword": "Please enter your password",
@@ -1809,6 +1811,9 @@
         "channel": "Cooking mode",
         "resumed": "Picked up where you left off.",
         "restart": "Start over"
+      },
+      "pasAPas": {
+        "repris": "Resumed at step {{n}}"
       }
     },
     "shop": {
@@ -4744,6 +4749,25 @@
       "cuisineEnPrevu": "Cooked in {{reel}} min (planned time: {{prevu}} min)",
       "cuisineEn": "Cooked in {{reel}} min",
       "remplacerAide": "Replaceable ingredient: tap this badge to choose an alternative."
+    },
+    "toutFait": {
+      "titre": "Make it or buy it?",
+      "faire": "Make it myself",
+      "acheter": "Buy it ready-made",
+      "ajouter": "Add to My List",
+      "ajoute": "Added to My List",
+      "partagee": "This list is shared read-only: choose another list in My List.",
+      "erreur": "The item could not be added. Please try again.",
+      "commander": "Order online",
+      "favoris": "Your favourite stores come first: tap the star to add one.",
+      "chercher": "Search",
+      "drive": "Drive and pick-up",
+      "livraison": "Delivery",
+      "magasin": "Store",
+      "ajouterFavori": "Add {{nom}} to favourites",
+      "retirerFavori": "Remove {{nom}} from favourites",
+      "note": "Links open the store's website: prices, stock and time slots are its own. The item stays in My List.",
+      "lienImpossible": "The link could not be opened."
     }
   },
   "counts": {

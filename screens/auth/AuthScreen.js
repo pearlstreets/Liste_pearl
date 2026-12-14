@@ -256,15 +256,27 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     setLoading(true);
     // Compte marketplace UNIQUEMENT — mêmes identifiants que l'app mobile
     // AppUser / le site. Plus de fallback vers des comptes locaux divergents.
+    const finirConnexion = async () => {
+      try { await AsyncStorage.setItem(KEY_RESTER_CONNECTE, resterConnecte ? 'true' : 'false'); } catch (_) {}
+      setLoading(false); onLogin();
+    };
+    let tropTard = false;
     try {
       const apiPromise = loginUser(email.trim(), password);
-      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000));
+      // Connexion aboutie après le délai (message « impossible » déjà affiché) : la session est
+      // enregistrée, on termine donc la connexion au lieu de la laisser cachée.
+      apiPromise.then((r) => { if (tropTard && r && r.success) finirConnexion(); }, () => {});
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => { tropTard = true; reject(new Error('timeout')); }, 15000));
       const result = await Promise.race([apiPromise, timeoutPromise]);
-      if (result && result.success) {
-        try { await AsyncStorage.setItem(KEY_RESTER_CONNECTE, resterConnecte ? 'true' : 'false'); } catch (_) {}
-        setLoading(false); onLogin(); return;
-      }
-      setError((result && result.message) || t('auth.errorWrongPassword', 'Email ou mot de passe incorrect'));
+      if (result && result.success) { await finirConnexion(); return; }
+      const statut = result && result.accountStatus;
+      const brut = result && result.message;
+      setError(
+        statut === 'suspended' ? t('auth.errorAccountSuspended', 'Ce compte est suspendu.')
+          : statut === 'banned' ? t('auth.errorAccountBanned', 'Ce compte est banni.')
+          : !brut || brut === 'Invalid credentials' ? t('auth.errorWrongPassword', 'Email ou mot de passe incorrect')
+          : brut
+      );
     } catch (e) {
       setError(t('auth.errorNetwork', 'Connexion au serveur impossible. Vérifiez votre connexion et réessayez.'));
     }

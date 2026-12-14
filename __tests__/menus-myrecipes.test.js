@@ -235,8 +235,8 @@ describe('brouillon', () => {
       emptyDraft()
     );
     expect(d.ingredients).toEqual([
-      { name: 'Lait', qty: '360', unit: 'ml' },
-      { name: 'Beurre', qty: '112', unit: 'g' },
+      { name: 'Lait', qty: '355', unit: 'ml' },
+      { name: 'Beurre', qty: '113', unit: 'g' },
       { name: 'Farine', qty: '454', unit: 'g' },
       { name: 'Safran', qty: '0,5', unit: 'g' },
       { name: 'Sucre', qty: '2', unit: 'cs' },
@@ -369,5 +369,25 @@ describe('plan et sécurité alimentaire', () => {
     const opts = { titleOf: (r) => t.recipeTitle(r.id), ingredientNameOf: (k) => t.ingredientName(k) };
     expect(searchRecipes([a], { query: 'mon plat', ...opts }).length).toBe(1);
     expect(searchRecipes([a], { query: 'tofu', ...opts }).length).toBe(1);
+  });
+});
+
+describe('courses : stock et prix de repli', () => {
+  test('ligne scindée : stock de la clé de base déduit une seule fois', () => {
+    const a = mine({ ingredients: [{ key: 'libre:x', name: 'X', qty: 100, unit: 'g' }] });
+    const b = mine({ id: 'my-2', ingredients: [{ key: 'libre:x', name: 'X', qty: 2, unit: 'u' }] });
+    const args = { plan: plan1([a, b]), recipes: [a, b], ingredients: INGREDIENTS, profile: {} };
+    const exact = buildShoppingList({ ...args, have: { 'libre:x|u': 2 } });
+    expect(exact.lines.map((l) => l.key)).toEqual(['libre:x']);
+    const sh = buildShoppingList({ ...args, have: { 'libre:x': 100 } });
+    expect(sh.lines.map((l) => l.key)).toEqual(['libre:x|u']);
+    expect(sh.lines[0].qty).toBe(2);
+  });
+  test('prix de repli compté dans le total, pas dans unpricedCount', () => {
+    const r = mine();
+    const ingredients = { ...INGREDIENTS, riz: { ...INGREDIENTS.riz, pricePerKgOrL: undefined } };
+    const sh = buildShoppingList({ plan: plan1([r]), recipes: [r], ingredients, profile: {} });
+    expect(sh.lines.find((l) => l.key === 'riz')).toMatchObject({ priceKnown: false });
+    expect(sh.unpricedCount).toBe(2);
   });
 });

@@ -502,6 +502,8 @@
     "errorNoPassword": "请输入您的密码",
     "errorRateLimit": "尝试次数过多，请等待",
     "errorWrongPassword": "密码不正确",
+    "errorAccountSuspended": "此账户已被暂停。",
+    "errorAccountBanned": "此账户已被封禁。",
     "errorNetwork": "无法连接到服务器。请检查您的网络连接后重试。",
     "errorInvalidEmail": "邮箱地址无效",
     "errorPwdMismatch": "两次输入的密码不一致",
@@ -1807,6 +1809,9 @@
         "channel": "烹饪模式",
         "resumed": "已从上次停下的地方继续。",
         "restart": "重新开始"
+      },
+      "pasAPas": {
+        "repris": "从第{{n}}步继续"
       }
     },
     "shop": {
@@ -4740,6 +4745,25 @@
       "cuisineEnPrevu": "用时 {{reel}} 分钟完成（预计：{{prevu}} 分钟）",
       "cuisineEn": "用时 {{reel}} 分钟完成",
       "remplacerAide": "可替换的食材：点击此标记选择替代食材。"
+    },
+    "toutFait": {
+      "titre": "自己做还是买现成的？",
+      "faire": "自己做",
+      "acheter": "买现成的",
+      "ajouter": "加入我的清单",
+      "ajoute": "已加入我的清单",
+      "partagee": "此清单为只读共享：请在我的清单中选择其他清单。",
+      "erreur": "无法添加该商品，请重试。",
+      "commander": "在线下单",
+      "favoris": "您收藏的商店排在最前：点星标即可添加。",
+      "chercher": "搜索",
+      "drive": "得来速与自提",
+      "livraison": "送货上门",
+      "magasin": "门店",
+      "ajouterFavori": "将{{nom}}加入收藏",
+      "retirerFavori": "将{{nom}}移出收藏",
+      "note": "链接会打开商店网站：价格、库存和时段以商店为准。商品仍保留在我的清单中。",
+      "lienImpossible": "无法打开链接。"
     }
   },
   "counts": {

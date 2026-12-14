@@ -537,6 +537,8 @@
     "errorLoginFailed": "Identifiant ou mot de passe incorrect",
     "errorAccountNotFound": "Aucun compte trouvé avec cet email ou pseudo",
     "errorWrongPassword": "Mot de passe incorrect",
+    "errorAccountSuspended": "Ce compte est suspendu.",
+    "errorAccountBanned": "Ce compte est banni.",
     "errorBothEmpty": "Veuillez saisir votre email et mot de passe",
     "errorNoEmail": "Veuillez saisir votre email ou pseudo",
     "errorNoPassword": "Veuillez saisir votre mot de passe",
@@ -1807,6 +1809,9 @@
         "channel": "Mode cuisine",
         "resumed": "Repris là où vous en étiez.",
         "restart": "Recommencer"
+      },
+      "pasAPas": {
+        "repris": "Reprise à l'étape {{n}}"
       }
     },
     "shop": {
@@ -4740,6 +4745,25 @@
       "cuisineEnPrevu": "Cuisiné en {{reel}} min (temps prévu : {{prevu}} min)",
       "cuisineEn": "Cuisiné en {{reel}} min",
       "remplacerAide": "Ingrédient remplaçable : touchez cette pastille pour choisir un équivalent."
+    },
+    "toutFait": {
+      "titre": "Le faire ou l'acheter ?",
+      "faire": "Le faire moi-même",
+      "acheter": "L'acheter tout fait",
+      "ajouter": "Ajouter à Ma Liste",
+      "ajoute": "Ajouté à Ma Liste",
+      "partagee": "Cette liste est partagée en lecture seule : choisissez une autre liste dans Ma Liste.",
+      "erreur": "L'article n'a pas pu être ajouté. Réessayez.",
+      "commander": "Commander en ligne",
+      "favoris": "Vos enseignes favorites passent en premier : touchez l'étoile pour en ajouter.",
+      "chercher": "Chercher",
+      "drive": "Drive et retrait",
+      "livraison": "Livraison",
+      "magasin": "Magasin",
+      "ajouterFavori": "Ajouter {{nom}} aux favoris",
+      "retirerFavori": "Retirer {{nom}} des favoris",
+      "note": "Les liens ouvrent le site de l'enseigne : prix, stock et créneaux sont les siens. L'article reste dans Ma Liste.",
+      "lienImpossible": "Le lien n'a pas pu s'ouvrir."
     }
   },
   "counts": {
