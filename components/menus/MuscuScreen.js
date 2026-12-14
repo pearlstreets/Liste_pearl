@@ -519,8 +519,8 @@ export default function MuscuScreen({
 
 const s = creerStyles(() => ({
   fill: { flex: 1, backgroundColor: A.bg },
-  // Même marge que l'en-tête des Menus, 8 sous le segment (comme entre le haut et le segment).
-  entete: { paddingHorizontal: TAILLES.marge, paddingTop: 4 },
+  // Même marge haute que l'en-tête des Menus (8) ; segment puis 12 jusqu'au contenu (8 + 4).
+  entete: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   titreRang: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -558,7 +558,7 @@ const s = creerStyles(() => ({
     zIndex: 10,
   },
   seg: { padding: 2 },
-  body: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
+  body: { paddingHorizontal: TAILLES.marge, paddingTop: 4 },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -238,7 +238,7 @@ const s = creerStyles(() => ({
   },
   medaille: {
     flex: 1,
-    minHeight: 160,
+    minHeight: 136,
     padding: ESPACE.m,
     borderRadius: 20,
     backgroundColor: A.card,

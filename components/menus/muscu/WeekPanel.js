@@ -6,7 +6,7 @@
 // MA PROGRESSION (montée), entrée en cascade une fois par jour) ou 'nutrition' (les 7 jours et la nutrition du jour).
 import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, View, Text, TouchableOpacity } from 'react-native';
-import { MARCHE, RAYON, TYPO, ESPACE } from '../../ui/marche';
+import { MARCHE, RAYON, TYPO, ESPACE, TAILLES } from '../../ui/marche';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import AvisLecture from '../suivi/AvisLecture';
@@ -945,7 +945,7 @@ export default function WeekPanel({
   const nbVerres = Math.max(objectifVerres, glasses);
   const bleu = SOMBRE ? '#3E8FB5' : '#7DC4E8';
   // Verres en lignes égales : autant de lignes que nécessaire, verres répartis au plus juste (13 = 7 + 6).
-  const verresMax = largeurVerres > 0 ? Math.max(1, Math.floor((largeurVerres + 6) / 26)) : 0;
+  const verresMax = largeurVerres > 0 ? Math.max(1, Math.floor((largeurVerres + 8) / 28)) : 0;
   const verresParLigne =
     verresMax > 0 && nbVerres > 0 ? Math.ceil(nbVerres / Math.ceil(nbVerres / verresMax)) : 0;
   // Chiffre de l'eau en grand à taille fixe, le reste de la phrase plus petit (plus de saut de taille).
@@ -1428,7 +1428,7 @@ export default function WeekPanel({
 }
 
 const s = creerStyles(() => ({
-  pills: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
+  pills: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.s },
   pill: {
     flex: 1,
     marginHorizontal: ESPACE.xs,
@@ -1449,8 +1449,8 @@ const s = creerStyles(() => ({
     borderRadius: 2,
     backgroundColor: MARCHE.accent,
   },
-  dayTitle: { ...TYPE.title, fontSize: 26, lineHeight: 31, marginTop: ESPACE.xl },
-  daySub: { fontSize: 14, color: A.muted, marginTop: 2, marginBottom: 12 },
+  dayTitle: { ...TYPE.title, fontSize: 26, lineHeight: 31, marginTop: ESPACE.l },
+  daySub: { fontSize: 14, color: A.muted, marginTop: 2, marginBottom: ESPACE.s },
   card: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
   row: { flexDirection: 'row', alignItems: 'center' },
   etiquette: { flexShrink: 1 },
@@ -1468,10 +1468,10 @@ const s = creerStyles(() => ({
   exSets: { fontSize: 13, color: A.muted, marginTop: 2 },
   exStep: { fontSize: 13, color: A.greenText, marginTop: 2, fontWeight: '600' },
   btn: { marginTop: ESPACE.m },
-  btnHero: { marginTop: ESPACE.l },
+  btnHero: { marginTop: ESPACE.m },
   alerteFatigue: { marginTop: ESPACE.m, paddingVertical: ESPACE.s },
   btnSecond: { borderWidth: 1, borderColor: A.line },
-  anyway: { alignSelf: 'center', marginTop: 12 },
+  anyway: { alignSelf: 'center', marginTop: ESPACE.s },
   tips: { flexDirection: 'row', marginTop: ESPACE.m, gap: ESPACE.s },
   tip: {
     flex: 1,
@@ -1486,8 +1486,7 @@ const s = creerStyles(() => ({
   waterCard: { marginTop: 12 },
   // Accueil : héros sombre du jour.
   heros: {
-    minHeight: 200,
-    padding: 20,
+    padding: ESPACE.l,
     borderRadius: 24,
     backgroundColor: MARCHE.surAccent,
     overflow: 'hidden',
@@ -1523,9 +1522,9 @@ const s = creerStyles(() => ({
   compteur: { minWidth: 56 },
   compteurVal: { fontSize: 20, lineHeight: 24, fontWeight: '800', color: MARCHE.accent },
   compteurLbl: { fontSize: 12, fontWeight: '600', color: BLANC_DOUX },
-  hBoutonBloc: { marginTop: 20 },
+  hBoutonBloc: { marginTop: ESPACE.l },
   hBouton: {
-    height: 56,
+    height: TAILLES.bouton,
     borderRadius: 14,
     backgroundColor: MARCHE.accent,
     flexDirection: 'row',
@@ -1546,7 +1545,7 @@ const s = creerStyles(() => ({
   },
   hLienTxt: { fontSize: 15, fontWeight: '700', color: BLANC },
   souligne: { textDecorationLine: 'underline' },
-  hPartage: { marginTop: 20, height: 56, borderRadius: 14, backgroundColor: MARCHE.accent },
+  hPartage: { marginTop: ESPACE.l, height: TAILLES.bouton, borderRadius: 14, backgroundColor: MARCHE.accent },
   hProchaine: { marginTop: ESPACE.m, columnGap: 6 },
   hProchaineTxt: { flexShrink: 1, fontSize: 15, fontWeight: '700', color: BLANC },
   puces: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.m, gap: ESPACE.s },
@@ -1570,13 +1569,13 @@ const s = creerStyles(() => ({
     flexShrink: 1,
   },
   exCarte: {
-    marginTop: 16,
+    marginTop: ESPACE.m,
     paddingVertical: ESPACE.s,
     paddingHorizontal: 16,
     borderRadius: 20,
     borderWidth: 0,
   },
-  apresHeros: { marginTop: 16 },
+  apresHeros: { marginTop: ESPACE.m },
   // Accueil : semaine en 7 ronds.
   semaine: { flexDirection: 'row', justifyContent: 'space-between' },
   jour: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 2 },
@@ -1598,11 +1597,11 @@ const s = creerStyles(() => ({
   dManque: { borderWidth: 1.5, borderColor: A.muted, borderStyle: 'dashed' },
   pointJour: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: A.ink },
   // Accueil : eau du jour en verres.
-  eauAccueil: { padding: 16, borderRadius: 20, borderWidth: 0 },
+  eauAccueil: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
   eauTitre: { fontSize: 12, fontWeight: '600', color: A.muted },
   eauVal: { fontSize: 28, lineHeight: 34, fontWeight: '800', color: A.ink, marginTop: 2 },
   eauReste: { fontSize: 15, fontWeight: '700' },
-  verres: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: ESPACE.m },
+  verres: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACE.s, marginTop: ESPACE.m },
   verre: {
     width: 20,
     height: 26,
@@ -1615,12 +1614,13 @@ const s = creerStyles(() => ({
   },
   eauLegende: { fontSize: 12, fontWeight: '600', color: A.muted, marginTop: ESPACE.s },
   inactif: { opacity: 0.4 },
-  ecart: { marginTop: 16 },
+  ecart: { marginTop: ESPACE.m },
   // Carte « Mon suivi du jour » de l'accueil : même famille que les autres cartes (sans contour, ombre douce).
   suiviAccueil: {
     marginTop: 0,
     marginBottom: 0,
-    padding: 16,
+    paddingVertical: ESPACE.m,
+    paddingHorizontal: ESPACE.l,
     borderRadius: 20,
     borderWidth: 0,
     backgroundColor: A.card,

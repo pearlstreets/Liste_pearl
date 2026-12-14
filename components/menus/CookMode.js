@@ -656,7 +656,7 @@ const s = creerStyles(() => ({
     marginBottom: 8,
   },
   runTxt: { ...TYPO.boutonPetit, color: CREME, marginLeft: 8 },
-  body: { paddingHorizontal: TAILLES.marge, paddingTop: 24, paddingBottom: 32 },
+  body: { paddingHorizontal: TAILLES.marge, paddingTop: 16, paddingBottom: 24 },
   // étape seule : centrée dans la hauteur, bien visible
   bodyCentre: { flexGrow: 1, justifyContent: 'center' },
   stepNum: {
@@ -675,7 +675,7 @@ const s = creerStyles(() => ({
     marginBottom: 24,
   },
   ingTxt: { fontSize: 16, color: CREME, fontWeight: '600', lineHeight: 28 },
-  timer: { marginTop: 32, alignItems: 'center' },
+  timer: { marginTop: 24, alignItems: 'center' },
   ring: {
     width: 200,
     height: 200,
@@ -715,14 +715,14 @@ const s = creerStyles(() => ({
   btnFull: { backgroundColor: MARCHE.accent },
   btnOutline: { borderWidth: 1, borderColor: CONTOUR, backgroundColor: 'transparent' },
   btnTxt: { ...TYPO.bouton, textAlign: 'center' },
-  // Précédent / Suivant : grands, au pouce
-  btnBig: { height: 64 },
+  // Précédent / Suivant : grands, au pouce (mains mouillées), jamais sous 52.
+  btnBig: { height: 56 },
   btnTxtBig: { fontSize: 18 },
   nav: {
     flexDirection: 'row',
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
-    paddingBottom: 16,
+    paddingBottom: 12,
     borderTopWidth: 1,
     borderTopColor: AVENIR,
     backgroundColor: MARCHE.nuit,

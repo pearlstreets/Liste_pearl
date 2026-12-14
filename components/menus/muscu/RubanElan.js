@@ -236,7 +236,7 @@ export default memo(function RubanElan({
 });
 
 const s = creerStyles(() => ({
-  carte: { padding: 16, borderRadius: 20, borderWidth: 0 },
+  carte: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
   rangee: { flexDirection: 'row', alignItems: 'center' },
   case1: { flex: 1, minWidth: 0, marginRight: ESPACE.m },
   ligne: { flexDirection: 'row', alignItems: 'center' },
@@ -286,11 +286,11 @@ const s = creerStyles(() => ({
     color: A.muted,
   },
   message: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
-  messageSimple: { marginTop: ESPACE.m, color: A.ink },
+  messageSimple: { marginTop: ESPACE.s, color: A.ink },
   danger: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: ESPACE.m,
+    marginTop: ESPACE.s,
     paddingVertical: ESPACE.s,
     paddingHorizontal: ESPACE.m,
     borderRadius: RAYON.petit,
@@ -298,7 +298,7 @@ const s = creerStyles(() => ({
     columnGap: ESPACE.s,
   },
   partage: {
-    marginTop: ESPACE.m,
+    marginTop: ESPACE.s,
     height: 44,
     borderRadius: 14,
     borderWidth: 1.5,

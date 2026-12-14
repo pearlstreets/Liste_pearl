@@ -50,8 +50,8 @@ const s = creerStyles(() => ({
   tuile: {
     flex: 1,
     minWidth: 0,
-    minHeight: 112,
-    padding: 16,
+    minHeight: 96,
+    padding: 12,
     borderRadius: 20,
     backgroundColor: A.card,
     justifyContent: 'flex-start',

@@ -182,6 +182,8 @@ const IMG_HERO = require('../../../assets/muscu/hero-green.png');
 function Summary({ result, onClose, insets }) {
   const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
   const { session, prs } = result;
+  // Petit écran (moins de 700 de haut) : image du bilan moins haute, les chiffres restent visibles.
+  const { height: hauteurBilan } = useWindowDimensions();
   const st = sessionStats(session);
   // Comparaison avec la dernière séance du même jour de programme (rien sans séance précédente).
   const cmp = useMemo(() => compareWithLast(log, session), [log, session]);
@@ -233,7 +235,7 @@ function Summary({ result, onClose, insets }) {
         <ImageBackground
           source={IMG_HERO}
           resizeMode="cover"
-          style={s.sumHero}
+          style={[s.sumHero, hauteurBilan < 700 && s.sumHeroSerre]}
           imageStyle={{ width: '100%', height: '100%' }}
         >
           <Ionicons name="trophy" size={78} color="#F2B630" />
@@ -1620,7 +1622,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 />
               ) : null}
               {!rest.warm && advice ? (
-                <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={6} style={s.advice}>
+                <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={8} style={s.advice}>
                   <Ionicons
                     name={advice.kind === 'up' ? 'trending-up' : 'trending-down'}
                     size={15}
@@ -2046,7 +2048,7 @@ const s = creerStyles(() => ({
     elevation: 2,
   },
   chipTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
-  exName: { marginTop: 6, marginBottom: ESPACE.m, fontSize: 28, lineHeight: 32 },
+  exName: { marginTop: ESPACE.xs, marginBottom: ESPACE.m, fontSize: 28, lineHeight: 32 },
   contentEmpty: { flexGrow: 1, justifyContent: 'center' },
   emptyBox: { alignItems: 'center', paddingHorizontal: ESPACE.l },
   emptyTitle: { textAlign: 'center', marginBottom: ESPACE.s },
@@ -2061,9 +2063,9 @@ const s = creerStyles(() => ({
   ssTxt: { fontSize: 12, fontWeight: '700', color: MARCHE.surAccent },
   warmBig: { ...TYPE.number, fontSize: 30 },
   steppers: { flexDirection: 'row', alignItems: 'flex-end' },
-  whyRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 },
-  whyLink: { flex: 1, marginLeft: 5, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline' },
-  whyTxt: { flex: 1, marginLeft: 5, fontSize: 13, lineHeight: 18, fontWeight: '500', color: A.ink },
+  whyRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: ESPACE.s },
+  whyLink: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline' },
+  whyTxt: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, lineHeight: 18, fontWeight: '500', color: A.ink },
   setList: { marginTop: ESPACE.m, marginBottom: ESPACE.m },
   listBtns: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.s, rowGap: ESPACE.s },
   smallBtn: {
@@ -2135,9 +2137,9 @@ const s = creerStyles(() => ({
   possibleTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText },
   footer: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m },
   tipBox: { paddingBottom: 8 },
-  tipTxt: { ...TYPE.body, marginTop: ESPACE.s, marginBottom: ESPACE.s },
-  sndRow: { flexDirection: 'row', paddingBottom: 12, paddingHorizontal: 4 },
-  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: ESPACE.m, paddingHorizontal: 4 },
+  tipTxt: { ...TYPE.body, marginTop: ESPACE.xs, marginBottom: ESPACE.xs },
+  sndRow: { flexDirection: 'row', paddingBottom: ESPACE.s, paddingHorizontal: 4 },
+  musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: ESPACE.s, paddingHorizontal: 4 },
   musicHintTxt: { flex: 1, fontSize: 13, color: A.muted, marginLeft: 6, lineHeight: 18 },
   sumWrap: { flex: 1 },
   recWrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
@@ -2187,13 +2189,14 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  sumHeroSerre: { height: 208 },
   cfBack: {
     flex: 1,
     backgroundColor: MARCHE.voile,
     justifyContent: 'center',
     padding: ESPACE.xl,
   },
-  cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: ESPACE.xl },
+  cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: 20 },
   // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
   cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
   // Poignée en haut de la séance : à la place des 10 pt au-dessus de l'en-tête (même hauteur au total).
@@ -2207,7 +2210,7 @@ const s = creerStyles(() => ({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-end',
-    marginTop: 20,
+    marginTop: ESPACE.l,
     rowGap: ESPACE.s,
   },
   cfBtn: {
@@ -2232,7 +2235,7 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.m,
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
-    paddingVertical: ESPACE.l,
+    paddingVertical: ESPACE.m,
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 6,
@@ -2242,6 +2245,6 @@ const s = creerStyles(() => ({
   sumStatCol: { flex: 1, paddingHorizontal: ESPACE.m },
   sumStatDiv: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: MARCHE.border },
   sumStatLab: { fontSize: 14, fontWeight: '600', color: A.muted },
-  sumStatVal: { fontSize: 28, fontWeight: '700', letterSpacing: -1, color: A.ink, marginTop: 6 },
+  sumStatVal: { fontSize: 28, fontWeight: '700', letterSpacing: -1, color: A.ink, marginTop: ESPACE.xs },
   sumStatUnit: { fontSize: 15, fontWeight: '600', color: A.muted, letterSpacing: 0 },
 }));

@@ -21,6 +21,7 @@ export default memo(function PastillesSemaine({ items, style }) {
             onPress={it.onPress}
             accessibilityRole="button"
             accessibilityLabel={it.a11y || it.label}
+            hitSlop={{ top: 4, bottom: 4 }}
             style={[s.touche, rangee]}
           >
             <Ionicons name={it.icone} size={16} color={A.greenText} />
