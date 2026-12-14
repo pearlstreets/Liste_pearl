@@ -133,11 +133,12 @@ describe('aller-retour champ par champ', () => {
       const texte = src.loaders.lines(bloc);
       r.ingredients.forEach((l, k) => {
         const v = readInt(texte, (debut + k) * m.LINE_W, m.LINE_W);
-        expect(l.key).toBe(ING[v & 511]);
-        const [q, u] = PAIRS[(v >> 9) & ((1 << m.PAIR_BITS) - 1)].split(':');
+        const ib = m.ING_BITS || 9;
+        expect(l.key).toBe(ING[v & ((1 << ib) - 1)]);
+        const [q, u] = PAIRS[(v >> ib) & ((1 << m.PAIR_BITS) - 1)].split(':');
         expect(l.qty).toBe(Number(q));
         expect(l.unit).toBe(u);
-        expect(!!l.optional).toBe(((v >> (9 + m.PAIR_BITS)) & 1) === 1);
+        expect(!!l.optional).toBe(((v >> (ib + m.PAIR_BITS)) & 1) === 1);
       });
       // minuteurs, genres et four : coherents avec le dictionnaire de phrases
       const nbEtapes = Object.keys(r.stepTimers).length;

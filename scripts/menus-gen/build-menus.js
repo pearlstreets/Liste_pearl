@@ -878,8 +878,13 @@ function construireJeu(rows, phrasesTextes, remapPhrase) {
       if (!paires.has(k)) { paires.set(k, pairesListe.length); pairesListe.push(k); }
     }
   }
-  const LINE_W = pairesListe.length > 256 ? 4 : 3;
-  const PAIR_BITS = LINE_W === 3 ? 8 : 14;
+  // Bits d'index d'ingredient : 9 jusqu'a 512 ingredients, puis ce qu'il faut (12 au plus, verifie par catalog.js).
+  // Une ligne fait 6 * LINE_W bits : ING_BITS + PAIR_BITS + 1 (facultatif). A 9 bits : 3 caracteres et 8 bits de couple,
+  // ou 4 caracteres et 14 bits au-dela de 256 couples (format inchange).
+  const ING_BITS = Math.max(9, Math.ceil(Math.log2(Math.max(2, ING_KEYS.length))));
+  if (ING_BITS > 12) echec('ingredients', `${ING_KEYS.length} ingredients, maximum 4096`);
+  const LINE_W = pairesListe.length > (1 << (17 - ING_BITS)) ? 4 : 3;
+  const PAIR_BITS = 6 * LINE_W - 1 - ING_BITS;
   if (pairesListe.length > (1 << PAIR_BITS)) echec('paires', `${pairesListe.length} couples quantite/unite, maximum ${1 << PAIR_BITS}`);
   const champs = {};
   for (const [nom] of FIELDS) champs[nom] = new Array(n);
@@ -905,7 +910,7 @@ function construireJeu(rows, phrasesTextes, remapPhrase) {
     };
     for (const [nom, w] of FIELDS) champs[nom][c] = enc(vals[nom], w, `${ctx} ${nom}`);
     for (const l of r.lignes) {
-      const v = ING_INDEX.get(l.cle) + (paires.get(`${l.qty}:${l.unit}`) << 9) + (l.optional ? Math.pow(2, 9 + PAIR_BITS) : 0);
+      const v = ING_INDEX.get(l.cle) + paires.get(`${l.qty}:${l.unit}`) * Math.pow(2, ING_BITS) + (l.optional ? Math.pow(2, ING_BITS + PAIR_BITS) : 0);
       lignesBlocs[bloc].push(enc(v, LINE_W, ctx));
     }
     r.groupes.forEach((g) => {
@@ -915,7 +920,7 @@ function construireJeu(rows, phrasesTextes, remapPhrase) {
       });
     });
   }
-  return { n, champs, pairesListe, LINE_W, PAIR_BITS, lignesBlocs, etapesBlocs, nbBlocs };
+  return { n, champs, pairesListe, LINE_W, ING_BITS, PAIR_BITS, lignesBlocs, etapesBlocs, nbBlocs };
 }
 
 // Metadonnees par phrase : genre, secondes, temperature de four
@@ -936,6 +941,7 @@ function fichiersDuJeu(dir, jeu, packs) {
     N: jeu.n,
     SHARD,
     LINE_W: jeu.LINE_W,
+    ING_BITS: jeu.ING_BITS,
     PAIR_BITS: jeu.PAIR_BITS,
     PHRASE_CONT,
     FIELDS,

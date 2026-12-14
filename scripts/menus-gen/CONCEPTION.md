@@ -85,7 +85,7 @@ Taille : environ 26 caracteres par recette, soit environ 300 Ko.
 
 ### 2.3 Lignes d'ingredients (lines-k.js)
 
-3 caracteres (18 bits) par ligne : index d'ingredient (9 bits, `ING_KEYS`), index de couple (quantite, unite) dans `PAIRS` (8 bits), bit optionnel (1 bit). Si `PAIRS` depasse 256 entrees, le script passe automatiquement a 4 caracteres (`meta.LINE_W`). Les quantites sont deja ramenees a 4 personnes (champ `servings = 4`). Decalage d'une recette = somme cumulee des `nIng` (calculee une fois au chargement, dans un `Uint32Array`).
+3 caracteres (18 bits) par ligne : index d'ingredient (`meta.ING_BITS` bits, 9 jusqu'a 512 ingredients `ING_KEYS`, puis 10 a 12 ; absent = 9), index de couple (quantite, unite) dans `PAIRS` (`meta.PAIR_BITS` = 6 * `LINE_W` - 1 - `ING_BITS`, soit 8 bits a 9 bits d'ingredient), bit optionnel (1 bit). Si `PAIRS` ne tient pas, le script passe automatiquement a 4 caracteres (`meta.LINE_W`). Ces donnees sont embarquees dans l'application (jamais sur le CDN) : format et decodeur arrivent ensemble par la meme version ou la meme OTA. Les quantites sont deja ramenees a 4 personnes (champ `servings = 4`). Decalage d'une recette = somme cumulee des `nIng` (calculee une fois au chargement, dans un `Uint32Array`).
 
 ### 2.4 Etapes (steps-k.js) et phrases
 
