@@ -42,6 +42,8 @@ let demarre = false;
 let enAttente = null; // destination d'une notification touchée, pas encore ouverte
 const traitees = new Set();
 const ouvertures = new Set();
+let reposEnAttente = false; // fin du repos touchée, séance pas encore rouverte
+const ouverturesRepos = new Set();
 const arrets = [];
 
 function native() {
@@ -365,23 +367,40 @@ function surReponse(reponse) {
     const action = reponse.actionIdentifier;
     if (nat && nat.DEFAULT_ACTION_IDENTIFIER && action && action !== nat.DEFAULT_ACTION_IDENTIFIER)
       return;
-    const cible = reminderTarget(req.content && req.content.data);
-    if (!cible) return;
+    const data = req.content && req.content.data;
+    // Fin du repos touchée : la séance de muscu en cours se rouvre (elle n'a pas de destination de rappel).
+    const repos = !!(data && data.muscuRepos === true);
+    const cible = repos ? null : reminderTarget(data);
+    if (!cible && !repos) return;
     const trace = `${req.identifier}|${n.date}`;
     if (traitees.has(trace)) return; // lancement à froid : l'écouteur et la dernière réponse se recoupent
     traitees.add(trace);
-    enAttente = cible;
+    if (repos) reposEnAttente = true;
+    else enAttente = cible;
     // Réponse traitée : oubliée par le système, pour ne pas rouvrir Menus au prochain démarrage.
     try {
       if (nat && typeof nat.clearLastNotificationResponseAsync === 'function')
         Promise.resolve(nat.clearLastNotificationResponseAsync()).catch(() => {});
     } catch {}
-    for (const fn of [...ouvertures]) {
+    for (const fn of [...(repos ? ouverturesRepos : ouvertures)]) {
       try {
         fn(cible);
       } catch {}
     }
   } catch {}
+}
+
+/** fn() quand la notification de fin du repos (muscu) vient d'être touchée. */
+export function onMuscuReposOpen(fn) {
+  ouverturesRepos.add(fn);
+  return () => ouverturesRepos.delete(fn);
+}
+export const hasPendingMuscuRepos = () => reposEnAttente;
+/** Rend vrai une seule fois après la notification de fin du repos touchée. */
+export function takePendingMuscuRepos() {
+  const v = reposEnAttente;
+  reposEnAttente = false;
+  return v;
 }
 
 /** fn(destination) quand une notification de rappel vient d'être touchée. */
@@ -481,4 +500,6 @@ export function _resetMenuRemindersForTests() {
   enAttente = null;
   traitees.clear();
   ouvertures.clear();
+  reposEnAttente = false;
+  ouverturesRepos.clear();
 }

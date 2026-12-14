@@ -18,6 +18,7 @@ import {
   Keyboard,
   Linking,
   Switch,
+  useWindowDimensions,
   Modal,
   Animated,
   ImageBackground,
@@ -129,6 +130,8 @@ import ExerciseDetail from './ExerciseDetail';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
+import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
+import { actionValider, lireEchauffements, noterEchauffements, sonPendantSerie } from './seanceRegles';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
@@ -349,6 +352,15 @@ function Summary({ result, onClose, insets }) {
 
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
+  // Hauteur de l'animation : 22 % de l'écran (147 pt sur iPhone SE, 205 sur Pro Max), entière sous l'en-tête,
+  // la bande de repos, le pied et la barre d'onglets ; largeur tirée du format 16/9 (maxWidth).
+  const { height: hauteurEcran } = useWindowDimensions();
+  const animH = Math.round(hauteurEcran * 0.22);
+  // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
+  useEffect(() => {
+    marquerSeanceAffichee(true);
+    return () => marquerSeanceAffichee(false);
+  }, []);
   const {
     profile,
     log,
@@ -423,7 +435,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const hideToast = useCallback(() => setToast(null), []);
   const showToast = useCallback((msg, onUndo) => setToast({ id: Date.now(), msg, onUndo }), []);
   const [lastDone, setLastDone] = useState(null); // dernière série validée : { i, j, exId }
-  const [wDone, setWDone] = useState({}); // échauffements faits : { `${séance}:${exId}`: nombre }
+  // Échauffements faits : { `${séance}:${exId}`: nombre }, gardés hors de l'écran (seanceRegles.js) : la
+  // séance rouverte reprend au bon endroit au lieu de reproposer les échauffements.
+  const [wDone, setWDone] = useState(lireEchauffements);
   const [footH, setFootH] = useState(0);
   const scrollRef = useRef(null);
   // Bande de repos posée PAR-DESSUS la liste : la liste reçoit la même hauteur en haut et défile d'autant,
@@ -635,9 +649,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const inWarm = !!cursor && cursor.i === wIdx && wCount < wSets.length;
   const wCur = inWarm ? wSets[wCount] : null;
 
-  // Séance sonore (services/muscuAudio.js), ouverte tant que la séance est à l'écran : musique de fond (coupée
-  // à la pause, à la réduction, à la fin et à l'abandon), voix et repères rythmiques. Lecteur plein écran
-  // ouvert : c'est lui qui pilote la musique.
+  // Séance sonore (services/muscuAudio.js), ouverte tant que la séance est à l'écran : musique de fond, voix
+  // et repères rythmiques, seulement pendant la série en cours (coupés au repos, à la pause, à la réduction,
+  // à la fin et à l'abandon). Lecteur plein écran ouvert : c'est lui qui pilote la musique.
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     beginSoundSession();
@@ -645,15 +659,27 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   }, []);
   const hasCursor = !!cursor;
   const ended = !!summary;
+  const regleSon = {
+    dispo: sound,
+    pret: sndPrefs.ready,
+    enSerie: hasCursor && !ended && !rest,
+    enPause: paused,
+  };
+  const bgMusicOn = sonPendantSerie({ ...regleSon, reglage: sndPrefs.music });
   useEffect(() => {
     if (player) return;
-    setBgMusic(sound && sndPrefs.ready && sndPrefs.music && !paused && hasCursor && !ended);
-  }, [player, sound, sndPrefs.ready, sndPrefs.music, paused, hasCursor, ended]);
+    setBgMusic(bgMusicOn);
+  }, [player, bgMusicOn]);
   useEffect(() => {
     if (paused) stopAll();
   }, [paused]);
+  // Début du repos : la voix déjà lancée (compte des répétitions) et la musique se taisent tout de suite.
+  const enRepos = !!rest;
+  useEffect(() => {
+    if (enRepos) stopAll();
+  }, [enRepos]);
   const voiceOn = useRef(false);
-  voiceOn.current = sound && sndPrefs.ready && sndPrefs.voice;
+  voiceOn.current = sonPendantSerie({ ...regleSon, reglage: sndPrefs.voice });
 
   // Compteur automatique (option, coupé par défaut) : une boucle de l'animation = une répétition ; il fait
   // avancer le compteur, l'image, la voix (numéro) et les repères. Il s'arrête à la cible : rien n'est
@@ -755,12 +781,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
 
   const onDonePress = () => {
-    if (!cursor || busy) return;
-    // Double appui sur « Valider » : le second (juste après la série validée) est ignoré.
-    if (rest && rest.at && Date.now() - rest.at < 800) return;
-    if (inWarm) {
+    // Double appui sur « Valider » : le second (juste après la série validée) est ignoré (seanceRegles.js).
+    const action = actionValider({ cursor, busy, rest, inWarm });
+    if (action === 'rien') return;
+    if (action === 'echauffement') {
       tapSet();
-      setWDone((d) => ({ ...d, [wKey]: (d[wKey] || 0) + 1 }));
+      setWDone(noterEchauffements(wKey, wCount + 1));
       startRest(wCount + 1 < wSets.length ? 45 : 60, cursor.i, true);
       return;
     }
@@ -771,7 +797,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     }
     validate(cursor.i, cursor.j);
   };
-  const skipWarm = () => setWDone((d) => ({ ...d, [wKey]: wSets.length }));
+  const skipWarm = () => setWDone(noterEchauffements(wKey, wSets.length));
 
   /** Charge d'une série avec − / + (palier du matériel). */
   const stepKgAt = (i, j, dir) => {
@@ -1313,6 +1339,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               <Text style={[TYPE.h1, s.exName]} maxFontSizeMultiplier={1.2}>
                 {exName(cx.exId)}
               </Text>
+              {/* Animation juste sous le nom de l'exercice, avant les consignes et les répétitions : entière sans
+                  défiler, de l'iPhone SE au Pro Max, bande de repos comprise. */}
+              {cAnim ? (
+                <AnimLoop
+                  anim={cAnim}
+                  playing={!player}
+                  repMs={sec ? undefined : tempo}
+                  frame={clockOn ? fi : undefined}
+                  radius={22}
+                  style={[s.anim, { maxHeight: animH, maxWidth: (animH * 16) / 9 }]}
+                />
+              ) : null}
               <IntensityNotes ex={cx} partner={partner} lastSet={cursor.j === cx.sets.length - 1} />
 
               {clockOn ? (
@@ -1545,16 +1583,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 ) : null}
               </View>
 
-              {cAnim ? (
-                <AnimLoop
-                  anim={cAnim}
-                  playing={!player}
-                  repMs={sec ? undefined : tempo}
-                  frame={clockOn ? fi : undefined}
-                  radius={22}
-                  style={s.anim}
-                />
-              ) : null}
             </>
           ) : (
             <View style={s.emptyBox}>
@@ -1958,7 +1986,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
 const s = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: A.bg },
-  anim: { width: '100%', marginBottom: ESPACE.m },
+  anim: { width: '100%', alignSelf: 'center', marginBottom: ESPACE.m },
   pour: {
     ...TYPO.boutonPetit,
     color: A.muted,

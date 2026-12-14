@@ -42,6 +42,7 @@ import {
   releaseSoon,
   useSoundPrefs,
 } from '../../../services/muscuAudio';
+import { sonPendantSerie } from './seanceRegles';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
@@ -65,8 +66,9 @@ export { findCursor, targetOf };
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
  * « Répétition faite » (ou toucher l'animation) compte tout de suite et recale l'horloge.
- * Sons (services/muscuAudio.js) : la voix compte les répétitions et annonce début, repos, série ou exercice
- * suivant, dernière série et fin ; musique de fond en boucle. Musique et voix se coupent séparément.
+ * Sons (services/muscuAudio.js), seulement pendant la série en cours : la voix compte les répétitions et
+ * annonce début, série ou exercice suivant, dernière série et fin ; musique de fond en boucle. Rien au repos
+ * ni en pause. Musique et voix se coupent séparément.
  */
 export default function PlayerLandscape({
   onClose,
@@ -132,12 +134,16 @@ export default function PlayerLandscape({
   const sound = muscuAudioAvailable();
   // Même état que l'écran portrait et sa feuille Musique (services/muscuAudio.js, useSoundPrefs).
   const prefs = useSoundPrefs();
-  const voiceRef = useRef(false);
-  voiceRef.current = sound && prefs.ready && prefs.voice;
+  // Son seulement pendant la série : rien au repos, en pause ni une fois la séance finie.
   const hasCur = !!cur;
+  const enSerie = phase === 'work' && hasCur;
+  const regle = { dispo: sound, pret: prefs.ready, enSerie, enPause: paused };
+  const voiceRef = useRef(false);
+  voiceRef.current = sonPendantSerie({ ...regle, reglage: prefs.voice });
+  const musicOn = sonPendantSerie({ ...regle, reglage: prefs.music });
   useEffect(() => {
-    setMusic(sound && prefs.ready && prefs.music && !paused && hasCur);
-  }, [sound, prefs.ready, prefs.music, paused, hasCur]);
+    setMusic(musicOn);
+  }, [musicOn]);
   useEffect(() => {
     keepSounds();
     beginSoundSession();
@@ -285,6 +291,10 @@ export default function PlayerLandscape({
     timers.current = [];
     stopAll();
   }, [paused]);
+  // Repos : la voix déjà lancée (compte, annonce) et la musique se taisent tout de suite.
+  useEffect(() => {
+    if (phase === 'rest') stopAll();
+  }, [phase]);
 
   useEffect(() => {
     if (phase === 'work' && cur && count > 0 && !sec && voiceRef.current) sayCount(count);

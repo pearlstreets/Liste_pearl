@@ -43,8 +43,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationContainer, DarkTheme, DefaultTheme, createNavigationContainerRef, CommonActions } from "@react-navigation/native";
 import { startMenusSync } from "../services/menusSync";
-import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder } from "../services/menuReminders";
-import { muscuResumeAtLaunch } from "../lib/menus/muscuResume";
+import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder, onMuscuReposOpen, hasPendingMuscuRepos, takePendingMuscuRepos } from "../services/menuReminders";
+import { muscuResumeAtLaunch, demanderRepriseMuscu } from "../lib/menus/muscuResume";
 
 import { PRODUCT_IMAGES, DEFAULT_PRODUCT, CATEGORY_FALLBACKS } from "../lib/productImages";
 import { CURRENCIES } from "../data/currencies";
@@ -89,6 +89,14 @@ const ouvrirMuscuEnCours = () => {
       try { navRef.navigate(ROUTE_MUSCU); } catch {}
     }
   });
+};
+// Notification de fin du repos touchée (app ouverte ou lancée par elle) : l'onglet Muscu, puis la séance en
+// cours à l'exercice en cours (rien à faire si la séance est déjà à l'écran).
+const ouvrirMuscuDepuisRepos = () => {
+  if (!navRef.isReady() || !hasPendingMuscuRepos()) return;
+  takePendingMuscuRepos();
+  demanderRepriseMuscu();
+  try { navRef.navigate(ROUTE_MUSCU); } catch {}
 };
 // Lien pearl-list://partage (notification touchée dans l'app Pearl Streets) :
 // Ma Liste puis « Demandes de partage », au lancement comme app déjà ouverte.
@@ -374,6 +382,10 @@ export default function App() {
   }, [liveRates]);
 
   React.useEffect(() => onMenuReminderOpen(ouvrirMenusDepuisRappel), []);
+  React.useEffect(() => {
+    ouvrirMuscuDepuisRepos();
+    return onMuscuReposOpen(ouvrirMuscuDepuisRepos);
+  }, []);
 
   // Notifications de commande (services/pushDirect.js) : autorisation demandée
   // une fois au premier passage connecté, puis téléphone enregistré. Une
@@ -489,7 +501,7 @@ export default function App() {
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuDepuisRepos(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>
