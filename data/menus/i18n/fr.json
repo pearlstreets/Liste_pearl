@@ -6782,6 +6782,298 @@
         "Ajouter l'oseille hors du feu, elle fond en quelques secondes. Cuire le saumon 2 à 3 minutes par face dans une poêle chaude, côté peau d'abord, pour qu'il reste nacré à cœur.",
         "Napper les assiettes de sauce à l'oseille, poser le saumon dessus et servir avec le riz."
       ]
+    },
+    "gnocchi-alla-sorrentina": {
+      "title": "Gnocchi alla sorrentina, gratinés à la tomate et à la mozzarella",
+      "steps": [
+        "Faire revenir l'ail écrasé 1 minute dans l'huile d'olive, ajouter les tomates concassées, le sel et le poivre, puis laisser mijoter 15 minutes à feu doux. Ajouter la moitié du basilic ciselé en fin de cuisson.",
+        "Pendant ce temps, cuire les gnocchi dans une grande casserole d'eau bouillante salée et les égoutter dès qu'ils remontent à la surface.",
+        "Mélanger les gnocchi à la sauce, en verser la moitié dans un plat à gratin, couvrir avec la moitié de la mozzarella en dés, puis ajouter le reste des gnocchi et de la mozzarella et parsemer de parmesan râpé.",
+        "Enfourner 10 à 12 minutes à 220 °C, jusqu'à ce que la mozzarella soit fondue et dorée par endroits. Parsemer du reste de basilic et servir bien chaud."
+      ]
+    },
+    "suppli-romains": {
+      "title": "Supplì, croquettes romaines de riz à la tomate et cœur de mozzarella",
+      "steps": [
+        "Faire revenir l'oignon haché dans l'huile d'olive, ajouter le bœuf haché et le faire dorer 5 minutes, puis verser les tomates concassées et 600 ml d'eau chaude avec le cube de bouillon émietté. Saler, poivrer et laisser mijoter 10 minutes.",
+        "Ajouter le riz et cuire environ 18 minutes à feu doux en remuant souvent, jusqu'à ce qu'il ait absorbé le liquide et soit bien collant. Incorporer le parmesan râpé, étaler sur une plaque et laisser refroidir complètement.",
+        "Couper la mozzarella en 12 dés. Prendre une grosse cuillerée de riz dans la main, placer un dé de mozzarella au centre et refermer en petit cylindre allongé, puis passer chaque supplì dans la farine, les œufs battus et la chapelure.",
+        "Chauffer l'huile de tournesol à 175 °C et frire les supplì 4 à 5 minutes par fournée, jusqu'à ce qu'ils soient bien dorés. Égoutter sur du papier absorbant et servir chaud : la mozzarella doit filer à la cassure."
+      ]
+    },
+    "tortellini-in-brodo": {
+      "title": "Tortellini in brodo, pâtes farcies de Bologne dans leur bouillon",
+      "steps": [
+        "Mettre les cuisses de poulet, la carotte, le céleri, l'oignon coupé en deux et le laurier dans une grande marmite avec 3 litres d'eau froide et le sel. Porter à frémissement, écumer, cuire 2 heures à feu très doux, puis filtrer le bouillon.",
+        "Pendant ce temps, faire dorer le filet mignon coupé en dés 5 minutes dans le beurre, puis le mixer finement avec le jambon cru, 80 g de parmesan râpé, 1 œuf, la muscade et le poivre.",
+        "Pétrir la farine avec les 3 œufs restants pendant 10 minutes jusqu'à obtenir une pâte lisse, l'envelopper et la laisser reposer 30 minutes.",
+        "Étaler la pâte très finement et la découper en carrés de 4 cm. Déposer une petite noisette de farce au centre, plier en triangle en chassant l'air, puis enrouler les deux pointes autour du doigt et les souder.",
+        "Cuire les tortellini 3 à 4 minutes dans le bouillon frémissant et servir aussitôt dans des assiettes creuses, avec le reste du parmesan."
+      ]
+    },
+    "penne-alla-vodka": {
+      "title": "Penne alla vodka, sauce tomate crémeuse",
+      "steps": [
+        "Faire fondre le beurre dans une sauteuse, y faire revenir l'échalote ciselée et l'ail haché 3 minutes, puis ajouter le concentré de tomate et le piment et cuire 2 minutes en remuant.",
+        "Verser la vodka, laisser réduire 1 minute, ajouter les tomates concassées, saler, poivrer et laisser mijoter 10 minutes.",
+        "Pendant ce temps, cuire les penne al dente dans une grande casserole d'eau bouillante salée et garder une louche d'eau de cuisson.",
+        "Verser la crème dans la sauce, ajouter les penne égouttées, le parmesan râpé et un peu d'eau de cuisson, mélanger 1 minute sur le feu et servir aussitôt."
+      ]
+    },
+    "fritto-misto-di-mare": {
+      "title": "Fritto misto di mare, friture de calamars, crevettes et sardines",
+      "steps": [
+        "Retirer la tête des sardines et les vider, puis couper les calamars en anneaux. Rincer tous les produits de la mer et bien les sécher dans un torchon propre.",
+        "Chauffer l'huile de tournesol à 180 °C dans une grande casserole. Rouler les calamars, les crevettes et les sardines dans la farine et secouer l'excédent dans une passoire.",
+        "Frire par petites quantités 2 à 3 minutes, jusqu'à ce que la friture soit dorée et croustillante, puis égoutter sur du papier absorbant.",
+        "Saler aussitôt, parsemer de persil haché et servir très chaud avec les citrons coupés en quartiers."
+      ]
+    },
+    "porchetta-maison": {
+      "title": "Porchetta, rôti de porc roulé aux herbes et couenne croustillante",
+      "steps": [
+        "Poser la poitrine de porc couenne dessous, entailler la chair en losanges sans percer la couenne et la frotter avec la moitié du sel. Hacher finement l'ail, le romarin, la sauge, les plumets et le cœur du fenouil, puis les mélanger avec le zeste du citron, le poivre, le piment et l'huile d'olive.",
+        "Étaler ce mélange sur la chair, poser le filet mignon au centre, rouler la poitrine bien serrée autour et ficeler tous les 2 cm. Sécher la couenne avec du papier absorbant, la frotter avec le reste du sel et laisser reposer 1 heure à découvert au réfrigérateur.",
+        "Mettre le rôti dans un plat avec le vin blanc et cuire 3 heures à 160 °C, en ajoutant un peu d'eau dans le plat si le fond attache.",
+        "Monter le four à 230 °C et cuire encore 20 à 25 minutes, jusqu'à ce que la couenne soit soufflée et craquante. Laisser reposer 15 minutes, puis trancher finement et servir chaud, ou froid en sandwich."
+      ]
+    },
+    "gyros-pita-tzatziki": {
+      "title": "Gyros de porc en pita, tzatziki et frites",
+      "steps": [
+        "Couper l'échine en tranches très fines, puis la mélanger avec la moitié de l'oignon râpé, 2 gousses d'ail écrasées, l'origan, le paprika, le cumin, le jus du citron, 2 cuillerées à soupe d'huile d'olive, le sel et le poivre. Laisser mariner au moins 1 heure au frais.",
+        "Râper le concombre, le presser pour en retirer l'eau et le mélanger au yaourt grec avec la dernière gousse d'ail écrasée, 1 cuillerée à soupe d'huile d'olive et une pincée de sel pour faire le tzatziki.",
+        "Couper les pommes de terre en frites et les cuire 6 à 7 minutes dans l'huile de tournesol à 170 °C, puis 2 minutes à 180 °C. Pendant ce temps, saisir la viande par petites quantités 5 à 6 minutes dans une poêle très chaude avec le reste d'huile d'olive, jusqu'à ce qu'elle soit grillée sur les bords.",
+        "Réchauffer les pitas à la poêle, les garnir de viande, de tzatziki, de tomate et du reste d'oignon émincés et de quelques frites, puis les rouler et servir aussitôt."
+      ]
+    },
+    "tiropita-feta": {
+      "title": "Tiropita, tourte grecque croustillante à la feta",
+      "steps": [
+        "Émietter la feta à la fourchette, puis la mélanger avec les œufs battus, le yaourt grec, la menthe ciselée, la muscade et le poivre.",
+        "Faire fondre le beurre. Beurrer au pinceau un moule à tarte de 26 cm et y superposer 5 feuilles de brick (à défaut de pâte filo), en badigeonnant chacune de beurre fondu et en les laissant déborder.",
+        "Verser la garniture, rabattre les bords, couvrir avec les 5 dernières feuilles beurrées et légèrement froissées, rentrer les bords et badigeonner le dessus avec le reste du beurre.",
+        "Cuire 40 minutes à 180 °C, jusqu'à ce que la tourte soit bien dorée et croustillante. Laisser tiédir 10 minutes avant de la couper en parts."
+      ]
+    },
+    "eisbein-choucroute-puree-pois": {
+      "title": "Eisbein, jarret de porc demi-sel, choucroute et purée de pois cassés",
+      "steps": [
+        "Mettre le jarret de porc demi-sel (petit salé) dans une grande marmite d'eau froide, porter à ébullition 5 minutes et jeter l'eau pour retirer l'excès de sel.",
+        "Recouvrir à nouveau d'eau froide, ajouter un tiers des oignons piqué des clous de girofle, la carotte, le laurier et le poivre, puis laisser cuire 2 heures 30 à petits frémissements, jusqu'à ce que la viande se détache de l'os.",
+        "Pendant ce temps, rincer les pois cassés et les cuire 45 minutes dans de l'eau non salée avec un tiers des oignons, puis les égoutter, les mixer avec la moitié du beurre et saler.",
+        "Faire revenir le reste d'oignon émincé dans le reste de beurre, ajouter la choucroute rincée, le carvi et deux louches du bouillon de cuisson du jarret, puis laisser mijoter 40 minutes à couvert.",
+        "Servir le jarret entier ou découpé sur la choucroute, avec la purée de pois cassés et la moutarde."
+      ]
+    },
+    "haggis-neeps-tatties": {
+      "title": "Haggis adapté en terrine, neeps and tatties",
+      "steps": [
+        "Griller les flocons d'avoine 5 minutes à sec dans une poêle. Hacher finement l'épaule d'agneau et les foies de volaille, puis faire revenir l'oignon haché 5 minutes dans 30 g de beurre.",
+        "Mélanger la viande, les foies, l'oignon, les flocons d'avoine, le cube de bouillon dissous dans 250 ml d'eau chaude, la muscade, 1 cuillerée à café de poivre et le sel, puis tasser le tout dans un plat à terrine beurré et couvrir de papier aluminium.",
+        "Cuire 1 heure 15 au four à 180 °C, au bain-marie.",
+        "Pendant ce temps, cuire séparément le navet et les pommes de terre épluchés et coupés en morceaux 20 à 25 minutes dans de l'eau salée. Écraser le navet avec 40 g de beurre et le reste du poivre, et les pommes de terre avec le lait chaud et le reste du beurre.",
+        "Servir le haggis à la cuillère avec la purée de navet (neeps) et la purée de pommes de terre (tatties)."
+      ]
+    },
+    "brisket-texan-four": {
+      "title": "Brisket à la texane, bœuf fondant cuit doucement au four",
+      "steps": [
+        "Mélanger le sel, le poivre moulu grossièrement, le paprika, le sucre roux et le cumin, puis en frotter généreusement toute la surface de la pièce de bœuf en un seul morceau.",
+        "Poser l'oignon émincé au fond d'une cocotte ou d'un plat creux, placer la viande dessus, verser 200 ml d'eau et couvrir hermétiquement de papier aluminium ou du couvercle.",
+        "Cuire 5 heures à 140 °C, jusqu'à ce que la viande soit très tendre et se défasse à la fourchette. Découvrir pour la dernière demi-heure afin que la croûte d'épices fonce.",
+        "Laisser reposer 30 minutes sous une feuille d'aluminium, puis trancher contre le sens des fibres. Mélanger la sauce barbecue avec le vinaigre et 3 cuillerées à soupe du jus de cuisson et la servir à part.",
+        "Servir les tranches dans les petits pains grillés avec des rondelles de cornichon et la sauce, ou à l'assiette avec une salade de chou."
+      ]
+    },
+    "lobster-roll": {
+      "title": "Lobster roll, petits pains au homard à la façon du Maine",
+      "steps": [
+        "Plonger les homards vivants tête la première dans une grande marmite d'eau bouillante salée et les cuire 10 minutes, puis les rafraîchir dans de l'eau glacée.",
+        "Décortiquer les pinces, les articulations et la queue, puis couper la chair en gros morceaux.",
+        "Mélanger le homard avec la mayonnaise, le céleri en petits dés, le jus d'un demi-citron, la ciboulette ciselée et le poivre. Réserver au frais.",
+        "Faire fondre le beurre dans une poêle et y dorer les petits pains ouverts sur les deux faces. Les garnir d'une feuille de salade et de la préparation au homard, et servir aussitôt avec le reste du citron en quartiers."
+      ]
+    },
+    "tacos-de-barbacoa": {
+      "title": "Tacos de barbacoa, bœuf braisé aux piments séchés",
+      "steps": [
+        "Retirer les queues et les graines des piments séchés, les faire griller 1 minute à sec dans une poêle, puis les couvrir d'eau bouillante et les laisser tremper 15 minutes.",
+        "Égoutter les piments et les mixer avec la moitié de l'oignon, l'ail, le vinaigre, le cumin, l'origan, le clou de girofle, le sel, le poivre et 250 ml d'eau jusqu'à obtenir une sauce lisse.",
+        "Couper le bœuf en gros cubes, le faire dorer dans l'huile au fond d'une cocotte, verser la sauce et ajouter le laurier. Couvrir et laisser mijoter 3 heures 30 à feu très doux, en ajoutant un peu d'eau si nécessaire, jusqu'à ce que la viande s'effiloche toute seule.",
+        "Effilocher la viande à la fourchette directement dans sa sauce. Réchauffer les tortillas deux par deux dans une poêle sèche.",
+        "Garnir chaque taco de viande, de reste d'oignon haché et de coriandre ciselée, puis servir avec les quartiers de citron vert et un peu de jus de cuisson pour tremper."
+      ]
+    },
+    "gorditas-chorizo-pomme-de-terre": {
+      "title": "Gorditas, galettes de maïs farcies au chorizo et aux pommes de terre",
+      "steps": [
+        "Cuire les pommes de terre épluchées et coupées en dés 15 minutes dans de l'eau salée, puis les égoutter.",
+        "Faire revenir le chorizo en petits dés et la moitié de l'oignon haché 5 minutes dans une poêle, ajouter les pommes de terre et les écraser grossièrement. Pendant ce temps, préparer la salsa en mélangeant les tomates en petits dés, le reste d'oignon, le piment, la moitié de la coriandre, le jus du citron vert et une pincée de sel.",
+        "Mélanger la farine de maïs nixtamalisé avec le reste du sel et environ 500 ml d'eau tiède jusqu'à obtenir une pâte souple qui ne colle pas. Former 8 boules et les aplatir en galettes épaisses d'environ 1 cm.",
+        "Cuire les galettes 4 minutes de chaque côté dans une poêle huilée à feu moyen, jusqu'à ce qu'elles soient dorées et qu'elles gonflent légèrement.",
+        "Ouvrir chaque gordita sur le côté avec un couteau pour former une poche, la garnir de farce au chorizo, de salade émincée, de salsa, de feta émiettée et du reste de coriandre, puis servir aussitôt."
+      ]
+    },
+    "acaraje": {
+      "title": "Acarajé, beignets de haricots cornille de Bahia aux crevettes",
+      "steps": [
+        "Faire tremper les haricots cornille une nuit dans de l'eau froide, puis les frotter entre les mains pour retirer leur peau, qui remonte à la surface, et les égoutter.",
+        "Mixer les haricots avec la moitié de l'oignon et le sel en ajoutant très peu d'eau, puis battre la pâte vigoureusement à la cuillère 5 minutes pour l'aérer.",
+        "Faire revenir les crevettes décortiquées 3 minutes dans 2 cuillerées à soupe d'huile de palme avec l'ail haché, le gingembre râpé et le piment. Préparer une salade en mélangeant les tomates et le reste d'oignon en petits dés, la coriandre ciselée et le jus du citron vert.",
+        "Chauffer l'huile de tournesol avec le reste d'huile de palme à 175 °C. Façonner de grosses quenelles de pâte avec deux cuillères et les frire 5 minutes par fournée en les retournant, jusqu'à ce qu'elles soient bien dorées.",
+        "Égoutter les beignets, les ouvrir en deux et les garnir de crevettes et de salade de tomates, puis servir chaud."
+      ]
+    },
+    "planteur-antillais": {
+      "title": "Planteur antillais au rhum, orange et ananas",
+      "steps": [
+        "Éplucher l'ananas, en retirer le cœur et mixer la moitié de la chair avec 100 ml d'eau, puis filtrer pour obtenir le jus. Couper le reste en petits morceaux.",
+        "Dans une carafe, dissoudre le sucre roux dans le jus des citrons verts, puis ajouter le rhum, le jus d'orange, le jus d'ananas, la cannelle et la muscade râpée.",
+        "Mélanger et laisser reposer au moins 1 heure au réfrigérateur pour que les arômes se mêlent.",
+        "Servir dans des verres sur les glaçons, avec quelques morceaux d'ananas. À consommer avec modération."
+      ]
+    },
+    "borek-viande-hachee": {
+      "title": "Börek à la viande hachée, roulé en spirale",
+      "steps": [
+        "Faire revenir l'oignon haché 5 minutes dans l'huile d'olive, ajouter le bœuf haché, le paprika, le cumin, le sel et le poivre et cuire 8 minutes en émiettant, jusqu'à ce que tout le liquide soit évaporé. Hors du feu, ajouter le persil ciselé et laisser tiédir.",
+        "Battre l'œuf avec le yaourt grec et le lait. Faire fondre le beurre et le mélanger à la moitié de cette sauce.",
+        "Badigeonner une feuille de brick du mélange au beurre, disposer une ligne de farce le long d'un bord, rouler en boudin serré, puis l'enrouler en escargot au centre d'un moule rond beurré. Continuer avec les autres feuilles en prolongeant la spirale.",
+        "Napper le dessus avec le reste de sauce au yaourt et cuire 35 minutes à 180 °C, jusqu'à ce que le börek soit bien doré. Laisser tiédir 10 minutes avant de le découper en parts."
+      ]
+    },
+    "cig-kofte-boulgour": {
+      "title": "Çiğ köfte, boulettes épicées de boulgour sans viande",
+      "steps": [
+        "Verser 200 ml d'eau bouillante sur le boulgour fin, couvrir et laisser gonfler 15 minutes.",
+        "Râper l'oignon et écraser l'ail, puis les ajouter au boulgour avec le concentré de tomate, le piment, le paprika, le cumin et le sel. Pétrir à pleines mains pendant 10 minutes, jusqu'à obtenir une pâte souple et rouge qui se tient.",
+        "Incorporer la mélasse de grenade, l'huile d'olive, le persil et l'oignon nouveau finement ciselés, puis goûter et rectifier le piment.",
+        "Prendre une petite poignée de pâte et la serrer dans la main pour former des boulettes allongées portant l'empreinte des doigts. Servir dans des feuilles de salade, avec les citrons coupés en quartiers à presser dessus."
+      ]
+    },
+    "soupe-boulettes-matsa": {
+      "title": "Soupe de poulet aux boulettes de matsa",
+      "steps": [
+        "Mettre les cuisses de poulet dans une grande marmite avec l'oignon coupé en deux, 100 g de carotte, le céleri, les tiges de persil et le sel, couvrir de 3 litres d'eau froide et laisser frémir 1 heure 30 en écumant. Filtrer le bouillon et effilocher la chair du poulet.",
+        "Mixer les pains azymes en chapelure fine. Battre les œufs avec l'huile, 4 cuillerées à soupe de bouillon, le poivre et une pincée de sel, puis incorporer la chapelure de matsa.",
+        "Couvrir et laisser reposer la pâte 30 minutes au réfrigérateur pour qu'elle raffermisse.",
+        "Avec les mains mouillées, former des boulettes de la taille d'une noix sans trop les serrer et les plonger dans le bouillon frémissant avec le reste des carottes en rondelles. Couvrir et cuire 35 minutes sans soulever le couvercle : les boulettes doublent de volume.",
+        "Ajouter le poulet effiloché pour le réchauffer, puis servir dans des bols parsemés d'aneth et de feuilles de persil ciselés."
+      ]
+    },
+    "gefilte-fish": {
+      "title": "Gefilte fish, quenelles de poisson pochées au bouillon",
+      "steps": [
+        "Mettre dans une large casserole les pelures et un tiers des oignons en rondelles, les deux tiers des carottes en rondelles, 1 cuillerée à café de sel, la moitié du poivre et la moitié du sucre avec 2 litres d'eau, et laisser frémir 20 minutes.",
+        "Hacher finement le cabillaud au couteau ou au robot avec le reste des oignons et des carottes. Mixer les pains azymes en chapelure.",
+        "Mélanger le poisson avec les œufs, la chapelure de matsa, 4 cuillerées à soupe d'eau froide, le reste du sel, du poivre et du sucre, puis former des quenelles ovales avec les mains mouillées.",
+        "Déposer délicatement les quenelles dans le bouillon frémissant, couvrir et pocher 1 heure à feu très doux.",
+        "Laisser refroidir dans le bouillon, puis réfrigérer au moins 2 heures. Servir froid, chaque quenelle surmontée d'une rondelle de carotte, avec un peu de bouillon pris en gelée."
+      ]
+    },
+    "lo-mein-poulet": {
+      "title": "Lo mein au poulet, nouilles sautées aux légumes",
+      "steps": [
+        "Couper le poulet en fines lamelles et le mélanger avec 1 cuillerée à soupe de sauce soja et la fécule de maïs.",
+        "Cuire les nouilles 4 minutes dans de l'eau bouillante, les égoutter et les rincer à l'eau froide. Mélanger le reste de la sauce soja avec la sauce d'huître, le sucre et l'huile de sésame.",
+        "Chauffer l'huile de tournesol dans un wok à feu vif et y saisir le poulet 3 minutes, puis le retirer. Faire sauter 1 minute l'ail et le gingembre hachés avec la carotte en bâtonnets.",
+        "Ajouter le chou chinois émincé et sauter 2 minutes, puis remettre le poulet, ajouter les nouilles et la sauce et faire sauter encore 2 minutes en mélangeant bien. Servir aussitôt parsemé d'oignon nouveau ciselé."
+      ]
+    },
+    "poulet-general-tso": {
+      "title": "Poulet du général Tso, sauce sucrée, acide et pimentée",
+      "steps": [
+        "Cuire le riz. Désosser les cuisses de poulet, retirer la peau et couper la chair en morceaux de 3 cm, puis les mélanger avec l'œuf, le sel et 3 cuillerées à soupe de fécule de maïs.",
+        "Mélanger la sauce soja, le vinaigre noir, le vin de Shaoxing, la sauce hoisin, le sucre, 1 cuillerée à soupe de fécule et 100 ml d'eau pour préparer la sauce.",
+        "Chauffer l'huile à 175 °C, rouler les morceaux de poulet dans le reste de fécule et les frire 5 minutes par fournée, jusqu'à ce qu'ils soient croustillants. Égoutter.",
+        "Dans un wok avec 2 cuillerées à soupe de l'huile de friture, faire sauter 30 secondes l'ail et le gingembre hachés avec les piments séchés, verser la sauce et laisser épaissir 1 minute. Ajouter le poulet, enrober rapidement et servir sur le riz, parsemé d'oignon nouveau."
+      ]
+    },
+    "xiaolongbao": {
+      "title": "Xiaolongbao, petits raviolis vapeur au porc et à la soupe",
+      "steps": [
+        "Faire ramollir les feuilles de gélatine dans l'eau froide. Dissoudre le cube de bouillon dans 300 ml d'eau bouillante, y faire fondre la gélatine essorée, verser dans un plat et laisser prendre 2 heures au réfrigérateur.",
+        "Mélanger le porc haché avec la moitié du gingembre râpé, l'oignon nouveau ciselé, la sauce soja, le vin de Shaoxing, le sucre, l'huile de sésame, le sel et le poivre. Hacher la gelée de bouillon en petits dés et l'incorporer délicatement à la farce.",
+        "Pétrir la farine avec 160 ml d'eau tiède et une pincée de sel jusqu'à obtenir une pâte lisse, la couvrir et laisser reposer 30 minutes. La diviser en 32 petites boules et les abaisser en disques très fins de 8 cm, plus fins sur les bords.",
+        "Déposer une cuillerée de farce au centre de chaque disque et refermer en plissant le bord tout autour, puis pincer le sommet pour former une petite bourse.",
+        "Disposer les raviolis dans un panier vapeur garni de papier cuisson percé, sans qu'ils se touchent, et cuire 8 minutes à la vapeur vive. Servir aussitôt avec le vinaigre noir mélangé au reste du gingembre coupé en fins bâtonnets, en prévenant que le bouillon à l'intérieur est brûlant."
+      ]
+    },
+    "perles-de-coco": {
+      "title": "Perles de coco, boules de riz gluant vapeur fourrées aux haricots rouges",
+      "steps": [
+        "Mélanger la farine de riz gluant avec le sucre, puis ajouter environ 200 ml d'eau chaude petit à petit en pétrissant, jusqu'à obtenir une pâte souple et lisse qui ne colle pas aux doigts.",
+        "Former 16 boulettes de pâte de haricots rouges sucrée de la taille d'une bille et les réserver au froid pour qu'elles se tiennent.",
+        "Diviser la pâte de riz en 16 morceaux, aplatir chacun en disque dans la paume, poser une boulette de haricots au centre et refermer en roulant entre les mains pour obtenir une boule bien lisse.",
+        "Disposer les boules sur du papier cuisson dans un panier vapeur, en les espaçant, et cuire 15 minutes à la vapeur, jusqu'à ce qu'elles deviennent translucides.",
+        "Rouler aussitôt les boules encore chaudes dans la noix de coco râpée pour bien les enrober. Servir tiède ou à température ambiante."
+      ]
+    },
+    "sashimi-saumon-thon": {
+      "title": "Sashimi de saumon et de thon, riz et légumes croquants",
+      "steps": [
+        "Cuire le riz, puis le laisser tiédir. Couper les radis et le concombre en très fins bâtonnets et les plonger quelques minutes dans de l'eau glacée pour qu'ils soient bien croquants.",
+        "Utiliser uniquement du poisson très frais de qualité à manger cru, ou préalablement congelé au moins 24 heures à -20 °C puis décongelé au réfrigérateur. Retirer la peau et les arêtes et bien l'éponger.",
+        "Avec un couteau très aiguisé, trancher le saumon et le thon en tranches de 5 mm d'épaisseur, en un seul mouvement de lame, perpendiculairement aux fibres.",
+        "Dresser les tranches en éventail sur un lit de légumes égouttés, avec des quartiers de citron vert. Servir aussitôt avec le riz, la sauce soja et le gingembre finement râpé."
+      ]
+    },
+    "sundubu-jjigae": {
+      "title": "Sundubu jjigae, ragoût coréen épicé au tofu tendre et aux palourdes",
+      "steps": [
+        "Cuire le riz. Faire dégorger les palourdes 30 minutes dans de l'eau froide salée, puis les rincer et jeter celles qui restent ouvertes.",
+        "Dans une cocotte, chauffer l'huile de sésame et faire revenir le porc haché 3 minutes avec l'ail haché et l'oignon émincé. Ajouter le piment coréen et la sauce soja et remuer 30 secondes sans laisser brûler.",
+        "Verser 800 ml d'eau et le dashi, porter à ébullition, puis ajouter la courgette en demi-rondelles et les palourdes.",
+        "Ajouter le tofu, le plus tendre possible, en gros morceaux à la cuillère, et laisser bouillonner 8 minutes jusqu'à ce que les palourdes s'ouvrent. Goûter et saler si nécessaire.",
+        "Casser les œufs à la surface du ragoût, couvrir 1 minute hors du feu, parsemer d'oignon nouveau et servir très chaud, avec le riz à côté."
+      ]
+    },
+    "samgyetang-cuisses": {
+      "title": "Samgyetang adapté, soupe coréenne de poulet au riz gluant et aux dattes",
+      "steps": [
+        "Faire tremper le riz gluant 1 heure dans de l'eau froide, puis l'égoutter.",
+        "Retirer l'excédent de peau et de gras des cuisses de poulet et les mettre dans une marmite avec le riz gluant, les gousses d'ail entières pelées, le gingembre en tranches et les dattes dénoyautées.",
+        "Couvrir de 2,5 litres d'eau froide, porter à ébullition en écumant, puis laisser frémir 1 heure 10 à couvert, jusqu'à ce que la viande se détache de l'os et que le riz épaississe légèrement le bouillon.",
+        "Servir une cuisse par bol avec le bouillon, le riz, l'ail fondant et les dattes, et présenter à part le sel, le poivre et l'oignon nouveau ciselé pour que chacun assaisonne à son goût."
+      ]
+    },
+    "bo-bun": {
+      "title": "Bo bun, salade de vermicelles de riz au bœuf sauté à la citronnelle",
+      "steps": [
+        "Couper le bœuf en fines lamelles et le faire mariner 20 minutes avec la citronnelle finement hachée, 1 gousse d'ail hachée, 2 cuillerées à soupe de nuoc-mâm et 10 g de sucre.",
+        "Préparer la sauce : mélanger le reste du nuoc-mâm et du sucre avec le jus des citrons verts, le reste de l'ail haché, le piment émincé et 150 ml d'eau, jusqu'à ce que le sucre soit dissous.",
+        "Cuire les vermicelles de riz 4 minutes dans de l'eau bouillante, les égoutter et les rincer à l'eau froide. Émincer l'échalote et la faire frire dans l'huile jusqu'à ce qu'elle soit dorée, puis la retirer en gardant l'huile.",
+        "Faire sauter le bœuf à feu très vif 3 minutes dans l'huile parfumée à l'échalote. Concasser les cacahuètes, couper la salade en lanières, le concombre et la carotte en fins bâtonnets.",
+        "Dresser dans de grands bols la salade, les vermicelles, les légumes et les germes de soja, poser le bœuf chaud par-dessus et parsemer de menthe, de coriandre, de cacahuètes et d'échalote frite. Arroser de sauce au moment de manger."
+      ]
+    },
+    "hareng-sous-manteau": {
+      "title": "Hareng sous manteau, salade russe en couches de hareng, légumes et betterave",
+      "steps": [
+        "Cuire les pommes de terre, les carottes et les betteraves non épluchées dans de l'eau bouillante jusqu'à ce qu'elles soient tendres, environ 40 minutes, en retirant les pommes de terre et les carottes un peu avant. Cuire les œufs 10 minutes, puis laisser tout refroidir.",
+        "Éplucher les légumes et les râper séparément sur une grosse râpe. Écaler les œufs et les râper. Couper le hareng en petits dés et hacher l'oignon très finement.",
+        "Dans un plat creux, étaler le hareng et l'oignon, puis une couche de pommes de terre, une fine couche de mayonnaise, les carottes, encore de la mayonnaise, les œufs, de la mayonnaise, et terminer par les betteraves bien couvertes du reste de mayonnaise.",
+        "Couvrir et laisser reposer au moins 4 heures au réfrigérateur pour que les couches s'imprègnent. Servir bien frais, coupé en parts."
+      ]
+    },
+    "okroshka-kefir": {
+      "title": "Okroshka, soupe froide russe au kéfir, légumes croquants et jambon",
+      "steps": [
+        "Cuire les pommes de terre dans leur peau environ 20 minutes et les œufs 10 minutes, puis les laisser refroidir complètement.",
+        "Éplucher les pommes de terre, écaler les œufs et couper le tout en petits dés, ainsi que les concombres, les radis et le jambon. Ciseler l'oignon nouveau et l'aneth.",
+        "Mettre tous les dés et les herbes dans un grand saladier, verser le kéfir mélangé à 300 ml d'eau très froide et à la moutarde, saler, poivrer et mélanger.",
+        "Servir dans des assiettes creuses bien fraîches, avec une cuillerée de crème fraîche dans chaque assiette."
+      ]
+    },
+    "rommegrot": {
+      "title": "Rømmegrøt, bouillie norvégienne à la crème, cannelle et sucre",
+      "steps": [
+        "Porter la crème fraîche épaisse à frémissement dans une casserole et la laisser cuire doucement 5 minutes en remuant.",
+        "Saupoudrer la moitié de la farine en fouettant et cuire jusqu'à ce que le beurre de la crème remonte à la surface. Le récupérer à la cuillère dans un bol et le garder au chaud.",
+        "Ajouter le reste de la farine, puis verser le lait chaud petit à petit en fouettant sans arrêt. Laisser épaissir 5 minutes à feu doux et saler.",
+        "Servir la bouillie bien chaude dans des bols, arrosée du beurre récupéré et du beurre fondu, et saupoudrée de sucre mélangé à la cannelle."
+      ]
     }
   },
   "ingredients": {

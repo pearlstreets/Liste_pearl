@@ -6782,6 +6782,298 @@
         "Den Sauerampfer vom Herd genommen einrühren, er zerfällt in wenigen Sekunden. Den Lachs in einer heißen Pfanne 2 bis 3 Minuten pro Seite braten, zuerst auf der Hautseite, damit er innen glasig bleibt.",
         "Die Sauerampfersauce auf die Teller geben, den Lachs darauflegen und mit dem Reis servieren."
       ]
+    },
+    "gnocchi-alla-sorrentina": {
+      "title": "Gnocchi alla sorrentina, mit Tomate und Mozzarella überbacken",
+      "steps": [
+        "Den zerdrückten Knoblauch 1 Minute im Olivenöl anbraten, die gehackten Tomaten, Salz und Pfeffer zugeben und 15 Minuten bei schwacher Hitze köcheln lassen. Zum Schluss die Hälfte des Basilikums in Streifen einrühren.",
+        "Inzwischen die Gnocchi in einem großen Topf mit kochendem Salzwasser garen und abgießen, sobald sie an die Oberfläche steigen.",
+        "Die Gnocchi mit der Soße mischen, die Hälfte in eine Auflaufform geben, mit der Hälfte des gewürfelten Mozzarellas bedecken, dann restliche Gnocchi und Mozzarella darauf verteilen und mit geriebenem Parmesan bestreuen.",
+        "10 bis 12 Minuten bei 220 °C backen, bis der Mozzarella geschmolzen und stellenweise gebräunt ist. Mit dem restlichen Basilikum bestreuen und sehr heiß servieren."
+      ]
+    },
+    "suppli-romains": {
+      "title": "Supplì, römische Reiskroketten mit Tomate und Mozzarellakern",
+      "steps": [
+        "Die gehackte Zwiebel im Olivenöl anbraten, das Rinderhack zugeben und 5 Minuten bräunen, dann die gehackten Tomaten und 600 ml heißes Wasser mit dem zerbröselten Brühwürfel angießen. Salzen, pfeffern und 10 Minuten köcheln lassen.",
+        "Den Reis zugeben und etwa 18 Minuten bei schwacher Hitze unter häufigem Rühren garen, bis er die Flüssigkeit aufgenommen hat und gut klebt. Den geriebenen Parmesan unterrühren, auf einem Blech verteilen und vollständig abkühlen lassen.",
+        "Den Mozzarella in 12 Würfel schneiden. Einen großen Löffel Reis in die Hand nehmen, einen Mozzarellawürfel in die Mitte legen und zu einer kleinen länglichen Rolle formen, dann jedes Supplì in Mehl, verquirltem Ei und Paniermehl wenden.",
+        "Das Sonnenblumenöl auf 175 °C erhitzen und die Supplì portionsweise 4 bis 5 Minuten goldbraun frittieren. Auf Küchenpapier abtropfen lassen und heiß servieren: Beim Aufbrechen soll der Mozzarella Fäden ziehen."
+      ]
+    },
+    "tortellini-in-brodo": {
+      "title": "Tortellini in brodo, gefüllte Nudeln aus Bologna in Brühe",
+      "steps": [
+        "Hähnchenschenkel, Karotte, Sellerie, halbierte Zwiebel und Lorbeer mit 3 Litern kaltem Wasser und dem Salz in einen großen Topf geben. Aufkochen, abschäumen, 2 Stunden bei sehr schwacher Hitze ziehen lassen und die Brühe durchseihen.",
+        "Inzwischen das gewürfelte Schweinefilet 5 Minuten in der Butter anbraten und dann mit dem rohen Schinken, 80 g geriebenem Parmesan, 1 Ei, Muskat und Pfeffer fein pürieren.",
+        "Das Mehl mit den restlichen 3 Eiern 10 Minuten zu einem glatten Teig kneten, einwickeln und 30 Minuten ruhen lassen.",
+        "Den Teig sehr dünn ausrollen und in 4 cm große Quadrate schneiden. Ein kleines Häufchen Füllung in die Mitte setzen, zum Dreieck falten und dabei die Luft herausdrücken, dann die beiden Ecken um den Finger legen und zusammendrücken.",
+        "Die Tortellini 3 bis 4 Minuten in der siedenden Brühe garen und sofort in tiefen Tellern mit dem restlichen Parmesan servieren."
+      ]
+    },
+    "penne-alla-vodka": {
+      "title": "Penne alla vodka, cremige Tomatensoße",
+      "steps": [
+        "Die Butter in einer Pfanne schmelzen, die fein gehackte Schalotte und den Knoblauch 3 Minuten darin anschwitzen, dann Tomatenmark und Chili zugeben und unter Rühren 2 Minuten mitbraten.",
+        "Den Wodka angießen, 1 Minute einkochen lassen, die gehackten Tomaten zugeben, salzen, pfeffern und 10 Minuten köcheln lassen.",
+        "Inzwischen die Penne in einem großen Topf mit kochendem Salzwasser al dente kochen und eine Kelle Kochwasser aufheben.",
+        "Die Sahne in die Soße geben, die abgetropften Penne, den geriebenen Parmesan und etwas Kochwasser zufügen, 1 Minute auf dem Herd durchschwenken und sofort servieren."
+      ]
+    },
+    "fritto-misto-di-mare": {
+      "title": "Fritto misto di mare, frittierte Tintenfischringe, Garnelen und Sardinen",
+      "steps": [
+        "Die Köpfe der Sardinen entfernen und die Fische ausnehmen, die Tintenfische in Ringe schneiden. Alle Meeresfrüchte abspülen und in einem sauberen Tuch gut trocknen.",
+        "Das Sonnenblumenöl in einem großen Topf auf 180 °C erhitzen. Tintenfisch, Garnelen und Sardinen in Mehl wenden und das überschüssige Mehl in einem Sieb abschütteln.",
+        "In kleinen Portionen 2 bis 3 Minuten goldbraun und knusprig frittieren und auf Küchenpapier abtropfen lassen.",
+        "Sofort salzen, mit gehackter Petersilie bestreuen und sehr heiß mit Zitronenspalten servieren."
+      ]
+    },
+    "porchetta-maison": {
+      "title": "Porchetta, gerollter Schweinebraten mit Kräutern und knuspriger Kruste",
+      "steps": [
+        "Den Schweinebauch mit der Schwarte nach unten legen, das Fleisch rautenförmig einschneiden, ohne die Schwarte zu verletzen, und mit der Hälfte des Salzes einreiben. Knoblauch, Rosmarin, Salbei sowie Fenchelgrün und Fenchelherz fein hacken und mit Zitronenschale, Pfeffer, Chili und Olivenöl mischen.",
+        "Die Mischung auf dem Fleisch verteilen, das Schweinefilet in die Mitte legen, den Bauch fest darum rollen und alle 2 cm mit Küchengarn binden. Die Schwarte mit Küchenpapier trocken tupfen, mit dem restlichen Salz einreiben und 1 Stunde offen im Kühlschrank ruhen lassen.",
+        "Den Braten mit dem Weißwein in eine Form legen und 3 Stunden bei 160 °C garen, bei Bedarf etwas Wasser angießen, falls der Bratensatz ansetzt.",
+        "Den Ofen auf 230 °C hochschalten und weitere 20 bis 25 Minuten garen, bis die Schwarte aufgepufft und knusprig ist. 15 Minuten ruhen lassen, dann dünn aufschneiden und warm servieren oder kalt im Brötchen."
+      ]
+    },
+    "gyros-pita-tzatziki": {
+      "title": "Schweine-Gyros im Pita mit Tzatziki und Pommes",
+      "steps": [
+        "Den Schweinenacken in sehr dünne Scheiben schneiden und mit der Hälfte der geriebenen Zwiebel, 2 zerdrückten Knoblauchzehen, Oregano, Paprika, Kreuzkümmel, Zitronensaft, 2 Esslöffeln Olivenöl, Salz und Pfeffer mischen. Mindestens 1 Stunde im Kühlschrank marinieren.",
+        "Die Gurke raspeln, ausdrücken und mit dem griechischen Joghurt, der letzten zerdrückten Knoblauchzehe, 1 Esslöffel Olivenöl und einer Prise Salz zu Tzatziki verrühren.",
+        "Die Kartoffeln in Stäbchen schneiden und 6 bis 7 Minuten im Sonnenblumenöl bei 170 °C, dann 2 Minuten bei 180 °C frittieren. Inzwischen das Fleisch portionsweise 5 bis 6 Minuten in einer sehr heißen Pfanne mit dem restlichen Olivenöl anbraten, bis die Ränder knusprig sind.",
+        "Die Pitas in der Pfanne erwärmen, mit Fleisch, Tzatziki, Tomaten und restlicher Zwiebel in Scheiben sowie ein paar Pommes füllen, aufrollen und sofort servieren."
+      ]
+    },
+    "tiropita-feta": {
+      "title": "Tiropita, knuspriger griechischer Feta-Kuchen",
+      "steps": [
+        "Den Feta mit der Gabel zerbröseln und mit den verquirlten Eiern, dem griechischen Joghurt, der fein geschnittenen Minze, Muskat und Pfeffer vermischen.",
+        "Die Butter schmelzen. Eine Tarteform von 26 cm mit Butter bepinseln und 5 Brickteigblätter (statt Filoteig) hineinlegen, jedes mit geschmolzener Butter bestreichen und über den Rand hängen lassen.",
+        "Die Füllung einfüllen, die Ränder darüberklappen, mit den letzten 5 gebutterten, leicht zerknitterten Blättern bedecken, die Ränder einschlagen und die Oberfläche mit der restlichen Butter bestreichen.",
+        "40 Minuten bei 180 °C backen, bis der Kuchen goldbraun und knusprig ist. 10 Minuten abkühlen lassen, bevor er in Stücke geschnitten wird."
+      ]
+    },
+    "eisbein-choucroute-puree-pois": {
+      "title": "Eisbein mit Sauerkraut und Erbspüree",
+      "steps": [
+        "Das gepökelte Eisbein in einen großen Topf mit kaltem Wasser legen, 5 Minuten sprudelnd kochen und das Wasser wegschütten, um überschüssiges Salz zu entfernen.",
+        "Erneut mit kaltem Wasser bedecken, ein Drittel der Zwiebeln mit den Nelken gespickt, Karotte, Lorbeer und Pfefferkörner zugeben und 2 Stunden 30 Minuten leise sieden lassen, bis sich das Fleisch vom Knochen löst.",
+        "Inzwischen die gelben Schälerbsen abspülen und 45 Minuten in ungesalzenem Wasser mit einem weiteren Drittel der Zwiebeln kochen, abgießen, mit der Hälfte der Butter pürieren und salzen.",
+        "Die restliche Zwiebel in Streifen in der übrigen Butter andünsten, das abgespülte Sauerkraut, den Kümmel und zwei Kellen Kochbrühe vom Eisbein zugeben und zugedeckt 40 Minuten schmoren.",
+        "Das Eisbein im Ganzen oder aufgeschnitten auf dem Sauerkraut mit Erbspüree und Senf servieren."
+      ]
+    },
+    "haggis-neeps-tatties": {
+      "title": "Haggis aus der Terrinenform mit Neeps and Tatties",
+      "steps": [
+        "Die Haferflocken 5 Minuten ohne Fett in einer Pfanne rösten. Lammschulter und Hühnerleber fein hacken und die gehackte Zwiebel 5 Minuten in 30 g Butter andünsten.",
+        "Fleisch, Leber, Zwiebel, Haferflocken, den in 250 ml heißem Wasser aufgelösten Brühwürfel, Muskat, 1 Teelöffel Pfeffer und das Salz vermischen, in eine gebutterte Terrinenform drücken und mit Alufolie abdecken.",
+        "1 Stunde 15 Minuten bei 180 °C im Wasserbad im Ofen garen.",
+        "Inzwischen geschälte, gewürfelte Steckrübe (hier Navetten) und Kartoffeln getrennt 20 bis 25 Minuten in Salzwasser kochen. Die Rüben mit 40 g Butter und dem restlichen Pfeffer, die Kartoffeln mit der heißen Milch und der übrigen Butter zerstampfen.",
+        "Den Haggis löffelweise mit dem Rübenpüree (Neeps) und dem Kartoffelpüree (Tatties) servieren."
+      ]
+    },
+    "brisket-texan-four": {
+      "title": "Brisket nach texanischer Art, zartes Rindfleisch langsam im Ofen gegart",
+      "steps": [
+        "Salz, grob gemahlenen Pfeffer, Paprika, braunen Zucker und Kreuzkümmel mischen und das Rindfleischstück rundum kräftig damit einreiben.",
+        "Die Zwiebel in Streifen auf den Boden eines Bräters oder einer tiefen Form legen, das Fleisch darauflegen, 200 ml Wasser angießen und mit Alufolie oder dem Deckel dicht verschließen.",
+        "5 Stunden bei 140 °C garen, bis das Fleisch sehr zart ist und mit der Gabel zerfällt. Für die letzte halbe Stunde aufdecken, damit die Gewürzkruste dunkel wird.",
+        "30 Minuten unter Alufolie ruhen lassen und quer zur Faser aufschneiden. Die Barbecuesoße mit dem Essig und 3 Esslöffeln Bratensaft verrühren und dazu reichen.",
+        "Die Scheiben mit Gewürzgurkenscheiben und Soße in den gerösteten Brötchen servieren oder auf dem Teller mit Krautsalat."
+      ]
+    },
+    "lobster-roll": {
+      "title": "Lobster Roll, Hummerbrötchen nach Art von Maine",
+      "steps": [
+        "Die lebenden Hummer kopfüber in einen großen Topf mit kochendem Salzwasser geben, 10 Minuten garen und in Eiswasser abschrecken.",
+        "Scheren, Gelenke und Schwanz auslösen und das Fleisch in große Stücke schneiden.",
+        "Das Hummerfleisch mit Mayonnaise, fein gewürfeltem Sellerie, dem Saft einer halben Zitrone, Schnittlauchröllchen und Pfeffer mischen. Kalt stellen.",
+        "Die Butter in einer Pfanne schmelzen und die aufgeschnittenen Brötchen darin von beiden Seiten rösten. Mit einem Salatblatt und der Hummermischung füllen und sofort mit den restlichen Zitronenspalten servieren."
+      ]
+    },
+    "tacos-de-barbacoa": {
+      "title": "Tacos de barbacoa, mit Trockenchilis geschmortes Rindfleisch",
+      "steps": [
+        "Stiele und Kerne der getrockneten Chilis entfernen, die Chilis 1 Minute in einer trockenen Pfanne rösten, mit kochendem Wasser bedecken und 15 Minuten einweichen.",
+        "Die Chilis abtropfen lassen und mit der Hälfte der Zwiebel, dem Knoblauch, Essig, Kreuzkümmel, Oregano, Nelken, Salz, Pfeffer und 250 ml Wasser glatt pürieren.",
+        "Das Rindfleisch in große Würfel schneiden, im Öl in einem Schmortopf anbraten, die Soße angießen und den Lorbeer zugeben. Zugedeckt 3 Stunden 30 Minuten bei sehr schwacher Hitze schmoren, bei Bedarf etwas Wasser angießen, bis das Fleisch von selbst zerfällt.",
+        "Das Fleisch mit der Gabel direkt in der Soße zerzupfen. Die Tortillas jeweils zu zweit in einer trockenen Pfanne erwärmen.",
+        "Jeden Taco mit Fleisch, der restlichen gehackten Zwiebel und gehacktem Koriander füllen und mit Limettenspalten und etwas Schmorsaft zum Dippen servieren."
+      ]
+    },
+    "gorditas-chorizo-pomme-de-terre": {
+      "title": "Gorditas, Maisfladen gefüllt mit Chorizo und Kartoffeln",
+      "steps": [
+        "Die geschälten, gewürfelten Kartoffeln 15 Minuten in Salzwasser kochen und abgießen.",
+        "Die gewürfelte Chorizo und die Hälfte der gehackten Zwiebel 5 Minuten in einer Pfanne anbraten, die Kartoffeln zugeben und grob zerdrücken. Inzwischen für die Salsa fein gewürfelte Tomaten, restliche Zwiebel, Chili, die Hälfte des Korianders, Limettensaft und eine Prise Salz mischen.",
+        "Das nixtamalisierte Maismehl mit dem restlichen Salz und etwa 500 ml lauwarmem Wasser zu einem weichen, nicht klebenden Teig verkneten. 8 Kugeln formen und zu etwa 1 cm dicken Fladen flach drücken.",
+        "Die Fladen in einer geölten Pfanne bei mittlerer Hitze 4 Minuten pro Seite backen, bis sie goldbraun sind und leicht aufgehen.",
+        "Jede Gordita seitlich mit einem Messer zu einer Tasche aufschneiden, mit der Chorizofüllung, Salatstreifen, Salsa, zerbröseltem Feta und dem restlichen Koriander füllen und sofort servieren."
+      ]
+    },
+    "acaraje": {
+      "title": "Acarajé, Bohnenkrapfen aus Bahia mit Garnelen",
+      "steps": [
+        "Die Augenbohnen über Nacht in kaltem Wasser einweichen, dann zwischen den Händen reiben, um die Häute zu lösen, die an die Oberfläche steigen, und abtropfen lassen.",
+        "Die Bohnen mit der Hälfte der Zwiebel und dem Salz mit sehr wenig Wasser pürieren und den Teig 5 Minuten kräftig mit dem Löffel schlagen, damit er luftig wird.",
+        "Die geschälten Garnelen 3 Minuten in 2 Esslöffeln Palmöl mit gehacktem Knoblauch, geriebenem Ingwer und Chili anbraten. Für den Salat fein gewürfelte Tomaten und restliche Zwiebel, gehackten Koriander und Limettensaft mischen.",
+        "Das Sonnenblumenöl mit dem restlichen Palmöl auf 175 °C erhitzen. Mit zwei Löffeln große Nocken aus dem Teig formen und portionsweise 5 Minuten unter Wenden goldbraun frittieren.",
+        "Die Krapfen abtropfen lassen, aufschneiden, mit Garnelen und Tomatensalat füllen und heiß servieren."
+      ]
+    },
+    "planteur-antillais": {
+      "title": "Planteur, karibischer Rumpunsch mit Orange und Ananas",
+      "steps": [
+        "Die Ananas schälen, den Strunk entfernen, die Hälfte des Fruchtfleischs mit 100 ml Wasser pürieren und durchsieben, um den Saft zu erhalten. Den Rest in kleine Stücke schneiden.",
+        "In einer Karaffe den braunen Zucker im Limettensaft auflösen, dann Rum, Orangensaft, Ananassaft, Zimt und geriebene Muskatnuss zugeben.",
+        "Umrühren und mindestens 1 Stunde im Kühlschrank ziehen lassen, damit sich die Aromen verbinden.",
+        "In Gläsern auf Eiswürfeln mit ein paar Ananasstücken servieren. In Maßen genießen."
+      ]
+    },
+    "borek-viande-hachee": {
+      "title": "Börek mit Hackfleisch, zur Schnecke gerollt",
+      "steps": [
+        "Die gehackte Zwiebel 5 Minuten im Olivenöl anbraten, Rinderhack, Paprika, Kreuzkümmel, Salz und Pfeffer zugeben und 8 Minuten unter Zerkleinern braten, bis die Flüssigkeit verdampft ist. Vom Herd nehmen, die gehackte Petersilie unterrühren und abkühlen lassen.",
+        "Das Ei mit dem griechischen Joghurt und der Milch verquirlen. Die Butter schmelzen und unter die Hälfte dieser Soße rühren.",
+        "Ein Brickteigblatt mit der Buttermischung bestreichen, einen Streifen Füllung an einem Rand entlang verteilen, eng zu einer Rolle aufrollen und diese in der Mitte einer gebutterten runden Form zur Schnecke legen. Mit den übrigen Blättern ebenso verfahren und die Spirale verlängern.",
+        "Die restliche Joghurtsoße darübergießen und 35 Minuten bei 180 °C backen, bis der Börek goldbraun ist. 10 Minuten abkühlen lassen, bevor er in Stücke geschnitten wird."
+      ]
+    },
+    "cig-kofte-boulgour": {
+      "title": "Çiğ köfte, würzige Bulgurröllchen ohne Fleisch",
+      "steps": [
+        "200 ml kochendes Wasser über den feinen Bulgur gießen, abdecken und 15 Minuten quellen lassen.",
+        "Die Zwiebel reiben und den Knoblauch zerdrücken, dann mit Tomatenmark, Chili, Paprika, Kreuzkümmel und Salz zum Bulgur geben. Mit beiden Händen 10 Minuten kneten, bis eine geschmeidige rote Masse entsteht, die zusammenhält.",
+        "Granatapfelsirup, Olivenöl sowie fein gehackte Petersilie und Frühlingszwiebel einarbeiten, abschmecken und mit Chili nachwürzen.",
+        "Eine kleine Handvoll Masse in der Faust zusammendrücken, sodass längliche Röllchen mit Fingerabdrücken entstehen. In Salatblättern mit Zitronenspalten zum Beträufeln servieren."
+      ]
+    },
+    "soupe-boulettes-matsa": {
+      "title": "Hühnersuppe mit Mazzeknödeln",
+      "steps": [
+        "Die Hähnchenschenkel mit der halbierten Zwiebel, 100 g Karotten, dem Sellerie, den Petersilienstielen und dem Salz in einen großen Topf geben, mit 3 Litern kaltem Wasser bedecken und 1 Stunde 30 Minuten unter Abschäumen sieden lassen. Die Brühe durchseihen und das Fleisch zerzupfen.",
+        "Die Mazzen zu feinen Bröseln mahlen. Die Eier mit dem Öl, 4 Esslöffeln Brühe, Pfeffer und einer Prise Salz verquirlen und das Mazzemehl unterrühren.",
+        "Abdecken und die Masse 30 Minuten im Kühlschrank fest werden lassen.",
+        "Mit nassen Händen walnussgroße Knödel formen, ohne sie zu fest zu drücken, und mit den restlichen Karotten in Scheiben in die siedende Brühe geben. Zugedeckt 35 Minuten garen, ohne den Deckel anzuheben: Die Knödel verdoppeln ihr Volumen.",
+        "Das zerzupfte Hähnchen zum Erwärmen zugeben und in Schalen mit gehacktem Dill und Petersilienblättern bestreut servieren."
+      ]
+    },
+    "gefilte-fish": {
+      "title": "Gefilte Fisch, pochierte Fischnocken in Brühe",
+      "steps": [
+        "Die Zwiebelschalen und ein Drittel der Zwiebeln in Ringen, zwei Drittel der Karotten in Scheiben, 1 Teelöffel Salz, die Hälfte des Pfeffers und die Hälfte des Zuckers mit 2 Litern Wasser in einen breiten Topf geben und 20 Minuten sieden lassen.",
+        "Den Kabeljau mit dem Messer oder im Mixer zusammen mit den restlichen Zwiebeln und Karotten fein hacken. Die Mazzen zu Bröseln mahlen.",
+        "Den Fisch mit den Eiern, dem Mazzemehl, 4 Esslöffeln kaltem Wasser sowie dem restlichen Salz, Pfeffer und Zucker vermischen und mit nassen Händen ovale Nocken formen.",
+        "Die Nocken vorsichtig in die siedende Brühe legen, zudecken und 1 Stunde bei sehr schwacher Hitze pochieren.",
+        "In der Brühe abkühlen lassen und mindestens 2 Stunden kalt stellen. Kalt servieren, jede Nocke mit einer Karottenscheibe belegt, dazu etwas geliertes Fischgelee."
+      ]
+    },
+    "lo-mein-poulet": {
+      "title": "Lo Mein mit Hähnchen, gebratene Nudeln mit Gemüse",
+      "steps": [
+        "Das Hähnchen in dünne Streifen schneiden und mit 1 Esslöffel Sojasoße und der Speisestärke mischen.",
+        "Die Nudeln 4 Minuten in kochendem Wasser garen, abgießen und kalt abspülen. Die restliche Sojasoße mit Austernsoße, Zucker und Sesamöl verrühren.",
+        "Das Sonnenblumenöl im Wok stark erhitzen, das Hähnchen 3 Minuten scharf anbraten und herausnehmen. Gehackten Knoblauch und Ingwer mit den Karottenstiften 1 Minute pfannenrühren.",
+        "Den in Streifen geschnittenen Chinakohl zugeben und 2 Minuten braten, das Hähnchen zurückgeben, Nudeln und Soße zufügen und weitere 2 Minuten unter gutem Wenden braten. Sofort mit Frühlingszwiebelringen bestreut servieren."
+      ]
+    },
+    "poulet-general-tso": {
+      "title": "Hähnchen nach General Tso, süß-saure, scharfe Soße",
+      "steps": [
+        "Den Reis kochen. Die Hähnchenschenkel entbeinen, die Haut entfernen, das Fleisch in 3 cm große Stücke schneiden und mit dem Ei, dem Salz und 3 Esslöffeln Speisestärke mischen.",
+        "Für die Soße Sojasoße, schwarzen Essig, Shaoxing-Wein, Hoisinsoße, Zucker, 1 Esslöffel Stärke und 100 ml Wasser verrühren.",
+        "Das Öl auf 175 °C erhitzen, die Hähnchenstücke in der restlichen Stärke wenden und portionsweise 5 Minuten knusprig frittieren. Abtropfen lassen.",
+        "In einem Wok mit 2 Esslöffeln Frittieröl gehackten Knoblauch und Ingwer mit den getrockneten Chilis 30 Sekunden pfannenrühren, die Soße angießen und 1 Minute eindicken lassen. Das Hähnchen zugeben, rasch überziehen und mit Frühlingszwiebeln bestreut auf dem Reis servieren."
+      ]
+    },
+    "xiaolongbao": {
+      "title": "Xiaolongbao, gedämpfte Suppenteigtaschen mit Schweinefleisch",
+      "steps": [
+        "Die Gelatineblätter in kaltem Wasser einweichen. Den Brühwürfel in 300 ml kochendem Wasser auflösen, die ausgedrückte Gelatine darin schmelzen, in eine Form gießen und 2 Stunden im Kühlschrank fest werden lassen.",
+        "Das Schweinehack mit der Hälfte des geriebenen Ingwers, der Frühlingszwiebel, Sojasoße, Shaoxing-Wein, Zucker, Sesamöl, Salz und Pfeffer mischen. Das Brühgelee in kleine Würfel hacken und vorsichtig unter die Füllung heben.",
+        "Das Mehl mit 160 ml lauwarmem Wasser und einer Prise Salz zu einem glatten Teig kneten, abdecken und 30 Minuten ruhen lassen. In 32 kleine Kugeln teilen und zu sehr dünnen Kreisen von 8 cm ausrollen, an den Rändern dünner.",
+        "Einen Löffel Füllung in die Mitte jedes Kreises setzen, den Rand rundherum in Falten legen und oben zu einem kleinen Beutel zusammendrücken.",
+        "Die Teigtaschen ohne Berührung in einen mit gelochtem Backpapier ausgelegten Dämpfkorb setzen und 8 Minuten über starkem Dampf garen. Sofort mit dem schwarzen Essig und dem restlichen, in feine Stifte geschnittenen Ingwer servieren und darauf hinweisen, dass die Suppe im Inneren sehr heiß ist."
+      ]
+    },
+    "perles-de-coco": {
+      "title": "Kokosperlen, gedämpfte Klebreisbällchen mit roter Bohnenpaste",
+      "steps": [
+        "Das Klebreismehl mit dem Zucker mischen und nach und nach etwa 200 ml heißes Wasser unterkneten, bis ein weicher, glatter Teig entsteht, der nicht an den Fingern klebt.",
+        "Aus der süßen roten Bohnenpaste 16 murmelgroße Kugeln formen und kalt stellen, damit sie fest bleiben.",
+        "Den Reisteig in 16 Stücke teilen, jedes in der Handfläche flach drücken, eine Bohnenkugel in die Mitte legen und zwischen den Händen zu einer glatten Kugel rollen.",
+        "Die Bällchen mit Abstand auf Backpapier in einen Dämpfkorb setzen und 15 Minuten dämpfen, bis sie glasig sind.",
+        "Die noch heißen Bällchen sofort in den Kokosraspeln wälzen, bis sie gut überzogen sind. Lauwarm oder bei Zimmertemperatur servieren."
+      ]
+    },
+    "sashimi-saumon-thon": {
+      "title": "Sashimi von Lachs und Thunfisch mit Reis und knackigem Gemüse",
+      "steps": [
+        "Den Reis kochen und etwas abkühlen lassen. Radieschen und Gurke in sehr feine Stifte schneiden und einige Minuten in Eiswasser legen, damit sie schön knackig werden.",
+        "Nur sehr frischen Fisch in Rohverzehrqualität verwenden oder Fisch, der mindestens 24 Stunden bei -20 °C eingefroren und im Kühlschrank aufgetaut wurde. Haut und Gräten entfernen und gut trocken tupfen.",
+        "Lachs und Thunfisch mit einem sehr scharfen Messer quer zur Faser in einem einzigen Zug in 5 mm dicke Scheiben schneiden.",
+        "Die Scheiben fächerartig auf einem Bett aus abgetropftem Gemüse mit Limettenspalten anrichten. Sofort mit Reis, Sojasoße und fein geriebenem Ingwer servieren."
+      ]
+    },
+    "sundubu-jjigae": {
+      "title": "Sundubu Jjigae, scharfer koreanischer Eintopf mit weichem Tofu und Venusmuscheln",
+      "steps": [
+        "Den Reis kochen. Die Muscheln 30 Minuten in kaltem Salzwasser wässern, abspülen und geöffnete Muscheln wegwerfen.",
+        "In einem Schmortopf das Sesamöl erhitzen und das Schweinehack mit gehacktem Knoblauch und Zwiebelstreifen 3 Minuten anbraten. Koreanische Chiliflocken und Sojasoße zugeben und 30 Sekunden rühren, ohne dass es anbrennt.",
+        "800 ml Wasser und das Dashi angießen, aufkochen und die Zucchini in Halbmonden und die Muscheln zugeben.",
+        "Den möglichst weichen Tofu mit dem Löffel in großen Stücken zugeben und 8 Minuten sprudelnd kochen, bis sich die Muscheln öffnen. Abschmecken und bei Bedarf salzen.",
+        "Die Eier auf den Eintopf schlagen, vom Herd nehmen und 1 Minute zudecken, mit Frühlingszwiebeln bestreuen und sehr heiß mit dem Reis servieren."
+      ]
+    },
+    "samgyetang-cuisses": {
+      "title": "Samgyetang abgewandelt, koreanische Hühnersuppe mit Klebreis und Datteln",
+      "steps": [
+        "Den Klebreis 1 Stunde in kaltem Wasser einweichen und abtropfen lassen.",
+        "Überschüssige Haut und Fett von den Hähnchenschenkeln entfernen und sie mit dem Klebreis, den ganzen geschälten Knoblauchzehen, dem in Scheiben geschnittenen Ingwer und den entsteinten Datteln in einen großen Topf geben.",
+        "Mit 2,5 Litern kaltem Wasser bedecken, unter Abschäumen aufkochen und zugedeckt 1 Stunde 10 Minuten sieden lassen, bis sich das Fleisch vom Knochen löst und der Reis die Brühe leicht andickt.",
+        "Je einen Schenkel mit Brühe, Reis, weichem Knoblauch und Datteln in eine Schale geben und Salz, Pfeffer und Frühlingszwiebeln getrennt dazu reichen, damit jeder nach Geschmack würzt."
+      ]
+    },
+    "bo-bun": {
+      "title": "Bo Bun, Reisnudelsalat mit Zitronengras-Rindfleisch",
+      "steps": [
+        "Das Rindfleisch in dünne Streifen schneiden und 20 Minuten mit fein gehacktem Zitronengras, 1 gehackten Knoblauchzehe, 2 Esslöffeln Fischsoße und 10 g Zucker marinieren.",
+        "Die Soße zubereiten: restliche Fischsoße und Zucker mit dem Limettensaft, dem restlichen gehackten Knoblauch, der Chili in Ringen und 150 ml Wasser verrühren, bis sich der Zucker aufgelöst hat.",
+        "Die Reisnudeln 4 Minuten in kochendem Wasser garen, abgießen und kalt abspülen. Die Schalotte in Ringe schneiden und im Öl goldbraun frittieren, herausnehmen und das Öl aufbewahren.",
+        "Das Rindfleisch im Schalottenöl bei sehr starker Hitze 3 Minuten pfannenrühren. Die Erdnüsse grob hacken, den Salat in Streifen und Gurke und Karotte in feine Stifte schneiden.",
+        "Salat, Nudeln, Gemüse und Sojasprossen in große Schalen geben, das heiße Rindfleisch darauflegen und mit Minze, Koriander, Erdnüssen und gerösteten Schalotten bestreuen. Beim Essen mit der Soße begießen."
+      ]
+    },
+    "hareng-sous-manteau": {
+      "title": "Hering im Pelzmantel, Schichtsalat aus Hering, Gemüse und Roter Bete",
+      "steps": [
+        "Die ungeschälten Kartoffeln, Karotten und Roten Beten in kochendem Wasser etwa 40 Minuten weich garen, Kartoffeln und Karotten etwas früher herausnehmen. Die Eier 10 Minuten kochen und alles abkühlen lassen.",
+        "Das Gemüse schälen und getrennt grob reiben. Die Eier pellen und reiben. Den Hering in kleine Würfel schneiden und die Zwiebel sehr fein hacken.",
+        "In einer tiefen Form Hering und Zwiebel verteilen, darauf eine Schicht Kartoffeln, eine dünne Schicht Mayonnaise, die Karotten, wieder Mayonnaise, die Eier, Mayonnaise und zum Schluss die Roten Beten, gut mit der restlichen Mayonnaise bedeckt.",
+        "Abdecken und mindestens 4 Stunden im Kühlschrank durchziehen lassen. Gut gekühlt in Stücke geschnitten servieren."
+      ]
+    },
+    "okroshka-kefir": {
+      "title": "Okroschka, kalte russische Kefirsuppe mit knackigem Gemüse und Schinken",
+      "steps": [
+        "Die Kartoffeln in der Schale etwa 20 Minuten und die Eier 10 Minuten kochen und vollständig abkühlen lassen.",
+        "Kartoffeln schälen, Eier pellen und alles in kleine Würfel schneiden, ebenso Gurken, Radieschen und Schinken. Frühlingszwiebeln und Dill fein schneiden.",
+        "Alle Würfel und Kräuter in eine große Schüssel geben, den mit 300 ml sehr kaltem Wasser und dem Senf verrührten Kefir angießen, salzen, pfeffern und mischen.",
+        "In gut gekühlten tiefen Tellern mit je einem Löffel Crème fraîche servieren."
+      ]
+    },
+    "rommegrot": {
+      "title": "Rømmegrøt, norwegischer Sauerrahmbrei mit Zimt und Zucker",
+      "steps": [
+        "Die dicke Crème fraîche in einem Topf aufkochen und unter Rühren 5 Minuten sanft köcheln lassen.",
+        "Die Hälfte des Mehls unter Rühren einstreuen und kochen, bis sich das Fett der Sahne an der Oberfläche absetzt. Mit einem Löffel in eine Schale abnehmen und warm halten.",
+        "Das restliche Mehl zugeben und die heiße Milch nach und nach unter ständigem Rühren angießen. Bei schwacher Hitze 5 Minuten eindicken lassen und salzen.",
+        "Den Brei sehr heiß in Schalen servieren, mit dem abgenommenen Fett und der geschmolzenen Butter beträufeln und mit dem Zimtzucker bestreuen."
+      ]
     }
   },
   "ingredients": {

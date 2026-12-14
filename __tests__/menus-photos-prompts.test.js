@@ -24,8 +24,8 @@ beforeAll(() => {
   parId = new Map(prompts.map((p) => [p.id, p]));
 });
 
-test('liste de travail : 397 recettes écrites à la main sans photo, tout le catalogue généré, 512 ingrédients', () => {
-  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(397);
+test('liste de travail : 428 recettes écrites à la main sans photo, tout le catalogue généré, 512 ingrédients', () => {
+  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(428);
   expect(recettes.filter((r) => r.source === 'gen').length).toBe(donnees.charger().core.alive);
   expect(ingredients).toHaveLength(512);
   expect(prompts).toHaveLength(recettes.length + ingredients.length);
@@ -80,7 +80,8 @@ test('20 recettes réelles : titre anglais et ingrédients principaux présents'
       }
     } else {
       // l'ingrédient le plus lourd qui se voit dans l'assiette
-      const roles = P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, false);
+      // dessert : beurre, oeuf, lait dans la pâte, comme pour les générées (14/12/2026, religieuses au chocolat)
+      const roles = P.rolesIngredients(r.recette, ctx.ingredients, ctx.nomEn, r.recette.course === 'dessert');
       expect(roles.visibles.length).toBeGreaterThan(0);
       expect(bas).toContain(roles.visibles[0].nom.toLowerCase());
     }
