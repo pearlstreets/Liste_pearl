@@ -125,11 +125,11 @@ test('carte Boutiques compacte : marges réduites, flèche sous le cœur, vignet
   expect(carte).toMatch(/<View style=\{st\.colonneDroite\}>\s*\{onFavori \? coeur : null\}\s*\{chevron && onPress/);
 });
 
-test('carte Boutiques compacte : pastilles sur une seule ligne, service de droite en icône seule si trop étroit', () => {
+test('carte Boutiques compacte : pastilles sous l\'image sur une seule ligne, service de droite en icône seule si trop étroit', () => {
   const carte = lire('screens/shop/CarteBoutique.js');
   expect(carte).toMatch(/metaUneLigne: \{ flexWrap: 'nowrap'/);
-  expect(carte).toMatch(/pastilleCompacte: \{ paddingVertical: 2, paddingHorizontal: 5, marginRight: ECART_PASTILLES, flexShrink: 0 \}/);
-  expect(carte).toMatch(/txtCompact: \{ fontSize: 11/);
-  expect(carte).toMatch(/\{compacte \? \(\s*<PastillesUneLigne/);
+  expect(carte).toMatch(/pastilleCompacte: \{ paddingVertical: 2, marginRight: ECART_PASTILLES, flexShrink: 0 \}/);
+  expect(carte).toMatch(/\{compacte \? null : \(/);
+  expect(carte).toMatch(/<View style=\{st\.haut\}>\{haut\}<\/View>/);
   expect(carte).toMatch(/iconeSeule \? null : <Text/);
 });
