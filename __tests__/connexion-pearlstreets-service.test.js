@@ -10,6 +10,8 @@ jest.mock('../services/secureStorage', () => ({
 let mockLanceur;
 let mockAlea;
 jest.mock('expo-intent-launcher', () => ({ get startActivityAsync() { return mockLanceur; } }));
+let mockVersion = '1.0.21';
+jest.mock('expo-application', () => ({ get nativeApplicationVersion() { return mockVersion; } }));
 jest.mock('expo-crypto', () => ({ get getRandomValues() { return mockAlea; } }));
 jest.mock('../services/api', () => ({ apiJsonWithStatus: jest.fn() }));
 jest.mock('../services/auth', () => ({ finaliserConnexion: jest.fn(async () => ({ success: true })) }));
@@ -114,6 +116,32 @@ test('demande relue après redémarrage à froid', async () => {
   svc.ecouterConnexionPearlStreets((r) => recus.push(r));
   await svc.traiterLienPearlStreets(`pearl-list://connexion-pearlstreets?code=C&state=${state}`);
   expect(recus).toContainEqual({ ok: true });
+});
+
+describe('iOS : retour par lien universel', () => {
+  afterEach(() => { mockVersion = '1.0.21'; });
+
+  test('binaire 1.0.21+ : demande retour=https, code reçu par https échangé', async () => {
+    const svc = charger();
+    expect(svc.connexionPearlStreetsDisponible()).toBe(true);
+    await svc.demarrerConnexionPearlStreets();
+    const lien = Linking.openURL.mock.calls[0][0];
+    expect(lien).toMatch(/^pearlstreets:\/\/connexion-list\?challenge=[A-Za-z0-9_-]{43}&state=[A-Za-z0-9]{32}&retour=https$/);
+    const state = new URL(lien.replace('pearlstreets://', 'https://x/')).searchParams.get('state');
+    apiJsonWithStatus.mockResolvedValue({ ok: true, status: 200, data: { status: true, access_token: 'a', refresh_token: 'r', user: {} } });
+    const recus = [];
+    svc.ecouterConnexionPearlStreets((r) => recus.push(r));
+    await svc.traiterLienPearlStreets(`https://pearlstreets.com/list-connexion/retour?code=CODEH&state=${state}`);
+    expect(apiJsonWithStatus).toHaveBeenCalledWith('POST', '/user/list-link/redeem/', expect.objectContaining({ code: 'CODEH' }), expect.any(Object));
+    expect(recus).toContainEqual({ ok: true });
+  });
+
+  test('binaire avant 1.0.21 : bouton absent (Safari ouvrirait le lien)', () => {
+    mockVersion = '1.0.20';
+    expect(charger().connexionPearlStreetsDisponible()).toBe(false);
+    mockVersion = null;
+    expect(charger().connexionPearlStreetsDisponible()).toBe(false);
+  });
 });
 
 describe('générateur sûr et lancement ciblé', () => {

@@ -1,6 +1,10 @@
 // Connexion avec l'app Pearl Streets : Pearl List ouvre
 // pearlstreets://connexion-list?challenge=…&state=…, l'utilisateur autorise
-// dans l'app Pearl Streets, qui rouvre pearl-list://connexion-pearlstreets?code=…&state=….
+// dans l'app Pearl Streets, qui rouvre pearl-list://connexion-pearlstreets?code=…&state=…
+// (Android, intention explicite vers ce paquet) ou, sur iOS,
+// https://pearlstreets.com/list-connexion/retour?code=…&state=… (lien universel
+// que seule Pearl List ouvre : iOS ne dit pas à Pearl Streets quelle app l'a
+// ouverte, le code ne doit donc jamais passer par pearl-list://).
 // Le code est échangé (avec le `verifier` gardé ici) contre la même réponse
 // que la connexion par e-mail, puis la suite est la même (finaliserConnexion).
 // La demande en attente est gardée en mémoire ET dans le stockage chiffré
@@ -8,7 +12,7 @@
 import { Linking, Platform } from 'react-native';
 import {
   DUREE_ATTENTE_MS, attenteValable, challengeDe, lienPearlStreets, lireRetour,
-  nouveauState, nouveauVerifier, sourceValide, stateValide,
+  nouveauState, nouveauVerifier, sourceValide, stateValide, versionAuMoins,
 } from '../lib/pkce';
 import { getSecureItem, setSecureItem, removeSecureItem } from './secureStorage';
 import { apiJsonWithStatus } from './api';
@@ -102,9 +106,23 @@ function lanceurAndroid() {
   } catch { return null; }
 }
 
+// iOS : le retour par lien universel n'est sûr qu'à partir du binaire 1.0.21.
+// Le domaine pearlstreets.com est déclaré depuis 1.0.18, mais iOS ne relit
+// apple-app-site-association (où /list-connexion/* a été réservé à Pearl List
+// le 14/12/2026) qu'à l'installation ou à la mise à jour de l'app : avant
+// 1.0.21, le lien ouvrirait Safari et le code serait perdu.
+export const VERSION_RETOUR_HTTPS_IOS = '1.0.21';
+export function retourHttpsIos() {
+  if (Platform.OS !== 'ios') return false;
+  try {
+    return versionAuMoins(require('expo-application').nativeApplicationVersion, VERSION_RETOUR_HTTPS_IOS);
+  } catch { return false; }
+}
+
 // Le bouton n'est montré que si le lien peut partir en sécurité.
 export function connexionPearlStreetsDisponible() {
   if (Platform.OS === 'web') return false;
+  if (Platform.OS === 'ios' && !retourHttpsIos()) return false;
   if (!sourceAlea()) return false;
   if (Platform.OS === 'android' && !lanceurAndroid()) return false;
   return true;
@@ -140,7 +158,7 @@ export async function demarrerConnexionPearlStreets() {
   attenteMemoire = attente;
   try { await setSecureItem(CLE_ATTENTE, JSON.stringify(attente)); } catch {}
   try {
-    await ouvrirPearlStreets(lienPearlStreets(challengeDe(verifier), state));
+    await ouvrirPearlStreets(lienPearlStreets(challengeDe(verifier), state, retourHttpsIos()));
     return { ok: true };
   } catch {
     await oublierAttente();
@@ -156,7 +174,7 @@ export function erreurEchange(reponse) {
   return 'echec';
 }
 
-// Lien pearl-list://connexion-pearlstreets reçu (démarrage à froid ou app ouverte).
+// Lien de retour reçu (pearl-list:// ou lien universel https, démarrage à froid ou app ouverte).
 export async function traiterLienPearlStreets(url) {
   const retour = lireRetour(url);
   if (!retour) return false;
