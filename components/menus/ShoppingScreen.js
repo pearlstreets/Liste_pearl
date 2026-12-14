@@ -576,8 +576,13 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     if (!shopping) return [];
     if (vue === 'recette') {
       // Recettes maison (« Je le fais ») après celles du plan : leurs ingrédients sous leur nom.
-      const maison = Array.isArray(shopping.made) ? shopping.made.map((x) => x.recipeId) : [];
-      return groupByRecipe(shopping.lines, [...planRecipes(m.plan, m.profile), ...maison]).map((g) => ({
+      // Une recette déjà au plan garde sa place et ses couverts (pas d'étiquette « fait maison »).
+      const auPlan = planRecipes(m.plan, m.profile);
+      const ids = new Set(auPlan.map((r) => r.recipeId));
+      const maison = Array.isArray(shopping.made)
+        ? shopping.made.map((x) => x.recipeId).filter((id) => !ids.has(id))
+        : [];
+      return groupByRecipe(shopping.lines, [...auPlan, ...maison]).map((g) => ({
         recipeId: g.recipeId,
         persons: g.persons,
         fait: maison.includes(g.recipeId),
