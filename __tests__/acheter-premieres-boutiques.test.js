@@ -110,7 +110,7 @@ test('horaire sous le nom : rond et texte vert ou rouge, sans pastille encadrée
   expect(infos).toMatch(/ouvertureTxt: \{ fontSize: 13, fontWeight: '600'/);
   expect(infos).not.toMatch(/puceOuverte/);
   const carte = lire('screens/shop/CarteBoutique.js');
-  expect(carte).toMatch(/\{sousNom\}\s*\{adresse \?/);
+  expect(carte).toMatch(/\{sousNom\}\s*\{ligneAdresse \?/);
   expect(lire('screens/shop/ShopsScreen.js')).toMatch(/sousNom=\{<LigneOuverture boutique=\{item\} \/>\}/);
 });
 
@@ -123,4 +123,31 @@ test('carte Boutiques compacte : marges réduites, flèche sous le cœur, vignet
   expect(carte).toMatch(/coeurPetit: \{ width: 32, height: 32/);
   expect(carte).toMatch(/size=\{compacte \? 16 : 17\}/);
   expect(carte).toMatch(/<View style=\{st\.colonneDroite\}>\s*\{onFavori \? coeur : null\}\s*\{chevron && onPress/);
+});
+
+test('carte Boutiques compacte : pastilles sous l\'image sur une seule ligne, service de droite en icône seule si trop étroit', () => {
+  const carte = lire('screens/shop/CarteBoutique.js');
+  expect(carte).toMatch(/metaUneLigne: \{ flexWrap: 'nowrap'/);
+  expect(carte).toMatch(/pastilleCompacte: \{ paddingVertical: 2, marginRight: ECART_PASTILLES, flexShrink: 0 \}/);
+  expect(carte).toMatch(/\{compacte \? null : \(/);
+  expect(carte).toMatch(/<View style=\{st\.haut\}>\{haut\}<\/View>/);
+  expect(carte).toMatch(/iconeSeule \? null : <Text/);
+});
+
+test('démarrage Muscu : cartes et ronds blancs à fin contour, cochés vert citron, ombre courte sans couleur', () => {
+  const onb = lire('components/menus/muscu/Onboarding.js');
+  expect(onb).toMatch(/choiceClipOn: \{ backgroundColor: MARCHE\.accent, borderWidth: 1, borderColor: MARCHE\.accent \}/);
+  expect(onb).toMatch(/choiceClipOff: \{ backgroundColor: MARCHE\.card, borderWidth: 1, borderColor: selonMode\('#ECECE8'/);
+  expect(onb).toMatch(/dotOn: \{ backgroundColor: '#141610', borderColor: '#141610' \}/);
+  expect(onb).toMatch(/name="checkmark" size=\{14\} color="#DAF25C"/);
+  expect(onb).toMatch(/shadowColor: '#000',\s*shadowOpacity: 0\.06,\s*shadowRadius: 6,\s*shadowOffset: \{ width: 0, height: 2 \},\s*elevation: 2/);
+  expect(onb).not.toMatch(/choiceShadowOn/);
+  expect(onb).toMatch(/color: selonMode\('#5C6058', MARCHE\.muted\)/);
+  expect(onb).toMatch(/borderColor: selonMode\('#B8BBB0', MARCHE\.caseVide\)/);
+  expect(onb).toMatch(/choiceAppui: \{ transform: \[\{ scale: 0\.98 \}\] \}/);
+  const kit = lire('components/menus/muscu/kit.js');
+  expect(kit).toMatch(/roundOmbre: \{ shadowColor: '#000', shadowOpacity: 0\.06, shadowRadius: 6, shadowOffset: \{ width: 0, height: 2 \}, elevation: 2 \}/);
+  expect(kit).toMatch(/roundOn: \{ backgroundColor: MARCHE\.accent, borderColor: MARCHE\.accent \}/);
+  expect(kit).toMatch(/roundTxtOn: \{ color: MARCHE\.surAccent \}/);
+  expect(kit).toMatch(/borderColor: selonMode\('#ECECE8', MARCHE\.border\)/);
 });

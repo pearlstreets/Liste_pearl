@@ -79,7 +79,7 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
  * taille : côté de la vignette.
  * sousNom : ligne posée sous le nom, au-dessus de l'adresse (horaire de Boutiques).
- * compacte : carte resserrée de Boutiques (vignette en haut, pastilles plus basses, cœur 32 et flèche
+ * compacte : carte resserrée de Boutiques (vignette en haut, pastilles sous l'image sur une seule ligne, cœur 32 et flèche
  * dessous dans une colonne de droite).
  */
 export default function CarteBoutique({
@@ -112,18 +112,20 @@ export default function CarteBoutique({
         <Text style={st.nom} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
         {sousNom}
         {ligneAdresse ? <Text style={st.adresse} numberOfLines={1}>{ligneAdresse}</Text> : null}
+        {compacte ? null : (
         <View style={st.meta}>
           {nbProduits != null ? (
-            <View style={[st.badge, compacte && st.pastilleBasse]}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
+            <View style={st.badge}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
           ) : null}
           {modes.map((m) => (
-            <View key={m.cle} style={[st.puce, compacte && st.pastilleBasse, COULEURS_MODES[m.cle].fond]}>
+            <View key={m.cle} style={[st.puce, COULEURS_MODES[m.cle].fond]}>
               <Ionicons name={m.icone} size={12} color={COULEURS_MODES[m.cle].encre} />
               <Text style={[st.puceTxt, COULEURS_MODES[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>
             </View>
           ))}
-          {minimum ? <View style={[st.puce, compacte && st.pastilleBasse]}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
+          {minimum ? <View style={st.puce}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
         </View>
+        )}
         {ligneFrais ? (
           <View style={st.frais}>
             <Ionicons name="bicycle-outline" size={14} color={THEME.muted} />
@@ -144,8 +146,8 @@ export default function CarteBoutique({
     </TouchableOpacity>
   ) : null;
 
-  return (
-    <View style={[enCarte ? st.carte : st.entete, style]}>
+  const haut = (
+    <>
       {onPress ? (
         <TouchableOpacity activeOpacity={0.9} style={[st.zone, compacte && st.zoneHaut]} onPress={onPress} accessibilityRole="button" accessibilityLabel={nom}>
           {corps}
@@ -165,6 +167,79 @@ export default function CarteBoutique({
               <Ionicons name="chevron-forward" size={18} color={THEME.faint} />
             </TouchableOpacity>
           ) : null}
+        </View>
+      ) : null}
+    </>
+  );
+
+  if (!compacte) return <View style={[enCarte ? st.carte : st.entete, style]}>{haut}</View>;
+  // Carte compacte : pastilles SOUS l'image, sur toute la largeur, alignées sur le bord gauche de l'image.
+  const pastilles = <PastillesUneLigne nbProduits={nbProduits} modes={modes} minimum={minimum} t={t} />;
+  return (
+    <View style={[enCarte ? st.carte : st.entete, st.carteColonne, style]}>
+      <View style={st.haut}>{haut}</View>
+      {onPress ? (
+        <TouchableOpacity activeOpacity={0.9} onPress={onPress} accessible={false}>{pastilles}</TouchableOpacity>
+      ) : pastilles}
+    </View>
+  );
+}
+
+// Carte compacte (Boutiques, demande du 14/12) : pastilles sous l'image, toujours sur UNE ligne, jamais
+// coupées ; si elles ne tiennent pas (écran étroit), la pastille de service la plus à droite passe en
+// icône seule, puis l'autre si besoin. Les largeurs « avec texte » sont gardées
+// pour décider sans aller-retour.
+const ECART_PASTILLES = 6;
+const LARGEUR_ICONE_SEULE = 8 + 12 + 8;
+function PastillesUneLigne({ nbProduits, modes, minimum, t }) {
+  const [iconesSeules, setIconesSeules] = React.useState(0); // nb de pastilles de service en icône seule (depuis la droite)
+  const largeurs = React.useRef({});
+  const largeurLigne = React.useRef(0);
+  const cles = [];
+  if (nbProduits != null) cles.push('produits');
+  modes.forEach((m) => cles.push(m.cle));
+  if (minimum) cles.push('minimum');
+  const signature = cles.join(',');
+  const decider = React.useCallback(() => {
+    const dispo = largeurLigne.current;
+    if (!dispo || cles.some((c) => largeurs.current[c] == null)) return;
+    const services = modes.map((m) => m.cle);
+    const besoin = (n) => cles.reduce((tot, c) => {
+      const rang = services.indexOf(c);
+      const icone = rang >= 0 && rang >= services.length - n;
+      return tot + (icone ? LARGEUR_ICONE_SEULE : largeurs.current[c]);
+    }, 0) + ECART_PASTILLES * (cles.length - 1);
+    let n = 0;
+    while (n < services.length && besoin(n) > dispo + 0.5) n += 1;
+    setIconesSeules((prev) => (prev === n ? prev : n));
+  }, [signature]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mesurer = (cle, avecTexte) => (e) => {
+    if (!avecTexte) return;
+    const w = e.nativeEvent.layout.width;
+    if (largeurs.current[cle] === w) return;
+    largeurs.current[cle] = w;
+    decider();
+  };
+  return (
+    <View style={[st.meta, st.metaUneLigne, st.metaSousImage]} onLayout={(e) => { largeurLigne.current = e.nativeEvent.layout.width; decider(); }}>
+      {nbProduits != null ? (
+        <View style={[st.badge, st.pastilleCompacte]} onLayout={mesurer('produits', true)}>
+          <Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text>
+        </View>
+      ) : null}
+      {modes.map((m, i) => {
+        const iconeSeule = i >= modes.length - iconesSeules;
+        return (
+          <View key={m.cle} style={[st.puce, st.pastilleCompacte, COULEURS_MODES[m.cle].fond]} onLayout={mesurer(m.cle, !iconeSeule)}
+            accessible accessibilityLabel={m.libelle}>
+            <Ionicons name={m.icone} size={12} color={COULEURS_MODES[m.cle].encre} />
+            {iconeSeule ? null : <Text style={[st.puceTxt, COULEURS_MODES[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>}
+          </View>
+        );
+      })}
+      {minimum ? (
+        <View style={[st.puce, st.pastilleCompacte]} onLayout={mesurer('minimum', true)}>
+          <Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text>
         </View>
       ) : null}
     </View>
@@ -202,7 +277,13 @@ const st = creerStyles(() => ({
   coeur: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, marginLeft: 12, alignSelf: 'flex-start' },
   // Carte compacte (Boutiques) : vignette alignée en haut, pastilles plus basses, cœur de 36.
   zoneHaut: { alignItems: 'flex-start' },
-  pastilleBasse: { paddingVertical: 2 },
+  // Carte compacte (14/12) : haut (image, textes, cœur et flèche) puis pastilles sous l'image, sur une
+  // seule ligne, taille d'origine, jamais rétrécies ni coupées.
+  carteColonne: { flexDirection: 'column', alignItems: 'stretch' },
+  haut: { flexDirection: 'row', alignItems: 'flex-start' },
+  metaUneLigne: { flexWrap: 'nowrap', overflow: 'hidden' },
+  metaSousImage: { marginTop: 8 },
+  pastilleCompacte: { paddingVertical: 2, marginRight: ECART_PASTILLES, flexShrink: 0 },
   coeurPetit: { width: 32, height: 32, borderRadius: 16, marginLeft: 0, alignSelf: 'center' },
   colonneDroite: { alignSelf: 'flex-start', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
   chevronBas: { marginTop: 6 },

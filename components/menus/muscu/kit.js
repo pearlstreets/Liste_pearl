@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T, TAILLES, SERIF, RAYON, TYPO, ESPACE } from '../theme';
 import { MARCHE } from '../../ui/marche';
-import { SOMBRE, surChangementTheme, creerStyles } from '../../ui/apparence';
+import { SOMBRE, surChangementTheme, creerStyles, selonMode } from '../../ui/apparence';
 import useT from '../useT';
 import { langueEstRTL } from '../../../lib/sensEcriture';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -596,11 +596,12 @@ export const RoundChoice = ({ label, selected, onPress, size = 56, style }) => (
     style={[
       k.round,
       { width: size, height: size, borderRadius: size / 2 },
-      selected ? [k.roundOn, { backgroundColor: MARCHE.accent }, GREEN_SHADOW] : SOFT,
+      k.roundOmbre,
+      selected && k.roundOn,
       style,
     ]}
   >
-    <Text maxFontSizeMultiplier={MAX_FONT} style={[k.roundTxt, selected && { color: MARCHE.surAccent }]}>
+    <Text maxFontSizeMultiplier={MAX_FONT} style={[k.roundTxt, selected && k.roundTxtOn]}>
       {label}
     </Text>
   </TouchableOpacity>
@@ -1171,13 +1172,19 @@ export const k = creerStyles(() => ({
     marginLeft: 12,
   },
   choiceDotOn: { backgroundColor: MARCHE.surAccent, borderColor: MARCHE.surAccent },
+  // Ronds de choix (Séances par semaine, 14/12) : non choisi blanc avec fin contour, choisi vert citron et
+  // chiffre foncé ; même ombre courte et nette pour tous, sans ombre colorée.
   round: {
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: selonMode('#ECECE8', MARCHE.border),
   },
-  roundOn: { overflow: 'hidden' },
-  roundTxt: { fontSize: 22, fontWeight: '700', letterSpacing: -0.4, color: A.ink },
+  roundOmbre: { shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
+  roundOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  roundTxt: { fontSize: 22, fontWeight: '700', letterSpacing: -0.4, color: selonMode('#141610', MARCHE.ink) },
+  roundTxtOn: { color: MARCHE.surAccent },
   chip: {
     height: 36,
     paddingHorizontal: ESPACE.m,

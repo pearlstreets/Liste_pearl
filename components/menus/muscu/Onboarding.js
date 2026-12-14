@@ -4,14 +4,14 @@
 // la fiche). Sexe, âge, taille et poids ne sont plus demandés ici : ils se renseignent dans les réglages
 // (Profil), la nutrition invite à le faire. « C'est parti » renvoie la fiche à créer à MuscuScreen (onFinish).
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, ScreenTitle, RoundChoice, BlackButton } from './kit';
 import { LIEUX, COUT_LIEU, lieuAffiche, choisirLieu } from '../../../lib/menus/sport';
 import { useSportPrefs } from './MaterielManquant';
 import { MARCHE, RAYON, TAILLES, ESPACE } from '../../ui/marche';
-import { creerStyles } from '../../ui/apparence';
+import { creerStyles, selonMode } from '../../ui/apparence';
 
 const GOALS = ['masse', 'seche', 'recompo', 'maintien'];
 // 1 à 7 séances : 7 ronds de 42 pt tiennent sur une ligne à 375 pt (335 pt utiles, environ 7 pt entre deux).
@@ -45,15 +45,14 @@ export function scrollToShow(top, bottom, offset, viewH, margin = 12) {
  */
 function OnbChoice({ title, subtitle, tag, selected, onPress }) {
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
-      activeOpacity={0.85}
       accessibilityRole="radio"
       accessibilityState={{ selected: !!selected }}
-      style={[s.choice, selected ? s.choiceShadowOn : s.choiceShadow]}
+      style={({ pressed }) => [s.choice, s.choiceShadow, pressed && s.choiceAppui]}
     >
-      <View style={[s.choiceClip, selected && { backgroundColor: MARCHE.accent }]}>
-        <View style={s.choiceIn}>
+      <View style={[s.choiceClip, selected ? s.choiceClipOn : s.choiceClipOff]}>
+        <View style={[s.choiceIn, s.choiceInBord]}>
           <View style={s.choiceTop}>
             <Text
               style={[s.choiceT, selected && { color: MARCHE.surAccent }]}
@@ -64,7 +63,7 @@ function OnbChoice({ title, subtitle, tag, selected, onPress }) {
               {title}
             </Text>
             <View style={[s.dot, selected && s.dotOn]}>
-              {selected ? <Ionicons name="checkmark" size={14} color={MARCHE.accent} /> : null}
+              {selected ? <Ionicons name="checkmark" size={14} color="#DAF25C" /> : null}
             </View>
           </View>
           {subtitle ? (
@@ -77,7 +76,7 @@ function OnbChoice({ title, subtitle, tag, selected, onPress }) {
           ) : null}
         </View>
       </View>
-    </TouchableOpacity>
+    </Pressable>
   );
 }
 
@@ -177,47 +176,45 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.card,
     marginBottom: ESPACE.s,
   },
+  // Ombre courte, nette et discrète, la même pour toutes les cartes, cochées ou non (14/12).
   choiceShadow: {
-    shadowColor: A.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
-  },
-  choiceShadowOn: {
-    shadowColor: A.greenDark,
-    shadowOpacity: 0.28,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 9 },
-    elevation: 4,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   // flex 1 : la couleur du choix remplit toute la carte quand sa voisine de rangée est plus haute.
+  // Cartes de choix (14/12) : la bordure est prise sur la marge intérieure, la carte garde sa taille.
   choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden' },
-  choiceIn: {
-    minHeight: 78,
-    paddingHorizontal: ESPACE.m,
-    paddingVertical: ESPACE.m,
-  },
+  // Non choisie : fond blanc (carte), fin contour 1 px.
+  choiceClipOff: { backgroundColor: MARCHE.card, borderWidth: 1, borderColor: selonMode('#ECECE8', MARCHE.border) },
+  // Choisie : fond vert citron (contour de la même couleur, même taille).
+  choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 1, borderColor: MARCHE.accent },
+  choiceAppui: { transform: [{ scale: 0.98 }] },
+  choiceIn: { minHeight: 78 },
+  choiceInBord: { minHeight: 78 - 2, paddingHorizontal: ESPACE.m - 1, paddingVertical: ESPACE.m - 1 },
   choiceTop: { flexDirection: 'row', alignItems: 'center' },
   choiceT: {
     flex: 1,
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: -0.4,
-    color: A.ink,
+    color: selonMode('#141610', MARCHE.ink),
   },
-  choiceSub: { fontSize: 13, lineHeight: 17, fontWeight: '500', color: A.muted, marginTop: 3 },
+  choiceSub: { fontSize: 13, lineHeight: 17, fontWeight: '500', color: selonMode('#5C6058', MARCHE.muted), marginTop: 3 },
   dot: {
     width: 22,
     height: 22,
     borderRadius: 11,
     borderWidth: 2,
-    borderColor: A.ring,
+    borderColor: selonMode('#B8BBB0', MARCHE.caseVide),
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 6,
   },
-  dotOn: { backgroundColor: MARCHE.card, borderColor: MARCHE.card },
+  // Choisi (14/12) : rond plein noir, coche vert citron (lisible sur le fond vert citron, clair et sombre).
+  dotOn: { backgroundColor: '#141610', borderColor: '#141610' },
   lbl: { fontSize: 16, fontWeight: '600', letterSpacing: -0.2, color: A.ink },
   nums: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m },
   foot: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: FOOT_PAD },
