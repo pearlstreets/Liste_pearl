@@ -82,6 +82,9 @@
   "confiture-de-rhubarbe-maison": { "qty": 1450, "unit": "g" },
   "confiture-de-mangue-maison": { "qty": 1300, "unit": "g" },
   "marmelade-oranges-maison": { "qty": 1900, "unit": "g" },
+  "gelee-de-groseilles-maison": { "qty": 1700, "unit": "g" },
+  "confiture-de-tomates-vertes-maison": { "qty": 1900, "unit": "g" },
+  "confiture-de-clementines-maison": { "qty": 1800, "unit": "g" },
   "pain-au-levain-maison": { "qty": 14, "unit": "u", "entier": true },
   "extrait-vanille-maison": { "qty": 200, "unit": "ml", "entier": true },
   "granola-maison-miel": { "qty": 400, "unit": "g" }

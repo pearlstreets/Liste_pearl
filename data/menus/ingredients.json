@@ -6351,5 +6351,178 @@
    "label": "barquette"
   },
   "pantry": false
+ },
+ "andouillette": {
+  "emoji": "🌭",
+  "aisle": "viandes-poissons",
+  "pricePerUnit": 2.5,
+  "pack": {
+   "qty": 4,
+   "unit": "u",
+   "label": "lot de 4"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "crozets": {
+  "emoji": "🍝",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true,
+  "allergens": [
+   "gluten",
+   "oeuf"
+  ]
+ },
+ "filet-boeuf": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 50,
+  "pack": {
+   "qty": 600,
+   "unit": "g",
+   "label": "4 tournedos"
+  },
+  "pantry": false
+ },
+ "madere": {
+  "emoji": "🍷",
+  "aisle": "boissons",
+  "pricePerKgOrL": 15,
+  "pack": {
+   "qty": 750,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": true,
+  "allergens": [
+   "sulfites"
+  ]
+ },
+ "tete-veau": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 1200,
+   "unit": "g",
+   "label": "roulée"
+  },
+  "pantry": false
+ },
+ "langue-boeuf": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 1200,
+   "unit": "g",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "foie-veau": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 35,
+  "pack": {
+   "qty": 600,
+   "unit": "g",
+   "label": "tranches"
+  },
+  "pantry": false
+ },
+ "maroilles": {
+  "emoji": "🧀",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "quart"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "cote-boeuf": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 38,
+  "pack": {
+   "qty": 1200,
+   "unit": "g",
+   "label": "pièce"
+  },
+  "pantry": false
+ },
+ "noix-pecan": {
+  "emoji": "🌰",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 35,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": true,
+  "allergens": [
+   "fruits-a-coque"
+  ]
+ },
+ "sang-porc": {
+  "emoji": "🩸",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "groseille": {
+  "emoji": "🍒",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "tomate-verte": {
+  "emoji": "🍅",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 3,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "cagette"
+  },
+  "pantry": false
+ },
+ "clementine": {
+  "emoji": "🍊",
+  "aisle": "fruits-legumes",
+  "pricePerKgOrL": 3.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "g",
+   "label": "filet"
+  },
+  "pantry": false
  }
 }

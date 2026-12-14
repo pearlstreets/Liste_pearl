@@ -57487,5 +57487,1014 @@
    "3": "feu",
    "4": "repos"
   }
+ },
+ {
+  "id": "tournedos-rossini",
+  "image": false,
+  "course": "plat",
+  "timeMin": 30,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "hiver"
+  ],
+  "kcal": 760,
+  "protein": 40,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "filet-boeuf",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "foie-gras-cru",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "pain-mie",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "madere",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "bouillon",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 360,
+   "4": 180
+  },
+  "stepKinds": {
+   "2": "feu",
+   "4": "feu"
+  }
+ },
+ {
+  "id": "andouillette-a-la-moutarde",
+  "image": false,
+  "course": "plat",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "economique",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 720,
+  "protein": 32,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "andouillette",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "echalote",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "moutarde",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "beurre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "pomme-de-terre",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1500,
+   "1": 1200,
+   "3": 300
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "croziflette",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "hiver",
+   "four"
+  ],
+  "kcal": 920,
+  "protein": 38,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "crozets",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "reblochon",
+    "qty": 450,
+    "unit": "g"
+   },
+   {
+    "key": "lardons",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "bouillon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "1": 600,
+   "3": 1200
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "four"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "tete-de-veau-sauce-gribiche",
+  "image": false,
+  "course": "plat",
+  "timeMin": 190,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 640,
+  "protein": 34,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tete-veau",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "carotte",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "poireau",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "pomme-de-terre",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "moutarde",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "capres",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cornichon",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "estragon-frais",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 9000,
+   "2": 1500,
+   "3": 600
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "langue-de-boeuf-sauce-piquante",
+  "image": false,
+  "course": "plat",
+  "timeMin": 200,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 620,
+  "protein": 38,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "langue-boeuf",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "carotte",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "echalote",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "cornichon",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "pomme-de-terre",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 10800,
+   "2": 900
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "foie-de-veau-a-la-venitienne",
+  "image": false,
+  "course": "plat",
+  "timeMin": 45,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 620,
+  "protein": 36,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "foie-veau",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "polenta",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 600,
+   "3": 180
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "flamiche-au-maroilles",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "four"
+  ],
+  "kcal": 720,
+  "protein": 25,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "pate-brisee",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "maroilles",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "lait",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "3": 1500,
+   "4": 300
+  },
+  "stepKinds": {
+   "0": "four",
+   "3": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "bistecca-alla-fiorentina",
+  "image": false,
+  "course": "plat",
+  "timeMin": 40,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete"
+  ],
+  "kcal": 570,
+  "protein": 43,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cote-boeuf",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "roquette",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 600,
+   "2": 300,
+   "3": 300
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "pecan-pie",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 190,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "hiver",
+   "automne",
+   "four"
+  ],
+  "kcal": 1065,
+  "protein": 13,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "pate-brisee",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "noix-pecan",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sirop-glucose",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 3000,
+   "4": 7200
+  },
+  "stepKinds": {
+   "3": "four",
+   "4": "repos"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "boudin-creole",
+  "image": false,
+  "course": "entree",
+  "timeMin": 90,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 415,
+  "protein": 35,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "sang-porc",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "pain-mie",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "lardons",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-nouveau",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "piment-frais",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "piment-jamaique",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "persil",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "boyau-porc",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 600,
+   "4": 1200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "4": "feu"
+  }
+ },
+ {
+  "id": "gelee-de-groseilles-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 110,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 1160,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "groseille",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "2": 3600,
+   "3": 300
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-tomates-vertes-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 120,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "automne"
+  ],
+  "kcal": 1090,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tomate-verte",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "gousse-vanille",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "1": 3600,
+   "2": 2700
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "confiture-de-clementines-maison",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 130,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "hiver"
+  ],
+  "kcal": 1075,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "clementine",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 900,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "2": 3600,
+   "3": 2400
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "repos",
+   "3": "feu"
+  }
  }
 ]
