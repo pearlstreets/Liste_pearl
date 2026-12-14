@@ -6239,6 +6239,281 @@
         "Simmer for 20 minutes over low heat, stirring often, until thick and glossy.",
         "Blend for a smooth sauce, let cool and keep in a jar in the fridge for 2 weeks."
       ]
+    },
+    "tarte-aux-mirabelles-amandes": {
+      "title": "Mirabelle plum and almond tart",
+      "steps": [
+        "Preheat the oven to 180 °C. Line a tart tin with the shortcrust pastry and prick the base with a fork.",
+        "Wash the mirabelle plums, halve them and remove the stones.",
+        "Sprinkle the ground almonds over the pastry, arrange the plums tightly, cut side up, and sprinkle with sugar.",
+        "Bake for 35 minutes, until the pastry is golden and the fruit is soft.",
+        "Leave to cool slightly and dust with icing sugar before serving."
+      ]
+    },
+    "eclairs-au-cafe": {
+      "title": "Coffee éclairs",
+      "steps": [
+        "Preheat the oven to 180 °C. Bring 125 ml of water to the boil with the butter and salt, add the flour all at once and stir until the dough comes away from the pan.",
+        "Off the heat, beat in 2 eggs one at a time, then pipe 8 logs of 12 cm onto a baking tray lined with baking paper.",
+        "Bake for 30 minutes without opening the oven, then leave to cool on a rack.",
+        "For the cream, heat the milk with 8 g of coffee. Whisk 3 egg yolks with the sugar and cornflour, pour in the hot milk, then cook for 2 minutes, whisking, until thick. Cover with cling film touching the surface and leave to cool.",
+        "Make three small holes underneath each éclair and pipe in the coffee cream.",
+        "Mix the icing sugar with the rest of the coffee dissolved in 2 tablespoons of water, spread over the tops of the éclairs and leave to set for 15 minutes."
+      ]
+    },
+    "religieuses-au-chocolat": {
+      "title": "Chocolate religieuses",
+      "steps": [
+        "Preheat the oven to 180 °C. Bring 125 ml of water to the boil with the butter and salt, add the flour all at once and dry the dough for 1 minute, stirring.",
+        "Off the heat, beat in 2 eggs one at a time, then pipe 4 large 5 cm puffs and 4 small 2.5 cm puffs onto a tray.",
+        "Bake without opening the oven, 25 minutes for the small puffs and 35 minutes for the large ones, then leave to cool.",
+        "Heat the milk. Whisk 3 egg yolks with the sugar and cornflour, pour in the hot milk, cook for 2 minutes, whisking, then stir in the chopped chocolate off the heat. Cover with cling film touching the surface and leave to cool.",
+        "Fill all the puffs with chocolate cream through a small hole made underneath.",
+        "Mix the icing sugar and cocoa with 2 tablespoons of water, dip the tops of the puffs in this icing, then set each small puff on a large one."
+      ]
+    },
+    "croquembouche-choux-caramel": {
+      "title": "Croquembouche, caramel cream puff tower",
+      "steps": [
+        "Preheat the oven to 180 °C. Bring 160 ml of water to the boil with the butter and salt, add the flour all at once and stir until the dough comes away from the pan.",
+        "Off the heat, beat in 3 eggs one at a time, pipe 24 small 3 cm puffs onto a tray and bake for 25 minutes without opening the oven.",
+        "Heat the milk with the split vanilla pod. Whisk 4 egg yolks with 80 g of sugar and the cornflour, pour in the hot milk, cook for 2 minutes, whisking, cover with cling film touching the surface and leave to cool.",
+        "Fill the cooled puffs with vanilla cream through a small hole made underneath.",
+        "Cook the rest of the sugar with 70 ml of water to a light caramel, then stop the cooking by dipping the base of the pan in cold water.",
+        "Dip the top of each puff in the caramel, taking care not to burn yourself, then stick them together in smaller and smaller rings to form a cone. Serve the same day."
+      ]
+    },
+    "framboisier-creme-mousseline": {
+      "title": "Raspberry cake with mousseline cream (framboisier)",
+      "steps": [
+        "Preheat the oven to 180 °C. Whisk 4 eggs with 120 g of sugar over a bain-marie until warm, then off the heat until tripled in volume. Gently fold in the sifted flour.",
+        "Pour into a 22 cm round tin greased with 10 g of butter and bake for 25 minutes. Turn out, leave to cool and cut into two discs.",
+        "Heat the milk with the vanilla. Whisk 3 egg yolks with the rest of the sugar and the cornflour, pour in the hot milk, cook for 2 minutes, whisking, and leave to cool to room temperature.",
+        "Beat the rest of the soft butter until creamy, then gradually beat in the cooled cream to make a smooth mousseline cream.",
+        "In a cake ring, place one disc, spread with a layer of cream, stand the raspberries tightly around the edge, cover with the rest of the cream and the second disc.",
+        "Roll the marzipan out thinly, lay it on top and chill for 3 hours before removing the ring."
+      ]
+    },
+    "buche-de-noel-chocolat": {
+      "title": "Chocolate Yule log",
+      "steps": [
+        "Preheat the oven to 200 °C. Whisk the eggs with the sugar until pale and tripled in volume, then gently fold in the sifted flour and cocoa.",
+        "Spread the batter 1 cm thick on a tray lined with baking paper and bake for 9 minutes.",
+        "Immediately turn the sponge out onto a damp tea towel, peel off the paper and roll it up with the towel. Leave to cool like this.",
+        "Heat the cream, pour it over the chopped chocolate, wait 1 minute, then stir and add the butter. Leave to thicken at room temperature.",
+        "Unroll the sponge, spread with a third of the ganache and roll it up tightly. Cover the log with the rest of the ganache and score with a fork.",
+        "Chill for 2 hours and dust with icing sugar before serving."
+      ]
+    },
+    "gateau-breton": {
+      "title": "Breton butter cake with salted butter",
+      "steps": [
+        "Preheat the oven to 180 °C. Cream the soft salted butter with the sugar.",
+        "Add 5 egg yolks one at a time, then the flour, and mix without overworking the dough.",
+        "Spread the dough in a greased 22 cm round tin, smooth it, brush with the last beaten yolk and score a criss-cross pattern with a fork.",
+        "Bake for 40 minutes, until the top is well browned.",
+        "Leave to cool completely in the tin before turning out and cutting into slices."
+      ]
+    },
+    "vacherin-glace-vanille-framboise": {
+      "title": "Frozen vanilla and raspberry vacherin",
+      "steps": [
+        "Preheat the oven to 100 °C. Whisk the egg whites to stiff peaks, adding the sugar in three batches, then gently fold in 120 g of sifted icing sugar.",
+        "Pipe the meringue into two 20 cm discs on a tray lined with baking paper and bake for 2 hours. Leave to cool in the switched-off oven.",
+        "Crush 200 g of raspberries with a fork. Place one meringue disc in a cake ring, spread the softened vanilla ice cream over it, then the crushed raspberries, and cover with the second disc.",
+        "Freeze for at least 4 hours.",
+        "Just before serving, whip the very cold cream with the rest of the icing sugar and decorate the vacherin with the whipped cream and the remaining raspberries."
+      ]
+    },
+    "dacquoise-noisette-framboise": {
+      "title": "Hazelnut and raspberry dacquoise",
+      "steps": [
+        "Preheat the oven to 170 °C. Finely grind the hazelnuts, then mix them with the ground almonds, 120 g of icing sugar and the flour.",
+        "Whisk the egg whites to stiff peaks with the sugar, then gently fold in the hazelnut mixture. Pipe two 20 cm discs onto a tray lined with baking paper.",
+        "Bake for 25 minutes, until the discs are golden and dry on top, then leave to cool.",
+        "Whisk the mascarpone with the very cold cream and the rest of the icing sugar until firm.",
+        "Lay down one disc, pipe on half the cream, arrange the raspberries, cover with the rest of the cream and the second disc. Chill for 1 hour before serving."
+      ]
+    },
+    "calissons-maison": {
+      "title": "Homemade calissons (Provençal almond sweets)",
+      "steps": [
+        "Finely blend the candied fruit with the ground almonds, 200 g of icing sugar and the orange blossom water to a smooth paste.",
+        "Spread the paste 1 cm thick on a sheet of wafer paper and cover with the second sheet.",
+        "Mix the egg white with the rest of the icing sugar to make a thick, smooth icing, then spread a thin layer over the top.",
+        "Cut out diamond shapes with a cutter or a knife dipped in hot water.",
+        "Leave to dry in the open air for 24 hours, then store in an airtight tin."
+      ]
+    },
+    "donuts-glaces-au-sucre": {
+      "title": "Sugar-glazed doughnuts",
+      "steps": [
+        "Warm the milk with the butter. In a bowl, mix the flour, sugar, yeast and salt, add the eggs and the warm milk, then knead for 10 minutes into a soft dough.",
+        "Cover and leave to rise for 1 hour in a warm place, until doubled in size.",
+        "Roll the dough out 1.5 cm thick, cut out 8 cm rings with a 3 cm hole, place them on baking paper and leave to rise for another 30 minutes.",
+        "Heat the oil to 170 °C and fry the doughnuts for 1 minute on each side, until golden. Drain on kitchen paper.",
+        "Mix the icing sugar with the vanilla and 3 tablespoons of water, dip the tops of the warm doughnuts in this glaze and leave to set."
+      ]
+    },
+    "ganache-chocolat-noir": {
+      "title": "Dark chocolate ganache",
+      "steps": [
+        "Finely chop the chocolate and put it in a bowl.",
+        "Bring the cream just to the boil, pour it over the chocolate and wait 1 minute.",
+        "Stir gently with a spatula from the centre outwards until smooth and glossy, then stir in the butter in pieces.",
+        "Use warm to coat a cake, or leave to thicken in the fridge to fill tartlets or macarons. Keeps for a week in the fridge, covered."
+      ]
+    },
+    "glacage-miroir-chocolat-blanc": {
+      "title": "White chocolate mirror glaze",
+      "steps": [
+        "Soak the gelatine sheets for 10 minutes in a bowl of cold water.",
+        "In a saucepan, bring the sugar, glucose syrup and 75 ml of water to 103 °C.",
+        "Off the heat, add the sweetened condensed milk and the squeezed gelatine, then pour over the chopped white chocolate. Blend with a stick blender without adding air bubbles.",
+        "Leave to cool to 30 to 35 °C, checking with a thermometer.",
+        "Pour in one go over a well-frozen mousse cake set on a rack, let the excess drip off and smooth the top with one stroke of a spatula. Leftovers can be frozen and reheated."
+      ]
+    },
+    "pate-levee-feuilletee-maison": {
+      "title": "Homemade laminated yeast dough (croissant dough)",
+      "steps": [
+        "Mix the flour, sugar, salt and yeast. Add the milk, 130 ml of cold water and 40 g of soft butter, then knead for 5 minutes into a smooth dough.",
+        "Flatten the dough into a rectangle, wrap it in cling film and leave to rest for 1 hour in the fridge.",
+        "Flatten the rest of the cold butter between two sheets of baking paper into a 15 cm square. Roll the dough into a rectangle twice as long, lay the butter in the centre and fold the dough over it.",
+        "Roll out into a long rectangle and fold in three like a letter: this is the first turn. Wrap and chill for 30 minutes.",
+        "Give a second and then a third turn in the same way, chilling for 30 minutes between each turn.",
+        "Leave the dough to rest for at least 1 hour in the fridge before shaping croissants, pains au chocolat or pains aux raisins. It freezes very well."
+      ]
+    },
+    "pains-au-chocolat-maison": {
+      "title": "Homemade pains au chocolat (chocolate croissants)",
+      "steps": [
+        "Roll the laminated yeast dough into a 4 mm thick rectangle and cut it into 12 rectangles of 8 by 15 cm.",
+        "Place a piece of chocolate at one end of each rectangle, roll once, add a second piece and finish rolling. Place on a tray, seam side down.",
+        "Brush with beaten egg and leave to prove for about 2 hours in a warm place, until well puffed up.",
+        "Preheat the oven to 190 °C, brush with egg a second time and bake for 18 minutes, until well browned.",
+        "Leave to cool slightly on a rack before serving."
+      ]
+    },
+    "pains-aux-raisins-maison": {
+      "title": "Homemade pains aux raisins (raisin swirls)",
+      "steps": [
+        "Soak the raisins for 15 minutes in a bowl of hot water, then drain.",
+        "Heat the milk with the vanilla. Whisk 2 eggs with the sugar and cornflour, pour in the hot milk, cook for 2 minutes, whisking, until thick, cover with cling film touching the surface and leave to cool.",
+        "Roll the laminated yeast dough into a 30 by 40 cm rectangle, spread with the pastry cream, scatter over the raisins and roll up tightly from the long side. Cut into 12 slices of 3 cm.",
+        "Lay the slices flat on a tray, brush with the last beaten egg and leave to prove for about 2 hours in a warm place.",
+        "Preheat the oven to 180 °C and bake for 20 minutes, until the swirls are well browned. Leave to cool slightly before serving."
+      ]
+    },
+    "pains-suisses-maison": {
+      "title": "Homemade pains suisses (custard and chocolate chip pastries)",
+      "steps": [
+        "Heat the milk with the vanilla. Whisk 2 eggs with the sugar and cornflour, pour in the hot milk, cook for 2 minutes, whisking, until thick, cover with cling film touching the surface and leave to cool.",
+        "Roll the laminated yeast dough into a 30 by 48 cm rectangle and cut it into 12 strips of 8 by 15 cm.",
+        "Spread a spoonful of pastry cream over half of each strip, scatter with chocolate chips and fold the other half over, pressing lightly.",
+        "Place on a tray, brush with the last beaten egg and leave to prove for about 2 hours in a warm place.",
+        "Preheat the oven to 190 °C and bake for 18 minutes, until well browned. Leave to cool slightly on a rack."
+      ]
+    },
+    "brioche-vendeenne": {
+      "title": "Braided Vendée brioche",
+      "steps": [
+        "Warm the milk and dissolve the yeast in it. In a bowl, mix the flour, sugar and salt, add 2 eggs and 1 egg white, the crème fraîche, the orange blossom water and the milk, then knead for 10 minutes. Work in the soft butter and knead for another 5 minutes until the dough is elastic.",
+        "Cover and leave to rise for 2 hours in a warm place, until doubled in size.",
+        "Knock back the dough, divide it into three 35 cm ropes and plait them. Place on a tray lined with baking paper.",
+        "Leave to prove for another 1 hour 30, until the plait is well puffed up.",
+        "Preheat the oven to 170 °C. Brush with the remaining beaten yolk, sprinkle with pearl sugar and bake for 25 minutes, until well browned. Leave to cool on a rack."
+      ]
+    },
+    "panettone-maison": {
+      "title": "Homemade panettone",
+      "steps": [
+        "Warm the milk and dissolve the yeast in it. Mix the flour, sugar and salt, add the milk, 2 eggs and 1 yolk, the honey, the vanilla and the orange zest, then knead for 10 minutes. Gradually work in the soft butter and knead until the dough comes away from the sides of the bowl.",
+        "Cover and leave to rise overnight in the fridge, about 10 hours.",
+        "Work the raisins and candied fruit into the dough, shape into a ball and place in a 12 cm paper panettone mould.",
+        "Leave to prove for about 2 hours in a warm place, until the dough reaches the rim of the mould.",
+        "Preheat the oven to 180 °C, cut a cross in the top and bake for 35 minutes, covering with baking paper if the top browns too much.",
+        "As soon as it comes out of the oven, push two skewers through the base and hang the panettone upside down until completely cool, so it does not collapse."
+      ]
+    },
+    "stollen-maison": {
+      "title": "Homemade Christmas stollen",
+      "steps": [
+        "The day before, soak the raisins and candied fruit in the rum.",
+        "Warm the milk and dissolve the yeast in it. Mix the flour, sugar, salt, cinnamon and lemon zest, add the milk, the egg and 90 g of soft butter, then knead for 10 minutes into a soft dough.",
+        "Work in the soaked fruit and the chopped almonds, cover and leave to rise for 1 hour 30 in a warm place.",
+        "Roll the dough into a 25 cm oval, lay a 20 cm log of marzipan in the centre and fold the dough over it, leaving the lower edge sticking out. Place on a tray lined with baking paper.",
+        "Preheat the oven to 170 °C and bake for 45 minutes, until well browned.",
+        "Brush the hot stollen with the rest of the butter, melted, and cover it generously with icing sugar. Leave to rest, wrapped, for at least a day before slicing."
+      ]
+    },
+    "nougat-blanc-amandes-pistaches": {
+      "title": "White nougat with almonds and pistachios",
+      "steps": [
+        "Line the base of a 20 cm square tin with a sheet of edible wafer paper. Toast the almonds and pistachios for 10 minutes in the oven at 150 °C and keep them warm.",
+        "Heat the honey in a small pan to 120 °C. At the same time, cook the sugar, glucose syrup and 60 ml of water in another pan to 145 °C.",
+        "Whisk the egg white to stiff peaks. Pour in the hot honey in a thin stream while whisking, then the sugar syrup, and keep whisking for 10 minutes until the mixture is thick and sticky.",
+        "Quickly fold in the warm nuts, pour into the tin, cover with the second wafer sheet and press down to level.",
+        "Leave to set for 12 hours at room temperature, then turn out and cut into bars with a large knife."
+      ]
+    },
+    "charlotte-aux-poires": {
+      "title": "Pear charlotte",
+      "steps": [
+        "Peel the pears, cut them into quarters and poach for 15 minutes in 500 ml of water with 60 g of sugar. Drain, keeping the syrup.",
+        "Soak the gelatine in cold water. Heat the milk with the vanilla. Whisk the 3 yolks with the rest of the sugar, pour in the hot milk and cook over low heat, stirring, until the custard coats the spoon. Off the heat, add the squeezed gelatine and leave to cool.",
+        "Whip the cream to soft peaks and fold it into the cooled vanilla custard. Add half the pears, diced.",
+        "Quickly dip the sponge fingers in the pear syrup and use them to line the base and sides of a charlotte mould. Pour in half the cream, add a layer of sponge fingers, pour in the rest and finish with sponge fingers.",
+        "Chill for at least 6 hours, turn out and decorate with the remaining pear quarters."
+      ]
+    },
+    "creme-au-chocolat": {
+      "title": "Chocolate cream pots",
+      "steps": [
+        "In a saucepan, mix the sugar, cornflour and cocoa with a little cold milk into a smooth paste, then add the rest of the milk.",
+        "Bring to a simmer, whisking constantly, and cook for 2 minutes until the cream thickens.",
+        "Off the heat, add the chopped chocolate and whisk until melted and the cream is smooth.",
+        "Divide between 4 ramekins, cover with cling film touching the surface and chill for at least 2 hours before serving."
+      ]
+    },
+    "petits-pots-de-creme-au-cafe": {
+      "title": "Little coffee cream pots",
+      "steps": [
+        "Preheat the oven to 150 °C. Bring the milk and cream to a simmer, take off the heat and stir in the instant coffee until dissolved.",
+        "Whisk the 4 egg yolks with the sugar without making them foam, then gradually pour in the coffee cream, stirring.",
+        "Divide between 6 small pots, set them in a dish and pour in hot water halfway up.",
+        "Bake in the water bath for 35 minutes: the creams should be set but still slightly wobbly in the centre.",
+        "Leave to cool, then chill for at least 3 hours before serving."
+      ]
+    },
+    "mousse-au-citron": {
+      "title": "Lemon mousse",
+      "steps": [
+        "Soak the gelatine in cold water. Grate the zest of one lemon and squeeze all three lemons.",
+        "In a saucepan, whisk the 3 egg yolks with 70 g of sugar, the cornflour, the juice and the zest. Cook for 3 minutes over low heat, stirring, until thick, then off the heat add the squeezed gelatine and leave to cool until lukewarm.",
+        "Whip the well-chilled cream to firm peaks and gently fold it into the lemon cream.",
+        "Whisk the 3 egg whites to stiff peaks with the rest of the sugar and fold them in, lifting the mixture.",
+        "Divide between 6 glasses and chill for at least 4 hours before serving."
+      ]
+    },
+    "parfait-glace-au-cafe": {
+      "title": "Iced coffee parfait",
+      "steps": [
+        "Dissolve the instant coffee in a tablespoon of hot water and leave to cool.",
+        "Cook the sugar with 40 ml of water in a small pan to 118 °C, about 5 minutes.",
+        "Whisk the 4 egg yolks, pour in the hot syrup in a thin stream while whisking, then keep whisking until the mixture is cold, pale and tripled in volume.",
+        "Whip the well-chilled cream with the coffee to firm peaks, then gently fold it into the yolks.",
+        "Pour into a loaf tin lined with cling film, smooth the top and freeze for at least 6 hours. Turn out and slice just before serving."
+      ]
+    },
+    "fondue-au-chocolat": {
+      "title": "Chocolate fondue",
+      "steps": [
+        "Wash and hull the strawberries, peel the banana and pear and cut them into large chunks. Arrange the fruit and sponge fingers on a platter.",
+        "Bring the cream to a simmer, pour it over the chopped chocolate, wait 1 minute, then stir until the sauce is smooth.",
+        "Pour the chocolate into a fondue pot set over a small burner on very low heat to keep it melted.",
+        "Everyone spears fruit and sponge fingers with a fondue fork and dips them in the hot chocolate."
+      ]
     }
   },
   "ingredients": {
@@ -6740,6 +7015,11 @@
     "ecorce-quinquina": "Cinchona bark powder",
     "bagel": "Bagel",
     "aretes-poisson": "White fish bones and trimmings",
-    "fumet-poisson": "Fish stock"
+    "fumet-poisson": "Fish stock",
+    "mirabelle": "Mirabelle plum",
+    "sirop-glucose": "Glucose syrup",
+    "pain-azyme": "Edible wafer paper sheet",
+    "pate-amande": "Marzipan",
+    "pate-levee-feuilletee": "Croissant dough (laminated yeast dough)"
   }
 }

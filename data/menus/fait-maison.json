@@ -62,5 +62,6 @@
   "fumet-poisson": ["fumet-poisson-maison"],
   "mayonnaise": ["mayonnaise-maison"],
   "ketchup": ["ketchup-maison"],
-  "sauce-barbecue": ["sauce-barbecue-maison"]
+  "sauce-barbecue": ["sauce-barbecue-maison"],
+  "pate-levee-feuilletee": ["pate-levee-feuilletee-maison"]
 }

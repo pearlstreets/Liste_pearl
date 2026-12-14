@@ -64,5 +64,6 @@
   "fumet-poisson-maison": { "qty": 1200, "unit": "ml" },
   "mayonnaise-maison": { "qty": 280, "unit": "g" },
   "ketchup-maison": { "qty": 600, "unit": "ml" },
-  "sauce-barbecue-maison": { "qty": 400, "unit": "ml" }
+  "sauce-barbecue-maison": { "qty": 400, "unit": "ml" },
+  "pate-levee-feuilletee-maison": { "qty": 1000, "unit": "g" }
 }

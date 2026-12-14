@@ -6239,6 +6239,281 @@
         "Laisser mijoter 20 minutes à feu doux en remuant souvent, jusqu'à ce que la sauce soit épaisse et brillante.",
         "Mixer pour une sauce lisse, laisser refroidir et garder en bocal au frais 2 semaines."
       ]
+    },
+    "tarte-aux-mirabelles-amandes": {
+      "title": "Tarte aux mirabelles et à l'amande",
+      "steps": [
+        "Préchauffer le four à 180 °C. Étaler la pâte sablée dans un moule à tarte et piquer le fond à la fourchette.",
+        "Laver les mirabelles, les couper en deux et retirer les noyaux.",
+        "Parsemer le fond de tarte de poudre d'amande, disposer les mirabelles serrées, face coupée vers le haut, et saupoudrer de sucre.",
+        "Enfourner 35 minutes, jusqu'à ce que la pâte soit dorée et les fruits fondants.",
+        "Laisser tiédir et saupoudrer de sucre glace avant de servir."
+      ]
+    },
+    "eclairs-au-cafe": {
+      "title": "Éclairs au café",
+      "steps": [
+        "Préchauffer le four à 180 °C. Porter à ébullition 125 ml d'eau avec le beurre et le sel, verser la farine d'un coup et remuer jusqu'à ce que la pâte se détache de la casserole.",
+        "Hors du feu, incorporer 2 œufs un à un, puis pocher 8 bâtonnets de 12 cm sur une plaque couverte de papier cuisson.",
+        "Cuire 30 minutes sans ouvrir le four, puis laisser refroidir sur une grille.",
+        "Pour la crème, chauffer le lait avec 8 g de café. Fouetter 3 jaunes avec le sucre et la fécule, verser le lait chaud, puis cuire 2 minutes en fouettant jusqu'à épaississement. Filmer au contact et laisser refroidir.",
+        "Percer trois petits trous sous chaque éclair et les garnir de crème au café à la poche.",
+        "Mélanger le sucre glace avec le reste du café dissous dans 2 cuillères à soupe d'eau, napper le dessus des éclairs et laisser prendre 15 minutes."
+      ]
+    },
+    "religieuses-au-chocolat": {
+      "title": "Religieuses au chocolat",
+      "steps": [
+        "Préchauffer le four à 180 °C. Porter à ébullition 125 ml d'eau avec le beurre et le sel, verser la farine d'un coup et dessécher la pâte 1 minute en remuant.",
+        "Hors du feu, incorporer 2 œufs un à un, puis pocher sur une plaque 4 gros choux de 5 cm et 4 petits de 2,5 cm.",
+        "Cuire sans ouvrir le four 25 minutes pour les petits choux et 35 minutes pour les gros, puis laisser refroidir.",
+        "Chauffer le lait. Fouetter 3 jaunes avec le sucre et la fécule, verser le lait chaud, cuire 2 minutes en fouettant, puis ajouter le chocolat haché hors du feu. Filmer au contact et laisser refroidir.",
+        "Garnir tous les choux de crème au chocolat par un petit trou percé dessous.",
+        "Mélanger le sucre glace et le cacao avec 2 cuillères à soupe d'eau, tremper le dessus des choux dans ce glaçage, puis poser chaque petit chou sur un gros."
+      ]
+    },
+    "croquembouche-choux-caramel": {
+      "title": "Croquembouche, pièce montée de choux au caramel",
+      "steps": [
+        "Préchauffer le four à 180 °C. Porter à ébullition 160 ml d'eau avec le beurre et le sel, verser la farine d'un coup et remuer jusqu'à ce que la pâte se détache de la casserole.",
+        "Hors du feu, incorporer 3 œufs un à un, pocher 24 petits choux de 3 cm sur une plaque et cuire 25 minutes sans ouvrir le four.",
+        "Chauffer le lait avec la gousse de vanille fendue. Fouetter 4 jaunes avec 80 g de sucre et la fécule, verser le lait chaud, cuire 2 minutes en fouettant, filmer au contact et laisser refroidir.",
+        "Garnir les choux refroidis de crème vanille par un petit trou percé dessous.",
+        "Cuire le reste du sucre avec 70 ml d'eau jusqu'à obtenir un caramel blond, puis arrêter la cuisson en plongeant le fond de la casserole dans l'eau froide.",
+        "Tremper le haut de chaque chou dans le caramel en prenant garde aux brûlures, puis les coller les uns aux autres en cercles de plus en plus petits pour former un cône. Servir dans la journée."
+      ]
+    },
+    "framboisier-creme-mousseline": {
+      "title": "Framboisier à la crème mousseline",
+      "steps": [
+        "Préchauffer le four à 180 °C. Fouetter 4 œufs avec 120 g de sucre au bain-marie jusqu'à ce que le mélange soit tiède, puis hors du feu jusqu'à ce qu'il triple de volume. Incorporer délicatement la farine tamisée.",
+        "Verser dans un moule rond de 22 cm beurré avec 10 g de beurre et cuire 25 minutes. Démouler, laisser refroidir et couper en deux disques.",
+        "Chauffer le lait avec la vanille. Fouetter 3 jaunes avec le reste du sucre et la fécule, verser le lait chaud, cuire 2 minutes en fouettant et laisser refroidir à température ambiante.",
+        "Fouetter le reste du beurre mou en pommade, puis y incorporer la crème refroidie petit à petit pour obtenir une crème mousseline lisse.",
+        "Dans un cercle, poser un disque, étaler une couche de crème, ranger les framboises debout et serrées contre le bord, couvrir du reste de crème et du second disque.",
+        "Abaisser finement la pâte d'amande, la poser sur le dessus et réserver 3 heures au frais avant de retirer le cercle."
+      ]
+    },
+    "buche-de-noel-chocolat": {
+      "title": "Bûche de Noël au chocolat",
+      "steps": [
+        "Préchauffer le four à 200 °C. Fouetter les œufs avec le sucre jusqu'à ce que le mélange blanchisse et triple de volume, puis incorporer délicatement la farine et le cacao tamisés.",
+        "Étaler la pâte sur une plaque couverte de papier cuisson sur 1 cm d'épaisseur et cuire 9 minutes.",
+        "Retourner aussitôt le biscuit sur un torchon humide, retirer le papier et l'enrouler avec le torchon. Laisser refroidir ainsi.",
+        "Chauffer la crème, la verser sur le chocolat haché, attendre 1 minute, puis mélanger et ajouter le beurre. Laisser épaissir à température ambiante.",
+        "Dérouler le biscuit, le napper d'un tiers de la ganache et le rouler serré. Couvrir la bûche du reste de ganache et strier à la fourchette.",
+        "Réserver 2 heures au frais et saupoudrer de sucre glace avant de servir."
+      ]
+    },
+    "gateau-breton": {
+      "title": "Gâteau breton au beurre salé",
+      "steps": [
+        "Préchauffer le four à 180 °C. Travailler le beurre mou avec le sucre jusqu'à obtenir une crème.",
+        "Ajouter 5 jaunes d'œufs un à un, puis la farine, et mélanger sans trop travailler la pâte.",
+        "Étaler la pâte dans un moule rond de 22 cm beurré, lisser, dorer avec le dernier jaune battu et tracer des croisillons à la fourchette.",
+        "Cuire 40 minutes, jusqu'à ce que le dessus soit bien doré.",
+        "Laisser refroidir complètement dans le moule avant de démouler et de couper en parts."
+      ]
+    },
+    "vacherin-glace-vanille-framboise": {
+      "title": "Vacherin glacé vanille et framboise",
+      "steps": [
+        "Préchauffer le four à 100 °C. Monter les blancs en neige ferme en ajoutant le sucre en trois fois, puis incorporer délicatement 120 g de sucre glace tamisé.",
+        "Pocher la meringue en deux disques de 20 cm sur une plaque couverte de papier cuisson et cuire 2 heures. Laisser refroidir dans le four éteint.",
+        "Écraser 200 g de framboises à la fourchette. Poser un disque de meringue dans un cercle, étaler la glace à la vanille ramollie, puis les framboises écrasées, et couvrir du second disque.",
+        "Placer au congélateur au moins 4 heures.",
+        "Au moment de servir, fouetter la crème bien froide avec le reste du sucre glace, décorer le vacherin de chantilly et des framboises restantes."
+      ]
+    },
+    "dacquoise-noisette-framboise": {
+      "title": "Dacquoise noisette et framboise",
+      "steps": [
+        "Préchauffer le four à 170 °C. Mixer finement les noisettes, puis les mélanger avec la poudre d'amande, 120 g de sucre glace et la farine.",
+        "Monter les blancs en neige ferme avec le sucre, puis incorporer délicatement le mélange aux noisettes. Pocher deux disques de 20 cm sur une plaque couverte de papier cuisson.",
+        "Cuire 25 minutes, jusqu'à ce que les disques soient dorés et secs en surface, puis laisser refroidir.",
+        "Fouetter le mascarpone avec la crème bien froide et le reste du sucre glace jusqu'à obtenir une crème ferme.",
+        "Poser un disque, pocher la moitié de la crème, disposer les framboises, couvrir du reste de crème et du second disque. Réserver 1 heure au frais avant de servir."
+      ]
+    },
+    "calissons-maison": {
+      "title": "Calissons d'Aix maison",
+      "steps": [
+        "Mixer finement les fruits confits avec la poudre d'amande, 200 g de sucre glace et l'eau de fleur d'oranger jusqu'à obtenir une pâte homogène.",
+        "Étaler la pâte sur 1 cm d'épaisseur sur une feuille de pain azyme et couvrir de la seconde feuille.",
+        "Mélanger le blanc d'œuf avec le reste du sucre glace pour obtenir un glaçage épais et lisse, puis l'étaler en couche fine sur le dessus.",
+        "Découper des losanges avec un emporte-pièce ou un couteau trempé dans l'eau chaude.",
+        "Laisser sécher 24 heures à l'air libre, puis conserver dans une boîte hermétique."
+      ]
+    },
+    "donuts-glaces-au-sucre": {
+      "title": "Donuts glacés au sucre",
+      "steps": [
+        "Tiédir le lait avec le beurre. Dans un saladier, mélanger la farine, le sucre, la levure et le sel, ajouter les œufs et le lait tiède, puis pétrir 10 minutes jusqu'à obtenir une pâte souple.",
+        "Couvrir et laisser lever 1 heure dans un endroit tiède, jusqu'à ce que la pâte double de volume.",
+        "Étaler la pâte sur 1,5 cm d'épaisseur, découper des anneaux de 8 cm avec un trou de 3 cm, les poser sur du papier cuisson et laisser lever encore 30 minutes.",
+        "Chauffer l'huile à 170 °C et frire les donuts 1 minute de chaque côté, jusqu'à ce qu'ils soient dorés. Égoutter sur du papier absorbant.",
+        "Mélanger le sucre glace avec la vanille et 3 cuillères à soupe d'eau, tremper le dessus des donuts tièdes dans ce glaçage et laisser figer."
+      ]
+    },
+    "ganache-chocolat-noir": {
+      "title": "Ganache au chocolat noir",
+      "steps": [
+        "Hacher finement le chocolat et le mettre dans un saladier.",
+        "Porter la crème juste à ébullition, la verser sur le chocolat et attendre 1 minute.",
+        "Mélanger doucement à la spatule en partant du centre jusqu'à obtenir une texture lisse et brillante, puis incorporer le beurre en morceaux.",
+        "Utiliser tiède pour napper un gâteau, ou laisser épaissir au frais pour garnir des tartelettes ou des macarons. Se garde une semaine au frais, filmée."
+      ]
+    },
+    "glacage-miroir-chocolat-blanc": {
+      "title": "Glaçage miroir au chocolat blanc",
+      "steps": [
+        "Faire tremper les feuilles de gélatine 10 minutes dans un bol d'eau froide.",
+        "Dans une casserole, porter à 103 °C le sucre, le sirop de glucose et 75 ml d'eau.",
+        "Hors du feu, ajouter le lait concentré sucré et la gélatine essorée, puis verser sur le chocolat blanc haché. Mixer au mixeur plongeant sans incorporer de bulles.",
+        "Laisser refroidir jusqu'à 30 à 35 °C, en contrôlant au thermomètre.",
+        "Verser d'un seul geste sur un entremets bien congelé posé sur une grille, laisser couler l'excédent et lisser le dessus d'un coup de spatule. Le reste se congèle et se réchauffe."
+      ]
+    },
+    "pate-levee-feuilletee-maison": {
+      "title": "Pâte levée feuilletée maison (pâte à croissants)",
+      "steps": [
+        "Mélanger la farine, le sucre, le sel et la levure. Ajouter le lait, 130 ml d'eau froide et 40 g de beurre mou, puis pétrir 5 minutes jusqu'à obtenir une pâte lisse.",
+        "Aplatir la pâte en rectangle, la filmer et la laisser reposer 1 heure au réfrigérateur.",
+        "Aplatir le reste du beurre froid entre deux feuilles de papier cuisson en un carré de 15 cm. Étaler la pâte en rectangle deux fois plus long, poser le beurre au centre et refermer la pâte dessus.",
+        "Étaler en long rectangle et plier en trois comme un portefeuille : c'est le premier tour. Filmer et réserver 30 minutes au froid.",
+        "Donner un deuxième puis un troisième tour de la même manière, avec 30 minutes de repos au froid entre chaque tour.",
+        "Laisser reposer la pâte au moins 1 heure au réfrigérateur avant de façonner croissants, pains au chocolat ou pains aux raisins. Elle se congèle très bien."
+      ]
+    },
+    "pains-au-chocolat-maison": {
+      "title": "Pains au chocolat (chocolatines) maison",
+      "steps": [
+        "Étaler la pâte levée feuilletée en un rectangle de 4 mm d'épaisseur et la couper en 12 rectangles de 8 sur 15 cm.",
+        "Poser un morceau de chocolat à une extrémité de chaque rectangle, rouler d'un tour, ajouter un second morceau et finir de rouler. Placer sur une plaque, la soudure en dessous.",
+        "Dorer à l'œuf battu et laisser pousser environ 2 heures dans un endroit tiède, jusqu'à ce que les pains au chocolat aient bien gonflé.",
+        "Préchauffer le four à 190 °C, dorer une seconde fois et cuire 18 minutes, jusqu'à ce qu'ils soient bien dorés.",
+        "Laisser tiédir sur une grille avant de servir."
+      ]
+    },
+    "pains-aux-raisins-maison": {
+      "title": "Pains aux raisins maison",
+      "steps": [
+        "Faire gonfler les raisins secs 15 minutes dans un bol d'eau chaude, puis les égoutter.",
+        "Chauffer le lait avec la vanille. Fouetter 2 œufs avec le sucre et la fécule, verser le lait chaud, cuire 2 minutes en fouettant jusqu'à épaississement, filmer au contact et laisser refroidir.",
+        "Étaler la pâte levée feuilletée en un rectangle de 30 sur 40 cm, la couvrir de crème pâtissière, parsemer de raisins et rouler serré par le côté long. Couper 12 tranches de 3 cm.",
+        "Poser les tranches à plat sur une plaque, dorer avec le dernier œuf battu et laisser pousser environ 2 heures dans un endroit tiède.",
+        "Préchauffer le four à 180 °C et cuire 20 minutes, jusqu'à ce que les escargots soient bien dorés. Laisser tiédir avant de servir."
+      ]
+    },
+    "pains-suisses-maison": {
+      "title": "Pains suisses maison (brioches suisses)",
+      "steps": [
+        "Chauffer le lait avec la vanille. Fouetter 2 œufs avec le sucre et la fécule, verser le lait chaud, cuire 2 minutes en fouettant jusqu'à épaississement, filmer au contact et laisser refroidir.",
+        "Étaler la pâte levée feuilletée en un rectangle de 30 sur 48 cm et le couper en 12 bandes de 8 sur 15 cm.",
+        "Étaler une cuillère de crème pâtissière sur la moitié de chaque bande, parsemer de pépites de chocolat et replier l'autre moitié par-dessus en appuyant légèrement.",
+        "Poser sur une plaque, dorer avec le dernier œuf battu et laisser pousser environ 2 heures dans un endroit tiède.",
+        "Préchauffer le four à 190 °C et cuire 18 minutes, jusqu'à ce que les pains suisses soient bien dorés. Laisser tiédir sur une grille."
+      ]
+    },
+    "brioche-vendeenne": {
+      "title": "Brioche vendéenne tressée",
+      "steps": [
+        "Tiédir le lait et y délayer la levure. Dans un saladier, mélanger la farine, le sucre et le sel, ajouter 2 œufs et 1 blanc, la crème fraîche, l'eau de fleur d'oranger et le lait, puis pétrir 10 minutes. Incorporer le beurre mou et pétrir encore 5 minutes jusqu'à ce que la pâte soit élastique.",
+        "Couvrir et laisser lever 2 heures dans un endroit tiède, jusqu'à ce que la pâte double de volume.",
+        "Dégazer la pâte, la partager en trois rouleaux de 35 cm et former une tresse. La poser sur une plaque couverte de papier cuisson.",
+        "Laisser pousser encore 1 h 30, jusqu'à ce que la tresse ait bien gonflé.",
+        "Préchauffer le four à 170 °C. Dorer avec le jaune restant battu, parsemer de sucre perlé et cuire 25 minutes, jusqu'à ce que la brioche soit bien dorée. Laisser refroidir sur une grille."
+      ]
+    },
+    "panettone-maison": {
+      "title": "Panettone maison",
+      "steps": [
+        "Tiédir le lait et y délayer la levure. Mélanger la farine, le sucre et le sel, ajouter le lait, 2 œufs et 1 jaune, le miel, la vanille et le zeste de l'orange, puis pétrir 10 minutes. Incorporer le beurre mou petit à petit et pétrir jusqu'à ce que la pâte se décolle des parois.",
+        "Couvrir et laisser lever toute une nuit au réfrigérateur, environ 10 heures.",
+        "Incorporer les raisins secs et les fruits confits à la pâte, former une boule et la placer dans un moule à panettone en papier de 12 cm de diamètre.",
+        "Laisser pousser environ 2 heures dans un endroit tiède, jusqu'à ce que la pâte arrive au bord du moule.",
+        "Préchauffer le four à 180 °C, inciser une croix sur le dessus et cuire 35 minutes, en couvrant d'une feuille de papier cuisson si le dessus colore trop.",
+        "À la sortie du four, piquer deux brochettes à la base et suspendre le panettone tête en bas jusqu'à complet refroidissement, pour qu'il ne retombe pas."
+      ]
+    },
+    "stollen-maison": {
+      "title": "Stollen de Noël maison",
+      "steps": [
+        "La veille, faire macérer les raisins secs et les fruits confits dans le rhum.",
+        "Tiédir le lait et y délayer la levure. Mélanger la farine, le sucre, le sel, la cannelle et le zeste du citron, ajouter le lait, l'œuf et 90 g de beurre mou, puis pétrir 10 minutes jusqu'à obtenir une pâte souple.",
+        "Incorporer les fruits macérés et les amandes hachées, couvrir et laisser lever 1 h 30 dans un endroit tiède.",
+        "Étaler la pâte en ovale de 25 cm, poser au centre un rouleau de pâte d'amande de 20 cm et replier la pâte par-dessus en laissant dépasser le bord inférieur. Poser sur une plaque couverte de papier cuisson.",
+        "Préchauffer le four à 170 °C et cuire 45 minutes, jusqu'à ce que le stollen soit bien doré.",
+        "Badigeonner le stollen chaud du reste du beurre fondu et le couvrir généreusement de sucre glace. Laisser reposer au moins un jour, emballé, avant de le trancher."
+      ]
+    },
+    "nougat-blanc-amandes-pistaches": {
+      "title": "Nougat blanc aux amandes et pistaches",
+      "steps": [
+        "Tapisser le fond d'un moule carré de 20 cm d'une feuille de pain azyme. Faire griller les amandes et les pistaches 10 minutes au four à 150 °C et les garder au chaud.",
+        "Chauffer le miel dans une petite casserole jusqu'à 120 °C. En même temps, cuire le sucre, le sirop de glucose et 60 ml d'eau dans une autre casserole jusqu'à 145 °C.",
+        "Monter le blanc d'œuf en neige ferme. Verser le miel chaud en filet sans cesser de fouetter, puis le sirop de sucre, et fouetter encore 10 minutes jusqu'à ce que la pâte soit épaisse et collante.",
+        "Incorporer vivement les fruits secs chauds, verser dans le moule, couvrir de la seconde feuille de pain azyme et presser pour bien égaliser.",
+        "Laisser durcir 12 heures à température ambiante, puis démouler et couper en barres avec un grand couteau."
+      ]
+    },
+    "charlotte-aux-poires": {
+      "title": "Charlotte aux poires",
+      "steps": [
+        "Éplucher les poires, les couper en quartiers et les pocher 15 minutes dans 500 ml d'eau avec 60 g de sucre. Égoutter en gardant le sirop.",
+        "Faire tremper la gélatine dans de l'eau froide. Chauffer le lait avec la vanille. Fouetter les 3 jaunes avec le reste du sucre, verser le lait chaud et cuire à feu doux en remuant jusqu'à ce que la crème nappe la cuillère. Hors du feu, ajouter la gélatine essorée et laisser refroidir.",
+        "Fouetter la crème en chantilly et l'incorporer à la crème vanillée refroidie. Ajouter la moitié des poires coupées en dés.",
+        "Tremper rapidement les biscuits dans le sirop des poires et en tapisser le fond et les bords d'un moule à charlotte. Verser la moitié de la crème, poser une couche de biscuits, verser le reste et finir par des biscuits.",
+        "Réfrigérer au moins 6 heures, démouler et décorer avec le reste des quartiers de poire."
+      ]
+    },
+    "creme-au-chocolat": {
+      "title": "Crème au chocolat",
+      "steps": [
+        "Dans une casserole, mélanger le sucre, la fécule et le cacao avec un peu de lait froid jusqu'à obtenir une pâte lisse, puis ajouter le reste du lait.",
+        "Porter à frémissement en fouettant sans arrêt et cuire 2 minutes, jusqu'à ce que la crème épaississe.",
+        "Hors du feu, ajouter le chocolat haché et fouetter jusqu'à ce qu'il soit fondu et la crème bien lisse.",
+        "Répartir dans 4 ramequins, filmer au contact et réfrigérer au moins 2 heures avant de servir."
+      ]
+    },
+    "petits-pots-de-creme-au-cafe": {
+      "title": "Petits pots de crème au café",
+      "steps": [
+        "Préchauffer le four à 150 °C. Porter le lait et la crème à frémissement, retirer du feu et ajouter le café soluble en remuant jusqu'à ce qu'il soit dissous.",
+        "Fouetter les 4 jaunes d'œufs avec le sucre sans les faire mousser, puis verser peu à peu la crème au café en remuant.",
+        "Répartir dans 6 petits pots, les poser dans un plat et verser de l'eau chaude jusqu'à mi-hauteur.",
+        "Cuire au bain-marie 35 minutes : les crèmes doivent être prises mais encore légèrement tremblotantes au centre.",
+        "Laisser refroidir, puis réfrigérer au moins 3 heures avant de servir."
+      ]
+    },
+    "mousse-au-citron": {
+      "title": "Mousse au citron",
+      "steps": [
+        "Faire tremper la gélatine dans de l'eau froide. Râper le zeste d'un citron et presser les trois citrons.",
+        "Dans une casserole, fouetter les 3 jaunes d'œufs avec 70 g de sucre, la fécule, le jus et le zeste. Cuire 3 minutes à feu doux en remuant jusqu'à épaississement, ajouter hors du feu la gélatine essorée et laisser tiédir.",
+        "Fouetter la crème bien froide en chantilly ferme et l'incorporer délicatement à la crème au citron.",
+        "Monter les 3 blancs en neige ferme avec le reste du sucre et les incorporer en soulevant la masse.",
+        "Répartir dans 6 verrines et réfrigérer au moins 4 heures avant de servir."
+      ]
+    },
+    "parfait-glace-au-cafe": {
+      "title": "Parfait glacé au café",
+      "steps": [
+        "Dissoudre le café soluble dans une cuillère à soupe d'eau chaude et laisser refroidir.",
+        "Cuire le sucre avec 40 ml d'eau dans une petite casserole jusqu'à 118 °C, environ 5 minutes.",
+        "Fouetter les 4 jaunes d'œufs, verser le sirop chaud en filet sans cesser de fouetter, puis continuer jusqu'à ce que le mélange soit froid, pâle et triplé de volume.",
+        "Monter la crème bien froide en chantilly ferme avec le café, puis l'incorporer délicatement aux jaunes.",
+        "Verser dans un moule à cake tapissé de film alimentaire, lisser et placer au congélateur au moins 6 heures. Démouler et trancher au moment de servir."
+      ]
+    },
+    "fondue-au-chocolat": {
+      "title": "Fondue au chocolat",
+      "steps": [
+        "Laver et équeuter les fraises, éplucher la banane et la poire et les couper en gros morceaux. Disposer les fruits et les biscuits sur un plat.",
+        "Porter la crème à frémissement, la verser sur le chocolat haché, attendre 1 minute puis mélanger jusqu'à ce que la sauce soit lisse.",
+        "Verser le chocolat dans un caquelon à fondue posé sur un petit réchaud, à feu très doux pour le garder fondant.",
+        "Chacun pique les fruits et les biscuits avec une fourchette à fondue et les trempe dans le chocolat chaud."
+      ]
     }
   },
   "ingredients": {
@@ -6740,6 +7015,11 @@
     "ecorce-quinquina": "Écorce de quinquina en poudre",
     "bagel": "Bagel",
     "aretes-poisson": "Arêtes et parures de poisson blanc",
-    "fumet-poisson": "Fumet de poisson"
+    "fumet-poisson": "Fumet de poisson",
+    "mirabelle": "Mirabelle",
+    "sirop-glucose": "Sirop de glucose",
+    "pain-azyme": "Feuille de pain azyme",
+    "pate-amande": "Pâte d'amande",
+    "pate-levee-feuilletee": "Pâte levée feuilletée (pâte à croissants)"
   }
 }
