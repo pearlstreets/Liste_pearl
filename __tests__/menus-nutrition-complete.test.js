@@ -44,7 +44,7 @@ describe('couverture sur toutes les recettes', () => {
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(16324);
+    expect(all.length).toBe(16318);
     const n = { tab: 0, per100: 0 };
     const par = Object.fromEntries(NUTRIMENTS.map((k) => [k, 0]));
     for (const r of all) {

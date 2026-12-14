@@ -6652,27 +6652,6 @@
         "Die Entrecôtes in Scheiben schneiden, mit der Bordelaise-Sauce überziehen und mit Pommes frites oder Bratkartoffeln servieren."
       ]
     },
-    "tournedos-rossini": {
-      "title": "Tournedos Rossini",
-      "steps": [
-        "Mit einem Ausstecher in Größe der Tournedos 4 Kreise aus den Toastscheiben ausstechen und in 20 g Butter goldbraun braten. Auf vorgewärmte Teller legen.",
-        "Die Foie gras in 4 Scheiben von 1,5 cm schneiden, salzen, pfeffern und kühl stellen.",
-        "Die restliche Butter in einer Pfanne erhitzen und die 4 Tournedos für blutig 3 Minuten pro Seite anbraten. Salzen, pfeffern und jedes Tournedos auf ein Croûton setzen.",
-        "Die Pfanne mit dem Madeira ablöschen, den in 50 ml Wasser zerbröselten Brühwürfel zugeben und unter Lösen des Bratensatzes auf die Hälfte einkochen.",
-        "In einer sehr heißen Pfanne ohne Fett die Foie-gras-Scheiben 1 Minute 30 pro Seite anbraten.",
-        "Auf jedes Tournedos eine Scheibe Foie gras legen, mit der Madeirasauce überziehen und sofort servieren."
-      ]
-    },
-    "andouillette-sauce-moutarde": {
-      "title": "Andouillette in Senfsauce",
-      "steps": [
-        "Die Kartoffeln schälen, in Stücke schneiden und 25 Minuten in Salzwasser oder im Dampf garen.",
-        "Die Andouillettes mit einer Gabel einstechen. Die Butter in einer Schmorpfanne schmelzen und die Würste 20 Minuten bei mittlerer Hitze unter regelmäßigem Wenden bräunen. Warm stellen.",
-        "Die Schalotten fein hacken, 2 Minuten im Bratfett anschwitzen und mit dem Weißwein ablöschen, dabei den Bratensatz lösen.",
-        "Sahne und Senf zugeben, pfeffern, 5 Minuten einkochen lassen und die Andouillettes wieder in die Sauce legen, um sie zu überziehen.",
-        "Die Andouillettes mit Sauce überzogen und mit den mit Petersilie bestreuten Kartoffeln servieren."
-      ]
-    },
     "moules-marinieres": {
       "title": "Miesmuscheln marinière (in Weißwein)",
       "steps": [
@@ -6680,15 +6659,6 @@
         "Schalotten und Knoblauch fein hacken. In einem großen Topf die Butter schmelzen, Schalotten und Knoblauch 2 Minuten andünsten, dann den Weißwein angießen und Thymian, Lorbeer und Pfeffer zugeben.",
         "Aufkochen, die Muscheln zugeben, zudecken und 5 bis 6 Minuten bei starker Hitze garen, dabei den Topf mehrmals schütteln, bis sich alle Muscheln geöffnet haben.",
         "Geschlossen gebliebene Muscheln wegwerfen, mit gehackter Petersilie bestreuen, umrühren und sofort mit dem Sud und Brot oder Pommes frites servieren."
-      ]
-    },
-    "croziflette": {
-      "title": "Croziflette (Crozets-Auflauf mit Reblochon)",
-      "steps": [
-        "2 Liter Wasser mit dem Brühwürfel aufkochen und die Crozets darin 15 Minuten garen, dann abgießen.",
-        "Den Ofen auf 200 °C vorheizen. Die Zwiebel in Streifen schneiden und mit den Speckwürfeln 10 Minuten in einer Pfanne ohne Fett braten, dann mit dem Weißwein ablöschen.",
-        "Die Crozets mit Speck, Zwiebel, Sahne und Pfeffer mischen und in eine Auflaufform geben.",
-        "Den Reblochon waagerecht halbieren, mit der Rinde nach oben auf die Crozets legen und 20 Minuten backen, bis der Käse geschmolzen und goldbraun ist. Mit grünem Salat servieren."
       ]
     },
     "grand-aioli": {
@@ -6702,16 +6672,6 @@
         "Fisch, Gemüse und halbierte Eier auf einer großen Platte anrichten und lauwarm mit der Aïoli dazu servieren."
       ]
     },
-    "tete-de-veau-sauce-gribiche": {
-      "title": "Kalbskopf mit Sauce Gribiche",
-      "steps": [
-        "Den gerollten Kalbskopf kalt abspülen. Karotten und Zwiebel schälen, die Zwiebel mit den Nelken spicken und den Lauch waschen.",
-        "Den Kalbskopf in einen großen Topf legen, reichlich mit kaltem Wasser bedecken, 3 Löffel Essig, das Gemüse, Thymian, Lorbeer, Salz und Pfeffer zugeben, aufkochen, abschäumen und 2 Stunden 30 Minuten ganz leise köcheln lassen.",
-        "30 Minuten vor Ende der Garzeit die geschälten Kartoffeln in die Brühe geben.",
-        "Für die Sauce Gribiche die Eier 10 Minuten kochen, schälen, die Eigelbe mit dem Senf zerdrücken und das Öl wie bei einer Mayonnaise in dünnem Strahl unterschlagen. Den restlichen Essig, die gehackten Eiweiße, Kapern, Gewürzgurken und die gehackten Kräuter zugeben.",
-        "Den Kalbskopf abtropfen lassen, in dicke Scheiben schneiden und sehr heiß mit dem Gemüse aus der Brühe, den Kartoffeln und der Sauce Gribiche getrennt servieren."
-      ]
-    },
     "rognons-de-veau-a-la-moutarde": {
       "title": "Kalbsnieren in Senfsauce",
       "steps": [
@@ -6719,24 +6679,6 @@
         "Die Schalotten fein hacken und die Petersilie hacken.",
         "Die Butter in einer Pfanne stark erhitzen und die Nieren 3 bis 4 Minuten unter Rühren anbraten, salzen, pfeffern und in einem Sieb abtropfen lassen, um den bitteren Saft zu entfernen.",
         "In derselben Pfanne die Schalotten 1 Minute andünsten, mit Weißwein ablöschen, Sahne und Senf zugeben und 3 Minuten einkochen. Die Nieren 1 Minute darin erwärmen, ohne dass es kocht, mit Petersilie bestreuen und mit dem Reis servieren."
-      ]
-    },
-    "foie-de-veau-persillade": {
-      "title": "Kalbsleber mit Petersilie und Knoblauch",
-      "steps": [
-        "Die grünen Bohnen putzen, 10 Minuten in kochendem Salzwasser garen und abgießen.",
-        "Knoblauch und Petersilie zusammen fein hacken. Die Leberscheiben leicht mehlieren und überschüssiges Mehl abklopfen.",
-        "Die Butter in einer großen Pfanne aufschäumen lassen und die Leberscheiben bei mittlerer bis starker Hitze 2 Minuten pro Seite braten, damit sie innen rosa bleiben. Erst zum Schluss salzen und pfeffern.",
-        "Die Leber herausnehmen, die Knoblauch-Petersilien-Mischung 30 Sekunden in der heißen Butter schwenken, einen Spritzer Zitronensaft zugeben und über die Leber geben. Sofort mit den Bohnen servieren."
-      ]
-    },
-    "langue-de-boeuf-sauce-piquante": {
-      "title": "Rinderzunge in pikanter Sauce",
-      "steps": [
-        "Die Zunge abspülen und mit den Karotten, einer mit Nelken gespickten Zwiebel, Thymian, Lorbeer, Salz und Pfeffer in einen großen Topf geben, mit kaltem Wasser bedecken, aufkochen, abschäumen und 3 Stunden leise köcheln lassen. 30 Minuten vor Schluss die geschälten Kartoffeln zugeben.",
-        "Die Zunge herausnehmen, die dicke Haut abziehen, solange sie heiß ist, und in Scheiben schneiden. 400 ml Brühe aufbewahren.",
-        "Für die Sauce die gehackten Schalotten mit Essig und Weißwein fast vollständig einkochen. Die Butter schmelzen, das Mehl zugeben, 1 Minute anschwitzen, die Brühe und das Tomatenmark einrühren und 10 Minuten unter Rühren eindicken lassen.",
-        "Die in Scheiben geschnittenen Gewürzgurken und die gehackte Petersilie zugeben, die Zungenscheiben in der Sauce erwärmen und mit Kartoffeln und Karotten servieren."
       ]
     },
     "lotte-a-l-armoricaine": {
@@ -7347,21 +7289,13 @@
     "pain-azyme": "Oblatenblatt",
     "pate-amande": "Marzipan",
     "pate-levee-feuilletee": "Plunderteig (Croissantteig)",
-    "andouillette": "Andouillette (französische Kuttelwurst)",
-    "beaufort": "Beaufort-Käse",
     "cognac": "Cognac (Weinbrand)",
-    "crozets": "Crozets (kleine quadratische Nudeln aus Savoyen)",
     "entrecote": "Rinder-Entrecôte",
     "escargots": "Weinbergschnecken aus der Dose (mit Häusern)",
-    "filet-boeuf": "Rinderfilet (Tournedos)",
-    "foie-veau": "Kalbsleber",
     "graisse-canard": "Entenfett",
     "homard": "Hummer",
-    "langue-boeuf": "Rinderzunge",
     "lotte": "Seeteufel (Schwanzstück)",
-    "madere": "Madeirawein",
     "oseille": "Sauerampfer",
-    "rognons-veau": "Kalbsnieren",
-    "tete-veau": "Gerollter Kalbskopf"
+    "rognons-veau": "Kalbsnieren"
   }
 }

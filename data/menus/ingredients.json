@@ -6255,34 +6255,6 @@
    "lait"
   ]
  },
- "andouillette": {
-  "emoji": "🌭",
-  "aisle": "viandes-poissons",
-  "pricePerUnit": 2.5,
-  "pack": {
-   "qty": 4,
-   "unit": "u",
-   "label": "lot de 4"
-  },
-  "pantry": false,
-  "allergens": [
-   "porc"
-  ]
- },
- "beaufort": {
-  "emoji": "🧀",
-  "aisle": "cremerie",
-  "pricePerKgOrL": 26,
-  "pack": {
-   "qty": 300,
-   "unit": "g",
-   "label": "morceau"
-  },
-  "pantry": false,
-  "allergens": [
-   "lait"
-  ]
- },
  "cognac": {
   "emoji": "🥃",
   "aisle": "boissons",
@@ -6293,21 +6265,6 @@
    "label": "bouteille"
   },
   "pantry": true
- },
- "crozets": {
-  "emoji": "🍝",
-  "aisle": "epicerie",
-  "pricePerKgOrL": 8,
-  "pack": {
-   "qty": 400,
-   "unit": "g",
-   "label": "sachet"
-  },
-  "pantry": true,
-  "allergens": [
-   "gluten",
-   "oeuf"
-  ]
  },
  "entrecote": {
   "emoji": "🥩",
@@ -6334,28 +6291,6 @@
    "crustaces"
   ]
  },
- "filet-boeuf": {
-  "emoji": "🥩",
-  "aisle": "viandes-poissons",
-  "pricePerKgOrL": 50,
-  "pack": {
-   "qty": 600,
-   "unit": "g",
-   "label": "4 tournedos"
-  },
-  "pantry": false
- },
- "foie-veau": {
-  "emoji": "🥩",
-  "aisle": "viandes-poissons",
-  "pricePerKgOrL": 35,
-  "pack": {
-   "qty": 600,
-   "unit": "g",
-   "label": "tranches"
-  },
-  "pantry": false
- },
  "graisse-canard": {
   "emoji": "🫙",
   "aisle": "epicerie",
@@ -6381,17 +6316,6 @@
    "crustaces"
   ]
  },
- "langue-boeuf": {
-  "emoji": "🥩",
-  "aisle": "viandes-poissons",
-  "pricePerKgOrL": 12,
-  "pack": {
-   "qty": 1200,
-   "unit": "g",
-   "label": "pièce"
-  },
-  "pantry": false
- },
  "lotte": {
   "emoji": "🐟",
   "aisle": "viandes-poissons",
@@ -6404,20 +6328,6 @@
   "pantry": false,
   "allergens": [
    "poisson"
-  ]
- },
- "madere": {
-  "emoji": "🍷",
-  "aisle": "boissons",
-  "pricePerKgOrL": 15,
-  "pack": {
-   "qty": 750,
-   "unit": "ml",
-   "label": "bouteille"
-  },
-  "pantry": true,
-  "allergens": [
-   "sulfites"
   ]
  },
  "oseille": {
@@ -6439,17 +6349,6 @@
    "qty": 800,
    "unit": "g",
    "label": "barquette"
-  },
-  "pantry": false
- },
- "tete-veau": {
-  "emoji": "🥩",
-  "aisle": "viandes-poissons",
-  "pricePerKgOrL": 12,
-  "pack": {
-   "qty": 1200,
-   "unit": "g",
-   "label": "roulée"
   },
   "pantry": false
  }

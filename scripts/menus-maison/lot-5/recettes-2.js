@@ -339,7 +339,7 @@ module.exports = [
     id: 'fondue-savoyarde',
     course: 'plat', timeMin: 30, difficulty: 2, kcal: 980, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
-    ing: 'beaufort 300 g, comte 300 g, emmental 200 g, vin-blanc 300 ml, ail 1 u, maizena 1 cs, baguette 2 u, muscade 0.25 cc, poivre 0.25 cc',
+    ing: 'comte 600 g, emmental 200 g, vin-blanc 300 ml, ail 1 u, maizena 1 cs, baguette 2 u, muscade 0.25 cc, poivre 0.25 cc',
     timers: { 3: [600, 'feu'] },
     t: {
       fr: ['Fondue savoyarde',
