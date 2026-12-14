@@ -51,7 +51,7 @@
     "sharedWithMe": "Delade med mig",
     "shareTitle": "Dela min lista",
     "shareHint": "Personens e-post eller användarnamn. Hen får en förfrågan att acceptera.",
-    "sharePlaceholder": "e-post eller användarnamn",
+    "sharePlaceholder": "@användarnamn eller e-post",
     "sendRequest": "Skicka förfrågan",
     "renameListTitle": "Byt namn på listan",
     "shareSentTitle": "Förfrågan skickad",
@@ -117,7 +117,19 @@
     "supprimes_other": "{{count}} varor borttagna",
     "sectionAchetes": "Köpta",
     "comparerSelection": "Jämför urvalet",
-    "selectionAide": "Tryck på varor"
+    "selectionAide": "Tryck på varor",
+    "revokeConfirmTitle": "Ta bort åtkomst?",
+    "revokeConfirmMsg": "{{name}} ser inte längre din lista.",
+    "synchro_attente": "Ändrad på en annan enhet, försöker igen",
+    "nonEnregistre": "Listan kunde inte sparas på enheten. Kontrollera ledigt utrymme.",
+    "toutCocheFait": "Avbockade varor: {{count}}",
+    "toutDecocheFait": "Varor utan bock: {{count}}",
+    "deleteListConfirmCount": "Varor i listan: {{count}}. Listan och dess innehåll raderas.",
+    "erreurEnregistrement": "Enheten kunde inte spara ändringen. Försök igen.",
+    "listeSupprimee": "Lista raderad: {{nom}}",
+    "achetesVoirTout": "Visa alla ({{count}})",
+    "achetesVoirMoins": "Visa färre",
+    "viderAchetes": "Ta bort köpta"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -256,7 +268,12 @@
     "reessayer": "Försök igen",
     "back": "Tillbaka",
     "close": "Stäng",
-    "serveurIllisible": "Servern svarar inte korrekt (HTTP {{status}}). Försök igen."
+    "serveurIllisible": "Servern svarar inte korrekt (HTTP {{status}}). Försök igen.",
+    "erreurDelai": "Servern svarar för långsamt. Kontrollera din anslutning och försök igen.",
+    "erreurReseau": "Det går inte att ansluta. Kontrollera ditt nätverk och försök igen.",
+    "contacterSupport": "Kontakta support",
+    "rapportErreurSujet": "Problem i Pearl List",
+    "rapportErreurCorps": "Beskriv vad du gjorde precis innan problemet:"
   },
   "favorites": {
     "noFavorites": "Inga favoritbutiker ännu",
@@ -453,7 +470,11 @@
     "groupeAchats": "Mina köp",
     "groupePlus": "Mer",
     "enregistrementErreurReseau": "Profilen sparades inte: ingen anslutning. Dina ändringar finns kvar, kontrollera nätverket och försök igen.",
-    "enregistrementErreurServeur": "Servern kunde inte spara din profil. Dina ändringar finns kvar, försök igen om en stund."
+    "enregistrementErreurServeur": "Servern kunde inte spara din profil. Dina ändringar finns kvar, försök igen om en stund.",
+    "deleteAccountFinalTitle": "Sista bekräftelsen",
+    "deleteAccountFinal": "Ditt Pearl Streets konto raderas här, i Marketplace appen och på webbplatsen. Vill du verkligen fortsätta?",
+    "deleteAccountFinalAction": "Ja, radera mitt konto",
+    "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto."
   },
   "auth": {
     "login": "Logga in",
@@ -617,7 +638,12 @@
     "cguEt": " och ",
     "cguLienConfidentialite": "integritetspolicyn",
     "cguErreur": "Godkänn användarvillkoren och integritetspolicyn för att skapa ditt konto.",
-    "signupTimeoutRetry": "Servern svarar långsamt. Ditt konto kan redan ha skapats: försök logga in, eller försök igen om en stund."
+    "signupTimeoutRetry": "Servern svarar långsamt. Ditt konto kan redan ha skapats: försök logga in, eller försök igen om en stund.",
+    "hidePassword": "Dölj lösenord",
+    "errorPasswordChars": "Tecken som inte tillåts: {{chars}}. Tillåtna specialtecken: @ $ ! % * ? &",
+    "errorDobFuture": "Födelsedatumet kan inte ligga i framtiden.",
+    "errorDobTooYoung": "Du måste vara minst {{age}} år för att skapa ett konto.",
+    "errorSignupGeneric": "Kontot kunde inte skapas. Försök igen om en stund."
   },
   "cart": {
     "today": "Idag",
@@ -760,7 +786,17 @@
     "walletToPay": "Att betala",
     "walletToPayFrom": "Att betala, från",
     "walletCoversAll": "Ditt saldo täcker allt: kortet debiteras inte.",
-    "walletMinOrder": "Saldot kan användas på beställningar från {{amount}}"
+    "walletMinOrder": "Saldot kan användas på beställningar från {{amount}}",
+    "echecCarteRefusee": "Din bank nekade kortet. Försök med ett annat kort.",
+    "echecFondsInsuffisants": "Otillräckligt saldo på kortet. Försök med ett annat kort.",
+    "echecCarteExpiree": "Kortet har gått ut. Välj ett annat kort.",
+    "echecCvc": "Säkerhetskoden är felaktig. Kontrollera den och försök igen.",
+    "echec3ds": "Verifieringen hos din bank gick inte igenom. Försök igen.",
+    "echecReseau": "Ingen anslutning. Kontrollera nätverket och försök igen.",
+    "paiementAVerifier": "Vi kunde inte bekräfta betalningen. Öppna Mina beställningar innan du försöker igen.",
+    "paiementDejaPaye": "Redan betalt: {{boutiques}}.",
+    "paiementResteAPayer": "Kvar att betala: {{boutiques}}. Tryck på Betala nu för att försöka igen.",
+    "cartesIndisponibles": "Dina sparade kort kunde inte laddas. Kontrollera anslutningen."
   },
   "orderStatus": {
     "confirmed": "Beställning bekräftad",
@@ -1410,7 +1446,8 @@
       "addAdult": "Lägg till en vuxen",
       "addChild": "Lägg till ett barn",
       "clear": "Rensa allt",
-      "disclaimer": "Ungefärlig uppskattning, inte medicinsk rådgivning."
+      "disclaimer": "Ungefärlig uppskattning, inte medicinsk rådgivning.",
+      "goalLowBmi": "Ditt BMI är under 18,5. Att gå ner i vikt rekommenderas inte, ditt behov beräknas för att behålla vikten. Prata med en läkare."
     },
     "meals": {
       "all": "Alla måltider",
@@ -1532,7 +1569,11 @@
       "blocData": "Data och integritet",
       "rubriqueProches": "Närstående och delning",
       "rubriqueCompte": "Konto och synk",
-      "rubriqueDanger": "Farozon"
+      "rubriqueDanger": "Farozon",
+      "exportLabel": "Exportera mina data",
+      "exportHint": "Dina menyer, recept, listor, träningspass och uppföljning i en JSON-fil, utan foton. Du kan spara eller dela den.",
+      "exportTitle": "Mina Pearl List data",
+      "exportError": "Exporten kunde inte förberedas. Försök igen om en stund."
     },
     "swap": {
       "title": "Byt ut den här rätten",
@@ -1712,7 +1753,8 @@
         "baguette": "Baguetter"
       },
       "more": "Fler åtgärder",
-      "noSteps": "Stegen för det här receptet är inte tillgängliga än."
+      "noSteps": "Stegen för det här receptet är inte tillgängliga än.",
+      "alcoholNotice": "Det här receptet innehåller alkohol. Överkonsumtion av alkohol är skadligt för hälsan. Drick med måtta."
     },
     "course": {
       "plat": "Varmrätt",
@@ -1822,7 +1864,9 @@
       },
       "pasAPas": {
         "repris": "Återupptaget vid steg {{n}}"
-      }
+      },
+      "alarmOff": "Larmet i bakgrunden är avstängt. Timrarna ringer inte om appen är stängd.",
+      "alarmSettings": "Inställningar"
     },
     "shop": {
       "title": "Mina inköp",
@@ -3859,7 +3903,12 @@
       "mp_undoCmd_duree": "Passet inställt på {{n}} min",
       "mp_undoCmd_materiel": "Dagens pass anpassat till den här utrustningen",
       "mp_undoCmd_sans": "Muskler åsidosatta den här veckan",
-      "mp_undoCmd_plus": "Prioriterade muskler tillagda"
+      "mp_undoCmd_plus": "Prioriterade muskler tillagda",
+      "avertissementSante": "Programmen är allmänna råd, inte medicinsk rådgivning. Fråga en läkare innan du börjar om du har ett hälsoproblem, en skada eller är gravid. Sluta om du känner smärta.",
+      "reposNotifTitre": "Vill du få en avisering när vilan är slut?",
+      "reposNotifTexte": "En avisering talar om när vilan är slut, även när skärmen är låst. Telefonen kommer att be om tillåtelse.",
+      "reposNotifOui": "Tillåt",
+      "reposNotifPlusTard": "Senare"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -4157,7 +4206,7 @@
       "sansPhoto": "Inget foto",
       "prendrePhoto": "Ta",
       "choisirPhoto": "Välj",
-      "photoAide": "Dagens foto sparas på den här enheten. Håll intryckt för att ta bort det.",
+      "photoAide": "Dagens foto sparas på den här enheten. Det säkerhetskopieras inte till ditt konto. Håll intryckt för att ta bort det.",
       "photoRefuseeTitre": "Åtkomst nekad",
       "photoRefusee": "Tillåt åtkomst i telefonens inställningar.",
       "photoErreurTitre": "Fotot sparades inte",
@@ -4211,7 +4260,12 @@
       "sommeilVide": "Ingen natt noterad under perioden.",
       "noterNuit": "Notera min natt",
       "kcalVide": "Inga måltider noterade under perioden.",
-      "noterRepas": "Notera en måltid"
+      "noterRepas": "Notera en måltid",
+      "grapheResume": "{{n}} värden, från {{min}} till {{max}}. Senaste värde {{dernier}}.",
+      "graphe_hausse": "Ökar.",
+      "graphe_baisse": "Minskar.",
+      "graphe_stable": "Stabilt.",
+      "grapheVide": "Inga uppgifter ännu."
     },
     "demander": {
       "titre": "Fråga",
@@ -4789,6 +4843,12 @@
       "a11y": "{{name}}: göra själv eller köpa",
       "fait": "hemlagat",
       "ligne": "Hemlagat: {{name}}"
+    },
+    "stepper": {
+      "less": "Minska",
+      "more": "Öka",
+      "lessOf": "Minska, {{label}}",
+      "moreOf": "Öka, {{label}}"
     }
   },
   "counts": {
@@ -5162,8 +5222,8 @@
   },
   "sante": {
     "titre": "Ansluten hälsa",
-    "hintApple": "Koppla Apple Hälsa för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. Uppgifterna stannar på din telefon.",
-    "hintAndroid": "Koppla Health Connect för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. Uppgifterna stannar på din telefon.",
+    "hintApple": "Koppla Apple Hälsa för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. De används för din uppföljning. Om du är inloggad säkerhetskopieras din uppföljning till ditt Pearl Streets konto. Uppgifterna säljs aldrig.",
+    "hintAndroid": "Koppla Health Connect för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. De används för din uppföljning. Om du är inloggad säkerhetskopieras din uppföljning till ditt Pearl Streets konto. Uppgifterna säljs aldrig.",
     "connecterApple": "Anslut Apple Hälsa",
     "connecterAndroid": "Anslut Health Connect",
     "connecte": "Ansluten. Dina steg, sömn, vikt, kroppsfett, kalorier, vilopuls, träningspass, sträcka och vatten hämtas till Idag.",
@@ -5174,7 +5234,10 @@
     "partageApple": "Slå på delning till Apple Hälsa i appen för din klocka eller våg.",
     "partageAndroid": "Slå på delning till Health Connect i appen för din klocka eller våg.",
     "compatibleApple": "Fungerar med: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
-    "compatibleAndroid": "Fungerar med: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
+    "compatibleAndroid": "Fungerar med: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
+    "aucuneDonneeApple": "Inga data lästes. Kontrollera Inställningar > Hälsa > Pearl List.",
+    "aucuneDonneeAndroid": "Inga data lästes. Kontrollera behörigheterna för Pearl List i Health Connect.",
+    "ouvrirReglages": "Öppna inställningar"
   },
   "suivi": {
     "peseeSante": "Vägning hämtad från din anslutna hälsodata"
@@ -5221,5 +5284,10 @@
   },
   "demander": {
     "mentionIa": "AI-genererat svar, dubbelkolla gärna"
+  },
+  "partageEntrant": {
+    "choixTitre": "Lägg till som recept eller som inköpslista?",
+    "choixRecette": "Recept",
+    "choixListe": "Inköpslista"
   }
 }

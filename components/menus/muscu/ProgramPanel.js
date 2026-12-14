@@ -619,6 +619,9 @@ export default function ProgramPanel() {
         <GhostButton label={t('muscu.pg_regenerate')} icon="refresh" onPress={recreer} />
       </View>
 
+      {/* Mention santé courte, non bloquante, sous le programme (même texte que l'onboarding). */}
+      <Text style={s.hint}>{t('muscu.avertissementSante')}</Text>
+
       <ModelesSheet visible={modeles} onClose={() => setModeles(false)} />
 
       <Sheet

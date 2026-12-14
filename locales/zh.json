@@ -51,7 +51,7 @@
     "sharedWithMe": "与我共享",
     "shareTitle": "分享我的清单",
     "shareHint": "对方的邮箱或用户名。对方将收到一个待接受的请求。",
-    "sharePlaceholder": "邮箱或用户名",
+    "sharePlaceholder": "@用户名或邮箱",
     "sendRequest": "发送请求",
     "renameListTitle": "重命名清单",
     "shareSentTitle": "请求已发送",
@@ -117,7 +117,19 @@
     "supprimes_other": "已删除 {{count}} 件商品",
     "sectionAchetes": "已购买",
     "comparerSelection": "比较所选",
-    "selectionAide": "点按商品进行选择"
+    "selectionAide": "点按商品进行选择",
+    "revokeConfirmTitle": "移除访问权限？",
+    "revokeConfirmMsg": "{{name}} 将无法再查看你的清单。",
+    "synchro_attente": "已在其他设备上修改，正在重试",
+    "nonEnregistre": "无法在设备上保存清单。请检查可用空间。",
+    "toutCocheFait": "已勾选商品：{{count}}",
+    "toutDecocheFait": "已取消勾选商品：{{count}}",
+    "deleteListConfirmCount": "此清单中的商品：{{count}}。清单及其内容将被删除。",
+    "erreurEnregistrement": "设备无法保存此更改。请重试。",
+    "listeSupprimee": "清单已删除：{{nom}}",
+    "achetesVoirTout": "查看全部（{{count}}）",
+    "achetesVoirMoins": "收起",
+    "viderAchetes": "移除已购商品"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -256,7 +268,12 @@
     "reessayer": "重试",
     "back": "返回",
     "close": "关闭",
-    "serveurIllisible": "服务器响应异常（HTTP {{status}}），请重试。"
+    "serveurIllisible": "服务器响应异常（HTTP {{status}}），请重试。",
+    "erreurDelai": "服务器响应时间过长。请检查网络连接后重试。",
+    "erreurReseau": "无法连接。请检查网络后重试。",
+    "contacterSupport": "联系客服",
+    "rapportErreurSujet": "Pearl List 出现问题",
+    "rapportErreurCorps": "请描述问题出现前您正在做什么："
   },
   "favorites": {
     "noFavorites": "还没有喜欢的店铺",
@@ -453,7 +470,11 @@
     "groupeAchats": "我的购买",
     "groupePlus": "更多",
     "enregistrementErreurReseau": "个人资料未保存：无法连接。您的输入已保留，请检查网络后重试。",
-    "enregistrementErreurServeur": "服务器无法保存您的个人资料。您的输入已保留，请稍后重试。"
+    "enregistrementErreurServeur": "服务器无法保存您的个人资料。您的输入已保留，请稍后重试。",
+    "deleteAccountFinalTitle": "最后确认",
+    "deleteAccountFinal": "您的 Pearl Streets 账户将在此处、Marketplace 应用和网站上被删除。确定要继续吗？",
+    "deleteAccountFinalAction": "是的，删除我的账户",
+    "olderOrdersOnAccount": "这里只显示最近的 {{count}} 个订单。更早的订单仍可在您的账户中查看。"
   },
   "auth": {
     "login": "登录",
@@ -617,7 +638,12 @@
     "cguEt": "和",
     "cguLienConfidentialite": "隐私政策",
     "cguErreur": "如需创建账户，请接受使用条款和隐私政策。",
-    "signupTimeoutRetry": "服务器响应较慢。您的账户可能已创建：请尝试登录，或稍后再试。"
+    "signupTimeoutRetry": "服务器响应较慢。您的账户可能已创建：请尝试登录，或稍后再试。",
+    "hidePassword": "隐藏密码",
+    "errorPasswordChars": "不允许的字符：{{chars}}。允许的特殊字符：@ $ ! % * ? &",
+    "errorDobFuture": "出生日期不能是未来的日期。",
+    "errorDobTooYoung": "您必须年满{{age}}岁才能创建账户。",
+    "errorSignupGeneric": "无法创建账户。请稍后再试。"
   },
   "cart": {
     "today": "今天",
@@ -760,7 +786,17 @@
     "walletToPay": "待支付",
     "walletToPayFrom": "待支付（起）",
     "walletCoversAll": "余额足以支付全部金额，银行卡不会被扣款。",
-    "walletMinOrder": "订单满 {{amount}} 可使用余额"
+    "walletMinOrder": "订单满 {{amount}} 可使用余额",
+    "echecCarteRefusee": "您的银行拒绝了此卡。请换一张卡试试。",
+    "echecFondsInsuffisants": "此卡余额不足。请换一张卡试试。",
+    "echecCarteExpiree": "此卡已过期。请选择另一张卡。",
+    "echecCvc": "安全码不正确。请检查后重试。",
+    "echec3ds": "银行验证未完成。请重试。",
+    "echecReseau": "没有网络连接。请检查网络后重试。",
+    "paiementAVerifier": "无法确认付款。请先打开我的订单再重试。",
+    "paiementDejaPaye": "已付款：{{boutiques}}。",
+    "paiementResteAPayer": "待付款：{{boutiques}}。点击立即支付重试。",
+    "cartesIndisponibles": "无法加载已保存的卡。请检查网络连接。"
   },
   "orderStatus": {
     "confirmed": "订单已确认",
@@ -1410,7 +1446,8 @@
       "addAdult": "添加成人",
       "addChild": "添加儿童",
       "clear": "全部清除",
-      "disclaimer": "仅为估算，并非医疗建议。"
+      "disclaimer": "仅为估算，并非医疗建议。",
+      "goalLowBmi": "您的BMI低于18.5。不建议减重，因此按维持体重计算需求。请咨询医生。"
     },
     "meals": {
       "all": "所有餐食",
@@ -1532,7 +1569,11 @@
       "blocData": "数据与隐私",
       "rubriqueProches": "亲友与分享",
       "rubriqueCompte": "账户与同步",
-      "rubriqueDanger": "危险操作"
+      "rubriqueDanger": "危险操作",
+      "exportLabel": "导出我的数据",
+      "exportHint": "您的菜单、食谱、清单、训练和记录将导出为 JSON 文件，不含照片。您可以保存或分享。",
+      "exportTitle": "我的 Pearl List 数据",
+      "exportError": "无法准备导出。请稍后再试。"
     },
     "swap": {
       "title": "更换此菜品",
@@ -1710,7 +1751,8 @@
         "baguette": "法棍面包"
       },
       "more": "更多操作",
-      "noSteps": "此食谱的步骤暂不可用。"
+      "noSteps": "此食谱的步骤暂不可用。",
+      "alcoholNotice": "本食谱含有酒精。过量饮酒有害健康。请适量饮用。"
     },
     "course": {
       "plat": "主菜",
@@ -1820,7 +1862,9 @@
       },
       "pasAPas": {
         "repris": "从第{{n}}步继续"
-      }
+      },
+      "alarmOff": "后台闹铃已关闭。应用关闭时计时器不会响铃。",
+      "alarmSettings": "设置"
     },
     "shop": {
       "title": "我的购物清单",
@@ -3855,7 +3899,12 @@
       "mp_undoCmd_duree": "训练已设为 {{n}} 分钟",
       "mp_undoCmd_materiel": "今日训练已按此器械调整",
       "mp_undoCmd_sans": "本周暂不训练的肌肉",
-      "mp_undoCmd_plus": "已添加重点肌肉"
+      "mp_undoCmd_plus": "已添加重点肌肉",
+      "avertissementSante": "这些计划只是一般建议，不是医疗意见。如果您有健康问题、受伤或怀孕，开始前请先咨询医生。感到疼痛时请停止。",
+      "reposNotifTitre": "休息结束时提醒您吗？",
+      "reposNotifTexte": "休息结束时会发送通知提醒您，即使屏幕已锁定。您的手机会请求授权。",
+      "reposNotifOui": "允许",
+      "reposNotifPlusTard": "以后再说"
     },
     "courses": {
       "byAisle": "按货架",
@@ -4153,7 +4202,7 @@
       "sansPhoto": "无照片",
       "prendrePhoto": "拍照",
       "choisirPhoto": "选择",
-      "photoAide": "今天的照片保存在此设备上。长按可删除。",
+      "photoAide": "今天的照片保存在此设备上。它不会备份到您的账户。长按可删除。",
       "photoRefuseeTitre": "访问被拒绝",
       "photoRefusee": "请在手机设置中允许访问。",
       "photoErreurTitre": "照片未保存",
@@ -4207,7 +4256,12 @@
       "sommeilVide": "此期间未记录睡眠。",
       "noterNuit": "记录我的睡眠",
       "kcalVide": "此期间未记录任何餐食。",
-      "noterRepas": "记录一餐"
+      "noterRepas": "记录一餐",
+      "grapheResume": "共 {{n}} 个数值，从 {{min}} 到 {{max}}。最新数值 {{dernier}}。",
+      "graphe_hausse": "呈上升趋势。",
+      "graphe_baisse": "呈下降趋势。",
+      "graphe_stable": "保持稳定。",
+      "grapheVide": "暂无数据。"
     },
     "demander": {
       "titre": "提问",
@@ -4785,6 +4839,12 @@
       "a11y": "{{name}}：自制还是购买",
       "fait": "自制",
       "ligne": "自制：{{name}}"
+    },
+    "stepper": {
+      "less": "减少",
+      "more": "增加",
+      "lessOf": "减少，{{label}}",
+      "moreOf": "增加，{{label}}"
     }
   },
   "counts": {
@@ -5158,8 +5218,8 @@
   },
   "sante": {
     "titre": "连接健康数据",
-    "hintApple": "连接 Apple 健康，自动导入您的步数、睡眠、体重和体脂率（体重秤），以及手表记录的卡路里、静息心率、锻炼和距离，还有您的饮水量。这些数据保留在您的手机上。",
-    "hintAndroid": "连接 Health Connect，自动导入您的步数、睡眠、体重和体脂率（体重秤），以及手表记录的卡路里、静息心率、锻炼和距离，还有您的饮水量。这些数据保留在您的手机上。",
+    "hintApple": "连接 Apple 健康，自动导入您的步数、睡眠、体重和体脂率（体重秤），以及手表记录的卡路里、静息心率、锻炼和距离，还有您的饮水量。这些数据用于您的记录。如果您已登录，您的记录会备份到您的 Pearl Streets 账户。这些数据绝不会被出售。",
+    "hintAndroid": "连接 Health Connect，自动导入您的步数、睡眠、体重和体脂率（体重秤），以及手表记录的卡路里、静息心率、锻炼和距离，还有您的饮水量。这些数据用于您的记录。如果您已登录，您的记录会备份到您的 Pearl Streets 账户。这些数据绝不会被出售。",
     "connecterApple": "连接 Apple 健康",
     "connecterAndroid": "连接 Health Connect",
     "connecte": "已连接。您的步数、睡眠、体重、体脂率、卡路里、静息心率、锻炼、距离和饮水量会导入到“今天”。",
@@ -5170,7 +5230,10 @@
     "partageApple": "请在手表或体重秤的应用中开启共享到 Apple 健康。",
     "partageAndroid": "请在手表或体重秤的应用中开启共享到 Health Connect。",
     "compatibleApple": "兼容：Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava。",
-    "compatibleAndroid": "兼容：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。"
+    "compatibleAndroid": "兼容：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。",
+    "aucuneDonneeApple": "未读取到任何数据。请检查 设置 > 健康 > Pearl List。",
+    "aucuneDonneeAndroid": "未读取到任何数据。请在 Health Connect 中检查 Pearl List 的权限。",
+    "ouvrirReglages": "打开设置"
   },
   "suivi": {
     "peseeSante": "体重已从连接的健康数据中读取"
@@ -5217,5 +5280,10 @@
   },
   "demander": {
     "mentionIa": "AI 生成的回答，请自行核实"
+  },
+  "partageEntrant": {
+    "choixTitre": "添加为食谱还是购物清单?",
+    "choixRecette": "食谱",
+    "choixListe": "购物清单"
   }
 }

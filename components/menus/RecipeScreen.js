@@ -27,6 +27,7 @@ import {
 } from '../../lib/menus';
 import { needsSide, mealSide, withSideNutrition, mealTargetOf } from '../../lib/menus/sides';
 import { recipePortionScale, activeMembers } from '../../lib/menus/needs';
+import { recipeHasAlcohol } from '../../lib/menus/allergens';
 import { testeurFrigo } from '../../lib/menus/dejaChezVous';
 import { isMondeId } from '../../lib/menus/catalog';
 import { useMinuteursEtapes, PuceMinuteur } from './gouts/MinuteurEtape';
@@ -952,6 +953,12 @@ export default function RecipeScreen({
                     ? t('myRecipes.warnFound', { list: warningList(warning, t) })
                     : t('myRecipes.warnUnknown')}
               </TexteEquilibre>
+            </View>
+          ) : null}
+          {recipeHasAlcohol(recipe) ? (
+            <View style={s.warn}>
+              <Ionicons name="information-circle-outline" size={20} color={T.muted} />
+              <TexteEquilibre style={s.warnTxt}>{t('recipe.alcoholNotice')}</TexteEquilibre>
             </View>
           ) : null}
           <View style={s.tags}>

@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   ScrollView,
   DeviceEventEmitter,
+  RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
@@ -163,7 +164,28 @@ export default function AccueilScreen() {
   const [recherche, setRecherche] = React.useState(false);
   const [donnees, setDonnees] = React.useState(null);
   const [commande, setCommande] = React.useState(null);
+  const [actualisation, setActualisation] = React.useState(false);
+  const monte = React.useRef(true);
+  React.useEffect(
+    () => () => {
+      monte.current = false;
+    },
+    []
+  );
   const lang = i18n.language;
+
+  // Tirer pour actualiser : relit les mêmes données qu'au passage sur l'onglet. Une erreur garde l'affichage.
+  const actualiser = React.useCallback(() => {
+    setActualisation(true);
+    lireDonnees(lang)
+      .then((d) => {
+        if (monte.current) setDonnees(d);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (monte.current) setActualisation(false);
+      });
+  }, [lang]);
 
   // Relu à chaque passage sur l'onglet, une fois l'écran affiché.
   useFocusEffect(
@@ -199,6 +221,12 @@ export default function AccueilScreen() {
   };
   const composerSemaine = () => ouvrirSegmentMenus(navigation, 'week');
   const ouvrirSeance = () => ouvrirLien({ type: 'seance' });
+  // Objectifs du jour : le suivi du jour (Muscu, volet Aujourd'hui).
+  const ouvrirAujourdhui = () => {
+    try {
+      navigation.navigate('muscu', { volet: 'aujourdhui', n: Date.now() });
+    } catch {}
+  };
 
   const heure = new Date().getHours();
   const titre = heure < 18 ? t('accueil.bonjour') : t('accueil.bonsoir');
@@ -220,6 +248,14 @@ export default function AccueilScreen() {
         contentContainerStyle={s.contenu}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={actualisation}
+            onRefresh={actualiser}
+            tintColor={T.ink}
+            colors={[T.ink]}
+          />
+        }
       >
         <Text style={s.titre} accessibilityRole="header" numberOfLines={1}>
           {titre}
@@ -329,7 +365,7 @@ export default function AccueilScreen() {
         ) : null}
 
         {pret && donnees.objectifs ? (
-          <Carte compact>
+          <Carte compact onPress={ouvrirAujourdhui} accessibilityLabel={t('accueil.objectifs')}>
             <View style={s.rangee}>
               <Text style={s.surtitreLigne} numberOfLines={1}>
                 {t('accueil.objectifs')}

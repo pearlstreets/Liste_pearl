@@ -34,6 +34,9 @@ import { favorisVisibles } from "../../lib/boutiquesEnLigne";
 import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "../cart/orders/PoigneePage";
 
+// File des écritures de KEY_FAV_SHOPS depuis cet écran (lecture, modification, écriture l'une après l'autre).
+let fileFavorisBoutiques = Promise.resolve();
+
 
 // ── Écran BOUTIQUES : vrais shops Pearl Streets (product_purchase) + produits ──
 // Catalogue réel via getShopsByCategory('product_purchase'). Tap shop → ses vrais
@@ -216,19 +219,24 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     return () => { vivant = false; };
   }, [favorisDemande]);
   const isShopFav = (name) => favShops.includes(String(name || ''));
-  const toggleShopFav = async (shop) => {
-    try {
-      const name = String(shop?.name || '');
-      if (!name) return;
-      // Relu juste avant l'écriture : un favori posé ailleurs n'est pas écrasé.
-      const raw = await AsyncStorage.getItem(KEY_FAV_SHOPS);
-      const cur = raw ? JSON.parse(raw) : [];
-      const set = new Set(Array.isArray(cur) ? cur : []);
-      if (set.has(name)) set.delete(name); else set.add(name);
-      const out = [...set];
-      setFavShops(out);
-      await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(out));
-    } catch (e) {}
+  const toggleShopFav = (shop) => {
+    const name = String(shop?.name || '');
+    if (!name) return Promise.resolve();
+    // Écritures à la file : deux appuis rapprochés ne lisent plus le même état (aucun favori perdu).
+    const tache = fileFavorisBoutiques.then(async () => {
+      try {
+        // Relu juste avant l'écriture : un favori posé ailleurs n'est pas écrasé.
+        const raw = await AsyncStorage.getItem(KEY_FAV_SHOPS);
+        const cur = raw ? JSON.parse(raw) : [];
+        const set = new Set(Array.isArray(cur) ? cur : []);
+        if (set.has(name)) set.delete(name); else set.add(name);
+        const out = [...set];
+        setFavShops(out);
+        await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(out));
+      } catch (e) {}
+    });
+    fileFavorisBoutiques = tache;
+    return tache;
   };
 
   const shopsInfos = React.useMemo(() => ajouterInfos(shops, infos), [shops, infos]);

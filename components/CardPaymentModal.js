@@ -24,6 +24,10 @@ import { basSur, hautSur } from './ui/zonesSures';
 import { useCurrency } from './commun/devise';
 import { repartirCagnotte, corpsCagnotte } from '../lib/cagnotte';
 import { lireCagnotte, rafraichirCagnotte, CAGNOTTE_CHANGE } from '../services/cagnotte';
+import { getMarketplaceOrdersCompte } from '../services/orders';
+import { formatEuros, prixConvertis } from '../lib/rates';
+import { cleEchecPaiement, erreurReseau, commandePayeeSurServeur, listeBoutiquesPaiement } from '../screens/cart/parcours/logique';
+import i18n from '../i18n';
 
 const NEW_CARD = '__new__';
 // URL de retour app (scheme enregistré dans Info.plist) : permet au SDK Stripe de
@@ -32,19 +36,20 @@ const STRIPE_RETURN_URL = 'pearl-list://stripe-redirect';
 
 // Finalise une charge dont le PaymentIntent a été créé+confirmé côté serveur.
 // Copie de AppUser Payment/index.js:186-233 (reprise 3DS + branches succeeded/échec).
+// Rend { ok, erreur } : `erreur` (SDK Stripe) sert à dire la cause d'un échec.
 async function finalisePaymentIntent(data, handleNextAction) {
   const status = data?.status;
   const clientSecret = data?.client_secret;
   const requiresAction =
     data?.requires_action || status === 'requires_action' || status === 'requires_source_action';
   if (requiresAction && clientSecret) {
-    if (typeof handleNextAction !== 'function') return false;
+    if (typeof handleNextAction !== 'function') return { ok: false, erreur: null };
     const { paymentIntent, error } = await handleNextAction(clientSecret, STRIPE_RETURN_URL);
-    if (error) return false;
-    return paymentIntent?.status === 'succeeded';
+    if (error) return { ok: false, erreur: error };
+    return { ok: paymentIntent?.status === 'succeeded', erreur: null };
   }
-  if (status === 'succeeded') return true;
-  return false;
+  if (status === 'succeeded') return { ok: true, erreur: null };
+  return { ok: false, erreur: null };
 }
 
 // DESCENDANT de <StripeProvider> → useStripe() garanti initialisé.
@@ -63,7 +68,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   // Modal transparente en edge-to-edge : feuille sous la barre d'état et pied au-dessus de la
   // barre d'accueil / barre Android à 3 boutons (zones lues au fournisseur, fiables dans une Modal).
   const zones = useSafeAreaInsets();
-  const { fmtPrice } = useCurrency();
+  const { fmtPrice, currency } = useCurrency();
   // Cagnotte : solde lu à l'ouverture. Hors ligne ou erreur : ligne masquée,
   // le paiement par carte marche comme avant. `utiliser` null = choix par
   // défaut (activée dès qu'elle est utilisable, un toucher de moins).
@@ -92,23 +97,35 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   const cagnotteUtilisable = plan.totalDeduit > 0;
   const cagnotteActive = cagnotteUtilisable && utiliser !== false;
 
-  React.useEffect(() => {
-    let alive = true;
-    (async () => {
-      setCardsLoading(true);
-      try {
-        const list = await getSavedCardsApi();
-        if (!alive) return;
-        const cards = Array.isArray(list) ? list : [];
-        setSavedCards(cards);
-        setSelectedCardId(cards.length ? cards[0].id : NEW_CARD);
-      } catch (_) {
-        if (alive) { setSavedCards([]); setSelectedCardId(NEW_CARD); }
-      }
-      if (alive) setCardsLoading(false);
-    })();
-    return () => { alive = false; };
+  // Cartes enregistrées : un échec de lecture (hors ligne) est dit, avec un
+  // bouton Réessayer, au lieu de ne laisser que « Nouvelle carte » sans explication.
+  const [cartesKo, setCartesKo] = React.useState(false);
+  const aliveRef = React.useRef(true);
+  React.useEffect(() => { aliveRef.current = true; return () => { aliveRef.current = false; }; }, []);
+  const chargerCartes = React.useCallback(async () => {
+    setCardsLoading(true);
+    setCartesKo(false);
+    try {
+      const list = await getSavedCardsApi();
+      if (!aliveRef.current) return;
+      const cards = Array.isArray(list) ? list : [];
+      setSavedCards(cards);
+      setSelectedCardId(cards.length ? cards[0].id : NEW_CARD);
+    } catch (_) {
+      if (aliveRef.current) { setSavedCards([]); setSelectedCardId(NEW_CARD); setCartesKo(true); }
+    }
+    if (aliveRef.current) setCardsLoading(false);
   }, []);
+  React.useEffect(() => { chargerCartes(); }, [chargerCartes]);
+
+  // Montant débité en euros, rappelé quand les prix sont affichés dans une
+  // autre devise (comme au récapitulatif). Seulement si le total est connu.
+  const totalEuros = totalIndicatif || bases.some((b) => b === null) ? null
+    : (cagnotteActive && plan.totalAPayer !== null ? plan.totalAPayer : bases.reduce((a, b) => a + b, 0));
+  const mentionEuros = Number.isFinite(totalEuros) && prixConvertis(currency)
+    && typeof t === 'function'
+    ? t('commande.debiteEnEuros', { montant: formatEuros(totalEuros, i18n.language), defaultValue: 'Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}' })
+    : null;
 
   const isNew = selectedCardId === NEW_CARD;
 
@@ -137,7 +154,10 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
       if (isNew) {
         const { paymentMethod, error: pmError } = await stripe.createPaymentMethod({ paymentMethodType: 'Card' });
         if (pmError || !paymentMethod?.id) {
-          setError(pmError?.message || tr('cart.cardDeclined', 'Carte refusée.'));
+          // Cause connue (carte expirée, CVC…) : message traduit ; sinon celui du SDK, comme avant.
+          const cle = pmError ? cleEchecPaiement(pmError) : null;
+          const precise = cle && cle !== 'cart.paymentFailed' && cle !== 'cart.echec3ds';
+          setError(precise ? tr(cle, 'Carte refusée.') : (pmError?.message || tr('cart.cardDeclined', 'Carte refusée.')));
           return;
         }
         pmId = paymentMethod.id;
@@ -145,29 +165,67 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
       const list = listeCommandes;
       // Parts de cagnotte figées au tap (le serveur recalcule et borne).
       const parts = cagnotteActive ? plan.parts : [];
+      const payees = [];
+      // Échec sur une boutique : cause, et en paiement multi-boutiques, ce qui
+      // est déjà payé et ce qui reste (Payer maintenant ne reprend que le reste).
+      const echouer = (message) => {
+        if (!payees.length) { setError(message); return; }
+        const autre = tr('cart.otherShop', 'Boutique');
+        setError([
+          message,
+          typeof t === 'function' ? t('cart.paiementDejaPaye', { boutiques: listeBoutiquesPaiement(payees, fmtPrice, autre) }) : '',
+          typeof t === 'function' ? t('cart.paiementResteAPayer', { boutiques: listeBoutiquesPaiement(list.slice(payees.length), fmtPrice, autre) }) : '',
+        ].filter(Boolean).join('\n'));
+      };
       for (let i = 0; i < list.length; i += 1) {
         const ord = list[i];
         let res;
+        let ok;
+        let erreur = null;
         try {
           res = await payOrderApi({ orderId: ord.orderId, paymentMode: 'card', payment_method_id: pmId, ...corpsCagnotte(parts[i]) });
         } catch (e) {
-          setError(e?.message || tr('cart.paymentFailed', 'Le paiement a échoué.'));
-          return;
-        }
-        let ok;
-        if (!res || res.status === false) {
-          if (res?.data?.requires_action && res?.data?.client_secret) {
-            ok = await finalisePaymentIntent(res.data, stripe.handleNextAction);
-          } else {
-            ok = false;
+          if (!erreurReseau(e)) {
+            const cle = cleEchecPaiement(e) || 'cart.paymentFailed';
+            echouer(cle === 'cart.paymentFailed' ? (e?.message || tr(cle, 'Le paiement a échoué.')) : tr(cle, 'Le paiement a échoué.'));
+            return;
           }
-        } else {
-          ok = await finalisePaymentIntent(res.data, stripe.handleNextAction);
+          // Réponse perdue (délai, réseau) : le serveur a peut-être débité.
+          // On relit la commande avant de dire quoi que ce soit.
+          const srv = await getMarketplaceOrdersCompte();
+          if (!(srv && commandePayeeSurServeur(srv.commandes, ord.orderId))) {
+            echouer(tr('cart.paiementAVerifier', 'Nous n\'avons pas pu confirmer le paiement. Ouvrez Mes commandes avant de réessayer.'));
+            return;
+          }
+          res = null;
+          ok = true;
+        }
+        if (ok === undefined) {
+          let r;
+          if (!res || res.status === false) {
+            if (res?.data?.requires_action && res?.data?.client_secret) {
+              r = await finalisePaymentIntent(res.data, stripe.handleNextAction);
+            } else {
+              r = { ok: false, erreur: res || null };
+            }
+          } else {
+            r = await finalisePaymentIntent(res.data, stripe.handleNextAction);
+          }
+          ok = r.ok;
+          erreur = r.erreur;
         }
         if (!ok) {
-          setError(tr('cart.paymentFailed', 'Le paiement a échoué.'));
+          const cle = erreur ? cleEchecPaiement(erreur) : 'cart.paymentFailed';
+          // Validation bancaire annulée par l'utilisateur : pas de message d'erreur,
+          // sauf en multi-boutiques où il faut dire ce qui est déjà payé.
+          if (cle === null) {
+            if (payees.length) echouer('');
+            return;
+          }
+          echouer(tr(cle, 'Le paiement a échoué.'));
           return;
         }
+        payees.push(ord);
         // Commande de cette boutique payée : l'écran l'enregistre tout de suite
         // (un échec sur la boutique suivante ne la fait pas disparaître).
         if (typeof onOrderPaid === 'function') {
@@ -176,7 +234,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
       }
       onSuccess && onSuccess();
     } catch (e) {
-      setError(e?.message || tr('cart.paymentError', 'Erreur de paiement.'));
+      setError(erreurReseau(e) ? tr('cart.echecReseau', 'Pas de connexion. Vérifiez votre réseau et réessayez.') : (e?.message || tr('cart.paymentError', 'Erreur de paiement.')));
     } finally {
       busyRef.current = false;
       setBusy(false);
@@ -188,7 +246,8 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   const Row = ({ id, label, sub, icon }) => {
     const on = selectedCardId === id;
     return (
-      <TouchableOpacity activeOpacity={0.85} onPress={() => { setError(''); setSelectedCardId(id); }} style={[styles.optRow, on && styles.optRowOn]}>
+      <TouchableOpacity activeOpacity={0.85} onPress={() => { setError(''); setSelectedCardId(id); }} style={[styles.optRow, on && styles.optRowOn]}
+        accessibilityRole="radio" accessibilityState={{ selected: on, checked: on }} accessibilityLabel={sub ? `${label}, ${sub}` : label}>
         <Ionicons name={icon} size={20} color={on ? MARCHE.terra : MARCHE.faint} />
         <View style={{ flex: 1 }}>
           <Text style={styles.optLabel}>{label}</Text>
@@ -214,6 +273,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         {montantExact ? <View style={{ height: 12 }} /> : (
           <TexteEquilibre style={styles.subtotalNote}>{tr('cart.amountConfirmedByShop', 'Montant indicatif. Frais et total définitifs confirmés par la boutique.')}</TexteEquilibre>
         )}
+        {mentionEuros ? <TexteEquilibre style={styles.subtotalNote}>{mentionEuros}</TexteEquilibre> : null}
         {/* Cagnotte : solde, part déduite et reste à payer AVANT le paiement. */}
         {solde > 0 ? (
           <View style={styles.cagnotte}>
@@ -280,6 +340,14 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
                   sub={card.exp_month && card.exp_year ? `${String(card.exp_month).padStart(2, '0')}/${String(card.exp_year % 100).padStart(2, '0')}` : ''}
                 />
               ))}
+              {cartesKo ? (
+                <View style={styles.cartesKo}>
+                  <TexteEquilibre style={styles.cartesKoTxt}>{tr('cart.cartesIndisponibles', 'Vos cartes enregistrées n\'ont pas pu être chargées. Vérifiez votre connexion.')}</TexteEquilibre>
+                  <TouchableOpacity onPress={chargerCartes} accessibilityRole="button" hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+                    <Text style={styles.cartesKoBtn}>{tr('common.reessayer', 'Réessayer')}</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : null}
               <Row id={NEW_CARD} icon="add-circle-outline" label={tr('cart.newCard', 'Nouvelle carte')} sub="" />
               {isNew ? (
                 CardField ? (
@@ -298,9 +366,10 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
           )}
         </ScrollView>
 
-        {error ? <TexteEquilibre style={styles.err}>{error}</TexteEquilibre> : null}
+        {error ? <TexteEquilibre style={styles.err} accessibilityLiveRegion="polite" accessibilityRole="alert">{error}</TexteEquilibre> : null}
 
-        <TouchableOpacity activeOpacity={0.9} onPress={handlePay} disabled={busy || cardsLoading} style={[styles.payBtn, (busy || cardsLoading) && { opacity: 0.6 }]}>
+        <TouchableOpacity activeOpacity={0.9} onPress={handlePay} disabled={busy || cardsLoading} style={[styles.payBtn, (busy || cardsLoading) && { opacity: 0.6 }]}
+          accessibilityRole="button" accessibilityLabel={tr('cart.payNow', 'Payer maintenant')} accessibilityState={{ disabled: busy || cardsLoading, busy }}>
           {busy ? <ActivityIndicator color={MARCHE.ink} /> : (
             <>
               <Ionicons name="lock-closed" size={18} color={MARCHE.ink} />
@@ -309,7 +378,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
           )}
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => { if (!busy) onCancel && onCancel(); }} style={styles.cancelBtn}>
+        <TouchableOpacity onPress={() => { if (!busy) onCancel && onCancel(); }} style={styles.cancelBtn} accessibilityRole="button" accessibilityState={{ disabled: busy }}>
           <Text style={styles.cancelTxt} numberOfLines={1}>{tr('cart.cancel', 'Annuler')}</Text>
         </TouchableOpacity>
 
@@ -383,6 +452,9 @@ const styles = creerStyles(() => ({
   optLabel: { fontSize: 15, fontWeight: '600', color: MARCHE.ink },
   optSub: { fontSize: 12.5, color: MARCHE.muted, marginTop: 2 },
   cardField: { width: '100%', height: TAILLES.champ, marginTop: 2, marginBottom: 6 },
+  cartesKo: { alignItems: 'center', gap: 4, marginBottom: 8 },
+  cartesKoTxt: { fontSize: 12.5, color: MARCHE.muted, textAlign: 'center' },
+  cartesKoBtn: { fontSize: 13, fontWeight: '700', color: MARCHE.terra },
   err: { color: MARCHE.danger, fontSize: 13, textAlign: 'center', marginTop: 8, marginBottom: 2 },
   payBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: MARCHE.borderInput, backgroundColor: MARCHE.card, borderRadius: RAYON.bouton, height: TAILLES.bouton, marginTop: 12 },
   payTxt: { color: MARCHE.ink, ...TYPO.bouton },

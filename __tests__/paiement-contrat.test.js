@@ -40,7 +40,7 @@ describe('services/payment : création du paiement', () => {
     const reponse = { status: true, data: { status: 'succeeded' } };
     api.apiPost.mockResolvedValueOnce(reponse);
     const res = await pay.payOrderApi(corps);
-    expect(api.apiPost).toHaveBeenCalledWith('/payment/user/order/payment/', corps);
+    expect(api.apiPost).toHaveBeenCalledWith('/payment/user/order/payment/', corps, { timeoutMs: 40000 });
     expect(res).toBe(reponse);
   });
 

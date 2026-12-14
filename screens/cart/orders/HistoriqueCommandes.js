@@ -8,10 +8,25 @@ import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { THEME } from "../../../components/commun/theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { profStyles } from "../../profile/profStyles";
-import { fmtDate } from "./useCommandes";
+import { fmtDate, MAX_HISTORIQUE } from "./useCommandes";
 import { MARCHE } from '../../../components/ui/marche';
 import { SqueletteCommandes } from '../../../components/ui/squelettes/Panier';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
+
+// L'appareil garde au plus MAX_HISTORIQUE commandes : liste pleine, on le dit
+// (les plus anciennes restent sur le compte).
+export function historiquePlein(orders, max = MAX_HISTORIQUE) {
+  return Array.isArray(orders) && orders.length >= max;
+}
+
+export function MentionAnciennes({ orders, t }) {
+  if (!historiquePlein(orders)) return null;
+  return (
+    <Text style={[profStyles.orderDate, { textAlign: 'center', marginTop: 12 }]}>
+      {t('profile.olderOrdersOnAccount', { count: MAX_HISTORIQUE })}
+    </Text>
+  );
+}
 
 // Carte d'une commande (numéro, statut, boutiques, date, mode, total).
 export function CarteCommande({ order, status, t, fmtPrice, onPress }) {
@@ -70,6 +85,7 @@ export function ListeCommandes({ commandes, t, fmtPrice }) {
       ) : orders.map((order) => (
         <CarteCommande key={order.id} order={order} status={getOrderStatus(order)} t={t} fmtPrice={fmtPrice} onPress={() => setDetailOrder(order)} />
       ))}
+      <MentionAnciennes orders={orders} t={t} />
     </ScrollView>
   );
 }
@@ -185,6 +201,7 @@ export function ToutesLesCommandes({ commandes, t, fmtPrice }) {
               </TouchableOpacity>
               );
             })}
+            <MentionAnciennes orders={orders} t={t} />
           </ScrollView>
         </SafeAreaView>
         </Animated.View>

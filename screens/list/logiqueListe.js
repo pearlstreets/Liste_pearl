@@ -4,6 +4,7 @@
 // Aucune dépendance React : testées dans __tests__/liste-avancee.test.js et list-logique.test.js.
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
+import { majusculeInitiale, nomComparable } from '../../lib/fusionListe';
 
 const estArticle = (it) => !!it && typeof it === 'object' && !Array.isArray(it);
 
@@ -497,4 +498,46 @@ export function indexArticle(donnees, nom) {
     if (estArticle(it) && !it.__rayon && nomNormalise(it.name) === nom) return i;
   }
   return -1;
+}
+
+/**
+ * Renomme l'article `id` comme la saisie rapide : majuscule initiale, et si un AUTRE article
+ * porte déjà ce nom (même unité, même état barré), les deux sont fusionnés en une ligne
+ * (quantités additionnées, l'article renommé garde sa place). Nom vide : liste inchangée.
+ * -> nouvelle liste
+ */
+export function renommerArticle(items, id, nom) {
+  const liste = Array.isArray(items) ? items : [];
+  const propre = String(nom == null ? '' : nom).trim();
+  if (!propre) return liste;
+  const i = liste.findIndex((it) => estArticle(it) && it.id === id);
+  if (i < 0) return liste;
+  const renomme = { ...liste[i], name: majusculeInitiale(propre) };
+  const cle = nomComparable(renomme.name);
+  const unite = renomme.unit || 'u';
+  const j = liste.findIndex((it, k) => k !== i && estArticle(it) && nomComparable(it.name) === cle
+    && (it.unit || 'u') === unite && !!it.crossed === !!renomme.crossed);
+  if (j < 0) return liste.map((it, k) => (k === i ? renomme : it));
+  const qte = (Number(renomme.qty) || 1) + (Number(liste[j].qty) || 1);
+  return liste
+    .map((it, k) => (k === i ? { ...renomme, qty: qte } : it))
+    .filter((_, k) => k !== j);
+}
+
+/**
+ * Section « Achetés » : au-delà de `max` articles, seuls les `max` barrés le plus récemment
+ * (crossedAt) sont montrés, dans l'ordre de la liste. `toutVoir` : tous.
+ * -> { visibles, caches } (caches = nombre d'articles non montrés)
+ */
+export function achetesVisibles(achetes, max, toutVoir) {
+  const liste = (Array.isArray(achetes) ? achetes : []).filter(estArticle);
+  if (toutVoir || liste.length <= max) return { visibles: liste, caches: 0 };
+  const recents = new Set(
+    liste
+      .map((it, k) => ({ k, quand: Number(it.crossedAt) || 0 }))
+      .sort((a, b) => b.quand - a.quand || b.k - a.k)
+      .slice(0, max)
+      .map((x) => x.k)
+  );
+  return { visibles: liste.filter((_, k) => recents.has(k)), caches: liste.length - recents.size };
 }

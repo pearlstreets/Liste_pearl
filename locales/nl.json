@@ -51,7 +51,7 @@
     "sharedWithMe": "Met mij gedeeld",
     "shareTitle": "Mijn lijst delen",
     "shareHint": "E-mail of gebruikersnaam van de persoon. Diegene ontvangt een verzoek om te accepteren.",
-    "sharePlaceholder": "e-mail of gebruikersnaam",
+    "sharePlaceholder": "@gebruikersnaam of e-mail",
     "sendRequest": "Verzoek verzenden",
     "renameListTitle": "Lijst hernoemen",
     "shareSentTitle": "Verzoek verzonden",
@@ -117,7 +117,19 @@
     "supprimes_other": "{{count}} artikelen verwijderd",
     "sectionAchetes": "Gekocht",
     "comparerSelection": "Selectie vergelijken",
-    "selectionAide": "Tik op artikelen"
+    "selectionAide": "Tik op artikelen",
+    "revokeConfirmTitle": "Toegang intrekken?",
+    "revokeConfirmMsg": "{{name}} ziet uw lijst dan niet meer.",
+    "synchro_attente": "Gewijzigd op een ander apparaat, opnieuw proberen",
+    "nonEnregistre": "De lijst kon niet op het apparaat worden opgeslagen. Controleer de vrije ruimte.",
+    "toutCocheFait": "Afgevinkte artikelen: {{count}}",
+    "toutDecocheFait": "Niet meer afgevinkte artikelen: {{count}}",
+    "deleteListConfirmCount": "Artikelen in deze lijst: {{count}}. De lijst en de inhoud worden verwijderd.",
+    "erreurEnregistrement": "Het apparaat kon de wijziging niet opslaan. Probeer het opnieuw.",
+    "listeSupprimee": "Lijst verwijderd: {{nom}}",
+    "achetesVoirTout": "Alles bekijken ({{count}})",
+    "achetesVoirMoins": "Minder bekijken",
+    "viderAchetes": "Gekochte verwijderen"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -256,7 +268,12 @@
     "reessayer": "Opnieuw proberen",
     "back": "Terug",
     "close": "Sluiten",
-    "serveurIllisible": "De server reageert niet correct (HTTP {{status}}). Probeer het opnieuw."
+    "serveurIllisible": "De server reageert niet correct (HTTP {{status}}). Probeer het opnieuw.",
+    "erreurDelai": "De server reageert te traag. Controleer je verbinding en probeer het opnieuw.",
+    "erreurReseau": "Geen verbinding mogelijk. Controleer je netwerk en probeer het opnieuw.",
+    "contacterSupport": "Contact opnemen met support",
+    "rapportErreurSujet": "Probleem in Pearl List",
+    "rapportErreurCorps": "Beschrijf wat je deed vlak voor het probleem:"
   },
   "favorites": {
     "noFavorites": "Nog geen favoriete winkels",
@@ -453,7 +470,11 @@
     "groupeAchats": "Mijn aankopen",
     "groupePlus": "Meer",
     "enregistrementErreurReseau": "Profiel niet opgeslagen: geen verbinding. Uw invoer blijft bewaard; controleer uw netwerk en probeer het opnieuw.",
-    "enregistrementErreurServeur": "De server kon uw profiel niet opslaan. Uw invoer blijft bewaard; probeer het zo opnieuw."
+    "enregistrementErreurServeur": "De server kon uw profiel niet opslaan. Uw invoer blijft bewaard; probeer het zo opnieuw.",
+    "deleteAccountFinalTitle": "Laatste bevestiging",
+    "deleteAccountFinal": "Je Pearl Streets account wordt hier, in de Marketplace app en op de website verwijderd. Wil je echt doorgaan?",
+    "deleteAccountFinalAction": "Ja, mijn account verwijderen",
+    "olderOrdersOnAccount": "Hier worden alleen je laatste {{count}} bestellingen getoond. Oudere bestellingen blijven beschikbaar in je account."
   },
   "auth": {
     "login": "Inloggen",
@@ -617,7 +638,12 @@
     "cguEt": " en het ",
     "cguLienConfidentialite": "Privacybeleid",
     "cguErreur": "Ga akkoord met de Gebruiksvoorwaarden en het Privacybeleid om uw account aan te maken.",
-    "signupTimeoutRetry": "De server reageert traag. Uw account is mogelijk al aangemaakt: probeer in te loggen of probeer het zo opnieuw."
+    "signupTimeoutRetry": "De server reageert traag. Uw account is mogelijk al aangemaakt: probeer in te loggen of probeer het zo opnieuw.",
+    "hidePassword": "Wachtwoord verbergen",
+    "errorPasswordChars": "Niet toegestane tekens: {{chars}}. Toegestane speciale tekens: @ $ ! % * ? &",
+    "errorDobFuture": "De geboortedatum kan niet in de toekomst liggen.",
+    "errorDobTooYoung": "Je moet minstens {{age}} jaar oud zijn om een account aan te maken.",
+    "errorSignupGeneric": "Het account kon niet worden aangemaakt. Probeer het zo opnieuw."
   },
   "cart": {
     "today": "Vandaag",
@@ -760,7 +786,17 @@
     "walletToPay": "Te betalen",
     "walletToPayFrom": "Te betalen, vanaf",
     "walletCoversAll": "Je tegoed dekt alles: je kaart wordt niet belast.",
-    "walletMinOrder": "Tegoed te gebruiken vanaf een bestelling van {{amount}}"
+    "walletMinOrder": "Tegoed te gebruiken vanaf een bestelling van {{amount}}",
+    "echecCarteRefusee": "Je bank heeft de kaart geweigerd. Probeer een andere kaart.",
+    "echecFondsInsuffisants": "Onvoldoende saldo op deze kaart. Probeer een andere kaart.",
+    "echecCarteExpiree": "Deze kaart is verlopen. Kies een andere kaart.",
+    "echecCvc": "De beveiligingscode is onjuist. Controleer hem en probeer het opnieuw.",
+    "echec3ds": "De verificatie bij je bank is niet gelukt. Probeer het opnieuw.",
+    "echecReseau": "Geen verbinding. Controleer je netwerk en probeer het opnieuw.",
+    "paiementAVerifier": "We konden de betaling niet bevestigen. Open Mijn bestellingen voordat je het opnieuw probeert.",
+    "paiementDejaPaye": "Al betaald: {{boutiques}}.",
+    "paiementResteAPayer": "Nog te betalen: {{boutiques}}. Tik op Nu betalen om het opnieuw te proberen.",
+    "cartesIndisponibles": "Je opgeslagen kaarten konden niet worden geladen. Controleer je verbinding."
   },
   "orderStatus": {
     "confirmed": "Bestelling bevestigd",
@@ -1410,7 +1446,8 @@
       "addAdult": "Volwassene toevoegen",
       "addChild": "Kind toevoegen",
       "clear": "Alles wissen",
-      "disclaimer": "Indicatieve schatting, geen medisch advies."
+      "disclaimer": "Indicatieve schatting, geen medisch advies.",
+      "goalLowBmi": "Je BMI ligt onder 18,5. Afvallen wordt afgeraden, je behoefte wordt berekend om je gewicht te behouden. Bespreek dit met een arts."
     },
     "meals": {
       "all": "Alle maaltijden",
@@ -1532,7 +1569,11 @@
       "blocData": "Gegevens en privacy",
       "rubriqueProches": "Naasten en delen",
       "rubriqueCompte": "Account en synchronisatie",
-      "rubriqueDanger": "Gevarenzone"
+      "rubriqueDanger": "Gevarenzone",
+      "exportLabel": "Mijn gegevens exporteren",
+      "exportHint": "Je menu's, recepten, lijsten, trainingen en voortgang in een JSON-bestand, zonder foto's. Je kunt het opslaan of delen.",
+      "exportTitle": "Mijn Pearl List gegevens",
+      "exportError": "De export kon niet worden voorbereid. Probeer het zo opnieuw."
     },
     "swap": {
       "title": "Dit gerecht wijzigen",
@@ -1710,7 +1751,8 @@
         "baguette": "Stokbroden"
       },
       "more": "Meer acties",
-      "noSteps": "De stappen van dit recept zijn nog niet beschikbaar."
+      "noSteps": "De stappen van dit recept zijn nog niet beschikbaar.",
+      "alcoholNotice": "Dit recept bevat alcohol. Overmatig alcoholgebruik is schadelijk voor de gezondheid. Geniet met mate."
     },
     "course": {
       "plat": "Hoofdgerecht",
@@ -1820,7 +1862,9 @@
       },
       "pasAPas": {
         "repris": "Hervat bij stap {{n}}"
-      }
+      },
+      "alarmOff": "Alarm op de achtergrond staat uit. De timers gaan niet af als de app gesloten is.",
+      "alarmSettings": "Instellingen"
     },
     "shop": {
       "title": "Mijn boodschappen",
@@ -3857,7 +3901,12 @@
       "mp_undoCmd_duree": "Training ingesteld op {{n}} min",
       "mp_undoCmd_materiel": "Training van vandaag ingesteld op dit materiaal",
       "mp_undoCmd_sans": "Spieren deze week overgeslagen",
-      "mp_undoCmd_plus": "Prioritaire spieren toegevoegd"
+      "mp_undoCmd_plus": "Prioritaire spieren toegevoegd",
+      "avertissementSante": "Deze programma's zijn algemeen advies, geen medisch advies. Vraag een arts om raad voordat je begint als je een gezondheidsprobleem of blessure hebt of zwanger bent. Stop als je pijn voelt.",
+      "reposNotifTitre": "Een melding als je rust voorbij is?",
+      "reposNotifTexte": "Een melding laat je weten wanneer je rust voorbij is, ook met een vergrendeld scherm. Je telefoon vraagt om toestemming.",
+      "reposNotifOui": "Toestaan",
+      "reposNotifPlusTard": "Later"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -4155,7 +4204,7 @@
       "sansPhoto": "Geen foto",
       "prendrePhoto": "Maken",
       "choisirPhoto": "Kiezen",
-      "photoAide": "De foto van vandaag wordt op dit apparaat bewaard. Lang drukken om te verwijderen.",
+      "photoAide": "De foto van vandaag wordt op dit apparaat bewaard. Hij wordt niet in je account bewaard. Lang drukken om te verwijderen.",
       "photoRefuseeTitre": "Toegang geweigerd",
       "photoRefusee": "Sta toegang toe in de instellingen van uw telefoon.",
       "photoErreurTitre": "Foto niet opgeslagen",
@@ -4209,7 +4258,12 @@
       "sommeilVide": "Geen nacht genoteerd in deze periode.",
       "noterNuit": "Mijn nacht noteren",
       "kcalVide": "Geen maaltijd genoteerd in deze periode.",
-      "noterRepas": "Een maaltijd noteren"
+      "noterRepas": "Een maaltijd noteren",
+      "grapheResume": "{{n}} waarden, van {{min}} tot {{max}}. Laatste waarde {{dernier}}.",
+      "graphe_hausse": "Stijgend.",
+      "graphe_baisse": "Dalend.",
+      "graphe_stable": "Stabiel.",
+      "grapheVide": "Nog geen gegevens."
     },
     "demander": {
       "titre": "Vragen",
@@ -4787,6 +4841,12 @@
       "a11y": "{{name}}: zelf maken of kopen",
       "fait": "huisgemaakt",
       "ligne": "Huisgemaakt: {{name}}"
+    },
+    "stepper": {
+      "less": "Verlagen",
+      "more": "Verhogen",
+      "lessOf": "Verlagen, {{label}}",
+      "moreOf": "Verhogen, {{label}}"
     }
   },
   "counts": {
@@ -5160,8 +5220,8 @@
   },
   "sante": {
     "titre": "Verbonden gezondheid",
-    "hintApple": "Koppel Apple Gezondheid om automatisch je stappen, slaap, gewicht en vetpercentage (weegschaal) over te nemen, plus calorieën, rusthartslag, trainingen en afstand van je horloge en het water dat je drinkt. Deze gegevens blijven op je telefoon.",
-    "hintAndroid": "Koppel Health Connect om automatisch je stappen, slaap, gewicht en vetpercentage (weegschaal) over te nemen, plus calorieën, rusthartslag, trainingen en afstand van je horloge en het water dat je drinkt. Deze gegevens blijven op je telefoon.",
+    "hintApple": "Koppel Apple Gezondheid om automatisch je stappen, slaap, gewicht en vetpercentage (weegschaal) over te nemen, plus calorieën, rusthartslag, trainingen en afstand van je horloge en het water dat je drinkt. Ze worden gebruikt voor je opvolging. Als je bent ingelogd, wordt je opvolging bewaard in je Pearl Streets account. Deze gegevens worden nooit verkocht.",
+    "hintAndroid": "Koppel Health Connect om automatisch je stappen, slaap, gewicht en vetpercentage (weegschaal) over te nemen, plus calorieën, rusthartslag, trainingen en afstand van je horloge en het water dat je drinkt. Ze worden gebruikt voor je opvolging. Als je bent ingelogd, wordt je opvolging bewaard in je Pearl Streets account. Deze gegevens worden nooit verkocht.",
     "connecterApple": "Apple Gezondheid koppelen",
     "connecterAndroid": "Health Connect koppelen",
     "connecte": "Gekoppeld. Je stappen, slaap, gewicht, vetpercentage, calorieën, rusthartslag, trainingen, afstand en water worden overgenomen in Vandaag.",
@@ -5172,7 +5232,10 @@
     "partageApple": "Zet in de app van je horloge of weegschaal het delen met Apple Gezondheid aan.",
     "partageAndroid": "Zet in de app van je horloge of weegschaal het delen met Health Connect aan.",
     "compatibleApple": "Werkt met: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
-    "compatibleAndroid": "Werkt met: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
+    "compatibleAndroid": "Werkt met: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
+    "aucuneDonneeApple": "Geen gegevens gelezen. Controleer Instellingen > Gezondheid > Pearl List.",
+    "aucuneDonneeAndroid": "Geen gegevens gelezen. Controleer de machtigingen van Pearl List in Health Connect.",
+    "ouvrirReglages": "Instellingen openen"
   },
   "suivi": {
     "peseeSante": "Weging overgenomen uit uw gekoppelde gezondheidsgegevens"
@@ -5219,5 +5282,10 @@
   },
   "demander": {
     "mentionIa": "Antwoord gegenereerd door AI, controleer het"
+  },
+  "partageEntrant": {
+    "choixTitre": "Toevoegen als recept of als boodschappenlijst?",
+    "choixRecette": "Recept",
+    "choixListe": "Boodschappenlijst"
   }
 }

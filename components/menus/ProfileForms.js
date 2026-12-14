@@ -8,6 +8,7 @@ import {
   isChildMember,
   memberNeeds,
   needsOf,
+  lowBmi,
   ACTIVITIES,
   GOALS,
   ADULT_AGE,
@@ -168,7 +169,11 @@ const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
       <View style={s.sep} />
       <TexteEquilibre style={s.needs}>{t('nutri.needs', { kcal: n.kcal, protein: n.protein })}</TexteEquilibre>
       <TexteEquilibre style={s.rowHint}>{t('nutri.needsMacros', { carbs: n.carbs, fat: n.fat })}</TexteEquilibre>
-      {!mineur && m.goal ? <TexteEquilibre style={s.rowHint}>{t(`nutri.advice_${m.goal}`)}</TexteEquilibre> : null}
+      {!mineur && m.goal === 'perdre' && lowBmi(m) ? (
+        <TexteEquilibre style={s.rowHint}>{t('nutri.goalLowBmi')}</TexteEquilibre>
+      ) : !mineur && m.goal ? (
+        <TexteEquilibre style={s.rowHint}>{t(`nutri.advice_${m.goal}`)}</TexteEquilibre>
+      ) : null}
       <View style={{ alignItems: 'flex-start', marginTop: 8 }}>
         <GhostButton label={t('nutri.remove')} icon="trash-outline" danger onPress={onRemove} />
       </View>

@@ -56,7 +56,7 @@ export default function WheelDatePicker(props) {
 
 function Roues({ value, onCancel, onConfirm, t }) {
   const now = new Date();
-  const maxYear = now.getFullYear() - 13;      // 13+ (comme un compte user)
+  const maxYear = now.getFullYear() - 16;      // 16+ (âge minimum de la politique, comme la validation)
   const minYear = now.getFullYear() - 100;
   const years = []; for (let y = maxYear; y >= minYear; y--) years.push(y);
   const months = [1,2,3,4,5,6,7,8,9,10,11,12];

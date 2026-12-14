@@ -3,12 +3,61 @@ import React, { memo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { C } from './kit';
 import { creerStyles } from '../../ui/apparence';
+import useT from '../useT';
+
+const arrondi = (v) => Math.round(v * 10) / 10;
+
+/**
+ * Résumé d'une série pour VoiceOver et TalkBack : { n, min, max, dernier, tendance } ou null sans valeur.
+ * tendance : 'hausse' | 'baisse' | 'stable' (dernière valeur comparée à la première, écart de 2 % au moins).
+ */
+export function resumeSerie(valeurs) {
+  const l = (Array.isArray(valeurs) ? valeurs : [])
+    .filter((v) => v !== null && v !== undefined && v !== '')
+    .map(Number)
+    .filter((v) => Number.isFinite(v));
+  if (!l.length) return null;
+  const premier = l[0];
+  const dernier = l[l.length - 1];
+  const seuil = Math.max(Math.abs(premier) * 0.02, 1e-9);
+  const tendance =
+    l.length < 2 || Math.abs(dernier - premier) < seuil
+      ? 'stable'
+      : dernier > premier
+        ? 'hausse'
+        : 'baisse';
+  return {
+    n: l.length,
+    min: arrondi(Math.min(...l)),
+    max: arrondi(Math.max(...l)),
+    dernier: arrondi(dernier),
+    tendance,
+  };
+}
+
+/** Texte lu par le lecteur d'écran pour une série (description facultative en tête). */
+export function libelleSerie(t, valeurs, description) {
+  const r = resumeSerie(valeurs);
+  const corps = r
+    ? `${t('suivi.grapheResume', { n: r.n, min: r.min, max: r.max, dernier: r.dernier })} ${t(
+        `suivi.graphe_${r.tendance}`
+      )}`
+    : t('suivi.grapheVide');
+  return description ? `${description}. ${corps}` : corps;
+}
 
 /**
  * Barres verticales. valeurs : [{ cle, v (nombre ou null), objectif? }], etiquettes : textes sous les barres
  * (vides si trop nombreuses). Le trait fin marque l'objectif de chaque tranche.
  */
-export const Barres = memo(function Barres({ valeurs, hauteur = 110, etiquettes, couleur }) {
+export const Barres = memo(function Barres({
+  valeurs,
+  hauteur = 110,
+  etiquettes,
+  couleur,
+  description,
+}) {
+  const t = useT();
   const max = Math.max(
     1,
     ...valeurs.map((x) => Number(x.v) || 0),
@@ -16,7 +65,15 @@ export const Barres = memo(function Barres({ valeurs, hauteur = 110, etiquettes,
   );
   const fines = valeurs.length > 14;
   return (
-    <View>
+    <View
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={libelleSerie(
+        t,
+        valeurs.map((x) => (x.v ? Number(x.v) : null)),
+        description
+      )}
+    >
       <View style={[s.zone, { height: hauteur }]}>
         {valeurs.map((x) => {
           const h = x.v ? Math.max(2, (Number(x.v) / max) * hauteur) : 0;
@@ -54,10 +111,16 @@ export const Barres = memo(function Barres({ valeurs, hauteur = 110, etiquettes,
  * Courbe simple : points (nombres ou null = pas de donnée) reliés par des segments fins, de gauche à droite.
  * secondaire : deuxième série (pesées brutes) en points discrets.
  */
-export const Courbe = memo(function Courbe({ points, secondaire, hauteur = 110 }) {
+export const Courbe = memo(function Courbe({ points, secondaire, hauteur = 110, description }) {
+  const t = useT();
   const [largeur, setLargeur] = useState(0);
   const tous = [...points, ...(secondaire || [])].filter((v) => Number.isFinite(v));
-  if (!tous.length) return <View style={{ height: hauteur }} />;
+  const a11y = {
+    accessible: true,
+    accessibilityRole: 'image',
+    accessibilityLabel: libelleSerie(t, points, description),
+  };
+  if (!tous.length) return <View style={{ height: hauteur }} {...a11y} />;
   let min = Math.min(...tous);
   let max = Math.max(...tous);
   if (max - min < 1) {
@@ -86,7 +149,11 @@ export const Courbe = memo(function Courbe({ points, secondaire, hauteur = 110 }
     });
   }
   return (
-    <View style={{ height: hauteur }} onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}>
+    <View
+      style={{ height: hauteur }}
+      onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}
+      {...a11y}
+    >
       {largeur > 0 ? (
         <>
           {(secondaire || []).map((v, i) =>

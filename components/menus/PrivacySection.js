@@ -1,6 +1,7 @@
-// Réglages : partage de la semaine avec les proches, mesure d'usage anonyme.
-import React, { useCallback, useEffect, useState } from 'react';
-import { Linking, Text, TouchableOpacity, View } from 'react-native';
+// Réglages : partage de la semaine avec les proches, mesure d'usage anonyme, export de mes données.
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, Linking, Share, Text, TouchableOpacity, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SectionTitle } from './ui';
 import { Ligne } from './RemindersSection';
 import { useMenus } from './MenusContext';
@@ -11,6 +12,35 @@ import { T } from './theme';
 import { MARCHE } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { SYNC_KEYS } from '../../lib/menus/sync';
+import { MENUS_KEY, suiviPourCompte } from '../../lib/menus/storage';
+import { personnesPourCompte } from '../../lib/menus/personnes';
+
+/**
+ * Portabilité (RGPD art. 20) : les données sauvegardées sur le compte (clés SYNC_KEYS), lues sur
+ * l'appareil, sans les photos (fichiers du téléphone). Une clé illisible est sautée. Ne lève jamais.
+ */
+export async function donneesExportables(now = new Date()) {
+  const donnees = {};
+  for (const k of SYNC_KEYS) {
+    try {
+      const raw = await AsyncStorage.getItem(MENUS_KEY[k]);
+      if (raw === null || raw === undefined || raw === '') continue;
+      const p = JSON.parse(raw);
+      let v =
+        p && typeof p === 'object' && !Array.isArray(p) && Number.isInteger(p.v) && 'data' in p
+          ? p.data
+          : p;
+      if (v === null || v === undefined) continue;
+      if (k === 'suivi') v = suiviPourCompte(v);
+      else if (k === 'personnes') v = personnesPourCompte(v);
+      donnees[k] = v;
+    } catch {
+      // clé illisible : sautée
+    }
+  }
+  return { app: 'Pearl List', format: 1, exportedAt: now.toISOString(), data: donnees };
+}
 
 export default function PrivacySection({ connected }) {
   const t = useT();
@@ -27,6 +57,19 @@ export default function PrivacySection({ connected }) {
     setUsage(on);
     setMenusUsageEnabled(on);
   }, []);
+  const exportEnCours = useRef(false);
+  const exporter = useCallback(async () => {
+    if (exportEnCours.current) return;
+    exportEnCours.current = true;
+    try {
+      const json = JSON.stringify(await donneesExportables(), null, 2);
+      await Share.share({ title: t('settings.exportTitle'), message: json });
+    } catch {
+      Alert.alert(t('settings.exportLabel'), t('settings.exportError'));
+    } finally {
+      exportEnCours.current = false;
+    }
+  }, [t]);
   return (
     <>
       <SectionTitle title={t('settings.privacy')} />
@@ -44,6 +87,16 @@ export default function PrivacySection({ connected }) {
         on={usage}
         onChange={changeUsage}
       />
+      <View style={s.legal}>
+        <TexteEquilibre style={s.legalTxt}>{t('settings.exportHint')}</TexteEquilibre>
+        <TouchableOpacity
+          onPress={exporter}
+          accessibilityRole="button"
+          hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
+        >
+          <Text style={s.legalLink}>{t('settings.exportLabel')}</Text>
+        </TouchableOpacity>
+      </View>
       <View style={s.legal}>
         <TexteEquilibre style={s.legalTxt}>
           {t('settings.privacyNote', {

@@ -6,7 +6,7 @@ import { lireDriveCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
 import { Alert, Platform, AppState } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
-import { livraisonsASuivre } from "../parcours/logique";
+import { livraisonsASuivre, retraitsASuivre } from "../parcours/logique";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KEY_ORDER_HISTORY } from "../../../lib/constants";
 import { MARCHE } from '../../../components/ui/marche';
@@ -48,10 +48,20 @@ export function modifierHistorique(modifier) {
   return r;
 }
 
-export const fmtDate = (iso) => {
+// Date d'une commande dans la langue de l'app (repli : français).
+export const fmtDate = (iso, langue) => {
+  const options = { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' };
+  let lng = langue;
+  if (!lng) {
+    try { lng = require('../../../i18n').default.language; } catch (_) { lng = null; }
+  }
   try {
     const d = new Date(iso);
-    return d.toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    try {
+      return d.toLocaleDateString(lng || 'fr-FR', options);
+    } catch (_) {
+      return d.toLocaleDateString('fr-FR', options);
+    }
   } catch(e) { return iso; }
 };
 
@@ -86,8 +96,9 @@ export function useCommandes(t) {
       const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
       if (raw) {
         const lues = JSON.parse(raw);
-        setOrders(lues);
-        if (Array.isArray(lues) && lues.length > 0) setCommandesChargees(true);
+        const liste = Array.isArray(lues) ? lues.filter(Boolean) : [];
+        setOrders(liste);
+        if (liste.length > 0) setCommandesChargees(true);
       }
     } catch(e) {}
     // Relit les commandes du compte sur le serveur : leur VRAI statut
@@ -115,6 +126,8 @@ export function useCommandes(t) {
   // relance pas une salve d'appels, seul le cycle de 30 s interroge l'API.
   const ordersRef = React.useRef(orders);
   ordersRef.current = orders;
+  const statutsMarketplaceRef = React.useRef(marketplaceStatuses);
+  statutsMarketplaceRef.current = marketplaceStatuses;
   const aDesCommandes = orders.length > 0;
   // Sondage suspendu quand l'app passe en arrière-plan ou que l'écran perd le
   // focus ; repris (avec un appel immédiat) au retour.
@@ -161,37 +174,62 @@ export function useCommandes(t) {
     return () => { mounted = false; };
   }, [aDesCommandes, sondageActif]);
 
+  // Retraits en cours : statut serveur (prête, terminée…) relu toutes les 60 s
+  // pendant que l'écran est visible, comme les livraisons.
+  React.useEffect(() => {
+    if (!aDesCommandes || !sondageActif) return undefined;
+    let mounted = true;
+    const sonder = async () => {
+      if (!retraitsASuivre(ordersRef.current, statutsMarketplaceRef.current).length) return;
+      try {
+        const srv = await getMarketplaceOrdersCompte();
+        if (mounted && srv && srv.statuts) setMarketplaceStatuses(srv.statuts);
+      } catch (_) {}
+    };
+    const iv = setInterval(sonder, 60000);
+    return () => { mounted = false; clearInterval(iv); };
+  }, [aDesCommandes, sondageActif]);
+
   // Suivi LIVE (type Uber Eats) : quand le modal détail est ouvert sur une
   // livraison EN COURS, on rafraîchit la position du livreur toutes les 5 s
   // (carte + ETA fluides). S'arrête à la livraison/annulation ou à la fermeture.
+  // Une seule requête à la fois : le relevé suivant n'est armé qu'après la
+  // réponse, et rien ne tourne quand l'app est en arrière-plan.
   React.useEffect(() => {
-    if (!detailOrder || detailOrder.mode !== 'delivery') return;
-    let mounted = true, stopped = false;
+    if (!detailOrder || detailOrder.mode !== 'delivery' || !appActive) return;
+    let mounted = true, stopped = false, minuteur = null;
     const tick = async () => {
-      if (stopped) return;
+      if (stopped || !mounted) return;
       try {
         const status = await getDeliveryStatus(detailOrder.id);
-        if (!mounted || !status || !status.status) return;
-        setDeliveryStatuses(prev => ({ ...prev, [detailOrder.id]: status }));
-        const s2 = String(status.status).toLowerCase();
-        if (s2 === 'delivered' || s2 === 'cancelled') stopped = true;
+        if (mounted && status && status.status) {
+          setDeliveryStatuses(prev => ({ ...prev, [detailOrder.id]: status }));
+          const s2 = String(status.status).toLowerCase();
+          if (s2 === 'delivered' || s2 === 'cancelled') stopped = true;
+        }
       } catch (e) {}
+      if (mounted && !stopped) minuteur = setTimeout(tick, 5000);
     };
     tick();
-    const iv = setInterval(tick, 5000);
-    return () => { mounted = false; clearInterval(iv); };
-  }, [detailOrder]);
+    return () => { mounted = false; if (minuteur) clearTimeout(minuteur); };
+  }, [detailOrder, appActive]);
 
   // Pourboire APRÈS livraison (type Uber Eats) : débite la carte enregistrée et
   // crédite le livreur, puis rafraîchit le suivi (reçu à jour).
   const [tipLoading, setTipLoading] = React.useState(false);
+  // Clé d'idempotence par intention (commande + montant) : créée au premier
+  // appui et réutilisée tant que le résultat n'est pas connu (délai, réseau
+  // coupé), donc un nouvel appui ne peut pas débiter deux fois. Oubliée
+  // seulement après une réponse claire du serveur (succès ou refus).
+  const clesPourboire = React.useRef({});
   const submitPostTip = React.useCallback(async (orderId, amount) => {
     setTipLoading(true);
+    const intention = `${orderId}-${amount}`;
+    if (!clesPourboire.current[intention]) clesPourboire.current[intention] = `tip-${intention}-${Date.now()}`;
+    const idemKey = clesPourboire.current[intention];
     try {
-      // Clé d'idempotence stable pour CETTE action (générée une fois) → un retry
-      // réseau réutilise le même corps → pas de double débit côté serveur.
-      const idemKey = `tip-${orderId}-${amount}-${Date.now()}`;
       const res = await addDeliveryTip(orderId, amount, idemKey);
+      delete clesPourboire.current[intention];
       if (res && res.status === 'success') {
         const s = await getDeliveryStatus(orderId);
         if (s && s.status) setDeliveryStatuses(prev => ({ ...prev, [orderId]: s }));
@@ -200,6 +238,9 @@ export function useCommandes(t) {
         Alert.alert(t('cart.tip', 'Pourboire'), (res && res.message) || t('cart.tipFailed', 'Échec du pourboire.'));
       }
     } catch (e) {
+      // Refus clair (4xx) : rien n'a été débité, la clé est oubliée. Délai,
+      // réseau ou erreur serveur (5xx) : issue inconnue, la clé est gardée.
+      if (e && e.status >= 400 && e.status < 500) delete clesPourboire.current[intention];
       Alert.alert(t('cart.tip', 'Pourboire'), t('cart.tipFailed', 'Échec du pourboire.'));
     } finally { setTipLoading(false); }
   }, [t]);

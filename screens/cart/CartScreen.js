@@ -1783,7 +1783,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
             ) : integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
           {vue === 'panier' ? (
-          <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn}>
+          <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn} accessibilityRole="button" accessibilityLabel={t('cart.clearCart')}>
             <Ionicons name="trash-outline" size={19} color={THEME.danger} />
           </TouchableOpacity>
           ) : null}

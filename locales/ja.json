@@ -51,7 +51,7 @@
     "sharedWithMe": "共有されたリスト",
     "shareTitle": "リストを共有",
     "shareHint": "相手のメールアドレスまたはユーザー名。相手に承認リクエストが届きます。",
-    "sharePlaceholder": "メールまたはユーザー名",
+    "sharePlaceholder": "@ユーザー名またはメール",
     "sendRequest": "リクエストを送信",
     "renameListTitle": "リスト名を変更",
     "shareSentTitle": "リクエストを送信しました",
@@ -117,7 +117,19 @@
     "supprimes_other": "{{count}} 点を削除しました",
     "sectionAchetes": "購入済み",
     "comparerSelection": "選択した品を比較",
-    "selectionAide": "品目をタップして選択"
+    "selectionAide": "品目をタップして選択",
+    "revokeConfirmTitle": "アクセスを解除しますか？",
+    "revokeConfirmMsg": "{{name}} さんはリストを見られなくなります。",
+    "synchro_attente": "別の端末で変更されました。再試行中",
+    "nonEnregistre": "リストを端末に保存できませんでした。空き容量を確認してください。",
+    "toutCocheFait": "チェックした品目: {{count}}",
+    "toutDecocheFait": "チェックを外した品目: {{count}}",
+    "deleteListConfirmCount": "このリストの品目数: {{count}}。リストと内容は削除されます。",
+    "erreurEnregistrement": "端末に変更を保存できませんでした。もう一度お試しください。",
+    "listeSupprimee": "リストを削除しました: {{nom}}",
+    "achetesVoirTout": "すべて表示 ({{count}})",
+    "achetesVoirMoins": "表示を減らす",
+    "viderAchetes": "購入済みを削除"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -256,7 +268,12 @@
     "reessayer": "再試行",
     "back": "戻る",
     "close": "閉じる",
-    "serveurIllisible": "サーバーが正しく応答していません（HTTP {{status}}）。もう一度お試しください。"
+    "serveurIllisible": "サーバーが正しく応答していません（HTTP {{status}}）。もう一度お試しください。",
+    "erreurDelai": "サーバーの応答に時間がかかっています。接続を確認してもう一度お試しください。",
+    "erreurReseau": "接続できません。ネットワークを確認してもう一度お試しください。",
+    "contacterSupport": "サポートに連絡",
+    "rapportErreurSujet": "Pearl List の不具合",
+    "rapportErreurCorps": "問題が起きる直前に何をしていたか教えてください："
   },
   "favorites": {
     "noFavorites": "まだお気に入りの店舗はありません",
@@ -453,7 +470,11 @@
     "groupeAchats": "購入履歴",
     "groupePlus": "その他",
     "enregistrementErreurReseau": "プロフィールを保存できませんでした：接続できません。入力内容は保持されています。ネットワークを確認して、もう一度お試しください。",
-    "enregistrementErreurServeur": "サーバーでプロフィールを保存できませんでした。入力内容は保持されています。しばらくしてからもう一度お試しください。"
+    "enregistrementErreurServeur": "サーバーでプロフィールを保存できませんでした。入力内容は保持されています。しばらくしてからもう一度お試しください。",
+    "deleteAccountFinalTitle": "最終確認",
+    "deleteAccountFinal": "Pearl Streets のアカウントは、ここ、Marketplace アプリ、ウェブサイトのすべてで削除されます。本当に続けますか？",
+    "deleteAccountFinalAction": "はい、アカウントを削除します",
+    "olderOrdersOnAccount": "ここには最新の{{count}}件の注文のみ表示されます。それ以前の注文はアカウントで確認できます。"
   },
   "auth": {
     "login": "ログイン",
@@ -617,7 +638,12 @@
     "cguEt": "と",
     "cguLienConfidentialite": "プライバシーポリシー",
     "cguErreur": "アカウントを作成するには、利用規約とプライバシーポリシーに同意してください。",
-    "signupTimeoutRetry": "サーバーの応答に時間がかかっています。アカウントは作成済みの可能性があります。ログインをお試しいただくか、しばらくしてから再度お試しください。"
+    "signupTimeoutRetry": "サーバーの応答に時間がかかっています。アカウントは作成済みの可能性があります。ログインをお試しいただくか、しばらくしてから再度お試しください。",
+    "hidePassword": "パスワードを隠す",
+    "errorPasswordChars": "使用できない文字: {{chars}}。使用できる記号: @ $ ! % * ? &",
+    "errorDobFuture": "生年月日に未来の日付は指定できません。",
+    "errorDobTooYoung": "アカウントを作成するには{{age}}歳以上である必要があります。",
+    "errorSignupGeneric": "アカウントを作成できませんでした。しばらくしてからもう一度お試しください。"
   },
   "cart": {
     "today": "今日",
@@ -760,7 +786,17 @@
     "walletToPay": "お支払い額",
     "walletToPayFrom": "お支払い額（目安）",
     "walletCoversAll": "残高で全額まかなえます。カードへの請求はありません。",
-    "walletMinOrder": "残高は{{amount}}以上のご注文で使えます"
+    "walletMinOrder": "残高は{{amount}}以上のご注文で使えます",
+    "echecCarteRefusee": "銀行がカードを拒否しました。別のカードをお試しください。",
+    "echecFondsInsuffisants": "このカードの残高が不足しています。別のカードをお試しください。",
+    "echecCarteExpiree": "このカードは有効期限切れです。別のカードを選んでください。",
+    "echecCvc": "セキュリティコードが正しくありません。確認してもう一度お試しください。",
+    "echec3ds": "銀行での認証が完了しませんでした。もう一度お試しください。",
+    "echecReseau": "接続がありません。ネットワークを確認してもう一度お試しください。",
+    "paiementAVerifier": "支払いを確認できませんでした。もう一度お試しになる前に注文履歴をご確認ください。",
+    "paiementDejaPaye": "支払い済み：{{boutiques}}。",
+    "paiementResteAPayer": "未払い：{{boutiques}}。今すぐ支払うをタップしてもう一度お試しください。",
+    "cartesIndisponibles": "保存したカードを読み込めませんでした。接続を確認してください。"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",
@@ -1410,7 +1446,8 @@
       "addAdult": "大人を追加",
       "addChild": "子どもを追加",
       "clear": "すべて消去",
-      "disclaimer": "目安の推定であり、医療上の助言ではありません。"
+      "disclaimer": "目安の推定であり、医療上の助言ではありません。",
+      "goalLowBmi": "BMIが18.5未満です。減量はおすすめできないため、体重を維持する量で計算しています。医師に相談してください。"
     },
     "meals": {
       "all": "すべての食事",
@@ -1532,7 +1569,11 @@
       "blocData": "データとプライバシー",
       "rubriqueProches": "家族と共有",
       "rubriqueCompte": "アカウントと同期",
-      "rubriqueDanger": "危険な操作"
+      "rubriqueDanger": "危険な操作",
+      "exportLabel": "データをエクスポート",
+      "exportHint": "献立、レシピ、リスト、トレーニング、記録をJSONファイルで書き出します。写真は含まれません。保存や共有ができます。",
+      "exportTitle": "Pearl List のデータ",
+      "exportError": "エクスポートを準備できませんでした。しばらくしてからもう一度お試しください。"
     },
     "swap": {
       "title": "この料理を変更する",
@@ -1710,7 +1751,8 @@
         "baguette": "バゲット"
       },
       "more": "その他の操作",
-      "noSteps": "このレシピの手順はまだありません。"
+      "noSteps": "このレシピの手順はまだありません。",
+      "alcoholNotice": "このレシピにはアルコールが含まれています。過度の飲酒は健康を損ないます。適量を守りましょう。"
     },
     "course": {
       "plat": "メイン",
@@ -1820,7 +1862,9 @@
       },
       "pasAPas": {
         "repris": "ステップ{{n}}から再開"
-      }
+      },
+      "alarmOff": "バックグラウンドのアラームはオフです。アプリを閉じるとタイマーは鳴りません。",
+      "alarmSettings": "設定"
     },
     "shop": {
       "title": "買い物リスト",
@@ -3855,7 +3899,12 @@
       "mp_undoCmd_duree": "セッションを{{n}}分に設定しました",
       "mp_undoCmd_materiel": "今日のセッションをこの器具に合わせました",
       "mp_undoCmd_sans": "今週は休ませる筋肉",
-      "mp_undoCmd_plus": "優先する筋肉を追加しました"
+      "mp_undoCmd_plus": "優先する筋肉を追加しました",
+      "avertissementSante": "これらのプログラムは一般的なアドバイスであり、医学的な助言ではありません。持病やけががある場合や妊娠中の場合は、始める前に医師に相談してください。痛みを感じたら中止してください。",
+      "reposNotifTitre": "休憩の終わりを通知しますか？",
+      "reposNotifTexte": "画面がロックされていても、休憩が終わると通知でお知らせします。スマートフォンが許可を求めます。",
+      "reposNotifOui": "許可する",
+      "reposNotifPlusTard": "後で"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -4153,7 +4202,7 @@
       "sansPhoto": "写真なし",
       "prendrePhoto": "撮影",
       "choisirPhoto": "選択",
-      "photoAide": "今日の写真はこの端末に保存されます。長押しで削除できます。",
+      "photoAide": "今日の写真はこの端末に保存されます。アカウントにはバックアップされません。長押しで削除できます。",
       "photoRefuseeTitre": "アクセスが拒否されました",
       "photoRefusee": "スマートフォンの設定でアクセスを許可してください。",
       "photoErreurTitre": "写真を保存できませんでした",
@@ -4207,7 +4256,12 @@
       "sommeilVide": "この期間に記録された睡眠はありません。",
       "noterNuit": "睡眠を記録",
       "kcalVide": "この期間に記録された食事はありません。",
-      "noterRepas": "食事を記録する"
+      "noterRepas": "食事を記録する",
+      "grapheResume": "{{n}}件の値、{{min}}から{{max}}。最新の値は{{dernier}}。",
+      "graphe_hausse": "上昇傾向。",
+      "graphe_baisse": "下降傾向。",
+      "graphe_stable": "横ばい。",
+      "grapheVide": "まだデータがありません。"
     },
     "demander": {
       "titre": "質問する",
@@ -4785,6 +4839,12 @@
       "a11y": "{{name}}：作るか買うか",
       "fait": "手作り",
       "ligne": "手作り：{{name}}"
+    },
+    "stepper": {
+      "less": "減らす",
+      "more": "増やす",
+      "lessOf": "減らす、{{label}}",
+      "moreOf": "増やす、{{label}}"
     }
   },
   "counts": {
@@ -5158,8 +5218,8 @@
   },
   "sante": {
     "titre": "ヘルスデータ連携",
-    "hintApple": "Appleヘルスケアと連携すると、歩数、睡眠、体重と体脂肪率（体重計）、ウォッチのカロリー、安静時心拍数、ワークアウト、距離、飲んだ水の量を自動で取り込みます。データはお使いのスマートフォンに保存されます。",
-    "hintAndroid": "Health Connectと連携すると、歩数、睡眠、体重と体脂肪率（体重計）、ウォッチのカロリー、安静時心拍数、ワークアウト、距離、飲んだ水の量を自動で取り込みます。データはお使いのスマートフォンに保存されます。",
+    "hintApple": "Appleヘルスケアと連携すると、歩数、睡眠、体重と体脂肪率（体重計）、ウォッチのカロリー、安静時心拍数、ワークアウト、距離、飲んだ水の量を自動で取り込みます。データは記録のために使われます。ログインしている場合、記録はPearl Streetsのアカウントにバックアップされます。データが販売されることはありません。",
+    "hintAndroid": "Health Connectと連携すると、歩数、睡眠、体重と体脂肪率（体重計）、ウォッチのカロリー、安静時心拍数、ワークアウト、距離、飲んだ水の量を自動で取り込みます。データは記録のために使われます。ログインしている場合、記録はPearl Streetsのアカウントにバックアップされます。データが販売されることはありません。",
     "connecterApple": "Apple ヘルスケアと連携",
     "connecterAndroid": "Health Connect と連携",
     "connecte": "連携済み。歩数、睡眠、体重、体脂肪率、カロリー、安静時心拍数、ワークアウト、距離、水分が「今日」に取り込まれます。",
@@ -5170,7 +5230,10 @@
     "partageApple": "ウォッチや体重計のアプリで、Appleヘルスケアへの共有をオンにしてください。",
     "partageAndroid": "ウォッチや体重計のアプリで、Health Connectへの共有をオンにしてください。",
     "compatibleApple": "対応：Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava。",
-    "compatibleAndroid": "対応：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。"
+    "compatibleAndroid": "対応：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。",
+    "aucuneDonneeApple": "データを読み取れませんでした。設定 > ヘルスケア > Pearl List を確認してください。",
+    "aucuneDonneeAndroid": "データを読み取れませんでした。Health Connect で Pearl List の権限を確認してください。",
+    "ouvrirReglages": "設定を開く"
   },
   "suivi": {
     "peseeSante": "連携したヘルスデータから体重を取り込みました"
@@ -5217,5 +5280,10 @@
   },
   "demander": {
     "mentionIa": "AIが生成した回答です。ご確認ください"
+  },
+  "partageEntrant": {
+    "choixTitre": "レシピとして追加しますか、それとも買い物リストとして追加しますか?",
+    "choixRecette": "レシピ",
+    "choixListe": "買い物リスト"
   }
 }

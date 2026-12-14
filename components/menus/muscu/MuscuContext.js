@@ -82,6 +82,29 @@ import { DEFAULT_WEEKDAYS } from '../../../lib/menus/muscuSetup';
 
 const Ctx = createContext(null);
 
+// Au delà de 3 h entre le début et la fin, la séance a sans doute été laissée ouverte.
+export const SEANCE_OUBLIEE_MS = 3 * 3600 * 1000;
+// Temps compté par série faite, en plus de son repos.
+const SERIE_MS = 45 * 1000;
+
+/**
+ * Heure de fin enregistrée d'une séance. Une séance oubliée ouverte (plus de 3 h) n'est pas comptée en
+ * horloge murale : sa durée est estimée à partir des séries faites (45 s plus le repos de l'exercice par
+ * série), au moins 1 min et au plus 3 h. Sinon : `now`.
+ */
+export function finSeanceBornee(cur, now) {
+  const debut = Number(cur && cur.startedAt);
+  if (!Number.isFinite(debut) || !Number.isFinite(now) || now - debut <= SEANCE_OUBLIEE_MS)
+    return now;
+  let estime = 0;
+  for (const x of Array.isArray(cur.exercises) ? cur.exercises : []) {
+    const repos = Number(x && x.rest) > 0 ? Number(x.rest) * 1000 : 90 * 1000;
+    for (const st of Array.isArray(x && x.sets) ? x.sets : [])
+      if (st && st.done && st.reps > 0) estime += SERIE_MS + repos;
+  }
+  return debut + Math.min(SEANCE_OUBLIEE_MS, Math.max(60 * 1000, estime));
+}
+
 /**
  * personneId : autre personne suivie du foyer (null = personne principale, clés d'avant). membre : sa fiche du
  * foyer (reprise à la première ouverture). lecture : sans abonnement, rien ne s'écrit ni ne change.
@@ -837,7 +860,7 @@ export function MuscuProvider({
     if (!cur || lecRef.current) return null;
     const session = cleanSession({
       ...cur,
-      endedAt: Date.now(),
+      endedAt: finSeanceBornee(cur, Date.now()),
       exercises: cur.exercises
         .map((x) => ({ ...x, sets: x.sets.filter((s) => s.done && s.reps > 0) }))
         .filter((x) => x.sets.length),

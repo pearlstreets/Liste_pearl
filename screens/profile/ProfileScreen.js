@@ -409,6 +409,19 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   };
 
   // --- Suppression du compte (obligatoire App Store 5.1.1(v)) ---
+  // Seconde confirmation : le compte est partagé avec l'app et le site Marketplace, jamais supprimé en deux touchers.
+  const confirmerSuppression = () => {
+    if (deletingAccountRef.current) return;
+    Alert.alert(
+      t('profile.deleteAccountFinalTitle', 'Dernière confirmation'),
+      t('profile.deleteAccountFinal', "Votre compte Pearl Streets sera supprimé ici, sur l'app Marketplace et sur le site. Voulez-vous vraiment continuer ?"),
+      [
+        { text: t('profile.cancel', 'Annuler'), style: 'cancel' },
+        { text: t('profile.deleteAccountFinalAction', 'Oui, supprimer mon compte'), style: 'destructive', onPress: executerSuppression },
+      ]
+    );
+  };
+
   const supprimerCompte = () => {
     if (deletingAccountRef.current) return;
     Alert.alert(
@@ -416,35 +429,37 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       t('profile.deleteAccountConfirm', "Attention : votre compte est un compte Pearl Streets partagé. Le supprimer ici le supprime aussi sur l'app et le site Marketplace Pearl Streets (commandes, favoris, fidélité). Vos données sont conservées le temps requis par la loi puis effacées. Vous pouvez restaurer votre compte pendant 30 jours ; ensuite, la suppression est définitive."),
       [
         { text: t('profile.cancel', 'Annuler'), style: 'cancel' },
-        { text: t('profile.deleteAccountAction', 'Supprimer'), style: 'destructive', onPress: async () => {
-          if (deletingAccountRef.current) return;
-          deletingAccountRef.current = true;
-          setDeletingAccount(true);
-          let res;
-          try { res = await apiDeleteAccount(); } catch (e) { res = { success: false }; }
-          deletingAccountRef.current = false;
-          if (vivant.current) setDeletingAccount(false);
-          if (!res || !res.success) {
-            Alert.alert(
-              t('profile.deleteAccountErrTitle', 'Suppression impossible'),
-              t('profile.deleteAccountErr', 'La suppression du compte a échoué. Vérifiez votre connexion et réessayez.')
-            );
-            return;
-          }
-          // Effacer toutes les données locales (comme à la déconnexion)
-          try {
-            await clearLocalUserData();
-            DeviceEventEmitter.emit('USER_DATA_CLEARED');
-            DeviceEventEmitter.emit('CART_COUNT_CHANGED');
-          } catch (e) {}
-          Alert.alert(
-            t('profile.deleteAccountDoneTitle', 'Compte supprimé'),
-            t('profile.deleteAccountDone', 'Votre compte a bien été supprimé.')
-          );
-          if (onLogout) onLogout();
-        } },
+        { text: t('profile.deleteAccountAction', 'Supprimer'), style: 'destructive', onPress: confirmerSuppression },
       ]
     );
+  };
+
+  const executerSuppression = async () => {
+    if (deletingAccountRef.current) return;
+    deletingAccountRef.current = true;
+    setDeletingAccount(true);
+    let res;
+    try { res = await apiDeleteAccount(); } catch (e) { res = { success: false }; }
+    deletingAccountRef.current = false;
+    if (vivant.current) setDeletingAccount(false);
+    if (!res || !res.success) {
+      Alert.alert(
+        t('profile.deleteAccountErrTitle', 'Suppression impossible'),
+        t('profile.deleteAccountErr', 'La suppression du compte a échoué. Vérifiez votre connexion et réessayez.')
+      );
+      return;
+    }
+    // Effacer toutes les données locales (comme à la déconnexion)
+    try {
+      await clearLocalUserData();
+      DeviceEventEmitter.emit('USER_DATA_CLEARED');
+      DeviceEventEmitter.emit('CART_COUNT_CHANGED');
+    } catch (e) {}
+    Alert.alert(
+      t('profile.deleteAccountDoneTitle', 'Compte supprimé'),
+      t('profile.deleteAccountDone', 'Votre compte a bien été supprimé.')
+    );
+    if (onLogout) onLogout();
   };
 
   const defaultAddress = adresseParDefaut(addresses);

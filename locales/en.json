@@ -51,7 +51,7 @@
     "sharedWithMe": "Shared with me",
     "shareTitle": "Share my list",
     "shareHint": "The person's email or username. They'll receive a request to accept.",
-    "sharePlaceholder": "email or username",
+    "sharePlaceholder": "@username or email",
     "sendRequest": "Send request",
     "renameListTitle": "Rename list",
     "shareSentTitle": "Request sent",
@@ -117,7 +117,19 @@
     "supprimes_other": "{{count}} items deleted",
     "sectionAchetes": "Bought",
     "comparerSelection": "Compare selection",
-    "selectionAide": "Tap items to select"
+    "selectionAide": "Tap items to select",
+    "revokeConfirmTitle": "Remove access?",
+    "revokeConfirmMsg": "{{name}} will no longer see your list.",
+    "synchro_attente": "Changed on another device, retrying",
+    "nonEnregistre": "The list could not be saved on this device. Check your free space.",
+    "toutCocheFait": "Items checked: {{count}}",
+    "toutDecocheFait": "Items unchecked: {{count}}",
+    "deleteListConfirmCount": "Items in this list: {{count}}. The list and its content will be deleted.",
+    "erreurEnregistrement": "This device could not save the change. Please try again.",
+    "listeSupprimee": "List deleted: {{nom}}",
+    "achetesVoirTout": "See all ({{count}})",
+    "achetesVoirMoins": "See less",
+    "viderAchetes": "Remove bought items"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -256,7 +268,12 @@
     "reessayer": "Try again",
     "back": "Back",
     "close": "Close",
-    "serveurIllisible": "The server is not responding correctly (HTTP {{status}}). Please try again."
+    "serveurIllisible": "The server is not responding correctly (HTTP {{status}}). Please try again.",
+    "erreurDelai": "The server is taking too long to respond. Check your connection and try again.",
+    "erreurReseau": "Unable to connect. Check your network and try again.",
+    "contacterSupport": "Contact support",
+    "rapportErreurSujet": "Problem in Pearl List",
+    "rapportErreurCorps": "Describe what you were doing just before the problem:"
   },
   "favorites": {
     "noFavorites": "No favorite shops",
@@ -453,7 +470,11 @@
     "groupeAchats": "My purchases",
     "groupePlus": "More",
     "enregistrementErreurReseau": "Profile not saved: no connection. Your changes are kept; check your network and try again.",
-    "enregistrementErreurServeur": "The server couldn't save your profile. Your changes are kept; please try again in a moment."
+    "enregistrementErreurServeur": "The server couldn't save your profile. Your changes are kept; please try again in a moment.",
+    "deleteAccountFinalTitle": "Final confirmation",
+    "deleteAccountFinal": "Your Pearl Streets account will be deleted here, in the Marketplace app and on the website. Do you really want to continue?",
+    "deleteAccountFinalAction": "Yes, delete my account",
+    "olderOrdersOnAccount": "Only your last {{count}} orders are shown here. Older orders are still available on your account."
   },
   "auth": {
     "login": "Login",
@@ -617,7 +638,12 @@
     "cguEt": " and the ",
     "cguLienConfidentialite": "Privacy Policy",
     "cguErreur": "To create your account, please accept the Terms of Use and the Privacy Policy.",
-    "signupTimeoutRetry": "The server is taking a while to respond. Your account may have been created: try logging in, or try again in a moment."
+    "signupTimeoutRetry": "The server is taking a while to respond. Your account may have been created: try logging in, or try again in a moment.",
+    "hidePassword": "Hide password",
+    "errorPasswordChars": "Characters not allowed: {{chars}}. Allowed special characters: @ $ ! % * ? &",
+    "errorDobFuture": "Date of birth cannot be in the future.",
+    "errorDobTooYoung": "You must be at least {{age}} years old to create an account.",
+    "errorSignupGeneric": "Could not create the account. Please try again in a moment."
   },
   "cart": {
     "today": "Today",
@@ -760,7 +786,17 @@
     "walletToPay": "To pay",
     "walletToPayFrom": "To pay, from",
     "walletCoversAll": "Your wallet covers everything: your card won't be charged.",
-    "walletMinOrder": "Wallet usable on orders from {{amount}}"
+    "walletMinOrder": "Wallet usable on orders from {{amount}}",
+    "echecCarteRefusee": "Your bank declined the card. Try another card.",
+    "echecFondsInsuffisants": "Insufficient funds on this card. Try another card.",
+    "echecCarteExpiree": "This card has expired. Choose another card.",
+    "echecCvc": "The security code is incorrect. Check it and try again.",
+    "echec3ds": "Verification with your bank did not go through. Please try again.",
+    "echecReseau": "No connection. Check your network and try again.",
+    "paiementAVerifier": "We could not confirm the payment. Open My orders before trying again.",
+    "paiementDejaPaye": "Already paid: {{boutiques}}.",
+    "paiementResteAPayer": "Still to pay: {{boutiques}}. Tap Pay now to try again.",
+    "cartesIndisponibles": "Your saved cards could not be loaded. Check your connection."
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -1410,7 +1446,8 @@
       "addAdult": "Add an adult",
       "addChild": "Add a child",
       "clear": "Clear all",
-      "disclaimer": "Indicative estimate, not medical advice."
+      "disclaimer": "Indicative estimate, not medical advice.",
+      "goalLowBmi": "Your BMI is under 18.5. Losing weight is not advised, so your needs are set to maintain your weight. Talk to a doctor about it."
     },
     "meals": {
       "all": "All meals",
@@ -1532,7 +1569,11 @@
       "blocData": "Data and privacy",
       "rubriqueProches": "Family and sharing",
       "rubriqueCompte": "Account and sync",
-      "rubriqueDanger": "Danger zone"
+      "rubriqueDanger": "Danger zone",
+      "exportLabel": "Export my data",
+      "exportHint": "Your menus, recipes, lists, workouts and tracking in a JSON file, without photos. You can save or share it.",
+      "exportTitle": "My Pearl List data",
+      "exportError": "The export could not be prepared. Please try again in a moment."
     },
     "swap": {
       "title": "Change this dish",
@@ -1712,7 +1753,8 @@
         "baguette": "Baguettes"
       },
       "more": "More actions",
-      "noSteps": "The steps for this recipe aren't available yet."
+      "noSteps": "The steps for this recipe aren't available yet.",
+      "alcoholNotice": "This recipe contains alcohol. Alcohol abuse is dangerous for your health. Drink in moderation."
     },
     "course": {
       "plat": "Main course",
@@ -1822,7 +1864,9 @@
       },
       "pasAPas": {
         "repris": "Resumed at step {{n}}"
-      }
+      },
+      "alarmOff": "Background alarm is off. Timers will not ring if the app is closed.",
+      "alarmSettings": "Settings"
     },
     "shop": {
       "title": "My shopping",
@@ -3859,7 +3903,12 @@
       "mp_undoCmd_duree": "Session set to {{n}} min",
       "mp_undoCmd_materiel": "Today's session set to this equipment",
       "mp_undoCmd_sans": "Muscles set aside this week",
-      "mp_undoCmd_plus": "Priority muscles added"
+      "mp_undoCmd_plus": "Priority muscles added",
+      "avertissementSante": "These programs are general advice, not medical advice. Ask a doctor before you start if you have a health problem, an injury or are pregnant. Stop if you feel pain.",
+      "reposNotifTitre": "Get notified when your rest ends?",
+      "reposNotifTexte": "A notification tells you when your rest is over, even when the screen is locked. Your phone will ask for permission.",
+      "reposNotifOui": "Allow",
+      "reposNotifPlusTard": "Later"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -4157,7 +4206,7 @@
       "sansPhoto": "No photo",
       "prendrePhoto": "Take",
       "choisirPhoto": "Choose",
-      "photoAide": "Today's photo is saved on this device. Long press to remove it.",
+      "photoAide": "Today's photo is saved on this device. It is not backed up to your account. Long press to remove it.",
       "photoRefuseeTitre": "Access denied",
       "photoRefusee": "Allow access in your phone settings.",
       "photoErreurTitre": "Photo not saved",
@@ -4211,7 +4260,12 @@
       "sommeilVide": "No night logged for this period.",
       "noterNuit": "Log my night",
       "kcalVide": "No meals logged for this period.",
-      "noterRepas": "Log a meal"
+      "noterRepas": "Log a meal",
+      "grapheResume": "{{n}} values, from {{min}} to {{max}}. Latest value {{dernier}}.",
+      "graphe_hausse": "Going up.",
+      "graphe_baisse": "Going down.",
+      "graphe_stable": "Stable.",
+      "grapheVide": "No data yet."
     },
     "demander": {
       "titre": "Ask",
@@ -4789,6 +4843,12 @@
       "a11y": "{{name}}: make it or buy it",
       "fait": "homemade",
       "ligne": "Homemade: {{name}}"
+    },
+    "stepper": {
+      "less": "Decrease",
+      "more": "Increase",
+      "lessOf": "Decrease, {{label}}",
+      "moreOf": "Increase, {{label}}"
     }
   },
   "counts": {
@@ -5162,8 +5222,8 @@
   },
   "sante": {
     "titre": "Connected health",
-    "hintApple": "Link Apple Health to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. This data stays on your phone.",
-    "hintAndroid": "Link Health Connect to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. This data stays on your phone.",
+    "hintApple": "Link Apple Health to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. They are used for your tracking. If you are signed in, your tracking is backed up to your Pearl Streets account. This data is never sold.",
+    "hintAndroid": "Link Health Connect to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. They are used for your tracking. If you are signed in, your tracking is backed up to your Pearl Streets account. This data is never sold.",
     "connecterApple": "Connect Apple Health",
     "connecterAndroid": "Connect Health Connect",
     "connecte": "Connected. Your steps, sleep, weight, body fat, calories, resting heart rate, workouts, distance and water are imported into Today.",
@@ -5174,7 +5234,10 @@
     "partageApple": "Turn on sharing to Apple Health in your watch or scale app.",
     "partageAndroid": "Turn on sharing to Health Connect in your watch or scale app.",
     "compatibleApple": "Works with: Apple Watch, Withings, Garmin, Oura, Polar, Whoop, Renpho, Eufy, Xiaomi, Huawei, Strava.",
-    "compatibleAndroid": "Works with: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava."
+    "compatibleAndroid": "Works with: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
+    "aucuneDonneeApple": "No data read. Check Settings > Health > Pearl List.",
+    "aucuneDonneeAndroid": "No data read. Check the Pearl List permissions in Health Connect.",
+    "ouvrirReglages": "Open settings"
   },
   "suivi": {
     "peseeSante": "Weigh-in imported from your connected health data"
@@ -5221,5 +5284,10 @@
   },
   "demander": {
     "mentionIa": "AI-generated answer, please double-check"
+  },
+  "partageEntrant": {
+    "choixTitre": "Add this as a recipe or as a shopping list?",
+    "choixRecette": "Recipe",
+    "choixListe": "Shopping list"
   }
 }

@@ -41,6 +41,9 @@ export default function FirstLaunchLanguage({ onDone }) {
           <TouchableOpacity
             onPress={() => choose(item.code)}
             activeOpacity={0.7}
+            accessibilityRole="radio"
+            accessibilityLabel={item.label}
+            accessibilityState={{ selected: selected === item.code, checked: selected === item.code }}
             style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderRadius: TAILLES.rayonCarte, marginTop: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: selected === item.code ? MARCHE.vert : THEME.border }}
           >
             <Text style={{ fontSize: 22, marginRight: 12 }}>{item.flag}</Text>

@@ -14,7 +14,7 @@ import { LEGAL_URLS } from "../../services/config";
 import { COUNTRIES, findCountry } from "../../lib/countries";
 import { LANGUAGES } from "../../lib/constants";
 import { fetchPhotonSuggestions } from "../../lib/photon";
-import { EMAIL_RE, PASSWORD_RE, PHONE_RE, USERNAME_MIN, normalizeDob } from "./validation";
+import { EMAIL_RE, PASSWORD_RE, PHONE_RE, USERNAME_MIN, normalizeDob, caracteresRefuses, AGE_MIN, ageDepuisDob, cleMessageServeur } from "./validation";
 import { KEY_RESTER_CONNECTE } from "./session";
 import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
@@ -279,11 +279,14 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       if (result && result.success) { await finirConnexion(); return; }
       const statut = result && result.accountStatus;
       const brut = result && result.message;
+      // Message serveur inattendu : jamais affiché brut (anglais), repli traduit.
+      const connu = cleMessageServeur(brut);
       setError(
         statut === 'suspended' ? t('auth.errorAccountSuspended', 'Ce compte est suspendu.')
           : statut === 'banned' ? t('auth.errorAccountBanned', 'Ce compte est banni.')
-          : !brut || brut === 'Invalid credentials' ? t('auth.errorWrongPassword', 'Email ou mot de passe incorrect')
-          : brut
+          : !brut ? t('auth.errorWrongPassword', 'Email ou mot de passe incorrect')
+          : connu ? t(connu[0], connu[1])
+          : t('auth.errorRetry', 'Erreur, veuillez réessayer')
       );
     } catch (e) {
       setError(t('auth.errorNetwork', 'Connexion au serveur impossible. Vérifiez votre connexion et réessayez.'));
@@ -299,7 +302,12 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     const fe = {};
     if (!EMAIL_RE.test((email || '').trim())) fe.email = t('auth.errorInvalidEmail', 'Adresse e-mail invalide');
     if (!PASSWORD_RE.test((password || '').trim())) {
-      fe.password = t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).');
+      // Règle identique au serveur : si des caractères spéciaux non acceptés
+      // sont présents (# - _ . etc.), on le dit clairement.
+      const refuses = caracteresRefuses((password || '').trim());
+      fe.password = refuses.length
+        ? t('auth.errorPasswordChars', { chars: refuses.join(' '), defaultValue: 'Caractères non acceptés : {{chars}}. Caractères spéciaux possibles : @ $ ! % * ? &' })
+        : t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).');
     }
     if (!confirmPwd) fe.confirmPwd = t('auth.errorConfirmRequired', 'Confirmez votre mot de passe');
     else if (password !== confirmPwd) fe.confirmPwd = t('auth.errorPwdMismatch', 'Les mots de passe ne correspondent pas');
@@ -326,6 +334,11 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     const dobIso = normalizeDob(dob);
     if (!dob.trim()) fe.dob = t('auth.errorDob', 'Renseignez votre date de naissance');
     else if (!dobIso) fe.dob = t('auth.errorDobFormat', 'Date de naissance invalide (ex : 1990-05-12)');
+    else {
+      const age = ageDepuisDob(dobIso);
+      if (age === null || age < 0) fe.dob = t('auth.errorDobFuture', 'La date de naissance ne peut pas être dans le futur.');
+      else if (age < AGE_MIN) fe.dob = t('auth.errorDobTooYoung', { age: AGE_MIN, defaultValue: 'Vous devez avoir au moins {{age}} ans pour créer un compte.' });
+    }
     if (!PHONE_RE.test((phone || '').trim())) fe.phone = t('auth.errorPhone', 'Numéro de téléphone invalide (5 à 16 chiffres)');
     if (!addrLine.trim() || !addrCity.trim()) fe.address = t('auth.errorAddress', 'Renseignez votre adresse (rue et ville)');
     if (!cguAcceptees) fe.cgu = t('auth.cguErreur', "Pour créer votre compte, acceptez les Conditions d'utilisation et la Politique de confidentialité.");
@@ -376,7 +389,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       const timeoutPromise = new Promise((_, reject) => setTimeout(() => { delaiDepasse = true; reject(new Error('timeout')); }, 20000));
       const result = await Promise.race([apiPromise, timeoutPromise]);
       if (result && result.success) { await finirInscription(); return; }
-      setError((result && result.message) || t('auth.errorEmailExists', "Impossible de créer le compte (email déjà utilisé ?)."));
+      // Message serveur connu -> texte traduit ; inconnu -> message générique traduit (jamais brut).
+      const connu = cleMessageServeur(result && result.message);
+      setError(connu ? t(connu[0], connu[1]) : t('auth.errorSignupGeneric', 'Impossible de créer le compte. Réessayez dans un instant.'));
     } catch (e) {
       if (e && e.message === 'timeout') {
         // Délai dépassé : le serveur a peut-être créé le compte quand même. On tente
@@ -500,7 +515,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
               <Text style={authStyles.fieldLabel}>{t('auth.password')}</Text>
               <View style={authStyles.pwdRow}>
                 <TextInput ref={mdpRef} returnKeyType="go" onSubmitEditing={handleLogin} value={password} onChangeText={setPassword} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!showPwd} textContentType="password" autoComplete="password" importantForAutofill="yes" style={authStyles.pwdInput} />
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
                   <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                 </TouchableOpacity>
               </View>
@@ -548,7 +563,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   <Text style={authStyles.fieldLabel}>{t('auth.password', 'Mot de passe')}</Text>
                   <View style={[authStyles.pwdRow, fieldErr.password && authStyles.fieldInvalid]}>
                     <TextInput ref={inscMdpRef} returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscConfirmRef.current?.focus()} value={password} onChangeText={(v) => { setPassword(v); clearFE('password'); }} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!showPwd} style={authStyles.pwdInput} />
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
                       <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                     </TouchableOpacity>
                   </View>

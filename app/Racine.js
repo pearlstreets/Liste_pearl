@@ -93,25 +93,27 @@ const ouvrirMuscuEnCours = () => {
 // Lien pearl-list://partage (notification touchée dans l'app Pearl Streets) :
 // Ma Liste puis « Demandes de partage », au lancement comme app déjà ouverte.
 const estLienPartage = (url) => typeof url === 'string' && !estUrlPartageEntrant(url) && /^pearl-list:\/\/+partage/i.test(url);
-// Lien d'ouverture de l'app : lu une seule fois ici (pas par la navigation, qui est
-// recréée à chaque changement de mode). Les autres liens pearl-list:// (recette,
-// boutique, commande, séance, liste) passent par services/pushToucher.js.
-try {
-  Linking.getInitialURL().then((u) => {
-    if (estUrlPartageEntrant(u)) return;
-    if (estLienPartage(u)) ouvrirDemandesPartage();
-    else ouvrirLien(analyserLien(u));
-  }).catch(() => {});
-  Linking.addEventListener('url', (e) => { if (estLienPartage(e && e.url)) ouvrirDemandesPartage(); });
-} catch {}
 // Liens universels https://pearlstreets.com/list/... (recette, semaine, invitation) : l'onglet Menus s'ouvre
 // et prend la destination (lib/liensUniversels.js), au lancement comme app déjà ouverte.
 const ouvrirMenusDepuisLien = () => {
   if (navRef.isReady() && lienEnAttente()) navRef.navigate('menus');
 };
+// Un seul aiguillage des liens entrants : le premier analyseur qui reconnaît l'URL la prend.
+// Partage entrant : RecepteurPartage seul. pearl-list://partage : demandes de partage. Lien
+// universel https : Menus. Au lancement seulement, les autres liens pearl-list:// (recette,
+// boutique, commande, séance, liste) passent par services/pushToucher.js ; app ouverte, la
+// navigation (LIENS plus bas) s'en charge.
+const aiguillerUrlEntrante = (u, auLancement) => {
+  if (estUrlPartageEntrant(u)) return;
+  if (estLienPartage(u)) { ouvrirDemandesPartage(); return; }
+  if (recevoirUrl(u)) { ouvrirMenusDepuisLien(); return; }
+  if (auLancement) ouvrirLien(analyserLien(u));
+};
+// Lien d'ouverture de l'app : lu une seule fois ici (pas par la navigation, qui est
+// recréée à chaque changement de mode), un seul abonnement pour l'app ouverte.
 try {
-  Linking.getInitialURL().then((u) => { if (!estUrlPartageEntrant(u) && recevoirUrl(u)) ouvrirMenusDepuisLien(); }).catch(() => {});
-  Linking.addEventListener('url', (e) => { const u = e && e.url; if (!estUrlPartageEntrant(u) && recevoirUrl(u)) ouvrirMenusDepuisLien(); });
+  Linking.getInitialURL().then((u) => aiguillerUrlEntrante(u, true)).catch(() => {});
+  Linking.addEventListener('url', (e) => aiguillerUrlEntrante(e && e.url, false));
 } catch {}
 noterLancement().catch(() => {});
 // Retour de l'app Pearl Streets (pearl-list://connexion-pearlstreets) : au
@@ -189,6 +191,9 @@ const demarrerServicesDifferes = (i18n) => {
 installerJournalErreurs();
 // Écran de chargement levé au plus tard après ce délai, même si une étape du démarrage traîne.
 const DEMARRAGE_MAX_MS = 4000;
+// Session : on attend sa lecture (trousseau lent) au lieu de conclure « non connecté » au bout de
+// DEMARRAGE_MAX_MS, avec ce plafond plus long en cas de blocage.
+const DEMARRAGE_SESSION_MAX_MS = 10000;
 // Thème de la navigation, recalculé à chaque changement de mode (Profil > Apparence).
 const construireNavTheme = () => ({ ...(SOMBRE ? DarkTheme : DefaultTheme), dark: SOMBRE, colors: { ...(SOMBRE ? DarkTheme : DefaultTheme).colors, primary: MARCHE.terra, background: MARCHE.bg, card: MARCHE.card, text: MARCHE.ink, border: MARCHE.border } });
 
@@ -235,15 +240,24 @@ const ouvrirPartageEnAttente = () => {
   } catch {}
 };
 function RecepteurPartage() {
+  const { t } = useTranslation();
   const { hasShareIntent, shareIntent, resetShareIntent } = utiliserPartageEntrant();
   React.useEffect(() => {
     if (!hasShareIntent) return;
     const dest = analyserPartage(shareIntent);
     try { resetShareIntent(); } catch {}
     if (!dest) return;
-    poserPartage(dest);
-    ouvrirPartageEnAttente();
-  }, [hasShareIntent, shareIntent, resetShareIntent]);
+    const ouvrir = (d) => { poserPartage(d); ouvrirPartageEnAttente(); };
+    // Lien + plusieurs lignes : on laisse choisir Recette (le lien) ou Liste (les lignes).
+    if (dest.texteListe) {
+      Alert.alert(t('partageEntrant.choixTitre'), undefined, [
+        { text: t('partageEntrant.choixRecette'), onPress: () => ouvrir(dest) },
+        { text: t('partageEntrant.choixListe'), onPress: () => ouvrir({ type: 'liste', texte: dest.texteListe }) },
+      ]);
+      return;
+    }
+    ouvrir(dest);
+  }, [hasShareIntent, shareIntent, resetShareIntent, t]);
   return null;
 }
 
@@ -406,8 +420,10 @@ export default function App() {
     // l'appareil, EUR). Au-delà de DEMARRAGE_MAX_MS, l'écran de chargement est levé quoi qu'il arrive.
     const delai = setTimeout(() => {
       setNeedLangChoice((avant) => (avant === null ? false : avant));
-      setIsAuth((avant) => (avant === null ? false : avant));
     }, DEMARRAGE_MAX_MS);
+    const delaiSession = setTimeout(() => {
+      setIsAuth((avant) => (avant === null ? false : avant));
+    }, DEMARRAGE_SESSION_MAX_MS);
     (async () => {
       // Lectures indépendantes lancées ensemble (avant : 5 attentes en série).
       // La session reste lue APRÈS sa purge éventuelle ; la synchro des menus
@@ -441,8 +457,9 @@ export default function App() {
       // Session expirée pendant ce chargement (sync des menus lancée plus haut) : reste déconnecté.
       setIsAuth((avant) => (avant === true ? true : !!raw && !sessionExpiree.current));
       clearTimeout(delai);
+      clearTimeout(delaiSession);
     })();
-    return () => clearTimeout(delai);
+    return () => { clearTimeout(delai); clearTimeout(delaiSession); };
   }, []);
 
   // Même fonction à chaque rendu : l'onglet Profil n'est pas redessiné pour rien.

@@ -6,7 +6,8 @@
 //
 // Cet orchestrateur vit au niveau de l'application, pas dans l'onglet Menus : l'onglet n'est monté
 // qu'à sa première ouverture, or le calendrier doit être remis à jour dès le lancement.
-import { Platform } from 'react-native';
+import { Platform, Alert } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getIngredients, getRecipeIndex, getTexts, normalizeLang } from '../lib/menus/recipes';
 import { withMyTexts } from '../lib/menus/myRecipes';
 import {
@@ -257,11 +258,17 @@ export async function cancelMenuReminders() {
 /* ------------------------------ fin du repos (séance Muscu) ------------------------------ */
 
 let reposFile = Promise.resolve();
+// Dernière fin de repos demandée (programmée après l'accord donné depuis l'explication), null après annulation.
+let dernierRepos = null;
+// Explication de la notification de fin du repos déjà affichée pendant ce lancement.
+let explicationRepos = false;
+export const CLE_REPOS_EXPLIQUE = 'MENUS_REPOS_NOTIF_EXPLIQUE';
 
 /**
  * Programme la notification de fin du repos à `finMs` (heure de fin), en remplaçant la précédente : elle
- * s'affiche écran verrouillé ou application en arrière-plan. La permission est demandée une seule fois si
- * elle n'a jamais été demandée. Un repos de moins de 3 s n'est pas notifié. Ne lève jamais.
+ * s'affiche écran verrouillé ou application en arrière-plan. La permission, jamais demandée, est d'abord
+ * expliquée (une seule fois, « Plus tard » ou « Autoriser »), puis demandée.
+ * Un repos de moins de 3 s n'est pas notifié. Ne lève jamais.
  */
 export function programmerFinRepos(finMs, { title, body } = {}) {
   const nat = native();
@@ -272,7 +279,14 @@ export function programmerFinRepos(finMs, { title, body } = {}) {
         await annuler(nat, [REPOS_NOTIF_ID]);
         return;
       }
-      const p = await askMenuReminderPermissionOnce();
+      dernierRepos = { finMs: Number(finMs), title, body };
+      let p = await getMenuReminderPermission();
+      if (!p.granted && p.available && p.canAskAgain && p.status === 'undetermined') {
+        // Jamais demandée : une explication d'abord (une seule fois), la demande système ensuite.
+        // Déjà expliquée (« Plus tard ») : rien n'est redemandé, le réglage Muscu permet de l'activer.
+        if ((await expliquerFinRepos()) !== 'impossible') return;
+        p = await askMenuReminderPermissionOnce();
+      }
       if (!p.granted) return;
       await creerCanal(nat);
       const types = nat.SchedulableTriggerInputTypes || {};
@@ -295,8 +309,45 @@ export function programmerFinRepos(finMs, { title, body } = {}) {
   return reposFile;
 }
 
+/**
+ * Explication avant la première demande système (fin du repos) : « Plus tard » ou « Autoriser ». Montrée une
+ * seule fois sur l'appareil. Rend 'affichee' (la notification attend la réponse), 'dejaVue' (rien n'est
+ * redemandé) ou 'impossible' (textes ou alerte indisponibles : demande système directe, ancien comportement).
+ */
+async function expliquerFinRepos() {
+  try {
+    if (explicationRepos) return 'dejaVue';
+    if (!Alert || typeof Alert.alert !== 'function') return 'impossible';
+    const titre = traduire('muscu.reposNotifTitre');
+    const texte = traduire('muscu.reposNotifTexte');
+    if (!titre || !texte || titre.endsWith('reposNotifTitre')) return 'impossible';
+    if ((await AsyncStorage.getItem(CLE_REPOS_EXPLIQUE)) === '1') return 'dejaVue';
+    explicationRepos = true;
+    await AsyncStorage.setItem(CLE_REPOS_EXPLIQUE, '1').catch(() => {});
+    Alert.alert(titre, texte, [
+      { text: traduire('muscu.reposNotifPlusTard') || 'OK', style: 'cancel' },
+      {
+        text: traduire('muscu.reposNotifOui') || 'OK',
+        onPress: () => {
+          requestMenuReminderPermission()
+            .then((p) => {
+              const r = dernierRepos;
+              if (p && p.granted && r && r.finMs - Date.now() >= 3000)
+                programmerFinRepos(r.finMs, { title: r.title, body: r.body });
+            })
+            .catch(() => {});
+        },
+      },
+    ]);
+    return 'affichee';
+  } catch {
+    return 'impossible';
+  }
+}
+
 /** Annule la notification de fin du repos (repos passé, terminé ou séance finie). Ne lève jamais. */
 export function annulerFinRepos() {
+  dernierRepos = null;
   const nat = native();
   if (!nat) return Promise.resolve();
   reposFile = reposFile.then(() => annuler(nat, [REPOS_NOTIF_ID]).catch(() => {}));
@@ -422,6 +473,8 @@ export function _resetMenuRemindersForTests() {
   timer = null;
   file = Promise.resolve();
   reposFile = Promise.resolve();
+  dernierRepos = null;
+  explicationRepos = false;
   notifications = undefined;
   i18nRef = null;
   demarre = false;
