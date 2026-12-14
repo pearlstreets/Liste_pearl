@@ -36,6 +36,7 @@ import { analyserPartage, poserPartage, partageEnAttente, estUrlPartageEntrant, 
 import { utiliserPartageEntrant } from "../lib/natif/partageEntrant";
 import { brancherLiensPearlStreets, ecouterConnexionPearlStreets, boutonVisible } from "../services/connexionPearlStreets";
 import { messageErreurPearlStreets } from "../components/auth/BoutonPearlStreets";
+import PopupPearlStreets from "../components/auth/PopupPearlStreets";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
@@ -488,6 +489,11 @@ export default function App() {
           onClose={() => { oublierModeAuth(); setAuthVisible(false); }}
         />
       </Modal>
+      {/* Sans compte, au premier lancement : « Continuer avec Pearl Streets » (components/auth/PopupPearlStreets.js). */}
+      <PopupPearlStreets
+        actif={isAuth === false && !authVisible}
+        onEmail={() => { oublierModeAuth(); setAuthSignup(false); setAuthVisible(true); }}
+      />
       </DeuxEcrans>
       {/* Hors connexion : bandeau discret en haut, sous la barre d'état (lib/natif/reseau.js). */}
       <BandeauHorsConnexion />
