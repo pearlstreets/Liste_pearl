@@ -7712,6 +7712,37 @@
         "Scolare le perle, sciacquarle in acqua fredda, mescolarle con lo zucchero di canna e 2 cucchiai d’acqua calda e lasciar riposare 5 minuti.",
         "Distribuire le perle e il loro sciroppo in due bicchieri alti, aggiungere ghiaccio, versare il tè freddo e poi il latte, mescolare e bere subito con cannucce larghe."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Gochujang fatto in casa fermentato",
+      "steps": [
+        "Stemperare 200 g di farina di riso glutinoso in 600 ml d'acqua tiepida, poi cuocere 15 minuti a fuoco dolce mescolando fino a ottenere una pappa densa e traslucida.",
+        "Lasciar intiepidire la pappa a circa 60 °C, incorporare il koji sbriciolato e lo zucchero, coprire e lasciar riposare 4 ore al caldo: diventa più liquida e dolce.",
+        "Aggiungere il gochugaru e 60 g di sale, poi mescolare a lungo fino a ottenere una pasta rossa, densa e liscia.",
+        "Pressare la pasta in un vasetto pulito eliminando l'aria, cospargere la superficie con il sale rimasto, coprire con una garza e appoggiare il coperchio senza stringere.",
+        "Lasciar fermentare 2 mesi al fresco e al buio, mescolando una volta alla settimana con un cucchiaio pulito, poi conservare in frigorifero."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Doenjang fatto in casa (pasta di soia coreana)",
+      "steps": [
+        "Mettere in ammollo 1 kg di soia secca per 12 ore in acqua fredda, poi scolare.",
+        "Cuocere la soia coperta per 3 ore in acqua che sobbolle finché si schiaccia facilmente tra due dita, poi scolare.",
+        "Schiacciare la soia ancora calda, formare due panetti ben pressati (i meju) e lasciarli asciugare 3 giorni su una griglia girandoli ogni giorno.",
+        "Appendere i panetti in un sacchetto di stoffa in un luogo fresco e arieggiato per 6 settimane: si forma una sottile fioritura bianca o gialla, spazzolare via ogni muffa nera o verde.",
+        "Spazzolare i panetti, metterli in un grande barattolo, coprire con 3 litri d'acqua in cui si sono sciolti 250 g di sale e lasciar macerare 2 mesi, coperto con una garza.",
+        "Togliere i panetti e schiacciarli con il sale rimasto e un po' di salamoia fino a ottenere una pasta densa (la salamoia filtrata e bollita dà una salsa di soia casalinga), poi pressarla in un vasetto pulito. Lasciar maturare altri 3 mesi al fresco, coperta con pellicola a contatto, poi conservare in frigorifero una volta aperta."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Madre di kombucha fatta in casa (SCOBY)",
+      "steps": [
+        "Lasciare in infusione il tè 10 minuti in 1 litro d'acqua bollente, togliere il tè e sciogliere lo zucchero.",
+        "Lasciar raffreddare completamente a temperatura ambiente, poi versare in un grande barattolo di vetro pulito.",
+        "Aggiungere il kombucha naturale non pastorizzato con il suo deposito, poi coprire con un panno sottile fissato con un elastico.",
+        "Lasciar riposare da 3 a 4 settimane al riparo dalla luce, a circa 22 a 26 °C, senza spostare il barattolo: si forma un velo sottile che si ispessisce in un disco di circa 5 mm.",
+        "Conservare la madre nel suo liquido, che fa da base per il prossimo kombucha, e buttare tutto se in superficie compare una muffa lanuginosa."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Castagne cotte (sottovuoto)",
     "grenade": "Melagrana",
     "fleur-sureau": "Fiori di sambuco (ombrelle fresche)",
-    "haricot-azuki": "Fagioli azuki secchi"
+    "haricot-azuki": "Fagioli azuki secchi",
+    "kombucha-nature": "Kombucha naturale non pastorizzato"
   }
 }

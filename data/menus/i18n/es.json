@@ -7712,6 +7712,37 @@
         "Escurrir las perlas, enjuagarlas con agua fría, mezclarlas con el azúcar moreno y 2 cucharadas de agua caliente y dejar reposar 5 minutos.",
         "Repartir las perlas y su almíbar en dos vasos altos, añadir hielo, verter el té frío y luego la leche, remover y beber enseguida con pajitas anchas."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Gochujang casero fermentado",
+      "steps": [
+        "Disolver 200 g de harina de arroz glutinoso en 600 ml de agua tibia y cocer 15 minutos a fuego lento, removiendo, hasta obtener una papilla espesa y translúcida.",
+        "Dejar templar la papilla hasta unos 60 °C, incorporar el koji desmenuzado y el azúcar, tapar y dejar reposar 4 horas en un lugar cálido: se vuelve más líquida y dulce.",
+        "Añadir el gochugaru y 60 g de sal y mezclar largo rato hasta obtener una pasta roja, espesa y lisa.",
+        "Apretar la pasta en un tarro limpio para sacar el aire, espolvorear el resto de la sal por encima, cubrir con una gasa y poner la tapa sin cerrar.",
+        "Dejar fermentar 2 meses en un lugar fresco y oscuro, removiendo una vez por semana con una cuchara limpia, y después guardar en la nevera."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Doenjang casero (pasta de soja coreana)",
+      "steps": [
+        "Remojar 1 kg de soja seca 12 horas en agua fría y escurrir.",
+        "Cocer la soja tapada 3 horas en agua a fuego suave hasta que se aplaste fácilmente entre dos dedos, y escurrir.",
+        "Aplastar la soja todavía caliente, formar dos bloques bien prensados (los meju) y dejarlos secar 3 días sobre una rejilla, dándoles la vuelta cada día.",
+        "Colgar los bloques en una bolsa de tela en un lugar fresco y aireado durante 6 semanas: se forma una fina capa blanca o amarilla; cepillar cualquier moho negro o verde.",
+        "Cepillar los bloques, ponerlos en un tarro grande, cubrir con 3 litros de agua con 250 g de sal disuelta y dejar macerar 2 meses, cubierto con una gasa.",
+        "Sacar los bloques y aplastarlos con el resto de la sal y un poco de salmuera hasta obtener una pasta espesa (la salmuera colada y hervida da una salsa de soja casera), y prensar la pasta en un tarro limpio. Dejar madurar 3 meses más en un lugar fresco, con film en contacto, y guardar en la nevera una vez abierto."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Madre de kombucha casera (SCOBY)",
+      "steps": [
+        "Infusionar el té 10 minutos en 1 litro de agua hirviendo, retirar el té y disolver el azúcar.",
+        "Dejar enfriar por completo a temperatura ambiente y verter en un tarro grande de cristal limpio.",
+        "Añadir la kombucha natural sin pasteurizar con su poso y cubrir con un paño fino sujeto con una goma.",
+        "Dejar reposar 3 a 4 semanas protegido de la luz, a unos 22 a 26 °C, sin mover el tarro: se forma un velo fino que se espesa hasta un disco de unos 5 mm.",
+        "Guardar la madre en su líquido, que sirve de inicio para la próxima kombucha, y desecharlo todo si aparece moho algodonoso en la superficie."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Castañas cocidas (envasadas al vacío)",
     "grenade": "Granada (fruta)",
     "fleur-sureau": "Flores de saúco (umbelas frescas)",
-    "haricot-azuki": "Judías azuki secas"
+    "haricot-azuki": "Judías azuki secas",
+    "kombucha-nature": "Kombucha natural sin pasteurizar"
   }
 }

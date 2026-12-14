@@ -85,5 +85,8 @@
   "pate-curry-korma": ["pate-curry-korma-maison"],
   "pate-tikka-masala": ["pate-tikka-masala-maison"],
   "pesto-rosso": ["pesto-rosso-maison"],
-  "sauce-worcestershire": ["sauce-worcestershire-maison"]
+  "sauce-worcestershire": ["sauce-worcestershire-maison"],
+  "gochujang": ["gochujang-maison"],
+  "doenjang": ["doenjang-maison"],
+  "mere-kombucha": ["mere-kombucha-maison"]
 }

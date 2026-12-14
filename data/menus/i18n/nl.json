@@ -7712,6 +7712,37 @@
         "Giet de parels af, spoel ze koud af, meng ze met de bruine suiker en 2 eetlepels heet water en laat 5 minuten staan.",
         "Verdeel de parels en hun siroop over twee hoge glazen, voeg ijsblokjes toe, schenk de koude thee en dan de melk erbij, roer en drink meteen met dikke rietjes."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Zelfgemaakte gefermenteerde gochujang",
+      "steps": [
+        "Roer 200 g kleefrijstmeel door 600 ml lauw water en kook het 15 minuten op laag vuur al roerend tot een dikke, doorschijnende pap.",
+        "Laat de pap afkoelen tot ongeveer 60 °C, roer de verkruimelde koji en de suiker erdoor, dek af en laat 4 uur op een warme plek rusten: de pap wordt dunner en zoeter.",
+        "Voeg de gochugaru en 60 g zout toe en meng lang tot een dikke, gladde rode pasta.",
+        "Druk de pasta luchtvrij in een schone pot, strooi de rest van het zout erover, dek af met gaas en leg het deksel er los op.",
+        "Laat 2 maanden koel en donker fermenteren en roer één keer per week met een schone lepel, bewaar daarna in de koelkast."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Zelfgemaakte doenjang (Koreaanse sojabonenpasta)",
+      "steps": [
+        "Week 1 kg gedroogde sojabonen 12 uur in koud water en giet ze af.",
+        "Kook de sojabonen afgedekt 3 uur in zacht kokend water tot ze makkelijk tussen twee vingers fijn te knijpen zijn, en giet ze af.",
+        "Prak de bonen nog warm, vorm twee stevig aangedrukte blokken (de meju) en laat ze 3 dagen op een rooster drogen, dagelijks keren.",
+        "Hang de blokken 6 weken in een stoffen zak op een koele, luchtige plek: er vormt zich een dun wit of geel laagje, borstel zwarte of groene schimmel weg.",
+        "Borstel de blokken af, leg ze in een grote pot, bedek met 3 liter water waarin 250 g zout is opgelost en laat 2 maanden trekken, afgedekt met gaas.",
+        "Haal de blokken eruit en prak ze met de rest van het zout en wat pekel tot een dikke pasta (de gezeefde, gekookte pekel geeft zelfgemaakte sojasaus), druk de pasta daarna in een schone pot. Laat nog 3 maanden koel rijpen, afgedekt met folie op het oppervlak, en bewaar na openen in de koelkast."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Zelfgemaakte kombuchamoeder (SCOBY)",
+      "steps": [
+        "Laat de thee 10 minuten trekken in 1 liter kokend water, haal de thee eruit en los de suiker op.",
+        "Laat volledig afkoelen tot kamertemperatuur en giet in een grote, schone glazen pot.",
+        "Voeg de ongepasteuriseerde kombucha naturel met het bezinksel toe en dek af met een dunne doek en een elastiekje.",
+        "Laat 3 tot 4 weken donker staan bij ongeveer 22 tot 26 °C zonder de pot te verplaatsen: er vormt zich een dun vlies dat dikker wordt tot een schijf van ongeveer 5 mm.",
+        "Bewaar de moeder in haar vocht, dat dient als starter voor de volgende kombucha, en gooi alles weg als er pluizige schimmel op het oppervlak verschijnt."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Gekookte kastanjes (vacuümverpakt)",
     "grenade": "Granaatappel",
     "fleur-sureau": "Vlierbloesem (verse schermen)",
-    "haricot-azuki": "Gedroogde adzukibonen"
+    "haricot-azuki": "Gedroogde adzukibonen",
+    "kombucha-nature": "Ongepasteuriseerde kombucha naturel"
   }
 }

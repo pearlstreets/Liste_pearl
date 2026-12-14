@@ -50,7 +50,11 @@ const SEANCE = (id, t) => ({
   date: new Date(t).toISOString().slice(0, 10),
   exercises: [{ exId: 'pompes', sets: [{ reps: 10, kg: 0, done: true }] }],
 });
-const REGLAGES = JSON.stringify({ warmup: false, autoReps: true, notes: { pompes: 'mains larges' } });
+const REGLAGES = JSON.stringify({
+  warmup: false,
+  autoReps: true,
+  notes: { pompes: 'mains larges' },
+});
 
 beforeEach(() => mockStore.clear());
 
@@ -75,6 +79,21 @@ describe('réglages et notes de séance effacés', () => {
     mockStore.set('MENUS_MUSCU_SEANCE:p2', REGLAGES);
     expect(await resetAllMenus()).toBe(true);
     expect([...mockStore.keys()].filter((k) => k.startsWith('MENUS_'))).toEqual([]);
+  });
+
+  test('« Tout réinitialiser » (resetAllMenus) : cumul des économies effacé, avec ou sans compte', async () => {
+    mockStore.set('menus_elan_economies', JSON.stringify({ '2026-12-07': 12.5 }));
+    mockStore.set('AUTRE_CLE', 'x');
+    expect(await resetAllMenus()).toBe(true);
+    expect(mockStore.has('menus_elan_economies')).toBe(false);
+    expect(mockStore.has('AUTRE_CLE')).toBe(true);
+    mockStore.set(
+      'MENUS_SYNC_STATE',
+      JSON.stringify({ v: 1, data: { owner: '7', stamps: {}, base: {}, dirty: {}, lastSyncAt: 0 } })
+    );
+    mockStore.set('menus_elan_economies', JSON.stringify({ '2026-12-07': 12.5 }));
+    expect(await resetAllMenus()).toBe(true);
+    expect(mockStore.has('menus_elan_economies')).toBe(false);
   });
 
   test('réinitialiser une personne : seulement ses réglages', async () => {

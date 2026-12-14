@@ -54261,8 +54261,7 @@
    "sans-porc",
    "halal-possible",
    "sans-fruits-a-coque",
-   "leger",
-   "sans-cuisson"
+   "leger"
   ],
   "kcal": 470,
   "protein": 34,
@@ -59455,6 +59454,158 @@
    "0": "repos",
    "1": "feu",
    "2": "repos"
+  }
+ },
+ {
+  "id": "gochujang-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 86700,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 520,
+  "protein": 14,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "farine-riz-gluant",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "koji",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "gochugaru",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 80,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "1": 14400
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "repos"
+  }
+ },
+ {
+  "id": "doenjang-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 280000,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique"
+  ],
+  "kcal": 1000,
+  "protein": 90,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "soja-sec",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 43200,
+   "1": 10800,
+   "2": 259200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "2": "repos"
+  }
+ },
+ {
+  "id": "mere-kombucha-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30260,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique"
+  ],
+  "kcal": 80,
+  "protein": 0,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "the-noir",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "key": "kombucha-nature",
+    "qty": 250,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "3": 1814400
+  },
+  "stepKinds": {
+   "0": "repos",
+   "3": "repos"
   }
  }
 ]

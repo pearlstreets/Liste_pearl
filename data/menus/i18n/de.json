@@ -7712,6 +7712,37 @@
         "Die Perlen abgießen, kalt abspülen, mit dem braunen Zucker und 2 Esslöffeln heißem Wasser mischen und 5 Minuten ruhen lassen.",
         "Perlen und Sirup auf zwei hohe Gläser verteilen, Eiswürfel zugeben, den kalten Tee und dann die Milch angießen, umrühren und sofort mit dicken Trinkhalmen trinken."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Hausgemachtes fermentiertes Gochujang",
+      "steps": [
+        "200 g Klebreismehl in 600 ml lauwarmem Wasser verrühren und unter Rühren 15 Minuten bei schwacher Hitze zu einem dicken, glasigen Brei kochen.",
+        "Den Brei auf etwa 60 °C abkühlen lassen, das zerbröselte Koji und den Zucker unterrühren, abdecken und 4 Stunden warm ruhen lassen: Er wird flüssiger und süßer.",
+        "Gochugaru und 60 g Salz zugeben und lange zu einer dicken, glatten roten Paste verrühren.",
+        "Die Paste luftfrei in ein sauberes Glas drücken, das restliche Salz darüberstreuen, mit Mull abdecken und den Deckel locker auflegen.",
+        "2 Monate kühl und dunkel fermentieren lassen, dabei einmal pro Woche mit einem sauberen Löffel umrühren, dann im Kühlschrank aufbewahren."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Hausgemachtes Doenjang (koreanische Sojabohnenpaste)",
+      "steps": [
+        "1 kg getrocknete Sojabohnen 12 Stunden in kaltem Wasser einweichen, dann abgießen.",
+        "Die Sojabohnen zugedeckt 3 Stunden in siedendem Wasser garen, bis sie sich leicht zwischen zwei Fingern zerdrücken lassen, dann abgießen.",
+        "Die Bohnen noch heiß zerstampfen, zwei fest gepresste Blöcke (Meju) formen und 3 Tage auf einem Gitter trocknen lassen, dabei täglich wenden.",
+        "Die Blöcke in einem Stoffbeutel 6 Wochen an einem kühlen, luftigen Ort aufhängen: Es bildet sich ein feiner weißer oder gelber Belag, schwarzen oder grünen Schimmel abbürsten.",
+        "Die Blöcke abbürsten, in ein großes Glas legen, mit 3 Litern Wasser bedecken, in dem 250 g Salz gelöst sind, und mit Mull abgedeckt 2 Monate ziehen lassen.",
+        "Die Blöcke herausnehmen und mit dem restlichen Salz und etwas Lake zu einer dicken Paste zerdrücken (die abgeseihte, aufgekochte Lake ergibt eine hausgemachte Sojasauce), dann in ein sauberes Glas drücken. Weitere 3 Monate kühl reifen lassen, mit Folie direkt auf der Oberfläche abgedeckt, nach dem Öffnen im Kühlschrank aufbewahren."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Hausgemachter Kombucha-Pilz (SCOBY)",
+      "steps": [
+        "Den Tee 10 Minuten in 1 Liter kochendem Wasser ziehen lassen, herausnehmen und den Zucker auflösen.",
+        "Vollständig auf Raumtemperatur abkühlen lassen und in ein großes, sauberes Glas gießen.",
+        "Den naturbelassenen, nicht pasteurisierten Kombucha mit seinem Bodensatz zugeben und mit einem dünnen Tuch und einem Gummiband abdecken.",
+        "3 bis 4 Wochen lichtgeschützt bei etwa 22 bis 26 °C stehen lassen, ohne das Glas zu bewegen: Es bildet sich eine dünne Haut, die zu einer etwa 5 mm dicken Scheibe wird.",
+        "Den Pilz in seiner Flüssigkeit aufbewahren, die als Starter für den nächsten Kombucha dient, und alles wegwerfen, wenn flauschiger Schimmel auf der Oberfläche erscheint."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Gegarte Maronen (vakuumverpackt)",
     "grenade": "Granatapfel",
     "fleur-sureau": "Holunderblüten (frische Dolden)",
-    "haricot-azuki": "Getrocknete Azukibohnen"
+    "haricot-azuki": "Getrocknete Azukibohnen",
+    "kombucha-nature": "Kombucha natur, nicht pasteurisiert"
   }
 }

@@ -101,5 +101,8 @@
   "pate-curry-korma-maison": { "qty": 350, "unit": "g" },
   "pate-tikka-masala-maison": { "qty": 250, "unit": "g" },
   "pesto-rosso-maison": { "qty": 250, "unit": "g" },
-  "sauce-worcestershire-maison": { "qty": 300, "unit": "ml", "entier": true }
+  "sauce-worcestershire-maison": { "qty": 300, "unit": "ml", "entier": true },
+  "gochujang-maison": { "qty": 900, "unit": "g", "entier": true },
+  "doenjang-maison": { "qty": 1500, "unit": "g", "entier": true },
+  "mere-kombucha-maison": { "qty": 1, "unit": "u", "entier": true }
 }

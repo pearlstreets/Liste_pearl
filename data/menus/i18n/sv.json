@@ -7712,6 +7712,37 @@
         "Häll av pärlorna, skölj dem i kallt vatten, blanda dem med farinsockret och 2 matskedar varmt vatten och låt vila i 5 minuter.",
         "Fördela pärlorna och sirapen i två höga glas, tillsätt isbitar, häll i det kalla teet och sedan mjölken, rör om och drick genast med breda sugrör."
       ]
+    },
+    "gochujang-maison": {
+      "title": "Hemgjord fermenterad gochujang",
+      "steps": [
+        "Rör ut 200 g klibbrismjöl i 600 ml ljummet vatten och koka 15 minuter på svag värme under omrörning till en tjock, genomskinlig gröt.",
+        "Låt gröten svalna till cirka 60 °C, rör ner den smulade kojin och sockret, täck över och låt stå varmt i 4 timmar: den blir lösare och sötare.",
+        "Tillsätt gochugaru och 60 g salt och blanda länge till en tjock, slät röd pasta.",
+        "Pressa ner pastan i en ren burk så att luften försvinner, strö resten av saltet över, täck med gasväv och lägg på locket löst.",
+        "Låt jäsa i 2 månader svalt och mörkt och rör om en gång i veckan med en ren sked, förvara sedan i kylskåp."
+      ]
+    },
+    "doenjang-maison": {
+      "title": "Hemgjord doenjang (koreansk sojabönpasta)",
+      "steps": [
+        "Blötlägg 1 kg torkade sojabönor i kallt vatten i 12 timmar och låt rinna av.",
+        "Koka sojabönorna under lock i sjudande vatten i 3 timmar tills de lätt kan krossas mellan två fingrar och låt rinna av.",
+        "Mosa bönorna medan de är varma, forma två hårt packade block (meju) och låt dem torka på ett galler i 3 dagar, vänd dem varje dag.",
+        "Häng blocken i en tygpåse på en sval, luftig plats i 6 veckor: en tunn vit eller gul beläggning bildas, borsta bort svart eller grönt mögel.",
+        "Borsta blocken, lägg dem i en stor burk, täck med 3 liter vatten med 250 g upplöst salt och låt dra i 2 månader, täckt med gasväv.",
+        "Ta upp blocken och mosa dem med resten av saltet och lite lake till en tjock pasta (den silade, kokade laken blir hemgjord sojasås), pressa sedan ner pastan i en ren burk. Låt mogna ytterligare 3 månader svalt, täckt med plastfolie mot ytan, och förvara i kylskåp efter öppnandet."
+      ]
+    },
+    "mere-kombucha-maison": {
+      "title": "Hemgjord kombuchamoder (SCOBY)",
+      "steps": [
+        "Låt teet dra i 1 liter kokande vatten i 10 minuter, ta upp teet och lös upp sockret.",
+        "Låt svalna helt till rumstemperatur och häll i en stor, ren glasburk.",
+        "Tillsätt den naturella opastöriserade kombuchan med bottensatsen och täck med en tunn duk som hålls fast med ett gummiband.",
+        "Låt stå mörkt i 3 till 4 veckor vid cirka 22 till 26 °C utan att flytta burken: en tunn hinna bildas och tjocknar till en skiva på cirka 5 mm.",
+        "Förvara modern i sin vätska, som blir start till nästa kombucha, och släng allt om luddigt mögel syns på ytan."
+      ]
     }
   },
   "ingredients": {
@@ -8244,6 +8275,7 @@
     "chataigne": "Kokta kastanjer (vakuumförpackade)",
     "grenade": "Granatäpple",
     "fleur-sureau": "Fläderblommor (färska klasar)",
-    "haricot-azuki": "Torkade adzukibönor"
+    "haricot-azuki": "Torkade adzukibönor",
+    "kombucha-nature": "Naturell opastöriserad kombucha"
   }
 }

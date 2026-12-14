@@ -8,8 +8,11 @@ Recettes du monde écrites à la main (lots par pays, `scripts/menus-monde/lots/
 node scripts/menus-gen/build-monde.js --check                  # valide, n'écrit rien
 node scripts/menus-gen/build-monde.js --integrer-ingredients   # ajoute d'abord les ingrédients absents (fiches + 13 langues)
 node scripts/menus-gen/build-monde.js                          # écrit data/menus/monde et build/monde-cdn/<HASH>
-node scripts/menus-gen/build-monde.js --check --fixture        # jeu de test (data/menus/monde-fixture)
+# jeu de test (écrit data/menus/monde-fixture) ; ajouter --check pour valider sans rien écrire
+node scripts/menus-gen/build-monde.js --fixture --lots scripts/menus-gen/monde/fixture-lots --sortie data/menus/monde-fixture --cdn data/menus/monde-fixture/cdn --registre scripts/menus-gen/monde/fixture-registry.json
 ```
+
+`--fixture` seul ne change pas les dossiers : sans `--lots`, `--sortie`, `--cdn` et `--registre`, la commande lit les vrais lots et écrit le vrai catalogue (`data/menus/monde`, `build/monde-cdn`, `registry.json`).
 
 L'écriture du segment relance `scripts/menus-gen/build-groupes.js` : groupes de l'écran Découvrir (petit-déjeuner, soupes, desserts, boissons...) dans `data/menus/groupes.js`, un caractère par case, règles dans `scripts/menus-gen/groupes.js`. À relancer aussi après `build-menus.js`. La course `boisson` (lots `recettes-boisson-*.js`) va dans le groupe Boissons et n'est jamais un plat de la semaine.
 
